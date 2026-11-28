@@ -16,13 +16,8 @@
 	"cards_insight_col_investigators": "Investigators",
 	"cards_insight_decks": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "Deck",
 				"countPlural=other": "Decks"
@@ -31,13 +26,8 @@
 	],
 	"cards_insight_out_of": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "Out of total {count} Deck",
 				"countPlural=other": "Out of total {count} Decks"
@@ -49,12 +39,8 @@
 	"cards_insight_not_used": "Didn't use {name}",
 	"cards_top_rank": [
 		{
-			"declarations": [
-				"input n"
-			],
-			"selectors": [
-				"n"
-			],
+			"declarations": ["input n"],
+			"selectors": ["n"],
 			"match": {
 				"n=1": "1st",
 				"n=2": "2nd",
@@ -70,13 +56,8 @@
 	"cards_none_run": "No decklists recorded yet.",
 	"cards_decks": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "{count} deck",
 				"countPlural=other": "{count} decks"
@@ -86,12 +67,8 @@
 	"cards_of_decks": "{count} of {total}",
 	"cards_slot": [
 		{
-			"declarations": [
-				"input slot"
-			],
-			"selectors": [
-				"slot"
-			],
+			"declarations": ["input slot"],
+			"selectors": ["slot"],
 			"match": {
 				"slot=Hand": "Hand",
 				"slot=Hand x2": "Two-Handed",
@@ -107,14 +84,8 @@
 	],
 	"cards_traits_detail": [
 		{
-			"declarations": [
-				"input decks",
-				"input cards",
-				"local decksPlural = decks: plural"
-			],
-			"selectors": [
-				"decksPlural"
-			],
+			"declarations": ["input decks", "input cards", "local decksPlural = decks: plural"],
+			"selectors": ["decksPlural"],
 			"match": {
 				"decksPlural=one": "Included {decks} time, over {cards} cards",
 				"decksPlural=other": "Included {decks} times, over {cards} cards"
@@ -129,13 +100,8 @@
 	"cards_pick_rate_empty": "Not enough decklists yet.",
 	"cards_pick_rate_note": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "Share of the decks that could take the card and did. Needs {count} deck that could.",
 				"countPlural=other": "Share of the decks that could take the card and did. Needs {count} decks that could."
@@ -147,13 +113,8 @@
 	"cards_xp_by_level": "Purchases by card level",
 	"cards_xp_by_level_detail": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "{count} purchase",
 				"countPlural=other": "{count} purchases"
@@ -162,14 +123,8 @@
 	],
 	"cards_weakness_drawn": [
 		{
-			"declarations": [
-				"input count",
-				"input names",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "input names", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "Drawn by {count} deck: {names}",
 				"countPlural=other": "Drawn by {count} decks: {names}"
@@ -183,13 +138,8 @@
 	"cards_exiled_empty": "Nothing exiled yet.",
 	"cards_exiled_copies": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "{count} copy",
 				"countPlural=other": "{count} copies"
@@ -198,13 +148,8 @@
 	],
 	"cards_class_users_cards": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "{count} card",
 				"countPlural=other": "{count} cards"
@@ -215,12 +160,8 @@
 	"decks_no_lists": "No decklists recorded yet.",
 	"decks_role": [
 		{
-			"declarations": [
-				"input role"
-			],
-			"selectors": [
-				"role"
-			],
+			"declarations": ["input role"],
+			"selectors": ["role"],
 			"match": {
 				"role=fight": "Fight",
 				"role=clue": "Clues",
@@ -237,12 +178,8 @@
 	],
 	"decks_role_about": [
 		{
-			"declarations": [
-				"input role"
-			],
-			"selectors": [
-				"role"
-			],
+			"declarations": ["input role"],
+			"selectors": ["role"],
 			"match": {
 				"role=fight": "Cards that attack or deal damage",
 				"role=clue": "Cards that investigate or discover clues",
@@ -259,14 +196,8 @@
 	],
 	"decks_playstyle_detail": [
 		{
-			"declarations": [
-				"input copies",
-				"input share",
-				"local copiesPlural = copies: plural"
-			],
-			"selectors": [
-				"copiesPlural"
-			],
+			"declarations": ["input copies", "input share", "local copiesPlural = copies: plural"],
+			"selectors": ["copiesPlural"],
 			"match": {
 				"copiesPlural=one": "{share} of the cards ({copies} copy)",
 				"copiesPlural=other": "{share} of the cards ({copies} copies)"
@@ -276,13 +207,8 @@
 	"decks_playstyle_detail_compared": "{share} of the cards. All your decks: {career}.",
 	"decks_playstyle_note": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "Share of the final list given to each role, over {count} decklist. A card can have several roles.",
 				"countPlural=other": "Share of the final list given to each role, over {count} decklists. A card can have several roles."
@@ -291,13 +217,8 @@
 	],
 	"decks_playstyle_note_compared": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "Over {count} decklist. The dashed outline is all your decks.",
 				"countPlural=other": "Over {count} decklists. The dashed outline is all your decks."
@@ -306,12 +227,8 @@
 	],
 	"decks_type": [
 		{
-			"declarations": [
-				"input type"
-			],
-			"selectors": [
-				"type"
-			],
+			"declarations": ["input type"],
+			"selectors": ["type"],
 			"match": {
 				"type=asset": "Assets",
 				"type=event": "Events",
@@ -328,12 +245,8 @@
 	"decks_shape_curve_detail": "{count} cards per deck",
 	"decks_archetype": [
 		{
-			"declarations": [
-				"input id"
-			],
-			"selectors": [
-				"id"
-			],
+			"declarations": ["input id"],
+			"selectors": ["id"],
 			"match": {
 				"id=firearms": "Firearms",
 				"id=melee": "Melee",
@@ -366,12 +279,8 @@
 	],
 	"decks_archetype_about": [
 		{
-			"declarations": [
-				"input id"
-			],
-			"selectors": [
-				"id"
-			],
+			"declarations": ["input id"],
+			"selectors": ["id"],
 			"match": {
 				"id=firearms": "4 or more Firearm cards",
 				"id=melee": "4 or more Melee cards",
@@ -404,13 +313,8 @@
 	],
 	"decks_archetype_decks": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "{count} deck",
 				"countPlural=other": "{count} decks"
@@ -419,13 +323,8 @@
 	],
 	"decks_archetypes_note": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "Read from the final list of {count} deck. A deck can meet several.",
 				"countPlural=other": "Read from the final list of {count} decks. A deck can meet several."
@@ -435,12 +334,8 @@
 	"decks_archetypes_empty": "No archetype met yet.",
 	"decks_record": [
 		{
-			"declarations": [
-				"input id"
-			],
-			"selectors": [
-				"id"
-			],
+			"declarations": ["input id"],
+			"selectors": ["id"],
 			"match": {
 				"id=xp": "Most XP spent",
 				"id=upgrades": "Most upgrades",
@@ -452,12 +347,8 @@
 	],
 	"decks_record_unit": [
 		{
-			"declarations": [
-				"input id"
-			],
-			"selectors": [
-				"id"
-			],
+			"declarations": ["input id"],
+			"selectors": ["id"],
 			"match": {
 				"id=xp": "XP",
 				"id=upgrades": "upgrades",
@@ -469,12 +360,8 @@
 	],
 	"decks_icon": [
 		{
-			"declarations": [
-				"input icon"
-			],
-			"selectors": [
-				"icon"
-			],
+			"declarations": ["input icon"],
+			"selectors": ["icon"],
 			"match": {
 				"icon=willpower": "Willpower",
 				"icon=intellect": "Intellect",
@@ -487,13 +374,8 @@
 	],
 	"decks_icons_note": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "Icons in an average final list, over {count} decklist.",
 				"countPlural=other": "Icons in an average final list, over {count} decklists."

@@ -1,6 +1,6 @@
 # arkham.life (`@5argon/arkham-life`)
 
-A local, browser-based tool for recording your *Arkham Horror: The Card Game* history — campaigns, decks, achievements, and card/investigator usage — and turning it into a customizable **profile**.
+A local, browser-based tool for recording your _Arkham Horror: The Card Game_ history — campaigns, decks, achievements, and card/investigator usage — and turning it into a customizable **profile**.
 
 There are no accounts and no backend for your data: everything lives in your own browser. The app itself is a static client served from Cloudflare.
 
@@ -18,7 +18,7 @@ The **Database** is your entire local data file. It is stored in the browser's *
 - your **players** and **play groups**,
 - your **profile widget settings** (layout + scope).
 
-The Database is *not* just your campaigns — it is the whole document. In code it is the `DatabaseDocument` (`src/lib/database/document.ts`), held in memory by the reactive `databaseStore` (`src/lib/database/database.svelte.ts`).
+The Database is _not_ just your campaigns — it is the whole document. In code it is the `DatabaseDocument` (`src/lib/database/document.ts`), held in memory by the reactive `databaseStore` (`src/lib/database/database.svelte.ts`).
 
 IndexedDB is only the working copy: the browser can evict it without warning (clearing site data, private browsing, disk pressure). The user's durable copy is the **`.ahlifedb`** file they **save** (never called a "backup" in the UI) on Save / Load Database; the header counts changes since the last save (`save-status.svelte.ts`).
 
@@ -39,7 +39,7 @@ A **single campaign** can be handed to another player with "Export this campaign
 
 ### Profile
 
-A **Profile** is the rendered, computed view of a *subject* — the whole account, one player, or one play group — at `/p/private/[uid]`. It is built from the Database, never edited directly.
+A **Profile** is the rendered, computed view of a _subject_ — the whole account, one player, or one play group — at `/p/private/[uid]`. It is built from the Database, never edited directly.
 
 - **Pane** — a page within a profile. The hierarchy is `home → { campaigns → campaign detail, cards → card-class detail, investigators → investigator-class detail }` (`PaneId`).
 - **Widget** — one customizable unit placed on a pane (e.g. Campaign Clear Grid, Calendar, Achievements, Player Cards Usage, Most Used Investigators, **Win/Loss Record**). The full catalogue is in `src/lib/campaign/profile/profile-widgets.ts`; each user's per-pane layout is the `ProfileSettings` document in `src/lib/campaign/profile/profile-settings.ts`. Widgets are reordered/hidden per pane; the global `ownedProducts` + `trackedTiers` scope decides what counts (unearned slots are "blanks"), and a widget may override that scope.
@@ -55,17 +55,17 @@ A per-subject precompute **cache** (`src/lib/database/profile-cache.ts`) keeps p
 
 ## Routes
 
-| Route | Purpose |
-| --- | --- |
-| `/` | Home |
-| `/new` | Create a Database |
-| `/archive`, `/archive/new`, `/archive/edit`, `/archive/import-export` | The Campaign Archive |
-| `/players` | Manage You, Other Players, and Play Groups |
-| `/p` | List of profiles (you, players, play groups) |
-| `/p/private/[uid]` | A profile — `home` / `campaigns` / `cards` / `investigators`, each with a `customize` editor |
-| `/database` | Save, load, or delete the Database |
-| `/settings` | Account-wide profile settings (owned products, tracked tiers, defaults) |
-| `/guides` | How arkham.life works |
+| Route                                                                 | Purpose                                                                                      |
+| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `/`                                                                   | Home                                                                                         |
+| `/new`                                                                | Create a Database                                                                            |
+| `/archive`, `/archive/new`, `/archive/edit`, `/archive/import-export` | The Campaign Archive                                                                         |
+| `/players`                                                            | Manage You, Other Players, and Play Groups                                                   |
+| `/p`                                                                  | List of profiles (you, players, play groups)                                                 |
+| `/p/private/[uid]`                                                    | A profile — `home` / `campaigns` / `cards` / `investigators`, each with a `customize` editor |
+| `/database`                                                           | Save, load, or delete the Database                                                           |
+| `/settings`                                                           | Account-wide profile settings (owned products, tracked tiers, defaults)                      |
+| `/guides`                                                             | How arkham.life works                                                                        |
 
 ---
 
@@ -150,7 +150,7 @@ investigators/class}/{lang}.json` — each declared in `project.inlang/settings.
   `m.campaign_eote_member_killed({ count })` with a `countPlural` selector, or `shared_difficulty`
   selecting on `tier`. See `messages/profile/shared/en.json` for the canonical patterns.
 - **`shared` is the only cross-cutting namespace** — exactly the output of the cross-cutting helper
-  *functions*: `difficulty.ts` (`difficultyLabel`/`difficultyAbbr`), `plural.ts` (`times`),
+  _functions_: `difficulty.ts` (`difficultyLabel`/`difficultyAbbr`), `plural.ts` (`times`),
   `resolutions.ts` (`resolutionLabel`/`resolutionShort`), and class names. Call those helpers rather
   than re-authoring difficulty/plural/resolution/class strings.
 - **Package-sourced strings are NOT localized here** (marked `// i18n: package-sourced` at call
@@ -179,7 +179,7 @@ navigation never re-fetches data — the only thing not yet downloaded when you 
 the **route code** for pages you haven't visited. The **preloader**
 (`src/lib/preload/preloader.svelte.ts`) proactively imports those chunks (`preloadCode` from
 `$app/navigation`) for the section you just entered, so wandering around it stays instant **for
-the current session**. The unit of work is the route *code chunk*, not per-entity data — e.g.
+the current session**. The unit of work is the route _code chunk_, not per-entity data — e.g.
 `/archive/edit` is one shared chunk for every campaign, and a profile's panes all share one
 compiled payload built once via `getProfilePayload(uid)`.
 

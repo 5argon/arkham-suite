@@ -4,7 +4,7 @@ the change. It's read entirely from the campaign log.
 
 ## How to read a row
 
-Each row is one member and one possible vote change, e.g. *Thorne: Abstain → Nay*. The **default**
+Each row is one member and one possible vote change, e.g. _Thorne: Abstain → Nay_. The **default**
 row is the vote a member casts when nothing swayed them; the other rows are the ways the campaign can
 change it, with the **When** column naming the campaign-log entry that triggers it. The **Times**
 column counts how many of your recorded campaigns ended on that vote.

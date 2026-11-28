@@ -22,10 +22,10 @@
 	},
 	"references": [
 		{
-			"path": "../kohaku",
+			"path": "../kohaku"
 		},
 		{
-			"path": "../string",
+			"path": "../string"
 		}
 	],
 	"include": [
@@ -37,7 +37,5 @@
 		"src/**/*.svelte",
 		"src/**/*.json"
 	],
-	"exclude": [
-		"src/lib/paraglide/server.js"
-	]
+	"exclude": ["src/lib/paraglide/server.js"]
 }

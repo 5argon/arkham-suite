@@ -7,8 +7,8 @@ the Web of Dreams party. In interconnected play, record the other campaign's Bla
 Each play counts once, in the first of these that applies:
 
 - **On your own** — a Web of Dreams half campaign, played without the cat.
-- **Abandoned you** — *"you asked for it."*
-- **Knows the truth** — *"the black cat knows the truth"* in The Dream-Quest.
+- **Abandoned you** — _"you asked for it."_
+- **Knows the truth** — _"the black cat knows the truth"_ in The Dream-Quest.
 - **At your side** — with the Dream-Quest party, otherwise with the Web of Dreams party.
 - **Fate unresolved** — an interconnected play where none of the above is recorded yet.
 

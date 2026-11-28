@@ -332,12 +332,8 @@
 	"framework_label_investigator_weaknesses": "Basic Weaknesses Drawn",
 	"framework_label_theme_cards": [
 		{
-			"declarations": [
-				"input theme"
-			],
-			"selectors": [
-				"theme"
-			],
+			"declarations": ["input theme"],
+			"selectors": ["theme"],
 			"match": {
 				"theme=bless": "Bless Cards",
 				"theme=curse": "Curse Cards",
@@ -351,13 +347,8 @@
 	],
 	"framework_label_theme_cards_class": [
 		{
-			"declarations": [
-				"input theme",
-				"input cls"
-			],
-			"selectors": [
-				"theme"
-			],
+			"declarations": ["input theme", "input cls"],
+			"selectors": ["theme"],
 			"match": {
 				"theme=bless": "Bless {cls} Cards",
 				"theme=curse": "Curse {cls} Cards",

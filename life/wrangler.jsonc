@@ -10,16 +10,16 @@
 	"compatibility_flags": ["nodejs_compat"],
 	"assets": {
 		"binding": "ASSETS",
-		"directory": ".svelte-kit/cloudflare",
+		"directory": ".svelte-kit/cloudflare"
 	},
 	"observability": {
-		"enabled": true,
+		"enabled": true
 	},
 	"workers_dev": false,
 	"routes": [
 		{
 			"pattern": "arkham.life",
-			"custom_domain": true,
-		},
-	],
+			"custom_domain": true
+		}
+	]
 }

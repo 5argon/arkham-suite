@@ -4,13 +4,8 @@
 	"cards_keywords_levels": "Levels",
 	"cards_keywords_level_decks": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "{count} deck",
 				"countPlural=other": "{count} decks"

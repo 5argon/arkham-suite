@@ -11,13 +11,8 @@
 	"database_save_ago_now": "just now",
 	"database_save_ago_minutes": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "{count} minute ago",
 				"countPlural=other": "{count} minutes ago"
@@ -26,13 +21,8 @@
 	],
 	"database_save_ago_hours": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "{count} hour ago",
 				"countPlural=other": "{count} hours ago"
@@ -41,13 +31,8 @@
 	],
 	"database_save_ago_days": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "{count} day ago",
 				"countPlural=other": "{count} days ago"
@@ -58,13 +43,8 @@
 	"database_save_never": "Never saved",
 	"database_save_changes_since": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "{count} change since",
 				"countPlural=other": "{count} changes since"

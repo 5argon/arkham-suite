@@ -4,7 +4,7 @@ full bag becomes bonus XP instead). Either token can later be removed by an act 
 
 This is a different axis from **Foundation Trust & Cell Deception** (the epilogue tally): a choice can
 swing the bag one way and the tally the other (e.g. aiding the Claret Knight is an act of trust here but a
-*Cell Deception* tally entry).
+_Cell Deception_ tally entry).
 
 ## How each swap is detected
 
@@ -14,24 +14,24 @@ no log trace and are read from the **Extra** tab instead.
 ### Trust (−Elder Thing, +Tablet)
 
 - **Riddles and Rain — took Flint’s offer** — Extra tab (no log trace).
-- **The Foundation — told Taylor the truth** — recorded *“the cell told the truth to Taylor.”*
+- **The Foundation — told Taylor the truth** — recorded _“the cell told the truth to Taylor.”_
 - **Sanguine Shadows — told Bolívar everything** — Extra tab (recorded only as a hidden note, never in the Campaign Log).
-- **Dealings in the Dark — worked with Ece** — recorded *“the cell is working with Ece.”*
-- **Dead and Gone — told Quinn the truth** — *“Agent Quinn does not trust the cell”* is **crossed off** (the log remembers cross-offs).
-- **On Thin Ice — made a deal with Thorne** — recorded *“the cell made a deal with Thorne”* (or the Raw Deal Extra).
-- **Dogs of War — aided the Claret Knight** — recorded *“the cell aided the knight.”*
-- **Whistle on the Wind — took Aliki’s whistle** — recorded *“the cell possesses a mysterious whistle.”*
+- **Dealings in the Dark — worked with Ece** — recorded _“the cell is working with Ece.”_
+- **Dead and Gone — told Quinn the truth** — _“Agent Quinn does not trust the cell”_ is **crossed off** (the log remembers cross-offs).
+- **On Thin Ice — made a deal with Thorne** — recorded _“the cell made a deal with Thorne”_ (or the Raw Deal Extra).
+- **Dogs of War — aided the Claret Knight** — recorded _“the cell aided the knight.”_
+- **Whistle on the Wind — took Aliki’s whistle** — recorded _“the cell possesses a mysterious whistle.”_
 
 ### Deception (−Tablet, +Elder Thing)
 
 - **Riddles and Rain — went on your own terms** — Extra tab (no log trace).
-- **The Foundation — hid the truth from Taylor** — recorded *“the cell hid the truth from Taylor.”*
+- **The Foundation — hid the truth from Taylor** — recorded _“the cell hid the truth from Taylor.”_
 - **Sanguine Shadows — told Bolívar nothing** — Extra tab (hidden note only).
-- **Dealings in the Dark — deceived Ece** — recorded *“the cell is deceiving Ece.”*
-- **Dead and Gone — kept the Foundation in the dark** — recorded *“the Foundation remains in the dark.”*
+- **Dealings in the Dark — deceived Ece** — recorded _“the cell is deceiving Ece.”_
+- **Dead and Gone — kept the Foundation in the dark** — recorded _“the Foundation remains in the dark.”_
 - **On Thin Ice — refused Thorne** — Extra tab. There is no note for refusing, and the final Sable Glass bearer can’t stand in for it (Thorne can steal it back, some endings leave you without it, and R4 even erases the deal note).
-- **Dogs of War — assisted Agent Sirry** — recorded *“the cell is assisting Agent Sirry.”*
-- **Whistle on the Wind — refused Aliki** — recorded *“the cell refused Aliki’s offer.”*
+- **Dogs of War — assisted Agent Sirry** — recorded _“the cell is assisting Agent Sirry.”_
+- **Whistle on the Wind — refused Aliki** — recorded _“the cell refused Aliki’s offer.”_
 
 > Fill the three Extra-tab choices (Riddles and Rain, Sanguine Shadows’ Bolívar, On Thin Ice) to make
 > every swap in a run countable.

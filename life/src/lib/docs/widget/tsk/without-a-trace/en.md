@@ -4,7 +4,7 @@ finale), so a run usually goes on to the Congress afterwards.
 ## How the notes are counted
 
 - **Knows the true nature / Aliki on your side / Haven't seen the last of Aliki** — these are
-  *recorded* only by Without a Trace; the Congress merely *checks* them. So they're counted straight
+  _recorded_ only by Without a Trace; the Congress merely _checks_ them. So they're counted straight
   from the log, whether or not the run went on to reach the Congress.
 - **The cell was hollowed** — this loss note is recorded at **both** Without a Trace and the Congress.
   It's credited to Without a Trace only when **no Congress vote outcome** is present — a hollowing here

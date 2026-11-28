@@ -7,13 +7,8 @@
 	"home_cleargrid_col_campaign": "Campaign",
 	"home_cleargrid_reached": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "Reached {count} time",
 				"countPlural=other": "Reached {count} times"
@@ -33,13 +28,8 @@
 	"home_page_title": "Profile – arkham.life",
 	"home_standalone_count": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "standalone",
 				"countPlural=other": "standalones"

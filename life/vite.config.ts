@@ -1,4 +1,4 @@
-import { paraglideVitePlugin } from "@inlang/paraglide-js";
+import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import adapter from '@sveltejs/adapter-cloudflare';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
@@ -34,7 +34,7 @@ function docImages(): Plugin {
 			server.watcher.on('add', onChange);
 			server.watcher.on('change', onChange);
 			server.watcher.on('unlink', onChange);
-		},
+		}
 	};
 }
 
@@ -46,7 +46,7 @@ function docImages(): Plugin {
 const mdsvexConfig = {
 	extensions: ['.md'],
 	layout: fileURLToPath(new URL('./src/lib/docs/_layout.svelte', import.meta.url)),
-	remarkPlugins: [remarkDocImages],
+	remarkPlugins: [remarkDocImages]
 };
 
 export default defineConfig({
@@ -62,8 +62,8 @@ export default defineConfig({
 		}),
 		tailwindcss(),
 		paraglideVitePlugin({
-			project: "./project.inlang",
-			outdir: "./src/lib/paraglide",
+			project: './project.inlang',
+			outdir: './src/lib/paraglide',
 			strategy: ['url', 'cookie', 'baseLocale']
 		})
 	],

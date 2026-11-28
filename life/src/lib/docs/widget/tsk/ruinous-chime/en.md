@@ -1,6 +1,6 @@
 The Ruinous Chime is Dr. Dewi Irawan's Scarlet Key — won on a quest that's a race against time. It
-isn't a combat scenario; you win it when she **joins the cell**, which records *"Dr. Irawan joined
-the cell."* Every number here is read straight from the campaign log.
+isn't a combat scenario; you win it when she **joins the cell**, which records _"Dr. Irawan joined
+the cell."_ Every number here is read straight from the campaign log.
 
 ## The quest, beat by beat
 

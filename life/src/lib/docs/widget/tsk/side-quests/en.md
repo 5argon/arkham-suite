@@ -6,7 +6,7 @@ off, or a count. A quest's block appears only once you have data for it.
 
 A courier run for a small chaos-bag reward.
 
-- **Picked up intel** — you took the intel (records *"the cell is delivering Foundation intel."*).
+- **Picked up intel** — you took the intel (records _"the cell is delivering Foundation intel."_).
 - **Delivered (+1 token)** — you completed the run, which **crosses that note off** and bumps a
   chaos token (per-difficulty hover).
 
@@ -14,7 +14,7 @@ A courier run for a small chaos-bag reward.
 
 A two-city déjà-vu for XP.
 
-- **Noticed a building** — the first building (records *"the cell appreciated the architecture."*).
+- **Noticed a building** — the first building (records _"the cell appreciated the architecture."_).
 - **Déjà vu (+2 XP)** — the second building completes it, **crossing that note off** (per-difficulty
   hover).
 
@@ -22,8 +22,8 @@ A two-city déjà-vu for XP.
 
 Free stops in San Francisco / Moscow that hand out intel (which also feeds Dead Heat and Dancing Mad).
 
-- **Amaranth intel** — *"the cell knows Amaranth's real name."*
-- **Desi intel** — *"the cell knows Desi's past."*
+- **Amaranth intel** — _"the cell knows Amaranth's real name."_
+- **Desi intel** — _"the cell knows Desi's past."_
 
 ## Ruses and Reclamation (stolen-Key search)
 

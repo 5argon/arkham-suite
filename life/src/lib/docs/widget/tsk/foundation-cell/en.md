@@ -4,8 +4,8 @@ decide the epilogue — Trust at least equal to Deception earns a **permanent po
 cell is **dismantled**.
 
 This is a different axis from **Tablet vs Elder Thing** (the chaos bag): a single choice can push one
-up and the other down — e.g. aiding the Claret Knight is a chaos-bag *Trust* act but a *Cell
-Deception* tally entry.
+up and the other down — e.g. aiding the Claret Knight is a chaos-bag _Trust_ act but a _Cell
+Deception_ tally entry.
 
 ## Counted automatically — from the log
 
@@ -25,7 +25,7 @@ final number.
 ## What counts on each side
 
 - **Foundation Trust:** the cell is assisting Agent Sirry · the cell told the truth to Taylor · Agent
-  Quinn has your back · the cell is delivering intel *(crossed off)*.
+  Quinn has your back · the cell is delivering intel _(crossed off)_.
 - **Cell Deception:** the cell hid the truth from Taylor · the cell is off-mission · the cell aided the
   knight · Ece trusts the cell · the cell made a deal with Thorne · Aliki is on your side · Desi is in
   your debt · Tuwile Masai is on your side.

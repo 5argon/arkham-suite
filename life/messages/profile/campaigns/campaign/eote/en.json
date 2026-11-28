@@ -25,13 +25,8 @@
 	"campaign_eote_item_never_camped": "Never camped here",
 	"campaign_eote_roster_killed": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "Killed in {count} plane crash",
 				"countPlural=other": "Killed in {count} plane crashes"
@@ -43,13 +38,8 @@
 	"campaign_eote_roster_demons_none": "Never confronted their demons",
 	"campaign_eote_roster_survived": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "Survived {count} expedition",
 				"countPlural=other": "Survived {count} expeditions"

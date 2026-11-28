@@ -8,13 +8,8 @@
 	"investigators_rank": "#{n}",
 	"investigators_decks_unit": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "deck",
 				"countPlural=other": "decks"
@@ -41,12 +36,8 @@
 	"investigators_col_ending": "Ending",
 	"investigators_stat": [
 		{
-			"declarations": [
-				"input stat"
-			],
-			"selectors": [
-				"stat"
-			],
+			"declarations": ["input stat"],
+			"selectors": ["stat"],
 			"match": {
 				"stat=willpower": "Willpower",
 				"stat=intellect": "Intellect",
@@ -62,14 +53,8 @@
 	"investigators_stat_note": "Averaged over your decks. The second figure is the gap to the average investigator.",
 	"investigators_roster_played": [
 		{
-			"declarations": [
-				"input count",
-				"input name",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "input name", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "{name}: {count} deck",
 				"countPlural=other": "{name}: {count} decks"
@@ -85,14 +70,8 @@
 	"investigators_sort_recent": "Recent",
 	"investigators_years_summary": [
 		{
-			"declarations": [
-				"input decks",
-				"input debuts",
-				"local decksPlural = decks: plural"
-			],
-			"selectors": [
-				"decksPlural"
-			],
+			"declarations": ["input decks", "input debuts", "local decksPlural = decks: plural"],
+			"selectors": ["decksPlural"],
 			"match": {
 				"decksPlural=one": "{decks} deck · {debuts} new",
 				"decksPlural=other": "{decks} decks · {debuts} new"
@@ -108,13 +87,8 @@
 	"investigators_fates_note": "Counts the endings that kill or madden every investigator.",
 	"investigators_partners_campaigns": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "{count} campaign",
 				"countPlural=other": "{count} campaigns"
@@ -134,12 +108,8 @@
 	"investigators_outcome_none": "No ending recorded",
 	"investigators_deck_parallel": [
 		{
-			"declarations": [
-				"input side"
-			],
-			"selectors": [
-				"side"
-			],
+			"declarations": ["input side"],
+			"selectors": ["side"],
 			"match": {
 				"side=front": "parallel front",
 				"side=back": "parallel back",
@@ -151,12 +121,8 @@
 	"investigators_deck_players": "{count}P",
 	"investigators_deck_fate": [
 		{
-			"declarations": [
-				"input fate"
-			],
-			"selectors": [
-				"fate"
-			],
+			"declarations": ["input fate"],
+			"selectors": ["fate"],
 			"match": {
 				"fate=killed": "Killed",
 				"fate=insane": "Insane",
@@ -167,13 +133,8 @@
 	"investigators_decks_empty": "No decks recorded yet.",
 	"investigators_decks_hidden": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "{count} more deck is in a campaign not shown on this profile.",
 				"countPlural=other": "{count} more decks are in campaigns not shown on this profile."
@@ -189,14 +150,8 @@
 	"investigators_affinity_main": "Main class",
 	"investigators_affinity_decks": [
 		{
-			"declarations": [
-				"input count",
-				"input percent",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "input percent", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "{count} deck · {percent} of all decks",
 				"countPlural=other": "{count} decks · {percent} of all decks"
@@ -212,13 +167,8 @@
 	"investigators_affinity_unplayed": "Not played yet:",
 	"investigators_specialty": [
 		{
-			"declarations": [
-				"input id",
-				"input cls"
-			],
-			"selectors": [
-				"id"
-			],
+			"declarations": ["input id", "input cls"],
+			"selectors": ["id"],
 			"match": {
 				"id=splash": "Splash cards",
 				"id=class": "{cls} cards",
@@ -275,13 +225,8 @@
 	"investigators_specialty_empty": "Nothing particular to show for this investigator yet.",
 	"investigators_decks_standalone": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "{count} more deck was played in a Standalone Archive.",
 				"countPlural=other": "{count} more decks were played in Standalone Archives."

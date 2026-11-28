@@ -126,12 +126,27 @@ const RULES = {
 	bless: has(/\[bless\]/),
 	curse: has(/\[curse\]/),
 	seal: any(has(/\bseals? /), has(/\bsealed\b/)),
-	doom: all(has(/\bdoom\b/), (c) => !/remove \d+ doom|removes? [a-z0-9 ]*doom/.test(textOf(c)) || /place \d+ doom|places? [a-z0-9 ]*doom|add \d+ doom/.test(textOf(c))),
+	doom: all(
+		has(/\bdoom\b/),
+		(c) =>
+			!/remove \d+ doom|removes? [a-z0-9 ]*doom/.test(textOf(c)) ||
+			/place \d+ doom|places? [a-z0-9 ]*doom|add \d+ doom/.test(textOf(c))
+	),
 	exile: has(/\bexile\b/),
 	oversucceed: has(/succeed(s|ed)? by/),
-	failure: any(has(/if (you|this|that) [a-z ]*fail/), has(/fail(s|ed)? by/), has(/when you (would )?fail/), has(/after you fail/), has(/(test|attack|investigation) fails/)),
+	failure: any(
+		has(/if (you|this|that) [a-z ]*fail/),
+		has(/fail(s|ed)? by/),
+		has(/when you (would )?fail/),
+		has(/after you fail/),
+		has(/(test|attack|investigation) fails/)
+	),
 	recursion: has(/discard pile/),
-	lowMoney: any(has(/(\d+|five) or fewer resources/), has(/no resources/), has(/you have 0 resources/)),
+	lowMoney: any(
+		has(/(\d+|five) or fewer resources/),
+		has(/no resources/),
+		has(/you have 0 resources/)
+	),
 	bigMoney: all(
 		any(
 			has(/(\d+|ten|five) or more resources/),
@@ -147,7 +162,11 @@ const RULES = {
 		has(/reveal (another|an additional|\d+)/),
 		has(/\[(skull|cultist|tablet|elder_thing|auto_fail|elder_sign)\]/)
 	),
-	topdeck: any(has(/top (\d+ |x )?cards? of (your|the encounter|an investigator's|any)/), has(/bottom of (your|the) /), has(/look at the top/)),
+	topdeck: any(
+		has(/top (\d+ |x )?cards? of (your|the encounter|an investigator's|any)/),
+		has(/bottom of (your|the) /),
+		has(/look at the top/)
+	),
 	parley: has(/\bparley\b/),
 	cancel: any(has(/\bcancel/), has(/\bignore/)),
 	healHorror: has(/heals? [^.]*horror/),
@@ -211,7 +230,9 @@ const TAGS = Object.keys(RULES);
 // Each card's tags as indices into `tags`, to keep the file small.
 const file = {
 	tags: TAGS,
-	cards: Object.fromEntries(Object.entries(out).map(([code, tags]) => [code, tags.map((t) => TAGS.indexOf(t))]))
+	cards: Object.fromEntries(
+		Object.entries(out).map(([code, tags]) => [code, tags.map((t) => TAGS.indexOf(t))])
+	)
 };
 writeFileSync(OUT, JSON.stringify(file));
 console.log(`${Object.keys(out).length} cards tagged, ${untagged.length} untagged → ${OUT}`);
@@ -222,5 +243,7 @@ if (process.argv.includes('--report')) {
 		const names = [...new Set(list.map(label))];
 		console.log(`\n## ${tag} — ${names.length}\n${names.join(' · ')}`);
 	}
-	console.log(`\n## untagged — ${untagged.length}\n${[...new Set(untagged.map(label))].join(' · ')}`);
+	console.log(
+		`\n## untagged — ${untagged.length}\n${[...new Set(untagged.map(label))].join(' · ')}`
+	);
 }
