@@ -788,6 +788,21 @@ export interface ReviewProductCard {
 	counts: ReviewCountsData;
 }
 
+/**
+ * A card to go to from the page of another card of its pack.
+ */
+export interface ReviewPackCard {
+	/**
+	 * Only what its square and the card line shown when hovering it need.
+	 */
+	card: Card;
+	/**
+	 * Its page: a reprint shares the page of the card it reprints.
+	 */
+	code: string;
+	counts: ReviewCountsData;
+}
+
 export interface ReviewLink {
 	href: string;
 	counts: ReviewCountsData;

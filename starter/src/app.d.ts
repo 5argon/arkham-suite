@@ -7,6 +7,13 @@ declare namespace App {
 		userid: string;
 	}
 
+	interface PageState {
+		/**
+		 * Arrived by `goSideways` from `$lib/navigation/go-sideways`, in place of the page before.
+		 */
+		sideways?: boolean;
+	}
+
 	// interface Platform {}
 
 	// interface Session {}

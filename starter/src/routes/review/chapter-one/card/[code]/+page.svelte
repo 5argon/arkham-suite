@@ -26,6 +26,9 @@
 			arkhamBuildUrl={data.arkhamBuildUrl}
 			arkhamdbReviewsUrl={data.arkhamdbReviewsUrl}
 			{card}
+			cardHref={chapterOneCardHref}
+			packCards={data.packCards}
+			packName={data.backParent.name}
 			text={data.text}
 		/>
 		<section class="min-w-0 flex-1">

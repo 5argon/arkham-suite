@@ -5,7 +5,8 @@ browser's: it follows where they came from and goes back through history, which 
 picked and where they scrolled, while a plain link would start a fresh visit. Where they came from
 belongs to the history entry, so it survives a reload and comes back with the browser's back and
 forward buttons. Otherwise it leads to the page it belongs to, such as a card's pack page, or else the page's parent, walking up to home,
-where it is the only page without one.
+where it is the only page without one. A page reached with `goSideways` keeps the back button of the
+page it replaced.
 Pages are named in `$lib/navigation/back-routes`.
 -->
 <script lang="ts">
@@ -63,6 +64,14 @@ Pages are named in `$lib/navigation/back-routes`.
 	afterNavigate((navigation) => {
 		// Landing on a page and moving through history leave it to the snapshot of that entry.
 		if (navigation.type === 'enter' || navigation.type === 'popstate') return;
+		// A page reached sideways took the place of the one before, so it leads where that one did,
+		// unless that is the page itself.
+		if (page.state.sideways) {
+			if (navigation.to !== null && cameFrom?.href === addressOf(navigation.to.url)) {
+				cameFrom = null;
+			}
+			return;
+		}
 		// The first navigation of a client-rendered page has a `from` with no url, despite its type.
 		const isSamePage = navigation.from?.url?.pathname === navigation.to?.url.pathname;
 		cameFrom = isSamePage ? null : leaving;

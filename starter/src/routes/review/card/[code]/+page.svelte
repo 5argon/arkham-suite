@@ -102,6 +102,9 @@
 			arkhamBuildUrl={data.arkhamBuildUrl}
 			arkhamdbReviewsUrl={data.arkhamdbReviewsUrl}
 			{card}
+			cardHref={reviewCardHref}
+			packCards={data.packCards}
+			packName={data.backParent.name}
 			text={data.text}
 		/>
 

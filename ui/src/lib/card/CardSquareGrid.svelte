@@ -13,6 +13,7 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 	import { BorderedContainer } from '../container/index.js';
 	import { createTooltipState } from '../utility/tooltip-state.svelte.js';
 	import type { Snippet } from 'svelte';
+	import clsx from 'clsx';
 
 	interface Prop {
 		groups: RecursivelyGroupedCardItem[];
@@ -24,6 +25,14 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 		 * Makes each card a link, instead of something to click on.
 		 */
 		cardHref?: (item: CardItem) => string;
+		/**
+		 * Called when a card link is pressed, before it goes anywhere, so it can go another way.
+		 */
+		onLinkClick?: (event: MouseEvent, item: CardItem) => void;
+		/**
+		 * Marks the card of the page they're on.
+		 */
+		isCurrent?: (item: CardItem) => boolean;
 		/**
 		 * Shown under each card.
 		 */
@@ -43,6 +52,8 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 		languageCode,
 		onClick,
 		cardHref,
+		onLinkClick,
+		isCurrent,
 		cardFooter,
 		magnifiedAside,
 		showIconCount
@@ -76,12 +87,18 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 {#snippet cardRender(item: CardItem)}
 	<div class={showIconCount ? 'flex flex-col items-center' : undefined}>
 		{#if cardHref}
+			{@const current = isCurrent?.(item) ?? false}
 			<!-- eslint-disable svelte/no-navigation-without-resolve -->
 			<a
 				href={cardHref(item)}
+				aria-current={current ? 'page' : undefined}
+				onclick={(e) => onLinkClick?.(e, item)}
 				onmouseenter={(e) => tooltip.show({ card: item.card, quantity: item.quantity }, e)}
 				onmouseleave={tooltip.hide}
-				class="block cursor-pointer hover:brightness-120"
+				class={clsx(
+					'block cursor-pointer hover:brightness-120',
+					current && 'outline-primary-600 dark:outline-primary-300 outline-2 outline-offset-1'
+				)}
 			>
 				{@render cardSquare(item)}
 			</a>
