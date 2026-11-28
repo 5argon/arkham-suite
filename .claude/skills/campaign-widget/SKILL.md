@@ -137,6 +137,12 @@ Import primitives from `$lib/components/profile/_primitives` (a barrel).
 | A win/loss face | `OutcomeFace` | |
 | Chaos tokens | `ColoredChaosToken`, `TokenCoinRow` | |
 | Two-sided spines (PtC Doubt/Conviction, TCU Lodge/Coven) | `SignatureRunsTable`, `TwoSidedChain`, `TwoSidedSourceTable` (campaigns/campaign/) | |
+| Labelled horizontal bars on one scale | `BarList` | Rows `{id, label, value, max?, text?, tone?, detail?, href?}`; `tone` is a card class, `icon` snippet before the label. Usage out of a total, shares, averages. |
+| Vertical columns (a curve, a spread by level) | `ColumnChart` | `columns {id, label, value, text?, detail?}`. |
+| One bar split into shares with a legend | `ShareBar` | `segments {id, label, value, tone? \| fill?, href?}`. |
+| A radar of shares, with a dashed reference shape | `RadarChart` | `axes {id, label, value 0–1, reference?, detail?}`. |
+| An investigator's square portrait in their class colour | `InvestigatorPortrait` | `code`, `href`, `size`, `dim`, `badge`, `marked` (a corner dot). |
+| A card class's colours | `classTone(cls)` | `{fill, text, border, tint, stripe}` class strings; never build a class name from a string. |
 | A tooltip no primitive covers | `HoverTipState` + `HoverTip` | `tip.show(title, detail \| detail[], e)`, `onmouseleave={tip.hide}`, then `<HoverTip {tip} />` once. |
 | The log-only placeholder | `NonLogPlaceholder` | Rendered by the framework for `nonLog: 'full'` widgets. |
 
@@ -172,6 +178,31 @@ is a widget page too, keyed by `standaloneKey(catalogue, scenario)` (`side.ttn`)
   `profile-widgets.ts` `STANDALONE_MODULES`; renderers via `standaloneRenderers(key, {...})` in
   `components/profile/standalones/standalone/<id>/index.ts`; strings in
   `messages/profile/standalones/standalone/<id>/`. Components take the same `{ blob, ctx }`.
+
+## Player Cards and Investigators pages
+
+These pages read decks, not logs. Their data is the deck career:
+
+- `campaign/decks/deck-career.ts` scans every deck chain in the cards segment: one `DeckEntry` per
+  deck, `cardStats` per canonical card (`decks`, `bought`, `cut`, `eligible`), and what each
+  investigator's decks ran. `deck-history.ts` joins it at assembly with each campaign's date, listing,
+  outcome and fate, into `deckHistory`, `investigatorCareers` and `deckCareer`.
+- Count a card under `canonCardCode` and an investigator under `canonInvestigator`
+  (`card-identity.ts`), so reprints and parallels never split a count.
+- The bundled card data has no card text. Roles (fight, clue, …) and themes (bless, seal, cancel, …)
+  come from `life/scripts/card-roles.mjs`, which reads the full text in `cards-json/pack` and writes
+  `src/lib/data/card-roles.json`; `yarn card-roles` regenerates it. Read them with `cardTags` and
+  `cardRoleIndices` (`card-roles.ts`).
+- A widget narrows to its page through `scopeOf(c)` in `shared-renderers.ts`: every deck, a class
+  (`classFilter`) or one investigator (`c.investigator`, on `/investigators/<name-slug>`). Slices come
+  from `deck-views.ts` (`scopedSums`, `scopedCareers`, `scopedDecks`) and `card-views.ts`
+  (`rankedCards`, `topBy`, `loadout`, `traitUsage`).
+- Deck archetypes are rules in `archetypes.ts` (a theme with a copy threshold, or a type share); an
+  investigator's specialties are rows in `specialties.ts` (`BY_INVESTIGATOR`), written from the
+  investigator's ability. Both need a title in `messages/profile/cards` or
+  `messages/profile/investigators` (`decks_archetype`, `investigators_specialty`).
+- A decklist is optional: a deck recorded with only its investigator still counts as a deck. Widgets
+  that read lists say how many lists they read and show `decks_no_lists` when there are none.
 
 ## Log-only mode
 

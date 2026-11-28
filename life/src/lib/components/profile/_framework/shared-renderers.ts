@@ -112,6 +112,7 @@ import InvestigatorCardsView from '../investigators/detail/InvestigatorCardsView
 import InvestigatorDecksView from '../investigators/detail/InvestigatorDecksView.svelte';
 import InvestigatorHeaderView from '../investigators/detail/InvestigatorHeaderView.svelte';
 import InvestigatorSpecialtiesView from '../investigators/detail/InvestigatorSpecialtiesView.svelte';
+import InvestigatorWeaknessesView from '../investigators/detail/InvestigatorWeaknessesView.svelte';
 
 const count = (c: RenderContext, fallback: number) =>
 	typeof c.slot.config?.count === 'number' ? c.slot.config.count : fallback;
@@ -238,7 +239,7 @@ const cardTraits = widget(CardTraitsView, (c) => ({ ranks: ranksOf(c), tone: c.c
 
 /** An investigator's own list of cards (favourites, purchases, weaknesses). */
 const investigatorCards = (
-	pick: 'cards' | 'bought' | 'weaknesses',
+	pick: 'cards' | 'bought',
 	empty: () => string
 ): WidgetRenderer =>
 	widget(InvestigatorCardsView, (c) => {
@@ -514,7 +515,10 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	}),
 	investigatorFavoriteCards: investigatorCards('cards', m.investigators_cards_empty),
 	investigatorPurchases: investigatorCards('bought', m.cards_purchases_empty),
-	investigatorWeaknesses: investigatorCards('weaknesses', m.investigators_weaknesses_empty)
+	investigatorWeaknesses: widget(InvestigatorWeaknessesView, (c) => {
+		const career = c.payload.investigatorCareers.find((i) => i.code === c.investigator);
+		return { weaknesses: career?.weaknesses ?? [], decks: career?.decks ?? 0 };
+	})
 };
 
 /** Whether the subject owns the product a reward card comes in: a locked reward from a product they

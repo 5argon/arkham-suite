@@ -3,7 +3,8 @@
 	import { BorderedContainer } from '@5argon/arkham-life-ui';
 	import type { CardCode, Product } from '@5argon/arkham-kohaku';
 	import { topCards } from '$lib/campaign/utils/card-filters';
-	import { CardScanWall } from '$lib/components/profile/_primitives';
+	import { CardScanWall, WidgetEmpty } from '$lib/components/profile/_primitives';
+	import * as m from '$lib/paraglide/messages.js';
 
 	let {
 		cardUsage,
@@ -24,4 +25,6 @@
 	<BorderedContainer>
 		<CardScanWall items={top} cols={5} />
 	</BorderedContainer>
+{:else}
+	<WidgetEmpty>{m.cards_none_run()}</WidgetEmpty>
 {/if}

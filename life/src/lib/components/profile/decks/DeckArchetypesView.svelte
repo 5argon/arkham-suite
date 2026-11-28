@@ -43,8 +43,10 @@
 {#if !lists}
 	<WidgetEmpty>{m.decks_no_lists()}</WidgetEmpty>
 {:else if tiles.length}
+	<!-- A few met archetypes sit centred; the whole catalogue fills a grid. -->
 	<LitTileGrid
 		{tiles}
+		layout={showUnmet ? 'grid' : 'flex'}
 		colsClass="grid-cols-3 @sm:grid-cols-4 @xl:grid-cols-6 @3xl:grid-cols-9"
 	/>
 	<WidgetNote>{m.decks_archetypes_note({ count: lists })}</WidgetNote>

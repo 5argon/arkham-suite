@@ -197,6 +197,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	def('deckIcons', m.framework_label_deck_icons, ['cardsSkill', 'cardsHome'], 'cardsSkill'),
 
 	def('deckPlaystyle', m.framework_label_deck_playstyle, DECK_PAGES, 'cardsHome', {
+		...wide,
 		classLabel: m.framework_label_deck_playstyle_class
 	}),
 	def('deckShape', m.framework_label_deck_shape, DECK_PAGES, 'cardsHome', {
@@ -301,5 +302,5 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	def('investigatorSpecialties', m.framework_label_investigator_specialties, ['investigatorDetail'], 'investigatorDetail', wide),
 	def('investigatorFavoriteCards', m.framework_label_investigator_favorite_cards, ['investigatorDetail'], 'investigatorDetail'),
 	def('investigatorPurchases', m.framework_label_investigator_purchases, ['investigatorDetail'], 'investigatorDetail'),
-	def('investigatorWeaknesses', m.framework_label_investigator_weaknesses, ['investigatorDetail'], 'investigatorDetail')
+	def('investigatorWeaknesses', m.framework_label_investigator_weaknesses, ['investigatorDetail'], 'investigatorDetail', wide)
 ];

@@ -80,7 +80,7 @@
 
 {#snippet row(c: ClassAffinity, isMain: boolean)}
 	{@const tone = classTone(c.cls)}
-	<div class="{tone.border} {isMain ? tone.tint : ''} border-primary-200 dark:border-primary-700 rounded-lg border border-l-4 {isMain ? 'p-4' : 'p-3'}">
+	<div class="{tone.stripe} {isMain ? tone.tint : ''} border-primary-200 dark:border-primary-700 rounded-lg border border-l-4 {isMain ? 'p-4' : 'p-3'}">
 		<div class="grid grid-cols-1 items-center gap-x-8 gap-y-3 @2xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
 			<div class="space-y-2">
 				<div>
