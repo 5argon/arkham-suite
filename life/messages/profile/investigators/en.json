@@ -272,5 +272,20 @@
 		}
 	],
 	"investigators_specialty_decks": "{count} of {total} decks",
-	"investigators_specialty_empty": "Nothing particular to show for this investigator yet."
+	"investigators_specialty_empty": "Nothing particular to show for this investigator yet.",
+	"investigators_decks_standalone": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} more deck was played in a Standalone Archive.",
+				"countPlural=other": "{count} more decks were played in Standalone Archives."
+			}
+		}
+	]
 }

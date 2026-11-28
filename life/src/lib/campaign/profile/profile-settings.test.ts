@@ -229,6 +229,15 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		expect(sharedWidgetsForPane('cardClassDetail').map((w) => w.id)).toContain('specialistCards');
 	});
 
+	it('every widget of a deck page needs decks, so Log-only mode replaces it', () => {
+		for (const pane of DECK_PANES)
+			for (const w of sharedWidgetsForPane(pane))
+				if (DECK_PANES.some((p) => p === w.primaryPane))
+					expect(w.nonLog, `${w.id} on ${pane}`).toBe('full');
+		// A campaign widget offered on the home page is not one of them.
+		expect(sharedWidgetsForPane('home').find((w) => w.id === 'clearGrid')?.nonLog).toBeUndefined();
+	});
+
 	it('an investigator page offers the investigator widgets, the home page does not', () => {
 		const detail = sharedWidgetsForPane('investigatorDetail').map((w) => w.id);
 		expect(detail).toEqual(

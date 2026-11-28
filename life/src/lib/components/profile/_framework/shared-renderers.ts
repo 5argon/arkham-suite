@@ -9,13 +9,15 @@ import { STANDALONE_RULES } from '$lib/campaign/standalones/rules-registry';
 import type { Challenge, ChallengeBlob } from '$lib/campaign/standalones/side/challenges';
 import { cardByCode } from '$lib/card-data';
 import { trackedTierList } from '$lib/campaign/records/tracking';
+import { buildableArchetypes } from '$lib/campaign/decks/archetypes';
 import {
 	insightRows,
 	isExceptional,
 	isLevel5,
 	isPermanent,
 	isResearched,
-	isSkillCard
+	isSkillCard,
+	ownedPlayerCards
 } from '$lib/campaign/utils/card-filters';
 import type { ClearGridRow } from '$lib/campaign/outcomes/clear-status';
 import { playedCampaignList, playedFamiliesFrom } from '$lib/campaign/profile/profile-slugs';
@@ -77,7 +79,8 @@ import {
 } from '$lib/campaign/decks/deck-views';
 import {
 	classAffinities,
-	ownedInvestigators,
+	investigatorRoster,
+	playedOf,
 	statAverages
 } from '$lib/campaign/decks/investigator-views';
 import { cardTags } from '$lib/campaign/decks/card-roles';
@@ -215,6 +218,21 @@ const scopeOf = (c: RenderContext): DeckScope => ({
 	investigator: c.investigator
 });
 const isScoped = (c: RenderContext): boolean => !!scopeOf(c).cls || !!scopeOf(c).investigator;
+
+/** The investigator roster of the widget's page: owned or played, of the page's class. */
+const rosterOf = (c: RenderContext) =>
+	investigatorRoster(
+		c.payload.settings.ownedProducts,
+		scopeOf(c).cls,
+		c.payload.investigatorCareers
+	);
+
+/** The basic weaknesses there are to draw: owned or drawn. */
+const weaknessPool = (c: RenderContext) =>
+	basicWeaknessPool(
+		c.payload.settings.ownedProducts,
+		c.payload.weaknessDraws.map((w) => w.code)
+	);
 
 /** The cards the decks ran, narrowed to the page's card class and the widget's card type. */
 const ranksOf = (c: RenderContext, type: CardTypeFilter | null = c.def.variantType ?? null) =>
@@ -419,14 +437,11 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	xpSpending: widget(XpSpendingView, (c) => ({ sums: c.payload.deckCareer, ranks: ranksOf(c) })),
 	basicWeaknesses: widget(
 		BasicWeaknessesView,
-		(c) => ({
-			pool: basicWeaknessPool(c.payload.settings.ownedProducts),
-			draws: c.payload.weaknessDraws
-		}),
+		(c) => ({ pool: weaknessPool(c), draws: c.payload.weaknessDraws }),
 		(c) =>
 			m.framework_title_basic_weaknesses({
 				drawn: c.payload.weaknessDraws.length,
-				total: basicWeaknessPool(c.payload.settings.ownedProducts).length
+				total: weaknessPool(c).length
 			})
 	),
 	campaignCards: widget(CampaignCardsView, (c) => ({ cards: c.payload.campaignCards })),
@@ -451,18 +466,26 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	deckShape: widget(DeckShapeView, (c) => ({ totals: scopedSums(c.payload, scopeOf(c)).totals })),
 	deckArchetypes: widget(DeckArchetypesView, (c) => {
 		const sums = scopedSums(c.payload, scopeOf(c));
-		return { archetypes: sums.archetypes, lists: sums.totals.lists, showUnmet: !c.investigator };
+		return {
+			archetypes: sums.archetypes,
+			lists: sums.totals.lists,
+			unmet: c.investigator
+				? null
+				: buildableArchetypes(ownedPlayerCards(c.payload.settings.ownedProducts, null))
+		};
 	}),
+	// A deck is named only when its campaign is listed on the profile.
 	deckRecords: widget(DeckRecordsView, (c) => ({
-		lines: deckRecordLines(scopedDecks(c.payload, scopeOf(c)))
+		lines: deckRecordLines(scopedDecks(c.payload, scopeOf(c)).filter((d) => d.campaign))
 	})),
 
 	investigatorCareer: widget(InvestigatorCareerView, (c) => {
 		const scope = scopeOf(c);
+		const roster = rosterOf(c);
 		return {
 			sums: scopedSums(c.payload, scope),
-			played: scopedCareers(c.payload, scope).length,
-			roster: ownedInvestigators(c.payload.settings.ownedProducts, scope.cls).length,
+			played: playedOf(roster, c.payload.investigatorCareers),
+			roster: roster.length,
 			classes: scope.cls ? null : c.payload.deckCareer.classes
 		};
 	}),
@@ -476,13 +499,10 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		return { classes: cls ? all.filter((a) => a.cls === cls) : all, lead: !cls };
 	}),
 	investigatorSkills: widget(InvestigatorSkillsView, (c) => ({
-		averages: statAverages(
-			scopedCareers(c.payload, scopeOf(c)),
-			ownedInvestigators(c.payload.settings.ownedProducts, scopeOf(c).cls)
-		)
+		averages: statAverages(scopedCareers(c.payload, scopeOf(c)), rosterOf(c))
 	})),
 	investigatorRoster: widget(InvestigatorRosterView, (c) => ({
-		roster: ownedInvestigators(c.payload.settings.ownedProducts, scopeOf(c).cls),
+		roster: rosterOf(c),
 		careers: c.payload.investigatorCareers
 	})),
 	investigatorTable: widget(InvestigatorTableView, (c) => ({

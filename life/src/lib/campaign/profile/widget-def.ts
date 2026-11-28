@@ -1,5 +1,5 @@
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
-import type { PaneId, ProfileRow } from './profile-settings';
+import type { PaneId, ProfileRow, SharedPaneId } from './profile-settings';
 
 /** An option the layout editor offers for a placed widget, stored in the slot's `config`. */
 export type WidgetConfigOption =
@@ -37,6 +37,21 @@ export interface WidgetDef {
 	nonLog?: 'full' | 'partial';
 	config?: WidgetConfigOption[];
 }
+
+/** The Player Cards and Investigators pages: everything on them is read from decks. */
+export const DECK_PANES: readonly SharedPaneId[] = [
+	'cardsHome',
+	'cardClassDetail',
+	'cardsCore',
+	'cardsAsset',
+	'cardsEvent',
+	'cardsSkill',
+	'cardsKeywords',
+	'cardsLevels',
+	'investigatorsHome',
+	'investigatorClassDetail',
+	'investigatorDetail'
+];
 
 export const full = (id: string): ProfileRow => ({ kind: 'full', slot: { id } });
 

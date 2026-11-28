@@ -1,18 +1,26 @@
 /** Widgets that are not tied to one campaign, in picker order. */
 import * as m from '$lib/paraglide/messages.js';
 import type { PaneId } from '../profile-settings';
-import type { WidgetConfigOption, WidgetDef } from '../widget-def';
+import { DECK_PANES, type WidgetConfigOption, type WidgetDef } from '../widget-def';
 
 const PLAYER_CLASSES = ['guardian', 'seeker', 'rogue', 'mystic', 'survivor', 'neutral'];
 const className = (cls: string) => m.shared_class({ class: cls });
 
+/** A widget of the Player Cards and Investigators pages reads decks, which Log-only mode hides. */
 const def = (
 	id: string,
 	label: () => string,
 	panes: PaneId[],
 	primaryPane: PaneId,
 	rest: Partial<WidgetDef> = {}
-): WidgetDef => ({ id, label, panes, primaryPane, ...rest });
+): WidgetDef => ({
+	id,
+	label,
+	panes,
+	primaryPane,
+	...((DECK_PANES as readonly PaneId[]).includes(primaryPane) ? { nonLog: 'full' as const } : {}),
+	...rest
+});
 
 const CARD_PAGES: PaneId[] = ['cardsHome', 'cardClassDetail'];
 const INVESTIGATOR_PAGES: PaneId[] = ['investigatorsHome', 'investigatorClassDetail'];

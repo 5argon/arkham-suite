@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { cardByCode } from '$lib/card-data';
-import type { DeckEntry, InvestigatorDecks } from '$lib/profile/profile-types';
-import { DECK_ARCHETYPES, archetypesOf } from './archetypes';
+import { Product } from '@5argon/arkham-kohaku';
+import { getAllCards } from '$lib/card-data';
+import type { DeckEntry, InvestigatorCareer, InvestigatorDecks } from '$lib/profile/profile-types';
+import { DECK_ARCHETYPES, archetypesOf, buildableArchetypes } from './archetypes';
 import { canonCardCode, canonInvestigator, investigatorIdentities } from './card-identity';
 import { CARD_ROLES, cardRoleIndices, cardTags } from './card-roles';
+import { basicWeaknessPool } from './card-views';
 import { deckCareerAccumulator, emptyDeckTotals, type DeckInput } from './deck-career';
 import { buildDeckHistory, winRate } from './deck-history';
 import { parseDeckVersions } from './deck-versions';
+import { investigatorRoster, playedOf } from './investigator-views';
 import { SPECIALTY_INVESTIGATORS } from './specialties';
 
 const roles = (code: string) => cardRoleIndices(code).map((i) => CARD_ROLES[i]);
@@ -304,5 +308,53 @@ describe('deck history', () => {
 		]);
 		expect(c.archetypes).toEqual([{ id: 'melee', decks: 1, investigators: ['01001'] }]);
 		expect(winRate(history.investigatorCareers[1].record)).toBeNull();
+	});
+});
+
+describe('owned products never leave a blank to fill', () => {
+	const owned = [Product.RevisedCoreSet];
+	const career = (code: string) => ({ code }) as InvestigatorCareer;
+	const names = (codes: { name: string }[]) => codes.map((c) => c.name);
+
+	it('the roster holds the owned investigators, plus any played from elsewhere', () => {
+		const none = investigatorRoster(owned, null, []);
+		expect(names(none)).toContain('Roland Banks');
+		expect(names(none)).not.toContain('Zoey Samaras');
+
+		// Zoey (Dunwich) was played with a borrowed deck: she is on the roster, as played.
+		const played = [career('02001')];
+		const roster = investigatorRoster(owned, null, played);
+		expect(roster).toHaveLength(none.length + 1);
+		expect(playedOf(roster, played)).toBe(1);
+		expect(names(investigatorRoster(owned, 'guardian', played))).toEqual(
+			expect.arrayContaining(['Roland Banks', 'Zoey Samaras'])
+		);
+	});
+
+	it('owning everything lists every investigator', () => {
+		expect(investigatorRoster(null, null, []).length).toBeGreaterThan(
+			investigatorRoster(owned, null, []).length
+		);
+	});
+
+	it('the weakness pool holds the owned basic weaknesses, plus any drawn from elsewhere', () => {
+		const pool = basicWeaknessPool(owned);
+		expect(names(pool)).toContain('Amnesia');
+		expect(names(pool)).not.toContain('Chronophobia'); // Dunwich
+		const withDrawn = basicWeaknessPool(owned, ['02039']);
+		expect(names(withDrawn)).toContain('Chronophobia');
+		expect(withDrawn).toHaveLength(pool.length + 1);
+	});
+
+	it('an archetype built from unowned cards is not offered', () => {
+		const collection = (products: Product[]) =>
+			getAllCards().filter((c) => products.includes(c.product));
+		const core = buildableArchetypes(collection(owned));
+		expect(core.has('melee')).toBe(true);
+		expect(core.has('events')).toBe(true); // any collection can build it
+		expect(core.has('bless')).toBe(false); // bless tokens came with The Innsmouth Conspiracy
+		expect(
+			buildableArchetypes(collection([Product.TheInnsmouthConspiracyInvestigatorExpansion])).has('bless')
+		).toBe(true);
 	});
 });

@@ -12,7 +12,9 @@ import {
 	isStandaloneKey,
 	standaloneDetailWidgetIds
 } from './profile-widgets';
-import { full, split } from './widget-def';
+import { DECK_PANES, full, split } from './widget-def';
+
+export { DECK_PANES };
 
 const PRODUCT_VALUES = new Set<string>(Object.values(Product));
 
@@ -63,10 +65,6 @@ export const SHARED_PANES: readonly SharedPaneId[] = [
 	'investigatorDetail'
 ];
 
-/** The deck-derived Player Cards and Investigators pages. */
-export const DECK_PANES: readonly SharedPaneId[] = SHARED_PANES.filter(
-	(pane) => pane !== 'home' && pane !== 'campaignsHome'
-);
 
 export interface WidgetSlot {
 	id: string;

@@ -17,7 +17,8 @@
 
 	// A deck of a campaign that is not listed on the profile stays out of the list, not out of the sums.
 	const listed = $derived(decks.filter((d) => d.campaign));
-	const hidden = $derived(decks.length - listed.length);
+	const standalone = $derived(decks.filter((d) => d.standalone).length);
+	const hidden = $derived(decks.length - listed.length - standalone);
 	const number = `${widgetTableCell} text-right tabular-nums text-black dark:text-white`;
 
 	const OUTCOME = {
@@ -88,4 +89,7 @@
 {/if}
 {#if hidden > 0}
 	<p class="text-primary-500 mt-2 text-xs">{m.investigators_decks_hidden({ count: hidden })}</p>
+{/if}
+{#if standalone > 0}
+	<p class="text-primary-500 mt-2 text-xs">{m.investigators_decks_standalone({ count: standalone })}</p>
 {/if}

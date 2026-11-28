@@ -144,9 +144,10 @@ export function productUsage(
 	return [...by.values()].sort((a, b) => b.total - a.total);
 }
 
-/** Every basic weakness there is to draw from the owned products, one per card, by card number. */
-export function basicWeaknessPool(ownedProducts: Product[] | null): Card[] {
-	const codes = new Set<CardCode>();
+/** Every basic weakness there is to draw, one per card, by card number: those of the owned products,
+ *  so an unowned one is never a blank to fill, plus any the decks drew anyway. */
+export function basicWeaknessPool(ownedProducts: Product[] | null, drawn: CardCode[] = []): Card[] {
+	const codes = new Set<CardCode>(drawn);
 	for (const c of getAllCards()) {
 		if (c.subtypeCode !== 'basicweakness' || c.quantity > 10) continue;
 		if (isCardOwned(c.product, ownedProducts)) codes.add(canonCardCode(c.code));

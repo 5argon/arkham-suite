@@ -9,18 +9,19 @@
 	let {
 		archetypes,
 		lists,
-		showUnmet = true
+		unmet = null
 	}: {
 		archetypes: ArchetypeCount[];
 		/** Decklists the archetypes were read from. */
 		lists: number;
-		/** Also show, greyed out, the archetypes no deck met. */
-		showUnmet?: boolean;
+		/** Ids of the archetypes to show greyed out when no deck met them: those the owned products
+		 *  can build. Null shows only the met ones. */
+		unmet?: Set<string> | null;
 	} = $props();
 
 	const met = $derived(new Map(archetypes.map((a) => [a.id, a])));
 	const tiles = $derived(
-		DECK_ARCHETYPES.filter((a) => showUnmet || met.has(a.id))
+		DECK_ARCHETYPES.filter((a) => met.has(a.id) || unmet?.has(a.id))
 			// Met archetypes first, most decks first; the rest keep the catalogue order.
 			.map((a, i) => ({ a, i, decks: met.get(a.id)?.decks ?? 0 }))
 			.sort((x, y) => y.decks - x.decks || x.i - y.i)
@@ -46,7 +47,7 @@
 	<!-- A few met archetypes sit centred; the whole catalogue fills a grid. -->
 	<LitTileGrid
 		{tiles}
-		layout={showUnmet ? 'grid' : 'flex'}
+		layout={unmet ? 'grid' : 'flex'}
 		colsClass="grid-cols-3 @sm:grid-cols-4 @xl:grid-cols-6 @3xl:grid-cols-9"
 	/>
 	<WidgetNote>{m.decks_archetypes_note({ count: lists })}</WidgetNote>

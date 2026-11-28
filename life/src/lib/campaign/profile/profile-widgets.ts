@@ -2,6 +2,7 @@
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import type { PaneId, ProfileRow } from './profile-settings';
 import {
+	DECK_PANES,
 	full,
 	type CampaignWidgetModule,
 	type StandaloneWidgetModule,
@@ -65,19 +66,7 @@ export function isFullWidth(id: string): boolean {
 	return !!WIDGET_BY_ID[id]?.fullWidth;
 }
 
-const DECK_CATEGORY_PANES = new Set<PaneId>([
-	'cardsHome',
-	'cardClassDetail',
-	'cardsCore',
-	'cardsAsset',
-	'cardsEvent',
-	'cardsSkill',
-	'cardsKeywords',
-	'cardsLevels',
-	'investigatorsHome',
-	'investigatorClassDetail',
-	'investigatorDetail'
-]);
+const DECK_CATEGORY_PANES = new Set<PaneId>(DECK_PANES);
 
 /** Belongs to the deck-derived Cards / Investigators categories, which "campaign categories only"
  *  hides wherever the widget is placed. */

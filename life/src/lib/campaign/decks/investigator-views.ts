@@ -14,24 +14,27 @@ function printingProducts(): Map<CardCode, Product[]> {
 	));
 }
 
-/** The investigators there are to play: one per investigator, owned in any printing, optionally of
- *  one class. */
-export function ownedInvestigators(ownedProducts: Product[] | null, cls: string | null): Card[] {
+/** The investigator roster: one per investigator, optionally of one class. An investigator is on it
+ *  when a printing is owned, so one from a product the subject doesn't own is never a blank to fill,
+ *  or when the subject played them anyway (a borrowed deck). */
+export function investigatorRoster(
+	ownedProducts: Product[] | null,
+	cls: string | null,
+	careers: InvestigatorCareer[]
+): Card[] {
+	const played = new Set(careers.map((c) => c.code));
 	return investigatorIdentities().filter(
 		(c) =>
 			(!cls || investigatorClass(c.code) === cls) &&
-			(printingProducts().get(c.code) ?? []).some((p) => isCardOwned(p, ownedProducts))
+			(played.has(c.code) ||
+				(printingProducts().get(c.code) ?? []).some((p) => isCardOwned(p, ownedProducts)))
 	);
 }
 
-/** Class → how many investigators there are to play. */
-export function rosterByClass(ownedProducts: Product[] | null): Record<string, number> {
-	const out: Record<string, number> = {};
-	for (const c of ownedInvestigators(ownedProducts, null)) {
-		const cls = investigatorClass(c.code);
-		out[cls] = (out[cls] ?? 0) + 1;
-	}
-	return out;
+/** How many of a roster the subject has played. */
+export function playedOf(roster: Card[], careers: InvestigatorCareer[]): number {
+	const played = new Set(careers.map((c) => c.code));
+	return roster.filter((c) => played.has(c.code)).length;
 }
 
 export const INVESTIGATOR_STATS = [
@@ -84,7 +87,7 @@ export interface ClassAffinity {
 	decks: number;
 	/** 0–1 of every deck. */
 	share: number;
-	/** Investigators of the class played, out of those there are to play. */
+	/** Investigators of the class played, out of the class's roster (`investigatorRoster`). */
 	played: number;
 	roster: number;
 	/** Player cards of the class ever run, out of those owned. */
@@ -101,18 +104,18 @@ export function classAffinities(
 	p: Pick<ProfilePayload, 'deckCareer' | 'investigatorCareers' | 'cardUsage' | 'settings'>
 ): ClassAffinity[] {
 	const owned = p.settings.ownedProducts;
-	const roster = rosterByClass(owned);
 	return Object.values(CardClass)
 		.map((cls, order) => {
 			const career = p.deckCareer.classes.find((c) => c.cls === cls);
 			const cards = cardInsights(p.cardUsage, owned, cls);
+			const roster = investigatorRoster(owned, cls, p.investigatorCareers);
 			return {
 				order,
 				cls: cls as string,
 				decks: career?.decks ?? 0,
 				share: career && p.deckCareer.decks ? career.decks / p.deckCareer.decks : 0,
-				played: career?.investigators ?? 0,
-				roster: Math.max(roster[cls] ?? 0, career?.investigators ?? 0),
+				played: playedOf(roster, p.investigatorCareers),
+				roster: roster.length,
 				cardsPlayed: cards.played,
 				cardsOwned: cards.total,
 				record: career?.record ?? emptyPlayRecord(),
