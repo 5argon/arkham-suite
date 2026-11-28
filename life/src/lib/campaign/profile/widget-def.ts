@@ -13,6 +13,8 @@ export interface WidgetDef {
 	classLabel?: (a: { cls: string }) => string;
 	/** A per-class variant's fixed class (the `_guardian` in `favoriteCard_guardian`). */
 	variantClass?: string;
+	/** A per-type variant's fixed card type (`cardTopAssets`). */
+	variantType?: 'asset' | 'event' | 'skill';
 	/** Panes the picker offers it on. */
 	panes: PaneId[];
 	primaryPane: PaneId;

@@ -138,7 +138,7 @@ function payload(): ProfilePayload {
 			totals: { lists: 0, size: 0, roles: [], types: [0, 0, 0], costs: [], levels: [], icons: [0, 0, 0, 0, 0] },
 		},
 		playedCardCodes: ['01087'],
-		settings: { v: 4, ownedProducts: null, trackedTiers: [], trackedCampaignGroups: [], hideUntrackedDifficultyAchievements: true, defaultArchiveDisplayInProfile: 'visible', panes: {} as never, campaigns: {}, standalones: {} },
+		settings: { v: 5, ownedProducts: null, trackedTiers: [], trackedCampaignGroups: [], hideUntrackedDifficultyAchievements: true, defaultArchiveDisplayInProfile: 'visible', panes: {} as never, campaigns: {}, standalones: {} },
 	};
 }
 

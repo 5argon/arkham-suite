@@ -4,11 +4,13 @@
 import { CardClass, type CardCode } from '@5argon/arkham-kohaku';
 import type { TraumaEvent } from '$lib/campaign/outcomes/trauma';
 import type {
+	ArchetypeCount,
 	CareerYear,
 	ClassCareer,
 	DeckCareer,
 	DeckEntry,
 	DeckHistoryEntry,
+	DeckSums,
 	InvestigatorCareer,
 	InvestigatorDecks,
 	PlayOutcome,
@@ -17,7 +19,7 @@ import type {
 } from '$lib/profile/profile-types';
 import { bumpTally, emptyTally } from '../utils/tally';
 import { DECK_ARCHETYPES } from './archetypes';
-import { addDeckTotals, emptyDeckTotals, sumDeckTotals } from './deck-career';
+import { sumDeckTotals } from './deck-career';
 
 const CLASS_ORDER: string[] = Object.values(CardClass);
 
@@ -90,8 +92,8 @@ function groupBy<T, K>(items: T[], key: (item: T) => K): Map<K, T[]> {
 	return out;
 }
 
-/** Archetype id → decks, in catalogue order of ties. */
-function archetypeCounts(decks: DeckEntry[]): { id: string; decks: DeckEntry[] }[] {
+/** The archetypes a set of decks met, most first (catalogue order on ties). */
+function archetypeCounts(decks: DeckEntry[]): ArchetypeCount[] {
 	const by = new Map<string, DeckEntry[]>();
 	for (const d of decks)
 		for (const id of d.archetypes) {
@@ -101,11 +103,8 @@ function archetypeCounts(decks: DeckEntry[]): { id: string; decks: DeckEntry[] }
 		}
 	const order = new Map(DECK_ARCHETYPES.map((a, i) => [a.id, i]));
 	return [...by]
-		.map(([id, list]) => ({ id, decks: list }))
-		.sort(
-			(a, b) =>
-				b.decks.length - a.decks.length || (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0)
-		);
+		.map(([id, list]) => ({ id, decks: list.length, investigators: topInvestigators(list, 3) }))
+		.sort((a, b) => b.decks - a.decks || (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
 }
 
 /** Up to `cap` distinct investigators, most decks first. */
@@ -116,6 +115,17 @@ function topInvestigators(decks: DeckEntry[], cap: number): CardCode[] {
 		.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
 		.slice(0, cap)
 		.map(([code]) => code);
+}
+
+function deckSums(decks: DeckHistoryEntry[]): DeckSums {
+	return {
+		decks: decks.length,
+		record: recordOf(decks),
+		xp: decks.reduce((n, d) => n + d.xp, 0),
+		upgrades: decks.reduce((n, d) => n + d.upgrades, 0),
+		totals: sumDeckTotals(decks.map((d) => d.totals)),
+		archetypes: archetypeCounts(decks)
+	};
 }
 
 function investigatorCareers(
@@ -134,21 +144,18 @@ function investigatorCareers(
 				bought: ran.get(code)?.bought ?? [],
 				weaknesses: ran.get(code)?.weaknesses ?? [],
 				partners: ran.get(code)?.partners ?? [],
+				classCards: ran.get(code)?.classCards ?? {},
+				specialties: ran.get(code)?.specialties ?? [],
+				...deckSums(decks),
 				// The class most of its decks were (Agatha Crane has a printing in two).
 				cls: [...groupBy(decks, (d) => d.cls)].sort((a, b) => b[1].length - a[1].length)[0][0],
-				decks: decks.length,
-				record: recordOf(decks),
-				xp: decks.reduce((n, d) => n + d.xp, 0),
-				upgrades: decks.reduce((n, d) => n + d.upgrades, 0),
 				firstPlayed: dates.length ? Math.min(...dates) : null,
 				lastPlayed: dates.length ? Math.max(...dates) : null,
 				killed: decks.filter((d) => d.fate === 'killed').length,
 				insane: decks.filter((d) => d.fate === 'insane').length,
 				options: [...new Set(decks.flatMap((d) => (d.options ? [d.options] : [])))].sort(),
 				parallel: decks.filter((d) => d.parallel).length,
-				printings: [...printings],
-				totals: sumDeckTotals(decks.map((d) => d.totals)),
-				archetypes: archetypeCounts(decks).map((a) => ({ id: a.id, decks: a.decks.length }))
+				printings: [...printings]
 			};
 		})
 		.sort(
@@ -167,11 +174,8 @@ function classCareers(history: DeckHistoryEntry[]): ClassCareer[] {
 		return [
 			{
 				cls,
-				decks: decks.length,
 				investigators: new Set(decks.map((d) => d.investigator)).size,
-				record: recordOf(decks),
-				xp: decks.reduce((n, d) => n + d.xp, 0),
-				totals: sumDeckTotals(decks.map((d) => d.totals))
+				...deckSums(decks)
 			}
 		];
 	});
@@ -216,19 +220,10 @@ export function buildDeckHistory(input: {
 		deckHistory,
 		investigatorCareers: careers,
 		deckCareer: {
-			decks: deckHistory.length,
+			...deckSums(deckHistory),
 			investigators: careers.length,
-			record: recordOf(deckHistory),
-			xp: deckHistory.reduce((n, d) => n + d.xp, 0),
-			upgrades: deckHistory.reduce((n, d) => n + d.upgrades, 0),
-			totals: deckHistory.reduce((t, d) => addDeckTotals(t, d.totals), emptyDeckTotals()),
 			classes: classCareers(deckHistory),
-			years: careerYears(deckHistory),
-			archetypes: archetypeCounts(deckHistory).map((a) => ({
-				id: a.id,
-				decks: a.decks.length,
-				investigators: topInvestigators(a.decks, 3)
-			}))
+			years: careerYears(deckHistory)
 		}
 	};
 }

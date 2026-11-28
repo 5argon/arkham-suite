@@ -15,6 +15,8 @@ export interface RenderContext {
 	family: string | null;
 	/** Set on a class detail page. */
 	classFilter: string | null;
+	/** Set on an investigator's page: their canonical printing. */
+	investigator: string | null;
 	ctx: WidgetContext;
 	/** The page campaign's aggregate. */
 	blob: unknown;

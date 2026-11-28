@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+	DECK_PANES,
 	DEFAULT_PROFILE_SETTINGS,
 	SHARED_PANES,
 	freshDefaultPanes,
@@ -26,9 +27,9 @@ function placed(rows: ProfileRow[]): string[] {
 	);
 }
 
-describe('resolveProfileSettings (v4, per-campaign layouts)', () => {
-	it('falls back to a fresh v4 layout on null / garbage', () => {
-		expect(resolveProfileSettings(null).v).toBe(4);
+describe('resolveProfileSettings (per-campaign layouts)', () => {
+	it('falls back to a fresh layout on null / garbage', () => {
+		expect(resolveProfileSettings(null).v).toBe(5);
 		expect(resolveProfileSettings(null).trackedTiers).toEqual(['standard', 'hard']);
 		expect(resolveProfileSettings(undefined).ownedProducts).toBeNull();
 		expect(resolveProfileSettings('not json').panes).toEqual(freshDefaultPanes());
@@ -37,7 +38,7 @@ describe('resolveProfileSettings (v4, per-campaign layouts)', () => {
 
 	it('the default shared panes mix split and full rows and exclude campaignDetail', () => {
 		const panes = DEFAULT_PROFILE_SETTINGS.panes;
-		expect(DEFAULT_PROFILE_SETTINGS.v).toBe(4);
+		expect(DEFAULT_PROFILE_SETTINGS.v).toBe(5);
 		expect(panes.home[0]).toEqual({ kind: 'full', slot: { id: 'clearGrid' } });
 		expect(panes.home.some((r) => r.kind === 'split')).toBe(true);
 		// campaignDetail is no longer a shared, stored pane.
@@ -65,7 +66,7 @@ describe('resolveProfileSettings (v4, per-campaign layouts)', () => {
 			campaignExtras: { eote: [{ kind: 'full', slot: { id: 'eoeCity' } }] }
 		});
 		const s = resolveProfileSettings(v3);
-		expect(s.v).toBe(4);
+		expect(s.v).toBe(5);
 		expect(s.ownedProducts).toEqual(['dwlc', 'rtnotz']);
 		expect(s.trackedTiers).toEqual(['hard']);
 		expect(s.hideUntrackedDifficultyAchievements).toBe(false);
@@ -75,9 +76,9 @@ describe('resolveProfileSettings (v4, per-campaign layouts)', () => {
 		expect(s.campaigns).toEqual({});
 	});
 
-	it('normalizes a v4 shared pane: drops unknown/not-allowed/duplicate ids, empty rows, unknown kinds', () => {
+	it('normalizes a shared pane: drops unknown/not-allowed/duplicate ids, empty rows, unknown kinds', () => {
 		const raw = JSON.stringify({
-			v: 4,
+			v: 5,
 			panes: {
 				home: [
 					{ kind: 'full', slot: { id: 'clearGrid' } },
@@ -95,7 +96,7 @@ describe('resolveProfileSettings (v4, per-campaign layouts)', () => {
 
 	it('a per-campaign layout keeps shared + that campaign’s own widgets, drops foreign/unknown', () => {
 		const raw = JSON.stringify({
-			v: 4,
+			v: 5,
 			panes: {},
 			campaigns: {
 				eote: [
@@ -114,7 +115,7 @@ describe('resolveProfileSettings (v4, per-campaign layouts)', () => {
 
 	it('forces a fullWidth widget out of a split slot (shared pane)', () => {
 		const raw = JSON.stringify({
-			v: 4,
+			v: 5,
 			panes: {
 				campaignsHome: [
 					{ kind: 'split', left: { id: 'achievements' }, right: { id: 'winLossRecord' } }
@@ -156,7 +157,7 @@ describe('resolveProfileSettings (v4, per-campaign layouts)', () => {
 	it('filters tracked tiers and normalizes ownedProducts', () => {
 		const s = resolveProfileSettings(
 			JSON.stringify({
-				v: 4,
+				v: 5,
 				panes: {},
 				trackedTiers: ['hard', 'bogus'],
 				ownedProducts: ['dwlc', 7, 'rtnotz']
@@ -172,54 +173,68 @@ describe('resolveProfileSettings (v4, per-campaign layouts)', () => {
 		expect(placed(freshDefaultPanes().cardsHome)).not.toContain('favoriteCard_guardian');
 	});
 
-	it('card-taxonomy inner panes own their default widgets; the outer page is trimmed', () => {
+	it('a format 4 doc keeps its campaign pages and takes the new deck pages', () => {
+		const v4 = JSON.stringify({
+			v: 4,
+			panes: {
+				home: [{ kind: 'full', slot: { id: 'calendar' } }],
+				cardsHome: [{ kind: 'full', slot: { id: 'favoriteCard' } }],
+				investigatorsHome: [{ kind: 'full', slot: { id: 'deckStats' } }]
+			},
+			campaigns: { eote: [{ kind: 'full', slot: { id: 'eoeCity' } }] }
+		});
+		const s = resolveProfileSettings(v4);
+		expect(s.v).toBe(5);
+		expect(placed(s.panes.home)).toEqual(['calendar']);
+		expect(placed(s.campaigns.eote)).toEqual(['eoeCity']);
+		const defaults = freshDefaultPanes();
+		for (const pane of DECK_PANES) expect(s.panes[pane]).toEqual(defaults[pane]);
+	});
+
+	it('a format 5 doc keeps its deck pages; a pane it never stored takes the default', () => {
+		const v5 = JSON.stringify({
+			v: 5,
+			panes: { cardsHome: [{ kind: 'full', slot: { id: 'favoriteCard' } }] }
+		});
+		const s = resolveProfileSettings(v5);
+		expect(placed(s.panes.cardsHome)).toEqual(['favoriteCard']);
+		expect(s.panes.investigatorDetail).toEqual(freshDefaultPanes().investigatorDetail);
+	});
+
+	it('every default deck page places only widgets its picker offers, each once', () => {
 		const panes = freshDefaultPanes();
-		// New panes are shared (stored) panes.
-		for (const p of ['cardsCore', 'cardsAsset', 'cardsEvent', 'cardsSkill', 'cardsKeywords', 'cardsLevels'] as const) {
-			expect(SHARED_PANES).toContain(p);
+		for (const pane of DECK_PANES) {
+			const offered = new Set(sharedWidgetsForPane(pane).map((w) => w.id));
+			const ids = placed(panes[pane]);
+			for (const id of ids) expect(offered.has(id), `${pane}: ${id} is not offered`).toBe(true);
+			expect(new Set(ids).size, `${pane}: duplicate widgets`).toBe(ids.length);
+			expect(ids.length, `${pane} is empty`).toBeGreaterThan(0);
+			// A partnerless widget is a full row, never half a split.
+			for (const row of panes[pane])
+				if (row.kind === 'split') expect(row.left && row.right, `${pane}: half-empty row`).toBeTruthy();
 		}
-		// The outer cards page now leads with just the usage overview + favorites.
-		expect(placed(panes.cardsHome)).toEqual(['cardInsights', 'favoriteCard']);
-		// Each inner page defaults to its curated set; Asset/Event are empty scaffolds.
-		expect(placed(panes.cardsCore)).toEqual([
-			'cardHistory', 'cardHistory2026', 'cardHistoryOnce', 'cardHistoryOnce2026', 'coreNeutralL0', 'charismaRelic'
-		]);
-		expect(panes.cardsAsset).toEqual([]);
-		expect(panes.cardsEvent).toEqual([]);
-		expect(placed(panes.cardsSkill)).toEqual([
-			'skillCards',
-			'desperateCards',
-			'innateCards',
-			'coreNeutralSkillUpgrades',
-			'viciousBlowDeduction',
-			'coreSetNeutralSkills'
-		]);
-		expect(placed(panes.cardsKeywords)).toEqual([
-			'permanentCards', 'exceptionalCards', 'researchedCards', 'customizableCards'
-		]);
-		expect(placed(panes.cardsLevels)).toEqual(['level5Cards']);
 	});
 
 	it('inner-page widgets stay offered on the outer page; specialist belongs to By Class', () => {
-		// Keywords page offers exactly its keyword widgets (and not specialistCards).
 		const keywordsOffered = sharedWidgetsForPane('cardsKeywords').map((w) => w.id);
-		expect(keywordsOffered).toEqual(['permanentCards', 'exceptionalCards', 'researchedCards', 'customizableCards']);
+		expect(keywordsOffered).toEqual(
+			expect.arrayContaining(['permanentCards', 'exceptionalCards', 'researchedCards', 'customizableCards', 'blessCards'])
+		);
 		expect(keywordsOffered).not.toContain('specialistCards');
 		// Moved widgets remain addable to the outer cards page even though they default elsewhere.
 		const cardsHomeOffered = sharedWidgetsForPane('cardsHome').map((w) => w.id);
 		for (const id of ['cardHistory', 'skillCards', 'permanentCards', 'level5Cards', 'specialistCards']) {
 			expect(cardsHomeOffered).toContain(id);
 		}
-		// Specialist is offered on the class page but is not in the keyword/skill picker.
 		expect(sharedWidgetsForPane('cardClassDetail').map((w) => w.id)).toContain('specialistCards');
-		expect(sharedWidgetsForPane('cardsSkill').map((w) => w.id)).toEqual([
-			'skillCards',
-			'desperateCards',
-			'innateCards',
-			'coreNeutralSkillUpgrades',
-			'viciousBlowDeduction',
-			'coreSetNeutralSkills'
-		]);
+	});
+
+	it('an investigator page offers the investigator widgets, the home page does not', () => {
+		const detail = sharedWidgetsForPane('investigatorDetail').map((w) => w.id);
+		expect(detail).toEqual(
+			expect.arrayContaining(['investigatorHeader', 'investigatorDecks', 'investigatorSpecialties', 'deckPlaystyle'])
+		);
+		expect(sharedWidgetsForPane('investigatorsHome').map((w) => w.id)).not.toContain('investigatorHeader');
 	});
 
 	it('isFullWidth reflects the catalogue flag', () => {

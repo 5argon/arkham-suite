@@ -1,7 +1,276 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"investigators_insights_intro": "Investigators you've run, with how many decks each appeared in; greyed-out ones you've never played. ({played}/{total})",
-	"investigators_insights_versions_played": "Versions played",
 	"investigators_index_title": "Investigators – arkham.life",
-	"investigators_index_by_class": "By class"
+	"investigators_index_by_class": "By class",
+	"investigators_empty": "No decks recorded yet.",
+	"investigators_record": "{wins}W {losses}L",
+	"investigators_record_special": "{count}S",
+	"investigators_rank": "#{n}",
+	"investigators_decks_unit": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "deck",
+				"countPlural=other": "decks"
+			}
+		}
+	],
+	"investigators_xp_unit": "XP",
+	"investigators_career_played": "Investigators played",
+	"investigators_career_decks": "Decks",
+	"investigators_career_won": "Campaigns won ({wins}/{plays})",
+	"investigators_career_xp": "XP spent",
+	"investigators_career_upgrades": "Upgrades",
+	"investigators_career_by_class": "Decks by class",
+	"investigators_col_decks": "Decks",
+	"investigators_col_record": "Record",
+	"investigators_col_win_rate": "Won",
+	"investigators_col_investigator": "Investigator",
+	"investigators_col_xp": "XP",
+	"investigators_col_last_played": "Last played",
+	"investigators_col_campaign": "Campaign",
+	"investigators_col_deck": "Deck",
+	"investigators_col_difficulty": "Difficulty",
+	"investigators_col_upgrades": "Upgrades",
+	"investigators_col_ending": "Ending",
+	"investigators_stat": [
+		{
+			"declarations": [
+				"input stat"
+			],
+			"selectors": [
+				"stat"
+			],
+			"match": {
+				"stat=willpower": "Willpower",
+				"stat=intellect": "Intellect",
+				"stat=combat": "Combat",
+				"stat=agility": "Agility",
+				"stat=health": "Health",
+				"stat=sanity": "Sanity",
+				"stat=*": "{stat}"
+			}
+		}
+	],
+	"investigators_stat_detail": "Your decks average {played}. Every investigator averages {roster}.",
+	"investigators_stat_note": "Averaged over your decks. The second figure is the gap to the average investigator.",
+	"investigators_roster_played": [
+		{
+			"declarations": [
+				"input count",
+				"input name",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{name}: {count} deck",
+				"countPlural=other": "{name}: {count} decks"
+			}
+		}
+	],
+	"investigators_roster_unplayed": "{name}: not played yet",
+	"investigators_sort_by": "Sort by",
+	"investigators_sort_decks": "Decks",
+	"investigators_sort_wins": "Wins",
+	"investigators_sort_rate": "Win rate",
+	"investigators_sort_xp": "XP",
+	"investigators_sort_recent": "Recent",
+	"investigators_years_summary": [
+		{
+			"declarations": [
+				"input decks",
+				"input debuts",
+				"local decksPlural = decks: plural"
+			],
+			"selectors": [
+				"decksPlural"
+			],
+			"match": {
+				"decksPlural=one": "{decks} deck · {debuts} new",
+				"decksPlural=other": "{decks} decks · {debuts} new"
+			}
+		}
+	],
+	"investigators_years_debut": "{name}: first time played",
+	"investigators_years_note": "A dot marks an investigator played for the first time.",
+	"investigators_years_empty": "No dated campaigns yet.",
+	"investigators_fates_killed": "Killed",
+	"investigators_fates_insane": "Driven insane",
+	"investigators_fates_empty": "No investigator was killed or driven insane by an ending.",
+	"investigators_fates_note": "Counts the endings that kill or madden every investigator.",
+	"investigators_partners_campaigns": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} campaign",
+				"countPlural=other": "{count} campaigns"
+			}
+		}
+	],
+	"investigators_partners_empty": "No other investigators at the table yet.",
+	"investigators_versions_parallel": "Parallel ×{count}",
+	"investigators_versions_empty": "No deckbuilding options or parallel sides played yet.",
+	"investigators_header_vitals": "{health} health · {sanity} sanity",
+	"investigators_header_played_on": "Played on {date}",
+	"investigators_header_played_between": "First played {first} · last played {last}",
+	"investigators_header_unplayed": "Not played yet.",
+	"investigators_outcome_won": "Won",
+	"investigators_outcome_lost": "Lost",
+	"investigators_outcome_special": "Special ending",
+	"investigators_outcome_none": "No ending recorded",
+	"investigators_deck_parallel": [
+		{
+			"declarations": [
+				"input side"
+			],
+			"selectors": [
+				"side"
+			],
+			"match": {
+				"side=front": "parallel front",
+				"side=back": "parallel back",
+				"side=both": "parallel",
+				"side=*": "{side}"
+			}
+		}
+	],
+	"investigators_deck_players": "{count}P",
+	"investigators_deck_fate": [
+		{
+			"declarations": [
+				"input fate"
+			],
+			"selectors": [
+				"fate"
+			],
+			"match": {
+				"fate=killed": "Killed",
+				"fate=insane": "Insane",
+				"fate=*": "{fate}"
+			}
+		}
+	],
+	"investigators_decks_empty": "No decks recorded yet.",
+	"investigators_decks_hidden": [
+		{
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} more deck is in a campaign not shown on this profile.",
+				"countPlural=other": "{count} more decks are in campaigns not shown on this profile."
+			}
+		}
+	],
+	"investigators_cards_empty": "No decklists recorded yet.",
+	"investigators_weaknesses_empty": "No basic weakness drawn yet.",
+	"investigators_detail_title": "{name} – arkham.life",
+	"investigators_detail_fallback_name": "Investigator",
+	"investigators_detail_unknown": "Unknown investigator.",
+	"investigators_detail_customize_name": "Investigator page",
+	"investigators_affinity_main": "Main class",
+	"investigators_affinity_decks": [
+		{
+			"declarations": [
+				"input count",
+				"input percent",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
+			"match": {
+				"countPlural=one": "{count} deck · {percent} of all decks",
+				"countPlural=other": "{count} decks · {percent} of all decks"
+			}
+		}
+	],
+	"investigators_affinity_xp": "{xp} XP spent",
+	"investigators_affinity_investigators": "Investigators played",
+	"investigators_affinity_cards": "Class cards used",
+	"investigators_affinity_won": "Campaigns won",
+	"investigators_affinity_link_investigators": "{cls} investigators",
+	"investigators_affinity_link_cards": "{cls} cards",
+	"investigators_affinity_unplayed": "Not played yet:",
+	"investigators_specialty": [
+		{
+			"declarations": [
+				"input id",
+				"input cls"
+			],
+			"selectors": [
+				"id"
+			],
+			"match": {
+				"id=splash": "Splash cards",
+				"id=class": "{cls} cards",
+				"id=tome": "Tomes",
+				"id=tokens": "Chaos token cards",
+				"id=oversucceed": "Succeed-by cards",
+				"id=bigMoney": "Resource sinks",
+				"id=tactic": "Tactics",
+				"id=skills": "Skills",
+				"id=events": "Events",
+				"id=charges": "Assets with charges",
+				"id=recursion": "Discard pile cards",
+				"id=allies": "Allies",
+				"id=relic": "Relics",
+				"id=move": "Movement cards",
+				"id=illicit": "Illicit cards",
+				"id=evade": "Evade cards",
+				"id=blessed": "Blessed cards",
+				"id=spirit": "Spirit cards",
+				"id=healHorror": "Horror healing",
+				"id=insight": "Insight events",
+				"id=economy": "Resource cards",
+				"id=cancel": "Cancels and ignores",
+				"id=trick": "Tricks and traps",
+				"id=spell": "Spells",
+				"id=doom": "Doom cards",
+				"id=soak": "Assets with health or sanity",
+				"id=search": "Deck searches",
+				"id=firearm": "Firearms",
+				"id=bless": "Bless cards",
+				"id=curse": "Curse cards",
+				"id=practiced": "Practiced cards",
+				"id=assets": "Assets",
+				"id=innate": "Innate cards",
+				"id=topdeck": "Top-of-deck cards",
+				"id=firstDiscipline": "Starting Discipline",
+				"id=discipline": "Disciplines learned",
+				"id=item": "Item assets",
+				"id=support": "Support cards",
+				"id=healDamage": "Damage healing",
+				"id=tool": "Tools",
+				"id=charm": "Charms",
+				"id=science": "Science cards",
+				"id=parley": "Parley cards",
+				"id=control": "Encounter deck cards",
+				"id=draw": "Card draw",
+				"id=failure": "Fail-forward cards",
+				"id=agathaEvents": "Spell and Insight events",
+				"id=*": "{id}"
+			}
+		}
+	],
+	"investigators_specialty_decks": "{count} of {total} decks",
+	"investigators_specialty_empty": "Nothing particular to show for this investigator yet."
 }

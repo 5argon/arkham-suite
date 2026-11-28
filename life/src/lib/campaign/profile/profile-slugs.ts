@@ -1,7 +1,8 @@
 /** Profile URL slugs: a campaign's slug is its kohaku `Campaign` value (`tsk`), not its campaign-data
  *  code (`tskc`); a class slug is its `CardClass` value. */
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
-import { Campaign, CardClass } from '@5argon/arkham-kohaku';
+import { Campaign, CardClass, type Card, type CardCode } from '@5argon/arkham-kohaku';
+import { investigatorIdentities } from '$lib/campaign/decks/card-identity';
 import { u as stringUtils } from '@5argon/arkham-string';
 
 const FAMILY_TO_SLUG = new Map<string, string>();
@@ -74,4 +75,40 @@ export function playedCampaignList(
 		.filter((r) => r.plays > 0)
 		.sort((a, b) => b.plays - a.plays)
 		.map((r) => ({ slug: slugForFamily(r.family), family: r.family, name: r.name, plays: r.plays }));
+}
+
+/** An investigator's URL slug, from the name: `roland-banks`, `skids-otoole`, `subject-5u-21`. */
+function slugOfName(name: string): string {
+	return name
+		.normalize('NFD')
+		.replace(/[\u0300-\u036f]/g, '')
+		.toLowerCase()
+		.replace(/['"’]/g, '')
+		.replace(/[^a-z0-9]+/g, '-')
+		.replace(/^-|-$/g, '');
+}
+
+let _investigatorBySlug: Map<string, Card> | null = null;
+let _slugByInvestigator: Map<CardCode, string> | null = null;
+function investigatorSlugs() {
+	if (!_investigatorBySlug || !_slugByInvestigator) {
+		_investigatorBySlug = new Map();
+		_slugByInvestigator = new Map();
+		for (const card of investigatorIdentities()) {
+			const slug = slugOfName(card.name);
+			_investigatorBySlug.set(slug, card);
+			_slugByInvestigator.set(card.code, slug);
+		}
+	}
+	return { bySlug: _investigatorBySlug, byCode: _slugByInvestigator };
+}
+
+/** The slug of an investigator's canonical printing. */
+export function investigatorSlug(code: CardCode): string {
+	return investigatorSlugs().byCode.get(code) ?? code;
+}
+
+/** The investigator (canonical printing) behind a URL slug, or null. */
+export function resolveInvestigatorSlug(slug: string): Card | null {
+	return investigatorSlugs().bySlug.get(slug) ?? null;
 }

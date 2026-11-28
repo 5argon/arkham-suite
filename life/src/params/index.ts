@@ -1,6 +1,7 @@
 import { defineParams } from '@sveltejs/kit/params';
 import { match as campaignSlug } from './campaignSlug';
 import { match as cardSection } from './cardSection';
+import { match as investigatorSlug } from './investigatorSlug';
 import { match as playerClass } from './playerClass';
 import { match as profileScope } from './profileScope';
 import { match as standaloneScenario } from './standaloneScenario';
@@ -13,6 +14,7 @@ const accept = (test: (param: string) => boolean) => (param: string) =>
 export const params = defineParams({
 	campaignSlug: accept(campaignSlug),
 	cardSection: accept(cardSection),
+	investigatorSlug: accept(investigatorSlug),
 	playerClass: accept(playerClass),
 	profileScope: accept(profileScope),
 	standaloneScenario: accept(standaloneScenario)

@@ -32,7 +32,6 @@
 	"framework_label_core_neutral_skill_upgrades": "Core Neutral Skill Upgrades",
 	"framework_label_vicious_blow_deduction": "Vicious Blow & Deduction",
 	"framework_label_core_set_neutral_skills": "Core Set Neutral Skills",
-	"framework_label_investigator_insights": "Investigator Usage",
 	"framework_label_tsk_keys_obtained": "The Scarlet Keys (Obtained)",
 	"framework_label_tsk_keys_bearer": "The Scarlet Keys (Bearer)",
 	"framework_label_tsk_routes": "Successful Routes",
@@ -125,8 +124,6 @@
 	"framework_label_dwl_missing_persons": "The Missing Persons",
 	"framework_label_favorite_card": "Most Used Non-Core Cards",
 	"framework_label_favorite_card_class": "Most Used Non-Core {cls} Cards",
-	"framework_label_deck_stats": "Most Used Investigators",
-	"framework_label_deck_stats_class": "Most Used {cls} Investigators",
 	"framework_title_clear_grid": "Campaign clears ({cleared}/{total})",
 	"framework_title_campaign_tiles": "Campaigns played ({count})",
 	"framework_title_campaign_tiles_chapter_one": "Chapter One campaigns played ({count})",
@@ -149,8 +146,6 @@
 	"framework_loading": "Loading…",
 	"framework_no_database": "No campaign database in this browser yet.",
 	"framework_top": "Top",
-	"framework_ignore_parallel_investigators": "Ignore Parallel Investigators",
-	"framework_ignore_subject_5u21": "Ignore Subject 5U-21",
 	"framework_hide_wellspring": "Hide The Wellspring of Fortune",
 	"framework_hide_variant_breakdown": "Hide variant breakdown",
 	"framework_hide_achievement_routes": "Hide achievement routes",
@@ -277,5 +272,104 @@
 	"framework_label_standalone_endings": "Endings",
 	"framework_label_standalone_cards": "Cards Earned",
 	"framework_label_challenge_advanced": "Advanced Cards",
-	"framework_label_challenge_score": "Score"
+	"framework_label_challenge_score": "Score",
+	"framework_label_card_insights_class": "{cls} Cards Usage",
+	"framework_label_card_staples": "Favourites by Type",
+	"framework_label_card_staples_class": "{cls} Favourites by Type",
+	"framework_label_card_top_assets": "Most Used Assets",
+	"framework_label_card_top_events": "Most Used Events",
+	"framework_label_card_top_skills": "Most Used Skills",
+	"framework_label_card_loadout": "Favourite Loadout",
+	"framework_label_card_loadout_class": "Favourite {cls} Loadout",
+	"framework_label_card_traits": "Favourite Traits",
+	"framework_label_card_traits_class": "Favourite {cls} Traits",
+	"framework_label_card_traits_asset": "Asset Traits",
+	"framework_label_card_traits_event": "Event Traits",
+	"framework_label_card_traits_skill": "Skill Traits",
+	"framework_label_card_purchases": "Most Bought with XP",
+	"framework_label_card_purchases_class": "Most Bought {cls} Cards",
+	"framework_label_card_cuts": "Most Often Cut",
+	"framework_label_card_cuts_class": "Most Often Cut {cls} Cards",
+	"framework_label_card_pick_rate": "Picked When Possible",
+	"framework_label_card_pick_rate_class": "{cls} Cards Picked When Possible",
+	"framework_label_xp_spending": "XP Spending",
+	"framework_label_basic_weaknesses": "Basic Weaknesses Drawn",
+	"framework_title_basic_weaknesses": "Basic Weaknesses Drawn ({drawn}/{total})",
+	"framework_label_campaign_cards": "Picked Up in Campaigns",
+	"framework_label_card_exiled": "Exiled Cards",
+	"framework_label_card_cycles": "Usage by Product",
+	"framework_label_card_class_users": "Who Runs These Cards",
+	"framework_label_card_class_users_class": "Who Runs {cls} Cards",
+	"framework_label_deck_icons": "Commit Icons",
+	"framework_label_deck_playstyle": "Playstyle",
+	"framework_label_deck_playstyle_class": "{cls} Playstyle",
+	"framework_label_deck_shape": "Average Deck",
+	"framework_label_deck_shape_class": "Average {cls} Deck",
+	"framework_label_deck_archetypes": "Deck Archetypes",
+	"framework_label_deck_archetypes_class": "{cls} Deck Archetypes",
+	"framework_label_deck_records": "Deck Records",
+	"framework_label_deck_records_class": "{cls} Deck Records",
+	"framework_label_investigator_career": "Investigator Career",
+	"framework_label_investigator_career_class": "{cls} Career",
+	"framework_label_investigator_mains": "Most Played Investigators",
+	"framework_label_investigator_mains_class": "Most Played {cls} Investigators",
+	"framework_label_investigator_skills": "Favourite Stat Line",
+	"framework_label_investigator_skills_class": "Favourite {cls} Stat Line",
+	"framework_label_investigator_roster": "Investigator Roster",
+	"framework_label_investigator_roster_class": "{cls} Roster",
+	"framework_label_investigator_table": "All Investigators Played",
+	"framework_label_investigator_table_class": "{cls} Investigators Played",
+	"framework_label_investigator_years": "Year by Year",
+	"framework_label_investigator_fates": "Killed and Insane",
+	"framework_label_investigator_fates_class": "{cls} Killed and Insane",
+	"framework_label_investigator_partners": "Seen Together",
+	"framework_label_investigator_versions": "Versions Played",
+	"framework_label_investigator_versions_class": "{cls} Versions Played",
+	"framework_label_investigator_header": "Investigator",
+	"framework_label_investigator_decks": "Decks Played",
+	"framework_label_investigator_favorite_cards": "Favourite Cards",
+	"framework_label_investigator_purchases": "Most Bought with XP",
+	"framework_label_investigator_weaknesses": "Basic Weaknesses Drawn",
+	"framework_label_theme_cards": [
+		{
+			"declarations": [
+				"input theme"
+			],
+			"selectors": [
+				"theme"
+			],
+			"match": {
+				"theme=bless": "Bless Cards",
+				"theme=curse": "Curse Cards",
+				"theme=seal": "Seal Cards",
+				"theme=bonded": "Bonded Cards",
+				"theme=myriad": "Myriad Cards",
+				"theme=exile": "Exile Cards",
+				"theme=*": "{theme} Cards"
+			}
+		}
+	],
+	"framework_label_theme_cards_class": [
+		{
+			"declarations": [
+				"input theme",
+				"input cls"
+			],
+			"selectors": [
+				"theme"
+			],
+			"match": {
+				"theme=bless": "Bless {cls} Cards",
+				"theme=curse": "Curse {cls} Cards",
+				"theme=seal": "Seal {cls} Cards",
+				"theme=bonded": "Bonded {cls} Cards",
+				"theme=myriad": "Myriad {cls} Cards",
+				"theme=exile": "Exile {cls} Cards",
+				"theme=*": "{theme} {cls} Cards"
+			}
+		}
+	],
+	"framework_label_class_affinity": "Class Affinity",
+	"framework_label_class_affinity_class": "{cls} Affinity",
+	"framework_label_investigator_specialties": "Specialties"
 }

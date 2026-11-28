@@ -190,6 +190,19 @@ export interface CardStat {
 	investigators: CardCode[];
 }
 
+/** The cards behind one specialty of an investigator (specialties.ts): what makes their decks
+ *  theirs. */
+export interface SpecialtyTally {
+	/** `splash`, `class`, `tome`, `cancel`, `firstDiscipline`… */
+	id: string;
+	/** The card class of a `class` specialty. */
+	cls?: string;
+	/** Decks with at least one such card. */
+	decks: number;
+	/** The cards, most decks first. */
+	cards: CardCount[];
+}
+
 /** What one investigator's decks ran, keyed by the canonical printing. */
 export interface InvestigatorDecks {
 	code: CardCode;
@@ -201,6 +214,11 @@ export interface InvestigatorDecks {
 	weaknesses: CardCount[];
 	/** The investigators most often in the same campaign, most first. */
 	partners: CardCount[];
+	/** Card class → cards of that class their decks ran, one per deck and card. A multi-class card
+	 *  counts under each of its classes. */
+	classCards: Record<string, number>;
+	/** Their specialties with a card to show, in the order they are written. */
+	specialties: SpecialtyTally[];
 }
 
 /** The outcome of a tracked campaign play. */
@@ -224,6 +242,13 @@ export interface DeckHistoryEntry extends DeckEntry {
 	fate: 'killed' | 'insane' | null;
 }
 
+/** An archetype with the decks whose final list met it and up to three of their investigators. */
+export interface ArchetypeCount {
+	id: string;
+	decks: number;
+	investigators: CardCode[];
+}
+
 /** Campaigns finished with a deck: `plays` counts those with a recorded ending, `wins` the clears;
  *  both hover to their per-difficulty breakdown. */
 export interface PlayRecord {
@@ -235,12 +260,8 @@ export interface PlayRecord {
 }
 
 /** Everything the subject did with one investigator. */
-export interface InvestigatorCareer extends InvestigatorDecks {
+export interface InvestigatorCareer extends InvestigatorDecks, DeckSums {
 	cls: string;
-	decks: number;
-	record: PlayRecord;
-	xp: number;
-	upgrades: number;
 	firstPlayed: number | null;
 	lastPlayed: number | null;
 	killed: number;
@@ -251,20 +272,24 @@ export interface InvestigatorCareer extends InvestigatorDecks {
 	parallel: number;
 	/** The printings played, canonical first. */
 	printings: CardCode[];
+}
+
+/** What a set of decks adds up to: the whole career, one class or one investigator. */
+export interface DeckSums {
+	decks: number;
+	record: PlayRecord;
+	xp: number;
+	upgrades: number;
 	totals: DeckTotals;
-	/** Archetypes its lists met, most first. */
-	archetypes: { id: string; decks: number }[];
+	/** Archetypes the lists met, most first. */
+	archetypes: ArchetypeCount[];
 }
 
 /** The subject's decks of one investigator class. */
-export interface ClassCareer {
+export interface ClassCareer extends DeckSums {
 	cls: string;
-	decks: number;
 	/** Distinct investigators played. */
 	investigators: number;
-	record: PlayRecord;
-	xp: number;
-	totals: DeckTotals;
 }
 
 /** A calendar year of decks. */
@@ -278,20 +303,13 @@ export interface CareerYear {
 }
 
 /** Lifetime sums over every deck. */
-export interface DeckCareer {
-	decks: number;
+export interface DeckCareer extends DeckSums {
 	/** Distinct investigators played. */
 	investigators: number;
-	record: PlayRecord;
-	xp: number;
-	upgrades: number;
-	totals: DeckTotals;
 	/** In class order, classes without a deck left out. */
 	classes: ClassCareer[];
 	/** Oldest first; undated decks are left out. */
 	years: CareerYear[];
-	/** Archetypes the lists met, most first, each with up to three investigators. */
-	archetypes: { id: string; decks: number; investigators: CardCode[] }[];
 }
 
 /** An investigator's play count and the deckbuilding options chosen for it. */

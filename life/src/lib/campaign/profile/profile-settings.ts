@@ -42,7 +42,8 @@ export type PaneId =
 	| 'cardsKeywords'
 	| 'cardsLevels'
 	| 'investigatorsHome'
-	| 'investigatorClassDetail';
+	| 'investigatorClassDetail'
+	| 'investigatorDetail';
 
 /** Panes with one stored layout. Each campaign's and standalone's detail page has its own instead. */
 export type SharedPaneId = Exclude<PaneId, 'campaignDetail' | 'standaloneDetail'>;
@@ -58,8 +59,14 @@ export const SHARED_PANES: readonly SharedPaneId[] = [
 	'cardsKeywords',
 	'cardsLevels',
 	'investigatorsHome',
-	'investigatorClassDetail'
+	'investigatorClassDetail',
+	'investigatorDetail'
 ];
+
+/** The deck-derived Player Cards and Investigators pages. */
+export const DECK_PANES: readonly SharedPaneId[] = SHARED_PANES.filter(
+	(pane) => pane !== 'home' && pane !== 'campaignsHome'
+);
 
 export interface WidgetSlot {
 	id: string;
@@ -75,7 +82,7 @@ export type ProfileRow =
 	| { kind: 'split'; left: WidgetSlot | null; right: WidgetSlot | null };
 
 export interface ProfileSettings {
-	v: 4;
+	v: 5;
 	/** `null` = owns everything. */
 	ownedProducts: Product[] | null;
 	/** Tiers whose plays count; `[]` = all tiers. */
@@ -117,10 +124,27 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('allAchievements'),
 			split('calendar', null)
 		],
-		cardsHome: [full('cardInsights'), full('favoriteCard')],
-		cardClassDetail: [
+		cardsHome: [
 			full('cardInsights'),
 			full('favoriteCard'),
+			full('cardStaples'),
+			full('cardLoadout'),
+			split('deckPlaystyle', 'cardTraits'),
+			full('deckArchetypes'),
+			split('cardPurchases', 'cardCuts'),
+			split('deckShape', 'cardPickRate'),
+			full('basicWeaknesses'),
+			full('campaignCards'),
+			full('cardCycles')
+		],
+		cardClassDetail: [
+			full('classAffinity'),
+			full('cardInsights'),
+			full('favoriteCard'),
+			full('cardStaples'),
+			split('cardPurchases', 'cardCuts'),
+			split('cardPickRate', 'cardTraits'),
+			full('cardClassUsers'),
 			full('permanentCards'),
 			full('exceptionalCards'),
 			full('level5Cards'),
@@ -137,9 +161,11 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('coreNeutralL0'),
 			full('charismaRelic')
 		],
-		cardsAsset: [],
-		cardsEvent: [],
+		cardsAsset: [full('cardTopAssets'), full('cardLoadout'), full('cardTraitsAsset')],
+		cardsEvent: [full('cardTopEvents'), full('cardTraitsEvent')],
 		cardsSkill: [
+			full('cardTopSkills'),
+			split('deckIcons', 'cardTraitsSkill'),
 			full('skillCards'),
 			full('desperateCards'),
 			full('innateCards'),
@@ -151,16 +177,49 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('permanentCards'),
 			full('exceptionalCards'),
 			full('researchedCards'),
-			full('customizableCards')
+			full('customizableCards'),
+			full('blessCards'),
+			full('curseCards'),
+			full('sealCards'),
+			full('bondedCards'),
+			full('myriadCards'),
+			full('exileCards'),
+			full('cardExiled')
 		],
-		cardsLevels: [full('level5Cards')],
-		investigatorsHome: [full('deckStats'), full('investigatorInsights')],
-		investigatorClassDetail: [full('deckStats'), full('investigatorInsights')]
+		cardsLevels: [split('xpSpending', 'cardPurchases'), full('level5Cards')],
+		investigatorsHome: [
+			full('investigatorCareer'),
+			full('classAffinity'),
+			full('investigatorMains'),
+			full('investigatorRoster'),
+			full('investigatorTable'),
+			full('investigatorYears'),
+			split('investigatorSkills', 'deckRecords'),
+			split('investigatorFates', 'investigatorPartners'),
+			full('investigatorVersions')
+		],
+		investigatorClassDetail: [
+			full('classAffinity'),
+			full('investigatorMains'),
+			full('investigatorRoster'),
+			full('investigatorTable'),
+			split('deckPlaystyle', 'deckShape'),
+			full('deckArchetypes')
+		],
+		investigatorDetail: [
+			full('investigatorHeader'),
+			full('investigatorDecks'),
+			full('investigatorSpecialties'),
+			split('investigatorFavoriteCards', 'investigatorPurchases'),
+			split('deckPlaystyle', 'deckShape'),
+			full('deckArchetypes'),
+			split('investigatorPartners', 'investigatorWeaknesses')
+		]
 	};
 }
 
 export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
-	v: 4,
+	v: 5,
 	ownedProducts: null,
 	trackedTiers: ['standard', 'hard'],
 	trackedCampaignGroups: [...ALL_CAMPAIGN_GROUPS],
@@ -292,20 +351,29 @@ export function resolveProfileSettings(
 		mergeReturnToStats: p.mergeReturnToStats !== false,
 		hideReturnToCampaigns: p.hideReturnToCampaigns === true
 	};
-	if (p.v !== 4) return fresh(globals);
+	// Format 4 predates the rebuilt Player Cards and Investigators pages: those pages take the new
+	// defaults, every other layout is kept.
+	const version = (p as { v?: number }).v;
+	if (version !== 4 && version !== 5) return fresh(globals);
+	const defaults = freshDefaultPanes();
 
 	const panes = Object.fromEntries(
-		SHARED_PANES.map((pane) => [
-			pane,
-			normalizeRows(p.panes?.[pane], (id) => {
-				const def = WIDGET_BY_ID[id];
-				return !!def && !def.campaign && !def.standalone && def.panes.includes(pane);
-			})
-		])
+		SHARED_PANES.map((pane) => {
+			const stored = p.panes?.[pane];
+			if (stored === undefined || (version === 4 && DECK_PANES.includes(pane)))
+				return [pane, defaults[pane]];
+			return [
+				pane,
+				normalizeRows(stored, (id) => {
+					const def = WIDGET_BY_ID[id];
+					return !!def && !def.campaign && !def.standalone && def.panes.includes(pane);
+				})
+			];
+		})
 	) as Record<SharedPaneId, ProfileRow[]>;
 
 	return {
-		v: 4,
+		v: 5,
 		...globals,
 		panes,
 		campaigns: normalizeCampaigns(p.campaigns),

@@ -7,6 +7,7 @@ import { CARD_ROLES, cardRoleIndices, cardTags } from './card-roles';
 import { deckCareerAccumulator, emptyDeckTotals, type DeckInput } from './deck-career';
 import { buildDeckHistory, winRate } from './deck-history';
 import { parseDeckVersions } from './deck-versions';
+import { SPECIALTY_INVESTIGATORS } from './specialties';
 
 const roles = (code: string) => cardRoleIndices(code).map((i) => CARD_ROLES[i]);
 
@@ -183,6 +184,51 @@ describe('deck career', () => {
 	});
 });
 
+describe('investigator specialties', () => {
+	const specialties = (input: DeckInput) => {
+		const acc = deckCareerAccumulator();
+		acc.add(input);
+		return acc.result().investigatorDecks[0].specialties;
+	};
+
+	it('are written for known investigators, by their canonical printing', () => {
+		for (const code of SPECIALTY_INVESTIGATORS) {
+			expect(cardByCode(code), code).toBeDefined();
+			expect(canonInvestigator(code), code).toBe(code);
+		}
+	});
+
+	it('a Dunwich investigator\'s off-class cards are their splash', () => {
+		// Zoey Samaras with Machete (Guardian) and Shrivelling (Mystic, one of her five).
+		const [splash] = specialties(deck('a', '02001', [{ slots: { '01020': 1, '01060': 1 } }]));
+		expect(splash).toMatchObject({ id: 'splash', decks: 1 });
+		expect(splash.cards).toEqual([{ code: canonCardCode('01060'), decks: 1 }]);
+	});
+
+	it('an investigator\'s second class is told by the card\'s class', () => {
+		// Roland Banks with Machete (Guardian) and Magnifying Glass (Seeker).
+		const found = specialties(deck('a', '01001', [{ slots: { '01020': 1, '01030': 1 } }]));
+		expect(found).toEqual([
+			{ id: 'class', cls: 'seeker', decks: 1, cards: [{ code: canonCardCode('01030'), decks: 1 }] }
+		]);
+	});
+
+	it('Lily Chen\'s starting Discipline is the first one her deck lists', () => {
+		const found = specialties(
+			deck('a', '08010', [
+				{ slots: {} },
+				{ slots: { '08013a': 1 } },
+				{ slots: { '08013a': 1, '08011a': 1 } }
+			])
+		);
+		expect(found.find((s) => s.id === 'firstDiscipline')?.cards).toEqual([{ code: '08013a', decks: 1 }]);
+		expect(found.find((s) => s.id === 'discipline')?.cards.map((c) => c.code).sort()).toEqual([
+			'08011a',
+			'08013a'
+		]);
+	});
+});
+
 describe('deck history', () => {
 	const entry = (id: string, inv: string, cls: string, xp = 0): DeckEntry => ({
 		id,
@@ -196,7 +242,15 @@ describe('deck history', () => {
 		archetypes: id === 'a' ? ['melee'] : []
 	});
 	const ran: InvestigatorDecks[] = [
-		{ code: '01001', cards: [{ code: '01020', decks: 2 }], bought: [], weaknesses: [], partners: [] }
+		{
+			code: '01001',
+			cards: [{ code: '01020', decks: 2 }],
+			bought: [],
+			weaknesses: [],
+			partners: [],
+			classCards: { guardian: 2 },
+			specialties: []
+		}
 	];
 	const history = buildDeckHistory({
 		decks: [entry('a', '01001', 'guardian', 10), entry('b', '01001', 'guardian', 5), entry('c', '01002', 'seeker')],
@@ -232,7 +286,8 @@ describe('deck history', () => {
 		expect(roland.record.wins.total).toBe(1);
 		expect(winRate(roland.record)).toBe(50);
 		expect(roland.cards).toEqual([{ code: '01020', decks: 2 }]);
-		expect(roland.archetypes).toEqual([{ id: 'melee', decks: 1 }]);
+		expect(roland.archetypes).toEqual([{ id: 'melee', decks: 1, investigators: ['01001'] }]);
+		expect(roland.classCards).toEqual({ guardian: 2 });
 		expect(new Date(roland.firstPlayed!).getUTCFullYear()).toBe(2022);
 	});
 

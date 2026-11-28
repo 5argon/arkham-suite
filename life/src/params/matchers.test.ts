@@ -3,6 +3,7 @@ import { match as profileScope } from './profileScope';
 import { match as playerClass } from './playerClass';
 import { match as cardSection } from './cardSection';
 import { match as campaignSlug } from './campaignSlug';
+import { match as investigatorSlug } from './investigatorSlug';
 
 // The route matchers are the server-side URL validity gates for the profile tree.
 describe('profile route matchers', () => {
@@ -30,6 +31,14 @@ describe('profile route matchers', () => {
 		// anything else 404s
 		expect(cardSection('bogus')).toBe(false);
 		expect(cardSection('customize')).toBe(false); // reserved literal child, not a section
+	});
+
+	it('investigatorSlug matches an investigator name slug, never a class', () => {
+		expect(investigatorSlug('roland-banks')).toBe(true);
+		expect(investigatorSlug('skids-otoole')).toBe(true);
+		expect(investigatorSlug('kohaku-narukami')).toBe(true);
+		expect(investigatorSlug('guardian')).toBe(false);
+		expect(investigatorSlug('customize')).toBe(false);
 	});
 
 	it('campaignSlug matches known campaign slugs only', () => {

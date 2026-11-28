@@ -15,10 +15,18 @@ const def = (
 ): WidgetDef => ({ id, label, panes, primaryPane, ...rest });
 
 const CARD_PAGES: PaneId[] = ['cardsHome', 'cardClassDetail'];
+const INVESTIGATOR_PAGES: PaneId[] = ['investigatorsHome', 'investigatorClassDetail'];
+/** Every page a deck-wide widget can narrow to: all decks, a class's, or one investigator's. */
+const DECK_PAGES: PaneId[] = [...INVESTIGATOR_PAGES, 'investigatorDetail', 'cardsHome'];
 const topCount = (fallback: number): WidgetConfigOption[] => [
 	{ kind: 'count', fallback, choices: [5, 10, 15] }
 ];
 const wide = { fullWidth: true };
+/** Sixes fill the two, three and six columns the cards lay out in. */
+const MAINS_COUNT: WidgetConfigOption[] = [{ kind: 'count', fallback: 6, choices: [6, 12, 18] }];
+
+/** Card themes with a widget of their own: every card of the theme, lit by use. */
+export const THEME_CARDS = ['bless', 'curse', 'seal', 'bonded', 'myriad', 'exile'] as const;
 
 export const SHARED_WIDGETS: WidgetDef[] = [
 	def('overview', m.framework_label_overview, ['campaignDetail'], 'campaignDetail'),
@@ -61,7 +69,10 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	def('specialInteractions', m.framework_label_special_interactions, ['campaignDetail'], 'campaignDetail'),
 	def('standaloneUsage', m.framework_label_standalone_usage, ['home'], 'home'),
 
-	def('cardInsights', m.framework_label_card_insights, CARD_PAGES, 'cardsHome', wide),
+	def('cardInsights', m.framework_label_card_insights, CARD_PAGES, 'cardsHome', {
+		...wide,
+		classLabel: m.framework_label_card_insights_class
+	}),
 	def('favoriteCard', m.framework_label_favorite_card, ['home', ...CARD_PAGES], 'cardsHome', {
 		...wide,
 		classLabel: m.framework_label_favorite_card_class,
@@ -104,6 +115,18 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		...wide,
 		classLabel: m.framework_label_customizable_cards_class
 	}),
+	...THEME_CARDS.map((theme) =>
+		def(
+			`${theme}Cards`,
+			() => m.framework_label_theme_cards({ theme }),
+			[...CARD_PAGES, 'cardsKeywords'],
+			'cardsKeywords',
+			{
+				...wide,
+				classLabel: ({ cls }) => m.framework_label_theme_cards_class({ theme, cls })
+			}
+		)
+	),
 	// Specialist cards are all Neutral, so they default to the class page.
 	def('specialistCards', m.framework_label_specialist_cards, CARD_PAGES, 'cardClassDetail', wide),
 	def('coreNeutralL0', m.framework_label_core_neutral_l0, ['cardsHome', 'cardsCore'], 'cardsCore', wide),
@@ -114,12 +137,88 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	def('viciousBlowDeduction', m.framework_label_vicious_blow_deduction, ['cardsHome', 'cardsSkill'], 'cardsSkill'),
 	def('coreSetNeutralSkills', m.framework_label_core_set_neutral_skills, ['cardsHome', 'cardsSkill'], 'cardsSkill'),
 
-	def('deckStats', m.framework_label_deck_stats, ['investigatorsHome', 'investigatorClassDetail'], 'investigatorsHome', {
+	def('cardStaples', m.framework_label_card_staples, CARD_PAGES, 'cardsHome', {
 		...wide,
-		classLabel: m.framework_label_deck_stats_class,
-		config: topCount(5)
+		classLabel: m.framework_label_card_staples_class,
+		config: [{ kind: 'count', fallback: 5, choices: [5, 10] }]
 	}),
-	// No Neutral variant: too few neutral investigators.
+	def('cardTopAssets', m.framework_label_card_top_assets, ['cardsAsset', 'cardsHome'], 'cardsAsset', {
+		...wide,
+		variantType: 'asset',
+		config: topCount(10)
+	}),
+	def('cardTopEvents', m.framework_label_card_top_events, ['cardsEvent', 'cardsHome'], 'cardsEvent', {
+		...wide,
+		variantType: 'event',
+		config: topCount(10)
+	}),
+	def('cardTopSkills', m.framework_label_card_top_skills, ['cardsSkill', 'cardsHome'], 'cardsSkill', {
+		...wide,
+		variantType: 'skill',
+		config: topCount(10)
+	}),
+	def('cardLoadout', m.framework_label_card_loadout, [...CARD_PAGES, 'cardsAsset'], 'cardsHome', {
+		...wide,
+		classLabel: m.framework_label_card_loadout_class
+	}),
+	def('cardTraits', m.framework_label_card_traits, CARD_PAGES, 'cardsHome', {
+		classLabel: m.framework_label_card_traits_class
+	}),
+	def('cardTraitsAsset', m.framework_label_card_traits_asset, ['cardsAsset'], 'cardsAsset', {
+		variantType: 'asset'
+	}),
+	def('cardTraitsEvent', m.framework_label_card_traits_event, ['cardsEvent'], 'cardsEvent', {
+		variantType: 'event'
+	}),
+	def('cardTraitsSkill', m.framework_label_card_traits_skill, ['cardsSkill'], 'cardsSkill', {
+		variantType: 'skill'
+	}),
+	def('cardPurchases', m.framework_label_card_purchases, [...CARD_PAGES, 'cardsLevels'], 'cardsHome', {
+		classLabel: m.framework_label_card_purchases_class,
+		config: topCount(10)
+	}),
+	def('cardCuts', m.framework_label_card_cuts, CARD_PAGES, 'cardsHome', {
+		classLabel: m.framework_label_card_cuts_class,
+		config: topCount(10)
+	}),
+	def('cardPickRate', m.framework_label_card_pick_rate, CARD_PAGES, 'cardsHome', {
+		classLabel: m.framework_label_card_pick_rate_class,
+		config: topCount(10)
+	}),
+	def('xpSpending', m.framework_label_xp_spending, ['cardsHome', 'cardsLevels'], 'cardsLevels'),
+	def('basicWeaknesses', m.framework_label_basic_weaknesses, ['cardsHome'], 'cardsHome', wide),
+	def('campaignCards', m.framework_label_campaign_cards, ['cardsHome'], 'cardsHome', wide),
+	def('cardExiled', m.framework_label_card_exiled, ['cardsHome', 'cardsKeywords'], 'cardsKeywords', wide),
+	def('cardCycles', m.framework_label_card_cycles, ['cardsHome'], 'cardsHome', wide),
+	def('cardClassUsers', m.framework_label_card_class_users, ['cardClassDetail'], 'cardClassDetail', {
+		...wide,
+		classLabel: m.framework_label_card_class_users_class
+	}),
+	def('deckIcons', m.framework_label_deck_icons, ['cardsSkill', 'cardsHome'], 'cardsSkill'),
+
+	def('deckPlaystyle', m.framework_label_deck_playstyle, DECK_PAGES, 'cardsHome', {
+		classLabel: m.framework_label_deck_playstyle_class
+	}),
+	def('deckShape', m.framework_label_deck_shape, DECK_PAGES, 'cardsHome', {
+		classLabel: m.framework_label_deck_shape_class
+	}),
+	def('deckArchetypes', m.framework_label_deck_archetypes, DECK_PAGES, 'cardsHome', {
+		...wide,
+		classLabel: m.framework_label_deck_archetypes_class
+	}),
+	def('deckRecords', m.framework_label_deck_records, INVESTIGATOR_PAGES, 'investigatorsHome', {
+		classLabel: m.framework_label_deck_records_class
+	}),
+
+	def('investigatorCareer', m.framework_label_investigator_career, [...INVESTIGATOR_PAGES, 'home'], 'investigatorsHome', {
+		...wide,
+		classLabel: m.framework_label_investigator_career_class
+	}),
+	def('investigatorMains', m.framework_label_investigator_mains, [...INVESTIGATOR_PAGES, 'home'], 'investigatorsHome', {
+		...wide,
+		classLabel: m.framework_label_investigator_mains_class,
+		config: MAINS_COUNT
+	}),
 	def('rewardsUnlocked', m.framework_label_rewards_unlocked, ['home', 'campaignsHome'], 'home'),
 	def(
 		'standaloneOverview',
@@ -161,20 +260,46 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 			nonLog: 'full'
 		}
 	),
+	// No Neutral variant: too few neutral investigators.
 	...PLAYER_CLASSES.filter((cls) => cls !== 'neutral').map((cls) =>
 		def(
-			`deckStats_${cls}`,
-			() => m.framework_label_deck_stats_class({ cls: className(cls) }),
-			['investigatorsHome'],
+			`investigatorMains_${cls}`,
+			() => m.framework_label_investigator_mains_class({ cls: className(cls) }),
+			['investigatorsHome', 'home'],
 			'investigatorsHome',
-			{ ...wide, defaultHidden: true, variantClass: cls, config: topCount(5) }
+			{ ...wide, defaultHidden: true, variantClass: cls, config: MAINS_COUNT }
 		)
 	),
-	def('investigatorInsights', m.framework_label_investigator_insights, ['investigatorsHome', 'investigatorClassDetail'], 'investigatorsHome', {
+	def(
+		'classAffinity',
+		m.framework_label_class_affinity,
+		[...INVESTIGATOR_PAGES, 'cardClassDetail', 'home'],
+		'investigatorsHome',
+		{ ...wide, classLabel: m.framework_label_class_affinity_class }
+	),
+	def('investigatorSkills', m.framework_label_investigator_skills, INVESTIGATOR_PAGES, 'investigatorsHome', {
+		classLabel: m.framework_label_investigator_skills_class
+	}),
+	def('investigatorRoster', m.framework_label_investigator_roster, INVESTIGATOR_PAGES, 'investigatorsHome', {
 		...wide,
-		config: [
-			{ kind: 'toggle', key: 'ignoreParallel', label: m.framework_ignore_parallel_investigators },
-			{ kind: 'toggle', key: 'ignore5u21', label: m.framework_ignore_subject_5u21 }
-		]
-	})
+		classLabel: m.framework_label_investigator_roster_class
+	}),
+	def('investigatorTable', m.framework_label_investigator_table, INVESTIGATOR_PAGES, 'investigatorsHome', {
+		...wide,
+		classLabel: m.framework_label_investigator_table_class
+	}),
+	def('investigatorYears', m.framework_label_investigator_years, ['investigatorsHome'], 'investigatorsHome', wide),
+	def('investigatorFates', m.framework_label_investigator_fates, INVESTIGATOR_PAGES, 'investigatorsHome', {
+		classLabel: m.framework_label_investigator_fates_class
+	}),
+	def('investigatorPartners', m.framework_label_investigator_partners, ['investigatorsHome', 'investigatorDetail'], 'investigatorsHome'),
+	def('investigatorVersions', m.framework_label_investigator_versions, INVESTIGATOR_PAGES, 'investigatorsHome', {
+		classLabel: m.framework_label_investigator_versions_class
+	}),
+	def('investigatorHeader', m.framework_label_investigator_header, ['investigatorDetail'], 'investigatorDetail', wide),
+	def('investigatorDecks', m.framework_label_investigator_decks, ['investigatorDetail'], 'investigatorDetail', wide),
+	def('investigatorSpecialties', m.framework_label_investigator_specialties, ['investigatorDetail'], 'investigatorDetail', wide),
+	def('investigatorFavoriteCards', m.framework_label_investigator_favorite_cards, ['investigatorDetail'], 'investigatorDetail'),
+	def('investigatorPurchases', m.framework_label_investigator_purchases, ['investigatorDetail'], 'investigatorDetail'),
+	def('investigatorWeaknesses', m.framework_label_investigator_weaknesses, ['investigatorDetail'], 'investigatorDetail')
 ];

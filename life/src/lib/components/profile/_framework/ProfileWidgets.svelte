@@ -15,7 +15,8 @@
 		payload,
 		campaign = null,
 		standalone = null,
-		classFilter = null
+		classFilter = null,
+		investigator = null
 	}: {
 		rows: ProfileRow[];
 		payload: ProfilePayload;
@@ -25,6 +26,8 @@
 		standalone?: string | null;
 		/** Set on a class detail page. */
 		classFilter?: string | null;
+		/** Set on an investigator's page: their canonical printing. */
+		investigator?: string | null;
 	} = $props();
 
 	const family = $derived(campaign?.family ?? null);
@@ -80,6 +83,7 @@
 			slot,
 			family,
 			classFilter,
+			investigator,
 			blob,
 			ctx: {
 				family,

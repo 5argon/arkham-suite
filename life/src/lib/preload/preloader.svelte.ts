@@ -22,6 +22,8 @@ export type PreloadProgress = {
 const CARD_SUBPAGES = ['core', 'asset', 'event', 'skill', 'keywords', 'levels'];
 /** Any class slug warms the shared `[class]` chunk. */
 const REPRESENTATIVE_CLASS = 'guardian';
+/** Any investigator slug warms the shared `[investigator]` chunk. */
+const REPRESENTATIVE_INVESTIGATOR = 'roland-banks';
 /** How long the "ready" caption lingers before the bar collapses (ms). */
 const READY_LINGER_MS = 2500;
 
@@ -51,6 +53,7 @@ class Preloader {
 			`${base}/cards/${REPRESENTATIVE_CLASS}`,
 			`${base}/investigators`,
 			`${base}/investigators/${REPRESENTATIVE_CLASS}`,
+			`${base}/investigators/${REPRESENTATIVE_INVESTIGATOR}`,
 		];
 		// One campaign warms the shared `[campaign]` chunk.
 		const firstCampaign = databaseStore.doc?.campaigns[0]?.campaignCode;

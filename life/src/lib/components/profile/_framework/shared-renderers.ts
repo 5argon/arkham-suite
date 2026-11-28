@@ -60,8 +60,58 @@ import StandaloneEndings from '../standalones/StandaloneEndings.svelte';
 import ChallengeAdvanced from '../standalones/side/ChallengeAdvanced.svelte';
 import ChallengeScore from '../standalones/side/ChallengeScore.svelte';
 import { standaloneText } from '../standalones/side/text';
-import InvestigatorInsightsView from '../investigators/InvestigatorInsightsView.svelte';
-import MostUsedInvestigatorsView from '../investigators/MostUsedInvestigatorsView.svelte';
+import {
+	basicWeaknessPool,
+	productUsage,
+	rankedCards,
+	type CardTypeFilter
+} from '$lib/campaign/decks/card-views';
+import {
+	deckRecordLines,
+	roleShares,
+	scopedCareers,
+	scopedDecks,
+	scopedSums,
+	tablePartners,
+	type DeckScope
+} from '$lib/campaign/decks/deck-views';
+import {
+	classAffinities,
+	ownedInvestigators,
+	statAverages
+} from '$lib/campaign/decks/investigator-views';
+import { cardTags } from '$lib/campaign/decks/card-roles';
+import { THEME_CARDS } from '$lib/campaign/profile/widgets/shared';
+import BasicWeaknessesView from '../cards/BasicWeaknessesView.svelte';
+import CampaignCardsView from '../cards/CampaignCardsView.svelte';
+import CardClassUsersView from '../cards/CardClassUsersView.svelte';
+import CardCyclesView from '../cards/CardCyclesView.svelte';
+import CardExiledView from '../cards/CardExiledView.svelte';
+import CardLoadoutView from '../cards/CardLoadoutView.svelte';
+import CardRankListView from '../cards/CardRankListView.svelte';
+import CardRankWallView from '../cards/CardRankWallView.svelte';
+import CardStaplesView from '../cards/CardStaplesView.svelte';
+import CardTraitsView from '../cards/CardTraitsView.svelte';
+import XpSpendingView from '../cards/XpSpendingView.svelte';
+import DeckArchetypesView from '../decks/DeckArchetypesView.svelte';
+import DeckIconsView from '../decks/DeckIconsView.svelte';
+import DeckPlaystyleView from '../decks/DeckPlaystyleView.svelte';
+import DeckRecordsView from '../decks/DeckRecordsView.svelte';
+import DeckShapeView from '../decks/DeckShapeView.svelte';
+import InvestigatorCareerView from '../investigators/InvestigatorCareerView.svelte';
+import ClassAffinityView from '../investigators/ClassAffinityView.svelte';
+import InvestigatorFatesView from '../investigators/InvestigatorFatesView.svelte';
+import InvestigatorMainsView from '../investigators/InvestigatorMainsView.svelte';
+import InvestigatorPartnersView from '../investigators/InvestigatorPartnersView.svelte';
+import InvestigatorRosterView from '../investigators/InvestigatorRosterView.svelte';
+import InvestigatorSkillsView from '../investigators/InvestigatorSkillsView.svelte';
+import InvestigatorTableView from '../investigators/InvestigatorTableView.svelte';
+import InvestigatorVersionsView from '../investigators/InvestigatorVersionsView.svelte';
+import InvestigatorYearsView from '../investigators/InvestigatorYearsView.svelte';
+import InvestigatorCardsView from '../investigators/detail/InvestigatorCardsView.svelte';
+import InvestigatorDecksView from '../investigators/detail/InvestigatorDecksView.svelte';
+import InvestigatorHeaderView from '../investigators/detail/InvestigatorHeaderView.svelte';
+import InvestigatorSpecialtiesView from '../investigators/detail/InvestigatorSpecialtiesView.svelte';
 
 const count = (c: RenderContext, fallback: number) =>
 	typeof c.slot.config?.count === 'number' ? c.slot.config.count : fallback;
@@ -129,6 +179,13 @@ const cardUtilization = (predicate: typeof isPermanent) =>
 		classFilter: c.classFilter
 	}));
 
+const themeWidgets = Object.fromEntries(
+	THEME_CARDS.map((theme) => [
+		`${theme}Cards`,
+		cardUtilization((card) => cardTags(card.code).has(theme))
+	])
+);
+
 const spotlightWidgets = Object.fromEntries(
 	Object.entries(SPOTLIGHT_WIDGETS).map(([id, w]) => [
 		id,
@@ -151,11 +208,43 @@ const favoriteCard = widget(MostUsedNonCoreView, (c) => ({
 	count: count(c, 10)
 }));
 
-const deckStats = widget(MostUsedInvestigatorsView, (c) => ({
-	investigators: c.payload.investigators,
-	classFilter: classOf(c),
-	count: count(c, 5)
+/** The decks a widget covers on its page: one investigator's, one class's, or all of them. */
+const scopeOf = (c: RenderContext): DeckScope => ({
+	cls: c.investigator ? null : (classOf(c) ?? null),
+	investigator: c.investigator
+});
+const isScoped = (c: RenderContext): boolean => !!scopeOf(c).cls || !!scopeOf(c).investigator;
+
+/** The cards the decks ran, narrowed to the page's card class and the widget's card type. */
+const ranksOf = (c: RenderContext, type: CardTypeFilter | null = c.def.variantType ?? null) =>
+	rankedCards(c.payload.cardStats, { cls: c.classFilter, type });
+
+const investigatorMains = widget(InvestigatorMainsView, (c) => ({
+	careers: scopedCareers(c.payload, scopeOf(c)),
+	count: count(c, 6)
 }));
+
+const cardRankList = (mode: 'bought' | 'cut' | 'pick') =>
+	widget(CardRankListView, (c) => ({
+		ranks: ranksOf(c),
+		mode,
+		count: count(c, 10),
+		lists: c.payload.deckCareer.totals.lists
+	}));
+
+const cardRankWall = widget(CardRankWallView, (c) => ({ ranks: ranksOf(c), count: count(c, 10) }));
+
+const cardTraits = widget(CardTraitsView, (c) => ({ ranks: ranksOf(c), tone: c.classFilter }));
+
+/** An investigator's own list of cards (favourites, purchases, weaknesses). */
+const investigatorCards = (
+	pick: 'cards' | 'bought' | 'weaknesses',
+	empty: () => string
+): WidgetRenderer =>
+	widget(InvestigatorCardsView, (c) => {
+		const career = c.payload.investigatorCareers.find((i) => i.code === c.investigator);
+		return { cards: career?.[pick] ?? [], decks: career?.decks ?? 0, empty: empty() };
+	});
 
 const PLAYER_CLASSES = ['guardian', 'seeker', 'rogue', 'mystic', 'survivor', 'neutral'];
 
@@ -294,6 +383,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		specialistUsage: c.payload.specialistUsage
 	})),
 	...spotlightWidgets,
+	...themeWidgets,
 	charismaRelic: widget(CharismaRelicView, (c) => ({
 		cardUsage: c.payload.cardUsage,
 		insightDecks: c.payload.insightDecks,
@@ -306,14 +396,125 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		eligibilityInsights: c.payload.eligibilityInsights
 	})),
 
-	deckStats,
-	...Object.fromEntries(PLAYER_CLASSES.map((cls) => [`deckStats_${cls}`, deckStats])),
-	investigatorInsights: widget(InvestigatorInsightsView, (c) => ({
-		investigators: c.payload.investigators,
-		ownedProducts: c.payload.settings.ownedProducts,
-		classFilter: c.classFilter,
-		config: c.slot.config
-	}))
+	cardStaples: widget(CardStaplesView, (c) => ({
+		byType: {
+			asset: ranksOf(c, 'asset'),
+			event: ranksOf(c, 'event'),
+			skill: ranksOf(c, 'skill')
+		},
+		count: count(c, 5)
+	})),
+	cardTopAssets: cardRankWall,
+	cardTopEvents: cardRankWall,
+	cardTopSkills: cardRankWall,
+	cardLoadout: widget(CardLoadoutView, (c) => ({ ranks: ranksOf(c, 'asset') })),
+	cardTraits,
+	cardTraitsAsset: cardTraits,
+	cardTraitsEvent: cardTraits,
+	cardTraitsSkill: cardTraits,
+	cardPurchases: cardRankList('bought'),
+	cardCuts: cardRankList('cut'),
+	cardPickRate: cardRankList('pick'),
+	xpSpending: widget(XpSpendingView, (c) => ({ sums: c.payload.deckCareer, ranks: ranksOf(c) })),
+	basicWeaknesses: widget(
+		BasicWeaknessesView,
+		(c) => ({
+			pool: basicWeaknessPool(c.payload.settings.ownedProducts),
+			draws: c.payload.weaknessDraws
+		}),
+		(c) =>
+			m.framework_title_basic_weaknesses({
+				drawn: c.payload.weaknessDraws.length,
+				total: basicWeaknessPool(c.payload.settings.ownedProducts).length
+			})
+	),
+	campaignCards: widget(CampaignCardsView, (c) => ({ cards: c.payload.campaignCards })),
+	cardExiled: widget(CardExiledView, (c) => ({ exiled: c.payload.exiled })),
+	cardCycles: widget(CardCyclesView, (c) => ({
+		products: productUsage(c.payload.cardStats, c.payload.settings.ownedProducts)
+	})),
+	cardClassUsers: widget(CardClassUsersView, (c) => ({
+		careers: c.payload.investigatorCareers,
+		cls: c.classFilter ?? 'neutral'
+	})),
+	deckIcons: widget(DeckIconsView, (c) => ({ totals: scopedSums(c.payload, scopeOf(c)).totals })),
+
+	deckPlaystyle: widget(DeckPlaystyleView, (c) => {
+		const totals = scopedSums(c.payload, scopeOf(c)).totals;
+		return {
+			shares: roleShares(totals),
+			reference: isScoped(c) ? roleShares(c.payload.deckCareer.totals) : null,
+			lists: totals.lists
+		};
+	}),
+	deckShape: widget(DeckShapeView, (c) => ({ totals: scopedSums(c.payload, scopeOf(c)).totals })),
+	deckArchetypes: widget(DeckArchetypesView, (c) => {
+		const sums = scopedSums(c.payload, scopeOf(c));
+		return { archetypes: sums.archetypes, lists: sums.totals.lists, showUnmet: !c.investigator };
+	}),
+	deckRecords: widget(DeckRecordsView, (c) => ({
+		lines: deckRecordLines(scopedDecks(c.payload, scopeOf(c)))
+	})),
+
+	investigatorCareer: widget(InvestigatorCareerView, (c) => {
+		const scope = scopeOf(c);
+		return {
+			sums: scopedSums(c.payload, scope),
+			played: scopedCareers(c.payload, scope).length,
+			roster: ownedInvestigators(c.payload.settings.ownedProducts, scope.cls).length,
+			classes: scope.cls ? null : c.payload.deckCareer.classes
+		};
+	}),
+	investigatorMains,
+	...Object.fromEntries(
+		PLAYER_CLASSES.map((cls) => [`investigatorMains_${cls}`, investigatorMains])
+	),
+	classAffinity: widget(ClassAffinityView, (c) => {
+		const all = classAffinities(c.payload);
+		const cls = classOf(c);
+		return { classes: cls ? all.filter((a) => a.cls === cls) : all, lead: !cls };
+	}),
+	investigatorSkills: widget(InvestigatorSkillsView, (c) => ({
+		averages: statAverages(
+			scopedCareers(c.payload, scopeOf(c)),
+			ownedInvestigators(c.payload.settings.ownedProducts, scopeOf(c).cls)
+		)
+	})),
+	investigatorRoster: widget(InvestigatorRosterView, (c) => ({
+		roster: ownedInvestigators(c.payload.settings.ownedProducts, scopeOf(c).cls),
+		careers: c.payload.investigatorCareers
+	})),
+	investigatorTable: widget(InvestigatorTableView, (c) => ({
+		careers: scopedCareers(c.payload, scopeOf(c))
+	})),
+	investigatorYears: widget(InvestigatorYearsView, (c) => ({ years: c.payload.deckCareer.years })),
+	investigatorFates: widget(InvestigatorFatesView, (c) => ({
+		careers: scopedCareers(c.payload, scopeOf(c))
+	})),
+	investigatorPartners: widget(InvestigatorPartnersView, (c) => ({
+		partners: tablePartners(scopedCareers(c.payload, scopeOf(c)), 6)
+	})),
+	investigatorVersions: widget(InvestigatorVersionsView, (c) => ({
+		careers: scopedCareers(c.payload, scopeOf(c))
+	})),
+	investigatorHeader: widget(
+		InvestigatorHeaderView,
+		(c) => ({
+			card: cardByCode(c.investigator ?? '') ?? null,
+			career: c.payload.investigatorCareers.find((i) => i.code === c.investigator) ?? null
+		}),
+		(c) => cardByCode(c.investigator ?? '')?.name ?? c.def.label()
+	),
+	investigatorDecks: widget(InvestigatorDecksView, (c) => ({
+		decks: scopedDecks(c.payload, scopeOf(c))
+	})),
+	investigatorSpecialties: widget(InvestigatorSpecialtiesView, (c) => {
+		const career = c.payload.investigatorCareers.find((i) => i.code === c.investigator);
+		return { specialties: career?.specialties ?? [], decks: career?.decks ?? 0 };
+	}),
+	investigatorFavoriteCards: investigatorCards('cards', m.investigators_cards_empty),
+	investigatorPurchases: investigatorCards('bought', m.cards_purchases_empty),
+	investigatorWeaknesses: investigatorCards('weaknesses', m.investigators_weaknesses_empty)
 };
 
 /** Whether the subject owns the product a reward card comes in: a locked reward from a product they

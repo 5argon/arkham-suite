@@ -4,7 +4,11 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import { BorderedContainer, Button, HelpParagraph, MarginFull, UserDisplay } from '@5argon/arkham-life-ui';
 	import { resolveCardSubpageSlug } from '$lib/campaign/profile/profile-card-subpages';
-	import { campaignDisplayName, classDisplayName } from '$lib/campaign/profile/profile-slugs';
+	import {
+		campaignDisplayName,
+		classDisplayName,
+		resolveInvestigatorSlug
+	} from '$lib/campaign/profile/profile-slugs';
 	import { resolveCardOrNull } from '$lib/card-data';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { ensureDatabaseLoaded } from '$lib/database/bootstrap';
@@ -64,7 +68,11 @@
 				});
 		} else if (section === 'investigators') {
 			out.push({ label: m.framework_page_crumb_investigators(), href: `${base}/investigators` });
-			if (slug) out.push({ label: classDisplayName(slug), href: `${base}/investigators/${slug}` });
+			if (slug)
+				out.push({
+					label: resolveInvestigatorSlug(slug)?.name ?? classDisplayName(slug),
+					href: `${base}/investigators/${slug}`
+				});
 		} else if (section === 'standalones') {
 			out.push({ label: m.framework_page_crumb_standalones(), href: `${base}/standalones` });
 			// standalones / (pack | campaign) / [campaign] / scenario

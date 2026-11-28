@@ -75,7 +75,8 @@ const DECK_CATEGORY_PANES = new Set<PaneId>([
 	'cardsKeywords',
 	'cardsLevels',
 	'investigatorsHome',
-	'investigatorClassDetail'
+	'investigatorClassDetail',
+	'investigatorDetail'
 ]);
 
 /** Belongs to the deck-derived Cards / Investigators categories, which "campaign categories only"

@@ -81,19 +81,19 @@
 			campaign != null
 				? {
 						...initialSettings,
-						v: 4,
+						v: 5,
 						campaigns: { ...initialSettings.campaigns, [campaign]: toStoredRows(rows) },
 						campaignLogOnly: { ...initialSettings.campaignLogOnly, [campaign]: campaignLogOnly }
 					}
 				: standalone != null
 					? {
 							...initialSettings,
-							v: 4,
+							v: 5,
 							standalones: { ...initialSettings.standalones, [standalone]: toStoredRows(rows) }
 						}
 					: {
 							...initialSettings,
-							v: 4,
+							v: 5,
 							panes: { ...initialSettings.panes, [pane as SharedPaneId]: toStoredRows(rows) }
 						};
 		return JSON.stringify(next);
