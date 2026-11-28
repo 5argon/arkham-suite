@@ -7,6 +7,7 @@
 import { browser } from '$app/env';
 import { preloadCode } from '$app/navigation';
 import { match } from '$app/paths';
+import { CARD_SUBPAGE_SLUGS } from '$lib/campaign/profile/card-subpage-slugs';
 import { databaseStore } from '$lib/database/database.svelte';
 
 export type PreloadProgress = {
@@ -18,8 +19,6 @@ export type PreloadProgress = {
 	ready: boolean;
 };
 
-/** Static card sub-pages — each is its own route chunk. */
-const CARD_SUBPAGES = ['core', 'asset', 'event', 'skill', 'keywords', 'levels'];
 /** Any class slug warms the shared `[class]` chunk. */
 const REPRESENTATIVE_CLASS = 'guardian';
 /** Any investigator slug warms the shared `[investigator]` chunk. */
@@ -49,7 +48,7 @@ class Preloader {
 			base,
 			`${base}/campaigns`,
 			`${base}/cards`,
-			...CARD_SUBPAGES.map((s) => `${base}/cards/${s}`),
+			...CARD_SUBPAGE_SLUGS.map((s) => `${base}/cards/${s}`),
 			`${base}/cards/${REPRESENTATIVE_CLASS}`,
 			`${base}/investigators`,
 			`${base}/investigators/${REPRESENTATIVE_CLASS}`,

@@ -1,42 +1,35 @@
-/**
- * profile-card-subpages.ts — the registry of inner pages under the cards page,
- * one per card taxonomy (core set, asset, event, skill, keyword, level), parallel
- * to the dynamic "By Class" page. Each maps a URL slug to its layout pane and a
- * localized display name; this is the single source of truth driving the cards
- * index nav grid, the shared section/customize components, and the route wrappers.
- *
- * Client-safe (no Svelte imports), mirroring `profile-widgets.ts`.
- */
-
+/** The card-type pages under a profile's cards page (core set, asset, event, skill, keywords,
+ *  levels), beside the per-class pages: each slug's layout pane and display name. */
 import * as m from '$lib/paraglide/messages.js';
+import { CARD_SUBPAGE_SLUGS, type CardSubpageSlug } from './card-subpage-slugs';
 import type { SharedPaneId } from './profile-settings';
 
-export type CardSubpageSlug = 'core' | 'asset' | 'event' | 'skill' | 'keywords' | 'levels';
+export type { CardSubpageSlug };
 
 export interface CardSubpage {
-	/** URL segment under `/cards` (e.g. `core` → `/cards/core`). */
+	/** URL segment under `/cards`. */
 	slug: CardSubpageSlug;
-	/** The (shared, stored) layout pane whose rows this page renders. */
+	/** The stored layout pane the page renders. */
 	pane: SharedPaneId;
-	/** Localized display name (nav tile + page/customize title). */
 	name: () => string;
 }
 
-/** Ordered — drives the cards index "By type" nav grid. */
-export const CARD_SUBPAGES: CardSubpage[] = [
-	{ slug: 'core', pane: 'cardsCore', name: m.cards_core_name },
-	{ slug: 'asset', pane: 'cardsAsset', name: m.cards_asset_name },
-	{ slug: 'event', pane: 'cardsEvent', name: m.cards_event_name },
-	{ slug: 'skill', pane: 'cardsSkill', name: m.cards_skill_name },
-	{ slug: 'keywords', pane: 'cardsKeywords', name: m.cards_keywords_name },
-	{ slug: 'levels', pane: 'cardsLevels', name: m.cards_levels_name }
-];
+const PAGES: Record<CardSubpageSlug, Omit<CardSubpage, 'slug'>> = {
+	core: { pane: 'cardsCore', name: m.cards_core_name },
+	asset: { pane: 'cardsAsset', name: m.cards_asset_name },
+	event: { pane: 'cardsEvent', name: m.cards_event_name },
+	skill: { pane: 'cardsSkill', name: m.cards_skill_name },
+	keywords: { pane: 'cardsKeywords', name: m.cards_keywords_name },
+	levels: { pane: 'cardsLevels', name: m.cards_levels_name }
+};
 
-export const CARD_SUBPAGE_BY_SLUG: Record<CardSubpageSlug, CardSubpage> = Object.fromEntries(
-	CARD_SUBPAGES.map((s) => [s.slug, s])
-) as Record<CardSubpageSlug, CardSubpage>;
+/** In nav order. */
+export const CARD_SUBPAGES: CardSubpage[] = CARD_SUBPAGE_SLUGS.map((slug) => ({
+	slug,
+	...PAGES[slug]
+}));
 
-/** Resolve a URL slug to its sub-page, or null if it isn't a card-type page. */
+/** The card-type page behind a URL slug, or null when the slug is not one. */
 export function resolveCardSubpageSlug(slug: string): CardSubpage | null {
-	return CARD_SUBPAGE_BY_SLUG[slug as CardSubpageSlug] ?? null;
+	return CARD_SUBPAGES.find((s) => s.slug === slug) ?? null;
 }

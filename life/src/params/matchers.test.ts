@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { match as profileScope } from './profileScope';
-import { match as playerClass } from './playerClass';
-import { match as cardSection } from './cardSection';
-import { match as campaignSlug } from './campaignSlug';
-import { match as investigatorSlug } from './investigatorSlug';
+import { match as profileScope } from './profileScope.ts';
+import { match as playerClass } from './playerClass.ts';
+import { match as cardSection } from './cardSection.ts';
+import { match as campaignSlug } from './campaignSlug.ts';
+import { match as investigatorSlug } from './investigatorSlug.ts';
 
 // The route matchers are the server-side URL validity gates for the profile tree.
 describe('profile route matchers', () => {
@@ -22,7 +22,6 @@ describe('profile route matchers', () => {
 	});
 
 	it('cardSection matches a card-type sub-page OR a class', () => {
-		// sub-page slugs from the CARD_SUBPAGES registry
 		for (const s of ['core', 'asset', 'event', 'skill', 'keywords', 'levels']) {
 			expect(cardSection(s)).toBe(true);
 		}
@@ -33,12 +32,12 @@ describe('profile route matchers', () => {
 		expect(cardSection('customize')).toBe(false); // reserved literal child, not a section
 	});
 
-	it('investigatorSlug matches an investigator name slug, never a class', () => {
+	it('investigatorSlug matches a name slug, never a class', () => {
 		expect(investigatorSlug('roland-banks')).toBe(true);
-		expect(investigatorSlug('skids-otoole')).toBe(true);
-		expect(investigatorSlug('kohaku-narukami')).toBe(true);
+		expect(investigatorSlug('subject-5u-21')).toBe(true);
 		expect(investigatorSlug('guardian')).toBe(false);
-		expect(investigatorSlug('customize')).toBe(false);
+		expect(investigatorSlug('Roland Banks')).toBe(false);
+		expect(investigatorSlug('roland--banks')).toBe(false);
 	});
 
 	it('campaignSlug matches known campaign slugs only', () => {

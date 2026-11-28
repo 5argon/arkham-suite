@@ -1,7 +1,8 @@
-import { resolveCardSubpageSlug } from '$lib/campaign/profile/profile-card-subpages';
-import { resolveClassSlug } from '$lib/campaign/profile/profile-slugs';
+import { CARD_SUBPAGE_SLUGS } from '../lib/campaign/profile/card-subpage-slugs.ts';
+import { match as playerClass } from './playerClass.ts';
 
-/** The `[section]` segment under a profile's `cards/` page: a card sub-page slug (`CARD_SUBPAGES`)
- *  or a `CardClass`, so one route serves both. */
-export const match = (param: string): boolean =>
-	resolveCardSubpageSlug(param) !== null || resolveClassSlug(param) !== null;
+const subpages: readonly string[] = CARD_SUBPAGE_SLUGS;
+
+/** The `[section]` segment under a profile's `cards/` page: a card-type page slug or a card class,
+ *  so one route serves both. */
+export const match = (param: string): boolean => subpages.includes(param) || playerClass(param);

@@ -1,4 +1,6 @@
-import { resolveClassSlug } from '$lib/campaign/profile/profile-slugs';
+import { CardClass } from '@5argon/arkham-kohaku';
 
-/** The `[class]` segment under a profile's investigators page: a `CardClass` value. */
-export const match = (param: string): boolean => resolveClassSlug(param) !== null;
+const classes: readonly string[] = Object.values(CardClass);
+
+/** A card class segment (`guardian`, `neutral`): a `CardClass` value. */
+export const match = (param: string): boolean => classes.includes(param);
