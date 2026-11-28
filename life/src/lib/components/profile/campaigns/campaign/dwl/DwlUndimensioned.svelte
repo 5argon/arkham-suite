@@ -16,7 +16,10 @@
 			rows={[
 				(dwl?.broods ?? []).map((b) => ({
 					tally: b.tally,
-					label: b.escaped === 0 ? m.campaign_dwl_broods_none() : m.campaign_dwl_broods_label({ n: b.escaped })
+					label:
+						b.escaped === 0
+							? m.campaign_dwl_broods_none()
+							: m.campaign_dwl_broods_label({ n: b.escaped })
 				})),
 				[
 					{ value: dwl?.townsfolk.calmed, label: m.campaign_dwl_townsfolk_calmed() },

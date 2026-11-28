@@ -2,7 +2,15 @@
 import { achievementsFor, getCampaignLog, isCleared } from '@5argon/arkham-campaign-data';
 import { playEarned } from '../../achievements/achievement-aggregate';
 import { countNotes, tallyNotes, tallyPlays, type Play } from '../../records/play';
-import { bumpCount, bumpTally, emptyTally, ensureTally, mergeTally, recentFirst, type Tally } from '../../utils/tally';
+import {
+	bumpCount,
+	bumpTally,
+	emptyTally,
+	ensureTally,
+	mergeTally,
+	recentFirst,
+	type Tally
+} from '../../utils/tally';
 import { defineCampaignBuilder } from '../define';
 import {
 	bagActDetected,
@@ -17,7 +25,12 @@ import {
 	TSK_FOUNDATION_TRUST,
 	TSK_KEY_SCENARIOS
 } from './rules';
-import { coterieAllyMembers, coterieEnemyMembers, coterieVoteRows, scenarioVersionFromLogs } from './solver';
+import {
+	coterieAllyMembers,
+	coterieEnemyMembers,
+	coterieVoteRows,
+	scenarioVersionFromLogs
+} from './solver';
 
 /** The achievements the Successful Routes widget finds a route for, in display order. */
 export const TSK_ROUTE_ACHIEVEMENTS = [
@@ -121,7 +134,11 @@ export interface CampaignTsk {
 	finaleAllies: Record<string, Tally>;
 	finaleEnemies: Record<string, Tally>;
 	/** The biggest strictly positive Yea − Nay and Nay − Yea leads, and the most Eerily Silent. */
-	voteHighs: { yeaOverNay: TskVoteHigh | null; nayOverYea: TskVoteHigh | null; silent: TskVoteHigh | null };
+	voteHighs: {
+		yeaOverNay: TskVoteHigh | null;
+		nayOverYea: TskVoteHigh | null;
+		silent: TskVoteHigh | null;
+	};
 	/** Plays reaching each Congress judgment. */
 	judgments: Record<string, Tally>;
 	routeHighlights: TskRouteHighlights;
@@ -145,14 +162,25 @@ export interface CampaignTsk {
 		ruses: { wrongLeadsTotal: number; wrongLeadsMax: number };
 	};
 	/** The secret path to Without a Trace. */
-	deadAndGone: { whistle: number; refusedWhistle: number; quinnVanished: number; offMission: number; enteredWaT: Tally };
+	deadAndGone: {
+		whistle: number;
+		refusedWhistle: number;
+		quinnVanished: number;
+		offMission: number;
+		enteredWaT: Tally;
+	};
 	/** Sanguine Shadows' secret boss; `confronted` is both outcomes together. */
 	sanguineWatcher: { tookDown: Tally; tormentContinues: Tally; confronted: Tally };
 	/** Targets kept at Sanguine Shadows → runs and the most recent route. */
 	sanguineTargets: Record<number, { runs: Tally; route: TskRoute | null }>;
 	shadesOfSuffering: { tzuUnderYourSway: Tally; tzuHasYouUnderHerSway: Tally };
 	/** `cellHollowed` counts only runs that never reached a Congress judgment. */
-	withoutATrace: { knowsTrueNature: Tally; alikiOnYourSide: Tally; notSeenAliki: Tally; cellHollowed: Tally };
+	withoutATrace: {
+		knowsTrueNature: Tally;
+		alikiOnYourSide: Tally;
+		notSeenAliki: Tally;
+		cellHollowed: Tally;
+	};
 	dealings: { workedWithEce: number; deceivedEce: number; refusedEce: number };
 	/** `deal` / `refused` are the Extra `raw_deal` choice. */
 	onThinIce: { deal: number; refused: number; thorneDisappeared: number; neverHappened: number };
@@ -186,16 +214,19 @@ function routeOf(p: Play, judgment: string | null): TskRoute | null {
 	const logs = rec.recorded.recordedLogs ?? new Set<string>();
 	const tiers = rec.scenarioTiers ?? {};
 	const finale = judgment ? congressVersionForJudgment(judgment) : null;
-	const steps = (rec.route ?? []).map(
-		(scenarioId): RouteStep => ({
-			scenarioId,
-			level: tiers[`${scenarioId}.level`],
-			version: tiers[`${scenarioId}.version`] || scenarioVersionFromLogs(scenarioId, logs) || undefined,
-			finaleVersion: scenarioId === 'congress_of_the_keys' && finale ? finale : undefined
-		})
-	);
+	const steps = (rec.route ?? []).map((scenarioId): RouteStep => ({
+		scenarioId,
+		level: tiers[`${scenarioId}.level`],
+		version:
+			tiers[`${scenarioId}.version`] || scenarioVersionFromLogs(scenarioId, logs) || undefined,
+		finaleVersion: scenarioId === 'congress_of_the_keys' && finale ? finale : undefined
+	}));
 	if (!steps.length) return null;
-	return { steps, time: rec.recorded.logCounts?.['time'] ?? null, finishDate: rec.finishDate ?? null };
+	return {
+		steps,
+		time: rec.recorded.logCounts?.['time'] ?? null,
+		finishDate: rec.finishDate ?? null
+	};
 }
 
 /** Newest first; ties keep play order. */
@@ -204,12 +235,15 @@ const byRecent = (runs: Run[]) => [...runs].sort((a, b) => b.date - a.date);
 function routeHighlights(runs: Run[]): TskRouteHighlights {
 	const won = byRecent(runs.filter((r) => r.won && r.route));
 	const byLength = new Map<number, TskRoute>();
-	for (const r of won) if (!byLength.has(r.route!.steps.length)) byLength.set(r.route!.steps.length, r.route!);
+	for (const r of won)
+		if (!byLength.has(r.route!.steps.length)) byLength.set(r.route!.steps.length, r.route!);
 	const timed = won.map((r) => r.route!).filter((r) => r.time !== null);
 	const pick = (better: (a: number, b: number) => boolean) =>
 		timed.length ? timed.reduce((best, r) => (better(r.time!, best.time!) ? r : best)) : null;
 	return {
-		byLength: [...byLength].sort((a, b) => a[0] - b[0]).map(([length, route]) => ({ length, route })),
+		byLength: [...byLength]
+			.sort((a, b) => a[0] - b[0])
+			.map(([length, route]) => ({ length, route })),
 		mostTime: pick((a, b) => a > b),
 		leastTime: pick((a, b) => a < b),
 		achievements: TSK_ROUTE_ACHIEVEMENTS.map((id) => ({
@@ -225,7 +259,8 @@ function variantRoutes(runs: Run[]) {
 	for (const { route } of byRecent(runs)) {
 		if (!route) continue;
 		for (const s of route.steps) {
-			for (const variant of [s.version, s.level]) if (variant) (routes[s.scenarioId] ??= {})[variant] ??= route;
+			for (const variant of [s.version, s.level])
+				if (variant) (routes[s.scenarioId] ??= {})[variant] ??= route;
 			if (s.version) recentVersion[s.scenarioId] ??= s.version;
 		}
 	}
@@ -271,7 +306,9 @@ function chaosBag(runs: Run[]) {
 	const beats = (c: Candidate, cur: Candidate | null) =>
 		!cur ||
 		c.score > cur.score ||
-		(c.score === cur.score && (c.run.bonusXp > cur.run.bonusXp || (c.run.bonusXp === cur.run.bonusXp && c.date >= cur.date)));
+		(c.score === cur.score &&
+			(c.run.bonusXp > cur.run.bonusXp ||
+				(c.run.bonusXp === cur.run.bonusXp && c.date >= cur.date)));
 	const bagActCounts: Record<string, number> = {};
 	let mostTablet: Candidate | null = null;
 	let mostElder: Candidate | null = null;
@@ -279,7 +316,12 @@ function chaosBag(runs: Run[]) {
 	for (const { p, route, date } of runs) {
 		const { recorded, scenarioChoices } = p.rec;
 		const acts = TSK_BAG_ACTS.filter((a) =>
-			bagActDetected(a, recorded.recordedLogs ?? new Set<string>(), recorded.crossedLogs, scenarioChoices)
+			bagActDetected(
+				a,
+				recorded.recordedLogs ?? new Set<string>(),
+				recorded.crossedLogs,
+				scenarioChoices
+			)
 		);
 		for (const a of acts) bumpCount(bagActCounts, a.id);
 		const bag = recorded.finalChaosBag;
@@ -315,7 +357,10 @@ function desiVote(p: Play): string | undefined {
 }
 
 function coterieVote(runs: Run[]) {
-	const members = new Map<string, { defaultVote: string; transitions: { toVote: string; keys: string[] }[] }>();
+	const members = new Map<
+		string,
+		{ defaultVote: string; transitions: { toVote: string; keys: string[] }[] }
+	>();
 	for (const r of coterieVoteRows()) {
 		const e = members.get(r.member) ?? { defaultVote: r.defaultVote, transitions: [] };
 		if (!r.isDefault) e.transitions.push({ toVote: r.toVote, keys: r.triggerNoteKeys });
@@ -328,8 +373,17 @@ function coterieVote(runs: Run[]) {
 	const finaleEnemies: Record<string, Tally> = {};
 	const judgments: Record<string, Tally> = {};
 	type High = TskVoteHigh & { date: number };
-	const highs: Record<'yeaOverNay' | 'nayOverYea' | 'silent', High | null> = { yeaOverNay: null, nayOverYea: null, silent: null };
-	const consider = (key: keyof typeof highs, count: number, route: TskRoute | null, date: number) => {
+	const highs: Record<'yeaOverNay' | 'nayOverYea' | 'silent', High | null> = {
+		yeaOverNay: null,
+		nayOverYea: null,
+		silent: null
+	};
+	const consider = (
+		key: keyof typeof highs,
+		count: number,
+		route: TskRoute | null,
+		date: number
+	) => {
 		const cur = highs[key];
 		if (count > 0 && (!cur || count > cur.count || (count === cur.count && date >= cur.date)))
 			highs[key] = { count, route, date };
@@ -343,15 +397,18 @@ function coterieVote(runs: Run[]) {
 			const vote =
 				member === 'desi'
 					? desiVote(p)
-					: (info.transitions.find((t) => t.keys.some((k) => p.has(k)))?.toVote ?? info.defaultVote);
+					: (info.transitions.find((t) => t.keys.some((k) => p.has(k)))?.toVote ??
+						info.defaultVote);
 			// Razin Farhi's `absent` default: he votes only when a transition fires.
 			if (!vote || vote === 'absent') continue;
 			bumpCount((voteTransitions[member] ??= {}), vote);
 			if (vote === 'yea') votes.yea += 1;
 			if (vote === 'nay') votes.nay += 1;
 			if (vote === 'silent') votes.silent += 1;
-			if (vote === 'yea' && enemyIds.has(member)) bumpTally(ensureTally(finaleEnemies, member), p.tier);
-			if (vote === 'nay' && allyIds.has(member)) bumpTally(ensureTally(finaleAllies, member), p.tier);
+			if (vote === 'yea' && enemyIds.has(member))
+				bumpTally(ensureTally(finaleEnemies, member), p.tier);
+			if (vote === 'nay' && allyIds.has(member))
+				bumpTally(ensureTally(finaleAllies, member), p.tier);
 		}
 		if (enemyIds.has('redGlovedMan')) bumpTally(ensureTally(finaleEnemies, 'redGlovedMan'), p.tier);
 		// Abstain counts for neither side, lowering both leads.
@@ -359,13 +416,18 @@ function coterieVote(runs: Run[]) {
 		consider('nayOverYea', votes.nay - votes.yea, route, date);
 		consider('silent', votes.silent, route, date);
 	}
-	const strip = (h: High | null): TskVoteHigh | null => (h ? { count: h.count, route: h.route } : null);
+	const strip = (h: High | null): TskVoteHigh | null =>
+		h ? { count: h.count, route: h.route } : null;
 	return {
 		voteTransitions,
 		finaleAllies,
 		finaleEnemies,
 		judgments,
-		voteHighs: { yeaOverNay: strip(highs.yeaOverNay), nayOverYea: strip(highs.nayOverYea), silent: strip(highs.silent) }
+		voteHighs: {
+			yeaOverNay: strip(highs.yeaOverNay),
+			nayOverYea: strip(highs.nayOverYea),
+			silent: strip(highs.silent)
+		}
 	};
 }
 
@@ -420,7 +482,11 @@ function sanguineTargets(runs: Run[]) {
 	for (const { p, route, date } of runs) {
 		// Recruiting La Chica Roja needs all six targets kept, and players stop counting once on that path.
 		const raw = p.choice('sanguine_shadows', 'targets');
-		const count = p.has('chica_roja_is_on_your_side') ? 6 : raw !== undefined && raw !== '' ? Number(raw) : NaN;
+		const count = p.has('chica_roja_is_on_your_side')
+			? 6
+			: raw !== undefined && raw !== ''
+				? Number(raw)
+				: NaN;
 		if (!Number.isInteger(count)) continue;
 		const e = (out[count] ??= { runs: emptyTally(), route: null });
 		bumpTally(e.runs, p.tier);
@@ -445,7 +511,8 @@ function deadHeat(plays: Play[]): CampaignTsk['deadHeat'] {
 		const slain = counter(p, 'slain_civilians');
 		if (rescued !== null) rescuedAll.push(rescued);
 		if (slain !== null) slainAll.push(slain);
-		if (rescued !== null && slain !== null) both.push({ rescued, slain, players: p.rec.playerCount ?? null });
+		if (rescued !== null && slain !== null)
+			both.push({ rescued, slain, players: p.rec.playerCount ?? null });
 	}
 	// Per player count, the highest score; a tie goes to more rescued, then to the earlier play.
 	const best = (score: (r: { rescued: number; slain: number }) => number): DeadHeatBestRun[] => {
@@ -455,11 +522,18 @@ function deadHeat(plays: Play[]): CampaignTsk['deadHeat'] {
 			const cur = byPlayers.get(r.players);
 			const s = score(r);
 			if (!cur || s > cur.score || (s === cur.score && r.rescued > cur.rescued))
-				byPlayers.set(r.players, { players: r.players, civilians: (r.players + 1) * 5, rescued: r.rescued, slain: r.slain, score: s });
+				byPlayers.set(r.players, {
+					players: r.players,
+					civilians: (r.players + 1) * 5,
+					rescued: r.rescued,
+					slain: r.slain,
+					score: s
+				});
 		}
 		return [...byPlayers.values()].sort((a, b) => a.players - b.players);
 	};
-	const count = (pred: (r: { rescued: number; slain: number }) => boolean) => both.filter(pred).length;
+	const count = (pred: (r: { rescued: number; slain: number }) => boolean) =>
+		both.filter(pred).length;
 	return {
 		rescuedOverSlain: count((r) => r.rescued > r.slain),
 		rescuedOverDoubleSlain: count((r) => r.rescued > 2 * r.slain),
@@ -499,7 +573,9 @@ export const buildTsk = defineCampaignBuilder<CampaignTsk>('tskc', (plays, log) 
 			date: p.rec.finishDate ?? 0,
 			won: recLog ? isCleared(recLog, p.rec.recorded) === true : false,
 			judgment,
-			achievements: recLog ? routeAchievements.filter((d) => playEarned(d, p.rec, recLog)).map((d) => d.id) : []
+			achievements: recLog
+				? routeAchievements.filter((d) => playEarned(d, p.rec, recLog)).map((d) => d.id)
+				: []
 		};
 	});
 	const count = (pred: (p: Play) => boolean) => plays.filter(pred).length;
@@ -544,7 +620,10 @@ export const buildTsk = defineCampaignBuilder<CampaignTsk>('tskc', (plays, log) 
 				completed: tallyPlays(plays, (p) => crossedOff(p, 'cell_appreciated_the_architecture')),
 				noticed: count((p) => p.has('cell_appreciated_the_architecture'))
 			},
-			quidProQuo: countNotes(plays, { amaranth: 'cell_knows_amaranths_real_name', desi: 'cell_knows_desis_past' }),
+			quidProQuo: countNotes(plays, {
+				amaranth: 'cell_knows_amaranths_real_name',
+				desi: 'cell_knows_desis_past'
+			}),
 			ruses: {
 				wrongLeadsTotal: wrongLeads.reduce((a, b) => a + b, 0),
 				wrongLeadsMax: Math.max(0, ...wrongLeads)
@@ -557,9 +636,15 @@ export const buildTsk = defineCampaignBuilder<CampaignTsk>('tskc', (plays, log) 
 				quinnVanished: 'agent_quinn_vanished_from_existence',
 				offMission: 'cell_is_off_mission'
 			}),
-			enteredWaT: tallyPlays(plays, (p) => p.has('cell_blew_the_whistle') || p.has('cell_threw_away_the_whistle'))
+			enteredWaT: tallyPlays(
+				plays,
+				(p) => p.has('cell_blew_the_whistle') || p.has('cell_threw_away_the_whistle')
+			)
 		},
-		sanguineWatcher: { ...watcher, confronted: mergeTally(watcher.tookDown, watcher.tormentContinues) },
+		sanguineWatcher: {
+			...watcher,
+			confronted: mergeTally(watcher.tookDown, watcher.tormentContinues)
+		},
 		sanguineTargets: sanguineTargets(runs),
 		shadesOfSuffering: tallyNotes(plays, {
 			tzuUnderYourSway: 'tzu_san_niang_is_under_your_sway',
@@ -573,7 +658,10 @@ export const buildTsk = defineCampaignBuilder<CampaignTsk>('tskc', (plays, log) 
 				notSeenAliki: 'have_not_seen_the_last_of_aliki_zoni_uperetria'
 			}),
 			// The Congress can hollow the cell too; a Without a Trace hollowing ends the run before any judgment.
-			cellHollowed: tallyPlays(plays, (p) => congressJudgment(p) === null && p.has('cell_was_hollowed'))
+			cellHollowed: tallyPlays(
+				plays,
+				(p) => congressJudgment(p) === null && p.has('cell_was_hollowed')
+			)
 		},
 		dealings: countNotes(plays, {
 			workedWithEce: 'cell_is_working_with_ece',

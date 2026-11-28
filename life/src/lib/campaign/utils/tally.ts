@@ -49,6 +49,9 @@ export function extentOf(values: Iterable<number | null | undefined>): Extent {
 }
 
 /** Newest first by finish date (undated last), keeping at most `cap`. */
-export function recentFirst<T extends { finishDate: number | null }>(items: T[], cap = Infinity): T[] {
+export function recentFirst<T extends { finishDate: number | null }>(
+	items: T[],
+	cap = Infinity
+): T[] {
 	return [...items].sort((a, b) => (b.finishDate ?? 0) - (a.finishDate ?? 0)).slice(0, cap);
 }

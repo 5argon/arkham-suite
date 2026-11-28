@@ -15,7 +15,7 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 		type AchievementProgress,
 		type CampaignLog,
 		type RecordedCampaignState,
-		type ResolvedAchievement,
+		type ResolvedAchievement
 	} from '@5argon/arkham-campaign-data';
 	import { SectionSeparator } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
@@ -43,8 +43,8 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 					crossedLogs: recorded.crossedLogs,
 					scenarioChoices: recorded.scenarioChoiceValues,
 					finalChaosBag: recorded.finalChaosBag,
-					won: isCleared(log, recorded) === true,
-				})[def.id],
+					won: isCleared(log, recorded) === true
+				})[def.id]
 			};
 		}
 		return evaluateAchievement(def, recorded);
@@ -85,7 +85,8 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 			}
 		}
 		// Any scenario not in the ordered list (e.g. ArkhamCards numeric-prefixed ids).
-		for (const [code, items] of byScenario) out.push({ key: code, title: scenarioTitle(log, code), items });
+		for (const [code, items] of byScenario)
+			out.push({ key: code, title: scenarioTitle(log, code), items });
 		if (wide.length) out.push({ key: '__wide', title: m.archive_ach_campaign_wide(), items: wide });
 		return out;
 	});

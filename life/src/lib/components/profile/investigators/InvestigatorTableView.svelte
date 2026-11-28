@@ -82,7 +82,10 @@
 						<div class="flex items-center gap-2.5">
 							<InvestigatorPortrait code={c.code} {href} size="h-9 w-9" />
 							<div class="min-w-0">
-								<a {href} class="{classTone(c.cls).text} block truncate font-semibold hover:underline">
+								<a
+									{href}
+									class="{classTone(c.cls).text} block truncate font-semibold hover:underline"
+								>
 									{card?.name ?? c.code}
 								</a>
 								<p class="text-primary-500 truncate text-xs">{card?.subname ?? ''}</p>
@@ -93,7 +96,8 @@
 					<td class="{number} align-middle whitespace-nowrap">{recordText(c.record)}</td>
 					<td class="{number} align-middle font-semibold">{winRateText(c.record)}</td>
 					<td class="{number} align-middle">{c.xp}</td>
-					<td class="{widgetTableCell} text-right align-middle"><FinishDate ms={c.lastPlayed} /></td>
+					<td class="{widgetTableCell} text-right align-middle"><FinishDate ms={c.lastPlayed} /></td
+					>
 				{/snippet}
 			</WidgetTable>
 		{/snippet}

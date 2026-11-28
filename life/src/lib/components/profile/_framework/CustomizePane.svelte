@@ -3,7 +3,15 @@
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import * as m from '$lib/paraglide/messages.js';
-	import { BackButton, BorderedContainer, Button, HelpParagraph, MarginFull, SmallPageLead, getToastContext } from '@5argon/arkham-life-ui';
+	import {
+		BackButton,
+		BorderedContainer,
+		Button,
+		HelpParagraph,
+		MarginFull,
+		SmallPageLead,
+		getToastContext
+	} from '@5argon/arkham-life-ui';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { ensureDatabaseLoaded } from '$lib/database/bootstrap';
 	import { resolveProfileSettings, type PaneId } from '$lib/campaign/profile/profile-settings';
@@ -47,11 +55,16 @@
 			<Button highlighted label={m.framework_save_layout()} onClick={save} />
 		{/if}
 	</div>
-	<SmallPageLead title={m.framework_customize_title({ title })} description={m.framework_customize_description()} />
+	<SmallPageLead
+		title={m.framework_customize_title({ title })}
+		description={m.framework_customize_description()}
+	/>
 
 	{#if databaseStore.status === 'loading'}
 		<div class="text-primary-400 flex items-center justify-center gap-2 py-16 text-sm">
-			<span class="border-primary-300 dark:border-primary-600 h-4 w-4 animate-spin rounded-full border-2 border-t-transparent"></span>
+			<span
+				class="border-primary-300 dark:border-primary-600 h-4 w-4 animate-spin rounded-full border-2 border-t-transparent"
+			></span>
 			{m.framework_loading()}
 		</div>
 	{:else if !databaseStore.doc}
@@ -60,7 +73,9 @@
 		</BorderedContainer>
 	{:else if isReadOnly}
 		<BorderedContainer>
-			<div class="p-8"><HelpParagraph>{m.framework_customize_loaded_forbidden()}</HelpParagraph></div>
+			<div class="p-8">
+				<HelpParagraph>{m.framework_customize_loaded_forbidden()}</HelpParagraph>
+			</div>
 		</BorderedContainer>
 	{:else}
 		{#key `${pane}:${campaign ?? ''}:${standalone ?? ''}`}

@@ -228,11 +228,7 @@ function recordFor(
 		campaignCode: c.campaignCode,
 		campaignId: c.id,
 		recorded: toRecordedState(log, localLogs, { difficulty: c.difficulty }),
-		manual: new Set(
-			c.manualAchievements.map((a) =>
-				manualTickKey(a.achievementId, a.itemId)
-			)
-		),
+		manual: new Set(c.manualAchievements.map((a) => manualTickKey(a.achievementId, a.itemId))),
 		scenarioXp: scenarioXpFromLogs(localLogs),
 		scenarioChoices: scenarioChoicesFromLogs(localLogs),
 		scenarioResolutions,

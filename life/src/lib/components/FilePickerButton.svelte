@@ -14,7 +14,7 @@
 		accept = '.ahlifedb,.ahlifecam,.ahlifepro,.arkhamlife,.json,application/gzip,application/json',
 		disabled = false,
 		highlighted = false,
-		onFile,
+		onFile
 	}: Props = $props();
 
 	let input = $state<HTMLInputElement | undefined>();

@@ -56,7 +56,8 @@ itself needs Extra data (`versionFromLog` false).
 
 	const columns = $derived.by((): WidgetTableColumn[] => {
 		const cols: WidgetTableColumn[] = [{ label: versionLabel ?? m.campaign_version_version() }];
-		if (sf) cols.push({ label: m.campaign_scenario_succeed() }, { label: m.campaign_scenario_failed() });
+		if (sf)
+			cols.push({ label: m.campaign_scenario_succeed() }, { label: m.campaign_scenario_failed() });
 		if (plays) cols.push({ label: playsLabel ?? m.campaign_version_plays() });
 		if (extra) cols.push({ label: extraLabel ?? '' });
 		if (res) cols.push({ label: m.campaign_scenario_resolutions() });
@@ -79,15 +80,23 @@ itself needs Extra data (`versionFromLog` false).
 		<WidgetTable {columns} {rows} key={(r) => r.id}>
 			{#snippet row(r)}
 				<td class="{widgetTableCell} font-semibold {r.accent ?? 'text-black dark:text-white'}">
-					{#if r.badge}<span class="text-primary-400 mr-1 text-[0.65rem] tracking-wide uppercase">{r.badge}</span>{/if}
+					{#if r.badge}<span class="text-primary-400 mr-1 text-[0.65rem] tracking-wide uppercase"
+							>{r.badge}</span
+						>{/if}
 					{r.label}
 				</td>
 				{#if sf}
 					<td class="{widgetTableCell} tabular-nums">
-						{#if !r.noOutcome}{@render count(r.succeed, 'text-secondary-700 dark:text-secondary-300')}{/if}
+						{#if !r.noOutcome}{@render count(
+								r.succeed,
+								'text-secondary-700 dark:text-secondary-300'
+							)}{/if}
 					</td>
 					<td class="{widgetTableCell} tabular-nums">
-						{#if !r.noOutcome}{@render count(r.failed, 'text-primary-700 dark:text-primary-300')}{/if}
+						{#if !r.noOutcome}{@render count(
+								r.failed,
+								'text-primary-700 dark:text-primary-300'
+							)}{/if}
 					</td>
 				{/if}
 				{#if plays}

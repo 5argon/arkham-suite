@@ -9,7 +9,7 @@ function fileFrom(data: Uint8Array<ArrayBuffer> | string, name: string): File {
 const sample = {
 	formatVersion: 2,
 	owner: { uid: 'P7J-KHY-QMP', name: '5argon' },
-	campaigns: [{ id: 'abc', title: 'Edge hard 3', decks: [] as unknown[] }],
+	campaigns: [{ id: 'abc', title: 'Edge hard 3', decks: [] as unknown[] }]
 };
 
 describe('file-format', () => {
@@ -30,7 +30,7 @@ describe('file-format', () => {
 
 	it('compresses redundant data far below the original size', () => {
 		const big = JSON.stringify({
-			decks: Array.from({ length: 50 }, (_, i) => ({ ...sample.campaigns[0], i })),
+			decks: Array.from({ length: 50 }, (_, i) => ({ ...sample.campaigns[0], i }))
 		});
 		const ratio = gzipJsonText(big).length / new TextEncoder().encode(big).length;
 		expect(ratio).toBeLessThan(0.5);
@@ -45,6 +45,8 @@ describe('file-format', () => {
 	it('builds filesystem-safe dated stems', () => {
 		expect(safeFileName('The Keeper / #1')).toBe('The_Keeper_1');
 		expect(safeFileName('')).toBe('untitled');
-		expect(fileStem('arkham-life', 'Keeper', '-x')).toMatch(/^arkham-life-Keeper-x-\d{4}-\d{2}-\d{2}$/);
+		expect(fileStem('arkham-life', 'Keeper', '-x')).toMatch(
+			/^arkham-life-Keeper-x-\d{4}-\d{2}-\d{2}$/
+		);
 	});
 });

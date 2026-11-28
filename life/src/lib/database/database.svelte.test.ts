@@ -76,7 +76,8 @@ describe('change counting', () => {
 		expect(saveStatus.changes).toBe(0);
 
 		const c = store.createCampaign({ campaignCode: 'x', title: 'T' })!;
-		for (const title of ['T', 'Ti', 'Tit', 'Titl', 'Title']) store.updateCampaignGeneral(c.id, { title });
+		for (const title of ['T', 'Ti', 'Tit', 'Titl', 'Title'])
+			store.updateCampaignGeneral(c.id, { title });
 		await store.saveNow();
 		expect(saveStatus.changes).toBe(1);
 

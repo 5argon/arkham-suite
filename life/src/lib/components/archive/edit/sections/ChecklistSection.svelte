@@ -16,13 +16,19 @@ sheet.
 
 	function toggle(key: string) {
 		onChange(
-			recorded.has(key) ? entries.filter((e) => e.key !== key) : [...entries, makeEntry(section.id, key)]
+			recorded.has(key)
+				? entries.filter((e) => e.key !== key)
+				: [...entries, makeEntry(section.id, key)]
 		);
 	}
 </script>
 
 <div class="flex flex-wrap gap-2">
 	{#each items as item (item.key)}
-		<Checkbox label={item.en.text} checked={recorded.has(item.key)} onChange={() => toggle(item.key)} />
+		<Checkbox
+			label={item.en.text}
+			checked={recorded.has(item.key)}
+			onChange={() => toggle(item.key)}
+		/>
 	{/each}
 </div>

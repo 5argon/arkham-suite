@@ -12,7 +12,7 @@
 
 <script lang="ts" generics="T extends IconTrackItem">
 	import type { Snippet } from 'svelte';
-	
+
 	let {
 		items,
 		icon,

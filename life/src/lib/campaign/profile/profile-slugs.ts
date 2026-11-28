@@ -40,7 +40,7 @@ export interface ResolvedCampaign {
  *  it. Returns null (→ 404) for unknown or unplayed campaigns. */
 export function resolveCampaignSlug(
 	slug: string,
-	playedFamilies: ReadonlySet<string>,
+	playedFamilies: ReadonlySet<string>
 ): ResolvedCampaign | null {
 	const log = getCampaignLog(slug);
 	if (!log) return null;
@@ -69,12 +69,17 @@ export interface PlayedCampaign {
 
 /** Played campaigns as a slug list for the campaigns-home nav, most-played first. */
 export function playedCampaignList(
-	records: { family: string; name: string; plays: number }[],
+	records: { family: string; name: string; plays: number }[]
 ): PlayedCampaign[] {
 	return records
 		.filter((r) => r.plays > 0)
 		.sort((a, b) => b.plays - a.plays)
-		.map((r) => ({ slug: slugForFamily(r.family), family: r.family, name: r.name, plays: r.plays }));
+		.map((r) => ({
+			slug: slugForFamily(r.family),
+			family: r.family,
+			name: r.name,
+			plays: r.plays
+		}));
 }
 
 /** An investigator's URL slug, from the name: `roland-banks`, `skids-otoole`, `subject-5u-21`. */

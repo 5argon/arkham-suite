@@ -3,7 +3,9 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
 	import ResolutionChips from '$lib/components/profile/campaigns/campaign/ResolutionChips.svelte';
-	import WidgetTable, { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
+	import WidgetTable, {
+		widgetTableCell
+	} from '$lib/components/profile/_primitives/WidgetTable.svelte';
 	import ScenarioNameCell from '$lib/components/profile/campaigns/campaign/ScenarioNameCell.svelte';
 
 	let { scenarios }: { scenarios: CampaignScenarios | null } = $props();

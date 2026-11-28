@@ -40,8 +40,8 @@ are glyph-only text, unsearchable in a dropdown).
 			class={[
 				'flex h-24 w-20 cursor-pointer items-center justify-center rounded-lg border p-1',
 				on
-					? 'border-secondary-400 bg-secondary-500/15 shadow-[0_0_12px] shadow-secondary-500/40'
-					: 'border-primary-300 dark:border-primary-700 hover:border-secondary-400',
+					? 'border-secondary-400 bg-secondary-500/15 shadow-secondary-500/40 shadow-[0_0_12px]'
+					: 'border-primary-300 dark:border-primary-700 hover:border-secondary-400'
 			]}
 		>
 			{#if !artFailed.has(s.key)}

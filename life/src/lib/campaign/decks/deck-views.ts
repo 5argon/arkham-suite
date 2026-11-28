@@ -39,7 +39,9 @@ export function scopedSums(p: CareerData, scope: DeckScope): DeckSums {
 /** The scope's investigators, most decks first. */
 export function scopedCareers(p: CareerData, scope: DeckScope): InvestigatorCareer[] {
 	if (scope.investigator) return p.investigatorCareers.filter((i) => i.code === scope.investigator);
-	return scope.cls ? p.investigatorCareers.filter((i) => i.cls === scope.cls) : p.investigatorCareers;
+	return scope.cls
+		? p.investigatorCareers.filter((i) => i.cls === scope.cls)
+		: p.investigatorCareers;
 }
 
 /** The scope's decks, newest first. */
@@ -97,7 +99,10 @@ export function deckRecordLines(decks: DeckHistoryEntry[]): DeckRecordLine[] {
 }
 
 /** Investigators most often at the same table as the scope's, most first. */
-export function tablePartners(careers: InvestigatorCareer[], cap: number): { code: CardCode; decks: number }[] {
+export function tablePartners(
+	careers: InvestigatorCareer[],
+	cap: number
+): { code: CardCode; decks: number }[] {
 	const counts = new Map<CardCode, number>();
 	for (const c of careers)
 		for (const p of c.partners) counts.set(p.code, (counts.get(p.code) ?? 0) + p.decks);

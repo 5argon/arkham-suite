@@ -13,8 +13,18 @@
 	const tables = $derived(
 		dh && !ctx.logOnly
 			? [
-					{ id: 'net', title: m.campaign_tsk_deadheat_best_net_title(), score: m.campaign_tsk_deadheat_col_net(), rows: dh.bestByNet },
-					{ id: 'double', title: m.campaign_tsk_deadheat_best_double_title(), score: m.campaign_tsk_deadheat_col_double(), rows: dh.bestByDouble }
+					{
+						id: 'net',
+						title: m.campaign_tsk_deadheat_best_net_title(),
+						score: m.campaign_tsk_deadheat_col_net(),
+						rows: dh.bestByNet
+					},
+					{
+						id: 'double',
+						title: m.campaign_tsk_deadheat_best_double_title(),
+						score: m.campaign_tsk_deadheat_col_double(),
+						rows: dh.bestByDouble
+					}
 				].filter((t) => t.rows.length)
 			: []
 	);
@@ -26,7 +36,9 @@
 		{m.campaign_tsk_deadheat_players_n({ count: r.players })}
 	</td>
 	<td class="{widgetTableCell} text-primary-500 tabular-nums">{r.civilians}</td>
-	<td class="{widgetTableCell} text-secondary-700 dark:text-secondary-300 tabular-nums">{r.rescued}</td>
+	<td class="{widgetTableCell} text-secondary-700 dark:text-secondary-300 tabular-nums"
+		>{r.rescued}</td
+	>
 	<td class="{widgetTableCell} text-primary-700 dark:text-primary-300 tabular-nums">{r.slain}</td>
 	<td
 		class="{widgetTableCell} tabular-nums {r.score > 0
@@ -47,9 +59,15 @@
 						nonLog: true,
 						stats: [
 							{ value: dh.rescuedOverSlain, label: m.campaign_tsk_deadheat_rescued_over_slain() },
-							{ value: dh.rescuedOverDoubleSlain, label: m.campaign_tsk_deadheat_rescued_over_double() },
+							{
+								value: dh.rescuedOverDoubleSlain,
+								label: m.campaign_tsk_deadheat_rescued_over_double()
+							},
 							{ value: dh.slainOverRescued, label: m.campaign_tsk_deadheat_slain_over_rescued() },
-							{ value: dh.slainOverDoubleRescued, label: m.campaign_tsk_deadheat_slain_over_double() }
+							{
+								value: dh.slainOverDoubleRescued,
+								label: m.campaign_tsk_deadheat_slain_over_double()
+							}
 						]
 					},
 					{

@@ -24,7 +24,10 @@ async function saveBlob(opts: {
 	const picker = (globalThis as { showSaveFilePicker?: SaveFilePicker }).showSaveFilePicker;
 	if (typeof picker === 'function') {
 		try {
-			const handle = await picker({ suggestedName, types: [{ description, accept: { [mime]: [extension] } }] });
+			const handle = await picker({
+				suggestedName,
+				types: [{ description, accept: { [mime]: [extension] } }]
+			});
 			const writable = await handle.createWritable();
 			await writable.write(blob);
 			await writable.close();
@@ -57,7 +60,7 @@ export async function saveTextFile(opts: {
 		blob: new Blob([opts.text], { type: mime }),
 		mime,
 		extension: opts.extension ?? '.json',
-		description: opts.description ?? 'JSON file',
+		description: opts.description ?? 'JSON file'
 	});
 }
 
@@ -75,6 +78,6 @@ export async function saveBinaryFile(opts: {
 		blob,
 		mime,
 		extension: opts.extension ?? '',
-		description: opts.description ?? 'File',
+		description: opts.description ?? 'File'
 	});
 }

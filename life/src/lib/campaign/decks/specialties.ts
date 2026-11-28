@@ -81,7 +81,9 @@ const BY_INVESTIGATOR: Record<CardCode, Specialty[]> = {
 	'05004': [of('cancel', theme('cancel'))], // Diana Stanley
 	'05005': [of('trick', trait('trick')), EVADE], // Rita Young
 	'05006': [of('spell', trait('spell')), of('doom', theme('doom'))], // Marie Lambeau
-	'06001': [of('soak', (c) => c.cardType === CardType.Asset && ((c.health ?? 0) > 0 || (c.sanity ?? 0) > 0))], // Tommy Muldoon
+	'06001': [
+		of('soak', (c) => c.cardType === CardType.Asset && ((c.health ?? 0) > 0 || (c.sanity ?? 0) > 0))
+	], // Tommy Muldoon
 	'06002': [of('search', theme('search'))], // Mandy Thompson
 	'06003': [of('firearm', trait('firearm'))], // Tony Morgan
 	'06004': [EVENTS], // Luke Robinson

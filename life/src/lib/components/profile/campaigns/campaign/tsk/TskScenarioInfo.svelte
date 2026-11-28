@@ -2,7 +2,10 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { CampaignTsk } from '$lib/campaign/campaigns/tsk/profile';
-	import { levelHasNoOutcome, resolutionsReachableInLevel } from '$lib/campaign/campaigns/tsk/rules';
+	import {
+		levelHasNoOutcome,
+		resolutionsReachableInLevel
+	} from '$lib/campaign/campaigns/tsk/rules';
 	import {
 		resolutionsReachableIn,
 		scenarioCoterie,
@@ -65,11 +68,17 @@
 			};
 		});
 	});
-	const showVariants = $derived(variantRows.length > 0 && ctx.config.hideVariants !== true && !ctx.logOnly);
+	const showVariants = $derived(
+		variantRows.length > 0 && ctx.config.hideVariants !== true && !ctx.logOnly
+	);
 </script>
 
 {#snippet routeCell(r: VersionRow)}
-	<RoutingTrack route={tsk?.variantRoutes[scenarioId]?.[r.id] ?? null} highlight={scenarioId} nowrap />
+	<RoutingTrack
+		route={tsk?.variantRoutes[scenarioId]?.[r.id] ?? null}
+		highlight={scenarioId}
+		nowrap
+	/>
 {/snippet}
 
 {#if ref}

@@ -17,7 +17,7 @@
 		rows,
 		row,
 		key,
-		compact = false,
+		compact = false
 	}: {
 		columns: WidgetTableColumn[];
 		rows: T[];
@@ -43,9 +43,15 @@
 >
 	<table class="w-full border-collapse {compact ? 'text-xs' : 'text-sm'}">
 		<thead>
-			<tr class="text-primary-500 dark:text-primary-400 tracking-wide uppercase {compact ? 'text-[0.65rem]' : 'text-xs'}">
+			<tr
+				class="text-primary-500 dark:text-primary-400 tracking-wide uppercase {compact
+					? 'text-[0.65rem]'
+					: 'text-xs'}"
+			>
 				{#each columns as c, i (i)}
-					<th class="{compact ? 'py-0.5 pr-2' : 'py-1 pr-3'} font-semibold {alignClass(c.align)}">{c.label}</th>
+					<th class="{compact ? 'py-0.5 pr-2' : 'py-1 pr-3'} font-semibold {alignClass(c.align)}"
+						>{c.label}</th
+					>
 				{/each}
 			</tr>
 		</thead>
@@ -92,7 +98,9 @@
 	:global(.wt-stacked > table > tbody > tr > td:first-child) {
 		flex-basis: 100%;
 	}
-	:global(.wt-stacked > table > tbody > tr > td:not(:first-child)[data-label]:not([data-label=''])::before) {
+	:global(
+		.wt-stacked > table > tbody > tr > td:not(:first-child)[data-label]:not([data-label=''])::before
+	) {
 		content: attr(data-label);
 		display: block;
 		font-size: 0.65rem;

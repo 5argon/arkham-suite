@@ -256,10 +256,7 @@ const cardRankWall = widget(CardRankWallView, (c) => ({ ranks: ranksOf(c), count
 const cardTraits = widget(CardTraitsView, (c) => ({ ranks: ranksOf(c), tone: c.classFilter }));
 
 /** An investigator's own list of cards (favourites, purchases, weaknesses). */
-const investigatorCards = (
-	pick: 'cards' | 'bought',
-	empty: () => string
-): WidgetRenderer =>
+const investigatorCards = (pick: 'cards' | 'bought', empty: () => string): WidgetRenderer =>
 	widget(InvestigatorCardsView, (c) => {
 		const career = c.payload.investigatorCareers.find((i) => i.code === c.investigator);
 		return { cards: career?.[pick] ?? [], decks: career?.decks ?? 0, empty: empty() };

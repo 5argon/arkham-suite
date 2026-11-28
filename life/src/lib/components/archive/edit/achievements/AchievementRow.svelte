@@ -6,13 +6,7 @@ prerequisite is missing. A `list` achievement has a row per item.
 -->
 <script lang="ts">
 	import type { AchievementProgress, ResolvedAchievement } from '@5argon/arkham-campaign-data';
-	import {
-		Checkbox,
-		FaIcon,
-		FaIconType,
-		Modal,
-		parseArkhamMarkup
-	} from '@5argon/arkham-life-ui';
+	import { Checkbox, FaIcon, FaIconType, Modal, parseArkhamMarkup } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { manualTickKey } from '$lib/campaign/records/recorded-state';
 	import HoverTip from '$lib/components/profile/_primitives/HoverTip.svelte';
@@ -57,7 +51,11 @@ prerequisite is missing. A `list` achievement has a row per item.
 	const earned = $derived(scope === 'log' ? autoEarned : autoEarned || manual.has(def.id));
 
 	const tipText = $derived(
-		scope === 'extra' ? m.archive_ach_tip_extra() : scope === 'log' ? m.archive_ach_tip_log() : m.archive_ach_tip_manual(),
+		scope === 'extra'
+			? m.archive_ach_tip_extra()
+			: scope === 'log'
+				? m.archive_ach_tip_log()
+				: m.archive_ach_tip_manual()
 	);
 	const tip = new HoverTipState();
 
@@ -157,7 +155,9 @@ prerequisite is missing. A `list` achievement has a row per item.
 						<p class="text-primary-400 mt-1 text-xs">{m.archive_ach_extra_hint()}</p>
 					{/if}
 					{#if manual.has(def.id) && prereq === 'warn'}
-						<p class="mt-1 text-xs text-amber-600 dark:text-amber-400">{m.archive_ach_prereq_warn()}</p>
+						<p class="mt-1 text-xs text-amber-600 dark:text-amber-400">
+							{m.archive_ach_prereq_warn()}
+						</p>
 					{/if}
 				{/if}
 			</div>

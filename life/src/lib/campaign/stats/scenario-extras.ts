@@ -44,7 +44,7 @@ export function choicesForScenario(log: CampaignLog, scenario: string): Scenario
 			min: c.min,
 			max: c.max,
 			cardFilter: c.cardFilter,
-			after: c.after,
+			after: c.after
 		};
 	});
 }

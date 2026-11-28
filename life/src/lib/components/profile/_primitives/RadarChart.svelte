@@ -28,10 +28,20 @@
 		return [CX + Math.cos(a) * R * share, CY + Math.sin(a) * R * share] as const;
 	};
 	const ring = (share: number) =>
-		axes.map((_, i) => point(i, share).map((n) => n.toFixed(1)).join(',')).join(' ');
+		axes
+			.map((_, i) =>
+				point(i, share)
+					.map((n) => n.toFixed(1))
+					.join(',')
+			)
+			.join(' ');
 	const shape = (pick: (a: RadarAxis) => number) =>
 		axes
-			.map((a, i) => point(i, Math.max(0, Math.min(1, pick(a)))).map((n) => n.toFixed(1)).join(','))
+			.map((a, i) =>
+				point(i, Math.max(0, Math.min(1, pick(a))))
+					.map((n) => n.toFixed(1))
+					.join(',')
+			)
 			.join(' ');
 
 	const hasReference = $derived(axes.some((a) => a.reference !== undefined));
@@ -48,13 +58,29 @@
 </script>
 
 {#if axes.length >= 3}
-	<svg viewBox="0 0 260 200" class="mx-auto block w-full max-w-sm" role="img" aria-label={axes.map((a) => `${a.label}: ${a.detail ?? ''}`).join(', ')}>
+	<svg
+		viewBox="0 0 260 200"
+		class="mx-auto block w-full max-w-sm"
+		role="img"
+		aria-label={axes.map((a) => `${a.label}: ${a.detail ?? ''}`).join(', ')}
+	>
 		{#each [0.25, 0.5, 0.75, 1] as share (share)}
-			<polygon points={ring(share)} class="stroke-primary-200 dark:stroke-primary-700 fill-none" stroke-width="0.75" />
+			<polygon
+				points={ring(share)}
+				class="stroke-primary-200 dark:stroke-primary-700 fill-none"
+				stroke-width="0.75"
+			/>
 		{/each}
 		{#each axes as a, i (a.id)}
 			{@const [x, y] = point(i, 1)}
-			<line x1={CX} y1={CY} x2={x} y2={y} class="stroke-primary-200 dark:stroke-primary-700" stroke-width="0.75" />
+			<line
+				x1={CX}
+				y1={CY}
+				x2={x}
+				y2={y}
+				class="stroke-primary-200 dark:stroke-primary-700"
+				stroke-width="0.75"
+			/>
 		{/each}
 		{#if hasReference}
 			<polygon

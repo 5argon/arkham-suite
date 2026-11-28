@@ -1,7 +1,7 @@
 /**
  * Pure helpers for the layout editor. Editor rows carry a transient `_uid` for `{#each}` keys;
  * `toStoredRows` strips it and drops empty rows.
- */import type { ProfileRow, SplitSide, WidgetSlot } from '$lib/campaign/profile/profile-settings';
+ */ import type { ProfileRow, SplitSide, WidgetSlot } from '$lib/campaign/profile/profile-settings';
 
 export type SlotSide = 'full' | SplitSide;
 

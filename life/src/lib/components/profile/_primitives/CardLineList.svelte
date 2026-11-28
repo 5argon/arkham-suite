@@ -31,25 +31,25 @@
 
 {#if rows.length}
 	<div use:stackWhenTooWide={{ className: 'cl-narrow' }}>
-	<table class="w-full border-collapse">
-		<tbody>
-			{#each rows as r, i (key ? key(r.item, i) : i)}
-				<tr class="border-primary-100 dark:border-primary-800/60 border-b last:border-0">
-					<td class="w-px py-1 pr-3"
-						><CardLine card={r.card} hideQuantity greyedOut={dim?.(r.item) ?? false} /></td
-					>
-					{#if trailing}
-						<td
-							class="text-primary-400 py-1 align-middle text-xs tabular-nums whitespace-nowrap {align ===
-							'right'
-								? 'text-right'
-								: ''}">{@render trailing(r.item)}</td
+		<table class="w-full border-collapse">
+			<tbody>
+				{#each rows as r, i (key ? key(r.item, i) : i)}
+					<tr class="border-primary-100 dark:border-primary-800/60 border-b last:border-0">
+						<td class="w-px py-1 pr-3"
+							><CardLine card={r.card} hideQuantity greyedOut={dim?.(r.item) ?? false} /></td
 						>
-					{/if}
-				</tr>
-			{/each}
-		</tbody>
-	</table>
+						{#if trailing}
+							<td
+								class="text-primary-400 py-1 align-middle text-xs whitespace-nowrap tabular-nums {align ===
+								'right'
+									? 'text-right'
+									: ''}">{@render trailing(r.item)}</td
+							>
+						{/if}
+					</tr>
+				{/each}
+			</tbody>
+		</table>
 	</div>
 {/if}
 

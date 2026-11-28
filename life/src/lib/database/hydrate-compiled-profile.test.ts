@@ -15,9 +15,17 @@ function version(slots: Record<string, number>) {
 function build() {
 	const doc = createEmptyDatabase({ name: 'Anna' });
 	const c1 = createCampaign(doc, { campaignCode: 'notz', title: 'Zealot Run' });
-	addDeck(doc, c1.id, { ownerUid: doc.owner.uid, investigator: '01001', versions: version({ '01021': 2 }) });
+	addDeck(doc, c1.id, {
+		ownerUid: doc.owner.uid,
+		investigator: '01001',
+		versions: version({ '01021': 2 })
+	});
 	const c2 = createCampaign(doc, { campaignCode: 'eote', title: 'Edge Run' });
-	addDeck(doc, c2.id, { ownerUid: doc.owner.uid, investigator: '09004', versions: version({ '01087': 1 }) });
+	addDeck(doc, c2.id, {
+		ownerUid: doc.owner.uid,
+		investigator: '09004',
+		versions: version({ '01087': 1 })
+	});
 	return doc;
 }
 
@@ -47,7 +55,10 @@ describe('hydrateCompiledProfile', () => {
 	it('rejects formats older than the current blob shapes', () => {
 		const doc = build();
 		const built = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
-		const file = { ...makeCompiledProfileFile(built.subject, built, '2026-01-01T00:00:00.000Z'), v: 58 };
+		const file = {
+			...makeCompiledProfileFile(built.subject, built, '2026-01-01T00:00:00.000Z'),
+			v: 58
+		};
 		expect(() => parseCompiledProfileFile(JSON.parse(JSON.stringify(file)))).toThrow();
 	});
 });

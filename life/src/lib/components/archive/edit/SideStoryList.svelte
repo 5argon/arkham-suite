@@ -77,7 +77,9 @@ with its resolution, victory display and its own Extra choices.
 	{#if rows.length}
 		<div class="space-y-2">
 			{#each rows as st, i (rowIds[i] ?? `new-${i}`)}
-				<div class="border-primary-100 dark:border-primary-800 flex flex-col gap-3 rounded border p-2">
+				<div
+					class="border-primary-100 dark:border-primary-800 flex flex-col gap-3 rounded border p-2"
+				>
 					<div class="flex flex-wrap items-end gap-3">
 						<div class="min-w-0 flex-1">
 							<Dropdown

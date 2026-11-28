@@ -1,5 +1,9 @@
 /** The Campaign Archive list: filter → sort → paginate. */
-import { getCampaignLog, outcomeSignals, type RecordedCampaignState } from '@5argon/arkham-campaign-data';
+import {
+	getCampaignLog,
+	outcomeSignals,
+	type RecordedCampaignState
+} from '@5argon/arkham-campaign-data';
 import type { Campaign } from '@5argon/arkham-kohaku';
 import { u } from '@5argon/arkham-string';
 
@@ -91,7 +95,10 @@ export function campaignDisplayName(code: string): string {
 }
 
 /** The campaign's ending from its logs (and the Extra choices some endings hinge on). */
-function campaignOutcome(c: CampaignRecord): { outcome: ClearState | null; reachedBestWin: boolean } {
+function campaignOutcome(c: CampaignRecord): {
+	outcome: ClearState | null;
+	reachedBestWin: boolean;
+} {
 	const log = getCampaignLog(c.campaignCode);
 	if (!log) return { outcome: null, reachedBestWin: false };
 	const recordedLogs = new Set(c.logs.filter((l) => !l.section.startsWith('__')).map((l) => l.key));
@@ -107,7 +114,8 @@ function campaignOutcome(c: CampaignRecord): { outcome: ClearState | null; reach
 	return { outcome, reachedBestWin };
 }
 
-const playerCountOf = (c: CampaignRecord) => resolvePlayerCount(c.playerCount, c.participants.length);
+const playerCountOf = (c: CampaignRecord) =>
+	resolvePlayerCount(c.playerCount, c.participants.length);
 const soloTypeOf = (c: CampaignRecord) =>
 	resolveSoloType(c.playerCount, c.participants.length, c.multiHanded);
 
@@ -155,7 +163,8 @@ const SORTS: Record<ListSort, (a: CampaignRecord, b: CampaignRecord) => number> 
 	campaign: (a, b) =>
 		campaignDisplayName(a.campaignCode).localeCompare(campaignDisplayName(b.campaignCode)) ||
 		effectiveDate(b) - effectiveDate(a),
-	difficulty: (a, b) => DIFFICULTY_ORDER.indexOf(a.difficulty) - DIFFICULTY_ORDER.indexOf(b.difficulty)
+	difficulty: (a, b) =>
+		DIFFICULTY_ORDER.indexOf(a.difficulty) - DIFFICULTY_ORDER.indexOf(b.difficulty)
 };
 
 export function listData(doc: DatabaseDocument, params: ListParams): ListResult {

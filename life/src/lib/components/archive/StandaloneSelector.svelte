@@ -19,21 +19,27 @@ Emits the chosen play via `onSelect`; the parent creates the record.
 </script>
 
 <script lang="ts">
-	import { EncounterSetIcon, GraphicButton, Modal, SectionSeparator, Tabs } from '@5argon/arkham-life-ui';
+	import {
+		EncounterSetIcon,
+		GraphicButton,
+		Modal,
+		SectionSeparator,
+		Tabs
+	} from '@5argon/arkham-life-ui';
 	import {
 		type Campaign,
 		type Product,
 		productStandaloneChapterOne,
 		productChapterTwoScenarioPacks,
 		productStandaloneScenarios,
-		color,
+		color
 	} from '@5argon/arkham-kohaku';
 	import { ProductIcon } from '@5argon/arkham-icon';
 	import { u } from '@5argon/arkham-string';
 	import { standaloneScenarios } from '@5argon/arkham-campaign-data';
 	import {
 		campaignPlayableScenarios,
-		scenarioRepresentativeSet,
+		scenarioRepresentativeSet
 	} from '$lib/campaign/utils/standalone-scenarios';
 	import CampaignSelector from './CampaignSelector.svelte';
 
@@ -67,7 +73,7 @@ Emits the chosen play via `onSelect`; the parent creates the record.
 		title: string,
 		choices: { scenario: string; name: string }[],
 		source: 'pack' | 'campaign',
-		campaignCode: string,
+		campaignCode: string
 	) {
 		modalTitle = title;
 		modalChoices = choices;
@@ -79,10 +85,20 @@ Emits the chosen play via `onSelect`; the parent creates the record.
 	function clickPack(product: Product) {
 		const scenarios = productStandaloneScenarios(product);
 		if (scenarios.length === 1) {
-			onSelect({ source: 'pack', campaignCode: 'side', scenario: scenarios[0], title: packName(scenarios[0]) });
+			onSelect({
+				source: 'pack',
+				campaignCode: 'side',
+				scenario: scenarios[0],
+				title: packName(scenarios[0])
+			});
 			return;
 		}
-		openModal(u.productName(product), scenarios.map((s) => ({ scenario: s, name: packName(s) })), 'pack', 'side');
+		openModal(
+			u.productName(product),
+			scenarios.map((s) => ({ scenario: s, name: packName(s) })),
+			'pack',
+			'side'
+		);
 	}
 
 	function clickCampaign(campaign: Campaign) {
@@ -134,7 +150,7 @@ Emits the chosen play via `onSelect`; the parent creates the record.
 		</div>
 	{/if}
 {:else}
-	<p class="text-primary-500 mb-2 mt-2 text-sm">
+	<p class="text-primary-500 mt-2 mb-2 text-sm">
 		Pick a campaign, then choose which of its scenarios you played in Standalone Mode.
 	</p>
 	<CampaignSelector showUnspecified={false} onSelect={(c) => c && clickCampaign(c)} />

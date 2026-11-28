@@ -27,7 +27,9 @@
 </script>
 
 <ProfilePane
-	title={stat ? m.standalones_detail_title({ name: stat.name }) : m.standalones_detail_title_fallback()}
+	title={stat
+		? m.standalones_detail_title({ name: stat.name })
+		: m.standalones_detail_title_fallback()}
 	unknown={stat ? null : m.standalones_detail_unknown()}
 >
 	{#snippet children(data)}

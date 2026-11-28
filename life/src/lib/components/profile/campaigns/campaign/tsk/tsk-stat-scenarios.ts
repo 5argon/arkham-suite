@@ -11,7 +11,10 @@ export interface ScenarioStats {
 }
 
 /** The stats under a scenario's passport; a scenario without an entry shows the passport alone. */
-export const TSK_SCENARIO_STATS: Record<string, (tsk: CampaignTsk, logOnly: boolean) => ScenarioStats> = {
+export const TSK_SCENARIO_STATS: Record<
+	string,
+	(tsk: CampaignTsk, logOnly: boolean) => ScenarioStats
+> = {
 	on_thin_ice: ({ onThinIce: o }, logOnly) => ({
 		rows: [
 			[

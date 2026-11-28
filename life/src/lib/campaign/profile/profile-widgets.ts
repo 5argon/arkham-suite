@@ -23,7 +23,11 @@ import tdeb from './widgets/tdeb';
 import tfa from './widgets/tfa';
 import tic from './widgets/tic';
 import tsk from './widgets/tsk';
-import { parseStandaloneKey, standaloneLayout, standaloneWidgetFits } from './widgets/standalone/layout';
+import {
+	parseStandaloneKey,
+	standaloneLayout,
+	standaloneWidgetFits
+} from './widgets/standalone/layout';
 import side from './widgets/standalone/side';
 import ttn from './widgets/standalone/ttn';
 

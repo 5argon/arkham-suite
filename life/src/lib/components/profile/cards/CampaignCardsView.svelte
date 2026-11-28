@@ -29,7 +29,8 @@
 		{/if}
 		{#if weaknesses.length}
 			<div>
-				<SectionLabel variant="heading" align="center">{m.cards_campaign_weaknesses()}</SectionLabel>
+				<SectionLabel variant="heading" align="center">{m.cards_campaign_weaknesses()}</SectionLabel
+				>
 				<LitTileGrid tiles={weaknesses} colsClass={cols} />
 			</div>
 		{/if}

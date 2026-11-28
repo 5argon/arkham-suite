@@ -6,19 +6,14 @@ Displays an "Unspecified" button followed by three campaign sections
 Optionally highlights the currently selected campaign.
 -->
 <script lang="ts">
-	import {
-		Button,
-		FaIconType,
-		GraphicButton,
-		SectionSeparator,
-	} from '@5argon/arkham-life-ui';
+	import { Button, FaIconType, GraphicButton, SectionSeparator } from '@5argon/arkham-life-ui';
 	import {
 		type Campaign,
 		chapterOneCampaigns,
 		chapterOneReturnToCampaigns,
 		chapterTwoSmallCampaigns,
 		color,
-		convert,
+		convert
 	} from '@5argon/arkham-kohaku';
 	import { ProductIcon } from '@5argon/arkham-icon';
 	import { u } from '@5argon/arkham-string';

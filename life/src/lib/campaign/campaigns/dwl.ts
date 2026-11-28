@@ -98,8 +98,7 @@ function broodsEscaped(p: Play): number | null {
 }
 
 export const buildDwl = defineCampaignBuilder<CampaignDwl>('dwl', (plays, log) => {
-	const wonLostForever = (p: Play) =>
-		dwlWonLostForever(log, p.rec.recorded, p.rec.scenarioChoices);
+	const wonLostForever = (p: Play) => dwlWonLostForever(log, p.rec.recorded, p.rec.scenarioChoices);
 
 	const persons: Record<string, DwlPersonTally> = {};
 	for (const { id } of DWL_PERSONS) {

@@ -16,7 +16,13 @@
 	const played = $derived(scenarioVersions(ctx.scenarios, ctx.scenario ?? '').hasPlays);
 </script>
 
-<ScenarioInfo {ctx} showPlays hideResolutions hideVp empty={played ? null : m.campaign_dwl_opener_empty()}>
+<ScenarioInfo
+	{ctx}
+	showPlays
+	hideResolutions
+	hideVp
+	empty={played ? null : m.campaign_dwl_opener_empty()}
+>
 	{#snippet stats()}
 		<ScenarioVersionTable {ctx} label={(v) => labels[v]?.() ?? v} showPlays showXp />
 	{/snippet}

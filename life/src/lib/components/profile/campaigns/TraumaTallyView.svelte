@@ -20,9 +20,7 @@
 	const possible = $derived(
 		count(
 			(e) =>
-				e.killed !== 'yes' &&
-				e.insane !== 'yes' &&
-				(e.killed === 'maybe' || e.insane === 'maybe')
+				e.killed !== 'yes' && e.insane !== 'yes' && (e.killed === 'maybe' || e.insane === 'maybe')
 		)
 	);
 	const stats = $derived([
@@ -57,7 +55,9 @@
 	]);
 
 	const perInvestigator = $derived(
-		family ? [] : withCards(tally.perInvestigator).map((i) => ({ ...i, count: i.killed + i.insane }))
+		family
+			? []
+			: withCards(tally.perInvestigator).map((i) => ({ ...i, count: i.killed + i.insane }))
 	);
 
 	const campaignName = (f: string): string => getCampaignLog(f)?.db.name ?? f;
@@ -73,7 +73,9 @@
 	<div class="border-primary-200 dark:border-primary-700 space-y-4 rounded border p-4">
 		<div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
 			{#each stats as s (s.label)}
-				<div class="border-primary-100 dark:border-primary-800 rounded border px-3 py-2 text-center">
+				<div
+					class="border-primary-100 dark:border-primary-800 rounded border px-3 py-2 text-center"
+				>
 					<div class="text-2xl font-bold tabular-nums {s.tone}">{s.value}</div>
 					<div class="text-primary-800 dark:text-primary-200 text-xs font-semibold">{s.label}</div>
 					<div class="text-primary-500 text-[0.65rem]">{s.sub}</div>
@@ -112,7 +114,9 @@
 					{#if !family}
 						<span class="text-primary-500 shrink-0 text-xs">{campaignName(e.family)}</span>
 					{/if}
-					<span class="font-medium text-black dark:text-white">{scenarioName(e.family, e.scenario)}</span>
+					<span class="font-medium text-black dark:text-white"
+						>{scenarioName(e.family, e.scenario)}</span
+					>
 					<ResolutionChips ids={[e.resolution]} visited={new Set([e.resolution])} />
 					<div class="ml-auto flex flex-wrap items-center gap-1">
 						{#if e.killed === 'yes'}
@@ -135,7 +139,8 @@
 								>{m.campaigns_trauma_badge_pyrrhic()}</span
 							>
 						{:else if !e.result}
-							<span class="{chip} bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300"
+							<span
+								class="{chip} bg-primary-100 dark:bg-primary-800 text-primary-600 dark:text-primary-300"
 								>{m.campaigns_trauma_badge_casualty()}</span
 							>
 						{/if}

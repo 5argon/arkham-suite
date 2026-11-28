@@ -1,8 +1,4 @@
-import {
-	entryLabel,
-	itemLabel,
-	loadCampaignLog
-} from '$lib/campaign/records/campaign-log-source';
+import { entryLabel, itemLabel, loadCampaignLog } from '$lib/campaign/records/campaign-log-source';
 import type { LitTile } from '$lib/components/profile/_primitives';
 import { times } from '$lib/profile/plural';
 

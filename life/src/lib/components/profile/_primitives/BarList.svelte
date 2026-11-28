@@ -42,10 +42,14 @@
 	</span>
 {/snippet}
 
-<div class="grid grid-cols-[minmax(0,max-content)_minmax(3rem,1fr)_auto] items-center gap-x-3 gap-y-1.5 text-sm">
+<div
+	class="grid grid-cols-[minmax(0,max-content)_minmax(3rem,1fr)_auto] items-center gap-x-3 gap-y-1.5 text-sm"
+>
 	{#each rows as r (r.id)}
 		{#if r.href}
-			<a href={r.href} class="min-w-0 text-black hover:underline dark:text-white">{@render label(r)}</a>
+			<a href={r.href} class="min-w-0 text-black hover:underline dark:text-white"
+				>{@render label(r)}</a
+			>
 		{:else}
 			<span class="min-w-0 text-black dark:text-white">{@render label(r)}</span>
 		{/if}

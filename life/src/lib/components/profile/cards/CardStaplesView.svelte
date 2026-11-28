@@ -40,7 +40,8 @@
 					</SectionLabel>
 					<CardLineList items={col.items} align="right" key={(item) => item.code}>
 						{#snippet trailing(item)}
-							<span class="text-primary-600 dark:text-primary-300 font-semibold">×{item.decks}</span>
+							<span class="text-primary-600 dark:text-primary-300 font-semibold">×{item.decks}</span
+							>
 						{/snippet}
 					</CardLineList>
 				</div>

@@ -10,8 +10,11 @@ const CARDS = [
 	card('01002', 'investigator'),
 	card('01018', 'asset', { traits: ['Ally', 'Miskatonic'] }),
 	card('01030', 'asset', { traits: ['Item'] }),
-	card('01096', 'treachery', { subtypeCode: 'basicweakness', traits: ['Madness'] } as Partial<Card>),
-	card('01097', 'treachery', { subtypeCode: 'basicweakness', traits: ['Injury'] } as Partial<Card>),
+	card('01096', 'treachery', {
+		subtypeCode: 'basicweakness',
+		traits: ['Madness']
+	} as Partial<Card>),
+	card('01097', 'treachery', { subtypeCode: 'basicweakness', traits: ['Injury'] } as Partial<Card>)
 ];
 const codes = (cards: Card[]) => cards.map((c) => c.code);
 const NO_ROSTER = new Set<string>();
@@ -25,16 +28,18 @@ describe('cardPoolFor', () => {
 		expect(codes(cardPoolFor({ traits: ['ally'] }, CARDS, NO_ROSTER))).toEqual(['01018']);
 		expect(codes(cardPoolFor({ traits: ['Ally'], codes: ['01030'] }, CARDS, NO_ROSTER))).toEqual([
 			'01018',
-			'01030',
+			'01030'
 		]);
 	});
 
 	it('ANDs types and subtypes with the trait/code test', () => {
 		expect(codes(cardPoolFor({ types: ['asset'] }, CARDS, NO_ROSTER))).toEqual(['01018', '01030']);
 		expect(
-			codes(cardPoolFor({ subtypes: ['basicweakness'], traits: ['Madness'] }, CARDS, NO_ROSTER)),
+			codes(cardPoolFor({ subtypes: ['basicweakness'], traits: ['Madness'] }, CARDS, NO_ROSTER))
 		).toEqual(['01096']);
-		expect(codes(cardPoolFor({ types: ['asset'], codes: ['01096'] }, CARDS, NO_ROSTER))).toEqual([]);
+		expect(codes(cardPoolFor({ types: ['asset'], codes: ['01096'] }, CARDS, NO_ROSTER))).toEqual(
+			[]
+		);
 	});
 
 	it('narrows an investigator-only picker to the roster when there is one', () => {

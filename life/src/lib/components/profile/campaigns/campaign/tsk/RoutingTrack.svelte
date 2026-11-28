@@ -2,7 +2,11 @@
 <script lang="ts">
 	import type { TskRoute } from '$lib/campaign/campaigns/tsk/profile';
 	import { routeStepInfo, type RouteStepInfo } from '$lib/campaign/campaigns/tsk/solver';
-	import { IconTrack, ScenarioSetIcon, type IconTrackItem } from '$lib/components/profile/_primitives';
+	import {
+		IconTrack,
+		ScenarioSetIcon,
+		type IconTrackItem
+	} from '$lib/components/profile/_primitives';
 
 	let {
 		route,
@@ -33,7 +37,9 @@
 			return {
 				...routeStepInfo(s),
 				dim: !!highlight && !on,
-				tint: on ? 'text-secondary-600 dark:text-secondary-400' : 'text-primary-800 dark:text-primary-100'
+				tint: on
+					? 'text-secondary-600 dark:text-secondary-400'
+					: 'text-primary-800 dark:text-primary-100'
 			};
 		})
 	);
@@ -45,8 +51,9 @@
 			<ScenarioSetIcon iconSet={it.iconSet} fallback={initials(it.name)} />
 		{/snippet}
 		{#snippet sub(it)}
-			<span class="text-secondary-600 dark:text-secondary-400 font-semibold" style="font-size:0.42em"
-				>{it.badge ?? ' '}</span
+			<span
+				class="text-secondary-600 dark:text-secondary-400 font-semibold"
+				style="font-size:0.42em">{it.badge ?? ' '}</span
 			>
 		{/snippet}
 	</IconTrack>

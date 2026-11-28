@@ -63,7 +63,11 @@
 			),
 			...lens(
 				(name) => m.cards_skill_never_removed({ name }),
-				(e) => ({ count: e.used - e.removed, total: e.used, investigators: e.neverRemovedInvestigators })
+				(e) => ({
+					count: e.used - e.removed,
+					total: e.used,
+					investigators: e.neverRemovedInvestigators
+				})
 			)
 		];
 	});

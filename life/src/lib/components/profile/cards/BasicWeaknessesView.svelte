@@ -24,16 +24,11 @@
 					id: card.code,
 					code: card.code,
 					count: d?.decks ?? 0,
-					detail: d
-						? m.cards_weakness_drawn({ count: d.decks, names })
-						: m.cards_weakness_never()
+					detail: d ? m.cards_weakness_drawn({ count: d.decks, names }) : m.cards_weakness_never()
 				};
 			})
 			.sort((a, b) => b.count - a.count)
 	);
 </script>
 
-<LitTileGrid
-	{tiles}
-	colsClass="grid-cols-4 @sm:grid-cols-5 @xl:grid-cols-7 @3xl:grid-cols-10"
-/>
+<LitTileGrid {tiles} colsClass="grid-cols-4 @sm:grid-cols-5 @xl:grid-cols-7 @3xl:grid-cols-10" />

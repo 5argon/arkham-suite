@@ -68,11 +68,18 @@
 		{ key: 'general', label: m.archive_tab_general() },
 		{ key: 'decks', label: m.archive_tab_players_and_decks() },
 		{ key: 'logs', label: m.archive_tab_logs() },
-		...(isStandalone ? [] : [{ key: 'achievements' as const, label: m.archive_tab_achievements() }]),
+		...(isStandalone
+			? []
+			: [{ key: 'achievements' as const, label: m.archive_tab_achievements() }]),
 		{ key: 'extra', label: m.archive_tab_extra() }
 	]);
 	let activeTab = $state<EditorTab>('general');
-	const activeIndex = $derived(Math.max(0, tabs.findIndex((t) => t.key === activeTab)));
+	const activeIndex = $derived(
+		Math.max(
+			0,
+			tabs.findIndex((t) => t.key === activeTab)
+		)
+	);
 
 	const headerName = $derived(
 		isStandalone
@@ -147,7 +154,12 @@
 				hideLabel
 				onClick={() => (exportModalOpen = true)}
 			/>
-			<Button label={m.archive_history_button()} icon={FaIconType.Reset} hideLabel onClick={openHistory} />
+			<Button
+				label={m.archive_history_button()}
+				icon={FaIconType.Reset}
+				hideLabel
+				onClick={openHistory}
+			/>
 			{#if !isStandalone}
 				<Button
 					label={m.archive_change_campaign()}

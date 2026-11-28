@@ -106,18 +106,36 @@ const specOf = <T extends { id: string }>(list: T[], key: (item: T) => string) =
 	Object.fromEntries(list.map((item) => [item.id, key(item)]));
 
 export const buildTic = defineCampaignBuilder<CampaignTic>('tic', (plays) => {
-	const memories = tallySet(plays, specOf(TIC_MEMORIES, (m) => `memories_recovered.${m.id}`));
+	const memories = tallySet(
+		plays,
+		specOf(TIC_MEMORIES, (m) => `memories_recovered.${m.id}`)
+	);
 	return {
 		memories: {
 			...memories,
 			distinct: Object.values(memories.each).filter((t) => t.total > 0).length
 		},
-		keys: tallySet(plays, specOf(TIC_KEYS, (k) => k.note)),
-		equipment: tallySet(plays, specOf(TIC_EQUIPMENT, (e) => e.note)),
+		keys: tallySet(
+			plays,
+			specOf(TIC_KEYS, (k) => k.note)
+		),
+		equipment: tallySet(
+			plays,
+			specOf(TIC_EQUIPMENT, (e) => e.note)
+		),
 		harper: {
-			...tallyNotes(plays, { missionSucceeded: 'mission_succeeded', missionFailed: 'mission_failed' }),
-			suspect: tallyNotes(plays, specOf(TIC_SUSPECTS, (s) => `hidden.accuse_${s.id}`)),
-			hideout: tallyNotes(plays, specOf(TIC_HIDEOUTS, (h) => `hidden.accuse_${h.accuse}`))
+			...tallyNotes(plays, {
+				missionSucceeded: 'mission_succeeded',
+				missionFailed: 'mission_failed'
+			}),
+			suspect: tallyNotes(
+				plays,
+				specOf(TIC_SUSPECTS, (s) => `hidden.accuse_${s.id}`)
+			),
+			hideout: tallyNotes(
+				plays,
+				specOf(TIC_HIDEOUTS, (h) => `hidden.accuse_${h.accuse}`)
+			)
 		},
 		inTooDeep: tallyNotes(plays, {
 			safe: 'made_it_safely_to_their_vehicles',

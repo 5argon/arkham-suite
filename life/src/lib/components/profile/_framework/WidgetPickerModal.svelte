@@ -47,7 +47,7 @@ so they can be interleaved freely. Selecting an enabled widget fills the slot.
 				disabled: placed || tooWide,
 				campaignSpecific: !!def?.campaign,
 				fullWidth: !!def?.fullWidth,
-				requiresExtra: def?.nonLog === 'full',
+				requiresExtra: def?.nonLog === 'full'
 			};
 		})
 	);
@@ -55,7 +55,7 @@ so they can be interleaved freely. Selecting an enabled widget fills the slot.
 	const LEGEND: { icon: FaIconType; label: string }[] = [
 		{ icon: FaIconType.Manual, label: m.framework_legend_campaign_specific() },
 		{ icon: FaIconType.Expand, label: m.framework_legend_full_width_only() },
-		{ icon: FaIconType.WidgetRequiresExtra, label: m.framework_legend_requires_extra() },
+		{ icon: FaIconType.WidgetRequiresExtra, label: m.framework_legend_requires_extra() }
 	];
 
 	function choose(id: string, disabled: boolean) {
@@ -80,7 +80,9 @@ so they can be interleaved freely. Selecting an enabled widget fills the slot.
 					onclick={() => choose(e.id, e.disabled)}
 				>
 					<span class="truncate font-medium text-black dark:text-white">{widgetLabel(e.id)}</span>
-					<span class="text-primary-400 dark:text-primary-500 flex shrink-0 items-center gap-2 text-sm">
+					<span
+						class="text-primary-400 dark:text-primary-500 flex shrink-0 items-center gap-2 text-sm"
+					>
 						{#if e.campaignSpecific}
 							<FaIcon icon={FaIconType.Manual} />
 						{/if}
@@ -88,7 +90,10 @@ so they can be interleaved freely. Selecting an enabled widget fills the slot.
 							<FaIcon icon={FaIconType.Expand} />
 						{/if}
 						{#if e.requiresExtra}
-							<FaIcon icon={FaIconType.WidgetRequiresExtra} class="text-amber-500 dark:text-amber-400" />
+							<FaIcon
+								icon={FaIconType.WidgetRequiresExtra}
+								class="text-amber-500 dark:text-amber-400"
+							/>
 						{/if}
 					</span>
 				</button>

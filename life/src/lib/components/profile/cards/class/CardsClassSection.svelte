@@ -16,6 +16,10 @@
 	unknown={cardClass ? null : m.cards_class_unknown()}
 >
 	{#snippet children(data)}
-		<ProfileWidgets rows={data.settings.panes.cardClassDetail} payload={data} classFilter={cardClass} />
+		<ProfileWidgets
+			rows={data.settings.panes.cardClassDetail}
+			payload={data}
+			classFilter={cardClass}
+		/>
 	{/snippet}
 </ProfilePane>

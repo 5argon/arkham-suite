@@ -49,7 +49,9 @@
 </script>
 
 {#snippet vote(v: string, lit: boolean)}
-	<span class={lit ? 'font-semibold text-black dark:text-white' : 'text-primary-500'}>{VOTE_LABEL[v]?.()}</span>
+	<span class={lit ? 'font-semibold text-black dark:text-white' : 'text-primary-500'}
+		>{VOTE_LABEL[v]?.()}</span
+	>
 {/snippet}
 
 {#if anyData}
@@ -66,7 +68,9 @@
 			compact
 		>
 			{#snippet row(r)}
-				<td class="{widgetTableCell} align-middle whitespace-nowrap font-semibold text-black dark:text-white">
+				<td
+					class="{widgetTableCell} align-middle font-semibold whitespace-nowrap text-black dark:text-white"
+				>
 					{#if r.firstOfMember}
 						{@const card = r.cardCode ? cardByCode(r.cardCode) : undefined}
 						<span class="flex items-center gap-2">
@@ -78,7 +82,9 @@
 				<td class="{widgetTableCell} align-middle whitespace-nowrap">
 					{#if r.isDefault}
 						{@render vote(r.toVote, r.count > 0)}
-						<span class="text-primary-400 ml-1 text-xs">({m.campaign_tsk_coterie_default_tag()})</span>
+						<span class="text-primary-400 ml-1 text-xs"
+							>({m.campaign_tsk_coterie_default_tag()})</span
+						>
 					{:else}
 						<span class="text-primary-400">{VOTE_LABEL[r.defaultVote]?.()}</span>
 						<span class="text-primary-300 dark:text-primary-600 mx-1">→</span>
@@ -86,7 +92,9 @@
 					{/if}
 				</td>
 				<td class="{widgetTableCell} text-primary-500 align-middle">{r.triggerLabel}</td>
-				<td class="{widgetTableCell} text-right align-middle tabular-nums"><TskCount value={r.count} bright /></td>
+				<td class="{widgetTableCell} text-right align-middle tabular-nums"
+					><TskCount value={r.count} bright /></td
+				>
 			{/snippet}
 		</WidgetTable>
 
@@ -95,10 +103,16 @@
 				<SectionLabel>{m.campaign_tsk_coterie_highs_heading()}</SectionLabel>
 				<RouteHighlightTable
 					rows={highs}
-					columns={[{ label: '' }, { label: '' }, { label: m.campaign_tsk_info_col_recent_route() }]}
+					columns={[
+						{ label: '' },
+						{ label: '' },
+						{ label: m.campaign_tsk_info_col_recent_route() }
+					]}
 				>
 					{#snippet cells(h)}
-						<td class="{widgetTableCell} tabular-nums"><TskCount value={h.count} prefix={h.prefix} bright /></td>
+						<td class="{widgetTableCell} tabular-nums"
+							><TskCount value={h.count} prefix={h.prefix} bright /></td
+						>
 					{/snippet}
 				</RouteHighlightTable>
 			</div>

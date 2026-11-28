@@ -59,7 +59,10 @@ until Apply.
 
 	const add = (facet: CampaignFacet, value: string) => onSet(facet, [...drafts[facet], value]);
 	const remove = (facet: CampaignFacet, value: string) =>
-		onSet(facet, [...drafts[facet]].filter((v) => v !== value));
+		onSet(
+			facet,
+			[...drafts[facet]].filter((v) => v !== value)
+		);
 
 	/** Adds the group's members, or removes them when all are already selected. */
 	function toggleGroup(memberUids: string[]) {
@@ -76,7 +79,12 @@ until Apply.
 </script>
 
 {#snippet removeButton(facet: CampaignFacet, value: string)}
-	<Button label={m.common_clear()} onClick={() => remove(facet, value)} hideLabel icon={FaIconType.Delete} />
+	<Button
+		label={m.common_clear()}
+		onClick={() => remove(facet, value)}
+		hideLabel
+		icon={FaIconType.Delete}
+	/>
 {/snippet}
 
 {#snippet productIcon(code: string)}
@@ -105,10 +113,14 @@ until Apply.
 					{#snippet selectedItems()}
 						<div class="mt-2 space-y-1" class:hidden={drafts.camp.size === 0}>
 							{#each [...drafts.camp] as code (code)}
-								<div class="hover:bg-primary-100 dark:hover:bg-primary-800 flex items-center gap-2 rounded p-1.5">
+								<div
+									class="hover:bg-primary-100 dark:hover:bg-primary-800 flex items-center gap-2 rounded p-1.5"
+								>
 									{@render removeButton('camp', code)}
 									{@render productIcon(code)}
-									<span class="text-primary-900 dark:text-primary-100">{campaignName.get(code) ?? code}</span>
+									<span class="text-primary-900 dark:text-primary-100"
+										>{campaignName.get(code) ?? code}</span
+									>
 								</div>
 							{/each}
 						</div>
@@ -138,12 +150,18 @@ until Apply.
 					fuzzyThreshold={0.3}
 				>
 					{#snippet renderItem(item)}
-						<UserDisplay username={item.name} card={resolveCardOrNull(item.iconCardCode)} size="sm" />
+						<UserDisplay
+							username={item.name}
+							card={resolveCardOrNull(item.iconCardCode)}
+							size="sm"
+						/>
 					{/snippet}
 					{#snippet selectedItems()}
 						<div class="mt-2 space-y-1" class:hidden={drafts.who.size === 0}>
 							{#each [...drafts.who] as uid (uid)}
-								<div class="hover:bg-primary-100 dark:hover:bg-primary-800 flex items-center gap-2 rounded p-1.5">
+								<div
+									class="hover:bg-primary-100 dark:hover:bg-primary-800 flex items-center gap-2 rounded p-1.5"
+								>
 									{@render removeButton('who', uid)}
 									<UserDisplay
 										username={player.get(uid)?.name ?? uid}
@@ -164,7 +182,11 @@ until Apply.
 					label={m.archive_filter_investigators()}
 					cards={investigatorCards}
 					selectedEntries={[...drafts.inv].map((code): SelectedCardEntry => ({ code }))}
-					onEntriesChange={(entries) => onSet('inv', entries.map((e) => e.code))}
+					onEntriesChange={(entries) =>
+						onSet(
+							'inv',
+							entries.map((e) => e.code)
+						)}
 					allowDuplicates={false}
 				/>
 			</section>

@@ -127,11 +127,24 @@ export function coterieVoteRows(): CoterieVoteRow[] {
 	if (_voteRows) return _voteRows;
 	const out: CoterieVoteRow[] = [];
 	for (const mem of coterieVoteGuide()) {
-		const base = { member: mem.member, memberName: characterName(mem.member), cardCode: MEMBER_CARD[mem.member], defaultVote: mem.defaultVote };
+		const base = {
+			member: mem.member,
+			memberName: characterName(mem.member),
+			cardCode: MEMBER_CARD[mem.member],
+			defaultVote: mem.defaultVote
+		};
 		if (mem.defaultVote !== 'absent')
-			out.push({ ...base, toVote: mem.defaultVote, triggerNoteKeys: [], triggerLabel: '', isDefault: true });
+			out.push({
+				...base,
+				toVote: mem.defaultVote,
+				triggerNoteKeys: [],
+				triggerLabel: '',
+				isDefault: true
+			});
 		for (const t of mem.transitions) {
-			const noteIds = t.triggerLogs.map((l) => VOTE_TRIGGER_NOTE[l]).filter((n): n is string => !!n);
+			const noteIds = t.triggerLogs
+				.map((l) => VOTE_TRIGGER_NOTE[l])
+				.filter((n): n is string => !!n);
 			if (!noteIds.length) continue;
 			out.push({
 				...base,
@@ -177,7 +190,9 @@ let _enemyMembers: CoterieBoardMember[] | null = null;
 export function coterieEnemyMembers(): CoterieBoardMember[] {
 	if (_enemyMembers) return _enemyMembers;
 	const voters = coterieVoteGuide()
-		.filter((m) => canVote(m, 'yea') && !ENEMY_NO_CARD.has(m.member) && !ALWAYS_ENEMY.includes(m.member))
+		.filter(
+			(m) => canVote(m, 'yea') && !ENEMY_NO_CARD.has(m.member) && !ALWAYS_ENEMY.includes(m.member)
+		)
 		.map((m) => m.member);
 	return (_enemyMembers = [...voters, ...ALWAYS_ENEMY].map(boardMember));
 }
@@ -212,11 +227,15 @@ export function isVersionLogInferable(scenarioId: string): boolean {
 }
 
 /** The version option id a log-inferable scenario's notes imply; null otherwise. */
-export function scenarioVersionFromLogs(scenarioId: string, logs: ReadonlySet<string>): string | null {
+export function scenarioVersionFromLogs(
+	scenarioId: string,
+	logs: ReadonlySet<string>
+): string | null {
 	const map = VERSION_LOG_ORDINAL[scenarioId];
 	if (!map) return null;
 	for (const [logId, ordinal] of Object.entries(map)) {
-		if (logs.has(noteKey(logId))) return scenarioReference(scenarioId)?.versions[ordinal - 1]?.id ?? null;
+		if (logs.has(noteKey(logId)))
+			return scenarioReference(scenarioId)?.versions[ordinal - 1]?.id ?? null;
 	}
 	return null;
 }
@@ -236,7 +255,11 @@ export function tskRecordedVariant(
 /** Restricts a scenario's resolutions to those reachable in a version. Only Dogs of War gates them;
  *  resolutions the solver leaves ungated (the cooperate wins it folds together, `no_resolution`)
  *  stay on every version. */
-export function resolutionsReachableIn(scenarioId: string, versionId: string | undefined, all: string[]): string[] {
+export function resolutionsReachableIn(
+	scenarioId: string,
+	versionId: string | undefined,
+	all: string[]
+): string[] {
 	const fileCode = TSK_SCENARIO_FILECODE[scenarioId];
 	if (!fileCode || !versionId) return all;
 	const gating = resolutionGating(fileCode);
@@ -307,7 +330,13 @@ export function routeStepInfo(step: {
 		if (i >= 0) badge = `Lv.${i + 1}/${ref.levels.length}`;
 		tierLabel = ref.levels[i]?.label ?? '';
 	}
-	return { scenarioId: id, name, iconSet, badge, tooltip: tierLabel ? `${name} — ${tierLabel}` : name };
+	return {
+		scenarioId: id,
+		name,
+		iconSet,
+		badge,
+		tooltip: tierLabel ? `${name} — ${tierLabel}` : name
+	};
 }
 
 // ─── Per-scenario reference ───────────────────────────────────────────────────
@@ -358,7 +387,10 @@ export interface ScenarioCoterieMember {
 	name: string;
 }
 
-export function scenarioCoterie(scenarioId: string, versionId?: string | null): ScenarioCoterieMember[] {
+export function scenarioCoterie(
+	scenarioId: string,
+	versionId?: string | null
+): ScenarioCoterieMember[] {
 	const def = TSK_COTERIE[scenarioId];
 	if (!def) return [];
 	const codes = (versionId && def.byVersion?.[versionId]) || def.codes;

@@ -17,12 +17,13 @@ export interface CardFilter {
 export function cardPoolFor(
 	filter: CardFilter | undefined,
 	cards: Card[],
-	rosterCodes: ReadonlySet<string>,
+	rosterCodes: ReadonlySet<string>
 ): Card[] {
 	if (!filter) return cards;
 	const { types, subtypes, codes } = filter;
 	const traits = filter.traits?.map((t) => t.toLowerCase());
-	const investigatorsOnly = types?.length === 1 && types[0] === 'investigator' && rosterCodes.size > 0;
+	const investigatorsOnly =
+		types?.length === 1 && types[0] === 'investigator' && rosterCodes.size > 0;
 	return cards.filter(
 		(c) =>
 			(!types?.length || types.includes(c.cardType)) &&
@@ -30,6 +31,6 @@ export function cardPoolFor(
 			(!subtypes?.length || (!!c.subtypeCode && subtypes.includes(c.subtypeCode))) &&
 			((!traits?.length && !codes?.length) ||
 				!!codes?.includes(c.code) ||
-				!!c.traits?.some((t) => traits?.includes(t.toLowerCase()))),
+				!!c.traits?.some((t) => traits?.includes(t.toLowerCase())))
 	);
 }

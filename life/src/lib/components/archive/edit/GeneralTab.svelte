@@ -4,7 +4,13 @@ The General tab: title, difficulty, dates, draft, profile visibility, and the fi
 field saves as it changes.
 -->
 <script lang="ts">
-	import { Checkbox, DateField, RadioButtons, SectionSeparator, TextInput } from '@5argon/arkham-life-ui';
+	import {
+		Checkbox,
+		DateField,
+		RadioButtons,
+		SectionSeparator,
+		TextInput
+	} from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import Doc from '$lib/docs/Doc.svelte';
 	import type { LocalLog } from '$lib/campaign/records/recorded-state';

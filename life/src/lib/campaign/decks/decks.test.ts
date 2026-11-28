@@ -70,7 +70,9 @@ describe('archetypes', () => {
 	it('meets a themed archetype at its copy threshold', () => {
 		const melee = (qty: number) => [{ code: '01020', qty, type: 'asset' as const }];
 		expect(archetypesOf(melee(2))).not.toContain('melee');
-		expect(archetypesOf([...melee(2), { code: '01086', qty: 2, type: 'asset' }])).toContain('melee');
+		expect(archetypesOf([...melee(2), { code: '01086', qty: 2, type: 'asset' }])).toContain(
+			'melee'
+		);
 	});
 });
 
@@ -202,14 +204,14 @@ describe('investigator specialties', () => {
 		}
 	});
 
-	it('a Dunwich investigator\'s off-class cards are their splash', () => {
+	it("a Dunwich investigator's off-class cards are their splash", () => {
 		// Zoey Samaras with Machete (Guardian) and Shrivelling (Mystic, one of her five).
 		const [splash] = specialties(deck('a', '02001', [{ slots: { '01020': 1, '01060': 1 } }]));
 		expect(splash).toMatchObject({ id: 'splash', decks: 1 });
 		expect(splash.cards).toEqual([{ code: canonCardCode('01060'), decks: 1 }]);
 	});
 
-	it('an investigator\'s second class is told by the card\'s class', () => {
+	it("an investigator's second class is told by the card's class", () => {
 		// Roland Banks with Machete (Guardian) and Magnifying Glass (Seeker).
 		const found = specialties(deck('a', '01001', [{ slots: { '01020': 1, '01030': 1 } }]));
 		expect(found).toEqual([
@@ -217,7 +219,7 @@ describe('investigator specialties', () => {
 		]);
 	});
 
-	it('Lily Chen\'s starting Discipline is the first one her deck lists', () => {
+	it("Lily Chen's starting Discipline is the first one her deck lists", () => {
 		const found = specialties(
 			deck('a', '08010', [
 				{ slots: {} },
@@ -225,11 +227,15 @@ describe('investigator specialties', () => {
 				{ slots: { '08013a': 1, '08011a': 1 } }
 			])
 		);
-		expect(found.find((s) => s.id === 'firstDiscipline')?.cards).toEqual([{ code: '08013a', decks: 1 }]);
-		expect(found.find((s) => s.id === 'discipline')?.cards.map((c) => c.code).sort()).toEqual([
-			'08011a',
-			'08013a'
+		expect(found.find((s) => s.id === 'firstDiscipline')?.cards).toEqual([
+			{ code: '08013a', decks: 1 }
 		]);
+		expect(
+			found
+				.find((s) => s.id === 'discipline')
+				?.cards.map((c) => c.code)
+				.sort()
+		).toEqual(['08011a', '08013a']);
 	});
 });
 
@@ -257,12 +263,29 @@ describe('deck history', () => {
 		}
 	];
 	const history = buildDeckHistory({
-		decks: [entry('a', '01001', 'guardian', 10), entry('b', '01001', 'guardian', 5), entry('c', '01002', 'seeker')],
+		decks: [
+			entry('a', '01001', 'guardian', 10),
+			entry('b', '01001', 'guardian', 5),
+			entry('c', '01002', 'seeker')
+		],
 		investigatorDecks: ran,
 		campaigns: [
-			{ id: 'c-a', title: 'First', campaignCode: 'notz', difficulty: 'standard', playerCount: 2, finishDate: 1, startDate: null, draft: false }
+			{
+				id: 'c-a',
+				title: 'First',
+				campaignCode: 'notz',
+				difficulty: 'standard',
+				playerCount: 2,
+				finishDate: 1,
+				startDate: null,
+				draft: false
+			}
 		],
-		playDates: { 'c-a': Date.UTC(2022, 5, 1), 'c-b': Date.UTC(2023, 5, 1), 'c-c': Date.UTC(2023, 6, 1) },
+		playDates: {
+			'c-a': Date.UTC(2022, 5, 1),
+			'c-b': Date.UTC(2023, 5, 1),
+			'c-c': Date.UTC(2023, 6, 1)
+		},
 		playOutcomes: {
 			'c-a': { state: 'cleared', tier: 'standard', family: 'notz' },
 			'c-b': { state: 'attempted', tier: 'hard', family: 'notz' },
@@ -279,7 +302,10 @@ describe('deck history', () => {
 		// An unlisted campaign keeps its deck but not its identity.
 		expect(history.deckHistory.find((d) => d.id === 'b')!.campaign).toBeNull();
 		// No recorded ending: no outcome and no tier.
-		expect(history.deckHistory.find((d) => d.id === 'c')).toMatchObject({ outcome: null, tier: null });
+		expect(history.deckHistory.find((d) => d.id === 'c')).toMatchObject({
+			outcome: null,
+			tier: null
+		});
 	});
 
 	it('sums an investigator across its decks', () => {
@@ -354,7 +380,9 @@ describe('owned products never leave a blank to fill', () => {
 		expect(core.has('events')).toBe(true); // any collection can build it
 		expect(core.has('bless')).toBe(false); // bless tokens came with The Innsmouth Conspiracy
 		expect(
-			buildableArchetypes(collection([Product.TheInnsmouthConspiracyInvestigatorExpansion])).has('bless')
+			buildableArchetypes(collection([Product.TheInnsmouthConspiracyInvestigatorExpansion])).has(
+				'bless'
+			)
 		).toBe(true);
 	});
 });

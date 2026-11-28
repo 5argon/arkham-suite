@@ -11,7 +11,10 @@
 	const ctx = getProfileContext();
 	const resolved = $derived(
 		ctx.payload
-			? resolveCampaignSlug(page.params.campaign ?? '', playedFamiliesFrom(ctx.payload.winLossRecord))
+			? resolveCampaignSlug(
+					page.params.campaign ?? '',
+					playedFamiliesFrom(ctx.payload.winLossRecord)
+				)
 			: null
 	);
 </script>

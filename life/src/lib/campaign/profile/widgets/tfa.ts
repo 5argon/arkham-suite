@@ -13,7 +13,12 @@ export default campaignWidgets(
 		{ id: 'tfaEztli', scenario: 'the_doom_of_eztli', nonLog: 'partial' },
 		{ id: 'tfaThreads', scenario: 'threads_of_fate', fullWidth: true, nonLog: 'partial' },
 		{ id: 'tfaBoundary', scenario: 'the_boundary_beyond' },
-		{ id: 'tfaHote', label: m.framework_label_tfa_hote, scenario: 'heart_of_the_elders_part_1', nonLog: 'partial' },
+		{
+			id: 'tfaHote',
+			label: m.framework_label_tfa_hote,
+			scenario: 'heart_of_the_elders_part_1',
+			nonLog: 'partial'
+		},
 		{ id: 'tfaArchives', scenario: 'the_city_of_archives', fullWidth: true, nonLog: 'partial' },
 		{ id: 'tfaYoth', scenario: 'the_depths_of_yoth', nonLog: 'partial' },
 		{ id: 'tfaAeons', scenario: 'shattered_aeons' },

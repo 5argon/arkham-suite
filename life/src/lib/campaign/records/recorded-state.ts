@@ -7,7 +7,7 @@ import type {
 	CampaignLog,
 	LogSectionDef,
 	RecordedCampaignState,
-	SectionType,
+	SectionType
 } from '@5argon/arkham-campaign-data';
 import type { CampaignLogEntry } from '$lib/database/document';
 import { SCARLET_KEY_NPC_CODES } from '../campaigns/tsk/bearers';
@@ -34,7 +34,7 @@ export const RESERVED = {
 	 *  were recorded into their real section. No editor writes it. */
 	standaloneLog: '__standalone_log',
 	/** Extra, TSK: `"<scenario>.<level|version>"` → tsk-solver option id. */
-	scenarioTier: '__scenario_tier',
+	scenarioTier: '__scenario_tier'
 } as const;
 
 export function isReservedSection(section: string): boolean {
@@ -54,7 +54,13 @@ function nextClientId(): string {
 }
 
 export function hydrate(entries: CampaignLogEntry[]): LocalLog[] {
-	return entries.map((e) => makeEntry(e.section, e.key, e.args.map((a) => ({ ...a }))));
+	return entries.map((e) =>
+		makeEntry(
+			e.section,
+			e.key,
+			e.args.map((a) => ({ ...a }))
+		)
+	);
 }
 
 /** Entry order is kept: it is the play order (e.g. the TSK route). */
@@ -66,12 +72,19 @@ export function makeEntry(section: string, key: string, args: LogArg[] = []): Lo
 	return { clientId: nextClientId(), section, key, args };
 }
 
-export function entriesInSection<T extends CampaignLogEntry>(logs: readonly T[], section: string): T[] {
+export function entriesInSection<T extends CampaignLogEntry>(
+	logs: readonly T[],
+	section: string
+): T[] {
 	return logs.filter((l) => l.section === section);
 }
 
 /** Replace a section's entries with `next` (appended after every other section's entries). */
-export function replaceSection(localLogs: LocalLog[], section: string, next: LocalLog[]): LocalLog[] {
+export function replaceSection(
+	localLogs: LocalLog[],
+	section: string,
+	next: LocalLog[]
+): LocalLog[] {
 	return [...localLogs.filter((l) => l.section !== section), ...next];
 }
 
@@ -118,7 +131,7 @@ const PARTNER_FLAGS = {
 	nameCrossed: 'name_crossed',
 	resolute: 'resolute',
 	mia: 'mia',
-	miaCrossed: 'mia_crossed',
+	miaCrossed: 'mia_crossed'
 } as const;
 
 export function readPartner(args: LogArg[]): PartnerMarks {
@@ -130,7 +143,7 @@ export function readPartner(args: LogArg[]): PartnerMarks {
 		mia: flags.has(PARTNER_FLAGS.mia),
 		miaCrossed: flags.has(PARTNER_FLAGS.miaCrossed),
 		damage: nums[0] ?? 0,
-		horror: nums[1] ?? 0,
+		horror: nums[1] ?? 0
 	};
 }
 
@@ -143,7 +156,7 @@ export function partnerArgs(marks: PartnerMarks): LogArg[] | null {
 	return [
 		...flags.map((value) => ({ type: 'string' as const, value })),
 		{ type: 'number', value: String(marks.damage) },
-		{ type: 'number', value: String(marks.horror) },
+		{ type: 'number', value: String(marks.horror) }
 	];
 }
 
@@ -152,7 +165,7 @@ export function partnerArgs(marks: PartnerMarks): LogArg[] | null {
 /** Chaos-bag entries for a token-code → count bag. */
 export function chaosBagEntries(bag: Record<string, number>): LocalLog[] {
 	return Object.entries(bag).map(([code, n]) =>
-		makeEntry(RESERVED.chaosBag, code, [{ type: 'number', value: String(n) }]),
+		makeEntry(RESERVED.chaosBag, code, [{ type: 'number', value: String(n) }])
 	);
 }
 
@@ -177,7 +190,7 @@ const ITEM_SET_TYPES: ReadonlySet<SectionType> = new Set<SectionType>([
 	'scarletKeys',
 	'glyphs',
 	'checklist',
-	'investigatorChecklist',
+	'investigatorChecklist'
 ]);
 
 const COUNT_TYPES: ReadonlySet<SectionType> = new Set<SectionType>(['count', 'investigatorCount']);
@@ -201,7 +214,7 @@ export interface ToRecordedOptions {
 export function toRecordedState(
 	log: CampaignLog,
 	localLogs: readonly CampaignLogEntry[],
-	options: ToRecordedOptions = {},
+	options: ToRecordedOptions = {}
 ): RecordedCampaignState {
 	const types = sectionTypeMap(log);
 
@@ -285,7 +298,7 @@ export function toRecordedState(
 		recordedLogs,
 		logCounts,
 		recordedSectionItems,
-		finalChaosBag,
+		finalChaosBag
 	};
 	if (crossedLogs.size) state.crossedLogs = crossedLogs;
 	if (options.difficulty) state.difficulty = options.difficulty;
@@ -307,7 +320,7 @@ export function recordedLogKeys(localLogs: readonly CampaignLogEntry[]): Set<str
 /** Scarlet Key item id → its investigator bearers, in log order (NPC and unassigned excluded). */
 export function scarletKeyBearersFromLogs(
 	log: CampaignLog,
-	localLogs: readonly CampaignLogEntry[],
+	localLogs: readonly CampaignLogEntry[]
 ): Record<string, string[]> {
 	const types = sectionTypeMap(log);
 	const out: Record<string, string[]> = {};
@@ -323,7 +336,7 @@ export function scarletKeyBearersFromLogs(
 function valuesByKey<T>(
 	localLogs: readonly CampaignLogEntry[],
 	section: string,
-	read: (l: CampaignLogEntry) => T | undefined,
+	read: (l: CampaignLogEntry) => T | undefined
 ): Record<string, T> {
 	const out: Record<string, T> = {};
 	for (const l of localLogs) {
@@ -338,15 +351,21 @@ export function scenarioXpFromLogs(localLogs: readonly CampaignLogEntry[]): Reco
 	return valuesByKey(localLogs, RESERVED.scenarioXp, (l) => firstNumber(l.args));
 }
 
-export function scenarioChoicesFromLogs(localLogs: readonly CampaignLogEntry[]): Record<string, string> {
+export function scenarioChoicesFromLogs(
+	localLogs: readonly CampaignLogEntry[]
+): Record<string, string> {
 	return valuesByKey(localLogs, RESERVED.scenarioChoice, (l) => firstString(l.args));
 }
 
-export function scenarioResolutionsFromLogs(localLogs: readonly CampaignLogEntry[]): Record<string, string> {
+export function scenarioResolutionsFromLogs(
+	localLogs: readonly CampaignLogEntry[]
+): Record<string, string> {
 	return valuesByKey(localLogs, RESERVED.scenarioResolution, (l) => firstString(l.args));
 }
 
-export function scenarioTiersFromLogs(localLogs: readonly CampaignLogEntry[]): Record<string, string> {
+export function scenarioTiersFromLogs(
+	localLogs: readonly CampaignLogEntry[]
+): Record<string, string> {
 	return valuesByKey(localLogs, RESERVED.scenarioTier, (l) => firstString(l.args));
 }
 
@@ -356,7 +375,10 @@ export function scenarioSkippedFromLogs(localLogs: readonly CampaignLogEntry[]):
 
 /** The picked item id of each cards-choice (`#name#`) entry, e.g. EotE's "#name# was killed in the
  *  plane crash.", keyed by the composite entry key. */
-export function nameChoicesFromLogs(log: CampaignLog, localLogs: readonly CampaignLogEntry[]): Record<string, string> {
+export function nameChoicesFromLogs(
+	log: CampaignLog,
+	localLogs: readonly CampaignLogEntry[]
+): Record<string, string> {
 	const choiceKeys = new Set<string>();
 	for (const def of log.db.entries) {
 		if (def.param?.type === 'cards' && def.param.cards?.mode === 'choice') {
@@ -374,7 +396,10 @@ export function nameChoicesFromLogs(log: CampaignLog, localLogs: readonly Campai
 }
 
 /** Every uncrossed string arg of the entries matching `match`, in log order. */
-function stringArgs(localLogs: readonly CampaignLogEntry[], match: (key: string) => boolean): string[] {
+function stringArgs(
+	localLogs: readonly CampaignLogEntry[],
+	match: (key: string) => boolean
+): string[] {
 	const out: string[] = [];
 	for (const l of localLogs) {
 		if (!match(l.key)) continue;
@@ -423,12 +448,14 @@ function decodeStandalone(l: CampaignLogEntry): StandaloneEntry {
 		standalone,
 		resolution,
 		victoryDisplay,
-		choices: Object.keys(choices).length ? choices : undefined,
+		choices: Object.keys(choices).length ? choices : undefined
 	};
 }
 
 /** The side-story rows in order, including rows with no scenario picked yet. */
-export function standaloneDraftsFromLogs(localLogs: readonly CampaignLogEntry[]): StandaloneEntry[] {
+export function standaloneDraftsFromLogs(
+	localLogs: readonly CampaignLogEntry[]
+): StandaloneEntry[] {
 	return entriesInSection(localLogs, RESERVED.standalones)
 		.sort((a, b) => a.key.localeCompare(b.key))
 		.map(decodeStandalone);
@@ -446,8 +473,8 @@ export function standalonesToEntries(list: StandaloneEntry[]): LocalLog[] {
 			{ type: 'string', value: e.victoryDisplay != null ? String(e.victoryDisplay) : '' },
 			...Object.entries(e.choices ?? {})
 				.filter(([, v]) => v !== '')
-				.map(([k, v]) => ({ type: 'string' as const, value: `${k}=${v}` })),
-		]),
+				.map(([k, v]) => ({ type: 'string' as const, value: `${k}=${v}` }))
+		])
 	);
 }
 
@@ -455,7 +482,10 @@ export function standalonesToEntries(list: StandaloneEntry[]): LocalLog[] {
 
 /** The scenarios played, in the order their first log entry was recorded (story and interlude
  *  scenarios only). */
-export function scenarioSequence(log: CampaignLog, localLogs: readonly CampaignLogEntry[]): string[] {
+export function scenarioSequence(
+	log: CampaignLog,
+	localLogs: readonly CampaignLogEntry[]
+): string[] {
 	const scenarioByKey = new Map<string, string>();
 	for (const e of log.db.entries) {
 		if (e.scenario) scenarioByKey.set(`${e.section}.${e.id}`, e.scenario);
@@ -463,7 +493,7 @@ export function scenarioSequence(log: CampaignLog, localLogs: readonly CampaignL
 	const playable = new Set(
 		(log.db.scenarioMeta ?? [])
 			.filter((m) => m.type === 'story' || m.type === 'interlude')
-			.map((m) => m.id),
+			.map((m) => m.id)
 	);
 	const out: string[] = [];
 	for (const l of localLogs) {

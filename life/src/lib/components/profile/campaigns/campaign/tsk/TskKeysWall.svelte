@@ -7,7 +7,11 @@
 	import { LitTileGrid, SectionLabel, type LitTile } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	let { blob: tsk, ctx, mode }: CampaignWidgetProps<CampaignTsk> & { mode: 'obtained' | 'bearer' } = $props();
+	let {
+		blob: tsk,
+		ctx,
+		mode
+	}: CampaignWidgetProps<CampaignTsk> & { mode: 'obtained' | 'bearer' } = $props();
 
 	const tiles = $derived<LitTile[]>(
 		(tsk?.keys ?? [])
@@ -18,7 +22,9 @@
 					id: k.id,
 					code: scarletKeyCardCode(k.id) ?? undefined,
 					count: tally.total,
-					detail: tally.total ? difficultyBreakdown(tally.byTier) || nTimes(tally.total) : m.campaign_tsk_keys_never(),
+					detail: tally.total
+						? difficultyBreakdown(tally.byTier) || nTimes(tally.total)
+						: m.campaign_tsk_keys_never(),
 					cornerCode: (mode === 'bearer' ? k.borneBearer : k.obtainedBearer) ?? undefined
 				};
 			})
@@ -43,8 +49,12 @@
 
 {#if tiles.length}
 	<SectionLabel>
-		{mode === 'bearer' ? m.campaign_tsk_keys_bearer_heading() : m.campaign_tsk_keys_obtained_heading()}
-		<span class="text-primary-400">{m.campaign_tsk_keys_held_count({ shown: held, total: tiles.length })}</span>
+		{mode === 'bearer'
+			? m.campaign_tsk_keys_bearer_heading()
+			: m.campaign_tsk_keys_obtained_heading()}
+		<span class="text-primary-400"
+			>{m.campaign_tsk_keys_held_count({ shown: held, total: tiles.length })}</span
+		>
 	</SectionLabel>
 	<div class="@container">
 		<div class="@2xl:hidden"><LitTileGrid rows={narrowRows} /></div>

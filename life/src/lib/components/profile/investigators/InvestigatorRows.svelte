@@ -29,7 +29,8 @@
 			<div class="min-w-0 flex-1">
 				<a
 					href={href(item.code)}
-					class="{classTone(card?.cardClass?.class1).text} block truncate text-sm font-semibold hover:underline"
+					class="{classTone(card?.cardClass?.class1)
+						.text} block truncate text-sm font-semibold hover:underline"
 				>
 					{card?.name ?? item.code}
 				</a>

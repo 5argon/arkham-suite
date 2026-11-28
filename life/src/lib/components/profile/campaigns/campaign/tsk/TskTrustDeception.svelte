@@ -1,7 +1,11 @@
 <!-- @component The epilogue tally: Foundation Trust vs Cell Deception, its high scores, verdicts, and how often each entry was recorded. -->
 <script lang="ts">
 	import type { CampaignTsk } from '$lib/campaign/campaigns/tsk/profile';
-	import { TSK_CELL_DECEPTION, TSK_FOUNDATION_TRUST, type TallyEntry } from '$lib/campaign/campaigns/tsk/rules';
+	import {
+		TSK_CELL_DECEPTION,
+		TSK_FOUNDATION_TRUST,
+		type TallyEntry
+	} from '$lib/campaign/campaigns/tsk/rules';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { StatNumbers, WidgetEmpty, type Stat } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
@@ -18,8 +22,11 @@
 	// A lead only counts when positive; otherwise a dash.
 	const lead = (n: number) => (n > 0 ? n : null);
 	const highs = $derived.by((): Stat[] => {
-		const stat = (value: number | null | undefined, label: string, shown: (n: number) => number | null = (n) => n) =>
-			value != null ? [{ value: shown(value), label }] : [];
+		const stat = (
+			value: number | null | undefined,
+			label: string,
+			shown: (n: number) => number | null = (n) => n
+		) => (value != null ? [{ value: shown(value), label }] : []);
 		return [
 			...stat(tsk?.foundationTrustMax, m.campaign_tsk_ft_highest()),
 			...stat(tsk?.cellDeceptionMax, m.campaign_tsk_cd_highest()),

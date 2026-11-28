@@ -21,7 +21,8 @@ const isCore = (code: string): boolean => {
  *  be verified and does not qualify. */
 export function isCoreOnlyDeck(deck: DeckRecord): boolean {
 	const inv = cardByCode(deck.investigator.investigatorCode);
-	if (!inv || inv.alternateOfCardCode !== undefined || !CORE_PRODUCTS.has(inv.product)) return false;
+	if (!inv || inv.alternateOfCardCode !== undefined || !CORE_PRODUCTS.has(inv.product))
+		return false;
 	// A recorded alternate front or back is a parallel investigator.
 	if (deck.investigator.alternateFrontCode || deck.investigator.alternateBackCode) return false;
 	let sawCard = false;

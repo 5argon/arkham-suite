@@ -37,7 +37,10 @@
 			{@const code = campaignCodeForFamily(r.family)}
 			{@const style = campaignPaletteStyle(code)}
 			<!-- The counts drop under the name when the row can't keep 12rem for it. -->
-			<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 px-3 py-1.5 text-sm" {style}>
+			<div
+				class="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 px-3 py-1.5 text-sm"
+				{style}
+			>
 				{#if showFamilyName}
 					<span class="flex min-w-0 flex-1 basis-48 items-center gap-2">
 						<CampaignBadge campaignCode={code} size="sm" />
@@ -52,7 +55,8 @@
 				<div class="ml-auto flex shrink-0 items-center gap-3 tabular-nums">
 					<span class="text-primary-500">{m.campaigns_plays({ count: r.plays })}</span>
 					<span class="flex items-center gap-2">
-						{#if r.wins}<span class="text-secondary-600 dark:text-secondary-400">{r.wins}W</span>{/if}
+						{#if r.wins}<span class="text-secondary-600 dark:text-secondary-400">{r.wins}W</span
+							>{/if}
 						{#if r.losses}<span class="text-amber-600 dark:text-amber-400">{r.losses}L</span>{/if}
 						{#if r.special}
 							<span

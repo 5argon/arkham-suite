@@ -18,7 +18,9 @@
 {#if items.length}
 	<CardLineList {items} align="right" key={(item) => item.code}>
 		{#snippet trailing(item)}
-			<span class="text-primary-600 dark:text-primary-300 font-semibold">{@render figure(item)}</span>
+			<span class="text-primary-600 dark:text-primary-300 font-semibold"
+				>{@render figure(item)}</span
+			>
 		{/snippet}
 	</CardLineList>
 {:else}

@@ -20,7 +20,11 @@
 		list.reduce((n, c) => n + pick(c), 0);
 </script>
 
-{#snippet group(heading: string, list: InvestigatorCareer[], count: (c: InvestigatorCareer) => number)}
+{#snippet group(
+	heading: string,
+	list: InvestigatorCareer[],
+	count: (c: InvestigatorCareer) => number
+)}
 	{#if list.length}
 		<div>
 			<SectionLabel variant="heading" align="center">{heading}</SectionLabel>

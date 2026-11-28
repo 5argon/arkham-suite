@@ -9,7 +9,8 @@
 
 	let { blob: tsk, ctx }: CampaignWidgetProps<CampaignTsk> = $props();
 
-	const withTime = (label: string, time: number | null | undefined) => (time != null ? `${label} (${time})` : label);
+	const withTime = (label: string, time: number | null | undefined) =>
+		time != null ? `${label} (${time})` : label;
 
 	const rows = $derived.by((): RouteHighlightRow[] => {
 		const h = tsk?.routeHighlights;
@@ -21,8 +22,16 @@
 				label: m.campaign_tsk_routes_scenarios_played({ count: length }),
 				route
 			})),
-			{ id: 'most', label: withTime(m.campaign_tsk_routes_most_time(), h.mostTime?.time), route: h.mostTime },
-			{ id: 'least', label: withTime(m.campaign_tsk_routes_least_time(), h.leastTime?.time), route: h.leastTime },
+			{
+				id: 'most',
+				label: withTime(m.campaign_tsk_routes_most_time(), h.mostTime?.time),
+				route: h.mostTime
+			},
+			{
+				id: 'least',
+				label: withTime(m.campaign_tsk_routes_least_time(), h.leastTime?.time),
+				route: h.leastTime
+			},
 			...(ctx.config.hideAchievements === true
 				? []
 				: h.achievements.map(({ id, route }) => {
@@ -41,7 +50,10 @@
 {#if tsk?.routeHighlights.byLength.length}
 	<RouteHighlightTable
 		{rows}
-		columns={[{ label: m.campaign_tsk_routes_col_highlight() }, { label: m.campaign_tsk_routes_col_route() }]}
+		columns={[
+			{ label: m.campaign_tsk_routes_col_highlight() },
+			{ label: m.campaign_tsk_routes_col_route() }
+		]}
 	/>
 {:else}
 	<WidgetEmpty>{m.campaign_tsk_routes_empty()}</WidgetEmpty>

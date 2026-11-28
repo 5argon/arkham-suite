@@ -6,7 +6,7 @@ import {
 	hasExtras,
 	readExtras,
 	setExtra,
-	withBearerLists,
+	withBearerLists
 } from './extra-fields';
 import {
 	RESERVED,
@@ -16,7 +16,7 @@ import {
 	scenarioSkippedFromLogs,
 	scenarioTiersFromLogs,
 	scenarioXpFromLogs,
-	type LocalLog,
+	type LocalLog
 } from './recorded-state';
 
 const note = makeEntry('campaign_notes', 'campaign_notes.x');
@@ -42,7 +42,7 @@ describe('extra fields', () => {
 		expect(scenarioChoicesFromLogs(logs)).toEqual({ 'dead_heat.civilians_slain': '3' });
 		expect(scenarioTiersFromLogs(logs)).toEqual({ 'dead_heat.level': 'DH.t.1' });
 		expect(logs.find((l) => l.section === RESERVED.standaloneEarnedXp)?.args).toEqual([
-			{ type: 'number', value: '6' },
+			{ type: 'number', value: '6' }
 		]);
 	});
 
@@ -53,7 +53,7 @@ describe('extra fields', () => {
 			resolution: 'R2',
 			skipped: '1',
 			'choice.civilians_slain': '3',
-			'tier.level': 'DH.t.1',
+			'tier.level': 'DH.t.1'
 		});
 		expect(readExtras(filled(), 'on_thin_ice')).toEqual({});
 	});
@@ -86,11 +86,11 @@ describe('bearer lists', () => {
 		const choices = [
 			{ id: 'randomized_weakness', control: 'cards' },
 			{ id: 'randomized_weakness_investigator', control: 'cards' },
-			{ id: 'hastur_version', control: 'dropdown' },
+			{ id: 'hastur_version', control: 'dropdown' }
 		];
 		expect(withBearerLists(choices).map((c) => [c.choice.id, c.bearers?.id])).toEqual([
 			['randomized_weakness', 'randomized_weakness_investigator'],
-			['hastur_version', undefined],
+			['hastur_version', undefined]
 		]);
 	});
 
@@ -98,7 +98,7 @@ describe('bearer lists', () => {
 		const pairs = decodeCardPairs('01096,01097', '01001,01002');
 		expect([...pairs]).toEqual([
 			['01001', '01096'],
-			['01002', '01097'],
+			['01002', '01097']
 		]);
 		expect(encodeCardPairs(pairs)).toEqual({ cards: '01096,01097', investigators: '01001,01002' });
 		expect(decodeCardPairs('', '01001').size).toBe(0);

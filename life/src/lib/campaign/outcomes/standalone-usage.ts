@@ -85,7 +85,7 @@ export function buildStandaloneUsage(
 					scenario,
 					name: c?.name ?? scenario,
 					count: acc.count,
-					resolutions: orderResolutions(acc.resolutions, c?.resolutions ?? []),
+					resolutions: orderResolutions(acc.resolutions, c?.resolutions ?? [])
 				};
 			})
 			.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
@@ -115,7 +115,7 @@ export function mergeStandaloneUsage(list: CampaignStandaloneUsage[]): Standalon
 			scenario,
 			name: acc.name,
 			count: acc.count,
-			resolutions: orderResolutions(acc.resolutions, cat.get(scenario)?.resolutions ?? []),
+			resolutions: orderResolutions(acc.resolutions, cat.get(scenario)?.resolutions ?? [])
 		}))
 		.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }

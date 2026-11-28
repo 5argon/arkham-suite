@@ -23,7 +23,9 @@ its `cardFilter`, else every card.
 
 	const prefix = $derived(section.id + '.');
 	const selected = $derived(
-		entries.map((e) => (e.key.startsWith(prefix) ? e.key.slice(prefix.length) : e.key)) as CardCode[]
+		entries.map((e) =>
+			e.key.startsWith(prefix) ? e.key.slice(prefix.length) : e.key
+		) as CardCode[]
 	);
 
 	function onSelectionChange(codes: CardCode[]) {

@@ -6,7 +6,11 @@ untouched bag previews the difficulty's starting bag; the first edit records it.
 <script lang="ts">
 	import { ChaosToken, chaosTokenCode, chaosTokenOrder } from '@5argon/arkham-kohaku';
 	import { ChaosTokenDisplay } from '@5argon/arkham-life-ui';
-	import { chaosBagEntries, firstNumber, type LocalLog } from '$lib/campaign/records/recorded-state';
+	import {
+		chaosBagEntries,
+		firstNumber,
+		type LocalLog
+	} from '$lib/campaign/records/recorded-state';
 	import Stepper from '../Stepper.svelte';
 
 	interface Props {
@@ -23,7 +27,10 @@ untouched bag previews the difficulty's starting bag; the first edit records it.
 
 	// Campaign tokens (Edge of the Earth's frost, Children of Blood's blood) only exist in campaigns
 	// whose starting bags use them; bless / curse never persist.
-	const CAMPAIGN_TOKENS: ReadonlySet<ChaosToken> = new Set([ChaosToken.TokenFrost, ChaosToken.TokenBlood]);
+	const CAMPAIGN_TOKENS: ReadonlySet<ChaosToken> = new Set([
+		ChaosToken.TokenFrost,
+		ChaosToken.TokenBlood
+	]);
 	const bagTokenCodes = $derived(
 		new Set(Object.values(startingBags ?? {}).flatMap((b) => Object.keys(b)))
 	);
@@ -71,7 +78,9 @@ untouched bag previews the difficulty's starting bag; the first edit records it.
 		<div
 			class={[
 				'flex items-center justify-between gap-1 rounded border py-1 pr-2 pl-2',
-				c > 0 ? 'border-secondary-400 bg-secondary-500/10' : 'border-primary-200 dark:border-primary-700'
+				c > 0
+					? 'border-secondary-400 bg-secondary-500/10'
+					: 'border-primary-200 dark:border-primary-700'
 			]}
 		>
 			<span class="text-lg"><ChaosTokenDisplay {token} sealed={false} hideLabel /></span>

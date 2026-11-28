@@ -15,8 +15,14 @@
 	let { blob: tfa }: CampaignWidgetProps<CampaignTfa> = $props();
 
 	const BAND: Record<TfaFuryBand, { tint: string; name: () => string }> = {
-		immunity: { tint: 'text-emerald-600 dark:text-emerald-400', name: m.campaign_tfa_fury_band_immunity },
-		rising: { tint: 'text-primary-600 dark:text-primary-300', name: m.campaign_tfa_fury_band_rising },
+		immunity: {
+			tint: 'text-emerald-600 dark:text-emerald-400',
+			name: m.campaign_tfa_fury_band_immunity
+		},
+		rising: {
+			tint: 'text-primary-600 dark:text-primary-300',
+			name: m.campaign_tfa_fury_band_rising
+		},
 		refuse: { tint: 'text-amber-600 dark:text-amber-400', name: m.campaign_tfa_fury_band_refuse },
 		bane: { tint: 'text-error-600 dark:text-error-400', name: m.campaign_tfa_fury_band_bane }
 	};

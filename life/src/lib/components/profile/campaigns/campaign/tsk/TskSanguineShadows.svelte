@@ -26,7 +26,13 @@
 			lit: (targets[count]?.runs.total ?? 0) > 0
 		});
 		const kept = [3, 4, 5].filter((c) => (targets[c]?.runs.total ?? 0) > 0).map(row);
-		const invite = { id: 't345', label: m.campaign_tsk_sanguine_targets_345(), runs: null, route: null, lit: false };
+		const invite = {
+			id: 't345',
+			label: m.campaign_tsk_sanguine_targets_345(),
+			runs: null,
+			route: null,
+			lit: false
+		};
 		return [...(kept.length ? kept : [invite]), row(6)];
 	});
 	const watcher = $derived(tsk?.sanguineWatcher ?? null);

@@ -63,7 +63,9 @@ paging, all kept in the URL. The page supplies the rows, the row card and its fi
 		exportDescription: string;
 		exportSelectedLabel: string;
 		emptyText: string;
-		item: Snippet<[T, { selectionMode: boolean; selected: boolean; toggle: (on: boolean) => void }]>;
+		item: Snippet<
+			[T, { selectionMode: boolean; selected: boolean; toggle: (on: boolean) => void }]
+		>;
 	} = $props();
 
 	function navigate(params: { name?: string; sort?: string; page?: number }) {
@@ -192,7 +194,11 @@ paging, all kept in the URL. The page supplies the rows, the row card and its fi
 				<span class="text-primary-500 dark:text-primary-400 text-sm">
 					{m.archive_selected_count({ count: selected.size })}
 				</span>
-				<Button label={m.common_clear()} icon={FaIconType.Clear} onClick={() => (selected = new Set())} />
+				<Button
+					label={m.common_clear()}
+					icon={FaIconType.Clear}
+					onClick={() => (selected = new Set())}
+				/>
 			{/if}
 			<div class="ml-auto">
 				<Button

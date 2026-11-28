@@ -17,7 +17,10 @@
 
 		await ensureDatabaseLoaded();
 		const campaignCode = campaign ?? '';
-		const created = databaseStore.createCampaign({ campaignCode, title: defaultCampaignTitle(campaignCode) });
+		const created = databaseStore.createCampaign({
+			campaignCode,
+			title: defaultCampaignTitle(campaignCode)
+		});
 		goto(created ? `/archive/edit?id=${created.id}&created=1` : '/new');
 	}
 </script>

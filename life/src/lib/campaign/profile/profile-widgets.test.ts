@@ -65,9 +65,8 @@ describe('Log-only: every audited campaign widget is classified', () => {
 
 describe('catalogue and renderers', () => {
 	it('every catalogue widget has a renderer', async () => {
-		const { UNRENDERED_WIDGETS } = await import(
-			'../../components/profile/_framework/widget-renderers'
-		);
+		const { UNRENDERED_WIDGETS } =
+			await import('../../components/profile/_framework/widget-renderers');
 		expect(UNRENDERED_WIDGETS).toEqual([]);
 	}, 60_000);
 

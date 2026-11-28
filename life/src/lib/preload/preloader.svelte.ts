@@ -53,7 +53,7 @@ class Preloader {
 			`${base}/cards/${REPRESENTATIVE_CLASS}`,
 			`${base}/investigators`,
 			`${base}/investigators/${REPRESENTATIVE_CLASS}`,
-			`${base}/investigators/${REPRESENTATIVE_INVESTIGATOR}`,
+			`${base}/investigators/${REPRESENTATIVE_INVESTIGATOR}`
 		];
 		// One campaign warms the shared `[campaign]` chunk.
 		const firstCampaign = databaseStore.doc?.campaigns[0]?.campaignCode;
@@ -101,7 +101,8 @@ class Preloader {
 		if (this.#activeRun !== runId) return;
 		this.progress = { ...this.progress, ready: true };
 		this.#idle(() => {
-			if (this.#activeRun === runId) this.progress = { active: false, done: 0, total: 0, ready: false };
+			if (this.#activeRun === runId)
+				this.progress = { active: false, done: 0, total: 0, ready: false };
 		}, READY_LINGER_MS);
 	}
 

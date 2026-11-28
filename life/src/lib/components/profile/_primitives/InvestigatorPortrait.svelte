@@ -33,9 +33,7 @@
 </script>
 
 {#snippet portrait()}
-	<span
-		class="{size} {tone.border} relative block shrink-0 overflow-hidden rounded border-2"
-	>
+	<span class="{size} {tone.border} relative block shrink-0 overflow-hidden rounded border-2">
 		<img
 			src={getCardImagePath(code, 'square')}
 			alt={name}

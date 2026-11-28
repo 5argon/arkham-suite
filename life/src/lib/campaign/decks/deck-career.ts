@@ -78,7 +78,9 @@ const isDeckCard = (c: Card): boolean => cardUtils.deckbuildingPlayerCardsFilter
 /** A card's classes, `neutral` for a classless one. */
 export function cardClasses(c: Card): string[] {
 	const slots = c.cardClass;
-	const classes = [slots?.class1, slots?.class2, slots?.class3].flatMap((x) => (x ? [String(x)] : []));
+	const classes = [slots?.class1, slots?.class2, slots?.class3].flatMap((x) =>
+		x ? [String(x)] : []
+	);
 	return classes.length ? classes : ['neutral'];
 }
 const TYPE_INDEX: Partial<Record<CardType, 0 | 1 | 2>> = {
@@ -349,15 +351,22 @@ export function deckCareerAccumulator() {
 					s.bought++;
 					bump(mine.bought, code);
 				}
-				if (first?.has(code) && last && !last.has(code) && (finalLevel.get(c.name) ?? -1) <= (c.xp ?? 0))
+				if (
+					first?.has(code) &&
+					last &&
+					!last.has(code) &&
+					(finalLevel.get(c.name) ?? -1) <= (c.xp ?? 0)
+				)
 					s.cut++;
 			}
-			for (const v of versions)
-				for (const code of v.exiled) bump(exiled, canonCardCode(code));
+			for (const v of versions) for (const code of v.exiled) bump(exiled, canonCardCode(code));
 			const access = final ? deckAccess(d.investigator, final.meta) : null;
 			for (const code of access?.eligible ?? []) stat(code).eligible++;
 
-			const specialties = [...specialtiesOf(investigator), ...(access?.splash.size ? [SPLASH] : [])];
+			const specialties = [
+				...specialtiesOf(investigator),
+				...(access?.splash.size ? [SPLASH] : [])
+			];
 			for (const spec of specialties) {
 				const matches = (code: CardCode): boolean => {
 					const c = cardByCode(code);
@@ -431,14 +440,12 @@ export function deckCareerAccumulator() {
 					weaknesses: topCounts(m.weaknesses),
 					partners: topCounts(m.partners, INVESTIGATOR_PARTNERS),
 					classCards: m.classCards,
-					specialties: [...m.specialties.values()].map(
-						(t): SpecialtyTally => ({
-							id: t.spec.id,
-							...(t.spec.cls ? { cls: t.spec.cls } : {}),
-							decks: t.decks,
-							cards: topCounts(t.cards, SPECIALTY_CARDS)
-						})
-					)
+					specialties: [...m.specialties.values()].map((t): SpecialtyTally => ({
+						id: t.spec.id,
+						...(t.spec.cls ? { cls: t.spec.cls } : {}),
+						decks: t.decks,
+						cards: topCounts(t.cards, SPECIALTY_CARDS)
+					}))
 				})),
 				weaknessDraws: [...weaknessDraws]
 					.map(([code, w]) => ({

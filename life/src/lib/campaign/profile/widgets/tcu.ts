@@ -5,7 +5,12 @@ export default campaignWidgets(
 	'tcu',
 	[
 		{ id: 'tcuAllegiance', label: m.framework_label_tcu_allegiance },
-		{ id: 'tcuMissingPersons', label: m.framework_label_tcu_missing_persons, scenario: 'disappearance_at_the_twilight_estate', fullWidth: true },
+		{
+			id: 'tcuMissingPersons',
+			label: m.framework_label_tcu_missing_persons,
+			scenario: 'disappearance_at_the_twilight_estate',
+			fullWidth: true
+		},
 		{ id: 'tcuMementos', label: m.framework_label_tcu_mementos, fullWidth: true },
 		{ id: 'tcuWitchingHour', scenario: 'the_witching_hour' },
 		{ id: 'tcuDoorstep', scenario: 'at_deaths_doorstep' },

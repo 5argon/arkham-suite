@@ -13,7 +13,10 @@ export function isCampaignOwned(campaignCode: string, ownedProducts: Product[] |
 	return owned === null || owned.has(campaignCode);
 }
 
-export function isCardOwned(cardProduct: Product | undefined, ownedProducts: Product[] | null): boolean {
+export function isCardOwned(
+	cardProduct: Product | undefined,
+	ownedProducts: Product[] | null
+): boolean {
 	if (ownedProducts === null) return true;
 	return cardProduct !== undefined && ownedProducts.includes(cardProduct);
 }

@@ -29,13 +29,16 @@ describe('applyTskTierResolutionInference — Dead Heat time tier ⇄ resolution
 		// Kept all six targets but chose a non-skip outcome — keep the player's input.
 		const { resolutions } = applyTskTierResolutionInference(
 			{ dead_heat: 'R1' },
-			{ 'dead_heat.level': LATE },
+			{ 'dead_heat.level': LATE }
 		);
 		expect(resolutions.dead_heat).toBe('R1');
 	});
 
 	it('does NOT overwrite an explicitly recorded different time tier', () => {
-		const { tiers } = applyTskTierResolutionInference({ dead_heat: R5 }, { 'dead_heat.level': 'DH.t.15' });
+		const { tiers } = applyTskTierResolutionInference(
+			{ dead_heat: R5 },
+			{ 'dead_heat.level': 'DH.t.15' }
+		);
 		expect(tiers['dead_heat.level']).toBe('DH.t.15');
 	});
 
@@ -62,7 +65,7 @@ describe('resolutionsReachableInLevel — Dead Heat final tier forces R5', () =>
 			'R1',
 			'R2',
 			'R3',
-			'R4',
+			'R4'
 		]);
 	});
 

@@ -71,7 +71,9 @@ export async function listSnapshotsFor(campaignId: string): Promise<SnapshotMeta
 export async function loadSnapshotCampaign(id: string): Promise<CampaignRecord | null> {
 	if (!hasIndexedDb()) return null;
 	return withDb(async (db) => {
-		const rec = await tx<SnapshotRecord | undefined>(db, SNAPSHOT_STORE, 'readonly', (s) => s.get(id));
+		const rec = await tx<SnapshotRecord | undefined>(db, SNAPSHOT_STORE, 'readonly', (s) =>
+			s.get(id)
+		);
 		return rec ? (JSON.parse(pako.ungzip(rec.gz, { toText: true })) as CampaignRecord) : null;
 	});
 }

@@ -2,7 +2,13 @@
 	import { page } from '$app/state';
 	import { onMount, type Snippet } from 'svelte';
 	import * as m from '$lib/paraglide/messages.js';
-	import { BorderedContainer, Button, HelpParagraph, MarginFull, UserDisplay } from '@5argon/arkham-life-ui';
+	import {
+		BorderedContainer,
+		Button,
+		HelpParagraph,
+		MarginFull,
+		UserDisplay
+	} from '@5argon/arkham-life-ui';
 	import { resolveCardSubpageSlug } from '$lib/campaign/profile/profile-card-subpages';
 	import {
 		campaignDisplayName,
@@ -37,7 +43,7 @@
 			? null
 			: scope === 'loaded'
 				? databaseStore.getLoadedProfilePayload(handle)
-				: databaseStore.getProfilePayload(handle),
+				: databaseStore.getProfilePayload(handle)
 	);
 	setProfileContext({
 		get payload() {
@@ -45,13 +51,18 @@
 		},
 		get base() {
 			return base;
-		},
+		}
 	});
 
 	const header = $derived(payload?.subject ?? null);
 
 	const tail = $derived(
-		page.url.pathname.slice(base.length).replace(/^\//, '').replace(/\/$/, '').split('/').filter(Boolean),
+		page.url.pathname
+			.slice(base.length)
+			.replace(/^\//, '')
+			.replace(/\/$/, '')
+			.split('/')
+			.filter(Boolean)
 	);
 	const crumbs = $derived.by((): { label: string; href: string }[] => {
 		const out: { label: string; href: string }[] = [];
@@ -64,7 +75,7 @@
 			if (slug)
 				out.push({
 					label: resolveCardSubpageSlug(slug)?.name() ?? classDisplayName(slug),
-					href: `${base}/cards/${slug}`,
+					href: `${base}/cards/${slug}`
 				});
 		} else if (section === 'investigators') {
 			out.push({ label: m.framework_page_crumb_investigators(), href: `${base}/investigators` });
@@ -80,7 +91,7 @@
 			if (tail.length > 1 && scenarioId && scenarioId !== 'pack' && scenarioId !== 'campaign') {
 				out.push({
 					label: payload?.standalones.find((s) => s.scenario === scenarioId)?.name ?? scenarioId,
-					href: page.url.pathname,
+					href: page.url.pathname
 				});
 			}
 		}
@@ -94,7 +105,9 @@
 <MarginFull>
 	{#if databaseStore.status === 'loading'}
 		<div class="text-primary-400 flex items-center justify-center gap-2 py-16 text-sm">
-			<span class="border-primary-300 dark:border-primary-600 h-4 w-4 animate-spin rounded-full border-2 border-t-transparent"></span>
+			<span
+				class="border-primary-300 dark:border-primary-600 h-4 w-4 animate-spin rounded-full border-2 border-t-transparent"
+			></span>
 			{m.framework_page_loading_database()}
 		</div>
 	{:else if isVanity}
@@ -119,15 +132,28 @@
 			</div>
 		</BorderedContainer>
 	{:else}
-		<div class="border-primary-200 dark:border-primary-700 mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b pb-3">
+		<div
+			class="border-primary-200 dark:border-primary-700 mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b pb-3"
+		>
 			<nav class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-				<a href="/p" class="text-primary-500 dark:text-primary-400 hover:text-black dark:hover:text-white hover:underline">← {m.framework_page_all_profiles()}</a>
+				<a
+					href="/p"
+					class="text-primary-500 dark:text-primary-400 hover:text-black hover:underline dark:hover:text-white"
+					>← {m.framework_page_all_profiles()}</a
+				>
 				<span class="text-primary-300 dark:text-primary-600">|</span>
-				<a href={base} class="flex items-center font-semibold text-black hover:underline dark:text-white">
+				<a
+					href={base}
+					class="flex items-center font-semibold text-black hover:underline dark:text-white"
+				>
 					{#if header?.kind === 'group'}
 						<span>{header.name}</span>
 					{:else if header}
-						<UserDisplay username={header.name} card={header.iconCardCode ? resolveCardOrNull(header.iconCardCode) : null} size="sm" />
+						<UserDisplay
+							username={header.name}
+							card={header.iconCardCode ? resolveCardOrNull(header.iconCardCode) : null}
+							size="sm"
+						/>
 					{/if}
 				</a>
 				{#each crumbs as crumb, i (crumb.href)}
@@ -135,21 +161,29 @@
 					{#if i === crumbs.length - 1}
 						<span class="font-medium text-black dark:text-white">{crumb.label}</span>
 					{:else}
-						<a class="text-primary-500 dark:text-primary-400 hover:text-black dark:hover:text-white hover:underline" href={crumb.href}>{crumb.label}</a>
+						<a
+							class="text-primary-500 dark:text-primary-400 hover:text-black hover:underline dark:hover:text-white"
+							href={crumb.href}>{crumb.label}</a
+						>
 					{/if}
 				{/each}
 			</nav>
 			<div class="flex items-center gap-3">
 				{#if !isReadOnly && databaseStore.profileStatus === 'updating'}
 					<span class="text-primary-400 flex items-center gap-1 text-xs">
-						<span class="border-primary-300 dark:border-primary-600 h-3 w-3 animate-spin rounded-full border-2 border-t-transparent"></span>
+						<span
+							class="border-primary-300 dark:border-primary-600 h-3 w-3 animate-spin rounded-full border-2 border-t-transparent"
+						></span>
 						{m.framework_page_updating()}
 					</span>
 				{/if}
 				{#if isReadOnly}
 					<span class="text-primary-400 text-xs">{m.framework_page_loaded_readonly()}</span>
 				{:else if isCustomizable}
-					<a class="text-secondary-600 dark:text-secondary-400 text-sm hover:underline" href={customizeHref}>✎ {m.framework_page_customize_this_page()}</a>
+					<a
+						class="text-secondary-600 dark:text-secondary-400 text-sm hover:underline"
+						href={customizeHref}>✎ {m.framework_page_customize_this_page()}</a
+					>
 				{/if}
 			</div>
 		</div>

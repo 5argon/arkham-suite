@@ -12,7 +12,7 @@
 		visited,
 		tallies = null,
 		verdicts = null,
-		nowrap = false,
+		nowrap = false
 	}: {
 		ids: string[];
 		visited: ReadonlySet<string>;
@@ -55,7 +55,7 @@
 				'cursor-default rounded px-1.5 py-0.5 text-xs font-semibold tabular-nums',
 				visited.has(id)
 					? 'bg-secondary-500 text-white'
-					: 'bg-primary-100 dark:bg-primary-800 text-primary-400 dark:text-primary-600',
+					: 'bg-primary-100 dark:bg-primary-800 text-primary-400 dark:text-primary-600'
 			]}
 		>
 			{resolutionShort(id)}

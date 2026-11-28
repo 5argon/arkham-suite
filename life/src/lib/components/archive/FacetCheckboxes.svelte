@@ -18,7 +18,11 @@ One filter facet: a titled row of checkboxes.
 	<h3 class="text-primary-800 dark:text-primary-200 mb-1 text-sm font-semibold">{title}</h3>
 	<div class="flex flex-wrap gap-2">
 		{#each options as o (o.value)}
-			<Checkbox label={o.label} checked={selected.has(o.value)} onChange={() => onToggle(o.value)} />
+			<Checkbox
+				label={o.label}
+				checked={selected.has(o.value)}
+				onChange={() => onToggle(o.value)}
+			/>
 		{/each}
 	</div>
 </section>

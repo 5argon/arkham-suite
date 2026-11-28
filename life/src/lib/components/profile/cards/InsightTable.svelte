@@ -40,7 +40,10 @@
 				{@const outOf = m.cards_insight_out_of({ count: r.total })}
 				<span
 					role="img"
-					aria-label="{r.count} {m.cards_insight_decks({ count: r.count })} ({pct(r.count, r.total)}) — {outOf}"
+					aria-label="{r.count} {m.cards_insight_decks({ count: r.count })} ({pct(
+						r.count,
+						r.total
+					)}) — {outOf}"
 					class="cursor-help text-xs opacity-70"
 					onmouseenter={(e) => tip.showText(outOf, e)}
 					onmouseleave={tip.hide}

@@ -9,22 +9,17 @@ import {
 	replaceSection,
 	entriesInSection,
 	type LocalLog,
-	type LogArg,
+	type LogArg
 } from './recorded-state';
 
 export type ExtraField =
-	| 'xp'
-	| 'earnedXp'
-	| 'resolution'
-	| 'skipped'
-	| `choice.${string}`
-	| `tier.${'level' | 'version'}`;
+	'xp' | 'earnedXp' | 'resolution' | 'skipped' | `choice.${string}` | `tier.${'level' | 'version'}`;
 
 /** Scenarios that can be skipped (EotE's Ice and Death Parts II and III). campaign-data has no flag
  *  for this, and the log cannot show it. */
 export const SKIPPABLE_SCENARIOS: ReadonlySet<string> = new Set([
 	'ice_and_death_part_2',
-	'ice_and_death_part_3',
+	'ice_and_death_part_3'
 ]);
 
 type FieldKind = 'xp' | 'earnedXp' | 'resolution' | 'skipped' | 'choice' | 'tier';
@@ -35,11 +30,14 @@ const FIELDS: Record<FieldKind, { section: string; arg: 'number' | 'string' | nu
 	resolution: { section: RESERVED.scenarioResolution, arg: 'string' },
 	skipped: { section: RESERVED.scenarioSkipped, arg: null },
 	choice: { section: RESERVED.scenarioChoice, arg: 'string' },
-	tier: { section: RESERVED.scenarioTier, arg: 'string' },
+	tier: { section: RESERVED.scenarioTier, arg: 'string' }
 };
 
 const KIND_BY_SECTION = new Map(
-	(Object.entries(FIELDS) as [FieldKind, (typeof FIELDS)[FieldKind]][]).map(([k, f]) => [f.section, k]),
+	(Object.entries(FIELDS) as [FieldKind, (typeof FIELDS)[FieldKind]][]).map(([k, f]) => [
+		f.section,
+		k
+	])
 );
 
 function locate(scenario: string, field: ExtraField) {
@@ -53,7 +51,9 @@ function fieldOf(l: LocalLog, scenario: string): ExtraField | null {
 	const kind = KIND_BY_SECTION.get(l.section);
 	if (!kind) return null;
 	if (l.key === scenario) return kind as ExtraField;
-	return l.key.startsWith(scenario + '.') ? (`${kind}${l.key.slice(scenario.length)}` as ExtraField) : null;
+	return l.key.startsWith(scenario + '.')
+		? (`${kind}${l.key.slice(scenario.length)}` as ExtraField)
+		: null;
 }
 
 function valueOf(l: LocalLog, arg: 'number' | 'string' | null): string {
@@ -63,7 +63,10 @@ function valueOf(l: LocalLog, arg: 'number' | 'string' | null): string {
 }
 
 /** A scenario's recorded Extra values by field (`'1'` for a set flag); unset fields are absent. */
-export function readExtras(logs: LocalLog[], scenario: string): Partial<Record<ExtraField, string>> {
+export function readExtras(
+	logs: LocalLog[],
+	scenario: string
+): Partial<Record<ExtraField, string>> {
 	const out: Partial<Record<ExtraField, string>> = {};
 	for (const l of logs) {
 		const field = fieldOf(l, scenario);
@@ -83,7 +86,7 @@ export function setExtra(
 	logs: LocalLog[],
 	scenario: string,
 	field: ExtraField,
-	value: string | null,
+	value: string | null
 ): LocalLog[] {
 	const { section, arg, key } = locate(scenario, field);
 	const others = entriesInSection(logs, section).filter((l) => l.key !== key);
@@ -110,11 +113,13 @@ const BEARER_SUFFIX = '_investigator';
 
 /** The choices to render: bearer companions fold into their `cards` choice. */
 export function withBearerLists<C extends { id: string; control: string }>(
-	choices: C[],
+	choices: C[]
 ): { choice: C; bearers?: C }[] {
 	const byId = new Map(choices.map((c) => [c.id, c]));
 	return choices
-		.filter((c) => !(c.id.endsWith(BEARER_SUFFIX) && byId.has(c.id.slice(0, -BEARER_SUFFIX.length))))
+		.filter(
+			(c) => !(c.id.endsWith(BEARER_SUFFIX) && byId.has(c.id.slice(0, -BEARER_SUFFIX.length)))
+		)
 		.map((c) => {
 			const bearers = c.control === 'cards' ? byId.get(c.id + BEARER_SUFFIX) : undefined;
 			return bearers ? { choice: c, bearers } : { choice: c };
@@ -140,6 +145,9 @@ export function decodeCardPairs(cardCsv: string, investigatorCsv: string): Map<s
 	return pairs;
 }
 
-export function encodeCardPairs(pairs: Map<string, string>): { cards: string; investigators: string } {
+export function encodeCardPairs(pairs: Map<string, string>): {
+	cards: string;
+	investigators: string;
+} {
 	return { cards: [...pairs.values()].join(','), investigators: [...pairs.keys()].join(',') };
 }

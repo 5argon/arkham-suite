@@ -31,7 +31,9 @@ and Got Away), with the scenario the decision belongs to.
 				</p>
 				{#if conflict.type === 'disjointSections'}
 					<p class="mt-1 text-xs text-red-600 dark:text-red-400">
-						{m.archive_conflict_disjoint({ sections: conflict.sections.map(sectionLabel).join(' and ') })}
+						{m.archive_conflict_disjoint({
+							sections: conflict.sections.map(sectionLabel).join(' and ')
+						})}
 					</p>
 					<ul class="mt-1 list-disc pl-5 text-sm text-black dark:text-white">
 						{#each conflict.cards as code (code)}
@@ -39,7 +41,9 @@ and Got Away), with the scenario the decision belongs to.
 						{/each}
 					</ul>
 				{:else}
-					<p class="mt-1 text-xs text-red-600 dark:text-red-400">{m.archive_conflict_exclusive()}</p>
+					<p class="mt-1 text-xs text-red-600 dark:text-red-400">
+						{m.archive_conflict_exclusive()}
+					</p>
 					<ul class="mt-1 list-disc pl-5 text-sm text-black dark:text-white">
 						{#each conflict.entries.filter((k) => knownKeys.has(k)) as key (key)}
 							<li>{entryText(key)}</li>

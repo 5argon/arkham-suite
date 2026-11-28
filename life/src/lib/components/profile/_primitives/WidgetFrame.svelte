@@ -55,7 +55,9 @@ empty, as a visible blank to fill in.
 			<h3
 				class="text-secondary-900 dark:text-secondary-100 dark:text-shadow-primary-900/50 relative z-10 text-lg leading-tight font-semibold"
 			>
-				<span class="bg-primary-100/90 dark:bg-primary-800/80 flex items-center gap-1.5 rounded px-2">
+				<span
+					class="bg-primary-100/90 dark:bg-primary-800/80 flex items-center gap-1.5 rounded px-2"
+				>
 					{#if iconSet}
 						<span class="leading-none">
 							<EncounterSetIcon encounterSet={iconSet} />

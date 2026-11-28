@@ -10,7 +10,10 @@ import { investigatorClass, investigatorIdentities, investigatorPrintings } from
 let _printingProducts: Map<CardCode, Product[]> | null = null;
 function printingProducts(): Map<CardCode, Product[]> {
 	return (_printingProducts ??= new Map(
-		investigatorIdentities().map((c) => [c.code, investigatorPrintings(c.code).map((p) => p.product)])
+		investigatorIdentities().map((c) => [
+			c.code,
+			investigatorPrintings(c.code).map((p) => p.product)
+		])
 	));
 }
 

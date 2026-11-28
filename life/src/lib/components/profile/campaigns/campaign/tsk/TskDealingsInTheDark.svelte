@@ -4,7 +4,12 @@
 	import type { CampaignTsk } from '$lib/campaign/campaigns/tsk/profile';
 	import { choicesForScenario } from '$lib/campaign/stats/scenario-extras';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { LitTileGrid, SectionLabel, StatNumbers, type LitTile } from '$lib/components/profile/_primitives';
+	import {
+		LitTileGrid,
+		SectionLabel,
+		StatNumbers,
+		type LitTile
+	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import { times } from '$lib/profile/plural';
 	import TskScenarioInfo from './TskScenarioInfo.svelte';
@@ -25,7 +30,9 @@
 
 	const setupTiles = $derived.by((): LitTile[] => {
 		const stat = ctx.scenarios?.scenarios.find((s) => s.scenario === SCENARIO);
-		const played = new Map((stat?.choices?.find((c) => c.id === CHOICE)?.values ?? []).map((v) => [v.value, v.played]));
+		const played = new Map(
+			(stat?.choices?.find((c) => c.id === CHOICE)?.values ?? []).map((v) => [v.value, v.played])
+		);
 		const log = getCampaignLog(ctx.family ?? 'tskc');
 		const def = log ? choicesForScenario(log, SCENARIO).find((c) => c.id === CHOICE) : undefined;
 		return (def?.options ?? [])
@@ -37,7 +44,10 @@
 					image: ART[o.value],
 					label: o.label,
 					count: plays,
-					detail: plays > 0 ? m.campaign_tsk_dealings_tip_played({ plays: times(plays) }) : m.campaign_tsk_dealings_tip_never()
+					detail:
+						plays > 0
+							? m.campaign_tsk_dealings_tip_played({ plays: times(plays) })
+							: m.campaign_tsk_dealings_tip_never()
 				};
 			});
 	});

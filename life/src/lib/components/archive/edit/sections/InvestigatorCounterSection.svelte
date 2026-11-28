@@ -26,7 +26,8 @@ keyed `"<section>.<investigatorCode>"`, or one shared counter without a roster.
 		const next: LocalLog[] = [];
 		for (const s of slots) {
 			const n = s.code === code ? Math.max(min, Math.min(max ?? Infinity, v)) : count(s.code);
-			if (n > 0) next.push(makeEntry(section.id, key(s.code), [{ type: 'number', value: String(n) }]));
+			if (n > 0)
+				next.push(makeEntry(section.id, key(s.code), [{ type: 'number', value: String(n) }]));
 		}
 		onChange(next);
 	}

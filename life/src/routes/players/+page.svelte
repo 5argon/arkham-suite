@@ -58,7 +58,10 @@
 	function saveIdentity({ name, card }: { name: string; card: Card | null }) {
 		if (!identity) return;
 		if (identity.uid) {
-			databaseStore.updatePlayer(identity.uid, { name, ...(card ? { iconCardCode: card.code } : {}) });
+			databaseStore.updatePlayer(identity.uid, {
+				name,
+				...(card ? { iconCardCode: card.code } : {})
+			});
 		} else {
 			databaseStore.addPlayer({ name, iconCardCode: card?.code });
 		}
@@ -90,10 +93,21 @@
 			hideLabel
 			onClick={`/p/private/${uid}`}
 		/>
-		<Button label={m.players_copy_uid()} icon={FaIconType.Export} hideLabel onClick={() => copyUid(uid)} />
+		<Button
+			label={m.players_copy_uid()}
+			icon={FaIconType.Export}
+			hideLabel
+			onClick={() => copyUid(uid)}
+		/>
 		<Button label={m.players_edit()} icon={FaIconType.Edit} hideLabel onClick={onEdit} />
 		{#if onRemove}
-			<Button label={m.players_remove()} icon={FaIconType.Delete} danger hideLabel onClick={onRemove} />
+			<Button
+				label={m.players_remove()}
+				icon={FaIconType.Delete}
+				danger
+				hideLabel
+				onClick={onRemove}
+			/>
 		{/if}
 	</div>
 {/snippet}
@@ -120,8 +134,16 @@
 						icon={FaIconType.ExternalLink}
 						onClick={`/p/private/${owner.uid}`}
 					/>
-					<Button label={m.players_copy_uid()} icon={FaIconType.Export} onClick={() => copyUid(owner.uid)} />
-					<Button label={m.players_edit()} icon={FaIconType.Edit} onClick={() => editPlayer(owner)} />
+					<Button
+						label={m.players_copy_uid()}
+						icon={FaIconType.Export}
+						onClick={() => copyUid(owner.uid)}
+					/>
+					<Button
+						label={m.players_edit()}
+						icon={FaIconType.Edit}
+						onClick={() => editPlayer(owner)}
+					/>
 				</div>
 			</div>
 		</BorderedContainer>
@@ -132,10 +154,16 @@
 
 		<div class="mb-4 flex flex-col gap-2">
 			{#each subPlayers as p (p.uid)}
-				<div class="bg-primary-100 dark:bg-primary-800 flex flex-wrap items-center gap-3 rounded p-3">
+				<div
+					class="bg-primary-100 dark:bg-primary-800 flex flex-wrap items-center gap-3 rounded p-3"
+				>
 					<UserDisplay username={p.name} card={resolveCardOrNull(p.iconCardCode)} size="sm" />
 					<span class="font-mono text-sm text-black dark:text-white">{p.uid}</span>
-					{@render rowActions(p.uid, () => editPlayer(p), () => (removeTarget = p))}
+					{@render rowActions(
+						p.uid,
+						() => editPlayer(p),
+						() => (removeTarget = p)
+					)}
 				</div>
 			{:else}
 				<p class="text-primary-500 dark:text-primary-400 text-sm">{m.players_others_empty()}</p>
@@ -153,12 +181,16 @@
 
 		<div class="mb-4 flex flex-col gap-2">
 			{#each playGroups as g (g.uid)}
-				<div class="bg-primary-100 dark:bg-primary-800 flex flex-wrap items-center gap-3 rounded p-3">
+				<div
+					class="bg-primary-100 dark:bg-primary-800 flex flex-wrap items-center gap-3 rounded p-3"
+				>
 					<div class="flex flex-col">
 						<span class="text-base font-semibold text-black dark:text-white">{g.name}</span>
 						<span class="font-mono text-sm text-black dark:text-white">{g.uid}</span>
 						<span class="text-primary-500 dark:text-primary-400 text-xs">
-							{g.memberUids.length ? g.memberUids.map(memberName).join(', ') : m.players_group_no_members()}
+							{g.memberUids.length
+								? g.memberUids.map(memberName).join(', ')
+								: m.players_group_no_members()}
 						</span>
 					</div>
 					{@render rowActions(

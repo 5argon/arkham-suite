@@ -10,7 +10,9 @@
 	let { calendar }: { calendar: CalendarEntry[] } = $props();
 
 	const monthDay = (e: CalendarEntry): string =>
-		e.date ? new Date(e.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+		e.date
+			? new Date(e.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+			: '';
 
 	/** Newest first; undated plays last. */
 	const sorted = $derived(
@@ -27,7 +29,10 @@
 	}
 
 	const stateMeta: Record<string, { label: string; cls: string }> = {
-		cleared: { label: m.home_calendar_state_win(), cls: 'text-secondary-600 dark:text-secondary-400' },
+		cleared: {
+			label: m.home_calendar_state_win(),
+			cls: 'text-secondary-600 dark:text-secondary-400'
+		},
 		attempted: { label: m.home_calendar_state_loss(), cls: 'text-amber-600 dark:text-amber-400' },
 		special: { label: m.home_calendar_state_special(), cls: 'text-purple-500' }
 	};

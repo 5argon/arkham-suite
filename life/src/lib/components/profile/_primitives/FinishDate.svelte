@@ -5,4 +5,4 @@
 	let { ms, class: cls = '' }: { ms: number | null | undefined; class?: string } = $props();
 </script>
 
-<span class="text-primary-400 tabular-nums whitespace-nowrap {cls}">{formatFinishDate(ms)}</span>
+<span class="text-primary-400 whitespace-nowrap tabular-nums {cls}">{formatFinishDate(ms)}</span>

@@ -16,7 +16,11 @@
 	<SectionLabel>{@render heading()}</SectionLabel>
 	<ul class="space-y-0.5 text-xs">
 		{#each rows as r (r.id)}
-			<li class="flex justify-between gap-2 {r.count > 0 ? 'text-black dark:text-white' : 'text-primary-400'}">
+			<li
+				class="flex justify-between gap-2 {r.count > 0
+					? 'text-black dark:text-white'
+					: 'text-primary-400'}"
+			>
 				<span class="truncate">{r.label}</span>
 				<span class="shrink-0 tabular-nums">{r.count > 0 ? `×${r.count}` : '—'}</span>
 			</li>

@@ -20,7 +20,10 @@ export function activeFilterCount(url: ReadonlyURL, keys: readonly string[]): nu
 /** A filter modal's unapplied selections, one set per facet key. */
 export type FilterDrafts<K extends string> = Record<K, Set<string>>;
 
-export function draftsFromUrl<K extends string>(url: ReadonlyURL, keys: readonly K[]): FilterDrafts<K> {
+export function draftsFromUrl<K extends string>(
+	url: ReadonlyURL,
+	keys: readonly K[]
+): FilterDrafts<K> {
 	return Object.fromEntries(keys.map((k) => [k, new Set(listParam(url, k))])) as FilterDrafts<K>;
 }
 
@@ -36,7 +39,10 @@ export function toggleDraft<D extends FilterDrafts<string>>(
 }
 
 /** The query string with these facet selections applied, back on page 1. */
-export function withFilters(url: ReadonlyURL, drafts: Partial<Record<string, Iterable<string>>>): string {
+export function withFilters(
+	url: ReadonlyURL,
+	drafts: Partial<Record<string, Iterable<string>>>
+): string {
 	const sp = new URLSearchParams(url.searchParams.toString());
 	for (const [key, values] of Object.entries(drafts)) {
 		const joined = [...(values ?? [])].join(',');

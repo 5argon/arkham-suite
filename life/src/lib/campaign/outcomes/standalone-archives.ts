@@ -89,11 +89,15 @@ interface Acc {
 }
 
 function numArg(record: StandaloneRecord, section: string, key: string): number | null {
-	const v = record.logs.find((l) => l.section === section && l.key === key)?.args.find((a) => a.type === 'number')?.value;
+	const v = record.logs
+		.find((l) => l.section === section && l.key === key)
+		?.args.find((a) => a.type === 'number')?.value;
 	return v == null || v === '' ? null : Number(v);
 }
 function strArg(record: StandaloneRecord, section: string, key: string): string | undefined {
-	return record.logs.find((l) => l.section === section && l.key === key)?.args.find((a) => a.type === 'string')?.value;
+	return record.logs
+		.find((l) => l.section === section && l.key === key)
+		?.args.find((a) => a.type === 'string')?.value;
 }
 
 /** The highest XP tier among a record's decks (latest version each); decks over the cap are skipped. */
@@ -193,7 +197,8 @@ export function buildStandaloneArchives(
 		const deckTier = recordDeckTier(rec, xpByCode);
 		if (deckTier != null) {
 			acc.xpTierPlays[deckTier] = (acc.xpTierPlays[deckTier] ?? 0) + 1;
-			if (verdict === 'won') acc.bestWinTier = acc.bestWinTier == null ? deckTier : Math.min(acc.bestWinTier, deckTier);
+			if (verdict === 'won')
+				acc.bestWinTier = acc.bestWinTier == null ? deckTier : Math.min(acc.bestWinTier, deckTier);
 		}
 	}
 
@@ -210,7 +215,8 @@ export function buildStandaloneArchives(
 		const all = meta?.resolutions ?? [];
 		const unwinnable = meta?.standaloneUnwinnable ?? false;
 		const visited = all.filter((r) => acc.tallies.has(r));
-		for (const r of acc.tallies.keys()) if (!all.includes(r) && !visited.includes(r)) visited.push(r);
+		for (const r of acc.tallies.keys())
+			if (!all.includes(r) && !visited.includes(r)) visited.push(r);
 		const tallies: Record<string, Tally> = {};
 		for (const [r, t] of acc.tallies) tallies[r] = t;
 		out.push({

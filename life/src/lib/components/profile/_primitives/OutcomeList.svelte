@@ -24,7 +24,8 @@
 				>{it.label}{#if it.note}<span class="text-primary-400"> · {it.note}</span>{/if}</span
 			>
 			{#if it.hit && (it.count ?? 0) > 1}
-				<span class="text-secondary-600 dark:text-secondary-400 shrink-0 text-xs font-semibold tabular-nums"
+				<span
+					class="text-secondary-600 dark:text-secondary-400 shrink-0 text-xs font-semibold tabular-nums"
 					>×{it.count}</span
 				>
 			{/if}

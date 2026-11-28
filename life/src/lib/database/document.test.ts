@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import {
-	importCampaignShare,
-	serializeCampaignShare,
-	CampaignShareError,
-} from './campaign-share';
+import { importCampaignShare, serializeCampaignShare, CampaignShareError } from './campaign-share';
 import {
 	addDeck,
 	addParticipant,
@@ -36,7 +32,7 @@ import {
 	updateParticipant,
 	updatePlayer,
 	updatePlayGroup,
-	type DatabaseDocument,
+	type DatabaseDocument
 } from './document';
 import { collectUids, generateUniqueUid, normalizeUid, UID_PATTERN } from './uid';
 
@@ -120,7 +116,11 @@ describe('player roster', () => {
 describe('campaigns', () => {
 	it('creates a campaign with the owner as the sole participant', () => {
 		const doc = seed();
-		const c = createCampaign(doc, { campaignCode: 'the_dunwich_legacy', title: 'Dunwich', difficulty: 'hard' });
+		const c = createCampaign(doc, {
+			campaignCode: 'the_dunwich_legacy',
+			title: 'Dunwich',
+			difficulty: 'hard'
+		});
 		expect(c.difficulty).toBe('hard');
 		expect(c.participants).toEqual([{ uid: doc.owner.uid, name: 'Keeper', iconCardCode: '01001' }]);
 		expect(doc.campaigns).toHaveLength(1);
@@ -140,7 +140,11 @@ describe('participants', () => {
 	it('adds a guest by typed uid and resolves it as a frozen guest', () => {
 		const doc = seed();
 		const c = createCampaign(doc, { campaignCode: 'x', title: 'T' });
-		const guest = addParticipant(doc, c.id, { uid: 'abc-2de-fgh', name: 'Cassidy', iconCardCode: '05005' })!;
+		const guest = addParticipant(doc, c.id, {
+			uid: 'abc-2de-fgh',
+			name: 'Cassidy',
+			iconCardCode: '05005'
+		})!;
 		expect(guest.uid).toBe('ABC-2DE-FGH'); // normalized
 		expect(resolveParticipant(doc, guest)).toMatchObject({ name: 'Cassidy', isGuest: true });
 	});
@@ -151,7 +155,10 @@ describe('participants', () => {
 		const guest = addOneOffGuest(doc, c.id, { name: 'Once-a-year Pal', iconCardCode: '05005' })!;
 		expect(UID_PATTERN.test(guest.uid)).toBe(true); // a real, unique uid was minted
 		expect(doc.players.some((p) => p.uid === guest.uid)).toBe(false); // not a roster member
-		expect(resolveParticipant(doc, guest)).toMatchObject({ name: 'Once-a-year Pal', isGuest: true });
+		expect(resolveParticipant(doc, guest)).toMatchObject({
+			name: 'Once-a-year Pal',
+			isGuest: true
+		});
 	});
 
 	it('a roster member added as participant resolves live (snapshot ignored)', () => {
@@ -170,7 +177,9 @@ describe('participants', () => {
 		expect(addParticipant(doc, c.id, { uid: 'nope', name: 'X' })).toBeUndefined();
 		addParticipant(doc, c.id, { uid: 'abc-2de-fgh', name: 'C' });
 		addParticipant(doc, c.id, { uid: 'ABC-2DE-FGH', name: 'C again' });
-		expect(findCampaign(doc, c.id)!.participants.filter((p) => p.uid === 'ABC-2DE-FGH')).toHaveLength(1);
+		expect(
+			findCampaign(doc, c.id)!.participants.filter((p) => p.uid === 'ABC-2DE-FGH')
+		).toHaveLength(1);
 	});
 
 	it('updateParticipant edits a guest snapshot; removeParticipant orphans their decks', () => {
@@ -179,7 +188,9 @@ describe('participants', () => {
 		const g = addParticipant(doc, c.id, { uid: 'abc-2de-fgh', name: 'C', iconCardCode: '01001' })!;
 		const deck = addDeck(doc, c.id, { ownerUid: g.uid, investigator: '01001', versions: [] })!;
 		updateParticipant(doc, c.id, g.uid, { name: 'Cassidy' });
-		expect(findCampaign(doc, c.id)!.participants.find((p) => p.uid === g.uid)!.name).toBe('Cassidy');
+		expect(findCampaign(doc, c.id)!.participants.find((p) => p.uid === g.uid)!.name).toBe(
+			'Cassidy'
+		);
 		removeParticipant(doc, c.id, g.uid);
 		const cc = findCampaign(doc, c.id)!;
 		expect(cc.participants.find((p) => p.uid === g.uid)).toBeUndefined();
@@ -192,7 +203,9 @@ describe('logs and achievements', () => {
 		const doc = seed();
 		const c = createCampaign(doc, { campaignCode: 'x', title: 'T' });
 		const args = [{ type: 'number' as const, value: '3' }];
-		setCampaignLogs(doc, c.id, [{ key: 'campaign_notes.paths_known', section: 'campaign_notes', args }]);
+		setCampaignLogs(doc, c.id, [
+			{ key: 'campaign_notes.paths_known', section: 'campaign_notes', args }
+		]);
 		const stored = findCampaign(doc, c.id)!.logs;
 		expect(stored).toHaveLength(1);
 		expect(stored[0].args).not.toBe(args);
@@ -262,8 +275,8 @@ describe('decks', () => {
 			investigator: '01001',
 			versions: [
 				{ sequenceIndex: 1, ahdbJson: '{}' },
-				{ sequenceIndex: 0, ahdbJson: '{}' },
-			],
+				{ sequenceIndex: 0, ahdbJson: '{}' }
+			]
 		})!;
 		expect(deck.versions.map((v) => v.sequenceIndex)).toEqual([0, 1]);
 		expect(deck.investigator.investigatorCode).toBe('01001');
@@ -338,7 +351,7 @@ describe('campaign share round-trip', () => {
 		expect(imported.participants.map((p) => p.name).sort()).toEqual(['Anna', 'Bryn', 'Cass']);
 	});
 
-	it("the matching player (C) importing resolves their own entry live", () => {
+	it('the matching player (C) importing resolves their own entry live', () => {
 		const a = databaseA('CCC-2DE-FGH');
 		const json = serializeCampaignShare(a.doc, a.campaignId)!;
 
@@ -360,7 +373,9 @@ describe('campaign share round-trip', () => {
 	it('rejects a malformed / newer share file', () => {
 		const docD = createEmptyDatabase({ name: 'Dana' });
 		expect(() => importCampaignShare(docD, { nope: true })).toThrow(CampaignShareError);
-		expect(() => importCampaignShare(docD, { shareVersion: 99, campaign: {} })).toThrow(CampaignShareError);
+		expect(() => importCampaignShare(docD, { shareVersion: 99, campaign: {} })).toThrow(
+			CampaignShareError
+		);
 	});
 });
 
@@ -370,7 +385,7 @@ describe('play groups', () => {
 		const bob = addPlayer(doc, { name: 'Bob' });
 		const g = createPlayGroup(doc, {
 			name: 'Crew',
-			memberUids: [bob.uid, bob.uid, 'ZZZ-2DE-FGH', doc.owner.uid],
+			memberUids: [bob.uid, bob.uid, 'ZZZ-2DE-FGH', doc.owner.uid]
 		});
 		expect(g.uid).toMatch(UID_PATTERN);
 		// duplicate dropped, non-roster uid dropped, original order preserved
@@ -383,7 +398,10 @@ describe('play groups', () => {
 		const bob = addPlayer(doc, { name: 'Bob' });
 		const g = createPlayGroup(doc, { name: 'Crew' });
 		updatePlayGroup(doc, g.uid, { name: 'Tuesday Crew', memberUids: [bob.uid] });
-		expect(findPlayGroup(doc, g.uid)).toMatchObject({ name: 'Tuesday Crew', memberUids: [bob.uid] });
+		expect(findPlayGroup(doc, g.uid)).toMatchObject({
+			name: 'Tuesday Crew',
+			memberUids: [bob.uid]
+		});
 		removePlayGroup(doc, g.uid);
 		expect(findPlayGroup(doc, g.uid)).toBeUndefined();
 	});

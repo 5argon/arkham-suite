@@ -4,7 +4,7 @@
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { ensureDatabaseLoaded } from '$lib/database/bootstrap';
 	import StandaloneSelector, {
-		type StandaloneSelection,
+		type StandaloneSelection
 	} from '$lib/components/archive/StandaloneSelector.svelte';
 
 	let submitting = $state(false);

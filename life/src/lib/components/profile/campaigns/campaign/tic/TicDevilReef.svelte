@@ -39,7 +39,9 @@
 	{#snippet children()}
 		{#if secured}
 			<div class="space-y-2">
-				<SectionLabel variant="heading" align="center">{m.campaign_tic_equip_heading()}</SectionLabel>
+				<SectionLabel variant="heading" align="center"
+					>{m.campaign_tic_equip_heading()}</SectionLabel
+				>
 				<LitTileGrid {tiles} layout="flex" objectTop />
 				<StatNumbers
 					rows={[[{ tally: tic?.equipment.all, label: m.campaign_tic_equip_full_build_label() }]]}

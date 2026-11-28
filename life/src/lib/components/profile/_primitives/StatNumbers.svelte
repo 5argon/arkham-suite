@@ -57,7 +57,9 @@ left out, and `empty` shows when nothing is left.
 	const groups = $derived(
 		rows
 			.map((r): StatGroup => (Array.isArray(r) ? { stats: r } : r))
-			.filter((g) => !(g.nonLog && logOnly) && g.stats.length && (g.keepEmpty || g.stats.some(hasValue)))
+			.filter(
+				(g) => !(g.nonLog && logOnly) && g.stats.length && (g.keepEmpty || g.stats.some(hasValue))
+			)
 	);
 
 	const number = 'text-4xl leading-none font-bold text-black tabular-nums dark:text-white';

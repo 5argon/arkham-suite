@@ -98,8 +98,8 @@
 				</h2>
 				<HelpParagraph>
 					Loading an <code>.ahlifedb</code> file <strong>replaces the entire database</strong>
-					currently in this browser — every campaign and player. Save first if you want to keep
-					what's here. The plain
+					currently in this browser — every campaign and player. Save first if you want to keep what's
+					here. The plain
 					<code>.json</code> export below loads too.
 				</HelpParagraph>
 				<div class="mt-3">

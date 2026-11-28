@@ -60,7 +60,8 @@ shared list without a roster.
 			<div class="flex flex-wrap items-center gap-2">
 				{#each supplies as s (s.id)}
 					{@const q = qty(inv.code, s.id)}
-					{@const label = s.cost != null ? `${itemLabel(log, s.id)} (${s.cost})` : itemLabel(log, s.id)}
+					{@const label =
+						s.cost != null ? `${itemLabel(log, s.id)} (${s.cost})` : itemLabel(log, s.id)}
 					{#if s.repeatable}
 						<div
 							class={[

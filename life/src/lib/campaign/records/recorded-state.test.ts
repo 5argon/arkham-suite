@@ -16,7 +16,7 @@ import {
 	toRecordedState,
 	toSavePayload,
 	withInterconnected,
-	type LocalLog,
+	type LocalLog
 } from './recorded-state';
 import type { CampaignLogEntry } from '$lib/database/document';
 
@@ -28,16 +28,16 @@ const LOG = {
 			{ id: 'yigs_fury', type: 'count' },
 			{ id: 'supplies', type: 'supplies' },
 			{ id: 'task_progress', type: 'investigatorCount' },
-			{ id: 'expedition_team', type: 'partner' },
-		],
-	},
+			{ id: 'expedition_team', type: 'partner' }
+		]
+	}
 } as unknown as CampaignLog;
 
 describe('hydrate', () => {
 	it('adds a unique client id and round-trips through toSavePayload', () => {
 		const stored: CampaignLogEntry[] = [
 			{ key: 'campaign_notes.accepted_fate', section: 'campaign_notes', args: [] },
-			{ key: 'yigs_fury', section: 'yigs_fury', args: [{ type: 'number', value: '25' }] },
+			{ key: 'yigs_fury', section: 'yigs_fury', args: [{ type: 'number', value: '25' }] }
 		];
 		const out = hydrate(stored);
 		expect(new Set(out.map((l) => l.clientId)).size).toBe(2);
@@ -50,13 +50,13 @@ describe('toSavePayload', () => {
 		const logs: LocalLog[] = [
 			makeEntry('yigs_fury', 'yigs_fury', [{ type: 'number', value: '3' }]),
 			makeEntry('campaign_notes', 'campaign_notes.b'),
-			makeEntry('campaign_notes', 'campaign_notes.a'),
+			makeEntry('campaign_notes', 'campaign_notes.a')
 		];
 		const payload = toSavePayload(logs);
 		expect(payload.map((p) => p.key)).toEqual([
 			'yigs_fury',
 			'campaign_notes.b',
-			'campaign_notes.a',
+			'campaign_notes.a'
 		]);
 		expect(payload[0]).not.toHaveProperty('clientId');
 	});
@@ -73,15 +73,18 @@ describe('toRecordedState', () => {
 			makeEntry(RESERVED.chaosBag, 'tablet', [{ type: 'number', value: '2' }]),
 			makeEntry(RESERVED.ultimatums, 'some_ultimatum'),
 			makeEntry('expedition_team', 'expedition_team.kensler', [
-				{ type: 'string', value: 'resolute' },
-			]),
+				{ type: 'string', value: 'resolute' }
+			])
 		];
 		const state = toRecordedState(LOG, logs, { difficulty: 'expert' });
 
 		expect(state.recordedLogs?.has('campaign_notes.accepted_fate')).toBe(true);
 		expect(state.logCounts?.['campaign_notes.paths_known']).toBe(6);
 		expect(state.logCounts?.['yigs_fury']).toBe(25);
-		expect([...(state.recordedSectionItems?.supplies ?? [])].sort()).toEqual(['medicine', 'provisions']);
+		expect([...(state.recordedSectionItems?.supplies ?? [])].sort()).toEqual([
+			'medicine',
+			'provisions'
+		]);
 		expect(state.finalChaosBag?.['tablet']).toBe(2);
 		expect(state.ultimatums).toEqual(['some_ultimatum']);
 		expect(state.partnerStatuses?.expedition_team?.kensler?.has('resolute')).toBe(true);
@@ -91,7 +94,7 @@ describe('toRecordedState', () => {
 	it('flags crossed-off notes entries in crossedLogs while keeping them in recordedLogs', () => {
 		const logs: LocalLog[] = [
 			makeEntry('campaign_notes', 'campaign_notes.kept'),
-			makeEntry('campaign_notes', 'campaign_notes.spent', [{ type: 'string', value: CROSSED_MARK }]),
+			makeEntry('campaign_notes', 'campaign_notes.spent', [{ type: 'string', value: CROSSED_MARK }])
 		];
 		const state = toRecordedState(LOG, logs);
 		// Both stay present (recordedLogs is a superset)…
@@ -117,7 +120,7 @@ describe('toRecordedState', () => {
 	it('takes the max for a per-investigator counter section', () => {
 		const logs: LocalLog[] = [
 			makeEntry('task_progress', 'task_progress.01001', [{ type: 'number', value: '3' }]),
-			makeEntry('task_progress', 'task_progress.02002', [{ type: 'number', value: '6' }]),
+			makeEntry('task_progress', 'task_progress.02002', [{ type: 'number', value: '6' }])
 		];
 		const state = toRecordedState(LOG, logs);
 		expect(state.logCounts?.['task_progress']).toBe(6);
@@ -128,7 +131,7 @@ describe('recordedLogKeys', () => {
 	it('returns only real (non-reserved) composite keys for the validation gate', () => {
 		const logs: LocalLog[] = [
 			makeEntry('campaign_notes', 'campaign_notes.x'),
-			makeEntry(RESERVED.chaosBag, 'tablet', [{ type: 'number', value: '1' }]),
+			makeEntry(RESERVED.chaosBag, 'tablet', [{ type: 'number', value: '1' }])
 		];
 		expect([...recordedLogKeys(logs)]).toEqual(['campaign_notes.x']);
 	});
@@ -149,13 +152,20 @@ describe('section slice helpers', () => {
 
 describe('partner codec', () => {
 	it('round-trips marks and omits an untouched member', () => {
-		const marks = { nameCrossed: false, resolute: true, mia: true, miaCrossed: false, damage: 2, horror: 0 };
+		const marks = {
+			nameCrossed: false,
+			resolute: true,
+			mia: true,
+			miaCrossed: false,
+			damage: 2,
+			horror: 0
+		};
 		const args = partnerArgs(marks)!;
 		expect(args).toEqual([
 			{ type: 'string', value: 'resolute' },
 			{ type: 'string', value: 'mia' },
 			{ type: 'number', value: '2' },
-			{ type: 'number', value: '0' },
+			{ type: 'number', value: '0' }
 		]);
 		expect(readPartner(args)).toEqual(marks);
 		expect(partnerArgs(readPartner([]))).toBeNull();
@@ -163,7 +173,9 @@ describe('partner codec', () => {
 
 	it('exposes the flags as partner statuses', () => {
 		const args = partnerArgs({ ...readPartner([]), nameCrossed: true })!;
-		const state = toRecordedState(LOG, [makeEntry('expedition_team', 'expedition_team.dyer', args)]);
+		const state = toRecordedState(LOG, [
+			makeEntry('expedition_team', 'expedition_team.dyer', args)
+		]);
 		expect(state.partnerStatuses?.expedition_team?.dyer?.has('name_crossed')).toBe(true);
 	});
 });

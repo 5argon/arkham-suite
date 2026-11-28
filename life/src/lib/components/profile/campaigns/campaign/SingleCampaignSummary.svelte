@@ -97,16 +97,18 @@
 							{stateMeta[st].label}
 						</span>
 						{#if tr && tr.plays > 0}
-							<span class="text-primary-600 dark:text-primary-300 flex items-center gap-2 tabular-nums">
+							<span
+								class="text-primary-600 dark:text-primary-300 flex items-center gap-2 tabular-nums"
+							>
 								<span>{tr.wins}W</span>
 								<span>{tr.losses}L</span>
 								{#if tr.special > 0}
 									<span
-								role="img"
-								aria-label={m.archive_outcome_special()}
-								onmouseenter={(e) => tip.showText(m.archive_outcome_special(), e)}
-								onmouseleave={tip.hide}
-								class="inline-flex items-center gap-0.5"
+										role="img"
+										aria-label={m.archive_outcome_special()}
+										onmouseenter={(e) => tip.showText(m.archive_outcome_special(), e)}
+										onmouseleave={tip.hide}
+										class="inline-flex items-center gap-0.5"
 										>{tr.special}<FaIcon icon={FaIconType.EndingSpecial} /></span
 									>
 								{/if}

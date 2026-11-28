@@ -4,7 +4,11 @@
 	import type { DeckRecordLine } from '$lib/campaign/decks/deck-views';
 	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
-	import { InvestigatorPortrait, WidgetEmpty, classTone } from '$lib/components/profile/_primitives';
+	import {
+		InvestigatorPortrait,
+		WidgetEmpty,
+		classTone
+	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let { lines }: { lines: DeckRecordLine[] } = $props();
@@ -21,7 +25,10 @@
 				<InvestigatorPortrait code={d.investigator} {href} size="h-11 w-11" />
 				<div class="min-w-0 flex-1">
 					<p class="text-primary-500 text-xs font-medium">{m.decks_record({ id: line.id })}</p>
-					<a {href} class="{classTone(d.cls).text} block truncate text-sm font-semibold hover:underline">
+					<a
+						{href}
+						class="{classTone(d.cls).text} block truncate text-sm font-semibold hover:underline"
+					>
 						{cardByCode(d.investigator)?.name ?? d.investigator}
 					</a>
 					<p class="text-primary-500 truncate text-xs">

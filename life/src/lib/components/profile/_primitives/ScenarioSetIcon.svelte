@@ -29,7 +29,9 @@
 	const iconSet = $derived(
 		scenarioId !== undefined ? scenarioIconSet(scenarioId) : (iconSetProp ?? null)
 	);
-	const fallback = $derived(fallbackProp ?? (scenarioId ? scenarioId.slice(0, 2).toUpperCase() : '?'));
+	const fallback = $derived(
+		fallbackProp ?? (scenarioId ? scenarioId.slice(0, 2).toUpperCase() : '?')
+	);
 </script>
 
 {#if iconSet}

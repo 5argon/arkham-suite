@@ -52,7 +52,9 @@
 		/>
 		{#if classes?.length}
 			<div>
-				<SectionLabel variant="heading" align="center">{m.investigators_career_by_class()}</SectionLabel>
+				<SectionLabel variant="heading" align="center"
+					>{m.investigators_career_by_class()}</SectionLabel
+				>
 				<ShareBar
 					segments={classes.map((c) => ({
 						id: c.cls,

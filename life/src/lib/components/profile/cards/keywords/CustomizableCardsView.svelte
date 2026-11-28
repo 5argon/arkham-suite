@@ -20,7 +20,9 @@
 		'bg-secondary-100 dark:bg-secondary-900 text-secondary-700 dark:text-secondary-200 font-semibold';
 	const dimChip = 'bg-primary-100/50 dark:bg-primary-800/40 text-primary-400';
 	const levelDetail = (decks: number) =>
-		decks > 0 ? m.cards_keywords_level_decks({ count: decks }) : m.cards_keywords_level_not_reached();
+		decks > 0
+			? m.cards_keywords_level_decks({ count: decks })
+			: m.cards_keywords_level_not_reached();
 
 	const tip = new HoverTipState();
 </script>

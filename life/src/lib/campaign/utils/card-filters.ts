@@ -7,7 +7,7 @@ import {
 	productCoreSets,
 	Slot,
 	type Card,
-	type CardCode,
+	type CardCode
 } from '@5argon/arkham-kohaku';
 import type { CardItem } from '@5argon/arkham-life-ui';
 import { cardByCode, getAllCards } from '$lib/card-data';
@@ -45,7 +45,7 @@ export const inCardClass = (c: Card, cls: string): boolean =>
 /** The cards behind `codes` that the bundled database knows, in order. */
 export function resolveCards(
 	codes: readonly string[],
-	{ dedupeByName = false, cap = Infinity }: { dedupeByName?: boolean; cap?: number } = {},
+	{ dedupeByName = false, cap = Infinity }: { dedupeByName?: boolean; cap?: number } = {}
 ): Card[] {
 	const out: Card[] = [];
 	const names = new Set<string>();
@@ -80,13 +80,16 @@ export function foldCanonUsage(cardUsage: Record<string, number>): Record<string
 
 /** Every owned player card, optionally of one class. The old Core Set printings are left out; their
  *  usage folds into the Revised Core Set twins ({@link foldCanonUsage}). */
-export function ownedPlayerCards(ownedProducts: Product[] | null, classFilter: string | null): Card[] {
+export function ownedPlayerCards(
+	ownedProducts: Product[] | null,
+	classFilter: string | null
+): Card[] {
 	return getAllCards().filter(
 		(c) =>
 			cardUtils.deckbuildingPlayerCardsFilter(c) &&
 			c.product !== Product.CoreSet &&
 			isCardOwned(c.product, ownedProducts) &&
-			(!classFilter || inCardClass(c, classFilter)),
+			(!classFilter || inCardClass(c, classFilter))
 	);
 }
 
@@ -109,7 +112,7 @@ export function utilizationItems(
 	predicate: (c: Card) => boolean,
 	cardUsage: Record<CardCode, number>,
 	ownedProducts: Product[] | null,
-	classFilter: string | null,
+	classFilter: string | null
 ): { items: CardItem[]; played: number } {
 	const canon = foldCanonUsage(cardUsage);
 	const items: CardItem[] = ownedPlayerCards(ownedProducts, classFilter)
@@ -121,7 +124,7 @@ export function utilizationItems(
 				quantity: c.quantity,
 				id: c.code,
 				greyedOutQuantity: count > 0 ? 0 : c.quantity,
-				iconCount: count,
+				iconCount: count
 			};
 		});
 	return { items, played: items.filter((i) => (i.iconCount ?? 0) > 0).length };
@@ -142,7 +145,7 @@ export interface CardInsights extends UsageShare {
 export function cardInsights(
 	cardUsage: Record<CardCode, number>,
 	ownedProducts: Product[] | null,
-	classFilter: string | null,
+	classFilter: string | null
 ): CardInsights {
 	const canon = foldCanonUsage(cardUsage);
 	const all: UsageShare = { played: 0, total: 0 };
@@ -167,7 +170,7 @@ export function cardInsights(
 	return {
 		...all,
 		byClass: [...byClass].map(([cls, s]) => ({ cls, ...s })).sort((a, b) => b.total - a.total),
-		byLevel: [...byLevel].map(([level, s]) => ({ level, ...s })).sort((a, b) => a.level - b.level),
+		byLevel: [...byLevel].map(([level, s]) => ({ level, ...s })).sort((a, b) => a.level - b.level)
 	};
 }
 
@@ -176,7 +179,7 @@ export function topCards(
 	cardUsage: Record<CardCode, number>,
 	ownedProducts: Product[] | null,
 	classFilter: string | null,
-	count: number,
+	count: number
 ): { card: Card; count: number }[] {
 	return ownedPlayerCards(ownedProducts, classFilter)
 		.filter((c) => !productCoreSets.includes(c.product) && (cardUsage[c.code] ?? 0) > 0)
@@ -192,7 +195,7 @@ export function topCards(
 export const CORE_PRODUCTS: ReadonlySet<Product> = new Set([
 	Product.CoreSet,
 	Product.RevisedCoreSet,
-	Product.CoreSet2026,
+	Product.CoreSet2026
 ]);
 
 /** Two rows of five. */
@@ -206,7 +209,7 @@ const CORE_NEUTRAL_L0_NAMES = [
 	'Perception',
 	'Overpower',
 	'Manual Dexterity',
-	'Unexpected Courage',
+	'Unexpected Courage'
 ];
 /** Unexpected Courage is not one of them. */
 export const CORE_NEUTRAL_CANTRIP_NAMES = ['Guts', 'Perception', 'Overpower', 'Manual Dexterity'];
@@ -262,7 +265,7 @@ function traitSkillSpotlights(product: Product, trait: string): SpotlightCard[] 
 				c.product === product &&
 				c.cardType === CardType.Skill &&
 				cardUtils.deckbuildingPlayerCardsFilter(c) &&
-				traitsOf(c).includes(trait),
+				traitsOf(c).includes(trait)
 		)
 		.sort((a, b) => a.code.localeCompare(b.code))
 		.map((c) => ({ name: c.name, codes: [c.code], displayCode: c.code }));
@@ -272,7 +275,7 @@ let _desperate: SpotlightCard[] | null = null;
 export function desperateCards(): SpotlightCard[] {
 	return (_desperate ??= traitSkillSpotlights(
 		Product.ThePathToCarcosaInvestigatorExpansion,
-		'desperate',
+		'desperate'
 	));
 }
 
@@ -289,7 +292,7 @@ export function coreNeutralSkillUpgradeCards(): SpotlightCard[] {
 		'60228', // Perception (Harvey Walters)
 		'60325', // Manual Dexterity (Winifred Habbamock)
 		'60424', // Guts (Jacqueline Fine)
-		'60526', // Unexpected Courage (Stella Clark)
+		'60526' // Unexpected Courage (Stella Clark)
 	]).map((c) => ({ name: c.name, codes: [c.code], displayCode: c.code })));
 }
 
@@ -299,7 +302,7 @@ function reprintSpotlights(specs: { name: string; xp: number }[]): SpotlightCard
 	return specs.flatMap(({ name, xp }) => {
 		const cards = getAllCards()
 			.filter(
-				(c) => c.name === name && (c.xp ?? 0) === xp && cardUtils.deckbuildingPlayerCardsFilter(c),
+				(c) => c.name === name && (c.xp ?? 0) === xp && cardUtils.deckbuildingPlayerCardsFilter(c)
 			)
 			.sort((a, b) => a.code.localeCompare(b.code));
 		return cards.length
@@ -307,8 +310,8 @@ function reprintSpotlights(specs: { name: string; xp: number }[]): SpotlightCard
 					{
 						name: xp > 0 ? `${name} (${xp})` : name,
 						codes: cards.map((c) => c.code),
-						displayCode: displayPrinting(cards).code,
-					},
+						displayCode: displayPrinting(cards).code
+					}
 				]
 			: [];
 	});
@@ -320,7 +323,7 @@ export function viciousBlowDeductionCards(): SpotlightCard[] {
 		{ name: 'Vicious Blow', xp: 0 },
 		{ name: 'Vicious Blow', xp: 2 },
 		{ name: 'Deduction', xp: 0 },
-		{ name: 'Deduction', xp: 2 },
+		{ name: 'Deduction', xp: 2 }
 	]));
 }
 
@@ -343,12 +346,12 @@ export function viciousBlowDeductionEligibility(): EligibilityTarget[] {
 		return {
 			id,
 			eligibilityCodes: [a?.displayCode, b?.displayCode].filter((c): c is CardCode => !!c),
-			usedCodes: [...(a?.codes ?? []), ...(b?.codes ?? [])],
+			usedCodes: [...(a?.codes ?? []), ...(b?.codes ?? [])]
 		};
 	};
 	return [
 		target('viciousBlow', 'Vicious Blow', 'Vicious Blow (2)'),
-		target('deduction', 'Deduction', 'Deduction (2)'),
+		target('deduction', 'Deduction', 'Deduction (2)')
 	];
 }
 
@@ -369,7 +372,7 @@ export function insightTrackedCodeSet(): Set<CardCode> {
 			...innateCards(),
 			...coreNeutralSkillUpgradeCards(),
 			...viciousBlowDeductionCards(),
-			...coreCantripCards(),
+			...coreCantripCards()
 		])
 			for (const code of sc.codes) _insightCodes.add(code);
 	}
@@ -379,7 +382,7 @@ export function insightTrackedCodeSet(): Set<CardCode> {
 /** A spotlight's display card with its lifetime use count summed over its printings. */
 export function spotlightTiles(
 	spotlights: SpotlightCard[],
-	cardUsage: Record<CardCode, number>,
+	cardUsage: Record<CardCode, number>
 ): { card: Card; count: number }[] {
 	return spotlights.flatMap((s) => {
 		const card = cardByCode(s.displayCode);
@@ -408,14 +411,22 @@ export interface InsightRowDef {
 }
 
 /** Insight rows over the decks' footprints, each a share of `total` decks. */
-export function insightRows(defs: InsightRowDef[], decks: InsightDeck[], total: number): InsightRow[] {
+export function insightRows(
+	defs: InsightRowDef[],
+	decks: InsightDeck[],
+	total: number
+): InsightRow[] {
 	return defs.map((d) => ({ label: d.label(), total, ...qualifyingInvestigators(decks, d.pred) }));
 }
 
 let _allyCodes: Set<CardCode> | null = null;
 let _accessoryCodes: Set<CardCode> | null = null;
 const slotCodeSet = (slot: Slot): Set<CardCode> =>
-	new Set(getAllCards().filter((c) => c.slots?.includes(slot)).map((c) => c.code));
+	new Set(
+		getAllCards()
+			.filter((c) => c.slots?.includes(slot))
+			.map((c) => c.code)
+	);
 /** Every card that takes an Ally slot (Charisma adds one). */
 export const allySlotCodeSet = (): Set<CardCode> => (_allyCodes ??= slotCodeSet(Slot.Ally));
 /** Every card that takes an Accessory slot (Relic Hunter adds one). */
@@ -457,7 +468,7 @@ export interface CustomizableRow {
  *  customized it. The untitled options are the xp-0 "choose …" starters and are left out. */
 export function customizableRows(
 	usage: CustomizableUsage,
-	classFilter: string | null,
+	classFilter: string | null
 ): CustomizableRow[] {
 	return getAllCards()
 		.filter((c) => isCustomizable(c) && (!classFilter || inCardClass(c, classFilter)))
@@ -474,8 +485,8 @@ export function customizableRows(
 						description: opt.text.description ?? '',
 						boxes: opt.xp ?? 0,
 						count: o?.count ?? 0,
-						recent: o?.recent[0] ? (cardByCode(o.recent[0]) ?? null) : null,
-					},
+						recent: o?.recent[0] ? (cardByCode(o.recent[0]) ?? null) : null
+					}
 				];
 			});
 			const totalBoxes = opts.reduce((n, o) => n + (o.xp ?? 0), 0);
@@ -485,7 +496,7 @@ export function customizableRows(
 				options,
 				levels: u?.levels ?? {},
 				// Ticking stops at 10 boxes, so the level tops out at 5.
-				maxLevel: Math.ceil(Math.min(totalBoxes, 10) / 2),
+				maxLevel: Math.ceil(Math.min(totalBoxes, 10) / 2)
 			};
 		});
 }
@@ -527,17 +538,19 @@ export function specialistMatrix(specialistUsage: Record<CardCode, CardCode[]>):
 		const c = cardByCode(code);
 		return c ? traitsOf(c).includes(t) : false;
 	};
-	const traits = [...new Set(specialistCards().flatMap(specialistTraitsOf))].sort().map((trait) => ({
-		trait,
-		cards: specialistCards()
-			.filter((c) => specialistTraitsOf(c).includes(trait))
-			.map((card) => {
-				const triggers = [
-					...new Set((specialistUsage[card.code] ?? []).map(canonInvestigatorCode)),
-				].filter((inv) => hasTrait(inv, trait));
-				return { card, lit: triggers.length > 0, triggers: resolveCards(triggers, { cap: 3 }) };
-			}),
-	}));
+	const traits = [...new Set(specialistCards().flatMap(specialistTraitsOf))]
+		.sort()
+		.map((trait) => ({
+			trait,
+			cards: specialistCards()
+				.filter((c) => specialistTraitsOf(c).includes(trait))
+				.map((card) => {
+					const triggers = [
+						...new Set((specialistUsage[card.code] ?? []).map(canonInvestigatorCode))
+					].filter((inv) => hasTrait(inv, trait));
+					return { card, lit: triggers.length > 0, triggers: resolveCards(triggers, { cap: 3 }) };
+				})
+		}));
 	return { roster, used: roster.filter((r) => r.lit).length, traits };
 }
 
@@ -545,7 +558,7 @@ export function specialistMatrix(specialistUsage: Record<CardCode, CardCode[]>):
 export function qualifyingInvestigators(
 	decks: InsightDeck[],
 	predicate: (deck: InsightDeck) => boolean,
-	cap = 3,
+	cap = 3
 ): { count: number; investigators: CardCode[] } {
 	let count = 0;
 	const seen = new Set<string>();

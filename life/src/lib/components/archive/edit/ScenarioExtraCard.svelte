@@ -47,7 +47,8 @@ while nothing is recorded (an empty form is not a form of zeros).
 	const iconSet = $derived(scenarioRepresentativeSet(scenario));
 	const tiers = $derived(scenarioReference(scenario));
 	const choices = $derived(withBearerLists(choicesForScenario(log, scenario)));
-	const placed = (after: ScenarioChoiceDef['after']) => choices.filter((c) => c.choice.after === after);
+	const placed = (after: ScenarioChoiceDef['after']) =>
+		choices.filter((c) => c.choice.after === after);
 
 	const set = (field: ExtraField, value: string | null) =>
 		onLogsChange(setExtra(logs, scenario, field, value));
@@ -73,12 +74,19 @@ while nothing is recorded (an empty form is not a form of zeros).
 	{/each}
 {/snippet}
 
-{#snippet tierField(kind: 'level' | 'version', label: string, options: { id: string; label: string }[])}
+{#snippet tierField(
+	kind: 'level' | 'version',
+	label: string,
+	options: { id: string; label: string }[]
+)}
 	<div class="min-w-0 flex-1">
 		<Dropdown
 			{label}
 			value={extras[`tier.${kind}`] ?? ''}
-			options={[{ value: '', label: '—' }, ...options.map((o) => ({ value: o.id, label: o.label }))]}
+			options={[
+				{ value: '', label: '—' },
+				...options.map((o) => ({ value: o.id, label: o.label }))
+			]}
 			onchange={(v) => set(`tier.${kind}`, v)}
 		/>
 	</div>

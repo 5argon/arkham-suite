@@ -65,7 +65,8 @@ export const difficultyBadgeClass: Record<string, string> = {
 
 /** The finish date, as a range when a start date is also set; a lone start date otherwise. */
 export function dateRangeLabel(start: number | null, finish: number | null): string | null {
-	if (start != null && finish != null) return `${formatFinishDate(start)} ~ ${formatFinishDate(finish)}`;
+	if (start != null && finish != null)
+		return `${formatFinishDate(start)} ~ ${formatFinishDate(finish)}`;
 	if (finish != null) return formatFinishDate(finish);
 	if (start != null) return formatFinishDate(start);
 	return null;

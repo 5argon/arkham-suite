@@ -80,7 +80,10 @@
 				<span class="flex items-center gap-2">
 					<CampaignBadge campaignCode={code} size="sm" />
 					{#if profile && playedFamilies.has(row.family)}
-						<a href="{profile.base}/campaigns/{slugForFamily(row.family)}" class="{nameClass} hover:underline">
+						<a
+							href="{profile.base}/campaigns/{slugForFamily(row.family)}"
+							class="{nameClass} hover:underline"
+						>
 							{row.name}
 						</a>
 					{:else}
@@ -104,7 +107,11 @@
 								/>
 							{/each}
 						{:else if stateFace[state]}
-							<OutcomeFace kind={stateFace[state].kind} label={stateFace[state].label()} size="text-xl" />
+							<OutcomeFace
+								kind={stateFace[state].kind}
+								label={stateFace[state].label()}
+								size="text-xl"
+							/>
 						{/if}
 					</div>
 				</td>

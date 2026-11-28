@@ -5,7 +5,7 @@
 		BorderedContainer,
 		HelpParagraph,
 		MarginFull,
-		PageLead,
+		PageLead
 	} from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { databaseStore } from '$lib/database/database.svelte';
@@ -54,9 +54,10 @@
 				Import a shared campaign
 			</h2>
 			<HelpParagraph>
-				Got an <code>.ahlifecam</code> file another player exported for you? This adds it to your database
-				as a new campaign — it doesn't replace anything. You can edit it (including who played) before
-				keeping it. Players you manage resolve to your records; everyone else is a guest. (Older
+				Got an <code>.ahlifecam</code> file another player exported for you? This adds it to your
+				database as a new campaign — it doesn't replace anything. You can edit it (including who
+				played) before keeping it. Players you manage resolve to your records; everyone else is a
+				guest. (Older
 				<code>.arkhamlife</code> campaign files and plain <code>.json</code> still import too.)
 			</HelpParagraph>
 			<div class="mt-3">

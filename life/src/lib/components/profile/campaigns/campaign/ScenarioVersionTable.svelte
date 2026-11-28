@@ -1,6 +1,10 @@
 <!-- @component A scenario's per-version table, built from its version axis in version-stats.ts. -->
 <script lang="ts">
-	import { scenarioVersions, toVersionRow, versionFromLog } from '$lib/campaign/stats/version-stats';
+	import {
+		scenarioVersions,
+		toVersionRow,
+		versionFromLog
+	} from '$lib/campaign/stats/version-stats';
 	import { scenarioMeta } from '$lib/campaign/utils/scenario-meta';
 	import { isVictoryDisplay } from '$lib/campaign/utils/scenario-reward';
 	import type { WidgetContext } from '$lib/components/profile/_framework/widget-context';

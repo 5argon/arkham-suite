@@ -1,7 +1,12 @@
 <!-- @component What the decks are built to do: the share of each play role in their final lists, as a radar and a ranked list. A narrowed page draws the whole career behind it for comparison. -->
 <script lang="ts">
 	import type { RoleShare } from '$lib/campaign/decks/deck-views';
-	import { BarList, RadarChart, WidgetEmpty, WidgetNote } from '$lib/components/profile/_primitives';
+	import {
+		BarList,
+		RadarChart,
+		WidgetEmpty,
+		WidgetNote
+	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let {

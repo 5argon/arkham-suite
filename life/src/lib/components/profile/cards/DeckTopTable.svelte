@@ -36,7 +36,9 @@
 			{rows}
 		>
 			{#snippet row(r, i)}
-				<td class="{widgetTableCell} text-primary-500 whitespace-nowrap">{m.cards_top_rank({ n: i + 1 })}</td>
+				<td class="{widgetTableCell} text-primary-500 whitespace-nowrap"
+					>{m.cards_top_rank({ n: i + 1 })}</td
+				>
 				<td class={widgetTableCell}>
 					{#each resolveCards([r.inv]) as inv (inv.code)}<CardSquare card={inv} />{/each}
 				</td>

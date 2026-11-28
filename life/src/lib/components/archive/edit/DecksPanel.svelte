@@ -47,7 +47,9 @@ and, for a standalone, its Standalone Mode XP tier; a multi-handed solo numbers 
 	const tabooLists = loadAllTabooLists();
 	const investigatorCards = getAllCards().filter(card.deckbuildingInvestigatorCardsFilter);
 
-	const previews = $derived(new Map(decks.map((d) => [d.id, deckPreview(d, cardResolver, tabooLists)])));
+	const previews = $derived(
+		new Map(decks.map((d) => [d.id, deckPreview(d, cardResolver, tabooLists)]))
+	);
 
 	let showImportModal = $state(false);
 	// Bumped after the close transition to remount a fresh import modal (bumping on open skips its fade).
@@ -88,7 +90,11 @@ and, for a standalone, its Standalone Mode XP tier; a multi-handed solo numbers 
 
 	function setHand(deckId: string, raw: string) {
 		const n = Math.floor(Number(raw));
-		databaseStore.assignDeckHand(recordId, deckId, Number.isFinite(n) && n >= 1 ? Math.min(n, 4) : null);
+		databaseStore.assignDeckHand(
+			recordId,
+			deckId,
+			Number.isFinite(n) && n >= 1 ? Math.min(n, 4) : null
+		);
 	}
 
 	/** The deck whose contents are shown in the deck modal. */
@@ -247,7 +253,11 @@ and, for a standalone, its Standalone Mode XP tier; a multi-handed solo numbers 
 				class="hover:bg-primary-100 dark:hover:bg-primary-800 flex items-center gap-2 rounded p-2 text-left"
 				onclick={() => assignOwner(player.uid)}
 			>
-				<UserDisplay username={player.name} card={resolveCardOrNull(player.iconCardCode)} size="sm" />
+				<UserDisplay
+					username={player.name}
+					card={resolveCardOrNull(player.iconCardCode)}
+					size="sm"
+				/>
 				{#if player.isGuest}{@render guestChip()}{/if}
 			</button>
 		{/each}
@@ -261,7 +271,9 @@ and, for a standalone, its Standalone Mode XP tier; a multi-handed solo numbers 
 	maxWidth="lg"
 >
 	<div class="flex flex-col gap-4 pb-4">
-		<p class="text-primary-500 dark:text-primary-400 text-sm">{m.archive_add_investigator_help()}</p>
+		<p class="text-primary-500 dark:text-primary-400 text-sm">
+			{m.archive_add_investigator_help()}
+		</p>
 		<CardFormMultiple
 			allowDuplicates={false}
 			cards={investigatorCards}

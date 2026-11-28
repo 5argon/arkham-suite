@@ -66,7 +66,8 @@ Standalone Mode verdict.
 				aria-label={m.archive_verdict_won()}
 				onmouseenter={(e) => tip.showText(m.archive_verdict_won(), e)}
 				onmouseleave={tip.hide}
-				class="text-rogue-500 dark:text-rogue-400">
+				class="text-rogue-500 dark:text-rogue-400"
+			>
 				<FaIcon icon={FaIconType.EndingWin} duotone />
 			</span>
 		{:else if standalone.verdict === 'lost'}
@@ -75,7 +76,8 @@ Standalone Mode verdict.
 				aria-label={m.archive_verdict_lost()}
 				onmouseenter={(e) => tip.showText(m.archive_verdict_lost(), e)}
 				onmouseleave={tip.hide}
-				class="text-survivor-500 dark:text-survivor-400">
+				class="text-survivor-500 dark:text-survivor-400"
+			>
 				<FaIcon icon={FaIconType.EndingLoss} duotone />
 			</span>
 		{/if}

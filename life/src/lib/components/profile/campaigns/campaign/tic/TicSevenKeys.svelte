@@ -35,7 +35,9 @@
 	<div class="space-y-3">
 		<LitTileGrid {tiles} colsClass="grid-cols-2 @3xl:grid-cols-4" />
 		{#if tic?.keys.all.total}
-			<StatNumbers rows={[[{ tally: tic.keys.all, label: m.campaign_tic_keys_reachable_label() }]]} />
+			<StatNumbers
+				rows={[[{ tally: tic.keys.all, label: m.campaign_tic_keys_reachable_label() }]]}
+			/>
 		{:else}
 			<WidgetNote>{m.campaign_tic_keys_unreachable()}</WidgetNote>
 		{/if}

@@ -73,19 +73,33 @@
 {#snippet portraits(c: ClassAffinity, size: string)}
 	<div class="flex flex-wrap gap-1.5">
 		{#each c.top as code (code)}
-			<InvestigatorPortrait {code} href="{ctx.base}/investigators/{investigatorSlug(code)}" {size} />
+			<InvestigatorPortrait
+				{code}
+				href="{ctx.base}/investigators/{investigatorSlug(code)}"
+				{size}
+			/>
 		{/each}
 	</div>
 {/snippet}
 
 {#snippet row(c: ClassAffinity, isMain: boolean)}
 	{@const tone = classTone(c.cls)}
-	<div class="{tone.stripe} {isMain ? tone.tint : ''} border-primary-200 dark:border-primary-700 rounded-lg border border-l-4 {isMain ? 'p-4' : 'p-3'}">
-		<div class="grid grid-cols-1 items-center gap-x-8 gap-y-3 @2xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+	<div
+		class="{tone.stripe} {isMain
+			? tone.tint
+			: ''} border-primary-200 dark:border-primary-700 rounded-lg border border-l-4 {isMain
+			? 'p-4'
+			: 'p-3'}"
+	>
+		<div
+			class="grid grid-cols-1 items-center gap-x-8 gap-y-3 @2xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
+		>
 			<div class="space-y-2">
 				<div>
 					{#if isMain && lead}
-						<p class="text-primary-600 dark:text-primary-300 text-xs font-semibold tracking-wide uppercase">
+						<p
+							class="text-primary-600 dark:text-primary-300 text-xs font-semibold tracking-wide uppercase"
+						>
 							{m.investigators_affinity_main()}
 						</p>
 					{/if}
@@ -118,7 +132,10 @@
 				{#each unplayed as c, i (c.cls)}
 					{#if i > 0},
 					{/if}
-					<a href="{ctx.base}/investigators/{c.cls}" class="{classTone(c.cls).text} font-semibold hover:underline">{className(c)}</a>
+					<a
+						href="{ctx.base}/investigators/{c.cls}"
+						class="{classTone(c.cls).text} font-semibold hover:underline">{className(c)}</a
+					>
 				{/each}
 			</p>
 		{/if}

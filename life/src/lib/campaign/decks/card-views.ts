@@ -27,7 +27,10 @@ export interface CardFilter {
 }
 
 /** Every card the decks ran that passes the filter, unsorted. */
-export function rankedCards(cardStats: Record<CardCode, CardStat>, filter: CardFilter = {}): CardRank[] {
+export function rankedCards(
+	cardStats: Record<CardCode, CardStat>,
+	filter: CardFilter = {}
+): CardRank[] {
 	const out: CardRank[] = [];
 	for (const [code, stat] of Object.entries(cardStats)) {
 		const card = cardByCode(code);
@@ -97,15 +100,29 @@ export function traitUsage(ranks: CardRank[], count: number): TraitUse[] {
 }
 
 /** Slot groups in display order; a two-handed asset is its own group. */
-export const LOADOUT_SLOTS = ['Hand', 'Hand x2', 'Arcane', 'Ally', 'Accessory', 'Body', 'Head', 'Tarot'] as const;
+export const LOADOUT_SLOTS = [
+	'Hand',
+	'Hand x2',
+	'Arcane',
+	'Ally',
+	'Accessory',
+	'Body',
+	'Head',
+	'Tarot'
+] as const;
 export type LoadoutSlot = (typeof LOADOUT_SLOTS)[number];
 
 /** The most-run assets of each slot, slots nothing was run in left out. */
-export function loadout(ranks: CardRank[], perSlot: number): { slot: LoadoutSlot; cards: CardRank[] }[] {
+export function loadout(
+	ranks: CardRank[],
+	perSlot: number
+): { slot: LoadoutSlot; cards: CardRank[] }[] {
 	return LOADOUT_SLOTS.flatMap((slot) => {
 		// `Arcane x2` assets sit with the other arcane ones.
 		const inSlot = ranks.filter((r) =>
-			(r.card.slots ?? []).some((s) => String(s) === slot || (slot === 'Arcane' && String(s) === 'Arcane x2'))
+			(r.card.slots ?? []).some(
+				(s) => String(s) === slot || (slot === 'Arcane' && String(s) === 'Arcane x2')
+			)
 		);
 		const cards = topBy(inSlot, (r) => r.stat.decks, perSlot);
 		return cards.length ? [{ slot, cards }] : [];

@@ -47,8 +47,12 @@ sanity (resolute values once resolute). The marks stack independently.
 
 <div class="flex flex-col gap-4">
 	{#if section.id === 'expedition_team'}
-		<div class="border-secondary-300 dark:border-secondary-700 bg-secondary-500/5 rounded-lg border p-3">
-			<p class="text-secondary-700 dark:text-secondary-300 text-xs font-semibold tracking-wider uppercase">
+		<div
+			class="border-secondary-300 dark:border-secondary-700 bg-secondary-500/5 rounded-lg border p-3"
+		>
+			<p
+				class="text-secondary-700 dark:text-secondary-300 text-xs font-semibold tracking-wider uppercase"
+			>
 				{m.archive_partner_survivors({ count: survivors.length, total: partners.length })}
 			</p>
 			<p class="mt-1 text-sm text-black dark:text-white">
@@ -99,7 +103,9 @@ sanity (resolute values once resolute). The marks stack independently.
 						{/if}
 					</div>
 					<Button
-						label={st.nameCrossed ? m.archive_partner_restore_name() : m.archive_partner_cross_name()}
+						label={st.nameCrossed
+							? m.archive_partner_restore_name()
+							: m.archive_partner_cross_name()}
 						onClick={() => update(p.id, { nameCrossed: !st.nameCrossed })}
 					/>
 				</div>
@@ -114,11 +120,14 @@ sanity (resolute values once resolute). The marks stack independently.
 						<Checkbox
 							label={m.archive_partner_mia()}
 							checked={st.mia}
-							onChange={() => update(p.id, { mia: !st.mia, miaCrossed: st.mia ? false : st.miaCrossed })}
+							onChange={() =>
+								update(p.id, { mia: !st.mia, miaCrossed: st.mia ? false : st.miaCrossed })}
 						/>
 						{#if st.mia}
 							<Button
-								label={st.miaCrossed ? m.archive_partner_restore_mia() : m.archive_partner_cross_mia()}
+								label={st.miaCrossed
+									? m.archive_partner_restore_mia()
+									: m.archive_partner_cross_mia()}
 								onClick={() => update(p.id, { miaCrossed: !st.miaCrossed })}
 							/>
 						{/if}
@@ -127,12 +136,24 @@ sanity (resolute values once resolute). The marks stack independently.
 
 				<div class="flex gap-4">
 					<div class="flex items-center gap-1.5">
-						<span class="text-primary-600 dark:text-primary-300 text-xs">{m.archive_partner_damage()}</span>
-						<Stepper value={st.damage} max={mh || undefined} onChange={(v) => update(p.id, { damage: v })} />
+						<span class="text-primary-600 dark:text-primary-300 text-xs"
+							>{m.archive_partner_damage()}</span
+						>
+						<Stepper
+							value={st.damage}
+							max={mh || undefined}
+							onChange={(v) => update(p.id, { damage: v })}
+						/>
 					</div>
 					<div class="flex items-center gap-1.5">
-						<span class="text-primary-600 dark:text-primary-300 text-xs">{m.archive_partner_horror()}</span>
-						<Stepper value={st.horror} max={ms || undefined} onChange={(v) => update(p.id, { horror: v })} />
+						<span class="text-primary-600 dark:text-primary-300 text-xs"
+							>{m.archive_partner_horror()}</span
+						>
+						<Stepper
+							value={st.horror}
+							max={ms || undefined}
+							onChange={(v) => update(p.id, { horror: v })}
+						/>
 					</div>
 				</div>
 			</div>

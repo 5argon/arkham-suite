@@ -12,11 +12,16 @@
 
 	let { special }: { special: CampaignSpecialInteractions | null } = $props();
 
-	const cardsFor = (codes: readonly string[]) => resolveCards(codes, { dedupeByName: true, cap: 5 });
+	const cardsFor = (codes: readonly string[]) =>
+		resolveCards(codes, { dedupeByName: true, cap: 5 });
 
 	function conditionText(match: SpecialInteractionMatch): string {
-		if (match.kind === 'code') return cardsFor(match.codes).map((c) => c.name).join(' / ');
-		if (match.kind === 'trait') return m.campaign_special_trait({ trait: match.traits.join(' / ') });
+		if (match.kind === 'code')
+			return cardsFor(match.codes)
+				.map((c) => c.name)
+				.join(' / ');
+		if (match.kind === 'trait')
+			return m.campaign_special_trait({ trait: match.traits.join(' / ') });
 		return m.campaign_special_class({
 			factions: match.factions.map(capitalizeFirst).join(' / '),
 			count: match.factions.length
@@ -47,7 +52,7 @@
 					role: def.role,
 					why: en[it.id]?.text ?? '',
 					scenarioName: scenarioNames[def.scenario] ?? def.scenario,
-					squares,
+					squares
 				};
 			})
 			.filter((c) => c !== null);

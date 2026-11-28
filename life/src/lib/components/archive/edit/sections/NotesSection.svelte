@@ -54,7 +54,9 @@ add them; an entry with a count, text or `#name#` asks for it first.
 	const recordedKeys = $derived(new Set(entries.map((e) => e.key)));
 	/** A plain note leaves the dropdown once recorded; a `repeatable` one (its identity is the card +
 	 *  number it carries, e.g. Fortune and Folly's Stashed) stays. */
-	const selectable = $derived(available.filter((e) => e.def.repeatable || !recordedKeys.has(e.key)));
+	const selectable = $derived(
+		available.filter((e) => e.def.repeatable || !recordedKeys.has(e.key))
+	);
 
 	// A `#name#` entry picks a partner from the campaign's partner roster (EotE), or else a card.
 	const partnerSection = $derived(log.db.sections.find((s) => s.type === 'partner'));
@@ -107,7 +109,10 @@ add them; an entry with a count, text or `#name#` asks for it first.
 		const args: LocalLog['args'] =
 			pendingType === 'count'
 				? [num(pendingValue)]
-				: [{ type: 'string', value: pendingValue }, ...(pendingNeedsCount ? [num(pendingCount)] : [])];
+				: [
+						{ type: 'string', value: pendingValue },
+						...(pendingNeedsCount ? [num(pendingCount)] : [])
+					];
 		onChange([...entries, makeEntry(section.id, pending.key, args)]);
 		pending = null;
 	}
@@ -188,7 +193,9 @@ add them; an entry with a count, text or `#name#` asks for it first.
 				/>
 			{:else}
 				<TextInput
-					label={pendingType === 'count' ? m.archive_logs_count_label() : m.archive_logs_text_label()}
+					label={pendingType === 'count'
+						? m.archive_logs_count_label()
+						: m.archive_logs_text_label()}
 					bind:value={pendingValue}
 				/>
 			{/if}
@@ -221,7 +228,8 @@ add them; an entry with a count, text or `#name#` asks for it first.
 								class="text-secondary-600 dark:text-secondary-400 shrink-0"
 								role="img"
 								aria-label={m.archive_logs_from_side_story({ name: source })}
-								onmouseenter={(e) => tip.showText(m.archive_logs_from_side_story({ name: source }), e)}
+								onmouseenter={(e) =>
+									tip.showText(m.archive_logs_from_side_story({ name: source }), e)}
 								onmouseleave={tip.hide}
 							>
 								<FaIcon icon={FaIconType.StandaloneSource} />

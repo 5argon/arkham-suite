@@ -46,7 +46,11 @@
 			{@const packs = all.filter((s) => s.source === 'pack')}
 			{@const fromCampaign = all.filter((s) => s.source === 'campaign')}
 			{@render group(m.standalones_index_packs({ count: packs.length }), packs, base)}
-			{@render group(m.standalones_index_from_campaign({ count: fromCampaign.length }), fromCampaign, base)}
+			{@render group(
+				m.standalones_index_from_campaign({ count: fromCampaign.length }),
+				fromCampaign,
+				base
+			)}
 		{/if}
 	{/snippet}
 </ProfilePane>

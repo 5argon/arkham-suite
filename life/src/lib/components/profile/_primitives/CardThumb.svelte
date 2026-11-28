@@ -36,5 +36,7 @@
 	alt={name}
 	title={title ?? name}
 	loading="lazy"
-	class="{size} {border} shrink-0 rounded border object-cover shadow {objectTop ? 'object-top' : ''}"
+	class="{size} {border} shrink-0 rounded border object-cover shadow {objectTop
+		? 'object-top'
+		: ''}"
 />

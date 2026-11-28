@@ -45,7 +45,11 @@ export function widget<P extends object>(
 
 type CampaignEntry<B> =
 	| Component<CampaignWidgetProps<B>>
-	| { component: Component<CampaignWidgetProps<B>>; props?: object; title?: (c: RenderContext, blob: B | null) => string };
+	| {
+			component: Component<CampaignWidgetProps<B>>;
+			props?: object;
+			title?: (c: RenderContext, blob: B | null) => string;
+	  };
 
 /** A campaign widget whose component also takes fixed props, e.g. which villager it shows. */
 export function withProps<B, E extends object>(
@@ -64,7 +68,9 @@ export function campaignRenderers<F extends BespokeFamily>(
 	return Object.fromEntries(
 		Object.entries(entries).map(([id, entry]) => {
 			const { component, props, title } =
-				typeof entry === 'function' ? { component: entry, props: undefined, title: undefined } : entry;
+				typeof entry === 'function'
+					? { component: entry, props: undefined, title: undefined }
+					: entry;
 			const renderer: WidgetRenderer = {
 				component: component as Component<object>,
 				props: (c) => ({ ...props, blob: c.blob as B | null, ctx: c.ctx }),

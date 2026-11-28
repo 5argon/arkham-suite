@@ -61,7 +61,10 @@ export const split = (left: string | null, right: string | null): ProfileRow => 
 	right: right ? { id: right } : null
 });
 
-export type CampaignWidgetInput = Omit<WidgetDef, 'label' | 'panes' | 'primaryPane' | 'campaign'> & {
+export type CampaignWidgetInput = Omit<
+	WidgetDef,
+	'label' | 'panes' | 'primaryPane' | 'campaign'
+> & {
 	/** Defaults to the scenario's campaign-data name. */
 	label?: () => string;
 };

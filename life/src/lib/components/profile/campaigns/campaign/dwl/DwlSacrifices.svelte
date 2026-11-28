@@ -42,7 +42,7 @@
 						<CountWithBreakdown
 							value={r.survived.total || '—'}
 							tally={r.survived}
-							class="font-semibold tabular-nums text-black dark:text-white"
+							class="font-semibold text-black tabular-nums dark:text-white"
 						/>
 					</td>
 					<td class="py-2 pr-3 text-right align-middle">

@@ -9,7 +9,7 @@ import {
 	StandaloneScenario,
 	getScenarioData,
 	standaloneScenarioRepresentativeSet,
-	type EncounterSet,
+	type EncounterSet
 } from '@5argon/arkham-kohaku';
 import { getCampaignLog, playableScenarios } from '@5argon/arkham-campaign-data';
 

@@ -61,7 +61,8 @@
 							{:else}
 								<span
 									role="img"
-									aria-label="{s.name} — {tierBreakdown(vd, s.bestByTier) || rewardUnit(vd, s.best)}"
+									aria-label="{s.name} — {tierBreakdown(vd, s.bestByTier) ||
+										rewardUnit(vd, s.best)}"
 									class="text-secondary-600 dark:text-secondary-400 cursor-default font-semibold"
 									onmouseenter={(e) => tip.show(s.name, tierBreakdown(vd, s.bestByTier), e)}
 									onmouseleave={tip.hide}>{rewardUnit(vd, s.best)}</span

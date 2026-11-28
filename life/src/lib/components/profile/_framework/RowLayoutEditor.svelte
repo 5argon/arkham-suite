@@ -210,7 +210,12 @@ uid so moving/deleting never mis-associates config inputs.
 	onSelect={selectWidget}
 />
 
-<Modal isOpen={addGap !== null} onClose={() => (addGap = null)} maxWidth="sm" title={m.framework_add_a_row()}>
+<Modal
+	isOpen={addGap !== null}
+	onClose={() => (addGap = null)}
+	maxWidth="sm"
+	title={m.framework_add_a_row()}
+>
 	<div class="flex flex-col gap-2 pb-4">
 		<button
 			type="button"

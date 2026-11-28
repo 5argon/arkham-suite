@@ -109,7 +109,8 @@
 	<Checkbox
 		{label}
 		checked={slot.config?.[key] === true}
-		onChange={() => (rows = patchConfig(rows, rowIndex, side, { [key]: slot.config?.[key] !== true }))}
+		onChange={() =>
+			(rows = patchConfig(rows, rowIndex, side, { [key]: slot.config?.[key] !== true }))}
 	/>
 {/snippet}
 
@@ -119,7 +120,9 @@
 			{#if option.kind === 'count'}
 				<RadioButtons
 					label={m.framework_top()}
-					selectedValue={typeof slot.config?.count === 'number' ? slot.config.count : option.fallback}
+					selectedValue={typeof slot.config?.count === 'number'
+						? slot.config.count
+						: option.fallback}
 					onChange={(v) => (rows = patchConfig(rows, rowIndex, side, { count: v }))}
 					choices={option.choices.map((n) => ({ value: n, label: String(n) }))}
 				/>

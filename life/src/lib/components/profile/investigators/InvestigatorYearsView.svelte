@@ -4,7 +4,11 @@
 	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
 	import type { CareerYear } from '$lib/profile/profile-types';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
-	import { InvestigatorPortrait, WidgetEmpty, WidgetNote } from '$lib/components/profile/_primitives';
+	import {
+		InvestigatorPortrait,
+		WidgetEmpty,
+		WidgetNote
+	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let { years }: { years: CareerYear[] } = $props();
@@ -17,9 +21,13 @@
 	<div class="divide-primary-100 dark:divide-primary-800/60 divide-y">
 		{#each newestFirst as y (y.year)}
 			{@const debuts = new Set(y.debuts)}
-			<div class="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:gap-4">
+			<div
+				class="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-start sm:gap-4"
+			>
 				<div class="w-28 shrink-0">
-					<p class="text-2xl leading-none font-bold text-black tabular-nums dark:text-white">{y.year}</p>
+					<p class="text-2xl leading-none font-bold text-black tabular-nums dark:text-white">
+						{y.year}
+					</p>
 					<p class="text-primary-500 mt-1 text-xs">
 						{m.investigators_years_summary({ decks: y.decks, debuts: y.debuts.length })}
 					</p>

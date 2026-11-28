@@ -16,7 +16,8 @@ export interface SpotlightWidget {
 	cols?: number;
 }
 
-const named = (spotlights: SpotlightCard[], name: string) => spotlights.find((s) => s.name === name);
+const named = (spotlights: SpotlightCard[], name: string) =>
+	spotlights.find((s) => s.name === name);
 
 const used = (s: SpotlightCard | undefined, name: string): InsightRowDef => ({
 	label: () => m.cards_insight_used({ name }),

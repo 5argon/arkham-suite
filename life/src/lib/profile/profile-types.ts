@@ -2,12 +2,15 @@
 
 import type { CardCode } from '@5argon/arkham-kohaku';
 import type { ProfileFamily } from '$lib/campaign/achievements/achievement-aggregate';
-import type { CampaignCoverage, CustomAchievement } from '$lib/campaign/achievements/custom-achievements';
+import type {
+	CampaignCoverage,
+	CustomAchievement
+} from '$lib/campaign/achievements/custom-achievements';
 import type {
 	CampaignEndings,
 	WinLossRecord,
 	ClearGridRow,
-	ClearState,
+	ClearState
 } from '$lib/campaign/outcomes/clear-status';
 import type { CampaignCollections } from '$lib/campaign/stats/collections';
 import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
@@ -21,7 +24,7 @@ import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
 import type { ProfileSettings } from '$lib/campaign/profile/profile-settings';
 import type {
 	CampaignSpecialInteractions,
-	SpecialInteractionsPartial,
+	SpecialInteractionsPartial
 } from '$lib/campaign/outcomes/special-interactions';
 
 /** Who a profile is about, baked in so a compiled profile renders its own header. */
@@ -407,7 +410,8 @@ export interface CardsSegment {
 
 /** Everything a profile page renders. */
 export interface ProfilePayload
-	extends Omit<MetaSegment, 'playDates'>,
+	extends
+		Omit<MetaSegment, 'playDates'>,
 		Omit<LogsSegment, 'specialInteractions' | 'playOutcomes'>,
 		Omit<CardsSegment, 'investigatorsByCampaign' | 'usedOnceRaw' | 'decks' | 'investigatorDecks'> {
 	subject: ProfileSubject;

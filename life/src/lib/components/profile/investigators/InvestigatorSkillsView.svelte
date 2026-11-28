@@ -2,7 +2,12 @@
 <script lang="ts">
 	import { parseArkhamMarkup } from '@5argon/arkham-life-ui';
 	import type { StatAverage } from '$lib/campaign/decks/investigator-views';
-	import { HoverTip, HoverTipState, WidgetEmpty, WidgetNote } from '$lib/components/profile/_primitives';
+	import {
+		HoverTip,
+		HoverTipState,
+		WidgetEmpty,
+		WidgetNote
+	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let { averages }: { averages: StatAverage[] } = $props();
@@ -37,7 +42,11 @@
 				{@html parseArkhamMarkup(`[${a.stat}]`)}
 			</div>
 		{/if}
-		<div class="{big ? 'mt-1 text-3xl' : 'text-xl'} leading-none font-bold text-black tabular-nums dark:text-white">
+		<div
+			class="{big
+				? 'mt-1 text-3xl'
+				: 'text-xl'} leading-none font-bold text-black tabular-nums dark:text-white"
+		>
 			{one(a.played)}
 		</div>
 		<div class="text-primary-500 mt-1 text-xs">{m.investigators_stat({ stat: a.stat })}</div>
@@ -56,7 +65,9 @@
 		<div class="grid grid-cols-4 gap-2">
 			{#each skills as a (a.stat)}{@render stat(a, true)}{/each}
 		</div>
-		<div class="border-primary-100 dark:border-primary-800/60 flex justify-center gap-10 border-t pt-3">
+		<div
+			class="border-primary-100 dark:border-primary-800/60 flex justify-center gap-10 border-t pt-3"
+		>
 			{#each vitals as a (a.stat)}{@render stat(a, false)}{/each}
 		</div>
 	</div>

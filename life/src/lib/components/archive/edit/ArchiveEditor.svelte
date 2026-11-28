@@ -49,10 +49,15 @@ page re-keys this component when the record is replaced (campaign change, restor
 	const allCards = getAllCards();
 	const standalone = $derived(isStandaloneRecord(record) ? record : null);
 	const campaignLog = $derived(loadCampaignLog(record.campaignCode));
-	const setup = $derived(standalone ? standaloneSetup(standalone.campaignCode, standalone.scenario) : undefined);
+	const setup = $derived(
+		standalone ? standaloneSetup(standalone.campaignCode, standalone.scenario) : undefined
+	);
 	const investigators = $derived(
 		investigatorCodesFromDecks(
-			record.decks.map((d) => ({ investigatorCode: d.investigator.investigatorCode, versions: d.versions }))
+			record.decks.map((d) => ({
+				investigatorCode: d.investigator.investigatorCode,
+				versions: d.versions
+			}))
 		).map((code) => ({ code, name: resolveCardOrNull(code)?.name ?? code }))
 	);
 
@@ -69,7 +74,9 @@ page re-keys this component when the record is replaced (campaign change, restor
 	}
 
 	const recorded = $derived(
-		campaignLog ? toRecordedState(campaignLog, localLogs, { difficulty: record.difficulty }) : undefined
+		campaignLog
+			? toRecordedState(campaignLog, localLogs, { difficulty: record.difficulty })
+			: undefined
 	);
 	const conflicts = $derived(
 		campaignLog ? findValidatorConflicts(campaignLog, recordedLogKeys(localLogs)) : []
@@ -80,7 +87,11 @@ page re-keys this component when the record is replaced (campaign change, restor
 	function toggleAchievement(def: AchievementDef, itemId: string | undefined, earned: boolean) {
 		databaseStore.setManualAchievement(
 			record.id,
-			{ family: def.family ?? campaignLog?.db.code ?? '', achievementId: def.id, itemId: itemId ?? null },
+			{
+				family: def.family ?? campaignLog?.db.code ?? '',
+				achievementId: def.id,
+				itemId: itemId ?? null
+			},
 			earned
 		);
 	}
@@ -91,7 +102,8 @@ page re-keys this component when the record is replaced (campaign change, restor
 	const startingBags = $derived(
 		(standalone ? setup?.chaosBag : campaignLog?.db.startingChaosBag) ?? null
 	);
-	const setChaosBag = (next: LocalLog[]) => setLogs(replaceSection(localLogs, RESERVED.chaosBag, next));
+	const setChaosBag = (next: LocalLog[]) =>
+		setLogs(replaceSection(localLogs, RESERVED.chaosBag, next));
 	function useStartingBag(difficulty: Difficulty) {
 		const bag = startingBags?.[difficulty];
 		if (bag) setChaosBag(chaosBagEntries(bag));
@@ -127,7 +139,9 @@ page re-keys this component when the record is replaced (campaign change, restor
 	<PlayersAndDecksTab {record} isStandalone={!!standalone} />
 {:else if !campaignLog}
 	<p class="text-primary-400 dark:text-primary-500 mt-4 text-sm">
-		{record.campaignCode && tab === 'logs' ? m.archive_logs_no_data() : m.archive_logs_no_campaign()}
+		{record.campaignCode && tab === 'logs'
+			? m.archive_logs_no_data()
+			: m.archive_logs_no_campaign()}
 	</p>
 {:else if tab === 'logs'}
 	{#if conflicts.length}

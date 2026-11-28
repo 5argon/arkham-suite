@@ -28,7 +28,9 @@ bare section id, plus that villager's own notes.
 	function commit(nextLevel: number, nextNotes: LocalLog[]) {
 		const clamped = Math.max(min, Math.min(max, nextLevel));
 		const levelSlice =
-			clamped > 0 ? [makeEntry(section.id, section.id, [{ type: 'number', value: String(clamped) }])] : [];
+			clamped > 0
+				? [makeEntry(section.id, section.id, [{ type: 'number', value: String(clamped) }])]
+				: [];
 		onChange([...levelSlice, ...nextNotes]);
 	}
 
@@ -54,7 +56,12 @@ bare section id, plus that villager's own notes.
 			<span class="text-primary-600 dark:text-primary-300 text-xs tracking-wide uppercase"
 				>{m.archive_relationship_level()}</span
 			>
-			<Stepper value={level} {min} max={max || undefined} onChange={(v) => commit(v, noteEntries)} />
+			<Stepper
+				value={level}
+				{min}
+				max={max || undefined}
+				onChange={(v) => commit(v, noteEntries)}
+			/>
 		</div>
 
 		{#if notes.length}

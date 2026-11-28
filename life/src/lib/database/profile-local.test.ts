@@ -8,7 +8,7 @@ import {
 	createEmptyDatabase,
 	createPlayGroup,
 	setCampaignLogs,
-	updateCampaignGeneral,
+	updateCampaignGeneral
 } from './document';
 import { ACCOUNT_SUBJECT } from './profile-cache';
 import { buildSubjectPayload, segmentSignatures } from './profile-local';
@@ -26,10 +26,18 @@ function build() {
 	const doc = createEmptyDatabase({ name: 'Anna' });
 	const bob = addPlayer(doc, { name: 'Bob' });
 	const c1 = createCampaign(doc, { campaignCode: 'notz', title: 'C1' });
-	addDeck(doc, c1.id, { ownerUid: doc.owner.uid, investigator: '01001', versions: version({ '01021': 2 }) });
+	addDeck(doc, c1.id, {
+		ownerUid: doc.owner.uid,
+		investigator: '01001',
+		versions: version({ '01021': 2 })
+	});
 	const c2 = createCampaign(doc, { campaignCode: 'notz', title: 'C2' });
 	addParticipant(doc, c2.id, { uid: bob.uid, name: 'Bob', iconCardCode: '01001' });
-	addDeck(doc, c2.id, { ownerUid: bob.uid, investigator: '01002', versions: version({ '01088': 1 }) });
+	addDeck(doc, c2.id, {
+		ownerUid: bob.uid,
+		investigator: '01002',
+		versions: version({ '01088': 1 })
+	});
 	return { doc, aUid: doc.owner.uid, bUid: bob.uid, c1, c2 };
 }
 
@@ -147,7 +155,11 @@ describe('segment signatures (partial-recompute change detection)', () => {
 	it('a deck edit changes cards + logs (decks scope the subject) but NOT meta', () => {
 		const { doc, c2, aUid } = build();
 		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
-		addDeck(doc, c2.id, { ownerUid: aUid, investigator: '01001', versions: version({ '01030': 1 }) });
+		addDeck(doc, c2.id, {
+			ownerUid: aUid,
+			investigator: '01001',
+			versions: version({ '01030': 1 })
+		});
 		const s1 = segmentSignatures(doc, ACCOUNT_SUBJECT);
 		expect(s1.cards).not.toBe(s0.cards);
 		expect(s1.logs).not.toBe(s0.logs);
@@ -157,7 +169,9 @@ describe('segment signatures (partial-recompute change detection)', () => {
 	it('a log edit changes logs + meta (calendar state is log-derived) but NOT cards', () => {
 		const { doc, c1 } = build();
 		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
-		setCampaignLogs(doc, c1.id, [{ key: 'k', section: 's', args: [{ type: 'number', value: '1' }] }]);
+		setCampaignLogs(doc, c1.id, [
+			{ key: 'k', section: 's', args: [{ type: 'number', value: '1' }] }
+		]);
 		const s1 = segmentSignatures(doc, ACCOUNT_SUBJECT);
 		expect(s1.logs).not.toBe(s0.logs);
 		expect(s1.meta).not.toBe(s0.meta);

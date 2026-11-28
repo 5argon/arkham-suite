@@ -30,7 +30,9 @@
 	{#if deckDerived && ctx.payload.settings.campaignCategoriesOnly}
 		<CategoryHiddenNotice />
 	{:else if unknown}
-		<BorderedContainer><div class="p-8"><HelpParagraph>{unknown}</HelpParagraph></div></BorderedContainer>
+		<BorderedContainer
+			><div class="p-8"><HelpParagraph>{unknown}</HelpParagraph></div></BorderedContainer
+		>
 	{:else}
 		{@render children(ctx.payload, ctx.base)}
 	{/if}

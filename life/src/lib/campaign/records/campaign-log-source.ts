@@ -50,6 +50,9 @@ export function scenarioName(campaignCode: string, scenarioId: string): string {
 export function logText(campaignCode: string, key: string): string {
 	const full = key.includes('.') ? key : `campaign_notes.${key}`;
 	const text = getCampaignLog(campaignCode)?.en.entries?.[full]?.text ?? key;
-	const clean = text.replace(/<\/?[a-z]+>/g, '').replace(/\[\[([^\]]+)\]\]/g, '$1').trim();
+	const clean = text
+		.replace(/<\/?[a-z]+>/g, '')
+		.replace(/\[\[([^\]]+)\]\]/g, '$1')
+		.trim();
 	return clean.charAt(0).toUpperCase() + clean.slice(1);
 }

@@ -57,7 +57,9 @@
 			<td class="{widgetTableCell} text-primary-700 dark:text-primary-200">
 				{d.name || '—'}
 				{#if d.parallel}
-					<span class="text-primary-500 text-xs">· {m.investigators_deck_parallel({ side: d.parallel })}</span>
+					<span class="text-primary-500 text-xs"
+						>· {m.investigators_deck_parallel({ side: d.parallel })}</span
+					>
 				{/if}
 				{#if d.options}
 					<span class="text-primary-500 text-xs">· {d.options}</span>
@@ -66,7 +68,9 @@
 			<td class="{widgetTableCell} text-primary-700 dark:text-primary-200 whitespace-nowrap">
 				{difficultyAbbr(d.campaign?.difficulty ?? '')}
 				{#if d.campaign?.playerCount}
-					<span class="text-primary-500 text-xs">· {m.investigators_deck_players({ count: d.campaign.playerCount })}</span>
+					<span class="text-primary-500 text-xs"
+						>· {m.investigators_deck_players({ count: d.campaign.playerCount })}</span
+					>
 				{/if}
 			</td>
 			<td class={number}>{d.totals.lists ? d.upgrades : '—'}</td>
@@ -74,7 +78,9 @@
 			<td class="{widgetTableCell} text-right whitespace-nowrap">
 				<span class="inline-flex items-center gap-1.5">
 					{#if d.fate}
-						<span class="text-primary-500 text-xs">{m.investigators_deck_fate({ fate: d.fate })}</span>
+						<span class="text-primary-500 text-xs"
+							>{m.investigators_deck_fate({ fate: d.fate })}</span
+						>
 					{/if}
 					<OutcomeFace
 						kind={outcome?.kind ?? null}
@@ -91,5 +97,7 @@
 	<p class="text-primary-500 mt-2 text-xs">{m.investigators_decks_hidden({ count: hidden })}</p>
 {/if}
 {#if standalone > 0}
-	<p class="text-primary-500 mt-2 text-xs">{m.investigators_decks_standalone({ count: standalone })}</p>
+	<p class="text-primary-500 mt-2 text-xs">
+		{m.investigators_decks_standalone({ count: standalone })}
+	</p>
 {/if}

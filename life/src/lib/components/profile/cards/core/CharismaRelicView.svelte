@@ -34,7 +34,9 @@
 
 	const copies = (s: typeof charisma, count: number): InsightRowDef => ({
 		label: () =>
-			count > 1 ? m.cards_insight_used_copies({ count, name: s.name }) : m.cards_insight_used({ name: s.name }),
+			count > 1
+				? m.cards_insight_used_copies({ count, name: s.name })
+				: m.cards_insight_used({ name: s.name }),
 		pred: (d) => spotlightCopies(d, s.spotlight) >= count
 	});
 

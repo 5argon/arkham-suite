@@ -29,11 +29,11 @@ export const CARD_SUBPAGES: CardSubpage[] = [
 	{ slug: 'event', pane: 'cardsEvent', name: m.cards_event_name },
 	{ slug: 'skill', pane: 'cardsSkill', name: m.cards_skill_name },
 	{ slug: 'keywords', pane: 'cardsKeywords', name: m.cards_keywords_name },
-	{ slug: 'levels', pane: 'cardsLevels', name: m.cards_levels_name },
+	{ slug: 'levels', pane: 'cardsLevels', name: m.cards_levels_name }
 ];
 
 export const CARD_SUBPAGE_BY_SLUG: Record<CardSubpageSlug, CardSubpage> = Object.fromEntries(
-	CARD_SUBPAGES.map((s) => [s.slug, s]),
+	CARD_SUBPAGES.map((s) => [s.slug, s])
 ) as Record<CardSubpageSlug, CardSubpage>;
 
 /** Resolve a URL slug to its sub-page, or null if it isn't a card-type page. */

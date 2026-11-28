@@ -88,7 +88,13 @@ export interface CampaignTfa {
 	/** Of those, plays where the subject took nothing. */
 	suppliesEmptyRuns: number;
 	ichtaca: { trust: number; wary: number; bond: number; inTheDark: number } & TfaStanding;
-	alejandro: { followed: number; remained: number; rescued: number; missing: number; trust: number } & TfaStanding;
+	alejandro: {
+		followed: number;
+		remained: number;
+		rescued: number;
+		missing: number;
+		trust: number;
+	} & TfaStanding;
 	harbinger: {
 		/** The log's final `harbinger_alive` damage. */
 		final: Extent;
@@ -253,7 +259,11 @@ export const buildTfa = defineCampaignBuilder<CampaignTfa>('tfa', (plays) => {
 		suppliesRuns,
 		suppliesEmptyRuns,
 		ichtaca: { ...ichtaca, standing: ichtaca.trust + ichtaca.bond, recorded: sum(ichtaca) },
-		alejandro: { ...alejandro, standing: alejandro.trust + alejandro.rescued, recorded: sum(alejandro) },
+		alejandro: {
+			...alejandro,
+			standing: alejandro.trust + alejandro.rescued,
+			recorded: sum(alejandro)
+		},
 		harbinger: {
 			final: extentOf(damage.map((d) => d.final)),
 			eztli: extentOf(damage.map((d) => d.eztli)),

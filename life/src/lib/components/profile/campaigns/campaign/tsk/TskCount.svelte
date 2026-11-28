@@ -24,7 +24,9 @@
 	<CountWithBreakdown
 		value="{prefix}{n}"
 		{tally}
-		class="{bright ? 'text-secondary-600 dark:text-secondary-400' : 'text-secondary-700 dark:text-secondary-300'} font-semibold"
+		class="{bright
+			? 'text-secondary-600 dark:text-secondary-400'
+			: 'text-secondary-700 dark:text-secondary-300'} font-semibold"
 	/>
 {:else}
 	<span class="text-primary-400">—</span>

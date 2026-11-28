@@ -67,7 +67,9 @@ there is one.
 						</div>
 					{/each}
 					{#if roster.length === 0}
-						<p class="text-primary-500 dark:text-primary-400 text-sm">{m.players_group_no_roster()}</p>
+						<p class="text-primary-500 dark:text-primary-400 text-sm">
+							{m.players_group_no_roster()}
+						</p>
 					{/if}
 				</div>
 			</div>

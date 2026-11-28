@@ -27,7 +27,10 @@
 		{#each recent as campaign (campaign.id)}
 			{@const style = campaignPaletteStyle(campaign.campaignCode)}
 			<!-- The chips drop under the title when the row can't keep 14rem for it. -->
-			<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 pr-4 pl-2" {style}>
+			<div
+				class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 pr-4 pl-2"
+				{style}
+			>
 				<div class="flex min-w-0 flex-1 basis-56 items-center gap-3">
 					<div
 						class="bg-primary-200 dark:bg-primary-700 relative h-11 w-16 shrink-0 overflow-hidden rounded {style
@@ -44,7 +47,11 @@
 								}}
 							/>
 						{/if}
-						<CampaignBadge campaignCode={campaign.campaignCode} size="sm" class="absolute top-0.5 left-0.5" />
+						<CampaignBadge
+							campaignCode={campaign.campaignCode}
+							size="sm"
+							class="absolute top-0.5 left-0.5"
+						/>
 					</div>
 					<div class="min-w-0">
 						<p class="text-primary-900 dark:text-primary-100 line-clamp-2 leading-snug font-medium">
@@ -70,7 +77,9 @@
 				</div>
 				<div class="ml-auto flex shrink-0 items-center gap-1.5">
 					{#if campaign.playerCount}
-						{@const players = m.profile_campaigns_played_players_title({ count: campaign.playerCount })}
+						{@const players = m.profile_campaigns_played_players_title({
+							count: campaign.playerCount
+						})}
 						<span
 							role="img"
 							aria-label={players}

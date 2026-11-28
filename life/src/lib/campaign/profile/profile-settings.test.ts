@@ -109,7 +109,12 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 			}
 		});
 		const s = resolveProfileSettings(raw);
-		expect(placed(s.campaigns.eote)).toEqual(['overview', 'eoeCity', 'scenarioXp', 'resolutionCoverage']);
+		expect(placed(s.campaigns.eote)).toEqual([
+			'overview',
+			'eoeCity',
+			'scenarioXp',
+			'resolutionCoverage'
+		]);
 		expect(s.campaigns.notarealslug).toBeUndefined();
 	});
 
@@ -211,19 +216,32 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 			expect(ids.length, `${pane} is empty`).toBeGreaterThan(0);
 			// A partnerless widget is a full row, never half a split.
 			for (const row of panes[pane])
-				if (row.kind === 'split') expect(row.left && row.right, `${pane}: half-empty row`).toBeTruthy();
+				if (row.kind === 'split')
+					expect(row.left && row.right, `${pane}: half-empty row`).toBeTruthy();
 		}
 	});
 
 	it('inner-page widgets stay offered on the outer page; specialist belongs to By Class', () => {
 		const keywordsOffered = sharedWidgetsForPane('cardsKeywords').map((w) => w.id);
 		expect(keywordsOffered).toEqual(
-			expect.arrayContaining(['permanentCards', 'exceptionalCards', 'researchedCards', 'customizableCards', 'blessCards'])
+			expect.arrayContaining([
+				'permanentCards',
+				'exceptionalCards',
+				'researchedCards',
+				'customizableCards',
+				'blessCards'
+			])
 		);
 		expect(keywordsOffered).not.toContain('specialistCards');
 		// Moved widgets remain addable to the outer cards page even though they default elsewhere.
 		const cardsHomeOffered = sharedWidgetsForPane('cardsHome').map((w) => w.id);
-		for (const id of ['cardHistory', 'skillCards', 'permanentCards', 'level5Cards', 'specialistCards']) {
+		for (const id of [
+			'cardHistory',
+			'skillCards',
+			'permanentCards',
+			'level5Cards',
+			'specialistCards'
+		]) {
 			expect(cardsHomeOffered).toContain(id);
 		}
 		expect(sharedWidgetsForPane('cardClassDetail').map((w) => w.id)).toContain('specialistCards');
@@ -241,9 +259,16 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 	it('an investigator page offers the investigator widgets, the home page does not', () => {
 		const detail = sharedWidgetsForPane('investigatorDetail').map((w) => w.id);
 		expect(detail).toEqual(
-			expect.arrayContaining(['investigatorHeader', 'investigatorDecks', 'investigatorSpecialties', 'deckPlaystyle'])
+			expect.arrayContaining([
+				'investigatorHeader',
+				'investigatorDecks',
+				'investigatorSpecialties',
+				'deckPlaystyle'
+			])
 		);
-		expect(sharedWidgetsForPane('investigatorsHome').map((w) => w.id)).not.toContain('investigatorHeader');
+		expect(sharedWidgetsForPane('investigatorsHome').map((w) => w.id)).not.toContain(
+			'investigatorHeader'
+		);
 	});
 
 	it('isFullWidth reflects the catalogue flag', () => {

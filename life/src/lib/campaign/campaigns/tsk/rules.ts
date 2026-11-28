@@ -20,22 +20,105 @@ export interface BagAct {
 }
 
 export const TSK_BAG_ACTS: BagAct[] = [
-	{ id: 'rr_offer', kind: 'trust', scenario: 'riddles_and_rain', any: [{ mode: 'extra', key: 'riddles_and_rain.intro_offer', value: 'take_offer' }] },
-	{ id: 'foundation_tell', kind: 'trust', scenario: 'the_foundation', any: [{ mode: 'log', id: 'cell_told_the_truth_to_taylor' }] },
-	{ id: 'bolivar_all', kind: 'trust', scenario: 'sanguine_shadows', any: [{ mode: 'extra', key: 'sanguine_shadows.bolivar', value: 'all' }] },
-	{ id: 'dealings_work', kind: 'trust', scenario: 'dealings_in_the_dark', any: [{ mode: 'log', id: 'cell_is_working_with_ece' }] },
-	{ id: 'deadgone_tell', kind: 'trust', scenario: 'london', any: [{ mode: 'crossoff', id: 'agent_quinn_does_not_trust_the_cell' }] },
-	{ id: 'onthinice_deal', kind: 'trust', scenario: 'on_thin_ice', any: [{ mode: 'log', id: 'cell_made_a_deal_with_thorne' }, { mode: 'extra', key: 'on_thin_ice.raw_deal', value: 'accept' }] },
-	{ id: 'dogs_aid', kind: 'trust', scenario: 'dogs_of_war', any: [{ mode: 'log', id: 'cell_aided_the_knight' }] },
-	{ id: 'whistle_accept', kind: 'trust', scenario: 'kathmandu', any: [{ mode: 'log', id: 'cell_possesses_a_mysterious_whistle' }] },
-	{ id: 'rr_own', kind: 'deception', scenario: 'riddles_and_rain', any: [{ mode: 'extra', key: 'riddles_and_rain.intro_offer', value: 'reject_offer' }] },
-	{ id: 'foundation_hide', kind: 'deception', scenario: 'the_foundation', any: [{ mode: 'log', id: 'cell_hid_the_truth_from_taylor' }] },
-	{ id: 'bolivar_nada', kind: 'deception', scenario: 'sanguine_shadows', any: [{ mode: 'extra', key: 'sanguine_shadows.bolivar', value: 'nada' }] },
-	{ id: 'dealings_deceive', kind: 'deception', scenario: 'dealings_in_the_dark', any: [{ mode: 'log', id: 'cell_is_deceiving_ece' }] },
-	{ id: 'deadgone_keep', kind: 'deception', scenario: 'london', any: [{ mode: 'log', id: 'foundation_remains_in_the_dark' }] },
-	{ id: 'onthinice_refuse', kind: 'deception', scenario: 'on_thin_ice', any: [{ mode: 'extra', key: 'on_thin_ice.raw_deal', value: 'reject' }] },
-	{ id: 'dogs_sirry', kind: 'deception', scenario: 'dogs_of_war', any: [{ mode: 'log', id: 'cell_is_assisting_agent_sirry' }] },
-	{ id: 'whistle_refuse', kind: 'deception', scenario: 'kathmandu', any: [{ mode: 'log', id: 'cell_refused_alikis_offer' }] }
+	{
+		id: 'rr_offer',
+		kind: 'trust',
+		scenario: 'riddles_and_rain',
+		any: [{ mode: 'extra', key: 'riddles_and_rain.intro_offer', value: 'take_offer' }]
+	},
+	{
+		id: 'foundation_tell',
+		kind: 'trust',
+		scenario: 'the_foundation',
+		any: [{ mode: 'log', id: 'cell_told_the_truth_to_taylor' }]
+	},
+	{
+		id: 'bolivar_all',
+		kind: 'trust',
+		scenario: 'sanguine_shadows',
+		any: [{ mode: 'extra', key: 'sanguine_shadows.bolivar', value: 'all' }]
+	},
+	{
+		id: 'dealings_work',
+		kind: 'trust',
+		scenario: 'dealings_in_the_dark',
+		any: [{ mode: 'log', id: 'cell_is_working_with_ece' }]
+	},
+	{
+		id: 'deadgone_tell',
+		kind: 'trust',
+		scenario: 'london',
+		any: [{ mode: 'crossoff', id: 'agent_quinn_does_not_trust_the_cell' }]
+	},
+	{
+		id: 'onthinice_deal',
+		kind: 'trust',
+		scenario: 'on_thin_ice',
+		any: [
+			{ mode: 'log', id: 'cell_made_a_deal_with_thorne' },
+			{ mode: 'extra', key: 'on_thin_ice.raw_deal', value: 'accept' }
+		]
+	},
+	{
+		id: 'dogs_aid',
+		kind: 'trust',
+		scenario: 'dogs_of_war',
+		any: [{ mode: 'log', id: 'cell_aided_the_knight' }]
+	},
+	{
+		id: 'whistle_accept',
+		kind: 'trust',
+		scenario: 'kathmandu',
+		any: [{ mode: 'log', id: 'cell_possesses_a_mysterious_whistle' }]
+	},
+	{
+		id: 'rr_own',
+		kind: 'deception',
+		scenario: 'riddles_and_rain',
+		any: [{ mode: 'extra', key: 'riddles_and_rain.intro_offer', value: 'reject_offer' }]
+	},
+	{
+		id: 'foundation_hide',
+		kind: 'deception',
+		scenario: 'the_foundation',
+		any: [{ mode: 'log', id: 'cell_hid_the_truth_from_taylor' }]
+	},
+	{
+		id: 'bolivar_nada',
+		kind: 'deception',
+		scenario: 'sanguine_shadows',
+		any: [{ mode: 'extra', key: 'sanguine_shadows.bolivar', value: 'nada' }]
+	},
+	{
+		id: 'dealings_deceive',
+		kind: 'deception',
+		scenario: 'dealings_in_the_dark',
+		any: [{ mode: 'log', id: 'cell_is_deceiving_ece' }]
+	},
+	{
+		id: 'deadgone_keep',
+		kind: 'deception',
+		scenario: 'london',
+		any: [{ mode: 'log', id: 'foundation_remains_in_the_dark' }]
+	},
+	{
+		id: 'onthinice_refuse',
+		kind: 'deception',
+		scenario: 'on_thin_ice',
+		any: [{ mode: 'extra', key: 'on_thin_ice.raw_deal', value: 'reject' }]
+	},
+	{
+		id: 'dogs_sirry',
+		kind: 'deception',
+		scenario: 'dogs_of_war',
+		any: [{ mode: 'log', id: 'cell_is_assisting_agent_sirry' }]
+	},
+	{
+		id: 'whistle_refuse',
+		kind: 'deception',
+		scenario: 'kathmandu',
+		any: [{ mode: 'log', id: 'cell_refused_alikis_offer' }]
+	}
 ];
 
 /** Each side of the bag holds at most 4; adding to a full side grants 1 XP instead. */
@@ -60,7 +143,11 @@ export function bagActDetected(
  *  and one Elder Thing: the fixed opening first, then in route order. */
 export function bagOverflowXp(acts: BagAct[], route: readonly string[]): number {
 	const order = (scenario: string) =>
-		scenario === 'riddles_and_rain' ? -2 : scenario === 'the_foundation' ? -1 : ((i) => (i >= 0 ? i : Number.MAX_SAFE_INTEGER))(route.indexOf(scenario));
+		scenario === 'riddles_and_rain'
+			? -2
+			: scenario === 'the_foundation'
+				? -1
+				: ((i) => (i >= 0 ? i : Number.MAX_SAFE_INTEGER))(route.indexOf(scenario));
 	const bag = { trust: 1, deception: 1 };
 	let xp = 0;
 	for (const act of [...acts].sort((a, b) => order(a.scenario) - order(b.scenario))) {
@@ -86,7 +173,9 @@ export function tskTrustAchievements(args: {
 }): { trust_nobody: boolean; trust_everybody: boolean } {
 	const { recordedLogs, crossedLogs, scenarioChoices, finalChaosBag, won } = args;
 	const made = (kind: BagAct['kind']) =>
-		TSK_BAG_ACTS.some((a) => a.kind === kind && bagActDetected(a, recordedLogs, crossedLogs, scenarioChoices));
+		TSK_BAG_ACTS.some(
+			(a) => a.kind === kind && bagActDetected(a, recordedLogs, crossedLogs, scenarioChoices)
+		);
 	return {
 		trust_everybody: won && finalChaosBag?.['tablet'] === TSK_BAG_CAP && !made('deception'),
 		trust_nobody: won && finalChaosBag?.['elder_thing'] === TSK_BAG_CAP && !made('trust')
@@ -151,7 +240,9 @@ export function congressJudgment(p: Play): string | null {
 	if (p.has('cell_overthrew_the_red_coterie')) return 'COTK.judgment.overthrow';
 	if (p.has('red_coterie_was_destroyed_from_within')) return 'COTK.judgment.destroyed';
 	if (p.has('red_coterie_spared_the_cell'))
-		return p.has('cell_knows_the_true_nature_of_the_coterie') ? 'COTK.judgment.spared' : 'COTK.judgment.asset';
+		return p.has('cell_knows_the_true_nature_of_the_coterie')
+			? 'COTK.judgment.spared'
+			: 'COTK.judgment.asset';
 	if (p.has('cell_escaped_the_red_coterie')) return 'COTK.judgment.liability';
 	return null;
 }

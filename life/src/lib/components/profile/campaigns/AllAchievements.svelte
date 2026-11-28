@@ -12,7 +12,11 @@
 	<ul class="space-y-2">
 		{#each visible as fam (fam.family)}
 			<li class="flex items-center gap-2 text-sm">
-				<span class={fam.earned === fam.total ? 'text-yellow-500 dark:text-yellow-400' : 'text-primary-300 dark:text-primary-600'}>
+				<span
+					class={fam.earned === fam.total
+						? 'text-yellow-500 dark:text-yellow-400'
+						: 'text-primary-300 dark:text-primary-600'}
+				>
 					<FaIcon icon={FaIconType.Achievement} />
 				</span>
 				<span class="flex-1 font-medium text-black dark:text-white">{fam.name}</span>

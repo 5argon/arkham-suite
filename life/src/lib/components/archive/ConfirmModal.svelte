@@ -17,8 +17,15 @@ A confirm / cancel question. Closing the modal counts as cancel.
 		onCancel: () => void;
 		children: Snippet;
 	}
-	let { isOpen, title, confirmLabel, danger = false, onConfirm, onCancel, children }: Props =
-		$props();
+	let {
+		isOpen,
+		title,
+		confirmLabel,
+		danger = false,
+		onConfirm,
+		onCancel,
+		children
+	}: Props = $props();
 </script>
 
 <Modal {isOpen} onClose={onCancel} {title} maxWidth="sm">

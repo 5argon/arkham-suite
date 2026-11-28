@@ -132,7 +132,9 @@ let xpByCode: Map<string, number> | null = null;
 
 /** Higher-level XP in a deck's latest version and its Standalone Mode tier (null tier = over the
  *  cap), or null for a deck-less entry. */
-export function standaloneDeckXp(versions: DeckVersion[]): { total: number; tier: XpTier | null } | null {
+export function standaloneDeckXp(
+	versions: DeckVersion[]
+): { total: number; tier: XpTier | null } | null {
 	const latest = [...versions].sort((a, b) => a.sequenceIndex - b.sequenceIndex).at(-1);
 	if (!latest) return null;
 	xpByCode ??= new Map(getAllCards().map((c) => [c.code, c.xp ?? 0]));

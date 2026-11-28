@@ -20,7 +20,14 @@ const printingRank = (c: Card): number => PRINTING_RANK[c.product] ?? 1;
 /** A reprint shares its name, subname, level, type and class. The class tells apart the two
  *  same-level versions of a multi-class upgrade (.45 Thompson for Guardian and for Rogue). */
 const printingKey = (c: Card): string =>
-	[c.name, c.subname ?? '', c.xp ?? 0, c.cardType, c.cardClass?.class1 ?? '', c.weakness ?? ''].join('|');
+	[
+		c.name,
+		c.subname ?? '',
+		c.xp ?? 0,
+		c.cardType,
+		c.cardClass?.class1 ?? '',
+		c.weakness ?? ''
+	].join('|');
 
 let _canon: Map<CardCode, CardCode> | null = null;
 function canonMap(): Map<CardCode, CardCode> {
@@ -28,7 +35,9 @@ function canonMap(): Map<CardCode, CardCode> {
 	const groups = new Map<string, Card[]>();
 	for (const c of getAllCards()) {
 		const isPlayerType =
-			c.cardType === CardType.Asset || c.cardType === CardType.Event || c.cardType === CardType.Skill;
+			c.cardType === CardType.Asset ||
+			c.cardType === CardType.Event ||
+			c.cardType === CardType.Skill;
 		// Weaknesses are treacheries and enemies too (Amnesia, Mob Enforcer).
 		if (!isPlayerType && !c.weakness) continue;
 		const key = printingKey(c);

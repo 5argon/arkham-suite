@@ -126,7 +126,9 @@ one at a time or a whole play group.
 				class="hover:bg-primary-100 dark:hover:bg-primary-800 flex flex-col gap-2 rounded p-2 text-left"
 				onclick={() => addPlayGroup(group.memberUids)}
 			>
-				<span class="text-primary-900 dark:text-primary-100 text-sm font-semibold">{group.name}</span>
+				<span class="text-primary-900 dark:text-primary-100 text-sm font-semibold"
+					>{group.name}</span
+				>
 				<div class="flex flex-wrap items-center gap-2">
 					{#each group.memberUids as memberUid (memberUid)}
 						{@const member = doc && findPlayer(doc, memberUid)}

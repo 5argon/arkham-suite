@@ -17,7 +17,9 @@ section id. Sitting at a zero minimum records nothing.
 	function commit(n: number | null) {
 		const v = n ?? min;
 		onChange(
-			v === 0 && min === 0 ? [] : [makeEntry(section.id, section.id, [{ type: 'number', value: String(v) }])]
+			v === 0 && min === 0
+				? []
+				: [makeEntry(section.id, section.id, [{ type: 'number', value: String(v) }])]
 		);
 	}
 </script>

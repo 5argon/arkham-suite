@@ -65,7 +65,6 @@ export const SHARED_PANES: readonly SharedPaneId[] = [
 	'investigatorDetail'
 ];
 
-
 export interface WidgetSlot {
 	id: string;
 	/** Widget-specific options (item count, hide toggles, …). */

@@ -24,7 +24,9 @@ export function nTimes(n: number): string {
 /** The tiers present in a per-tier map: known tiers in order, then unknown ones as they appear. */
 export function orderedDifficulties(byTier: Record<string, number>): string[] {
 	const known: string[] = DIFFICULTY_ORDER.filter((t) => t in byTier);
-	const extra = Object.keys(byTier).filter((t) => !(DIFFICULTY_ORDER as readonly string[]).includes(t));
+	const extra = Object.keys(byTier).filter(
+		(t) => !(DIFFICULTY_ORDER as readonly string[]).includes(t)
+	);
 	return [...known, ...extra];
 }
 

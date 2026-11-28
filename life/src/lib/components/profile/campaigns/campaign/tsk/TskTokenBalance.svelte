@@ -24,9 +24,24 @@
 		const row = (id: string, label: string, run: TskBagRun | null | undefined, lead: ChaosToken) =>
 			run ? [{ id, label, run, lead, route: run.route }] : [];
 		return [
-			...row('tablet', m.campaign_tsk_token_most_tablet_run(), tsk?.mostTabletRun, ChaosToken.TokenTablet),
-			...row('elder', m.campaign_tsk_token_most_elder_run(), tsk?.mostElderThingRun, ChaosToken.TokenElderThing),
-			...row('least', m.campaign_tsk_token_least_combined_run(), tsk?.leastCombinedRun, ChaosToken.TokenTablet)
+			...row(
+				'tablet',
+				m.campaign_tsk_token_most_tablet_run(),
+				tsk?.mostTabletRun,
+				ChaosToken.TokenTablet
+			),
+			...row(
+				'elder',
+				m.campaign_tsk_token_most_elder_run(),
+				tsk?.mostElderThingRun,
+				ChaosToken.TokenElderThing
+			),
+			...row(
+				'least',
+				m.campaign_tsk_token_least_combined_run(),
+				tsk?.leastCombinedRun,
+				ChaosToken.TokenTablet
+			)
 		];
 	});
 
@@ -42,7 +57,9 @@
 </script>
 
 {#snippet coins(token: ChaosToken, count: number)}
-	{#each Array(count) as _, i (i)}<span class="text-xl"><ChaosTokenDisplay {token} hideLabel sealed={false} /></span>{/each}
+	{#each Array(count) as _, i (i)}<span class="text-xl"
+			><ChaosTokenDisplay {token} hideLabel sealed={false} /></span
+		>{/each}
 {/snippet}
 
 {#snippet coin(token: ChaosToken)}
@@ -75,7 +92,9 @@
 							{/if}
 						</span>
 					</td>
-					<td class="{widgetTableCell} tabular-nums"><TskCount value={r.run.bonusXp} prefix="+" /></td>
+					<td class="{widgetTableCell} tabular-nums"
+						><TskCount value={r.run.bonusXp} prefix="+" /></td
+					>
 				{/snippet}
 			</RouteHighlightTable>
 		{/if}
@@ -85,14 +104,18 @@
 				<TskCountList rows={trustActs}>
 					{#snippet heading()}
 						<span class="inline-flex items-center gap-1">
-							{m.campaign_tsk_acts_of_trust()} (+{@render coin(ChaosToken.TokenTablet)} / −{@render coin(ChaosToken.TokenElderThing)})
+							{m.campaign_tsk_acts_of_trust()} (+{@render coin(ChaosToken.TokenTablet)} / −{@render coin(
+								ChaosToken.TokenElderThing
+							)})
 						</span>
 					{/snippet}
 				</TskCountList>
 				<TskCountList rows={deceptionActs}>
 					{#snippet heading()}
 						<span class="inline-flex items-center gap-1">
-							{m.campaign_tsk_acts_of_secrecy()} (−{@render coin(ChaosToken.TokenTablet)} / +{@render coin(ChaosToken.TokenElderThing)})
+							{m.campaign_tsk_acts_of_secrecy()} (−{@render coin(ChaosToken.TokenTablet)} / +{@render coin(
+								ChaosToken.TokenElderThing
+							)})
 						</span>
 					{/snippet}
 				</TskCountList>

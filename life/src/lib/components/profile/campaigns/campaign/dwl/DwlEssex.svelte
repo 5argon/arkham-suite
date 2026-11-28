@@ -24,7 +24,9 @@
 				code,
 				label: dwlPersonName(id),
 				count: n,
-				detail: n ? m.campaign_dwl_persons_snatched({ times: times(n) }) : m.campaign_dwl_essex_safe()
+				detail: n
+					? m.campaign_dwl_persons_snatched({ times: times(n) })
+					: m.campaign_dwl_essex_safe()
 			};
 		})
 	);

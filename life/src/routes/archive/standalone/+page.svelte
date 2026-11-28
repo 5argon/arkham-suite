@@ -50,7 +50,10 @@
 		<BackButton label={m.archive_title()} onClick="/archive" />
 	</div>
 
-	<PageLead title={m.archive_standalone_list_title()} description={m.archive_standalone_list_description()} />
+	<PageLead
+		title={m.archive_standalone_list_title()}
+		description={m.archive_standalone_list_description()}
+	/>
 
 	<div class="mb-6 flex flex-wrap justify-center gap-3">
 		<Button

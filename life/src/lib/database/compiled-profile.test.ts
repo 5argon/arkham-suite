@@ -4,24 +4,56 @@ import {
 	CompiledProfileError,
 	makeCompiledProfileFile,
 	parseCompiledProfileFile,
-	stripCompiledProfile,
+	stripCompiledProfile
 } from './compiled-profile';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
 
 /** A payload with one of every English-bearing structure populated. */
 function payload(): ProfilePayload {
 	return {
-		subject: { kind: 'account', uid: '__account__', name: '5argon', iconCardCode: '07005', members: [] },
+		subject: {
+			kind: 'account',
+			uid: '__account__',
+			name: '5argon',
+			iconCardCode: '07005',
+			members: []
+		},
 		summary: {
-			totalPlays: 2, totalWins: 0, campaignsPlayed: 1, ownedCampaigns: 1, campaignsClearedAny: 0,
-			campaignsClearedByTier: {}, achievementsEarned: 0, achievementsTotal: 1, investigatorsPlayed: 1,
-			cardsPlayed: 1, standalonePlays: 1,
+			totalPlays: 2,
+			totalWins: 0,
+			campaignsPlayed: 1,
+			ownedCampaigns: 1,
+			campaignsClearedAny: 0,
+			campaignsClearedByTier: {},
+			achievementsEarned: 0,
+			achievementsTotal: 1,
+			investigatorsPlayed: 1,
+			cardsPlayed: 1,
+			standalonePlays: 1
 		},
 		campaigns: [
-			{ id: 'c1', title: 'My Edge Run', campaignCode: 'eote', difficulty: 'hard', playerCount: 2, finishDate: 1, startDate: null, draft: false },
+			{
+				id: 'c1',
+				title: 'My Edge Run',
+				campaignCode: 'eote',
+				difficulty: 'hard',
+				playerCount: 2,
+				finishDate: 1,
+				startDate: null,
+				draft: false
+			}
 		],
 		calendar: [
-			{ campaignId: 'c1', title: 'My Edge Run', campaignCode: 'eote', family: 'eoe', difficulty: 'hard', date: 1, dateKind: 'finish', state: 'attempted' },
+			{
+				campaignId: 'c1',
+				title: 'My Edge Run',
+				campaignCode: 'eote',
+				family: 'eoe',
+				difficulty: 'hard',
+				date: 1,
+				dateKind: 'finish',
+				state: 'attempted'
+			}
 		],
 		achievements: {
 			families: [
@@ -30,10 +62,30 @@ function payload(): ProfilePayload {
 					name: 'Edge of the Earth',
 					earned: 0,
 					total: 1,
-					achievements: [{ id: 'mad_with_power', title: 'Mad With Power', text: 'Exhaust fifteen…', earned: false, inferred: false, earnCount: 0, earnedTiers: [] }],
-				},
+					achievements: [
+						{
+							id: 'mad_with_power',
+							title: 'Mad With Power',
+							text: 'Exhaust fifteen…',
+							earned: false,
+							inferred: false,
+							earnCount: 0,
+							earnedTiers: []
+						}
+					]
+				}
 			],
-			custom: [{ id: 'eoe_memories', title: 'Memories Banished', description: 'Total memories…', scope: 'family', family: 'eoe', value: 4, earned: true }],
+			custom: [
+				{
+					id: 'eoe_memories',
+					title: 'Memories Banished',
+					description: 'Total memories…',
+					scope: 'family',
+					family: 'eoe',
+					value: 4,
+					earned: true
+				}
+			],
 			coverage: [
 				{
 					campaignCode: 'eote',
@@ -42,19 +94,76 @@ function payload(): ProfilePayload {
 					exploredBranches: 1,
 					totalBranches: 2,
 					exploredPct: 50,
-					groups: [{ scenario: 'ice_and_death_part_1', branches: [{ key: 'campaign_notes.camp_icy_wastes', text: 'Camp - Icy Wastes (4)', recorded: true }] }],
-				},
-			],
+					groups: [
+						{
+							scenario: 'ice_and_death_part_1',
+							branches: [
+								{
+									key: 'campaign_notes.camp_icy_wastes',
+									text: 'Camp - Icy Wastes (4)',
+									recorded: true
+								}
+							]
+						}
+					]
+				}
+			]
 		},
-		clearGrid: [{ family: 'eoe', name: 'Edge of the Earth', byTier: { hard: 'attempted' }, plays: 2, product: 'eoec', owned: true } as never],
+		clearGrid: [
+			{
+				family: 'eoe',
+				name: 'Edge of the Earth',
+				byTier: { hard: 'attempted' },
+				plays: 2,
+				product: 'eoec',
+				owned: true
+			} as never
+		],
 		soloClearGrid: [],
 		trueSoloClearGrid: [],
-		winLossRecord: [{ family: 'eoe', name: 'Edge of the Earth', plays: 2, wins: 0, losses: 1, special: 0, inProgress: 1, byTier: {} } as never],
+		winLossRecord: [
+			{
+				family: 'eoe',
+				name: 'Edge of the Earth',
+				plays: 2,
+				wins: 0,
+				losses: 1,
+				special: 0,
+				inProgress: 1,
+				byTier: {}
+			} as never
+		],
 		endings: [
-			{ family: 'eoe', name: 'Edge of the Earth', endings: [{ key: 'campaign_notes.nameless_madness_escaped', text: 'the nameless madness escaped.', kind: 'loss', reached: true, count: 1, byTier: { hard: 1 } }], reachedCount: 1, bestReached: false },
+			{
+				family: 'eoe',
+				name: 'Edge of the Earth',
+				endings: [
+					{
+						key: 'campaign_notes.nameless_madness_escaped',
+						text: 'the nameless madness escaped.',
+						kind: 'loss',
+						reached: true,
+						count: 1,
+						byTier: { hard: 1 }
+					}
+				],
+				reachedCount: 1,
+				bestReached: false
+			}
 		],
 		collections: [
-			{ family: 'eoe', name: 'Edge of the Earth', collections: [{ sectionId: 'mementos', title: 'Mementos', items: [{ id: 'flute', label: 'Mesmerizing Flute', collected: true }], collectedCount: 1 }] } as never,
+			{
+				family: 'eoe',
+				name: 'Edge of the Earth',
+				collections: [
+					{
+						sectionId: 'mementos',
+						title: 'Mementos',
+						items: [{ id: 'flute', label: 'Mesmerizing Flute', collected: true }],
+						collectedCount: 1
+					}
+				]
+			} as never
 		],
 		scenarios: [
 			{
@@ -74,71 +183,134 @@ function payload(): ProfilePayload {
 						tallies: { R1: { total: 3, byTier: { standard: 2, hard: 1 } } },
 						verdicts: {},
 						succeed: null,
-						failed: null,
-					},
+						failed: null
+					}
 				],
 				totalBest: 0,
 				resolutionsVisited: 1,
-				resolutionsTotal: 2,
-			},
+				resolutionsTotal: 2
+			}
 		],
 		standaloneUsage: [
 			{
 				family: 'eoe',
 				name: 'Edge of the Earth',
-				standalones: [{ scenario: 'carnevale_of_horrors', name: 'Carnevale of Horrors', count: 1, resolutions: ['R1'] }],
-				totalPlays: 1,
-			},
+				standalones: [
+					{
+						scenario: 'carnevale_of_horrors',
+						name: 'Carnevale of Horrors',
+						count: 1,
+						resolutions: ['R1']
+					}
+				],
+				totalPlays: 1
+			}
 		],
 		standalones: [],
 		standaloneBespoke: {},
 		rewards: [],
 		traumaTally: {
-				killed: 0,
-				insane: 1,
-				killedNotInsane: 0,
-				insaneNotKilled: 1,
-				pyrrhic: 0,
-				casualties: 0,
-				possible: 0,
-				perInvestigator: [{ code: '09004', killed: 0, insane: 1 }],
-				events: [
-					{ family: 'eoe', families: ['eoe'], campaignId: 'c1', scenario: 'the_heart_of_madness_part_2', resolution: 'no_resolution', killed: null, insane: 'yes', targets: ['all'], allKilled: false, allInsane: true, result: 'lose', pyrrhic: false, difficulty: 'hard' },
-				],
-			},
-			bespoke: {
-				eoe: {
+			killed: 0,
+			insane: 1,
+			killedNotInsane: 0,
+			insaneNotKilled: 1,
+			pyrrhic: 0,
+			casualties: 0,
+			possible: 0,
+			perInvestigator: [{ code: '09004', killed: 0, insane: 1 }],
+			events: [
+				{
 					family: 'eoe',
-					plays: 3,
-					killed: { dyer: 2 },
-					demons: { kensler: 1 },
-					survived: { kensler: 3 },
-					rescued: { dyer: 1 },
-					supplies: { green_soapstone: 2 },
-					camped: { camp_icy_wastes: 1 },
-					memoriesBanishedLocations: { airfield: 2 },
-					memoriesBanishedEnemies: { hunt_gone_awry: 1 },
-					memoriesBanishedLocationsCount: 1,
-					memoriesBanishedEnemiesCount: 1,
-					banishedPerRun: { max: 5, min: 2 },
-					fatalMiragePlayCounts: { once: 1, twice: 0, thrice: 1 },
-					frost: { max: 6, min: 2 },
-					shelter: { max: 4, min: 1 },
-					miasma: { plan: 2, eludes: 1 },
-					iceAndDeath: { skippedPart2: 1, skippedPart3: 0, fled: 1, escaped: 2, defeated: 1 }
-				},
-			},
-			specialInteractions: [],
-			investigators: [{ code: '09004', count: 1, options: ['guardian · 30 cards'] }],
-		cardUsage: { '01087': 1 }, usedOnce: {}, specialistUsage: {}, insightDecks: [], eligibilityInsights: {}, totalDecks: 1, charismaTopDecks: [], relicTopDecks: [], customizableUsage: {},
-		deckHistory: [], investigatorCareers: [], cardStats: {}, weaknessDraws: [], campaignCards: [], exiled: [],
+					families: ['eoe'],
+					campaignId: 'c1',
+					scenario: 'the_heart_of_madness_part_2',
+					resolution: 'no_resolution',
+					killed: null,
+					insane: 'yes',
+					targets: ['all'],
+					allKilled: false,
+					allInsane: true,
+					result: 'lose',
+					pyrrhic: false,
+					difficulty: 'hard'
+				}
+			]
+		},
+		bespoke: {
+			eoe: {
+				family: 'eoe',
+				plays: 3,
+				killed: { dyer: 2 },
+				demons: { kensler: 1 },
+				survived: { kensler: 3 },
+				rescued: { dyer: 1 },
+				supplies: { green_soapstone: 2 },
+				camped: { camp_icy_wastes: 1 },
+				memoriesBanishedLocations: { airfield: 2 },
+				memoriesBanishedEnemies: { hunt_gone_awry: 1 },
+				memoriesBanishedLocationsCount: 1,
+				memoriesBanishedEnemiesCount: 1,
+				banishedPerRun: { max: 5, min: 2 },
+				fatalMiragePlayCounts: { once: 1, twice: 0, thrice: 1 },
+				frost: { max: 6, min: 2 },
+				shelter: { max: 4, min: 1 },
+				miasma: { plan: 2, eludes: 1 },
+				iceAndDeath: { skippedPart2: 1, skippedPart3: 0, fled: 1, escaped: 2, defeated: 1 }
+			}
+		},
+		specialInteractions: [],
+		investigators: [{ code: '09004', count: 1, options: ['guardian · 30 cards'] }],
+		cardUsage: { '01087': 1 },
+		usedOnce: {},
+		specialistUsage: {},
+		insightDecks: [],
+		eligibilityInsights: {},
+		totalDecks: 1,
+		charismaTopDecks: [],
+		relicTopDecks: [],
+		customizableUsage: {},
+		deckHistory: [],
+		investigatorCareers: [],
+		cardStats: {},
+		weaknessDraws: [],
+		campaignCards: [],
+		exiled: [],
 		deckCareer: {
-			decks: 0, investigators: 0, xp: 0, upgrades: 0, classes: [], years: [], archetypes: [],
-			record: { plays: { total: 0, byTier: {} }, wins: { total: 0, byTier: {} }, special: 0, losses: 0 },
-			totals: { lists: 0, size: 0, roles: [], types: [0, 0, 0], costs: [], levels: [], icons: [0, 0, 0, 0, 0] },
+			decks: 0,
+			investigators: 0,
+			xp: 0,
+			upgrades: 0,
+			classes: [],
+			years: [],
+			archetypes: [],
+			record: {
+				plays: { total: 0, byTier: {} },
+				wins: { total: 0, byTier: {} },
+				special: 0,
+				losses: 0
+			},
+			totals: {
+				lists: 0,
+				size: 0,
+				roles: [],
+				types: [0, 0, 0],
+				costs: [],
+				levels: [],
+				icons: [0, 0, 0, 0, 0]
+			}
 		},
 		playedCardCodes: ['01087'],
-		settings: { v: 5, ownedProducts: null, trackedTiers: [], trackedCampaignGroups: [], hideUntrackedDifficultyAchievements: true, defaultArchiveDisplayInProfile: 'visible', panes: {} as never, campaigns: {}, standalones: {} },
+		settings: {
+			v: 5,
+			ownedProducts: null,
+			trackedTiers: [],
+			trackedCampaignGroups: [],
+			hideUntrackedDifficultyAchievements: true,
+			defaultArchiveDisplayInProfile: 'visible',
+			panes: {} as never,
+			campaigns: {},
+			standalones: {}
+		}
 	};
 }
 
@@ -150,12 +322,15 @@ describe('stripCompiledProfile', () => {
 		// A representative sample of each English-bearing field is gone from the artifact.
 		for (const s of [
 			'Edge of the Earth', // family/campaign names (clearGrid/winLossRecord/endings/coverage/collections/families)
-			'Mad With Power', 'Exhaust fifteen', // achievement title/text
-			'Memories Banished', 'Total memories', // custom achievement title/description
+			'Mad With Power',
+			'Exhaust fifteen', // achievement title/text
+			'Memories Banished',
+			'Total memories', // custom achievement title/description
 			'Camp - Icy Wastes', // coverage branch text
 			'the nameless madness escaped', // ending text
-			'Mementos', 'Mesmerizing Flute', // collection title + item label
-			'Carnevale of Horrors', // standalone scenario name (re-derivable from its id)
+			'Mementos',
+			'Mesmerizing Flute', // collection title + item label
+			'Carnevale of Horrors' // standalone scenario name (re-derivable from its id)
 		]) {
 			expect(json).not.toContain(s);
 		}
@@ -184,7 +359,7 @@ describe('stripCompiledProfile', () => {
 		expect(out.standaloneUsage[0].standalones[0]).toEqual({
 			scenario: 'carnevale_of_horrors',
 			count: 1,
-			resolutions: ['R1'],
+			resolutions: ['R1']
 		});
 		// The cross-family summary block + precomputed blob aggregates are carried whole
 		// (pure numbers — the public-contract headline fields).
@@ -194,7 +369,7 @@ describe('stripCompiledProfile', () => {
 		expect(out.bespoke.eoe!.fatalMiragePlayCounts).toEqual({ once: 1, twice: 0, thrice: 1 });
 		expect(out.scenarios[0].scenarios[0].tallies.R1).toEqual({
 			total: 3,
-			byTier: { standard: 2, hard: 1 },
+			byTier: { standard: 2, hard: 1 }
 		});
 		// EotE bespoke tallies are included verbatim (member/item ids + counts, no English).
 		expect(out.bespoke.eoe!.killed.dyer).toBe(2);
@@ -211,8 +386,8 @@ describe('compiled profile file (envelope)', () => {
 		iconCardCode: null,
 		members: [
 			{ name: 'Anna', iconCardCode: '01001' },
-			{ name: 'Bob', iconCardCode: '02001' },
-		],
+			{ name: 'Bob', iconCardCode: '02001' }
+		]
 	};
 	const exportedAt = '2026-06-24T00:00:00.000Z';
 
@@ -239,9 +414,15 @@ describe('compiled profile file (envelope)', () => {
 
 	it('rejects unrecognizable or newer files', () => {
 		expect(() => parseCompiledProfileFile({})).toThrow(CompiledProfileError);
-		expect(() => parseCompiledProfileFile({ kind: 'something-else', v: 1, profile: {} })).toThrow(CompiledProfileError);
+		expect(() => parseCompiledProfileFile({ kind: 'something-else', v: 1, profile: {} })).toThrow(
+			CompiledProfileError
+		);
 		expect(() =>
-			parseCompiledProfileFile({ kind: 'arkham-life-compiled-profile', v: COMPILED_PROFILE_VERSION + 1, profile: {} }),
+			parseCompiledProfileFile({
+				kind: 'arkham-life-compiled-profile',
+				v: COMPILED_PROFILE_VERSION + 1,
+				profile: {}
+			})
 		).toThrow(CompiledProfileError);
 	});
 });

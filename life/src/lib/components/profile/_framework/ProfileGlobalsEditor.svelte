@@ -14,37 +14,62 @@
 		productOther,
 		productReturnTo,
 		productStandalone,
-		type Product,
+		type Product
 	} from '@5argon/arkham-kohaku';
-	import { ALL_TIERS, ALL_CAMPAIGN_GROUPS, type CampaignGroup, type DifficultyTier, type ProfileSettings } from '$lib/campaign/profile/profile-settings';
+	import {
+		ALL_TIERS,
+		ALL_CAMPAIGN_GROUPS,
+		type CampaignGroup,
+		type DifficultyTier,
+		type ProfileSettings
+	} from '$lib/campaign/profile/profile-settings';
 	import { untrack } from 'svelte';
 
 	let { initialSettings }: { initialSettings: ProfileSettings } = $props();
 
 	const PRODUCT_GROUPS: { label: string; products: Product[] }[] = [
 		{ label: m.framework_product_group_core(), products: productCoreSets },
-		{ label: m.framework_product_group_campaign(), products: [...productChapterOneCampaignExpansions, ...productChapterTwoCampaignExpansions] },
-		{ label: m.framework_product_group_investigator(), products: productChapterOneInvestigatorExpansions },
+		{
+			label: m.framework_product_group_campaign(),
+			products: [...productChapterOneCampaignExpansions, ...productChapterTwoCampaignExpansions]
+		},
+		{
+			label: m.framework_product_group_investigator(),
+			products: productChapterOneInvestigatorExpansions
+		},
 		{ label: m.framework_product_group_return_to(), products: productReturnTo },
-		{ label: m.framework_product_group_decks(), products: [...productInvestigatorStarterDeck, ...productInvestigatorDeck] },
+		{
+			label: m.framework_product_group_decks(),
+			products: [...productInvestigatorStarterDeck, ...productInvestigatorDeck]
+		},
 		{ label: m.framework_product_group_standalone(), products: productStandalone },
-		{ label: m.framework_product_group_other(), products: productOther },
+		{ label: m.framework_product_group_other(), products: productOther }
 	];
 	const ALL_PRODUCTS: Product[] = PRODUCT_GROUPS.flatMap((g) => g.products);
 
 	const CAMPAIGN_GROUP_LABELS: Record<CampaignGroup, string> = {
 		chapterOne: m.framework_campaign_group_chapter_one(),
 		chapterOneReturnTo: m.framework_campaign_group_chapter_one_return_to(),
-		chapterTwo: m.framework_campaign_group_chapter_two(),
+		chapterTwo: m.framework_campaign_group_chapter_two()
 	};
 
-	let trackedTiers = $state<Set<DifficultyTier>>(untrack(() => new Set(initialSettings.trackedTiers)));
-	let trackedCampaignGroups = $state<Set<CampaignGroup>>(untrack(() => new Set(initialSettings.trackedCampaignGroups)));
+	let trackedTiers = $state<Set<DifficultyTier>>(
+		untrack(() => new Set(initialSettings.trackedTiers))
+	);
+	let trackedCampaignGroups = $state<Set<CampaignGroup>>(
+		untrack(() => new Set(initialSettings.trackedCampaignGroups))
+	);
 	let hideExpert = $state(untrack(() => initialSettings.hideUntrackedDifficultyAchievements));
-	let hideArchivesByDefault = $state(untrack(() => initialSettings.defaultArchiveDisplayInProfile === 'hidden'));
-	let owned = $state<Set<Product>>(untrack(() => new Set<Product>(initialSettings.ownedProducts ?? ALL_PRODUCTS)));
+	let hideArchivesByDefault = $state(
+		untrack(() => initialSettings.defaultArchiveDisplayInProfile === 'hidden')
+	);
+	let owned = $state<Set<Product>>(
+		untrack(() => new Set<Product>(initialSettings.ownedProducts ?? ALL_PRODUCTS))
+	);
 	let logOnly = $state(untrack(() => initialSettings.logOnly ?? false));
-	let campaignCategoriesOnly = $state(untrack(() => initialSettings.campaignCategoriesOnly ?? false));
+	let campaignCategoriesOnly = $state(
+		untrack(() => initialSettings.campaignCategoriesOnly ?? false)
+	);
 	let mergeReturnToStats = $state(untrack(() => initialSettings.mergeReturnToStats !== false));
 	let hideReturnToCampaigns = $state(untrack(() => initialSettings.hideReturnToCampaigns ?? false));
 
@@ -84,7 +109,7 @@
 			logOnly,
 			campaignCategoriesOnly,
 			mergeReturnToStats,
-			hideReturnToCampaigns: mergeReturnToStats && hideReturnToCampaigns,
+			hideReturnToCampaigns: mergeReturnToStats && hideReturnToCampaigns
 		};
 		return JSON.stringify(next);
 	});
@@ -101,11 +126,19 @@
 	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_tiers_description()}</p>
 	<div class="flex flex-wrap gap-4">
 		{#each ALL_TIERS as t (t)}
-			<Checkbox label={difficultyLabel(t)} checked={trackedTiers.has(t)} onChange={() => toggleTier(t)} />
+			<Checkbox
+				label={difficultyLabel(t)}
+				checked={trackedTiers.has(t)}
+				onChange={() => toggleTier(t)}
+			/>
 		{/each}
 	</div>
 	<div class="mt-3">
-		<Checkbox small label={m.framework_globals_hide_untracked_difficulty()} bind:checked={hideExpert} />
+		<Checkbox
+			small
+			label={m.framework_globals_hide_untracked_difficulty()}
+			bind:checked={hideExpert}
+		/>
 	</div>
 </div>
 
@@ -115,7 +148,11 @@
 	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_campaign_groups_description()}</p>
 	<div class="flex flex-wrap gap-4">
 		{#each ALL_CAMPAIGN_GROUPS as g (g)}
-			<Checkbox label={CAMPAIGN_GROUP_LABELS[g]} checked={trackedCampaignGroups.has(g)} onChange={() => toggleCampaignGroup(g)} />
+			<Checkbox
+				label={CAMPAIGN_GROUP_LABELS[g]}
+				checked={trackedCampaignGroups.has(g)}
+				onChange={() => toggleCampaignGroup(g)}
+			/>
 		{/each}
 	</div>
 </div>
@@ -125,9 +162,15 @@
 	<SectionSeparator title={m.framework_globals_archive_title()} />
 	<p class="text-primary-500 mb-2 text-sm">
 		{m.framework_globals_archive_description_1()}
-		<strong>{m.framework_globals_archive_display_in_profile()}</strong> {m.framework_globals_archive_description_2()} <em>{m.framework_globals_archive_default()}</em> {m.framework_globals_archive_description_3()}
+		<strong>{m.framework_globals_archive_display_in_profile()}</strong>
+		{m.framework_globals_archive_description_2()} <em>{m.framework_globals_archive_default()}</em>
+		{m.framework_globals_archive_description_3()}
 	</p>
-	<Checkbox small label={m.framework_globals_archive_hide_default()} bind:checked={hideArchivesByDefault} />
+	<Checkbox
+		small
+		label={m.framework_globals_archive_hide_default()}
+		bind:checked={hideArchivesByDefault}
+	/>
 </div>
 
 <!-- ── Return-to campaigns ────────────────────────────────────────────────── -->
@@ -135,9 +178,17 @@
 	<SectionSeparator title={m.framework_globals_return_to_title()} />
 	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_return_to_description()}</p>
 	<div class="flex flex-col items-start gap-2">
-		<Checkbox small label={m.framework_globals_merge_return_to_toggle()} bind:checked={mergeReturnToStats} />
+		<Checkbox
+			small
+			label={m.framework_globals_merge_return_to_toggle()}
+			bind:checked={mergeReturnToStats}
+		/>
 		{#if mergeReturnToStats}
-			<Checkbox small label={m.framework_globals_hide_return_to_toggle()} bind:checked={hideReturnToCampaigns} />
+			<Checkbox
+				small
+				label={m.framework_globals_hide_return_to_toggle()}
+				bind:checked={hideReturnToCampaigns}
+			/>
 		{/if}
 	</div>
 </div>
@@ -148,7 +199,11 @@
 	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_log_only_description()}</p>
 	<div class="flex flex-col items-start gap-2">
 		<Checkbox small label={m.framework_globals_log_only_toggle()} bind:checked={logOnly} />
-		<Checkbox small label={m.framework_globals_campaign_only_toggle()} bind:checked={campaignCategoriesOnly} />
+		<Checkbox
+			small
+			label={m.framework_globals_campaign_only_toggle()}
+			bind:checked={campaignCategoriesOnly}
+		/>
 	</div>
 </div>
 
@@ -161,12 +216,23 @@
 			{@const allOn = group.products.every((p) => owned.has(p))}
 			<div>
 				<div class="mb-1 flex items-center justify-between">
-					<h3 class="text-primary-700 dark:text-primary-300 text-sm font-semibold">{group.label}</h3>
-					<TextButton size="xs" label={allOn ? m.framework_clear_all() : m.framework_select_all()} onClick={() => setGroup(group.products, !allOn)} />
+					<h3 class="text-primary-700 dark:text-primary-300 text-sm font-semibold">
+						{group.label}
+					</h3>
+					<TextButton
+						size="xs"
+						label={allOn ? m.framework_clear_all() : m.framework_select_all()}
+						onClick={() => setGroup(group.products, !allOn)}
+					/>
 				</div>
 				<div class="grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-2">
 					{#each group.products as p (p)}
-						<Checkbox small label={productLabel(p)} checked={owned.has(p)} onChange={() => toggleOwned(p)} />
+						<Checkbox
+							small
+							label={productLabel(p)}
+							checked={owned.has(p)}
+							onChange={() => toggleOwned(p)}
+						/>
 					{/each}
 				</div>
 			</div>

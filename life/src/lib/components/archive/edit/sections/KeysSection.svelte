@@ -40,7 +40,9 @@ stored as the entry's string arg. An unassigned Key records nothing.
 	}
 
 	const bearerOptions = $derived.by((): OptionOrGroup<string>[] => {
-		const groups: OptionOrGroup<string>[] = [{ value: '', label: `— ${m.archive_keys_bearer()} —` }];
+		const groups: OptionOrGroup<string>[] = [
+			{ value: '', label: `— ${m.archive_keys_bearer()} —` }
+		];
 		if (investigators.length > 0) {
 			groups.push({
 				groupLabel: m.archive_keys_investigators(),

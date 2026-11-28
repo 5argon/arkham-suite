@@ -25,7 +25,9 @@
 {#if totals.lists}
 	<BarList {rows}>
 		{#snippet icon(r)}
-			<span class="text-primary-600 dark:text-primary-300">{@html parseArkhamMarkup(`[${r.id}]`)}</span>
+			<span class="text-primary-600 dark:text-primary-300"
+				>{@html parseArkhamMarkup(`[${r.id}]`)}</span
+			>
 		{/snippet}
 	</BarList>
 	<WidgetNote>{m.decks_icons_note({ count: totals.lists })}</WidgetNote>

@@ -45,12 +45,28 @@ dates; players, cut to one line), and on the right the outcome above the investi
 		switch (campaign.outcome) {
 			case 'cleared':
 				return campaign.reachedBestWin
-					? { icon: FaIconType.EndingBetterWin, label: m.archive_outcome_best_win(), cls: 'text-rogue-500 dark:text-rogue-400' }
-					: { icon: FaIconType.EndingWin, label: m.archive_outcome_win(), cls: 'text-rogue-500 dark:text-rogue-400' };
+					? {
+							icon: FaIconType.EndingBetterWin,
+							label: m.archive_outcome_best_win(),
+							cls: 'text-rogue-500 dark:text-rogue-400'
+						}
+					: {
+							icon: FaIconType.EndingWin,
+							label: m.archive_outcome_win(),
+							cls: 'text-rogue-500 dark:text-rogue-400'
+						};
 			case 'special':
-				return { icon: FaIconType.EndingSpecial, label: m.archive_outcome_special(), cls: 'text-violet-500 dark:text-violet-400' };
+				return {
+					icon: FaIconType.EndingSpecial,
+					label: m.archive_outcome_special(),
+					cls: 'text-violet-500 dark:text-violet-400'
+				};
 			case 'attempted':
-				return { icon: FaIconType.EndingLoss, label: m.archive_outcome_attempted(), cls: 'text-survivor-500 dark:text-survivor-400' };
+				return {
+					icon: FaIconType.EndingLoss,
+					label: m.archive_outcome_attempted(),
+					cls: 'text-survivor-500 dark:text-survivor-400'
+				};
 			default:
 				return null;
 		}
@@ -65,7 +81,7 @@ dates; players, cut to one line), and on the right the outcome above the investi
 	class="min-h-28 sm:h-28"
 >
 	<div
-		class="bg-primary-200 dark:bg-primary-700 relative w-20 flex-shrink-0 sm:w-37.5 overflow-hidden {campaignStyle
+		class="bg-primary-200 dark:bg-primary-700 relative w-20 flex-shrink-0 overflow-hidden sm:w-37.5 {campaignStyle
 			? 'border-r-4 border-(--campaign-stripe)'
 			: ''}"
 		style={campaignStyle}
@@ -91,7 +107,8 @@ dates; players, cut to one line), and on the right the outcome above the investi
 	>
 		<!-- Narrow cards give the title its own line, the badges the next, and let the date wrap. -->
 		<div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-			<span class="min-w-0 basis-full truncate text-sm font-bold text-black sm:basis-auto dark:text-white"
+			<span
+				class="min-w-0 basis-full truncate text-sm font-bold text-black sm:basis-auto dark:text-white"
 				>{campaign.title}</span
 			>
 			{#if campaign.draft}
@@ -102,7 +119,9 @@ dates; players, cut to one line), and on the right the outcome above the investi
 				</span>
 			{/if}
 			<span
-				class="shrink-0 rounded px-1.5 py-0.5 text-xs font-semibold {difficultyBadgeClass[campaign.difficulty] ?? ''}"
+				class="shrink-0 rounded px-1.5 py-0.5 text-xs font-semibold {difficultyBadgeClass[
+					campaign.difficulty
+				] ?? ''}"
 			>
 				{difficultyLabel(campaign.difficulty)}
 			</span>
@@ -110,7 +129,8 @@ dates; players, cut to one line), and on the right the outcome above the investi
 				<span
 					role="img"
 					aria-label={m.archive_player_count_title({ count: campaign.playerCount })}
-					onmouseenter={(e) => tip.showText(m.archive_player_count_title({ count: campaign.playerCount! }), e)}
+					onmouseenter={(e) =>
+						tip.showText(m.archive_player_count_title({ count: campaign.playerCount! }), e)}
 					onmouseleave={tip.hide}
 					class="bg-primary-200 dark:bg-primary-700 text-primary-700 dark:text-primary-200 shrink-0 rounded px-1.5 py-0.5 text-xs font-semibold"
 				>
@@ -158,7 +178,8 @@ dates; players, cut to one line), and on the right the outcome above the investi
 					data-fit-more
 					role="img"
 					aria-label={m.archive_players_more({ names: hiddenNames.join(', ') })}
-					onmouseenter={(e) => tip.showText(m.archive_players_more({ names: hiddenNames.join(', ') }), e)}
+					onmouseenter={(e) =>
+						tip.showText(m.archive_players_more({ names: hiddenNames.join(', ') }), e)}
 					onmouseleave={tip.hide}
 					class="text-primary-500 dark:text-primary-400 shrink-0 text-sm">…</span
 				>

@@ -29,11 +29,14 @@
 						</div>
 					</div>
 					{#if s.cards.length > 1}
-						<ol class="border-primary-100 dark:border-primary-800/60 mt-2.5 space-y-1 border-t pt-2 text-sm">
+						<ol
+							class="border-primary-100 dark:border-primary-800/60 mt-2.5 space-y-1 border-t pt-2 text-sm"
+						>
 							{#each s.cards.slice(1) as r (r.card.code)}
 								<li class="flex items-baseline justify-between gap-2">
 									<span class="{tone(r).text} truncate">{label(r)}</span>
-									<span class="text-primary-500 shrink-0 text-xs tabular-nums">×{r.stat.decks}</span>
+									<span class="text-primary-500 shrink-0 text-xs tabular-nums">×{r.stat.decks}</span
+									>
 								</li>
 							{/each}
 						</ol>
