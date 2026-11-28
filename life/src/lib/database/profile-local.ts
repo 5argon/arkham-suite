@@ -49,6 +49,10 @@ import type { StandaloneEntry } from '$lib/campaign/records/recorded-state';
 import { standaloneResolvedEntries } from '$lib/campaign/outcomes/standalone-logs';
 import { buildTraumaTally, attributeTraumaInvestigators } from '$lib/campaign/outcomes/trauma';
 import { buildBespoke } from '$lib/campaign/campaigns/registry';
+import { deckCareerAccumulator } from '$lib/campaign/decks/deck-career';
+import { buildDeckHistory } from '$lib/campaign/decks/deck-history';
+import { parseDeckVersions, type DeckVersionSlots } from '$lib/campaign/decks/deck-versions';
+import { buildPlayOutcomes } from '$lib/campaign/outcomes/play-outcomes';
 import { buildRewards } from '$lib/campaign/rewards/rewards';
 import { standaloneKey } from '$lib/campaign/standalones/define';
 import { buildStandaloneBespoke } from '$lib/campaign/standalones/registry';
@@ -111,13 +115,6 @@ import {
 	type DeckRecord
 } from './document';
 import { ACCOUNT_SUBJECT } from './profile-cache';
-
-/** The ArkhamDB deck JSON fields read here. */
-interface AhdbSlots {
-	slots?: Record<string, number>;
-	ignoreDeckLimitSlots?: Record<string, number>;
-	meta?: string;
-}
 
 /** The one deck behind a card used exactly once. */
 type UsedOnceContext = Pick<UsedOnceEntry, 'investigator' | 'campaignId'>;
@@ -419,7 +416,13 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 	}
 	calendar.sort((a, b) => (a.date ?? Infinity) - (b.date ?? Infinity));
 
-	return { campaigns, calendar };
+	const playDates: Record<string, number | null> = {};
+	for (const c of allRecords(doc)) {
+		if (c.draft || !campaignInSubject(c, uids)) continue;
+		playDates[c.id] = c.finishDate ?? c.startDate ?? null;
+	}
+
+	return { campaigns, calendar, playDates };
 }
 
 function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegment {
@@ -466,7 +469,8 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 		rewards: buildRewards([...records, ...standalonePlays.map((p) => p.rec)]),
 		traumaTally: buildTraumaTally(records, mergeReturnTo),
 		bespoke: buildBespoke(records, { mergeReturnTo }),
-		specialInteractions: buildSpecialInteractions(records, mergeReturnTo)
+		specialInteractions: buildSpecialInteractions(records, mergeReturnTo),
+		playOutcomes: buildPlayOutcomes(records, mergeReturnTo)
 	};
 }
 
@@ -486,36 +490,6 @@ function cardClassTraitLookup(): CardLookup {
 	return cardLookupCache;
 }
 
-/** One deck version's in-play entries: main slots, then ignore-deck-limit slots (never side). */
-interface VersionSlots {
-	sequenceIndex: number;
-	entries: [CardCode, number][];
-	/** ArkhamDB deck meta, a JSON string of `{ cus_<code>: "optIdx|checked,…" }`. */
-	meta?: string;
-}
-
-/** Each version parsed once; unparsable versions are skipped. */
-function parseVersions(deck: DeckRecord): VersionSlots[] {
-	const out: VersionSlots[] = [];
-	for (const v of deck.versions) {
-		let ahdb: AhdbSlots;
-		try {
-			ahdb = JSON.parse(v.ahdbJson) as AhdbSlots;
-		} catch {
-			continue;
-		}
-		out.push({
-			sequenceIndex: v.sequenceIndex,
-			entries: [
-				...Object.entries(ahdb.slots ?? {}),
-				...Object.entries(ahdb.ignoreDeckLimitSlots ?? {})
-			],
-			meta: ahdb.meta
-		});
-	}
-	return out;
-}
-
 /** What a deck chain put in play across all its versions. */
 interface ChainFootprint {
 	inPlay: Set<CardCode>;
@@ -530,7 +504,7 @@ interface ChainFootprint {
 }
 
 function chainFootprint(
-	versions: VersionSlots[],
+	versions: DeckVersionSlots[],
 	insightCodes: Set<CardCode>,
 	cantripGroups: CardCode[][]
 ): ChainFootprint {
@@ -651,7 +625,7 @@ function spotlightAccumulator() {
 		}
 	];
 	return {
-		add(investigatorCode: CardCode, versions: VersionSlots[]): void {
+		add(investigatorCode: CardCode, versions: DeckVersionSlots[]): void {
 			for (const cat of categories) {
 				let best: { total: number; count: number; cards: Record<CardCode, number> } | null = null;
 				for (const v of versions) {
@@ -695,7 +669,7 @@ function customizableAccumulator() {
 	return {
 		add(
 			investigatorCode: CardCode,
-			versions: VersionSlots[],
+			versions: DeckVersionSlots[],
 			inPlay: Set<CardCode>,
 			date: number
 		): void {
@@ -770,8 +744,10 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 	const eligibility = eligibilityAccumulator();
 	const spotlight = spotlightAccumulator();
 	const customizable = customizableAccumulator();
+	const career = deckCareerAccumulator();
 	let totalDecks = 0;
 
+	const standaloneIds = new Set(doc.standalones.map((s) => s.id));
 	// A card played is a card played: standalone decks count too. A used-once context that
 	// lands on a standalone is dropped at assembly.
 	for (const c of allRecords(doc)) {
@@ -782,7 +758,7 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 			if (!deckInSubject(deck.ownerUid, uids)) continue;
 			totalDecks++;
 			const inv = deck.investigator.investigatorCode;
-			const versions = parseVersions(deck);
+			const versions = parseDeckVersions(deck);
 			const chain = chainFootprint(versions, insightCodes, cantripGroups);
 			if (Object.keys(chain.insightSlots).length) {
 				insightDecks.push({ inv, slots: chain.insightSlots, cantripMax: chain.cantripMax });
@@ -800,6 +776,16 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 			eligibility.add(inv, chain);
 			spotlight.add(inv, versions);
 			customizable.add(inv, versions, chain.inPlay, c.finishDate ?? c.startDate ?? 0);
+			career.add({
+				id: deck.id,
+				campaignId: c.id,
+				standalone: standaloneIds.has(c.id),
+				investigator: deck.investigator,
+				versions,
+				tableInvestigators: c.decks
+					.filter((other) => other !== deck)
+					.map((other) => other.investigator.investigatorCode)
+			});
 
 			const stat = invMap.get(inv) ?? { count: 0, options: new Set<string>() };
 			stat.count++;
@@ -828,7 +814,8 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 		totalDecks,
 		charismaTopDecks: spotlight.charismaTopDecks,
 		relicTopDecks: spotlight.relicTopDecks,
-		customizableUsage: customizable.result()
+		customizableUsage: customizable.result(),
+		...career.result()
 	};
 }
 
@@ -878,6 +865,11 @@ function metaSig(doc: DatabaseDocument, scope: ProfileScope): string {
 				logsToken(c)
 			].join('§')
 		);
+	}
+	// The standalone plays' dates feed `playDates`.
+	for (const s of doc.standalones) {
+		if (!campaignInSubject(s, uids)) continue;
+		parts.push(['SA', s.id, s.startDate, s.finishDate, s.draft].join('§'));
 	}
 	return hashString(parts.join('¶'));
 }
@@ -934,6 +926,8 @@ function cardsSig(doc: DatabaseDocument, uids: Set<string> | null): string {
 	const parts: string[] = [];
 	for (const c of allRecords(doc)) {
 		if (c.draft || !campaignInSubject(c, uids)) continue;
+		// Every deck of the campaign: the other investigators at the table are the subject's partners.
+		parts.push(c.decks.map((d) => d.investigator.investigatorCode).join(','));
 		for (const d of c.decks) {
 			if (!deckInSubject(d.ownerUid, uids)) continue;
 			const inv = d.investigator;
@@ -944,6 +938,8 @@ function cardsSig(doc: DatabaseDocument, uids: Set<string> | null): string {
 					d.id,
 					d.ownerUid ?? '',
 					inv.investigatorCode,
+					inv.alternateFrontCode ?? '',
+					inv.alternateBackCode ?? '',
 					inv.factionSelected ?? '',
 					inv.faction1 ?? '',
 					inv.faction2 ?? '',
@@ -1072,11 +1068,21 @@ export function assemblePayload(
 	settings: ProfileSettings,
 	subject: ProfileSubject
 ): ProfilePayload {
-	const { investigatorsByCampaign, usedOnceRaw, ...cards } = seg.cards;
+	const { investigatorsByCampaign, usedOnceRaw, decks, investigatorDecks, ...cards } = seg.cards;
+	const { playDates, ...meta } = seg.meta;
+	const { playOutcomes, ...logs } = seg.logs;
 	return {
-		...seg.meta,
-		...seg.logs,
+		...meta,
+		...logs,
 		...cards,
+		...buildDeckHistory({
+			decks,
+			investigatorDecks,
+			campaigns: seg.meta.campaigns,
+			playDates,
+			playOutcomes,
+			traumaEvents: seg.logs.traumaTally.events
+		}),
 		subject,
 		summary: buildProfileSummary(seg.logs, seg.cards),
 		traumaTally: {

@@ -131,6 +131,12 @@ function payload(): ProfilePayload {
 			specialInteractions: [],
 			investigators: [{ code: '09004', count: 1, options: ['guardian · 30 cards'] }],
 		cardUsage: { '01087': 1 }, usedOnce: {}, specialistUsage: {}, insightDecks: [], eligibilityInsights: {}, totalDecks: 1, charismaTopDecks: [], relicTopDecks: [], customizableUsage: {},
+		deckHistory: [], investigatorCareers: [], cardStats: {}, weaknessDraws: [], campaignCards: [], exiled: [],
+		deckCareer: {
+			decks: 0, investigators: 0, xp: 0, upgrades: 0, classes: [], years: [], archetypes: [],
+			record: { plays: { total: 0, byTier: {} }, wins: { total: 0, byTier: {} }, special: 0, losses: 0 },
+			totals: { lists: 0, size: 0, roles: [], types: [0, 0, 0], costs: [], levels: [], icons: [0, 0, 0, 0, 0] },
+		},
 		playedCardCodes: ['01087'],
 		settings: { v: 4, ownedProducts: null, trackedTiers: [], trackedCampaignGroups: [], hideUntrackedDifficultyAchievements: true, defaultArchiveDisplayInProfile: 'visible', panes: {} as never, campaigns: {}, standalones: {} },
 	};

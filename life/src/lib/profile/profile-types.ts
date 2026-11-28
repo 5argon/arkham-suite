@@ -14,6 +14,7 @@ import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
 import type { CampaignStandaloneUsage } from '$lib/campaign/outcomes/standalone-usage';
 import type { StandaloneArchiveStat } from '$lib/campaign/outcomes/standalone-archives';
 import type { TraumaTally } from '$lib/campaign/outcomes/trauma';
+import type { Tally } from '$lib/campaign/utils/tally';
 import type { BespokeBlobs } from '$lib/campaign/campaigns/registry';
 import type { RewardUnlock } from '$lib/campaign/rewards/rewards';
 import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
@@ -122,6 +123,177 @@ export interface CalendarEntry {
 	state: ClearState | null;
 }
 
+/** A card with how many deck chains count toward it. */
+export interface CardCount {
+	code: CardCode;
+	decks: number;
+}
+
+/** Sums over deck lists: what the decks hold, by role, type, cost, level and commit icon. */
+export interface DeckTotals {
+	/** Decks with a decklist. */
+	lists: number;
+	/** Player-card copies in the final lists (no permanents, weaknesses or signatures): the
+	 *  denominator of every share below. */
+	size: number;
+	/** Copies per play role, in `CARD_ROLES` order. A card with two roles counts under both. */
+	roles: number[];
+	/** Asset, event and skill copies. */
+	types: [number, number, number];
+	/** Copies by resource cost 0–5, the last bucket holding 5 and above; X-cost cards are left out. */
+	costs: number[];
+	/** Copies by card level 0–5. */
+	levels: number[];
+	/** Willpower, intellect, combat, agility and wild commit icons. */
+	icons: [number, number, number, number, number];
+}
+
+/** One deck chain the subject played, from its investigator and its versions. */
+export interface DeckEntry {
+	id: string;
+	campaignId: string;
+	/** A Standalone Archive's deck. */
+	standalone?: true;
+	/** The investigator's canonical printing: every reprint and parallel shares it. */
+	investigator: CardCode;
+	/** The printing played, when it is not the canonical one. */
+	printing?: CardCode;
+	/** The investigator's class. */
+	cls: string;
+	/** Which side was the parallel printing. */
+	parallel?: 'front' | 'back' | 'both';
+	/** The deckbuilding option chosen (Tony's second class, Mandy's deck size). */
+	options?: string;
+	/** The deck's own name. */
+	name: string;
+	/** Versions after the first. */
+	upgrades: number;
+	/** XP spent over every upgrade. */
+	xp: number;
+	/** Its final list's sums; `lists` is 0 for a deck recorded without a decklist. */
+	totals: DeckTotals;
+	/** Ids of the archetypes its final list meets. */
+	archetypes: string[];
+}
+
+/** How the subject's decks used one player card, keyed by its canonical printing. */
+export interface CardStat {
+	/** Deck chains that ran it in any version. */
+	decks: number;
+	/** Decks that bought it with XP: a levelled card missing from the first version. */
+	bought: number;
+	/** Decks that started with it and finished without it or a higher-level version of it. */
+	cut: number;
+	/** Decks whose investigator could include it. */
+	eligible: number;
+	/** Up to three investigators who ran it most, most first. */
+	investigators: CardCode[];
+}
+
+/** What one investigator's decks ran, keyed by the canonical printing. */
+export interface InvestigatorDecks {
+	code: CardCode;
+	/** Their most-included player cards, most first. */
+	cards: CardCount[];
+	/** The levelled cards their decks bought, most first. */
+	bought: CardCount[];
+	/** The basic weaknesses their decks drew, most first. */
+	weaknesses: CardCount[];
+	/** The investigators most often in the same campaign, most first. */
+	partners: CardCount[];
+}
+
+/** The outcome of a tracked campaign play. */
+export interface PlayOutcome {
+	state: ClearState | null;
+	tier: string;
+	family: string;
+}
+
+/** A deck joined with its campaign: the row of a deck history. */
+export interface DeckHistoryEntry extends DeckEntry {
+	/** The campaign's finish date, else its start date. */
+	date: number | null;
+	/** The campaign, when it is listed on the profile. */
+	campaign: { title: string; code: string; difficulty: string; playerCount: number | null } | null;
+	/** How the campaign ended; null when no ending is recorded or the play is not tracked. */
+	outcome: ClearState | null;
+	/** The difficulty of a play with an outcome. */
+	tier: string | null;
+	/** The resolution killed or drove insane every investigator of the play. */
+	fate: 'killed' | 'insane' | null;
+}
+
+/** Campaigns finished with a deck: `plays` counts those with a recorded ending, `wins` the clears;
+ *  both hover to their per-difficulty breakdown. */
+export interface PlayRecord {
+	plays: Tally;
+	wins: Tally;
+	/** Rival-faction endings: neither a clear nor a loss. */
+	special: number;
+	losses: number;
+}
+
+/** Everything the subject did with one investigator. */
+export interface InvestigatorCareer extends InvestigatorDecks {
+	cls: string;
+	decks: number;
+	record: PlayRecord;
+	xp: number;
+	upgrades: number;
+	firstPlayed: number | null;
+	lastPlayed: number | null;
+	killed: number;
+	insane: number;
+	/** The deckbuilding options played, sorted. */
+	options: string[];
+	/** Decks that used a parallel side. */
+	parallel: number;
+	/** The printings played, canonical first. */
+	printings: CardCode[];
+	totals: DeckTotals;
+	/** Archetypes its lists met, most first. */
+	archetypes: { id: string; decks: number }[];
+}
+
+/** The subject's decks of one investigator class. */
+export interface ClassCareer {
+	cls: string;
+	decks: number;
+	/** Distinct investigators played. */
+	investigators: number;
+	record: PlayRecord;
+	xp: number;
+	totals: DeckTotals;
+}
+
+/** A calendar year of decks. */
+export interface CareerYear {
+	year: number;
+	decks: number;
+	/** The investigators played that year, most played first. */
+	investigators: CardCode[];
+	/** Those played for the first time. */
+	debuts: CardCode[];
+}
+
+/** Lifetime sums over every deck. */
+export interface DeckCareer {
+	decks: number;
+	/** Distinct investigators played. */
+	investigators: number;
+	record: PlayRecord;
+	xp: number;
+	upgrades: number;
+	totals: DeckTotals;
+	/** In class order, classes without a deck left out. */
+	classes: ClassCareer[];
+	/** Oldest first; undated decks are left out. */
+	years: CareerYear[];
+	/** Archetypes the lists met, most first, each with up to three investigators. */
+	archetypes: { id: string; decks: number; investigators: CardCode[] }[];
+}
+
 /** An investigator's play count and the deckbuilding options chosen for it. */
 export interface InvestigatorStat {
 	code: CardCode;
@@ -152,6 +324,9 @@ export interface ProfileSummary {
 export interface MetaSegment {
 	campaigns: ProfileCampaign[];
 	calendar: CalendarEntry[];
+	/** Play id → its finish date, else its start date, for every campaign and standalone of the
+	 *  subject, listed or not. */
+	playDates: Record<string, number | null>;
 }
 
 /** Everything aggregated from the recorded logs and Extra inputs. */
@@ -176,6 +351,8 @@ export interface LogsSegment {
 	bespoke: BespokeBlobs;
 	/** Joined with each campaign's roster at assembly. */
 	specialInteractions: SpecialInteractionsPartial[];
+	/** Campaign id → how the play ended; joined with the decks at assembly. */
+	playOutcomes: Record<string, PlayOutcome>;
 }
 
 /** Everything read from the subject's decks — the expensive scan. */
@@ -197,15 +374,31 @@ export interface CardsSegment {
 	charismaTopDecks: DeckTopEntry[];
 	relicTopDecks: DeckTopEntry[];
 	customizableUsage: CustomizableUsage;
+	/** Every deck chain of the subject; joined with its campaign at assembly. */
+	decks: DeckEntry[];
+	/** Canonical card code → how the decks used it. */
+	cardStats: Record<CardCode, CardStat>;
+	investigatorDecks: InvestigatorDecks[];
+	/** Basic weaknesses drawn, most first. */
+	weaknessDraws: (CardCount & { investigators: CardCode[] })[];
+	/** Story assets and story weaknesses the decks picked up in campaigns, most first. */
+	campaignCards: CardCount[];
+	/** Cards exiled, by copies, most first. */
+	exiled: { code: CardCode; copies: number }[];
 }
 
 /** Everything a profile page renders. */
 export interface ProfilePayload
-	extends MetaSegment,
-		Omit<LogsSegment, 'specialInteractions'>,
-		Omit<CardsSegment, 'investigatorsByCampaign' | 'usedOnceRaw'> {
+	extends Omit<MetaSegment, 'playDates'>,
+		Omit<LogsSegment, 'specialInteractions' | 'playOutcomes'>,
+		Omit<CardsSegment, 'investigatorsByCampaign' | 'usedOnceRaw' | 'decks' | 'investigatorDecks'> {
 	subject: ProfileSubject;
 	summary: ProfileSummary;
+	/** Every deck with its campaign and outcome, newest first. */
+	deckHistory: DeckHistoryEntry[];
+	/** One entry per investigator played, most decks first. */
+	investigatorCareers: InvestigatorCareer[];
+	deckCareer: DeckCareer;
 	specialInteractions: CampaignSpecialInteractions[];
 	usedOnce: UsedOnceMap;
 	settings: ProfileSettings;
