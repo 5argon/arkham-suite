@@ -37,7 +37,10 @@ export interface AhdbCard {
   side_deck_requirements?: ObjectString;
   doom?: number;
   double_sided: boolean;
+  /** The printing this card duplicates, as the ArkhamDB API names it. */
   duplicate_of_code?: string;
+  /** The same link as the arkhamdb-json-data pack files name it. */
+  duplicate_of?: string;
   duplicate_of_name?: string;
   duplicated_by?: string[];
   encounter_code?: string;

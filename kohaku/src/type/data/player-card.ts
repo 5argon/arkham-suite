@@ -329,7 +329,7 @@ export function ahdbCardToCard(ahdbCard: AhdbCard): Card {
       doubleSided: ahdbCard.double_sided,
       dreaming: parseDreaming(ahdbCard.text),
       duplicates: ahdbCard.duplicated_by,
-      duplicateOf: ahdbCard.duplicate_of_code,
+      duplicateOf: ahdbCard.duplicate_of_code ?? ahdbCard.duplicate_of,
       encounterSet: ahdbCard.encounter_code
         ? utility.ahdb.encounterSetToEncounterSet(ahdbCard.encounter_code)
         : undefined,
