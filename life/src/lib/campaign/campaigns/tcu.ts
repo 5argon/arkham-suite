@@ -4,16 +4,16 @@ import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import type { EndingKind } from '../outcomes/clear-status';
 import type { CampaignRecord } from '../records/campaign-record';
 import {
-	countNotes,
 	noteKey,
 	readPlay,
+	tallyNotes,
 	tallyPlays,
 	tallyValueRows,
 	type Play
 } from '../records/play';
 import type { SignatureRuns } from '../utils/signature-runs';
 import { extentOf, type Tally } from '../utils/tally';
-import { defineCampaignBuilder, type CampaignBlobBase } from './define';
+import { defineCampaignBuilder, type CampaignBlobBase, type FinaleEnding } from './define';
 import {
 	reachedIndex,
 	signatureSideRuns,
@@ -53,11 +53,11 @@ const TCU_FATES = [
 
 /** Before the Black Throne's endings. Azathoth slumbering counts as the clean ending only without
  *  the Pipers or the Black Book, which are endings of their own. */
-const FINALE_ENDINGS: { id: keyof CampaignTcu['endings']; note: string; kind: EndingKind }[] = [
-	{ id: 'slumbersClean', note: 'azathoth_slumbers', kind: 'best' },
-	{ id: 'signedBlackBook', note: 'signed_the_black_book', kind: 'best' },
-	{ id: 'joinedPipers', note: 'lead_investigator_joins_pipers', kind: 'win' },
-	{ id: 'azathothDevoured', note: 'azathoth_devoured_the_universe', kind: 'loss' }
+const FINALE_ENDINGS: { id: string; note: string; kind: EndingKind; resolution: string }[] = [
+	{ id: 'clean', note: 'azathoth_slumbers', kind: 'best', resolution: 'R3' },
+	{ id: 'black_book', note: 'signed_the_black_book', kind: 'best', resolution: 'R4' },
+	{ id: 'pipers', note: 'lead_investigator_joins_pipers', kind: 'win', resolution: 'R2' },
+	{ id: 'devoured', note: 'azathoth_devoured_the_universe', kind: 'loss', resolution: 'R1' }
 ];
 
 function reachedEnding(p: Play, note: string): boolean {
@@ -166,11 +166,11 @@ export function pathWindsFromRecord(rec: CampaignRecord): string | null {
 export interface TcuMissingPerson {
 	code: string;
 	/** Plays that picked up their trail at At Death's Doorstep. */
-	trail: number;
+	trail: Tally;
 	/** How they were lost at the estate, reached fates only, in book order. */
-	fates: { fate: string; plays: number }[];
+	fates: { fate: string; plays: Tally }[];
 	/** Their standing when the veil parted at Union and Disillusion. */
-	union: { alive: number; dead: number };
+	union: { alive: Tally; dead: Tally };
 	any: boolean;
 }
 
@@ -187,10 +187,10 @@ export interface CampaignTcu extends CampaignBlobBase {
 	allegianceSources: SourceTally<AllegianceSide>[];
 	/** The Price of Progress. */
 	allegiance: {
-		deceivingLodge: number;
-		rescuedJosef: number;
-		josefAlive: number;
-		josefLostToMist: number;
+		deceivingLodge: Tally;
+		rescuedJosef: Tally;
+		josefAlive: Tally;
+		josefLostToMist: Tally;
 	};
 	missingPersons: TcuMissingPerson[];
 	/** The base mementos, then the Return-to ones found at least once. */
@@ -198,48 +198,44 @@ export interface CampaignTcu extends CampaignBlobBase {
 	/** Distinct mementos found. */
 	mementosCount: number;
 	witchingHour: {
-		acceptedFate: number;
-		rejectedFate: number;
-		spellBroken: number;
-		spellCast: number;
+		acceptedFate: Tally;
+		rejectedFate: Tally;
+		spellBroken: Tally;
+		spellCast: Tally;
 	};
 	/** `neverSeenAgain`: the party was lost and a fresh one carries on. */
-	atDeathsDoorstep: { escaped: number; learnedNothing: number; neverSeenAgain: number };
+	atDeathsDoorstep: { escaped: Tally; learnedNothing: Tally; neverSeenAgain: Tally };
 	/** Most pieces of evidence left behind in one play (the prologue count). */
 	evidenceMax: number | null;
-	secretName: { toldLodge: number; hidCoven: number };
+	secretName: { toldLodge: Tally; hidCoven: Tally };
 	wagesOfSin: {
 		/** Heretics released in one play, ascending. */
 		hereticsReleased: { released: number; plays: Tally }[];
 		hereticsReleasedMax: number | null;
-		survivedWatcher: number;
+		survivedWatcher: Tally;
 	};
-	forTheGreaterGood: { openedPuzzleBox: number; guardianEmerged: number; guardianDefeated: number };
-	innerCircle: { inducted: number; keptHidden: number };
+	forTheGreaterGood: { openedPuzzleBox: Tally; guardianEmerged: Tally; guardianDefeated: Tally };
+	innerCircle: { inducted: Tally; keptHidden: Tally };
 	union: {
-		sidedLodge: number;
-		sidedCoven: number;
-		lodgeTrueWork: number;
-		sanfordPossesses: number;
-		anettePossessed: number;
+		sidedLodge: Tally;
+		sidedCoven: Tally;
+		lodgeTrueWork: Tally;
+		sanfordPossesses: Tally;
+		anettePossessed: Tally;
 		/** The four missing persons' standing, summed across plays. */
 		survivors: { alive: number; dead: number };
 	};
 	clutchesOfChaos: {
-		askedAnette: number;
-		arrestedAnette: number;
-		anetteTaughtSpells: number;
-		askedSanford: number;
-		arrestedSanford: number;
-		assumedControl: number;
-		continuedAlone: number;
+		askedAnette: Tally;
+		arrestedAnette: Tally;
+		anetteTaughtSpells: Tally;
+		askedSanford: Tally;
+		arrestedSanford: Tally;
+		assumedControl: Tally;
+		continuedAlone: Tally;
 	};
-	endings: {
-		azathothDevoured: number;
-		joinedPipers: number;
-		signedBlackBook: number;
-		slumbersClean: number;
-	};
+	/** Before the Black Throne's endings, best first. */
+	endings: FinaleEnding[];
 }
 
 function mementoIds(code: string): string[] {
@@ -259,19 +255,19 @@ export const buildTcu = defineCampaignBuilder<CampaignTcu>('tcu', (plays) => {
 		const has = (p: Play, id: string) => p.has(`${code}.${id}`);
 		const fates = TCU_FATES.map((fate) => ({
 			fate,
-			plays: plays.filter((p) => has(p, fate)).length
-		})).filter((f) => f.plays);
+			plays: tallyPlays(plays, (p) => has(p, fate))
+		})).filter((f) => f.plays.total);
 		const union = {
-			alive: plays.filter((p) => has(p, 'alive')).length,
-			dead: plays.filter((p) => has(p, 'dead')).length
+			alive: tallyPlays(plays, (p) => has(p, 'alive')),
+			dead: tallyPlays(plays, (p) => has(p, 'dead'))
 		};
-		const trailed = plays.filter((p) => has(p, trail)).length;
+		const trailed = tallyPlays(plays, (p) => has(p, trail));
 		return {
 			code,
 			trail: trailed,
 			fates,
 			union,
-			any: !!(trailed || fates.length || union.alive || union.dead)
+			any: !!(trailed.total || fates.length || union.alive.total || union.dead.total)
 		};
 	});
 
@@ -284,9 +280,12 @@ export const buildTcu = defineCampaignBuilder<CampaignTcu>('tcu', (plays) => {
 		}))
 		.filter((m) => !m.returnTo || m.found.total);
 
-	const endings = Object.fromEntries(
-		FINALE_ENDINGS.map((e) => [e.id, plays.filter((p) => reachedEnding(p, e.note)).length])
-	) as CampaignTcu['endings'];
+	const endings = FINALE_ENDINGS.map(({ id, kind, note, resolution }): FinaleEnding => ({
+		id,
+		kind,
+		resolutions: [resolution],
+		tally: tallyPlays(plays, (p) => reachedEnding(p, note))
+	}));
 
 	return {
 		allegianceRuns: signatureSideRuns(
@@ -297,7 +296,7 @@ export const buildTcu = defineCampaignBuilder<CampaignTcu>('tcu', (plays) => {
 			in_the_clutches_of_chaos: (p) =>
 				reachedIndex(STORY_SCENARIOS, p) >= STORY_SCENARIOS.indexOf('in_the_clutches_of_chaos')
 		}),
-		allegiance: countNotes(plays, {
+		allegiance: tallyNotes(plays, {
 			deceivingLodge: 'deceiving_the_lodge',
 			rescuedJosef: 'rescued_josef',
 			josefAlive: 'josef_is_alive',
@@ -306,19 +305,19 @@ export const buildTcu = defineCampaignBuilder<CampaignTcu>('tcu', (plays) => {
 		missingPersons,
 		mementos,
 		mementosCount: mementos.filter((m) => m.found.total).length,
-		witchingHour: countNotes(plays, {
+		witchingHour: tallyNotes(plays, {
 			acceptedFate: 'accepted_fate',
 			rejectedFate: 'rejected_fate',
 			spellBroken: 'witches_spell_broken',
 			spellCast: 'witches_spell_cast'
 		}),
-		atDeathsDoorstep: countNotes(plays, {
+		atDeathsDoorstep: tallyNotes(plays, {
 			escaped: 'investigators_escaped_the_spectral_realm',
 			learnedNothing: 'learned_nothing_of_the_lodges_schemes',
 			neverSeenAgain: 'never_seen_again'
 		}),
 		evidenceMax: extentOf(plays.map((p) => p.count('pieces_of_evidence'))).max,
-		secretName: countNotes(plays, {
+		secretName: tallyNotes(plays, {
 			toldLodge: 'told_lodge_about_coven',
 			hidCoven: 'hid_knowledge_of_coven'
 		}),
@@ -327,19 +326,19 @@ export const buildTcu = defineCampaignBuilder<CampaignTcu>('tcu', (plays) => {
 				({ value, tally }) => ({ released: value, plays: tally })
 			),
 			hereticsReleasedMax: extentOf(plays.map((p) => p.count('heretics_released'))).max,
-			survivedWatcher: plays.filter((p) => p.has('survived_the_watchers_embrace')).length
+			survivedWatcher: tallyPlays(plays, (p) => p.has('survived_the_watchers_embrace'))
 		},
-		forTheGreaterGood: countNotes(plays, {
+		forTheGreaterGood: tallyNotes(plays, {
 			openedPuzzleBox: 'discovered_how_to_open_the_puzzle_box',
 			guardianEmerged: 'guardian_of_the_trap_emerged',
 			guardianDefeated: 'guardian_of_the_trap_defeated'
 		}),
-		innerCircle: countNotes(plays, {
+		innerCircle: tallyNotes(plays, {
 			inducted: 'inducted_into_the_inner_circle',
 			keptHidden: 'kept_mementos_hidden'
 		}),
 		union: {
-			...countNotes(plays, {
+			...tallyNotes(plays, {
 				sidedLodge: 'sided_with_the_lodge',
 				sidedCoven: 'sided_with_the_coven',
 				lodgeTrueWork: 'true_work_of_silver_twilight_lodge_has_begun',
@@ -347,11 +346,11 @@ export const buildTcu = defineCampaignBuilder<CampaignTcu>('tcu', (plays) => {
 				anettePossessed: 'anette_mason_is_possessed_by_evil'
 			}),
 			survivors: {
-				alive: missingPersons.reduce((n, m) => n + m.union.alive, 0),
-				dead: missingPersons.reduce((n, m) => n + m.union.dead, 0)
+				alive: missingPersons.reduce((n, m) => n + m.union.alive.total, 0),
+				dead: missingPersons.reduce((n, m) => n + m.union.dead.total, 0)
 			}
 		},
-		clutchesOfChaos: countNotes(plays, {
+		clutchesOfChaos: tallyNotes(plays, {
 			askedAnette: 'asked_anette_for_assistance',
 			arrestedAnette: 'arrested_anette',
 			anetteTaughtSpells: 'anette_taught_you_the_spells_of_old',

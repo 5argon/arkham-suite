@@ -13,18 +13,18 @@
 	const e = $derived(ptc?.echoes);
 	const rows = $derived([
 		[
-			{ value: e?.tookOnyx, label: m.campaign_ptc_echoes_took_onyx() },
-			{ value: e?.leftOnyx, label: m.campaign_ptc_echoes_left_onyx() }
+			{ tally: e?.tookOnyx, label: m.campaign_ptc_echoes_took_onyx() },
+			{ tally: e?.leftOnyx, label: m.campaign_ptc_echoes_left_onyx() }
 		],
 		[
-			{ value: e?.destroyedOathspeaker, label: m.campaign_ptc_echoes_oathspeaker() },
-			{ value: e?.followersFoundWay, label: m.campaign_ptc_echoes_followers() }
+			{ tally: e?.destroyedOathspeaker, label: m.campaign_ptc_echoes_oathspeaker() },
+			{ tally: e?.followersFoundWay, label: m.campaign_ptc_echoes_followers() }
 		]
 	]);
 	const byPlayers = $derived(
 		versionRows(ctx, { label: (n) => m.campaign_ptc_echoes_players_n({ count: Number(n) }) })
 	);
-	const hasData = $derived(rows.flat().some((s) => s.value) || hasVersionTable(ctx));
+	const hasData = $derived(rows.flat().some((s) => s.tally?.total) || hasVersionTable(ctx));
 </script>
 
 <PtcScenarioInfo blob={ptc} {ctx} empty={hasData ? null : m.campaign_ptc_echoes_empty()}>

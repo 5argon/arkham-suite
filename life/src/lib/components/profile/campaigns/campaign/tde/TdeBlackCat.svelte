@@ -20,24 +20,30 @@
 	const c = $derived(blob?.shared.blackCat);
 	const rows = $derived<Stat[][]>([
 		[
-			{ value: c?.withDreamQuest, label: m.campaign_tde_cat_with_dream_quest() },
-			{ value: c?.withWebOfDreams, label: m.campaign_tde_cat_with_web_of_dreams() },
-			...(c?.unresolved ? [{ value: c.unresolved, label: m.campaign_tde_cat_unresolved() }] : [])
+			{ tally: c?.withDreamQuest, label: m.campaign_tde_cat_with_dream_quest() },
+			{ tally: c?.withWebOfDreams, label: m.campaign_tde_cat_with_web_of_dreams() },
+			...(c?.unresolved.total
+				? [{ tally: c.unresolved, label: m.campaign_tde_cat_unresolved() }]
+				: [])
 		],
 		[
-			{ value: c?.abandoned, label: m.campaign_tde_cat_abandoned() },
-			{ value: c?.distrustful, label: m.campaign_tde_cat_distrustful() },
-			{ value: c?.onYourOwn, label: m.campaign_tde_cat_on_your_own() }
+			{ tally: c?.abandoned, label: m.campaign_tde_cat_abandoned() },
+			{ tally: c?.distrustful, label: m.campaign_tde_cat_distrustful() },
+			{ tally: c?.onYourOwn, label: m.campaign_tde_cat_on_your_own() }
 		],
 		[
-			{ value: c?.hadHunch, label: m.campaign_tde_cat_hunch() },
-			{ value: c?.searched, label: m.campaign_tde_cat_searched() }
+			{ tally: c?.hadHunch, label: m.campaign_tde_cat_hunch() },
+			{ tally: c?.searched, label: m.campaign_tde_cat_searched() }
 		]
 	]);
 	const trail = $derived(
-		(c?.trail ?? []).map((t) => ({ label: logText(t.family, t.note), hit: true, count: t.plays }))
+		(c?.trail ?? []).map((t) => ({
+			label: logText(t.family, t.note),
+			hit: true,
+			count: t.plays.total
+		}))
 	);
-	const hasData = $derived(trail.length > 0 || rows.some((r) => r.some((s) => s.value)));
+	const hasData = $derived(trail.length > 0 || rows.some((r) => r.some((s) => s.tally?.total)));
 </script>
 
 {#if hasData}

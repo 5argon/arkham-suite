@@ -23,7 +23,7 @@
 				of: glyphTotal,
 				label: m.campaign_tdc_scenario_glyphs_label()
 			};
-		return { value: tdc?.scenarios[scenario]?.[s.key] ?? 0, label: s.label() };
+		return { tally: tdc?.scenarios[scenario]?.[s.key], label: s.label() };
 	}
 	const rows = $derived(
 		(view?.groups ?? []).map((g) => ({ heading: g.heading?.(), stats: g.stats.map(stat) }))

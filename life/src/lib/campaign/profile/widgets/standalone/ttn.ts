@@ -1,15 +1,13 @@
-/** Traces to Nowhere's own widgets and its page layout. */
+/** Traces to Nowhere's own widget and its page layout. */
 import * as m from '$lib/paraglide/messages.js';
 import { standaloneKey } from '../../../standalones/define';
-import { full, split, standaloneWidgets } from '../../widget-def';
+import { standaloneWidgets } from '../../widget-def';
+import { standaloneLayout } from './layout';
+
+const KEY = standaloneKey('side', 'ttn');
 
 export default standaloneWidgets(
-	standaloneKey('side', 'ttn'),
+	KEY,
 	[{ id: 'ttnCulprit', label: m.standalone_ttn_culprit_title, scenario: 'ttn' }],
-	() => [
-		split('standaloneOverview', 'standaloneReward'),
-		full('ttnCulprit'),
-		split('standaloneSources', 'standaloneDeckXp'),
-		full('standalonePlays')
-	]
+	() => standaloneLayout(KEY, { halves: ['ttnCulprit'] })
 );

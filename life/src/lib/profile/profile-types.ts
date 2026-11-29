@@ -3,16 +3,11 @@
 import type { CardCode } from '@5argon/arkham-kohaku';
 import type { ProfileFamily } from '$lib/campaign/achievements/achievement-aggregate';
 import type {
-	CampaignCoverage,
-	CustomAchievement
-} from '$lib/campaign/achievements/custom-achievements';
-import type {
 	CampaignEndings,
 	WinLossRecord,
 	ClearGridRow,
 	ClearState
 } from '$lib/campaign/outcomes/clear-status';
-import type { CampaignCollections } from '$lib/campaign/stats/collections';
 import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
 import type { CampaignStandaloneUsage } from '$lib/campaign/outcomes/standalone-usage';
 import type { StandaloneArchiveStat } from '$lib/campaign/outcomes/standalone-archives';
@@ -117,8 +112,6 @@ export type CustomizableUsage = Record<CardCode, CustomizableCardUsage>;
 
 export interface ProfileAchievementsData {
 	families: ProfileFamily[];
-	custom: CustomAchievement[];
-	coverage: CampaignCoverage[];
 }
 
 export interface CalendarEntry {
@@ -369,7 +362,6 @@ export interface LogsSegment {
 	trueSoloClearGrid: ClearGridRow[];
 	winLossRecord: WinLossRecord[];
 	endings: CampaignEndings[];
-	collections: CampaignCollections[];
 	scenarios: CampaignScenarios[];
 	standaloneUsage: CampaignStandaloneUsage[];
 	standalones: StandaloneArchiveStat[];

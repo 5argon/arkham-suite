@@ -1,7 +1,7 @@
 /**
- * Lifetime official achievements (earned in any play) and the union state custom achievements
- * measure. A Return-to `shared` achievement, which campaign-data injects into the base campaign
- * under the same family and id, counts toward the base family.
+ * Lifetime official achievements (earned in any play). A Return-to `shared` achievement, which
+ * campaign-data injects into the base campaign under the same family and id, counts toward the
+ * base family.
  */
 import { byDifficulty } from '../utils/difficulty';
 import {
@@ -11,8 +11,7 @@ import {
 	isCleared,
 	type AchievementDef,
 	type CampaignLog,
-	type EnAchievement,
-	type RecordedCampaignState
+	type EnAchievement
 } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
 import { tierOf } from '../records/play';
@@ -139,48 +138,4 @@ export function aggregateOfficialTiered(
 		else byFamily.set(stats.family, [stats]);
 	}
 	return byFamily;
-}
-
-/** Several plays' recorded states merged: sets unioned, counts summed. */
-export interface AggregateState extends RecordedCampaignState {
-	recordedLogs: Set<string>;
-	logCounts: Record<string, number>;
-	recordedSectionItems: Record<string, Set<string>>;
-	finalChaosBag: Record<string, number>;
-}
-
-export function buildUnionState(records: CampaignRecord[]): AggregateState {
-	const recordedLogs = new Set<string>();
-	const logCounts: Record<string, number> = {};
-	const recordedSectionItems: Record<string, Set<string>> = {};
-	const finalChaosBag: Record<string, number> = {};
-	const partnerStatuses: Record<string, Record<string, Set<string>>> = {};
-
-	for (const rec of records) {
-		const s = rec.recorded;
-		for (const k of s.recordedLogs ?? []) recordedLogs.add(k);
-		for (const [k, n] of Object.entries(s.logCounts ?? {})) logCounts[k] = (logCounts[k] ?? 0) + n;
-		for (const [sec, set] of Object.entries(s.recordedSectionItems ?? {})) {
-			const target = (recordedSectionItems[sec] ??= new Set<string>());
-			for (const id of set) target.add(id);
-		}
-		for (const [t, n] of Object.entries(s.finalChaosBag ?? {}))
-			finalChaosBag[t] = (finalChaosBag[t] ?? 0) + n;
-		for (const [sec, partners] of Object.entries(s.partnerStatuses ?? {})) {
-			const tp = (partnerStatuses[sec] ??= {});
-			for (const [pid, statuses] of Object.entries(partners)) {
-				const ts = (tp[pid] ??= new Set<string>());
-				for (const st of statuses) ts.add(st);
-			}
-		}
-	}
-	return { recordedLogs, logCounts, recordedSectionItems, finalChaosBag, partnerStatuses };
-}
-
-/** Distinct recorded log keys in a section. */
-export function countLogsWithPrefix(state: AggregateState, sectionId: string): number {
-	const prefix = sectionId + '.';
-	let n = 0;
-	for (const k of state.recordedLogs) if (k.startsWith(prefix)) n++;
-	return n;
 }

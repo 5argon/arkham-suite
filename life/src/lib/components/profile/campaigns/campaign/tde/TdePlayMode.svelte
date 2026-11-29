@@ -15,10 +15,10 @@
 	empty={m.campaign_tde_mode_empty()}
 	rows={[
 		[
-			{ value: p?.interconnected, label: m.campaign_tde_mode_interconnected() },
-			{ value: p?.half, label: m.campaign_tde_mode_half() },
-			...(p?.unspecified
-				? [{ value: p.unspecified, label: m.campaign_tde_mode_unspecified() }]
+			{ tally: p?.interconnected, label: m.campaign_tde_mode_interconnected() },
+			{ tally: p?.half, label: m.campaign_tde_mode_half() },
+			...(p?.unspecified.total
+				? [{ tally: p.unspecified, label: m.campaign_tde_mode_unspecified() }]
 				: [])
 		]
 	]}

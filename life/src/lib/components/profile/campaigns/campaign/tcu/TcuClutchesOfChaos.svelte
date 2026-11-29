@@ -18,20 +18,20 @@
 				{
 					heading: m.campaign_tcu_clutches_anette_heading(),
 					stats: [
-						{ value: c?.askedAnette, label: m.campaign_tcu_clutches_asked_anette() },
-						{ value: c?.arrestedAnette, label: m.campaign_tcu_clutches_arrested_anette() },
-						{ value: c?.anetteTaughtSpells, label: m.campaign_tcu_clutches_taught() }
+						{ tally: c?.askedAnette, label: m.campaign_tcu_clutches_asked_anette() },
+						{ tally: c?.arrestedAnette, label: m.campaign_tcu_clutches_arrested_anette() },
+						{ tally: c?.anetteTaughtSpells, label: m.campaign_tcu_clutches_taught() }
 					]
 				},
 				{
 					heading: m.campaign_tcu_clutches_sanford_heading(),
 					stats: [
-						{ value: c?.askedSanford, label: m.campaign_tcu_clutches_asked_sanford() },
-						{ value: c?.arrestedSanford, label: m.campaign_tcu_clutches_arrested_sanford() },
-						{ value: c?.assumedControl, label: m.campaign_tcu_clutches_control() }
+						{ tally: c?.askedSanford, label: m.campaign_tcu_clutches_asked_sanford() },
+						{ tally: c?.arrestedSanford, label: m.campaign_tcu_clutches_arrested_sanford() },
+						{ tally: c?.assumedControl, label: m.campaign_tcu_clutches_control() }
 					]
 				},
-				[{ value: c?.continuedAlone, label: m.campaign_tcu_clutches_alone() }]
+				[{ tally: c?.continuedAlone, label: m.campaign_tcu_clutches_alone() }]
 			]}
 		/>
 	{/snippet}

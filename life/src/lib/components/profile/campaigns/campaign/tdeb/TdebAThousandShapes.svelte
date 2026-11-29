@@ -10,7 +10,7 @@
 	let { blob: tdeb, ctx }: CampaignWidgetProps<CampaignTdeb> = $props();
 
 	const r = $derived(tdeb?.shared.randolph);
-	const keys = $derived(tdeb?.shared.silverKey.obtained ?? 0);
+	const keys = $derived(tdeb?.shared.silverKey.obtained);
 </script>
 
 {#snippet numbers()}
@@ -20,13 +20,13 @@
 			{
 				heading: m.campaign_tdeb_shapes_descent_heading(),
 				stats: [
-					{ value: r?.survivedDescent, label: m.campaign_tdeb_shapes_survived() },
-					{ value: r?.diedDescent, label: m.campaign_tdeb_shapes_died() }
+					{ tally: r?.survivedDescent, label: m.campaign_tdeb_shapes_survived() },
+					{ tally: r?.diedDescent, label: m.campaign_tdeb_shapes_died() }
 				]
 			},
 			{
 				heading: m.campaign_tdeb_shapes_key_heading(),
-				stats: [{ value: keys, label: m.campaign_tdeb_shapes_key() }]
+				stats: [{ tally: keys, label: m.campaign_tdeb_shapes_key() }]
 			}
 		]}
 	/>
@@ -34,7 +34,7 @@
 
 <ScenarioInfo {ctx}>
 	{#snippet stats()}
-		{#if keys}
+		{#if keys?.total}
 			<ThumbStats>
 				{#snippet thumb()}<CardThumb code={SILVER_KEY_CODE} />{/snippet}
 				{@render numbers()}

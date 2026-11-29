@@ -162,6 +162,38 @@ describe('a draft feeds no statistic', () => {
 	});
 });
 
+describe('customizable upgrades follow the play dates', () => {
+	/** A deck that ran Hunter's Armor with its first option unlocked. */
+	const armored = () => [
+		{
+			sequenceIndex: 0,
+			ahdbJson: JSON.stringify({
+				slots: { '09021': 1 },
+				meta: JSON.stringify({ cus_09021: '0|1' })
+			})
+		}
+	];
+
+	it('a date edit reorders the most recent investigators without touching the cards signature', () => {
+		const doc = createEmptyDatabase({ name: 'Anna' });
+		const c1 = createCampaign(doc, { campaignCode: 'notz', title: 'C1' });
+		addDeck(doc, c1.id, { ownerUid: doc.owner.uid, investigator: '01001', versions: armored() });
+		const c2 = createCampaign(doc, { campaignCode: 'notz', title: 'C2' });
+		addDeck(doc, c2.id, { ownerUid: doc.owner.uid, investigator: '01002', versions: armored() });
+		updateRecordGeneral(doc, c1.id, { finishDate: 2_000 });
+		updateRecordGeneral(doc, c2.id, { finishDate: 1_000 });
+
+		const option = () =>
+			buildSubjectPayload(doc, ACCOUNT_SUBJECT).customizableUsage['09021'].options['0'];
+		expect(option()).toEqual({ count: 2, recent: ['01001', '01002'] });
+
+		const before = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		updateRecordGeneral(doc, c2.id, { finishDate: 3_000 });
+		expect(segmentSignatures(doc, ACCOUNT_SUBJECT).cards).toBe(before.cards);
+		expect(option()).toEqual({ count: 2, recent: ['01002', '01001'] });
+	});
+});
+
 describe('segment signatures (partial-recompute change detection)', () => {
 	it('a date-only edit changes meta + logs (per-play dates feed the logs widgets) but NOT cards', () => {
 		const { doc, c1 } = build();

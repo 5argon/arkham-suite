@@ -3,7 +3,13 @@ import { orderedDifficulties } from '../utils/difficulty';
 import type { Tally } from '../utils/tally';
 import { bumpTally, emptyTally, ensureTally } from '../utils/tally';
 import { bestPerTier, tallyNotes, tallyPlays, type Play } from '../records/play';
-import { defineCampaignBuilder, type CampaignBlobBase } from './define';
+import {
+	defineCampaignBuilder,
+	tallyFinaleEndings,
+	type CampaignBlobBase,
+	type FinaleEnding,
+	type FinaleEndingRule
+} from './define';
 
 /** The six unique Cultists of The Midnight Masks, in encounter order. */
 export const NOTZ_CULTISTS = ['01137', '01138', '01139', '01140', '01141', '01121b'] as const;
@@ -12,12 +18,13 @@ export const NOTZ_GHOUL_PRIEST_CODE = '01116';
 export const NOTZ_UMORDHOTH_CODE = '01157';
 
 const GHOUL_PRIEST_ALIVE = 'ghoul_priest_alive';
-const DEVOURER_ENDINGS = [
-	'umordhoth_repelled',
-	'ritual_broken',
-	'lita_sacrificed',
-	'arkham_succumbed'
-] as const;
+/** The Devourer Below's endings, best first. */
+const DEVOURER_ENDINGS: FinaleEndingRule[] = [
+	{ id: 'repelled', kind: 'best', resolutions: ['R2'], note: 'umordhoth_repelled' },
+	{ id: 'ritual', kind: 'win', resolutions: ['R1'], note: 'ritual_broken' },
+	{ id: 'sacrifice', kind: 'special', resolutions: ['R3'], note: 'lita_sacrificed' },
+	{ id: 'succumbed', kind: 'loss', resolutions: ['no_resolution'], note: 'arkham_succumbed' }
+];
 
 export interface NotzCultist {
 	caught: Tally;
@@ -57,10 +64,8 @@ export interface CampaignNotz extends CampaignBlobBase {
 		bestHaul: { tier: string; caught: number }[];
 	};
 	devourerBelow: {
-		umordhothRepelled: Tally;
-		ritualBroken: Tally;
-		litaSacrificed: Tally;
-		arkhamSuccumbed: Tally;
+		/** Best first. */
+		endings: FinaleEnding[];
 		/**
 		 * The cultists that got away from The Midnight Masks are shuffled into The Devourer Below's
 		 * encounter deck: the most and fewest of them in one play that reached the finale.
@@ -78,7 +83,7 @@ export interface CampaignNotz extends CampaignBlobBase {
 
 export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays) => {
 	const reachedGathering = (p: Play) => p.has('house_standing') || p.has('house_burned');
-	const reachedDevourer = (p: Play) => DEVOURER_ENDINGS.some((note) => p.has(note));
+	const reachedDevourer = (p: Play) => DEVOURER_ENDINGS.some((e) => !!e.note && p.has(e.note));
 	const ghoulCrossed = (p: Play) => p.crossed(GHOUL_PRIEST_ALIVE);
 
 	const perCultist: Record<string, NotzCultist> = {};
@@ -145,12 +150,7 @@ export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays) => 
 				.map((tier) => ({ tier, caught: bestByTier[tier] }))
 		},
 		devourerBelow: {
-			...tallyNotes(plays, {
-				umordhothRepelled: 'umordhoth_repelled',
-				ritualBroken: 'ritual_broken',
-				litaSacrificed: 'lita_sacrificed',
-				arkhamSuccumbed: 'arkham_succumbed'
-			}),
+			endings: tallyFinaleEndings(plays, DEVOURER_ENDINGS),
 			cultists: devourerCultists.length
 				? { most: Math.max(...devourerCultists), fewest: Math.min(...devourerCultists) }
 				: null

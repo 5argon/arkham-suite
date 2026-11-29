@@ -3,8 +3,9 @@
  * earned or forced, each challenge's own score, and The Meddling of Meowlathotep's starting district.
  */
 import { choiceNumber, pickedCards, tallyPlays, tallyValues, type Play } from '../../records/play';
-import { bumpTally, emptyTally, type Tally } from '../../utils/tally';
-import { defineStandalonePage } from '../define';
+import { scenarioMeta } from '../../utils/scenario-meta';
+import { bumpTally, emptyTally, extentOf, type Tally } from '../../utils/tally';
+import { defineStandalonePage, type StandalonePageBlob } from '../define';
 import type { StandaloneRules } from '../rules';
 
 /** A swap question and which of its options moves each card. */
@@ -36,8 +37,6 @@ export interface Challenge {
 	good: Swap;
 	/** Loss: must upgrade the weakness or downgrade the advanced signature. */
 	bad: Swap;
-	win: readonly string[];
-	loss: readonly string[];
 	/** The loss tile's face: the challenge's villain. */
 	villain?: string;
 	score?: ChallengeScore;
@@ -52,8 +51,6 @@ const CHALLENGE_LIST = [
 		weakness: ['01009', '90003'],
 		good: { id: 'daisy_good_swap', signature: 'tote_bag', weakness: 'necronomicon' },
 		bad: { id: 'daisy_bad_swap', signature: 'tote_bag', weakness: 'necronomicon' },
-		win: ['R1'],
-		loss: ['R2', 'no_resolution'],
 		villain: '90007',
 		score: { choice: 'ask_daisy_tomes', kind: 'number', max: 8 }
 	},
@@ -65,8 +62,6 @@ const CHALLENGE_LIST = [
 		weakness: ['01011', '90010'],
 		good: { id: 'skids_good_swap', signature: 'tote_bag', weakness: 'necronomicon' },
 		bad: { id: 'skids_bad_swap', signature: 'tote_bag', weakness: 'necronomicon' },
-		win: ['R1'],
-		loss: ['R2', 'no_resolution'],
 		villain: '90015',
 		score: {
 			choice: 'ask_act2_resources',
@@ -89,8 +84,6 @@ const CHALLENGE_LIST = [
 		weakness: ['01013', '90019'],
 		good: { id: 'agnes_good_swap', signature: 'heirloom', weakness: 'dark_memory' },
 		bad: { id: 'agnes_bad_swap', signature: 'heirloom', weakness: 'dark_memory' },
-		win: ['R1'],
-		loss: ['R2', 'no_resolution'],
 		villain: '90023',
 		score: { choice: 'ask_agnes_memories', kind: 'number', max: 9 }
 	},
@@ -102,8 +95,6 @@ const CHALLENGE_LIST = [
 		weakness: ['01007', '90031'],
 		good: { id: 'roland_good_swap', signature: 'gun', weakness: 'crime' },
 		bad: { id: 'roland_bad_swap', signature: 'tote_bag', weakness: 'necronomicon' },
-		win: ['R1', 'no_resolution'],
-		loss: ['R2'],
 		villain: '90033b',
 		score: {
 			choice: 'ask_cultist_enemies',
@@ -119,8 +110,6 @@ const CHALLENGE_LIST = [
 		weakness: ['01015', '90040'],
 		good: { id: 'wendy_good_swap', signature: 'amulet', weakness: 'abandoned' },
 		bad: { id: 'wendy_bad_swap', signature: 'amulet', weakness: 'abandoned' },
-		win: ['R1', 'no_resolution_resigned'],
-		loss: ['R2', 'no_resolution_defeated'],
 		villain: '90045a',
 		score: { choice: 'ask_victory_cards', kind: 'number', max: 12 }
 	},
@@ -132,8 +121,6 @@ const CHALLENGE_LIST = [
 		weakness: ['02013', '90051'],
 		good: { id: 'jim_good_swap', signature: 'trumpet', weakness: 'final' },
 		bad: { id: 'jim_bad_swap', signature: 'trumpet', weakness: 'final' },
-		win: ['R1'],
-		loss: ['R2', 'no_resolution_defeated'],
 		villain: '90057a'
 	},
 	{
@@ -144,8 +131,6 @@ const CHALLENGE_LIST = [
 		weakness: ['08009', '90064'],
 		good: { id: 'jack_good_swap', signature: 'gun', weakness: 'crime' },
 		bad: { id: 'jack_bad_swap', signature: 'tote_bag', weakness: 'necronomicon' },
-		win: ['R1'],
-		loss: ['no_resolution_defeated'],
 		score: { choice: 'earn_jack_xp', kind: 'number', max: 4 }
 	}
 ] as const satisfies readonly Challenge[];
@@ -154,18 +139,38 @@ export type ChallengeScenario = (typeof CHALLENGE_LIST)[number]['scenario'];
 
 export const CHALLENGES: readonly Challenge[] = CHALLENGE_LIST;
 
+/** A challenge's resolutions with this verdict in campaign-data's `resolutionOutcomes`, the
+ *  numbered ones first: the first is the chip its ending shows. */
+export function challengeResolutions(scenario: string, verdict: 'win' | 'loss'): string[] {
+	const meta = scenarioMeta('side', scenario);
+	const outcomes = meta?.resolutionOutcomes ?? {};
+	const numbered = (r: string) => /^R\d/.test(r);
+	const hit = (meta?.resolutions ?? []).filter((r) => outcomes[r] === verdict);
+	return [...hit.filter(numbered), ...hit.filter((r) => !numbered(r))];
+}
+
 export function challengeRules(c: Challenge): StandaloneRules {
 	return {
 		scenario: c.scenario,
 		prefix: c.prefix,
 		endings: [
-			{ id: 'won', kind: 'win', resolutions: [...c.win], code: c.investigator },
-			{ id: 'lost', kind: 'loss', resolutions: [...c.loss], code: c.villain }
+			{
+				id: 'won',
+				kind: 'win',
+				resolutions: challengeResolutions(c.scenario, 'win'),
+				code: c.investigator
+			},
+			{
+				id: 'lost',
+				kind: 'loss',
+				resolutions: challengeResolutions(c.scenario, 'loss'),
+				code: c.villain
+			}
 		]
 	};
 }
 
-export interface ChallengeBlob {
+export interface ChallengeBlob extends StandalonePageBlob {
 	swaps: {
 		signatureUpgraded: Tally;
 		weaknessDowngraded: Tally;
@@ -175,6 +180,8 @@ export interface ChallengeBlob {
 	};
 	/** Plays per score: the number, or the option's index in `score.options`. */
 	scores: Record<string, Tally>;
+	/** The highest score reached; null when no play recorded one. */
+	bestScore: number | null;
 }
 
 /** A challenge's score of one play, as a number or the option's position. */
@@ -196,7 +203,8 @@ export function buildChallenge(c: Challenge) {
 				weaknessUpgraded: tallyPlays(plays, (p) => answer(p, c.bad) === c.bad.weakness),
 				signatureDowngraded: tallyPlays(plays, (p) => answer(p, c.bad) === c.bad.signature)
 			},
-			scores: tallyValues(plays, (p) => challengeScore(p, c))
+			scores: tallyValues(plays, (p) => challengeScore(p, c)),
+			bestScore: extentOf(plays.map((p) => challengeScore(p, c))).max
 		};
 	});
 }
@@ -229,8 +237,13 @@ export const ENCORE_RULES: StandaloneRules = {
 	]
 };
 
-export const buildEncore = defineStandalonePage(ENCORE_RULES, (plays) => {
-	const upgrades: Record<string, { signature: Tally; weakness: Tally }> = {};
+export interface StandaloneEncore extends StandalonePageBlob {
+	/** By base investigator code: plays that upgraded their signature card or their weakness. */
+	upgrades: Record<string, { signature: Tally; weakness: Tally }>;
+}
+
+export const buildEncore = defineStandalonePage<StandaloneEncore>(ENCORE_RULES, (plays) => {
+	const upgrades: StandaloneEncore['upgrades'] = {};
 	for (const inv of ENCORE_INVESTIGATORS)
 		upgrades[inv.base] = { signature: emptyTally(), weakness: emptyTally() };
 	for (const p of plays) {
@@ -256,8 +269,13 @@ export const MOM_RULES: StandaloneRules = {
 	]
 };
 
-export const buildMeowlathotep = defineStandalonePage(MOM_RULES, (plays) => {
-	const districts = {} as Record<(typeof MOM_DISTRICTS)[number], { plays: Tally; won: Tally }>;
+export interface StandaloneMom extends StandalonePageBlob {
+	/** By starting district: plays that began there, and those the dog people won. */
+	districts: Record<(typeof MOM_DISTRICTS)[number], { plays: Tally; won: Tally }>;
+}
+
+export const buildMeowlathotep = defineStandalonePage<StandaloneMom>(MOM_RULES, (plays) => {
+	const districts = {} as StandaloneMom['districts'];
 	for (const d of MOM_DISTRICTS) {
 		const started = (p: Play) => p.choice(MOM, 'start_location') === d;
 		districts[d] = {

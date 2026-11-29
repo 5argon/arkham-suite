@@ -21,10 +21,10 @@
 		<StatNumbers
 			rows={[
 				[
-					{ value: a?.deceivingLodge, label: m.campaign_tcu_alleg_deceiving() },
-					{ value: a?.rescuedJosef, label: m.campaign_tcu_alleg_josef_rescued() },
-					{ value: a?.josefAlive, label: m.campaign_tcu_alleg_josef_alive() },
-					{ value: a?.josefLostToMist, label: m.campaign_tcu_alleg_josef_mist() }
+					{ tally: a?.deceivingLodge, label: m.campaign_tcu_alleg_deceiving() },
+					{ tally: a?.rescuedJosef, label: m.campaign_tcu_alleg_josef_rescued() },
+					{ tally: a?.josefAlive, label: m.campaign_tcu_alleg_josef_alive() },
+					{ tally: a?.josefLostToMist, label: m.campaign_tcu_alleg_josef_mist() }
 				]
 			]}
 		/>

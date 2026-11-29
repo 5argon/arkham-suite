@@ -4,9 +4,10 @@
 		FOF_DECK_OF_POSSIBILITIES_CODE,
 		FOF_DECK_TASKS,
 		FOF_ISAMARA_CODE,
-		FOF_ISAMARA_TASKS
+		FOF_ISAMARA_TASKS,
+		type StandaloneFof
 	} from '$lib/campaign/standalones/side/fortune-and-folly';
-	import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
+
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
 		ScoreTrack,
@@ -16,15 +17,9 @@
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	type Blob = NonNullable<StandaloneBlobs['side.fortune_and_folly_part_1']>;
-	let { blob }: CampaignWidgetProps<Blob> = $props();
+	let { blob }: CampaignWidgetProps<StandaloneFof> = $props();
 
-	const values = $derived(
-		Object.entries(blob?.tasks ?? {})
-			.filter(([, t]) => t.total > 0)
-			.map(([v]) => Number(v))
-	);
-	const best = $derived(values.length ? Math.max(...values) : null);
+	const best = $derived(blob?.bestTasks ?? null);
 </script>
 
 {#if best != null && blob}

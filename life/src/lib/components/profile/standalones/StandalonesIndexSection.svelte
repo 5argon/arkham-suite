@@ -13,7 +13,7 @@
 
 	const detail = (s: StandaloneArchiveStat): string =>
 		[
-			m.campaigns_plays({ count: s.plays }),
+			m.campaigns_plays({ count: s.plays.total }),
 			s.unwinnable ? '' : m.standalones_record({ won: s.won, lost: s.lost }),
 			s.bestWinTier ? m.standalones_best_win_tier({ tier: s.bestWinTier }) : ''
 		]

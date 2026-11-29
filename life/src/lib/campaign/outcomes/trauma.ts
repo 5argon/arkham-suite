@@ -32,7 +32,7 @@ export interface TraumaEvent {
 	result?: 'win' | 'lose' | 'mixed';
 	/** A win that still killed or maddened. */
 	pyrrhic: boolean;
-	difficulty: string;
+	tier: string;
 }
 
 export interface InvestigatorTrauma {
@@ -63,7 +63,7 @@ export function buildTraumaTally(records: CampaignRecord[], mergeReturnTo = true
 		if (!log) continue;
 		const family = familyOf(log);
 		const families = contributingFamilies(log, mergeReturnTo);
-		const difficulty = tierOf(rec);
+		const tier = tierOf(rec);
 		const byKey = new Map(
 			resolutionTraumaEffects(log).map((e) => [`${e.scenario}.${e.resolution}`, e.effect])
 		);
@@ -112,7 +112,7 @@ export function buildTraumaTally(records: CampaignRecord[], mergeReturnTo = true
 				allInsane,
 				result: effect.result,
 				pyrrhic: effect.result === 'win' && (killedG || insaneG),
-				difficulty
+				tier
 			});
 		}
 	}

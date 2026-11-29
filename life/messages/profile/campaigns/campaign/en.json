@@ -2,21 +2,12 @@
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"campaign_detail_head_fallback": "Campaign",
 	"campaign_detail_not_played": "You haven't played that campaign, or it isn't recognized.",
-	"campaign_achievements_earned_in_plays": [
-		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "Earned in {count} play",
-				"countPlural=other": "Earned in {count} plays"
-			}
-		}
-	],
 	"campaign_achievements_earned_on": "Earned on {tiers}",
 	"campaign_chips_total": "Total {count}",
 	"campaign_chips_total_breakdown": "Total {count} ({breakdown})",
 	"campaign_resolution_coverage_summary": "<b>{visited}</b> / {total} resolutions seen across your plays.",
 	"campaign_count_of": "{shown}/{total}",
+	"campaign_endings_heading": "Endings",
 	"campaign_resolution_coverage_col_scenario": "Scenario",
 	"campaign_resolution_coverage_col_resolutions": "Resolutions",
 	"campaign_xp_breakdown_entry": "{tier} {xp} XP",
@@ -43,8 +34,8 @@
 	"campaign_scenario_verdict_failure": "Failure",
 	"campaign_version_version": "Version",
 	"campaign_version_plays": "Plays",
-	"campaign_version_xp": "VP Highscore",
-	"campaign_version_exp": "XP Highscore",
+	"campaign_version_vp_highscore": "VP Highscore",
+	"campaign_version_xp_highscore": "XP Highscore",
 	"campaign_summary_state_cleared": "Cleared",
 	"campaign_summary_state_special": "Special",
 	"campaign_summary_state_attempted": "Attempted",

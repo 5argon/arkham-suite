@@ -24,25 +24,25 @@
 	const rungs = $derived<Rung[]>(
 		[
 			{
-				count: c?.backfiredSpectacularly ?? 0,
+				count: c?.backfiredSpectacularly.total ?? 0,
 				label: m.campaign_tfa_archives_tier_spectacular(),
 				tip: m.campaign_tfa_archives_tip_spectacular,
 				tint: ACCENT.bad
 			},
 			{
-				count: c?.backfired ?? 0,
+				count: c?.backfired.total ?? 0,
 				label: m.campaign_tfa_archives_tier_backfired(),
 				tip: m.campaign_tfa_archives_tip_backfired,
 				tint: ACCENT.caution
 			},
 			{
-				count: c?.successful ?? 0,
+				count: c?.successful.total ?? 0,
 				label: m.campaign_tfa_archives_tier_successful(),
 				tip: m.campaign_tfa_archives_tip_successful,
 				tint: 'text-lime-600 dark:text-lime-400'
 			},
 			{
-				count: c?.perfected ?? 0,
+				count: c?.perfected.total ?? 0,
 				label: m.campaign_tfa_archives_tier_perfected(),
 				tip: m.campaign_tfa_archives_tip_perfected,
 				tint: ACCENT.good
@@ -84,9 +84,9 @@
 				{
 					heading: m.campaign_tfa_archives_captivity_heading(),
 					stats: [
-						{ value: c?.cooperated, label: m.campaign_tfa_archives_cooperated() },
-						{ value: c?.resisted, label: m.campaign_tfa_archives_resisted() },
-						{ value: c?.memoriesExpunged, label: m.campaign_tfa_archives_expunged() }
+						{ tally: c?.cooperated, label: m.campaign_tfa_archives_cooperated() },
+						{ tally: c?.resisted, label: m.campaign_tfa_archives_resisted() },
+						{ tally: c?.memoriesExpunged, label: m.campaign_tfa_archives_expunged() }
 					]
 				},
 				{

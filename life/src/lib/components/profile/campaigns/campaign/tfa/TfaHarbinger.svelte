@@ -27,7 +27,7 @@
 		{
 			stats: [
 				{ value: h?.final.max, label: m.campaign_tfa_harbinger_final() },
-				{ value: h?.neverDamaged, label: m.campaign_tfa_harbinger_unharmed() }
+				{ tally: h?.neverDamaged, label: m.campaign_tfa_harbinger_unharmed() }
 			]
 		}
 	]);

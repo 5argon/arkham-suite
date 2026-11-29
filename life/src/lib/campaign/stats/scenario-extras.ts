@@ -55,8 +55,3 @@ export function choicesForStandalone(standalone: string): ScenarioChoiceDef[] {
 	const log = getCampaignLog('side');
 	return log ? choicesForScenario(log, standalone) : [];
 }
-
-/** One choice's label; its id when it has none. */
-export function choiceLabel(log: CampaignLog, scenario: string, choiceId: string): string {
-	return log.en.scenarioChoices?.[`${scenario}.${choiceId}`]?.label ?? choiceId;
-}

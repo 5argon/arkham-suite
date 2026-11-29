@@ -18,9 +18,9 @@
 			empty={m.campaign_eote_fatal_empty()}
 			rows={[
 				[
-					{ value: runs?.once, label: m.campaign_eote_fatal_played_once() },
-					{ value: runs?.twice, label: m.campaign_eote_fatal_played_twice() },
-					{ value: runs?.thrice, label: m.campaign_eote_fatal_played_thrice() }
+					{ tally: runs?.once, label: m.campaign_eote_fatal_played_once() },
+					{ tally: runs?.twice, label: m.campaign_eote_fatal_played_twice() },
+					{ tally: runs?.thrice, label: m.campaign_eote_fatal_played_thrice() }
 				],
 				[
 					{ value: banished?.max, label: m.campaign_eote_fatal_most_banished() },

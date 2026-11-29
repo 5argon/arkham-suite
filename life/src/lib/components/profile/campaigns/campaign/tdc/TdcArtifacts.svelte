@@ -9,22 +9,21 @@
 		WidgetEmpty,
 		type LitTile
 	} from '$lib/components/profile/_primitives';
-	import { nTimes } from '$lib/campaign/utils/difficulty';
+	import { nTimes, tallyDetail } from '$lib/campaign/utils/difficulty';
 	import * as m from '$lib/paraglide/messages.js';
-	import { countDetail } from '../tile-detail';
 
 	let { blob: tdc }: CampaignWidgetProps<CampaignTdc> = $props();
 
 	const tiles = $derived<LitTile[]>(
 		TDC_ARTIFACTS.map((id) => {
-			const count = tdc?.artifacts.earned[id] ?? 0;
-			const kept = tdc?.artifacts.kept[id] ?? 0;
+			const earned = tdc?.artifacts.earned[id];
+			const kept = tdc?.artifacts.kept[id]?.total ?? 0;
 			return {
 				id,
 				code: TDC_ARTIFACT_CODES[id],
 				label: logText('tdc', `artifacts_earned.${id}`),
-				count,
-				detail: countDetail(count, m.campaign_tdc_artifact_not_yet, (times) =>
+				count: earned?.total ?? 0,
+				detail: tallyDetail(earned, m.campaign_tdc_artifact_not_yet, (times) =>
 					kept
 						? m.campaign_tdc_artifact_earned_kept({ times, kept: nTimes(kept) })
 						: m.campaign_tdc_artifact_earned({ times })
@@ -41,7 +40,7 @@
 			rows={[
 				[
 					{
-						value: tdc.artifacts.allSix,
+						tally: tdc.artifacts.allSix,
 						label: m.campaign_tdc_artifacts_all({ total: TDC_ARTIFACTS.length })
 					}
 				]

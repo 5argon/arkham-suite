@@ -18,15 +18,15 @@
 				{
 					heading: m.campaign_tcu_witch_fate_heading(),
 					stats: [
-						{ value: w?.acceptedFate, label: m.campaign_tcu_witch_accepted() },
-						{ value: w?.rejectedFate, label: m.campaign_tcu_witch_rejected() }
+						{ tally: w?.acceptedFate, label: m.campaign_tcu_witch_accepted() },
+						{ tally: w?.rejectedFate, label: m.campaign_tcu_witch_rejected() }
 					]
 				},
 				{
 					heading: m.campaign_tcu_witch_spell_heading(),
 					stats: [
-						{ value: w?.spellBroken, label: m.campaign_tcu_witch_broken() },
-						{ value: w?.spellCast, label: m.campaign_tcu_witch_cast() }
+						{ tally: w?.spellBroken, label: m.campaign_tcu_witch_broken() },
+						{ tally: w?.spellCast, label: m.campaign_tcu_witch_cast() }
 					]
 				}
 			]}

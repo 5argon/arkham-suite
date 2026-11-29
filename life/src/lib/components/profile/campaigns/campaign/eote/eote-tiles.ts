@@ -1,6 +1,7 @@
 import { entryLabel, itemLabel, loadCampaignLog } from '$lib/campaign/records/campaign-log-source';
+import { tallyDetail } from '$lib/campaign/utils/difficulty';
+import type { Tally } from '$lib/campaign/utils/tally';
 import type { LitTile } from '$lib/components/profile/_primitives';
-import { countDetail } from '../tile-detail';
 
 const log = loadCampaignLog('eoe');
 
@@ -11,16 +12,16 @@ export const teamLabel = (id: string) => (log ? itemLabel(log, id) : id);
 export const entryText = (section: string) => (id: string) =>
 	log ? entryLabel(log, `${section}.${id}`) : id;
 
-/** One card tile per entry, lit by its count; `label` defaults to the card name. */
+/** One card tile per entry, lit by its plays; `label` defaults to the card name. */
 export function litTiles(
 	cards: readonly { id: string; code: string }[],
-	counts: Record<string, number> | undefined,
-	detail: (count: number) => string,
+	plays: Record<string, Tally> | undefined,
+	detail: (plays: Tally | undefined) => string,
 	label?: (id: string) => string
 ): LitTile[] {
 	return cards.map(({ id, code }) => {
-		const count = counts?.[id] ?? 0;
-		return { id, code, label: label?.(id), count, detail: detail(count) };
+		const t = plays?.[id];
+		return { id, code, label: label?.(id), count: t?.total ?? 0, detail: detail(t) };
 	});
 }
 
@@ -28,6 +29,6 @@ export function litTiles(
 export function timesDetail(
 	some: (inputs: { times: string }) => string,
 	none: () => string
-): (count: number) => string {
-	return (count) => countDetail(count, none, (times) => some({ times }));
+): (plays: Tally | undefined) => string {
+	return (plays) => tallyDetail(plays, none, (times) => some({ times }));
 }

@@ -24,6 +24,7 @@ import type { CampaignRecord } from '../../records/campaign-record';
 import { noteKey } from '../../records/play';
 import { capitalizeFirst } from '../../utils/entry-text';
 import { campaignScenarioSet } from '../../utils/standalone-scenarios';
+import * as m from '$lib/paraglide/messages.js';
 import { congressVersionForJudgment } from './rules';
 
 const TSK = 'tskc';
@@ -281,7 +282,7 @@ export function versionTableLabel(scenarioId: string, versionId: string): string
 	const versions = scenarioReference(scenarioId)?.versions ?? [];
 	const i = versions.findIndex((v) => v.id === versionId);
 	if (i < 0) return null;
-	const short = `v.${toRoman(i + 1)}`;
+	const short = m.campaign_tsk_version_short({ version: toRoman(i + 1) });
 	const desc = versions[i].label.replace(/^Version\s+[IVXLCDM\d]+\s*[–-]?\s*/i, '').trim();
 	return desc ? `${short} – ${desc}` : short;
 }
@@ -311,15 +312,15 @@ export function routeStepInfo(step: {
 	let badge: string | undefined;
 	let tierLabel = '';
 	if (step.finaleVersion) {
-		badge = `v.${step.finaleVersion}`;
-		tierLabel = `Version ${step.finaleVersion}`;
+		badge = m.campaign_tsk_version_short({ version: step.finaleVersion });
+		tierLabel = m.campaign_tsk_version_full({ version: step.finaleVersion });
 	} else if (step.version && ref) {
 		const i = ref.versions.findIndex((v) => v.id === step.version);
-		if (i >= 0) badge = `v.${toRoman(i + 1)}`;
+		if (i >= 0) badge = m.campaign_tsk_version_short({ version: toRoman(i + 1) });
 		tierLabel = ref.versions[i]?.label ?? '';
 	} else if (step.level && ref) {
 		const i = ref.levels.findIndex((l) => l.id === step.level);
-		if (i >= 0) badge = `Lv.${i + 1}/${ref.levels.length}`;
+		if (i >= 0) badge = m.campaign_tsk_level_short({ level: i + 1, total: ref.levels.length });
 		tierLabel = ref.levels[i]?.label ?? '';
 	}
 	return {

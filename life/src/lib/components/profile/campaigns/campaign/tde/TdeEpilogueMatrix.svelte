@@ -9,10 +9,14 @@
 	} from '$lib/campaign/campaigns/tde-shared';
 	import type { CampaignTdea } from '$lib/campaign/campaigns/tdea';
 	import type { CampaignTdeb } from '$lib/campaign/campaigns/tdeb';
+	import { tallyDetail } from '$lib/campaign/utils/difficulty';
+	import type { Tally } from '$lib/campaign/utils/tally';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
+		COUNT_BADGE,
 		HoverTip,
 		HoverTipState,
+		SectionLabel,
 		StatNumbers,
 		WidgetEmpty
 	} from '$lib/components/profile/_primitives';
@@ -45,49 +49,43 @@
 		loss: m.campaign_tde_matrix_loss
 	};
 
-	const cellDetail = (verdict: EpilogueVerdict, count: number) =>
-		`${VERDICT_LABEL[verdict]()}${count > 0 ? ` · ×${count}` : ''}`;
+	const cellDetail = (verdict: EpilogueVerdict, plays: Tally | undefined) =>
+		tallyDetail(plays, VERDICT_LABEL[verdict], (times) => `${VERDICT_LABEL[verdict]()} · ${times}`);
 
 	const tip = new HoverTipState();
 </script>
 
-{#if mx && mx.resolved + mx.awaitingLinked > 0}
+{#if mx && mx.resolved.total + mx.awaitingLinked.total > 0}
 	<div class="@container space-y-4">
 		<div class="mx-auto grid w-fit grid-cols-[auto_repeat(4,minmax(0,1fr))] gap-1 text-center">
 			<div></div>
 			{#each TDE_MATRIX_COLS as col (col)}
-				<div
-					class="text-primary-500 px-1 pb-1 text-[0.65rem] leading-tight font-medium @lg:text-xs"
-				>
-					{COL_LABEL[col]()}
+				<div class="px-1 leading-tight">
+					<SectionLabel align="center">{COL_LABEL[col]()}</SectionLabel>
 				</div>
 			{/each}
 			{#each TDE_MATRIX_ROWS as row, ri (row)}
-				<div
-					class="text-primary-500 flex items-center pr-1 text-right text-[0.65rem] leading-tight font-medium @lg:text-xs"
-				>
-					{ROW_LABEL[row]()}
+				<div class="flex items-center justify-end pr-1 text-right leading-tight [&>p]:mb-0">
+					<SectionLabel>{ROW_LABEL[row]()}</SectionLabel>
 				</div>
 				{#each TDE_MATRIX_COLS as col, ci (col)}
 					{@const n = epilogueNumber(ri, ci)}
 					{@const verdict = epilogueVerdict(n)}
-					{@const count = mx.cells[n] ?? 0}
+					{@const plays = mx.cells[n]}
+					{@const count = plays?.total ?? 0}
 					<div
 						role="img"
-						aria-label="{m.campaign_tde_matrix_cell({ n })} — {cellDetail(verdict, count)}"
+						aria-label="{m.campaign_tde_matrix_cell({ n })} — {cellDetail(verdict, plays)}"
 						class="relative flex aspect-square cursor-default items-center justify-center rounded text-sm font-bold tabular-nums {VERDICT_CLS[
 							verdict
 						]} {count > 0 ? 'ring-2' : 'opacity-30'}"
 						onmouseenter={(e) =>
-							tip.show(m.campaign_tde_matrix_cell({ n }), cellDetail(verdict, count), e)}
+							tip.show(m.campaign_tde_matrix_cell({ n }), cellDetail(verdict, plays), e)}
 						onmouseleave={tip.hide}
 					>
 						{n}
 						{#if count > 0}
-							<span
-								class="bg-primary-700 absolute -top-1 -right-1 rounded-full px-1.5 py-0.5 text-[0.65rem] font-bold text-white"
-								>{count}</span
-							>
+							<span class="{COUNT_BADGE} absolute -top-1 -right-1">{count}</span>
 						{/if}
 					</div>
 				{/each}
@@ -96,8 +94,8 @@
 		<StatNumbers
 			rows={[
 				[
-					{ value: mx.awaitingLinked, label: m.campaign_tde_matrix_awaiting() },
-					{ value: mx.killedByCats, label: m.campaign_tde_matrix_cats() }
+					{ tally: mx.awaitingLinked, label: m.campaign_tde_matrix_awaiting() },
+					{ tally: mx.killedByCats, label: m.campaign_tde_matrix_cats() }
 				]
 			]}
 		/>

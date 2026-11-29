@@ -1,6 +1,6 @@
 <!-- @component The Midwinter Gala's score to beat: the best score and each play's bonus-experience band. -->
 <script lang="ts">
-	import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
+	import type { StandaloneMwg } from '$lib/campaign/standalones/side/midwinter-gala';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
 		ScoreTrack,
@@ -10,8 +10,7 @@
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	type Blob = NonNullable<StandaloneBlobs['side.the_midwinter_gala']>;
-	let { blob }: CampaignWidgetProps<Blob> = $props();
+	let { blob }: CampaignWidgetProps<StandaloneMwg> = $props();
 
 	const band = (v: number) => (v === 0 ? '<10' : `${v * 10}+`);
 </script>

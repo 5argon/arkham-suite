@@ -1,7 +1,7 @@
 <!-- @component Murder at the Excelsior Hotel: which of the ten True Culprits each play uncovered, by its two Lead assets, and which were solved. -->
 <script lang="ts">
-	import { MEH_CULPRITS } from '$lib/campaign/standalones/side/excelsior';
-	import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
+	import { MEH_CULPRITS, type StandaloneMeh } from '$lib/campaign/standalones/side/excelsior';
+
 	import { cardByCode } from '$lib/card-data';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
@@ -12,8 +12,7 @@
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	type Blob = NonNullable<StandaloneBlobs['side.murder_at_the_excelsior_hotel']>;
-	let { blob }: CampaignWidgetProps<Blob> = $props();
+	let { blob }: CampaignWidgetProps<StandaloneMeh> = $props();
 
 	const tiles = $derived<LitTile[]>(
 		MEH_CULPRITS.map((c) => {
@@ -32,10 +31,8 @@
 			};
 		})
 	);
-	const uncovered = $derived(tiles.filter((t) => t.count > 0).length);
-	const solved = $derived(
-		MEH_CULPRITS.filter((c) => (blob?.culprits[c.id].solved.total ?? 0) > 0).length
-	);
+	const uncovered = $derived(blob?.uncovered ?? 0);
+	const solved = $derived(blob?.solved ?? 0);
 </script>
 
 {#if uncovered}

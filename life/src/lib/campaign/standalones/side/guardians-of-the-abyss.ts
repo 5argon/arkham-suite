@@ -1,6 +1,7 @@
 /** Guardians of the Abyss: The Eternal Slumber's judgment of Neith and the dreamers left in the Abyss, and The Night's Usurper's fate of Xzharah. */
 import { tallyValues } from '../../records/play';
-import { defineStandalonePage } from '../define';
+import { extentOf, type Extent, type Tally } from '../../utils/tally';
+import { defineStandalonePage, type StandalonePageBlob } from '../define';
 import type { StandaloneRules } from '../rules';
 
 const TES = 'the_eternal_slumber';
@@ -38,9 +39,16 @@ export const TES_RULES: StandaloneRules = {
 	]
 };
 
-export const buildEternalSlumber = defineStandalonePage(TES_RULES, (plays) => ({
+export interface StandaloneTes extends StandalonePageBlob {
 	/** Plays per Strength of the Abyss at the end (lower is better). */
-	dreamers: tallyValues(plays, (p) => p.count('tes_dreamers_in_the_abyss'))
+	dreamers: Record<string, Tally>;
+	/** The highest and lowest Strength of the Abyss a play ended with. */
+	dreamersExtent: Extent;
+}
+
+export const buildEternalSlumber = defineStandalonePage<StandaloneTes>(TES_RULES, (plays) => ({
+	dreamers: tallyValues(plays, (p) => p.count('tes_dreamers_in_the_abyss')),
+	dreamersExtent: extentOf(plays.map((p) => p.count('tes_dreamers_in_the_abyss')))
 }));
 
 export const TNU_RULES: StandaloneRules = {

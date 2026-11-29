@@ -1,7 +1,8 @@
 /** Traces to Nowhere: who was behind the abductions and how the case ended. */
-import { tallyPlays, type Play } from '../records/play';
+import { tallyPlays } from '../records/play';
 import type { Tally } from '../utils/tally';
-import { defineStandaloneBuilder, type StandaloneBlobBase } from './define';
+import { defineStandalonePage, type StandalonePageBlob } from './define';
+import type { StandaloneRules } from './rules';
 
 /** The Campaign Note each ending records. */
 export const TTN_ENDING_NOTES = {
@@ -45,41 +46,58 @@ export type TtnCulpritId = (typeof TTN_CULPRITS)[number]['id'];
 /** Aziza Steer (Has a Bone to Pick), the abducted story asset. */
 export const TTN_AZIZA_STORY_CODE = '73049';
 
-export interface StandaloneTtn extends StandaloneBlobBase {
+/** A side story played inside a campaign records only its resolution, so each ending reads its note
+ *  or its resolution. */
+export const TTN_RULES: StandaloneRules = {
+	scenario: 'ttn',
+	prefix: 'ttn',
+	endings: [
+		{
+			id: 'saved_lina',
+			kind: 'win',
+			resolutions: ['R1'],
+			notes: [TTN_ENDING_NOTES.savedLina]
+		},
+		{
+			id: 'stopped_eugene',
+			kind: 'win',
+			resolutions: ['R2'],
+			notes: [TTN_ENDING_NOTES.stoppedEugene]
+		},
+		{
+			id: 'stopped_albrecht',
+			kind: 'win',
+			resolutions: ['R3'],
+			notes: [TTN_ENDING_NOTES.stoppedAlbrecht]
+		},
+		// The Dimensional Shambler claimed its next victim.
+		{
+			id: 'at_large',
+			kind: 'special',
+			resolutions: ['R4'],
+			notes: [TTN_ENDING_NOTES.stillAtLarge]
+		},
+		// Each investigator was defeated.
+		{
+			id: 'failed',
+			kind: 'loss',
+			resolutions: ['no_resolution'],
+			notes: [TTN_ENDING_NOTES.failed]
+		}
+	]
+};
+
+export interface StandaloneTtn extends StandalonePageBlob {
 	/** Plays each culprit was unmasked: by their own resolution, or the interlude's codex entry. */
 	culprits: Record<TtnCulpritId, Tally>;
-	endings: {
-		/** Resolution 1. */
-		savedLina: Tally;
-		/** Resolution 2. */
-		stoppedEugene: Tally;
-		/** Resolution 3. */
-		stoppedAlbrecht: Tally;
-		/** Resolution 4: the Dimensional Shambler claimed its next victim. */
-		stillAtLarge: Tally;
-		/** No resolution: each investigator was defeated. */
-		failed: Tally;
-	};
 }
 
-export const buildTtn = defineStandaloneBuilder<StandaloneTtn>('side', 'ttn', (plays) => {
-	// A side story played inside a campaign records only its resolution, so each ending also reads it.
-	const ended = (note: string, resolution: string) =>
-		tallyPlays(plays, (p: Play) => p.has(note) || p.resolution('ttn') === resolution);
+export const buildTtn = defineStandalonePage<StandaloneTtn>(TTN_RULES, (plays) => {
 	const culprits = {} as Record<TtnCulpritId, Tally>;
 	for (const c of TTN_CULPRITS)
 		culprits[c.id] = tallyPlays(
 			plays,
 			(p) => p.has(c.ending) || p.resolution('ttn') === c.resolution || p.has(c.unmasked)
 		);
-	return {
-		culprits,
-		endings: {
-			savedLina: ended(TTN_ENDING_NOTES.savedLina, 'R1'),
-			stoppedEugene: ended(TTN_ENDING_NOTES.stoppedEugene, 'R2'),
-			stoppedAlbrecht: ended(TTN_ENDING_NOTES.stoppedAlbrecht, 'R3'),
-			stillAtLarge: ended(TTN_ENDING_NOTES.stillAtLarge, 'R4'),
-			failed: ended(TTN_ENDING_NOTES.failed, 'no_resolution')
-		}
-	};
+	return { culprits };
 });

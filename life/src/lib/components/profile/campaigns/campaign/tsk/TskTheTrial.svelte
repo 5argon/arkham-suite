@@ -29,11 +29,11 @@
 	const rows = $derived(
 		coterieVoteRows().map((r, i, all) => ({
 			...r,
-			count: tsk?.voteTransitions[r.member]?.[r.toVote] ?? 0,
+			plays: tsk?.voteTransitions[r.member]?.[r.toVote],
 			firstOfMember: i === 0 || all[i - 1].member !== r.member
 		}))
 	);
-	const anyData = $derived(rows.some((r) => r.count > 0));
+	const anyData = $derived(rows.some((r) => r.plays?.total));
 
 	const high = (id: string, label: string, h: TskVoteHigh | null | undefined, prefix: string) => ({
 		id,
@@ -86,19 +86,19 @@
 				</td>
 				<td class="{widgetTableCell} align-middle whitespace-nowrap">
 					{#if r.isDefault}
-						{@render vote(r.toVote, r.count > 0)}
+						{@render vote(r.toVote, !!r.plays?.total)}
 						<span class="text-primary-400 ml-1 text-xs"
 							>({m.campaign_tsk_coterie_default_tag()})</span
 						>
 					{:else}
 						<span class="text-primary-400">{VOTE_LABEL[r.defaultVote]?.()}</span>
 						<span class="text-primary-300 dark:text-primary-600 mx-1">→</span>
-						{@render vote(r.toVote, r.count > 0)}
+						{@render vote(r.toVote, !!r.plays?.total)}
 					{/if}
 				</td>
 				<td class="{widgetTableCell} text-primary-500 align-middle">{r.triggerLabel}</td>
 				<td class="{widgetTableCell} text-right align-middle tabular-nums"
-					><TimesCount value={r.count} /></td
+					><TimesCount tally={r.plays} /></td
 				>
 			{/snippet}
 		</WidgetTable>

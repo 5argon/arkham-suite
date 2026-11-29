@@ -1,29 +1,24 @@
 <!-- @component The Eternal Slumber: the Strength of the Abyss each play ended with; lower means fewer dreamers trapped. -->
 <script lang="ts">
-	import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
+	import type { StandaloneTes } from '$lib/campaign/standalones/side/guardians-of-the-abyss';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { StatNumbers, WidgetNote } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	type Blob = NonNullable<StandaloneBlobs['side.the_eternal_slumber']>;
-	let { blob }: CampaignWidgetProps<Blob> = $props();
+	let { blob }: CampaignWidgetProps<StandaloneTes> = $props();
 
-	const values = $derived(
-		Object.entries(blob?.dreamers ?? {})
-			.filter(([, t]) => t.total > 0)
-			.map(([v]) => Number(v))
-	);
+	const extent = $derived(blob?.dreamersExtent);
 </script>
 
 <StatNumbers
 	empty={m.standalone_tes_dreamers_empty()}
-	rows={values.length
+	rows={extent?.min != null
 		? [
 				[
-					{ value: Math.min(...values), label: m.standalone_tes_dreamers_lowest() },
-					{ value: Math.max(...values), label: m.standalone_tes_dreamers_highest() }
+					{ value: extent.min, label: m.standalone_tes_dreamers_lowest() },
+					{ value: extent.max, label: m.standalone_tes_dreamers_highest() }
 				]
 			]
 		: []}
 />
-{#if values.length}<WidgetNote>{m.standalone_tes_dreamers_note()}</WidgetNote>{/if}
+{#if extent?.min != null}<WidgetNote>{m.standalone_tes_dreamers_note()}</WidgetNote>{/if}

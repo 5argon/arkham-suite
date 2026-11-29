@@ -15,8 +15,8 @@
 			empty={m.campaign_tcu_secret_empty()}
 			rows={[
 				[
-					{ value: tcu?.secretName.toldLodge, label: m.campaign_tcu_secret_told() },
-					{ value: tcu?.secretName.hidCoven, label: m.campaign_tcu_secret_hid() }
+					{ tally: tcu?.secretName.toldLodge, label: m.campaign_tcu_secret_told() },
+					{ tally: tcu?.secretName.hidCoven, label: m.campaign_tcu_secret_hid() }
 				]
 			]}
 		/>

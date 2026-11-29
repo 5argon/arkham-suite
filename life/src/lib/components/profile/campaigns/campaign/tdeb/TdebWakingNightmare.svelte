@@ -20,18 +20,18 @@
 				{
 					heading: m.campaign_tdeb_waking_doctor_heading(),
 					stats: [
-						{ value: w?.doctorJoined, label: m.campaign_tdeb_waking_joined() },
-						{ value: w?.doctorStayed, label: m.campaign_tdeb_waking_stayed() },
-						{ value: w?.doctorAlive, label: m.campaign_tdeb_waking_alive() },
-						{ value: w?.doctorMissing, label: m.campaign_tdeb_waking_missing() },
-						{ value: w?.doctorFateUnknown, label: m.campaign_tdeb_waking_unknown() }
+						{ tally: w?.doctorJoined, label: m.campaign_tdeb_waking_joined() },
+						{ tally: w?.doctorStayed, label: m.campaign_tdeb_waking_stayed() },
+						{ tally: w?.doctorAlive, label: m.campaign_tdeb_waking_alive() },
+						{ tally: w?.doctorMissing, label: m.campaign_tdeb_waking_missing() },
+						{ tally: w?.doctorFateUnknown, label: m.campaign_tdeb_waking_unknown() }
 					]
 				},
 				{
 					heading: m.campaign_tdeb_waking_randolph_heading(),
 					stats: [
-						{ value: r?.escapedAlone, label: m.campaign_tdeb_waking_escaped_alone() },
-						{ value: r?.escapedWithInvestigators, label: m.campaign_tdeb_waking_escaped_with() }
+						{ tally: r?.escapedAlone, label: m.campaign_tdeb_waking_escaped_alone() },
+						{ tally: r?.escapedWithInvestigators, label: m.campaign_tdeb_waking_escaped_with() }
 					]
 				}
 			]}

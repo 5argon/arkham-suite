@@ -1,16 +1,16 @@
 <!-- @component One villager: the best relationship level and every milestone of theirs, lit once reached. -->
 <script lang="ts">
-	import { FHV_VILLAGERS, type CampaignFhv } from '$lib/campaign/campaigns/fhv';
-	import { logText, scenarioName } from '$lib/campaign/records/campaign-log-source';
+	import { FHV_VILLAGERS, fhvVillagerName, type CampaignFhv } from '$lib/campaign/campaigns/fhv';
+	import { logText, portraitUrl, scenarioName } from '$lib/campaign/records/campaign-log-source';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
 		BIG_NUMBER,
+		CardThumb,
 		OutcomeList,
 		WidgetEmpty,
 		type OutcomeItem
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
-	import FhvPortrait from './FhvPortrait.svelte';
 
 	let { blob: fhv, villager }: CampaignWidgetProps<CampaignFhv> & { villager: string } = $props();
 
@@ -38,17 +38,21 @@
 			return [
 				fromLog(
 					'mother_rachel_showed_the_way',
-					hollow['campaign_notes.mother_rachel_showed_the_way'],
+					hollow['campaign_notes.mother_rachel_showed_the_way']?.total,
 					'the_twisted_hollow'
 				),
-				fromLog('lost_the_path', hollow['campaign_notes.lost_the_path'], 'the_twisted_hollow'),
-				fromLog('believed', evening?.believed, 'the_final_evening'),
-				fromLog('lied_to_mother_rachel', evening?.lied, 'the_final_evening')
+				fromLog(
+					'lost_the_path',
+					hollow['campaign_notes.lost_the_path']?.total,
+					'the_twisted_hollow'
+				),
+				fromLog('believed', evening?.believed.total, 'the_final_evening'),
+				fromLog('lied_to_mother_rachel', evening?.lied.total, 'the_final_evening')
 			];
 		if (villager === 'simeon')
 			return [
-				note(m.campaign_fhv_simeon_plan(), fhv?.simeonPlanUnderway, 'written_in_rock'),
-				fromLog('the_vale_is_full_of_fireworks', evening?.fireworks, 'dawn_of_the_final_day')
+				note(m.campaign_fhv_simeon_plan(), fhv?.simeonPlanUnderway.total, 'written_in_rock'),
+				fromLog('the_vale_is_full_of_fireworks', evening?.fireworks.total, 'dawn_of_the_final_day')
 			];
 		return [];
 	});
@@ -60,7 +64,12 @@
 
 {#if def && t && recorded}
 	<div class="flex gap-3">
-		<FhvPortrait {villager} size="h-24 w-20" />
+		<CardThumb
+			src={portraitUrl('fhv', villager)}
+			alt={fhvVillagerName(villager)}
+			size="h-24 w-20"
+			objectTop
+		/>
 		<div class="flex-1">
 			<div class="mb-2 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
 				<span class={BIG_NUMBER.md}>{t.maxScore ?? 0}</span>

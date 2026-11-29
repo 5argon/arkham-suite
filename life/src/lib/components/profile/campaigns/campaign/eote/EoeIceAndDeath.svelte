@@ -17,18 +17,18 @@
 		{
 			nonLog: true,
 			stats: [
-				{ value: ice?.skippedPart2, label: m.campaign_eote_ice_part2_skipped() },
-				{ value: ice?.skippedPart3, label: m.campaign_eote_ice_part3_skipped() }
+				{ tally: ice?.skippedPart2, label: m.campaign_eote_ice_part2_skipped() },
+				{ tally: ice?.skippedPart3, label: m.campaign_eote_ice_part3_skipped() }
 			]
 		},
 		[
 			{ value: eoe?.shelter.max, label: m.campaign_eote_ice_max_shelter() },
 			{ value: eoe?.shelter.min, label: m.campaign_eote_ice_min_shelter() },
-			{ value: ice?.defeated, label: m.campaign_eote_ice_defeated_creatures() }
+			{ tally: ice?.defeated, label: m.campaign_eote_ice_defeated_creatures() }
 		],
 		[
-			{ value: ice?.fled, label: m.campaign_eote_ice_fled() },
-			{ value: ice?.escaped, label: m.campaign_eote_ice_escaped() }
+			{ tally: ice?.fled, label: m.campaign_eote_ice_fled() },
+			{ tally: ice?.escaped, label: m.campaign_eote_ice_escaped() }
 		]
 	]}
 />

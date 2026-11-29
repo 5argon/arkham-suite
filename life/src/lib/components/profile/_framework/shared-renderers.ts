@@ -366,7 +366,8 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	})),
 	standaloneCards: widget(StandaloneCards, (c) => ({
 		rules: pageRules(c),
-		tallies: (c.blob as StandalonePageBlob | null)?.cards ?? null
+		tallies: (c.blob as StandalonePageBlob | null)?.cards ?? null,
+		earned: (c.blob as StandalonePageBlob | null)?.cardsEarned ?? 0
 	})),
 	challengeAdvanced: widget(ChallengeAdvanced, (c) => ({
 		challenge: pageChallenge(c),
@@ -376,7 +377,8 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		ChallengeScore,
 		(c) => ({
 			challenge: pageChallenge(c),
-			scores: (c.blob as ChallengeBlob | null)?.scores ?? null
+			scores: (c.blob as ChallengeBlob | null)?.scores ?? null,
+			best: (c.blob as ChallengeBlob | null)?.bestScore ?? null
 		}),
 		(c) => {
 			const prefix = pageChallenge(c)?.prefix;

@@ -36,7 +36,6 @@ import {
 	buildEndings
 } from '$lib/campaign/outcomes/clear-status';
 import { filterTrackedRecords, groupTracked, tierTracked } from '$lib/campaign/records/tracking';
-import { buildCollections } from '$lib/campaign/stats/collections';
 import { buildScenarioStats } from '$lib/campaign/stats/scenario-stats';
 import { buildStandaloneUsage } from '$lib/campaign/outcomes/standalone-usage';
 import {
@@ -54,6 +53,7 @@ import { parseDeckVersions } from '$lib/campaign/decks/deck-versions';
 import {
 	chainFootprint,
 	customizableAccumulator,
+	customizableUsage,
 	eligibilityAccumulator,
 	spotlightAccumulator
 } from '$lib/campaign/decks/insight-scan';
@@ -73,10 +73,6 @@ import {
 import { cardXpByCode, getAllCards } from '$lib/card-data';
 import { cleanGlyphText } from '$lib/campaign/utils/entry-text';
 import {
-	buildCoverage,
-	evaluateCustomAchievements
-} from '$lib/campaign/achievements/custom-achievements';
-import {
 	resolveProfileSettings,
 	type CampaignGroup,
 	type DifficultyTier,
@@ -95,7 +91,6 @@ import type {
 	ProfilePayload,
 	MetaSegment,
 	LogsSegment,
-	CardsSegment,
 	ProfileSubject,
 	ProfileSummary,
 	UsedOnceContext,
@@ -109,7 +104,7 @@ import {
 	type CampaignRecord as DocCampaign,
 	type DatabaseDocument
 } from './document';
-import { ACCOUNT_SUBJECT } from './profile-cache';
+import { ACCOUNT_SUBJECT, type CardsScan } from './profile-cache';
 import { recordClearState } from './record-clear-state';
 import { familyName } from './record-names';
 
@@ -311,11 +306,7 @@ function buildAchievementsData(records: CampaignRecord[]): ProfileAchievementsDa
 			}))
 		}))
 		.sort((a, b) => a.name.localeCompare(b.name));
-	return {
-		families,
-		custom: evaluateCustomAchievements(records),
-		coverage: buildCoverage(records)
-	};
+	return { families };
 }
 
 // ─── Segment builders ────────────────────────────────────────────────────────
@@ -336,7 +327,7 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 				getCampaignLog(c.campaignCode) &&
 				campaignInSubject(c, uids) &&
 				archiveVisible(c, defaultViz) &&
-				tierTracked(c.difficulty ?? 'standard', trackedTiers) &&
+				tierTracked(c.difficulty, trackedTiers) &&
 				groupTracked(c.campaignCode, trackedGroups)
 		)
 		.map((c) => ({
@@ -358,7 +349,7 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 			c.draft ||
 			!campaignInSubject(c, uids) ||
 			!archiveVisible(c, defaultViz) ||
-			!tierTracked(c.difficulty ?? 'standard', trackedTiers) ||
+			!tierTracked(c.difficulty, trackedTiers) ||
 			!groupTracked(c.campaignCode, trackedGroups)
 		)
 			continue;
@@ -411,15 +402,12 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 		...inserted.map((i) => ({ key: standaloneKey('side', i.play.scenario), rec: i.rec }))
 	];
 	return {
-		achievements: records.length
-			? buildAchievementsData(records)
-			: { families: [], custom: [], coverage: [] },
+		achievements: records.length ? buildAchievementsData(records) : { families: [] },
 		clearGrid: clearGrid(records),
 		soloClearGrid: clearGrid(soloRecords),
 		trueSoloClearGrid: clearGrid(trueSoloRecords),
 		winLossRecord: buildWinLossRecord(records, mergeReturnTo, hideReturnTo),
 		endings: buildEndings(records, mergeReturnTo),
-		collections: buildCollections(records, mergeReturnTo),
 		scenarios: buildScenarioStats(records, mergeReturnTo),
 		standaloneUsage: buildStandaloneUsage(records, mergeReturnTo),
 		// Standalone Archives are not tier/group filtered; side stories follow their campaign's.
@@ -450,7 +438,7 @@ function cardClassTraitLookup(): CardLookup {
 }
 
 /** Everything read from the subject's non-draft decks. */
-function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): CardsSegment {
+function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): CardsScan {
 	const cardUsage: Record<CardCode, number> = {};
 	const investigatorsByCampaign: Record<string, CardCode[]> = {};
 	const specialistCodes = specialistCodeSet();
@@ -488,7 +476,7 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 			}
 			eligibility.add(deck.investigator, chain);
 			spotlight.add(inv, versions);
-			customizable.add(inv, versions, chain.inPlay, c.finishDate ?? c.startDate ?? 0);
+			customizable.add(inv, versions, chain.inPlay, c.id);
 			career.add({
 				id: deck.id,
 				campaignId: c.id,
@@ -681,7 +669,7 @@ export function buildLogsSegmentFor(doc: DatabaseDocument, key: string): LogsSeg
 	return buildLogsSegment(doc, profileScope(doc, key));
 }
 
-export function buildCardsSegmentFor(doc: DatabaseDocument, key: string): CardsSegment {
+export function buildCardsSegmentFor(doc: DatabaseDocument, key: string): CardsScan {
 	return buildCardsSegment(doc, subjectUids(doc, key));
 }
 
@@ -716,7 +704,7 @@ export function buildSubjectIdentity(doc: DatabaseDocument, key: string): Profil
 		});
 		return { kind: 'group', uid: key, name: group.name, iconCardCode: null, members };
 	}
-	return { kind: 'unknown', uid: key, name: 'Unknown profile', iconCardCode: null, members: [] };
+	return { kind: 'unknown', uid: key, name: '', iconCardCode: null, members: [] };
 }
 
 /** Joins each card used once with the campaign of its one deck; a deck of a campaign that is not
@@ -745,7 +733,7 @@ function resolveUsedOnce(
 /** Lifetime headline totals; spans the logs and cards segments, so it is summed at assembly. */
 function buildProfileSummary(
 	logs: LogsSegment,
-	cards: CardsSegment,
+	cards: CardsScan,
 	investigatorsPlayed: number
 ): ProfileSummary {
 	const wl = logs.winLossRecord;
@@ -773,7 +761,7 @@ function buildProfileSummary(
 /** Recombine three cached or fresh segments into the page payload. Fields share references with
  *  the segments, so the payload is read-only. */
 export function assemblePayload(
-	seg: { meta: MetaSegment; logs: LogsSegment; cards: CardsSegment },
+	seg: { meta: MetaSegment; logs: LogsSegment; cards: CardsScan },
 	settings: ProfileSettings,
 	subject: ProfileSubject
 ): ProfilePayload {
@@ -808,6 +796,7 @@ export function assemblePayload(
 			cardClassTraitLookup()
 		),
 		usedOnce: resolveUsedOnce(usedOnceRaw, seg.meta.campaigns),
+		customizableUsage: customizableUsage(seg.cards.customizableUsage, playDates),
 		settings
 	};
 }

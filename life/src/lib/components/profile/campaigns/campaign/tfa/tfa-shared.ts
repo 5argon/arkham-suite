@@ -14,10 +14,13 @@ export const TFA_CARD = {
 
 export const TFA_POISONED_CODE = '04102';
 
-/** Poisoned gained in these scenarios (an Extra input). */
-export function poisonedStat(tfa: CampaignTfa | null, ...scenarios: string[]): Stat {
+/** Poisoned gained in one scenario, or over both parts of `heart_of_the_elders` (an Extra input). */
+export function poisonedStat(tfa: CampaignTfa | null, scenario: string): Stat {
 	return {
-		value: scenarios.reduce((n, s) => n + (tfa?.poison.byScenario[s] ?? 0), 0),
+		value:
+			scenario === 'heart_of_the_elders'
+				? tfa?.poison.heartOfTheElders
+				: (tfa?.poison.byScenario[scenario] ?? 0),
 		label: m.campaign_tfa_poisoned_gained()
 	};
 }
@@ -30,6 +33,6 @@ export const depthsAgendaLabel = (agenda: number) =>
 /** Plays per Depths of Yoth starting agenda. */
 export const depthsAgendaStats = (tfa: CampaignTfa | null): Stat[] =>
 	(tfa?.vengeance.depthsAgenda ?? []).map((a) => ({
-		value: a.plays,
+		tally: a.plays,
 		label: depthsAgendaLabel(a.agenda)
 	}));

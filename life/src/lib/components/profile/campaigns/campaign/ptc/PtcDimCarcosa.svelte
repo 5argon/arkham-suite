@@ -5,6 +5,8 @@
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { SectionLabel, StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import EndingsGrid from '../EndingsGrid.svelte';
+	import { labelledEndings } from '../endings';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
 	import VersionBreakdown from '../VersionBreakdown.svelte';
 	import { hasVersionTable, versionRows } from '../version-table';
@@ -14,12 +16,12 @@
 	let { blob: ptc, ctx }: CampaignWidgetProps<CampaignPtc> = $props();
 	const d = $derived(ptc?.dimCarcosa);
 	const possessed = $derived(d?.possessedInvestigators ?? []);
-	const endings = $derived([
-		{ value: d?.preventedEscape, label: m.campaign_ptc_dim_prevented() },
-		{ value: d?.possessed, label: m.campaign_ptc_dim_possessed() },
-		{ value: d?.hasturHasYou, label: m.campaign_ptc_dim_hastur_has_you() },
-		...(ctx.logOnly ? [] : [{ value: d?.carcosaMerged, label: m.campaign_ptc_dim_merged() }])
-	]);
+	const LABEL: Record<string, () => string> = {
+		prevented: m.campaign_ptc_dim_prevented,
+		merged: m.campaign_ptc_dim_merged,
+		hastur_has_you: m.campaign_ptc_dim_hastur_has_you
+	};
+	const endings = $derived(labelledEndings(d?.endings, LABEL, ctx.logOnly));
 
 	/** The arrival-doom axis's values; the rest are the Hastur versions. */
 	const DOOM: Record<string, () => string> = {
@@ -38,13 +40,14 @@
 	const doom = $derived(versionRows(ctx, { label: (v) => DOOM[v](), only: (v) => !!DOOM[v] }));
 	const logFree = versionFromLog('dim_carcosa');
 	const hasData = $derived(
-		endings.some((s) => s.value) || hasVersionTable(ctx) || possessed.length > 0
+		endings.some((e) => e.tally.total > 0) || hasVersionTable(ctx) || possessed.length > 0
 	);
 </script>
 
 <ScenarioInfo {ctx} empty={hasData ? null : m.campaign_ptc_dim_empty()}>
 	{#snippet stats()}
-		<StatNumbers rows={[endings]} />
+		<EndingsGrid {endings} heading={m.campaign_endings_heading()} />
+		<StatNumbers rows={[[{ tally: d?.possessed, label: m.campaign_ptc_dim_possessed() }]]} />
 		{#if hasturs.length}
 			<VersionBreakdown
 				rows={hasturs}

@@ -7,8 +7,16 @@
 	import { LitTileGrid, StatNumbers, type LitTile } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	let { rules, tallies }: { rules: StandaloneRules | null; tallies: Record<string, Tally> | null } =
-		$props();
+	let {
+		rules,
+		tallies,
+		earned: cardsEarned
+	}: {
+		rules: StandaloneRules | null;
+		tallies: Record<string, Tally> | null;
+		/** How many of the cards any play earned. */
+		earned: number;
+	} = $props();
 
 	const tiles = $derived<LitTile[]>(
 		(rules?.cards ?? []).map((r) => {
@@ -25,7 +33,7 @@
 			};
 		})
 	);
-	const earned = $derived(tiles.filter((t) => t.count > 0).length);
+	const earned = $derived(cardsEarned);
 	const cols = $derived(
 		tiles.length <= 3
 			? 'grid-cols-3'

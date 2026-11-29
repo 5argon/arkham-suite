@@ -71,7 +71,6 @@ describe('toRecordedState', () => {
 			makeEntry('supplies', 'supplies.provisions'),
 			makeEntry('supplies', 'supplies.medicine'),
 			makeEntry(RESERVED.chaosBag, 'tablet', [{ type: 'number', value: '2' }]),
-			makeEntry(RESERVED.ultimatums, 'some_ultimatum'),
 			makeEntry('expedition_team', 'expedition_team.kensler', [
 				{ type: 'string', value: 'resolute' }
 			])
@@ -86,7 +85,6 @@ describe('toRecordedState', () => {
 			'provisions'
 		]);
 		expect(state.finalChaosBag?.['tablet']).toBe(2);
-		expect(state.ultimatums).toEqual(['some_ultimatum']);
 		expect(state.partnerStatuses?.expedition_team?.kensler?.has('resolute')).toBe(true);
 		expect(state.difficulty).toBe('expert');
 	});
@@ -108,13 +106,6 @@ describe('toRecordedState', () => {
 	it('omits crossedLogs entirely when nothing is crossed off', () => {
 		const state = toRecordedState(LOG, [makeEntry('campaign_notes', 'campaign_notes.kept')]);
 		expect(state.crossedLogs).toBeUndefined();
-	});
-
-	it('reads a legacy standalone-log entry under its real entry key', () => {
-		const key = 'fortune_and_folly_part_1::campaign_notes.cell_meddled_in_abarrans_affairs';
-		const state = toRecordedState(LOG, [makeEntry(RESERVED.standaloneLog, key)]);
-		expect(state.recordedLogs?.has('campaign_notes.cell_meddled_in_abarrans_affairs')).toBe(true);
-		expect(state.recordedLogs?.has(key)).toBe(false);
 	});
 
 	it('takes the max for a per-investigator counter section', () => {

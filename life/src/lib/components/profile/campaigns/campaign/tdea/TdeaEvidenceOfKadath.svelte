@@ -47,7 +47,7 @@
 						{ value: e.max, label: m.campaign_tdea_evidence_max() },
 						{ value: e.avg, label: m.campaign_tdea_evidence_avg() },
 						{
-							value: e.allSigns,
+							tally: e.allSigns,
 							label: m.campaign_tdea_evidence_all_signs({ total: TDEA_ALL_SIGNS })
 						}
 					]

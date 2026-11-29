@@ -10,36 +10,25 @@ import {
 } from '@5argon/arkham-campaign-data';
 import {
 	DWL_WIN_LOST_FOREVER_KEY,
-	DWL_WIN_LOST_FOREVER_TEXT
+	dwlWinLostForeverText
 } from '$lib/campaign/outcomes/clear-status';
 import { cleanEntryText, cleanGlyphText } from '$lib/campaign/utils/entry-text';
-import { customAchievementText } from '$lib/campaign/achievements/custom-achievements';
 import { resolveProfileSettings } from '$lib/campaign/profile/profile-settings';
 import { familyScenarioMeta, familyScenarioNames } from '$lib/campaign/records/campaign-family';
 import { scenarioName } from '$lib/campaign/records/campaign-log-source';
-import { choiceLabel } from '$lib/campaign/stats/scenario-extras';
-import { scenarioDisplayName } from '$lib/campaign/stats/extra-imports';
+import { scenarioDisplayName } from '$lib/campaign/stats/scenario-xp';
 import type { ProfilePayload } from '$lib/profile/profile-types';
 import type { CompiledProfileFile } from './compiled-profile';
 import { familyName } from './record-names';
 
 function entryText(code: string, key: string): string {
-	if (key === DWL_WIN_LOST_FOREVER_KEY) return DWL_WIN_LOST_FOREVER_TEXT;
+	if (key === DWL_WIN_LOST_FOREVER_KEY) return dwlWinLostForeverText();
 	return cleanEntryText(getCampaignLog(code)?.en.entries?.[key]?.text ?? key);
 }
 
 function achievementEn(family: string): Map<string, EnAchievement> {
 	const log = getCampaignLog(family);
 	return new Map(log ? achievementsFor(log).map((a) => [a.def.id, a.en]) : []);
-}
-
-function sectionTitle(family: string, sectionId: string): string {
-	return getCampaignLog(family)?.en.sections?.[sectionId] ?? sectionId;
-}
-
-function itemLabel(family: string, sectionId: string, id: string): string {
-	const log = getCampaignLog(family);
-	return log?.en.items?.[id] ?? log?.en.entries?.[`${sectionId}.${id}`]?.text ?? id;
 }
 
 function withFamilyName<T extends { family: string }>(rows: T[]): (T & { name: string })[] {
@@ -69,19 +58,7 @@ export function hydrateCompiledProfile(file: CompiledProfileFile): ProfilePayloa
 						};
 					})
 				};
-			}),
-			custom: p.achievements.custom.map((c) => {
-				const t = customAchievementText(c.id);
-				return { ...c, title: t?.title ?? c.id, description: t?.description ?? '' };
-			}),
-			coverage: p.achievements.coverage.map((cov) => ({
-				...cov,
-				campaignName: familyName(cov.campaignCode),
-				groups: cov.groups.map((g) => ({
-					...g,
-					branches: g.branches.map((b) => ({ ...b, text: entryText(cov.campaignCode, b.key) }))
-				}))
-			}))
+			})
 		},
 		clearGrid: withFamilyName(p.clearGrid),
 		soloClearGrid: withFamilyName(p.soloClearGrid),
@@ -92,17 +69,7 @@ export function hydrateCompiledProfile(file: CompiledProfileFile): ProfilePayloa
 			name: familyName(e.family),
 			endings: e.endings.map((x) => ({ ...x, text: entryText(e.family, x.key) }))
 		})),
-		collections: p.collections.map((c) => ({
-			...c,
-			name: familyName(c.family),
-			collections: c.collections.map((col) => ({
-				...col,
-				title: sectionTitle(c.family, col.sectionId),
-				items: col.items.map((it) => ({ ...it, label: itemLabel(c.family, col.sectionId, it.id) }))
-			}))
-		})),
 		scenarios: p.scenarios.map((c) => {
-			const baseLog = getCampaignLog(c.family);
 			// Names and order span the merged Return-to catalogue, as the builder resolved them.
 			const names = familyScenarioNames(c.family, true);
 			const orderIndex = new Map(
@@ -115,11 +82,7 @@ export function hydrateCompiledProfile(file: CompiledProfileFile): ProfilePayloa
 				name: familyName(c.family),
 				scenarios: c.scenarios.map((sc) => ({
 					...sc,
-					name: scenarioDisplayName(sc.scenario, names, orderIndex),
-					choices: sc.choices?.map((ch) => ({
-						...ch,
-						label: baseLog ? choiceLabel(baseLog, sc.scenario, ch.id) : ch.id
-					}))
+					name: scenarioDisplayName(sc.scenario, names, orderIndex)
 				}))
 			};
 		}),

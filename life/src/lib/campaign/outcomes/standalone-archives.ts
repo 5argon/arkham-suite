@@ -4,7 +4,6 @@
 import type { StandaloneRecord } from '$lib/database/document';
 import { scenarioName } from '../records/campaign-log-source';
 import { readExtras } from '../records/extra-fields';
-import { DEFAULT_TIER } from '../records/play';
 import { deckExperience, xpRangeTier } from '../utils/deck-experience';
 import { orderResolutions } from '../utils/resolutions';
 import { scenarioMeta, type ResolutionVerdict } from '../utils/scenario-meta';
@@ -24,12 +23,14 @@ export interface StandaloneArchiveStat {
 	/** Has no win in Standalone Mode; won and lost stay 0. */
 	unwinnable: boolean;
 	/** Standalone Archives and side-story plays together. */
-	plays: number;
-	playsByTier: Record<string, number>;
+	plays: Tally;
 	/** Plays recorded as their own Standalone Archive. */
 	archivePlays: number;
-	/** Side-story plays inside a campaign, per campaign family, most first. */
-	insertions: { family: string; plays: number }[];
+	/** Side-story plays inside a campaign, and those of them that were lost. */
+	insertedPlays: number;
+	insertedLost: number;
+	/** The same per campaign family, most plays first. */
+	insertions: { family: string; plays: number; lost: number }[];
 	won: number;
 	lost: number;
 	/** Every first-choice resolution, in book order. */
@@ -74,10 +75,9 @@ export interface InsertedStandalonePlay {
 }
 
 interface Acc {
-	plays: number;
-	playsByTier: Record<string, number>;
+	plays: Tally;
 	archivePlays: number;
-	insertions: Map<string, number>;
+	insertions: Map<string, { plays: number; lost: number }>;
 	won: number;
 	lost: number;
 	tallies: Map<string, Tally>;
@@ -112,8 +112,7 @@ function addPlay(
 	play: Omit<StandalonePlay, 'verdict'> & { victoryDisplay: number | null }
 ): StandaloneVerdict | null {
 	const { tier, resolution } = play;
-	acc.plays += 1;
-	bumpCount(acc.playsByTier, tier);
+	bumpTally(acc.plays, tier);
 	const verdict = standaloneVerdict(resolution, acc.outcomes);
 	if (resolution) {
 		let t = acc.tallies.get(resolution);
@@ -149,8 +148,7 @@ export function buildStandaloneArchives(
 		let acc = byScenario.get(scenario);
 		if (!acc) {
 			acc = {
-				plays: 0,
-				playsByTier: {},
+				plays: emptyTally(),
 				archivePlays: 0,
 				insertions: new Map(),
 				won: 0,
@@ -178,7 +176,7 @@ export function buildStandaloneArchives(
 		const extras = readExtras(rec.logs, scenario);
 		const verdict = addPlay(acc, {
 			date: rec.finishDate ?? null,
-			tier: rec.difficulty ?? DEFAULT_TIER,
+			tier: rec.difficulty,
 			resolution: extras.resolution ?? null,
 			victoryDisplay: numberOf(extras.xp),
 			investigators: rec.decks.map((d) => d.investigator.investigatorCode),
@@ -197,8 +195,10 @@ export function buildStandaloneArchives(
 
 	for (const play of inserted) {
 		const acc = accFor(play.scenario, 'pack', 'side');
-		acc.insertions.set(play.hostFamily, (acc.insertions.get(play.hostFamily) ?? 0) + 1);
-		addPlay(acc, play);
+		let host = acc.insertions.get(play.hostFamily);
+		if (!host) acc.insertions.set(play.hostFamily, (host = { plays: 0, lost: 0 }));
+		host.plays += 1;
+		if (addPlay(acc, play) === 'lost') host.lost += 1;
 	}
 
 	const out: StandaloneArchiveStat[] = [];
@@ -209,6 +209,9 @@ export function buildStandaloneArchives(
 		const visited = orderResolutions(new Set(acc.tallies.keys()), all);
 		const tallies: Record<string, Tally> = {};
 		for (const [r, t] of acc.tallies) tallies[r] = t;
+		const insertions = [...acc.insertions]
+			.map(([family, host]) => ({ family, ...host }))
+			.sort((a, b) => b.plays - a.plays || a.family.localeCompare(b.family));
 		out.push({
 			scenario,
 			source: acc.source,
@@ -217,11 +220,10 @@ export function buildStandaloneArchives(
 			victoryDisplay: isVictoryDisplay(acc.catalogueCode, scenario),
 			unwinnable,
 			plays: acc.plays,
-			playsByTier: acc.playsByTier,
 			archivePlays: acc.archivePlays,
-			insertions: [...acc.insertions]
-				.map(([family, plays]) => ({ family, plays }))
-				.sort((a, b) => b.plays - a.plays || a.family.localeCompare(b.family)),
+			insertedPlays: insertions.reduce((n, i) => n + i.plays, 0),
+			insertedLost: unwinnable ? 0 : insertions.reduce((n, i) => n + i.lost, 0),
+			insertions: unwinnable ? insertions.map((i) => ({ ...i, lost: 0 })) : insertions,
 			won: unwinnable ? 0 : acc.won,
 			lost: unwinnable ? 0 : acc.lost,
 			resolutions: all,
@@ -236,5 +238,5 @@ export function buildStandaloneArchives(
 				.sort((a, b) => (b.date ?? -Infinity) - (a.date ?? -Infinity))
 		});
 	}
-	return out.sort((a, b) => b.plays - a.plays || a.name.localeCompare(b.name));
+	return out.sort((a, b) => b.plays.total - a.plays.total || a.name.localeCompare(b.name));
 }

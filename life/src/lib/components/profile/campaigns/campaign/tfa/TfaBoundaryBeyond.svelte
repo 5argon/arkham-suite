@@ -19,8 +19,8 @@
 			rows={[
 				[
 					{ value: b?.pathsKnownMax, label: m.campaign_tfa_boundary_paths() },
-					{ value: b?.part1Skipped, label: m.campaign_tfa_boundary_skip() },
-					{ value: b?.ichtacaConfidence, label: m.campaign_tfa_boundary_confidence() }
+					{ tally: b?.part1Skipped, label: m.campaign_tfa_boundary_skip() },
+					{ tally: b?.ichtacaConfidence, label: m.campaign_tfa_boundary_confidence() }
 				]
 			]}
 		/>

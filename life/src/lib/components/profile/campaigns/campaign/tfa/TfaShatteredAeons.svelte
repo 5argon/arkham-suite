@@ -2,34 +2,32 @@
 <script lang="ts">
 	import type { CampaignTfa } from '$lib/campaign/campaigns/tfa';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import EndingsGrid from '../EndingsGrid.svelte';
+	import { labelledEndings } from '../endings';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
 	import { TFA_CARD } from './tfa-shared';
 
 	let { blob: tfa, ctx }: CampaignWidgetProps<CampaignTfa> = $props();
 
-	const a = $derived(tfa?.shatteredAeons);
+	const LABEL: Record<string, () => string> = {
+		mended: m.campaign_tfa_aeons_mended,
+		serpents: m.campaign_tfa_aeons_serpents,
+		yithians: m.campaign_tfa_aeons_yithians,
+		turned: m.campaign_tfa_aeons_turned,
+		unwoven: m.campaign_tfa_aeons_unwoven
+	};
+	const endings = $derived(labelledEndings(tfa?.shatteredAeons.endings, LABEL));
+	const reached = $derived(endings.some((e) => e.tally.total > 0));
 </script>
 
-<ScenarioInfo {ctx} showPlays headerCards={[TFA_CARD.relic, TFA_CARD.yig]}>
+<ScenarioInfo
+	{ctx}
+	showPlays
+	headerCards={[TFA_CARD.relic, TFA_CARD.yig]}
+	empty={reached ? null : m.campaign_tfa_aeons_empty()}
+>
 	{#snippet stats()}
-		<StatNumbers
-			empty={m.campaign_tfa_aeons_empty()}
-			rows={[
-				{
-					heading: m.campaign_tfa_aeons_heading(),
-					stats: [
-						{ value: a?.mendedTear, label: m.campaign_tfa_aeons_mended() },
-						{ value: a?.savedSerpents, label: m.campaign_tfa_aeons_serpents() },
-						{ value: a?.savedYithians, label: m.campaign_tfa_aeons_yithians() }
-					]
-				},
-				[
-					{ value: a?.fabricUnwoven, label: m.campaign_tfa_aeons_unwoven() },
-					{ value: a?.turnedBackTime, label: m.campaign_tfa_aeons_turned() }
-				]
-			]}
-		/>
+		<EndingsGrid {endings} heading={m.campaign_tfa_aeons_heading()} />
 	{/snippet}
 </ScenarioInfo>

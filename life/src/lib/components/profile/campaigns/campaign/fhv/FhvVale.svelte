@@ -1,10 +1,12 @@
 <!-- @component The Vale's cast: each villager's best relationship level and their dance → stood by you → sacrificed → saved arc. -->
 <script lang="ts">
 	import { FHV_VILLAGERS, fhvVillagerName, type CampaignFhv } from '$lib/campaign/campaigns/fhv';
+	import { portraitUrl } from '$lib/campaign/records/campaign-log-source';
 	import type { Tally } from '$lib/campaign/utils/tally';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
 		ACCENT,
+		CardThumb,
 		COUNT_ACCENT,
 		CountWithBreakdown,
 		StatNumbers,
@@ -13,7 +15,6 @@
 		widgetTableCell
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
-	import FhvPortrait from './FhvPortrait.svelte';
 
 	let { blob: fhv }: CampaignWidgetProps<CampaignFhv> = $props();
 
@@ -63,7 +64,13 @@
 			{#snippet row(r)}
 				<td class={widgetTableCell}>
 					<span class="flex items-center gap-2">
-						<FhvPortrait villager={r.id} size="h-10 w-8" dim={!r.engaged} />
+						<CardThumb
+							src={portraitUrl('fhv', r.id)}
+							alt={fhvVillagerName(r.id)}
+							size="h-10 w-8"
+							objectTop
+							dim={!r.engaged}
+						/>
 						<span
 							class="font-medium whitespace-nowrap {r.engaged
 								? 'text-black dark:text-white'

@@ -64,7 +64,7 @@
 		rows={[
 			[
 				{
-					value: tdc.glyphs.allTwentySix,
+					tally: tdc.glyphs.allTwentySix,
 					label: m.campaign_tdc_glyphs_all({ total: TDC_GLYPH_IDS.length })
 				}
 			]

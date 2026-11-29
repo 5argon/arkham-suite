@@ -13,7 +13,7 @@
 	{#snippet stats()}
 		<StatNumbers
 			empty={m.campaign_tdeb_pnr_empty()}
-			rows={[[{ value: tdeb?.pointOfNoReturn.foundWayOut, label: m.campaign_tdeb_pnr_found() }]]}
+			rows={[[{ tally: tdeb?.pointOfNoReturn.foundWayOut, label: m.campaign_tdeb_pnr_found() }]]}
 		/>
 	{/snippet}
 </ScenarioInfo>

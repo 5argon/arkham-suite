@@ -3,6 +3,7 @@
 	import { CardStrip } from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
 	import { TDC_TASKS, type CampaignTdc } from '$lib/campaign/campaigns/tdc';
+	import { tallyDetail } from '$lib/campaign/utils/difficulty';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
 		CardLineList,
@@ -16,19 +17,18 @@
 	} from '$lib/components/profile/_primitives';
 
 	import * as m from '$lib/paraglide/messages.js';
-	import { countDetail } from '../tile-detail';
 
 	let { blob: tdc, ctx }: CampaignWidgetProps<CampaignTdc> = $props();
 
 	const t = $derived(tdc?.tasks);
 	const tiles = $derived<LitTile[]>(
 		TDC_TASKS.map(({ id, code }) => {
-			const count = t?.picked[id] ?? 0;
+			const plays = t?.picked[id];
 			return {
 				id,
 				code,
-				count,
-				detail: countDetail(count, m.campaign_tdc_tasks_not_taken, (times) =>
+				count: plays?.total ?? 0,
+				detail: tallyDetail(plays, m.campaign_tdc_tasks_not_taken, (times) =>
 					m.campaign_tdc_tasks_taken({ times })
 				)
 			};
@@ -49,7 +49,7 @@
 				[
 					{ value: t.best, label: m.campaign_tdc_tasks_best() },
 					{ value: t.total, label: m.campaign_tdc_tasks_total() },
-					{ value: t.obligations, label: m.campaign_tdc_tasks_obligations() }
+					{ tally: t.obligations, label: m.campaign_tdc_tasks_obligations() }
 				]
 			]}
 		/>

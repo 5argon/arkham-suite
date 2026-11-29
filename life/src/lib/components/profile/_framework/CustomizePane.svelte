@@ -1,7 +1,6 @@
 <!-- @component A page's "customize widgets" screen: the layout editor for one pane, saved into the database. -->
 <script lang="ts">
 	import { page } from '$app/state';
-	import { onMount } from 'svelte';
 	import * as m from '$lib/paraglide/messages.js';
 	import {
 		BackButton,
@@ -13,7 +12,6 @@
 		getToastContext
 	} from '@5argon/arkham-life-ui';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import { ensureDatabaseLoaded } from '$lib/database/bootstrap';
 	import { resolveProfileSettings, type PaneId } from '$lib/campaign/profile/profile-settings';
 	import PaneWidgetEditor from '$lib/components/profile/_framework/PaneWidgetEditor.svelte';
 	import Spinner from '$lib/components/Spinner.svelte';
@@ -29,8 +27,6 @@
 		standalone?: string | null;
 		title: string;
 	} = $props();
-
-	onMount(() => void ensureDatabaseLoaded());
 
 	const initialSettings = $derived(resolveProfileSettings(databaseStore.doc?.profileSettings));
 	const backHref = $derived(page.url.pathname.replace(/\/customize\/?$/, ''));

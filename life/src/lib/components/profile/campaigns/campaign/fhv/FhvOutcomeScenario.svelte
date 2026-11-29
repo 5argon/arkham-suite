@@ -26,10 +26,10 @@
 	const rows = $derived(
 		(FHV_SCENARIO_VIEWS[scenario] ?? []).map((g) => ({
 			heading: g.heading?.(),
-			stats: g.stats.map((st) => ({ value: counts[st.key] ?? 0, label: st.label() }))
+			stats: g.stats.map((st) => ({ tally: counts[st.key], label: st.label() }))
 		}))
 	);
-	const hit = $derived(rows.some((g) => g.stats.some((st) => st.value > 0)));
+	const hit = $derived(rows.some((g) => g.stats.some((st) => st.tally?.total)));
 	const headerCards = $derived(
 		passport.villagers.map((v) => ({
 			src: portraitUrl('fhv', v),

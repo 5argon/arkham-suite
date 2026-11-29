@@ -13,13 +13,8 @@
 
 	let { stat }: { stat: StandaloneArchiveStat | null } = $props();
 
-	const tally = (byTier: Record<string, number>) => ({
-		total: Object.values(byTier).reduce((a, b) => a + b, 0),
-		byTier
-	});
-
 	function stats(s: StandaloneArchiveStat): Stat[] {
-		const out: Stat[] = [{ tally: tally(s.playsByTier), label: m.standalones_stat_plays() }];
+		const out: Stat[] = [{ tally: s.plays, label: m.standalones_stat_plays() }];
 		if (!s.unwinnable)
 			out.push(
 				{ value: s.won, label: m.standalones_stat_won() },

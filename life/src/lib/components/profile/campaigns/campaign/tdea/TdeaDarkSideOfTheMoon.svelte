@@ -17,14 +17,14 @@
 			empty={m.campaign_tdea_moon_empty()}
 			rows={[
 				[
-					{ value: d?.carried, label: m.campaign_tdea_moon_carried() },
-					{ value: d?.travelled, label: m.campaign_tdea_moon_travelled() }
+					{ tally: d?.carried, label: m.campaign_tdea_moon_carried() },
+					{ tally: d?.travelled, label: m.campaign_tdea_moon_travelled() }
 				],
 				[
-					{ value: d?.randolphSurvivedVoyage, label: m.campaign_tdea_moon_survived() },
-					{ value: d?.randolphDiedVoyage, label: m.campaign_tdea_moon_died() }
+					{ tally: d?.randolphSurvivedVoyage, label: m.campaign_tdea_moon_survived() },
+					{ tally: d?.randolphDiedVoyage, label: m.campaign_tdea_moon_died() }
 				],
-				[{ value: tdea?.dreamersGrowWeaker, label: m.campaign_tdea_moon_grow_weaker() }]
+				[{ tally: tdea?.dreamersGrowWeaker, label: m.campaign_tdea_moon_grow_weaker() }]
 			]}
 		/>
 	{/snippet}

@@ -36,8 +36,7 @@ describe('version stats of a merged Return-to play', () => {
 
 	it('counts its resolution, verdict and reward on the version it faced', () => {
 		const v1 = unionVersions([base, returnTo], true).find((v) => v.value === 'I')!;
-		expect(v1.plays).toBe(2);
-		expect(v1.playsByTier).toEqual({ standard: 1, hard: 1 });
+		expect(v1.plays).toEqual({ total: 2, byTier: { standard: 1, hard: 1 } });
 		expect(v1.tallies).toEqual({
 			no_resolution: { total: 1, byTier: { standard: 1 } },
 			R1: { total: 1, byTier: { hard: 1 } }
@@ -50,7 +49,7 @@ describe('version stats of a merged Return-to play', () => {
 
 	it('leaves it out of the base family when Return-to plays are not merged', () => {
 		const v1 = unionVersions([base, returnTo], false).find((v) => v.value === 'I')!;
-		expect(v1.plays).toBe(1);
+		expect(v1.plays.total).toBe(1);
 		expect(v1.best).toBe(2);
 	});
 });

@@ -1,7 +1,7 @@
 /** Fortune and Folly: the heist's completed tasks against the rewards they unlock, the stakeout, and how the night ended. */
 import { choiceNumber, tallyPlays, tallyValues, type Play } from '../../records/play';
-import type { Tally } from '../../utils/tally';
-import { defineStandalonePage } from '../define';
+import { extentOf, type Tally } from '../../utils/tally';
+import { defineStandalonePage, type StandalonePageBlob } from '../define';
 import type { StandaloneRules } from '../rules';
 
 const S = 'fortune_and_folly_part_1';
@@ -50,13 +50,23 @@ export const FOF_RULES: StandaloneRules = {
 	]
 };
 
-export const buildFortuneAndFolly = defineStandalonePage(FOF_RULES, (plays) => {
-	const stakeout = {} as Record<(typeof FOF_STAKEOUT_TASKS)[number], Tally>;
+export interface StandaloneFof extends StandalonePageBlob {
+	/** Plays per completed-task count, with the stakeout's 2 added when it was skipped. */
+	tasks: Record<string, Tally>;
+	/** The most tasks one play completed; null when none recorded them. */
+	bestTasks: number | null;
+	skippedStakeout: Tally;
+	stakeout: Record<(typeof FOF_STAKEOUT_TASKS)[number], Tally>;
+	needTimeToRest: Tally;
+}
+
+export const buildFortuneAndFolly = defineStandalonePage<StandaloneFof>(FOF_RULES, (plays) => {
+	const stakeout = {} as StandaloneFof['stakeout'];
 	for (const t of FOF_STAKEOUT_TASKS)
 		stakeout[t] = tallyPlays(plays, (p) => p.has(`fof_${t}`) || p.has(`hidden.fof_${t}`));
 	return {
-		/** Plays per completed-task count, with the stakeout's 2 added when it was skipped. */
 		tasks: tallyValues(plays, fofTasks),
+		bestTasks: extentOf(plays.map(fofTasks)).max,
 		skippedStakeout: tallyPlays(plays, skipped),
 		stakeout,
 		needTimeToRest: tallyPlays(

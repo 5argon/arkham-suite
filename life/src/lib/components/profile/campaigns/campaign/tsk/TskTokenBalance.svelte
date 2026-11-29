@@ -49,11 +49,11 @@
 		TSK_BAG_ACTS.filter((a) => a.kind === kind).map((a) => ({
 			id: a.id,
 			label: tskBagActLabel(a),
-			count: tsk?.bagActCounts[a.id] ?? 0
+			tally: tsk?.bagActCounts[a.id]
 		}));
 	const trustActs = $derived(acts('trust'));
 	const deceptionActs = $derived(acts('deception'));
-	const anyActs = $derived([...trustActs, ...deceptionActs].some((a) => a.count > 0));
+	const anyActs = $derived([...trustActs, ...deceptionActs].some((a) => a.tally?.total));
 </script>
 
 {#snippet coins(token: ChaosToken, count: number)}

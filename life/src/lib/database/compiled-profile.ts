@@ -4,13 +4,14 @@
  * contract, so meaningful derived numbers belong in the payload as named fields rather than being
  * computed in components. `hydrateCompiledProfile` restores the dropped strings.
  */
+import { DatabaseError } from './errors';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
 
 /** Bumped on every breaking change to the file's shape; see compiled-profile-versions.md. */
-export const COMPILED_PROFILE_VERSION = 66;
+export const COMPILED_PROFILE_VERSION = 67;
 
 /** The oldest format whose blob shapes the current widgets read. */
-const MIN_COMPILED_PROFILE_VERSION = 66;
+const MIN_COMPILED_PROFILE_VERSION = 67;
 
 function omit<T extends object, K extends keyof T>(obj: T, keys: readonly K[]): Omit<T, K> {
 	const out = { ...obj };
@@ -30,14 +31,6 @@ export function stripCompiledProfile(p: ProfilePayload) {
 					...omit(a, ['title', 'text']),
 					items: a.items?.map((it) => omit(it, ['label']))
 				}))
-			})),
-			custom: p.achievements.custom.map((c) => omit(c, ['title', 'description'])),
-			coverage: p.achievements.coverage.map((cov) => ({
-				...omit(cov, ['campaignName']),
-				groups: cov.groups.map((g) => ({
-					...g,
-					branches: g.branches.map((b) => omit(b, ['text']))
-				}))
 			}))
 		},
 		clearGrid: p.clearGrid.map(withoutName),
@@ -48,19 +41,9 @@ export function stripCompiledProfile(p: ProfilePayload) {
 			...omit(e, ['name']),
 			endings: e.endings.map((x) => omit(x, ['text']))
 		})),
-		collections: p.collections.map((c) => ({
-			...omit(c, ['name']),
-			collections: c.collections.map((col) => ({
-				...omit(col, ['title']),
-				items: col.items.map((i) => omit(i, ['label']))
-			}))
-		})),
 		scenarios: p.scenarios.map((c) => ({
 			...omit(c, ['name']),
-			scenarios: c.scenarios.map((sc) => ({
-				...omit(sc, ['name']),
-				choices: sc.choices?.map((ch) => omit(ch, ['label']))
-			}))
+			scenarios: c.scenarios.map((sc) => omit(sc, ['name']))
 		})),
 		standaloneUsage: p.standaloneUsage.map((s) => ({
 			...omit(s, ['name']),
@@ -82,8 +65,6 @@ export interface CompiledProfileFile {
 	subject: ProfileSubject;
 	profile: CompiledProfile;
 }
-
-export class CompiledProfileError extends Error {}
 
 export function makeCompiledProfileFile(
 	subject: ProfileSubject,
@@ -110,17 +91,13 @@ export function parseCompiledProfileFile(value: unknown): CompiledProfileFile {
 		typeof v.profile !== 'object' ||
 		v.profile === null
 	) {
-		throw new CompiledProfileError('This file is not a recognizable compiled profile.');
+		throw new DatabaseError('profile-unrecognized');
 	}
 	if (v.v > COMPILED_PROFILE_VERSION) {
-		throw new CompiledProfileError(
-			`This compiled profile was made by a newer version (format ${v.v}). Please update first.`
-		);
+		throw new DatabaseError('profile-newer', { found: v.v });
 	}
 	if (v.v < MIN_COMPILED_PROFILE_VERSION) {
-		throw new CompiledProfileError(
-			`This compiled profile is too old to open (format ${v.v}). Export it again from arkham.life.`
-		);
+		throw new DatabaseError('profile-too-old', { found: v.v });
 	}
 	return value as CompiledProfileFile;
 }

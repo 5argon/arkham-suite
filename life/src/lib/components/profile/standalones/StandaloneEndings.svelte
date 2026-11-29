@@ -15,7 +15,7 @@
 		(rules?.endings ?? []).map((r) => ({
 			kind: r.kind,
 			label: standaloneText(`standalone_${rules?.prefix}_ending_${r.id}`),
-			resolution: r.resolutions[0],
+			resolutions: r.resolutions.slice(0, 1),
 			tally: tallies?.[r.id] ?? emptyTally(),
 			code: r.code
 		}))

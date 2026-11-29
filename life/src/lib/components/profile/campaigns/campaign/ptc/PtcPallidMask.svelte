@@ -21,12 +21,12 @@
 		: [];
 	const weaknesses = $derived(ctx.logOnly ? [] : (p?.randomizedWeaknesses ?? []));
 	const catacombs = $derived([
-		{ value: p?.enteredCatacombs, label: m.campaign_ptc_pallid_entered() },
-		{ value: p?.awokeInside, label: m.campaign_ptc_pallid_awoke() }
+		{ tally: p?.enteredCatacombs, label: m.campaign_ptc_pallid_entered() },
+		{ tally: p?.awokeInside, label: m.campaign_ptc_pallid_awoke() }
 	]);
 	const reachable = $derived(versionResolutions(ctx));
 	const hasData = $derived(
-		catacombs.some((s) => s.value) || hasVersionTable(ctx) || weaknesses.length > 0
+		catacombs.some((s) => s.tally?.total) || hasVersionTable(ctx) || weaknesses.length > 0
 	);
 </script>
 

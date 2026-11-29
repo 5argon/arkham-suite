@@ -31,4 +31,4 @@ export const rewardKindLabel = (victoryDisplay: boolean): string =>
 
 /** The version-table column header — "VP Highscore" / "XP Highscore". */
 export const rewardVersionColumn = (victoryDisplay: boolean): string =>
-	victoryDisplay ? m.campaign_version_xp() : m.campaign_version_exp();
+	victoryDisplay ? m.campaign_version_vp_highscore() : m.campaign_version_xp_highscore();

@@ -19,16 +19,16 @@
 				{
 					heading: m.campaign_tcu_greater_heading(),
 					stats: [
-						{ value: g?.openedPuzzleBox, label: m.campaign_tcu_greater_box() },
-						{ value: g?.guardianEmerged, label: m.campaign_tcu_greater_emerged() },
-						{ value: g?.guardianDefeated, label: m.campaign_tcu_greater_defeated() }
+						{ tally: g?.openedPuzzleBox, label: m.campaign_tcu_greater_box() },
+						{ tally: g?.guardianEmerged, label: m.campaign_tcu_greater_emerged() },
+						{ tally: g?.guardianDefeated, label: m.campaign_tcu_greater_defeated() }
 					]
 				},
 				{
 					heading: m.campaign_tcu_inner_heading(),
 					stats: [
-						{ value: ic?.inducted, label: m.campaign_tcu_inner_inducted() },
-						{ value: ic?.keptHidden, label: m.campaign_tcu_inner_hidden() }
+						{ tally: ic?.inducted, label: m.campaign_tcu_inner_inducted() },
+						{ tally: ic?.keptHidden, label: m.campaign_tcu_inner_hidden() }
 					]
 				}
 			]}

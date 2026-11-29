@@ -27,13 +27,13 @@
 						{
 							keepEmpty: true,
 							stats: [
-								{ value: ich?.trust, label: m.campaign_tfa_companion_trust() },
-								{ value: ich?.bond, label: m.campaign_tfa_companion_bond() }
+								{ tally: ich?.trust, label: m.campaign_tfa_companion_trust() },
+								{ tally: ich?.bond, label: m.campaign_tfa_companion_bond() }
 							]
 						},
 						[
-							{ value: ich?.wary, label: m.campaign_tfa_companion_wary() },
-							{ value: ich?.inTheDark, label: m.campaign_tfa_companion_in_the_dark() }
+							{ tally: ich?.wary, label: m.campaign_tfa_companion_wary() },
+							{ tally: ich?.inTheDark, label: m.campaign_tfa_companion_in_the_dark() }
 						]
 					]}
 				/>
@@ -45,11 +45,11 @@
 						{
 							keepEmpty: true,
 							stats: [
-								{ value: alj?.trust, label: m.campaign_tfa_companion_trust() },
-								{ value: alj?.rescued, label: m.campaign_tfa_companion_rescued() }
+								{ tally: alj?.trust, label: m.campaign_tfa_companion_trust() },
+								{ tally: alj?.rescued, label: m.campaign_tfa_companion_rescued() }
 							]
 						},
-						[{ value: alj?.missing, label: m.campaign_tfa_companion_missing() }]
+						[{ tally: alj?.missing, label: m.campaign_tfa_companion_missing() }]
 					]}
 				/>
 			</ThumbStats>

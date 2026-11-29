@@ -17,8 +17,8 @@ export interface ScenarioResolutionCoverage {
 	tallies: Record<string, Tally>;
 	/** Plays that reached a resolution campaign-data classifies as a win / loss; absent when none
 	 *  did. Neutral and unclassified resolutions count toward neither. */
-	succeed?: Tally;
-	failed?: Tally;
+	succeed: Tally | null;
+	failed: Tally | null;
 }
 export interface CampaignResolutionCoverage {
 	family: string;
@@ -64,8 +64,8 @@ export function buildResolutionCoverage(
 				all,
 				visited,
 				tallies: Object.fromEntries(visited.map((r) => [r, reached[r]])),
-				...(succeed ? { succeed } : {}),
-				...(failed ? { failed } : {})
+				succeed,
+				failed
 			});
 			visitedCount += visited.length;
 			totalCount += all.length;

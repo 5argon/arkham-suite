@@ -12,8 +12,8 @@
 	empty={m.campaign_eote_miasma_empty()}
 	rows={[
 		[
-			{ value: eoe?.miasma.plan, label: m.campaign_eote_miasma_plan() },
-			{ value: eoe?.miasma.eludes, label: m.campaign_eote_miasma_eludes() }
+			{ tally: eoe?.miasma.plan, label: m.campaign_eote_miasma_plan() },
+			{ tally: eoe?.miasma.eludes, label: m.campaign_eote_miasma_eludes() }
 		]
 	]}
 />

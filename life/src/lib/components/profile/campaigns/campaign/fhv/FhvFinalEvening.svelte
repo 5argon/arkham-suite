@@ -2,6 +2,7 @@
 <script lang="ts">
 	import type { CampaignFhv } from '$lib/campaign/campaigns/fhv';
 	import { logText } from '$lib/campaign/records/campaign-log-source';
+	import type { Tally } from '$lib/campaign/utils/tally';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
 		OutcomeList,
@@ -13,10 +14,10 @@
 
 	let { blob: fhv }: CampaignWidgetProps<CampaignFhv> = $props();
 
-	const item = (key: string, n = 0): OutcomeItem => ({
+	const item = (key: string, t?: Tally): OutcomeItem => ({
 		label: logText('fhv', key),
-		hit: n > 0,
-		count: n
+		hit: !!t?.total,
+		count: t?.total ?? 0
 	});
 
 	const groups = $derived.by(() => {

@@ -17,14 +17,14 @@
 	const s = $derived(blob?.shared.silverKey);
 </script>
 
-{#if s?.obtained}
+{#if s?.obtained.total}
 	<ThumbStats>
 		{#snippet thumb()}<CardThumb code={SILVER_KEY_CODE} />{/snippet}
 		<StatNumbers
 			rows={[
 				[
-					{ value: s.obtained, label: m.campaign_tde_key_obtained() },
-					{ value: s.withDreamQuest, label: m.campaign_tde_key_passed() }
+					{ tally: s.obtained, label: m.campaign_tde_key_obtained() },
+					{ tally: s.withDreamQuest, label: m.campaign_tde_key_passed() }
 				]
 			]}
 		/>

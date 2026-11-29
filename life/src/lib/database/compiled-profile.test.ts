@@ -1,14 +1,18 @@
+import { DatabaseError } from './errors';
 import { describe, expect, it } from 'vitest';
 import {
 	COMPILED_PROFILE_VERSION,
-	CompiledProfileError,
 	makeCompiledProfileFile,
 	parseCompiledProfileFile,
 	stripCompiledProfile
 } from './compiled-profile';
+import type { Tally } from '$lib/campaign/utils/tally';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
 
 /** A payload with one of every English-bearing structure populated. */
+/** A tally of `n` Standard plays. */
+const t = (n: number): Tally => ({ total: n, byTier: n ? { standard: n } : {} });
+
 function payload(): ProfilePayload {
 	return {
 		subject: {
@@ -74,39 +78,6 @@ function payload(): ProfilePayload {
 						}
 					]
 				}
-			],
-			custom: [
-				{
-					id: 'eoe_memories',
-					title: 'Memories Banished',
-					description: 'Total memories…',
-					scope: 'family',
-					family: 'eoe',
-					value: 4,
-					earned: true
-				}
-			],
-			coverage: [
-				{
-					campaignCode: 'eote',
-					family: 'eoe',
-					campaignName: 'Edge of the Earth',
-					exploredBranches: 1,
-					totalBranches: 2,
-					exploredPct: 50,
-					groups: [
-						{
-							scenario: 'ice_and_death_part_1',
-							branches: [
-								{
-									key: 'campaign_notes.camp_icy_wastes',
-									text: 'Camp - Icy Wastes (4)',
-									recorded: true
-								}
-							]
-						}
-					]
-				}
 			]
 		},
 		clearGrid: [
@@ -142,26 +113,10 @@ function payload(): ProfilePayload {
 						key: 'campaign_notes.nameless_madness_escaped',
 						text: 'the nameless madness escaped.',
 						kind: 'loss',
-						reached: true,
-						count: 1,
-						byTier: { hard: 1 }
+						tally: { total: 1, byTier: { hard: 1 } }
 					}
 				]
 			}
-		],
-		collections: [
-			{
-				family: 'eoe',
-				name: 'Edge of the Earth',
-				collections: [
-					{
-						sectionId: 'mementos',
-						title: 'Mementos',
-						items: [{ id: 'flute', label: 'Mesmerizing Flute', collected: true }],
-						collectedCount: 1
-					}
-				]
-			} as never
 		],
 		scenarios: [
 			{
@@ -174,8 +129,7 @@ function payload(): ProfilePayload {
 						best: 0,
 						total: 0,
 						bestByTier: {},
-						plays: 3,
-						playsByTier: { standard: 2, hard: 1 },
+						plays: { total: 3, byTier: { standard: 2, hard: 1 } },
 						resolutions: ['no_resolution', 'R1'],
 						visited: ['R1'],
 						tallies: { R1: { total: 3, byTier: { standard: 2, hard: 1 } } },
@@ -226,7 +180,7 @@ function payload(): ProfilePayload {
 					allInsane: true,
 					result: 'lose',
 					pyrrhic: false,
-					difficulty: 'hard'
+					tier: 'hard'
 				}
 			]
 		},
@@ -234,22 +188,28 @@ function payload(): ProfilePayload {
 			eoe: {
 				family: 'eoe',
 				plays: 3,
-				killed: { dyer: 2 },
-				demons: { kensler: 1 },
-				survived: { kensler: 3 },
-				rescued: { dyer: 1 },
-				supplies: { green_soapstone: 2 },
-				camped: { camp_icy_wastes: 1 },
-				memoriesBanishedLocations: { airfield: 2 },
-				memoriesBanishedEnemies: { hunt_gone_awry: 1 },
+				killed: { dyer: t(2) },
+				demons: { kensler: t(1) },
+				survived: { kensler: t(3) },
+				rescued: { dyer: t(1) },
+				supplies: { green_soapstone: t(2) },
+				camped: { camp_icy_wastes: t(1) },
+				memoriesBanishedLocations: { airfield: t(2) },
+				memoriesBanishedEnemies: { hunt_gone_awry: t(1) },
 				memoriesBanishedLocationsCount: 1,
 				memoriesBanishedEnemiesCount: 1,
 				banishedPerRun: { max: 5, min: 2 },
-				fatalMiragePlayCounts: { once: 1, twice: 0, thrice: 1 },
+				fatalMiragePlayCounts: { once: t(1), twice: t(0), thrice: t(1) },
 				frost: { max: 6, min: 2 },
 				shelter: { max: 4, min: 1 },
-				miasma: { plan: 2, eludes: 1 },
-				iceAndDeath: { skippedPart2: 1, skippedPart3: 0, fled: 1, escaped: 2, defeated: 1 }
+				miasma: { plan: t(2), eludes: t(1) },
+				iceAndDeath: {
+					skippedPart2: t(1),
+					skippedPart3: t(0),
+					fled: t(1),
+					escaped: t(2),
+					defeated: t(1)
+				}
 			}
 		},
 		specialInteractions: [],
@@ -314,15 +274,10 @@ describe('stripCompiledProfile', () => {
 	it('drops every re-derivable English string', () => {
 		// A representative sample of each English-bearing field is gone from the artifact.
 		for (const s of [
-			'Edge of the Earth', // family/campaign names (clearGrid/winLossRecord/endings/coverage/collections/families)
+			'Edge of the Earth', // family/campaign names (clearGrid/winLossRecord/endings/families)
 			'Mad With Power',
 			'Exhaust fifteen', // achievement title/text
-			'Memories Banished',
-			'Total memories', // custom achievement title/description
-			'Camp - Icy Wastes', // coverage branch text
 			'the nameless madness escaped', // ending text
-			'Mementos',
-			'Mesmerizing Flute', // collection title + item label
 			'Carnevale of Horrors' // standalone scenario name (re-derivable from its id)
 		]) {
 			expect(json).not.toContain(s);
@@ -335,7 +290,6 @@ describe('stripCompiledProfile', () => {
 		expect(json).toContain('eoe'); // family key
 		expect(json).toContain('mad_with_power'); // achievement id
 		expect(json).toContain('campaign_notes.nameless_madness_escaped'); // ending key
-		expect(json).toContain('mementos'); // collection sectionId
 		expect(json).toContain('01087'); // card code
 		// structure + numbers preserved
 		expect(out.achievements).toBeTruthy();
@@ -354,19 +308,23 @@ describe('stripCompiledProfile', () => {
 			resolutions: ['R1']
 		});
 		// The cross-family summary block + precomputed blob aggregates are carried whole
-		// (pure numbers — the public-contract headline fields).
+		// (the public-contract headline fields).
 		expect(out.summary.totalPlays).toBe(2);
 		expect(out.summary.achievementsTotal).toBe(1);
 		expect(out.bespoke.eoe!.memoriesBanishedLocationsCount).toBe(1);
-		expect(out.bespoke.eoe!.fatalMiragePlayCounts).toEqual({ once: 1, twice: 0, thrice: 1 });
+		expect(out.bespoke.eoe!.fatalMiragePlayCounts).toEqual({
+			once: t(1),
+			twice: t(0),
+			thrice: t(1)
+		});
 		expect(out.scenarios[0].scenarios[0].tallies.R1).toEqual({
 			total: 3,
 			byTier: { standard: 2, hard: 1 }
 		});
 		// EotE bespoke tallies are included verbatim (member/item ids + counts, no English).
-		expect(out.bespoke.eoe!.killed.dyer).toBe(2);
-		expect(out.bespoke.eoe!.survived.kensler).toBe(3);
-		expect(out.bespoke.eoe!.camped.camp_icy_wastes).toBe(1);
+		expect(out.bespoke.eoe!.killed.dyer).toEqual(t(2));
+		expect(out.bespoke.eoe!.survived.kensler).toEqual(t(3));
+		expect(out.bespoke.eoe!.camped.camp_icy_wastes).toEqual(t(1));
 	});
 });
 
@@ -404,17 +362,19 @@ describe('compiled profile file (envelope)', () => {
 		expect(parsed).toEqual(file);
 	});
 
-	it('rejects unrecognizable or newer files', () => {
-		expect(() => parseCompiledProfileFile({})).toThrow(CompiledProfileError);
-		expect(() => parseCompiledProfileFile({ kind: 'something-else', v: 1, profile: {} })).toThrow(
-			CompiledProfileError
-		);
-		expect(() =>
-			parseCompiledProfileFile({
-				kind: 'arkham-life-compiled-profile',
-				v: COMPILED_PROFILE_VERSION + 1,
-				profile: {}
-			})
-		).toThrow(CompiledProfileError);
+	it('rejects unrecognizable, newer and too-old files with a code', () => {
+		const codeOf = (value: unknown) => {
+			try {
+				parseCompiledProfileFile(value);
+			} catch (e) {
+				return e instanceof DatabaseError ? e.code : 'other';
+			}
+			return 'none';
+		};
+		expect(codeOf({})).toBe('profile-unrecognized');
+		expect(codeOf({ kind: 'something-else', v: 1, profile: {} })).toBe('profile-unrecognized');
+		const kind = 'arkham-life-compiled-profile';
+		expect(codeOf({ kind, v: COMPILED_PROFILE_VERSION + 1, profile: {} })).toBe('profile-newer');
+		expect(codeOf({ kind, v: 1, profile: {} })).toBe('profile-too-old');
 	});
 });

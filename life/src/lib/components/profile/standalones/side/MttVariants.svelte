@@ -1,7 +1,11 @@
 <!-- @component Machinations Through Time: the Machination and Plot drawn at setup each play. -->
 <script lang="ts">
-	import { MTT_MACHINATIONS, MTT_PLOTS } from '$lib/campaign/standalones/side/epic-multiplayer';
-	import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
+	import {
+		MTT_MACHINATIONS,
+		MTT_PLOTS,
+		type StandaloneMtt
+	} from '$lib/campaign/standalones/side/epic-multiplayer';
+
 	import type { Tally } from '$lib/campaign/utils/tally';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
@@ -12,8 +16,7 @@
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	type Blob = NonNullable<StandaloneBlobs['side.machinations_through_time']>;
-	let { blob }: CampaignWidgetProps<Blob> = $props();
+	let { blob }: CampaignWidgetProps<StandaloneMtt> = $props();
 
 	const toTiles = (
 		list: readonly { id: string; code: string }[],

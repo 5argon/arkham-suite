@@ -49,7 +49,16 @@ describe('buildTtn', () => {
 		expect(b.culprits.lina.total).toBe(1);
 		expect(b.culprits.eugene.total).toBe(0);
 		expect(b.culprits.albrecht.byTier).toEqual({ hard: 1, expert: 1 });
-		expect(b.endings.stoppedAlbrecht.byTier).toEqual({ expert: 1 });
-		expect(b.endings.stillAtLarge.total).toBe(1);
+	});
+
+	it('tallies each ending by its note or its resolution', () => {
+		expect(Object.fromEntries(Object.entries(b.endings).map(([id, t]) => [id, t.total]))).toEqual({
+			saved_lina: 1,
+			stopped_eugene: 0,
+			stopped_albrecht: 1,
+			at_large: 1,
+			failed: 0
+		});
+		expect(b.endings.stopped_albrecht.byTier).toEqual({ expert: 1 });
 	});
 });

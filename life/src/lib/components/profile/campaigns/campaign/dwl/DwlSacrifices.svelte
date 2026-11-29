@@ -25,7 +25,9 @@
 	);
 	const hasAllies = $derived(allies.some((a) => a.survived.total || a.sacrificed.total));
 	const silas = $derived(dwl?.silas);
-	const hasSilas = $derived(!!silas && silas.killed + silas.restored + silas.banished > 0);
+	const hasSilas = $derived(
+		!!silas && silas.killed.total + silas.restored.total + silas.banished.total > 0
+	);
 
 	const columns = [
 		{ label: m.campaign_dwl_sacrifices_ally() },
@@ -54,9 +56,9 @@
 				{
 					heading: m.campaign_dwl_silas_heading(),
 					stats: [
-						{ value: silas?.killed, label: m.campaign_dwl_silas_killed() },
-						{ value: silas?.restored, label: m.campaign_dwl_silas_restored() },
-						{ value: silas?.banished, label: m.campaign_dwl_silas_banished() }
+						{ tally: silas?.killed, label: m.campaign_dwl_silas_killed() },
+						{ tally: silas?.restored, label: m.campaign_dwl_silas_restored() },
+						{ tally: silas?.banished, label: m.campaign_dwl_silas_banished() }
 					]
 				}
 			]}

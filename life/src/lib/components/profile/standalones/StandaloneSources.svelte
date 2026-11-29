@@ -8,7 +8,7 @@
 		campaignProduct
 	} from '$lib/components/campaign/campaign-identity';
 	import {
-		COUNT_ACCENT,
+		BarList,
 		SectionLabel,
 		StatNumbers,
 		WidgetEmpty
@@ -18,14 +18,15 @@
 	let { stat }: { stat: StandaloneArchiveStat | null } = $props();
 
 	const insertions = $derived(stat?.insertions ?? []);
-	const inserted = $derived(insertions.reduce((n, i) => n + i.plays, 0));
 	const rows = $derived(
 		insertions.map((i) => ({
-			...i,
-			name: getCampaignLog(i.family)?.db.name ?? i.family,
-			product: campaignProduct(campaignCodeForFamily(i.family))
+			id: i.family,
+			label: getCampaignLog(i.family)?.db.name ?? i.family,
+			value: i.plays,
+			text: `×${i.plays}`
 		}))
 	);
+	const productOf = (family: string) => campaignProduct(campaignCodeForFamily(family));
 </script>
 
 {#if stat}
@@ -36,7 +37,7 @@
 					keepEmpty: true,
 					stats: [
 						{ value: stat.archivePlays ?? 0, label: m.standalones_sources_archive() },
-						{ value: inserted, label: m.standalones_sources_inserted() }
+						{ value: stat.insertedPlays, label: m.standalones_sources_inserted() }
 					]
 				}
 			]}
@@ -46,19 +47,17 @@
 				<SectionLabel variant="heading" align="center"
 					>{m.standalones_sources_campaigns_heading()}</SectionLabel
 				>
-				<ul class="mx-auto max-w-sm space-y-1">
-					{#each rows as r (r.family)}
-						<li
-							class="border-primary-100 dark:border-primary-800 flex items-center gap-2 border-b py-1 text-sm last:border-0"
-						>
-							{#if r.product}<span class="text-primary-600 dark:text-primary-300"
-									><ProductIcon product={r.product} /></span
-								>{/if}
-							<span class="min-w-0 flex-1 truncate text-black dark:text-white">{r.name}</span>
-							<span class="{COUNT_ACCENT} shrink-0 font-semibold tabular-nums">×{r.plays}</span>
-						</li>
-					{/each}
-				</ul>
+				<div class="mx-auto max-w-sm">
+					<BarList {rows}>
+						{#snippet icon(r)}
+							{@const product = productOf(r.id)}
+							{#if product}
+								<span class="text-primary-600 dark:text-primary-300"><ProductIcon {product} /></span
+								>
+							{/if}
+						{/snippet}
+					</BarList>
+				</div>
 			</div>
 		{/if}
 	</div>

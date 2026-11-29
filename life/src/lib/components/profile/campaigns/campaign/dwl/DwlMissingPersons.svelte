@@ -11,8 +11,8 @@
 
 	const tiles = $derived<LitTile[]>(
 		DWL_PERSONS.map(({ id, code }) => {
-			const rescued = dwl?.persons[id]?.rescued ?? 0;
-			const left = dwl?.persons[id]?.leftKidnapped ?? 0;
+			const rescued = dwl?.persons[id]?.rescued.total ?? 0;
+			const left = dwl?.persons[id]?.leftKidnapped.total ?? 0;
 			const detail = [
 				rescued ? m.campaign_dwl_persons_rescued({ times: nTimes(rescued) }) : '',
 				left ? m.campaign_dwl_persons_kidnapped({ times: nTimes(left) }) : ''

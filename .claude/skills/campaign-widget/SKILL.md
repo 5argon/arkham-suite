@@ -111,7 +111,8 @@ export const buildDwl = defineCampaignBuilder<CampaignDwl>('dwl', (plays) => ({
 
 Import primitives from `$lib/components/profile/_primitives` (a barrel). Shared tones live in
 `_primitives/tones.ts`: `COUNT_ACCENT` / `COUNT_MUTED` for counts, `ACCENT.{good,caution,bad,sky,violet}`
-for meaning, `UNREACHED` for something not reached yet, `ROW_DIVIDER`, `PANEL`, and `BIG_NUMBER.{lg,md,sm}`.
+for meaning, `UNREACHED` for something not reached yet, `ROW_DIVIDER`, `PANEL`, `COUNT_BADGE` (a tile's
+count badge), and `BIG_NUMBER.{lg,md,sm}`.
 Use them instead of writing the colour classes again.
 
 | You need… | Use | Notes |
@@ -123,11 +124,11 @@ Use them instead of writing the colour classes again.
 | A table | `WidgetTable` | `columns` + a `row` snippet. Never a raw `<table>`. |
 | A first cell with a scenario icon and name | `ScenarioNameCell` (campaigns/campaign/) | |
 | Card rows with a trailing value | `CardLineList` | Trailing snippet: a count, a date, or a `CardStrip`. |
-| A wall of square tiles lit by count | `LitTileGrid` | A tile takes a card `code` (art + default label) or an `image`; hover `detail` via `tallyDetail` from `utils/difficulty.ts`. A tile with no image shows its name inside instead of below. It is a size container, so in a shrink-wrapped flex parent give its wrapper a width. |
+| A wall of square tiles lit by count | `LitTileGrid` (`wideRows` for a second row layout when wide) | A tile takes a card `code` (art + default label) or an `image`; hover `detail` via `tallyDetail` from `utils/difficulty.ts`. A tile with no image shows its name inside instead of below. It is a size container, so in a shrink-wrapped flex parent give its wrapper a width. |
 | A single card or portrait thumbnail | `CardThumb` | `code` or `src`; alt/title default to the card name; `dim` greys an unreached one. |
 | A thumb beside or above its numbers | `ThumbStats` | `position` beside \| above, snippets `thumb` and `children`. |
 | A `×n` count, dash at zero | `TimesCount` | `value` or `tally` (difficulty hover); tone `COUNT_ACCENT` by default. |
-| An achievement's trophy and `×count` | `AchievementMark` | `earned`, `count`. |
+| An achievement's trophy and `×count` | `AchievementMark` | `earned`, `count`; the title is its children, the count follows it. |
 | A small label pill | `Chip` | Neutral by default; `class` recolours it. |
 | Card rows with a count | `CardCountList` | Ranked card rows for the deck pages. |
 | Investigator rows with a figure | `InvestigatorRows` | Portrait, name and a trailing figure, linking to the investigator page. |
@@ -173,13 +174,14 @@ is a widget page too, keyed by `standaloneKey(catalogue, scenario)` (`side.ttn`)
 - A page's plays are its Standalone Archives plus the side stories played inside campaigns. A side
   story has only its resolution and its own Extra choices (no log notes), so a builder reads each
   ending from the note or the resolution.
-- Most side stories declare their rules in `campaign/standalones/side/<family>.ts` and build with
+- Every side story (Traces to Nowhere included) declares its rules in `campaign/standalones/side/<family>.ts` and build with
   `defineStandalonePage(rules, own?)`: `endings` (each with its resolutions, Campaign Notes, an
   optional `when`, a face card) and `cards` (each earnable card with its `earned(play)` rule) feed the
   shared `standaloneEndings` and `standaloneCards` widgets; labels are
   `standalone_<prefix>_ending_<id>` in `messages/profile/standalones/standalone/side/`. Register the
   rules in `rules-registry.ts` and the builder in `registry.ts`. The parallel-investigator challenges
-  are one `CHALLENGES` table feeding `challengeAdvanced` and `challengeScore`. Default rows come from
+  are one `CHALLENGES` table feeding `challengeAdvanced` and `challengeScore`; their win and loss
+  come from campaign-data `resolutionOutcomes`. Default rows come from
   `standaloneLayout(key, { lead, halves })`, which pairs the widgets that fit so no row is half empty.
   `side-pages.test.ts` checks every rule's resolutions, labels and card codes.
 - A side story's Extra questions live in campaign-data curation (`side.json`), with
@@ -219,6 +221,9 @@ These pages read decks, not logs. Their data is the deck career:
   investigator's specialties are rows in `specialties.ts` (`BY_INVESTIGATOR`), written from the
   investigator's ability. Both need a title in `messages/profile/cards` or
   `messages/profile/investigators` (`decks_archetype`, `investigators_specialty`).
+- The `bonded` theme tags the card a deck takes (the one a bonded card's `bonded_to` names), not
+  the bonded card. Campaign dates reach deck-side numbers at assembly through `meta.playDates`, so a
+  date edit never changes the cards segment.
 - A decklist is optional: a deck recorded with only its investigator still counts as a deck. Widgets
   that read lists say how many lists they read and show `decks_no_lists` when there are none.
 
@@ -234,8 +239,14 @@ campaigns are listed in `profile-widgets.test.ts`.
 - Never label a number with a raw campaign-log sentence. Give each logged fork a short label and a
   heading in a per-campaign table (`tdc/tdc-views.ts`, `fhv/fhv-views.ts`) and render `StatNumbers`;
   `scenario-views.test.ts` checks the table only reads keys the precompute counts.
-- A finale's endings are a 2-column grid of `OutcomeFace` + label + `ResolutionChips` + ×count
-  (NotZ Devourer Below, BoA Queen of Ash, TDC Doom of Arkham).
+- A finale's endings are an `EndingsGrid`: the builder emits `FinaleEnding[]` through
+  `tallyFinaleEndings` (`campaigns/define.ts`) with each ending's `kind`, `resolutions` and tally, and
+  the widget only labels them (`labelledEndings`, `campaigns/campaign/endings.ts`). Only endings a
+  play reaches one of go in the grid, and `resolutions` only names ids in that scenario's
+  campaign-data `resolutions` (`finale-endings.test.ts` checks it). Outcomes a play can record
+  together stay `StatNumbers` groups beside the grid (Into the Maelstrom's flood and Harper notes).
+- A count that can be zero is an empty Tally in the blob, never a missing key: `StatNumbers` shows
+  a dash for a missing value.
 - Give a passport a header card (`headerCards`): the scenario's enemy, ally or artifact. Encounter
   cards missing from `cards.json` (CoB) still have CDN art; pass `label` for their name.
 - `{#each}` blocks are keyed.

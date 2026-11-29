@@ -27,12 +27,12 @@ describe('buildTcu missing persons', () => {
 
 	it('reads each fate, trail and Union and Disillusion standing', () => {
 		const gavriella = t.missingPersons.find((p) => p.code === '05046')!;
-		expect(gavriella.trail).toBe(2);
-		expect(gavriella.fates).toEqual([
-			{ fate: 'disappeared_into_the_mist', plays: 1 },
-			{ fate: 'pulled_into_the_spectral_realm', plays: 1 }
+		expect(gavriella.trail.total).toBe(2);
+		expect(gavriella.fates.map((f) => [f.fate, f.plays.total])).toEqual([
+			['disappeared_into_the_mist', 1],
+			['pulled_into_the_spectral_realm', 1]
 		]);
-		expect(gavriella.union).toEqual({ alive: 1, dead: 1 });
+		expect([gavriella.union.alive.total, gavriella.union.dead.total]).toEqual([1, 1]);
 		expect(t.missingPersons.find((p) => p.code === '05049')!.any).toBe(true);
 		expect(t.missingPersons.find((p) => p.code === '05047')!.any).toBe(false);
 	});

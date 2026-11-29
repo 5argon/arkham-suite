@@ -7,19 +7,20 @@
 
 	let { ctx }: CampaignWidgetProps<unknown> = $props();
 
-	const inside = $derived((ctx.standalone?.history ?? []).filter((h) => h.hostFamily));
-	const ended = $derived(inside.filter((h) => h.verdict === 'lost'));
-	const names = $derived([
-		...new Set(ended.map((h) => getCampaignLog(h.hostFamily ?? '')?.db.name ?? h.hostFamily ?? ''))
-	]);
+	const stat = $derived(ctx.standalone);
+	const names = $derived(
+		(stat?.insertions ?? [])
+			.filter((i) => i.lost > 0)
+			.map((i) => getCampaignLog(i.family)?.db.name ?? i.family)
+	);
 </script>
 
-{#if inside.length}
+{#if stat?.insertedPlays}
 	<StatNumbers
 		rows={[
 			[
-				{ value: inside.length, label: m.standalone_blob_inside() },
-				{ value: ended.length, label: m.standalone_blob_devoured_campaigns() }
+				{ value: stat.insertedPlays, label: m.standalone_blob_inside() },
+				{ value: stat.insertedLost, label: m.standalone_blob_devoured_campaigns() }
 			]
 		]}
 	/>

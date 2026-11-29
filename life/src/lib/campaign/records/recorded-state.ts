@@ -18,7 +18,6 @@ import { HALF_CAMPAIGN_KEY, INTERCONNECTED_KEY, noteKey } from './log-keys';
 export const RESERVED = {
 	/** Token code → count. */
 	chaosBag: '__chaos_bag',
-	ultimatums: '__ultimatums',
 	/** Extra: scenario id → victory display (or Experience total). */
 	scenarioXp: '__xp',
 	/** Extra, standalone archives: scenario id → experience earned on top of the victory display. */
@@ -31,9 +30,6 @@ export const RESERVED = {
 	scenarioSkipped: '__skipped',
 	/** Extra: side stories played in the campaign, in order (key = zero-padded index). */
 	standalones: '__standalone',
-	/** Read-only: `"<standalone>::<section>.<id>"` entries from records made before side-story entries
-	 *  were recorded into their real section. No editor writes it. */
-	standaloneLog: '__standalone_log',
 	/** Extra, TSK: `"<scenario>.<level|version>"` → tsk-solver option id. */
 	scenarioTier: '__scenario_tier'
 } as const;
@@ -220,7 +216,6 @@ export function toRecordedState(
 	const logCounts: Record<string, number> = {};
 	const recordedSectionItems: Record<string, Set<string>> = {};
 	const finalChaosBag: Record<string, number> = {};
-	const ultimatums: string[] = [];
 	const partnerStatuses: Record<string, Record<string, Set<string>>> = {};
 	const scenarioChoiceValues: Record<string, string> = {};
 
@@ -235,18 +230,6 @@ export function toRecordedState(
 			// zero in EotE) must appear as 0, not undefined, so that `chaosToken`
 			// achievement inference can distinguish "zero" from "bag not recorded".
 			finalChaosBag[l.key] = firstNumber(l.args) ?? 0;
-			continue;
-		}
-		if (l.section === RESERVED.ultimatums) {
-			ultimatums.push(l.key);
-			continue;
-		}
-		if (l.section === RESERVED.standaloneLog) {
-			const sep = l.key.indexOf('::');
-			const realKey = sep < 0 ? l.key : l.key.slice(sep + 2);
-			recordedLogs.add(realKey);
-			const n = firstNumber(l.args);
-			if (n !== undefined) logCounts[realKey] = n;
 			continue;
 		}
 		if (isReservedSection(l.section)) continue;
@@ -299,7 +282,6 @@ export function toRecordedState(
 	};
 	if (crossedLogs.size) state.crossedLogs = crossedLogs;
 	if (options.difficulty) state.difficulty = options.difficulty;
-	if (ultimatums.length) state.ultimatums = ultimatums;
 	if (Object.keys(partnerStatuses).length) state.partnerStatuses = partnerStatuses;
 	if (Object.keys(scenarioChoiceValues).length) state.scenarioChoiceValues = scenarioChoiceValues;
 	return state;

@@ -114,7 +114,7 @@ and icon are on the widget frame.
 	});
 
 	const playsStat = $derived<Tally | null>(
-		plays ?? (showPlays ? { total: stat?.plays ?? 0, byTier: stat?.playsByTier ?? {} } : null)
+		plays ?? (showPlays ? (stat?.plays ?? { total: 0, byTier: {} }) : null)
 	);
 	const succeed = $derived(stat?.succeed ?? null);
 	const failed = $derived(stat?.failed ?? null);
@@ -257,8 +257,9 @@ and icon are on the widget frame.
 							)}
 						onmouseleave={tip.hide}
 					>
-						<AchievementMark earned={a.earned} count={a.earnCount} />
-						<span class="font-medium text-black dark:text-white">{a.title}</span>
+						<AchievementMark earned={a.earned} count={a.earnCount}>
+							<span class="font-medium text-black dark:text-white">{a.title}</span>
+						</AchievementMark>
 					</li>
 				{/each}
 			</ul>

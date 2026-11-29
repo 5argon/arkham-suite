@@ -13,7 +13,7 @@ export { noteKey };
 const RETURN_TO_PREFIX = 'return_to_';
 
 /** The tier of a play recorded without one. */
-export const DEFAULT_TIER = 'standard';
+const DEFAULT_TIER = 'standard';
 
 /** A play's difficulty tier. */
 export function tierOf(rec: Pick<CampaignRecord, 'recorded'>): string {

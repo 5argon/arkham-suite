@@ -5,7 +5,13 @@ import { bumpTally, emptyTally } from '../utils/tally';
 import { bestPerTier, tallyNotes, tallyPlays, type Play } from '../records/play';
 import { rewardFor } from '../rewards/reward-defs';
 import { tallyReward } from '../rewards/rewards';
-import { defineCampaignBuilder, type CampaignBlobBase } from './define';
+import {
+	defineCampaignBuilder,
+	tallyFinaleEndings,
+	type CampaignBlobBase,
+	type FinaleEnding,
+	type FinaleEndingRule
+} from './define';
 
 /**
  * The six People of Arkham. One is set aside as the Servant of Flame's true identity; the other
@@ -74,10 +80,8 @@ export interface CampaignBoa extends CampaignBlobBase {
 		bestInterrogated: { tier: string; interrogated: number }[];
 	};
 	queenOfAsh: {
-		defeatedElokoss: Tally;
-		stoppedRebirth: Tally;
-		floodedRitual: Tally;
-		elokossReborn: Tally;
+		/** Best first. */
+		endings: FinaleEnding[];
 		/** Each investigator began with 1 clue: scoured Arkham for answers. */
 		headStart: Tally;
 		/** Cultists waited in the sewers: stirred up trouble. */
@@ -92,11 +96,17 @@ export interface CampaignBoa extends CampaignBlobBase {
 const COLLECTOR = rewardFor('boa', 'queen_of_ash')!;
 
 const SMOKE_ENDINGS = ['discovered_the_cults_whereabouts', 'failed_in_their_search'];
-const QUEEN_ENDINGS = [
-	'defeated_elokoss_and_the_brethren_of_ash',
-	'stopped_elokoss_glorious_rebirth',
-	'flooded_the_ritual',
-	'elokoss_was_reborn'
+/** Queen of Ash's endings, best first. */
+const QUEEN_ENDINGS: FinaleEndingRule[] = [
+	{
+		id: 'defeated',
+		kind: 'best',
+		resolutions: ['R1'],
+		note: 'defeated_elokoss_and_the_brethren_of_ash'
+	},
+	{ id: 'stopped', kind: 'best', resolutions: ['R2'], note: 'stopped_elokoss_glorious_rebirth' },
+	{ id: 'flooded', kind: 'win', resolutions: ['R3'], note: 'flooded_the_ritual' },
+	{ id: 'reborn', kind: 'loss', resolutions: ['no_resolution'], note: 'elokoss_was_reborn' }
 ];
 
 const harbingerNote = (id: BoaSuspectId) => `${id}_harbinger`;
@@ -112,7 +122,7 @@ export const buildBoa = defineCampaignBuilder<CampaignBoa>('boa', (plays) => {
 		};
 
 	const reachedSmoke = (p: Play) => SMOKE_ENDINGS.some((note) => p.has(note));
-	const reachedQueen = (p: Play) => QUEEN_ENDINGS.some((note) => p.has(note));
+	const reachedQueen = (p: Play) => QUEEN_ENDINGS.some((e) => !!e.note && p.has(e.note));
 	const interrogatedIn = (p: Play) => BOA_SUSPECTS.filter((s) => p.has(codexNote(s.codex))).length;
 
 	for (const p of plays) {
@@ -160,12 +170,7 @@ export const buildBoa = defineCampaignBuilder<CampaignBoa>('boa', (plays) => {
 			}))
 		},
 		queenOfAsh: {
-			...tallyNotes(plays, {
-				defeatedElokoss: 'defeated_elokoss_and_the_brethren_of_ash',
-				stoppedRebirth: 'stopped_elokoss_glorious_rebirth',
-				floodedRitual: 'flooded_the_ritual',
-				elokossReborn: 'elokoss_was_reborn'
-			}),
+			endings: tallyFinaleEndings(plays, QUEEN_ENDINGS),
 			headStart: tallyPlays(plays, (p) => reachedQueen(p) && p.has('scoured_arkham_for_answers')),
 			ambushed: tallyPlays(plays, (p) => reachedQueen(p) && p.has('stirred_up_trouble')),
 			extraDoom: tallyPlays(plays, (p) => reachedQueen(p) && p.has('failed_in_their_search')),

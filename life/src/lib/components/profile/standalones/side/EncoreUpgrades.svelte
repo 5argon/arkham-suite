@@ -1,13 +1,15 @@
 <!-- @component Enthralling Encore: the parallel investigators who upgraded their signature card after a win, and whose weakness turned advanced after a loss. -->
 <script lang="ts">
-	import { ENCORE_INVESTIGATORS } from '$lib/campaign/standalones/side/challenges';
-	import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
+	import {
+		ENCORE_INVESTIGATORS,
+		type StandaloneEncore
+	} from '$lib/campaign/standalones/side/challenges';
+
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { LitTileGrid, WidgetEmpty, type LitTile } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	type Blob = NonNullable<StandaloneBlobs['side.enthralling_encore']>;
-	let { blob }: CampaignWidgetProps<Blob> = $props();
+	let { blob }: CampaignWidgetProps<StandaloneEncore> = $props();
 
 	const tiles = $derived<LitTile[]>(
 		ENCORE_INVESTIGATORS.map((inv) => {

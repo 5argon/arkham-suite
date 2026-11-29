@@ -41,17 +41,6 @@
 			}
 		}
 	],
-	"shared_count_times": [
-		{
-			"declarations": ["input count"],
-			"selectors": ["count"],
-			"match": {
-				"count=1": "once",
-				"count=2": "twice",
-				"count=*": "{count} times"
-			}
-		}
-	],
 	"shared_count_time": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
@@ -62,6 +51,8 @@
 			}
 		}
 	],
+	"shared_ending_dwl_won_lost_forever": "the investigators win the campaign, but are never seen again.",
+	"shared_entry_name_placeholder": "them",
 	"shared_resolution_n": "Resolution {n}",
 	"shared_resolution_none": "No resolution was reached",
 	"shared_resolution_none_tail": "No resolution — {tail}",

@@ -1,14 +1,13 @@
 <!-- @component The Midwinter Gala: which faction asked for your help each play, and how often you escaped with the Jewel for them. -->
 <script lang="ts">
-	import { MWG_FACTIONS } from '$lib/campaign/standalones/side/midwinter-gala';
-	import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
+	import { MWG_FACTIONS, type StandaloneMwg } from '$lib/campaign/standalones/side/midwinter-gala';
+
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { LitTileGrid, WidgetEmpty, type LitTile } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import { standaloneText } from './text';
 
-	type Blob = NonNullable<StandaloneBlobs['side.the_midwinter_gala']>;
-	let { blob }: CampaignWidgetProps<Blob> = $props();
+	let { blob }: CampaignWidgetProps<StandaloneMwg> = $props();
 
 	const tiles = $derived<LitTile[]>(
 		MWG_FACTIONS.map((f) => {

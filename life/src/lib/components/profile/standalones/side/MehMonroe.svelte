@@ -1,12 +1,11 @@
 <!-- @component Murder at the Excelsior Hotel's interlude: telling Sergeant Monroe the truth or lying, and whether the police ended up on your side. -->
 <script lang="ts">
-	import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
+	import type { StandaloneMeh } from '$lib/campaign/standalones/side/excelsior';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	type Blob = NonNullable<StandaloneBlobs['side.murder_at_the_excelsior_hotel']>;
-	let { blob }: CampaignWidgetProps<Blob> = $props();
+	let { blob }: CampaignWidgetProps<StandaloneMeh> = $props();
 
 	const mo = $derived(blob?.monroe);
 </script>

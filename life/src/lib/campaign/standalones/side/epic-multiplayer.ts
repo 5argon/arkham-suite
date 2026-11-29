@@ -1,7 +1,7 @@
 /** The epic multiplayer scenarios: The Labyrinths of Lunacy's groups and escapes, War of the Outer Gods' warring cults and relics, and Machinations Through Time's timeline. */
 import { pickedCards, tallyPlays, type Play } from '../../records/play';
 import type { Tally } from '../../utils/tally';
-import { defineStandalonePage } from '../define';
+import { defineStandalonePage, type StandalonePageBlob } from '../define';
 import type { StandaloneRules } from '../rules';
 
 const LOL = 'in_the_labyrinths_of_lunacy';
@@ -29,8 +29,16 @@ export const LOL_RULES: StandaloneRules = {
 	]
 };
 
-export const buildLabyrinths = defineStandalonePage(LOL_RULES, (plays) => {
-	const groups = {} as Record<(typeof LOL_GROUPS)[number]['id'], { plays: Tally; escaped: Tally }>;
+export interface StandaloneLol extends StandalonePageBlob {
+	/** By group: plays that read it, and those where a group escaped. */
+	groups: Record<(typeof LOL_GROUPS)[number]['id'], { plays: Tally; escaped: Tally }>;
+	epic: Tally;
+	/** The most groups that escaped together in one play. */
+	mostEscaped: number;
+}
+
+export const buildLabyrinths = defineStandalonePage<StandaloneLol>(LOL_RULES, (plays) => {
+	const groups = {} as StandaloneLol['groups'];
 	for (const g of LOL_GROUPS) {
 		const was = (p: Play) => p.choice(LOL, 'ask_group') === g.id || p.has(`hidden.${g.id}`);
 		groups[g.id] = {
@@ -46,7 +54,6 @@ export const buildLabyrinths = defineStandalonePage(LOL_RULES, (plays) => {
 				p.choice(LOL, 'ask_epic_multiplayer') === 'epic_multiplayer' ||
 				p.has('hidden.epic_multiplayer')
 		),
-		/** The most groups that escaped together in one play. */
 		mostEscaped: Math.max(0, ...plays.map((p) => ESCAPED[p.resolution(LOL) ?? ''] ?? 0))
 	};
 });
@@ -131,7 +138,13 @@ export const MTT_RULES: StandaloneRules = {
 	}))
 };
 
-export const buildMachinations = defineStandalonePage(MTT_RULES, (plays) => {
+export interface StandaloneMtt extends StandalonePageBlob {
+	/** Plays per Machination and per Plot drawn at setup. */
+	machinations: Record<string, Tally>;
+	plots: Record<string, Tally>;
+}
+
+export const buildMachinations = defineStandalonePage<StandaloneMtt>(MTT_RULES, (plays) => {
 	const drawn = (choice: string, list: readonly { id: string }[]) => {
 		const out: Record<string, Tally> = {};
 		for (const x of list) out[x.id] = tallyPlays(plays, (p) => p.choice(MTT, choice) === x.id);

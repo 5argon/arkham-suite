@@ -18,12 +18,12 @@
 		II: m.campaign_ptc_oath_version_2
 	};
 	const asylum = $derived([
-		{ value: o?.escaped, label: m.campaign_ptc_oath_escaped() },
-		{ value: o?.attacked, label: m.campaign_ptc_oath_attacked() },
-		{ value: o?.partyClaimed, label: m.campaign_ptc_oath_party_claimed() }
+		{ tally: o?.escaped, label: m.campaign_ptc_oath_escaped() },
+		{ tally: o?.attacked, label: m.campaign_ptc_oath_attacked() },
+		{ tally: o?.partyClaimed, label: m.campaign_ptc_oath_party_claimed() }
 	]);
 	const hasData = $derived(
-		asylum.some((s) => s.value) || hasVersionTable(ctx) || insane.length > 0
+		asylum.some((s) => s.tally?.total) || hasVersionTable(ctx) || insane.length > 0
 	);
 </script>
 

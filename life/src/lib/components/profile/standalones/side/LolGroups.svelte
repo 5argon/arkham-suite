@@ -1,7 +1,7 @@
 <!-- @component The Labyrinths of Lunacy: which group each play read, how many escaped, and how many groups escaped together at best. -->
 <script lang="ts">
-	import { LOL_GROUPS } from '$lib/campaign/standalones/side/epic-multiplayer';
-	import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
+	import { LOL_GROUPS, type StandaloneLol } from '$lib/campaign/standalones/side/epic-multiplayer';
+
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
 		LitTileGrid,
@@ -12,8 +12,7 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import { standaloneText } from './text';
 
-	type Blob = NonNullable<StandaloneBlobs['side.in_the_labyrinths_of_lunacy']>;
-	let { blob }: CampaignWidgetProps<Blob> = $props();
+	let { blob }: CampaignWidgetProps<StandaloneLol> = $props();
 
 	const tiles = $derived<LitTile[]>(
 		LOL_GROUPS.map((g) => {

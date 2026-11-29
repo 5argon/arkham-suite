@@ -5,40 +5,37 @@
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import EndingsGrid from '../EndingsGrid.svelte';
+	import { labelledEndings } from '../endings';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
 	import ScenarioVersionTable from '../ScenarioVersionTable.svelte';
 	import { hasVersionTable } from '../version-table';
 
 	let { blob: tcu, ctx }: CampaignWidgetProps<CampaignTcu> = $props();
 	const u = $derived(tcu?.union);
-	const e = $derived(tcu?.endings);
-	const groups = $derived([
-		{
-			heading: m.campaign_tcu_end_ritual_heading(),
-			stats: [
-				{ value: u?.lodgeTrueWork, label: m.campaign_tcu_union_true_work() },
-				{ value: u?.sanfordPossesses, label: m.campaign_tcu_union_sanford() },
-				{ value: u?.anettePossessed, label: m.campaign_tcu_union_anette() }
-			]
-		},
-		{
-			heading: m.campaign_tcu_end_finale_heading(),
-			stats: [
-				{ value: e?.slumbersClean, label: m.campaign_tcu_end_clean() },
-				{ value: e?.joinedPipers, label: m.campaign_tcu_end_pipers() },
-				{ value: e?.signedBlackBook, label: m.campaign_tcu_end_black_book() },
-				{ value: e?.azathothDevoured, label: m.campaign_tcu_end_devoured() }
-			]
-		}
+	const LABEL: Record<string, () => string> = {
+		clean: m.campaign_tcu_end_clean,
+		black_book: m.campaign_tcu_end_black_book,
+		pipers: m.campaign_tcu_end_pipers,
+		devoured: m.campaign_tcu_end_devoured
+	};
+	const endings = $derived(labelledEndings(tcu?.endings, LABEL));
+	const ritual = $derived([
+		{ tally: u?.lodgeTrueWork, label: m.campaign_tcu_union_true_work() },
+		{ tally: u?.sanfordPossesses, label: m.campaign_tcu_union_sanford() },
+		{ tally: u?.anettePossessed, label: m.campaign_tcu_union_anette() }
 	]);
 	const hasData = $derived(
-		groups.some((g) => g.stats.some((s) => s.value)) || hasVersionTable(ctx)
+		ritual.some((s) => s.tally?.total) ||
+			endings.some((e) => e.tally.total > 0) ||
+			hasVersionTable(ctx)
 	);
 </script>
 
 <ScenarioInfo {ctx} empty={hasData ? null : m.campaign_tcu_end_empty()}>
 	{#snippet stats()}
-		<StatNumbers rows={groups} />
+		<StatNumbers rows={[{ heading: m.campaign_tcu_end_ritual_heading(), stats: ritual }]} />
+		<EndingsGrid {endings} heading={m.campaign_tcu_end_finale_heading()} />
 		<ScenarioVersionTable
 			{ctx}
 			title={m.campaign_tcu_pathwinds_heading()}

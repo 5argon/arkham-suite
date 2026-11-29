@@ -26,8 +26,8 @@ export default campaignWidgets(
 	],
 	() => [
 		split('overview', 'tfaCompanions'),
-		full('tfaVengeance'),
 		split('scenarioXp', 'resolutionCoverage'),
+		full('tfaVengeance'),
 		split('tfaHarbinger', 'tfaPoison'),
 		full('tfaSupplies'),
 		split('tfaWilds', 'tfaEztli'),

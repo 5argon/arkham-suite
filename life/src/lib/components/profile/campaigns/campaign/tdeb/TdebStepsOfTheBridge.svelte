@@ -1,6 +1,7 @@
 <!-- @component Steps of the Bridge: plays per Weaver of the Cosmos doom band, with the most and average Steps. -->
 <script lang="ts">
 	import type { CampaignTdeb, StepsBand } from '$lib/campaign/campaigns/tdeb';
+	import { tallyDetail } from '$lib/campaign/utils/difficulty';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
 		ACCENT,
@@ -28,8 +29,12 @@
 	const bands = $derived<(IconTrackItem & StepsBand)[]>(
 		(s?.bands ?? []).map((b) => ({
 			...b,
-			tooltip: m.campaign_tdeb_steps_band({ doom: b.doom, range: range(b) }),
-			dim: b.plays === 0,
+			tooltip: tallyDetail(
+				b.plays,
+				() => m.campaign_tdeb_steps_band({ doom: b.doom, range: range(b) }),
+				(times) => `${m.campaign_tdeb_steps_band({ doom: b.doom, range: range(b) })} · ${times}`
+			),
+			dim: b.plays.total === 0,
 			tint: TINT[b.doom]
 		}))
 	);
@@ -45,7 +50,7 @@
 				<IconTrack items={bands} size="1.3rem" cellWidth="2.6em" gap="0.4em">
 					{#snippet icon(it)}<span class="font-bold tabular-nums">{it.doom}</span>{/snippet}
 					{#snippet sub(it)}<span class="text-[0.55em] tabular-nums"
-							>{it.plays > 0 ? `×${it.plays}` : '—'}</span
+							>{it.plays.total > 0 ? `×${it.plays.total}` : '—'}</span
 						>{/snippet}
 				</IconTrack>
 			</div>

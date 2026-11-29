@@ -1,7 +1,10 @@
 <!-- @component Fortune and Folly's stakeout: the Part I tasks done before the heist, and how often the cell needed time to rest. -->
 <script lang="ts">
-	import { FOF_STAKEOUT_TASKS } from '$lib/campaign/standalones/side/fortune-and-folly';
-	import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
+	import {
+		FOF_STAKEOUT_TASKS,
+		type StandaloneFof
+	} from '$lib/campaign/standalones/side/fortune-and-folly';
+
 	import { tallyDetail } from '$lib/campaign/utils/difficulty';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
@@ -13,8 +16,7 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import { standaloneText } from './text';
 
-	type Blob = NonNullable<StandaloneBlobs['side.fortune_and_folly_part_1']>;
-	let { blob }: CampaignWidgetProps<Blob> = $props();
+	let { blob }: CampaignWidgetProps<StandaloneFof> = $props();
 
 	const tiles = $derived<LitTile[]>(
 		FOF_STAKEOUT_TASKS.map((t) => {

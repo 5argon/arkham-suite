@@ -76,8 +76,12 @@ describe('buildBoa', () => {
 
 	it('scopes the Queen of Ash setup to plays that reached it', () => {
 		expect(b.smokeAndMirrors.played.total).toBe(2);
-		expect(b.queenOfAsh.stoppedRebirth.total).toBe(1);
-		expect(b.queenOfAsh.floodedRitual.total).toBe(1);
+		expect(Object.fromEntries(b.queenOfAsh.endings.map((e) => [e.id, e.tally.total]))).toEqual({
+			defeated: 0,
+			stopped: 1,
+			flooded: 1,
+			reborn: 0
+		});
 		expect(b.queenOfAsh.headStart.byTier).toEqual({ hard: 1 });
 		expect(b.queenOfAsh.extraDoom.byTier).toEqual({ standard: 1 });
 		expect(b.queenOfAsh.ambushed.total).toBe(0);

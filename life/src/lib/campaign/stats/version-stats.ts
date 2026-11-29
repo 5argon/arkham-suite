@@ -7,7 +7,7 @@ import type { CampaignRecord } from '../records/campaign-record';
 import { readPlay } from '../records/play';
 import type { CampaignScenarios } from './scenario-stats';
 import { scenarioMetaOf, scenarioVerdicts, type ResolutionVerdict } from '../utils/scenario-meta';
-import { bumpCount, bumpTally, emptyTally, ensureTally, type Tally } from '../utils/tally';
+import { bumpTally, emptyTally, ensureTally, type Tally } from '../utils/tally';
 import {
 	arrivalDoomFromRecord,
 	echoesPlayerCountFromRecord,
@@ -28,8 +28,7 @@ import {
 export interface VersionStat {
 	value: string;
 	kind: 'version' | 'tier';
-	plays: number;
-	playsByTier: Record<string, number>;
+	plays: Tally;
 	succeed: Tally | null;
 	failed: Tally | null;
 	/** Resolution → times reached; only reached resolutions appear. */
@@ -70,7 +69,7 @@ export function scenarioVersions(
 	scenarioId: string
 ): ScenarioVersions {
 	const stats = scenarios?.scenarios.find((s) => s.scenario === scenarioId)?.versions ?? [];
-	return { stats, hasPlays: stats.some((v) => v.plays > 0) };
+	return { stats, hasPlays: stats.some((v) => v.plays.total > 0) };
 }
 
 export function toVersionRow(
@@ -88,7 +87,7 @@ export function toVersionRow(
 		label: opts.label,
 		badge: opts.badge,
 		accent: opts.accent,
-		plays: { total: vs.plays, byTier: vs.playsByTier },
+		plays: vs.plays,
 		succeed: vs.succeed,
 		failed: vs.failed,
 		resolutionIds: opts.resolutionIds,
@@ -231,8 +230,7 @@ export function buildVersionStats(
 	const blank = (value: string): VersionStat => ({
 		value,
 		kind,
-		plays: 0,
-		playsByTier: {},
+		plays: emptyTally(),
 		succeed: null,
 		failed: null,
 		tallies: {},
@@ -248,8 +246,7 @@ export function buildVersionStats(
 		if (!s) continue;
 		const play = readPlay(rec);
 		const tier = play.tier;
-		s.plays += 1;
-		bumpCount(s.playsByTier, tier);
+		bumpTally(s.plays, tier);
 		const resolution = play.resolution(scenarioId);
 		if (resolution) {
 			bumpTally(ensureTally(s.tallies, resolution), tier);

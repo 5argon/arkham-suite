@@ -3,12 +3,12 @@ import type { CampaignRecord } from '../records/campaign-record';
 import {
 	bestPerTier,
 	choiceNumber,
-	countNotes,
 	noteKey,
 	pickedCards,
 	readPlay,
 	tallyPlays,
 	tallyValueRows,
+	tallyNotes,
 	type Play
 } from '../records/play';
 import { subjectAmong, subjectPicks } from '../records/subject';
@@ -21,7 +21,12 @@ import {
 	type DatedCard,
 	type Tally
 } from '../utils/tally';
-import { defineCampaignBuilder, type CampaignBlobBase } from './define';
+import {
+	defineCampaignBuilder,
+	tallyFinaleEndings,
+	type CampaignBlobBase,
+	type FinaleEnding
+} from './define';
 import {
 	reachedIndex as reachedIndexIn,
 	signatureSideRuns,
@@ -384,72 +389,70 @@ export interface CampaignPtc extends CampaignBlobBase {
 	 *  them there (Extra `slew_vip`). */
 	vipHelp: Record<string, { asset: string; enemy: string; bonus: Tally; slainHere: Tally }>;
 	curtainCall: {
-		warnedPolice: number;
-		didNotWarn: number;
+		warnedPolice: Tally;
+		didNotWarn: Tally;
 		/** Extra: the Act 2b that advanced; the Return-to versions only once one was played. */
 		act2b: { id: string; plays: Tally }[];
 	};
 	lastKing: {
 		/** Extra resolutions. */
-		resigned: number;
-		defeated: number;
-		survived: number;
+		resigned: Tally;
+		defeated: Tally;
+		survived: Tally;
 		/** Reality's Shadow, played only after resigning. */
-		fledParty: number;
-		intrudedMeeting: number;
-		slayedMonsters: number;
+		fledParty: Tally;
+		intrudedMeeting: Tally;
+		slayedMonsters: Tally;
 		/** Extra: guests slain at the party, keyed by guest card. */
 		slainVips: Record<string, Tally>;
 		/** The most guests slain in one play; ties go to the latest play. */
 		mostSlainInRun: { count: number; vips: string[] };
 	};
 	echoes: {
-		tookOnyx: number;
-		leftOnyx: number;
-		destroyedOathspeaker: number;
-		followersFoundWay: number;
+		tookOnyx: Tally;
+		leftOnyx: Tally;
+		destroyedOathspeaker: Tally;
+		followersFoundWay: Tally;
 	};
 	unspeakableOath: {
-		escaped: number;
-		attacked: number;
-		partyClaimed: number;
+		escaped: Tally;
+		attacked: Tally;
+		partyClaimed: Tally;
 		/** Lost Soul. */
-		danielHeeded: number;
-		danielIgnored: number;
+		danielHeeded: Tally;
+		danielIgnored: Tally;
 		/** Extra. */
-		danielSurvived: number;
-		danielPossessed: number;
+		danielSurvived: Tally;
+		danielPossessed: Tally;
 		/** Extra: the subject's investigators driven insane, newest first. */
 		insaneInvestigators: DatedCard[];
 	};
 	phantom: {
-		foundNigel: number;
-		foundNigelsHome: number;
-		unableToFind: number;
-		didNotEscapeGaze: number;
+		foundNigel: Tally;
+		foundNigelsHome: Tally;
+		unableToFind: Tally;
+		didNotEscapeGaze: Tally;
 	};
 	pallidMask: {
-		enteredCatacombs: number;
-		awokeInside: number;
+		enteredCatacombs: Tally;
+		awokeInside: Tally;
 		/** Extra: drawn for reading Act II, newest first. */
 		randomizedWeaknesses: WeaknessDraw[];
 	};
 	blackStarsRise: {
-		pathAbove: number;
-		pathBelow: number;
+		pathAbove: Tally;
+		pathBelow: Tally;
 		/** `carcosa_merged` is shared with Dim Carcosa's R4; counted here on R3, or when neither
 		 *  scenario's resolution was recorded. */
-		carcosaMerged: number;
+		carcosaMerged: Tally;
 		/** Extra: drawn at setup, newest first. */
 		randomizedWeaknesses: WeaknessDraw[];
 	};
 	dimCarcosa: {
-		preventedEscape: number;
+		/** Best first; `merged` (R4) is known only from the Extra resolution. */
+		endings: FinaleEnding[];
 		/** Investigators ended possessed; not an ending, it comes with a win. */
-		possessed: number;
-		hasturHasYou: number;
-		/** Extra: the R4 resolution. */
-		carcosaMerged: number;
+		possessed: Tally;
 		/** The subject's investigators picked on the `possessed` note, newest first. */
 		possessedInvestigators: DatedCard[];
 	};
@@ -489,9 +492,9 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays) => {
 
 	const act2b = (id: string) => tallyPlays(plays, (p) => p.choice('curtain_call', 'act_2b') === id);
 	const lastKing = (resolution: string) =>
-		plays.filter((p) => p.resolution('the_last_king') === resolution).length;
+		tallyPlays(plays, (p) => p.resolution('the_last_king') === resolution);
 	const danielFate = (fate: string) =>
-		plays.filter((p) => p.choice('the_unspeakable_oath', 'daniel_fate') === fate).length;
+		tallyPlays(plays, (p) => p.choice('the_unspeakable_oath', 'daniel_fate') === fate);
 	const weaknesses = (scenario: string) =>
 		recentFirst(
 			plays.flatMap((p) => weaknessDraws(p, scenario)),
@@ -547,7 +550,7 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays) => {
 			])
 		),
 		curtainCall: {
-			...countNotes(plays, {
+			...tallyNotes(plays, {
 				warnedPolice: 'tried_to_warn_police',
 				didNotWarn: 'chose_not_to_warn_police'
 			}),
@@ -559,7 +562,7 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays) => {
 			resigned: lastKing('no_resolution_resigned'),
 			defeated: lastKing('no_resolution_defeated'),
 			survived: lastKing('R3'),
-			...countNotes(plays, {
+			...tallyNotes(plays, {
 				fledParty: 'fled_dinner_party',
 				intrudedMeeting: 'intruded_on_secret_meeting',
 				slayedMonsters: 'slayed_the_monsters'
@@ -567,14 +570,14 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays) => {
 			slainVips,
 			mostSlainInRun
 		},
-		echoes: countNotes(plays, {
+		echoes: tallyNotes(plays, {
 			tookOnyx: 'took_onyx_clasp',
 			leftOnyx: 'left_onyx_clasp',
 			destroyedOathspeaker: 'destroyed_the_oathspeaker',
 			followersFoundWay: 'followers_of_sign_found_way'
 		}),
 		unspeakableOath: {
-			...countNotes(plays, {
+			...tallyNotes(plays, {
 				escaped: 'escaped_the_asylum',
 				attacked: 'attacked_as_you_escaped_arkham',
 				partyClaimed: 'king_claimed_victims',
@@ -590,22 +593,22 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays) => {
 				RECENT_CAP
 			)
 		},
-		phantom: countNotes(plays, {
+		phantom: tallyNotes(plays, {
 			foundNigel: 'found_nigel_engram',
 			foundNigelsHome: 'found_nigels_home',
 			unableToFind: 'unable_to_find_nigel',
 			didNotEscapeGaze: 'did_not_escape_gaze'
 		}),
 		pallidMask: {
-			...countNotes(plays, {
+			...tallyNotes(plays, {
 				enteredCatacombs: 'entered_catacombs',
 				awokeInside: 'awoke_inside_catacombs'
 			}),
 			randomizedWeaknesses: weaknesses('the_pallid_mask')
 		},
 		blackStarsRise: {
-			...countNotes(plays, { pathAbove: 'opened_path_above', pathBelow: 'opened_path_below' }),
-			carcosaMerged: plays.filter((p) => {
+			...tallyNotes(plays, { pathAbove: 'opened_path_above', pathBelow: 'opened_path_below' }),
+			carcosaMerged: tallyPlays(plays, (p) => {
 				const bsr = p.resolution('black_stars_rise');
 				return (
 					bsr === 'R3' ||
@@ -613,16 +616,27 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays) => {
 						p.resolution('dim_carcosa') === undefined &&
 						p.has('carcosa_merged'))
 				);
-			}).length,
+			}),
 			randomizedWeaknesses: weaknesses('black_stars_rise')
 		},
 		dimCarcosa: {
-			...countNotes(plays, {
-				preventedEscape: 'prevented_hasturs_escape',
-				possessed: 'possessed',
-				hasturHasYou: 'hastur_has_you'
-			}),
-			carcosaMerged: plays.filter((p) => p.resolution('dim_carcosa') === 'R4').length,
+			endings: tallyFinaleEndings(plays, [
+				{
+					id: 'prevented',
+					kind: 'win',
+					resolutions: ['R1', 'R2', 'R3'],
+					note: 'prevented_hasturs_escape'
+				},
+				{
+					id: 'merged',
+					kind: 'loss',
+					resolutions: ['R4'],
+					when: (p) => p.resolution('dim_carcosa') === 'R4',
+					nonLog: true
+				},
+				{ id: 'hastur_has_you', kind: 'loss', resolutions: ['R5'], note: 'hastur_has_you' }
+			]),
+			possessed: tallyPlays(plays, (p) => p.has('possessed')),
 			possessedInvestigators: recentFirst(
 				plays.flatMap((p) => subjectCards(p, p.rec.possessedInvestigators ?? [])),
 				RECENT_CAP

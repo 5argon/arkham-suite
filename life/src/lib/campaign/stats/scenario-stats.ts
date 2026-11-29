@@ -1,7 +1,7 @@
 /**
  * The per-scenario record behind every scenario passport and external `.ahlifepro` readers:
- * plays, reward highscore, resolutions reached with their verdicts, Succeed / Failed, Extra choices
- * and per-version breakdowns, merged from the XP and resolution-coverage aggregations.
+ * plays, reward highscore, resolutions reached with their verdicts, Succeed / Failed and
+ * per-version breakdowns, merged from the XP and resolution-coverage aggregations.
  */
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
@@ -12,12 +12,7 @@ import {
 	type FamilyRecords
 } from '../records/campaign-family';
 import { tierOf } from '../records/play';
-import {
-	buildScenarioXp,
-	scenarioDisplayName,
-	type ScenarioChoiceAgg,
-	type ScenarioXpStat
-} from './extra-imports';
+import { buildScenarioXp, scenarioDisplayName, type ScenarioXpStat } from './scenario-xp';
 import { buildResolutionCoverage } from '../outcomes/resolution-coverage';
 import { bumpTally, emptyTally, type Tally } from '../utils/tally';
 import { scenarioVerdicts, type ResolutionVerdict } from '../utils/scenario-meta';
@@ -31,8 +26,7 @@ export interface ScenarioStat {
 	total: number;
 	bestByTier: Record<string, number>;
 	/** Plays that recorded the scenario's reward, a resolution or a TSK tier. */
-	plays: number;
-	playsByTier: Record<string, number>;
+	plays: Tally;
 	/** Every first-choice resolution id in book order. */
 	resolutions: string[];
 	visited: string[];
@@ -41,7 +35,6 @@ export interface ScenarioStat {
 	/** Null when no reached resolution has a win / loss verdict. */
 	succeed: Tally | null;
 	failed: Tally | null;
-	choices?: ScenarioChoiceAgg[];
 	/** Only for scenarios with a `VERSION_AXES` entry. */
 	versions?: VersionStat[];
 }
@@ -114,15 +107,13 @@ export function buildScenarioStats(
 				best: s.best,
 				total: s.total,
 				bestByTier: s.bestByTier,
-				plays: p?.total ?? 0,
-				playsByTier: p?.byTier ?? {},
+				plays: p ?? emptyTally(),
 				resolutions: sc?.all ?? [],
 				visited: sc?.visited ?? [],
 				tallies: sc?.tallies ?? {},
 				verdicts: verdictsById.get(s.scenario) ?? {},
 				succeed: sc?.succeed ?? null,
 				failed: sc?.failed ?? null,
-				choices: s.choices,
 				...(versions && versions.length ? { versions } : {})
 			};
 		};

@@ -21,17 +21,17 @@
 				{
 					heading: m.campaign_dwl_miskatonic_nec_heading(),
 					stats: [
-						{ value: nec?.took, label: m.campaign_dwl_necronomicon_took() },
-						{ value: nec?.destroyed, label: m.campaign_dwl_necronomicon_destroyed() },
-						{ value: nec?.failed, label: m.campaign_dwl_necronomicon_failed() }
+						{ tally: nec?.took, label: m.campaign_dwl_necronomicon_took() },
+						{ tally: nec?.destroyed, label: m.campaign_dwl_necronomicon_destroyed() },
+						{ tally: nec?.failed, label: m.campaign_dwl_necronomicon_failed() }
 					]
 				},
 				{
 					heading: m.campaign_dwl_miskatonic_approach_heading(),
 					nonLog: true,
 					stats: [
-						{ value: approach?.brokeIn, label: m.campaign_dwl_miskatonic_broke_in() },
-						{ value: approach?.spokeToAdam, label: m.campaign_dwl_miskatonic_spoke_to_adam() }
+						{ tally: approach?.brokeIn, label: m.campaign_dwl_miskatonic_broke_in() },
+						{ tally: approach?.spokeToAdam, label: m.campaign_dwl_miskatonic_spoke_to_adam() }
 					]
 				}
 			]}

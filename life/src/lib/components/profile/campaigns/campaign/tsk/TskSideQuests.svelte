@@ -3,6 +3,7 @@
 	import type { CampaignTsk } from '$lib/campaign/campaigns/tsk/profile';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
+		ROW_DIVIDER,
 		SectionLabel,
 		StatNumbers,
 		WidgetEmpty,
@@ -20,28 +21,28 @@
 				{
 					title: m.campaign_tsk_sq_delivery_title(),
 					sub: m.campaign_tsk_sq_delivery_sub(),
-					shown: sq.delivery.pickedUp > 0,
+					shown: sq.delivery.pickedUp.total > 0,
 					stats: [
-						{ value: sq.delivery.pickedUp, label: m.campaign_tsk_sq_delivery_pickedup() },
+						{ tally: sq.delivery.pickedUp, label: m.campaign_tsk_sq_delivery_pickedup() },
 						{ tally: sq.delivery.delivered, label: m.campaign_tsk_sq_delivery_delivered() }
 					]
 				},
 				{
 					title: m.campaign_tsk_sq_arch_title(),
 					sub: m.campaign_tsk_sq_arch_sub(),
-					shown: sq.architecture.noticed > 0,
+					shown: sq.architecture.noticed.total > 0,
 					stats: [
-						{ value: sq.architecture.noticed, label: m.campaign_tsk_sq_arch_noticed() },
+						{ tally: sq.architecture.noticed, label: m.campaign_tsk_sq_arch_noticed() },
 						{ tally: sq.architecture.completed, label: m.campaign_tsk_sq_arch_completed() }
 					]
 				},
 				{
 					title: m.campaign_tsk_sq_qpq_title(),
 					sub: m.campaign_tsk_sq_qpq_sub(),
-					shown: sq.quidProQuo.amaranth + sq.quidProQuo.desi > 0,
+					shown: sq.quidProQuo.amaranth.total + sq.quidProQuo.desi.total > 0,
 					stats: [
-						{ value: sq.quidProQuo.amaranth, label: m.campaign_tsk_sq_qpq_amaranth() },
-						{ value: sq.quidProQuo.desi, label: m.campaign_tsk_sq_qpq_desi() }
+						{ tally: sq.quidProQuo.amaranth, label: m.campaign_tsk_sq_qpq_amaranth() },
+						{ tally: sq.quidProQuo.desi, label: m.campaign_tsk_sq_qpq_desi() }
 					]
 				},
 				{
@@ -59,11 +60,9 @@
 </script>
 
 {#if blocks.length}
-	<div class="space-y-4">
+	<div class={ROW_DIVIDER}>
 		{#each blocks as b (b.title)}
-			<div
-				class="border-primary-100 dark:border-primary-800/60 border-b pb-4 last:border-0 last:pb-0"
-			>
+			<div class="py-4 first:pt-0 last:pb-0">
 				<SectionLabel variant="heading" align="center" sub={b.sub}>{b.title}</SectionLabel>
 				<StatNumbers rows={[b.stats]} />
 			</div>

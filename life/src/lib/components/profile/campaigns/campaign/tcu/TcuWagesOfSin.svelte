@@ -29,7 +29,7 @@
 					keepEmpty: w?.hereticsReleasedMax != null,
 					stats: [
 						{ value: w?.hereticsReleasedMax, label: m.campaign_tcu_wages_heretics() },
-						{ value: w?.survivedWatcher, label: m.campaign_tcu_wages_watcher() }
+						{ tally: w?.survivedWatcher, label: m.campaign_tcu_wages_watcher() }
 					]
 				}
 			]}

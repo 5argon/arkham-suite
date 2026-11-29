@@ -7,7 +7,8 @@
 		COUNT_ACCENT,
 		COUNT_MUTED,
 		HoverTip,
-		HoverTipState
+		HoverTipState,
+		ROW_DIVIDER
 	} from '$lib/components/profile/_primitives';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import { slugForFamily } from '$lib/campaign/profile/profile-slugs';
@@ -36,9 +37,7 @@
 </script>
 
 {#snippet rowsOf(list: WinLossRecord[])}
-	<div
-		class="border-primary-200 dark:border-primary-700 divide-primary-100 dark:divide-primary-800 @container divide-y rounded border"
-	>
+	<div class="border-primary-200 dark:border-primary-700 @container rounded border {ROW_DIVIDER}">
 		{#each list as r (r.family)}
 			{@const code = campaignCodeForFamily(r.family)}
 			{@const style = campaignPaletteStyle(code)}

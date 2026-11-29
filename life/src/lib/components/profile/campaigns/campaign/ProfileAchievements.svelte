@@ -54,8 +54,9 @@
 									)}
 								onmouseleave={tip.hide}
 							>
-								<AchievementMark earned={a.earned} count={a.earnCount} />
-								<span class="font-medium text-black dark:text-white">{a.title}</span>
+								<AchievementMark earned={a.earned} count={a.earnCount}>
+									<span class="font-medium text-black dark:text-white">{a.title}</span>
+								</AchievementMark>
 							</div>
 							{#if a.text}
 								<p class="text-primary-500 mt-0.5 pl-6 text-xs">

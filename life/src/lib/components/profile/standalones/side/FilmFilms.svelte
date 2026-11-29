@@ -1,7 +1,7 @@
 <!-- @component Film Fatale: which of the three films each play shot and how often each one wrapped, and the call times made. -->
 <script lang="ts">
-	import { FILMS } from '$lib/campaign/standalones/side/film-fatale';
-	import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
+	import { FILMS, type StandaloneFilm } from '$lib/campaign/standalones/side/film-fatale';
+
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
 		LitTileGrid,
@@ -12,8 +12,7 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import { standaloneText } from './text';
 
-	type Blob = NonNullable<StandaloneBlobs['side.film_fatale']>;
-	let { blob }: CampaignWidgetProps<Blob> = $props();
+	let { blob }: CampaignWidgetProps<StandaloneFilm> = $props();
 
 	const tiles = $derived<LitTile[]>(
 		FILMS.map((f) => {

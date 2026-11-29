@@ -20,6 +20,10 @@ export const ACCENT = {
 	violet: 'text-violet-600 dark:text-violet-400'
 } as const;
 
+/** A play count pinned to the corner of a tile or cell; the caller positions it. */
+export const COUNT_BADGE =
+	'bg-primary-600 rounded-full px-1.5 py-0.5 text-[0.65rem] font-bold text-white tabular-nums';
+
 /** The line between the rows of a list. */
 export const ROW_DIVIDER = 'divide-primary-100 dark:divide-primary-800/60 divide-y';
 

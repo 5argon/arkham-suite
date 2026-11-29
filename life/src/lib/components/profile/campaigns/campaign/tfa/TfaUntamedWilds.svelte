@@ -13,18 +13,18 @@
 		{
 			heading: m.campaign_tfa_wilds_ichtaca_heading(),
 			stats: [
-				{ value: tfa?.ichtaca.trust, label: m.campaign_tfa_wilds_ichtaca_trust() },
-				{ value: tfa?.ichtaca.wary, label: m.campaign_tfa_wilds_ichtaca_wary() }
+				{ tally: tfa?.ichtaca.trust, label: m.campaign_tfa_wilds_ichtaca_trust() },
+				{ tally: tfa?.ichtaca.wary, label: m.campaign_tfa_wilds_ichtaca_wary() }
 			]
 		},
 		{
 			heading: m.campaign_tfa_wilds_alejandro_heading(),
 			stats: [
-				{ value: tfa?.alejandro.followed, label: m.campaign_tfa_wilds_alejandro_followed() },
-				{ value: tfa?.alejandro.remained, label: m.campaign_tfa_wilds_alejandro_remained() }
+				{ tally: tfa?.alejandro.followed, label: m.campaign_tfa_wilds_alejandro_followed() },
+				{ tally: tfa?.alejandro.remained, label: m.campaign_tfa_wilds_alejandro_remained() }
 			]
 		},
-		{ stats: [{ value: tfa?.untamedWilds.clearedPath, label: m.campaign_tfa_wilds_cleared() }] },
+		{ stats: [{ tally: tfa?.untamedWilds.clearedPath, label: m.campaign_tfa_wilds_cleared() }] },
 		// Poisoned is an Extra input.
 		{ nonLog: true, stats: [poisonedStat(tfa, 'the_untamed_wilds')] }
 	]);

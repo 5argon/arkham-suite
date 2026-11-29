@@ -10,8 +10,10 @@ import { FILM_RULES } from './side/film-fatale';
 import { FOF_RULES } from './side/fortune-and-folly';
 import { TES_RULES, TNU_RULES } from './side/guardians-of-the-abyss';
 import { MWG_RULES } from './side/midwinter-gala';
+import { TTN_RULES } from './ttn';
 
 const ALL: StandaloneRules[] = [
+	TTN_RULES,
 	MWG_RULES,
 	ROUGAROU_RULES,
 	CARNEVALE_RULES,

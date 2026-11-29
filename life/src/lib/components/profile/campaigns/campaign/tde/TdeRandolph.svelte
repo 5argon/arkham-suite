@@ -20,24 +20,24 @@
 		{
 			heading: m.campaign_tde_randolph_quest(),
 			stats: [
-				{ value: r?.savedByCarter, label: m.campaign_tde_randolph_saved() },
-				{ value: r?.eludedCapture, label: m.campaign_tde_randolph_eluded() },
-				{ value: r?.captured, label: m.campaign_tde_randolph_captured() },
-				{ value: r?.survivedVoyage, label: m.campaign_tde_randolph_survived_voyage() },
-				{ value: r?.diedVoyage, label: m.campaign_tde_randolph_died_voyage() }
+				{ tally: r?.savedByCarter, label: m.campaign_tde_randolph_saved() },
+				{ tally: r?.eludedCapture, label: m.campaign_tde_randolph_eluded() },
+				{ tally: r?.captured, label: m.campaign_tde_randolph_captured() },
+				{ tally: r?.survivedVoyage, label: m.campaign_tde_randolph_survived_voyage() },
+				{ tally: r?.diedVoyage, label: m.campaign_tde_randolph_died_voyage() }
 			]
 		},
 		{
 			heading: m.campaign_tde_randolph_web(),
 			stats: [
-				{ value: r?.escapedAlone, label: m.campaign_tde_randolph_escaped_alone() },
-				{ value: r?.escapedWithInvestigators, label: m.campaign_tde_randolph_escaped_with() },
-				{ value: r?.survivedDescent, label: m.campaign_tde_randolph_survived_descent() },
-				{ value: r?.diedDescent, label: m.campaign_tde_randolph_died_descent() }
+				{ tally: r?.escapedAlone, label: m.campaign_tde_randolph_escaped_alone() },
+				{ tally: r?.escapedWithInvestigators, label: m.campaign_tde_randolph_escaped_with() },
+				{ tally: r?.survivedDescent, label: m.campaign_tde_randolph_survived_descent() },
+				{ tally: r?.diedDescent, label: m.campaign_tde_randolph_died_descent() }
 			]
 		}
 	]);
-	const hasData = $derived(!!r && Object.values(r).some((n) => n > 0));
+	const hasData = $derived(!!r && Object.values(r).some((t) => t.total > 0));
 </script>
 
 {#if hasData}

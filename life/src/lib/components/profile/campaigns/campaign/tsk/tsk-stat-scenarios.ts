@@ -21,11 +21,11 @@ export const TSK_SCENARIO_STATS: Record<
 				...(logOnly
 					? []
 					: [
-							{ value: o.deal, label: m.campaign_tsk_onthinice_deal() },
-							{ value: o.refused, label: m.campaign_tsk_onthinice_refused() }
+							{ tally: o.deal, label: m.campaign_tsk_onthinice_deal() },
+							{ tally: o.refused, label: m.campaign_tsk_onthinice_refused() }
 						]),
-				{ value: o.thorneDisappeared, label: m.campaign_tsk_onthinice_disappeared() },
-				{ value: o.neverHappened, label: m.campaign_tsk_onthinice_never() }
+				{ tally: o.thorneDisappeared, label: m.campaign_tsk_onthinice_disappeared() },
+				{ tally: o.neverHappened, label: m.campaign_tsk_onthinice_never() }
 			]
 		]
 	}),
@@ -52,27 +52,28 @@ export const TSK_SCENARIO_STATS: Record<
 				]
 			}
 		],
-		sections:
-			d.whistle + d.offMission + d.enteredWaT.total + d.quinnVanished + d.refusedWhistle > 0
-				? [
-						{
-							heading: m.campaign_tsk_dag_heading(),
-							rows: [
-								{
-									keepEmpty: true,
-									stats: [
-										{ value: d.whistle, label: m.campaign_tsk_dag_whistle() },
-										{ value: d.offMission, label: m.campaign_tsk_dag_offmission() },
-										{ tally: d.enteredWaT, label: m.campaign_tsk_dag_entered() }
-									]
-								},
-								[
-									{ value: d.quinnVanished, label: m.campaign_tsk_dag_quinn_vanished() },
-									{ value: d.refusedWhistle, label: m.campaign_tsk_dag_refused() }
+		sections: [d.whistle, d.offMission, d.enteredWaT, d.quinnVanished, d.refusedWhistle].some(
+			(t) => t.total
+		)
+			? [
+					{
+						heading: m.campaign_tsk_dag_heading(),
+						rows: [
+							{
+								keepEmpty: true,
+								stats: [
+									{ tally: d.whistle, label: m.campaign_tsk_dag_whistle() },
+									{ tally: d.offMission, label: m.campaign_tsk_dag_offmission() },
+									{ tally: d.enteredWaT, label: m.campaign_tsk_dag_entered() }
 								]
+							},
+							[
+								{ tally: d.quinnVanished, label: m.campaign_tsk_dag_quinn_vanished() },
+								{ tally: d.refusedWhistle, label: m.campaign_tsk_dag_refused() }
 							]
-						}
-					]
-				: []
+						]
+					}
+				]
+			: []
 	})
 };

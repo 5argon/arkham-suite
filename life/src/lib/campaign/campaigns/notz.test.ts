@@ -98,10 +98,15 @@ describe('buildNotz', () => {
 	});
 
 	it('tallies the finale endings', () => {
-		expect(n.devourerBelow.ritualBroken.total).toBe(1); // A
-		expect(n.devourerBelow.umordhothRepelled.total).toBe(1); // B
-		expect(n.devourerBelow.arkhamSuccumbed.total).toBe(1); // C
-		expect(n.devourerBelow.litaSacrificed.total).toBe(0);
+		const reached = Object.fromEntries(n.devourerBelow.endings.map((e) => [e.id, e.tally.total]));
+		// B repelled, A broke the ritual, C succumbed.
+		expect(reached).toEqual({ repelled: 1, ritual: 1, sacrifice: 0, succumbed: 1 });
+		expect(n.devourerBelow.endings.map((e) => [e.kind, e.resolutions])).toEqual([
+			['best', ['R2']],
+			['win', ['R1']],
+			['special', ['R3']],
+			['loss', ['no_resolution']]
+		]);
 	});
 
 	it('ranges the cultists that got away into The Devourer Below over plays that reached it', () => {

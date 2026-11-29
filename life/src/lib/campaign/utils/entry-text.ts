@@ -3,6 +3,7 @@
  * entries are lowercase so they splice into a sentence; standalone display capitalizes them at
  * render time.
  */
+import * as m from '$lib/paraglide/messages.js';
 
 /** A no-op when the text starts with markup (`[skull]…`) rather than a letter. */
 export function capitalizeFirst(text: string): string {
@@ -17,9 +18,11 @@ export function unwrapLinks(t: string): string {
 const collapse = (t: string) => t.replace(/\s+/g, ' ').trim();
 
 /** Text for `parseArkhamMarkup` to draw: drops HTML emphasis and unwraps `[[card]]` links, but keeps
- *  the `[token]` glyph markers. */
+ *  the `[token]` glyph markers. An unfilled `#name#` pick reads as a pronoun. */
 export function cleanGlyphText(t: string): string {
-	return collapse(unwrapLinks(t.replace(/<\/?[ib]>/g, '')).replace(/#name#/g, 'them'));
+	return collapse(
+		unwrapLinks(t.replace(/<\/?[ib]>/g, '')).replace(/#name#/g, m.shared_entry_name_placeholder())
+	);
 }
 
 /** Plain text of a log entry: drops HTML emphasis and `[token]` glyphs, unwraps `[[card]]` links. */

@@ -22,16 +22,16 @@
 		{
 			heading: m.campaign_tcu_union_pnr_heading(),
 			stats: [
-				{ value: u?.sidedLodge, label: m.campaign_tcu_union_sided_lodge() },
-				{ value: u?.sidedCoven, label: m.campaign_tcu_union_sided_coven() }
+				{ tally: u?.sidedLodge, label: m.campaign_tcu_union_sided_lodge() },
+				{ tally: u?.sidedCoven, label: m.campaign_tcu_union_sided_coven() }
 			]
 		},
 		{
 			heading: m.campaign_tcu_union_aftermath_heading(),
 			stats: [
-				{ value: u?.lodgeTrueWork, label: m.campaign_tcu_union_true_work() },
-				{ value: u?.sanfordPossesses, label: m.campaign_tcu_union_sanford() },
-				{ value: u?.anettePossessed, label: m.campaign_tcu_union_anette() }
+				{ tally: u?.lodgeTrueWork, label: m.campaign_tcu_union_true_work() },
+				{ tally: u?.sanfordPossesses, label: m.campaign_tcu_union_sanford() },
+				{ tally: u?.anettePossessed, label: m.campaign_tcu_union_anette() }
 			]
 		},
 		{
@@ -43,7 +43,9 @@
 		}
 	]);
 	const cosmos = $derived(hasVersionTable(ctx));
-	const hasData = $derived(groups.some((g) => g.stats.some((s) => s.value)) || cosmos);
+	const hasData = $derived(
+		groups.some((g) => g.stats.some((s) => ('tally' in s ? s.tally?.total : s.value))) || cosmos
+	);
 </script>
 
 <ScenarioInfo {ctx} empty={hasData ? null : m.campaign_tcu_union_empty()}>

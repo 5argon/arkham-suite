@@ -14,11 +14,11 @@
 	empty={m.campaign_tdc_fold_empty()}
 	rows={[
 		[
-			{ value: f?.west, label: m.campaign_tdc_fold_west() },
-			{ value: f?.east, label: m.campaign_tdc_fold_east() }
+			{ tally: f?.west, label: m.campaign_tdc_fold_west() },
+			{ tally: f?.east, label: m.campaign_tdc_fold_east() }
 		]
 	]}
 />
-{#if f && f.west + f.east > 0}
+{#if f && f.west.total + f.east.total > 0}
 	<WidgetNote>{m.campaign_tdc_fold_note()}</WidgetNote>
 {/if}

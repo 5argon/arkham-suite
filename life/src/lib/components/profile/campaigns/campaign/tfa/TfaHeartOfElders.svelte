@@ -15,15 +15,15 @@
 			heading: m.campaign_tfa_hote_heading(),
 			nonLog: true,
 			stats: [
-				{ value: h?.consultIchtaca, label: m.campaign_tfa_hote_ichtaca() },
-				{ value: h?.consultAlejandro, label: m.campaign_tfa_hote_alejandro() },
-				{ value: h?.consultJournal, label: m.campaign_tfa_hote_journal() },
-				{ value: h?.consultNothing, label: m.campaign_tfa_hote_nothing() }
+				{ tally: h?.consultIchtaca, label: m.campaign_tfa_hote_ichtaca() },
+				{ tally: h?.consultAlejandro, label: m.campaign_tfa_hote_alejandro() },
+				{ tally: h?.consultJournal, label: m.campaign_tfa_hote_journal() },
+				{ tally: h?.consultNothing, label: m.campaign_tfa_hote_nothing() }
 			]
 		},
 		{
 			nonLog: true,
-			stats: [poisonedStat(tfa, 'heart_of_the_elders_part_1', 'heart_of_the_elders_part_2')]
+			stats: [poisonedStat(tfa, 'heart_of_the_elders')]
 		}
 	]);
 </script>

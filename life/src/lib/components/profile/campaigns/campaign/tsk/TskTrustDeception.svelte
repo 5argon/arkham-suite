@@ -6,6 +6,7 @@
 		TSK_FOUNDATION_TRUST,
 		type TallyEntry
 	} from '$lib/campaign/campaigns/tsk/rules';
+	import type { Tally } from '$lib/campaign/utils/tally';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { StatNumbers, WidgetEmpty, type Stat } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
@@ -14,8 +15,8 @@
 
 	let { blob: tsk }: CampaignWidgetProps<CampaignTsk> = $props();
 
-	const entries = (list: TallyEntry[], counts: Record<string, number> | undefined) =>
-		list.map((e) => ({ id: e.id, label: tskTallyLabel(e), count: counts?.[e.id] ?? 0 }));
+	const entries = (list: TallyEntry[], plays: Record<string, Tally> | undefined) =>
+		list.map((e) => ({ id: e.id, label: tskTallyLabel(e), tally: plays?.[e.id] }));
 	const trustRows = $derived(entries(TSK_FOUNDATION_TRUST, tsk?.foundationTrustTally));
 	const deceptionRows = $derived(entries(TSK_CELL_DECEPTION, tsk?.cellDeceptionTally));
 
@@ -36,12 +37,12 @@
 	});
 	const anyData = $derived(
 		!!tsk &&
-			(trustRows.some((r) => r.count > 0) ||
-				deceptionRows.some((r) => r.count > 0) ||
+			(trustRows.some((r) => r.tally?.total) ||
+				deceptionRows.some((r) => r.tally?.total) ||
 				tsk.foundationTrustMax != null ||
 				tsk.cellDeceptionMax != null ||
-				tsk.epilogue.permanent > 0 ||
-				tsk.epilogue.dismantled > 0)
+				tsk.epilogue.permanent.total > 0 ||
+				tsk.epilogue.dismantled.total > 0)
 	);
 </script>
 
@@ -51,8 +52,8 @@
 			rows={[
 				highs,
 				[
-					{ value: tsk.epilogue.permanent, label: m.campaign_tsk_outcome_permanent() },
-					{ value: tsk.epilogue.dismantled, label: m.campaign_tsk_outcome_dismantled() }
+					{ tally: tsk.epilogue.permanent, label: m.campaign_tsk_outcome_permanent() },
+					{ tally: tsk.epilogue.dismantled, label: m.campaign_tsk_outcome_dismantled() }
 				]
 			]}
 		/>

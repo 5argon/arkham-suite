@@ -1,7 +1,7 @@
 /** The Midwinter Gala: the score to beat, which faction invited you, and the guests you took home. */
 import { choiceNumber, pickedCards, tallyPlays, tallyValues, type Play } from '../../records/play';
 import type { Tally } from '../../utils/tally';
-import { defineStandalonePage } from '../define';
+import { defineStandalonePage, type StandalonePageBlob } from '../define';
 import type { StandaloneRules } from '../rules';
 
 const S = 'the_midwinter_gala';
@@ -37,11 +37,17 @@ export const MWG_RULES: StandaloneRules = {
 	)
 };
 
-export const buildMidwinterGala = defineStandalonePage(MWG_RULES, (plays) => {
-	const factions = {} as Record<
-		(typeof MWG_FACTIONS)[number]['id'],
-		{ plays: Tally; escaped: Tally }
-	>;
+export interface StandaloneMwg extends StandalonePageBlob {
+	scores: Record<string, Tally>;
+	/** Plays per bonus-experience band (0–5). */
+	bands: Record<string, Tally>;
+	bestScore: number | null;
+	/** By faction: plays that helped it, and those that escaped with the Jewel. */
+	factions: Record<(typeof MWG_FACTIONS)[number]['id'], { plays: Tally; escaped: Tally }>;
+}
+
+export const buildMidwinterGala = defineStandalonePage<StandaloneMwg>(MWG_RULES, (plays) => {
+	const factions = {} as StandaloneMwg['factions'];
 	for (const f of MWG_FACTIONS) {
 		const chose = (p: Play) => p.choice(S, 'choose_faction') === f.id;
 		factions[f.id] = {
@@ -52,7 +58,6 @@ export const buildMidwinterGala = defineStandalonePage(MWG_RULES, (plays) => {
 	const scores = plays.map(score).filter((n): n is number => n != null);
 	return {
 		scores: tallyValues(plays, score),
-		/** Plays per bonus-experience band (0–5). */
 		bands: tallyValues(plays, (p) => {
 			const n = score(p);
 			return n == null ? undefined : mwgBand(n);

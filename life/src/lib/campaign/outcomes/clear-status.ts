@@ -11,6 +11,7 @@ import {
 	type RecordedCampaignState
 } from '@5argon/arkham-campaign-data';
 import { campaignToProductMap, type Product } from '@5argon/arkham-kohaku';
+import * as m from '$lib/paraglide/messages.js';
 import type { CampaignRecord } from '../records/campaign-record';
 import type { CampaignGroup } from '../profile/profile-settings';
 import {
@@ -22,7 +23,7 @@ import {
 import { campaignGroupOf, GROUPED_CAMPAIGNS } from '../utils/campaign-group';
 import { noteKey, tierOf } from '../records/play';
 import { cleanEntryText } from '../utils/entry-text';
-import { bumpTally, ensureTally, type Tally } from '../utils/tally';
+import { bumpTally, emptyTally, ensureTally, type Tally } from '../utils/tally';
 
 /** `special` is a rival-faction ending (TCU Lodge / Coven victory): neither a clear nor a loss. */
 export type ClearState = 'cleared' | 'special' | 'attempted';
@@ -184,8 +185,7 @@ export function buildWinLossRecord(
 
 /** The synthetic ending key for {@link dwlWonLostForever}, and its text (the log has none). */
 export const DWL_WIN_LOST_FOREVER_KEY = 'dwl_win_lost_forever';
-export const DWL_WIN_LOST_FOREVER_TEXT =
-	'the investigators win the campaign, but are never seen again.';
+export const dwlWinLostForeverText = (): string => m.shared_ending_dwl_won_lost_forever();
 
 /** `best` is a superior win. */
 export type EndingKind = 'best' | 'win' | 'special' | 'loss';
@@ -194,10 +194,8 @@ export interface Ending {
 	key: string;
 	text: string;
 	kind: EndingKind;
-	reached: boolean;
 	/** Plays that reached this ending. */
-	count: number;
-	byTier: Record<string, number>;
+	tally: Tally;
 	/** Known only from an Extra input, so hidden in Log-only mode. */
 	nonLog?: boolean;
 }
@@ -226,9 +224,7 @@ export function buildEndings(records: CampaignRecord[], mergeReturnTo = true): C
 			}
 		}
 		const ending = (key: string, text: string, kind: EndingKind): Ending => {
-			const t = tallies[key];
-			const count = t?.total ?? 0;
-			return { key, text, kind, reached: count > 0, count, byTier: t?.byTier ?? {} };
+			return { key, text, kind, tally: tallies[key] ?? emptyTally() };
 		};
 
 		const byKey = new Map<string, Ending>();
@@ -247,7 +243,7 @@ export function buildEndings(records: CampaignRecord[], mergeReturnTo = true): C
 		}
 		if (baseFamilyOf(familyLog) === 'dwl') {
 			byKey.set(DWL_WIN_LOST_FOREVER_KEY, {
-				...ending(DWL_WIN_LOST_FOREVER_KEY, DWL_WIN_LOST_FOREVER_TEXT, 'win'),
+				...ending(DWL_WIN_LOST_FOREVER_KEY, dwlWinLostForeverText(), 'win'),
 				nonLog: true
 			});
 		}

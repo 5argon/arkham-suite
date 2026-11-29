@@ -101,7 +101,11 @@ describe('DWL Lost in Time and Space R2', () => {
 			const e = buildEndings([play])
 				.find((c) => c.family === family)!
 				.endings.find((x) => x.key === DWL_WIN_LOST_FOREVER_KEY)!;
-			expect(e).toMatchObject({ kind: 'win', count: 1, byTier: { hard: 1 }, nonLog: true });
+			expect(e).toMatchObject({
+				kind: 'win',
+				tally: { total: 1, byTier: { hard: 1 } },
+				nonLog: true
+			});
 		}
 	});
 });

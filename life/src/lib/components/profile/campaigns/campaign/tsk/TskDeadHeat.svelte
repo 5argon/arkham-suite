@@ -63,14 +63,14 @@
 					{
 						nonLog: true,
 						stats: [
-							{ value: dh.rescuedOverSlain, label: m.campaign_tsk_deadheat_rescued_over_slain() },
+							{ tally: dh.rescuedOverSlain, label: m.campaign_tsk_deadheat_rescued_over_slain() },
 							{
-								value: dh.rescuedOverDoubleSlain,
+								tally: dh.rescuedOverDoubleSlain,
 								label: m.campaign_tsk_deadheat_rescued_over_double()
 							},
-							{ value: dh.slainOverRescued, label: m.campaign_tsk_deadheat_slain_over_rescued() },
+							{ tally: dh.slainOverRescued, label: m.campaign_tsk_deadheat_slain_over_rescued() },
 							{
-								value: dh.slainOverDoubleRescued,
+								tally: dh.slainOverDoubleRescued,
 								label: m.campaign_tsk_deadheat_slain_over_double()
 							}
 						]
@@ -81,7 +81,7 @@
 						stats: [
 							{ value: dh.mostRescued, label: m.campaign_tsk_deadheat_most_rescued() },
 							{ value: dh.leastSlain, label: m.campaign_tsk_deadheat_least_slain() },
-							{ value: dh.loversReunited, label: m.campaign_tsk_deadheat_lovers_reunited() }
+							{ tally: dh.loversReunited, label: m.campaign_tsk_deadheat_lovers_reunited() }
 						]
 					}
 				]}

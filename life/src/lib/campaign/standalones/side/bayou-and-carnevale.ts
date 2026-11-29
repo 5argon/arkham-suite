@@ -1,6 +1,7 @@
 /** Curse of the Rougarou's fate of the curse, and Carnevale of Horrors' Cnidathqua, revelers and masks. */
 import { pickedCards, tallyPlays, type Play } from '../../records/play';
-import { defineStandalonePage } from '../define';
+import type { Tally } from '../../utils/tally';
+import { defineStandalonePage, type StandalonePageBlob } from '../define';
 import type { StandaloneRules } from '../rules';
 
 const ROU = 'curse_of_the_rougarou';
@@ -77,7 +78,12 @@ export const CARNEVALE_RULES: StandaloneRules = {
 	]
 };
 
-export const buildCarnevale = defineStandalonePage(CARNEVALE_RULES, (plays) => ({
+export interface StandaloneCoh extends StandalonePageBlob {
+	/** Innocent Revelers saved, or with none saved, whether any was killed. */
+	revelers: { three: Tally; oneOrTwo: Tally; noneLost: Tally; sacrificed: Tally };
+}
+
+export const buildCarnevale = defineStandalonePage<StandaloneCoh>(CARNEVALE_RULES, (plays) => ({
 	revelers: {
 		three: tallyPlays(plays, (p) => saved(p) === 'three'),
 		oneOrTwo: tallyPlays(plays, (p) => saved(p) === 'one_or_two'),

@@ -2,9 +2,10 @@
 <script lang="ts">
 	import type { CampaignNotz } from '$lib/campaign/campaigns/notz';
 	import { tallyDetail } from '$lib/campaign/utils/difficulty';
+	import { cardByCode } from '$lib/card-data';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
-		LitTileGrid,
+		InvestigatorPortrait,
 		StatNumbers,
 		WidgetEmpty,
 		WidgetNote
@@ -14,16 +15,15 @@
 	let { blob: notz }: CampaignWidgetProps<CampaignNotz> = $props();
 
 	const purist = $derived(notz?.purist);
-	const tiles = $derived(
+	const investigators = $derived(
 		(purist?.investigators ?? []).map(({ code, clears }) => ({
-			id: code,
 			code,
 			count: clears.total,
-			detail: tallyDetail(
+			title: `${cardByCode(code)?.name ?? code} — ${tallyDetail(
 				clears,
 				() => '',
 				(times) => m.campaign_notz_purist_inv_detail({ times })
-			)
+			)}`
 		}))
 	);
 </script>
@@ -38,8 +38,17 @@
 				]
 			]}
 		/>
-		{#if tiles.length}
-			<LitTileGrid {tiles} layout="flex" objectTop />
+		{#if investigators.length}
+			<div class="flex flex-wrap justify-center gap-2">
+				{#each investigators as inv (inv.code)}
+					<InvestigatorPortrait
+						code={inv.code}
+						size="h-16 w-16"
+						badge={inv.count}
+						title={inv.title}
+					/>
+				{/each}
+			</div>
 		{/if}
 		<WidgetNote>{m.campaign_notz_purist_desc()}</WidgetNote>
 	</div>

@@ -11,6 +11,7 @@
 		CardScanWall,
 		Chip,
 		COUNT_MUTED,
+		ROW_DIVIDER,
 		SectionLabel,
 		WidgetEmpty,
 		WidgetNote
@@ -110,11 +111,9 @@
 			</div>
 		{/if}
 
-		<div class="space-y-1.5">
+		<div class={ROW_DIVIDER}>
 			{#each events as e, i (i)}
-				<div
-					class="border-primary-100 dark:border-primary-800 flex flex-wrap items-center gap-x-3 gap-y-1 border-b py-1.5 text-sm last:border-0"
-				>
+				<div class="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-sm">
 					{#if !family}
 						<span class="text-primary-500 shrink-0 text-xs">{campaignName(e.family)}</span>
 					{/if}
@@ -144,7 +143,7 @@
 						{:else if !e.result}
 							<Chip>{m.campaigns_trauma_badge_casualty()}</Chip>
 						{/if}
-						<span class="text-primary-400 text-xs">{difficultyLabel(e.difficulty)}</span>
+						<span class="text-primary-400 text-xs">{difficultyLabel(e.tier)}</span>
 					</div>
 				</div>
 			{/each}

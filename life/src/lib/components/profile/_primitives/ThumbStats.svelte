@@ -1,4 +1,4 @@
-<!-- @component A card or portrait thumbnail with the numbers about it: side by side, or the thumbnail centred above. -->
+<!-- @component A card or portrait thumbnail with the numbers about it: the thumbnail on the left with the numbers filling the rest, or the thumbnail centred above. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 
@@ -15,9 +15,9 @@
 </script>
 
 {#if position === 'beside'}
-	<div class="flex flex-wrap items-center justify-center gap-4">
+	<div class="flex items-center gap-4">
 		<div class="flex shrink-0 gap-2">{@render thumb()}</div>
-		<div class="min-w-0">{@render children()}</div>
+		<div class="min-w-0 flex-1">{@render children()}</div>
 	</div>
 {:else}
 	<div class="space-y-3">

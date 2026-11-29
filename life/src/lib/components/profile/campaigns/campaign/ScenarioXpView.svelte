@@ -58,10 +58,10 @@
 					{#snippet row(s)}
 						{@const max = maxReward(camp.family, s.scenario)}
 						{@const vd = isVictoryDisplay(camp.family, s.scenario)}
-						<ScenarioNameCell scenarioId={s.scenario} name={s.name} faded={s.plays === 0} />
+						<ScenarioNameCell scenarioId={s.scenario} name={s.name} faded={s.plays.total === 0} />
 						<td class="{widgetTableCell} tabular-nums">
 							<!-- A best of 0 is a reward box never filled, not a score of 0. -->
-							{#if max === 0 || s.plays === 0 || !s.best}
+							{#if max === 0 || s.plays.total === 0 || !s.best}
 								<span class="text-primary-400">—</span>
 							{:else}
 								<span

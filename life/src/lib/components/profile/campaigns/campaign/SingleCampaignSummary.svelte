@@ -70,7 +70,7 @@
 
 	// The clear-state badge wears the best ending face reached at that tier.
 	const reachedBestAtTier = (t: string): boolean =>
-		sortedEndings.some((e) => e.kind === 'best' && (e.byTier?.[t] ?? 0) > 0);
+		sortedEndings.some((e) => e.kind === 'best' && (e.tally.byTier[t] ?? 0) > 0);
 	function clearIcon(st: string, t: string): FaIconType | null {
 		if (st === 'cleared')
 			return reachedBestAtTier(t) ? FaIconType.EndingBetterWin : FaIconType.EndingWin;
@@ -128,7 +128,7 @@
 					{#if sortedEndings.length}
 						<div class="mt-2 flex flex-wrap gap-2.5">
 							{#each sortedEndings as e (e.key)}
-								{@const n = e.byTier?.[t] ?? 0}
+								{@const n = e.tally.byTier[t] ?? 0}
 								<OutcomeFace
 									kind={e.kind}
 									reached={n > 0}

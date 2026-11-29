@@ -1,7 +1,13 @@
 /** The Web of Dreams (The Dream-Eaters B): the Steps of the Bridge track and each scenario's logged
  *  decisions. The threads shared with The Dream-Quest ride on `shared`. */
-import { countNotes } from '../records/play';
-import { defineCampaignBuilder, type CampaignBlobBase } from './define';
+import { tallyNotes, tallyPlays, type Play } from '../records/play';
+import type { Tally } from '../utils/tally';
+import {
+	defineCampaignBuilder,
+	tallyFinaleEndings,
+	type CampaignBlobBase,
+	type FinaleEnding
+} from './define';
 import {
 	buildTdeShared,
 	countTrack,
@@ -10,6 +16,8 @@ import {
 	type CampaignTdeShared,
 	type CountTrack
 } from './tde-shared';
+
+const STEPS = 'steps_of_the_bridge';
 
 /** Weaver of the Cosmos places doom by the Steps of the Bridge: each band's lowest count, band
  *  index = doom placed. */
@@ -20,7 +28,7 @@ export interface StepsBand {
 	from: number;
 	/** Null for the open top band. */
 	to: number | null;
-	plays: number;
+	plays: Tally;
 }
 
 export interface CampaignTdeb extends CampaignBlobBase {
@@ -28,54 +36,67 @@ export interface CampaignTdeb extends CampaignBlobBase {
 	/** Every doom band in order, with the plays that ended in it. */
 	stepsOfTheBridge: CountTrack & { bands: StepsBand[] };
 	wakingNightmare: {
-		doctorJoined: number;
-		doctorStayed: number;
-		doctorFateUnknown: number;
-		doctorAlive: number;
-		doctorMissing: number;
+		doctorJoined: Tally;
+		doctorStayed: Tally;
+		doctorFateUnknown: Tally;
+		doctorAlive: Tally;
+		doctorMissing: Tally;
 	};
-	pointOfNoReturn: { foundWayOut: number };
+	pointOfNoReturn: { foundWayOut: Tally };
 	weaver: {
-		bridgeCompleted: number;
-		returnedToReality: number;
-		neverEscaped: number;
-		stillInDreamlands: number;
-		bridgeDestroyed: number;
-		trappedInRealm: number;
-		spiderQueen: number;
+		/** The resolution a play reaches, best first. */
+		endings: FinaleEnding[];
+		/** What followed the bridge's destruction: one of these three. */
+		returnedToReality: Tally;
+		stillInDreamlands: Tally;
+		neverEscaped: Tally;
+		trappedInRealm: Tally;
+		spiderQueen: Tally;
 	};
 }
 
-function stepsBands(steps: readonly number[]): StepsBand[] {
+function stepsBands(plays: readonly Play[]): StepsBand[] {
 	return STEPS_BAND_FLOORS.map((from, doom) => {
 		const next = STEPS_BAND_FLOORS[doom + 1];
 		const to = next === undefined ? null : next - 1;
-		const plays = steps.filter((n) => n >= from && (to === null || n <= to)).length;
-		return { doom, from, to, plays };
+		const inBand = (p: Play) => {
+			const n = p.count(STEPS);
+			return n !== undefined && n >= from && (to === null || n <= to);
+		};
+		return { doom, from, to, plays: tallyPlays(plays, inBand) };
 	});
 }
 
 export const buildTdeb = defineCampaignBuilder<CampaignTdeb>(TDEB_FAMILY, (plays) => {
-	const steps = countValues(plays, 'steps_of_the_bridge');
+	const steps = countValues(plays, STEPS);
 	return {
 		shared: buildTdeShared(plays, TDEB_FAMILY),
-		stepsOfTheBridge: { ...countTrack(steps), bands: stepsBands(steps) },
-		wakingNightmare: countNotes(plays, {
+		stepsOfTheBridge: { ...countTrack(steps), bands: stepsBands(plays) },
+		wakingNightmare: tallyNotes(plays, {
 			doctorJoined: 'doctor_joined_investigation',
 			doctorStayed: 'doctor_stayed_with_patients',
 			doctorFateUnknown: 'doctors_fate_unknown',
 			doctorAlive: 'doctor_is_alive',
 			doctorMissing: 'doctor_is_missing'
 		}),
-		pointOfNoReturn: countNotes(plays, { foundWayOut: 'found_a_way_out_of_the_underworld' }),
-		weaver: countNotes(plays, {
-			bridgeCompleted: 'bridge_was_completed',
-			returnedToReality: 'returned_to_reality',
-			neverEscaped: 'never_escaped',
-			stillInDreamlands: 'still_in_the_dreamlands',
-			bridgeDestroyed: 'bridge_was_destroyed',
-			trappedInRealm: 'trapped_in_atlach_nachas_realm',
-			spiderQueen: 'hidden.spider_queen'
-		})
+		pointOfNoReturn: tallyNotes(plays, { foundWayOut: 'found_a_way_out_of_the_underworld' }),
+		weaver: {
+			endings: tallyFinaleEndings(plays, [
+				{ id: 'destroyed', kind: 'win', resolutions: ['R1'], note: 'bridge_was_destroyed' },
+				{
+					id: 'completed',
+					kind: 'loss',
+					resolutions: ['R2', 'no_resolution'],
+					note: 'bridge_was_completed'
+				}
+			]),
+			...tallyNotes(plays, {
+				returnedToReality: 'returned_to_reality',
+				stillInDreamlands: 'still_in_the_dreamlands',
+				neverEscaped: 'never_escaped',
+				trappedInRealm: 'trapped_in_atlach_nachas_realm',
+				spiderQueen: 'hidden.spider_queen'
+			})
+		}
 	};
 });

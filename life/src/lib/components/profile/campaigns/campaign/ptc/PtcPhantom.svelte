@@ -17,15 +17,15 @@
 	};
 	const rows = $derived([
 		[
-			{ value: p?.foundNigel, label: m.campaign_ptc_phantom_found() },
-			{ value: p?.foundNigelsHome, label: m.campaign_ptc_phantom_found_home() }
+			{ tally: p?.foundNigel, label: m.campaign_ptc_phantom_found() },
+			{ tally: p?.foundNigelsHome, label: m.campaign_ptc_phantom_found_home() }
 		],
 		[
-			{ value: p?.unableToFind, label: m.campaign_ptc_phantom_unable() },
-			{ value: p?.didNotEscapeGaze, label: m.campaign_ptc_phantom_gaze() }
+			{ tally: p?.unableToFind, label: m.campaign_ptc_phantom_unable() },
+			{ tally: p?.didNotEscapeGaze, label: m.campaign_ptc_phantom_gaze() }
 		]
 	]);
-	const hasData = $derived(rows.flat().some((s) => s.value) || hasVersionTable(ctx));
+	const hasData = $derived(rows.flat().some((s) => s.tally?.total) || hasVersionTable(ctx));
 </script>
 
 <PtcScenarioInfo blob={ptc} {ctx} empty={hasData ? null : m.campaign_ptc_phantom_empty()}>

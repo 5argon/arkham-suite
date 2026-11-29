@@ -1,7 +1,7 @@
 /** Edge of the Earth: the expedition team's fates, supplies, camps, Fatal Mirage memories and endings. */
 import { getCampaignLog, isCleared, type CampaignLog } from '@5argon/arkham-campaign-data';
-import { countNotes, noteKey, type Play } from '../records/play';
-import { bumpCount, extentOf, type Extent } from '../utils/tally';
+import { noteKey, tallyNotes, tallyPlays, type Play } from '../records/play';
+import { bumpTally, ensureTally, extentOf, type Extent, type Tally } from '../utils/tally';
 import { defineCampaignBuilder, type CampaignBlobBase } from './define';
 
 const TEAM_SECTION = 'expedition_team';
@@ -29,40 +29,40 @@ const DEMON_MEMBER_ALIAS: Record<string, string> = {
 
 export interface CampaignEoe extends CampaignBlobBase {
 	/** Member id → plays they were killed in the plane crash. */
-	killed: Record<string, number>;
+	killed: Record<string, Tally>;
 	/** Member id → plays they confronted their demons. */
-	demons: Record<string, number>;
+	demons: Record<string, Tally>;
 	/** Member id → plays that kept their name uncrossed, among plays that recorded the team. */
-	survived: Record<string, number>;
+	survived: Record<string, Tally>;
 	/** Member id → plays they went missing and were found. */
-	rescued: Record<string, number>;
+	rescued: Record<string, Tally>;
 	/** Supply id → plays that ended holding it (recovered and not crossed off as spent). */
-	supplies: Record<string, number>;
+	supplies: Record<string, Tally>;
 	/** Camp note id (`camp_…`) → plays that camped there. */
-	camped: Record<string, number>;
+	camped: Record<string, Tally>;
 	/** Fatal Mirage memory id → plays that banished it. */
-	memoriesBanishedLocations: Record<string, number>;
-	memoriesBanishedEnemies: Record<string, number>;
+	memoriesBanishedLocations: Record<string, Tally>;
+	memoriesBanishedEnemies: Record<string, Tally>;
 	/** Distinct memories of each kind ever banished (of nine). */
 	memoriesBanishedLocationsCount: number;
 	memoriesBanishedEnemiesCount: number;
 	/** Memories of both kinds banished in one play, over the plays that banished any. */
 	banishedPerRun: Extent;
 	/** Extra: campaigns that played Fatal Mirage once / twice / thrice, by its recorded resolutions. */
-	fatalMiragePlayCounts: { once: number; twice: number; thrice: number };
+	fatalMiragePlayCounts: { once: Tally; twice: Tally; thrice: Tally };
 	/** Frost tokens in the final chaos bag, over won plays that recorded one. */
 	frost: Extent;
 	/** A play's Shelter is the highest Shelter among the camps it reached. */
 	shelter: Extent;
 	/** The two exclusive closing notes. */
-	miasma: { plan: number; eludes: number };
+	miasma: { plan: Tally; eludes: Tally };
 	/** `skippedPart2` / `skippedPart3` are Extra skip marks. */
 	iceAndDeath: {
-		skippedPart2: number;
-		skippedPart3: number;
-		fled: number;
-		escaped: number;
-		defeated: number;
+		skippedPart2: Tally;
+		skippedPart3: Tally;
+		fled: Tally;
+		escaped: Tally;
+		defeated: Tally;
 	};
 }
 
@@ -176,43 +176,43 @@ export const buildEoe = defineCampaignBuilder<CampaignEoe>('eoe', (plays, log) =
 	const team = eoeTeam().map((m) => m.id);
 	const demonKeys = demonEntries(log);
 
-	const killed: Record<string, number> = {};
-	const demons: Record<string, number> = {};
-	const survived: Record<string, number> = {};
-	const rescued: Record<string, number> = {};
-	const supplies: Record<string, number> = {};
-	const camped: Record<string, number> = {};
-	const locations: Record<string, number> = {};
-	const enemies: Record<string, number> = {};
+	const killed: Record<string, Tally> = {};
+	const demons: Record<string, Tally> = {};
+	const survived: Record<string, Tally> = {};
+	const rescued: Record<string, Tally> = {};
+	const supplies: Record<string, Tally> = {};
+	const camped: Record<string, Tally> = {};
+	const locations: Record<string, Tally> = {};
+	const enemies: Record<string, Tally> = {};
 
 	for (const p of plays) {
 		const victim = p.rec.nameChoices?.[CRASH_KEY];
-		if (victim) bumpCount(killed, victim);
-		for (const d of demonKeys) if (p.has(d.key)) bumpCount(demons, d.member);
+		if (victim) bumpTally(ensureTally(killed, victim), p.tier);
+		for (const d of demonKeys) if (p.has(d.key)) bumpTally(ensureTally(demons, d.member), p.tier);
 
 		const statuses = p.rec.recorded.partnerStatuses?.[TEAM_SECTION];
 		if (statuses)
 			for (const id of team) {
 				const st = statuses[id];
-				if (!st?.has('name_crossed')) bumpCount(survived, id);
-				if (st?.has('mia') && st.has('mia_crossed')) bumpCount(rescued, id);
+				if (!st?.has('name_crossed')) bumpTally(ensureTally(survived, id), p.tier);
+				if (st?.has('mia') && st.has('mia_crossed')) bumpTally(ensureTally(rescued, id), p.tier);
 			}
 
 		for (const { id } of EOE_SUPPLIES) {
 			const key = `${SUPPLIES_SECTION}.${id}`;
-			if (p.has(key) && !p.crossed(key)) bumpCount(supplies, id);
+			if (p.has(key) && !p.crossed(key)) bumpTally(ensureTally(supplies, id), p.tier);
 		}
-		for (const { id } of EOE_CAMPS) if (p.has(id)) bumpCount(camped, id);
-		for (const { id } of EOE_MEMORY_LOCATIONS) if (banished(p, id)) bumpCount(locations, id);
-		for (const { id } of EOE_MEMORY_ENEMIES) if (banished(p, id)) bumpCount(enemies, id);
+		for (const { id } of EOE_CAMPS) if (p.has(id)) bumpTally(ensureTally(camped, id), p.tier);
+		for (const { id } of EOE_MEMORY_LOCATIONS)
+			if (banished(p, id)) bumpTally(ensureTally(locations, id), p.tier);
+		for (const { id } of EOE_MEMORY_ENEMIES)
+			if (banished(p, id)) bumpTally(ensureTally(enemies, id), p.tier);
 	}
 
-	const fatalMirageRuns = plays.map(
-		(p) => FATAL_MIRAGE_RUNS.filter((id) => p.resolution(id)).length
-	);
-	const campaignsWithRuns = (n: number) => fatalMirageRuns.filter((runs) => runs === n).length;
+	const campaignsWithRuns = (n: number) =>
+		tallyPlays(plays, (p) => FATAL_MIRAGE_RUNS.filter((id) => p.resolution(id)).length === n);
 	const skipped = (scenario: string) =>
-		plays.filter((p) => p.rec.scenarioSkipped?.includes(scenario)).length;
+		tallyPlays(plays, (p) => !!p.rec.scenarioSkipped?.includes(scenario));
 
 	return {
 		killed,
@@ -235,11 +235,11 @@ export const buildEoe = defineCampaignBuilder<CampaignEoe>('eoe', (plays, log) =
 		shelter: extentOf(
 			plays.map((p) => extentOf(EOE_CAMPS.filter((c) => p.has(c.id)).map((c) => c.shelter)).max)
 		),
-		miasma: countNotes(plays, { plan: NOTE.miasmaPlan, eludes: NOTE.miasmaEludes }),
+		miasma: tallyNotes(plays, { plan: NOTE.miasmaPlan, eludes: NOTE.miasmaEludes }),
 		iceAndDeath: {
 			skippedPart2: skipped('ice_and_death_part_2'),
 			skippedPart3: skipped('ice_and_death_part_3'),
-			...countNotes(plays, {
+			...tallyNotes(plays, {
 				fled: NOTE.iceFled,
 				escaped: NOTE.iceEscaped,
 				defeated: NOTE.iceDefeated

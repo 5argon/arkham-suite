@@ -18,9 +18,9 @@
 				{
 					heading: m.campaign_tcu_doorstep_heading(),
 					stats: [
-						{ value: d?.escaped, label: m.campaign_tcu_doorstep_escaped() },
-						{ value: d?.learnedNothing, label: m.campaign_tcu_doorstep_learned_nothing() },
-						{ value: d?.neverSeenAgain, label: m.campaign_tcu_doorstep_never_seen() }
+						{ tally: d?.escaped, label: m.campaign_tcu_doorstep_escaped() },
+						{ tally: d?.learnedNothing, label: m.campaign_tcu_doorstep_learned_nothing() },
+						{ tally: d?.neverSeenAgain, label: m.campaign_tcu_doorstep_never_seen() }
 					]
 				},
 				{

@@ -1,6 +1,6 @@
 <!-- @component Threads of Fate: each decision node in book order, lit to the side chosen most; forging your own path opens Turn Back Time. -->
 <script lang="ts">
-	import type { CampaignTfa } from '$lib/campaign/campaigns/tfa';
+	import type { CampaignTfa, TfaFork } from '$lib/campaign/campaigns/tfa';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
 		ACCENT,
@@ -26,80 +26,77 @@
 	const VIOLET = ACCENT.violet;
 	const FORGE = 'text-fuchsia-600 dark:text-fuchsia-400';
 
-	/** A two-sided node lit to the side chosen more often; the hover shows both counts. */
-	function fork(
-		node: string,
-		aCount: number,
-		aLabel: string,
-		aTint: string,
-		bCount: number,
-		bLabel: string,
-		bTint: string
-	): BranchCell {
-		if (aCount + bCount === 0)
+	/** Each fork's node name, its two sides and their tints. */
+	const FORK: Record<
+		TfaFork['id'],
+		{ node: () => string; a: () => string; aTint: string; b: () => string; bTint: string }
+	> = {
+		relic: {
+			node: m.campaign_tfa_branch_relic_node,
+			a: m.campaign_tfa_branch_relic_a,
+			aTint: GOLD,
+			b: m.campaign_tfa_branch_relic_b,
+			bTint: BLUE
+		},
+		ichtaca: {
+			node: m.campaign_tfa_branch_ichtaca_node,
+			a: m.campaign_tfa_branch_ichtaca_a,
+			aTint: GREEN,
+			b: m.campaign_tfa_branch_ichtaca_b,
+			bTint: VIOLET
+		},
+		bond: {
+			node: m.campaign_tfa_branch_bond_node,
+			a: m.campaign_tfa_branch_bond_a,
+			aTint: GREEN,
+			b: m.campaign_tfa_branch_bond_b,
+			bTint: VIOLET
+		},
+		alejandro: {
+			node: m.campaign_tfa_branch_alejandro_node,
+			a: m.campaign_tfa_branch_alejandro_a,
+			aTint: GREEN,
+			b: m.campaign_tfa_branch_alejandro_b,
+			bTint: VIOLET
+		}
+	};
+
+	/** A fork lit to the side more plays took; the hover shows both counts. A fork known only from
+	 *  Extra stays neutral in log-only mode so the map keeps its shape. */
+	function cell(f: TfaFork): BranchCell {
+		const def = FORK[f.id];
+		const lead = ctx.logOnly && f.nonLog ? null : f.lead;
+		if (!lead)
 			return {
 				glyph: '○',
 				sub: '—',
 				dim: true,
 				tint: NEUTRAL,
-				tooltip: `${node} — ${m.campaign_tfa_branch_none()}`
+				tooltip: `${def.node()} — ${m.campaign_tfa_branch_none()}`
 			};
-		const a = aCount >= bCount;
 		return {
 			glyph: '●',
-			sub: a ? aLabel : bLabel,
-			tint: a ? aTint : bTint,
-			tooltip: m.campaign_tfa_branch_tip({ node, a: aLabel, ac: aCount, b: bLabel, bc: bCount })
+			sub: lead === 'a' ? def.a() : def.b(),
+			tint: lead === 'a' ? def.aTint : def.bTint,
+			tooltip: m.campaign_tfa_branch_tip({
+				node: def.node(),
+				a: def.a(),
+				ac: f.a.total,
+				b: def.b(),
+				bc: f.b.total
+			})
 		};
 	}
 
 	const t = $derived(tfa?.threadsOfFate);
-	// The confrontation is an Extra input; in log-only mode its node stays neutral so the map keeps its shape.
-	const stopped = $derived(ctx.logOnly ? 0 : (t?.listenedIchtaca ?? 0));
-	const letGo = $derived(ctx.logOnly ? 0 : (t?.letHerLeave ?? 0));
 	const nodes = $derived<BranchCell[]>([
-		fork(
-			m.campaign_tfa_branch_relic_node(),
-			t?.relicToAlejandro ?? 0,
-			m.campaign_tfa_branch_relic_a(),
-			GOLD,
-			t?.relicToHarlan ?? 0,
-			m.campaign_tfa_branch_relic_b(),
-			BLUE
-		),
-		fork(
-			m.campaign_tfa_branch_ichtaca_node(),
-			stopped,
-			m.campaign_tfa_branch_ichtaca_a(),
-			GREEN,
-			letGo,
-			m.campaign_tfa_branch_ichtaca_b(),
-			VIOLET
-		),
-		fork(
-			m.campaign_tfa_branch_bond_node(),
-			tfa?.ichtaca.bond ?? 0,
-			m.campaign_tfa_branch_bond_a(),
-			GREEN,
-			tfa?.ichtaca.inTheDark ?? 0,
-			m.campaign_tfa_branch_bond_b(),
-			VIOLET
-		),
-		fork(
-			m.campaign_tfa_branch_alejandro_node(),
-			tfa?.alejandro.rescued ?? 0,
-			m.campaign_tfa_branch_alejandro_a(),
-			GREEN,
-			tfa?.alejandro.missing ?? 0,
-			m.campaign_tfa_branch_alejandro_b(),
-			VIOLET
-		),
-		t?.forgingOwnPath
+		...(t?.forks ?? []).map(cell),
+		t?.forgingOwnPath.total
 			? {
 					glyph: '★',
 					sub: m.campaign_tfa_branch_path_forge(),
 					tint: FORGE,
-					tooltip: m.campaign_tfa_branch_forge_tip({ n: t.forgingOwnPath })
+					tooltip: m.campaign_tfa_branch_forge_tip({ n: t.forgingOwnPath.total })
 				}
 			: {
 					glyph: '○',

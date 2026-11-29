@@ -26,8 +26,8 @@
 			empty={m.campaign_ptc_curtain_empty()}
 			rows={[
 				[
-					{ value: c?.warnedPolice, label: m.campaign_ptc_curtain_warned() },
-					{ value: c?.didNotWarn, label: m.campaign_ptc_curtain_not_warned() }
+					{ tally: c?.warnedPolice, label: m.campaign_ptc_curtain_warned() },
+					{ tally: c?.didNotWarn, label: m.campaign_ptc_curtain_not_warned() }
 				],
 				{
 					heading: m.campaign_ptc_curtain_act2b_heading(),

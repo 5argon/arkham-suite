@@ -1,7 +1,7 @@
 /** Film Fatale: which of the three films each play shot and wrapped, André Patel, and the call time. */
 import { pickedCards, tallyPlays, type Play } from '../../records/play';
 import type { Tally } from '../../utils/tally';
-import { defineStandalonePage } from '../define';
+import { defineStandalonePage, type StandalonePageBlob } from '../define';
 import type { StandaloneRules } from '../rules';
 
 const S = 'film_fatale';
@@ -46,8 +46,15 @@ export const FILM_RULES: StandaloneRules = {
 	]
 };
 
-export const buildFilmFatale = defineStandalonePage(FILM_RULES, (plays) => {
-	const films = {} as Record<FilmId, { shot: Tally; wrapped: Tally }>;
+export interface StandaloneFilm extends StandalonePageBlob {
+	/** By film: plays that shot it, and those that wrapped it. */
+	films: Record<FilmId, { shot: Tally; wrapped: Tally }>;
+	/** Plays that made their call time. */
+	callTime: Tally;
+}
+
+export const buildFilmFatale = defineStandalonePage<StandaloneFilm>(FILM_RULES, (plays) => {
+	const films = {} as StandaloneFilm['films'];
 	for (const f of FILMS)
 		films[f.id] = {
 			shot: tallyPlays(plays, (p) => filmOf(p) === f.id),

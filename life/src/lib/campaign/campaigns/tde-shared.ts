@@ -6,7 +6,7 @@
  */
 import { HALF_CAMPAIGN_KEY, INTERCONNECTED_KEY, noteKey } from '../records/log-keys';
 import type { Play } from '../records/play';
-import { bumpCount, extentOf } from '../utils/tally';
+import { bumpTally, emptyTally, ensureTally, extentOf, type Tally } from '../utils/tally';
 
 export const TDEA_FAMILY = 'tdea';
 export const TDEB_FAMILY = 'tdeb';
@@ -93,38 +93,38 @@ export interface TdeCatMessage {
 	note: string;
 	/** The campaign whose log holds the note's text. */
 	family: string;
-	plays: number;
+	plays: Tally;
 }
 
 export interface CampaignTdeShared {
-	playMode: { interconnected: number; half: number; unspecified: number };
+	playMode: { interconnected: Tally; half: Tally; unspecified: Tally };
 	/** Interconnected plays only. */
 	matrix: {
 		/** Epilogue number (1–16) → plays. */
-		cells: Record<number, number>;
+		cells: Record<number, Tally>;
 		/** Plays with only one side's final outcome (the linked log is incomplete). */
-		awaitingLinked: number;
-		resolved: number;
-		killedByCats: number;
+		awaitingLinked: Tally;
+		resolved: Tally;
+		killedByCats: Tally;
 	};
 	blackCat: {
 		// One terminal disposition per play: the first that applies of on your own, abandoned,
 		// distrustful, with the Dream-Quest, with the Web of Dreams, unresolved.
-		withDreamQuest: number;
-		withWebOfDreams: number;
-		abandoned: number;
-		distrustful: number;
-		onYourOwn: number;
+		withDreamQuest: Tally;
+		withWebOfDreams: Tally;
+		abandoned: Tally;
+		distrustful: Tally;
+		onYourOwn: Tally;
 		/** Interconnected plays with no disposition recorded. */
-		unresolved: number;
-		hadHunch: number;
-		searched: number;
+		unresolved: Tally;
+		hadHunch: Tally;
+		searched: Tally;
 		/** The messages given to the cat, in trail order; only those given at least once. */
 		trail: TdeCatMessage[];
 	};
 	/** `withDreamQuest`: the Key ended with the Dream-Quest party. */
-	silverKey: { obtained: number; withDreamQuest: number };
-	randolph: Record<keyof typeof TDEA_RANDOLPH | keyof typeof TDEB_RANDOLPH, number>;
+	silverKey: { obtained: Tally; withDreamQuest: Tally };
+	randolph: Record<keyof typeof TDEA_RANDOLPH | keyof typeof TDEB_RANDOLPH, Tally>;
 }
 
 const NONE: ReadonlySet<string> = new Set();
@@ -135,28 +135,28 @@ function firstIndex(logs: ReadonlySet<string>, ids: readonly string[]): number {
 
 /** The shared view of one perspective family's plays. */
 export function buildTdeShared(plays: readonly Play[], family: string): CampaignTdeShared {
-	const playMode = { interconnected: 0, half: 0, unspecified: 0 };
+	const playMode = { interconnected: emptyTally(), half: emptyTally(), unspecified: emptyTally() };
 	const matrix = {
-		cells: {} as Record<number, number>,
-		awaitingLinked: 0,
-		resolved: 0,
-		killedByCats: 0
+		cells: {} as Record<number, Tally>,
+		awaitingLinked: emptyTally(),
+		resolved: emptyTally(),
+		killedByCats: emptyTally()
 	};
 	const cat = {
-		withDreamQuest: 0,
-		withWebOfDreams: 0,
-		abandoned: 0,
-		distrustful: 0,
-		onYourOwn: 0,
-		unresolved: 0,
-		hadHunch: 0,
-		searched: 0
+		withDreamQuest: emptyTally(),
+		withWebOfDreams: emptyTally(),
+		abandoned: emptyTally(),
+		distrustful: emptyTally(),
+		onYourOwn: emptyTally(),
+		unresolved: emptyTally(),
+		hadHunch: emptyTally(),
+		searched: emptyTally()
 	};
-	const messages: Record<string, number> = {};
-	const silverKey = { obtained: 0, withDreamQuest: 0 };
+	const messages: Record<string, Tally> = {};
+	const silverKey = { obtained: emptyTally(), withDreamQuest: emptyTally() };
 	const randolphKeys = { ...TDEA_RANDOLPH, ...TDEB_RANDOLPH };
 	const randolph = Object.fromEntries(
-		Object.keys(randolphKeys).map((k) => [k, 0])
+		Object.keys(randolphKeys).map((k) => [k, emptyTally()])
 	) as CampaignTdeShared['randolph'];
 
 	for (const p of plays) {
@@ -166,45 +166,46 @@ export function buildTdeShared(plays: readonly Play[], family: string): Campaign
 		const a = family === TDEA_FAMILY ? own : linked;
 		const b = family === TDEA_FAMILY ? linked : own;
 		const inEither = (k: string) => a.has(k) || b.has(k);
+		const bump = (t: Tally) => bumpTally(t, p.tier);
 
 		const interconnected = own.has(INTERCONNECTED_KEY);
-		if (interconnected) playMode.interconnected += 1;
-		else if (own.has(HALF_CAMPAIGN_KEY)) playMode.half += 1;
-		else playMode.unspecified += 1;
+		if (interconnected) bump(playMode.interconnected);
+		else if (own.has(HALF_CAMPAIGN_KEY)) bump(playMode.half);
+		else bump(playMode.unspecified);
 
 		if (interconnected) {
 			const row = firstIndex(a, TDE_MATRIX_ROWS);
 			const col = firstIndex(b, TDE_MATRIX_COLS);
-			if (a.has(BROKEN_LAW)) matrix.killedByCats += 1;
+			if (a.has(BROKEN_LAW)) bump(matrix.killedByCats);
 			if (row >= 0 && col >= 0) {
-				bumpCount(matrix.cells, epilogueNumber(row, col));
-				matrix.resolved += 1;
+				bump((matrix.cells[epilogueNumber(row, col)] ??= emptyTally()));
+				bump(matrix.resolved);
 			} else if (row >= 0 || col >= 0) {
-				matrix.awaitingLinked += 1;
+				bump(matrix.awaitingLinked);
 			}
 		}
 
-		if (b.has(CAT_ON_YOUR_OWN)) cat.onYourOwn += 1;
-		else if (inEither(CAT_ABANDONED)) cat.abandoned += 1;
-		else if (a.has(CAT_KNOWS_TRUTH)) cat.distrustful += 1;
-		else if (CAT_AT_SIDE.some((k) => a.has(k))) cat.withDreamQuest += 1;
-		else if (CAT_AT_SIDE.some((k) => b.has(k))) cat.withWebOfDreams += 1;
-		else if (interconnected) cat.unresolved += 1;
-		if (inEither(CAT_HAS_HUNCH)) cat.hadHunch += 1;
-		if (b.has(CAT_SEARCHING)) cat.searched += 1;
+		if (b.has(CAT_ON_YOUR_OWN)) bump(cat.onYourOwn);
+		else if (inEither(CAT_ABANDONED)) bump(cat.abandoned);
+		else if (a.has(CAT_KNOWS_TRUTH)) bump(cat.distrustful);
+		else if (CAT_AT_SIDE.some((k) => a.has(k))) bump(cat.withDreamQuest);
+		else if (CAT_AT_SIDE.some((k) => b.has(k))) bump(cat.withWebOfDreams);
+		else if (interconnected) bump(cat.unresolved);
+		if (inEither(CAT_HAS_HUNCH)) bump(cat.hadHunch);
+		if (b.has(CAT_SEARCHING)) bump(cat.searched);
 		for (const { id, side } of CAT_MESSAGES) {
 			const k = noteKey(id);
 			const given = side === 'a' ? a.has(k) : side === 'b' ? b.has(k) : inEither(k);
-			if (given) bumpCount(messages, id);
+			if (given) bump(ensureTally(messages, id));
 		}
 
-		if (inEither(SILVER_KEY)) silverKey.obtained += 1;
-		if (a.has(SILVER_KEY)) silverKey.withDreamQuest += 1;
+		if (inEither(SILVER_KEY)) bump(silverKey.obtained);
+		if (a.has(SILVER_KEY)) bump(silverKey.withDreamQuest);
 
 		for (const [field, k] of Object.entries(TDEA_RANDOLPH))
-			if (a.has(k)) randolph[field as keyof typeof TDEA_RANDOLPH] += 1;
+			if (a.has(k)) bump(randolph[field as keyof typeof TDEA_RANDOLPH]);
 		for (const [field, k] of Object.entries(TDEB_RANDOLPH))
-			if (b.has(k)) randolph[field as keyof typeof TDEB_RANDOLPH] += 1;
+			if (b.has(k)) bump(randolph[field as keyof typeof TDEB_RANDOLPH]);
 	}
 
 	const trail = CAT_MESSAGES.filter(({ id }) => messages[id]).map(({ id, side }) => ({

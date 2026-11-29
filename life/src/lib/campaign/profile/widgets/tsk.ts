@@ -170,6 +170,7 @@ export default campaignWidgets(
 		full('tskScenario_without_a_trace'),
 		full('tskScenario_congress_of_the_keys'),
 		split('tskBaleEngine', 'tskRuinousChime'),
-		full('tskTrial')
+		full('tskTrial'),
+		full('achievements')
 	]
 );

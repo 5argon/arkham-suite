@@ -3,6 +3,7 @@
 	import { getCampaignLog } from '@5argon/arkham-campaign-data';
 	import type { CampaignTsk } from '$lib/campaign/campaigns/tsk/profile';
 	import { choicesForScenario } from '$lib/campaign/stats/scenario-extras';
+	import { tallyDetail } from '$lib/campaign/utils/difficulty';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
 		LitTileGrid,
@@ -11,7 +12,7 @@
 		type LitTile
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
-	import { times } from '$lib/profile/plural';
+
 	import TskScenarioInfo from './TskScenarioInfo.svelte';
 
 	let { blob: tsk, ctx }: CampaignWidgetProps<CampaignTsk> = $props();
@@ -29,25 +30,20 @@
 	};
 
 	const setupTiles = $derived.by((): LitTile[] => {
-		const stat = ctx.scenarios?.scenarios.find((s) => s.scenario === SCENARIO);
-		const played = new Map(
-			(stat?.choices?.find((c) => c.id === CHOICE)?.values ?? []).map((v) => [v.value, v.played])
-		);
 		const log = getCampaignLog(ctx.family ?? 'tskc');
 		const def = log ? choicesForScenario(log, SCENARIO).find((c) => c.id === CHOICE) : undefined;
 		return (def?.options ?? [])
 			.filter((o) => ART[o.value])
 			.map((o) => {
-				const plays = played.get(o.value) ?? 0;
+				const plays = tsk?.dealings.act2Setup[o.value];
 				return {
 					id: o.value,
 					image: ART[o.value],
 					label: o.label,
-					count: plays,
-					detail:
-						plays > 0
-							? m.campaign_tsk_dealings_tip_played({ plays: times(plays) })
-							: m.campaign_tsk_dealings_tip_never()
+					count: plays?.total ?? 0,
+					detail: tallyDetail(plays, m.campaign_tsk_dealings_tip_never, (times) =>
+						m.campaign_tsk_dealings_tip_played({ plays: times })
+					)
 				};
 			});
 	});
@@ -60,9 +56,9 @@
 			<StatNumbers
 				rows={[
 					[
-						{ value: ece.workedWithEce, label: m.campaign_tsk_dealings_ece_worked() },
-						{ value: ece.deceivedEce, label: m.campaign_tsk_dealings_ece_deceived() },
-						{ value: ece.refusedEce, label: m.campaign_tsk_dealings_ece_refused() }
+						{ tally: ece.workedWithEce, label: m.campaign_tsk_dealings_ece_worked() },
+						{ tally: ece.deceivedEce, label: m.campaign_tsk_dealings_ece_deceived() },
+						{ tally: ece.refusedEce, label: m.campaign_tsk_dealings_ece_refused() }
 					]
 				]}
 			/>

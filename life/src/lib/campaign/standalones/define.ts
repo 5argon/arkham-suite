@@ -42,21 +42,22 @@ export function defineStandaloneBuilder<T extends StandaloneBlobBase>(
 export interface StandalonePageBlob extends StandaloneBlobBase {
 	endings: Record<string, Tally>;
 	cards: Record<string, Tally>;
+	/** Earnable cards earned in at least one play. */
+	cardsEarned: number;
 }
 
-/** A page built from its rules, plus anything of its own. */
-export function defineStandalonePage<T extends object = object>(
+/** A page built from its rules, plus the numbers of its own that `B` declares. */
+export function defineStandalonePage<B extends StandalonePageBlob = StandalonePageBlob>(
 	rules: StandaloneRules,
-	own?: (plays: Play[]) => T
-): StandaloneBuilder<StandalonePageBlob & T> {
-	return defineStandaloneBuilder<StandalonePageBlob & T>(
-		'side',
-		rules.scenario,
-		(plays) =>
-			({
-				endings: tallyEndings(plays, rules),
-				cards: tallyCards(plays, rules),
-				...own?.(plays)
-			}) as Omit<StandalonePageBlob & T, keyof StandaloneBlobBase>
-	);
+	own?: (plays: Play[]) => Omit<B, keyof StandalonePageBlob>
+): StandaloneBuilder<B> {
+	return defineStandaloneBuilder<B>('side', rules.scenario, (plays) => {
+		const cards = tallyCards(plays, rules);
+		return {
+			endings: tallyEndings(plays, rules),
+			cards,
+			cardsEarned: Object.values(cards).filter((t) => t.total > 0).length,
+			...own?.(plays)
+		} as Omit<B, keyof StandaloneBlobBase>;
+	});
 }

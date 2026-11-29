@@ -103,7 +103,7 @@
 							<span class="text-primary-300 dark:text-primary-600">—</span>
 						{:else if familyEndings.length}
 							{#each familyEndings as e (e.key)}
-								{@const n = e.byTier?.[t] ?? 0}
+								{@const n = e.tally.byTier[t] ?? 0}
 								<OutcomeFace
 									kind={e.kind}
 									reached={n > 0}

@@ -34,7 +34,7 @@
 {#if dance?.plays.total}
 	<div class="space-y-4">
 		<LitTileGrid {tiles} layout="flex" objectTop />
-		{#if dance.best >= 4}
+		{#if dance.queen}
 			<WidgetNote>
 				<span class="{COUNT_ACCENT} font-semibold">{m.campaign_fhv_dance_queen()}</span>
 			</WidgetNote>

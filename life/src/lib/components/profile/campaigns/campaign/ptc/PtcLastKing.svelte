@@ -14,17 +14,17 @@
 			heading: m.campaign_ptc_lastking_resolution(),
 			nonLog: true,
 			stats: [
-				{ value: lk?.survived, label: m.campaign_ptc_lastking_survived() },
-				{ value: lk?.resigned, label: m.campaign_ptc_lastking_resigned() },
-				{ value: lk?.defeated, label: m.campaign_ptc_lastking_defeated() }
+				{ tally: lk?.survived, label: m.campaign_ptc_lastking_survived() },
+				{ tally: lk?.resigned, label: m.campaign_ptc_lastking_resigned() },
+				{ tally: lk?.defeated, label: m.campaign_ptc_lastking_defeated() }
 			]
 		},
 		{
 			heading: m.campaign_ptc_lastking_interlude(),
 			stats: [
-				{ value: lk?.fledParty, label: m.campaign_ptc_lastking_fled() },
-				{ value: lk?.intrudedMeeting, label: m.campaign_ptc_lastking_intruded() },
-				{ value: lk?.slayedMonsters, label: m.campaign_ptc_lastking_slayed() }
+				{ tally: lk?.fledParty, label: m.campaign_ptc_lastking_fled() },
+				{ tally: lk?.intrudedMeeting, label: m.campaign_ptc_lastking_intruded() },
+				{ tally: lk?.slayedMonsters, label: m.campaign_ptc_lastking_slayed() }
 			]
 		}
 	]);
@@ -33,7 +33,7 @@
 		!!ptc && Object.keys(ptc.vipsInterviewed).length + Object.keys(slain ?? {}).length > 0
 	);
 	const hasData = $derived(
-		hasVips || groups.some((g) => !(g.nonLog && ctx.logOnly) && g.stats.some((s) => s.value))
+		hasVips || groups.some((g) => !(g.nonLog && ctx.logOnly) && g.stats.some((s) => s.tally?.total))
 	);
 </script>
 

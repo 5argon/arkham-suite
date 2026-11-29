@@ -17,7 +17,9 @@
 		v3: m.campaign_dwl_hill_v3
 	};
 	const wda = $derived(dwl?.wda);
-	const played = $derived(hasVersionTable(ctx) || !!wda?.enteredGate || !!wda?.yogEscaped);
+	const played = $derived(
+		hasVersionTable(ctx) || !!wda?.enteredGate.total || !!wda?.yogEscaped.total
+	);
 </script>
 
 <ScenarioInfo {ctx} empty={played ? null : m.campaign_dwl_hill_empty()}>
@@ -26,8 +28,8 @@
 		<StatNumbers
 			rows={[
 				[
-					{ value: wda?.enteredGate, label: m.campaign_dwl_wda_entered() },
-					{ value: wda?.yogEscaped, label: m.campaign_dwl_wda_escaped() }
+					{ tally: wda?.enteredGate, label: m.campaign_dwl_wda_entered() },
+					{ tally: wda?.yogEscaped, label: m.campaign_dwl_wda_escaped() }
 				]
 			]}
 		/>

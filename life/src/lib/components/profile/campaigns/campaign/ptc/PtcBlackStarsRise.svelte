@@ -11,11 +11,11 @@
 	const b = $derived(ptc?.blackStarsRise);
 	const weaknesses = $derived(ctx.logOnly ? [] : (b?.randomizedWeaknesses ?? []));
 	const path = $derived([
-		{ value: b?.pathAbove, label: m.campaign_ptc_bsr_above() },
-		{ value: b?.pathBelow, label: m.campaign_ptc_bsr_below() },
-		{ value: b?.carcosaMerged, label: m.campaign_ptc_bsr_merged() }
+		{ tally: b?.pathAbove, label: m.campaign_ptc_bsr_above() },
+		{ tally: b?.pathBelow, label: m.campaign_ptc_bsr_below() },
+		{ tally: b?.carcosaMerged, label: m.campaign_ptc_bsr_merged() }
 	]);
-	const hasData = $derived(path.some((s) => s.value) || weaknesses.length > 0);
+	const hasData = $derived(path.some((s) => s.tally?.total) || weaknesses.length > 0);
 </script>
 
 <PtcScenarioInfo blob={ptc} {ctx} empty={hasData ? null : m.campaign_ptc_bsr_empty()}>

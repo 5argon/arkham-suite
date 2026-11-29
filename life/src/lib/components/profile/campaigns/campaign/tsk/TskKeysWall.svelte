@@ -55,8 +55,5 @@
 			? m.campaign_tsk_keys_bearer_heading()
 			: m.campaign_tsk_keys_obtained_heading()}
 	</SectionLabel>
-	<div class="@container">
-		<div class="@2xl:hidden"><LitTileGrid rows={narrowRows} /></div>
-		<div class="hidden @2xl:block"><LitTileGrid rows={wideRows} /></div>
-	</div>
+	<LitTileGrid rows={narrowRows} {wideRows} />
 {/if}

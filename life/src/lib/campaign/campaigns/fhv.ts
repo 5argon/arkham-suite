@@ -1,19 +1,19 @@
 /** The Feast of Hemlock Vale: the villagers' relationship arcs, each scenario's logged outcomes,
  *  the Day/Night schedule and how Fate of the Vale ended. */
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
+import type { EndingKind } from '../outcomes/clear-status';
 import type { CampaignRecord } from '../records/campaign-record';
 import { sectionTitle } from '../records/campaign-log-source';
-import {
-	choiceNumber,
-	countNotes,
-	readPlay,
-	tallyNotes,
-	tallyPlays,
-	type Play
-} from '../records/play';
+import { choiceNumber, readPlay, tallyNotes, tallyPlays, type Play } from '../records/play';
 import { investigatorCounts, subjectAmong } from '../records/subject';
 import { bumpCount, bumpTally, ensureTally, extentOf, type Tally } from '../utils/tally';
-import { defineCampaignBuilder, type CampaignBlobBase } from './define';
+import {
+	defineCampaignBuilder,
+	tallyFinaleEndings,
+	type CampaignBlobBase,
+	type FinaleEnding,
+	type FinaleEndingRule
+} from './define';
 
 const log = getCampaignLog('fhv');
 
@@ -140,10 +140,25 @@ export const FHV_FATE_VERSIONS: { id: string; resolutions: string[]; endings: st
 	{ id: 'v3', resolutions: ['R4'], endings: ['the_vale_burned'] },
 	{ id: 'v4', resolutions: ['R5'], endings: ['barely_survived'] }
 ];
+/** A Fate of the Vale ending; its id is the Campaign Note that records it. */
+const fateEnding = (id: string, kind: EndingKind, resolution: string): FinaleEndingRule => ({
+	id,
+	kind,
+	resolutions: [resolution],
+	note: id
+});
+/** Best first. */
 const FATE_ENDINGS = [
-	...FHV_FATE_VERSIONS.flatMap((v) => v.endings),
-	'became_the_true_feast_of_hemlock_vale'
+	fateEnding('investigators_sacrificed_themselves_for_the_vale', 'best', 'R2'),
+	fateEnding('the_vale_was_saved', 'best', 'R3'),
+	fateEnding('the_vale_burned', 'best', 'R4'),
+	fateEnding('dr_marquez_sacrificed_herself_for_the_vale', 'win', 'R1'),
+	fateEnding('barely_survived', 'win', 'R5'),
+	fateEnding('became_the_true_feast_of_hemlock_vale', 'loss', 'no_resolution')
 ];
+
+/** Partners in one night that make a Dancing Queen. */
+const DANCING_QUEEN_PARTNERS = 4;
 
 /** The Act 3a version a play faced, from its ending. A loss records no ending, so only the hidden
  *  act note places it. */
@@ -193,6 +208,8 @@ export interface CampaignFhv extends CampaignBlobBase {
 		rachelDoubts: Tally;
 		/** Most partners in one play, Helen included. */
 		best: number;
+		/** `best` reached the Dancing Queen count. */
+		queen: boolean;
 		/** Plays with any dance recorded. */
 		plays: Tally;
 	};
@@ -206,18 +223,18 @@ export interface CampaignFhv extends CampaignBlobBase {
 		damageBest: number | null;
 	};
 	finalEvening: {
-		believed: number;
-		lied: number;
-		interrupted: number;
-		truce: number;
-		gideonTale: number;
-		fireworks: number;
+		believed: Tally;
+		lied: Tally;
+		interrupted: Tally;
+		truce: Tally;
+		gideonTale: Tally;
+		fireworks: Tally;
 	};
-	bertie: { epiphany: number; perished: number };
+	bertie: { epiphany: Tally; perished: Tally };
 	/** Plays with the hidden `simeon_plan_is_underway` note (Written in Rock). */
-	simeonPlanUnderway: number;
-	/** Fate of the Vale's endings in version order, the loss last. */
-	fateEndings: { id: string; plays: Tally }[];
+	simeonPlanUnderway: Tally;
+	/** Fate of the Vale's endings, best first; each id is its Campaign Note. */
+	fateEndings: FinaleEnding[];
 	/** The Hemlock curse on the subject's investigators. */
 	curse: {
 		plays: Tally;
@@ -225,7 +242,7 @@ export interface CampaignFhv extends CampaignBlobBase {
 		maxCursed: number;
 	};
 	/** Scenario → full log key → plays, for the outcomes its passport lists. */
-	scenarios: Record<string, Record<string, number>>;
+	scenarios: Record<string, Record<string, Tally>>;
 }
 
 const CURSE = 'hemlock_curse_count';
@@ -272,13 +289,10 @@ export const buildFhv = defineCampaignBuilder<CampaignFhv>('fhv', (plays) => {
 	const residentsWith = (pred: (r: (typeof residents)[number]) => boolean) =>
 		residents.filter(pred).length;
 
-	const scenarios: Record<string, Record<string, number>> = {};
+	const scenarios: Record<string, Record<string, Tally>> = {};
 	for (const [id, { keys }] of Object.entries(FHV_PASSPORTS)) {
-		const counts: Record<string, number> = (scenarios[id] = {});
-		for (const key of keys) {
-			const n = plays.filter((p) => p.has(key)).length;
-			if (n) counts[key] = n;
-		}
+		const counts: Record<string, Tally> = (scenarios[id] = {});
+		for (const key of keys) counts[key] = tallyPlays(plays, (p) => p.has(key));
 	}
 	const reached = (scenario: string) => (p: Play) =>
 		FHV_PASSPORTS[scenario].keys.some((key) => p.has(key));
@@ -291,6 +305,8 @@ export const buildFhv = defineCampaignBuilder<CampaignFhv>('fhv', (plays) => {
 			const slot = p.choice(sc, 'played_on');
 			if (slot) bumpCount((playedOn[sc] ??= {}), slot);
 		}
+
+	const bestDance = Math.max(0, ...plays.map(danceSpread));
 
 	const choice = (scenario: string, id: string, value: string) =>
 		tallyPlays(plays, (p) => p.choice(scenario, id) === value);
@@ -316,7 +332,8 @@ export const buildFhv = defineCampaignBuilder<CampaignFhv>('fhv', (plays) => {
 				helen: 'helen_shared_a_dance',
 				rachelDoubts: 'rachel.mother_rachel_shared_her_doubts'
 			}),
-			best: Math.max(0, ...plays.map(danceSpread)),
+			best: bestDance,
+			queen: bestDance >= DANCING_QUEEN_PARTNERS,
 			plays: tallyPlays(plays, (p) => danceSpread(p) > 0)
 		},
 		argument: {
@@ -333,7 +350,7 @@ export const buildFhv = defineCampaignBuilder<CampaignFhv>('fhv', (plays) => {
 				plays.map((p) => choiceNumber(p, 'the_longest_night', 'captives_damage'))
 			).min
 		},
-		finalEvening: countNotes(plays, {
+		finalEvening: tallyNotes(plays, {
 			believed: 'believed',
 			lied: 'lied_to_mother_rachel',
 			interrupted: 'interrupted_the_feast',
@@ -341,9 +358,9 @@ export const buildFhv = defineCampaignBuilder<CampaignFhv>('fhv', (plays) => {
 			gideonTale: 'gideon.gideon_finished_the_tale_of_the_annabelle_lee',
 			fireworks: 'the_vale_is_full_of_fireworks'
 		}),
-		bertie: countNotes(plays, { epiphany: 'bertie_had_an_epiphany', perished: 'bertie_perished' }),
-		simeonPlanUnderway: plays.filter((p) => p.has('hidden.simeon_plan_is_underway')).length,
-		fateEndings: FATE_ENDINGS.map((id) => ({ id, plays: tallyPlays(plays, (p) => p.has(id)) })),
+		bertie: tallyNotes(plays, { epiphany: 'bertie_had_an_epiphany', perished: 'bertie_perished' }),
+		simeonPlanUnderway: tallyPlays(plays, (p) => p.has('hidden.simeon_plan_is_underway')),
+		fateEndings: tallyFinaleEndings(plays, FATE_ENDINGS),
 		curse: {
 			plays: tallyPlays(plays, (p) => cursedInvestigators(p) > 0),
 			maxCursed: Math.max(0, ...plays.map(cursedInvestigators))

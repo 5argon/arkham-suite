@@ -4,8 +4,10 @@
 	import { logText } from '$lib/campaign/records/campaign-log-source';
 
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { LitTileGrid, SectionLabel, StatNumbers } from '$lib/components/profile/_primitives';
+	import { LitTileGrid, SectionLabel } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import EndingsGrid from '../EndingsGrid.svelte';
+	import { labelledEndings } from '../endings';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
 	import ScenarioVersionTable from '../ScenarioVersionTable.svelte';
 	import { hasVersionTable } from '../version-table';
@@ -25,7 +27,10 @@
 
 	const versioned = $derived(hasVersionTable(ctx));
 	const endings = $derived(
-		(fhv?.fateEndings ?? []).map((e) => ({ tally: e.plays, label: logText('fhv', e.id) }))
+		labelledEndings(
+			fhv?.fateEndings,
+			Object.fromEntries((fhv?.fateEndings ?? []).map((e) => [e.id, () => logText('fhv', e.id)]))
+		)
 	);
 	const saved = $derived(
 		fhvVillagerTiles(
@@ -51,7 +56,7 @@
 				showXp
 			/>
 		{/if}
-		<StatNumbers rows={[{ heading: m.campaign_fhv_fate_ending_heading(), stats: endings }]} />
+		<EndingsGrid {endings} heading={m.campaign_fhv_fate_ending_heading()} />
 	{/snippet}
 	{#if anySaved}
 		<div>

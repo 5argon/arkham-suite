@@ -25,10 +25,10 @@
 				stats: b
 					? [
 							{ tally: b.obtained, label: m.campaign_tsk_bale_obtained() },
-							{ value: b.nairobi, label: m.campaign_tsk_bale_nairobi() },
-							{ value: b.bermuda, label: m.campaign_tsk_bale_bermuda() },
-							{ value: b.fled, label: m.campaign_tsk_bale_fled() },
-							{ value: b.lost, label: m.campaign_tsk_bale_lost() }
+							{ tally: b.nairobi, label: m.campaign_tsk_bale_nairobi() },
+							{ tally: b.bermuda, label: m.campaign_tsk_bale_bermuda() },
+							{ tally: b.fled, label: m.campaign_tsk_bale_fled() },
+							{ tally: b.lost, label: m.campaign_tsk_bale_lost() }
 						]
 					: []
 			};
@@ -40,14 +40,14 @@
 			stats: c
 				? [
 						{ tally: c.obtained, label: m.campaign_tsk_chime_obtained() },
-						{ value: c.met, label: m.campaign_tsk_chime_met() },
-						{ value: c.newGuinea, label: m.campaign_tsk_chime_new_guinea() },
-						{ value: c.vanished, label: m.campaign_tsk_chime_vanished() }
+						{ tally: c.met, label: m.campaign_tsk_chime_met() },
+						{ tally: c.newGuinea, label: m.campaign_tsk_chime_new_guinea() },
+						{ tally: c.vanished, label: m.campaign_tsk_chime_vanished() }
 					]
 				: []
 		};
 	});
-	const anyData = $derived(spec.stats.some((s) => (s.value ?? s.tally?.total ?? 0) !== 0));
+	const anyData = $derived(spec.stats.some((s) => s.tally?.total));
 </script>
 
 {#if anyData}

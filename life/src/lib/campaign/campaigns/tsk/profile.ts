@@ -2,10 +2,9 @@
 import { achievementsFor, getCampaignLog, isCleared } from '@5argon/arkham-campaign-data';
 import { playEarned } from '../../achievements/achievement-aggregate';
 import { canonInvestigator } from '../../decks/card-identity';
-import { choiceNumber, countNotes, tallyNotes, tallyPlays, type Play } from '../../records/play';
+import { choiceNumber, tallyNotes, tallyPlays, type Play } from '../../records/play';
 import { subjectSet } from '../../records/subject';
 import {
-	bumpCount,
 	bumpTally,
 	emptyTally,
 	ensureTally,
@@ -108,23 +107,23 @@ export interface DeadHeatBestRun {
 
 export interface CampaignTsk extends CampaignBlobBase {
 	/** Plays recording each Foundation Trust / Cell Deception entry, keyed by note id. */
-	foundationTrustTally: Record<string, number>;
-	cellDeceptionTally: Record<string, number>;
+	foundationTrustTally: Record<string, Tally>;
+	cellDeceptionTally: Record<string, Tally>;
 	/** The highest tallies, and the biggest lead of one side over the other, among runs that reached
 	 *  the epilogue. */
 	foundationTrustMax: number | null;
 	cellDeceptionMax: number | null;
 	maxTrustMargin: number | null;
 	maxDeceptionMargin: number | null;
-	epilogue: { permanent: number; dismantled: number };
+	epilogue: { permanent: Tally; dismantled: Tally };
 	/** Plays making each chaos-bag swap, keyed by `BagAct.id`. */
-	bagActCounts: Record<string, number>;
+	bagActCounts: Record<string, Tally>;
 	/** Final-bag extremes: the most Tablet, the most Elder Thing, the fewest combined. */
 	mostTabletRun: TskBagRun | null;
 	mostElderThingRun: TskBagRun | null;
 	leastCombinedRun: TskBagRun | null;
 	/** Member → the vote they ended on → plays, among runs that reached the Congress. */
-	voteTransitions: Record<string, Record<string, number>>;
+	voteTransitions: Record<string, Record<string, Tally>>;
 	/** Members who fought the final battle alongside the cell (voted Nay) / against it. */
 	finaleAllies: Record<string, Tally>;
 	finaleEnemies: Record<string, Tally>;
@@ -146,22 +145,22 @@ export interface CampaignTsk extends CampaignBlobBase {
 	/** Key scenario → plays that took its Key, among the plays whose resolution tells. */
 	keyObtained: Record<string, { obtained: Tally }>;
 	/** Tuwile Masai trusts the cell at Nairobi, or flees to Bermuda where he can be won back. */
-	baleEngine: { obtained: Tally; nairobi: number; bermuda: number; fled: number; lost: number };
+	baleEngine: { obtained: Tally; nairobi: Tally; bermuda: Tally; fled: Tally; lost: Tally };
 	/** Dr. Irawan: met in Perth, chased to New Guinea, won at Manokwari or vanished. */
-	ruinousChime: { obtained: Tally; met: number; newGuinea: number; vanished: number };
+	ruinousChime: { obtained: Tally; met: Tally; newGuinea: Tally; vanished: Tally };
 	/** Delivery and architecture complete when their note is crossed off. */
 	sideQuests: {
-		delivery: { delivered: Tally; pickedUp: number };
-		architecture: { completed: Tally; noticed: number };
-		quidProQuo: { amaranth: number; desi: number };
+		delivery: { delivered: Tally; pickedUp: Tally };
+		architecture: { completed: Tally; noticed: Tally };
+		quidProQuo: { amaranth: Tally; desi: Tally };
 		ruses: { wrongLeadsTotal: number; wrongLeadsMax: number };
 	};
 	/** The secret path to Without a Trace. */
 	deadAndGone: {
-		whistle: number;
-		refusedWhistle: number;
-		quinnVanished: number;
-		offMission: number;
+		whistle: Tally;
+		refusedWhistle: Tally;
+		quinnVanished: Tally;
+		offMission: Tally;
 		enteredWaT: Tally;
 	};
 	/** Sanguine Shadows' secret boss; `confronted` is both outcomes together. */
@@ -176,18 +175,24 @@ export interface CampaignTsk extends CampaignBlobBase {
 		notSeenAliki: Tally;
 		cellHollowed: Tally;
 	};
-	dealings: { workedWithEce: number; deceivedEce: number; refusedEce: number };
+	/** `act2Setup` is the Extra choice: the Grand Bazaar layout Act 2 revealed → plays. */
+	dealings: {
+		workedWithEce: Tally;
+		deceivedEce: Tally;
+		refusedEce: Tally;
+		act2Setup: Record<string, Tally>;
+	};
 	/** `deal` / `refused` are the Extra `raw_deal` choice. */
-	onThinIce: { deal: number; refused: number; thorneDisappeared: number; neverHappened: number };
+	onThinIce: { deal: Tally; refused: Tally; thorneDisappeared: Tally; neverHappened: Tally };
 	/** Civilians from the Extra counters; the comparisons count plays that recorded both. */
 	deadHeat: {
-		rescuedOverSlain: number;
-		rescuedOverDoubleSlain: number;
-		slainOverRescued: number;
-		slainOverDoubleRescued: number;
+		rescuedOverSlain: Tally;
+		rescuedOverDoubleSlain: Tally;
+		slainOverRescued: Tally;
+		slainOverDoubleRescued: Tally;
 		mostRescued: number | null;
 		leastSlain: number | null;
-		loversReunited: number;
+		loversReunited: Tally;
 		bestByNet: DeadHeatBestRun[];
 		bestByDouble: DeadHeatBestRun[];
 	};
@@ -263,21 +268,21 @@ function variantRoutes(runs: Run[]) {
 }
 
 function epilogueTally(plays: Play[]) {
-	const foundationTrustTally: Record<string, number> = {};
-	const cellDeceptionTally: Record<string, number> = {};
+	const foundationTrustTally: Record<string, Tally> = {};
+	const cellDeceptionTally: Record<string, Tally> = {};
 	let foundationTrustMax: number | null = null;
 	let cellDeceptionMax: number | null = null;
 	let maxTrustMargin: number | null = null;
 	let maxDeceptionMargin: number | null = null;
-	const epilogue = countNotes(plays, {
+	const epilogue = tallyNotes(plays, {
 		permanent: 'cell_was_given_a_permanent_position',
 		dismantled: 'cell_was_dismantled'
 	});
 	for (const p of plays) {
 		const ft = TSK_FOUNDATION_TRUST.filter((e) => tallyEntryPresent(p, e));
 		const cd = TSK_CELL_DECEPTION.filter((e) => tallyEntryPresent(p, e));
-		for (const e of ft) bumpCount(foundationTrustTally, e.id);
-		for (const e of cd) bumpCount(cellDeceptionTally, e.id);
+		for (const e of ft) bumpTally(ensureTally(foundationTrustTally, e.id), p.tier);
+		for (const e of cd) bumpTally(ensureTally(cellDeceptionTally, e.id), p.tier);
 		if (!p.has('cell_was_given_a_permanent_position') && !p.has('cell_was_dismantled')) continue;
 		foundationTrustMax = Math.max(foundationTrustMax ?? 0, ft.length);
 		cellDeceptionMax = Math.max(cellDeceptionMax ?? 0, cd.length);
@@ -304,7 +309,7 @@ function chaosBag(runs: Run[]) {
 		(c.score === cur.score &&
 			(c.run.bonusXp > cur.run.bonusXp ||
 				(c.run.bonusXp === cur.run.bonusXp && c.date >= cur.date)));
-	const bagActCounts: Record<string, number> = {};
+	const bagActCounts: Record<string, Tally> = {};
 	let mostTablet: Candidate | null = null;
 	let mostElder: Candidate | null = null;
 	let leastCombined: Candidate | null = null;
@@ -318,7 +323,7 @@ function chaosBag(runs: Run[]) {
 				scenarioChoices
 			)
 		);
-		for (const a of acts) bumpCount(bagActCounts, a.id);
+		for (const a of acts) bumpTally(ensureTally(bagActCounts, a.id), p.tier);
 		const bag = recorded.finalChaosBag;
 		if (!bag || (bag['tablet'] === undefined && bag['elder_thing'] === undefined)) continue;
 		const run: TskBagRun = {
@@ -363,7 +368,7 @@ function coterieVote(runs: Run[]) {
 	}
 	const allyIds = new Set(coterieAllyMembers().map((a) => a.member));
 	const enemyIds = new Set(coterieEnemyMembers().map((a) => a.member));
-	const voteTransitions: Record<string, Record<string, number>> = {};
+	const voteTransitions: Record<string, Record<string, Tally>> = {};
 	const finaleAllies: Record<string, Tally> = {};
 	const finaleEnemies: Record<string, Tally> = {};
 	const judgments: Record<string, Tally> = {};
@@ -396,7 +401,7 @@ function coterieVote(runs: Run[]) {
 						info.defaultVote);
 			// Razin Farhi's `absent` default: he votes only when a transition fires.
 			if (!vote || vote === 'absent') continue;
-			bumpCount((voteTransitions[member] ??= {}), vote);
+			bumpTally(ensureTally((voteTransitions[member] ??= {}), vote), p.tier);
 			if (vote === 'yea') votes.yea += 1;
 			if (vote === 'nay') votes.nay += 1;
 			if (vote === 'silent') votes.silent += 1;
@@ -493,14 +498,14 @@ function deadHeat(plays: Play[]): CampaignTsk['deadHeat'] {
 	const counter = (p: Play, id: string) => choiceNumber(p, 'dead_heat', id) ?? null;
 	const rescuedAll: number[] = [];
 	const slainAll: number[] = [];
-	const both: { rescued: number; slain: number; players: number | null }[] = [];
+	const both: { rescued: number; slain: number; players: number | null; tier: string }[] = [];
 	for (const p of plays) {
 		const rescued = counter(p, 'rescued_civilians');
 		const slain = counter(p, 'slain_civilians');
 		if (rescued !== null) rescuedAll.push(rescued);
 		if (slain !== null) slainAll.push(slain);
 		if (rescued !== null && slain !== null)
-			both.push({ rescued, slain, players: p.rec.playerCount ?? null });
+			both.push({ rescued, slain, players: p.rec.playerCount ?? null, tier: p.tier });
 	}
 	// Per player count, the highest score; a tie goes to more rescued, then to the earlier play.
 	const best = (score: (r: { rescued: number; slain: number }) => number): DeadHeatBestRun[] => {
@@ -520,8 +525,11 @@ function deadHeat(plays: Play[]): CampaignTsk['deadHeat'] {
 		}
 		return [...byPlayers.values()].sort((a, b) => a.players - b.players);
 	};
-	const count = (pred: (r: { rescued: number; slain: number }) => boolean) =>
-		both.filter(pred).length;
+	const count = (pred: (r: { rescued: number; slain: number }) => boolean) => {
+		const t = emptyTally();
+		for (const r of both) if (pred(r)) bumpTally(t, r.tier);
+		return t;
+	};
 	return {
 		rescuedOverSlain: count((r) => r.rescued > r.slain),
 		rescuedOverDoubleSlain: count((r) => r.rescued > 2 * r.slain),
@@ -529,10 +537,19 @@ function deadHeat(plays: Play[]): CampaignTsk['deadHeat'] {
 		slainOverDoubleRescued: count((r) => r.slain > 2 * r.rescued),
 		mostRescued: rescuedAll.length ? Math.max(...rescuedAll) : null,
 		leastSlain: slainAll.length ? Math.min(...slainAll) : null,
-		loversReunited: plays.filter((p) => p.has('lovers_are_reunited')).length,
+		loversReunited: tallyPlays(plays, (p) => p.has('lovers_are_reunited')),
 		bestByNet: best((r) => r.rescued - r.slain),
 		bestByDouble: best((r) => r.rescued - 2 * r.slain)
 	};
+}
+
+function act2Setup(plays: Play[]): Record<string, Tally> {
+	const out: Record<string, Tally> = {};
+	for (const p of plays) {
+		const layout = p.choice('dealings_in_the_dark', 'act_2_setup');
+		if (layout) bumpTally(ensureTally(out, layout), p.tier);
+	}
+	return out;
 }
 
 function erasedFromExistence(plays: Play[]): DatedCard[] {
@@ -566,7 +583,7 @@ export const buildTsk = defineCampaignBuilder<CampaignTsk>('tskc', (plays, log) 
 				: []
 		};
 	});
-	const count = (pred: (p: Play) => boolean) => plays.filter(pred).length;
+	const count = (pred: (p: Play) => boolean) => tallyPlays(plays, pred);
 	const keyIds = (log.db.sections.find((s) => s.id === 'keys')?.items ?? []).map((it) => it.id);
 	const watcher = tallyNotes(plays, {
 		tookDown: 'have_not_seen_the_last_of_the_sanguine_watcher',
@@ -593,7 +610,7 @@ export const buildTsk = defineCampaignBuilder<CampaignTsk>('tskc', (plays, log) 
 		},
 		ruinousChime: {
 			obtained: tallyPlays(plays, (p) => p.has('dr_irawan_joined_the_cell')),
-			...countNotes(plays, {
+			...tallyNotes(plays, {
 				met: 'cell_met_dr_irawan',
 				newGuinea: 'dr_irawan_traveled_to_new_guinea',
 				vanished: 'dr_irawan_vanished_from_existence'
@@ -608,7 +625,7 @@ export const buildTsk = defineCampaignBuilder<CampaignTsk>('tskc', (plays, log) 
 				completed: tallyPlays(plays, (p) => p.crossed('cell_appreciated_the_architecture')),
 				noticed: count((p) => p.has('cell_appreciated_the_architecture'))
 			},
-			quidProQuo: countNotes(plays, {
+			quidProQuo: tallyNotes(plays, {
 				amaranth: 'cell_knows_amaranths_real_name',
 				desi: 'cell_knows_desis_past'
 			}),
@@ -618,7 +635,7 @@ export const buildTsk = defineCampaignBuilder<CampaignTsk>('tskc', (plays, log) 
 			}
 		},
 		deadAndGone: {
-			...countNotes(plays, {
+			...tallyNotes(plays, {
 				whistle: 'cell_possesses_a_mysterious_whistle',
 				refusedWhistle: 'cell_refused_alikis_offer',
 				quinnVanished: 'agent_quinn_vanished_from_existence',
@@ -651,15 +668,18 @@ export const buildTsk = defineCampaignBuilder<CampaignTsk>('tskc', (plays, log) 
 				(p) => congressJudgment(p) === null && p.has('cell_was_hollowed')
 			)
 		},
-		dealings: countNotes(plays, {
-			workedWithEce: 'cell_is_working_with_ece',
-			deceivedEce: 'cell_is_deceiving_ece',
-			refusedEce: 'cell_refused_eces_offer'
-		}),
+		dealings: {
+			...tallyNotes(plays, {
+				workedWithEce: 'cell_is_working_with_ece',
+				deceivedEce: 'cell_is_deceiving_ece',
+				refusedEce: 'cell_refused_eces_offer'
+			}),
+			act2Setup: act2Setup(plays)
+		},
 		onThinIce: {
 			deal: rawDeal('accept'),
 			refused: rawDeal('reject'),
-			...countNotes(plays, {
+			...tallyNotes(plays, {
 				thorneDisappeared: 'thorne_disappeared',
 				neverHappened: 'nothing_of_note_in_anchorage'
 			})

@@ -6,7 +6,8 @@
 	export interface Ending {
 		kind: EndingKind;
 		label: string;
-		resolution: string;
+		/** The resolutions that are this ending, each drawn as a chip. */
+		resolutions: string[];
 		tally: Tally;
 		/** Card art beside the name. */
 		code?: string;
@@ -37,9 +38,9 @@
 					{#if e.code}<CardThumb code={e.code} size="h-8 w-8" objectTop />{/if}
 					<span class="min-w-0 flex-1 truncate text-sm text-black dark:text-white">{e.label}</span>
 					<ResolutionChips
-						ids={[e.resolution]}
-						visited={new Set(e.tally.total > 0 ? [e.resolution] : [])}
-						tallies={{ [e.resolution]: e.tally }}
+						ids={e.resolutions}
+						visited={new Set(e.tally.total > 0 ? e.resolutions : [])}
+						tallies={Object.fromEntries(e.resolutions.map((r) => [r, e.tally]))}
 					/>
 					<CountWithBreakdown
 						value="×{e.tally.total}"

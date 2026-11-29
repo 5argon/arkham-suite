@@ -1,10 +1,15 @@
 /** The Dunwich Legacy per-scenario tallies. */
 import type { CampaignRecord } from '../records/campaign-record';
 import { dwlWonLostForever } from '../outcomes/clear-status';
-import { countNotes, readPlay, tallyValueRows, type Play } from '../records/play';
+import { readPlay, tallyNotes, tallyPlays, tallyValueRows, type Play } from '../records/play';
 import type { Tally } from '../utils/tally';
 import { bumpTally, emptyTally } from '../utils/tally';
-import { defineCampaignBuilder, type CampaignBlobBase } from './define';
+import {
+	defineCampaignBuilder,
+	tallyFinaleEndings,
+	type CampaignBlobBase,
+	type FinaleEnding
+} from './define';
 
 const EXTRACURRICULAR = 'extracurricular_activity';
 const HOUSE_ALWAYS_WINS = 'the_house_always_wins';
@@ -44,28 +49,31 @@ const NOTE = {
 } as const;
 
 export interface DwlPersonTally {
-	rescued: number;
+	rescued: Tally;
 	/** Plays that left them kidnapped at their own scenario. */
-	leftKidnapped: number;
+	leftKidnapped: Tally;
 	/** Rescued, then kidnapped again on a lost Essex County Express / Miskatonic Museum. */
-	snatchedAgain: number;
+	snatchedAgain: Tally;
 }
 
 export interface CampaignDwl extends CampaignBlobBase {
 	persons: Record<string, DwlPersonTally>;
 	sacrifices: Record<string, { survived: Tally; sacrificed: Tally }>;
-	silas: { killed: number; restored: number; banished: number };
-	necronomicon: { took: number; destroyed: number; failed: number; stolen: number };
+	silas: { killed: Tally; restored: Tally; banished: Tally };
+	necronomicon: { took: Tally; destroyed: Tally; failed: Tally; stolen: Tally };
 	/** Extra: how the Miskatonic Museum was entered. */
-	miskatonicApproach: { brokeIn: number; spokeToAdam: number };
+	miskatonicApproach: { brokeIn: Tally; spokeToAdam: Tally };
 	/** Broods escaped at Undimensioned and Unseen, ascending: count → plays. */
 	broods: { escaped: number; tally: Tally }[];
-	townsfolk: { calmed: number; warned: number };
-	wda: { enteredGate: number; yogEscaped: number };
-	/** `wonLostForever` is Lost in Time and Space R2, known only from the Extra `final_act` choice. */
-	finale: { closedTear: number; yogFled: number; yogBecameOne: number; wonLostForever: number };
+	townsfolk: { calmed: Tally; warned: Tally };
+	wda: { enteredGate: Tally; yogEscaped: Tally };
+	/** Lost in Time and Space's endings by the note each records, best first. */
+	finaleEndings: FinaleEnding[];
+	/** Plays that finished Act 4 with nobody left to resolve it: a win that writes the same note as
+	 *  the loss, known only from the Extra `final_act` choice. */
+	wonLostForever: Tally;
 	/** The epilogue read after a win: peaceful when the townsfolk were calmed. */
-	epilogue: { peaceful: number; ominous: number };
+	epilogue: { peaceful: Tally; ominous: Tally };
 }
 
 /** Whether the opener was played before or after the other one; null unless both are in the route. */
@@ -100,13 +108,12 @@ export const buildDwl = defineCampaignBuilder<CampaignDwl>('dwl', (plays, log) =
 
 	const persons: Record<string, DwlPersonTally> = {};
 	for (const { id } of DWL_PERSONS) {
-		const rescued = plays.filter((p) => p.has(`${id}_rescued`));
-		const kidnapped = plays.filter((p) => p.has(`${id}_kidnapped`));
-		const snatchedAgain = rescued.filter((p) => p.has(`${id}_kidnapped`)).length;
+		const rescued = (p: Play) => p.has(`${id}_rescued`);
+		const kidnapped = (p: Play) => p.has(`${id}_kidnapped`);
 		persons[id] = {
-			rescued: rescued.length,
-			leftKidnapped: kidnapped.length - snatchedAgain,
-			snatchedAgain
+			rescued: tallyPlays(plays, rescued),
+			leftKidnapped: tallyPlays(plays, (p) => kidnapped(p) && !rescued(p)),
+			snatchedAgain: tallyPlays(plays, (p) => rescued(p) && kidnapped(p))
 		};
 	}
 
@@ -120,26 +127,19 @@ export const buildDwl = defineCampaignBuilder<CampaignDwl>('dwl', (plays, log) =
 	}
 
 	const approach = (value: string) =>
-		plays.filter((p) => p.choice('the_miskatonic_museum', 'approach') === value).length;
+		tallyPlays(plays, (p) => p.choice('the_miskatonic_museum', 'approach') === value);
 
-	const finale = countNotes(plays, {
-		closedTear: NOTE.closedTear,
-		yogFled: NOTE.yogFled,
-		yogBecameOne: NOTE.yogBecameOne
-	});
-	const won = plays.filter(
-		(p) => p.has(NOTE.closedTear) || p.has(NOTE.yogFled) || wonLostForever(p)
-	);
+	const won = (p: Play) => p.has(NOTE.closedTear) || p.has(NOTE.yogFled) || wonLostForever(p);
 
 	return {
 		persons,
 		sacrifices,
-		silas: countNotes(plays, {
+		silas: tallyNotes(plays, {
 			killed: NOTE.silasKilled,
 			restored: NOTE.silasRestored,
 			banished: NOTE.silasBanished
 		}),
-		necronomicon: countNotes(plays, {
+		necronomicon: tallyNotes(plays, {
 			took: NOTE.necTook,
 			destroyed: NOTE.necDestroyed,
 			failed: NOTE.necFailed,
@@ -150,12 +150,22 @@ export const buildDwl = defineCampaignBuilder<CampaignDwl>('dwl', (plays, log) =
 			escaped: value,
 			tally
 		})),
-		townsfolk: countNotes(plays, { calmed: NOTE.calmed, warned: NOTE.warned }),
-		wda: countNotes(plays, { enteredGate: NOTE.enteredGate, yogEscaped: NOTE.yogEscaped }),
-		finale: { ...finale, wonLostForever: plays.filter(wonLostForever).length },
+		townsfolk: tallyNotes(plays, { calmed: NOTE.calmed, warned: NOTE.warned }),
+		wda: tallyNotes(plays, { enteredGate: NOTE.enteredGate, yogEscaped: NOTE.yogEscaped }),
+		finaleEndings: tallyFinaleEndings(plays, [
+			{ id: 'fled', kind: 'best', resolutions: ['R3'], note: NOTE.yogFled },
+			{ id: 'closed', kind: 'win', resolutions: ['R1'], note: NOTE.closedTear },
+			{
+				id: 'became_one',
+				kind: 'loss',
+				resolutions: ['no_resolution'],
+				note: NOTE.yogBecameOne
+			}
+		]),
+		wonLostForever: tallyPlays(plays, wonLostForever),
 		epilogue: {
-			peaceful: won.filter((p) => p.has(NOTE.calmed)).length,
-			ominous: won.filter((p) => !p.has(NOTE.calmed)).length
+			peaceful: tallyPlays(plays, (p) => won(p) && p.has(NOTE.calmed)),
+			ominous: tallyPlays(plays, (p) => won(p) && !p.has(NOTE.calmed))
 		}
 	};
 });

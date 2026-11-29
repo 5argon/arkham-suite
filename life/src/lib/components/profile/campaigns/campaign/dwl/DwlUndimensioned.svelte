@@ -22,8 +22,8 @@
 							: m.campaign_dwl_broods_label({ n: b.escaped })
 				})),
 				[
-					{ value: dwl?.townsfolk.calmed, label: m.campaign_dwl_townsfolk_calmed() },
-					{ value: dwl?.townsfolk.warned, label: m.campaign_dwl_townsfolk_warned() }
+					{ tally: dwl?.townsfolk.calmed, label: m.campaign_dwl_townsfolk_calmed() },
+					{ tally: dwl?.townsfolk.warned, label: m.campaign_dwl_townsfolk_warned() }
 				]
 			]}
 		/>

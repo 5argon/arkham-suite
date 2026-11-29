@@ -35,7 +35,7 @@
 	<div class="space-y-4">
 		<LitTileGrid {tiles} layout="flex" countPosition="below" />
 		<StatNumbers
-			rows={[[{ value: tfa.suppliesEmptyRuns, label: m.campaign_tfa_supplies_light() }]]}
+			rows={[[{ tally: tfa.suppliesEmptyRuns, label: m.campaign_tfa_supplies_light() }]]}
 		/>
 	</div>
 {:else}

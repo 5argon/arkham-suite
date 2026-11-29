@@ -1,7 +1,13 @@
 /** The Dream-Quest (The Dream-Eaters A): the Evidence of Kadath track and each scenario's logged
  *  decisions. The threads shared with The Web of Dreams ride on `shared`. */
-import { countNotes } from '../records/play';
-import { defineCampaignBuilder, type CampaignBlobBase } from './define';
+import { tallyNotes, tallyPlays } from '../records/play';
+import type { Tally } from '../utils/tally';
+import {
+	defineCampaignBuilder,
+	tallyFinaleEndings,
+	type CampaignBlobBase,
+	type FinaleEnding
+} from './define';
 import {
 	buildTdeShared,
 	countTrack,
@@ -29,44 +35,44 @@ export interface CampaignTdea extends CampaignBlobBase {
 	evidenceOfKadath: CountTrack & {
 		/** Signs of the Gods lit by the best run. */
 		bestSigns: number;
-		allSigns: number;
+		allSigns: Tally;
 	};
 	beyondGates: {
-		savedByRandolph: number;
-		catsCollectedTribute: number;
-		parleyedZoogs: number;
-		strayedFromPath: number;
+		savedByRandolph: Tally;
+		catsCollectedTribute: Tally;
+		parleyedZoogs: Tally;
+		strayedFromPath: Tally;
 	};
 	searchForKadath: {
 		/** Region id → plays. */
-		route: Record<string, number>;
-		forcedIntoTemple: number;
-		brokeLawOfUlthar: number;
+		route: Record<string, Tally>;
+		forcedIntoTemple: Tally;
+		brokeLawOfUlthar: Tally;
 		captures: {
-			virgil: number;
-			randolph: number;
-			someoneEscaped: number;
-			everyoneCaptured: number;
+			virgil: Tally;
+			randolph: Tally;
+			someoneEscaped: Tally;
+			everyoneCaptured: Tally;
 		};
 	};
 	darkSideOfMoon: {
-		carried: number;
-		travelled: number;
-		randolphSurvivedVoyage: number;
-		randolphDiedVoyage: number;
+		carried: Tally;
+		travelled: Tally;
+		randolphSurvivedVoyage: Tally;
+		randolphDiedVoyage: Tally;
 	};
 	whereTheGodsDwell: {
-		invasion: number;
-		awoke: number;
-		stayedForever: number;
-		traveledMonastery: number;
-		banished: number;
-		escapedGrasp: number;
-		grandDesign: number;
-		knowAnotherPath: number;
+		/** The resolution a play reaches, best first. */
+		endings: FinaleEnding[];
+		/** What the dreamers did after a win: one of these three. */
+		awoke: Tally;
+		stayedForever: Tally;
+		traveledMonastery: Tally;
+		grandDesign: Tally;
+		knowAnotherPath: Tally;
 	};
 	/** Read at The Great Ones for a difficulty-scaled chaos token. */
-	dreamersGrowWeaker: number;
+	dreamersGrowWeaker: Tally;
 }
 
 export const buildTdea = defineCampaignBuilder<CampaignTdea>(TDEA_FAMILY, (plays) => {
@@ -76,43 +82,62 @@ export const buildTdea = defineCampaignBuilder<CampaignTdea>(TDEA_FAMILY, (plays
 		evidenceOfKadath: {
 			...evidence,
 			bestSigns: Math.min(evidence.max ?? 0, TDEA_ALL_SIGNS),
-			allSigns: plays.filter((p) => (p.count(EVIDENCE) ?? 0) >= TDEA_ALL_SIGNS).length
+			allSigns: tallyPlays(plays, (p) => (p.count(EVIDENCE) ?? 0) >= TDEA_ALL_SIGNS)
 		},
-		beyondGates: countNotes(plays, {
+		beyondGates: tallyNotes(plays, {
 			savedByRandolph: 'saved_by_randolph_carter',
 			catsCollectedTribute: 'cats_collected_their_tribute',
 			parleyedZoogs: 'parleyed_with_zoogs',
 			strayedFromPath: 'strayed_from_the_path'
 		}),
 		searchForKadath: {
-			route: countNotes(plays, ROUTE),
-			...countNotes(plays, {
+			route: tallyNotes(plays, ROUTE),
+			...tallyNotes(plays, {
 				forcedIntoTemple: 'forced_way_into_temple',
 				brokeLawOfUlthar: 'broken_the_law_of_ulthar'
 			}),
-			captures: countNotes(plays, {
+			captures: tallyNotes(plays, {
 				virgil: 'virgil_was_captured',
 				randolph: 'randolph_was_captured',
 				someoneEscaped: 'hidden.someone_escaped',
 				everyoneCaptured: 'hidden.everyone_captured'
 			})
 		},
-		darkSideOfMoon: countNotes(plays, {
+		darkSideOfMoon: tallyNotes(plays, {
 			carried: 'carried_to_the_cold_wastes',
 			travelled: 'travelled_to_the_cold_wastes',
 			randolphSurvivedVoyage: 'randolph_survived_the_voyage',
 			randolphDiedVoyage: 'randolph_did_not_survive_the_voyage'
 		}),
-		whereTheGodsDwell: countNotes(plays, {
-			invasion: 'nyarlathoteps_invasion_has_begun',
-			awoke: 'dreamers_awoke',
-			stayedForever: 'dreamers_stayed_in_dreamlands_forever',
-			traveledMonastery: 'dreamers_traveled_beneath_the_monastery',
-			banished: 'dreamers_banished_nyarlathotep',
-			escapedGrasp: 'dreamers_escaped_nyarlathoteps_grasp',
-			grandDesign: 'hidden.grand_design',
-			knowAnotherPath: 'dreamers_know_of_another_path'
-		}),
-		dreamersGrowWeaker: plays.filter((p) => p.has('dreamers_grow_weaker')).length
+		whereTheGodsDwell: {
+			endings: tallyFinaleEndings(plays, [
+				{
+					id: 'banished',
+					kind: 'best',
+					resolutions: ['R2'],
+					note: 'dreamers_banished_nyarlathotep'
+				},
+				{
+					id: 'escaped',
+					kind: 'win',
+					resolutions: ['R1'],
+					note: 'dreamers_escaped_nyarlathoteps_grasp'
+				},
+				{
+					id: 'invasion',
+					kind: 'loss',
+					resolutions: ['no_resolution_defeated'],
+					note: 'nyarlathoteps_invasion_has_begun'
+				}
+			]),
+			...tallyNotes(plays, {
+				awoke: 'dreamers_awoke',
+				stayedForever: 'dreamers_stayed_in_dreamlands_forever',
+				traveledMonastery: 'dreamers_traveled_beneath_the_monastery',
+				grandDesign: 'hidden.grand_design',
+				knowAnotherPath: 'dreamers_know_of_another_path'
+			})
+		},
+		dreamersGrowWeaker: tallyPlays(plays, (p) => p.has('dreamers_grow_weaker'))
 	};
 });

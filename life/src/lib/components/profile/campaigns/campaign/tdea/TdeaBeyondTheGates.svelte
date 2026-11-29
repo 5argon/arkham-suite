@@ -17,12 +17,12 @@
 			empty={m.campaign_tdea_gates_empty()}
 			rows={[
 				[
-					{ value: b?.savedByRandolph, label: m.campaign_tdea_gates_saved() },
-					{ value: b?.strayedFromPath, label: m.campaign_tdea_gates_strayed() }
+					{ tally: b?.savedByRandolph, label: m.campaign_tdea_gates_saved() },
+					{ tally: b?.strayedFromPath, label: m.campaign_tdea_gates_strayed() }
 				],
 				[
-					{ value: b?.catsCollectedTribute, label: m.campaign_tdea_gates_tribute() },
-					{ value: b?.parleyedZoogs, label: m.campaign_tdea_gates_zoogs() }
+					{ tally: b?.catsCollectedTribute, label: m.campaign_tdea_gates_tribute() },
+					{ tally: b?.parleyedZoogs, label: m.campaign_tdea_gates_zoogs() }
 				]
 			]}
 		/>

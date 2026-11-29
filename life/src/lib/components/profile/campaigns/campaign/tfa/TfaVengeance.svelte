@@ -57,7 +57,7 @@
 						{ value: v.lifetime, label: m.campaign_tfa_vengeance_lifetime() }
 					]
 				},
-				[{ value: v.ichtacaRefused, label: m.campaign_tfa_vengeance_refused() }],
+				[{ tally: v.ichtacaRefused, label: m.campaign_tfa_vengeance_refused() }],
 				{ heading: m.campaign_tfa_vengeance_agenda_heading(), stats: depthsAgendaStats(tfa) }
 			]}
 		/>

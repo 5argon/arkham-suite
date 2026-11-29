@@ -1,6 +1,7 @@
 <!-- @component A TSK scenario passport: the Key at stake and the Coterie cast, Keys won, and a per-variant table with each variant's most recent route. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { FaIcon, FaIconType } from '@5argon/arkham-life-ui';
 	import type { CampaignTsk } from '$lib/campaign/campaigns/tsk/profile';
 	import {
 		levelHasNoOutcome,
@@ -105,7 +106,8 @@
 					tip={keyTip}
 					class="text-black dark:text-white"
 				>
-					{#snippet icon()}<i class="fa-solid fa-key text-secondary-500"></i>{/snippet}
+					{#snippet icon()}<span class="text-secondary-500"><FaIcon icon={FaIconType.Key} /></span
+						>{/snippet}
 				</CornerStat>
 			{/if}
 		{/snippet}

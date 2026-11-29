@@ -1,7 +1,7 @@
 /** Murder at the Excelsior Hotel: which of the ten True Culprits each play uncovered and solved, and Sergeant Monroe. */
 import { pickedCards, tallyPlays, type Play } from '../../records/play';
 import { emptyTally, bumpTally, type Tally } from '../../utils/tally';
-import { defineStandalonePage } from '../define';
+import { defineStandalonePage, type StandalonePageBlob } from '../define';
 import type { StandaloneRules } from '../rules';
 
 const S = 'murder_at_the_excelsior_hotel';
@@ -65,8 +65,17 @@ export const MEH_RULES: StandaloneRules = {
 	cards: [{ code: MEH_MONROE_CODE, earned: (p) => solved(p) && believed(p) }]
 };
 
-export const buildExcelsior = defineStandalonePage(MEH_RULES, (plays) => {
-	const culprits = {} as Record<MehCulpritId, { plays: Tally; solved: Tally }>;
+export interface StandaloneMeh extends StandalonePageBlob {
+	culprits: Record<MehCulpritId, { plays: Tally; solved: Tally }>;
+	/** True Culprits uncovered in at least one play, and those solved in at least one. */
+	uncovered: number;
+	solved: number;
+	/** Sergeant Monroe: told the truth or lied, and whether the police ended up on your side. */
+	monroe: { truthBelieved: Tally; truthDoubted: Tally; lieBelieved: Tally; lieDoubted: Tally };
+}
+
+export const buildExcelsior = defineStandalonePage<StandaloneMeh>(MEH_RULES, (plays) => {
+	const culprits = {} as StandaloneMeh['culprits'];
 	for (const c of MEH_CULPRITS) culprits[c.id] = { plays: emptyTally(), solved: emptyTally() };
 	for (const p of plays) {
 		const id = culpritOf(p);
@@ -78,6 +87,8 @@ export const buildExcelsior = defineStandalonePage(MEH_RULES, (plays) => {
 	const lied = (p: Play) => p.choice(S, 'choose_inspector_monroe') === 'lie';
 	return {
 		culprits,
+		uncovered: Object.values(culprits).filter((c) => c.plays.total > 0).length,
+		solved: Object.values(culprits).filter((c) => c.solved.total > 0).length,
 		monroe: {
 			truthBelieved: tallyPlays(plays, (p) => told(p) && believed(p)),
 			truthDoubted: tallyPlays(

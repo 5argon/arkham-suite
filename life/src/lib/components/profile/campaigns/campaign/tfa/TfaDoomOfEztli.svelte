@@ -14,8 +14,8 @@
 		{
 			heading: m.campaign_tfa_eztli_relic_heading(),
 			stats: [
-				{ value: e?.investigatorsRelic, label: m.campaign_tfa_eztli_investigators_relic() },
-				{ value: e?.alejandroRelic, label: m.campaign_tfa_eztli_alejandro_relic() }
+				{ tally: e?.investigatorsRelic, label: m.campaign_tfa_eztli_investigators_relic() },
+				{ tally: e?.alejandroRelic, label: m.campaign_tfa_eztli_alejandro_relic() }
 			]
 		},
 		// Harbinger damage, replays and Poisoned are Extra inputs.

@@ -14,14 +14,7 @@
 	import HoverTip from './HoverTip.svelte';
 	import { HoverTipState } from './hover-tip.svelte';
 
-	let {
-		columns,
-		height = '6rem'
-	}: {
-		columns: ChartColumn[];
-		/** The tallest column's height. */
-		height?: string;
-	} = $props();
+	let { columns }: { columns: ChartColumn[] } = $props();
 
 	const scale = $derived(Math.max(1, ...columns.map((c) => c.value)));
 	const tip = new HoverTipState();
@@ -39,7 +32,7 @@
 			<span class="text-primary-600 dark:text-primary-300 mb-1 text-xs tabular-nums">
 				{c.text ?? c.value}
 			</span>
-			<div class="flex w-full items-end" style="height: {height}">
+			<div class="flex h-24 w-full items-end">
 				<div
 					class="bg-secondary-500 w-full rounded-t"
 					style="height: {c.value > 0 ? Math.max(3, (c.value / scale) * 100) : 0}%"

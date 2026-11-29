@@ -50,17 +50,19 @@ describe('buildStandaloneArchives', () => {
 	]);
 
 	it('folds side stories played inside campaigns into the scenario', () => {
-		expect(stat.plays).toBe(4);
+		expect(stat.plays.total).toBe(4);
 		expect(stat.archivePlays).toBe(1);
 		expect(stat.insertions).toEqual([
-			{ family: 'dwl', plays: 2 },
-			{ family: 'ptc', plays: 1 }
+			{ family: 'dwl', plays: 2, lost: 1 },
+			{ family: 'ptc', plays: 1, lost: 1 }
 		]);
 		// Curse of the Rougarou's Resolution 1 (it still haunts the bayou) is a curated loss.
 		expect(stat.won).toBe(1);
 		expect(stat.lost).toBe(3);
 		expect(stat.bestVictoryDisplay).toBe(7);
-		expect(stat.playsByTier).toEqual({ standard: 1, hard: 3 });
+		expect(stat.plays).toEqual({ total: 4, byTier: { standard: 1, hard: 3 } });
+		expect(stat.insertedPlays).toBe(3);
+		expect(stat.insertedLost).toBe(2);
 	});
 
 	it('lists every play newest first with its host campaign', () => {

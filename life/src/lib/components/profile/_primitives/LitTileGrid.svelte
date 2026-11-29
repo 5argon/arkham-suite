@@ -1,7 +1,8 @@
 <!--
 @component
 A wall of square tiles, each lit with its count when above zero and greyed out otherwise,
-sharing one tooltip. Pass `tiles` (a grid or a flex row) or explicit `rows`.
+sharing one tooltip. Pass `tiles` (a grid or a flex row) or explicit `rows`; `wideRows` breaks the same
+tiles differently in a wide box.
 -->
 <script lang="ts" module>
 	import HoverTip from './HoverTip.svelte';
@@ -26,11 +27,13 @@ sharing one tooltip. Pass `tiles` (a grid or a flex row) or explicit `rows`.
 	import { safeMarkup } from '$lib/profile/markup';
 	import { getCardImagePath } from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
+	import { COUNT_BADGE } from './tones';
 	import WidgetEmpty from './WidgetEmpty.svelte';
 
 	let {
 		tiles = null,
 		rows = null,
+		wideRows = null,
 		colsClass = 'grid-cols-3',
 		layout = 'grid',
 		showLabel = true,
@@ -43,6 +46,8 @@ sharing one tooltip. Pass `tiles` (a grid or a flex row) or explicit `rows`.
 	}: {
 		tiles?: LitTile[] | null;
 		rows?: LitTile[][] | null;
+		/** The tiles of `rows` broken into other rows once the box is 42rem wide. */
+		wideRows?: LitTile[][] | null;
 		/** Grid columns for `tiles`, e.g. `grid-cols-3 @3xl:grid-cols-9`. */
 		colsClass?: string;
 		layout?: 'grid' | 'flex';
@@ -63,6 +68,16 @@ sharing one tooltip. Pass `tiles` (a grid or a flex row) or explicit `rows`.
 	let failed = $state<Record<string, boolean>>({});
 
 	const tip = new HoverTipState();
+
+	/** The tile counts after which a row ends, in `rows` and in `wideRows`. */
+	const rowEnds = (set: LitTile[][] | null) => {
+		const ends = new Set<number>();
+		let n = 0;
+		for (const row of set ?? []) ends.add((n += row.length));
+		return ends;
+	};
+	const narrowEnds = $derived(rowEnds(rows));
+	const wideEnds = $derived(rowEnds(wideRows));
 
 	const imgFit = $derived(
 		`${fit === 'contain' ? 'object-contain' : 'object-cover'} ${objectTop ? 'object-top' : ''}`
@@ -102,10 +117,7 @@ sharing one tooltip. Pass `tiles` (a grid or a flex row) or explicit `rows`.
 				>
 			{/if}
 			{#if t.count > 0 && countPosition === 'corner' && showCount}
-				<span
-					class="bg-primary-600 absolute top-0.5 right-0.5 rounded-full px-1.5 py-0.5 text-[0.65rem] font-bold text-white tabular-nums"
-					>{t.count}</span
-				>
+				<span class="{COUNT_BADGE} absolute top-0.5 right-0.5">{t.count}</span>
 			{/if}
 			{#if t.cornerCode && !failed[`${t.id}-corner`]}
 				<img
@@ -138,7 +150,23 @@ sharing one tooltip. Pass `tiles` (a grid or a flex row) or explicit `rows`.
 	</div>
 {/snippet}
 
-{#if rows}
+{#if rows && wideRows}
+	<!-- One wrapping line of tiles; a full-width break ends each row at the widths it applies to. -->
+	<div class="@container">
+		<div class="-mb-3 flex flex-wrap justify-center gap-x-3">
+			{#each rows.flat() as t, i (t.id)}
+				{@const narrow = narrowEnds.has(i + 1)}
+				{@const wide = wideEnds.has(i + 1)}
+				<div class="mb-3 w-20">{@render tile(t)}</div>
+				{#if narrow || wide}
+					<div
+						class="basis-full {narrow && wide ? '' : narrow ? '@2xl:hidden' : 'hidden @2xl:block'}"
+					></div>
+				{/if}
+			{/each}
+		</div>
+	</div>
+{:else if rows}
 	<div class="@container space-y-3">
 		{#each rows as row, i (i)}
 			<div class="flex flex-wrap justify-center gap-3">
