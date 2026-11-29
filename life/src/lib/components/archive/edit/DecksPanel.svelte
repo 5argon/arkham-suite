@@ -21,14 +21,11 @@ and, for a standalone, its Standalone Mode XP tier; a multi-handed solo numbers 
 	} from '@5argon/arkham-life-ui';
 	import { card, type Deck } from '@5argon/arkham-kohaku';
 	import * as m from '$lib/paraglide/messages.js';
-	import {
-		createCardResolver,
-		getAllCards,
-		loadAllTabooLists,
-		resolveCardOrNull
-	} from '$lib/card-data';
+	import { cardByCode, createCardResolver, getAllCards, loadAllTabooLists } from '$lib/card-data';
+	import PickButton from '$lib/components/PickButton.svelte';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import type { ResolvedDeck, ResolvedPlayer } from '$lib/database/repository';
+	import GuestChip from '../GuestChip.svelte';
 	import { deckPreview, importedVersions, standaloneDeckXp } from './deck-records';
 
 	interface Props {
@@ -103,13 +100,6 @@ and, for a standalone, its Standalone Mode XP tier; a multi-handed solo numbers 
 	const tip = new HoverTipState();
 </script>
 
-{#snippet guestChip()}
-	<span
-		class="bg-primary-200 dark:bg-primary-700 text-primary-700 dark:text-primary-200 rounded px-2 py-0.5 text-xs font-semibold"
-		>{m.archive_guest()}</span
-	>
-{/snippet}
-
 <SectionSeparator title={m.archive_tab_decks()} />
 
 <div class="mt-4">
@@ -129,7 +119,7 @@ and, for a standalone, its Standalone Mode XP tier; a multi-handed solo numbers 
 					<div
 						class="border-primary-300 dark:border-primary-600 flex h-20 w-32 items-center justify-center rounded border p-2 text-center text-xs font-semibold text-black dark:text-white"
 					>
-						{resolveCardOrNull(deckRow.investigator.investigatorCode)?.name ??
+						{cardByCode(deckRow.investigator.investigatorCode)?.name ??
 							deckRow.investigator.investigatorCode}
 					</div>
 				{/if}
@@ -160,7 +150,7 @@ and, for a standalone, its Standalone Mode XP tier; a multi-handed solo numbers 
 				{#if deckRow.owner}
 					<UserDisplay
 						username={deckRow.owner.name}
-						card={resolveCardOrNull(deckRow.owner.iconCardCode)}
+						card={cardByCode(deckRow.owner.iconCardCode) ?? null}
 						size="sm"
 					/>
 				{:else}
@@ -242,24 +232,18 @@ and, for a standalone, its Standalone Mode XP tier; a multi-handed solo numbers 
 	maxWidth="sm"
 >
 	<div class="flex flex-col gap-2 py-2">
-		<button
-			class="hover:bg-primary-100 dark:hover:bg-primary-800 rounded p-2 text-left text-sm text-black dark:text-white"
-			onclick={() => assignOwner(null)}
-		>
+		<PickButton class="text-sm text-black dark:text-white" onclick={() => assignOwner(null)}>
 			{m.archive_deck_no_owner()}
-		</button>
+		</PickButton>
 		{#each players as player (player.uid)}
-			<button
-				class="hover:bg-primary-100 dark:hover:bg-primary-800 flex items-center gap-2 rounded p-2 text-left"
-				onclick={() => assignOwner(player.uid)}
-			>
+			<PickButton onclick={() => assignOwner(player.uid)}>
 				<UserDisplay
 					username={player.name}
-					card={resolveCardOrNull(player.iconCardCode)}
+					card={cardByCode(player.iconCardCode) ?? null}
 					size="sm"
 				/>
-				{#if player.isGuest}{@render guestChip()}{/if}
-			</button>
+				{#if player.isGuest}<GuestChip />{/if}
+			</PickButton>
 		{/each}
 	</div>
 </Modal>

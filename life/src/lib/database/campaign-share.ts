@@ -20,9 +20,9 @@ import {
 } from './file-format';
 
 /** Bumped only on a breaking change to the share file's shape. */
-export const CAMPAIGN_SHARE_VERSION = 1;
+const CAMPAIGN_SHARE_VERSION = 1;
 
-export interface CampaignShareFile {
+interface CampaignShareFile {
 	shareVersion: number;
 	/** ISO-8601. */
 	exportedAt: string;
@@ -85,8 +85,12 @@ export function importCampaignShare(doc: DatabaseDocument, value: unknown): Camp
 		throw new CampaignShareError('This shared campaign file is missing required data.');
 	}
 	const ts = Date.now();
+	const copy = JSON.parse(JSON.stringify(src)) as CampaignRecord;
 	const imported: CampaignRecord = {
-		...(JSON.parse(JSON.stringify(src)) as CampaignRecord),
+		...copy,
+		// A file may lack the lists a record gained after it was shared.
+		logs: copy.logs ?? [],
+		manualAchievements: copy.manualAchievements ?? [],
 		id: crypto.randomUUID(),
 		createdAt: ts,
 		updatedAt: ts

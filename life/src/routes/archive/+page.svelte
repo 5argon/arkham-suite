@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { gotoKeepingFocus } from '$lib/components/archive/list-navigation';
 	import { page } from '$app/state';
 	import { onMount } from 'svelte';
 	import { BackButton, Button, FaIconType, MarginFull, PageLead } from '@5argon/arkham-life-ui';
@@ -12,15 +11,8 @@
 		CAMPAIGN_FACETS,
 		type CampaignFacet
 	} from '$lib/components/archive/FilterModal.svelte';
-	import {
-		activeFilterCount,
-		draftsFromUrl,
-		pageOf,
-		toggleDraft,
-		withFilters,
-		withoutFilters,
-		type FilterDrafts
-	} from '$lib/components/archive/list-url';
+	import { ListFilters } from '$lib/components/archive/list-filters.svelte';
+	import { pageOf } from '$lib/components/archive/list-url';
 	import type { PageProps } from './$types';
 
 	const { data }: PageProps = $props();
@@ -33,17 +25,7 @@
 		{ value: 'difficulty', label: m.archive_sort_difficulty() }
 	];
 
-	let filterOpen = $state(false);
-	let drafts = $state<FilterDrafts<CampaignFacet>>(draftsFromUrl(page.url, CAMPAIGN_FACETS));
-	const go = (query: string) => gotoKeepingFocus(`/archive?${query}`);
-	function apply() {
-		go(withFilters(page.url, drafts));
-		filterOpen = false;
-	}
-	function clear() {
-		go(withoutFilters(page.url, CAMPAIGN_FACETS));
-		filterOpen = false;
-	}
+	const filters = new ListFilters<CampaignFacet>('/archive', CAMPAIGN_FACETS);
 </script>
 
 <svelte:head>
@@ -52,7 +34,7 @@
 
 <MarginFull>
 	<div class="mb-4">
-		<BackButton label={m.archive_home()} onClick="/" />
+		<BackButton label={m.common_home()} onClick="/" />
 	</div>
 	<PageLead description={m.archive_description()} title={m.archive_title()} />
 
@@ -85,14 +67,11 @@
 		namePlaceholder={m.archive_filter_name_placeholder()}
 		sort={page.url.searchParams.get('sort') ?? 'date'}
 		{sortOptions}
-		activeFilters={activeFilterCount(page.url, CAMPAIGN_FACETS)}
-		onOpenFilters={() => {
-			drafts = draftsFromUrl(page.url, CAMPAIGN_FACETS);
-			filterOpen = true;
-		}}
-		onClearFilters={clear}
+		activeFilters={filters.activeCount}
+		onOpenFilters={filters.show}
+		onClearFilters={filters.clear}
 		exportSuffix="-campaigns"
-		exportDescription="arkham.life campaigns (zip)"
+		exportDescription={m.archive_export_zip_campaigns()}
 		exportSelectedLabel={m.archive_export_selected()}
 		emptyText={m.archive_no_campaigns()}
 	>
@@ -107,14 +86,14 @@
 	</ArchiveListView>
 
 	<FilterModal
-		isOpen={filterOpen}
+		isOpen={filters.open}
 		options={data.filterOptions}
 		playGroups={databaseStore.doc?.playGroups ?? []}
-		{drafts}
-		onToggle={(facet, value) => (drafts = toggleDraft(drafts, facet, value))}
-		onSet={(facet, values) => (drafts = { ...drafts, [facet]: new Set(values) })}
-		onClear={clear}
-		onApply={apply}
-		onClose={() => (filterOpen = false)}
+		drafts={filters.drafts}
+		onToggle={filters.toggle}
+		onSet={filters.set}
+		onClear={filters.clear}
+		onApply={filters.apply}
+		onClose={filters.close}
 	/>
 </MarginFull>

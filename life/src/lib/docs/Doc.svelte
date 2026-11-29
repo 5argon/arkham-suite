@@ -2,8 +2,8 @@
 @component
 Renders a localized markdown doc addressed by folder path under `src/lib/docs`, e.g.
 `<Doc path="widget/tsk/dead-heat" />`. Resolves `<locale>.md` with base-locale fallback and
-lazy-loads its chunk. Body-only (no chrome), so it works inline (Guides page) and inside modals
-(widget notes, form-field help). Renders nothing if the doc is missing or still loading.
+lazy-loads its chunk. Body-only (no chrome), so it works inline (an editor tab's note) and inside
+modals (widget notes, form-field help). Renders nothing if the doc is missing or still loading.
 -->
 <script lang="ts">
 	import { resolveDoc } from './index';

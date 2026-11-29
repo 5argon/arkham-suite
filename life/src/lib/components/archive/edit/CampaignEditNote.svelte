@@ -9,10 +9,10 @@ A campaign's heads-up for the Logs or Extra tab, from the doc `archive/note/<cam
 	import Doc from '$lib/docs/Doc.svelte';
 	import { resolveDoc } from '$lib/docs';
 
-	let { log, tab }: { log: CampaignLog | undefined; tab: 'logs' | 'extra' } = $props();
+	let { log, tab }: { log: CampaignLog; tab: 'logs' | 'extra' } = $props();
 
-	const path = $derived(log ? `archive/note/${log.db.code}-${tab}` : '');
-	const exists = $derived(!!path && resolveDoc(path) !== null);
+	const path = $derived(`archive/note/${log.db.code}-${tab}`);
+	const exists = $derived(resolveDoc(path) !== null);
 </script>
 
 {#if exists}

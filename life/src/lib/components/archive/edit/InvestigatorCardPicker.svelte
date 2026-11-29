@@ -6,7 +6,7 @@ listed.
 -->
 <script lang="ts">
 	import type { Card } from '@5argon/arkham-kohaku';
-	import { CardFormSingle, CardLine } from '@5argon/arkham-life-ui';
+	import { Button, CardFormSingle, CardLine, FaIconType } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { decodeCardPairs, encodeCardPairs } from '$lib/campaign/records/extra-fields';
 	import type { InvestigatorRef } from '$lib/campaign/utils/investigators';
@@ -56,11 +56,13 @@ listed.
 					<p class="text-primary-500 text-xs">{inv.name}</p>
 					<div class="mt-1 flex items-center justify-between gap-2">
 						<CardLine {card} hideQuantity />
-						<button
-							type="button"
-							class="text-primary-400 hover:text-error-500 shrink-0 text-xs"
-							onclick={() => clear(inv.code)}>× {m.archive_logs_remove()}</button
-						>
+						<Button
+							label={m.archive_logs_remove()}
+							icon={FaIconType.Delete}
+							danger
+							hideLabel
+							onClick={() => clear(inv.code)}
+						/>
 					</div>
 				{/if}
 			</div>

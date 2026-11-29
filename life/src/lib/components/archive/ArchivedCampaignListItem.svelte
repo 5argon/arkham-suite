@@ -4,21 +4,18 @@ One Archived Campaign in the list: campaign art, three lines (title and badges; 
 dates; players, cut to one line), and on the right the outcome above the investigators.
 -->
 <script lang="ts">
+	import CampaignArt from '$lib/components/campaign/CampaignArt.svelte';
 	import CampaignBadge from '$lib/components/campaign/CampaignBadge.svelte';
 	import { CardSquare, FaIcon, FaIconType, UserDisplay } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { cardByCode } from '$lib/card-data';
-	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
-	import { campaignDisplayName, type ListCampaign } from '$lib/database/archive-list';
+	import type { ListCampaign } from '$lib/database/archive-list';
+	import { campaignName } from '$lib/database/record-names';
 	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
 	import ArchiveListCard from './ArchiveListCard.svelte';
-	import {
-		campaignArtUrl,
-		campaignPaletteStyle,
-		dateRangeLabel,
-		difficultyBadgeClass
-	} from '$lib/components/campaign/campaign-identity';
+	import { campaignPaletteStyle, dateRangeLabel } from '$lib/components/campaign/campaign-identity';
 	import { fitRow } from './fit-row';
+	import RecordBadges from './RecordBadges.svelte';
 	import { soloLabel } from './solo-label';
 
 	interface Props {
@@ -32,7 +29,7 @@ dates; players, cut to one line), and on the right the outcome above the investi
 
 	const solo = $derived(soloLabel(campaign.soloType, campaign.soloHands));
 	const displayName = $derived(
-		campaignDisplayName(campaign.campaignCode) || m.archive_campaign_unspecified()
+		campaignName(campaign.campaignCode) || m.archive_campaign_unspecified()
 	);
 	const dateLabel = $derived(dateRangeLabel(campaign.startDate, campaign.finishDate));
 	const campaignStyle = $derived(campaignPaletteStyle(campaign.campaignCode));
@@ -86,16 +83,7 @@ dates; players, cut to one line), and on the right the outcome above the investi
 			: ''}"
 		style={campaignStyle}
 	>
-		{#if campaign.campaignCode}
-			<img
-				src={campaignArtUrl(campaign.campaignCode)}
-				alt={displayName}
-				class="h-full w-full object-cover"
-				onerror={(e) => {
-					(e.currentTarget as HTMLImageElement).style.display = 'none';
-				}}
-			/>
-		{/if}
+		<CampaignArt campaignCode={campaign.campaignCode} />
 		<CampaignBadge campaignCode={campaign.campaignCode} class="absolute top-1.5 left-1.5" />
 	</div>
 
@@ -111,39 +99,12 @@ dates; players, cut to one line), and on the right the outcome above the investi
 				class="min-w-0 basis-full truncate text-sm font-bold text-black sm:basis-auto dark:text-white"
 				>{campaign.title}</span
 			>
-			{#if campaign.draft}
-				<span
-					class="shrink-0 rounded bg-yellow-200 px-1.5 py-0.5 text-xs font-semibold text-yellow-900 dark:bg-yellow-700 dark:text-yellow-100"
-				>
-					{m.archive_draft_badge()}
-				</span>
-			{/if}
-			<span
-				class="shrink-0 rounded px-1.5 py-0.5 text-xs font-semibold {difficultyBadgeClass[
-					campaign.difficulty
-				] ?? ''}"
-			>
-				{difficultyLabel(campaign.difficulty)}
-			</span>
-			{#if campaign.playerCount}
-				<span
-					role="img"
-					aria-label={m.archive_player_count_title({ count: campaign.playerCount })}
-					onmouseenter={(e) =>
-						tip.showText(m.archive_player_count_title({ count: campaign.playerCount! }), e)}
-					onmouseleave={tip.hide}
-					class="bg-primary-200 dark:bg-primary-700 text-primary-700 dark:text-primary-200 shrink-0 rounded px-1.5 py-0.5 text-xs font-semibold"
-				>
-					{campaign.playerCount}P
-				</span>
-			{/if}
-			{#if solo}
-				<span
-					class="bg-secondary-100 dark:bg-secondary-900 text-secondary-800 dark:text-secondary-200 shrink-0 rounded px-1.5 py-0.5 text-xs font-semibold"
-				>
-					{solo}
-				</span>
-			{/if}
+			<RecordBadges
+				draft={campaign.draft}
+				difficulty={campaign.difficulty}
+				playerCount={campaign.playerCount}
+				{solo}
+			/>
 		</div>
 
 		<div class="flex min-w-0 items-center gap-3">

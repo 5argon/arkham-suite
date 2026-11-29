@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { Body, HeaderBar, Main, Toast, createToastContext } from '@5argon/arkham-life-ui';
+	import { Body, HeaderBar, Main, ToastHost } from '@5argon/arkham-life-ui';
 	import '../app.css';
 	import * as m from '$lib/paraglide/messages.js';
 	import { themeStorage } from '$lib/storage';
 	import { cardByCode } from '$lib/card-data';
 	import DatabaseLoadError from '$lib/components/DatabaseLoadError.svelte';
+	import ErrorNotice from '$lib/components/ErrorNotice.svelte';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import {
 		BOOTSTRAP_ROUTES,
@@ -43,23 +44,21 @@
 		return owner && iconCard ? { name: owner.name, iconCard } : undefined;
 	});
 
-	const toast = createToastContext();
-
-	let exporting = $state(false);
+	let savingFile = $state(false);
 
 	async function saveToFile() {
-		exporting = true;
+		savingFile = true;
 		try {
-			await databaseStore.exportDatabaseNow();
+			await databaseStore.saveToFile();
 		} finally {
-			exporting = false;
+			savingFile = false;
 		}
 	}
 
 	const save = $derived.by(() => {
 		const doc = databaseStore.doc;
 		if (!doc) return undefined;
-		if (exporting) return { state: 'saving' as const };
+		if (savingFile) return { state: 'saving' as const };
 		const detail = saveStatus.summary() ?? undefined;
 		if (!saveStatus.needsSave(doc)) return { state: 'saved' as const, detail };
 		return {
@@ -79,40 +78,28 @@
 </script>
 
 <Body {theme}>
-	{#if toast.state}
-		{#key toast.state.key}
-			<Toast
-				message={toast.state.message}
-				type={toast.state.type}
-				visible={toast.state.visible}
-				onDismiss={() => toast.dismiss()}
-			/>
-		{/key}
-	{/if}
+	<ToastHost>
+		<HeaderBar
+			iconUrl="/image/icon/stat/agility.png"
+			onThemeChange={handleThemeChange}
+			siteName="arkham.life"
+			{theme}
+			user={userInfo}
+			{save}
+			{loading}
+		/>
 
-	<HeaderBar
-		iconUrl="/image/icon/stat/agility.png"
-		onThemeChange={handleThemeChange}
-		siteName="arkham.life"
-		{theme}
-		user={userInfo}
-		{save}
-		{loading}
-	/>
-
-	<Main>
-		{#if databaseStore.status === 'error'}
-			<DatabaseLoadError />
-		{:else}
-			{#if databaseStore.lastError}
-				<div
-					role="alert"
-					class="mb-4 rounded border border-red-400 bg-red-50 p-3 text-sm text-red-800 dark:bg-red-900/20 dark:text-red-300"
-				>
-					{m.database_save_error({ error: databaseStore.lastError })}
-				</div>
+		<Main>
+			{#if databaseStore.status === 'error'}
+				<DatabaseLoadError />
+			{:else}
+				{#if databaseStore.lastError}
+					<ErrorNotice class="mb-4">
+						{m.database_save_error({ error: databaseStore.lastError })}
+					</ErrorNotice>
+				{/if}
+				{@render children()}
 			{/if}
-			{@render children()}
-		{/if}
-	</Main>
+		</Main>
+	</ToastHost>
 </Body>

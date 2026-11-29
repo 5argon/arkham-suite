@@ -3,7 +3,6 @@
 	import { goto } from '$app/navigation';
 	import {
 		BackButton,
-		BorderedContainer,
 		Button,
 		FaIconType,
 		HelpParagraph,
@@ -16,6 +15,7 @@
 	import { storageEstimate } from '$lib/database/bootstrap';
 	import { saveStatus } from '$lib/database/save-status.svelte';
 	import OpenDatabaseFile from '$lib/components/OpenDatabaseFile.svelte';
+	import SectionCard from '$lib/components/SectionCard.svelte';
 
 	let storage = $state<{ usage: number; quota: number; persisted: boolean } | null>(null);
 
@@ -23,23 +23,20 @@
 		storage = await storageEstimate();
 	});
 
-	const usageLabel = $derived(
-		storage
-			? `≈ ${(storage.usage / 1_048_576).toFixed(0)} MB of browser storage used by this site`
-			: ''
-	);
+	const usageLabel = $derived.by(() => {
+		if (!storage) return '';
+		const usage = m.database_storage_usage({
+			megabytes: (storage.usage / 1_048_576).toFixed(0)
+		});
+		return storage.persisted ? `${usage} · ${m.database_storage_persisted()}` : usage;
+	});
 
 	const saveSummary = $derived(saveStatus.summary());
 
 	let deleting = $state(false);
 
 	async function handleDelete() {
-		if (
-			!confirm(
-				'Permanently delete the campaign database in this browser? Every campaign and player here will be erased. If you haven’t saved your database to a file, this cannot be undone.'
-			)
-		)
-			return;
+		if (!confirm(m.database_delete_confirm())) return;
 		deleting = true;
 		await databaseStore.deleteDatabase();
 		goto('/');
@@ -52,107 +49,77 @@
 
 <MarginFull>
 	<div class="mb-4">
-		<BackButton label="Home" onClick="/" />
+		<BackButton label={m.common_home()} onClick="/" />
 	</div>
 
 	<PageLead title={m.database_title()} description={m.database_description()} />
 
-	<BorderedContainer>
-		<div class="max-w-lg p-6">
-			<h2 class="text-primary-900 dark:text-primary-100 mb-2 text-lg font-semibold">
-				Save database
-			</h2>
-			<TextParagraph>
-				Save your entire campaign database — every campaign and every player — as one compressed
-				<code>.ahlifedb</code> file. This is your work's only copy outside this browser, so keep it
-				somewhere safe (cloud drive, USB stick…). Bring it back anytime with <strong>Load</strong> below
-				— on this device or a new one.
-			</TextParagraph>
-			<Button
-				highlighted
-				label="Save database"
-				icon={FaIconType.Export}
-				disabled={!databaseStore.hasDatabase}
-				onClick={() => databaseStore.exportDatabaseNow()}
-			/>
-			{#if saveSummary}
-				<p class="text-primary-500 dark:text-primary-400 mt-3 text-xs">{saveSummary}</p>
-			{/if}
-			{#if storage}
-				<p class="text-primary-500 dark:text-primary-400 mt-1 text-xs">
-					{usageLabel}{storage.persisted ? ' · protected from automatic cleanup' : ''}
-				</p>
-				<p class="text-primary-500 dark:text-primary-400 mt-1 text-xs">
-					An origin-wide estimate that includes internal working copies and reclaimable space — not
-					the size of your data. Your <code>.ahlifedb</code> save file is far smaller.
-				</p>
-			{/if}
-		</div>
-	</BorderedContainer>
+	<SectionCard title={m.database_save_action()}>
+		<TextParagraph>{m.database_save_section_body()}</TextParagraph>
+		<Button
+			highlighted
+			label={m.database_save_action()}
+			icon={FaIconType.Export}
+			disabled={!databaseStore.hasDatabase}
+			onClick={() => databaseStore.saveToFile()}
+		/>
+		{#if saveSummary}
+			<p class="text-primary-500 dark:text-primary-400 mt-3 text-xs">{saveSummary}</p>
+		{/if}
+		{#if storage}
+			<p class="text-primary-500 dark:text-primary-400 mt-1 text-xs">{usageLabel}</p>
+			<p class="text-primary-500 dark:text-primary-400 mt-1 text-xs">
+				{m.database_storage_note()}
+			</p>
+		{/if}
+	</SectionCard>
 
 	<div class="mt-6">
-		<BorderedContainer>
-			<div class="max-w-lg p-6">
-				<h2 class="text-primary-900 dark:text-primary-100 mb-2 text-lg font-semibold">
-					Load database (replace)
-				</h2>
-				<HelpParagraph>
-					Loading an <code>.ahlifedb</code> file <strong>replaces the entire database</strong>
-					currently in this browser — every campaign and player. Save first if you want to keep what's
-					here. The plain
-					<code>.json</code> export below loads too.
-				</HelpParagraph>
-				<div class="mt-3">
-					<OpenDatabaseFile then="/archive" confirmReplace />
-				</div>
+		<SectionCard title={m.database_load_section_title()}>
+			<HelpParagraph
+				>{m.database_load_section_body_lead()}
+				<strong>{m.database_load_section_body_strong()}</strong>
+				{m.database_load_section_body_tail()}</HelpParagraph
+			>
+			<div class="mt-3">
+				<OpenDatabaseFile then="/archive" confirmReplace />
 			</div>
-		</BorderedContainer>
+		</SectionCard>
 	</div>
 
 	<div class="mt-6">
-		<BorderedContainer>
-			<div class="max-w-lg p-6">
-				<h2 class="text-primary-900 dark:text-primary-100 mb-1 text-lg font-semibold">Advanced</h2>
-				<HelpParagraph>
-					Plain, uncompressed <code>.json</code> exports — for peeking at the data or reusing it
-					elsewhere. These are <strong>not your save file</strong>; use “Save database” above for an
-					<code>.ahlifedb</code> save.
-				</HelpParagraph>
+		<SectionCard title={m.database_advanced_title()}>
+			<HelpParagraph
+				>{m.database_advanced_body_lead()}
+				<strong>{m.database_advanced_body_strong()}</strong
+				>{m.database_advanced_body_tail()}</HelpParagraph
+			>
 
-				<div class="mt-4">
-					<h3 class="text-primary-800 dark:text-primary-200 mb-1 font-medium">Database (JSON)</h3>
-					<TextParagraph>
-						The same contents as your <code>.ahlifedb</code> save file, but as plain, uncompressed
-						<code>.json</code> — human-readable for inspecting the raw campaign and player records, or
-						loading them into your own script or dev project.
-					</TextParagraph>
-					<Button
-						label="Export database as JSON"
-						icon={FaIconType.Export}
-						disabled={!databaseStore.hasDatabase}
-						onClick={() => databaseStore.exportDatabaseJsonNow()}
-					/>
-				</div>
-			</div>
-		</BorderedContainer>
-	</div>
-
-	<div class="mt-6">
-		<BorderedContainer>
-			<div class="max-w-lg p-6">
-				<h2 class="mb-2 text-lg font-semibold text-red-700 dark:text-red-400">Delete database</h2>
-				<HelpParagraph>
-					Permanently erase every campaign and player stored in this browser. Your saved file, if
-					you made one, is the only copy that survives — there's no undo.
-				</HelpParagraph>
+			<div class="mt-4">
+				<h3 class="text-primary-800 dark:text-primary-200 mb-1 font-medium">
+					{m.database_json_title()}
+				</h3>
+				<TextParagraph>{m.database_json_body()}</TextParagraph>
 				<Button
-					danger
-					label="Delete database from this browser"
-					icon={FaIconType.Delete}
-					disabled={!databaseStore.hasDatabase || deleting}
-					onClick={handleDelete}
+					label={m.database_json_button()}
+					icon={FaIconType.Export}
+					disabled={!databaseStore.hasDatabase}
+					onClick={() => databaseStore.exportJson()}
 				/>
 			</div>
-		</BorderedContainer>
+		</SectionCard>
+	</div>
+
+	<div class="mt-6">
+		<SectionCard title={m.database_delete_title()} danger>
+			<HelpParagraph>{m.database_delete_body()}</HelpParagraph>
+			<Button
+				danger
+				label={m.database_delete_button()}
+				icon={FaIconType.Delete}
+				disabled={!databaseStore.hasDatabase || deleting}
+				onClick={handleDelete}
+			/>
+		</SectionCard>
 	</div>
 </MarginFull>

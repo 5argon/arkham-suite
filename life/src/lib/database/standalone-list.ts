@@ -6,6 +6,7 @@ import { RESERVED, firstString } from '$lib/campaign/records/recorded-state';
 import { DIFFICULTY_ORDER } from '$lib/campaign/utils/difficulty';
 
 import type { DatabaseDocument, Difficulty, StandaloneRecord } from './document';
+import { scenarioTitle } from './record-names';
 import { filterIn, paginate } from './repository';
 
 export interface ListStandalone {
@@ -60,18 +61,18 @@ function toListItem(s: StandaloneRecord): ListStandalone {
 	const resolution = s.logs.find(
 		(l) => l.section === RESERVED.scenarioResolution && l.key === s.scenario
 	);
+	const log = getCampaignLog(s.campaignCode);
 	return {
 		id: s.id,
 		title: s.title,
 		scenario: s.scenario,
-		scenarioName: getCampaignLog(s.campaignCode)?.en.scenarioNames?.[s.scenario] ?? s.scenario,
+		scenarioName: scenarioTitle(log, s.scenario),
 		source: s.source,
 		difficulty: s.difficulty,
 		finishDate: s.finishDate,
 		verdict: standaloneVerdict(
 			resolution && firstString(resolution.args),
-			getCampaignLog(s.campaignCode)?.db.scenarioMeta?.find((m) => m.id === s.scenario)
-				?.resolutionOutcomes
+			log?.db.scenarioMeta?.find((m) => m.id === s.scenario)?.resolutionOutcomes
 		),
 		decks: s.decks.map((d) => ({ id: d.id, investigatorCode: d.investigator.investigatorCode }))
 	};

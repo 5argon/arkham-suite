@@ -7,18 +7,20 @@ and Got Away), with the scenario the decision belongs to.
 <script lang="ts">
 	import type { CampaignLog, ValidatorConflict } from '@5argon/arkham-campaign-data';
 	import * as m from '$lib/paraglide/messages.js';
-	import { resolveCardOrNull } from '$lib/card-data';
+	import { getLocale } from '$lib/paraglide/runtime.js';
+	import { cardByCode } from '$lib/card-data';
 	import { deslugScenario } from '$lib/campaign/stats/extra-imports';
-	import { scenarioTitle } from './scenario-title';
+	import { cleanEntryText } from '$lib/campaign/utils/entry-text';
+	import { scenarioTitle } from '$lib/database/record-names';
 
 	let { log, conflicts }: { log: CampaignLog; conflicts: ValidatorConflict[] } = $props();
 
 	const knownKeys = $derived(new Set(log.db.entries.map((e) => `${e.section}.${e.id}`)));
 
-	const entryText = (key: string) =>
-		(log.en.entries[key]?.text ?? key).replace(/<\/?[ib]>/g, '').replace(/\[[a-z_]+\]/g, '');
+	const entryText = (key: string) => cleanEntryText(log.en.entries[key]?.text ?? key);
 	const sectionLabel = (id: string) => log.en.sections?.[id] ?? deslugScenario(id);
-	const cardName = (code: string) => resolveCardOrNull(code)?.name ?? code;
+	const cardName = (code: string) => cardByCode(code)?.name ?? code;
+	const sectionList = new Intl.ListFormat(getLocale(), { style: 'long', type: 'conjunction' });
 </script>
 
 {#if conflicts.length}
@@ -32,7 +34,7 @@ and Got Away), with the scenario the decision belongs to.
 				{#if conflict.type === 'disjointSections'}
 					<p class="mt-1 text-xs text-red-600 dark:text-red-400">
 						{m.archive_conflict_disjoint({
-							sections: conflict.sections.map(sectionLabel).join(' and ')
+							sections: sectionList.format(conflict.sections.map(sectionLabel))
 						})}
 					</p>
 					<ul class="mt-1 list-disc pl-5 text-sm text-black dark:text-white">

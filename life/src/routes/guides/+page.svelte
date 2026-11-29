@@ -8,9 +8,9 @@
 	import Players from '$lib/docs/guide/players/en.md';
 
 	const TABS = [
-		{ key: 'database', label: 'Database', Body: Database },
-		{ key: 'file-types', label: 'Exporting File Types', Body: FileTypes },
-		{ key: 'players', label: 'You, Players & Play Groups', Body: Players }
+		{ key: 'database', label: m.guides_tab_database(), Body: Database },
+		{ key: 'file-types', label: m.guides_tab_file_types(), Body: FileTypes },
+		{ key: 'players', label: m.guides_tab_players(), Body: Players }
 	];
 
 	let active = $state(0);
@@ -30,7 +30,7 @@
 
 <MarginFull>
 	<div class="mb-4">
-		<BackButton label="Home" onClick="/" />
+		<BackButton label={m.common_home()} onClick="/" />
 	</div>
 
 	<PageLead title={m.guides_title()} description={m.guides_description()} />

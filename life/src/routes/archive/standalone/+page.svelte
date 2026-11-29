@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { gotoKeepingFocus } from '$lib/components/archive/list-navigation';
 	import { page } from '$app/state';
 	import { BackButton, Button, FaIconType, MarginFull, PageLead } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
@@ -9,15 +8,8 @@
 		STANDALONE_FACETS,
 		type StandaloneFacet
 	} from '$lib/components/archive/StandaloneFilterModal.svelte';
-	import {
-		activeFilterCount,
-		draftsFromUrl,
-		pageOf,
-		toggleDraft,
-		withFilters,
-		withoutFilters,
-		type FilterDrafts
-	} from '$lib/components/archive/list-url';
+	import { ListFilters } from '$lib/components/archive/list-filters.svelte';
+	import { pageOf } from '$lib/components/archive/list-url';
 	import type { PageProps } from './$types';
 
 	const { data }: PageProps = $props();
@@ -28,17 +20,7 @@
 		{ value: 'difficulty', label: m.archive_sort_difficulty() }
 	];
 
-	let filterOpen = $state(false);
-	let drafts = $state<FilterDrafts<StandaloneFacet>>(draftsFromUrl(page.url, STANDALONE_FACETS));
-	const go = (query: string) => gotoKeepingFocus(`/archive/standalone?${query}`);
-	function apply() {
-		go(withFilters(page.url, drafts));
-		filterOpen = false;
-	}
-	function clear() {
-		go(withoutFilters(page.url, STANDALONE_FACETS));
-		filterOpen = false;
-	}
+	const filters = new ListFilters<StandaloneFacet>('/archive/standalone', STANDALONE_FACETS);
 </script>
 
 <svelte:head>
@@ -79,14 +61,11 @@
 		namePlaceholder={m.archive_standalone_search_placeholder()}
 		sort={page.url.searchParams.get('sort') ?? 'date'}
 		{sortOptions}
-		activeFilters={activeFilterCount(page.url, STANDALONE_FACETS)}
-		onOpenFilters={() => {
-			drafts = draftsFromUrl(page.url, STANDALONE_FACETS);
-			filterOpen = true;
-		}}
-		onClearFilters={clear}
+		activeFilters={filters.activeCount}
+		onOpenFilters={filters.show}
+		onClearFilters={filters.clear}
 		exportSuffix="-standalones"
-		exportDescription="arkham.life standalones (zip)"
+		exportDescription={m.archive_export_zip_standalones()}
 		exportSelectedLabel={m.archive_export_selected_standalone()}
 		emptyText={m.archive_no_standalones()}
 	>
@@ -101,12 +80,12 @@
 	</ArchiveListView>
 
 	<StandaloneFilterModal
-		isOpen={filterOpen}
+		isOpen={filters.open}
 		options={data.filterOptions}
-		{drafts}
-		onToggle={(facet, value) => (drafts = toggleDraft(drafts, facet, value))}
-		onClear={clear}
-		onApply={apply}
-		onClose={() => (filterOpen = false)}
+		drafts={filters.drafts}
+		onToggle={filters.toggle}
+		onClear={filters.clear}
+		onApply={filters.apply}
+		onClose={filters.close}
 	/>
 </MarginFull>

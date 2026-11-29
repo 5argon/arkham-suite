@@ -1,12 +1,14 @@
 /**
- * Autosave history: gzipped copies of a record, taken when the editor is left and before a
- * destructive action, kept in their own IndexedDB store (never in the document or its exports).
+ * Autosave history: gzipped copies of a record, taken when the editor is left and before a change
+ * that discards data, kept in their own IndexedDB store (never in the document or its exports). A
+ * record's history goes when the record is removed, and all of it when the database is deleted or
+ * replaced.
  */
 import * as pako from 'pako';
 import type { CampaignRecord } from './document';
 import { hasIndexedDb, openDb, SNAPSHOT_STORE, tx } from './idb';
 
-export const SNAPSHOTS_PER_RECORD = 10;
+const SNAPSHOTS_PER_RECORD = 10;
 
 export interface SnapshotMeta {
 	id: string;
@@ -40,7 +42,7 @@ async function snapshotsOf(db: IDBDatabase, campaignId: string): Promise<Snapsho
 
 /** Store a snapshot unless the newest one already holds this version, then keep only the newest
  *  {@link SNAPSHOTS_PER_RECORD} of this record. */
-export async function recordCampaignSnapshot(campaign: CampaignRecord): Promise<void> {
+export async function recordSnapshot(campaign: CampaignRecord): Promise<void> {
 	if (!hasIndexedDb()) return;
 	await withDb(async (db) => {
 		const existing = await snapshotsOf(db, campaign.id);
@@ -68,7 +70,7 @@ export async function listSnapshotsFor(campaignId: string): Promise<SnapshotMeta
 }
 
 /** The snapshotted record, or null when the snapshot is gone. */
-export async function loadSnapshotCampaign(id: string): Promise<CampaignRecord | null> {
+export async function loadSnapshotRecord(id: string): Promise<CampaignRecord | null> {
 	if (!hasIndexedDb()) return null;
 	return withDb(async (db) => {
 		const rec = await tx<SnapshotRecord | undefined>(db, SNAPSHOT_STORE, 'readonly', (s) =>
@@ -76,4 +78,20 @@ export async function loadSnapshotCampaign(id: string): Promise<CampaignRecord |
 		);
 		return rec ? (JSON.parse(pako.ungzip(rec.gz, { toText: true })) as CampaignRecord) : null;
 	});
+}
+
+/** Drop a removed record's snapshots. */
+export async function deleteSnapshotsFor(campaignId: string): Promise<void> {
+	if (!hasIndexedDb()) return;
+	await withDb(async (db) => {
+		for (const stale of await snapshotsOf(db, campaignId)) {
+			await tx(db, SNAPSHOT_STORE, 'readwrite', (s) => s.delete(stale.id));
+		}
+	});
+}
+
+/** Drop every record's snapshots. */
+export async function clearSnapshots(): Promise<void> {
+	if (!hasIndexedDb()) return;
+	await withDb((db) => tx(db, SNAPSHOT_STORE, 'readwrite', (s) => s.clear()));
 }

@@ -19,16 +19,16 @@ import {
 	findPlayGroup,
 	insertRecord,
 	parseDatabaseDocument,
-	removeCampaign,
+	removeRecord,
 	removeDeck,
 	removeParticipant,
 	removePlayer,
 	removePlayGroup,
 	resolveParticipant,
-	setCampaignLinkedLogs,
-	setCampaignLogs,
+	setRecordLinkedLogs,
+	setRecordLogs,
 	setManualAchievement,
-	updateCampaignGeneral,
+	updateRecordGeneral,
 	updateParticipant,
 	updatePlayer,
 	updatePlayGroup,
@@ -129,9 +129,9 @@ describe('campaigns', () => {
 	it('updates general fields and removes campaigns', () => {
 		const doc = seed();
 		const c = createCampaign(doc, { campaignCode: 'x', title: 'Old' });
-		updateCampaignGeneral(doc, c.id, { title: 'New', draft: true, finishDate: 123 });
+		updateRecordGeneral(doc, c.id, { title: 'New', draft: true, finishDate: 123 });
 		expect(findCampaign(doc, c.id)).toMatchObject({ title: 'New', draft: true, finishDate: 123 });
-		removeCampaign(doc, c.id);
+		removeRecord(doc, c.id);
 		expect(doc.campaigns).toHaveLength(0);
 	});
 });
@@ -203,13 +203,13 @@ describe('logs and achievements', () => {
 		const doc = seed();
 		const c = createCampaign(doc, { campaignCode: 'x', title: 'T' });
 		const args = [{ type: 'number' as const, value: '3' }];
-		setCampaignLogs(doc, c.id, [
+		setRecordLogs(doc, c.id, [
 			{ key: 'campaign_notes.paths_known', section: 'campaign_notes', args }
 		]);
 		const stored = findCampaign(doc, c.id)!.logs;
 		expect(stored).toHaveLength(1);
 		expect(stored[0].args).not.toBe(args);
-		setCampaignLogs(doc, c.id, []);
+		setRecordLogs(doc, c.id, []);
 		expect(findCampaign(doc, c.id)!.logs).toHaveLength(0);
 	});
 
@@ -219,8 +219,8 @@ describe('logs and achievements', () => {
 			campaignCode: 'the_dunwich_legacy',
 			title: defaultCampaignTitle('the_dunwich_legacy')
 		});
-		setCampaignLogs(doc, c.id, [{ key: 'k', section: 's', args: [] }]);
-		setCampaignLinkedLogs(doc, c.id, [{ key: 'k', section: 's', args: [] }]);
+		setRecordLogs(doc, c.id, [{ key: 'k', section: 's', args: [] }]);
+		setRecordLinkedLogs(doc, c.id, [{ key: 'k', section: 's', args: [] }]);
 		setManualAchievement(doc, c.id, { family: 'f', achievementId: 'a', itemId: null }, true);
 		changeCampaignCode(doc, c.id, 'the_path_to_carcosa');
 		const after = findCampaign(doc, c.id)!;
@@ -263,6 +263,24 @@ describe('insertRecord', () => {
 		insertRecord(doc, copy);
 		expect(doc.standalones).toHaveLength(1);
 		expect(doc.standalones[0].title).toBe('Restored');
+		expect(doc.campaigns).toHaveLength(0);
+	});
+});
+
+describe('removeRecord', () => {
+	it('removes a campaign or a standalone by id and leaves the other kind alone', () => {
+		const doc = seed();
+		const c = createCampaign(doc, { campaignCode: 'x', title: 'C' });
+		const s = createStandalone(doc, {
+			source: 'pack',
+			campaignCode: 'side',
+			scenario: 'x',
+			title: 'S'
+		});
+		removeRecord(doc, s.id);
+		expect(doc.standalones).toHaveLength(0);
+		expect(doc.campaigns).toHaveLength(1);
+		removeRecord(doc, c.id);
 		expect(doc.campaigns).toHaveLength(0);
 	});
 });
@@ -368,6 +386,16 @@ describe('campaign share round-trip', () => {
 		// Anna and Bryn remain guests for C.
 		const others = imported.participants.filter((p) => p.uid !== 'CCC-2DE-FGH');
 		for (const p of others) expect(resolveParticipant(docC, p).isGuest).toBe(true);
+	});
+
+	it('fills the lists a shared record lacks', () => {
+		const docD = createEmptyDatabase({ name: 'Dana' });
+		const imported = importCampaignShare(docD, {
+			shareVersion: 1,
+			campaign: { title: 'Old', campaignCode: 'notz', participants: [], decks: [] }
+		});
+		expect(imported.logs).toEqual([]);
+		expect(imported.manualAchievements).toEqual([]);
 	});
 
 	it('rejects a malformed / newer share file', () => {

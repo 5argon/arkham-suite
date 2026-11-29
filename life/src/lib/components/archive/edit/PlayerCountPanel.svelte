@@ -48,7 +48,7 @@ Solo vs Multi-Handed, which the decks alone cannot tell apart.
 		label={m.archive_player_count()}
 		helpContent={playerCountHelp}
 		selectedValue={setting}
-		onChange={(v) => databaseStore.updateCampaignGeneral(record.id, { playerCount: v })}
+		onChange={(v) => databaseStore.updateRecordGeneral(record.id, { playerCount: v })}
 		{choices}
 	/>
 	{#if setting === 'auto'}
@@ -63,8 +63,7 @@ Solo vs Multi-Handed, which the decks alone cannot tell apart.
 		<RadioButtons
 			label={m.archive_solo_style()}
 			selectedValue={multiHanded ? 'multi' : 'true'}
-			onChange={(v) =>
-				databaseStore.updateCampaignGeneral(record.id, { multiHanded: v === 'multi' })}
+			onChange={(v) => databaseStore.updateRecordGeneral(record.id, { multiHanded: v === 'multi' })}
 			choices={[
 				{ value: 'true', label: m.archive_filter_solo_true() },
 				{ value: 'multi', label: m.archive_solo_multi_handed() }

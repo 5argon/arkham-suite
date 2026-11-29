@@ -17,10 +17,10 @@ field saves as it changes.
 	import { DIFFICULTY_ORDER, difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import type {
-		CampaignGeneralFields,
 		CampaignRecord,
 		Difficulty,
-		DisplayInProfile
+		DisplayInProfile,
+		RecordGeneralFields
 	} from '$lib/database/document';
 	import ChaosBagSection from './sections/ChaosBagSection.svelte';
 	import { fromDateInput, toDateInput } from './date-input';
@@ -50,8 +50,8 @@ field saves as it changes.
 		onDifficultyChange
 	}: Props = $props();
 
-	const update = (fields: CampaignGeneralFields) =>
-		databaseStore.updateCampaignGeneral(record.id, fields);
+	const update = (fields: RecordGeneralFields) =>
+		databaseStore.updateRecordGeneral(record.id, fields);
 
 	const difficultyChoices = $derived(
 		DIFFICULTY_ORDER.filter((d) => !difficultyOptions?.length || difficultyOptions.includes(d)).map(

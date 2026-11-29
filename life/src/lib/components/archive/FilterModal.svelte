@@ -22,7 +22,7 @@ until Apply.
 	import { campaignToProductMap, type Campaign, type Card } from '@5argon/arkham-kohaku';
 	import { ProductIcon } from '@5argon/arkham-icon';
 	import * as m from '$lib/paraglide/messages.js';
-	import { resolveCardOrNull } from '$lib/card-data';
+	import { cardByCode } from '$lib/card-data';
 	import type { FilterOptions } from '$lib/database/archive-list';
 	import type { LocalPlayGroup } from '$lib/database/document';
 	import FacetCheckboxes from './FacetCheckboxes.svelte';
@@ -54,7 +54,7 @@ until Apply.
 	const campaignProduct = (code: string) => campaignToProductMap[code as Campaign] ?? null;
 	const player = $derived(new Map(options.players.map((p) => [p.uid, p])));
 	const investigatorCards = $derived(
-		options.investigators.flatMap((o) => resolveCardOrNull(o.code) ?? []) as Card[]
+		options.investigators.flatMap((o) => cardByCode(o.code) ?? []) as Card[]
 	);
 
 	const add = (facet: CampaignFacet, value: string) => onSet(facet, [...drafts[facet], value]);
@@ -152,7 +152,7 @@ until Apply.
 					{#snippet renderItem(item)}
 						<UserDisplay
 							username={item.name}
-							card={resolveCardOrNull(item.iconCardCode)}
+							card={cardByCode(item.iconCardCode) ?? null}
 							size="sm"
 						/>
 					{/snippet}
@@ -165,7 +165,7 @@ until Apply.
 									{@render removeButton('who', uid)}
 									<UserDisplay
 										username={player.get(uid)?.name ?? uid}
-										card={resolveCardOrNull(player.get(uid)?.iconCardCode ?? '')}
+										card={cardByCode(player.get(uid)?.iconCardCode ?? '') ?? null}
 										size="sm"
 									/>
 								</div>
@@ -201,7 +201,10 @@ until Apply.
 		{#if options.playerCounts.length}
 			<FacetCheckboxes
 				title={m.archive_filter_player_count()}
-				options={options.playerCounts.map((pc) => ({ value: String(pc), label: `${pc}P` }))}
+				options={options.playerCounts.map((pc) => ({
+					value: String(pc),
+					label: m.archive_player_count_chip({ count: pc })
+				}))}
 				selected={drafts.pc}
 				onToggle={(v) => onToggle('pc', v)}
 			/>

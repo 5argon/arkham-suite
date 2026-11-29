@@ -1,6 +1,7 @@
 /**
  * The reactive database store: the in-memory `DatabaseDocument` plus mutation methods that apply
  * the pure operations in `document.ts` and schedule a debounced write through the adapter.
+ * Writing to browser storage is "persisting"; "saving" is the `.ahlifedb` file.
  */
 import {
 	DEFAULT_PROFILE_SETTINGS,
@@ -13,7 +14,6 @@ import { importCampaignShare } from './campaign-share';
 import { makeCompiledProfileFile, type CompiledProfileFile } from './compiled-profile';
 import * as ops from './document';
 import type {
-	CampaignGeneralFields,
 	CampaignLogEntry,
 	CampaignParticipant,
 	CampaignRecord,
@@ -25,6 +25,7 @@ import type {
 	LocalPlayer,
 	LocalPlayGroup,
 	ManualAchievement,
+	RecordGeneralFields,
 	StandaloneRecord
 } from './document';
 import { saveCompiledProfile, saveDatabase, saveUnreadableDatabase } from './export';
@@ -41,12 +42,17 @@ import {
 	segmentSignatures
 } from './profile-local';
 import { saveStatus } from './save-status.svelte';
-import { loadSnapshotCampaign, recordCampaignSnapshot } from './snapshots';
+import {
+	clearSnapshots,
+	deleteSnapshotsFor,
+	loadSnapshotRecord,
+	recordSnapshot
+} from './snapshots';
 
 /** `error`: the stored document could not be loaded (`doc` is null). */
-export type DatabaseStatus = 'empty' | 'loading' | 'ready' | 'saving' | 'error';
+export type DatabaseStatus = 'empty' | 'loading' | 'ready' | 'error';
 
-const SAVE_DEBOUNCE_MS = 600;
+const PERSIST_DEBOUNCE_MS = 600;
 const RECOMPUTE_DEBOUNCE_MS = 300;
 
 function message(e: unknown): string {
@@ -55,7 +61,7 @@ function message(e: unknown): string {
 
 export class DatabaseStore {
 	#adapter: PersistenceAdapter | null = null;
-	#saveTimer: ReturnType<typeof setTimeout> | null = null;
+	#persistTimer: ReturnType<typeof setTimeout> | null = null;
 	#recomputeTimer: ReturnType<typeof setTimeout> | null = null;
 	/** Edits not yet written through the adapter. */
 	#dirty = false;
@@ -118,7 +124,8 @@ export class DatabaseStore {
 		}
 		this.#replace(doc);
 		saveStatus.clear();
-		await this.saveNow();
+		await this.#dropSnapshots();
+		await this.persistNow();
 	}
 
 	/** Adopt an opened `.ahlifedb`. The opened file is the latest save. */
@@ -127,7 +134,18 @@ export class DatabaseStore {
 		const parsed = ops.parseDatabaseDocument(value);
 		this.#replace(parsed);
 		saveStatus.recordSave(parsed);
-		await this.saveNow();
+		await this.#dropSnapshots();
+		await this.persistNow();
+	}
+
+	/** The autosave history belongs to the database being replaced or deleted. One left behind is
+	 *  only wasted space, so a failure here does not stop the replacement. */
+	async #dropSnapshots(): Promise<void> {
+		try {
+			await clearSnapshots();
+		} catch (e) {
+			console.error('Autosave history could not be cleared', e);
+		}
 	}
 
 	#replace(doc: DatabaseDocument | null): void {
@@ -154,31 +172,32 @@ export class DatabaseStore {
 		return this.#mutate((d) => importCampaignShare(d, value));
 	}
 
-	// ─── Campaign snapshots ──────────────────────────────────────────────────
+	// ─── Record snapshots ────────────────────────────────────────────────────
 
-	async snapshotCampaign(campaignId: string): Promise<void> {
-		const c = this.doc && ops.findRecord(this.doc, campaignId);
-		if (c) await recordCampaignSnapshot(c);
+	async snapshotRecord(recordId: string): Promise<void> {
+		const c = this.doc && ops.findRecord(this.doc, recordId);
+		if (c) await recordSnapshot(c);
 	}
 
 	/** Replace a record with one of its snapshots; false when the snapshot is gone. */
-	async restoreCampaignSnapshot(snapshotId: string): Promise<boolean> {
+	async restoreRecordSnapshot(snapshotId: string): Promise<boolean> {
 		if (!this.doc) return false;
-		const restored = await loadSnapshotCampaign(snapshotId);
+		const restored = await loadSnapshotRecord(snapshotId);
 		if (!restored) return false;
 		this.#mutate((d) => ops.insertRecord(d, restored));
-		await this.saveNow();
+		await this.persistNow();
 		return true;
 	}
 
 	// ─── Files ───────────────────────────────────────────────────────────────
 
-	async exportDatabaseNow(): Promise<void> {
+	/** Save the whole database as an `.ahlifedb` file. */
+	async saveToFile(): Promise<void> {
 		if (this.doc) await saveDatabase(this.doc, 'gzip');
 	}
 
 	/** Plain JSON for inspection; not a save. */
-	async exportDatabaseJsonNow(): Promise<void> {
+	async exportJson(): Promise<void> {
 		if (this.doc) await saveDatabase(this.doc, 'json');
 	}
 
@@ -244,6 +263,7 @@ export class DatabaseStore {
 		} catch (e) {
 			this.lastError = message(e);
 		}
+		await this.#dropSnapshots();
 		this.#replace(null);
 		saveStatus.clear();
 	}
@@ -277,9 +297,6 @@ export class DatabaseStore {
 	}): CampaignRecord | undefined {
 		return this.#mutate((d) => ops.createCampaign(d, input));
 	}
-	removeCampaign(id: string): void {
-		this.#mutate((d) => ops.removeCampaign(d, id));
-	}
 	createStandalone(input: {
 		source: 'pack' | 'campaign';
 		campaignCode: string;
@@ -289,20 +306,24 @@ export class DatabaseStore {
 	}): StandaloneRecord | undefined {
 		return this.#mutate((d) => ops.createStandalone(d, input));
 	}
-	removeStandalone(id: string): void {
-		this.#mutate((d) => ops.removeStandalone(d, id));
+	/** Remove a campaign or standalone together with its autosave history. */
+	removeRecord(id: string): void {
+		this.#mutate((d) => ops.removeRecord(d, id));
+		void deleteSnapshotsFor(id).catch((e) =>
+			console.error('Autosave history could not be removed', e)
+		);
 	}
-	updateCampaignGeneral(id: string, fields: CampaignGeneralFields): void {
-		this.#mutate((d) => ops.updateCampaignGeneral(d, id, fields));
+	updateRecordGeneral(id: string, fields: RecordGeneralFields): void {
+		this.#mutate((d) => ops.updateRecordGeneral(d, id, fields));
 	}
 	changeCampaignCode(id: string, campaignCode: string): void {
 		this.#mutate((d) => ops.changeCampaignCode(d, id, campaignCode));
 	}
-	setCampaignLogs(id: string, entries: CampaignLogEntry[]): void {
-		this.#mutate((d) => ops.setCampaignLogs(d, id, entries));
+	setRecordLogs(id: string, entries: CampaignLogEntry[]): void {
+		this.#mutate((d) => ops.setRecordLogs(d, id, entries));
 	}
-	setCampaignLinkedLogs(id: string, entries: CampaignLogEntry[]): void {
-		this.#mutate((d) => ops.setCampaignLinkedLogs(d, id, entries));
+	setRecordLinkedLogs(id: string, entries: CampaignLogEntry[]): void {
+		this.#mutate((d) => ops.setRecordLinkedLogs(d, id, entries));
 	}
 	setManualAchievement(id: string, tick: ManualAchievement, earned: boolean): void {
 		this.#mutate((d) => ops.setManualAchievement(d, id, tick, earned));
@@ -313,46 +334,46 @@ export class DatabaseStore {
 	}
 
 	addParticipant(
-		campaignId: string,
+		recordId: string,
 		fields: { uid: string; name: string; iconCardCode?: string }
 	): CampaignParticipant | undefined {
-		return this.#mutate((d) => ops.addParticipant(d, campaignId, fields));
+		return this.#mutate((d) => ops.addParticipant(d, recordId, fields));
 	}
 	addOneOffGuest(
-		campaignId: string,
+		recordId: string,
 		fields: { name: string; iconCardCode?: string }
 	): CampaignParticipant | undefined {
-		return this.#mutate((d) => ops.addOneOffGuest(d, campaignId, fields));
+		return this.#mutate((d) => ops.addOneOffGuest(d, recordId, fields));
 	}
 	updateParticipant(
-		campaignId: string,
+		recordId: string,
 		uid: string,
 		fields: Partial<Pick<CampaignParticipant, 'name' | 'iconCardCode'>>
 	): void {
-		this.#mutate((d) => ops.updateParticipant(d, campaignId, uid, fields));
+		this.#mutate((d) => ops.updateParticipant(d, recordId, uid, fields));
 	}
-	removeParticipant(campaignId: string, uid: string): void {
-		this.#mutate((d) => ops.removeParticipant(d, campaignId, uid));
+	removeParticipant(recordId: string, uid: string): void {
+		this.#mutate((d) => ops.removeParticipant(d, recordId, uid));
 	}
 
 	addDeck(
-		campaignId: string,
+		recordId: string,
 		deck: {
 			ownerUid?: string | null;
 			investigator: DeckInvestigator | string;
 			versions: DeckVersion[];
 		}
 	): DeckRecord | undefined {
-		return this.#mutate((d) => ops.addDeck(d, campaignId, deck));
+		return this.#mutate((d) => ops.addDeck(d, recordId, deck));
 	}
-	removeDeck(campaignId: string, deckId: string): void {
-		this.#mutate((d) => ops.removeDeck(d, campaignId, deckId));
+	removeDeck(recordId: string, deckId: string): void {
+		this.#mutate((d) => ops.removeDeck(d, recordId, deckId));
 	}
-	assignDeckOwner(campaignId: string, deckId: string, ownerUid: string | null): void {
-		this.#mutate((d) => ops.assignDeckOwner(d, campaignId, deckId, ownerUid));
+	assignDeckOwner(recordId: string, deckId: string, ownerUid: string | null): void {
+		this.#mutate((d) => ops.assignDeckOwner(d, recordId, deckId, ownerUid));
 	}
-	assignDeckHand(campaignId: string, deckId: string, hand: number | null): void {
-		this.#mutate((d) => ops.assignDeckHand(d, campaignId, deckId, hand));
+	assignDeckHand(recordId: string, deckId: string, hand: number | null): void {
+		this.#mutate((d) => ops.assignDeckHand(d, recordId, deckId, hand));
 	}
 
 	// ─── Persistence ─────────────────────────────────────────────────────────
@@ -361,32 +382,31 @@ export class DatabaseStore {
 		if (!this.doc) return undefined;
 		const result = op(this.doc);
 		this.#dirty = true;
-		this.#scheduleSave();
+		this.#schedulePersist();
 		return result;
 	}
 
-	#scheduleSave(): void {
-		if (this.#saveTimer) clearTimeout(this.#saveTimer);
-		this.#saveTimer = setTimeout(() => {
-			this.#saveTimer = null;
-			void this.saveNow();
-		}, SAVE_DEBOUNCE_MS);
+	#schedulePersist(): void {
+		if (this.#persistTimer) clearTimeout(this.#persistTimer);
+		this.#persistTimer = setTimeout(() => {
+			this.#persistTimer = null;
+			void this.persistNow();
+		}, PERSIST_DEBOUNCE_MS);
 	}
 
 	#clearTimers(): void {
-		if (this.#saveTimer) clearTimeout(this.#saveTimer);
+		if (this.#persistTimer) clearTimeout(this.#persistTimer);
 		if (this.#recomputeTimer) clearTimeout(this.#recomputeTimer);
-		this.#saveTimer = this.#recomputeTimer = null;
+		this.#persistTimer = this.#recomputeTimer = null;
 	}
 
-	/** Write pending changes now. */
-	async saveNow(): Promise<void> {
-		if (this.#saveTimer) clearTimeout(this.#saveTimer);
-		this.#saveTimer = null;
+	/** Write pending changes to browser storage now. */
+	async persistNow(): Promise<void> {
+		if (this.#persistTimer) clearTimeout(this.#persistTimer);
+		this.#persistTimer = null;
 		if (!this.#adapter || !this.doc) return;
 		const counted = this.#dirty;
 		this.#dirty = false;
-		this.status = 'saving';
 		try {
 			await this.#adapter.save(this.doc);
 			this.lastError = null;
@@ -395,8 +415,6 @@ export class DatabaseStore {
 		} catch (e) {
 			this.#dirty ||= counted;
 			this.lastError = message(e);
-		} finally {
-			if (this.doc) this.status = 'ready';
 		}
 	}
 
@@ -434,8 +452,8 @@ export class DatabaseStore {
 			let changed = fullRebuild;
 			const keys = this.#subjectKeys(doc);
 			for (const key of keys) {
-				// Yield so the 'updating' indicator can paint between subjects.
-				await Promise.resolve();
+				// A task boundary, so the 'updating' indicator paints and input stays responsive.
+				await new Promise((resume) => setTimeout(resume));
 				if (this.doc !== doc) return;
 				const sigs = segmentSignatures(doc, key);
 				const old = prev[key];

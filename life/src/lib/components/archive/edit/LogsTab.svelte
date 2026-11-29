@@ -22,7 +22,7 @@ bag is in the General tab.
 	import CampaignEditNote from './CampaignEditNote.svelte';
 
 	interface Props {
-		log: CampaignLog | undefined;
+		log: CampaignLog;
 		cards: Card[];
 		investigators: InvestigatorRef[];
 		localLogs: LocalLog[];
@@ -33,9 +33,9 @@ bag is in the General tab.
 
 	let { log, cards, investigators, localLogs, onlyScenario, onLogsChange }: Props = $props();
 
-	const allSections = $derived(log ? visibleSections(log) : []);
+	const allSections = $derived(visibleSections(log));
 	const scenarioSectionIds = $derived.by(() => {
-		if (!onlyScenario || !log) return null;
+		if (!onlyScenario) return null;
 		const ids = new Set<string>();
 		for (const e of log.db.entries) if (e.scenario === onlyScenario) ids.add(e.section);
 		return ids;
@@ -98,7 +98,7 @@ bag is in the General tab.
 
 <div class="mt-2 max-w-xl space-y-4">
 	<CampaignEditNote {log} tab="logs" />
-	{#if !log || sections.length === 0}
+	{#if sections.length === 0}
 		<p class="text-primary-400 dark:text-primary-500 text-sm">{m.archive_logs_no_data()}</p>
 	{:else}
 		{#each groups as group (group.key)}

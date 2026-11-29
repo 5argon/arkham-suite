@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { BackButton, MarginFull, PageLead } from '@5argon/arkham-life-ui';
+	import * as m from '$lib/paraglide/messages.js';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { ensureDatabaseLoaded } from '$lib/database/bootstrap';
 	import StandaloneSelector, {
@@ -18,17 +19,17 @@
 </script>
 
 <svelte:head>
-	<title>New Standalone Archive</title>
+	<title>{m.common_page_title({ title: m.archive_new_standalone() })}</title>
 </svelte:head>
 
 <MarginFull>
 	<div class="mb-4">
-		<BackButton label="Back" onClick="/archive" />
+		<BackButton label={m.common_back()} onClick="/archive" />
 	</div>
 
 	<PageLead
-		title="New Standalone Archive"
-		description="Record a single scenario played as a one-off — a dedicated Scenario Pack, or a campaign scenario played in Standalone Mode."
+		title={m.archive_new_standalone()}
+		description={m.archive_new_standalone_description()}
 	/>
 
 	{#if submitting}

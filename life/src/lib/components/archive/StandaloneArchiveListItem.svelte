@@ -4,14 +4,13 @@ One Standalone Archive in the list: scenario, source, difficulty, date, investig
 Standalone Mode verdict.
 -->
 <script lang="ts">
-	import { CardSquare, EncounterSetIcon, FaIcon, FaIconType } from '@5argon/arkham-life-ui';
+	import { CardSquare, FaIcon, FaIconType } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { cardByCode } from '$lib/card-data';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import { formatFinishDate } from '$lib/campaign/utils/format-date';
-	import { scenarioRepresentativeSet } from '$lib/campaign/utils/standalone-scenarios';
 	import type { ListStandalone } from '$lib/database/standalone-list';
-	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
+	import { HoverTip, HoverTipState, ScenarioSetIcon } from '$lib/components/profile/_primitives';
 	import ArchiveListCard from './ArchiveListCard.svelte';
 	import { standaloneSourceLabel } from './standalone-labels';
 
@@ -23,19 +22,15 @@ Standalone Mode verdict.
 	}
 	const { standalone, selectable = false, selected = false, onToggle }: Props = $props();
 
-	const iconSet = $derived(scenarioRepresentativeSet(standalone.scenario));
-
 	const tip = new HoverTipState();
 </script>
 
 <ArchiveListCard href={`/archive/edit?id=${standalone.id}`} {selectable} {selected} {onToggle}>
 	<div class="min-w-0 flex-1 p-3">
 		<div class="flex items-center gap-2">
-			{#if iconSet}
-				<span class="text-primary-600 dark:text-primary-300 shrink-0 text-lg leading-none">
-					<EncounterSetIcon encounterSet={iconSet} />
-				</span>
-			{/if}
+			<span class="text-primary-600 dark:text-primary-300 shrink-0 text-lg leading-none">
+				<ScenarioSetIcon scenarioId={standalone.scenario} />
+			</span>
 			<span class="truncate font-bold text-black dark:text-white">{standalone.title}</span>
 		</div>
 		<div

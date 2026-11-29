@@ -7,19 +7,19 @@
 import { browser } from '$app/env';
 import { preloadCode } from '$app/navigation';
 import { match } from '$app/paths';
-import { CARD_SUBPAGE_SLUGS } from '$lib/campaign/profile/card-subpage-slugs';
 import { databaseStore } from '$lib/database/database.svelte';
 
-export type PreloadProgress = {
+type PreloadProgress = {
 	active: boolean;
-	/** Route chunks (and the payload step) warmed so far. */
+	/** Steps done so far: one per route, plus hydrating a loaded profile. */
 	done: number;
 	total: number;
 	/** The run finished; the bar shows "ready" briefly before collapsing. */
 	ready: boolean;
 };
 
-/** Any class slug warms the shared `[class]` chunk. */
+/** Any class slug warms the investigators `[class]` chunk, and the one `cards/[section]` chunk that
+ *  serves every card sub-page and class. */
 const REPRESENTATIVE_CLASS = 'guardian';
 /** Any investigator slug warms the shared `[investigator]` chunk. */
 const REPRESENTATIVE_INVESTIGATOR = 'roland-banks';
@@ -42,13 +42,13 @@ class Preloader {
 		}
 	}
 
-	/** Warm a profile's subtree under `base` (`/p/<scope>/<uid>`) and build its payload once. */
+	/** Warm a profile's subtree under `base` (`/p/<scope>/<uid>`). A loaded profile is also hydrated,
+	 *  which the store keeps; a private one is assembled by its page from the store's cache. */
 	warmProfile(uid: string, base: string, scope: 'private' | 'loaded' = 'private'): void {
 		const hrefs = [
 			base,
 			`${base}/campaigns`,
 			`${base}/cards`,
-			...CARD_SUBPAGE_SLUGS.map((s) => `${base}/cards/${s}`),
 			`${base}/cards/${REPRESENTATIVE_CLASS}`,
 			`${base}/investigators`,
 			`${base}/investigators/${REPRESENTATIVE_CLASS}`,
@@ -58,11 +58,9 @@ class Preloader {
 		const firstCampaign = databaseStore.doc?.campaigns[0]?.campaignCode;
 		if (firstCampaign) hrefs.push(`${base}/campaigns/${firstCampaign}`);
 
-		const warmPayload =
-			scope === 'loaded'
-				? () => void databaseStore.getLoadedProfilePayload(uid)
-				: () => void databaseStore.getProfilePayload(uid);
-		this.#warm(`profile:${scope}:${uid}`, hrefs, warmPayload);
+		const hydrate =
+			scope === 'loaded' ? () => void databaseStore.getLoadedProfilePayload(uid) : undefined;
+		this.#warm(`profile:${scope}:${uid}`, hrefs, hydrate);
 	}
 
 	#warm(key: string, hrefs: string[], finalStep?: () => void): void {
@@ -93,7 +91,7 @@ class Preloader {
 			try {
 				finalStep();
 			} catch {
-				// The page builds the payload itself.
+				// The page hydrates the profile itself.
 			}
 			bump();
 		}

@@ -15,7 +15,8 @@ there is one.
 <script lang="ts">
 	import { Button, Checkbox, Modal, TextInput, UserDisplay } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
-	import { resolveCardOrNull } from '$lib/card-data';
+	import { cardByCode } from '$lib/card-data';
+	import ListRow from '$lib/components/ListRow.svelte';
 	import type { LocalPlayer } from '$lib/database/document';
 
 	interface Props {
@@ -52,7 +53,7 @@ there is one.
 				</p>
 				<div class="flex flex-col gap-1">
 					{#each roster as member (member.uid)}
-						<div class="bg-primary-100 dark:bg-primary-800 flex items-center gap-3 rounded p-2">
+						<ListRow dense>
 							<Checkbox
 								label={member.name}
 								hideLabel
@@ -61,10 +62,10 @@ there is one.
 							/>
 							<UserDisplay
 								username={member.name}
-								card={resolveCardOrNull(member.iconCardCode)}
+								card={cardByCode(member.iconCardCode) ?? null}
 								size="sm"
 							/>
-						</div>
+						</ListRow>
 					{/each}
 					{#if roster.length === 0}
 						<p class="text-primary-500 dark:text-primary-400 text-sm">
@@ -80,7 +81,7 @@ there is one.
 			<div class="flex justify-end">
 				<Button
 					highlighted
-					label={draft.uid ? m.players_save() : m.players_group_create_submit()}
+					label={draft.uid ? m.common_save() : m.players_group_create_submit()}
 					disabled={draft.name.trim().length === 0}
 					onClick={() => draft && onSubmit({ ...draft, name: draft.name.trim() })}
 				/>

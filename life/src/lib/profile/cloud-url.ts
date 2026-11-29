@@ -1,9 +1,9 @@
 /** Dropbox / Google Drive share links serve an HTML preview; these helpers turn them into direct
  *  downloads. */
 
-export type CloudProvider = 'dropbox' | 'gdrive' | 'direct';
+type CloudProvider = 'dropbox' | 'gdrive' | 'direct';
 
-export interface DirectDownloadResult {
+interface DirectDownloadResult {
 	/** `direct`: an unrecognized host, passed through unchanged. */
 	provider: CloudProvider;
 	url: string;

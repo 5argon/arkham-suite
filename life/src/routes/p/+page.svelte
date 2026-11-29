@@ -3,7 +3,6 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import {
 		BackButton,
-		BorderedContainer,
 		Button,
 		FaIconType,
 		HelpParagraph,
@@ -15,28 +14,33 @@
 		TextInput,
 		UserDisplay
 	} from '@5argon/arkham-life-ui';
-	import { resolveCardOrNull } from '$lib/card-data';
+	import { cardByCode } from '$lib/card-data';
+	import { formatFinishDate } from '$lib/campaign/utils/format-date';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { allPlayers } from '$lib/database/document';
 	import { readDataFile } from '$lib/database/file-format';
 	import { parseCompiledProfileFile } from '$lib/database/compiled-profile';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
+	import ErrorNotice from '$lib/components/ErrorNotice.svelte';
 	import FilePickerButton from '$lib/components/FilePickerButton.svelte';
+	import ListRow from '$lib/components/ListRow.svelte';
+	import NoDatabaseNotice from '$lib/components/NoDatabaseNotice.svelte';
 	import { toDirectDownloadUrl, buildCpViewerUrl } from '$lib/profile/cloud-url';
 
 	const loaded = $derived(databaseStore.loadedSubjects());
 
 	let activeTab = $state(0);
 
-	const cardFor = (code: string | undefined | null) => (code ? resolveCardOrNull(code) : null);
+	const cardFor = (code: string | undefined | null) => (code ? (cardByCode(code) ?? null) : null);
 	function memberNames(memberUids: string[]): string {
 		if (!databaseStore.doc) return '';
 		const byUid = new Map(allPlayers(databaseStore.doc).map((p) => [p.uid, p.name]));
 		return memberUids.map((u) => byUid.get(u) ?? '?').join(', ');
 	}
+	/** An ISO timestamp as a date; text that is not a date passes through. */
 	function fmtDate(iso: string): string {
-		const d = new Date(iso);
-		return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString();
+		const ms = Date.parse(iso);
+		return Number.isNaN(ms) ? iso : formatFinishDate(ms);
 	}
 
 	async function exportProfile(uid: string, format: 'gzip' | 'json') {
@@ -92,11 +96,13 @@
 	const tip = new HoverTipState();
 </script>
 
-<svelte:head><title>{m.framework_page_profiles_head()}</title></svelte:head>
+<svelte:head>
+	<title>{m.common_page_title({ title: m.framework_page_profiles_title() })}</title>
+</svelte:head>
 
 <MarginFull>
 	<div class="mb-4">
-		<BackButton label={m.framework_page_home()} onClick="/" />
+		<BackButton label={m.common_home()} onClick="/" />
 	</div>
 
 	<PageLead
@@ -106,12 +112,7 @@
 
 	<DatabaseGate>
 		{#snippet empty()}
-			<BorderedContainer>
-				<div class="flex flex-col items-center gap-3 p-8 text-center">
-					<HelpParagraph>{m.framework_page_no_database_create_profile()}</HelpParagraph>
-					<Button highlighted label={m.framework_page_create_database()} onClick="/new" />
-				</div>
-			</BorderedContainer>
+			<NoDatabaseNotice message={m.framework_page_no_database_create_profile()} />
 		{/snippet}
 		{#snippet children(doc)}
 			{@const owner = doc.owner}
@@ -130,9 +131,7 @@
 			{#if activeTab === 0}
 				<!-- ── This Database: profiles compiled from the loaded database ── -->
 				{#snippet profileRow(uid: string, label: import('svelte').Snippet)}
-					<div
-						class="bg-primary-100 dark:bg-primary-800 flex flex-wrap items-center gap-3 rounded p-3"
-					>
+					<ListRow wrap>
 						{@render label()}
 						<span
 							class="text-primary-500 dark:text-primary-400 font-mono text-xs"
@@ -157,7 +156,7 @@
 								onClick={() => exportProfile(uid, 'json')}
 							/>
 						</div>
-					</div>
+					</ListRow>
 				{/snippet}
 
 				<SectionSeparator title={m.framework_page_you()} />
@@ -215,11 +214,7 @@
 					/>
 				</div>
 				{#if loadError}
-					<div
-						class="mb-2 rounded border border-red-400 bg-red-50 p-3 text-sm text-red-800 dark:bg-red-900/20 dark:text-red-300"
-					>
-						{loadError}
-					</div>
+					<ErrorNotice class="mb-2">{loadError}</ErrorNotice>
 				{/if}
 
 				<SectionSeparator title={m.framework_page_external_loaded_section()} />
@@ -228,9 +223,7 @@
 				{:else}
 					<div class="mb-2 flex flex-col gap-2">
 						{#each loaded as entry (entry.subject.uid)}
-							<div
-								class="bg-primary-100 dark:bg-primary-800 flex flex-wrap items-center gap-3 rounded p-3"
-							>
+							<ListRow wrap>
 								{#if entry.subject.kind === 'group'}
 									<span class="text-base font-semibold text-black dark:text-white"
 										>{entry.subject.name}</span
@@ -273,7 +266,7 @@
 										onClick={() => removeLoaded(entry.subject.uid)}
 									/>
 								</div>
-							</div>
+							</ListRow>
 						{/each}
 					</div>
 				{/if}

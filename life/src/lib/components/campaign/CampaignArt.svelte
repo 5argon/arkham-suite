@@ -4,9 +4,8 @@
 
 	let {
 		campaignCode,
-		banner = false,
-		class: klass = ''
-	}: { campaignCode: string | null | undefined; banner?: boolean; class?: string } = $props();
+		banner = false
+	}: { campaignCode: string | null | undefined; banner?: boolean } = $props();
 
 	// svelte-ignore state_referenced_locally
 	let stage = $state(banner ? 0 : 1);
@@ -22,5 +21,5 @@
 </script>
 
 {#if src}
-	<img {src} alt="" class="h-full w-full object-cover {klass}" onerror={() => stage++} />
+	<img {src} alt="" class="h-full w-full object-cover" onerror={() => stage++} />
 {/if}

@@ -9,13 +9,13 @@
 		MarginFull,
 		UserDisplay
 	} from '@5argon/arkham-life-ui';
+	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
+	import NoDatabaseNotice from '$lib/components/NoDatabaseNotice.svelte';
+	import Spinner from '$lib/components/Spinner.svelte';
 	import { resolveCardSubpageSlug } from '$lib/campaign/profile/profile-card-subpages';
-	import {
-		campaignDisplayName,
-		classDisplayName,
-		resolveInvestigatorSlug
-	} from '$lib/campaign/profile/profile-slugs';
-	import { resolveCardOrNull } from '$lib/card-data';
+	import { classDisplayName, resolveInvestigatorSlug } from '$lib/campaign/profile/profile-slugs';
+	import { campaignName } from '$lib/database/record-names';
+	import { cardByCode } from '$lib/card-data';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { ensureDatabaseLoaded } from '$lib/database/bootstrap';
 	import { setProfileContext } from '$lib/components/profile/_framework/profile-context';
@@ -69,7 +69,7 @@
 		const [section, slug] = tail;
 		if (section === 'campaigns') {
 			out.push({ label: m.framework_page_crumb_campaigns(), href: `${base}/campaigns` });
-			if (slug) out.push({ label: campaignDisplayName(slug), href: `${base}/campaigns/${slug}` });
+			if (slug) out.push({ label: campaignName(slug), href: `${base}/campaigns/${slug}` });
 		} else if (section === 'cards') {
 			out.push({ label: m.framework_page_crumb_player_cards(), href: `${base}/cards` });
 			if (slug)
@@ -102,92 +102,86 @@
 	const isCustomizable = $derived(tail[0] !== 'standalones' || tail.length > 2);
 </script>
 
-<MarginFull>
-	{#if databaseStore.status === 'loading'}
-		<div class="text-primary-400 flex items-center justify-center gap-2 py-16 text-sm">
-			<span
-				class="border-primary-300 dark:border-primary-600 h-4 w-4 animate-spin rounded-full border-2 border-t-transparent"
-			></span>
-			{m.framework_page_loading_database()}
+{#snippet notice(message: string)}
+	<BorderedContainer>
+		<div class="flex flex-col items-center gap-3 p-8 text-center">
+			<HelpParagraph>{message}</HelpParagraph>
+			<Button highlighted label={m.framework_page_all_profiles()} onClick="/p" />
 		</div>
-	{:else if isVanity}
-		<BorderedContainer>
-			<div class="flex flex-col items-center gap-3 p-8 text-center">
-				<HelpParagraph>{m.framework_page_vanity_coming_soon()}</HelpParagraph>
-				<Button highlighted label={m.framework_page_all_profiles()} onClick="/p" />
-			</div>
-		</BorderedContainer>
-	{:else if !databaseStore.doc}
-		<BorderedContainer>
-			<div class="flex flex-col items-center gap-3 p-8 text-center">
-				<HelpParagraph>{m.framework_page_no_database_see_profile()}</HelpParagraph>
-				<Button highlighted label={m.framework_page_create_database()} onClick="/new" />
-			</div>
-		</BorderedContainer>
-	{:else if scope === 'loaded' && !payload}
-		<BorderedContainer>
-			<div class="flex flex-col items-center gap-3 p-8 text-center">
-				<HelpParagraph>{m.framework_page_loaded_profile_not_found()}</HelpParagraph>
-				<Button highlighted label={m.framework_page_all_profiles()} onClick="/p" />
-			</div>
-		</BorderedContainer>
-	{:else}
-		<div
-			class="border-primary-200 dark:border-primary-700 mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b pb-3"
-		>
-			<nav class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-				<a
-					href="/p"
-					class="text-primary-500 dark:text-primary-400 hover:text-black hover:underline dark:hover:text-white"
-					>← {m.framework_page_all_profiles()}</a
-				>
-				<span class="text-primary-300 dark:text-primary-600">|</span>
-				<a
-					href={base}
-					class="flex items-center font-semibold text-black hover:underline dark:text-white"
-				>
-					{#if header?.kind === 'group'}
-						<span>{header.name}</span>
-					{:else if header}
-						<UserDisplay
-							username={header.name}
-							card={header.iconCardCode ? resolveCardOrNull(header.iconCardCode) : null}
-							size="sm"
-						/>
-					{/if}
-				</a>
-				{#each crumbs as crumb, i (crumb.href)}
-					<span class="text-primary-400 opacity-60">/</span>
-					{#if i === crumbs.length - 1}
-						<span class="font-medium text-black dark:text-white">{crumb.label}</span>
-					{:else}
-						<a
-							class="text-primary-500 dark:text-primary-400 hover:text-black hover:underline dark:hover:text-white"
-							href={crumb.href}>{crumb.label}</a
-						>
-					{/if}
-				{/each}
-			</nav>
-			<div class="flex items-center gap-3">
-				{#if !isReadOnly && databaseStore.profileStatus === 'updating'}
-					<span class="text-primary-400 flex items-center gap-1 text-xs">
-						<span
-							class="border-primary-300 dark:border-primary-600 h-3 w-3 animate-spin rounded-full border-2 border-t-transparent"
-						></span>
-						{m.framework_page_updating()}
-					</span>
-				{/if}
-				{#if isReadOnly}
-					<span class="text-primary-400 text-xs">{m.framework_page_loaded_readonly()}</span>
-				{:else if isCustomizable}
-					<a
-						class="text-secondary-600 dark:text-secondary-400 text-sm hover:underline"
-						href={customizeHref}>✎ {m.framework_page_customize_this_page()}</a
-					>
-				{/if}
-			</div>
-		</div>
+	</BorderedContainer>
+{/snippet}
 
-		{@render children()}
+<MarginFull>
+	{#if isVanity && databaseStore.status !== 'loading'}
+		{@render notice(m.framework_page_vanity_coming_soon())}
+	{:else}
+		<DatabaseGate>
+			{#snippet empty()}
+				<NoDatabaseNotice message={m.framework_page_no_database_see_profile()} />
+			{/snippet}
+			{#if scope === 'loaded' && !payload}
+				{@render notice(m.framework_page_loaded_profile_not_found())}
+			{:else}
+				{@render profile()}
+			{/if}
+		</DatabaseGate>
 	{/if}
 </MarginFull>
+
+{#snippet profile()}
+	<div
+		class="border-primary-200 dark:border-primary-700 mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b pb-3"
+	>
+		<nav class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+			<a
+				href="/p"
+				class="text-primary-500 dark:text-primary-400 hover:text-black hover:underline dark:hover:text-white"
+				>← {m.framework_page_all_profiles()}</a
+			>
+			<span class="text-primary-300 dark:text-primary-600">|</span>
+			<a
+				href={base}
+				class="flex items-center font-semibold text-black hover:underline dark:text-white"
+			>
+				{#if header?.kind === 'group'}
+					<span>{header.name}</span>
+				{:else if header}
+					<UserDisplay
+						username={header.name}
+						card={header.iconCardCode ? (cardByCode(header.iconCardCode) ?? null) : null}
+						size="sm"
+					/>
+				{/if}
+			</a>
+			{#each crumbs as crumb, i (crumb.href)}
+				<span class="text-primary-400 opacity-60">/</span>
+				{#if i === crumbs.length - 1}
+					<span class="font-medium text-black dark:text-white">{crumb.label}</span>
+				{:else}
+					<a
+						class="text-primary-500 dark:text-primary-400 hover:text-black hover:underline dark:hover:text-white"
+						href={crumb.href}>{crumb.label}</a
+					>
+				{/if}
+			{/each}
+		</nav>
+		<div class="flex items-center gap-3">
+			{#if !isReadOnly && databaseStore.profileStatus === 'updating'}
+				<span class="text-primary-400 flex items-center gap-1 text-xs">
+					<Spinner size="sm" />
+					{m.framework_page_updating()}
+				</span>
+			{/if}
+			{#if isReadOnly}
+				<span class="text-primary-400 text-xs">{m.framework_page_loaded_readonly()}</span>
+			{:else if isCustomizable}
+				<a
+					class="text-secondary-600 dark:text-secondary-400 text-sm hover:underline"
+					href={customizeHref}>✎ {m.framework_page_customize_this_page()}</a
+				>
+			{/if}
+		</div>
+	</div>
+
+	{@render children()}
+{/snippet}

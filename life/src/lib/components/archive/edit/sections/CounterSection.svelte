@@ -5,6 +5,7 @@ section id. Sitting at a zero minimum records nothing.
 -->
 <script lang="ts">
 	import { firstNumber, makeEntry } from '$lib/campaign/records/recorded-state';
+	import * as m from '$lib/paraglide/messages.js';
 	import NumberField from '../NumberField.svelte';
 	import type { SectionProps } from './types';
 
@@ -26,7 +27,7 @@ section id. Sitting at a zero minimum records nothing.
 
 <div class="max-w-28">
 	<NumberField
-		label={Number.isFinite(max) ? `${min}–${max}` : `min ${min}`}
+		label={Number.isFinite(max) ? `${min}–${max}` : m.archive_counter_min({ min })}
 		{value}
 		{min}
 		{max}

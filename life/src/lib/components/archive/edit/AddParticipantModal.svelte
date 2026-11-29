@@ -7,7 +7,8 @@ files recognise them), or with none for a one-off guest.
 	import { HelpParagraph, Modal, TextInput, UserDisplay } from '@5argon/arkham-life-ui';
 	import type { Card } from '@5argon/arkham-kohaku';
 	import * as m from '$lib/paraglide/messages.js';
-	import { resolveCardOrNull } from '$lib/card-data';
+	import { cardByCode } from '$lib/card-data';
+	import PickButton from '$lib/components/PickButton.svelte';
 	import type { LocalPlayer } from '$lib/database/document';
 	import { normalizeUid } from '$lib/database/uid';
 	import PlayerIdentityForm from '../PlayerIdentityForm.svelte';
@@ -47,15 +48,14 @@ files recognise them), or with none for a one-off guest.
 			{#if rosterCandidates.length > 0}
 				<div class="flex flex-col gap-1">
 					{#each rosterCandidates as r (r.uid)}
-						<button
-							class="hover:bg-primary-100 dark:hover:bg-primary-800 flex items-center gap-2 rounded p-2 text-left"
+						<PickButton
 							onclick={() => {
 								onAddRoster(r.uid);
 								close();
 							}}
 						>
-							<UserDisplay username={r.name} card={resolveCardOrNull(r.iconCardCode)} size="sm" />
-						</button>
+							<UserDisplay username={r.name} card={cardByCode(r.iconCardCode) ?? null} size="sm" />
+						</PickButton>
 					{/each}
 				</div>
 			{:else}

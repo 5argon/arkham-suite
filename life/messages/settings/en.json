@@ -2,5 +2,14 @@
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"settings_title": "Compile Settings",
 	"settings_page_title": "arkham.life | Compile Settings",
-	"settings_description": "Preferences that globally affects all compiled profile pages."
+	"settings_description": "Preferences that globally affects all compiled profile pages.",
+	"settings_saved": "Settings saved.",
+	"settings_save_button": "Save settings",
+	"settings_reset_title": "Reset",
+	"settings_reset_pages_button": "Reset all campaign-specific pages",
+	"settings_reset_pages_confirm": "Reset every campaign page back to its default layout? Your other settings are kept.",
+	"settings_reset_pages_done": "Campaign pages reset to default.",
+	"settings_reset_all_button": "Reset everything to default",
+	"settings_reset_all_confirm": "Reset ALL profile settings and widget layouts to their defaults? This cannot be undone.",
+	"settings_reset_all_done": "Profile settings reset to defaults."
 }

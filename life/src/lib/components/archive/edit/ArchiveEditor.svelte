@@ -15,7 +15,7 @@ page re-keys this component when the record is replaced (campaign change, restor
 		type AchievementDef
 	} from '@5argon/arkham-campaign-data';
 	import * as m from '$lib/paraglide/messages.js';
-	import { getAllCards, resolveCardOrNull } from '$lib/card-data';
+	import { cardByCode, getAllCards } from '$lib/card-data';
 	import { baseFamilyOf } from '$lib/campaign/records/campaign-family';
 	import { loadCampaignLog } from '$lib/campaign/records/campaign-log-source';
 	import {
@@ -58,7 +58,7 @@ page re-keys this component when the record is replaced (campaign change, restor
 				investigatorCode: d.investigator.investigatorCode,
 				versions: d.versions
 			}))
-		).map((code) => ({ code, name: resolveCardOrNull(code)?.name ?? code }))
+		).map((code) => ({ code, name: cardByCode(code)?.name ?? code }))
 	);
 
 	let localLogs = $state<LocalLog[]>(untrack(() => hydrate(record.logs)));
@@ -66,11 +66,11 @@ page re-keys this component when the record is replaced (campaign change, restor
 
 	function setLogs(next: LocalLog[]) {
 		localLogs = next;
-		databaseStore.setCampaignLogs(record.id, toSavePayload(next));
+		databaseStore.setRecordLogs(record.id, toSavePayload(next));
 	}
 	function setLinkedLogs(next: LocalLog[]) {
 		linkedLogs = next;
-		databaseStore.setCampaignLinkedLogs(record.id, toSavePayload(next));
+		databaseStore.setRecordLinkedLogs(record.id, toSavePayload(next));
 	}
 
 	const recorded = $derived(

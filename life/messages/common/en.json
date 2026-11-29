@@ -10,5 +10,9 @@
 	"home_start_fresh_title": "Start fresh",
 	"home_start_fresh_description": "Initialize a new database in this browser.",
 	"home_create_database": "Create new database",
-	"home_open_title": "Open an .ahlifedb file"
+	"home_open_title": "Open an .ahlifedb file",
+	"common_home": "Home",
+	"common_cancel": "Cancel",
+	"common_save": "Save",
+	"common_page_title": "arkham.life | {title}"
 }

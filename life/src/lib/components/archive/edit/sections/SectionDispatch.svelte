@@ -39,9 +39,7 @@ One campaign-data log section under its sheet title, recorded by the component f
 <div class="space-y-3">
 	<SectionSeparator {title} />
 
-	{#if props.section.type === 'header'}
-		<!-- divider only -->
-	{:else if props.section.type === 'count'}
+	{#if props.section.type === 'count'}
 		<CounterSection {...props} />
 	{:else if props.section.type === 'investigatorCount'}
 		<InvestigatorCounterSection {...props} />

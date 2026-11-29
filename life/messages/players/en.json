@@ -3,7 +3,6 @@
 	"players_title": "Players & Play Groups",
 	"players_page_title": "arkham.life | Players & Play Groups",
 	"players_description": "One database includes you and other players you frequently play with. Form play groups for combined profiles.",
-	"players_home": "Home",
 	"players_you": "You",
 	"players_your_uid": "Your UID",
 	"players_you_help": "Read your UID aloud to a friend so they can add you as a guest in a campaign they record. When they share that campaign back to you, your entry resolves to your current name and portrait automatically.",
@@ -20,7 +19,6 @@
 	"players_uid_copy_failed": "Could not copy — select and copy it manually.",
 	"players_edit": "Edit",
 	"players_remove": "Remove",
-	"players_save": "Save",
 	"players_add": "Add player",
 	"players_add_submit": "Add",
 	"players_name": "Name",
@@ -36,5 +34,8 @@
 	"players_group_members": "Members",
 	"players_group_no_roster": "No players to add yet.",
 	"players_group_remove_title": "Remove play group",
-	"players_group_remove_confirm": "Remove the play group {name}? The players in it are not affected — only the group is deleted. This can't be undone from here."
+	"players_group_remove_confirm": "Remove the play group {name}? The players in it are not affected — only the group is deleted. This can't be undone from here.",
+	"players_icon_label": "Player Icon",
+	"players_icon_randomize": "Randomize",
+	"players_icon_random": "Random icon"
 }

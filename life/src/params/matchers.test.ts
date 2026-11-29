@@ -5,7 +5,7 @@ import { match as cardSection } from './cardSection.ts';
 import { match as campaignSlug } from './campaignSlug.ts';
 import { match as investigatorSlug } from './investigatorSlug.ts';
 
-// The route matchers are the server-side URL validity gates for the profile tree.
+// The route matchers decide which URLs under the profile tree exist.
 describe('profile route matchers', () => {
 	it('profileScope matches only the reserved scope words', () => {
 		expect(profileScope('private')).toBe(true);

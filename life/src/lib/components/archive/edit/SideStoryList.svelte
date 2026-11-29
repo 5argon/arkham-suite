@@ -20,6 +20,7 @@ with its resolution, victory display and its own Extra choices.
 	import type { InvestigatorRef } from '$lib/campaign/utils/investigators';
 	import { resolutionLabel } from '$lib/campaign/utils/resolutions';
 	import { rewardKindLabel } from '$lib/campaign/utils/scenario-reward';
+	import { BLANK_OPTION } from './entry-helpers';
 	import ExtraChoiceControl from './ExtraChoiceControl.svelte';
 	import NumberField from './NumberField.svelte';
 
@@ -37,7 +38,7 @@ with its resolution, victory display and its own Extra choices.
 		...catalog.map((s) => ({ value: s.scenario, label: s.name }))
 	];
 	const resolutionOptions = (id: string) => [
-		{ value: '', label: '—' },
+		BLANK_OPTION,
 		...(byId.get(id)?.resolutions ?? []).map((r) => ({ value: r, label: resolutionLabel(r) }))
 	];
 
@@ -135,11 +136,7 @@ with its resolution, victory display and its own Extra choices.
 		<p class="text-primary-400 text-sm">{m.archive_side_story_empty()}</p>
 	{/if}
 
-	<button
-		type="button"
-		class="text-secondary-600 dark:text-secondary-400 hover:text-secondary-700 mt-3 text-sm font-medium"
-		onclick={add}
-	>
-		+ {m.archive_side_story_add()}
-	</button>
+	<div class="mt-3">
+		<Button label={m.archive_side_story_add()} icon={FaIconType.Add} onClick={add} />
+	</div>
 </div>

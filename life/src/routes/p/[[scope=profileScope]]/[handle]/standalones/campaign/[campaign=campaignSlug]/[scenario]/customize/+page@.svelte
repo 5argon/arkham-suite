@@ -3,11 +3,10 @@
 	import { getCampaignLog } from '@5argon/arkham-campaign-data';
 	import { standaloneKey } from '$lib/campaign/standalones/define';
 	import CustomizePane from '$lib/components/profile/_framework/CustomizePane.svelte';
+	import { scenarioTitle } from '$lib/database/record-names';
 
 	const params = $derived(page.params as { campaign: string; scenario: string });
-	const title = $derived(
-		getCampaignLog(params.campaign)?.en.scenarioNames?.[params.scenario] ?? params.scenario
-	);
+	const title = $derived(scenarioTitle(getCampaignLog(params.campaign), params.scenario));
 </script>
 
 <CustomizePane

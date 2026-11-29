@@ -1,30 +1,24 @@
 <script lang="ts">
-	import { untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import {
-		BorderedContainer,
-		Button,
 		Checkbox,
 		HelpParagraph,
 		MarginFull,
 		PageLead,
-		TextInput,
-		TextParagraph,
-		UserDisplay
+		TextParagraph
 	} from '@5argon/arkham-life-ui';
-	import { card, type Card } from '@5argon/arkham-kohaku';
+	import type { Card } from '@5argon/arkham-kohaku';
+	import * as m from '$lib/paraglide/messages.js';
 	import { ALL_TIERS, type DifficultyTier } from '$lib/campaign/profile/profile-settings';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
-	import PlayerIconSelector from '$lib/components/PlayerIconSelector.svelte';
+	import PlayerIdentityForm from '$lib/components/archive/PlayerIdentityForm.svelte';
 	import OpenDatabaseFile from '$lib/components/OpenDatabaseFile.svelte';
-	import { getAllCards } from '$lib/card-data';
+	import SectionCard from '$lib/components/SectionCard.svelte';
+	import { randomPlayerCard } from '$lib/card-data';
 	import { databaseStore } from '$lib/database/database.svelte';
 
-	const playerCards = getAllCards().filter(card.playerCardsNonCampaignFilter);
-	const randomCard = () => playerCards[Math.floor(Math.random() * playerCards.length)] ?? null;
-
 	let name = $state('');
-	let selectedCard = $state<Card | null>(untrack(randomCard));
+	let selectedCard = $state<Card | null>(randomPlayerCard());
 	let busy = $state(false);
 	// Seeds ProfileSettings.trackedTiers: only plays on these difficulties count toward stats.
 	let trackedTiers = $state<Set<DifficultyTier>>(new Set<DifficultyTier>(['standard', 'hard']));
@@ -37,15 +31,14 @@
 
 	// Creating before storage has been read would let the late load overwrite the new database.
 	const ready = $derived(databaseStore.status !== 'loading');
-	const canCreate = $derived(
-		ready && !busy && name.trim().length > 0 && selectedCard !== null && trackedTiers.size > 0
-	);
+	const canCreate = $derived(ready && !busy && selectedCard !== null && trackedTiers.size > 0);
 
-	async function handleCreate() {
+	async function handleCreate(fields: { name: string; card: Card | null }) {
 		if (!canCreate) return;
+		if (databaseStore.hasDatabase && !confirm(m.database_new_create_replace_confirm())) return;
 		busy = true;
 		await databaseStore.createNew(
-			{ name: name.trim(), iconCardCode: selectedCard?.code },
+			{ name: fields.name, iconCardCode: fields.card?.code },
 			{ trackedTiers: ALL_TIERS.filter((t) => trackedTiers.has(t)) }
 		);
 		goto('/');
@@ -53,47 +46,33 @@
 </script>
 
 <svelte:head>
-	<title>Campaign Database – arkham.life</title>
+	<title>{m.common_page_title({ title: m.database_new_title() })}</title>
 </svelte:head>
 
-<PageLead
-	title="Campaign Database"
-	description="arkham.life keeps all your campaigns in a single database stored in this browser. Create a new one, or open a .ahlifedb file you saved before. Your data never leaves this device unless you save it to a file."
-/>
-
 <MarginFull>
+	<PageLead title={m.database_new_title()} description={m.database_new_description()} />
+
 	{#if databaseStore.hasDatabase}
-		<HelpParagraph>
-			A campaign database is already open in this browser. Creating a new one or opening another
-			file replaces it here — save it first on Save / Load Database if you want to keep it.
-		</HelpParagraph>
+		<HelpParagraph>{m.database_new_already_open()}</HelpParagraph>
 	{/if}
 
-	<BorderedContainer>
-		<div class="max-w-lg p-6">
-			<h2 class="text-primary-900 dark:text-primary-100 mb-4 text-lg font-semibold">
-				Create a new in-browser campaign database
-			</h2>
-
-			<TextInput label="Your name" bind:value={name} placeholder="e.g. The Keeper" />
-
-			<div class="mb-6">
-				<PlayerIconSelector
-					bind:selectedCard
-					cards={playerCards}
-					placeholder="Search with a player card's name"
-				/>
-				<input type="hidden" value={selectedCard?.code ?? ''} />
-			</div>
-
-			<div class="mb-6">
+	<SectionCard title={m.database_new_create_title()}>
+		<PlayerIdentityForm
+			bind:name
+			bind:card={selectedCard}
+			nameLabel={m.database_new_your_name()}
+			namePlaceholder={m.database_new_your_name_placeholder()}
+			previewFallback={m.database_new_your_name()}
+			submitLabel={m.database_new_create_button()}
+			canSubmit={canCreate}
+			onSubmit={handleCreate}
+		>
+			<div>
 				<p class="text-primary-900 dark:text-primary-100 mb-1 text-sm font-semibold">
-					Difficulty levels you care about
+					{m.database_new_tiers_title()}
 				</p>
 				<p class="text-primary-500 dark:text-primary-400 mb-2 text-xs">
-					Only campaigns you play on these difficulties count toward your profile's stats — so
-					trying a harder level you don't stick with won't skew your numbers. You can change this
-					any time in Settings.
+					{m.database_new_tiers_help()}
 				</p>
 				<div class="flex flex-wrap gap-4">
 					{#each ALL_TIERS as t (t)}
@@ -105,27 +84,15 @@
 					{/each}
 				</div>
 			</div>
-
-			<div class="mb-6">
-				<p class="text-primary-900 dark:text-primary-100 mb-2 text-sm font-semibold">Preview</p>
-				<UserDisplay username={name || 'Your name'} card={selectedCard} />
-			</div>
-
-			<Button highlighted disabled={!canCreate} label="Create database" onClick={handleCreate} />
-		</div>
-	</BorderedContainer>
+		</PlayerIdentityForm>
+	</SectionCard>
 
 	<div class="mt-6">
-		<BorderedContainer>
-			<div class="max-w-lg p-6">
-				<h2 class="text-primary-900 dark:text-primary-100 mb-2 text-lg font-semibold">
-					Open an existing database file
-				</h2>
-				<TextParagraph>Choose a <code>.ahlifedb</code> file you saved before.</TextParagraph>
-				<div class="mt-3">
-					<OpenDatabaseFile then="/" disabled={!ready || busy} />
-				</div>
+		<SectionCard title={m.database_new_open_title()}>
+			<TextParagraph>{m.database_new_open_body()}</TextParagraph>
+			<div class="mt-3">
+				<OpenDatabaseFile then="/" confirmReplace disabled={!ready || busy} />
 			</div>
-		</BorderedContainer>
+		</SectionCard>
 	</div>
 </MarginFull>

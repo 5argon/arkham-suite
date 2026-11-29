@@ -8,8 +8,10 @@ It is log data, so it counts in Log-only mode.
 	import { getCampaignLog } from '@5argon/arkham-campaign-data';
 	import { Checkbox } from '@5argon/arkham-life-ui';
 	import { TDE_SIBLING, linkedTopicsFor } from '$lib/campaign/campaigns/tde-shared';
-	import { makeEntry, type LocalLog } from '$lib/campaign/records/recorded-state';
+	import type { LocalLog } from '$lib/campaign/records/recorded-state';
+	import { familyName } from '$lib/database/record-names';
 	import * as m from '$lib/paraglide/messages.js';
+	import { toggleEntry } from './entry-helpers';
 
 	let {
 		family,
@@ -28,7 +30,7 @@ It is log data, so it counts in Log-only mode.
 
 	const siblingFamily = $derived(TDE_SIBLING[family] ?? '');
 	const siblingLog = $derived(getCampaignLog(siblingFamily));
-	const siblingName = $derived(siblingLog?.db.name ?? siblingFamily);
+	const siblingName = $derived(familyName(siblingFamily));
 	const topics = $derived(linkedTopicsFor(family));
 
 	const TOPIC_LABEL: Record<string, () => string> = {
@@ -42,12 +44,9 @@ It is log data, so it counts in Log-only mode.
 	function entryText(key: string): string {
 		return siblingLog?.en.entries[key]?.text ?? key;
 	}
-	function toggle(key: string) {
-		const next = has(key)
-			? linkedLogs.filter((l) => l.key !== key)
-			: [...linkedLogs, makeEntry(key.slice(0, key.indexOf('.')), key, [])];
-		onLinkedChange(next);
-	}
+	/** An entry key is `<section>.<id>`. */
+	const toggle = (key: string) =>
+		onLinkedChange(toggleEntry(linkedLogs, key.slice(0, key.indexOf('.')), key));
 </script>
 
 <div class="border-primary-200 dark:border-primary-700 mt-6 rounded-lg border p-4">

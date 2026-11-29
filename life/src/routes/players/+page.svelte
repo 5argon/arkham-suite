@@ -14,19 +14,18 @@
 		UserDisplay,
 		getToastContext
 	} from '@5argon/arkham-life-ui';
-	import { card as cardUtils, type Card } from '@5argon/arkham-kohaku';
+	import type { Card } from '@5argon/arkham-kohaku';
 	import * as m from '$lib/paraglide/messages.js';
-	import { getAllCards, resolveCardOrNull } from '$lib/card-data';
+	import { cardByCode, randomPlayerCard } from '$lib/card-data';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { ensureDatabaseLoaded } from '$lib/database/bootstrap';
 	import { allPlayers, type LocalPlayer } from '$lib/database/document';
+	import ListRow from '$lib/components/ListRow.svelte';
 	import ConfirmModal from '$lib/components/archive/ConfirmModal.svelte';
 	import PlayerIdentityForm from '$lib/components/archive/PlayerIdentityForm.svelte';
 	import PlayGroupModal, { type PlayGroupDraft } from './PlayGroupModal.svelte';
 
 	const toast = getToastContext();
-	const playerCards = getAllCards().filter(cardUtils.playerCardsNonCampaignFilter);
-	const randomCard = () => playerCards[Math.floor(Math.random() * playerCards.length)] ?? null;
 
 	let ready = $state(false);
 	onMount(async () => {
@@ -68,7 +67,7 @@
 		identity = null;
 	}
 	const editPlayer = (p: LocalPlayer) =>
-		(identity = { uid: p.uid, name: p.name, card: resolveCardOrNull(p.iconCardCode) });
+		(identity = { uid: p.uid, name: p.name, card: cardByCode(p.iconCardCode) ?? null });
 
 	let removeTarget = $state<LocalPlayer | null>(null);
 	let groupDraft = $state<PlayGroupDraft | null>(null);
@@ -114,7 +113,7 @@
 
 <MarginFull>
 	<div class="mb-4">
-		<BackButton label={m.players_home()} onClick="/" />
+		<BackButton label={m.common_home()} onClick="/" />
 	</div>
 
 	<PageLead title={m.players_title()} description={m.players_description()} />
@@ -123,7 +122,7 @@
 		<SectionSeparator title={m.players_you()} />
 		<BorderedContainer>
 			<div class="flex flex-wrap items-center gap-4 p-4">
-				<UserDisplay username={owner.name} card={resolveCardOrNull(owner.iconCardCode)} />
+				<UserDisplay username={owner.name} card={cardByCode(owner.iconCardCode) ?? null} />
 				<div class="flex flex-col">
 					<span class="text-primary-500 dark:text-primary-400 text-xs">{m.players_your_uid()}</span>
 					<span class="font-mono text-lg text-black dark:text-white">{owner.uid}</span>
@@ -154,17 +153,15 @@
 
 		<div class="mb-4 flex flex-col gap-2">
 			{#each subPlayers as p (p.uid)}
-				<div
-					class="bg-primary-100 dark:bg-primary-800 flex flex-wrap items-center gap-3 rounded p-3"
-				>
-					<UserDisplay username={p.name} card={resolveCardOrNull(p.iconCardCode)} size="sm" />
+				<ListRow wrap>
+					<UserDisplay username={p.name} card={cardByCode(p.iconCardCode) ?? null} size="sm" />
 					<span class="font-mono text-sm text-black dark:text-white">{p.uid}</span>
 					{@render rowActions(
 						p.uid,
 						() => editPlayer(p),
 						() => (removeTarget = p)
 					)}
-				</div>
+				</ListRow>
 			{:else}
 				<p class="text-primary-500 dark:text-primary-400 text-sm">{m.players_others_empty()}</p>
 			{/each}
@@ -173,7 +170,7 @@
 		<Button
 			label={m.players_add()}
 			icon={FaIconType.Add}
-			onClick={() => (identity = { uid: null, name: '', card: randomCard() })}
+			onClick={() => (identity = { uid: null, name: '', card: randomPlayerCard() })}
 		/>
 
 		<SectionSeparator title={m.players_groups()} />
@@ -181,9 +178,7 @@
 
 		<div class="mb-4 flex flex-col gap-2">
 			{#each playGroups as g (g.uid)}
-				<div
-					class="bg-primary-100 dark:bg-primary-800 flex flex-wrap items-center gap-3 rounded p-3"
-				>
+				<ListRow wrap>
 					<div class="flex flex-col">
 						<span class="text-base font-semibold text-black dark:text-white">{g.name}</span>
 						<span class="font-mono text-sm text-black dark:text-white">{g.uid}</span>
@@ -198,7 +193,7 @@
 						() => (groupDraft = { uid: g.uid, name: g.name, memberUids: [...g.memberUids] }),
 						() => (removeGroupTarget = g)
 					)}
-				</div>
+				</ListRow>
 			{:else}
 				<p class="text-primary-500 dark:text-primary-400 text-sm">{m.players_groups_empty()}</p>
 			{/each}
@@ -224,7 +219,7 @@
 				bind:name={identity.name}
 				bind:card={identity.card}
 				namePlaceholder={identity.uid ? undefined : m.players_name_placeholder()}
-				submitLabel={identity.uid ? m.players_save() : m.players_add_submit()}
+				submitLabel={identity.uid ? m.common_save() : m.players_add_submit()}
 				onSubmit={saveIdentity}
 			/>
 		</div>

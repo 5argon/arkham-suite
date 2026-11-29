@@ -17,6 +17,7 @@ sanity (resolute values once resolute). The marks stack independently.
 		type LocalLog,
 		type PartnerMarks
 	} from '$lib/campaign/records/recorded-state';
+	import FallbackImage from '../FallbackImage.svelte';
 	import Stepper from '../Stepper.svelte';
 	import type { SectionProps } from './types';
 
@@ -27,8 +28,6 @@ sanity (resolute values once resolute). The marks stack independently.
 	const read = (pid: string) => readPartner(entries.find((x) => x.key === key(pid))?.args ?? []);
 	/** "The survivors of the expedition were:" = every member whose name is not crossed off. */
 	const survivors = $derived(partners.filter((p) => !read(p.id).nameCrossed));
-	/** Members whose sheet photo failed to load; they fall back to card art. */
-	let photoFailed = $state(new Set<string>());
 
 	const maxHealth = (it: SectionItem, st: PartnerMarks) =>
 		(st.resolute ? (it.resoluteHealth ?? it.health) : it.health) ?? 0;
@@ -67,22 +66,24 @@ sanity (resolute values once resolute). The marks stack independently.
 		{@const ms = maxSanity(p, st)}
 		<div class="border-primary-200 dark:border-primary-700 flex gap-3 rounded-lg border p-3">
 			<div class="shrink-0">
-				{#if !photoFailed.has(p.id)}
-					<img
-						src={p.code ? getCardImagePath(p.code, 'square') : portraitUrl(log.db.code, p.id)}
-						alt={itemLabel(log, p.id)}
-						class="border-primary-200 dark:border-primary-700 h-30 w-30 rounded border object-cover"
-						onerror={() => (photoFailed = new Set([...photoFailed, p.id]))}
-					/>
-				{:else if card}
-					<CardScanFullSmall {card} showCardName={false} />
-				{:else}
-					<div
-						class="bg-primary-100 dark:bg-primary-800 text-primary-400 flex h-42 w-30 items-center justify-center rounded text-xs"
-					>
-						{itemLabel(log, p.id)}
-					</div>
-				{/if}
+				<!-- A member without a photo shows their card, else their name. -->
+				<FallbackImage
+					src={p.code ? getCardImagePath(p.code, 'square') : portraitUrl(log.db.code, p.id)}
+					alt={itemLabel(log, p.id)}
+					class="border-primary-200 dark:border-primary-700 h-30 w-30 rounded border object-cover"
+				>
+					{#snippet fallback()}
+						{#if card}
+							<CardScanFullSmall {card} showCardName={false} />
+						{:else}
+							<div
+								class="bg-primary-100 dark:bg-primary-800 text-primary-400 flex h-42 w-30 items-center justify-center rounded text-xs"
+							>
+								{itemLabel(log, p.id)}
+							</div>
+						{/if}
+					{/snippet}
+				</FallbackImage>
 			</div>
 			<div class="flex min-w-0 flex-1 flex-col gap-2">
 				<div class="flex items-center justify-between gap-2">

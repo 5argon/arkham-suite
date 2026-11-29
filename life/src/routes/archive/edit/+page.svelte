@@ -19,10 +19,10 @@
 	import ConfirmModal from '$lib/components/archive/ConfirmModal.svelte';
 	import SnapshotHistoryModal from '$lib/components/archive/SnapshotHistoryModal.svelte';
 	import ArchiveEditor, { type EditorTab } from '$lib/components/archive/edit/ArchiveEditor.svelte';
-	import { campaignDisplayName } from '$lib/database/archive-list';
 	import { downloadCampaignShare } from '$lib/database/campaign-share';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { findRecord, isStandaloneRecord } from '$lib/database/document';
+	import { campaignName } from '$lib/database/record-names';
 	import { listSnapshotsFor, type SnapshotMeta } from '$lib/database/snapshots';
 	import type { PageProps } from './$types';
 
@@ -34,7 +34,7 @@
 	/** Bumped when the record is replaced, to re-seed the editor. */
 	let seed = $state(0);
 
-	const snapshot = () => databaseStore.snapshotCampaign(data.id);
+	const snapshot = () => databaseStore.snapshotRecord(data.id);
 
 	onMount(() => {
 		if (page.url.searchParams.get('created') === '1') {
@@ -85,11 +85,11 @@
 		isStandalone
 			? record?.title || m.archive_standalone()
 			: record?.campaignCode
-				? campaignDisplayName(record.campaignCode)
+				? campaignName(record.campaignCode)
 				: m.archive_campaign_unspecified()
 	);
 
-	// ─── Destructive actions snapshot first, so autosave history can undo them ──
+	// ─── Changing the campaign and restoring snapshot first, so autosave history can undo them ──
 	let changeCampaignOpen = $state(false);
 	let pendingCampaign = $state<Campaign | null | undefined>(undefined);
 	async function changeCampaign() {
@@ -113,18 +113,16 @@
 		restoreId = null;
 		if (!id) return;
 		await snapshot();
-		if (await databaseStore.restoreCampaignSnapshot(id)) seed++;
+		if (await databaseStore.restoreRecordSnapshot(id)) seed++;
 	}
 
 	let confirmDeleteOpen = $state(false);
 	async function deleteRecord() {
 		confirmDeleteOpen = false;
-		await snapshot();
 		// Read before the record is gone.
 		const list = isStandalone ? '/archive/standalone' : '/archive';
-		if (isStandalone) databaseStore.removeStandalone(data.id);
-		else databaseStore.removeCampaign(data.id);
-		await databaseStore.saveNow();
+		databaseStore.removeRecord(data.id);
+		await databaseStore.persistNow();
 		leave(list);
 	}
 
@@ -183,7 +181,7 @@
 						{m.archive_standalone()}
 					</p>
 					<p class="text-base font-semibold text-black dark:text-white">
-						{headerName}{record.title && record.title !== headerName ? ` — ${record.title}` : ''}
+						{headerName}
 					</p>
 				</div>
 				<div class="flex gap-2">

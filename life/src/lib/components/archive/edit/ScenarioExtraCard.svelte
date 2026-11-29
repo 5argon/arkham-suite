@@ -6,7 +6,7 @@ while nothing is recorded (an empty form is not a form of zeros).
 -->
 <script lang="ts">
 	import type { CampaignLog } from '@5argon/arkham-campaign-data';
-	import { Button, Checkbox, Dropdown, EncounterSetIcon, FaIconType } from '@5argon/arkham-life-ui';
+	import { Button, Checkbox, Dropdown, FaIconType } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { isVersionLogInferable, scenarioReference } from '$lib/campaign/campaigns/tsk/solver';
 	import {
@@ -23,11 +23,12 @@ while nothing is recorded (an empty form is not a form of zeros).
 	import { choicesForScenario, type ScenarioChoiceDef } from '$lib/campaign/stats/scenario-extras';
 	import type { InvestigatorRef } from '$lib/campaign/utils/investigators';
 	import { resolutionLabel } from '$lib/campaign/utils/resolutions';
-	import { scenarioRepresentativeSet } from '$lib/campaign/utils/standalone-scenarios';
 	import { rewardKindLabel } from '$lib/campaign/utils/scenario-reward';
+	import { ScenarioSetIcon } from '$lib/components/profile/_primitives';
+	import { scenarioTitle } from '$lib/database/record-names';
+	import { BLANK_OPTION } from './entry-helpers';
 	import ExtraChoiceControl from './ExtraChoiceControl.svelte';
 	import NumberField from './NumberField.svelte';
-	import { scenarioTitle } from './scenario-title';
 
 	interface Props {
 		log: CampaignLog;
@@ -44,7 +45,6 @@ while nothing is recorded (an empty form is not a form of zeros).
 	const victoryDisplay = $derived(meta?.victoryDisplay ?? true);
 	const extras = $derived(readExtras(logs, scenario));
 	const touched = $derived(hasExtras(logs, scenario));
-	const iconSet = $derived(scenarioRepresentativeSet(scenario));
 	const tiers = $derived(scenarioReference(scenario));
 	const choices = $derived(withBearerLists(choicesForScenario(log, scenario)));
 	const placed = (after: ScenarioChoiceDef['after']) =>
@@ -83,10 +83,7 @@ while nothing is recorded (an empty form is not a form of zeros).
 		<Dropdown
 			{label}
 			value={extras[`tier.${kind}`] ?? ''}
-			options={[
-				{ value: '', label: '—' },
-				...options.map((o) => ({ value: o.id, label: o.label }))
-			]}
+			options={[BLANK_OPTION, ...options.map((o) => ({ value: o.id, label: o.label }))]}
 			onchange={(v) => set(`tier.${kind}`, v)}
 		/>
 	</div>
@@ -98,11 +95,9 @@ while nothing is recorded (an empty form is not a form of zeros).
 			class="flex items-center gap-2 font-medium text-black dark:text-white"
 			class:opacity-40={!touched}
 		>
-			{#if iconSet}
-				<span class="text-primary-700 dark:text-primary-300 text-xl leading-none">
-					<EncounterSetIcon encounterSet={iconSet} />
-				</span>
-			{/if}
+			<span class="text-primary-700 dark:text-primary-300 text-xl leading-none">
+				<ScenarioSetIcon scenarioId={scenario} />
+			</span>
 			{scenarioTitle(log, scenario)}
 		</p>
 		{#if touched}
@@ -145,7 +140,7 @@ while nothing is recorded (an empty form is not a form of zeros).
 				label={m.archive_extra_resolution()}
 				value={extras.resolution ?? ''}
 				options={[
-					{ value: '', label: '—' },
+					BLANK_OPTION,
 					...meta.resolutions.map((r) => ({ value: r, label: resolutionLabel(r) }))
 				]}
 				onchange={(v) => set('resolution', v)}

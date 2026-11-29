@@ -1,71 +1,25 @@
+<!-- @component Picks the player card used as a person's portrait, by search or at random. -->
 <script lang="ts">
 	import { Button, CardFormSingle, FaIconType } from '@5argon/arkham-life-ui';
-	import type { CardFormFilter } from '@5argon/arkham-life-ui';
 	import type { Card } from '@5argon/arkham-kohaku';
 
-	interface Prop {
-		/**
-		 * The currently selected card. Bindable — parent stays in sync automatically.
-		 */
-		selectedCard: Card | null;
+	import { playerCards, randomPlayerCard } from '$lib/card-data';
+	import * as m from '$lib/paraglide/messages.js';
 
-		/**
-		 * All cards available for search and randomization.
-		 */
-		cards: Card[];
-
-		/**
-		 * Optional filter applied to both the search dropdown and the randomize pool.
-		 */
-		filter?: CardFormFilter;
-
-		/**
-		 * Help text shown in a markdown modal when the label help icon is clicked.
-		 */
-		helpMd?: string;
-
-		/**
-		 * Placeholder text for the search input.
-		 */
-		placeholder?: string;
-
-		/**
-		 * Label for the field. Defaults to "Player Icon".
-		 */
-		label?: string;
-	}
-
-	let {
-		selectedCard = $bindable(),
-		cards,
-		filter,
-		helpMd,
-		placeholder = 'Start typing a card name…',
-		label = 'Player Icon'
-	}: Prop = $props();
-
-	const pool = $derived(filter ? cards.filter(filter) : cards);
-
-	function randomize() {
-		if (pool.length === 0) return;
-		selectedCard = pool[Math.floor(Math.random() * pool.length)];
-	}
+	let { selectedCard = $bindable() }: { selectedCard: Card | null } = $props();
 </script>
 
 <CardFormSingle
-	{label}
-	{cards}
-	{filter}
-	{placeholder}
-	{helpMd}
+	label={m.players_icon_label()}
+	cards={playerCards()}
+	placeholder={m.players_icon_search_placeholder()}
 	{selectedCard}
 	onSelect={(c) => (selectedCard = c)}
 />
-<!-- Always available: lets you pick an initial icon at random, not just re-roll. -->
 <div class="mt-1 mb-4">
 	<Button
 		icon={FaIconType.Reset}
-		label={selectedCard ? 'Randomize' : 'Random icon'}
-		onClick={randomize}
+		label={selectedCard ? m.players_icon_randomize() : m.players_icon_random()}
+		onClick={() => (selectedCard = randomPlayerCard())}
 	/>
 </div>

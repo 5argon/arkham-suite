@@ -11,9 +11,9 @@ import type { DatabaseDocument } from './document';
 const KEY = 'arkham-life-backup';
 
 /** Flushed edits since the last save that make the reminder insistent. */
-export const ESCALATE_CHANGES = 20;
+const ESCALATE_CHANGES = 20;
 /** Days since the last save that make the reminder insistent. */
-export const ESCALATE_DAYS = 7;
+const ESCALATE_DAYS = 7;
 
 interface Checkpoint {
 	/** ms since epoch of the last `.ahlifedb` save. */

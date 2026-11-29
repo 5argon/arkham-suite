@@ -9,12 +9,12 @@ import {
 	type TabooLists,
 	type service
 } from '@5argon/arkham-kohaku';
-import { getAllCards, resolveCardOrNull } from '$lib/card-data';
+import { cardByCode, cardXpByCode } from '$lib/card-data';
 import { deckExperience, xpRangeTier, type XpTier } from '$lib/campaign/utils/deck-experience';
 import type { DeckInvestigator, DeckRecord, DeckVersion } from '$lib/database/document';
 
 /** Investigator + meta selections of an AhdbDeck. */
-export function investigatorFromAhdbDeck(deck: AhdbDeck): DeckInvestigator {
+function investigatorFromAhdbDeck(deck: AhdbDeck): DeckInvestigator {
 	let meta: Record<string, unknown> = {};
 	try {
 		meta = JSON.parse(deck.meta ?? '{}') as Record<string, unknown>;
@@ -70,7 +70,7 @@ export function buildDeckFromVersions(
 
 /** An empty AhdbDeck, so an investigator recorded without a deck renders like a deck. */
 function blankDeckJson(investigatorCode: string): string {
-	const name = resolveCardOrNull(investigatorCode)?.name ?? investigatorCode;
+	const name = cardByCode(investigatorCode)?.name ?? investigatorCode;
 	const epoch = '1970-01-01T00:00:00Z';
 	const blank: AhdbDeck = {
 		id: `deckless-${investigatorCode}`,
@@ -128,8 +128,6 @@ export function importedVersions(
 	};
 }
 
-let xpByCode: Map<string, number> | null = null;
-
 /** Higher-level XP in a deck's latest version and its Standalone Mode tier (null tier = over the
  *  cap), or null for a deck-less entry. */
 export function standaloneDeckXp(
@@ -137,7 +135,6 @@ export function standaloneDeckXp(
 ): { total: number; tier: XpTier | null } | null {
 	const latest = [...versions].sort((a, b) => a.sequenceIndex - b.sequenceIndex).at(-1);
 	if (!latest) return null;
-	xpByCode ??= new Map(getAllCards().map((c) => [c.code, c.xp ?? 0]));
-	const total = deckExperience(latest.ahdbJson, xpByCode);
+	const total = deckExperience(latest.ahdbJson, cardXpByCode());
 	return { total, tier: xpRangeTier(total) };
 }

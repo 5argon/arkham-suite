@@ -2,18 +2,16 @@
  * The Database document and the pure operations on it. Operations mutate the passed document in
  * place (a `$state` proxy in the app, a plain object in tests) and stamp `updatedAt`.
  */
-import type { Campaign } from '@5argon/arkham-kohaku';
-import { u } from '@5argon/arkham-string';
-
 import type { CompiledProfileFile } from './compiled-profile';
 import type { ProfileCache } from './profile-cache';
+import { campaignName } from './record-names';
 import { generateUid, generateUniqueUid, normalizeUid } from './uid';
 
 /** Bumped only on a breaking change to this document's shape. */
 export const DATABASE_FORMAT_VERSION = 3;
 
 /** Portrait card for a person created without one. */
-export const DEFAULT_ICON = '01001';
+const DEFAULT_ICON = '01001';
 
 export type Difficulty = 'easy' | 'standard' | 'hard' | 'expert';
 
@@ -128,7 +126,7 @@ export type DisplayInProfile = 'default' | 'visible' | 'hidden';
 export interface CampaignRecord {
 	id: string;
 	title: string;
-	/** kohaku campaign enum, e.g. "the_night_of_the_zealot". */
+	/** kohaku `Campaign` value, e.g. "notz"; empty for an unspecified campaign. */
 	campaignCode: string;
 	difficulty: Difficulty;
 	playerCount?: PlayerCount;
@@ -209,12 +207,7 @@ export function toPlainDocument(doc: DatabaseDocument): DatabaseDocument {
 
 /** The title a new record gets for a campaign code. */
 export function defaultCampaignTitle(campaignCode: string): string {
-	if (!campaignCode) return 'Unspecified Campaign';
-	try {
-		return u.campaignName(campaignCode as Campaign);
-	} catch {
-		return campaignCode;
-	}
+	return campaignCode ? campaignName(campaignCode) : 'Unspecified Campaign';
 }
 
 export function createEmptyDatabase(owner: {
@@ -417,7 +410,7 @@ export function findCampaign(doc: DatabaseDocument, id: string): CampaignRecord 
 	return doc.campaigns.find((c) => c.id === id);
 }
 
-export function findStandalone(doc: DatabaseDocument, id: string): StandaloneRecord | undefined {
+function findStandalone(doc: DatabaseDocument, id: string): StandaloneRecord | undefined {
 	return doc.standalones.find((s) => s.id === id);
 }
 
@@ -512,16 +505,12 @@ export function createStandalone(
 	return standalone;
 }
 
-export function removeCampaign(doc: DatabaseDocument, id: string): void {
-	const before = doc.campaigns.length;
+/** Remove a campaign or standalone by id. */
+export function removeRecord(doc: DatabaseDocument, id: string): void {
+	const before = doc.campaigns.length + doc.standalones.length;
 	doc.campaigns = doc.campaigns.filter((c) => c.id !== id);
-	if (doc.campaigns.length !== before) touch(doc);
-}
-
-export function removeStandalone(doc: DatabaseDocument, id: string): void {
-	const before = doc.standalones.length;
 	doc.standalones = doc.standalones.filter((s) => s.id !== id);
-	if (doc.standalones.length !== before) touch(doc);
+	if (doc.campaigns.length + doc.standalones.length !== before) touch(doc);
 }
 
 const GENERAL_FIELDS = [
@@ -535,12 +524,12 @@ const GENERAL_FIELDS = [
 	'finishDate'
 ] as const;
 
-export type CampaignGeneralFields = Partial<Pick<CampaignRecord, (typeof GENERAL_FIELDS)[number]>>;
+export type RecordGeneralFields = Partial<Pick<CampaignRecord, (typeof GENERAL_FIELDS)[number]>>;
 
-export function updateCampaignGeneral(
+export function updateRecordGeneral(
 	doc: DatabaseDocument,
 	id: string,
-	fields: CampaignGeneralFields
+	fields: RecordGeneralFields
 ): void {
 	editRecord(doc, id, (c) => {
 		for (const key of GENERAL_FIELDS) {
@@ -580,7 +569,7 @@ function cloneEntries(entries: CampaignLogEntry[]): CampaignLogEntry[] {
 	}));
 }
 
-export function setCampaignLogs(
+export function setRecordLogs(
 	doc: DatabaseDocument,
 	id: string,
 	entries: CampaignLogEntry[]
@@ -590,7 +579,7 @@ export function setCampaignLogs(
 	});
 }
 
-export function setCampaignLinkedLogs(
+export function setRecordLinkedLogs(
 	doc: DatabaseDocument,
 	id: string,
 	entries: CampaignLogEntry[]
@@ -631,14 +620,14 @@ export function setManualAchievement(
  */
 export function addParticipant(
 	doc: DatabaseDocument,
-	campaignId: string,
+	recordId: string,
 	fields: { uid: string; name: string; iconCardCode?: string }
 ): CampaignParticipant | undefined {
 	const uid = normalizeUid(fields.uid);
 	if (!uid) return undefined;
-	const existing = findRecord(doc, campaignId)?.participants.find((p) => p.uid === uid);
+	const existing = findRecord(doc, recordId)?.participants.find((p) => p.uid === uid);
 	if (existing) return existing;
-	return editRecord(doc, campaignId, (c) => {
+	return editRecord(doc, recordId, (c) => {
 		const entry = snapshot(findPlayer(doc, uid) ?? { ...fields, uid });
 		c.participants.push(entry);
 		return entry;
@@ -648,10 +637,10 @@ export function addParticipant(
 /** A guest with no uid of their own gets a fresh one, so they never match anyone across files. */
 export function addOneOffGuest(
 	doc: DatabaseDocument,
-	campaignId: string,
+	recordId: string,
 	fields: { name: string; iconCardCode?: string }
 ): CampaignParticipant | undefined {
-	return editRecord(doc, campaignId, (c) => {
+	return editRecord(doc, recordId, (c) => {
 		const entry = snapshot({ ...fields, uid: generateUniqueUid(doc) });
 		c.participants.push(entry);
 		return entry;
@@ -661,11 +650,11 @@ export function addOneOffGuest(
 /** Edit a participant's snapshot (what a guest shows; a roster member displays live anyway). */
 export function updateParticipant(
 	doc: DatabaseDocument,
-	campaignId: string,
+	recordId: string,
 	uid: string,
 	fields: Partial<Pick<CampaignParticipant, 'name' | 'iconCardCode'>>
 ): void {
-	editRecord(doc, campaignId, (c) => {
+	editRecord(doc, recordId, (c) => {
 		const p = c.participants.find((x) => x.uid === uid);
 		if (!p) return false;
 		if (fields.name !== undefined) p.name = fields.name;
@@ -674,8 +663,8 @@ export function updateParticipant(
 }
 
 /** Remove a participant from one record; their decks there become unassigned. */
-export function removeParticipant(doc: DatabaseDocument, campaignId: string, uid: string): void {
-	editRecord(doc, campaignId, (c) => {
+export function removeParticipant(doc: DatabaseDocument, recordId: string, uid: string): void {
+	editRecord(doc, recordId, (c) => {
 		const before = c.participants.length;
 		c.participants = c.participants.filter((p) => p.uid !== uid);
 		if (c.participants.length === before) return false;
@@ -708,14 +697,14 @@ function emptyInvestigator(investigatorCode: string): DeckInvestigator {
 /** The caller extracts the investigator from the latest AhdbDeck (keeps kohaku deck parsing out). */
 export function addDeck(
 	doc: DatabaseDocument,
-	campaignId: string,
+	recordId: string,
 	deck: {
 		ownerUid?: string | null;
 		investigator: DeckInvestigator | string;
 		versions: DeckVersion[];
 	}
 ): DeckRecord | undefined {
-	return editRecord(doc, campaignId, (c) => {
+	return editRecord(doc, recordId, (c) => {
 		const ownerUid = deck.ownerUid ?? null;
 		if (ownerUid) ensureParticipant(doc, c, ownerUid);
 		const entry: DeckRecord = {
@@ -732,8 +721,8 @@ export function addDeck(
 	});
 }
 
-export function removeDeck(doc: DatabaseDocument, campaignId: string, deckId: string): void {
-	editRecord(doc, campaignId, (c) => {
+export function removeDeck(doc: DatabaseDocument, recordId: string, deckId: string): void {
+	editRecord(doc, recordId, (c) => {
 		const before = c.decks.length;
 		c.decks = c.decks.filter((d) => d.id !== deckId);
 		if (c.decks.length === before) return false;
@@ -742,11 +731,11 @@ export function removeDeck(doc: DatabaseDocument, campaignId: string, deckId: st
 
 export function assignDeckOwner(
 	doc: DatabaseDocument,
-	campaignId: string,
+	recordId: string,
 	deckId: string,
 	ownerUid: string | null
 ): void {
-	editRecord(doc, campaignId, (c) => {
+	editRecord(doc, recordId, (c) => {
 		const d = c.decks.find((x) => x.id === deckId);
 		if (!d) return false;
 		if (ownerUid) ensureParticipant(doc, c, ownerUid);
@@ -757,11 +746,11 @@ export function assignDeckOwner(
 /** `null` clears the hand. */
 export function assignDeckHand(
 	doc: DatabaseDocument,
-	campaignId: string,
+	recordId: string,
 	deckId: string,
 	hand: number | null
 ): void {
-	editRecord(doc, campaignId, (c) => {
+	editRecord(doc, recordId, (c) => {
 		const d = c.decks.find((x) => x.id === deckId);
 		if (!d) return false;
 		if (hand == null) delete d.hand;

@@ -32,7 +32,7 @@ A confirm / cancel question. Closing the modal counts as cancel.
 	<div class="text-sm text-black dark:text-white">{@render children()}</div>
 	{#snippet footer()}
 		<div class="flex justify-end gap-2">
-			<Button label={m.archive_cancel()} onClick={onCancel} />
+			<Button label={m.common_cancel()} onClick={onCancel} />
 			<Button
 				label={confirmLabel}
 				icon={danger ? FaIconType.Delete : undefined}

@@ -8,19 +8,14 @@ badges, the campaign name and the dates. `actions` renders on the right.
 	import CampaignArt from '$lib/components/campaign/CampaignArt.svelte';
 	import CampaignBadge from '$lib/components/campaign/CampaignBadge.svelte';
 	import type { Snippet } from 'svelte';
-	import * as m from '$lib/paraglide/messages.js';
-	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import {
 		distinctHands,
 		resolvePlayerCount,
 		resolveSoloType,
 		type CampaignRecord
 	} from '$lib/database/document';
-	import {
-		campaignPaletteStyle,
-		dateRangeLabel,
-		difficultyBadgeClass
-	} from '$lib/components/campaign/campaign-identity';
+	import { campaignPaletteStyle, dateRangeLabel } from '$lib/components/campaign/campaign-identity';
+	import RecordBadges from './RecordBadges.svelte';
 	import { soloLabel } from './solo-label';
 
 	interface Props {
@@ -76,34 +71,7 @@ badges, the campaign name and the dates. `actions` renders on the right.
 				<span class="min-w-0 truncate text-lg font-bold text-black dark:text-white">
 					{record.title || campaignName}
 				</span>
-				{#if record.draft}
-					<span
-						class="shrink-0 rounded bg-yellow-200 px-1.5 py-0.5 text-xs font-semibold text-yellow-900 dark:bg-yellow-700 dark:text-yellow-100"
-					>
-						{m.archive_draft_badge()}
-					</span>
-				{/if}
-				<span
-					class="shrink-0 rounded px-1.5 py-0.5 text-xs font-semibold {difficultyBadgeClass[
-						record.difficulty
-					] ?? ''}"
-				>
-					{difficultyLabel(record.difficulty)}
-				</span>
-				{#if playerCount}
-					<span
-						class="bg-primary-200 dark:bg-primary-700 text-primary-700 dark:text-primary-200 shrink-0 rounded px-1.5 py-0.5 text-xs font-semibold"
-					>
-						{playerCount}P
-					</span>
-				{/if}
-				{#if solo}
-					<span
-						class="bg-secondary-100 dark:bg-secondary-900 text-secondary-800 dark:text-secondary-200 shrink-0 rounded px-1.5 py-0.5 text-xs font-semibold"
-					>
-						{solo}
-					</span>
-				{/if}
+				<RecordBadges draft={record.draft} difficulty={record.difficulty} {playerCount} {solo} />
 			</div>
 			{#if dateLabel}
 				<p class="text-primary-500 dark:text-primary-400 text-xs">{dateLabel}</p>

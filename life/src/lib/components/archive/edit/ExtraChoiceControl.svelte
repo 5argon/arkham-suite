@@ -4,18 +4,16 @@ The input for one campaign-data Extra choice: dropdown, radio (labels may carry 
 counter, or a filtered card picker. A `cards` choice with a bearer list gets one box per investigator.
 -->
 <script lang="ts">
-	import {
-		CardFormMultiple,
-		Dropdown,
-		parseArkhamMarkup,
-		RadioButtons
-	} from '@5argon/arkham-life-ui';
+	import { safeMarkup } from '$lib/profile/markup';
+	import { CardFormMultiple, Dropdown, RadioButtons } from '@5argon/arkham-life-ui';
 	import type { CardCode } from '@5argon/arkham-kohaku';
 	import { getAllCards } from '$lib/card-data';
 	import { splitCodes } from '$lib/campaign/records/extra-fields';
+	import { unwrapLinks } from '$lib/campaign/utils/entry-text';
 	import type { ScenarioChoiceDef } from '$lib/campaign/stats/scenario-extras';
 	import type { InvestigatorRef } from '$lib/campaign/utils/investigators';
 	import { cardPoolFor } from './card-pool';
+	import { BLANK_OPTION } from './entry-helpers';
 	import InvestigatorCardPicker from './InvestigatorCardPicker.svelte';
 	import NumberField from './NumberField.svelte';
 
@@ -29,17 +27,16 @@ counter, or a filtered card picker. A `cards` choice with a bearer list gets one
 	}
 	let { choice, value, investigators, bearerValue, onChange }: Props = $props();
 
-	const blank = { value: '', label: '—' };
 	const pool = $derived(
 		choice.control === 'cards'
 			? cardPoolFor(choice.cardFilter, getAllCards(), new Set(investigators.map((i) => i.code)))
 			: []
 	);
 	/** ArkhamCards' trait markup (`[[Lead]]`) shown as the plain trait name. */
-	const label = $derived(choice.label.replace(/\[\[([^\]]+)\]\]/g, '$1'));
+	const label = $derived(unwrapLinks(choice.label));
 </script>
 
-{#snippet glyphLabel(text: string)}{@html parseArkhamMarkup(text)}{/snippet}
+{#snippet glyphLabel(text: string)}{@html safeMarkup(text)}{/snippet}
 
 {#if choice.control === 'cards' && bearerValue !== undefined}
 	<div class="max-w-md">
@@ -79,12 +76,17 @@ counter, or a filtered card picker. A `cards` choice with a bearer list gets one
 			{label}
 			selectedValue={value}
 			onChange={(v) => onChange(String(v))}
-			choices={[blank, ...choice.options]}
+			choices={[BLANK_OPTION, ...choice.options]}
 			renderLabel={glyphLabel}
 		/>
 	</div>
 {:else}
 	<div class="max-w-xs">
-		<Dropdown {label} {value} options={[blank, ...choice.options]} onchange={(v) => onChange(v)} />
+		<Dropdown
+			{label}
+			{value}
+			options={[BLANK_OPTION, ...choice.options]}
+			onchange={(v) => onChange(v)}
+		/>
 	</div>
 {/if}

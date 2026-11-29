@@ -6,6 +6,7 @@ A record's autosave history, newest first; picking one asks the page to restore 
 	import { Modal, Button, FaIconType } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import type { SnapshotMeta } from '$lib/database/snapshots';
+	import ListRow from '$lib/components/ListRow.svelte';
 
 	interface Props {
 		isOpen: boolean;
@@ -33,16 +34,14 @@ A record's autosave history, newest first; picking one asks the page to restore 
 		{:else}
 			<div class="flex flex-col gap-2">
 				{#each snapshots as s (s.id)}
-					<div
-						class="bg-primary-100 dark:bg-primary-800 flex items-center justify-between gap-3 rounded p-2"
-					>
+					<ListRow dense class="justify-between">
 						<span class="text-sm text-black dark:text-white">{fmt(s.takenAt)}</span>
 						<Button
 							label={m.archive_history_restore()}
 							icon={FaIconType.Reset}
 							onClick={() => onRestore(s.id)}
 						/>
-					</div>
+					</ListRow>
 				{/each}
 			</div>
 		{/if}

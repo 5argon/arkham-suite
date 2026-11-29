@@ -5,12 +5,13 @@ a manual one, or an Extra-inferred one without its data, gets a tick box, warnin
 prerequisite is missing. A `list` achievement has a row per item.
 -->
 <script lang="ts">
+	import { safeMarkup } from '$lib/profile/markup';
 	import type { AchievementProgress, ResolvedAchievement } from '@5argon/arkham-campaign-data';
-	import { Checkbox, FaIcon, FaIconType, Modal, parseArkhamMarkup } from '@5argon/arkham-life-ui';
+	import { Checkbox, FaIcon, FaIconType, Modal } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { manualTickKey } from '$lib/campaign/records/recorded-state';
-	import HoverTip from '$lib/components/profile/_primitives/HoverTip.svelte';
-	import { HoverTipState } from '$lib/components/profile/_primitives/hover-tip.svelte';
+	import { cleanGlyphText } from '$lib/campaign/utils/entry-text';
+	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
 
 	interface Props {
 		resolved: ResolvedAchievement;
@@ -58,15 +59,6 @@ prerequisite is missing. A `list` achievement has a row per item.
 				: m.archive_ach_tip_manual()
 	);
 	const tip = new HoverTipState();
-
-	// Strips emphasis and card links; `[token]` markers stay for parseArkhamMarkup to draw.
-	function clean(text: string): string {
-		return text
-			.replace(/<\/?[ib]>/g, '')
-			.replace(/\[\[([^\]]+)\]\]/g, '$1')
-			.replace(/\s+/g, ' ')
-			.trim();
-	}
 </script>
 
 <li class="flex gap-3">
@@ -103,7 +95,7 @@ prerequisite is missing. A `list` achievement has a row per item.
 			{/if}
 		</div>
 		<div class="text-primary-700 dark:text-primary-300 text-sm">
-			{@html parseArkhamMarkup(clean(resolved.en.text))}
+			{@html safeMarkup(cleanGlyphText(resolved.en.text))}
 		</div>
 
 		{#if isList}
@@ -175,12 +167,12 @@ prerequisite is missing. A `list` achievement has a row per item.
 		{#if conditions.length}
 			<ul class="text-primary-800 dark:text-primary-200 list-disc space-y-1 pl-5">
 				{#each conditions as c, i (i)}
-					<li>{@html parseArkhamMarkup(c)}</li>
+					<li>{@html safeMarkup(c)}</li>
 				{/each}
 			</ul>
 		{:else}
 			<p class="text-primary-800 dark:text-primary-200">
-				{@html parseArkhamMarkup(clean(resolved.en.text))}
+				{@html safeMarkup(cleanGlyphText(resolved.en.text))}
 			</p>
 		{/if}
 	</div>

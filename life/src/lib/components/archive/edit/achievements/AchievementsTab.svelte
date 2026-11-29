@@ -22,7 +22,7 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 	import { tskTrustAchievements } from '$lib/campaign/campaigns/tsk/rules';
 	import { tskTrustAchievementConditions } from '$lib/components/profile/campaigns/campaign/tsk/tsk-labels';
 	import AchievementRow from './AchievementRow.svelte';
-	import { scenarioTitle } from '../scenario-title';
+	import { scenarioTitle } from '$lib/database/record-names';
 
 	interface Props {
 		log: CampaignLog;

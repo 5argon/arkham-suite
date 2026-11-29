@@ -7,10 +7,14 @@ one at a time or a whole play group.
 	import { Button, FaIconType, Modal, SectionSeparator, UserDisplay } from '@5argon/arkham-life-ui';
 	import type { Card } from '@5argon/arkham-kohaku';
 	import * as m from '$lib/paraglide/messages.js';
-	import { resolveCardOrNull } from '$lib/card-data';
+	import { cardByCode } from '$lib/card-data';
+	import ListRow from '$lib/components/ListRow.svelte';
+	import PickButton from '$lib/components/PickButton.svelte';
+	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { allPlayers, findPlayer } from '$lib/database/document';
 	import type { ResolvedPlayer } from '$lib/database/repository';
+	import GuestChip from '../GuestChip.svelte';
 	import PlayerIdentityForm from '../PlayerIdentityForm.svelte';
 	import AddParticipantModal from './AddParticipantModal.svelte';
 
@@ -53,25 +57,29 @@ one at a time or a whole play group.
 		});
 		editGuest = null;
 	}
-</script>
 
-{#snippet guestChip(title?: string)}
-	<span
-		class="bg-primary-200 dark:bg-primary-700 text-primary-700 dark:text-primary-200 rounded px-2 py-0.5 text-xs font-semibold"
-		{title}
-	>
-		{m.archive_guest()}
-	</span>
-{/snippet}
+	const tip = new HoverTipState();
+</script>
 
 <SectionSeparator title={isStandalone ? m.archive_players_standalone() : m.archive_players()} />
 
 <div class="mb-4 flex flex-col gap-2">
 	{#each players as player (player.uid)}
-		<div class="bg-primary-100 dark:bg-primary-800 flex items-center gap-3 rounded p-3">
-			<UserDisplay username={player.name} card={resolveCardOrNull(player.iconCardCode)} size="sm" />
+		<ListRow>
+			<UserDisplay
+				username={player.name}
+				card={cardByCode(player.iconCardCode) ?? null}
+				size="sm"
+			/>
 			{#if player.isGuest}
-				{@render guestChip(m.archive_guest_help())}
+				<span
+					role="note"
+					class="inline-flex"
+					onmouseenter={(e) => tip.showText(m.archive_guest_help(), e)}
+					onmouseleave={tip.hide}
+				>
+					<GuestChip />
+				</span>
 			{/if}
 			<div class="ml-auto flex items-center gap-1">
 				{#if player.isGuest}
@@ -83,7 +91,7 @@ one at a time or a whole play group.
 							(editGuest = {
 								uid: player.uid,
 								name: player.name,
-								card: resolveCardOrNull(player.iconCardCode)
+								card: cardByCode(player.iconCardCode) ?? null
 							})}
 					/>
 				{/if}
@@ -95,7 +103,7 @@ one at a time or a whole play group.
 					onClick={() => databaseStore.removeParticipant(recordId, player.uid)}
 				/>
 			</div>
-		</div>
+		</ListRow>
 	{/each}
 </div>
 
@@ -122,10 +130,7 @@ one at a time or a whole play group.
 >
 	<div class="flex flex-col gap-2 py-2">
 		{#each playGroups as group (group.uid)}
-			<button
-				class="hover:bg-primary-100 dark:hover:bg-primary-800 flex flex-col gap-2 rounded p-2 text-left"
-				onclick={() => addPlayGroup(group.memberUids)}
-			>
+			<PickButton class="flex flex-col gap-2" onclick={() => addPlayGroup(group.memberUids)}>
 				<span class="text-primary-900 dark:text-primary-100 text-sm font-semibold"
 					>{group.name}</span
 				>
@@ -135,13 +140,13 @@ one at a time or a whole play group.
 						{#if member}
 							<UserDisplay
 								username={member.name}
-								card={resolveCardOrNull(member.iconCardCode)}
+								card={cardByCode(member.iconCardCode) ?? null}
 								size="sm"
 							/>
 						{/if}
 					{/each}
 				</div>
-			</button>
+			</PickButton>
 		{/each}
 	</div>
 </Modal>
@@ -166,9 +171,11 @@ one at a time or a whole play group.
 				bind:name={editGuest.name}
 				bind:card={editGuest.card}
 				previewFallback={m.archive_guest()}
-				submitLabel={m.archive_save()}
+				submitLabel={m.common_save()}
 				onSubmit={saveGuest}
 			/>
 		</div>
 	{/if}
 </Modal>
+
+<HoverTip {tip} />

@@ -36,14 +36,14 @@ once.
 	);
 </script>
 
-<div class="mt-4"></div>
-
-<ParticipantsPanel recordId={record.id} players={resolved.players} {isStandalone} />
-<PlayerCountPanel {record} {playerCount} />
-<DecksPanel
-	recordId={record.id}
-	{decks}
-	players={resolved.players}
-	singleDeck={isStandalone}
-	showHands={playerCount === 1 && record.multiHanded === true}
-/>
+<div class="mt-4">
+	<ParticipantsPanel recordId={record.id} players={resolved.players} {isStandalone} />
+	<PlayerCountPanel {record} {playerCount} />
+	<DecksPanel
+		recordId={record.id}
+		{decks}
+		players={resolved.players}
+		singleDeck={isStandalone}
+		showHands={playerCount === 1 && record.multiHanded === true}
+	/>
+</div>

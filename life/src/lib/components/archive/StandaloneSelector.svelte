@@ -1,12 +1,9 @@
 <!--
 @component
-Selector for a NEW Standalone Archive. Two tabs:
-  • Scenario Packs — the dedicated standalone products, as a graphic grid grouped by
-    chapter. A single-scenario pack creates immediately; a multi-scenario pack
-    (Guardians of the Abyss) opens a scenario-pick modal.
-  • From Campaign — reuses the campaign grid (CampaignSelector); clicking a campaign
-    opens a modal to pick which scenario to play in Standalone Mode.
-Emits the chosen play via `onSelect`; the parent creates the record.
+The scenario a new Standalone Archive is for, in two tabs. Scenario Packs: the standalone products
+by chapter; a pack with one scenario selects it, a pack with several (Guardians of the Abyss) asks
+which. From Campaign: the campaign grid, then which of its scenarios was played in Standalone Mode.
+`onSelect` gets the choice; the page creates the record.
 -->
 <script module lang="ts">
 	export interface StandaloneSelection {
@@ -19,13 +16,7 @@ Emits the chosen play via `onSelect`; the parent creates the record.
 </script>
 
 <script lang="ts">
-	import {
-		EncounterSetIcon,
-		GraphicButton,
-		Modal,
-		SectionSeparator,
-		Tabs
-	} from '@5argon/arkham-life-ui';
+	import { GraphicButton, Modal, SectionSeparator, Tabs } from '@5argon/arkham-life-ui';
 	import {
 		type Campaign,
 		type Product,
@@ -37,10 +28,9 @@ Emits the chosen play via `onSelect`; the parent creates the record.
 	import { ProductIcon } from '@5argon/arkham-icon';
 	import { u } from '@5argon/arkham-string';
 	import { standaloneScenarios } from '@5argon/arkham-campaign-data';
-	import {
-		campaignPlayableScenarios,
-		scenarioRepresentativeSet
-	} from '$lib/campaign/utils/standalone-scenarios';
+	import * as m from '$lib/paraglide/messages.js';
+	import { campaignPlayableScenarios } from '$lib/campaign/utils/standalone-scenarios';
+	import { ScenarioSetIcon } from '$lib/components/profile/_primitives';
 	import CampaignSelector from './CampaignSelector.svelte';
 
 	const { onSelect }: { onSelect: (selection: StandaloneSelection) => void } = $props();
@@ -53,16 +43,12 @@ Emits the chosen play via `onSelect`; the parent creates the record.
 		return packScenarioName.get(scenario) ?? scenario;
 	}
 
-	function productArt(product: Product): string {
-		return `/image/product/${product}.webp`;
-	}
-	function accentFor(product: Product): string {
-		return color.getColor(color.productToColors(product), 950, false);
-	}
+	const packSections = [
+		{ title: m.archive_chapter_one(), products: productStandaloneChapterOne },
+		{ title: m.archive_chapter_two(), products: productChapterTwoScenarioPacks }
+	].filter((section) => section.products.length > 0);
 
 	// ─── Scenario-pick modal (multi-scenario packs + campaigns) ──────────────────
-	// The pick differs only by source + catalogue code, so store those rather than a
-	// callback-in-state; `pick` builds the selection.
 	let modalOpen = $state(false);
 	let modalTitle = $state('');
 	let modalChoices = $state<{ scenario: string; name: string }[]>([]);
@@ -115,32 +101,18 @@ Emits the chosen play via `onSelect`; the parent creates the record.
 	direction="horizontal"
 	activeTabIndex={activeTab}
 	onTabChange={(i) => (activeTab = i)}
-	tabs={[{ label: 'Scenario Packs' }, { label: 'From Campaign' }]}
+	tabs={[{ label: m.archive_standalone_tab_packs() }, { label: m.archive_source_campaign() }]}
 />
 
 {#if activeTab === 0}
-	<SectionSeparator title="Chapter One" />
-	<div class="grid">
-		{#each productStandaloneChapterOne as product (product)}
-			<GraphicButton
-				text={u.productName(product)}
-				graphic={productArt(product)}
-				accentColor={accentFor(product)}
-				small
-				onClick={() => clickPack(product)}
-			>
-				<ProductIcon {product} />
-			</GraphicButton>
-		{/each}
-	</div>
-	{#if productChapterTwoScenarioPacks.length}
-		<SectionSeparator title="Chapter Two" />
-		<div class="grid">
-			{#each productChapterTwoScenarioPacks as product (product)}
+	{#each packSections as section (section.title)}
+		<SectionSeparator title={section.title} />
+		<div class="my-2 flex flex-wrap justify-center gap-1">
+			{#each section.products as product (product)}
 				<GraphicButton
 					text={u.productName(product)}
-					graphic={productArt(product)}
-					accentColor={accentFor(product)}
+					graphic={`/image/product/${product}.webp`}
+					accentColor={color.getColor(color.productToColors(product), 950, false)}
 					small
 					onClick={() => clickPack(product)}
 				>
@@ -148,41 +120,26 @@ Emits the chosen play via `onSelect`; the parent creates the record.
 				</GraphicButton>
 			{/each}
 		</div>
-	{/if}
+	{/each}
 {:else}
-	<p class="text-primary-500 mt-2 mb-2 text-sm">
-		Pick a campaign, then choose which of its scenarios you played in Standalone Mode.
-	</p>
+	<p class="text-primary-500 mt-2 mb-2 text-sm">{m.archive_standalone_pick_campaign_help()}</p>
 	<CampaignSelector showUnspecified={false} onSelect={(c) => c && clickCampaign(c)} />
 {/if}
 
 <Modal isOpen={modalOpen} onClose={() => (modalOpen = false)} title={modalTitle} maxWidth="sm">
-	<p class="text-primary-500 mb-3 text-sm">Which scenario did you play?</p>
+	<p class="text-primary-500 mb-3 text-sm">{m.archive_standalone_pick_scenario()}</p>
 	<div class="flex flex-col gap-2">
 		{#each modalChoices as choice (choice.scenario)}
-			{@const iconSet = scenarioRepresentativeSet(choice.scenario)}
 			<button
 				type="button"
 				class="border-primary-200 dark:border-primary-700 hover:bg-primary-100 dark:hover:bg-primary-800 flex items-center gap-2 rounded border px-3 py-2 text-left text-black dark:text-white"
 				onclick={() => pick(choice.scenario, choice.name)}
 			>
-				{#if iconSet}
-					<span class="text-primary-600 dark:text-primary-300 text-lg leading-none">
-						<EncounterSetIcon encounterSet={iconSet} />
-					</span>
-				{/if}
+				<span class="text-primary-600 dark:text-primary-300 text-lg leading-none">
+					<ScenarioSetIcon scenarioId={choice.scenario} />
+				</span>
 				{choice.name}
 			</button>
 		{/each}
 	</div>
 </Modal>
-
-<style>
-	.grid {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 4px;
-		margin: 8px 0;
-	}
-</style>

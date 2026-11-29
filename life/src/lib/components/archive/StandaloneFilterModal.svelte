@@ -62,7 +62,7 @@ archive holds more than one value. Selections stay drafts until Apply.
 	</div>
 
 	{#snippet footer()}
-		<div class="flex justify-end gap-2">
+		<div class="flex justify-between gap-2">
 			<Button label={m.archive_filter_clear()} icon={FaIconType.Clear} onClick={onClear} />
 			<Button label={m.archive_filter_apply()} highlighted onClick={onApply} />
 		</div>

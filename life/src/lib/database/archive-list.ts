@@ -1,15 +1,6 @@
 /** The Campaign Archive list: filter → sort → paginate. */
-import {
-	getCampaignLog,
-	outcomeSignals,
-	type RecordedCampaignState
-} from '@5argon/arkham-campaign-data';
-import type { Campaign } from '@5argon/arkham-kohaku';
-import { u } from '@5argon/arkham-string';
-
-import { resolveCardOrNull } from '$lib/card-data';
-import { playClearState, type ClearState } from '$lib/campaign/outcomes/clear-status';
-import { scenarioChoicesFromLogs } from '$lib/campaign/records/recorded-state';
+import { cardByCode } from '$lib/card-data';
+import type { ClearState } from '$lib/campaign/outcomes/clear-status';
 import { DIFFICULTY_ORDER } from '$lib/campaign/utils/difficulty';
 
 import {
@@ -23,6 +14,8 @@ import {
 	type Difficulty,
 	type SoloType
 } from './document';
+import { recordClearState } from './record-clear-state';
+import { campaignName } from './record-names';
 import { filterIn, paginate, resolvedParticipants, type ResolvedPlayer } from './repository';
 
 export interface ListCampaign {
@@ -90,30 +83,6 @@ export const EMPTY_LIST: ListResult = {
 	filterOptions: { campaigns: [], players: [], investigators: [], playerCounts: [], soloTypes: [] }
 };
 
-export function campaignDisplayName(code: string): string {
-	return code ? u.campaignName(code as Campaign) : '';
-}
-
-/** The campaign's ending from its logs (and the Extra choices some endings hinge on). */
-function campaignOutcome(c: CampaignRecord): {
-	outcome: ClearState | null;
-	reachedBestWin: boolean;
-} {
-	const log = getCampaignLog(c.campaignCode);
-	if (!log) return { outcome: null, reachedBestWin: false };
-	const recordedLogs = new Set(c.logs.filter((l) => !l.section.startsWith('__')).map((l) => l.key));
-	const state: RecordedCampaignState = {
-		recordedLogs,
-		logCounts: {},
-		recordedSectionItems: {},
-		finalChaosBag: {}
-	};
-	const outcome = playClearState(log, state, scenarioChoicesFromLogs(c.logs));
-	const reachedBestWin =
-		outcome === 'cleared' && outcomeSignals(log).bestWin.some((k) => recordedLogs.has(k));
-	return { outcome, reachedBestWin };
-}
-
 const playerCountOf = (c: CampaignRecord) =>
 	resolvePlayerCount(c.playerCount, c.participants.length);
 const soloTypeOf = (c: CampaignRecord) =>
@@ -138,9 +107,7 @@ function buildFilterOptions(doc: DatabaseDocument): FilterOptions {
 	}
 	const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
 	return {
-		campaigns: [...campaignCodes]
-			.map((code) => ({ code, name: getCampaignLog(code)?.db.name ?? code }))
-			.sort(byName),
+		campaigns: [...campaignCodes].map((code) => ({ code, name: campaignName(code) })).sort(byName),
 		players: [...playerUids]
 			.map((uid) => {
 				const r = byUid.get(uid);
@@ -148,7 +115,7 @@ function buildFilterOptions(doc: DatabaseDocument): FilterOptions {
 			})
 			.sort(byName),
 		investigators: [...invCodes]
-			.map((code) => ({ code, name: resolveCardOrNull(code)?.name ?? code }))
+			.map((code) => ({ code, name: cardByCode(code)?.name ?? code }))
 			.sort(byName),
 		playerCounts: [...counts].sort((a, b) => a - b),
 		soloTypes: (['true-solo', 'multi-handed'] as SoloType[]).filter((t) => soloTypes.has(t))
@@ -161,7 +128,7 @@ const effectiveDate = (c: CampaignRecord) => c.finishDate ?? c.startDate ?? c.cr
 const SORTS: Record<ListSort, (a: CampaignRecord, b: CampaignRecord) => number> = {
 	date: (a, b) => effectiveDate(b) - effectiveDate(a),
 	campaign: (a, b) =>
-		campaignDisplayName(a.campaignCode).localeCompare(campaignDisplayName(b.campaignCode)) ||
+		campaignName(a.campaignCode).localeCompare(campaignName(b.campaignCode)) ||
 		effectiveDate(b) - effectiveDate(a),
 	difficulty: (a, b) =>
 		DIFFICULTY_ORDER.indexOf(a.difficulty) - DIFFICULTY_ORDER.indexOf(b.difficulty)
@@ -180,13 +147,14 @@ export function listData(doc: DatabaseDocument, params: ListParams): ListResult 
 			alternateFrontCode ? [investigatorCode, alternateFrontCode] : [investigatorCode]
 		)
 	);
-	items = filterIn(items, params.outcomes, (c) => campaignOutcome(c).outcome ?? 'unknown');
+	items = filterIn(items, params.outcomes, (c) => recordClearState(c).state ?? 'unknown');
 	items = filterIn(items, params.playerCounts, playerCountOf);
 	items = filterIn(items, params.solo, soloTypeOf);
 	items.sort(SORTS[params.sort] ?? SORTS.date);
 
 	const campaigns = paginate(items, params.page, params.pageSize).map((c): ListCampaign => {
 		const { players, decks } = resolvedParticipants(doc, c);
+		const { state: outcome, reachedBestWin } = recordClearState(c);
 		return {
 			id: c.id,
 			title: c.title,
@@ -196,7 +164,8 @@ export function listData(doc: DatabaseDocument, params: ListParams): ListResult 
 			draft: c.draft,
 			startDate: c.startDate,
 			finishDate: c.finishDate,
-			...campaignOutcome(c),
+			outcome,
+			reachedBestWin,
 			soloType: soloTypeOf(c),
 			soloHands: distinctHands(c.decks),
 			players,

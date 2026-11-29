@@ -1,9 +1,7 @@
 <!--
 @component
-Reusable campaign selector grid.
-Displays an "Unspecified" button followed by three campaign sections
-(Chapter One, Return To, Chapter Two). Calls `onSelect` immediately on click.
-Optionally highlights the currently selected campaign.
+The campaigns to pick from: a grid of art buttons per chapter, and "Unspecified" above them.
+`onSelect` fires on the click.
 -->
 <script lang="ts">
 	import { Button, FaIconType, GraphicButton, SectionSeparator } from '@5argon/arkham-life-ui';
@@ -18,31 +16,26 @@ Optionally highlights the currently selected campaign.
 	import { ProductIcon } from '@5argon/arkham-icon';
 	import { u } from '@5argon/arkham-string';
 	import * as m from '$lib/paraglide/messages.js';
+	import { campaignArtUrl } from '$lib/components/campaign/campaign-identity';
 
 	interface Props {
-		/** Currently selected campaign, or `null` for unspecified. */
+		/** The highlighted campaign; `null` highlights "Unspecified". */
 		selected?: Campaign | null;
-		/** Called immediately when the user clicks a campaign or "Unspecified". */
 		onSelect: (campaign: Campaign | null) => void;
-		/** Show the "Unspecified" option (campaign creation). Off for the standalone picker. */
+		/** Offer "Unspecified" (campaign creation); off for the standalone picker. */
 		showUnspecified?: boolean;
 	}
 
-	const { selected = undefined, onSelect, showUnspecified = true }: Props = $props();
+	const { selected, onSelect, showUnspecified = true }: Props = $props();
 
-	function getCampaignImage(campaign: Campaign): string {
-		return `/image/expansion/campaign/${campaign}.webp`;
-	}
-
-	function campaignToAccentColor(campaign: Campaign): string {
-		const product = convert.campaignToProduct(campaign);
-		const palette = color.productToColors(product);
-		return color.getColor(palette, 950, false);
-	}
+	const sections = [
+		{ title: m.archive_chapter_one(), campaigns: chapterOneCampaigns },
+		{ title: m.archive_chapter_one_return(), campaigns: chapterOneReturnToCampaigns },
+		{ title: m.archive_chapter_two(), campaigns: chapterTwoSmallCampaigns }
+	];
 </script>
 
 <div>
-	<!-- Unspecified option -->
 	{#if showUnspecified}
 		<div class="mb-4">
 			<Button
@@ -54,61 +47,22 @@ Optionally highlights the currently selected campaign.
 		</div>
 	{/if}
 
-	<SectionSeparator title={m.archive_chapter_one()} />
-	<div class="campaign-grid">
-		{#each chapterOneCampaigns as campaign (campaign)}
-			<GraphicButton
-				text={u.campaignName(campaign)}
-				graphic={getCampaignImage(campaign)}
-				accentColor={campaignToAccentColor(campaign)}
-				small
-				active={selected === campaign ? true : undefined}
-				onClick={() => onSelect(campaign)}
-			>
-				<ProductIcon product={convert.campaignToProduct(campaign)} />
-			</GraphicButton>
-		{/each}
-	</div>
-
-	<SectionSeparator title={m.archive_chapter_one_return()} />
-	<div class="campaign-grid">
-		{#each chapterOneReturnToCampaigns as campaign (campaign)}
-			<GraphicButton
-				text={u.campaignName(campaign)}
-				graphic={getCampaignImage(campaign)}
-				accentColor={campaignToAccentColor(campaign)}
-				small
-				active={selected === campaign ? true : undefined}
-				onClick={() => onSelect(campaign)}
-			>
-				<ProductIcon product={convert.campaignToProduct(campaign)} />
-			</GraphicButton>
-		{/each}
-	</div>
-
-	<SectionSeparator title={m.archive_chapter_two()} />
-	<div class="campaign-grid">
-		{#each chapterTwoSmallCampaigns as campaign (campaign)}
-			<GraphicButton
-				text={u.campaignName(campaign)}
-				graphic={getCampaignImage(campaign)}
-				accentColor={campaignToAccentColor(campaign)}
-				small
-				active={selected === campaign ? true : undefined}
-				onClick={() => onSelect(campaign)}
-			>
-				<ProductIcon product={convert.campaignToProduct(campaign)} />
-			</GraphicButton>
-		{/each}
-	</div>
+	{#each sections as section (section.title)}
+		<SectionSeparator title={section.title} />
+		<div class="my-2 flex flex-wrap justify-center gap-1">
+			{#each section.campaigns as campaign (campaign)}
+				{@const product = convert.campaignToProduct(campaign)}
+				<GraphicButton
+					text={u.campaignName(campaign)}
+					graphic={campaignArtUrl(campaign)}
+					accentColor={color.getColor(color.productToColors(product), 950, false)}
+					small
+					active={selected === campaign ? true : undefined}
+					onClick={() => onSelect(campaign)}
+				>
+					<ProductIcon {product} />
+				</GraphicButton>
+			{/each}
+		</div>
+	{/each}
 </div>
-
-<style>
-	.campaign-grid {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 4px;
-		margin: 8px 0;
-	}
-</style>

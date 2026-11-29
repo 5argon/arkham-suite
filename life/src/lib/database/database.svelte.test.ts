@@ -21,7 +21,12 @@ function fakeAdapter(stored: unknown): PersistenceAdapter & { saved: DatabaseDoc
 	};
 }
 
-const flush = () => new Promise((r) => setTimeout(r, 350)); // past RECOMPUTE_DEBOUNCE_MS
+/** Waits for the debounced cache rebuild, which yields a task per subject. */
+async function cacheBuilt(store: DatabaseStore): Promise<void> {
+	for (let waited = 0; !store.doc?.profileCache && waited < 5000; waited += 50) {
+		await new Promise((r) => setTimeout(r, 50));
+	}
+}
 
 describe('DatabaseStore.init', () => {
 	it('loads and validates a current-format database, warming its cache', async () => {
@@ -33,7 +38,7 @@ describe('DatabaseStore.init', () => {
 		expect(store.doc?.formatVersion).toBe(DATABASE_FORMAT_VERSION);
 		expect(store.doc?.playGroups).toEqual([]);
 
-		await flush();
+		await cacheBuilt(store);
 		expect(store.doc?.profileCache).toBeTruthy();
 	});
 
@@ -77,11 +82,11 @@ describe('change counting', () => {
 
 		const c = store.createCampaign({ campaignCode: 'x', title: 'T' })!;
 		for (const title of ['T', 'Ti', 'Tit', 'Titl', 'Title'])
-			store.updateCampaignGeneral(c.id, { title });
-		await store.saveNow();
+			store.updateRecordGeneral(c.id, { title });
+		await store.persistNow();
 		expect(saveStatus.changes).toBe(1);
 
-		await store.saveNow();
+		await store.persistNow();
 		expect(saveStatus.changes).toBe(1);
 	});
 });

@@ -3,7 +3,7 @@ import { getLocale, baseLocale } from '$lib/paraglide/runtime.js';
 
 /**
  * The in-app documentation system. Docs are markdown files compiled to Svelte components by mdsvex
- * (see svelte.config.js), organized folder-per-doc under `src/lib/docs/` and addressed by a string
+ * (see vite.config.ts), organized folder-per-doc under `src/lib/docs/` and addressed by a string
  * path (e.g. `"widget/tsk/dead-heat"`). Each folder holds per-locale files (`en.md`, `th.md`, …)
  * and any co-located images. Resolve + render with `<Doc path="..." />` (Doc.svelte).
  */

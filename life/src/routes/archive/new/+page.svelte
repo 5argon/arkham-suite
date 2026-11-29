@@ -8,11 +8,9 @@
 	import { defaultCampaignTitle } from '$lib/database/document';
 	import CampaignSelector from '$lib/components/archive/CampaignSelector.svelte';
 
-	let selectedCampaign = $state<Campaign | null | undefined>(undefined);
 	let submitting = $state(false);
 
 	async function handleSelect(campaign: Campaign | null) {
-		selectedCampaign = campaign;
 		submitting = true;
 
 		await ensureDatabaseLoaded();
@@ -39,6 +37,6 @@
 	{#if submitting}
 		<p class="text-primary-500 dark:text-primary-400 text-sm">…</p>
 	{:else}
-		<CampaignSelector selected={selectedCampaign} onSelect={handleSelect} />
+		<CampaignSelector onSelect={handleSelect} />
 	{/if}
 </MarginFull>

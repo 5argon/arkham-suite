@@ -5,7 +5,7 @@ add them; an entry with a count, text or `#name#` asks for it first.
 -->
 <script lang="ts">
 	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
-	import { sectionEntries, type ResolvedLogEntry } from '@5argon/arkham-campaign-data';
+	import type { ResolvedLogEntry } from '@5argon/arkham-campaign-data';
 	import {
 		Button,
 		CardFormSingle,
@@ -15,9 +15,9 @@ add them; an entry with a count, text or `#name#` asks for it first.
 		SearchableDropdown,
 		TextInput
 	} from '@5argon/arkham-life-ui';
-	import { card } from '@5argon/arkham-kohaku';
 	import * as m from '$lib/paraglide/messages.js';
-	import { getAllCards, resolveCardOrNull } from '$lib/card-data';
+	import { cardByCode, getAllCards, playerCards } from '$lib/card-data';
+	import ListRow from '$lib/components/ListRow.svelte';
 	import { itemLabel, portraitUrl } from '$lib/campaign/records/campaign-log-source';
 	import {
 		CROSSED_MARK,
@@ -26,7 +26,9 @@ add them; an entry with a count, text or `#name#` asks for it first.
 		makeEntry,
 		type LocalLog
 	} from '$lib/campaign/records/recorded-state';
+	import { BLANK_OPTION, visibleEntries } from '../entry-helpers';
 	import EntryText from '../EntryText.svelte';
+	import FallbackImage from '../FallbackImage.svelte';
 	import { cardPoolFor } from '../card-pool';
 	import type { RosterSectionProps } from './types';
 
@@ -46,10 +48,7 @@ add them; an entry with a count, text or `#name#` asks for it first.
 		extraSource
 	}: Props = $props();
 
-	const available = $derived([
-		...sectionEntries(log, section.id).filter((e) => !e.def.hidden),
-		...extraEntries
-	]);
+	const available = $derived([...visibleEntries(log, section.id), ...extraEntries]);
 	const byKey = $derived(new Map(available.map((e) => [e.key, e])));
 	const recordedKeys = $derived(new Set(entries.map((e) => e.key)));
 	/** A plain note leaves the dropdown once recorded; a `repeatable` one (its identity is the card +
@@ -64,13 +63,10 @@ add them; an entry with a count, text or `#name#` asks for it first.
 		(partnerSection?.items ?? []).map((it) => ({ value: it.id, label: itemLabel(log, it.id) }))
 	);
 	const rosterCodes = $derived(new Set(investigators.map((i) => i.code)));
-	const uniquePlayerCards = getAllCards()
-		.filter(card.playerCardsNonCampaignFilter)
-		.filter((c) => c.unique === true);
+	const uniquePlayerCards = playerCards().filter((c) => c.unique === true);
 
 	/** Card-code-keyed sections (TCU Missing Persons) show the sheet portrait when there is one. */
 	const hasPortrait = $derived(/^\d{5}$/.test(section.id));
-	let photoFailed = $state(false);
 
 	// ─── An entry that needs a value before it is added ─────────────────────────
 	let pending = $state<ResolvedLogEntry | null>(null);
@@ -142,7 +138,7 @@ add them; an entry with a count, text or `#name#` asks for it first.
 		if (num !== undefined) text = text.replace(/#X#/g, String(num));
 		const name = entry.args.find((a) => a.type === 'string' && a.value !== CROSSED_MARK)?.value;
 		if (name) {
-			const label = partnerSection ? itemLabel(log, name) : (resolveCardOrNull(name)?.name ?? name);
+			const label = partnerSection ? itemLabel(log, name) : (cardByCode(name)?.name ?? name);
 			text = text.replace(/#name#/gi, label);
 		}
 		return text;
@@ -152,12 +148,10 @@ add them; an entry with a count, text or `#name#` asks for it first.
 </script>
 
 <div class="space-y-2">
-	{#if hasPortrait && !photoFailed}
-		<img
+	{#if hasPortrait}
+		<FallbackImage
 			src={portraitUrl(log.db.code, section.id)}
-			alt=""
 			class="border-primary-200 dark:border-primary-700 h-28 w-24 rounded border object-cover"
-			onerror={() => (photoFailed = true)}
 		/>
 	{/if}
 	<SearchableDropdown
@@ -181,14 +175,14 @@ add them; an entry with a count, text or `#name#` asks for it first.
 					label={m.archive_logs_search_card()}
 					placeholder={m.archive_logs_search_card_placeholder()}
 					cards={pendingCardPool}
-					selectedCard={pendingValue ? resolveCardOrNull(pendingValue) : null}
+					selectedCard={pendingValue ? (cardByCode(pendingValue) ?? null) : null}
 					onSelect={(c) => (pendingValue = c.code)}
 				/>
 			{:else if pendingType === 'name'}
 				<Dropdown
 					label={m.archive_logs_choose_name()}
 					value={pendingValue}
-					options={[{ value: '', label: '—' }, ...nameChoices]}
+					options={[BLANK_OPTION, ...nameChoices]}
 					onchange={(v) => (pendingValue = v)}
 				/>
 			{:else}
@@ -219,9 +213,7 @@ add them; an entry with a count, text or `#name#` asks for it first.
 				{@const resolved = byKey.get(entry.key)}
 				{@const crossed = hasCrossedMark(entry.args)}
 				{@const source = extraSource?.get(entry.key)}
-				<div
-					class="bg-primary-100 dark:bg-primary-800 flex items-center justify-between gap-2 rounded p-3"
-				>
+				<ListRow>
 					<div class="flex min-w-0 flex-1 items-center gap-2">
 						{#if source}
 							<span
@@ -278,7 +270,7 @@ add them; an entry with a count, text or `#name#` asks for it first.
 							onClick={() => onChange(entries.filter((e) => e !== entry))}
 						/>
 					</div>
-				</div>
+				</ListRow>
 			{/each}
 		</div>
 	{/if}

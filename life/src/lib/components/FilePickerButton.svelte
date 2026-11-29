@@ -2,20 +2,15 @@
 	import { Button, FaIconType } from '@5argon/arkham-life-ui';
 
 	interface Props {
-		label?: string;
-		accept?: string;
+		label: string;
+		/** The file input's `accept` list. */
+		accept: string;
 		disabled?: boolean;
 		highlighted?: boolean;
 		onFile: (file: File) => void;
 	}
 
-	let {
-		label = 'Choose a file…',
-		accept = '.ahlifedb,.ahlifecam,.ahlifepro,.arkhamlife,.json,application/gzip,application/json',
-		disabled = false,
-		highlighted = false,
-		onFile
-	}: Props = $props();
+	let { label, accept, disabled = false, highlighted = false, onFile }: Props = $props();
 
 	let input = $state<HTMLInputElement | undefined>();
 
