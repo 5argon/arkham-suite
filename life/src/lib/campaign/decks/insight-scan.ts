@@ -185,21 +185,28 @@ function topDecks(decks: DeckTopEntry[]): DeckTopEntry[] {
 	return [...decks].sort((a, b) => b.total - a.total || b.count - a.count).slice(0, TOP_DECKS);
 }
 
+/** A customizable card across decks as the scan leaves it. An option's unlocks still name their
+ *  campaign: the date that orders them is not a deck input, so it joins at assembly. */
+export interface CustomizableScan {
+	/** Level → decks that reached it. */
+	levels: Record<string, number>;
+	/** Option index → every deck that unlocked it, in scan order. */
+	options: Record<string, { inv: CardCode; campaignId: string }[]>;
+}
+
 /**
  * Customizable cards: each deck's max-ticked state per card (level 0 when included but never
- * customized), and per option its activation count plus the three most recent investigators.
+ * customized), and per option the decks that unlocked it.
  */
 export function customizableAccumulator() {
 	const optionXp = customizableOptionXp();
-	const usage: CustomizableUsage = {};
-	/** `${code}#${optionIndex}` → each activation's investigator and campaign date. */
-	const events = new Map<string, { inv: CardCode; date: number }[]>();
+	const usage: Record<CardCode, CustomizableScan> = {};
 	return {
 		add(
 			investigatorCode: CardCode,
 			versions: DeckVersionSlots[],
 			inPlay: Set<CardCode>,
-			date: number
+			campaignId: string
 		): void {
 			const maxTicked = new Map<CardCode, { total: number; opts: Record<number, number> }>();
 			for (const v of versions) {
@@ -219,23 +226,33 @@ export function customizableAccumulator() {
 				u.levels[level] = (u.levels[level] ?? 0) + 1;
 				for (const [idx, checked] of Object.entries(ticked?.opts ?? {})) {
 					if (checked < (xp[Number(idx)] ?? Infinity)) continue;
-					const key = `${code}#${idx}`;
-					const list = events.get(key) ?? [];
-					list.push({ inv: investigatorCode, date });
-					events.set(key, list);
+					(u.options[idx] ??= []).push({ inv: investigatorCode, campaignId });
 				}
 			}
 		},
-		result(): CustomizableUsage {
-			for (const [key, list] of events) {
-				const hash = key.indexOf('#');
-				const u = usage[key.slice(0, hash)];
-				if (!u) continue;
-				list.sort((a, b) => b.date - a.date);
-				const recent = [...new Set(list.map((e) => e.inv))].slice(0, 3);
-				u.options[key.slice(hash + 1)] = { count: list.length, recent };
-			}
-			return usage;
-		}
+		result: (): Record<CardCode, CustomizableScan> => usage
 	};
+}
+
+/** Each option's unlock count and its three most recent investigators, by the play dates of the
+ *  campaigns the decks were in; an undated play counts as the oldest. */
+export function customizableUsage(
+	scan: Record<CardCode, CustomizableScan>,
+	playDates: Record<string, number | null>
+): CustomizableUsage {
+	const out: CustomizableUsage = {};
+	for (const [code, card] of Object.entries(scan)) {
+		const options: CustomizableUsage[CardCode]['options'] = {};
+		for (const [idx, unlocks] of Object.entries(card.options)) {
+			const newestFirst = [...unlocks].sort(
+				(a, b) => (playDates[b.campaignId] ?? 0) - (playDates[a.campaignId] ?? 0)
+			);
+			options[idx] = {
+				count: unlocks.length,
+				recent: [...new Set(newestFirst.map((e) => e.inv))].slice(0, 3)
+			};
+		}
+		out[code] = { levels: card.levels, options };
+	}
+	return out;
 }

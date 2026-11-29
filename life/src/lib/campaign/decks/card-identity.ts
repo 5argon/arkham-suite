@@ -11,7 +11,6 @@ import {
 	type CardCode
 } from '@5argon/arkham-kohaku';
 import { cardByCode, getAllCards } from '$lib/card-data';
-import cardsData from '$lib/data/cards.json';
 
 /** The card classes, in display order. */
 export const PLAYER_CLASSES: readonly string[] = Object.values(CardClass);
@@ -47,23 +46,17 @@ const PRINTING_RANK: Partial<Record<Product, number>> = {
 };
 const printingRank = (c: Card): number => PRINTING_RANK[c.product] ?? 1;
 
-/** The card data names the printing a reprint duplicates. The resolved cards don't carry the link,
- *  so it is read from the bundled data. */
-const DUPLICATE_OF = new Map<CardCode, CardCode>(
-	(cardsData as unknown as { code: CardCode; duplicate_of?: CardCode }[]).flatMap((c) =>
-		c.duplicate_of ? [[c.code, c.duplicate_of] as const] : []
-	)
-);
-
 /** The first printing at the end of a card's chain of duplicates. */
-function firstPrinting(code: CardCode): CardCode {
-	const seen = new Set<CardCode>();
-	let at = code;
-	for (let next = DUPLICATE_OF.get(at); next && !seen.has(next); next = DUPLICATE_OF.get(at)) {
-		seen.add(at);
+function firstPrinting(card: Card): CardCode {
+	const seen = new Set<CardCode>([card.code]);
+	let at = card;
+	while (at.duplicateOf && !seen.has(at.duplicateOf)) {
+		const next = cardByCode(at.duplicateOf);
+		if (!next) return at.duplicateOf;
+		seen.add(next.code);
 		at = next;
 	}
-	return at;
+	return at.code;
 }
 
 let _canon: Map<CardCode, CardCode> | null = null;
@@ -74,7 +67,7 @@ function canonMaps(): { canon: Map<CardCode, CardCode>; printings: Map<CardCode,
 	for (const c of getAllCards()) {
 		// Investigators have an identity of their own (canonInvestigator).
 		if (c.cardType === CardType.Investigator) continue;
-		const first = firstPrinting(c.code);
+		const first = firstPrinting(c);
 		const group = groups.get(first);
 		if (group) group.push(c);
 		else groups.set(first, [c]);

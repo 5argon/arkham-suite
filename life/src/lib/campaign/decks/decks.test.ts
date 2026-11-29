@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { cardByCode } from '$lib/card-data';
+import { cardByCode, getAllCards } from '$lib/card-data';
+import cardsData from '$lib/data/cards.json';
 import { Product, Slot } from '@5argon/arkham-kohaku';
 import type {
 	CardStat,
@@ -84,6 +85,16 @@ describe('card identity', () => {
 		expect(hasCorePrinting('04236')).toBe(false);
 	});
 
+	it('the resolved cards carry every duplicate link of the bundled data', () => {
+		const linked = (cardsData as unknown as { code: string; duplicate_of?: string }[]).filter(
+			(c) => c.duplicate_of
+		);
+		expect(linked.length).toBeGreaterThan(100);
+		for (const raw of linked)
+			expect(cardByCode(raw.code)?.duplicateOf, raw.code).toBe(raw.duplicate_of);
+		expect(getAllCards().filter((c) => c.duplicateOf)).toHaveLength(linked.length);
+	});
+
 	it('lists each investigator once', () => {
 		const names = investigatorIdentities().map((c) => c.name);
 		expect(new Set(names).size).toBe(names.length);
@@ -111,6 +122,9 @@ describe('card roles', () => {
 	it('tags themes', () => {
 		expect(cardTags('01020').has('melee')).toBe(true);
 		expect(cardTags('02234').has('lowMoney')).toBe(true); // Dark Horse
+		// The card a deck takes, not the card bonded to it: Hallowed Mirror, not Soothing Melody.
+		expect(cardTags('05313').has('bonded')).toBe(true);
+		expect(cardTags('05314').has('bonded')).toBe(false);
 	});
 });
 

@@ -176,7 +176,8 @@ const RULES = {
 	search: has(/search (your|the|their|any|an investigator's|his or her)[^.]*deck/),
 	charges: has(/uses \((\d+|x) charges?\)/),
 	myriad: has(/myriad\./),
-	bonded: (c) => !!c.bonded_cards || !!c.bonded_to,
+	// The card a player puts in a deck: a bonded card names it, and is never in a deck itself.
+	bonded: (c) => !c.bonded_to && bondedParents.has(c.name),
 	customizable: (c) => !!c.customization_options,
 	firearm: trait('firearm'),
 	melee: trait('melee'),
@@ -190,6 +191,8 @@ const RULES = {
 };
 
 const printed = readPack(PACK_DIR);
+/** The names of the cards that bring bonded cards with them. */
+const bondedParents = new Set(printed.flatMap((c) => (c.bonded_to ? [c.bonded_to] : [])));
 const byCode = new Map(printed.map((c) => [c.code, c]));
 // A reprint lists only what differs from the printing it duplicates.
 const cards = printed.map((c) => (c.duplicate_of ? { ...byCode.get(c.duplicate_of), ...c } : c));
