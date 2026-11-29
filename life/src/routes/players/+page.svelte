@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-	import { goto } from '$app/navigation';
 	import {
 		BackButton,
 		BorderedContainer,
@@ -18,24 +16,14 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import { cardByCode, randomPlayerCard } from '$lib/card-data';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import { ensureDatabaseLoaded } from '$lib/database/bootstrap';
 	import { allPlayers, type LocalPlayer } from '$lib/database/document';
+	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 	import ListRow from '$lib/components/ListRow.svelte';
-	import ConfirmModal from '$lib/components/archive/ConfirmModal.svelte';
-	import PlayerIdentityForm from '$lib/components/archive/PlayerIdentityForm.svelte';
+	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
+	import PlayerIdentityForm from '$lib/components/PlayerIdentityForm.svelte';
 	import PlayGroupModal, { type PlayGroupDraft } from './PlayGroupModal.svelte';
 
 	const toast = getToastContext();
-
-	let ready = $state(false);
-	onMount(async () => {
-		await ensureDatabaseLoaded();
-		if (!databaseStore.hasDatabase) {
-			goto('/new');
-			return;
-		}
-		ready = true;
-	});
 
 	const owner = $derived(databaseStore.doc?.owner ?? null);
 	const subPlayers = $derived(databaseStore.doc?.players ?? []);
@@ -118,93 +106,97 @@
 
 	<PageLead title={m.players_title()} description={m.players_description()} />
 
-	{#if ready && owner}
-		<SectionSeparator title={m.players_you()} />
-		<BorderedContainer>
-			<div class="flex flex-wrap items-center gap-4 p-4">
-				<UserDisplay username={owner.name} card={cardByCode(owner.iconCardCode) ?? null} />
-				<div class="flex flex-col">
-					<span class="text-primary-500 dark:text-primary-400 text-xs">{m.players_your_uid()}</span>
-					<span class="font-mono text-lg text-black dark:text-white">{owner.uid}</span>
-				</div>
-				<div class="ml-auto flex gap-2">
-					<Button
-						label={m.players_view_profile()}
-						icon={FaIconType.ExternalLink}
-						onClick={`/p/private/${owner.uid}`}
-					/>
-					<Button
-						label={m.players_copy_uid()}
-						icon={FaIconType.Export}
-						onClick={() => copyUid(owner.uid)}
-					/>
-					<Button
-						label={m.players_edit()}
-						icon={FaIconType.Edit}
-						onClick={() => editPlayer(owner)}
-					/>
-				</div>
-			</div>
-		</BorderedContainer>
-		<HelpParagraph>{m.players_you_help()}</HelpParagraph>
-
-		<SectionSeparator title={m.players_others()} />
-		<HelpParagraph>{m.players_others_help()}</HelpParagraph>
-
-		<div class="mb-4 flex flex-col gap-2">
-			{#each subPlayers as p (p.uid)}
-				<ListRow wrap>
-					<UserDisplay username={p.name} card={cardByCode(p.iconCardCode) ?? null} size="sm" />
-					<span class="font-mono text-sm text-black dark:text-white">{p.uid}</span>
-					{@render rowActions(
-						p.uid,
-						() => editPlayer(p),
-						() => (removeTarget = p)
-					)}
-				</ListRow>
-			{:else}
-				<p class="text-primary-500 dark:text-primary-400 text-sm">{m.players_others_empty()}</p>
-			{/each}
-		</div>
-
-		<Button
-			label={m.players_add()}
-			icon={FaIconType.Add}
-			onClick={() => (identity = { uid: null, name: '', card: randomPlayerCard() })}
-		/>
-
-		<SectionSeparator title={m.players_groups()} />
-		<HelpParagraph>{m.players_groups_help()}</HelpParagraph>
-
-		<div class="mb-4 flex flex-col gap-2">
-			{#each playGroups as g (g.uid)}
-				<ListRow wrap>
+	<DatabaseGate>
+		{#if owner}
+			<SectionSeparator title={m.players_you()} />
+			<BorderedContainer>
+				<div class="flex flex-wrap items-center gap-4 p-4">
+					<UserDisplay username={owner.name} card={cardByCode(owner.iconCardCode) ?? null} />
 					<div class="flex flex-col">
-						<span class="text-base font-semibold text-black dark:text-white">{g.name}</span>
-						<span class="font-mono text-sm text-black dark:text-white">{g.uid}</span>
-						<span class="text-primary-500 dark:text-primary-400 text-xs">
-							{g.memberUids.length
-								? g.memberUids.map(memberName).join(', ')
-								: m.players_group_no_members()}
-						</span>
+						<span class="text-primary-500 dark:text-primary-400 text-xs"
+							>{m.players_your_uid()}</span
+						>
+						<span class="font-mono text-lg text-black dark:text-white">{owner.uid}</span>
 					</div>
-					{@render rowActions(
-						g.uid,
-						() => (groupDraft = { uid: g.uid, name: g.name, memberUids: [...g.memberUids] }),
-						() => (removeGroupTarget = g)
-					)}
-				</ListRow>
-			{:else}
-				<p class="text-primary-500 dark:text-primary-400 text-sm">{m.players_groups_empty()}</p>
-			{/each}
-		</div>
+					<div class="ml-auto flex gap-2">
+						<Button
+							label={m.players_view_profile()}
+							icon={FaIconType.ExternalLink}
+							onClick={`/p/private/${owner.uid}`}
+						/>
+						<Button
+							label={m.players_copy_uid()}
+							icon={FaIconType.Export}
+							onClick={() => copyUid(owner.uid)}
+						/>
+						<Button
+							label={m.players_edit()}
+							icon={FaIconType.Edit}
+							onClick={() => editPlayer(owner)}
+						/>
+					</div>
+				</div>
+			</BorderedContainer>
+			<HelpParagraph>{m.players_you_help()}</HelpParagraph>
 
-		<Button
-			label={m.players_group_create()}
-			icon={FaIconType.Add}
-			onClick={() => (groupDraft = { uid: null, name: '', memberUids: [] })}
-		/>
-	{/if}
+			<SectionSeparator title={m.players_others()} />
+			<HelpParagraph>{m.players_others_help()}</HelpParagraph>
+
+			<div class="mb-4 flex flex-col gap-2">
+				{#each subPlayers as p (p.uid)}
+					<ListRow wrap>
+						<UserDisplay username={p.name} card={cardByCode(p.iconCardCode) ?? null} size="sm" />
+						<span class="font-mono text-sm text-black dark:text-white">{p.uid}</span>
+						{@render rowActions(
+							p.uid,
+							() => editPlayer(p),
+							() => (removeTarget = p)
+						)}
+					</ListRow>
+				{:else}
+					<p class="text-primary-500 dark:text-primary-400 text-sm">{m.players_others_empty()}</p>
+				{/each}
+			</div>
+
+			<Button
+				label={m.players_add()}
+				icon={FaIconType.Add}
+				onClick={() => (identity = { uid: null, name: '', card: randomPlayerCard() })}
+			/>
+
+			<SectionSeparator title={m.players_groups()} />
+			<HelpParagraph>{m.players_groups_help()}</HelpParagraph>
+
+			<div class="mb-4 flex flex-col gap-2">
+				{#each playGroups as g (g.uid)}
+					<ListRow wrap>
+						<div class="flex flex-col">
+							<span class="text-base font-semibold text-black dark:text-white">{g.name}</span>
+							<span class="font-mono text-sm text-black dark:text-white">{g.uid}</span>
+							<span class="text-primary-500 dark:text-primary-400 text-xs">
+								{g.memberUids.length
+									? g.memberUids.map(memberName).join(', ')
+									: m.players_group_no_members()}
+							</span>
+						</div>
+						{@render rowActions(
+							g.uid,
+							() => (groupDraft = { uid: g.uid, name: g.name, memberUids: [...g.memberUids] }),
+							() => (removeGroupTarget = g)
+						)}
+					</ListRow>
+				{:else}
+					<p class="text-primary-500 dark:text-primary-400 text-sm">{m.players_groups_empty()}</p>
+				{/each}
+			</div>
+
+			<Button
+				label={m.players_group_create()}
+				icon={FaIconType.Add}
+				onClick={() => (groupDraft = { uid: null, name: '', memberUids: [] })}
+			/>
+		{/if}
+	</DatabaseGate>
 </MarginFull>
 
 <Modal

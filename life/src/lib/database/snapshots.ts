@@ -4,8 +4,8 @@
  * record's history goes when the record is removed, and all of it when the database is deleted or
  * replaced.
  */
-import * as pako from 'pako';
 import type { CampaignRecord } from './document';
+import { gunzipJsonText, gzipJsonText } from './file-format';
 import { hasIndexedDb, openDb, SNAPSHOT_STORE, tx } from './idb';
 
 const SNAPSHOTS_PER_RECORD = 10;
@@ -53,7 +53,7 @@ export async function recordSnapshot(campaign: CampaignRecord): Promise<void> {
 			campaignTitle: campaign.title,
 			takenAt: Date.now(),
 			recordUpdatedAt: campaign.updatedAt,
-			gz: pako.gzip(JSON.stringify(campaign))
+			gz: gzipJsonText(JSON.stringify(campaign))
 		};
 		await tx(db, SNAPSHOT_STORE, 'readwrite', (s) => s.put(record));
 		for (const stale of existing.slice(SNAPSHOTS_PER_RECORD - 1)) {
@@ -76,7 +76,7 @@ export async function loadSnapshotRecord(id: string): Promise<CampaignRecord | n
 		const rec = await tx<SnapshotRecord | undefined>(db, SNAPSHOT_STORE, 'readonly', (s) =>
 			s.get(id)
 		);
-		return rec ? (JSON.parse(pako.ungzip(rec.gz, { toText: true })) as CampaignRecord) : null;
+		return rec ? (JSON.parse(gunzipJsonText(rec.gz)) as CampaignRecord) : null;
 	});
 }
 

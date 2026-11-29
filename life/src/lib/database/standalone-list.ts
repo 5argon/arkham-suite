@@ -5,9 +5,17 @@ import { standaloneVerdict, type StandaloneVerdict } from '$lib/campaign/outcome
 import { RESERVED, firstString } from '$lib/campaign/records/recorded-state';
 import { DIFFICULTY_ORDER } from '$lib/campaign/utils/difficulty';
 
-import type { DatabaseDocument, Difficulty, StandaloneRecord } from './document';
+import {
+	distinctHands,
+	resolvePlayerCount,
+	resolveSoloType,
+	type DatabaseDocument,
+	type Difficulty,
+	type SoloType,
+	type StandaloneRecord
+} from './document';
 import { scenarioTitle } from './record-names';
-import { filterIn, paginate } from './repository';
+import { effectiveDate, filterIn, paginate } from './repository';
 
 export interface ListStandalone {
 	id: string;
@@ -16,6 +24,12 @@ export interface ListStandalone {
 	scenarioName: string;
 	source: StandaloneRecord['source'];
 	difficulty: Difficulty;
+	/** Resolved head count, or null when unspecified. */
+	playerCount: number | null;
+	draft: boolean;
+	soloType: SoloType | null;
+	/** Distinct deck hands, for "Solo X-Handed". */
+	soloHands: number;
 	finishDate: number | null;
 	/** null = no resolution recorded. */
 	verdict: StandaloneVerdict | null;
@@ -50,13 +64,6 @@ export interface StandaloneListResult {
 	filterOptions: StandaloneFilterOptions;
 }
 
-export const EMPTY_STANDALONE_LIST: StandaloneListResult = {
-	items: [],
-	totalCount: 0,
-	filteredIds: [],
-	filterOptions: { sources: [], difficulties: [], verdicts: [] }
-};
-
 function toListItem(s: StandaloneRecord): ListStandalone {
 	const resolution = s.logs.find(
 		(l) => l.section === RESERVED.scenarioResolution && l.key === s.scenario
@@ -69,6 +76,10 @@ function toListItem(s: StandaloneRecord): ListStandalone {
 		scenarioName: scenarioTitle(log, s.scenario),
 		source: s.source,
 		difficulty: s.difficulty,
+		playerCount: resolvePlayerCount(s.playerCount, s.participants.length),
+		draft: s.draft,
+		soloType: resolveSoloType(s.playerCount, s.participants.length, s.multiHanded),
+		soloHands: distinctHands(s.decks),
 		finishDate: s.finishDate,
 		verdict: standaloneVerdict(
 			resolution && firstString(resolution.args),
@@ -94,8 +105,9 @@ export function standaloneListData(
 	params: StandaloneListParams
 ): StandaloneListResult {
 	const all = doc.standalones
-		.map(toListItem)
-		.sort((a, b) => (b.finishDate ?? 0) - (a.finishDate ?? 0));
+		.slice()
+		.sort((a, b) => effectiveDate(b) - effectiveDate(a))
+		.map(toListItem);
 	let items = all;
 	if (params.name) {
 		const n = params.name.toLowerCase();

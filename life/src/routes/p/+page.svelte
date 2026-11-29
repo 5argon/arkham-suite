@@ -10,22 +10,21 @@
 		PageLead,
 		SectionSeparator,
 		Tabs,
-		TextBox,
-		TextInput,
 		UserDisplay
 	} from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
 	import { formatFinishDate } from '$lib/campaign/utils/format-date';
 	import { databaseStore } from '$lib/database/database.svelte';
+	import { errorMessage } from '$lib/database/error-message';
 	import { allPlayers } from '$lib/database/document';
 	import { readDataFile } from '$lib/database/file-format';
 	import { parseCompiledProfileFile } from '$lib/database/compiled-profile';
+	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 	import ErrorNotice from '$lib/components/ErrorNotice.svelte';
 	import FilePickerButton from '$lib/components/FilePickerButton.svelte';
 	import ListRow from '$lib/components/ListRow.svelte';
 	import NoDatabaseNotice from '$lib/components/NoDatabaseNotice.svelte';
-	import { toDirectDownloadUrl, buildCpViewerUrl } from '$lib/profile/cloud-url';
 
 	const loaded = $derived(databaseStore.loadedSubjects());
 
@@ -55,42 +54,18 @@
 		try {
 			databaseStore.loadCompiledProfile(parseCompiledProfileFile(await readDataFile(file)));
 		} catch (e) {
-			loadError = e instanceof Error ? e.message : m.database_open_error();
+			loadError = errorMessage(e);
 		}
 	}
 
 	async function exportLoaded(uid: string, format: 'gzip' | 'json') {
 		await databaseStore.exportLoadedProfile(uid, format);
 	}
-	function removeLoaded(uid: string) {
-		if (confirm(m.framework_page_remove_confirm())) databaseStore.removeLoadedProfile(uid);
-	}
-
-	// cp= link builder.
-	let shareUrl = $state('');
-	let builtLink = $state<string | null>(null);
-	let linkError = $state<string | null>(null);
-	let copied = $state(false);
-	function buildLink() {
-		linkError = null;
-		copied = false;
-		builtLink = null;
-		const direct = toDirectDownloadUrl(shareUrl);
-		if (!direct) {
-			linkError = m.framework_page_external_link_invalid();
-			return;
-		}
-		const origin = typeof window !== 'undefined' ? window.location.origin : '';
-		builtLink = buildCpViewerUrl(direct.url, origin);
-	}
-	async function copyLink() {
-		if (!builtLink) return;
-		try {
-			await navigator.clipboard.writeText(builtLink);
-			copied = true;
-		} catch {
-			/* clipboard blocked — the link is still selectable in the field */
-		}
+	/** The loaded profile whose removal waits for a yes. */
+	let removeUid = $state<string | null>(null);
+	function removeLoaded() {
+		if (removeUid) databaseStore.removeLoadedProfile(removeUid);
+		removeUid = null;
 	}
 
 	const tip = new HoverTipState();
@@ -263,44 +238,11 @@
 									<Button
 										label={m.framework_page_remove()}
 										icon={FaIconType.Delete}
-										onClick={() => removeLoaded(entry.subject.uid)}
+										onClick={() => (removeUid = entry.subject.uid)}
 									/>
 								</div>
 							</ListRow>
 						{/each}
-					</div>
-				{/if}
-
-				<SectionSeparator title={m.framework_page_external_link_title()} />
-				<HelpParagraph>{m.framework_page_external_link_description()}</HelpParagraph>
-				<div class="mt-3 max-w-xl">
-					<TextInput
-						label={m.framework_page_external_link_field()}
-						bind:value={shareUrl}
-						placeholder={m.framework_page_external_link_placeholder()}
-						submittable={{
-							submitText: m.framework_page_external_link_build(),
-							onSubmit: buildLink
-						}}
-						feedback={{ type: 'error', message: linkError ?? undefined }}
-					/>
-				</div>
-				{#if builtLink}
-					<div class="mt-3 max-w-xl">
-						<div class="text-primary-500 dark:text-primary-400 mb-1 text-xs">
-							{m.framework_page_external_link_result()}
-						</div>
-						<div class="flex flex-wrap items-end gap-2">
-							<div class="min-w-[16rem] flex-1">
-								<TextBox value={builtLink} disabled />
-							</div>
-							<Button
-								label={copied
-									? m.framework_page_external_link_copied()
-									: m.framework_page_external_link_copy()}
-								onClick={copyLink}
-							/>
-						</div>
 					</div>
 				{/if}
 			{/if}
@@ -309,3 +251,14 @@
 </MarginFull>
 
 <HoverTip {tip} />
+
+<ConfirmModal
+	isOpen={removeUid !== null}
+	title={m.framework_page_remove()}
+	confirmLabel={m.framework_page_remove()}
+	danger
+	onConfirm={removeLoaded}
+	onCancel={() => (removeUid = null)}
+>
+	{m.framework_page_remove_confirm()}
+</ConfirmModal>

@@ -9,7 +9,7 @@ and Got Away), with the scenario the decision belongs to.
 	import * as m from '$lib/paraglide/messages.js';
 	import { getLocale } from '$lib/paraglide/runtime.js';
 	import { cardByCode } from '$lib/card-data';
-	import { deslugScenario } from '$lib/campaign/stats/extra-imports';
+	import { deslugScenario } from '$lib/campaign/stats/scenario-xp';
 	import { cleanEntryText } from '$lib/campaign/utils/entry-text';
 	import { scenarioTitle } from '$lib/database/record-names';
 

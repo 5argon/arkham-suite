@@ -20,7 +20,7 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 	import { SectionSeparator } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { tskTrustAchievements } from '$lib/campaign/campaigns/tsk/rules';
-	import { tskTrustAchievementConditions } from '$lib/components/profile/campaigns/campaign/tsk/tsk-labels';
+	import { tskTrustAchievementConditions } from '$lib/campaign/campaigns/tsk/achievement-conditions';
 	import AchievementRow from './AchievementRow.svelte';
 	import { scenarioTitle } from '$lib/database/record-names';
 

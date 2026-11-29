@@ -13,10 +13,11 @@
 	} from '@5argon/arkham-life-ui';
 	import type { Campaign } from '@5argon/arkham-kohaku';
 	import * as m from '$lib/paraglide/messages.js';
+	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 	import CampaignEditHeader from '$lib/components/archive/CampaignEditHeader.svelte';
 	import { enteredFromList } from '$lib/components/archive/list-navigation';
 	import CampaignSelector from '$lib/components/archive/CampaignSelector.svelte';
-	import ConfirmModal from '$lib/components/archive/ConfirmModal.svelte';
+	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import SnapshotHistoryModal from '$lib/components/archive/SnapshotHistoryModal.svelte';
 	import ArchiveEditor, { type EditorTab } from '$lib/components/archive/edit/ArchiveEditor.svelte';
 	import { downloadCampaignShare } from '$lib/database/campaign-share';
@@ -24,17 +25,16 @@
 	import { findRecord, isStandaloneRecord } from '$lib/database/document';
 	import { campaignName } from '$lib/database/record-names';
 	import { listSnapshotsFor, type SnapshotMeta } from '$lib/database/snapshots';
-	import type { PageProps } from './$types';
 
-	const { data }: PageProps = $props();
 	const toast = getToastContext();
 
-	const record = $derived(databaseStore.doc ? findRecord(databaseStore.doc, data.id) : undefined);
+	const id = $derived(page.url.searchParams.get('id') ?? '');
+	const record = $derived(databaseStore.doc ? findRecord(databaseStore.doc, id) : undefined);
 	const isStandalone = $derived(!!record && isStandaloneRecord(record));
 	/** Bumped when the record is replaced, to re-seed the editor. */
 	let seed = $state(0);
 
-	const snapshot = () => databaseStore.snapshotRecord(data.id);
+	const snapshot = () => databaseStore.snapshotRecord(id);
 
 	onMount(() => {
 		if (page.url.searchParams.get('created') === '1') {
@@ -97,7 +97,7 @@
 		pendingCampaign = undefined;
 		if (code === undefined) return;
 		await snapshot();
-		databaseStore.changeCampaignCode(data.id, code ?? '');
+		databaseStore.changeCampaignCode(id, code ?? '');
 		seed++;
 	}
 
@@ -105,7 +105,7 @@
 	let snapshots = $state<SnapshotMeta[]>([]);
 	let restoreId = $state<string | null>(null);
 	async function openHistory() {
-		snapshots = await listSnapshotsFor(data.id);
+		snapshots = await listSnapshotsFor(id);
 		historyOpen = true;
 	}
 	async function restore() {
@@ -117,11 +117,14 @@
 	}
 
 	let confirmDeleteOpen = $state(false);
+	/** Set while leaving after a delete, so the "not found" line does not show on the way out. */
+	let deleted = $state(false);
 	async function deleteRecord() {
 		confirmDeleteOpen = false;
 		// Read before the record is gone.
 		const list = isStandalone ? '/archive/standalone' : '/archive';
-		databaseStore.removeRecord(data.id);
+		deleted = true;
+		databaseStore.removeRecord(id);
 		await databaseStore.persistNow();
 		leave(list);
 	}
@@ -130,7 +133,7 @@
 	async function exportRecord(format: 'gzip' | 'json') {
 		exportModalOpen = false;
 		if (!databaseStore.doc) return;
-		const saved = await downloadCampaignShare(databaseStore.doc, data.id, format);
+		const saved = await downloadCampaignShare(databaseStore.doc, id, format);
 		if (saved && format === 'gzip') toast.success(m.archive_export_done());
 	}
 </script>
@@ -144,67 +147,71 @@
 		<BackButton label={m.common_back()} onClick={() => leave()} />
 	</div>
 
-	{#if record}
-		{#snippet actions()}
-			<Button
-				label={m.archive_export_campaign()}
-				icon={FaIconType.Export}
-				hideLabel
-				onClick={() => (exportModalOpen = true)}
-			/>
-			<Button
-				label={m.archive_history_button()}
-				icon={FaIconType.Reset}
-				hideLabel
-				onClick={openHistory}
-			/>
-			{#if !isStandalone}
+	<DatabaseGate>
+		{#if record}
+			{#snippet actions()}
 				<Button
-					label={m.archive_change_campaign()}
-					icon={FaIconType.Edit}
+					label={m.archive_export_campaign()}
+					icon={FaIconType.Export}
 					hideLabel
-					onClick={() => (changeCampaignOpen = true)}
+					onClick={() => (exportModalOpen = true)}
 				/>
+				<Button
+					label={m.archive_history_button()}
+					icon={FaIconType.Reset}
+					hideLabel
+					onClick={openHistory}
+				/>
+				{#if !isStandalone}
+					<Button
+						label={m.archive_change_campaign()}
+						icon={FaIconType.Edit}
+						hideLabel
+						onClick={() => (changeCampaignOpen = true)}
+					/>
+				{/if}
+				<Button
+					label={m.archive_delete()}
+					icon={FaIconType.Delete}
+					hideLabel
+					danger
+					onClick={() => (confirmDeleteOpen = true)}
+				/>
+			{/snippet}
+			{#if isStandalone}
+				<div class="mb-4 flex items-center justify-between gap-4">
+					<div>
+						<p class="text-primary-500 dark:text-primary-400 text-xs tracking-wider uppercase">
+							{m.archive_standalone()}
+						</p>
+						<p class="text-base font-semibold text-black dark:text-white">
+							{headerName}
+						</p>
+					</div>
+					<div class="flex gap-2">
+						{@render actions()}
+					</div>
+				</div>
+			{:else}
+				{#key record.campaignCode}
+					<CampaignEditHeader {record} campaignName={headerName} {actions} />
+				{/key}
 			{/if}
-			<Button
-				label={m.archive_delete()}
-				icon={FaIconType.Delete}
-				hideLabel
-				danger
-				onClick={() => (confirmDeleteOpen = true)}
+
+			<Tabs
+				direction="horizontal"
+				activeTabIndex={activeIndex}
+				onTabChange={(i) => (activeTab = tabs[i]?.key ?? 'general')}
+				tabs={tabs.map((t) => ({ label: t.label }))}
 			/>
-		{/snippet}
-		{#if isStandalone}
-			<div class="mb-4 flex items-center justify-between gap-4">
-				<div>
-					<p class="text-primary-500 dark:text-primary-400 text-xs tracking-wider uppercase">
-						{m.archive_standalone()}
-					</p>
-					<p class="text-base font-semibold text-black dark:text-white">
-						{headerName}
-					</p>
-				</div>
-				<div class="flex gap-2">
-					{@render actions()}
-				</div>
-			</div>
-		{:else}
-			{#key record.campaignCode}
-				<CampaignEditHeader {record} campaignName={headerName} {actions} />
+
+			{#key `${id}:${seed}`}
+				<ArchiveEditor {record} tab={activeTab} />
 			{/key}
+		{:else if !deleted}
+			<p class="text-primary-500 dark:text-primary-400 text-sm">{m.archive_edit_missing()}</p>
 		{/if}
-
-		<Tabs
-			direction="horizontal"
-			activeTabIndex={activeIndex}
-			onTabChange={(i) => (activeTab = tabs[i]?.key ?? 'general')}
-			tabs={tabs.map((t) => ({ label: t.label }))}
-		/>
-
-		{#key `${data.id}:${seed}`}
-			<ArchiveEditor {record} tab={activeTab} />
-		{/key}
-	{/if}
+	</DatabaseGate>
 </MarginFull>
 
 <Modal

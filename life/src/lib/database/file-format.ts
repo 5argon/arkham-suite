@@ -2,7 +2,7 @@
  * arkham.life files: gzip-compressed JSON under a per-kind extension, or plain `.json` for
  * inspection. Reading tells the two apart by the gzip magic bytes, not the file name.
  */
-import * as pako from 'pako';
+import { gunzipSync, gzipSync, strFromU8, strToU8 } from 'fflate';
 
 import * as m from '$lib/paraglide/messages.js';
 import { saveBinaryFile, saveTextFile } from '$lib/save-file';
@@ -23,8 +23,13 @@ function fileDescription(kind: FileKind): string {
 }
 
 export function gzipJsonText(text: string): Uint8Array<ArrayBuffer> {
-	// pako types the result as Uint8Array<ArrayBufferLike>; it is always ArrayBuffer-backed.
-	return pako.gzip(text) as Uint8Array<ArrayBuffer>;
+	// fflate types the result as Uint8Array<ArrayBufferLike>; it is always ArrayBuffer-backed.
+	return gzipSync(strToU8(text)) as Uint8Array<ArrayBuffer>;
+}
+
+/** The text of a gzip stream written by `gzipJsonText`. */
+export function gunzipJsonText(bytes: Uint8Array): string {
+	return strFromU8(gunzipSync(bytes));
 }
 
 /** A filesystem-safe fragment of a user-typed name. */
@@ -67,7 +72,5 @@ export function saveArtifact(
 export async function readDataFile(file: File): Promise<unknown> {
 	const bytes = new Uint8Array(await file.arrayBuffer());
 	const isGzip = bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b;
-	return JSON.parse(
-		isGzip ? pako.ungzip(bytes, { toText: true }) : new TextDecoder().decode(bytes)
-	);
+	return JSON.parse(isGzip ? gunzipJsonText(bytes) : new TextDecoder().decode(bytes));
 }

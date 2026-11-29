@@ -3,18 +3,18 @@
 	import { BackButton, MarginFull, PageLead } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import { ensureDatabaseLoaded } from '$lib/database/bootstrap';
+	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 	import StandaloneSelector, {
 		type StandaloneSelection
 	} from '$lib/components/archive/StandaloneSelector.svelte';
 
 	let submitting = $state(false);
 
-	async function handleSelect(selection: StandaloneSelection) {
-		submitting = true;
-		await ensureDatabaseLoaded();
+	function handleSelect(selection: StandaloneSelection) {
 		const created = databaseStore.createStandalone(selection);
-		goto(created ? `/archive/edit?id=${created.id}&created=1` : '/new');
+		if (!created) return;
+		submitting = true;
+		goto(`/archive/edit?id=${created.id}&created=1`);
 	}
 </script>
 
@@ -32,9 +32,11 @@
 		description={m.archive_new_standalone_description()}
 	/>
 
-	{#if submitting}
-		<p class="text-primary-500 dark:text-primary-400 text-sm">…</p>
-	{:else}
-		<StandaloneSelector onSelect={handleSelect} />
-	{/if}
+	<DatabaseGate>
+		{#if submitting}
+			<p class="text-primary-500 dark:text-primary-400 text-sm">…</p>
+		{:else}
+			<StandaloneSelector onSelect={handleSelect} />
+		{/if}
+	</DatabaseGate>
 </MarginFull>

@@ -7,10 +7,10 @@ import { match as investigatorSlug } from './investigatorSlug.ts';
 
 // The route matchers decide which URLs under the profile tree exist.
 describe('profile route matchers', () => {
-	it('profileScope matches only the reserved scope words', () => {
+	it('profileScope matches only the scope words', () => {
 		expect(profileScope('private')).toBe(true);
 		expect(profileScope('loaded')).toBe(true);
-		expect(profileScope('my-vanity')).toBe(false); // left for [handle] to consume
+		expect(profileScope('someone')).toBe(false);
 	});
 
 	it('playerClass matches CardClass slugs only', () => {

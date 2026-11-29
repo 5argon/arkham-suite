@@ -11,6 +11,7 @@ import {
 	type CampaignRecord,
 	type DatabaseDocument
 } from './document';
+import { DatabaseError } from './errors';
 import {
 	FILE_EXTENSION,
 	fileStem,
@@ -29,8 +30,6 @@ interface CampaignShareFile {
 	/** A campaign or a standalone record, verbatim. */
 	campaign: CampaignRecord;
 }
-
-export class CampaignShareError extends Error {}
 
 export function serializeCampaignShare(doc: DatabaseDocument, campaignId: string): string | null {
 	const c = findRecord(doc, campaignId);
@@ -70,19 +69,17 @@ function isShareFile(value: unknown): value is CampaignShareFile {
 	);
 }
 
-/** Append a shared record as a new copy. Throws `CampaignShareError` on a malformed/newer file. */
+/** Append a shared record as a new copy. Throws a `DatabaseError` on a malformed/newer file. */
 export function importCampaignShare(doc: DatabaseDocument, value: unknown): CampaignRecord {
 	if (!isShareFile(value)) {
-		throw new CampaignShareError('This file is not a recognizable shared campaign.');
+		throw new DatabaseError('share-unrecognized');
 	}
 	if (value.shareVersion > CAMPAIGN_SHARE_VERSION) {
-		throw new CampaignShareError(
-			`This campaign was shared by a newer version (format ${value.shareVersion}). Please update first.`
-		);
+		throw new DatabaseError('share-newer', { found: value.shareVersion });
 	}
 	const src = value.campaign;
 	if (!Array.isArray(src.participants) || !Array.isArray(src.decks)) {
-		throw new CampaignShareError('This shared campaign file is missing required data.');
+		throw new DatabaseError('share-incomplete');
 	}
 	const ts = Date.now();
 	const copy = JSON.parse(JSON.stringify(src)) as CampaignRecord;

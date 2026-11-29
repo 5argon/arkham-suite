@@ -17,29 +17,27 @@
 	import { campaignName } from '$lib/database/record-names';
 	import { cardByCode } from '$lib/card-data';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import { ensureDatabaseLoaded } from '$lib/database/bootstrap';
 	import { setProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import { preloader } from '$lib/preload/preloader.svelte';
+	import type { ProfileScope } from '$lib/profile/profile-scope';
 
 	const { children }: { children: Snippet } = $props();
 
 	// Warm the whole profile subtree so moving between its pages is instant.
-	onMount(async () => {
-		await ensureDatabaseLoaded();
-		const { scope, handle } = page.params as { scope?: 'private' | 'loaded'; handle: string };
-		if (scope) preloader.warmProfile(handle, `/p/${scope}/${handle}`, scope);
+	onMount(() => {
+		const { scope, handle } = page.params as { scope: ProfileScope; handle: string };
+		preloader.warmProfile(handle, `/p/${scope}/${handle}`, scope);
 	});
 
 	// `private`: a roster member or play group, built from the database. `loaded`: an opened
-	// `.ahlifepro`, read-only. No scope: a vanity handle, not resolvable yet.
-	const scope = $derived((page.params as { scope?: 'private' | 'loaded' }).scope);
+	// `.ahlifepro`, read-only.
+	const scope = $derived((page.params as { scope: ProfileScope }).scope);
 	const handle = $derived((page.params as { handle: string }).handle);
-	const isVanity = $derived(!scope);
 	const isReadOnly = $derived(scope !== 'private');
-	const base = $derived(scope ? `/p/${scope}/${handle}` : `/p/${handle}`);
+	const base = $derived(`/p/${scope}/${handle}`);
 
 	const payload = $derived(
-		!databaseStore.doc || isVanity
+		!databaseStore.doc
 			? null
 			: scope === 'loaded'
 				? databaseStore.getLoadedProfilePayload(handle)
@@ -55,6 +53,7 @@
 	});
 
 	const header = $derived(payload?.subject ?? null);
+	const headerName = $derived(header?.name || m.common_unknown_profile());
 
 	const tail = $derived(
 		page.url.pathname
@@ -102,30 +101,22 @@
 	const isCustomizable = $derived(tail[0] !== 'standalones' || tail.length > 2);
 </script>
 
-{#snippet notice(message: string)}
-	<BorderedContainer>
-		<div class="flex flex-col items-center gap-3 p-8 text-center">
-			<HelpParagraph>{message}</HelpParagraph>
-			<Button highlighted label={m.framework_page_all_profiles()} onClick="/p" />
-		</div>
-	</BorderedContainer>
-{/snippet}
-
 <MarginFull>
-	{#if isVanity && databaseStore.status !== 'loading'}
-		{@render notice(m.framework_page_vanity_coming_soon())}
-	{:else}
-		<DatabaseGate>
-			{#snippet empty()}
-				<NoDatabaseNotice message={m.framework_page_no_database_see_profile()} />
-			{/snippet}
-			{#if scope === 'loaded' && !payload}
-				{@render notice(m.framework_page_loaded_profile_not_found())}
-			{:else}
-				{@render profile()}
-			{/if}
-		</DatabaseGate>
-	{/if}
+	<DatabaseGate>
+		{#snippet empty()}
+			<NoDatabaseNotice message={m.framework_page_no_database_see_profile()} />
+		{/snippet}
+		{#if scope === 'loaded' && !payload}
+			<BorderedContainer>
+				<div class="flex flex-col items-center gap-3 p-8 text-center">
+					<HelpParagraph>{m.framework_page_loaded_profile_not_found()}</HelpParagraph>
+					<Button highlighted label={m.framework_page_all_profiles()} onClick="/p" />
+				</div>
+			</BorderedContainer>
+		{:else}
+			{@render profile()}
+		{/if}
+	</DatabaseGate>
 </MarginFull>
 
 {#snippet profile()}
@@ -144,10 +135,10 @@
 				class="flex items-center font-semibold text-black hover:underline dark:text-white"
 			>
 				{#if header?.kind === 'group'}
-					<span>{header.name}</span>
+					<span>{headerName}</span>
 				{:else if header}
 					<UserDisplay
-						username={header.name}
+						username={headerName}
 						card={header.iconCardCode ? (cardByCode(header.iconCardCode) ?? null) : null}
 						size="sm"
 					/>

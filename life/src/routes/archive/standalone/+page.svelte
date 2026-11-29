@@ -2,6 +2,12 @@
 	import { page } from '$app/state';
 	import { BackButton, Button, FaIconType, MarginFull, PageLead } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
+	import {
+		standaloneListData,
+		type StandaloneListParams,
+		type StandaloneSort
+	} from '$lib/database/standalone-list';
+	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 	import ArchiveListView from '$lib/components/archive/ArchiveListView.svelte';
 	import StandaloneArchiveListItem from '$lib/components/archive/StandaloneArchiveListItem.svelte';
 	import StandaloneFilterModal, {
@@ -9,10 +15,18 @@
 		type StandaloneFacet
 	} from '$lib/components/archive/StandaloneFilterModal.svelte';
 	import { ListFilters } from '$lib/components/archive/list-filters.svelte';
-	import { pageOf } from '$lib/components/archive/list-url';
-	import type { PageProps } from './$types';
+	import { listParam, pageOf, PAGE_SIZE } from '$lib/components/archive/list-url';
 
-	const { data }: PageProps = $props();
+	/** The list the URL asks for. */
+	const params = $derived<StandaloneListParams>({
+		page: pageOf(page.url),
+		pageSize: PAGE_SIZE,
+		name: page.url.searchParams.get('name') ?? '',
+		sort: (page.url.searchParams.get('sort') ?? 'date') as StandaloneSort,
+		sources: listParam(page.url, 'src'),
+		difficulties: listParam(page.url, 'diff'),
+		verdicts: listParam(page.url, 'verdict')
+	});
 
 	const sortOptions = [
 		{ value: 'date', label: m.archive_sort_date() },
@@ -44,48 +58,49 @@
 			icon={FaIconType.Add}
 			highlighted
 		/>
-		<Button
-			label={m.archive_import_export_button()}
-			onClick="/archive/import-export"
-			icon={FaIconType.Import}
-		/>
+		<Button label={m.archive_import_button()} onClick="/archive/import" icon={FaIconType.Import} />
 	</div>
 
-	<ArchiveListView
-		basePath="/archive/standalone"
-		items={data.items}
-		totalCount={data.totalCount}
-		filteredIds={data.filteredIds}
-		currentPage={pageOf(page.url)}
-		name={page.url.searchParams.get('name') ?? ''}
-		namePlaceholder={m.archive_standalone_search_placeholder()}
-		sort={page.url.searchParams.get('sort') ?? 'date'}
-		{sortOptions}
-		activeFilters={filters.activeCount}
-		onOpenFilters={filters.show}
-		onClearFilters={filters.clear}
-		exportSuffix="-standalones"
-		exportDescription={m.archive_export_zip_standalones()}
-		exportSelectedLabel={m.archive_export_selected_standalone()}
-		emptyText={m.archive_no_standalones()}
-	>
-		{#snippet item(s, sel)}
-			<StandaloneArchiveListItem
-				standalone={s}
-				selectable={sel.selectionMode}
-				selected={sel.selected}
-				onToggle={sel.toggle}
+	<DatabaseGate>
+		{#snippet children(doc)}
+			{@const data = standaloneListData(doc, params)}
+			<ArchiveListView
+				basePath="/archive/standalone"
+				items={data.items}
+				totalCount={data.totalCount}
+				filteredIds={data.filteredIds}
+				currentPage={params.page}
+				name={params.name}
+				namePlaceholder={m.archive_standalone_search_placeholder()}
+				sort={params.sort}
+				{sortOptions}
+				activeFilters={filters.activeCount}
+				onOpenFilters={filters.show}
+				onClearFilters={filters.clear}
+				exportSuffix="-standalones"
+				exportDescription={m.archive_export_zip_standalones()}
+				exportSelectedLabel={m.archive_export_selected_standalone()}
+				emptyText={m.archive_no_standalones()}
+			>
+				{#snippet item(s, sel)}
+					<StandaloneArchiveListItem
+						standalone={s}
+						selectable={sel.selectionMode}
+						selected={sel.selected}
+						onToggle={sel.toggle}
+					/>
+				{/snippet}
+			</ArchiveListView>
+
+			<StandaloneFilterModal
+				isOpen={filters.open}
+				options={data.filterOptions}
+				drafts={filters.drafts}
+				onToggle={filters.toggle}
+				onClear={filters.clear}
+				onApply={filters.apply}
+				onClose={filters.close}
 			/>
 		{/snippet}
-	</ArchiveListView>
-
-	<StandaloneFilterModal
-		isOpen={filters.open}
-		options={data.filterOptions}
-		drafts={filters.drafts}
-		onToggle={filters.toggle}
-		onClear={filters.clear}
-		onApply={filters.apply}
-		onClose={filters.close}
-	/>
+	</DatabaseGate>
 </MarginFull>

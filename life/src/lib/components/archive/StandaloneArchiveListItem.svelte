@@ -7,11 +7,12 @@ Standalone Mode verdict.
 	import { CardSquare, FaIcon, FaIconType } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { cardByCode } from '$lib/card-data';
-	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import { formatFinishDate } from '$lib/campaign/utils/format-date';
 	import type { ListStandalone } from '$lib/database/standalone-list';
 	import { HoverTip, HoverTipState, ScenarioSetIcon } from '$lib/components/profile/_primitives';
 	import ArchiveListCard from './ArchiveListCard.svelte';
+	import RecordBadges from './RecordBadges.svelte';
+	import { soloLabel } from './solo-label';
 	import { standaloneSourceLabel } from './standalone-labels';
 
 	interface Props {
@@ -22,16 +23,24 @@ Standalone Mode verdict.
 	}
 	const { standalone, selectable = false, selected = false, onToggle }: Props = $props();
 
+	const solo = $derived(soloLabel(standalone.soloType, standalone.soloHands));
+
 	const tip = new HoverTipState();
 </script>
 
 <ArchiveListCard href={`/archive/edit?id=${standalone.id}`} {selectable} {selected} {onToggle}>
 	<div class="min-w-0 flex-1 p-3">
-		<div class="flex items-center gap-2">
+		<div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
 			<span class="text-primary-600 dark:text-primary-300 shrink-0 text-lg leading-none">
 				<ScenarioSetIcon scenarioId={standalone.scenario} />
 			</span>
-			<span class="truncate font-bold text-black dark:text-white">{standalone.title}</span>
+			<span class="min-w-0 truncate font-bold text-black dark:text-white">{standalone.title}</span>
+			<RecordBadges
+				draft={standalone.draft}
+				difficulty={standalone.difficulty}
+				playerCount={standalone.playerCount}
+				{solo}
+			/>
 		</div>
 		<div
 			class="text-primary-500 dark:text-primary-400 mt-0.5 flex flex-wrap items-center gap-2 text-xs"
@@ -40,7 +49,6 @@ Standalone Mode verdict.
 			<span class="bg-primary-100 dark:bg-primary-800 rounded px-1.5 py-0.5">
 				{standaloneSourceLabel(standalone.source)}
 			</span>
-			<span>{difficultyLabel(standalone.difficulty)}</span>
 			{#if standalone.finishDate != null}
 				<span>{formatFinishDate(standalone.finishDate)}</span>
 			{/if}

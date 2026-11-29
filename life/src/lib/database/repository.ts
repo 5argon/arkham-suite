@@ -36,6 +36,10 @@ export function resolvedParticipants(
 	return { players, decks };
 }
 
+/** The date a record sorts by: its finish date, else its start date, else when it was created. */
+export const effectiveDate = (record: CampaignRecord): number =>
+	record.finishDate ?? record.startDate ?? record.createdAt;
+
 /** Keep the items having any selected value; an empty selection keeps everything. */
 export function filterIn<T, V>(
 	items: T[],

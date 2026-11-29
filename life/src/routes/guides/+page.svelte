@@ -1,8 +1,7 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { BackButton, MarginFull, PageLead, Tabs } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
-	// Static imports (not the lazy <Doc>) so the active tab is server-rendered and switches instantly.
+	// Static imports (not the lazy <Doc>) so a tab switches instantly.
 	import Database from '$lib/docs/guide/database/en.md';
 	import FileTypes from '$lib/docs/guide/file-types/en.md';
 	import Players from '$lib/docs/guide/players/en.md';
@@ -13,15 +12,17 @@
 		{ key: 'players', label: m.guides_tab_players(), Body: Players }
 	];
 
-	let active = $state(0);
-	const Body = $derived(TABS[active].Body);
-
-	// Open the tab named by the URL hash (/guides#file-types); client-only to avoid a hydration mismatch.
-	onMount(() => {
+	/** The tab named by the URL hash (/guides#file-types), else the first. */
+	function initialTab(): number {
 		const key = location.hash.replace(/^#/, '');
-		const i = TABS.findIndex((t) => t.key === key);
-		if (i >= 0) active = i;
-	});
+		return Math.max(
+			0,
+			TABS.findIndex((t) => t.key === key)
+		);
+	}
+
+	let active = $state(initialTab());
+	const Body = $derived(TABS[active].Body);
 </script>
 
 <svelte:head>

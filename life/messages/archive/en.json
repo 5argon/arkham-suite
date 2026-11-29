@@ -53,8 +53,7 @@
 	"archive_logs_remove": "Remove",
 	"archive_logs_count_label": "Count",
 	"archive_logs_card_code_label": "Card Code",
-	"archive_import_export_page_title": "arkham.life | Import & Export",
-	"archive_import_export_button": "Import .ahlifecam",
+	"archive_import_button": "Import .ahlifecam",
 	"archive_enable_selection": "Enable selection",
 	"archive_select_all_visible": "Select all on this page",
 	"archive_selected_count": "{count} selected",
@@ -226,8 +225,9 @@
 	"archive_import_title": "Import a Campaign",
 	"archive_import_description": "Bring in a single campaign — an .ahlifecam file another player shared with you. To export one of your own, open it and press “Export .ahlifecam”.",
 	"archive_import_shared_title": "Import a shared campaign",
-	"archive_import_shared_help": "Got an .ahlifecam file another player exported for you? This adds it to your database as a new campaign — it doesn't replace anything. You can edit it (including who played) before keeping it. Players you manage resolve to your records; everyone else is a guest. (Older .arkhamlife campaign files and plain .json still import too.)",
+	"archive_import_shared_help": "Got an .ahlifecam file another player exported for you? This adds it to your database as a new campaign — it doesn't replace anything. You can edit it (including who played) before keeping it. Players you manage resolve to your records; everyone else is a guest. Plain .json imports too.",
 	"archive_import_choose_file": "Choose campaign file…",
-	"archive_import_no_database": "No campaign database is open to import into.",
-	"archive_import_whole_database": "Saving, loading, or deleting your whole database (all campaigns at once) is on another page:"
+	"archive_import_whole_database": "Saving, loading, or deleting your whole database (all campaigns at once) is on another page:",
+	"archive_edit_missing": "This Archived Campaign is not in the database.",
+	"archive_campaign_unspecified_title": "Unspecified Campaign"
 }

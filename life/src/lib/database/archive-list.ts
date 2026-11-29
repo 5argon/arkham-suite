@@ -16,7 +16,13 @@ import {
 } from './document';
 import { recordClearState } from './record-clear-state';
 import { campaignName } from './record-names';
-import { filterIn, paginate, resolvedParticipants, type ResolvedPlayer } from './repository';
+import {
+	effectiveDate,
+	filterIn,
+	paginate,
+	resolvedParticipants,
+	type ResolvedPlayer
+} from './repository';
 
 export interface ListCampaign {
 	id: string;
@@ -76,13 +82,6 @@ export interface ListResult {
 	filteredIds: string[];
 }
 
-export const EMPTY_LIST: ListResult = {
-	campaigns: [],
-	totalCount: 0,
-	filteredIds: [],
-	filterOptions: { campaigns: [], players: [], investigators: [], playerCounts: [], soloTypes: [] }
-};
-
 const playerCountOf = (c: CampaignRecord) =>
 	resolvePlayerCount(c.playerCount, c.participants.length);
 const soloTypeOf = (c: CampaignRecord) =>
@@ -121,9 +120,6 @@ function buildFilterOptions(doc: DatabaseDocument): FilterOptions {
 		soloTypes: (['true-solo', 'multi-handed'] as SoloType[]).filter((t) => soloTypes.has(t))
 	};
 }
-
-/** Newest first by finish date, else start date, else creation. */
-const effectiveDate = (c: CampaignRecord) => c.finishDate ?? c.startDate ?? c.createdAt;
 
 const SORTS: Record<ListSort, (a: CampaignRecord, b: CampaignRecord) => number> = {
 	date: (a, b) => effectiveDate(b) - effectiveDate(a),

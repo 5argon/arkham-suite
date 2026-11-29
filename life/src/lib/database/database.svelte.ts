@@ -28,6 +28,8 @@ import type {
 	RecordGeneralFields,
 	StandaloneRecord
 } from './document';
+import { errorMessage } from './error-message';
+import { DatabaseError } from './errors';
 import { saveCompiledProfile, saveDatabase, saveUnreadableDatabase } from './export';
 import { hydrateCompiledProfile } from './hydrate-compiled-profile';
 import type { PersistenceAdapter } from './persistence';
@@ -54,10 +56,6 @@ export type DatabaseStatus = 'empty' | 'loading' | 'ready' | 'error';
 
 const PERSIST_DEBOUNCE_MS = 600;
 const RECOMPUTE_DEBOUNCE_MS = 300;
-
-function message(e: unknown): string {
-	return e instanceof Error ? e.message : String(e);
-}
 
 export class DatabaseStore {
 	#adapter: PersistenceAdapter | null = null;
@@ -98,7 +96,7 @@ export class DatabaseStore {
 			if (this.doc) this.#scheduleRecompute();
 		} catch (e) {
 			this.#unreadable = stored;
-			this.lastError = message(e);
+			this.lastError = errorMessage(e);
 			this.status = 'error';
 		}
 	}
@@ -106,7 +104,7 @@ export class DatabaseStore {
 	/** Refuses while a stored document that failed to load has not been dealt with. */
 	#assertReplaceable(): void {
 		if (this.status === 'error') {
-			throw new Error('The stored database could not be opened; save it before replacing it.');
+			throw new DatabaseError('database-unreadable-pending');
 		}
 	}
 
@@ -167,7 +165,7 @@ export class DatabaseStore {
 		this.lastError = null;
 	}
 
-	/** Append a shared record as a new copy. Throws `CampaignShareError` on a malformed file. */
+	/** Append a shared record as a new copy. Throws a `DatabaseError` on a malformed file. */
 	importSharedCampaign(value: unknown): CampaignRecord | undefined {
 		return this.#mutate((d) => importCampaignShare(d, value));
 	}
@@ -261,7 +259,7 @@ export class DatabaseStore {
 		try {
 			await this.#adapter?.clear();
 		} catch (e) {
-			this.lastError = message(e);
+			this.lastError = errorMessage(e);
 		}
 		await this.#dropSnapshots();
 		this.#replace(null);
@@ -414,7 +412,7 @@ export class DatabaseStore {
 			this.#scheduleRecompute();
 		} catch (e) {
 			this.#dirty ||= counted;
-			this.lastError = message(e);
+			this.lastError = errorMessage(e);
 		}
 	}
 

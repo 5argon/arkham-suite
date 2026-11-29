@@ -52,7 +52,8 @@ export async function saveTextFile(opts: {
 	text: string;
 	mime?: string;
 	extension?: string;
-	description?: string;
+	/** What the Save dialog calls this kind of file. */
+	description: string;
 }): Promise<boolean> {
 	const mime = opts.mime ?? 'application/json';
 	return saveBlob({
@@ -60,7 +61,7 @@ export async function saveTextFile(opts: {
 		blob: new Blob([opts.text], { type: mime }),
 		mime,
 		extension: opts.extension ?? '.json',
-		description: opts.description ?? 'JSON file'
+		description: opts.description
 	});
 }
 
@@ -69,7 +70,8 @@ export async function saveBinaryFile(opts: {
 	data: Uint8Array<ArrayBuffer> | Blob;
 	mime?: string;
 	extension?: string;
-	description?: string;
+	/** What the Save dialog calls this kind of file. */
+	description: string;
 }): Promise<boolean> {
 	const mime = opts.mime ?? 'application/octet-stream';
 	const blob = opts.data instanceof Blob ? opts.data : new Blob([opts.data], { type: mime });
@@ -78,6 +80,6 @@ export async function saveBinaryFile(opts: {
 		blob,
 		mime,
 		extension: opts.extension ?? '',
-		description: opts.description ?? 'File'
+		description: opts.description
 	});
 }

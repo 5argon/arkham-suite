@@ -96,5 +96,16 @@
 	"database_new_create_replace_confirm": "Creating a new database replaces the ENTIRE campaign database currently in this browser — every campaign and player. Continue?",
 	"database_new_open_title": "Open an existing database file",
 	"database_new_open_body": "Choose a .ahlifedb file you saved before.",
-	"database_none": "No campaign database in this browser yet."
+	"database_none": "No campaign database in this browser yet.",
+	"database_replace_title": "Replace the database?",
+	"database_open_replace_action": "Load and replace",
+	"database_error_unrecognized": "This file is not a recognizable arkham.life database.",
+	"database_error_version": "This database uses an unsupported format ({found}; this app expects {expected}).",
+	"database_error_unreadable_pending": "The stored database could not be opened; save it before replacing it.",
+	"database_error_share_unrecognized": "This file is not a recognizable shared campaign.",
+	"database_error_share_newer": "This campaign was shared by a newer version (format {found}). Please update first.",
+	"database_error_share_incomplete": "This shared campaign file is missing required data.",
+	"database_error_profile_unrecognized": "This file is not a recognizable compiled profile.",
+	"database_error_profile_newer": "This compiled profile was made by a newer version (format {found}). Please update first.",
+	"database_error_profile_too_old": "This compiled profile is too old to open (format {found}). Export it again from arkham.life."
 }

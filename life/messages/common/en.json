@@ -14,5 +14,6 @@
 	"common_home": "Home",
 	"common_cancel": "Cancel",
 	"common_save": "Save",
-	"common_page_title": "arkham.life | {title}"
+	"common_page_title": "arkham.life | {title}",
+	"common_unknown_profile": "Unknown profile"
 }

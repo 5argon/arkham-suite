@@ -11,7 +11,7 @@ files recognise them), or with none for a one-off guest.
 	import PickButton from '$lib/components/PickButton.svelte';
 	import type { LocalPlayer } from '$lib/database/document';
 	import { normalizeUid } from '$lib/database/uid';
-	import PlayerIdentityForm from '../PlayerIdentityForm.svelte';
+	import PlayerIdentityForm from '$lib/components/PlayerIdentityForm.svelte';
 
 	interface Props {
 		isOpen: boolean;

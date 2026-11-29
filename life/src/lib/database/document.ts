@@ -2,7 +2,10 @@
  * The Database document and the pure operations on it. Operations mutate the passed document in
  * place (a `$state` proxy in the app, a plain object in tests) and stamp `updatedAt`.
  */
+import * as m from '$lib/paraglide/messages.js';
+
 import type { CompiledProfileFile } from './compiled-profile';
+import { DatabaseError } from './errors';
 import type { ProfileCache } from './profile-cache';
 import { campaignName } from './record-names';
 import { generateUid, generateUniqueUid, normalizeUid } from './uid';
@@ -207,7 +210,7 @@ export function toPlainDocument(doc: DatabaseDocument): DatabaseDocument {
 
 /** The title a new record gets for a campaign code. */
 export function defaultCampaignTitle(campaignCode: string): string {
-	return campaignCode ? campaignName(campaignCode) : 'Unspecified Campaign';
+	return campaignCode ? campaignName(campaignCode) : m.archive_campaign_unspecified_title();
 }
 
 export function createEmptyDatabase(owner: {
@@ -787,8 +790,6 @@ export function removeLoadedProfile(doc: DatabaseDocument, uid: string): void {
 
 // ─── Parsing ─────────────────────────────────────────────────────────────────
 
-export class DatabaseImportError extends Error {}
-
 /** The stored shape: lists added within format 3 may be absent. */
 type StoredDocument = Omit<DatabaseDocument, 'playGroups' | 'standalones' | 'loadedProfiles'> &
 	Partial<Pick<DatabaseDocument, 'playGroups' | 'standalones' | 'loadedProfiles'>>;
@@ -805,15 +806,17 @@ function isStoredDocument(value: unknown): value is StoredDocument {
 	);
 }
 
-/** Validate a stored/opened value as a current-format document and fill absent lists. */
+/** Validate a stored/opened value as a current-format document and fill absent lists. Throws a
+ *  `DatabaseError` for anything else. */
 export function parseDatabaseDocument(value: unknown): DatabaseDocument {
 	if (!isStoredDocument(value)) {
-		throw new DatabaseImportError('This file is not a recognizable arkham.life database.');
+		throw new DatabaseError('database-unrecognized');
 	}
 	if (value.formatVersion !== DATABASE_FORMAT_VERSION) {
-		throw new DatabaseImportError(
-			`This database uses an unsupported format (${value.formatVersion}; this app expects ${DATABASE_FORMAT_VERSION}).`
-		);
+		throw new DatabaseError('database-version', {
+			found: value.formatVersion,
+			expected: DATABASE_FORMAT_VERSION
+		});
 	}
 	return {
 		...value,

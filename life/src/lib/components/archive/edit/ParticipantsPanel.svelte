@@ -15,7 +15,7 @@ one at a time or a whole play group.
 	import { allPlayers, findPlayer } from '$lib/database/document';
 	import type { ResolvedPlayer } from '$lib/database/repository';
 	import GuestChip from '../GuestChip.svelte';
-	import PlayerIdentityForm from '../PlayerIdentityForm.svelte';
+	import PlayerIdentityForm from '$lib/components/PlayerIdentityForm.svelte';
 	import AddParticipantModal from './AddParticipantModal.svelte';
 
 	interface Props {

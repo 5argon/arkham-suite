@@ -12,6 +12,8 @@
 	import { databaseStore } from '$lib/database/database.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 
+	import ConfirmModal from './ConfirmModal.svelte';
+
 	let saved = $state(false);
 	let busy = $state(false);
 
@@ -24,8 +26,10 @@
 		}
 	}
 
+	let confirmStartOver = $state(false);
+
 	async function startOver() {
-		if (!confirm(m.database_load_error_start_over_confirm())) return;
+		confirmStartOver = false;
 		await databaseStore.discardUnreadable();
 		goto('/new');
 	}
@@ -53,7 +57,7 @@
 					label={m.database_load_error_start_over()}
 					icon={FaIconType.Delete}
 					disabled={!saved}
-					onClick={startOver}
+					onClick={() => (confirmStartOver = true)}
 				/>
 			</div>
 			{#if saved}
@@ -73,3 +77,14 @@
 		{/if}
 	</div>
 </BorderedContainer>
+
+<ConfirmModal
+	isOpen={confirmStartOver}
+	title={m.database_load_error_start_over()}
+	confirmLabel={m.database_load_error_start_over()}
+	danger
+	onConfirm={startOver}
+	onCancel={() => (confirmStartOver = false)}
+>
+	{m.database_load_error_start_over_confirm()}
+</ConfirmModal>

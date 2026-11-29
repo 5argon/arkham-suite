@@ -3,8 +3,15 @@
 	import { onMount } from 'svelte';
 	import { BackButton, Button, FaIconType, MarginFull, PageLead } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
-	import { databaseStore } from '$lib/database/database.svelte';
+	import {
+		listData,
+		type ListParams,
+		type ListSort,
+		type OutcomeFilter
+	} from '$lib/database/archive-list';
+	import type { SoloType } from '$lib/database/document';
 	import { preloader } from '$lib/preload/preloader.svelte';
+	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 	import ArchivedCampaignListItem from '$lib/components/archive/ArchivedCampaignListItem.svelte';
 	import ArchiveListView from '$lib/components/archive/ArchiveListView.svelte';
 	import FilterModal, {
@@ -12,10 +19,23 @@
 		type CampaignFacet
 	} from '$lib/components/archive/FilterModal.svelte';
 	import { ListFilters } from '$lib/components/archive/list-filters.svelte';
-	import { pageOf } from '$lib/components/archive/list-url';
-	import type { PageProps } from './$types';
+	import { listParam, pageOf, PAGE_SIZE } from '$lib/components/archive/list-url';
 
-	const { data }: PageProps = $props();
+	/** The list the URL asks for. */
+	const params = $derived<ListParams>({
+		page: pageOf(page.url),
+		pageSize: PAGE_SIZE,
+		name: page.url.searchParams.get('name') ?? '',
+		sort: (page.url.searchParams.get('sort') ?? 'date') as ListSort,
+		campaigns: listParam(page.url, 'camp'),
+		players: listParam(page.url, 'who'),
+		investigators: listParam(page.url, 'inv'),
+		outcomes: listParam(page.url, 'outcome') as OutcomeFilter[],
+		playerCounts: listParam(page.url, 'pc')
+			.map(Number)
+			.filter((n) => !Number.isNaN(n)),
+		solo: listParam(page.url, 'solo') as SoloType[]
+	});
 
 	onMount(() => preloader.warmSection('archive'));
 
@@ -50,50 +70,51 @@
 			onClick="/archive/standalone"
 			icon={FaIconType.StandaloneSource}
 		/>
-		<Button
-			label={m.archive_import_export_button()}
-			onClick="/archive/import-export"
-			icon={FaIconType.Import}
-		/>
+		<Button label={m.archive_import_button()} onClick="/archive/import" icon={FaIconType.Import} />
 	</div>
 
-	<ArchiveListView
-		basePath="/archive"
-		items={data.campaigns}
-		totalCount={data.totalCount}
-		filteredIds={data.filteredIds}
-		currentPage={pageOf(page.url)}
-		name={page.url.searchParams.get('name') ?? ''}
-		namePlaceholder={m.archive_filter_name_placeholder()}
-		sort={page.url.searchParams.get('sort') ?? 'date'}
-		{sortOptions}
-		activeFilters={filters.activeCount}
-		onOpenFilters={filters.show}
-		onClearFilters={filters.clear}
-		exportSuffix="-campaigns"
-		exportDescription={m.archive_export_zip_campaigns()}
-		exportSelectedLabel={m.archive_export_selected()}
-		emptyText={m.archive_no_campaigns()}
-	>
-		{#snippet item(campaign, sel)}
-			<ArchivedCampaignListItem
-				{campaign}
-				selectable={sel.selectionMode}
-				selected={sel.selected}
-				onToggle={sel.toggle}
+	<DatabaseGate>
+		{#snippet children(doc)}
+			{@const data = listData(doc, params)}
+			<ArchiveListView
+				basePath="/archive"
+				items={data.campaigns}
+				totalCount={data.totalCount}
+				filteredIds={data.filteredIds}
+				currentPage={params.page}
+				name={params.name}
+				namePlaceholder={m.archive_filter_name_placeholder()}
+				sort={params.sort}
+				{sortOptions}
+				activeFilters={filters.activeCount}
+				onOpenFilters={filters.show}
+				onClearFilters={filters.clear}
+				exportSuffix="-campaigns"
+				exportDescription={m.archive_export_zip_campaigns()}
+				exportSelectedLabel={m.archive_export_selected()}
+				emptyText={m.archive_no_campaigns()}
+			>
+				{#snippet item(campaign, sel)}
+					<ArchivedCampaignListItem
+						{campaign}
+						selectable={sel.selectionMode}
+						selected={sel.selected}
+						onToggle={sel.toggle}
+					/>
+				{/snippet}
+			</ArchiveListView>
+
+			<FilterModal
+				isOpen={filters.open}
+				options={data.filterOptions}
+				playGroups={doc.playGroups}
+				drafts={filters.drafts}
+				onToggle={filters.toggle}
+				onSet={filters.set}
+				onClear={filters.clear}
+				onApply={filters.apply}
+				onClose={filters.close}
 			/>
 		{/snippet}
-	</ArchiveListView>
-
-	<FilterModal
-		isOpen={filters.open}
-		options={data.filterOptions}
-		playGroups={databaseStore.doc?.playGroups ?? []}
-		drafts={filters.drafts}
-		onToggle={filters.toggle}
-		onSet={filters.set}
-		onClear={filters.clear}
-		onApply={filters.apply}
-		onClose={filters.close}
-	/>
+	</DatabaseGate>
 </MarginFull>

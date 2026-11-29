@@ -35,7 +35,7 @@ page re-keys this component when the record is replaced (campaign change, restor
 	import { investigatorCodesFromDecks } from '$lib/campaign/utils/investigators';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { isStandaloneRecord, type CampaignRecord, type Difficulty } from '$lib/database/document';
-	import ConfirmModal from '../ConfirmModal.svelte';
+	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import AchievementsTab from './achievements/AchievementsTab.svelte';
 	import ExtraTab from './ExtraTab.svelte';
 	import GeneralTab from './GeneralTab.svelte';

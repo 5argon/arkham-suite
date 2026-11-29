@@ -8,16 +8,11 @@
 		ThumbnailCardButton
 	} from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
-	import { databaseStore } from '$lib/database/database.svelte';
-	import { ensureDatabaseLoaded } from '$lib/database/bootstrap';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 	import OpenDatabaseFile from '$lib/components/OpenDatabaseFile.svelte';
 	import { preloader } from '$lib/preload/preloader.svelte';
 
-	onMount(async () => {
-		await ensureDatabaseLoaded();
-		if (databaseStore.hasDatabase) preloader.warmSection('home');
-	});
+	onMount(() => preloader.warmSection('home'));
 </script>
 
 <svelte:head>

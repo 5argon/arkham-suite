@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { importCampaignShare, serializeCampaignShare, CampaignShareError } from './campaign-share';
+import { importCampaignShare, serializeCampaignShare } from './campaign-share';
 import {
 	addDeck,
 	addParticipant,
@@ -9,7 +9,6 @@ import {
 	assignDeckOwner,
 	changeCampaignCode,
 	DATABASE_FORMAT_VERSION,
-	DatabaseImportError,
 	createCampaign,
 	createEmptyDatabase,
 	createPlayGroup,
@@ -332,14 +331,23 @@ describe('import validation', () => {
 	});
 
 	it('rejects junk and any off-version format', () => {
-		expect(() => parseDatabaseDocument({ nope: true })).toThrow(DatabaseImportError);
+		expect(() => parseDatabaseDocument({ nope: true })).toThrow(
+			expect.objectContaining({ code: 'database-unrecognized' })
+		);
 		// Both a newer and an older (un-migratable) format are rejected.
 		const newer = seed() as DatabaseDocument & { formatVersion: number };
 		newer.formatVersion = DATABASE_FORMAT_VERSION + 1;
-		expect(() => parseDatabaseDocument(newer)).toThrow(DatabaseImportError);
+		expect(() => parseDatabaseDocument(newer)).toThrow(
+			expect.objectContaining({ code: 'database-version' })
+		);
 		const older = seed() as DatabaseDocument & { formatVersion: number };
 		older.formatVersion = DATABASE_FORMAT_VERSION - 1;
-		expect(() => parseDatabaseDocument(older)).toThrow(DatabaseImportError);
+		expect(() => parseDatabaseDocument(older)).toThrow(
+			expect.objectContaining({
+				code: 'database-version',
+				detail: { found: DATABASE_FORMAT_VERSION - 1, expected: DATABASE_FORMAT_VERSION }
+			})
+		);
 	});
 });
 
@@ -400,9 +408,14 @@ describe('campaign share round-trip', () => {
 
 	it('rejects a malformed / newer share file', () => {
 		const docD = createEmptyDatabase({ name: 'Dana' });
-		expect(() => importCampaignShare(docD, { nope: true })).toThrow(CampaignShareError);
+		expect(() => importCampaignShare(docD, { nope: true })).toThrow(
+			expect.objectContaining({ code: 'share-unrecognized' })
+		);
 		expect(() => importCampaignShare(docD, { shareVersion: 99, campaign: {} })).toThrow(
-			CampaignShareError
+			expect.objectContaining({ code: 'share-newer', detail: { found: 99 } })
+		);
+		expect(() => importCampaignShare(docD, { shareVersion: 1, campaign: {} })).toThrow(
+			expect.objectContaining({ code: 'share-incomplete' })
 		);
 	});
 });

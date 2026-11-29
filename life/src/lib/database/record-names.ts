@@ -3,7 +3,7 @@ import { getCampaignLog, type CampaignLog } from '@5argon/arkham-campaign-data';
 import { Campaign } from '@5argon/arkham-kohaku';
 import { u } from '@5argon/arkham-string';
 
-import { deslugScenario } from '$lib/campaign/stats/extra-imports';
+import { deslugScenario } from '$lib/campaign/stats/scenario-xp';
 
 const CAMPAIGN_CODES: ReadonlySet<string> = new Set(Object.values(Campaign));
 

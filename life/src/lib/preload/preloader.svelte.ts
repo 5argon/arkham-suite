@@ -1,12 +1,14 @@
 /**
  * Warms the route code of the section just entered (`preloadCode`), so later navigation within it
  * is instant for this session. The database is already in memory; this does not make a reload work
- * offline. Runs only from explicit `warm*` calls, and every preload swallows its errors.
+ * offline. Runs only from explicit `warm*` calls, once storage has been read and only with a
+ * database open; every preload swallows its errors.
  */
 
 import { browser } from '$app/env';
 import { preloadCode } from '$app/navigation';
 import { match } from '$app/paths';
+import { ensureDatabaseLoaded } from '$lib/database/bootstrap';
 import { databaseStore } from '$lib/database/database.svelte';
 
 type PreloadProgress = {
@@ -35,16 +37,28 @@ class Preloader {
 	#activeRun = 0;
 
 	warmSection(section: 'home' | 'archive'): void {
-		if (section === 'home') {
-			this.#warm('home', ['/archive', '/p', '/players', '/settings', '/database', '/guides']);
-		} else {
-			this.#warm('archive', ['/archive/edit', '/archive/new', '/archive/import-export']);
-		}
+		void this.#withDatabase(() => {
+			if (section === 'home') {
+				this.#warm('home', ['/archive', '/p', '/players', '/settings', '/database', '/guides']);
+			} else {
+				this.#warm('archive', ['/archive/edit', '/archive/new', '/archive/import']);
+			}
+		});
+	}
+
+	/** Runs `warm` after storage has been read, unless there is no database. */
+	async #withDatabase(warm: () => void): Promise<void> {
+		await ensureDatabaseLoaded();
+		if (databaseStore.hasDatabase) warm();
 	}
 
 	/** Warm a profile's subtree under `base` (`/p/<scope>/<uid>`). A loaded profile is also hydrated,
 	 *  which the store keeps; a private one is assembled by its page from the store's cache. */
 	warmProfile(uid: string, base: string, scope: 'private' | 'loaded' = 'private'): void {
+		void this.#withDatabase(() => this.#warmProfile(uid, base, scope));
+	}
+
+	#warmProfile(uid: string, base: string, scope: 'private' | 'loaded'): void {
 		const hrefs = [
 			base,
 			`${base}/campaigns`,
