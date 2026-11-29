@@ -109,24 +109,33 @@ export const buildDwl = defineCampaignBuilder<CampaignDwl>('dwl', (plays) => ({
 
 ## Primitive catalogue
 
-Import primitives from `$lib/components/profile/_primitives` (a barrel).
+Import primitives from `$lib/components/profile/_primitives` (a barrel). Shared tones live in
+`_primitives/tones.ts`: `COUNT_ACCENT` / `COUNT_MUTED` for counts, `ACCENT.{good,caution,bad,sky,violet}`
+for meaning, `UNREACHED` for something not reached yet, `ROW_DIVIDER`, `PANEL`, and `BIG_NUMBER.{lg,md,sm}`.
+Use them instead of writing the colour classes again.
 
 | You need… | Use | Notes |
 |---|---|---|
 | A per-scenario passport | `ScenarioInfo` (campaigns/campaign/) | `ctx`, `empty` (replaces `stats`), `headerCards` (card or portrait thumbs), `showPlays`, snippets `stats` / `children` / `headerMeta` / `cornerExtra`. Plays, Succeed/Failed, resolutions, reward highscore and the scenario's achievements come for free. |
 | A per-version table | `ScenarioVersionTable` (campaigns/campaign/) | Register the version axis in `stats/version-stats.ts` `VERSION_AXES`; pass `label(version)`. Log-only safety and VP/XP wording are derived. `VersionBreakdown` is the raw table under it. |
-| Big numbers with captions | `StatNumbers` | Rows of `Stat[]` or `{ heading, stats, nonLog?, keepEmpty? }`. A stat takes `value` or `tally` (hovers to its per-difficulty breakdown). All-zero groups hide themselves; `empty` shows when nothing is left; `logOnly` hides `nonLog` groups. |
+| Big numbers with captions | `StatNumbers` | A stat's `of` adds a muted `/ max`. Rows of `Stat[]` or `{ heading, stats, nonLog?, keepEmpty? }`. A stat takes `value` or `tally` (hovers to its per-difficulty breakdown). All-zero groups hide themselves; `empty` shows when nothing is left; `logOnly` hides `nonLog` groups. |
 | One number in a table cell with a difficulty hover | `CountWithBreakdown` | `tally` or `value` + `byTier`. |
 | A table | `WidgetTable` | `columns` + a `row` snippet. Never a raw `<table>`. |
 | A first cell with a scenario icon and name | `ScenarioNameCell` (campaigns/campaign/) | |
 | Card rows with a trailing value | `CardLineList` | Trailing snippet: a count, a date, or a `CardStrip`. |
 | A wall of square tiles lit by count | `LitTileGrid` | A tile takes a card `code` (art + default label) or an `image`; hover `detail` via `tallyDetail` from `utils/difficulty.ts`. A tile with no image shows its name inside instead of below. It is a size container, so in a shrink-wrapped flex parent give its wrapper a width. |
-| A single card or portrait thumbnail | `CardThumb` | `code` or `src`; alt/title default to the card name. |
+| A single card or portrait thumbnail | `CardThumb` | `code` or `src`; alt/title default to the card name; `dim` greys an unreached one. |
+| A thumb beside or above its numbers | `ThumbStats` | `position` beside \| above, snippets `thumb` and `children`. |
+| A `×n` count, dash at zero | `TimesCount` | `value` or `tally` (difficulty hover); tone `COUNT_ACCENT` by default. |
+| An achievement's trophy and `×count` | `AchievementMark` | `earned`, `count`. |
+| A small label pill | `Chip` | Neutral by default; `class` recolours it. |
+| Card rows with a count | `CardCountList` | Ranked card rows for the deck pages. |
+| Investigator rows with a figure | `InvestigatorRows` | Portrait, name and a trailing figure, linking to the investigator page. |
 | Full card scans with a count pill | `CardScanWall` | `items {card, count}[]`, `cols`, `dimUnused`, `badge` snippet. |
 | A link tile to a sub-page | `NavTile` | |
 | An equal-width icon sequence with sublabels | `IconTrack` | Powers `RoutingTrack`, `PtcTokenChain`, the two-sided chains. |
 | A scenario's encounter icon | `ScenarioSetIcon` | |
-| A muted sub-heading / caption | `SectionLabel` | `variant` heading \| label, `align`. |
+| A muted sub-heading / caption | `SectionLabel` | `variant` heading \| label, `align`, `sub` (a muted suffix such as `3/11`). |
 | A footnote under the content | `WidgetNote` | |
 | "Nothing recorded yet" | `WidgetEmpty` (or the `empty` props above) | |
 | Resolution chips | `ResolutionChips` (campaigns/campaign/) | |
@@ -145,6 +154,10 @@ Import primitives from `$lib/components/profile/_primitives` (a barrel).
 | A card class's colours | `classTone(cls)` | `{fill, text, border, tint, stripe}` class strings; never build a class name from a string. |
 | A tooltip no primitive covers | `HoverTipState` + `HoverTip` | `tip.show(title, detail \| detail[], e)`, `onmouseleave={tip.hide}`, then `<HoverTip {tip} />` once. |
 | The log-only placeholder | `NonLogPlaceholder` | Rendered by the framework for `nonLog: 'full'` widgets. |
+| A passport's corner figure | `CornerStat` (campaigns/campaign/) | Used by `ScenarioInfo` and `TskScenarioInfo`. |
+| A plain count's tile hover | `countDetail` (campaigns/campaign/tile-detail.ts) | Wraps `tallyDetail` for bare numbers. |
+| Version rows for `ScenarioVersionTable` | `hasVersionTable`, `versionRows` (campaigns/campaign/version-table.ts) | |
+| Text with Arkham markup in `{@html}` | `safeMarkup` (`$lib/profile/markup`) | Escapes first; never pass loaded-profile text to `parseArkhamMarkup` directly. |
 
 From `@5argon/arkham-life-ui`: `CardLine`, `CardStrip`, `EncounterSetIcon`, `FaIcon`,
 `parseArkhamMarkup`. Prefer a profile primitive when one fits.
@@ -188,7 +201,12 @@ These pages read decks, not logs. Their data is the deck career:
   investigator's decks ran. `deck-history.ts` joins it at assembly with each campaign's date, listing,
   outcome and fate, into `deckHistory`, `investigatorCareers` and `deckCareer`.
 - Count a card under `canonCardCode` and an investigator under `canonInvestigator`
-  (`card-identity.ts`), so reprints and parallels never split a count.
+  (`card-identity.ts`), so reprints and parallels never split a count. `canonCardCode` follows the
+  data's `duplicate_of` links (Revised Core first); cards that only share a name stay apart.
+- Ownership universes come from `ownedCanonCards` read against `cardStats`: what the player owns
+  plus what they played. Sums and averages over a set of decks come from `deck-totals.ts` and
+  `deckShape()` (`deck-views.ts`); a record of plays from `play-record.ts`; a renderer reaches the
+  investigator career it shows through `careerOf(c)`.
 - The bundled card data has no card text. Roles (fight, clue, …) and themes (bless, seal, cancel, …)
   come from `life/scripts/card-roles.mjs`, which reads the full text in `cards-json/pack` and writes
   `src/lib/data/card-roles.json`; `yarn card-roles` regenerates it. Read them with `cardTags` and
