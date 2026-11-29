@@ -5,9 +5,11 @@
 	import { DWL_SACRIFICE_ALLIES, type CampaignDwl } from '$lib/campaign/campaigns/dwl';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
-		CountWithBreakdown,
+		COUNT_MUTED,
 		StatNumbers,
-		WidgetTable
+		TimesCount,
+		WidgetTable,
+		widgetTableCell
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
@@ -37,20 +39,12 @@
 		{#if hasAllies}
 			<WidgetTable {columns} rows={allies} key={(r) => r.id}>
 				{#snippet row(r)}
-					<td class="py-2 pr-3 align-middle"><CardLine card={r.card} hideQuantity /></td>
-					<td class="py-2 pr-3 text-right align-middle">
-						<CountWithBreakdown
-							value={r.survived.total || '—'}
-							tally={r.survived}
-							class="font-semibold text-black tabular-nums dark:text-white"
-						/>
+					<td class="{widgetTableCell} align-middle"><CardLine card={r.card} hideQuantity /></td>
+					<td class="{widgetTableCell} text-right align-middle tabular-nums">
+						<TimesCount tally={r.survived} class={COUNT_MUTED} />
 					</td>
-					<td class="py-2 pr-3 text-right align-middle">
-						<CountWithBreakdown
-							value={r.sacrificed.total || '—'}
-							tally={r.sacrificed}
-							class="text-secondary-700 dark:text-secondary-300 font-semibold tabular-nums"
-						/>
+					<td class="{widgetTableCell} text-right align-middle tabular-nums">
+						<TimesCount tally={r.sacrificed} />
 					</td>
 				{/snippet}
 			</WidgetTable>

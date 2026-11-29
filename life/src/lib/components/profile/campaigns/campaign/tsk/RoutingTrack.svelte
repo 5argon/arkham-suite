@@ -11,13 +11,11 @@
 	let {
 		route,
 		highlight,
-		size = '1.4rem',
 		nowrap = false
 	}: {
 		route: TskRoute | null;
 		/** The scenario to emphasise; the others dim. */
 		highlight?: string;
-		size?: string;
 		nowrap?: boolean;
 	} = $props();
 
@@ -46,7 +44,7 @@
 </script>
 
 {#if route}
-	<IconTrack {items} {size} cellWidth="1em" gap="0.4em" wrap={!nowrap}>
+	<IconTrack {items} cellWidth="1em" gap="0.4em" wrap={!nowrap}>
 		{#snippet icon(it)}
 			<ScenarioSetIcon iconSet={it.iconSet} fallback={initials(it.name)} />
 		{/snippet}

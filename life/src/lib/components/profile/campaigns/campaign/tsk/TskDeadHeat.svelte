@@ -2,8 +2,15 @@
 <script lang="ts">
 	import type { CampaignTsk, DeadHeatBestRun } from '$lib/campaign/campaigns/tsk/profile';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { SectionLabel, StatNumbers, WidgetTable } from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
+	import {
+		COUNT_ACCENT,
+		COUNT_MUTED,
+		SectionLabel,
+		StatNumbers,
+		WidgetTable,
+		widgetTableCell
+	} from '$lib/components/profile/_primitives';
+
 	import * as m from '$lib/paraglide/messages.js';
 	import TskScenarioInfo from './TskScenarioInfo.svelte';
 
@@ -36,13 +43,11 @@
 		{m.campaign_tsk_deadheat_players_n({ count: r.players })}
 	</td>
 	<td class="{widgetTableCell} text-primary-500 tabular-nums">{r.civilians}</td>
-	<td class="{widgetTableCell} text-secondary-700 dark:text-secondary-300 tabular-nums"
-		>{r.rescued}</td
-	>
-	<td class="{widgetTableCell} text-primary-700 dark:text-primary-300 tabular-nums">{r.slain}</td>
+	<td class="{widgetTableCell} {COUNT_ACCENT} tabular-nums">{r.rescued}</td>
+	<td class="{widgetTableCell} {COUNT_MUTED} tabular-nums">{r.slain}</td>
 	<td
 		class="{widgetTableCell} tabular-nums {r.score > 0
-			? 'text-secondary-700 dark:text-secondary-300 font-semibold'
+			? `${COUNT_ACCENT} font-semibold`
 			: 'text-primary-400'}"
 	>
 		{signed(r.score)}

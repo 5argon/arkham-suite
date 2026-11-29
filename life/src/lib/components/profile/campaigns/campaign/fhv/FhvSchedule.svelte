@@ -10,9 +10,9 @@
 		StatNumbers,
 		WidgetEmpty,
 		WidgetTable,
+		widgetTableCell,
 		type LitTile
 	} from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioNameCell from '../ScenarioNameCell.svelte';
 	import { fhvAreaName, fhvSlotLabels } from './fhv-labels';

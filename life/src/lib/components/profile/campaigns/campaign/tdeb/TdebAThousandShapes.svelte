@@ -2,7 +2,7 @@
 <script lang="ts">
 	import type { CampaignTdeb } from '$lib/campaign/campaigns/tdeb';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { CardThumb, StatNumbers } from '$lib/components/profile/_primitives';
+	import { CardThumb, StatNumbers, ThumbStats } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
 	import { SILVER_KEY_CODE } from '../tde/tde-cards';
@@ -13,28 +13,34 @@
 	const keys = $derived(tdeb?.shared.silverKey.obtained ?? 0);
 </script>
 
+{#snippet numbers()}
+	<StatNumbers
+		empty={m.campaign_tdeb_shapes_empty()}
+		rows={[
+			{
+				heading: m.campaign_tdeb_shapes_descent_heading(),
+				stats: [
+					{ value: r?.survivedDescent, label: m.campaign_tdeb_shapes_survived() },
+					{ value: r?.diedDescent, label: m.campaign_tdeb_shapes_died() }
+				]
+			},
+			{
+				heading: m.campaign_tdeb_shapes_key_heading(),
+				stats: [{ value: keys, label: m.campaign_tdeb_shapes_key() }]
+			}
+		]}
+	/>
+{/snippet}
+
 <ScenarioInfo {ctx}>
 	{#snippet stats()}
-		<div class="flex items-start justify-center gap-4">
-			{#if keys}
-				<CardThumb code={SILVER_KEY_CODE} />
-			{/if}
-			<StatNumbers
-				empty={m.campaign_tdeb_shapes_empty()}
-				rows={[
-					{
-						heading: m.campaign_tdeb_shapes_descent_heading(),
-						stats: [
-							{ value: r?.survivedDescent, label: m.campaign_tdeb_shapes_survived() },
-							{ value: r?.diedDescent, label: m.campaign_tdeb_shapes_died() }
-						]
-					},
-					{
-						heading: m.campaign_tdeb_shapes_key_heading(),
-						stats: [{ value: keys, label: m.campaign_tdeb_shapes_key() }]
-					}
-				]}
-			/>
-		</div>
+		{#if keys}
+			<ThumbStats>
+				{#snippet thumb()}<CardThumb code={SILVER_KEY_CODE} />{/snippet}
+				{@render numbers()}
+			</ThumbStats>
+		{:else}
+			{@render numbers()}
+		{/if}
 	{/snippet}
 </ScenarioInfo>

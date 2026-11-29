@@ -2,7 +2,7 @@
 <script lang="ts">
 	import { getCampaignLog } from '@5argon/arkham-campaign-data';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { StatNumbers, WidgetEmpty } from '$lib/components/profile/_primitives';
+	import { StatNumbers, WidgetEmpty, WidgetNote } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let { ctx }: CampaignWidgetProps<unknown> = $props();
@@ -24,7 +24,7 @@
 		]}
 	/>
 	{#if names.length}
-		<p class="text-primary-500 mt-2 text-center text-xs">{names.join(' · ')}</p>
+		<WidgetNote>{names.join(' · ')}</WidgetNote>
 	{/if}
 {:else}
 	<WidgetEmpty>{m.standalone_blob_inside_empty()}</WidgetEmpty>

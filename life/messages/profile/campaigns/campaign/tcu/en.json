@@ -37,6 +37,7 @@
 	"campaign_tcu_fate_disappeared_into_the_mist": "Disappeared into the mist",
 	"campaign_tcu_fate_pulled_into_the_spectral_realm": "Pulled into the spectral realm",
 	"campaign_tcu_person_trail": "Trail picked up {times}",
+	"campaign_tcu_person_count": "{label} ×{count}",
 	"campaign_tcu_person_alive": "Alive at Union",
 	"campaign_tcu_person_dead": "Dead by Union",
 	"campaign_tcu_person_none": "No record yet",

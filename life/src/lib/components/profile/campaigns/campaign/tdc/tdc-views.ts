@@ -17,7 +17,6 @@ const artifact = (id: string): TdcStat => ({
 	label: () => logText('tdc', `artifacts_earned.${id}`)
 });
 
-/** Each dive site's passport: its header card and its forks under short labels. */
 export const TDC_SCENARIO_VIEWS: Record<string, TdcScenarioView> = {
 	one_last_job: {
 		header: { code: '11765' },

@@ -38,7 +38,11 @@
 			{
 				keepEmpty: true,
 				stats: [
-					{ value: `${blob?.mostEscaped ?? 0} / 3`, label: m.standalone_lol_most_escaped() },
+					{
+						value: blob?.mostEscaped ?? 0,
+						of: LOL_GROUPS.length,
+						label: m.standalone_lol_most_escaped()
+					},
 					{ tally: blob?.epic, label: m.standalone_lol_epic() }
 				]
 			}

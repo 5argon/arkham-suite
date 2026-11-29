@@ -1,6 +1,6 @@
 import { entryLabel, itemLabel, loadCampaignLog } from '$lib/campaign/records/campaign-log-source';
 import type { LitTile } from '$lib/components/profile/_primitives';
-import { times } from '$lib/profile/plural';
+import { countDetail } from '../tile-detail';
 
 const log = loadCampaignLog('eoe');
 
@@ -24,10 +24,10 @@ export function litTiles(
 	});
 }
 
-/** A tile detail: `some` with "once / twice / N times" when lit, else `none`. */
+/** A tile detail: `some` with "N times" when lit, else `none`. */
 export function timesDetail(
 	some: (inputs: { times: string }) => string,
 	none: () => string
 ): (count: number) => string {
-	return (count) => (count ? some({ times: times(count) }) : none());
+	return (count) => countDetail(count, none, (times) => some({ times }));
 }

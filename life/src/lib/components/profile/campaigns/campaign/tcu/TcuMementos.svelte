@@ -26,10 +26,14 @@
 </script>
 
 {#if tcu?.mementosCount}
-	<div class="space-y-3">
-		<SectionLabel variant="heading" align="center"
-			>{m.campaign_tcu_mementos_coverage()} — {tcu.mementosCount}</SectionLabel
+	<div>
+		<SectionLabel
+			variant="heading"
+			align="center"
+			sub={m.campaign_count_of({ shown: tcu.mementosCount, total: tiles.length })}
 		>
+			{m.campaign_tcu_mementos_coverage()}
+		</SectionLabel>
 		<LitTileGrid
 			{tiles}
 			colsClass="grid-cols-4 @3xl:grid-cols-8"

@@ -4,12 +4,13 @@ import {
 	type AllegianceSide
 } from '$lib/campaign/campaigns/tcu';
 import { scenarioName } from '$lib/campaign/records/campaign-log-source';
+import { ACCENT } from '$lib/components/profile/_primitives';
 import * as m from '$lib/paraglide/messages.js';
 import type { TwoSidedSpec } from '../two-sided';
 
 export const ALLEGIANCE_TINT: Record<AllegianceSide, string> = {
-	lodge: 'text-sky-600 dark:text-sky-400',
-	coven: 'text-emerald-600 dark:text-emerald-400'
+	lodge: ACCENT.sky,
+	coven: ACCENT.good
 };
 
 /** The interludes borrow the icon of the scenario they follow. */

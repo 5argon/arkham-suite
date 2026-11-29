@@ -5,6 +5,7 @@
 	import {
 		CardThumb,
 		StatNumbers,
+		ThumbStats,
 		WidgetEmpty,
 		type Stat
 	} from '$lib/components/profile/_primitives';
@@ -50,10 +51,10 @@
 </script>
 
 {#if anyData}
-	<div class="flex items-start gap-4">
-		<CardThumb code={spec.card} objectTop />
-		<div class="flex-1"><StatNumbers rows={[spec.stats]} /></div>
-	</div>
+	<ThumbStats>
+		{#snippet thumb()}<CardThumb code={spec.card} objectTop />{/snippet}
+		<StatNumbers rows={[spec.stats]} />
+	</ThumbStats>
 {:else}
 	<WidgetEmpty>{spec.empty}</WidgetEmpty>
 {/if}

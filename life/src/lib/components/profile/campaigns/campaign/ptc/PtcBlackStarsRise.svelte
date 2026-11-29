@@ -4,7 +4,7 @@
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { SectionLabel, StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
-	import PtcCardCountList from './PtcCardCountList.svelte';
+	import PtcCardDateList from './PtcCardDateList.svelte';
 	import PtcScenarioInfo from './PtcScenarioInfo.svelte';
 
 	let { blob: ptc, ctx }: CampaignWidgetProps<CampaignPtc> = $props();
@@ -18,18 +18,16 @@
 	const hasData = $derived(path.some((s) => s.value) || weaknesses.length > 0);
 </script>
 
-<PtcScenarioInfo {ptc} {ctx} empty={hasData ? null : m.campaign_ptc_bsr_empty()}>
+<PtcScenarioInfo blob={ptc} {ctx} empty={hasData ? null : m.campaign_ptc_bsr_empty()}>
 	{#snippet stats()}
-		<div class="space-y-4">
-			<StatNumbers rows={[path]} />
-			{#if weaknesses.length}
-				<div>
-					<SectionLabel variant="heading" align="center"
-						>{m.campaign_ptc_bsr_weakness_heading()}</SectionLabel
-					>
-					<PtcCardCountList items={weaknesses} weaknessPool="black_stars_rise" />
-				</div>
-			{/if}
-		</div>
+		<StatNumbers rows={[path]} />
+		{#if weaknesses.length}
+			<div>
+				<SectionLabel variant="heading" align="center"
+					>{m.campaign_ptc_bsr_weakness_heading()}</SectionLabel
+				>
+				<PtcCardDateList items={weaknesses} weaknessPool="black_stars_rise" />
+			</div>
+		{/if}
 	{/snippet}
 </PtcScenarioInfo>

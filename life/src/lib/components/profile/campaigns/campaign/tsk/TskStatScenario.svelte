@@ -17,8 +17,8 @@
 		{#if content}
 			<StatNumbers rows={content.rows} />
 			{#each content.sections ?? [] as s (s.heading)}
-				<div class="mt-3 flex flex-col gap-2">
-					<SectionLabel>{s.heading}</SectionLabel>
+				<div>
+					<SectionLabel variant="heading" align="center">{s.heading}</SectionLabel>
 					<StatNumbers rows={s.rows} />
 				</div>
 			{/each}

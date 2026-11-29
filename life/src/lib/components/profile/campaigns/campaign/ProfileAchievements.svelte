@@ -1,9 +1,15 @@
 <!-- @component Official achievements per campaign with their text; list achievements expand into their items. -->
 <script lang="ts">
+	import { safeMarkup } from '$lib/profile/markup';
 	import * as m from '$lib/paraglide/messages.js';
-	import { FaIcon, FaIconType, parseArkhamMarkup } from '@5argon/arkham-life-ui';
+	import { FaIcon, FaIconType } from '@5argon/arkham-life-ui';
 	import type { ProfileFamily } from '$lib/campaign/achievements/achievement-aggregate';
-	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
+	import {
+		AchievementMark,
+		HoverTip,
+		HoverTipState,
+		UNREACHED
+	} from '$lib/components/profile/_primitives';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 
 	let {
@@ -18,7 +24,7 @@
 </script>
 
 {#if families.length}
-	<div class="space-y-5">
+	<div class="@container space-y-4">
 		{#each families as fam (fam.family)}
 			<div>
 				{#if showFamilyName}
@@ -29,7 +35,7 @@
 				{/if}
 				<ul class="space-y-2.5">
 					{#each fam.achievements as a (a.id)}
-						<li class="text-sm" class:opacity-45={!a.earned}>
+						<li class="text-sm {a.earned ? '' : UNREACHED}">
 							<div
 								role="note"
 								aria-label={a.earned
@@ -48,30 +54,18 @@
 									)}
 								onmouseleave={tip.hide}
 							>
-								<span
-									class={a.earned
-										? 'text-yellow-500 dark:text-yellow-400'
-										: 'text-primary-300 dark:text-primary-600'}
-								>
-									<FaIcon icon={FaIconType.Achievement} />
-								</span>
+								<AchievementMark earned={a.earned} count={a.earnCount} />
 								<span class="font-medium text-black dark:text-white">{a.title}</span>
-								{#if a.earnCount > 1}
-									<span
-										class="text-secondary-600 dark:text-secondary-400 text-xs font-semibold tabular-nums"
-										>×{a.earnCount}</span
-									>
-								{/if}
 							</div>
 							{#if a.text}
 								<p class="text-primary-500 mt-0.5 pl-6 text-xs">
-									{@html parseArkhamMarkup(a.text)}
+									{@html safeMarkup(a.text)}
 								</p>
 							{/if}
 							{#if a.items?.length}
-								<ul class="mt-1 grid grid-cols-1 gap-x-4 gap-y-0.5 pl-6 sm:grid-cols-2">
+								<ul class="mt-1 grid grid-cols-1 gap-x-4 gap-y-0.5 pl-6 @sm:grid-cols-2">
 									{#each a.items as it (it.id)}
-										<li class="flex items-center gap-1.5 text-xs" class:opacity-50={!it.earned}>
+										<li class="flex items-center gap-1.5 text-xs {it.earned ? '' : UNREACHED}">
 											<span
 												class={it.earned
 													? 'text-secondary-500'

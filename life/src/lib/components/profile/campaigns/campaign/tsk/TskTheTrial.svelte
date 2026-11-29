@@ -5,11 +5,16 @@
 	import { coterieVoteRows } from '$lib/campaign/campaigns/tsk/solver';
 	import { cardByCode } from '$lib/card-data';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { SectionLabel, WidgetEmpty, WidgetTable } from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
+	import {
+		SectionLabel,
+		TimesCount,
+		WidgetEmpty,
+		WidgetTable,
+		widgetTableCell
+	} from '$lib/components/profile/_primitives';
+
 	import * as m from '$lib/paraglide/messages.js';
 	import RouteHighlightTable from './RouteHighlightTable.svelte';
-	import TskCount from './TskCount.svelte';
 
 	let { blob: tsk, ctx }: CampaignWidgetProps<CampaignTsk> = $props();
 
@@ -55,7 +60,7 @@
 {/snippet}
 
 {#if anyData}
-	<div class="flex flex-col gap-4">
+	<div class="space-y-4">
 		<WidgetTable
 			columns={[
 				{ label: m.campaign_tsk_coterie_col_member() },
@@ -93,7 +98,7 @@
 				</td>
 				<td class="{widgetTableCell} text-primary-500 align-middle">{r.triggerLabel}</td>
 				<td class="{widgetTableCell} text-right align-middle tabular-nums"
-					><TskCount value={r.count} bright /></td
+					><TimesCount value={r.count} /></td
 				>
 			{/snippet}
 		</WidgetTable>
@@ -111,7 +116,7 @@
 				>
 					{#snippet cells(h)}
 						<td class="{widgetTableCell} tabular-nums"
-							><TskCount value={h.count} prefix={h.prefix} bright /></td
+							><TimesCount value={h.count} prefix={h.prefix} /></td
 						>
 					{/snippet}
 				</RouteHighlightTable>

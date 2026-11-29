@@ -3,11 +3,11 @@
 	import type { CampaignTsk } from '$lib/campaign/campaigns/tsk/profile';
 	import type { Tally } from '$lib/campaign/utils/tally';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { StatNumbers } from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
+	import { StatNumbers, TimesCount, widgetTableCell } from '$lib/components/profile/_primitives';
+
 	import * as m from '$lib/paraglide/messages.js';
 	import RouteHighlightTable, { type RouteHighlightRow } from './RouteHighlightTable.svelte';
-	import TskCount from './TskCount.svelte';
+
 	import TskScenarioInfo from './TskScenarioInfo.svelte';
 
 	let { blob: tsk, ctx }: CampaignWidgetProps<CampaignTsk> = $props();
@@ -63,7 +63,7 @@
 			]}
 		>
 			{#snippet cells(r)}
-				<td class="{widgetTableCell} tabular-nums"><TskCount tally={r.runs} /></td>
+				<td class="{widgetTableCell} tabular-nums"><TimesCount tally={r.runs} /></td>
 			{/snippet}
 		</RouteHighlightTable>
 	{/if}

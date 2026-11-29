@@ -12,7 +12,7 @@
 </script>
 
 {#if frost?.max != null}
-	<div class="space-y-3">
+	<div class="space-y-4">
 		<TokenCoinRow
 			token={ChaosToken.TokenFrost}
 			label={m.campaign_eote_frost_max_winning()}

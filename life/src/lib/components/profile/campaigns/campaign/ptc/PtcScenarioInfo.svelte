@@ -4,18 +4,24 @@
 	import type { CampaignPtc } from '$lib/campaign/campaigns/ptc';
 	import { cardByCode } from '$lib/card-data';
 	import type { WidgetContext } from '$lib/components/profile/_framework/widget-context';
-	import { CountWithBreakdown, HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
+	import {
+		COUNT_ACCENT,
+		COUNT_MUTED,
+		CountWithBreakdown,
+		HoverTip,
+		HoverTipState
+	} from '$lib/components/profile/_primitives';
 	import type { Tally } from '$lib/campaign/utils/tally';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
 
 	let {
-		ptc,
+		blob: ptc,
 		ctx,
 		empty = null,
 		stats
 	}: {
-		ptc: CampaignPtc | null;
+		blob: CampaignPtc | null;
 		ctx: WidgetContext;
 		empty?: string | null;
 		stats: Snippet;
@@ -58,13 +64,13 @@
 						m.campaign_ptc_vip_bonus_label(),
 						m.campaign_ptc_vip_bonus_tip({ name }),
 						vip.bonus,
-						'text-secondary-700 dark:text-secondary-300'
+						COUNT_ACCENT
 					)}
 					{@render record(
 						m.campaign_ptc_vip_slain_here_label(),
 						m.campaign_ptc_vip_slain_here_tip({ name }),
 						vip.slainHere,
-						'text-primary-700 dark:text-primary-300'
+						COUNT_MUTED
 					)}
 				</div>
 			{/if}

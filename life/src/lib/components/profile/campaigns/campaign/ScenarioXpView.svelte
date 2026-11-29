@@ -9,8 +9,13 @@
 		rewardUnit
 	} from '$lib/campaign/utils/scenario-reward';
 	import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
-	import { HoverTip, HoverTipState, WidgetTable } from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
+	import {
+		COUNT_ACCENT,
+		HoverTip,
+		HoverTipState,
+		WidgetTable,
+		widgetTableCell
+	} from '$lib/components/profile/_primitives';
 	import ScenarioNameCell from './ScenarioNameCell.svelte';
 
 	let {
@@ -43,7 +48,7 @@
 </script>
 
 {#if withData.length}
-	<div class="space-y-3">
+	<div class="space-y-4">
 		{#each withData as camp (camp.family)}
 			<div>
 				{#if showFamilyName}
@@ -63,7 +68,7 @@
 									role="img"
 									aria-label="{s.name} — {tierBreakdown(vd, s.bestByTier) ||
 										rewardUnit(vd, s.best)}"
-									class="text-secondary-600 dark:text-secondary-400 cursor-default font-semibold"
+									class="{COUNT_ACCENT} cursor-default font-semibold"
 									onmouseenter={(e) => tip.show(s.name, tierBreakdown(vd, s.bestByTier), e)}
 									onmouseleave={tip.hide}>{rewardUnit(vd, s.best)}</span
 								>

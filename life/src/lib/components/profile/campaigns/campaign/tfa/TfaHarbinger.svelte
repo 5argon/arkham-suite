@@ -2,7 +2,12 @@
 <script lang="ts">
 	import type { CampaignTfa } from '$lib/campaign/campaigns/tfa';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { CardThumb, StatNumbers, type StatGroup } from '$lib/components/profile/_primitives';
+	import {
+		CardThumb,
+		StatNumbers,
+		ThumbStats,
+		type StatGroup
+	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import { TFA_CARD } from './tfa-shared';
 
@@ -28,9 +33,7 @@
 	]);
 </script>
 
-<div class="flex items-start gap-3">
-	<CardThumb {...TFA_CARD.harbinger} />
-	<div class="min-w-0 flex-1">
-		<StatNumbers logOnly={ctx.logOnly} empty={m.campaign_tfa_harbinger_empty()} {rows} />
-	</div>
-</div>
+<ThumbStats>
+	{#snippet thumb()}<CardThumb {...TFA_CARD.harbinger} />{/snippet}
+	<StatNumbers logOnly={ctx.logOnly} empty={m.campaign_tfa_harbinger_empty()} {rows} />
+</ThumbStats>

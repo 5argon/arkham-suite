@@ -2,7 +2,13 @@
 <script lang="ts">
 	import { FHV_DANCERS, type CampaignFhv } from '$lib/campaign/campaigns/fhv';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { LitTileGrid, StatNumbers, WidgetEmpty } from '$lib/components/profile/_primitives';
+	import {
+		COUNT_ACCENT,
+		LitTileGrid,
+		StatNumbers,
+		WidgetEmpty,
+		WidgetNote
+	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import { fhvVillagerTiles } from './fhv-tiles';
 
@@ -29,9 +35,9 @@
 	<div class="space-y-4">
 		<LitTileGrid {tiles} layout="flex" objectTop />
 		{#if dance.best >= 4}
-			<p class="text-secondary-600 dark:text-secondary-400 text-center text-xs font-semibold">
-				{m.campaign_fhv_dance_queen()}
-			</p>
+			<WidgetNote>
+				<span class="{COUNT_ACCENT} font-semibold">{m.campaign_fhv_dance_queen()}</span>
+			</WidgetNote>
 		{/if}
 		<StatNumbers
 			rows={[

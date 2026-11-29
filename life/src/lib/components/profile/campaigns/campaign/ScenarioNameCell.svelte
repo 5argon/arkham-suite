@@ -1,20 +1,14 @@
-<!-- @component A table cell with a scenario's encounter-set icon and name; `iconSet` overrides the icon of `scenarioId`. -->
+<!-- @component A table cell with a scenario's encounter-set icon and name. -->
 <script lang="ts">
-	import type { EncounterSet } from '@5argon/arkham-kohaku';
-	import ScenarioSetIcon from '$lib/components/profile/_primitives/ScenarioSetIcon.svelte';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
+	import { ScenarioSetIcon, UNREACHED, widgetTableCell } from '$lib/components/profile/_primitives';
 
 	let {
 		scenarioId,
-		iconSet,
-		fallback,
 		name,
 		muted = false,
 		faded = false
 	}: {
-		scenarioId?: string;
-		iconSet?: EncounterSet | null;
-		fallback?: string;
+		scenarioId: string;
 		name: string;
 		muted?: boolean;
 		/** Fade the whole cell. */
@@ -23,9 +17,9 @@
 </script>
 
 <td class="{widgetTableCell} whitespace-nowrap">
-	<span class="flex items-center gap-1.5" class:opacity-50={faded}>
+	<span class="flex items-center gap-1.5 {faded ? UNREACHED : ''}">
 		<span class="text-primary-600 dark:text-primary-300 shrink-0" style="font-size:1.1rem">
-			<ScenarioSetIcon {scenarioId} {iconSet} {fallback} />
+			<ScenarioSetIcon {scenarioId} />
 		</span>
 		<span class={muted ? 'text-primary-600 dark:text-primary-300' : 'text-black dark:text-white'}
 			>{name}</span

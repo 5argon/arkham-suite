@@ -4,12 +4,14 @@
 	import type { Tally } from '$lib/campaign/utils/tally';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
+		ACCENT,
+		COUNT_ACCENT,
 		CountWithBreakdown,
 		StatNumbers,
 		WidgetEmpty,
-		WidgetTable
+		WidgetTable,
+		widgetTableCell
 	} from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 	import FhvPortrait from './FhvPortrait.svelte';
 
@@ -71,23 +73,17 @@
 				</td>
 				<td class="{widgetTableCell} text-right whitespace-nowrap tabular-nums">
 					<span
-						class="font-semibold {r.score >= r.max
-							? 'text-secondary-600 dark:text-secondary-400'
-							: 'text-black dark:text-white'}">{r.score}</span
+						class="font-semibold {r.score >= r.max ? COUNT_ACCENT : 'text-black dark:text-white'}"
+						>{r.score}</span
 					><span class="text-primary-400 text-xs"> / {r.max}</span>
 				</td>
 				<td class="{widgetTableCell} text-center"
 					>{@render mark(r.t.danced, 'text-rose-600 dark:text-rose-400')}</td
 				>
-				<td class="{widgetTableCell} text-center"
-					>{@render mark(r.t.stood, 'text-sky-600 dark:text-sky-400')}</td
+				<td class="{widgetTableCell} text-center">{@render mark(r.t.stood, ACCENT.sky)}</td>
+				<td class="{widgetTableCell} text-center">{@render mark(r.t.sacrificed, ACCENT.caution)}</td
 				>
-				<td class="{widgetTableCell} text-center"
-					>{@render mark(r.t.sacrificed, 'text-amber-600 dark:text-amber-400')}</td
-				>
-				<td class="{widgetTableCell} text-center"
-					>{@render mark(r.t.saved, 'text-emerald-600 dark:text-emerald-400')}</td
-				>
+				<td class="{widgetTableCell} text-center">{@render mark(r.t.saved, ACCENT.good)}</td>
 			{/snippet}
 		</WidgetTable>
 		<StatNumbers

@@ -1,6 +1,6 @@
 <!-- @component The campaign page's fixed header: its box art with the name overlaid, or just the name when the image is missing. -->
 <script lang="ts">
-	import WidgetFrame from '$lib/components/profile/_primitives/WidgetFrame.svelte';
+	import { WidgetFrame } from '$lib/components/profile/_primitives';
 
 	let { slug, name }: { slug: string; name: string } = $props();
 	const imageUrl = $derived(`/image/expansion/campaign/${slug}.webp`);

@@ -4,14 +4,14 @@
 	import type { StandaloneArchiveStat } from '$lib/campaign/outcomes/standalone-archives';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import {
-		CardThumb,
 		FinishDate,
+		InvestigatorPortrait,
 		OutcomeFace,
 		WidgetEmpty,
 		WidgetTable,
+		widgetTableCell,
 		type WidgetTableColumn
 	} from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
 	import ResolutionChips from '$lib/components/profile/campaigns/campaign/ResolutionChips.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -63,7 +63,7 @@
 				<td class={widgetTableCell}>
 					<div class="flex flex-wrap gap-1">
 						{#each h.investigators as code, i (`${code}-${i}`)}
-							<CardThumb {code} size="h-8 w-8" />
+							<InvestigatorPortrait {code} size="h-8 w-8" />
 						{/each}
 					</div>
 				</td>

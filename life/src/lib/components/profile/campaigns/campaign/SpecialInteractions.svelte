@@ -6,11 +6,11 @@
 	import { resolveCards } from '$lib/campaign/utils/card-filters';
 	import { capitalizeFirst } from '$lib/campaign/utils/entry-text';
 	import type { CampaignSpecialInteractions } from '$lib/campaign/outcomes/special-interactions';
-	import HoverTip from '$lib/components/profile/_primitives/HoverTip.svelte';
-	import { HoverTipState } from '$lib/components/profile/_primitives/hover-tip.svelte';
-	import WidgetEmpty from '$lib/components/profile/_primitives/WidgetEmpty.svelte';
+	import { HoverTip, HoverTipState, WidgetEmpty } from '$lib/components/profile/_primitives';
 
 	let { special }: { special: CampaignSpecialInteractions | null } = $props();
+
+	const ROLE: Record<string, () => string> = { lead: m.campaign_special_role_lead };
 
 	const cardsFor = (codes: readonly string[]) =>
 		resolveCards(codes, { dedupeByName: true, cap: 5 });
@@ -49,7 +49,7 @@
 					id: it.id,
 					triggered: it.triggered,
 					condition: conditionText(def.match),
-					role: def.role,
+					role: def.role ? (ROLE[def.role]?.() ?? def.role) : '',
 					why: en[it.id]?.text ?? '',
 					scenarioName: scenarioNames[def.scenario] ?? def.scenario,
 					squares

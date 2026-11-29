@@ -19,9 +19,10 @@
 		HoverTip,
 		HoverTipState,
 		WidgetTable,
+		widgetTableCell,
 		type WidgetTableColumn
 	} from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
+
 	import RoutingTrack from './RoutingTrack.svelte';
 
 	let {

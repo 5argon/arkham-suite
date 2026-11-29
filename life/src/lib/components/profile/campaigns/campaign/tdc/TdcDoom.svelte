@@ -11,10 +11,11 @@
 		WidgetNote,
 		type LitTile
 	} from '$lib/components/profile/_primitives';
-	import { times } from '$lib/profile/plural';
+
 	import * as m from '$lib/paraglide/messages.js';
 	import EndingsGrid from '../EndingsGrid.svelte';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
+	import { countDetail } from '../tile-detail';
 
 	let { blob: tdc, ctx }: CampaignWidgetProps<CampaignTdc> = $props();
 
@@ -59,9 +60,9 @@
 				id,
 				label: logText('tdc', `flooded_neighborhoods.${id}`),
 				count,
-				detail: count
-					? m.campaign_tdc_doom_flooded_count({ times: times(count) })
-					: m.campaign_tdc_doom_flooded_dry()
+				detail: countDetail(count, m.campaign_tdc_doom_flooded_dry, (times) =>
+					m.campaign_tdc_doom_flooded_count({ times })
+				)
 			};
 		})
 	);

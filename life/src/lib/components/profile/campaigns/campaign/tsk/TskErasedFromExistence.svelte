@@ -11,11 +11,9 @@
 </script>
 
 {#if erased.length}
-	<div class="overflow-x-auto">
-		<CardLineList items={erased}>
-			{#snippet trailing(it)}<FinishDate ms={it.finishDate} />{/snippet}
-		</CardLineList>
-	</div>
+	<CardLineList items={erased}>
+		{#snippet trailing(it)}<FinishDate ms={it.finishDate} />{/snippet}
+	</CardLineList>
 {:else}
 	<WidgetEmpty>{m.campaign_tsk_erased_empty()}</WidgetEmpty>
 {/if}

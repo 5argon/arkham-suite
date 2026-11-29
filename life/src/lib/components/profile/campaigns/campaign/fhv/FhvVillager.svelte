@@ -3,7 +3,12 @@
 	import { FHV_VILLAGERS, type CampaignFhv } from '$lib/campaign/campaigns/fhv';
 	import { logText, scenarioName } from '$lib/campaign/records/campaign-log-source';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { OutcomeList, WidgetEmpty, type OutcomeItem } from '$lib/components/profile/_primitives';
+	import {
+		BIG_NUMBER,
+		OutcomeList,
+		WidgetEmpty,
+		type OutcomeItem
+	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import FhvPortrait from './FhvPortrait.svelte';
 
@@ -58,9 +63,7 @@
 		<FhvPortrait {villager} size="h-24 w-20" />
 		<div class="flex-1">
 			<div class="mb-2 flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
-				<span class="text-2xl font-bold text-black tabular-nums dark:text-white"
-					>{t.maxScore ?? 0}</span
-				>
+				<span class={BIG_NUMBER.md}>{t.maxScore ?? 0}</span>
 				<span class="text-primary-400 text-sm">/ {def.max} · {m.campaign_fhv_relationship()}</span>
 				{#if t.saved.total > 0}
 					<span class="text-rogue-600 dark:text-rogue-400 ml-1 text-xs font-medium"

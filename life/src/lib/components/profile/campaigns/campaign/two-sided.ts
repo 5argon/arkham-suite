@@ -1,5 +1,5 @@
 /** What a two-sided campaign spine (PtC Doubt/Conviction, TCU Lodge/Coven) shows, declared once per
- *  campaign and handed to `SignatureRunsTable`, `TwoSidedChain` and `TwoSidedSourceTable`. */
+ *  campaign. */
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import type { SideBead, SideRun } from '$lib/campaign/campaigns/two-sided';
 import { endingText } from '$lib/campaign/outcomes/clear-status';

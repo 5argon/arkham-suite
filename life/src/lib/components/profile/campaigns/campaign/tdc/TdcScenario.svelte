@@ -19,7 +19,8 @@
 	function stat(s: TdcStat): Stat {
 		if ('glyphs' in s)
 			return {
-				value: decrypted ? `${decrypted} / ${glyphTotal}` : 0,
+				value: decrypted,
+				of: glyphTotal,
 				label: m.campaign_tdc_scenario_glyphs_label()
 			};
 		return { value: tdc?.scenarios[scenario]?.[s.key] ?? 0, label: s.label() };

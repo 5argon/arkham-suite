@@ -16,9 +16,11 @@
 <script lang="ts">
 	import {
 		CardThumb,
+		COUNT_ACCENT,
 		CountWithBreakdown,
 		OutcomeFace,
-		SectionLabel
+		SectionLabel,
+		UNREACHED
 	} from '$lib/components/profile/_primitives';
 	import ResolutionChips from './ResolutionChips.svelte';
 
@@ -30,7 +32,7 @@
 	<div class="@container">
 		<div class="mx-auto grid max-w-2xl grid-cols-1 gap-x-6 gap-y-2 @2xl:grid-cols-2">
 			{#each endings as e (e.label)}
-				<div class="flex items-center gap-2 {e.tally.total > 0 ? '' : 'opacity-45'}">
+				<div class="flex items-center gap-2 {e.tally.total > 0 ? '' : UNREACHED}">
 					<OutcomeFace kind={e.kind} label={e.label} reached={e.tally.total > 0} />
 					{#if e.code}<CardThumb code={e.code} size="h-8 w-8" objectTop />{/if}
 					<span class="min-w-0 flex-1 truncate text-sm text-black dark:text-white">{e.label}</span>
@@ -42,7 +44,7 @@
 					<CountWithBreakdown
 						value="×{e.tally.total}"
 						tally={e.tally}
-						class="text-secondary-600 dark:text-secondary-400 shrink-0 font-semibold tabular-nums"
+						class="{COUNT_ACCENT} shrink-0 font-semibold tabular-nums"
 					/>
 				</div>
 			{/each}

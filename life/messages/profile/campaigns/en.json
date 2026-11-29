@@ -32,6 +32,9 @@
 		}
 	],
 	"campaigns_trauma_who_paid": "Who paid the price",
+	"campaigns_record_wins": "{count}W",
+	"campaigns_record_losses": "{count}L",
+	"campaigns_record_unfinished": "{count}?",
 	"campaigns_trauma_party_wide_only": "(party-wide endings only)",
 	"campaigns_trauma_badge_killed": "Killed",
 	"campaigns_trauma_badge_killed_maybe": "Killed?",

@@ -7,7 +7,12 @@
 		campaignCodeForFamily,
 		campaignProduct
 	} from '$lib/components/campaign/campaign-identity';
-	import { SectionLabel, StatNumbers, WidgetEmpty } from '$lib/components/profile/_primitives';
+	import {
+		COUNT_ACCENT,
+		SectionLabel,
+		StatNumbers,
+		WidgetEmpty
+	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let { stat }: { stat: StandaloneArchiveStat | null } = $props();
@@ -50,10 +55,7 @@
 									><ProductIcon product={r.product} /></span
 								>{/if}
 							<span class="min-w-0 flex-1 truncate text-black dark:text-white">{r.name}</span>
-							<span
-								class="text-secondary-600 dark:text-secondary-400 shrink-0 font-semibold tabular-nums"
-								>×{r.plays}</span
-							>
+							<span class="{COUNT_ACCENT} shrink-0 font-semibold tabular-nums">×{r.plays}</span>
 						</li>
 					{/each}
 				</ul>

@@ -2,7 +2,12 @@
 <script lang="ts">
 	import type { CampaignTfa } from '$lib/campaign/campaigns/tfa';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { IconTrack, SectionLabel, type IconTrackItem } from '$lib/components/profile/_primitives';
+	import {
+		ACCENT,
+		IconTrack,
+		SectionLabel,
+		type IconTrackItem
+	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
 	import { TFA_CARD } from './tfa-shared';
@@ -15,10 +20,10 @@
 	}
 
 	const NEUTRAL = 'text-primary-300 dark:text-primary-600';
-	const GOLD = 'text-amber-600 dark:text-amber-400';
-	const BLUE = 'text-sky-600 dark:text-sky-400';
-	const GREEN = 'text-emerald-600 dark:text-emerald-400';
-	const VIOLET = 'text-violet-600 dark:text-violet-400';
+	const GOLD = ACCENT.caution;
+	const BLUE = ACCENT.sky;
+	const GREEN = ACCENT.good;
+	const VIOLET = ACCENT.violet;
 	const FORGE = 'text-fuchsia-600 dark:text-fuchsia-400';
 
 	/** A two-sided node lit to the side chosen more often; the hover shows both counts. */
@@ -115,7 +120,7 @@
 >
 	{#snippet stats()}
 		<div>
-			<SectionLabel align="center">{m.campaign_tfa_branch_label()}</SectionLabel>
+			<SectionLabel variant="heading" align="center">{m.campaign_tfa_branch_label()}</SectionLabel>
 			<div class="flex justify-center">
 				<IconTrack items={nodes} size="1.2rem" cellWidth="5.5em">
 					{#snippet icon(it)}

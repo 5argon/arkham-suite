@@ -36,7 +36,7 @@ export function tskBagActLabel(act: BagAct): string {
 	return action ? `${scenario} — ${action}` : scenario;
 }
 
-/** The conditions of the two `lifeInfer` Trust achievements, for the achievement gear modal. */
+/** The conditions of the two `lifeInfer` Trust achievements. */
 export function tskTrustAchievementConditions(id: string): string[] {
 	if (id === 'trust_everybody')
 		return [

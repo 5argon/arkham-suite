@@ -43,8 +43,8 @@
 		<StatNumbers
 			rows={[
 				[
-					{ value: `${uncovered} / 10`, label: m.standalone_meh_uncovered() },
-					{ value: `${solved} / 10`, label: m.standalone_meh_solved() }
+					{ value: uncovered, of: MEH_CULPRITS.length, label: m.standalone_meh_uncovered() },
+					{ value: solved, of: MEH_CULPRITS.length, label: m.standalone_meh_solved() }
 				]
 			]}
 		/>

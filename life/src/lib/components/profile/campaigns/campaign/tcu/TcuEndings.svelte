@@ -1,12 +1,13 @@
 <!-- @component Before the Black Throne: the threat that rose at Union, how the finale ended, and the finale by Twist of Fate tally. -->
 <script lang="ts">
 	import type { CampaignTcu } from '$lib/campaign/campaigns/tcu';
-	import { scenarioVersions } from '$lib/campaign/stats/version-stats';
+
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
 	import ScenarioVersionTable from '../ScenarioVersionTable.svelte';
+	import { hasVersionTable } from '../version-table';
 
 	let { blob: tcu, ctx }: CampaignWidgetProps<CampaignTcu> = $props();
 	const u = $derived(tcu?.union);
@@ -31,21 +32,18 @@
 		}
 	]);
 	const hasData = $derived(
-		groups.some((g) => g.stats.some((s) => s.value)) ||
-			(!ctx.logOnly && scenarioVersions(ctx.scenarios, ctx.scenario ?? '').hasPlays)
+		groups.some((g) => g.stats.some((s) => s.value)) || hasVersionTable(ctx)
 	);
 </script>
 
 <ScenarioInfo {ctx} empty={hasData ? null : m.campaign_tcu_end_empty()}>
 	{#snippet stats()}
-		<div class="space-y-4">
-			<StatNumbers rows={groups} />
-			<ScenarioVersionTable
-				{ctx}
-				title={m.campaign_tcu_pathwinds_heading()}
-				label={(tally) => m.campaign_tcu_pathwinds_row({ tally })}
-				showSucceedFailed
-			/>
-		</div>
+		<StatNumbers rows={groups} />
+		<ScenarioVersionTable
+			{ctx}
+			title={m.campaign_tcu_pathwinds_heading()}
+			label={(tally) => m.campaign_tcu_pathwinds_row({ tally })}
+			showSucceedFailed
+		/>
 	{/snippet}
 </ScenarioInfo>

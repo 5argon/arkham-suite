@@ -21,7 +21,7 @@
 			{#each campaigns as c (c.family)}
 				{@const style = campaignPaletteStyle(c.slug)}
 				<a
-					href="{profile?.base ?? ''}/campaigns/{c.slug}"
+					href="{profile.base}/campaigns/{c.slug}"
 					{style}
 					class="border-primary-200 dark:border-primary-700 bg-primary-50 dark:bg-primary-900 relative block h-18 overflow-hidden rounded-lg border shadow-sm hover:brightness-110"
 				>

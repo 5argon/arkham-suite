@@ -18,13 +18,7 @@ and icon are on the widget frame.
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { getCampaignLog } from '@5argon/arkham-campaign-data';
-	import { FaIcon, FaIconType } from '@5argon/arkham-life-ui';
-	import {
-		difficultyBreakdown,
-		difficultyLabel,
-		nTimes,
-		orderedDifficulties
-	} from '$lib/campaign/utils/difficulty';
+	import { difficultyLabel, nTimes, orderedDifficulties } from '$lib/campaign/utils/difficulty';
 	import { resolutionShort } from '$lib/campaign/utils/resolutions';
 	import { scenarioMeta } from '$lib/campaign/utils/scenario-meta';
 	import {
@@ -35,26 +29,30 @@ and icon are on the widget frame.
 	} from '$lib/campaign/utils/scenario-reward';
 	import type { Tally } from '$lib/campaign/utils/tally';
 	import type { WidgetContext } from '$lib/components/profile/_framework/widget-context';
-	import CardThumb from '$lib/components/profile/_primitives/CardThumb.svelte';
-	import HoverTip from '$lib/components/profile/_primitives/HoverTip.svelte';
-	import { HoverTipState } from '$lib/components/profile/_primitives/hover-tip.svelte';
-	import SectionLabel from '$lib/components/profile/_primitives/SectionLabel.svelte';
-	import WidgetEmpty from '$lib/components/profile/_primitives/WidgetEmpty.svelte';
+	import {
+		AchievementMark,
+		CardThumb,
+		COUNT_ACCENT,
+		COUNT_MUTED,
+		HoverTip,
+		HoverTipState,
+		SectionLabel,
+		UNREACHED,
+		WidgetEmpty
+	} from '$lib/components/profile/_primitives';
+	import * as m from '$lib/paraglide/messages.js';
+	import CornerStat from './CornerStat.svelte';
 	import ResolutionChips from './ResolutionChips.svelte';
-	import * as msg from '$lib/paraglide/messages.js';
 
 	let {
 		ctx,
 		location = null,
 		plays = null,
 		showPlays = false,
-		succeed: succeedProp = null,
-		failed: failedProp = null,
 		hideResolutions = false,
 		hideVp = false,
 		empty = null,
 		headerCards = [],
-		headerArt,
 		headerMeta,
 		cornerExtra,
 		stats,
@@ -63,18 +61,15 @@ and icon are on the widget frame.
 		ctx: WidgetContext;
 		/** A line under the header art. */
 		location?: string | null;
-		/** Overrides the corner counts; otherwise Succeed/Failed come from the scenario record and
-		 *  `showPlays` adds its play count. */
+		/** The corner's play count; otherwise `showPlays` adds the scenario record's. Succeed and Failed
+		 *  always come from the scenario record. */
 		plays?: Tally | null;
 		showPlays?: boolean;
-		succeed?: Tally | null;
-		failed?: Tally | null;
 		hideResolutions?: boolean;
 		hideVp?: boolean;
 		/** Shown instead of `stats` when set. */
 		empty?: string | null;
 		headerCards?: HeaderCard[];
-		headerArt?: Snippet;
 		headerMeta?: Snippet;
 		cornerExtra?: Snippet;
 		stats?: Snippet;
@@ -121,8 +116,8 @@ and icon are on the widget frame.
 	const playsStat = $derived<Tally | null>(
 		plays ?? (showPlays ? { total: stat?.plays ?? 0, byTier: stat?.playsByTier ?? {} } : null)
 	);
-	const succeed = $derived(succeedProp ?? stat?.succeed ?? null);
-	const failed = $derived(failedProp ?? stat?.failed ?? null);
+	const succeed = $derived(stat?.succeed ?? null);
+	const failed = $derived(stat?.failed ?? null);
 	const neverPlayed = $derived(
 		!!playsStat && !playsStat.total && !succeed?.total && !failed?.total
 	);
@@ -130,67 +125,40 @@ and icon are on the widget frame.
 		!logOnly &&
 			(!!playsStat?.total || !!succeed?.total || !!failed?.total || neverPlayed || !!cornerExtra)
 	);
-	const hasHeaderLead = $derived(
-		!!headerArt || !!headerMeta || !!location || headerCards.length > 0
-	);
+	const hasHeaderLead = $derived(!!headerMeta || !!location || headerCards.length > 0);
 
 	const tip = new HoverTipState();
 </script>
 
-{#snippet corner(
-	t: Tally | null,
-	label: string,
-	tipTitle: string,
-	resolutions: string,
-	muted: boolean
-)}
-	{#if t?.total}
-		{@const breakdown = difficultyBreakdown(t.byTier)}
-		<div
-			role="img"
-			aria-label="{tipTitle}{breakdown ? ` — ${breakdown}` : ''}"
-			class="cursor-default"
-			onmouseenter={(e) => tip.show(tipTitle, [breakdown, resolutions], e)}
-			onmouseleave={tip.hide}
-		>
-			<p
-				class="text-lg font-bold tabular-nums {muted
-					? 'text-primary-700 dark:text-primary-300'
-					: 'text-secondary-600 dark:text-secondary-400'}"
-			>
-				×{t.total}
-			</p>
-			<p class="text-primary-500 text-[0.65rem]">{label}</p>
-		</div>
-	{/if}
-{/snippet}
-
 {#snippet cornerStats()}
 	<div class="ml-auto flex shrink-0 flex-wrap items-start justify-end gap-x-4 gap-y-1 text-right">
-		{@render corner(
-			playsStat,
-			msg.campaign_scenario_played(),
-			msg.campaign_scenario_played_tip({ count: nTimes(playsStat?.total ?? 0) }),
-			'',
-			false
-		)}
-		{@render corner(
-			succeed,
-			msg.campaign_scenario_succeed(),
-			`${msg.campaign_scenario_succeed()} ${nTimes(succeed?.total ?? 0)}`,
-			resolutionsWith('win'),
-			false
-		)}
-		{@render corner(
-			failed,
-			msg.campaign_scenario_failed(),
-			`${msg.campaign_scenario_failed()} ${nTimes(failed?.total ?? 0)}`,
-			resolutionsWith('loss'),
-			true
-		)}
+		{#if playsStat?.total}
+			<CornerStat
+				tally={playsStat}
+				label={m.campaign_scenario_played()}
+				tip={m.campaign_scenario_played_tip({ count: nTimes(playsStat.total) })}
+			/>
+		{/if}
+		{#if succeed?.total}
+			<CornerStat
+				tally={succeed}
+				label={m.campaign_scenario_succeed()}
+				tip={m.campaign_scenario_succeed_tip({ count: nTimes(succeed.total) })}
+				details={[resolutionsWith('win')]}
+			/>
+		{/if}
+		{#if failed?.total}
+			<CornerStat
+				tally={failed}
+				label={m.campaign_scenario_failed()}
+				tip={m.campaign_scenario_failed_tip({ count: nTimes(failed.total) })}
+				details={[resolutionsWith('loss')]}
+				class={COUNT_MUTED}
+			/>
+		{/if}
 		{@render cornerExtra?.()}
 		{#if neverPlayed}
-			<p class="text-primary-400 text-xs italic">{msg.campaign_scenario_never_played()}</p>
+			<p class="text-primary-400 text-xs italic">{m.campaign_scenario_never_played()}</p>
 		{/if}
 	</div>
 {/snippet}
@@ -199,7 +167,7 @@ and icon are on the widget frame.
 	<div class="flex flex-wrap items-start gap-x-6 gap-y-2">
 		{#if showResolutions}
 			<div>
-				<SectionLabel>{msg.campaign_scenario_resolutions()}</SectionLabel>
+				<SectionLabel>{m.campaign_scenario_resolutions()}</SectionLabel>
 				<ResolutionChips
 					ids={resolutionIds}
 					visited={new Set(stat?.visited ?? [])}
@@ -218,8 +186,7 @@ and icon are on the widget frame.
 				onmouseleave={tip.hide}
 			>
 				<SectionLabel>{rewardHighscoreLabel(vd)}</SectionLabel>
-				<span
-					class="text-secondary-600 dark:text-secondary-400 text-lg leading-none font-bold tabular-nums"
+				<span class="{COUNT_ACCENT} text-lg leading-none font-bold tabular-nums"
 					>{rewardUnit(vd, vpBest)}{#if scenarioMax}<span
 							class="text-primary-400 ml-0.5 text-xs font-normal"
 							>/ {rewardUnit(vd, scenarioMax)}</span
@@ -230,7 +197,7 @@ and icon are on the widget frame.
 	</div>
 {/snippet}
 
-<div class="flex flex-col gap-3">
+<div class="flex flex-col gap-4">
 	{#if hasHeaderLead}
 		<!-- Wraps when narrow: the notes keep at least 10rem, else they and the counts take lines of their own. -->
 		<div class="flex flex-wrap items-start gap-3">
@@ -243,7 +210,6 @@ and icon are on the widget frame.
 					objectTop={card.objectTop}
 				/>
 			{/each}
-			{@render headerArt?.()}
 			{#if location || headerMeta}
 				<div class="min-w-0 flex-1 basis-40">
 					{#if location}
@@ -272,19 +238,18 @@ and icon are on the widget frame.
 
 	{#if scenarioAch.length}
 		<div>
-			<SectionLabel>{msg.campaign_scenario_achievements()}</SectionLabel>
+			<SectionLabel>{m.campaign_scenario_achievements()}</SectionLabel>
 			<ul class="flex flex-wrap gap-x-4 gap-y-1">
 				{#each scenarioAch as a (a.id)}
 					<li
 						role="note"
 						aria-label="{a.title}{a.text ? ` — ${a.text}` : ''}"
-						class="flex cursor-default items-center gap-1.5 text-xs"
-						class:opacity-45={!a.earned}
+						class="flex cursor-default items-center gap-1.5 text-xs {a.earned ? '' : UNREACHED}"
 						onmouseenter={(e) =>
 							tip.show(
 								a.text ?? '',
 								a.earned
-									? msg.campaign_achievements_earned_on({
+									? m.campaign_achievements_earned_on({
 											tiers: a.earnedTiers.map(difficultyLabel).join(', ')
 										})
 									: '',
@@ -292,20 +257,8 @@ and icon are on the widget frame.
 							)}
 						onmouseleave={tip.hide}
 					>
-						<span
-							class={a.earned
-								? 'text-yellow-500 dark:text-yellow-400'
-								: 'text-primary-300 dark:text-primary-600'}
-						>
-							<FaIcon icon={FaIconType.Achievement} />
-						</span>
+						<AchievementMark earned={a.earned} count={a.earnCount} />
 						<span class="font-medium text-black dark:text-white">{a.title}</span>
-						{#if a.earnCount > 1}
-							<span
-								class="text-secondary-600 dark:text-secondary-400 text-[0.65rem] font-semibold tabular-nums"
-								>×{a.earnCount}</span
-							>
-						{/if}
 					</li>
 				{/each}
 			</ul>

@@ -4,9 +4,8 @@
 	import type { Card } from '@5argon/arkham-kohaku';
 	import type { RewardUnlock } from '$lib/campaign/rewards/rewards';
 	import { cardByCode } from '$lib/card-data';
-	import { CardScanWall } from '$lib/components/profile/_primitives';
+	import { CardScanWall, RewardTiers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
-	import RewardTiers from '../_primitives/RewardTiers.svelte';
 
 	let {
 		rewards,

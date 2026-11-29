@@ -5,9 +5,10 @@
 	import { SectionLabel, StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioVersionTable from '../ScenarioVersionTable.svelte';
-	import PtcCardCountList from './PtcCardCountList.svelte';
+	import { hasVersionTable } from '../version-table';
+	import PtcCardDateList from './PtcCardDateList.svelte';
 	import PtcScenarioInfo from './PtcScenarioInfo.svelte';
-	import { DC_TINT, hasVersionTable } from './ptc-spine';
+	import { DC_TINT } from './ptc-spine';
 
 	let { blob: ptc, ctx }: CampaignWidgetProps<CampaignPtc> = $props();
 	const o = $derived(ptc?.unspeakableOath);
@@ -26,26 +27,24 @@
 	);
 </script>
 
-<PtcScenarioInfo {ptc} {ctx} empty={hasData ? null : m.campaign_ptc_oath_empty()}>
+<PtcScenarioInfo blob={ptc} {ctx} empty={hasData ? null : m.campaign_ptc_oath_empty()}>
 	{#snippet stats()}
-		<div class="space-y-4">
-			<StatNumbers rows={[asylum]} />
-			<ScenarioVersionTable
-				{ctx}
-				title={m.campaign_ptc_oath_versions_title()}
-				label={(v) => LABEL[v]?.() ?? v}
-				accent={(v) => DC_TINT[v === 'I' ? 'conviction' : 'doubt']}
-				showSucceedFailed
-				showXp
-			/>
-			{#if insane.length}
-				<div>
-					<SectionLabel variant="heading" align="center"
-						>{m.campaign_ptc_oath_insane_heading()}</SectionLabel
-					>
-					<PtcCardCountList items={insane} />
-				</div>
-			{/if}
-		</div>
+		<StatNumbers rows={[asylum]} />
+		<ScenarioVersionTable
+			{ctx}
+			title={m.campaign_ptc_oath_versions_title()}
+			label={(v) => LABEL[v]?.() ?? v}
+			accent={(v) => DC_TINT[v === 'I' ? 'conviction' : 'doubt']}
+			showSucceedFailed
+			showXp
+		/>
+		{#if insane.length}
+			<div>
+				<SectionLabel variant="heading" align="center"
+					>{m.campaign_ptc_oath_insane_heading()}</SectionLabel
+				>
+				<PtcCardDateList items={insane} />
+			</div>
+		{/if}
 	{/snippet}
 </PtcScenarioInfo>

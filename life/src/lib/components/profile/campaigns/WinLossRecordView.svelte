@@ -2,7 +2,13 @@
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { FaIcon, FaIconType } from '@5argon/arkham-life-ui';
-	import { CappedList, HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
+	import {
+		CappedList,
+		COUNT_ACCENT,
+		COUNT_MUTED,
+		HoverTip,
+		HoverTipState
+	} from '$lib/components/profile/_primitives';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import { slugForFamily } from '$lib/campaign/profile/profile-slugs';
 	import { difficultyAbbr, orderedDifficulties } from '$lib/campaign/utils/difficulty';
@@ -22,7 +28,7 @@
 	function tierPlays(r: WinLossRecord): string {
 		const plays = Object.fromEntries(Object.entries(r.byTier).map(([t, v]) => [t, v.plays]));
 		return orderedDifficulties(plays)
-			.map((t) => `${plays[t]}× ${difficultyAbbr(t)}`)
+			.map((t) => `${difficultyAbbr(t)} ×${plays[t]}`)
 			.join(', ');
 	}
 
@@ -31,7 +37,7 @@
 
 {#snippet rowsOf(list: WinLossRecord[])}
 	<div
-		class="border-primary-200 dark:border-primary-700 divide-primary-100 dark:divide-primary-800 divide-y rounded border"
+		class="border-primary-200 dark:border-primary-700 divide-primary-100 dark:divide-primary-800 @container divide-y rounded border"
 	>
 		{#each list as r (r.family)}
 			{@const code = campaignCodeForFamily(r.family)}
@@ -45,7 +51,7 @@
 					<span class="flex min-w-0 flex-1 basis-48 items-center gap-2">
 						<CampaignBadge campaignCode={code} size="sm" />
 						<a
-							href="{profile?.base ?? ''}/campaigns/{slugForFamily(r.family)}"
+							href="{profile.base}/campaigns/{slugForFamily(r.family)}"
 							class="truncate font-semibold hover:underline {style
 								? 'text-(--campaign-text-light) dark:text-(--campaign-text-dark)'
 								: 'text-black dark:text-white'}">{r.name}</a
@@ -55,9 +61,12 @@
 				<div class="ml-auto flex shrink-0 items-center gap-3 tabular-nums">
 					<span class="text-primary-500">{m.campaigns_plays({ count: r.plays })}</span>
 					<span class="flex items-center gap-2">
-						{#if r.wins}<span class="text-secondary-600 dark:text-secondary-400">{r.wins}W</span
-							>{/if}
-						{#if r.losses}<span class="text-amber-600 dark:text-amber-400">{r.losses}L</span>{/if}
+						{#if r.wins}
+							<span class={COUNT_ACCENT}>{m.campaigns_record_wins({ count: r.wins })}</span>
+						{/if}
+						{#if r.losses}
+							<span class={COUNT_MUTED}>{m.campaigns_record_losses({ count: r.losses })}</span>
+						{/if}
 						{#if r.special}
 							<span
 								role="img"
@@ -68,9 +77,13 @@
 								>{r.special}<FaIcon icon={FaIconType.EndingSpecial} /></span
 							>
 						{/if}
-						{#if r.inProgress}<span class="text-primary-400">{r.inProgress}?</span>{/if}
+						{#if r.inProgress}
+							<span class="text-primary-400"
+								>{m.campaigns_record_unfinished({ count: r.inProgress })}</span
+							>
+						{/if}
 					</span>
-					<span class="text-primary-400 hidden text-xs lg:inline">{tierPlays(r)}</span>
+					<span class="text-primary-400 hidden text-xs @md:inline">{tierPlays(r)}</span>
 				</div>
 			</div>
 		{/each}

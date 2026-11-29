@@ -3,11 +3,13 @@
 	import type { StandaloneArchiveStat } from '$lib/campaign/outcomes/standalone-archives';
 	import { XP_TIERS } from '$lib/campaign/utils/deck-experience';
 	import {
+		COUNT_ACCENT,
+		TimesCount,
 		WidgetEmpty,
 		WidgetTable,
+		widgetTableCell,
 		type WidgetTableColumn
 	} from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let { stat }: { stat: StandaloneArchiveStat | null } = $props();
@@ -33,12 +35,10 @@
 			<td class="{widgetTableCell} text-black dark:text-white">
 				{r.label}
 				{#if stat?.bestWinTier === r.tier}
-					<span class="text-secondary-600 dark:text-secondary-400 text-xs"
-						>· {m.standalones_best_win()}</span
-					>
+					<span class="{COUNT_ACCENT} text-xs">· {m.standalones_best_win()}</span>
 				{/if}
 			</td>
-			<td class="{widgetTableCell} text-right tabular-nums">{r.plays}</td>
+			<td class="{widgetTableCell} text-right tabular-nums"><TimesCount value={r.plays} /></td>
 		{/snippet}
 	</WidgetTable>
 {:else}

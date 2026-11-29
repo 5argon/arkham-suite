@@ -39,16 +39,14 @@
 
 <ScenarioInfo {ctx} empty={hasData ? null : m.campaign_ptc_lastking_empty()}>
 	{#snippet stats()}
-		<div class="space-y-4">
-			<StatNumbers rows={groups} logOnly={ctx.logOnly} />
-			{#if ptc && hasVips}
-				<PtcVipGrid
-					interviewed={ptc.vipsInterviewed}
-					{slain}
-					slainLabel={m.campaign_ptc_lastking_slain_heading()}
-					mostSlain={lk?.mostSlainInRun}
-				/>
-			{/if}
-		</div>
+		<StatNumbers rows={groups} logOnly={ctx.logOnly} />
+		{#if ptc && hasVips}
+			<PtcVipGrid
+				interviewed={ptc.vipsInterviewed}
+				{slain}
+				slainLabel={m.campaign_ptc_lastking_slain_heading()}
+				mostSlain={lk?.mostSlainInRun}
+			/>
+		{/if}
 	{/snippet}
 </ScenarioInfo>

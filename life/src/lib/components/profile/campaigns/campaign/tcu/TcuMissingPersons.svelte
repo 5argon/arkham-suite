@@ -3,7 +3,7 @@
 	import type { CampaignTcu } from '$lib/campaign/campaigns/tcu';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { LitTileGrid, type LitTile } from '$lib/components/profile/_primitives';
-	import { times } from '$lib/profile/plural';
+	import { nTimes } from '$lib/campaign/utils/difficulty';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
 
@@ -19,11 +19,13 @@
 	const persons = $derived(tcu?.missingPersons ?? []);
 	const tiles = $derived<LitTile[]>(
 		persons.map((p) => {
+			const counted = (label: string, count: number) =>
+				m.campaign_tcu_person_count({ label, count });
 			const parts = [
-				...p.fates.map((f) => `${FATE[f.fate]?.() ?? f.fate} ×${f.plays}`),
-				...(p.trail ? [m.campaign_tcu_person_trail({ times: times(p.trail) })] : []),
-				...(p.union.alive ? [`${m.campaign_tcu_person_alive()} ×${p.union.alive}`] : []),
-				...(p.union.dead ? [`${m.campaign_tcu_person_dead()} ×${p.union.dead}`] : [])
+				...p.fates.map((f) => counted(FATE[f.fate]?.() ?? f.fate, f.plays)),
+				...(p.trail ? [m.campaign_tcu_person_trail({ times: nTimes(p.trail) })] : []),
+				...(p.union.alive ? [counted(m.campaign_tcu_person_alive(), p.union.alive)] : []),
+				...(p.union.dead ? [counted(m.campaign_tcu_person_dead(), p.union.dead)] : [])
 			];
 			return {
 				id: p.code,
@@ -36,9 +38,7 @@
 </script>
 
 <ScenarioInfo {ctx} empty={persons.some((p) => p.any) ? null : m.campaign_tcu_persons_empty()}>
-	{#snippet children()}
-		{#if persons.some((p) => p.any)}
-			<LitTileGrid {tiles} colsClass="grid-cols-2 @3xl:grid-cols-4" countPosition="below" />
-		{/if}
-	{/snippet}
+	{#if persons.some((p) => p.any)}
+		<LitTileGrid {tiles} colsClass="grid-cols-2 @3xl:grid-cols-4" countPosition="below" />
+	{/if}
 </ScenarioInfo>

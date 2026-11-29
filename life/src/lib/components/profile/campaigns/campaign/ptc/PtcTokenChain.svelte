@@ -53,7 +53,7 @@
 				{/each}
 			</span>
 		{:else}
-			<span class="text-primary-300 dark:text-primary-600 text-[0.65rem]">—</span>
+			<span class="text-primary-400 text-[0.65rem]">—</span>
 		{/if}
 	{/snippet}
 </IconTrack>

@@ -5,11 +5,11 @@
 	import type { CampaignTsk, TskBagRun } from '$lib/campaign/campaigns/tsk/profile';
 	import { TSK_BAG_ACTS, type BagAct } from '$lib/campaign/campaigns/tsk/rules';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { WidgetEmpty } from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
+	import { TimesCount, WidgetEmpty, widgetTableCell } from '$lib/components/profile/_primitives';
+
 	import * as m from '$lib/paraglide/messages.js';
 	import RouteHighlightTable, { type RouteHighlightRow } from './RouteHighlightTable.svelte';
-	import TskCount from './TskCount.svelte';
+
 	import TskCountList from './TskCountList.svelte';
 	import { tskBagActLabel } from './tsk-labels';
 
@@ -67,7 +67,7 @@
 {/snippet}
 
 {#if bagRows.length || anyActs}
-	<div class="flex flex-col gap-4">
+	<div class="@container space-y-4">
 		{#if bagRows.length}
 			<RouteHighlightTable
 				rows={bagRows}
@@ -93,14 +93,14 @@
 						</span>
 					</td>
 					<td class="{widgetTableCell} tabular-nums"
-						><TskCount value={r.run.bonusXp} prefix="+" /></td
+						><TimesCount value={r.run.bonusXp} prefix="+" /></td
 					>
 				{/snippet}
 			</RouteHighlightTable>
 		{/if}
 
 		{#if anyActs}
-			<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+			<div class="grid grid-cols-1 gap-4 @sm:grid-cols-2">
 				<TskCountList rows={trustActs}>
 					{#snippet heading()}
 						<span class="inline-flex items-center gap-1">

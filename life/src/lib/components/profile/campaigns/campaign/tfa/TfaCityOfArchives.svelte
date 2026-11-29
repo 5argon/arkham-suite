@@ -3,6 +3,7 @@
 	import type { CampaignTfa } from '$lib/campaign/campaigns/tfa';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
+		ACCENT,
 		IconTrack,
 		SectionLabel,
 		StatNumbers,
@@ -26,13 +27,13 @@
 				count: c?.backfiredSpectacularly ?? 0,
 				label: m.campaign_tfa_archives_tier_spectacular(),
 				tip: m.campaign_tfa_archives_tip_spectacular,
-				tint: 'text-error-600 dark:text-error-400'
+				tint: ACCENT.bad
 			},
 			{
 				count: c?.backfired ?? 0,
 				label: m.campaign_tfa_archives_tier_backfired(),
 				tip: m.campaign_tfa_archives_tip_backfired,
-				tint: 'text-amber-600 dark:text-amber-400'
+				tint: ACCENT.caution
 			},
 			{
 				count: c?.successful ?? 0,
@@ -44,7 +45,7 @@
 				count: c?.perfected ?? 0,
 				label: m.campaign_tfa_archives_tier_perfected(),
 				tip: m.campaign_tfa_archives_tip_perfected,
-				tint: 'text-emerald-600 dark:text-emerald-400'
+				tint: ACCENT.good
 			}
 		].map((r) => ({
 			count: r.count,
@@ -61,7 +62,9 @@
 	{#snippet stats()}
 		{#if processed}
 			<div>
-				<SectionLabel align="center">{m.campaign_tfa_archives_ladder_label()}</SectionLabel>
+				<SectionLabel variant="heading" align="center"
+					>{m.campaign_tfa_archives_ladder_label()}</SectionLabel
+				>
 				<div class="flex justify-center">
 					<IconTrack items={rungs} size="1.4rem" cellWidth="5em">
 						{#snippet icon(it)}

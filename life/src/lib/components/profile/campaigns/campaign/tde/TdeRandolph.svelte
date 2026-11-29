@@ -6,6 +6,7 @@
 	import {
 		CardThumb,
 		StatNumbers,
+		ThumbStats,
 		WidgetEmpty,
 		type StatGroup
 	} from '$lib/components/profile/_primitives';
@@ -40,12 +41,14 @@
 </script>
 
 {#if hasData}
-	<div class="mb-4 flex items-center justify-center gap-2">
-		{#each RANDOLPH_CODES as code (code)}
-			<CardThumb {code} size="h-14 w-14" objectTop />
-		{/each}
-	</div>
-	<StatNumbers {rows} />
+	<ThumbStats position="above">
+		{#snippet thumb()}
+			{#each RANDOLPH_CODES as code (code)}
+				<CardThumb {code} size="h-14 w-14" objectTop />
+			{/each}
+		{/snippet}
+		<StatNumbers {rows} />
+	</ThumbStats>
 {:else}
 	<WidgetEmpty>{m.campaign_tde_randolph_empty()}</WidgetEmpty>
 {/if}

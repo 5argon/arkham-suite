@@ -13,11 +13,12 @@
 		versionTableLabel
 	} from '$lib/campaign/campaigns/tsk/solver';
 	import { toVersionRow, type VersionRow } from '$lib/campaign/stats/version-stats';
-	import { difficultyBreakdown } from '$lib/campaign/utils/difficulty';
+
 	import { scenarioMeta } from '$lib/campaign/utils/scenario-meta';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
+
 	import * as m from '$lib/paraglide/messages.js';
+	import CornerStat from '../CornerStat.svelte';
 	import ScenarioInfo, { type HeaderCard } from '../ScenarioInfo.svelte';
 	import VersionBreakdown from '../VersionBreakdown.svelte';
 	import RoutingTrack from './RoutingTrack.svelte';
@@ -45,7 +46,6 @@
 			? m.campaign_tsk_info_key_won_tip({ key: ref?.keyName ?? '', count: keyStat.obtained.total })
 			: m.campaign_tsk_info_key_never({ key: ref?.keyName ?? '' })
 	);
-	const tip = new HoverTipState();
 
 	const variantRows = $derived.by((): VersionRow[] => {
 		if (!ref) return [];
@@ -99,19 +99,14 @@
 
 		{#snippet cornerExtra()}
 			{#if keyStat}
-				{@const breakdown = difficultyBreakdown(keyStat.obtained.byTier)}
-				<div
-					role="img"
-					aria-label="{keyTip}{breakdown ? ` — ${breakdown}` : ''}"
-					class="cursor-default"
-					onmouseenter={(e) => tip.show(keyTip, breakdown, e)}
-					onmouseleave={tip.hide}
+				<CornerStat
+					tally={keyStat.obtained}
+					label={m.campaign_tsk_info_key_won()}
+					tip={keyTip}
+					class="text-black dark:text-white"
 				>
-					<p class="text-lg font-bold text-black tabular-nums dark:text-white">
-						<i class="fa-solid fa-key text-secondary-500"></i> ×{keyStat.obtained.total}
-					</p>
-					<p class="text-primary-500 text-[0.65rem]">{m.campaign_tsk_info_key_won()}</p>
-				</div>
+					{#snippet icon()}<i class="fa-solid fa-key text-secondary-500"></i>{/snippet}
+				</CornerStat>
 			{/if}
 		{/snippet}
 
@@ -128,5 +123,4 @@
 		{/if}
 		{@render below?.()}
 	</ScenarioInfo>
-	<HoverTip {tip} />
 {/if}

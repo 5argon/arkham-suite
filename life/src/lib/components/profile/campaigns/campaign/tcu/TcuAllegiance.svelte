@@ -15,7 +15,7 @@
 </script>
 
 {#if tcu && (tcu.allegianceRuns.mostA || tcu.allegianceSources.some(sourcePlays))}
-	<div class="space-y-5">
+	<div class="space-y-4">
 		<SignatureRunsTable {spec} runs={tcu.allegianceRuns} />
 		<TwoSidedSourceTable {spec} sources={tcu.allegianceSources} />
 		<StatNumbers

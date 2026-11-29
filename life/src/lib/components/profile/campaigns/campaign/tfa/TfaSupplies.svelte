@@ -9,8 +9,9 @@
 		WidgetEmpty,
 		type LitTile
 	} from '$lib/components/profile/_primitives';
-	import { times } from '$lib/profile/plural';
+
 	import * as m from '$lib/paraglide/messages.js';
+	import { countDetail } from '../tile-detail';
 
 	let { blob: tfa }: CampaignWidgetProps<CampaignTfa> = $props();
 
@@ -22,16 +23,16 @@
 				id,
 				label: log ? itemLabel(log, id) : id,
 				count,
-				detail: count
-					? m.campaign_tfa_supplies_took({ times: times(count) })
-					: m.campaign_tfa_supplies_never()
+				detail: countDetail(count, m.campaign_tfa_supplies_never, (times) =>
+					m.campaign_tfa_supplies_took({ times })
+				)
 			};
 		})
 	);
 </script>
 
 {#if tfa?.suppliesRuns}
-	<div class="space-y-3">
+	<div class="space-y-4">
 		<LitTileGrid {tiles} layout="flex" countPosition="below" />
 		<StatNumbers
 			rows={[[{ value: tfa.suppliesEmptyRuns, label: m.campaign_tfa_supplies_light() }]]}

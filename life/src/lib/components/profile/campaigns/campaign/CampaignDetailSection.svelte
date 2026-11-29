@@ -1,3 +1,4 @@
+<!-- @component One campaign's page: its banner, then its widget rows. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { page } from '$app/state';

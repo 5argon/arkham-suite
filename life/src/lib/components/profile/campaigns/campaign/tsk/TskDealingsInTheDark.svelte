@@ -70,7 +70,9 @@
 	{/snippet}
 	{#if setupTiles.length && !ctx.logOnly}
 		<div>
-			<SectionLabel>{m.campaign_tsk_dealings_act2_setup()}</SectionLabel>
+			<SectionLabel variant="heading" align="center"
+				>{m.campaign_tsk_dealings_act2_setup()}</SectionLabel
+			>
 			<LitTileGrid tiles={setupTiles} layout="flex" fit="contain" markup />
 		</div>
 	{/if}

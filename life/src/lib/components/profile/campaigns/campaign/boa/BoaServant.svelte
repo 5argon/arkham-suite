@@ -2,7 +2,7 @@
 <script lang="ts">
 	import { BOA_SERVANT_CODE, type CampaignBoa } from '$lib/campaign/campaigns/boa';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { CardThumb, StatNumbers } from '$lib/components/profile/_primitives';
+	import { CardThumb, StatNumbers, ThumbStats } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let { blob: boa }: CampaignWidgetProps<CampaignBoa> = $props();
@@ -10,10 +10,8 @@
 	const s = $derived(boa?.servant);
 </script>
 
-<div class="space-y-3">
-	<div class="flex justify-center">
-		<CardThumb code={BOA_SERVANT_CODE} tone="danger" objectTop />
-	</div>
+<ThumbStats position="above">
+	{#snippet thumb()}<CardThumb code={BOA_SERVANT_CODE} tone="danger" objectTop />{/snippet}
 	<StatNumbers
 		empty={m.campaign_boa_servant_empty()}
 		rows={[
@@ -27,4 +25,4 @@
 			]
 		]}
 	/>
-</div>
+</ThumbStats>

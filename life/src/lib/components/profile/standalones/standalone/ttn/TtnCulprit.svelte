@@ -70,7 +70,7 @@
 </script>
 
 {#if reached}
-	<div class="space-y-5">
+	<div class="space-y-4">
 		<div>
 			<SectionLabel variant="heading" align="center"
 				>{m.standalone_ttn_unmasked_heading()}</SectionLabel

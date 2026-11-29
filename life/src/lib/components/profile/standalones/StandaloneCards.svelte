@@ -40,7 +40,7 @@
 		rows={[
 			{
 				keepEmpty: true,
-				stats: [{ value: `${earned} / ${tiles.length}`, label: m.standalones_cards_earned() }]
+				stats: [{ value: earned, of: tiles.length, label: m.standalones_cards_earned() }]
 			}
 		]}
 	/>

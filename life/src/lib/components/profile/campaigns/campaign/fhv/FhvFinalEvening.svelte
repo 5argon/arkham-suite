@@ -53,13 +53,15 @@
 </script>
 
 {#if groups.some((g) => anyHit(g.items))}
-	<div class="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
-		{#each shown as g (g.id)}
-			<div>
-				<SectionLabel>{g.heading}</SectionLabel>
-				<OutcomeList items={g.items} />
-			</div>
-		{/each}
+	<div class="@container">
+		<div class="grid gap-x-8 gap-y-3 @sm:grid-cols-2 @md:grid-cols-3">
+			{#each shown as g (g.id)}
+				<div>
+					<SectionLabel>{g.heading}</SectionLabel>
+					<OutcomeList items={g.items} />
+				</div>
+			{/each}
+		</div>
 	</div>
 {:else}
 	<WidgetEmpty>{m.campaign_fhv_fe_empty()}</WidgetEmpty>

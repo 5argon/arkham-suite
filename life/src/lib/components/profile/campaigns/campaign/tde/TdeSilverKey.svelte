@@ -3,7 +3,12 @@
 	import type { CampaignTdea } from '$lib/campaign/campaigns/tdea';
 	import type { CampaignTdeb } from '$lib/campaign/campaigns/tdeb';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { CardThumb, StatNumbers, WidgetEmpty } from '$lib/components/profile/_primitives';
+	import {
+		CardThumb,
+		StatNumbers,
+		ThumbStats,
+		WidgetEmpty
+	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import { SILVER_KEY_CODE } from './tde-cards';
 
@@ -13,8 +18,8 @@
 </script>
 
 {#if s?.obtained}
-	<div class="flex items-center justify-center gap-4">
-		<CardThumb code={SILVER_KEY_CODE} />
+	<ThumbStats>
+		{#snippet thumb()}<CardThumb code={SILVER_KEY_CODE} />{/snippet}
 		<StatNumbers
 			rows={[
 				[
@@ -23,7 +28,7 @@
 				]
 			]}
 		/>
-	</div>
+	</ThumbStats>
 {:else}
 	<WidgetEmpty>{m.campaign_tde_key_empty()}</WidgetEmpty>
 {/if}

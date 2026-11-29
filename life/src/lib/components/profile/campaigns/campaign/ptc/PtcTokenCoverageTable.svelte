@@ -2,8 +2,12 @@
 <script lang="ts">
 	import { ChaosTokenDisplay } from '@5argon/arkham-life-ui';
 	import type { TokenScenarioTally } from '$lib/campaign/campaigns/ptc';
-	import { CountWithBreakdown, WidgetTable } from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
+	import {
+		CountWithBreakdown,
+		UNREACHED,
+		WidgetTable,
+		widgetTableCell
+	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioNameCell from '../ScenarioNameCell.svelte';
 	import { PTC_TOKEN, ptcScenarioName } from './ptc-spine';
@@ -26,7 +30,7 @@
 						<span
 							class="flex items-center gap-1 rounded border px-1.5 py-0.5 {mix.plays.total
 								? 'border-primary-300 dark:border-primary-600'
-								: 'border-primary-100 dark:border-primary-800 opacity-50'}"
+								: `border-primary-100 dark:border-primary-800 ${UNREACHED}`}"
 						>
 							<span class="flex items-center gap-0.5">
 								{#each mix.mix as tok, t (t)}

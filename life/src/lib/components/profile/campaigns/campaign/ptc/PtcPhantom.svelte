@@ -5,8 +5,9 @@
 	import { StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioVersionTable from '../ScenarioVersionTable.svelte';
+	import { hasVersionTable } from '../version-table';
 	import PtcScenarioInfo from './PtcScenarioInfo.svelte';
-	import { DC_TINT, hasVersionTable, versionResolutions } from './ptc-spine';
+	import { DC_TINT, versionResolutions } from './ptc-spine';
 
 	let { blob: ptc, ctx }: CampaignWidgetProps<CampaignPtc> = $props();
 	const p = $derived(ptc?.phantom);
@@ -27,19 +28,17 @@
 	const hasData = $derived(rows.flat().some((s) => s.value) || hasVersionTable(ctx));
 </script>
 
-<PtcScenarioInfo {ptc} {ctx} empty={hasData ? null : m.campaign_ptc_phantom_empty()}>
+<PtcScenarioInfo blob={ptc} {ctx} empty={hasData ? null : m.campaign_ptc_phantom_empty()}>
 	{#snippet stats()}
-		<div class="space-y-4">
-			<StatNumbers {rows} />
-			<ScenarioVersionTable
-				{ctx}
-				title={m.campaign_ptc_phantom_versions_title()}
-				label={(v) => LABEL[v]?.() ?? v}
-				accent={(v) => DC_TINT[v === 'II' ? 'conviction' : 'doubt']}
-				resolutionIds={versionResolutions(ctx)}
-				showSucceedFailed
-				showXp
-			/>
-		</div>
+		<StatNumbers {rows} />
+		<ScenarioVersionTable
+			{ctx}
+			title={m.campaign_ptc_phantom_versions_title()}
+			label={(v) => LABEL[v]?.() ?? v}
+			accent={(v) => DC_TINT[v === 'II' ? 'conviction' : 'doubt']}
+			resolutionIds={versionResolutions(ctx)}
+			showSucceedFailed
+			showXp
+		/>
 	{/snippet}
 </PtcScenarioInfo>

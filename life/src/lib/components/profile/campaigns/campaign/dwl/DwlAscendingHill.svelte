@@ -1,12 +1,13 @@
 <!-- @component Where Doom Awaits: the Ascending the Hill version faced, and whether Yog-Sothoth escaped. -->
 <script lang="ts">
 	import type { CampaignDwl } from '$lib/campaign/campaigns/dwl';
-	import { scenarioVersions } from '$lib/campaign/stats/version-stats';
+
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
 	import ScenarioVersionTable from '../ScenarioVersionTable.svelte';
+	import { hasVersionTable } from '../version-table';
 
 	let { blob: dwl, ctx }: CampaignWidgetProps<CampaignDwl> = $props();
 
@@ -16,11 +17,7 @@
 		v3: m.campaign_dwl_hill_v3
 	};
 	const wda = $derived(dwl?.wda);
-	const played = $derived(
-		scenarioVersions(ctx.scenarios, ctx.scenario ?? '').hasPlays ||
-			!!wda?.enteredGate ||
-			!!wda?.yogEscaped
-	);
+	const played = $derived(hasVersionTable(ctx) || !!wda?.enteredGate || !!wda?.yogEscaped);
 </script>
 
 <ScenarioInfo {ctx} empty={played ? null : m.campaign_dwl_hill_empty()}>

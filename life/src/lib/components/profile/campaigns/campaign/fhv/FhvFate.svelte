@@ -2,12 +2,13 @@
 <script lang="ts">
 	import { FHV_FATE_VERSIONS, FHV_VILLAGERS, type CampaignFhv } from '$lib/campaign/campaigns/fhv';
 	import { logText } from '$lib/campaign/records/campaign-log-source';
-	import { scenarioVersions } from '$lib/campaign/stats/version-stats';
+
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { LitTileGrid, SectionLabel, StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
 	import ScenarioVersionTable from '../ScenarioVersionTable.svelte';
+	import { hasVersionTable } from '../version-table';
 	import { fhvVillagerTiles } from './fhv-tiles';
 
 	let { blob: fhv, ctx }: CampaignWidgetProps<CampaignFhv> = $props();
@@ -22,7 +23,7 @@
 		FHV_FATE_VERSIONS.map((v) => [v.id, ['no_resolution', ...v.resolutions]])
 	);
 
-	const versioned = $derived(scenarioVersions(ctx.scenarios, ctx.scenario ?? '').hasPlays);
+	const versioned = $derived(hasVersionTable(ctx));
 	const endings = $derived(
 		(fhv?.fateEndings ?? []).map((e) => ({ tally: e.plays, label: logText('fhv', e.id) }))
 	);

@@ -2,13 +2,12 @@
 <script lang="ts">
 	import { sourcePlays, type SourceTally } from '$lib/campaign/campaigns/two-sided';
 	import {
-		CountWithBreakdown,
 		HoverTip,
 		HoverTipState,
-		WidgetTable
+		TimesCount,
+		WidgetTable,
+		widgetTableCell
 	} from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
-	import type { Tally } from '$lib/campaign/utils/tally';
 	import ScenarioNameCell from './ScenarioNameCell.svelte';
 	import type { TwoSidedSpec } from './two-sided';
 
@@ -20,15 +19,9 @@
 		...spec.sides.map((side) => ({ label: side.label, align: 'right' as const })),
 		{ label: spec.neutralColumn, align: 'right' as const }
 	]);
-	const muted = 'text-primary-300 dark:text-primary-700';
+
 	const tip = new HoverTipState();
 </script>
-
-{#snippet count(t: Tally, tint: string)}
-	<td class="{widgetTableCell} text-right tabular-nums {t.total ? tint : muted}">
-		<CountWithBreakdown tally={t} format={(n) => `×${n}`} />
-	</td>
-{/snippet}
 
 {#if rows.length}
 	<WidgetTable {columns} {rows} key={(s) => s.scenario}>
@@ -38,12 +31,16 @@
 				name={spec.sourceName(s.scenario)}
 			/>
 			{#each spec.sides as side (side.key)}
-				{@render count(s.sides[side.key], `${side.tint} font-semibold`)}
+				<td class="{widgetTableCell} text-right tabular-nums">
+					<TimesCount tally={s.sides[side.key]} class={side.tint} />
+				</td>
 			{/each}
 			{#if s.neutral}
-				{@render count(s.neutral, 'text-primary-500')}
+				<td class="{widgetTableCell} text-right tabular-nums">
+					<TimesCount tally={s.neutral} class="text-primary-500" />
+				</td>
 			{:else}
-				<td class="{widgetTableCell} text-right {muted}">
+				<td class="{widgetTableCell} text-primary-400 text-right">
 					<span
 						role="img"
 						aria-label={spec.neutralNa}

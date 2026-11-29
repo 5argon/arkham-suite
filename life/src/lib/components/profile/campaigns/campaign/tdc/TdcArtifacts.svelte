@@ -9,8 +9,9 @@
 		WidgetEmpty,
 		type LitTile
 	} from '$lib/components/profile/_primitives';
-	import { times } from '$lib/profile/plural';
+	import { nTimes } from '$lib/campaign/utils/difficulty';
 	import * as m from '$lib/paraglide/messages.js';
+	import { countDetail } from '../tile-detail';
 
 	let { blob: tdc }: CampaignWidgetProps<CampaignTdc> = $props();
 
@@ -23,11 +24,11 @@
 				code: TDC_ARTIFACT_CODES[id],
 				label: logText('tdc', `artifacts_earned.${id}`),
 				count,
-				detail: !count
-					? m.campaign_tdc_artifact_not_yet()
-					: kept
-						? m.campaign_tdc_artifact_earned_kept({ times: times(count), kept: times(kept) })
-						: m.campaign_tdc_artifact_earned({ times: times(count) })
+				detail: countDetail(count, m.campaign_tdc_artifact_not_yet, (times) =>
+					kept
+						? m.campaign_tdc_artifact_earned_kept({ times, kept: nTimes(kept) })
+						: m.campaign_tdc_artifact_earned({ times })
+				)
 			};
 		})
 	);

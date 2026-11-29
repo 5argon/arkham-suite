@@ -15,7 +15,7 @@
 </script>
 
 {#if ptc && (ptc.tokenRuns.mostA || hasMixes)}
-	<div class="space-y-5">
+	<div class="space-y-4">
 		{#if ptc.tokenRuns.mostA}
 			<SignatureRunsTable
 				{spec}

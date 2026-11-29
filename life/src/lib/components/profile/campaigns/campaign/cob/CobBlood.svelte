@@ -12,7 +12,7 @@
 </script>
 
 {#if blood?.max != null}
-	<div class="space-y-3">
+	<div class="space-y-4">
 		<TokenCoinRow
 			token={ChaosToken.TokenBlood}
 			label={m.campaign_cob_blood_most()}

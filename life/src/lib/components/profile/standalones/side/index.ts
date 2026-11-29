@@ -1,4 +1,4 @@
-import { standaloneRenderers } from '../../_framework/widget-renderer';
+import { standaloneRenderers } from '$lib/components/profile/_framework/widget-renderer';
 import BlobDevoured from './BlobDevoured.svelte';
 import CohRevelers from './CohRevelers.svelte';
 import EncoreUpgrades from './EncoreUpgrades.svelte';

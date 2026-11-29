@@ -26,7 +26,11 @@
 	const rows = $derived(
 		TDC_GLYPHS_BY_SCENARIO.map(({ scenario, ids }) => ({
 			scenario,
-			label: `${scenarioName('tdc', scenario)} · ${tdc?.glyphs.byScenario[scenario] ?? 0}/${ids.length}`,
+			label: scenarioName('tdc', scenario),
+			progress: m.campaign_count_of({
+				shown: tdc?.glyphs.byScenario[scenario] ?? 0,
+				total: ids.length
+			}),
 			glyphs: ids.map((id): IconTrackItem & { letter: string; lit: boolean } => {
 				const lit = (tdc?.glyphs.collected[id] ?? 0) > 0;
 				const meaning = entries[`glyphs.${id}`]?.text;
@@ -42,7 +46,7 @@
 		<div class="grid grid-cols-1 gap-x-6 gap-y-3 @xl:grid-cols-2 @4xl:grid-cols-4">
 			{#each rows as r (r.scenario)}
 				<div>
-					<SectionLabel>{r.label}</SectionLabel>
+					<SectionLabel sub={r.progress}>{r.label}</SectionLabel>
 					<IconTrack items={r.glyphs} size="0.95rem" cellWidth="2em" gap="0.25rem">
 						{#snippet icon(g)}
 							<span

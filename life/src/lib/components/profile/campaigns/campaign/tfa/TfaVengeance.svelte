@@ -3,6 +3,7 @@
 	import type { CampaignTfa, TfaFuryBand } from '$lib/campaign/campaigns/tfa';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
+		ACCENT,
 		IconTrack,
 		SectionLabel,
 		StatNumbers,
@@ -15,16 +16,13 @@
 	let { blob: tfa }: CampaignWidgetProps<CampaignTfa> = $props();
 
 	const BAND: Record<TfaFuryBand, { tint: string; name: () => string }> = {
-		immunity: {
-			tint: 'text-emerald-600 dark:text-emerald-400',
-			name: m.campaign_tfa_fury_band_immunity
-		},
+		immunity: { tint: ACCENT.good, name: m.campaign_tfa_fury_band_immunity },
 		rising: {
 			tint: 'text-primary-600 dark:text-primary-300',
 			name: m.campaign_tfa_fury_band_rising
 		},
-		refuse: { tint: 'text-amber-600 dark:text-amber-400', name: m.campaign_tfa_fury_band_refuse },
-		bane: { tint: 'text-error-600 dark:text-error-400', name: m.campaign_tfa_fury_band_bane }
+		refuse: { tint: ACCENT.caution, name: m.campaign_tfa_fury_band_refuse },
+		bane: { tint: ACCENT.bad, name: m.campaign_tfa_fury_band_bane }
 	};
 	const LEGEND: { band: TfaFuryBand; label: () => string }[] = [
 		{ band: 'immunity', label: m.campaign_tfa_fury_legend_immunity },
@@ -36,7 +34,7 @@
 	const cells = $derived(
 		(v?.runs ?? []).map((r) => ({
 			fury: r.fury,
-			sub: r.depthsAgenda === 0 ? '★' : `A${r.depthsAgenda}`,
+			sub: r.depthsAgenda === 0 ? '★' : m.campaign_tfa_fury_agenda_abbr({ n: r.depthsAgenda }),
 			tint: BAND[r.band].tint,
 			tooltip: m.campaign_tfa_fury_cell_tip({
 				fury: r.fury,
@@ -64,7 +62,9 @@
 			]}
 		/>
 		<div>
-			<SectionLabel align="center">{m.campaign_tfa_fury_meter_label()}</SectionLabel>
+			<SectionLabel variant="heading" align="center"
+				>{m.campaign_tfa_fury_meter_label()}</SectionLabel
+			>
 			<div class="flex justify-center">
 				<IconTrack items={cells} size="1.4rem" cellWidth="2.4em">
 					{#snippet icon(it)}

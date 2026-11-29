@@ -55,7 +55,7 @@
 	);
 </script>
 
-<div class="space-y-3">
+<div class="space-y-4">
 	<div>
 		<SectionLabel variant="heading" align="center"
 			>{m.campaign_ptc_vips_interview_row()}</SectionLabel

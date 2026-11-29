@@ -14,7 +14,7 @@
 </script>
 
 {#if ptc && (ptc.dcRuns.mostA || ptc.dcSources.some(sourcePlays))}
-	<div class="space-y-5">
+	<div class="space-y-4">
 		<SignatureRunsTable {spec} runs={ptc.dcRuns} />
 		<TwoSidedSourceTable {spec} sources={ptc.dcSources} />
 	</div>

@@ -7,8 +7,9 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
 	import VersionBreakdown from '../VersionBreakdown.svelte';
-	import PtcCardCountList from './PtcCardCountList.svelte';
-	import { hasVersionTable, versionResolutions, versionRows } from './ptc-spine';
+	import { hasVersionTable, versionRows } from '../version-table';
+	import PtcCardDateList from './PtcCardDateList.svelte';
+	import { versionResolutions } from './ptc-spine';
 
 	let { blob: ptc, ctx }: CampaignWidgetProps<CampaignPtc> = $props();
 	const d = $derived(ptc?.dimCarcosa);
@@ -43,33 +44,33 @@
 
 <ScenarioInfo {ctx} empty={hasData ? null : m.campaign_ptc_dim_empty()}>
 	{#snippet stats()}
-		<div class="space-y-4">
-			<StatNumbers rows={[endings]} />
-			{#if hasturs.length}
-				<VersionBreakdown
-					rows={hasturs}
-					showSucceedFailed
-					showXp
-					logOnly={ctx.logOnly}
-					versionFromLog={logFree}
-				/>
-			{/if}
-			{#if doom.some((r) => r.plays?.total)}
-				<VersionBreakdown
-					rows={doom}
-					title={m.campaign_ptc_dim_stranger_arrival_heading()}
-					versionLabel={m.campaign_ptc_dim_doom_col_marks()}
-					showSucceedFailed
-					logOnly={ctx.logOnly}
-					versionFromLog={logFree}
-				/>
-			{/if}
-			{#if possessed.length}
-				<div>
-					<SectionLabel variant="heading">{m.campaign_ptc_dim_possessed_heading()}</SectionLabel>
-					<PtcCardCountList items={possessed} />
-				</div>
-			{/if}
-		</div>
+		<StatNumbers rows={[endings]} />
+		{#if hasturs.length}
+			<VersionBreakdown
+				rows={hasturs}
+				showSucceedFailed
+				showXp
+				logOnly={ctx.logOnly}
+				versionFromLog={logFree}
+			/>
+		{/if}
+		{#if doom.some((r) => r.plays?.total)}
+			<VersionBreakdown
+				rows={doom}
+				title={m.campaign_ptc_dim_stranger_arrival_heading()}
+				versionLabel={m.campaign_ptc_dim_doom_col_marks()}
+				showSucceedFailed
+				logOnly={ctx.logOnly}
+				versionFromLog={logFree}
+			/>
+		{/if}
+		{#if possessed.length}
+			<div>
+				<SectionLabel variant="heading" align="center"
+					>{m.campaign_ptc_dim_possessed_heading()}</SectionLabel
+				>
+				<PtcCardDateList items={possessed} />
+			</div>
+		{/if}
 	{/snippet}
 </ScenarioInfo>

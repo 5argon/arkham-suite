@@ -6,8 +6,8 @@
 	import { StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import VersionBreakdown from '../VersionBreakdown.svelte';
+	import { hasVersionTable, versionRows } from '../version-table';
 	import PtcScenarioInfo from './PtcScenarioInfo.svelte';
-	import { hasVersionTable, versionRows } from './ptc-spine';
 
 	let { blob: ptc, ctx }: CampaignWidgetProps<CampaignPtc> = $props();
 	const e = $derived(ptc?.echoes);
@@ -27,20 +27,18 @@
 	const hasData = $derived(rows.flat().some((s) => s.value) || hasVersionTable(ctx));
 </script>
 
-<PtcScenarioInfo {ptc} {ctx} empty={hasData ? null : m.campaign_ptc_echoes_empty()}>
+<PtcScenarioInfo blob={ptc} {ctx} empty={hasData ? null : m.campaign_ptc_echoes_empty()}>
 	{#snippet stats()}
-		<div class="flex flex-col gap-4">
-			<StatNumbers {rows} />
-			{#if byPlayers.length}
-				<VersionBreakdown
-					rows={byPlayers}
-					title={m.campaign_ptc_echoes_table_title()}
-					versionLabel={m.campaign_ptc_echoes_col_players()}
-					showSucceedFailed
-					logOnly={ctx.logOnly}
-					versionFromLog={versionFromLog('echoes_of_the_past')}
-				/>
-			{/if}
-		</div>
+		<StatNumbers {rows} />
+		{#if byPlayers.length}
+			<VersionBreakdown
+				rows={byPlayers}
+				title={m.campaign_ptc_echoes_table_title()}
+				versionLabel={m.campaign_ptc_echoes_col_players()}
+				showSucceedFailed
+				logOnly={ctx.logOnly}
+				versionFromLog={versionFromLog('echoes_of_the_past')}
+			/>
+		{/if}
 	{/snippet}
 </PtcScenarioInfo>

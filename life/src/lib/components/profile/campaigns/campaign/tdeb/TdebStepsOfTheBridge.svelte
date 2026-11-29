@@ -3,6 +3,7 @@
 	import type { CampaignTdeb, StepsBand } from '$lib/campaign/campaigns/tdeb';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
+		ACCENT,
 		IconTrack,
 		SectionLabel,
 		StatNumbers,
@@ -19,9 +20,9 @@
 	const TINT = [
 		'text-green-600 dark:text-green-400',
 		'text-lime-600 dark:text-lime-400',
-		'text-amber-600 dark:text-amber-400',
+		ACCENT.caution,
 		'text-orange-600 dark:text-orange-400',
-		'text-red-600 dark:text-red-400'
+		ACCENT.bad
 	];
 	const range = (b: StepsBand) => (b.to === null ? `${b.from}+` : `${b.from}–${b.to}`);
 	const bands = $derived<(IconTrackItem & StepsBand)[]>(

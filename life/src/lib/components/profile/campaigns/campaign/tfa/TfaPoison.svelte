@@ -7,6 +7,7 @@
 		CardThumb,
 		SectionLabel,
 		StatNumbers,
+		ThumbStats,
 		WidgetEmpty
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
@@ -18,13 +19,11 @@
 </script>
 
 {#if p?.total}
-	<div class="space-y-3">
-		<div class="flex items-center gap-3">
-			<CardThumb code={TFA_POISONED_CODE} tone="danger" objectTop />
-			<div class="min-w-0 flex-1">
-				<StatNumbers rows={[[{ value: p.total, label: m.campaign_tfa_poison_total() }]]} />
-			</div>
-		</div>
+	<div class="space-y-4">
+		<ThumbStats>
+			{#snippet thumb()}<CardThumb code={TFA_POISONED_CODE} tone="danger" objectTop />{/snippet}
+			<StatNumbers rows={[[{ value: p.total, label: m.campaign_tfa_poison_total() }]]} />
+		</ThumbStats>
 		<div>
 			<SectionLabel>{m.campaign_tfa_poison_by_investigator()}</SectionLabel>
 			<CardLineList items={p.byInvestigator} align="right">

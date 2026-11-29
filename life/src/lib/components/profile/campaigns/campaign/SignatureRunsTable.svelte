@@ -3,8 +3,8 @@
 	import type { Snippet } from 'svelte';
 	import type { SideRun } from '$lib/campaign/campaigns/two-sided';
 	import { signatureRows, type SignatureRuns } from '$lib/campaign/utils/signature-runs';
-	import { OutcomeFace, WidgetTable } from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
+	import { OutcomeFace, WidgetTable, widgetTableCell } from '$lib/components/profile/_primitives';
+
 	import TwoSidedChain from './TwoSidedChain.svelte';
 	import { outcomeText, type TwoSidedSpec } from './two-sided';
 

@@ -2,7 +2,7 @@
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { FaIcon, FaIconType } from '@5argon/arkham-life-ui';
-	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
+
 	import {
 		ENDING_KIND_ORDER,
 		type WinLossRecord,
@@ -13,7 +13,15 @@
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import { trackedTierList } from '$lib/campaign/records/tracking';
 	import { capitalizeFirst } from '$lib/campaign/utils/entry-text';
-	import { OutcomeFace, StatNumbers, WidgetEmpty } from '$lib/components/profile/_primitives';
+	import {
+		COUNT_ACCENT,
+		COUNT_MUTED,
+		HoverTip,
+		HoverTipState,
+		OutcomeFace,
+		StatNumbers,
+		WidgetEmpty
+	} from '$lib/components/profile/_primitives';
 
 	let {
 		record,
@@ -73,13 +81,13 @@
 	const tip = new HoverTipState();
 </script>
 
-<div>
+<div class="space-y-4">
 	{#if plays === 0}
 		<WidgetEmpty>{m.campaign_summary_not_played_yet()}</WidgetEmpty>
 	{:else}
 		<StatNumbers rows={[[{ value: plays, label: m.campaign_summary_play({ count: plays }) }]]} />
 
-		<div class="mt-3 space-y-2">
+		<div class="space-y-2">
 			{#each tiers as t (t)}
 				{@const tr = record?.byTier?.[t]}
 				{@const st = clear?.byTier?.[t] ?? 'blank'}
@@ -100,8 +108,10 @@
 							<span
 								class="text-primary-600 dark:text-primary-300 flex items-center gap-2 tabular-nums"
 							>
-								<span>{tr.wins}W</span>
-								<span>{tr.losses}L</span>
+								<span class={tr.wins ? COUNT_ACCENT : COUNT_MUTED}
+									>{m.campaigns_record_wins({ count: tr.wins })}</span
+								>
+								<span class={COUNT_MUTED}>{m.campaigns_record_losses({ count: tr.losses })}</span>
 								{#if tr.special > 0}
 									<span
 										role="img"

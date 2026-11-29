@@ -32,7 +32,7 @@
 </script>
 
 {#if tiles.some((t) => t.count > 0)}
-	<div class="space-y-3">
+	<div class="space-y-4">
 		<LitTileGrid {tiles} colsClass="grid-cols-2 @3xl:grid-cols-4" />
 		{#if tic?.keys.all.total}
 			<StatNumbers

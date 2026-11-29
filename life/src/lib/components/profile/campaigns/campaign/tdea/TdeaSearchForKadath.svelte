@@ -6,12 +6,11 @@
 		LitTileGrid,
 		SectionLabel,
 		StatNumbers,
-		WidgetEmpty,
 		type LitTile
 	} from '$lib/components/profile/_primitives';
-	import { times } from '$lib/profile/plural';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
+	import { countDetail } from '../tile-detail';
 
 	let { blob: tdea, ctx }: CampaignWidgetProps<CampaignTdea> = $props();
 
@@ -25,7 +24,12 @@
 	const regionTiles = $derived<LitTile[]>(
 		REGIONS.map((r) => {
 			const count = s?.route[r.id] ?? 0;
-			return { id: r.id, label: r.label(), count, detail: count ? times(count) : '' };
+			return {
+				id: r.id,
+				label: r.label(),
+				count,
+				detail: countDetail(count, m.campaign_tdea_search_region_never, (times) => times)
+			};
 		})
 	);
 	const searched = $derived(regionTiles.some((t) => t.count > 0));
@@ -44,22 +48,16 @@
 	const atTemple = $derived(temple[0].stats.some((st) => st.value));
 </script>
 
-<ScenarioInfo {ctx}>
+<ScenarioInfo {ctx} empty={searched || atTemple ? null : m.campaign_tdea_search_empty()}>
 	{#snippet stats()}
-		{#if searched || atTemple}
-			<div class="space-y-4">
-				{#if searched}
-					<div>
-						<SectionLabel variant="heading" align="center"
-							>{m.campaign_tdea_search_route_heading()}</SectionLabel
-						>
-						<LitTileGrid tiles={regionTiles} layout="flex" showLabel={false} />
-					</div>
-				{/if}
-				<StatNumbers rows={temple} />
+		{#if searched}
+			<div>
+				<SectionLabel variant="heading" align="center"
+					>{m.campaign_tdea_search_route_heading()}</SectionLabel
+				>
+				<LitTileGrid tiles={regionTiles} layout="flex" showLabel={false} />
 			</div>
-		{:else}
-			<WidgetEmpty>{m.campaign_tdea_search_empty()}</WidgetEmpty>
 		{/if}
+		<StatNumbers rows={temple} />
 	{/snippet}
 </ScenarioInfo>

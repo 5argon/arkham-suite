@@ -59,14 +59,12 @@
 </script>
 
 {#if blocks.length}
-	<div class="flex flex-col gap-4">
+	<div class="space-y-4">
 		{#each blocks as b (b.title)}
 			<div
 				class="border-primary-100 dark:border-primary-800/60 border-b pb-4 last:border-0 last:pb-0"
 			>
-				<SectionLabel variant="heading">
-					{b.title} <span class="text-primary-400 text-xs font-normal">· {b.sub}</span>
-				</SectionLabel>
+				<SectionLabel variant="heading" align="center" sub={b.sub}>{b.title}</SectionLabel>
 				<StatNumbers rows={[b.stats]} />
 			</div>
 		{/each}

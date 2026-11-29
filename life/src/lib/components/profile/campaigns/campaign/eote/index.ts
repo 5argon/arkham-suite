@@ -3,7 +3,7 @@ import {
 	widget,
 	withProps
 } from '$lib/components/profile/_framework/widget-renderer';
-import EoeCityMatrix from './EoeCityMatrix.svelte';
+import EoeCityVersions from './EoeCityVersions.svelte';
 import EoeFatalMirage from './EoeFatalMirage.svelte';
 import EoeFrostTokens from './EoeFrostTokens.svelte';
 import EoeIceAndDeath from './EoeIceAndDeath.svelte';
@@ -15,7 +15,7 @@ import EoeMiasma from './EoeMiasma.svelte';
 
 export default {
 	...campaignRenderers('eoe', {
-		eoeCity: EoeCityMatrix,
+		eoeCity: EoeCityVersions,
 		eoeCrash: withProps(EoeMemberRoster, { metric: 'killed' as const }),
 		eoeDemons: withProps(EoeMemberRoster, { metric: 'demons' as const }),
 		eoeSurvivors: withProps(EoeMemberRoster, { metric: 'survived' as const }),

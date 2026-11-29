@@ -14,8 +14,9 @@
 		WidgetNote,
 		type LitTile
 	} from '$lib/components/profile/_primitives';
-	import { times } from '$lib/profile/plural';
+
 	import * as m from '$lib/paraglide/messages.js';
+	import { countDetail } from '../tile-detail';
 
 	let { blob: tdc, ctx }: CampaignWidgetProps<CampaignTdc> = $props();
 
@@ -27,9 +28,9 @@
 				id,
 				code,
 				count,
-				detail: count
-					? m.campaign_tdc_tasks_taken({ times: times(count) })
-					: m.campaign_tdc_tasks_not_taken()
+				detail: countDetail(count, m.campaign_tdc_tasks_not_taken, (times) =>
+					m.campaign_tdc_tasks_taken({ times })
+				)
 			};
 		})
 	);

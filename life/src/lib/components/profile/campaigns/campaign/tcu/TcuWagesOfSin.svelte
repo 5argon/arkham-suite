@@ -3,12 +3,12 @@
 	import type { CampaignTcu } from '$lib/campaign/campaigns/tcu';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
-		CountWithBreakdown,
 		SectionLabel,
 		StatNumbers,
-		WidgetTable
+		TimesCount,
+		WidgetTable,
+		widgetTableCell
 	} from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
 
@@ -35,17 +35,13 @@
 			]}
 		/>
 		{#if w?.hereticsReleased.length}
-			<div class="mt-4">
+			<div>
 				<SectionLabel>{m.campaign_tcu_wages_dist_heading()}</SectionLabel>
 				<WidgetTable {columns} rows={w.hereticsReleased} key={(d) => d.released}>
 					{#snippet row(d)}
-						<td class="{widgetTableCell} text-black tabular-nums dark:text-white">×{d.released}</td>
-						<td class="{widgetTableCell} text-right">
-							<CountWithBreakdown
-								value="×{d.plays.total}"
-								tally={d.plays}
-								class="text-secondary-700 dark:text-secondary-300 font-semibold tabular-nums"
-							/>
+						<td class="{widgetTableCell} text-black tabular-nums dark:text-white">{d.released}</td>
+						<td class="{widgetTableCell} text-right tabular-nums">
+							<TimesCount tally={d.plays} />
 						</td>
 					{/snippet}
 				</WidgetTable>

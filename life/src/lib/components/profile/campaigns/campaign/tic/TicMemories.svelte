@@ -41,7 +41,8 @@
 			rows={[
 				[
 					{
-						value: `${tic.memories.distinct} / ${TIC_MEMORIES.length}`,
+						value: tic.memories.distinct,
+						of: TIC_MEMORIES.length,
 						label: m.campaign_tic_mem_distinct()
 					},
 					{ tally: tic.memories.all, label: m.campaign_tic_mem_all_label() }

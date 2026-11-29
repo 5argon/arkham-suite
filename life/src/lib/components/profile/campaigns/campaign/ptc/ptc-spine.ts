@@ -7,20 +7,16 @@ import {
 } from '$lib/campaign/campaigns/ptc';
 import type { SideBead } from '$lib/campaign/campaigns/two-sided';
 import { scenarioName } from '$lib/campaign/records/campaign-log-source';
-import {
-	scenarioVersions,
-	toVersionRow,
-	versionFromLog,
-	type VersionRow
-} from '$lib/campaign/stats/version-stats';
+import { scenarioVersions } from '$lib/campaign/stats/version-stats';
 import { scenarioMeta } from '$lib/campaign/utils/scenario-meta';
 import type { WidgetContext } from '$lib/components/profile/_framework/widget-context';
+import { ACCENT } from '$lib/components/profile/_primitives';
 import * as m from '$lib/paraglide/messages.js';
 import type { TwoSidedSpec } from '../two-sided';
 
 export const DC_TINT: Record<DcSide, string> = {
-	conviction: 'text-amber-600 dark:text-amber-400',
-	doubt: 'text-violet-600 dark:text-violet-400'
+	conviction: ACCENT.caution,
+	doubt: ACCENT.violet
 };
 
 export const PTC_TOKEN: Record<PtcToken, ChaosToken> = {
@@ -118,37 +114,5 @@ export function versionResolutions(ctx: WidgetContext): (version: string) => str
 			version,
 			all,
 			new Set(Object.keys(stats.find((s) => s.value === version)?.tallies ?? {}))
-		);
-}
-
-/** The passport's version table has rows to show in this mode. */
-export function hasVersionTable(ctx: WidgetContext): boolean {
-	const scenario = ctx.scenario ?? '';
-	return (
-		scenarioVersions(ctx.scenarios, scenario).hasPlays && (!ctx.logOnly || versionFromLog(scenario))
-	);
-}
-
-/** Version table rows of the passport's scenario, for a `VersionBreakdown` that needs its own column
- *  header or only some of the scenario's versions. */
-export function versionRows(
-	ctx: WidgetContext,
-	opts: {
-		label: (version: string) => string;
-		resolutionIds?: (version: string) => string[];
-		only?: (version: string) => boolean;
-	}
-): VersionRow[] {
-	const scenario = ctx.scenario ?? '';
-	const verdicts = ctx.scenarios?.scenarios.find((s) => s.scenario === scenario)?.verdicts ?? null;
-	const all = scenarioMeta(ctx.family, scenario)?.resolutions ?? [];
-	return scenarioVersions(ctx.scenarios, scenario)
-		.stats.filter((vs) => opts.only?.(vs.value) ?? true)
-		.map((vs) =>
-			toVersionRow(vs, {
-				label: opts.label(vs.value),
-				resolutionIds: opts.resolutionIds?.(vs.value) ?? all,
-				verdicts
-			})
 		);
 }

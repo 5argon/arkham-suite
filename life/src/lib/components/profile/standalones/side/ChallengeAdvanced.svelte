@@ -2,7 +2,12 @@
 <script lang="ts">
 	import type { Challenge, ChallengeBlob } from '$lib/campaign/standalones/side/challenges';
 	import { cardByCode } from '$lib/card-data';
-	import { CardThumb, CountWithBreakdown, StatNumbers } from '$lib/components/profile/_primitives';
+	import {
+		CardThumb,
+		COUNT_ACCENT,
+		CountWithBreakdown,
+		StatNumbers
+	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let { challenge, blob }: { challenge: Challenge | null; blob: ChallengeBlob | null } = $props();
@@ -47,7 +52,7 @@
 					<CountWithBreakdown
 						value="×{r.up?.total ?? 0}"
 						tally={r.up}
-						class="text-secondary-600 dark:text-secondary-400 font-semibold"
+						class="{COUNT_ACCENT} font-semibold"
 					/>
 					· {r.downLabel}
 					<CountWithBreakdown value="×{r.down?.total ?? 0}" tally={r.down} class="font-semibold" />

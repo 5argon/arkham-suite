@@ -2,11 +2,9 @@
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
-	import ResolutionChips from '$lib/components/profile/campaigns/campaign/ResolutionChips.svelte';
-	import WidgetTable, {
-		widgetTableCell
-	} from '$lib/components/profile/_primitives/WidgetTable.svelte';
-	import ScenarioNameCell from '$lib/components/profile/campaigns/campaign/ScenarioNameCell.svelte';
+	import { WidgetTable, widgetTableCell } from '$lib/components/profile/_primitives';
+	import ResolutionChips from './ResolutionChips.svelte';
+	import ScenarioNameCell from './ScenarioNameCell.svelte';
 
 	let { scenarios }: { scenarios: CampaignScenarios | null } = $props();
 
@@ -15,10 +13,13 @@
 </script>
 
 <div>
-	<p class="text-primary-700 dark:text-primary-300 mb-3 text-sm">
-		<b class="text-black dark:text-white">{scenarios?.resolutionsVisited ?? 0}</b> / {scenarios?.resolutionsTotal ??
-			0}
-		{m.campaign_resolution_coverage_seen()}
+	<p
+		class="text-primary-700 dark:text-primary-300 mb-3 text-sm [&_b]:text-black dark:[&_b]:text-white"
+	>
+		{@html m.campaign_resolution_coverage_summary({
+			visited: Number(scenarios?.resolutionsVisited ?? 0),
+			total: Number(scenarios?.resolutionsTotal ?? 0)
+		})}
 	</p>
 	<WidgetTable
 		columns={[

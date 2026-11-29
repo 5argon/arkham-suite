@@ -14,6 +14,8 @@
 	"campaign_notz_interrogated_heading": "Interrogated",
 	"campaign_notz_got_away_heading": "Got away",
 	"campaign_notz_cultist_interrogated_detail": "Interrogated {times}",
+	"campaign_notz_cultist_never_interrogated": "Never interrogated",
+	"campaign_notz_cultist_never_got_away": "Never got away",
 	"campaign_notz_cultist_got_away_detail": "Got away {times}",
 	"campaign_notz_most_interrogated_heading": "Most interrogated in one play",
 	"campaign_notz_total_interrogated": "Total interrogated",

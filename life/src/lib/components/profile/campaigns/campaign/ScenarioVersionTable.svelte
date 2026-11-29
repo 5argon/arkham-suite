@@ -12,19 +12,15 @@
 
 	let {
 		ctx,
-		scenarioId,
 		label,
 		accent,
 		resolutionIds,
 		title,
 		showSucceedFailed = false,
 		showPlays = false,
-		showResolutions = true,
 		showXp = false
 	}: {
 		ctx: WidgetContext;
-		/** Overrides `ctx.scenario`. */
-		scenarioId?: string;
 		label: (version: string) => string;
 		accent?: (version: string) => string | undefined;
 		/** The resolutions reachable in a version; defaults to every resolution of the scenario. */
@@ -32,11 +28,10 @@
 		title?: string;
 		showSucceedFailed?: boolean;
 		showPlays?: boolean;
-		showResolutions?: boolean;
 		showXp?: boolean;
 	} = $props();
 
-	const id = $derived(scenarioId ?? ctx.scenario ?? '');
+	const id = $derived(ctx.scenario ?? '');
 	const stat = $derived(ctx.scenarios?.scenarios.find((s) => s.scenario === id) ?? null);
 	const allResolutions = $derived(scenarioMeta(ctx.family, id)?.resolutions ?? []);
 	const rows = $derived(
@@ -57,7 +52,6 @@
 		{title}
 		{showSucceedFailed}
 		{showPlays}
-		{showResolutions}
 		{showXp}
 		victoryDisplay={isVictoryDisplay(ctx.family, id)}
 		logOnly={ctx.logOnly}

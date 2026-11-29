@@ -46,7 +46,7 @@
 </script>
 
 {#if tsk && anyData}
-	<div class="flex flex-col gap-3">
+	<div class="@container space-y-4">
 		<StatNumbers
 			rows={[
 				highs,
@@ -56,7 +56,7 @@
 				]
 			]}
 		/>
-		<div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+		<div class="grid grid-cols-1 gap-4 @sm:grid-cols-2">
 			<TskCountList rows={trustRows}>
 				{#snippet heading()}{m.campaign_tsk_ft_heading()}{/snippet}
 			</TskCountList>

@@ -48,7 +48,7 @@
 <div class="space-y-4">
 	{#each walls as wall, i (i)}
 		<div>
-			<SectionLabel>{wall.label}</SectionLabel>
+			<SectionLabel variant="heading" align="center">{wall.label}</SectionLabel>
 			<LitTileGrid tiles={wall.tiles} colsClass="grid-cols-3 @md:grid-cols-5" />
 		</div>
 	{/each}

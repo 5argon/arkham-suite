@@ -2,7 +2,7 @@
 <script lang="ts">
 	import type { CampaignTsk } from '$lib/campaign/campaigns/tsk/profile';
 	import { scarletKeyCardCode } from '$lib/campaign/campaigns/tsk/solver';
-	import { difficultyBreakdown, nTimes } from '$lib/campaign/utils/difficulty';
+	import { tallyDetail } from '$lib/campaign/utils/difficulty';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { LitTileGrid, SectionLabel, type LitTile } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
@@ -22,9 +22,7 @@
 					id: k.id,
 					code: scarletKeyCardCode(k.id) ?? undefined,
 					count: tally.total,
-					detail: tally.total
-						? difficultyBreakdown(tally.byTier) || nTimes(tally.total)
-						: m.campaign_tsk_keys_never(),
+					detail: tallyDetail(tally, m.campaign_tsk_keys_never, (times) => times),
 					cornerCode: (mode === 'bearer' ? k.borneBearer : k.obtainedBearer) ?? undefined
 				};
 			})
@@ -48,13 +46,14 @@
 </script>
 
 {#if tiles.length}
-	<SectionLabel>
+	<SectionLabel
+		variant="heading"
+		align="center"
+		sub={m.campaign_tsk_keys_held_count({ shown: held, total: tiles.length })}
+	>
 		{mode === 'bearer'
 			? m.campaign_tsk_keys_bearer_heading()
 			: m.campaign_tsk_keys_obtained_heading()}
-		<span class="text-primary-400"
-			>{m.campaign_tsk_keys_held_count({ shown: held, total: tiles.length })}</span
-		>
 	</SectionLabel>
 	<div class="@container">
 		<div class="@2xl:hidden"><LitTileGrid rows={narrowRows} /></div>

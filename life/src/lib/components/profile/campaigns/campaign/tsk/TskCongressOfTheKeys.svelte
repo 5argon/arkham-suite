@@ -7,18 +7,20 @@
 		coterieEnemyMembers,
 		type CoterieBoardMember
 	} from '$lib/campaign/campaigns/tsk/solver';
-	import { difficultyBreakdown } from '$lib/campaign/utils/difficulty';
+	import { tallyDetail } from '$lib/campaign/utils/difficulty';
 	import type { Tally } from '$lib/campaign/utils/tally';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
 		LitTileGrid,
 		SectionLabel,
+		TimesCount,
 		WidgetTable,
+		widgetTableCell,
 		type LitTile
 	} from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
+
 	import * as m from '$lib/paraglide/messages.js';
-	import TskCount from './TskCount.svelte';
+
 	import TskScenarioInfo from './TskScenarioInfo.svelte';
 
 	let { blob: tsk, ctx }: CampaignWidgetProps<CampaignTsk> = $props();
@@ -33,21 +35,21 @@
 		ally: boolean
 	): LitTile[] =>
 		members.map((a) => {
-			const count = stats?.[a.member]?.total ?? 0;
-			const breakdown = difficultyBreakdown(stats?.[a.member]?.byTier ?? {});
-			const tip = ally
-				? m.campaign_tsk_congress_ally_tip({ count })
-				: m.campaign_tsk_congress_enemy_tip({ count });
+			const tally = stats?.[a.member];
+			const count = tally?.total ?? 0;
 			return {
 				id: a.member,
 				code: a.cardCode,
 				label: a.memberName,
 				count,
-				detail: count
-					? tip + (breakdown ? ` (${breakdown})` : '')
-					: ally
-						? m.campaign_tsk_congress_ally_never()
-						: m.campaign_tsk_congress_enemy_never()
+				detail: tallyDetail(
+					tally,
+					ally ? m.campaign_tsk_congress_ally_never : m.campaign_tsk_congress_enemy_never,
+					() =>
+						ally
+							? m.campaign_tsk_congress_ally_tip({ count })
+							: m.campaign_tsk_congress_enemy_tip({ count })
+				)
 			};
 		});
 	const boards = $derived(
@@ -87,14 +89,12 @@
 			<td class="{widgetTableCell} text-primary-500 whitespace-nowrap">
 				{m.campaign_tsk_meeting_routes_version({ version: r.version })}
 			</td>
-			<td class="{widgetTableCell} text-right tabular-nums"
-				><TskCount tally={r.reached} bright /></td
-			>
+			<td class="{widgetTableCell} text-right tabular-nums"><TimesCount tally={r.reached} /></td>
 		{/snippet}
 	</WidgetTable>
 	{#each boards as b (b.id)}
 		<div>
-			<SectionLabel>{b.heading}</SectionLabel>
+			<SectionLabel variant="heading" align="center">{b.heading}</SectionLabel>
 			<LitTileGrid
 				tiles={b.tiles}
 				objectTop

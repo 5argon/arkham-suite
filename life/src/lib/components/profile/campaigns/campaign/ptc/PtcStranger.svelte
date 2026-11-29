@@ -3,12 +3,14 @@
 	import type { CampaignPtc } from '$lib/campaign/campaigns/ptc';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
+		COUNT_ACCENT,
 		CountWithBreakdown,
 		SectionLabel,
+		TimesCount,
 		WidgetEmpty,
-		WidgetTable
+		WidgetTable,
+		widgetTableCell
 	} from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioNameCell from '../ScenarioNameCell.svelte';
 	import { ptcScenarioName } from './ptc-spine';
@@ -35,10 +37,8 @@
 				<WidgetTable columns={chasedColumns} rows={chased} key={(c) => c.marks}>
 					{#snippet row(c)}
 						<td class="{widgetTableCell} text-black tabular-nums dark:text-white">{c.marks}</td>
-						<td
-							class="{widgetTableCell} text-primary-600 dark:text-primary-300 text-right tabular-nums"
-						>
-							<CountWithBreakdown tally={c.plays} />
+						<td class="{widgetTableCell} text-right tabular-nums">
+							<TimesCount tally={c.plays} />
 						</td>
 					{/snippet}
 				</WidgetTable>
@@ -60,7 +60,7 @@
 									value={s.max}
 									byTier={s.byTier}
 									format={String}
-									class="text-secondary-600 dark:text-secondary-400 font-semibold"
+									class="{COUNT_ACCENT} font-semibold"
 								/>
 							{:else}
 								<span class="text-primary-400">—</span>

@@ -1,8 +1,7 @@
 <!-- @component Resolution chips (R1, R2, …) lit when reached; hover for the full name and, with `tallies`, the per-difficulty count. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
-	import HoverTip from '$lib/components/profile/_primitives/HoverTip.svelte';
-	import { HoverTipState } from '$lib/components/profile/_primitives/hover-tip.svelte';
+	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
 	import { difficultyBreakdown, nTimes } from '$lib/campaign/utils/difficulty';
 	import { resolutionLabel, resolutionShort } from '$lib/campaign/utils/resolutions';
 	import type { Tally } from '$lib/campaign/utils/tally';

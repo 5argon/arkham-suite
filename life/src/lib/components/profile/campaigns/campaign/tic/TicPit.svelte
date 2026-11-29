@@ -14,14 +14,12 @@
 </script>
 
 <ScenarioInfo {ctx} headerCards={[{ code: AMALGAM, tone: 'danger', objectTop: true }]}>
-	{#snippet children()}
-		{#if memTiles.some((t) => t.count > 0)}
-			<div>
-				<SectionLabel variant="heading" align="center"
-					>{m.campaign_tic_pit_memories_heading()}</SectionLabel
-				>
-				<LitTileGrid tiles={memTiles} colsClass="grid-cols-2 @3xl:grid-cols-4" />
-			</div>
-		{/if}
-	{/snippet}
+	{#if memTiles.some((t) => t.count > 0)}
+		<div>
+			<SectionLabel variant="heading" align="center"
+				>{m.campaign_tic_pit_memories_heading()}</SectionLabel
+			>
+			<LitTileGrid tiles={memTiles} colsClass="grid-cols-2 @3xl:grid-cols-4" />
+		</div>
+	{/if}
 </ScenarioInfo>

@@ -41,22 +41,19 @@
 			]}
 		/>
 	{/snippet}
-	{#snippet children()}
-		{#if accused}
-			<div class="space-y-3">
-				<div>
-					<SectionLabel variant="heading" align="center"
-						>{m.campaign_tic_harper_suspect_heading()}</SectionLabel
-					>
-					<LitTileGrid tiles={suspects} colsClass="grid-cols-3 @3xl:grid-cols-6" objectTop />
-				</div>
-				<div>
-					<SectionLabel variant="heading" align="center"
-						>{m.campaign_tic_harper_hideout_heading()}</SectionLabel
-					>
-					<LitTileGrid tiles={hideouts} colsClass="grid-cols-3 @3xl:grid-cols-6" objectTop />
-				</div>
-			</div>
-		{/if}
-	{/snippet}
+
+	{#if accused}
+		<div>
+			<SectionLabel variant="heading" align="center"
+				>{m.campaign_tic_harper_suspect_heading()}</SectionLabel
+			>
+			<LitTileGrid tiles={suspects} colsClass="grid-cols-3 @3xl:grid-cols-6" objectTop />
+		</div>
+		<div>
+			<SectionLabel variant="heading" align="center"
+				>{m.campaign_tic_harper_hideout_heading()}</SectionLabel
+			>
+			<LitTileGrid tiles={hideouts} colsClass="grid-cols-3 @3xl:grid-cols-6" objectTop />
+		</div>
+	{/if}
 </ScenarioInfo>

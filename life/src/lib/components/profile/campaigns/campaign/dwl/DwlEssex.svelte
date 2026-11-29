@@ -8,9 +8,10 @@
 		StatNumbers,
 		type LitTile
 	} from '$lib/components/profile/_primitives';
-	import { times } from '$lib/profile/plural';
+
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
+	import { countDetail } from '../tile-detail';
 	import { dwlPersonName } from './dwl-labels';
 
 	let { blob: dwl, ctx }: CampaignWidgetProps<CampaignDwl> = $props();
@@ -24,9 +25,9 @@
 				code,
 				label: dwlPersonName(id),
 				count: n,
-				detail: n
-					? m.campaign_dwl_persons_snatched({ times: times(n) })
-					: m.campaign_dwl_essex_safe()
+				detail: countDetail(n, m.campaign_dwl_essex_safe, (times) =>
+					m.campaign_dwl_persons_snatched({ times })
+				)
 			};
 		})
 	);
@@ -38,7 +39,9 @@
 		<StatNumbers rows={[[{ value: stolen, label: m.campaign_dwl_necronomicon_stolen() }]]} />
 		{#if snatched}
 			<div>
-				<SectionLabel>{m.campaign_dwl_essex_snatched_heading()}</SectionLabel>
+				<SectionLabel variant="heading" align="center"
+					>{m.campaign_dwl_essex_snatched_heading()}</SectionLabel
+				>
 				<LitTileGrid {tiles} colsClass="grid-cols-3" />
 			</div>
 		{/if}

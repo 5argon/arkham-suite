@@ -1,3 +1,4 @@
+<!-- @component The Campaigns home page: its widget rows. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import ProfileWidgets from '$lib/components/profile/_framework/ProfileWidgets.svelte';
