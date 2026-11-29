@@ -1,6 +1,16 @@
-import { winRate } from '$lib/campaign/decks/deck-history';
+/** A play record (campaigns finished with a deck) and how it reads. */
 import type { PlayRecord } from '$lib/profile/profile-types';
 import * as m from '$lib/paraglide/messages.js';
+import { emptyTally } from '../utils/tally';
+
+export function emptyPlayRecord(): PlayRecord {
+	return { plays: emptyTally(), wins: emptyTally(), special: 0, losses: 0 };
+}
+
+/** Wins as a whole percentage of the plays with a recorded ending; null when there are none. */
+export function winRate(r: PlayRecord): number | null {
+	return r.plays.total ? Math.round((r.wins.total / r.plays.total) * 100) : null;
+}
 
 /** "3W 2L", with the rival-faction endings when there are any; a dash without a finished play. */
 export function recordText(r: PlayRecord): string {

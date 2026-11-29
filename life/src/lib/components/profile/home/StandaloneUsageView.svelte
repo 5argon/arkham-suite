@@ -2,7 +2,7 @@
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import type { StandaloneUsageRow } from '$lib/campaign/outcomes/standalone-usage';
-	import { WidgetEmpty } from '$lib/components/profile/_primitives';
+	import { COUNT_MUTED, TimesCount, WidgetEmpty } from '$lib/components/profile/_primitives';
 	import ResolutionChips from '$lib/components/profile/campaigns/campaign/ResolutionChips.svelte';
 
 	let { rows, family = null }: { rows: StandaloneUsageRow[]; family?: string | null } = $props();
@@ -25,7 +25,7 @@
 					class="border-primary-100 dark:border-primary-800 flex flex-wrap items-center gap-x-3 gap-y-1 border-b py-1.5 text-sm last:border-0"
 				>
 					<span class="font-medium text-black dark:text-white">{r.name}</span>
-					<span class="text-primary-500 tabular-nums">×{r.count}</span>
+					<span class="tabular-nums"><TimesCount value={r.count} class={COUNT_MUTED} /></span>
 					{#if r.resolutions.length}
 						<div class="ml-auto">
 							<ResolutionChips ids={r.resolutions} visited={new Set(r.resolutions)} />

@@ -1,41 +1,46 @@
-<!-- @component Every owned card matching a filter as a lit icon grid, with the share ever used. -->
+<!-- @component A set of cards as a lit icon grid, with the share ever used: every owned card matching a filter, or one core set. -->
 <script lang="ts">
-	import { FlexibleCardDisplay } from '@5argon/arkham-life-ui';
-	import type { Card, CardCode, Product } from '@5argon/arkham-kohaku';
-	import { utilizationItems } from '$lib/campaign/utils/card-filters';
+	import { FlexibleCardDisplay, type CardItem } from '@5argon/arkham-life-ui';
+	import { sharePercent } from '$lib/campaign/decks/card-views';
+	import { WidgetEmpty } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let {
-		predicate,
-		cardUsage,
-		ownedProducts,
-		classFilter = null
+		items,
+		played,
+		coreName = null
 	}: {
-		predicate: (c: Card) => boolean;
-		cardUsage: Record<CardCode, number>;
-		ownedProducts: Product[] | null;
-		classFilter?: string | null;
+		items: CardItem[];
+		/** How many of them a deck ever ran. */
+		played: number;
+		/** The core set the cards are; its name leads the summary and its cards group by class. */
+		coreName?: string | null;
 	} = $props();
 
-	const result = $derived(utilizationItems(predicate, cardUsage, ownedProducts, classFilter));
-	const total = $derived(result.items.length);
+	const share = $derived({
+		played,
+		total: items.length,
+		percent: sharePercent({ played, total: items.length })
+	});
 </script>
 
-{#if total}
+{#if items.length}
 	<p class="text-primary-600 dark:text-primary-400 mb-3 text-sm">
-		{m.cards_utilization_used({
-			percent: Math.round((result.played / total) * 100),
-			played: result.played,
-			total
-		})}
+		{coreName
+			? m.cards_core_utilization({ name: coreName, ...share })
+			: m.cards_utilization_used(share)}
 	</p>
 	<FlexibleCardDisplay
-		cards={result.items}
-		defaultSettings={{ grouping: [], sortingOrder: ['class', 'level'] }}
+		cards={items}
+		defaultSettings={coreName
+			? { grouping: ['class'], sortingOrder: ['level'] }
+			: { grouping: [], sortingOrder: ['class', 'level'] }}
 		defaultViewMode="icons"
 		hideChecklistMode
 		hideViewMode
 		hideGroupingSorting
 		showIconCount
 	/>
+{:else}
+	<WidgetEmpty>{m.cards_none_owned()}</WidgetEmpty>
 {/if}

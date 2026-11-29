@@ -146,9 +146,7 @@ function payload(): ProfilePayload {
 						count: 1,
 						byTier: { hard: 1 }
 					}
-				],
-				reachedCount: 1,
-				bestReached: false
+				]
 			}
 		],
 		collections: [
@@ -186,7 +184,6 @@ function payload(): ProfilePayload {
 						failed: null
 					}
 				],
-				totalBest: 0,
 				resolutionsVisited: 1,
 				resolutionsTotal: 2
 			}
@@ -212,10 +209,7 @@ function payload(): ProfilePayload {
 		traumaTally: {
 			killed: 0,
 			insane: 1,
-			killedNotInsane: 0,
-			insaneNotKilled: 1,
 			pyrrhic: 0,
-			casualties: 0,
 			possible: 0,
 			perInvestigator: [{ code: '09004', killed: 0, insane: 1 }],
 			events: [
@@ -259,13 +253,11 @@ function payload(): ProfilePayload {
 			}
 		},
 		specialInteractions: [],
-		investigators: [{ code: '09004', count: 1, options: ['guardian · 30 cards'] }],
 		cardUsage: { '01087': 1 },
 		usedOnce: {},
 		specialistUsage: {},
 		insightDecks: [],
 		eligibilityInsights: {},
-		totalDecks: 1,
 		charismaTopDecks: [],
 		relicTopDecks: [],
 		customizableUsage: {},
@@ -277,7 +269,6 @@ function payload(): ProfilePayload {
 		exiled: [],
 		deckCareer: {
 			decks: 0,
-			investigators: 0,
 			xp: 0,
 			upgrades: 0,
 			classes: [],
@@ -295,11 +286,13 @@ function payload(): ProfilePayload {
 				roles: [],
 				types: [0, 0, 0],
 				costs: [],
+				costed: 0,
+				costSum: 0,
 				levels: [],
 				icons: [0, 0, 0, 0, 0]
 			}
 		},
-		playedCardCodes: ['01087'],
+		partners: [],
 		settings: {
 			v: 5,
 			ownedProducts: null,
@@ -343,7 +336,6 @@ describe('stripCompiledProfile', () => {
 		expect(json).toContain('mad_with_power'); // achievement id
 		expect(json).toContain('campaign_notes.nameless_madness_escaped'); // ending key
 		expect(json).toContain('mementos'); // collection sectionId
-		expect(json).toContain('guardian · 30 cards'); // investigator options (deck-derived, kept)
 		expect(json).toContain('01087'); // card code
 		// structure + numbers preserved
 		expect(out.achievements).toBeTruthy();

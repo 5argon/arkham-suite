@@ -1,24 +1,28 @@
 <!-- @component Every deck the subject played with an investigator: campaign, date, difficulty, upgrades, XP and how it ended. -->
 <script lang="ts">
-	import { campaignDisplayName } from '$lib/campaign/profile/profile-slugs';
+	import { campaignName } from '$lib/database/record-names';
+	import { deckOptionsLabel, type DeckListing } from '$lib/campaign/decks/deck-views';
 	import { difficultyAbbr } from '$lib/campaign/utils/difficulty';
-	import type { DeckHistoryEntry } from '$lib/profile/profile-types';
 	import CampaignBadge from '$lib/components/campaign/CampaignBadge.svelte';
 	import {
 		FinishDate,
 		OutcomeFace,
 		WidgetEmpty,
-		WidgetTable
+		WidgetNote,
+		WidgetTable,
+		widgetTableCell
 	} from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 
-	let { decks }: { decks: DeckHistoryEntry[] } = $props();
+	let {
+		listing
+	}: {
+		/** A deck of a campaign that is not listed on the profile stays out of the list, not out of
+		 *  the sums. */
+		listing: DeckListing;
+	} = $props();
 
-	// A deck of a campaign that is not listed on the profile stays out of the list, not out of the sums.
-	const listed = $derived(decks.filter((d) => d.campaign));
-	const standalone = $derived(decks.filter((d) => d.standalone).length);
-	const hidden = $derived(decks.length - listed.length - standalone);
+	const listed = $derived(listing.listed);
 	const number = `${widgetTableCell} text-right tabular-nums text-black dark:text-white`;
 
 	const OUTCOME = {
@@ -49,7 +53,7 @@
 					<div class="min-w-0">
 						<p class="leading-snug font-medium text-black dark:text-white">{d.campaign?.title}</p>
 						<p class="text-primary-500 text-xs">
-							{campaignDisplayName(d.campaign?.code ?? '')} · <FinishDate ms={d.date} />
+							{campaignName(d.campaign?.code ?? '')} · <FinishDate ms={d.date} />
 						</p>
 					</div>
 				</div>
@@ -62,7 +66,7 @@
 					>
 				{/if}
 				{#if d.options}
-					<span class="text-primary-500 text-xs">· {d.options}</span>
+					<span class="text-primary-500 text-xs">· {deckOptionsLabel(d.options)}</span>
 				{/if}
 			</td>
 			<td class="{widgetTableCell} text-primary-700 dark:text-primary-200 whitespace-nowrap">
@@ -91,13 +95,11 @@
 		{/snippet}
 	</WidgetTable>
 {:else}
-	<WidgetEmpty>{m.investigators_decks_empty()}</WidgetEmpty>
+	<WidgetEmpty>{m.investigators_empty()}</WidgetEmpty>
 {/if}
-{#if hidden > 0}
-	<p class="text-primary-500 mt-2 text-xs">{m.investigators_decks_hidden({ count: hidden })}</p>
+{#if listing.hidden > 0}
+	<WidgetNote>{m.investigators_decks_hidden({ count: listing.hidden })}</WidgetNote>
 {/if}
-{#if standalone > 0}
-	<p class="text-primary-500 mt-2 text-xs">
-		{m.investigators_decks_standalone({ count: standalone })}
-	</p>
+{#if listing.standalone > 0}
+	<WidgetNote>{m.investigators_decks_standalone({ count: listing.standalone })}</WidgetNote>
 {/if}

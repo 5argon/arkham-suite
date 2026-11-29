@@ -5,11 +5,11 @@
 	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
 	import type { InvestigatorCareer } from '$lib/profile/profile-types';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
-	import { WidgetEmpty, classTone } from '$lib/components/profile/_primitives';
+	import { recordText, winRateText } from '$lib/campaign/decks/play-record';
+	import { BIG_NUMBER, PANEL, WidgetEmpty, classTone } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
-	import { recordText, winRateText } from './record-text';
 
-	let { careers, count = 6 }: { careers: InvestigatorCareer[]; count?: number } = $props();
+	let { careers, count }: { careers: InvestigatorCareer[]; count: number } = $props();
 
 	const ctx = getProfileContext();
 	const top = $derived(careers.slice(0, count));
@@ -23,7 +23,7 @@
 				{@const tone = classTone(c.cls)}
 				<a
 					href="{ctx.base}/investigators/{investigatorSlug(c.code)}"
-					class="border-primary-200 dark:border-primary-700 bg-primary-50 dark:bg-primary-900/40 flex flex-col overflow-hidden rounded-lg border hover:opacity-85"
+					class="{PANEL} bg-primary-50 dark:bg-primary-900/40 flex flex-col overflow-hidden hover:opacity-85"
 				>
 					<div class="{tone.border} relative aspect-[4/3] overflow-hidden border-b-4">
 						<img
@@ -45,7 +45,7 @@
 						</div>
 						<dl class="mt-auto grid grid-cols-3 gap-1 text-center">
 							<div>
-								<dd class="text-lg leading-none font-bold text-black tabular-nums dark:text-white">
+								<dd class={BIG_NUMBER.sm}>
 									{c.decks}
 								</dd>
 								<dt class="text-primary-500 mt-0.5 text-[0.65rem]">
@@ -53,13 +53,13 @@
 								</dt>
 							</div>
 							<div>
-								<dd class="text-lg leading-none font-bold text-black tabular-nums dark:text-white">
+								<dd class={BIG_NUMBER.sm}>
 									{winRateText(c.record)}
 								</dd>
 								<dt class="text-primary-500 mt-0.5 text-[0.65rem]">{recordText(c.record)}</dt>
 							</div>
 							<div>
-								<dd class="text-lg leading-none font-bold text-black tabular-nums dark:text-white">
+								<dd class={BIG_NUMBER.sm}>
 									{c.xp}
 								</dd>
 								<dt class="text-primary-500 mt-0.5 text-[0.65rem]">{m.investigators_xp_unit()}</dt>

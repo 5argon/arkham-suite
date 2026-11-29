@@ -5,7 +5,10 @@
 	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import {
+		BIG_NUMBER,
 		InvestigatorPortrait,
+		ROW_DIVIDER,
+		SectionLabel,
 		WidgetEmpty,
 		classTone
 	} from '$lib/components/profile/_primitives';
@@ -17,14 +20,14 @@
 </script>
 
 {#if lines.length}
-	<ul class="divide-primary-100 dark:divide-primary-800/60 divide-y">
+	<ul class={ROW_DIVIDER}>
 		{#each lines as line (line.id)}
 			{@const d = line.deck}
 			{@const href = `${ctx.base}/investigators/${investigatorSlug(d.investigator)}`}
 			<li class="flex items-center gap-3 py-2 first:pt-0 last:pb-0">
 				<InvestigatorPortrait code={d.investigator} {href} size="h-11 w-11" />
 				<div class="min-w-0 flex-1">
-					<p class="text-primary-500 text-xs font-medium">{m.decks_record({ id: line.id })}</p>
+					<SectionLabel>{m.decks_record({ id: line.id })}</SectionLabel>
 					<a
 						{href}
 						class="{classTone(d.cls).text} block truncate text-sm font-semibold hover:underline"
@@ -36,14 +39,12 @@
 					</p>
 				</div>
 				<p class="shrink-0 text-right">
-					<span class="text-2xl leading-none font-bold text-black tabular-nums dark:text-white">
-						{line.value}
-					</span>
+					<span class={BIG_NUMBER.md}>{line.value}</span>
 					<span class="text-primary-500 block text-xs">{m.decks_record_unit({ id: line.id })}</span>
 				</p>
 			</li>
 		{/each}
 	</ul>
 {:else}
-	<WidgetEmpty>{m.decks_no_lists()}</WidgetEmpty>
+	<WidgetEmpty>{m.decks_records_empty()}</WidgetEmpty>
 {/if}

@@ -1,32 +1,34 @@
 /** The deck scan behind the Player Cards and Investigators pages: one ledger entry per deck chain,
  *  per-card usage, and what each investigator's decks ran. Reads decks only, so it lives in the
  *  cards segment; campaign outcomes and dates join at assembly (deck-history.ts). */
-import {
-	card as cardUtils,
-	CardType,
-	decodeMeta,
-	type Card,
-	type CardCode,
-	type DecodedMeta
-} from '@5argon/arkham-kohaku';
-import { cardByCode, createCardResolver, getAllCards } from '$lib/card-data';
+import { card as cardUtils, type Card, type CardCode } from '@5argon/arkham-kohaku';
+import { cardByCode } from '$lib/card-data';
 import type {
 	CardCount,
 	CardStat,
 	DeckEntry,
+	DeckOptions,
 	DeckTotals,
 	InvestigatorDecks,
-	SpecialtyTally
+	SpecialtyTally,
+	UsedOnceContext
 } from '$lib/profile/profile-types';
 import { archetypesOf, type ArchetypeSlot } from './archetypes';
 import {
+	CARD_TYPES,
 	canonCardCode,
 	canonInvestigator,
+	canonPlayerCards,
+	cardClasses,
 	investigatorClass,
-	parallelSides
+	parallelSides,
+	playerCardType
 } from './card-identity';
-import { CARD_ROLES, cardRoleIndices } from './card-roles';
-import type { DeckVersionSlots } from './deck-versions';
+import { cardRoleIndices } from './card-roles';
+import { bump, topCounts } from './counts';
+import { canInclude, deckBuilder, isSplash } from './deck-access';
+import { emptyDeckTotals } from './deck-totals';
+import { customizationTicks, type DeckVersionSlots } from './deck-versions';
 import { specialtiesOf, specialtyKey, type Specialty } from './specialties';
 
 /** The stand-in ArkhamDB lists before a random basic weakness is drawn. */
@@ -37,57 +39,7 @@ const INVESTIGATOR_BOUGHT = 8;
 const INVESTIGATOR_PARTNERS = 6;
 const SPECIALTY_CARDS = 10;
 
-export function emptyDeckTotals(): DeckTotals {
-	return {
-		lists: 0,
-		size: 0,
-		roles: CARD_ROLES.map(() => 0),
-		types: [0, 0, 0],
-		costs: [0, 0, 0, 0, 0, 0],
-		levels: [0, 0, 0, 0, 0, 0],
-		icons: [0, 0, 0, 0, 0]
-	};
-}
-
-/** Adds `b` into `a`. */
-export function addDeckTotals(a: DeckTotals, b: DeckTotals): DeckTotals {
-	a.lists += b.lists;
-	a.size += b.size;
-	b.roles.forEach((n, i) => (a.roles[i] = (a.roles[i] ?? 0) + n));
-	b.types.forEach((n, i) => (a.types[i] += n));
-	b.costs.forEach((n, i) => (a.costs[i] = (a.costs[i] ?? 0) + n));
-	b.levels.forEach((n, i) => (a.levels[i] = (a.levels[i] ?? 0) + n));
-	b.icons.forEach((n, i) => (a.icons[i] += n));
-	return a;
-}
-
-export function sumDeckTotals(list: DeckTotals[]): DeckTotals {
-	return list.reduce(addDeckTotals, emptyDeckTotals());
-}
-
-let _pool: Card[] | null = null;
-/** Every player card a deck can be built from, one per canonical printing. */
-export function canonPlayerCards(): Card[] {
-	return (_pool ??= getAllCards().filter(
-		(c) => cardUtils.deckbuildingPlayerCardsFilter(c) && canonCardCode(c.code) === c.code
-	));
-}
-
 const isDeckCard = (c: Card): boolean => cardUtils.deckbuildingPlayerCardsFilter(c);
-
-/** A card's classes, `neutral` for a classless one. */
-export function cardClasses(c: Card): string[] {
-	const slots = c.cardClass;
-	const classes = [slots?.class1, slots?.class2, slots?.class3].flatMap((x) =>
-		x ? [String(x)] : []
-	);
-	return classes.length ? classes : ['neutral'];
-}
-const TYPE_INDEX: Partial<Record<CardType, 0 | 1 | 2>> = {
-	[CardType.Asset]: 0,
-	[CardType.Event]: 1,
-	[CardType.Skill]: 2
-};
 
 /** A version's cards by canonical code. */
 function canonSlots(v: DeckVersionSlots): Map<CardCode, number> {
@@ -100,25 +52,12 @@ function canonSlots(v: DeckVersionSlots): Map<CardCode, number> {
 }
 
 /** The XP a list is worth: its card levels (doubled on exceptional cards) plus customization ticks. */
-function listXp(slots: Map<CardCode, number>, meta: string | undefined): number {
-	let xp = 0;
+function listXp(slots: Map<CardCode, number>, version: DeckVersionSlots): number {
+	let xp = customizationTicks(version);
 	for (const [code, qty] of slots) {
 		const c = cardByCode(code);
 		if (!c || !isDeckCard(c)) continue;
 		xp += (c.xp ?? 0) * (c.exceptional ? 2 : 1) * qty;
-	}
-	if (meta) {
-		try {
-			for (const [key, value] of Object.entries(JSON.parse(meta) as Record<string, unknown>)) {
-				if (!key.startsWith('cus_') || typeof value !== 'string') continue;
-				for (const seg of value.split(',')) {
-					const checked = parseInt(seg.split('|')[1] ?? '', 10);
-					if (Number.isFinite(checked)) xp += checked;
-				}
-			}
-		} catch {
-			// An unreadable meta adds nothing.
-		}
 	}
 	return xp;
 }
@@ -130,7 +69,7 @@ function chainXp(versions: DeckVersionSlots[], slots: Map<CardCode, number>[]): 
 		const recorded = versions[i].xpSpent;
 		xp +=
 			recorded ??
-			Math.max(0, listXp(slots[i], versions[i].meta) - listXp(slots[i - 1], versions[i - 1].meta));
+			Math.max(0, listXp(slots[i], versions[i]) - listXp(slots[i - 1], versions[i - 1]));
 	}
 	return xp;
 }
@@ -143,9 +82,13 @@ function listTotals(slots: Map<CardCode, number>): DeckTotals {
 		if (!c || !isDeckCard(c) || c.permanent) continue;
 		t.size += qty;
 		for (const role of cardRoleIndices(code)) t.roles[role] += qty;
-		const type = TYPE_INDEX[c.cardType];
-		if (type !== undefined) t.types[type] += qty;
-		if (typeof c.cost === 'number') t.costs[Math.min(c.cost, 5)] += qty;
+		const type = playerCardType(c);
+		if (type) t.types[CARD_TYPES.indexOf(type)] += qty;
+		if (typeof c.cost === 'number') {
+			t.costs[Math.min(c.cost, 5)] += qty;
+			t.costed += qty;
+			t.costSum += c.cost * qty;
+		}
 		t.levels[Math.min(c.xp ?? 0, 5)] += qty;
 		t.icons[0] += (c.skillWillpower ?? 0) * qty;
 		t.icons[1] += (c.skillIntellect ?? 0) * qty;
@@ -156,30 +99,27 @@ function listTotals(slots: Map<CardCode, number>): DeckTotals {
 	return t;
 }
 
-const ARCHETYPE_TYPE: Partial<Record<CardType, ArchetypeSlot['type']>> = {
-	[CardType.Asset]: 'asset',
-	[CardType.Event]: 'event',
-	[CardType.Skill]: 'skill'
-};
-
 /** A list's player cards as the archetype rules read them; permanents are not part of the deck's
  *  shape. */
 function archetypeSlots(slots: Map<CardCode, number>): ArchetypeSlot[] {
 	return [...slots].flatMap(([code, qty]) => {
 		const c = cardByCode(code);
-		const type = c && ARCHETYPE_TYPE[c.cardType];
+		const type = c && playerCardType(c);
 		return c && type && isDeckCard(c) && !c.permanent ? [{ code, qty, type }] : [];
 	});
 }
 
-/** Investigator version label (class choice, option, deck size). */
-function optionSignature(inv: DeckInput['investigator']): string {
-	const parts: string[] = [];
-	if (inv.factionSelected) parts.push(inv.factionSelected);
-	if (inv.faction1 && inv.faction2) parts.push(`${inv.faction1}/${inv.faction2}`);
-	if (inv.optionSelected) parts.push(inv.optionSelected);
-	if (inv.deckSizeSelected) parts.push(`${inv.deckSizeSelected} cards`);
-	return parts.join(' · ');
+/** The deckbuilding choices a deck's investigator was built under; null when it has none. */
+function deckOptions(inv: DeckInput['investigator']): DeckOptions | null {
+	const options: DeckOptions = {
+		...(inv.factionSelected ? { faction: inv.factionSelected } : {}),
+		...(inv.faction1 && inv.faction2
+			? { factions: [inv.faction1, inv.faction2] as [string, string] }
+			: {}),
+		...(inv.optionSelected ? { option: inv.optionSelected } : {}),
+		...(inv.deckSizeSelected ? { deckSize: inv.deckSizeSelected } : {})
+	};
+	return Object.keys(options).length ? options : null;
 }
 
 export interface DeckInput {
@@ -201,49 +141,27 @@ export interface DeckInput {
 	tableInvestigators: CardCode[];
 }
 
-const bump = <K>(map: Map<K, number>, key: K, by = 1) => map.set(key, (map.get(key) ?? 0) + by);
-
 /** What an investigator with a given deck meta can build with. */
 interface DeckAccess {
 	/** The canonical player cards it can include. */
 	eligible: CardCode[];
-	/** Those that fit only a limited slice of its options (the five off-class cards of a Dunwich
-	 *  investigator, a secondary class's ten). */
+	/** Those that fit only a limited slice of its options. */
 	splash: Set<CardCode>;
-}
-
-/** A card the investigator can take only through a limited option: the first option it passes is
- *  one with a limit. */
-function isSplash(investigator: Card, meta: DecodedMeta, card: Card): boolean {
-	for (const option of investigator.deckOptions ?? []) {
-		const result = cardUtils.doesCardQualifiedDeckOption(investigator, card, option, meta);
-		if (result === 'pass') return option.limit !== undefined;
-		if (result === 'fail') return false;
-	}
-	return false;
 }
 
 /** The cards outside an investigator's own classes that a limited option lets in. */
 const SPLASH: Specialty = { id: 'splash', match: () => true };
 
-function topCounts(map: Map<CardCode, number>, cap = Infinity): CardCount[] {
-	return [...map]
-		.map(([code, decks]) => ({ code, decks }))
-		.sort((a, b) => b.decks - a.decks || a.code.localeCompare(b.code))
-		.slice(0, cap);
-}
-
 /** Collects every deck of a subject; `result` is the deck part of the cards segment. */
 export function deckCareerAccumulator() {
-	const resolver = createCardResolver();
 	const decks: DeckEntry[] = [];
 	const stats = new Map<
 		CardCode,
-		{ decks: number; bought: number; cut: number; eligible: number; by: Map<CardCode, number> }
+		{ decks: number; bought: number; cut: number; eligible: number; last: UsedOnceContext | null }
 	>();
 	const stat = (code: CardCode) => {
 		let s = stats.get(code);
-		if (!s) stats.set(code, (s = { decks: 0, bought: 0, cut: 0, eligible: 0, by: new Map() }));
+		if (!s) stats.set(code, (s = { decks: 0, bought: 0, cut: 0, eligible: 0, last: null }));
 		return s;
 	};
 	const perInvestigator = new Map<
@@ -257,6 +175,8 @@ export function deckCareerAccumulator() {
 			specialties: Map<string, { spec: Specialty; decks: number; cards: Map<CardCode, number> }>;
 		}
 	>();
+	/** Campaign → every investigator at a table with one of the subject's decks. */
+	const campaignPartners = new Map<string, Set<CardCode>>();
 	const weaknessDraws = new Map<CardCode, { decks: number; by: Map<CardCode, number> }>();
 	const campaignCards = new Map<CardCode, number>();
 	const exiled = new Map<CardCode, number>();
@@ -264,26 +184,14 @@ export function deckCareerAccumulator() {
 	const accessCache = new Map<string, DeckAccess>();
 
 	function deckAccess(inv: DeckInput['investigator'], meta: string | undefined): DeckAccess {
-		// The back side carries the deckbuilding options.
-		const code = inv.alternateBackCode || inv.investigatorCode;
-		const key = `${code}|${meta ?? ''}`;
+		const key = `${inv.alternateBackCode || inv.investigatorCode}|${meta ?? ''}`;
 		let access = accessCache.get(key);
 		if (!access) {
-			const card = cardByCode(code) ?? cardByCode(inv.investigatorCode);
-			let decoded: DecodedMeta = {};
-			try {
-				if (meta) decoded = decodeMeta(meta, resolver);
-			} catch {
-				decoded = {};
-			}
-			const eligible = card
-				? canonPlayerCards().filter((c) => cardUtils.canUse(card, decoded, c))
-				: [];
+			const builder = deckBuilder(inv, meta);
+			const eligible = canonPlayerCards().filter((c) => canInclude(builder, c));
 			access = {
 				eligible: eligible.map((c) => c.code),
-				splash: new Set(
-					card ? eligible.filter((c) => isSplash(card, decoded, c)).map((c) => c.code) : []
-				)
+				splash: new Set(eligible.filter((c) => isSplash(builder, c)).map((c) => c.code))
 			};
 			accessCache.set(key, access);
 		}
@@ -293,7 +201,6 @@ export function deckCareerAccumulator() {
 	return {
 		add(d: DeckInput): void {
 			const raw = d.investigator.investigatorCode;
-			const played = d.investigator.alternateFrontCode || raw;
 			const investigator = canonInvestigator(raw);
 			const mine =
 				perInvestigator.get(investigator) ??
@@ -307,8 +214,13 @@ export function deckCareerAccumulator() {
 						specialties: new Map()
 					})
 					.get(investigator)!;
-			for (const other of new Set(d.tableInvestigators.map(canonInvestigator)))
+			const table = new Set(d.tableInvestigators.map(canonInvestigator));
+			const seenInCampaign = campaignPartners.get(d.campaignId) ?? new Set<CardCode>();
+			campaignPartners.set(d.campaignId, seenInCampaign);
+			for (const other of table) {
 				bump(mine.partners, other);
+				seenInCampaign.add(other);
+			}
 
 			const versions = [...d.versions].sort((a, b) => a.sequenceIndex - b.sequenceIndex);
 			const slots = versions.map(canonSlots);
@@ -344,7 +256,7 @@ export function deckCareerAccumulator() {
 				if (!isDeckCard(c)) continue;
 				const s = stat(code);
 				s.decks++;
-				bump(s.by, investigator);
+				s.last = { investigator: raw, campaignId: d.campaignId };
 				bump(mine.cards, code);
 				for (const cls of cardClasses(c)) mine.classCards[cls] = (mine.classCards[cls] ?? 0) + 1;
 				if ((c.xp ?? 0) > 0 && first && !first.has(code)) {
@@ -391,13 +303,12 @@ export function deckCareerAccumulator() {
 				d.investigator.alternateFrontCode,
 				d.investigator.alternateBackCode
 			);
-			const options = optionSignature(d.investigator);
+			const options = deckOptions(d.investigator);
 			decks.push({
 				id: d.id,
 				campaignId: d.campaignId,
 				...(d.standalone ? { standalone: true as const } : {}),
 				investigator,
-				...(played !== investigator && !parallel ? { printing: played } : {}),
 				cls: investigatorClass(raw),
 				...(parallel ? { parallel } : {}),
 				...(options ? { options } : {}),
@@ -412,12 +323,15 @@ export function deckCareerAccumulator() {
 		result(): {
 			decks: DeckEntry[];
 			cardStats: Record<CardCode, CardStat>;
+			usedOnceRaw: Record<CardCode, UsedOnceContext>;
 			investigatorDecks: InvestigatorDecks[];
+			partners: CardCount[];
 			weaknessDraws: (CardCount & { investigators: CardCode[] })[];
 			campaignCards: CardCount[];
 			exiled: { code: CardCode; copies: number }[];
 		} {
 			const cardStats: Record<CardCode, CardStat> = {};
+			const usedOnceRaw: Record<CardCode, UsedOnceContext> = {};
 			for (const [code, s] of stats) {
 				// A card no deck ran has no row: its eligibility alone says nothing.
 				if (!s.decks) continue;
@@ -426,13 +340,17 @@ export function deckCareerAccumulator() {
 					bought: s.bought,
 					cut: s.cut,
 					// A deck that ran the card could include it, whatever its final options say.
-					eligible: Math.max(s.eligible, s.decks),
-					investigators: topCounts(s.by, 3).map((x) => x.code)
+					eligible: Math.max(s.eligible, s.decks)
 				};
+				if (s.decks === 1 && s.last) usedOnceRaw[code] = s.last;
 			}
+			const partnerCampaigns = new Map<CardCode, number>();
+			for (const seen of campaignPartners.values())
+				for (const code of seen) bump(partnerCampaigns, code);
 			return {
 				decks,
 				cardStats,
+				usedOnceRaw,
 				investigatorDecks: [...perInvestigator].map(([code, m]) => ({
 					code,
 					cards: topCounts(m.cards, INVESTIGATOR_CARDS),
@@ -447,6 +365,7 @@ export function deckCareerAccumulator() {
 						cards: topCounts(t.cards, SPECIALTY_CARDS)
 					}))
 				})),
+				partners: topCounts(partnerCampaigns),
 				weaknessDraws: [...weaknessDraws]
 					.map(([code, w]) => ({
 						code,

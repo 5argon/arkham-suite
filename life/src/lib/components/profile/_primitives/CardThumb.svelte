@@ -10,7 +10,8 @@
 		title,
 		tone = 'primary',
 		objectTop = false,
-		size = 'h-16 w-16'
+		size = 'h-16 w-16',
+		dim = false
 	}: {
 		code?: string;
 		src?: string;
@@ -21,12 +22,14 @@
 		tone?: 'primary' | 'danger';
 		objectTop?: boolean;
 		size?: string;
+		/** Greyed out: never met, never earned. */
+		dim?: boolean;
 	} = $props();
 
 	const name = $derived(alt ?? (code ? (cardByCode(code)?.name ?? '') : ''));
 	const border = $derived(
 		tone === 'danger'
-			? 'border-error-300 dark:border-error-700'
+			? 'border-red-300 dark:border-red-700'
 			: 'border-primary-300 dark:border-primary-600'
 	);
 </script>
@@ -38,5 +41,5 @@
 	loading="lazy"
 	class="{size} {border} shrink-0 rounded border object-cover shadow {objectTop
 		? 'object-top'
-		: ''}"
+		: ''} {dim ? 'opacity-40 grayscale' : ''}"
 />

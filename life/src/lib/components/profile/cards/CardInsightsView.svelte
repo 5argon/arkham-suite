@@ -1,46 +1,47 @@
 <!-- @component How much of the owned player cards was ever put in a deck: overall, by class and by level. -->
 <script lang="ts">
-	import type { CardCode, Product } from '@5argon/arkham-kohaku';
-	import { cardInsights, type UsageShare } from '$lib/campaign/utils/card-filters';
+	import { sharePercent, type UsageShare, type cardInsights } from '$lib/campaign/decks/card-views';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
-	import { BarList, SectionLabel, StatNumbers } from '$lib/components/profile/_primitives';
+	import {
+		BarList,
+		SectionLabel,
+		StatNumbers,
+		WidgetEmpty
+	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let {
-		cardUsage,
-		ownedProducts,
+		insights,
 		classFilter = null
 	}: {
-		cardUsage: Record<CardCode, number>;
-		ownedProducts: Product[] | null;
+		insights: ReturnType<typeof cardInsights>;
+		/** Set on a class page: the split by class is left out. */
 		classFilter?: string | null;
 	} = $props();
 
 	const ctx = getProfileContext();
-	const insights = $derived(cardInsights(cardUsage, ownedProducts, classFilter));
-	const percent = (s: UsageShare) => (s.total ? Math.round((s.played / s.total) * 100) : 0);
 	const row = (id: string, label: string, s: UsageShare) => ({
 		id,
 		label,
 		value: s.played,
 		max: s.total,
 		text: `${s.played}/${s.total}`,
-		detail: m.cards_insights_share({ percent: percent(s) })
+		detail: m.cards_insights_share({ percent: sharePercent(s) })
 	});
 </script>
 
 {#if insights.total}
-	<div class="space-y-5">
+	<div class="@container space-y-5">
 		<StatNumbers
 			rows={[
 				[
-					{ value: `${percent(insights)}%`, label: m.cards_insights_used() },
+					{ value: `${sharePercent(insights)}%`, label: m.cards_insights_used() },
 					{ value: insights.played, label: m.cards_insights_played() },
 					{ value: insights.total - insights.played, label: m.cards_insights_never_played() }
 				]
 			]}
 		/>
-		<div class="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2">
+		<div class="grid grid-cols-1 gap-x-8 gap-y-5 @xl:grid-cols-2">
 			{#if !classFilter}
 				<div>
 					<SectionLabel variant="heading">{m.cards_insights_by_class()}</SectionLabel>
@@ -53,7 +54,7 @@
 					/>
 				</div>
 			{/if}
-			<div class={classFilter ? 'sm:col-span-2' : ''}>
+			<div class={classFilter ? '@xl:col-span-2' : ''}>
 				<SectionLabel variant="heading">{m.cards_insights_by_level()}</SectionLabel>
 				<BarList
 					rows={insights.byLevel.map((s) => ({
@@ -64,4 +65,6 @@
 			</div>
 		</div>
 	</div>
+{:else}
+	<WidgetEmpty>{m.cards_none_owned()}</WidgetEmpty>
 {/if}

@@ -1,17 +1,17 @@
 <!-- @component What is particular to an investigator's decks: for each specialty (Daisy's Tomes, Diana's cancels, a Dunwich investigator's five off-class cards), the cards run and how many decks ran each. -->
 <script lang="ts">
-	import { cardLabels } from '$lib/campaign/decks/card-views';
+	import { cardLabels, shareTiles } from '$lib/campaign/decks/card-views';
 	import type { SpecialtyTally } from '$lib/profile/profile-types';
 	import { LitTileGrid, SectionLabel, WidgetEmpty } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let {
 		specialties,
-		decks
+		lists
 	}: {
 		specialties: SpecialtyTally[];
-		/** The investigator's decks. */
-		decks: number;
+		/** The investigator's decklists: the denominator of every share. */
+		lists: number;
 	} = $props();
 
 	const title = (s: SpecialtyTally) =>
@@ -26,21 +26,16 @@
 		{#each specialties as s (`${s.id}:${s.cls ?? ''}`)}
 			{@const labels = cardLabels(s.cards.map((c) => c.code))}
 			<div>
-				<SectionLabel variant="heading" align="center">
+				<SectionLabel
+					variant="heading"
+					align="center"
+					sub={m.investigators_specialty_decks({ count: s.decks, total: lists })}
+				>
 					{title(s)}
-					<span class="text-primary-500 font-normal">
-						· {m.investigators_specialty_decks({ count: s.decks, total: decks })}
-					</span>
 				</SectionLabel>
 				<LitTileGrid
 					layout="flex"
-					tiles={s.cards.map((c) => ({
-						id: c.code,
-						code: c.code,
-						label: labels.get(c.code),
-						count: c.decks,
-						detail: m.cards_of_decks({ count: c.decks, total: decks })
-					}))}
+					tiles={shareTiles(s.cards, lists).map((t) => ({ ...t, label: labels.get(t.code) }))}
 				/>
 			</div>
 		{/each}

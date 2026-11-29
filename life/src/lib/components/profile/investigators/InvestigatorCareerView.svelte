@@ -1,6 +1,6 @@
 <!-- @component The headline numbers of a set of decks: investigators played, decks, campaigns won, XP, and the split by class. -->
 <script lang="ts">
-	import { winRate } from '$lib/campaign/decks/deck-history';
+	import { winRate } from '$lib/campaign/decks/play-record';
 	import type { ClassCareer, DeckSums } from '$lib/profile/profile-types';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import {

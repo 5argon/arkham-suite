@@ -1,21 +1,22 @@
 /** Deck archetypes: what a decklist is built around, told from the themes and types of its cards. */
 import { CardType, type Card, type CardCode } from '@5argon/arkham-kohaku';
-import { cardTags } from './card-roles';
+import type { PlayerCardType } from './card-identity';
+import { cardTags, type CardTheme } from './card-roles';
 
 export interface ArchetypeSlot {
 	code: CardCode;
 	qty: number;
-	type: 'asset' | 'event' | 'skill';
+	type: PlayerCardType;
 }
 
-export interface DeckArchetype {
+interface DeckArchetype {
 	id: string;
 	/** A card whose art stands for the archetype. */
 	emblem: CardCode;
 	/** Whether a list of these player cards meets it. */
 	test: (slots: ArchetypeSlot[]) => boolean;
 	/** The themed cards it is built from; absent for an archetype any collection can build. */
-	needs?: { theme: string; min: number; assets: boolean };
+	needs?: { theme: CardTheme; min: number; assets: boolean };
 }
 
 const copies = (slots: ArchetypeSlot[], pick: (s: ArchetypeSlot) => boolean): number =>
@@ -26,7 +27,7 @@ const copies = (slots: ArchetypeSlot[], pick: (s: ArchetypeSlot) => boolean): nu
 const themed = (
 	id: string,
 	emblem: CardCode,
-	theme: string,
+	theme: CardTheme,
 	min: number,
 	assets = false
 ): DeckArchetype => ({
@@ -73,10 +74,6 @@ export const DECK_ARCHETYPES: DeckArchetype[] = [
 	{ id: 'events', emblem: '01024', test: mostly('event', 0.5) },
 	{ id: 'skills', emblem: '01093', test: mostly('skill', 0.35) }
 ];
-
-export const DECK_ARCHETYPE_BY_ID: Record<string, DeckArchetype> = Object.fromEntries(
-	DECK_ARCHETYPES.map((a) => [a.id, a])
-);
 
 /** The ids of the archetypes a list of player cards meets. */
 export function archetypesOf(slots: ArchetypeSlot[]): string[] {

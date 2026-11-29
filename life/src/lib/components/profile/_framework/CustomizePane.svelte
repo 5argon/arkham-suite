@@ -16,6 +16,7 @@
 	import { ensureDatabaseLoaded } from '$lib/database/bootstrap';
 	import { resolveProfileSettings, type PaneId } from '$lib/campaign/profile/profile-settings';
 	import PaneWidgetEditor from '$lib/components/profile/_framework/PaneWidgetEditor.svelte';
+	import Spinner from '$lib/components/Spinner.svelte';
 
 	let {
 		pane,
@@ -62,9 +63,7 @@
 
 	{#if databaseStore.status === 'loading'}
 		<div class="text-primary-400 flex items-center justify-center gap-2 py-16 text-sm">
-			<span
-				class="border-primary-300 dark:border-primary-600 h-4 w-4 animate-spin rounded-full border-2 border-t-transparent"
-			></span>
+			<Spinner />
 			{m.framework_loading()}
 		</div>
 	{:else if !databaseStore.doc}

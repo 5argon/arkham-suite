@@ -1,9 +1,10 @@
-/** Widgets that are not tied to one campaign, in picker order. */
+/** Widgets that are not tied to one campaign, grouped by the page they belong to. A page's picker
+ *  lists them in this order. */
 import * as m from '$lib/paraglide/messages.js';
+import { PLAYER_CLASSES } from '$lib/campaign/decks/card-identity';
 import type { PaneId } from '../profile-settings';
 import { DECK_PANES, type WidgetConfigOption, type WidgetDef } from '../widget-def';
 
-const PLAYER_CLASSES = ['guardian', 'seeker', 'rogue', 'mystic', 'survivor', 'neutral'];
 const className = (cls: string) => m.shared_class({ class: cls });
 
 /** A widget of the Player Cards and Investigators pages reads decks, which Log-only mode hides. */
@@ -110,13 +111,10 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		}
 	),
 	def('calendar', m.framework_label_calendar, ['home', 'campaignsHome'], 'home'),
-	def(
-		'traumaTally',
-		m.framework_label_trauma_tally,
-		['home', 'campaignsHome'],
-		'campaignsHome',
-		wide
-	),
+	def('traumaTally', m.framework_label_trauma_tally, ['home', 'campaignsHome'], 'campaignsHome', {
+		...wide,
+		defaultHidden: true
+	}),
 	def('winLossRecord', m.framework_label_win_loss, ['campaignsHome'], 'campaignsHome'),
 	def('achievements', m.framework_label_achievements, ['campaignDetail'], 'campaignDetail', wide),
 	def(
@@ -136,6 +134,67 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'campaignDetail'
 	),
 	def('standaloneUsage', m.framework_label_standalone_usage, ['home'], 'home'),
+	def('rewardsUnlocked', m.framework_label_rewards_unlocked, ['home', 'campaignsHome'], 'home'),
+	def(
+		'standaloneOverview',
+		m.framework_label_standalone_overview,
+		['standaloneDetail'],
+		'standaloneDetail'
+	),
+	def(
+		'standaloneReward',
+		m.framework_label_standalone_reward,
+		['standaloneDetail'],
+		'standaloneDetail'
+	),
+	def(
+		'standaloneEndings',
+		m.framework_label_standalone_endings,
+		['standaloneDetail'],
+		'standaloneDetail'
+	),
+	def(
+		'standaloneCards',
+		m.framework_label_standalone_cards,
+		['standaloneDetail'],
+		'standaloneDetail'
+	),
+	def(
+		'challengeAdvanced',
+		m.framework_label_challenge_advanced,
+		['standaloneDetail'],
+		'standaloneDetail'
+	),
+	def(
+		'challengeScore',
+		m.framework_label_challenge_score,
+		['standaloneDetail'],
+		'standaloneDetail'
+	),
+	def(
+		'standaloneSources',
+		m.framework_label_standalone_sources,
+		['standaloneDetail'],
+		'standaloneDetail'
+	),
+	def(
+		'standalonePlays',
+		m.framework_label_standalone_plays,
+		['standaloneDetail'],
+		'standaloneDetail',
+		{
+			nonLog: 'partial'
+		}
+	),
+	def(
+		'standaloneDeckXp',
+		m.framework_label_standalone_deck_xp,
+		['standaloneDetail'],
+		'standaloneDetail',
+		{
+			nonLog: 'full'
+		}
+	),
 
 	def('cardInsights', m.framework_label_card_insights, CARD_PAGES, 'cardsHome', {
 		...wide,
@@ -367,7 +426,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'cardsKeywords',
 		wide
 	),
-	def('cardCycles', m.framework_label_card_cycles, ['cardsHome'], 'cardsHome', wide),
+	def('cardProducts', m.framework_label_card_products, ['cardsHome'], 'cardsHome', wide),
 	def(
 		'cardClassUsers',
 		m.framework_label_card_class_users,
@@ -414,67 +473,6 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 			...wide,
 			classLabel: m.framework_label_investigator_mains_class,
 			config: MAINS_COUNT
-		}
-	),
-	def('rewardsUnlocked', m.framework_label_rewards_unlocked, ['home', 'campaignsHome'], 'home'),
-	def(
-		'standaloneOverview',
-		m.framework_label_standalone_overview,
-		['standaloneDetail'],
-		'standaloneDetail'
-	),
-	def(
-		'standaloneReward',
-		m.framework_label_standalone_reward,
-		['standaloneDetail'],
-		'standaloneDetail'
-	),
-	def(
-		'standaloneEndings',
-		m.framework_label_standalone_endings,
-		['standaloneDetail'],
-		'standaloneDetail'
-	),
-	def(
-		'standaloneCards',
-		m.framework_label_standalone_cards,
-		['standaloneDetail'],
-		'standaloneDetail'
-	),
-	def(
-		'challengeAdvanced',
-		m.framework_label_challenge_advanced,
-		['standaloneDetail'],
-		'standaloneDetail'
-	),
-	def(
-		'challengeScore',
-		m.framework_label_challenge_score,
-		['standaloneDetail'],
-		'standaloneDetail'
-	),
-	def(
-		'standaloneSources',
-		m.framework_label_standalone_sources,
-		['standaloneDetail'],
-		'standaloneDetail'
-	),
-	def(
-		'standalonePlays',
-		m.framework_label_standalone_plays,
-		['standaloneDetail'],
-		'standaloneDetail',
-		{
-			nonLog: 'partial'
-		}
-	),
-	def(
-		'standaloneDeckXp',
-		m.framework_label_standalone_deck_xp,
-		['standaloneDetail'],
-		'standaloneDetail',
-		{
-			nonLog: 'full'
 		}
 	),
 	// No Neutral variant: too few neutral investigators.

@@ -2,8 +2,8 @@
  *  worth a look. Daisy's Tomes, Diana's cancels, Lily's starting Discipline, the five off-class
  *  cards of a Dunwich investigator. */
 import { CardType, type Card, type CardCode } from '@5argon/arkham-kohaku';
-import { cardTags } from './card-roles';
-import { cardClasses } from './deck-career';
+import { cardClasses } from './card-identity';
+import { cardTags, type CardTag } from './card-roles';
 
 export interface Specialty {
 	/** Names the title; unique per investigator together with `cls`. */
@@ -19,7 +19,7 @@ export interface Specialty {
 
 type Match = Specialty['match'];
 const theme =
-	(tag: string): Match =>
+	(tag: CardTag): Match =>
 	(c) =>
 		cardTags(c.code).has(tag);
 const trait =

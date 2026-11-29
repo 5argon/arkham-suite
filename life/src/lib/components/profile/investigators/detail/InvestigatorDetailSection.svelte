@@ -1,3 +1,4 @@
+<!-- @component One investigator's page, from the name in the URL. -->
 <script lang="ts">
 	import { page } from '$app/state';
 	import { resolveInvestigatorSlug } from '$lib/campaign/profile/profile-slugs';

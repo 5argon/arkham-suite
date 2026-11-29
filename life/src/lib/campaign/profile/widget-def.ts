@@ -1,4 +1,5 @@
-import { getCampaignLog } from '@5argon/arkham-campaign-data';
+import { scenarioName } from '$lib/campaign/records/campaign-log-source';
+import type { PlayerCardType } from '$lib/campaign/decks/card-identity';
 import type { PaneId, ProfileRow, SharedPaneId } from './profile-settings';
 
 /** An option the layout editor offers for a placed widget, stored in the slot's `config`. */
@@ -14,7 +15,7 @@ export interface WidgetDef {
 	/** A per-class variant's fixed class (the `_guardian` in `favoriteCard_guardian`). */
 	variantClass?: string;
 	/** A per-type variant's fixed card type (`cardTopAssets`). */
-	variantType?: 'asset' | 'event' | 'skill';
+	variantType?: PlayerCardType;
 	/** Panes the picker offers it on. */
 	panes: PaneId[];
 	primaryPane: PaneId;
@@ -26,7 +27,7 @@ export interface WidgetDef {
 	scenario?: string;
 	/** Only fits a full-width row. */
 	fullWidth?: boolean;
-	/** In the picker but not placed by the default layouts. */
+	/** In the picker but placed by no default layout; a test holds every shared widget to it. */
 	defaultHidden?: boolean;
 	/** Tab art, a static path. */
 	image?: string;
@@ -61,10 +62,7 @@ export const split = (left: string | null, right: string | null): ProfileRow => 
 	right: right ? { id: right } : null
 });
 
-export type CampaignWidgetInput = Omit<
-	WidgetDef,
-	'label' | 'panes' | 'primaryPane' | 'campaign'
-> & {
+type CampaignWidgetInput = Omit<WidgetDef, 'label' | 'panes' | 'primaryPane' | 'campaign'> & {
 	/** Defaults to the scenario's campaign-data name. */
 	label?: () => string;
 };
@@ -82,14 +80,12 @@ export function campaignWidgets(
 	widgets: CampaignWidgetInput[],
 	layout: () => ProfileRow[]
 ): CampaignWidgetModule {
-	const scenarioName = (id: string | undefined) =>
-		(id && getCampaignLog(slug)?.en.scenarioNames?.[id]) || id || '';
 	return {
 		slug,
 		layout,
 		widgets: widgets.map((w) => ({
 			...w,
-			label: w.label ?? (() => scenarioName(w.scenario)),
+			label: w.label ?? (() => (w.scenario ? scenarioName(slug, w.scenario) : '')),
 			panes: ['campaignDetail'],
 			primaryPane: 'campaignDetail',
 			campaign: slug
@@ -97,10 +93,7 @@ export function campaignWidgets(
 	};
 }
 
-export type StandaloneWidgetInput = Omit<
-	WidgetDef,
-	'panes' | 'primaryPane' | 'campaign' | 'standalone'
->;
+type StandaloneWidgetInput = Omit<WidgetDef, 'panes' | 'primaryPane' | 'campaign' | 'standalone'>;
 
 export interface StandaloneWidgetModule {
 	key: string;

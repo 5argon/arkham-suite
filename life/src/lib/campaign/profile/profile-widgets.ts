@@ -83,7 +83,7 @@ export function sharedWidgetsForPane(pane: PaneId): WidgetDef[] {
 	return WIDGET_CATALOGUE.filter((w) => !w.campaign && !w.standalone && w.panes.includes(pane));
 }
 
-export function bespokeWidgetsForCampaign(slug: string): WidgetDef[] {
+function bespokeWidgetsForCampaign(slug: string): WidgetDef[] {
 	return CAMPAIGN_MODULES.find((c) => c.slug === slug)?.widgets ?? [];
 }
 
@@ -109,7 +109,7 @@ export function isStandaloneKey(key: string): boolean {
 	return parseStandaloneKey(key) != null;
 }
 
-export function bespokeWidgetsForStandalone(key: string): WidgetDef[] {
+function bespokeWidgetsForStandalone(key: string): WidgetDef[] {
 	return STANDALONE_MODULES.find((s) => s.key === key)?.widgets ?? [];
 }
 

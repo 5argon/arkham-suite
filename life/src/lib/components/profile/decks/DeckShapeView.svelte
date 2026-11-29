@@ -1,6 +1,7 @@
 <!-- @component The average final list: its size, its split into assets, events and skills, and its resource curve. -->
 <script lang="ts">
-	import { perList } from '$lib/campaign/decks/deck-views';
+	import type { PlayerCardType } from '$lib/campaign/decks/card-identity';
+	import { deckShape } from '$lib/campaign/decks/deck-views';
 	import type { DeckTotals } from '$lib/profile/profile-types';
 	import {
 		ColumnChart,
@@ -13,17 +14,12 @@
 
 	let { totals }: { totals: DeckTotals } = $props();
 
-	const TYPES = [
-		{ id: 'asset', fill: 'bg-secondary-500' },
-		{ id: 'event', fill: 'bg-primary-500' },
-		{ id: 'skill', fill: 'bg-primary-300 dark:bg-primary-600' }
-	];
-	const average = (n: number) => perList(n, totals) ?? 0;
-	const costed = $derived(totals.costs.reduce((n, c) => n + c, 0));
-	const averageCost = $derived(
-		costed ? totals.costs.reduce((n, c, cost) => n + c * cost, 0) / costed : 0
-	);
-	const levelled = $derived(totals.levels.slice(1).reduce((n, c) => n + c, 0));
+	const FILL: Record<PlayerCardType, string> = {
+		asset: 'bg-secondary-500',
+		event: 'bg-primary-500',
+		skill: 'bg-primary-300 dark:bg-primary-600'
+	};
+	const shape = $derived(deckShape(totals));
 </script>
 
 {#if totals.lists}
@@ -31,31 +27,31 @@
 		<StatNumbers
 			rows={[
 				[
-					{ value: average(totals.size), label: m.decks_shape_cards() },
-					{ value: averageCost.toFixed(1), label: m.decks_shape_cost() },
-					{ value: average(levelled), label: m.decks_shape_levelled() }
+					{ value: shape.size, label: m.decks_shape_cards() },
+					{ value: shape.cost.toFixed(1), label: m.decks_shape_cost() },
+					{ value: shape.levelled, label: m.decks_shape_levelled() }
 				]
 			]}
 		/>
 		<div>
 			<SectionLabel variant="heading" align="center">{m.decks_shape_types()}</SectionLabel>
 			<ShareBar
-				segments={TYPES.map((t, i) => ({
-					id: t.id,
-					label: m.decks_type({ type: t.id }),
-					value: average(totals.types[i]),
-					fill: t.fill
+				segments={shape.types.map((t) => ({
+					id: t.type,
+					label: m.decks_type({ type: t.type }),
+					value: t.copies,
+					fill: FILL[t.type]
 				}))}
 			/>
 		</div>
 		<div>
 			<SectionLabel variant="heading" align="center">{m.decks_shape_curve()}</SectionLabel>
 			<ColumnChart
-				columns={totals.costs.map((copies, cost) => ({
-					id: String(cost),
-					label: cost === totals.costs.length - 1 ? `${cost}+` : String(cost),
-					value: average(copies),
-					detail: m.decks_shape_curve_detail({ count: average(copies) })
+				columns={shape.curve.map((c) => ({
+					id: String(c.cost),
+					label: c.orMore ? m.decks_shape_cost_or_more({ cost: c.cost }) : String(c.cost),
+					value: c.copies,
+					detail: m.decks_shape_curve_detail({ count: c.copies })
 				}))}
 			/>
 		</div>

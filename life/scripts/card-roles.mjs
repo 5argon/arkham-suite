@@ -1,7 +1,9 @@
 /**
  * Reads the full card text in `cards-json/pack` (the bundled cards.json has it stripped) and writes
  * `src/lib/data/card-roles.json`: for every player card, the play roles and deck themes its text
- * shows (a role is what the card does at the table, a theme is what a deck built around it does). Only the derived tags ship, never the text.
+ * shows (a role is what the card does at the table, a theme is what a deck built around it does).
+ * Only the derived tags ship, never the text. The tag list is mirrored by `CARD_ROLES` and
+ * `CARD_THEMES` in `src/lib/campaign/decks/card-roles.ts`; a test holds the two together.
  *
  *   node scripts/card-roles.mjs            write the file
  *   node scripts/card-roles.mjs --report   also print every tag's cards, for review
@@ -173,13 +175,9 @@ const RULES = {
 	healDamage: has(/heals? [^.]*damage/),
 	search: has(/search (your|the|their|any|an investigator's|his or her)[^.]*deck/),
 	charges: has(/uses \((\d+|x) charges?\)/),
-	ammo: has(/uses \((\d+|x) ammo\)/),
-	uses: has(/uses \(\d+|uses \(x/),
-	swarm: has(/swarming|swarm/),
 	myriad: has(/myriad\./),
 	bonded: (c) => !!c.bonded_cards || !!c.bonded_to,
 	customizable: (c) => !!c.customization_options,
-	fast: has(/(^|\n)fast\./),
 	firearm: trait('firearm'),
 	melee: trait('melee'),
 	spell: trait('spell'),
@@ -187,21 +185,8 @@ const RULES = {
 	ally: trait('ally'),
 	tool: trait('tool'),
 	relic: trait('relic'),
-	charm: trait('charm'),
 	trick: trait('trick'),
-	tactic: trait('tactic'),
-	insight: trait('insight'),
-	spirit: trait('spirit'),
-	ritual: trait('ritual'),
-	fortune: trait('fortune'),
-	science: trait('science'),
-	illicit: trait('illicit'),
-	talent: trait('talent'),
-	upgrade: trait('upgrade'),
-	trap: trait('trap'),
-	armor: trait('armor'),
-	practiced: trait('practiced'),
-	innate: trait('innate')
+	science: trait('science')
 };
 
 const printed = readPack(PACK_DIR);
@@ -213,7 +198,7 @@ const isPlayerCard = (c) =>
 
 const out = {};
 const byTag = Object.fromEntries(Object.keys(RULES).map((t) => [t, []]));
-let untagged = [];
+const untagged = [];
 for (const c of cards.filter(isPlayerCard).sort((a, b) => a.code.localeCompare(b.code))) {
 	const tags = Object.entries(RULES)
 		.filter(([, rule]) => rule(c))

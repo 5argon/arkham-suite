@@ -1,10 +1,9 @@
-<!-- @component The five most recently finished campaigns, each with its campaign's art, icon and color. -->
+<!-- @component The five listed campaigns with the latest finish dates, drafts included, each with its campaign's art, icon and color. -->
 <script lang="ts">
-	import { HelpParagraph } from '@5argon/arkham-life-ui';
-	import { campaignDisplayName } from '$lib/campaign/profile/profile-slugs';
+	import { campaignName } from '$lib/database/record-names';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import type { ProfileCampaign } from '$lib/profile/profile-types';
-	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
+	import { Chip, HoverTip, HoverTipState, WidgetEmpty } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import CampaignBadge from '$lib/components/campaign/CampaignBadge.svelte';
 	import { campaignArtUrl, campaignPaletteStyle } from '$lib/components/campaign/campaign-identity';
@@ -14,12 +13,11 @@
 	const recent = $derived(
 		[...campaigns].sort((a, b) => (b.finishDate ?? 0) - (a.finishDate ?? 0)).slice(0, 5)
 	);
-	const chip = 'bg-primary-100 dark:bg-primary-800 rounded px-2 py-1 text-xs font-semibold';
 	const tip = new HoverTipState();
 </script>
 
 {#if recent.length === 0}
-	<HelpParagraph>{m.profile_campaigns_played_empty()}</HelpParagraph>
+	<WidgetEmpty>{m.profile_campaigns_played_empty()}</WidgetEmpty>
 {:else}
 	<div
 		class="border-primary-200 dark:border-primary-700 divide-primary-200 dark:divide-primary-700 divide-y rounded border"
@@ -63,7 +61,7 @@
 									? 'text-(--campaign-text-light) dark:text-(--campaign-text-dark)'
 									: 'text-primary-500 dark:text-primary-400'}"
 							>
-								{campaignDisplayName(campaign.campaignCode)}
+								{campaignName(campaign.campaignCode)}
 							</span>
 							{#if campaign.draft}
 								<span
@@ -83,16 +81,14 @@
 						<span
 							role="img"
 							aria-label={players}
-							class="{chip} text-primary-700 dark:text-primary-300 cursor-default"
+							class="cursor-default"
 							onmouseenter={(e) => tip.showText(players, e)}
 							onmouseleave={tip.hide}
 						>
-							{m.profile_campaigns_played_players({ count: campaign.playerCount })}
+							<Chip>{m.profile_campaigns_played_players({ count: campaign.playerCount })}</Chip>
 						</span>
 					{/if}
-					<span class="{chip} text-primary-800 dark:text-primary-200">
-						{difficultyLabel(campaign.difficulty)}
-					</span>
+					<Chip>{difficultyLabel(campaign.difficulty)}</Chip>
 				</div>
 			</div>
 		{/each}

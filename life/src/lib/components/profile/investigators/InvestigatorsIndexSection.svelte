@@ -1,3 +1,4 @@
+<!-- @component The Investigators page: links to each class, then the page's widgets. -->
 <script lang="ts">
 	import { SectionSeparator } from '@5argon/arkham-life-ui';
 	import { CardClass } from '@5argon/arkham-kohaku';

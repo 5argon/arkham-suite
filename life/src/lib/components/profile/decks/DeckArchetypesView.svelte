@@ -34,7 +34,11 @@
 					label: m.decks_archetype({ id: a.id }),
 					count: decks,
 					detail: decks
-						? `${about} — ${m.decks_archetype_decks({ count: decks })}: ${names.join(', ')}`
+						? m.decks_archetype_detail({
+								about,
+								decks: m.cards_decks({ count: decks }),
+								names: names.join(', ')
+							})
 						: about
 				};
 			})

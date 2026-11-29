@@ -14,8 +14,6 @@ import {
 } from './profile-widgets';
 import { DECK_PANES, full, split } from './widget-def';
 
-export { DECK_PANES };
-
 const PRODUCT_VALUES = new Set<string>(Object.values(Product));
 
 export type DifficultyTier = 'easy' | 'standard' | 'hard' | 'expert';
@@ -28,7 +26,7 @@ export const ALL_CAMPAIGN_GROUPS: readonly CampaignGroup[] = [
 	'chapterTwo'
 ];
 
-export type ArchiveVisibility = 'visible' | 'hidden';
+type ArchiveVisibility = 'visible' | 'hidden';
 
 export type PaneId =
 	| 'home'
@@ -120,7 +118,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('clearGrid'),
 			split('campaignsPlayed', 'winLossRecord'),
 			full('allAchievements'),
-			split('calendar', null)
+			full('calendar')
 		],
 		cardsHome: [
 			full('cardInsights'),
@@ -134,7 +132,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			split('cardPickRate', 'xpSpending'),
 			full('basicWeaknesses'),
 			full('campaignCards'),
-			full('cardCycles')
+			full('cardProducts')
 		],
 		cardClassDetail: [
 			full('classAffinity'),
@@ -266,6 +264,9 @@ function normalizeCampaignLogOnly(raw: unknown): Record<string, boolean> {
 	return out;
 }
 
+/** Widget ids a stored layout may still name, with the id each one became. */
+const RENAMED_WIDGETS: Record<string, string> = { cardCycles: 'cardProducts' };
+
 function normalizeSlot(
 	raw: unknown,
 	seen: Set<string>,
@@ -273,7 +274,8 @@ function normalizeSlot(
 	allows: (id: string) => boolean
 ): WidgetSlot | null {
 	if (!raw || typeof raw !== 'object') return null;
-	const { id, config } = raw as WidgetSlot;
+	const { id: stored, config } = raw as WidgetSlot;
+	const id = typeof stored === 'string' ? (RENAMED_WIDGETS[stored] ?? stored) : stored;
 	if (typeof id !== 'string' || !allows(id) || seen.has(id)) return null;
 	if (!allowFullWidth && isFullWidth(id)) return null;
 	seen.add(id);

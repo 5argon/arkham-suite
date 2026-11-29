@@ -12,13 +12,6 @@ for (const c of Object.values(Campaign)) {
 	FAMILY_TO_SLUG.set(log.db.code, c as string);
 }
 
-/** A kohaku campaign code's display name; unknown codes pass through. */
-export function campaignDisplayName(code: string): string {
-	return (Object.values(Campaign) as string[]).includes(code)
-		? stringUtils.campaignName(code as Campaign)
-		: code;
-}
-
 /** A card class slug's display name; unknown slugs pass through. */
 export function classDisplayName(slug: string): string {
 	return (Object.values(CardClass) as string[]).includes(slug)

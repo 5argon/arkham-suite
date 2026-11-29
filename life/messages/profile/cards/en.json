@@ -53,7 +53,6 @@
 	"cards_top_empty": "No qualifying decks yet.",
 	"cards_insights_used": "Of your cards used",
 	"cards_insights_share": "{percent}% used",
-	"cards_none_run": "No decklists recorded yet.",
 	"cards_decks": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
@@ -158,6 +157,12 @@
 	],
 	"cards_class_users_splash": "{cls} · {decks}",
 	"decks_no_lists": "No decklists recorded yet.",
+	"decks_records_empty": "No deck to single out yet.",
+	"decks_archetype_detail": "{about} — {decks}: {names}",
+	"decks_shape_cost_or_more": "{cost}+",
+	"cards_keywords_level": "L{level}",
+	"cards_none_owned": "No owned player cards of this kind.",
+	"cards_weaknesses_none_owned": "No basic weaknesses owned.",
 	"decks_role": [
 		{
 			"declarations": ["input role"],
@@ -308,16 +313,6 @@
 				"id=events": "Half the deck or more is events",
 				"id=skills": "35% of the deck or more is skills",
 				"id=*": "{id}"
-			}
-		}
-	],
-	"decks_archetype_decks": [
-		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "{count} deck",
-				"countPlural=other": "{count} decks"
 			}
 		}
 	],

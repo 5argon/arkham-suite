@@ -22,6 +22,7 @@ import type { BespokeBlobs } from '$lib/campaign/campaigns/registry';
 import type { RewardUnlock } from '$lib/campaign/rewards/rewards';
 import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
 import type { ProfileSettings } from '$lib/campaign/profile/profile-settings';
+import type { Difficulty } from '$lib/database/document';
 import type {
 	CampaignSpecialInteractions,
 	SpecialInteractionsPartial
@@ -44,7 +45,7 @@ export interface ProfileCampaign {
 	id: string;
 	title: string;
 	campaignCode: string;
-	difficulty: 'easy' | 'standard' | 'hard' | 'expert';
+	difficulty: Difficulty;
 	/** Resolved from participants when set to auto; null when unknown. */
 	playerCount: number | null;
 	finishDate: number | null;
@@ -52,13 +53,19 @@ export interface ProfileCampaign {
 	draft: boolean;
 }
 
-/** Where a card used in exactly one deck was used (old Core Set printings fold into Revised). */
+/** The one deck behind a card used exactly once. */
+export interface UsedOnceContext {
+	investigator: CardCode;
+	campaignId: string;
+}
+
+/** Where a card used in exactly one deck was used, keyed by the card's canonical printing. */
 export interface UsedOnceEntry {
 	investigator: CardCode;
 	campaignId: string;
 	campaignCode: string;
 	campaignTitle: string;
-	difficulty: 'easy' | 'standard' | 'hard' | 'expert';
+	difficulty: Difficulty;
 	finishDate: number | null;
 }
 export type UsedOnceMap = Record<CardCode, UsedOnceEntry>;
@@ -145,10 +152,26 @@ export interface DeckTotals {
 	types: [number, number, number];
 	/** Copies by resource cost 0–5, the last bucket holding 5 and above; X-cost cards are left out. */
 	costs: number[];
+	/** Copies with a printed resource cost: the denominator of the average cost. */
+	costed: number;
+	/** The resource costs of those copies, added up. */
+	costSum: number;
 	/** Copies by card level 0–5. */
 	levels: number[];
 	/** Willpower, intellect, combat, agility and wild commit icons. */
 	icons: [number, number, number, number, number];
+}
+
+/** The deckbuilding choices an investigator was built under; each field is set when chosen. */
+export interface DeckOptions {
+	/** The class picked from a choice (Tony Morgan's second class). */
+	faction?: string;
+	/** Both classes picked (Lola Hayes, Charlie Kane). */
+	factions?: [string, string];
+	/** A named option (Wendy Adams' `blessed`, Marion Tavares' `gambit`). */
+	option?: string;
+	/** A chosen deck size (Mandy Thompson). */
+	deckSize?: number;
 }
 
 /** One deck chain the subject played, from its investigator and its versions. */
@@ -159,14 +182,11 @@ export interface DeckEntry {
 	standalone?: true;
 	/** The investigator's canonical printing: every reprint and parallel shares it. */
 	investigator: CardCode;
-	/** The printing played, when it is not the canonical one. */
-	printing?: CardCode;
-	/** The investigator's class. */
+	/** The class printed on the investigator card played. */
 	cls: string;
 	/** Which side was the parallel printing. */
 	parallel?: 'front' | 'back' | 'both';
-	/** The deckbuilding option chosen (Tony's second class, Mandy's deck size). */
-	options?: string;
+	options?: DeckOptions;
 	/** The deck's own name. */
 	name: string;
 	/** Versions after the first. */
@@ -189,8 +209,6 @@ export interface CardStat {
 	cut: number;
 	/** Decks whose investigator could include it. */
 	eligible: number;
-	/** Up to three investigators who ran it most, most first. */
-	investigators: CardCode[];
 }
 
 /** The cards behind one specialty of an investigator (specialties.ts): what makes their decks
@@ -233,6 +251,8 @@ export interface PlayOutcome {
 
 /** A deck joined with its campaign: the row of a deck history. */
 export interface DeckHistoryEntry extends DeckEntry {
+	/** The class the investigator is counted under: the one most of their decks were printed in. */
+	cls: string;
 	/** The campaign's finish date, else its start date. */
 	date: number | null;
 	/** The campaign, when it is listed on the profile. */
@@ -269,12 +289,10 @@ export interface InvestigatorCareer extends InvestigatorDecks, DeckSums {
 	lastPlayed: number | null;
 	killed: number;
 	insane: number;
-	/** The deckbuilding options played, sorted. */
-	options: string[];
+	/** The distinct deckbuilding choices played. */
+	options: DeckOptions[];
 	/** Decks that used a parallel side. */
 	parallel: number;
-	/** The printings played, canonical first. */
-	printings: CardCode[];
 }
 
 /** What a set of decks adds up to: the whole career, one class or one investigator. */
@@ -291,8 +309,6 @@ export interface DeckSums {
 /** The subject's decks of one investigator class. */
 export interface ClassCareer extends DeckSums {
 	cls: string;
-	/** Distinct investigators played. */
-	investigators: number;
 }
 
 /** A calendar year of decks. */
@@ -307,19 +323,10 @@ export interface CareerYear {
 
 /** Lifetime sums over every deck. */
 export interface DeckCareer extends DeckSums {
-	/** Distinct investigators played. */
-	investigators: number;
 	/** In class order, classes without a deck left out. */
 	classes: ClassCareer[];
 	/** Oldest first; undated decks are left out. */
 	years: CareerYear[];
-}
-
-/** An investigator's play count and the deckbuilding options chosen for it. */
-export interface InvestigatorStat {
-	code: CardCode;
-	count: number;
-	options: string[];
 }
 
 /** Lifetime headline numbers across every campaign, assembled from the logs and cards segments. */
@@ -335,7 +342,9 @@ export interface ProfileSummary {
 	campaignsClearedByTier: Record<string, number>;
 	achievementsEarned: number;
 	achievementsTotal: number;
+	/** Distinct investigators with a deck, reprints and parallels folded. */
 	investigatorsPlayed: number;
+	/** Distinct player cards the decks ran, reprints folded. */
 	cardsPlayed: number;
 	/** Standalone scenarios played inside campaigns. */
 	standalonePlays: number;
@@ -380,18 +389,14 @@ export interface LogsSegment {
 export interface CardsSegment {
 	/** Card code → number of deck chains that put it in play. */
 	cardUsage: Record<CardCode, number>;
-	investigators: InvestigatorStat[];
-	playedCardCodes: CardCode[];
 	/** Campaign id → investigator codes, for per-investigator joins at assembly. */
 	investigatorsByCampaign: Record<string, CardCode[]>;
-	/** Raw code → the one deck that used it; resolved into `usedOnce` at assembly. */
-	usedOnceRaw: Record<CardCode, { investigator: CardCode; campaignId: string }>;
+	/** Canonical card code → the one deck that used it; joined with its campaign at assembly. */
+	usedOnceRaw: Record<CardCode, UsedOnceContext>;
 	/** Specialist card code → investigator codes whose decks used it. */
 	specialistUsage: Record<CardCode, CardCode[]>;
 	insightDecks: InsightDeck[];
 	eligibilityInsights: Record<string, EligibilityInsight>;
-	/** Every deck of the subject; the "% of decks" denominator. */
-	totalDecks: number;
 	charismaTopDecks: DeckTopEntry[];
 	relicTopDecks: DeckTopEntry[];
 	customizableUsage: CustomizableUsage;
@@ -400,6 +405,9 @@ export interface CardsSegment {
 	/** Canonical card code → how the decks used it. */
 	cardStats: Record<CardCode, CardStat>;
 	investigatorDecks: InvestigatorDecks[];
+	/** Every investigator at a table with one of the subject's decks, with the campaigns they shared,
+	 *  most first. */
+	partners: CardCount[];
 	/** Basic weaknesses drawn, most first. */
 	weaknessDraws: (CardCount & { investigators: CardCode[] })[];
 	/** Story assets and story weaknesses the decks picked up in campaigns, most first. */

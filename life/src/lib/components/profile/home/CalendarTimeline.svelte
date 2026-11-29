@@ -1,9 +1,9 @@
 <!-- @component Campaign plays by year from their finish (or start) dates, newest first, with each play's outcome. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
-	import { campaignDisplayName } from '$lib/campaign/profile/profile-slugs';
+	import { campaignName } from '$lib/database/record-names';
 	import type { CalendarEntry } from '$lib/profile/profile-types';
-	import { CappedList, SectionLabel } from '$lib/components/profile/_primitives';
+	import { CappedList, SectionLabel, WidgetEmpty } from '$lib/components/profile/_primitives';
 	import CampaignBadge from '$lib/components/campaign/CampaignBadge.svelte';
 	import { campaignPaletteStyle } from '$lib/components/campaign/campaign-identity';
 
@@ -70,7 +70,7 @@
 										? 'text-(--campaign-text-light) dark:text-(--campaign-text-dark)'
 										: 'text-primary-400'}"
 								>
-									{campaignDisplayName(e.campaignCode)}
+									{campaignName(e.campaignCode)}
 								</span>
 								{#if meta}
 									<span class="ml-auto shrink-0 font-semibold @md:order-4 {meta.cls}"
@@ -88,4 +88,6 @@
 
 {#if sorted.length}
 	<CappedList items={sorted} modalTitle={m.framework_label_calendar()} list={timeline} />
+{:else}
+	<WidgetEmpty>{m.home_calendar_empty()}</WidgetEmpty>
 {/if}

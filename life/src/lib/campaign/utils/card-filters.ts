@@ -1,46 +1,37 @@
-/** Card-data queries behind the player-card and investigator widgets: filter predicates, the
- *  spotlight card sets, and the derivations those widgets render. */
+/** Card-data queries behind the card spotlight widgets: filter predicates, the spotlight card sets,
+ *  and the derivations those widgets render. */
 import {
 	card as cardUtils,
 	CardType,
 	Product,
-	productCoreSets,
 	Slot,
 	type Card,
 	type CardCode
 } from '@5argon/arkham-kohaku';
-import type { CardItem } from '@5argon/arkham-life-ui';
 import { cardByCode, getAllCards } from '$lib/card-data';
-import { isCardOwned } from '$lib/campaign/utils/ownership';
+import {
+	canonInvestigator,
+	cardClasses,
+	investigatorIdentities
+} from '$lib/campaign/decks/card-identity';
 import type { CustomizableUsage, InsightDeck } from '$lib/profile/profile-types';
 
 export const isPermanent = (c: Card): boolean => c.permanent === true;
 export const isExceptional = (c: Card): boolean => c.exceptional === true;
 /** Restricted by investigator trait (On Their Heels → Detective / Hunter / Police / Reporter), unlike
  *  signature cards, which are restricted by investigator. */
-export const isSpecialist = (c: Card): boolean => (c.restrictions?.trait?.length ?? 0) > 0;
+const isSpecialist = (c: Card): boolean => (c.restrictions?.trait?.length ?? 0) > 0;
 export const isLevel5 = (c: Card): boolean => c.xp === 5;
 export const isSkillCard = (c: Card): boolean => c.cardType === CardType.Skill;
 export const isResearched = (c: Card): boolean => c.researched === true;
 export const isCustomizable = (c: Card): boolean => c.customizationOptions !== undefined;
 
 /** The investigator traits a specialist card allows, lowercased. */
-export const specialistTraitsOf = (c: Card): string[] =>
+const specialistTraitsOf = (c: Card): string[] =>
 	(c.restrictions?.trait ?? []).map((t) => t.toLowerCase());
 
 /** A card's own traits, lowercased. */
-export const traitsOf = (c: Card): string[] => (c.traits ?? []).map((t) => t.toLowerCase());
-
-/** A card's classes, lowercased; empty for cards without a class. */
-export const cardClassesOf = (c: Card): string[] => {
-	const cc = c.cardClass;
-	if (!cc) return [];
-	return [cc.class1, cc.class2, cc.class3]
-		.filter((x): x is NonNullable<typeof x> => Boolean(x))
-		.map((x) => String(x).toLowerCase());
-};
-export const inCardClass = (c: Card, cls: string): boolean =>
-	cardClassesOf(c).includes(cls.toLowerCase());
+const traitsOf = (c: Card): string[] => (c.traits ?? []).map((t) => t.toLowerCase());
 
 /** The cards behind `codes` that the bundled database knows, in order. */
 export function resolveCards(
@@ -67,32 +58,6 @@ export function withCards<T extends { code: string }>(items: readonly T[]): (T &
 	});
 }
 
-/** Lifetime usage keyed by canonical code (an old Core Set printing counts as its Revised Core Set
- *  twin). */
-export function foldCanonUsage(cardUsage: Record<string, number>): Record<string, number> {
-	const m: Record<string, number> = {};
-	for (const [code, n] of Object.entries(cardUsage)) {
-		const key = cardUtils.coreToRcore(code);
-		m[key] = (m[key] ?? 0) + n;
-	}
-	return m;
-}
-
-/** Every owned player card, optionally of one class. The old Core Set printings are left out; their
- *  usage folds into the Revised Core Set twins ({@link foldCanonUsage}). */
-export function ownedPlayerCards(
-	ownedProducts: Product[] | null,
-	classFilter: string | null
-): Card[] {
-	return getAllCards().filter(
-		(c) =>
-			cardUtils.deckbuildingPlayerCardsFilter(c) &&
-			c.product !== Product.CoreSet &&
-			isCardOwned(c.product, ownedProducts) &&
-			(!classFilter || inCardClass(c, classFilter))
-	);
-}
-
 let _specialists: Card[] | null = null;
 /** Every specialist player card, by card number. */
 export function specialistCards(): Card[] {
@@ -104,88 +69,6 @@ export function specialistCards(): Card[] {
 let _specialistCodes: Set<CardCode> | null = null;
 export function specialistCodeSet(): Set<CardCode> {
 	return (_specialistCodes ??= new Set(specialistCards().map((c) => c.code)));
-}
-
-/** The icon-grid items for a card-filter widget: every owned player card matching `predicate`, lit by
- *  lifetime use. */
-export function utilizationItems(
-	predicate: (c: Card) => boolean,
-	cardUsage: Record<CardCode, number>,
-	ownedProducts: Product[] | null,
-	classFilter: string | null
-): { items: CardItem[]; played: number } {
-	const canon = foldCanonUsage(cardUsage);
-	const items: CardItem[] = ownedPlayerCards(ownedProducts, classFilter)
-		.filter(predicate)
-		.map((c) => {
-			const count = canon[c.code] ?? 0;
-			return {
-				card: c,
-				quantity: c.quantity,
-				id: c.code,
-				greyedOutQuantity: count > 0 ? 0 : c.quantity,
-				iconCount: count
-			};
-		});
-	return { items, played: items.filter((i) => (i.iconCount ?? 0) > 0).length };
-}
-
-export interface UsageShare {
-	played: number;
-	total: number;
-}
-
-export interface CardInsights extends UsageShare {
-	byClass: (UsageShare & { cls: string })[];
-	byLevel: (UsageShare & { level: number })[];
-}
-
-/** How many owned player cards were ever put in a deck: overall, per class and per level. A
- *  multiclass card counts under each of its classes, matching the class pages. */
-export function cardInsights(
-	cardUsage: Record<CardCode, number>,
-	ownedProducts: Product[] | null,
-	classFilter: string | null
-): CardInsights {
-	const canon = foldCanonUsage(cardUsage);
-	const all: UsageShare = { played: 0, total: 0 };
-	const byClass = new Map<string, UsageShare>();
-	const byLevel = new Map<number, UsageShare>();
-	const bump = (share: UsageShare, used: boolean) => {
-		share.total++;
-		if (used) share.played++;
-	};
-	const entry = <K>(map: Map<K, UsageShare>, key: K): UsageShare => {
-		let e = map.get(key);
-		if (!e) map.set(key, (e = { played: 0, total: 0 }));
-		return e;
-	};
-	for (const c of ownedPlayerCards(ownedProducts, classFilter)) {
-		const used = (canon[c.code] ?? 0) > 0;
-		bump(all, used);
-		const classes = classFilter ? [classFilter] : cardClassesOf(c);
-		for (const cls of classes.length ? classes : ['neutral']) bump(entry(byClass, cls), used);
-		bump(entry(byLevel, c.xp ?? 0), used);
-	}
-	return {
-		...all,
-		byClass: [...byClass].map(([cls, s]) => ({ cls, ...s })).sort((a, b) => b.total - a.total),
-		byLevel: [...byLevel].map(([level, s]) => ({ level, ...s })).sort((a, b) => a.level - b.level)
-	};
-}
-
-/** The most-used owned player cards outside the core sets, most used first. */
-export function topCards(
-	cardUsage: Record<CardCode, number>,
-	ownedProducts: Product[] | null,
-	classFilter: string | null,
-	count: number
-): { card: Card; count: number }[] {
-	return ownedPlayerCards(ownedProducts, classFilter)
-		.filter((c) => !productCoreSets.includes(c.product) && (cardUsage[c.code] ?? 0) > 0)
-		.map((c) => ({ card: c, count: cardUsage[c.code] }))
-		.sort((a, b) => b.count - a.count || a.card.name.localeCompare(b.card.name))
-		.slice(0, count);
 }
 
 // ─── Spotlight cards ─────────────────────────────────────────────────────────────
@@ -212,7 +95,7 @@ const CORE_NEUTRAL_L0_NAMES = [
 	'Unexpected Courage'
 ];
 /** Unexpected Courage is not one of them. */
-export const CORE_NEUTRAL_CANTRIP_NAMES = ['Guts', 'Perception', 'Overpower', 'Manual Dexterity'];
+const CORE_NEUTRAL_CANTRIP_NAMES = ['Guts', 'Perception', 'Overpower', 'Manual Dexterity'];
 const CHARISMA_RELIC_NAMES = ['Charisma', 'Relic Hunter'];
 
 /** A logical card and every printing whose usage it sums. */
@@ -330,7 +213,7 @@ export function viciousBlowDeductionCards(): SpotlightCard[] {
 /** A card whose "could include it but didn't" rate the precompute tallies over every deck: a deck is
  *  eligible when its investigator and meta can take any of `eligibilityCodes` (kohaku `card.canUse`),
  *  and used it when any version ran one of `usedCodes`. */
-export interface EligibilityTarget {
+interface EligibilityTarget {
 	id: string;
 	eligibilityCodes: CardCode[];
 	usedCodes: CardCode[];
@@ -400,7 +283,7 @@ export interface InsightRow {
 	count: number;
 	investigators: CardCode[];
 	/** The denominator of the row's percentage, shown on hover. */
-	total?: number;
+	total: number;
 	/** Print the denominator inline instead. */
 	showTotal?: boolean;
 }
@@ -408,6 +291,9 @@ export interface InsightRow {
 export interface InsightRowDef {
 	label: () => string;
 	pred: (deck: InsightDeck) => boolean;
+	/** Count the decks that do not meet `pred`. A deck without a footprint meets none, so the count
+	 *  is the rest of `total`. */
+	not?: boolean;
 }
 
 /** Insight rows over the decks' footprints, each a share of `total` decks. */
@@ -416,7 +302,12 @@ export function insightRows(
 	decks: InsightDeck[],
 	total: number
 ): InsightRow[] {
-	return defs.map((d) => ({ label: d.label(), total, ...qualifyingInvestigators(decks, d.pred) }));
+	return defs.map((d) => {
+		const met = qualifyingInvestigators(decks, d.pred);
+		if (!d.not) return { label: d.label(), total, ...met };
+		const { investigators } = qualifyingInvestigators(decks, (deck) => !d.pred(deck));
+		return { label: d.label(), total, count: Math.max(0, total - met.count), investigators };
+	});
 }
 
 let _allyCodes: Set<CardCode> | null = null;
@@ -444,7 +335,7 @@ export function customizableOptionXp(): Record<CardCode, number[]> {
 	return _custOptXp;
 }
 
-export interface CustomizableOptionRow {
+interface CustomizableOptionRow {
 	title: string;
 	description: string;
 	/** Boxes to tick before the option applies. */
@@ -454,7 +345,7 @@ export interface CustomizableOptionRow {
 	recent: Card | null;
 }
 
-export interface CustomizableRow {
+interface CustomizableRow {
 	card: Card;
 	/** Decks that ran the card. */
 	total: number;
@@ -471,7 +362,7 @@ export function customizableRows(
 	classFilter: string | null
 ): CustomizableRow[] {
 	return getAllCards()
-		.filter((c) => isCustomizable(c) && (!classFilter || inCardClass(c, classFilter)))
+		.filter((c) => isCustomizable(c) && (!classFilter || cardClasses(c).includes(classFilter)))
 		.sort((a, b) => a.code.localeCompare(b.code))
 		.map((card) => {
 			const u = usage[card.code];
@@ -501,27 +392,7 @@ export function customizableRows(
 		});
 }
 
-/** An alternate or promo investigator printing's base code. */
-export const canonInvestigatorCode = (code: CardCode): CardCode =>
-	cardByCode(code)?.alternateOfCardCode ?? code;
-
-let _roster: Card[] | null = null;
-/** One card per investigator (the base printing over alternates), by set then number. */
-export function investigatorRoster(): Card[] {
-	if (!_roster) {
-		const byKey = new Map<string, Card>();
-		for (const c of getAllCards()) {
-			if (!cardUtils.deckbuildingInvestigatorCardsFilter(c)) continue;
-			const key = c.alternateOfCardCode ?? c.code;
-			const prev = byKey.get(key);
-			if (!prev || (!c.alternateOfCardCode && prev.alternateOfCardCode)) byKey.set(key, c);
-		}
-		_roster = [...byKey.values()].sort((a, b) => a.code.localeCompare(b.code));
-	}
-	return _roster;
-}
-
-export interface SpecialistMatrix {
+interface SpecialistMatrix {
 	/** Lit when any of the investigator's decks ran a specialist card. */
 	roster: { card: Card; lit: boolean }[];
 	used: number;
@@ -532,8 +403,8 @@ export interface SpecialistMatrix {
 
 /** Which specialist cards were fielded, by investigator and by allowed trait. */
 export function specialistMatrix(specialistUsage: Record<CardCode, CardCode[]>): SpecialistMatrix {
-	const users = new Set(Object.values(specialistUsage).flat().map(canonInvestigatorCode));
-	const roster = investigatorRoster().map((card) => ({ card, lit: users.has(card.code) }));
+	const users = new Set(Object.values(specialistUsage).flat().map(canonInvestigator));
+	const roster = investigatorIdentities().map((card) => ({ card, lit: users.has(card.code) }));
 	const hasTrait = (code: string, t: string) => {
 		const c = cardByCode(code);
 		return c ? traitsOf(c).includes(t) : false;
@@ -546,7 +417,7 @@ export function specialistMatrix(specialistUsage: Record<CardCode, CardCode[]>):
 				.filter((c) => specialistTraitsOf(c).includes(trait))
 				.map((card) => {
 					const triggers = [
-						...new Set((specialistUsage[card.code] ?? []).map(canonInvestigatorCode))
+						...new Set((specialistUsage[card.code] ?? []).map(canonInvestigator))
 					].filter((inv) => hasTrait(inv, trait));
 					return { card, lit: triggers.length > 0, triggers: resolveCards(triggers, { cap: 3 }) };
 				})
@@ -555,7 +426,7 @@ export function specialistMatrix(specialistUsage: Record<CardCode, CardCode[]>):
 }
 
 /** The decks meeting `predicate`, with up to `cap` distinct (canonical) investigators among them. */
-export function qualifyingInvestigators(
+function qualifyingInvestigators(
 	decks: InsightDeck[],
 	predicate: (deck: InsightDeck) => boolean,
 	cap = 3
@@ -566,7 +437,7 @@ export function qualifyingInvestigators(
 	for (const d of decks) {
 		if (!predicate(d)) continue;
 		count++;
-		const inv = canonInvestigatorCode(d.inv);
+		const inv = canonInvestigator(d.inv);
 		if (!seen.has(inv) && investigators.length < cap) {
 			seen.add(inv);
 			investigators.push(inv);

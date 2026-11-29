@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-	DECK_PANES,
 	DEFAULT_PROFILE_SETTINGS,
 	SHARED_PANES,
 	freshDefaultPanes,
@@ -8,13 +7,13 @@ import {
 	type ProfileRow
 } from './profile-settings';
 import {
+	WIDGET_CATALOGUE,
 	campaignDetailWidgetIds,
 	defaultCampaignLayout,
 	isFullWidth,
 	sharedWidgetsForPane
 } from './profile-widgets';
-import { isCampaignOwned, ownedCampaignCodes } from '../utils/ownership';
-import { Product } from '@5argon/arkham-kohaku';
+import { DECK_PANES } from './widget-def';
 
 /** Flatten the placed widget ids of a row list (skipping empty slots). */
 function placed(rows: ProfileRow[]): string[] {
@@ -41,7 +40,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		expect(DEFAULT_PROFILE_SETTINGS.v).toBe(5);
 		expect(panes.home[0]).toEqual({ kind: 'full', slot: { id: 'clearGrid' } });
 		expect(panes.home.some((r) => r.kind === 'split')).toBe(true);
-		// campaignDetail is no longer a shared, stored pane.
+		// A campaign's detail page has its own layout, so campaignDetail is not a shared pane.
 		expect((panes as Record<string, unknown>).campaignDetail).toBeUndefined();
 		expect(SHARED_PANES).not.toContain('campaignDetail');
 		// every split-slot widget across the shared panes is non-fullWidth.
@@ -71,7 +70,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		expect(s.trackedTiers).toEqual(['hard']);
 		expect(s.hideUntrackedDifficultyAchievements).toBe(false);
 		expect(s.defaultArchiveDisplayInProfile).toBe('hidden');
-		// layout reset (no migration of old panes/campaignExtras)
+		// An unreadable format resets every layout to the defaults.
 		expect(s.panes).toEqual(freshDefaultPanes());
 		expect(s.campaigns).toEqual({});
 	});
@@ -206,9 +205,19 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		expect(s.panes.investigatorDetail).toEqual(freshDefaultPanes().investigatorDetail);
 	});
 
-	it('every default deck page places only widgets its picker offers, each once', () => {
+	it('a stored layout that names a renamed widget keeps it under the new id', () => {
+		const stored = JSON.stringify({
+			v: 5,
+			panes: { cardsHome: [{ kind: 'full', slot: { id: 'cardCycles', config: { count: 5 } } }] }
+		});
+		expect(resolveProfileSettings(stored).panes.cardsHome).toEqual([
+			{ kind: 'full', slot: { id: 'cardProducts', config: { count: 5 } } }
+		]);
+	});
+
+	it('every default page places only widgets its picker offers, each once', () => {
 		const panes = freshDefaultPanes();
-		for (const pane of DECK_PANES) {
+		for (const pane of SHARED_PANES) {
 			const offered = new Set(sharedWidgetsForPane(pane).map((w) => w.id));
 			const ids = placed(panes[pane]);
 			for (const id of ids) expect(offered.has(id), `${pane}: ${id} is not offered`).toBe(true);
@@ -219,6 +228,25 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 				if (row.kind === 'split')
 					expect(row.left && row.right, `${pane}: half-empty row`).toBeTruthy();
 		}
+	});
+
+	it('a shared widget is placed by a default layout unless it is flagged as hidden by default', () => {
+		const panes = freshDefaultPanes();
+		const placedByDefault = new Set(SHARED_PANES.flatMap((pane) => placed(panes[pane])));
+		// Campaign and standalone pages build their own default layouts.
+		const shared = WIDGET_CATALOGUE.filter(
+			(w) =>
+				!w.campaign &&
+				!w.standalone &&
+				w.primaryPane !== 'campaignDetail' &&
+				w.primaryPane !== 'standaloneDetail'
+		);
+		const flaggedButPlaced = shared.filter((w) => w.defaultHidden && placedByDefault.has(w.id));
+		const unflaggedAndUnplaced = shared.filter(
+			(w) => !w.defaultHidden && !placedByDefault.has(w.id)
+		);
+		expect(flaggedButPlaced.map((w) => w.id)).toEqual([]);
+		expect(unflaggedAndUnplaced.map((w) => w.id)).toEqual([]);
 	});
 
 	it('inner-page widgets stay offered on the outer page; specialist belongs to By Class', () => {
@@ -233,7 +261,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 			])
 		);
 		expect(keywordsOffered).not.toContain('specialistCards');
-		// Moved widgets remain addable to the outer cards page even though they default elsewhere.
+		// A widget placed by an inner page's default stays addable to the outer cards page.
 		const cardsHomeOffered = sharedWidgetsForPane('cardsHome').map((w) => w.id);
 		for (const id of [
 			'cardHistory',
@@ -278,21 +306,5 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		expect(isFullWidth('calendar')).toBe(false);
 		expect(isFullWidth('winLossRecord')).toBe(false);
 		expect(isFullWidth('bogus')).toBe(false);
-	});
-});
-
-describe('ownership cascade', () => {
-	it('null owned = own everything', () => {
-		expect(ownedCampaignCodes(null)).toBeNull();
-		expect(isCampaignOwned('notz', null)).toBe(true);
-	});
-
-	it('persona: owns everything except Return to NotZ', () => {
-		const owned = ['rcore', 'tdec', 'tcuc', 'rttcu'] as Product[];
-		expect(isCampaignOwned('notz', owned)).toBe(true);
-		expect(isCampaignOwned('tdea', owned)).toBe(true);
-		expect(isCampaignOwned('tdeb', owned)).toBe(true);
-		expect(isCampaignOwned('rtnotz', owned)).toBe(false);
-		expect(isCampaignOwned('rttcu', owned)).toBe(true);
 	});
 });

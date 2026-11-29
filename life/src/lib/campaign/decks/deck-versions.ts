@@ -23,6 +23,38 @@ export interface DeckVersionSlots {
 	xpSpent: number | null;
 	/** Cards exiled going into this version, one entry per copy. */
 	exiled: CardCode[];
+	/** Customizable card → the boxes ticked per option index, options without a tick left out. */
+	customizations: Record<CardCode, Record<number, number>>;
+}
+
+/** The `cus_<code>: "option|ticks,…"` entries of a deck meta; an unreadable meta has none. */
+function parseCustomizations(meta: string | undefined): Record<CardCode, Record<number, number>> {
+	const out: Record<CardCode, Record<number, number>> = {};
+	if (!meta) return out;
+	let parsed: Record<string, unknown>;
+	try {
+		parsed = JSON.parse(meta) as Record<string, unknown>;
+	} catch {
+		return out;
+	}
+	for (const [key, value] of Object.entries(parsed ?? {})) {
+		if (!key.startsWith('cus_') || typeof value !== 'string') continue;
+		const ticks: Record<number, number> = {};
+		for (const seg of value.split(',')) {
+			const [option, ticked] = seg.split('|').map((x) => parseInt(x, 10));
+			if (Number.isFinite(option) && Number.isFinite(ticked) && ticked > 0) ticks[option] = ticked;
+		}
+		out[key.slice(4)] = ticks;
+	}
+	return out;
+}
+
+/** Every box ticked on a version's customizable cards. */
+export function customizationTicks(v: DeckVersionSlots): number {
+	let ticks = 0;
+	for (const options of Object.values(v.customizations))
+		for (const n of Object.values(options)) ticks += n;
+	return ticks;
 }
 
 /** Each version of a deck; unparsable ones are skipped. */
@@ -46,7 +78,8 @@ export function parseDeckVersions(deck: {
 			meta: ahdb.meta,
 			name: ahdb.name,
 			xpSpent: typeof ahdb.xp_spent === 'number' ? ahdb.xp_spent : null,
-			exiled: ahdb.exile_string ? ahdb.exile_string.split(',').filter(Boolean) : []
+			exiled: ahdb.exile_string ? ahdb.exile_string.split(',').filter(Boolean) : [],
+			customizations: parseCustomizations(ahdb.meta)
 		});
 	}
 	return out;

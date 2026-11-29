@@ -1,3 +1,4 @@
+<!-- @component The Player Cards page of one class, from the class in the URL. -->
 <script lang="ts">
 	import { page } from '$app/state';
 	import { classDisplayName, resolveClassSlug } from '$lib/campaign/profile/profile-slugs';

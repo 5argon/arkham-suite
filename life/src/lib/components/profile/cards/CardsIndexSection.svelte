@@ -1,3 +1,4 @@
+<!-- @component The Player Cards page: links to each card type and class, then the page's widgets. -->
 <script lang="ts">
 	import { SectionSeparator } from '@5argon/arkham-life-ui';
 	import { CardClass } from '@5argon/arkham-kohaku';

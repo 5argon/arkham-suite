@@ -1,14 +1,20 @@
 <!-- @component The favourite asset of each slot, with the runners-up under it. -->
 <script lang="ts">
-	import { loadout, type CardRank } from '$lib/campaign/decks/card-views';
-	import { cardClasses } from '$lib/campaign/decks/deck-career';
-	import { CardThumb, WidgetEmpty, classTone } from '$lib/components/profile/_primitives';
+	import { cardClasses } from '$lib/campaign/decks/card-identity';
+	import { cardLabel, type CardRank, type loadout } from '$lib/campaign/decks/card-views';
+	import {
+		CardThumb,
+		COUNT_MUTED,
+		PANEL,
+		SectionLabel,
+		TimesCount,
+		WidgetEmpty,
+		classTone
+	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	let { ranks }: { ranks: CardRank[] } = $props();
+	let { slots }: { slots: ReturnType<typeof loadout> } = $props();
 
-	const slots = $derived(loadout(ranks, 4));
-	const label = (r: CardRank) => (r.card.xp ? `${r.card.name} (${r.card.xp})` : r.card.name);
 	const tone = (r: CardRank) => classTone(cardClasses(r.card)[0]);
 </script>
 
@@ -17,14 +23,14 @@
 		<div class="grid grid-cols-1 gap-3 @md:grid-cols-2 @3xl:grid-cols-4">
 			{#each slots as s (s.slot)}
 				{@const top = s.cards[0]}
-				<div class="border-primary-200 dark:border-primary-700 min-w-0 rounded-lg border p-3">
+				<div class="{PANEL} min-w-0 p-3">
 					<div class="flex items-center gap-3">
 						<CardThumb code={top.card.code} size="h-14 w-14" />
 						<div class="min-w-0">
-							<p class="text-primary-500 text-xs font-semibold tracking-wide uppercase">
-								{m.cards_slot({ slot: s.slot })}
+							<SectionLabel>{m.cards_slot({ slot: s.slot })}</SectionLabel>
+							<p class="{tone(top).text} truncate leading-tight font-semibold">
+								{cardLabel(top.card)}
 							</p>
-							<p class="{tone(top).text} truncate leading-tight font-semibold">{label(top)}</p>
 							<p class="text-primary-500 text-xs">{m.cards_decks({ count: top.stat.decks })}</p>
 						</div>
 					</div>
@@ -34,8 +40,9 @@
 						>
 							{#each s.cards.slice(1) as r (r.card.code)}
 								<li class="flex items-baseline justify-between gap-2">
-									<span class="{tone(r).text} truncate">{label(r)}</span>
-									<span class="text-primary-500 shrink-0 text-xs tabular-nums">×{r.stat.decks}</span
+									<span class="{tone(r).text} truncate">{cardLabel(r.card)}</span>
+									<span class="shrink-0 text-xs tabular-nums"
+										><TimesCount value={r.stat.decks} class={COUNT_MUTED} /></span
 									>
 								</li>
 							{/each}
@@ -46,5 +53,5 @@
 		</div>
 	</div>
 {:else}
-	<WidgetEmpty>{m.cards_none_run()}</WidgetEmpty>
+	<WidgetEmpty>{m.decks_no_lists()}</WidgetEmpty>
 {/if}

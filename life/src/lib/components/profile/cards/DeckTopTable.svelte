@@ -3,8 +3,13 @@
 	import { CardSquare } from '@5argon/arkham-life-ui';
 	import { resolveCards } from '$lib/campaign/utils/card-filters';
 	import type { DeckTopEntry } from '$lib/profile/profile-types';
-	import { SectionLabel, WidgetEmpty, WidgetTable } from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
+	import {
+		SectionLabel,
+		TimesCount,
+		WidgetEmpty,
+		WidgetTable,
+		widgetTableCell
+	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let {
@@ -42,11 +47,7 @@
 				<td class={widgetTableCell}>
 					{#each resolveCards([r.inv]) as inv (inv.code)}<CardSquare card={inv} />{/each}
 				</td>
-				<td
-					class="{widgetTableCell} text-secondary-700 dark:text-secondary-300 font-semibold tabular-nums"
-				>
-					{r.count}×
-				</td>
+				<td class="{widgetTableCell} tabular-nums"><TimesCount value={r.count} /></td>
 				<td class={widgetTableCell}>
 					<div class="flex flex-wrap gap-1">
 						{#each copies(r.cards) as card, j (j)}<CardSquare {card} />{/each}

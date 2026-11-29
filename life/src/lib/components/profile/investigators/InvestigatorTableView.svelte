@@ -1,6 +1,6 @@
 <!-- @component Every investigator played as a table that re-sorts by decks, record, XP or last play. -->
 <script lang="ts">
-	import { winRate } from '$lib/campaign/decks/deck-history';
+	import { recordText, winRate, winRateText } from '$lib/campaign/decks/play-record';
 	import { cardByCode } from '$lib/card-data';
 	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
 	import type { InvestigatorCareer } from '$lib/profile/profile-types';
@@ -11,11 +11,10 @@
 		InvestigatorPortrait,
 		WidgetEmpty,
 		WidgetTable,
-		classTone
+		classTone,
+		widgetTableCell
 	} from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
 	import * as m from '$lib/paraglide/messages.js';
-	import { recordText, winRateText } from './record-text';
 
 	let { careers }: { careers: InvestigatorCareer[] } = $props();
 

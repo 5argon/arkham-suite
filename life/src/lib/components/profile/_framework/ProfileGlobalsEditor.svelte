@@ -75,22 +75,28 @@
 
 	function toggleTier(t: DifficultyTier) {
 		const next = new Set(trackedTiers);
-		next.has(t) ? next.delete(t) : next.add(t);
+		if (next.has(t)) next.delete(t);
+		else next.add(t);
 		trackedTiers = next;
 	}
 	function toggleCampaignGroup(g: CampaignGroup) {
 		const next = new Set(trackedCampaignGroups);
-		next.has(g) ? next.delete(g) : next.add(g);
+		if (next.has(g)) next.delete(g);
+		else next.add(g);
 		trackedCampaignGroups = next;
 	}
 	function toggleOwned(p: Product) {
 		const next = new Set(owned);
-		next.has(p) ? next.delete(p) : next.add(p);
+		if (next.has(p)) next.delete(p);
+		else next.add(p);
 		owned = next;
 	}
 	function setGroup(products: Product[], on: boolean) {
 		const next = new Set(owned);
-		for (const p of products) on ? next.add(p) : next.delete(p);
+		for (const p of products) {
+			if (on) next.add(p);
+			else next.delete(p);
+		}
 		owned = next;
 	}
 	function productLabel(p: Product): string {
@@ -114,7 +120,7 @@
 		return JSON.stringify(next);
 	});
 
-	/** The full settings as a JSON string (globals updated) — read by the page on save. */
+	/** The full settings with the global switches replaced, as JSON. */
 	export function currentPayload(): string {
 		return payload;
 	}

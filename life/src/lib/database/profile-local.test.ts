@@ -7,8 +7,8 @@ import {
 	createCampaign,
 	createEmptyDatabase,
 	createPlayGroup,
-	setCampaignLogs,
-	updateCampaignGeneral
+	setRecordLogs,
+	updateRecordGeneral
 } from './document';
 import { ACCOUNT_SUBJECT } from './profile-cache';
 import { buildSubjectPayload, segmentSignatures } from './profile-local';
@@ -57,8 +57,7 @@ describe('subject-scoped payloads', () => {
 		expect(a.campaigns).toHaveLength(2); // A is in C1 and C2
 		expect(a.cardUsage['01021']).toBe(1); // A's deck
 		expect(a.cardUsage['01088']).toBeUndefined(); // B's deck excluded
-		expect(a.playedCardCodes).toContain('01021');
-		expect(a.playedCardCodes).not.toContain('01088');
+		expect(a.summary).toMatchObject({ investigatorsPlayed: 1, cardsPlayed: 1 });
 
 		const b = buildSubjectPayload(doc, bUid);
 		expect(b.campaigns).toHaveLength(1); // B is only in C2
@@ -110,7 +109,7 @@ describe('displayInProfile gates campaign existence, never statistics', () => {
 		expect(before.calendar).toHaveLength(2);
 		expect(before.cardUsage['01021']).toBe(1); // c1's deck card
 
-		updateCampaignGeneral(doc, c1.id, { displayInProfile: 'hidden' });
+		updateRecordGeneral(doc, c1.id, { displayInProfile: 'hidden' });
 		const after = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
 		expect(after.campaigns.map((c) => c.id)).not.toContain(c1.id); // existence hidden
 		expect(after.calendar.find((e) => e.campaignId === c1.id)).toBeUndefined();
@@ -122,14 +121,14 @@ describe('displayInProfile gates campaign existence, never statistics', () => {
 		doc.profileSettings = JSON.stringify({ defaultArchiveDisplayInProfile: 'hidden' });
 		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).campaigns).toHaveLength(0);
 
-		updateCampaignGeneral(doc, c2.id, { displayInProfile: 'visible' });
+		updateRecordGeneral(doc, c2.id, { displayInProfile: 'visible' });
 		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).campaigns.map((c) => c.id)).toEqual([c2.id]);
 	});
 
 	it('a visibility edit or default change invalidates ONLY the meta signature', () => {
 		const { doc, c1 } = build();
 		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
-		updateCampaignGeneral(doc, c1.id, { displayInProfile: 'hidden' });
+		updateRecordGeneral(doc, c1.id, { displayInProfile: 'hidden' });
 		const s1 = segmentSignatures(doc, ACCOUNT_SUBJECT);
 		expect(s1.meta).not.toBe(s0.meta);
 		expect(s1.cards).toBe(s0.cards);
@@ -141,11 +140,33 @@ describe('displayInProfile gates campaign existence, never statistics', () => {
 	});
 });
 
+describe('a draft feeds no statistic', () => {
+	it('a draft campaign is listed but leaves the logs and cards segments alone', () => {
+		const { doc, c1 } = build();
+		setRecordLogs(doc, c1.id, [{ key: 'k', section: 's', args: [{ type: 'number', value: '1' }] }]);
+		const before = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		expect(before.summary.totalPlays).toBe(2);
+		expect(before.deckHistory).toHaveLength(2);
+
+		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		updateRecordGeneral(doc, c1.id, { draft: true });
+		const s1 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		expect(s1.logs).not.toBe(s0.logs);
+
+		const after = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		expect(after.campaigns.find((c) => c.id === c1.id)?.draft).toBe(true);
+		expect(after.summary.totalPlays).toBe(1);
+		expect(after.winLossRecord.reduce((n, r) => n + r.plays, 0)).toBe(1);
+		expect(after.deckHistory).toHaveLength(1);
+		expect(after.cardUsage['01021']).toBeUndefined();
+	});
+});
+
 describe('segment signatures (partial-recompute change detection)', () => {
 	it('a date-only edit changes meta + logs (per-play dates feed the logs widgets) but NOT cards', () => {
 		const { doc, c1 } = build();
 		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
-		updateCampaignGeneral(doc, c1.id, { finishDate: 1_700_000_000_000 });
+		updateRecordGeneral(doc, c1.id, { finishDate: 1_700_000_000_000 });
 		const s1 = segmentSignatures(doc, ACCOUNT_SUBJECT);
 		expect(s1.meta).not.toBe(s0.meta);
 		expect(s1.logs).not.toBe(s0.logs);
@@ -166,12 +187,22 @@ describe('segment signatures (partial-recompute change detection)', () => {
 		expect(s1.meta).toBe(s0.meta);
 	});
 
+	it('a participant or a decklist edit changes logs: both scope what the logs segment reads', () => {
+		const { doc, c1, bUid } = build();
+		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		addParticipant(doc, c1.id, { uid: bUid, name: 'Bob', iconCardCode: '01001' });
+		const s1 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		expect(s1.logs).not.toBe(s0.logs);
+
+		// The Core-Set purist feat reads the lists.
+		doc.campaigns[0].decks[0].versions = version({ '02020': 1 });
+		expect(segmentSignatures(doc, ACCOUNT_SUBJECT).logs).not.toBe(s1.logs);
+	});
+
 	it('a log edit changes logs + meta (calendar state is log-derived) but NOT cards', () => {
 		const { doc, c1 } = build();
 		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
-		setCampaignLogs(doc, c1.id, [
-			{ key: 'k', section: 's', args: [{ type: 'number', value: '1' }] }
-		]);
+		setRecordLogs(doc, c1.id, [{ key: 'k', section: 's', args: [{ type: 'number', value: '1' }] }]);
 		const s1 = segmentSignatures(doc, ACCOUNT_SUBJECT);
 		expect(s1.logs).not.toBe(s0.logs);
 		expect(s1.meta).not.toBe(s0.meta);

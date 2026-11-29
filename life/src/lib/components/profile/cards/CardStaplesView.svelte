@@ -1,23 +1,29 @@
 <!-- @component The most-run assets, events and skills side by side, each list linking to its type's page. -->
 <script lang="ts">
-	import { topBy, type CardRank, type CardTypeFilter } from '$lib/campaign/decks/card-views';
+	import { CARD_TYPES, type PlayerCardType } from '$lib/campaign/decks/card-identity';
+	import { topBy, type CardRank } from '$lib/campaign/decks/card-views';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
-	import { CardLineList, SectionLabel, WidgetEmpty } from '$lib/components/profile/_primitives';
+	import {
+		CardLineList,
+		COUNT_MUTED,
+		SectionLabel,
+		TimesCount,
+		WidgetEmpty
+	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let {
 		byType,
-		count = 5
+		count
 	}: {
 		/** The cards the decks ran, per card type. */
-		byType: Record<CardTypeFilter, CardRank[]>;
-		count?: number;
+		byType: Record<PlayerCardType, CardRank[]>;
+		count: number;
 	} = $props();
 
 	const ctx = getProfileContext();
-	const TYPES: CardTypeFilter[] = ['asset', 'event', 'skill'];
 	const columns = $derived(
-		TYPES.map((type) => ({
+		CARD_TYPES.map((type) => ({
 			type,
 			items: topBy(byType[type], (r) => r.stat.decks, count).map((r) => ({
 				code: r.card.code,
@@ -35,19 +41,16 @@
 				<div class="min-w-0">
 					<SectionLabel variant="heading">
 						<a href="{ctx.base}/cards/{col.type}" class="hover:underline">
-							{m.decks_type({ type: col.type })} →
+							{m.framework_link_to({ label: m.decks_type({ type: col.type }) })}
 						</a>
 					</SectionLabel>
 					<CardLineList items={col.items} align="right" key={(item) => item.code}>
-						{#snippet trailing(item)}
-							<span class="text-primary-600 dark:text-primary-300 font-semibold">×{item.decks}</span
-							>
-						{/snippet}
+						{#snippet trailing(item)}<TimesCount value={item.decks} class={COUNT_MUTED} />{/snippet}
 					</CardLineList>
 				</div>
 			{/each}
 		</div>
 	</div>
 {:else}
-	<WidgetEmpty>{m.cards_none_run()}</WidgetEmpty>
+	<WidgetEmpty>{m.decks_no_lists()}</WidgetEmpty>
 {/if}

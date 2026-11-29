@@ -34,7 +34,7 @@ const cantrips = (min: number, label: () => string): InsightRowDef => ({
 });
 
 /** The spotlight widgets whose rows are conditions over the decks' footprints; every deck can take
- *  these neutral cards, so each row is a share of all decks. */
+ *  these neutral cards, so each row is a share of all decklists. */
 export const SPOTLIGHT_WIDGETS: Record<string, SpotlightWidget> = {
 	coreNeutralL0: {
 		spotlights: coreNeutralL0Cards,
@@ -42,7 +42,8 @@ export const SPOTLIGHT_WIDGETS: Record<string, SpotlightWidget> = {
 		rows: (sp) => {
 			const notUsed = (name: string): InsightRowDef => ({
 				label: () => m.cards_insight_not_used({ name }),
-				pred: (d) => spotlightCopies(d, named(sp, name)) === 0
+				pred: (d) => spotlightCopies(d, named(sp, name)) >= 1,
+				not: true
 			});
 			return [
 				used(named(sp, 'Knife'), 'Knife'),

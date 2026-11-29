@@ -3,8 +3,9 @@
 	import { CardStrip } from '@5argon/arkham-life-ui';
 	import { ProductIcon } from '@5argon/arkham-icon';
 	import { getCampaignLog } from '@5argon/arkham-campaign-data';
-	import { card as cardUtils, convert, Campaign, type Product } from '@5argon/arkham-kohaku';
-	import { cardByCode, getAllCards } from '$lib/card-data';
+	import { convert, Campaign, type Product } from '@5argon/arkham-kohaku';
+	import { cardByCode } from '$lib/card-data';
+	import { usedOnceCards } from '$lib/campaign/decks/card-views';
 	import { slugForFamily } from '$lib/campaign/profile/profile-slugs';
 	import { familyOf } from '$lib/campaign/records/campaign-family';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
@@ -20,15 +21,7 @@
 
 	let { product, usedOnce }: { product: Product; usedOnce: UsedOnceMap } = $props();
 
-	const items = $derived(
-		getAllCards()
-			.filter(
-				(c) =>
-					c.product === product && cardUtils.deckbuildingPlayerCardsFilter(c) && !!usedOnce[c.code]
-			)
-			.sort((a, b) => (a.position ?? 0) - (b.position ?? 0))
-			.map((c) => ({ code: c.code, use: usedOnce[c.code] }))
-	);
+	const items = $derived(usedOnceCards(product, usedOnce));
 
 	const CAMPAIGNS = new Set<string>(Object.values(Campaign));
 	/** The product whose icon stands for the campaign. */

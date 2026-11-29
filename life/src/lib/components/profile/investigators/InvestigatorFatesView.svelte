@@ -1,7 +1,7 @@
 <!-- @component The investigators a campaign's ending killed or drove insane, with how often. -->
 <script lang="ts">
+	import type { Fates } from '$lib/campaign/decks/investigator-views';
 	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
-	import type { InvestigatorCareer } from '$lib/profile/profile-types';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import {
 		InvestigatorPortrait,
@@ -11,20 +11,12 @@
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	let { careers }: { careers: InvestigatorCareer[] } = $props();
+	let { fates }: { fates: Fates } = $props();
 
 	const ctx = getProfileContext();
-	const killed = $derived(careers.filter((c) => c.killed > 0).sort((a, b) => b.killed - a.killed));
-	const insane = $derived(careers.filter((c) => c.insane > 0).sort((a, b) => b.insane - a.insane));
-	const sum = (list: InvestigatorCareer[], pick: (c: InvestigatorCareer) => number) =>
-		list.reduce((n, c) => n + pick(c), 0);
 </script>
 
-{#snippet group(
-	heading: string,
-	list: InvestigatorCareer[],
-	count: (c: InvestigatorCareer) => number
-)}
+{#snippet group(heading: string, list: Fates['killed'])}
 	{#if list.length}
 		<div>
 			<SectionLabel variant="heading" align="center">{heading}</SectionLabel>
@@ -34,7 +26,7 @@
 						code={c.code}
 						href="{ctx.base}/investigators/{investigatorSlug(c.code)}"
 						size="h-11 w-11"
-						badge={count(c) > 1 ? `×${count(c)}` : null}
+						badge={c.count > 1 ? `×${c.count}` : null}
 					/>
 				{/each}
 			</div>
@@ -47,14 +39,14 @@
 		empty={m.investigators_fates_empty()}
 		rows={[
 			[
-				{ value: sum(killed, (c) => c.killed), label: m.investigators_fates_killed() },
-				{ value: sum(insane, (c) => c.insane), label: m.investigators_fates_insane() }
+				{ value: fates.killedTotal, label: m.investigators_fates_killed() },
+				{ value: fates.insaneTotal, label: m.investigators_fates_insane() }
 			]
 		]}
 	/>
-	{@render group(m.investigators_fates_killed(), killed, (c) => c.killed)}
-	{@render group(m.investigators_fates_insane(), insane, (c) => c.insane)}
+	{@render group(m.investigators_fates_killed(), fates.killed)}
+	{@render group(m.investigators_fates_insane(), fates.insane)}
 </div>
-{#if killed.length || insane.length}
+{#if fates.killed.length || fates.insane.length}
 	<WidgetNote>{m.investigators_fates_note()}</WidgetNote>
 {/if}

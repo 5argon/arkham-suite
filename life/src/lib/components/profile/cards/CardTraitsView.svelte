@@ -1,16 +1,17 @@
 <!-- @component The traits the decks leaned on: how often a card of each trait was included. -->
 <script lang="ts">
-	import { traitUsage, type CardRank } from '$lib/campaign/decks/card-views';
+	import type { traitUsage } from '$lib/campaign/decks/card-views';
 	import { BarList, WidgetEmpty, WidgetNote } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let {
-		ranks,
-		count = 12,
+		traits,
 		tone = null
-	}: { ranks: CardRank[]; count?: number; tone?: string | null } = $props();
-
-	const traits = $derived(traitUsage(ranks, count));
+	}: {
+		traits: ReturnType<typeof traitUsage>;
+		/** A card class whose colour fills the bars. */
+		tone?: string | null;
+	} = $props();
 </script>
 
 {#if traits.length}
@@ -25,5 +26,5 @@
 	/>
 	<WidgetNote>{m.cards_traits_note()}</WidgetNote>
 {:else}
-	<WidgetEmpty>{m.cards_none_run()}</WidgetEmpty>
+	<WidgetEmpty>{m.decks_no_lists()}</WidgetEmpty>
 {/if}

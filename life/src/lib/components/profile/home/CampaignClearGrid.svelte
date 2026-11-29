@@ -11,8 +11,12 @@
 	import { trackedTierList } from '$lib/campaign/records/tracking';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import { capitalizeFirst } from '$lib/campaign/utils/entry-text';
-	import { OutcomeFace, WidgetTable } from '$lib/components/profile/_primitives';
-	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
+	import {
+		OutcomeFace,
+		WidgetEmpty,
+		WidgetTable,
+		widgetTableCell
+	} from '$lib/components/profile/_primitives';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import { slugForFamily } from '$lib/campaign/profile/profile-slugs';
 	import CampaignBadge from '$lib/components/campaign/CampaignBadge.svelte';
@@ -118,4 +122,6 @@
 			{/each}
 		{/snippet}
 	</WidgetTable>
+{:else}
+	<WidgetEmpty>{m.home_cleargrid_empty()}</WidgetEmpty>
 {/if}

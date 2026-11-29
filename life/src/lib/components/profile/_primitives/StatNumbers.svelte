@@ -14,6 +14,8 @@ left out, and `empty` shows when nothing is left.
 		tally?: Tally;
 		/** A breakdown for a value that is not a tally total. */
 		byTier?: Record<string, number>;
+		/** What the value is out of, drawn small after it ("3 / 10"). */
+		of?: number | string;
 	}
 
 	export interface StatGroup {
@@ -31,6 +33,7 @@ left out, and `empty` shows when nothing is left.
 	import HoverTip from './HoverTip.svelte';
 	import { HoverTipState } from './hover-tip.svelte';
 	import SectionLabel from './SectionLabel.svelte';
+	import { BIG_NUMBER } from './tones';
 	import WidgetEmpty from './WidgetEmpty.svelte';
 
 	let {
@@ -62,9 +65,13 @@ left out, and `empty` shows when nothing is left.
 			)
 	);
 
-	const number = 'text-4xl leading-none font-bold text-black tabular-nums dark:text-white';
+	const number = BIG_NUMBER.lg;
 	const tip = new HoverTipState();
 </script>
+
+{#snippet outOf(s: Stat)}
+	{#if s.of != null}<span class="text-primary-400 ml-1 text-base font-normal">/ {s.of}</span>{/if}
+{/snippet}
 
 {#if groups.length}
 	<div class="space-y-4">
@@ -86,10 +93,10 @@ left out, and `empty` shows when nothing is left.
 									onmouseenter={(e) => tip.show(s.label, breakdown, e)}
 									onmouseleave={tip.hide}
 								>
-									{value}
+									{value}{@render outOf(s)}
 								</div>
 							{:else}
-								<div class={number}>{value}</div>
+								<div class={number}>{value}{@render outOf(s)}</div>
 							{/if}
 							<div class="text-primary-500 mt-1.5 text-sm">{s.label}</div>
 						</div>

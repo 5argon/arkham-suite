@@ -15,14 +15,17 @@
 	let {
 		cardUsage,
 		insightDecks,
-		totalDecks,
+		lists,
 		charismaTopDecks,
 		relicTopDecks
 	}: {
 		cardUsage: Record<CardCode, number>;
 		insightDecks: InsightDeck[];
-		totalDecks: number;
+		/** Decklists the rows are a share of. */
+		lists: number;
+		/** The decks with the most allies, most first. */
 		charismaTopDecks: DeckTopEntry[];
+		/** The decks with the most accessories, most first. */
 		relicTopDecks: DeckTopEntry[];
 	} = $props();
 
@@ -40,29 +43,26 @@
 		pred: (d) => spotlightCopies(d, s.spotlight) >= count
 	});
 
-	// Every deck can take these neutral permanents, so each row is a share of all decks.
+	// Every deck can take these neutral permanents, so each row is a share of all decklists.
 	const rows = $derived(
 		insightRows(
 			[copies(charisma, 1), copies(relic, 1), copies(charisma, 2), copies(relic, 2)],
 			insightDecks,
-			totalDecks
+			lists
 		)
 	);
-
-	const top3 = (decks: DeckTopEntry[]): DeckTopEntry[] =>
-		[...decks].sort((a, b) => b.total - a.total || b.count - a.count).slice(0, 3);
 </script>
 
 <CardSpotlightView {spotlights} {cardUsage} {rows}>
 	<DeckTopTable
 		title={m.cards_core_charisma_top()}
-		rows={top3(charismaTopDecks)}
+		rows={charismaTopDecks}
 		countLabel={charisma.name}
 		itemsLabel={m.cards_core_col_allies()}
 	/>
 	<DeckTopTable
 		title={m.cards_core_relic_top()}
-		rows={top3(relicTopDecks)}
+		rows={relicTopDecks}
 		countLabel={relic.name}
 		itemsLabel={m.cards_core_col_accessories()}
 	/>

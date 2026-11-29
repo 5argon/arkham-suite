@@ -1,3 +1,4 @@
+<!-- @component A profile's home page: links to its sections, a group's members, then the page's widgets. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { BorderedContainer, SectionSeparator, UserDisplay } from '@5argon/arkham-life-ui';

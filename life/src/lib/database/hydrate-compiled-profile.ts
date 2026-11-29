@@ -12,19 +12,16 @@ import {
 	DWL_WIN_LOST_FOREVER_KEY,
 	DWL_WIN_LOST_FOREVER_TEXT
 } from '$lib/campaign/outcomes/clear-status';
-import { cleanEntryText } from '$lib/campaign/utils/entry-text';
+import { cleanEntryText, cleanGlyphText } from '$lib/campaign/utils/entry-text';
 import { customAchievementText } from '$lib/campaign/achievements/custom-achievements';
 import { resolveProfileSettings } from '$lib/campaign/profile/profile-settings';
 import { familyScenarioMeta, familyScenarioNames } from '$lib/campaign/records/campaign-family';
+import { scenarioName } from '$lib/campaign/records/campaign-log-source';
 import { choiceLabel } from '$lib/campaign/stats/scenario-extras';
 import { scenarioDisplayName } from '$lib/campaign/stats/extra-imports';
 import type { ProfilePayload } from '$lib/profile/profile-types';
 import type { CompiledProfileFile } from './compiled-profile';
-import { cleanText } from './profile-local';
-
-function familyName(family: string): string {
-	return getCampaignLog(family)?.db.name ?? family;
-}
+import { familyName } from './record-names';
 
 function entryText(code: string, key: string): string {
 	if (key === DWL_WIN_LOST_FOREVER_KEY) return DWL_WIN_LOST_FOREVER_TEXT;
@@ -67,7 +64,7 @@ export function hydrateCompiledProfile(file: CompiledProfileFile): ProfilePayloa
 						return {
 							...a,
 							title: e?.title ?? a.id,
-							text: e ? cleanText(e.text) : a.id,
+							text: e ? cleanGlyphText(e.text) : a.id,
 							items: a.items?.map((it) => ({ ...it, label: e?.items?.[it.id] ?? it.id }))
 						};
 					})
@@ -136,7 +133,7 @@ export function hydrateCompiledProfile(file: CompiledProfileFile): ProfilePayloa
 		})),
 		standalones: p.standalones.map((s) => ({
 			...s,
-			name: getCampaignLog(s.catalogueCode)?.en.scenarioNames?.[s.scenario] ?? s.scenario
+			name: scenarioName(s.catalogueCode, s.scenario)
 		}))
 	};
 }

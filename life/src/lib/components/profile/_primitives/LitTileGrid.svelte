@@ -23,8 +23,10 @@ sharing one tooltip. Pass `tiles` (a grid or a flex row) or explicit `rows`.
 </script>
 
 <script lang="ts">
-	import { getCardImagePath, parseArkhamMarkup } from '@5argon/arkham-life-ui';
+	import { safeMarkup } from '$lib/profile/markup';
+	import { getCardImagePath } from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
+	import WidgetEmpty from './WidgetEmpty.svelte';
 
 	let {
 		tiles = null,
@@ -36,7 +38,8 @@ sharing one tooltip. Pass `tiles` (a grid or a flex row) or explicit `rows`.
 		showCount = true,
 		fit = 'cover',
 		objectTop = false,
-		markup = false
+		markup = false,
+		empty
 	}: {
 		tiles?: LitTile[] | null;
 		rows?: LitTile[][] | null;
@@ -53,6 +56,8 @@ sharing one tooltip. Pass `tiles` (a grid or a flex row) or explicit `rows`.
 		objectTop?: boolean;
 		/** Render labels and tooltip titles as Arkham markup (chaos-token glyphs). */
 		markup?: boolean;
+		/** Shown instead of the wall when `tiles` is empty. */
+		empty?: string;
 	} = $props();
 
 	let failed = $state<Record<string, boolean>>({});
@@ -93,7 +98,7 @@ sharing one tooltip. Pass `tiles` (a grid or a flex row) or explicit `rows`.
 					0
 						? ''
 						: 'opacity-40'}"
-					>{#if markup}{@html parseArkhamMarkup(label)}{:else}{label}{/if}</span
+					>{#if markup}{@html safeMarkup(label)}{:else}{label}{/if}</span
 				>
 			{/if}
 			{#if t.count > 0 && countPosition === 'corner' && showCount}
@@ -120,7 +125,7 @@ sharing one tooltip. Pass `tiles` (a grid or a flex row) or explicit `rows`.
 				class="line-clamp-2 w-full text-center text-[0.7rem] leading-tight break-words {t.count > 0
 					? 'text-black dark:text-white'
 					: 'text-primary-400'}"
-				>{#if markup}{@html parseArkhamMarkup(label)}{:else}{label}{/if}</span
+				>{#if markup}{@html safeMarkup(label)}{:else}{label}{/if}</span
 			>
 		{/if}
 		{#if countPosition === 'below' && showCount}
@@ -143,6 +148,8 @@ sharing one tooltip. Pass `tiles` (a grid or a flex row) or explicit `rows`.
 			</div>
 		{/each}
 	</div>
+{:else if tiles && empty && !tiles.length}
+	<WidgetEmpty>{empty}</WidgetEmpty>
 {:else if tiles}
 	<div class="@container">
 		{#if layout === 'flex'}

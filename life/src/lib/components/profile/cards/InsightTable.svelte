@@ -29,9 +29,7 @@
 			class="{widgetTableCell} text-secondary-700 dark:text-secondary-300 w-40 text-right whitespace-nowrap tabular-nums"
 		>
 			<span class="font-semibold">{r.count}</span>
-			{#if r.total === undefined}
-				<span class="text-xs opacity-70">{m.cards_insight_decks({ count: r.count })}</span>
-			{:else if r.showTotal}
+			{#if r.showTotal}
 				<span class="text-xs opacity-70">
 					/{r.total}
 					{m.cards_insight_decks({ count: r.total })} ({pct(r.count, r.total)})

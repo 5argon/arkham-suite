@@ -3,14 +3,16 @@
 	import type { ClassAffinity } from '$lib/campaign/decks/investigator-views';
 	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
+	import { recordText } from '$lib/campaign/decks/play-record';
 	import {
 		BarList,
 		InvestigatorPortrait,
+		PANEL,
+		SectionLabel,
 		WidgetEmpty,
 		classTone
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
-	import { recordText } from './record-text';
 
 	let {
 		classes,
@@ -62,10 +64,12 @@
 {#snippet links(c: ClassAffinity)}
 	<p class="flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold">
 		<a href="{ctx.base}/investigators/{c.cls}" class="{classTone(c.cls).text} hover:underline">
-			{m.investigators_affinity_link_investigators({ cls: className(c) })} →
+			{m.framework_link_to({
+				label: m.investigators_affinity_link_investigators({ cls: className(c) })
+			})}
 		</a>
 		<a href="{ctx.base}/cards/{c.cls}" class="{classTone(c.cls).text} hover:underline">
-			{m.investigators_affinity_link_cards({ cls: className(c) })} →
+			{m.framework_link_to({ label: m.investigators_affinity_link_cards({ cls: className(c) }) })}
 		</a>
 	</p>
 {/snippet}
@@ -84,24 +88,14 @@
 
 {#snippet row(c: ClassAffinity, isMain: boolean)}
 	{@const tone = classTone(c.cls)}
-	<div
-		class="{tone.stripe} {isMain
-			? tone.tint
-			: ''} border-primary-200 dark:border-primary-700 rounded-lg border border-l-4 {isMain
-			? 'p-4'
-			: 'p-3'}"
-	>
+	<div class="{PANEL} {tone.stripe} {isMain ? tone.tint : ''} border-l-4 {isMain ? 'p-4' : 'p-3'}">
 		<div
 			class="grid grid-cols-1 items-center gap-x-8 gap-y-3 @2xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
 		>
 			<div class="space-y-2">
 				<div>
 					{#if isMain && lead}
-						<p
-							class="text-primary-600 dark:text-primary-300 text-xs font-semibold tracking-wide uppercase"
-						>
-							{m.investigators_affinity_main()}
-						</p>
+						<SectionLabel>{m.investigators_affinity_main()}</SectionLabel>
 					{/if}
 					<p class="{tone.text} {isMain ? 'text-3xl' : 'text-xl'} leading-tight font-bold">
 						{className(c)}

@@ -8,8 +8,7 @@ import {
 	getCampaignLog,
 	standaloneScenarios
 } from '@5argon/arkham-campaign-data';
-import type { CardCode, DecodedMeta, Product } from '@5argon/arkham-kohaku';
-import { card as cardUtils, decodeMeta } from '@5argon/arkham-kohaku';
+import type { CardCode, Product } from '@5argon/arkham-kohaku';
 import {
 	toRecordedState,
 	scenarioXpFromLogs,
@@ -34,8 +33,7 @@ import type { CampaignRecord } from '$lib/campaign/records/campaign-record';
 import {
 	buildFullClearGrid,
 	buildWinLossRecord,
-	buildEndings,
-	playClearState
+	buildEndings
 } from '$lib/campaign/outcomes/clear-status';
 import { filterTrackedRecords, groupTracked, tierTracked } from '$lib/campaign/records/tracking';
 import { buildCollections } from '$lib/campaign/stats/collections';
@@ -49,22 +47,31 @@ import type { StandaloneEntry } from '$lib/campaign/records/recorded-state';
 import { standaloneResolvedEntries } from '$lib/campaign/outcomes/standalone-logs';
 import { buildTraumaTally, attributeTraumaInvestigators } from '$lib/campaign/outcomes/trauma';
 import { buildBespoke } from '$lib/campaign/campaigns/registry';
+import { cardClasses } from '$lib/campaign/decks/card-identity';
 import { deckCareerAccumulator } from '$lib/campaign/decks/deck-career';
 import { buildDeckHistory } from '$lib/campaign/decks/deck-history';
-import { parseDeckVersions, type DeckVersionSlots } from '$lib/campaign/decks/deck-versions';
+import { parseDeckVersions } from '$lib/campaign/decks/deck-versions';
+import {
+	chainFootprint,
+	customizableAccumulator,
+	eligibilityAccumulator,
+	spotlightAccumulator
+} from '$lib/campaign/decks/insight-scan';
 import { buildPlayOutcomes } from '$lib/campaign/outcomes/play-outcomes';
 import { buildRewards } from '$lib/campaign/rewards/rewards';
 import { standaloneKey } from '$lib/campaign/standalones/define';
 import { buildStandaloneBespoke } from '$lib/campaign/standalones/registry';
 import { isCoreOnlyCampaign } from '$lib/campaign/utils/deck-purity';
 import { familyOf } from '$lib/campaign/records/campaign-family';
+import { tierOf } from '$lib/campaign/records/play';
 import { applyTskTierResolutionInference } from '$lib/campaign/campaigns/tsk/rules';
 import {
 	buildSpecialInteractions,
 	resolveSpecialInteractions,
 	type CardLookup
 } from '$lib/campaign/outcomes/special-interactions';
-import { cardsByCode, createCardResolver, getAllCards } from '$lib/card-data';
+import { cardXpByCode, getAllCards } from '$lib/card-data';
+import { cleanGlyphText } from '$lib/campaign/utils/entry-text';
 import {
 	buildCoverage,
 	evaluateCustomAchievements
@@ -76,24 +83,13 @@ import {
 	type ProfileSettings
 } from '$lib/campaign/profile/profile-settings';
 import {
-	accessorySlotCodeSet,
-	allySlotCodeSet,
-	canonInvestigatorCode,
-	charismaRelicCards,
 	coreCantripCards,
-	customizableOptionXp,
-	foldCanonUsage,
 	insightTrackedCodeSet,
-	specialistCodeSet,
-	viciousBlowDeductionEligibility
+	specialistCodeSet
 } from '$lib/campaign/utils/card-filters';
 import type {
 	CalendarEntry,
-	InvestigatorStat,
 	ProfileAchievementsData,
-	CustomizableUsage,
-	DeckTopEntry,
-	EligibilityInsight,
 	InsightDeck,
 	ProfileCampaign,
 	ProfilePayload,
@@ -102,7 +98,7 @@ import type {
 	CardsSegment,
 	ProfileSubject,
 	ProfileSummary,
-	UsedOnceEntry,
+	UsedOnceContext,
 	UsedOnceMap
 } from '$lib/profile/profile-types';
 import {
@@ -111,40 +107,11 @@ import {
 	findPlayGroup,
 	resolvePlayerCount,
 	type CampaignRecord as DocCampaign,
-	type DatabaseDocument,
-	type DeckRecord
+	type DatabaseDocument
 } from './document';
 import { ACCOUNT_SUBJECT } from './profile-cache';
-
-/** The one deck behind a card used exactly once. */
-type UsedOnceContext = Pick<UsedOnceEntry, 'investigator' | 'campaignId'>;
-
-/** Strips HTML emphasis and card links but keeps `[token]` icon markers (rendered as glyphs).
- *  The compiled-profile hydrator re-cleans achievement text with it. */
-export function cleanText(t: string): string {
-	return t
-		.replace(/<\/?[ib]>/g, '')
-		.replace(/\[\[([^\]]+)\]\]/g, '$1')
-		.replace(/#name#/g, 'them')
-		.replace(/\s+/g, ' ')
-		.trim();
-}
-
-/** Investigator version label (faction/size/option selections). */
-function optionSignature(inv: {
-	factionSelected: string | null;
-	faction1: string | null;
-	faction2: string | null;
-	optionSelected: string | null;
-	deckSizeSelected: number | null;
-}): string {
-	const parts: string[] = [];
-	if (inv.factionSelected) parts.push(inv.factionSelected);
-	if (inv.faction1 && inv.faction2) parts.push(`${inv.faction1}/${inv.faction2}`);
-	if (inv.optionSelected) parts.push(inv.optionSelected);
-	if (inv.deckSizeSelected) parts.push(`${inv.deckSizeSelected} cards`);
-	return parts.join(' · ');
-}
+import { recordClearState } from './record-clear-state';
+import { familyName } from './record-names';
 
 // ─── Subject resolution + filtering ──────────────────────────────────────────
 
@@ -249,11 +216,11 @@ function recordFor(
 	};
 }
 
-/** The subject's campaigns with a known campaign-data log. */
+/** The subject's finished campaigns with a known campaign-data log; a draft feeds no statistic. */
 function subjectRecords(doc: DatabaseDocument, uids: Set<string> | null): CampaignRecord[] {
 	const records: CampaignRecord[] = [];
 	for (const c of doc.campaigns) {
-		if (!campaignInSubject(c, uids)) continue;
+		if (c.draft || !campaignInSubject(c, uids)) continue;
 		const log = getCampaignLog(c.campaignCode);
 		if (!log) continue;
 		records.push(recordFor(c, log, uids));
@@ -302,7 +269,7 @@ function insertedSideStories(
 			.map((s) => ({
 				play: {
 					scenario: s.standalone,
-					tier: host.recorded.difficulty ?? 'standard',
+					tier: tierOf(host),
 					date: host.finishDate ?? null,
 					resolution: s.resolution ?? null,
 					victoryDisplay: s.victoryDisplay ?? null,
@@ -320,13 +287,13 @@ function buildAchievementsData(records: CampaignRecord[]): ProfileAchievementsDa
 	const families: ProfileFamily[] = [...byFamily.entries()]
 		.map(([family, list]) => ({
 			family,
-			name: getCampaignLog(family)?.db.name ?? family,
+			name: familyName(family),
 			earned: list.filter((e) => e.earned).length,
 			total: list.length,
 			achievements: list.map((e) => ({
 				id: e.def.id,
 				title: e.en.title,
-				text: cleanText(e.en.text),
+				text: cleanGlyphText(e.en.text),
 				earned: e.earned,
 				inferred: achievementInferScope(e.def) !== 'manual',
 				earnCount: e.earnCount,
@@ -395,8 +362,6 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 			!groupTracked(c.campaignCode, trackedGroups)
 		)
 			continue;
-		const localLogs = toLocalLogs(c);
-		const recorded = toRecordedState(log, localLogs, { difficulty: c.difficulty });
 		const finish = c.finishDate ?? null;
 		const start = c.startDate ?? null;
 		calendar.push({
@@ -407,7 +372,7 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 			difficulty: c.difficulty,
 			date: finish ?? start,
 			dateKind: finish !== null ? 'finish' : start !== null ? 'start' : null,
-			state: playClearState(log, recorded, scenarioChoicesFromLogs(localLogs))
+			state: recordClearState(c).state
 		});
 	}
 	calendar.sort((a, b) => (a.date ?? Infinity) - (b.date ?? Infinity));
@@ -432,7 +397,9 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 	const trueSoloRecords = soloRecords.filter((r) => !r.multiHanded);
 	const clearGrid = (recs: CampaignRecord[]) =>
 		buildFullClearGrid(recs, ownedProducts, trackedGroups, mergeReturnTo, hideReturnTo);
-	const subjectStandalones = doc.standalones.filter((s) => campaignInSubject(s, scope.uids));
+	const subjectStandalones = doc.standalones.filter(
+		(s) => !s.draft && campaignInSubject(s, scope.uids)
+	);
 	const inserted = insertedSideStories(doc, records);
 	const standalonePlays = [
 		...subjectStandalones.flatMap((s) => {
@@ -458,7 +425,7 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 		// Standalone Archives are not tier/group filtered; side stories follow their campaign's.
 		standalones: buildStandaloneArchives(
 			subjectStandalones,
-			new Map(getAllCards().map((c) => [c.code, c.xp ?? 0])),
+			cardXpByCode(),
 			inserted.map((i) => i.play)
 		),
 		standaloneBespoke: buildStandaloneBespoke(standalonePlays),
@@ -475,263 +442,17 @@ let cardLookupCache: CardLookup | null = null;
 function cardClassTraitLookup(): CardLookup {
 	if (!cardLookupCache) {
 		const byCode = new Map<string, { factions: string[]; traits: string[] }>();
-		for (const c of getAllCards()) {
-			const factions: string[] = [];
-			if (c.cardClass?.class1) factions.push(String(c.cardClass.class1));
-			if (c.cardClass?.class2) factions.push(String(c.cardClass.class2));
-			byCode.set(c.code, { factions, traits: c.traits ?? [] });
-		}
+		for (const c of getAllCards())
+			byCode.set(c.code, { factions: c.cardClass ? cardClasses(c) : [], traits: c.traits ?? [] });
 		cardLookupCache = (code) => byCode.get(code);
 	}
 	return cardLookupCache;
 }
 
-/** What a deck chain put in play across all its versions. */
-interface ChainFootprint {
-	inPlay: Set<CardCode>;
-	/** The highest-`sequenceIndex` version's codes. */
-	finalCodes: Set<CardCode>;
-	/** Max copies of each spotlight-tracked card in any version. */
-	insightSlots: Record<CardCode, number>;
-	/** Most distinct core cantrips in a single version. */
-	cantripMax: number;
-	/** The last version's deck meta (faction selections etc.). */
-	meta: string | undefined;
-}
-
-function chainFootprint(
-	versions: DeckVersionSlots[],
-	insightCodes: Set<CardCode>,
-	cantripGroups: CardCode[][]
-): ChainFootprint {
-	const fp: ChainFootprint = {
-		inPlay: new Set(),
-		finalCodes: new Set(),
-		insightSlots: {},
-		cantripMax: 0,
-		meta: undefined
-	};
-	let finalSeq = -1;
-	for (const v of versions) {
-		if (v.meta) fp.meta = v.meta;
-		const codes = new Set<CardCode>();
-		for (const [code, qty] of v.entries) {
-			fp.inPlay.add(code);
-			codes.add(code);
-			if (insightCodes.has(code)) fp.insightSlots[code] = Math.max(fp.insightSlots[code] ?? 0, qty);
-		}
-		if (v.sequenceIndex >= finalSeq) {
-			finalSeq = v.sequenceIndex;
-			fp.finalCodes = codes;
-		}
-		const cantrips = cantripGroups.filter((group) => group.some((c) => codes.has(c))).length;
-		fp.cantripMax = Math.max(fp.cantripMax, cantrips);
-	}
-	return fp;
-}
-
-/** Up to three distinct investigators kept per bucket. */
-function addCapped(set: Set<CardCode>, code: CardCode): void {
-	if (set.size < 3) set.add(code);
-}
-
-/**
- * Vicious Blow & Deduction: could each deck's investigator+meta include the card, did it run any
- * printing, and did its final version drop every printing (removed rather than upgraded)?
- */
-function eligibilityAccumulator() {
-	const cardByCode = cardsByCode();
-	const resolver = createCardResolver();
-	const targets = viciousBlowDeductionEligibility().map((t) => ({
-		id: t.id,
-		cards: t.eligibilityCodes
-			.map((code) => cardByCode.get(code))
-			.filter((cd): cd is NonNullable<typeof cd> => !!cd),
-		usedCodes: t.usedCodes,
-		canUse: 0,
-		used: 0,
-		usedInvestigators: new Set<CardCode>(),
-		notUsed: 0,
-		notUsedInvestigators: new Set<CardCode>(),
-		removed: 0,
-		removedInvestigators: new Set<CardCode>(),
-		neverRemovedInvestigators: new Set<CardCode>()
-	}));
-	return {
-		add(investigatorCode: CardCode, chain: ChainFootprint): void {
-			const investigatorCard = cardByCode.get(investigatorCode);
-			if (!targets.length || !investigatorCard) return;
-			let meta: DecodedMeta = {};
-			try {
-				if (chain.meta) meta = decodeMeta(chain.meta, resolver);
-			} catch {
-				meta = {};
-			}
-			const inv = canonInvestigatorCode(investigatorCode);
-			for (const t of targets) {
-				if (!t.cards.some((cd) => cardUtils.canUse(investigatorCard, meta, cd))) continue;
-				t.canUse++;
-				if (!t.usedCodes.some((code) => chain.inPlay.has(code))) {
-					t.notUsed++;
-					addCapped(t.notUsedInvestigators, inv);
-					continue;
-				}
-				t.used++;
-				addCapped(t.usedInvestigators, inv);
-				if (t.usedCodes.some((code) => chain.finalCodes.has(code))) {
-					addCapped(t.neverRemovedInvestigators, inv);
-				} else {
-					t.removed++;
-					addCapped(t.removedInvestigators, inv);
-				}
-			}
-		},
-		result(): Record<string, EligibilityInsight> {
-			const out: Record<string, EligibilityInsight> = {};
-			for (const t of targets) {
-				out[t.id] = {
-					canUse: t.canUse,
-					used: t.used,
-					usedInvestigators: [...t.usedInvestigators],
-					notUsed: t.notUsed,
-					notUsedInvestigators: [...t.notUsedInvestigators],
-					removed: t.removed,
-					removedInvestigators: [...t.removedInvestigators],
-					neverRemovedInvestigators: [...t.neverRemovedInvestigators]
-				};
-			}
-			return out;
-		}
-	};
-}
-
-/** Charisma → allies and Relic Hunter → accessories: each deck's best-slotted version. */
-function spotlightAccumulator() {
-	const sets = charismaRelicCards();
-	const categories = [
-		{
-			trigger: sets.find((s) => s.name === 'Charisma')?.codes ?? [],
-			slot: allySlotCodeSet(),
-			top: [] as DeckTopEntry[]
-		},
-		{
-			trigger: sets.find((s) => s.name === 'Relic Hunter')?.codes ?? [],
-			slot: accessorySlotCodeSet(),
-			top: [] as DeckTopEntry[]
-		}
-	];
-	return {
-		add(investigatorCode: CardCode, versions: DeckVersionSlots[]): void {
-			for (const cat of categories) {
-				let best: { total: number; count: number; cards: Record<CardCode, number> } | null = null;
-				for (const v of versions) {
-					const qty: Record<CardCode, number> = {};
-					for (const [code, n] of v.entries) qty[code] = (qty[code] ?? 0) + n;
-					const count = Math.max(0, ...cat.trigger.map((c) => qty[c] ?? 0));
-					if (count < 1) continue;
-					let total = 0;
-					const cards: Record<CardCode, number> = {};
-					for (const [code, n] of Object.entries(qty)) {
-						if (!cat.slot.has(code)) continue;
-						cards[code] = n;
-						total += n;
-					}
-					if (!best || total > best.total) best = { total, count, cards };
-				}
-				if (best) {
-					cat.top.push({
-						inv: investigatorCode,
-						count: best.count,
-						total: best.total,
-						cards: Object.entries(best.cards).map(([code, qty]) => ({ code, qty }))
-					});
-				}
-			}
-		},
-		charismaTopDecks: categories[0].top,
-		relicTopDecks: categories[1].top
-	};
-}
-
-/**
- * Customizable cards: each deck's max-ticked state per card (level 0 when included but never
- * customized), and per option its activation count plus the three most recent investigators.
- */
-function customizableAccumulator() {
-	const optionXp = customizableOptionXp();
-	const usage: CustomizableUsage = {};
-	/** `${code}#${optionIndex}` → each activation's investigator and campaign date. */
-	const events = new Map<string, { inv: CardCode; date: number }[]>();
-	return {
-		add(
-			investigatorCode: CardCode,
-			versions: DeckVersionSlots[],
-			inPlay: Set<CardCode>,
-			date: number
-		): void {
-			const maxTicked = new Map<CardCode, { total: number; opts: Record<number, number> }>();
-			for (const v of versions) {
-				let meta: Record<string, unknown> | null = null;
-				try {
-					meta = v.meta ? (JSON.parse(v.meta) as Record<string, unknown>) : null;
-				} catch {
-					meta = null;
-				}
-				for (const [key, value] of Object.entries(meta ?? {})) {
-					if (!key.startsWith('cus_') || typeof value !== 'string') continue;
-					const code = key.slice(4);
-					if (!optionXp[code]) continue;
-					const opts: Record<number, number> = {};
-					let total = 0;
-					for (const seg of value.split(',')) {
-						const [idx, checked] = seg.split('|').map((x) => parseInt(x, 10));
-						if (Number.isFinite(idx) && Number.isFinite(checked) && checked > 0) {
-							opts[idx] = checked;
-							total += checked;
-						}
-					}
-					const prev = maxTicked.get(code);
-					if (!prev || total > prev.total) maxTicked.set(code, { total, opts });
-				}
-			}
-			for (const code of inPlay) {
-				const xp = optionXp[code];
-				if (!xp) continue;
-				const u = (usage[code] ??= { levels: {}, options: {} });
-				const ticked = maxTicked.get(code);
-				const level = ticked ? Math.ceil(ticked.total / 2) : 0;
-				u.levels[level] = (u.levels[level] ?? 0) + 1;
-				for (const [idx, checked] of Object.entries(ticked?.opts ?? {})) {
-					if (checked < (xp[Number(idx)] ?? Infinity)) continue;
-					const key = `${code}#${idx}`;
-					const list = events.get(key) ?? [];
-					list.push({ inv: investigatorCode, date });
-					events.set(key, list);
-				}
-			}
-		},
-		result(): CustomizableUsage {
-			for (const [key, list] of events) {
-				const hash = key.indexOf('#');
-				const u = usage[key.slice(0, hash)];
-				if (!u) continue;
-				list.sort((a, b) => b.date - a.date);
-				const recent = [...new Set(list.map((e) => e.inv))].slice(0, 3);
-				u.options[key.slice(hash + 1)] = { count: list.length, recent };
-			}
-			return usage;
-		}
-	};
-}
-
-/** Player-card usage and investigator stats from the subject's non-draft decks. */
+/** Everything read from the subject's non-draft decks. */
 function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): CardsSegment {
 	const cardUsage: Record<CardCode, number> = {};
-	const playedInPlay = new Set<CardCode>();
-	const invMap = new Map<CardCode, { count: number; options: Set<string> }>();
 	const investigatorsByCampaign: Record<string, CardCode[]> = {};
-	/** The last deck that counted each code; kept only where the final count is 1. */
-	const lastCtx = new Map<CardCode, UsedOnceContext>();
 	const specialistCodes = specialistCodeSet();
 	const specialistInv = new Map<CardCode, Set<CardCode>>();
 	const insightCodes = insightTrackedCodeSet();
@@ -741,7 +462,6 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 	const spotlight = spotlightAccumulator();
 	const customizable = customizableAccumulator();
 	const career = deckCareerAccumulator();
-	let totalDecks = 0;
 
 	const standaloneIds = new Set(doc.standalones.map((s) => s.id));
 	// A card played is a card played: standalone decks count too. A used-once context that
@@ -752,7 +472,6 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 		if (campaignInvs.length) investigatorsByCampaign[c.id] = campaignInvs;
 		for (const deck of c.decks) {
 			if (!deckInSubject(deck.ownerUid, uids)) continue;
-			totalDecks++;
 			const inv = deck.investigator.investigatorCode;
 			const versions = parseDeckVersions(deck);
 			const chain = chainFootprint(versions, insightCodes, cantripGroups);
@@ -760,16 +479,14 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 				insightDecks.push({ inv, slots: chain.insightSlots, cantripMax: chain.cantripMax });
 			}
 			for (const code of chain.inPlay) {
-				playedInPlay.add(code);
 				cardUsage[code] = (cardUsage[code] ?? 0) + 1;
-				lastCtx.set(code, { investigator: inv, campaignId: c.id });
 				if (specialistCodes.has(code)) {
 					const users = specialistInv.get(code) ?? new Set<CardCode>();
 					users.add(inv);
 					specialistInv.set(code, users);
 				}
 			}
-			eligibility.add(inv, chain);
+			eligibility.add(deck.investigator, chain);
 			spotlight.add(inv, versions);
 			customizable.add(inv, versions, chain.inPlay, c.finishDate ?? c.startDate ?? 0);
 			career.add({
@@ -782,34 +499,19 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 					.filter((other) => other !== deck)
 					.map((other) => other.investigator.investigatorCode)
 			});
-
-			const stat = invMap.get(inv) ?? { count: 0, options: new Set<string>() };
-			stat.count++;
-			const sig = optionSignature(deck.investigator);
-			if (sig) stat.options.add(sig);
-			invMap.set(inv, stat);
 		}
 	}
 
-	const investigators: InvestigatorStat[] = [...invMap.entries()]
-		.map(([code, e]) => ({ code, count: e.count, options: [...e.options].sort() }))
-		.sort((a, b) => b.count - a.count);
-	const usedOnceRaw: Record<CardCode, UsedOnceContext> = {};
-	for (const [code, ctx] of lastCtx) if (cardUsage[code] === 1) usedOnceRaw[code] = ctx;
 	const specialistUsage: Record<CardCode, CardCode[]> = {};
 	for (const [code, users] of specialistInv) specialistUsage[code] = [...users].sort();
 	return {
 		cardUsage,
-		investigators,
-		playedCardCodes: [...playedInPlay],
 		investigatorsByCampaign,
-		usedOnceRaw,
 		specialistUsage,
 		insightDecks,
 		eligibilityInsights: eligibility.result(),
-		totalDecks,
-		charismaTopDecks: spotlight.charismaTopDecks,
-		relicTopDecks: spotlight.relicTopDecks,
+		charismaTopDecks: spotlight.charismaTopDecks(),
+		relicTopDecks: spotlight.relicTopDecks(),
 		customizableUsage: customizable.result(),
 		...career.result()
 	};
@@ -870,6 +572,48 @@ function metaSig(doc: DatabaseDocument, scope: ProfileScope): string {
 	return hashString(parts.join('¶'));
 }
 
+/** Everything `recordFor` reads from a campaign or standalone record. */
+function recordToken(c: DocCampaign): string {
+	const manual = c.manualAchievements
+		.map((a) => `${a.achievementId}/${a.itemId ?? ''}`)
+		.sort()
+		.join(',');
+	const linked = (c.linkedLog ?? [])
+		.map((e) => e.key)
+		.sort()
+		.join(',');
+	const participants = c.participants
+		.map((p) => p.uid)
+		.sort()
+		.join(',');
+	// The Core-Set purist feat reads every version of every deck.
+	const decks = c.decks
+		.map((d) =>
+			[
+				d.ownerUid ?? '',
+				d.investigator.investigatorCode,
+				d.investigator.alternateFrontCode ?? '',
+				d.investigator.alternateBackCode ?? '',
+				d.versions.map((v) => v.ahdbJson).join('~')
+			].join(':')
+		)
+		.join('|');
+	return [
+		c.id,
+		c.campaignCode,
+		c.difficulty,
+		c.draft,
+		c.playerCount ?? 'auto',
+		c.multiHanded ?? false,
+		c.finishDate ?? '',
+		participants,
+		linked,
+		decks,
+		logsToken(c),
+		manual
+	].join('§');
+}
+
 function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 	const { uids, ownedProducts, trackedGroups, trackedTiers, mergeReturnTo, hideReturnTo } = scope;
 	const parts: string[] = [
@@ -880,40 +624,11 @@ function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 	];
 	for (const c of doc.campaigns) {
 		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, uids)) continue;
-		const manual = c.manualAchievements
-			.map((a) => `${a.achievementId}/${a.itemId ?? ''}`)
-			.sort()
-			.join(',');
-		// Everything `recordFor` reads.
-		const linked = (c.linkedLog ?? [])
-			.map((e) => e.key)
-			.sort()
-			.join(',');
-		const decks = c.decks
-			.map((d) => `${d.ownerUid ?? ''}:${d.investigator.investigatorCode}`)
-			.join(',');
-		parts.push(
-			[
-				c.id,
-				c.campaignCode,
-				c.difficulty,
-				c.playerCount ?? 'auto',
-				c.multiHanded ?? false,
-				c.finishDate ?? '',
-				linked,
-				decks,
-				logsToken(c),
-				manual
-			].join('§')
-		);
+		parts.push(recordToken(c));
 	}
-	// The standalone aggregate reads their logs and decks (XP-range tier).
 	for (const s of doc.standalones) {
 		if (!campaignInSubject(s, uids)) continue;
-		const decks = s.decks.map((d) => d.versions.map((v) => v.ahdbJson).join('~')).join('|');
-		parts.push(
-			['SA', s.id, s.scenario, s.campaignCode, s.difficulty, logsToken(s), decks].join('§')
-		);
+		parts.push(['SA', s.scenario, s.source, recordToken(s)].join('§'));
 	}
 	return hashString(parts.join('¶'));
 }
@@ -1004,24 +719,18 @@ export function buildSubjectIdentity(doc: DatabaseDocument, key: string): Profil
 	return { kind: 'unknown', uid: key, name: 'Unknown profile', iconCardCode: null, members: [] };
 }
 
-/**
- * Canon-fold the used-once candidates (a card used once via the old Core Set and once via its
- * Revised twin was not used once) and join each survivor with its campaign.
- */
+/** Joins each card used once with the campaign of its one deck; a deck of a campaign that is not
+ *  listed (or of a Standalone Archive) is left out. */
 function resolveUsedOnce(
 	raw: Record<CardCode, UsedOnceContext>,
-	cardUsage: Record<CardCode, number>,
 	campaigns: ProfileCampaign[]
 ): UsedOnceMap {
-	const canonUsage = foldCanonUsage(cardUsage);
 	const byId = new Map(campaigns.map((c) => [c.id, c]));
 	const out: UsedOnceMap = {};
-	for (const [rawCode, ctx] of Object.entries(raw)) {
-		const canon = cardUtils.coreToRcore(rawCode);
-		if (canonUsage[canon] !== 1) continue;
+	for (const [code, ctx] of Object.entries(raw)) {
 		const camp = byId.get(ctx.campaignId);
 		if (!camp) continue;
-		out[canon] = {
+		out[code] = {
 			investigator: ctx.investigator,
 			campaignId: ctx.campaignId,
 			campaignCode: camp.campaignCode,
@@ -1034,7 +743,11 @@ function resolveUsedOnce(
 }
 
 /** Lifetime headline totals; spans the logs and cards segments, so it is summed at assembly. */
-function buildProfileSummary(logs: LogsSegment, cards: CardsSegment): ProfileSummary {
+function buildProfileSummary(
+	logs: LogsSegment,
+	cards: CardsSegment,
+	investigatorsPlayed: number
+): ProfileSummary {
 	const wl = logs.winLossRecord;
 	const owned = logs.clearGrid.filter((r) => r.owned);
 	const clearedByTier: Record<string, number> = {};
@@ -1051,8 +764,8 @@ function buildProfileSummary(logs: LogsSegment, cards: CardsSegment): ProfileSum
 		campaignsClearedByTier: clearedByTier,
 		achievementsEarned: logs.achievements.families.reduce((n, f) => n + f.earned, 0),
 		achievementsTotal: logs.achievements.families.reduce((n, f) => n + f.total, 0),
-		investigatorsPlayed: cards.investigators.length,
-		cardsPlayed: cards.playedCardCodes.length,
+		investigatorsPlayed,
+		cardsPlayed: Object.keys(cards.cardStats).length,
 		standalonePlays: logs.standaloneUsage.reduce((n, r) => n + r.totalPlays, 0)
 	};
 }
@@ -1067,20 +780,21 @@ export function assemblePayload(
 	const { investigatorsByCampaign, usedOnceRaw, decks, investigatorDecks, ...cards } = seg.cards;
 	const { playDates, ...meta } = seg.meta;
 	const { playOutcomes, ...logs } = seg.logs;
+	const history = buildDeckHistory({
+		decks,
+		investigatorDecks,
+		campaigns: seg.meta.campaigns,
+		playDates,
+		playOutcomes,
+		traumaEvents: seg.logs.traumaTally.events
+	});
 	return {
 		...meta,
 		...logs,
 		...cards,
-		...buildDeckHistory({
-			decks,
-			investigatorDecks,
-			campaigns: seg.meta.campaigns,
-			playDates,
-			playOutcomes,
-			traumaEvents: seg.logs.traumaTally.events
-		}),
+		...history,
 		subject,
-		summary: buildProfileSummary(seg.logs, seg.cards),
+		summary: buildProfileSummary(seg.logs, seg.cards, history.investigatorCareers.length),
 		traumaTally: {
 			...seg.logs.traumaTally,
 			perInvestigator: attributeTraumaInvestigators(
@@ -1093,7 +807,7 @@ export function assemblePayload(
 			investigatorsByCampaign,
 			cardClassTraitLookup()
 		),
-		usedOnce: resolveUsedOnce(usedOnceRaw, seg.cards.cardUsage, seg.meta.campaigns),
+		usedOnce: resolveUsedOnce(usedOnceRaw, seg.meta.campaigns),
 		settings
 	};
 }

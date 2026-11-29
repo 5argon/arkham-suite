@@ -1,6 +1,8 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"home_calendar_undated": "Undated",
+	"home_calendar_empty": "No dated campaigns yet.",
+	"home_cleargrid_empty": "No owned campaigns to show.",
 	"home_calendar_state_win": "Win",
 	"home_calendar_state_loss": "Loss",
 	"home_calendar_state_special": "Special",

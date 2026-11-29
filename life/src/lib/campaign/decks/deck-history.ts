@@ -1,7 +1,7 @@
 /** Joins the deck ledger with each deck's campaign (date, listing, outcome, fate) and sums it per
  *  investigator, per class and over the whole career. Runs at payload assembly, since it spans all
  *  three segments. */
-import { CardClass, type CardCode } from '@5argon/arkham-kohaku';
+import type { CardCode } from '@5argon/arkham-kohaku';
 import type { TraumaEvent } from '$lib/campaign/outcomes/trauma';
 import type {
 	ArchetypeCount,
@@ -10,6 +10,7 @@ import type {
 	DeckCareer,
 	DeckEntry,
 	DeckHistoryEntry,
+	DeckOptions,
 	DeckSums,
 	InvestigatorCareer,
 	InvestigatorDecks,
@@ -17,15 +18,12 @@ import type {
 	PlayRecord,
 	ProfileCampaign
 } from '$lib/profile/profile-types';
-import { bumpTally, emptyTally } from '../utils/tally';
+import { bumpTally } from '../utils/tally';
 import { DECK_ARCHETYPES } from './archetypes';
-import { sumDeckTotals } from './deck-career';
-
-const CLASS_ORDER: string[] = Object.values(CardClass);
-
-export function emptyPlayRecord(): PlayRecord {
-	return { plays: emptyTally(), wins: emptyTally(), special: 0, losses: 0 };
-}
+import { PLAYER_CLASSES } from './card-identity';
+import { bump, topCounts } from './counts';
+import { sumDeckTotals } from './deck-totals';
+import { emptyPlayRecord } from './play-record';
 
 function recordOf(decks: DeckHistoryEntry[]): PlayRecord {
 	const r = emptyPlayRecord();
@@ -39,9 +37,26 @@ function recordOf(decks: DeckHistoryEntry[]): PlayRecord {
 	return r;
 }
 
-/** Wins as a whole percentage of the plays with a recorded ending; null when there are none. */
-export function winRate(r: PlayRecord): number | null {
-	return r.plays.total ? Math.round((r.wins.total / r.plays.total) * 100) : null;
+function groupBy<T, K>(items: T[], key: (item: T) => K): Map<K, T[]> {
+	const out = new Map<K, T[]>();
+	for (const item of items) {
+		const k = key(item);
+		const list = out.get(k);
+		if (list) list.push(item);
+		else out.set(k, [item]);
+	}
+	return out;
+}
+
+/** The class each investigator is counted under: the one most of their decks were printed in
+ *  (Carolyn Fern and Agatha Crane have a printing in two). The first deck's class wins a tie. */
+function careerClasses(decks: DeckEntry[]): Map<CardCode, string> {
+	return new Map(
+		[...groupBy(decks, (d) => d.investigator)].map(([code, own]) => [
+			code,
+			[...groupBy(own, (d) => d.cls)].sort((a, b) => b[1].length - a[1].length)[0][0]
+		])
+	);
 }
 
 function joinDecks(
@@ -58,38 +73,37 @@ function joinDecks(
 		if (e.allKilled) fates.set(e.campaignId, 'killed');
 		else if (e.allInsane && !fates.has(e.campaignId)) fates.set(e.campaignId, 'insane');
 	}
-	return decks
-		.map((d): DeckHistoryEntry => {
-			const c = listed.get(d.campaignId);
-			const outcome = outcomes[d.campaignId];
-			return {
-				...d,
-				date: playDates[d.campaignId] ?? null,
-				campaign: c
-					? {
-							title: c.title,
-							code: c.campaignCode,
-							difficulty: c.difficulty,
-							playerCount: c.playerCount
-						}
-					: null,
-				outcome: outcome?.state ?? null,
-				tier: outcome?.state ? outcome.tier : null,
-				fate: fates.get(d.campaignId) ?? null
-			};
-		})
+	const newestFirst = decks
+		.map((d) => ({ d, date: playDates[d.campaignId] ?? null }))
 		.sort((a, b) => (b.date ?? 0) - (a.date ?? 0));
+	const classOf = careerClasses(newestFirst.map((x) => x.d));
+	return newestFirst.map(({ d, date }): DeckHistoryEntry => {
+		const c = listed.get(d.campaignId);
+		const outcome = outcomes[d.campaignId];
+		return {
+			...d,
+			cls: classOf.get(d.investigator) ?? d.cls,
+			date,
+			campaign: c
+				? {
+						title: c.title,
+						code: c.campaignCode,
+						difficulty: c.difficulty,
+						playerCount: c.playerCount
+					}
+				: null,
+			outcome: outcome?.state ?? null,
+			tier: outcome?.state ? outcome.tier : null,
+			fate: fates.get(d.campaignId) ?? null
+		};
+	});
 }
 
-function groupBy<T, K>(items: T[], key: (item: T) => K): Map<K, T[]> {
-	const out = new Map<K, T[]>();
-	for (const item of items) {
-		const k = key(item);
-		const list = out.get(k);
-		if (list) list.push(item);
-		else out.set(k, [item]);
-	}
-	return out;
+/** Up to `cap` distinct investigators, most decks first. */
+function topInvestigators(decks: DeckEntry[], cap: number): CardCode[] {
+	const counts = new Map<CardCode, number>();
+	for (const d of decks) bump(counts, d.investigator);
+	return topCounts(counts, cap).map((x) => x.code);
 }
 
 /** The archetypes a set of decks met, most first (catalogue order on ties). */
@@ -107,16 +121,6 @@ function archetypeCounts(decks: DeckEntry[]): ArchetypeCount[] {
 		.sort((a, b) => b.decks - a.decks || (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
 }
 
-/** Up to `cap` distinct investigators, most decks first. */
-function topInvestigators(decks: DeckEntry[], cap: number): CardCode[] {
-	const counts = new Map<CardCode, number>();
-	for (const d of decks) counts.set(d.investigator, (counts.get(d.investigator) ?? 0) + 1);
-	return [...counts]
-		.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-		.slice(0, cap)
-		.map(([code]) => code);
-}
-
 function deckSums(decks: DeckHistoryEntry[]): DeckSums {
 	return {
 		decks: decks.length,
@@ -128,6 +132,20 @@ function deckSums(decks: DeckHistoryEntry[]): DeckSums {
 	};
 }
 
+/** The distinct option sets of some decks, in a fixed order. */
+function distinctOptions(decks: DeckEntry[]): DeckOptions[] {
+	const byKey = new Map<string, DeckOptions>();
+	for (const d of decks)
+		if (d.options)
+			byKey.set(
+				[d.options.faction, d.options.factions?.join('/'), d.options.option, d.options.deckSize]
+					.map((x) => x ?? '')
+					.join('|'),
+				d.options
+			);
+	return [...byKey].sort((a, b) => a[0].localeCompare(b[0])).map(([, options]) => options);
+}
+
 function investigatorCareers(
 	history: DeckHistoryEntry[],
 	investigatorDecks: InvestigatorDecks[]
@@ -136,26 +154,23 @@ function investigatorCareers(
 	return [...groupBy(history, (d) => d.investigator)]
 		.map(([code, decks]): InvestigatorCareer => {
 			const dates = decks.flatMap((d) => (d.date == null ? [] : [d.date]));
-			const printings = new Set<CardCode>([code]);
-			for (const d of decks) if (d.printing) printings.add(d.printing);
 			return {
+				cards: [],
+				bought: [],
+				weaknesses: [],
+				partners: [],
+				classCards: {},
+				specialties: [],
+				...ran.get(code),
 				code,
-				cards: ran.get(code)?.cards ?? [],
-				bought: ran.get(code)?.bought ?? [],
-				weaknesses: ran.get(code)?.weaknesses ?? [],
-				partners: ran.get(code)?.partners ?? [],
-				classCards: ran.get(code)?.classCards ?? {},
-				specialties: ran.get(code)?.specialties ?? [],
 				...deckSums(decks),
-				// The class most of its decks were (Agatha Crane has a printing in two).
-				cls: [...groupBy(decks, (d) => d.cls)].sort((a, b) => b[1].length - a[1].length)[0][0],
+				cls: decks[0].cls,
 				firstPlayed: dates.length ? Math.min(...dates) : null,
 				lastPlayed: dates.length ? Math.max(...dates) : null,
 				killed: decks.filter((d) => d.fate === 'killed').length,
 				insane: decks.filter((d) => d.fate === 'insane').length,
-				options: [...new Set(decks.flatMap((d) => (d.options ? [d.options] : [])))].sort(),
-				parallel: decks.filter((d) => d.parallel).length,
-				printings: [...printings]
+				options: distinctOptions(decks),
+				parallel: decks.filter((d) => d.parallel).length
 			};
 		})
 		.sort(
@@ -168,16 +183,9 @@ function investigatorCareers(
 
 function classCareers(history: DeckHistoryEntry[]): ClassCareer[] {
 	const by = groupBy(history, (d) => d.cls);
-	return CLASS_ORDER.flatMap((cls): ClassCareer[] => {
+	return PLAYER_CLASSES.flatMap((cls): ClassCareer[] => {
 		const decks = by.get(cls);
-		if (!decks) return [];
-		return [
-			{
-				cls,
-				investigators: new Set(decks.map((d) => d.investigator)).size,
-				...deckSums(decks)
-			}
-		];
+		return decks ? [{ cls, ...deckSums(decks) }] : [];
 	});
 }
 
@@ -194,7 +202,7 @@ function careerYears(history: DeckHistoryEntry[]): CareerYear[] {
 		});
 }
 
-export interface DeckHistory {
+interface DeckHistory {
 	deckHistory: DeckHistoryEntry[];
 	investigatorCareers: InvestigatorCareer[];
 	deckCareer: DeckCareer;
@@ -215,13 +223,11 @@ export function buildDeckHistory(input: {
 		input.playOutcomes,
 		input.traumaEvents
 	);
-	const careers = investigatorCareers(deckHistory, input.investigatorDecks);
 	return {
 		deckHistory,
-		investigatorCareers: careers,
+		investigatorCareers: investigatorCareers(deckHistory, input.investigatorDecks),
 		deckCareer: {
 			...deckSums(deckHistory),
-			investigators: careers.length,
 			classes: classCareers(deckHistory),
 			years: careerYears(deckHistory)
 		}

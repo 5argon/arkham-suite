@@ -1,14 +1,4 @@
-<!--
-@component
-The widget picker — a modal that opens when the user clicks an empty "select
-widget" slot in the RowLayoutEditor. Lists EVERY widget allowed on this page; a
-widget already placed somewhere on the page is shown GREYED OUT rather than hidden, so the
-player can see the full catalogue at a glance.
-When filling a SPLIT slot, `fullWidth` widgets are likewise shown but disabled
-(they can't be halved). On a campaign page the list includes that campaign's
-CAMPAIGN-SPECIFIC widgets (marked with a badge) right alongside the shared ones,
-so they can be interleaved freely. Selecting an enabled widget fills the slot.
--->
+<!-- @component The widget picker: every widget the page allows, with the ones already placed or too wide for the slot shown disabled. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { FaIcon, FaIconType, HelpParagraph, Modal } from '@5argon/arkham-life-ui';

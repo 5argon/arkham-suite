@@ -18,13 +18,52 @@ export const CARD_ROLES = [
 ] as const;
 export type CardRole = (typeof CARD_ROLES)[number];
 
-const TAGS: readonly string[] = data.tags;
+/** The deck themes, in the order `scripts/card-roles.mjs` writes them after the roles. */
+export const CARD_THEMES = [
+	'bless',
+	'curse',
+	'seal',
+	'doom',
+	'exile',
+	'oversucceed',
+	'failure',
+	'recursion',
+	'lowMoney',
+	'bigMoney',
+	'bigHand',
+	'tokens',
+	'topdeck',
+	'parley',
+	'cancel',
+	'healHorror',
+	'healDamage',
+	'search',
+	'charges',
+	'myriad',
+	'bonded',
+	'customizable',
+	'firearm',
+	'melee',
+	'spell',
+	'tome',
+	'ally',
+	'tool',
+	'relic',
+	'trick',
+	'science'
+] as const;
+export type CardTheme = (typeof CARD_THEMES)[number];
+export type CardTag = CardRole | CardTheme;
+
+/** Every tag of the table, in file order. */
+export const CARD_TAGS = data.tags as readonly CardTag[];
+const TAGS = CARD_TAGS;
 const CARDS = data.cards as Record<CardCode, number[]>;
 const ROLE_INDEX = CARD_ROLES.map((r) => TAGS.indexOf(r));
 
-const _tagSets = new Map<CardCode, ReadonlySet<string>>();
+const _tagSets = new Map<CardCode, ReadonlySet<CardTag>>();
 /** Every role and theme of a card; empty for a card the table doesn't know. */
-export function cardTags(code: CardCode): ReadonlySet<string> {
+export function cardTags(code: CardCode): ReadonlySet<CardTag> {
 	let set = _tagSets.get(code);
 	if (!set) {
 		set = new Set((CARDS[code] ?? []).map((i) => TAGS[i]));

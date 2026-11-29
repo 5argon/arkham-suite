@@ -1,28 +1,24 @@
 <!-- @component The investigators who ran the most cards of a class, with those outside the class marked. -->
 <script lang="ts">
+	import { halves } from '$lib/campaign/decks/card-views';
 	import type { InvestigatorCareer } from '$lib/profile/profile-types';
-	import InvestigatorRows from '$lib/components/profile/investigators/InvestigatorRows.svelte';
-	import { WidgetEmpty } from '$lib/components/profile/_primitives';
+	import { InvestigatorRows, WidgetEmpty } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let {
-		careers,
-		cls,
-		count = 8
-	}: { careers: InvestigatorCareer[]; cls: string; count?: number } = $props();
-
-	const users = $derived(
-		careers
-			.filter((c) => (c.classCards[cls] ?? 0) > 0)
-			.sort((a, b) => (b.classCards[cls] ?? 0) - (a.classCards[cls] ?? 0) || b.decks - a.decks)
-			.slice(0, count)
-	);
+		users,
+		cls
+	}: {
+		/** The investigators who ran the class's cards, most first. */
+		users: InvestigatorCareer[];
+		cls: string;
+	} = $props();
 </script>
 
 {#if users.length}
 	<div class="@container">
 		<div class="grid grid-cols-1 gap-x-8 @2xl:grid-cols-2">
-			{#each [users.slice(0, Math.ceil(users.length / 2)), users.slice(Math.ceil(users.length / 2))] as half, i (i)}
+			{#each halves(users) as half (half[0]?.code ?? '')}
 				<InvestigatorRows
 					items={half}
 					caption={(c) =>
@@ -32,16 +28,11 @@
 									cls: m.shared_class({ class: c.cls }),
 									decks: m.cards_decks({ count: c.decks })
 								})}
-				>
-					{#snippet trailing(c)}
-						<span class="text-primary-600 dark:text-primary-300 font-semibold">
-							{m.cards_class_users_cards({ count: c.classCards[cls] ?? 0 })}
-						</span>
-					{/snippet}
-				</InvestigatorRows>
+					figure={(c) => m.cards_class_users_cards({ count: c.classCards[cls] ?? 0 })}
+				/>
 			{/each}
 		</div>
 	</div>
 {:else}
-	<WidgetEmpty>{m.cards_none_run()}</WidgetEmpty>
+	<WidgetEmpty>{m.decks_no_lists()}</WidgetEmpty>
 {/if}

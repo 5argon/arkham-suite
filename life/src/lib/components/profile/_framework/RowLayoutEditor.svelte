@@ -1,21 +1,4 @@
-<!--
-@component
-The row-positioning editor for one list of layout rows (a shared pane, or a
-campaign's detail page). Rows are reordered with buttons:
-
-  • Every GAP between rows — and before the first / after the last — carries a
-    small "+" button that opens a modal to insert a full-width or split row there.
-  • Each row has a MOVE button. Pressing it highlights the row and enters
-    "choose a destination" mode, where every gap turns into a "Move here" target;
-    clicking one drops the row at that gap (or Cancel to abort).
-
-Each slot shows its widget label + a clear button + optional inline config, or an
-empty "Select widget" placeholder that opens the WidgetPickerModal.
-
-Controlled component: it never mutates `rows`; every change is emitted as a fresh
-array via `onChange`, which the owner stores. Rows are keyed by a stable transient
-uid so moving/deleting never mis-associates config inputs.
--->
+<!-- @component The row editor of one page layout: add, move, swap and delete rows, and fill each slot from the widget picker. Controlled: every change is emitted through `onChange`. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import * as m from '$lib/paraglide/messages.js';
@@ -44,7 +27,7 @@ uid so moving/deleting never mis-associates config inputs.
 		/** Widget ids the picker may offer for this list. */
 		allowedIds: string[];
 		onChange: (rows: EditorRow[]) => void;
-		/** Optional per-slot inline config (count selector, investigator filters, …). */
+		/** A placed widget's options (item count, toggles), drawn under its label. */
 		renderConfig?: Snippet<[{ rowIndex: number; side: SlotSide; slot: WidgetSlot }]>;
 	} = $props();
 

@@ -17,6 +17,23 @@
 		}
 	],
 	"investigators_xp_unit": "XP",
+	"investigators_option_deck_size": "{count} cards",
+	"investigators_option": [
+		{
+			"declarations": ["input id"],
+			"selectors": ["id"],
+			"match": {
+				"id=blessed": "Blessed",
+				"id=cursed": "Cursed",
+				"id=both": "Blessed and Cursed",
+				"id=improvised": "Improvised",
+				"id=gambit": "Gambit",
+				"id=fortune": "Fortune",
+				"id=*": "{id}"
+			}
+		}
+	],
+	"investigators_roster_empty": "No investigators owned.",
 	"investigators_career_played": "Investigators played",
 	"investigators_career_decks": "Decks",
 	"investigators_career_won": "Campaigns won ({wins}/{plays})",
@@ -130,7 +147,6 @@
 			}
 		}
 	],
-	"investigators_decks_empty": "No decks recorded yet.",
 	"investigators_decks_hidden": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
@@ -141,7 +157,6 @@
 			}
 		}
 	],
-	"investigators_cards_empty": "No decklists recorded yet.",
 	"investigators_weaknesses_empty": "No basic weakness drawn yet.",
 	"investigators_detail_title": "{name} – arkham.life",
 	"investigators_detail_fallback_name": "Investigator",
