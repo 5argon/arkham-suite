@@ -1,7 +1,7 @@
 /** The Innsmouth Conspiracy per-scenario tallies, all from the log and all per difficulty. */
 import { tallyNotes, tallyPlays, type Play } from '../records/play';
 import type { Tally } from '../utils/tally';
-import { defineCampaignBuilder } from './define';
+import { defineCampaignBuilder, type CampaignBlobBase } from './define';
 
 /** The 15 flashbacks, by the scenario they are recovered in (a `memories_recovered` entry each). */
 export const TIC_MEMORIES: { id: string; scenario: string }[] = [
@@ -64,9 +64,7 @@ export interface TicSet {
 	all: Tally;
 }
 
-export interface CampaignTic {
-	family: string;
-	plays: number;
+export interface CampaignTic extends CampaignBlobBase {
 	/** `distinct` counts memories recovered in any play; `all` is the "You Wake Up In A Room…" set. */
 	memories: TicSet & { distinct: number };
 	keys: TicSet;

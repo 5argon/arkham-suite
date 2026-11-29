@@ -13,6 +13,7 @@ import {
 import type { CardCode } from '@5argon/arkham-kohaku';
 import type { CampaignRecord } from '../records/campaign-record';
 import { recordsByFamily } from '../records/campaign-family';
+import { recentFirst } from '../utils/tally';
 
 /** State only: the text and gating condition re-derive from `(family, id)` via campaign-data. */
 export interface SpecialInteractionState {
@@ -86,10 +87,11 @@ export function buildSpecialInteractions(
 			}
 			const rosterPlays = def.infer
 				? []
-				: reachedByPlay
-						.filter((p) => p.reached.has(def.scenario) && p.rec.campaignId)
-						.map((p) => ({ campaignId: p.rec.campaignId!, finishDate: p.rec.finishDate ?? null }))
-						.sort((a, b) => (b.finishDate ?? -Infinity) - (a.finishDate ?? -Infinity));
+				: recentFirst(
+						reachedByPlay
+							.filter((p) => p.reached.has(def.scenario) && p.rec.campaignId)
+							.map((p) => ({ campaignId: p.rec.campaignId!, finishDate: p.rec.finishDate ?? null }))
+					);
 			interactions.push({ def, inferTriggered, rosterPlays });
 		}
 		if (interactions.length) out.push({ family, interactions });
@@ -103,11 +105,10 @@ export type CardLookup = (code: string) => { factions: string[]; traits: string[
 /** Joins the partials with each play's roster: a roster-gated interaction triggers when any play
  *  that reached its scenario had an eligible investigator. */
 export function resolveSpecialInteractions(
-	partials: SpecialInteractionsPartial[] | undefined,
+	partials: SpecialInteractionsPartial[],
 	investigatorsByCampaign: Record<string, CardCode[]>,
 	cardLookup: CardLookup
 ): CampaignSpecialInteractions[] {
-	if (!partials) return []; // logs segments cached before this field existed
 	const roster = (campaignId: string): RosterInvestigator[] =>
 		(investigatorsByCampaign[campaignId] ?? []).map((code) => {
 			const c = cardLookup(code);
@@ -124,7 +125,7 @@ export function resolveSpecialInteractions(
 			} else {
 				triggered = false;
 				const seen = new Set<string>();
-				for (const rp of it.rosterPlays ?? []) {
+				for (const rp of it.rosterPlays) {
 					const { matched, investigators } = evaluateSpecialInteractionMatch(
 						it.def,
 						roster(rp.campaignId)

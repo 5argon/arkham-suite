@@ -1,8 +1,17 @@
 /** The Forgotten Age per-scenario tallies; Extra inputs fill in what the log leaves out. */
-import { countNotes, tallyNotes, tallyPlays, type Play } from '../records/play';
+import {
+	choiceNumber,
+	countNotes,
+	pickedCards,
+	tallyNotes,
+	tallyPlays,
+	type Play
+} from '../records/play';
+import { canonInvestigator } from '../decks/card-identity';
+import { subjectSet } from '../records/subject';
 import type { Extent, Tally } from '../utils/tally';
 import { bumpCount, extentOf } from '../utils/tally';
-import { defineCampaignBuilder } from './define';
+import { defineCampaignBuilder, type CampaignBlobBase } from './define';
 
 /** The provisions, in supply-sheet order. */
 export const TFA_PROVISIONS = [
@@ -61,15 +70,11 @@ export interface TfaFuryRun {
 }
 
 export interface TfaStanding {
-	/** Plays that earned their trust or bond (Ichtaca) or trust or rescue (Alejandro). */
-	standing: number;
 	/** Every note about them, summed. */
 	recorded: number;
 }
 
-export interface CampaignTfa {
-	family: string;
-	plays: number;
+export interface CampaignTfa extends CampaignBlobBase {
 	/** Yig's Fury. The log keeps only each play's final value; Fury only rises, so it is an upper
 	 *  bound for the checks along the way. */
 	vengeance: Extent & {
@@ -157,31 +162,23 @@ export interface CampaignTfa {
 	turnBackTime: { reached: Tally; sealedForever: Tally };
 }
 
-/** An Extra counter's value, if recorded. */
-function counter(p: Play, scenario: string, id: string): number | undefined {
-	const raw = p.choice(scenario, id);
-	const n = Number(raw);
-	return raw !== undefined && Number.isFinite(n) ? n : undefined;
-}
-
-/** A `cards` Extra input's investigator codes, limited to the subject's when there is one. */
+/** A `cards` Extra input's investigators; a play with the subject's decks keeps only the subject's
+ *  own, a play without them can't be scoped and keeps everyone. */
 function subjectCodes(p: Play, scenario: string, id: string): string[] {
-	const codes = (p.choice(scenario, id) ?? '')
-		.split(',')
-		.map((s) => s.trim())
-		.filter(Boolean);
-	const subject = p.rec.subjectInvestigators ?? [];
-	return subject.length === 0 ? codes : codes.filter((c) => subject.includes(c));
+	const codes = pickedCards(p, scenario, id).map(canonInvestigator);
+	const subject = subjectSet(p);
+	return subject.size === 0 ? codes : codes.filter((c) => subject.has(c));
 }
 
-/** The provisions the subject's investigators took; supply items are `<investigator>.<provision>`. */
+/** The provisions the subject's investigators took, scoped like {@link subjectCodes}; supply items
+ *  are `<investigator>.<provision>`. */
 function subjectSupplies(p: Play): string[] {
-	const subject = p.rec.subjectInvestigators ?? [];
+	const subject = subjectSet(p);
 	return [...p.items('supplies')].flatMap((item) => {
 		const dot = item.indexOf('.');
 		if (dot < 0) return [];
-		const inv = item.slice(0, dot);
-		return subject.length === 0 || subject.includes(inv) ? [item.slice(dot + 1)] : [];
+		const inv = canonInvestigator(item.slice(0, dot));
+		return subject.size === 0 || subject.has(inv) ? [item.slice(dot + 1)] : [];
 	});
 }
 
@@ -226,8 +223,8 @@ export const buildTfa = defineCampaignBuilder<CampaignTfa>('tfa', (plays) => {
 
 	const damage = plays.map((p) => ({
 		final: p.count('harbinger_alive'),
-		eztli: counter(p, 'the_doom_of_eztli', 'harbinger_damage'),
-		hote2: counter(p, 'heart_of_the_elders_part_2', 'harbinger_damage')
+		eztli: choiceNumber(p, 'the_doom_of_eztli', 'harbinger_damage'),
+		hote2: choiceNumber(p, 'heart_of_the_elders_part_2', 'harbinger_damage')
 	}));
 
 	const poisonBy: Record<string, number> = {};
@@ -258,12 +255,8 @@ export const buildTfa = defineCampaignBuilder<CampaignTfa>('tfa', (plays) => {
 		supplies,
 		suppliesRuns,
 		suppliesEmptyRuns,
-		ichtaca: { ...ichtaca, standing: ichtaca.trust + ichtaca.bond, recorded: sum(ichtaca) },
-		alejandro: {
-			...alejandro,
-			standing: alejandro.trust + alejandro.rescued,
-			recorded: sum(alejandro)
-		},
+		ichtaca: { ...ichtaca, recorded: sum(ichtaca) },
+		alejandro: { ...alejandro, recorded: sum(alejandro) },
 		harbinger: {
 			final: extentOf(damage.map((d) => d.final)),
 			eztli: extentOf(damage.map((d) => d.eztli)),
@@ -286,7 +279,7 @@ export const buildTfa = defineCampaignBuilder<CampaignTfa>('tfa', (plays) => {
 				investigatorsRelic: 'investigators_recovered_relic',
 				alejandroRelic: 'alejandro_recovered_relic'
 			}),
-			retriesMax: extentOf(plays.map((p) => counter(p, 'the_doom_of_eztli', 'retries'))).max
+			retriesMax: extentOf(plays.map((p) => choiceNumber(p, 'the_doom_of_eztli', 'retries'))).max
 		},
 		threadsOfFate: {
 			...countNotes(plays, {
@@ -324,7 +317,7 @@ export const buildTfa = defineCampaignBuilder<CampaignTfa>('tfa', (plays) => {
 			)
 		},
 		depthsOfYoth: {
-			finalDepth: extentOf(plays.map((p) => counter(p, 'the_depths_of_yoth', 'final_depth')))
+			finalDepth: extentOf(plays.map((p) => choiceNumber(p, 'the_depths_of_yoth', 'final_depth')))
 		},
 		shatteredAeons: countNotes(plays, {
 			mendedTear: 'mended_tear_in_time',

@@ -1,7 +1,9 @@
 /** The Scarlet Keys aggregate: routes, the Coterie vote, the chaos bag, the Keys and per-scenario tallies. */
 import { achievementsFor, getCampaignLog, isCleared } from '@5argon/arkham-campaign-data';
 import { playEarned } from '../../achievements/achievement-aggregate';
-import { countNotes, tallyNotes, tallyPlays, type Play } from '../../records/play';
+import { canonInvestigator } from '../../decks/card-identity';
+import { choiceNumber, countNotes, tallyNotes, tallyPlays, type Play } from '../../records/play';
+import { subjectSet } from '../../records/subject';
 import {
 	bumpCount,
 	bumpTally,
@@ -9,15 +11,15 @@ import {
 	ensureTally,
 	mergeTally,
 	recentFirst,
+	type DatedCard,
 	type Tally
 } from '../../utils/tally';
-import { defineCampaignBuilder } from '../define';
+import { defineCampaignBuilder, type CampaignBlobBase } from '../define';
 import {
 	bagActDetected,
 	bagOverflowXp,
 	congressJudgment,
 	congressVersionForJudgment,
-	crossedOff,
 	keyObtainedFromScenario,
 	tallyEntryPresent,
 	TSK_BAG_ACTS,
@@ -33,7 +35,7 @@ import {
 } from './solver';
 
 /** The achievements the Successful Routes widget finds a route for, in display order. */
-export const TSK_ROUTE_ACHIEVEMENTS = [
+const TSK_ROUTE_ACHIEVEMENTS = [
 	'red_looks_good',
 	'bloody_red',
 	'speed_demon',
@@ -104,14 +106,7 @@ export interface DeadHeatBestRun {
 	score: number;
 }
 
-export interface TskErasedCard {
-	code: string;
-	finishDate: number | null;
-}
-
-export interface CampaignTsk {
-	family: string;
-	plays: number;
+export interface CampaignTsk extends CampaignBlobBase {
 	/** Plays recording each Foundation Trust / Cell Deception entry, keyed by note id. */
 	foundationTrustTally: Record<string, number>;
 	cellDeceptionTally: Record<string, number>;
@@ -148,8 +143,8 @@ export interface CampaignTsk {
 	recentVersion: Record<string, string>;
 	/** Every Scarlet Key, in log-sheet order. */
 	keys: TskKeyStat[];
-	/** Key scenario → plays that took its Key, and plays whose resolution tells. */
-	keyObtained: Record<string, { obtained: Tally; determinable: number }>;
+	/** Key scenario → plays that took its Key, among the plays whose resolution tells. */
+	keyObtained: Record<string, { obtained: Tally }>;
 	/** Tuwile Masai trusts the cell at Nairobi, or flees to Bermuda where he can be won back. */
 	baleEngine: { obtained: Tally; nairobi: number; bermuda: number; fled: number; lost: number };
 	/** Dr. Irawan: met in Perth, chased to New Guinea, won at Manokwari or vanished. */
@@ -197,7 +192,7 @@ export interface CampaignTsk {
 		bestByDouble: DeadHeatBestRun[];
 	};
 	/** The 10 most recent unique cards erased from existence (Dancing Mad / On Thin Ice). */
-	erasedFromExistence: TskErasedCard[];
+	erasedFromExistence: DatedCard[];
 }
 
 interface Run {
@@ -224,7 +219,7 @@ function routeOf(p: Play, judgment: string | null): TskRoute | null {
 	if (!steps.length) return null;
 	return {
 		steps,
-		time: rec.recorded.logCounts?.['time'] ?? null,
+		time: p.count('time') ?? null,
 		finishDate: rec.finishDate ?? null
 	};
 }
@@ -444,7 +439,7 @@ function scarletKeys(plays: Play[], keyIds: string[]) {
 	const borneDate: Record<string, number> = {};
 	for (const p of plays) {
 		const date = p.rec.finishDate ?? 0;
-		const own = new Set(p.rec.subjectInvestigators ?? []);
+		const own = subjectSet(p);
 		for (const [keyId, bearers] of Object.entries(p.rec.scarletKeyBearers ?? {})) {
 			const k = byId.get(keyId);
 			if (!k) continue;
@@ -453,7 +448,7 @@ function scarletKeys(plays: Play[], keyIds: string[]) {
 				obtainedDate[keyId] = date;
 				k.obtainedBearer = bearers[bearers.length - 1] ?? null;
 			}
-			const mine = bearers.find((c) => own.has(c));
+			const mine = bearers.find((c) => own.has(canonInvestigator(c)));
 			if (!mine) continue;
 			bumpTally(k.borne, p.tier);
 			if (date >= (borneDate[keyId] ?? -Infinity)) {
@@ -468,8 +463,7 @@ function scarletKeys(plays: Play[], keyIds: string[]) {
 		for (const { scenarioId } of TSK_KEY_SCENARIOS) {
 			const got = keyObtainedFromScenario(p, scenarioId);
 			if (got === null) continue;
-			const k = (keyObtained[scenarioId] ??= { obtained: emptyTally(), determinable: 0 });
-			k.determinable += 1;
+			const k = (keyObtained[scenarioId] ??= { obtained: emptyTally() });
 			if (got) bumpTally(k.obtained, p.tier);
 		}
 	}
@@ -481,13 +475,10 @@ function sanguineTargets(runs: Run[]) {
 	const latest: Record<number, number> = {};
 	for (const { p, route, date } of runs) {
 		// Recruiting La Chica Roja needs all six targets kept, and players stop counting once on that path.
-		const raw = p.choice('sanguine_shadows', 'targets');
 		const count = p.has('chica_roja_is_on_your_side')
 			? 6
-			: raw !== undefined && raw !== ''
-				? Number(raw)
-				: NaN;
-		if (!Number.isInteger(count)) continue;
+			: choiceNumber(p, 'sanguine_shadows', 'targets');
+		if (count === undefined || !Number.isInteger(count)) continue;
 		const e = (out[count] ??= { runs: emptyTally(), route: null });
 		bumpTally(e.runs, p.tier);
 		if (date >= (latest[count] ?? -Infinity)) {
@@ -499,10 +490,7 @@ function sanguineTargets(runs: Run[]) {
 }
 
 function deadHeat(plays: Play[]): CampaignTsk['deadHeat'] {
-	const counter = (p: Play, id: string) => {
-		const raw = p.choice('dead_heat', id);
-		return raw && Number.isFinite(Number(raw)) ? Number(raw) : null;
-	};
+	const counter = (p: Play, id: string) => choiceNumber(p, 'dead_heat', id) ?? null;
 	const rescuedAll: number[] = [];
 	const slainAll: number[] = [];
 	const both: { rescued: number; slain: number; players: number | null }[] = [];
@@ -547,7 +535,7 @@ function deadHeat(plays: Play[]): CampaignTsk['deadHeat'] {
 	};
 }
 
-function erasedFromExistence(plays: Play[]): TskErasedCard[] {
+function erasedFromExistence(plays: Play[]): DatedCard[] {
 	const latest: Record<string, number | null> = {};
 	for (const p of plays) {
 		const date = p.rec.finishDate ?? null;
@@ -586,7 +574,7 @@ export const buildTsk = defineCampaignBuilder<CampaignTsk>('tskc', (plays, log) 
 	});
 	const tuwileJoined = (p: Play) => p.has('tuwile_masai_is_on_your_side');
 	const tuwileFled = (p: Play) => p.has('tuwile_masai_fled_to_bermuda');
-	const wrongLeads = plays.map((p) => p.rec.recorded.logCounts?.['wrong_leads'] ?? 0);
+	const wrongLeads = plays.map((p) => p.count('wrong_leads') ?? 0);
 	const rawDeal = (value: string) => count((p) => p.choice('on_thin_ice', 'raw_deal') === value);
 
 	return {
@@ -613,11 +601,11 @@ export const buildTsk = defineCampaignBuilder<CampaignTsk>('tskc', (plays, log) 
 		},
 		sideQuests: {
 			delivery: {
-				delivered: tallyPlays(plays, (p) => crossedOff(p, 'cell_is_delivering_foundation_intel')),
+				delivered: tallyPlays(plays, (p) => p.crossed('cell_is_delivering_foundation_intel')),
 				pickedUp: count((p) => p.has('cell_is_delivering_foundation_intel'))
 			},
 			architecture: {
-				completed: tallyPlays(plays, (p) => crossedOff(p, 'cell_appreciated_the_architecture')),
+				completed: tallyPlays(plays, (p) => p.crossed('cell_appreciated_the_architecture')),
 				noticed: count((p) => p.has('cell_appreciated_the_architecture'))
 			},
 			quidProQuo: countNotes(plays, {

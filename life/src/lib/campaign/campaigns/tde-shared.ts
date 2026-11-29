@@ -4,18 +4,14 @@
  * holds its own log plus the sibling's notes transcribed into `rec.linked`, so a play reads the same
  * from either campaign page.
  */
+import { HALF_CAMPAIGN_KEY, INTERCONNECTED_KEY, noteKey } from '../records/log-keys';
 import type { Play } from '../records/play';
-import { extentOf } from '../utils/tally';
+import { bumpCount, extentOf } from '../utils/tally';
 
 export const TDEA_FAMILY = 'tdea';
 export const TDEB_FAMILY = 'tdeb';
 /** Perspective family → its sibling. */
 export const TDE_SIBLING: Record<string, string> = { tdea: TDEB_FAMILY, tdeb: TDEA_FAMILY };
-
-const note = (id: string) => `campaign_notes.${id}`;
-
-const INTERCONNECTED = 'hidden.interconnected_campaign';
-const HALF = 'hidden.half_campaign';
 
 /** The Dream-Quest's final outcome, one per play: the epilogue matrix row. */
 export const TDE_MATRIX_ROWS = [
@@ -53,13 +49,13 @@ export function epilogueVerdict(n: number): EpilogueVerdict {
 }
 
 // `at_your_side` is recorded at The Black Cat and again at The Great Ones.
-const CAT_AT_SIDE = [note('black_cat_at_your_side'), note('black_cat_at_your_side_2')];
-const CAT_ABANDONED = note('you_asked_for_it');
-const CAT_KNOWS_TRUTH = note('black_cat_knows_the_truth');
-const CAT_SEARCHING = note('black_cat_is_searching_for_the_truth');
-const CAT_HAS_HUNCH = note('black_cat_has_a_hunch');
+const CAT_AT_SIDE = [noteKey('black_cat_at_your_side'), noteKey('black_cat_at_your_side_2')];
+const CAT_ABANDONED = noteKey('you_asked_for_it');
+const CAT_KNOWS_TRUTH = noteKey('black_cat_knows_the_truth');
+const CAT_SEARCHING = noteKey('black_cat_is_searching_for_the_truth');
+const CAT_HAS_HUNCH = noteKey('black_cat_has_a_hunch');
 /** The Web of Dreams half campaign, played without the cat. */
-const CAT_ON_YOUR_OWN = note('on_your_own');
+const CAT_ON_YOUR_OWN = noteKey('on_your_own');
 
 /** The messages given to the cat, in trail order, and which campaign's log records each. */
 const CAT_MESSAGES: { id: string; side: 'a' | 'b' | 'both' }[] = [
@@ -73,24 +69,24 @@ const CAT_MESSAGES: { id: string; side: 'a' | 'b' | 'both' }[] = [
 	{ id: 'black_cat_shared_knowledge_of_the_underworld', side: 'b' }
 ];
 const catMessagesOn = (side: 'a' | 'b') =>
-	CAT_MESSAGES.filter((c) => c.side === side || c.side === 'both').map((c) => note(c.id));
+	CAT_MESSAGES.filter((c) => c.side === side || c.side === 'both').map((c) => noteKey(c.id));
 
-const SILVER_KEY = note('possess_silver_key');
+const SILVER_KEY = noteKey('possess_silver_key');
 const TDEA_RANDOLPH = {
-	savedByCarter: note('saved_by_randolph_carter'),
-	eludedCapture: note('randolph_eluded_capture'),
-	captured: note('randolph_was_captured'),
-	survivedVoyage: note('randolph_survived_the_voyage'),
-	diedVoyage: note('randolph_did_not_survive_the_voyage')
+	savedByCarter: noteKey('saved_by_randolph_carter'),
+	eludedCapture: noteKey('randolph_eluded_capture'),
+	captured: noteKey('randolph_was_captured'),
+	survivedVoyage: noteKey('randolph_survived_the_voyage'),
+	diedVoyage: noteKey('randolph_did_not_survive_the_voyage')
 };
 const TDEB_RANDOLPH = {
-	escapedAlone: note('randolph_escaped_hospital_alone'),
-	escapedWithInvestigators: note('randolph_escaped_hospital_with_investigators'),
-	survivedDescent: note('randolph_survived_descent'),
-	diedDescent: note('randolph_did_not_survive_descent')
+	escapedAlone: noteKey('randolph_escaped_hospital_alone'),
+	escapedWithInvestigators: noteKey('randolph_escaped_hospital_with_investigators'),
+	survivedDescent: noteKey('randolph_survived_descent'),
+	diedDescent: noteKey('randolph_did_not_survive_descent')
 };
 /** Killed by the cats of Ulthar: a loss whatever the epilogue cell. */
-const BROKEN_LAW = note('broken_the_law_of_ulthar');
+const BROKEN_LAW = noteKey('broken_the_law_of_ulthar');
 
 export interface TdeCatMessage {
 	/** A `campaign_notes` id. */
@@ -112,7 +108,8 @@ export interface CampaignTdeShared {
 		killedByCats: number;
 	};
 	blackCat: {
-		// One terminal disposition per play, in this priority.
+		// One terminal disposition per play: the first that applies of on your own, abandoned,
+		// distrustful, with the Dream-Quest, with the Web of Dreams, unresolved.
 		withDreamQuest: number;
 		withWebOfDreams: number;
 		abandoned: number;
@@ -133,7 +130,7 @@ export interface CampaignTdeShared {
 const NONE: ReadonlySet<string> = new Set();
 
 function firstIndex(logs: ReadonlySet<string>, ids: readonly string[]): number {
-	return ids.findIndex((id) => logs.has(note(id)));
+	return ids.findIndex((id) => logs.has(noteKey(id)));
 }
 
 /** The shared view of one perspective family's plays. */
@@ -170,9 +167,9 @@ export function buildTdeShared(plays: readonly Play[], family: string): Campaign
 		const b = family === TDEA_FAMILY ? linked : own;
 		const inEither = (k: string) => a.has(k) || b.has(k);
 
-		const interconnected = own.has(INTERCONNECTED);
+		const interconnected = own.has(INTERCONNECTED_KEY);
 		if (interconnected) playMode.interconnected += 1;
-		else if (own.has(HALF)) playMode.half += 1;
+		else if (own.has(HALF_CAMPAIGN_KEY)) playMode.half += 1;
 		else playMode.unspecified += 1;
 
 		if (interconnected) {
@@ -180,8 +177,7 @@ export function buildTdeShared(plays: readonly Play[], family: string): Campaign
 			const col = firstIndex(b, TDE_MATRIX_COLS);
 			if (a.has(BROKEN_LAW)) matrix.killedByCats += 1;
 			if (row >= 0 && col >= 0) {
-				const n = epilogueNumber(row, col);
-				matrix.cells[n] = (matrix.cells[n] ?? 0) + 1;
+				bumpCount(matrix.cells, epilogueNumber(row, col));
 				matrix.resolved += 1;
 			} else if (row >= 0 || col >= 0) {
 				matrix.awaitingLinked += 1;
@@ -197,9 +193,9 @@ export function buildTdeShared(plays: readonly Play[], family: string): Campaign
 		if (inEither(CAT_HAS_HUNCH)) cat.hadHunch += 1;
 		if (b.has(CAT_SEARCHING)) cat.searched += 1;
 		for (const { id, side } of CAT_MESSAGES) {
-			const k = note(id);
+			const k = noteKey(id);
 			const given = side === 'a' ? a.has(k) : side === 'b' ? b.has(k) : inEither(k);
-			if (given) messages[id] = (messages[id] ?? 0) + 1;
+			if (given) bumpCount(messages, id);
 		}
 
 		if (inEither(SILVER_KEY)) silverKey.obtained += 1;
@@ -227,21 +223,20 @@ export interface CountTrack {
 	total: number;
 	/** Mean per recording play, to one decimal; null when none recorded it. */
 	avg: number | null;
-	/** Final count → plays that ended on it. */
-	distribution: Record<number, number>;
 }
 
-export function countTrack(plays: readonly Play[], section: string): CountTrack {
-	const values = plays.map((p) => p.count(section)).filter((v): v is number => v !== undefined);
+/** The final count of each play that recorded the section. */
+export function countValues(plays: readonly Play[], section: string): number[] {
+	return plays.map((p) => p.count(section)).filter((v): v is number => v !== undefined);
+}
+
+export function countTrack(values: readonly number[]): CountTrack {
 	const total = values.reduce((sum, v) => sum + v, 0);
-	const distribution: Record<number, number> = {};
-	for (const v of values) distribution[v] = (distribution[v] ?? 0) + 1;
 	return {
 		plays: values.length,
 		...extentOf(values),
 		total,
-		avg: values.length ? Math.round((total / values.length) * 10) / 10 : null,
-		distribution
+		avg: values.length ? Math.round((total / values.length) * 10) / 10 : null
 	};
 }
 
@@ -253,7 +248,7 @@ export interface TdeLinkedTopic {
 }
 
 const TDEA_TOPICS: TdeLinkedTopic[] = [
-	{ id: 'matrix', keys: TDE_MATRIX_ROWS.map(note) },
+	{ id: 'matrix', keys: TDE_MATRIX_ROWS.map(noteKey) },
 	{
 		id: 'blackCat',
 		keys: [...CAT_AT_SIDE, CAT_HAS_HUNCH, CAT_KNOWS_TRUTH, CAT_ABANDONED, ...catMessagesOn('a')]
@@ -262,7 +257,7 @@ const TDEA_TOPICS: TdeLinkedTopic[] = [
 	{ id: 'randolph', keys: Object.values(TDEA_RANDOLPH) }
 ];
 const TDEB_TOPICS: TdeLinkedTopic[] = [
-	{ id: 'matrix', keys: TDE_MATRIX_COLS.map(note) },
+	{ id: 'matrix', keys: TDE_MATRIX_COLS.map(noteKey) },
 	{
 		id: 'blackCat',
 		keys: [...CAT_AT_SIDE, CAT_HAS_HUNCH, CAT_SEARCHING, CAT_ABANDONED, ...catMessagesOn('b')]

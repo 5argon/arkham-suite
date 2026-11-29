@@ -1,12 +1,11 @@
 /**
- * scenario-extras.ts — adapter over campaign-data's per-scenario "Extra" CHOICE
- * inputs: facts the player chose but the campaign log never records (e.g. PtC Dim
- * Carcosa's "Hastur version" — which Act 2 you faced). The choices are
- * declared in campaign-data (`scenarioMeta[].choices` + `-en.scenarioChoices`);
- * this just resolves them into the editor-friendly shape. Recorded in the Extra
- * tab's reserved `__choice` section.
+ * The Extra tab's per-scenario choices: what the players chose that the campaign log never records
+ * (which Hastur they faced at Dim Carcosa). campaign-data declares them (`scenarioMeta[].choices`
+ * and `-en.scenarioChoices`); here they are resolved with their labels. Answers are stored in the
+ * reserved `__choice` section.
  */
 import { getCampaignLog, type CampaignLog } from '@5argon/arkham-campaign-data';
+import { scenarioMetaOf } from '../utils/scenario-meta';
 
 export interface ScenarioChoiceOption {
 	value: string;
@@ -32,7 +31,7 @@ export interface ScenarioChoiceDef {
 
 /** The manual choices campaign-data declares for a scenario, resolved with labels. */
 export function choicesForScenario(log: CampaignLog, scenario: string): ScenarioChoiceDef[] {
-	const choices = log.db.scenarioMeta?.find((m) => m.id === scenario)?.choices;
+	const choices = scenarioMetaOf(log, scenario)?.choices;
 	if (!choices?.length) return [];
 	return choices.map((c) => {
 		const en = log.en.scenarioChoices?.[`${scenario}.${c.id}`];
@@ -49,19 +48,15 @@ export function choicesForScenario(log: CampaignLog, scenario: string): Scenario
 	});
 }
 
-/**
- * The manual choices for a STANDALONE scenario, resolved with labels. Standalones
- * live in the shared 'side' catalogue, so a standalone can declare the same
- * `counter`/`radio`/`dropdown` Extra controls a regular scenario can (e.g. Fortune
- * and Folly's "Completed Tasks"). Recorded on the standalone instance, not the
- * `__choice` section (which is keyed by scenario, not per standalone play).
- */
+/** The choices a standalone scenario declares in the `side` catalogue. A side story's answers are
+ *  stored on its own play, since `__choice` is keyed by scenario and a side story can be played
+ *  more than once. */
 export function choicesForStandalone(standalone: string): ScenarioChoiceDef[] {
 	const log = getCampaignLog('side');
 	return log ? choicesForScenario(log, standalone) : [];
 }
 
-/** Label for a single choice (used by the lifetime aggregation). */
+/** One choice's label; its id when it has none. */
 export function choiceLabel(log: CampaignLog, scenario: string, choiceId: string): string {
 	return log.en.scenarioChoices?.[`${scenario}.${choiceId}`]?.label ?? choiceId;
 }

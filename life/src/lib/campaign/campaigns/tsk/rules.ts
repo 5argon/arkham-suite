@@ -210,12 +210,8 @@ export const TSK_CELL_DECEPTION: TallyEntry[] = [
 	{ id: 'tuwile_masai_is_on_your_side' }
 ];
 
-export function crossedOff(p: Play, id: string): boolean {
-	return p.rec.recorded.crossedLogs?.has(noteKey(id)) ?? false;
-}
-
 export function tallyEntryPresent(p: Play, e: TallyEntry): boolean {
-	return e.crossoff ? crossedOff(p, e.id) : p.has(e.id);
+	return e.crossoff ? p.crossed(e.id) : p.has(e.id);
 }
 
 // ─── The Congress of the Keys ─────────────────────────────────────────────────

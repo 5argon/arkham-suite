@@ -3,6 +3,7 @@
  * player's collection for good. Each card and the rule that earns it.
  */
 import type { Play } from '../records/play';
+import { TTN_ENDING_NOTES } from '../standalones/ttn';
 
 export interface RewardDef {
 	/** The reward card. */
@@ -18,11 +19,12 @@ const QUEEN_OF_ASH_REWARDED = [
 	'stopped_elokoss_glorious_rebirth',
 	'flooded_the_ritual'
 ];
-const TTN_ENDINGS = [
-	'saved_lina_husserl',
-	'stopped_eugene_peel',
-	'stopped_albrecht_husserl',
-	'the_culprit_is_still_at_large'
+/** The endings read before Resolution 5: every one but the unsolved case. */
+const TTN_ENDINGS: string[] = [
+	TTN_ENDING_NOTES.savedLina,
+	TTN_ENDING_NOTES.stoppedEugene,
+	TTN_ENDING_NOTES.stoppedAlbrecht,
+	TTN_ENDING_NOTES.stillAtLarge
 ];
 
 export const COLLECTOR_CODE = '12181';

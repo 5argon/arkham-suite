@@ -6,11 +6,12 @@
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
 import {
-	contributingFamilies,
 	familyScenarioMeta,
 	familyScenarioNames,
-	recordsByFamily
+	recordsByFamily,
+	type FamilyRecords
 } from '../records/campaign-family';
+import { tierOf } from '../records/play';
 import {
 	buildScenarioXp,
 	scenarioDisplayName,
@@ -18,7 +19,7 @@ import {
 	type ScenarioXpStat
 } from './extra-imports';
 import { buildResolutionCoverage } from '../outcomes/resolution-coverage';
-import type { Tally } from '../utils/tally';
+import { bumpTally, emptyTally, type Tally } from '../utils/tally';
 import { scenarioVerdicts, type ResolutionVerdict } from '../utils/scenario-meta';
 import { buildVersionStats, VERSION_AXES, type VersionStat } from './version-stats';
 
@@ -29,7 +30,6 @@ export interface ScenarioStat {
 	best: number;
 	total: number;
 	bestByTier: Record<string, number>;
-	/** Plays that recorded the scenario's reward or resolution. */
 	/** Plays that recorded the scenario's reward, a resolution or a TSK tier. */
 	plays: number;
 	playsByTier: Record<string, number>;
@@ -49,8 +49,6 @@ export interface CampaignScenarios {
 	family: string;
 	name: string;
 	scenarios: ScenarioStat[];
-	/** Sum of `best` across scenarios. */
-	totalBest: number;
 	resolutionsVisited: number;
 	resolutionsTotal: number;
 }
@@ -58,37 +56,25 @@ export interface CampaignScenarios {
 /** Per (family → scenario) play count, per difficulty: records that recorded the scenario's XP, a
  *  resolution or a tier (TSK's time level / version). */
 function playsByFamilyScenario(
-	records: CampaignRecord[],
-	mergeReturnTo: boolean
+	groups: ReadonlyMap<string, FamilyRecords>
 ): Map<string, Map<string, Tally>> {
 	const out = new Map<string, Map<string, Tally>>();
-	for (const rec of records) {
-		const log = getCampaignLog(rec.campaignCode);
-		if (!log) continue;
-		const tier = rec.recorded.difficulty ?? 'standard';
-		const touched = new Set([
-			...Object.keys(rec.scenarioXp ?? {}),
-			...Object.keys(rec.scenarioResolutions ?? {}),
-			// Tier keys are `<scenario>.<level | version>`.
-			...Object.keys(rec.scenarioTiers ?? {}).map((k) => k.slice(0, k.lastIndexOf('.')))
-		]);
-		if (!touched.size) continue;
-		for (const family of contributingFamilies(log, mergeReturnTo)) {
-			let fam = out.get(family);
-			if (!fam) {
-				fam = new Map();
-				out.set(family, fam);
-			}
+	for (const [family, { recs }] of groups) {
+		const fam = new Map<string, Tally>();
+		for (const rec of recs) {
+			const touched = new Set([
+				...Object.keys(rec.scenarioXp ?? {}),
+				...Object.keys(rec.scenarioResolutions ?? {}),
+				// Tier keys are `<scenario>.<level | version>`.
+				...Object.keys(rec.scenarioTiers ?? {}).map((k) => k.slice(0, k.lastIndexOf('.')))
+			]);
 			for (const scenario of touched) {
 				let p = fam.get(scenario);
-				if (!p) {
-					p = { total: 0, byTier: {} };
-					fam.set(scenario, p);
-				}
-				p.total += 1;
-				p.byTier[tier] = (p.byTier[tier] ?? 0) + 1;
+				if (!p) fam.set(scenario, (p = emptyTally()));
+				bumpTally(p, tierOf(rec));
 			}
 		}
+		out.set(family, fam);
 	}
 	return out;
 }
@@ -99,8 +85,8 @@ export function buildScenarioStats(
 ): CampaignScenarios[] {
 	const xp = buildScenarioXp(records, mergeReturnTo);
 	const coverage = buildResolutionCoverage(records, mergeReturnTo);
-	const plays = playsByFamilyScenario(records, mergeReturnTo);
 	const groups = recordsByFamily(records, mergeReturnTo);
+	const plays = playsByFamilyScenario(groups);
 	const xpByFamily = new Map(xp.map((c) => [c.family, c]));
 	const covByFamily = new Map(coverage.map((c) => [c.family, c]));
 
@@ -143,12 +129,10 @@ export function buildScenarioStats(
 
 		let scenarios: ScenarioStat[];
 		let name: string;
-		let totalBest: number;
 		if (cx) {
 			// The XP aggregation lists every playable scenario in book order.
 			scenarios = cx.scenarios.map(merge);
 			name = cx.name;
-			totalBest = cx.totalBest;
 		} else {
 			// Only resolutions were recorded, so the XP aggregation skipped this family.
 			const order = log
@@ -164,20 +148,16 @@ export function buildScenarioStats(
 					name: scenarioDisplayName(scenario, names, orderIndex),
 					best: 0,
 					total: 0,
-					plays: 0,
-					bestByTier: {},
-					playsByTier: {}
+					bestByTier: {}
 				})
 			);
 			name = cov?.name ?? log?.db.name ?? family;
-			totalBest = 0;
 		}
 
 		out.push({
 			family,
 			name,
 			scenarios,
-			totalBest,
 			resolutionsVisited: cov?.visitedCount ?? 0,
 			resolutionsTotal: cov?.totalCount ?? 0
 		});

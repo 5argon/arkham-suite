@@ -1,11 +1,29 @@
 /** The Path to Carcosa per-campaign tallies. */
 import type { CampaignRecord } from '../records/campaign-record';
-import { countNotes, noteKey, readPlay, tallyPlays, type Play } from '../records/play';
-import { canonInvestigatorCode } from '../utils/card-filters';
-import type { SignatureRuns } from '../utils/signature-runs';
-import { bumpTally, ensureTally, recentFirst, type Tally } from '../utils/tally';
-import { defineCampaignBuilder } from './define';
 import {
+	bestPerTier,
+	choiceNumber,
+	countNotes,
+	noteKey,
+	pickedCards,
+	readPlay,
+	tallyPlays,
+	tallyValueRows,
+	type Play
+} from '../records/play';
+import { subjectAmong, subjectPicks } from '../records/subject';
+import type { SignatureRuns } from '../utils/signature-runs';
+import {
+	bumpTally,
+	emptyTally,
+	ensureTally,
+	recentFirst,
+	type DatedCard,
+	type Tally
+} from '../utils/tally';
+import { defineCampaignBuilder, type CampaignBlobBase } from './define';
+import {
+	reachedIndex as reachedIndexIn,
 	signatureSideRuns,
 	sideTotals,
 	tallySources,
@@ -27,19 +45,12 @@ const STORY_SCENARIOS = [
 ];
 const storyIndex = (scenario: string) => STORY_SCENARIOS.indexOf(scenario);
 
-/** The furthest story scenario the play recorded a resolution for; −1 when none. */
-function reachedIndex(p: Play): number {
-	let reached = -1;
-	STORY_SCENARIOS.forEach((s, i) => {
-		if (p.resolution(s) !== undefined) reached = i;
-	});
-	return reached;
-}
+const reachedIndex = (p: Play) => reachedIndexIn(STORY_SCENARIOS, p);
 
 // ── Doubt / Conviction ──
 
 export type DcSide = 'conviction' | 'doubt';
-export const DC_SIDES = ['conviction', 'doubt'] as const;
+const DC_SIDES = ['conviction', 'doubt'] as const;
 export type DcBead = SideBead<DcSide>;
 
 /** A play's Doubt/Conviction chain, with the chaos-token route it walked. */
@@ -178,8 +189,9 @@ function possibleMixes(scenario: string): PtcToken[][] {
 	return [...new Map(candidates.map((mix) => [mix.join(','), mix])).values()];
 }
 
-/** Campaign endings: the scenario each ends the campaign at and its outcome. Carcosa merging with
- *  our world is a Black Stars Rise loss. */
+/** Campaign endings: the scenario each ends the campaign at and its outcome. Carcosa merges with
+ *  our world at Black Stars Rise (Resolution 3) or at Dim Carcosa (Resolution 4); a Dim Carcosa
+ *  resolution places it there. */
 const ENDINGS: { note: string; scenario: string; outcome: 'win' | 'loss' }[] = [
 	{ note: 'prevented_hasturs_escape', scenario: 'dim_carcosa', outcome: 'win' },
 	{ note: 'carcosa_merged', scenario: 'black_stars_rise', outcome: 'loss' },
@@ -187,11 +199,11 @@ const ENDINGS: { note: string; scenario: string; outcome: 'win' | 'loss' }[] = [
 ];
 
 /** Each story scenario the play reached with the mix it was played with. A transition that adds
- *  nothing known keeps the previous mix; the route ends at the furthest resolution, or where an
- *  ending note ends the campaign. */
+ *  nothing known keeps the previous mix; the route ends at the furthest of the last resolution and
+ *  the scenario an ending note ends the campaign at. */
 function tokenRoute(p: Play): TokenStep[] {
 	const ends = ENDINGS.filter((e) => p.has(e.note)).map((e) => storyIndex(e.scenario));
-	const last = ends.length ? Math.max(...ends) : reachedIndex(p);
+	const last = Math.max(reachedIndex(p), ...ends);
 	const route: TokenStep[] = [];
 	let mix: PtcToken[] = [];
 	for (let i = 0; i <= last; i++) {
@@ -233,7 +245,7 @@ function tokenMixes(runs: { play: Play; run: DcRun }[]): TokenScenarioTally[] {
 		const keys = [...possible, ...Object.keys(played).filter((k) => !possible.includes(k))];
 		const mixes = keys.map((key) => ({
 			mix: key.split(',') as PtcToken[],
-			plays: played[key] ?? { total: 0, byTier: {} }
+			plays: played[key] ?? emptyTally()
 		}));
 		return scenario === 'dim_carcosa' || Object.keys(played).length ? [{ scenario, mixes }] : [];
 	});
@@ -317,8 +329,7 @@ const STRANGER = 'chasing_the_stranger';
 function strangerDefeats(p: Play, scenario: string): number {
 	if (scenario === 'curtain_call')
 		return p.has('tried_to_warn_police') || p.has('chose_not_to_warn_police') ? 2 : 1;
-	const n = Number(p.choice(scenario, 'stranger_defeats') ?? 0);
-	return Number.isFinite(n) ? n : 0;
+	return choiceNumber(p, scenario, 'stranger_defeats') ?? 0;
 }
 
 /** The five dinner-party guests: the interview card (`vips_interviewed`), the enemy side
@@ -333,50 +344,29 @@ export const VIP_ROSTER: { asset: string; enemy: string; home: string }[] = [
 ];
 const vipByEnemy = new Map(VIP_ROSTER.map((v) => [v.enemy, v.asset]));
 
-export interface DatedCard {
-	code: string;
-	finishDate: number | null;
-}
-
 /** A random basic weakness drawn, with its bearer (null when not recorded). */
 export interface WeaknessDraw extends DatedCard {
 	bearer: string | null;
 }
 
-/** The viewed subject's investigators at their base printing; none without the subject's decks. */
-function subjectOf(p: Play): Set<string> {
-	return new Set((p.rec.subjectInvestigators ?? []).map(canonInvestigatorCode));
-}
-
-const csv = (v: string | undefined) => (v ?? '').split(',').filter(Boolean);
-
 /** The subject's own investigators among `codes`, dated by the play. */
 function subjectCards(p: Play, codes: Iterable<string>): DatedCard[] {
-	const subject = subjectOf(p);
-	return [...codes]
-		.map(canonInvestigatorCode)
-		.filter((code) => subject.has(code))
-		.map((code) => ({ code, finishDate: p.rec.finishDate ?? null }));
+	return subjectAmong(p, codes).map((code) => ({ code, finishDate: p.rec.finishDate ?? null }));
 }
 
 /** The Extra weakness picker paired by index with its bearer picker; a teammate's draw is left out,
  *  an unattributed one kept. */
 function weaknessDraws(p: Play, scenario: string): WeaknessDraw[] {
-	const subject = subjectOf(p);
-	const bearers = csv(p.choice(scenario, 'randomized_weakness_investigator'));
-	return csv(p.choice(scenario, 'randomized_weakness')).flatMap((code, i) => {
-		const bearer = bearers[i] ? canonInvestigatorCode(bearers[i]) : null;
-		return bearer && !subject.has(bearer)
-			? []
-			: [{ code, bearer, finishDate: p.rec.finishDate ?? null }];
-	});
+	return subjectPicks(p, scenario, 'randomized_weakness').map(({ code, investigator }) => ({
+		code,
+		bearer: investigator,
+		finishDate: p.rec.finishDate ?? null
+	}));
 }
 
 const RECENT_CAP = 7;
 
-export interface CampaignPtc {
-	family: string;
-	plays: number;
+export interface CampaignPtc extends CampaignBlobBase {
 	/** Over plays with at least one Doubt/Conviction mark. */
 	dcRuns: SignatureRuns<DcRun>;
 	dcSources: SourceTally<DcSide>[];
@@ -475,12 +465,6 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays) => {
 	});
 	const allRuns = runs.map((r) => r.run);
 
-	const strangerTallies: Record<string, Tally> = {};
-	for (const p of plays) {
-		const marks = p.count(STRANGER);
-		if (marks !== undefined) bumpTally(ensureTally(strangerTallies, String(marks)), p.tier);
-	}
-
 	const vipsInterviewed: Record<string, Tally> = {};
 	const vipsSlain: Record<string, Tally> = {};
 	const slainVips: Record<string, Tally> = {};
@@ -491,7 +475,7 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays) => {
 			bumpTally(ensureTally(vipsInterviewed, code), p.tier);
 		for (const code of p.items('vips_slain'))
 			bumpTally(ensureTally(vipsSlain, vipByEnemy.get(code) ?? code), p.tier);
-		const slain = csv(p.choice('the_last_king', 'slain_vips'));
+		const slain = pickedCards(p, 'the_last_king', 'slain_vips');
 		for (const code of slain) bumpTally(ensureTally(slainVips, code), p.tier);
 		const when = p.rec.finishDate ?? -Infinity;
 		if (
@@ -535,15 +519,15 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays) => {
 			DC_SIDES
 		),
 		tokenMixes: tokenMixes(runs),
-		stranger: Object.entries(strangerTallies)
-			.map(([marks, t]) => ({ marks: Number(marks), plays: t }))
-			.sort((a, b) => a.marks - b.marks),
+		stranger: tallyValueRows(plays, (p) => p.count(STRANGER)).map(({ value, tally }) => ({
+			marks: value,
+			plays: tally
+		})),
 		strangerHighscores: STORY_SCENARIOS.map((scenario) => {
-			const byTier: Record<string, number> = {};
-			for (const p of plays) {
+			const byTier = bestPerTier(plays, (p) => {
 				const n = strangerDefeats(p, scenario);
-				if (n > 0) byTier[p.tier] = Math.max(byTier[p.tier] ?? 0, n);
-			}
+				return n > 0 ? n : null;
+			});
 			return { scenario, max: Math.max(0, ...Object.values(byTier)), byTier };
 		}),
 		vipsInterviewed,
@@ -601,7 +585,7 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays) => {
 			danielPossessed: danielFate('possessed'),
 			insaneInvestigators: recentFirst(
 				plays.flatMap((p) =>
-					subjectCards(p, csv(p.choice('the_unspeakable_oath', 'insane_investigators')))
+					subjectCards(p, pickedCards(p, 'the_unspeakable_oath', 'insane_investigators'))
 				),
 				RECENT_CAP
 			)

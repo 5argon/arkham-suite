@@ -31,6 +31,16 @@ export interface SourceTally<S extends string = string> {
 	neutral: Tally | null;
 }
 
+/** The furthest scenario of `story` (in play order) the play recorded a resolution for; −1 when
+ *  none. */
+export function reachedIndex(story: readonly string[], p: Play): number {
+	let reached = -1;
+	story.forEach((s, i) => {
+		if (p.resolution(s) !== undefined) reached = i;
+	});
+	return reached;
+}
+
 /** Plays that reached the decision point either way. */
 export function sourcePlays(s: SourceTally): number {
 	return Object.values(s.sides).reduce((n, t) => n + t.total, s.neutral?.total ?? 0);

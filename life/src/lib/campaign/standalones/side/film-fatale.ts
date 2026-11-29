@@ -1,8 +1,8 @@
 /** Film Fatale: which of the three films each play shot and wrapped, André Patel, and the call time. */
-import { tallyPlays, type Play } from '../../records/play';
+import { pickedCards, tallyPlays, type Play } from '../../records/play';
 import type { Tally } from '../../utils/tally';
 import { defineStandalonePage } from '../define';
-import { pickedCards, type StandaloneRules } from '../rules';
+import type { StandaloneRules } from '../rules';
 
 const S = 'film_fatale';
 
@@ -15,7 +15,7 @@ export const FILMS = [
 
 export type FilmId = (typeof FILMS)[number]['id'];
 
-export const ANDRE_PATEL_CODE = '72024';
+const ANDRE_PATEL_CODE = '72024';
 
 /** The film a play shot: its resolution names it, else the prop missing from the victory display. */
 function filmOf(p: Play): FilmId | null {

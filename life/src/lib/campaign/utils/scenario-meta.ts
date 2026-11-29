@@ -1,9 +1,14 @@
-import { getCampaignLog } from '@5argon/arkham-campaign-data';
+import { getCampaignLog, type CampaignLog } from '@5argon/arkham-campaign-data';
 
-/** One scenario's campaign-data metadata (resolutions, verdicts, choices, reward kind, …). Only the
- *  family's own log is searched: a merged Return-to scenario needs `familyScenarioMeta`. */
+/** One scenario's campaign-data metadata (resolutions, verdicts, choices, reward kind, …) in a log. */
+export function scenarioMetaOf(log: CampaignLog | null | undefined, scenarioId: string) {
+	return log?.db.scenarioMeta?.find((m) => m.id === scenarioId);
+}
+
+/** {@link scenarioMetaOf} by family code. Only the family's own log is searched: a merged Return-to
+ *  scenario needs `familyScenarioMeta`. */
 export function scenarioMeta(family: string | null | undefined, scenarioId: string) {
-	return getCampaignLog(family ?? '')?.db.scenarioMeta?.find((m) => m.id === scenarioId);
+	return scenarioMetaOf(getCampaignLog(family ?? ''), scenarioId);
 }
 
 export type ResolutionVerdict = 'win' | 'loss' | 'neutral';

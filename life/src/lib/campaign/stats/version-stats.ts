@@ -1,11 +1,13 @@
 /**
  * Per-version stats for scenarios played in several versions. How a play's version is identified is
  * the only campaign-specific part, declared once per scenario in {@link VERSION_AXES}.
- */ import type { CampaignLog } from '@5argon/arkham-campaign-data';
+ */
+import type { CampaignLog } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
+import { readPlay } from '../records/play';
 import type { CampaignScenarios } from './scenario-stats';
-import { scenarioVerdicts, type ResolutionVerdict } from '../utils/scenario-meta';
-import { bumpTally, type Tally } from '../utils/tally';
+import { scenarioMetaOf, scenarioVerdicts, type ResolutionVerdict } from '../utils/scenario-meta';
+import { bumpCount, bumpTally, emptyTally, ensureTally, type Tally } from '../utils/tally';
 import {
 	arrivalDoomFromRecord,
 	echoesPlayerCountFromRecord,
@@ -115,8 +117,7 @@ function choiceAxis(scenarioId: string, choiceId: string): VersionAxis {
 	const key = `${scenarioId}.${choiceId}`;
 	return {
 		order: (log) =>
-			log.db.scenarioMeta?.find((m) => m.id === scenarioId)?.choices?.find((c) => c.id === choiceId)
-				?.options ?? [],
+			scenarioMetaOf(log, scenarioId)?.choices?.find((c) => c.id === choiceId)?.options ?? [],
 		classify: (rec) => rec.scenarioChoices?.[key] ?? null,
 		versionFromLog: false
 	};
@@ -212,7 +213,9 @@ export const VERSION_AXES: Record<string, VersionAxis | VersionAxis[]> = {
 	)
 };
 
-/** Bucket the family's plays of one scenario by version. */
+/** Bucket the family's plays of one scenario by version. A Return-to play merged into the family
+ *  records the scenario under its `return_to_` id, so its resolution and reward are read with the
+ *  same fallback the classifiers use. */
 export function buildVersionStats(
 	records: CampaignRecord[],
 	scenarioId: string,
@@ -224,7 +227,7 @@ export function buildVersionStats(
 	const order = typeof axis.order === 'function' ? axis.order(log) : axis.order;
 	if (!order.length && !axis.open) return [];
 	const kind = axis.kind ?? 'version';
-	const outcomes = scenarioVerdicts(log.db.scenarioMeta?.find((m) => m.id === scenarioId));
+	const outcomes = scenarioVerdicts(scenarioMetaOf(log, scenarioId));
 	const blank = (value: string): VersionStat => ({
 		value,
 		kind,
@@ -243,17 +246,18 @@ export function buildVersionStats(
 		let s = byValue.get(v);
 		if (!s && axis.open) byValue.set(v, (s = blank(v)));
 		if (!s) continue;
-		const tier = rec.recorded.difficulty ?? 'standard';
+		const play = readPlay(rec);
+		const tier = play.tier;
 		s.plays += 1;
-		s.playsByTier[tier] = (s.playsByTier[tier] ?? 0) + 1;
-		const resolution = rec.scenarioResolutions?.[scenarioId];
+		bumpCount(s.playsByTier, tier);
+		const resolution = play.resolution(scenarioId);
 		if (resolution) {
-			bumpTally((s.tallies[resolution] ??= { total: 0, byTier: {} }), tier);
+			bumpTally(ensureTally(s.tallies, resolution), tier);
 			const verdict = outcomes[resolution];
-			if (verdict === 'win') bumpTally((s.succeed ??= { total: 0, byTier: {} }), tier);
-			else if (verdict === 'loss') bumpTally((s.failed ??= { total: 0, byTier: {} }), tier);
+			if (verdict === 'win') bumpTally((s.succeed ??= emptyTally()), tier);
+			else if (verdict === 'loss') bumpTally((s.failed ??= emptyTally()), tier);
 		}
-		const xp = rec.scenarioXp?.[scenarioId];
+		const xp = play.xp(scenarioId);
 		if (typeof xp === 'number') {
 			s.best = s.best === null ? xp : Math.max(s.best, xp);
 			s.bestByTier[tier] = Math.max(s.bestByTier[tier] ?? xp, xp);

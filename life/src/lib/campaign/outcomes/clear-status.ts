@@ -20,6 +20,7 @@ import {
 	recordsByFamily
 } from '../records/campaign-family';
 import { campaignGroupOf, GROUPED_CAMPAIGNS } from '../utils/campaign-group';
+import { noteKey, tierOf } from '../records/play';
 import { cleanEntryText } from '../utils/entry-text';
 import { bumpTally, ensureTally, type Tally } from '../utils/tally';
 
@@ -29,11 +30,11 @@ export type ClearState = 'cleared' | 'special' | 'attempted';
 const RANK: Record<ClearState, number> = { cleared: 3, special: 2, attempted: 1 };
 
 const DWL_FINALE_NOTES = [
-	'campaign_notes.closed_tear',
-	'campaign_notes.yog_sothoth_fled',
-	'campaign_notes.yog_sothoth_became_one_with_reality',
-	'campaign_notes.yog_sothoth_escaped'
-];
+	'closed_tear',
+	'yog_sothoth_fled',
+	'yog_sothoth_became_one_with_reality',
+	'yog_sothoth_escaped'
+].map(noteKey);
 
 /** Dunwich's Lost in Time and Space R2 (the investigators win but are never seen again) writes no
  *  campaign note: the Extra `final_act` = Act 4 with no finale note recorded is its only trace. */
@@ -85,7 +86,7 @@ export function buildClearGrid(records: CampaignRecord[], mergeReturnTo = true):
 		for (const rec of recs) {
 			const state = recordClearState(rec);
 			if (!state) continue;
-			const tier = rec.recorded.difficulty ?? 'standard';
+			const tier = tierOf(rec);
 			const prev = byTier[tier];
 			if (!prev || RANK[state] > RANK[prev]) byTier[tier] = state;
 		}
@@ -166,7 +167,7 @@ export function buildWinLossRecord(
 			byTier: {}
 		};
 		for (const rec of recs) {
-			const tier = rec.recorded.difficulty ?? 'standard';
+			const tier = tierOf(rec);
 			const t = (row.byTier[tier] ??= { plays: 0, wins: 0, losses: 0, special: 0 });
 			row.plays += 1;
 			t.plays += 1;
@@ -204,8 +205,6 @@ export interface CampaignEndings {
 	family: string;
 	name: string;
 	endings: Ending[];
-	reachedCount: number;
-	bestReached: boolean;
 }
 
 /** The display text of an ending / outcome log key; the key itself when the entry has no text. */
@@ -220,7 +219,7 @@ export function buildEndings(records: CampaignRecord[], mergeReturnTo = true): C
 	for (const [family, { log: familyLog, recs, codes }] of recordsByFamily(records, mergeReturnTo)) {
 		const tallies: Record<string, Tally> = {};
 		for (const rec of recs) {
-			const tier = rec.recorded.difficulty ?? 'standard';
+			const tier = tierOf(rec);
 			for (const k of rec.recorded.recordedLogs ?? []) bumpTally(ensureTally(tallies, k), tier);
 			if (dwlWonLostForever(familyLog, rec.recorded, rec.scenarioChoices)) {
 				bumpTally(ensureTally(tallies, DWL_WIN_LOST_FOREVER_KEY), tier);
@@ -257,9 +256,7 @@ export function buildEndings(records: CampaignRecord[], mergeReturnTo = true): C
 		out.push({
 			family,
 			name: familyLog.db.name,
-			endings,
-			reachedCount: endings.filter((e) => e.reached).length,
-			bestReached: endings.some((e) => e.kind === 'best' && e.reached)
+			endings
 		});
 	}
 	return out;

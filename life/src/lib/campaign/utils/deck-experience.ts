@@ -7,6 +7,7 @@
  * not their deckbuilding cost); customization XP and taboo changes are not counted.
  */
 import * as m from '$lib/paraglide/messages.js';
+import { parseDeckVersions } from '../decks/deck-versions';
 
 export interface XpTier {
 	tier: number;
@@ -32,7 +33,7 @@ const xpTier = (tier: number): XpTier => ({
 export const XP_TIERS: XpTier[] = [1, 2, 3, 4, 5].map(xpTier);
 
 /** A deck may not include this much experience. */
-export const STANDALONE_XP_CAP = 50;
+const STANDALONE_XP_CAP = 50;
 
 /** The tier a total falls into; null at or over the cap. */
 export function xpRangeTier(total: number): XpTier | null {
@@ -40,25 +41,13 @@ export function xpRangeTier(total: number): XpTier | null {
 	return XP_TIERS.find((t) => total >= t.min && total <= t.max) ?? null;
 }
 
-interface AhdbSlots {
-	slots?: Record<string, number>;
-	ignoreDeckLimitSlots?: Record<string, number>;
-}
-
 /** The higher-level experience of an ArkhamDB deck JSON, given each code's printed level. */
 export function deckExperience(ahdbJson: string, xpByCode: Map<string, number>): number {
-	let json: AhdbSlots;
-	try {
-		json = JSON.parse(ahdbJson) as AhdbSlots;
-	} catch {
-		return 0;
-	}
+	const [version] = parseDeckVersions({ versions: [{ sequenceIndex: 0, ahdbJson }] });
 	let total = 0;
-	for (const slots of [json.slots, json.ignoreDeckLimitSlots]) {
-		for (const [code, qty] of Object.entries(slots ?? {})) {
-			const xp = xpByCode.get(code) ?? 0;
-			if (xp >= 1) total += xp * qty;
-		}
+	for (const [code, qty] of version?.entries ?? []) {
+		const xp = xpByCode.get(code) ?? 0;
+		if (xp >= 1) total += xp * qty;
 	}
 	return total;
 }

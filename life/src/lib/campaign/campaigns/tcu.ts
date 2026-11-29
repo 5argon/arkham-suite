@@ -1,12 +1,21 @@
-/** The Circle Undone per-campaign tallies. Everything is read from the campaign log. */
+/** The Circle Undone per-campaign tallies, read from the campaign log. How far a play got and the
+ *  Before the Black Throne version come from the Extra resolutions. */
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import type { EndingKind } from '../outcomes/clear-status';
 import type { CampaignRecord } from '../records/campaign-record';
-import { countNotes, noteKey, readPlay, tallyPlays, type Play } from '../records/play';
-import type { SignatureRuns } from '../utils/signature-runs';
-import { bumpTally, ensureTally, extentOf, type Tally } from '../utils/tally';
-import { defineCampaignBuilder } from './define';
 import {
+	countNotes,
+	noteKey,
+	readPlay,
+	tallyPlays,
+	tallyValueRows,
+	type Play
+} from '../records/play';
+import type { SignatureRuns } from '../utils/signature-runs';
+import { extentOf, type Tally } from '../utils/tally';
+import { defineCampaignBuilder, type CampaignBlobBase } from './define';
+import {
+	reachedIndex,
 	signatureSideRuns,
 	sideTotals,
 	tallySources,
@@ -26,14 +35,6 @@ const STORY_SCENARIOS = [
 	'in_the_clutches_of_chaos',
 	'before_the_black_throne'
 ];
-
-function reachedIndex(p: Play): number {
-	let reached = -1;
-	STORY_SCENARIOS.forEach((s, i) => {
-		if (p.resolution(s) !== undefined) reached = i;
-	});
-	return reached;
-}
 
 /** The four who vanish at the estate (their cards, also their log sections) and their trail note. */
 const MISSING_PERSONS: { code: string; trail: string }[] = [
@@ -180,9 +181,7 @@ export interface TcuMemento {
 	returnTo: boolean;
 }
 
-export interface CampaignTcu {
-	family: string;
-	plays: number;
+export interface CampaignTcu extends CampaignBlobBase {
 	/** Over plays with at least one lean. */
 	allegianceRuns: SignatureRuns<AllegianceRun>;
 	allegianceSources: SourceTally<AllegianceSide>[];
@@ -285,12 +284,6 @@ export const buildTcu = defineCampaignBuilder<CampaignTcu>('tcu', (plays) => {
 		}))
 		.filter((m) => !m.returnTo || m.found.total);
 
-	const heretics: Record<string, Tally> = {};
-	for (const p of plays) {
-		const n = p.count('heretics_released');
-		if (n !== undefined) bumpTally(ensureTally(heretics, String(n)), p.tier);
-	}
-
 	const endings = Object.fromEntries(
 		FINALE_ENDINGS.map((e) => [e.id, plays.filter((p) => reachedEnding(p, e.note)).length])
 	) as CampaignTcu['endings'];
@@ -302,7 +295,7 @@ export const buildTcu = defineCampaignBuilder<CampaignTcu>('tcu', (plays) => {
 		),
 		allegianceSources: tallySources(ALLEGIANCE_SIDES, TCU_ALLEGIANCE_SOURCES, runs, {
 			in_the_clutches_of_chaos: (p) =>
-				reachedIndex(p) >= STORY_SCENARIOS.indexOf('in_the_clutches_of_chaos')
+				reachedIndex(STORY_SCENARIOS, p) >= STORY_SCENARIOS.indexOf('in_the_clutches_of_chaos')
 		}),
 		allegiance: countNotes(plays, {
 			deceivingLodge: 'deceiving_the_lodge',
@@ -330,9 +323,9 @@ export const buildTcu = defineCampaignBuilder<CampaignTcu>('tcu', (plays) => {
 			hidCoven: 'hid_knowledge_of_coven'
 		}),
 		wagesOfSin: {
-			hereticsReleased: Object.entries(heretics)
-				.map(([n, t]) => ({ released: Number(n), plays: t }))
-				.sort((a, b) => a.released - b.released),
+			hereticsReleased: tallyValueRows(plays, (p) => p.count('heretics_released')).map(
+				({ value, tally }) => ({ released: value, plays: tally })
+			),
 			hereticsReleasedMax: extentOf(plays.map((p) => p.count('heretics_released'))).max,
 			survivedWatcher: plays.filter((p) => p.has('survived_the_watchers_embrace')).length
 		},

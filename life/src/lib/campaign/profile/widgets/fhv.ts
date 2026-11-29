@@ -21,39 +21,32 @@ export default campaignWidgets(
 		{ id: 'fhvTheo', label: m.framework_label_fhv_theo },
 		{
 			id: 'fhvScWrittenInRock',
-			label: m.framework_label_fhv_sc_written_in_rock,
 			scenario: 'written_in_rock'
 		},
 		{
 			id: 'fhvScHemlockHouse',
-			label: m.framework_label_fhv_sc_hemlock_house,
 			scenario: 'hemlock_house',
 			nonLog: 'partial'
 		},
 		{
 			id: 'fhvScSilentHeath',
-			label: m.framework_label_fhv_sc_silent_heath,
 			scenario: 'the_silent_heath'
 		},
 		{
 			id: 'fhvScLostSister',
-			label: m.framework_label_fhv_sc_lost_sister,
 			scenario: 'the_lost_sister'
 		},
 		{
 			id: 'fhvScThingDepths',
-			label: m.framework_label_fhv_sc_thing_depths,
 			scenario: 'the_thing_in_the_depths'
 		},
 		{
 			id: 'fhvScTwistedHollow',
-			label: m.framework_label_fhv_sc_twisted_hollow,
 			scenario: 'the_twisted_hollow'
 		},
 		{ id: 'fhvDance', label: m.framework_label_fhv_dance, fullWidth: true },
 		{
 			id: 'fhvScLongestNight',
-			label: m.framework_label_fhv_sc_longest_night,
 			scenario: 'the_longest_night',
 			fullWidth: true,
 			nonLog: 'partial'
@@ -61,7 +54,6 @@ export default campaignWidgets(
 		{ id: 'fhvFinalEvening', label: m.framework_label_fhv_final_evening, fullWidth: true },
 		{
 			id: 'fhvFate',
-			label: m.framework_label_fhv_fate,
 			scenario: 'fate_of_the_vale',
 			fullWidth: true
 		},

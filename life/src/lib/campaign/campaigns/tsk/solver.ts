@@ -16,11 +16,14 @@ import {
 	type CoterieMemberVotes,
 	type Vote
 } from '@5argon/arkham-tsk-solver';
-import { CardType, EncounterSet, getScenarioData, Scenario } from '@5argon/arkham-kohaku';
+import { CardType, type EncounterSet } from '@5argon/arkham-kohaku';
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import { cardByCode, getAllCards } from '$lib/card-data';
+import { scenarioName } from '../../records/campaign-log-source';
 import type { CampaignRecord } from '../../records/campaign-record';
 import { noteKey } from '../../records/play';
+import { capitalizeFirst } from '../../utils/entry-text';
+import { campaignScenarioSet } from '../../utils/standalone-scenarios';
 import { congressVersionForJudgment } from './rules';
 
 const TSK = 'tskc';
@@ -119,8 +122,6 @@ export interface CoterieVoteRow {
 	isDefault?: boolean;
 }
 
-const capitalize = (s: string): string => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
-
 let _voteRows: CoterieVoteRow[] | null = null;
 /** Every member's default vote and each recordable way to change it, in vote-table order. */
 export function coterieVoteRows(): CoterieVoteRow[] {
@@ -150,7 +151,7 @@ export function coterieVoteRows(): CoterieVoteRow[] {
 				...base,
 				toVote: t.toVote,
 				triggerNoteKeys: noteIds.map(noteKey),
-				triggerLabel: capitalize(t.triggerLogs.map((l) => logText(l)).join(' / '))
+				triggerLabel: capitalizeFirst(t.triggerLogs.map((l) => logText(l)).join(' / '))
 			});
 		}
 	}
@@ -287,8 +288,6 @@ export function versionTableLabel(scenarioId: string, versionId: string): string
 
 // ─── Route steps ──────────────────────────────────────────────────────────────
 
-const KOHAKU_SCENARIOS = new Set<string>(Object.values(Scenario));
-
 export interface RouteStepInfo {
 	scenarioId: string;
 	name: string;
@@ -306,15 +305,8 @@ export function routeStepInfo(step: {
 	finaleVersion?: string;
 }): RouteStepInfo {
 	const id = step.scenarioId;
-	const name = getCampaignLog(TSK)?.en.scenarioNames?.[id] ?? id;
-	let iconSet: EncounterSet | null = null;
-	if (KOHAKU_SCENARIOS.has(id)) {
-		try {
-			iconSet = getScenarioData(id as Scenario)?.representativeSet ?? null;
-		} catch {
-			iconSet = null;
-		}
-	}
+	const name = scenarioName(TSK, id);
+	const iconSet = campaignScenarioSet(id);
 	const ref = scenarioReference(id);
 	let badge: string | undefined;
 	let tierLabel = '';
@@ -343,7 +335,7 @@ export function routeStepInfo(step: {
 
 let _keyCardByName: Map<string, string> | null = null;
 /** A Scarlet Key's front card code by its name. */
-export function keyCardCodeForName(name: string): string | null {
+function keyCardCodeForName(name: string): string | null {
 	if (!_keyCardByName) {
 		_keyCardByName = new Map();
 		for (const c of getAllCards()) {
@@ -404,7 +396,6 @@ const TSK_KEY_OVERRIDE: Record<string, { name: string; code: string }> = {
 
 export interface ScenarioReference {
 	scenarioId: string;
-	fileCode: string;
 	title: string;
 	location: string;
 	note: string;
@@ -425,7 +416,6 @@ export function scenarioReference(scenarioId: string): ScenarioReference | null 
 	const kName = override?.name ?? (keyId ? keyName(keyId) : '');
 	return {
 		scenarioId,
-		fileCode,
 		title: en?.title ?? scenarioId,
 		location: en?.location ?? (file?.locationIds?.[0] ? locationName(file.locationIds[0]) : ''),
 		note: en?.note ?? '',

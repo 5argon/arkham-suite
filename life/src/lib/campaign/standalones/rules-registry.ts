@@ -1,4 +1,5 @@
 /** Each standalone page's shared rules (endings, cards earned), by page key. */
+import { standaloneKey } from './define';
 import type { StandaloneRules } from './rules';
 import { CARNEVALE_RULES, ROUGAROU_RULES } from './side/bayou-and-carnevale';
 import { BLOB_ELSE_RULES, BLOB_RULES } from './side/blob';
@@ -30,5 +31,5 @@ const ALL: StandaloneRules[] = [
 ];
 
 export const STANDALONE_RULES: Readonly<Record<string, StandaloneRules>> = Object.fromEntries(
-	ALL.map((r) => [`side.${r.scenario}`, r])
+	ALL.map((r) => [standaloneKey('side', r.scenario), r])
 );

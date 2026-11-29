@@ -6,6 +6,7 @@ import { getCampaignLog, resolutionTraumaEffects } from '@5argon/arkham-campaign
 import type { CardCode } from '@5argon/arkham-kohaku';
 import type { CampaignRecord } from '../records/campaign-record';
 import { familyOf, contributingFamilies } from '../records/campaign-family';
+import { tierOf } from '../records/play';
 
 /** One recorded resolution that kills and/or maddens. */
 export interface TraumaEvent {
@@ -44,11 +45,7 @@ export interface InvestigatorTrauma {
 export interface TraumaTally {
 	killed: number;
 	insane: number;
-	killedNotInsane: number;
-	insaneNotKilled: number;
 	pyrrhic: number;
-	/** Guaranteed trauma on a resolution that ends nothing (the campaign went on). */
-	casualties: number;
 	/** Conditional trauma only. */
 	possible: number;
 	/** Empty until {@link attributeTraumaInvestigators} fills it at assembly (it needs deck data). */
@@ -66,7 +63,7 @@ export function buildTraumaTally(records: CampaignRecord[], mergeReturnTo = true
 		if (!log) continue;
 		const family = familyOf(log);
 		const families = contributingFamilies(log, mergeReturnTo);
-		const difficulty = rec.recorded.difficulty ?? 'standard';
+		const difficulty = tierOf(rec);
 		const byKey = new Map(
 			resolutionTraumaEffects(log).map((e) => [`${e.scenario}.${e.resolution}`, e.effect])
 		);
@@ -123,11 +120,7 @@ export function buildTraumaTally(records: CampaignRecord[], mergeReturnTo = true
 	return {
 		killed: events.filter((e) => e.killed === 'yes').length,
 		insane: events.filter((e) => e.insane === 'yes').length,
-		killedNotInsane: events.filter((e) => e.killed === 'yes' && e.insane !== 'yes').length,
-		insaneNotKilled: events.filter((e) => e.insane === 'yes' && e.killed !== 'yes').length,
 		pyrrhic: events.filter((e) => e.pyrrhic).length,
-		casualties: events.filter((e) => !e.result && (e.killed === 'yes' || e.insane === 'yes'))
-			.length,
 		possible: events.filter(
 			(e) =>
 				e.killed !== 'yes' && e.insane !== 'yes' && (e.killed === 'maybe' || e.insane === 'maybe')
@@ -140,8 +133,7 @@ export function buildTraumaTally(records: CampaignRecord[], mergeReturnTo = true
 /** Guaranteed `all`-target deaths / insanities per investigator of each play, most first. */
 export function attributeTraumaInvestigators(
 	events: TraumaEvent[],
-	// A cards segment cached before `investigatorsByCampaign` existed passes undefined.
-	investigatorsByCampaign: Record<string, CardCode[]> = {}
+	investigatorsByCampaign: Record<string, CardCode[]>
 ): InvestigatorTrauma[] {
 	const perInv = new Map<CardCode, { killed: number; insane: number }>();
 	for (const e of events) {

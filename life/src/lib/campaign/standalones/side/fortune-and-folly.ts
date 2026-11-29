@@ -26,7 +26,7 @@ const skipped = (p: Play) =>
 	p.choice(S, 'ask_skip_part_1') === 'skip' || p.has('hidden.fof_skip_part_1');
 
 /** The tasks Part II's rewards count: skipping the stakeout adds 2. */
-export function fofTasks(p: Play): number | undefined {
+function fofTasks(p: Play): number | undefined {
 	const n = choiceNumber(p, S, 'completed_tasks');
 	return n == null ? undefined : n + (skipped(p) ? 2 : 0);
 }

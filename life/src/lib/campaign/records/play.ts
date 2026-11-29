@@ -3,15 +3,21 @@
  * notes, counts, section items and Extra inputs the same way.
  */
 import type { Tally } from '../utils/tally';
-import { bumpTally, emptyTally } from '../utils/tally';
+import { bumpTally, emptyTally, ensureTally } from '../utils/tally';
 import type { CampaignRecord } from './campaign-record';
+import { splitCodes } from './extra-fields';
+import { noteKey } from './log-keys';
 
-const NOTE_PREFIX = 'campaign_notes.';
+export { noteKey };
+
 const RETURN_TO_PREFIX = 'return_to_';
 
-/** A bare note id means `campaign_notes.<id>`; anything with a dot is already a full log key. */
-export function noteKey(id: string): string {
-	return id.includes('.') ? id : NOTE_PREFIX + id;
+/** The tier of a play recorded without one. */
+export const DEFAULT_TIER = 'standard';
+
+/** A play's difficulty tier. */
+export function tierOf(rec: Pick<CampaignRecord, 'recorded'>): string {
+	return rec.recorded.difficulty ?? DEFAULT_TIER;
 }
 
 export interface Play {
@@ -20,6 +26,8 @@ export interface Play {
 	readonly tier: string;
 	/** A full `"section.id"` log key (or a bare note id) was recorded. */
 	has(key: string): boolean;
+	/** The key was recorded and then crossed off. */
+	crossed(key: string): boolean;
 	/** The numeric argument recorded on a log key, or a count section's value. */
 	count(key: string): number | undefined;
 	/** The item ids recorded in a cards / supplies / keys / checklist section. */
@@ -28,6 +36,8 @@ export interface Play {
 	resolution(scenario: string): string | undefined;
 	/** Extra: a scenario choice value, with the same Return-to fallback as {@link resolution}. */
 	choice(scenario: string, choiceId: string): string | undefined;
+	/** Extra: the reward recorded (victory display or Experience), with the same Return-to fallback. */
+	xp(scenario: string): number | undefined;
 }
 
 const NO_ITEMS: ReadonlySet<string> = new Set();
@@ -37,15 +47,18 @@ export function readPlay(rec: CampaignRecord): Play {
 	const counts = rec.recorded.logCounts ?? {};
 	const resolutions = rec.scenarioResolutions ?? {};
 	const choices = rec.scenarioChoices ?? {};
+	const xp = rec.scenarioXp ?? {};
 	return {
 		rec,
-		tier: rec.recorded.difficulty ?? 'standard',
+		tier: tierOf(rec),
 		has: (key) => logs.has(noteKey(key)),
+		crossed: (key) => rec.recorded.crossedLogs?.has(noteKey(key)) ?? false,
 		count: (key) => counts[noteKey(key)] ?? counts[key],
 		items: (section) => rec.recorded.recordedSectionItems?.[section] ?? NO_ITEMS,
 		resolution: (scenario) => resolutions[scenario] ?? resolutions[RETURN_TO_PREFIX + scenario],
 		choice: (scenario, choiceId) =>
-			choices[`${scenario}.${choiceId}`] ?? choices[`${RETURN_TO_PREFIX}${scenario}.${choiceId}`]
+			choices[`${scenario}.${choiceId}`] ?? choices[`${RETURN_TO_PREFIX}${scenario}.${choiceId}`],
+		xp: (scenario) => xp[scenario] ?? xp[RETURN_TO_PREFIX + scenario]
 	};
 }
 
@@ -87,16 +100,45 @@ export function choiceNumber(p: Play, scenario: string, choiceId: string): numbe
 	return Number.isFinite(n) ? n : undefined;
 }
 
+/** The card codes an Extra card picker recorded, from its comma-joined answer. */
+export function pickedCards(p: Play, scenario: string, choiceId: string): string[] {
+	return splitCodes(p.choice(scenario, choiceId) ?? '');
+}
+
 /** How many plays ended on each value of a per-play number: `{ '5': Tally, '6': Tally }`. */
 export function tallyValues(
 	plays: readonly Play[],
-	value: (p: Play) => number | undefined
+	value: (p: Play) => number | null | undefined
 ): Record<string, Tally> {
 	const out: Record<string, Tally> = {};
 	for (const p of plays) {
 		const v = value(p);
 		if (v == null) continue;
-		bumpTally((out[v] ??= emptyTally()), p.tier);
+		bumpTally(ensureTally(out, String(v)), p.tier);
+	}
+	return out;
+}
+
+/** {@link tallyValues} as rows, lowest value first. */
+export function tallyValueRows(
+	plays: readonly Play[],
+	value: (p: Play) => number | null | undefined
+): { value: number; tally: Tally }[] {
+	return Object.entries(tallyValues(plays, value))
+		.map(([v, tally]) => ({ value: Number(v), tally }))
+		.sort((a, b) => a.value - b.value);
+}
+
+/** The highest value of a per-play number on each difficulty, over the plays that have one. */
+export function bestPerTier(
+	plays: readonly Play[],
+	value: (p: Play) => number | null | undefined
+): Record<string, number> {
+	const out: Record<string, number> = {};
+	for (const p of plays) {
+		const v = value(p);
+		if (v == null) continue;
+		out[p.tier] = Math.max(out[p.tier] ?? 0, v);
 	}
 	return out;
 }

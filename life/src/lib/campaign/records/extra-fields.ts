@@ -2,6 +2,7 @@
  * The Extra tab's per-scenario fields. Each rides one reserved section, keyed by the scenario id
  * (`choice.*` and `tier.*` add a `.<sub>` suffix), with at most one arg.
  */
+import type { CampaignLogEntry } from '$lib/database/document';
 import {
 	RESERVED,
 	firstString,
@@ -47,7 +48,7 @@ function locate(scenario: string, field: ExtraField) {
 }
 
 /** The field an entry records for `scenario`, or null when it is not one of its Extra fields. */
-function fieldOf(l: LocalLog, scenario: string): ExtraField | null {
+function fieldOf(l: CampaignLogEntry, scenario: string): ExtraField | null {
 	const kind = KIND_BY_SECTION.get(l.section);
 	if (!kind) return null;
 	if (l.key === scenario) return kind as ExtraField;
@@ -56,7 +57,7 @@ function fieldOf(l: LocalLog, scenario: string): ExtraField | null {
 		: null;
 }
 
-function valueOf(l: LocalLog, arg: 'number' | 'string' | null): string {
+function valueOf(l: CampaignLogEntry, arg: 'number' | 'string' | null): string {
 	if (arg === null) return '1';
 	if (arg === 'string') return firstString(l.args) ?? '';
 	return l.args.find((a) => a.type === 'number')?.value ?? '';
@@ -64,7 +65,7 @@ function valueOf(l: LocalLog, arg: 'number' | 'string' | null): string {
 
 /** A scenario's recorded Extra values by field (`'1'` for a set flag); unset fields are absent. */
 export function readExtras(
-	logs: LocalLog[],
+	logs: readonly CampaignLogEntry[],
 	scenario: string
 ): Partial<Record<ExtraField, string>> {
 	const out: Partial<Record<ExtraField, string>> = {};

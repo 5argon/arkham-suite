@@ -4,6 +4,7 @@
  * segment is not filtered: difficulty doesn't change which cards were played.
  */
 import type { CampaignRecord } from './campaign-record';
+import { tierOf } from './play';
 import { campaignGroupOf } from '../utils/campaign-group';
 import { ALL_TIERS, type CampaignGroup, type DifficultyTier } from '../profile/profile-settings';
 
@@ -29,8 +30,6 @@ export function filterTrackedRecords(
 	trackedGroups: CampaignGroup[]
 ): CampaignRecord[] {
 	return records.filter(
-		(r) =>
-			tierTracked(r.recorded.difficulty ?? 'standard', trackedTiers) &&
-			groupTracked(r.campaignCode, trackedGroups)
+		(r) => tierTracked(tierOf(r), trackedTiers) && groupTracked(r.campaignCode, trackedGroups)
 	);
 }

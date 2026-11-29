@@ -2,10 +2,10 @@
  * The parallel-investigator challenge scenarios and Enthralling Encore: the advanced cards each play
  * earned or forced, each challenge's own score, and The Meddling of Meowlathotep's starting district.
  */
-import { choiceNumber, tallyPlays, tallyValues, type Play } from '../../records/play';
+import { choiceNumber, pickedCards, tallyPlays, tallyValues, type Play } from '../../records/play';
 import { bumpTally, emptyTally, type Tally } from '../../utils/tally';
 import { defineStandalonePage } from '../define';
-import { pickedCards, type StandaloneRules } from '../rules';
+import type { StandaloneRules } from '../rules';
 
 /** A swap question and which of its options moves each card. */
 interface Swap {
@@ -36,14 +36,14 @@ export interface Challenge {
 	good: Swap;
 	/** Loss: must upgrade the weakness or downgrade the advanced signature. */
 	bad: Swap;
-	win: string[];
-	loss: string[];
+	win: readonly string[];
+	loss: readonly string[];
 	/** The loss tile's face: the challenge's villain. */
 	villain?: string;
 	score?: ChallengeScore;
 }
 
-export const CHALLENGES: readonly Challenge[] = [
+const CHALLENGE_LIST = [
 	{
 		scenario: 'read_or_die',
 		prefix: 'rod',
@@ -148,15 +148,19 @@ export const CHALLENGES: readonly Challenge[] = [
 		loss: ['no_resolution_defeated'],
 		score: { choice: 'earn_jack_xp', kind: 'number', max: 4 }
 	}
-];
+] as const satisfies readonly Challenge[];
+
+export type ChallengeScenario = (typeof CHALLENGE_LIST)[number]['scenario'];
+
+export const CHALLENGES: readonly Challenge[] = CHALLENGE_LIST;
 
 export function challengeRules(c: Challenge): StandaloneRules {
 	return {
 		scenario: c.scenario,
 		prefix: c.prefix,
 		endings: [
-			{ id: 'won', kind: 'win', resolutions: c.win, code: c.investigator },
-			{ id: 'lost', kind: 'loss', resolutions: c.loss, code: c.villain }
+			{ id: 'won', kind: 'win', resolutions: [...c.win], code: c.investigator },
+			{ id: 'lost', kind: 'loss', resolutions: [...c.loss], code: c.villain }
 		]
 	};
 }

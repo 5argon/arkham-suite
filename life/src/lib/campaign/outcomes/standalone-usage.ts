@@ -1,9 +1,10 @@
 /** How often each standalone scenario was played inside a campaign, per campaign family, from the
  *  standalones recorded in the editor's Extra tab. Names and resolution order come from
  *  campaign-data's `standaloneScenarios()` (ArkhamCards' Side Scenarios). */
-import { getCampaignLog, standaloneScenarios } from '@5argon/arkham-campaign-data';
+import { standaloneScenarios } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
-import { contributingFamilies } from '../records/campaign-family';
+import { recordsByFamily } from '../records/campaign-family';
+import { orderResolutions } from '../utils/resolutions';
 
 export interface StandaloneUsageRow {
 	scenario: string;
@@ -32,13 +33,6 @@ function catalog(): Map<string, CatalogEntry> {
 	return m;
 }
 
-/** Book order, with resolutions the catalogue doesn't list last. */
-function orderResolutions(reached: Set<string>, order: string[]): string[] {
-	const out = order.filter((r) => reached.has(r));
-	for (const r of reached) if (!order.includes(r)) out.push(r);
-	return out;
-}
-
 interface Acc {
 	count: number;
 	resolutions: Set<string>;
@@ -50,19 +44,12 @@ export function buildStandaloneUsage(
 	mergeReturnTo = true
 ): CampaignStandaloneUsage[] {
 	const cat = catalog();
-	const byFamily = new Map<string, Map<string, Acc>>();
-	for (const rec of records) {
-		const list = rec.standalones ?? [];
-		if (!list.length) continue;
-		const log = getCampaignLog(rec.campaignCode);
-		if (!log) continue;
-		for (const family of contributingFamilies(log, mergeReturnTo)) {
-			let fam = byFamily.get(family);
-			if (!fam) {
-				fam = new Map();
-				byFamily.set(family, fam);
-			}
-			for (const s of list) {
+	const out: CampaignStandaloneUsage[] = [];
+	const withStandalones = records.filter((rec) => rec.standalones?.length);
+	for (const [family, { log, recs }] of recordsByFamily(withStandalones, mergeReturnTo)) {
+		const fam = new Map<string, Acc>();
+		for (const rec of recs) {
+			for (const s of rec.standalones ?? []) {
 				// Only the side-story catalogue's scenarios: an imported record can name others.
 				if (!s.standalone || !cat.has(s.standalone)) continue;
 				let acc = fam.get(s.standalone);
@@ -74,10 +61,6 @@ export function buildStandaloneUsage(
 				if (s.resolution) acc.resolutions.add(s.resolution);
 			}
 		}
-	}
-
-	const out: CampaignStandaloneUsage[] = [];
-	for (const [family, fam] of byFamily) {
 		const standalones = [...fam.entries()]
 			.map(([scenario, acc]) => {
 				const c = cat.get(scenario);
@@ -90,7 +73,7 @@ export function buildStandaloneUsage(
 			})
 			.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 		const totalPlays = standalones.reduce((n, s) => n + s.count, 0);
-		out.push({ family, name: getCampaignLog(family)?.db.name ?? family, standalones, totalPlays });
+		out.push({ family, name: log.db.name, standalones, totalPlays });
 	}
 	return out.sort((a, b) => b.totalPlays - a.totalPlays || a.name.localeCompare(b.name));
 }

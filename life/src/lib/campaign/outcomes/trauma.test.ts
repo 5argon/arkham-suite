@@ -24,7 +24,6 @@ describe('buildTraumaTally (per-ending)', () => {
 		]);
 		expect(t.killed).toBe(1);
 		expect(t.insane).toBe(0);
-		expect(t.killedNotInsane).toBe(1);
 		expect(t.perInvestigator).toHaveLength(0); // filled only at assembly
 		expect(t.events[0]).toMatchObject({
 			family: 'notz',
@@ -42,7 +41,6 @@ describe('buildTraumaTally (per-ending)', () => {
 	it('flags a pyrrhic win (lead insane) and does NOT mark it party-wide', () => {
 		const t = buildTraumaTally([rec('tcu', { before_the_black_throne: 'R2' })]);
 		expect(t.insane).toBe(1);
-		expect(t.insaneNotKilled).toBe(1);
 		expect(t.pyrrhic).toBe(1);
 		expect(t.events[0].result).toBe('win');
 		expect(t.events[0].allInsane).toBe(false); // lead_investigator, not 'all'
@@ -51,7 +49,6 @@ describe('buildTraumaTally (per-ending)', () => {
 	it('treats a death with no win/lose result as a casualty, not a loss ending', () => {
 		const t = buildTraumaTally([rec('notz', { the_gathering: 'R3' })]);
 		expect(t.killed).toBe(1);
-		expect(t.casualties).toBe(1);
 		expect(t.events[0].result).toBeUndefined();
 		expect(t.events[0].allKilled).toBe(false); // not_resigned, not 'all'
 	});

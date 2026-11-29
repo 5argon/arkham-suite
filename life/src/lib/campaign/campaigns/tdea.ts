@@ -1,10 +1,11 @@
 /** The Dream-Quest (The Dream-Eaters A): the Evidence of Kadath track and each scenario's logged
  *  decisions. The threads shared with The Web of Dreams ride on `shared`. */
 import { countNotes } from '../records/play';
-import { defineCampaignBuilder } from './define';
+import { defineCampaignBuilder, type CampaignBlobBase } from './define';
 import {
 	buildTdeShared,
 	countTrack,
+	countValues,
 	TDEA_FAMILY,
 	type CampaignTdeShared,
 	type CountTrack
@@ -22,9 +23,7 @@ const ROUTE = {
 	timeless_realm: 'hidden.timeless_realm'
 };
 
-export interface CampaignTdea {
-	family: string;
-	plays: number;
+export interface CampaignTdea extends CampaignBlobBase {
 	shared: CampaignTdeShared;
 	/** Each Evidence of Kadath at Where the Gods Dwell removes one clue from the Onyx Gates. */
 	evidenceOfKadath: CountTrack & {
@@ -71,7 +70,7 @@ export interface CampaignTdea {
 }
 
 export const buildTdea = defineCampaignBuilder<CampaignTdea>(TDEA_FAMILY, (plays) => {
-	const evidence = countTrack(plays, EVIDENCE);
+	const evidence = countTrack(countValues(plays, EVIDENCE));
 	return {
 		shared: buildTdeShared(plays, TDEA_FAMILY),
 		evidenceOfKadath: {

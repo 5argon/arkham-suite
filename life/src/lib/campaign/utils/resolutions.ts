@@ -1,5 +1,13 @@
-/** Labels for campaign-data resolution ids (`R1`, `no_resolution`, `no_resolution_<tail>`). */
+/** Labels and ordering for campaign-data resolution ids (`R1`, `no_resolution`,
+ *  `no_resolution_<tail>`). */
 import * as m from '$lib/paraglide/messages.js';
+
+/** The reached resolutions in book order, with those the book order doesn't list last. */
+export function orderResolutions(reached: ReadonlySet<string>, order: readonly string[]): string[] {
+	const out = order.filter((r) => reached.has(r));
+	for (const r of reached) if (!order.includes(r)) out.push(r);
+	return out;
+}
 
 /** Human label for a resolution id, e.g. `R1` → "Resolution 1". */
 export function resolutionLabel(id: string): string {

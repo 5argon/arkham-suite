@@ -4,6 +4,7 @@
  */
 import type { CampaignRecord } from '../records/campaign-record';
 import { familyScenarioMeta, recordsByFamily } from '../records/campaign-family';
+import { tierOf } from '../records/play';
 import { scenarioVerdicts } from '../utils/scenario-meta';
 import { bumpTally, emptyTally, ensureTally, mergeTally, type Tally } from '../utils/tally';
 
@@ -35,7 +36,7 @@ export function buildResolutionCoverage(
 	for (const [family, { log, recs }] of recordsByFamily(records, mergeReturnTo)) {
 		const byScenario = new Map<string, Record<string, Tally>>();
 		for (const rec of recs) {
-			const tier = rec.recorded.difficulty ?? 'standard';
+			const tier = tierOf(rec);
 			for (const [scenario, resolution] of Object.entries(rec.scenarioResolutions ?? {})) {
 				let reached = byScenario.get(scenario);
 				if (!reached) byScenario.set(scenario, (reached = {}));

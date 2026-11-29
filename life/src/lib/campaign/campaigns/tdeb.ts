@@ -1,10 +1,11 @@
 /** The Web of Dreams (The Dream-Eaters B): the Steps of the Bridge track and each scenario's logged
  *  decisions. The threads shared with The Dream-Quest ride on `shared`. */
 import { countNotes } from '../records/play';
-import { defineCampaignBuilder } from './define';
+import { defineCampaignBuilder, type CampaignBlobBase } from './define';
 import {
 	buildTdeShared,
 	countTrack,
+	countValues,
 	TDEB_FAMILY,
 	type CampaignTdeShared,
 	type CountTrack
@@ -22,9 +23,7 @@ export interface StepsBand {
 	plays: number;
 }
 
-export interface CampaignTdeb {
-	family: string;
-	plays: number;
+export interface CampaignTdeb extends CampaignBlobBase {
 	shared: CampaignTdeShared;
 	/** Every doom band in order, with the plays that ended in it. */
 	stepsOfTheBridge: CountTrack & { bands: StepsBand[] };
@@ -47,22 +46,20 @@ export interface CampaignTdeb {
 	};
 }
 
-function stepsBands(distribution: Record<number, number>): StepsBand[] {
+function stepsBands(steps: readonly number[]): StepsBand[] {
 	return STEPS_BAND_FLOORS.map((from, doom) => {
 		const next = STEPS_BAND_FLOORS[doom + 1];
 		const to = next === undefined ? null : next - 1;
-		const plays = Object.entries(distribution)
-			.filter(([steps]) => +steps >= from && (to === null || +steps <= to))
-			.reduce((sum, [, n]) => sum + n, 0);
+		const plays = steps.filter((n) => n >= from && (to === null || n <= to)).length;
 		return { doom, from, to, plays };
 	});
 }
 
 export const buildTdeb = defineCampaignBuilder<CampaignTdeb>(TDEB_FAMILY, (plays) => {
-	const steps = countTrack(plays, 'steps_of_the_bridge');
+	const steps = countValues(plays, 'steps_of_the_bridge');
 	return {
 		shared: buildTdeShared(plays, TDEB_FAMILY),
-		stepsOfTheBridge: { ...steps, bands: stepsBands(steps.distribution) },
+		stepsOfTheBridge: { ...countTrack(steps), bands: stepsBands(steps) },
 		wakingNightmare: countNotes(plays, {
 			doctorJoined: 'doctor_joined_investigation',
 			doctorStayed: 'doctor_stayed_with_patients',

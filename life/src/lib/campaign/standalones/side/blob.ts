@@ -1,7 +1,7 @@
 /** The Blob That Ate Everything (and Everything Else): contained or devoured, and the Mi-Go Incursion rewards brought home. */
-import type { Play } from '../../records/play';
+import { pickedCards, type Play } from '../../records/play';
 import { defineStandalonePage } from '../define';
-import { pickedCards, type EndingRule, type StandaloneRules } from '../rules';
+import type { EndingRule, StandaloneRules } from '../rules';
 
 const BLOB = 'blob_that_ate_everything';
 const BLOB_ELSE = 'blob_that_ate_everything_else';

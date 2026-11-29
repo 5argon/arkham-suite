@@ -1,13 +1,13 @@
 /** Edge of the Earth: the expedition team's fates, supplies, camps, Fatal Mirage memories and endings. */
 import { getCampaignLog, isCleared, type CampaignLog } from '@5argon/arkham-campaign-data';
-import { countNotes, type Play } from '../records/play';
+import { countNotes, noteKey, type Play } from '../records/play';
 import { bumpCount, extentOf, type Extent } from '../utils/tally';
-import { defineCampaignBuilder } from './define';
+import { defineCampaignBuilder, type CampaignBlobBase } from './define';
 
 const TEAM_SECTION = 'expedition_team';
 const SUPPLIES_SECTION = 'supplies_recovered';
 const MEMORIES_SECTION = 'memories_banished';
-const CRASH_KEY = 'campaign_notes.killed_in_plane_crash';
+const CRASH_KEY = noteKey('killed_in_plane_crash');
 const FROST_TOKEN = 'frost';
 const FATAL_MIRAGE_RUNS = ['fatal_mirage', 'fatal_mirage_2', 'fatal_mirage_3'];
 
@@ -27,9 +27,7 @@ const DEMON_MEMBER_ALIAS: Record<string, string> = {
 	eliyah: 'ashevak'
 };
 
-export interface CampaignEoe {
-	family: string;
-	plays: number;
+export interface CampaignEoe extends CampaignBlobBase {
 	/** Member id → plays they were killed in the plane crash. */
 	killed: Record<string, number>;
 	/** Member id → plays they confronted their demons. */
@@ -200,10 +198,9 @@ export const buildEoe = defineCampaignBuilder<CampaignEoe>('eoe', (plays, log) =
 				if (st?.has('mia') && st.has('mia_crossed')) bumpCount(rescued, id);
 			}
 
-		const crossed = p.rec.recorded.crossedLogs;
 		for (const { id } of EOE_SUPPLIES) {
 			const key = `${SUPPLIES_SECTION}.${id}`;
-			if (p.has(key) && !crossed?.has(key)) bumpCount(supplies, id);
+			if (p.has(key) && !p.crossed(key)) bumpCount(supplies, id);
 		}
 		for (const { id } of EOE_CAMPS) if (p.has(id)) bumpCount(camped, id);
 		for (const { id } of EOE_MEMORY_LOCATIONS) if (banished(p, id)) bumpCount(locations, id);

@@ -27,7 +27,11 @@ export function mergeTally(a: Tally, b: Tally): Tally {
 }
 
 /** Adds `by` to `map[key]` and returns the new count. */
-export function bumpCount(map: Record<string, number>, key: string, by = 1): number {
+export function bumpCount<K extends string | number>(
+	map: Record<K, number>,
+	key: K,
+	by = 1
+): number {
 	return (map[key] = (map[key] ?? 0) + by);
 }
 
@@ -46,6 +50,12 @@ export function extentOf(values: Iterable<number | null | undefined>): Extent {
 		min = min === null ? v : Math.min(min, v);
 	}
 	return { max, min };
+}
+
+/** A card with the finish date of the play it comes from. */
+export interface DatedCard {
+	code: string;
+	finishDate: number | null;
 }
 
 /** Newest first by finish date (undated last), keeping at most `cap`. */

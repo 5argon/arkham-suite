@@ -51,6 +51,5 @@ describe('buildTtn', () => {
 		expect(b.culprits.albrecht.byTier).toEqual({ hard: 1, expert: 1 });
 		expect(b.endings.stoppedAlbrecht.byTier).toEqual({ expert: 1 });
 		expect(b.endings.stillAtLarge.total).toBe(1);
-		expect(b.azizaRescued.total).toBe(1);
 	});
 });

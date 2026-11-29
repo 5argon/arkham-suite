@@ -1,10 +1,10 @@
 /** The Dunwich Legacy per-scenario tallies. */
 import type { CampaignRecord } from '../records/campaign-record';
 import { dwlWonLostForever } from '../outcomes/clear-status';
-import { countNotes, readPlay, type Play } from '../records/play';
+import { countNotes, readPlay, tallyValueRows, type Play } from '../records/play';
 import type { Tally } from '../utils/tally';
-import { bumpTally, emptyTally, ensureTally } from '../utils/tally';
-import { defineCampaignBuilder } from './define';
+import { bumpTally, emptyTally } from '../utils/tally';
+import { defineCampaignBuilder, type CampaignBlobBase } from './define';
 
 const EXTRACURRICULAR = 'extracurricular_activity';
 const HOUSE_ALWAYS_WINS = 'the_house_always_wins';
@@ -51,9 +51,7 @@ export interface DwlPersonTally {
 	snatchedAgain: number;
 }
 
-export interface CampaignDwl {
-	family: string;
-	plays: number;
+export interface CampaignDwl extends CampaignBlobBase {
 	persons: Record<string, DwlPersonTally>;
 	sacrifices: Record<string, { survived: Tally; sacrificed: Tally }>;
 	silas: { killed: number; restored: number; banished: number };
@@ -121,12 +119,6 @@ export const buildDwl = defineCampaignBuilder<CampaignDwl>('dwl', (plays, log) =
 		}
 	}
 
-	const broodTallies: Record<string, Tally> = {};
-	for (const p of plays) {
-		const n = broodsEscaped(p);
-		if (n !== null) bumpTally(ensureTally(broodTallies, String(n)), p.tier);
-	}
-
 	const approach = (value: string) =>
 		plays.filter((p) => p.choice('the_miskatonic_museum', 'approach') === value).length;
 
@@ -154,9 +146,10 @@ export const buildDwl = defineCampaignBuilder<CampaignDwl>('dwl', (plays, log) =
 			stolen: NOTE.necStolen
 		}),
 		miskatonicApproach: { brokeIn: approach('broke_in'), spokeToAdam: approach('spoke_to_adam') },
-		broods: Object.entries(broodTallies)
-			.map(([n, tally]) => ({ escaped: Number(n), tally }))
-			.sort((a, b) => a.escaped - b.escaped),
+		broods: tallyValueRows(plays, broodsEscaped).map(({ value, tally }) => ({
+			escaped: value,
+			tally
+		})),
 		townsfolk: countNotes(plays, { calmed: NOTE.calmed, warned: NOTE.warned }),
 		wda: countNotes(plays, { enteredGate: NOTE.enteredGate, yogEscaped: NOTE.yogEscaped }),
 		finale: { ...finale, wonLostForever: plays.filter(wonLostForever).length },

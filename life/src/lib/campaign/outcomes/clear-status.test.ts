@@ -59,7 +59,7 @@ describe('buildClearGrid', () => {
 	it('mergeReturnTo=false keeps Return-to fully separate from the base', () => {
 		const grid = buildClearGrid(records(), false);
 		expect(grid).toHaveLength(2);
-		expect(grid.find((g) => g.family === 'tcu')!.plays).toBe(3); // rttcu no longer folds in
+		expect(grid.find((g) => g.family === 'tcu')!.plays).toBe(3); // without the rttcu play
 		expect(grid.find((g) => g.family === 'rttcu')!.plays).toBe(1);
 	});
 

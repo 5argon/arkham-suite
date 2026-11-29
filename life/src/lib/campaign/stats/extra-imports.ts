@@ -1,27 +1,22 @@
 /**
- * extra-imports.ts — aggregation over the opt-in "Extra Imports" data that is
- * not reverse-engineerable from the campaign log (recorded in the editor's Extra
- * tab). Per-scenario earned XP → a lifetime highscore per scenario across plays,
- * plus per-scenario CHOICES (e.g. PtC Hastur version) with a played-vs-won split:
- * a choice value is "won" when the play that recorded it also cleared the
- * campaign (the choice AND-ed with the winning-outcome log).
+ * The Extra tab's per-scenario inputs summed over a family's plays: each scenario's reward
+ * highscore, and how many plays recorded each value of each Extra choice.
  */
-import {
-	getCampaignLog,
-	isCleared,
-	playableScenarios,
-	type CampaignLog
-} from '@5argon/arkham-campaign-data';
+import { getCampaignLog, playableScenarios, type CampaignLog } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
-import { contributingFamilies, RT_PAIRS } from '../records/campaign-family';
+import {
+	familyScenarioMeta,
+	familyScenarioNames,
+	recordsByFamily,
+	returnToCodeFor
+} from '../records/campaign-family';
+import { tierOf } from '../records/play';
 import { choiceLabel } from './scenario-extras';
 
 export interface ChoiceValueStat {
 	value: string;
 	/** Plays that recorded this choice value. */
 	played: number;
-	/** Of those, plays that also won the campaign (choice ∧ winning outcome). */
-	won: number;
 }
 export interface ScenarioChoiceAgg {
 	id: string;
@@ -30,50 +25,31 @@ export interface ScenarioChoiceAgg {
 }
 export interface ScenarioXpStat {
 	scenario: string;
-	/** Display name (campaign-data `scenarioNames`), de-slugged id as fallback. */
+	/** The campaign-data scenario name; the de-slugged id when it has none. */
 	name: string;
 	best: number;
 	total: number;
-	plays: number;
-	/** Best XP recorded per difficulty tier (e.g. `{ standard: 12, hard: 8 }`). */
+	/** Best reward recorded per difficulty tier, e.g. `{ standard: 12, hard: 8 }`. */
 	bestByTier: Record<string, number>;
-	/** Plays recorded per difficulty tier (drives the per-difficulty "played" hover). */
-	playsByTier: Record<string, number>;
 	choices?: ScenarioChoiceAgg[];
 }
 export interface CampaignScenarioXp {
 	family: string;
 	name: string;
 	scenarios: ScenarioXpStat[];
-	totalBest: number;
 }
 
 interface XpAgg {
 	best: number;
 	total: number;
-	plays: number;
 	byTier: Record<string, number>;
-	playsByTier: Record<string, number>;
 }
 interface ChoiceAgg {
 	label: string;
-	byValue: Map<string, { played: number; won: number }>;
-}
-interface FamilyAgg {
-	name: string;
-	/** Every playable scenario in campaign (typical play) order. */
-	order: string[];
-	/** Scenario id → display name (campaign-data `scenarioNames`). */
-	names: Record<string, string>;
-	/** Every scenario id the campaign knows (scenarioMeta) — the gate that keeps unknown
-	 *  recorded keys (e.g. an ArkhamCards location id) from rendering. */
-	known: Set<string>;
-	xp: Map<string, XpAgg>;
-	ch: Map<string, Map<string, ChoiceAgg>>;
+	byValue: Map<string, number>;
 }
 
-/** De-slug a scenario id when campaign-data carries no display name. Exported so the
- *  compiled-profile hydrator reproduces scenario display names identically. */
+/** A scenario id as a title, for a scenario campaign-data has no name for. */
 export function deslugScenario(id: string): string {
 	return id
 		.replace(/^\d+[a-z]?_/, '')
@@ -81,10 +57,9 @@ export function deslugScenario(id: string): string {
 		.replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-/** A scenario's display name, disambiguating numbered repeats (e.g. `fatal_mirage_2` →
- *  "Fatal Mirage 2") that campaign-data collapses to one base display name. `names` is the
- *  family's `scenarioNames`; `orderIndex` maps each playable scenario id to its position.
- *  Exported so the compiled-profile hydrator reproduces these names identically. */
+/** A scenario's display name. campaign-data gives a numbered repeat (`fatal_mirage_2`) its base
+ *  scenario's name, so the number is appended ("Fatal Mirage 2"). `names` is the family's
+ *  `scenarioNames`; `orderIndex` maps each playable scenario id to its position. */
 export function scenarioDisplayName(
 	scenario: string,
 	names: Record<string, string>,
@@ -97,148 +72,92 @@ export function scenarioDisplayName(
 		: baseName;
 }
 
-/** Choices consumed by a dedicated widget (e.g. EotE `city_version` → the City of
- *  the Elder Things widget), so they don't also clutter the shared XP view. */
-const WIDGET_CONSUMED_CHOICES = new Set(['city_version']);
-
-/** Build a family's empty scenario aggregate. For a BASE family that has a Return-to variant, and when
- *  merging, union the Return-to catalogue (scenario order / names / known-ids) in AFTER the base ones,
- *  so Return-to plays folded into this family pass the `known` filter and render as their OWN rows,
- *  appended after the base scenarios. */
-function makeScenarioXpAgg(
-	family: string,
-	fallbackLog: CampaignLog,
-	mergeReturnTo: boolean
-): FamilyAgg {
-	const baseLog = getCampaignLog(family) ?? fallbackLog;
-	const order = [...playableScenarios(baseLog)];
-	const known = new Set((baseLog.db.scenarioMeta ?? []).map((m) => m.id));
-	let names = baseLog.en.scenarioNames ?? {};
-	if (mergeReturnTo) {
-		const rtCode = RT_PAIRS.find((p) => p.base === family)?.rt;
-		const rtLog = rtCode ? getCampaignLog(rtCode) : null;
-		if (rtLog) {
-			for (const id of playableScenarios(rtLog)) if (!known.has(id)) order.push(id);
-			for (const m of rtLog.db.scenarioMeta ?? []) known.add(m.id);
-			// Base names win for any shared id; the Return-to's own `return_to_*` names fill in the rest.
-			names = { ...(rtLog.en.scenarioNames ?? {}), ...names };
-		}
+/** A family's playable scenarios in book order. A base family that merges its Return-to box lists
+ *  the box's own scenarios after its own. */
+function scenarioOrder(family: string, log: CampaignLog, mergeReturnTo: boolean): string[] {
+	const order = [...playableScenarios(log)];
+	const rtCode = mergeReturnTo ? returnToCodeFor(family) : null;
+	const rtLog = rtCode ? getCampaignLog(rtCode) : null;
+	if (rtLog) {
+		const known = new Set((log.db.scenarioMeta ?? []).map((m) => m.id));
+		for (const id of playableScenarios(rtLog)) if (!known.has(id)) order.push(id);
 	}
-	return { name: baseLog.db.name, order, names, known, xp: new Map(), ch: new Map() };
+	return order;
 }
 
 export function buildScenarioXp(
 	records: CampaignRecord[],
 	mergeReturnTo = true
 ): CampaignScenarioXp[] {
-	const byFamily = new Map<string, FamilyAgg>();
-	for (const rec of records) {
-		const xp = rec.scenarioXp ?? {};
-		const choices = rec.scenarioChoices ?? {};
-		if (Object.keys(xp).length === 0 && Object.keys(choices).length === 0) continue;
-		const log = getCampaignLog(rec.campaignCode);
-		if (!log) continue;
-		const tier = rec.recorded.difficulty ?? 'standard';
-		// A choice value is "won" iff this play cleared the campaign.
-		const won = isCleared(log, rec.recorded) === true;
-		// A Return-to play contributes to its OWN family and (when merging) its BASE family too.
-		for (const family of contributingFamilies(log, mergeReturnTo)) {
-			let info = byFamily.get(family);
-			if (!info) {
-				info = makeScenarioXpAgg(family, log, mergeReturnTo);
-				byFamily.set(family, info);
-			}
-			for (const [scenario, val] of Object.entries(xp)) {
-				let s = info.xp.get(scenario);
-				if (!s) {
-					s = { best: 0, total: 0, plays: 0, byTier: {}, playsByTier: {} };
-					info.xp.set(scenario, s);
-				}
+	const withExtras = records.filter(
+		(rec) =>
+			Object.keys(rec.scenarioXp ?? {}).length > 0 ||
+			Object.keys(rec.scenarioChoices ?? {}).length > 0
+	);
+	const out: CampaignScenarioXp[] = [];
+	for (const [family, { log, recs }] of recordsByFamily(withExtras, mergeReturnTo)) {
+		const xp = new Map<string, XpAgg>();
+		const choices = new Map<string, Map<string, ChoiceAgg>>();
+		for (const rec of recs) {
+			const recLog = getCampaignLog(rec.campaignCode) ?? log;
+			const tier = tierOf(rec);
+			for (const [scenario, val] of Object.entries(rec.scenarioXp ?? {})) {
+				let s = xp.get(scenario);
+				if (!s) xp.set(scenario, (s = { best: 0, total: 0, byTier: {} }));
 				s.best = Math.max(s.best, val);
 				s.total += val;
-				s.plays += 1;
 				s.byTier[tier] = Math.max(s.byTier[tier] ?? 0, val);
-				s.playsByTier[tier] = (s.playsByTier[tier] ?? 0) + 1;
 			}
-			for (const [key, value] of Object.entries(choices)) {
+			for (const [key, value] of Object.entries(rec.scenarioChoices ?? {})) {
 				const dot = key.indexOf('.');
 				if (dot < 0) continue;
 				const scenario = key.slice(0, dot);
 				const choiceId = key.slice(dot + 1);
-				if (WIDGET_CONSUMED_CHOICES.has(choiceId)) continue;
-				let cm = info.ch.get(scenario);
-				if (!cm) {
-					cm = new Map();
-					info.ch.set(scenario, cm);
-				}
-				let c = cm.get(choiceId);
+				let byChoice = choices.get(scenario);
+				if (!byChoice) choices.set(scenario, (byChoice = new Map()));
+				let c = byChoice.get(choiceId);
 				if (!c) {
-					c = { label: choiceLabel(log, scenario, choiceId), byValue: new Map() };
-					cm.set(choiceId, c);
+					c = { label: choiceLabel(recLog, scenario, choiceId), byValue: new Map() };
+					byChoice.set(choiceId, c);
 				}
-				let v = c.byValue.get(value);
-				if (!v) {
-					v = { played: 0, won: 0 };
-					c.byValue.set(value, v);
-				}
-				v.played += 1;
-				if (won) v.won += 1;
+				c.byValue.set(value, (c.byValue.get(value) ?? 0) + 1);
 			}
 		}
-	}
 
-	const out: CampaignScenarioXp[] = [];
-	for (const [family, info] of byFamily) {
-		// Every playable scenario in campaign order, plus any recorded scenario the campaign knows
-		// (in scenarioMeta) appended after, so the widget shows the full campaign at a glance;
-		// unknown recorded keys are filtered out.
-		const orderIndex = new Map(info.order.map((id, i) => [id, i]));
-		const recorded = [...info.xp.keys(), ...info.ch.keys()].filter((id) => info.known.has(id));
-		const ids = new Set<string>([...info.order, ...recorded]);
-		const scenarios: ScenarioXpStat[] = [...ids]
+		// Every playable scenario in book order, then any recorded scenario the family's scenarioMeta
+		// knows; a recorded key it doesn't know (an ArkhamCards location id) is left out.
+		const order = scenarioOrder(family, log, mergeReturnTo);
+		const orderIndex = new Map(order.map((id, i) => [id, i]));
+		const known = new Set(familyScenarioMeta(family, mergeReturnTo).map((m) => m.id));
+		const names = familyScenarioNames(family, mergeReturnTo);
+		const recorded = [...xp.keys(), ...choices.keys()].filter((id) => known.has(id));
+		const scenarios: ScenarioXpStat[] = [...new Set([...order, ...recorded])]
 			.sort(
 				(a, b) =>
 					(orderIndex.get(a) ?? Number.MAX_SAFE_INTEGER) -
 					(orderIndex.get(b) ?? Number.MAX_SAFE_INTEGER)
 			)
 			.map((scenario) => {
-				const x = info.xp.get(scenario) ?? {
-					best: 0,
-					total: 0,
-					plays: 0,
-					byTier: {},
-					playsByTier: {}
-				};
-				const cm = info.ch.get(scenario);
-				const choices: ScenarioChoiceAgg[] | undefined = cm
-					? [...cm.entries()].map(([id, c]) => ({
-							id,
-							label: c.label,
-							values: [...c.byValue.entries()]
-								.map(([value, s]) => ({ value, ...s }))
-								.sort((a, b) => a.value.localeCompare(b.value))
-						}))
-					: undefined;
-				// Disambiguate numbered repeats (e.g. fatal_mirage_2 → "Fatal Mirage 2")
-				// that campaign-data collapses to one display name.
-				const name = scenarioDisplayName(scenario, info.names, orderIndex);
+				const x = xp.get(scenario);
+				const byChoice = choices.get(scenario);
 				return {
 					scenario,
-					name,
-					best: x.best,
-					total: x.total,
-					plays: x.plays,
-					bestByTier: x.byTier,
-					playsByTier: x.playsByTier,
-					choices
+					name: scenarioDisplayName(scenario, names, orderIndex),
+					best: x?.best ?? 0,
+					total: x?.total ?? 0,
+					bestByTier: x?.byTier ?? {},
+					choices: byChoice
+						? [...byChoice.entries()].map(([id, c]) => ({
+								id,
+								label: c.label,
+								values: [...c.byValue.entries()]
+									.map(([value, played]) => ({ value, played }))
+									.sort((a, b) => a.value.localeCompare(b.value))
+							}))
+						: undefined
 				};
 			});
-		out.push({
-			family,
-			name: info.name,
-			scenarios,
-			totalBest: scenarios.reduce((n, s) => n + s.best, 0)
-		});
+		out.push({ family, name: log.db.name, scenarios });
 	}
 	return out;
 }

@@ -21,7 +21,7 @@ export const rewardBreakdownEntry = (victoryDisplay: boolean, tier: string, n: n
 		? m.campaign_vp_breakdown_entry({ tier, vp: n })
 		: m.campaign_xp_breakdown_entry({ tier, xp: n });
 
-/** The highscore section label — "Victory Display Highscore" / "Experience Highscore". */
+/** The highscore section label — "Victory Points Highscore" / "Experience Highscore". */
 export const rewardHighscoreLabel = (victoryDisplay: boolean): string =>
 	victoryDisplay ? m.campaign_scenario_vp() : m.campaign_scenario_xp();
 

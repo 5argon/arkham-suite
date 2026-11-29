@@ -2,10 +2,10 @@
 import { orderedDifficulties } from '../utils/difficulty';
 import type { Tally } from '../utils/tally';
 import { bumpTally, emptyTally } from '../utils/tally';
-import { tallyNotes, tallyPlays, type Play } from '../records/play';
+import { bestPerTier, tallyNotes, tallyPlays, type Play } from '../records/play';
 import { rewardFor } from '../rewards/reward-defs';
 import { tallyReward } from '../rewards/rewards';
-import { defineCampaignBuilder } from './define';
+import { defineCampaignBuilder, type CampaignBlobBase } from './define';
 
 /**
  * The six People of Arkham. One is set aside as the Servant of Flame's true identity; the other
@@ -28,8 +28,6 @@ export const BOA_ARMITAGE_CODE = '12115';
 export const BOA_MARK_OF_ELOKOSS_CODE = '12137';
 export const BOA_ELOKOSS_CODE = '12179';
 
-/** Read when the Servant of Flame is defeated in Smoke and Mirrors, before deciding its fate. */
-const SERVANT_UNMASKED = 'hidden.smoke_and_mirrors_phi';
 /** Read when the Servant of Flame is defeated in Queen of Ash. */
 const SERVANT_UNMASKED_IN_FINALE = 'hidden.queen_of_ash_phi';
 
@@ -42,9 +40,7 @@ export interface BoaSuspect {
 	unmaskedInFinale: Tally;
 }
 
-export interface CampaignBoa {
-	family: string;
-	plays: number;
+export interface CampaignBoa extends CampaignBlobBase {
 	suspects: Record<BoaSuspectId, BoaSuspect>;
 	/** The Servant of Flame through the campaign. */
 	servant: {
@@ -117,25 +113,19 @@ export const buildBoa = defineCampaignBuilder<CampaignBoa>('boa', (plays) => {
 
 	const reachedSmoke = (p: Play) => SMOKE_ENDINGS.some((note) => p.has(note));
 	const reachedQueen = (p: Play) => QUEEN_ENDINGS.some((note) => p.has(note));
-	const bestByTier: Record<string, number> = {};
-	let totalInterrogated = 0;
+	const interrogatedIn = (p: Play) => BOA_SUSPECTS.filter((s) => p.has(codexNote(s.codex))).length;
 
 	for (const p of plays) {
-		let interrogated = 0;
 		for (const s of BOA_SUSPECTS) {
 			const t = suspects[s.id];
-			if (p.has(codexNote(s.codex))) {
-				bumpTally(t.interrogated, p.tier);
-				interrogated += 1;
-			}
+			if (p.has(codexNote(s.codex))) bumpTally(t.interrogated, p.tier);
 			if (p.has(harbingerNote(s.id))) {
 				bumpTally(t.harbinger, p.tier);
 				if (p.has(SERVANT_UNMASKED_IN_FINALE)) bumpTally(t.unmaskedInFinale, p.tier);
 			}
 		}
-		totalInterrogated += interrogated;
-		if (reachedSmoke(p)) bestByTier[p.tier] = Math.max(bestByTier[p.tier] ?? 0, interrogated);
 	}
+	const bestByTier = bestPerTier(plays, (p) => (reachedSmoke(p) ? interrogatedIn(p) : null));
 
 	return {
 		suspects,
@@ -163,7 +153,7 @@ export const buildBoa = defineCampaignBuilder<CampaignBoa>('boa', (plays) => {
 				scouredArkham: 'scoured_arkham_for_answers',
 				stirredUpTrouble: 'stirred_up_trouble'
 			}),
-			totalInterrogated,
+			totalInterrogated: plays.reduce((n, p) => n + interrogatedIn(p), 0),
 			bestInterrogated: orderedDifficulties(bestByTier).map((tier) => ({
 				tier,
 				interrogated: bestByTier[tier]

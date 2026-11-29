@@ -33,14 +33,8 @@ export const TES_RULES: StandaloneRules = {
 		}
 	],
 	cards: [
-		{
-			code: '83055',
-			earned: (p) => p.resolution(TES) === 'R1' || p.has('tes_curse_of_slumber_lifted')
-		},
-		{
-			code: '83056',
-			earned: (p) => p.resolution(TES) === 'R2' || p.has('tes_aware_of_xzharahs_plan')
-		}
+		{ code: '83055', earnedOn: 'destroyed_neith' },
+		{ code: '83056', earnedOn: 'spared_neith' }
 	]
 };
 
@@ -76,11 +70,8 @@ export const TNU_RULES: StandaloneRules = {
 		}
 	],
 	cards: [
-		{
-			code: '83058',
-			earned: (p) => p.resolution(TNU) === 'R2' || p.has('tnu_the_abyss_was_saved')
-		},
-		{ code: '83057', earned: (p) => p.resolution(TNU) === 'R3' || p.has('tnu_joined_xzharah') }
+		{ code: '83058', earnedOn: 'abyss_saved' },
+		{ code: '83057', earnedOn: 'joined_xzharah' }
 	]
 };
 

@@ -2,6 +2,8 @@
  *  value (`eote`) and a data code (`eoe`) are both accepted. */
 import { getCampaignLog, playableScenarios } from '@5argon/arkham-campaign-data';
 import type { CampaignLog, LogSectionDef } from '@5argon/arkham-campaign-data';
+import { capitalizeFirst } from '../utils/entry-text';
+import { noteKey } from './log-keys';
 
 export type { CampaignLog, LogSectionDef };
 
@@ -45,14 +47,15 @@ export function scenarioName(campaignCode: string, scenarioId: string): string {
 	return getCampaignLog(campaignCode)?.en.scenarioNames?.[scenarioId] ?? scenarioId;
 }
 
-/** A log entry's printed text by its `"section.id"` key (a bare id means `campaign_notes`),
- *  with ArkhamCards markup removed and the first letter capitalized. */
+/** A log entry's printed text by its `"section.id"` key (a bare id means `campaign_notes`), with
+ *  HTML tags and `[[card]]` links removed and the first letter capitalized. `[token]` glyphs and
+ *  `#name#` are kept. */
 export function logText(campaignCode: string, key: string): string {
-	const full = key.includes('.') ? key : `campaign_notes.${key}`;
-	const text = getCampaignLog(campaignCode)?.en.entries?.[full]?.text ?? key;
-	const clean = text
-		.replace(/<\/?[a-z]+>/g, '')
-		.replace(/\[\[([^\]]+)\]\]/g, '$1')
-		.trim();
-	return clean.charAt(0).toUpperCase() + clean.slice(1);
+	const text = getCampaignLog(campaignCode)?.en.entries?.[noteKey(key)]?.text ?? key;
+	return capitalizeFirst(
+		text
+			.replace(/<\/?[a-z]+>/g, '')
+			.replace(/\[\[([^\]]+)\]\]/g, '$1')
+			.trim()
+	);
 }

@@ -1,8 +1,8 @@
 /** Murder at the Excelsior Hotel: which of the ten True Culprits each play uncovered and solved, and Sergeant Monroe. */
-import { tallyPlays, type Play } from '../../records/play';
+import { pickedCards, tallyPlays, type Play } from '../../records/play';
 import { emptyTally, bumpTally, type Tally } from '../../utils/tally';
 import { defineStandalonePage } from '../define';
-import { pickedCards, type StandaloneRules } from '../rules';
+import type { StandaloneRules } from '../rules';
 
 const S = 'murder_at_the_excelsior_hotel';
 
@@ -25,7 +25,7 @@ export const MEH_CULPRITS = [
 
 export type MehCulpritId = (typeof MEH_CULPRITS)[number]['id'];
 
-export const MEH_MONROE_CODE = '84008';
+const MEH_MONROE_CODE = '84008';
 
 function culpritOf(p: Play): MehCulpritId | null {
 	const leads = pickedCards(p, S, 'choose_lead_assets');

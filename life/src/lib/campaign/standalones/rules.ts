@@ -3,7 +3,7 @@
  * play can earn. A page's builder tallies them with the rest of its numbers.
  */
 import type { EndingKind } from '../outcomes/clear-status';
-import type { Play } from '../records/play';
+import { tallyPlays, type Play } from '../records/play';
 import { bumpTally, emptyTally, type Tally } from '../utils/tally';
 
 export interface EndingRule {
@@ -19,12 +19,13 @@ export interface EndingRule {
 	code?: string;
 }
 
-export interface EarnedCardRule {
+/** A card a play can earn: by reaching one of the scenario's endings (`earnedOn`, an ending id), or
+ *  by a rule of its own. */
+export type EarnedCardRule = {
 	code: string;
-	earned: (p: Play) => boolean;
 	/** The card this one comes from, named in its hover (a mission, a prop). */
 	from?: string;
-}
+} & ({ earnedOn: string } | { earned: (p: Play) => boolean });
 
 export interface StandaloneRules {
 	/** The scenario id within its catalogue. */
@@ -35,6 +36,16 @@ export interface StandaloneRules {
 	cards?: EarnedCardRule[];
 }
 
+/** Whether a play ended on `ending`: by its resolution, one of its notes, or its `when`. */
+function reachedEnding(p: Play, scenario: string, ending: EndingRule): boolean {
+	const resolution = p.resolution(scenario);
+	return (
+		(resolution != null && ending.resolutions.includes(resolution)) ||
+		(ending.notes ?? []).some((n) => p.has(n)) ||
+		!!ending.when?.(p)
+	);
+}
+
 /** Each ending's plays; a play counts toward the first ending it matches. */
 export function tallyEndings(
 	plays: readonly Play[],
@@ -43,30 +54,24 @@ export function tallyEndings(
 	const out: Record<string, Tally> = {};
 	for (const r of rules.endings ?? []) out[r.id] = emptyTally();
 	for (const p of plays) {
-		const resolution = p.resolution(rules.scenario);
-		const hit = (rules.endings ?? []).find(
-			(r) =>
-				(resolution != null && r.resolutions.includes(resolution)) ||
-				(r.notes ?? []).some((n) => p.has(n)) ||
-				r.when?.(p)
-		);
+		const hit = (rules.endings ?? []).find((r) => reachedEnding(p, rules.scenario, r));
 		if (hit) bumpTally(out[hit.id], p.tier);
 	}
 	return out;
 }
 
+/** Whether a play earned `card`. A card earned on an ending needs only that ending's own rule, so
+ *  it does not depend on the order the endings are listed in. */
+function cardEarned(p: Play, rules: StandaloneRules, card: EarnedCardRule): boolean {
+	if ('earned' in card) return card.earned(p);
+	const ending = rules.endings?.find((e) => e.id === card.earnedOn);
+	return !!ending && reachedEnding(p, rules.scenario, ending);
+}
+
 /** Each earnable card's plays that earned it. */
 export function tallyCards(plays: readonly Play[], rules: StandaloneRules): Record<string, Tally> {
 	const out: Record<string, Tally> = {};
-	for (const r of rules.cards ?? []) {
-		const t = emptyTally();
-		for (const p of plays) if (r.earned(p)) bumpTally(t, p.tier);
-		out[r.code] = t;
-	}
+	for (const card of rules.cards ?? [])
+		out[card.code] = tallyPlays(plays, (p) => cardEarned(p, rules, card));
 	return out;
-}
-
-/** The cards an Extra card picker recorded, from its comma-joined answer. */
-export function pickedCards(p: Play, scenario: string, choiceId: string): string[] {
-	return (p.choice(scenario, choiceId) ?? '').split(',').filter(Boolean);
 }

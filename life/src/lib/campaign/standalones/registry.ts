@@ -1,8 +1,14 @@
 /** Every standalone page with numbers of its own, by page key (see `standaloneKey`). */
-import type { StandalonePlayRecord } from './define';
+import { standaloneKey, type StandalonePlayRecord } from './define';
 import { buildCarnevale, buildRougarou } from './side/bayou-and-carnevale';
 import { buildBlob, buildBlobElse } from './side/blob';
-import { CHALLENGES, buildChallenge, buildEncore, buildMeowlathotep } from './side/challenges';
+import {
+	CHALLENGES,
+	buildChallenge,
+	buildEncore,
+	buildMeowlathotep,
+	type ChallengeScenario
+} from './side/challenges';
 import { buildLabyrinths, buildMachinations, buildOuterGods } from './side/epic-multiplayer';
 import { buildExcelsior } from './side/excelsior';
 import { buildFilmFatale } from './side/film-fatale';
@@ -12,19 +18,8 @@ import { buildMidwinterGala } from './side/midwinter-gala';
 import { buildTtn } from './ttn';
 
 const challenge = Object.fromEntries(
-	CHALLENGES.map((c) => [`side.${c.scenario}`, buildChallenge(c)])
-) as {
-	[
-		K in
-			| 'side.read_or_die'
-			| 'side.all_or_nothing'
-			| 'side.bad_blood'
-			| 'side.by_the_book'
-			| 'side.red_tide_rising'
-			| 'side.laid_to_rest'
-			| 'side.relics_of_the_past'
-	]: ReturnType<typeof buildChallenge>;
-};
+	CHALLENGES.map((c) => [standaloneKey('side', c.scenario), buildChallenge(c)])
+) as { [K in `side.${ChallengeScenario}`]: ReturnType<typeof buildChallenge> };
 
 const BUILDERS = {
 	'side.ttn': buildTtn,

@@ -3,9 +3,17 @@
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
 import { sectionTitle } from '../records/campaign-log-source';
-import { countNotes, readPlay, tallyNotes, tallyPlays, type Play } from '../records/play';
+import {
+	choiceNumber,
+	countNotes,
+	readPlay,
+	tallyNotes,
+	tallyPlays,
+	type Play
+} from '../records/play';
+import { investigatorCounts, subjectAmong } from '../records/subject';
 import { bumpCount, bumpTally, ensureTally, extentOf, type Tally } from '../utils/tally';
-import { defineCampaignBuilder } from './define';
+import { defineCampaignBuilder, type CampaignBlobBase } from './define';
 
 const log = getCampaignLog('fhv');
 
@@ -158,9 +166,7 @@ export interface FhvVillagerTally {
 	saved: Tally;
 }
 
-export interface CampaignFhv {
-	family: string;
-	plays: number;
+export interface CampaignFhv extends CampaignBlobBase {
 	/** Area id → plays that surveyed it. */
 	areas: Record<string, Tally>;
 	schedule: {
@@ -226,19 +232,18 @@ const CURSE = 'hemlock_curse_count';
 
 /** The subject's investigators who finished their meal; the curse counter is per investigator. */
 function cursedInvestigators(p: Play): number {
-	return (p.rec.subjectInvestigators ?? []).filter((code) => (p.count(`${CURSE}.${code}`) ?? 0) > 0)
-		.length;
+	const cursed = subjectAmong(
+		p,
+		investigatorCounts(p, CURSE)
+			.filter((c) => c.count > 0)
+			.map((c) => c.investigator)
+	);
+	return new Set(cursed).size;
 }
 
 function danceSpread(p: Play): number {
 	const residents = FHV_DANCERS.filter((d) => p.has(`${d}.${d}_shared_a_dance`)).length;
 	return residents + (p.has('helen_shared_a_dance') ? 1 : 0);
-}
-
-function captivesDamage(p: Play): number | null {
-	const v = p.choice('the_longest_night', 'captives_damage');
-	const n = v ? Number(v) : NaN;
-	return Number.isFinite(n) ? n : null;
 }
 
 export const buildFhv = defineCampaignBuilder<CampaignFhv>('fhv', (plays) => {
@@ -324,7 +329,9 @@ export const buildFhv = defineCampaignBuilder<CampaignFhv>('fhv', (plays) => {
 				confront: choice('the_longest_night', 'rachel_stance', 'confront'),
 				hide: choice('the_longest_night', 'rachel_stance', 'hide')
 			},
-			damageBest: extentOf(plays.map(captivesDamage)).min
+			damageBest: extentOf(
+				plays.map((p) => choiceNumber(p, 'the_longest_night', 'captives_damage'))
+			).min
 		},
 		finalEvening: countNotes(plays, {
 			believed: 'believed',

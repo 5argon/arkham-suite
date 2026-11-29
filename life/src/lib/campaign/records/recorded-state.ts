@@ -11,6 +11,7 @@ import type {
 } from '@5argon/arkham-campaign-data';
 import type { CampaignLogEntry } from '$lib/database/document';
 import { SCARLET_KEY_NPC_CODES } from '../campaigns/tsk/bearers';
+import { HALF_CAMPAIGN_KEY, INTERCONNECTED_KEY, noteKey } from './log-keys';
 
 /** Reserved sections for sheet data campaign-data has no section for. Ids never collide with real
  *  section ids. */
@@ -37,7 +38,7 @@ export const RESERVED = {
 	scenarioTier: '__scenario_tier'
 } as const;
 
-export function isReservedSection(section: string): boolean {
+function isReservedSection(section: string): boolean {
 	return section.startsWith('__');
 }
 
@@ -169,17 +170,13 @@ export function chaosBagEntries(bag: Record<string, number>): LocalLog[] {
 	);
 }
 
-/** The Dream-Eaters setup flags: interconnected play vs one half played alone. */
-const INTERCONNECTED = 'hidden.interconnected_campaign';
-const HALF_CAMPAIGN = 'hidden.half_campaign';
-
 export function isInterconnected(localLogs: readonly CampaignLogEntry[]): boolean {
-	return localLogs.some((l) => l.key === INTERCONNECTED);
+	return localLogs.some((l) => l.key === INTERCONNECTED_KEY);
 }
 
 export function withInterconnected(localLogs: LocalLog[], on: boolean): LocalLog[] {
-	const rest = localLogs.filter((l) => l.key !== INTERCONNECTED && l.key !== HALF_CAMPAIGN);
-	return [...rest, makeEntry('hidden', on ? INTERCONNECTED : HALF_CAMPAIGN)];
+	const rest = localLogs.filter((l) => l.key !== INTERCONNECTED_KEY && l.key !== HALF_CAMPAIGN_KEY);
+	return [...rest, makeEntry('hidden', on ? INTERCONNECTED_KEY : HALF_CAMPAIGN_KEY)];
 }
 
 // ─── RecordedCampaignState ───────────────────────────────────────────────────
@@ -410,14 +407,17 @@ function stringArgs(
 	return out;
 }
 
+const ERASED_PREFIX = noteKey('erased_from_existence');
+const POSSESSED_KEY = noteKey('possessed');
+
 /** Card codes erased from existence (TSK Dancing Mad `_dm`, On Thin Ice `_oti`), in log order. */
 export function erasedFromExistenceFromLogs(localLogs: readonly CampaignLogEntry[]): string[] {
-	return stringArgs(localLogs, (key) => key.startsWith('campaign_notes.erased_from_existence'));
+	return stringArgs(localLogs, (key) => key.startsWith(ERASED_PREFIX));
 }
 
 /** Investigator codes possessed at the end of Dim Carcosa. */
 export function possessedInvestigatorsFromLogs(localLogs: readonly CampaignLogEntry[]): string[] {
-	return stringArgs(localLogs, (key) => key === 'campaign_notes.possessed');
+	return stringArgs(localLogs, (key) => key === POSSESSED_KEY);
 }
 
 // ─── Side stories played inside a campaign ───────────────────────────────────

@@ -15,6 +15,7 @@ import {
 	type RecordedCampaignState
 } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
+import { tierOf } from '../records/play';
 import { manualTickKey } from '../records/recorded-state';
 import { tskTrustAchievements } from '../campaigns/tsk/rules';
 import { achievementFamilyOf } from '../records/campaign-family';
@@ -93,7 +94,7 @@ export function aggregateOfficialTiered(
 	for (const rec of records) {
 		const log = getCampaignLog(rec.campaignCode);
 		if (!log) continue;
-		const tier = rec.recorded.difficulty ?? 'standard';
+		const tier = tierOf(rec);
 		for (const a of achievementsFor(log)) {
 			const family = achievementFamilyOf(log, a.def.family);
 			const isList = a.def.type === 'list' && Array.isArray(a.def.items);

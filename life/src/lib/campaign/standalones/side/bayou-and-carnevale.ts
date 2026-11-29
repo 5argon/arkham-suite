@@ -1,7 +1,7 @@
 /** Curse of the Rougarou's fate of the curse, and Carnevale of Horrors' Cnidathqua, revelers and masks. */
-import { tallyPlays, type Play } from '../../records/play';
+import { pickedCards, tallyPlays, type Play } from '../../records/play';
 import { defineStandalonePage } from '../define';
-import { pickedCards, type StandaloneRules } from '../rules';
+import type { StandaloneRules } from '../rules';
 
 const ROU = 'curse_of_the_rougarou';
 const COH = 'carnevale_of_horrors';
@@ -33,14 +33,8 @@ export const ROUGAROU_RULES: StandaloneRules = {
 		}
 	],
 	cards: [
-		{
-			code: '81019',
-			earned: (p) => p.resolution(ROU) === 'R2' || p.has('rougarou_destroyed_and_curse_is_lifted')
-		},
-		{
-			code: '81030',
-			earned: (p) => p.resolution(ROU) === 'R3' || p.has('rougarou_escaped_and_embrace_curse')
-		}
+		{ code: '81019', earnedOn: 'destroyed' },
+		{ code: '81030', earnedOn: 'embraced' }
 	]
 };
 

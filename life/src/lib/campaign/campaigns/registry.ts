@@ -16,7 +16,7 @@ import { buildTfa } from './tfa';
 import { buildTic } from './tic';
 import { buildTsk } from './tsk/profile';
 
-export const CAMPAIGN_BUILDERS = {
+const CAMPAIGN_BUILDERS = {
 	notz: buildNotz,
 	dwl: buildDwl,
 	ptc: buildPtc,

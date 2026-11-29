@@ -1,8 +1,8 @@
 /** The epic multiplayer scenarios: The Labyrinths of Lunacy's groups and escapes, War of the Outer Gods' warring cults and relics, and Machinations Through Time's timeline. */
-import { tallyPlays, type Play } from '../../records/play';
+import { pickedCards, tallyPlays, type Play } from '../../records/play';
 import type { Tally } from '../../utils/tally';
 import { defineStandalonePage } from '../define';
-import { pickedCards, type StandaloneRules } from '../rules';
+import type { StandaloneRules } from '../rules';
 
 const LOL = 'in_the_labyrinths_of_lunacy';
 const WOG = 'war_of_the_outer_gods';

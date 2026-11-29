@@ -1,6 +1,6 @@
 /** Which campaign reward cards the subject unlocked, how often and on which difficulty. */
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
-import { readPlay, type Play } from '../records/play';
+import { readPlay, tallyPlays, type Play } from '../records/play';
 import { REWARDS, type RewardDef } from './reward-defs';
 import type { CampaignRecord } from '../records/campaign-record';
 import { orderedDifficulties } from '../utils/difficulty';
@@ -8,9 +8,7 @@ import { bumpTally, emptyTally, type Tally } from '../utils/tally';
 
 /** Plays of one reward's catalogue that earned it, per difficulty. */
 export function tallyReward(reward: RewardDef, plays: readonly Play[]): Tally {
-	const t = emptyTally();
-	for (const p of plays) if (reward.earned(p)) bumpTally(t, p.tier);
-	return t;
+	return tallyPlays(plays, reward.earned);
 }
 
 /** A reward earned on one difficulty. Some players only use a reward on the difficulty they earned it. */

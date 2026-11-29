@@ -11,7 +11,7 @@ import {
 } from '@5argon/arkham-campaign-data';
 
 /** A standalone scenario id without its `_part_N` / `_checkpoint` suffix. */
-export function standaloneBase(id: string): string {
+function standaloneBase(id: string): string {
 	return id.replace(/_part_\d+$/, '').replace(/_checkpoint$/, '');
 }
 

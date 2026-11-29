@@ -1,5 +1,6 @@
 /** The side stories' own widgets and their page layouts. */
 import * as m from '$lib/paraglide/messages.js';
+import { standaloneKey } from '../../../standalones/define';
 import { standaloneWidgets } from '../../widget-def';
 import { standaloneLayout } from './layout';
 
@@ -8,7 +9,9 @@ const page = (
 	widgets: Parameters<typeof standaloneWidgets>[1],
 	own: Parameters<typeof standaloneLayout>[1]
 ) =>
-	standaloneWidgets(`side.${scenario}`, widgets, () => standaloneLayout(`side.${scenario}`, own));
+	standaloneWidgets(standaloneKey('side', scenario), widgets, () =>
+		standaloneLayout(standaloneKey('side', scenario), own)
+	);
 
 export default [
 	page(

@@ -2,8 +2,8 @@
 import { orderedDifficulties } from '../utils/difficulty';
 import type { Tally } from '../utils/tally';
 import { bumpTally, emptyTally, ensureTally } from '../utils/tally';
-import { tallyNotes, tallyPlays, type Play } from '../records/play';
-import { defineCampaignBuilder } from './define';
+import { bestPerTier, tallyNotes, tallyPlays, type Play } from '../records/play';
+import { defineCampaignBuilder, type CampaignBlobBase } from './define';
 
 /** The six unique Cultists of The Midnight Masks, in encounter order. */
 export const NOTZ_CULTISTS = ['01137', '01138', '01139', '01140', '01141', '01121b'] as const;
@@ -11,7 +11,7 @@ export const NOTZ_LITA_CODE = '01117';
 export const NOTZ_GHOUL_PRIEST_CODE = '01116';
 export const NOTZ_UMORDHOTH_CODE = '01157';
 
-const GHOUL_PRIEST_ALIVE = 'campaign_notes.ghoul_priest_alive';
+const GHOUL_PRIEST_ALIVE = 'ghoul_priest_alive';
 const DEVOURER_ENDINGS = [
 	'umordhoth_repelled',
 	'ritual_broken',
@@ -24,9 +24,7 @@ export interface NotzCultist {
 	escaped: Tally;
 }
 
-export interface CampaignNotz {
-	family: string;
-	plays: number;
+export interface CampaignNotz extends CampaignBlobBase {
 	/** Finale won: Umôrdhoth repelled, the ritual broken, or Lita sacrificed. */
 	wins: number;
 	gathering: {
@@ -70,7 +68,8 @@ export interface CampaignNotz {
 		cultists: { most: number; fewest: number } | null;
 	};
 	purist: {
-		/** Wins whose subject decks were all Core / Revised Core-only with a non-parallel investigator. */
+		/** Wins whose subject decks held only Core / Revised Core / Core 2026 cards with a
+		 *  non-parallel investigator. */
 		coreOnlyClears: Tally;
 		/** The investigators of those clears, most clears first. */
 		investigators: { code: string; clears: Tally }[];
@@ -80,14 +79,14 @@ export interface CampaignNotz {
 export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays) => {
 	const reachedGathering = (p: Play) => p.has('house_standing') || p.has('house_burned');
 	const reachedDevourer = (p: Play) => DEVOURER_ENDINGS.some((note) => p.has(note));
-	const ghoulCrossed = (p: Play) => p.rec.recorded.crossedLogs?.has(GHOUL_PRIEST_ALIVE) ?? false;
+	const ghoulCrossed = (p: Play) => p.crossed(GHOUL_PRIEST_ALIVE);
 
 	const perCultist: Record<string, NotzCultist> = {};
 	for (const code of NOTZ_CULTISTS)
 		perCultist[code] = { caught: emptyTally(), escaped: emptyTally() };
 	const cultist = (code: string) =>
 		(perCultist[code] ??= { caught: emptyTally(), escaped: emptyTally() });
-	const bestByTier: Record<string, number> = {};
+	const bestByTier = bestPerTier(plays, (p) => p.items('cultists_interrogated').size);
 	let totalInterrogated = 0;
 	let totalEscaped = 0;
 	const devourerCultists: number[] = [];
@@ -103,7 +102,6 @@ export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays) => 
 		for (const code of gotAway) bumpTally(cultist(code).escaped, p.tier);
 		totalInterrogated += caught.size;
 		totalEscaped += gotAway.size;
-		bestByTier[p.tier] = Math.max(bestByTier[p.tier] ?? 0, caught.size);
 		if (reachedDevourer(p)) devourerCultists.push(gotAway.size);
 
 		// campaign-data marks `lita_sacrificed` with no win outcome, so `isCleared` would miss it.

@@ -4,7 +4,7 @@ import { extentOf, type Extent } from '../utils/tally';
 import { tallyNotes, tallyPlays, type Play } from '../records/play';
 import { rewardFor } from '../rewards/reward-defs';
 import { tallyReward } from '../rewards/rewards';
-import { defineCampaignBuilder } from './define';
+import { defineCampaignBuilder, type CampaignBlobBase } from './define';
 
 /** Julia Stern's River of Blood copy at Standard; each difficulty sets aside its own. */
 export const COB_JULIA_CODE = '13025';
@@ -17,9 +17,7 @@ const CHOSEN = rewardFor('cob', 'blood_money')!;
 /** Read when Priscilla Thomas has 4 or more horror and walks away from the deal. */
 const PRISCILLA_WALKED_AWAY = 'hidden.priscilla_done';
 
-export interface CampaignCob {
-	family: string;
-	plays: number;
+export interface CampaignCob extends CampaignBlobBase {
 	riverOfBlood: {
 		spared: Tally;
 		killed: Tally;

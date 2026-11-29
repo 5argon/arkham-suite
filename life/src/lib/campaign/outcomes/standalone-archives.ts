@@ -1,12 +1,16 @@
 /** The `/standalones` profile section: every standalone scenario the subject played, folded per
  *  scenario: its Standalone Archives (`doc.standalones`) and the side stories played inside their
  *  campaigns, with scenario metadata from the catalogue in campaign-data. */
-import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import type { StandaloneRecord } from '$lib/database/document';
-import { RESERVED } from '$lib/campaign/records/recorded-state';
-import { deckExperience, xpRangeTier } from '$lib/campaign/utils/deck-experience';
+import { scenarioName } from '../records/campaign-log-source';
+import { readExtras } from '../records/extra-fields';
+import { DEFAULT_TIER } from '../records/play';
+import { deckExperience, xpRangeTier } from '../utils/deck-experience';
+import { orderResolutions } from '../utils/resolutions';
+import { scenarioMeta, type ResolutionVerdict } from '../utils/scenario-meta';
+import { isVictoryDisplay } from '../utils/scenario-reward';
+import { bumpCount, bumpTally, emptyTally, type Tally } from '../utils/tally';
 import { standaloneVerdict, type StandaloneVerdict } from './standalone-clear';
-import type { Tally } from '../utils/tally';
 
 export interface StandaloneArchiveStat {
 	scenario: string;
@@ -84,21 +88,11 @@ interface Acc {
 	source: 'pack' | 'campaign';
 	catalogueCode: string;
 	/** The scenario's curated resolution outcomes, when a numbered resolution is not always a win. */
-	outcomes?: Record<string, 'win' | 'loss' | 'neutral'>;
+	outcomes?: Record<string, ResolutionVerdict>;
 	history: StandalonePlay[];
 }
 
-function numArg(record: StandaloneRecord, section: string, key: string): number | null {
-	const v = record.logs
-		.find((l) => l.section === section && l.key === key)
-		?.args.find((a) => a.type === 'number')?.value;
-	return v == null || v === '' ? null : Number(v);
-}
-function strArg(record: StandaloneRecord, section: string, key: string): string | undefined {
-	return record.logs
-		.find((l) => l.section === section && l.key === key)
-		?.args.find((a) => a.type === 'string')?.value;
-}
+const numberOf = (v: string | undefined): number | null => (v === undefined ? null : Number(v));
 
 /** The highest XP tier among a record's decks (latest version each); decks over the cap are skipped. */
 function recordDeckTier(record: StandaloneRecord, xpByCode: Map<string, number>): number | null {
@@ -119,13 +113,12 @@ function addPlay(
 ): StandaloneVerdict | null {
 	const { tier, resolution } = play;
 	acc.plays += 1;
-	acc.playsByTier[tier] = (acc.playsByTier[tier] ?? 0) + 1;
+	bumpCount(acc.playsByTier, tier);
 	const verdict = standaloneVerdict(resolution, acc.outcomes);
 	if (resolution) {
 		let t = acc.tallies.get(resolution);
-		if (!t) acc.tallies.set(resolution, (t = { total: 0, byTier: {} }));
-		t.total += 1;
-		t.byTier[tier] = (t.byTier[tier] ?? 0) + 1;
+		if (!t) acc.tallies.set(resolution, (t = emptyTally()));
+		bumpTally(t, tier);
 	}
 	if (play.victoryDisplay != null)
 		acc.bestVictoryDisplay = Math.max(acc.bestVictoryDisplay ?? 0, play.victoryDisplay);
@@ -169,8 +162,7 @@ export function buildStandaloneArchives(
 				bestWinTier: null,
 				source,
 				catalogueCode,
-				outcomes: getCampaignLog(catalogueCode)?.db.scenarioMeta?.find((m) => m.id === scenario)
-					?.resolutionOutcomes,
+				outcomes: scenarioMeta(catalogueCode, scenario)?.resolutionOutcomes,
 				history: []
 			};
 			byScenario.set(scenario, acc);
@@ -183,20 +175,21 @@ export function buildStandaloneArchives(
 		if (!scenario) continue;
 		const acc = accFor(scenario, rec.source, rec.campaignCode);
 		acc.archivePlays += 1;
+		const extras = readExtras(rec.logs, scenario);
 		const verdict = addPlay(acc, {
 			date: rec.finishDate ?? null,
-			tier: rec.difficulty ?? 'standard',
-			resolution: strArg(rec, RESERVED.scenarioResolution, scenario) ?? null,
-			victoryDisplay: numArg(rec, RESERVED.scenarioXp, scenario),
+			tier: rec.difficulty ?? DEFAULT_TIER,
+			resolution: extras.resolution ?? null,
+			victoryDisplay: numberOf(extras.xp),
 			investigators: rec.decks.map((d) => d.investigator.investigatorCode),
 			hostFamily: null
 		});
-		const earned = numArg(rec, RESERVED.standaloneEarnedXp, scenario);
+		const earned = numberOf(extras.earnedXp);
 		if (earned != null) acc.bestEarnedXp = Math.max(acc.bestEarnedXp ?? 0, earned);
 
 		const deckTier = recordDeckTier(rec, xpByCode);
 		if (deckTier != null) {
-			acc.xpTierPlays[deckTier] = (acc.xpTierPlays[deckTier] ?? 0) + 1;
+			bumpCount(acc.xpTierPlays, deckTier);
 			if (verdict === 'won')
 				acc.bestWinTier = acc.bestWinTier == null ? deckTier : Math.min(acc.bestWinTier, deckTier);
 		}
@@ -210,21 +203,18 @@ export function buildStandaloneArchives(
 
 	const out: StandaloneArchiveStat[] = [];
 	for (const [scenario, acc] of byScenario) {
-		const log = getCampaignLog(acc.catalogueCode);
-		const meta = log?.db.scenarioMeta?.find((m) => m.id === scenario);
+		const meta = scenarioMeta(acc.catalogueCode, scenario);
 		const all = meta?.resolutions ?? [];
 		const unwinnable = meta?.standaloneUnwinnable ?? false;
-		const visited = all.filter((r) => acc.tallies.has(r));
-		for (const r of acc.tallies.keys())
-			if (!all.includes(r) && !visited.includes(r)) visited.push(r);
+		const visited = orderResolutions(new Set(acc.tallies.keys()), all);
 		const tallies: Record<string, Tally> = {};
 		for (const [r, t] of acc.tallies) tallies[r] = t;
 		out.push({
 			scenario,
 			source: acc.source,
 			catalogueCode: acc.catalogueCode,
-			name: log?.en.scenarioNames?.[scenario] ?? scenario,
-			victoryDisplay: meta?.victoryDisplay ?? true,
+			name: scenarioName(acc.catalogueCode, scenario),
+			victoryDisplay: isVictoryDisplay(acc.catalogueCode, scenario),
 			unwinnable,
 			plays: acc.plays,
 			playsByTier: acc.playsByTier,

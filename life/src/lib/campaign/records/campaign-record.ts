@@ -30,7 +30,8 @@ export interface CampaignRecord {
 	possessedInvestigators?: string[];
 	/** Investigator codes the profile subject played in this campaign (from its decks). */
 	subjectInvestigators?: string[];
-	/** Every subject deck used only core-set cards with a non-parallel investigator. */
+	/** Every subject deck held only Core / Revised Core / Core 2026 cards with a non-parallel
+	 *  investigator. */
 	coreOnly?: boolean;
 	finishDate?: number | null;
 	playerCount?: number | null;

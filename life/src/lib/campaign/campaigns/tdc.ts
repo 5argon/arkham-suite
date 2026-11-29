@@ -1,8 +1,10 @@
 /** The Drowned City: the expedition's direction, the alien glyphs and eldritch artifacts, the side
  *  tasks, each scenario's logged forks, the Sepulchre gate and the flooding of Arkham. */
+import { canonInvestigator } from '../decks/card-identity';
 import { countNotes, type Play } from '../records/play';
-import { canonInvestigatorCode } from '../utils/card-filters';
-import { defineCampaignBuilder } from './define';
+import { investigatorCounts, subjectPicks, subjectSet } from '../records/subject';
+import { recentFirst } from '../utils/tally';
+import { defineCampaignBuilder, type CampaignBlobBase } from './define';
 
 /** The 26 alien glyphs by the scenario whose locations decrypt them, in expedition order; a
  *  scenario's glyphs are the same whichever way the expedition went. */
@@ -132,9 +134,7 @@ export interface TdcTaskAssignment {
 	finishDate: number | null;
 }
 
-export interface CampaignTdc {
-	family: string;
-	plays: number;
+export interface CampaignTdc extends CampaignBlobBase {
 	fold: { west: number; east: number };
 	glyphs: {
 		/** Glyph id → plays that decrypted it. */
@@ -190,29 +190,22 @@ function tallyIds(
  *  (`task_progress.<code>`, or `.all` when the play had no roster); a play without the subject's
  *  investigators can't be scoped, so all of its counters count. */
 function subjectTaskProgress(p: Play): number[] {
-	const subject = new Set((p.rec.subjectInvestigators ?? []).map(canonInvestigatorCode));
-	const prefix = `${TASK_PROGRESS}.`;
-	return Object.entries(p.rec.recorded.logCounts ?? {})
-		.filter(([key]) => key.startsWith(prefix))
-		.filter(([key]) => {
-			const code = key.slice(prefix.length);
-			return !subject.size || code === 'all' || subject.has(canonInvestigatorCode(code));
-		})
-		.map(([, n]) => n);
+	const subject = subjectSet(p);
+	return investigatorCounts(p, TASK_PROGRESS)
+		.filter(
+			({ investigator }) =>
+				!subject.size || investigator === 'all' || subject.has(canonInvestigator(investigator))
+		)
+		.map(({ count }) => count);
 }
 
-/** The subject's picks; an investigator-less pick stays (it can't be scoped), a teammate's goes.
- *  The task and investigator lists pair by position, so neither is filtered before pairing. */
+/** The subject's picks; an investigator-less pick stays (it can't be scoped), a teammate's goes. */
 function subjectAssignments(p: Play): TdcTaskAssignment[] {
-	const subject = new Set((p.rec.subjectInvestigators ?? []).map(canonInvestigatorCode));
-	const codes = (p.choice('one_last_job', 'task_assignment') ?? '').split(',');
-	const investigators = (p.choice('one_last_job', 'task_assignment_investigator') ?? '').split(',');
-	return codes.flatMap((code, i) => {
-		if (!code) return [];
-		const investigator = investigators[i] ? canonInvestigatorCode(investigators[i]) : null;
-		if (investigator && !subject.has(investigator)) return [];
-		return [{ code, investigator, finishDate: p.rec.finishDate ?? null }];
-	});
+	return subjectPicks(p, 'one_last_job', 'task_assignment').map(({ code, investigator }) => ({
+		code,
+		investigator,
+		finishDate: p.rec.finishDate ?? null
+	}));
 }
 
 export const buildTdc = defineCampaignBuilder<CampaignTdc>('tdc', (plays) => {
@@ -247,9 +240,7 @@ export const buildTdc = defineCampaignBuilder<CampaignTdc>('tdc', (plays) => {
 				TDC_TASKS.map((t) => t.id),
 				(p, id) => p.has(`hidden.picked_${id}`)
 			),
-			assignments: plays
-				.flatMap(subjectAssignments)
-				.sort((a, b) => (b.finishDate ?? 0) - (a.finishDate ?? 0))
+			assignments: recentFirst(plays.flatMap(subjectAssignments))
 		},
 		sepulchre: countNotes(plays, {
 			halted: 'halted_cthulhus_awakening',

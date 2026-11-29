@@ -20,15 +20,19 @@ const KOHAKU_STANDALONE_ALIAS: Record<string, StandaloneScenario> = {
 	ttn: StandaloneScenario.TracesToNowhere
 };
 
+/** The encounter set whose icon stands for a campaign scenario; null for any other id. */
+export function campaignScenarioSet(id: string): EncounterSet | null {
+	if (!KOHAKU_SCENARIOS.has(id)) return null;
+	try {
+		return getScenarioData(id as Scenario)?.representativeSet ?? null;
+	} catch {
+		return null;
+	}
+}
+
 /** The encounter set whose icon stands for a campaign or standalone scenario. */
 export function scenarioRepresentativeSet(id: string): EncounterSet | null {
-	if (KOHAKU_SCENARIOS.has(id)) {
-		try {
-			return getScenarioData(id as Scenario)?.representativeSet ?? null;
-		} catch {
-			return null;
-		}
-	}
+	if (KOHAKU_SCENARIOS.has(id)) return campaignScenarioSet(id);
 	const standalone = KOHAKU_STANDALONE_ALIAS[id] ?? id;
 	if (STANDALONE_SCENARIOS.has(standalone)) {
 		return standaloneScenarioRepresentativeSet[standalone as StandaloneScenario] ?? null;

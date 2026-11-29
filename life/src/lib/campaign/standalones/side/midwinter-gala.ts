@@ -1,8 +1,8 @@
 /** The Midwinter Gala: the score to beat, which faction invited you, and the guests you took home. */
-import { choiceNumber, tallyPlays, tallyValues, type Play } from '../../records/play';
+import { choiceNumber, pickedCards, tallyPlays, tallyValues, type Play } from '../../records/play';
 import type { Tally } from '../../utils/tally';
 import { defineStandalonePage } from '../define';
-import { pickedCards, type StandaloneRules } from '../rules';
+import type { StandaloneRules } from '../rules';
 
 const S = 'the_midwinter_gala';
 
@@ -16,7 +16,7 @@ export const MWG_FACTIONS = [
 ] as const;
 
 /** Bonus experience by score: under 10 none, then 1 more per 10 points up to 5 at 50. */
-export function mwgBand(score: number): number {
+function mwgBand(score: number): number {
 	return Math.min(5, Math.floor(score / 10));
 }
 
