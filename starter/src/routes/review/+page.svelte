@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button, FaIconType, PageLead } from '@5argon/arkham-life-ui';
+	import { Button, ButtonGroup, FaIconType, PageLead } from '@5argon/arkham-life-ui';
 	import type { Product } from '@5argon/arkham-kohaku';
 
 	import OpenGraph from '$lib/components/OpenGraph.svelte';
@@ -38,15 +38,17 @@
 	snapshotId="review-environment"
 	summaries={data.summaries}
 >
-	<div class="mt-2 flex flex-wrap justify-center gap-2">
-		<Button
-			icon={FaIconType.NoticeInfo}
-			label={m.review_whats_button()}
-			onClick={() => (showWhatsCardReview = true)}
-		/>
-		<Button label={m.review_submission_button()} onClick={() => (showSubmission = true)} />
-		<Button label={m.review_preview_season_button()} onClick="/review/preview-season" />
-		<Button label={m.review_reviewers_button()} onClick="/review/reviewers" />
+	<div class="mt-2">
+		<ButtonGroup>
+			<Button
+				icon={FaIconType.NoticeInfo}
+				label={m.review_whats_button()}
+				onClick={() => (showWhatsCardReview = true)}
+			/>
+			<Button label={m.review_submission_button()} onClick={() => (showSubmission = true)} />
+			<Button label={m.review_preview_season_button()} onClick="/review/preview-season" />
+			<Button label={m.review_reviewers_button()} onClick="/review/reviewers" />
+		</ButtonGroup>
 	</div>
 </ReviewProductSelector>
 

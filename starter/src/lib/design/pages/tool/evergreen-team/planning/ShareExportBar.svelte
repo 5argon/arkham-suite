@@ -7,7 +7,7 @@ destructive actions.
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
-	import { Button, FaIconType } from '@5argon/arkham-life-ui';
+	import { Button, ButtonGroup, FaIconType } from '@5argon/arkham-life-ui';
 
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -53,21 +53,23 @@ destructive actions.
 </script>
 
 <div class="flex flex-col items-center gap-1">
-	<div class="flex flex-wrap items-center justify-center gap-2">
-		<Button
-			hideLabel
-			disabled={!canUndo}
-			icon={FaIconType.Reset}
-			label={m.tool_evergreen_team_undo()}
-			onClick={onUndo}
-		/>
-		<Button
-			hideLabel
-			disabled={!canRedo}
-			icon={FaIconType.Redo}
-			label={m.tool_evergreen_team_redo()}
-			onClick={onRedo}
-		/>
+	<ButtonGroup>
+		<span class="flex gap-2 max-sm:[&>*]:flex-1">
+			<Button
+				hideLabel
+				disabled={!canUndo}
+				icon={FaIconType.Reset}
+				label={m.tool_evergreen_team_undo()}
+				onClick={onUndo}
+			/>
+			<Button
+				hideLabel
+				disabled={!canRedo}
+				icon={FaIconType.Redo}
+				label={m.tool_evergreen_team_redo()}
+				onClick={onRedo}
+			/>
+		</span>
 		<Button
 			highlighted
 			icon={FaIconType.CardViewModeScans}
@@ -82,7 +84,7 @@ destructive actions.
 		{#if onEditProducts}
 			<Button
 				icon={FaIconType.CheckBoxChecked}
-				label={m.tool_evergreen_team_include_decks()}
+				label={m.tool_evergreen_team_products_button()}
 				onClick={onEditProducts}
 			/>
 		{/if}
@@ -105,7 +107,7 @@ destructive actions.
 			label={m.tool_evergreen_team_delete_team()}
 			onClick={onDeleteTeam}
 		/>
-	</div>
+	</ButtonGroup>
 	<p class="text-primary-600 dark:text-primary-400 text-xs">
 		{m.tool_evergreen_team_finish_hint()}
 	</p>

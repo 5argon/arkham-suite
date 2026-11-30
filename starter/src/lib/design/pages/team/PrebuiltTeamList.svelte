@@ -9,7 +9,14 @@ not narrowed anything yet, so only the random pick is on offer.
 -->
 <script lang="ts">
 	import { snapshot } from '$app/navigation';
-	import { Button, FaIconType, Pagination, Tabs, TagFilter } from '@5argon/arkham-life-ui';
+	import {
+		Button,
+		ButtonGroup,
+		FaIconType,
+		Pagination,
+		Tabs,
+		TagFilter
+	} from '@5argon/arkham-life-ui';
 
 	import * as m from '$lib/paraglide/messages.js';
 	import type { PrebuiltTeamSummary } from '$lib/starter-content';
@@ -139,7 +146,7 @@ not narrowed anything yet, so only the random pick is on offer.
 		<p class="text-primary-700 dark:text-primary-300 text-center">{m.team_none_match()}</p>
 	{:else}
 		{#if randomSlugs !== undefined}
-			<div class="flex flex-wrap justify-center gap-2">
+			<ButtonGroup>
 				<Button
 					highlighted
 					icon={FaIconType.Randomize}
@@ -155,7 +162,7 @@ not narrowed anything yet, so only the random pick is on offer.
 						onClick={() => setRandom(null)}
 					/>
 				{/if}
-			</div>
+			</ButtonGroup>
 		{/if}
 		{#if randomTeam !== undefined}
 			<PrebuiltTeamCard team={randomTeam} {filter} />

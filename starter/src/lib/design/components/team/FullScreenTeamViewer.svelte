@@ -9,6 +9,7 @@ team page.
 <script lang="ts">
 	import {
 		Button,
+		ButtonGroup,
 		CardLineHoverTooltip,
 		CardScanFullTiny,
 		Checkbox,
@@ -86,7 +87,9 @@ team page.
 	}
 
 	function copyShareLink() {
-		navigator.clipboard.writeText(`https://arkham-starter.com/tool/team-builder?t=${encodedTeam()}`);
+		navigator.clipboard.writeText(
+			`https://arkham-starter.com/tool/team-builder?t=${encodedTeam()}`
+		);
 		copied = true;
 		setTimeout(() => (copied = false), 1800);
 	}
@@ -150,7 +153,7 @@ team page.
 	);
 </script>
 
-<div class="flex flex-wrap items-center justify-center gap-3">
+<ButtonGroup>
 	<Checkbox
 		label={m.tool_evergreen_team_compact()}
 		checked={compact}
@@ -176,7 +179,7 @@ team page.
 	{/if}
 	<Button
 		icon={FaIconType.Import}
-		label={m.tool_evergreen_team_export()}
+		label={m.tool_evergreen_team_export_button()}
 		onClick={() => (showExport = true)}
 	/>
 	<Button
@@ -184,7 +187,7 @@ team page.
 		label={m.tool_evergreen_team_gather()}
 		onClick={gatherCards}
 	/>
-</div>
+</ButtonGroup>
 {#if !curated}
 	<TeamStatusBar {team} {resolver} {overlaps} />
 {/if}

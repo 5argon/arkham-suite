@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import {
 		Button,
+		ButtonGroup,
 		CardCircle,
 		DeckDisplay,
 		FaIconType,
@@ -146,7 +147,7 @@
 				{entry.series.name}
 			</a>
 		</p>
-		<div class="flex flex-wrap justify-center gap-2">
+		<ButtonGroup>
 			<Button
 				highlighted={!inTeam && !starterTeam.isFull && !investigatorTaken}
 				disabled={!inTeam && (starterTeam.isFull || investigatorTaken)}
@@ -165,7 +166,7 @@
 				label={m.starter_decks_download_json()}
 				onClick={() => (showDownload = true)}
 			/>
-		</div>
+		</ButtonGroup>
 	</div>
 	<p class="text-primary-700 dark:text-primary-300 mb-4 text-center text-sm">
 		{#if entry.series.sourceUrl}
