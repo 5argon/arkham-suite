@@ -38,9 +38,10 @@ This will be in &lt;h3&gt;, or &lt;h4&gt; when `inner`, unless `level` says othe
 		</svelte:element>
 		<hr class="dark:border-secondary-400/20 border-secondary-800/40 mb-1" />
 	{:else}
+		<!-- Indented to line up with the outer heading's title, past its icon. -->
 		<svelte:element
 			this={`h${level ?? 4}`}
-			class="text-secondary-700 dark:text-secondary-300 text-base"
+			class="text-secondary-700 dark:text-secondary-300 pl-6 text-base"
 		>
 			{#if title}<span>{title}</span>{/if}
 			{@render children?.()}

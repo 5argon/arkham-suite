@@ -33,7 +33,7 @@ This put the title in &lt;h1&gt;, so no other places in the page should have &lt
 	{#if description}
 		<p
 			in:fade|global={{ duration: 90, delay: 30 }}
-			class="bg-primary-200 dark:bg-primary-700 text-primary-900 dark:text-primary-100 mx-auto rounded px-8 py-4"
+			class="bg-primary-200 dark:bg-primary-700 text-primary-900 dark:text-primary-100 mx-auto rounded px-3 py-2 text-sm sm:px-8 sm:py-4 sm:text-base"
 		>
 			{description}
 		</p>

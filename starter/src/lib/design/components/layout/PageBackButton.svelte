@@ -79,7 +79,7 @@ Pages are named in `$lib/navigation/back-routes`.
 </script>
 
 {#if target !== null}
-	<div class="mb-2 print:hidden">
+	<div class="mb-2 flex justify-center sm:justify-start print:hidden">
 		<BackButton label={target.label} onClick={target.href} />
 	</div>
 {/if}
