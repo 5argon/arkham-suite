@@ -105,7 +105,8 @@ Render Font Awesome icons using webfont with Tailwind styling support.
 		[FaIconType.Sanity]: 'fa-brain',
 		[FaIconType.Resource]: 'fa-coins',
 		[FaIconType.DrawCards]: 'fa-cards',
-		[FaIconType.RuleReference]: 'fa-book'
+		[FaIconType.RuleReference]: 'fa-book',
+		[FaIconType.Search]: 'fa-magnifying-glass'
 	};
 </script>
 

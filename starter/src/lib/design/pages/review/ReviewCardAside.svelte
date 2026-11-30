@@ -42,8 +42,8 @@ Stays in view while scrolling on a large screen.
 	// The text is right below it, so on a small screen the picture only needs to be recognizable.
 	const scanClass = $derived(
 		cardUtils.isHorizontalCard(card)
-			? 'mx-auto w-full max-w-64 md:mx-0 md:max-w-none'
-			: 'mx-auto w-full max-w-40 md:mx-0 md:max-w-60'
+			? 'mx-auto w-full max-w-64 md:max-w-none'
+			: 'mx-auto w-full max-w-40 md:max-w-60'
 	);
 	const backImage = $derived(getCardBackImagePath(card, 'full'));
 	let packOpen = $state(false);
@@ -52,9 +52,15 @@ Stays in view while scrolling on a large screen.
 <aside
 	class="md:sticky md:top-2 md:max-h-[calc(100vh-1rem)] md:w-80 md:shrink-0 md:overflow-y-auto md:pr-2"
 >
-	<h1 class="text-primary-900 dark:text-primary-100 text-2xl leading-tight">{card.name}</h1>
+	<h1
+		class="text-primary-900 dark:text-primary-100 text-center text-2xl leading-tight md:text-left"
+	>
+		{card.name}
+	</h1>
 	{#if card.subname}
-		<p class="text-primary-800 dark:text-primary-200 text-sm italic">{card.subname}</p>
+		<p class="text-primary-800 dark:text-primary-200 text-center text-sm italic md:text-left">
+			{card.subname}
+		</p>
 	{/if}
 	<div class="mt-2 flex flex-col gap-1">
 		<Button

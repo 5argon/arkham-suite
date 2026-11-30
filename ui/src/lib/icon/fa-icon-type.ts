@@ -129,5 +129,6 @@ export enum FaIconType {
 	EndingBetterWin,
 	EndingLoss,
 	/** A special / rival-faction ending. */
-	EndingSpecial
+	EndingSpecial,
+	Search
 }

@@ -63,14 +63,17 @@ named by what they find instead. Hovering shows the investigator and the query i
 	const asButtons = $derived(topics.every((topic) => topic.searches.length === 1));
 </script>
 
-<!-- An icon keeps a column of its own, so a label that wraps stays lined up. -->
+<!-- An icon keeps a column of its own, so a label that wraps stays lined up. A preset without its
+     own icon gets the search one. -->
 {#snippet topicLabel(topic: BuildQlTopic)}
 	<span class="flex min-w-0 items-baseline gap-2">
-		{#if topic.icon}
-			<span class="text-primary-600 dark:text-primary-300 w-5 shrink-0 text-center">
-				<FaIcon icon={FaIconType[topic.icon as keyof typeof FaIconType]} />
-			</span>
-		{/if}
+		<span class="text-primary-600 dark:text-primary-300 w-5 shrink-0 text-center">
+			<FaIcon
+				icon={topic.icon
+					? FaIconType[topic.icon as keyof typeof FaIconType]
+					: FaIconType.Search}
+			/>
+		</span>
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 		<span class="min-w-0">{@html parseArkhamDbText(topic.label)}</span>
 	</span>
@@ -116,13 +119,14 @@ named by what they find instead. Hovering shows the investigator and the query i
 		{/each}
 	</div>
 {:else}
-	<div class="flex flex-col gap-3">
+	<div class="flex flex-col gap-3 px-(--page-text-inset)">
 		{#each topics as topic (topic.label)}
 			<div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
-				<span class="text-primary-900 dark:text-primary-100 sm:w-64 sm:shrink-0">
+				<!-- The squares keep their width while the label narrows, so its words break first. -->
+				<span class="text-primary-900 dark:text-primary-100 sm:w-64 sm:min-w-24">
 					{@render topicLabel(topic)}
 				</span>
-				<div class="flex flex-col gap-1.5">
+				<div class="flex flex-col gap-1.5 sm:max-w-[calc(100%-6.75rem)] sm:shrink-0">
 					{#each rowsOf(topic.searches) as row, i (i)}
 						<div class="flex flex-wrap gap-1.5">
 							{#each row as search (search.card?.code ?? '')}
