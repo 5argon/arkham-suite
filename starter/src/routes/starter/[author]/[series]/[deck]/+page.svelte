@@ -11,6 +11,7 @@
 		SmallTabs
 	} from '@5argon/arkham-life-ui';
 	import { deck as deckUtils, linkedAhdbDeckToDeck } from '@5argon/arkham-kohaku';
+	import { tick } from 'svelte';
 	import { quintOut } from 'svelte/easing';
 	import { fly } from 'svelte/transition';
 
@@ -32,7 +33,7 @@
 		starterDeckJsonLd
 	} from '$lib/starter-content/seo';
 	import { protoStringRestore } from '$lib/tool/script/export/proto-string-restore';
-	import { starterTeam } from '$lib/tool/starter/team-cart.svelte';
+	import { STARTER_TEAM_ANCHOR, starterTeam } from '$lib/tool/starter/team-cart.svelte';
 
 	const { data } = $props();
 	const resolver = createCardResolver();
@@ -86,6 +87,13 @@
 				(m) => starterDeck(m.author, m.series, m.slug)?.primary.investigator_code
 			)
 	);
+
+	// Jumps to the team strip so the newly added deck is in view.
+	async function addToTeam() {
+		starterTeam.add(member);
+		await tick();
+		document.getElementById(STARTER_TEAM_ANCHOR)?.scrollIntoView({ block: 'start' });
+	}
 
 	let showDownload = $state(false);
 	// While the full description reader is open, the header DeckDisplay takes
@@ -150,7 +158,7 @@
 						: investigatorTaken
 							? m.starter_decks_investigator_taken()
 							: m.starter_decks_add_to_team()}
-				onClick={() => (inTeam ? starterTeam.remove(member) : starterTeam.add(member))}
+				onClick={() => (inTeam ? starterTeam.remove(member) : addToTeam())}
 			/>
 			<Button
 				icon={FaIconType.Export}
