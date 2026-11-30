@@ -11,11 +11,11 @@ preview: true
 - Instead of testing against the location's shroud, you test against the enemy's fight value as usual.
 - The stat addition can work across 2 investigators! This is new!
 
-Evading an enemy without having to engage it is awesome in general. I think this is great for Rogues, since it saves them an engage action. To build on that accuracy, the investigator fighting should be someone with good <span class="icon-combat"></span> but poor <span class="icon-agility"></span>, like [<span class="fg-guardian">Daniela Reyes</span>](/card/12001).
+Evading an enemy without having to engage it is awesome in general. I think this is great for Rogues since it saves them an engage action. To build on that accuracy, the investigator fighting should be someone with good <span class="icon-combat"></span> but poor <span class="icon-agility"></span>, like [<span class="fg-guardian">Daniela Reyes</span>](/card/12001).
 
 # Timing
 
-Like [<span class="fg-rogue">Breaking and Entering</span>](/card/12050) and [<span class="fg-rogue">Polished Cane</span>](/card/60363), it adds an auto-evade consequence in ST.7. Therefore, the attacking investigator can't trigger the <span class="icon-reaction"></span> on [<span class="fg-rogue">Sticky Fingers</span>](/card/12048), because that happens in ST.6, while success or failure is still being determined. (Besides, that investigator succeeded at a fight, not an evade, to begin with.)
+Like [<span class="fg-rogue">Breaking and Entering</span>](/card/12050) and [<span class="fg-rogue">Polished Cane</span>](/card/60363), it adds an auto-evade consequence in ST.7. Therefore the attacking investigator can't trigger the <span class="icon-reaction"></span> on [<span class="fg-rogue">Sticky Fingers</span>](/card/12048) because that happens in ST.6 while success or failure is still being determined. (Besides, that investigator succeeded at a fight, not an evade, to begin with.)
 
 {{timing 4.007}}
 

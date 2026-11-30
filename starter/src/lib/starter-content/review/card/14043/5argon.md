@@ -5,7 +5,7 @@ environment: potd
 preview: true
 ---
 
-The Marie box makes Mystic lean mainly on damage healing. So this [<span class="fg-mystic">Enchanting Fife</span>](/card/14043) might unexpectedly be a flex option for the class. They only have [<span class="fg-mystic">Fearless (2)</span>](/card/12069) for horror healing, and it isn't as on-demand.
+The Marie box makes Mystic lean mainly on damage healing. So this [<span class="fg-mystic">Enchanting Fife</span>](/card/14043) might unexpectedly be a flex option for the class. They only have [<span class="fg-mystic">Fearless (2)</span>](/card/12069) for horror healing and it isn't as on-demand.
 
 Due to the Carolyn box, much of the horror healing is in Seeker (and not every card can target others): [<span class="fg-seeker">Psychology Student</span>](/card/60258), [<span class="fg-seeker">Occult Records</span>](/card/60256), [<span class="fg-seeker">Psychoanalysis</span>](/card/60264), [<span class="fg-seeker">Psychoanalysis (3)</span>](/card/60278), [<span class="fg-seeker">De-Escalate</span>](/card/60265), [<span class="fg-seeker">Unflappable</span>](/card/60262), [<span class="fg-seeker">Unflappable (1)</span>](/card/60271).
 

@@ -21,4 +21,4 @@ These are the other cards in Chapter 2 so far that lower a location's shroud:
 
 {{rule 1.018 "If a skill test automatically fails"}}
 
-Oh, and don't forget the [<span class="fg-survivor">"Look what I found!"</span>](/card/12078) technique, where a location with 2 or lower shroud can't be failed by more than 2. I expect this will be the easiest combo to perform, as [<span class="fg-survivor">"Look what I found!"</span>](/card/12078) is a common include in Survivor decks, while you have to convince your friend a bit to add [<span class="fg-neutral">Hand-Crank Flashlight</span>](/card/12088).
+Oh, and don't forget the [<span class="fg-survivor">"Look what I found!"</span>](/card/12078) technique where a location with 2 or lower shroud can't be failed by more than 2. I expect this will be the easiest combo to perform as [<span class="fg-survivor">"Look what I found!"</span>](/card/12078) is a common include in Survivor decks, while you have to convince your friend a bit to add [<span class="fg-neutral">Hand-Crank Flashlight</span>](/card/12088).

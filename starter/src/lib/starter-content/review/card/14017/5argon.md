@@ -9,6 +9,6 @@ After waiting for substantial Dreaming 3, you get a way to more reliably move dr
 
 A "dreaming card" isn't the same as "a card with the dreaming keyword". Dreaming X is the keyword instructing you to play it as a dreaming card with X resources on it as dream tokens. The dreaming card is the facedown one waiting with its dreams. Once it flips faceup, it's a card in play that happens to have the keyword.
 
-So when [<span class="fg-seeker">Lunar Charts</span>](/card/14017) moves 1 dream "from a dreaming card you control to another dreaming card you control", both cards must be facedown. And of course you can't move a dream to the Lunar Charts you're using, since it's faceup in play.
+So when [<span class="fg-seeker">Lunar Charts</span>](/card/14017) moves 1 dream "from a dreaming card you control to another dreaming card you control", both cards must be facedown. And of course you can't move a dream to the Lunar Charts you're using since it's faceup in play.
 
 [<span class="fg-seeker">Idol of Bokrug</span>](/card/14028) can act as a permanently dreaming card, and so this could be a pure dream acceleration then.

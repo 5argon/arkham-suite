@@ -4,7 +4,7 @@ date: 2026-11-20
 environment: evergreen
 ---
 
-[<span class="fg-survivor">Hunter's Instinct</span>](/card/12074) is an exciting generic event recursion for Survivor. The hoops you have to jump through is to play it in advance for 2 resources, engaging an enemy, and having Lv. 0 target card at that moment. Playing it in advance when you don't have anything in the discard pile yet does feel weird, finding the right timing to play it can be surprisingly tricky.
+[<span class="fg-survivor">Hunter's Instinct</span>](/card/12074) is an exciting generic event recursion for Survivor. The hoops you have to jump through is to play it in advance for 2 resources, engaging an enemy, and having Lv. 0 target card at that moment. Playing it in advance when you don't have anything in the discard pile yet does feel weird. Finding the right timing to play it can be surprisingly tricky.
 
 Even though the condition requires engaging an enemy you can bring back things unrelated to handling that enemy like [<span class="fg-neutral">Emergency Cache</span>](/card/12089)  or [<span class="fg-survivor">"Look what I found!"</span>](/card/12078). The thing that handles the enemy might be simply an event with high commit icons, like all the Miguel box traps ([<span class="fg-survivor">Decoy Trap</span>](/card/60562), [<span class="fg-survivor">Glassing</span>](/card/60563), [<span class="fg-survivor">Lie in Wait</span>](/card/60566)).
 
@@ -18,4 +18,4 @@ If you just got the engage from enemy coming back from exhaust in Upkeep Phase, 
 
 The in-class Mystic event recursion is [<span class="fg-mystic">Ritual Dagger</span>](/card/60475), but that goes back into the deck and might not be as hands-on as [<span class="fg-survivor">Hunter's Instinct</span>](/card/12074).
 
-[<span class="fg-mystic">Will of the Cosmos</span>](/card/12066) and [<span class="fg-mystic">Ward of Protection</span>](/card/12065) are looking to be good target generally. [<span class="fg-mystic">Will of the Cosmos</span>](/card/12066) works with [<span class="fg-survivor">Hunter's Instinct</span>](/card/12074)'s self discarding to clear the doom too. Something cheap and Fast like [<span class="fg-mystic">Premonition</span>](/card/12064) is also interesting, which you can also use right away to deal with the engaged enemy.
+[<span class="fg-mystic">Will of the Cosmos</span>](/card/12066) and [<span class="fg-mystic">Ward of Protection</span>](/card/12065) are looking to be good target generally. [<span class="fg-mystic">Will of the Cosmos</span>](/card/12066) works with [<span class="fg-survivor">Hunter's Instinct</span>](/card/12074)'s self discarding to clear the doom too. Something cheap and Fast like [<span class="fg-mystic">Premonition</span>](/card/12064) is also interesting. You can use it right away to deal with the engaged enemy too.

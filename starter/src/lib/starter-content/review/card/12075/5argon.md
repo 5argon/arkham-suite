@@ -10,11 +10,11 @@ A very cheap 2-health soak asset, with an unusually on-demand recursion effect! 
 
 # [<span class="fg-guardian">Daniela Reyes</span>](/card/12001)
 
-As a <span class="icon-guardian"></span> Guardian main, she'll find that ***Weapon*** opens up many big things to revive, and that means a complete ammo refill as well. Some of the BuildQL presets above can help you find expensive things to replay. It might help to buy just 1x of those things and replay them for more uses instead, with [<span class="fg-guardian">Right Tool for the Job</span>](/card/12023)'s help to find them, since the trait matches exactly.
+As a <span class="icon-guardian"></span> Guardian main, she'll find that ***Weapon*** opens up many big things to revive, and that means a complete ammo refill as well. Some of the BuildQL presets above can help you find expensive things to replay. It might help to buy just 1x of those things and replay them for more uses instead, with [<span class="fg-guardian">Right Tool for the Job</span>](/card/12023)'s help to find them since the trait matches exactly.
 
 High-XP weapons also often come with decent commit icons, though the devs didn't go as overboard with them as I thought: [<span class="fg-guardian">Sledgehammer (3)</span>](/card/12028), [<span class="fg-guardian">Winchester Model 12</span>](/card/12029) and [<span class="fg-guardian">Thompson Submachine Gun</span>](/card/60182) all simply have <span class="icon-combat"></span><span class="icon-combat"></span>. (And juicier things like [<span class="fg-survivor">Meat Cleaver (3)</span>](/card/12085), which could have been useful to commit for <span class="icon-willpower"></span><span class="icon-willpower"></span>, are out of Daniela's reach.)
 
-Daniela also needs to bulk up her health to take more attacks, and to account for the virtual 3 damage from [<span class="fg-neutral">In Harm's Way</span>](/card/12003).
+Daniela also needs to bulk up her health to take more attacks and to account for the virtual 3 damage from [<span class="fg-neutral">In Harm's Way</span>](/card/12003).
 
 # [<span class="fg-survivor">Isabelle Barnes</span>](/card/12013)
 

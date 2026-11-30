@@ -13,7 +13,7 @@ I've got a ruling answer from FFG that "After you play X" abilities trigger when
 >
 > If a Dreaming card has a self-referential "after you play this card," it procs when it flips faceup. (I don't think any dreaming cards in the box say "after you play this card," but you can give Dreaming to other cards, so we had to account for it)
 
-In the case of [<span class="fg-survivor">Miguel's Knapsack</span>](/card/60552)'s <span class="icon-reaction"></span> for Dreaming X events (and also [<span class="fg-mystic">Dexter Drake</span>](/card/12010)'s <span class="icon-reaction"></span> for Dreaming X assets), you trigger the <span class="icon-reaction"></span> at the moment you play the card from your hand into the dreaming state (not when it flips faceup later). So it does work, but nothing interesting happens. You'd better pick the draw 1 card option.
+In the case of [<span class="fg-survivor">Miguel's Knapsack</span>](/card/60552)'s <span class="icon-reaction"></span> for Dreaming X events (and also [<span class="fg-mystic">Dexter Drake</span>](/card/12010)'s <span class="icon-reaction"></span> for Dreaming X assets), you trigger the <span class="icon-reaction"></span> at the moment you play the card from your hand into the dreaming state (not when it flips faceup later). So it does work but nothing interesting happens. You'd better pick the draw 1 card option.
 
 > How does the knapsack interact with dream events? We assume you tap it on dreaming the event, but then, when is the adjacent location chosen
 
