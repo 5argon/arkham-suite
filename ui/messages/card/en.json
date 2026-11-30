@@ -32,7 +32,6 @@
 	"card_extra": "Extra",
 	"card_read_full_description": "Read Full Description",
 	"card_close_description": "Close Description",
-	"card_deck_description": "Deck Description",
 	"card_add_qr_code": "Add QR Code",
 	"card_qr_code_explanation": "The QR code links to the \"Persistent Deck URL\", check out the Export Deck modal to learn more about it.",
 	"card_arkhamdb_incompatibility_title": "Incompatibility with arkhamdb.com",

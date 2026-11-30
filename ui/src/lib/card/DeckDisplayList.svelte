@@ -280,11 +280,11 @@
 	</div>
 {/snippet}
 
-<div class="flex" class:justify-center={centered}>
+<div class="flex min-w-0" class:justify-center-safe={centered}>
 	{#if hideContainer}
 		{@render content()}
 	{:else}
-		<BorderedContainer>
+		<BorderedContainer scrollX>
 			{@render content()}
 		</BorderedContainer>
 	{/if}

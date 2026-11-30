@@ -19,18 +19,14 @@
 </script>
 
 <div class="flex h-full flex-col">
-	<!-- Header with close button -->
+	<!-- Stays in view while the page scrolls, where the reader isn't its own scroll box. -->
 	<div
-		class="bg-primary-200 dark:bg-primary-800 border-primary-300 dark:border-primary-700 flex items-center justify-between border-b px-4 py-3"
+		class="bg-primary-200 dark:bg-primary-800 border-primary-300 dark:border-primary-700 sticky top-0 z-10 flex justify-end border-b px-4 py-2"
 	>
-		<h2 class="text-primary-900 dark:text-primary-100 text-lg font-semibold">
-			{m.card_deck_description()}
-		</h2>
 		<Button label={m.card_close_description()} onClick={onClose} />
 	</div>
 
-	<!-- Description content -->
-	<div class="flex-1 overflow-y-auto p-6 bg-primary-50/40 dark:bg-primary-950/40">
+	<div class="bg-primary-50/40 dark:bg-primary-950/40 flex-1 p-4 xl:overflow-y-auto xl:p-6">
 		<ArkhamdbMarkdownRenderer {descriptionMd} {cardResolver} {resolveText} />
 	</div>
 </div>
