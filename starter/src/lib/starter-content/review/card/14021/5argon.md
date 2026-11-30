@@ -9,7 +9,9 @@ So they made a card that could **add** Dreaming X to any other card in the game.
 
 With this card, it is safe to say that the wait on Dreaming is roughly equal to 1 resource per round. The Seeker using [<span class="fg-seeker">Oneiric Insight</span>](/card/14021) also directly donates an action to play that card.
 
-By the way, the target investigator must play something among the eligible targets, and the event and skill cards they find within those 9 cards could surprisingly narrow down the choices. It could be a bit funny if they only find high-cost assets they were looking to play instantly with their resources, but now they are forced to wait.
+Signature assets don't have any level so it's not Lv. 0. That niche can be fulfilled by [<span class="fg-rogue">Corsair's Cache</span>](/card/14033) where it also searches on the same 9 cards range and also has team effect, provided that it's an ***Item***.
+
+By the way, the target investigator must play something among the eligible targets, and the invalid target event and skill cards they find within those 9 cards could surprisingly narrow down the choices. It could be a bit funny if they only find high-cost assets they were looking to play instantly with their resources, but now they are forced to wait.
 
 # Dreaming X cards are not eligible
 

@@ -9,6 +9,8 @@ Compared with the other re-dreaming cards, [<span class="fg-survivor">Explorer's
 
 And the auto-evading power is similar to [<span class="fg-rogue">Polished Cane</span>](/card/60363), a Lv. 0 card that tends to give you higher stats but requires succeeding by more to auto-evade. The [<span class="fg-survivor">Lash of Ulthar</span>](/card/14067) leans towards XP-expensive, I think, along with needing enemies to do the re-dreaming tricks, which is harder than finding locations to investigate.
 
+The +2 skill value is competitive to [<span class="fg-guardian">M1911 (2)</span>](/card/60171) at the same XP cost. You can push this further with [<span class="fg-survivor">Timely Intervention</span>](/card/12081) if you fail by 1.
+
 Giving this to [<span class="fg-guardian">Daniela Reyes</span>](/card/12001) does seem like it would let her magically evade everything non-***Elite*** with her high <span class="icon-combat"></span>, including peeling enemies off a friend. Perhaps that's how they arrived at the 2 XP cost. But then you are not going to fail, and you won't be able to use the other appealing half of this card.
 
 # Reloading

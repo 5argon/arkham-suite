@@ -11,8 +11,6 @@ The flip is a cost to play it, so things like the <span class="icon-reaction"></
 
 It does require you to somehow get this [<span class="fg-survivor">Dream Quest</span>](/card/14060) into the discard pile, and it has no commit icon. Just playing it normally gives you quite a high +2 <span class="icon-intellect"></span>, though, which is just about right against 3 shroud with [<span class="fg-survivor">"Look what I found!"</span>](/card/12078) in hand, I think.
 
-# [<span class="fg-guardian">Daniela Reyes</span>](/card/12001)
-
 Among the 2 <span class="icon-intellect"></span> gang who could use [<span class="fg-survivor">Dream Quest</span>](/card/14060) ([<span class="fg-survivor">Isabelle Barnes</span>](/card/12013), [<span class="fg-survivor">Miguel de la Cruz</span>](/card/60551)), [<span class="fg-guardian">Daniela Reyes</span>](/card/12001) is the one who could boost it further with... [<span class="fg-guardian">Police Dog</span>](/card/60156) / [<span class="fg-guardian">Police Dog (1)</span>](/card/60170)! I heard Guardian is really lacking card draw right now. This might be a surprisingly good way to draw?
 
 # Reloading
