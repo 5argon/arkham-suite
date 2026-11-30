@@ -5,7 +5,6 @@
 
 	interface Props {
 		editMode?: boolean;
-		viewMode?: boolean;
 		card?: Card | null;
 		cardId: string;
 		onClickDelete?: () => void;
@@ -25,7 +24,6 @@
 
 	let {
 		editMode = false,
-		viewMode = false,
 		card = null,
 		cardId,
 		onClickDelete = () => {},
@@ -72,20 +70,14 @@
 	{#if customizable && right}
 		{#if isCustomActive}
 			<div class="text-xs">
-				<Button
-					label={customLabel}
-					onClick={viewMode ? () => {} : onCustomizableCycle}
-					hideLabel={false}
-					disabled={viewMode}
-				/>
+				<Button label={customLabel} onClick={onCustomizableCycle} hideLabel={false} />
 			</div>
 		{:else}
 			<Button
 				label={customLabel}
 				icon={FaIconType.Customizable}
-				onClick={viewMode ? () => {} : onCustomizableCycle}
+				onClick={onCustomizableCycle}
 				hideLabel
-				disabled={viewMode}
 			/>
 		{/if}
 	{/if}

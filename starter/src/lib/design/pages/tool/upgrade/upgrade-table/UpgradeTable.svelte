@@ -18,11 +18,9 @@
 		cardResolver: CardResolver;
 		gs: GlobalSettings;
 		onRowDragMove: (from: number, to: number) => void;
-		viewMode: boolean;
 	}
 
-	let { rows, rowActionEvents, rowEditEvents, cardResolver, gs, onRowDragMove, viewMode }: Props =
-		$props();
+	let { rows, rowActionEvents, rowEditEvents, cardResolver, gs, onRowDragMove }: Props = $props();
 
 	let rowDragging = $state(false);
 	let cx = $derived(calculateXps(cardResolver, rows, gs));
@@ -32,10 +30,8 @@
 	<table class="upgrade-table">
 		<thead>
 			<tr class="header-row">
-				{#if !viewMode}
-					<th class="header-cell col-grip"></th>
-					<th class="header-cell col-delete"></th>
-				{/if}
+				<th class="header-cell col-grip"></th>
+				<th class="header-cell col-delete"></th>
 				<th class="header-cell col-mark"></th>
 				<th class="header-cell col-card"></th>
 				<th class="header-cell col-arrow"></th>
@@ -44,9 +40,7 @@
 					<th class="header-cell col-xp xp-header">Cost</th>
 					<th class="header-cell col-xp xp-header">Total</th>
 				{/if}
-				{#if !viewMode}
-					<th class="header-cell col-actions"></th>
-				{/if}
+				<th class="header-cell col-actions"></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -61,7 +55,6 @@
 			{#each rows as r, i (r)}
 				<UpgradeRow
 					index={i}
-					{viewMode}
 					{rowDragging}
 					onRowDraggingChanged={(d) => {
 						rowDragging = d;
@@ -120,18 +113,16 @@
 						}
 					}}
 				/>
-				{#if !viewMode}
-					<RowDropTarget
-						showDropTarget={rowDragging}
-						onDropSwap={(from) => {
-							if (from > i) {
-								onRowDragMove(from, i + 1);
-							} else {
-								onRowDragMove(from, i);
-							}
-						}}
-					/>
-				{/if}
+				<RowDropTarget
+					showDropTarget={rowDragging}
+					onDropSwap={(from) => {
+						if (from > i) {
+							onRowDragMove(from, i + 1);
+						} else {
+							onRowDragMove(from, i);
+						}
+					}}
+				/>
 			{/each}
 		</tbody>
 	</table>

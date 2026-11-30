@@ -457,7 +457,6 @@
 			<BorderedContainer>
 				<div class="table-panel" class:edit-mode={editMode}>
 					<UpgradeTable
-						{viewMode}
 						{cardResolver}
 						gs={globalSettings}
 						{rows}
