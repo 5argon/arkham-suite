@@ -300,6 +300,125 @@
 					"cards": []
 				},
 				{
+					"by": "ancient-evils",
+					"title": "Dreamlands: Spoiler Roundup #1",
+					"date": "2026-11-20",
+					"environment": "potd",
+					"media": {
+						"url": "https://derbk.com/ancientevils/dreamlands-spoiler-roundup-1/"
+					},
+					"cards": [
+						{
+							"code": "14002",
+							"text": "I’m enjoying how many Guardian allies"
+						},
+						{
+							"code": "14003",
+							"text": "This is much more interesting. With Machete"
+						},
+						{
+							"code": "14008",
+							"text": "If only this has either two willpower"
+						},
+						{
+							"code": "14011",
+							"text": "Something that is worth noting here is that this card puts a replacement effect"
+						},
+						{
+							"code": "14013",
+							"text": "Fast on a dreaming card is interesting."
+						},
+						{
+							"code": "14016",
+							"text": "Hey, chapter 2 has its own Scroll of Secrets"
+						},
+						{
+							"code": "14017",
+							"text": "Awww, not a tome."
+						},
+						{
+							"code": "14021",
+							"text": "You get to dream up any card in your deck."
+						},
+						{
+							"code": "14026",
+							"text": "As someone who plays only two-handed"
+						},
+						{
+							"code": "14028",
+							"text": "Turns one dream counter per round into a secret."
+						},
+						{
+							"code": "14030",
+							"text": "Rogue does get the flexibility to just ignore Dreaming"
+						},
+						{
+							"code": "14033",
+							"text": "Searching for any Item, not restricted to Tool or Weapon"
+						},
+						{
+							"code": "14034",
+							"text": "I am not a fan of all these quasi-skill events"
+						},
+						{
+							"code": "14040",
+							"text": "This one I like a lot. An excellent weapon to have as a sidearm"
+						},
+						{
+							"code": "14042",
+							"text": "This is what I am looking for in a level 5 event."
+						},
+						{
+							"code": "14043",
+							"text": "As long as you have a “sacrificial” dream card"
+						},
+						{
+							"code": "14045",
+							"text": "That’s… kind of neat."
+						},
+						{
+							"code": "14048",
+							"text": "An example of how we are rewarded for keeping one dream card in suspension"
+						},
+						{
+							"code": "14052",
+							"text": "Even more than the Veil of Thalarion"
+						},
+						{
+							"code": "14054",
+							"text": "Mystics also get the regularly scheduled spell assets"
+						},
+						{
+							"code": "14055",
+							"text": "Mystics also get the regularly scheduled spell assets"
+						},
+						{
+							"code": "14057",
+							"text": "Pretty good. A repeatable source of extra clues for Survivor"
+						},
+						{
+							"code": "14060",
+							"text": "It’s a Perception that costs 1"
+						},
+						{
+							"code": "14061",
+							"text": "Eh, not quite. Survivors are usually able to handle their treacheries"
+						},
+						{
+							"code": "14067",
+							"text": "The fighting counterpart to the Sextant."
+						},
+						{
+							"code": "14070",
+							"text": "This is crazy good in the right deck."
+						},
+						{
+							"code": "14071",
+							"text": "A tutor and cost reduction in one?"
+						}
+					]
+				},
+				{
 					"by": "rite-of-seeking",
 					"title": "Dexter Makes Luke Dream Forever — “Power of the Dreamlands” Deck Concept for Current",
 					"date": "2026-11-22",
@@ -480,6 +599,216 @@
 						{
 							"code": "14071",
 							"start": "1:57:54"
+						}
+					]
+				},
+				{
+					"by": "playing-board-games",
+					"title": "Let's chat about the new Dreaming mechanic | The Arkham Horror \"Podcast\"",
+					"date": "2026-11-26",
+					"environment": "potd",
+					"media": {
+						"youtube": "Rfk7Aulow78"
+					},
+					"cards": [
+						{
+							"code": "14013",
+							"start": "5:06"
+						},
+						{
+							"code": "14003",
+							"start": "7:21"
+						},
+						{
+							"code": "14002",
+							"start": "11:10"
+						},
+						{
+							"code": "14016",
+							"start": "19:10"
+						},
+						{
+							"code": "14021",
+							"start": "20:29"
+						},
+						{
+							"code": "14060",
+							"start": "21:50"
+						},
+						{
+							"code": "14070",
+							"start": "23:20"
+						},
+						{
+							"code": "14067",
+							"start": "25:10"
+						},
+						{
+							"code": "14057",
+							"start": "25:49"
+						},
+						{
+							"code": "14040",
+							"start": "29:24"
+						},
+						{
+							"code": "14042",
+							"start": "31:26"
+						},
+						{
+							"code": "14034",
+							"start": "34:25"
+						},
+						{
+							"code": "14054",
+							"start": "36:35"
+						},
+						{
+							"code": "14055",
+							"start": "36:35"
+						},
+						{
+							"code": "14043",
+							"start": "40:43"
+						},
+						{
+							"code": "14028",
+							"start": "42:53"
+						},
+						{
+							"code": "14017",
+							"start": "43:29"
+						},
+						{
+							"code": "14071",
+							"start": "49:47"
+						},
+						{
+							"code": "14045",
+							"start": "54:31"
+						},
+						{
+							"code": "14011",
+							"start": "56:22"
+						}
+					]
+				},
+				{
+					"by": "playing-board-games",
+					"title": "Our initial thoughts on Power of the Dreamlands (Arkham Horror: The Card Game)",
+					"date": "2026-11-29",
+					"environment": "potd",
+					"media": {
+						"youtube": "h89mjZjt888"
+					},
+					"cards": [
+						{
+							"code": "14003",
+							"start": "10:20"
+						},
+						{
+							"code": "14013",
+							"start": "11:25"
+						},
+						{
+							"code": "14008",
+							"start": "12:20"
+						},
+						{
+							"code": "14002",
+							"start": "12:41"
+						},
+						{
+							"code": "14011",
+							"start": "18:14"
+						},
+						{
+							"code": "14016",
+							"start": "19:03"
+						},
+						{
+							"code": "14017",
+							"start": "20:31"
+						},
+						{
+							"code": "14028",
+							"start": "21:25"
+						},
+						{
+							"code": "14026",
+							"start": "23:59"
+						},
+						{
+							"code": "14021",
+							"start": "25:11"
+						},
+						{
+							"code": "14071",
+							"start": "26:33"
+						},
+						{
+							"code": "14030",
+							"start": "27:00"
+						},
+						{
+							"code": "14040",
+							"start": "27:39"
+						},
+						{
+							"code": "14034",
+							"start": "28:04"
+						},
+						{
+							"code": "14033",
+							"start": "29:59"
+						},
+						{
+							"code": "14042",
+							"start": "31:38"
+						},
+						{
+							"code": "14043",
+							"start": "32:28"
+						},
+						{
+							"code": "14045",
+							"start": "33:32"
+						},
+						{
+							"code": "14054",
+							"start": "36:39"
+						},
+						{
+							"code": "14055",
+							"start": "36:39"
+						},
+						{
+							"code": "14052",
+							"start": "40:14"
+						},
+						{
+							"code": "14048",
+							"start": "41:01"
+						},
+						{
+							"code": "14057",
+							"start": "41:56"
+						},
+						{
+							"code": "14067",
+							"start": "44:39"
+						},
+						{
+							"code": "14070",
+							"start": "46:37"
+						},
+						{
+							"code": "14060",
+							"start": "47:34"
+						},
+						{
+							"code": "14061",
+							"start": "50:00"
 						}
 					]
 				}
