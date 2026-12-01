@@ -64,14 +64,20 @@
 	}
 
 	// ─── Tabs ────────────────────────────────────────────────────────────────────
+	/** A campaign with no campaign picked has no log to edit, only who played and with what. */
+	const unspecified = $derived(!isStandalone && !record?.campaignCode);
 	const tabs = $derived<{ key: EditorTab; label: string }[]>([
 		{ key: 'general', label: m.archive_tab_general() },
 		{ key: 'decks', label: m.archive_tab_players_and_decks() },
-		{ key: 'logs', label: m.archive_tab_logs() },
-		...(isStandalone
+		...(unspecified
 			? []
-			: [{ key: 'achievements' as const, label: m.archive_tab_achievements() }]),
-		{ key: 'extra', label: m.archive_tab_extra() }
+			: [
+					{ key: 'logs' as const, label: m.archive_tab_logs() },
+					...(isStandalone
+						? []
+						: [{ key: 'achievements' as const, label: m.archive_tab_achievements() }]),
+					{ key: 'extra' as const, label: m.archive_tab_extra() }
+				])
 	]);
 	let activeTab = $state<EditorTab>('general');
 	const activeIndex = $derived(
@@ -80,6 +86,8 @@
 			tabs.findIndex((t) => t.key === activeTab)
 		)
 	);
+	/** The tab shown: the chosen one, or General when the record no longer has it. */
+	const shownTab = $derived(tabs[activeIndex].key);
 
 	const headerName = $derived(
 		isStandalone
@@ -206,7 +214,7 @@
 			/>
 
 			{#key `${id}:${seed}`}
-				<ArchiveEditor {record} tab={activeTab} />
+				<ArchiveEditor {record} tab={shownTab} />
 			{/key}
 		{:else if !deleted}
 			<p class="text-primary-500 dark:text-primary-400 text-sm">{m.archive_edit_missing()}</p>
