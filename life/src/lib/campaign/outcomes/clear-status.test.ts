@@ -109,6 +109,13 @@ describe('DWL Lost in Time and Space R2', () => {
 			});
 		}
 	});
+
+	it('reads the Act 4 answer a Return-to play records under its own scenario id', () => {
+		const rtdwl = getCampaignLog('rtdwl')!;
+		const recorded = { recordedLogs: new Set(['campaign_notes.x']) };
+		const rtAct4 = { scenarioChoices: { 'return_to_lost_in_time_and_space.final_act': 'act_4' } };
+		expect(playClearState(rtdwl, recorded, rtAct4)).toBe('cleared');
+	});
 });
 
 describe('combining Return to The Dunwich Legacy', () => {

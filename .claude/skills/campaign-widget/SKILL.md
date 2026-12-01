@@ -251,7 +251,12 @@ campaigns are listed in `profile-widgets.test.ts`.
   leads into another ending is not tagged in curation at all. A run's outcome (`SideRun`) is
   `endingOf(play)`. `finale-endings.test.ts` checks every ending the log places in the finale is
   counted once, as the endings list counts it, and that `resolutions` only names ids in that
-  scenario's campaign-data `resolutions`.
+  scenario's resolutions, a combined Return-to version's extra ones included.
+- A Return-to play counted in its original campaign is read with the original's scenario ids
+  (`foldIntoOriginal`, `records/campaign-family.ts`): `Play.resolution('shattered_aeons')` answers
+  for `return_to_shattered_aeons`. Never look up `return_to_` ids yourself. A resolution chip list
+  comes from the scenario record (`ctx.scenarios`), which carries the Return-to version's extra
+  resolutions; `scenarioMeta` alone has only the original's.
 - A count that can be zero is an empty Tally in the blob, never a missing key: `StatNumbers` shows
   a dash for a missing value.
 - Give a passport a header card (`headerCards`): the scenario's enemy, ally or artifact. Encounter

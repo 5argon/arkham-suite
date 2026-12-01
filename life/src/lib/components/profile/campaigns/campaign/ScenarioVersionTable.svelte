@@ -33,7 +33,10 @@
 
 	const id = $derived(ctx.scenario ?? '');
 	const stat = $derived(ctx.scenarios?.scenarios.find((s) => s.scenario === id) ?? null);
-	const allResolutions = $derived(scenarioMeta(ctx.family, id)?.resolutions ?? []);
+	// The scenario record's list includes a combined Return-to version's extra resolutions.
+	const allResolutions = $derived(
+		stat?.resolutions.length ? stat.resolutions : (scenarioMeta(ctx.family, id)?.resolutions ?? [])
+	);
 	const rows = $derived(
 		scenarioVersions(ctx.scenarios, id).stats.map((vs) =>
 			toVersionRow(vs, {

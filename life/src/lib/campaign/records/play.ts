@@ -5,12 +5,11 @@
 import type { Tally } from '../utils/tally';
 import { bumpTally, emptyTally, ensureTally } from '../utils/tally';
 import type { CampaignRecord } from './campaign-record';
+import { foldIntoOriginal } from './campaign-family';
 import { splitCodes } from './extra-fields';
 import { noteKey } from './log-keys';
 
 export { noteKey };
-
-const RETURN_TO_PREFIX = 'return_to_';
 
 /** The tier of a play recorded without one. */
 const DEFAULT_TIER = 'standard';
@@ -32,11 +31,12 @@ export interface Play {
 	count(key: string): number | undefined;
 	/** The item ids recorded in a cards / supplies / keys / checklist section. */
 	items(section: string): ReadonlySet<string>;
-	/** Extra: the resolution reached. Return-to plays record it under the `return_to_` scenario id. */
+	/** Extra: the resolution reached. A Return-to play answers for the original scenario it
+	 *  replayed (`foldIntoOriginal`), as every Extra read here does. */
 	resolution(scenario: string): string | undefined;
-	/** Extra: a scenario choice value, with the same Return-to fallback as {@link resolution}. */
+	/** Extra: a scenario choice value. */
 	choice(scenario: string, choiceId: string): string | undefined;
-	/** Extra: the reward recorded (victory display or Experience), with the same Return-to fallback. */
+	/** Extra: the reward recorded (victory display or Experience). */
 	xp(scenario: string): number | undefined;
 }
 
@@ -45,9 +45,11 @@ const NO_ITEMS: ReadonlySet<string> = new Set();
 export function readPlay(rec: CampaignRecord): Play {
 	const logs = rec.recorded.recordedLogs ?? NO_ITEMS;
 	const counts = rec.recorded.logCounts ?? {};
-	const resolutions = rec.scenarioResolutions ?? {};
-	const choices = rec.scenarioChoices ?? {};
-	const xp = rec.scenarioXp ?? {};
+	// A Return-to play is read with its original's scenario ids.
+	const folded = foldIntoOriginal(rec);
+	const resolutions = folded.scenarioResolutions ?? {};
+	const choices = folded.scenarioChoices ?? {};
+	const xp = folded.scenarioXp ?? {};
 	return {
 		rec,
 		tier: tierOf(rec),
@@ -55,10 +57,9 @@ export function readPlay(rec: CampaignRecord): Play {
 		crossed: (key) => rec.recorded.crossedLogs?.has(noteKey(key)) ?? false,
 		count: (key) => counts[noteKey(key)] ?? counts[key],
 		items: (section) => rec.recorded.recordedSectionItems?.[section] ?? NO_ITEMS,
-		resolution: (scenario) => resolutions[scenario] ?? resolutions[RETURN_TO_PREFIX + scenario],
-		choice: (scenario, choiceId) =>
-			choices[`${scenario}.${choiceId}`] ?? choices[`${RETURN_TO_PREFIX}${scenario}.${choiceId}`],
-		xp: (scenario) => xp[scenario] ?? xp[RETURN_TO_PREFIX + scenario]
+		resolution: (scenario) => resolutions[scenario],
+		choice: (scenario, choiceId) => choices[`${scenario}.${choiceId}`],
+		xp: (scenario) => xp[scenario]
 	};
 }
 

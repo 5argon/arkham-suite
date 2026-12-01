@@ -15,6 +15,7 @@ import type { CampaignRecord } from '../records/campaign-record';
 import type { CampaignGroup } from '../profile/profile-settings';
 import {
 	baseFamilyOf,
+	byOriginalScenario,
 	familyOf,
 	isReturnToCode,
 	recordsByFamily,
@@ -133,11 +134,17 @@ export function playEnding(
 	const logs = recorded.recordedLogs;
 	if (!logs) return null;
 	const kinds = endingKinds(log);
-	const failedButWon = cobFailedButWon(log, recorded, extras.scenarioResolutions);
+	// A Return-to play's Extra inputs, keyed by the original scenarios they replayed.
+	const code = log.db.code;
+	const failedButWon = cobFailedButWon(
+		log,
+		recorded,
+		byOriginalScenario(code, extras.scenarioResolutions)
+	);
 	const reached = [...logs]
 		.map((k) => (failedButWon && k === COB_FAILED_TO_STOP ? COB_FAILED_BUT_WON_KEY : k))
 		.filter((k) => kinds.has(k));
-	if (dwlWonLostForever(log, recorded, extras.scenarioChoices))
+	if (dwlWonLostForever(log, recorded, byOriginalScenario(code, extras.scenarioChoices, true)))
 		reached.push(DWL_WIN_LOST_FOREVER_KEY);
 	if (!reached.length) return null;
 	const first = (ENDING_PRECEDENCE[baseFamilyOf(log)] ?? []).map(noteKey);

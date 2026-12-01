@@ -28,11 +28,28 @@ describe('readPlay', () => {
 		expect(p.crossed('never')).toBe(false);
 	});
 
-	it("reads a Return-to play's reward under the scenario's base id", () => {
-		const p = readPlay(rec('standard', { scenarioXp: { return_to_x: 4, y: 2 } }));
-		expect(p.xp('x')).toBe(4);
-		expect(p.xp('y')).toBe(2);
-		expect(p.xp('z')).toBeUndefined();
+	it("reads a Return-to play's Extra inputs under the original scenario's id", () => {
+		const p = readPlay(
+			rec('standard', {
+				campaignCode: 'rttfa',
+				scenarioXp: { return_to_the_untamed_wilds: 4, tfa_prologue: 2 },
+				scenarioChoices: { 'return_to_shattered_aeons.x': 'y' }
+			})
+		);
+		expect(p.xp('the_untamed_wilds')).toBe(4);
+		expect(p.xp('tfa_prologue')).toBe(2);
+		expect(p.xp('the_doom_of_eztli')).toBeUndefined();
+		expect(p.choice('shattered_aeons', 'x')).toBe('y');
+	});
+
+	it("pairs Dunwich's Return to The Essex County Express by its name", () => {
+		const p = readPlay(
+			rec('standard', {
+				campaignCode: 'rtdwl',
+				scenarioResolutions: { return_to_essex_county_express: 'R1' }
+			})
+		);
+		expect(p.resolution('the_essex_county_express')).toBe('R1');
 	});
 
 	it('splits a card picker answer', () => {

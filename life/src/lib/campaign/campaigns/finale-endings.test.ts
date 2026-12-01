@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { getCampaignLog, type RecordedCampaignState } from '@5argon/arkham-campaign-data';
 import { buildEndings, endingKinds } from '../outcomes/clear-status';
 import type { CampaignRecord } from '../records/campaign-record';
+import { familyScenarioMeta } from '../records/campaign-family';
 import { noteKey } from '../records/log-keys';
-import { scenarioMeta } from '../utils/scenario-meta';
 import { buildBoa } from './boa';
 import type { FinaleEnding } from './define';
 import { buildDwl } from './dwl';
@@ -118,7 +118,9 @@ describe('finale endings', () => {
 	it.each(Object.entries(FINALES))(
 		'%s names only resolutions its finale has',
 		(_file, { family, scenario, endings: of }) => {
-			const known = scenarioMeta(family, scenario)?.resolutions ?? [];
+			// A combined Return-to version's extra resolutions count as the finale's.
+			const known =
+				familyScenarioMeta(family, true).find((m) => m.id === scenario)?.resolutions ?? [];
 			const endings = of(play(family));
 			expect(known.length).toBeGreaterThan(0);
 			expect(endings?.length).toBeGreaterThan(0);

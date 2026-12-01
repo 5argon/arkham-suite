@@ -26,8 +26,12 @@ export function versionRows(
 	}
 ): VersionRow[] {
 	const scenario = ctx.scenario ?? '';
-	const verdicts = ctx.scenarios?.scenarios.find((s) => s.scenario === scenario)?.verdicts ?? null;
-	const all = scenarioMeta(ctx.family, scenario)?.resolutions ?? [];
+	const stat = ctx.scenarios?.scenarios.find((s) => s.scenario === scenario);
+	const verdicts = stat?.verdicts ?? null;
+	// The scenario record's list includes a combined Return-to version's extra resolutions.
+	const all = stat?.resolutions.length
+		? stat.resolutions
+		: (scenarioMeta(ctx.family, scenario)?.resolutions ?? []);
 	return scenarioVersions(ctx.scenarios, scenario)
 		.stats.filter((vs) => opts.only?.(vs.value) ?? true)
 		.map((vs) =>

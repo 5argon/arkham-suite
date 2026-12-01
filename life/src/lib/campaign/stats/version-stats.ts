@@ -4,6 +4,7 @@
  */
 import type { CampaignLog } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
+import { familyScenarioMeta } from '../records/campaign-family';
 import { readPlay } from '../records/play';
 import type { CampaignScenarios } from './scenario-stats';
 import { scenarioMetaOf, scenarioVerdicts, type ResolutionVerdict } from '../utils/scenario-meta';
@@ -213,8 +214,7 @@ export const VERSION_AXES: Record<string, VersionAxis | VersionAxis[]> = {
 };
 
 /** Bucket the family's plays of one scenario by version. A Return-to play merged into the family
- *  records the scenario under its `return_to_` id, so its resolution and reward are read with the
- *  same fallback the classifiers use. */
+ *  is read with its original's scenario ids, and its extra resolutions keep their verdicts. */
 export function buildVersionStats(
 	records: CampaignRecord[],
 	scenarioId: string,
@@ -226,7 +226,9 @@ export function buildVersionStats(
 	const order = typeof axis.order === 'function' ? axis.order(log) : axis.order;
 	if (!order.length && !axis.open) return [];
 	const kind = axis.kind ?? 'version';
-	const outcomes = scenarioVerdicts(scenarioMetaOf(log, scenarioId));
+	const outcomes = scenarioVerdicts(
+		familyScenarioMeta(log.db.code, true).find((m) => m.id === scenarioId)
+	);
 	const blank = (value: string): VersionStat => ({
 		value,
 		kind,

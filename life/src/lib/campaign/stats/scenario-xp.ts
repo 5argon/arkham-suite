@@ -7,6 +7,7 @@ import type { CampaignRecord } from '../records/campaign-record';
 import {
 	familyScenarioMeta,
 	familyScenarioNames,
+	originalScenarioOf,
 	recordsByFamily,
 	returnToCodeFor
 } from '../records/campaign-family';
@@ -57,14 +58,16 @@ export function scenarioDisplayName(
 }
 
 /** A family's playable scenarios in book order. A base family that merges its Return-to box lists
- *  the box's own scenarios after its own. */
+ *  the scenarios only the box has after its own; the box's versions of its own scenarios count in
+ *  them (`foldIntoOriginal`). */
 function scenarioOrder(family: string, log: CampaignLog, mergeReturnTo: boolean): string[] {
 	const order = [...playableScenarios(log)];
 	const rtCode = mergeReturnTo ? returnToCodeFor(family) : null;
 	const rtLog = rtCode ? getCampaignLog(rtCode) : null;
-	if (rtLog) {
+	if (rtCode && rtLog) {
 		const known = new Set((log.db.scenarioMeta ?? []).map((m) => m.id));
-		for (const id of playableScenarios(rtLog)) if (!known.has(id)) order.push(id);
+		for (const id of playableScenarios(rtLog))
+			if (!known.has(originalScenarioOf(rtCode, id))) order.push(id);
 	}
 	return order;
 }

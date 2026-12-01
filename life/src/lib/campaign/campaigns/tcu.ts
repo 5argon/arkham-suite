@@ -52,7 +52,8 @@ const TCU_FATES = [
 /** Before the Black Throne's endings. Azathoth slumbering is the clean ending only without the
  *  Pipers or the Black Book recorded after it ({@link endingOf}). */
 const FINALE_ENDINGS = [
-	{ id: 'clean', ending: 'azathoth_slumbers', resolutions: ['R3'] },
+	// Return to's R6 lulls Azathoth back to sleep too.
+	{ id: 'clean', ending: 'azathoth_slumbers', resolutions: ['R3', 'R6'] },
 	{ id: 'black_book', ending: 'signed_the_black_book', resolutions: ['R4'] },
 	{ id: 'pipers', ending: 'lead_investigator_joins_pipers', resolutions: ['R2'] },
 	{ id: 'devoured', ending: 'azathoth_devoured_the_universe', resolutions: ['R1'] }
