@@ -87,17 +87,6 @@
 			}
 		}
 	],
-	"cards_traits_detail": [
-		{
-			"declarations": ["input decks", "input cards", "local decksPlural = decks: plural"],
-			"selectors": ["decksPlural"],
-			"match": {
-				"decksPlural=one": "Included {decks} time, over {cards} cards",
-				"decksPlural=other": "Included {decks} times, over {cards} cards"
-			}
-		}
-	],
-	"cards_traits_note": "Counts each card of the trait once per deck.",
 	"cards_purchases_empty": "No XP purchases recorded yet.",
 	"cards_purchases_note": "Decks that added the card after their first version.",
 	"cards_cuts_empty": "Nothing cut yet.",
@@ -137,9 +126,6 @@
 		}
 	],
 	"cards_weakness_never": "Never drawn",
-	"cards_campaign_assets": "Story assets",
-	"cards_campaign_weaknesses": "Story weaknesses",
-	"cards_campaign_empty": "No story cards in a decklist yet.",
 	"cards_exiled_empty": "Nothing exiled yet.",
 	"cards_exiled_copies": [
 		{

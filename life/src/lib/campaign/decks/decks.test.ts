@@ -33,15 +33,12 @@ import {
 	classCardUsers,
 	loadout,
 	ownedCanonCards,
-	ownedNonCoreRanks,
 	pickRateFloor,
 	productItems,
-	productUsage,
 	purchasesByLevel,
 	rankedCards,
 	topBy,
-	topPickRates,
-	traitUsage
+	topPickRates
 } from './card-views';
 import { deckCareerAccumulator, type DeckInput } from './deck-career';
 import { buildDeckHistory } from './deck-history';
@@ -693,11 +690,8 @@ describe('card views', () => {
 		expect(topPickRates(ranks, 3, 2).map((r) => r.card.code)).toEqual(['01520', '01528']);
 	});
 
-	it('counts purchases by level and traits by deck inclusion', () => {
-		const ranks = rankedCards(cardStats);
-		expect(purchasesByLevel(ranks)).toEqual([0, 1, 1, 1, 0]);
-		const traits = traitUsage(ranks, 3);
-		expect(traits[0]).toEqual({ trait: 'Item', decks: 5, cards: 2 });
+	it('counts purchases by level', () => {
+		expect(purchasesByLevel(rankedCards(cardStats))).toEqual([0, 1, 1, 1, 0]);
 	});
 
 	it('groups the most-run assets by slot', () => {
@@ -712,19 +706,11 @@ describe('card views', () => {
 		expect(rcore.byClass.find((c) => c.cls === 'guardian')).toMatchObject({ played: 2 });
 		expect(rcore.byLevel.find((l) => l.level === 3)).toMatchObject({ played: 1 });
 		expect(cardInsights(cardStats, [Product.RevisedCoreSet], 'seeker').played).toBe(1);
-		// Charisma was run as its Revised Core Set printing; its Dunwich printing lights too.
-		const dunwich = productUsage(cardStats, [Product.TheDunwichLegacyInvestigatorExpansion]);
-		expect(dunwich[0].played).toBeGreaterThanOrEqual(2);
+		// Charisma was run as its Revised Core Set printing; its 2026 printing lights too.
 		const lit = productItems(Product.CoreSet2026, cardStats).items.filter(
 			(i) => (i.iconCount ?? 0) > 0
 		);
 		expect(lit.map((i) => i.card.name)).toContain('Charisma');
-	});
-
-	it('keeps a card with a core printing out of the non-core ranking', () => {
-		const nonCore = ownedNonCoreRanks(cardStats, null, null).map((r) => r.card.name);
-		expect(nonCore).toEqual(['Rite of Seeking']);
-		expect(ownedNonCoreRanks(cardStats, [Product.RevisedCoreSet], null)).toEqual([]);
 	});
 
 	it('ranks the investigators who ran the most cards of a class', () => {

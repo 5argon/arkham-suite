@@ -25,7 +25,6 @@ import {
 	canonPlayerCards,
 	cardClasses,
 	cardPrintings,
-	hasCorePrinting,
 	PLAYER_CLASSES,
 	type PlayerCardType
 } from './card-identity';
@@ -82,19 +81,6 @@ export function ownedCanonCards(ownedProducts: Product[] | null, cls: string | n
 /** Decks that ran a card, whatever its printing. */
 const decksOf = (cardStats: CardStats, code: CardCode): number =>
 	cardStats[canonCardCode(code)]?.decks ?? 0;
-
-/** The owned cards outside the core sets that the decks ran: no printing of them comes in a core
- *  set. */
-export function ownedNonCoreRanks(
-	cardStats: CardStats,
-	ownedProducts: Product[] | null,
-	cls: string | null
-): CardRank[] {
-	return ownedCanonCards(ownedProducts, cls).flatMap((card) => {
-		const stat = cardStats[card.code];
-		return stat && !hasCorePrinting(card.code) ? [{ card, stat }] : [];
-	});
-}
 
 /** Icon-grid items lit by the decks that ran each card. */
 function litItems(cards: Card[], cardStats: CardStats): { items: CardItem[]; played: number } {
@@ -214,30 +200,6 @@ export function pickRateFloor(lists: number): number {
 	return Math.max(3, Math.ceil(lists / 5));
 }
 
-interface TraitUse {
-	trait: string;
-	/** Deck inclusions: one per deck and card. */
-	decks: number;
-	/** Distinct cards. */
-	cards: number;
-}
-
-/** The traits of the cards the decks ran, most included first. */
-export function traitUsage(ranks: CardRank[], count: number): TraitUse[] {
-	const by = new Map<string, TraitUse>();
-	for (const r of ranks)
-		for (const trait of r.card.traits ?? []) {
-			if (!trait) continue;
-			const t = by.get(trait) ?? { trait, decks: 0, cards: 0 };
-			t.decks += r.stat.decks;
-			t.cards++;
-			by.set(trait, t);
-		}
-	return [...by.values()]
-		.sort((a, b) => b.decks - a.decks || a.trait.localeCompare(b.trait))
-		.slice(0, count);
-}
-
 /** Slot groups in display order; a two-handed asset is its own group. */
 const LOADOUT_SLOTS = [
 	Slot.Hand,
@@ -274,30 +236,6 @@ export function purchasesByLevel(ranks: CardRank[]): number[] {
 		if (level >= 1 && level <= 5) out[level - 1] += r.stat.bought;
 	}
 	return out;
-}
-
-export interface ProductUse extends UsageShare {
-	product: Product;
-}
-
-/** How many of each owned product's player cards the decks ever ran, most cards first. A reprint
- *  counts as played when any printing was. The old Core Set is left out: the Revised Core Set
- *  holds every card of it. */
-export function productUsage(cardStats: CardStats, ownedProducts: Product[] | null): ProductUse[] {
-	const by = new Map<Product, ProductUse>();
-	for (const c of getAllCards()) {
-		if (
-			!cardUtils.deckbuildingPlayerCardsFilter(c) ||
-			c.product === Product.CoreSet ||
-			!isCardOwned(c.product, ownedProducts)
-		)
-			continue;
-		const u = by.get(c.product) ?? { product: c.product, played: 0, total: 0 };
-		u.total++;
-		if (decksOf(cardStats, c.code)) u.played++;
-		by.set(c.product, u);
-	}
-	return [...by.values()].sort((a, b) => b.total - a.total);
 }
 
 /** The class run of a card of several classes, between the single classes and neutral. */
@@ -583,16 +521,6 @@ export function shareTiles(cards: CardCount[], lists: number): CardTile[] {
 		code: c.code,
 		count: c.decks,
 		detail: m.cards_of_decks({ count: c.decks, total: lists })
-	}));
-}
-
-/** Cards as tiles lit by the decks that ran each. */
-export function deckTiles(cards: CardCount[]): CardTile[] {
-	return cards.map((c) => ({
-		id: c.code,
-		code: c.code,
-		count: c.decks,
-		detail: m.cards_decks({ count: c.decks })
 	}));
 }
 

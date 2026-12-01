@@ -218,7 +218,7 @@ These pages read decks, not logs. Their data is the deck career:
 - A widget narrows to its page through `scopeOf(c)` in `shared-renderers.ts`: every deck, a class
   (`classFilter`) or one investigator (`c.investigator`, on `/investigators/<name-slug>`). Slices come
   from `deck-views.ts` (`scopedSums`, `scopedCareers`, `scopedDecks`) and `card-views.ts`
-  (`rankedCards`, `topBy`, `loadout`, `traitUsage`).
+  (`rankedCards`, `topBy`, `loadout`).
 - The `bonded` theme tags the card a deck takes (the one a bonded card's `bonded_to` names), not
   the bonded card. Campaign dates reach deck-side numbers at assembly through `meta.playDates`, so a
   date edit never changes the cards segment.

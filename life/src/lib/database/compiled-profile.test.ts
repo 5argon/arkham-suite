@@ -225,7 +225,6 @@ function payload(): ProfilePayload {
 		investigatorCareers: [],
 		cardStats: {},
 		weaknessDraws: [],
-		campaignCards: [],
 		exiled: [],
 		deckCareer: {
 			decks: 0,

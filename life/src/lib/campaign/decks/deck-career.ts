@@ -157,7 +157,6 @@ export function deckCareerAccumulator() {
 	/** Campaign → every investigator at a table with one of the subject's decks. */
 	const campaignPartners = new Map<string, Set<CardCode>>();
 	const weaknessDraws = new Map<CardCode, { decks: number; by: Map<CardCode, number> }>();
-	const campaignCards = new Map<CardCode, number>();
 	const exiled = new Map<CardCode, number>();
 	/** Investigator + meta → what its deckbuilding allows. */
 	const accessCache = new Map<string, DeckAccess>();
@@ -225,10 +224,8 @@ export function deckCareerAccumulator() {
 					bump(mine.weaknesses, code);
 					continue;
 				}
-				if (c.encounterSet !== undefined && !c.hidden) {
-					bump(campaignCards, code);
-					continue;
-				}
+				// Story assets and weaknesses picked up in campaigns are not deck cards.
+				if (c.encounterSet !== undefined && !c.hidden) continue;
 				if (!isDeckCard(c)) continue;
 				const s = stat(code);
 				s.decks++;
@@ -278,7 +275,6 @@ export function deckCareerAccumulator() {
 			investigatorDecks: InvestigatorDecks[];
 			partners: CardCount[];
 			weaknessDraws: (CardCount & { investigators: CardCode[] })[];
-			campaignCards: CardCount[];
 			exiled: { code: CardCode; copies: number }[];
 		} {
 			const cardStats: Record<CardCode, CardStat> = {};
@@ -318,7 +314,6 @@ export function deckCareerAccumulator() {
 						investigators: topCounts(w.by, 3).map((x) => x.code)
 					}))
 					.sort((a, b) => b.decks - a.decks || a.code.localeCompare(b.code)),
-				campaignCards: topCounts(campaignCards),
 				exiled: [...exiled]
 					.map(([code, copies]) => ({ code, copies }))
 					.sort((a, b) => b.copies - a.copies || a.code.localeCompare(b.code))

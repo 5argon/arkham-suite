@@ -123,24 +123,20 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 		cardsHome: [
 			full('playerCardUsage'),
 			full('cardInsights'),
-			full('favoriteCard'),
 			full('cardStaples'),
 			full('cardLoadout'),
-			split('cardTraits', 'deckShape'),
 			split('cardPurchases', 'cardCuts'),
 			split('cardPickRate', 'xpSpending'),
-			full('basicWeaknesses'),
-			full('campaignCards'),
-			full('cardProducts')
+			full('deckShape'),
+			full('basicWeaknesses')
 		],
 		cardClassDetail: [
 			full('classAffinity'),
 			full('playerCardUsage'),
 			full('cardInsights'),
-			full('favoriteCard'),
 			full('cardStaples'),
 			split('cardPurchases', 'cardCuts'),
-			split('cardPickRate', 'cardTraits'),
+			full('cardPickRate'),
 			full('cardClassUsers'),
 			full('permanentCards'),
 			full('exceptionalCards'),
@@ -158,11 +154,11 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('coreNeutralL0'),
 			full('charismaRelic')
 		],
-		cardsAsset: [full('cardTopAssets'), full('cardLoadout'), full('cardTraitsAsset')],
-		cardsEvent: [full('cardTopEvents'), full('cardTraitsEvent')],
+		cardsAsset: [full('cardTopAssets'), full('cardLoadout')],
+		cardsEvent: [full('cardTopEvents')],
 		cardsSkill: [
 			full('cardTopSkills'),
-			split('deckIcons', 'cardTraitsSkill'),
+			full('deckIcons'),
 			full('skillCards'),
 			full('desperateCards'),
 			full('innateCards'),
@@ -256,7 +252,6 @@ function normalizeCampaignLogOnly(raw: unknown): Record<string, boolean> {
 
 /** Widget ids a stored layout may still name, with the id each one became. */
 const RENAMED_WIDGETS: Record<string, string> = {
-	cardCycles: 'cardProducts',
 	investigatorRoster: 'investigatorUsage'
 };
 

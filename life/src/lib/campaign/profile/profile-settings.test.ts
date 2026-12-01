@@ -173,9 +173,11 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 	});
 
 	it('default-hidden per-class variants are offered by the picker but not placed by default', () => {
-		const cardsHomeOffered = sharedWidgetsForPane('cardsHome').map((w) => w.id);
-		expect(cardsHomeOffered).toContain('favoriteCard_guardian');
-		expect(placed(freshDefaultPanes().cardsHome)).not.toContain('favoriteCard_guardian');
+		const offered = sharedWidgetsForPane('investigatorsHome').map((w) => w.id);
+		expect(offered).toContain('investigatorMains_guardian');
+		expect(placed(freshDefaultPanes().investigatorsHome)).not.toContain(
+			'investigatorMains_guardian'
+		);
 	});
 
 	it('a format 4 doc keeps its campaign pages and takes the new deck pages', () => {
@@ -183,7 +185,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 			v: 4,
 			panes: {
 				home: [{ kind: 'full', slot: { id: 'calendar' } }],
-				cardsHome: [{ kind: 'full', slot: { id: 'favoriteCard' } }],
+				cardsHome: [{ kind: 'full', slot: { id: 'cardStaples' } }],
 				investigatorsHome: [{ kind: 'full', slot: { id: 'deckStats' } }]
 			},
 			campaigns: { eote: [{ kind: 'full', slot: { id: 'eoeCity' } }] }
@@ -199,20 +201,20 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 	it('a format 5 doc keeps its deck pages; a pane it never stored takes the default', () => {
 		const v5 = JSON.stringify({
 			v: 5,
-			panes: { cardsHome: [{ kind: 'full', slot: { id: 'favoriteCard' } }] }
+			panes: { cardsHome: [{ kind: 'full', slot: { id: 'cardStaples' } }] }
 		});
 		const s = resolveProfileSettings(v5);
-		expect(placed(s.panes.cardsHome)).toEqual(['favoriteCard']);
+		expect(placed(s.panes.cardsHome)).toEqual(['cardStaples']);
 		expect(s.panes.investigatorDetail).toEqual(freshDefaultPanes().investigatorDetail);
 	});
 
 	it('a stored layout that names a renamed widget keeps it under the new id', () => {
 		const stored = JSON.stringify({
 			v: 5,
-			panes: { cardsHome: [{ kind: 'full', slot: { id: 'cardCycles', config: { count: 5 } } }] }
+			panes: { investigatorsHome: [{ kind: 'full', slot: { id: 'investigatorRoster' } }] }
 		});
-		expect(resolveProfileSettings(stored).panes.cardsHome).toEqual([
-			{ kind: 'full', slot: { id: 'cardProducts', config: { count: 5 } } }
+		expect(resolveProfileSettings(stored).panes.investigatorsHome).toEqual([
+			{ kind: 'full', slot: { id: 'investigatorUsage' } }
 		]);
 	});
 

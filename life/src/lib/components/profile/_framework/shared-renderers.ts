@@ -72,14 +72,11 @@ import {
 	cardInsights,
 	classCardUsers,
 	loadout,
-	ownedNonCoreRanks,
 	productItems,
-	productUsage,
 	rankFigures,
 	rankedCards,
 	shareFigures,
 	shareTiles,
-	traitUsage,
 	utilizationItems,
 	weaknessTiles
 } from '$lib/campaign/decks/card-views';
@@ -100,14 +97,11 @@ import {
 	statAverages
 } from '$lib/campaign/decks/investigator-views';
 import { CardCountList, InvestigatorRows, LitTileGrid } from '../_primitives';
-import CampaignCardsView from '../cards/CampaignCardsView.svelte';
 import CardClassUsersView from '../cards/CardClassUsersView.svelte';
 import CardLoadoutView from '../cards/CardLoadoutView.svelte';
-import CardProductsView from '../cards/CardProductsView.svelte';
 import PlayerCardUsageView from '../cards/PlayerCardUsageView.svelte';
 import CardRankWallView from '../cards/CardRankWallView.svelte';
 import CardStaplesView from '../cards/CardStaplesView.svelte';
-import CardTraitsView from '../cards/CardTraitsView.svelte';
 import XpSpendingView from '../cards/XpSpendingView.svelte';
 import DeckIconsView from '../decks/DeckIconsView.svelte';
 import DeckRecordsView from '../decks/DeckRecordsView.svelte';
@@ -126,7 +120,6 @@ import InvestigatorHeaderView from '../investigators/detail/InvestigatorHeaderVi
 
 /** How many rows the lists without a count option show. */
 const CLASS_USERS = 8;
-const TRAITS = 12;
 const LOADOUT_PER_SLOT = 4;
 const PARTNERS = 6;
 
@@ -233,11 +226,6 @@ const weaknessPool = (c: RenderContext) =>
 const ranksOf = (c: RenderContext, type: PlayerCardType | null = c.def.variantType ?? null) =>
 	rankedCards(c.payload.cardStats, { cls: c.classFilter, type });
 
-const favoriteCard = widget(CardRankWallView, (c) => ({
-	ranks: ownedNonCoreRanks(c.payload.cardStats, c.payload.settings.ownedProducts, classOf(c)),
-	count: count(c)
-}));
-
 const investigatorMains = widget(InvestigatorMainsView, (c) => ({
 	careers: scopedCareers(c.payload, scopeOf(c)),
 	count: count(c)
@@ -247,11 +235,6 @@ const cardRankList = (mode: 'bought' | 'cut' | 'pick') =>
 	widget(CardCountList, (c) => rankFigures(ranksOf(c), mode, count(c), lists(c)));
 
 const cardRankWall = widget(CardRankWallView, (c) => ({ ranks: ranksOf(c), count: count(c) }));
-
-const cardTraits = widget(CardTraitsView, (c) => ({
-	traits: traitUsage(ranksOf(c), TRAITS),
-	tone: c.classFilter
-}));
 
 /** An investigator's own list of cards (favourites, purchases), each a share of their decklists. */
 const investigatorCards = (pick: 'cards' | 'bought', empty: () => string): WidgetRenderer =>
@@ -392,8 +375,6 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		insights: cardInsights(c.payload.cardStats, c.payload.settings.ownedProducts, c.classFilter),
 		classFilter: c.classFilter
 	})),
-	favoriteCard,
-	...Object.fromEntries(PLAYER_CLASSES.map((cls) => [`favoriteCard_${cls}`, favoriteCard])),
 	cardHistory: coreSetHistory(Product.RevisedCoreSet, m.cards_core_name),
 	cardHistory2026: coreSetHistory(Product.CoreSet2026, m.cards_core_name_2026),
 	cardHistoryOnce: widget(CoreSetUsedOnceView, (c) => ({
@@ -443,10 +424,6 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	cardLoadout: widget(CardLoadoutView, (c) => ({
 		slots: loadout(ranksOf(c, 'asset'), LOADOUT_PER_SLOT)
 	})),
-	cardTraits,
-	cardTraitsAsset: cardTraits,
-	cardTraitsEvent: cardTraits,
-	cardTraitsSkill: cardTraits,
 	cardPurchases: cardRankList('bought'),
 	cardCuts: cardRankList('cut'),
 	cardPickRate: cardRankList('pick'),
@@ -464,7 +441,6 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 				total: weaknessPool(c).length
 			})
 	),
-	campaignCards: widget(CampaignCardsView, (c) => ({ cards: c.payload.campaignCards })),
 	cardExiled: widget(CardCountList, (c) => ({
 		items: c.payload.exiled.map((e) => ({
 			code: e.code,
@@ -476,9 +452,6 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		cardStats: c.payload.cardStats,
 		ownedProducts: c.payload.settings.ownedProducts,
 		cls: scopeOf(c).cls
-	})),
-	cardProducts: widget(CardProductsView, (c) => ({
-		products: productUsage(c.payload.cardStats, c.payload.settings.ownedProducts)
 	})),
 	cardClassUsers: widget(CardClassUsersView, (c) => {
 		const cls = c.classFilter ?? 'neutral';

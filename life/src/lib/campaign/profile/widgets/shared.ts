@@ -185,20 +185,6 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		...wide,
 		classLabel: m.framework_label_card_insights_class
 	}),
-	def('favoriteCard', m.framework_label_favorite_card, ['home', ...CARD_PAGES], 'cardsHome', {
-		...wide,
-		classLabel: m.framework_label_favorite_card_class,
-		config: topCount(10)
-	}),
-	...PLAYER_CLASSES.map((cls) =>
-		def(
-			`favoriteCard_${cls}`,
-			() => m.framework_label_favorite_card_class({ cls: className(cls) }),
-			['home', 'cardsHome'],
-			'cardsHome',
-			{ ...wide, defaultHidden: true, variantClass: cls, config: topCount(10) }
-		)
-	),
 	def(
 		'playerCardUsage',
 		m.framework_label_player_card_usage,
@@ -366,18 +352,6 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		...wide,
 		classLabel: m.framework_label_card_loadout_class
 	}),
-	def('cardTraits', m.framework_label_card_traits, CARD_PAGES, 'cardsHome', {
-		classLabel: m.framework_label_card_traits_class
-	}),
-	def('cardTraitsAsset', m.framework_label_card_traits_asset, ['cardsAsset'], 'cardsAsset', {
-		variantType: 'asset'
-	}),
-	def('cardTraitsEvent', m.framework_label_card_traits_event, ['cardsEvent'], 'cardsEvent', {
-		variantType: 'event'
-	}),
-	def('cardTraitsSkill', m.framework_label_card_traits_skill, ['cardsSkill'], 'cardsSkill', {
-		variantType: 'skill'
-	}),
 	def(
 		'cardPurchases',
 		m.framework_label_card_purchases,
@@ -398,7 +372,6 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	}),
 	def('xpSpending', m.framework_label_xp_spending, ['cardsHome', 'cardsLevels'], 'cardsLevels'),
 	def('basicWeaknesses', m.framework_label_basic_weaknesses, ['cardsHome'], 'cardsHome', wide),
-	def('campaignCards', m.framework_label_campaign_cards, ['cardsHome'], 'cardsHome', wide),
 	def(
 		'cardExiled',
 		m.framework_label_card_exiled,
@@ -406,7 +379,6 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'cardsKeywords',
 		wide
 	),
-	def('cardProducts', m.framework_label_card_products, ['cardsHome'], 'cardsHome', wide),
 	def(
 		'cardClassUsers',
 		m.framework_label_card_class_users,

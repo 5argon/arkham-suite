@@ -394,8 +394,6 @@ export interface CardsSegment {
 	partners: CardCount[];
 	/** Basic weaknesses drawn, most first. */
 	weaknessDraws: (CardCount & { investigators: CardCode[] })[];
-	/** Story assets and story weaknesses the decks picked up in campaigns, most first. */
-	campaignCards: CardCount[];
 	/** Cards exiled, by copies, most first. */
 	exiled: { code: CardCode; copies: number }[];
 }
