@@ -416,6 +416,54 @@ export function basicWeaknessPool(ownedProducts: Product[] | null, drawn: CardCo
 		.sort((a, b) => a.code.localeCompare(b.code));
 }
 
+/** A product group's basic weaknesses as card squares, and how many of them were drawn. */
+export interface WeaknessGroup {
+	key: string;
+	items: { code: CardCode; count: number; detail: string }[];
+	drawn: number;
+}
+
+/** The basic weakness pool by chapter, then by product group in release order, each weakness
+ *  under the printing it is shown under (see `shownPrinting`), by card number. */
+export function weaknessChapters(
+	pool: Card[],
+	draws: ProfilePayload['weaknessDraws'],
+	ownedProducts: Product[] | null
+): { chapter: Chapter; groups: WeaknessGroup[] }[] {
+	const drawn = new Map(draws.map((d) => [d.code, d]));
+	const placed = pool.map((card) => {
+		const shown = shownPrinting(card, ownedProducts);
+		const d = drawn.get(card.code);
+		const names = (d?.investigators ?? []).map((c) => cardByCode(c)?.name ?? c).join(', ');
+		return {
+			group: productGroupOf(shown.product),
+			chapter: chapterOf(shown.product),
+			rank: productRank(shown.product),
+			position: shown.position,
+			item: {
+				code: card.code,
+				count: d?.decks ?? 0,
+				detail: d ? m.cards_weakness_drawn({ count: d.decks, names }) : m.cards_weakness_never()
+			}
+		};
+	});
+	placed.sort((a, b) => a.rank - b.rank || a.position - b.position);
+	return ([1, 2] as const).flatMap((chapter) => {
+		const groups = new Map<string, WeaknessGroup>();
+		for (const p of placed) {
+			if (p.chapter !== chapter) continue;
+			const g = groups.get(p.group) ?? { key: p.group, items: [], drawn: 0 };
+			g.items.push(p.item);
+			if (p.item.count) g.drawn++;
+			groups.set(p.group, g);
+		}
+		const sorted = [...groups.values()].sort(
+			(a, b) => productGroupRank(a.key) - productGroupRank(b.key)
+		);
+		return sorted.length ? [{ chapter, groups: sorted }] : [];
+	});
+}
+
 /** A card's name with its level: "Vicious Blow (2)". */
 export const cardLabel = (c: Card): string => (c.xp ? `${c.name} (${c.xp})` : c.name);
 
@@ -526,24 +574,6 @@ export function shareTiles(cards: CardCount[], lists: number): CardTile[] {
 		count: c.decks,
 		detail: m.cards_of_decks({ count: c.decks, total: lists })
 	}));
-}
-
-/** Every basic weakness there is to draw as a tile, the most drawn first, each naming who drew
- *  it. */
-export function weaknessTiles(pool: Card[], draws: ProfilePayload['weaknessDraws']): CardTile[] {
-	const drawn = new Map(draws.map((d) => [d.code, d]));
-	return pool
-		.map((card) => {
-			const d = drawn.get(card.code);
-			const names = (d?.investigators ?? []).map((c) => cardByCode(c)?.name ?? c).join(', ');
-			return {
-				id: card.code,
-				code: card.code,
-				count: d?.decks ?? 0,
-				detail: d ? m.cards_weakness_drawn({ count: d.decks, names }) : m.cards_weakness_never()
-			};
-		})
-		.sort((a, b) => b.count - a.count);
 }
 
 /** A product's player cards that went into exactly one deck, by card number, with that deck. */

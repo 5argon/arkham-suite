@@ -78,7 +78,7 @@ import {
 	shareFigures,
 	shareTiles,
 	utilizationItems,
-	weaknessTiles
+	weaknessChapters
 } from '$lib/campaign/decks/card-views';
 import {
 	careerOf,
@@ -99,6 +99,7 @@ import {
 import { CardCountList, InvestigatorRows, LitTileGrid } from '../_primitives';
 import CardClassUsersView from '../cards/CardClassUsersView.svelte';
 import CardSlotsView from '../cards/CardSlotsView.svelte';
+import BasicWeaknessesView from '../cards/BasicWeaknessesView.svelte';
 import CardCoreFavoritesView from '../cards/CardCoreFavoritesView.svelte';
 import PlayerCardUsageView from '../cards/PlayerCardUsageView.svelte';
 import CardRankWallView from '../cards/CardRankWallView.svelte';
@@ -443,11 +444,13 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	cardPickRate: cardRankList('pick'),
 	xpSpending: widget(XpSpendingView, (c) => ({ sums: c.payload.deckCareer, ranks: ranksOf(c) })),
 	basicWeaknesses: widget(
-		LitTileGrid,
+		BasicWeaknessesView,
 		(c) => ({
-			tiles: weaknessTiles(weaknessPool(c), c.payload.weaknessDraws),
-			colsClass: 'grid-cols-4 @sm:grid-cols-5 @xl:grid-cols-7 @3xl:grid-cols-10',
-			empty: m.cards_weaknesses_none_owned()
+			chapters: weaknessChapters(
+				weaknessPool(c),
+				c.payload.weaknessDraws,
+				c.payload.settings.ownedProducts
+			)
 		}),
 		(c) =>
 			m.framework_title_basic_weaknesses({

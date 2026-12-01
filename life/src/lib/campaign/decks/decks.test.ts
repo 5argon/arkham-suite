@@ -38,7 +38,8 @@ import {
 	purchasesByLevel,
 	rankedCards,
 	topBy,
-	topPickRates
+	topPickRates,
+	weaknessChapters
 } from './card-views';
 import { deckCareerAccumulator, type DeckInput } from './deck-career';
 import { buildDeckHistory } from './deck-history';
@@ -628,6 +629,20 @@ describe('owned products never leave a blank to fill', () => {
 		const withDrawn = basicWeaknessPool(owned, ['02039']);
 		expect(withDrawn.map((c) => c.name)).toContain('Chronophobia');
 		expect(withDrawn).toHaveLength(pool.length + 1);
+	});
+
+	it('groups the weakness pool by chapter, then by product, each with its draws', () => {
+		const pool = basicWeaknessPool(null);
+		const draw = { code: canonCardCode('01096'), decks: 2, investigators: ['01001'] }; // Amnesia
+		const chapters = weaknessChapters(pool, [draw], null);
+		expect(chapters.map((ch) => ch.chapter)).toEqual([1, 2]);
+		const [rcore] = chapters[0].groups;
+		expect(rcore.key).toBe(Product.RevisedCoreSet);
+		expect(rcore.drawn).toBe(1);
+		expect(rcore.items.find((i) => i.code === draw.code)).toMatchObject({ count: 2 });
+		expect(chapters.flatMap((ch) => ch.groups).reduce((n, g) => n + g.items.length, 0)).toBe(
+			pool.length
+		);
 	});
 
 	it('a card is owned when any printing is, and counted once', () => {
