@@ -3,16 +3,17 @@
 	import { CardLine, Checkbox, HoverTooltip, RadioButtons } from '@5argon/arkham-life-ui';
 	import { ArkhamIcon, ProductIcon } from '@5argon/arkham-icon';
 	import { Product, type ArkhamInlineIcon } from '@5argon/arkham-kohaku';
-	import { u as stringUtils } from '@5argon/arkham-string';
 	import {
-		INVESTIGATOR_DECKS_GROUP,
-		STARTER_DECKS_GROUP,
 		investigatorUsage,
 		usageByClass,
 		usageByProduct,
-		type Chapter,
 		type UsageEntry
 	} from '$lib/campaign/decks/investigator-views';
+	import {
+		chapterLabel,
+		isSingleProduct,
+		productGroupLabel
+	} from '$lib/campaign/decks/product-groups';
 	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
 	import { cardByCode } from '$lib/card-data';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
@@ -42,26 +43,15 @@
 	let groupBy = $state<'product' | 'class'>('product');
 	let parallelApart = $state(false);
 	const groupChoices = [
-		{ value: 'product' as const, label: m.investigators_usage_by_product() },
-		{ value: 'class' as const, label: m.investigators_usage_by_class() }
+		{ value: 'product' as const, label: m.shared_usage_by_product() },
+		{ value: 'class' as const, label: m.shared_usage_by_class() }
 	];
 
 	const entries = $derived(investigatorUsage(ownedProducts, cls, careers, parallelApart));
 	const chapters = $derived(groupBy === 'class' ? usageByClass(entries) : usageByProduct(entries));
 
-	const CHAPTER_LABEL: Record<Chapter, () => string> = {
-		1: m.investigators_usage_chapter_one,
-		2: m.investigators_usage_chapter_two
-	};
-	function groupLabel(key: string): string {
-		if (groupBy === 'class') return m.shared_class({ class: key });
-		if (key === STARTER_DECKS_GROUP) return m.investigators_usage_starter_decks();
-		if (key === INVESTIGATOR_DECKS_GROUP) return m.investigators_usage_investigator_decks();
-		if (key === Product.ParallelInvestigators) return m.investigators_usage_parallel_group();
-		return stringUtils.productName(key as Product, true);
-	}
-	const isProduct = (key: string) =>
-		key !== STARTER_DECKS_GROUP && key !== INVESTIGATOR_DECKS_GROUP;
+	const groupLabel = (key: string): string =>
+		groupBy === 'class' ? m.shared_class({ class: key }) : productGroupLabel(key);
 
 	function badge(e: UsageEntry): string | number | null {
 		if (!e.decks) return null;
@@ -105,7 +95,7 @@
 <div class="@container space-y-4">
 	<div class="flex flex-wrap items-end gap-x-4 gap-y-2">
 		<RadioButtons
-			label={m.investigators_usage_group_by()}
+			label={m.shared_usage_group_by()}
 			size="text"
 			choices={groupChoices}
 			bind:selectedValue={groupBy}
@@ -116,7 +106,7 @@
 	{#if chapters.length}
 		{#each chapters as ch (ch.chapter)}
 			<section>
-				<SectionLabel>{CHAPTER_LABEL[ch.chapter]()}</SectionLabel>
+				<SectionLabel>{chapterLabel(ch.chapter)}</SectionLabel>
 				{#if groupBy === 'class'}
 					<div class="space-y-3">
 						{#each ch.groups as g (g.key)}
@@ -144,7 +134,7 @@
 									: ''}"
 							>
 								<p class="mb-2 flex items-center gap-1.5 text-sm">
-									{#if isProduct(g.key)}
+									{#if isSingleProduct(g.key)}
 										<span class="text-primary-600 dark:text-primary-300 shrink-0">
 											<ProductIcon product={g.key as Product} />
 										</span>

@@ -109,6 +109,7 @@ import CampaignCardsView from '../cards/CampaignCardsView.svelte';
 import CardClassUsersView from '../cards/CardClassUsersView.svelte';
 import CardLoadoutView from '../cards/CardLoadoutView.svelte';
 import CardProductsView from '../cards/CardProductsView.svelte';
+import PlayerCardUsageView from '../cards/PlayerCardUsageView.svelte';
 import CardRankWallView from '../cards/CardRankWallView.svelte';
 import CardStaplesView from '../cards/CardStaplesView.svelte';
 import CardTraitsView from '../cards/CardTraitsView.svelte';
@@ -487,6 +488,11 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 			text: m.cards_exiled_copies({ count: e.copies })
 		})),
 		empty: m.cards_exiled_empty()
+	})),
+	playerCardUsage: widget(PlayerCardUsageView, (c) => ({
+		cardStats: c.payload.cardStats,
+		ownedProducts: c.payload.settings.ownedProducts,
+		cls: scopeOf(c).cls
 	})),
 	cardProducts: widget(CardProductsView, (c) => ({
 		products: productUsage(c.payload.cardStats, c.payload.settings.ownedProducts)

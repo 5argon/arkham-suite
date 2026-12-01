@@ -107,7 +107,12 @@ export interface ProfileSettings {
 
 export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 	return {
-		home: [full('campaignOverview'), full('investigatorUsage'), full('rewardsUnlocked')],
+		home: [
+			full('campaignOverview'),
+			full('investigatorUsage'),
+			full('playerCardUsage'),
+			full('rewardsUnlocked')
+		],
 		campaignsHome: [
 			full('campaignOverview'),
 			full('clearGrid'),
@@ -116,6 +121,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('calendar')
 		],
 		cardsHome: [
+			full('playerCardUsage'),
 			full('cardInsights'),
 			full('favoriteCard'),
 			full('cardStaples'),
@@ -131,6 +137,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 		],
 		cardClassDetail: [
 			full('classAffinity'),
+			full('playerCardUsage'),
 			full('cardInsights'),
 			full('favoriteCard'),
 			full('cardStaples'),

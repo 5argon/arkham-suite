@@ -298,6 +298,8 @@
 	"framework_label_investigator_skills_class": "Favourite {cls} Stat Line",
 	"framework_label_investigator_usage": "Investigator Usage",
 	"framework_label_investigator_usage_class": "{cls} Investigator Usage",
+	"framework_label_player_card_usage": "Player Card Usage",
+	"framework_label_player_card_usage_class": "{cls} Card Usage",
 	"framework_label_investigator_table": "All Investigators Played",
 	"framework_label_investigator_table_class": "{cls} Investigators Played",
 	"framework_label_investigator_years": "Year by Year",

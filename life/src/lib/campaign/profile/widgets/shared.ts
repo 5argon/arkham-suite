@@ -202,6 +202,13 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 			{ ...wide, defaultHidden: true, variantClass: cls, config: topCount(10) }
 		)
 	),
+	def(
+		'playerCardUsage',
+		m.framework_label_player_card_usage,
+		['home', ...CARD_PAGES],
+		'cardsHome',
+		{ ...wide, classLabel: m.framework_label_player_card_usage_class }
+	),
 	def('cardHistory', m.framework_label_card_history, ['cardsHome', 'cardsCore'], 'cardsCore', wide),
 	def(
 		'cardHistory2026',

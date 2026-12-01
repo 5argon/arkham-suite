@@ -26,8 +26,17 @@ import {
 	cardClasses,
 	cardPrintings,
 	hasCorePrinting,
+	PLAYER_CLASSES,
 	type PlayerCardType
 } from './card-identity';
+import {
+	chapterOf,
+	productGroupOf,
+	productGroupRank,
+	productRank,
+	REWARD_CARDS_GROUP,
+	type Chapter
+} from './product-groups';
 
 const TYPE_OF: Record<PlayerCardType, CardType> = {
 	asset: CardType.Asset,
@@ -289,6 +298,166 @@ export function productUsage(cardStats: CardStats, ownedProducts: Product[] | nu
 		by.set(c.product, u);
 	}
 	return [...by.values()].sort((a, b) => b.total - a.total);
+}
+
+/** The class run of a card of several classes, between the single classes and neutral. */
+export const MULTICLASS = 'multiclass';
+/** Class runs in display order: each class, the multiclass cards, then neutral. */
+const CARD_RUNS: readonly string[] = [
+	...PLAYER_CLASSES.filter((c) => c !== 'neutral'),
+	MULTICLASS,
+	'neutral'
+];
+const runRank = (run: string): number => CARD_RUNS.indexOf(run);
+
+/** One square of the Player Card Usage widget. */
+export interface CardUsageCell {
+	/** The card's canonical code, which its decks count under. */
+	code: CardCode;
+	/** Its classes, `neutral` for a classless one. */
+	classes: string[];
+	/** Its class run: its class, or `MULTICLASS`. */
+	run: string;
+	/** The product of the printing it sits under, and its group: the product's (`productGroupOf`),
+	 *  or `REWARD_CARDS_GROUP` for a reward card. */
+	product: Product;
+	group: string;
+	chapter: Chapter;
+	/** Its level, 0–5. */
+	level: number;
+	/** Decks that ran it, whatever the printing. */
+	decks: number;
+}
+
+/** The printing a card is shown under: its own when owned, else the first owned one in release
+ *  order; its own when no printing is owned (a card played from someone else's collection). */
+function shownPrinting(card: Card, ownedProducts: Product[] | null): Card {
+	if (isCardOwned(card.product, ownedProducts)) return card;
+	return (
+		cardPrintings(card.code)
+			.filter((p) => isCardOwned(p.product, ownedProducts))
+			.sort((a, b) => productRank(a.product) - productRank(b.product))[0] ?? card
+	);
+}
+
+/** Every player card there is to play, once each, in display order: by product group in release
+ *  order, then by class run, then by card number. A card sits under its canonical printing, or,
+ *  when that printing isn't owned, under the first owned one; a reward card sits with the other
+ *  reward cards of its chapter. Sorting by class first puts the boxes printed before Edge of the
+ *  Earth in the class order of the later ones. */
+export function playerCardUsage(
+	cardStats: CardStats,
+	ownedProducts: Product[] | null,
+	cls: string | null
+): CardUsageCell[] {
+	const cells = ownedCanonCards(ownedProducts, cls).map((card) => {
+		const shown = shownPrinting(card, ownedProducts);
+		const classes = cardClasses(card);
+		return {
+			cell: {
+				code: card.code,
+				classes,
+				run: classes.length > 1 ? MULTICLASS : classes[0],
+				product: shown.product,
+				group: card.reward ? REWARD_CARDS_GROUP : productGroupOf(shown.product),
+				chapter: chapterOf(shown.product),
+				level: card.xp ?? 0,
+				decks: decksOf(cardStats, card.code)
+			},
+			position: shown.position
+		};
+	});
+	return cells
+		.sort(
+			(a, b) =>
+				productGroupRank(a.cell.group) - productGroupRank(b.cell.group) ||
+				runRank(a.cell.run) - runRank(b.cell.run) ||
+				productRank(a.cell.product) - productRank(b.cell.product) ||
+				a.position - b.position ||
+				a.cell.code.localeCompare(b.cell.code)
+		)
+		.map((c) => c.cell);
+}
+
+/** Squares sharing the inner dimension: a class run inside a product, or a product inside a class. */
+export interface CardUsageRun {
+	key: string;
+	cells: CardUsageCell[];
+}
+
+/** Which levels a section holds: level 0, levels 1–5, or every level when they aren't split. */
+export type LevelBand = 'all' | 'zero' | 'upgraded';
+
+/** A block's squares of one level band, and how many of them were played. */
+export interface CardUsageSection {
+	band: LevelBand;
+	runs: CardUsageRun[];
+	played: number;
+	total: number;
+}
+
+/** Squares sharing the outer dimension, and how many of them were played. */
+export interface CardUsageBlock {
+	key: string;
+	/** One section of every level, or level 0 then levels 1–5; a band without a card is left out. */
+	sections: CardUsageSection[];
+	played: number;
+	total: number;
+}
+
+export interface CardUsageChapter {
+	chapter: Chapter;
+	blocks: CardUsageBlock[];
+}
+
+/** Items by key, the keys in the order they first come. */
+function groupInOrder<T>(items: T[], keyOf: (item: T) => string): [string, T[]][] {
+	const groups = new Map<string, T[]>();
+	for (const item of items) {
+		const group = groups.get(keyOf(item));
+		if (group) group.push(item);
+		else groups.set(keyOf(item), [item]);
+	}
+	return [...groups];
+}
+
+const playedIn = (cells: CardUsageCell[]): number => cells.filter((c) => c.decks > 0).length;
+
+/** The squares by chapter, then by product group with class runs inside, or by class run with
+ *  products inside (each product apart, so each has its icon, and the reward cards apart from
+ *  theirs). With `splitLevels`, each group splits into level 0 and levels 1–5 before the inner
+ *  dimension. Display order is kept throughout. */
+export function cardUsageChapters(
+	cells: CardUsageCell[],
+	outer: 'product' | 'class',
+	splitLevels = false
+): CardUsageChapter[] {
+	const outerKey = (c: CardUsageCell) => (outer === 'product' ? c.group : c.run);
+	const innerKey = (c: CardUsageCell) =>
+		outer === 'product' ? c.run : c.group === REWARD_CARDS_GROUP ? c.group : c.product;
+	const outerRank = outer === 'product' ? productGroupRank : runRank;
+	const bands: LevelBand[] = splitLevels ? ['zero', 'upgraded'] : ['all'];
+	const inBand = (band: LevelBand, c: CardUsageCell) =>
+		band === 'all' || (band === 'zero') === (c.level === 0);
+	return ([1, 2] as const).flatMap((chapter): CardUsageChapter[] => {
+		const blocks = groupInOrder(
+			cells.filter((c) => c.chapter === chapter),
+			outerKey
+		)
+			.sort((a, b) => outerRank(a[0]) - outerRank(b[0]))
+			.map(([key, inBlock]): CardUsageBlock => ({
+				key,
+				sections: bands.flatMap((band): CardUsageSection[] => {
+					const of = inBlock.filter((c) => inBand(band, c));
+					if (!of.length) return [];
+					const runs = groupInOrder(of, innerKey).map(([k, c]) => ({ key: k, cells: c }));
+					return [{ band, runs, played: playedIn(of), total: of.length }];
+				}),
+				played: playedIn(inBlock),
+				total: inBlock.length
+			}));
+		return blocks.length ? [{ chapter, blocks }] : [];
+	});
 }
 
 /** Every basic weakness there is to draw, one per card, by card number: those of the owned products,

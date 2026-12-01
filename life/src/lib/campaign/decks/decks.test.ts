@@ -16,6 +16,8 @@ import { DECK_ARCHETYPES, archetypesOf, buildableArchetypes } from './archetypes
 import {
 	canonCardCode,
 	canonInvestigator,
+	canonPlayerCards,
+	cardPrintings,
 	deckBackAsksForChoice,
 	deckFrontCode,
 	hasCorePrinting,
@@ -27,6 +29,9 @@ import { CARD_ROLES, CARD_TAGS, CARD_THEMES, cardRoleIndices, cardTags } from '.
 import {
 	basicWeaknessPool,
 	cardInsights,
+	cardUsageChapters,
+	MULTICLASS,
+	playerCardUsage,
 	classCardUsers,
 	loadout,
 	ownedCanonCards,
@@ -52,12 +57,12 @@ import {
 	ownedInvestigatorRoster,
 	playedOf,
 	statAverages,
-	STARTER_DECKS_GROUP,
 	usageByClass,
 	usageByProduct
 } from './investigator-views';
 import { winRate } from './play-record';
 import { SPECIALTY_INVESTIGATORS } from './specialties';
+import { REWARD_CARDS_GROUP, STARTER_DECKS_GROUP } from './product-groups';
 
 const roles = (code: string) => cardRoleIndices(code).map((i) => CARD_ROLES[i]);
 
@@ -571,6 +576,119 @@ describe('investigator usage', () => {
 		expect(one.groups.find((g) => g.key === STARTER_DECKS_GROUP)?.entries).toHaveLength(5);
 		expect(keys).toContain(Product.TheDunwichLegacyInvestigatorExpansion);
 		expect(keys).not.toContain(Product.RevisedCoreSet);
+	});
+});
+
+describe('player card usage', () => {
+	const stats = (codes: string[]) =>
+		Object.fromEntries(codes.map((code) => [code, { decks: 2 } as CardStat]));
+
+	it('lists every player card once, played when any printing ran', () => {
+		const cells = playerCardUsage(stats(['01516']), null, null);
+		expect(cells).toHaveLength(canonPlayerCards().length);
+		expect(new Set(cells.map((c) => c.code)).size).toBe(cells.length);
+		expect(cells.filter((c) => c.decks > 0).map((c) => c.code)).toEqual(['01516']);
+		// The old Core Set printing of .45 Automatic counts as the Revised Core Set one.
+		expect(cells.find((c) => c.code === canonCardCode('01016'))?.decks).toBe(2);
+	});
+
+	it('orders a box from before Edge of the Earth by class, then by card number', () => {
+		const dwl = playerCardUsage({}, null, null).filter(
+			(c) => c.product === Product.TheDunwichLegacyInvestigatorExpansion
+		);
+		const runs = [...new Set(dwl.map((c) => c.run))];
+		expect(runs.indexOf('guardian')).toBeLessThan(runs.indexOf('seeker'));
+		expect(runs.at(-1)).toBe('neutral');
+		const guardians = dwl.filter((c) => c.run === 'guardian').map((c) => c.code);
+		expect(guardians).toEqual([...guardians].sort());
+	});
+
+	it('puts a card under an owned printing when its canonical one is not owned', () => {
+		const reprint = canonPlayerCards().find(
+			(c) =>
+				c.product !== Product.CoreSet2026 &&
+				cardPrintings(c.code).some((p) => p.product === Product.CoreSet2026)
+		)!;
+		const cells = playerCardUsage({}, [Product.CoreSet2026], null);
+		expect(cells.find((c) => c.code === reprint.code)).toMatchObject({
+			product: Product.CoreSet2026,
+			chapter: 2
+		});
+		expect(cells.every((c) => c.chapter === 2)).toBe(true);
+	});
+
+	it('puts the reward cards in a group of their own, last in their chapter', () => {
+		const cells = playerCardUsage({}, null, null);
+		const rewards = cells.filter((c) => c.group === REWARD_CARDS_GROUP).map((c) => c.code);
+		expect(rewards).toEqual(
+			expect.arrayContaining(
+				canonPlayerCards()
+					.filter((c) => c.reward)
+					.map((c) => c.code)
+			)
+		);
+		expect(rewards).toContain('12181'); // Collector, out of the 2026 Core Set
+		const two = cardUsageChapters(cells, 'product').find((ch) => ch.chapter === 2)!;
+		expect(two.blocks.at(-1)?.key).toBe(REWARD_CARDS_GROUP);
+		expect(
+			two.blocks.some(
+				(b) =>
+					b.key === Product.CoreSet2026 &&
+					b.sections[0].runs.some((r) => r.cells.some((c) => c.code === '12181'))
+			)
+		).toBe(false);
+		const neutral = cardUsageChapters(cells, 'class')
+			.find((ch) => ch.chapter === 2)!
+			.blocks.find((b) => b.key === 'neutral')!;
+		expect(neutral.sections[0].runs.at(-1)?.key).toBe(REWARD_CARDS_GROUP);
+	});
+
+	it('groups by product with class runs inside, or by class with products inside', () => {
+		const cells = playerCardUsage({}, null, null);
+		const [one] = cardUsageChapters(cells, 'product');
+		const starters = one.blocks.find((b) => b.key === STARTER_DECKS_GROUP)!;
+		expect(starters.sections[0].runs.map((r) => r.key).slice(0, 5)).toEqual([
+			'guardian',
+			'seeker',
+			'rogue',
+			'mystic',
+			'survivor'
+		]);
+		const [byClass] = cardUsageChapters(cells, 'class');
+		expect(byClass.blocks.map((b) => b.key)).toEqual([
+			'guardian',
+			'seeker',
+			'rogue',
+			'mystic',
+			'survivor',
+			MULTICLASS,
+			'neutral'
+		]);
+		const [guardian] = byClass.blocks[0].sections;
+		expect(guardian.band).toBe('all');
+		expect(guardian.runs[0].key).toBe(Product.RevisedCoreSet);
+		expect(guardian.total).toBe(guardian.runs.reduce((n, r) => n + r.cells.length, 0));
+	});
+
+	it('splits each group into level 0 and levels 1–5 before the inner dimension', () => {
+		const cells = playerCardUsage({}, null, null);
+		const [one] = cardUsageChapters(cells, 'product', true);
+		const rcore = one.blocks.find((b) => b.key === Product.RevisedCoreSet)!;
+		const [zero, upgraded] = rcore.sections;
+		expect([zero.band, upgraded.band]).toEqual(['zero', 'upgraded']);
+		expect(zero.runs.flatMap((r) => r.cells).every((c) => c.level === 0)).toBe(true);
+		expect(upgraded.runs.flatMap((r) => r.cells).every((c) => c.level > 0)).toBe(true);
+		expect(zero.total + upgraded.total).toBe(rcore.total);
+		expect(zero.runs.map((r) => r.key).slice(0, 2)).toEqual(['guardian', 'seeker']);
+		// A group with no card of a band has no section for it.
+		const [byClass] = cardUsageChapters(
+			cells.filter((c) => c.level > 0),
+			'class',
+			true
+		);
+		expect(byClass.blocks.every((b) => b.sections.map((x) => x.band).join() === 'upgraded')).toBe(
+			true
+		);
 	});
 });
 
