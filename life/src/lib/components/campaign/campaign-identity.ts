@@ -50,14 +50,6 @@ export function campaignArtUrl(campaignCode: string): string {
 	return `/image/expansion/campaign/${campaignCode}.webp`;
 }
 
-/** Background and text classes of the difficulty badge. */
-export const difficultyBadgeClass: Record<string, string> = {
-	easy: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',
-	standard: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
-	hard: 'bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-200',
-	expert: 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200'
-};
-
 /** The finish date, as a range when a start date is also set; a lone start date otherwise. */
 export function dateRangeLabel(start: number | null, finish: number | null): string | null {
 	if (start != null && finish != null)

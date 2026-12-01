@@ -114,7 +114,6 @@
 	"archive_export_ahlifecam": "Export .ahlifecam",
 	"archive_export_done": "Campaign exported — give the file to another player to import.",
 	"archive_draft_badge": "Draft",
-	"archive_player_count_title": "{count}-player campaign",
 	"archive_outcome_win": "Cleared",
 	"archive_outcome_best_win": "Cleared (best ending)",
 	"archive_outcome_special": "Special ending",

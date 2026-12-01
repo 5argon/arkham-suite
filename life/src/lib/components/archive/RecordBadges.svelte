@@ -1,12 +1,18 @@
 <!--
 @component
-The chips beside a record's title, as siblings for the caller's row: Draft, difficulty, player count
-and the solo style.
+The chips beside a record's title, as siblings for the caller's row: Draft, the difficulty (its coin
+and name), player count and the solo style.
 -->
 <script lang="ts">
-	import { difficultyBadgeClass } from '$lib/components/campaign/campaign-identity';
-	import { Chip, HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
+	import PlayerCount from '$lib/components/campaign/PlayerCount.svelte';
+	import type { DifficultyTier } from '$lib/campaign/profile/profile-settings';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
+	import {
+		Chip,
+		DifficultyCoin,
+		HoverTip,
+		HoverTipState
+	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	interface Props {
@@ -27,20 +33,17 @@ and the solo style.
 		{m.archive_draft_badge()}
 	</Chip>
 {/if}
-<Chip class={difficultyBadgeClass[difficulty] ?? ''}>{difficultyLabel(difficulty)}</Chip>
-{#if playerCount}
-	{@const title = m.archive_player_count_title({ count: playerCount })}
-	<span
-		role="img"
-		aria-label={title}
-		class="inline-flex shrink-0"
-		onmouseenter={(e) => tip.showText(title, e)}
-		onmouseleave={tip.hide}
-	>
-		<Chip class="bg-primary-200 dark:bg-primary-700 text-primary-700 dark:text-primary-200">
-			{m.archive_player_count_chip({ count: playerCount })}
-		</Chip>
+<Chip>
+	<span class="inline-flex items-center gap-1">
+		<DifficultyCoin tier={difficulty as DifficultyTier} size="size-4" />
+		{difficultyLabel(difficulty)}
 	</span>
+</Chip>
+<!-- A one-player play says so in its solo chip below. -->
+{#if playerCount && playerCount > 1}
+	<Chip class="bg-primary-200 dark:bg-primary-700 text-primary-700 dark:text-primary-200">
+		<PlayerCount players={playerCount} {tip} />
+	</Chip>
 {/if}
 {#if solo}
 	<Chip class="bg-secondary-100 dark:bg-secondary-900 text-secondary-800 dark:text-secondary-200">
