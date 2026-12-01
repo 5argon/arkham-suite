@@ -119,7 +119,9 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		['campaignDetail'],
 		'campaignDetail'
 	),
-	def('standaloneUsage', m.framework_label_standalone_usage, ['home'], 'home'),
+	def('standaloneUsage', m.framework_label_standalone_usage, ['home'], 'home', {
+		defaultHidden: true
+	}),
 	def('rewardsUnlocked', m.framework_label_rewards_unlocked, ['home', 'campaignsHome'], 'home'),
 	def(
 		'standaloneOverview',

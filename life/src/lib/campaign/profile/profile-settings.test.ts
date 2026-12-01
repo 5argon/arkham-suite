@@ -40,7 +40,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		const panes = DEFAULT_PROFILE_SETTINGS.panes;
 		expect(DEFAULT_PROFILE_SETTINGS.v).toBe(5);
 		expect(panes.home[0]).toEqual({ kind: 'full', slot: { id: 'campaignOverview' } });
-		expect(panes.home.some((r) => r.kind === 'split')).toBe(true);
+		expect(SHARED_PANES.some((pane) => panes[pane].some((r) => r.kind === 'split'))).toBe(true);
 		// A campaign's detail page has its own layout, so campaignDetail is not a shared pane.
 		expect((panes as Record<string, unknown>).campaignDetail).toBeUndefined();
 		expect(SHARED_PANES).not.toContain('campaignDetail');

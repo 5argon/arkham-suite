@@ -107,13 +107,7 @@ export interface ProfileSettings {
 
 export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 	return {
-		home: [
-			full('campaignOverview'),
-			split('campaignsPlayed', 'calendar'),
-			full('investigatorMains'),
-			full('favoriteCard'),
-			split('standaloneUsage', 'rewardsUnlocked')
-		],
+		home: [full('campaignOverview'), full('investigatorUsage'), full('rewardsUnlocked')],
 		campaignsHome: [
 			full('campaignOverview'),
 			full('clearGrid'),
