@@ -16,7 +16,6 @@
 	"home_overview_endings": "Endings",
 	"home_overview_players": "Players",
 	"home_overview_players_unknown": "Unknown",
-	"home_overview_player_count": "{players}P",
 	"home_overview_ending_level": [
 		{
 			"declarations": ["input kind"],

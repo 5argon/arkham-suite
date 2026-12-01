@@ -132,8 +132,8 @@ describe('overviewSummary', () => {
 		// dwl: standard 2 plays 1 win; hard 1 play 1 win (best). ptc: standard 1 win (best).
 		expect(s.levels).toEqual({ best: 2, win: 1, special: 0, loss: 1 });
 		expect(s.byPlayers).toEqual([
-			{ players: 2, count: 1 },
-			{ players: 4, count: 2 }
+			{ players: 2, multiHanded: false, count: 1 },
+			{ players: 4, multiHanded: false, count: 2 }
 		]);
 	});
 

@@ -1,5 +1,6 @@
 <!-- @component Every deck the subject played with an investigator: campaign, date, difficulty, upgrades, XP and how it ended. -->
 <script lang="ts">
+	import PlayerCount from '$lib/components/campaign/PlayerCount.svelte';
 	import { campaignName } from '$lib/database/record-names';
 	import { deckOptionsLabel, type DeckListing } from '$lib/campaign/decks/deck-views';
 	import { difficultyAbbr } from '$lib/campaign/utils/difficulty';
@@ -72,8 +73,11 @@
 			<td class="{widgetTableCell} text-primary-700 dark:text-primary-200 whitespace-nowrap">
 				{difficultyAbbr(d.campaign?.difficulty ?? '')}
 				{#if d.campaign?.playerCount}
-					<span class="text-primary-500 text-xs"
-						>· {m.investigators_deck_players({ count: d.campaign.playerCount })}</span
+					<span class="text-primary-500 inline-flex items-center gap-1 text-xs"
+						>· <PlayerCount
+							players={d.campaign.playerCount}
+							multiHanded={d.campaign.multiHanded}
+						/></span
 					>
 				{/if}
 			</td>

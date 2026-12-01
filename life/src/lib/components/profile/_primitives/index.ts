@@ -5,6 +5,7 @@ export { default as CardLineList } from './CardLineList.svelte';
 export { default as CardScanWall } from './CardScanWall.svelte';
 export { default as CardThumb } from './CardThumb.svelte';
 export { default as CategoryHiddenNotice } from './CategoryHiddenNotice.svelte';
+export { default as DifficultyCoin } from './DifficultyCoin.svelte';
 export { default as DifficultyMark } from './DifficultyMark.svelte';
 export { default as Chip } from './Chip.svelte';
 export { default as ColumnChart } from './ColumnChart.svelte';

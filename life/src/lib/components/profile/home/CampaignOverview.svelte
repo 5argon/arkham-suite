@@ -24,9 +24,10 @@
 	import { capitalizeFirst } from '$lib/campaign/utils/entry-text';
 	import { formatFinishDate } from '$lib/campaign/utils/format-date';
 	import CampaignSquare from '$lib/components/campaign/CampaignSquare.svelte';
+	import PlayerCount from '$lib/components/campaign/PlayerCount.svelte';
 	import { campaignCodeForFamily } from '$lib/components/campaign/campaign-identity';
 	import {
-		DifficultyMark,
+		DifficultyCoin,
 		HoverTip,
 		HoverTipState,
 		OutcomeFace,
@@ -82,13 +83,6 @@
 		chapterOneReturnTo: m.home_overview_group_chapter_one_return_to,
 		chapterTwo: m.home_overview_group_chapter_two
 	};
-	/** Each harder difficulty's mark a little more intense. */
-	const MARK_TONE: Record<DifficultyTier, string> = {
-		easy: 'text-amber-100',
-		standard: 'text-amber-200',
-		hard: 'text-amber-400',
-		expert: 'text-orange-500'
-	};
 
 	const tip = new HoverTipState();
 	let hovered = $state<{ family: string; el: HTMLElement } | null>(null);
@@ -129,12 +123,6 @@
 	);
 </script>
 
-{#snippet mark(tier: DifficultyTier, size: string)}
-	<span class="flex items-center justify-center rounded-full bg-black/65 {size} {MARK_TONE[tier]}">
-		<DifficultyMark {tier} class="size-[70%]" />
-	</span>
-{/snippet}
-
 {#if tiles.length}
 	<div class="mb-4 flex flex-col-reverse gap-3 @lg:flex-row @lg:items-start @lg:justify-between">
 		<dl
@@ -160,7 +148,7 @@
 							onmouseenter={(e) => tip.showText(difficultyLabel(t), e)}
 							onmouseleave={tip.hide}
 						>
-							{@render mark(t, 'size-5')}
+							<DifficultyCoin tier={t} />
 							<span class="tabular-nums">×{summary.byTier[t] ?? 0}</span>
 						</span>
 					{/each}
@@ -182,14 +170,16 @@
 			</dd>
 			{#if summary.byPlayers.length}
 				<dt class="text-primary-500 dark:text-primary-400 text-xs">{m.home_overview_players()}</dt>
-				<dd class="flex flex-wrap gap-x-3 gap-y-1">
-					{#each summary.byPlayers as p (p.players)}
-						<span class="tabular-nums"
-							>{p.players === null
-								? m.home_overview_players_unknown()
-								: m.home_overview_player_count({ players: p.players })}
-							×{p.count}</span
-						>
+				<dd class="flex flex-wrap items-center gap-x-3 gap-y-1">
+					{#each summary.byPlayers as p (`${p.players}|${p.multiHanded}`)}
+						<span class="flex items-center gap-1 tabular-nums">
+							{#if p.players === null}
+								{m.home_overview_players_unknown()}
+							{:else}
+								<PlayerCount players={p.players} multiHanded={p.multiHanded} {tip} />
+							{/if}
+							<span>×{p.count}</span>
+						</span>
 					{/each}
 				</dd>
 			{/if}
@@ -228,7 +218,7 @@
 								<CampaignSquare campaignCode={code} dimmed={!tile.lit}>
 									{#if tile.topTier}
 										<span class="absolute top-1 right-1">
-											{@render mark(tile.topTier, 'size-7')}
+											<DifficultyCoin tier={tile.topTier} size="size-7" />
 										</span>
 									{/if}
 								</CampaignSquare>
@@ -247,7 +237,7 @@
 				<p class="flex items-center gap-1.5 font-semibold">
 					<span class="min-w-0 truncate">{hoveredTile.name}</span>
 					{#if focusTier}
-						{@render mark(focusTier, 'size-4 shrink-0')}
+						<DifficultyCoin tier={focusTier} size="size-4" />
 						<span class="text-primary-500 dark:text-primary-400 shrink-0 font-normal"
 							>{difficultyLabel(focusTier)}</span
 						>

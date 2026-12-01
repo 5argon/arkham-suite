@@ -1,5 +1,6 @@
 <!-- @component The five listed campaigns with the latest finish dates, drafts included, each with its campaign's art, icon and color. -->
 <script lang="ts">
+	import PlayerCount from '$lib/components/campaign/PlayerCount.svelte';
 	import { campaignName } from '$lib/database/record-names';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import type { ProfileCampaign } from '$lib/profile/profile-types';
@@ -75,18 +76,13 @@
 				</div>
 				<div class="ml-auto flex shrink-0 items-center gap-1.5">
 					{#if campaign.playerCount}
-						{@const players = m.profile_campaigns_played_players_title({
-							count: campaign.playerCount
-						})}
-						<span
-							role="img"
-							aria-label={players}
-							class="cursor-default"
-							onmouseenter={(e) => tip.showText(players, e)}
-							onmouseleave={tip.hide}
+						<Chip
+							><PlayerCount
+								players={campaign.playerCount}
+								multiHanded={campaign.multiHanded}
+								{tip}
+							/></Chip
 						>
-							<Chip>{m.profile_campaigns_played_players({ count: campaign.playerCount })}</Chip>
-						</span>
 					{/if}
 					<Chip>{difficultyLabel(campaign.difficulty)}</Chip>
 				</div>

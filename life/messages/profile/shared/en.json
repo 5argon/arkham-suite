@@ -53,6 +53,18 @@
 	],
 	"shared_ending_dwl_won_lost_forever": "the investigators win the campaign, but are never seen again.",
 	"shared_entry_name_placeholder": "them",
+	"shared_players": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} player",
+				"countPlural=other": "{count} players"
+			}
+		}
+	],
+	"shared_players_true_solo": "True Solo",
+	"shared_players_multi_handed": "Multi-Handed",
 	"shared_resolution_n": "Resolution {n}",
 	"shared_resolution_none": "No resolution was reached",
 	"shared_resolution_none_tail": "No resolution — {tail}",

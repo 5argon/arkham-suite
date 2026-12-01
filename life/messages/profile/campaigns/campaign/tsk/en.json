@@ -177,6 +177,5 @@
 	"campaign_tsk_deadheat_col_rescued": "Rescued",
 	"campaign_tsk_deadheat_col_slain": "Slain",
 	"campaign_tsk_deadheat_col_net": "vs slain",
-	"campaign_tsk_deadheat_col_double": "vs 2× slain",
-	"campaign_tsk_deadheat_players_n": "{count}P"
+	"campaign_tsk_deadheat_col_double": "vs 2× slain"
 }

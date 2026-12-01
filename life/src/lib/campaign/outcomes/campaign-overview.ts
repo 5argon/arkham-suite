@@ -113,8 +113,9 @@ export interface OverviewSummary {
 	/** Each play counted once, at the best ending level it reached: best, another win, a special
 	 *  ending or a loss. */
 	levels: Record<EndingKind, number>;
-	/** Campaigns per player count, fewest players first; null for an unknown count. */
-	byPlayers: { players: number | null; count: number }[];
+	/** Campaigns per player count, fewest players first, a multi-handed solo after a true solo;
+	 *  null for an unknown count. */
+	byPlayers: { players: number | null; multiHanded: boolean; count: number }[];
 }
 
 export function overviewSummary(
@@ -145,16 +146,27 @@ export function overviewSummary(
 			levels.special += tier.special;
 			levels.loss += tier.losses;
 		}
-	const players = new Map<number | null, number>();
-	for (const c of shown) players.set(c.playerCount, (players.get(c.playerCount) ?? 0) + 1);
+	const players = new Map<
+		string,
+		{ players: number | null; multiHanded: boolean; count: number }
+	>();
+	for (const c of shown) {
+		const multiHanded = c.multiHanded === true;
+		const key = `${c.playerCount}|${multiHanded}`;
+		const entry = players.get(key) ?? { players: c.playerCount, multiHanded, count: 0 };
+		entry.count++;
+		players.set(key, entry);
+	}
 	return {
 		started: shown.length,
 		first: dates.length ? Math.min(...dates) : null,
 		latest: dates.length ? Math.max(...dates) : null,
 		byTier,
 		levels,
-		byPlayers: [...players]
-			.map(([n, count]) => ({ players: n, count }))
-			.sort((a, b) => (a.players ?? Infinity) - (b.players ?? Infinity))
+		byPlayers: [...players.values()].sort(
+			(a, b) =>
+				(a.players ?? Infinity) - (b.players ?? Infinity) ||
+				Number(a.multiHanded) - Number(b.multiHanded)
+		)
 	};
 }

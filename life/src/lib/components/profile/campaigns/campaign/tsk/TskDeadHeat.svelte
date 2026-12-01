@@ -1,5 +1,6 @@
 <!-- @component Dead Heat: civilians rescued vs slain, and the best run at each player count. -->
 <script lang="ts">
+	import PlayerCount from '$lib/components/campaign/PlayerCount.svelte';
 	import type { CampaignTsk, DeadHeatBestRun } from '$lib/campaign/campaigns/tsk/profile';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
@@ -40,7 +41,7 @@
 
 {#snippet row(r: DeadHeatBestRun)}
 	<td class="{widgetTableCell} font-semibold text-black tabular-nums dark:text-white">
-		{m.campaign_tsk_deadheat_players_n({ count: r.players })}
+		<PlayerCount players={r.players} />
 	</td>
 	<td class="{widgetTableCell} text-primary-500 tabular-nums">{r.civilians}</td>
 	<td class="{widgetTableCell} {COUNT_ACCENT} tabular-nums">{r.rescued}</td>

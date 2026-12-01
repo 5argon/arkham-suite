@@ -143,7 +143,6 @@
 			}
 		}
 	],
-	"investigators_deck_players": "{count}P",
 	"investigators_deck_fate": [
 		{
 			"declarations": ["input fate"],

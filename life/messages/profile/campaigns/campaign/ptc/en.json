@@ -78,7 +78,16 @@
 	"campaign_ptc_echoes_followers": "Followers found the way",
 	"campaign_ptc_echoes_table_title": "By player count",
 	"campaign_ptc_echoes_col_players": "Players",
-	"campaign_ptc_echoes_players_n": "{count}P",
+	"campaign_ptc_echoes_players_n": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "True Solo",
+				"countPlural=other": "{count}P"
+			}
+		}
+	],
 	"campaign_ptc_echoes_empty": "Play Echoes of the Past to track it.",
 
 	"campaign_ptc_oath_escaped": "Escaped the asylum",
