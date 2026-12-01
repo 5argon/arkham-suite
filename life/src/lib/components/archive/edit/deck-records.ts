@@ -13,8 +13,8 @@ import { cardByCode, cardXpByCode } from '$lib/card-data';
 import { deckExperience, xpRangeTier, type XpTier } from '$lib/campaign/utils/deck-experience';
 import type { DeckInvestigator, DeckRecord, DeckVersion } from '$lib/database/document';
 
-/** Investigator + meta selections of an AhdbDeck. */
-function investigatorFromAhdbDeck(deck: AhdbDeck): DeckInvestigator {
+/** Investigator + meta selections of an AhdbDeck. arkhamcards-convert reads decks with it too. */
+export function investigatorFromAhdbDeck(deck: AhdbDeck): DeckInvestigator {
 	let meta: Record<string, unknown> = {};
 	try {
 		meta = JSON.parse(deck.meta ?? '{}') as Record<string, unknown>;

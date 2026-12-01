@@ -26,6 +26,11 @@ functions.
   which is the ArkhamCards campaign's uuid. The new file is written next to the one given, not over
   it.
 - `node check.mjs <file>` opens a Database the way life does and builds every profile from it.
+- `node unspecified.mjs [--campaign <cycle code>]…` writes each fan-made campaign (ArkhamCards'
+  `z…` cycles, which campaign-data doesn't cover) as an unspecified campaign `.ahlifecam` next to
+  the export: its decks, who played them, its dates and draft state, but no campaign log. Import it
+  into a Database from the Campaign Archive.
+- `node engine/build.mjs --life-only` rebuilds only life's bundles, keeping the engine bundle.
 - `node replay.mjs [--campaign <code>]` writes each computed ArkhamCards log to `out/replay/` for
   inspection.
 

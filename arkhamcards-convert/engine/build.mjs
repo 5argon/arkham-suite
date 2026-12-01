@@ -18,7 +18,9 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const clone = resolve(
-	process.argv[2] ?? process.env.ARKHAMCARDS_DIR ?? join(homedir(), 'Documents', 'ArkhamCards')
+	process.argv.slice(2).find((a) => !a.startsWith('--')) ??
+		process.env.ARKHAMCARDS_DIR ??
+		join(homedir(), 'Documents', 'ArkhamCards')
 );
 if (!existsSync(join(clone, 'src/data/scenario/CampaignGuide.ts'))) {
 	throw new Error(`${clone} is not an ArkhamCards clone (no src/data/scenario/CampaignGuide.ts).`);
@@ -110,6 +112,9 @@ const assetLoaders = Object.fromEntries(
 	)
 );
 
+// `--life-only` rebuilds only life's bundles, keeping the engine bundle already in dist.
+const lifeOnly = process.argv.includes('--life-only');
+if (!lifeOnly) {
 const result = await build({
 	entryPoints: [join(here, 'entry.ts')],
 	outfile: join(here, 'dist', 'engine.mjs'),
@@ -132,6 +137,7 @@ const fromClone = inputs.filter((p) => !p.startsWith('stand-in:') && !p.includes
 const standIns = [...new Set(inputs.filter((p) => p.startsWith('stand-in:')).map((p) => p.slice(9)))];
 console.log(`Bundled ${fromClone.length} clone files; ${standIns.length} packages stood in for.`);
 console.log(`Wrote ${join(here, 'dist', 'engine.mjs')}`);
+}
 
 // arkham.life's document operations and log codec, with `$lib` resolved into life/src/lib and the
 // workspace packages (@5argon/*) from their built dists.

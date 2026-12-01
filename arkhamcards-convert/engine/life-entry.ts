@@ -25,5 +25,6 @@ export {
 	withInterconnected
 } from '$lib/campaign/records/recorded-state';
 export { investigatorFromAhdbDeck } from '$lib/components/archive/edit/deck-records';
+export { serializeCampaignShare } from '$lib/database/campaign-share';
 export { linkedTopicsFor } from '$lib/campaign/campaigns/tde-shared';
 export { getCampaignLog } from '@5argon/arkham-campaign-data';
