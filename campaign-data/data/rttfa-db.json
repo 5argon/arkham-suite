@@ -34,7 +34,12 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win"
+      }
     },
     {
       "id": "tfa_interlude1",
@@ -49,7 +54,13 @@
         "no_resolution_resigned",
         "R1",
         "R3"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution_defeated": "loss",
+        "no_resolution_resigned": "neutral",
+        "R1": "win",
+        "R3": "win"
+      }
     },
     {
       "id": "tfa_interlude2",
@@ -83,6 +94,10 @@
             "elder_sign": 1
           }
         }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win"
       }
     },
     {
@@ -93,7 +108,12 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win"
+      }
     },
     {
       "id": "tfa_interlude3",
@@ -106,7 +126,11 @@
       "resolutions": [
         "no_resolution",
         "R1"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win"
+      }
     },
     {
       "id": "heart_of_the_elders_part_2",
@@ -116,7 +140,12 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win"
+      }
     },
     {
       "id": "the_city_of_archives",
@@ -136,6 +165,10 @@
           ],
           "result": "lose"
         }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win"
       }
     },
     {
@@ -172,7 +205,12 @@
           }
         }
       },
-      "standaloneUnwinnable": true
+      "standaloneUnwinnable": true,
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win"
+      }
     },
     {
       "id": "tfa_interlude5",
@@ -209,6 +247,14 @@
           ],
           "result": "lose"
         }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win",
+        "R3": "win",
+        "R4": "loss",
+        "R5": "neutral"
       }
     },
     {
@@ -223,7 +269,12 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win"
+      }
     },
     {
       "id": "return_to_the_doom_of_eztli",
@@ -234,7 +285,13 @@
         "no_resolution_resigned",
         "R1",
         "R3"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution_defeated": "loss",
+        "no_resolution_resigned": "neutral",
+        "R1": "win",
+        "R3": "win"
+      }
     },
     {
       "id": "return_to_threads_of_fate",
@@ -243,7 +300,11 @@
       "resolutions": [
         "no_resolution",
         "R1"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win"
+      }
     },
     {
       "id": "return_to_the_boundary_beyond",
@@ -253,7 +314,12 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win"
+      }
     },
     {
       "id": "return_to_heart_of_the_elders_part_1",
@@ -263,7 +329,12 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win"
+      }
     },
     {
       "id": "return_to_heart_of_the_elders_part_2",
@@ -273,7 +344,12 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win"
+      }
     },
     {
       "id": "return_to_the_city_of_archives",
@@ -293,6 +369,10 @@
           ],
           "result": "lose"
         }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win"
       }
     },
     {
@@ -303,7 +383,12 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win"
+      }
     },
     {
       "id": "return_to_shattered_aeons",
@@ -336,6 +421,14 @@
           ],
           "result": "lose"
         }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win",
+        "R3": "win",
+        "R4": "loss",
+        "R5": "neutral"
       }
     },
     {
@@ -356,6 +449,10 @@
           ],
           "result": "lose"
         }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win"
       }
     }
   ],

@@ -34,7 +34,12 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win"
+      }
     },
     {
       "id": "at_deaths_doorstep",
@@ -63,6 +68,11 @@
             }
           ]
         }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R3": "loss"
       }
     },
     {
@@ -77,7 +87,12 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win"
+      }
     },
     {
       "id": "the_wages_of_sin",
@@ -88,7 +103,13 @@
         "no_resolution_resigned",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution_defeated": "loss",
+        "no_resolution_resigned": "neutral",
+        "R1": "win",
+        "R2": "win"
+      }
     },
     {
       "id": "for_the_greater_good",
@@ -114,7 +135,13 @@
         "R1",
         "R4",
         "R5"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R4": "win",
+        "R5": "win"
+      }
     },
     {
       "id": "in_the_clutches_of_chaos",
@@ -126,7 +153,14 @@
         "R2",
         "R3",
         "R4"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win",
+        "R3": "loss",
+        "R4": "loss"
+      }
     },
     {
       "id": "twist_of_fate",
@@ -181,6 +215,13 @@
           ],
           "result": "mixed"
         }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "loss",
+        "R2": "win",
+        "R3": "win",
+        "R4": "win"
       }
     },
     {
@@ -198,7 +239,15 @@
         "R3",
         "R4",
         "R5"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win",
+        "R3": "loss",
+        "R4": "loss",
+        "R5": "loss"
+      }
     },
     {
       "id": "return_to_at_deaths_doorstep",
@@ -227,6 +276,11 @@
             }
           ]
         }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R3": "loss"
       }
     },
     {
@@ -237,7 +291,12 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win"
+      }
     },
     {
       "id": "return_to_the_wages_of_sin",
@@ -249,7 +308,14 @@
         "R1",
         "R2",
         "R3"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution_defeated": "loss",
+        "no_resolution_resigned": "neutral",
+        "R1": "win",
+        "R2": "win",
+        "R3": "win"
+      }
     },
     {
       "id": "return_to_for_the_greater_good",
@@ -271,7 +337,13 @@
         "R1",
         "R4",
         "R5"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R4": "win",
+        "R5": "win"
+      }
     },
     {
       "id": "return_to_in_the_clutches_of_chaos",
@@ -283,7 +355,14 @@
         "R2",
         "R3",
         "R4"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win",
+        "R3": "loss",
+        "R4": "loss"
+      }
     },
     {
       "id": "return_to_before_the_black_throne",
@@ -335,6 +414,14 @@
           ],
           "result": "mixed"
         }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "loss",
+        "R2": "win",
+        "R3": "win",
+        "R4": "win",
+        "R6": "win"
       }
     }
   ],

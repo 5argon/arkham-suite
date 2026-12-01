@@ -59,6 +59,56 @@ function buildSharedInjections() {
 }
 let SHARED_INJECTIONS = null;
 
+// scenarioMeta id -> every entry with that id. Until the dedup further down, a remapped id can
+// appear more than once (a Return-to log lists the original's scenario and its return_to_ version
+// under one id), and the dedup keeps the first copy, so a stamp must reach every copy.
+function metaCopiesById(db) {
+  const out = new Map();
+  for (const m of db.scenarioMeta || []) {
+    if (!out.has(m.id)) out.set(m.id, []);
+    out.get(m.id).push(m);
+  }
+  return out;
+}
+
+// A Return-to campaign's per-resolution verdicts: each scenario inherits its original's verdicts
+// from the original's built data, so the original must be applied first (the same id,
+// `return_to_<id>`, or the original a "Return to X" display name pairs with, as Dunwich's
+// return_to_essex_county_express pairs with the_essex_county_express), and the Return-to
+// curation's own `scenarioResolutionOutcomes` adds the resolutions only the Return-to version has,
+// or overrides.
+function returnToResolutionOutcomes(code, cur, db, en) {
+  const basePath = path.join(DATA_DIR, `${RT_TO_BASE[code]}-db.json`);
+  const inherited = Object.fromEntries(
+    ((exists(basePath) && readJson(basePath).scenarioMeta) || [])
+      .filter((m) => m.resolutionOutcomes)
+      .map((m) => [m.id, m.resolutionOutcomes])
+  );
+  const own = cur.scenarioResolutionOutcomes || {};
+  const names = en.scenarioNames || {};
+  const RET = 'Return to ';
+  const originalOf = (id) => {
+    if (id in inherited) return id;
+    const stripped = id.replace(/^return_to_/, '');
+    if (stripped in inherited) return stripped;
+    const nm = names[id];
+    if (!nm || !nm.startsWith(RET)) return null;
+    // The original under that name, or another id of this log named like it.
+    const want = nm.slice(RET.length);
+    const named = Object.keys(names).find((x) => x !== id && names[x] === want);
+    return named ? originalOf(named) : null;
+  };
+  const out = {};
+  for (const sm of db.scenarioMeta || []) {
+    const base = originalOf(sm.id);
+    const merged = { ...(base ? inherited[base] : {}), ...(own[sm.id] || {}) };
+    delete merged._notes;
+    if (Object.keys(merged).length) out[sm.id] = merged;
+  }
+  for (const id of Object.keys(own)) if (id !== '_notes' && !(id in out)) out[id] = own[id];
+  return out;
+}
+
 // Whether every log reference in an inference rule resolves in this campaign.
 function inferResolves(infer, en, db) {
   if (!infer || typeof infer !== 'object') return true;
@@ -352,13 +402,15 @@ function apply(code) {
   // isn't always a mechanical campaign-level result effect), so the app can show per-scenario
   // Succeed / Failed counts for ANY campaign from the recorded resolution. Runs AFTER the
   // scenario-tags remap above so it keys off the canonical kohaku scenarioMeta ids.
-  const scenarioResOutcomes = cur.scenarioResolutionOutcomes || {};
+  const scenarioResOutcomes = code in RT_TO_BASE
+    ? returnToResolutionOutcomes(code, cur, db, en)
+    : cur.scenarioResolutionOutcomes || {};
   if (Object.keys(scenarioResOutcomes).length) {
-    const metaById = new Map((db.scenarioMeta || []).map((m) => [m.id, m]));
+    const metasById = metaCopiesById(db);
     for (const [scenarioId, map] of Object.entries(scenarioResOutcomes)) {
       if (scenarioId === '_notes') continue;
-      const sm = metaById.get(scenarioId);
-      if (!sm) {
+      const copies = metasById.get(scenarioId);
+      if (!copies) {
         warnings.push(`${code}: scenarioResolutionOutcomes -> unknown scenario "${scenarioId}"`);
         continue;
       }
@@ -371,7 +423,7 @@ function apply(code) {
         }
         out[res] = outcome;
       }
-      if (Object.keys(out).length) sm.resolutionOutcomes = out;
+      if (Object.keys(out).length) for (const sm of copies) sm.resolutionOutcomes = out;
     }
   }
 
@@ -382,11 +434,11 @@ function apply(code) {
   // nothing here" (shown as a dash). Keys off the canonical kohaku scenarioMeta ids (post-remap).
   const scenarioMaxXp = cur.scenarioMaxXp || {};
   if (Object.keys(scenarioMaxXp).length) {
-    const metaById = new Map((db.scenarioMeta || []).map((m) => [m.id, m]));
+    const metasById = metaCopiesById(db);
     for (const [scenarioId, xp] of Object.entries(scenarioMaxXp)) {
       if (scenarioId === '_notes') continue;
-      const sm = metaById.get(scenarioId);
-      if (!sm) {
+      const copies = metasById.get(scenarioId);
+      if (!copies) {
         warnings.push(`${code}: scenarioMaxXp -> unknown scenario "${scenarioId}"`);
         continue;
       }
@@ -394,7 +446,7 @@ function apply(code) {
         warnings.push(`${code}: scenarioMaxXp ${scenarioId} bad value "${xp}" (expected a non-negative number)`);
         continue;
       }
-      sm.maxXp = xp;
+      for (const sm of copies) sm.maxXp = xp;
     }
   }
 

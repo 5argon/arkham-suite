@@ -1,5 +1,19 @@
 {
   "code": "rttcu",
+  "scenarioResolutionOutcomes": {
+    "_notes": "Each Return-to scenario inherits The Circle Undone's verdicts (apply.mjs returnToResolutionOutcomes); these are only the resolutions the Return-to version adds. The Witching Hour R3/R4/R5 all record witches_spell_cast, the original's failure = loss. The Wages of Sin R3 leaves the mist and releases a heretic in exchange for the Bloody Tree Carvings memento and Erynn joining, a completed scenario like the original's R1/R2 = win. Before the Black Throne R6 records azathoth_slumbers and reaches the guide's win step = win.",
+    "return_to_the_witching_hour": {
+      "R3": "loss",
+      "R4": "loss",
+      "R5": "loss"
+    },
+    "return_to_the_wages_of_sin": {
+      "R3": "win"
+    },
+    "return_to_before_the_black_throne": {
+      "R6": "win"
+    }
+  },
   "outcomes": {
     "_notes": "Inherited finale (before_the_black_throne) wins + the orig/RT Union & Disillusion rival-faction 'special' endings (Silver Twilight Lodge / Coven victories — mechanically result:win in ArkhamCards, treated as special: neither clear nor plain loss).",
     "win": [
