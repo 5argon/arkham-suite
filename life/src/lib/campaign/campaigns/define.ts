@@ -6,7 +6,7 @@ import { readPlay, tallyPlays, type Play } from '../records/play';
 import type { Tally } from '../utils/tally';
 
 export interface BuildOptions {
-	/** Fold the family's Return-to box into it (the `mergeReturnToStats` setting). */
+	/** Fold the family's Return-to box into it (the `combineReturnTo` setting). */
 	mergeReturnTo?: boolean;
 }
 

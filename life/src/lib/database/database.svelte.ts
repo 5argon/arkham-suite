@@ -5,6 +5,7 @@
  */
 import {
 	DEFAULT_PROFILE_SETTINGS,
+	pageLayouts,
 	resolveProfileSettings,
 	type DifficultyTier
 } from '$lib/campaign/profile/profile-settings';
@@ -496,7 +497,7 @@ export class DatabaseStore {
 			) {
 				return assemblePayload(
 					{ meta: sub.meta.data, logs: sub.logs.data, cards: sub.cards.data },
-					resolveProfileSettings(doc.profileSettings),
+					pageLayouts(resolveProfileSettings(doc.profileSettings)),
 					buildSubjectIdentity(doc, key)
 				);
 			}

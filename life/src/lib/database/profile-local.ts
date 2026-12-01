@@ -73,6 +73,7 @@ import {
 import { cardXpByCode, getAllCards } from '$lib/card-data';
 import { cleanGlyphText } from '$lib/campaign/utils/entry-text';
 import {
+	pageLayouts,
 	resolveProfileSettings,
 	type CampaignGroup,
 	type DifficultyTier,
@@ -126,22 +127,23 @@ interface ProfileScope {
 	trackedTiers: DifficultyTier[];
 	trackedGroups: CampaignGroup[];
 	defaultViz: 'visible' | 'hidden';
+	/** Return-to plays also count toward their original campaign. */
 	mergeReturnTo: boolean;
-	/** Only while merging, so hiding a Return-to box never orphans its plays. */
+	/** Return-to boxes have no rows or pages of their own. */
 	hideReturnTo: boolean;
 }
 
 function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
 	const settings = resolveProfileSettings(doc.profileSettings);
-	const mergeReturnTo = settings.mergeReturnToStats !== false;
+	const combine = settings.combineReturnTo === true;
 	return {
 		uids: subjectUids(doc, key),
 		ownedProducts: settings.ownedProducts,
 		trackedTiers: settings.trackedTiers,
 		trackedGroups: settings.trackedCampaignGroups,
 		defaultViz: settings.defaultArchiveDisplayInProfile,
-		mergeReturnTo,
-		hideReturnTo: mergeReturnTo && settings.hideReturnToCampaigns === true
+		mergeReturnTo: combine,
+		hideReturnTo: combine
 	};
 }
 
@@ -809,7 +811,7 @@ export function buildSubjectPayload(doc: DatabaseDocument, key: string): Profile
 			logs: buildLogsSegmentFor(doc, key),
 			cards: buildCardsSegmentFor(doc, key)
 		},
-		resolveProfileSettings(doc.profileSettings),
+		pageLayouts(resolveProfileSettings(doc.profileSettings)),
 		buildSubjectIdentity(doc, key)
 	);
 }

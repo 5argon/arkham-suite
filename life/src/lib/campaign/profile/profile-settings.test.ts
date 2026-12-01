@@ -3,6 +3,7 @@ import {
 	DEFAULT_PROFILE_SETTINGS,
 	SHARED_PANES,
 	freshDefaultPanes,
+	pageLayouts,
 	resolveProfileSettings,
 	type ProfileRow
 } from './profile-settings';
@@ -306,5 +307,18 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		expect(isFullWidth('calendar')).toBe(false);
 		expect(isFullWidth('winLossRecord')).toBe(false);
 		expect(isFullWidth('bogus')).toBe(false);
+	});
+});
+
+describe('alwaysDefaultLayouts', () => {
+	it('shows the defaults on pages but keeps the stored layouts for the editors', () => {
+		const stored = resolveProfileSettings(
+			JSON.stringify({ v: 5, panes: { home: [] }, alwaysDefaultLayouts: true })
+		);
+		expect(stored.alwaysDefaultLayouts).toBe(true);
+		expect(stored.panes.home).toEqual([]);
+		expect(pageLayouts(stored).panes.home).toEqual(freshDefaultPanes().home);
+		const off = { ...stored, alwaysDefaultLayouts: false };
+		expect(pageLayouts(off)).toBe(off);
 	});
 });

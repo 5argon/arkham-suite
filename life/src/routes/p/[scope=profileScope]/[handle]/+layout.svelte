@@ -52,8 +52,10 @@
 
 	const tail = $derived(page.url.pathname.slice(base.length).split('/').filter(Boolean));
 	const customizeHref = $derived(`${page.url.pathname.replace(/\/$/, '')}/customize`);
-	/** Every page but the standalones list. */
-	const isCustomizable = $derived(tail[0] !== 'standalones' || tail.length > 2);
+	/** Every page but the standalones list, unless pages are held to their default layouts. */
+	const isCustomizable = $derived(
+		(tail[0] !== 'standalones' || tail.length > 2) && !payload?.settings.alwaysDefaultLayouts
+	);
 
 	// Tools act on the page rather than being part of it, so they sit in the title bar and the page
 	// looks the same as it does to anyone else.

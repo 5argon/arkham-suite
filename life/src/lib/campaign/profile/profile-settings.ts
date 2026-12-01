@@ -98,10 +98,11 @@ export interface ProfileSettings {
 	campaignLogOnly?: Record<string, boolean>;
 	/** Hide the deck-derived Cards and Investigators categories. */
 	campaignCategoriesOnly?: boolean;
-	/** Also count each Return-to box's plays toward its original campaign. */
-	mergeReturnToStats?: boolean;
-	/** While merging, drop the separate Return-to campaign pages. */
-	hideReturnToCampaigns?: boolean;
+	/** Treat each Return-to box's plays as plays of its original campaign: one campaign everywhere,
+	 *  with the Return-to box's extra scenarios and endings joined in, and no Return-to pages. */
+	combineReturnTo?: boolean;
+	/** Show every page with its default layout. The stored layouts stay, for when it is off. */
+	alwaysDefaultLayouts?: boolean;
 }
 
 export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
@@ -230,8 +231,8 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	logOnly: false,
 	campaignLogOnly: {},
 	campaignCategoriesOnly: false,
-	mergeReturnToStats: true,
-	hideReturnToCampaigns: false
+	combineReturnTo: false,
+	alwaysDefaultLayouts: false
 };
 
 type Globals = Omit<ProfileSettings, 'v' | 'panes' | 'campaigns' | 'standalones'>;
@@ -324,6 +325,13 @@ function normalizeStandalones(raw: unknown): Record<string, ProfileRow[]> {
 	return out;
 }
 
+/** Settings saved before `combineReturnTo` had two switches: counting Return-to plays toward the
+ *  original, and hiding the Return-to pages. Both on is what combining means. */
+function readCombineReturnTo(p: Record<string, unknown>): boolean {
+	if (typeof p.combineReturnTo === 'boolean') return p.combineReturnTo;
+	return p.mergeReturnToStats !== false && p.hideReturnToCampaigns === true;
+}
+
 /** Parse and validate stored settings (a JSON string or an object). */
 export function resolveProfileSettings(
 	raw: string | null | undefined | ProfileSettings
@@ -351,8 +359,8 @@ export function resolveProfileSettings(
 		logOnly: p.logOnly === true,
 		campaignLogOnly: normalizeCampaignLogOnly(p.campaignLogOnly),
 		campaignCategoriesOnly: p.campaignCategoriesOnly === true,
-		mergeReturnToStats: p.mergeReturnToStats !== false,
-		hideReturnToCampaigns: p.hideReturnToCampaigns === true
+		combineReturnTo: readCombineReturnTo(p),
+		alwaysDefaultLayouts: p.alwaysDefaultLayouts === true
 	};
 	// Format 4 predates the rebuilt Player Cards and Investigators pages: those pages take the new
 	// defaults, every other layout is kept.
@@ -382,4 +390,11 @@ export function resolveProfileSettings(
 		campaigns: normalizeCampaigns(p.campaigns),
 		standalones: normalizeStandalones(p.standalones)
 	};
+}
+
+/** The layouts a page shows: the stored ones, or the defaults while `alwaysDefaultLayouts` is on.
+ *  Editors read the stored settings instead, so saving never overwrites the stored layouts. */
+export function pageLayouts(settings: ProfileSettings): ProfileSettings {
+	if (!settings.alwaysDefaultLayouts) return settings;
+	return { ...settings, panes: freshDefaultPanes(), campaigns: {}, standalones: {} };
 }

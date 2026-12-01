@@ -70,8 +70,8 @@
 	let campaignCategoriesOnly = $state(
 		untrack(() => initialSettings.campaignCategoriesOnly ?? false)
 	);
-	let mergeReturnToStats = $state(untrack(() => initialSettings.mergeReturnToStats !== false));
-	let hideReturnToCampaigns = $state(untrack(() => initialSettings.hideReturnToCampaigns ?? false));
+	let combineReturnTo = $state(untrack(() => initialSettings.combineReturnTo ?? false));
+	let alwaysDefaultLayouts = $state(untrack(() => initialSettings.alwaysDefaultLayouts ?? false));
 
 	function toggleTier(t: DifficultyTier) {
 		const next = new Set(trackedTiers);
@@ -114,8 +114,8 @@
 			defaultArchiveDisplayInProfile: hideArchivesByDefault ? 'hidden' : 'visible',
 			logOnly,
 			campaignCategoriesOnly,
-			mergeReturnToStats,
-			hideReturnToCampaigns: mergeReturnToStats && hideReturnToCampaigns
+			combineReturnTo,
+			alwaysDefaultLayouts
 		};
 		return JSON.stringify(next);
 	});
@@ -183,20 +183,11 @@
 <div class="mt-6">
 	<SectionSeparator title={m.framework_globals_return_to_title()} />
 	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_return_to_description()}</p>
-	<div class="flex flex-col items-start gap-2">
-		<Checkbox
-			small
-			label={m.framework_globals_merge_return_to_toggle()}
-			bind:checked={mergeReturnToStats}
-		/>
-		{#if mergeReturnToStats}
-			<Checkbox
-				small
-				label={m.framework_globals_hide_return_to_toggle()}
-				bind:checked={hideReturnToCampaigns}
-			/>
-		{/if}
-	</div>
+	<Checkbox
+		small
+		label={m.framework_globals_combine_return_to_toggle()}
+		bind:checked={combineReturnTo}
+	/>
 </div>
 
 <!-- ── Accessibility: log-only players ────────────────────────────────────── -->
@@ -211,6 +202,17 @@
 			bind:checked={campaignCategoriesOnly}
 		/>
 	</div>
+</div>
+
+<!-- ── Page layouts ───────────────────────────────────────────────────────── -->
+<div class="mt-6">
+	<SectionSeparator title={m.framework_globals_layouts_title()} />
+	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_layouts_description()}</p>
+	<Checkbox
+		small
+		label={m.framework_globals_always_default_layouts()}
+		bind:checked={alwaysDefaultLayouts}
+	/>
 </div>
 
 <!-- ── Owned products ─────────────────────────────────────────────────────── -->
