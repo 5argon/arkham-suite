@@ -1,4 +1,4 @@
-import { Product, type Campaign } from '@5argon/arkham-kohaku';
+import { Product } from '@5argon/arkham-kohaku';
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import { mergeStandaloneUsage } from '$lib/campaign/outcomes/standalone-usage';
 import type { RewardUnlock } from '$lib/campaign/rewards/rewards';
@@ -20,15 +20,14 @@ import {
 } from '$lib/campaign/utils/card-filters';
 import { isCardOwned } from '$lib/campaign/utils/ownership';
 import type { ClearGridRow } from '$lib/campaign/outcomes/clear-status';
-import { playedCampaignList, playedFamiliesFrom } from '$lib/campaign/profile/profile-slugs';
-import { GROUPED_CAMPAIGNS, campaignGroupOf } from '$lib/campaign/utils/campaign-group';
+import { playedFamiliesFrom } from '$lib/campaign/profile/profile-slugs';
+import { campaignGroupOf } from '$lib/campaign/utils/campaign-group';
 import { campaignCodeForFamily } from '$lib/components/campaign/campaign-identity';
 import type { DifficultyTier } from '$lib/campaign/profile/profile-settings';
 import type { CardCount, ProfilePayload } from '$lib/profile/profile-types';
 import * as m from '$lib/paraglide/messages.js';
 import { widget, type RenderContext, type WidgetRenderer } from './widget-renderer';
 import AllAchievements from '../campaigns/AllAchievements.svelte';
-import CampaignTiles from '../campaigns/CampaignTiles.svelte';
 import TraumaTallyView from '../campaigns/TraumaTallyView.svelte';
 import WinLossRecordView from '../campaigns/WinLossRecordView.svelte';
 import ProfileAchievements from '../campaigns/campaign/ProfileAchievements.svelte';
@@ -47,6 +46,7 @@ import ViciousBlowDeductionView from '../cards/skill/ViciousBlowDeductionView.sv
 import { SPOTLIGHT_WIDGETS } from '../cards/spotlight-widgets';
 import CalendarTimeline from '../home/CalendarTimeline.svelte';
 import CampaignClearGrid from '../home/CampaignClearGrid.svelte';
+import CampaignOverview from '../home/CampaignOverview.svelte';
 import CampaignsPlayedView from '../home/CampaignsPlayedView.svelte';
 import StandaloneUsageView from '../home/StandaloneUsageView.svelte';
 import RewardCards from '../rewards/RewardCards.svelte';
@@ -175,24 +175,6 @@ function clearGrid(
 	);
 }
 
-/** Campaign order: Chapter One, its Return-to boxes, then Chapter Two; anything else last. */
-function campaignOrder(family: string): number {
-	const i = GROUPED_CAMPAIGNS.indexOf(campaignCodeForFamily(family) as Campaign);
-	return i < 0 ? Number.MAX_SAFE_INTEGER : i;
-}
-
-function campaignTiles(title: (a: { count: number }) => string, chapter?: 1 | 2): WidgetRenderer {
-	const campaigns = (c: RenderContext) =>
-		playedCampaignList(c.payload.winLossRecord)
-			.filter((p) => inChapter(p.family, chapter))
-			.sort((a, b) => campaignOrder(a.family) - campaignOrder(b.family));
-	return widget(
-		CampaignTiles,
-		(c) => ({ campaigns: campaigns(c) }),
-		(c) => title({ count: campaigns(c).length })
-	);
-}
-
 /** The decklists every share of the page is out of. */
 const lists = (c: RenderContext): number => c.payload.deckCareer.totals.lists;
 
@@ -300,9 +282,31 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	})),
 	resolutionCoverage: widget(ResolutionCoverage, (c) => ({ scenarios: c.ctx.scenarios })),
 	campaignsPlayed: widget(CampaignsPlayedView, (c) => ({ campaigns: c.payload.campaigns })),
-	campaignTiles: campaignTiles(m.framework_title_campaign_tiles),
-	campaignTilesChapterOne: campaignTiles(m.framework_title_campaign_tiles_chapter_one, 1),
-	campaignTilesChapterTwo: campaignTiles(m.framework_title_campaign_tiles_chapter_two, 2),
+	campaignOverview: widget(
+		CampaignOverview,
+		(c) => ({
+			grid: c.slice(c.payload.clearGrid),
+			winLoss: c.slice(c.payload.winLossRecord),
+			endings: c.slice(c.payload.endings),
+			campaigns: c.payload.campaigns,
+			trackedTiers: c.payload.settings.trackedTiers,
+			playedFamilies: playedFamiliesFrom(c.payload.winLossRecord),
+			logOnly: c.ctx.logOnly
+		}),
+		(c) => {
+			const shown = c.slice(c.payload.clearGrid).filter((r) => r.owned || r.plays > 0);
+			const won = new Set(
+				c
+					.slice(c.payload.winLossRecord)
+					.filter((r) => r.wins > 0)
+					.map((r) => r.family)
+			);
+			return m.framework_title_campaign_overview({
+				cleared: shown.filter((r) => won.has(r.family)).length,
+				total: shown.length
+			});
+		}
+	),
 	clearGrid: clearGrid((p) => p.clearGrid, m.framework_title_clear_grid),
 	clearGridChapterOne: clearGrid((p) => p.clearGrid, m.framework_title_clear_grid_chapter_one, 1),
 	clearGridChapterTwo: clearGrid((p) => p.clearGrid, m.framework_title_clear_grid_chapter_two, 2),

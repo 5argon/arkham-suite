@@ -53,28 +53,6 @@ export function playedFamiliesFrom(records: { family: string; plays: number }[])
 	return new Set(records.filter((r) => r.plays > 0).map((r) => r.family));
 }
 
-export interface PlayedCampaign {
-	slug: string;
-	family: string;
-	name: string;
-	plays: number;
-}
-
-/** Played campaigns as a slug list for the campaigns-home nav, most-played first. */
-export function playedCampaignList(
-	records: { family: string; name: string; plays: number }[]
-): PlayedCampaign[] {
-	return records
-		.filter((r) => r.plays > 0)
-		.sort((a, b) => b.plays - a.plays)
-		.map((r) => ({
-			slug: slugForFamily(r.family),
-			family: r.family,
-			name: r.name,
-			plays: r.plays
-		}));
-}
-
 /** An investigator's URL slug, from the name: `roland-banks`, `skids-otoole`, `subject-5u-21`. */
 function slugOfName(name: string): string {
 	return name

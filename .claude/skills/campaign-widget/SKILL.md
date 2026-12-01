@@ -129,6 +129,8 @@ Use them instead of writing the colour classes again.
 | A thumb beside or above its numbers | `ThumbStats` | `position` beside \| above, snippets `thumb` and `children`. |
 | A `×n` count, dash at zero | `TimesCount` | `value` or `tally` (difficulty hover); tone `COUNT_ACCENT` by default. |
 | An achievement's trophy and `×count` | `AchievementMark` | `earned`, `count`; the title is its children, the count follows it. |
+| A campaign as a square of its art with its icon on a coloured bar | `CampaignSquare` (`$lib/components/campaign`) | `campaignCode`, `dimmed`, `compact`; the parent sets size, corners and border. Never the `campaign-background` images: they are pale reference-card art for white paper. |
+| A difficulty's symbol (Easy circle, Standard 4-pointed, Hard 5-pointed, Expert 8-pointed star) | `DifficultyMark` | `tier`; drawn in the current text colour. |
 | A small label pill | `Chip` | Neutral by default; `class` recolours it. |
 | Card rows with a count | `CardCountList` | Ranked card rows for the deck pages. |
 | Investigator rows with a figure | `InvestigatorRows` | Portrait, name and a trailing figure, linking to the investigator page. |

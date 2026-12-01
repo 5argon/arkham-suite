@@ -48,39 +48,25 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 			nonLog: 'full'
 		}
 	),
-	def('campaignTiles', m.framework_label_campaign_tiles, ['campaignsHome'], 'campaignsHome', wide),
-	def(
-		'campaignTilesChapterOne',
-		m.framework_label_campaign_tiles_chapter_one,
-		['campaignsHome'],
-		'campaignsHome',
-		{
-			...wide,
-			defaultHidden: true
-		}
-	),
-	def(
-		'campaignTilesChapterTwo',
-		m.framework_label_campaign_tiles_chapter_two,
-		['campaignsHome'],
-		'campaignsHome',
-		{
-			...wide,
-			defaultHidden: true
-		}
-	),
 	def(
 		'campaignsPlayed',
 		m.profile_campaigns_played_title,
 		['campaignsHome', 'home'],
 		'campaignsHome'
 	),
-	def('clearGrid', m.framework_label_clear_grid, ['home', 'campaignsHome'], 'home', wide),
+	def(
+		'campaignOverview',
+		m.framework_label_campaign_overview,
+		['home', 'campaignsHome'],
+		'home',
+		wide
+	),
+	def('clearGrid', m.framework_label_clear_grid, ['campaignsHome'], 'campaignsHome', wide),
 	def(
 		'clearGridChapterOne',
 		m.framework_label_clear_grid_chapter_one,
-		['home', 'campaignsHome'],
-		'home',
+		['campaignsHome'],
+		'campaignsHome',
 		{
 			...wide,
 			defaultHidden: true
@@ -89,22 +75,22 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	def(
 		'clearGridChapterTwo',
 		m.framework_label_clear_grid_chapter_two,
-		['home', 'campaignsHome'],
-		'home',
+		['campaignsHome'],
+		'campaignsHome',
 		{
 			...wide,
 			defaultHidden: true
 		}
 	),
-	def('soloClearGrid', m.framework_label_solo_clear_grid, ['home', 'campaignsHome'], 'home', {
+	def('soloClearGrid', m.framework_label_solo_clear_grid, ['campaignsHome'], 'campaignsHome', {
 		...wide,
 		defaultHidden: true
 	}),
 	def(
 		'trueSoloClearGrid',
 		m.framework_label_true_solo_clear_grid,
-		['home', 'campaignsHome'],
-		'home',
+		['campaignsHome'],
+		'campaignsHome',
 		{
 			...wide,
 			defaultHidden: true

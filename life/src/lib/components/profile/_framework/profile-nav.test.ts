@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ProfilePayload } from '$lib/profile/profile-types';
-import { cardsNav, investigatorsNav, profileCrumbs } from './profile-nav';
+import { campaignsNav, cardsNav, investigatorsNav, profileCrumbs } from './profile-nav';
 
 const base = '/p/private/ABC-DEF-GHJ';
 const payload = {
@@ -42,5 +42,40 @@ describe('section links', () => {
 	it('every link stays inside the profile', () => {
 		for (const group of [...cardsNav(base), ...investigatorsNav(base)])
 			for (const link of group.links) expect(link.href.startsWith(`${base}/`)).toBe(true);
+	});
+});
+
+describe('campaignsNav', () => {
+	const grid = (family: string) => ({ family, name: family.toUpperCase(), plays: 1, owned: true });
+	const played = (family: string) => ({ family, plays: 1 });
+	const data = (combined: boolean) =>
+		({
+			clearGrid: [
+				grid('notz'),
+				grid('dwl'),
+				grid('tskc'),
+				...(combined ? [] : [grid('rtdwl')]),
+				grid('boa')
+			],
+			winLossRecord: [
+				played('dwl'),
+				played('tskc'),
+				played('boa'),
+				...(combined ? [] : [played('rtdwl')])
+			]
+		}) as unknown as ProfilePayload;
+
+	it('links every played campaign, by chapter, in campaign order', () => {
+		const groups = campaignsNav(data(false), base);
+		expect(groups.map((g) => g.links.map((l) => l.campaignCode))).toEqual([
+			['dwl', 'tsk'],
+			['rtdwl'],
+			['boa']
+		]);
+		expect(groups[0].links[1].href).toBe(`${base}/campaigns/tsk`);
+	});
+
+	it('has no Return-to chapter while Return-to boxes are combined', () => {
+		expect(campaignsNav(data(true), base).map((g) => g.links.length)).toEqual([2, 1]);
 	});
 });

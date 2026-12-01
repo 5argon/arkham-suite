@@ -5,6 +5,7 @@
 	import { playedFamiliesFrom, resolveCampaignSlug } from '$lib/campaign/profile/profile-slugs';
 	import { defaultCampaignLayout } from '$lib/campaign/profile/profile-widgets';
 	import ProfileWidgets from '$lib/components/profile/_framework/ProfileWidgets.svelte';
+	import { campaignsNav } from '$lib/components/profile/_framework/profile-nav';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import { ProfilePane } from '$lib/components/profile/_primitives';
 	import CampaignBanner from './CampaignBanner.svelte';
@@ -23,6 +24,7 @@
 <ProfilePane
 	title="{resolved?.name ?? m.campaign_detail_head_fallback()} – arkham.life"
 	unknown={resolved ? null : m.campaign_detail_not_played()}
+	nav={campaignsNav}
 >
 	{#snippet children(data)}
 		{#if resolved}

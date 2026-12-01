@@ -108,14 +108,14 @@ export interface ProfileSettings {
 export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 	return {
 		home: [
-			full('clearGrid'),
+			full('campaignOverview'),
 			split('campaignsPlayed', 'calendar'),
 			full('investigatorMains'),
 			full('favoriteCard'),
 			split('standaloneUsage', 'rewardsUnlocked')
 		],
 		campaignsHome: [
-			full('campaignTiles'),
+			full('campaignOverview'),
 			full('clearGrid'),
 			split('campaignsPlayed', 'winLossRecord'),
 			full('allAchievements'),
@@ -268,33 +268,51 @@ function normalizeCampaignLogOnly(raw: unknown): Record<string, boolean> {
 /** Widget ids a stored layout may still name, with the id each one became. */
 const RENAMED_WIDGETS: Record<string, string> = { cardCycles: 'cardProducts' };
 
+/** Widgets no longer offered on a pane, with the one that took their place there. */
+const REPLACED_ON_PANE: Partial<Record<SharedPaneId, Record<string, string>>> = {
+	home: { clearGrid: 'campaignOverview' },
+	campaignsHome: {
+		campaignTiles: 'campaignOverview',
+		campaignTilesChapterOne: 'campaignOverview',
+		campaignTilesChapterTwo: 'campaignOverview'
+	}
+};
+
 function normalizeSlot(
 	raw: unknown,
 	seen: Set<string>,
 	allowFullWidth: boolean,
-	allows: (id: string) => boolean
+	allows: (id: string) => boolean,
+	replaced: Record<string, string> = {}
 ): WidgetSlot | null {
 	if (!raw || typeof raw !== 'object') return null;
 	const { id: stored, config } = raw as WidgetSlot;
-	const id = typeof stored === 'string' ? (RENAMED_WIDGETS[stored] ?? stored) : stored;
+	const renamed = typeof stored === 'string' ? (RENAMED_WIDGETS[stored] ?? stored) : stored;
+	// A replacing widget takes none of the options of the one it replaces.
+	const replacement = typeof renamed === 'string' ? replaced[renamed] : undefined;
+	const id = replacement ?? renamed;
 	if (typeof id !== 'string' || !allows(id) || seen.has(id)) return null;
 	if (!allowFullWidth && isFullWidth(id)) return null;
 	seen.add(id);
-	return config ? { id, config } : { id };
+	return config && !replacement ? { id, config } : { id };
 }
 
-function normalizeRows(raw: unknown, allows: (id: string) => boolean): ProfileRow[] {
+function normalizeRows(
+	raw: unknown,
+	allows: (id: string) => boolean,
+	replaced: Record<string, string> = {}
+): ProfileRow[] {
 	if (!Array.isArray(raw)) return [];
 	const seen = new Set<string>();
 	const out: ProfileRow[] = [];
 	for (const r of raw) {
 		if (!r || typeof r !== 'object') continue;
 		if (r.kind === 'full') {
-			const slot = normalizeSlot(r.slot, seen, true, allows);
+			const slot = normalizeSlot(r.slot, seen, true, allows, replaced);
 			if (slot) out.push({ kind: 'full', slot });
 		} else if (r.kind === 'split') {
-			const left = normalizeSlot(r.left, seen, false, allows);
-			const right = normalizeSlot(r.right, seen, false, allows);
+			const left = normalizeSlot(r.left, seen, false, allows, replaced);
+			const right = normalizeSlot(r.right, seen, false, allows, replaced);
 			if (left || right) out.push({ kind: 'split', left, right });
 		}
 	}
@@ -375,10 +393,14 @@ export function resolveProfileSettings(
 				return [pane, defaults[pane]];
 			return [
 				pane,
-				normalizeRows(stored, (id) => {
-					const def = WIDGET_BY_ID[id];
-					return !!def && !def.campaign && !def.standalone && def.panes.includes(pane);
-				})
+				normalizeRows(
+					stored,
+					(id) => {
+						const def = WIDGET_BY_ID[id];
+						return !!def && !def.campaign && !def.standalone && def.panes.includes(pane);
+					},
+					REPLACED_ON_PANE[pane]
+				)
 			];
 		})
 	) as Record<SharedPaneId, ProfileRow[]>;

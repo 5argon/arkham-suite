@@ -39,7 +39,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 	it('the default shared panes mix split and full rows and exclude campaignDetail', () => {
 		const panes = DEFAULT_PROFILE_SETTINGS.panes;
 		expect(DEFAULT_PROFILE_SETTINGS.v).toBe(5);
-		expect(panes.home[0]).toEqual({ kind: 'full', slot: { id: 'clearGrid' } });
+		expect(panes.home[0]).toEqual({ kind: 'full', slot: { id: 'campaignOverview' } });
 		expect(panes.home.some((r) => r.kind === 'split')).toBe(true);
 		// A campaign's detail page has its own layout, so campaignDetail is not a shared pane.
 		expect((panes as Record<string, unknown>).campaignDetail).toBeUndefined();
@@ -81,8 +81,8 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 			v: 5,
 			panes: {
 				home: [
-					{ kind: 'full', slot: { id: 'clearGrid' } },
-					{ kind: 'split', left: { id: 'clearGrid' }, right: { id: 'campaignsPlayed' } }, // left dup → null
+					{ kind: 'full', slot: { id: 'campaignOverview' } },
+					{ kind: 'split', left: { id: 'campaignOverview' }, right: { id: 'campaignsPlayed' } }, // left dup → null
 					{ kind: 'split', left: { id: 'endings' }, right: null }, // endings not allowed in home → empty → dropped
 					{ kind: 'full', slot: { id: 'bogus' } } // unknown → dropped
 				]
@@ -90,7 +90,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		});
 		const home = resolveProfileSettings(raw).panes.home;
 		expect(home.length).toBe(2);
-		expect(home[0]).toMatchObject({ kind: 'full', slot: { id: 'clearGrid' } });
+		expect(home[0]).toMatchObject({ kind: 'full', slot: { id: 'campaignOverview' } });
 		expect(home[1]).toMatchObject({ kind: 'split', left: null, right: { id: 'campaignsPlayed' } });
 	});
 
@@ -282,7 +282,9 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 				if (DECK_PANES.some((p) => p === w.primaryPane))
 					expect(w.nonLog, `${w.id} on ${pane}`).toBe('full');
 		// A campaign widget offered on the home page is not one of them.
-		expect(sharedWidgetsForPane('home').find((w) => w.id === 'clearGrid')?.nonLog).toBeUndefined();
+		expect(
+			sharedWidgetsForPane('home').find((w) => w.id === 'campaignOverview')?.nonLog
+		).toBeUndefined();
 	});
 
 	it('an investigator page offers the investigator widgets, the home page does not', () => {
@@ -320,5 +322,21 @@ describe('alwaysDefaultLayouts', () => {
 		expect(pageLayouts(stored).panes.home).toEqual(freshDefaultPanes().home);
 		const off = { ...stored, alwaysDefaultLayouts: false };
 		expect(pageLayouts(off)).toBe(off);
+	});
+});
+
+describe('home layout without the clear grid', () => {
+	it('a stored home layout gets the Campaign Overview where it had the clear grid', () => {
+		const s = resolveProfileSettings(
+			JSON.stringify({
+				v: 5,
+				panes: {
+					home: [{ kind: 'full', slot: { id: 'clearGrid', config: { count: 3 } } }],
+					campaignsHome: [{ kind: 'full', slot: { id: 'clearGrid' } }]
+				}
+			})
+		);
+		expect(s.panes.home).toEqual([{ kind: 'full', slot: { id: 'campaignOverview' } }]);
+		expect(s.panes.campaignsHome).toEqual([{ kind: 'full', slot: { id: 'clearGrid' } }]);
 	});
 });

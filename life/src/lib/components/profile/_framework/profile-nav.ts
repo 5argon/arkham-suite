@@ -1,6 +1,13 @@
 import { CardClass } from '@5argon/arkham-kohaku';
 import { CARD_SUBPAGES } from '$lib/campaign/profile/profile-card-subpages';
-import { classDisplayName, resolveInvestigatorSlug } from '$lib/campaign/profile/profile-slugs';
+import {
+	classDisplayName,
+	playedFamiliesFrom,
+	resolveInvestigatorSlug,
+	slugForFamily
+} from '$lib/campaign/profile/profile-slugs';
+import { ALL_CAMPAIGN_GROUPS, type CampaignGroup } from '$lib/campaign/profile/profile-settings';
+import { campaignGroupOf } from '$lib/campaign/utils/campaign-group';
 import { resolveCardSubpageSlug } from '$lib/campaign/profile/profile-card-subpages';
 import { campaignName } from '$lib/database/record-names';
 import * as m from '$lib/paraglide/messages.js';
@@ -19,6 +26,8 @@ export interface NavLink {
 	detail?: string;
 	/** Text colour classes, e.g. a card class's tone. */
 	tone?: string;
+	/** Drawn as the campaign's square instead of a text button; the label shows on hover. */
+	campaignCode?: string;
 }
 
 export interface NavGroup {
@@ -110,4 +119,27 @@ export function cardsNav(base: string): NavGroup[] {
 /** The Investigators sub-pages, one per class. */
 export function investigatorsNav(base: string): NavGroup[] {
 	return [{ title: m.investigators_index_by_class(), links: classLinks(base, 'investigators') }];
+}
+
+const CHAPTER_TITLE: Record<CampaignGroup, () => string> = {
+	chapterOne: m.home_overview_group_chapter_one,
+	chapterOneReturnTo: m.home_overview_group_chapter_one_return_to,
+	chapterTwo: m.home_overview_group_chapter_two
+};
+
+/** Every played campaign's page, by chapter. Return-to boxes combined into their original have no
+ *  page, so none shows. */
+export function campaignsNav(data: ProfilePayload, base: string): NavGroup[] {
+	const played = playedFamiliesFrom(data.winLossRecord);
+	const rows = data.clearGrid.filter((r) => played.has(r.family));
+	return ALL_CAMPAIGN_GROUPS.map((group): NavGroup => ({
+		title: CHAPTER_TITLE[group](),
+		links: rows
+			.filter((r) => campaignGroupOf(slugForFamily(r.family)) === group)
+			.map((r) => ({
+				label: r.name,
+				href: `${base}/campaigns/${slugForFamily(r.family)}`,
+				campaignCode: slugForFamily(r.family)
+			}))
+	})).filter((g) => g.links.length);
 }

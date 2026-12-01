@@ -3,6 +3,37 @@
 	"home_calendar_undated": "Undated",
 	"home_calendar_empty": "No dated campaigns yet.",
 	"home_cleargrid_empty": "No owned campaigns to show.",
+	"home_overview_empty": "No owned campaigns to show.",
+	"home_overview_focus_label": "Difficulty",
+	"home_overview_focus_all": "Combined difficulty",
+	"home_overview_played": "Played {times}",
+	"home_overview_not_played": "Not played yet",
+	"home_overview_cleared": "Cleared {times}",
+	"home_overview_not_cleared": "Not cleared yet",
+	"home_overview_best_reached": "Best ending reached",
+	"home_overview_started": "Campaigns",
+	"home_overview_difficulty": "Difficulty",
+	"home_overview_endings": "Endings",
+	"home_overview_players": "Players",
+	"home_overview_players_unknown": "Unknown",
+	"home_overview_player_count": "{players}P",
+	"home_overview_ending_level": [
+		{
+			"declarations": ["input kind"],
+			"selectors": ["kind"],
+			"match": {
+				"kind=best": "Best ending",
+				"kind=win": "Win",
+				"kind=special": "Special ending",
+				"kind=loss": "Loss",
+				"kind=*": "{kind}"
+			}
+		}
+	],
+	"home_overview_return_to_share": "Original ×{original} · Return to ×{returnTo}",
+	"home_overview_group_chapter_one": "Chapter 1",
+	"home_overview_group_chapter_one_return_to": "Chapter 1: Return To",
+	"home_overview_group_chapter_two": "Chapter 2",
 	"home_calendar_state_win": "Win",
 	"home_calendar_state_loss": "Loss",
 	"home_calendar_state_special": "Special",

@@ -2,6 +2,9 @@
 <script lang="ts">
 	import { UserDisplay } from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
+	import CampaignSquare from '$lib/components/campaign/CampaignSquare.svelte';
+	import HoverTip from '../_primitives/HoverTip.svelte';
+	import { HoverTipState } from '../_primitives/hover-tip.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 	import type { ProfileSubject } from '$lib/profile/profile-types';
 	import type { Crumb, NavGroup } from './profile-nav';
@@ -22,6 +25,7 @@
 	} = $props();
 
 	const name = $derived(subject.name || m.common_unknown_profile());
+	const tip = new HoverTipState();
 	const isCurrent = (href: string) => href === current.replace(/\/$/, '');
 
 	const crumbLink =
@@ -70,11 +74,30 @@
 				<div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
 					{#if group.title}
 						<span
-							class="text-primary-500 dark:text-primary-400 shrink-0 text-xs font-semibold tracking-wide uppercase sm:w-20"
+							class="text-primary-500 dark:text-primary-400 shrink-0 text-xs font-semibold tracking-wide uppercase sm:w-28"
 							>{group.title}</span
 						>
 					{/if}
-					{#if group.links.some((l) => l.detail)}
+					{#if group.links.every((l) => l.campaignCode)}
+						<ul class="flex flex-wrap gap-2">
+							{#each group.links as link (link.href)}
+								<li>
+									<a
+										href={link.href}
+										aria-label={link.label}
+										aria-current={isCurrent(link.href) ? 'page' : undefined}
+										class="block size-12 overflow-hidden rounded {isCurrent(link.href)
+											? 'ring-secondary-500 ring-offset-primary-100 dark:ring-offset-primary-800 ring-2 ring-offset-2'
+											: 'ring-primary-500/70 hover:ring-secondary-500 dark:ring-primary-600 ring-1'}"
+										onmouseenter={(e) => tip.showText(link.label, e)}
+										onmouseleave={tip.hide}
+									>
+										<CampaignSquare campaignCode={link.campaignCode ?? ''} compact />
+									</a>
+								</li>
+							{/each}
+						</ul>
+					{:else if group.links.some((l) => l.detail)}
 						<ul class="grid min-w-0 flex-1 grid-cols-2 gap-2 sm:grid-cols-4">
 							{#each group.links as link (link.href)}
 								<li>
@@ -110,6 +133,7 @@
 			{/each}
 		</div>
 	{/if}
+	<HoverTip {tip} />
 </nav>
 
 {#snippet identity()}
