@@ -1,13 +1,15 @@
 <!--
 @component
-A record's decks: imported upgrade chains, or an investigator without a deck. Each shows its owner
-and, for a standalone, its Standalone Mode XP tier; a multi-handed solo numbers each deck's hand.
+A record's decks: imported upgrade chains, or an investigator without a deck, added with the face
+(original or parallel) each side was played with. Each shows its owner and, for a standalone, its
+Standalone Mode XP tier; a multi-handed solo numbers each deck's hand.
 -->
 <script lang="ts">
 	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
 	import {
 		Button,
-		CardFormMultiple,
+		CardForm,
+		CardLine,
 		DeckBanner,
 		DeckDisplay,
 		FaIconType,
@@ -15,11 +17,11 @@ and, for a standalone, its Standalone Mode XP tier; a multi-handed solo numbers 
 		getToastContext,
 		ImportDecksModal,
 		Modal,
+		RadioButtons,
 		SectionSeparator,
-		UserDisplay,
-		type SelectedCardEntry
+		UserDisplay
 	} from '@5argon/arkham-life-ui';
-	import { card, type Deck } from '@5argon/arkham-kohaku';
+	import { card, type Card, type Deck } from '@5argon/arkham-kohaku';
 	import * as m from '$lib/paraglide/messages.js';
 	import { cardByCode, createCardResolver, getAllCards, loadAllTabooLists } from '$lib/card-data';
 	import PickButton from '$lib/components/PickButton.svelte';
@@ -27,6 +29,12 @@ and, for a standalone, its Standalone Mode XP tier; a multi-handed solo numbers 
 	import type { ResolvedDeck, ResolvedPlayer } from '$lib/database/repository';
 	import GuestChip from '../GuestChip.svelte';
 	import { deckPreview, importedVersions, standaloneDeckXp } from './deck-records';
+	import {
+		pickInvestigator,
+		pickedInvestigator,
+		type InvestigatorPick,
+		type InvestigatorSide
+	} from './investigator-pick';
 
 	interface Props {
 		recordId: string;
@@ -65,17 +73,30 @@ and, for a standalone, its Standalone Mode XP tier; a multi-handed solo numbers 
 	}
 
 	let addInvestigatorOpen = $state(false);
-	let addInvestigatorEntries = $state<SelectedCardEntry[]>([]);
+	/** The investigators to add, each with the faces chosen for it. */
+	let picks = $state<InvestigatorPick[]>([]);
 	function closeAddInvestigator() {
 		addInvestigatorOpen = false;
-		addInvestigatorEntries = [];
+		picks = [];
+	}
+	/** Either printing of an investigator picks the same investigator, once. */
+	function addPick(picked: Card) {
+		const next = pickInvestigator(picked);
+		if (!picks.some((p) => p.code === next.code)) picks = [...picks, next];
+	}
+	function setFace(i: number, face: 'front' | 'back', side: InvestigatorSide) {
+		picks = picks.map((p, j) => (j === i ? { ...p, [face]: side } : p));
 	}
 	function addInvestigators() {
-		for (const entry of addInvestigatorEntries) {
-			databaseStore.addDeck(recordId, { investigator: entry.code, versions: [] });
+		for (const pick of picks) {
+			databaseStore.addDeck(recordId, { investigator: pickedInvestigator(pick), versions: [] });
 		}
 		closeAddInvestigator();
 	}
+	const sideChoices = [
+		{ value: 'original' as const, label: m.archive_add_investigator_original() },
+		{ value: 'parallel' as const, label: m.archive_add_investigator_parallel() }
+	];
 
 	let assignOwnerDeck = $state<ResolvedDeck | null>(null);
 	function assignOwner(ownerUid: string | null) {
@@ -254,25 +275,63 @@ and, for a standalone, its Standalone Mode XP tier; a multi-handed solo numbers 
 	title={m.archive_add_investigator()}
 	maxWidth="lg"
 >
-	<div class="flex flex-col gap-4 pb-4">
+	<!-- Room for the search results, which would otherwise be clipped by the modal body. -->
+	<div class="flex min-h-[28rem] flex-col gap-4 pb-4">
 		<p class="text-primary-500 dark:text-primary-400 text-sm">
 			{m.archive_add_investigator_help()}
 		</p>
-		<CardFormMultiple
-			allowDuplicates={false}
+		<CardForm
 			cards={investigatorCards}
 			filter={card.deckbuildingInvestigatorCardsFilter}
 			label={m.archive_add_investigator_search()}
-			onEntriesChange={(entries) => (addInvestigatorEntries = entries)}
-			selectedEntries={addInvestigatorEntries}
+			onSelect={addPick}
 		/>
+		{#if picks.length}
+			<ul class="space-y-2">
+				{#each picks as pick, i (pick.code)}
+					{@const shown = cardByCode(
+						pick.parallel && pick.front === 'parallel' ? pick.parallel : pick.code
+					)}
+					<li
+						class="border-primary-200 dark:border-primary-700 flex flex-wrap items-end gap-x-4 gap-y-2 rounded border p-2"
+					>
+						{#if shown}<div class="self-center"><CardLine card={shown} hideQuantity /></div>{/if}
+						{#if pick.parallel}
+							<RadioButtons
+								label={m.archive_add_investigator_front()}
+								size="text"
+								choices={sideChoices}
+								selectedValue={pick.front}
+								onChange={(side) => setFace(i, 'front', side)}
+							/>
+							<RadioButtons
+								label={m.archive_add_investigator_back()}
+								size="text"
+								choices={sideChoices}
+								selectedValue={pick.back}
+								onChange={(side) => setFace(i, 'back', side)}
+							/>
+						{/if}
+						<div class="ml-auto self-center">
+							<Button
+								label={m.archive_logs_remove()}
+								icon={FaIconType.Delete}
+								danger
+								hideLabel
+								onClick={() => (picks = picks.filter((_, j) => j !== i))}
+							/>
+						</div>
+					</li>
+				{/each}
+			</ul>
+		{/if}
 	</div>
 	{#snippet footer()}
 		<div class="flex justify-end">
 			<Button
 				label={m.archive_logs_add()}
 				highlighted
-				disabled={addInvestigatorEntries.length === 0}
+				disabled={picks.length === 0}
 				onClick={addInvestigators}
 			/>
 		</div>
