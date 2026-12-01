@@ -3,6 +3,7 @@ import { getCampaignLog, type RecordedCampaignState } from '@5argon/arkham-campa
 import {
 	buildClearGrid,
 	buildEndings,
+	buildWinLossRecord,
 	DWL_WIN_LOST_FOREVER_KEY,
 	playClearState
 } from './clear-status';
@@ -78,7 +79,7 @@ describe('buildClearGrid', () => {
 });
 
 describe('DWL Lost in Time and Space R2', () => {
-	const act4 = { 'lost_in_time_and_space.final_act': 'act_4' };
+	const act4 = { scenarioChoices: { 'lost_in_time_and_space.final_act': 'act_4' } };
 	const dwl = getCampaignLog('dwl')!;
 
 	it('Act 4 with no finale note is a win; a finale note decides otherwise', () => {
@@ -95,7 +96,7 @@ describe('DWL Lost in Time and Space R2', () => {
 			campaignCode: 'rtdwl',
 			recorded: { difficulty: 'hard', recordedLogs: new Set(['campaign_notes.x']) },
 			manual: new Set(),
-			scenarioChoices: act4
+			...act4
 		};
 		for (const family of ['dwl', 'rtdwl']) {
 			const e = buildEndings([play])
@@ -107,5 +108,99 @@ describe('DWL Lost in Time and Space R2', () => {
 				nonLog: true
 			});
 		}
+	});
+});
+
+describe('combining Return to The Dunwich Legacy', () => {
+	// The original's best ending is Yog-Sothoth fleeing; Return to's is closing the tear.
+	const FLED = 'campaign_notes.yog_sothoth_fled';
+	const TEAR = 'campaign_notes.closed_tear';
+	const records = [
+		rec('dwl', { difficulty: 'standard', recordedLogs: new Set([TEAR]) }),
+		rec('rtdwl', { difficulty: 'hard', recordedLogs: new Set([TEAR]) }),
+		rec('dwl', { difficulty: 'standard', recordedLogs: new Set([FLED]) })
+	];
+
+	it('judges the best ending by the version each play was in, and keeps the Return-to share', () => {
+		const [dwl] = buildWinLossRecord(records, true, true);
+		expect(dwl.family).toBe('dwl');
+		expect(dwl.plays).toBe(3);
+		expect(dwl.wins).toBe(3);
+		expect(dwl.best).toBe(2); // the Return-to tear and the original's flight
+		expect(dwl.byTier.standard.best).toBe(1);
+		expect(dwl.byTier.hard.best).toBe(1);
+		expect(dwl.returnTo).toEqual({ plays: 1, wins: 1, byTier: { hard: { plays: 1, wins: 1 } } });
+	});
+
+	it('kept apart, each version has its own record and no Return-to share', () => {
+		const rows = buildWinLossRecord(records, false, false);
+		expect(rows.map((r) => [r.family, r.plays, r.best, r.returnTo])).toEqual([
+			['dwl', 2, 1, undefined],
+			['rtdwl', 1, 1, undefined]
+		]);
+	});
+
+	it("lists the Return-to box's endings on the original while combining, even unplayed", () => {
+		const [tcu] = buildEndings([], true, ['tcu']);
+		expect(tcu.endings.map((e) => e.key)).toContain(COVEN);
+		expect(tcu.endings.every((e) => e.tally.total === 0)).toBe(true);
+		expect(buildEndings([], false, ['tcu'])[0].endings.map((e) => e.key)).not.toContain(COVEN);
+	});
+});
+
+describe('Children of Blood: failed to stop the children of blood', () => {
+	const cob = getCampaignLog('cob')!;
+	const FAILED = 'campaign_notes.failed_to_stop_the_children_of_blood';
+	const STOPPED = 'campaign_notes.stopped_the_children_of_blood';
+	const failed = { recordedLogs: new Set([FAILED]) };
+	const play = (resolution?: string): CampaignRecord => ({
+		...rec('cob', { difficulty: 'standard', recordedLogs: new Set([FAILED]) }),
+		...(resolution ? { scenarioResolutions: { blood_money: resolution } } : {})
+	});
+
+	it('is a loss from the log alone, and a win when Blood Money R2 was entered', () => {
+		expect(playClearState(cob, failed)).toBe('attempted');
+		expect(playClearState(cob, failed, { scenarioResolutions: { blood_money: 'R2' } })).toBe(
+			'cleared'
+		);
+		expect(
+			playClearState(cob, failed, { scenarioResolutions: { blood_money: 'no_resolution' } })
+		).toBe('attempted');
+		expect(playClearState(cob, { recordedLogs: new Set([STOPPED]) })).toBe('cleared');
+	});
+
+	it('lists the note twice, a loss and an Extra-only win, each counting its own plays', () => {
+		const [e] = buildEndings([play(), play('R2'), play('no_resolution')]);
+		const same = e.endings.filter((x) => x.text === e.endings.find((y) => y.key === FAILED)!.text);
+		expect(same.map((x) => [x.kind, x.tally.total, x.nonLog ?? false])).toEqual([
+			['loss', 2, false],
+			['win', 1, true]
+		]);
+		const [record] = buildWinLossRecord([play(), play('R2'), play('no_resolution')]);
+		expect([record.wins, record.losses]).toEqual([1, 2]);
+	});
+});
+
+describe('each play counts once, at its strongest ending', () => {
+	const tic = (ids: string[]): CampaignRecord =>
+		rec('tic', {
+			difficulty: 'standard',
+			recordedLogs: new Set(ids.map((id) => `campaign_notes.${id}`))
+		});
+
+	it("Innsmouth's R5 also records the plot thwarted, but counts only as the best ending", () => {
+		const [e] = buildEndings([
+			tic([
+				'escaped_yhanthlei',
+				'plot_of_the_deep_ones_was_thwarted',
+				'riches_of_the_deep_are_lost_forever'
+			]),
+			tic(['escaped_yhanthlei', 'plot_of_the_deep_ones_was_thwarted'])
+		]);
+		const count = (id: string) =>
+			e.endings.find((x) => x.key === `campaign_notes.${id}`)?.tally.total;
+		expect(count('riches_of_the_deep_are_lost_forever')).toBe(1);
+		expect(count('plot_of_the_deep_ones_was_thwarted')).toBe(1);
+		expect(e.endings.some((x) => x.key === 'campaign_notes.escaped_yhanthlei')).toBe(false);
 	});
 });

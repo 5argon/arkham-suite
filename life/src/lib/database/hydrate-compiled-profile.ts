@@ -8,10 +8,7 @@ import {
 	standaloneScenarios,
 	type EnAchievement
 } from '@5argon/arkham-campaign-data';
-import {
-	DWL_WIN_LOST_FOREVER_KEY,
-	dwlWinLostForeverText
-} from '$lib/campaign/outcomes/clear-status';
+import { syntheticEndingText } from '$lib/campaign/outcomes/clear-status';
 import { cleanEntryText, cleanGlyphText } from '$lib/campaign/utils/entry-text';
 import { resolveProfileSettings } from '$lib/campaign/profile/profile-settings';
 import { familyScenarioMeta, familyScenarioNames } from '$lib/campaign/records/campaign-family';
@@ -22,7 +19,8 @@ import type { CompiledProfileFile } from './compiled-profile';
 import { familyName } from './record-names';
 
 function entryText(code: string, key: string): string {
-	if (key === DWL_WIN_LOST_FOREVER_KEY) return dwlWinLostForeverText();
+	const synthetic = syntheticEndingText(key);
+	if (synthetic !== null) return synthetic;
 	return cleanEntryText(getCampaignLog(code)?.en.entries?.[key]?.text ?? key);
 }
 

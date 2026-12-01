@@ -100,19 +100,18 @@ const SMOKE_ENDINGS = ['discovered_the_cults_whereabouts', 'failed_in_their_sear
 const QUEEN_ENDINGS: FinaleEndingRule[] = [
 	{
 		id: 'defeated',
-		kind: 'best',
 		resolutions: ['R1'],
-		note: 'defeated_elokoss_and_the_brethren_of_ash'
+		ending: 'defeated_elokoss_and_the_brethren_of_ash'
 	},
-	{ id: 'stopped', kind: 'best', resolutions: ['R2'], note: 'stopped_elokoss_glorious_rebirth' },
-	{ id: 'flooded', kind: 'win', resolutions: ['R3'], note: 'flooded_the_ritual' },
-	{ id: 'reborn', kind: 'loss', resolutions: ['no_resolution'], note: 'elokoss_was_reborn' }
+	{ id: 'stopped', resolutions: ['R2'], ending: 'stopped_elokoss_glorious_rebirth' },
+	{ id: 'flooded', resolutions: ['R3'], ending: 'flooded_the_ritual' },
+	{ id: 'reborn', resolutions: ['no_resolution'], ending: 'elokoss_was_reborn' }
 ];
 
 const harbingerNote = (id: BoaSuspectId) => `${id}_harbinger`;
 const codexNote = (codex: number) => `hidden.smoke_and_mirrors_${codex}`;
 
-export const buildBoa = defineCampaignBuilder<CampaignBoa>('boa', (plays) => {
+export const buildBoa = defineCampaignBuilder<CampaignBoa>('boa', (plays, log) => {
 	const suspects = {} as Record<BoaSuspectId, BoaSuspect>;
 	for (const s of BOA_SUSPECTS)
 		suspects[s.id] = {
@@ -122,7 +121,7 @@ export const buildBoa = defineCampaignBuilder<CampaignBoa>('boa', (plays) => {
 		};
 
 	const reachedSmoke = (p: Play) => SMOKE_ENDINGS.some((note) => p.has(note));
-	const reachedQueen = (p: Play) => QUEEN_ENDINGS.some((e) => !!e.note && p.has(e.note));
+	const reachedQueen = (p: Play) => QUEEN_ENDINGS.some((e) => p.has(e.ending));
 	const interrogatedIn = (p: Play) => BOA_SUSPECTS.filter((s) => p.has(codexNote(s.codex))).length;
 
 	for (const p of plays) {
@@ -170,7 +169,7 @@ export const buildBoa = defineCampaignBuilder<CampaignBoa>('boa', (plays) => {
 			}))
 		},
 		queenOfAsh: {
-			endings: tallyFinaleEndings(plays, QUEEN_ENDINGS),
+			endings: tallyFinaleEndings(plays, log, QUEEN_ENDINGS),
 			headStart: tallyPlays(plays, (p) => reachedQueen(p) && p.has('scoured_arkham_for_answers')),
 			ambushed: tallyPlays(plays, (p) => reachedQueen(p) && p.has('stirred_up_trouble')),
 			extraDoom: tallyPlays(plays, (p) => reachedQueen(p) && p.has('failed_in_their_search')),

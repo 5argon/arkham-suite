@@ -1,7 +1,11 @@
 import { getCampaignLog, outcomeSignals } from '@5argon/arkham-campaign-data';
 
 import { playClearState, type ClearState } from '$lib/campaign/outcomes/clear-status';
-import { scenarioChoicesFromLogs, toRecordedState } from '$lib/campaign/records/recorded-state';
+import {
+	scenarioChoicesFromLogs,
+	scenarioResolutionsFromLogs,
+	toRecordedState
+} from '$lib/campaign/records/recorded-state';
 
 import type { CampaignRecord } from './document';
 
@@ -17,7 +21,10 @@ export function recordClearState(record: CampaignRecord): RecordClearState {
 	const log = getCampaignLog(record.campaignCode);
 	if (!log) return { state: null, reachedBestWin: false };
 	const recorded = toRecordedState(log, record.logs, { difficulty: record.difficulty });
-	const state = playClearState(log, recorded, scenarioChoicesFromLogs(record.logs));
+	const state = playClearState(log, recorded, {
+		scenarioChoices: scenarioChoicesFromLogs(record.logs),
+		scenarioResolutions: scenarioResolutionsFromLogs(record.logs)
+	});
 	const reachedBestWin =
 		state === 'cleared' &&
 		outcomeSignals(log).bestWin.some((k) => recorded.recordedLogs?.has(k) === true);

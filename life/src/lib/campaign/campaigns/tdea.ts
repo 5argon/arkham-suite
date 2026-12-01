@@ -62,12 +62,9 @@ export interface CampaignTdea extends CampaignBlobBase {
 		randolphDiedVoyage: Tally;
 	};
 	whereTheGodsDwell: {
-		/** The resolution a play reaches, best first. */
+		/** One ending per play, best first: banishing Nyarlathotep or escaping him is followed by the
+		 *  dreamers waking, staying in the Dreamlands or going beneath the monastery. */
 		endings: FinaleEnding[];
-		/** What the dreamers did after a win: one of these three. */
-		awoke: Tally;
-		stayedForever: Tally;
-		traveledMonastery: Tally;
 		grandDesign: Tally;
 		knowAnotherPath: Tally;
 	};
@@ -75,7 +72,7 @@ export interface CampaignTdea extends CampaignBlobBase {
 	dreamersGrowWeaker: Tally;
 }
 
-export const buildTdea = defineCampaignBuilder<CampaignTdea>(TDEA_FAMILY, (plays) => {
+export const buildTdea = defineCampaignBuilder<CampaignTdea>(TDEA_FAMILY, (plays, log) => {
 	const evidence = countTrack(countValues(plays, EVIDENCE));
 	return {
 		shared: buildTdeShared(plays, TDEA_FAMILY),
@@ -110,30 +107,26 @@ export const buildTdea = defineCampaignBuilder<CampaignTdea>(TDEA_FAMILY, (plays
 			randolphDiedVoyage: 'randolph_did_not_survive_the_voyage'
 		}),
 		whereTheGodsDwell: {
-			endings: tallyFinaleEndings(plays, [
+			endings: tallyFinaleEndings(plays, log, [
+				{ id: 'banished', resolutions: ['R2'], ending: 'dreamers_banished_nyarlathotep' },
+				{ id: 'awoke', resolutions: ['R1', 'R2'], ending: 'dreamers_awoke' },
 				{
-					id: 'banished',
-					kind: 'best',
-					resolutions: ['R2'],
-					note: 'dreamers_banished_nyarlathotep'
+					id: 'stayed',
+					resolutions: ['R1', 'R2'],
+					ending: 'dreamers_stayed_in_dreamlands_forever'
 				},
 				{
-					id: 'escaped',
-					kind: 'win',
-					resolutions: ['R1'],
-					note: 'dreamers_escaped_nyarlathoteps_grasp'
+					id: 'monastery',
+					resolutions: ['R1', 'R2'],
+					ending: 'dreamers_traveled_beneath_the_monastery'
 				},
 				{
 					id: 'invasion',
-					kind: 'loss',
 					resolutions: ['no_resolution_defeated'],
-					note: 'nyarlathoteps_invasion_has_begun'
+					ending: 'nyarlathoteps_invasion_has_begun'
 				}
 			]),
 			...tallyNotes(plays, {
-				awoke: 'dreamers_awoke',
-				stayedForever: 'dreamers_stayed_in_dreamlands_forever',
-				traveledMonastery: 'dreamers_traveled_beneath_the_monastery',
 				grandDesign: 'hidden.grand_design',
 				knowAnotherPath: 'dreamers_know_of_another_path'
 			})

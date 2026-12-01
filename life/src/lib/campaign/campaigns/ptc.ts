@@ -3,7 +3,6 @@ import type { CampaignRecord } from '../records/campaign-record';
 import {
 	bestPerTier,
 	choiceNumber,
-	noteKey,
 	pickedCards,
 	readPlay,
 	tallyPlays,
@@ -23,6 +22,7 @@ import {
 } from '../utils/tally';
 import {
 	defineCampaignBuilder,
+	endingOf,
 	tallyFinaleEndings,
 	type CampaignBlobBase,
 	type FinaleEnding
@@ -194,20 +194,20 @@ function possibleMixes(scenario: string): PtcToken[][] {
 	return [...new Map(candidates.map((mix) => [mix.join(','), mix])).values()];
 }
 
-/** Campaign endings: the scenario each ends the campaign at and its outcome. Carcosa merges with
- *  our world at Black Stars Rise (Resolution 3) or at Dim Carcosa (Resolution 4); a Dim Carcosa
- *  resolution places it there. */
-const ENDINGS: { note: string; scenario: string; outcome: 'win' | 'loss' }[] = [
-	{ note: 'prevented_hasturs_escape', scenario: 'dim_carcosa', outcome: 'win' },
-	{ note: 'carcosa_merged', scenario: 'black_stars_rise', outcome: 'loss' },
-	{ note: 'hastur_has_you', scenario: 'dim_carcosa', outcome: 'loss' }
+/** The scenario each campaign ending ends the campaign at. Carcosa merges with our world at Black
+ *  Stars Rise (Resolution 3) or at Dim Carcosa (Resolution 4); a Dim Carcosa resolution places it
+ *  there. */
+const ENDING_SCENARIOS: { note: string; scenario: string }[] = [
+	{ note: 'prevented_hasturs_escape', scenario: 'dim_carcosa' },
+	{ note: 'carcosa_merged', scenario: 'black_stars_rise' },
+	{ note: 'hastur_has_you', scenario: 'dim_carcosa' }
 ];
 
 /** Each story scenario the play reached with the mix it was played with. A transition that adds
  *  nothing known keeps the previous mix; the route ends at the furthest of the last resolution and
  *  the scenario an ending note ends the campaign at. */
 function tokenRoute(p: Play): TokenStep[] {
-	const ends = ENDINGS.filter((e) => p.has(e.note)).map((e) => storyIndex(e.scenario));
+	const ends = ENDING_SCENARIOS.filter((e) => p.has(e.note)).map((e) => storyIndex(e.scenario));
 	const last = Math.max(reachedIndex(p), ...ends);
 	const route: TokenStep[] = [];
 	let mix: PtcToken[] = [];
@@ -221,12 +221,12 @@ function tokenRoute(p: Play): TokenStep[] {
 
 function dcRun(p: Play): DcRun {
 	const beads = dcBeads(p);
-	const ending = ENDINGS.find((e) => p.has(e.note));
+	const ending = endingOf(p);
 	return {
 		beads,
 		totals: sideTotals(DC_SIDES, beads),
-		outcomeKey: ending ? noteKey(ending.note) : null,
-		outcome: ending?.outcome ?? null,
+		outcomeKey: ending?.key ?? null,
+		outcome: ending?.kind ?? null,
 		tokenRoute: tokenRoute(p)
 	};
 }
@@ -461,7 +461,7 @@ export interface CampaignPtc extends CampaignBlobBase {
 const BASE_ACT2B = ['a_city_aflame', 'the_path_is_mine', 'the_shores_of_hali'];
 const RT_ACT2B = ['alaran_mists', 'under_the_city', 'here_is_my_reply'];
 
-export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays) => {
+export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays, log) => {
 	const runs = plays.map((play) => {
 		const run = dcRun(play);
 		return { play, run, beads: run.beads };
@@ -620,21 +620,21 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays) => {
 			randomizedWeaknesses: weaknesses('black_stars_rise')
 		},
 		dimCarcosa: {
-			endings: tallyFinaleEndings(plays, [
+			endings: tallyFinaleEndings(plays, log, [
 				{
 					id: 'prevented',
-					kind: 'win',
 					resolutions: ['R1', 'R2', 'R3'],
-					note: 'prevented_hasturs_escape'
+					ending: 'prevented_hasturs_escape'
 				},
 				{
 					id: 'merged',
-					kind: 'loss',
+					ending: 'carcosa_merged',
 					resolutions: ['R4'],
-					when: (p) => p.resolution('dim_carcosa') === 'R4',
+					// Black Stars Rise can merge Carcosa too, ending the campaign before Dim Carcosa.
+					only: (p) => p.resolution('dim_carcosa') === 'R4',
 					nonLog: true
 				},
-				{ id: 'hastur_has_you', kind: 'loss', resolutions: ['R5'], note: 'hastur_has_you' }
+				{ id: 'hastur_has_you', resolutions: ['R5'], ending: 'hastur_has_you' }
 			]),
 			possessed: tallyPlays(plays, (p) => p.has('possessed')),
 			possessedInvestigators: recentFirst(

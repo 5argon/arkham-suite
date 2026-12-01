@@ -195,7 +195,7 @@ function fork(id: TfaFork['id'], a: Tally, b: Tally, nonLog = false): TfaFork {
 	return { id, a, b, lead, ...(nonLog ? { nonLog } : {}) };
 }
 
-export const buildTfa = defineCampaignBuilder<CampaignTfa>('tfa', (plays) => {
+export const buildTfa = defineCampaignBuilder<CampaignTfa>('tfa', (plays, log) => {
 	const runs: TfaFuryRun[] = plays
 		.flatMap((p) => {
 			const fury = p.count('yigs_fury');
@@ -346,12 +346,13 @@ export const buildTfa = defineCampaignBuilder<CampaignTfa>('tfa', (plays) => {
 			finalDepth: extentOf(plays.map((p) => choiceNumber(p, 'the_depths_of_yoth', 'final_depth')))
 		},
 		shatteredAeons: {
-			endings: tallyFinaleEndings(plays, [
-				{ id: 'mended', kind: 'win', resolutions: ['R1'], note: 'mended_tear_in_time' },
-				{ id: 'serpents', kind: 'win', resolutions: ['R2'], note: 'investigators_saved_serpents' },
-				{ id: 'yithians', kind: 'win', resolutions: ['R3'], note: 'investigators_saved_yithians' },
-				{ id: 'turned', kind: 'special', resolutions: ['R5'], note: 'turned_back_time' },
-				{ id: 'unwoven', kind: 'loss', resolutions: ['R4'], note: 'fabric_of_time_unwoven' }
+			endings: tallyFinaleEndings(plays, log, [
+				{ id: 'mended', resolutions: ['R1'], ending: 'mended_tear_in_time' },
+				{ id: 'serpents', resolutions: ['R2'], ending: 'investigators_saved_serpents' },
+				{ id: 'yithians', resolutions: ['R3'], ending: 'investigators_saved_yithians' },
+				// R5 turns back time; the campaign ends in Turn Back Time, sealing the Relic or not.
+				{ id: 'sealed', resolutions: ['R5'], ending: 'sealed_relic_of_ages_forever' },
+				{ id: 'unwoven', resolutions: ['R4'], ending: 'fabric_of_time_unwoven' }
 			])
 		},
 		turnBackTime: {

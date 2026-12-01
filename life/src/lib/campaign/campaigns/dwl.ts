@@ -152,14 +152,13 @@ export const buildDwl = defineCampaignBuilder<CampaignDwl>('dwl', (plays, log) =
 		})),
 		townsfolk: tallyNotes(plays, { calmed: NOTE.calmed, warned: NOTE.warned }),
 		wda: tallyNotes(plays, { enteredGate: NOTE.enteredGate, yogEscaped: NOTE.yogEscaped }),
-		finaleEndings: tallyFinaleEndings(plays, [
-			{ id: 'fled', kind: 'best', resolutions: ['R3'], note: NOTE.yogFled },
-			{ id: 'closed', kind: 'win', resolutions: ['R1'], note: NOTE.closedTear },
+		finaleEndings: tallyFinaleEndings(plays, log, [
+			{ id: 'fled', resolutions: ['R3'], ending: NOTE.yogFled },
+			{ id: 'closed', resolutions: ['R1'], ending: NOTE.closedTear },
 			{
 				id: 'became_one',
-				kind: 'loss',
 				resolutions: ['no_resolution'],
-				note: NOTE.yogBecameOne
+				ending: NOTE.yogBecameOne
 			}
 		]),
 		wonLostForever: tallyPlays(plays, wonLostForever),

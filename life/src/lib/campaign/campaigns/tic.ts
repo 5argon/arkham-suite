@@ -86,18 +86,11 @@ export interface CampaignTic extends CampaignBlobBase {
 	lightInTheFog: { map: Tally; key: Tally; divingSuit: Tally };
 	/** The log records whether Dagon awoke, not whether he was defeated. */
 	lairOfDagon: { awoke: Tally; slumbers: Tally; gatekeeperDefeated: Tally; ritualDisrupted: Tally };
-	/** Into the Maelstrom. `endings` is the resolution a play reaches: the escape (R1) or the flooded
-	 *  Earth (R8). An escape also records the plot thwarted or the flood begun, and one of Agent
-	 *  Harper's four outcomes when her act is in the victory display. */
-	finale: {
-		endings: FinaleEnding[];
-		plotThwarted: Tally;
-		floodBegun: Tally;
-		harperComplete: Tally;
-		harperCompleteCost: Tally;
-		richesLost: Tally;
-		richesDestroyed: Tally;
-	};
+	/** Into the Maelstrom, one ending per play. Every escape (R1) records the escape, so the ending is
+	 *  what follows it: with the alignment shattered the plot is thwarted, and Agent Harper's act in
+	 *  the victory display makes it one of the two best endings; with the flood begun, her act makes it
+	 *  one of the two at-what-cost endings. No escape floods the Earth (R8). */
+	finale: { endings: FinaleEnding[] };
 }
 
 function tallySet(plays: Play[], keys: Record<string, string>): TicSet {
@@ -110,7 +103,7 @@ function tallySet(plays: Play[], keys: Record<string, string>): TicSet {
 const specOf = <T extends { id: string }>(list: T[], key: (item: T) => string) =>
 	Object.fromEntries(list.map((item) => [item.id, key(item)]));
 
-export const buildTic = defineCampaignBuilder<CampaignTic>('tic', (plays) => {
+export const buildTic = defineCampaignBuilder<CampaignTic>('tic', (plays, log) => {
 	const memories = tallySet(
 		plays,
 		specOf(TIC_MEMORIES, (m) => `memories_recovered.${m.id}`)
@@ -167,23 +160,22 @@ export const buildTic = defineCampaignBuilder<CampaignTic>('tic', (plays) => {
 			ritualDisrupted: 'orders_ritual_was_disrupted'
 		}),
 		finale: {
-			endings: tallyFinaleEndings(plays, [
-				{ id: 'escaped', kind: 'win', resolutions: ['R1'], note: 'escaped_yhanthlei' },
+			endings: tallyFinaleEndings(plays, log, [
+				{ id: 'harper_complete', resolutions: ['R1'], ending: 'agent_harpers_mission_is_complete' },
+				{ id: 'riches_lost', resolutions: ['R1'], ending: 'riches_of_the_deep_are_lost_forever' },
+				{ id: 'thwarted', resolutions: ['R1'], ending: 'plot_of_the_deep_ones_was_thwarted' },
 				{
-					id: 'flooded',
-					kind: 'loss',
-					resolutions: ['R8'],
-					note: 'deep_ones_have_flooded_the_earth'
-				}
-			]),
-			...tallyNotes(plays, {
-				plotThwarted: 'plot_of_the_deep_ones_was_thwarted',
-				floodBegun: 'flood_has_begun',
-				harperComplete: 'agent_harpers_mission_is_complete',
-				harperCompleteCost: 'agent_harpers_mission_is_complete_at_what_cost',
-				richesLost: 'riches_of_the_deep_are_lost_forever',
-				richesDestroyed: 'riches_of_the_deep_are_destroyed_at_what_cost'
-			})
+					id: 'harper_cost',
+					resolutions: ['R1'],
+					ending: 'agent_harpers_mission_is_complete_at_what_cost'
+				},
+				{
+					id: 'riches_destroyed',
+					resolutions: ['R1'],
+					ending: 'riches_of_the_deep_are_destroyed_at_what_cost'
+				},
+				{ id: 'flooded', resolutions: ['R8'], ending: 'deep_ones_have_flooded_the_earth' }
+			])
 		}
 	};
 });

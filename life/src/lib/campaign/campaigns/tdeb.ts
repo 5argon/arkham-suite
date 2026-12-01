@@ -44,12 +44,9 @@ export interface CampaignTdeb extends CampaignBlobBase {
 	};
 	pointOfNoReturn: { foundWayOut: Tally };
 	weaver: {
-		/** The resolution a play reaches, best first. */
+		/** One ending per play: destroying the bridge is followed by returning to reality, staying in
+		 *  the Dreamlands or never escaping; otherwise the bridge was completed. */
 		endings: FinaleEnding[];
-		/** What followed the bridge's destruction: one of these three. */
-		returnedToReality: Tally;
-		stillInDreamlands: Tally;
-		neverEscaped: Tally;
 		trappedInRealm: Tally;
 		spiderQueen: Tally;
 	};
@@ -67,7 +64,7 @@ function stepsBands(plays: readonly Play[]): StepsBand[] {
 	});
 }
 
-export const buildTdeb = defineCampaignBuilder<CampaignTdeb>(TDEB_FAMILY, (plays) => {
+export const buildTdeb = defineCampaignBuilder<CampaignTdeb>(TDEB_FAMILY, (plays, log) => {
 	const steps = countValues(plays, STEPS);
 	return {
 		shared: buildTdeShared(plays, TDEB_FAMILY),
@@ -81,19 +78,13 @@ export const buildTdeb = defineCampaignBuilder<CampaignTdeb>(TDEB_FAMILY, (plays
 		}),
 		pointOfNoReturn: tallyNotes(plays, { foundWayOut: 'found_a_way_out_of_the_underworld' }),
 		weaver: {
-			endings: tallyFinaleEndings(plays, [
-				{ id: 'destroyed', kind: 'win', resolutions: ['R1'], note: 'bridge_was_destroyed' },
-				{
-					id: 'completed',
-					kind: 'loss',
-					resolutions: ['R2', 'no_resolution'],
-					note: 'bridge_was_completed'
-				}
+			endings: tallyFinaleEndings(plays, log, [
+				{ id: 'returned', resolutions: ['R1'], ending: 'returned_to_reality' },
+				{ id: 'still', resolutions: ['R1'], ending: 'still_in_the_dreamlands' },
+				{ id: 'never', resolutions: ['R1'], ending: 'never_escaped' },
+				{ id: 'completed', resolutions: ['R2', 'no_resolution'], ending: 'bridge_was_completed' }
 			]),
 			...tallyNotes(plays, {
-				returnedToReality: 'returned_to_reality',
-				stillInDreamlands: 'still_in_the_dreamlands',
-				neverEscaped: 'never_escaped',
 				trappedInRealm: 'trapped_in_atlach_nachas_realm',
 				spiderQueen: 'hidden.spider_queen'
 			})

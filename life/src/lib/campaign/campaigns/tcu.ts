@@ -1,19 +1,17 @@
 /** The Circle Undone per-campaign tallies, read from the campaign log. How far a play got and the
  *  Before the Black Throne version come from the Extra resolutions. */
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
-import type { EndingKind } from '../outcomes/clear-status';
 import type { CampaignRecord } from '../records/campaign-record';
-import {
-	noteKey,
-	readPlay,
-	tallyNotes,
-	tallyPlays,
-	tallyValueRows,
-	type Play
-} from '../records/play';
+import { readPlay, tallyNotes, tallyPlays, tallyValueRows, type Play } from '../records/play';
 import type { SignatureRuns } from '../utils/signature-runs';
 import { extentOf, type Tally } from '../utils/tally';
-import { defineCampaignBuilder, type CampaignBlobBase, type FinaleEnding } from './define';
+import {
+	defineCampaignBuilder,
+	endingOf,
+	tallyFinaleEndings,
+	type CampaignBlobBase,
+	type FinaleEnding
+} from './define';
 import {
 	reachedIndex,
 	signatureSideRuns,
@@ -51,19 +49,14 @@ const TCU_FATES = [
 	'pulled_into_the_spectral_realm'
 ];
 
-/** Before the Black Throne's endings. Azathoth slumbering counts as the clean ending only without
- *  the Pipers or the Black Book, which are endings of their own. */
-const FINALE_ENDINGS: { id: string; note: string; kind: EndingKind; resolution: string }[] = [
-	{ id: 'clean', note: 'azathoth_slumbers', kind: 'best', resolution: 'R3' },
-	{ id: 'black_book', note: 'signed_the_black_book', kind: 'best', resolution: 'R4' },
-	{ id: 'pipers', note: 'lead_investigator_joins_pipers', kind: 'win', resolution: 'R2' },
-	{ id: 'devoured', note: 'azathoth_devoured_the_universe', kind: 'loss', resolution: 'R1' }
+/** Before the Black Throne's endings. Azathoth slumbering is the clean ending only without the
+ *  Pipers or the Black Book recorded after it ({@link endingOf}). */
+const FINALE_ENDINGS = [
+	{ id: 'clean', ending: 'azathoth_slumbers', resolutions: ['R3'] },
+	{ id: 'black_book', ending: 'signed_the_black_book', resolutions: ['R4'] },
+	{ id: 'pipers', ending: 'lead_investigator_joins_pipers', resolutions: ['R2'] },
+	{ id: 'devoured', ending: 'azathoth_devoured_the_universe', resolutions: ['R1'] }
 ];
-
-function reachedEnding(p: Play, note: string): boolean {
-	if (note !== 'azathoth_slumbers') return p.has(note);
-	return p.has(note) && !p.has('lead_investigator_joins_pipers') && !p.has('signed_the_black_book');
-}
 
 // ── Lodge / Coven ──
 
@@ -125,11 +118,11 @@ function allegianceBeads(p: Play): AllegianceBead[] {
 
 function allegianceRun(p: Play): AllegianceRun {
 	const beads = allegianceBeads(p);
-	const ending = FINALE_ENDINGS.find((e) => reachedEnding(p, e.note));
+	const ending = endingOf(p);
 	return {
 		beads,
 		totals: sideTotals(ALLEGIANCE_SIDES, beads),
-		outcomeKey: ending ? noteKey(ending.note) : null,
+		outcomeKey: ending?.key ?? null,
 		outcome: ending?.kind ?? null
 	};
 }
@@ -244,7 +237,7 @@ function mementoIds(code: string): string[] {
 		.map((e) => e.id);
 }
 
-export const buildTcu = defineCampaignBuilder<CampaignTcu>('tcu', (plays) => {
+export const buildTcu = defineCampaignBuilder<CampaignTcu>('tcu', (plays, log) => {
 	const runs = plays.map((play) => {
 		const run = allegianceRun(play);
 		return { play, run, beads: run.beads };
@@ -280,12 +273,7 @@ export const buildTcu = defineCampaignBuilder<CampaignTcu>('tcu', (plays) => {
 		}))
 		.filter((m) => !m.returnTo || m.found.total);
 
-	const endings = FINALE_ENDINGS.map(({ id, kind, note, resolution }): FinaleEnding => ({
-		id,
-		kind,
-		resolutions: [resolution],
-		tally: tallyPlays(plays, (p) => reachedEnding(p, note))
-	}));
+	const endings = tallyFinaleEndings(plays, log, FINALE_ENDINGS);
 
 	return {
 		allegianceRuns: signatureSideRuns(

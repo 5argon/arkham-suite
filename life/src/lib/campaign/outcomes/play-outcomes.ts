@@ -15,7 +15,7 @@ export function buildPlayOutcomes(
 		const log = getCampaignLog(rec.campaignCode);
 		if (!log || !rec.campaignId) continue;
 		out[rec.campaignId] = {
-			state: playClearState(log, rec.recorded, rec.scenarioChoices),
+			state: playClearState(log, rec.recorded, rec),
 			tier: tierOf(rec),
 			family: mergeReturnTo ? baseFamilyOf(log) : familyOf(log)
 		};

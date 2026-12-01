@@ -1,7 +1,13 @@
 import { getCampaignLog, type CampaignLog } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
 import { filterFamilyRecords } from '../records/campaign-family';
-import type { EndingKind } from '../outcomes/clear-status';
+import {
+	endingKinds,
+	playEnding,
+	type EndingKind,
+	type PlayEnding
+} from '../outcomes/clear-status';
+import { noteKey } from '../records/log-keys';
 import { readPlay, tallyPlays, type Play } from '../records/play';
 import type { Tally } from '../utils/tally';
 
@@ -46,27 +52,45 @@ export interface FinaleEnding {
 	nonLog?: boolean;
 }
 
-/** A finale ending as a builder declares it: reached by the Campaign Note that records it, or by a
- *  rule of its own. */
+/** A finale ending as a builder declares it: the ending a play counts under ({@link playEnding}),
+ *  which also gives its kind, and the finale resolutions that are it. */
 export interface FinaleEndingRule {
 	id: string;
-	kind: EndingKind;
+	/** A Campaign Note id (`campaign_notes.` is implied) or a synthetic ending key. */
+	ending: string;
 	resolutions: string[];
-	note?: string;
-	when?: (p: Play) => boolean;
+	/** Counts only the plays that also pass this, e.g. ended in this finale rather than earlier. */
+	only?: (p: Play) => boolean;
 	nonLog?: boolean;
 }
 
-/** Each ending's plays, in the order the rules list them. */
+/** The one ending the play counts under, read from the log of the box it was played with. */
+export function endingOf(p: Play): PlayEnding | null {
+	const own = getCampaignLog(p.rec.campaignCode);
+	return own ? playEnding(own, p.rec.recorded, p.rec) : null;
+}
+
+const endingKeyOf = (ending: string, kinds: ReadonlyMap<string, EndingKind>): string =>
+	kinds.has(ending) ? ending : noteKey(ending);
+
+/** Each ending's plays, in the order the rules list them. A rule naming no ending of `log` throws. */
 export function tallyFinaleEndings(
 	plays: readonly Play[],
+	log: CampaignLog,
 	rules: readonly FinaleEndingRule[]
 ): FinaleEnding[] {
-	return rules.map(({ id, kind, resolutions, note, when, nonLog }) => ({
-		id,
-		kind,
-		resolutions,
-		tally: tallyPlays(plays, (p) => (note ? p.has(note) : false) || !!when?.(p)),
-		...(nonLog ? { nonLog } : {})
-	}));
+	const kinds = endingKinds(log);
+	const ended = new Map(plays.map((p) => [p, endingOf(p)?.key]));
+	return rules.map(({ id, ending, resolutions, only, nonLog }) => {
+		const key = endingKeyOf(ending, kinds);
+		const kind = kinds.get(key);
+		if (!kind) throw new Error(`${log.db.code} has no ending ${ending}`);
+		return {
+			id,
+			kind,
+			resolutions,
+			tally: tallyPlays(plays, (p) => ended.get(p) === key && (only?.(p) ?? true)),
+			...(nonLog ? { nonLog } : {})
+		};
+	});
 }

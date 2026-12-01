@@ -240,11 +240,16 @@ campaigns are listed in `profile-widgets.test.ts`.
   heading in a per-campaign table (`tdc/tdc-views.ts`, `fhv/fhv-views.ts`) and render `StatNumbers`;
   `scenario-views.test.ts` checks the table only reads keys the precompute counts.
 - A finale's endings are an `EndingsGrid`: the builder emits `FinaleEnding[]` through
-  `tallyFinaleEndings` (`campaigns/define.ts`) with each ending's `kind`, `resolutions` and tally, and
-  the widget only labels them (`labelledEndings`, `campaigns/campaign/endings.ts`). Only endings a
-  play reaches one of go in the grid, and `resolutions` only names ids in that scenario's
-  campaign-data `resolutions` (`finale-endings.test.ts` checks it). Outcomes a play can record
-  together stay `StatNumbers` groups beside the grid (Into the Maelstrom's flood and Harper notes).
+  `tallyFinaleEndings(plays, log, rules)` (`campaigns/define.ts`), each rule naming the `ending` (a
+  Campaign Note id or synthetic key) and its `resolutions`, and the widget only labels them
+  (`labelledEndings`, `campaigns/campaign/endings.ts`). Never hand-set a kind or test notes
+  yourself: a play counts under the one ending `playEnding` (`outcomes/clear-status.ts`) gives it,
+  the same one its result and the endings lists read, with the kind from the campaign data. When a
+  path records two tagged endings, order them in `ENDING_PRECEDENCE` there; a note that always
+  leads into another ending is not tagged in curation at all. A run's outcome (`SideRun`) is
+  `endingOf(play)`. `finale-endings.test.ts` checks every ending the log places in the finale is
+  counted once, as the endings list counts it, and that `resolutions` only names ids in that
+  scenario's campaign-data `resolutions`.
 - A count that can be zero is an empty Tally in the blob, never a missing key: `StatNumbers` shows
   a dash for a missing value.
 - Give a passport a header card (`headerCards`): the scenario's enemy, ally or artifact. Encounter

@@ -1,4 +1,4 @@
-<!-- @component Where the Gods Dwell: the resolution reached, what the dreamers did after it, and what was learned along the way. -->
+<!-- @component Where the Gods Dwell: the ending each play reached (banishing Nyarlathotep and waking is the best) and what was learned along the way. -->
 <script lang="ts">
 	import type { CampaignTdea } from '$lib/campaign/campaigns/tdea';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
@@ -12,23 +12,14 @@
 
 	const LABEL: Record<string, () => string> = {
 		banished: m.campaign_tdea_gods_banished,
-		escaped: m.campaign_tdea_gods_escaped,
+		awoke: m.campaign_tdea_gods_awoke,
+		stayed: m.campaign_tdea_gods_stayed,
+		monastery: m.campaign_tdea_gods_monastery,
 		invasion: m.campaign_tdea_gods_invasion
 	};
 	const g = $derived(tdea?.whereTheGodsDwell);
 	const endings = $derived(labelledEndings(g?.endings, LABEL));
 	const rows = $derived([
-		{
-			heading: m.campaign_tdea_gods_victory_heading(),
-			stats: [{ tally: g?.awoke, label: m.campaign_tdea_gods_awoke() }]
-		},
-		{
-			heading: m.campaign_tdea_gods_bittersweet_heading(),
-			stats: [
-				{ tally: g?.stayedForever, label: m.campaign_tdea_gods_stayed() },
-				{ tally: g?.traveledMonastery, label: m.campaign_tdea_gods_monastery() }
-			]
-		},
 		{
 			heading: m.campaign_tdea_gods_details_heading(),
 			stats: [

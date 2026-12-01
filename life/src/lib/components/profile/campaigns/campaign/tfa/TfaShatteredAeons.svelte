@@ -14,7 +14,7 @@
 		mended: m.campaign_tfa_aeons_mended,
 		serpents: m.campaign_tfa_aeons_serpents,
 		yithians: m.campaign_tfa_aeons_yithians,
-		turned: m.campaign_tfa_aeons_turned,
+		sealed: m.campaign_tfa_aeons_sealed,
 		unwoven: m.campaign_tfa_aeons_unwoven
 	};
 	const endings = $derived(labelledEndings(tfa?.shatteredAeons.endings, LABEL));

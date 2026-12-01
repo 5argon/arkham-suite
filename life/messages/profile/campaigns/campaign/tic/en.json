@@ -55,15 +55,11 @@
 	"campaign_tic_lod_ritual": "Ritual disrupted",
 	"campaign_tic_lod_empty": "Play The Lair of Dagon to record what stirred below.",
 
-	"campaign_tic_itm_flood_heading": "The flood",
 	"campaign_tic_itm_thwarted": "Plot thwarted",
-	"campaign_tic_itm_escaped": "Escaped Y'ha-nthlei",
-	"campaign_tic_itm_flood": "Flood has begun",
 	"campaign_tic_itm_flooded": "Earth flooded",
-	"campaign_tic_itm_harper_heading": "Agent Harper's mission",
-	"campaign_tic_itm_harper_complete": "Mission complete",
+	"campaign_tic_itm_harper_complete": "Harper's mission complete",
 	"campaign_tic_itm_riches_lost": "Riches lost forever",
-	"campaign_tic_itm_harper_cost": "Complete… at what cost",
-	"campaign_tic_itm_riches_destroyed": "Destroyed… at what cost",
+	"campaign_tic_itm_harper_cost": "Harper's mission complete… at what cost",
+	"campaign_tic_itm_riches_destroyed": "Riches destroyed… at what cost",
 	"campaign_tic_itm_empty": "Reach Into the Maelstrom to see how it ends."
 }

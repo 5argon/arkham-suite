@@ -393,6 +393,7 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 	const subjectStandalones = doc.standalones.filter(
 		(s) => !s.draft && campaignInSubject(s, scope.uids)
 	);
+	const grid = clearGrid(records);
 	const inserted = insertedSideStories(doc, records);
 	const standalonePlays = [
 		...subjectStandalones.flatMap((s) => {
@@ -405,11 +406,15 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 	];
 	return {
 		achievements: records.length ? buildAchievementsData(records) : { families: [] },
-		clearGrid: clearGrid(records),
+		clearGrid: grid,
 		soloClearGrid: clearGrid(soloRecords),
 		trueSoloClearGrid: clearGrid(trueSoloRecords),
 		winLossRecord: buildWinLossRecord(records, mergeReturnTo, hideReturnTo),
-		endings: buildEndings(records, mergeReturnTo),
+		endings: buildEndings(
+			records,
+			mergeReturnTo,
+			grid.filter((r) => r.owned).map((r) => r.family)
+		),
 		scenarios: buildScenarioStats(records, mergeReturnTo),
 		standaloneUsage: buildStandaloneUsage(records, mergeReturnTo),
 		// Standalone Archives are not tier/group filtered; side stories follow their campaign's.

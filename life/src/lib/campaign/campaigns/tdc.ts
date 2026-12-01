@@ -126,19 +126,17 @@ export const TDC_OUTCOMES: Record<string, string[][]> = {
 
 /** The Doom of Arkham: Part II's endings, best first. */
 const DOOM_ENDINGS: FinaleEndingRule[] = [
-	{ id: 'banished', kind: 'best', resolutions: ['R2'], note: 'cthulhu_was_banished' },
-	{ id: 'driven_away', kind: 'win', resolutions: ['R1'], note: 'cthulhu_was_driven_away' },
+	{ id: 'banished', resolutions: ['R2'], ending: 'cthulhu_was_banished' },
+	{ id: 'driven_away', resolutions: ['R1'], ending: 'cthulhu_was_driven_away' },
 	{
 		id: 'ruins',
-		kind: 'special',
 		resolutions: ['R3'],
-		note: 'cthulhu_was_banished_but_arkham_was_destroyed'
+		ending: 'cthulhu_was_banished_but_arkham_was_destroyed'
 	},
 	{
 		id: 'annihilated',
-		kind: 'loss',
 		resolutions: ['no_resolution'],
-		note: 'cthulhu_annihilated_the_city_of_arkham'
+		ending: 'cthulhu_annihilated_the_city_of_arkham'
 	}
 ];
 
@@ -226,7 +224,7 @@ function subjectAssignments(p: Play): TdcTaskAssignment[] {
 	}));
 }
 
-export const buildTdc = defineCampaignBuilder<CampaignTdc>('tdc', (plays) => {
+export const buildTdc = defineCampaignBuilder<CampaignTdc>('tdc', (plays, log) => {
 	const glyphsOf = (p: Play) => p.items('glyphs');
 	const collected: Record<string, number> = {};
 	for (const id of TDC_GLYPH_IDS) {
@@ -276,7 +274,7 @@ export const buildTdc = defineCampaignBuilder<CampaignTdc>('tdc', (plays) => {
 				Object.fromEntries(groups.flat().map((key) => [key, tallyPlays(plays, (p) => p.has(key))]))
 			])
 		),
-		doomEndings: tallyFinaleEndings(plays, DOOM_ENDINGS),
+		doomEndings: tallyFinaleEndings(plays, log, DOOM_ENDINGS),
 		flooded: tallyIds(plays, TDC_FLOODED, (p, id) => p.has(`flooded_neighborhoods.${id}`))
 	};
 });

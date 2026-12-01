@@ -20,10 +20,10 @@ export const NOTZ_UMORDHOTH_CODE = '01157';
 const GHOUL_PRIEST_ALIVE = 'ghoul_priest_alive';
 /** The Devourer Below's endings, best first. */
 const DEVOURER_ENDINGS: FinaleEndingRule[] = [
-	{ id: 'repelled', kind: 'best', resolutions: ['R2'], note: 'umordhoth_repelled' },
-	{ id: 'ritual', kind: 'win', resolutions: ['R1'], note: 'ritual_broken' },
-	{ id: 'sacrifice', kind: 'special', resolutions: ['R3'], note: 'lita_sacrificed' },
-	{ id: 'succumbed', kind: 'loss', resolutions: ['no_resolution'], note: 'arkham_succumbed' }
+	{ id: 'repelled', resolutions: ['R2'], ending: 'umordhoth_repelled' },
+	{ id: 'ritual', resolutions: ['R1'], ending: 'ritual_broken' },
+	{ id: 'sacrifice', resolutions: ['R3'], ending: 'lita_sacrificed' },
+	{ id: 'succumbed', resolutions: ['no_resolution'], ending: 'arkham_succumbed' }
 ];
 
 export interface NotzCultist {
@@ -81,9 +81,9 @@ export interface CampaignNotz extends CampaignBlobBase {
 	};
 }
 
-export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays) => {
+export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays, log) => {
 	const reachedGathering = (p: Play) => p.has('house_standing') || p.has('house_burned');
-	const reachedDevourer = (p: Play) => DEVOURER_ENDINGS.some((e) => !!e.note && p.has(e.note));
+	const reachedDevourer = (p: Play) => DEVOURER_ENDINGS.some((e) => p.has(e.ending));
 	const ghoulCrossed = (p: Play) => p.crossed(GHOUL_PRIEST_ALIVE);
 
 	const perCultist: Record<string, NotzCultist> = {};
@@ -150,7 +150,7 @@ export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays) => 
 				.map((tier) => ({ tier, caught: bestByTier[tier] }))
 		},
 		devourerBelow: {
-			endings: tallyFinaleEndings(plays, DEVOURER_ENDINGS),
+			endings: tallyFinaleEndings(plays, log, DEVOURER_ENDINGS),
 			cultists: devourerCultists.length
 				? { most: Math.max(...devourerCultists), fewest: Math.min(...devourerCultists) }
 				: null
