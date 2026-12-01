@@ -315,6 +315,11 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		classLabel: m.framework_label_card_staples_class,
 		config: [{ kind: 'count', fallback: 5, choices: [5, 10] }]
 	}),
+	def('cardCoreFavorites', m.framework_label_card_core_favorites, CARD_PAGES, 'cardsHome', {
+		...wide,
+		classLabel: m.framework_label_card_core_favorites_class,
+		config: [{ kind: 'count', fallback: 5, choices: [5, 10] }]
+	}),
 	def(
 		'cardTopAssets',
 		m.framework_label_card_top_assets,
@@ -348,9 +353,9 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 			config: topCount(10)
 		}
 	),
-	def('cardLoadout', m.framework_label_card_loadout, [...CARD_PAGES, 'cardsAsset'], 'cardsHome', {
+	def('cardSlots', m.framework_label_card_slots, [...CARD_PAGES, 'cardsAsset'], 'cardsHome', {
 		...wide,
-		classLabel: m.framework_label_card_loadout_class
+		classLabel: m.framework_label_card_slots_class
 	}),
 	def(
 		'cardPurchases',

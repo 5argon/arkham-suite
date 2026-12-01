@@ -71,7 +71,7 @@ import {
 	basicWeaknessPool,
 	cardInsights,
 	classCardUsers,
-	loadout,
+	topBySlot,
 	productItems,
 	rankFigures,
 	rankedCards,
@@ -98,7 +98,8 @@ import {
 } from '$lib/campaign/decks/investigator-views';
 import { CardCountList, InvestigatorRows, LitTileGrid } from '../_primitives';
 import CardClassUsersView from '../cards/CardClassUsersView.svelte';
-import CardLoadoutView from '../cards/CardLoadoutView.svelte';
+import CardSlotsView from '../cards/CardSlotsView.svelte';
+import CardCoreFavoritesView from '../cards/CardCoreFavoritesView.svelte';
 import PlayerCardUsageView from '../cards/PlayerCardUsageView.svelte';
 import CardRankWallView from '../cards/CardRankWallView.svelte';
 import CardStaplesView from '../cards/CardStaplesView.svelte';
@@ -120,7 +121,7 @@ import InvestigatorHeaderView from '../investigators/detail/InvestigatorHeaderVi
 
 /** How many rows the lists without a count option show. */
 const CLASS_USERS = 8;
-const LOADOUT_PER_SLOT = 4;
+const PER_SLOT = 4;
 const PARTNERS = 6;
 
 /** The slot's item count, else the fallback its definition declares. */
@@ -222,9 +223,13 @@ const weaknessPool = (c: RenderContext) =>
 		c.payload.weaknessDraws.map((w) => w.code)
 	);
 
-/** The cards the decks ran, narrowed to the page's card class and the widget's card type. */
-const ranksOf = (c: RenderContext, type: PlayerCardType | null = c.def.variantType ?? null) =>
-	rankedCards(c.payload.cardStats, { cls: c.classFilter, type });
+/** The cards the decks ran, narrowed to the page's card class and the widget's card type, and to
+ *  the cards with a core set printing or those without when `core` is given. */
+const ranksOf = (
+	c: RenderContext,
+	type: PlayerCardType | null = c.def.variantType ?? null,
+	core?: boolean
+) => rankedCards(c.payload.cardStats, { cls: c.classFilter, type, core });
 
 const investigatorMains = widget(InvestigatorMainsView, (c) => ({
 	careers: scopedCareers(c.payload, scopeOf(c)),
@@ -410,19 +415,28 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		eligibilityInsights: c.payload.eligibilityInsights
 	})),
 
+	// The favourites leave out the core set cards: nearly every deck runs some of them.
 	cardStaples: widget(CardStaplesView, (c) => ({
 		byType: {
-			asset: ranksOf(c, 'asset'),
-			event: ranksOf(c, 'event'),
-			skill: ranksOf(c, 'skill')
+			asset: ranksOf(c, 'asset', false),
+			event: ranksOf(c, 'event', false),
+			skill: ranksOf(c, 'skill', false)
+		},
+		count: count(c)
+	})),
+	cardCoreFavorites: widget(CardCoreFavoritesView, (c) => ({
+		byType: {
+			asset: ranksOf(c, 'asset', true),
+			event: ranksOf(c, 'event', true),
+			skill: ranksOf(c, 'skill', true)
 		},
 		count: count(c)
 	})),
 	cardTopAssets: cardRankWall,
 	cardTopEvents: cardRankWall,
 	cardTopSkills: cardRankWall,
-	cardLoadout: widget(CardLoadoutView, (c) => ({
-		slots: loadout(ranksOf(c, 'asset'), LOADOUT_PER_SLOT)
+	cardSlots: widget(CardSlotsView, (c) => ({
+		slots: topBySlot(ranksOf(c, 'asset', false), PER_SLOT)
 	})),
 	cardPurchases: cardRankList('bought'),
 	cardCuts: cardRankList('cut'),

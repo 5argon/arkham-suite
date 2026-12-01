@@ -121,10 +121,11 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('calendar')
 		],
 		cardsHome: [
-			full('playerCardUsage'),
 			full('cardInsights'),
+			full('playerCardUsage'),
 			full('cardStaples'),
-			full('cardLoadout'),
+			full('cardCoreFavorites'),
+			full('cardSlots'),
 			split('cardPurchases', 'cardCuts'),
 			split('cardPickRate', 'xpSpending'),
 			full('deckShape'),
@@ -132,9 +133,10 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 		],
 		cardClassDetail: [
 			full('classAffinity'),
-			full('playerCardUsage'),
 			full('cardInsights'),
+			full('playerCardUsage'),
 			full('cardStaples'),
+			full('cardCoreFavorites'),
 			split('cardPurchases', 'cardCuts'),
 			full('cardPickRate'),
 			full('cardClassUsers'),
@@ -154,7 +156,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('coreNeutralL0'),
 			full('charismaRelic')
 		],
-		cardsAsset: [full('cardTopAssets'), full('cardLoadout')],
+		cardsAsset: [full('cardTopAssets'), full('cardSlots')],
 		cardsEvent: [full('cardTopEvents')],
 		cardsSkill: [
 			full('cardTopSkills'),
@@ -252,7 +254,8 @@ function normalizeCampaignLogOnly(raw: unknown): Record<string, boolean> {
 
 /** Widget ids a stored layout may still name, with the id each one became. */
 const RENAMED_WIDGETS: Record<string, string> = {
-	investigatorRoster: 'investigatorUsage'
+	investigatorRoster: 'investigatorUsage',
+	cardLoadout: 'cardSlots'
 };
 
 /** Widgets no longer offered on a pane, with the one that took their place there. */

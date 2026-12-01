@@ -31,7 +31,7 @@ import {
 	MULTICLASS,
 	playerCardUsage,
 	classCardUsers,
-	loadout,
+	topBySlot,
 	ownedCanonCards,
 	pickRateFloor,
 	productItems,
@@ -695,7 +695,7 @@ describe('card views', () => {
 	});
 
 	it('groups the most-run assets by slot', () => {
-		const slots = loadout(rankedCards(cardStats, { type: 'asset' }), 4);
+		const slots = topBySlot(rankedCards(cardStats, { type: 'asset' }), 4);
 		expect(slots.map((s) => s.slot)).toEqual([Slot.Hand, Slot.Arcane, Slot.Ally]);
 		expect(slots[0].cards.map((r) => r.card.code)).toEqual(['01520', '01530']);
 	});
@@ -711,6 +711,14 @@ describe('card views', () => {
 			(i) => (i.iconCount ?? 0) > 0
 		);
 		expect(lit.map((i) => i.card.name)).toContain('Charisma');
+	});
+
+	it('narrows a ranking to the cards with a core printing, or to those without', () => {
+		const nonCore = rankedCards(cardStats, { core: false }).map((r) => r.card.name);
+		expect(nonCore).toEqual(['Rite of Seeking']);
+		expect(rankedCards(cardStats, { core: true }).map((r) => r.card.name)).not.toContain(
+			'Rite of Seeking'
+		);
 	});
 
 	it('ranks the investigators who ran the most cards of a class', () => {

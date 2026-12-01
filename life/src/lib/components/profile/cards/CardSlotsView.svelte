@@ -1,7 +1,8 @@
-<!-- @component The favourite asset of each slot, with the runners-up under it. -->
+<!-- @component The favourite asset of each slot, under the slot's icon, with the runners-up under it. -->
 <script lang="ts">
+	import { SlotIcon } from '@5argon/arkham-icon';
 	import { cardClasses } from '$lib/campaign/decks/card-identity';
-	import { cardLabel, type CardRank, type loadout } from '$lib/campaign/decks/card-views';
+	import { cardLabel, type CardRank, type topBySlot } from '$lib/campaign/decks/card-views';
 	import {
 		CardThumb,
 		COUNT_MUTED,
@@ -13,7 +14,7 @@
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	let { slots }: { slots: ReturnType<typeof loadout> } = $props();
+	let { slots }: { slots: ReturnType<typeof topBySlot> } = $props();
 
 	const tone = (r: CardRank) => classTone(cardClasses(r.card)[0]);
 </script>
@@ -27,7 +28,12 @@
 					<div class="flex items-center gap-3">
 						<CardThumb code={top.card.code} size="h-14 w-14" />
 						<div class="min-w-0">
-							<SectionLabel>{m.cards_slot({ slot: s.slot })}</SectionLabel>
+							<SectionLabel>
+								<span class="inline-flex items-center gap-1">
+									<span class="flex text-sm"><SlotIcon slot={s.slot} /></span>
+									{m.cards_slot({ slot: s.slot })}
+								</span>
+							</SectionLabel>
 							<p class="{tone(top).text} truncate leading-tight font-semibold">
 								{cardLabel(top.card)}
 							</p>

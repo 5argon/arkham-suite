@@ -25,6 +25,7 @@ import {
 	canonPlayerCards,
 	cardClasses,
 	cardPrintings,
+	hasCorePrinting,
 	PLAYER_CLASSES,
 	type PlayerCardType
 } from './card-identity';
@@ -51,6 +52,8 @@ export interface CardRank {
 export interface CardFilter {
 	cls?: string | null;
 	type?: PlayerCardType | null;
+	/** Only cards with a core set printing (true), only cards without one (false), or both. */
+	core?: boolean;
 }
 
 type CardStats = Record<CardCode, CardStat>;
@@ -63,6 +66,7 @@ export function rankedCards(cardStats: CardStats, filter: CardFilter = {}): Card
 		if (!card) continue;
 		if (filter.cls && !cardClasses(card).includes(filter.cls)) continue;
 		if (filter.type && card.cardType !== TYPE_OF[filter.type]) continue;
+		if (filter.core !== undefined && hasCorePrinting(card.code) !== filter.core) continue;
 		out.push({ card, stat });
 	}
 	return out;
@@ -201,7 +205,7 @@ export function pickRateFloor(lists: number): number {
 }
 
 /** Slot groups in display order; a two-handed asset is its own group. */
-const LOADOUT_SLOTS = [
+const SLOT_GROUPS = [
 	Slot.Hand,
 	Slot.HandX2,
 	Slot.Arcane,
@@ -211,14 +215,14 @@ const LOADOUT_SLOTS = [
 	Slot.Head,
 	Slot.Tarot
 ] as const;
-type LoadoutSlot = (typeof LOADOUT_SLOTS)[number];
+type SlotGroup = (typeof SLOT_GROUPS)[number];
 
 /** The most-run assets of each slot, slots nothing was run in left out. */
-export function loadout(
+export function topBySlot(
 	ranks: CardRank[],
 	perSlot: number
-): { slot: LoadoutSlot; cards: CardRank[] }[] {
-	return LOADOUT_SLOTS.flatMap((slot) => {
+): { slot: SlotGroup; cards: CardRank[] }[] {
+	return SLOT_GROUPS.flatMap((slot) => {
 		// `Arcane x2` assets sit with the other arcane ones.
 		const inSlot = ranks.filter((r) =>
 			(r.card.slots ?? []).some((s) => s === slot || (slot === Slot.Arcane && s === Slot.ArcaneX2))
