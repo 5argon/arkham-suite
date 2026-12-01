@@ -23,7 +23,7 @@
 
 {#snippet group(title: string, stats: StandaloneArchiveStat[], base: string)}
 	{#if stats.length}
-		<div class="mt-6">
+		<div class="mb-6">
 			<SectionSeparator {title} />
 			<div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
 				{#each stats as s (`${s.catalogueCode}.${s.scenario}`)}
@@ -41,7 +41,7 @@
 	{#snippet children(data, base)}
 		{@const all = data.standalones ?? []}
 		{#if all.length === 0}
-			<div class="mt-6"><WidgetEmpty>{m.standalones_index_empty()}</WidgetEmpty></div>
+			<div><WidgetEmpty>{m.standalones_index_empty()}</WidgetEmpty></div>
 		{:else}
 			{@const packs = all.filter((s) => s.source === 'pack')}
 			{@const fromCampaign = all.filter((s) => s.source === 'campaign')}

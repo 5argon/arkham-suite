@@ -5,21 +5,19 @@
 	import {
 		BorderedContainer,
 		Button,
+		FaIcon,
+		FaIconType,
 		HelpParagraph,
-		MarginFull,
-		UserDisplay
+		MarginFull
 	} from '@5argon/arkham-life-ui';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 	import NoDatabaseNotice from '$lib/components/NoDatabaseNotice.svelte';
 	import Spinner from '$lib/components/Spinner.svelte';
-	import { resolveCardSubpageSlug } from '$lib/campaign/profile/profile-card-subpages';
-	import { classDisplayName, resolveInvestigatorSlug } from '$lib/campaign/profile/profile-slugs';
-	import { campaignName } from '$lib/database/record-names';
-	import { cardByCode } from '$lib/card-data';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { setProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import { preloader } from '$lib/preload/preloader.svelte';
 	import type { ProfileScope } from '$lib/profile/profile-scope';
+	import { usePageToolbar } from '$lib/components/page-toolbar.svelte';
 
 	const { children }: { children: Snippet } = $props();
 
@@ -52,54 +50,40 @@
 		}
 	});
 
-	const header = $derived(payload?.subject ?? null);
-	const headerName = $derived(header?.name || m.common_unknown_profile());
-
-	const tail = $derived(
-		page.url.pathname
-			.slice(base.length)
-			.replace(/^\//, '')
-			.replace(/\/$/, '')
-			.split('/')
-			.filter(Boolean)
-	);
-	const crumbs = $derived.by((): { label: string; href: string }[] => {
-		const out: { label: string; href: string }[] = [];
-		const [section, slug] = tail;
-		if (section === 'campaigns') {
-			out.push({ label: m.framework_page_crumb_campaigns(), href: `${base}/campaigns` });
-			if (slug) out.push({ label: campaignName(slug), href: `${base}/campaigns/${slug}` });
-		} else if (section === 'cards') {
-			out.push({ label: m.framework_page_crumb_player_cards(), href: `${base}/cards` });
-			if (slug)
-				out.push({
-					label: resolveCardSubpageSlug(slug)?.name() ?? classDisplayName(slug),
-					href: `${base}/cards/${slug}`
-				});
-		} else if (section === 'investigators') {
-			out.push({ label: m.framework_page_crumb_investigators(), href: `${base}/investigators` });
-			if (slug)
-				out.push({
-					label: resolveInvestigatorSlug(slug)?.name ?? classDisplayName(slug),
-					href: `${base}/investigators/${slug}`
-				});
-		} else if (section === 'standalones') {
-			out.push({ label: m.framework_page_crumb_standalones(), href: `${base}/standalones` });
-			// standalones / (pack | campaign) / [campaign] / scenario
-			const scenarioId = tail[tail.length - 1];
-			if (tail.length > 1 && scenarioId && scenarioId !== 'pack' && scenarioId !== 'campaign') {
-				out.push({
-					label: payload?.standalones.find((s) => s.scenario === scenarioId)?.name ?? scenarioId,
-					href: page.url.pathname
-				});
-			}
-		}
-		return out;
-	});
+	const tail = $derived(page.url.pathname.slice(base.length).split('/').filter(Boolean));
 	const customizeHref = $derived(`${page.url.pathname.replace(/\/$/, '')}/customize`);
 	/** Every page but the standalones list. */
 	const isCustomizable = $derived(tail[0] !== 'standalones' || tail.length > 2);
+
+	// Tools act on the page rather than being part of it, so they sit in the title bar and the page
+	// looks the same as it does to anyone else.
+	usePageToolbar(tools);
+
+	const tool =
+		'flex items-center gap-1.5 rounded px-2 py-1 font-medium hover:bg-primary-400/20 dark:hover:bg-primary-800/40';
 </script>
+
+{#snippet tools()}
+	<a href="/p" class={tool}>← {m.framework_page_all_profiles()}</a>
+	<div class="flex items-center gap-2">
+		{#if !isReadOnly && databaseStore.profileStatus === 'updating'}
+			<span class="text-primary-500 flex items-center gap-1 text-xs">
+				<Spinner size="sm" />
+				{m.framework_page_updating()}
+			</span>
+		{/if}
+		{#if isReadOnly}
+			<span class="text-primary-500 dark:text-primary-400 px-2 text-xs"
+				>{m.framework_page_loaded_readonly()}</span
+			>
+		{:else if isCustomizable}
+			<a href={customizeHref} class="{tool} text-secondary-700 dark:text-secondary-300">
+				<FaIcon icon={FaIconType.Edit} />
+				{m.framework_page_customize_this_page()}
+			</a>
+		{/if}
+	</div>
+{/snippet}
 
 <MarginFull>
 	<DatabaseGate>
@@ -114,65 +98,7 @@
 				</div>
 			</BorderedContainer>
 		{:else}
-			{@render profile()}
+			{@render children()}
 		{/if}
 	</DatabaseGate>
 </MarginFull>
-
-{#snippet profile()}
-	<div
-		class="border-primary-200 dark:border-primary-700 mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b pb-3"
-	>
-		<nav class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
-			<a
-				href="/p"
-				class="text-primary-500 dark:text-primary-400 hover:text-black hover:underline dark:hover:text-white"
-				>← {m.framework_page_all_profiles()}</a
-			>
-			<span class="text-primary-300 dark:text-primary-600">|</span>
-			<a
-				href={base}
-				class="flex items-center font-semibold text-black hover:underline dark:text-white"
-			>
-				{#if header?.kind === 'group'}
-					<span>{headerName}</span>
-				{:else if header}
-					<UserDisplay
-						username={headerName}
-						card={header.iconCardCode ? (cardByCode(header.iconCardCode) ?? null) : null}
-						size="sm"
-					/>
-				{/if}
-			</a>
-			{#each crumbs as crumb, i (crumb.href)}
-				<span class="text-primary-400 opacity-60">/</span>
-				{#if i === crumbs.length - 1}
-					<span class="font-medium text-black dark:text-white">{crumb.label}</span>
-				{:else}
-					<a
-						class="text-primary-500 dark:text-primary-400 hover:text-black hover:underline dark:hover:text-white"
-						href={crumb.href}>{crumb.label}</a
-					>
-				{/if}
-			{/each}
-		</nav>
-		<div class="flex items-center gap-3">
-			{#if !isReadOnly && databaseStore.profileStatus === 'updating'}
-				<span class="text-primary-400 flex items-center gap-1 text-xs">
-					<Spinner size="sm" />
-					{m.framework_page_updating()}
-				</span>
-			{/if}
-			{#if isReadOnly}
-				<span class="text-primary-400 text-xs">{m.framework_page_loaded_readonly()}</span>
-			{:else if isCustomizable}
-				<a
-					class="text-secondary-600 dark:text-secondary-400 text-sm hover:underline"
-					href={customizeHref}>✎ {m.framework_page_customize_this_page()}</a
-				>
-			{/if}
-		</div>
-	</div>
-
-	{@render children()}
-{/snippet}

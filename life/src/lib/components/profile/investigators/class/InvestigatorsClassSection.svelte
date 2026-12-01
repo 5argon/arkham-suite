@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import { classDisplayName, resolveClassSlug } from '$lib/campaign/profile/profile-slugs';
 	import ProfileWidgets from '$lib/components/profile/_framework/ProfileWidgets.svelte';
+	import { investigatorsNav } from '$lib/components/profile/_framework/profile-nav';
 	import { ProfilePane } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -15,6 +16,7 @@
 	})}
 	deckDerived
 	unknown={cardClass ? null : m.investigators_class_unknown()}
+	nav={(_, base) => investigatorsNav(base)}
 >
 	{#snippet children(data)}
 		<ProfileWidgets

@@ -249,6 +249,10 @@ campaigns are listed in `profile-widgets.test.ts`.
   a dash for a missing value.
 - Give a passport a header card (`headerCards`): the scenario's enemy, ally or artifact. Encounter
   cards missing from `cards.json` (CoB) still have CDN art; pass `label` for their name.
+- A profile page is a `ProfilePane`. Links to the pages one step away go in its `nav` (drawn in the
+  navigation band with the breadcrumb, from `_framework/profile-nav.ts`), never as tiles in the body.
+  Tools that act on the page (customize, read-only notes, status) go to the title bar through
+  `usePageToolbar`, so the page itself looks the same to anyone who views it.
 - `{#each}` blocks are keyed.
 - No `$effect` watchers for derived state; seed `$state` and do work in handlers.
 - Comments describe the code as it is and only say what the code cannot: a game rule, a data quirk,

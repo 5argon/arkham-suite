@@ -15,6 +15,7 @@
 		requestPersistentStorage
 	} from '$lib/database/bootstrap';
 	import { saveStatus } from '$lib/database/save-status.svelte';
+	import { pageToolbar } from '$lib/components/page-toolbar.svelte';
 	import { preloader } from '$lib/preload/preloader.svelte';
 
 	import type { LayoutProps } from './$types';
@@ -87,6 +88,7 @@
 			user={userInfo}
 			{save}
 			{loading}
+			toolbar={pageToolbar.snippet ?? undefined}
 		/>
 
 		<Main>
