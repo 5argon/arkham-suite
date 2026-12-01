@@ -88,9 +88,12 @@
     }
   },
   "outcomes": {
-    "_notes": "Proposed by tools/outcomes.mjs. failed_to_stop_the_children_of_blood is left out: Blood Money R2 records it and still wins the campaign, while no resolution records it and loses.",
+    "_notes": "failed_to_stop_the_children_of_blood is a loss when the log is all there is: no resolution and every investigator killed record it and lose. Blood Money R2 also records it and wins the campaign; arkham.life reads that win from the recorded resolution.",
     "win": [
       "campaign_notes.stopped_the_children_of_blood"
+    ],
+    "loss": [
+      "campaign_notes.failed_to_stop_the_children_of_blood"
     ]
   },
   "scenarioResolutionOutcomes": {

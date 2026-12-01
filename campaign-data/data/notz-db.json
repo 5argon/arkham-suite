@@ -293,7 +293,8 @@
       "id": "lita_sacrificed",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "the_devourer_below"
+      "scenario": "the_devourer_below",
+      "outcome": "special"
     }
   ],
   "achievements": [

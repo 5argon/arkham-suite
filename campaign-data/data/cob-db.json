@@ -221,7 +221,8 @@
       "id": "failed_to_stop_the_children_of_blood",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "05_blood_money"
+      "scenario": "05_blood_money",
+      "outcome": "loss"
     },
     {
       "id": "stopped_the_children_of_blood",

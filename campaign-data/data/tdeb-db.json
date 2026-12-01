@@ -299,8 +299,7 @@
       "id": "bridge_was_destroyed",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "weaver_of_the_cosmos",
-      "outcome": "win"
+      "scenario": "weaver_of_the_cosmos"
     },
     {
       "id": "returned_to_reality",

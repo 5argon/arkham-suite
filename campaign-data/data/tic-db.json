@@ -827,8 +827,7 @@
       "id": "escaped_yhanthlei",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "into_the_maelstrom",
-      "outcome": "win"
+      "scenario": "into_the_maelstrom"
     },
     {
       "id": "flood_has_begun",

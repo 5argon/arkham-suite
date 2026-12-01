@@ -34,11 +34,10 @@
   },
   "code": "tdeb",
   "outcomes": {
-    "_notes": "weaver_of_the_cosmos resolutions (verified against the step graph): R3 returned_to_reality = win (the clean 'got home' — the better win) and R5 still_in_the_dreamlands = win (bittersweet — stopped the web but stuck); R1 bridge_was_destroyed = win (you destroyed Atlach-Nacha's web); no_resolution/R2 bridge_was_completed = loss (the web finished) and R4 never_escaped = loss (trapped). (Single-sided reading; the interconnected verdict is the epilogue matrix.)",
+    "_notes": "weaver_of_the_cosmos resolutions (verified against the step graph): R3 returned_to_reality = win (the clean 'got home' — the better win) and R5 still_in_the_dreamlands = win (bittersweet — stopped the web but stuck); R1 bridge_was_destroyed = win (you destroyed Atlach-Nacha's web); no_resolution/R2 bridge_was_completed = loss (the web finished) and R4 never_escaped = loss (trapped). (Single-sided reading; the interconnected verdict is the epilogue matrix.) Every R1 path records bridge_was_destroyed first and then exactly one of returned / still in the Dreamlands / never escaped, so bridge_was_destroyed is not an ending of its own and is not tagged.",
     "win": [
       "campaign_notes.returned_to_reality",
-      "campaign_notes.still_in_the_dreamlands",
-      "campaign_notes.bridge_was_destroyed"
+      "campaign_notes.still_in_the_dreamlands"
     ],
     "loss": [
       "campaign_notes.bridge_was_completed",

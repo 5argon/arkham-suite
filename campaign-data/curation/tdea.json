@@ -35,10 +35,9 @@
     }
   },
   "outcomes": {
-    "_notes": "where_the_gods_dwell resolutions (verified against the step graph): R3 dreamers_awoke = win (four-part 'win the campaign'); R1 escaped-the-grasp + R2 banished-Nyarlathotep = wins (banished = the superior win, you beat the villain); R4 stayed-in-the-Dreamlands-forever + R5 traveled-beneath-the-monastery = special (bittersweet, did not wake); no_resolution_defeated nyarlathoteps_invasion_has_begun = loss. (Single-sided reading; the interconnected verdict is the epilogue matrix.)",
+    "_notes": "where_the_gods_dwell resolutions (verified against the step graph): R3 dreamers_awoke = win (four-part 'win the campaign'); R1 escaped-the-grasp + R2 banished-Nyarlathotep = wins (banished = the superior win, you beat the villain); R4 stayed-in-the-Dreamlands-forever + R5 traveled-beneath-the-monastery = special (bittersweet, did not wake); no_resolution_defeated nyarlathoteps_invasion_has_begun = loss. (Single-sided reading; the interconnected verdict is the epilogue matrix.) Every R1/R2 path records escaped-the-grasp or banished first and then exactly one of awoke / stayed forever / traveled beneath, so escaped-the-grasp is not an ending of its own and is not tagged; banished stays tagged as the better win, and life ranks banished above awoke but below the two bittersweet fates.",
     "win": [
       "campaign_notes.dreamers_awoke",
-      "campaign_notes.dreamers_escaped_nyarlathoteps_grasp",
       "campaign_notes.dreamers_banished_nyarlathotep"
     ],
     "special": [
