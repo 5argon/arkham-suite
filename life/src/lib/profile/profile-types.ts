@@ -43,6 +43,8 @@ export interface ProfileCampaign {
 	difficulty: Difficulty;
 	/** Resolved from participants when set to auto; null when unknown. */
 	playerCount: number | null;
+	/** A one-player play where one person piloted several decks. */
+	multiHanded?: true;
 	finishDate: number | null;
 	startDate: number | null;
 	draft: boolean;
@@ -167,6 +169,12 @@ export interface DeckOptions {
 	deckSize?: number;
 }
 
+/** One set of deckbuilding choices and the decks built under it. */
+export interface DeckChoice {
+	options: DeckOptions;
+	decks: number;
+}
+
 /** One deck chain the subject played, from its investigator and its versions. */
 export interface DeckEntry {
 	id: string;
@@ -249,7 +257,14 @@ export interface DeckHistoryEntry extends DeckEntry {
 	/** The campaign's finish date, else its start date. */
 	date: number | null;
 	/** The campaign, when it is listed on the profile. */
-	campaign: { title: string; code: string; difficulty: string; playerCount: number | null } | null;
+	campaign: {
+		title: string;
+		code: string;
+		difficulty: string;
+		playerCount: number | null;
+		/** A one-player play where one person piloted several decks. */
+		multiHanded?: true;
+	} | null;
 	/** How the campaign ended; null when no ending is recorded or the play is not tracked. */
 	outcome: ClearState | null;
 	/** The difficulty of a play with an outcome. */
@@ -282,10 +297,15 @@ export interface InvestigatorCareer extends InvestigatorDecks, DeckSums {
 	lastPlayed: number | null;
 	killed: number;
 	insane: number;
-	/** The distinct deckbuilding choices played. */
-	options: DeckOptions[];
+	/** Each distinct set of deckbuilding choices played, with its decks. */
+	choices: DeckChoice[];
+	/** Decks built on a back that asks for a choice, with none recorded. */
+	unrecordedChoices: number;
 	/** Decks that used a parallel side. */
 	parallel: number;
+	/** Decks with the parallel front, and with the parallel back; a deck with both counts in each. */
+	parallelFront: number;
+	parallelBack: number;
 }
 
 /** What a set of decks adds up to: the whole career, one class or one investigator. */

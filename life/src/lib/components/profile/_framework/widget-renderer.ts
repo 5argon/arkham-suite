@@ -33,6 +33,8 @@ export interface WidgetRenderer {
 	props: (c: RenderContext) => object;
 	/** Overrides the catalogue label, e.g. to add a count. */
 	title?: (c: RenderContext) => string;
+	/** The widget has nothing to say on this page, so its slot is left out. */
+	skip?: (c: RenderContext) => boolean;
 }
 
 export function widget<P extends object>(

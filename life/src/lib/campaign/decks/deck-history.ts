@@ -8,9 +8,9 @@ import type {
 	CareerYear,
 	ClassCareer,
 	DeckCareer,
+	DeckChoice,
 	DeckEntry,
 	DeckHistoryEntry,
-	DeckOptions,
 	DeckSums,
 	InvestigatorCareer,
 	InvestigatorDecks,
@@ -20,7 +20,7 @@ import type {
 } from '$lib/profile/profile-types';
 import { bumpTally } from '../utils/tally';
 import { DECK_ARCHETYPES } from './archetypes';
-import { PLAYER_CLASSES } from './card-identity';
+import { PLAYER_CLASSES, deckBackAsksForChoice } from './card-identity';
 import { bump, topCounts } from './counts';
 import { sumDeckTotals } from './deck-totals';
 import { emptyPlayRecord } from './play-record';
@@ -89,7 +89,8 @@ function joinDecks(
 						title: c.title,
 						code: c.campaignCode,
 						difficulty: c.difficulty,
-						playerCount: c.playerCount
+						playerCount: c.playerCount,
+						...(c.multiHanded ? { multiHanded: true as const } : {})
 					}
 				: null,
 			outcome: outcome?.state ?? null,
@@ -132,18 +133,24 @@ function deckSums(decks: DeckHistoryEntry[]): DeckSums {
 	};
 }
 
-/** The distinct option sets of some decks, in a fixed order. */
-function distinctOptions(decks: DeckEntry[]): DeckOptions[] {
-	const byKey = new Map<string, DeckOptions>();
-	for (const d of decks)
-		if (d.options)
-			byKey.set(
-				[d.options.faction, d.options.factions?.join('/'), d.options.option, d.options.deckSize]
-					.map((x) => x ?? '')
-					.join('|'),
-				d.options
-			);
-	return [...byKey].sort((a, b) => a[0].localeCompare(b[0])).map(([, options]) => options);
+/** The distinct option sets of some decks with the decks of each, in a fixed order. */
+function deckChoices(decks: DeckEntry[]): DeckChoice[] {
+	const byKey = new Map<string, DeckChoice>();
+	for (const d of decks) {
+		if (!d.options) continue;
+		const key = [
+			d.options.faction,
+			d.options.factions?.join('/'),
+			d.options.option,
+			d.options.deckSize
+		]
+			.map((x) => x ?? '')
+			.join('|');
+		const choice = byKey.get(key);
+		if (choice) choice.decks++;
+		else byKey.set(key, { options: d.options, decks: 1 });
+	}
+	return [...byKey].sort((a, b) => a[0].localeCompare(b[0])).map(([, choice]) => choice);
 }
 
 function investigatorCareers(
@@ -169,8 +176,13 @@ function investigatorCareers(
 				lastPlayed: dates.length ? Math.max(...dates) : null,
 				killed: decks.filter((d) => d.fate === 'killed').length,
 				insane: decks.filter((d) => d.fate === 'insane').length,
-				options: distinctOptions(decks),
-				parallel: decks.filter((d) => d.parallel).length
+				choices: deckChoices(decks),
+				unrecordedChoices: decks.filter(
+					(d) => !d.options && deckBackAsksForChoice(code, d.parallel)
+				).length,
+				parallel: decks.filter((d) => d.parallel).length,
+				parallelFront: decks.filter((d) => d.parallel === 'front' || d.parallel === 'both').length,
+				parallelBack: decks.filter((d) => d.parallel === 'back' || d.parallel === 'both').length
 			};
 		})
 		.sort(

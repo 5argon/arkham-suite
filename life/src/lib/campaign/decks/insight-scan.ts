@@ -14,7 +14,7 @@ import type {
 	DeckTopEntry,
 	EligibilityInsight
 } from '$lib/profile/profile-types';
-import { canonInvestigator } from './card-identity';
+import { canonInvestigator, deckFrontCode } from './card-identity';
 import { canInclude, deckBuilder } from './deck-access';
 import type { DeckVersionSlots } from './deck-versions';
 
@@ -87,12 +87,16 @@ export function eligibilityAccumulator() {
 	}));
 	return {
 		add(
-			investigator: { investigatorCode: CardCode; alternateBackCode: CardCode | null },
+			investigator: {
+				investigatorCode: CardCode;
+				alternateFrontCode?: CardCode | null;
+				alternateBackCode: CardCode | null;
+			},
 			chain: ChainFootprint
 		): void {
 			const builder = deckBuilder(investigator, chain.meta);
 			if (!targets.length || !builder.investigator) return;
-			const inv = canonInvestigator(investigator.investigatorCode);
+			const inv = canonInvestigator(deckFrontCode(investigator));
 			for (const t of targets) {
 				if (!t.cards.some((cd) => canInclude(builder, cd))) continue;
 				t.canUse++;

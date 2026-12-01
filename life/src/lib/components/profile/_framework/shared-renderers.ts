@@ -61,7 +61,13 @@ import ChallengeAdvanced from '../standalones/side/ChallengeAdvanced.svelte';
 import ChallengeScore from '../standalones/side/ChallengeScore.svelte';
 import { standaloneText } from '../standalones/side/text';
 import type { Card } from '@5argon/arkham-kohaku';
-import { PLAYER_CLASSES, type PlayerCardType } from '$lib/campaign/decks/card-identity';
+import {
+	PLAYER_CLASSES,
+	hasDeckbuildingChoice,
+	investigatorName,
+	parallelPrinting,
+	type PlayerCardType
+} from '$lib/campaign/decks/card-identity';
 import {
 	basicWeaknessPool,
 	cardInsights,
@@ -116,7 +122,7 @@ import InvestigatorCareerView from '../investigators/InvestigatorCareerView.svel
 import ClassAffinityView from '../investigators/ClassAffinityView.svelte';
 import InvestigatorFatesView from '../investigators/InvestigatorFatesView.svelte';
 import InvestigatorMainsView from '../investigators/InvestigatorMainsView.svelte';
-import InvestigatorRosterView from '../investigators/InvestigatorRosterView.svelte';
+import InvestigatorUsageView from '../investigators/InvestigatorUsageView.svelte';
 import InvestigatorSkillsView from '../investigators/InvestigatorSkillsView.svelte';
 import InvestigatorTableView from '../investigators/InvestigatorTableView.svelte';
 import InvestigatorVersionsView from '../investigators/InvestigatorVersionsView.svelte';
@@ -541,7 +547,11 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	investigatorSkills: widget(InvestigatorSkillsView, (c) => ({
 		averages: statAverages(scopedCareers(c.payload, scopeOf(c)), rosterOf(c))
 	})),
-	investigatorRoster: widget(InvestigatorRosterView, (c) => ({ roster: rosterOf(c) })),
+	investigatorUsage: widget(InvestigatorUsageView, (c) => ({
+		ownedProducts: c.payload.settings.ownedProducts,
+		cls: scopeOf(c).cls,
+		careers: c.payload.investigatorCareers
+	})),
 	investigatorTable: widget(InvestigatorTableView, (c) => ({
 		careers: scopedCareers(c.payload, scopeOf(c))
 	})),
@@ -557,16 +567,25 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		figure: (p) => m.investigators_partners_campaigns({ count: p.decks }),
 		empty: m.investigators_partners_empty()
 	})),
-	investigatorVersions: widget(InvestigatorVersionsView, (c) => ({
-		careers: scopedCareers(c.payload, scopeOf(c))
-	})),
+	investigatorVersions: {
+		...widget(InvestigatorVersionsView, (c) => ({
+			careers: scopedCareers(c.payload, scopeOf(c)),
+			investigator: c.investigator
+		})),
+		// An investigator's page shows it only for one with a parallel or a deckbuilding choice.
+		skip: (c) =>
+			!!c.investigator &&
+			!parallelPrinting(c.investigator) &&
+			!hasDeckbuildingChoice(c.investigator) &&
+			!careerOf(c.payload, c.investigator)?.choices.length
+	},
 	investigatorHeader: widget(
 		InvestigatorHeaderView,
 		(c) => ({
 			card: cardByCode(c.investigator ?? '') ?? null,
 			career: careerOf(c.payload, c.investigator) ?? null
 		}),
-		(c) => cardByCode(c.investigator ?? '')?.name ?? c.def.label()
+		(c) => (c.investigator ? investigatorName(c.investigator) : c.def.label())
 	),
 	investigatorDecks: widget(InvestigatorDecksView, (c) => ({
 		listing: deckListing(scopedDecks(c.payload, scopeOf(c)))

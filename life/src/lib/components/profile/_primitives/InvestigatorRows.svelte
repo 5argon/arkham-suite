@@ -2,6 +2,7 @@
 <script lang="ts" generics="T extends { code: string }">
 	import type { Snippet } from 'svelte';
 	import { cardByCode } from '$lib/card-data';
+	import { investigatorName } from '$lib/campaign/decks/card-identity';
 	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
 	import { getProfileContext } from '../_framework/profile-context';
 	import { classTone } from './class-tone';
@@ -43,7 +44,7 @@
 						class="{classTone(card?.cardClass?.class1)
 							.text} block truncate text-sm font-semibold hover:underline"
 					>
-						{card?.name ?? item.code}
+						{investigatorName(item.code)}
 					</a>
 					{#if caption}
 						<p class="text-primary-500 truncate text-xs">{caption(item)}</p>

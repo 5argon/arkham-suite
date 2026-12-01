@@ -189,7 +189,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('investigatorCareer'),
 			full('classAffinity'),
 			full('investigatorMains'),
-			full('investigatorRoster'),
+			full('investigatorUsage'),
 			full('investigatorTable'),
 			full('investigatorYears'),
 			split('investigatorSkills', 'deckRecords'),
@@ -199,7 +199,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 		investigatorClassDetail: [
 			full('classAffinity'),
 			full('investigatorMains'),
-			full('investigatorRoster'),
+			full('investigatorUsage'),
 			full('investigatorTable'),
 			full('deckPlaystyle'),
 			split('deckShape', 'deckRecords'),
@@ -207,6 +207,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 		],
 		investigatorDetail: [
 			full('investigatorHeader'),
+			full('investigatorVersions'),
 			full('investigatorDecks'),
 			full('investigatorSpecialties'),
 			split('investigatorFavoriteCards', 'investigatorPurchases'),
@@ -266,7 +267,10 @@ function normalizeCampaignLogOnly(raw: unknown): Record<string, boolean> {
 }
 
 /** Widget ids a stored layout may still name, with the id each one became. */
-const RENAMED_WIDGETS: Record<string, string> = { cardCycles: 'cardProducts' };
+const RENAMED_WIDGETS: Record<string, string> = {
+	cardCycles: 'cardProducts',
+	investigatorRoster: 'investigatorUsage'
+};
 
 /** Widgets no longer offered on a pane, with the one that took their place there. */
 const REPLACED_ON_PANE: Partial<Record<SharedPaneId, Record<string, string>>> = {

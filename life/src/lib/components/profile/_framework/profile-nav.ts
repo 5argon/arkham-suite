@@ -1,4 +1,5 @@
 import { CardClass } from '@5argon/arkham-kohaku';
+import { investigatorName } from '$lib/campaign/decks/card-identity';
 import { CARD_SUBPAGES } from '$lib/campaign/profile/profile-card-subpages';
 import {
 	classDisplayName,
@@ -13,6 +14,12 @@ import { campaignName } from '$lib/database/record-names';
 import * as m from '$lib/paraglide/messages.js';
 import type { ProfilePayload } from '$lib/profile/profile-types';
 import { classTone } from '../_primitives/class-tone';
+
+/** The investigator a slug names, as the page shows them; undefined for a class slug. */
+function investigatorLabel(slug: string): string | undefined {
+	const card = resolveInvestigatorSlug(slug);
+	return card ? investigatorName(card.code) : undefined;
+}
 
 export interface Crumb {
 	label: string;
@@ -54,7 +61,7 @@ export function profileCrumbs(pathname: string, base: string, payload: ProfilePa
 		out.push({ label: m.framework_page_crumb_investigators(), href: `${base}/investigators` });
 		if (slug)
 			out.push({
-				label: resolveInvestigatorSlug(slug)?.name ?? classDisplayName(slug),
+				label: investigatorLabel(slug) ?? classDisplayName(slug),
 				href: `${base}/investigators/${slug}`
 			});
 	} else if (section === 'standalones') {

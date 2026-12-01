@@ -1,5 +1,13 @@
 /** The investigator roster and what the played ones have in common, for the Investigators pages. */
-import type { Card, CardCode, Product } from '@5argon/arkham-kohaku';
+import {
+	productChapterTwo,
+	productInvestigatorDeck,
+	productInvestigatorStarterDeck,
+	productOrdering,
+	type Card,
+	type CardCode,
+	type Product
+} from '@5argon/arkham-kohaku';
 import { cardByCode } from '$lib/card-data';
 import { isCardOwned } from '$lib/campaign/utils/ownership';
 import type { InvestigatorCareer, PlayRecord, ProfilePayload } from '$lib/profile/profile-types';
@@ -7,7 +15,9 @@ import {
 	PLAYER_CLASSES,
 	investigatorClass,
 	investigatorIdentities,
-	investigatorPrintings
+	investigatorName,
+	investigatorPrintings,
+	parallelPrinting
 } from './card-identity';
 import { cardInsights } from './card-views';
 import { emptyPlayRecord } from './play-record';
@@ -53,15 +63,139 @@ export function ownedInvestigatorRoster(
 /** How many of a roster the subject has played. */
 export const playedOf = (roster: RosterEntry[]): number => roster.filter((r) => r.decks > 0).length;
 
-/** A roster by class, in class order, classes without an investigator left out. */
-export function rosterByClass(
-	roster: RosterEntry[]
-): { cls: string; entries: RosterEntry[]; played: number }[] {
-	return PLAYER_CLASSES.flatMap((cls) => {
-		const entries = roster.filter((r) => r.cls === cls);
-		return entries.length ? [{ cls, entries, played: playedOf(entries) }] : [];
+/** The game's two chapters; Chapter 2 starts with the 2026 Core Set. */
+export type Chapter = 1 | 2;
+
+/** One portrait of the Investigator Usage widget. */
+export interface UsageEntry {
+	/** The printing shown: the investigator's own, or their parallel. */
+	code: CardCode;
+	/** The investigator the decks count under. */
+	canon: CardCode;
+	name: string;
+	cls: string;
+	/** A product, or one of the groups that stand for several (`STARTER_DECKS_GROUP`). */
+	group: string;
+	/** Of the product the investigator first came in. */
+	chapter: Chapter;
+	/** Decks counted here. */
+	decks: number;
+	/** A parallel portrait's decks with the parallel front, and with the parallel back; a deck
+	 *  with both counts in each. */
+	sides?: { front: number; back: number };
+}
+
+/** The five Investigator Starter Decks, one investigator each, as one product group. */
+export const STARTER_DECKS_GROUP = 'starterDecks';
+/** The Investigator Decks after the 2026 Core Set, as one product group. */
+export const INVESTIGATOR_DECKS_GROUP = 'investigatorDecks';
+
+function productGroupOf(product: Product): string {
+	if (productInvestigatorStarterDeck.includes(product)) return STARTER_DECKS_GROUP;
+	if (productInvestigatorDeck.includes(product)) return INVESTIGATOR_DECKS_GROUP;
+	return product;
+}
+
+const chapterOf = (product: Product): Chapter => (productChapterTwo.includes(product) ? 2 : 1);
+
+/** The roster as the Investigator Usage widget shows it. With `parallelApart`, an investigator with
+ *  a parallel printing gets a second portrait, right after their own and in the Parallel
+ *  Investigators product, for the decks that used a parallel side (front, back or both); their own
+ *  portrait keeps the rest. The parallel portrait shows when the parallel is owned or was played. */
+export function investigatorUsage(
+	ownedProducts: Product[] | null,
+	cls: string | null,
+	careers: InvestigatorCareer[],
+	parallelApart: boolean
+): UsageEntry[] {
+	const byCode = new Map(careers.map((c) => [c.code, c]));
+	return ownedInvestigatorRoster(ownedProducts, cls, careers).flatMap((r): UsageEntry[] => {
+		const career = byCode.get(r.card.code);
+		const own: UsageEntry = {
+			code: r.card.code,
+			canon: r.card.code,
+			name: investigatorName(r.card.code),
+			cls: r.cls,
+			group: productGroupOf(r.card.product),
+			chapter: chapterOf(r.card.product),
+			decks: r.decks
+		};
+		const parallel = parallelApart ? parallelPrinting(r.card.code) : undefined;
+		const parallelDecks = career?.parallel ?? 0;
+		if (!parallel || (!parallelDecks && !isCardOwned(parallel.product, ownedProducts)))
+			return [own];
+		return [
+			{ ...own, decks: r.decks - parallelDecks },
+			{
+				...own,
+				code: parallel.code,
+				// Every parallel came in the one Parallel Investigators product.
+				group: parallel.product,
+				chapter: chapterOf(parallel.product),
+				decks: parallelDecks,
+				sides: { front: career?.parallelFront ?? 0, back: career?.parallelBack ?? 0 }
+			}
+		];
 	});
 }
+
+/** Investigators sharing a class or a product, and how many of them were played. */
+export interface UsageGroup {
+	key: string;
+	entries: UsageEntry[];
+	played: number;
+}
+
+/** A chapter's groups; a chapter without an investigator is left out. */
+export interface UsageChapter {
+	chapter: Chapter;
+	groups: UsageGroup[];
+}
+
+function usageChapters(
+	entries: UsageEntry[],
+	keyOf: (e: UsageEntry) => string,
+	order: (key: string) => number
+): UsageChapter[] {
+	return ([1, 2] as const).flatMap((chapter): UsageChapter[] => {
+		const inChapter = entries.filter((e) => e.chapter === chapter);
+		const keys = [...new Set(inChapter.map(keyOf))].sort((a, b) => order(a) - order(b));
+		const groups = keys.map((key) => {
+			const of = inChapter.filter((e) => keyOf(e) === key);
+			return { key, entries: of, played: of.filter((e) => e.decks > 0).length };
+		});
+		return groups.length ? [{ chapter, groups }] : [];
+	});
+}
+
+const orderIn = (list: readonly string[], key: string): number => {
+	const i = list.indexOf(key);
+	return i < 0 ? list.length : i;
+};
+
+/** Usage by class within each chapter, in class order. */
+export const usageByClass = (entries: UsageEntry[]): UsageChapter[] =>
+	usageChapters(
+		entries,
+		(e) => e.cls,
+		(key) => orderIn(PLAYER_CLASSES, key)
+	);
+
+/** Usage by product within each chapter, in release order. */
+export const usageByProduct = (entries: UsageEntry[]): UsageChapter[] =>
+	usageChapters(
+		entries,
+		(e) => e.group,
+		(key) =>
+			orderIn(
+				productOrdering,
+				key === STARTER_DECKS_GROUP
+					? productInvestigatorStarterDeck[0]
+					: key === INVESTIGATOR_DECKS_GROUP
+						? productInvestigatorDeck[0]
+						: key
+			)
+	);
 
 const INVESTIGATOR_STATS = [
 	'willpower',

@@ -1,16 +1,20 @@
 /** One identity per card and per investigator across their printings, so a reprint never splits a
  *  count: Emergency Cache from the Core Set, the Revised Core Set and a starter deck is one card,
- *  and Roland Banks from any box, parallel or not, is one investigator. */
+ *  and Roland Banks from any box, parallel, novella or not, is one investigator. A Chapter 2
+ *  investigator who only shares a name with a Chapter 1 one (the 2026 Core Set's Daniela Reyes) is
+ *  an investigator of their own. */
 import {
 	card as cardUtils,
 	CardClass,
 	CardType,
 	Product,
+	productChapterTwo,
 	productCoreSets,
 	type Card,
 	type CardCode
 } from '@5argon/arkham-kohaku';
 import { cardByCode, getAllCards } from '$lib/card-data';
+import * as m from '$lib/paraglide/messages.js';
 
 /** The card classes, in display order. */
 export const PLAYER_CLASSES: readonly string[] = Object.values(CardClass);
@@ -115,15 +119,21 @@ export function canonPlayerCards(): Card[] {
 
 const isParallelCode = (code: CardCode): boolean => code.startsWith('90');
 
+/** Printed in a Chapter 2 product: the 2026 Core Set or an Investigator Deck. Such an investigator
+ *  is new even where a Chapter 1 one has the same name, while a novella or promo printing (or a
+ *  reprint, a parallel, a second class) repeats its investigator. */
+const isChapterTwo = (c: Card): boolean => productChapterTwo.includes(c.product);
+
 let _canonInvestigator: Map<CardCode, CardCode> | null = null;
 function canonInvestigatorMap(): Map<CardCode, CardCode> {
 	if (_canonInvestigator) return _canonInvestigator;
 	const byName = new Map<string, Card[]>();
 	for (const c of getAllCards()) {
 		if (c.cardType !== CardType.Investigator) continue;
-		const group = byName.get(c.name);
+		const key = `${c.name}|${isChapterTwo(c) ? 2 : 1}`;
+		const group = byName.get(key);
 		if (group) group.push(c);
-		else byName.set(c.name, [c]);
+		else byName.set(key, [c]);
 	}
 	_canonInvestigator = new Map();
 	for (const group of byName.values()) {
@@ -139,8 +149,8 @@ function canonInvestigatorMap(): Map<CardCode, CardCode> {
 	return _canonInvestigator;
 }
 
-/** The printing every version of an investigator (reprint, parallel, promo, second class) is
- *  counted under. */
+/** The printing every version of an investigator (reprint, parallel, novella or promo, second
+ *  class) is counted under. */
 export function canonInvestigator(code: CardCode): CardCode {
 	return canonInvestigatorMap().get(code) ?? code;
 }
@@ -168,6 +178,63 @@ export function investigatorPrintings(canon: CardCode): Card[] {
 	return getAllCards()
 		.filter((c) => c.cardType === CardType.Investigator && canonInvestigator(c.code) === canon)
 		.sort((a, b) => Number(b.code === canon) - Number(a.code === canon));
+}
+
+/** An investigator's parallel printing, if it has one. */
+export function parallelPrinting(canon: CardCode): Card | undefined {
+	return investigatorPrintings(canon).find((c) => isParallelCode(c.code));
+}
+
+/** The investigator card asks for a choice when building the deck: a class, an option, two classes
+ *  or a deck size. */
+const asksForChoice = (c: Card): boolean =>
+	(c.deckOptions ?? []).some((o) => o.factionSelect || o.optionSelect || o.deckSizeSelect);
+
+/** Some printing of the investigator asks for a deckbuilding choice. */
+export function hasDeckbuildingChoice(canon: CardCode): boolean {
+	return investigatorPrintings(canon).some(asksForChoice);
+}
+
+/** The back a deck was built on asks for a deckbuilding choice: the parallel back when the deck
+ *  used it, else the investigator's own (parallel Wendy Adams' does, hers doesn't). */
+export function deckBackAsksForChoice(
+	canon: CardCode,
+	parallel: 'front' | 'back' | 'both' | undefined
+): boolean {
+	const back =
+		parallel === 'back' || parallel === 'both' ? parallelPrinting(canon) : cardByCode(canon);
+	return !!back && asksForChoice(back);
+}
+
+/** A Chapter 2 investigator sharing a name with a Chapter 1 one. */
+export function isChapterTwoNamesake(canon: CardCode): boolean {
+	const card = cardByCode(canon);
+	return (
+		!!card &&
+		isChapterTwo(card) &&
+		investigatorIdentities().some((c) => c.name === card.name && c.code !== canon)
+	);
+}
+
+/** An investigator's name, marked "(Chapter 2)" for a Chapter 2 namesake. */
+export function investigatorName(code: CardCode): string {
+	const card = cardByCode(code);
+	if (!card) return code;
+	const canon = canonInvestigator(code);
+	return isChapterTwoNamesake(canon)
+		? m.investigators_name_chapter_two({ name: card.name })
+		: card.name;
+}
+
+/** The printing a deck played as its investigator: the front picked for it, unless that is a
+ *  parallel (a parallel counts as the investigator's own), so a deck built on the original Daniela
+ *  Reyes with the 2026 Core Set front plays the 2026 Daniela Reyes. */
+export function deckFrontCode(inv: {
+	investigatorCode: CardCode;
+	alternateFrontCode?: CardCode | null;
+}): CardCode {
+	const front = inv.alternateFrontCode;
+	return front && !isParallelCode(front) ? front : inv.investigatorCode;
 }
 
 /** Which side of a deck's investigator is the parallel printing. */

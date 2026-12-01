@@ -68,17 +68,18 @@
 	],
 	"investigators_stat_detail": "Your decks average {played}. Every investigator averages {roster}.",
 	"investigators_stat_note": "Averaged over your decks. The second figure is the gap to the average investigator.",
-	"investigators_roster_played": [
-		{
-			"declarations": ["input count", "input name", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "{name}: {count} deck",
-				"countPlural=other": "{name}: {count} decks"
-			}
-		}
-	],
-	"investigators_roster_unplayed": "{name}: not played yet",
+	"investigators_usage_group_by": "Group by",
+	"investigators_usage_by_class": "Class",
+	"investigators_usage_by_product": "Product",
+	"investigators_usage_parallel_apart": "Count parallel investigators apart",
+	"investigators_usage_chapter_one": "Chapter 1",
+	"investigators_usage_chapter_two": "Chapter 2",
+	"investigators_usage_starter_decks": "Investigator Starter Decks",
+	"investigators_usage_investigator_decks": "Investigator Decks",
+	"investigators_name_chapter_two": "{name} (Chapter 2)",
+	"investigators_usage_parallel_group": "Parallel Investigators",
+	"investigators_usage_sides_badge": "{front} · {back}",
+	"investigators_usage_unplayed": "Not played yet",
 	"investigators_sort_by": "Sort by",
 	"investigators_sort_decks": "Decks",
 	"investigators_sort_wins": "Wins",
@@ -113,8 +114,15 @@
 		}
 	],
 	"investigators_partners_empty": "No other investigators at the table yet.",
-	"investigators_versions_parallel": "Parallel ×{count}",
+	"investigators_versions_parallel_sides": "Parallel front ×{front} · back ×{back}",
+	"investigators_versions_choice": "{label} ×{count}",
 	"investigators_versions_empty": "No deckbuilding options or parallel sides played yet.",
+	"investigators_versions_sides_heading": "Sides played",
+	"investigators_versions_original": "Original",
+	"investigators_versions_parallel_front": "Parallel front",
+	"investigators_versions_parallel_back": "Parallel back",
+	"investigators_versions_choices_heading": "Deckbuilding choices",
+	"investigators_versions_no_choice": "No choice recorded",
 	"investigators_header_vitals": "{health} health · {sanity} sanity",
 	"investigators_header_played_on": "Played on {date}",
 	"investigators_header_played_between": "First played {first} · last played {last}",

@@ -54,11 +54,16 @@
 			: null
 	);
 
-	/** "Campaign categories only" drops deck-derived widgets and collapses rows that empty out. */
+	/** Leaves out a widget whose renderer skips this page and, under "Campaign categories only",
+	 *  the deck-derived widgets; a split row that loses one half becomes full, an empty one goes. */
 	const visibleRows = $derived.by((): ProfileRow[] => {
-		if (!settings.campaignCategoriesOnly) return rows;
-		const keep = (slot: WidgetSlot | null) =>
-			slot && !isDeckCategoryWidget(slot.id) ? slot : null;
+		const keep = (slot: WidgetSlot | null): WidgetSlot | null => {
+			if (!slot) return null;
+			if (settings.campaignCategoriesOnly && isDeckCategoryWidget(slot.id)) return null;
+			const def = WIDGET_BY_ID[slot.id];
+			const skip = WIDGET_RENDERERS[slot.id]?.skip;
+			return def && skip?.(context(slot, def)) ? null : slot;
+		};
 		return rows.flatMap((row): ProfileRow[] => {
 			if (row.kind === 'full') {
 				const slot = keep(row.slot);

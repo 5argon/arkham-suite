@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { safeMarkup } from '$lib/profile/markup';
 	import type { Card } from '@5argon/arkham-kohaku';
+	import { investigatorName } from '$lib/campaign/decks/card-identity';
 	import { SKILL_STATS, statLine } from '$lib/campaign/decks/investigator-views';
 	import { winRate } from '$lib/campaign/decks/play-record';
 	import { formatFinishDate } from '$lib/campaign/utils/format-date';
@@ -29,7 +30,7 @@
 			<div class="flex items-center gap-4">
 				<InvestigatorPortrait code={card.code} size="h-24 w-24 @2xl:h-28 @2xl:w-28" />
 				<div class="min-w-0">
-					<p class="{tone.text} text-2xl leading-tight font-bold">{card.name}</p>
+					<p class="{tone.text} text-2xl leading-tight font-bold">{investigatorName(card.code)}</p>
 					{#if card.subname}
 						<p class="text-primary-600 dark:text-primary-300 text-sm">{card.subname}</p>
 					{/if}

@@ -488,13 +488,13 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		}
 	),
 	def(
-		'investigatorRoster',
-		m.framework_label_investigator_roster,
-		INVESTIGATOR_PAGES,
+		'investigatorUsage',
+		m.framework_label_investigator_usage,
+		['home', ...INVESTIGATOR_PAGES],
 		'investigatorsHome',
 		{
 			...wide,
-			classLabel: m.framework_label_investigator_roster_class
+			classLabel: m.framework_label_investigator_usage_class
 		}
 	),
 	def(
@@ -532,7 +532,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	def(
 		'investigatorVersions',
 		m.framework_label_investigator_versions,
-		INVESTIGATOR_PAGES,
+		[...INVESTIGATOR_PAGES, 'investigatorDetail'],
 		'investigatorsHome',
 		{
 			classLabel: m.framework_label_investigator_versions_class

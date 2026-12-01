@@ -46,7 +46,7 @@ import type { StandaloneEntry } from '$lib/campaign/records/recorded-state';
 import { standaloneResolvedEntries } from '$lib/campaign/outcomes/standalone-logs';
 import { buildTraumaTally, attributeTraumaInvestigators } from '$lib/campaign/outcomes/trauma';
 import { buildBespoke } from '$lib/campaign/campaigns/registry';
-import { cardClasses } from '$lib/campaign/decks/card-identity';
+import { cardClasses, deckFrontCode } from '$lib/campaign/decks/card-identity';
 import { deckCareerAccumulator } from '$lib/campaign/decks/deck-career';
 import { buildDeckHistory } from '$lib/campaign/decks/deck-history';
 import { parseDeckVersions } from '$lib/campaign/decks/deck-versions';
@@ -170,8 +170,7 @@ function toLocalLogs(c: DocCampaign): LocalLog[] {
 function subjectInvestigators(c: DocCampaign, uids: Set<string> | null): CardCode[] {
 	const codes = new Set<CardCode>();
 	for (const deck of c.decks) {
-		if (deckInSubject(deck.ownerUid, uids))
-			codes.add(deck.investigator.investigatorCode as CardCode);
+		if (deckInSubject(deck.ownerUid, uids)) codes.add(deckFrontCode(deck.investigator) as CardCode);
 	}
 	return [...codes];
 }
@@ -258,8 +257,8 @@ function insertedSideStories(
 	return records.flatMap((host) => {
 		const log = getCampaignLog(host.campaignCode);
 		if (!log) return [];
-		const investigators = (host.campaignId ? decksById.get(host.campaignId) : undefined)?.map(
-			(d) => d.investigator.investigatorCode
+		const investigators = (host.campaignId ? decksById.get(host.campaignId) : undefined)?.map((d) =>
+			deckFrontCode(d.investigator)
 		);
 		return (host.standalones ?? [])
 			.filter((s) => sideStories.has(s.standalone))
@@ -332,16 +331,20 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 				tierTracked(c.difficulty, trackedTiers) &&
 				groupTracked(c.campaignCode, trackedGroups)
 		)
-		.map((c) => ({
-			id: c.id,
-			title: c.title,
-			campaignCode: c.campaignCode,
-			difficulty: c.difficulty,
-			playerCount: resolvePlayerCount(c.playerCount, c.participants.length),
-			finishDate: c.finishDate,
-			startDate: c.startDate,
-			draft: c.draft
-		}));
+		.map((c) => {
+			const playerCount = resolvePlayerCount(c.playerCount, c.participants.length);
+			return {
+				id: c.id,
+				title: c.title,
+				campaignCode: c.campaignCode,
+				difficulty: c.difficulty,
+				playerCount,
+				...(playerCount === 1 && c.multiHanded ? { multiHanded: true as const } : {}),
+				finishDate: c.finishDate,
+				startDate: c.startDate,
+				draft: c.draft
+			};
+		});
 
 	const calendar: CalendarEntry[] = [];
 	for (const c of doc.campaigns) {
@@ -467,7 +470,7 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 		if (campaignInvs.length) investigatorsByCampaign[c.id] = campaignInvs;
 		for (const deck of c.decks) {
 			if (!deckInSubject(deck.ownerUid, uids)) continue;
-			const inv = deck.investigator.investigatorCode;
+			const inv = deckFrontCode(deck.investigator);
 			const versions = parseDeckVersions(deck);
 			const chain = chainFootprint(versions, insightCodes, cantripGroups);
 			if (Object.keys(chain.insightSlots).length) {
@@ -492,7 +495,7 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 				versions,
 				tableInvestigators: c.decks
 					.filter((other) => other !== deck)
-					.map((other) => other.investigator.investigatorCode)
+					.map((other) => deckFrontCode(other.investigator))
 			});
 		}
 	}

@@ -11,12 +11,17 @@ import type {
 	InvestigatorDecks
 } from '$lib/profile/profile-types';
 import { insightRows } from '$lib/campaign/utils/card-filters';
+import { investigatorSlug, resolveInvestigatorSlug } from '$lib/campaign/profile/profile-slugs';
 import { DECK_ARCHETYPES, archetypesOf, buildableArchetypes } from './archetypes';
 import {
 	canonCardCode,
 	canonInvestigator,
+	deckBackAsksForChoice,
+	deckFrontCode,
 	hasCorePrinting,
-	investigatorIdentities
+	hasDeckbuildingChoice,
+	investigatorIdentities,
+	investigatorName
 } from './card-identity';
 import { CARD_ROLES, CARD_TAGS, CARD_THEMES, cardRoleIndices, cardTags } from './card-roles';
 import {
@@ -43,10 +48,13 @@ import { deckListing, deckRecordLines, deckShape, perList, roleShares } from './
 import {
 	classAffinities,
 	investigatorFates,
+	investigatorUsage,
 	ownedInvestigatorRoster,
 	playedOf,
-	rosterByClass,
-	statAverages
+	statAverages,
+	STARTER_DECKS_GROUP,
+	usageByClass,
+	usageByProduct
 } from './investigator-views';
 import { winRate } from './play-record';
 import { SPECIALTY_INVESTIGATORS } from './specialties';
@@ -67,11 +75,30 @@ describe('card identity', () => {
 		expect(canonCardCode('05186')).not.toBe(canonCardCode('05187')); // .45 Thompson (3), two classes
 	});
 
-	it('folds an investigator across reprints, parallels and second printings', () => {
+	it('folds an investigator across reprints, parallels, novellas and second printings', () => {
 		expect(canonInvestigator('01501')).toBe('01001'); // Revised Core Roland
 		expect(canonInvestigator('90024')).toBe('01001'); // parallel Roland
-		expect(canonInvestigator('12004')).toBe('05002'); // Joe Diamond, 2026 Core Set
+		expect(canonInvestigator('98004')).toBe('01001'); // novella Roland
+		expect(canonInvestigator('98010')).toBe('05001'); // promo Carolyn Fern, the Guardian one
 		expect(canonInvestigator('11008')).toBe('11007'); // Agatha Crane's other class
+	});
+
+	it('keeps a Chapter 2 namesake apart, with its own name and page', () => {
+		// The 2026 Core Set's and the Investigator Decks' versions only share a name.
+		for (const code of ['12001', '12004', '12007', '12010', '60151', '60251', '60451'])
+			expect(canonInvestigator(code)).toBe(code);
+		expect(investigatorName('12001')).toBe('Daniela Reyes (Chapter 2)');
+		expect(investigatorName('08001')).toBe('Daniela Reyes');
+		expect(investigatorSlug('12001')).toBe('12001');
+		expect(investigatorSlug('98010')).toBe('05001');
+		expect(resolveInvestigatorSlug('12001')?.code).toBe('12001');
+		expect(resolveInvestigatorSlug('01501')).toBeNull();
+	});
+
+	it("counts a deck as the investigator on its front, a parallel front as the investigator's own", () => {
+		expect(deckFrontCode({ investigatorCode: '08001', alternateFrontCode: '12001' })).toBe('12001');
+		expect(deckFrontCode({ investigatorCode: '01001', alternateFrontCode: '90024' })).toBe('01001');
+		expect(deckFrontCode({ investigatorCode: '01001', alternateFrontCode: null })).toBe('01001');
 	});
 
 	it('follows the printing a reprint duplicates, never a shared name', () => {
@@ -96,7 +123,7 @@ describe('card identity', () => {
 	});
 
 	it('lists each investigator once', () => {
-		const names = investigatorIdentities().map((c) => c.name);
+		const names = investigatorIdentities().map((c) => investigatorName(c.code));
 		expect(new Set(names).size).toBe(names.length);
 		expect(names).toContain('Roland Banks');
 	});
@@ -470,6 +497,83 @@ describe('deck history', () => {
 	});
 });
 
+describe('deckbuilding choices', () => {
+	it('asks for one only on a back that offers it', () => {
+		// Wendy Adams' own back has no choice; her parallel back asks for blessed or cursed.
+		expect(deckBackAsksForChoice('01005', undefined)).toBe(false);
+		expect(deckBackAsksForChoice('01005', 'front')).toBe(false);
+		expect(deckBackAsksForChoice('01005', 'back')).toBe(true);
+		expect(deckBackAsksForChoice('01005', 'both')).toBe(true);
+		// Carson Sinclair picks a class; Roland Banks picks nothing.
+		expect(deckBackAsksForChoice('09001', undefined)).toBe(true);
+		expect(deckBackAsksForChoice('01001', undefined)).toBe(false);
+		expect(hasDeckbuildingChoice('01005')).toBe(true);
+		expect(hasDeckbuildingChoice('01001')).toBe(false);
+	});
+});
+
+describe('investigator usage', () => {
+	const career = (
+		code: string,
+		cls: string,
+		decks: number,
+		more: Partial<InvestigatorCareer> = {}
+	) =>
+		({
+			code,
+			cls,
+			decks,
+			parallel: 0,
+			parallelFront: 0,
+			parallelBack: 0,
+			...more
+		}) as InvestigatorCareer;
+	// Roland: 5 decks, 3 with a parallel side (front only, back only, both).
+	const roland = career('01001', 'guardian', 5, { parallel: 3, parallelFront: 2, parallelBack: 2 });
+
+	it('counts promo, novella and reprint printings as the investigator', () => {
+		const codes = investigatorUsage(null, null, [], false).map((e) => e.code);
+		for (const reprint of ['98004', '98001', '98010', '99001', '01501', '90024'])
+			expect(codes).not.toContain(reprint);
+	});
+
+	it('gives a parallel its own portrait, right after the original, with its front and back decks', () => {
+		const entries = investigatorUsage(null, 'guardian', [roland], true);
+		const at = entries.findIndex((e) => e.code === '01001');
+		expect(entries[at]).toMatchObject({ decks: 2 });
+		expect(entries[at + 1]).toMatchObject({
+			code: '90024',
+			canon: '01001',
+			group: Product.ParallelInvestigators,
+			decks: 3,
+			sides: { front: 2, back: 2 }
+		});
+		expect(
+			investigatorUsage(null, 'guardian', [roland], false).find((e) => e.code === '01001')
+		).toMatchObject({ decks: 5 });
+	});
+
+	it('leaves out an unowned parallel nobody played', () => {
+		const owned = [Product.RevisedCoreSet];
+		expect(investigatorUsage(owned, null, [], true).some((e) => e.code === '90024')).toBe(false);
+		expect(investigatorUsage(owned, null, [roland], true).some((e) => e.code === '90024')).toBe(
+			true
+		);
+	});
+
+	it('groups by chapter, then by class or by product, the starter decks as one', () => {
+		const entries = investigatorUsage(null, null, [], false);
+		const byClass = usageByClass(entries);
+		expect(byClass.map((c) => c.chapter)).toEqual([1, 2]);
+		const [one] = usageByProduct(entries);
+		const keys = one.groups.map((g) => g.key);
+		expect(keys[0]).toBe(Product.CoreSet);
+		expect(one.groups.find((g) => g.key === STARTER_DECKS_GROUP)?.entries).toHaveLength(5);
+		expect(keys).toContain(Product.TheDunwichLegacyInvestigatorExpansion);
+		expect(keys).not.toContain(Product.RevisedCoreSet);
+	});
+});
+
 describe('owned products never leave a blank to fill', () => {
 	const owned = [Product.RevisedCoreSet];
 	const career = (code: string, cls: string) => ({ code, cls, decks: 1 }) as InvestigatorCareer;
@@ -488,10 +592,12 @@ describe('owned products never leave a blank to fill', () => {
 		expect(names(ownedInvestigatorRoster(owned, 'guardian', played))).toEqual(
 			expect.arrayContaining(['Roland Banks', 'Zoey Samaras'])
 		);
-		expect(rosterByClass(roster).find((g) => g.cls === 'guardian')).toMatchObject({ played: 1 });
+		const [chapterOne] = usageByClass(investigatorUsage(owned, null, played, false));
+		expect(chapterOne.groups.find((g) => g.key === 'guardian')).toMatchObject({ played: 1 });
 	});
 
 	it('owning everything lists every investigator', () => {
+		expect(investigatorUsage(null, null, [], false)).toHaveLength(investigatorIdentities().length);
 		expect(ownedInvestigatorRoster(null, null, []).length).toBeGreaterThan(
 			ownedInvestigatorRoster(owned, null, []).length
 		);

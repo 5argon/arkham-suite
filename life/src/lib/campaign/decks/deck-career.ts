@@ -18,6 +18,7 @@ import {
 	CARD_TYPES,
 	canonCardCode,
 	canonInvestigator,
+	deckFrontCode,
 	canonPlayerCards,
 	cardClasses,
 	investigatorClass,
@@ -200,7 +201,8 @@ export function deckCareerAccumulator() {
 
 	return {
 		add(d: DeckInput): void {
-			const raw = d.investigator.investigatorCode;
+			// The printing played: a picked non-parallel front decides the investigator.
+			const raw = deckFrontCode(d.investigator);
 			const investigator = canonInvestigator(raw);
 			const mine =
 				perInvestigator.get(investigator) ??
