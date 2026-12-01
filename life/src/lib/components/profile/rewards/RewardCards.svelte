@@ -1,5 +1,6 @@
-<!-- @component Campaign reward cards as full scans, unlocked ones lit and locked ones dimmed, each under its campaign's icon with the difficulties it was earned on and the date it was first earned. -->
+<!-- @component Campaign reward cards as full scans, unlocked ones lit and locked ones dimmed, each under its campaign's icon (hovering to the campaign's name) with the difficulties it was earned on and the date it was first earned. -->
 <script lang="ts">
+	import { getCampaignLog } from '@5argon/arkham-campaign-data';
 	import { ProductIcon } from '@5argon/arkham-icon';
 	import type { Card } from '@5argon/arkham-kohaku';
 	import type { RewardUnlock } from '$lib/campaign/rewards/rewards';
@@ -8,6 +9,7 @@
 	import { formatFinishDate } from '$lib/campaign/utils/format-date';
 	import { cardByCode } from '$lib/card-data';
 	import { campaignProduct } from '$lib/components/campaign/campaign-identity';
+	import { familyName, scenarioTitle } from '$lib/database/record-names';
 	import {
 		CardScanWall,
 		DifficultyCoin,
@@ -26,6 +28,12 @@
 		})
 	);
 
+	/** The campaign that grants a reward, or for a Scenario Pack's, its scenario. */
+	const sourceName = (r: RewardUnlock): string =>
+		r.catalogue === 'side'
+			? scenarioTitle(getCampaignLog(r.catalogue), r.scenario)
+			: familyName(r.catalogue);
+
 	const tip = new HoverTipState();
 </script>
 
@@ -34,7 +42,13 @@
 		{@const product =
 			t.reward.catalogue === 'side' ? null : campaignProduct(slugForFamily(t.reward.catalogue))}
 		<div class="mt-1.5 flex flex-wrap items-center justify-center gap-1.5 text-xs">
-			<span class="text-primary-600 dark:text-primary-300 flex text-base">
+			<span
+				role="img"
+				aria-label={sourceName(t.reward)}
+				class="text-primary-600 dark:text-primary-300 flex text-base"
+				onmouseenter={(e) => tip.showText(sourceName(t.reward), e)}
+				onmouseleave={tip.hide}
+			>
 				{#if product}
 					<ProductIcon {product} />
 				{:else}
