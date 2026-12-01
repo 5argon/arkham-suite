@@ -7,5 +7,5 @@
 </script>
 
 {#if reward}
-	<RewardCards rewards={[reward]} showWhere={false} />
+	<RewardCards rewards={[reward]} />
 {/if}
