@@ -1,6 +1,6 @@
-<!-- @component The band at the top of every profile page: who the profile is, where this page sits, and the pages one step away. Tinted apart from the widgets below. -->
+<!-- @component The band at the top of every profile page: who the profile is (a play group with its members), where this page sits, and the pages one step away. Tinted apart from the widgets below. -->
 <script lang="ts">
-	import { UserDisplay } from '@5argon/arkham-life-ui';
+	import { CardCircle, UserDisplay } from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
 	import CampaignSquare from '$lib/components/campaign/CampaignSquare.svelte';
 	import HoverTip from '../_primitives/HoverTip.svelte';
@@ -46,11 +46,14 @@
 		<li>
 			{#if crumbs.length}
 				<a href={base} class="{crumbLink} flex items-center font-semibold">
-					{@render identity()}
+					{@render identity(false)}
 				</a>
 			{:else}
-				<span aria-current="page" class="flex items-center px-1.5 py-0.5 font-semibold">
-					{@render identity()}
+				<span
+					aria-current="page"
+					class="flex items-center px-1.5 py-0.5 font-semibold text-black dark:text-white"
+				>
+					{@render identity(true)}
 				</span>
 			{/if}
 		</li>
@@ -136,9 +139,27 @@
 	<HoverTip {tip} />
 </nav>
 
-{#snippet identity()}
+<!-- A group's members follow its name: with their names on the group's home page, as avatars in
+     the breadcrumb of its other pages. -->
+{#snippet identity(home: boolean)}
 	{#if subject.kind === 'group'}
-		{name}
+		<span class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+			<span>{name}</span>
+			{#if subject.members.length}
+				<span class="flex flex-wrap items-center {home ? 'gap-x-3 gap-y-1' : 'gap-1'}">
+					{#each subject.members as member, i (i)}
+						{@const card = member.iconCardCode ? (cardByCode(member.iconCardCode) ?? null) : null}
+						{#if home}
+							<UserDisplay username={member.name} {card} size="sm" />
+						{:else if card}
+							<span title={member.name} class="flex"><CardCircle {card} size="xs" /></span>
+						{:else}
+							<span class="text-xs font-normal">{member.name}</span>
+						{/if}
+					{/each}
+				</span>
+			{/if}
+		</span>
 	{:else}
 		<UserDisplay
 			username={name}
