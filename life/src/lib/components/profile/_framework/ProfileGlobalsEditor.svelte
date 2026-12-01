@@ -1,4 +1,4 @@
-<!-- @component The account-wide profile settings on /settings: tracked tiers and groups, owned products, visibility and log-only switches. -->
+<!-- @component The account-wide profile settings on /settings: tracked tiers and groups, owned products, visibility and log-only switches. Each change goes to `onChange` as the full settings JSON. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { Checkbox, SectionSeparator, TextButton } from '@5argon/arkham-life-ui';
@@ -25,7 +25,14 @@
 	} from '$lib/campaign/profile/profile-settings';
 	import { untrack } from 'svelte';
 
-	let { initialSettings }: { initialSettings: ProfileSettings } = $props();
+	let {
+		initialSettings,
+		onChange
+	}: {
+		initialSettings: ProfileSettings;
+		/** Every change, as the full settings with the global switches replaced, in JSON. */
+		onChange: (json: string) => void;
+	} = $props();
 
 	const PRODUCT_GROUPS: { label: string; products: Product[] }[] = [
 		{ label: m.framework_product_group_core(), products: productCoreSets },
@@ -78,18 +85,21 @@
 		if (next.has(t)) next.delete(t);
 		else next.add(t);
 		trackedTiers = next;
+		changed();
 	}
 	function toggleCampaignGroup(g: CampaignGroup) {
 		const next = new Set(trackedCampaignGroups);
 		if (next.has(g)) next.delete(g);
 		else next.add(g);
 		trackedCampaignGroups = next;
+		changed();
 	}
 	function toggleOwned(p: Product) {
 		const next = new Set(owned);
 		if (next.has(p)) next.delete(p);
 		else next.add(p);
 		owned = next;
+		changed();
 	}
 	function setGroup(products: Product[], on: boolean) {
 		const next = new Set(owned);
@@ -98,12 +108,17 @@
 			else next.delete(p);
 		}
 		owned = next;
+		changed();
 	}
 	function productLabel(p: Product): string {
 		return stringUtils.productName(p, true);
 	}
 
-	const payload = $derived.by((): string => {
+	function changed() {
+		onChange(payload());
+	}
+
+	function payload(): string {
 		const ownAll = ALL_PRODUCTS.every((p) => owned.has(p));
 		const next: ProfileSettings = {
 			...initialSettings,
@@ -118,11 +133,6 @@
 			alwaysDefaultLayouts
 		};
 		return JSON.stringify(next);
-	});
-
-	/** The full settings with the global switches replaced, as JSON. */
-	export function currentPayload(): string {
-		return payload;
 	}
 </script>
 
@@ -144,6 +154,7 @@
 			small
 			label={m.framework_globals_hide_untracked_difficulty()}
 			bind:checked={hideExpert}
+			onChange={changed}
 		/>
 	</div>
 </div>
@@ -176,6 +187,7 @@
 		small
 		label={m.framework_globals_archive_hide_default()}
 		bind:checked={hideArchivesByDefault}
+		onChange={changed}
 	/>
 </div>
 
@@ -187,6 +199,7 @@
 		small
 		label={m.framework_globals_combine_return_to_toggle()}
 		bind:checked={combineReturnTo}
+		onChange={changed}
 	/>
 </div>
 
@@ -195,11 +208,17 @@
 	<SectionSeparator title={m.framework_globals_log_only_title()} />
 	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_log_only_description()}</p>
 	<div class="flex flex-col items-start gap-2">
-		<Checkbox small label={m.framework_globals_log_only_toggle()} bind:checked={logOnly} />
+		<Checkbox
+			small
+			label={m.framework_globals_log_only_toggle()}
+			bind:checked={logOnly}
+			onChange={changed}
+		/>
 		<Checkbox
 			small
 			label={m.framework_globals_campaign_only_toggle()}
 			bind:checked={campaignCategoriesOnly}
+			onChange={changed}
 		/>
 	</div>
 </div>
@@ -212,6 +231,7 @@
 		small
 		label={m.framework_globals_always_default_layouts()}
 		bind:checked={alwaysDefaultLayouts}
+		onChange={changed}
 	/>
 </div>
 

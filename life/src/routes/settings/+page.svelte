@@ -1,7 +1,6 @@
 <script lang="ts">
 	import {
 		BackButton,
-		Button,
 		MarginFull,
 		PageLead,
 		SectionSeparator,
@@ -18,14 +17,8 @@
 	const initialSettings = $derived(resolveProfileSettings(databaseStore.doc?.profileSettings));
 
 	const toast = getToastContext();
-	let editor = $state<{ currentPayload(): string }>();
-	// Remounts the editor after a reset so a later Save does not write its stale controls back.
+	// Remounts the editor after a reset so its controls show the defaults.
 	let editorNonce = $state(0);
-	function save() {
-		if (!editor) return;
-		databaseStore.setProfileSettings(editor.currentPayload());
-		toast.success(m.settings_saved());
-	}
 
 	/** The reset waiting for a yes. */
 	let pendingReset = $state<'pages' | 'all' | null>(null);
@@ -59,11 +52,11 @@
 
 	<DatabaseGate>
 		{#key editorNonce}
-			<ProfileGlobalsEditor bind:this={editor} {initialSettings} />
+			<ProfileGlobalsEditor
+				{initialSettings}
+				onChange={(json) => databaseStore.setProfileSettings(json)}
+			/>
 		{/key}
-		<div class="mt-6">
-			<Button highlighted label={m.settings_save_button()} onClick={save} />
-		</div>
 
 		<div class="mt-8">
 			<SectionSeparator title={m.settings_reset_title()} />
