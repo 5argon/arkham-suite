@@ -1,25 +1,17 @@
-<!-- @component A campaign's art filling its box: the wide banner, else the box art, else nothing. -->
+<!-- @component A campaign's box art filling its box, or nothing when the campaign has none. -->
 <script lang="ts">
-	import { campaignArtUrl, campaignBannerUrl } from './campaign-identity';
+	import { campaignArtUrl } from './campaign-identity';
 
-	let {
-		campaignCode,
-		banner = false
-	}: { campaignCode: string | null | undefined; banner?: boolean } = $props();
+	let { campaignCode }: { campaignCode: string | null | undefined } = $props();
 
-	// svelte-ignore state_referenced_locally
-	let stage = $state(banner ? 0 : 1);
-	const src = $derived(
-		!campaignCode
-			? null
-			: stage === 0
-				? campaignBannerUrl(campaignCode)
-				: stage === 1
-					? campaignArtUrl(campaignCode)
-					: null
-	);
+	let failed = $state(false);
 </script>
 
-{#if src}
-	<img {src} alt="" class="h-full w-full object-cover" onerror={() => stage++} />
+{#if campaignCode && !failed}
+	<img
+		src={campaignArtUrl(campaignCode)}
+		alt=""
+		class="h-full w-full object-cover"
+		onerror={() => (failed = true)}
+	/>
 {/if}

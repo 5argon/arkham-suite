@@ -50,11 +50,6 @@ export function campaignArtUrl(campaignCode: string): string {
 	return `/image/expansion/campaign/${campaignCode}.webp`;
 }
 
-/** The wide banner art; not every campaign has one, so fall back to {@link campaignArtUrl}. */
-export function campaignBannerUrl(campaignCode: string): string {
-	return `/image/expansion/campaign-background/${campaignCode}.webp`;
-}
-
 /** Background and text classes of the difficulty badge. */
 export const difficultyBadgeClass: Record<string, string> = {
 	easy: 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200',

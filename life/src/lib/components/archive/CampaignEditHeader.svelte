@@ -1,7 +1,7 @@
 <!--
 @component
 The top of a campaign's edit page, made to look like its Archived Campaign card so the player sees
-they opened the right one: the campaign's banner art, icon and colors, the title with the same
+they opened the right one: the campaign's box art, icon and colors, the title with the same
 badges, the campaign name and the dates. `actions` renders on the right.
 -->
 <script lang="ts">
@@ -43,7 +43,7 @@ badges, the campaign name and the dates. `actions` renders on the right.
 >
 	{#if record.campaignCode}
 		<div class="absolute inset-0">
-			<CampaignArt campaignCode={record.campaignCode} banner />
+			<CampaignArt campaignCode={record.campaignCode} />
 		</div>
 		<!-- Keeps the text readable over the art. -->
 		<div
