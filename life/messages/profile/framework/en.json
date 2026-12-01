@@ -282,12 +282,8 @@
 	"framework_label_card_class_users": "Who Runs These Cards",
 	"framework_label_card_class_users_class": "Who Runs {cls} Cards",
 	"framework_label_deck_icons": "Commit Icons",
-	"framework_label_deck_playstyle": "Playstyle",
-	"framework_label_deck_playstyle_class": "{cls} Playstyle",
 	"framework_label_deck_shape": "Average Deck",
 	"framework_label_deck_shape_class": "Average {cls} Deck",
-	"framework_label_deck_archetypes": "Deck Archetypes",
-	"framework_label_deck_archetypes_class": "{cls} Deck Archetypes",
 	"framework_label_deck_records": "Deck Records",
 	"framework_label_deck_records_class": "{cls} Deck Records",
 	"framework_label_investigator_career": "Investigator Career",
@@ -313,37 +309,6 @@
 	"framework_label_investigator_favorite_cards": "Favourite Cards",
 	"framework_label_investigator_purchases": "Most Bought with XP",
 	"framework_label_investigator_weaknesses": "Basic Weaknesses Drawn",
-	"framework_label_theme_cards": [
-		{
-			"declarations": ["input theme"],
-			"selectors": ["theme"],
-			"match": {
-				"theme=bless": "Bless Cards",
-				"theme=curse": "Curse Cards",
-				"theme=seal": "Seal Cards",
-				"theme=bonded": "Cards with Bonded Cards",
-				"theme=myriad": "Myriad Cards",
-				"theme=exile": "Exile Cards",
-				"theme=*": "{theme} Cards"
-			}
-		}
-	],
-	"framework_label_theme_cards_class": [
-		{
-			"declarations": ["input theme", "input cls"],
-			"selectors": ["theme"],
-			"match": {
-				"theme=bless": "Bless {cls} Cards",
-				"theme=curse": "Curse {cls} Cards",
-				"theme=seal": "Seal {cls} Cards",
-				"theme=bonded": "{cls} Cards with Bonded Cards",
-				"theme=myriad": "Myriad {cls} Cards",
-				"theme=exile": "Exile {cls} Cards",
-				"theme=*": "{theme} {cls} Cards"
-			}
-		}
-	],
 	"framework_label_class_affinity": "Class Affinity",
-	"framework_label_class_affinity_class": "{cls} Affinity",
-	"framework_label_investigator_specialties": "Specialties"
+	"framework_label_class_affinity_class": "{cls} Affinity"
 }

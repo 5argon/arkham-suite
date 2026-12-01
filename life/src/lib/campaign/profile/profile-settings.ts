@@ -126,9 +126,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('favoriteCard'),
 			full('cardStaples'),
 			full('cardLoadout'),
-			full('deckPlaystyle'),
 			split('cardTraits', 'deckShape'),
-			full('deckArchetypes'),
 			split('cardPurchases', 'cardCuts'),
 			split('cardPickRate', 'xpSpending'),
 			full('basicWeaknesses'),
@@ -177,12 +175,6 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('exceptionalCards'),
 			full('researchedCards'),
 			full('customizableCards'),
-			full('blessCards'),
-			full('curseCards'),
-			full('sealCards'),
-			full('bondedCards'),
-			full('myriadCards'),
-			full('exileCards'),
 			full('cardExiled')
 		],
 		cardsLevels: [split('xpSpending', 'cardPurchases'), full('level5Cards')],
@@ -202,19 +194,14 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('investigatorMains'),
 			full('investigatorUsage'),
 			full('investigatorTable'),
-			full('deckPlaystyle'),
-			split('deckShape', 'deckRecords'),
-			full('deckArchetypes')
+			split('deckShape', 'deckRecords')
 		],
 		investigatorDetail: [
 			full('investigatorHeader'),
 			full('investigatorVersions'),
 			full('investigatorDecks'),
-			full('investigatorSpecialties'),
 			split('investigatorFavoriteCards', 'investigatorPurchases'),
-			full('deckPlaystyle'),
 			split('deckShape', 'investigatorPartners'),
-			full('deckArchetypes'),
 			full('investigatorWeaknesses')
 		]
 	};

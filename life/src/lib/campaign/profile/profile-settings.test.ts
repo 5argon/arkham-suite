@@ -257,8 +257,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 				'permanentCards',
 				'exceptionalCards',
 				'researchedCards',
-				'customizableCards',
-				'blessCards'
+				'customizableCards'
 			])
 		);
 		expect(keywordsOffered).not.toContain('specialistCards');
@@ -290,12 +289,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 	it('an investigator page offers the investigator widgets, the home page does not', () => {
 		const detail = sharedWidgetsForPane('investigatorDetail').map((w) => w.id);
 		expect(detail).toEqual(
-			expect.arrayContaining([
-				'investigatorHeader',
-				'investigatorDecks',
-				'investigatorSpecialties',
-				'deckPlaystyle'
-			])
+			expect.arrayContaining(['investigatorHeader', 'investigatorDecks', 'deckShape'])
 		);
 		expect(sharedWidgetsForPane('investigatorsHome').map((w) => w.id)).not.toContain(
 			'investigatorHeader'

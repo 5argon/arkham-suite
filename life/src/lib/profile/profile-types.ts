@@ -141,8 +141,6 @@ export interface DeckTotals {
 	/** Player-card copies in the final lists (no permanents, weaknesses or signatures): the
 	 *  denominator of every share below. */
 	size: number;
-	/** Copies per play role, in `CARD_ROLES` order. A card with two roles counts under both. */
-	roles: number[];
 	/** Asset, event and skill copies. */
 	types: [number, number, number];
 	/** Copies by resource cost 0–5, the last bucket holding 5 and above; X-cost cards are left out. */
@@ -196,8 +194,6 @@ export interface DeckEntry {
 	xp: number;
 	/** Its final list's sums; `lists` is 0 for a deck recorded without a decklist. */
 	totals: DeckTotals;
-	/** Ids of the archetypes its final list meets. */
-	archetypes: string[];
 }
 
 /** How the subject's decks used one player card, keyed by its canonical printing. */
@@ -210,19 +206,6 @@ export interface CardStat {
 	cut: number;
 	/** Decks whose investigator could include it. */
 	eligible: number;
-}
-
-/** The cards behind one specialty of an investigator (specialties.ts): what makes their decks
- *  theirs. */
-export interface SpecialtyTally {
-	/** `splash`, `class`, `tome`, `cancel`, `firstDiscipline`… */
-	id: string;
-	/** The card class of a `class` specialty. */
-	cls?: string;
-	/** Decks with at least one such card. */
-	decks: number;
-	/** The cards, most decks first. */
-	cards: CardCount[];
 }
 
 /** What one investigator's decks ran, keyed by the canonical printing. */
@@ -239,8 +222,6 @@ export interface InvestigatorDecks {
 	/** Card class → cards of that class their decks ran, one per deck and card. A multi-class card
 	 *  counts under each of its classes. */
 	classCards: Record<string, number>;
-	/** Their specialties with a card to show, in the order they are written. */
-	specialties: SpecialtyTally[];
 }
 
 /** The outcome of a tracked campaign play. */
@@ -271,13 +252,6 @@ export interface DeckHistoryEntry extends DeckEntry {
 	tier: string | null;
 	/** The resolution killed or drove insane every investigator of the play. */
 	fate: 'killed' | 'insane' | null;
-}
-
-/** An archetype with the decks whose final list met it and up to three of their investigators. */
-export interface ArchetypeCount {
-	id: string;
-	decks: number;
-	investigators: CardCode[];
 }
 
 /** Campaigns finished with a deck: `plays` counts those with a recorded ending, `wins` the clears;
@@ -315,8 +289,6 @@ export interface DeckSums {
 	xp: number;
 	upgrades: number;
 	totals: DeckTotals;
-	/** Archetypes the lists met, most first. */
-	archetypes: ArchetypeCount[];
 }
 
 /** The subject's decks of one investigator class. */

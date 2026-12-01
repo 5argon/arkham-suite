@@ -4,7 +4,6 @@
 import type { CardCode } from '@5argon/arkham-kohaku';
 import type { TraumaEvent } from '$lib/campaign/outcomes/trauma';
 import type {
-	ArchetypeCount,
 	CareerYear,
 	ClassCareer,
 	DeckCareer,
@@ -19,7 +18,6 @@ import type {
 	ProfileCampaign
 } from '$lib/profile/profile-types';
 import { bumpTally } from '../utils/tally';
-import { DECK_ARCHETYPES } from './archetypes';
 import { PLAYER_CLASSES, deckBackAsksForChoice } from './card-identity';
 import { bump, topCounts } from './counts';
 import { sumDeckTotals } from './deck-totals';
@@ -107,29 +105,13 @@ function topInvestigators(decks: DeckEntry[], cap: number): CardCode[] {
 	return topCounts(counts, cap).map((x) => x.code);
 }
 
-/** The archetypes a set of decks met, most first (catalogue order on ties). */
-function archetypeCounts(decks: DeckEntry[]): ArchetypeCount[] {
-	const by = new Map<string, DeckEntry[]>();
-	for (const d of decks)
-		for (const id of d.archetypes) {
-			const list = by.get(id);
-			if (list) list.push(d);
-			else by.set(id, [d]);
-		}
-	const order = new Map(DECK_ARCHETYPES.map((a, i) => [a.id, i]));
-	return [...by]
-		.map(([id, list]) => ({ id, decks: list.length, investigators: topInvestigators(list, 3) }))
-		.sort((a, b) => b.decks - a.decks || (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0));
-}
-
 function deckSums(decks: DeckHistoryEntry[]): DeckSums {
 	return {
 		decks: decks.length,
 		record: recordOf(decks),
 		xp: decks.reduce((n, d) => n + d.xp, 0),
 		upgrades: decks.reduce((n, d) => n + d.upgrades, 0),
-		totals: sumDeckTotals(decks.map((d) => d.totals)),
-		archetypes: archetypeCounts(decks)
+		totals: sumDeckTotals(decks.map((d) => d.totals))
 	};
 }
 
@@ -167,7 +149,6 @@ function investigatorCareers(
 				weaknesses: [],
 				partners: [],
 				classCards: {},
-				specialties: [],
 				...ran.get(code),
 				code,
 				...deckSums(decks),

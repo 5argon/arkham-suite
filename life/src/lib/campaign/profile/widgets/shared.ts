@@ -34,9 +34,6 @@ const wide = { fullWidth: true };
 /** Sixes fill the two, three and six columns the cards lay out in. */
 const MAINS_COUNT: WidgetConfigOption[] = [{ kind: 'count', fallback: 6, choices: [6, 12, 18] }];
 
-/** Card themes with a widget of their own: every card of the theme, lit by use. */
-export const THEME_CARDS = ['bless', 'curse', 'seal', 'bonded', 'myriad', 'exile'] as const;
-
 export const SHARED_WIDGETS: WidgetDef[] = [
 	def('overview', m.framework_label_overview, ['campaignDetail'], 'campaignDetail'),
 	def(
@@ -285,18 +282,6 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 			classLabel: m.framework_label_customizable_cards_class
 		}
 	),
-	...THEME_CARDS.map((theme) =>
-		def(
-			`${theme}Cards`,
-			() => m.framework_label_theme_cards({ theme }),
-			[...CARD_PAGES, 'cardsKeywords'],
-			'cardsKeywords',
-			{
-				...wide,
-				classLabel: ({ cls }) => m.framework_label_theme_cards_class({ theme, cls })
-			}
-		)
-	),
 	// Specialist cards are all Neutral, so they default to the class page.
 	def('specialistCards', m.framework_label_specialist_cards, CARD_PAGES, 'cardClassDetail', wide),
 	def(
@@ -434,16 +419,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def('deckIcons', m.framework_label_deck_icons, ['cardsSkill', 'cardsHome'], 'cardsSkill'),
 
-	def('deckPlaystyle', m.framework_label_deck_playstyle, DECK_PAGES, 'cardsHome', {
-		...wide,
-		classLabel: m.framework_label_deck_playstyle_class
-	}),
 	def('deckShape', m.framework_label_deck_shape, DECK_PAGES, 'cardsHome', {
 		classLabel: m.framework_label_deck_shape_class
-	}),
-	def('deckArchetypes', m.framework_label_deck_archetypes, DECK_PAGES, 'cardsHome', {
-		...wide,
-		classLabel: m.framework_label_deck_archetypes_class
 	}),
 	def('deckRecords', m.framework_label_deck_records, INVESTIGATOR_PAGES, 'investigatorsHome', {
 		classLabel: m.framework_label_deck_records_class
@@ -557,13 +534,6 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	def(
 		'investigatorDecks',
 		m.framework_label_investigator_decks,
-		['investigatorDetail'],
-		'investigatorDetail',
-		wide
-	),
-	def(
-		'investigatorSpecialties',
-		m.framework_label_investigator_specialties,
 		['investigatorDetail'],
 		'investigatorDetail',
 		wide

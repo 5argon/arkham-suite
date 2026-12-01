@@ -15,7 +15,6 @@
 		"test:e2e": "playwright test",
 		"docs:sync": "node scripts/sync-doc-images.mjs",
 		"arkhamcards-export": "node scripts/arkhamcards-export.mjs",
-		"card-roles": "node scripts/card-roles.mjs",
 		"paraglide-compile": "npx @inlang/paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide"
 	},
 	"devDependencies": {

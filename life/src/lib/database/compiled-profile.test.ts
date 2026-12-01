@@ -233,7 +233,6 @@ function payload(): ProfilePayload {
 			upgrades: 0,
 			classes: [],
 			years: [],
-			archetypes: [],
 			record: {
 				plays: { total: 0, byTier: {} },
 				wins: { total: 0, byTier: {} },
@@ -243,7 +242,6 @@ function payload(): ProfilePayload {
 			totals: {
 				lists: 0,
 				size: 0,
-				roles: [],
 				types: [0, 0, 0],
 				costs: [],
 				costed: 0,

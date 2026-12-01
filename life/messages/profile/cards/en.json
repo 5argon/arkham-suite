@@ -164,78 +164,10 @@
 	"cards_class_users_splash": "{cls} · {decks}",
 	"decks_no_lists": "No decklists recorded yet.",
 	"decks_records_empty": "No deck to single out yet.",
-	"decks_archetype_detail": "{about} — {decks}: {names}",
 	"decks_shape_cost_or_more": "{cost}+",
 	"cards_keywords_level": "L{level}",
 	"cards_none_owned": "No owned player cards of this kind.",
 	"cards_weaknesses_none_owned": "No basic weaknesses owned.",
-	"decks_role": [
-		{
-			"declarations": ["input role"],
-			"selectors": ["role"],
-			"match": {
-				"role=fight": "Fight",
-				"role=clue": "Clues",
-				"role=evade": "Evade",
-				"role=move": "Movement",
-				"role=economy": "Resources",
-				"role=draw": "Card draw",
-				"role=survive": "Survival",
-				"role=control": "Mythos",
-				"role=support": "Support",
-				"role=*": "{role}"
-			}
-		}
-	],
-	"decks_role_about": [
-		{
-			"declarations": ["input role"],
-			"selectors": ["role"],
-			"match": {
-				"role=fight": "Cards that attack or deal damage",
-				"role=clue": "Cards that investigate or discover clues",
-				"role=evade": "Cards that evade or disengage",
-				"role=move": "Cards that move investigators or enemies",
-				"role=economy": "Cards that gain resources or cut costs",
-				"role=draw": "Cards that draw or search for cards",
-				"role=survive": "Cards that heal, soak or prevent damage and horror",
-				"role=control": "Cards that cancel treacheries, read the encounter deck or remove doom",
-				"role=support": "Cards that work for another investigator",
-				"role=*": "{role}"
-			}
-		}
-	],
-	"decks_playstyle_detail": [
-		{
-			"declarations": ["input copies", "input share", "local copiesPlural = copies: plural"],
-			"selectors": ["copiesPlural"],
-			"match": {
-				"copiesPlural=one": "{share} of the cards ({copies} copy)",
-				"copiesPlural=other": "{share} of the cards ({copies} copies)"
-			}
-		}
-	],
-	"decks_playstyle_detail_compared": "{share} of the cards. All your decks: {career}.",
-	"decks_playstyle_note": [
-		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "Share of the final list given to each role, over {count} decklist. A card can have several roles.",
-				"countPlural=other": "Share of the final list given to each role, over {count} decklists. A card can have several roles."
-			}
-		}
-	],
-	"decks_playstyle_note_compared": [
-		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "Over {count} decklist. The dashed outline is all your decks.",
-				"countPlural=other": "Over {count} decklists. The dashed outline is all your decks."
-			}
-		}
-	],
 	"decks_type": [
 		{
 			"declarations": ["input type"],
@@ -254,85 +186,6 @@
 	"decks_shape_types": "Card types per deck",
 	"decks_shape_curve": "Cards per deck by cost",
 	"decks_shape_curve_detail": "{count} cards per deck",
-	"decks_archetype": [
-		{
-			"declarations": ["input id"],
-			"selectors": ["id"],
-			"match": {
-				"id=firearms": "Firearms",
-				"id=melee": "Melee",
-				"id=spells": "Spells",
-				"id=tomes": "Tomes",
-				"id=allies": "Allies",
-				"id=tools": "Tools",
-				"id=relics": "Relics",
-				"id=tricks": "Tricks",
-				"id=science": "Science",
-				"id=bless": "Bless",
-				"id=curse": "Curse",
-				"id=seal": "Seal",
-				"id=doom": "Doom",
-				"id=oversucceed": "Succeed By",
-				"id=failure": "Fail Forward",
-				"id=recursion": "Recursion",
-				"id=bigMoney": "Big Money",
-				"id=lowMoney": "Dark Horse",
-				"id=bigHand": "Big Hand",
-				"id=topdeck": "Top of the Deck",
-				"id=parley": "Parley",
-				"id=exile": "Exile",
-				"id=customizable": "Customizable",
-				"id=events": "Event Heavy",
-				"id=skills": "Skill Heavy",
-				"id=*": "{id}"
-			}
-		}
-	],
-	"decks_archetype_about": [
-		{
-			"declarations": ["input id"],
-			"selectors": ["id"],
-			"match": {
-				"id=firearms": "4 or more Firearm cards",
-				"id=melee": "4 or more Melee cards",
-				"id=spells": "5 or more Spell assets",
-				"id=tomes": "4 or more Tome cards",
-				"id=allies": "7 or more Ally cards",
-				"id=tools": "6 or more Tool cards",
-				"id=relics": "4 or more Relic cards",
-				"id=tricks": "6 or more Trick cards",
-				"id=science": "4 or more Science cards",
-				"id=bless": "5 or more cards that use bless tokens",
-				"id=curse": "5 or more cards that use curse tokens",
-				"id=seal": "3 or more cards that seal tokens",
-				"id=doom": "4 or more cards that place doom",
-				"id=oversucceed": "6 or more cards that reward succeeding by a margin",
-				"id=failure": "6 or more cards that reward a failed test",
-				"id=recursion": "4 or more cards that use the discard pile",
-				"id=bigMoney": "4 or more cards that spend or count resources",
-				"id=lowMoney": "2 or more cards that reward having few resources",
-				"id=bigHand": "4 or more cards that count the cards in hand",
-				"id=topdeck": "5 or more cards that look at the top of a deck",
-				"id=parley": "4 or more Parley cards",
-				"id=exile": "3 or more cards that exile",
-				"id=customizable": "3 or more Customizable cards",
-				"id=events": "Half the deck or more is events",
-				"id=skills": "35% of the deck or more is skills",
-				"id=*": "{id}"
-			}
-		}
-	],
-	"decks_archetypes_note": [
-		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "Read from the final list of {count} deck. A deck can meet several.",
-				"countPlural=other": "Read from the final list of {count} decks. A deck can meet several."
-			}
-		}
-	],
-	"decks_archetypes_empty": "No archetype met yet.",
 	"decks_record": [
 		{
 			"declarations": ["input id"],

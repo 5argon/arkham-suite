@@ -211,18 +211,14 @@ These pages read decks, not logs. Their data is the deck career:
   plus what they played. Sums and averages over a set of decks come from `deck-totals.ts` and
   `deckShape()` (`deck-views.ts`); a record of plays from `play-record.ts`; a renderer reaches the
   investigator career it shows through `careerOf(c)`.
-- The bundled card data has no card text. Roles (fight, clue, …) and themes (bless, seal, cancel, …)
-  come from `life/scripts/card-roles.mjs`, which reads the full text in `cards-json/pack` and writes
-  `src/lib/data/card-roles.json`; `yarn card-roles` regenerates it. Read them with `cardTags` and
-  `cardRoleIndices` (`card-roles.ts`).
+- The bundled card data has no card text, and the profile has no text classifier. The owner removed
+  every widget built on one (play roles, deck archetypes, specialties, bless/curse/… theme cards) as
+  opinionated and unofficial; work from the card data's own fields (type, class, traits, slots,
+  level, keywords like `permanent` or `exceptional`) instead.
 - A widget narrows to its page through `scopeOf(c)` in `shared-renderers.ts`: every deck, a class
   (`classFilter`) or one investigator (`c.investigator`, on `/investigators/<name-slug>`). Slices come
   from `deck-views.ts` (`scopedSums`, `scopedCareers`, `scopedDecks`) and `card-views.ts`
   (`rankedCards`, `topBy`, `loadout`, `traitUsage`).
-- Deck archetypes are rules in `archetypes.ts` (a theme with a copy threshold, or a type share); an
-  investigator's specialties are rows in `specialties.ts` (`BY_INVESTIGATOR`), written from the
-  investigator's ability. Both need a title in `messages/profile/cards` or
-  `messages/profile/investigators` (`decks_archetype`, `investigators_specialty`).
 - The `bonded` theme tags the card a deck takes (the one a bonded card's `bonded_to` names), not
   the bonded card. Campaign dates reach deck-side numbers at assembly through `meta.playDates`, so a
   date edit never changes the cards segment.

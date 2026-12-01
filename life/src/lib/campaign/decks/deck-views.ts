@@ -10,7 +10,6 @@ import type {
 } from '$lib/profile/profile-types';
 import * as m from '$lib/paraglide/messages.js';
 import { CARD_TYPES, type PlayerCardType } from './card-identity';
-import { CARD_ROLES, type CardRole } from './card-roles';
 import { emptyDeckTotals } from './deck-totals';
 import { emptyPlayRecord } from './play-record';
 
@@ -27,8 +26,7 @@ const EMPTY_SUMS: DeckSums = {
 	record: emptyPlayRecord(),
 	xp: 0,
 	upgrades: 0,
-	totals: emptyDeckTotals(),
-	archetypes: []
+	totals: emptyDeckTotals()
 };
 
 /** One investigator's career; undefined when the subject never played them. */
@@ -58,21 +56,6 @@ export function scopedCareers(p: CareerData, scope: DeckScope): InvestigatorCare
 export function scopedDecks(p: CareerData, scope: DeckScope): DeckHistoryEntry[] {
 	if (scope.investigator) return p.deckHistory.filter((d) => d.investigator === scope.investigator);
 	return scope.cls ? p.deckHistory.filter((d) => d.cls === scope.cls) : p.deckHistory;
-}
-
-export interface RoleShare {
-	role: CardRole;
-	copies: number;
-	/** 0–1 of the lists' cards. */
-	share: number;
-}
-
-/** How much of the lists each play role takes, in `CARD_ROLES` order. */
-export function roleShares(totals: DeckTotals): RoleShare[] {
-	return CARD_ROLES.map((role, i) => {
-		const copies = totals.roles[i] ?? 0;
-		return { role, copies, share: totals.size ? copies / totals.size : 0 };
-	});
 }
 
 /** A sum per decklist, to one decimal; null without a list. */

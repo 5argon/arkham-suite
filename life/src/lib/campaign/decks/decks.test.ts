@@ -12,7 +12,6 @@ import type {
 } from '$lib/profile/profile-types';
 import { insightRows } from '$lib/campaign/utils/card-filters';
 import { investigatorSlug, resolveInvestigatorSlug } from '$lib/campaign/profile/profile-slugs';
-import { DECK_ARCHETYPES, archetypesOf, buildableArchetypes } from './archetypes';
 import {
 	canonCardCode,
 	canonInvestigator,
@@ -25,7 +24,6 @@ import {
 	investigatorIdentities,
 	investigatorName
 } from './card-identity';
-import { CARD_ROLES, CARD_TAGS, CARD_THEMES, cardRoleIndices, cardTags } from './card-roles';
 import {
 	basicWeaknessPool,
 	cardInsights,
@@ -49,7 +47,7 @@ import { deckCareerAccumulator, type DeckInput } from './deck-career';
 import { buildDeckHistory } from './deck-history';
 import { emptyDeckTotals } from './deck-totals';
 import { parseDeckVersions } from './deck-versions';
-import { deckListing, deckRecordLines, deckShape, perList, roleShares } from './deck-views';
+import { deckListing, deckRecordLines, deckShape, perList } from './deck-views';
 import {
 	classAffinities,
 	investigatorFates,
@@ -61,10 +59,7 @@ import {
 	usageByProduct
 } from './investigator-views';
 import { winRate } from './play-record';
-import { SPECIALTY_INVESTIGATORS } from './specialties';
 import { REWARD_CARDS_GROUP, STARTER_DECKS_GROUP } from './product-groups';
-
-const roles = (code: string) => cardRoleIndices(code).map((i) => CARD_ROLES[i]);
 
 describe('card identity', () => {
 	it('folds every printing of a card into one', () => {
@@ -131,46 +126,6 @@ describe('card identity', () => {
 		const names = investigatorIdentities().map((c) => investigatorName(c.code));
 		expect(new Set(names).size).toBe(names.length);
 		expect(names).toContain('Roland Banks');
-	});
-});
-
-describe('card roles', () => {
-	it('reads the roles of well-known cards', () => {
-		expect(roles('01020')).toContain('fight'); // Machete
-		expect(roles('01030')).toContain('clue'); // Magnifying Glass
-		expect(roles('01088')).toEqual(['economy']); // Emergency Cache
-		expect(roles('01065')).toContain('control'); // Ward of Protection
-		expect(roles('01019')).toContain('survive'); // First Aid
-	});
-
-	it('knows a reprint by the printing it duplicates', () => {
-		expect(roles('01520')).toEqual(roles('01020'));
-	});
-
-	it('the tag list matches the generated table', () => {
-		expect([...CARD_ROLES, ...CARD_THEMES]).toEqual([...CARD_TAGS]);
-	});
-
-	it('tags themes', () => {
-		expect(cardTags('01020').has('melee')).toBe(true);
-		expect(cardTags('02234').has('lowMoney')).toBe(true); // Dark Horse
-		// The card a deck takes, not the card bonded to it: Hallowed Mirror, not Soothing Melody.
-		expect(cardTags('05313').has('bonded')).toBe(true);
-		expect(cardTags('05314').has('bonded')).toBe(false);
-	});
-});
-
-describe('archetypes', () => {
-	it('every emblem is a known card', () => {
-		for (const a of DECK_ARCHETYPES) expect(cardByCode(a.emblem), a.id).toBeDefined();
-	});
-
-	it('meets a themed archetype at its copy threshold', () => {
-		const melee = (qty: number) => [{ code: '01020', qty, type: 'asset' as const }];
-		expect(archetypesOf(melee(2))).not.toContain('melee');
-		expect(archetypesOf([...melee(2), { code: '01086', qty: 2, type: 'asset' }])).toContain(
-			'melee'
-		);
 	});
 });
 
@@ -328,55 +283,6 @@ describe('the deck scan beyond one deck', () => {
 	});
 });
 
-describe('investigator specialties', () => {
-	const specialties = (input: DeckInput) => {
-		const acc = deckCareerAccumulator();
-		acc.add(input);
-		return acc.result().investigatorDecks[0].specialties;
-	};
-
-	it('are written for known investigators, by their canonical printing', () => {
-		for (const code of SPECIALTY_INVESTIGATORS) {
-			expect(cardByCode(code), code).toBeDefined();
-			expect(canonInvestigator(code), code).toBe(code);
-		}
-	});
-
-	it("a Dunwich investigator's off-class cards are their splash", () => {
-		// Zoey Samaras with Machete (Guardian) and Shrivelling (Mystic, one of her five).
-		const [splash] = specialties(deck('a', '02001', [{ slots: { '01020': 1, '01060': 1 } }]));
-		expect(splash).toMatchObject({ id: 'splash', decks: 1 });
-		expect(splash.cards).toEqual([{ code: canonCardCode('01060'), decks: 1 }]);
-	});
-
-	it("an investigator's second class is told by the card's class", () => {
-		// Roland Banks with Machete (Guardian) and Magnifying Glass (Seeker).
-		const found = specialties(deck('a', '01001', [{ slots: { '01020': 1, '01030': 1 } }]));
-		expect(found).toEqual([
-			{ id: 'class', cls: 'seeker', decks: 1, cards: [{ code: canonCardCode('01030'), decks: 1 }] }
-		]);
-	});
-
-	it("Lily Chen's starting Discipline is the first one her deck lists", () => {
-		const found = specialties(
-			deck('a', '08010', [
-				{ slots: {} },
-				{ slots: { '08013a': 1 } },
-				{ slots: { '08013a': 1, '08011a': 1 } }
-			])
-		);
-		expect(found.find((s) => s.id === 'firstDiscipline')?.cards).toEqual([
-			{ code: '08013a', decks: 1 }
-		]);
-		expect(
-			found
-				.find((s) => s.id === 'discipline')
-				?.cards.map((c) => c.code)
-				.sort()
-		).toEqual(['08011a', '08013a']);
-	});
-});
-
 describe('deck history', () => {
 	const entry = (id: string, inv: string, cls: string, xp = 0): DeckEntry => ({
 		id,
@@ -386,8 +292,7 @@ describe('deck history', () => {
 		name: id,
 		upgrades: 0,
 		xp,
-		totals: emptyDeckTotals(),
-		archetypes: id === 'a' ? ['melee'] : []
+		totals: emptyDeckTotals()
 	});
 	const ran: InvestigatorDecks[] = [
 		{
@@ -396,8 +301,7 @@ describe('deck history', () => {
 			bought: [],
 			weaknesses: [],
 			partners: [],
-			classCards: { guardian: 2 },
-			specialties: []
+			classCards: { guardian: 2 }
 		}
 	];
 	const history = buildDeckHistory({
@@ -454,7 +358,6 @@ describe('deck history', () => {
 		expect(roland.record.wins.total).toBe(1);
 		expect(winRate(roland.record)).toBe(50);
 		expect(roland.cards).toEqual([{ code: '01020', decks: 2 }]);
-		expect(roland.archetypes).toEqual([{ id: 'melee', decks: 1, investigators: ['01001'] }]);
 		expect(roland.classCards).toEqual({ guardian: 2 });
 		expect(new Date(roland.firstPlayed!).getUTCFullYear()).toBe(2022);
 	});
@@ -471,7 +374,6 @@ describe('deck history', () => {
 			[2022, 1, ['01001']],
 			[2023, 2, ['01002']]
 		]);
-		expect(c.archetypes).toEqual([{ id: 'melee', decks: 1, investigators: ['01001'] }]);
 		expect(winRate(history.investigatorCareers[1].record)).toBeNull();
 	});
 
@@ -731,18 +633,6 @@ describe('owned products never leave a blank to fill', () => {
 		expect(withDrawn).toHaveLength(pool.length + 1);
 	});
 
-	it('an archetype built from unowned cards is not offered', () => {
-		const core = buildableArchetypes(ownedCanonCards(owned, null));
-		expect(core.has('melee')).toBe(true);
-		expect(core.has('events')).toBe(true); // any collection can build it
-		expect(core.has('bless')).toBe(false); // bless tokens came with The Innsmouth Conspiracy
-		expect(
-			buildableArchetypes(
-				ownedCanonCards([Product.TheInnsmouthConspiracyInvestigatorExpansion], null)
-			).has('bless')
-		).toBe(true);
-	});
-
 	it('a card is owned when any printing is, and counted once', () => {
 		const oldCore = ownedCanonCards([Product.CoreSet], null);
 		// Emergency Cache, owned through the old Core Set, is its Revised Core Set printing.
@@ -901,7 +791,6 @@ describe('deck views', () => {
 		expect(shape.curve[5]).toEqual({ cost: 5, orMore: true, copies: 3 });
 		expect(shape.icons[3]).toEqual({ icon: 'agility', count: 20 });
 		expect(perList(5, emptyDeckTotals())).toBeNull();
-		expect(roleShares({ ...totals, roles: [30, 0, 0, 0, 0, 0, 0, 0, 0] })[0].share).toBe(0.5);
 	});
 
 	it('lists the decks of listed campaigns and counts the rest', () => {

@@ -10,10 +10,8 @@ import type {
 	DeckOptions,
 	DeckTotals,
 	InvestigatorDecks,
-	SpecialtyTally,
 	UsedOnceContext
 } from '$lib/profile/profile-types';
-import { archetypesOf, type ArchetypeSlot } from './archetypes';
 import {
 	CARD_TYPES,
 	canonCardCode,
@@ -25,12 +23,10 @@ import {
 	parallelSides,
 	playerCardType
 } from './card-identity';
-import { cardRoleIndices } from './card-roles';
 import { bump, topCounts } from './counts';
-import { canInclude, deckBuilder, isSplash } from './deck-access';
+import { canInclude, deckBuilder } from './deck-access';
 import { emptyDeckTotals } from './deck-totals';
 import { customizationTicks, type DeckVersionSlots } from './deck-versions';
-import { specialtiesOf, specialtyKey, type Specialty } from './specialties';
 
 /** The stand-in ArkhamDB lists before a random basic weakness is drawn. */
 const RANDOM_BASIC_WEAKNESS = '01000';
@@ -38,7 +34,6 @@ const RANDOM_BASIC_WEAKNESS = '01000';
 const INVESTIGATOR_CARDS = 12;
 const INVESTIGATOR_BOUGHT = 8;
 const INVESTIGATOR_PARTNERS = 6;
-const SPECIALTY_CARDS = 10;
 
 const isDeckCard = (c: Card): boolean => cardUtils.deckbuildingPlayerCardsFilter(c);
 
@@ -82,7 +77,6 @@ function listTotals(slots: Map<CardCode, number>): DeckTotals {
 		const c = cardByCode(code);
 		if (!c || !isDeckCard(c) || c.permanent) continue;
 		t.size += qty;
-		for (const role of cardRoleIndices(code)) t.roles[role] += qty;
 		const type = playerCardType(c);
 		if (type) t.types[CARD_TYPES.indexOf(type)] += qty;
 		if (typeof c.cost === 'number') {
@@ -98,16 +92,6 @@ function listTotals(slots: Map<CardCode, number>): DeckTotals {
 		t.icons[4] += (c.skillWild ?? 0) * qty;
 	}
 	return t;
-}
-
-/** A list's player cards as the archetype rules read them; permanents are not part of the deck's
- *  shape. */
-function archetypeSlots(slots: Map<CardCode, number>): ArchetypeSlot[] {
-	return [...slots].flatMap(([code, qty]) => {
-		const c = cardByCode(code);
-		const type = c && playerCardType(c);
-		return c && type && isDeckCard(c) && !c.permanent ? [{ code, qty, type }] : [];
-	});
 }
 
 /** The deckbuilding choices a deck's investigator was built under; null when it has none. */
@@ -146,12 +130,7 @@ export interface DeckInput {
 interface DeckAccess {
 	/** The canonical player cards it can include. */
 	eligible: CardCode[];
-	/** Those that fit only a limited slice of its options. */
-	splash: Set<CardCode>;
 }
-
-/** The cards outside an investigator's own classes that a limited option lets in. */
-const SPLASH: Specialty = { id: 'splash', match: () => true };
 
 /** Collects every deck of a subject; `result` is the deck part of the cards segment. */
 export function deckCareerAccumulator() {
@@ -173,7 +152,6 @@ export function deckCareerAccumulator() {
 			weaknesses: Map<CardCode, number>;
 			partners: Map<CardCode, number>;
 			classCards: Record<string, number>;
-			specialties: Map<string, { spec: Specialty; decks: number; cards: Map<CardCode, number> }>;
 		}
 	>();
 	/** Campaign → every investigator at a table with one of the subject's decks. */
@@ -190,10 +168,7 @@ export function deckCareerAccumulator() {
 		if (!access) {
 			const builder = deckBuilder(inv, meta);
 			const eligible = canonPlayerCards().filter((c) => canInclude(builder, c));
-			access = {
-				eligible: eligible.map((c) => c.code),
-				splash: new Set(eligible.filter((c) => isSplash(builder, c)).map((c) => c.code))
-			};
+			access = { eligible: eligible.map((c) => c.code) };
 			accessCache.set(key, access);
 		}
 		return access;
@@ -212,8 +187,7 @@ export function deckCareerAccumulator() {
 						bought: new Map(),
 						weaknesses: new Map(),
 						partners: new Map(),
-						classCards: {},
-						specialties: new Map()
+						classCards: {}
 					})
 					.get(investigator)!;
 			const table = new Set(d.tableInvestigators.map(canonInvestigator));
@@ -277,30 +251,6 @@ export function deckCareerAccumulator() {
 			const access = final ? deckAccess(d.investigator, final.meta) : null;
 			for (const code of access?.eligible ?? []) stat(code).eligible++;
 
-			const specialties = [
-				...specialtiesOf(investigator),
-				...(access?.splash.size ? [SPLASH] : [])
-			];
-			for (const spec of specialties) {
-				const matches = (code: CardCode): boolean => {
-					const c = cardByCode(code);
-					if (!c || c.weakness) return false;
-					if (spec === SPLASH) return isDeckCard(c) && !!access?.splash.has(code);
-					return (spec.signature || isDeckCard(c)) && spec.match(c);
-				};
-				// The deck's choice at creation is the first version with such a card.
-				const pool = spec.first
-					? (slots.map((s) => [...s.keys()].filter(matches)).find((codes) => codes.length) ?? [])
-					: [...everSeen].filter(matches);
-				if (!pool.length) continue;
-				const key = specialtyKey(spec);
-				const tally =
-					mine.specialties.get(key) ??
-					mine.specialties.set(key, { spec, decks: 0, cards: new Map() }).get(key)!;
-				tally.decks++;
-				for (const code of pool) bump(tally.cards, code);
-			}
-
 			const parallel = parallelSides(
 				d.investigator.alternateFrontCode,
 				d.investigator.alternateBackCode
@@ -317,8 +267,7 @@ export function deckCareerAccumulator() {
 				name: (final?.name ?? '').trim(),
 				upgrades: Math.max(0, versions.length - 1),
 				xp: chainXp(versions, slots),
-				totals: last ? listTotals(last) : emptyDeckTotals(),
-				archetypes: last ? archetypesOf(archetypeSlots(last)) : []
+				totals: last ? listTotals(last) : emptyDeckTotals()
 			});
 		},
 
@@ -359,13 +308,7 @@ export function deckCareerAccumulator() {
 					bought: topCounts(m.bought, INVESTIGATOR_BOUGHT),
 					weaknesses: topCounts(m.weaknesses),
 					partners: topCounts(m.partners, INVESTIGATOR_PARTNERS),
-					classCards: m.classCards,
-					specialties: [...m.specialties.values()].map((t): SpecialtyTally => ({
-						id: t.spec.id,
-						...(t.spec.cls ? { cls: t.spec.cls } : {}),
-						decks: t.decks,
-						cards: topCounts(t.cards, SPECIALTY_CARDS)
-					}))
+					classCards: m.classCards
 				})),
 				partners: topCounts(partnerCampaigns),
 				weaknessDraws: [...weaknessDraws]

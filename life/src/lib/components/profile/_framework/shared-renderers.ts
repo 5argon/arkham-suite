@@ -9,7 +9,6 @@ import { STANDALONE_RULES } from '$lib/campaign/standalones/rules-registry';
 import type { Challenge, ChallengeBlob } from '$lib/campaign/standalones/side/challenges';
 import { cardByCode } from '$lib/card-data';
 import { trackedTierList } from '$lib/campaign/records/tracking';
-import { buildableArchetypes } from '$lib/campaign/decks/archetypes';
 import {
 	insightRows,
 	isExceptional,
@@ -73,7 +72,6 @@ import {
 	cardInsights,
 	classCardUsers,
 	loadout,
-	ownedCanonCards,
 	ownedNonCoreRanks,
 	productItems,
 	productUsage,
@@ -89,7 +87,6 @@ import {
 	careerOf,
 	deckListing,
 	deckRecordLines,
-	roleShares,
 	scopedCareers,
 	scopedDecks,
 	scopedSums,
@@ -102,8 +99,6 @@ import {
 	playedOf,
 	statAverages
 } from '$lib/campaign/decks/investigator-views';
-import { cardTags } from '$lib/campaign/decks/card-roles';
-import { THEME_CARDS } from '$lib/campaign/profile/widgets/shared';
 import { CardCountList, InvestigatorRows, LitTileGrid } from '../_primitives';
 import CampaignCardsView from '../cards/CampaignCardsView.svelte';
 import CardClassUsersView from '../cards/CardClassUsersView.svelte';
@@ -114,9 +109,7 @@ import CardRankWallView from '../cards/CardRankWallView.svelte';
 import CardStaplesView from '../cards/CardStaplesView.svelte';
 import CardTraitsView from '../cards/CardTraitsView.svelte';
 import XpSpendingView from '../cards/XpSpendingView.svelte';
-import DeckArchetypesView from '../decks/DeckArchetypesView.svelte';
 import DeckIconsView from '../decks/DeckIconsView.svelte';
-import DeckPlaystyleView from '../decks/DeckPlaystyleView.svelte';
 import DeckRecordsView from '../decks/DeckRecordsView.svelte';
 import DeckShapeView from '../decks/DeckShapeView.svelte';
 import InvestigatorCareerView from '../investigators/InvestigatorCareerView.svelte';
@@ -130,7 +123,6 @@ import InvestigatorVersionsView from '../investigators/InvestigatorVersionsView.
 import InvestigatorYearsView from '../investigators/InvestigatorYearsView.svelte';
 import InvestigatorDecksView from '../investigators/detail/InvestigatorDecksView.svelte';
 import InvestigatorHeaderView from '../investigators/detail/InvestigatorHeaderView.svelte';
-import InvestigatorSpecialtiesView from '../investigators/detail/InvestigatorSpecialtiesView.svelte';
 
 /** How many rows the lists without a count option show. */
 const CLASS_USERS = 8;
@@ -201,13 +193,6 @@ const coreSetHistory = (product: Product, name: () => string) =>
 		coreName: name()
 	}));
 
-const themeWidgets = Object.fromEntries(
-	THEME_CARDS.map((theme) => [
-		`${theme}Cards`,
-		cardUtilization((card) => cardTags(card.code).has(theme))
-	])
-);
-
 const spotlightWidgets = Object.fromEntries(
 	Object.entries(SPOTLIGHT_WIDGETS).map(([id, w]) => [
 		id,
@@ -228,7 +213,6 @@ const scopeOf = (c: RenderContext): DeckScope => ({
 	cls: c.investigator ? null : (classOf(c) ?? null),
 	investigator: c.investigator
 });
-const isScoped = (c: RenderContext): boolean => !!scopeOf(c).cls || !!scopeOf(c).investigator;
 
 /** The investigator roster of the widget's page: owned or played, of the page's class. */
 const rosterOf = (c: RenderContext) =>
@@ -433,7 +417,6 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		specialistUsage: c.payload.specialistUsage
 	})),
 	...spotlightWidgets,
-	...themeWidgets,
 	charismaRelic: widget(CharismaRelicView, (c) => ({
 		cardUsage: c.payload.cardUsage,
 		insightDecks: c.payload.insightDecks,
@@ -503,25 +486,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	}),
 	deckIcons: widget(DeckIconsView, (c) => ({ totals: scopedSums(c.payload, scopeOf(c)).totals })),
 
-	deckPlaystyle: widget(DeckPlaystyleView, (c) => {
-		const totals = scopedSums(c.payload, scopeOf(c)).totals;
-		return {
-			shares: roleShares(totals),
-			reference: isScoped(c) ? roleShares(c.payload.deckCareer.totals) : null,
-			lists: totals.lists
-		};
-	}),
 	deckShape: widget(DeckShapeView, (c) => ({ totals: scopedSums(c.payload, scopeOf(c)).totals })),
-	deckArchetypes: widget(DeckArchetypesView, (c) => {
-		const sums = scopedSums(c.payload, scopeOf(c));
-		return {
-			archetypes: sums.archetypes,
-			lists: sums.totals.lists,
-			unmet: c.investigator
-				? null
-				: buildableArchetypes(ownedCanonCards(c.payload.settings.ownedProducts, null))
-		};
-	}),
 	// A deck is named only when its campaign is listed on the profile.
 	deckRecords: widget(DeckRecordsView, (c) => ({
 		lines: deckRecordLines(scopedDecks(c.payload, scopeOf(c)).filter((d) => d.campaign))
@@ -596,10 +561,6 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	investigatorDecks: widget(InvestigatorDecksView, (c) => ({
 		listing: deckListing(scopedDecks(c.payload, scopeOf(c)))
 	})),
-	investigatorSpecialties: widget(InvestigatorSpecialtiesView, (c) => {
-		const career = careerOf(c.payload, c.investigator);
-		return { specialties: career?.specialties ?? [], lists: career?.totals.lists ?? 0 };
-	}),
 	investigatorFavoriteCards: investigatorCards('cards', m.decks_no_lists),
 	investigatorPurchases: investigatorCards('bought', m.cards_purchases_empty),
 	investigatorWeaknesses: widget(LitTileGrid, (c) => {

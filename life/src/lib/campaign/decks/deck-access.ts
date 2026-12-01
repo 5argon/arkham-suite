@@ -38,20 +38,3 @@ export function deckBuilder(
 export function canInclude(builder: DeckBuilder, card: Card): boolean {
 	return !!builder.investigator && cardUtils.canUse(builder.investigator, builder.meta, card);
 }
-
-/** Whether the deck takes the card only through a limited option (the five off-class cards of a
- *  Dunwich investigator, a secondary class's ten): the first option it passes is one with a limit. */
-export function isSplash(builder: DeckBuilder, card: Card): boolean {
-	if (!builder.investigator) return false;
-	for (const option of builder.investigator.deckOptions ?? []) {
-		const result = cardUtils.doesCardQualifiedDeckOption(
-			builder.investigator,
-			card,
-			option,
-			builder.meta
-		);
-		if (result === 'pass') return option.limit !== undefined;
-		if (result === 'fail') return false;
-	}
-	return false;
-}
