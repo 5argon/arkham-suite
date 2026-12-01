@@ -79,12 +79,7 @@ function listTotals(slots: Map<CardCode, number>): DeckTotals {
 		t.size += qty;
 		const type = playerCardType(c);
 		if (type) t.types[CARD_TYPES.indexOf(type)] += qty;
-		if (typeof c.cost === 'number') {
-			t.costs[Math.min(c.cost, 5)] += qty;
-			t.costed += qty;
-			t.costSum += c.cost * qty;
-		}
-		t.levels[Math.min(c.xp ?? 0, 5)] += qty;
+		if (typeof c.cost === 'number') t.costs[Math.min(c.cost, 5)] += qty;
 		t.icons[0] += (c.skillWillpower ?? 0) * qty;
 		t.icons[1] += (c.skillIntellect ?? 0) * qty;
 		t.icons[2] += (c.skillCombat ?? 0) * qty;

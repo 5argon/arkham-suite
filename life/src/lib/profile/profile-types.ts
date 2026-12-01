@@ -145,12 +145,6 @@ export interface DeckTotals {
 	types: [number, number, number];
 	/** Copies by resource cost 0–5, the last bucket holding 5 and above; X-cost cards are left out. */
 	costs: number[];
-	/** Copies with a printed resource cost: the denominator of the average cost. */
-	costed: number;
-	/** The resource costs of those copies, added up. */
-	costSum: number;
-	/** Copies by card level 0–5. */
-	levels: number[];
 	/** Willpower, intellect, combat, agility and wild commit icons. */
 	icons: [number, number, number, number, number];
 }

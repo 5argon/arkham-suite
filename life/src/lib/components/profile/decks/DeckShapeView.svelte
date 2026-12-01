@@ -1,4 +1,4 @@
-<!-- @component The average final list: its size, its split into assets, events and skills, and its resource curve. -->
+<!-- @component The average final list: its split into assets, events and skills, and its resource curve. -->
 <script lang="ts">
 	import type { PlayerCardType } from '$lib/campaign/decks/card-identity';
 	import { deckShape } from '$lib/campaign/decks/deck-views';
@@ -7,7 +7,6 @@
 		ColumnChart,
 		SectionLabel,
 		ShareBar,
-		StatNumbers,
 		WidgetEmpty
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
@@ -24,15 +23,6 @@
 
 {#if totals.lists}
 	<div class="space-y-4">
-		<StatNumbers
-			rows={[
-				[
-					{ value: shape.size, label: m.decks_shape_cards() },
-					{ value: shape.cost.toFixed(1), label: m.decks_shape_cost() },
-					{ value: shape.levelled, label: m.decks_shape_levelled() }
-				]
-			]}
-		/>
 		<div>
 			<SectionLabel variant="heading" align="center">{m.decks_shape_types()}</SectionLabel>
 			<ShareBar

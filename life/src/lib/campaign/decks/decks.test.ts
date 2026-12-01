@@ -180,7 +180,7 @@ describe('deck career', () => {
 		expect(decks[0].totals.size).toBe(5);
 		expect(decks[0].totals.types).toEqual([3, 0, 2]);
 		// Machete costs 3, two Beat Cop (2) cost 4 each; Guts has no cost.
-		expect(decks[0].totals).toMatchObject({ costed: 3, costSum: 11 });
+		expect(decks[0].totals.costs).toEqual([0, 0, 0, 1, 2, 0]);
 	});
 
 	it('falls back to the growth of the list when ArkhamDB recorded no XP', () => {
@@ -765,14 +765,9 @@ describe('deck views', () => {
 			size: 60,
 			types: [30, 20, 10] as [number, number, number],
 			costs: [10, 10, 10, 10, 4, 6],
-			// The six copies in the last column cost 6 each.
-			costed: 50,
-			costSum: 10 + 20 + 30 + 16 + 36,
-			levels: [50, 4, 2, 2, 1, 1],
 			icons: [10, 20, 30, 40, 5] as [number, number, number, number, number]
 		};
 		const shape = deckShape(totals);
-		expect(shape).toMatchObject({ size: 30, cost: 2.2, levelled: 5 });
 		expect(shape.types.map((t) => t.copies)).toEqual([15, 10, 5]);
 		expect(shape.curve[5]).toEqual({ cost: 5, orMore: true, copies: 3 });
 		expect(shape.icons[3]).toEqual({ icon: 'agility', count: 20 });

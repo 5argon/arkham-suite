@@ -1,7 +1,6 @@
-<!-- @component Where the XP went: the total spent, the average per deck, and the purchases by card level. -->
+<!-- @component Where the XP went: the total spent and the purchases by card level. -->
 <script lang="ts">
 	import { purchasesByLevel, type CardRank } from '$lib/campaign/decks/card-views';
-	import { perList } from '$lib/campaign/decks/deck-views';
 	import type { DeckSums } from '$lib/profile/profile-types';
 	import {
 		ColumnChart,
@@ -18,15 +17,7 @@
 
 {#if sums.totals.lists}
 	<div class="space-y-4">
-		<StatNumbers
-			rows={[
-				[
-					{ value: sums.xp, label: m.investigators_career_xp() },
-					{ value: perList(sums.xp, sums.totals), label: m.cards_xp_per_deck() },
-					{ value: perList(sums.upgrades, sums.totals), label: m.cards_xp_upgrades_per_deck() }
-				]
-			]}
-		/>
+		<StatNumbers rows={[[{ value: sums.xp, label: m.investigators_career_xp() }]]} />
 		<div>
 			<SectionLabel variant="heading" align="center">{m.cards_xp_by_level()}</SectionLabel>
 			<ColumnChart

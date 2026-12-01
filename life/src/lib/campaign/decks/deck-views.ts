@@ -68,11 +68,6 @@ const COMMIT_ICONS = ['willpower', 'intellect', 'combat', 'agility', 'wild'] as 
 
 /** The average decklist: every figure is per list, to one decimal. */
 interface DeckShape {
-	size: number;
-	/** The average resource cost of a card with a printed cost. */
-	cost: number;
-	/** Cards above level 0. */
-	levelled: number;
 	types: { type: PlayerCardType; copies: number }[];
 	/** Copies at each resource cost; the last column holds that cost and above. */
 	curve: { cost: number; orMore: boolean; copies: number }[];
@@ -83,9 +78,6 @@ interface DeckShape {
 export function deckShape(totals: DeckTotals): DeckShape {
 	const average = (n: number) => perList(n, totals) ?? 0;
 	return {
-		size: average(totals.size),
-		cost: totals.costed ? Math.round((totals.costSum / totals.costed) * 10) / 10 : 0,
-		levelled: average(totals.levels.slice(1).reduce((n, c) => n + c, 0)),
 		types: CARD_TYPES.map((type, i) => ({ type, copies: average(totals.types[i]) })),
 		curve: totals.costs.map((copies, cost) => ({
 			cost,

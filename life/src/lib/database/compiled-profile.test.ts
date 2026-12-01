@@ -243,9 +243,6 @@ function payload(): ProfilePayload {
 				size: 0,
 				types: [0, 0, 0],
 				costs: [],
-				costed: 0,
-				costSum: 0,
-				levels: [],
 				icons: [0, 0, 0, 0, 0]
 			}
 		},

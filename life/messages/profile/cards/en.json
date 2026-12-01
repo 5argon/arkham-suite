@@ -102,8 +102,6 @@
 			}
 		}
 	],
-	"cards_xp_per_deck": "XP per deck",
-	"cards_xp_upgrades_per_deck": "Upgrades per deck",
 	"cards_xp_by_level": "Purchases by card level",
 	"cards_xp_by_level_detail": [
 		{
@@ -166,9 +164,6 @@
 			}
 		}
 	],
-	"decks_shape_cards": "Cards per deck",
-	"decks_shape_cost": "Average cost",
-	"decks_shape_levelled": "Levelled cards",
 	"decks_shape_types": "Card types per deck",
 	"decks_shape_curve": "Cards per deck by cost",
 	"decks_shape_curve_detail": "{count} cards per deck",
