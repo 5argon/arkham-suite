@@ -273,10 +273,32 @@ campaigns are listed in `profile-widgets.test.ts`.
 - Extra-tab choice labels mirror the ArkhamCards wording verbatim.
 - Leave work uncommitted for review.
 
+## Campaign Quirks guide
+
+`life/src/lib/docs/guide/campaign-quirks/en.md` (the "Campaign Quirks" tab at `/guides`) tells
+players what the log can't settle for each campaign and what an Extra answer adds. It grows with the
+campaign pages: whenever you build or change a campaign page and handle a quirk, append it to that
+campaign's `## <campaign-data name>` section in the same change (create the section if missing).
+A quirk is anything a player would need to know to get a correct profile:
+
+- a log entry that means two things, or a decision that leaves no entry (CoB's Blood Money R2);
+- an ending rule: two endings recorded together (`ENDING_PRECEDENCE`), a note that isn't an ending,
+  a kind that differs from what the text suggests;
+- an Extra question, and which widget it feeds;
+- something a widget reconstructs or infers (PtC's Doubt/Conviction chain, TSK's route from log
+  order), and what it can't know (a TSK Key stolen without a log entry);
+- something that needs a resolution entered to count.
+
+Write for players, in short plain sentences, and say what to enter. Return-to notes go in the
+original campaign's section. `src/lib/docs/campaign-quirks.test.ts` fails when a campaign with Extra
+questions, an ending order or an Extra-only ending has no section, so a new one forces a section;
+everything else relies on you adding it.
+
 ## Before finishing
 
 - `cd life && yarn paraglide-compile` if messages changed, then `yarn check` is at 0 errors.
 - `node ../node_modules/.bin/vitest run` passes.
+- Any quirk the change handles is in the Campaign Quirks guide.
 - The widget reads precomputed fields; no raw `<table>`, hand-rolled tooltip, ad-hoc card `<img>`,
   hand-rolled label or empty state.
 - Look at the widget at phone width (393px), not only for sideways scrolling: header rows that

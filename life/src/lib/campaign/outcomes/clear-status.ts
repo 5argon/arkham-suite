@@ -77,7 +77,7 @@ export interface PlayExtras {
 
 /** Finales where one path records several tagged endings, by base family: a play ends on the first
  *  of these it recorded. Every other play ends on its strongest tagged ending. */
-const ENDING_PRECEDENCE: Record<string, readonly string[]> = {
+export const ENDING_PRECEDENCE: Record<string, readonly string[]> = {
 	// Into the Maelstrom: the alignment's outcome is followed by Agent Harper's act card.
 	tic: [
 		'agent_harpers_mission_is_complete',
