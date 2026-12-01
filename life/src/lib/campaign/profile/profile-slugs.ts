@@ -2,7 +2,7 @@
  *  code (`tskc`); a class slug is its `CardClass` value. */
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import { Campaign, CardClass, type Card, type CardCode } from '@5argon/arkham-kohaku';
-import { investigatorIdentities } from '$lib/campaign/decks/card-identity';
+import { canonInvestigator, investigatorIdentities } from '$lib/campaign/decks/card-identity';
 import { u as stringUtils } from '@5argon/arkham-string';
 
 const FAMILY_TO_SLUG = new Map<string, string>();
@@ -53,38 +53,16 @@ export function playedFamiliesFrom(records: { family: string; plays: number }[])
 	return new Set(records.filter((r) => r.plays > 0).map((r) => r.family));
 }
 
-/** An investigator's URL slug, from the name: `roland-banks`, `skids-otoole`, `subject-5u-21`. */
-function slugOfName(name: string): string {
-	return name
-		.normalize('NFD')
-		.replace(/[\u0300-\u036f]/g, '')
-		.toLowerCase()
-		.replace(/['"’]/g, '')
-		.replace(/[^a-z0-9]+/g, '-')
-		.replace(/^-|-$/g, '');
-}
+let _investigatorByCode: Map<CardCode, Card> | null = null;
 
-let _investigatorBySlug: Map<string, Card> | null = null;
-let _slugByInvestigator: Map<CardCode, string> | null = null;
-function investigatorSlugs() {
-	if (!_investigatorBySlug || !_slugByInvestigator) {
-		_investigatorBySlug = new Map();
-		_slugByInvestigator = new Map();
-		for (const card of investigatorIdentities()) {
-			const slug = slugOfName(card.name);
-			_investigatorBySlug.set(slug, card);
-			_slugByInvestigator.set(card.code, slug);
-		}
-	}
-	return { bySlug: _investigatorBySlug, byCode: _slugByInvestigator };
-}
-
-/** The slug of an investigator's canonical printing. */
+/** An investigator's URL slug: their canonical printing's card code (`01001`, `12001`). */
 export function investigatorSlug(code: CardCode): string {
-	return investigatorSlugs().byCode.get(code) ?? code;
+	return canonInvestigator(code);
 }
 
-/** The investigator (canonical printing) behind a URL slug, or null. */
+/** The investigator behind a URL slug; null for any code that is not one investigator's canonical
+ *  printing. */
 export function resolveInvestigatorSlug(slug: string): Card | null {
-	return investigatorSlugs().bySlug.get(slug) ?? null;
+	_investigatorByCode ??= new Map(investigatorIdentities().map((c) => [c.code, c]));
+	return _investigatorByCode.get(slug) ?? null;
 }

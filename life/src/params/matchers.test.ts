@@ -32,12 +32,12 @@ describe('profile route matchers', () => {
 		expect(cardSection('customize')).toBe(false); // reserved literal child, not a section
 	});
 
-	it('investigatorSlug matches a name slug, never a class', () => {
-		expect(investigatorSlug('roland-banks')).toBe(true);
-		expect(investigatorSlug('subject-5u-21')).toBe(true);
+	it('investigatorSlug matches a card code, never a class', () => {
+		expect(investigatorSlug('01001')).toBe(true);
+		expect(investigatorSlug('10016a')).toBe(true);
 		expect(investigatorSlug('guardian')).toBe(false);
-		expect(investigatorSlug('Roland Banks')).toBe(false);
-		expect(investigatorSlug('roland--banks')).toBe(false);
+		expect(investigatorSlug('roland-banks')).toBe(false);
+		expect(investigatorSlug('0100')).toBe(false);
 	});
 
 	it('campaignSlug matches known campaign slugs only', () => {
