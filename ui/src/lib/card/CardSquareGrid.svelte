@@ -48,6 +48,11 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 		magnifiedAside?: Snippet<[Card]>;
 		/** Overlay each card's `iconCount` as a small badge (e.g. a usage count). */
 		showIconCount?: boolean;
+		/**
+		 * The groups flow on as one, with a thin bar where each next one starts, instead of a heading and
+		 * a box each.
+		 */
+		groupBars?: boolean;
 	}
 
 	const {
@@ -62,11 +67,24 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 		isCurrent,
 		cardFooter,
 		magnifiedAside,
-		showIconCount
+		showIconCount,
+		groupBars = false
 	}: Prop = $props();
 	const tooltip = createTooltipState<{ card: Card; quantity: number }>();
 	let magnifiedCard = $state<Card | null>(null);
 	let isModalShowing = $state(false);
+
+	const cardsOf = (group: RecursivelyGroupedCardItem): CardItem[] =>
+		group.items.flatMap((item) => (noMoreGroup(item) ? [item] : cardsOf(item)));
+	/** Every card in order, told whether it starts a group after the first. */
+	const flow = $derived(
+		groupBars
+			? groups
+					.map(cardsOf)
+					.filter((cards) => cards.length > 0)
+					.flatMap((cards, g) => cards.map((item, i) => ({ item, starts: g > 0 && i === 0 })))
+			: []
+	);
 
 	function handleCardClick(card: Card, item: CardItem) {
 		if (onClick) {
@@ -92,8 +110,15 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 	/>
 {/snippet}
 
-{#snippet cardRender(item: CardItem)}
-	<div class={showIconCount ? 'flex flex-col items-center' : undefined}>
+{#snippet cardRender(item: CardItem, starts: boolean = false)}
+	<div class={clsx('relative', showIconCount && 'flex flex-col items-center')}>
+		{#if starts}
+			<!-- In the gap before the card, so cards line up with or without it. -->
+			<span
+				aria-hidden="true"
+				class="bg-primary-400 dark:bg-primary-500 absolute inset-y-0 -left-[5px] w-0.5 rounded-full"
+			></span>
+		{/if}
 		{#if cardHref}
 			{@const current = isCurrent?.(item) ?? false}
 			<!-- eslint-disable svelte/no-navigation-without-resolve -->
@@ -214,11 +239,25 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 	{/if}
 {/snippet}
 
-<div class="space-y-4">
-	{#each groups as group, groupIndex (group.name + groupIndex)}
-		{@render renderGroup(group, 0, groups.length === 1)}
-	{/each}
-</div>
+{#if groupBars}
+	<BorderedContainer>
+		<div
+			class="flex flex-wrap gap-y-1 {groups.length > 1 ? 'gap-x-2' : 'gap-x-1'}{showIconCount
+				? ' -mb-2 lg:-mb-4'
+				: ''}"
+		>
+			{#each flow as { item, starts } (getCardItemKey(item))}
+				{@render cardRender(item, starts)}
+			{/each}
+		</div>
+	</BorderedContainer>
+{:else}
+	<div class="space-y-4">
+		{#each groups as group, groupIndex (group.name + groupIndex)}
+			{@render renderGroup(group, 0, groups.length === 1)}
+		{/each}
+	</div>
+{/if}
 
 <CardLineHoverTooltip
 	card={tooltip.data?.card}
