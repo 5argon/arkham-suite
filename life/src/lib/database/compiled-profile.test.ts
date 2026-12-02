@@ -225,7 +225,6 @@ function payload(): ProfilePayload {
 		investigatorCareers: [],
 		cardStats: {},
 		weaknessDraws: [],
-		exiled: [],
 		deckCareer: {
 			decks: 0,
 			xp: 0,
@@ -241,8 +240,6 @@ function payload(): ProfilePayload {
 			totals: {
 				lists: 0,
 				size: 0,
-				types: [0, 0, 0],
-				costs: [],
 				icons: [0, 0, 0, 0, 0]
 			}
 		},

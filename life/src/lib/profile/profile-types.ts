@@ -52,6 +52,8 @@ export interface ProfileCampaign {
 
 /** The one deck behind a card used exactly once. */
 export interface UsedOnceContext {
+	/** The player's uid; null when no one owns the deck. */
+	owner: string | null;
 	investigator: CardCode;
 	/** Null for a free deck. */
 	campaignId: string | null;
@@ -60,6 +62,8 @@ export interface UsedOnceContext {
 /** Where a card used in exactly one deck was used, keyed by the card's canonical printing. */
 export interface UsedOnceEntry {
 	investigator: CardCode;
+	/** In a group's profile, whose deck it was: an index into the subject's `members`. */
+	member?: number;
 	campaignId: string;
 	campaignCode: string;
 	campaignTitle: string;
@@ -70,6 +74,8 @@ export type UsedOnceMap = Record<CardCode, UsedOnceEntry>;
 
 /** A deck's copies of the cards the neutral-card insight widgets track (decks with none are omitted). */
 export interface InsightDeck {
+	/** The deck's id in `deckHistory`; unset for a deck the profile doesn't list. */
+	id?: string;
 	inv: CardCode;
 	/** Card code → most copies in any version: answers "ever used", not "had N at once". */
 	slots: Record<CardCode, number>;
@@ -85,7 +91,10 @@ export interface EligibilityInsight {
 	used: number;
 	/** Each `*Investigators` list holds up to three examples. */
 	usedInvestigators: CardCode[];
+	/** Eligible decks that never ran it, of the `notUsedOf` whose investigator is strong enough to be
+	 *  called out for it (every eligible deck, for a check that asks for no strength). */
 	notUsed: number;
+	notUsedOf: number;
 	notUsedInvestigators: CardCode[];
 	/** Used decks that dropped every printing by their final version, without upgrading it. */
 	removed: number;
@@ -139,13 +148,8 @@ export interface CardCount {
 export interface DeckTotals {
 	/** Decks with a decklist. */
 	lists: number;
-	/** Player-card copies in the final lists (no permanents, weaknesses or signatures): the
-	 *  denominator of every share below. */
+	/** Player-card copies in the final lists (no permanents, weaknesses or signatures). */
 	size: number;
-	/** Asset, event and skill copies. */
-	types: [number, number, number];
-	/** Copies by resource cost 0–5, the last bucket holding 5 and above; X-cost cards are left out. */
-	costs: number[];
 	/** Willpower, intellect, combat, agility and wild commit icons. */
 	icons: [number, number, number, number, number];
 }
@@ -171,6 +175,8 @@ export interface DeckChoice {
 /** One deck chain the subject played, from its investigator and its versions. */
 export interface DeckEntry {
 	id: string;
+	/** The player's uid; null when no one owns it. */
+	owner: string | null;
 	/** The campaign or standalone it was played in; null for a free deck. */
 	campaignId: string | null;
 	/** A Standalone Archive's deck. */
@@ -192,7 +198,23 @@ export interface DeckEntry {
 	xp: number;
 	/** Its final list's sums; `lists` is 0 for a deck recorded without a decklist. */
 	totals: DeckTotals;
+	/** Canonical codes of the player cards it counts for, over every version. */
+	cards: CardCode[];
+	/** How it treated each tracked card it could include (`eligibilityTargets`). */
+	checks?: Record<string, DeckCheck>;
+	/** How it customized each customizable card it ran, at its furthest. */
+	customized?: Record<CardCode, DeckCustomization>;
 }
+
+export interface DeckCustomization {
+	level: number;
+	/** Indexes of the options unlocked. */
+	options: number[];
+}
+
+/** A deck's treatment of a tracked card: used and kept (or upgraded), used and removed, or not used
+ *  by an investigator strong enough to be called out for it. */
+export type DeckCheck = 'kept' | 'removed' | 'notUsed';
 
 /** How the subject's decks used one player card, keyed by its canonical printing. */
 export interface CardStat {
@@ -200,10 +222,6 @@ export interface CardStat {
 	decks: number;
 	/** Decks that bought it with XP: a levelled card missing from the first version. */
 	bought: number;
-	/** Decks that started with it and finished without it or a higher-level version of it. */
-	cut: number;
-	/** Decks whose investigator could include it. */
-	eligible: number;
 }
 
 /** What one investigator's decks ran, keyed by the canonical printing. */
@@ -230,7 +248,12 @@ export interface PlayOutcome {
 }
 
 /** A deck joined with its campaign: the row of a deck history. */
-export interface DeckHistoryEntry extends DeckEntry {
+export interface DeckHistoryEntry extends Omit<DeckEntry, 'owner'> {
+	/** Empty for a deck the profile doesn't list (neither free nor of a listed campaign), whose
+	 *  `checks`, `customized` and `member` are unset too. */
+	cards: CardCode[];
+	/** In a group's profile, whose deck it is: an index into the subject's `members`. */
+	member?: number;
 	/** The class the investigator is counted under: the one most of their decks were printed in. */
 	cls: string;
 	/** The campaign's finish date, else its start date. */
@@ -395,8 +418,6 @@ export interface CardsSegment {
 	partners: CardCount[];
 	/** Basic weaknesses drawn, most first. */
 	weaknessDraws: (CardCount & { investigators: CardCode[] })[];
-	/** Cards exiled, by copies, most first. */
-	exiled: { code: CardCode; copies: number }[];
 }
 
 /** Everything a profile page renders. */

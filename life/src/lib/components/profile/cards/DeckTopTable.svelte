@@ -1,10 +1,12 @@
-<!-- @component The top decks by ally or accessory count: investigator, slot-card copies, and one square per card copy. -->
+<!-- @component The top decks by ally or accessory count: investigator, slot-card copies, and one square per card copy, each hovering to its card line. -->
 <script lang="ts">
-	import { CardSquare } from '@5argon/arkham-life-ui';
 	import { resolveCards } from '$lib/campaign/utils/card-filters';
 	import type { DeckTopEntry } from '$lib/profile/profile-types';
 	import {
+		HoverTip,
+		HoverTipState,
 		SectionLabel,
+		TipCardSquare,
 		TimesCount,
 		WidgetEmpty,
 		WidgetTable,
@@ -26,6 +28,8 @@
 
 	const copies = (cards: DeckTopEntry['cards']) =>
 		resolveCards(cards.flatMap(({ code, qty }) => Array<string>(Math.max(0, qty)).fill(code)));
+
+	const tip = new HoverTipState();
 </script>
 
 <div>
@@ -45,16 +49,18 @@
 					>{m.cards_top_rank({ n: i + 1 })}</td
 				>
 				<td class={widgetTableCell}>
-					{#each resolveCards([r.inv]) as inv (inv.code)}<CardSquare card={inv} />{/each}
+					{#each resolveCards([r.inv]) as inv (inv.code)}<TipCardSquare card={inv} {tip} />{/each}
 				</td>
 				<td class="{widgetTableCell} tabular-nums"><TimesCount value={r.count} /></td>
 				<td class={widgetTableCell}>
-					<div class="flex flex-wrap gap-1">
-						{#each copies(r.cards) as card, j (j)}<CardSquare {card} />{/each}
+					<!-- At least four squares wide, so a narrow box stacks the table instead of a column of one. -->
+					<div class="flex min-w-40 flex-wrap gap-1">
+						{#each copies(r.cards) as card, j (j)}<TipCardSquare {card} {tip} />{/each}
 					</div>
 				</td>
 			{/snippet}
 		</WidgetTable>
+		<HoverTip {tip} />
 	{:else}
 		<WidgetEmpty>{m.cards_top_empty()}</WidgetEmpty>
 	{/if}

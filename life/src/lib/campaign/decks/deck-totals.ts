@@ -5,8 +5,6 @@ export function emptyDeckTotals(): DeckTotals {
 	return {
 		lists: 0,
 		size: 0,
-		types: [0, 0, 0],
-		costs: [0, 0, 0, 0, 0, 0],
 		icons: [0, 0, 0, 0, 0]
 	};
 }
@@ -15,8 +13,6 @@ export function emptyDeckTotals(): DeckTotals {
 function addDeckTotals(a: DeckTotals, b: DeckTotals): DeckTotals {
 	a.lists += b.lists;
 	a.size += b.size;
-	b.types.forEach((n, i) => (a.types[i] += n));
-	b.costs.forEach((n, i) => (a.costs[i] = (a.costs[i] ?? 0) + n));
 	b.icons.forEach((n, i) => (a.icons[i] += n));
 	return a;
 }

@@ -1,3 +1,5 @@
+import type { Card } from '@5argon/arkham-kohaku';
+
 /** One tooltip shared by several hover targets; render it once with `<HoverTip {tip} />`. */
 export class HoverTipState {
 	visible = $state(false);
@@ -5,14 +7,26 @@ export class HoverTipState {
 	/** Plain text, used when there is no title. */
 	text = $state('');
 	title = $state('');
-	/** Muted lines under the title. */
+	/** Muted lines under the title, or under the card. */
 	details = $state<string[]>([]);
+	/** Shown as its card line, in place of the title. */
+	card = $state<Card | null>(null);
 
 	showText = (text: string, e: MouseEvent) => {
 		if (!text) return;
 		this.text = text;
 		this.title = '';
 		this.details = [];
+		this.card = null;
+		this.#open(e);
+	};
+
+	/** The card's line, with a muted line under it when `detail` is given. */
+	showCard = (card: Card, e: MouseEvent, detail?: string) => {
+		this.text = '';
+		this.title = '';
+		this.details = detail ? [detail] : [];
+		this.card = card;
 		this.#open(e);
 	};
 
@@ -23,6 +37,7 @@ export class HoverTipState {
 		this.text = '';
 		this.title = title;
 		this.details = details;
+		this.card = null;
 		this.#open(e);
 	};
 

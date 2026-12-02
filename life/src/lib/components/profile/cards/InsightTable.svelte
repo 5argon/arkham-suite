@@ -1,8 +1,15 @@
-<!-- @component Insight rows: a condition, how many decks meet it, and up to three of their investigators. -->
+<!-- @component Insight rows: a condition, how many decks meet it, which opens them, and up to three of their investigators. -->
 <script lang="ts">
-	import { CardSquare } from '@5argon/arkham-life-ui';
 	import { resolveCards, type InsightRow } from '$lib/campaign/utils/card-filters';
-	import { HoverTip, HoverTipState, WidgetTable } from '$lib/components/profile/_primitives';
+	import {
+		DecksButton,
+		DecksModal,
+		DecksModalState,
+		HoverTip,
+		HoverTipState,
+		TipCardSquare,
+		WidgetTable
+	} from '$lib/components/profile/_primitives';
 	import { widgetTableCell } from '$lib/components/profile/_primitives/WidgetTable.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -12,7 +19,30 @@
 		total > 0 ? `${((count / total) * 100).toFixed(2)}%` : '—';
 
 	const tip = new HoverTipState();
+	const modal = new DecksModalState();
+
+	const outOfTotal = (r: InsightRow) =>
+		`${r.count} / ${r.total} ${m.cards_insight_decks({ count: r.total })} (${pct(r.count, r.total)})`;
 </script>
+
+{#snippet figure(r: InsightRow)}
+	<span class="font-semibold">{r.count}</span>
+	{#if r.showTotal}
+		<span class="text-xs opacity-70">
+			/{r.total}
+			{m.cards_insight_decks({ count: r.total })} ({pct(r.count, r.total)})
+		</span>
+	{:else}
+		<span
+			role="presentation"
+			class="text-xs opacity-70"
+			onmouseenter={(e) => tip.showText(m.cards_insight_out_of({ count: r.total }), e)}
+			onmouseleave={tip.hide}
+		>
+			{m.cards_insight_decks({ count: r.count })} ({pct(r.count, r.total)})
+		</span>
+	{/if}
+{/snippet}
 
 <WidgetTable
 	columns={[
@@ -28,38 +58,22 @@
 		<td
 			class="{widgetTableCell} text-secondary-700 dark:text-secondary-300 w-40 text-right whitespace-nowrap tabular-nums"
 		>
-			<span class="font-semibold">{r.count}</span>
-			{#if r.showTotal}
-				<span class="text-xs opacity-70">
-					/{r.total}
-					{m.cards_insight_decks({ count: r.total })} ({pct(r.count, r.total)})
-				</span>
-			{:else}
-				{@const outOf = m.cards_insight_out_of({ count: r.total })}
-				<span
-					role="img"
-					aria-label="{r.count} {m.cards_insight_decks({ count: r.count })} ({pct(
-						r.count,
-						r.total
-					)}) — {outOf}"
-					class="cursor-help text-xs opacity-70"
-					onmouseenter={(e) => tip.showText(outOf, e)}
-					onmouseleave={tip.hide}
+			{#if r.count}
+				<DecksButton
+					label="{r.label}: {outOfTotal(r)}"
+					{modal}
+					content={() => ({ title: r.label, summary: outOfTotal(r), decks: r.decks() })}
 				>
-					{m.cards_insight_decks({ count: r.count })} ({pct(r.count, r.total)})
-				</span>
+					{@render figure(r)}
+				</DecksButton>
+			{:else}
+				{@render figure(r)}
 			{/if}
 		</td>
 		<td class="{widgetTableCell} w-36">
 			<div class="flex min-h-9 items-center justify-end gap-1">
 				{#each resolveCards(r.investigators) as c (c.code)}
-					<span
-						class="shrink-0"
-						role="img"
-						aria-label={c.name}
-						onmouseenter={(e) => tip.showText(c.name, e)}
-						onmouseleave={tip.hide}><CardSquare card={c} /></span
-					>
+					<TipCardSquare card={c} {tip} />
 				{:else}
 					<span class="text-primary-400 text-xs">—</span>
 				{/each}
@@ -69,3 +83,4 @@
 </WidgetTable>
 
 <HoverTip {tip} />
+<DecksModal {modal} />

@@ -196,6 +196,23 @@ describe('customizable upgrades follow the play dates', () => {
 	});
 });
 
+describe('whose deck it is', () => {
+	it('names the member in a group profile only', () => {
+		const doc = createEmptyDatabase({ name: 'Anna' });
+		const bea = addPlayer(doc, { name: 'Bea' });
+		const group = createPlayGroup(doc, { name: 'Pair', memberUids: [doc.owner.uid, bea.uid] });
+		const c = createCampaign(doc, { campaignCode: 'notz', title: 'C1' });
+		addDeck(doc, c.id, { ownerUid: bea.uid, investigator: '01001', versions: [] });
+		updateRecordGeneral(doc, c.id, { finishDate: 1_000 });
+
+		const payload = buildSubjectPayload(doc, group.uid);
+		const { member } = payload.deckHistory[0];
+		expect(payload.subject.members[member!].name).toBe('Bea');
+		for (const key of [ACCOUNT_SUBJECT, bea.uid])
+			expect(buildSubjectPayload(doc, key).deckHistory[0].member).toBeUndefined();
+	});
+});
+
 describe('segment signatures (partial-recompute change detection)', () => {
 	it('a date-only edit changes meta + logs (per-play dates feed the logs widgets) but NOT cards', () => {
 		const { doc, c1 } = build();

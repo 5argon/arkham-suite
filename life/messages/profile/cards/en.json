@@ -11,6 +11,8 @@
 	"cards_subpage_title": "{name} – arkham.life",
 	"cards_subpage_empty": "No widgets here yet. Add some with Customize.",
 	"cards_utilization_used": "{percent}% used ({played} / {total})",
+	"cards_utilization_over": "{percent}% or more used",
+	"cards_utilization_all": "Every card used",
 	"cards_usage_played": "{played} of {total} cards played",
 	"cards_usage_unplayed": "Not played yet",
 	"cards_usage_empty": "No player cards owned.",
@@ -20,6 +22,17 @@
 	"cards_usage_size_by_decks": "Size by number of decks",
 	"cards_usage_tier_range": "{from}–{to} decks",
 	"cards_usage_tier_over": "{count}+ decks",
+	"cards_eligibility_min_willpower": "Only the decks of investigators with {count} or more willpower.",
+	"cards_decks_hidden": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} more deck is not shown on this profile.",
+				"countPlural=other": "{count} more decks are not shown on this profile."
+			}
+		}
+	],
 	"cards_usage_used_in": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
@@ -101,20 +114,6 @@
 		}
 	],
 	"cards_purchases_empty": "No XP purchases recorded yet.",
-	"cards_purchases_note": "Decks that added the card after their first version.",
-	"cards_cuts_empty": "Nothing cut yet.",
-	"cards_cuts_note": "Started in the deck and left it without an upgrade, out of the decks that ran it.",
-	"cards_pick_rate_empty": "Not enough decklists yet.",
-	"cards_pick_rate_note": [
-		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "Share of the decks that could take the card and did. Needs {count} deck that could.",
-				"countPlural=other": "Share of the decks that could take the card and did. Needs {count} decks that could."
-			}
-		}
-	],
 	"cards_xp_by_level": "Purchases by card level",
 	"cards_xp_by_level_detail": [
 		{
@@ -137,17 +136,9 @@
 		}
 	],
 	"cards_weakness_never": "Never drawn",
-	"cards_exiled_empty": "Nothing exiled yet.",
-	"cards_exiled_copies": [
-		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "{count} copy",
-				"countPlural=other": "{count} copies"
-			}
-		}
-	],
+	"cards_cost": "Cost {cost}",
+	"cards_cost_range": "Cost {from}–{to}",
+	"cards_cost_over": "Cost {cost}+",
 	"cards_class_users_cards": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
@@ -161,7 +152,6 @@
 	"cards_class_users_splash": "{cls} · {decks}",
 	"decks_no_lists": "No decklists recorded yet.",
 	"decks_records_empty": "No deck to single out yet.",
-	"decks_shape_cost_or_more": "{cost}+",
 	"cards_keywords_level": "L{level}",
 	"cards_none_owned": "No owned player cards of this kind.",
 	"cards_weaknesses_none_owned": "No basic weaknesses owned.",
@@ -177,9 +167,6 @@
 			}
 		}
 	],
-	"decks_shape_types": "Card types per deck",
-	"decks_shape_curve": "Cards per deck by cost",
-	"decks_shape_curve_detail": "{count} cards per deck",
 	"decks_record": [
 		{
 			"declarations": ["input id"],

@@ -11,6 +11,7 @@ import type {
 	DeckEntry,
 	DeckHistoryEntry,
 	DeckSums,
+	InsightDeck,
 	InvestigatorCareer,
 	InvestigatorDecks,
 	PlayOutcome,
@@ -57,12 +58,22 @@ function careerClasses(decks: DeckEntry[]): Map<CardCode, string> {
 	);
 }
 
+/** The profile's decks as insights read them, told apart only when the profile names them. */
+export function namedInsightDecks(
+	decks: InsightDeck[],
+	history: DeckHistoryEntry[]
+): InsightDeck[] {
+	const named = new Set(history.flatMap((d) => (d.campaign || d.free ? [d.id] : [])));
+	return decks.map(({ id, ...deck }) => (id && named.has(id) ? { id, ...deck } : deck));
+}
+
 function joinDecks(
 	decks: DeckEntry[],
 	campaigns: ProfileCampaign[],
 	playDates: Record<string, number | null>,
 	outcomes: Record<string, PlayOutcome>,
-	traumaEvents: TraumaEvent[]
+	traumaEvents: TraumaEvent[],
+	memberUids: string[]
 ): DeckHistoryEntry[] {
 	const listed = new Map(campaigns.map((c) => [c.id, c]));
 	const fates = new Map<string, 'killed' | 'insane'>();
@@ -77,10 +88,16 @@ function joinDecks(
 		.sort((a, b) => (b.date ?? 0) - (a.date ?? 0));
 	const classOf = careerClasses(newestFirst.map((x) => x.d));
 	return newestFirst.map(({ d, date }): DeckHistoryEntry => {
+		const { owner, ...deck } = d;
+		const member = owner ? memberUids.indexOf(owner) : -1;
 		const c = d.campaignId ? listed.get(d.campaignId) : undefined;
 		const outcome = d.campaignId ? outcomes[d.campaignId] : undefined;
 		return {
-			...d,
+			...deck,
+			// What a deck ran, and whose it is, is told only for a deck that is named.
+			...(c || d.free
+				? { member: member < 0 ? undefined : member }
+				: { cards: [], checks: undefined, customized: undefined }),
 			cls: classOf.get(d.investigator) ?? d.cls,
 			date,
 			campaign: c
@@ -100,7 +117,7 @@ function joinDecks(
 }
 
 /** Up to `cap` distinct investigators, most decks first. */
-function topInvestigators(decks: DeckEntry[], cap: number): CardCode[] {
+function topInvestigators(decks: DeckHistoryEntry[], cap: number): CardCode[] {
 	const counts = new Map<CardCode, number>();
 	for (const d of decks) bump(counts, d.investigator);
 	return topCounts(counts, cap).map((x) => x.code);
@@ -117,7 +134,7 @@ function deckSums(decks: DeckHistoryEntry[]): DeckSums {
 }
 
 /** The distinct option sets of some decks with the decks of each, in a fixed order. */
-function deckChoices(decks: DeckEntry[]): DeckChoice[] {
+function deckChoices(decks: DeckHistoryEntry[]): DeckChoice[] {
 	const byKey = new Map<string, DeckChoice>();
 	for (const d of decks) {
 		if (!d.options) continue;
@@ -210,13 +227,16 @@ export function buildDeckHistory(input: {
 	playDates: Record<string, number | null>;
 	playOutcomes: Record<string, PlayOutcome>;
 	traumaEvents: TraumaEvent[];
+	/** The uids of a group subject's `members`, in their order. */
+	memberUids: string[];
 }): DeckHistory {
 	const deckHistory = joinDecks(
 		input.decks,
 		input.campaigns,
 		input.playDates,
 		input.playOutcomes,
-		input.traumaEvents
+		input.traumaEvents,
+		input.memberUids
 	);
 	return {
 		deckHistory,

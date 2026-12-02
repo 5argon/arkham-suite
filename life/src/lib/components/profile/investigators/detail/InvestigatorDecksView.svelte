@@ -7,6 +7,9 @@
 	import CampaignBadge from '$lib/components/campaign/CampaignBadge.svelte';
 	import {
 		FinishDate,
+		HoverTip,
+		HoverTipState,
+		MemberAvatar,
 		OutcomeFace,
 		WidgetEmpty,
 		WidgetNote,
@@ -25,6 +28,8 @@
 		/** Show what comes from campaign records (wins, endings); off while campaigns are hidden. */
 		campaigns: boolean;
 	} = $props();
+
+	const tip = new HoverTipState();
 
 	const listed = $derived(listing.listed);
 	const number = `${widgetTableCell} text-right tabular-nums text-black dark:text-white`;
@@ -81,15 +86,20 @@
 				{/if}
 			</td>
 			<td class="{widgetTableCell} text-primary-700 dark:text-primary-200">
-				{d.name || '—'}
-				{#if d.parallel}
-					<span class="text-primary-500 text-xs"
-						>· {m.investigators_deck_parallel({ side: d.parallel })}</span
-					>
-				{/if}
-				{#if d.options}
-					<span class="text-primary-500 text-xs">· {deckOptionsLabel(d.options)}</span>
-				{/if}
+				<div class="flex items-start gap-2">
+					<MemberAvatar member={d.member} {tip} />
+					<p class="min-w-0">
+						{d.name || '—'}
+						{#if d.parallel}
+							<span class="text-primary-500 text-xs"
+								>· {m.investigators_deck_parallel({ side: d.parallel })}</span
+							>
+						{/if}
+						{#if d.options}
+							<span class="text-primary-500 text-xs">· {deckOptionsLabel(d.options)}</span>
+						{/if}
+					</p>
+				</div>
 			</td>
 			{#if campaigns}
 				<td class="{widgetTableCell} text-primary-700 dark:text-primary-200 whitespace-nowrap">
@@ -123,6 +133,7 @@
 			{/if}
 		{/snippet}
 	</WidgetTable>
+	<HoverTip {tip} />
 {:else}
 	<WidgetEmpty>{m.investigators_empty()}</WidgetEmpty>
 {/if}

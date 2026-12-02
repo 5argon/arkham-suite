@@ -10,7 +10,8 @@
 		trailing,
 		align = 'left',
 		key,
-		dim
+		dim,
+		hideCardTypeIcon = false
 	}: {
 		items: T[];
 		trailing?: Snippet<[T]>;
@@ -19,6 +20,8 @@
 		key?: (item: T, i: number) => string | number;
 		/** Greys out the rows it returns true for. */
 		dim?: (item: T) => boolean;
+		/** Leaves out the card type icon, for a list of one type. */
+		hideCardTypeIcon?: boolean;
 	} = $props();
 
 	const rows = $derived(
@@ -36,7 +39,12 @@
 				{#each rows as r, i (key ? key(r.item, i) : i)}
 					<tr class="border-primary-100 dark:border-primary-800/60 border-b last:border-0">
 						<td class="w-px py-1 pr-3"
-							><CardLine card={r.card} hideQuantity greyedOut={dim?.(r.item) ?? false} /></td
+							><CardLine
+								card={r.card}
+								hideQuantity
+								{hideCardTypeIcon}
+								greyedOut={dim?.(r.item) ?? false}
+							/></td
 						>
 						{#if trailing}
 							<td

@@ -7,10 +7,13 @@ import {
 	allySlotCodeSet,
 	charismaRelicCards,
 	customizableOptionXp,
-	viciousBlowDeductionEligibility
+	eligibilityTargets,
+	meetsSkillMin
 } from '$lib/campaign/utils/card-filters';
 import type {
 	CustomizableUsage,
+	DeckCheck,
+	DeckCustomization,
 	DeckTopEntry,
 	EligibilityInsight
 } from '$lib/profile/profile-types';
@@ -68,18 +71,23 @@ function addCapped(set: Set<CardCode>, code: CardCode): void {
 }
 
 /**
- * Vicious Blow & Deduction: could each deck's investigator+meta include the card, did it run any
- * printing, and did its final version drop every printing (removed rather than upgraded)?
+ * The tracked Level 0 cards (`eligibilityTargets`): could each deck's investigator+meta include the
+ * card (and has the willpower some of them ask for), did it run any printing, and did its final
+ * version drop it (removed rather than upgraded)?
  */
 export function eligibilityAccumulator() {
-	const targets = viciousBlowDeductionEligibility().map((t) => ({
+	const targets = eligibilityTargets().map((t) => ({
 		id: t.id,
+		minWillpower: t.minWillpower ?? 0,
+		notUsingMin: t.notUsingMin,
 		cards: t.eligibilityCodes.flatMap((code) => cardByCode(code) ?? []),
 		usedCodes: t.usedCodes,
+		keptCodes: t.keptCodes,
 		canUse: 0,
 		used: 0,
 		usedInvestigators: new Set<CardCode>(),
 		notUsed: 0,
+		notUsedOf: 0,
 		notUsedInvestigators: new Set<CardCode>(),
 		removed: 0,
 		removedInvestigators: new Set<CardCode>(),
@@ -93,27 +101,40 @@ export function eligibilityAccumulator() {
 				alternateBackCode: CardCode | null;
 			},
 			chain: ChainFootprint
-		): void {
+		): Record<string, DeckCheck> {
+			const checks: Record<string, DeckCheck> = {};
 			const builder = deckBuilder(investigator, chain.meta);
-			if (!targets.length || !builder.investigator) return;
-			const inv = canonInvestigator(deckFrontCode(investigator));
+			if (!targets.length || !builder.investigator) return checks;
+			const front = deckFrontCode(investigator);
+			const inv = canonInvestigator(front);
+			const frontCard = cardByCode(front);
+			const willpower = frontCard?.skillWillpower ?? 0;
 			for (const t of targets) {
+				if (willpower < t.minWillpower) continue;
 				if (!t.cards.some((cd) => canInclude(builder, cd))) continue;
 				t.canUse++;
+				const strong = meetsSkillMin(frontCard, t.notUsingMin);
+				if (strong) t.notUsedOf++;
 				if (!t.usedCodes.some((code) => chain.inPlay.has(code))) {
-					t.notUsed++;
-					addCapped(t.notUsedInvestigators, inv);
+					if (strong) {
+						t.notUsed++;
+						checks[t.id] = 'notUsed';
+						addCapped(t.notUsedInvestigators, inv);
+					}
 					continue;
 				}
 				t.used++;
 				addCapped(t.usedInvestigators, inv);
-				if (t.usedCodes.some((code) => chain.finalCodes.has(code))) {
+				if (t.keptCodes.some((code) => chain.finalCodes.has(code))) {
+					checks[t.id] = 'kept';
 					addCapped(t.neverRemovedInvestigators, inv);
 				} else {
 					t.removed++;
+					checks[t.id] = 'removed';
 					addCapped(t.removedInvestigators, inv);
 				}
 			}
+			return checks;
 		},
 		result(): Record<string, EligibilityInsight> {
 			const out: Record<string, EligibilityInsight> = {};
@@ -123,6 +144,7 @@ export function eligibilityAccumulator() {
 					used: t.used,
 					usedInvestigators: [...t.usedInvestigators],
 					notUsed: t.notUsed,
+					notUsedOf: t.notUsedOf,
 					notUsedInvestigators: [...t.notUsedInvestigators],
 					removed: t.removed,
 					removedInvestigators: [...t.removedInvestigators],
@@ -211,7 +233,8 @@ export function customizableAccumulator() {
 			versions: DeckVersionSlots[],
 			inPlay: Set<CardCode>,
 			playId: string
-		): void {
+		): Record<CardCode, DeckCustomization> {
+			const customized: Record<CardCode, DeckCustomization> = {};
 			const maxTicked = new Map<CardCode, { total: number; opts: Record<number, number> }>();
 			for (const v of versions) {
 				for (const [code, opts] of Object.entries(v.customizations)) {
@@ -228,11 +251,15 @@ export function customizableAccumulator() {
 				const ticked = maxTicked.get(code);
 				const level = ticked ? Math.ceil(ticked.total / 2) : 0;
 				u.levels[level] = (u.levels[level] ?? 0) + 1;
+				const options: number[] = [];
 				for (const [idx, checked] of Object.entries(ticked?.opts ?? {})) {
 					if (checked < (xp[Number(idx)] ?? Infinity)) continue;
 					(u.options[idx] ??= []).push({ inv: investigatorCode, playId });
+					options.push(Number(idx));
 				}
+				customized[code] = { level, options };
 			}
+			return customized;
 		},
 		result: (): Record<CardCode, CustomizableScan> => usage
 	};

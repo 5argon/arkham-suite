@@ -1,67 +1,56 @@
-<!-- @component A core set's player cards that went into exactly one deck, with that deck's investigator, campaign, difficulty and date. -->
+<!-- @component A core set's player cards that went into exactly one deck, with that deck's investigator, campaign, difficulty and date: the first 10, and the rest in a modal. -->
 <script lang="ts">
-	import { CardStrip } from '@5argon/arkham-life-ui';
-	import { ProductIcon } from '@5argon/arkham-icon';
-	import { getCampaignLog } from '@5argon/arkham-campaign-data';
-	import { convert, Campaign, type Product } from '@5argon/arkham-kohaku';
-	import { cardByCode } from '$lib/card-data';
+	import type { Product } from '@5argon/arkham-kohaku';
 	import { usedOnceCards } from '$lib/campaign/decks/card-views';
-	import { slugForFamily } from '$lib/campaign/profile/profile-slugs';
-	import { familyOf } from '$lib/campaign/records/campaign-family';
-	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
-	import type { UsedOnceEntry, UsedOnceMap } from '$lib/profile/profile-types';
+	import type { UsedOnceMap } from '$lib/profile/profile-types';
 	import {
+		CappedList,
 		CardLineList,
-		FinishDate,
 		HoverTip,
 		HoverTipState,
+		PlayedIn,
 		WidgetEmpty
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	let { product, usedOnce }: { product: Product; usedOnce: UsedOnceMap } = $props();
+	let {
+		product,
+		usedOnce,
+		title
+	}: {
+		product: Product;
+		usedOnce: UsedOnceMap;
+		/** The widget's title, over the modal of every card. */
+		title: string;
+	} = $props();
 
 	const items = $derived(usedOnceCards(product, usedOnce));
-
-	const CAMPAIGNS = new Set<string>(Object.values(Campaign));
-	/** The product whose icon stands for the campaign. */
-	function campaignProduct(code: string): Product | null {
-		const log = getCampaignLog(code);
-		const slug = log ? slugForFamily(familyOf(log)) : null;
-		if (!slug || !CAMPAIGNS.has(slug)) return null;
-		return convert.campaignToProduct(slug as Campaign);
-	}
 
 	const tip = new HoverTipState();
 </script>
 
-{#snippet lone(u: UsedOnceEntry)}
-	{@const inv = cardByCode(u.investigator)}
-	{@const prod = campaignProduct(u.campaignCode)}
-	<div class="flex items-center gap-2">
-		{#if inv}<CardStrip card={inv} />{/if}
-		{#if prod}
-			<span
-				role="img"
-				aria-label={u.campaignTitle}
-				class="text-primary-700 dark:text-primary-300 text-2xl leading-none"
-				onmouseenter={(e) => tip.showText(u.campaignTitle, e)}
-				onmouseleave={tip.hide}
-			>
-				<ProductIcon product={prod} />
-			</span>
-		{/if}
-		<span class="text-primary-500">{difficultyLabel(u.difficulty)}</span>
-		{#if u.finishDate != null}<FinishDate ms={u.finishDate} />{/if}
-	</div>
-{/snippet}
-
 {#if items.length}
-	<div class="overflow-x-auto">
-		<CardLineList {items} key={(it) => it.code}>
-			{#snippet trailing(it)}{@render lone(it.use)}{/snippet}
-		</CardLineList>
-	</div>
+	<CappedList {items} limit={10} modalTitle={title}>
+		{#snippet list(shown)}
+			<div class="overflow-x-auto">
+				<CardLineList items={shown} key={(it) => it.code}>
+					{#snippet trailing(it)}
+						<PlayedIn
+							investigator={it.use.investigator}
+							campaign={{
+								code: it.use.campaignCode,
+								title: it.use.campaignTitle,
+								difficulty: it.use.difficulty
+							}}
+							date={it.use.finishDate}
+							member={it.use.member}
+							{tip}
+						/>
+					{/snippet}
+				</CardLineList>
+			</div>
+		{/snippet}
+	</CappedList>
 	<HoverTip {tip} />
 {:else}
 	<WidgetEmpty>{m.cards_core_used_once_empty()}</WidgetEmpty>

@@ -43,7 +43,8 @@ import {
 	buildMetaSegmentFor,
 	buildSubjectIdentity,
 	buildSubjectPayload,
-	segmentSignatures
+	segmentSignatures,
+	subjectMemberUids
 } from './profile-local';
 import { saveStatus } from './save-status.svelte';
 import {
@@ -527,7 +528,8 @@ export class DatabaseStore {
 				return assemblePayload(
 					{ meta: sub.meta.data, logs: sub.logs.data, cards: sub.cards.data },
 					pageLayouts(resolveProfileSettings(doc.profileSettings)),
-					buildSubjectIdentity(doc, key)
+					buildSubjectIdentity(doc, key),
+					subjectMemberUids(doc, key)
 				);
 			}
 		}

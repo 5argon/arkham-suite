@@ -24,6 +24,16 @@ const used = (s: SpotlightCard | undefined, name: string): InsightRowDef => ({
 	pred: (d) => spotlightCopies(d, s) >= 1
 });
 
+/** Decks that ran any of the named cards, or with `not` none of them; the label joins the names. */
+const usedAny = (spotlights: SpotlightCard[], names: string[], not = false): InsightRowDef => {
+	const name = names.join(' / ');
+	return {
+		label: () => (not ? m.cards_insight_not_used({ name }) : m.cards_insight_used({ name })),
+		pred: (d) => names.some((n) => spotlightCopies(d, named(spotlights, n)) >= 1),
+		...(not ? { not: true } : {})
+	};
+};
+
 const usedEach = (spotlights: SpotlightCard[]): InsightRowDef[] =>
 	spotlights.map((s) => used(s, s.name));
 
@@ -39,20 +49,15 @@ export const SPOTLIGHT_WIDGETS: Record<string, SpotlightWidget> = {
 	coreNeutralL0: {
 		spotlights: coreNeutralL0Cards,
 		cols: 5,
-		rows: (sp) => {
-			const notUsed = (name: string): InsightRowDef => ({
-				label: () => m.cards_insight_not_used({ name }),
-				pred: (d) => spotlightCopies(d, named(sp, name)) >= 1,
-				not: true
-			});
-			return [
-				used(named(sp, 'Knife'), 'Knife'),
-				notUsed('Flashlight'),
-				notUsed('Emergency Cache'),
-				used(named(sp, 'Unexpected Courage'), 'Unexpected Courage'),
-				cantrips(3, m.cards_core_l0_cantrips)
-			];
-		}
+		// Both core sets: the 2026 one's Broken Bottle and Hand-Crank Flashlight stand in for the
+		// Revised Core Set's Knife and Flashlight.
+		rows: (sp) => [
+			usedAny(sp, ['Knife', 'Broken Bottle']),
+			usedAny(sp, ['Flashlight', 'Hand-Crank Flashlight'], true),
+			usedAny(sp, ['Emergency Cache'], true),
+			usedAny(sp, ['Unexpected Courage']),
+			cantrips(3, m.cards_core_l0_cantrips)
+		]
 	},
 	desperateCards: { spotlights: desperateCards, rows: usedEach },
 	innateCards: { spotlights: innateCards, rows: usedEach },

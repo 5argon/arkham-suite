@@ -1,4 +1,4 @@
-import { Product } from '@5argon/arkham-kohaku';
+import { BasicAction, CardType, Product, Slot } from '@5argon/arkham-kohaku';
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import { mergeStandaloneUsage } from '$lib/campaign/outcomes/standalone-usage';
 import type { RewardUnlock } from '$lib/campaign/rewards/rewards';
@@ -10,12 +10,22 @@ import type { Challenge, ChallengeBlob } from '$lib/campaign/standalones/side/ch
 import { cardByCode } from '$lib/card-data';
 import { trackedTierList } from '$lib/campaign/records/tracking';
 import {
+	coreAllyL0Cards,
+	costsBetween,
+	eventWithAction,
+	hasSlot,
 	insightRows,
+	isAlly,
 	isExceptional,
-	isLevel5,
+	isExile,
+	isFastEvent,
+	isLevel,
 	isPermanent,
 	isResearched,
-	isSkillCard
+	isSkillCard,
+	typeWithTrait,
+	type EligibilityCardId,
+	type SpotlightCard
 } from '$lib/campaign/utils/card-filters';
 import { isCardOwned } from '$lib/campaign/utils/ownership';
 import type { ClearGridRow } from '$lib/campaign/outcomes/clear-status';
@@ -41,7 +51,9 @@ import SpecialistCardsView from '../cards/class/SpecialistCardsView.svelte';
 import CharismaRelicView from '../cards/core/CharismaRelicView.svelte';
 import CoreSetUsedOnceView from '../cards/core/CoreSetUsedOnceView.svelte';
 import CustomizableCardsView from '../cards/keywords/CustomizableCardsView.svelte';
-import ViciousBlowDeductionView from '../cards/skill/ViciousBlowDeductionView.svelte';
+import CardEligibilityView from '../cards/CardEligibilityView.svelte';
+import CardRankColumnsView from '../cards/CardRankColumnsView.svelte';
+import CoreClassSpotlightsView from '../cards/core/CoreClassSpotlightsView.svelte';
 import { SPOTLIGHT_WIDGETS } from '../cards/spotlight-widgets';
 import CalendarTimeline from '../home/CalendarTimeline.svelte';
 import CampaignClearGrid from '../home/CampaignClearGrid.svelte';
@@ -59,9 +71,10 @@ import StandaloneEndings from '../standalones/StandaloneEndings.svelte';
 import ChallengeAdvanced from '../standalones/side/ChallengeAdvanced.svelte';
 import ChallengeScore from '../standalones/side/ChallengeScore.svelte';
 import { standaloneText } from '../standalones/side/text';
-import type { Card } from '@5argon/arkham-kohaku';
+import type { Card, CardCode } from '@5argon/arkham-kohaku';
 import {
 	PLAYER_CLASSES,
+	canonCardCode,
 	hasDeckbuildingChoice,
 	investigatorName,
 	parallelPrinting,
@@ -73,7 +86,6 @@ import {
 	classCardUsers,
 	topBySlot,
 	productItems,
-	rankFigures,
 	rankedCards,
 	shareFigures,
 	shareTiles,
@@ -82,12 +94,15 @@ import {
 } from '$lib/campaign/decks/card-views';
 import {
 	careerOf,
+	countedDecks,
 	deckListing,
 	deckRecordLines,
 	scopedCareers,
 	scopedDecks,
 	scopedSums,
-	type DeckScope
+	type CountedDecks,
+	type DeckScope,
+	type DeckSource
 } from '$lib/campaign/decks/deck-views';
 import {
 	classAffinities,
@@ -101,12 +116,10 @@ import CardClassUsersView from '../cards/CardClassUsersView.svelte';
 import CardSlotsView from '../cards/CardSlotsView.svelte';
 import BasicWeaknessesView from '../cards/BasicWeaknessesView.svelte';
 import PlayerCardUsageView from '../cards/PlayerCardUsageView.svelte';
-import CardRankWallView from '../cards/CardRankWallView.svelte';
 import CardStaplesView from '../cards/CardStaplesView.svelte';
 import XpSpendingView from '../cards/XpSpendingView.svelte';
 import DeckIconsView from '../decks/DeckIconsView.svelte';
 import DeckRecordsView from '../decks/DeckRecordsView.svelte';
-import DeckShapeView from '../decks/DeckShapeView.svelte';
 import InvestigatorCareerView from '../investigators/InvestigatorCareerView.svelte';
 import ClassAffinityView from '../investigators/ClassAffinityView.svelte';
 import InvestigatorFatesView from '../investigators/InvestigatorFatesView.svelte';
@@ -174,20 +187,88 @@ function clearGrid(
 /** The decklists every share of the page is out of. */
 const lists = (c: RenderContext): number => c.payload.deckCareer.totals.lists;
 
+/** Every owned card matching `predicate`, lit by use. */
 const cardUtilization = (predicate: (card: Card) => boolean) =>
-	widget(CardUtilizationView, (c) =>
-		utilizationItems(
+	widget(CardUtilizationView, (c) => ({
+		...utilizationItems(
 			predicate,
 			c.payload.cardStats,
 			c.payload.settings.ownedProducts,
 			c.classFilter
-		)
-	);
+		),
+		oneClass: !!c.classFilter,
+		decksRunning: decksRunning(c)
+	}));
 
-const coreSetHistory = (product: Product, name: () => string) =>
+const isNotAlly = (card: Card): boolean => !isAlly(card);
+
+/** The non-core cards of a type the decks ran, per class; only those meeting `pred`. */
+const ranksByClass = (type: PlayerCardType, pred: (card: Card) => boolean = () => true) =>
+	widget(CardRankColumnsView, (c) => ({
+		groups: PLAYER_CLASSES.map((cls) => ({
+			key: cls,
+			cls,
+			label: m.shared_class({ class: cls }),
+			ranks: rankedCards(c.payload.cardStats, { cls, type, core: false }).filter((r) =>
+				pred(r.card)
+			)
+		})),
+		count: count(c),
+		decksRunning: decksRunning(c)
+	}));
+
+const COSTS = [
+	{ key: 'low', label: () => m.cards_cost_range({ from: 0, to: 2 }), has: costsBetween(0, 2) },
+	{ key: 'three', label: () => m.cards_cost({ cost: 3 }), has: costsBetween(3, 3) },
+	{ key: 'high', label: () => m.cards_cost_over({ cost: 4 }), has: costsBetween(4, Infinity) }
+];
+
+/** The non-core cards of a type the decks ran, per resource cost; only those meeting `pred`. */
+const ranksByCost = (type: PlayerCardType, pred: (card: Card) => boolean = () => true) =>
+	widget(CardRankColumnsView, (c) => {
+		const ranks = rankedCards(c.payload.cardStats, { type, core: false }).filter((r) =>
+			pred(r.card)
+		);
+		return {
+			groups: COSTS.map(({ key, label, has }) => ({
+				key,
+				label: label(),
+				ranks: ranks.filter((r) => has(r.card))
+			})),
+			count: count(c),
+			decksRunning: decksRunning(c)
+		};
+	});
+
+const eligibility = (ids: EligibilityCardId[], usedOnly = false) =>
+	widget(CardEligibilityView, (c) => ({
+		ids,
+		usedOnly,
+		cardStats: c.payload.cardStats,
+		eligibilityInsights: c.payload.eligibilityInsights,
+		source: deckSource(c),
+		decksRunning: decksRunning(c)
+	}));
+
+/** An eligibility widget of one class's page, skipped on the others. */
+const classEligibility = (cls: string, ids: EligibilityCardId[]): WidgetRenderer => ({
+	...eligibility(ids),
+	skip: (c) => c.classFilter !== cls
+});
+
+const coreSpotlights = (spotlights: () => SpotlightCard[]) =>
+	widget(CoreClassSpotlightsView, (c) => ({
+		spotlights: spotlights(),
+		cardStats: c.payload.cardStats,
+		ownedProducts: c.payload.settings.ownedProducts,
+		decksRunning: decksRunning(c)
+	}));
+
+const coreSetHistory = (product: Product) =>
 	widget(CardUtilizationView, (c) => ({
 		...productItems(product, c.payload.cardStats),
-		coreName: name()
+		core: true,
+		decksRunning: decksRunning(c)
 	}));
 
 const spotlightWidgets = Object.fromEntries(
@@ -198,8 +279,9 @@ const spotlightWidgets = Object.fromEntries(
 			return {
 				spotlights,
 				cols: w.cols,
-				cardUsage: c.payload.cardUsage,
-				rows: insightRows(w.rows(spotlights), c.payload.insightDecks, lists(c))
+				cardStats: c.payload.cardStats,
+				rows: insightRows(w.rows(spotlights), c.payload.insightDecks, lists(c), deckSource(c)),
+				decksRunning: decksRunning(c)
 			};
 		})
 	])
@@ -228,11 +310,8 @@ const weaknessPool = (c: RenderContext) =>
 
 /** The cards the decks ran, narrowed to the page's card class and the widget's card type, and to
  *  the cards with a core set printing or those without when `core` is given. */
-const ranksOf = (
-	c: RenderContext,
-	type: PlayerCardType | null = c.def.variantType ?? null,
-	core?: boolean
-) => rankedCards(c.payload.cardStats, { cls: c.classFilter, type, core });
+const ranksOf = (c: RenderContext, type: PlayerCardType | null = null, core?: boolean) =>
+	rankedCards(c.payload.cardStats, { cls: c.classFilter, type, core });
 
 const investigatorMains = widget(InvestigatorMainsView, (c) => ({
 	careers: scopedCareers(c.payload, scopeOf(c)),
@@ -240,10 +319,22 @@ const investigatorMains = widget(InvestigatorMainsView, (c) => ({
 	campaigns: campaignsShown(c)
 }));
 
-const cardRankList = (mode: 'bought' | 'cut' | 'pick') =>
-	widget(CardCountList, (c) => rankFigures(ranksOf(c), mode, count(c), lists(c)));
+/** Where a count finds its decks; an investigator's page counts theirs. */
+const deckSource = (c: RenderContext): DeckSource => ({
+	decks: c.investigator ? scopedDecks(c.payload, scopeOf(c)) : c.payload.deckHistory,
+	campaigns: campaignsShown(c)
+});
 
-const cardRankWall = widget(CardRankWallView, (c) => ({ ranks: ranksOf(c), count: count(c) }));
+/** The decks behind a card's count, for the count to open. */
+const decksRunning =
+	(c: RenderContext) =>
+	(printing: CardCode): CountedDecks => {
+		const code = canonCardCode(printing);
+		const total = c.investigator
+			? careerOf(c.payload, c.investigator)?.cards.find((x) => x.code === code)?.decks
+			: c.payload.cardStats[code]?.decks;
+		return countedDecks(deckSource(c), total ?? 0, (d) => d.cards.includes(code));
+	};
 
 /** An investigator's own list of cards (favourites, purchases), each a share of their decklists. */
 const investigatorCards = (pick: 'cards' | 'bought', empty: () => string): WidgetRenderer =>
@@ -251,7 +342,9 @@ const investigatorCards = (pick: 'cards' | 'bought', empty: () => string): Widge
 		const career = careerOf(c.payload, c.investigator);
 		return {
 			items: shareFigures(career?.[pick] ?? [], career?.totals.lists ?? 0),
-			empty: empty()
+			empty: empty(),
+			// What was bought is not what a deck ran, so a purchase opens nothing.
+			decksRunning: pick === 'cards' ? decksRunning(c) : undefined
 		};
 	});
 
@@ -384,23 +477,31 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		insights: cardInsights(c.payload.cardStats, c.payload.settings.ownedProducts, c.classFilter),
 		classFilter: c.classFilter
 	})),
-	cardHistory: coreSetHistory(Product.RevisedCoreSet, m.cards_core_name),
-	cardHistory2026: coreSetHistory(Product.CoreSet2026, m.cards_core_name_2026),
+	cardHistory: coreSetHistory(Product.RevisedCoreSet),
+	cardHistory2026: coreSetHistory(Product.CoreSet2026),
 	cardHistoryOnce: widget(CoreSetUsedOnceView, (c) => ({
 		product: Product.RevisedCoreSet,
-		usedOnce: c.payload.usedOnce
+		usedOnce: c.payload.usedOnce,
+		title: c.def.label()
 	})),
 	cardHistoryOnce2026: widget(CoreSetUsedOnceView, (c) => ({
 		product: Product.CoreSet2026,
-		usedOnce: c.payload.usedOnce
+		usedOnce: c.payload.usedOnce,
+		title: c.def.label()
 	})),
 	permanentCards: cardUtilization(isPermanent),
 	exceptionalCards: cardUtilization(isExceptional),
-	level5Cards: cardUtilization(isLevel5),
+	level1Cards: cardUtilization(isLevel(1)),
+	level2Cards: cardUtilization(isLevel(2)),
+	level3Cards: cardUtilization(isLevel(3)),
+	level4Cards: cardUtilization(isLevel(4)),
+	level5Cards: cardUtilization(isLevel(5)),
 	researchedCards: cardUtilization(isResearched),
+	exileCards: cardUtilization(isExile),
 	skillCards: cardUtilization(isSkillCard),
 	customizableCards: widget(CustomizableCardsView, (c) => ({
 		customizableUsage: c.payload.customizableUsage,
+		source: deckSource(c),
 		classFilter: c.classFilter
 	})),
 	specialistCards: widget(SpecialistCardsView, (c) => ({
@@ -408,44 +509,82 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	})),
 	...spotlightWidgets,
 	charismaRelic: widget(CharismaRelicView, (c) => ({
-		cardUsage: c.payload.cardUsage,
+		cardStats: c.payload.cardStats,
 		insightDecks: c.payload.insightDecks,
 		lists: lists(c),
+		source: deckSource(c),
+		decksRunning: decksRunning(c),
 		charismaTopDecks: c.payload.charismaTopDecks,
 		relicTopDecks: c.payload.relicTopDecks
 	})),
-	viciousBlowDeduction: widget(ViciousBlowDeductionView, (c) => ({
-		cardUsage: c.payload.cardUsage,
-		eligibilityInsights: c.payload.eligibilityInsights
-	})),
+	coreAlliesL0: coreSpotlights(coreAllyL0Cards),
+	viciousBlowDeduction: eligibility(['viciousBlow', 'deduction']),
+	coreTalents: eligibility(
+		['physicalTraining', 'hyperawareness', 'hardKnocks', 'arcaneStudies', 'digDeep'],
+		true
+	),
+	coreTalents2026: eligibility(
+		['endurance', 'sharpRhetoric', 'silverTongue', 'spiritualIntuition', 'levelheaded'],
+		true
+	),
+	// The class pages' card insights: each shows on its class's page only.
+	magnifyingGlass: classEligibility('seeker', ['magnifyingGlass']),
+	milanDorothy: classEligibility('seeker', ['milanDorothy']),
+	rogueStaples: classEligibility('rogue', ['luckyCigaretteCase', 'pickpocketingStickyFingers']),
+	shrivellingCosmicFlame: classEligibility('mystic', ['shrivelling', 'cosmicFlame']),
+	wardArcaneInitiate: classEligibility('mystic', ['wardOfProtection', 'arcaneInitiate']),
+	survivorStaples: classEligibility('survivor', ['luckyTimelyIntervention', 'lookWhatIFound']),
 
 	// The most-used lists leave out the core set cards, since nearly every deck runs some of them.
-	// The core ones get a list of their own.
 	cardStaples: widget(CardStaplesView, (c) => ({
 		byType: {
 			asset: ranksOf(c, 'asset', false),
 			event: ranksOf(c, 'event', false),
 			skill: ranksOf(c, 'skill', false)
 		},
-		count: count(c)
+		count: count(c),
+		decksRunning: decksRunning(c)
 	})),
-	cardCoreFavorites: widget(CardStaplesView, (c) => ({
-		byType: {
-			asset: ranksOf(c, 'asset', true),
-			event: ranksOf(c, 'event', true),
-			skill: ranksOf(c, 'skill', true)
-		},
-		count: count(c)
-	})),
-	cardTopAssets: cardRankWall,
-	cardTopEvents: cardRankWall,
-	cardTopSkills: cardRankWall,
+	assetsByClass: ranksByClass('asset', isNotAlly),
+	alliesByClass: ranksByClass('asset', isAlly),
+	assetsByCost: ranksByCost('asset', isNotAlly),
+	weaponAssets: cardUtilization(typeWithTrait(CardType.Asset, 'weapon')),
+	firearmAssets: cardUtilization(typeWithTrait(CardType.Asset, 'firearm')),
+	meleeAssets: cardUtilization(typeWithTrait(CardType.Asset, 'melee')),
+	toolAssets: cardUtilization(typeWithTrait(CardType.Asset, 'tool')),
+	spellAssets: cardUtilization(typeWithTrait(CardType.Asset, 'spell')),
+	handAssets: cardUtilization(hasSlot(Slot.Hand)),
+	twoHandedAssets: cardUtilization(hasSlot(Slot.HandX2)),
+	arcaneAssets: cardUtilization(hasSlot(Slot.Arcane, Slot.ArcaneX2)),
+	allyAssets: cardUtilization(isAlly),
+	accessoryAssets: cardUtilization(hasSlot(Slot.Accessory)),
+	bodyAssets: cardUtilization(hasSlot(Slot.Body)),
+	eventsByClass: ranksByClass('event'),
+	eventsByCost: ranksByCost('event'),
+	tacticEvents: cardUtilization(typeWithTrait(CardType.Event, 'tactic')),
+	insightEvents: cardUtilization(typeWithTrait(CardType.Event, 'insight')),
+	trickEvents: cardUtilization(typeWithTrait(CardType.Event, 'trick')),
+	spiritEvents: cardUtilization(typeWithTrait(CardType.Event, 'spirit')),
+	fortuneEvents: cardUtilization(typeWithTrait(CardType.Event, 'fortune')),
+	boldFatedEvents: cardUtilization(typeWithTrait(CardType.Event, 'bold', 'fated')),
+	doubleEvents: cardUtilization(typeWithTrait(CardType.Event, 'double')),
+	fastEvents: cardUtilization(isFastEvent),
+	fightEvents: cardUtilization(eventWithAction(BasicAction.Fight)),
+	evadeEvents: cardUtilization(eventWithAction(BasicAction.Evade)),
+	investigateEvents: cardUtilization(eventWithAction(BasicAction.Investigate)),
+	parleyEvents: cardUtilization(eventWithAction(BasicAction.Parley)),
+	skillsByClass: ranksByClass('skill'),
+	practicedSkills: cardUtilization(typeWithTrait(CardType.Skill, 'practiced')),
+	innateSkills: cardUtilization(typeWithTrait(CardType.Skill, 'innate')),
+	developedSkills: cardUtilization(typeWithTrait(CardType.Skill, 'developed')),
+	fortuneSkills: cardUtilization(typeWithTrait(CardType.Skill, 'fortune')),
+	gambitSkills: cardUtilization(typeWithTrait(CardType.Skill, 'gambit')),
+	expertSkills: cardUtilization(typeWithTrait(CardType.Skill, 'expert')),
+	desperateSkills: cardUtilization(typeWithTrait(CardType.Skill, 'desperate')),
 	cardSlots: widget(CardSlotsView, (c) => ({
-		slots: topBySlot(ranksOf(c, 'asset', false), PER_SLOT)
+		slots: topBySlot(ranksOf(c, 'asset', false), PER_SLOT),
+		decksRunning: decksRunning(c)
 	})),
-	cardPurchases: cardRankList('bought'),
-	cardCuts: cardRankList('cut'),
-	cardPickRate: cardRankList('pick'),
 	xpSpending: widget(XpSpendingView, (c) => ({ sums: c.payload.deckCareer, ranks: ranksOf(c) })),
 	basicWeaknesses: widget(
 		BasicWeaknessesView,
@@ -462,13 +601,6 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 				total: weaknessPool(c).length
 			})
 	),
-	cardExiled: widget(CardCountList, (c) => ({
-		items: c.payload.exiled.map((e) => ({
-			code: e.code,
-			text: m.cards_exiled_copies({ count: e.copies })
-		})),
-		empty: m.cards_exiled_empty()
-	})),
 	playerCardUsage: widget(PlayerCardUsageView, (c) => ({
 		cardStats: c.payload.cardStats,
 		ownedProducts: c.payload.settings.ownedProducts,
@@ -480,7 +612,6 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	}),
 	deckIcons: widget(DeckIconsView, (c) => ({ totals: scopedSums(c.payload, scopeOf(c)).totals })),
 
-	deckShape: widget(DeckShapeView, (c) => ({ totals: scopedSums(c.payload, scopeOf(c)).totals })),
 	// A deck is named only when its campaign is listed on the profile, or it has none.
 	deckRecords: widget(DeckRecordsView, (c) => ({
 		lines: deckRecordLines(scopedDecks(c.payload, scopeOf(c)).filter((d) => d.campaign || d.free)),

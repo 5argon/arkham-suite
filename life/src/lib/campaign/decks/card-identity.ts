@@ -23,17 +23,6 @@ export const PLAYER_CLASSES: readonly string[] = Object.values(CardClass);
 export const CARD_TYPES = ['asset', 'event', 'skill'] as const;
 export type PlayerCardType = (typeof CARD_TYPES)[number];
 
-const PLAYER_CARD_TYPE: Partial<Record<CardType, PlayerCardType>> = {
-	[CardType.Asset]: 'asset',
-	[CardType.Event]: 'event',
-	[CardType.Skill]: 'skill'
-};
-
-/** Whether a card is an asset, an event or a skill; undefined for anything else. */
-export function playerCardType(c: Card): PlayerCardType | undefined {
-	return PLAYER_CARD_TYPE[c.cardType];
-}
-
 /** A card's classes, `neutral` for a classless one. */
 export function cardClasses(c: Card): string[] {
 	const slots = c.cardClass;
@@ -50,11 +39,16 @@ const PRINTING_RANK: Partial<Record<Product, number>> = {
 };
 const printingRank = (c: Card): number => PRINTING_RANK[c.product] ?? 1;
 
-/** The first printing at the end of a card's chain of duplicates. */
+/** The first printing at the end of a card's chain of duplicates. A significant modified reprint (the
+ *  2026 Core Set's Machete) starts a card of its own; the other modified reprints fold. */
 function firstPrinting(card: Card): CardCode {
 	const seen = new Set<CardCode>([card.code]);
 	let at = card;
-	while (at.duplicateOf && !seen.has(at.duplicateOf)) {
+	while (
+		at.duplicateOf &&
+		!seen.has(at.duplicateOf) &&
+		!cardUtils.isSignificantModifiedReprint(at)
+	) {
 		const next = cardByCode(at.duplicateOf);
 		if (!next) return at.duplicateOf;
 		seen.add(next.code);
@@ -93,6 +87,16 @@ function canonMaps(): { canon: Map<CardCode, CardCode>; printings: Map<CardCode,
  *  one, else the lowest code outside the old Core Set. */
 export function canonCardCode(code: CardCode): CardCode {
 	return canonMaps().canon.get(code) ?? code;
+}
+
+/** The cards a deck running this printing counts for: the card itself, and for a significant modified
+ *  reprint the original as well. Running the original never counts for the reprint. */
+export function countsFor(code: CardCode): CardCode[] {
+	const canon = canonCardCode(code);
+	const card = cardByCode(canon);
+	return card?.duplicateOf && cardUtils.isSignificantModifiedReprint(card)
+		? [canon, canonCardCode(card.duplicateOf)]
+		: [canon];
 }
 
 /** Every printing of a card, the card itself included. */

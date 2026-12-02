@@ -7,22 +7,29 @@
 		spotlightCopies,
 		type InsightRowDef
 	} from '$lib/campaign/utils/card-filters';
-	import type { DeckTopEntry, InsightDeck } from '$lib/profile/profile-types';
+	import type { CountedDecks, DeckSource } from '$lib/campaign/decks/deck-views';
+	import type { CardStat, DeckTopEntry, InsightDeck } from '$lib/profile/profile-types';
 	import * as m from '$lib/paraglide/messages.js';
 	import CardSpotlightView from '../CardSpotlightView.svelte';
 	import DeckTopTable from '../DeckTopTable.svelte';
 
 	let {
-		cardUsage,
+		cardStats,
 		insightDecks,
 		lists,
+		source,
+		decksRunning,
 		charismaTopDecks,
 		relicTopDecks
 	}: {
-		cardUsage: Record<CardCode, number>;
+		cardStats: Record<CardCode, CardStat>;
 		insightDecks: InsightDeck[];
 		/** Decklists the rows are a share of. */
 		lists: number;
+		/** Where the rows find their decks. */
+		source: DeckSource;
+		/** The decks behind a card's count. */
+		decksRunning: (code: CardCode) => CountedDecks;
 		/** The decks with the most allies, most first. */
 		charismaTopDecks: DeckTopEntry[];
 		/** The decks with the most accessories, most first. */
@@ -48,12 +55,13 @@
 		insightRows(
 			[copies(charisma, 1), copies(relic, 1), copies(charisma, 2), copies(relic, 2)],
 			insightDecks,
-			lists
+			lists,
+			source
 		)
 	);
 </script>
 
-<CardSpotlightView {spotlights} {cardUsage} {rows}>
+<CardSpotlightView {spotlights} {cardStats} {rows} {decksRunning}>
 	<DeckTopTable
 		title={m.cards_core_charisma_top()}
 		rows={charismaTopDecks}

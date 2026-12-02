@@ -9,7 +9,6 @@ import type {
 	ProfilePayload
 } from '$lib/profile/profile-types';
 import * as m from '$lib/paraglide/messages.js';
-import { CARD_TYPES, type PlayerCardType } from './card-identity';
 import { emptyDeckTotals } from './deck-totals';
 import { emptyPlayRecord } from './play-record';
 
@@ -66,26 +65,11 @@ export function perList(sum: number, totals: DeckTotals): number | null {
 /** The commit icons, in the order `DeckTotals.icons` holds them. */
 const COMMIT_ICONS = ['willpower', 'intellect', 'combat', 'agility', 'wild'] as const;
 
-/** The average decklist: every figure is per list, to one decimal. */
-interface DeckShape {
-	types: { type: PlayerCardType; copies: number }[];
-	/** Copies at each resource cost; the last column holds that cost and above. */
-	curve: { cost: number; orMore: boolean; copies: number }[];
-	icons: { icon: (typeof COMMIT_ICONS)[number]; count: number }[];
-}
-
-/** What an average list of the totals looks like. */
-export function deckShape(totals: DeckTotals): DeckShape {
-	const average = (n: number) => perList(n, totals) ?? 0;
-	return {
-		types: CARD_TYPES.map((type, i) => ({ type, copies: average(totals.types[i]) })),
-		curve: totals.costs.map((copies, cost) => ({
-			cost,
-			orMore: cost === totals.costs.length - 1,
-			copies: average(copies)
-		})),
-		icons: COMMIT_ICONS.map((icon, i) => ({ icon, count: average(totals.icons[i]) }))
-	};
+/** The commit icons an average list of the totals carries, to one decimal. */
+export function commitIcons(
+	totals: DeckTotals
+): { icon: (typeof COMMIT_ICONS)[number]; count: number }[] {
+	return COMMIT_ICONS.map((icon, i) => ({ icon, count: perList(totals.icons[i], totals) ?? 0 }));
 }
 
 export interface DeckRecordLine {
@@ -133,6 +117,34 @@ export function deckListing(decks: DeckHistoryEntry[]): DeckListing {
 	const listed = decks.filter((d) => d.campaign || d.free);
 	const standalone = decks.filter((d) => d.standalone).length;
 	return { listed, standalone, hidden: decks.length - listed.length - standalone };
+}
+
+/** The decks behind a count. */
+export interface CountedDecks {
+	/** Those the profile lists, newest first. */
+	listed: DeckHistoryEntry[];
+	/** How many it doesn't. */
+	hidden: number;
+	/** Whether the profile shows campaigns. */
+	campaigns: boolean;
+	/** What each deck counts for, beside its investigator. */
+	figure?: (deck: DeckHistoryEntry) => string;
+}
+
+/** Where a count finds its decks. */
+export interface DeckSource {
+	decks: DeckHistoryEntry[];
+	campaigns: boolean;
+}
+
+/** The decks a count of `total` is of: the listed ones that meet `pred`, and the rest of it. */
+export function countedDecks(
+	{ decks, campaigns }: DeckSource,
+	total: number,
+	pred: (deck: DeckHistoryEntry) => boolean
+): CountedDecks {
+	const listed = decks.filter((d) => (d.campaign || d.free) && pred(d));
+	return { listed, hidden: Math.max(0, total - listed.length), campaigns };
 }
 
 /** A deck's deckbuilding choices as one line: "Guardian · 30 cards". */

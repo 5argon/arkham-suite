@@ -3,6 +3,7 @@
 import type { CardCode } from '@5argon/arkham-kohaku';
 import {
 	canonCardCode,
+	countsFor,
 	canonInvestigator,
 	deckFrontCode,
 	investigatorClass,
@@ -55,7 +56,7 @@ interface ChainSummary {
 	name: string;
 	upgrades: number;
 	xp: number;
-	/** Canonical codes of every card in any version. */
+	/** Canonical codes every card in any version counts for. */
 	cards: Set<CardCode>;
 }
 
@@ -66,7 +67,8 @@ function summarize(versions: DeckVersion[]): ChainSummary {
 	if (!s) {
 		const parsed = parseDeckVersions({ versions });
 		const cards = new Set<CardCode>();
-		for (const v of parsed) for (const [code] of v.entries) cards.add(canonCardCode(code));
+		for (const v of parsed)
+			for (const [code] of v.entries) for (const counted of countsFor(code)) cards.add(counted);
 		s = {
 			name: (parsed.at(-1)?.name ?? '').trim(),
 			upgrades: Math.max(0, parsed.length - 1),

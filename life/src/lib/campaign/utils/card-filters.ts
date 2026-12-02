@@ -6,23 +6,32 @@ import {
 	Product,
 	Slot,
 	type Card,
-	type CardCode
+	type CardCode,
+	type TestingBasicAction
 } from '@5argon/arkham-kohaku';
 import { cardByCode, getAllCards } from '$lib/card-data';
 import {
+	canonCardCode,
 	canonInvestigator,
 	cardClasses,
+	cardPrintings,
 	investigatorIdentities
 } from '$lib/campaign/decks/card-identity';
-import type { CustomizableUsage, InsightDeck } from '$lib/profile/profile-types';
+import { countedDecks, type CountedDecks, type DeckSource } from '$lib/campaign/decks/deck-views';
+import type { CardStat, CustomizableUsage, InsightDeck } from '$lib/profile/profile-types';
 
 export const isPermanent = (c: Card): boolean => c.permanent === true;
 export const isExceptional = (c: Card): boolean => c.exceptional === true;
 /** Restricted by investigator trait (On Their Heels → Detective / Hunter / Police / Reporter), unlike
  *  signature cards, which are restricted by investigator. */
 const isSpecialist = (c: Card): boolean => (c.restrictions?.trait?.length ?? 0) > 0;
-export const isLevel5 = (c: Card): boolean => c.xp === 5;
+export const isLevel =
+	(level: number) =>
+	(c: Card): boolean =>
+		c.xp === level;
 export const isSkillCard = (c: Card): boolean => c.cardType === CardType.Skill;
+/** Exiles itself, or can be exiled, as its effect. */
+export const isExile = (c: Card): boolean => c.exile === true;
 export const isResearched = (c: Card): boolean => c.researched === true;
 export const isCustomizable = (c: Card): boolean => c.customizationOptions !== undefined;
 
@@ -32,6 +41,33 @@ const specialistTraitsOf = (c: Card): string[] =>
 
 /** A card's own traits, lowercased. */
 const traitsOf = (c: Card): string[] => (c.traits ?? []).map((t) => t.toLowerCase());
+
+/** An asset taking this slot. */
+export const hasSlot =
+	(...slots: Slot[]) =>
+	(c: Card): boolean =>
+		c.cardType === CardType.Asset && (c.slots ?? []).some((s) => slots.includes(s));
+export const isAlly = hasSlot(Slot.Ally);
+
+/** A card of this type with any of these traits (lowercase). */
+export const typeWithTrait =
+	(type: CardType, ...traits: string[]) =>
+	(c: Card): boolean =>
+		c.cardType === type && traitsOf(c).some((t) => traits.includes(t));
+
+export const isFastEvent = (c: Card): boolean => c.cardType === CardType.Event && c.fast === true;
+
+/** An event with an ability that is this action. */
+export const eventWithAction =
+	(action: TestingBasicAction) =>
+	(c: Card): boolean =>
+		c.cardType === CardType.Event && (c.actions ?? []).includes(action);
+
+/** Whether the printed resource cost is from `min` to `max`; a card with no cost, or X, never is. */
+export const costsBetween =
+	(min: number, max: number) =>
+	(c: Card): boolean =>
+		typeof c.cost === 'number' && c.cost >= min && c.cost <= max;
 
 /** The cards behind `codes` that the bundled database knows, in order. */
 export function resolveCards(
@@ -111,6 +147,12 @@ const displayPrinting = (cards: Card[]): Card =>
 	cards.find((c) => c.product === Product.CoreSet2026) ??
 	cards[0];
 
+/** Every printing of these cards: their reprints in other products, and the card they reprint. */
+const everyPrinting = (cards: Card[]): CardCode[] => [
+	...new Set(cards.flatMap((c) => cardPrintings(c.code).map((p) => p.code)))
+];
+
+/** The core sets' cards of these names and level, each with every printing it has anywhere. */
 function spotlightByNames(names: string[], xp: number): SpotlightCard[] {
 	const want = new Set(names.map((n) => n.toLowerCase()));
 	const byName = new Map<string, Card[]>();
@@ -126,7 +168,7 @@ function spotlightByNames(names: string[], xp: number): SpotlightCard[] {
 	return names.flatMap((name) => {
 		const cards = byName.get(name);
 		return cards?.length
-			? [{ name, codes: cards.map((c) => c.code), displayCode: displayPrinting(cards).code }]
+			? [{ name, codes: everyPrinting(cards), displayCode: displayPrinting(cards).code }]
 			: [];
 	});
 }
@@ -135,6 +177,28 @@ let _coreNeutralL0: SpotlightCard[] | null = null;
 export function coreNeutralL0Cards(): SpotlightCard[] {
 	return (_coreNeutralL0 ??= spotlightByNames(CORE_NEUTRAL_L0_NAMES, 0));
 }
+let _coreAllies: SpotlightCard[] | null = null;
+/** Every Level 0 ally of the core sets, each with every printing it has: the earlier core set's
+ *  first, then the 2026 one's, by card number. */
+export function coreAllyL0Cards(): SpotlightCard[] {
+	if (_coreAllies) return _coreAllies;
+	const allies = getAllCards()
+		.filter(
+			(c) =>
+				CORE_PRODUCTS.has(c.product) &&
+				cardUtils.deckbuildingPlayerCardsFilter(c) &&
+				c.cardType === CardType.Asset &&
+				(c.xp ?? 0) === 0 &&
+				(c.slots ?? []).includes(Slot.Ally)
+		)
+		.sort(
+			(a, b) =>
+				Number(a.product === Product.CoreSet2026) - Number(b.product === Product.CoreSet2026) ||
+				a.code.localeCompare(b.code)
+		);
+	return (_coreAllies = spotlightByNames([...new Set(allies.map((c) => c.name))], 0));
+}
+
 let _charismaRelic: SpotlightCard[] | null = null;
 export function charismaRelicCards(): SpotlightCard[] {
 	return (_charismaRelic ??= spotlightByNames(CHARISMA_RELIC_NAMES, 3));
@@ -151,7 +215,7 @@ function traitSkillSpotlights(product: Product, trait: string): SpotlightCard[] 
 				traitsOf(c).includes(trait)
 		)
 		.sort((a, b) => a.code.localeCompare(b.code))
-		.map((c) => ({ name: c.name, codes: [c.code], displayCode: c.code }));
+		.map((c) => ({ name: c.name, codes: everyPrinting([c]), displayCode: c.code }));
 }
 
 let _desperate: SpotlightCard[] | null = null;
@@ -176,7 +240,7 @@ export function coreNeutralSkillUpgradeCards(): SpotlightCard[] {
 		'60325', // Manual Dexterity (Winifred Habbamock)
 		'60424', // Guts (Jacqueline Fine)
 		'60526' // Unexpected Courage (Stella Clark)
-	]).map((c) => ({ name: c.name, codes: [c.code], displayCode: c.code })));
+	]).map((c) => ({ name: c.name, codes: everyPrinting([c]), displayCode: c.code })));
 }
 
 /** One spotlight per (name, level), merging every reprint across all products; a level above 0 is
@@ -200,42 +264,107 @@ function reprintSpotlights(specs: { name: string; xp: number }[]): SpotlightCard
 	});
 }
 
-let _viciousBlowDeduction: SpotlightCard[] | null = null;
-export function viciousBlowDeductionCards(): SpotlightCard[] {
-	return (_viciousBlowDeduction ??= reprintSpotlights([
-		{ name: 'Vicious Blow', xp: 0 },
-		{ name: 'Vicious Blow', xp: 2 },
-		{ name: 'Deduction', xp: 0 },
-		{ name: 'Deduction', xp: 2 }
-	]));
-}
+/** Level 0 cards whose "could take it but didn't" rate the precompute tallies over every deck. An
+ *  entry of several cards is one check: a deck that could take any of them is eligible, and running
+ *  any of them uses it (Lucky! and Timely Intervention, so a player of one chapter's core set still
+ *  shows the staple). An entry with `minWillpower` only counts the decks of investigators with at
+ *  least that willpower; one with `notUsingMin` counts every deck, but only calls out skipping it in
+ *  the decks of investigators that strong. */
+const ELIGIBILITY_CARDS = [
+	{ id: 'viciousBlow', names: ['Vicious Blow'], notUsingMin: { skill: 'combat', min: 4 } },
+	{ id: 'deduction', names: ['Deduction'], notUsingMin: { skill: 'intellect', min: 4 } },
+	{ id: 'magnifyingGlass', names: ['Magnifying Glass'] },
+	{ id: 'milanDorothy', names: ['Dr. Milan Christopher', 'Dorothy Simmons'] },
+	{ id: 'shrivelling', names: ['Shrivelling'], minWillpower: 4 },
+	{ id: 'cosmicFlame', names: ['Cosmic Flame'], minWillpower: 4 },
+	{ id: 'wardOfProtection', names: ['Ward of Protection'] },
+	{ id: 'arcaneInitiate', names: ['Arcane Initiate'] },
+	{ id: 'luckyCigaretteCase', names: ['Lucky Cigarette Case'] },
+	{ id: 'pickpocketingStickyFingers', names: ['Pickpocketing', 'Sticky Fingers'] },
+	{ id: 'luckyTimelyIntervention', names: ['Lucky!', 'Timely Intervention'] },
+	{ id: 'lookWhatIFound', names: ['"Look what I found!"'] },
+	// The core sets' stat talents, one per class: the Revised Core Set's, then the 2026 one's.
+	{ id: 'physicalTraining', names: ['Physical Training'] },
+	{ id: 'hyperawareness', names: ['Hyperawareness'] },
+	{ id: 'hardKnocks', names: ['Hard Knocks'] },
+	{ id: 'arcaneStudies', names: ['Arcane Studies'] },
+	{ id: 'digDeep', names: ['Dig Deep'] },
+	{ id: 'endurance', names: ['Endurance'] },
+	{ id: 'sharpRhetoric', names: ['Sharp Rhetoric'] },
+	{ id: 'silverTongue', names: ['Silver Tongue'] },
+	{ id: 'spiritualIntuition', names: ['Spiritual Intuition'] },
+	{ id: 'levelheaded', names: ['Levelheaded'] }
+] as const;
+export type EligibilityCardId = (typeof ELIGIBILITY_CARDS)[number]['id'];
 
-/** A card whose "could include it but didn't" rate the precompute tallies over every deck: a deck is
- *  eligible when its investigator and meta can take any of `eligibilityCodes` (kohaku `card.canUse`),
- *  and used it when any version ran one of `usedCodes`. */
-interface EligibilityTarget {
-	id: string;
+/** A check whose "could include it but didn't" rate the precompute tallies over every deck: a deck
+ *  is eligible when its investigator and meta can take any of `eligibilityCodes` (kohaku
+ *  `card.canUse`), and used it when any version ran one of `usedCodes`. */
+export interface EligibilityTarget {
+	id: EligibilityCardId;
+	/** Its cards' names, joined for a row label. */
+	name: string;
+	/** Each card at Level 0, every reprint. */
+	spotlights: SpotlightCard[];
 	eligibilityCodes: CardCode[];
 	usedCodes: CardCode[];
+	/** Printings that, left in the final version, mean the card was kept: its own, and every
+	 *  higher level of it, since upgrading is not removing. */
+	keptCodes: CardCode[];
+	/** Only the decks of investigators with at least this willpower count. */
+	minWillpower?: number;
+	/** Only the decks of investigators this strong count as not using it. */
+	notUsingMin?: SkillMin;
 }
 
-/** Vicious Blow and Deduction, each merging its Level 0 and Level 2 printings. */
-export function viciousBlowDeductionEligibility(): EligibilityTarget[] {
-	const sp = viciousBlowDeductionCards();
-	const sl = (name: string): SpotlightCard | undefined => sp.find((s) => s.name === name);
-	const target = (id: string, l0: string, l2: string): EligibilityTarget => {
-		const a = sl(l0);
-		const b = sl(l2);
-		return {
-			id,
-			eligibilityCodes: [a?.displayCode, b?.displayCode].filter((c): c is CardCode => !!c),
-			usedCodes: [...(a?.codes ?? []), ...(b?.codes ?? [])]
-		};
+/** A skill an investigator must print at least `min` of. */
+export interface SkillMin {
+	skill: 'willpower' | 'intellect' | 'combat' | 'agility';
+	min: number;
+}
+
+/** Whether an investigator card meets a minimum; anyone meets none. */
+export function meetsSkillMin(card: Card | undefined, need: SkillMin | undefined): boolean {
+	if (!need) return true;
+	const skills = {
+		willpower: card?.skillWillpower,
+		intellect: card?.skillIntellect,
+		combat: card?.skillCombat,
+		agility: card?.skillAgility
 	};
-	return [
-		target('viciousBlow', 'Vicious Blow', 'Vicious Blow (2)'),
-		target('deduction', 'Deduction', 'Deduction (2)')
-	];
+	return (skills[need.skill] ?? 0) >= need.min;
+}
+
+let _eligibility: EligibilityTarget[] | null = null;
+/** Every tracked check, its cards at Level 0. */
+export function eligibilityTargets(): EligibilityTarget[] {
+	return (_eligibility ??= ELIGIBILITY_CARDS.flatMap((tracked) => {
+		const names: readonly string[] = tracked.names;
+		// Every reprint at Level 0, so a card the 2026 Core Set reprints counts its earlier printings.
+		const spotlights = reprintSpotlights(names.map((name) => ({ name, xp: 0 })));
+		if (!spotlights.length) return [];
+		const everyLevel = getAllCards()
+			.filter((c) => names.includes(c.name) && cardUtils.deckbuildingPlayerCardsFilter(c))
+			.map((c) => c.code);
+		const levelZero = spotlights.flatMap((s) => s.codes);
+		return [
+			{
+				id: tracked.id,
+				name: names.join(' / '),
+				spotlights,
+				eligibilityCodes: spotlights.map((s) => s.displayCode),
+				usedCodes: levelZero,
+				keptCodes: [...new Set([...levelZero, ...everyLevel])],
+				...('minWillpower' in tracked ? { minWillpower: tracked.minWillpower } : {}),
+				...('notUsingMin' in tracked ? { notUsingMin: tracked.notUsingMin } : {})
+			}
+		];
+	}));
+}
+
+/** The tracked cards with these ids, in that order. */
+export function eligibilityTargetsOf(ids: EligibilityCardId[]): EligibilityTarget[] {
+	return ids.flatMap((id) => eligibilityTargets().filter((t) => t.id === id));
 }
 
 let _coreCantrips: SpotlightCard[] | null = null;
@@ -254,7 +383,6 @@ export function insightTrackedCodeSet(): Set<CardCode> {
 			...desperateCards(),
 			...innateCards(),
 			...coreNeutralSkillUpgradeCards(),
-			...viciousBlowDeductionCards(),
 			...coreCantripCards()
 		])
 			for (const code of sc.codes) _insightCodes.add(code);
@@ -262,14 +390,14 @@ export function insightTrackedCodeSet(): Set<CardCode> {
 	return _insightCodes;
 }
 
-/** A spotlight's display card with its lifetime use count summed over its printings. */
+/** A spotlight's display card with how many decks ran it, any printing: once each. */
 export function spotlightTiles(
 	spotlights: SpotlightCard[],
-	cardUsage: Record<CardCode, number>
+	cardStats: Record<CardCode, CardStat>
 ): { card: Card; count: number }[] {
 	return spotlights.flatMap((s) => {
 		const card = cardByCode(s.displayCode);
-		return card ? [{ card, count: s.codes.reduce((n, c) => n + (cardUsage[c] ?? 0), 0) }] : [];
+		return card ? [{ card, count: cardStats[canonCardCode(s.displayCode)]?.decks ?? 0 }] : [];
 	});
 }
 
@@ -286,6 +414,8 @@ export interface InsightRow {
 	total: number;
 	/** Print the denominator inline instead. */
 	showTotal?: boolean;
+	/** The decks of `count`. */
+	decks: () => CountedDecks;
 }
 
 export interface InsightRowDef {
@@ -300,13 +430,35 @@ export interface InsightRowDef {
 export function insightRows(
 	defs: InsightRowDef[],
 	decks: InsightDeck[],
-	total: number
+	total: number,
+	source: DeckSource
 ): InsightRow[] {
 	return defs.map((d) => {
 		const met = qualifyingInvestigators(decks, d.pred);
-		if (!d.not) return { label: d.label(), total, ...met };
+		const meeting = () =>
+			new Set(decks.flatMap((deck) => (deck.id && d.pred(deck) ? [deck.id] : [])));
+		if (!d.not)
+			return {
+				label: d.label(),
+				total,
+				...met,
+				decks: () => {
+					const ids = meeting();
+					return countedDecks(source, met.count, (deck) => ids.has(deck.id));
+				}
+			};
 		const { investigators } = qualifyingInvestigators(decks, (deck) => !d.pred(deck));
-		return { label: d.label(), total, count: Math.max(0, total - met.count), investigators };
+		const count = Math.max(0, total - met.count);
+		return {
+			label: d.label(),
+			total,
+			count,
+			investigators,
+			decks: () => {
+				const ids = meeting();
+				return countedDecks(source, count, (deck) => deck.totals.lists > 0 && !ids.has(deck.id));
+			}
+		};
 	});
 }
 
@@ -336,6 +488,8 @@ export function customizableOptionXp(): Record<CardCode, number[]> {
 }
 
 interface CustomizableOptionRow {
+	/** The option's index on the card. */
+	index: number;
 	title: string;
 	description: string;
 	/** Boxes to tick before the option applies. */
@@ -372,6 +526,7 @@ export function customizableRows(
 				const o = u?.options[String(i)];
 				return [
 					{
+						index: i,
 						title: opt.text.title,
 						description: opt.text.description ?? '',
 						boxes: opt.xp ?? 0,

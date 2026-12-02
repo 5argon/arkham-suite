@@ -1,12 +1,12 @@
 <!-- @component Specialist cards fielded: the investigators who ran any, and per allowed trait which cards an investigator of that trait ran. -->
 <script lang="ts">
-	import { CardSquare } from '@5argon/arkham-life-ui';
 	import type { Card, CardCode } from '@5argon/arkham-kohaku';
 	import { specialistMatrix } from '$lib/campaign/utils/card-filters';
 	import {
 		HoverTip,
 		HoverTipState,
 		SectionLabel,
+		TipCardSquare,
 		WidgetEmpty
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
@@ -20,15 +20,7 @@
 </script>
 
 {#snippet square(card: Card, lit: boolean, small = false)}
-	<span
-		role="img"
-		aria-label={card.name}
-		class={lit ? '' : 'grayscale'}
-		onmouseenter={(e) => tip.showText(card.name, e)}
-		onmouseleave={tip.hide}
-	>
-		<CardSquare {card} greyedOut={!lit} {small} />
-	</span>
+	<TipCardSquare {card} {tip} greyedOut={!lit} {small} />
 {/snippet}
 
 {#if matrix.traits.length}

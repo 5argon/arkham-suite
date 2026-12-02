@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { cardByCode, getAllCards } from '$lib/card-data';
 import cardsData from '$lib/data/cards.json';
-import { Product, Slot } from '@5argon/arkham-kohaku';
+import { BasicAction, card as cardUtils, CardType, Product, Slot } from '@5argon/arkham-kohaku';
 import type {
 	CardStat,
 	DeckEntry,
@@ -10,10 +10,29 @@ import type {
 	InvestigatorCareer,
 	InvestigatorDecks
 } from '$lib/profile/profile-types';
-import { insightRows } from '$lib/campaign/utils/card-filters';
+import {
+	charismaRelicCards,
+	coreAllyL0Cards,
+	coreCantripCards,
+	coreNeutralL0Cards,
+	coreNeutralSkillUpgradeCards,
+	desperateCards,
+	eligibilityTargets,
+	hasSlot,
+	typeWithTrait,
+	costsBetween,
+	eventWithAction,
+	isAlly,
+	isFastEvent,
+	eligibilityTargetsOf,
+	innateCards,
+	insightRows,
+	spotlightTiles
+} from '$lib/campaign/utils/card-filters';
 import { investigatorSlug, resolveInvestigatorSlug } from '$lib/campaign/profile/profile-slugs';
 import {
 	canonCardCode,
+	countsFor,
 	canonInvestigator,
 	canonPlayerCards,
 	cardPrintings,
@@ -28,27 +47,28 @@ import {
 	basicWeaknessPool,
 	cardInsights,
 	cardUsageChapters,
-	MULTICLASS,
-	playerCardUsage,
 	classCardUsers,
-	topBySlot,
+	MULTICLASS,
 	ownedCanonCards,
-	pickRateFloor,
+	playerCardUsage,
 	productItems,
 	purchasesByLevel,
 	rankedCards,
+	shareMark,
+	sharePercent,
 	topBy,
-	topPickRates,
+	topBySlot,
 	usageTier,
 	usageTierCut,
 	weaknessChapters,
 	type CardUsageCell
 } from './card-views';
 import { deckCareerAccumulator, type DeckInput } from './deck-career';
-import { buildDeckHistory } from './deck-history';
+import { buildDeckHistory, namedInsightDecks } from './deck-history';
 import { emptyDeckTotals } from './deck-totals';
-import { parseDeckVersions } from './deck-versions';
-import { deckListing, deckRecordLines, deckShape, perList } from './deck-views';
+import { parseDeckVersions, type DeckVersionSlots } from './deck-versions';
+import { chainFootprint, eligibilityAccumulator } from './insight-scan';
+import { commitIcons, countedDecks, deckListing, deckRecordLines, perList } from './deck-views';
 import {
 	classAffinities,
 	investigatorFates,
@@ -113,6 +133,26 @@ describe('card identity', () => {
 		expect(hasCorePrinting('04236')).toBe(false);
 	});
 
+	it('folds a modified reprint, unless it is a significant one', () => {
+		for (const code of cardUtils.modifiedReprints) {
+			const card = cardByCode(code)!;
+			const original = cardByCode(card.duplicateOf!)!;
+			expect(card.name, code).toBe(original.name);
+			const own = cardUtils.isSignificantModifiedReprint(card);
+			expect(canonCardCode(code) === canonCardCode(original.code), code).toBe(!own);
+		}
+		// Guts is the Revised Core Set's, the 2026 Machete is not.
+		expect(canonCardCode('12090')).toBe('01589');
+		expect(canonCardCode('12020')).toBe('12020');
+		expect(canonCardCode('01020')).toBe('01520');
+		expect(hasCorePrinting('12020')).toBe(true);
+		expect(
+			canonPlayerCards()
+				.filter((c) => c.name === 'Machete')
+				.map((c) => c.code)
+		).toEqual(expect.arrayContaining(['01520', '12020']));
+	});
+
 	it('the resolved cards carry every duplicate link of the bundled data', () => {
 		const linked = (cardsData as unknown as { code: string; duplicate_of?: string }[]).filter(
 			(c) => c.duplicate_of
@@ -145,11 +185,12 @@ const investigator = (code: string): DeckInput['investigator'] => ({
 function deck(
 	id: string,
 	inv: string,
-	versions: { slots: Record<string, number>; xp_spent?: number | null; exile_string?: string }[],
+	versions: { slots: Record<string, number>; xp_spent?: number | null }[],
 	extra: Partial<DeckInput> = {}
 ): DeckInput {
 	return {
 		id,
+		owner: null,
 		campaignId: `c-${id}`,
 		standalone: false,
 		investigator: investigator(inv),
@@ -165,7 +206,7 @@ function deck(
 }
 
 describe('deck career', () => {
-	it('tells a purchase from an upgrade from a cut', () => {
+	it('counts a levelled card missing from the first version as bought', () => {
 		const acc = deckCareerAccumulator();
 		acc.add(
 			deck('a', '01001', [
@@ -176,15 +217,12 @@ describe('deck career', () => {
 			])
 		);
 		const { cardStats, decks } = acc.result();
-		expect(cardStats[canonCardCode('01088')]).toMatchObject({ decks: 1, cut: 1, bought: 0 });
-		expect(cardStats[canonCardCode('01018')]).toMatchObject({ decks: 1, cut: 0 });
-		expect(cardStats[canonCardCode('01028')]).toMatchObject({ decks: 1, bought: 1 });
-		expect(cardStats[canonCardCode('01020')]).toMatchObject({ decks: 1, cut: 0, bought: 0 });
+		expect(cardStats[canonCardCode('01088')]).toEqual({ decks: 1, bought: 0 });
+		expect(cardStats[canonCardCode('01018')]).toEqual({ decks: 1, bought: 0 });
+		expect(cardStats[canonCardCode('01028')]).toEqual({ decks: 1, bought: 1 });
+		expect(cardStats[canonCardCode('01020')]).toEqual({ decks: 1, bought: 0 });
 		expect(decks[0]).toMatchObject({ investigator: '01001', cls: 'guardian', upgrades: 1, xp: 4 });
 		expect(decks[0].totals.size).toBe(5);
-		expect(decks[0].totals.types).toEqual([3, 0, 2]);
-		// Machete costs 3, two Beat Cop (2) cost 4 each; Guts has no cost.
-		expect(decks[0].totals.costs).toEqual([0, 0, 0, 1, 2, 0]);
 	});
 
 	it('falls back to the growth of the list when ArkhamDB recorded no XP', () => {
@@ -209,27 +247,60 @@ describe('deck career', () => {
 		expect(Object.keys(cardStats)).toHaveLength(0);
 	});
 
-	it('counts a card against the decks that could include it', () => {
+	it('counts a significant modified reprint for the original too, never the other way', () => {
+		const acc = deckCareerAccumulator();
+		acc.add(deck('a', '01001', [{ slots: { '12020': 2 } }])); // the 2026 Machete
+		acc.add(deck('b', '01001', [{ slots: { '01020': 2 } }])); // the Core Set Machete
+		acc.add(deck('c', '01001', [{ slots: { '01520': 1 } }, { slots: { '12020': 1 } }])); // both
+		const { cardStats, investigatorDecks } = acc.result();
+		expect(cardStats['01520']).toEqual({ decks: 3, bought: 0 });
+		expect(cardStats['12020']).toEqual({ decks: 2, bought: 0 });
+		// Guardian cards in the decks: one, one, and both Machetes.
+		expect(investigatorDecks[0].classCards.guardian).toBe(4);
+		expect(countsFor('12020')).toEqual(['12020', '01520']);
+		expect(countsFor('01020')).toEqual(['01520']);
+	});
+
+	it('keeps the cards a deck counts for, over every version', () => {
+		const acc = deckCareerAccumulator();
+		acc.add(
+			deck('a', '01001', [
+				{ slots: { '12020': 2, '01089': 2 } },
+				{ slots: { '12020': 2, '01028': 1 } }
+			])
+		);
+		expect(acc.result().decks[0].cards).toEqual(['01520', '01528', '01589', '12020']);
+	});
+
+	it('counts any version of another modified reprint as the same card', () => {
+		const acc = deckCareerAccumulator();
+		acc.add(deck('a', '01001', [{ slots: { '12091': 2 } }])); // the 2026 Manual Dexterity
+		acc.add(deck('b', '01001', [{ slots: { '01092': 2 } }])); // the Core Set one
+		const { cardStats } = acc.result();
+		expect(cardStats[canonCardCode('12091')]).toEqual({ decks: 2, bought: 0 });
+		expect(canonCardCode('12091')).toBe(canonCardCode('01092'));
+	});
+
+	it('counts each deck that ran a card once', () => {
 		const acc = deckCareerAccumulator();
 		acc.add(deck('a', '01001', [{ slots: { '01020': 1 } }])); // Roland runs Machete
 		acc.add(deck('b', '01501', [{ slots: { '01588': 1 } }])); // Roland again, without it
-		acc.add(deck('c', '01002', [{ slots: { '01588': 1 } }])); // Daisy cannot take Machete
+		acc.add(deck('c', '01002', [{ slots: { '01588': 1 } }])); // Daisy
 		const { cardStats, investigatorDecks } = acc.result();
-		expect(cardStats[canonCardCode('01020')]).toEqual({ decks: 1, eligible: 2, bought: 0, cut: 0 });
-		expect(cardStats['01588']).toMatchObject({ decks: 2, eligible: 3 });
+		expect(cardStats[canonCardCode('01020')]).toEqual({ decks: 1, bought: 0 });
+		expect(cardStats['01588']).toEqual({ decks: 2, bought: 0 });
 		// Both Roland printings are one investigator.
 		expect(investigatorDecks.map((i) => i.code).sort()).toEqual(['01001', '01002']);
 	});
 
-	it('records exiles and the other investigators at the table', () => {
+	it('records the other investigators at the table', () => {
 		const acc = deckCareerAccumulator();
 		acc.add(
-			deck('a', '01001', [{ slots: {} }, { slots: {}, exile_string: '02115,02115' }], {
+			deck('a', '01001', [{ slots: {} }], {
 				tableInvestigators: ['01502', '90001']
 			})
 		);
 		const r = acc.result();
-		expect(r.exiled).toEqual([{ code: '02115', copies: 2 }]);
 		expect(r.investigatorDecks[0].partners).toEqual([{ code: '01002', decks: 1 }]);
 	});
 
@@ -269,6 +340,7 @@ describe('the deck scan beyond one deck', () => {
 		// Emergency Cache ran in two decks, under two printings.
 		expect(usedOnceRaw['01588']).toBeUndefined();
 		expect(usedOnceRaw[canonCardCode('01020')]).toEqual({
+			owner: null,
 			investigator: '01001',
 			campaignId: 'c-a'
 		});
@@ -287,13 +359,17 @@ describe('the deck scan beyond one deck', () => {
 describe('deck history', () => {
 	const entry = (id: string, inv: string, cls: string, xp = 0): DeckEntry => ({
 		id,
+		owner: `u-${id}`,
 		campaignId: `c-${id}`,
 		investigator: inv,
 		cls,
 		name: id,
 		upgrades: 0,
 		xp,
-		totals: emptyDeckTotals()
+		totals: emptyDeckTotals(),
+		cards: ['01520'],
+		checks: { viciousBlow: 'kept' },
+		customized: { '09021': { level: 1, options: [0] } }
 	});
 	const ran: InvestigatorDecks[] = [
 		{
@@ -334,7 +410,8 @@ describe('deck history', () => {
 			'c-b': { state: 'attempted', tier: 'hard', family: 'notz' },
 			'c-c': { state: null, tier: 'standard', family: 'notz' }
 		},
-		traumaEvents: []
+		traumaEvents: [],
+		memberUids: ['u-x', 'u-a']
 	});
 
 	it('joins each deck with its campaign, newest first', () => {
@@ -344,6 +421,14 @@ describe('deck history', () => {
 		expect(a.outcome).toBe('cleared');
 		// An unlisted campaign keeps its deck but not its identity.
 		expect(history.deckHistory.find((d) => d.id === 'b')!.campaign).toBeNull();
+		// Nor does it tell what the deck ran.
+		expect(a).toMatchObject({ cards: ['01520'], checks: { viciousBlow: 'kept' } });
+		const b = history.deckHistory.find((d) => d.id === 'b')!;
+		expect(b.cards).toEqual([]);
+		for (const told of ['checks', 'customized', 'member'] as const) expect(b[told]).toBeUndefined();
+		// Whose deck it is, is told by the group's member, never by uid.
+		expect(a.member).toBe(1);
+		for (const d of history.deckHistory) expect(d).not.toHaveProperty('owner');
 		// No recorded ending: no outcome and no tier.
 		expect(history.deckHistory.find((d) => d.id === 'c')).toMatchObject({
 			outcome: null,
@@ -390,7 +475,8 @@ describe('deck history', () => {
 			campaigns: [],
 			playDates: {},
 			playOutcomes: {},
-			traumaEvents: []
+			traumaEvents: [],
+			memberUids: []
 		});
 		expect(carolyn.investigatorCareers[0].cls).toBe('seeker');
 		expect(carolyn.deckHistory.map((d) => d.cls)).toEqual(['seeker', 'seeker', 'seeker']);
@@ -672,16 +758,14 @@ describe('card views', () => {
 	const stat = (decks: number, more: Partial<CardStat> = {}): CardStat => ({
 		decks,
 		bought: 0,
-		cut: 0,
-		eligible: decks,
 		...more
 	});
 	// Machete, Beat Cop (2), Emergency Cache, Magnifying Glass, Charisma, Rite of Seeking (4).
 	const cardStats: Record<string, CardStat> = {
-		'01520': stat(3, { eligible: 4 }),
-		'01528': stat(1, { bought: 1, eligible: 4 }),
-		'01588': stat(2, { cut: 1, eligible: 10 }),
-		'01530': stat(2, { eligible: 2 }),
+		'01520': stat(3),
+		'01528': stat(1, { bought: 1 }),
+		'01588': stat(2),
+		'01530': stat(2),
 		'01694': stat(1, { bought: 1 }),
 		'02233': stat(1, { bought: 1 })
 	};
@@ -701,21 +785,12 @@ describe('card views', () => {
 			'01520',
 			'01588'
 		]);
-		expect(topBy(ranks, (r) => r.stat.cut, 5).map((r) => r.card.code)).toEqual(['01588']);
 		// Three purchases tie on one deck each: by name.
 		expect(topBy(ranks, (r) => r.stat.bought, 5).map((r) => r.card.name)).toEqual([
 			'Beat Cop',
 			'Charisma',
 			'Rite of Seeking'
 		]);
-	});
-
-	it('ranks pick rates only over cards enough decks could take', () => {
-		const ranks = rankedCards(cardStats);
-		expect(pickRateFloor(4)).toBe(3);
-		expect(pickRateFloor(40)).toBe(8);
-		// Magnifying Glass was picked by both decks that could, but two is under the floor.
-		expect(topPickRates(ranks, 3, 2).map((r) => r.card.code)).toEqual(['01520', '01528']);
 	});
 
 	it('counts purchases by level', () => {
@@ -732,6 +807,14 @@ describe('card views', () => {
 		const rcore = cardInsights(cardStats, [Product.RevisedCoreSet], null);
 		expect(rcore.played).toBe(5); // all but Rite of Seeking (4), which is not owned
 		expect(rcore.byClass.find((c) => c.cls === 'guardian')).toMatchObject({ played: 2 });
+		expect(rcore.byClass.map((c) => c.cls)).toEqual([
+			'guardian',
+			'seeker',
+			'rogue',
+			'mystic',
+			'survivor',
+			'neutral'
+		]);
 		expect(rcore.byLevel.find((l) => l.level === 3)).toMatchObject({ played: 1 });
 		expect(cardInsights(cardStats, [Product.RevisedCoreSet], 'seeker').played).toBe(1);
 		// Charisma was run as its Revised Core Set printing; its 2026 printing lights too.
@@ -767,10 +850,37 @@ describe('insight rows', () => {
 	const hasKnife = { label: () => 'Knife', pred: (d: InsightDeck) => !!d.slots['01586'] };
 
 	it('counts the decks that meet a condition, or the rest of the lists', () => {
-		const [used, notUsed] = insightRows([hasKnife, { ...hasKnife, not: true }], decks, 5);
+		const [used, notUsed] = insightRows([hasKnife, { ...hasKnife, not: true }], decks, 5, {
+			decks: [],
+			campaigns: true
+		});
 		expect(used).toMatchObject({ count: 1, total: 5, investigators: ['01001'] });
 		// Three lists ran no tracked card at all: they did not use it either.
 		expect(notUsed).toMatchObject({ count: 4, total: 5, investigators: ['01002'] });
+	});
+
+	it('opens the decks it counts, those the profile does not name as a number', () => {
+		const deck = (id: string, lists = 1, campaign: object | null = {}) =>
+			({ id, campaign, totals: { ...emptyDeckTotals(), lists } }) as DeckHistoryEntry;
+		// 'c' ran no tracked card, 'd' has no list, 'h' is of a campaign that isn't listed.
+		const history = [deck('a'), deck('b'), deck('c'), deck('d', 0), deck('h', 1, null)];
+		const scanned = namedInsightDecks(
+			[
+				{ ...decks[0], id: 'a' },
+				{ ...decks[1], id: 'b' },
+				{ ...decks[0], id: 'h' }
+			],
+			history
+		);
+		expect(scanned.map((d) => d.id)).toEqual(['a', 'b', undefined]);
+		const [used, notUsed] = insightRows([hasKnife, { ...hasKnife, not: true }], scanned, 4, {
+			decks: history,
+			campaigns: true
+		});
+		expect(used.count).toBe(2);
+		expect(used.decks()).toMatchObject({ listed: [{ id: 'a' }], hidden: 1 });
+		expect(notUsed.count).toBe(2);
+		expect(notUsed.decks()).toMatchObject({ listed: [{ id: 'b' }, { id: 'c' }], hidden: 0 });
 	});
 });
 
@@ -794,20 +904,25 @@ describe('deck views', () => {
 		expect(deckRecordLines([listed('a', 0)])).toEqual([]);
 	});
 
-	it('describes the average list from the sums', () => {
+	it('averages the commit icons over the lists', () => {
 		const totals = {
 			...emptyDeckTotals(),
 			lists: 2,
 			size: 60,
-			types: [30, 20, 10] as [number, number, number],
-			costs: [10, 10, 10, 10, 4, 6],
 			icons: [10, 20, 30, 40, 5] as [number, number, number, number, number]
 		};
-		const shape = deckShape(totals);
-		expect(shape.types.map((t) => t.copies)).toEqual([15, 10, 5]);
-		expect(shape.curve[5]).toEqual({ cost: 5, orMore: true, copies: 3 });
-		expect(shape.icons[3]).toEqual({ icon: 'agility', count: 20 });
+		expect(commitIcons(totals)[3]).toEqual({ icon: 'agility', count: 20 });
 		expect(perList(5, emptyDeckTotals())).toBeNull();
+	});
+
+	it('lists the decks behind a count, the rest of it unnamed', () => {
+		const ran = (id: string, cards: string[]) => ({ ...listed(id, 30), cards });
+		const decks = [ran('a', ['01520']), ran('b', ['01589']), ran('c', ['01520']), ran('h', [])];
+		const running = countedDecks({ decks, campaigns: true }, 4, (d) => d.cards.includes('01520'));
+		expect(running).toMatchObject({
+			listed: [{ id: 'a' }, { id: 'c' }],
+			hidden: 2
+		});
 	});
 
 	it('lists the decks of listed campaigns and counts the rest', () => {
@@ -861,12 +976,209 @@ describe('investigator views', () => {
 				]
 			},
 			investigatorCareers: careers,
-			cardStats: { '01520': { decks: 2, bought: 0, cut: 0, eligible: 2 } },
+			cardStats: { '01520': { decks: 2, bought: 0 } },
 			settings: { ownedProducts: [Product.RevisedCoreSet] }
 		} as unknown as Parameters<typeof classAffinities>[0]);
 		expect(affinities.map((a) => a.cls).slice(0, 2)).toEqual(['guardian', 'seeker']);
 		expect(affinities[0]).toMatchObject({ decks: 2, played: 1, cardsPlayed: 1, xp: 9 });
 		expect(affinities[0].share).toBeCloseTo(2 / 3);
 		expect(affinities[0].top).toEqual(['01001']);
+	});
+});
+
+describe('Vicious Blow and Deduction', () => {
+	const version = (sequenceIndex: number, entries: [string, number][]): DeckVersionSlots => ({
+		sequenceIndex,
+		entries,
+		xpSpent: null,
+		customizations: {}
+	});
+	const chain = (...lists: [string, number][][]) =>
+		chainFootprint(
+			lists.map((entries, i) => version(i, entries)),
+			new Set(),
+			[]
+		);
+
+	it('counts Level 0 only; an upgrade to Level 2 keeps the card rather than removing it', () => {
+		const [vb] = eligibilityTargetsOf(['viciousBlow']);
+		const l0 = vb.usedCodes[0];
+		const l2 = vb.keptCodes.find((c) => !vb.usedCodes.includes(c))!;
+		expect(eligibilityTargets().map((t) => t.id)).toEqual([
+			'viciousBlow',
+			'deduction',
+			'magnifyingGlass',
+			'milanDorothy',
+			'shrivelling',
+			'cosmicFlame',
+			'wardOfProtection',
+			'arcaneInitiate',
+			'luckyCigaretteCase',
+			'pickpocketingStickyFingers',
+			'luckyTimelyIntervention',
+			'lookWhatIFound',
+			'physicalTraining',
+			'hyperawareness',
+			'hardKnocks',
+			'arcaneStudies',
+			'digDeep',
+			'endurance',
+			'sharpRhetoric',
+			'silverTongue',
+			'spiritualIntuition',
+			'levelheaded'
+		]);
+		// Lucky! and Timely Intervention are one check: either card uses it.
+		const [staple] = eligibilityTargetsOf(['luckyTimelyIntervention']);
+		expect(staple.name).toBe('Lucky! / Timely Intervention');
+		expect(staple.usedCodes).toEqual(expect.arrayContaining(['01580', '12081']));
+		// The 2026 Lucky Cigarette Case counts with The Forgotten Age's and the starter deck's.
+		const [caseL0] = eligibilityTargetsOf(['luckyCigaretteCase']);
+		expect(caseL0.usedCodes).toEqual(expect.arrayContaining(['04107', '12044', '60308']));
+		// Arcane Initiate counts Marie Lambeau's printing, and its Level 3 upgrade keeps it.
+		const [initiate] = eligibilityTargetsOf(['arcaneInitiate']);
+		expect(initiate.usedCodes).toContain('60455');
+		expect(initiate.keptCodes).toContain('03271');
+		// Magnifying Glass (1) is its upgrade: a deck that went to it kept the card.
+		const [glass] = eligibilityTargetsOf(['magnifyingGlass']);
+		expect(glass.usedCodes).toEqual(expect.arrayContaining(['01530', '12034']));
+		expect(glass.keptCodes).toContain('01540');
+		const acc = eligibilityAccumulator();
+		const roland = { investigatorCode: '01001', alternateBackCode: null };
+		const treated = [
+			chain([[l0, 2]], [[l2, 2]]), // upgraded
+			chain([[l0, 2]], []),
+			chain([[l2, 2]]) // only Level 2: not Level 0
+		].map((c) => acc.add(roland, c).viciousBlow);
+		expect(treated).toEqual(['kept', 'removed', 'notUsed']);
+		expect(acc.result().viciousBlow).toMatchObject({ canUse: 3, used: 2, notUsed: 1, removed: 1 });
+	});
+
+	it('calls out skipping Vicious Blow and Deduction only at 4 or more combat or intellect', () => {
+		const [blow] = eligibilityTargetsOf(['viciousBlow']);
+		const acc = eligibilityAccumulator();
+		const roland = { investigatorCode: '01001', alternateBackCode: null }; // 4 combat, 3 intellect
+		const skids = { investigatorCode: '01003', alternateBackCode: null }; // 3 combat, 3 intellect
+		const daisy = { investigatorCode: '01002', alternateBackCode: null }; // 5 intellect
+		const treated = [roland, skids, daisy].map((inv) => acc.add(inv, chain([])).viciousBlow);
+		// Skids could take it but isn't called out; Daisy can't take it.
+		expect(treated).toEqual(['notUsed', undefined, undefined]);
+		acc.add(skids, chain([[blow.usedCodes[0], 2]])); // using it counts whatever the combat
+		expect(acc.result().viciousBlow).toMatchObject({
+			canUse: 3,
+			used: 1,
+			notUsed: 1,
+			notUsedOf: 1,
+			notUsedInvestigators: ['01001']
+		});
+		expect(acc.result().deduction).toMatchObject({ canUse: 2, notUsed: 1, notUsedOf: 1 });
+		// A check that asks for no strength calls out every deck that could take it.
+		const { lookWhatIFound } = acc.result();
+		expect(lookWhatIFound.notUsedOf).toBe(lookWhatIFound.canUse);
+	});
+
+	it('counts Shrivelling only over investigators with 4 or more willpower', () => {
+		const [shrivelling] = eligibilityTargetsOf(['shrivelling']);
+		const acc = eligibilityAccumulator();
+		const agnes = { investigatorCode: '01004', alternateBackCode: null }; // 5 willpower
+		const diana = { investigatorCode: '05004', alternateBackCode: null }; // 1 willpower
+		acc.add(agnes, chain([[shrivelling.usedCodes[0], 2]]));
+		acc.add(diana, chain([[shrivelling.usedCodes[0], 2]]));
+		expect(acc.result().shrivelling).toMatchObject({ canUse: 1, used: 1 });
+		// Ward of Protection asks for no willpower: both decks count.
+		const [ward] = eligibilityTargetsOf(['wardOfProtection']);
+		const all = eligibilityAccumulator();
+		all.add(agnes, chain([[ward.usedCodes[0], 2]]));
+		all.add(diana, chain([[ward.usedCodes[0], 2]]));
+		expect(all.result().wardOfProtection).toMatchObject({ canUse: 2, used: 2 });
+	});
+});
+
+describe('spotlight cards', () => {
+	it('lists every printing of each card', () => {
+		const all = [
+			...coreNeutralL0Cards(),
+			...charismaRelicCards(),
+			...coreAllyL0Cards(),
+			...coreCantripCards(),
+			...desperateCards(),
+			...innateCards(),
+			...coreNeutralSkillUpgradeCards(),
+			...eligibilityTargets().flatMap((t) => t.spotlights)
+		];
+		for (const s of all)
+			for (const code of s.codes)
+				for (const p of cardPrintings(code)) expect(s.codes, s.name).toContain(p.code);
+		// Charisma and Relic Hunter were first printed in The Dunwich Legacy.
+		expect(charismaRelicCards().flatMap((s) => s.codes)).toEqual(
+			expect.arrayContaining(['02157', '02158'])
+		);
+	});
+
+	it('counts a deck that swapped printings once', () => {
+		const acc = deckCareerAccumulator();
+		acc.add(deck('a', '01001', [{ slots: { '02158': 1 } }, { slots: { '01694': 1 } }]));
+		const [charisma] = spotlightTiles(charismaRelicCards(), acc.result().cardStats);
+		expect(charisma).toMatchObject({ card: { name: 'Charisma' }, count: 1 });
+	});
+});
+
+describe('core set allies', () => {
+	const codesOf = (spotlights: { name: string; codes: string[] }[], name: string) =>
+		spotlights.find((s) => s.name === name)!.codes;
+
+	it('lists every Level 0 core ally', () => {
+		const allies = coreAllyL0Cards();
+		expect(allies.map((s) => s.name)).toEqual(
+			expect.arrayContaining(['Beat Cop', 'Stray Cat', 'Bodyguard', 'Aleksey Saburov'])
+		);
+		expect(allies.map((s) => s.name)).not.toContain('Lita Chantler'); // a story asset
+		expect(codesOf(allies, 'Arcane Initiate')).toContain('60455'); // Marie Lambeau's
+		expect(codesOf(allies, 'Laboratory Assistant')).toContain('02020'); // the Dunwich printing
+	});
+});
+
+describe('used share', () => {
+	const of = (played: number, total: number) => {
+		const s = { played, total };
+		return [sharePercent(s), shareMark(s)];
+	};
+	it('marks 75%, 90% and every one, never rounding up to them', () => {
+		expect(of(0, 0)).toEqual([0, 0]);
+		expect(of(29, 100)).toEqual([29, 0]);
+		expect(of(746, 1000)).toEqual([74, 0]);
+		expect(of(3, 4)).toEqual([75, 1]);
+		expect(of(899, 1000)).toEqual([89, 1]);
+		expect(of(9, 10)).toEqual([90, 2]);
+		expect(of(466, 468)).toEqual([99, 2]);
+		expect(of(5, 5)).toEqual([100, 3]);
+	});
+});
+
+describe('card type filters', () => {
+	const card = (code: string) => cardByCode(code)!;
+	it('reads an asset by its slot or its trait', () => {
+		expect(isAlly(card('01518'))).toBe(true); // Beat Cop
+		expect(isAlly(card('01516'))).toBe(false); // .45 Automatic
+		expect(typeWithTrait(CardType.Asset, 'firearm')(card('01516'))).toBe(true);
+		expect(hasSlot(Slot.Hand)(card('01516'))).toBe(true);
+		// An event is never an asset of a slot or trait.
+		expect(typeWithTrait(CardType.Asset, 'supply')(card('01588'))).toBe(false); // Emergency Cache
+		expect(typeWithTrait(CardType.Event, 'supply')(card('01588'))).toBe(true);
+	});
+	it('reads an event by its keyword or the action of its ability', () => {
+		const fight = eventWithAction(BasicAction.Fight);
+		expect(fight(card('01551'))).toBe(true); // Backstab
+		expect(fight(card('12055'))).toBe(true); // Decisive Strike, "<b>Fight</b> ([combat])"
+		expect(fight(card('04104'))).toBe(false); // Marksmanship, played when you Fight
+		expect(fight(card('01516'))).toBe(false); // .45 Automatic is not an event
+		expect(isFastEvent(card('04104'))).toBe(true);
+		expect(isFastEvent(card('01551'))).toBe(false);
+	});
+	it('reads a resource cost, never an X or a missing one', () => {
+		expect(costsBetween(0, 2)(card('01588'))).toBe(true); // Emergency Cache, 0
+		expect(costsBetween(3, 3)(card('01516'))).toBe(false); // .45 Automatic, 4
+		expect(costsBetween(4, Infinity)(card('01516'))).toBe(true);
+		expect(costsBetween(0, Infinity)(card('01694'))).toBe(false); // Charisma, permanent
 	});
 });

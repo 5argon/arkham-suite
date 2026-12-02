@@ -1,4 +1,4 @@
-<!-- @component A few spotlight cards as scans lit by lifetime use, with insight rows over the decks. -->
+<!-- @component A few spotlight cards as scans lit by lifetime use, each with its deck count, which opens the decks, and insight rows over the decks. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { BorderedContainer } from '@5argon/arkham-life-ui';
@@ -8,32 +8,55 @@
 		type InsightRow,
 		type SpotlightCard
 	} from '$lib/campaign/utils/card-filters';
-	import { CardScanWall } from '$lib/components/profile/_primitives';
+	import type { CardStat } from '$lib/profile/profile-types';
+	import type { CountedDecks } from '$lib/campaign/decks/deck-views';
+	import {
+		CardDeckCount,
+		CardScanWall,
+		DecksModal,
+		DecksModalState
+	} from '$lib/components/profile/_primitives';
 	import InsightTable from './InsightTable.svelte';
 
 	let {
 		spotlights,
-		cardUsage,
+		cardStats,
 		rows,
+		decksRunning,
 		cols,
 		children
 	}: {
 		spotlights: SpotlightCard[];
-		cardUsage: Record<CardCode, number>;
+		cardStats: Record<CardCode, CardStat>;
 		rows: InsightRow[];
+		/** The decks behind a card's count. */
+		decksRunning: (code: CardCode) => CountedDecks;
 		cols?: number;
 		children?: Snippet;
 	} = $props();
 
-	const tiles = $derived(spotlightTiles(spotlights, cardUsage));
+	const modal = new DecksModalState();
+
+	const tiles = $derived(spotlightTiles(spotlights, cardStats));
 </script>
 
 {#if tiles.length}
 	<div class="flex flex-col gap-4">
 		<BorderedContainer>
-			<CardScanWall items={tiles} {cols} dimUnused />
+			<CardScanWall items={tiles} {cols} dimUnused>
+				{#snippet badge(t)}
+					<span class="mt-1 text-xs">
+						{#if t.count}
+							<CardDeckCount code={t.card.code} text="{t.count}×" {modal} {decksRunning} />
+						{:else}
+							<span class="text-primary-400 font-semibold tabular-nums">{t.count}×</span>
+						{/if}
+					</span>
+				{/snippet}
+			</CardScanWall>
 		</BorderedContainer>
 		<InsightTable {rows} />
 		{@render children?.()}
 	</div>
+	<DecksModal {modal} />
 {/if}

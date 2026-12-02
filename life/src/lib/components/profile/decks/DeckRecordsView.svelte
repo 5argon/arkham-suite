@@ -6,7 +6,10 @@
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import {
 		BIG_NUMBER,
+		HoverTip,
+		HoverTipState,
 		InvestigatorPortrait,
+		MemberAvatar,
 		ROW_DIVIDER,
 		SectionLabel,
 		WidgetEmpty,
@@ -24,6 +27,7 @@
 	} = $props();
 
 	const ctx = getProfileContext();
+	const tip = new HoverTipState();
 </script>
 
 {#if lines.length}
@@ -33,6 +37,7 @@
 			{@const href = `${ctx.base}/investigators/${investigatorSlug(d.investigator)}`}
 			<li class="flex items-center gap-3 py-2 first:pt-0 last:pb-0">
 				<InvestigatorPortrait code={d.investigator} {href} size="h-11 w-11" />
+				<MemberAvatar member={d.member} {tip} />
 				<div class="min-w-0 flex-1">
 					<SectionLabel>{m.decks_record({ id: line.id })}</SectionLabel>
 					<a
@@ -59,6 +64,7 @@
 			</li>
 		{/each}
 	</ul>
+	<HoverTip {tip} />
 {:else}
 	<WidgetEmpty>{m.decks_records_empty()}</WidgetEmpty>
 {/if}

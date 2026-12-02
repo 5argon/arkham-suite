@@ -134,9 +134,17 @@ interface CardInsights extends UsageShare {
 	byLevel: (UsageShare & { level: number })[];
 }
 
-/** A share as a whole percentage; 0 of nothing. */
+/** A share as a whole percentage, rounded down so 100 means every one; 0 of nothing. */
 export const sharePercent = (s: UsageShare): number =>
-	s.total ? Math.round((s.played / s.total) * 100) : 0;
+	s.total ? Math.floor((s.played * 100) / s.total) : 0;
+
+/** How far a share got: 1 from 75%, 2 from 90%, 3 for every one. */
+export function shareMark(s: UsageShare): 0 | 1 | 2 | 3 {
+	const percent = sharePercent(s);
+	if (percent === 100) return 3;
+	if (percent >= 90) return 2;
+	return percent >= 75 ? 1 : 0;
+}
 
 /** How many owned player cards were ever put in a deck: overall, per class and per level. A
  *  multiclass card counts under each of its classes, matching the class pages. */
@@ -165,9 +173,10 @@ export function cardInsights(
 	}
 	return {
 		...all,
-		byClass: [...byClass]
-			.map(([own, s]) => ({ cls: own, ...s }))
-			.sort((a, b) => b.total - a.total || a.cls.localeCompare(b.cls)),
+		byClass: PLAYER_CLASSES.flatMap((own) => {
+			const s = byClass.get(own);
+			return s ? [{ cls: own, ...s }] : [];
+		}),
 		byLevel: [...byLevel].map(([level, s]) => ({ level, ...s })).sort((a, b) => a.level - b.level)
 	};
 }
@@ -185,23 +194,6 @@ export function topBy(
 		.filter((r) => value(r) > 0)
 		.sort((a, b) => value(b) - value(a) || b.stat.decks - a.stat.decks || byName(a, b))
 		.slice(0, count);
-}
-
-/** Share of the decks that could include the card and did, 0–1. */
-const pickRate = (r: CardRank): number => (r.stat.eligible ? r.stat.decks / r.stat.eligible : 0);
-
-/** The cards picked most often by the decks that could take them. A card few decks could take says
- *  little, so it needs `minEligible` of them. */
-export function topPickRates(ranks: CardRank[], minEligible: number, count: number): CardRank[] {
-	return ranks
-		.filter((r) => r.stat.eligible >= minEligible)
-		.sort((a, b) => pickRate(b) - pickRate(a) || b.stat.decks - a.stat.decks || byName(a, b))
-		.slice(0, count);
-}
-
-/** The decks a pick rate needs before it is worth showing: a fifth of the lists, at least 3. */
-export function pickRateFloor(lists: number): number {
-	return Math.max(3, Math.ceil(lists / 5));
 }
 
 /** Slot groups in display order; a two-handed asset is its own group. Tarot is not ranked. */
@@ -527,43 +519,6 @@ interface CardFigure {
 	text: string;
 	/** A muted figure after the text. */
 	sub?: string;
-}
-
-/** A ranking of the cards the decks ran, as lines with its footnote and its empty line. */
-export function rankFigures(
-	ranks: CardRank[],
-	mode: 'bought' | 'cut' | 'pick',
-	count: number,
-	lists: number
-): { items: CardFigure[]; note: string; empty: string } {
-	if (mode === 'bought')
-		return {
-			items: topBy(ranks, (r) => r.stat.bought, count).map((r) => ({
-				code: r.card.code,
-				text: m.cards_decks({ count: r.stat.bought })
-			})),
-			note: m.cards_purchases_note(),
-			empty: m.cards_purchases_empty()
-		};
-	if (mode === 'cut')
-		return {
-			items: topBy(ranks, (r) => r.stat.cut, count).map((r) => ({
-				code: r.card.code,
-				text: m.cards_of_decks({ count: r.stat.cut, total: r.stat.decks })
-			})),
-			note: m.cards_cuts_note(),
-			empty: m.cards_cuts_empty()
-		};
-	const floor = pickRateFloor(lists);
-	return {
-		items: topPickRates(ranks, floor, count).map((r) => ({
-			code: r.card.code,
-			text: `${Math.round(pickRate(r) * 100)}%`,
-			sub: `${r.stat.decks}/${r.stat.eligible}`
-		})),
-		note: m.cards_pick_rate_note({ count: floor }),
-		empty: m.cards_pick_rate_empty()
-	};
 }
 
 /** Cards with the share of `lists` decklists each was in. */

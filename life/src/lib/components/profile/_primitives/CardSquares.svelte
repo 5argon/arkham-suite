@@ -1,4 +1,4 @@
-<!-- @component A row of CardSquare with their counts on them, greyed out at zero. Hovering one shows its card line and a line under it. -->
+<!-- @component A row of CardSquare with their counts on them, greyed out at zero. Hovering one shows its card line and a line under it; with `decksRunning`, clicking one opens its decks. -->
 <script lang="ts" module>
 	export interface CardSquareItem {
 		code: string;
@@ -9,11 +9,23 @@
 </script>
 
 <script lang="ts">
-	import type { Card } from '@5argon/arkham-kohaku';
-	import { CardLine, CardSquare, HoverTooltip } from '@5argon/arkham-life-ui';
+	import type { CardCode } from '@5argon/arkham-kohaku';
 	import { cardByCode } from '$lib/card-data';
+	import type { CountedDecks } from '$lib/campaign/decks/deck-views';
+	import DecksModal from './DecksModal.svelte';
+	import { cardDecksContent, DecksModalState } from './decks-modal.svelte';
+	import HoverTip from './HoverTip.svelte';
+	import { HoverTipState } from './hover-tip.svelte';
+	import TipCardSquare from './TipCardSquare.svelte';
 
-	let { items }: { items: CardSquareItem[] } = $props();
+	let {
+		items,
+		decksRunning
+	}: {
+		items: CardSquareItem[];
+		/** The decks behind a card's count. */
+		decksRunning?: (code: CardCode) => CountedDecks;
+	} = $props();
 
 	const shown = $derived(
 		items.flatMap((item) => {
@@ -21,30 +33,30 @@
 			return card ? [{ item, card }] : [];
 		})
 	);
-	let hovered = $state<{ item: CardSquareItem; card: Card; el: HTMLElement } | null>(null);
+	const tip = new HoverTipState();
+	const modal = new DecksModalState();
+
+	function action({ code, count }: CardSquareItem) {
+		if (!decksRunning || !count) return undefined;
+		return () => {
+			tip.hide();
+			modal.open(cardDecksContent(code, decksRunning(code)));
+		};
+	}
 </script>
 
 <div class="flex flex-wrap gap-1.5">
 	{#each shown as { item, card } (item.code)}
-		<span
-			role="img"
-			aria-label="{card.name}{item.detail ? ` — ${item.detail}` : ''}"
-			class={item.count ? '' : 'grayscale'}
-			onmouseenter={(e) => (hovered = { item, card, el: e.currentTarget as HTMLElement })}
-			onmouseleave={() => (hovered = null)}
-		>
-			<CardSquare {card} count={item.count} greyedOut={!item.count} />
-		</span>
+		<TipCardSquare
+			{card}
+			{tip}
+			detail={item.detail}
+			count={item.count}
+			greyedOut={!item.count}
+			onclick={action(item)}
+		/>
 	{/each}
 </div>
 
-<HoverTooltip visible={!!hovered} referenceElement={hovered?.el}>
-	{#if hovered}
-		<div class="py-1 text-xs text-neutral-900 dark:text-neutral-100">
-			<CardLine card={hovered.card} hideQuantity />
-			{#if hovered.item.detail}
-				<p class="mt-1 text-neutral-600 dark:text-neutral-300">{hovered.item.detail}</p>
-			{/if}
-		</div>
-	{/if}
-</HoverTooltip>
+<HoverTip {tip} />
+{#if decksRunning}<DecksModal {modal} />{/if}

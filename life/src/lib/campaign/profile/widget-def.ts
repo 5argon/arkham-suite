@@ -1,5 +1,4 @@
 import { scenarioName } from '$lib/campaign/records/campaign-log-source';
-import type { PlayerCardType } from '$lib/campaign/decks/card-identity';
 import type { Needs, PaneId, ProfileRow, SharedPaneId } from './profile-settings';
 
 /** An option the layout editor offers for a placed widget, stored in the slot's `config`. */
@@ -14,8 +13,6 @@ export interface WidgetDef {
 	classLabel?: (a: { cls: string }) => string;
 	/** A per-class variant's fixed class (the `_guardian` in `favoriteCard_guardian`). */
 	variantClass?: string;
-	/** A per-type variant's fixed card type (`cardTopAssets`). */
-	variantType?: PlayerCardType;
 	/** Panes the picker offers it on. */
 	panes: PaneId[];
 	primaryPane: PaneId;

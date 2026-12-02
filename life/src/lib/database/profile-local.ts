@@ -48,7 +48,7 @@ import { buildTraumaTally, attributeTraumaInvestigators } from '$lib/campaign/ou
 import { buildBespoke } from '$lib/campaign/campaigns/registry';
 import { cardClasses, deckFrontCode } from '$lib/campaign/decks/card-identity';
 import { deckCareerAccumulator, type DeckInput } from '$lib/campaign/decks/deck-career';
-import { buildDeckHistory } from '$lib/campaign/decks/deck-history';
+import { buildDeckHistory, namedInsightDecks } from '$lib/campaign/decks/deck-history';
 import { parseDeckVersions } from '$lib/campaign/decks/deck-versions';
 import {
 	chainFootprint,
@@ -464,7 +464,7 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 
 	/** One deck chain. `playId` is its campaign, or for a free deck the deck itself. */
 	function scanDeck(
-		deck: Pick<DeckRecord, 'id' | 'investigator' | 'versions'>,
+		deck: Pick<DeckRecord, 'id' | 'ownerUid' | 'investigator' | 'versions'>,
 		play: Pick<DeckInput, 'campaignId' | 'standalone' | 'free' | 'tableInvestigators'> & {
 			playId: string;
 		}
@@ -473,7 +473,12 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 		const versions = parseDeckVersions(deck);
 		const chain = chainFootprint(versions, insightCodes, cantripGroups);
 		if (Object.keys(chain.insightSlots).length) {
-			insightDecks.push({ inv, slots: chain.insightSlots, cantripMax: chain.cantripMax });
+			insightDecks.push({
+				id: deck.id,
+				inv,
+				slots: chain.insightSlots,
+				cantripMax: chain.cantripMax
+			});
 		}
 		for (const code of chain.inPlay) {
 			cardUsage[code] = (cardUsage[code] ?? 0) + 1;
@@ -484,16 +489,19 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 			}
 		}
 		// Without a decklist a deck says nothing about which cards it could have used.
-		if (versions.length) eligibility.add(deck.investigator, chain);
+		const checks = versions.length ? eligibility.add(deck.investigator, chain) : {};
 		spotlight.add(inv, versions);
-		customizable.add(inv, versions, chain.inPlay, play.playId);
+		const customized = customizable.add(inv, versions, chain.inPlay, play.playId);
 		career.add({
 			id: deck.id,
+			owner: deck.ownerUid,
 			campaignId: play.campaignId,
 			standalone: play.standalone,
 			free: play.free,
 			investigator: deck.investigator,
 			versions,
+			checks,
+			customized,
 			tableInvestigators: play.tableInvestigators
 		});
 	}
@@ -752,19 +760,28 @@ export function buildSubjectIdentity(doc: DatabaseDocument, key: string): Profil
 	return { kind: 'unknown', uid: key, name: '', iconCardCode: null, members: [] };
 }
 
+/** The uids of a group subject's `members`, in their order; empty for any other subject. */
+export function subjectMemberUids(doc: DatabaseDocument, key: string): string[] {
+	if (key === ACCOUNT_SUBJECT || findPlayer(doc, key)) return [];
+	return findPlayGroup(doc, key)?.memberUids ?? [];
+}
+
 /** Joins each card used once with the campaign of its one deck; a deck of a campaign that is not
  *  listed (or of a Standalone Archive) is left out. */
 function resolveUsedOnce(
 	raw: Record<CardCode, UsedOnceContext>,
-	campaigns: ProfileCampaign[]
+	campaigns: ProfileCampaign[],
+	memberUids: string[]
 ): UsedOnceMap {
 	const byId = new Map(campaigns.map((c) => [c.id, c]));
 	const out: UsedOnceMap = {};
 	for (const [code, ctx] of Object.entries(raw)) {
 		const camp = ctx.campaignId ? byId.get(ctx.campaignId) : undefined;
 		if (!camp || !ctx.campaignId) continue;
+		const member = ctx.owner ? memberUids.indexOf(ctx.owner) : -1;
 		out[code] = {
 			investigator: ctx.investigator,
+			...(member < 0 ? {} : { member }),
 			campaignId: ctx.campaignId,
 			campaignCode: camp.campaignCode,
 			campaignTitle: camp.title,
@@ -808,7 +825,9 @@ function buildProfileSummary(
 export function assemblePayload(
 	seg: { meta: MetaSegment; logs: LogsSegment; cards: CardsScan },
 	settings: ProfileSettings,
-	subject: ProfileSubject
+	subject: ProfileSubject,
+	/** The uids of the subject's `members`, in their order. */
+	memberUids: string[]
 ): ProfilePayload {
 	const {
 		investigatorsByCampaign,
@@ -828,13 +847,15 @@ export function assemblePayload(
 		campaigns: seg.meta.campaigns,
 		playDates,
 		playOutcomes,
-		traumaEvents: seg.logs.traumaTally.events
+		traumaEvents: seg.logs.traumaTally.events,
+		memberUids
 	});
 	return {
 		...meta,
 		...logs,
 		...cards,
 		...history,
+		insightDecks: namedInsightDecks(seg.cards.insightDecks, history.deckHistory),
 		subject,
 		summary: buildProfileSummary(seg.logs, seg.cards, history.investigatorCareers.length),
 		traumaTally: {
@@ -849,7 +870,7 @@ export function assemblePayload(
 			investigatorsByCampaign,
 			cardClassTraitLookup()
 		),
-		usedOnce: resolveUsedOnce(usedOnceRaw, seg.meta.campaigns),
+		usedOnce: resolveUsedOnce(usedOnceRaw, seg.meta.campaigns, memberUids),
 		customizableUsage: customizableUsage(seg.cards.customizableUsage, playDates),
 		settings
 	};
@@ -864,6 +885,7 @@ export function buildSubjectPayload(doc: DatabaseDocument, key: string): Profile
 			cards: buildCardsSegmentFor(doc, key)
 		},
 		pageLayouts(resolveProfileSettings(doc.profileSettings)),
-		buildSubjectIdentity(doc, key)
+		buildSubjectIdentity(doc, key),
+		subjectMemberUids(doc, key)
 	);
 }
