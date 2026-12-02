@@ -4,10 +4,15 @@ import { campaignWidgets, full, split } from '../widget-def';
 export default campaignWidgets(
 	'boa',
 	[
-		{ id: 'boaServant', label: m.framework_label_boa_servant },
-		{ id: 'boaSpreadingFlames', scenario: 'spreading_flames' },
-		{ id: 'boaSmokeAndMirrors', scenario: 'smoke_and_mirrors', fullWidth: true },
-		{ id: 'boaQueenOfAsh', scenario: 'queen_of_ash' }
+		{ id: 'boaServant', slug: 'the-servant-of-flame', label: m.framework_label_boa_servant },
+		{ id: 'boaSpreadingFlames', slug: 'spreading-flames', scenario: 'spreading_flames' },
+		{
+			id: 'boaSmokeAndMirrors',
+			slug: 'smoke-and-mirrors',
+			scenario: 'smoke_and_mirrors',
+			fullWidth: true
+		},
+		{ id: 'boaQueenOfAsh', slug: 'queen-of-ash', scenario: 'queen_of_ash' }
 	],
 	() => [
 		split('overview', 'boaServant'),

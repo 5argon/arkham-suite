@@ -35,6 +35,15 @@
 		if (bar && end) scrolled = end.getBoundingClientRect().top < bar.offsetHeight;
 	}
 	onMount(check);
+
+	/** The sticky row's height, for the page's anchors to stop below it. */
+	function tellHeight(node: HTMLElement) {
+		const observer = new ResizeObserver(() =>
+			node.parentElement?.style.setProperty('--band-height', `${node.offsetHeight}px`)
+		);
+		observer.observe(node);
+		return () => observer.disconnect();
+	}
 	const tip = new HoverTipState();
 	const isCurrent = (href: string) => href === current.replace(/\/$/, '');
 
@@ -53,6 +62,7 @@
 <!-- Siblings rather than one box: a sticky element only stays stuck inside its parent. -->
 <nav
 	bind:this={bar}
+	{@attach tellHeight}
 	aria-label={m.framework_page_nav_label()}
 	class="sticky top-0 z-30 flex items-center gap-2 border px-3 py-2.5 sm:px-4 {scrolled
 		? 'bg-primary-100 dark:bg-primary-900 border-primary-300 dark:border-primary-700 rounded-b-xl border-t-transparent shadow-md'

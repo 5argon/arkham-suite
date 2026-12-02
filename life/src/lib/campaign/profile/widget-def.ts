@@ -8,6 +8,9 @@ export type WidgetConfigOption =
 
 export interface WidgetDef {
 	id: string;
+	/** Its anchor in the URL, so people's links depend on it: it stays when the label changes. Unique
+	 *  among the widgets a page can hold. */
+	slug: string;
 	label: () => string;
 	/** Label on a class page, e.g. "Guardian Permanent Cards". */
 	classLabel?: (a: { cls: string }) => string;

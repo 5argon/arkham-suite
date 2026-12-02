@@ -8,6 +8,13 @@ const KEY = standaloneKey('side', 'ttn');
 
 export default standaloneWidgets(
 	KEY,
-	[{ id: 'ttnCulprit', label: m.standalone_ttn_culprit_title, scenario: 'ttn' }],
+	[
+		{
+			id: 'ttnCulprit',
+			slug: 'the-culprit',
+			label: m.standalone_ttn_culprit_title,
+			scenario: 'ttn'
+		}
+	],
 	() => standaloneLayout(KEY, { halves: ['ttnCulprit'] })
 );

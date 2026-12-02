@@ -10,6 +10,7 @@ const className = (cls: string) => m.shared_class({ class: cls });
 /** A widget of the Player Cards and Investigators pages reads decks, which Log-only mode hides. */
 const def = (
 	id: string,
+	slug: string,
 	label: () => string,
 	needs: Needs,
 	panes: PaneId[],
@@ -17,6 +18,7 @@ const def = (
 	rest: Partial<WidgetDef> = {}
 ): WidgetDef => ({
 	id,
+	slug,
 	label,
 	needs,
 	panes,
@@ -30,23 +32,31 @@ const INVESTIGATOR_PAGES: PaneId[] = ['investigatorsHome', 'investigatorClassDet
 const wide = { fullWidth: true };
 
 /** A most-used ranking of a card type's page, in columns. */
-const ranking = (id: string, label: () => string, page: PaneId): WidgetDef =>
-	def(id, label, 'playerCards', [page, 'cardsHome'], page, {
+const ranking = (id: string, slug: string, label: () => string, page: PaneId): WidgetDef =>
+	def(id, slug, label, 'playerCards', [page, 'cardsHome'], page, {
 		...wide,
 		config: [{ kind: 'count', fallback: 5, choices: [5, 10] }]
 	});
 
 /** A usage grid of a card type's page. */
-const usage = (id: string, label: () => string, page: PaneId): WidgetDef =>
-	def(id, label, 'playerCards', [page], page, wide);
+const usage = (id: string, slug: string, label: () => string, page: PaneId): WidgetDef =>
+	def(id, slug, label, 'playerCards', [page], page, wide);
 
 /** Sixes fill the two, three and six columns the cards lay out in. */
 const MAINS_COUNT: WidgetConfigOption[] = [{ kind: 'count', fallback: 6, choices: [6, 12, 18] }];
 
 export const SHARED_WIDGETS: WidgetDef[] = [
-	def('overview', m.framework_label_overview, 'campaigns', ['campaignDetail'], 'campaignDetail'),
+	def(
+		'overview',
+		'campaign-overview',
+		m.framework_label_overview,
+		'campaigns',
+		['campaignDetail'],
+		'campaignDetail'
+	),
 	def(
 		'resolutionCoverage',
+		'resolution-coverage',
 		m.framework_label_resolution_coverage,
 		'campaigns',
 		['campaignDetail'],
@@ -57,6 +67,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'campaignsPlayed',
+		'recently-played',
 		m.profile_campaigns_played_title,
 		'campaigns',
 		['campaignsHome', 'home'],
@@ -64,6 +75,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'campaignOverview',
+		'campaign-overview',
 		m.framework_label_campaign_overview,
 		'campaigns',
 		['home', 'campaignsHome'],
@@ -72,6 +84,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'clearGrid',
+		'campaign-clear-grid',
 		m.framework_label_clear_grid,
 		'campaigns',
 		['campaignsHome'],
@@ -80,6 +93,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'clearGridChapterOne',
+		'campaign-clear-grid-chapter-one',
 		m.framework_label_clear_grid_chapter_one,
 		'campaigns',
 		['campaignsHome'],
@@ -91,6 +105,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'clearGridChapterTwo',
+		'campaign-clear-grid-chapter-two',
 		m.framework_label_clear_grid_chapter_two,
 		'campaigns',
 		['campaignsHome'],
@@ -102,6 +117,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'soloClearGrid',
+		'solo-campaign-clears',
 		m.framework_label_solo_clear_grid,
 		'campaigns',
 		['campaignsHome'],
@@ -113,6 +129,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'trueSoloClearGrid',
+		'true-solo-campaign-clears',
 		m.framework_label_true_solo_clear_grid,
 		'campaigns',
 		['campaignsHome'],
@@ -122,9 +139,17 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 			defaultHidden: true
 		}
 	),
-	def('calendar', m.framework_label_calendar, 'campaigns', ['home', 'campaignsHome'], 'home'),
+	def(
+		'calendar',
+		'calendar',
+		m.framework_label_calendar,
+		'campaigns',
+		['home', 'campaignsHome'],
+		'home'
+	),
 	def(
 		'traumaTally',
+		'deaths-insanities',
 		m.framework_label_trauma_tally,
 		'campaigns',
 		['home', 'campaignsHome'],
@@ -134,8 +159,16 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 			defaultHidden: true
 		}
 	),
-	def('winLossRecord', m.framework_label_win_loss, 'campaigns', ['campaignsHome'], 'campaignsHome'),
 	def(
+		'winLossRecord',
+		'win-loss-record',
+		m.framework_label_win_loss,
+		'campaigns',
+		['campaignsHome'],
+		'campaignsHome'
+	),
+	def(
+		'achievements',
 		'achievements',
 		m.framework_label_achievements,
 		'campaigns',
@@ -145,6 +178,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'allAchievements',
+		'all-achievements',
 		m.framework_label_all_achievements,
 		'campaigns',
 		['campaignsHome'],
@@ -153,6 +187,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'scenarioXp',
+		'victory-points-highscore',
 		m.framework_label_scenario_xp,
 		'campaigns',
 		['campaignDetail'],
@@ -163,16 +198,26 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'specialInteractions',
+		'special-interactions',
 		m.framework_label_special_interactions,
 		'campaigns',
 		['campaignDetail'],
 		'campaignDetail'
 	),
-	def('standaloneUsage', m.framework_label_standalone_usage, 'campaigns', ['home'], 'home', {
-		defaultHidden: true
-	}),
+	def(
+		'standaloneUsage',
+		'standalone-usage',
+		m.framework_label_standalone_usage,
+		'campaigns',
+		['home'],
+		'home',
+		{
+			defaultHidden: true
+		}
+	),
 	def(
 		'rewardsUnlocked',
+		'rewards-unlocked',
 		m.framework_label_rewards_unlocked,
 		'campaigns',
 		['home', 'campaignsHome'],
@@ -180,6 +225,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'standaloneOverview',
+		'overview',
 		m.framework_label_standalone_overview,
 		'campaigns',
 		['standaloneDetail'],
@@ -187,6 +233,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'standaloneReward',
+		'campaign-reward',
 		m.framework_label_standalone_reward,
 		'campaigns',
 		['standaloneDetail'],
@@ -194,6 +241,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'standaloneEndings',
+		'endings',
 		m.framework_label_standalone_endings,
 		'campaigns',
 		['standaloneDetail'],
@@ -201,6 +249,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'standaloneCards',
+		'cards-earned',
 		m.framework_label_standalone_cards,
 		'campaigns',
 		['standaloneDetail'],
@@ -208,6 +257,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'challengeAdvanced',
+		'advanced-cards',
 		m.framework_label_challenge_advanced,
 		'campaigns',
 		['standaloneDetail'],
@@ -215,6 +265,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'challengeScore',
+		'score',
 		m.framework_label_challenge_score,
 		'campaigns',
 		['standaloneDetail'],
@@ -222,6 +273,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'standaloneSources',
+		'how-it-was-played',
 		m.framework_label_standalone_sources,
 		'campaigns',
 		['standaloneDetail'],
@@ -229,6 +281,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'standalonePlays',
+		'plays',
 		m.framework_label_standalone_plays,
 		'campaigns',
 		['standaloneDetail'],
@@ -239,6 +292,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'standaloneDeckXp',
+		'deck-experience',
 		m.framework_label_standalone_deck_xp,
 		'campaigns',
 		['standaloneDetail'],
@@ -248,12 +302,21 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		}
 	),
 
-	def('cardInsights', m.framework_label_card_insights, 'playerCards', CARD_PAGES, 'cardsHome', {
-		...wide,
-		classLabel: m.framework_label_card_insights_class
-	}),
+	def(
+		'cardInsights',
+		'share-of-cards-played',
+		m.framework_label_card_insights,
+		'playerCards',
+		CARD_PAGES,
+		'cardsHome',
+		{
+			...wide,
+			classLabel: m.framework_label_card_insights_class
+		}
+	),
 	def(
 		'playerCardUsage',
+		'player-card-usage',
 		m.framework_label_player_card_usage,
 		'playerCards',
 		['home', ...CARD_PAGES],
@@ -262,6 +325,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'cardHistory',
+		'core-set-card-usage',
 		m.framework_label_card_history,
 		'playerCards',
 		['cardsHome', 'cardsCore'],
@@ -270,6 +334,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'cardHistory2026',
+		'core-set-2026-card-usage',
 		m.framework_label_card_history_2026,
 		'playerCards',
 		['cardsHome', 'cardsCore'],
@@ -278,6 +343,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'cardHistoryOnce',
+		'core-set-cards-used-once',
 		m.framework_label_card_history_once,
 		'playerCards',
 		['cardsHome', 'cardsCore'],
@@ -286,6 +352,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'cardHistoryOnce2026',
+		'core-set-2026-cards-used-once',
 		m.framework_label_card_history_once_2026,
 		'playerCards',
 		['cardsHome', 'cardsCore'],
@@ -294,6 +361,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'permanentCards',
+		'permanent-card-usage',
 		m.framework_label_permanent_cards,
 		'playerCards',
 		[...CARD_PAGES, 'cardsKeywords'],
@@ -305,6 +373,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'exceptionalCards',
+		'exceptional-card-usage',
 		m.framework_label_exceptional_cards,
 		'playerCards',
 		[...CARD_PAGES, 'cardsKeywords'],
@@ -321,13 +390,22 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		[4, m.framework_label_level4_cards, m.framework_label_level4_cards_class] as const,
 		[5, m.framework_label_level5_cards, m.framework_label_level5_cards_class] as const
 	].map(([level, label, classLabel]) =>
-		def(`level${level}Cards`, label, 'playerCards', [...CARD_PAGES, 'cardsLevels'], 'cardsLevels', {
-			...wide,
-			classLabel
-		})
+		def(
+			`level${level}Cards`,
+			`level-${level}-card-usage`,
+			label,
+			'playerCards',
+			[...CARD_PAGES, 'cardsLevels'],
+			'cardsLevels',
+			{
+				...wide,
+				classLabel
+			}
+		)
 	),
 	def(
 		'skillCards',
+		'skill-usage',
 		m.framework_label_skill_cards,
 		'playerCards',
 		[...CARD_PAGES, 'cardsSkill'],
@@ -339,6 +417,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'researchedCards',
+		'researched-card-usage',
 		m.framework_label_researched_cards,
 		'playerCards',
 		[...CARD_PAGES, 'cardsKeywords'],
@@ -350,6 +429,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'exileCards',
+		'exile-card-usage',
 		m.framework_label_exile_cards,
 		'playerCards',
 		[...CARD_PAGES, 'cardsKeywords'],
@@ -361,6 +441,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'customizableCards',
+		'customizable-cards',
 		m.framework_label_customizable_cards,
 		'playerCards',
 		[...CARD_PAGES, 'cardsKeywords'],
@@ -373,6 +454,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	// Specialist cards are all Neutral, so they default to the class page.
 	def(
 		'specialistCards',
+		'specialist-cards',
 		m.framework_label_specialist_cards,
 		'playerCards',
 		CARD_PAGES,
@@ -381,6 +463,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'coreNeutralL0',
+		'level-0-core-set-neutral-cards',
 		m.framework_label_core_neutral_l0,
 		'playerCards',
 		['cardsHome', 'cardsCore'],
@@ -389,6 +472,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'charismaRelic',
+		'charisma-relic-hunter',
 		m.framework_label_charisma_relic,
 		'playerCards',
 		['cardsHome', 'cardsCore'],
@@ -397,6 +481,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'desperateCards',
+		'desperate-skills',
 		m.framework_label_desperate_cards,
 		'playerCards',
 		['cardsHome', 'cardsSkill'],
@@ -404,6 +489,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'innateCards',
+		'innate-skills',
 		m.framework_label_innate_cards,
 		'playerCards',
 		['cardsHome', 'cardsSkill'],
@@ -411,6 +497,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'coreNeutralSkillUpgrades',
+		'core-neutral-skill-upgrades',
 		m.framework_label_core_neutral_skill_upgrades,
 		'playerCards',
 		['cardsHome', 'cardsSkill'],
@@ -418,6 +505,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'coreAlliesL0',
+		'level-0-core-set-allies',
 		m.framework_label_core_allies_l0,
 		'playerCards',
 		['cardsHome', 'cardsCore'],
@@ -426,6 +514,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'coreTalents',
+		'core-set-talents',
 		m.framework_label_core_talents,
 		'playerCards',
 		['cardsHome', 'cardsCore'],
@@ -434,6 +523,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'coreTalents2026',
+		'core-set-2026-talents',
 		m.framework_label_core_talents_2026,
 		'playerCards',
 		['cardsHome', 'cardsCore'],
@@ -442,6 +532,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'magnifyingGlass',
+		'magnifying-glass',
 		m.framework_label_magnifying_glass,
 		'playerCards',
 		['cardClassDetail'],
@@ -450,6 +541,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'milanDorothy',
+		'milan-christopher-dorothy-simmons',
 		m.framework_label_milan_dorothy,
 		'playerCards',
 		['cardClassDetail'],
@@ -458,6 +550,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'rogueStaples',
+		'lucky-cigarette-case-pickpocketing',
 		m.framework_label_rogue_staples,
 		'playerCards',
 		['cardClassDetail'],
@@ -466,6 +559,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'shrivellingCosmicFlame',
+		'shrivelling-cosmic-flame',
 		m.framework_label_shrivelling_cosmic_flame,
 		'playerCards',
 		['cardClassDetail'],
@@ -474,6 +568,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'wardArcaneInitiate',
+		'ward-of-protection-arcane-initiate',
 		m.framework_label_ward_arcane_initiate,
 		'playerCards',
 		['cardClassDetail'],
@@ -482,6 +577,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'survivorStaples',
+		'lucky-look-what-i-found',
 		m.framework_label_survivor_staples,
 		'playerCards',
 		['cardClassDetail'],
@@ -490,6 +586,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'viciousBlowDeduction',
+		'vicious-blow-deduction',
 		m.framework_label_vicious_blow_deduction,
 		'playerCards',
 		['cardsHome', 'cardsCore'],
@@ -497,55 +594,130 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'coreSetNeutralSkills',
+		'core-set-neutral-skills',
 		m.framework_label_core_set_neutral_skills,
 		'playerCards',
 		['cardsHome', 'cardsSkill'],
 		'cardsSkill'
 	),
 
-	def('cardStaples', m.framework_label_card_staples, 'playerCards', CARD_PAGES, 'cardsHome', {
-		...wide,
-		classLabel: m.framework_label_card_staples_class,
-		config: [{ kind: 'count', fallback: 5, choices: [5, 10] }]
-	}),
-	ranking('assetsByClass', m.framework_label_assets_by_class, 'cardsAsset'),
-	ranking('alliesByClass', m.framework_label_allies_by_class, 'cardsAsset'),
-	ranking('assetsByCost', m.framework_label_assets_by_cost, 'cardsAsset'),
-	usage('weaponAssets', m.framework_label_weapon_assets, 'cardsAsset'),
-	usage('firearmAssets', m.framework_label_firearm_assets, 'cardsAsset'),
-	usage('meleeAssets', m.framework_label_melee_assets, 'cardsAsset'),
-	usage('toolAssets', m.framework_label_tool_assets, 'cardsAsset'),
-	usage('spellAssets', m.framework_label_spell_assets, 'cardsAsset'),
-	usage('handAssets', m.framework_label_hand_assets, 'cardsAsset'),
-	usage('twoHandedAssets', m.framework_label_two_handed_assets, 'cardsAsset'),
-	usage('arcaneAssets', m.framework_label_arcane_assets, 'cardsAsset'),
-	usage('allyAssets', m.framework_label_ally_assets, 'cardsAsset'),
-	usage('accessoryAssets', m.framework_label_accessory_assets, 'cardsAsset'),
-	usage('bodyAssets', m.framework_label_body_assets, 'cardsAsset'),
-	ranking('eventsByClass', m.framework_label_events_by_class, 'cardsEvent'),
-	ranking('eventsByCost', m.framework_label_events_by_cost, 'cardsEvent'),
-	usage('tacticEvents', m.framework_label_tactic_events, 'cardsEvent'),
-	usage('insightEvents', m.framework_label_insight_events, 'cardsEvent'),
-	usage('trickEvents', m.framework_label_trick_events, 'cardsEvent'),
-	usage('spiritEvents', m.framework_label_spirit_events, 'cardsEvent'),
-	usage('fortuneEvents', m.framework_label_fortune_events, 'cardsEvent'),
-	usage('boldFatedEvents', m.framework_label_bold_fated_events, 'cardsEvent'),
-	usage('doubleEvents', m.framework_label_double_events, 'cardsEvent'),
-	usage('fastEvents', m.framework_label_fast_events, 'cardsEvent'),
-	usage('fightEvents', m.framework_label_fight_events, 'cardsEvent'),
-	usage('evadeEvents', m.framework_label_evade_events, 'cardsEvent'),
-	usage('investigateEvents', m.framework_label_investigate_events, 'cardsEvent'),
-	usage('parleyEvents', m.framework_label_parley_events, 'cardsEvent'),
-	ranking('skillsByClass', m.framework_label_skills_by_class, 'cardsSkill'),
-	usage('practicedSkills', m.framework_label_practiced_skills, 'cardsSkill'),
-	usage('innateSkills', m.framework_label_innate_skills, 'cardsSkill'),
-	usage('developedSkills', m.framework_label_developed_skills, 'cardsSkill'),
-	usage('fortuneSkills', m.framework_label_fortune_skills, 'cardsSkill'),
-	usage('gambitSkills', m.framework_label_gambit_skills, 'cardsSkill'),
-	usage('expertSkills', m.framework_label_expert_skills, 'cardsSkill'),
-	usage('desperateSkills', m.framework_label_desperate_skills, 'cardsSkill'),
+	def(
+		'cardStaples',
+		'most-used-by-type',
+		m.framework_label_card_staples,
+		'playerCards',
+		CARD_PAGES,
+		'cardsHome',
+		{
+			...wide,
+			classLabel: m.framework_label_card_staples_class,
+			config: [{ kind: 'count', fallback: 5, choices: [5, 10] }]
+		}
+	),
+	ranking(
+		'assetsByClass',
+		'most-used-assets-by-class',
+		m.framework_label_assets_by_class,
+		'cardsAsset'
+	),
+	ranking(
+		'alliesByClass',
+		'most-used-allies-by-class',
+		m.framework_label_allies_by_class,
+		'cardsAsset'
+	),
+	ranking(
+		'assetsByCost',
+		'most-used-assets-by-cost',
+		m.framework_label_assets_by_cost,
+		'cardsAsset'
+	),
+	usage('weaponAssets', 'weapon-asset-usage', m.framework_label_weapon_assets, 'cardsAsset'),
+	usage('firearmAssets', 'firearm-asset-usage', m.framework_label_firearm_assets, 'cardsAsset'),
+	usage('meleeAssets', 'melee-asset-usage', m.framework_label_melee_assets, 'cardsAsset'),
+	usage('toolAssets', 'tool-asset-usage', m.framework_label_tool_assets, 'cardsAsset'),
+	usage('spellAssets', 'spell-asset-usage', m.framework_label_spell_assets, 'cardsAsset'),
+	usage('handAssets', 'hand-asset-usage', m.framework_label_hand_assets, 'cardsAsset'),
+	usage(
+		'twoHandedAssets',
+		'two-handed-asset-usage',
+		m.framework_label_two_handed_assets,
+		'cardsAsset'
+	),
+	usage('arcaneAssets', 'arcane-asset-usage', m.framework_label_arcane_assets, 'cardsAsset'),
+	usage('allyAssets', 'ally-asset-usage', m.framework_label_ally_assets, 'cardsAsset'),
+	usage(
+		'accessoryAssets',
+		'accessory-asset-usage',
+		m.framework_label_accessory_assets,
+		'cardsAsset'
+	),
+	usage('bodyAssets', 'body-asset-usage', m.framework_label_body_assets, 'cardsAsset'),
+	ranking(
+		'eventsByClass',
+		'most-used-events-by-class',
+		m.framework_label_events_by_class,
+		'cardsEvent'
+	),
+	ranking(
+		'eventsByCost',
+		'most-used-events-by-cost',
+		m.framework_label_events_by_cost,
+		'cardsEvent'
+	),
+	usage('tacticEvents', 'tactic-event-usage', m.framework_label_tactic_events, 'cardsEvent'),
+	usage('insightEvents', 'insight-event-usage', m.framework_label_insight_events, 'cardsEvent'),
+	usage('trickEvents', 'trick-event-usage', m.framework_label_trick_events, 'cardsEvent'),
+	usage('spiritEvents', 'spirit-event-usage', m.framework_label_spirit_events, 'cardsEvent'),
+	usage('fortuneEvents', 'fortune-event-usage', m.framework_label_fortune_events, 'cardsEvent'),
+	usage(
+		'boldFatedEvents',
+		'bold-fated-event-usage',
+		m.framework_label_bold_fated_events,
+		'cardsEvent'
+	),
+	usage('doubleEvents', 'double-event-usage', m.framework_label_double_events, 'cardsEvent'),
+	usage('fastEvents', 'fast-event-usage', m.framework_label_fast_events, 'cardsEvent'),
+	usage('fightEvents', 'fight-event-usage', m.framework_label_fight_events, 'cardsEvent'),
+	usage('evadeEvents', 'evade-event-usage', m.framework_label_evade_events, 'cardsEvent'),
+	usage(
+		'investigateEvents',
+		'investigate-event-usage',
+		m.framework_label_investigate_events,
+		'cardsEvent'
+	),
+	usage('parleyEvents', 'parley-event-usage', m.framework_label_parley_events, 'cardsEvent'),
+	ranking(
+		'skillsByClass',
+		'most-used-skills-by-class',
+		m.framework_label_skills_by_class,
+		'cardsSkill'
+	),
+	usage(
+		'practicedSkills',
+		'practiced-skill-usage',
+		m.framework_label_practiced_skills,
+		'cardsSkill'
+	),
+	usage('innateSkills', 'innate-skill-usage', m.framework_label_innate_skills, 'cardsSkill'),
+	usage(
+		'developedSkills',
+		'developed-skill-usage',
+		m.framework_label_developed_skills,
+		'cardsSkill'
+	),
+	usage('fortuneSkills', 'fortune-skill-usage', m.framework_label_fortune_skills, 'cardsSkill'),
+	usage('gambitSkills', 'gambit-skill-usage', m.framework_label_gambit_skills, 'cardsSkill'),
+	usage('expertSkills', 'expert-skill-usage', m.framework_label_expert_skills, 'cardsSkill'),
+	usage(
+		'desperateSkills',
+		'desperate-skill-usage',
+		m.framework_label_desperate_skills,
+		'cardsSkill'
+	),
 	def(
 		'cardSlots',
+		'most-used-assets-by-slot',
 		m.framework_label_card_slots,
 		'playerCards',
 		[...CARD_PAGES, 'cardsAsset'],
@@ -557,6 +729,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'xpSpending',
+		'xp-spending',
 		m.framework_label_xp_spending,
 		'playerCards',
 		['cardsHome', 'cardsLevels'],
@@ -564,6 +737,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'basicWeaknesses',
+		'basic-weaknesses-drawn',
 		m.framework_label_basic_weaknesses,
 		'playerCards',
 		['cardsHome'],
@@ -572,6 +746,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'cardClassUsers',
+		'who-runs-these-cards',
 		m.framework_label_card_class_users,
 		'playerCards',
 		['cardClassDetail'],
@@ -583,6 +758,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'deckIcons',
+		'commit-icons',
 		m.framework_label_deck_icons,
 		'playerCards',
 		['cardsSkill', 'cardsHome'],
@@ -591,6 +767,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 
 	def(
 		'deckRecords',
+		'deck-records',
 		m.framework_label_deck_records,
 		'playerCards',
 		INVESTIGATOR_PAGES,
@@ -602,6 +779,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 
 	def(
 		'investigatorCareer',
+		'investigator-career',
 		m.framework_label_investigator_career,
 		'playerCards',
 		[...INVESTIGATOR_PAGES, 'home'],
@@ -613,6 +791,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'investigatorMains',
+		'most-played-investigators',
 		m.framework_label_investigator_mains,
 		'playerCards',
 		[...INVESTIGATOR_PAGES, 'home'],
@@ -627,6 +806,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	...PLAYER_CLASSES.filter((cls) => cls !== 'neutral').map((cls) =>
 		def(
 			`investigatorMains_${cls}`,
+			`most-played-${cls}-investigators`,
 			() => m.framework_label_investigator_mains_class({ cls: className(cls) }),
 			'playerCards',
 			['investigatorsHome', 'home'],
@@ -636,6 +816,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'classAffinity',
+		'class-affinity',
 		m.framework_label_class_affinity,
 		'playerCards',
 		[...INVESTIGATOR_PAGES, 'cardClassDetail', 'home'],
@@ -644,6 +825,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'investigatorSkills',
+		'favourite-stat-line',
 		m.framework_label_investigator_skills,
 		'playerCards',
 		INVESTIGATOR_PAGES,
@@ -654,6 +836,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'investigatorUsage',
+		'investigator-usage',
 		m.framework_label_investigator_usage,
 		'playerCards',
 		['home', ...INVESTIGATOR_PAGES],
@@ -665,6 +848,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'investigatorTable',
+		'all-investigators-played',
 		m.framework_label_investigator_table,
 		'playerCards',
 		INVESTIGATOR_PAGES,
@@ -676,6 +860,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'investigatorYears',
+		'year-by-year',
 		m.framework_label_investigator_years,
 		'playerCards',
 		['investigatorsHome'],
@@ -684,6 +869,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'investigatorFates',
+		'killed-and-insane',
 		m.framework_label_investigator_fates,
 		'both',
 		INVESTIGATOR_PAGES,
@@ -694,6 +880,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'investigatorPartners',
+		'seen-together',
 		m.framework_label_investigator_partners,
 		'both',
 		['investigatorsHome', 'investigatorDetail'],
@@ -701,6 +888,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'investigatorVersions',
+		'versions-played',
 		m.framework_label_investigator_versions,
 		'playerCards',
 		[...INVESTIGATOR_PAGES, 'investigatorDetail'],
@@ -711,6 +899,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'investigatorHeader',
+		'investigator',
 		m.framework_label_investigator_header,
 		'playerCards',
 		['investigatorDetail'],
@@ -719,6 +908,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'investigatorDecks',
+		'decks-played',
 		m.framework_label_investigator_decks,
 		'playerCards',
 		['investigatorDetail'],
@@ -727,6 +917,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'investigatorFavoriteCards',
+		'most-used-cards',
 		m.framework_label_investigator_favorite_cards,
 		'playerCards',
 		['investigatorDetail'],
@@ -734,6 +925,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'investigatorPurchases',
+		'most-bought-with-xp',
 		m.framework_label_investigator_purchases,
 		'playerCards',
 		['investigatorDetail'],
@@ -741,6 +933,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'investigatorWeaknesses',
+		'basic-weaknesses-drawn',
 		m.framework_label_investigator_weaknesses,
 		'playerCards',
 		['investigatorDetail'],

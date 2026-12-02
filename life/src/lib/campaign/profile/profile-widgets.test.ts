@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
+	WIDGET_BY_ID,
 	WIDGET_CATALOGUE,
 	campaignDetailWidgetIds,
 	defaultCampaignLayout,
-	isFullWidth
+	isFullWidth,
+	sharedWidgetsForPane,
+	standaloneDetailWidgetIds
 } from './profile-widgets';
 
 /** The Log-only classification of every audited campaign widget. Adding a widget to an audited
@@ -59,6 +62,26 @@ describe('Log-only: every audited campaign widget is classified', () => {
 	it('each catalogue `nonLog` tag matches its expected classification', () => {
 		for (const w of auditedCampaignWidgets) {
 			expect(w.nonLog ?? 'none', `nonLog for ${w.id}`).toBe(EXPECTED_NONLOG[w.id]);
+		}
+	});
+});
+
+describe('widget slugs', () => {
+	it('are lowercase words joined by hyphens', () => {
+		for (const w of WIDGET_CATALOGUE) expect(w.slug, w.id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+	});
+
+	it('name one widget each among those a page can hold', () => {
+		const pages: Record<string, string[]> = {};
+		for (const pane of new Set(WIDGET_CATALOGUE.flatMap((w) => w.panes)))
+			pages[pane] = sharedWidgetsForPane(pane).map((w) => w.id);
+		for (const w of WIDGET_CATALOGUE) {
+			if (w.campaign) pages[w.campaign] = campaignDetailWidgetIds(w.campaign);
+			if (w.standalone) pages[w.standalone] = standaloneDetailWidgetIds(w.standalone);
+		}
+		for (const [page, ids] of Object.entries(pages)) {
+			const slugs = ids.map((id) => WIDGET_BY_ID[id].slug);
+			expect(new Set(slugs).size, page).toBe(slugs.length);
 		}
 	});
 });

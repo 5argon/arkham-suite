@@ -4,10 +4,10 @@ import { campaignWidgets, full, split } from '../widget-def';
 export default campaignWidgets(
 	'cob',
 	[
-		{ id: 'cobBlood', label: m.framework_label_cob_blood },
-		{ id: 'cobRiverOfBlood', scenario: 'river_of_blood' },
-		{ id: 'cobNewHorizons', scenario: 'new_horizons' },
-		{ id: 'cobBloodMoney', scenario: 'blood_money', nonLog: 'partial' }
+		{ id: 'cobBlood', slug: 'blood-in-the-bag', label: m.framework_label_cob_blood },
+		{ id: 'cobRiverOfBlood', slug: 'river-of-blood', scenario: 'river_of_blood' },
+		{ id: 'cobNewHorizons', slug: 'new-horizons', scenario: 'new_horizons' },
+		{ id: 'cobBloodMoney', slug: 'blood-money', scenario: 'blood_money', nonLog: 'partial' }
 	],
 	() => [
 		split('overview', 'cobBlood'),

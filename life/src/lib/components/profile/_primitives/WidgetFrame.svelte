@@ -1,7 +1,8 @@
 <!--
 @component
 A widget's card: a header tab with the title (plus the scenario's icon, optional right-aligned art,
-and an info button opening `noteDoc`) above the body. A placed widget keeps its frame even when
+and an info button opening `noteDoc`) above the body. With a `slug` it is the page's anchor of that
+name, and its header links to it. A placed widget keeps its frame even when
 empty, as a visible blank to fill in.
 -->
 <script lang="ts">
@@ -13,6 +14,7 @@ empty, as a visible blank to fill in.
 
 	let {
 		title = null,
+		slug = null,
 		image = null,
 		noteDoc = null,
 		scenario = null,
@@ -20,6 +22,8 @@ empty, as a visible blank to fill in.
 	}: {
 		/** No title, no tab. */
 		title?: string | null;
+		/** Its anchor on the page. */
+		slug?: string | null;
 		/** Static path of the tab art. */
 		image?: string | null;
 		/** Doc path under src/lib/docs. */
@@ -36,12 +40,29 @@ empty, as a visible blank to fill in.
 	let noteOpen = $state(false);
 </script>
 
+{#snippet heading()}
+	<span
+		class="bg-primary-100/90 dark:bg-primary-800/80 relative flex items-center gap-1.5 rounded px-2"
+	>
+		{#if iconSet}
+			<span class="leading-none">
+				<EncounterSetIcon encounterSet={iconSet} />
+			</span>
+		{/if}
+		<span>{title}</span>
+		{#if slug}
+			<span aria-hidden="true" class="invisible opacity-50 group-hover:visible">#</span>
+		{/if}
+	</span>
+{/snippet}
+
 <section
-	class="widget-frame border-primary-200 dark:border-primary-700 bg-primary-50/40 dark:bg-primary-900/20 relative overflow-hidden rounded-lg border"
+	id={slug}
+	class="widget-frame border-primary-200 dark:border-primary-700 bg-primary-50/40 dark:bg-primary-900/20 relative scroll-mt-[calc(var(--band-height,4rem)+0.75rem)] overflow-hidden rounded-lg border"
 >
 	{#if title}
 		<div
-			class="border-primary-200 dark:border-primary-700 bg-primary-100 dark:bg-primary-800/70 relative flex items-center overflow-hidden border-b px-4 py-2.5"
+			class="group border-primary-200 dark:border-primary-700 bg-primary-100 dark:bg-primary-800/70 relative flex items-center overflow-hidden border-b px-4 py-2.5"
 		>
 			{#if showImage}
 				<img
@@ -53,18 +74,16 @@ empty, as a visible blank to fill in.
 				/>
 			{/if}
 			<h3
-				class="text-secondary-900 dark:text-secondary-100 dark:text-shadow-primary-900/50 relative z-10 text-lg leading-tight font-semibold"
+				class="text-secondary-900 dark:text-secondary-100 dark:text-shadow-primary-900/50 text-lg leading-tight font-semibold"
 			>
-				<span
-					class="bg-primary-100/90 dark:bg-primary-800/80 flex items-center gap-1.5 rounded px-2"
-				>
-					{#if iconSet}
-						<span class="leading-none">
-							<EncounterSetIcon encounterSet={iconSet} />
-						</span>
-					{/if}
-					<span>{title}</span>
-				</span>
+				{#if slug}
+					<!-- Its ::after covers the header, under the info button. -->
+					<a href="#{slug}" class="after:absolute after:inset-0 after:z-10">
+						{@render heading()}
+					</a>
+				{:else}
+					{@render heading()}
+				{/if}
 			</h3>
 			{#if noteDoc}
 				<button
@@ -72,7 +91,7 @@ empty, as a visible blank to fill in.
 					onclick={() => (noteOpen = true)}
 					aria-label={m.framework_widget_note_label()}
 					title={m.framework_widget_note_label()}
-					class="bg-primary-100/90 dark:bg-primary-800/80 text-secondary-700 dark:text-secondary-200 hover:text-secondary-900 dark:hover:text-secondary-50 relative z-10 ml-auto shrink-0 cursor-pointer rounded-full p-1 leading-none"
+					class="bg-primary-100/90 dark:bg-primary-800/80 text-secondary-700 dark:text-secondary-200 hover:text-secondary-900 dark:hover:text-secondary-50 relative z-20 ml-auto shrink-0 cursor-pointer rounded-full p-1 leading-none"
 				>
 					<FaIcon icon={FaIconType.NoticeInfo} />
 				</button>

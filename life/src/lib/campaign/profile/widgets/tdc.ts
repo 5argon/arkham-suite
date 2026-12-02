@@ -5,21 +5,32 @@ import { campaignWidgets, full, split } from '../widget-def';
 export default campaignWidgets(
 	'tdc',
 	[
-		{ id: 'tdcGlyphWall', label: m.framework_label_tdc_glyph_wall, fullWidth: true },
-		{ id: 'tdcFold', label: m.framework_label_tdc_fold },
-		{ id: 'tdcArtifacts', label: m.framework_label_tdc_artifacts },
-		{ id: 'tdcTasks', label: m.framework_label_tdc_tasks, nonLog: 'partial' },
-		{ id: 'tdcOneLastJob', scenario: 'one_last_job' },
-		{ id: 'tdcWesternWall', scenario: 'the_western_wall' },
-		{ id: 'tdcDrownedQuarter', scenario: 'the_drowned_quarter' },
-		{ id: 'tdcApiary', scenario: 'the_apiary' },
-		{ id: 'tdcGrandVault', scenario: 'the_grand_vault' },
-		{ id: 'tdcCourtOfAncients', scenario: 'court_of_the_ancients' },
-		{ id: 'tdcObsidianCanyons', scenario: 'obsidian_canyons' },
-		{ id: 'tdcSepulchre', scenario: 'sepulchre_of_the_sleeper', noteDoc: 'widget/tdc/sepulchre' },
+		{
+			id: 'tdcGlyphWall',
+			slug: 'alien-glyph-wall',
+			label: m.framework_label_tdc_glyph_wall,
+			fullWidth: true
+		},
+		{ id: 'tdcFold', slug: 'the-fold', label: m.framework_label_tdc_fold },
+		{ id: 'tdcArtifacts', slug: 'eldritch-artifacts', label: m.framework_label_tdc_artifacts },
+		{ id: 'tdcTasks', slug: 'side-tasks', label: m.framework_label_tdc_tasks, nonLog: 'partial' },
+		{ id: 'tdcOneLastJob', slug: 'one-last-job', scenario: 'one_last_job' },
+		{ id: 'tdcWesternWall', slug: 'the-western-wall', scenario: 'the_western_wall' },
+		{ id: 'tdcDrownedQuarter', slug: 'the-drowned-quarter', scenario: 'the_drowned_quarter' },
+		{ id: 'tdcApiary', slug: 'the-apiary', scenario: 'the_apiary' },
+		{ id: 'tdcGrandVault', slug: 'the-grand-vault', scenario: 'the_grand_vault' },
+		{ id: 'tdcCourtOfAncients', slug: 'court-of-the-ancients', scenario: 'court_of_the_ancients' },
+		{ id: 'tdcObsidianCanyons', slug: 'obsidian-canyons', scenario: 'obsidian_canyons' },
+		{
+			id: 'tdcSepulchre',
+			slug: 'sepulchre-of-the-sleeper',
+			scenario: 'sepulchre_of_the_sleeper',
+			noteDoc: 'widget/tdc/sepulchre'
+		},
 		// Part II holds the finale's resolutions; the widget covers both parts.
 		{
 			id: 'tdcDoom',
+			slug: 'the-doom-of-arkham',
 			scenario: 'the_doom_of_arkham_part_2',
 			label: () => scenarioName('tdc', 'the_doom_of_arkham'),
 			fullWidth: true

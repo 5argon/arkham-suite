@@ -239,6 +239,14 @@ These pages read decks, not logs. Their data is the deck career:
 - A decklist is optional: a deck recorded with only its investigator still counts as a deck. Widgets
   that read lists say how many lists they read and show `decks_no_lists` when there are none.
 
+## Widget slugs
+
+Every definition has a `slug`, written out by hand: the widget's anchor, so `…/cards/asset#ally-asset-usage`
+opens the page at it and clicking its header puts that in the address bar. People's links depend on it,
+so it stays when the label changes. A test holds it to lowercase words joined by hyphens, unique among
+the widgets a page can hold (`profile-widgets.test.ts`). The frame and the jump are the framework's
+(`WidgetFrame`, `widget-anchor.ts`); a widget does nothing for it.
+
 ## Log-only mode
 
 Every widget definition declares `nonLog` when it needs data beyond the campaign log (Extra-tab

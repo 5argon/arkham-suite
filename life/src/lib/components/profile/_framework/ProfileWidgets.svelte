@@ -1,5 +1,8 @@
 <!-- @component Renders a pane's widget rows; a split row sits side by side when there is room. -->
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
+	import { navigating } from '$app/state';
 	import type { ProfileRow, WidgetSlot } from '$lib/campaign/profile/profile-settings';
 	import { WIDGET_BY_ID, isHiddenWidget } from '$lib/campaign/profile/profile-widgets';
 	import type { WidgetDef } from '$lib/campaign/profile/widget-def';
@@ -7,6 +10,7 @@
 	import { standaloneKey } from '$lib/campaign/standalones/define';
 	import NonLogPlaceholder from '../_primitives/NonLogPlaceholder.svelte';
 	import WidgetFrame from '../_primitives/WidgetFrame.svelte';
+	import { jumpToHash } from './widget-anchor';
 	import type { RenderContext } from './widget-renderer';
 	import { WIDGET_RENDERERS, defaultWidgetTitle } from './widget-renderers';
 
@@ -76,6 +80,22 @@
 		});
 	});
 
+	let rowsElement: HTMLElement;
+	let stopJump = () => {};
+	function jump() {
+		stopJump();
+		stopJump = jumpToHash(location.hash, rowsElement);
+	}
+	onMount(() => {
+		// The first page shows its widgets after the navigation is over, once the profile is read.
+		if (!navigating.to) jump();
+		return () => stopJump();
+	});
+	afterNavigate(({ type }) => {
+		// Going back returns to where the page was scrolled.
+		if (type !== 'popstate') jump();
+	});
+
 	const rowKey = (row: ProfileRow): string =>
 		row.kind === 'full' ? `full:${row.slot?.id}` : `split:${row.left?.id}|${row.right?.id}`;
 
@@ -113,6 +133,7 @@
 		{@const Body = renderer.component}
 		<WidgetFrame
 			title={renderer.title?.(c) ?? defaultWidgetTitle(def, classFilter)}
+			slug={def.slug}
 			image={def.image ?? null}
 			noteDoc={def.noteDoc ?? null}
 			scenario={def.scenario ?? null}
@@ -126,7 +147,7 @@
 	{/if}
 {/snippet}
 
-<div class="widget-rows mt-6 space-y-6">
+<div bind:this={rowsElement} class="widget-rows mt-6 space-y-6">
 	{#each visibleRows as row (rowKey(row))}
 		{#if row.kind === 'full'}
 			{#if row.slot}

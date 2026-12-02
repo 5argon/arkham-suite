@@ -14,18 +14,21 @@ export default campaignWidgets(
 	[
 		{
 			id: 'tskKeysObtained',
+			slug: 'scarlet-keys-obtained',
 			label: m.framework_label_tsk_keys_obtained,
 			nonLog: 'full',
 			config: hideWellspring
 		},
 		{
 			id: 'tskKeysBearer',
+			slug: 'scarlet-keys-bearer',
 			label: m.framework_label_tsk_keys_bearer,
 			nonLog: 'full',
 			config: hideWellspring
 		},
 		{
 			id: 'tskRoutes',
+			slug: 'successful-routes',
 			label: m.framework_label_tsk_routes,
 			nonLog: 'full',
 			config: [
@@ -34,6 +37,7 @@ export default campaignWidgets(
 		},
 		{
 			id: 'tskScenario_riddles_and_rain',
+			slug: 'riddles-and-rain',
 			scenario: 'riddles_and_rain',
 			fullWidth: true,
 			nonLog: 'partial',
@@ -42,6 +46,7 @@ export default campaignWidgets(
 		},
 		{
 			id: 'tskScenario_dead_heat',
+			slug: 'dead-heat',
 			scenario: 'dead_heat',
 			fullWidth: true,
 			nonLog: 'partial',
@@ -51,6 +56,7 @@ export default campaignWidgets(
 		},
 		{
 			id: 'tskScenario_sanguine_shadows',
+			slug: 'sanguine-shadows',
 			scenario: 'sanguine_shadows',
 			fullWidth: true,
 			nonLog: 'partial',
@@ -60,6 +66,7 @@ export default campaignWidgets(
 		},
 		{
 			id: 'tskScenario_dealings_in_the_dark',
+			slug: 'dealings-in-the-dark',
 			scenario: 'dealings_in_the_dark',
 			fullWidth: true,
 			nonLog: 'partial',
@@ -68,6 +75,7 @@ export default campaignWidgets(
 		},
 		{
 			id: 'tskScenario_dancing_mad',
+			slug: 'dancing-mad',
 			scenario: 'dancing_mad',
 			fullWidth: true,
 			nonLog: 'partial',
@@ -76,6 +84,7 @@ export default campaignWidgets(
 		},
 		{
 			id: 'tskScenario_on_thin_ice',
+			slug: 'on-thin-ice',
 			scenario: 'on_thin_ice',
 			fullWidth: true,
 			nonLog: 'partial',
@@ -85,6 +94,7 @@ export default campaignWidgets(
 		},
 		{
 			id: 'tskScenario_dogs_of_war',
+			slug: 'dogs-of-war',
 			scenario: 'dogs_of_war',
 			fullWidth: true,
 			nonLog: 'partial',
@@ -93,6 +103,7 @@ export default campaignWidgets(
 		},
 		{
 			id: 'tskScenario_shades_of_suffering',
+			slug: 'shades-of-suffering',
 			scenario: 'shades_of_suffering',
 			fullWidth: true,
 			nonLog: 'partial',
@@ -101,6 +112,7 @@ export default campaignWidgets(
 		},
 		{
 			id: 'tskScenario_without_a_trace',
+			slug: 'without-a-trace',
 			scenario: 'without_a_trace',
 			fullWidth: true,
 			nonLog: 'partial',
@@ -110,6 +122,7 @@ export default campaignWidgets(
 		},
 		{
 			id: 'tskScenario_congress_of_the_keys',
+			slug: 'congress-of-the-keys',
 			scenario: 'congress_of_the_keys',
 			fullWidth: true,
 			nonLog: 'partial',
@@ -119,35 +132,46 @@ export default campaignWidgets(
 		},
 		{
 			id: 'tskTrustDeception',
+			slug: 'foundation-trust-cell-deception',
 			label: m.framework_label_tsk_trust_deception,
 			noteDoc: 'widget/tsk/foundation-cell'
 		},
 		{
 			id: 'tskTokenBalance',
+			slug: 'trust-vs-deception',
 			label: m.framework_label_tsk_token_balance,
 			fullWidth: true,
 			noteDoc: 'widget/tsk/token-balance'
 		},
 		{
 			id: 'tskTrial',
+			slug: 'the-trial',
 			label: m.framework_label_tsk_trial,
 			fullWidth: true,
 			nonLog: 'partial',
 			noteDoc: 'widget/tsk/the-trial'
 		},
-		{ id: 'tskErased', label: m.framework_label_tsk_erased, nonLog: 'full' },
+		{
+			id: 'tskErased',
+			slug: 'erased-from-existence',
+			label: m.framework_label_tsk_erased,
+			nonLog: 'full'
+		},
 		{
 			id: 'tskBaleEngine',
+			slug: 'the-bale-engine',
 			label: m.framework_label_tsk_bale_engine,
 			noteDoc: 'widget/tsk/bale-engine'
 		},
 		{
 			id: 'tskRuinousChime',
+			slug: 'the-ruinous-chime',
 			label: m.framework_label_tsk_ruinous_chime,
 			noteDoc: 'widget/tsk/ruinous-chime'
 		},
 		{
 			id: 'tskSideQuests',
+			slug: 'side-quests',
 			label: m.framework_label_tsk_side_quests,
 			noteDoc: 'widget/tsk/side-quests'
 		}
