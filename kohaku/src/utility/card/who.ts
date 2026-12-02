@@ -29,18 +29,19 @@ export function doesCardQualifiedDeckOption(
     let passedInvestigatorRestriction = false;
     const investigatorTraits: string[] = investigator.traits?.map((x) => x.toLowerCase()) ?? [];
 
-    if (cardRestrictions.investigator !== undefined) {
-      hasInvestigatorRestriction = true;
-      cardRestrictions.investigatorCardCodes.forEach((k) => {
-        if (k === investigator.code || k === investigator.alternateOfCardCode) {
-          passedInvestigatorRestriction = true;
-        }
-      });
-    } else if (cardRestrictions.trait !== undefined) {
+    // A Specialist lists traits, every other restricted card its investigators.
+    if (cardRestrictions.trait.length > 0) {
       hasTraitRestriction = true;
       cardRestrictions.trait.forEach((k) => {
         if (investigatorTraits?.includes(k.toLowerCase())) {
           passedTraitRestriction = true;
+        }
+      });
+    } else {
+      hasInvestigatorRestriction = true;
+      cardRestrictions.investigatorCardCodes.forEach((k) => {
+        if (k === investigator.code || k === investigator.alternateOfCardCode) {
+          passedInvestigatorRestriction = true;
         }
       });
     }
