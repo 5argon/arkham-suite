@@ -91,6 +91,9 @@ export enum FaIconType {
 	/** A log entry contributed by a standalone scenario played inside the campaign. */
 	StandaloneSource,
 
+	/** A key (The Scarlet Keys). */
+	Key,
+
 	// Achievements
 	/** An earnable achievement (the marker/bullet). */
 	Achievement,
@@ -130,5 +133,7 @@ export enum FaIconType {
 	EndingLoss,
 	/** A special / rival-faction ending. */
 	EndingSpecial,
-	Search
+	Search,
+	/** Marked as a favourite or frequent choice. */
+	Star
 }

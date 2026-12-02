@@ -90,6 +90,7 @@ Render Font Awesome icons using webfont with Tailwind styling support.
 		[FaIconType.Logout]: 'fa-right-from-bracket',
 		[FaIconType.WidgetRequiresExtra]: 'fa-clipboard',
 		[FaIconType.StandaloneSource]: 'fa-puzzle-piece',
+		[FaIconType.Key]: 'fa-key',
 		[FaIconType.Achievement]: 'fa-trophy',
 		[FaIconType.AchievementManual]: 'fa-pencil',
 		[FaIconType.AchievementInferred]: 'fa-gears',
@@ -106,7 +107,8 @@ Render Font Awesome icons using webfont with Tailwind styling support.
 		[FaIconType.Resource]: 'fa-coins',
 		[FaIconType.DrawCards]: 'fa-cards',
 		[FaIconType.RuleReference]: 'fa-book',
-		[FaIconType.Search]: 'fa-magnifying-glass'
+		[FaIconType.Search]: 'fa-magnifying-glass',
+		[FaIconType.Star]: 'fa-star'
 	};
 </script>
 
