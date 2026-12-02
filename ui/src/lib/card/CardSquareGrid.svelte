@@ -23,6 +23,10 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 		languageCode?: string;
 		onClick?: (card: Card, item: CardItem) => void;
 		/**
+		 * What clicking a card does instead of magnifying it, null for nothing.
+		 */
+		cardAction?: (item: CardItem) => (() => void) | null;
+		/**
 		 * Makes each card a link, instead of something to click on.
 		 */
 		cardHref?: (item: CardItem) => string;
@@ -52,6 +56,7 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 		localizationResolver,
 		languageCode,
 		onClick,
+		cardAction,
 		cardHref,
 		onLinkClick,
 		isCurrent,
@@ -66,6 +71,8 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 	function handleCardClick(card: Card, item: CardItem) {
 		if (onClick) {
 			onClick(card, item);
+		} else if (cardAction) {
+			cardAction(item)?.();
 		} else {
 			magnifiedCard = card;
 			isModalShowing = true;
@@ -104,6 +111,14 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 				{@render cardSquare(item)}
 			</a>
 			<!-- eslint-enable svelte/no-navigation-without-resolve -->
+		{:else if !onClick && cardAction && !cardAction(item)}
+			<div
+				role="presentation"
+				onmouseenter={(e) => tooltip.show({ card: item.card, quantity: item.quantity }, e)}
+				onmouseleave={tooltip.hide}
+			>
+				{@render cardSquare(item)}
+			</div>
 		{:else}
 			<div
 				role="button"

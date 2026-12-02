@@ -61,6 +61,10 @@ Flexible card display with multiple rendering modes and checklist functionality.
 		 */
 		onSettingsApply?: (settings: GroupingSortingSettings) => void;
 		/**
+		 * What clicking a card does instead of magnifying it, null for nothing, except in checklist mode.
+		 */
+		cardAction?: (item: CardItem) => (() => void) | null;
+		/**
 		 * Makes each card a link instead of magnifying it, except in checklist mode.
 		 */
 		cardHref?: (item: CardItem) => string;
@@ -87,6 +91,7 @@ Flexible card display with multiple rendering modes and checklist functionality.
 		hideGroupingSorting = false,
 		showIconCount = false,
 		onSettingsApply,
+		cardAction,
 		cardHref,
 		cardFooter,
 		magnifiedAside
@@ -180,6 +185,10 @@ Flexible card display with multiple rendering modes and checklist functionality.
 		checklistState = new SvelteMap(checklistState); // Trigger reactivity
 	}
 
+	const handleAction = $derived(
+		cardAction ? (_card: Card, item: CardItem) => cardAction(item)?.() : undefined
+	);
+
 	function handleChecklistModeChange() {
 		checklistMode = !checklistMode;
 		if (checklistMode && !isChecklistInitialized) {
@@ -247,6 +256,7 @@ Flexible card display with multiple rendering modes and checklist functionality.
 				{languageCode}
 				{showIconCount}
 				onClick={checklistMode ? handleIconsOrListClick : undefined}
+				{cardAction}
 				cardHref={checklistMode ? undefined : cardHref}
 				{cardFooter}
 				{magnifiedAside}
@@ -257,7 +267,7 @@ Flexible card display with multiple rendering modes and checklist functionality.
 			<CardScanFullSmallGrid
 				groups={displayGroups}
 				{languageCode}
-				onClick={checklistMode ? handleScansClick : undefined}
+				onClick={checklistMode ? handleScansClick : handleAction}
 				cardHref={checklistMode ? undefined : cardHref}
 				{cardFooter}
 				{magnifiedAside}
@@ -271,7 +281,7 @@ Flexible card display with multiple rendering modes and checklist functionality.
 			<CardLineList
 				groups={displayGroups}
 				{languageCode}
-				onClick={checklistMode ? handleIconsOrListClick : undefined}
+				onClick={checklistMode ? handleIconsOrListClick : handleAction}
 				cardHref={checklistMode ? undefined : cardHref}
 				{cardFooter}
 				{magnifiedAside}
