@@ -39,7 +39,10 @@ import {
 	rankedCards,
 	topBy,
 	topPickRates,
-	weaknessChapters
+	usageTier,
+	usageTierCut,
+	weaknessChapters,
+	type CardUsageCell
 } from './card-views';
 import { deckCareerAccumulator, type DeckInput } from './deck-career';
 import { buildDeckHistory } from './deck-history';
@@ -482,6 +485,16 @@ describe('investigator usage', () => {
 describe('player card usage', () => {
 	const stats = (codes: string[]) =>
 		Object.fromEntries(codes.map((code) => [code, { decks: 2 } as CardStat]));
+
+	it('sizes played cards by decks, the scale set by the cards without a core printing', () => {
+		const cell = (code: string, decks: number) => ({ code, decks }) as CardUsageCell;
+		// 04236 has no core printing; 02158 has one, and its 40 decks are left out of the scale.
+		const cut = usageTierCut([cell('04236', 9), cell('02158', 40)]);
+		expect(cut).toBe(4);
+		expect([1, 2, 4, 5, 40].map((d) => usageTier(d, cut))).toEqual([1, 2, 2, 3, 3]);
+		expect(usageTierCut([cell('04236', 1)])).toBe(2);
+		expect(usageTierCut([])).toBe(2);
+	});
 
 	it('lists every player card once, played when any printing ran', () => {
 		const cells = playerCardUsage(stats(['01516']), null, null);

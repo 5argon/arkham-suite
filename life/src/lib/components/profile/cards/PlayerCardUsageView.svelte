@@ -1,4 +1,4 @@
-<!-- @component Every player card there is to play as a small square in its class colour, filled when a deck ran it and left hollow when none did: by chapter, then by product with a row per class inside, or by class with each product inside, optionally split into level 0 and levels 1–5 first. Each square hovers to its card line. -->
+<!-- @component Every player card there is to play as a small square in its class colour, filled when a deck ran it and left hollow when none did: by chapter, then by product with a row per class inside, or by class with each product inside, optionally split into level 0 and levels 1–5 first. Squares can be sized by how many decks ran them, with a legend of the sizes. Each square hovers to its card line. -->
 <script lang="ts">
 	import { CardLine, Checkbox, HoverTooltip, RadioButtons } from '@5argon/arkham-life-ui';
 	import { ArkhamIcon, ProductIcon } from '@5argon/arkham-icon';
@@ -7,9 +7,12 @@
 		MULTICLASS,
 		cardUsageChapters,
 		playerCardUsage,
+		usageTier,
+		usageTierCut,
 		type CardUsageCell,
 		type CardUsageSection,
-		type LevelBand
+		type LevelBand,
+		type UsageTier
 	} from '$lib/campaign/decks/card-views';
 	import {
 		chapterLabel,
@@ -43,6 +46,7 @@
 	let groupBy = $state<'product' | 'class'>('product');
 	// Upgraded cards are far harder to fill in than level 0 ones, so they can be set apart.
 	let splitLevels = $state(false);
+	let sizeByDecks = $state(false);
 	const groupChoices = [
 		{ value: 'product' as const, label: m.shared_usage_by_product() },
 		{ value: 'class' as const, label: m.shared_usage_by_class() }
@@ -54,12 +58,31 @@
 	const chapters = $derived(cardUsageChapters(cells, outer, splitLevels));
 	const played = $derived(cells.filter((c) => c.decks > 0).length);
 	const byCode = $derived(new Map(cells.map((c) => [c.code, c])));
+	const cut = $derived(usageTierCut(cells));
+
+	/** A smaller square inside the same space, so the grid doesn't move: padding shrinks the paint
+	 *  while the whole space still hovers. */
+	const TIER_SIZE: Record<UsageTier, string> = {
+		1: 'bg-clip-content p-[3px]',
+		2: 'bg-clip-content p-[1.5px]',
+		3: ''
+	};
+	const sizeOf = (decks: number): string => (sizeByDecks ? TIER_SIZE[usageTier(decks, cut)] : '');
+	const legend = $derived<{ tier: UsageTier; label: string }[]>([
+		{ tier: 1, label: m.cards_decks({ count: 1 }) },
+		{
+			tier: 2,
+			label:
+				cut === 2 ? m.cards_decks({ count: 2 }) : m.cards_usage_tier_range({ from: 2, to: cut })
+		},
+		{ tier: 3, label: m.cards_usage_tier_over({ count: cut + 1 }) }
+	]);
 
 	/** Two or three class colours split across the square. */
 	function splitFill(classes: string[]): string {
 		const step = 100 / classes.length;
 		const stops = classes.map((c, i) => `var(--color-${c}-500) ${i * step}% ${(i + 1) * step}%`);
-		return `background: linear-gradient(135deg, ${stops.join(', ')})`;
+		return `background-image: linear-gradient(135deg, ${stops.join(', ')})`;
 	}
 
 	const BAND_LABEL: Record<Exclude<LevelBand, 'all'>, () => string> = {
@@ -88,10 +111,16 @@
 			class="ring-primary-300 dark:ring-primary-700 block size-2.5 rounded-[2px] ring-1 ring-inset"
 		></span>
 	{:else if c.classes.length > 1}
-		<span data-card={c.code} class="block size-2.5 rounded-[2px]" style={splitFill(c.classes)}
+		<span
+			data-card={c.code}
+			class="{sizeOf(c.decks)} block size-2.5 rounded-[2px]"
+			style={splitFill(c.classes)}
 		></span>
 	{:else}
-		<span data-card={c.code} class="{classTone(c.run).fill} block size-2.5 rounded-[2px]"></span>
+		<span
+			data-card={c.code}
+			class="{classTone(c.run).fill} {sizeOf(c.decks)} block size-2.5 rounded-[2px]"
+		></span>
 	{/if}
 {/snippet}
 
@@ -127,6 +156,20 @@
 				/>
 			{/if}
 			<Checkbox small label={m.cards_usage_split_levels()} bind:checked={splitLevels} />
+			<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+				<Checkbox small label={m.cards_usage_size_by_decks()} bind:checked={sizeByDecks} />
+				{#if sizeByDecks}
+					<span class="text-primary-600 dark:text-primary-300 flex flex-wrap gap-x-3 text-xs">
+						{#each legend as l (l.tier)}
+							<span class="inline-flex items-center gap-1">
+								<span class="bg-primary-500 {TIER_SIZE[l.tier]} block size-2.5 rounded-[2px]"
+								></span>
+								{l.label}
+							</span>
+						{/each}
+					</span>
+				{/if}
+			</div>
 		</div>
 		{#if cells.length}
 			<p class="text-primary-600 dark:text-primary-300 text-sm tabular-nums">
@@ -245,6 +288,10 @@
 			<CardLine card={hoveredCard} hideQuantity />
 			{#if !hovered.cell.decks}
 				<p class="mt-1 text-neutral-600 dark:text-neutral-300">{m.cards_usage_unplayed()}</p>
+			{:else if sizeByDecks}
+				<p class="mt-1 text-neutral-600 dark:text-neutral-300">
+					{m.cards_usage_used_in({ count: hovered.cell.decks })}
+				</p>
 			{/if}
 		</div>
 	{/if}

@@ -364,6 +364,23 @@ function groupInOrder<T>(items: T[], keyOf: (item: T) => string): [string, T[]][
 
 const playedIn = (cells: CardUsageCell[]): number => cells.filter((c) => c.decks > 0).length;
 
+/** How many decks ran a played card, as one of three sizes: once, a few times, many times. */
+export type UsageTier = 1 | 2 | 3;
+
+/** The most decks that still count as a few times: half the most decks any card without a core
+ *  printing ran, and at least 2. Core cards are left out of that most since nearly every deck runs
+ *  some of them, so they would stretch the scale; they mostly land in the top tier. */
+export function usageTierCut(cells: CardUsageCell[]): number {
+	let most = 0;
+	for (const c of cells) if (c.decks > most && !hasCorePrinting(c.code)) most = c.decks;
+	return Math.max(2, Math.floor(most / 2));
+}
+
+/** The tier of a played card: 1 for exactly one deck, 2 up to `cut` decks, 3 beyond it. */
+export function usageTier(decks: number, cut: number): UsageTier {
+	return decks <= 1 ? 1 : decks <= cut ? 2 : 3;
+}
+
 /** The squares by chapter, then by product group with class runs inside, or by class run with
  *  products inside (each product apart, so each has its icon, and the reward cards apart from
  *  theirs). With `splitLevels`, each group splits into level 0 and levels 1–5 before the inner

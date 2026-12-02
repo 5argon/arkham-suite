@@ -17,6 +17,19 @@
 	"cards_usage_split_levels": "Separate level 0 from level 1–5",
 	"cards_usage_level_zero": "Level 0",
 	"cards_usage_level_upgraded": "Level 1–5",
+	"cards_usage_size_by_decks": "Size by number of decks",
+	"cards_usage_tier_range": "{from}–{to} decks",
+	"cards_usage_tier_over": "{count}+ decks",
+	"cards_usage_used_in": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Used in {count} deck",
+				"countPlural=other": "Used in {count} decks"
+			}
+		}
+	],
 	"cards_insight_col_condition": "Insight",
 	"cards_insight_col_decks": "Decks",
 	"cards_insight_col_investigators": "Investigators",
