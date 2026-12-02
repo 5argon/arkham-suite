@@ -122,7 +122,7 @@ import InvestigatorHeaderView from '../investigators/detail/InvestigatorHeaderVi
 
 /** How many rows the lists without a count option show. */
 const CLASS_USERS = 8;
-const PER_SLOT = 4;
+const PER_SLOT = 3;
 const PARTNERS = 6;
 
 /** The slot's item count, else the fallback its definition declares. */

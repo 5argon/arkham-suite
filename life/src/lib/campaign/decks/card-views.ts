@@ -204,7 +204,7 @@ export function pickRateFloor(lists: number): number {
 	return Math.max(3, Math.ceil(lists / 5));
 }
 
-/** Slot groups in display order; a two-handed asset is its own group. */
+/** Slot groups in display order; a two-handed asset is its own group. Tarot is not ranked. */
 const SLOT_GROUPS = [
 	Slot.Hand,
 	Slot.HandX2,
@@ -212,8 +212,7 @@ const SLOT_GROUPS = [
 	Slot.Ally,
 	Slot.Accessory,
 	Slot.Body,
-	Slot.Head,
-	Slot.Tarot
+	Slot.Head
 ] as const;
 type SlotGroup = (typeof SLOT_GROUPS)[number];
 
