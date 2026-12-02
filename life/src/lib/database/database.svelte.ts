@@ -284,6 +284,9 @@ export class DatabaseStore {
 	updatePlayer(uid: string, fields: Partial<Pick<LocalPlayer, 'name' | 'iconCardCode'>>): void {
 		this.#mutate((d) => ops.updatePlayer(d, uid, fields));
 	}
+	setPlayerStarred(uid: string, starred: boolean): void {
+		this.#mutate((d) => ops.setPlayerStarred(d, uid, starred));
+	}
 	removePlayer(uid: string): void {
 		this.#mutate((d) => ops.removePlayer(d, uid));
 	}

@@ -8,6 +8,7 @@ import {
 	resolvePlayerCount,
 	resolveSoloType,
 	rosterByUid,
+	rosterTier,
 	rosterUids,
 	type CampaignRecord,
 	type DatabaseDocument,
@@ -112,7 +113,7 @@ function buildFilterOptions(doc: DatabaseDocument): FilterOptions {
 				const r = byUid.get(uid);
 				return { uid, name: r?.name ?? uid, iconCardCode: r?.iconCardCode ?? '' };
 			})
-			.sort(byName),
+			.sort((a, b) => rosterTier(doc, a.uid) - rosterTier(doc, b.uid) || byName(a, b)),
 		investigators: [...invCodes]
 			.map((code) => ({ code, name: cardByCode(code)?.name ?? code }))
 			.sort(byName),

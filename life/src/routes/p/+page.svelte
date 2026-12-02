@@ -16,7 +16,7 @@
 	import { formatFinishDate } from '$lib/campaign/utils/format-date';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { errorMessage } from '$lib/database/error-message';
-	import { allPlayers } from '$lib/database/document';
+	import { allPlayers, otherPlayers } from '$lib/database/document';
 	import { readDataFile } from '$lib/database/file-format';
 	import { parseCompiledProfileFile } from '$lib/database/compiled-profile';
 	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
@@ -25,6 +25,7 @@
 	import FilePickerButton from '$lib/components/FilePickerButton.svelte';
 	import ListRow from '$lib/components/ListRow.svelte';
 	import NoDatabaseNotice from '$lib/components/NoDatabaseNotice.svelte';
+	import StarredPlayerList from '$lib/components/StarredPlayerList.svelte';
 
 	const loaded = $derived(databaseStore.loadedSubjects());
 
@@ -145,12 +146,14 @@
 				{#if doc.players.length}
 					<SectionSeparator title={m.framework_page_other_players()} />
 					<div class="mb-2 flex flex-col gap-2">
-						{#each doc.players as p (p.uid)}
-							{#snippet playerLabel()}
-								<UserDisplay username={p.name} card={cardFor(p.iconCardCode)} size="sm" />
+						<StarredPlayerList players={otherPlayers(doc)}>
+							{#snippet row(p)}
+								{#snippet playerLabel()}
+									<UserDisplay username={p.name} card={cardFor(p.iconCardCode)} size="sm" />
+								{/snippet}
+								{@render profileRow(p.uid, playerLabel)}
 							{/snippet}
-							{@render profileRow(p.uid, playerLabel)}
-						{/each}
+						</StarredPlayerList>
 					</div>
 				{/if}
 

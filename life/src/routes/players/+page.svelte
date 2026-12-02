@@ -16,9 +16,10 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import { cardByCode, randomPlayerCard } from '$lib/card-data';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import { allPlayers, freeDecksOf, type LocalPlayer } from '$lib/database/document';
+	import { allPlayers, freeDecksOf, otherPlayers, type LocalPlayer } from '$lib/database/document';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 	import ListRow from '$lib/components/ListRow.svelte';
+	import StarredPlayerList from '$lib/components/StarredPlayerList.svelte';
 	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import PlayerIdentityForm from '$lib/components/PlayerIdentityForm.svelte';
 	import PlayGroupModal, { type PlayGroupDraft } from './PlayGroupModal.svelte';
@@ -26,7 +27,7 @@
 	const toast = getToastContext();
 
 	const owner = $derived(databaseStore.doc?.owner ?? null);
-	const subPlayers = $derived(databaseStore.doc?.players ?? []);
+	const subPlayers = $derived(databaseStore.doc ? otherPlayers(databaseStore.doc) : []);
 	const roster = $derived(databaseStore.doc ? allPlayers(databaseStore.doc) : []);
 	const playGroups = $derived(databaseStore.doc?.playGroups ?? []);
 	const memberName = (uid: string) => roster.find((p) => p.uid === uid)?.name ?? uid;
@@ -51,12 +52,15 @@
 			});
 		} else {
 			databaseStore.addPlayer({ name, iconCardCode: card?.code });
+			// A new player is not starred, so the starred-only view would hide them.
+			showAllPlayers = true;
 		}
 		identity = null;
 	}
 	const editPlayer = (p: LocalPlayer) =>
 		(identity = { uid: p.uid, name: p.name, card: cardByCode(p.iconCardCode) ?? null });
 
+	let showAllPlayers = $state(false);
 	let removeTarget = $state<LocalPlayer | null>(null);
 	let groupDraft = $state<PlayGroupDraft | null>(null);
 	let removeGroupTarget = $state<{ uid: string; name: string } | null>(null);
@@ -72,8 +76,17 @@
 	<title>{m.players_page_title()}</title>
 </svelte:head>
 
-{#snippet rowActions(uid: string, onEdit: () => void, onRemove?: () => void)}
+{#snippet rowActions(uid: string, onEdit: () => void, onRemove?: () => void, starred?: boolean)}
 	<div class="ml-auto flex gap-1">
+		{#if starred !== undefined}
+			<Button
+				label={starred ? m.players_unstar() : m.players_star()}
+				icon={FaIconType.Star}
+				hideLabel
+				highlighted={starred}
+				onClick={() => databaseStore.setPlayerStarred(uid, !starred)}
+			/>
+		{/if}
 		<Button
 			label={m.players_view_profile()}
 			icon={FaIconType.ExternalLink}
@@ -143,19 +156,28 @@
 			<HelpParagraph>{m.players_others_help()}</HelpParagraph>
 
 			<div class="mb-4 flex flex-col gap-2">
-				{#each subPlayers as p (p.uid)}
-					<ListRow wrap>
-						<UserDisplay username={p.name} card={cardByCode(p.iconCardCode) ?? null} size="sm" />
-						<span class="font-mono text-sm text-black dark:text-white">{p.uid}</span>
-						{@render rowActions(
-							p.uid,
-							() => editPlayer(p),
-							() => (removeTarget = p)
-						)}
-					</ListRow>
+				{#if subPlayers.length}
+					<StarredPlayerList players={subPlayers} bind:showAll={showAllPlayers}>
+						{#snippet row(p)}
+							<ListRow wrap>
+								<UserDisplay
+									username={p.name}
+									card={cardByCode(p.iconCardCode) ?? null}
+									size="sm"
+								/>
+								<span class="font-mono text-sm text-black dark:text-white">{p.uid}</span>
+								{@render rowActions(
+									p.uid,
+									() => editPlayer(p),
+									() => (removeTarget = p),
+									!!p.starred
+								)}
+							</ListRow>
+						{/snippet}
+					</StarredPlayerList>
 				{:else}
 					<p class="text-primary-500 dark:text-primary-400 text-sm">{m.players_others_empty()}</p>
-				{/each}
+				{/if}
 			</div>
 
 			<Button

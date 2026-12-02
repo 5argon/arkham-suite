@@ -60,6 +60,9 @@ export interface LocalPlayer {
 	name: string;
 	/** Card code used as the portrait. */
 	iconCardCode: string;
+	/** A sub-player marked as frequent: listed before the others everywhere, and the only ones
+	 *  shown in Other Players until the rest are asked for. Never set on the owner. */
+	starred?: true;
 }
 
 /** A named group of roster members with its own combined profile; never recorded onto a campaign. */
@@ -253,9 +256,22 @@ export function createEmptyDatabase(owner: {
 
 // ─── Roster ──────────────────────────────────────────────────────────────────
 
-/** Owner first, then sub-players. */
+/** Owner first, then {@link otherPlayers}. Every list of players follows this order. */
 export function allPlayers(doc: DatabaseDocument): LocalPlayer[] {
-	return [doc.owner, ...doc.players];
+	return [doc.owner, ...otherPlayers(doc)];
+}
+
+/** Sub-players, starred first, each part in roster order. */
+export function otherPlayers(doc: DatabaseDocument): LocalPlayer[] {
+	return [...doc.players.filter((p) => p.starred), ...doc.players.filter((p) => !p.starred)];
+}
+
+/** 0 the owner, 1 a starred sub-player, 2 another sub-player, 3 anyone off the roster. */
+export function rosterTier(doc: DatabaseDocument, uid: string): number {
+	if (uid === doc.owner.uid) return 0;
+	const player = doc.players.find((p) => p.uid === uid);
+	if (!player) return 3;
+	return player.starred ? 1 : 2;
 }
 
 export function rosterUids(doc: DatabaseDocument): Set<string> {
@@ -313,16 +329,13 @@ export function rebakeManaged(doc: DatabaseDocument): void {
 	bakeFromRoster(allRecords(doc), rosterByUid(doc));
 }
 
-/** Owner first, then sub-players in roster order, then guests (stable). */
+/** Roster members in {@link allPlayers} order, then guests (stable). */
 export function sortParticipants(
 	doc: DatabaseDocument,
 	participants: CampaignParticipant[]
 ): CampaignParticipant[] {
-	const rank = (uid: string) => {
-		if (uid === doc.owner.uid) return -1;
-		const i = doc.players.findIndex((p) => p.uid === uid);
-		return i >= 0 ? i : Number.MAX_SAFE_INTEGER;
-	};
+	const order = new Map(allPlayers(doc).map((p, i) => [p.uid, i]));
+	const rank = (uid: string) => order.get(uid) ?? Number.MAX_SAFE_INTEGER;
 	return participants
 		.map((p, i) => ({ p, i }))
 		.sort((a, b) => rank(a.p.uid) - rank(b.p.uid) || a.i - b.i)
@@ -366,6 +379,15 @@ export function updatePlayer(
 	const ts = now();
 	for (const c of bakeFromRoster(allRecords(doc), new Map([[uid, player]]))) c.updatedAt = ts;
 	doc.updatedAt = ts;
+}
+
+/** Star or unstar a sub-player as frequent. The owner always comes first and is never starred. */
+export function setPlayerStarred(doc: DatabaseDocument, uid: string, starred: boolean): void {
+	const player = doc.players.find((p) => p.uid === uid);
+	if (!player || !!player.starred === starred) return;
+	if (starred) player.starred = true;
+	else delete player.starred;
+	touch(doc);
 }
 
 /**

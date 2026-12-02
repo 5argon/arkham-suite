@@ -6,6 +6,7 @@ import {
 	addParticipant,
 	addOneOffGuest,
 	addPlayer,
+	allPlayers,
 	assignDeckOwner,
 	changeCampaignCode,
 	DATABASE_FORMAT_VERSION,
@@ -24,6 +25,8 @@ import {
 	removePlayer,
 	removePlayGroup,
 	resolveParticipant,
+	rosterTier,
+	setPlayerStarred,
 	setRecordLinkedLogs,
 	setRecordLogs,
 	setManualAchievement,
@@ -33,6 +36,8 @@ import {
 	updatePlayGroup,
 	type DatabaseDocument
 } from './document';
+import { listData } from './archive-list';
+import { resolvedParticipants } from './repository';
 import { collectUids, generateUniqueUid, normalizeUid, UID_PATTERN } from './uid';
 
 function seed(): DatabaseDocument {
@@ -109,6 +114,68 @@ describe('player roster', () => {
 		const doc = seed();
 		removePlayer(doc, doc.owner.uid);
 		expect(doc.owner).toBeDefined();
+	});
+});
+
+describe('starred players', () => {
+	function roster() {
+		const doc = seed();
+		const [ann, ben, cat, dan] = ['Ann', 'Ben', 'Cat', 'Dan'].map((name) =>
+			addPlayer(doc, { name })
+		);
+		return { doc, ann, ben, cat, dan };
+	}
+	const names = (players: { name: string }[]) => players.map((p) => p.name);
+
+	it('lists the owner, then starred sub-players, then the rest, each in roster order', () => {
+		const { doc, ben, dan } = roster();
+		setPlayerStarred(doc, dan.uid, true);
+		setPlayerStarred(doc, ben.uid, true);
+		expect(names(allPlayers(doc))).toEqual(['Keeper', 'Ben', 'Dan', 'Ann', 'Cat']);
+		// The stored roster order is untouched.
+		expect(names(doc.players)).toEqual(['Ann', 'Ben', 'Cat', 'Dan']);
+	});
+
+	it('unstarring drops the flag and never stars the owner', () => {
+		const { doc, ann } = roster();
+		setPlayerStarred(doc, ann.uid, true);
+		setPlayerStarred(doc, ann.uid, false);
+		expect('starred' in doc.players[0]).toBe(false);
+		setPlayerStarred(doc, doc.owner.uid, true);
+		expect(doc.owner.starred).toBeUndefined();
+		expect(rosterTier(doc, doc.owner.uid)).toBe(0);
+	});
+
+	it('stamps the document only on a change', () => {
+		const { doc, ann } = roster();
+		doc.updatedAt = 0;
+		setPlayerStarred(doc, ann.uid, false);
+		expect(doc.updatedAt).toBe(0);
+		setPlayerStarred(doc, ann.uid, true);
+		expect(doc.updatedAt).toBeGreaterThan(0);
+	});
+
+	it("orders a record's players and decks the same way, guests last", () => {
+		const { doc, ann, cat } = roster();
+		setPlayerStarred(doc, cat.uid, true);
+		const c = createCampaign(doc, { campaignCode: 'x', title: 'T' });
+		addOneOffGuest(doc, c.id, { name: 'Guest' });
+		for (const p of [ann, cat, doc.owner]) {
+			addParticipant(doc, c.id, { uid: p.uid, name: p.name });
+			addDeck(doc, c.id, { ownerUid: p.uid, investigator: '01001', versions: [] });
+		}
+		const { players, decks } = resolvedParticipants(doc, findCampaign(doc, c.id)!);
+		expect(names(players)).toEqual(['Keeper', 'Cat', 'Ann', 'Guest']);
+		expect(decks.map((d) => d.owner?.name)).toEqual(['Keeper', 'Cat', 'Ann']);
+	});
+
+	it('puts starred players first in the archive filter, the rest by name', () => {
+		const { doc, ann, ben, dan } = roster();
+		setPlayerStarred(doc, dan.uid, true);
+		const c = createCampaign(doc, { campaignCode: 'x', title: 'T' });
+		for (const p of [ben, ann, dan, doc.owner]) addParticipant(doc, c.id, p);
+		const { filterOptions } = listData(doc, { page: 1, pageSize: 10, name: '', sort: 'date' });
+		expect(names(filterOptions.players)).toEqual(['Keeper', 'Dan', 'Ann', 'Ben']);
 	});
 });
 
