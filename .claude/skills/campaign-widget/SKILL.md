@@ -209,7 +209,7 @@ These pages read decks, not logs. Their data is the deck career:
   data's `duplicate_of` links (Revised Core first); cards that only share a name stay apart.
 - Ownership universes come from `ownedCanonCards` read against `cardStats`: what the player owns
   plus what they played. Sums and averages over a set of decks come from `deck-totals.ts` and
-  `deckShape()` (`deck-views.ts`); a record of plays from `play-record.ts`; a renderer reaches the
+  `commitIcons()` (`deck-views.ts`); a record of plays from `play-record.ts`; a renderer reaches the
   investigator career it shows through `careerOf(c)`.
 - The bundled card data has no card text, and the profile has no text classifier. The owner removed
   every widget built on one (play roles, deck archetypes, specialties, bless/curse/… theme cards) as
@@ -222,6 +222,20 @@ These pages read decks, not logs. Their data is the deck career:
 - The `bonded` theme tags the card a deck takes (the one a bonded card's `bonded_to` names), not
   the bonded card. Campaign dates reach deck-side numbers at assembly through `meta.playDates`, so a
   date edit never changes the cards segment.
+- A "×N" of decks is a `CardDeckCount`, which opens the widget's one `DecksModal` (a shared
+  `DecksModalState`, the renderer passes `decksRunning(c)`). Any other count of decks is a `DecksButton`
+  with its own title and `countedDecks(deckSource(c), count, pred)`; `InsightTable` rows carry theirs in
+  `decks`. Card squares open theirs too: `cardAction` on the usage grids, `decksRunning` on `CardSquares`
+  (both through `cardDecksContent`). An investigator with a
+  count is an `InvestigatorSquare`, the same square with the count under it; `InvestigatorPortrait` is for
+  one without. `deckHistory[].cards` says what each
+  deck ran, empty for a deck the profile doesn't list, so those are only counted. Where a deck was
+  played is a `PlayedIn` line (investigator strip, campaign icon, difficulty coin, date). Anything that
+  names a deck also shows whose it is in a play group's profile: a `MemberAvatar` of the deck's `member`,
+  which draws nothing on one person's profile.
+- How much of a set was used is a `UsedShare` (one wording, gauge, stars from 75%, 90% and every one;
+  `small` with a `label` for a part of the set; `brief` shows only "23/44", `under` puts a thin gauge
+  under the line, `lead` puts a heading on it). Shares round down, so 100% means every one.
 - A decklist is optional: a deck recorded with only its investigator still counts as a deck. Widgets
   that read lists say how many lists they read and show `decks_no_lists` when there are none.
 
