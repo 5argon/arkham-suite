@@ -56,6 +56,10 @@ Flexible card display with multiple rendering modes and checklist functionality.
 		/** Render each card's `iconCount` as a small badge in the icons and scans views. */
 		showIconCount?: boolean;
 		/**
+		 * In the icons view, the groups flow on as one with a thin bar where each next one starts.
+		 */
+		groupBars?: boolean;
+		/**
 		 * Fired whenever the user applies new grouping/sorting from the modal.
 		 * Use this to mirror state to the URL, storage, or analytics.
 		 */
@@ -90,6 +94,7 @@ Flexible card display with multiple rendering modes and checklist functionality.
 		hideViewMode = false,
 		hideGroupingSorting = false,
 		showIconCount = false,
+		groupBars = false,
 		onSettingsApply,
 		cardAction,
 		cardHref,
@@ -255,6 +260,7 @@ Flexible card display with multiple rendering modes and checklist functionality.
 				groups={displayGroups}
 				{languageCode}
 				{showIconCount}
+				{groupBars}
 				onClick={checklistMode ? handleIconsOrListClick : undefined}
 				{cardAction}
 				cardHref={checklistMode ? undefined : cardHref}

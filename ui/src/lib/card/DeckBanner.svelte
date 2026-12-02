@@ -13,6 +13,7 @@ Block element with fixed height that display some overall information about the 
 		CardResolver
 	} from '@5argon/arkham-kohaku';
 	import CardLine from './CardLine.svelte';
+	import ParallelSides from './ParallelSides.svelte';
 	import { getCardColorClassBackground, getCardColorClassBorder } from './coloring.js';
 	import clsx from 'clsx';
 	import HealthSanity from './HealthSanity.svelte';
@@ -24,7 +25,6 @@ Block element with fixed height that display some overall information about the 
 	import { FaIconType } from '../icon/fa-icon-type.js';
 	import ArkhamdbMarkdownRenderer from './ArkhamdbMarkdownRenderer.svelte';
 	import DeckBannerSecondColumn from './DeckBannerSecondColumn.svelte';
-	import * as m from '../paraglide/messages.js';
 	import DeckSpecificInformation from './DeckSpecificInformation.svelte';
 	import CardLineHoverTooltip from './CardLineHoverTooltip.svelte';
 	import { createTooltipState } from '../utility/tooltip-state.svelte.js';
@@ -174,33 +174,6 @@ Block element with fixed height that display some overall information about the 
 	{/if}
 {/snippet}
 
-{#snippet parallelIndicator(front: boolean, back: boolean)}
-	{@const parallelFront = m.card_parallel_front()}
-	{@const parallelBack = m.card_parallel_back()}
-	{@const regularFront = m.card_regular_front()}
-	{@const regularBack = m.card_regular_back()}
-	{#if front || back}
-		<div class="flex items-center justify-center text-center text-[0.5rem] leading-none">
-			<div
-				class={clsx(
-					'cursor-default rounded-l px-1 py-0.5 select-none',
-					front ? 'bg-primary-950 text-white' : 'bg-primary-200 text-black'
-				)}
-			>
-				{front ? parallelFront : regularFront}
-			</div>
-			<div
-				class={clsx(
-					'cursor-default rounded-r px-1 py-0.5 select-none',
-					back ? 'bg-primary-950 text-white' : 'bg-primary-200 text-black'
-				)}
-			>
-				{back ? parallelBack : regularBack}
-			</div>
-		</div>
-	{/if}
-{/snippet}
-
 {#snippet investigatorCardLine()}
 	<div class="flex gap-1">
 		<CardLine
@@ -341,7 +314,7 @@ Block element with fixed height that display some overall information about the 
 				>
 					{@render investigatorCardLine()}
 					<div>
-						<span>{@render parallelIndicator(isParallelFront, isParallelBack)}</span>
+						<span><ParallelSides front={isParallelFront} back={isParallelBack} /></span>
 					</div>
 					<div class="flex items-center gap-2">
 						<span
@@ -404,7 +377,7 @@ Block element with fixed height that display some overall information about the 
 		>
 			<div class="flex justify-center gap-1">
 				{@render investigatorCardLine()}
-				{@render parallelIndicator(isParallelFront, isParallelBack)}
+				<ParallelSides front={isParallelFront} back={isParallelBack} />
 			</div>
 			<div class="flex items-center justify-center gap-2">
 				<span
