@@ -25,6 +25,7 @@ import {
 	isAlly,
 	isFastEvent,
 	levelBetween,
+	hasTag,
 	specialistCards,
 	specialistMatrix,
 	specialistsFor,
@@ -1171,6 +1172,12 @@ describe('card type filters', () => {
 			expect(bands.filter((has) => has(c)).length, c.name).toBe(1);
 		expect(bands[0](card('01588'))).toBe(true); // Emergency Cache
 		expect(bands[2](card('01694'))).toBe(true); // Charisma
+	});
+	it('reads healing from the tags', () => {
+		const [damage, horror] = [hasTag('hd'), hasTag('hh')];
+		expect([damage(card('01035')), horror(card('01035'))]).toEqual([true, false]); // Medical Texts
+		expect([damage(card('01019')), horror(card('01019'))]).toEqual([true, true]); // First Aid
+		expect(hasTag('hd', 'hh')(card('01088'))).toBe(false); // Emergency Cache
 	});
 	it("counts a specialist card on the rows of its users' traits", () => {
 		const onTheirHeels = getAllCards().find((c) => c.name === 'On Their Heels')!;

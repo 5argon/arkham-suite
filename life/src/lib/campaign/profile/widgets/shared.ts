@@ -413,6 +413,42 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		wide
 	),
 	def(
+		'healingCards',
+		'healing-card-usage',
+		m.framework_label_healing_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'parleyCards',
+		'parley-card-usage',
+		m.framework_label_parley_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'sealCards',
+		'seal-card-usage',
+		m.framework_label_seal_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'firearmSupportCards',
+		'firearm-support-card-usage',
+		m.framework_label_firearm_support_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
 		'specialistCards',
 		'specialist-cards',
 		m.framework_label_specialist_cards,

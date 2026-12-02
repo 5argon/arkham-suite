@@ -38,6 +38,12 @@ export const levelBetween =
 export const isSkillCard = (c: Card): boolean => c.cardType === CardType.Skill;
 /** Exiles itself, or can be exiled, as its effect. */
 export const isExile = (c: Card): boolean => c.exile === true;
+/** Carries any of ArkhamDB's tags: `hd` heals damage, `hh` heals horror, `pa` parleys, `se` seals
+ *  chaos tokens, `fa` works with Firearms. */
+export const hasTag =
+	(...tags: string[]) =>
+	(c: Card): boolean =>
+		tags.some((tag) => c.tags?.includes(tag) ?? false);
 export const isResearched = (c: Card): boolean => c.researched === true;
 export const isCustomizable = (c: Card): boolean => c.customizationOptions !== undefined;
 

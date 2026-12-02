@@ -1,5 +1,14 @@
-<!-- @component A set of cards as a lit icon grid, with the share ever used: every owned card matching a filter, or one core set. The filtered ones flow in class order or in product order, and level 0 can be set apart from levels 1–5 when they have both. Clicking a lit card opens its decks. -->
+<!-- @component A set of cards as a lit icon grid, with the share ever used: every owned card matching a filter, or one core set. The filtered ones flow in class order or in product order, and level 0 can be set apart from levels 1–5 when they have both. With `kinds`, a choice narrows them to one kind. Clicking a lit card opens its decks. -->
+<script lang="ts" module>
+	/** Parts of the cards to look at one at a time; the first shows first. */
+	export interface CardKinds {
+		label: string;
+		choices: { value: string; label: string; has: (card: Card) => boolean }[];
+	}
+</script>
+
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import {
 		Checkbox,
 		CardSquareGrid,
@@ -8,7 +17,7 @@
 		type CardItem,
 		type GroupingSortingSettings
 	} from '@5argon/arkham-life-ui';
-	import type { CardCode } from '@5argon/arkham-kohaku';
+	import type { Card, CardCode } from '@5argon/arkham-kohaku';
 	import type { CountedDecks } from '$lib/campaign/decks/deck-views';
 	import {
 		DecksModal,
@@ -24,6 +33,7 @@
 		played,
 		core = false,
 		oneClass = false,
+		kinds,
 		decksRunning
 	}: {
 		items: CardItem[];
@@ -33,6 +43,7 @@
 		core?: boolean;
 		/** The page is about one class, so there is nothing to group by. */
 		oneClass?: boolean;
+		kinds?: CardKinds;
 		/** The decks behind a card's count. */
 		decksRunning: (code: CardCode) => CountedDecks;
 	} = $props();
@@ -41,25 +52,31 @@
 	const openDecks = ({ card, iconCount }: CardItem) =>
 		iconCount ? () => modal.open(cardDecksContent(card.code, decksRunning(card.code))) : null;
 
+	let kind = $state(untrack(() => kinds?.choices[0].value));
+	const shown = $derived.by(() => {
+		const has = kinds?.choices.find((c) => c.value === kind)?.has;
+		return has ? items.filter((i) => has(i.card)) : items;
+	});
+
 	let groupBy = $state<'class' | 'product'>('class');
 	// Upgraded cards are far harder to fill in than level 0 ones, so they can be set apart.
 	let splitLevels = $state(false);
 	const canSplit = $derived(
-		!core && items.some((i) => !i.card.xp) && items.some((i) => (i.card.xp ?? 0) > 0)
+		!core && shown.some((i) => !i.card.xp) && shown.some((i) => (i.card.xp ?? 0) > 0)
 	);
 	const lit = (list: CardItem[]) => list.filter((i) => (i.iconCount ?? 0) > 0).length;
 	// The first section stays through a change of levels, so the cards that stay in it are kept.
 	const sections = $derived(
 		canSplit && splitLevels
 			? [
-					{ key: 'main', label: m.cards_usage_level_zero(), list: items.filter((i) => !i.card.xp) },
+					{ key: 'main', label: m.cards_usage_level_zero(), list: shown.filter((i) => !i.card.xp) },
 					{
 						key: 'upgraded',
 						label: m.cards_usage_level_upgraded(),
-						list: items.filter((i) => (i.card.xp ?? 0) > 0)
+						list: shown.filter((i) => (i.card.xp ?? 0) > 0)
 					}
 				]
-			: [{ key: 'main', label: null, list: items }]
+			: [{ key: 'main', label: null, list: shown }]
 	);
 	const groupChoices = [
 		{ value: 'class' as const, label: m.shared_usage_by_class() },
@@ -78,8 +95,16 @@
 
 {#if items.length}
 	<div class="mb-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-		{#if canSplit || !(core || oneClass)}
-			<div class="flex flex-wrap items-end gap-x-4 gap-y-2">
+		{#if kinds || canSplit || !(core || oneClass)}
+			<div class="flex flex-wrap items-start gap-x-4 gap-y-2 sm:items-end">
+				{#if kinds}
+					<RadioButtons
+						label={kinds.label}
+						size="text"
+						choices={kinds.choices}
+						bind:selectedValue={kind}
+					/>
+				{/if}
 				{#if !(core || oneClass)}
 					<RadioButtons
 						label={m.shared_usage_group_by()}
@@ -93,7 +118,9 @@
 				{/if}
 			</div>
 		{/if}
-		<span class="sm:ml-auto"><UsedShare {played} total={items.length} /></span>
+		<span class="sm:ml-auto"
+			><UsedShare played={kinds ? lit(shown) : played} total={shown.length} /></span
+		>
 	</div>
 	<div class="space-y-4">
 		{#each sections as sec (sec.key)}

@@ -260,7 +260,15 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('level4Cards'),
 			full('level5Cards')
 		],
-		cardsExtra: [full('covenantCards'), full('xpCards'), full('specialistCards')],
+		cardsExtra: [
+			full('covenantCards'),
+			full('xpCards'),
+			full('healingCards'),
+			full('parleyCards'),
+			full('sealCards'),
+			full('firearmSupportCards'),
+			full('specialistCards')
+		],
 		investigatorsHome: [
 			full('investigatorCareer'),
 			full('classAffinity'),

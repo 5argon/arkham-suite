@@ -24,6 +24,7 @@ import {
 	isResearched,
 	isSkillCard,
 	levelBetween,
+	hasTag,
 	covenantCards,
 	ownedSpotlights,
 	xpCards,
@@ -50,7 +51,7 @@ import SingleCampaignSummary from '../campaigns/campaign/SingleCampaignSummary.s
 import SpecialInteractions from '../campaigns/campaign/SpecialInteractions.svelte';
 import CardInsightsView from '../cards/CardInsightsView.svelte';
 import CardSpotlightView from '../cards/CardSpotlightView.svelte';
-import CardUtilizationView from '../cards/CardUtilizationView.svelte';
+import CardUtilizationView, { type CardKinds } from '../cards/CardUtilizationView.svelte';
 import CharismaRelicView from '../cards/core/CharismaRelicView.svelte';
 import CoreSetUsedOnceView from '../cards/core/CoreSetUsedOnceView.svelte';
 import SpecialistCardsView from '../cards/extra/SpecialistCardsView.svelte';
@@ -189,7 +190,7 @@ function clearGrid(
 const lists = (c: RenderContext): number => c.payload.deckCareer.totals.lists;
 
 /** Every owned card matching `predicate`, lit by use. */
-const cardUtilization = (predicate: (card: Card) => boolean) =>
+const cardUtilization = (predicate: (card: Card) => boolean, kinds?: () => CardKinds) =>
 	widget(CardUtilizationView, (c) => ({
 		...utilizationItems(
 			predicate,
@@ -198,6 +199,7 @@ const cardUtilization = (predicate: (card: Card) => boolean) =>
 			c.classFilter
 		),
 		oneClass: !!c.classFilter,
+		kinds: kinds?.(),
 		decksRunning: decksRunning(c)
 	}));
 
@@ -523,6 +525,17 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	...spotlightWidgets,
 	covenantCards: cardScans(covenantCards),
 	xpCards: cardScans(xpCards),
+	healingCards: cardUtilization(hasTag('hd', 'hh'), () => ({
+		label: m.cards_extra_heals(),
+		choices: [
+			{ value: 'both', label: m.cards_extra_heals_both(), has: hasTag('hd', 'hh') },
+			{ value: 'damage', label: m.cards_extra_heals_damage(), has: hasTag('hd') },
+			{ value: 'horror', label: m.cards_extra_heals_horror(), has: hasTag('hh') }
+		]
+	})),
+	parleyCards: cardUtilization(hasTag('pa')),
+	sealCards: cardUtilization(hasTag('se')),
+	firearmSupportCards: cardUtilization(hasTag('fa')),
 	specialistCards: widget(SpecialistCardsView, (c) => ({
 		specialistUsage: c.payload.specialistUsage,
 		roster: rosterOf(c).map((r) => r.card),

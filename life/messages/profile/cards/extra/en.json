@@ -1,6 +1,10 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"cards_extra_name": "Extra",
+	"cards_extra_heals": "Heals",
+	"cards_extra_heals_both": "Both",
+	"cards_extra_heals_damage": "Damage",
+	"cards_extra_heals_horror": "Horror",
 	"cards_extra_specialist_investigators": "Investigators who used a Specialist",
 	"cards_extra_specialist_investigators_share": "{percent}% ({played} / {total})",
 	"cards_extra_specialist_cards": "Specialist cards",
