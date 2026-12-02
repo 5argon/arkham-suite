@@ -27,9 +27,14 @@ Inline rectangle representing a card. Its height is 1 em.
 		 * Whether this card should be displayed as greyed out.
 		 */
 		greyedOut?: boolean;
+
+		/**
+		 * A number on the bottom right corner, such as how many times it was used. Hidden at 0.
+		 */
+		count?: number;
 	}
 
-	const { card, small, meta, greyedOut }: Prop = $props();
+	const { card, small, meta, greyedOut, count }: Prop = $props();
 	const completePath = $derived(getCardImagePath(card.code, 'square'));
 
 	const borderColorClass = $derived.by(() => {
@@ -97,6 +102,16 @@ Inline rectangle representing a card. Its height is 1 em.
 			src={completePath}
 			alt={card.name}
 		/>
+		{#if count}
+			<span
+				class={clsx(
+					small ? 'px-px text-[7px] leading-2' : 'px-0.5 text-[10px] leading-3',
+					'bg-primary-700/90 absolute right-0 bottom-0 rounded-tl-sm font-bold text-white tabular-nums'
+				)}
+			>
+				{count}
+			</span>
+		{/if}
 	</div>
 {/snippet}
 
