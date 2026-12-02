@@ -2,8 +2,9 @@
 <script lang="ts">
 	import {
 		Checkbox,
-		FlexibleCardDisplay,
+		CardSquareGrid,
 		RadioButtons,
+		applyGroupingSorting,
 		type CardItem,
 		type GroupingSortingSettings
 	} from '@5argon/arkham-life-ui';
@@ -47,31 +48,31 @@
 		!core && items.some((i) => !i.card.xp) && items.some((i) => (i.card.xp ?? 0) > 0)
 	);
 	const lit = (list: CardItem[]) => list.filter((i) => (i.iconCount ?? 0) > 0).length;
+	// The first section stays through a change of levels, so the cards that stay in it are kept.
 	const sections = $derived(
 		canSplit && splitLevels
 			? [
-					{ key: 'zero', label: m.cards_usage_level_zero(), list: items.filter((i) => !i.card.xp) },
+					{ key: 'main', label: m.cards_usage_level_zero(), list: items.filter((i) => !i.card.xp) },
 					{
 						key: 'upgraded',
 						label: m.cards_usage_level_upgraded(),
 						list: items.filter((i) => (i.card.xp ?? 0) > 0)
 					}
 				]
-			: [{ key: 'all', label: null, list: items }]
+			: [{ key: 'main', label: null, list: items }]
 	);
 	const groupChoices = [
 		{ value: 'class' as const, label: m.shared_usage_by_class() },
 		{ value: 'product' as const, label: m.shared_usage_by_product() }
 	];
-	// One flowing grid with no group boxes. Level is left to its own checkbox, so the order is class
-	// or product first, then the other, then card number.
+	// One flowing grid with no group boxes: a thin bar parts the products, and the squares' colour the
+	// classes. Level is left to its own checkbox, so the order is class or product first, then the
+	// other, then card number.
 	const settings = $derived.by((): GroupingSortingSettings => {
 		if (core) return { grouping: ['class'], sortingOrder: ['level', 'position'] };
-		return {
-			grouping: [],
-			sortingOrder:
-				groupBy === 'product' ? ['set', 'class', 'position'] : ['class', 'set', 'position']
-		};
+		return groupBy === 'product'
+			? { grouping: ['set'], sortingOrder: ['class', 'position'] }
+			: { grouping: [], sortingOrder: ['class', 'set', 'position'] };
 	});
 </script>
 
@@ -102,19 +103,12 @@
 						<UsedShare label={sec.label} played={lit(sec.list)} total={sec.list.length} small />
 					</p>
 				{/if}
-				<!-- The grid takes its settings once, so a new grouping draws it afresh. -->
-				{#key groupBy}
-					<FlexibleCardDisplay
-						cards={sec.list}
-						defaultSettings={settings}
-						defaultViewMode="icons"
-						hideChecklistMode
-						hideViewMode
-						hideGroupingSorting
-						showIconCount
-						cardAction={openDecks}
-					/>
-				{/key}
+				<CardSquareGrid
+					groups={applyGroupingSorting(sec.list, settings)}
+					groupBars={!core}
+					showIconCount
+					cardAction={openDecks}
+				/>
 			</div>
 		{/each}
 	</div>
