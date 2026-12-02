@@ -47,7 +47,7 @@ import { standaloneResolvedEntries } from '$lib/campaign/outcomes/standalone-log
 import { buildTraumaTally, attributeTraumaInvestigators } from '$lib/campaign/outcomes/trauma';
 import { buildBespoke } from '$lib/campaign/campaigns/registry';
 import { cardClasses, deckFrontCode } from '$lib/campaign/decks/card-identity';
-import { deckCareerAccumulator } from '$lib/campaign/decks/deck-career';
+import { deckCareerAccumulator, type DeckInput } from '$lib/campaign/decks/deck-career';
 import { buildDeckHistory } from '$lib/campaign/decks/deck-history';
 import { parseDeckVersions } from '$lib/campaign/decks/deck-versions';
 import {
@@ -103,7 +103,8 @@ import {
 	findPlayGroup,
 	resolvePlayerCount,
 	type CampaignRecord as DocCampaign,
-	type DatabaseDocument
+	type DatabaseDocument,
+	type DeckRecord
 } from './document';
 import { ACCOUNT_SUBJECT, type CardsScan } from './profile-cache';
 import { recordClearState } from './record-clear-state';
@@ -461,6 +462,42 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 	const customizable = customizableAccumulator();
 	const career = deckCareerAccumulator();
 
+	/** One deck chain. `playId` is its campaign, or for a free deck the deck itself. */
+	function scanDeck(
+		deck: Pick<DeckRecord, 'id' | 'investigator' | 'versions'>,
+		play: Pick<DeckInput, 'campaignId' | 'standalone' | 'free' | 'tableInvestigators'> & {
+			playId: string;
+		}
+	): void {
+		const inv = deckFrontCode(deck.investigator);
+		const versions = parseDeckVersions(deck);
+		const chain = chainFootprint(versions, insightCodes, cantripGroups);
+		if (Object.keys(chain.insightSlots).length) {
+			insightDecks.push({ inv, slots: chain.insightSlots, cantripMax: chain.cantripMax });
+		}
+		for (const code of chain.inPlay) {
+			cardUsage[code] = (cardUsage[code] ?? 0) + 1;
+			if (specialistCodes.has(code)) {
+				const users = specialistInv.get(code) ?? new Set<CardCode>();
+				users.add(inv);
+				specialistInv.set(code, users);
+			}
+		}
+		// Without a decklist a deck says nothing about which cards it could have used.
+		if (versions.length) eligibility.add(deck.investigator, chain);
+		spotlight.add(inv, versions);
+		customizable.add(inv, versions, chain.inPlay, play.playId);
+		career.add({
+			id: deck.id,
+			campaignId: play.campaignId,
+			standalone: play.standalone,
+			free: play.free,
+			investigator: deck.investigator,
+			versions,
+			tableInvestigators: play.tableInvestigators
+		});
+	}
+
 	const standaloneIds = new Set(doc.standalones.map((s) => s.id));
 	// A card played is a card played: standalone decks count too. A used-once context that
 	// lands on a standalone is dropped at assembly.
@@ -470,34 +507,27 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 		if (campaignInvs.length) investigatorsByCampaign[c.id] = campaignInvs;
 		for (const deck of c.decks) {
 			if (!deckInSubject(deck.ownerUid, uids)) continue;
-			const inv = deckFrontCode(deck.investigator);
-			const versions = parseDeckVersions(deck);
-			const chain = chainFootprint(versions, insightCodes, cantripGroups);
-			if (Object.keys(chain.insightSlots).length) {
-				insightDecks.push({ inv, slots: chain.insightSlots, cantripMax: chain.cantripMax });
-			}
-			for (const code of chain.inPlay) {
-				cardUsage[code] = (cardUsage[code] ?? 0) + 1;
-				if (specialistCodes.has(code)) {
-					const users = specialistInv.get(code) ?? new Set<CardCode>();
-					users.add(inv);
-					specialistInv.set(code, users);
-				}
-			}
-			eligibility.add(deck.investigator, chain);
-			spotlight.add(inv, versions);
-			customizable.add(inv, versions, chain.inPlay, c.id);
-			career.add({
-				id: deck.id,
+			scanDeck(deck, {
+				playId: c.id,
 				campaignId: c.id,
 				standalone: standaloneIds.has(c.id),
-				investigator: deck.investigator,
-				versions,
 				tableInvestigators: c.decks
 					.filter((other) => other !== deck)
 					.map((other) => deckFrontCode(other.investigator))
 			});
 		}
+	}
+	const freeDeckDates: Record<string, number | null> = {};
+	for (const deck of doc.freeDecks) {
+		if (!deckInSubject(deck.ownerUid, uids)) continue;
+		freeDeckDates[deck.id] = deck.date;
+		scanDeck(deck, {
+			playId: deck.id,
+			campaignId: null,
+			standalone: false,
+			free: true,
+			tableInvestigators: []
+		});
 	}
 
 	const specialistUsage: Record<CardCode, CardCode[]> = {};
@@ -511,6 +541,7 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 		charismaTopDecks: spotlight.charismaTopDecks(),
 		relicTopDecks: spotlight.relicTopDecks(),
 		customizableUsage: customizable.result(),
+		freeDeckDates,
 		...career.result()
 	};
 }
@@ -631,6 +662,24 @@ function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 	return hashString(parts.join('¶'));
 }
 
+/** A deck's owner, investigator choices and every version. */
+function deckToken(d: Pick<DeckRecord, 'id' | 'ownerUid' | 'investigator' | 'versions'>): string {
+	const inv = d.investigator;
+	return [
+		d.id,
+		d.ownerUid ?? '',
+		inv.investigatorCode,
+		inv.alternateFrontCode ?? '',
+		inv.alternateBackCode ?? '',
+		inv.factionSelected ?? '',
+		inv.faction1 ?? '',
+		inv.faction2 ?? '',
+		inv.optionSelected ?? '',
+		inv.deckSizeSelected ?? '',
+		d.versions.map((v) => `${v.sequenceIndex}:${v.ahdbJson}`).join('~')
+	].join('§');
+}
+
 function cardsSig(doc: DatabaseDocument, uids: Set<string> | null): string {
 	const parts: string[] = [];
 	for (const c of allRecords(doc)) {
@@ -638,26 +687,12 @@ function cardsSig(doc: DatabaseDocument, uids: Set<string> | null): string {
 		// Every deck of the campaign: the other investigators at the table are the subject's partners.
 		parts.push(c.decks.map((d) => d.investigator.investigatorCode).join(','));
 		for (const d of c.decks) {
-			if (!deckInSubject(d.ownerUid, uids)) continue;
-			const inv = d.investigator;
-			const versions = d.versions.map((v) => `${v.sequenceIndex}:${v.ahdbJson}`).join('~');
-			parts.push(
-				[
-					c.id,
-					d.id,
-					d.ownerUid ?? '',
-					inv.investigatorCode,
-					inv.alternateFrontCode ?? '',
-					inv.alternateBackCode ?? '',
-					inv.factionSelected ?? '',
-					inv.faction1 ?? '',
-					inv.faction2 ?? '',
-					inv.optionSelected ?? '',
-					inv.deckSizeSelected ?? '',
-					versions
-				].join('§')
-			);
+			if (deckInSubject(d.ownerUid, uids)) parts.push([c.id, deckToken(d)].join('§'));
 		}
+	}
+	for (const d of doc.freeDecks) {
+		if (!deckInSubject(d.ownerUid, uids)) continue;
+		parts.push(['F', d.id, d.date ?? '', deckToken(d)].join('§'));
 	}
 	return hashString(parts.join('¶'));
 }
@@ -726,8 +761,8 @@ function resolveUsedOnce(
 	const byId = new Map(campaigns.map((c) => [c.id, c]));
 	const out: UsedOnceMap = {};
 	for (const [code, ctx] of Object.entries(raw)) {
-		const camp = byId.get(ctx.campaignId);
-		if (!camp) continue;
+		const camp = ctx.campaignId ? byId.get(ctx.campaignId) : undefined;
+		if (!camp || !ctx.campaignId) continue;
 		out[code] = {
 			investigator: ctx.investigator,
 			campaignId: ctx.campaignId,
@@ -775,8 +810,17 @@ export function assemblePayload(
 	settings: ProfileSettings,
 	subject: ProfileSubject
 ): ProfilePayload {
-	const { investigatorsByCampaign, usedOnceRaw, decks, investigatorDecks, ...cards } = seg.cards;
-	const { playDates, ...meta } = seg.meta;
+	const {
+		investigatorsByCampaign,
+		usedOnceRaw,
+		decks,
+		freeDeckDates,
+		investigatorDecks,
+		...cards
+	} = seg.cards;
+	const { playDates: campaignDates, ...meta } = seg.meta;
+	// Campaign and free deck ids are both random UUIDs, so one map holds every play's date.
+	const playDates = { ...campaignDates, ...freeDeckDates };
 	const { playOutcomes, ...logs } = seg.logs;
 	const history = buildDeckHistory({
 		decks,

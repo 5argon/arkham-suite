@@ -16,7 +16,7 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import { cardByCode, randomPlayerCard } from '$lib/card-data';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import { allPlayers, type LocalPlayer } from '$lib/database/document';
+	import { allPlayers, freeDecksOf, type LocalPlayer } from '$lib/database/document';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 	import ListRow from '$lib/components/ListRow.svelte';
 	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
@@ -230,6 +230,12 @@
 	onCancel={() => (removeTarget = null)}
 >
 	{m.players_remove_confirm({ name: removeTarget?.name ?? '' })}
+	{#if removeTarget && databaseStore.doc}
+		{@const freeDecks = freeDecksOf(databaseStore.doc, removeTarget.uid).length}
+		{#if freeDecks}
+			<p class="mt-2">{m.players_remove_free_decks({ count: freeDecks })}</p>
+		{/if}
+	{/if}
 </ConfirmModal>
 
 <PlayGroupModal

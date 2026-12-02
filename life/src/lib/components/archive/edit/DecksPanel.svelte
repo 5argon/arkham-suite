@@ -8,8 +8,6 @@ Standalone Mode XP tier; a multi-handed solo numbers each deck's hand.
 	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
 	import {
 		Button,
-		CardForm,
-		CardLine,
 		DeckBanner,
 		DeckDisplay,
 		FaIconType,
@@ -17,24 +15,26 @@ Standalone Mode XP tier; a multi-handed solo numbers each deck's hand.
 		getToastContext,
 		ImportDecksModal,
 		Modal,
-		RadioButtons,
 		SectionSeparator,
 		UserDisplay
 	} from '@5argon/arkham-life-ui';
-	import { card, type Card, type Deck } from '@5argon/arkham-kohaku';
+	import type { Deck } from '@5argon/arkham-kohaku';
 	import * as m from '$lib/paraglide/messages.js';
-	import { cardByCode, createCardResolver, getAllCards, loadAllTabooLists } from '$lib/card-data';
+	import { cardByCode, createCardResolver, loadAllTabooLists } from '$lib/card-data';
 	import PickButton from '$lib/components/PickButton.svelte';
+	import FreeDeckReplaceModal from '$lib/components/decks/FreeDeckReplaceModal.svelte';
 	import { databaseStore } from '$lib/database/database.svelte';
+	import {
+		freeDeckMatches,
+		hasFreeDeckMatch,
+		inheritedOwners,
+		type FreeDeckMatches
+	} from '$lib/database/deck-identity';
+	import type { DeckInvestigator, DeckVersion } from '$lib/database/document';
 	import type { ResolvedDeck, ResolvedPlayer } from '$lib/database/repository';
 	import GuestChip from '../GuestChip.svelte';
+	import AddInvestigatorModal, { type AddedInvestigator } from './AddInvestigatorModal.svelte';
 	import { deckPreview, importedVersions, standaloneDeckXp } from './deck-records';
-	import {
-		pickInvestigator,
-		pickedInvestigator,
-		type InvestigatorPick,
-		type InvestigatorSide
-	} from './investigator-pick';
 
 	interface Props {
 		recordId: string;
@@ -50,7 +50,6 @@ Standalone Mode XP tier; a multi-handed solo numbers each deck's hand.
 	const toast = getToastContext();
 	const cardResolver = createCardResolver();
 	const tabooLists = loadAllTabooLists();
-	const investigatorCards = getAllCards().filter(card.deckbuildingInvestigatorCardsFilter);
 
 	const previews = $derived(
 		new Map(decks.map((d) => [d.id, deckPreview(d, cardResolver, tabooLists)]))
@@ -63,40 +62,68 @@ Standalone Mode XP tier; a multi-handed solo numbers each deck's hand.
 		showImportModal = false;
 		setTimeout(() => importModalKey++, 250);
 	}
+	/** A deck about to join the record; `chain` is every version, to find it among free decks. */
+	interface Incoming {
+		investigator: DeckInvestigator;
+		versions: DeckVersion[];
+		chain: DeckVersion[];
+	}
+	/** Decks waiting on the question of which free decks they replace. */
+	let pending = $state<{
+		decks: Incoming[];
+		matches: FreeDeckMatches[];
+		confirmLabel: string;
+	} | null>(null);
+
+	/** Add the decks, first asking about the free decks that may record the same plays. */
+	function addToRecord(decks: Incoming[], confirmLabel: string) {
+		const doc = databaseStore.doc;
+		if (!doc || decks.length === 0) return;
+		const matches = freeDeckMatches(
+			doc,
+			decks.map((d) => ({ investigator: d.investigator, versions: d.chain }))
+		);
+		if (hasFreeDeckMatch(matches)) pending = { decks, matches, confirmLabel };
+		else commit(decks, matches, new Set());
+	}
+	/** A replaced free deck's owner carries over to the deck that replaces it. */
+	function commit(decks: Incoming[], matches: FreeDeckMatches[], replaced: Set<string>) {
+		const owners = inheritedOwners(matches, replaced);
+		decks.forEach((d, i) =>
+			databaseStore.addDeck(recordId, {
+				ownerUid: owners[i],
+				investigator: d.investigator,
+				versions: d.versions
+			})
+		);
+		databaseStore.removeFreeDecks([...replaced]);
+	}
+
+	function confirmPending(replaced: Set<string>) {
+		if (!pending) return;
+		const { decks, matches } = pending;
+		pending = null;
+		commit(decks, matches, replaced);
+	}
+
 	function importDecks(imported: Deck[]) {
 		closeImportModal();
-		for (const deck of imported) {
-			const { investigator, versions, trimmed } = importedVersions(deck, singleDeck);
+		const decks = imported.map((deck) => {
+			const { investigator, versions, chain, trimmed } = importedVersions(deck, singleDeck);
 			if (trimmed) toast.error(m.archive_deck_standalone_trimmed());
-			databaseStore.addDeck(recordId, { investigator, versions });
-		}
+			return { investigator, versions, chain };
+		});
+		addToRecord(decks, m.archive_import_decks());
 	}
 
 	let addInvestigatorOpen = $state(false);
-	/** The investigators to add, each with the faces chosen for it. */
-	let picks = $state<InvestigatorPick[]>([]);
-	function closeAddInvestigator() {
+	function addInvestigators(added: AddedInvestigator[]) {
 		addInvestigatorOpen = false;
-		picks = [];
+		addToRecord(
+			added.map((a) => ({ investigator: a.investigator, versions: [], chain: [] })),
+			m.archive_logs_add()
+		);
 	}
-	/** Either printing of an investigator picks the same investigator, once. */
-	function addPick(picked: Card) {
-		const next = pickInvestigator(picked);
-		if (!picks.some((p) => p.code === next.code)) picks = [...picks, next];
-	}
-	function setFace(i: number, face: 'front' | 'back', side: InvestigatorSide) {
-		picks = picks.map((p, j) => (j === i ? { ...p, [face]: side } : p));
-	}
-	function addInvestigators() {
-		for (const pick of picks) {
-			databaseStore.addDeck(recordId, { investigator: pickedInvestigator(pick), versions: [] });
-		}
-		closeAddInvestigator();
-	}
-	const sideChoices = [
-		{ value: 'original' as const, label: m.archive_add_investigator_original() },
-		{ value: 'parallel' as const, label: m.archive_add_investigator_parallel() }
-	];
 
 	let assignOwnerDeck = $state<ResolvedDeck | null>(null);
 	function assignOwner(ownerUid: string | null) {
@@ -269,74 +296,21 @@ Standalone Mode XP tier; a multi-handed solo numbers each deck's hand.
 	</div>
 </Modal>
 
-<Modal
+<AddInvestigatorModal
 	isOpen={addInvestigatorOpen}
-	onClose={closeAddInvestigator}
-	title={m.archive_add_investigator()}
-	maxWidth="lg"
->
-	<!-- Room for the search results, which would otherwise be clipped by the modal body. -->
-	<div class="flex min-h-[28rem] flex-col gap-4 pb-4">
-		<p class="text-primary-500 dark:text-primary-400 text-sm">
-			{m.archive_add_investigator_help()}
-		</p>
-		<CardForm
-			cards={investigatorCards}
-			filter={card.deckbuildingInvestigatorCardsFilter}
-			label={m.archive_add_investigator_search()}
-			onSelect={addPick}
-		/>
-		{#if picks.length}
-			<ul class="space-y-2">
-				{#each picks as pick, i (pick.code)}
-					{@const shown = cardByCode(
-						pick.parallel && pick.front === 'parallel' ? pick.parallel : pick.code
-					)}
-					<li
-						class="border-primary-200 dark:border-primary-700 flex flex-wrap items-end gap-x-4 gap-y-2 rounded border p-2"
-					>
-						{#if shown}<div class="self-center"><CardLine card={shown} hideQuantity /></div>{/if}
-						{#if pick.parallel}
-							<RadioButtons
-								label={m.archive_add_investigator_front()}
-								size="text"
-								choices={sideChoices}
-								selectedValue={pick.front}
-								onChange={(side) => setFace(i, 'front', side)}
-							/>
-							<RadioButtons
-								label={m.archive_add_investigator_back()}
-								size="text"
-								choices={sideChoices}
-								selectedValue={pick.back}
-								onChange={(side) => setFace(i, 'back', side)}
-							/>
-						{/if}
-						<div class="ml-auto self-center">
-							<Button
-								label={m.archive_logs_remove()}
-								icon={FaIconType.Delete}
-								danger
-								hideLabel
-								onClick={() => (picks = picks.filter((_, j) => j !== i))}
-							/>
-						</div>
-					</li>
-				{/each}
-			</ul>
-		{/if}
-	</div>
-	{#snippet footer()}
-		<div class="flex justify-end">
-			<Button
-				label={m.archive_logs_add()}
-				highlighted
-				disabled={picks.length === 0}
-				onClick={addInvestigators}
-			/>
-		</div>
-	{/snippet}
-</Modal>
+	help={m.archive_add_investigator_help()}
+	onClose={() => (addInvestigatorOpen = false)}
+	onAdd={addInvestigators}
+/>
+
+{#if pending}
+	<FreeDeckReplaceModal
+		matches={pending.matches}
+		confirmLabel={pending.confirmLabel}
+		onConfirm={confirmPending}
+		onCancel={() => (pending = null)}
+	/>
+{/if}
 
 <Modal
 	isOpen={openDeck !== null}

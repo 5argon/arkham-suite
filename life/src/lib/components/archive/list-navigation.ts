@@ -8,8 +8,10 @@ export async function gotoKeepingFocus(url: string): Promise<void> {
 	window.scrollTo(0, 0);
 }
 
-/** The archive lists, whose page, search, sort and filters live in the URL. */
+/** The archive lists and each player's Decks list, whose page, search, sort and filters live in
+ *  the URL. */
 const LIST_PATHS = ['/archive', '/archive/standalone'];
+const isListPath = (path: string) => LIST_PATHS.includes(path) || /^\/decks\/[^/]+$/.test(path);
 
 /** Whether the page was entered from an archive list that is still right behind it in history, so
  *  going back through history returns to its page, filters and scroll. Arriving with the browser's
@@ -17,5 +19,5 @@ const LIST_PATHS = ['/archive', '/archive/standalone'];
 export function enteredFromList(navigation: AfterNavigate): boolean {
 	const previousIsBehind = navigation.type !== 'popstate' || navigation.delta === 1;
 	const from = navigation.from?.url?.pathname;
-	return previousIsBehind && from !== undefined && LIST_PATHS.includes(from);
+	return previousIsBehind && from !== undefined && isListPath(from);
 }

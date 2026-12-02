@@ -111,21 +111,42 @@ export function deckPreview(
 }
 
 /** An imported deck's upgrade chain, oldest first. `singleDeck` keeps only the latest version
- *  (a standalone deck has no upgrades); `trimmed` says whether that dropped anything. */
+ *  (a standalone deck has no upgrades); `trimmed` says whether that dropped anything. `chain` is
+ *  every version, which tells whether the deck is already recorded. */
 export function importedVersions(
 	deck: Deck,
 	singleDeck: boolean
-): { investigator: DeckInvestigator; versions: DeckVersion[]; trimmed: boolean } {
-	const chain = linearizeDeck(deck).map((d) => {
+): {
+	investigator: DeckInvestigator;
+	versions: DeckVersion[];
+	chain: DeckVersion[];
+	trimmed: boolean;
+} {
+	const ahdb = linearizeDeck(deck).map((d) => {
 		if (!d.compressedJson) throw new Error('Missing compressedJson on deck version');
 		return deckUtility.decompressDeck(d.compressedJson);
 	});
-	const kept = singleDeck ? chain.slice(-1) : chain;
+	const chain = ahdb.map((v, i) => ({ sequenceIndex: i, ahdbJson: JSON.stringify(v) }));
+	const kept = singleDeck ? ahdb.slice(-1) : ahdb;
 	return {
 		investigator: investigatorFromAhdbDeck(kept[0]),
-		versions: kept.map((v, i) => ({ sequenceIndex: i, ahdbJson: JSON.stringify(v) })),
-		trimmed: kept.length < chain.length
+		versions: singleDeck ? [{ ...chain[chain.length - 1], sequenceIndex: 0 }] : chain,
+		chain,
+		trimmed: kept.length < ahdb.length
 	};
+}
+
+/** When a chain was last updated on its deckbuilder: its latest version's `date_update`. */
+export function chainUpdatedAt(versions: DeckVersion[]): number | null {
+	const latest = [...versions].sort((a, b) => a.sequenceIndex - b.sequenceIndex).at(-1);
+	if (!latest) return null;
+	try {
+		const deck = JSON.parse(latest.ahdbJson) as { date_update?: unknown };
+		const ms = typeof deck.date_update === 'string' ? Date.parse(deck.date_update) : NaN;
+		return Number.isFinite(ms) ? ms : null;
+	} catch {
+		return null;
+	}
 }
 
 /** Higher-level XP in a deck's latest version and its Standalone Mode tier (null tier = over the

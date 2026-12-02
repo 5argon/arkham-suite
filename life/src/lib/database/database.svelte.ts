@@ -23,6 +23,7 @@ import type {
 	DeckRecord,
 	DeckVersion,
 	Difficulty,
+	FreeDeckRecord,
 	LocalPlayer,
 	LocalPlayGroup,
 	ManualAchievement,
@@ -166,9 +167,17 @@ export class DatabaseStore {
 		this.lastError = null;
 	}
 
-	/** Append a shared record as a new copy. Throws a `DatabaseError` on a malformed file. */
-	importSharedCampaign(value: unknown): CampaignRecord | undefined {
-		return this.#mutate((d) => importCampaignShare(d, value));
+	/** Append a shared record as a new copy, replacing the free decks it supersedes. Throws a
+	 *  `DatabaseError` on a malformed file. */
+	importSharedCampaign(
+		value: unknown,
+		replaceFreeDeckIds: readonly string[] = []
+	): CampaignRecord | undefined {
+		return this.#mutate((d) => {
+			const rec = importCampaignShare(d, value);
+			ops.removeFreeDecks(d, replaceFreeDeckIds);
+			return rec;
+		});
 	}
 
 	// ─── Record snapshots ────────────────────────────────────────────────────
@@ -373,6 +382,23 @@ export class DatabaseStore {
 	}
 	assignDeckHand(recordId: string, deckId: string, hand: number | null): void {
 		this.#mutate((d) => ops.assignDeckHand(d, recordId, deckId, hand));
+	}
+
+	addFreeDecks(
+		ownerUid: string,
+		decks: {
+			investigator: DeckInvestigator | string;
+			versions: DeckVersion[];
+			date?: number | null;
+		}[]
+	): FreeDeckRecord[] {
+		return this.#mutate((d) => ops.addFreeDecks(d, ownerUid, decks)) ?? [];
+	}
+	updateFreeDeck(id: string, fields: { ownerUid?: string; date?: number | null }): void {
+		this.#mutate((d) => ops.updateFreeDeck(d, id, fields));
+	}
+	removeFreeDecks(ids: readonly string[]): void {
+		if (ids.length) this.#mutate((d) => ops.removeFreeDecks(d, ids));
 	}
 
 	// ─── Persistence ─────────────────────────────────────────────────────────

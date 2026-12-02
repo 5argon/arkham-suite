@@ -35,7 +35,9 @@
 						{cardByCode(d.investigator)?.name ?? d.investigator}
 					</a>
 					<p class="text-primary-500 truncate text-xs">
-						{[d.name, d.campaign?.title].filter(Boolean).join(' · ')}
+						{[d.name, d.campaign?.title ?? (d.free ? m.shared_deck_no_campaign() : null)]
+							.filter(Boolean)
+							.join(' · ')}
 					</p>
 				</div>
 				<p class="shrink-0 text-right">

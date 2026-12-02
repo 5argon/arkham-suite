@@ -14,6 +14,7 @@
 			"./messages/common/{languageTag}.json",
 			"./messages/archive/{languageTag}.json",
 			"./messages/players/{languageTag}.json",
+			"./messages/decks/{languageTag}.json",
 			"./messages/database/{languageTag}.json",
 			"./messages/guides/{languageTag}.json",
 			"./messages/settings/{languageTag}.json",

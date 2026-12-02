@@ -119,7 +119,8 @@ export function deckRecordLines(decks: DeckHistoryEntry[]): DeckRecordLine[] {
 	];
 }
 
-/** One investigator's decks as a list: those of a listed campaign, and how many are left out. */
+/** One investigator's decks as a list: those of a listed campaign or of none (free decks), and how
+ *  many are left out. */
 export interface DeckListing {
 	listed: DeckHistoryEntry[];
 	/** Decks of a campaign that is not listed on the profile. */
@@ -129,7 +130,7 @@ export interface DeckListing {
 }
 
 export function deckListing(decks: DeckHistoryEntry[]): DeckListing {
-	const listed = decks.filter((d) => d.campaign);
+	const listed = decks.filter((d) => d.campaign || d.free);
 	const standalone = decks.filter((d) => d.standalone).length;
 	return { listed, standalone, hidden: decks.length - listed.length - standalone };
 }

@@ -69,8 +69,9 @@ function isShareFile(value: unknown): value is CampaignShareFile {
 	);
 }
 
-/** Append a shared record as a new copy. Throws a `DatabaseError` on a malformed/newer file. */
-export function importCampaignShare(doc: DatabaseDocument, value: unknown): CampaignRecord {
+/** The record a share file carries, validated and copied. Throws a `DatabaseError` on a
+ *  malformed/newer file. */
+export function readCampaignShare(value: unknown): CampaignRecord {
 	if (!isShareFile(value)) {
 		throw new DatabaseError('share-unrecognized');
 	}
@@ -83,7 +84,7 @@ export function importCampaignShare(doc: DatabaseDocument, value: unknown): Camp
 	}
 	const ts = Date.now();
 	const copy = JSON.parse(JSON.stringify(src)) as CampaignRecord;
-	const imported: CampaignRecord = {
+	return {
 		...copy,
 		// A file may lack the lists a record gained after it was shared.
 		logs: copy.logs ?? [],
@@ -92,6 +93,11 @@ export function importCampaignShare(doc: DatabaseDocument, value: unknown): Camp
 		createdAt: ts,
 		updatedAt: ts
 	};
+}
+
+/** Append a shared record as a new copy. Throws a `DatabaseError` on a malformed/newer file. */
+export function importCampaignShare(doc: DatabaseDocument, value: unknown): CampaignRecord {
+	const imported = readCampaignShare(value);
 	bakeFromRoster([imported], rosterByUid(doc));
 	insertRecord(doc, imported);
 	return imported;

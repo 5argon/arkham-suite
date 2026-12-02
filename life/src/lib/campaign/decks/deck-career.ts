@@ -70,6 +70,12 @@ function chainXp(versions: DeckVersionSlots[], slots: Map<CardCode, number>[]): 
 	return xp;
 }
 
+/** The XP a deck chain spent over its upgrades, as the profile counts it. */
+export function deckChainXp(versions: DeckVersionSlots[]): number {
+	const sorted = [...versions].sort((a, b) => a.sequenceIndex - b.sequenceIndex);
+	return chainXp(sorted, sorted.map(canonSlots));
+}
+
 function listTotals(slots: Map<CardCode, number>): DeckTotals {
 	const t = emptyDeckTotals();
 	t.lists = 1;
@@ -104,8 +110,11 @@ function deckOptions(inv: DeckInput['investigator']): DeckOptions | null {
 
 export interface DeckInput {
 	id: string;
-	campaignId: string;
+	/** Null for a free deck. */
+	campaignId: string | null;
 	standalone: boolean;
+	/** Recorded without a campaign. */
+	free?: boolean;
 	investigator: {
 		investigatorCode: string;
 		alternateFrontCode: string | null;
@@ -184,12 +193,14 @@ export function deckCareerAccumulator() {
 						classCards: {}
 					})
 					.get(investigator)!;
-			const table = new Set(d.tableInvestigators.map(canonInvestigator));
-			const seenInCampaign = campaignPartners.get(d.campaignId) ?? new Set<CardCode>();
-			campaignPartners.set(d.campaignId, seenInCampaign);
-			for (const other of table) {
-				bump(mine.partners, other);
-				seenInCampaign.add(other);
+			if (d.campaignId) {
+				const table = new Set(d.tableInvestigators.map(canonInvestigator));
+				const seenInCampaign = campaignPartners.get(d.campaignId) ?? new Set<CardCode>();
+				campaignPartners.set(d.campaignId, seenInCampaign);
+				for (const other of table) {
+					bump(mine.partners, other);
+					seenInCampaign.add(other);
+				}
 			}
 
 			const versions = [...d.versions].sort((a, b) => a.sequenceIndex - b.sequenceIndex);
@@ -252,6 +263,7 @@ export function deckCareerAccumulator() {
 				id: d.id,
 				campaignId: d.campaignId,
 				...(d.standalone ? { standalone: true as const } : {}),
+				...(d.free ? { free: true as const } : {}),
 				investigator,
 				cls: investigatorClass(raw),
 				...(parallel ? { parallel } : {}),

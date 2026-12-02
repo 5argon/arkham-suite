@@ -1,0 +1,250 @@
+/** The Decks page: every deck chain one roster member played, wherever it was recorded, filtered,
+ *  sorted and paginated. */
+import type { CardCode } from '@5argon/arkham-kohaku';
+import {
+	canonCardCode,
+	canonInvestigator,
+	deckFrontCode,
+	investigatorClass,
+	investigatorName
+} from '$lib/campaign/decks/card-identity';
+import { deckChainXp } from '$lib/campaign/decks/deck-career';
+import { parseDeckVersions } from '$lib/campaign/decks/deck-versions';
+
+import {
+	allPlayers,
+	isStandaloneRecord,
+	type DatabaseDocument,
+	type DeckInvestigator,
+	type DeckVersion,
+	type Difficulty
+} from './document';
+import { campaignName } from './record-names';
+import { filterIn, paginate } from './repository';
+
+/** Where a deck was recorded. */
+export type DeckSource = 'campaign' | 'standalone' | 'free';
+export const DECK_SOURCES: readonly DeckSource[] = ['campaign', 'standalone', 'free'];
+
+export interface ListDeck {
+	id: string;
+	source: DeckSource;
+	/** The campaign or standalone it was played in; null for a free deck. */
+	record: {
+		id: string;
+		title: string;
+		campaignCode: string;
+		difficulty: Difficulty;
+		draft: boolean;
+	} | null;
+	/** The record's finish date, else its start date; a free deck's own date. */
+	date: number | null;
+	investigator: DeckInvestigator;
+	/** Every printing and parallel of the investigator folded together. */
+	investigatorCode: CardCode;
+	cls: string;
+	/** The latest version's name; empty for an investigator recorded without a deck. */
+	name: string;
+	upgrades: number;
+	xp: number;
+	versions: DeckVersion[];
+}
+
+/** What a chain's versions say, read once per versions list. */
+interface ChainSummary {
+	name: string;
+	upgrades: number;
+	xp: number;
+	/** Canonical codes of every card in any version. */
+	cards: Set<CardCode>;
+}
+
+const summaries = new WeakMap<DeckVersion[], ChainSummary>();
+
+function summarize(versions: DeckVersion[]): ChainSummary {
+	let s = summaries.get(versions);
+	if (!s) {
+		const parsed = parseDeckVersions({ versions });
+		const cards = new Set<CardCode>();
+		for (const v of parsed) for (const [code] of v.entries) cards.add(canonCardCode(code));
+		s = {
+			name: (parsed.at(-1)?.name ?? '').trim(),
+			upgrades: Math.max(0, parsed.length - 1),
+			xp: deckChainXp(parsed),
+			cards
+		};
+		summaries.set(versions, s);
+	}
+	return s;
+}
+
+/** The latest version's name; empty for an investigator recorded without a deck. */
+export function chainName(versions: DeckVersion[]): string {
+	return summarize(versions).name;
+}
+
+function listDeck(
+	deck: { id: string; investigator: DeckInvestigator; versions: DeckVersion[] },
+	source: DeckSource,
+	record: ListDeck['record'],
+	date: number | null
+): ListDeck {
+	const front = deckFrontCode(deck.investigator);
+	const { name, upgrades, xp } = summarize(deck.versions);
+	return {
+		id: deck.id,
+		source,
+		record,
+		date,
+		investigator: deck.investigator,
+		investigatorCode: canonInvestigator(front),
+		cls: investigatorClass(front),
+		name,
+		upgrades,
+		xp,
+		versions: deck.versions
+	};
+}
+
+/** Every deck a roster member owns: campaign and standalone decks (drafts too), then free decks. */
+export function decksOf(doc: DatabaseDocument, ownerUid: string): ListDeck[] {
+	const out: ListDeck[] = [];
+	for (const r of [...doc.campaigns, ...doc.standalones]) {
+		const source: DeckSource = isStandaloneRecord(r) ? 'standalone' : 'campaign';
+		const record = {
+			id: r.id,
+			title: r.title,
+			campaignCode: r.campaignCode,
+			difficulty: r.difficulty,
+			draft: r.draft
+		};
+		for (const d of r.decks) {
+			if (d.ownerUid === ownerUid)
+				out.push(listDeck(d, source, record, r.finishDate ?? r.startDate ?? null));
+		}
+	}
+	for (const d of doc.freeDecks) {
+		if (d.ownerUid === ownerUid) out.push(listDeck(d, 'free', null, d.date));
+	}
+	return out;
+}
+
+/** How many decks each roster member owns, the owner first. */
+export function deckCounts(doc: DatabaseDocument): { uid: string; decks: number }[] {
+	const counts = new Map(allPlayers(doc).map((p) => [p.uid, 0]));
+	const bump = (uid: string | null) => {
+		if (uid != null && counts.has(uid)) counts.set(uid, counts.get(uid)! + 1);
+	};
+	for (const r of [...doc.campaigns, ...doc.standalones]) for (const d of r.decks) bump(d.ownerUid);
+	for (const d of doc.freeDecks) bump(d.ownerUid);
+	return [...counts].map(([uid, decks]) => ({ uid, decks }));
+}
+
+export type DeckSort = 'date' | 'investigator' | 'xp' | 'upgrades' | 'name';
+export const DECK_SORTS: readonly DeckSort[] = ['date', 'investigator', 'xp', 'upgrades', 'name'];
+
+/** `with` a decklist, or an investigator recorded `without` one. */
+export type DecklistFilter = 'with' | 'without';
+
+export interface DeckListParams {
+	page: number;
+	pageSize: number;
+	/** Matches the deck name, the investigator or the campaign title. */
+	name: string;
+	sort: DeckSort;
+	/** Canonical investigator codes. */
+	investigators?: string[];
+	classes?: string[];
+	/** Card codes; a deck matches when any version ran any printing of any of them. */
+	cards?: string[];
+	sources?: DeckSource[];
+	/** Campaign codes; only campaign decks match. */
+	campaigns?: string[];
+	decklist?: DecklistFilter[];
+}
+
+/** The values the filters can offer: only those some deck has. */
+export interface DeckFilterOptions {
+	investigators: CardCode[];
+	/** Canonical codes of every card in any version of any deck. */
+	cards: CardCode[];
+	classes: string[];
+	campaigns: { code: string; name: string }[];
+	sources: DeckSource[];
+}
+
+/** The name a deck goes by in the list: its own, else its investigator's. */
+export function deckDisplayName(d: ListDeck): string {
+	return d.name || investigatorName(d.investigatorCode);
+}
+
+const byDateDesc = (a: ListDeck, b: ListDeck) => (b.date ?? -Infinity) - (a.date ?? -Infinity);
+
+const SORTS: Record<DeckSort, (a: ListDeck, b: ListDeck) => number> = {
+	date: (a, b) => byDateDesc(a, b) || deckDisplayName(a).localeCompare(deckDisplayName(b)),
+	investigator: (a, b) =>
+		investigatorName(a.investigatorCode).localeCompare(investigatorName(b.investigatorCode)) ||
+		byDateDesc(a, b),
+	xp: (a, b) => b.xp - a.xp || byDateDesc(a, b),
+	upgrades: (a, b) => b.upgrades - a.upgrades || byDateDesc(a, b),
+	name: (a, b) => deckDisplayName(a).localeCompare(deckDisplayName(b)) || byDateDesc(a, b)
+};
+
+/** The campaign of a campaign deck; a standalone's catalogue is not a campaign played. */
+function campaignOf(d: ListDeck): string | null {
+	return (d.source === 'campaign' && d.record?.campaignCode) || null;
+}
+
+function matchesName(d: ListDeck, needle: string): boolean {
+	return [d.name, investigatorName(d.investigatorCode), d.record?.title ?? ''].some((s) =>
+		s.toLowerCase().includes(needle)
+	);
+}
+
+function filterOptions(decks: ListDeck[]): DeckFilterOptions {
+	const investigators = [...new Set(decks.map((d) => d.investigatorCode))].sort((a, b) =>
+		investigatorName(a).localeCompare(investigatorName(b))
+	);
+	const campaignCodes = new Set(decks.flatMap((d) => campaignOf(d) ?? []));
+	const cards = new Set<CardCode>();
+	for (const d of decks) for (const code of summarize(d.versions).cards) cards.add(code);
+	return {
+		investigators,
+		cards: [...cards].sort(),
+		classes: [...new Set(decks.map((d) => d.cls))].sort(),
+		campaigns: [...campaignCodes]
+			.map((code) => ({ code, name: campaignName(code) }))
+			.sort((a, b) => a.name.localeCompare(b.name)),
+		sources: DECK_SOURCES.filter((s) => decks.some((d) => d.source === s))
+	};
+}
+
+export function deckListData(
+	doc: DatabaseDocument,
+	ownerUid: string,
+	params: DeckListParams
+): { items: ListDeck[]; totalCount: number; allCount: number; options: DeckFilterOptions } {
+	const all = decksOf(doc, ownerUid);
+	let decks = all;
+	const needle = params.name.trim().toLowerCase();
+	if (needle) decks = decks.filter((d) => matchesName(d, needle));
+	decks = filterIn(decks, params.investigators, (d) => d.investigatorCode);
+	decks = filterIn(decks, params.classes, (d) => d.cls);
+	decks = filterIn(decks, params.sources, (d) => d.source);
+	decks = filterIn(decks, params.campaigns, campaignOf);
+	decks = filterIn(decks, params.decklist, (d) => (d.versions.length ? 'with' : 'without'));
+	if (params.cards?.length) {
+		const wanted = params.cards.map(canonCardCode);
+		decks = decks.filter((d) => {
+			const cards = summarize(d.versions).cards;
+			return wanted.some((code) => cards.has(code));
+		});
+	}
+	const sorted = [...decks].sort(SORTS[params.sort] ?? SORTS.date);
+	return {
+		items: paginate(sorted, params.page, params.pageSize),
+		totalCount: sorted.length,
+		allCount: all.length,
+		options: filterOptions(all)
+	};
+}

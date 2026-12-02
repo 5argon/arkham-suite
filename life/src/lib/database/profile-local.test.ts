@@ -2,12 +2,14 @@ import { describe, expect, it } from 'vitest';
 
 import {
 	addDeck,
+	addFreeDecks,
 	addParticipant,
 	addPlayer,
 	createCampaign,
 	createEmptyDatabase,
 	createPlayGroup,
 	setRecordLogs,
+	updateFreeDeck,
 	updateRecordGeneral
 } from './document';
 import { ACCOUNT_SUBJECT } from './profile-cache';
@@ -239,5 +241,62 @@ describe('segment signatures (partial-recompute change detection)', () => {
 		expect(s1.logs).not.toBe(s0.logs);
 		expect(s1.meta).not.toBe(s0.meta);
 		expect(s1.cards).toBe(s0.cards);
+	});
+});
+
+describe('free decks (recorded without a campaign)', () => {
+	it('count toward their owner and the account, never toward another player', () => {
+		const { doc, aUid, bUid } = build();
+		addFreeDecks(doc, aUid, [{ investigator: '01003', versions: version({ '01039': 1 }) }]);
+
+		expect(buildSubjectPayload(doc, aUid).cardUsage['01039']).toBe(1);
+		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).cardUsage['01039']).toBe(1);
+		expect(buildSubjectPayload(doc, bUid).cardUsage['01039']).toBeUndefined();
+	});
+
+	it('join the deck history with their own date and no campaign, outcome or partners', () => {
+		const { doc, aUid } = build();
+		const [free] = addFreeDecks(doc, aUid, [
+			{ investigator: '01003', versions: version({ '01039': 1 }), date: 1_600_000_000_000 }
+		]);
+		const p = buildSubjectPayload(doc, aUid);
+		const entry = p.deckHistory.find((d) => d.id === free.id);
+		expect(entry).toMatchObject({
+			free: true,
+			campaignId: null,
+			date: 1_600_000_000_000,
+			campaign: null,
+			outcome: null,
+			fate: null
+		});
+		const career = p.investigatorCareers.find((c) => c.code === '01003');
+		expect(career).toMatchObject({ decks: 1, partners: [] });
+		expect(career?.record.plays.total).toBe(0);
+		expect(p.usedOnce['01039']).toBeUndefined();
+	});
+
+	it('an investigator played without a deck adds a play and no card figure', () => {
+		const doc = createEmptyDatabase({ name: 'Anna' });
+		addFreeDecks(doc, doc.owner.uid, [
+			{ investigator: '01001', versions: [] },
+			{ investigator: '01001', versions: [] }
+		]);
+		const p = buildSubjectPayload(doc, doc.owner.uid);
+		expect(p.investigatorCareers.find((c) => c.code === '01001')?.decks).toBe(2);
+		expect(p.cardUsage).toEqual({});
+		expect(p.summary.investigatorsPlayed).toBe(1);
+		// No decklist says nothing about which cards it could have used.
+		for (const insight of Object.values(p.eligibilityInsights)) expect(insight.canUse).toBe(0);
+	});
+
+	it('a free deck edit changes only the cards signature', () => {
+		const { doc, aUid } = build();
+		const [free] = addFreeDecks(doc, aUid, [{ investigator: '01003', versions: [] }]);
+		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		updateFreeDeck(doc, free.id, { date: 1_700_000_000_000 });
+		const s1 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		expect(s1.cards).not.toBe(s0.cards);
+		expect(s1.meta).toBe(s0.meta);
+		expect(s1.logs).toBe(s0.logs);
 	});
 });

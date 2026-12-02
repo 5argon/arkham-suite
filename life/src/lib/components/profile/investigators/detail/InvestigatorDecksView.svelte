@@ -19,7 +19,7 @@
 		listing
 	}: {
 		/** A deck of a campaign that is not listed on the profile stays out of the list, not out of
-		 *  the sums. */
+		 *  the sums. A free deck is listed without a campaign. */
 		listing: DeckListing;
 	} = $props();
 
@@ -49,15 +49,24 @@
 		{#snippet row(d)}
 			{@const outcome = d.outcome ? OUTCOME[d.outcome] : null}
 			<td class={widgetTableCell}>
-				<div class="flex items-start gap-2">
-					<CampaignBadge campaignCode={d.campaign?.code} size="sm" />
-					<div class="min-w-0">
-						<p class="leading-snug font-medium text-black dark:text-white">{d.campaign?.title}</p>
-						<p class="text-primary-500 text-xs">
-							{campaignName(d.campaign?.code ?? '')} · <FinishDate ms={d.date} />
-						</p>
+				{#if d.campaign}
+					<div class="flex items-start gap-2">
+						<CampaignBadge campaignCode={d.campaign.code} size="sm" />
+						<div class="min-w-0">
+							<p class="leading-snug font-medium text-black dark:text-white">{d.campaign.title}</p>
+							<p class="text-primary-500 text-xs">
+								{campaignName(d.campaign.code)} · <FinishDate ms={d.date} />
+							</p>
+						</div>
 					</div>
-				</div>
+				{:else}
+					<p class="text-primary-700 dark:text-primary-200 leading-snug">
+						{m.shared_deck_no_campaign()}
+					</p>
+					{#if d.date != null}
+						<p class="text-primary-500 text-xs"><FinishDate ms={d.date} /></p>
+					{/if}
+				{/if}
 			</td>
 			<td class="{widgetTableCell} text-primary-700 dark:text-primary-200">
 				{d.name || '—'}
@@ -71,7 +80,7 @@
 				{/if}
 			</td>
 			<td class="{widgetTableCell} text-primary-700 dark:text-primary-200 whitespace-nowrap">
-				{difficultyAbbr(d.campaign?.difficulty ?? '')}
+				{d.campaign ? difficultyAbbr(d.campaign.difficulty) : '—'}
 				{#if d.campaign?.playerCount}
 					<span class="text-primary-500 inline-flex items-center gap-1 text-xs"
 						>· <PlayerCount

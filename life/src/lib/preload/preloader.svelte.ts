@@ -39,7 +39,15 @@ class Preloader {
 	warmSection(section: 'home' | 'archive'): void {
 		void this.#withDatabase(() => {
 			if (section === 'home') {
-				this.#warm('home', ['/archive', '/p', '/players', '/settings', '/database', '/guides']);
+				this.#warm('home', [
+					'/archive',
+					'/decks',
+					'/p',
+					'/players',
+					'/settings',
+					'/database',
+					'/guides'
+				]);
 			} else {
 				this.#warm('archive', ['/archive/edit', '/archive/new', '/archive/import']);
 			}

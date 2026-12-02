@@ -106,6 +106,23 @@ export interface DeckRecord {
 	hand?: number;
 }
 
+/**
+ * A deck chain recorded without a campaign: decks imported on their own, or one play of an
+ * investigator remembered without its deck (no versions). It counts toward its owner's deck
+ * statistics only, never toward anything a campaign log decides.
+ */
+export interface FreeDeckRecord {
+	id: string;
+	/** A roster member. */
+	ownerUid: string;
+	investigator: DeckInvestigator;
+	/** Ascending `sequenceIndex`; empty for an investigator played without a recorded deck. */
+	versions: DeckVersion[];
+	/** When it was played (ms since epoch); null when unknown. */
+	date: number | null;
+	createdAt: number;
+}
+
 /** One recorded campaign-log entry, in the `saveLogs` payload shape. */
 export interface CampaignLogEntry {
 	/** campaign-data composite "section.id" (or the section id alone). */
@@ -172,6 +189,8 @@ export interface DatabaseDocument {
 	campaigns: CampaignRecord[];
 	/** Kept apart from `campaigns` so campaign compilation never sees them. */
 	standalones: StandaloneRecord[];
+	/** Decks recorded without a campaign. */
+	freeDecks: FreeDeckRecord[];
 	/** `ProfileSettings` JSON; absent resolves to defaults. */
 	profileSettings?: string;
 	/** Derived; kept in memory only and rebuilt after load. */
@@ -227,6 +246,7 @@ export function createEmptyDatabase(owner: {
 		playGroups: [],
 		campaigns: [],
 		standalones: [],
+		freeDecks: [],
 		loadedProfiles: []
 	};
 }
@@ -350,7 +370,8 @@ export function updatePlayer(
 
 /**
  * Remove a sub-player. Their snapshots are refreshed first so they freeze as a guest with current
- * values; their decks keep the owner uid. The owner cannot be removed.
+ * values; their campaign decks keep the owner uid. Their free decks go with them, since no page
+ * could reach them any more. The owner cannot be removed.
  */
 export function removePlayer(doc: DatabaseDocument, uid: string): void {
 	if (uid === doc.owner.uid) return;
@@ -360,6 +381,7 @@ export function removePlayer(doc: DatabaseDocument, uid: string): void {
 	for (const c of bakeFromRoster(allRecords(doc), new Map([[uid, member]]))) c.updatedAt = ts;
 	doc.players = doc.players.filter((p) => p.uid !== uid);
 	for (const g of doc.playGroups) g.memberUids = g.memberUids.filter((m) => m !== uid);
+	doc.freeDecks = doc.freeDecks.filter((d) => d.ownerUid !== uid);
 	doc.updatedAt = ts;
 }
 
@@ -761,6 +783,68 @@ export function assignDeckHand(
 	});
 }
 
+// ─── Free decks ──────────────────────────────────────────────────────────────
+
+export function findFreeDeck(doc: DatabaseDocument, id: string): FreeDeckRecord | undefined {
+	return doc.freeDecks.find((d) => d.id === id);
+}
+
+/** A roster member's free decks, in the order they were added. */
+export function freeDecksOf(doc: DatabaseDocument, ownerUid: string): FreeDeckRecord[] {
+	return doc.freeDecks.filter((d) => d.ownerUid === ownerUid);
+}
+
+/** Add free decks for a roster member; nothing is added for anyone else. */
+export function addFreeDecks(
+	doc: DatabaseDocument,
+	ownerUid: string,
+	decks: {
+		investigator: DeckInvestigator | string;
+		versions: DeckVersion[];
+		date?: number | null;
+	}[]
+): FreeDeckRecord[] {
+	if (!findPlayer(doc, ownerUid) || decks.length === 0) return [];
+	const ts = now();
+	const added = decks.map((deck): FreeDeckRecord => ({
+		id: crypto.randomUUID(),
+		ownerUid,
+		investigator:
+			typeof deck.investigator === 'string'
+				? emptyInvestigator(deck.investigator)
+				: deck.investigator,
+		versions: [...deck.versions].sort((a, b) => a.sequenceIndex - b.sequenceIndex),
+		date: deck.date ?? null,
+		createdAt: ts
+	}));
+	doc.freeDecks.push(...added);
+	doc.updatedAt = ts;
+	return added;
+}
+
+/** Move a free deck to another roster member, or change when it was played. */
+export function updateFreeDeck(
+	doc: DatabaseDocument,
+	id: string,
+	fields: { ownerUid?: string; date?: number | null }
+): void {
+	const deck = findFreeDeck(doc, id);
+	if (!deck) return;
+	if (fields.ownerUid !== undefined) {
+		if (!findPlayer(doc, fields.ownerUid)) return;
+		deck.ownerUid = fields.ownerUid;
+	}
+	if (fields.date !== undefined) deck.date = fields.date;
+	touch(doc);
+}
+
+export function removeFreeDecks(doc: DatabaseDocument, ids: readonly string[]): void {
+	const drop = new Set(ids);
+	const before = doc.freeDecks.length;
+	doc.freeDecks = doc.freeDecks.filter((d) => !drop.has(d.id));
+	if (doc.freeDecks.length !== before) touch(doc);
+}
+
 // ─── Loaded compiled profiles ────────────────────────────────────────────────
 
 export function findLoadedProfile(
@@ -791,8 +875,9 @@ export function removeLoadedProfile(doc: DatabaseDocument, uid: string): void {
 // ─── Parsing ─────────────────────────────────────────────────────────────────
 
 /** The stored shape: lists added within format 3 may be absent. */
-type StoredDocument = Omit<DatabaseDocument, 'playGroups' | 'standalones' | 'loadedProfiles'> &
-	Partial<Pick<DatabaseDocument, 'playGroups' | 'standalones' | 'loadedProfiles'>>;
+type AddedLists = 'playGroups' | 'standalones' | 'freeDecks' | 'loadedProfiles';
+type StoredDocument = Omit<DatabaseDocument, AddedLists> &
+	Partial<Pick<DatabaseDocument, AddedLists>>;
 
 function isStoredDocument(value: unknown): value is StoredDocument {
 	if (typeof value !== 'object' || value === null) return false;
@@ -822,6 +907,7 @@ export function parseDatabaseDocument(value: unknown): DatabaseDocument {
 		...value,
 		playGroups: value.playGroups ?? [],
 		standalones: value.standalones ?? [],
+		freeDecks: value.freeDecks ?? [],
 		loadedProfiles: value.loadedProfiles ?? []
 	};
 }

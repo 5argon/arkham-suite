@@ -190,12 +190,12 @@ function topDecks(decks: DeckTopEntry[]): DeckTopEntry[] {
 }
 
 /** A customizable card across decks as the scan leaves it. An option's unlocks still name their
- *  campaign: the date that orders them is not a deck input, so it joins at assembly. */
+ *  play (the campaign, or a free deck itself): the date that orders them joins at assembly. */
 export interface CustomizableScan {
 	/** Level → decks that reached it. */
 	levels: Record<string, number>;
 	/** Option index → every deck that unlocked it, in scan order. */
-	options: Record<string, { inv: CardCode; campaignId: string }[]>;
+	options: Record<string, { inv: CardCode; playId: string }[]>;
 }
 
 /**
@@ -210,7 +210,7 @@ export function customizableAccumulator() {
 			investigatorCode: CardCode,
 			versions: DeckVersionSlots[],
 			inPlay: Set<CardCode>,
-			campaignId: string
+			playId: string
 		): void {
 			const maxTicked = new Map<CardCode, { total: number; opts: Record<number, number> }>();
 			for (const v of versions) {
@@ -230,7 +230,7 @@ export function customizableAccumulator() {
 				u.levels[level] = (u.levels[level] ?? 0) + 1;
 				for (const [idx, checked] of Object.entries(ticked?.opts ?? {})) {
 					if (checked < (xp[Number(idx)] ?? Infinity)) continue;
-					(u.options[idx] ??= []).push({ inv: investigatorCode, campaignId });
+					(u.options[idx] ??= []).push({ inv: investigatorCode, playId });
 				}
 			}
 		},
@@ -238,8 +238,8 @@ export function customizableAccumulator() {
 	};
 }
 
-/** Each option's unlock count and its three most recent investigators, by the play dates of the
- *  campaigns the decks were in; an undated play counts as the oldest. */
+/** Each option's unlock count and its three most recent investigators, by the dates of the plays
+ *  the decks were in; an undated play counts as the oldest. */
 export function customizableUsage(
 	scan: Record<CardCode, CustomizableScan>,
 	playDates: Record<string, number | null>
@@ -249,7 +249,7 @@ export function customizableUsage(
 		const options: CustomizableUsage[CardCode]['options'] = {};
 		for (const [idx, unlocks] of Object.entries(card.options)) {
 			const newestFirst = [...unlocks].sort(
-				(a, b) => (playDates[b.campaignId] ?? 0) - (playDates[a.campaignId] ?? 0)
+				(a, b) => (playDates[b.playId] ?? 0) - (playDates[a.playId] ?? 0)
 			);
 			options[idx] = {
 				count: unlocks.length,

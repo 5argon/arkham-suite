@@ -80,5 +80,6 @@
 	"shared_resolution_none": "No resolution was reached",
 	"shared_resolution_none_tail": "No resolution — {tail}",
 	"shared_resolution_short_none": "No",
-	"shared_resolution_short_none_tail": "No·{tail}"
+	"shared_resolution_short_none_tail": "No·{tail}",
+	"shared_deck_no_campaign": "No campaign"
 }

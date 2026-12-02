@@ -30,6 +30,12 @@
 			title={m.archive_title()}
 		/>
 		<ThumbnailCardButton
+			description={m.decks_page_description()}
+			imageUrl="/image/thumbnail/home-campaign-archive.webp"
+			onClick="/decks"
+			title={m.decks_page_title()}
+		/>
+		<ThumbnailCardButton
 			description={m.framework_page_profiles_description()}
 			imageUrl="/image/thumbnail/home-profiles.webp"
 			onClick="/p"

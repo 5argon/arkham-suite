@@ -71,13 +71,14 @@ function joinDecks(
 		if (e.allKilled) fates.set(e.campaignId, 'killed');
 		else if (e.allInsane && !fates.has(e.campaignId)) fates.set(e.campaignId, 'insane');
 	}
+	// A free deck is its own play: its date is keyed by its own id.
 	const newestFirst = decks
-		.map((d) => ({ d, date: playDates[d.campaignId] ?? null }))
+		.map((d) => ({ d, date: playDates[d.campaignId ?? d.id] ?? null }))
 		.sort((a, b) => (b.date ?? 0) - (a.date ?? 0));
 	const classOf = careerClasses(newestFirst.map((x) => x.d));
 	return newestFirst.map(({ d, date }): DeckHistoryEntry => {
-		const c = listed.get(d.campaignId);
-		const outcome = outcomes[d.campaignId];
+		const c = d.campaignId ? listed.get(d.campaignId) : undefined;
+		const outcome = d.campaignId ? outcomes[d.campaignId] : undefined;
 		return {
 			...d,
 			cls: classOf.get(d.investigator) ?? d.cls,
@@ -93,7 +94,7 @@ function joinDecks(
 				: null,
 			outcome: outcome?.state ?? null,
 			tier: outcome?.state ? outcome.tier : null,
-			fate: fates.get(d.campaignId) ?? null
+			fate: (d.campaignId && fates.get(d.campaignId)) || null
 		};
 	});
 }
@@ -205,6 +206,7 @@ export function buildDeckHistory(input: {
 	decks: DeckEntry[];
 	investigatorDecks: InvestigatorDecks[];
 	campaigns: ProfileCampaign[];
+	/** Campaign id, or a free deck's own id → when it was played. */
 	playDates: Record<string, number | null>;
 	playOutcomes: Record<string, PlayOutcome>;
 	traumaEvents: TraumaEvent[];

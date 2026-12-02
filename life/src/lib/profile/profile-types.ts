@@ -53,7 +53,8 @@ export interface ProfileCampaign {
 /** The one deck behind a card used exactly once. */
 export interface UsedOnceContext {
 	investigator: CardCode;
-	campaignId: string;
+	/** Null for a free deck. */
+	campaignId: string | null;
 }
 
 /** Where a card used in exactly one deck was used, keyed by the card's canonical printing. */
@@ -170,9 +171,12 @@ export interface DeckChoice {
 /** One deck chain the subject played, from its investigator and its versions. */
 export interface DeckEntry {
 	id: string;
-	campaignId: string;
+	/** The campaign or standalone it was played in; null for a free deck. */
+	campaignId: string | null;
 	/** A Standalone Archive's deck. */
 	standalone?: true;
+	/** Recorded without a campaign, on the Decks page. */
+	free?: true;
 	/** The investigator's canonical printing: every reprint and parallel shares it. */
 	investigator: CardCode;
 	/** The class printed on the investigator card played. */
@@ -380,6 +384,9 @@ export interface CardsSegment {
 	customizableUsage: CustomizableUsage;
 	/** Every deck chain of the subject; joined with its campaign at assembly. */
 	decks: DeckEntry[];
+	/** Free deck id → when it was played. A free deck is its own play, so these join with the
+	 *  campaigns' play dates at assembly. */
+	freeDeckDates: Record<string, number | null>;
 	/** Canonical card code → how the decks used it. */
 	cardStats: Record<CardCode, CardStat>;
 	investigatorDecks: InvestigatorDecks[];
@@ -397,7 +404,10 @@ export interface ProfilePayload
 	extends
 		Omit<MetaSegment, 'playDates'>,
 		Omit<LogsSegment, 'specialInteractions' | 'playOutcomes'>,
-		Omit<CardsSegment, 'investigatorsByCampaign' | 'usedOnceRaw' | 'decks' | 'investigatorDecks'> {
+		Omit<
+			CardsSegment,
+			'investigatorsByCampaign' | 'usedOnceRaw' | 'decks' | 'freeDeckDates' | 'investigatorDecks'
+		> {
 	subject: ProfileSubject;
 	summary: ProfileSummary;
 	/** Every deck with its campaign and outcome, newest first. */

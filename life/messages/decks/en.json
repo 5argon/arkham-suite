@@ -1,0 +1,126 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"decks_page_title": "Decks",
+	"decks_page_page_title": "Decks – arkham.life",
+	"decks_page_description": "Every deck each player has played. Import decks without a campaign and they count toward that player's stats too.",
+	"decks_page_pick_player": "Pick a player.",
+	"decks_page_count": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck",
+				"countPlural=other": "{count} decks"
+			}
+		}
+	],
+	"decks_page_add_investigator_help": "Each one counts as a play of that investigator. Use it for plays you remember without the deck.",
+	"decks_page_add_times": "Plays",
+	"decks_page_add_date": "Played on",
+	"decks_page_add_date_help": "Leave it empty when you don't remember. A play without a date still counts.",
+	"decks_page_imported": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Imported {count} deck.",
+				"countPlural=other": "Imported {count} decks."
+			}
+		}
+	],
+	"decks_page_nothing_imported": "Nothing new to import.",
+	"decks_page_skipped_in_campaign": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} is already in a campaign.",
+				"countPlural=other": "{count} are already in a campaign."
+			}
+		}
+	],
+	"decks_page_skipped_free": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} is already here.",
+				"countPlural=other": "{count} are already here."
+			}
+		}
+	],
+	"decks_page_skipped_repeated": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} was repeated.",
+				"countPlural=other": "{count} were repeated."
+			}
+		}
+	],
+	"decks_page_failed": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} could not be fetched.",
+				"countPlural=other": "{count} could not be fetched."
+			}
+		}
+	],
+	"decks_page_added": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Added {count} play.",
+				"countPlural=other": "Added {count} plays."
+			}
+		}
+	],
+	"decks_page_search_placeholder": "Deck or investigator",
+	"decks_page_sort_date": "Date",
+	"decks_page_sort_investigator": "Investigator",
+	"decks_page_sort_xp": "XP",
+	"decks_page_sort_upgrades": "Upgrades",
+	"decks_page_sort_name": "Name",
+	"decks_page_empty": "No decks yet.",
+	"decks_page_no_match": "No deck matches.",
+	"decks_page_source_campaign": "Campaign",
+	"decks_page_source_standalone": "Standalone",
+	"decks_page_source_free": "No campaign",
+	"decks_page_no_decklist": "No decklist",
+	"decks_page_with_decklist": "With decklist",
+	"decks_page_upgrades": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} upgrade",
+				"countPlural=other": "{count} upgrades"
+			}
+		}
+	],
+	"decks_page_xp": "{xp} XP",
+	"decks_page_undated": "No date",
+	"decks_page_view": "View Deck",
+	"decks_page_edit_campaign": "Edit Campaign",
+	"decks_page_edit_standalone": "Edit Standalone",
+	"decks_page_edit": "Edit",
+	"decks_page_filter_cards": "Cards used",
+	"decks_page_filter_classes": "Class",
+	"decks_page_filter_source": "Recorded in",
+	"decks_page_filter_decklist": "Decklist",
+	"decks_page_edit_title": "Deck without a campaign",
+	"decks_page_owner": "Player",
+	"decks_page_remove": "Remove",
+	"decks_page_done": "Done",
+	"decks_replace_title": "Recorded without a campaign",
+	"decks_replace_same": "These decks were imported without a campaign. This campaign's deck replaces them.",
+	"decks_replace_maybe": "These are plays of the same investigator without a decklist. Tick the ones this campaign is.",
+	"decks_replace_tick": "Replace this one",
+	"decks_page_unknown_player": "No player with this UID is on your roster.",
+	"decks_replace_import_campaign": "Import Campaign",
+	"decks_page_filter_title": "Filter Decks"
+}
