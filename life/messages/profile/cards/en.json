@@ -13,7 +13,6 @@
 	"cards_utilization_used": "{percent}% used ({played} / {total})",
 	"cards_utilization_over": "{percent}% or more used",
 	"cards_utilization_all": "Every card used",
-	"cards_usage_played": "{played} of {total} cards played",
 	"cards_usage_unplayed": "Not played yet",
 	"cards_usage_empty": "No player cards owned.",
 	"cards_usage_split_levels": "Separate level 0 from level 1–5",

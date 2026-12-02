@@ -1,4 +1,4 @@
-<!-- @component Every player card there is to play as a small square in its class colour, filled when a deck ran it and left hollow when none did: by chapter, then by product with a row per class inside, or by class with each product inside, optionally split into level 0 and levels 1–5 first. Squares can be sized by how many decks ran them, with a legend of the sizes. Each square hovers to its card line. -->
+<!-- @component Every player card there is to play as a small square in its class colour, filled when a deck ran it and left hollow when none did: by chapter, then by product with a row per class inside, or by class with each product inside, optionally split into level 0 and levels 1–5 first. Squares can be sized by how many decks ran them, with a legend of the sizes. Each square hovers to its card line, and a filled one opens its decks. -->
 <script lang="ts">
 	import { CardLine, Checkbox, HoverTooltip, RadioButtons } from '@5argon/arkham-life-ui';
 	import { ArkhamIcon, ProductIcon } from '@5argon/arkham-icon';
@@ -20,13 +20,18 @@
 		isSingleProduct,
 		productGroupLabel
 	} from '$lib/campaign/decks/product-groups';
+	import type { CountedDecks } from '$lib/campaign/decks/deck-views';
 	import { cardByCode } from '$lib/card-data';
 	import {
+		DecksModal,
+		DecksModalState,
 		HoverTip,
 		HoverTipState,
 		PANEL,
 		SectionLabel,
+		UsedShare,
 		WidgetEmpty,
+		cardDecksContent,
 		classTone
 	} from '$lib/components/profile/_primitives';
 	import type { CardStat } from '$lib/profile/profile-types';
@@ -35,12 +40,15 @@
 	let {
 		cardStats,
 		ownedProducts,
-		cls
+		cls,
+		decksRunning
 	}: {
 		cardStats: Record<CardCode, CardStat>;
 		ownedProducts: Product[] | null;
 		/** The page's class, or null for every card. */
 		cls: string | null;
+		/** The decks behind a card's count. */
+		decksRunning: (code: CardCode) => CountedDecks;
 	} = $props();
 
 	let groupBy = $state<'product' | 'class'>('product');
@@ -56,15 +64,30 @@
 	// A class page has one class to show, so it always goes by product.
 	const outer = $derived(cls ? 'product' : groupBy);
 	const chapters = $derived(cardUsageChapters(cells, outer, splitLevels));
-	const played = $derived(cells.filter((c) => c.decks > 0).length);
+	const share = (list: CardUsageCell[]) => ({
+		played: list.filter((c) => c.decks > 0).length,
+		total: list.length
+	});
+	/** The whole, then its level bands when they are split. */
+	const bandShares = $derived(
+		splitLevels
+			? [
+					{ band: 'zero' as const, ...share(cells.filter((c) => !c.level)) },
+					{ band: 'upgraded' as const, ...share(cells.filter((c) => c.level > 0)) }
+				].filter((b) => b.total)
+			: []
+	);
 	const byCode = $derived(new Map(cells.map((c) => [c.code, c])));
 	const cut = $derived(usageTierCut(cells));
 
-	/** A smaller square inside the same space, so the grid doesn't move: padding shrinks the paint
-	 *  while the whole space still hovers. */
+	/** Whole pixels, and whole pixel gaps between, so every square rounds alike. */
+	const SQUARE = 'block size-[11px] rounded-[2px]';
+	/** A smaller square inside the same space, so the grid doesn't move: an inset shadow fills the
+	 *  space around it with a frame colour. */
+	const FRAME = 'ring-primary-200 dark:ring-primary-700 ring-inset';
 	const TIER_SIZE: Record<UsageTier, string> = {
-		1: 'bg-clip-content p-[3px]',
-		2: 'bg-clip-content p-[1.5px]',
+		1: `${FRAME} ring-[3px]`,
+		2: `${FRAME} ring-[1.5px]`,
 		3: ''
 	};
 	const sizeOf = (decks: number): string => (sizeByDecks ? TIER_SIZE[usageTier(decks, cut)] : '');
@@ -94,6 +117,7 @@
 		run === MULTICLASS ? m.shared_usage_multiclass() : m.shared_class({ class: run });
 
 	const tip = new HoverTipState();
+	const modal = new DecksModalState();
 	// One tooltip for every square: the square under the pointer decides what it shows.
 	let hovered = $state<{ cell: CardUsageCell; el: HTMLElement } | null>(null);
 	const hoveredCard = $derived(hovered ? cardByCode(hovered.cell.code) : undefined);
@@ -102,25 +126,33 @@
 		const cell = el?.dataset.card ? byCode.get(el.dataset.card) : undefined;
 		hovered = el && cell ? { cell, el } : null;
 	}
+	// One click handler too: a filled square is a button, so a key press arrives as its click.
+	function openDecks(e: MouseEvent) {
+		const el = (e.target as HTMLElement | null)?.closest<HTMLElement>('button[data-card]');
+		const code = el?.dataset.card;
+		if (!code) return;
+		hovered = null;
+		modal.open(cardDecksContent(code, decksRunning(code)));
+	}
 </script>
 
 {#snippet square(c: CardUsageCell)}
 	{#if !c.decks}
 		<span
 			data-card={c.code}
-			class="ring-primary-300 dark:ring-primary-700 block size-2.5 rounded-[2px] ring-1 ring-inset"
-		></span>
-	{:else if c.classes.length > 1}
-		<span
-			data-card={c.code}
-			class="{sizeOf(c.decks)} block size-2.5 rounded-[2px]"
-			style={splitFill(c.classes)}
+			class="ring-primary-300 dark:ring-primary-700 {SQUARE} ring-1 ring-inset"
 		></span>
 	{:else}
-		<span
+		<button
+			type="button"
 			data-card={c.code}
-			class="{classTone(c.run).fill} {sizeOf(c.decks)} block size-2.5 rounded-[2px]"
-		></span>
+			aria-haspopup="dialog"
+			aria-label={cardByCode(c.code)?.name}
+			class="{c.classes.length > 1 ? '' : classTone(c.run).fill} {sizeOf(
+				c.decks
+			)} {SQUARE} cursor-pointer"
+			style={c.classes.length > 1 ? splitFill(c.classes) : undefined}
+		></button>
 	{/if}
 {/snippet}
 
@@ -130,22 +162,17 @@
 	{/each}
 {/snippet}
 
-{#snippet count(n: number, total: number)}
-	<span class="text-primary-500 shrink-0 text-xs tabular-nums">{n}/{total}</span>
-{/snippet}
-
-<!-- A level band's name and count, over its squares; nothing when the levels aren't split. -->
+<!-- A level band's name and share, over its squares; nothing when the levels aren't split. -->
 {#snippet bandHeading(sec: CardUsageSection)}
 	{#if sec.band !== 'all'}
-		<p class="mb-0.5 flex items-center gap-1.5 text-xs">
-			<span class="text-primary-700 dark:text-primary-200">{BAND_LABEL[sec.band]()}</span>
-			{@render count(sec.played, sec.total)}
+		<p class="mb-0.5">
+			<UsedShare label={BAND_LABEL[sec.band]()} played={sec.played} total={sec.total} small />
 		</p>
 	{/if}
 {/snippet}
 
 <div class="@container space-y-4">
-	<div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+	<div class="space-y-3">
 		<div class="flex flex-wrap items-end gap-x-4 gap-y-2">
 			{#if !cls}
 				<RadioButtons
@@ -162,8 +189,7 @@
 					<span class="text-primary-600 dark:text-primary-300 flex flex-wrap gap-x-3 text-xs">
 						{#each legend as l (l.tier)}
 							<span class="inline-flex items-center gap-1">
-								<span class="bg-primary-500 {TIER_SIZE[l.tier]} block size-2.5 rounded-[2px]"
-								></span>
+								<span class="bg-primary-500 {TIER_SIZE[l.tier]} {SQUARE}"></span>
 								{l.label}
 							</span>
 						{/each}
@@ -172,9 +198,12 @@
 			</div>
 		</div>
 		{#if cells.length}
-			<p class="text-primary-600 dark:text-primary-300 text-sm tabular-nums">
-				{m.cards_usage_played({ played, total: cells.length })}
-			</p>
+			<div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+				<UsedShare {...share(cells)} />
+				{#each bandShares as b (b.band)}
+					<UsedShare label={BAND_LABEL[b.band]()} played={b.played} total={b.total} small />
+				{/each}
+			</div>
 		{/if}
 	</div>
 
@@ -182,6 +211,7 @@
 		<div
 			role="presentation"
 			class="space-y-4"
+			onclick={openDecks}
 			onpointerover={hover}
 			onpointerleave={() => (hovered = null)}
 		>
@@ -192,24 +222,27 @@
 						<div class="space-y-3">
 							{#each ch.blocks as b (b.key)}
 								<div class="flex flex-col gap-1.5 @xl:flex-row @xl:items-start @xl:gap-3">
-									<p class="flex w-36 shrink-0 items-center gap-1.5 text-sm">
-										<span class="{classTone(b.key).text} flex items-center gap-1 font-semibold">
-											{#if b.key !== MULTICLASS}
-												<span class="flex text-base"
-													><ArkhamIcon icon={`[${b.key}]` as ArkhamInlineIcon} /></span
-												>
-											{/if}
-											{runLabel(b.key)}
-										</span>
-										{@render count(b.played, b.total)}
-									</p>
+									<div class="shrink-0 @xl:w-44">
+										<UsedShare played={b.played} total={b.total} small brief under>
+											{#snippet lead()}
+												<span class="{classTone(b.key).text} flex items-center gap-1 font-semibold">
+													{#if b.key !== MULTICLASS}
+														<span class="flex text-base"
+															><ArkhamIcon icon={`[${b.key}]` as ArkhamInlineIcon} /></span
+														>
+													{/if}
+													{runLabel(b.key)}
+												</span>
+											{/snippet}
+										</UsedShare>
+									</div>
 									<div class="min-w-0 flex-1 space-y-2">
 										{#each b.sections as sec (sec.band)}
 											<div>
 												{@render bandHeading(sec)}
 												<div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
 													{#each sec.runs as r (r.key)}
-														<span class="inline-flex flex-wrap items-center gap-0.5">
+														<span class="inline-flex flex-wrap items-center gap-[2px]">
 															{#if isSingleProduct(r.key)}
 																<span
 																	role="img"
@@ -241,18 +274,22 @@
 						<div class="grid grid-flow-row-dense gap-3 @xl:grid-cols-2 @3xl:grid-cols-3">
 							{#each ch.blocks as b (b.key)}
 								<div class="{PANEL} p-2.5 {isDeckGroup(b.key) ? 'col-span-full' : ''}">
-									<p class="mb-2 flex items-center gap-1.5 text-sm">
-										{#if isSingleProduct(b.key)}
-											<span class="text-primary-600 dark:text-primary-300 shrink-0">
-												<ProductIcon product={b.key as Product} />
-											</span>
-										{/if}
-										<span
-											class="text-primary-800 dark:text-primary-100 min-w-0 truncate font-semibold"
-											>{productGroupLabel(b.key)}</span
-										>
-										{@render count(b.played, b.total)}
-									</p>
+									<div class="mb-2">
+										<UsedShare played={b.played} total={b.total} small brief under>
+											{#snippet lead()}
+												<span
+													class="text-primary-800 dark:text-primary-100 flex items-center gap-1.5 font-semibold"
+												>
+													{#if isSingleProduct(b.key)}
+														<span class="text-primary-600 dark:text-primary-300 shrink-0">
+															<ProductIcon product={b.key as Product} />
+														</span>
+													{/if}
+													<span class="min-w-0 truncate">{productGroupLabel(b.key)}</span>
+												</span>
+											{/snippet}
+										</UsedShare>
+									</div>
 									<!-- A run per class, unlabelled: the squares' colour names it. Short runs share a
 									     line. -->
 									<div class="space-y-2">
@@ -261,7 +298,7 @@
 												{@render bandHeading(sec)}
 												<div class="flex flex-wrap gap-x-2 gap-y-1">
 													{#each sec.runs as r (r.key)}
-														<span class="inline-flex max-w-full flex-wrap gap-0.5">
+														<span class="inline-flex max-w-full flex-wrap gap-[2px]">
 															{@render squares(r.cells)}
 														</span>
 													{/each}
@@ -282,6 +319,7 @@
 </div>
 
 <HoverTip {tip} />
+<DecksModal {modal} />
 <HoverTooltip visible={!!hoveredCard} referenceElement={hovered?.el}>
 	{#if hovered && hoveredCard}
 		<div class="py-1 text-xs text-neutral-900 dark:text-neutral-100">

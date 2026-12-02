@@ -604,7 +604,8 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	playerCardUsage: widget(PlayerCardUsageView, (c) => ({
 		cardStats: c.payload.cardStats,
 		ownedProducts: c.payload.settings.ownedProducts,
-		cls: scopeOf(c).cls
+		cls: scopeOf(c).cls,
+		decksRunning: decksRunning(c)
 	})),
 	cardClassUsers: widget(CardClassUsersView, (c) => {
 		const cls = c.classFilter ?? 'neutral';
