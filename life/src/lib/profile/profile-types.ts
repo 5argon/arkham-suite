@@ -207,7 +207,12 @@ export interface DeckEntry {
 	checks?: Record<string, DeckCheck>;
 	/** How it customized each customizable card it ran, at its furthest. */
 	customized?: Record<CardCode, DeckCustomization>;
+	/** Which classes each multi-class card it ran got in by. */
+	access?: Record<CardCode, string[]>;
 }
+
+/** Multi-class card → class → the decks whose investigator can include the card by that class. */
+export type MultiClassAccess = Record<CardCode, Record<string, number>>;
 
 export interface DeckCustomization {
 	level: number;
@@ -252,7 +257,7 @@ export interface DeckHistoryEntry extends Omit<DeckEntry, 'owner' | 'name'> {
 	/** The deck's own name; null when stripped. */
 	name: string | null;
 	/** Empty for a deck the profile doesn't list (neither free nor of a listed campaign), whose
-	 *  `checks`, `customized` and `member` are unset too. */
+	 *  `checks`, `customized`, `access` and `member` are unset too. */
 	cards: CardCode[];
 	/** In a group's profile, whose deck it is: an index into the subject's `members`. */
 	member?: number;
@@ -408,6 +413,7 @@ export interface CardsSegment {
 	charismaTopDecks: DeckTopEntry[];
 	relicTopDecks: DeckTopEntry[];
 	customizableUsage: CustomizableUsage;
+	multiClassAccess: MultiClassAccess;
 	/** Every deck chain of the subject; joined with its campaign at assembly. */
 	decks: DeckEntry[];
 	/** Free deck id → when it was played. A free deck is its own play, so these join with the

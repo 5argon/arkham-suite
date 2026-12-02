@@ -97,7 +97,7 @@ function joinDecks(
 			// What a deck ran, and whose it is, is told only for a deck that is named.
 			...(c || d.free
 				? { member: member < 0 ? undefined : member }
-				: { cards: [], checks: undefined, customized: undefined }),
+				: { cards: [], checks: undefined, customized: undefined, access: undefined }),
 			cls: classOf.get(d.investigator) ?? d.cls,
 			date,
 			campaign: c

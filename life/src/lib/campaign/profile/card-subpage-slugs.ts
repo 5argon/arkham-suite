@@ -7,6 +7,7 @@ export const CARD_SUBPAGE_SLUGS = [
 	'skill',
 	'keywords',
 	'levels',
-	'extra'
+	'extra',
+	'multi-class'
 ] as const;
 export type CardSubpageSlug = (typeof CARD_SUBPAGE_SLUGS)[number];

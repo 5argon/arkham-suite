@@ -1,8 +1,10 @@
-<!-- @component A set of cards as a lit icon grid, with the share ever used: every owned card matching a filter, or one core set. The filtered ones flow in class order or in product order, and level 0 can be set apart from levels 1–5 when they have both. With `kinds`, a choice narrows them to one kind. Clicking a lit card opens its decks. -->
+<!-- @component A set of cards as a lit icon grid, with the share ever used: every owned card matching a filter, or one core set. They flow in class order or in product order, and level 0 can be set apart from levels 1–5 when they have both. With `kinds`, a choice narrows them to one kind. Clicking a lit card opens its decks. -->
 <script lang="ts" module>
 	/** Parts of the cards to look at one at a time; the first shows first. */
 	export interface CardKinds {
 		label: string;
+		/** Choices as wide as their words, for long ones. */
+		flexible?: boolean;
 		choices: { value: string; label: string; has: (card: Card) => boolean }[];
 	}
 </script>
@@ -31,18 +33,18 @@
 	let {
 		items,
 		played,
-		core = false,
 		oneClass = false,
+		byNumber = false,
 		kinds,
 		decksRunning
 	}: {
 		items: CardItem[];
 		/** How many of them a deck ever ran. */
 		played: number;
-		/** The cards are one core set, whose cards group by class. */
-		core?: boolean;
 		/** The page is about one class, so there is nothing to group by. */
 		oneClass?: boolean;
+		/** In card number order, for a series of one product. */
+		byNumber?: boolean;
 		kinds?: CardKinds;
 		/** The decks behind a card's count. */
 		decksRunning: (code: CardCode) => CountedDecks;
@@ -55,14 +57,15 @@
 	let kind = $state(untrack(() => kinds?.choices[0].value));
 	const shown = $derived.by(() => {
 		const has = kinds?.choices.find((c) => c.value === kind)?.has;
-		return has ? items.filter((i) => has(i.card)) : items;
+		const list = has ? items.filter((i) => has(i.card)) : items;
+		return byNumber ? [...list].sort((a, b) => a.card.code.localeCompare(b.card.code)) : list;
 	});
 
 	let groupBy = $state<'class' | 'product'>('class');
 	// Upgraded cards are far harder to fill in than level 0 ones, so they can be set apart.
 	let splitLevels = $state(false);
 	const canSplit = $derived(
-		!core && shown.some((i) => !i.card.xp) && shown.some((i) => (i.card.xp ?? 0) > 0)
+		shown.some((i) => !i.card.xp) && shown.some((i) => (i.card.xp ?? 0) > 0)
 	);
 	const lit = (list: CardItem[]) => list.filter((i) => (i.iconCount ?? 0) > 0).length;
 	// The first section stays through a change of levels, so the cards that stay in it are kept.
@@ -78,6 +81,10 @@
 				]
 			: [{ key: 'main', label: null, list: shown }]
 	);
+	/** Cards of one product or one class are not grouped. */
+	const groupable = $derived(
+		!oneClass && !byNumber && new Set(items.map((i) => i.card.product)).size > 1
+	);
 	const groupChoices = [
 		{ value: 'class' as const, label: m.shared_usage_by_class() },
 		{ value: 'product' as const, label: m.shared_usage_by_product() }
@@ -86,8 +93,9 @@
 	// classes. Level is left to its own checkbox, so the order is class or product first, then the
 	// other, then card number.
 	const settings = $derived.by((): GroupingSortingSettings => {
-		if (core) return { grouping: ['class'], sortingOrder: ['level', 'position'] };
-		return groupBy === 'product' || oneClass
+		// Already in order. The grid's own `position` puts a product's classes before its numbers.
+		if (byNumber) return { grouping: [], sortingOrder: [] };
+		return (groupable && groupBy === 'product') || oneClass
 			? { grouping: ['set'], sortingOrder: ['class', 'position'] }
 			: { grouping: [], sortingOrder: ['class', 'set', 'position'] };
 	});
@@ -95,17 +103,20 @@
 
 {#if items.length}
 	<div class="mb-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-		{#if kinds || canSplit || !(core || oneClass)}
-			<div class="flex flex-wrap items-start gap-x-4 gap-y-2 sm:items-end">
+		{#if kinds || canSplit || groupable}
+			<!-- Two radios of different heights line up at the top where each is a column. -->
+			<div
+				class="flex flex-wrap gap-x-4 gap-y-2 {kinds ? 'items-start sm:items-end' : 'items-end'}"
+			>
 				{#if kinds}
 					<RadioButtons
 						label={kinds.label}
-						size="text"
+						size={kinds.flexible ? 'flexible' : 'text'}
 						choices={kinds.choices}
 						bind:selectedValue={kind}
 					/>
 				{/if}
-				{#if !(core || oneClass)}
+				{#if groupable}
 					<RadioButtons
 						label={m.shared_usage_group_by()}
 						size="text"
@@ -132,7 +143,7 @@
 				{/if}
 				<CardSquareGrid
 					groups={applyGroupingSorting(sec.list, settings)}
-					groupBars={!core}
+					groupBars
 					showIconCount
 					cardAction={openDecks}
 				/>

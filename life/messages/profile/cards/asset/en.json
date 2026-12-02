@@ -1,4 +1,9 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"cards_asset_name": "Asset"
+	"cards_asset_name": "Asset",
+	"cards_asset_actions": "Action",
+	"cards_asset_actions_all": "All",
+	"cards_asset_actions_fight": "Fight",
+	"cards_asset_actions_investigate": "Investigate",
+	"cards_asset_actions_evade": "Evade"
 }

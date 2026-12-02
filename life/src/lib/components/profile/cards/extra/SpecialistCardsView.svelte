@@ -132,13 +132,8 @@
 				{#if hoveredCards.length}
 					<ul class="mt-1.5 flex flex-col gap-0.5">
 						{#each hoveredCards as { card, decks } (card.code)}
-							<li class="flex items-center gap-2">
-								<span
-									class="w-6 shrink-0 text-right tabular-nums {decks
-										? `${COUNT_ACCENT} font-semibold`
-										: 'opacity-30'}">×{decks}</span
-								>
-								<div class="min-w-0">
+							<li class="flex items-center justify-between gap-4">
+								<div class="min-w-0 overflow-hidden">
 									<CardLine
 										{card}
 										hideQuantity
@@ -148,6 +143,11 @@
 										greyedOut={!decks}
 									/>
 								</div>
+								<span
+									class="shrink-0 tabular-nums {decks
+										? `${COUNT_ACCENT} font-semibold`
+										: 'opacity-30'}">×{decks}</span
+								>
 							</li>
 						{/each}
 					</ul>

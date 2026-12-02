@@ -67,6 +67,7 @@ export type PaneId =
 	| 'cardsKeywords'
 	| 'cardsLevels'
 	| 'cardsExtra'
+	| 'cardsMultiClass'
 	| 'investigatorsHome'
 	| 'investigatorClassDetail'
 	| 'investigatorDetail';
@@ -85,6 +86,7 @@ export const SHARED_PANES: readonly SharedPaneId[] = [
 	'cardsKeywords',
 	'cardsLevels',
 	'cardsExtra',
+	'cardsMultiClass',
 	'investigatorsHome',
 	'investigatorClassDetail',
 	'investigatorDetail'
@@ -205,12 +207,21 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('toolAssets'),
 			full('spellAssets'),
 			full('tomeAssets'),
+			full('relicAssets'),
+			full('creatureAssets'),
 			full('handAssets'),
 			full('twoHandedAssets'),
 			full('arcaneAssets'),
+			full('spellActionAssets'),
 			full('allyAssets'),
 			full('accessoryAssets'),
 			full('bodyAssets'),
+			full('footwearAssets'),
+			full('resourceTalents'),
+			full('tarotCards'),
+			full('covenantCards'),
+			full('multiClassTalents'),
+			full('maskCards'),
 			full('permanentCards')
 		],
 		cardsEvent: [
@@ -238,10 +249,10 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('fortuneSkills'),
 			full('gambitSkills'),
 			full('expertSkills'),
-			full('desperateSkills'),
 			full('deckIcons'),
 			full('desperateCards'),
 			full('innateCards'),
+			full('eoteLevelOneSkills'),
 			full('coreNeutralSkillUpgrades'),
 			full('coreSetNeutralSkills')
 		],
@@ -250,6 +261,8 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('exceptionalCards'),
 			full('researchedCards'),
 			full('exileCards'),
+			full('myriadCards'),
+			full('bondedSearchingCards'),
 			full('customizableCards')
 		],
 		cardsLevels: [
@@ -261,13 +274,21 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('level5Cards')
 		],
 		cardsExtra: [
-			full('covenantCards'),
 			full('xpCards'),
 			full('healingCards'),
+			full('blessCurseCards'),
+			full('blessedCursedCards'),
+			full('doomPlayCards'),
 			full('parleyCards'),
 			full('sealCards'),
 			full('firearmSupportCards'),
+			full('synergyCards'),
 			full('specialistCards')
+		],
+		cardsMultiClass: [
+			full('multiClassCards'),
+			full('circleUndoneMultiClass'),
+			full('multiClassAccess')
 		],
 		investigatorsHome: [
 			full('investigatorCareer'),

@@ -399,8 +399,53 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'covenants',
 		m.framework_label_covenant_cards,
 		'playerCards',
+		['cardsHome', 'cardsAsset'],
+		'cardsAsset',
+		wide
+	),
+	def(
+		'tarotCards',
+		'tarot-assets',
+		m.framework_label_tarot_cards,
+		'playerCards',
+		['cardsHome', 'cardsAsset'],
+		'cardsAsset',
+		wide
+	),
+	def(
+		'multiClassTalents',
+		'multi-class-talents',
+		m.framework_label_multi_class_talents,
+		'playerCards',
+		['cardsHome', 'cardsAsset'],
+		'cardsAsset',
+		wide
+	),
+	def(
+		'eoteLevelOneSkills',
+		'edge-of-the-earth-level-1-skills',
+		m.framework_label_eote_level1_skills,
+		'playerCards',
+		['cardsHome', 'cardsSkill'],
+		'cardsSkill',
+		wide
+	),
+	def(
+		'synergyCards',
+		'synergy-cards',
+		m.framework_label_synergy_cards,
+		'playerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',
+		wide
+	),
+	def(
+		'maskCards',
+		'masks',
+		m.framework_label_mask_cards,
+		'playerCards',
+		['cardsHome', 'cardsAsset'],
+		'cardsAsset',
 		wide
 	),
 	def(
@@ -416,6 +461,33 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'healingCards',
 		'healing-card-usage',
 		m.framework_label_healing_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'blessCurseCards',
+		'bless-curse-card-usage',
+		m.framework_label_bless_curse_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'blessedCursedCards',
+		'blessed-cursed-trait-card-usage',
+		m.framework_label_blessed_cursed_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'doomPlayCards',
+		'doom-play-card-usage',
+		m.framework_label_doom_play_cards,
 		'playerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',
@@ -486,6 +558,33 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		{ ...wide, classLabel: m.framework_label_class_level3_to5_cards_class }
 	),
 	def(
+		'multiClassCards',
+		'multi-class-card-usage',
+		m.framework_label_multi_class_cards,
+		'playerCards',
+		['cardsMultiClass'],
+		'cardsMultiClass',
+		wide
+	),
+	def(
+		'circleUndoneMultiClass',
+		'the-circle-undone-multi-class-assets',
+		m.framework_label_circle_undone_multi_class,
+		'playerCards',
+		['cardsMultiClass'],
+		'cardsMultiClass',
+		wide
+	),
+	def(
+		'multiClassAccess',
+		'multi-class-card-access',
+		m.framework_label_multi_class_access,
+		'playerCards',
+		['cardsMultiClass'],
+		'cardsMultiClass',
+		wide
+	),
+	def(
 		'skillCards',
 		'skill-usage',
 		m.framework_label_skill_cards,
@@ -507,6 +606,24 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'exileCards',
 		'exile-card-usage',
 		m.framework_label_exile_cards,
+		'playerCards',
+		['cardsHome', 'cardsKeywords'],
+		'cardsKeywords',
+		wide
+	),
+	def(
+		'myriadCards',
+		'myriad-card-usage',
+		m.framework_label_myriad_cards,
+		'playerCards',
+		['cardsHome', 'cardsKeywords'],
+		'cardsKeywords',
+		wide
+	),
+	def(
+		'bondedSearchingCards',
+		'bonded-searching-card-usage',
+		m.framework_label_bonded_searching_cards,
 		'playerCards',
 		['cardsHome', 'cardsKeywords'],
 		'cardsKeywords',
@@ -697,7 +814,15 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	usage('meleeAssets', 'melee-asset-usage', m.framework_label_melee_assets, 'cardsAsset'),
 	usage('toolAssets', 'tool-asset-usage', m.framework_label_tool_assets, 'cardsAsset'),
 	usage('spellAssets', 'spell-asset-usage', m.framework_label_spell_assets, 'cardsAsset'),
+	usage(
+		'spellActionAssets',
+		'spell-action-asset-usage',
+		m.framework_label_spell_action_assets,
+		'cardsAsset'
+	),
 	usage('tomeAssets', 'tome-asset-usage', m.framework_label_tome_assets, 'cardsAsset'),
+	usage('relicAssets', 'relic-asset-usage', m.framework_label_relic_assets, 'cardsAsset'),
+	usage('creatureAssets', 'creature-asset-usage', m.framework_label_creature_assets, 'cardsAsset'),
 	usage('handAssets', 'hand-asset-usage', m.framework_label_hand_assets, 'cardsAsset'),
 	usage(
 		'twoHandedAssets',
@@ -714,6 +839,13 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'cardsAsset'
 	),
 	usage('bodyAssets', 'body-asset-usage', m.framework_label_body_assets, 'cardsAsset'),
+	usage('footwearAssets', 'footwear-asset-usage', m.framework_label_footwear_assets, 'cardsAsset'),
+	usage(
+		'resourceTalents',
+		'resource-to-stats-talents',
+		m.framework_label_resource_talents,
+		'cardsAsset'
+	),
 	ranking(
 		'eventsByClass',
 		'most-used-events-by-class',
@@ -770,12 +902,6 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	usage('fortuneSkills', 'fortune-skill-usage', m.framework_label_fortune_skills, 'cardsSkill'),
 	usage('gambitSkills', 'gambit-skill-usage', m.framework_label_gambit_skills, 'cardsSkill'),
 	usage('expertSkills', 'expert-skill-usage', m.framework_label_expert_skills, 'cardsSkill'),
-	usage(
-		'desperateSkills',
-		'desperate-skill-usage',
-		m.framework_label_desperate_skills,
-		'cardsSkill'
-	),
 	def(
 		'cardSlots',
 		'most-used-assets-by-slot',

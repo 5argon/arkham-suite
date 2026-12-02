@@ -26,6 +26,11 @@ import {
 	isFastEvent,
 	levelBetween,
 	hasTag,
+	isCoreAllyL0,
+	searchesBonded,
+	hasCuratedTag,
+	spellAssetWithAction,
+	hasTrait,
 	specialistCards,
 	specialistMatrix,
 	specialistsFor,
@@ -71,7 +76,11 @@ import { deckCareerAccumulator, type DeckInput } from './deck-career';
 import { buildDeckHistory, namedInsightDecks } from './deck-history';
 import { emptyDeckTotals } from './deck-totals';
 import { parseDeckVersions, type DeckVersionSlots } from './deck-versions';
-import { chainFootprint, eligibilityAccumulator } from './insight-scan';
+import {
+	chainFootprint,
+	eligibilityAccumulator,
+	multiClassAccessAccumulator
+} from './insight-scan';
 import { commitIcons, countedDecks, deckListing, deckRecordLines, perList } from './deck-views';
 import {
 	classAffinities,
@@ -1045,6 +1054,30 @@ describe('Vicious Blow and Deduction', () => {
 		expect(acc.result().viciousBlow).toMatchObject({ canUse: 3, used: 2, notUsed: 1, removed: 1 });
 	});
 
+	it('counts a multi-class card by every class its investigator can take it through', () => {
+		const access = multiClassAccessAccumulator();
+		const add = (code: string, cards: string[], meta?: string) =>
+			access.add(
+				{ investigatorCode: code, alternateBackCode: null },
+				{ ...chain(cards.map((c): [string, number] => [c, 1])), meta }
+			);
+		const student = getAllCards().find((c) => c.name === 'Medical Student')!.code; // Guardian / Seeker
+		const hammer = getAllCards().find((c) => c.name === 'Sledgehammer' && c.xp === 0)!.code;
+		const hammer4 = getAllCards().find((c) => c.name === 'Sledgehammer' && c.xp === 4)!.code;
+		// Roland Banks takes Guardian 0-5 and Seeker 0-2.
+		expect(add('01001', [student])[student]).toEqual(['guardian', 'seeker']);
+		// Daisy Walker takes Seeker 0-5 and Mystic 0-2.
+		expect(add('01002', [student])[student]).toEqual(['seeker']);
+		// "Skids" O'Toole takes Guardian 0-2: not a level 4 Guardian / Survivor card.
+		expect(add('01003', [hammer])[hammer]).toEqual(['guardian']);
+		expect(add('01003', [hammer4])[hammer4]).toBeUndefined();
+		// Kymani Jones takes it as a Tool.
+		expect(add('09008', [hammer])).toEqual({});
+		// Zoey Samaras takes level 0 of any class, up to five.
+		expect(add('02001', [student])[student]).toEqual(['guardian', 'seeker']);
+		expect(access.result()[student]).toEqual({ guardian: 2, seeker: 3 });
+	});
+
 	it('calls out skipping Vicious Blow and Deduction only at 4 or more combat or intellect', () => {
 		const [blow] = eligibilityTargetsOf(['viciousBlow']);
 		const acc = eligibilityAccumulator();
@@ -1120,6 +1153,8 @@ describe('core set allies', () => {
 
 	it('lists every Level 0 core ally', () => {
 		const allies = coreAllyL0Cards();
+		// Each is one card of the grid, whatever its printings.
+		expect(canonPlayerCards().filter(isCoreAllyL0)).toHaveLength(allies.length);
 		expect(allies.map((s) => s.name)).toEqual(
 			expect.arrayContaining(['Beat Cop', 'Stray Cat', 'Bodyguard', 'Aleksey Saburov'])
 		);
@@ -1172,6 +1207,41 @@ describe('card type filters', () => {
 			expect(bands.filter((has) => has(c)).length, c.name).toBe(1);
 		expect(bands[0](card('01588'))).toBe(true); // Emergency Cache
 		expect(bands[2](card('01694'))).toBe(true); // Charisma
+	});
+	it('finds every card of our own tags by its original printing', () => {
+		for (const codes of Object.values(cardUtils.curatedTags))
+			for (const code of codes) {
+				expect(card(code), code).toBeDefined();
+				expect(card(code).duplicateOf, code).toBeUndefined();
+				expect(cardUtils.deckbuildingPlayerCardsFilter(card(code)), code).toBe(true);
+			}
+	});
+	it('counts every level of the resource talents once, whatever the printing', () => {
+		const talents = canonPlayerCards().filter(hasCuratedTag('resourceTalent'));
+		expect(talents).toHaveLength(cardUtils.curatedTags.resourceTalent.length);
+		expect(new Set(talents.map((c) => c.name)).size).toBe(19);
+		// No other card of these names is left out.
+		const names = new Set(talents.map((c) => c.name));
+		expect(canonPlayerCards().filter((c) => names.has(c.name))).toHaveLength(talents.length);
+	});
+	it('knows the cards that search for bonded cards, not the bonded cards', () => {
+		const found = canonPlayerCards().filter(searchesBonded);
+		// Every level and version of 18 cards.
+		expect(found).toHaveLength(27);
+		expect(searchesBonded(card('05313'))).toBe(true); // Hallowed Mirror
+		expect(searchesBonded(card('05314'))).toBe(false); // Soothing Melody
+	});
+	it('reads traits whole', () => {
+		expect(hasTrait('cursed')(card('11122'))).toBe(false); // Sacred Oath, for Cursed investigators
+		expect(hasTrait('blessed', 'cursed')(card('07110'))).toBe(true); // Sacred Covenant
+		expect(hasTrait('cursed')(card('07110'))).toBe(false);
+	});
+	it('tells Spell assets apart by their action', () => {
+		const fight = spellAssetWithAction(BasicAction.Fight);
+		expect(fight(card('01060'))).toBe(true); // Shrivelling
+		expect(fight(card('02028'))).toBe(false); // Rite of Seeking, an Investigate
+		expect(spellAssetWithAction(BasicAction.Investigate)(card('02028'))).toBe(true);
+		expect(fight(card('01020'))).toBe(false); // Machete, no Spell
 	});
 	it('reads healing from the tags', () => {
 		const [damage, horror] = [hasTag('hd'), hasTag('hh')];

@@ -131,6 +131,8 @@ export interface DeckInput {
 	checks?: Record<string, DeckCheck>;
 	/** How it customized its customizable cards. */
 	customized?: Record<CardCode, DeckCustomization>;
+	/** Which classes its multi-class cards got in by. */
+	access?: Record<CardCode, string[]>;
 	/** The other decks' investigators in the same campaign. */
 	tableInvestigators: CardCode[];
 }
@@ -241,7 +243,8 @@ export function deckCareerAccumulator() {
 				totals: last ? listTotals(last) : emptyDeckTotals(),
 				cards: cards.sort(),
 				...filled('checks', d.checks),
-				...filled('customized', d.customized)
+				...filled('customized', d.customized),
+				...filled('access', d.access)
 			});
 		},
 

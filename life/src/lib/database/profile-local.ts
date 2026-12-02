@@ -55,6 +55,7 @@ import {
 	chainFootprint,
 	customizableAccumulator,
 	customizableUsage,
+	multiClassAccessAccumulator,
 	eligibilityAccumulator,
 	spotlightAccumulator
 } from '$lib/campaign/decks/insight-scan';
@@ -461,6 +462,7 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 	const eligibility = eligibilityAccumulator();
 	const spotlight = spotlightAccumulator();
 	const customizable = customizableAccumulator();
+	const multiClassAccess = multiClassAccessAccumulator();
 	const career = deckCareerAccumulator();
 
 	/** One deck chain. `playId` is its campaign, or for a free deck the deck itself. */
@@ -493,6 +495,7 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 		const checks = versions.length ? eligibility.add(deck.investigator, chain) : {};
 		spotlight.add(inv, versions);
 		const customized = customizable.add(inv, versions, chain.inPlay, play.playId);
+		const access = multiClassAccess.add(deck.investigator, chain);
 		career.add({
 			id: deck.id,
 			owner: deck.ownerUid,
@@ -503,6 +506,7 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 			versions,
 			checks,
 			customized,
+			access,
 			tableInvestigators: play.tableInvestigators
 		});
 	}
@@ -548,6 +552,7 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 		charismaTopDecks: spotlight.charismaTopDecks(),
 		relicTopDecks: spotlight.relicTopDecks(),
 		customizableUsage: customizable.result(),
+		multiClassAccess: multiClassAccess.result(),
 		freeDeckDates,
 		...career.result()
 	};

@@ -216,6 +216,7 @@ function payload(): ProfilePayload {
 		cardUsage: { '01087': 1 },
 		usedOnce: {},
 		specialistUsage: {},
+		multiClassAccess: {},
 		insightDecks: [],
 		eligibilityInsights: {},
 		charismaTopDecks: [],

@@ -1,6 +1,6 @@
 import { CardClass } from '@5argon/arkham-kohaku';
 import { investigatorName } from '$lib/campaign/decks/card-identity';
-import { CARD_SUBPAGES } from '$lib/campaign/profile/profile-card-subpages';
+import { CARD_SUBPAGES, type CardSubpage } from '$lib/campaign/profile/profile-card-subpages';
 import {
 	classDisplayName,
 	playedFamiliesFrom,
@@ -128,14 +128,33 @@ const classLinks = (base: string, section: 'cards' | 'investigators'): NavLink[]
 		tone: classTone(cls).text
 	}));
 
-/** The Player Cards sub-pages: each category, then each class. */
+const subpageLinks = (base: string, subpages: CardSubpage[]): NavLink[] =>
+	subpages.map((sub) => ({
+		label: sub.name(),
+		href: `${base}/cards/${sub.slug}`,
+		tone: sub.byClass ? 'text-multiclass-700 dark:text-multiclass-300' : undefined
+	}));
+
+/** The Player Cards sub-pages: each category, then each class and the multi-class cards. */
 export function cardsNav(base: string): NavGroup[] {
 	return [
 		{
 			title: m.cards_index_by_category(),
-			links: CARD_SUBPAGES.map((sub) => ({ label: sub.name(), href: `${base}/cards/${sub.slug}` }))
+			links: subpageLinks(
+				base,
+				CARD_SUBPAGES.filter((sub) => !sub.byClass)
+			)
 		},
-		{ title: m.cards_index_by_class(), links: classLinks(base, 'cards') }
+		{
+			title: m.cards_index_by_class(),
+			links: [
+				...classLinks(base, 'cards'),
+				...subpageLinks(
+					base,
+					CARD_SUBPAGES.filter((sub) => sub.byClass)
+				)
+			]
+		}
 	];
 }
 

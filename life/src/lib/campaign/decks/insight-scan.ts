@@ -1,5 +1,6 @@
 /** The per-deck scans behind the card spotlight widgets: each chain's footprint, who could take
- *  Vicious Blow and Deduction, the Charisma and Relic Hunter tables, and customizable upgrades. */
+ *  Vicious Blow and Deduction, the Charisma and Relic Hunter tables, customizable upgrades, and the
+ *  classes multi-class cards got in by. */
 import type { CardCode } from '@5argon/arkham-kohaku';
 import { cardByCode } from '$lib/card-data';
 import {
@@ -8,6 +9,7 @@ import {
 	charismaRelicCards,
 	customizableOptionXp,
 	eligibilityTargets,
+	isMultiClass,
 	meetsSkillMin
 } from '$lib/campaign/utils/card-filters';
 import type {
@@ -15,10 +17,11 @@ import type {
 	DeckCheck,
 	DeckCustomization,
 	DeckTopEntry,
-	EligibilityInsight
+	EligibilityInsight,
+	MultiClassAccess
 } from '$lib/profile/profile-types';
-import { canonInvestigator, deckFrontCode } from './card-identity';
-import { canInclude, deckBuilder } from './deck-access';
+import { canonCardCode, canonInvestigator, deckFrontCode } from './card-identity';
+import { canInclude, classAccess, deckBuilder } from './deck-access';
 import type { DeckVersionSlots } from './deck-versions';
 
 /** What a deck chain put in play across all its versions. */
@@ -286,4 +289,30 @@ export function customizableUsage(
 		out[code] = { levels: card.levels, options };
 	}
 	return out;
+}
+
+/** Which class each multi-class card got into each deck by (`classAccess`). A deck counts under every
+ *  class that lets the card in, and under none for a card that got in another way. */
+export function multiClassAccessAccumulator() {
+	const access: MultiClassAccess = {};
+	return {
+		add(
+			investigator: { investigatorCode: CardCode; alternateBackCode: CardCode | null },
+			chain: ChainFootprint
+		): Record<CardCode, string[]> {
+			const builder = deckBuilder(investigator, chain.meta);
+			const byCard: Record<CardCode, string[]> = {};
+			for (const code of new Set([...chain.inPlay].map(canonCardCode))) {
+				const card = cardByCode(code);
+				if (!card || !isMultiClass(card)) continue;
+				const classes = classAccess(builder, card);
+				if (!classes.length) continue;
+				byCard[code] = classes;
+				const counts = (access[code] ??= {});
+				for (const cls of classes) counts[cls] = (counts[cls] ?? 0) + 1;
+			}
+			return byCard;
+		},
+		result: (): MultiClassAccess => access
+	};
 }

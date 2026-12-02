@@ -10,7 +10,14 @@ import {
 	type TestingBasicAction
 } from '@5argon/arkham-kohaku';
 import { cardByCode, getAllCards } from '$lib/card-data';
-import { canonCardCode, canonInvestigator, cardPrintings } from '$lib/campaign/decks/card-identity';
+import {
+	canonCardCode,
+	canonInvestigator,
+	canonPlayerCards,
+	cardClasses,
+	PLAYER_CLASSES,
+	cardPrintings
+} from '$lib/campaign/decks/card-identity';
 import { countedDecks, type CountedDecks, type DeckSource } from '$lib/campaign/decks/deck-views';
 import { isCardOwned } from './ownership';
 import type { UsageShare } from '$lib/campaign/decks/card-views';
@@ -35,6 +42,7 @@ export const levelBetween =
 	(min: number, max: number) =>
 	(c: Card): boolean =>
 		(c.xp ?? 0) >= min && (c.xp ?? 0) <= max;
+export const isMultiClass = (c: Card): boolean => cardClasses(c).length > 1;
 export const isSkillCard = (c: Card): boolean => c.cardType === CardType.Skill;
 /** Exiles itself, or can be exiled, as its effect. */
 export const isExile = (c: Card): boolean => c.exile === true;
@@ -44,7 +52,15 @@ export const hasTag =
 	(...tags: string[]) =>
 	(c: Card): boolean =>
 		tags.some((tag) => c.tags?.includes(tag) ?? false);
+/** Has any of our own tags. */
+export const hasCuratedTag =
+	(...tags: cardUtils.CuratedTag[]) =>
+	(c: Card): boolean =>
+		tags.some((tag) => cardUtils.hasCuratedTag(c, tag));
 export const isResearched = (c: Card): boolean => c.researched === true;
+export const isMyriad = (c: Card): boolean => c.myriad === true;
+/** Has bonded cards for it to search for. */
+export const searchesBonded = (c: Card): boolean => (c.bondedCards?.length ?? 0) > 0;
 export const isCustomizable = (c: Card): boolean => c.customizationOptions !== undefined;
 
 /** The investigator traits a specialist card allows, lowercased. */
@@ -61,19 +77,37 @@ export const hasSlot =
 		c.cardType === CardType.Asset && (c.slots ?? []).some((s) => slots.includes(s));
 export const isAlly = hasSlot(Slot.Ally);
 
+/** With any of these traits (lowercase). */
+export const hasTrait =
+	(...traits: string[]) =>
+	(c: Card): boolean =>
+		traitsOf(c).some((t) => traits.includes(t));
+
 /** A card of this type with any of these traits (lowercase). */
 export const typeWithTrait =
 	(type: CardType, ...traits: string[]) =>
 	(c: Card): boolean =>
-		c.cardType === type && traitsOf(c).some((t) => traits.includes(t));
+		c.cardType === type && hasTrait(...traits)(c);
 
 export const isFastEvent = (c: Card): boolean => c.cardType === CardType.Event && c.fast === true;
+
+/** With an ability that is any of these actions. */
+export const hasAction =
+	(...actions: TestingBasicAction[]) =>
+	(c: Card): boolean =>
+		actions.some((action) => c.actions?.includes(action) ?? false);
 
 /** An event with an ability that is this action. */
 export const eventWithAction =
 	(action: TestingBasicAction) =>
 	(c: Card): boolean =>
-		c.cardType === CardType.Event && (c.actions ?? []).includes(action);
+		c.cardType === CardType.Event && hasAction(action)(c);
+
+/** A Spell asset with an ability that is any of these actions. */
+export const spellAssetWithAction =
+	(...actions: TestingBasicAction[]) =>
+	(c: Card): boolean =>
+		c.cardType === CardType.Asset && hasTrait('spell')(c) && hasAction(...actions)(c);
 
 /** Whether the printed resource cost is from `min` to `max`; a card with no cost, or X, never is. */
 export const costsBetween =
@@ -211,6 +245,13 @@ export function coreAllyL0Cards(): SpotlightCard[] {
 	return (_coreAllies = spotlightByNames([...new Set(allies.map((c) => c.name))], 0));
 }
 
+let _coreAllyCodes: Set<CardCode> | null = null;
+/** A Level 0 ally of the core sets, whichever printing. */
+export function isCoreAllyL0(c: Card): boolean {
+	_coreAllyCodes ??= new Set(coreAllyL0Cards().map((s) => canonCardCode(s.displayCode)));
+	return _coreAllyCodes.has(canonCardCode(c.code));
+}
+
 let _charismaRelic: SpotlightCard[] | null = null;
 export function charismaRelicCards(): SpotlightCard[] {
 	return (_charismaRelic ??= spotlightByNames(CHARISMA_RELIC_NAMES, 3));
@@ -274,6 +315,67 @@ export function covenantCards(): SpotlightCard[] {
 		'07120', // Paradoxical Covenant
 		'07122' // Ancient Covenant
 	]));
+}
+
+let _eoteSkills: SpotlightCard[] | null = null;
+/** The Level 1 skills of Edge of the Earth, one per class. */
+export function eoteLevelOneSkills(): SpotlightCard[] {
+	return (_eoteSkills ??= spotlightsByCode([
+		'08024', // Defensive Stance
+		'08037', // Survey the Area
+		'08052', // Savant
+		'08065', // Occult Theory
+		'08078' // Dauntless Spirit
+	]));
+}
+
+let _synergy: SpotlightCard[] | null = null;
+/** The Synergy cards of Edge of the Earth, one per class and a neutral one. */
+export function synergyCards(): SpotlightCard[] {
+	return (_synergy ??= spotlightsByCode([
+		'08022', // Gang Up
+		'08036', // Join the Caravan
+		'08050', // Cheat the System
+		'08062', // Close the Circle
+		'08077', // Strength in Numbers
+		'08129' // Call for Backup
+	]));
+}
+
+let _multiClassTalents: SpotlightCard[] | null = null;
+/** The talents of Edge of the Earth that three classes share. */
+export function multiClassTalents(): SpotlightCard[] {
+	return (_multiClassTalents ??= spotlightsByCode([
+		'08120', // Prophetic
+		'08121', // Sleuth
+		'08122', // Bruiser
+		'08123', // Crafty
+		'08124' // Antiquary
+	]));
+}
+
+let _masks: SpotlightCard[] | null = null;
+/** The Masks of The Feast of Hemlock Vale, one per class and a neutral one. */
+export function maskCards(): SpotlightCard[] {
+	return (_masks ??= spotlightsByCode([
+		'10023', // Wolf Mask
+		'10043', // Mouse Mask
+		'10067', // Fox Mask
+		'10084', // Cat Mask
+		'10111', // Sparrow Mask
+		'10133' // Broken Diadem
+	]));
+}
+
+let _footwear: SpotlightCard[] | null = null;
+/** Every Footwear asset, by card number. */
+export function footwearCards(): SpotlightCard[] {
+	return (_footwear ??= spotlightsByCode(
+		canonPlayerCards()
+			.filter(typeWithTrait(CardType.Asset, 'footwear'))
+			.map((c) => c.code)
+			.sort()
+	));
 }
 
 let _xpCards: SpotlightCard[] | null = null;
@@ -675,6 +777,34 @@ export function specialistMatrix(
 		},
 		traits
 	};
+}
+
+/** Multi-class cards of the same two classes, or every card of three. */
+interface MultiClassGroup {
+	/** Empty for the cards of three. */
+	classes: string[];
+	cards: { card: Card; classes: string[] }[];
+}
+
+/** Cards by the two classes they have, in class order, then those of three; each by card number. */
+export function multiClassGroups(cards: readonly Card[]): MultiClassGroup[] {
+	const rank = (cls: string) => PLAYER_CLASSES.indexOf(cls);
+	const groups = new Map<string, MultiClassGroup>();
+	for (const card of cards) {
+		const classes = cardClasses(card).sort((a, b) => rank(a) - rank(b));
+		const pair = classes.length === 2 ? classes : [];
+		const group = groups.get(pair.join('/')) ?? { classes: pair, cards: [] };
+		group.cards.push({ card, classes });
+		groups.set(pair.join('/'), group);
+	}
+	const order = ({ classes: [a, b] }: MultiClassGroup) =>
+		a ? rank(a) * PLAYER_CLASSES.length + rank(b) : Infinity;
+	return [...groups.values()]
+		.map((g) => ({
+			...g,
+			cards: g.cards.sort((a, b) => a.card.code.localeCompare(b.card.code))
+		}))
+		.sort((a, b) => (order(a) === order(b) ? 0 : order(a) - order(b)));
 }
 
 /** The decks meeting `predicate`, with up to `cap` distinct (canonical) investigators among them. */

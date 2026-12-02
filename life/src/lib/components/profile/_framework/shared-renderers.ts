@@ -10,7 +10,7 @@ import type { Challenge, ChallengeBlob } from '$lib/campaign/standalones/side/ch
 import { cardByCode } from '$lib/card-data';
 import { trackedTierList } from '$lib/campaign/records/tracking';
 import {
-	coreAllyL0Cards,
+	isCoreAllyL0,
 	costsBetween,
 	eventWithAction,
 	hasSlot,
@@ -18,15 +18,27 @@ import {
 	isAlly,
 	isExceptional,
 	isExile,
+	isMyriad,
+	searchesBonded,
 	isFastEvent,
 	isLevel,
 	isPermanent,
 	isResearched,
 	isSkillCard,
 	levelBetween,
+	isMultiClass,
 	hasTag,
+	hasCuratedTag,
+	hasAction,
+	spellAssetWithAction,
+	hasTrait,
 	covenantCards,
 	ownedSpotlights,
+	maskCards,
+	eoteLevelOneSkills,
+	multiClassTalents,
+	synergyCards,
+	footwearCards,
 	xpCards,
 	typeWithTrait,
 	type EligibilityCardId,
@@ -54,11 +66,11 @@ import CardSpotlightView from '../cards/CardSpotlightView.svelte';
 import CardUtilizationView, { type CardKinds } from '../cards/CardUtilizationView.svelte';
 import CharismaRelicView from '../cards/core/CharismaRelicView.svelte';
 import CoreSetUsedOnceView from '../cards/core/CoreSetUsedOnceView.svelte';
+import MultiClassAccessView from '../cards/class/MultiClassAccessView.svelte';
 import SpecialistCardsView from '../cards/extra/SpecialistCardsView.svelte';
 import CustomizableCardsView from '../cards/keywords/CustomizableCardsView.svelte';
 import CardEligibilityView from '../cards/CardEligibilityView.svelte';
 import CardRankColumnsView from '../cards/CardRankColumnsView.svelte';
-import CoreClassSpotlightsView from '../cards/core/CoreClassSpotlightsView.svelte';
 import { SPOTLIGHT_WIDGETS } from '../cards/spotlight-widgets';
 import CalendarTimeline from '../home/CalendarTimeline.svelte';
 import CampaignClearGrid from '../home/CampaignClearGrid.svelte';
@@ -88,6 +100,7 @@ import {
 import {
 	basicWeaknessPool,
 	cardInsights,
+	ownedCanonCards,
 	topBySlot,
 	productItems,
 	rankedCards,
@@ -189,19 +202,27 @@ function clearGrid(
 /** The decklists every share of the page is out of. */
 const lists = (c: RenderContext): number => c.payload.deckCareer.totals.lists;
 
+const utilization = (c: RenderContext, predicate: (card: Card) => boolean) => ({
+	...utilizationItems(
+		predicate,
+		c.payload.cardStats,
+		c.payload.settings.ownedProducts,
+		c.classFilter
+	),
+	decksRunning: decksRunning(c)
+});
+
 /** Every owned card matching `predicate`, lit by use. */
 const cardUtilization = (predicate: (card: Card) => boolean, kinds?: () => CardKinds) =>
 	widget(CardUtilizationView, (c) => ({
-		...utilizationItems(
-			predicate,
-			c.payload.cardStats,
-			c.payload.settings.ownedProducts,
-			c.classFilter
-		),
+		...utilization(c, predicate),
 		oneClass: !!c.classFilter,
-		kinds: kinds?.(),
-		decksRunning: decksRunning(c)
+		kinds: kinds?.()
 	}));
+
+/** The same for a series of one product, in card number order. */
+const seriesUtilization = (predicate: (card: Card) => boolean) =>
+	widget(CardUtilizationView, (c) => ({ ...utilization(c, predicate), byNumber: true }));
 
 const isNotAlly = (card: Card): boolean => !isAlly(card);
 
@@ -259,23 +280,15 @@ const classEligibility = (cls: string, ids: EligibilityCardId[]): WidgetRenderer
 	skip: (c) => c.classFilter !== cls
 });
 
-const coreSpotlights = (spotlights: () => SpotlightCard[]) =>
-	widget(CoreClassSpotlightsView, (c) => ({
-		spotlights: spotlights(),
-		cardStats: c.payload.cardStats,
-		ownedProducts: c.payload.settings.ownedProducts,
-		decksRunning: decksRunning(c)
-	}));
-
 /** A few cards as scans, each with the decks that ran it. */
-const cardScans = (spotlights: () => SpotlightCard[]) =>
+const cardScans = (spotlights: () => SpotlightCard[], cols = 5) =>
 	widget(CardSpotlightView, (c) => ({
 		spotlights: ownedSpotlights(
 			spotlights(),
 			c.payload.cardStats,
 			c.payload.settings.ownedProducts
 		),
-		cols: 5,
+		cols: Math.min(cols, spotlights().length),
 		cardStats: c.payload.cardStats,
 		decksRunning: decksRunning(c)
 	}));
@@ -283,7 +296,6 @@ const cardScans = (spotlights: () => SpotlightCard[]) =>
 const coreSetHistory = (product: Product) =>
 	widget(CardUtilizationView, (c) => ({
 		...productItems(product, c.payload.cardStats),
-		core: true,
 		decksRunning: decksRunning(c)
 	}));
 
@@ -515,8 +527,17 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	classLevel0Cards: cardUtilization(levelBetween(0, 0)),
 	classLevel1To2Cards: cardUtilization(levelBetween(1, 2)),
 	classLevel3To5Cards: cardUtilization(levelBetween(3, 5)),
+	multiClassCards: cardUtilization(isMultiClass),
+	circleUndoneMultiClass: seriesUtilization(hasCuratedTag('circleUndoneMultiClass')),
+	multiClassAccess: widget(MultiClassAccessView, (c) => ({
+		cards: ownedCanonCards(c.payload.settings.ownedProducts, null).filter(isMultiClass),
+		access: c.payload.multiClassAccess,
+		source: deckSource(c)
+	})),
 	researchedCards: cardUtilization(isResearched),
 	exileCards: cardUtilization(isExile),
+	myriadCards: cardUtilization(isMyriad),
+	bondedSearchingCards: cardUtilization(searchesBonded),
 	skillCards: cardUtilization(isSkillCard),
 	customizableCards: widget(CustomizableCardsView, (c) => ({
 		customizableUsage: c.payload.customizableUsage,
@@ -524,15 +545,37 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	})),
 	...spotlightWidgets,
 	covenantCards: cardScans(covenantCards),
+	tarotCards: cardUtilization(hasCuratedTag('tarot')),
+	multiClassTalents: cardScans(multiClassTalents),
+	maskCards: cardScans(maskCards, 6),
+	eoteLevelOneSkills: cardScans(eoteLevelOneSkills),
+	synergyCards: cardScans(synergyCards, 6),
 	xpCards: cardScans(xpCards),
 	healingCards: cardUtilization(hasTag('hd', 'hh'), () => ({
 		label: m.cards_extra_heals(),
 		choices: [
-			{ value: 'both', label: m.cards_extra_heals_both(), has: hasTag('hd', 'hh') },
+			{ value: 'both', label: m.cards_extra_both(), has: hasTag('hd', 'hh') },
 			{ value: 'damage', label: m.cards_extra_heals_damage(), has: hasTag('hd') },
 			{ value: 'horror', label: m.cards_extra_heals_horror(), has: hasTag('hh') }
 		]
 	})),
+	blessCurseCards: cardUtilization(hasCuratedTag('bless', 'curse'), () => ({
+		label: m.cards_extra_tokens(),
+		choices: [
+			{ value: 'both', label: m.cards_extra_both(), has: hasCuratedTag('bless', 'curse') },
+			{ value: 'bless', label: m.cards_extra_tokens_bless(), has: hasCuratedTag('bless') },
+			{ value: 'curse', label: m.cards_extra_tokens_curse(), has: hasCuratedTag('curse') }
+		]
+	})),
+	blessedCursedCards: cardUtilization(hasTrait('blessed', 'cursed'), () => ({
+		label: m.cards_extra_traits(),
+		choices: [
+			{ value: 'both', label: m.cards_extra_both(), has: hasTrait('blessed', 'cursed') },
+			{ value: 'blessed', label: m.cards_extra_traits_blessed(), has: hasTrait('blessed') },
+			{ value: 'cursed', label: m.cards_extra_traits_cursed(), has: hasTrait('cursed') }
+		]
+	})),
+	doomPlayCards: cardUtilization(hasCuratedTag('doomPlay')),
 	parleyCards: cardUtilization(hasTag('pa')),
 	sealCards: cardUtilization(hasTag('se')),
 	firearmSupportCards: cardUtilization(hasTag('fa')),
@@ -551,7 +594,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		charismaTopDecks: c.payload.charismaTopDecks,
 		relicTopDecks: c.payload.relicTopDecks
 	})),
-	coreAlliesL0: coreSpotlights(coreAllyL0Cards),
+	coreAlliesL0: cardUtilization(isCoreAllyL0),
 	viciousBlowDeduction: eligibility(['viciousBlow', 'deduction']),
 	coreTalents: eligibility(
 		['physicalTraining', 'hyperawareness', 'hardKnocks', 'arcaneStudies', 'digDeep'],
@@ -587,12 +630,41 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	meleeAssets: cardUtilization(typeWithTrait(CardType.Asset, 'melee')),
 	toolAssets: cardUtilization(typeWithTrait(CardType.Asset, 'tool')),
 	spellAssets: cardUtilization(typeWithTrait(CardType.Asset, 'spell')),
+	spellActionAssets: cardUtilization(
+		spellAssetWithAction(BasicAction.Fight, BasicAction.Investigate, BasicAction.Evade),
+		() => ({
+			label: m.cards_asset_actions(),
+			flexible: true,
+			choices: [
+				{ value: 'all', label: m.cards_asset_actions_all(), has: () => true },
+				{
+					value: 'fight',
+					label: m.cards_asset_actions_fight(),
+					has: hasAction(BasicAction.Fight)
+				},
+				{
+					value: 'investigate',
+					label: m.cards_asset_actions_investigate(),
+					has: hasAction(BasicAction.Investigate)
+				},
+				{
+					value: 'evade',
+					label: m.cards_asset_actions_evade(),
+					has: hasAction(BasicAction.Evade)
+				}
+			]
+		})
+	),
 	tomeAssets: cardUtilization(typeWithTrait(CardType.Asset, 'tome')),
+	relicAssets: cardUtilization(typeWithTrait(CardType.Asset, 'relic')),
+	creatureAssets: cardUtilization(typeWithTrait(CardType.Asset, 'creature')),
 	handAssets: cardUtilization(hasSlot(Slot.Hand)),
 	twoHandedAssets: cardUtilization(hasSlot(Slot.HandX2)),
 	arcaneAssets: cardUtilization(hasSlot(Slot.Arcane, Slot.ArcaneX2)),
 	allyAssets: cardUtilization(isAlly),
 	accessoryAssets: cardUtilization(hasSlot(Slot.Accessory)),
+	footwearAssets: cardScans(footwearCards),
+	resourceTalents: cardUtilization(hasCuratedTag('resourceTalent')),
 	bodyAssets: cardUtilization(hasSlot(Slot.Body)),
 	eventsByClass: ranksByClass('event'),
 	eventsByCost: ranksByCost('event'),
@@ -615,7 +687,6 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	fortuneSkills: cardUtilization(typeWithTrait(CardType.Skill, 'fortune')),
 	gambitSkills: cardUtilization(typeWithTrait(CardType.Skill, 'gambit')),
 	expertSkills: cardUtilization(typeWithTrait(CardType.Skill, 'expert')),
-	desperateSkills: cardUtilization(typeWithTrait(CardType.Skill, 'desperate')),
 	cardSlots: widget(CardSlotsView, (c) => ({
 		slots: topBySlot(ranksOf(c, 'asset', false), PER_SLOT),
 		decksRunning: decksRunning(c)
