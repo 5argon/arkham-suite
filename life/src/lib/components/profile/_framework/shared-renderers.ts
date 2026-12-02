@@ -100,7 +100,6 @@ import { CardCountList, InvestigatorRows, LitTileGrid } from '../_primitives';
 import CardClassUsersView from '../cards/CardClassUsersView.svelte';
 import CardSlotsView from '../cards/CardSlotsView.svelte';
 import BasicWeaknessesView from '../cards/BasicWeaknessesView.svelte';
-import CardCoreFavoritesView from '../cards/CardCoreFavoritesView.svelte';
 import PlayerCardUsageView from '../cards/PlayerCardUsageView.svelte';
 import CardRankWallView from '../cards/CardRankWallView.svelte';
 import CardStaplesView from '../cards/CardStaplesView.svelte';
@@ -416,7 +415,8 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		eligibilityInsights: c.payload.eligibilityInsights
 	})),
 
-	// The favourites leave out the core set cards: nearly every deck runs some of them.
+	// The most-used lists leave out the core set cards, since nearly every deck runs some of them.
+	// The core ones get a list of their own.
 	cardStaples: widget(CardStaplesView, (c) => ({
 		byType: {
 			asset: ranksOf(c, 'asset', false),
@@ -425,7 +425,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		},
 		count: count(c)
 	})),
-	cardCoreFavorites: widget(CardCoreFavoritesView, (c) => ({
+	cardCoreFavorites: widget(CardStaplesView, (c) => ({
 		byType: {
 			asset: ranksOf(c, 'asset', true),
 			event: ranksOf(c, 'event', true),
