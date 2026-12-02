@@ -40,7 +40,7 @@
 									>{g.drawn}/{g.items.length}</span
 								>
 							</p>
-							<CardSquares items={g.items} size="h-10 w-10" />
+							<CardSquares items={g.items} />
 						</div>
 					{/each}
 				</div>

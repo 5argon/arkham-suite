@@ -3,7 +3,7 @@ export { default as BarList } from './BarList.svelte';
 export { default as CardCountList } from './CardCountList.svelte';
 export { default as CardLineList } from './CardLineList.svelte';
 export { default as CardScanWall } from './CardScanWall.svelte';
-export { default as CardSquares, type CardSquare } from './CardSquares.svelte';
+export { default as CardSquares, type CardSquareItem } from './CardSquares.svelte';
 export { default as CardThumb } from './CardThumb.svelte';
 export { default as CategoryHiddenNotice } from './CategoryHiddenNotice.svelte';
 export { default as DifficultyCoin } from './DifficultyCoin.svelte';
