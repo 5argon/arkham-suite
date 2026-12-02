@@ -52,11 +52,8 @@
 	"home_cleargrid_special_ending": "Special ending",
 	"home_cleargrid_attempted_lost": "Attempted — lost",
 	"home_nav_campaigns_label": "Campaigns",
-	"home_nav_campaigns_blurb": "Clears, endings & paths per campaign",
 	"home_nav_cards_label": "Player Cards",
-	"home_nav_cards_blurb": "Cards played",
 	"home_nav_investigators_label": "Investigators",
-	"home_nav_investigators_blurb": "Investigators run, and how",
 	"home_page_title": "Profile – arkham.life",
 	"home_standalone_count": [
 		{
@@ -72,6 +69,5 @@
 	"home_standalone_scope_campaign": "inside this campaign",
 	"home_standalone_scope_all": "across your campaigns",
 	"home_standalone_empty": "No standalones recorded yet — add the ones you played in a campaign's Extra tab to tally them here.",
-	"home_nav_standalones_label": "Standalones",
-	"home_nav_standalones_blurb": "One-off Standalone Mode plays"
+	"home_nav_standalones_label": "Standalones"
 }

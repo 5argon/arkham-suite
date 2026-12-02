@@ -7,7 +7,7 @@
 	"cards_insights_level": "Level {lv}",
 	"cards_index_title": "Player Cards – arkham.life",
 	"cards_index_by_class": "By class",
-	"cards_index_by_type": "By type",
+	"cards_index_by_category": "By category",
 	"cards_subpage_title": "{name} – arkham.life",
 	"cards_subpage_empty": "No widgets here yet. Add some with Customize.",
 	"cards_utilization_used": "{percent}% used ({played} / {total})",

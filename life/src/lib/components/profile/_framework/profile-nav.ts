@@ -34,8 +34,6 @@ export interface Crumb {
 export interface NavLink {
 	label: string;
 	href: string;
-	/** A short line under the label; links with one are drawn as larger buttons. */
-	detail?: string;
 	/** Text colour classes, e.g. a card class's tone. */
 	tone?: string;
 	/** Drawn as the campaign's square instead of a text button; the label shows on hover. */
@@ -45,6 +43,8 @@ export interface NavLink {
 export interface NavGroup {
 	title?: string;
 	links: NavLink[];
+	/** Drawn as larger buttons, for the profile's sections. */
+	large?: boolean;
 }
 
 /** The pages between the profile's home and the current page, the current page last. */
@@ -89,24 +89,21 @@ export function homeNav(data: ProfilePayload, base: string): NavGroup[] {
 			needs: 'campaigns',
 			link: {
 				label: m.home_nav_campaigns_label(),
-				href: `${base}/campaigns`,
-				detail: m.home_nav_campaigns_blurb()
+				href: `${base}/campaigns`
 			}
 		},
 		{
 			needs: 'playerCards',
 			link: {
 				label: m.home_nav_cards_label(),
-				href: `${base}/cards`,
-				detail: m.home_nav_cards_blurb()
+				href: `${base}/cards`
 			}
 		},
 		{
 			needs: 'playerCards',
 			link: {
 				label: m.home_nav_investigators_label(),
-				href: `${base}/investigators`,
-				detail: m.home_nav_investigators_blurb()
+				href: `${base}/investigators`
 			}
 		},
 		{
@@ -114,15 +111,14 @@ export function homeNav(data: ProfilePayload, base: string): NavGroup[] {
 			when: data.standalones.length > 0,
 			link: {
 				label: m.home_nav_standalones_label(),
-				href: `${base}/standalones`,
-				detail: m.home_nav_standalones_blurb()
+				href: `${base}/standalones`
 			}
 		}
 	];
 	const links = sections
 		.filter((s) => s.when !== false && shows(s.needs, data.settings))
 		.map((s) => s.link);
-	return [{ links }];
+	return [{ links, large: true }];
 }
 
 const classLinks = (base: string, section: 'cards' | 'investigators'): NavLink[] =>
@@ -132,11 +128,11 @@ const classLinks = (base: string, section: 'cards' | 'investigators'): NavLink[]
 		tone: classTone(cls).text
 	}));
 
-/** The Player Cards sub-pages: each card type, then each class. */
+/** The Player Cards sub-pages: each category, then each class. */
 export function cardsNav(base: string): NavGroup[] {
 	return [
 		{
-			title: m.cards_index_by_type(),
+			title: m.cards_index_by_category(),
 			links: CARD_SUBPAGES.map((sub) => ({ label: sub.name(), href: `${base}/cards/${sub.slug}` }))
 		},
 		{ title: m.cards_index_by_class(), links: classLinks(base, 'cards') }
