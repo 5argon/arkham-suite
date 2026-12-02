@@ -20,6 +20,7 @@ export { default as HoverTip } from './HoverTip.svelte';
 export { default as TipCardSquare } from './TipCardSquare.svelte';
 export { default as UsedShare } from './UsedShare.svelte';
 export { default as IconTrack } from './IconTrack.svelte';
+export { default as InvestigatorSquare } from './InvestigatorSquare.svelte';
 export { default as InvestigatorPortrait } from './InvestigatorPortrait.svelte';
 export { default as InvestigatorRows } from './InvestigatorRows.svelte';
 export { default as LitTileGrid } from './LitTileGrid.svelte';

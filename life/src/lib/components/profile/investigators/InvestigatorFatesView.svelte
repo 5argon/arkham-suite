@@ -4,7 +4,9 @@
 	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import {
-		InvestigatorPortrait,
+		HoverTip,
+		HoverTipState,
+		InvestigatorSquare,
 		SectionLabel,
 		StatNumbers,
 		WidgetNote
@@ -14,19 +16,20 @@
 	let { fates }: { fates: Fates } = $props();
 
 	const ctx = getProfileContext();
+	const tip = new HoverTipState();
 </script>
 
 {#snippet group(heading: string, list: Fates['killed'])}
 	{#if list.length}
 		<div>
 			<SectionLabel variant="heading" align="center">{heading}</SectionLabel>
-			<div class="flex flex-wrap justify-center gap-1.5">
+			<div class="flex flex-wrap justify-center gap-1">
 				{#each list as c (c.code)}
-					<InvestigatorPortrait
+					<InvestigatorSquare
 						code={c.code}
 						href="{ctx.base}/investigators/{investigatorSlug(c.code)}"
-						size="h-11 w-11"
-						badge={c.count > 1 ? `×${c.count}` : null}
+						count={c.count}
+						{tip}
 					/>
 				{/each}
 			</div>
@@ -47,6 +50,7 @@
 	{@render group(m.investigators_fates_killed(), fates.killed)}
 	{@render group(m.investigators_fates_insane(), fates.insane)}
 </div>
+<HoverTip {tip} />
 {#if fates.killed.length || fates.insane.length}
 	<WidgetNote>{m.investigators_fates_note()}</WidgetNote>
 {/if}

@@ -56,7 +56,7 @@ export function ownedInvestigatorRoster(
 /** How many of a roster the subject has played. */
 export const playedOf = (roster: RosterEntry[]): number => roster.filter((r) => r.decks > 0).length;
 
-/** One portrait of the Investigator Usage widget. */
+/** One square of the Investigator Usage widget. */
 export interface UsageEntry {
 	/** The printing shown: the investigator's own, or their parallel. */
 	code: CardCode;
@@ -70,7 +70,7 @@ export interface UsageEntry {
 	chapter: Chapter;
 	/** Decks counted here. */
 	decks: number;
-	/** A parallel portrait's decks with the parallel front, and with the parallel back; a deck
+	/** A parallel square's decks with the parallel front, and with the parallel back; a deck
 	 *  with both counts in each. */
 	sides?: { front: number; back: number };
 }

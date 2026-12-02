@@ -1,6 +1,6 @@
-<!-- @component Every investigator there is to play, lit with the decks that ran them, by chapter and then by product or by class; a parallel investigator can count apart, with its front and back decks. Each portrait hovers to the investigator's card line and links to their page. -->
+<!-- @component Every investigator there is to play, lit with the decks that ran them, by chapter and then by product or by class; a parallel investigator can count apart, with its front and back decks. Each square hovers to the investigator's card line and links to their page. -->
 <script lang="ts">
-	import { CardLine, Checkbox, HoverTooltip, RadioButtons } from '@5argon/arkham-life-ui';
+	import { Checkbox, RadioButtons } from '@5argon/arkham-life-ui';
 	import { ArkhamIcon, ProductIcon } from '@5argon/arkham-icon';
 	import { Product, type ArkhamInlineIcon } from '@5argon/arkham-kohaku';
 	import {
@@ -15,10 +15,11 @@
 		productGroupLabel
 	} from '$lib/campaign/decks/product-groups';
 	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
-	import { cardByCode } from '$lib/card-data';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import {
-		InvestigatorPortrait,
+		HoverTip,
+		HoverTipState,
+		InvestigatorSquare,
 		PANEL,
 		SectionLabel,
 		WidgetEmpty,
@@ -63,27 +64,20 @@
 		return e.sides ? m.investigators_versions_parallel_sides(e.sides) : '';
 	}
 
-	let hovered = $state<{ entry: UsageEntry; el: HTMLElement } | null>(null);
-	const hoveredCard = $derived(hovered ? cardByCode(hovered.entry.code) : undefined);
+	const tip = new HoverTipState();
 </script>
 
-{#snippet portraits(list: UsageEntry[])}
-	<div class="flex flex-wrap gap-1.5">
+{#snippet squares(list: UsageEntry[])}
+	<div class="-mb-1.5 flex flex-wrap gap-1">
 		{#each list as e (e.code)}
-			<span
-				role="presentation"
-				onmouseenter={(ev) => (hovered = { entry: e, el: ev.currentTarget as HTMLElement })}
-				onmouseleave={() => (hovered = null)}
-			>
-				<InvestigatorPortrait
-					code={e.code}
-					href="{ctx.base}/investigators/{investigatorSlug(e.canon)}"
-					size="h-11 w-11"
-					dim={e.decks === 0}
-					badge={badge(e)}
-					title=""
-				/>
-			</span>
+			<InvestigatorSquare
+				code={e.code}
+				href="{ctx.base}/investigators/{investigatorSlug(e.canon)}"
+				count={badge(e)}
+				dim={e.decks === 0}
+				detail={usageLine(e)}
+				{tip}
+			/>
 		{/each}
 	</div>
 {/snippet}
@@ -120,7 +114,7 @@
 									</span>
 									{@render count(g.played, g.entries.length)}
 								</p>
-								{@render portraits(g.entries)}
+								{@render squares(g.entries)}
 							</div>
 						{/each}
 					</div>
@@ -145,7 +139,7 @@
 									>
 									{@render count(g.played, g.entries.length)}
 								</p>
-								{@render portraits(g.entries)}
+								{@render squares(g.entries)}
 							</div>
 						{/each}
 					</div>
@@ -157,13 +151,4 @@
 	{/if}
 </div>
 
-<HoverTooltip visible={!!hoveredCard} referenceElement={hovered?.el}>
-	{#if hovered && hoveredCard}
-		<div class="py-1 text-xs text-neutral-900 dark:text-neutral-100">
-			<CardLine card={hoveredCard} hideQuantity />
-			{#if usageLine(hovered.entry)}
-				<p class="mt-1 text-neutral-600 dark:text-neutral-300">{usageLine(hovered.entry)}</p>
-			{/if}
-		</div>
-	{/if}
-</HoverTooltip>
+<HoverTip {tip} />

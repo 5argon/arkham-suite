@@ -11,7 +11,6 @@
 		code,
 		href = null,
 		size = 'h-12 w-12',
-		dim = false,
 		badge = null,
 		marked = false,
 		title
@@ -20,8 +19,6 @@
 		href?: string | null;
 		/** Tailwind size classes. */
 		size?: string;
-		/** Greyed out: never played. */
-		dim?: boolean;
 		/** A count in the corner. */
 		badge?: number | string | null;
 		/** A dot in the corner, e.g. a first appearance. */
@@ -44,7 +41,7 @@
 			alt={name}
 			title={title ?? name}
 			loading="lazy"
-			class="h-full w-full object-cover {dim ? 'opacity-30 grayscale' : ''}"
+			class="h-full w-full object-cover"
 		/>
 		{#if parallel}
 			<span
