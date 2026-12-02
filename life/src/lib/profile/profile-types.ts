@@ -35,10 +35,10 @@ export interface ProfileSubject {
 	members: { name: string; iconCardCode: string | null }[];
 }
 
-/** A campaign listed on a profile. Dates are ms since epoch. */
+/** A campaign listed on a profile. Dates are ms since epoch, or places in order when stripped. */
 export interface ProfileCampaign {
 	id: string;
-	/** The player's own; null when stripped (`stripNames`). */
+	/** The player's own; null when stripped (`stripPayload`). */
 	title: string | null;
 	campaignCode: string;
 	difficulty: Difficulty;
@@ -334,7 +334,7 @@ export interface CareerYear {
 export interface DeckCareer extends DeckSums {
 	/** In class order, classes without a deck left out. */
 	classes: ClassCareer[];
-	/** Oldest first; undated decks are left out. */
+	/** Oldest first; undated decks are left out. Empty when dates are stripped. */
 	years: CareerYear[];
 }
 
@@ -441,5 +441,8 @@ export interface ProfilePayload
 	deckCareer: DeckCareer;
 	specialInteractions: CampaignSpecialInteractions[];
 	usedOnce: UsedOnceMap;
+	/** Set when the dates are stripped (`stripPayload`): every date field then holds its place in the
+	 *  order of them all, 1 for the earliest. */
+	datesStripped?: true;
 	settings: ProfileSettings;
 }

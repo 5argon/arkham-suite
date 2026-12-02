@@ -19,6 +19,7 @@ import {
 import { makeCompiledProfileFile } from './compiled-profile';
 import { ACCOUNT_SUBJECT } from './profile-cache';
 import { buildSubjectPayload, segmentSignatures } from './profile-local';
+import type { ProfilePayload } from '$lib/profile/profile-types';
 
 /** One AhdbDeck version JSON with the given in-play slots. */
 function version(slots: Record<string, number>) {
@@ -218,7 +219,7 @@ describe('whose deck it is', () => {
 	});
 });
 
-describe('stripping names', () => {
+describe('stripping names and dates', () => {
 	/** A listed campaign and a free deck whose names appear nowhere else, under these settings. */
 	const profile = (settings: Partial<ProfileSettings>) => {
 		const doc = createEmptyDatabase({ name: 'Anna' });
@@ -270,6 +271,44 @@ describe('stripping names', () => {
 		expect(both.file).not.toContain('Zebra');
 		// On its own it strips nothing.
 		expect(profile({ stripPrivateToo: true }).screen).toContain('Zebra Deck');
+	});
+
+	it('keeps only the order of the dates', () => {
+		const { doc, c1, c2, aUid } = build();
+		const [early, late] = [1_500_000_000_000, 1_700_000_000_000];
+		updateRecordGeneral(doc, c1.id, { finishDate: late });
+		updateRecordGeneral(doc, c2.id, { startDate: early, finishDate: late + 1 });
+		const payloadWith = (settings: Partial<ProfileSettings>) => {
+			doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, ...settings });
+			return buildSubjectPayload(doc, aUid);
+		};
+
+		const real = payloadWith({ stripDates: true });
+		expect(real.datesStripped).toBeUndefined();
+		expect(JSON.stringify(real)).toContain(String(late));
+
+		const places = (p: ProfilePayload) =>
+			p.campaigns.map((c) => [c.id, c.startDate, c.finishDate]).sort();
+		const file = makeCompiledProfileFile(real.subject, real, '').profile as ProfilePayload;
+		const screen = payloadWith({ stripDates: true, stripPrivateToo: true });
+		for (const p of [file, screen]) {
+			expect(p.datesStripped).toBe(true);
+			expect(p.deckCareer.years).toEqual([]);
+			expect(places(p)).toEqual(
+				[
+					[c1.id, null, 2],
+					[c2.id, 1, 3]
+				].sort()
+			);
+			// No timestamp is left anywhere, and no deck keeps the number its site gave it.
+			expect(JSON.stringify(p)).not.toMatch(/[:[,]\d{10,}[,\]}]/);
+			expect(p.deckHistory.every((d) => /^deck-\d+$/.test(d.id))).toBe(true);
+		}
+		// Stripping what is already stripped changes nothing.
+		expect(makeCompiledProfileFile(screen.subject, screen, '').profile).toEqual({
+			...file,
+			settings: screen.settings
+		});
 	});
 });
 

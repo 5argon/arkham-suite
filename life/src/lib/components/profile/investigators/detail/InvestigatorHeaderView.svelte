@@ -5,7 +5,7 @@
 	import { investigatorName } from '$lib/campaign/decks/card-identity';
 	import { SKILL_STATS, statLine } from '$lib/campaign/decks/investigator-views';
 	import { winRate } from '$lib/campaign/decks/play-record';
-	import { formatFinishDate } from '$lib/campaign/utils/format-date';
+	import { profileDates } from '$lib/components/profile/_framework/profile-dates';
 	import type { InvestigatorCareer } from '$lib/profile/profile-types';
 	import {
 		InvestigatorPortrait,
@@ -27,6 +27,7 @@
 		campaigns: boolean;
 	} = $props();
 
+	const dates = profileDates();
 	const tone = $derived(classTone(career?.cls ?? card?.cardClass?.class1));
 	const skills = $derived(card ? statLine(card).filter((s) => SKILL_STATS.includes(s.stat)) : []);
 	const traits = $derived((card?.traits ?? []).filter(Boolean).join(' · '));
@@ -89,13 +90,13 @@
 							]
 						]}
 					/>
-					{#if career.firstPlayed != null}
+					{#if dates.shown && career.firstPlayed != null}
 						<WidgetNote>
 							{career.firstPlayed === career.lastPlayed
-								? m.investigators_header_played_on({ date: formatFinishDate(career.firstPlayed) })
+								? m.investigators_header_played_on({ date: dates.text(career.firstPlayed) })
 								: m.investigators_header_played_between({
-										first: formatFinishDate(career.firstPlayed),
-										last: formatFinishDate(career.lastPlayed)
+										first: dates.text(career.firstPlayed),
+										last: dates.text(career.lastPlayed)
 									})}
 						</WidgetNote>
 					{/if}

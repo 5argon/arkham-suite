@@ -5,6 +5,7 @@
 	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
 	import type { InvestigatorCareer } from '$lib/profile/profile-types';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
+	import { profileDates } from '$lib/components/profile/_framework/profile-dates';
 	import {
 		CappedList,
 		FinishDate,
@@ -50,6 +51,7 @@
 	);
 
 	const ctx = getProfileContext();
+	const dates = profileDates();
 	const number = `${widgetTableCell} text-right tabular-nums text-black dark:text-white`;
 </script>
 
@@ -82,7 +84,9 @@
 							]
 						: []),
 					{ label: m.investigators_col_xp(), align: 'right' },
-					{ label: m.investigators_col_last_played(), align: 'right' }
+					...(dates.shown
+						? [{ label: m.investigators_col_last_played(), align: 'right' as const }]
+						: [])
 				]}
 				rows={items}
 				key={(c) => c.code}
@@ -110,8 +114,11 @@
 						<td class="{number} align-middle font-semibold">{winRateText(c.record)}</td>
 					{/if}
 					<td class="{number} align-middle">{c.xp}</td>
-					<td class="{widgetTableCell} text-right align-middle"><FinishDate ms={c.lastPlayed} /></td
-					>
+					{#if dates.shown}
+						<td class="{widgetTableCell} text-right align-middle"
+							><FinishDate ms={c.lastPlayed} /></td
+						>
+					{/if}
 				{/snippet}
 			</WidgetTable>
 		{/snippet}

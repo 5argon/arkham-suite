@@ -672,7 +672,10 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		careers: scopedCareers(c.payload, scopeOf(c)),
 		campaigns: campaignsShown(c)
 	})),
-	investigatorYears: widget(InvestigatorYearsView, (c) => ({ years: c.payload.deckCareer.years })),
+	investigatorYears: {
+		...widget(InvestigatorYearsView, (c) => ({ years: c.payload.deckCareer.years })),
+		skip: (c) => c.payload.datesStripped === true
+	},
 	investigatorFates: widget(InvestigatorFatesView, (c) => ({
 		fates: investigatorFates(scopedCareers(c.payload, scopeOf(c)))
 	})),

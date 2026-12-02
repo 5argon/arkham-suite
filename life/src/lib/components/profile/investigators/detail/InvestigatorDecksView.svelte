@@ -17,6 +17,7 @@
 		WidgetTable,
 		widgetTableCell
 	} from '$lib/components/profile/_primitives';
+	import { profileDates } from '$lib/components/profile/_framework/profile-dates';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let {
@@ -31,6 +32,7 @@
 	} = $props();
 
 	const tip = new HoverTipState();
+	const dates = profileDates();
 
 	const listed = $derived(listing.listed);
 	/** Without names, the column is for whose deck it is and how it was built. */
@@ -58,7 +60,7 @@
 					{ label: m.investigators_col_ending(), align: 'right' }
 				]
 			: [
-					{ label: m.investigators_col_date() },
+					...(dates.shown ? [{ label: m.investigators_col_date() }] : []),
 					...(deckColumn ? [{ label: m.investigators_col_deck() }] : []),
 					{ label: m.investigators_col_upgrades(), align: 'right' },
 					{ label: m.investigators_col_xp(), align: 'right' }
@@ -68,31 +70,35 @@
 	>
 		{#snippet row(d)}
 			{@const outcome = d.outcome ? OUTCOME[d.outcome] : null}
-			<td class={widgetTableCell}>
-				{#if !campaigns}
-					<FinishDate ms={d.date} />
-				{:else if d.campaign}
-					<div class="flex items-start gap-2">
-						<CampaignBadge campaignCode={d.campaign.code} size="sm" />
-						<div class="min-w-0">
-							<p class="leading-snug font-medium text-black dark:text-white">
-								{playTitle(d.campaign.title, d.campaign.code)}
-							</p>
-							<p class="text-primary-500 text-xs">
-								{#if d.campaign.title}{campaignName(d.campaign.code)} ·{/if}
-								<FinishDate ms={d.date} />
-							</p>
+			{#if campaigns || dates.shown}
+				<td class={widgetTableCell}>
+					{#if !campaigns}
+						<FinishDate ms={d.date} />
+					{:else if d.campaign}
+						<div class="flex items-start gap-2">
+							<CampaignBadge campaignCode={d.campaign.code} size="sm" />
+							<div class="min-w-0">
+								<p class="leading-snug font-medium text-black dark:text-white">
+									{playTitle(d.campaign.title, d.campaign.code)}
+								</p>
+								<p class="text-primary-500 text-xs">
+									{#if d.campaign.title}{campaignName(d.campaign.code)}{dates.shown
+											? ' ·'
+											: ''}{/if}
+									<FinishDate ms={d.date} />
+								</p>
+							</div>
 						</div>
-					</div>
-				{:else}
-					<p class="text-primary-700 dark:text-primary-200 leading-snug">
-						{m.shared_deck_no_campaign()}
-					</p>
-					{#if d.date != null}
-						<p class="text-primary-500 text-xs"><FinishDate ms={d.date} /></p>
+					{:else}
+						<p class="text-primary-700 dark:text-primary-200 leading-snug">
+							{m.shared_deck_no_campaign()}
+						</p>
+						{#if dates.shown && d.date != null}
+							<p class="text-primary-500 text-xs"><FinishDate ms={d.date} /></p>
+						{/if}
 					{/if}
-				{/if}
-			</td>
+				</td>
+			{/if}
 			{#if deckColumn}
 				<td class="{widgetTableCell} text-primary-700 dark:text-primary-200">
 					<div class="flex items-start gap-2">

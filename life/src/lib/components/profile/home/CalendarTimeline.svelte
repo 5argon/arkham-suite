@@ -1,13 +1,16 @@
-<!-- @component Campaign plays by year from their finish (or start) dates, newest first, with each play's outcome. A play without a title is named by its campaign alone. -->
+<!-- @component Campaign plays by year from their finish (or start) dates, newest first, with each play's outcome; only in that order when dates are stripped. A play without a title is named by its campaign alone. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { campaignName, playTitle } from '$lib/database/record-names';
 	import type { CalendarEntry } from '$lib/profile/profile-types';
+	import { profileDates } from '$lib/components/profile/_framework/profile-dates';
 	import { CappedList, SectionLabel, WidgetEmpty } from '$lib/components/profile/_primitives';
 	import CampaignBadge from '$lib/components/campaign/CampaignBadge.svelte';
 	import { campaignPaletteStyle } from '$lib/components/campaign/campaign-identity';
 
 	let { calendar }: { calendar: CalendarEntry[] } = $props();
+
+	const dates = profileDates();
 
 	const monthDay = (e: CalendarEntry): string =>
 		e.date
@@ -19,10 +22,12 @@
 		[...calendar].sort((a, b) => (b.date ?? -Infinity) - (a.date ?? -Infinity))
 	);
 
+	/** Without dates to show, the dated plays are one group with no heading. */
 	function byYear(entries: CalendarEntry[]): [string, CalendarEntry[]][] {
 		const groups = new Map<string, CalendarEntry[]>();
 		for (const e of entries) {
-			const y = e.date ? String(new Date(e.date).getFullYear()) : m.home_calendar_undated();
+			const year = (ms: number) => (dates.shown ? String(new Date(ms).getFullYear()) : '');
+			const y = e.date ? year(e.date) : m.home_calendar_undated();
 			groups.set(y, [...(groups.get(y) ?? []), e]);
 		}
 		return [...groups.entries()];
@@ -42,7 +47,7 @@
 	<div class="space-y-4">
 		{#each byYear(entries) as [year, plays] (year)}
 			<div>
-				<SectionLabel variant="heading">{year}</SectionLabel>
+				{#if year}<SectionLabel variant="heading">{year}</SectionLabel>{/if}
 				<div
 					class="border-primary-200 dark:border-primary-700 divide-primary-100 dark:divide-primary-800 divide-y rounded border"
 				>
@@ -66,13 +71,17 @@
 										>{playTitle(e.title, e.campaignCode)}</span
 									>
 								</div>
-								<span
-									class="text-primary-400 shrink-0 pl-8.5 tabular-nums @md:order-1 @md:w-12 @md:pl-0"
-									>{monthDay(e)}</span
-								>
+								{#if dates.shown}
+									<span
+										class="text-primary-400 shrink-0 pl-8.5 tabular-nums @md:order-1 @md:w-12 @md:pl-0"
+										>{monthDay(e)}</span
+									>
+								{/if}
 								{#if e.title}
 									<span
-										class="min-w-0 flex-1 basis-0 truncate text-xs font-semibold @md:order-3 @md:flex-initial @md:basis-auto {style
+										class="{dates.shown
+											? ''
+											: 'pl-8.5 @md:pl-0'} min-w-0 flex-1 basis-0 truncate text-xs font-semibold @md:order-3 @md:flex-initial @md:basis-auto {style
 											? 'text-(--campaign-text-light) dark:text-(--campaign-text-dark)'
 											: 'text-primary-400'}"
 									>

@@ -12,17 +12,19 @@
 		widgetTableCell,
 		type WidgetTableColumn
 	} from '$lib/components/profile/_primitives';
+	import { profileDates } from '$lib/components/profile/_framework/profile-dates';
 	import ResolutionChips from '$lib/components/profile/campaigns/campaign/ResolutionChips.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let { stat, logOnly }: { stat: StandaloneArchiveStat | null; logOnly: boolean } = $props();
 
+	const dates = profileDates();
 	const campaignName = (family: string) => getCampaignLog(family)?.db.name ?? family;
 
 	const history = $derived(stat?.history ?? []);
 	const showTeam = $derived(!logOnly && history.some((h) => h.investigators.length > 0));
 	const columns = $derived<WidgetTableColumn[]>([
-		{ label: m.standalones_col_date() },
+		{ label: dates.shown ? m.standalones_col_date() : m.investigators_col_difficulty() },
 		{ label: m.standalones_col_ending() },
 		...(showTeam ? [{ label: m.standalones_col_team() }] : [])
 	]);

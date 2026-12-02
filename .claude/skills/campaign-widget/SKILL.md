@@ -239,13 +239,20 @@ These pages read decks, not logs. Their data is the deck career:
 - A decklist is optional: a deck recorded with only its investigator still counts as a deck. Widgets
   that read lists say how many lists they read and show `decks_no_lists` when there are none.
 
-## The player's own names
+## The player's own names and dates
 
-A campaign's title and a deck's name can be stripped from a profile (`stripNames`, always in the file
+A campaign's title and a deck's name can be stripped from a profile (`stripPayload`, always in the file
 maker, in private profiles when asked), so they are `string | null`. Show a title through
 `playTitle(title, code)`, and leave out a line that would repeat the campaign's name; a deck whose name
 is null goes by its investigator's card line (an unnamed deck's name is `''`). A new field holding such a
-name goes into `stripNames`; a test searches the file for leaks.
+name goes into `stripPayload`; a test searches the file for leaks.
+
+Dates can be stripped too. Every date field then holds its place in the order of them all (1 for the
+earliest), so sorting by it still works and showing it is wrong. Show a date through `FinishDate` or
+`profileDates()` (`dates.shown`, `dates.text(ms)`), and leave out a date column, or the separator before
+a date, when nothing is shown; a test keeps other date formatting out of `components/profile`. A widget
+that is nothing without dates skips on `payload.datesStripped`. A new date field uses one of the names
+in `DATE_FIELDS` (`strip-payload.ts`); a test searches the stripped profile for timestamps.
 
 ## Widget slugs
 

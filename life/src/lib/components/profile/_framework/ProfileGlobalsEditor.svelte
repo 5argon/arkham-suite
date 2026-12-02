@@ -78,6 +78,7 @@
 	let showPlayerCards = $state(untrack(() => !initialSettings.hidePlayerCards));
 	let stripCampaignNames = $state(untrack(() => initialSettings.stripCampaignNames ?? false));
 	let stripDeckNames = $state(untrack(() => initialSettings.stripDeckNames ?? false));
+	let stripDates = $state(untrack(() => initialSettings.stripDates ?? false));
 	let stripPrivateToo = $state(untrack(() => initialSettings.stripPrivateToo ?? false));
 	let combineReturnTo = $state(untrack(() => initialSettings.combineReturnTo ?? false));
 	let alwaysDefaultLayouts = $state(untrack(() => initialSettings.alwaysDefaultLayouts ?? false));
@@ -134,6 +135,7 @@
 			hidePlayerCards: !showPlayerCards,
 			stripCampaignNames,
 			stripDeckNames,
+			stripDates,
 			stripPrivateToo,
 			combineReturnTo,
 			alwaysDefaultLayouts
@@ -162,7 +164,7 @@
 	</div>
 </div>
 
-<!-- ── Names ───────────────────────────────────────────────────────────────── -->
+<!-- ── Names and dates ───────────────────────────────────────────────────────────────── -->
 <div class="mt-6">
 	<SectionSeparator title={m.framework_globals_names_title()} />
 	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_names_description()}</p>
@@ -179,7 +181,13 @@
 			bind:checked={stripDeckNames}
 			onChange={changed}
 		/>
-		{#if stripCampaignNames || stripDeckNames}
+		<Checkbox
+			small
+			label={m.framework_globals_strip_dates()}
+			bind:checked={stripDates}
+			onChange={changed}
+		/>
+		{#if stripCampaignNames || stripDeckNames || stripDates}
 			<Checkbox
 				small
 				label={m.framework_globals_strip_private_too()}

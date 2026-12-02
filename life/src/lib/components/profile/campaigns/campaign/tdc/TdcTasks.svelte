@@ -4,6 +4,7 @@
 	import { cardByCode } from '$lib/card-data';
 	import { TDC_TASKS, type CampaignTdc } from '$lib/campaign/campaigns/tdc';
 	import { tallyDetail } from '$lib/campaign/utils/difficulty';
+	import { profileDates } from '$lib/components/profile/_framework/profile-dates';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
 		CardLineList,
@@ -20,6 +21,7 @@
 
 	let { blob: tdc, ctx }: CampaignWidgetProps<CampaignTdc> = $props();
 
+	const dates = profileDates();
 	const t = $derived(tdc?.tasks);
 	const tiles = $derived<LitTile[]>(
 		TDC_TASKS.map(({ id, code }) => {
@@ -61,9 +63,10 @@
 				<CardLineList items={roster} align="right">
 					{#snippet trailing(a)}
 						{@const bearer = a.investigator ? cardByCode(a.investigator) : undefined}
-						{#if a.finishDate || bearer}
+						{@const dated = dates.shown && a.finishDate != null}
+						{#if dated || bearer}
 							<span class="inline-flex items-center justify-end gap-2">
-								{#if a.finishDate}<FinishDate ms={a.finishDate} />{/if}
+								{#if dated}<FinishDate ms={a.finishDate} />{/if}
 								{#if bearer}<CardStrip card={bearer} />{/if}
 							</span>
 						{/if}

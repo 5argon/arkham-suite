@@ -6,7 +6,7 @@
 	import type { RewardUnlock } from '$lib/campaign/rewards/rewards';
 	import { slugForFamily } from '$lib/campaign/profile/profile-slugs';
 	import type { DifficultyTier } from '$lib/campaign/profile/profile-settings';
-	import { formatFinishDate } from '$lib/campaign/utils/format-date';
+	import { profileDates } from '$lib/components/profile/_framework/profile-dates';
 	import { cardByCode } from '$lib/card-data';
 	import { campaignProduct } from '$lib/components/campaign/campaign-identity';
 	import { familyName, scenarioTitle } from '$lib/database/record-names';
@@ -19,6 +19,8 @@
 	} from '$lib/components/profile/_primitives';
 
 	let { rewards }: { rewards: RewardUnlock[] } = $props();
+
+	const dates = profileDates();
 
 	type Item = { card: Card; count: number; reward: RewardUnlock };
 	const items = $derived(
@@ -59,8 +61,8 @@
 			{#each t.reward.tiers as tier (tier.tier)}
 				<DifficultyCoin tier={tier.tier as DifficultyTier} {tip} />
 			{/each}
-			{#if t.reward.firstDate != null}
-				<span class="text-primary-500 tabular-nums">{formatFinishDate(t.reward.firstDate)}</span>
+			{#if dates.shown && t.reward.firstDate != null}
+				<span class="text-primary-500 tabular-nums">{dates.text(t.reward.firstDate)}</span>
 			{/if}
 		</div>
 	{/snippet}

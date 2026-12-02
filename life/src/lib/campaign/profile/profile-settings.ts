@@ -132,7 +132,9 @@ export interface ProfileSettings {
 	stripCampaignNames?: boolean;
 	/** Take their deck names out of it. */
 	stripDeckNames?: boolean;
-	/** Take those names out of the private profiles too. */
+	/** Take the dates out of it, keeping their order. */
+	stripDates?: boolean;
+	/** Take those out of the private profiles too. */
 	stripPrivateToo?: boolean;
 	/** Treat each Return-to box's plays as plays of its original campaign: one campaign everywhere,
 	 *  with the Return-to box's extra scenarios and endings joined in, and no Return-to pages. */
@@ -303,6 +305,7 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	hidePlayerCards: false,
 	stripCampaignNames: false,
 	stripDeckNames: false,
+	stripDates: false,
 	stripPrivateToo: false,
 	combineReturnTo: false,
 	alwaysDefaultLayouts: false
@@ -460,6 +463,7 @@ export function resolveProfileSettings(
 			(p as { campaignCategoriesOnly?: boolean }).campaignCategoriesOnly === true,
 		stripCampaignNames: p.stripCampaignNames === true,
 		stripDeckNames: p.stripDeckNames === true,
+		stripDates: p.stripDates === true,
 		stripPrivateToo: p.stripPrivateToo === true,
 		combineReturnTo: readCombineReturnTo(p),
 		alwaysDefaultLayouts: p.alwaysDefaultLayouts === true

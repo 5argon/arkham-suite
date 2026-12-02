@@ -22,7 +22,7 @@
 	import { trackedTierList } from '$lib/campaign/records/tracking';
 	import { difficultyLabel, tallyDetail } from '$lib/campaign/utils/difficulty';
 	import { capitalizeFirst } from '$lib/campaign/utils/entry-text';
-	import { formatFinishDate } from '$lib/campaign/utils/format-date';
+	import { profileDates } from '$lib/components/profile/_framework/profile-dates';
 	import CampaignSquare from '$lib/components/campaign/CampaignSquare.svelte';
 	import PlayerCount from '$lib/components/campaign/PlayerCount.svelte';
 	import { campaignCodeForFamily } from '$lib/components/campaign/campaign-identity';
@@ -114,12 +114,13 @@
 		].filter(Boolean);
 	}
 
+	const dates = profileDates();
 	const span = $derived(
-		summary.first === null
+		!dates.shown || summary.first === null
 			? ''
 			: summary.first === summary.latest
-				? formatFinishDate(summary.first)
-				: `${formatFinishDate(summary.first)} – ${formatFinishDate(summary.latest)}`
+				? dates.text(summary.first)
+				: `${dates.text(summary.first)} – ${dates.text(summary.latest)}`
 	);
 </script>
 
