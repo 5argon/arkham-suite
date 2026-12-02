@@ -6,7 +6,7 @@
 	import { ProfilePane } from '$lib/components/profile/_primitives';
 </script>
 
-<ProfilePane title={m.campaigns_index_page_title()} nav={campaignsNav}>
+<ProfilePane title={m.campaigns_index_page_title()} needs="campaigns" nav={campaignsNav}>
 	{#snippet children(data)}
 		<ProfileWidgets rows={data.settings.panes.campaignsHome} payload={data} />
 	{/snippet}

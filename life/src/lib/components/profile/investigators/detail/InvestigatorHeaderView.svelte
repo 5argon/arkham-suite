@@ -1,4 +1,4 @@
-<!-- @component An investigator's banner: portrait, name, stat line, and the subject's decks, record, XP and first and last play with them. -->
+<!-- @component An investigator's banner: portrait, name, stat line, and the subject's decks, record (while campaigns show), XP and first and last play with them. -->
 <script lang="ts">
 	import { safeMarkup } from '$lib/profile/markup';
 	import type { Card } from '@5argon/arkham-kohaku';
@@ -16,7 +16,16 @@
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	let { card, career }: { card: Card | null; career: InvestigatorCareer | null } = $props();
+	let {
+		card,
+		career,
+		campaigns
+	}: {
+		card: Card | null;
+		career: InvestigatorCareer | null;
+		/** Show what comes from campaign records (wins, endings); off while campaigns are hidden. */
+		campaigns: boolean;
+	} = $props();
 
 	const tone = $derived(classTone(career?.cls ?? card?.cardClass?.class1));
 	const skills = $derived(card ? statLine(card).filter((s) => SKILL_STATS.includes(s.stat)) : []);
@@ -63,14 +72,18 @@
 						rows={[
 							[
 								{ value: career.decks, label: m.investigators_decks_unit({ count: career.decks }) },
-								{
-									value: rate === null ? null : `${rate}%`,
-									label: m.investigators_career_won({
-										wins: career.record.wins.total,
-										plays: career.record.plays.total
-									}),
-									tally: career.record.wins
-								},
+								...(campaigns
+									? [
+											{
+												value: rate === null ? null : `${rate}%`,
+												label: m.investigators_career_won({
+													wins: career.record.wins.total,
+													plays: career.record.plays.total
+												}),
+												tally: career.record.wins
+											}
+										]
+									: []),
 								{ value: career.xp, label: m.investigators_career_xp() },
 								{ value: career.upgrades, label: m.investigators_career_upgrades() }
 							]

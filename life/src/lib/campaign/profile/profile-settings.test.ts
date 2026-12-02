@@ -5,6 +5,7 @@ import {
 	freshDefaultPanes,
 	pageLayouts,
 	resolveProfileSettings,
+	shows,
 	type ProfileRow
 } from './profile-settings';
 import {
@@ -12,6 +13,7 @@ import {
 	campaignDetailWidgetIds,
 	defaultCampaignLayout,
 	isFullWidth,
+	isHiddenWidget,
 	sharedWidgetsForPane
 } from './profile-widgets';
 import { DECK_PANES } from './widget-def';
@@ -305,6 +307,41 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		expect(isFullWidth('calendar')).toBe(false);
 		expect(isFullWidth('winLossRecord')).toBe(false);
 		expect(isFullWidth('bogus')).toBe(false);
+	});
+});
+
+describe('what the profile shows', () => {
+	it('reads the older campaign-categories-only setting as hiding the player cards', () => {
+		const old = resolveProfileSettings(JSON.stringify({ v: 5, campaignCategoriesOnly: true }));
+		expect(old).toMatchObject({ hidePlayerCards: true, hideCampaigns: false });
+		expect(resolveProfileSettings(null)).toMatchObject({
+			hidePlayerCards: false,
+			hideCampaigns: false
+		});
+	});
+
+	it('shows a page or widget only while what it needs shows', () => {
+		const set = (hideCampaigns: boolean, hidePlayerCards: boolean) => ({
+			hideCampaigns,
+			hidePlayerCards
+		});
+		const needs = ['campaigns', 'playerCards', 'both', 'either'] as const;
+		const row = (hc: boolean, hp: boolean) => needs.map((n) => shows(n, set(hc, hp)));
+		expect(row(false, false)).toEqual([true, true, true, true]);
+		expect(row(true, false)).toEqual([false, true, false, true]);
+		expect(row(false, true)).toEqual([true, false, false, true]);
+		expect(row(true, true)).toEqual([false, false, false, false]);
+		expect(isHiddenWidget('rewardsUnlocked', set(true, false))).toBe(true);
+		expect(isHiddenWidget('investigatorFates', set(true, false))).toBe(true);
+		expect(isHiddenWidget('investigatorUsage', set(true, false))).toBe(false);
+		expect(isHiddenWidget('investigatorUsage', set(false, true))).toBe(true);
+	});
+
+	it("each widget's needs match its page: campaigns off the deck pages, player cards on them", () => {
+		for (const w of WIDGET_CATALOGUE) {
+			const deck = DECK_PANES.some((p) => p === w.primaryPane);
+			expect(deck ? ['playerCards', 'both'] : ['campaigns'], w.id).toContain(w.needs);
+		}
 	});
 });
 

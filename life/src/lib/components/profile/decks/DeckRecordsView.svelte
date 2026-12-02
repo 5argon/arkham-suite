@@ -1,4 +1,4 @@
-<!-- @component The standout decks: most XP spent, most upgrades, the largest and the smallest list. -->
+<!-- @component The standout decks: most XP spent, most upgrades, the largest and the smallest list, each under its campaign while campaigns show. -->
 <script lang="ts">
 	import { cardByCode } from '$lib/card-data';
 	import type { DeckRecordLine } from '$lib/campaign/decks/deck-views';
@@ -14,7 +14,14 @@
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	let { lines }: { lines: DeckRecordLine[] } = $props();
+	let {
+		lines,
+		campaigns
+	}: {
+		lines: DeckRecordLine[];
+		/** Show what comes from campaign records (wins, endings); off while campaigns are hidden. */
+		campaigns: boolean;
+	} = $props();
 
 	const ctx = getProfileContext();
 </script>
@@ -35,7 +42,12 @@
 						{cardByCode(d.investigator)?.name ?? d.investigator}
 					</a>
 					<p class="text-primary-500 truncate text-xs">
-						{[d.name, d.campaign?.title ?? (d.free ? m.shared_deck_no_campaign() : null)]
+						{[
+							d.name,
+							campaigns
+								? (d.campaign?.title ?? (d.free ? m.shared_deck_no_campaign() : null))
+								: null
+						]
 							.filter(Boolean)
 							.join(' · ')}
 					</p>

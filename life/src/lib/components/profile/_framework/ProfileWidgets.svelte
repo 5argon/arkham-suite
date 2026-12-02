@@ -1,7 +1,7 @@
 <!-- @component Renders a pane's widget rows; a split row sits side by side when there is room. -->
 <script lang="ts">
 	import type { ProfileRow, WidgetSlot } from '$lib/campaign/profile/profile-settings';
-	import { WIDGET_BY_ID, isDeckCategoryWidget } from '$lib/campaign/profile/profile-widgets';
+	import { WIDGET_BY_ID, isHiddenWidget } from '$lib/campaign/profile/profile-widgets';
 	import type { WidgetDef } from '$lib/campaign/profile/widget-def';
 	import type { ProfilePayload } from '$lib/profile/profile-types';
 	import { standaloneKey } from '$lib/campaign/standalones/define';
@@ -54,12 +54,12 @@
 			: null
 	);
 
-	/** Leaves out a widget whose renderer skips this page and, under "Campaign categories only",
-	 *  the deck-derived widgets; a split row that loses one half becomes full, an empty one goes. */
+	/** Leaves out a widget whose renderer skips this page and one the profile's settings hide; a
+	 *  split row that loses one half becomes full, an empty one goes. */
 	const visibleRows = $derived.by((): ProfileRow[] => {
 		const keep = (slot: WidgetSlot | null): WidgetSlot | null => {
 			if (!slot) return null;
-			if (settings.campaignCategoriesOnly && isDeckCategoryWidget(slot.id)) return null;
+			if (isHiddenWidget(slot.id, settings)) return null;
 			const def = WIDGET_BY_ID[slot.id];
 			const skip = WIDGET_RENDERERS[slot.id]?.skip;
 			return def && skip?.(context(slot, def)) ? null : slot;

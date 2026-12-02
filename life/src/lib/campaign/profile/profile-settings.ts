@@ -20,6 +20,31 @@ export type DifficultyTier = 'easy' | 'standard' | 'hard' | 'expert';
 export const ALL_TIERS: readonly DifficultyTier[] = ['easy', 'standard', 'hard', 'expert'];
 
 export type CampaignGroup = 'chapterOne' | 'chapterOneReturnTo' | 'chapterTwo';
+
+/** What a widget or page is read from, for the settings that hide either: `campaigns` (campaign
+ *  records), `playerCards` (decks), or `both`, hidden when either is. A page can also need
+ *  `either`, hidden only when both are. */
+export type Needs = 'campaigns' | 'playerCards' | 'both';
+export type PageNeeds = Needs | 'either';
+
+/** Whether the profile's settings show what a widget or page needs. */
+export function shows(
+	needs: PageNeeds,
+	settings: Pick<ProfileSettings, 'hideCampaigns' | 'hidePlayerCards'>
+): boolean {
+	const campaigns = !settings.hideCampaigns;
+	const playerCards = !settings.hidePlayerCards;
+	switch (needs) {
+		case 'campaigns':
+			return campaigns;
+		case 'playerCards':
+			return playerCards;
+		case 'both':
+			return campaigns && playerCards;
+		case 'either':
+			return campaigns || playerCards;
+	}
+}
 export const ALL_CAMPAIGN_GROUPS: readonly CampaignGroup[] = [
 	'chapterOne',
 	'chapterOneReturnTo',
@@ -96,8 +121,11 @@ export interface ProfileSettings {
 	logOnly?: boolean;
 	/** Log-only mode for one campaign, by slug. */
 	campaignLogOnly?: Record<string, boolean>;
-	/** Hide the deck-derived Cards and Investigators categories. */
-	campaignCategoriesOnly?: boolean;
+	/** Hide the campaigns: the Campaigns and Standalones pages, every widget read from campaign
+	 *  records, and the records on the Player Cards and Investigators pages. */
+	hideCampaigns?: boolean;
+	/** Hide the Player Cards and Investigators pages and their widgets, which are read from decks. */
+	hidePlayerCards?: boolean;
 	/** Treat each Return-to box's plays as plays of its original campaign: one campaign everywhere,
 	 *  with the Return-to box's extra scenarios and endings joined in, and no Return-to pages. */
 	combineReturnTo?: boolean;
@@ -217,7 +245,8 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	standalones: {},
 	logOnly: false,
 	campaignLogOnly: {},
-	campaignCategoriesOnly: false,
+	hideCampaigns: false,
+	hidePlayerCards: false,
 	combineReturnTo: false,
 	alwaysDefaultLayouts: false
 };
@@ -366,7 +395,11 @@ export function resolveProfileSettings(
 			p.defaultArchiveDisplayInProfile === 'hidden' ? 'hidden' : 'visible',
 		logOnly: p.logOnly === true,
 		campaignLogOnly: normalizeCampaignLogOnly(p.campaignLogOnly),
-		campaignCategoriesOnly: p.campaignCategoriesOnly === true,
+		hideCampaigns: p.hideCampaigns === true,
+		// `campaignCategoriesOnly` is the older name of the same setting.
+		hidePlayerCards:
+			p.hidePlayerCards === true ||
+			(p as { campaignCategoriesOnly?: boolean }).campaignCategoriesOnly === true,
 		combineReturnTo: readCombineReturnTo(p),
 		alwaysDefaultLayouts: p.alwaysDefaultLayouts === true
 	};

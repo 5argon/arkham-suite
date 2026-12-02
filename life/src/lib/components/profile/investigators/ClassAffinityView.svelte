@@ -1,4 +1,4 @@
-<!-- @component How far the subject has gone with each class: the main class as a banner, the others as cards. Each shows its decks, the investigators played out of the class's roster, the class's cards used, and the campaigns won. -->
+<!-- @component How far the subject has gone with each class: the main class as a banner, the others as cards. Each shows its decks, the investigators played out of the class's roster, the class's cards used, and the campaigns won (while campaigns show). -->
 <script lang="ts">
 	import type { ClassAffinity } from '$lib/campaign/decks/investigator-views';
 	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
@@ -16,12 +16,15 @@
 
 	let {
 		classes,
-		lead = true
+		lead = true,
+		campaigns
 	}: {
 		/** Most decks first. */
 		classes: ClassAffinity[];
 		/** Label the first class as the main one; off on a class's own page. */
 		lead?: boolean;
+		/** Show what comes from campaign records (wins, endings); off while campaigns are hidden. */
+		campaigns: boolean;
 	} = $props();
 
 	const ctx = getProfileContext();
@@ -49,15 +52,19 @@
 			text: `${c.cardsPlayed}/${c.cardsOwned}`,
 			tone: c.cls
 		},
-		{
-			id: 'won',
-			label: m.investigators_affinity_won(),
-			value: c.record.wins.total,
-			max: Math.max(1, c.record.plays.total),
-			text: `${c.record.wins.total}/${c.record.plays.total}`,
-			detail: recordText(c.record),
-			tone: c.cls
-		}
+		...(campaigns
+			? [
+					{
+						id: 'won',
+						label: m.investigators_affinity_won(),
+						value: c.record.wins.total,
+						max: Math.max(1, c.record.plays.total),
+						text: `${c.record.wins.total}/${c.record.plays.total}`,
+						detail: recordText(c.record),
+						tone: c.cls
+					}
+				]
+			: [])
 	];
 </script>
 

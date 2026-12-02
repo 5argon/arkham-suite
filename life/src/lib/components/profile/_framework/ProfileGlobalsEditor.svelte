@@ -74,9 +74,8 @@
 		untrack(() => new Set<Product>(initialSettings.ownedProducts ?? ALL_PRODUCTS))
 	);
 	let logOnly = $state(untrack(() => initialSettings.logOnly ?? false));
-	let campaignCategoriesOnly = $state(
-		untrack(() => initialSettings.campaignCategoriesOnly ?? false)
-	);
+	let showCampaigns = $state(untrack(() => !initialSettings.hideCampaigns));
+	let showPlayerCards = $state(untrack(() => !initialSettings.hidePlayerCards));
 	let combineReturnTo = $state(untrack(() => initialSettings.combineReturnTo ?? false));
 	let alwaysDefaultLayouts = $state(untrack(() => initialSettings.alwaysDefaultLayouts ?? false));
 
@@ -128,7 +127,8 @@
 			hideUntrackedDifficultyAchievements: hideExpert,
 			defaultArchiveDisplayInProfile: hideArchivesByDefault ? 'hidden' : 'visible',
 			logOnly,
-			campaignCategoriesOnly,
+			hideCampaigns: !showCampaigns,
+			hidePlayerCards: !showPlayerCards,
 			combineReturnTo,
 			alwaysDefaultLayouts
 		};
@@ -136,8 +136,28 @@
 	}
 </script>
 
-<!-- ── Default tracked difficulty tiers ───────────────────────────────────── -->
+<!-- ── What the profile shows ─────────────────────────────────────────────── -->
 <div>
+	<SectionSeparator title={m.framework_globals_shows_title()} />
+	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_shows_description()}</p>
+	<div class="flex flex-col items-start gap-2">
+		<Checkbox
+			small
+			label={m.framework_globals_shows_campaigns()}
+			bind:checked={showCampaigns}
+			onChange={changed}
+		/>
+		<Checkbox
+			small
+			label={m.framework_globals_shows_player_cards()}
+			bind:checked={showPlayerCards}
+			onChange={changed}
+		/>
+	</div>
+</div>
+
+<!-- ── Default tracked difficulty tiers ───────────────────────────────────── -->
+<div class="mt-6">
 	<SectionSeparator title={m.framework_globals_tiers_title()} />
 	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_tiers_description()}</p>
 	<div class="flex flex-wrap gap-4">
@@ -207,20 +227,12 @@
 <div class="mt-6">
 	<SectionSeparator title={m.framework_globals_log_only_title()} />
 	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_log_only_description()}</p>
-	<div class="flex flex-col items-start gap-2">
-		<Checkbox
-			small
-			label={m.framework_globals_log_only_toggle()}
-			bind:checked={logOnly}
-			onChange={changed}
-		/>
-		<Checkbox
-			small
-			label={m.framework_globals_campaign_only_toggle()}
-			bind:checked={campaignCategoriesOnly}
-			onChange={changed}
-		/>
-	</div>
+	<Checkbox
+		small
+		label={m.framework_globals_log_only_toggle()}
+		bind:checked={logOnly}
+		onChange={changed}
+	/>
 </div>
 
 <!-- ── Page layouts ───────────────────────────────────────────────────────── -->

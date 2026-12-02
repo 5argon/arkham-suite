@@ -1,6 +1,6 @@
 import { scenarioName } from '$lib/campaign/records/campaign-log-source';
 import type { PlayerCardType } from '$lib/campaign/decks/card-identity';
-import type { PaneId, ProfileRow, SharedPaneId } from './profile-settings';
+import type { Needs, PaneId, ProfileRow, SharedPaneId } from './profile-settings';
 
 /** An option the layout editor offers for a placed widget, stored in the slot's `config`. */
 export type WidgetConfigOption =
@@ -36,6 +36,10 @@ export interface WidgetDef {
 	/** Needs data beyond the campaign log: `full` shows a placeholder in log-only mode, `partial`
 	 *  hides some sections and gains an "Ignore non-log data" toggle. */
 	nonLog?: 'full' | 'partial';
+	/** What it is read from; the profile's settings hide it when that is hidden. A widget of the
+	 *  deck pages that also shows a few things from campaign records (wins, endings) needs
+	 *  `playerCards`, and its view takes a `campaigns` prop to drop them. */
+	needs: Needs;
 	config?: WidgetConfigOption[];
 }
 
@@ -62,7 +66,10 @@ export const split = (left: string | null, right: string | null): ProfileRow => 
 	right: right ? { id: right } : null
 });
 
-type CampaignWidgetInput = Omit<WidgetDef, 'label' | 'panes' | 'primaryPane' | 'campaign'> & {
+type CampaignWidgetInput = Omit<
+	WidgetDef,
+	'label' | 'panes' | 'primaryPane' | 'campaign' | 'needs'
+> & {
 	/** Defaults to the scenario's campaign-data name. */
 	label?: () => string;
 };
@@ -88,12 +95,17 @@ export function campaignWidgets(
 			label: w.label ?? (() => (w.scenario ? scenarioName(slug, w.scenario) : '')),
 			panes: ['campaignDetail'],
 			primaryPane: 'campaignDetail',
-			campaign: slug
+			campaign: slug,
+			// A campaign's page is its records.
+			needs: 'campaigns' as const
 		}))
 	};
 }
 
-type StandaloneWidgetInput = Omit<WidgetDef, 'panes' | 'primaryPane' | 'campaign' | 'standalone'>;
+type StandaloneWidgetInput = Omit<
+	WidgetDef,
+	'panes' | 'primaryPane' | 'campaign' | 'standalone' | 'needs'
+>;
 
 export interface StandaloneWidgetModule {
 	key: string;
@@ -115,7 +127,9 @@ export function standaloneWidgets(
 			...w,
 			panes: ['standaloneDetail'],
 			primaryPane: 'standaloneDetail',
-			standalone: key
+			standalone: key,
+			// A standalone's page is its records.
+			needs: 'campaigns' as const
 		}))
 	};
 }

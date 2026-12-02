@@ -1,8 +1,7 @@
 /** The widget catalogue: the shared widgets plus every campaign's own. */
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
-import type { PaneId, ProfileRow } from './profile-settings';
+import { shows, type PaneId, type ProfileRow, type ProfileSettings } from './profile-settings';
 import {
-	DECK_PANES,
 	full,
 	type CampaignWidgetModule,
 	type StandaloneWidgetModule,
@@ -70,13 +69,13 @@ export function isFullWidth(id: string): boolean {
 	return !!WIDGET_BY_ID[id]?.fullWidth;
 }
 
-const DECK_CATEGORY_PANES = new Set<PaneId>(DECK_PANES);
-
-/** Belongs to the deck-derived Cards / Investigators categories, which "campaign categories only"
- *  hides wherever the widget is placed. */
-export function isDeckCategoryWidget(id: string): boolean {
-	const pane = WIDGET_BY_ID[id]?.primaryPane;
-	return !!pane && DECK_CATEGORY_PANES.has(pane);
+/** Whether the profile's settings hide a widget wherever it is placed: what it needs is hidden. */
+export function isHiddenWidget(
+	id: string,
+	settings: Pick<ProfileSettings, 'hideCampaigns' | 'hidePlayerCards'>
+): boolean {
+	const def = WIDGET_BY_ID[id];
+	return !!def && !shows(def.needs, settings);
 }
 
 export function sharedWidgetsForPane(pane: PaneId): WidgetDef[] {

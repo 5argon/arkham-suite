@@ -19,7 +19,7 @@
 {#if sub}
 	<ProfilePane
 		title={m.cards_subpage_title({ name: sub.name() })}
-		deckDerived
+		needs="playerCards"
 		nav={(_, base) => cardsNav(base)}
 	>
 		{#snippet children(data)}

@@ -14,7 +14,7 @@
 	title={m.investigators_class_title({
 		className: cardClass ? classDisplayName(cardClass) : m.investigators_class_fallback_name()
 	})}
-	deckDerived
+	needs="playerCards"
 	unknown={cardClass ? null : m.investigators_class_unknown()}
 	nav={(_, base) => investigatorsNav(base)}
 >

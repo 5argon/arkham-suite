@@ -1,4 +1,4 @@
-<!-- @component Every deck the subject played with an investigator: campaign, date, difficulty, upgrades, XP and how it ended. -->
+<!-- @component Every deck the subject played with an investigator: campaign, date, difficulty, upgrades, XP and how it ended; only the date, upgrades and XP while the profile hides campaigns. -->
 <script lang="ts">
 	import PlayerCount from '$lib/components/campaign/PlayerCount.svelte';
 	import { campaignName } from '$lib/database/record-names';
@@ -16,11 +16,14 @@
 	import * as m from '$lib/paraglide/messages.js';
 
 	let {
-		listing
+		listing,
+		campaigns
 	}: {
 		/** A deck of a campaign that is not listed on the profile stays out of the list, not out of
 		 *  the sums. A free deck is listed without a campaign. */
 		listing: DeckListing;
+		/** Show what comes from campaign records (wins, endings); off while campaigns are hidden. */
+		campaigns: boolean;
 	} = $props();
 
 	const listed = $derived(listing.listed);
@@ -35,21 +38,30 @@
 
 {#if listed.length}
 	<WidgetTable
-		columns={[
-			{ label: m.investigators_col_campaign() },
-			{ label: m.investigators_col_deck() },
-			{ label: m.investigators_col_difficulty() },
-			{ label: m.investigators_col_upgrades(), align: 'right' },
-			{ label: m.investigators_col_xp(), align: 'right' },
-			{ label: m.investigators_col_ending(), align: 'right' }
-		]}
+		columns={campaigns
+			? [
+					{ label: m.investigators_col_campaign() },
+					{ label: m.investigators_col_deck() },
+					{ label: m.investigators_col_difficulty() },
+					{ label: m.investigators_col_upgrades(), align: 'right' },
+					{ label: m.investigators_col_xp(), align: 'right' },
+					{ label: m.investigators_col_ending(), align: 'right' }
+				]
+			: [
+					{ label: m.investigators_col_date() },
+					{ label: m.investigators_col_deck() },
+					{ label: m.investigators_col_upgrades(), align: 'right' },
+					{ label: m.investigators_col_xp(), align: 'right' }
+				]}
 		rows={listed}
 		key={(d) => d.id}
 	>
 		{#snippet row(d)}
 			{@const outcome = d.outcome ? OUTCOME[d.outcome] : null}
 			<td class={widgetTableCell}>
-				{#if d.campaign}
+				{#if !campaigns}
+					<FinishDate ms={d.date} />
+				{:else if d.campaign}
 					<div class="flex items-start gap-2">
 						<CampaignBadge campaignCode={d.campaign.code} size="sm" />
 						<div class="min-w-0">
@@ -79,40 +91,44 @@
 					<span class="text-primary-500 text-xs">· {deckOptionsLabel(d.options)}</span>
 				{/if}
 			</td>
-			<td class="{widgetTableCell} text-primary-700 dark:text-primary-200 whitespace-nowrap">
-				{d.campaign ? difficultyAbbr(d.campaign.difficulty) : '—'}
-				{#if d.campaign?.playerCount}
-					<span class="text-primary-500 inline-flex items-center gap-1 text-xs"
-						>· <PlayerCount
-							players={d.campaign.playerCount}
-							multiHanded={d.campaign.multiHanded}
-						/></span
-					>
-				{/if}
-			</td>
-			<td class={number}>{d.totals.lists ? d.upgrades : '—'}</td>
-			<td class={number}>{d.totals.lists ? d.xp : '—'}</td>
-			<td class="{widgetTableCell} text-right whitespace-nowrap">
-				<span class="inline-flex items-center gap-1.5">
-					{#if d.fate}
-						<span class="text-primary-500 text-xs"
-							>{m.investigators_deck_fate({ fate: d.fate })}</span
+			{#if campaigns}
+				<td class="{widgetTableCell} text-primary-700 dark:text-primary-200 whitespace-nowrap">
+					{d.campaign ? difficultyAbbr(d.campaign.difficulty) : '—'}
+					{#if d.campaign?.playerCount}
+						<span class="text-primary-500 inline-flex items-center gap-1 text-xs"
+							>· <PlayerCount
+								players={d.campaign.playerCount}
+								multiHanded={d.campaign.multiHanded}
+							/></span
 						>
 					{/if}
-					<OutcomeFace
-						kind={outcome?.kind ?? null}
-						label={outcome ? outcome.label() : m.investigators_outcome_none()}
-					/>
-				</span>
-			</td>
+				</td>
+			{/if}
+			<td class={number}>{d.totals.lists ? d.upgrades : '—'}</td>
+			<td class={number}>{d.totals.lists ? d.xp : '—'}</td>
+			{#if campaigns}
+				<td class="{widgetTableCell} text-right whitespace-nowrap">
+					<span class="inline-flex items-center gap-1.5">
+						{#if d.fate}
+							<span class="text-primary-500 text-xs"
+								>{m.investigators_deck_fate({ fate: d.fate })}</span
+							>
+						{/if}
+						<OutcomeFace
+							kind={outcome?.kind ?? null}
+							label={outcome ? outcome.label() : m.investigators_outcome_none()}
+						/>
+					</span>
+				</td>
+			{/if}
 		{/snippet}
 	</WidgetTable>
 {:else}
 	<WidgetEmpty>{m.investigators_empty()}</WidgetEmpty>
 {/if}
-{#if listing.hidden > 0}
+{#if campaigns && listing.hidden > 0}
 	<WidgetNote>{m.investigators_decks_hidden({ count: listing.hidden })}</WidgetNote>
 {/if}
-{#if listing.standalone > 0}
+{#if campaigns && listing.standalone > 0}
 	<WidgetNote>{m.investigators_decks_standalone({ count: listing.standalone })}</WidgetNote>
 {/if}

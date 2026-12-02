@@ -1,4 +1,4 @@
-<!-- @component The most-played investigators as cards: portrait, decks, record and XP, each linking to the investigator's page. -->
+<!-- @component The most-played investigators as cards: portrait, decks, record (while campaigns show) and XP, each linking to the investigator's page. -->
 <script lang="ts">
 	import { getCardImagePath } from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
@@ -9,7 +9,16 @@
 	import { BIG_NUMBER, PANEL, WidgetEmpty, classTone } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	let { careers, count }: { careers: InvestigatorCareer[]; count: number } = $props();
+	let {
+		careers,
+		count,
+		campaigns
+	}: {
+		careers: InvestigatorCareer[];
+		count: number;
+		/** Show what comes from campaign records (wins, endings); off while campaigns are hidden. */
+		campaigns: boolean;
+	} = $props();
 
 	const ctx = getProfileContext();
 	const top = $derived(careers.slice(0, count));
@@ -43,7 +52,7 @@
 							<p class="{tone.text} truncate leading-tight font-semibold">{card?.name ?? c.code}</p>
 							<p class="text-primary-500 truncate text-xs">{card?.subname ?? ''}</p>
 						</div>
-						<dl class="mt-auto grid grid-cols-3 gap-1 text-center">
+						<dl class="mt-auto grid {campaigns ? 'grid-cols-3' : 'grid-cols-2'} gap-1 text-center">
 							<div>
 								<dd class={BIG_NUMBER.sm}>
 									{c.decks}
@@ -52,12 +61,14 @@
 									{m.investigators_decks_unit({ count: c.decks })}
 								</dt>
 							</div>
-							<div>
-								<dd class={BIG_NUMBER.sm}>
-									{winRateText(c.record)}
-								</dd>
-								<dt class="text-primary-500 mt-0.5 text-[0.65rem]">{recordText(c.record)}</dt>
-							</div>
+							{#if campaigns}
+								<div>
+									<dd class={BIG_NUMBER.sm}>
+										{winRateText(c.record)}
+									</dd>
+									<dt class="text-primary-500 mt-0.5 text-[0.65rem]">{recordText(c.record)}</dt>
+								</div>
+							{/if}
 							<div>
 								<dd class={BIG_NUMBER.sm}>
 									{c.xp}

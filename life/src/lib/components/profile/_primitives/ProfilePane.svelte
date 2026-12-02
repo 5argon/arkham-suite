@@ -1,9 +1,10 @@
-<!-- @component A profile page body: the navigation band, then once the payload is ready the page (or the notice that replaces it), then a way back to the top. -->
+<!-- @component A profile page body: the navigation band, then once the payload is ready the page (or the notice that replaces it while the profile's settings hide what it needs), then a way back to the top. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { page } from '$app/state';
 	import { BorderedContainer, Button, FaIconType, HelpParagraph } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
+	import { shows, type PageNeeds } from '$lib/campaign/profile/profile-settings';
 	import type { ProfilePayload } from '$lib/profile/profile-types';
 	import ProfileNavBand from '../_framework/ProfileNavBand.svelte';
 	import { getProfileContext } from '../_framework/profile-context';
@@ -12,14 +13,14 @@
 
 	let {
 		title,
-		deckDerived = false,
+		needs,
 		unknown = null,
 		nav,
 		children
 	}: {
 		title: string;
-		/** Replaced by a notice when the profile shows campaign categories only. */
-		deckDerived?: boolean;
+		/** What the page is read from; a notice replaces it while the profile's settings hide that. */
+		needs: PageNeeds;
 		/** Shown instead of the page, e.g. for a slug that resolves to nothing. */
 		unknown?: string | null;
 		/** The pages one step away, shown in the navigation band. */
@@ -29,7 +30,16 @@
 	} = $props();
 
 	const ctx = getProfileContext();
-	const hidden = $derived(!!ctx.payload?.settings.campaignCategoriesOnly && deckDerived);
+	/** Why the page is hidden, or null while it shows. */
+	const hiddenText = $derived.by((): string | null => {
+		const settings = ctx.payload?.settings;
+		if (!settings || shows(needs, settings)) return null;
+		if (needs === 'either') return m.framework_everything_hidden();
+		return settings.hidePlayerCards && needs !== 'campaigns'
+			? m.framework_player_cards_hidden()
+			: m.framework_campaigns_hidden();
+	});
+	const hidden = $derived(hiddenText !== null);
 </script>
 
 <svelte:head><title>{title}</title></svelte:head>
@@ -42,8 +52,8 @@
 		groups={hidden || unknown ? [] : (nav?.(ctx.payload, ctx.base) ?? [])}
 		current={page.url.pathname}
 	/>
-	{#if hidden}
-		<CategoryHiddenNotice />
+	{#if hiddenText !== null}
+		<CategoryHiddenNotice text={hiddenText} />
 	{:else if unknown}
 		<BorderedContainer
 			><div class="p-8"><HelpParagraph>{unknown}</HelpParagraph></div></BorderedContainer

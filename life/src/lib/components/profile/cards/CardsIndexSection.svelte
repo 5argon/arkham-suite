@@ -6,7 +6,7 @@
 	import * as m from '$lib/paraglide/messages.js';
 </script>
 
-<ProfilePane title={m.cards_index_title()} deckDerived nav={(_, base) => cardsNav(base)}>
+<ProfilePane title={m.cards_index_title()} needs="playerCards" nav={(_, base) => cardsNav(base)}>
 	{#snippet children(data)}
 		<ProfileWidgets rows={data.settings.panes.cardsHome} payload={data} />
 	{/snippet}

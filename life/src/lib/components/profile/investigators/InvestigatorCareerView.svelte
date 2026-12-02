@@ -1,4 +1,4 @@
-<!-- @component The headline numbers of a set of decks: investigators played, decks, campaigns won, XP, and the split by class. -->
+<!-- @component The headline numbers of a set of decks: investigators played, decks, campaigns won (while campaigns show), XP, and the split by class. -->
 <script lang="ts">
 	import { winRate } from '$lib/campaign/decks/play-record';
 	import type { ClassCareer, DeckSums } from '$lib/profile/profile-types';
@@ -15,7 +15,8 @@
 		sums,
 		played,
 		roster,
-		classes = null
+		classes = null,
+		campaigns
 	}: {
 		sums: DeckSums;
 		/** Distinct investigators played. */
@@ -24,6 +25,8 @@
 		roster: number;
 		/** The split by class; null on a class's own page. */
 		classes?: ClassCareer[] | null;
+		/** Show what comes from campaign records (wins, endings); off while campaigns are hidden. */
+		campaigns: boolean;
 	} = $props();
 
 	const ctx = getProfileContext();
@@ -37,14 +40,18 @@
 				[
 					{ value: `${played}/${roster}`, label: m.investigators_career_played() },
 					{ value: sums.decks, label: m.investigators_career_decks() },
-					{
-						value: rate === null ? null : `${rate}%`,
-						label: m.investigators_career_won({
-							wins: sums.record.wins.total,
-							plays: sums.record.plays.total
-						}),
-						tally: sums.record.wins
-					},
+					...(campaigns
+						? [
+								{
+									value: rate === null ? null : `${rate}%`,
+									label: m.investigators_career_won({
+										wins: sums.record.wins.total,
+										plays: sums.record.plays.total
+									}),
+									tally: sums.record.wins
+								}
+							]
+						: []),
 					{ value: sums.xp, label: m.investigators_career_xp() },
 					{ value: sums.upgrades, label: m.investigators_career_upgrades() }
 				]

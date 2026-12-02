@@ -8,7 +8,7 @@
 
 <ProfilePane
 	title={m.investigators_index_title()}
-	deckDerived
+	needs="playerCards"
 	nav={(_, base) => investigatorsNav(base)}
 >
 	{#snippet children(data)}

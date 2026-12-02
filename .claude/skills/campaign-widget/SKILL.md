@@ -232,6 +232,20 @@ inputs or decks): `'full'` makes the framework render a placeholder in log-only 
 means the widget hides its non-log parts when `ctx.logOnly` (e.g. `nonLog` stat groups). Audited
 campaigns are listed in `profile-widgets.test.ts`.
 
+## Campaigns and player cards settings
+
+A profile can hide its campaigns, its player cards (Player Cards and Investigators), or both
+(`hideCampaigns`, `hidePlayerCards`). Every widget definition declares what it is read from in its
+required `needs`: `'campaigns'`, `'playerCards'` or `'both'` (hidden when either is). A shared
+widget passes it as `def()`'s third argument; a campaign's or standalone's own widgets get
+`'campaigns'` from `campaignWidgets` / `standaloneWidgets`. Every page passes `needs` to
+`ProfilePane` (the home page needs `'either'`), and `shows(needs, settings)` decides. A test holds
+each widget's `needs` to its page: campaigns off the deck pages, player cards on them.
+
+A deck-page widget that also shows a few things from campaign records (wins, record, endings,
+campaign names) still needs `'playerCards'`, and its view takes a required `campaigns` prop that
+drops those parts; its renderer passes `campaignsShown(c)`.
+
 ## Conventions
 
 - Never label a number with a raw campaign-log sentence. Give each logged fork a short label and a

@@ -23,6 +23,7 @@
 
 <ProfilePane
 	title="{resolved?.name ?? m.campaign_detail_head_fallback()} – arkham.life"
+	needs="campaigns"
 	unknown={resolved ? null : m.campaign_detail_not_played()}
 	nav={campaignsNav}
 >

@@ -7,7 +7,12 @@ import {
 	resolveInvestigatorSlug,
 	slugForFamily
 } from '$lib/campaign/profile/profile-slugs';
-import { ALL_CAMPAIGN_GROUPS, type CampaignGroup } from '$lib/campaign/profile/profile-settings';
+import {
+	ALL_CAMPAIGN_GROUPS,
+	shows,
+	type CampaignGroup,
+	type Needs
+} from '$lib/campaign/profile/profile-settings';
 import { campaignGroupOf } from '$lib/campaign/utils/campaign-group';
 import { resolveCardSubpageSlug } from '$lib/campaign/profile/profile-card-subpages';
 import { campaignName } from '$lib/database/record-names';
@@ -77,31 +82,46 @@ export function profileCrumbs(pathname: string, base: string, payload: ProfilePa
 	return out;
 }
 
-/** The profile's sections, from its home page. */
+/** The profile's sections, from its home page: those the profile's settings show. */
 export function homeNav(data: ProfilePayload, base: string): NavGroup[] {
-	const links: NavLink[] = [
+	const sections: { needs: Needs; link: NavLink; when?: boolean }[] = [
 		{
-			label: m.home_nav_campaigns_label(),
-			href: `${base}/campaigns`,
-			detail: m.home_nav_campaigns_blurb()
-		}
-	];
-	// Cards and Investigators are read from decks alone.
-	if (!data.settings.campaignCategoriesOnly)
-		links.push(
-			{ label: m.home_nav_cards_label(), href: `${base}/cards`, detail: m.home_nav_cards_blurb() },
-			{
+			needs: 'campaigns',
+			link: {
+				label: m.home_nav_campaigns_label(),
+				href: `${base}/campaigns`,
+				detail: m.home_nav_campaigns_blurb()
+			}
+		},
+		{
+			needs: 'playerCards',
+			link: {
+				label: m.home_nav_cards_label(),
+				href: `${base}/cards`,
+				detail: m.home_nav_cards_blurb()
+			}
+		},
+		{
+			needs: 'playerCards',
+			link: {
 				label: m.home_nav_investigators_label(),
 				href: `${base}/investigators`,
 				detail: m.home_nav_investigators_blurb()
 			}
-		);
-	if (data.standalones.length)
-		links.push({
-			label: m.home_nav_standalones_label(),
-			href: `${base}/standalones`,
-			detail: m.home_nav_standalones_blurb()
-		});
+		},
+		{
+			needs: 'campaigns',
+			when: data.standalones.length > 0,
+			link: {
+				label: m.home_nav_standalones_label(),
+				href: `${base}/standalones`,
+				detail: m.home_nav_standalones_blurb()
+			}
+		}
+	];
+	const links = sections
+		.filter((s) => s.when !== false && shows(s.needs, data.settings))
+		.map((s) => s.link);
 	return [{ links }];
 }
 

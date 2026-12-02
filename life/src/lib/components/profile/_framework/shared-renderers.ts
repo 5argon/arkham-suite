@@ -22,7 +22,7 @@ import type { ClearGridRow } from '$lib/campaign/outcomes/clear-status';
 import { playedFamiliesFrom } from '$lib/campaign/profile/profile-slugs';
 import { campaignGroupOf } from '$lib/campaign/utils/campaign-group';
 import { campaignCodeForFamily } from '$lib/components/campaign/campaign-identity';
-import type { DifficultyTier } from '$lib/campaign/profile/profile-settings';
+import { shows, type DifficultyTier } from '$lib/campaign/profile/profile-settings';
 import type { CardCount, ProfilePayload } from '$lib/profile/profile-types';
 import * as m from '$lib/paraglide/messages.js';
 import { widget, type RenderContext, type WidgetRenderer } from './widget-renderer';
@@ -118,6 +118,9 @@ import InvestigatorVersionsView from '../investigators/InvestigatorVersionsView.
 import InvestigatorYearsView from '../investigators/InvestigatorYearsView.svelte';
 import InvestigatorDecksView from '../investigators/detail/InvestigatorDecksView.svelte';
 import InvestigatorHeaderView from '../investigators/detail/InvestigatorHeaderView.svelte';
+
+/** Whether a deck-page widget shows what comes from campaign records (wins, endings). */
+const campaignsShown = (c: RenderContext): boolean => shows('campaigns', c.payload.settings);
 
 /** How many rows the lists without a count option show. */
 const CLASS_USERS = 8;
@@ -233,7 +236,8 @@ const ranksOf = (
 
 const investigatorMains = widget(InvestigatorMainsView, (c) => ({
 	careers: scopedCareers(c.payload, scopeOf(c)),
-	count: count(c)
+	count: count(c),
+	campaigns: campaignsShown(c)
 }));
 
 const cardRankList = (mode: 'bought' | 'cut' | 'pick') =>
@@ -479,7 +483,8 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	deckShape: widget(DeckShapeView, (c) => ({ totals: scopedSums(c.payload, scopeOf(c)).totals })),
 	// A deck is named only when its campaign is listed on the profile, or it has none.
 	deckRecords: widget(DeckRecordsView, (c) => ({
-		lines: deckRecordLines(scopedDecks(c.payload, scopeOf(c)).filter((d) => d.campaign || d.free))
+		lines: deckRecordLines(scopedDecks(c.payload, scopeOf(c)).filter((d) => d.campaign || d.free)),
+		campaigns: campaignsShown(c)
 	})),
 
 	investigatorCareer: widget(InvestigatorCareerView, (c) => {
@@ -489,7 +494,8 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 			sums: scopedSums(c.payload, scope),
 			played: playedOf(roster),
 			roster: roster.length,
-			classes: scope.cls ? null : c.payload.deckCareer.classes
+			classes: scope.cls ? null : c.payload.deckCareer.classes,
+			campaigns: campaignsShown(c)
 		};
 	}),
 	investigatorMains,
@@ -503,7 +509,11 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	classAffinity: widget(ClassAffinityView, (c) => {
 		const all = classAffinities(c.payload);
 		const cls = classOf(c);
-		return { classes: cls ? all.filter((a) => a.cls === cls) : all, lead: !cls };
+		return {
+			classes: cls ? all.filter((a) => a.cls === cls) : all,
+			lead: !cls,
+			campaigns: campaignsShown(c)
+		};
 	}),
 	investigatorSkills: widget(InvestigatorSkillsView, (c) => ({
 		averages: statAverages(scopedCareers(c.payload, scopeOf(c)), rosterOf(c))
@@ -514,7 +524,8 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		careers: c.payload.investigatorCareers
 	})),
 	investigatorTable: widget(InvestigatorTableView, (c) => ({
-		careers: scopedCareers(c.payload, scopeOf(c))
+		careers: scopedCareers(c.payload, scopeOf(c)),
+		campaigns: campaignsShown(c)
 	})),
 	investigatorYears: widget(InvestigatorYearsView, (c) => ({ years: c.payload.deckCareer.years })),
 	investigatorFates: widget(InvestigatorFatesView, (c) => ({
@@ -544,12 +555,14 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		InvestigatorHeaderView,
 		(c) => ({
 			card: cardByCode(c.investigator ?? '') ?? null,
-			career: careerOf(c.payload, c.investigator) ?? null
+			career: careerOf(c.payload, c.investigator) ?? null,
+			campaigns: campaignsShown(c)
 		}),
 		(c) => (c.investigator ? investigatorName(c.investigator) : c.def.label())
 	),
 	investigatorDecks: widget(InvestigatorDecksView, (c) => ({
-		listing: deckListing(scopedDecks(c.payload, scopeOf(c)))
+		listing: deckListing(scopedDecks(c.payload, scopeOf(c))),
+		campaigns: campaignsShown(c)
 	})),
 	investigatorFavoriteCards: investigatorCards('cards', m.decks_no_lists),
 	investigatorPurchases: investigatorCards('bought', m.cards_purchases_empty),

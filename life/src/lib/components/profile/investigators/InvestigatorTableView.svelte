@@ -1,4 +1,4 @@
-<!-- @component Every investigator played as a table that re-sorts by decks, record, XP or last play. -->
+<!-- @component Every investigator played as a table that re-sorts by decks, record (while campaigns show), XP or last play. -->
 <script lang="ts">
 	import { recordText, winRate, winRateText } from '$lib/campaign/decks/play-record';
 	import { cardByCode } from '$lib/card-data';
@@ -16,16 +16,25 @@
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	let { careers }: { careers: InvestigatorCareer[] } = $props();
+	let {
+		careers,
+		campaigns
+	}: {
+		careers: InvestigatorCareer[];
+		/** Show what comes from campaign records (wins, endings); off while campaigns are hidden. */
+		campaigns: boolean;
+	} = $props();
 
 	type SortKey = 'decks' | 'wins' | 'rate' | 'xp' | 'recent';
-	const SORTS: { key: SortKey; label: () => string }[] = [
+	/** `record` sorts go with the record columns. */
+	const SORTS: { key: SortKey; label: () => string; record?: true }[] = [
 		{ key: 'decks', label: m.investigators_sort_decks },
-		{ key: 'wins', label: m.investigators_sort_wins },
-		{ key: 'rate', label: m.investigators_sort_rate },
+		{ key: 'wins', label: m.investigators_sort_wins, record: true },
+		{ key: 'rate', label: m.investigators_sort_rate, record: true },
 		{ key: 'xp', label: m.investigators_sort_xp },
 		{ key: 'recent', label: m.investigators_sort_recent }
 	];
+	const sorts = $derived(SORTS.filter((s) => campaigns || !s.record));
 	const VALUE: Record<SortKey, (c: InvestigatorCareer) => number> = {
 		decks: (c) => c.decks,
 		wins: (c) => c.record.wins.total,
@@ -47,7 +56,7 @@
 {#if careers.length}
 	<div class="mb-3 flex flex-wrap items-center gap-1.5 text-xs">
 		<span class="text-primary-500">{m.investigators_sort_by()}</span>
-		{#each SORTS as s (s.key)}
+		{#each sorts as s (s.key)}
 			<button
 				type="button"
 				onclick={() => (sort = s.key)}
@@ -66,8 +75,12 @@
 				columns={[
 					{ label: m.investigators_col_investigator() },
 					{ label: m.investigators_col_decks(), align: 'right' },
-					{ label: m.investigators_col_record(), align: 'right' },
-					{ label: m.investigators_col_win_rate(), align: 'right' },
+					...(campaigns
+						? [
+								{ label: m.investigators_col_record(), align: 'right' as const },
+								{ label: m.investigators_col_win_rate(), align: 'right' as const }
+							]
+						: []),
 					{ label: m.investigators_col_xp(), align: 'right' },
 					{ label: m.investigators_col_last_played(), align: 'right' }
 				]}
@@ -92,8 +105,10 @@
 						</div>
 					</td>
 					<td class="{number} align-middle">{c.decks}</td>
-					<td class="{number} align-middle whitespace-nowrap">{recordText(c.record)}</td>
-					<td class="{number} align-middle font-semibold">{winRateText(c.record)}</td>
+					{#if campaigns}
+						<td class="{number} align-middle whitespace-nowrap">{recordText(c.record)}</td>
+						<td class="{number} align-middle font-semibold">{winRateText(c.record)}</td>
+					{/if}
 					<td class="{number} align-middle">{c.xp}</td>
 					<td class="{widgetTableCell} text-right align-middle"><FinishDate ms={c.lastPlayed} /></td
 					>

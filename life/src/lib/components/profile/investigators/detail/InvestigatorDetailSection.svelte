@@ -13,7 +13,7 @@
 	title={m.investigators_detail_title({
 		name: card?.name ?? m.investigators_detail_fallback_name()
 	})}
-	deckDerived
+	needs="playerCards"
 	unknown={card ? null : m.investigators_detail_unknown()}
 >
 	{#snippet children(data)}
