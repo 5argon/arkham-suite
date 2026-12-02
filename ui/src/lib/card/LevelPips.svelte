@@ -21,8 +21,8 @@
 						: 'text-black dark:text-white'
 			)}
 		>
-			<svg class:pips-shadow={shadowed} width="7" height="7">
-				<circle cx="3.5" cy="3.5" r="2.5" fill="currentColor" />
+			<svg width="7" height="7">
+				<circle class:shadowed cx="3.5" cy="3.5" r="2.5" fill="currentColor" />
 			</svg>
 		</i>
 	{/each}
@@ -34,7 +34,11 @@
 		height: 7px;
 	}
 
-	.pips-shadow {
-		filter: drop-shadow(0 0 1px rgba(0, 0, 0, 1));
+	/* A dark edge. A drop shadow would do, but a page can hold a thousand dots and WebKit redraws each
+	   one's filter when anything moves. */
+	.shadowed {
+		stroke: rgb(0 0 0 / 0.55);
+		stroke-width: 1.5;
+		paint-order: stroke;
 	}
 </style>
