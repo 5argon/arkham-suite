@@ -52,7 +52,9 @@
 
 	const modal = new DecksModalState();
 	const openDecks = ({ card, iconCount }: CardItem) =>
-		iconCount ? () => modal.open(cardDecksContent(card.code, decksRunning(card.code))) : null;
+		iconCount && modal.available
+			? () => modal.open(cardDecksContent(card.code, decksRunning(card.code)))
+			: null;
 
 	let kind = $state(untrack(() => kinds?.choices[0].value));
 	const shown = $derived.by(() => {

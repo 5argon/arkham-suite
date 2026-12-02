@@ -150,7 +150,7 @@
 						{#each Array.from({ length: r.maxLevel + 1 }, (_, l) => l) as lvl (lvl)}
 							{@const decks = r.levels[lvl] ?? 0}
 							{@const label = `${m.cards_keywords_level({ level: lvl })} — ${levelDetail(decks)}`}
-							{#if decks > 0}
+							{#if decks > 0 && modal.available}
 								<button
 									type="button"
 									aria-haspopup="dialog"
@@ -174,7 +174,9 @@
 								<span
 									role="img"
 									aria-label={label}
-									class="cursor-default rounded px-1.5 py-0.5 text-xs tabular-nums {dimChip}"
+									class="cursor-default rounded px-1.5 py-0.5 text-xs tabular-nums {decks > 0
+										? litChip
+										: dimChip}"
 									onmouseenter={(e) => tip.showText(levelDetail(decks), e)}
 									onmouseleave={tip.hide}
 								>

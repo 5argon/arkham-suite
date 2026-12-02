@@ -1,4 +1,4 @@
-<!-- @component A count of decks that opens its widget's DecksModal with them. -->
+<!-- @component A count of decks that opens its widget's DecksModal with them; plain text where the profile keeps them closed. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { DecksModalContent, DecksModalState } from './decks-modal.svelte';
@@ -20,12 +20,16 @@
 	} = $props();
 </script>
 
-<button
-	type="button"
-	aria-haspopup="dialog"
-	aria-label={label}
-	onclick={() => modal.open(content())}
-	class="{klass} cursor-pointer tabular-nums underline decoration-dotted decoration-1 underline-offset-4 hover:opacity-70"
->
-	{@render children()}
-</button>
+{#if modal.available}
+	<button
+		type="button"
+		aria-haspopup="dialog"
+		aria-label={label}
+		onclick={() => modal.open(content())}
+		class="{klass} cursor-pointer tabular-nums underline decoration-dotted decoration-1 underline-offset-4 hover:opacity-70"
+	>
+		{@render children()}
+	</button>
+{:else}
+	<span class="{klass} tabular-nums">{@render children()}</span>
+{/if}

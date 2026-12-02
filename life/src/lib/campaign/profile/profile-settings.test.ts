@@ -254,6 +254,14 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		expect(unflaggedAndUnplaced.map((w) => w.id)).toEqual([]);
 	});
 
+	it('gives every coverage award unless told otherwise, and can give none', () => {
+		const awards = (raw: unknown) =>
+			resolveProfileSettings(JSON.stringify({ v: 5, coverageAwards: raw })).coverageAwards;
+		expect(awards(undefined)).toEqual([75, 90, 100]);
+		expect(awards([])).toEqual([]);
+		expect(awards([100, 50, '75'])).toEqual([100]);
+	});
+
 	it('inner-page widgets stay offered on the outer page, but not on the class pages', () => {
 		const keywordsOffered = sharedWidgetsForPane('cardsKeywords').map((w) => w.id);
 		expect(keywordsOffered).toEqual(

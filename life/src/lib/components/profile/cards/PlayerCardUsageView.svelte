@@ -143,16 +143,20 @@
 			class="ring-primary-300 dark:ring-primary-700 {SQUARE} ring-1 ring-inset"
 		></span>
 	{:else}
-		<button
-			type="button"
-			data-card={c.code}
-			aria-haspopup="dialog"
-			aria-label={cardByCode(c.code)?.name}
-			class="{c.classes.length > 1 ? '' : classTone(c.run).fill} {sizeOf(
-				c.decks
-			)} {SQUARE} cursor-pointer"
-			style={c.classes.length > 1 ? splitFill(c.classes) : undefined}
-		></button>
+		{@const fill = `${c.classes.length > 1 ? '' : classTone(c.run).fill} ${sizeOf(c.decks)} ${SQUARE}`}
+		{@const style = c.classes.length > 1 ? splitFill(c.classes) : undefined}
+		{#if modal.available}
+			<button
+				type="button"
+				data-card={c.code}
+				aria-haspopup="dialog"
+				aria-label={cardByCode(c.code)?.name}
+				class="{fill} cursor-pointer"
+				{style}
+			></button>
+		{:else}
+			<span data-card={c.code} class={fill} {style}></span>
+		{/if}
 	{/if}
 {/snippet}
 

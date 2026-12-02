@@ -10,6 +10,7 @@ import {
 } from '@5argon/arkham-kohaku';
 import type { CardItem } from '@5argon/arkham-life-ui';
 import { cardByCode, getAllCards } from '$lib/card-data';
+import { COVERAGE_AWARDS, type CoverageAward } from '$lib/campaign/profile/profile-settings';
 import { isCardOwned } from '$lib/campaign/utils/ownership';
 import type {
 	CardCount,
@@ -137,12 +138,18 @@ interface CardInsights extends UsageShare {
 export const sharePercent = (s: UsageShare): number =>
 	s.total ? Math.floor((s.played * 100) / s.total) : 0;
 
-/** How far a share got: 1 from 75%, 2 from 90%, 3 for every one. */
-export function shareMark(s: UsageShare): 0 | 1 | 2 | 3 {
+/** An award as its stars. */
+export const awardStars = (award: CoverageAward): string =>
+	'★'.repeat(COVERAGE_AWARDS.indexOf(award) + 1);
+
+/** The highest of these awards a share reached; null below them all. */
+export function coverageAward(
+	s: UsageShare,
+	awards: readonly CoverageAward[]
+): CoverageAward | null {
 	const percent = sharePercent(s);
-	if (percent === 100) return 3;
-	if (percent >= 90) return 2;
-	return percent >= 75 ? 1 : 0;
+	const reached = COVERAGE_AWARDS.filter((a) => awards.includes(a) && percent >= a);
+	return reached.at(-1) ?? null;
 }
 
 /** How many owned player cards were ever put in a deck: overall, per class and per level. A

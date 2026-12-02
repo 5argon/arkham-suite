@@ -1,8 +1,10 @@
-<!-- @component How much of a set of cards was used, "52% used (23 / 44)", with a gauge of the share. One star from 75%, two from 90%, three when every one was used; the stars hover to what they stand for. `small`, `brief` and `under` fit it to tighter places, and `lead` puts a heading on its line. -->
+<!-- @component How much of a set of cards was used, "52% used (23 / 44)", with a gauge of the share. One star from 75%, two from 90%, three when every one was used, each only where the profile's settings give it; the stars hover to what they stand for. `small`, `brief` and `under` fit it to tighter places, and `lead` puts a heading on its line. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { shareMark, sharePercent } from '$lib/campaign/decks/card-views';
+	import { sharePercent } from '$lib/campaign/decks/card-views';
+	import { profileAwards } from '$lib/components/profile/_framework/profile-awards';
 	import * as m from '$lib/paraglide/messages.js';
+	import CoverageStars from './CoverageStars.svelte';
 	import HoverTip from './HoverTip.svelte';
 	import { HoverTipState } from './hover-tip.svelte';
 	import { COUNT_ACCENT } from './tones';
@@ -33,16 +35,12 @@
 		under?: boolean;
 	} = $props();
 
+	const awardOf = profileAwards();
 	const percent = $derived(sharePercent({ played, total }));
-	const mark = $derived(shareMark({ played, total }));
+	const award = $derived(awardOf({ played, total }));
 	const text = $derived(wording ?? m.cards_utilization_used({ played, total, percent }));
-	const markLabel = $derived(
-		mark === 3
-			? m.cards_utilization_all()
-			: m.cards_utilization_over({ percent: mark === 2 ? 90 : 75 })
-	);
 	const tone = $derived(
-		mark === 3 ? `${COUNT_ACCENT} font-semibold` : 'text-primary-600 dark:text-primary-400'
+		award === 100 ? `${COUNT_ACCENT} font-semibold` : 'text-primary-600 dark:text-primary-400'
 	);
 
 	const tip = new HoverTipState();
@@ -61,15 +59,7 @@
 {/snippet}
 
 {#snippet stars()}
-	{#if mark}
-		<span
-			role="img"
-			aria-label={markLabel}
-			class="shrink-0 cursor-default leading-none tracking-tighter text-yellow-500 dark:text-yellow-400"
-			onmouseenter={(e) => tip.showText(markLabel, e)}
-			onmouseleave={tip.hide}>{'★'.repeat(mark)}</span
-		>
-	{/if}
+	{#if award}<CoverageStars {award} />{/if}
 {/snippet}
 
 <span class="tabular-nums {under ? 'flex w-full flex-col gap-1' : 'inline-flex'}">
@@ -106,4 +96,4 @@
 	</span>
 	{#if under}{@render gauge('h-0.5 w-full')}{/if}
 </span>
-{#if mark || brief}<HoverTip {tip} />{/if}
+{#if brief}<HoverTip {tip} />{/if}

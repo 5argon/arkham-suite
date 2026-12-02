@@ -112,7 +112,9 @@
 										{card}
 										{tip}
 										greyedOut={!decks}
-										onclick={decks ? () => openDecks(card.code, r.trait, decks) : undefined}
+										onclick={decks && modal.available
+											? () => openDecks(card.code, r.trait, decks)
+											: undefined}
 									/>
 									<CardSquareCount count={decks} />
 								</div>

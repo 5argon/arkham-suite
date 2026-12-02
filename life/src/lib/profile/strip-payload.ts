@@ -1,9 +1,12 @@
-/** Taking private things out of a profile: the names the player gave their campaigns and decks, and
- *  when they played. */
+/** Taking private things out of a profile: the names the player gave their campaigns and decks, when
+ *  they played, and which decks are behind a count. */
 import type { ProfileSettings } from '$lib/campaign/profile/profile-settings';
 import type { ProfilePayload } from './profile-types';
 
-type StripOptions = Pick<ProfileSettings, 'stripCampaignNames' | 'stripDeckNames' | 'stripDates'>;
+type StripOptions = Pick<
+	ProfileSettings,
+	'stripCampaignNames' | 'stripDeckNames' | 'stripDates' | 'hideCountedDecks'
+>;
 
 /** The fields that hold a date, wherever they are in a payload. */
 const DATE_FIELDS: ReadonlySet<string> = new Set([
@@ -54,6 +57,18 @@ function stripDates(payload: ProfilePayload): ProfilePayload {
 	};
 }
 
+/** Which deck ran what goes, leaving only the counts. */
+function stripCountedDecks(payload: ProfilePayload): ProfilePayload {
+	return {
+		...payload,
+		deckHistory: payload.deckHistory.map(({ checks: _, customized: __, access: ___, ...d }) => ({
+			...d,
+			cards: []
+		})),
+		insightDecks: payload.insightDecks.map(({ id: _, ...d }) => d)
+	};
+}
+
 /** What each option takes out. A widget shows a campaign without a title by its campaign's name, and
  *  a deck without a name by its investigator. */
 export function stripPayload(payload: ProfilePayload, options: StripOptions): ProfilePayload {
@@ -73,6 +88,7 @@ export function stripPayload(payload: ProfilePayload, options: StripOptions): Pr
 		};
 	if (options.stripDeckNames)
 		out = { ...out, deckHistory: out.deckHistory.map((d) => ({ ...d, name: null })) };
+	if (options.hideCountedDecks) out = stripCountedDecks(out);
 	if (options.stripDates) out = stripDates(out);
 	return out;
 }

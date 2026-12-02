@@ -5,6 +5,7 @@ with a tally hovers to its per-difficulty breakdown. Groups whose values are all
 left out, and `empty` shows when nothing is left.
 -->
 <script lang="ts" module>
+	import type { UsageShare } from '$lib/campaign/decks/card-views';
 	import type { Tally } from '$lib/campaign/utils/tally';
 
 	export interface Stat {
@@ -16,6 +17,8 @@ left out, and `empty` shows when nothing is left.
 		byTier?: Record<string, number>;
 		/** What the value is out of, drawn small after it ("3 / 10"). */
 		of?: number | string;
+		/** A share of cards used, which can earn coverage stars beside its value. */
+		share?: UsageShare;
 	}
 
 	export interface StatGroup {
@@ -30,10 +33,12 @@ left out, and `empty` shows when nothing is left.
 
 <script lang="ts">
 	import { difficultyBreakdown } from '$lib/campaign/utils/difficulty';
+	import { profileAwards } from '$lib/components/profile/_framework/profile-awards';
+	import CoverageStars from './CoverageStars.svelte';
 	import HoverTip from './HoverTip.svelte';
 	import { HoverTipState } from './hover-tip.svelte';
 	import SectionLabel from './SectionLabel.svelte';
-	import { BIG_NUMBER } from './tones';
+	import { BIG_NUMBER, COUNT_ACCENT } from './tones';
 	import WidgetEmpty from './WidgetEmpty.svelte';
 
 	let {
@@ -65,6 +70,7 @@ left out, and `empty` shows when nothing is left.
 			)
 	);
 
+	const awardOf = profileAwards();
 	const number = BIG_NUMBER.lg;
 	const tip = new HoverTipState();
 </script>
@@ -84,6 +90,7 @@ left out, and `empty` shows when nothing is left.
 					{#each g.stats as s (s.label)}
 						{@const breakdown = breakdownOf(s)}
 						{@const value = valueOf(s) ?? '—'}
+						{@const award = s.share ? awardOf(s.share) : null}
 						<div class="max-w-32 text-center">
 							{#if breakdown}
 								<div
@@ -96,9 +103,14 @@ left out, and `empty` shows when nothing is left.
 									{value}{@render outOf(s)}
 								</div>
 							{:else}
-								<div class={number}>{value}{@render outOf(s)}</div>
+								<div class={number}>
+									<span class={award === 100 ? COUNT_ACCENT : ''}>{value}</span>{@render outOf(s)}
+								</div>
 							{/if}
 							<div class="text-primary-500 mt-1.5 text-sm">{s.label}</div>
+							{#if award}
+								<div class="mt-1 flex justify-center"><CoverageStars {award} /></div>
+							{/if}
 						</div>
 					{/each}
 				</div>

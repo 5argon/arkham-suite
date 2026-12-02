@@ -63,7 +63,7 @@ import {
 	productItems,
 	purchasesByLevel,
 	rankedCards,
-	shareMark,
+	coverageAward,
 	sharePercent,
 	topBy,
 	topBySlot,
@@ -72,6 +72,7 @@ import {
 	weaknessChapters,
 	type CardUsageCell
 } from './card-views';
+import { COVERAGE_AWARDS } from '$lib/campaign/profile/profile-settings';
 import { deckCareerAccumulator, type DeckInput } from './deck-career';
 import { buildDeckHistory, namedInsightDecks } from './deck-history';
 import { emptyDeckTotals } from './deck-totals';
@@ -1165,19 +1166,25 @@ describe('core set allies', () => {
 });
 
 describe('used share', () => {
-	const of = (played: number, total: number) => {
+	const of = (played: number, total: number, awards = COVERAGE_AWARDS) => {
 		const s = { played, total };
-		return [sharePercent(s), shareMark(s)];
+		return [sharePercent(s), coverageAward(s, awards)];
 	};
-	it('marks 75%, 90% and every one, never rounding up to them', () => {
-		expect(of(0, 0)).toEqual([0, 0]);
-		expect(of(29, 100)).toEqual([29, 0]);
-		expect(of(746, 1000)).toEqual([74, 0]);
-		expect(of(3, 4)).toEqual([75, 1]);
-		expect(of(899, 1000)).toEqual([89, 1]);
-		expect(of(9, 10)).toEqual([90, 2]);
-		expect(of(466, 468)).toEqual([99, 2]);
-		expect(of(5, 5)).toEqual([100, 3]);
+	it('awards 75%, 90% and every one, never rounding up to them', () => {
+		expect(of(0, 0)).toEqual([0, null]);
+		expect(of(29, 100)).toEqual([29, null]);
+		expect(of(746, 1000)).toEqual([74, null]);
+		expect(of(3, 4)).toEqual([75, 75]);
+		expect(of(899, 1000)).toEqual([89, 75]);
+		expect(of(9, 10)).toEqual([90, 90]);
+		expect(of(466, 468)).toEqual([99, 90]);
+		expect(of(5, 5)).toEqual([100, 100]);
+	});
+	it('gives the highest award that is turned on', () => {
+		expect(of(5, 5, [75, 90])).toEqual([100, 90]);
+		expect(of(9, 10, [75, 100])).toEqual([90, 75]);
+		expect(of(9, 10, [100])).toEqual([90, null]);
+		expect(of(5, 5, [])).toEqual([100, null]);
 	});
 });
 

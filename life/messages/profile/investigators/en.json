@@ -72,6 +72,7 @@
 	"investigators_usage_parallel_apart": "Count parallel investigators apart",
 	"investigators_name_chapter_two": "{name} (Chapter 2)",
 	"investigators_usage_sides_badge": "{front} · {back}",
+	"investigators_usage_share": "{percent}% played ({played} / {total})",
 	"investigators_usage_unplayed": "Not played yet",
 	"investigators_sort_by": "Sort by",
 	"investigators_sort_decks": "Decks",

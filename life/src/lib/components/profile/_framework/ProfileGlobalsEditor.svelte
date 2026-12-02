@@ -2,6 +2,7 @@
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { Checkbox, SectionSeparator, TextButton } from '@5argon/arkham-life-ui';
+	import { awardStars } from '$lib/campaign/decks/card-views';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import { u as stringUtils } from '@5argon/arkham-string';
 	import {
@@ -19,7 +20,9 @@
 	import {
 		ALL_TIERS,
 		ALL_CAMPAIGN_GROUPS,
+		COVERAGE_AWARDS,
 		type CampaignGroup,
+		type CoverageAward,
 		type DifficultyTier,
 		type ProfileSettings
 	} from '$lib/campaign/profile/profile-settings';
@@ -76,10 +79,14 @@
 	let logOnly = $state(untrack(() => initialSettings.logOnly ?? false));
 	let showCampaigns = $state(untrack(() => !initialSettings.hideCampaigns));
 	let showPlayerCards = $state(untrack(() => !initialSettings.hidePlayerCards));
+	let showCountedDecks = $state(untrack(() => !initialSettings.hideCountedDecks));
 	let stripCampaignNames = $state(untrack(() => initialSettings.stripCampaignNames ?? false));
 	let stripDeckNames = $state(untrack(() => initialSettings.stripDeckNames ?? false));
 	let stripDates = $state(untrack(() => initialSettings.stripDates ?? false));
 	let stripPrivateToo = $state(untrack(() => initialSettings.stripPrivateToo ?? false));
+	let coverageAwards = $state<Set<CoverageAward>>(
+		untrack(() => new Set(initialSettings.coverageAwards))
+	);
 	let combineReturnTo = $state(untrack(() => initialSettings.combineReturnTo ?? false));
 	let alwaysDefaultLayouts = $state(untrack(() => initialSettings.alwaysDefaultLayouts ?? false));
 
@@ -95,6 +102,13 @@
 		if (next.has(g)) next.delete(g);
 		else next.add(g);
 		trackedCampaignGroups = next;
+		changed();
+	}
+	function toggleAward(a: CoverageAward) {
+		const next = new Set(coverageAwards);
+		if (next.has(a)) next.delete(a);
+		else next.add(a);
+		coverageAwards = next;
 		changed();
 	}
 	function toggleOwned(p: Product) {
@@ -133,10 +147,12 @@
 			logOnly,
 			hideCampaigns: !showCampaigns,
 			hidePlayerCards: !showPlayerCards,
+			hideCountedDecks: !showCountedDecks,
 			stripCampaignNames,
 			stripDeckNames,
 			stripDates,
 			stripPrivateToo,
+			coverageAwards: COVERAGE_AWARDS.filter((a) => coverageAwards.has(a)),
 			combineReturnTo,
 			alwaysDefaultLayouts
 		};
@@ -159,6 +175,12 @@
 			small
 			label={m.framework_globals_shows_player_cards()}
 			bind:checked={showPlayerCards}
+			onChange={changed}
+		/>
+		<Checkbox
+			small
+			label={m.framework_globals_shows_counted_decks()}
+			bind:checked={showCountedDecks}
 			onChange={changed}
 		/>
 	</div>
@@ -195,6 +217,21 @@
 				onChange={changed}
 			/>
 		{/if}
+	</div>
+</div>
+
+<!-- ── Coverage awards ─────────────────────────────────────────────────────── -->
+<div class="mt-6">
+	<SectionSeparator title={m.framework_globals_awards_title()} />
+	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_awards_description()}</p>
+	<div class="flex flex-wrap gap-4">
+		{#each COVERAGE_AWARDS as a (a)}
+			<Checkbox
+				label={m.framework_globals_award({ percent: a, stars: awardStars(a) })}
+				checked={coverageAwards.has(a)}
+				onChange={() => toggleAward(a)}
+			/>
+		{/each}
 	</div>
 </div>
 

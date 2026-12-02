@@ -225,8 +225,10 @@ These pages read decks, not logs. Their data is the deck career:
 - A "×N" of decks is a `CardDeckCount`, which opens the widget's one `DecksModal` (a shared
   `DecksModalState`, the renderer passes `decksRunning(c)`). Any other count of decks is a `DecksButton`
   with its own title and `countedDecks(deckSource(c), count, pred)`; `InsightTable` rows carry theirs in
-  `decks`. Card squares open theirs too: `cardAction` on the usage grids, `decksRunning` on `CardSquares`
-  (both through `cardDecksContent`). An investigator with a
+  `decks`. Card squares open theirs too: `cardAction` on the usage grids
+  (through `cardDecksContent`). A profile can keep them all closed (`settings.hideCountedDecks`):
+  `DecksButton` is then plain text, and anything that calls `modal.open` itself asks `modal.available`
+  first and is no button without it; a test looks for both. An investigator with a
   count is an `InvestigatorSquare`, the same square with the count under it; `InvestigatorPortrait` is for
   one without. `deckHistory[].cards` says what each
   deck ran, empty for a deck the profile doesn't list, so those are only counted. Where a deck was
@@ -235,7 +237,10 @@ These pages read decks, not logs. Their data is the deck career:
   which draws nothing on one person's profile.
 - How much of a set was used is a `UsedShare` (one wording, gauge, stars from 75%, 90% and every one;
   `small` with a `label` for a part of the set; `brief` shows only "23/44", `under` puts a thin gauge
-  under the line, `lead` puts a heading on it). Shares round down, so 100% means every one.
+  under the line, `lead` puts a heading on it). Shares round down, so 100% means every one. A
+  `share` on a `BarList` row or a `StatNumbers` stat earns the same stars (`CoverageStars`). Which of the
+  three awards are given is a setting (`coverageAwards`), read through `profileAwards()`; only with the
+  100% one does a full share turn yellow.
 - A decklist is optional: a deck recorded with only its investigator still counts as a deck. Widgets
   that read lists say how many lists they read and show `decks_no_lists` when there are none.
 

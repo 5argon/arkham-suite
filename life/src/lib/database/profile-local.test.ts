@@ -273,6 +273,27 @@ describe('stripping names and dates', () => {
 		expect(profile({ stripPrivateToo: true }).screen).toContain('Zebra Deck');
 	});
 
+	it('takes the decks behind a count out of the file', () => {
+		const { doc, c1, aUid } = build();
+		updateRecordGeneral(doc, c1.id, { finishDate: 1_000 });
+		const payloadWith = (settings: Partial<ProfileSettings>) => {
+			doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, ...settings });
+			return buildSubjectPayload(doc, aUid);
+		};
+		const fileOf = (p: ProfilePayload) =>
+			makeCompiledProfileFile(p.subject, p, '').profile as ProfilePayload;
+		expect(fileOf(payloadWith({})).deckHistory.some((d) => d.cards.length)).toBe(true);
+
+		const hidden = payloadWith({ hideCountedDecks: true });
+		const file = fileOf(hidden);
+		expect(
+			file.deckHistory.every((d) => !d.cards.length && !d.checks && !d.customized && !d.access)
+		).toBe(true);
+		expect(file.insightDecks.every((d) => !d.id)).toBe(true);
+		// The counts stay.
+		expect(file.cardStats).toEqual(hidden.cardStats);
+	});
+
 	it('keeps only the order of the dates', () => {
 		const { doc, c1, c2, aUid } = build();
 		const [early, late] = [1_500_000_000_000, 1_700_000_000_000];

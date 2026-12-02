@@ -26,7 +26,8 @@
 		value: s.played,
 		max: s.total,
 		text: `${s.played}/${s.total}`,
-		detail: m.cards_insights_share({ percent: sharePercent(s) })
+		detail: m.cards_insights_share({ percent: sharePercent(s) }),
+		share: s
 	});
 </script>
 
@@ -35,7 +36,11 @@
 		<StatNumbers
 			rows={[
 				[
-					{ value: `${sharePercent(insights)}%`, label: m.cards_insights_used() },
+					{
+						value: `${sharePercent(insights)}%`,
+						label: m.cards_insights_used(),
+						share: insights
+					},
 					{ value: insights.played, label: m.cards_insights_played() },
 					{ value: insights.total - insights.played, label: m.cards_insights_never_played() }
 				]

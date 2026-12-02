@@ -251,6 +251,7 @@ function payload(): ProfilePayload {
 			trackedTiers: [],
 			trackedCampaignGroups: [],
 			hideUntrackedDifficultyAchievements: true,
+			coverageAwards: [],
 			defaultArchiveDisplayInProfile: 'visible',
 			panes: {} as never,
 			campaigns: {},

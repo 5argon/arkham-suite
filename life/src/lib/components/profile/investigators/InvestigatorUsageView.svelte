@@ -1,8 +1,9 @@
-<!-- @component Every investigator there is to play, lit with the decks that ran them, by chapter and then by product or by class; a parallel investigator can count apart, with its front and back decks. Each square hovers to the investigator's card line and links to their page. -->
+<!-- @component Every investigator there is to play, lit with the decks that ran them, by chapter and then by product or by class, with the share played of each and of all; a parallel investigator can count apart, with its front and back decks. Each square hovers to the investigator's card line and links to their page. -->
 <script lang="ts">
 	import { Checkbox, RadioButtons } from '@5argon/arkham-life-ui';
 	import { ArkhamIcon, ProductIcon } from '@5argon/arkham-icon';
 	import { Product, type ArkhamInlineIcon } from '@5argon/arkham-kohaku';
+	import { sharePercent, type UsageShare } from '$lib/campaign/decks/card-views';
 	import {
 		investigatorUsage,
 		usageByClass,
@@ -22,6 +23,7 @@
 		InvestigatorSquare,
 		PANEL,
 		SectionLabel,
+		UsedShare,
 		WidgetEmpty,
 		classTone
 	} from '$lib/components/profile/_primitives';
@@ -64,6 +66,19 @@
 		return e.sides ? m.investigators_versions_parallel_sides(e.sides) : '';
 	}
 
+	/** As a UsedShare shows it. */
+	const share = (s: UsageShare) => ({
+		...s,
+		text: m.investigators_usage_share({ ...s, percent: sharePercent(s) })
+	});
+	const all = $derived.by((): UsageShare => {
+		const groups = chapters.flatMap((ch) => ch.groups);
+		return {
+			played: groups.reduce((n, g) => n + g.played, 0),
+			total: groups.reduce((n, g) => n + g.entries.length, 0)
+		};
+	});
+
 	const tip = new HoverTipState();
 </script>
 
@@ -82,10 +97,6 @@
 	</div>
 {/snippet}
 
-{#snippet count(played: number, total: number)}
-	<span class="text-primary-500 text-xs tabular-nums">{played}/{total}</span>
-{/snippet}
-
 <div class="@container space-y-4">
 	<div class="flex flex-wrap items-end gap-x-4 gap-y-2">
 		<RadioButtons
@@ -95,6 +106,9 @@
 			bind:selectedValue={groupBy}
 		/>
 		<Checkbox small label={m.investigators_usage_parallel_apart()} bind:checked={parallelApart} />
+		{#if all.total}
+			<span class="sm:ml-auto"><UsedShare {...share(all)} /></span>
+		{/if}
 	</div>
 
 	{#if chapters.length}
@@ -105,15 +119,23 @@
 					<div class="space-y-3">
 						{#each ch.groups as g (g.key)}
 							<div class="flex flex-col gap-1.5 @xl:flex-row @xl:items-start @xl:gap-3">
-								<p class="flex w-32 shrink-0 items-center gap-1.5 text-sm @xl:pt-2.5">
-									<span class="{classTone(g.key).text} flex items-center gap-1 font-semibold">
-										<span class="flex text-base"
-											><ArkhamIcon icon={`[${g.key}]` as ArkhamInlineIcon} /></span
-										>
-										{groupLabel(g.key)}
-									</span>
-									{@render count(g.played, g.entries.length)}
-								</p>
+								<div class="w-44 shrink-0 @xl:pt-2">
+									<UsedShare
+										{...share({ played: g.played, total: g.entries.length })}
+										small
+										brief
+										under
+									>
+										{#snippet lead()}
+											<span class="{classTone(g.key).text} flex items-center gap-1 font-semibold">
+												<span class="flex text-base"
+													><ArkhamIcon icon={`[${g.key}]` as ArkhamInlineIcon} /></span
+												>
+												{groupLabel(g.key)}
+											</span>
+										{/snippet}
+									</UsedShare>
+								</div>
 								{@render squares(g.entries)}
 							</div>
 						{/each}
@@ -127,18 +149,27 @@
 									? 'col-span-full'
 									: ''}"
 							>
-								<p class="mb-2 flex items-center gap-1.5 text-sm">
-									{#if isSingleProduct(g.key)}
-										<span class="text-primary-600 dark:text-primary-300 shrink-0">
-											<ProductIcon product={g.key as Product} />
-										</span>
-									{/if}
-									<span
-										class="text-primary-800 dark:text-primary-100 min-w-0 truncate font-semibold"
-										>{groupLabel(g.key)}</span
+								<div class="mb-2">
+									<UsedShare
+										{...share({ played: g.played, total: g.entries.length })}
+										small
+										brief
+										under
 									>
-									{@render count(g.played, g.entries.length)}
-								</p>
+										{#snippet lead()}
+											<span
+												class="text-primary-800 dark:text-primary-100 flex items-center gap-1.5 font-semibold"
+											>
+												{#if isSingleProduct(g.key)}
+													<span class="text-primary-600 dark:text-primary-300 shrink-0">
+														<ProductIcon product={g.key as Product} />
+													</span>
+												{/if}
+												<span class="min-w-0 truncate">{groupLabel(g.key)}</span>
+											</span>
+										{/snippet}
+									</UsedShare>
+								</div>
 								{@render squares(g.entries)}
 							</div>
 						{/each}

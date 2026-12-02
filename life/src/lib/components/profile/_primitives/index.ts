@@ -14,6 +14,7 @@ export { default as DifficultyCoin } from './DifficultyCoin.svelte';
 export { default as DifficultyMark } from './DifficultyMark.svelte';
 export { default as Chip } from './Chip.svelte';
 export { default as ColumnChart } from './ColumnChart.svelte';
+export { default as CoverageStars } from './CoverageStars.svelte';
 export { default as CountWithBreakdown } from './CountWithBreakdown.svelte';
 export { default as FinishDate } from './FinishDate.svelte';
 export { default as HoverTip } from './HoverTip.svelte';

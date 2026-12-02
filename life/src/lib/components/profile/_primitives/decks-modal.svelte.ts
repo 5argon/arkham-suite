@@ -1,3 +1,4 @@
+import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 import { cardByCode } from '$lib/card-data';
 import { cardLabel } from '$lib/campaign/decks/card-views';
 import type { CountedDecks } from '$lib/campaign/decks/deck-views';
@@ -21,12 +22,19 @@ export function cardDecksContent(code: string, decks: CountedDecks): DecksModalC
 	};
 }
 
-/** The decks a widget's modal shows; render it once with `<DecksModal {modal} />`. */
+/** The decks a widget's modal shows; render it once with `<DecksModal {modal} />`. Make it while the
+ *  widget initializes. */
 export class DecksModalState {
 	content = $state.raw<DecksModalContent | null>(null);
+	#profile = getProfileContext();
+
+	/** Whether the profile lets a count open its decks. A count that opens nothing isn't a button. */
+	get available(): boolean {
+		return !this.#profile?.payload?.settings.hideCountedDecks;
+	}
 
 	open = (content: DecksModalContent) => {
-		this.content = content;
+		if (this.available) this.content = content;
 	};
 
 	close = () => {

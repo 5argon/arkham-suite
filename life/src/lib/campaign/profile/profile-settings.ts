@@ -19,6 +19,11 @@ const PRODUCT_VALUES = new Set<string>(Object.values(Product));
 export type DifficultyTier = 'easy' | 'standard' | 'hard' | 'expert';
 export const ALL_TIERS: readonly DifficultyTier[] = ['easy', 'standard', 'hard', 'expert'];
 
+/** Shares of a set of cards that earn stars beside them: one, two and three. At 100 the share turns
+ *  yellow as well. */
+export type CoverageAward = 75 | 90 | 100;
+export const COVERAGE_AWARDS: readonly CoverageAward[] = [75, 90, 100];
+
 export type CampaignGroup = 'chapterOne' | 'chapterOneReturnTo' | 'chapterTwo';
 
 /** What a widget or page is read from, for the settings that hide either: `campaigns` (campaign
@@ -130,6 +135,10 @@ export interface ProfileSettings {
 	hideCampaigns?: boolean;
 	/** Hide the Player Cards and Investigators pages and their widgets, which are read from decks. */
 	hidePlayerCards?: boolean;
+	/** Keep the decks behind a count to themselves: no count can be clicked to list them. */
+	hideCountedDecks?: boolean;
+	/** The coverage awards given; `[]` gives none. */
+	coverageAwards: CoverageAward[];
 	/** Take the players' own campaign names out of the `.ahlifepro` file. */
 	stripCampaignNames?: boolean;
 	/** Take their deck names out of it. */
@@ -332,6 +341,8 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	campaignLogOnly: {},
 	hideCampaigns: false,
 	hidePlayerCards: false,
+	hideCountedDecks: false,
+	coverageAwards: [...COVERAGE_AWARDS],
 	stripCampaignNames: false,
 	stripDeckNames: false,
 	stripDates: false,
@@ -352,7 +363,11 @@ function fresh(globals: Partial<Globals> = {}): ProfileSettings {
 	};
 }
 
-function pickValid<T extends string>(raw: unknown, allowed: readonly T[], fallback: T[]): T[] {
+function pickValid<T extends string | number>(
+	raw: unknown,
+	allowed: readonly T[],
+	fallback: T[]
+): T[] {
 	return Array.isArray(raw) ? raw.filter((x): x is T => allowed.includes(x)) : [...fallback];
 }
 
@@ -490,6 +505,8 @@ export function resolveProfileSettings(
 		hidePlayerCards:
 			p.hidePlayerCards === true ||
 			(p as { campaignCategoriesOnly?: boolean }).campaignCategoriesOnly === true,
+		hideCountedDecks: p.hideCountedDecks === true,
+		coverageAwards: pickValid(p.coverageAwards, COVERAGE_AWARDS, [...COVERAGE_AWARDS]),
 		stripCampaignNames: p.stripCampaignNames === true,
 		stripDeckNames: p.stripDeckNames === true,
 		stripDates: p.stripDates === true,
