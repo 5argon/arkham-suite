@@ -4,6 +4,7 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 -->
 <script lang="ts">
 	import CardSquare from './CardSquare.svelte';
+	import CardSquareCount from './CardSquareCount.svelte';
 	import CardLineHoverTooltip from './CardLineHoverTooltip.svelte';
 	import CardMagnifiedModal from './CardMagnifiedModal.svelte';
 	import GroupingRender from './GroupingRender.svelte';
@@ -122,16 +123,7 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 			</div>
 		{/if}
 		{#if showIconCount}
-			<!-- A reserved row for the count, so tiles with and without one are the same size. -->
-			<div class="mt-px flex h-4 w-full items-center justify-end">
-				{#if (item.iconCount ?? 0) > 0}
-					<span
-						class="bg-primary-100/90 dark:bg-primary-900/90 text-primary-700 dark:text-primary-200 min-w-[1rem] rounded px-1 text-center text-[10px] leading-4 font-bold tabular-nums"
-					>
-						{item.iconCount}
-					</span>
-				{/if}
-			</div>
+			<CardSquareCount count={item.iconCount ?? null} />
 		{/if}
 		{#if cardFooter}
 			<!-- Takes the square's width without adding to it, so a long footer wraps instead of
