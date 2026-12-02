@@ -50,7 +50,10 @@
 		aria-hidden="true"
 		class="bg-primary-100 dark:bg-primary-800 block overflow-hidden rounded-full {size}"
 	>
-		<span class="bg-secondary-500 block h-full rounded-full" style="width: {percent}%"></span>
+		<span
+			class="bg-primary-400 dark:bg-primary-500 block h-full rounded-full"
+			style="width: {percent}%"
+		></span>
 	</span>
 {/snippet}
 
@@ -93,11 +96,11 @@
 		{:else}
 			<!-- The gauge and its stars move to a second line together. -->
 			<span class="inline-flex items-center {small ? 'gap-1' : 'gap-2'}">
-				{@render gauge(small ? 'h-1.5 w-10' : 'h-1.5 w-20')}
+				{@render gauge(small ? 'h-1 w-10' : 'h-1 w-20')}
 				{@render stars()}
 			</span>
 		{/if}
 	</span>
-	{#if under}{@render gauge('h-1 w-full')}{/if}
+	{#if under}{@render gauge('h-0.5 w-full')}{/if}
 </span>
 {#if mark || brief}<HoverTip {tip} />{/if}
