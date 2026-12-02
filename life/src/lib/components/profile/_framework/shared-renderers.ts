@@ -23,6 +23,10 @@ import {
 	isPermanent,
 	isResearched,
 	isSkillCard,
+	levelBetween,
+	covenantCards,
+	ownedSpotlights,
+	xpCards,
 	typeWithTrait,
 	type EligibilityCardId,
 	type SpotlightCard
@@ -47,9 +51,9 @@ import SpecialInteractions from '../campaigns/campaign/SpecialInteractions.svelt
 import CardInsightsView from '../cards/CardInsightsView.svelte';
 import CardSpotlightView from '../cards/CardSpotlightView.svelte';
 import CardUtilizationView from '../cards/CardUtilizationView.svelte';
-import SpecialistCardsView from '../cards/class/SpecialistCardsView.svelte';
 import CharismaRelicView from '../cards/core/CharismaRelicView.svelte';
 import CoreSetUsedOnceView from '../cards/core/CoreSetUsedOnceView.svelte';
+import SpecialistCardsView from '../cards/extra/SpecialistCardsView.svelte';
 import CustomizableCardsView from '../cards/keywords/CustomizableCardsView.svelte';
 import CardEligibilityView from '../cards/CardEligibilityView.svelte';
 import CardRankColumnsView from '../cards/CardRankColumnsView.svelte';
@@ -83,7 +87,6 @@ import {
 import {
 	basicWeaknessPool,
 	cardInsights,
-	classCardUsers,
 	topBySlot,
 	productItems,
 	rankedCards,
@@ -112,7 +115,6 @@ import {
 	statAverages
 } from '$lib/campaign/decks/investigator-views';
 import { CardCountList, InvestigatorRows, LitTileGrid } from '../_primitives';
-import CardClassUsersView from '../cards/CardClassUsersView.svelte';
 import CardSlotsView from '../cards/CardSlotsView.svelte';
 import BasicWeaknessesView from '../cards/BasicWeaknessesView.svelte';
 import PlayerCardUsageView from '../cards/PlayerCardUsageView.svelte';
@@ -136,7 +138,6 @@ import InvestigatorHeaderView from '../investigators/detail/InvestigatorHeaderVi
 const campaignsShown = (c: RenderContext): boolean => shows('campaigns', c.payload.settings);
 
 /** How many rows the lists without a count option show. */
-const CLASS_USERS = 8;
 const PER_SLOT = 3;
 const PARTNERS = 6;
 
@@ -261,6 +262,19 @@ const coreSpotlights = (spotlights: () => SpotlightCard[]) =>
 		spotlights: spotlights(),
 		cardStats: c.payload.cardStats,
 		ownedProducts: c.payload.settings.ownedProducts,
+		decksRunning: decksRunning(c)
+	}));
+
+/** A few cards as scans, each with the decks that ran it. */
+const cardScans = (spotlights: () => SpotlightCard[]) =>
+	widget(CardSpotlightView, (c) => ({
+		spotlights: ownedSpotlights(
+			spotlights(),
+			c.payload.cardStats,
+			c.payload.settings.ownedProducts
+		),
+		cols: 5,
+		cardStats: c.payload.cardStats,
 		decksRunning: decksRunning(c)
 	}));
 
@@ -496,18 +510,25 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	level3Cards: cardUtilization(isLevel(3)),
 	level4Cards: cardUtilization(isLevel(4)),
 	level5Cards: cardUtilization(isLevel(5)),
+	classLevel0Cards: cardUtilization(levelBetween(0, 0)),
+	classLevel1To2Cards: cardUtilization(levelBetween(1, 2)),
+	classLevel3To5Cards: cardUtilization(levelBetween(3, 5)),
 	researchedCards: cardUtilization(isResearched),
 	exileCards: cardUtilization(isExile),
 	skillCards: cardUtilization(isSkillCard),
 	customizableCards: widget(CustomizableCardsView, (c) => ({
 		customizableUsage: c.payload.customizableUsage,
-		source: deckSource(c),
-		classFilter: c.classFilter
-	})),
-	specialistCards: widget(SpecialistCardsView, (c) => ({
-		specialistUsage: c.payload.specialistUsage
+		source: deckSource(c)
 	})),
 	...spotlightWidgets,
+	covenantCards: cardScans(covenantCards),
+	xpCards: cardScans(xpCards),
+	specialistCards: widget(SpecialistCardsView, (c) => ({
+		specialistUsage: c.payload.specialistUsage,
+		roster: rosterOf(c).map((r) => r.card),
+		ownedProducts: c.payload.settings.ownedProducts,
+		source: deckSource(c)
+	})),
 	charismaRelic: widget(CharismaRelicView, (c) => ({
 		cardStats: c.payload.cardStats,
 		insightDecks: c.payload.insightDecks,
@@ -553,6 +574,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	meleeAssets: cardUtilization(typeWithTrait(CardType.Asset, 'melee')),
 	toolAssets: cardUtilization(typeWithTrait(CardType.Asset, 'tool')),
 	spellAssets: cardUtilization(typeWithTrait(CardType.Asset, 'spell')),
+	tomeAssets: cardUtilization(typeWithTrait(CardType.Asset, 'tome')),
 	handAssets: cardUtilization(hasSlot(Slot.Hand)),
 	twoHandedAssets: cardUtilization(hasSlot(Slot.HandX2)),
 	arcaneAssets: cardUtilization(hasSlot(Slot.Arcane, Slot.ArcaneX2)),
@@ -607,10 +629,6 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		cls: scopeOf(c).cls,
 		decksRunning: decksRunning(c)
 	})),
-	cardClassUsers: widget(CardClassUsersView, (c) => {
-		const cls = c.classFilter ?? 'neutral';
-		return { users: classCardUsers(c.payload.investigatorCareers, cls, CLASS_USERS), cls };
-	}),
 	deckIcons: widget(DeckIconsView, (c) => ({ totals: scopedSums(c.payload, scopeOf(c)).totals })),
 
 	// A deck is named only when its campaign is listed on the profile, or it has none.
@@ -638,15 +656,10 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 			investigatorMains
 		])
 	),
-	classAffinity: widget(ClassAffinityView, (c) => {
-		const all = classAffinities(c.payload);
-		const cls = classOf(c);
-		return {
-			classes: cls ? all.filter((a) => a.cls === cls) : all,
-			lead: !cls,
-			campaigns: campaignsShown(c)
-		};
-	}),
+	classAffinity: widget(ClassAffinityView, (c) => ({
+		classes: classAffinities(c.payload),
+		campaigns: campaignsShown(c)
+	})),
 	investigatorSkills: widget(InvestigatorSkillsView, (c) => ({
 		averages: statAverages(scopedCareers(c.payload, scopeOf(c)), rosterOf(c))
 	})),

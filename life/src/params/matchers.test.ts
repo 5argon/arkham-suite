@@ -22,7 +22,7 @@ describe('profile route matchers', () => {
 	});
 
 	it('cardSection matches a card-type sub-page OR a class', () => {
-		for (const s of ['core', 'asset', 'event', 'skill', 'keywords', 'levels']) {
+		for (const s of ['core', 'asset', 'event', 'skill', 'keywords', 'levels', 'extra']) {
 			expect(cardSection(s)).toBe(true);
 		}
 		// classes also live under cards/

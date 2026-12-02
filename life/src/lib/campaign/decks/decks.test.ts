@@ -24,6 +24,10 @@ import {
 	eventWithAction,
 	isAlly,
 	isFastEvent,
+	levelBetween,
+	specialistCards,
+	specialistMatrix,
+	specialistsFor,
 	eligibilityTargetsOf,
 	innateCards,
 	insightRows,
@@ -47,7 +51,6 @@ import {
 	basicWeaknessPool,
 	cardInsights,
 	cardUsageChapters,
-	classCardUsers,
 	MULTICLASS,
 	ownedCanonCards,
 	playerCardUsage,
@@ -252,11 +255,9 @@ describe('deck career', () => {
 		acc.add(deck('a', '01001', [{ slots: { '12020': 2 } }])); // the 2026 Machete
 		acc.add(deck('b', '01001', [{ slots: { '01020': 2 } }])); // the Core Set Machete
 		acc.add(deck('c', '01001', [{ slots: { '01520': 1 } }, { slots: { '12020': 1 } }])); // both
-		const { cardStats, investigatorDecks } = acc.result();
+		const { cardStats } = acc.result();
 		expect(cardStats['01520']).toEqual({ decks: 3, bought: 0 });
 		expect(cardStats['12020']).toEqual({ decks: 2, bought: 0 });
-		// Guardian cards in the decks: one, one, and both Machetes.
-		expect(investigatorDecks[0].classCards.guardian).toBe(4);
 		expect(countsFor('12020')).toEqual(['12020', '01520']);
 		expect(countsFor('01020')).toEqual(['01520']);
 	});
@@ -377,8 +378,7 @@ describe('deck history', () => {
 			cards: [{ code: '01020', decks: 2 }],
 			bought: [],
 			weaknesses: [],
-			partners: [],
-			classCards: { guardian: 2 }
+			partners: []
 		}
 	];
 	const history = buildDeckHistory({
@@ -444,7 +444,6 @@ describe('deck history', () => {
 		expect(roland.record.wins.total).toBe(1);
 		expect(winRate(roland.record)).toBe(50);
 		expect(roland.cards).toEqual([{ code: '01020', decks: 2 }]);
-		expect(roland.classCards).toEqual({ guardian: 2 });
 		expect(new Date(roland.firstPlayed!).getUTCFullYear()).toBe(2022);
 	});
 
@@ -831,15 +830,6 @@ describe('card views', () => {
 			'Rite of Seeking'
 		);
 	});
-
-	it('ranks the investigators who ran the most cards of a class', () => {
-		const careers = [
-			{ code: '01001', decks: 2, classCards: { seeker: 3, guardian: 9 } },
-			{ code: '01002', decks: 1, classCards: { seeker: 8 } },
-			{ code: '01003', decks: 1, classCards: { rogue: 5 } }
-		] as unknown as InvestigatorCareer[];
-		expect(classCardUsers(careers, 'seeker', 8).map((c) => c.code)).toEqual(['01002', '01001']);
-	});
 });
 
 describe('insight rows', () => {
@@ -1174,6 +1164,36 @@ describe('card type filters', () => {
 		expect(fight(card('01516'))).toBe(false); // .45 Automatic is not an event
 		expect(isFastEvent(card('04104'))).toBe(true);
 		expect(isFastEvent(card('01551'))).toBe(false);
+	});
+	it("puts every card in one of the class pages' three level bands", () => {
+		const bands = [levelBetween(0, 0), levelBetween(1, 2), levelBetween(3, 5)];
+		for (const c of getAllCards().filter(cardUtils.deckbuildingPlayerCardsFilter))
+			expect(bands.filter((has) => has(c)).length, c.name).toBe(1);
+		expect(bands[0](card('01588'))).toBe(true); // Emergency Cache
+		expect(bands[2](card('01694'))).toBe(true); // Charisma
+	});
+	it("counts a specialist card on the rows of its users' traits", () => {
+		const onTheirHeels = getAllCards().find((c) => c.name === 'On Their Heels')!;
+		// Roland Banks is Agency and Detective.
+		const usage = { [onTheirHeels.code]: { '01001': 2 } };
+		const matrix = specialistMatrix(usage, [card('01001'), card('01002')], null);
+		const decksOn = (trait: string) =>
+			matrix.traits.find((t) => t.trait === trait)?.cards.find((c) => c.card === onTheirHeels)
+				?.decks;
+		expect(decksOn('detective')).toBe(2);
+		expect(decksOn('hunter')).toBe(0);
+		expect(matrix.investigators).toEqual({ played: 1, total: 2 });
+		expect(matrix.cards).toEqual({ played: 1, total: specialistCards().length });
+
+		const rolands = specialistsFor(card('01001'), usage, null);
+		expect(rolands.find((s) => s.card === onTheirHeels)?.decks).toBe(2);
+		// The others of his traits show too, unused.
+		expect(rolands.length).toBeGreaterThan(1);
+		expect(rolands.filter((s) => s.card !== onTheirHeels).every((s) => s.decks === 0)).toBe(true);
+		// Daisy Walker can't include it.
+		expect(specialistsFor(card('01002'), usage, null).some((s) => s.card === onTheirHeels)).toBe(
+			false
+		);
 	});
 	it('reads a resource cost, never an X or a missing one', () => {
 		expect(costsBetween(0, 2)(card('01588'))).toBe(true); // Emergency Cache, 0

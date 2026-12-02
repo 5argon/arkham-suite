@@ -1,4 +1,4 @@
-<!-- @component A few spotlight cards as scans lit by lifetime use, each with its deck count, which opens the decks, and insight rows over the decks. -->
+<!-- @component A few spotlight cards as scans lit by lifetime use, each with its deck count, which opens the decks, and any insight rows over the decks. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { BorderedContainer } from '@5argon/arkham-life-ui';
@@ -14,8 +14,10 @@
 		CardDeckCount,
 		CardScanWall,
 		DecksModal,
-		DecksModalState
+		DecksModalState,
+		WidgetEmpty
 	} from '$lib/components/profile/_primitives';
+	import * as m from '$lib/paraglide/messages.js';
 	import InsightTable from './InsightTable.svelte';
 
 	let {
@@ -28,7 +30,7 @@
 	}: {
 		spotlights: SpotlightCard[];
 		cardStats: Record<CardCode, CardStat>;
-		rows: InsightRow[];
+		rows?: InsightRow[];
 		/** The decks behind a card's count. */
 		decksRunning: (code: CardCode) => CountedDecks;
 		cols?: number;
@@ -55,8 +57,10 @@
 				{/snippet}
 			</CardScanWall>
 		</BorderedContainer>
-		<InsightTable {rows} />
+		{#if rows}<InsightTable {rows} />{/if}
 		{@render children?.()}
 	</div>
 	<DecksModal {modal} />
+{:else}
+	<WidgetEmpty>{m.cards_none_owned()}</WidgetEmpty>
 {/if}

@@ -46,7 +46,7 @@ import type { StandaloneEntry } from '$lib/campaign/records/recorded-state';
 import { standaloneResolvedEntries } from '$lib/campaign/outcomes/standalone-logs';
 import { buildTraumaTally, attributeTraumaInvestigators } from '$lib/campaign/outcomes/trauma';
 import { buildBespoke } from '$lib/campaign/campaigns/registry';
-import { cardClasses, deckFrontCode } from '$lib/campaign/decks/card-identity';
+import { canonInvestigator, cardClasses, deckFrontCode } from '$lib/campaign/decks/card-identity';
 import { deckCareerAccumulator, type DeckInput } from '$lib/campaign/decks/deck-career';
 import { buildDeckHistory, namedInsightDecks } from '$lib/campaign/decks/deck-history';
 import { stripNames } from '$lib/profile/strip-names';
@@ -454,7 +454,7 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 	const cardUsage: Record<CardCode, number> = {};
 	const investigatorsByCampaign: Record<string, CardCode[]> = {};
 	const specialistCodes = specialistCodeSet();
-	const specialistInv = new Map<CardCode, Set<CardCode>>();
+	const specialistUsage: Record<CardCode, Record<CardCode, number>> = {};
 	const insightCodes = insightTrackedCodeSet();
 	const cantripGroups = coreCantripCards().map((s) => s.codes);
 	const insightDecks: InsightDeck[] = [];
@@ -484,9 +484,9 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 		for (const code of chain.inPlay) {
 			cardUsage[code] = (cardUsage[code] ?? 0) + 1;
 			if (specialistCodes.has(code)) {
-				const users = specialistInv.get(code) ?? new Set<CardCode>();
-				users.add(inv);
-				specialistInv.set(code, users);
+				const users = (specialistUsage[code] ??= {});
+				const canon = canonInvestigator(inv);
+				users[canon] = (users[canon] ?? 0) + 1;
 			}
 		}
 		// Without a decklist a deck says nothing about which cards it could have used.
@@ -539,8 +539,6 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 		});
 	}
 
-	const specialistUsage: Record<CardCode, CardCode[]> = {};
-	for (const [code, users] of specialistInv) specialistUsage[code] = [...users].sort();
 	return {
 		cardUsage,
 		investigatorsByCampaign,

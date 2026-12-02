@@ -70,7 +70,7 @@
 	// other, then card number.
 	const settings = $derived.by((): GroupingSortingSettings => {
 		if (core) return { grouping: ['class'], sortingOrder: ['level', 'position'] };
-		return groupBy === 'product'
+		return groupBy === 'product' || oneClass
 			? { grouping: ['set'], sortingOrder: ['class', 'position'] }
 			: { grouping: [], sortingOrder: ['class', 'set', 'position'] };
 	});

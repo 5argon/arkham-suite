@@ -254,7 +254,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		expect(unflaggedAndUnplaced.map((w) => w.id)).toEqual([]);
 	});
 
-	it('inner-page widgets stay offered on the outer page; specialist belongs to By Class', () => {
+	it('inner-page widgets stay offered on the outer page, but not on the class pages', () => {
 		const keywordsOffered = sharedWidgetsForPane('cardsKeywords').map((w) => w.id);
 		expect(keywordsOffered).toEqual(
 			expect.arrayContaining([
@@ -264,19 +264,20 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 				'customizableCards'
 			])
 		);
-		expect(keywordsOffered).not.toContain('specialistCards');
 		// A widget placed by an inner page's default stays addable to the outer cards page.
 		const cardsHomeOffered = sharedWidgetsForPane('cardsHome').map((w) => w.id);
-		for (const id of [
-			'cardHistory',
-			'skillCards',
-			'permanentCards',
-			'level5Cards',
-			'specialistCards'
-		]) {
+		for (const id of ['cardHistory', 'skillCards', 'permanentCards', 'level5Cards']) {
 			expect(cardsHomeOffered).toContain(id);
 		}
-		expect(sharedWidgetsForPane('cardClassDetail').map((w) => w.id)).toContain('specialistCards');
+		const classOffered = sharedWidgetsForPane('cardClassDetail').map((w) => w.id);
+		for (const id of [
+			...keywordsOffered,
+			'skillCards',
+			'level5Cards',
+			'specialistCards',
+			'classAffinity'
+		])
+			expect(classOffered).not.toContain(id);
 	});
 
 	it('every widget of a deck page needs decks, so Log-only mode replaces it', () => {

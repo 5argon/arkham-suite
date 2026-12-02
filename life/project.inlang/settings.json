@@ -47,6 +47,7 @@
 			"./messages/profile/cards/skill/{languageTag}.json",
 			"./messages/profile/cards/keywords/{languageTag}.json",
 			"./messages/profile/cards/levels/{languageTag}.json",
+			"./messages/profile/cards/extra/{languageTag}.json",
 			"./messages/profile/investigators/{languageTag}.json",
 			"./messages/profile/investigators/class/{languageTag}.json",
 			"./messages/profile/standalones/{languageTag}.json",

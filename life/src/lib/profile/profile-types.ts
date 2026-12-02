@@ -238,9 +238,6 @@ export interface InvestigatorDecks {
 	weaknesses: CardCount[];
 	/** The investigators most often in the same campaign, most first. */
 	partners: CardCount[];
-	/** Card class → cards of that class their decks ran, one per deck and card. A multi-class card
-	 *  counts under each of its classes. */
-	classCards: Record<string, number>;
 }
 
 /** The outcome of a tracked campaign play. */
@@ -404,8 +401,8 @@ export interface CardsSegment {
 	investigatorsByCampaign: Record<string, CardCode[]>;
 	/** Canonical card code → the one deck that used it; joined with its campaign at assembly. */
 	usedOnceRaw: Record<CardCode, UsedOnceContext>;
-	/** Specialist card code → investigator codes whose decks used it. */
-	specialistUsage: Record<CardCode, CardCode[]>;
+	/** Specialist card code → canonical investigator → their decks that ran it. */
+	specialistUsage: Record<CardCode, Record<CardCode, number>>;
 	insightDecks: InsightDeck[];
 	eligibilityInsights: Record<string, EligibilityInsight>;
 	charismaTopDecks: DeckTopEntry[];

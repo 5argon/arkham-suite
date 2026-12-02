@@ -3,9 +3,12 @@
 	import type { CardCode, Product } from '@5argon/arkham-kohaku';
 	import { cardByCode } from '$lib/card-data';
 	import type { CountedDecks } from '$lib/campaign/decks/deck-views';
-	import { canonCardCode, cardClasses, PLAYER_CLASSES } from '$lib/campaign/decks/card-identity';
-	import { spotlightTiles, type SpotlightCard } from '$lib/campaign/utils/card-filters';
-	import { isCardOwned } from '$lib/campaign/utils/ownership';
+	import { cardClasses, PLAYER_CLASSES } from '$lib/campaign/decks/card-identity';
+	import {
+		ownedSpotlights,
+		spotlightTiles,
+		type SpotlightCard
+	} from '$lib/campaign/utils/card-filters';
 	import {
 		CardSquares,
 		SectionLabel,
@@ -28,13 +31,7 @@
 		decksRunning: (code: CardCode) => CountedDecks;
 	} = $props();
 
-	const shown = $derived(
-		spotlights.filter(
-			(s) =>
-				s.codes.some((code) => isCardOwned(cardByCode(code)?.product, ownedProducts)) ||
-				(cardStats[canonCardCode(s.displayCode)]?.decks ?? 0) > 0
-		)
-	);
+	const shown = $derived(ownedSpotlights(spotlights, cardStats, ownedProducts));
 	const classOf = (s: SpotlightCard): string | undefined => {
 		const card = cardByCode(s.displayCode);
 		return card ? cardClasses(card)[0] : undefined;

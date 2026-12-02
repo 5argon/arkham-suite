@@ -66,6 +66,7 @@ export type PaneId =
 	| 'cardsSkill'
 	| 'cardsKeywords'
 	| 'cardsLevels'
+	| 'cardsExtra'
 	| 'investigatorsHome'
 	| 'investigatorClassDetail'
 	| 'investigatorDetail';
@@ -83,6 +84,7 @@ export const SHARED_PANES: readonly SharedPaneId[] = [
 	'cardsSkill',
 	'cardsKeywords',
 	'cardsLevels',
+	'cardsExtra',
 	'investigatorsHome',
 	'investigatorClassDetail',
 	'investigatorDetail'
@@ -165,7 +167,6 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('basicWeaknesses')
 		],
 		cardClassDetail: [
-			full('classAffinity'),
 			full('cardInsights'),
 			full('playerCardUsage'),
 			full('cardStaples'),
@@ -175,14 +176,9 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('shrivellingCosmicFlame'),
 			full('wardArcaneInitiate'),
 			full('survivorStaples'),
-			full('cardClassUsers'),
-			full('permanentCards'),
-			full('exceptionalCards'),
-			full('level5Cards'),
-			full('skillCards'),
-			full('researchedCards'),
-			full('customizableCards'),
-			full('specialistCards')
+			full('classLevel0Cards'),
+			full('classLevel1To2Cards'),
+			full('classLevel3To5Cards')
 		],
 		cardsCore: [
 			full('cardHistory'),
@@ -206,12 +202,14 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('meleeAssets'),
 			full('toolAssets'),
 			full('spellAssets'),
+			full('tomeAssets'),
 			full('handAssets'),
 			full('twoHandedAssets'),
 			full('arcaneAssets'),
 			full('allyAssets'),
 			full('accessoryAssets'),
-			full('bodyAssets')
+			full('bodyAssets'),
+			full('permanentCards')
 		],
 		cardsEvent: [
 			full('eventsByClass'),
@@ -260,6 +258,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('level4Cards'),
 			full('level5Cards')
 		],
+		cardsExtra: [full('covenantCards'), full('xpCards'), full('specialistCards')],
 		investigatorsHome: [
 			full('investigatorCareer'),
 			full('classAffinity'),
@@ -272,7 +271,6 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('investigatorVersions')
 		],
 		investigatorClassDetail: [
-			full('classAffinity'),
 			full('investigatorMains'),
 			full('investigatorUsage'),
 			full('investigatorTable'),
@@ -353,7 +351,8 @@ const REPLACED_ON_PANE: Partial<Record<SharedPaneId, Record<string, string>>> = 
 		campaignTiles: 'campaignOverview',
 		campaignTilesChapterOne: 'campaignOverview',
 		campaignTilesChapterTwo: 'campaignOverview'
-	}
+	},
+	cardClassDetail: { level5Cards: 'classLevel3To5Cards' }
 };
 
 function normalizeSlot(

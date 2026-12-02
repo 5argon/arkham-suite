@@ -364,101 +364,125 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'permanent-card-usage',
 		m.framework_label_permanent_cards,
 		'playerCards',
-		[...CARD_PAGES, 'cardsKeywords'],
+		['cardsHome', 'cardsKeywords', 'cardsAsset'],
 		'cardsKeywords',
-		{
-			...wide,
-			classLabel: m.framework_label_permanent_cards_class
-		}
+		wide
 	),
 	def(
 		'exceptionalCards',
 		'exceptional-card-usage',
 		m.framework_label_exceptional_cards,
 		'playerCards',
-		[...CARD_PAGES, 'cardsKeywords'],
+		['cardsHome', 'cardsKeywords'],
 		'cardsKeywords',
-		{
-			...wide,
-			classLabel: m.framework_label_exceptional_cards_class
-		}
+		wide
 	),
 	...[
-		[1, m.framework_label_level1_cards, m.framework_label_level1_cards_class] as const,
-		[2, m.framework_label_level2_cards, m.framework_label_level2_cards_class] as const,
-		[3, m.framework_label_level3_cards, m.framework_label_level3_cards_class] as const,
-		[4, m.framework_label_level4_cards, m.framework_label_level4_cards_class] as const,
-		[5, m.framework_label_level5_cards, m.framework_label_level5_cards_class] as const
-	].map(([level, label, classLabel]) =>
+		[1, m.framework_label_level1_cards] as const,
+		[2, m.framework_label_level2_cards] as const,
+		[3, m.framework_label_level3_cards] as const,
+		[4, m.framework_label_level4_cards] as const,
+		[5, m.framework_label_level5_cards] as const
+	].map(([level, label]) =>
 		def(
 			`level${level}Cards`,
 			`level-${level}-card-usage`,
 			label,
 			'playerCards',
-			[...CARD_PAGES, 'cardsLevels'],
+			['cardsHome', 'cardsLevels'],
 			'cardsLevels',
-			{
-				...wide,
-				classLabel
-			}
+			wide
 		)
+	),
+	def(
+		'covenantCards',
+		'covenants',
+		m.framework_label_covenant_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'xpCards',
+		'xp-cards',
+		m.framework_label_xp_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'specialistCards',
+		'specialist-cards',
+		m.framework_label_specialist_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	// A class page's cards by how far an investigator has to reach for them.
+	def(
+		'classLevel0Cards',
+		'level-0-card-usage',
+		m.framework_label_class_level0_cards,
+		'playerCards',
+		['cardClassDetail'],
+		'cardClassDetail',
+		{ ...wide, classLabel: m.framework_label_class_level0_cards_class }
+	),
+	def(
+		'classLevel1To2Cards',
+		'level-1-2-card-usage',
+		m.framework_label_class_level1_to2_cards,
+		'playerCards',
+		['cardClassDetail'],
+		'cardClassDetail',
+		{ ...wide, classLabel: m.framework_label_class_level1_to2_cards_class }
+	),
+	def(
+		'classLevel3To5Cards',
+		'level-3-5-card-usage',
+		m.framework_label_class_level3_to5_cards,
+		'playerCards',
+		['cardClassDetail'],
+		'cardClassDetail',
+		{ ...wide, classLabel: m.framework_label_class_level3_to5_cards_class }
 	),
 	def(
 		'skillCards',
 		'skill-usage',
 		m.framework_label_skill_cards,
 		'playerCards',
-		[...CARD_PAGES, 'cardsSkill'],
+		['cardsHome', 'cardsSkill'],
 		'cardsSkill',
-		{
-			...wide,
-			classLabel: m.framework_label_skill_cards_class
-		}
+		wide
 	),
 	def(
 		'researchedCards',
 		'researched-card-usage',
 		m.framework_label_researched_cards,
 		'playerCards',
-		[...CARD_PAGES, 'cardsKeywords'],
+		['cardsHome', 'cardsKeywords'],
 		'cardsKeywords',
-		{
-			...wide,
-			classLabel: m.framework_label_researched_cards_class
-		}
+		wide
 	),
 	def(
 		'exileCards',
 		'exile-card-usage',
 		m.framework_label_exile_cards,
 		'playerCards',
-		[...CARD_PAGES, 'cardsKeywords'],
+		['cardsHome', 'cardsKeywords'],
 		'cardsKeywords',
-		{
-			...wide,
-			classLabel: m.framework_label_exile_cards_class
-		}
+		wide
 	),
 	def(
 		'customizableCards',
 		'customizable-cards',
 		m.framework_label_customizable_cards,
 		'playerCards',
-		[...CARD_PAGES, 'cardsKeywords'],
+		['cardsHome', 'cardsKeywords'],
 		'cardsKeywords',
-		{
-			...wide,
-			classLabel: m.framework_label_customizable_cards_class
-		}
-	),
-	// Specialist cards are all Neutral, so they default to the class page.
-	def(
-		'specialistCards',
-		'specialist-cards',
-		m.framework_label_specialist_cards,
-		'playerCards',
-		CARD_PAGES,
-		'cardClassDetail',
 		wide
 	),
 	def(
@@ -637,6 +661,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	usage('meleeAssets', 'melee-asset-usage', m.framework_label_melee_assets, 'cardsAsset'),
 	usage('toolAssets', 'tool-asset-usage', m.framework_label_tool_assets, 'cardsAsset'),
 	usage('spellAssets', 'spell-asset-usage', m.framework_label_spell_assets, 'cardsAsset'),
+	usage('tomeAssets', 'tome-asset-usage', m.framework_label_tome_assets, 'cardsAsset'),
 	usage('handAssets', 'hand-asset-usage', m.framework_label_hand_assets, 'cardsAsset'),
 	usage(
 		'twoHandedAssets',
@@ -745,18 +770,6 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		wide
 	),
 	def(
-		'cardClassUsers',
-		'who-runs-these-cards',
-		m.framework_label_card_class_users,
-		'playerCards',
-		['cardClassDetail'],
-		'cardClassDetail',
-		{
-			...wide,
-			classLabel: m.framework_label_card_class_users_class
-		}
-	),
-	def(
 		'deckIcons',
 		'commit-icons',
 		m.framework_label_deck_icons,
@@ -819,9 +832,9 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'class-affinity',
 		m.framework_label_class_affinity,
 		'playerCards',
-		[...INVESTIGATOR_PAGES, 'cardClassDetail', 'home'],
+		['investigatorsHome', 'home'],
 		'investigatorsHome',
-		{ ...wide, classLabel: m.framework_label_class_affinity_class }
+		wide
 	),
 	def(
 		'investigatorSkills',

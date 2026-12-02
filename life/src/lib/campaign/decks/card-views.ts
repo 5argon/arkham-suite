@@ -14,7 +14,6 @@ import { isCardOwned } from '$lib/campaign/utils/ownership';
 import type {
 	CardCount,
 	CardStat,
-	InvestigatorCareer,
 	ProfilePayload,
 	UsedOnceEntry,
 	UsedOnceMap
@@ -493,18 +492,6 @@ export function cardLabels(codes: CardCode[]): Map<CardCode, string> {
 			return [c.code, clash && c.subname ? cardLabel({ ...c, name: c.subname }) : cardLabel(c)];
 		})
 	);
-}
-
-/** The investigators whose decks ran the most cards of a class, most first. */
-export function classCardUsers(
-	careers: InvestigatorCareer[],
-	cls: string,
-	count: number
-): InvestigatorCareer[] {
-	return careers
-		.filter((c) => (c.classCards[cls] ?? 0) > 0)
-		.sort((a, b) => (b.classCards[cls] ?? 0) - (a.classCards[cls] ?? 0) || b.decks - a.decks)
-		.slice(0, count);
 }
 
 /** Splits a list into two columns, the first taking the odd one. */

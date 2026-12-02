@@ -166,7 +166,6 @@ function investigatorCareers(
 				bought: [],
 				weaknesses: [],
 				partners: [],
-				classCards: {},
 				...ran.get(code),
 				code,
 				...deckSums(decks),

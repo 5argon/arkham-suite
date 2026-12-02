@@ -19,7 +19,6 @@ import {
 	canonInvestigator,
 	countsFor,
 	deckFrontCode,
-	cardClasses,
 	investigatorClass,
 	parallelSides
 } from './card-identity';
@@ -155,7 +154,6 @@ export function deckCareerAccumulator() {
 			bought: Map<CardCode, number>;
 			weaknesses: Map<CardCode, number>;
 			partners: Map<CardCode, number>;
-			classCards: Record<string, number>;
 		}
 	>();
 	/** Campaign → every investigator at a table with one of the subject's decks. */
@@ -174,8 +172,7 @@ export function deckCareerAccumulator() {
 						cards: new Map(),
 						bought: new Map(),
 						weaknesses: new Map(),
-						partners: new Map(),
-						classCards: {}
+						partners: new Map()
 					})
 					.get(investigator)!;
 			if (d.campaignId) {
@@ -217,9 +214,6 @@ export function deckCareerAccumulator() {
 				s.decks++;
 				s.last = { owner: d.owner, investigator: raw, campaignId: d.campaignId };
 				bump(mine.cards, code);
-				// How many cards of a class the deck ran, so only those actually in it.
-				if (inDeck.has(code))
-					for (const cls of cardClasses(c)) mine.classCards[cls] = (mine.classCards[cls] ?? 0) + 1;
 				if ((c.xp ?? 0) > 0 && first && !inFirst.has(code)) {
 					s.bought++;
 					bump(mine.bought, code);
@@ -277,8 +271,7 @@ export function deckCareerAccumulator() {
 					cards: topCounts(m.cards, INVESTIGATOR_CARDS),
 					bought: topCounts(m.bought, INVESTIGATOR_BOUGHT),
 					weaknesses: topCounts(m.weaknesses),
-					partners: topCounts(m.partners, INVESTIGATOR_PARTNERS),
-					classCards: m.classCards
+					partners: topCounts(m.partners, INVESTIGATOR_PARTNERS)
 				})),
 				partners: topCounts(partnerCampaigns),
 				weaknessDraws: [...weaknessDraws]

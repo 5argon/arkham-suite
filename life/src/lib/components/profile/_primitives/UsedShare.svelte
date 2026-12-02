@@ -12,6 +12,7 @@
 		total,
 		label = null,
 		lead,
+		text: wording,
 		small = false,
 		brief = false,
 		under = false
@@ -22,6 +23,8 @@
 		label?: string | null;
 		/** A heading that leads the line, in place of a label. */
 		lead?: Snippet;
+		/** In place of "52% used (23 / 44)", for a set of something else than cards. */
+		text?: string;
 		/** For a part of a set whose whole has its own line. */
 		small?: boolean;
 		/** Only "23/44"; it hovers to the whole text. */
@@ -32,7 +35,7 @@
 
 	const percent = $derived(sharePercent({ played, total }));
 	const mark = $derived(shareMark({ played, total }));
-	const text = $derived(m.cards_utilization_used({ played, total, percent }));
+	const text = $derived(wording ?? m.cards_utilization_used({ played, total, percent }));
 	const markLabel = $derived(
 		mark === 3
 			? m.cards_utilization_all()

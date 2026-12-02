@@ -1,4 +1,4 @@
-<!-- @component Every customizable card: its use count, the options decks ticked (with the latest investigator) and the levels reached; each count and level opens its decks. -->
+<!-- @component Every customizable card: its use count, the options with their XP as boxes, ticked once a deck unlocked them (with the latest investigator) and the levels reached; each count and level opens its decks. -->
 <script lang="ts">
 	import { CardLine, CardStrip } from '@5argon/arkham-life-ui';
 	import { customizableRows } from '$lib/campaign/utils/card-filters';
@@ -20,16 +20,14 @@
 
 	let {
 		customizableUsage,
-		source,
-		classFilter = null
+		source
 	}: {
 		customizableUsage: CustomizableUsage;
 		/** Where the counts find their decks. */
 		source: DeckSource;
-		classFilter?: string | null;
 	} = $props();
 
-	const rows = $derived(customizableRows(customizableUsage, classFilter));
+	const rows = $derived(customizableRows(customizableUsage));
 
 	const litChip =
 		'bg-secondary-100 dark:bg-secondary-900 text-secondary-700 dark:text-secondary-200 font-semibold';
@@ -62,6 +60,31 @@
 	});
 </script>
 
+<!-- One XP of an option, as a box of the upgrade sheet; ticked once a deck unlocked the option. -->
+{#snippet box(ticked: boolean)}
+	<svg viewBox="0 0 10 10" class="size-2.5 shrink-0" fill="none">
+		{#if ticked}
+			<rect width="10" height="10" rx="2" class="fill-secondary-600 dark:fill-secondary-400" />
+			<path
+				d="M2.6 5.2 4.3 6.9 7.5 3.3"
+				stroke-width="1.4"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				class="dark:stroke-primary-950 stroke-white"
+			/>
+		{:else}
+			<rect
+				x="0.5"
+				y="0.5"
+				width="9"
+				height="9"
+				rx="1.5"
+				class="stroke-primary-300 dark:stroke-primary-600"
+			/>
+		{/if}
+	</svg>
+{/snippet}
+
 {#if rows.length}
 	<div class="@container">
 		<div class="grid grid-cols-1 gap-x-6 gap-y-3 text-sm @2xl:grid-cols-2 @5xl:grid-cols-3">
@@ -86,8 +109,10 @@
 					</div>
 					{#each r.options as o, i (i)}
 						<div class="flex items-center gap-2">
-							<span class="text-primary-300 flex w-9 shrink-0 items-center tracking-tighter">
-								{'□'.repeat(o.boxes)}
+							<span class="flex w-15 shrink-0 items-center gap-0.5" aria-hidden="true">
+								{#each Array.from({ length: o.boxes }, (_, b) => b) as b (b)}
+									{@render box(o.count > 0)}
+								{/each}
 							</span>
 							<span
 								role="note"

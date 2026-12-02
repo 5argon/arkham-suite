@@ -16,13 +16,10 @@
 
 	let {
 		classes,
-		lead = true,
 		campaigns
 	}: {
 		/** Most decks first. */
 		classes: ClassAffinity[];
-		/** Label the first class as the main one; off on a class's own page. */
-		lead?: boolean;
 		/** Show what comes from campaign records (wins, endings); off while campaigns are hidden. */
 		campaigns: boolean;
 	} = $props();
@@ -101,7 +98,7 @@
 		>
 			<div class="space-y-2">
 				<div>
-					{#if isMain && lead}
+					{#if isMain}
 						<SectionLabel>{m.investigators_affinity_main()}</SectionLabel>
 					{/if}
 					<p class="{tone.text} {isMain ? 'text-3xl' : 'text-xl'} leading-tight font-bold">

@@ -53,6 +53,7 @@ export const DECK_PANES: readonly SharedPaneId[] = [
 	'cardsSkill',
 	'cardsKeywords',
 	'cardsLevels',
+	'cardsExtra',
 	'investigatorsHome',
 	'investigatorClassDetail',
 	'investigatorDetail'
