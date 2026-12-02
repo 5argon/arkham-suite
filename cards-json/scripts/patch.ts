@@ -11,6 +11,7 @@ import { decode as decodeAvif, encode as encodeAvif } from "@jsquash/avif"
 import { decode as decodeJpeg } from "@jsquash/jpeg"
 import { decode as decodePng } from "@jsquash/png"
 import { decode as decodeWebp } from "@jsquash/webp"
+import { extractKeywords } from "./keywords.ts"
 import { manualEdit } from "./manual-edit.ts"
 import { AhdbCard } from "./interfaces.ts"
 
@@ -111,17 +112,6 @@ manualEdit(playerdb)
 
 // Reduce JSON size by clearing text fields (keep only important keywords)
 console.log("Clearing text fields to reduce JSON size...")
-// kohaku reads these back into fields of its own.
-const importantKeywords = ["Fast.", "Reward.", "Advanced.", "Researched.", "Starting."]
-const extractKeywords = (text: string | undefined) => {
-  if (!text) return ""
-  const found = importantKeywords.filter(keyword => text.includes(keyword))
-  // "Dreaming 3." is its own line, kept on a line of its own for kohaku to find.
-  const dreaming = text.match(/(?:^|\n)(Dreaming \d+\.)/)
-  if (dreaming) found.push("\n" + dreaming[1])
-  return found.join(" ")
-}
-
 for (const card of playerdb) {
   card.text = extractKeywords(card.text)
   card.flavor = extractKeywords(card.flavor)

@@ -6,7 +6,7 @@ This `cards.json` is in the same format as stored in https://github.com/Kamalisk
 
 ## List of modifications
 
-- All `text` and `back_text` removed except some keywords (Fast, Reward, Advanced, Researched, Starting, Dreaming X), since site always show card images and will not render the card text. kohaku reads those keywords back into fields.
+- All `text` and `back_text` removed except some keywords (Fast, Reward, Advanced, Researched, Starting, Dreaming X) and the bold actions of its abilities (Fight, Evade, Investigate, Parley), since site always show card images and will not render the card text. kohaku reads those keywords back into fields.
 - The Scarlet Keys Upgrade Sheets are added after the last card of this expansion with card type "upgrade".
 
 ## `preview/`: cards before the community has them
