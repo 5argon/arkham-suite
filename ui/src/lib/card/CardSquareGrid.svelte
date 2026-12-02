@@ -10,7 +10,8 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 	import GroupingRender from './GroupingRender.svelte';
 	import type { CardItem, RecursivelyGroupedCardItem } from './card-item.js';
 	import { noMoreGroup, getCardItemKey } from './card-item.js';
-	import type { Card, LocalizationResolver } from '@5argon/arkham-kohaku';
+	import { ProductIcon } from '@5argon/arkham-icon';
+	import type { Card, LocalizationResolver, Product } from '@5argon/arkham-kohaku';
 	import { BorderedContainer } from '../container/index.js';
 	import { createTooltipState } from '../utility/tooltip-state.svelte.js';
 	import type { Snippet } from 'svelte';
@@ -50,7 +51,8 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 		showIconCount?: boolean;
 		/**
 		 * The groups flow on as one, with a thin bar where each next one starts, instead of a heading and
-		 * a box each.
+		 * a box each. Product groups all have a bar, the first one too, and with `showIconCount` the
+		 * product's icon beside it.
 		 */
 		groupBars?: boolean;
 	}
@@ -76,15 +78,22 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 
 	const cardsOf = (group: RecursivelyGroupedCardItem): CardItem[] =>
 		group.items.flatMap((item) => (noMoreGroup(item) ? [item] : cardsOf(item)));
-	/** Every card in order, told whether it starts a group after the first. */
+	/** Every card in order, told whether a bar goes before it, and of which product. */
 	const flow = $derived(
 		groupBars
 			? groups
-					.map(cardsOf)
-					.filter((cards) => cards.length > 0)
-					.flatMap((cards, g) => cards.map((item, i) => ({ item, starts: g > 0 && i === 0 })))
+					.map((group) => ({ product: group.product, cards: cardsOf(group) }))
+					.filter(({ cards }) => cards.length > 0)
+					.flatMap(({ product, cards }, g) =>
+						cards.map((item, i) => ({
+							item,
+							starts: i === 0 && (g > 0 || product !== undefined),
+							product: i === 0 ? product : undefined
+						}))
+					)
 			: []
 	);
+	const hasBars = $derived(flow.some(({ starts }) => starts));
 
 	function handleCardClick(card: Card, item: CardItem) {
 		if (onClick) {
@@ -110,7 +119,7 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 	/>
 {/snippet}
 
-{#snippet cardRender(item: CardItem, starts: boolean = false)}
+{#snippet cardRender(item: CardItem, starts: boolean = false, product?: Product)}
 	<div class={clsx('relative', showIconCount && 'flex flex-col items-center')}>
 		{#if starts}
 			<!-- In the gap before the card, so cards line up with or without it. -->
@@ -164,6 +173,14 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 		{/if}
 		{#if showIconCount}
 			<CardSquareCount count={item.iconCount ?? null} />
+			{#if product}
+				<!-- In the empty half of the count's row, beside the bar. -->
+				<span
+					class="text-primary-600 dark:text-primary-300 absolute bottom-0 left-0 flex h-4 items-center text-xs leading-none"
+				>
+					<ProductIcon {product} />
+				</span>
+			{/if}
 		{/if}
 		{#if cardFooter}
 			<!-- Takes the square's width without adding to it, so a long footer wraps instead of
@@ -242,12 +259,12 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 {#if groupBars}
 	<BorderedContainer>
 		<div
-			class="flex flex-wrap gap-y-1 {groups.length > 1 ? 'gap-x-2' : 'gap-x-1'}{showIconCount
+			class="flex flex-wrap gap-y-1 {hasBars ? 'gap-x-2' : 'gap-x-1'}{showIconCount
 				? ' -mb-2 lg:-mb-4'
 				: ''}"
 		>
-			{#each flow as { item, starts } (getCardItemKey(item))}
-				{@render cardRender(item, starts)}
+			{#each flow as { item, starts, product } (getCardItemKey(item))}
+				{@render cardRender(item, starts, product)}
 			{/each}
 		</div>
 	</BorderedContainer>
