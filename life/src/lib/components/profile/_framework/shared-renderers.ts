@@ -477,9 +477,9 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	deckIcons: widget(DeckIconsView, (c) => ({ totals: scopedSums(c.payload, scopeOf(c)).totals })),
 
 	deckShape: widget(DeckShapeView, (c) => ({ totals: scopedSums(c.payload, scopeOf(c)).totals })),
-	// A deck is named only when its campaign is listed on the profile.
+	// A deck is named only when its campaign is listed on the profile, or it has none.
 	deckRecords: widget(DeckRecordsView, (c) => ({
-		lines: deckRecordLines(scopedDecks(c.payload, scopeOf(c)).filter((d) => d.campaign))
+		lines: deckRecordLines(scopedDecks(c.payload, scopeOf(c)).filter((d) => d.campaign || d.free))
 	})),
 
 	investigatorCareer: widget(InvestigatorCareerView, (c) => {
