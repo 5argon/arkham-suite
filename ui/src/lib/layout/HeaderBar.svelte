@@ -1,4 +1,5 @@
 <script module lang="ts">
+	import type { Snippet } from 'svelte';
 	import type { Card } from '@5argon/arkham-kohaku';
 
 	interface UserInfo {
@@ -38,6 +39,8 @@
 		save?: SaveInfo;
 		/** Optional loading bar overlaid on the header's bottom edge. */
 		loading?: LoadingInfo;
+		/** A page's own tools, drawn as a second row of the bar so they read as part of the app, not the page. */
+		toolbar?: Snippet;
 	}
 </script>
 
@@ -48,7 +51,8 @@
 	import Button from '../button/Button.svelte';
 	import HoverTooltip from '../container/HoverTooltip.svelte';
 
-	const { siteName, iconUrl, theme = 'light', onThemeChange, user, save, loading }: Props = $props();
+	const { siteName, iconUrl, theme = 'light', onThemeChange, user, save, loading, toolbar }: Props =
+		$props();
 
 	let userMenuOpen = $state(false);
 	let themeButton: HTMLButtonElement | null = $state(null);
@@ -83,9 +87,9 @@
 
 <div
 	class="header-bg bg-primary-300/20 dark:bg-primary-950/20 text-primary-700 dark:text-secondary-100
-	border-secondary-400 dark:border-secondary-600 relative flex flex-row items-center justify-between
-	border-b-2 px-2 py-2 md:px-8 lg:px-16 mb-4"
+	border-secondary-400 dark:border-secondary-600 relative border-b-2 mb-4"
 >
+<div class="flex flex-row items-center justify-between px-2 py-2 md:px-8 lg:px-16">
 	<a href={resolve('')} class="flex flex-row items-center gap-2">
 		{#if iconUrl}
 			<img src={iconUrl} alt="Site icon" class="icon" />
@@ -243,6 +247,16 @@
 		{/if}
 	{/if}
 	</div>
+</div>
+
+	{#if toolbar}
+		<div
+			class="border-secondary-400/40 dark:border-secondary-600/40 flex min-h-9 flex-wrap items-center
+			justify-between gap-x-3 gap-y-1 border-t px-2 py-1 text-sm md:px-8 lg:px-16"
+		>
+			{@render toolbar()}
+		</div>
+	{/if}
 
 	{#if loading?.active}
 		<!-- Slim progress line on the header's bottom edge. Absolutely positioned so it
