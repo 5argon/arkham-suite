@@ -4,9 +4,10 @@ A generic tooltip that displays custom content inside a rounded frame with trans
 -->
 <script lang="ts">
 	import clsx from 'clsx';
-	import type { Snippet } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
 	import { fly } from 'svelte/transition';
 	import { computePosition, flip, shift, offset, autoUpdate } from '@floating-ui/dom';
+	import { floatingLayer } from '../utility/floating-layer.js';
 
 	interface Prop {
 		visible?: boolean;
@@ -24,15 +25,17 @@ A generic tooltip that displays custom content inside a rounded frame with trans
 	let x = $state(0);
 	let y = $state(0);
 
+	// Made with the page, so the first tooltip is as quick as the rest.
+	onMount(() => void floatingLayer());
+
 	/**
-	 * Move the floating node to `<body>` so it has NO containing-block ancestor — a
+	 * Move the floating node out to the document root, so it has NO containing-block ancestor: a
 	 * `position: fixed` tooltip must resolve against the viewport, but any ancestor with
 	 * a `transform`/`filter`/`backdrop-filter`/`contain` or a `container-type` (Tailwind
 	 * `@container`) silently becomes its containing block and the tooltip mis-anchors.
-	 * Rendered at the document root, it's immune to whatever wraps the trigger.
 	 */
-	function portalToBody(node: HTMLElement) {
-		document.body.appendChild(node);
+	function portal(node: HTMLElement) {
+		floatingLayer().appendChild(node);
 		return {
 			destroy() {
 				node.remove();
@@ -52,7 +55,7 @@ A generic tooltip that displays custom content inside a rounded frame with trans
 
 			const { x: newX, y: newY } = await computePosition(referenceElement, floatingElement, {
 				// The floating node is `position: fixed`, so floating-ui must resolve against the
-				// same containing block (see `portalToBody`).
+				// same containing block (see `portal`).
 				strategy: 'fixed',
 				placement: 'top',
 				middleware: [
@@ -73,7 +76,7 @@ A generic tooltip that displays custom content inside a rounded frame with trans
 {#if visible && referenceElement}
 	<div
 		bind:this={floatingElement}
-		use:portalToBody
+		use:portal
 		class={clsx(
 			'fixed z-50',
 			!interactive && 'pointer-events-none',
