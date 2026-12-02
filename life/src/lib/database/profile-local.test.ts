@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+	DEFAULT_PROFILE_SETTINGS,
+	type ProfileSettings
+} from '$lib/campaign/profile/profile-settings';
+import {
 	addDeck,
 	addFreeDecks,
 	addParticipant,
@@ -12,6 +16,7 @@ import {
 	updateFreeDeck,
 	updateRecordGeneral
 } from './document';
+import { makeCompiledProfileFile } from './compiled-profile';
 import { ACCOUNT_SUBJECT } from './profile-cache';
 import { buildSubjectPayload, segmentSignatures } from './profile-local';
 
@@ -210,6 +215,61 @@ describe('whose deck it is', () => {
 		expect(payload.subject.members[member!].name).toBe('Bea');
 		for (const key of [ACCOUNT_SUBJECT, bea.uid])
 			expect(buildSubjectPayload(doc, key).deckHistory[0].member).toBeUndefined();
+	});
+});
+
+describe('stripping names', () => {
+	/** A listed campaign and a free deck whose names appear nowhere else, under these settings. */
+	const profile = (settings: Partial<ProfileSettings>) => {
+		const doc = createEmptyDatabase({ name: 'Anna' });
+		const named = (name: string) => [
+			{
+				sequenceIndex: 0,
+				ahdbJson: JSON.stringify({ name, slots: { '01021': 1, '01088': 2 } })
+			}
+		];
+		const c = createCampaign(doc, { campaignCode: 'notz', title: 'Zebra Campaign' });
+		addDeck(doc, c.id, {
+			ownerUid: doc.owner.uid,
+			investigator: '01001',
+			versions: named('Zebra Deck')
+		});
+		updateRecordGeneral(doc, c.id, { finishDate: 1_000 });
+		doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, ...settings });
+		const payload = buildSubjectPayload(doc, doc.owner.uid);
+		const file = makeCompiledProfileFile(payload.subject, payload, '');
+		return { screen: JSON.stringify(payload), file: JSON.stringify(file) };
+	};
+
+	it('takes nothing out by default', () => {
+		const { screen, file } = profile({});
+		for (const json of [screen, file]) {
+			expect(json).toContain('Zebra Campaign');
+			expect(json).toContain('Zebra Deck');
+		}
+	});
+
+	it('takes each kind out of the file alone', () => {
+		const campaigns = profile({ stripCampaignNames: true });
+		expect(campaigns.file).not.toContain('Zebra Campaign');
+		expect(campaigns.file).toContain('Zebra Deck');
+		expect(campaigns.screen).toContain('Zebra Campaign');
+		const decks = profile({ stripDeckNames: true });
+		expect(decks.file).not.toContain('Zebra Deck');
+		expect(decks.file).toContain('Zebra Campaign');
+		expect(decks.screen).toContain('Zebra Deck');
+	});
+
+	it('takes them out of the private profiles too when asked', () => {
+		const both = profile({
+			stripCampaignNames: true,
+			stripDeckNames: true,
+			stripPrivateToo: true
+		});
+		expect(both.screen).not.toContain('Zebra');
+		expect(both.file).not.toContain('Zebra');
+		// On its own it strips nothing.
+		expect(profile({ stripPrivateToo: true }).screen).toContain('Zebra Deck');
 	});
 });
 

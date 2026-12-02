@@ -38,7 +38,8 @@ export interface ProfileSubject {
 /** A campaign listed on a profile. Dates are ms since epoch. */
 export interface ProfileCampaign {
 	id: string;
-	title: string;
+	/** The player's own; null when stripped (`stripNames`). */
+	title: string | null;
 	campaignCode: string;
 	difficulty: Difficulty;
 	/** Resolved from participants when set to auto; null when unknown. */
@@ -66,7 +67,8 @@ export interface UsedOnceEntry {
 	member?: number;
 	campaignId: string;
 	campaignCode: string;
-	campaignTitle: string;
+	/** Null when stripped. */
+	campaignTitle: string | null;
 	difficulty: Difficulty;
 	finishDate: number | null;
 }
@@ -128,7 +130,8 @@ export interface ProfileAchievementsData {
 
 export interface CalendarEntry {
 	campaignId: string;
-	title: string;
+	/** Null when stripped. */
+	title: string | null;
 	campaignCode: string;
 	family: string;
 	difficulty: string;
@@ -248,7 +251,9 @@ export interface PlayOutcome {
 }
 
 /** A deck joined with its campaign: the row of a deck history. */
-export interface DeckHistoryEntry extends Omit<DeckEntry, 'owner'> {
+export interface DeckHistoryEntry extends Omit<DeckEntry, 'owner' | 'name'> {
+	/** The deck's own name; null when stripped. */
+	name: string | null;
 	/** Empty for a deck the profile doesn't list (neither free nor of a listed campaign), whose
 	 *  `checks`, `customized` and `member` are unset too. */
 	cards: CardCode[];
@@ -260,7 +265,8 @@ export interface DeckHistoryEntry extends Omit<DeckEntry, 'owner'> {
 	date: number | null;
 	/** The campaign, when it is listed on the profile. */
 	campaign: {
-		title: string;
+		/** Null when stripped. */
+		title: string | null;
 		code: string;
 		difficulty: string;
 		playerCount: number | null;

@@ -1,7 +1,8 @@
 <!-- @component Every deck the subject played with an investigator: campaign, date, difficulty, upgrades, XP and how it ended; only the date, upgrades and XP while the profile hides campaigns. -->
 <script lang="ts">
 	import PlayerCount from '$lib/components/campaign/PlayerCount.svelte';
-	import { campaignName } from '$lib/database/record-names';
+	import { campaignName, playTitle } from '$lib/database/record-names';
+	import { ParallelSides } from '@5argon/arkham-life-ui';
 	import { deckOptionsLabel, type DeckListing } from '$lib/campaign/decks/deck-views';
 	import { difficultyAbbr } from '$lib/campaign/utils/difficulty';
 	import CampaignBadge from '$lib/components/campaign/CampaignBadge.svelte';
@@ -32,6 +33,10 @@
 	const tip = new HoverTipState();
 
 	const listed = $derived(listing.listed);
+	/** Without names, the column is for whose deck it is and how it was built. */
+	const deckColumn = $derived(
+		listed.some((d) => d.name !== null || d.member !== undefined || d.parallel || d.options)
+	);
 	const number = `${widgetTableCell} text-right tabular-nums text-black dark:text-white`;
 
 	const OUTCOME = {
@@ -46,7 +51,7 @@
 		columns={campaigns
 			? [
 					{ label: m.investigators_col_campaign() },
-					{ label: m.investigators_col_deck() },
+					...(deckColumn ? [{ label: m.investigators_col_deck() }] : []),
 					{ label: m.investigators_col_difficulty() },
 					{ label: m.investigators_col_upgrades(), align: 'right' },
 					{ label: m.investigators_col_xp(), align: 'right' },
@@ -54,7 +59,7 @@
 				]
 			: [
 					{ label: m.investigators_col_date() },
-					{ label: m.investigators_col_deck() },
+					...(deckColumn ? [{ label: m.investigators_col_deck() }] : []),
 					{ label: m.investigators_col_upgrades(), align: 'right' },
 					{ label: m.investigators_col_xp(), align: 'right' }
 				]}
@@ -70,9 +75,12 @@
 					<div class="flex items-start gap-2">
 						<CampaignBadge campaignCode={d.campaign.code} size="sm" />
 						<div class="min-w-0">
-							<p class="leading-snug font-medium text-black dark:text-white">{d.campaign.title}</p>
+							<p class="leading-snug font-medium text-black dark:text-white">
+								{playTitle(d.campaign.title, d.campaign.code)}
+							</p>
 							<p class="text-primary-500 text-xs">
-								{campaignName(d.campaign.code)} · <FinishDate ms={d.date} />
+								{#if d.campaign.title}{campaignName(d.campaign.code)} ·{/if}
+								<FinishDate ms={d.date} />
 							</p>
 						</div>
 					</div>
@@ -85,22 +93,23 @@
 					{/if}
 				{/if}
 			</td>
-			<td class="{widgetTableCell} text-primary-700 dark:text-primary-200">
-				<div class="flex items-start gap-2">
-					<MemberAvatar member={d.member} {tip} />
-					<p class="min-w-0">
-						{d.name || '—'}
-						{#if d.parallel}
-							<span class="text-primary-500 text-xs"
-								>· {m.investigators_deck_parallel({ side: d.parallel })}</span
-							>
-						{/if}
-						{#if d.options}
-							<span class="text-primary-500 text-xs">· {deckOptionsLabel(d.options)}</span>
-						{/if}
-					</p>
-				</div>
-			</td>
+			{#if deckColumn}
+				<td class="{widgetTableCell} text-primary-700 dark:text-primary-200">
+					<div class="flex items-start gap-2">
+						<MemberAvatar member={d.member} {tip} />
+						<div class="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
+							{#if d.name !== null}<span class="min-w-0">{d.name || '—'}</span>{/if}
+							<ParallelSides
+								front={d.parallel === 'front' || d.parallel === 'both'}
+								back={d.parallel === 'back' || d.parallel === 'both'}
+							/>
+							{#if d.options}
+								<span class="text-primary-500 text-xs">{deckOptionsLabel(d.options)}</span>
+							{/if}
+						</div>
+					</div>
+				</td>
+			{/if}
 			{#if campaigns}
 				<td class="{widgetTableCell} text-primary-700 dark:text-primary-200 whitespace-nowrap">
 					{d.campaign ? difficultyAbbr(d.campaign.difficulty) : '—'}

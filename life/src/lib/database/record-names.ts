@@ -13,6 +13,10 @@ export function campaignName(code: string): string {
 	return CAMPAIGN_CODES.has(code) ? u.campaignName(code as Campaign) : code;
 }
 
+/** A play's own title, or its campaign's name when it has none (a profile can strip them). */
+export const playTitle = (title: string | null, code: string): string =>
+	title || campaignName(code);
+
 /** A campaign-data family's name (`tskc` → "The Scarlet Keys"); an unknown family passes through. */
 export function familyName(family: string): string {
 	return getCampaignLog(family)?.db.name ?? family;

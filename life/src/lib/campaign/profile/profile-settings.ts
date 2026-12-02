@@ -126,6 +126,12 @@ export interface ProfileSettings {
 	hideCampaigns?: boolean;
 	/** Hide the Player Cards and Investigators pages and their widgets, which are read from decks. */
 	hidePlayerCards?: boolean;
+	/** Take the players' own campaign names out of the `.ahlifepro` file. */
+	stripCampaignNames?: boolean;
+	/** Take their deck names out of it. */
+	stripDeckNames?: boolean;
+	/** Take those names out of the private profiles too. */
+	stripPrivateToo?: boolean;
 	/** Treat each Return-to box's plays as plays of its original campaign: one campaign everywhere,
 	 *  with the Return-to box's extra scenarios and endings joined in, and no Return-to pages. */
 	combineReturnTo?: boolean;
@@ -297,6 +303,9 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	campaignLogOnly: {},
 	hideCampaigns: false,
 	hidePlayerCards: false,
+	stripCampaignNames: false,
+	stripDeckNames: false,
+	stripPrivateToo: false,
 	combineReturnTo: false,
 	alwaysDefaultLayouts: false
 };
@@ -450,6 +459,9 @@ export function resolveProfileSettings(
 		hidePlayerCards:
 			p.hidePlayerCards === true ||
 			(p as { campaignCategoriesOnly?: boolean }).campaignCategoriesOnly === true,
+		stripCampaignNames: p.stripCampaignNames === true,
+		stripDeckNames: p.stripDeckNames === true,
+		stripPrivateToo: p.stripPrivateToo === true,
 		combineReturnTo: readCombineReturnTo(p),
 		alwaysDefaultLayouts: p.alwaysDefaultLayouts === true
 	};

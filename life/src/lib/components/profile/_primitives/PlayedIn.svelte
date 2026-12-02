@@ -1,4 +1,4 @@
-<!-- @component Where a deck was played, on one line: in a play group's profile the player's avatar, then the investigator's strip, the campaign's icon (hovering to its title), its difficulty's symbol and its date. -->
+<!-- @component Where a deck was played, on one line: in a play group's profile the player's avatar, then the investigator's strip when given one, the campaign's icon (hovering to the play's title, or the campaign's name when titles are stripped), its difficulty's symbol and its date. -->
 <script lang="ts">
 	import { CardStrip } from '@5argon/arkham-life-ui';
 	import { ProductIcon } from '@5argon/arkham-icon';
@@ -6,6 +6,7 @@
 	import { Campaign, convert, type CardCode, type Product } from '@5argon/arkham-kohaku';
 	import { cardByCode } from '$lib/card-data';
 	import { slugForFamily } from '$lib/campaign/profile/profile-slugs';
+	import { playTitle } from '$lib/database/record-names';
 	import { familyOf } from '$lib/campaign/records/campaign-family';
 	import type { DifficultyTier } from '$lib/campaign/profile/profile-settings';
 	import DifficultyCoin from './DifficultyCoin.svelte';
@@ -14,14 +15,14 @@
 	import MemberAvatar from './MemberAvatar.svelte';
 
 	let {
-		investigator,
+		investigator = null,
 		campaign = null,
 		date,
 		member,
 		tip
 	}: {
-		investigator: CardCode;
-		campaign?: { code: string; title: string; difficulty: string } | null;
+		investigator?: CardCode | null;
+		campaign?: { code: string; title: string | null; difficulty: string } | null;
 		date: number | null;
 		/** Whose deck it was: an index into the profile subject's `members`. */
 		member?: number;
@@ -38,7 +39,8 @@
 		return convert.campaignToProduct(slug as Campaign);
 	}
 
-	const inv = $derived(cardByCode(investigator));
+	const inv = $derived(investigator ? cardByCode(investigator) : undefined);
+	const title = $derived(campaign ? playTitle(campaign.title, campaign.code) : '');
 	const product = $derived(campaign ? campaignProduct(campaign.code) : null);
 </script>
 
@@ -48,9 +50,9 @@
 	{#if campaign && product}
 		<span
 			role="img"
-			aria-label={campaign.title}
+			aria-label={title}
 			class="text-primary-700 dark:text-primary-300 flex w-8 shrink-0 justify-center text-2xl leading-none"
-			onmouseenter={(e) => tip.showText(campaign.title, e)}
+			onmouseenter={(e) => tip.showText(title, e)}
 			onmouseleave={tip.hide}
 		>
 			<ProductIcon {product} />

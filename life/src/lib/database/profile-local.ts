@@ -49,6 +49,7 @@ import { buildBespoke } from '$lib/campaign/campaigns/registry';
 import { cardClasses, deckFrontCode } from '$lib/campaign/decks/card-identity';
 import { deckCareerAccumulator, type DeckInput } from '$lib/campaign/decks/deck-career';
 import { buildDeckHistory, namedInsightDecks } from '$lib/campaign/decks/deck-history';
+import { stripNames } from '$lib/profile/strip-names';
 import { parseDeckVersions } from '$lib/campaign/decks/deck-versions';
 import {
 	chainFootprint,
@@ -850,7 +851,7 @@ export function assemblePayload(
 		traumaEvents: seg.logs.traumaTally.events,
 		memberUids
 	});
-	return {
+	const payload: ProfilePayload = {
 		...meta,
 		...logs,
 		...cards,
@@ -874,6 +875,7 @@ export function assemblePayload(
 		customizableUsage: customizableUsage(seg.cards.customizableUsage, playDates),
 		settings
 	};
+	return settings.stripPrivateToo ? stripNames(payload, settings) : payload;
 }
 
 /** Build a subject's payload fresh, bypassing the cache. */

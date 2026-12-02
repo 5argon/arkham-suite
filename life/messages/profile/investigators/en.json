@@ -124,18 +124,6 @@
 	"investigators_outcome_lost": "Lost",
 	"investigators_outcome_special": "Special ending",
 	"investigators_outcome_none": "No ending recorded",
-	"investigators_deck_parallel": [
-		{
-			"declarations": ["input side"],
-			"selectors": ["side"],
-			"match": {
-				"side=front": "parallel front",
-				"side=back": "parallel back",
-				"side=both": "parallel",
-				"side=*": "{side}"
-			}
-		}
-	],
 	"investigators_deck_fate": [
 		{
 			"declarations": ["input fate"],

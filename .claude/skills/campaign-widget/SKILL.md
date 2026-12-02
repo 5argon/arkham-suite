@@ -239,6 +239,14 @@ These pages read decks, not logs. Their data is the deck career:
 - A decklist is optional: a deck recorded with only its investigator still counts as a deck. Widgets
   that read lists say how many lists they read and show `decks_no_lists` when there are none.
 
+## The player's own names
+
+A campaign's title and a deck's name can be stripped from a profile (`stripNames`, always in the file
+maker, in private profiles when asked), so they are `string | null`. Show a title through
+`playTitle(title, code)`, and leave out a line that would repeat the campaign's name; a deck whose name
+is null goes by its investigator's card line (an unnamed deck's name is `''`). A new field holding such a
+name goes into `stripNames`; a test searches the file for leaks.
+
 ## Widget slugs
 
 Every definition has a `slug`, written out by hand: the widget's anchor, so `…/cards/asset#ally-asset-usage`

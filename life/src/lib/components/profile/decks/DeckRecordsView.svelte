@@ -1,6 +1,7 @@
 <!-- @component The standout decks: most XP spent, most upgrades, the largest and the smallest list, each under its campaign while campaigns show. -->
 <script lang="ts">
 	import { cardByCode } from '$lib/card-data';
+	import { playTitle } from '$lib/database/record-names';
 	import type { DeckRecordLine } from '$lib/campaign/decks/deck-views';
 	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
@@ -50,7 +51,11 @@
 						{[
 							d.name,
 							campaigns
-								? (d.campaign?.title ?? (d.free ? m.shared_deck_no_campaign() : null))
+								? d.campaign
+									? playTitle(d.campaign.title, d.campaign.code)
+									: d.free
+										? m.shared_deck_no_campaign()
+										: null
 								: null
 						]
 							.filter(Boolean)

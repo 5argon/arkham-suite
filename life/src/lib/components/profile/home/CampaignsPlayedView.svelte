@@ -53,10 +53,14 @@
 						/>
 					</div>
 					<div class="min-w-0">
-						<p class="text-primary-900 dark:text-primary-100 line-clamp-2 leading-snug font-medium">
-							{campaign.title}
-						</p>
-						<p class="truncate text-xs">
+						{#if campaign.title}
+							<p
+								class="text-primary-900 dark:text-primary-100 line-clamp-2 leading-snug font-medium"
+							>
+								{campaign.title}
+							</p>
+						{/if}
+						<p class="truncate {campaign.title ? 'text-xs' : ''}">
 							<span
 								class="font-semibold {style
 									? 'text-(--campaign-text-light) dark:text-(--campaign-text-dark)'

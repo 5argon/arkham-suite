@@ -1,7 +1,7 @@
-<!-- @component Campaign plays by year from their finish (or start) dates, newest first, with each play's outcome. -->
+<!-- @component Campaign plays by year from their finish (or start) dates, newest first, with each play's outcome. A play without a title is named by its campaign alone. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
-	import { campaignName } from '$lib/database/record-names';
+	import { campaignName, playTitle } from '$lib/database/record-names';
 	import type { CalendarEntry } from '$lib/profile/profile-types';
 	import { CappedList, SectionLabel, WidgetEmpty } from '$lib/components/profile/_primitives';
 	import CampaignBadge from '$lib/components/campaign/CampaignBadge.svelte';
@@ -59,19 +59,26 @@
 									class="flex min-w-0 basis-full items-center gap-2.5 @md:order-2 @md:basis-auto"
 								>
 									<CampaignBadge campaignCode={e.campaignCode} size="sm" />
-									<span class="min-w-0 text-black @md:truncate dark:text-white">{e.title}</span>
+									<span
+										class="min-w-0 @md:truncate {e.title
+											? 'text-black dark:text-white'
+											: `font-semibold ${style ? 'text-(--campaign-text-light) dark:text-(--campaign-text-dark)' : 'text-primary-400'}`}"
+										>{playTitle(e.title, e.campaignCode)}</span
+									>
 								</div>
 								<span
 									class="text-primary-400 shrink-0 pl-8.5 tabular-nums @md:order-1 @md:w-12 @md:pl-0"
 									>{monthDay(e)}</span
 								>
-								<span
-									class="min-w-0 flex-1 basis-0 truncate text-xs font-semibold @md:order-3 @md:flex-initial @md:basis-auto {style
-										? 'text-(--campaign-text-light) dark:text-(--campaign-text-dark)'
-										: 'text-primary-400'}"
-								>
-									{campaignName(e.campaignCode)}
-								</span>
+								{#if e.title}
+									<span
+										class="min-w-0 flex-1 basis-0 truncate text-xs font-semibold @md:order-3 @md:flex-initial @md:basis-auto {style
+											? 'text-(--campaign-text-light) dark:text-(--campaign-text-dark)'
+											: 'text-primary-400'}"
+									>
+										{campaignName(e.campaignCode)}
+									</span>
+								{/if}
 								{#if meta}
 									<span class="ml-auto shrink-0 font-semibold @md:order-4 {meta.cls}"
 										>{meta.label}</span
