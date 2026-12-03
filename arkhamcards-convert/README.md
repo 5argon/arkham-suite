@@ -30,6 +30,12 @@ functions.
   `z…` cycles, which campaign-data doesn't cover) as an unspecified campaign `.ahlifecam` next to
   the export: its decks, who played them, its dates and draft state, but no campaign log. Import it
   into a Database from the Campaign Archive.
+- `node detached.mjs <saved.ahlifedb>` fills in the decks of investigators whose deck was detached in
+  ArkhamCards: the guide's steps still name its ArkhamDB ids, and each whole upgrade chain is fetched
+  from ArkhamDB's public decks. Only recorded decks without versions change. Decks ArkhamDB won't
+  give (not shared, or deleted) are listed. The new file is written next to the one given, and
+  answers are kept in `arkhamdb-decks.json` next to the export, so running again on a newer save asks
+  only for what is missing.
 - `node engine/build.mjs --life-only` rebuilds only life's bundles, keeping the engine bundle.
 - `node replay.mjs [--campaign <code>]` writes each computed ArkhamCards log to `out/replay/` for
   inspection.
