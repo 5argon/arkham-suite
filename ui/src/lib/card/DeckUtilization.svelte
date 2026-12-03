@@ -16,16 +16,15 @@
 	interface Prop {
 		deck: Deck;
 		allowSideDeck?: boolean;
+		/** Maximum number of product icons to render inline before collapsing into a "..." button. */
+		maxInlineProducts?: number;
 	}
 	interface Count {
 		mainCount: number;
 		sideCount: number;
 	}
-	const { deck, allowSideDeck }: Prop = $props();
+	const { deck, allowSideDeck, maxInlineProducts = 10 }: Prop = $props();
 	const tooltip = createTooltipState<Product>();
-
-	/** Maximum number of product icons to render inline before collapsing into a "..." button. */
-	const maxInlineProducts = 10;
 
 	let modalOpen = $state(false);
 
@@ -128,7 +127,7 @@
 			{#each sortedCardPerProduct as { product, count }, i (i)}
 				<tr class="border-primary-300 dark:border-primary-700 border-b last:border-b-0">
 					<td class="py-1.5 pr-3 text-lg"><ProductIcon {product} /></td>
-					<td class="py-1.5 pr-3 whitespace-nowrap">{u.productName(product)}</td>
+					<td class="py-1.5 pr-3">{u.productName(product)}</td>
 					<td class="py-1.5 text-right tabular-nums">{displayCount(count)}</td>
 				</tr>
 			{/each}
