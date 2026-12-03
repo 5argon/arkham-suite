@@ -1,10 +1,14 @@
 <!--
 @component
-Toast notification that slides down from the top of the screen.
+Toast notification at the top of the screen, in the site's colors: the message type shows in the
+border and the icon only.
 Rendered by <ToastHost> – do not use directly.
 -->
 <script lang="ts">
 	import clsx from 'clsx';
+	import FaIcon from '../icon/FaIcon.svelte';
+	import { FaIconType } from '../icon/fa-icon-type.js';
+	import * as m from '../paraglide/messages.js';
 	import type { ToastType } from './toast-context.svelte.js';
 
 	interface Props {
@@ -16,47 +20,51 @@ Rendered by <ToastHost> – do not use directly.
 
 	const { message, type, visible, onDismiss }: Props = $props();
 
-	const colorClass = $derived(
-		type === 'success'
-			? 'bg-green-600 text-white border-green-700'
-			: type === 'error'
-				? 'bg-red-600 text-white border-red-700'
-				: 'bg-primary-700 dark:bg-primary-200 text-white dark:text-black border-primary-800 dark:border-primary-300',
-	);
-
-	const iconChar = $derived(type === 'success' ? '✓' : type === 'error' ? '✕' : 'ℹ');
+	const STYLE: Record<ToastType, { icon: FaIconType; border: string; tone: string }> = {
+		success: {
+			icon: FaIconType.NoticeSuccess,
+			border: 'border-secondary-500 dark:border-secondary-600',
+			tone: 'text-secondary-600 dark:text-secondary-400'
+		},
+		error: {
+			icon: FaIconType.NoticeError,
+			border: 'border-red-400 dark:border-red-500',
+			tone: 'text-red-600 dark:text-red-400'
+		},
+		info: {
+			icon: FaIconType.NoticeInfo,
+			border: 'border-primary-400 dark:border-primary-500',
+			tone: 'text-primary-500 dark:text-primary-400'
+		}
+	};
+	const style = $derived(STYLE[type]);
 </script>
 
+<!-- The full-width row centers the toast: a box placed at `left: 50%` wraps at half the screen. -->
 <div
 	class={clsx(
-		'fixed left-1/2 z-[200] flex -translate-x-1/2 items-center gap-3 rounded-lg border px-5 py-3 shadow-xl transition-all duration-300',
-		colorClass,
-		visible ? 'top-5 opacity-100' : '-top-20 opacity-0 pointer-events-none',
+		'pointer-events-none fixed inset-x-0 z-[200] flex justify-center px-4 transition-all duration-300',
+		visible ? 'top-3 opacity-100' : '-top-20 opacity-0'
 	)}
 	role="status"
 	aria-live="polite"
 >
-	<span class="text-lg font-bold leading-none">{iconChar}</span>
-	<span class="text-sm font-medium">{message}</span>
-	<button
-		type="button"
-		class="ml-2 rounded p-0.5 opacity-75 hover:opacity-100 focus:outline-none"
-		onclick={onDismiss}
-		aria-label="Dismiss"
+	<div
+		class={clsx(
+			'bg-primary-50 dark:bg-primary-900 text-primary-900 dark:text-primary-100 flex max-w-xl items-center gap-2 rounded border px-2.5 py-1 text-sm shadow-lg',
+			style.border,
+			visible && 'pointer-events-auto'
+		)}
 	>
-		<svg
-			xmlns="http://www.w3.org/2000/svg"
-			width="14"
-			height="14"
-			viewBox="0 0 24 24"
-			fill="none"
-			stroke="currentColor"
-			stroke-width="3"
-			stroke-linecap="round"
-			stroke-linejoin="round"
+		<FaIcon icon={style.icon} class={style.tone} />
+		<span class="min-w-0">{message}</span>
+		<button
+			type="button"
+			class="text-primary-500 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-100 cursor-pointer px-1 leading-none"
+			onclick={onDismiss}
+			aria-label={m.button_close()}
 		>
-			<line x1="18" y1="6" x2="6" y2="18"></line>
-			<line x1="6" y1="6" x2="18" y2="18"></line>
-		</svg>
-	</button>
+			<FaIcon icon={FaIconType.Clear} />
+		</button>
+	</div>
 </div>
