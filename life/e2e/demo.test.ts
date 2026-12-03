@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-test('home page has expected h1', async ({ page }) => {
+test('home page has the menu bar', async ({ page }) => {
 	await page.goto('/');
-	await expect(page.locator('h1')).toBeVisible();
+	await page.getByRole('menuitem', { name: 'File', exact: true }).click();
+	await expect(page.getByRole('menuitem', { name: 'Load Database…' })).toBeVisible();
 });

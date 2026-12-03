@@ -33,6 +33,12 @@
 	const handle = $derived((page.params as { handle: string }).handle);
 	const isReadOnly = $derived(scope !== 'private');
 	const base = $derived(`/p/${scope}/${handle}`);
+	/** The list this profile is in. */
+	const list = $derived(
+		scope === 'loaded'
+			? { href: '/p/external', label: m.framework_page_tab_external_profiles() }
+			: { href: '/p/view', label: m.framework_page_all_profiles() }
+	);
 
 	const payload = $derived(
 		!databaseStore.doc
@@ -66,7 +72,7 @@
 </script>
 
 {#snippet tools()}
-	<a href="/p" class={tool}>← {m.framework_page_all_profiles()}</a>
+	<a href={list.href} class={tool}>← {list.label}</a>
 	<div class="flex items-center gap-2">
 		{#if !isReadOnly && databaseStore.profileStatus === 'updating'}
 			<span class="text-primary-500 flex items-center gap-1 text-xs">
@@ -96,7 +102,7 @@
 			<BorderedContainer>
 				<div class="flex flex-col items-center gap-3 p-8 text-center">
 					<HelpParagraph>{m.framework_page_loaded_profile_not_found()}</HelpParagraph>
-					<Button highlighted label={m.framework_page_all_profiles()} onClick="/p" />
+					<Button highlighted label={list.label} onClick={list.href} />
 				</div>
 			</BorderedContainer>
 		{:else}

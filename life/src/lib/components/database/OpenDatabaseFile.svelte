@@ -1,24 +1,22 @@
-<!-- @component Picks an `.ahlifedb` (or its plain `.json`) and opens it as the database, then navigates to `then`. Belongs inside a `DatabaseGate`: opening before storage has been read would let the late read land on top of the opened file. -->
+<!-- @component Picks an `.ahlifedb` (or its plain `.json`) and opens it as the database. Belongs inside a `DatabaseGate`: opening before storage has been read would let the late read land on top of the opened file. -->
 <script lang="ts">
-	import { goto } from '$app/navigation';
-
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { errorMessage } from '$lib/database/error-message';
 	import { readDataFile } from '$lib/database/file-format';
 	import * as m from '$lib/paraglide/messages.js';
 
-	import ConfirmModal from './ConfirmModal.svelte';
-	import ErrorNotice from './ErrorNotice.svelte';
-	import FilePickerButton from './FilePickerButton.svelte';
+	import ConfirmModal from '../ConfirmModal.svelte';
+	import ErrorNotice from '../ErrorNotice.svelte';
+	import FilePickerButton from '../FilePickerButton.svelte';
 
 	interface Props {
-		then: string;
+		onOpened: () => void;
 		/** Confirm before replacing a database that is already open. */
 		confirmReplace?: boolean;
 		disabled?: boolean;
 	}
 
-	const { then, confirmReplace = false, disabled = false }: Props = $props();
+	const { onOpened, confirmReplace = false, disabled = false }: Props = $props();
 
 	let busy = $state(false);
 	let error = $state<string | null>(null);
@@ -40,8 +38,12 @@
 		error = null;
 		busy = true;
 		try {
-			await databaseStore.importDocument(await readDataFile(file));
-			goto(then);
+			await databaseStore.importDocument(await readDataFile(file), {
+				name: file.name,
+				bytes: file.size,
+				savedAt: file.lastModified
+			});
+			onOpened();
 		} catch (e) {
 			error = errorMessage(e);
 			busy = false;

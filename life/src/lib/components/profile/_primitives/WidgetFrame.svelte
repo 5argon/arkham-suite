@@ -58,7 +58,7 @@ empty, as a visible blank to fill in.
 
 <section
 	id={slug}
-	class="widget-frame border-primary-200 dark:border-primary-700 bg-primary-50/40 dark:bg-primary-900/20 relative scroll-mt-[calc(var(--band-height,4rem)+0.75rem)] overflow-hidden rounded-lg border"
+	class="widget-frame border-primary-200 dark:border-primary-700 bg-primary-50/40 dark:bg-primary-900/20 relative scroll-mt-[calc(var(--header-height)+var(--band-height,4rem)+0.75rem)] overflow-hidden rounded-lg border"
 >
 	{#if title}
 		<div

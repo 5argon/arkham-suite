@@ -15,19 +15,29 @@ const ESCALATE_CHANGES = 20;
 /** Days since the last save that make the reminder insistent. */
 const ESCALATE_DAYS = 7;
 
+/** The `.ahlifedb` file the Database was last saved to or opened from. */
+export interface DatabaseFile {
+	name: string;
+	bytes: number;
+	/** ms since epoch. */
+	savedAt: number;
+}
+
 interface Checkpoint {
-	/** ms since epoch of the last `.ahlifedb` save. */
+	/** ms since epoch of the last `.ahlifedb` save, or of opening one. */
 	lastExportAt: number | null;
 	/** `doc.updatedAt` at that save. */
 	lastExportedDocUpdatedAt: number | null;
 	/** Edits written to browser storage since that save, one per debounced write. */
 	unexportedChanges: number;
+	file: DatabaseFile | null;
 }
 
 const EMPTY: Checkpoint = {
 	lastExportAt: null,
 	lastExportedDocUpdatedAt: null,
-	unexportedChanges: 0
+	unexportedChanges: 0,
+	file: null
 };
 
 function read(): Checkpoint {
@@ -68,7 +78,16 @@ class SaveStatus {
 	}
 
 	get lastSavedAt(): number | null {
-		return this.#state.lastExportAt;
+		return this.#state.file?.savedAt ?? this.#state.lastExportAt;
+	}
+
+	/** "5 minutes ago"; null before the first save. */
+	get lastSavedAgo(): string | null {
+		return this.lastSavedAt == null ? null : ago(Date.now() - this.lastSavedAt);
+	}
+
+	get file(): DatabaseFile | null {
+		return this.#state.file;
 	}
 
 	get changes(): number {
@@ -80,11 +99,12 @@ class SaveStatus {
 		this.#set({ ...this.#state, unexportedChanges: this.#state.unexportedChanges + 1 });
 	}
 
-	recordSave(doc: DatabaseDocument): void {
+	recordSave(doc: DatabaseDocument, file: DatabaseFile | null = null): void {
 		this.#set({
 			lastExportAt: Date.now(),
 			lastExportedDocUpdatedAt: doc.updatedAt,
-			unexportedChanges: 0
+			unexportedChanges: 0,
+			file
 		});
 	}
 
@@ -109,12 +129,9 @@ class SaveStatus {
 
 	/** "Last saved 5 minutes ago · 3 changes since"; null before the first save or change. */
 	summary(): string | null {
-		const { lastExportAt: last, unexportedChanges: changes } = this.#state;
-		if (last == null && changes === 0) return null;
-		const saved =
-			last == null
-				? m.database_save_never()
-				: m.database_save_last_saved({ when: ago(Date.now() - last) });
+		const { changes, lastSavedAgo: when } = this;
+		if (when == null && changes === 0) return null;
+		const saved = when == null ? m.database_save_never() : m.database_save_last_saved({ when });
 		return changes > 0 ? `${saved} · ${m.database_save_changes_since({ count: changes })}` : saved;
 	}
 }

@@ -1,4 +1,4 @@
-<!-- @component The band at the top of every profile page: who the profile is (a play group with its members), where this page sits, and the pages one step away. Tinted apart from the widgets below. The first row sticks to the top of the screen; once the pages one step away have scrolled under it, it turns solid and offers a way back up to them. -->
+<!-- @component The band at the top of every profile page: who the profile is (a play group with its members), where this page sits, and the pages one step away. Tinted apart from the widgets below. The first row sticks under the title bar; once the pages one step away have scrolled under it, it turns solid and offers a way back up to them. -->
 <script lang="ts">
 	import { CardCircle, FaIcon, FaIconType, UserDisplay } from '@5argon/arkham-life-ui';
 	import { onMount } from 'svelte';
@@ -32,7 +32,8 @@
 	/** The band has scrolled under its sticky row. */
 	let scrolled = $state(false);
 	function check() {
-		if (bar && end) scrolled = end.getBoundingClientRect().top < bar.offsetHeight;
+		if (bar && end)
+			scrolled = end.getBoundingClientRect().top < bar.getBoundingClientRect().bottom - 1;
 	}
 	onMount(check);
 
@@ -64,7 +65,7 @@
 	bind:this={bar}
 	{@attach tellHeight}
 	aria-label={m.framework_page_nav_label()}
-	class="sticky top-0 z-30 flex items-center gap-2 border px-3 py-2.5 sm:px-4 {scrolled
+	class="sticky top-(--header-height) z-30 flex items-center gap-2 border px-3 py-2.5 sm:px-4 {scrolled
 		? 'bg-primary-100 dark:bg-primary-900 border-primary-300 dark:border-primary-700 rounded-b-xl border-t-transparent shadow-md'
 		: `bg-primary-200/50 dark:bg-primary-800/50 border-primary-300/70 dark:border-primary-700/70 ${groups.length ? 'rounded-t-xl' : 'rounded-xl'}`}"
 >

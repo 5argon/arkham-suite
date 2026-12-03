@@ -13,7 +13,7 @@ export function ensureDatabaseLoaded(): Promise<void> {
 }
 
 /** Routes that stay reachable before a database exists. */
-export const BOOTSTRAP_ROUTES = ['/new'];
+export const BOOTSTRAP_ROUTES = ['/new', '/guides', '/about'];
 
 /** Ask the browser not to evict this origin's storage under disk pressure (best-effort). */
 export async function requestPersistentStorage(): Promise<boolean> {

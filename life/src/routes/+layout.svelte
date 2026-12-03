@@ -1,11 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
-	import { Body, HeaderBar, Main, ToastHost } from '@5argon/arkham-life-ui';
+	import { page } from '$app/state';
+	import { Body, Footer, HeaderBar, Main, ToastHost, type Menu } from '@5argon/arkham-life-ui';
 	import '../app.css';
 	import * as m from '$lib/paraglide/messages.js';
 	import { themeStorage } from '$lib/storage';
 	import { cardByCode } from '$lib/card-data';
+	import DatabaseDialogs from '$lib/components/database/DatabaseDialogs.svelte';
 	import DatabaseLoadError from '$lib/components/DatabaseLoadError.svelte';
 	import ErrorNotice from '$lib/components/ErrorNotice.svelte';
 	import { databaseStore } from '$lib/database/database.svelte';
@@ -71,6 +73,64 @@
 		};
 	});
 
+	let dialog = $state<'save' | 'load' | null>(null);
+	/** Bumped when another database is loaded, so the page starts over with it. */
+	let pageSeed = $state(0);
+
+	function handleLoaded() {
+		pageSeed++;
+		// Creating a database is done with once there is one.
+		if (page.route.id === '/new') goto('/');
+	}
+
+	const menus = $derived<Menu[]>([
+		{
+			label: m.menu_file(),
+			items: [
+				{
+					label: m.menu_file_save(),
+					onClick: () => (dialog = 'save'),
+					disabled: !databaseStore.hasDatabase
+				},
+				{
+					label: m.menu_file_load(),
+					onClick: () => (dialog = 'load'),
+					disabled: databaseStore.status === 'error'
+				},
+				{ label: m.database_title(), onClick: '/database', separated: true }
+			]
+		},
+		{
+			label: m.menu_archive(),
+			items: [
+				{ label: m.menu_archive_campaign(), onClick: '/archive' },
+				{ label: m.menu_archive_deck(), onClick: '/decks' }
+			]
+		},
+		{
+			label: m.menu_profile(),
+			items: [
+				{ label: m.menu_profile_view(), onClick: '/p/view' },
+				{ label: m.menu_profile_compile(), onClick: '/p/compile' },
+				{ label: m.menu_profile_external(), onClick: '/p/external', separated: true }
+			]
+		},
+		{
+			label: m.menu_settings(),
+			items: [
+				{ label: m.players_title(), onClick: '/players' },
+				{ label: m.settings_title(), onClick: '/settings' }
+			]
+		},
+		{
+			label: m.menu_help(),
+			items: [
+				{ label: m.guides_title(), onClick: '/guides' },
+				{ label: m.menu_help_about(), onClick: '/about' }
+			]
+		}
+	]);
+
 	const loading = $derived({
 		active: preloader.progress.active,
 		progress:
@@ -84,6 +144,8 @@
 			iconUrl="/image/icon/stat/agility.png"
 			onThemeChange={handleThemeChange}
 			siteName="arkham.life"
+			{menus}
+			sticky
 			{theme}
 			user={userInfo}
 			{save}
@@ -100,8 +162,13 @@
 						{m.database_save_error({ error: databaseStore.lastError })}
 					</ErrorNotice>
 				{/if}
-				{@render children()}
+				{#key pageSeed}
+					{@render children()}
+				{/key}
 			{/if}
 		</Main>
+		<Footer />
+
+		<DatabaseDialogs bind:open={dialog} onLoaded={handleLoaded} />
 	</ToastHost>
 </Body>

@@ -1,13 +1,19 @@
 /**
  * Save a file where the user picks: the native Save dialog (`showSaveFilePicker`, Chromium in a
- * secure context), else a plain download. Resolves false when the user cancelled the dialog.
+ * secure context), else a plain download. Resolves null when the user cancelled the dialog.
  */
+
+export interface SavedFile {
+	name: string;
+	bytes: number;
+}
 
 interface SaveFilePickerOptions {
 	suggestedName?: string;
 	types?: { description?: string; accept: Record<string, string[]> }[];
 }
 interface SaveFileHandle {
+	name: string;
 	createWritable(): Promise<{ write(data: string | Blob): Promise<void>; close(): Promise<void> }>;
 }
 type SaveFilePicker = (options?: SaveFilePickerOptions) => Promise<SaveFileHandle>;
@@ -18,7 +24,7 @@ async function saveBlob(opts: {
 	mime: string;
 	extension: string;
 	description: string;
-}): Promise<boolean> {
+}): Promise<SavedFile | null> {
 	const { suggestedName, blob, mime, extension, description } = opts;
 
 	const picker = (globalThis as { showSaveFilePicker?: SaveFilePicker }).showSaveFilePicker;
@@ -31,9 +37,9 @@ async function saveBlob(opts: {
 			const writable = await handle.createWritable();
 			await writable.write(blob);
 			await writable.close();
-			return true;
+			return { name: handle.name, bytes: blob.size };
 		} catch (err) {
-			if (err instanceof DOMException && err.name === 'AbortError') return false;
+			if (err instanceof DOMException && err.name === 'AbortError') return null;
 			// Any other failure (SecurityError, …) falls back to a download.
 		}
 	}
@@ -44,7 +50,7 @@ async function saveBlob(opts: {
 	a.download = suggestedName;
 	a.click();
 	URL.revokeObjectURL(url);
-	return true;
+	return { name: suggestedName, bytes: blob.size };
 }
 
 export async function saveTextFile(opts: {
@@ -54,7 +60,7 @@ export async function saveTextFile(opts: {
 	extension?: string;
 	/** What the Save dialog calls this kind of file. */
 	description: string;
-}): Promise<boolean> {
+}): Promise<SavedFile | null> {
 	const mime = opts.mime ?? 'application/json';
 	return saveBlob({
 		suggestedName: opts.suggestedName,
@@ -72,7 +78,7 @@ export async function saveBinaryFile(opts: {
 	extension?: string;
 	/** What the Save dialog calls this kind of file. */
 	description: string;
-}): Promise<boolean> {
+}): Promise<SavedFile | null> {
 	const mime = opts.mime ?? 'application/octet-stream';
 	const blob = opts.data instanceof Blob ? opts.data : new Blob([opts.data], { type: mime });
 	return saveBlob({

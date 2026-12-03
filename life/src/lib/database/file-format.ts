@@ -5,7 +5,7 @@
 import { gunzipSync, gzipSync, strFromU8, strToU8 } from 'fflate';
 
 import * as m from '$lib/paraglide/messages.js';
-import { saveBinaryFile, saveTextFile } from '$lib/save-file';
+import { saveBinaryFile, saveTextFile, type SavedFile } from '$lib/save-file';
 
 export type FileKind = 'db' | 'campaign' | 'profile';
 export type FileFormat = 'gzip' | 'json';
@@ -42,13 +42,13 @@ export function fileStem(prefix: string, name: string, suffix = ''): string {
 	return `${prefix}-${safeFileName(name)}${suffix}-${new Date().toISOString().slice(0, 10)}`;
 }
 
-/** Offer `text` for saving; false when the user cancelled the dialog. */
+/** Offer `text` for saving; null when the user cancelled the dialog. */
 export function saveArtifact(
 	kind: FileKind,
 	stem: string,
 	text: string,
 	format: FileFormat
-): Promise<boolean> {
+): Promise<SavedFile | null> {
 	const description = fileDescription(kind);
 	if (format === 'json') {
 		return saveTextFile({

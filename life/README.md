@@ -20,7 +20,7 @@ The **Database** is your entire local data file. It is stored in the browser's *
 
 The Database is _not_ just your campaigns — it is the whole document. In code it is the `DatabaseDocument` (`src/lib/database/document.ts`), held in memory by the reactive `databaseStore` (`src/lib/database/database.svelte.ts`).
 
-IndexedDB is only the working copy: the browser can evict it without warning (clearing site data, private browsing, disk pressure). The user's durable copy is the **`.ahlifedb`** file they **save** (never called a "backup" in the UI) on Save / Load Database; the header counts changes since the last save (`save-status.svelte.ts`).
+IndexedDB is only the working copy: the browser can evict it without warning (clearing site data, private browsing, disk pressure). The user's durable copy is the **`.ahlifedb`** file they **save** (never called a "backup" in the UI) with the File menu or on Manage Database; the header counts changes since the last save (`save-status.svelte.ts`).
 
 ### Campaign Archive
 
@@ -57,15 +57,19 @@ A per-subject precompute **cache** (`src/lib/database/profile-cache.ts`) keeps p
 
 | Route                                                                 | Purpose                                                                                      |
 | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `/`                                                                   | Home                                                                                         |
+| `/`                                                                   | Home, with what the Database holds and the file it is saved in                               |
 | `/new`                                                                | Create a Database                                                                            |
 | `/archive`, `/archive/new`, `/archive/edit`, `/archive/import-export` | The Campaign Archive                                                                         |
 | `/players`                                                            | Manage You, Other Players, and Play Groups                                                   |
 | `/p`                                                                  | List of profiles (you, players, play groups)                                                 |
+| `/p/view`, `/p/compile`, `/p/external`                                | The same list for one thing at a time, from the Profile menu                                 |
 | `/p/private/[uid]`                                                    | A profile — `home` / `campaigns` / `cards` / `investigators`, each with a `customize` editor |
 | `/database`                                                           | Save, load, or delete the Database                                                           |
 | `/settings`                                                           | Account-wide profile settings (owned products, tracked tiers, defaults)                      |
 | `/guides`                                                             | How arkham.life works                                                                        |
+| `/about`                                                              | What arkham.life is                                                                          |
+
+The File menu of the title bar saves and loads the Database in dialogs over any page (`src/lib/components/database/DatabaseDialogs.svelte`).
 
 ---
 

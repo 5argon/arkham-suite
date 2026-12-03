@@ -12,6 +12,8 @@
 	"plugin.inlang.messageFormat": {
 		"pathPattern": [
 			"./messages/common/{languageTag}.json",
+			"./messages/menu/{languageTag}.json",
+			"./messages/about/{languageTag}.json",
 			"./messages/archive/{languageTag}.json",
 			"./messages/players/{languageTag}.json",
 			"./messages/decks/{languageTag}.json",

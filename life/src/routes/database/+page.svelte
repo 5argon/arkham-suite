@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import {
 		BackButton,
@@ -12,28 +11,11 @@
 	} from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import { storageEstimate } from '$lib/database/bootstrap';
-	import { saveStatus } from '$lib/database/save-status.svelte';
 	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
-	import OpenDatabaseFile from '$lib/components/OpenDatabaseFile.svelte';
+	import LoadDatabase from '$lib/components/database/LoadDatabase.svelte';
+	import SaveDatabase from '$lib/components/database/SaveDatabase.svelte';
 	import SectionCard from '$lib/components/SectionCard.svelte';
-
-	let storage = $state<{ usage: number; quota: number; persisted: boolean } | null>(null);
-
-	onMount(async () => {
-		storage = await storageEstimate();
-	});
-
-	const usageLabel = $derived.by(() => {
-		if (!storage) return '';
-		const usage = m.database_storage_usage({
-			megabytes: (storage.usage / 1_048_576).toFixed(0)
-		});
-		return storage.persisted ? `${usage} · ${m.database_storage_persisted()}` : usage;
-	});
-
-	const saveSummary = $derived(saveStatus.summary());
 
 	let confirmDelete = $state(false);
 	let deleting = $state(false);
@@ -59,34 +41,12 @@
 
 	<DatabaseGate>
 		<SectionCard title={m.database_save_action()}>
-			<TextParagraph>{m.database_save_section_body()}</TextParagraph>
-			<Button
-				highlighted
-				label={m.database_save_action()}
-				icon={FaIconType.Export}
-				onClick={() => databaseStore.saveToFile()}
-			/>
-			{#if saveSummary}
-				<p class="text-primary-500 dark:text-primary-400 mt-3 text-xs">{saveSummary}</p>
-			{/if}
-			{#if storage}
-				<p class="text-primary-500 dark:text-primary-400 mt-1 text-xs">{usageLabel}</p>
-				<p class="text-primary-500 dark:text-primary-400 mt-1 text-xs">
-					{m.database_storage_note()}
-				</p>
-			{/if}
+			<SaveDatabase />
 		</SectionCard>
 
 		<div class="mt-6">
 			<SectionCard title={m.database_load_section_title()}>
-				<HelpParagraph
-					>{m.database_load_section_body_lead()}
-					<strong>{m.database_load_section_body_strong()}</strong>
-					{m.database_load_section_body_tail()}</HelpParagraph
-				>
-				<div class="mt-3">
-					<OpenDatabaseFile then="/archive" confirmReplace />
-				</div>
+				<LoadDatabase onOpened={() => goto('/archive')} />
 			</SectionCard>
 		</div>
 

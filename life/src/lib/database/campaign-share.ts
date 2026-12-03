@@ -58,7 +58,7 @@ export async function downloadCampaignShare(
 	const json = serializeCampaignShare(doc, campaignId);
 	if (!json) return false;
 	const stem = fileStem('arkham-campaign', findRecord(doc, campaignId)?.title ?? '');
-	return saveArtifact('campaign', stem, json, format);
+	return (await saveArtifact('campaign', stem, json, format)) !== null;
 }
 
 function isShareFile(value: unknown): value is CampaignShareFile {

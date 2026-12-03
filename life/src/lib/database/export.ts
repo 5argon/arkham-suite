@@ -15,25 +15,26 @@ export function serializeDatabase(doc: DatabaseDocument): string {
 export async function saveDatabase(doc: DatabaseDocument, format: FileFormat): Promise<boolean> {
 	const stem = fileStem('arkham-life', doc.owner.name);
 	const saved = await saveArtifact('db', stem, serializeDatabase(doc), format);
-	if (saved && format === 'gzip') saveStatus.recordSave(doc);
-	return saved;
+	if (saved && format === 'gzip') saveStatus.recordSave(doc, { ...saved, savedAt: Date.now() });
+	return saved !== null;
 }
 
 /** Save a stored value the app could not open, verbatim. */
-export function saveUnreadableDatabase(value: unknown): Promise<boolean> {
-	return saveArtifact(
+export async function saveUnreadableDatabase(value: unknown): Promise<boolean> {
+	const saved = await saveArtifact(
 		'db',
 		fileStem('arkham-life', 'unreadable'),
 		JSON.stringify(value, null, 2),
 		'gzip'
 	);
+	return saved !== null;
 }
 
-export function saveCompiledProfile(
+export async function saveCompiledProfile(
 	file: CompiledProfileFile,
 	format: FileFormat
 ): Promise<boolean> {
 	// Names repeat and change; the uid identifies the subject.
 	const stem = fileStem('arkham-life', file.subject.name, `-${file.subject.uid}-compiled-profile`);
-	return saveArtifact('profile', stem, JSON.stringify(file, null, 2), format);
+	return (await saveArtifact('profile', stem, JSON.stringify(file, null, 2), format)) !== null;
 }

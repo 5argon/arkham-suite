@@ -1,15 +1,16 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { goto } from '$app/navigation';
 	import {
 		Button,
 		BorderedContainer,
 		FaIconType,
-		PageLead,
 		ThumbnailCardButton
 	} from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
-	import OpenDatabaseFile from '$lib/components/OpenDatabaseFile.svelte';
+	import DatabaseOverview from '$lib/components/database/DatabaseOverview.svelte';
+	import OpenDatabaseFile from '$lib/components/database/OpenDatabaseFile.svelte';
 	import { preloader } from '$lib/preload/preloader.svelte';
 
 	onMount(() => preloader.warmSection('home'));
@@ -19,53 +20,54 @@
 	<title>{m.common_home_page_title()}</title>
 </svelte:head>
 
-<PageLead description={m.home_tagline()} title={m.common_arkham_life()}></PageLead>
-
 <DatabaseGate>
-	<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
-		<ThumbnailCardButton
-			description={m.archive_description()}
-			imageUrl="/image/thumbnail/home-campaign-archive.webp"
-			onClick="/archive"
-			title={m.archive_title()}
-		/>
-		<ThumbnailCardButton
-			description={m.decks_page_description()}
-			imageUrl="/image/thumbnail/home-campaign-archive.webp"
-			onClick="/decks"
-			title={m.decks_page_title()}
-		/>
-		<ThumbnailCardButton
-			description={m.framework_page_profiles_description()}
-			imageUrl="/image/thumbnail/home-profiles.webp"
-			onClick="/p"
-			title={m.framework_page_profiles_title()}
-		/>
-		<ThumbnailCardButton
-			description={m.players_description()}
-			imageUrl="/image/thumbnail/home-players.webp"
-			onClick="/players"
-			title={m.players_title()}
-		/>
-		<ThumbnailCardButton
-			description={m.database_description()}
-			imageUrl="/image/thumbnail/home-database.webp"
-			onClick="/database"
-			title={m.database_title()}
-		/>
-		<ThumbnailCardButton
-			description={m.settings_description()}
-			imageUrl="/image/thumbnail/home-settings.webp"
-			onClick="/settings"
-			title={m.settings_title()}
-		/>
-		<ThumbnailCardButton
-			description={m.guides_description()}
-			imageUrl="/image/thumbnail/home-guides.webp"
-			onClick="/guides"
-			title={m.guides_title()}
-		/>
-	</div>
+	{#snippet children(doc)}
+		<div class="mb-6"><DatabaseOverview {doc} /></div>
+		<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+			<ThumbnailCardButton
+				description={m.archive_description()}
+				imageUrl="/image/thumbnail/home-campaign-archive.webp"
+				onClick="/archive"
+				title={m.archive_title()}
+			/>
+			<ThumbnailCardButton
+				description={m.decks_page_description()}
+				imageUrl="/image/thumbnail/home-campaign-archive.webp"
+				onClick="/decks"
+				title={m.decks_page_title()}
+			/>
+			<ThumbnailCardButton
+				description={m.framework_page_profiles_description()}
+				imageUrl="/image/thumbnail/home-profiles.webp"
+				onClick="/p"
+				title={m.framework_page_profiles_title()}
+			/>
+			<ThumbnailCardButton
+				description={m.players_description()}
+				imageUrl="/image/thumbnail/home-players.webp"
+				onClick="/players"
+				title={m.players_title()}
+			/>
+			<ThumbnailCardButton
+				description={m.database_description()}
+				imageUrl="/image/thumbnail/home-database.webp"
+				onClick="/database"
+				title={m.database_title()}
+			/>
+			<ThumbnailCardButton
+				description={m.settings_description()}
+				imageUrl="/image/thumbnail/home-settings.webp"
+				onClick="/settings"
+				title={m.settings_title()}
+			/>
+			<ThumbnailCardButton
+				description={m.guides_description()}
+				imageUrl="/image/thumbnail/home-guides.webp"
+				onClick="/guides"
+				title={m.guides_title()}
+			/>
+		</div>
+	{/snippet}
 
 	{#snippet empty()}
 		<p class="text-primary-700 dark:text-primary-300 mx-auto mb-6 max-w-2xl text-center">
@@ -94,7 +96,7 @@
 					<h2 class="text-primary-900 dark:text-primary-100 text-lg font-semibold">
 						{m.home_open_title()}
 					</h2>
-					<OpenDatabaseFile then="/archive" />
+					<OpenDatabaseFile onOpened={() => goto('/archive')} />
 				</div>
 			</BorderedContainer>
 		</div>

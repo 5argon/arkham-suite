@@ -43,10 +43,14 @@ class Preloader {
 					'/archive',
 					'/decks',
 					'/p',
+					'/p/view',
+					'/p/compile',
+					'/p/external',
 					'/players',
 					'/settings',
 					'/database',
-					'/guides'
+					'/guides',
+					'/about'
 				]);
 			} else {
 				this.#warm('archive', ['/archive/edit', '/archive/new', '/archive/import']);

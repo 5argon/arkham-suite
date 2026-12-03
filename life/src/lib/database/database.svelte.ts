@@ -46,7 +46,7 @@ import {
 	segmentSignatures,
 	subjectMemberUids
 } from './profile-local';
-import { saveStatus } from './save-status.svelte';
+import { saveStatus, type DatabaseFile } from './save-status.svelte';
 import {
 	clearSnapshots,
 	deleteSnapshotsFor,
@@ -130,11 +130,11 @@ export class DatabaseStore {
 	}
 
 	/** Adopt an opened `.ahlifedb`. The opened file is the latest save. */
-	async importDocument(value: unknown): Promise<void> {
+	async importDocument(value: unknown, file?: DatabaseFile): Promise<void> {
 		this.#assertReplaceable();
 		const parsed = ops.parseDatabaseDocument(value);
 		this.#replace(parsed);
-		saveStatus.recordSave(parsed);
+		saveStatus.recordSave(parsed, file);
 		await this.#dropSnapshots();
 		await this.persistNow();
 	}
@@ -200,9 +200,9 @@ export class DatabaseStore {
 
 	// ─── Files ───────────────────────────────────────────────────────────────
 
-	/** Save the whole database as an `.ahlifedb` file. */
-	async saveToFile(): Promise<void> {
-		if (this.doc) await saveDatabase(this.doc, 'gzip');
+	/** Save the whole database as an `.ahlifedb` file; false when the user cancelled the dialog. */
+	async saveToFile(): Promise<boolean> {
+		return this.doc !== null && saveDatabase(this.doc, 'gzip');
 	}
 
 	/** Plain JSON for inspection; not a save. */

@@ -14,7 +14,7 @@
 	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 	import PlayerIdentityForm from '$lib/components/PlayerIdentityForm.svelte';
-	import OpenDatabaseFile from '$lib/components/OpenDatabaseFile.svelte';
+	import OpenDatabaseFile from '$lib/components/database/OpenDatabaseFile.svelte';
 	import SectionCard from '$lib/components/SectionCard.svelte';
 	import { randomPlayerCard } from '$lib/card-data';
 	import { databaseStore } from '$lib/database/database.svelte';
@@ -98,7 +98,7 @@
 		<SectionCard title={m.database_new_open_title()}>
 			<TextParagraph>{m.database_new_open_body()}</TextParagraph>
 			<div class="mt-3">
-				<OpenDatabaseFile then="/" confirmReplace disabled={busy} />
+				<OpenDatabaseFile onOpened={() => goto('/')} confirmReplace disabled={busy} />
 			</div>
 		</SectionCard>
 	</div>
