@@ -7,5 +7,11 @@
 	"layout_save": "Save",
 	"layout_why_save_aria": "Why saving matters",
 	"layout_theme_to_dark": "Switch to dark mode",
-	"layout_theme_to_light": "Switch to light mode"
+	"layout_theme_to_light": "Switch to light mode",
+	"layout_menu": "Menu",
+	"layout_copyright_about": "The information presented on this site about",
+	"layout_copyright_game": "Arkham Horror: The Card Game",
+	"layout_copyright_by": ", both literal and graphical, is copyrighted by",
+	"layout_copyright_publisher": "Fantasy Flight Games",
+	"layout_copyright_unaffiliated": ". This website is not produced, endorsed, supported, or affiliated with Fantasy Flight Games."
 }
