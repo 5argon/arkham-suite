@@ -43,10 +43,8 @@ export const SECONDARY_CLASS_INVESTIGATORS = [
 	'12013' // Isabelle Barnes
 ];
 
-/** The investigators whose deckbuilding, on any printing, lets in a few level 0 cards of other
- *  classes. */
+/** The investigators whose regular back lets in a few level 0 cards of other classes. */
 export const SPLASH_INVESTIGATORS = [
-	'01002', // Daisy Walker, on her parallel back
 	'02001', // Zoey Samaras
 	'02002', // Rex Murphy
 	'02003', // Jenny Barnes
@@ -121,6 +119,23 @@ export const PARALLEL_BACK_TRAITS: { id: string; trait: string; investigators: C
 	{ id: 'parallelSeal', trait: 'seal', investigators: ['04004'] }
 ];
 
+/** The investigators with a parallel. */
+export const PARALLEL_INVESTIGATORS = [
+	'01001', // Roland Banks
+	'01002', // Daisy Walker
+	'01003', // "Skids" O'Toole
+	'01004', // Agnes Baker
+	'01005', // Wendy Adams
+	'02001', // Zoey Samaras
+	'02002', // Rex Murphy
+	'02003', // Jenny Barnes
+	'02004', // Jim Culver
+	'02005', // "Ashcan" Pete
+	'03006', // Lola Hayes
+	'04004', // Father Mateo
+	'08007' // Monterey Jack
+];
+
 export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 	// Daisy Walker
 	investigatorWidgets(
@@ -134,6 +149,42 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
+	investigatorWidgets(SECONDARY_CLASS_INVESTIGATORS, [
+		{
+			id: 'secondaryClassUsage',
+			slug: 'secondary-class-card-usage',
+			label: m.framework_label_secondary_class_usage,
+			back: 'regular',
+			fullWidth: true
+		}
+	]),
+	investigatorWidgets(SPLASH_INVESTIGATORS, [
+		{
+			id: 'splashUsage',
+			slug: 'splash-card-usage',
+			label: m.framework_label_splash_usage,
+			investigatorLabel: m.framework_label_splash_usage_investigator,
+			back: 'regular',
+			fullWidth: true
+		},
+		{
+			id: 'splashRanking',
+			slug: 'most-used-splash-cards',
+			label: m.framework_label_splash_ranking,
+			investigatorLabel: m.framework_label_splash_ranking_investigator,
+			back: 'regular'
+		}
+	]),
+	investigatorWidgets(PARALLEL_INVESTIGATORS, [
+		{
+			id: 'parallelPlayerCardUsage',
+			slug: 'parallel-back-player-card-usage',
+			label: m.framework_label_player_card_usage_parallel,
+			investigatorLabel: m.framework_label_player_card_usage_investigator,
+			back: 'parallel',
+			fullWidth: true
+		}
+	]),
 	...PARALLEL_BACK_SPLASHES.map(({ id, classes, investigators }) => {
 		const cls = () => classes.map((c) => m.shared_class({ class: c })).join(' / ');
 		return investigatorWidgets(investigators, [
@@ -141,8 +192,9 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id,
 				slug: `parallel-back-${classes.join('-')}-splash-usage`,
 				label: () => m.framework_label_parallel_splash({ cls: cls() }),
-				investigatorLabel: ({ name }) =>
-					m.framework_label_parallel_splash_investigator({ cls: cls(), name }),
+				investigatorLabel: ({ decks }) =>
+					m.framework_label_parallel_splash_investigator({ cls: cls(), decks }),
+				back: 'parallel',
 				fullWidth: true
 			}
 		]);
@@ -154,33 +206,11 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id,
 				slug: `parallel-back-${trait}-card-usage`,
 				label: () => m.framework_label_parallel_trait({ cards: cards() }),
-				investigatorLabel: ({ name }) =>
-					m.framework_label_parallel_trait_investigator({ cards: cards(), name }),
+				investigatorLabel: ({ decks }) =>
+					m.framework_label_parallel_trait_investigator({ cards: cards(), decks }),
+				back: 'parallel',
 				fullWidth: true
 			}
 		]);
-	}),
-	investigatorWidgets(SECONDARY_CLASS_INVESTIGATORS, [
-		{
-			id: 'secondaryClassUsage',
-			slug: 'secondary-class-card-usage',
-			label: m.framework_label_secondary_class_usage,
-			fullWidth: true
-		}
-	]),
-	investigatorWidgets(SPLASH_INVESTIGATORS, [
-		{
-			id: 'splashUsage',
-			slug: 'splash-card-usage',
-			label: m.framework_label_splash_usage,
-			investigatorLabel: m.framework_label_splash_usage_investigator,
-			fullWidth: true
-		},
-		{
-			id: 'splashRanking',
-			slug: 'most-used-splash-cards',
-			label: m.framework_label_splash_ranking,
-			investigatorLabel: m.framework_label_splash_ranking_investigator
-		}
-	])
+	})
 ];

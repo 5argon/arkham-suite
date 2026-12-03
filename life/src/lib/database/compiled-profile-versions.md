@@ -96,3 +96,4 @@
 - 81→82: `investigatorCareers[].cards` counts every player card the investigator's decks ran, in place of `cardSets`. Older files no longer open (minimum readable format 82).
 - 82→83: `investigatorCareers[].splashes` counts the decks that splashed each card, and `deckHistory[].splashes` lists a deck's: the cards only an allowance of a few level 0 cards let in. Unset for a deck the profile doesn't list, and with `settings.hideCountedDecks`. Older files no longer open (minimum readable format 83).
 - 83→84: `investigatorCareers[].parallelBackCards` counts every player card the investigator's decks with the parallel back ran. Older files no longer open (minimum readable format 84).
+- 84→85: `investigatorCareers[].splashes` counts only the decks with the regular back. Older files no longer open (minimum readable format 85).

@@ -247,7 +247,7 @@ export interface InvestigatorDecks {
 	cards: CardCount[];
 	/** The same of their decks with the parallel back. */
 	parallelBackCards: CardCount[];
-	/** The cards they splashed, most first: those only an allowance of a few level 0 cards ("up to
+	/** The cards their decks with the regular back splashed, most first: those only an allowance of a few level 0 cards ("up to
 	 *  five level 0 cards from any other classes") let in. */
 	splashes: CardCount[];
 }

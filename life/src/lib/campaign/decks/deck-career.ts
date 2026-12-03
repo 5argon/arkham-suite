@@ -183,7 +183,7 @@ export function deckCareerAccumulator() {
 	const perInvestigator = new Map<CardCode, Map<CardCode, number>>();
 	/** Investigator → card → their decks on the parallel back that ran it. */
 	const onParallelBack = new Map<CardCode, Map<CardCode, number>>();
-	/** Investigator → card → their decks that splashed it. */
+	/** Investigator → card → their decks on the regular back that splashed it. */
 	const splashed = new Map<CardCode, Map<CardCode, number>>();
 	const weaknessDraws = new Map<CardCode, { decks: number; by: Map<CardCode, number> }>();
 
@@ -235,9 +235,9 @@ export function deckCareerAccumulator() {
 				d.investigator.alternateFrontCode,
 				d.investigator.alternateBackCode
 			);
-			for (const code of splashes) bumpIn(splashed, investigator, code);
 			if (hasParallelBack(parallel))
 				for (const code of cards) bumpIn(onParallelBack, investigator, code);
+			else for (const code of splashes) bumpIn(splashed, investigator, code);
 
 			const options = deckOptions(d.investigator);
 			decks.push({

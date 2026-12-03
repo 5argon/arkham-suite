@@ -95,45 +95,43 @@ export function isSplash({ investigator, meta }: DeckBuilder, card: Card): boole
 	return splash;
 }
 
-/** The player cards meeting `pred` on any of an investigator's printings, so a parallel back counts,
- *  by canonical code. */
-function cardsOfPrintings(
-	investigator: CardCode,
-	pred: (printing: Card, card: Card) => boolean
-): ReadonlySet<CardCode> {
-	const printings = investigatorPrintings(investigator);
-	return new Set(
-		canonPlayerCards()
-			.filter((card) => printings.some((p) => pred(p, card)))
-			.map((card) => card.code)
+/** The side of an investigator's card a deck is built on: their own, or the parallel's. */
+export type CardBack = 'regular' | 'parallel';
+
+const printingsOn = (investigator: CardCode, back: CardBack): Card[] => {
+	const parallel = parallelPrinting(investigator);
+	return investigatorPrintings(investigator).filter(
+		(p) => (p === parallel) === (back === 'parallel')
 	);
+};
+
+/** The player cards meeting `pred` on one of the printings with the back, by canonical code; worked out
+ *  once for each. */
+function cardsOnBack(pred: (printing: Card, card: Card) => boolean) {
+	const known = new Map<string, ReadonlySet<CardCode>>();
+	return (investigator: CardCode, back: CardBack = 'regular'): ReadonlySet<CardCode> => {
+		const key = `${back} ${investigator}`;
+		let cards = known.get(key);
+		if (!cards) {
+			const printings = printingsOn(investigator, back);
+			cards = new Set(
+				canonPlayerCards()
+					.filter((card) => printings.some((p) => pred(p, card)))
+					.map((card) => card.code)
+			);
+			known.set(key, cards);
+		}
+		return cards;
+	};
 }
 
-const _usable = new Map<CardCode, ReadonlySet<CardCode>>();
-/** Every player card an investigator can build with, under any deckbuilding choice. */
-export function usableCards(investigator: CardCode): ReadonlySet<CardCode> {
-	let usable = _usable.get(investigator);
-	if (!usable) {
-		usable = cardsOfPrintings(investigator, (p, card) =>
-			cardUtils.canUseWithMetaExpansion(p, {}, card)
-		);
-		_usable.set(investigator, usable);
-	}
-	return usable;
-}
+/** Every player card an investigator can build with on a back, under any deckbuilding choice. */
+export const usableCards = cardsOnBack((p, card) => cardUtils.canUseWithMetaExpansion(p, {}, card));
 
-const _splashable = new Map<CardCode, ReadonlySet<CardCode>>();
-/** Every player card an investigator can splash. */
-export function splashableCards(investigator: CardCode): ReadonlySet<CardCode> {
-	let splashable = _splashable.get(investigator);
-	if (!splashable) {
-		splashable = cardsOfPrintings(investigator, (p, card) =>
-			isSplash({ investigator: p, meta: {} }, card)
-		);
-		_splashable.set(investigator, splashable);
-	}
-	return splashable;
-}
+/** Every player card an investigator can splash on a back. */
+export const splashableCards = cardsOnBack((p, card) =>
+	isSplash({ investigator: p, meta: {} }, card)
+);
 
 /** The classes an option lets in as such, named or to choose from; none when it asks for a trait or the
  *  like. */
@@ -160,11 +158,11 @@ const secondaryClassesOn = (printing: Card): Set<string> =>
 			.flatMap((o) => namedClasses(o))
 	);
 
-/** An investigator's secondary classes, on any printing: Roland Banks's Seeker, the three Mandy
+/** An investigator's secondary classes, on the regular back: Roland Banks's Seeker, the three Mandy
  *  Thompson picks from. */
 export function secondaryClasses(investigator: CardCode): string[] {
 	const classes = new Set(
-		investigatorPrintings(investigator).flatMap((p) => [...secondaryClassesOn(p)])
+		printingsOn(investigator, 'regular').flatMap((p) => [...secondaryClassesOn(p)])
 	);
 	return PLAYER_CLASSES.filter((c) => classes.has(c));
 }
@@ -190,32 +188,5 @@ function isSecondaryClassCard(printing: Card, card: Card): boolean {
 	});
 }
 
-const _secondary = new Map<CardCode, ReadonlySet<CardCode>>();
 /** Every player card an investigator can take as their secondary class. */
-export function secondaryClassCards(investigator: CardCode): ReadonlySet<CardCode> {
-	let secondary = _secondary.get(investigator);
-	if (!secondary) {
-		secondary = cardsOfPrintings(investigator, isSecondaryClassCard);
-		_secondary.set(investigator, secondary);
-	}
-	return secondary;
-}
-
-/** The player cards an investigator's parallel back lets in, by canonical code; only those it lets in by
- *  its splash allowance with `splash`. */
-export function parallelBackCards(
-	investigator: CardCode,
-	{ splash = false }: { splash?: boolean } = {}
-): ReadonlySet<CardCode> {
-	const parallel = parallelPrinting(investigator);
-	if (!parallel) return new Set();
-	return new Set(
-		canonPlayerCards()
-			.filter((card) =>
-				splash
-					? isSplash({ investigator: parallel, meta: {} }, card)
-					: cardUtils.canUseWithMetaExpansion(parallel, {}, card)
-			)
-			.map((card) => card.code)
-	);
-}
+export const secondaryClassCards = cardsOnBack(isSecondaryClassCard);

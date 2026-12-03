@@ -318,7 +318,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		{
 			...wide,
 			classLabel: m.framework_label_player_card_usage_class,
-			investigatorLabel: m.framework_label_player_card_usage_investigator
+			investigatorLabel: m.framework_label_player_card_usage_investigator,
+			back: 'regular'
 		}
 	),
 	def(

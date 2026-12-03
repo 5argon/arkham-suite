@@ -8,6 +8,7 @@ import { secondaryClasses, splashableCards } from '$lib/campaign/decks/deck-acce
 import {
 	PARALLEL_BACK_SPLASHES,
 	PARALLEL_BACK_TRAITS,
+	PARALLEL_INVESTIGATORS,
 	SECONDARY_CLASS_INVESTIGATORS,
 	SPLASH_INVESTIGATORS
 } from './widgets/investigators';
@@ -103,6 +104,11 @@ describe("investigators' own widgets", () => {
 	it('the secondary class widget is for every investigator with a secondary class', () => {
 		const able = investigatorIdentities().filter((c) => secondaryClasses(c.code).length > 0);
 		expect(SECONDARY_CLASS_INVESTIGATORS).toEqual(able.map((c) => c.code));
+	});
+
+	it('the parallel widgets are for every investigator with a parallel', () => {
+		const able = investigatorIdentities().filter((c) => parallelPrinting(c.code));
+		expect(PARALLEL_INVESTIGATORS).toEqual(able.map((c) => c.code));
 	});
 
 	it('the parallel back widgets are for every trait and splash class a parallel back lets in', () => {

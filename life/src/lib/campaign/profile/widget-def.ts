@@ -1,4 +1,5 @@
 import type { CardCode } from '@5argon/arkham-kohaku';
+import type { CardBack } from '$lib/campaign/decks/deck-access';
 import { scenarioName } from '$lib/campaign/records/campaign-log-source';
 import type { Needs, PaneId, ProfileRow, SharedPaneId } from './profile-settings';
 
@@ -16,7 +17,10 @@ export interface WidgetDef {
 	/** Label on a class page, e.g. "Guardian Permanent Cards". */
 	classLabel?: (a: { cls: string }) => string;
 	/** Label on an investigator's page, e.g. "Player Card Usage in Daisy Walker's Decks". */
-	investigatorLabel?: (a: { name: string }) => string;
+	investigatorLabel?: (a: { decks: string }) => string;
+	/** The card back whose decks it covers on an investigator's page; unset for every deck. A widget of
+	 *  the cards a deck can take covers one. */
+	back?: CardBack;
 	/** Panes the picker offers it on. */
 	panes: PaneId[];
 	primaryPane: PaneId;

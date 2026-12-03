@@ -49,9 +49,10 @@ import type { ClearGridRow } from '$lib/campaign/outcomes/clear-status';
 import { playedFamiliesFrom } from '$lib/campaign/profile/profile-slugs';
 import { campaignGroupOf } from '$lib/campaign/utils/campaign-group';
 import { campaignCodeForFamily } from '$lib/components/campaign/campaign-identity';
-import { shows, type DifficultyTier } from '$lib/campaign/profile/profile-settings';
+import type { DifficultyTier } from '$lib/campaign/profile/profile-settings';
 import type { ProfilePayload } from '$lib/profile/profile-types';
 import * as m from '$lib/paraglide/messages.js';
+import { campaignsShown, deckSource, decksOnBack, ranOnBack } from './deck-source';
 import { widget, type RenderContext, type WidgetRenderer } from './widget-renderer';
 import AllAchievements from '../campaigns/AllAchievements.svelte';
 import TraumaTallyView from '../campaigns/TraumaTallyView.svelte';
@@ -109,7 +110,7 @@ import {
 	utilizationItems,
 	weaknessChapters
 } from '$lib/campaign/decks/card-views';
-import { usableCards } from '$lib/campaign/decks/deck-access';
+import { usableCards, type CardBack } from '$lib/campaign/decks/deck-access';
 import {
 	careerOf,
 	countedDecks,
@@ -117,8 +118,7 @@ import {
 	decksOf,
 	scopedSums,
 	type CountedDecks,
-	type DeckScope,
-	type DeckSource
+	type DeckScope
 } from '$lib/campaign/decks/deck-views';
 import {
 	ofClass,
@@ -137,9 +137,6 @@ import InvestigatorUsageView from '../investigators/InvestigatorUsageView.svelte
 import InvestigatorVersionsView from '../investigators/InvestigatorVersionsView.svelte';
 import InvestigatorDecksView from '../investigators/detail/InvestigatorDecksView.svelte';
 import InvestigatorHeaderView from '../investigators/detail/InvestigatorHeaderView.svelte';
-
-/** Whether a deck-page widget shows what comes from campaign records (wins, endings). */
-const campaignsShown = (c: RenderContext): boolean => shows('campaigns', c.payload.settings);
 
 /** How many rows the lists without a count option show. */
 const PER_SLOT = 3;
@@ -329,12 +326,6 @@ const weaknessPool = (c: RenderContext) =>
 const ranksOf = (c: RenderContext, type: PlayerCardType | null = null, core?: boolean) =>
 	rankedCards(c.payload.cardStats, { cls: c.classFilter, type, core });
 
-/** Where a count finds its decks; an investigator's page counts theirs. */
-export const deckSource = (c: RenderContext): DeckSource => ({
-	decks: c.investigator ? decksOf(c.payload, c.investigator) : c.payload.deckHistory,
-	campaigns: campaignsShown(c)
-});
-
 /** The decks that ran each card; an investigator's page counts theirs. */
 const cardStatsOf = (c: RenderContext): ProfilePayload['cardStats'] =>
 	c.investigator
@@ -342,7 +333,7 @@ const cardStatsOf = (c: RenderContext): ProfilePayload['cardStats'] =>
 		: c.payload.cardStats;
 
 /** The decks behind a card's count, for the count to open. */
-export const decksRunning =
+const decksRunning =
 	(c: RenderContext) =>
 	(printing: CardCode): CountedDecks => {
 		const code = canonCardCode(printing);
@@ -366,6 +357,18 @@ const investigatorMostUsed = (pick: 'levelZeroCards' | 'upgradedCards'): WidgetR
 		decksRunning: decksRunning(c),
 		linked: false
 	}));
+
+/** The cards a back lets in as tiles, filled by the decks with it; with `only`, just those. */
+export const cardsOfBack = (
+	c: RenderContext,
+	back: CardBack,
+	usable: ReadonlySet<CardCode>,
+	{ only = false }: { only?: boolean } = {}
+) => ({
+	cardStats: countStats(ranOnBack(c, back).filter((x) => !only || usable.has(x.code))),
+	usable,
+	decksRunning: decksOnBack(c, back)
+});
 
 export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	overview: widget(SingleCampaignSummary, (c) => ({
@@ -700,11 +703,11 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 			})
 	),
 	playerCardUsage: widget(PlayerCardUsageView, (c) => ({
-		cardStats: cardStatsOf(c),
 		ownedProducts: c.payload.settings.ownedProducts,
 		cls: scopeOf(c).cls,
-		usable: c.investigator ? usableCards(c.investigator) : null,
-		decksRunning: decksRunning(c)
+		...(c.investigator
+			? cardsOfBack(c, 'regular', usableCards(c.investigator))
+			: { cardStats: c.payload.cardStats, decksRunning: decksRunning(c) })
 	})),
 	deckIcons: widget(DeckIconsView, (c) => ({ totals: scopedSums(c.payload, scopeOf(c)).totals })),
 

@@ -74,13 +74,7 @@ import {
 } from './card-views';
 import { COVERAGE_AWARDS } from '$lib/campaign/profile/profile-settings';
 import { deckCareerAccumulator, type DeckInput } from './deck-career';
-import {
-	parallelBackCards,
-	secondaryClassCards,
-	secondaryClasses,
-	splashableCards,
-	usableCards
-} from './deck-access';
+import { secondaryClassCards, secondaryClasses, splashableCards, usableCards } from './deck-access';
 import { buildDeckHistory, namedInsightDecks } from './deck-history';
 import { emptyDeckTotals } from './deck-totals';
 import { parseDeckVersions, type DeckVersionSlots } from './deck-versions';
@@ -347,7 +341,8 @@ describe('deck career', () => {
 	it('counts apart what the decks with the parallel back ran', () => {
 		const acc = deckCareerAccumulator();
 		acc.add(deck('a', '02001', [{ slots: { '01020': 1 } }]));
-		const parallel = deck('b', '02001', [{ slots: { '01020': 1, '01059': 1 } }]);
+		// Shrivelling is a splash on either back.
+		const parallel = deck('b', '02001', [{ slots: { '01020': 1, '01060': 1 } }]);
 		acc.add({
 			...parallel,
 			investigator: { ...parallel.investigator, alternateBackCode: '90059' }
@@ -355,8 +350,9 @@ describe('deck career', () => {
 		const [zoey] = acc.result().investigatorDecks;
 		expect(zoey.cards.map((c) => c.decks).sort()).toEqual([1, 2]);
 		expect(zoey.parallelBackCards).toEqual(
-			[canonCardCode('01020'), canonCardCode('01059')].sort().map((code) => ({ code, decks: 1 }))
+			[canonCardCode('01020'), canonCardCode('01060')].sort().map((code) => ({ code, decks: 1 }))
 		);
+		expect(zoey.splashes).toEqual([]);
 	});
 
 	it('counts as splashed only what the level 0 allowance let in', () => {
@@ -511,12 +507,13 @@ describe('what an investigator can use', () => {
 	const code = (name: string, xp: number) =>
 		canonCardCode(getAllCards().find((c) => c.name === name && (c.xp ?? 0) === xp)!.code);
 
-	it('takes in every printing and every deckbuilding choice', () => {
+	it('takes in every deckbuilding choice, on one card back', () => {
 		const daisy = usableCards('01002');
 		expect(daisy.has(code('Shrivelling', 0))).toBe(true);
 		expect(daisy.has(code('Shrivelling', 3))).toBe(false);
 		// Only her parallel back lets in level 0 Guardian cards.
-		expect(daisy.has(code('Machete', 0))).toBe(true);
+		expect(daisy.has(code('Machete', 0))).toBe(false);
+		expect(usableCards('01002', 'parallel').has(code('Machete', 0))).toBe(true);
 		// Charlie Kane picks two classes of the five.
 		const charlie = usableCards('09018');
 		for (const name of ['Machete', 'Deduction', 'Switchblade', 'Shrivelling', 'Lucky!'])
@@ -544,22 +541,22 @@ describe('what an investigator can use', () => {
 		expect(daniela.has(code('Lucky!', 0))).toBe(true);
 		expect(daniela.has(code('Will to Survive', 3))).toBe(true);
 		// Zoey Samaras's parallel back splashes Mystic cards that are not Blessed or a Charm.
-		const parallel = parallelBackCards('02001', { splash: true });
+		const parallel = splashableCards('02001', 'parallel');
 		expect(parallel.has(code('Shrivelling', 0))).toBe(true);
 		expect(parallel.has(code('Holy Rosary', 0))).toBe(false);
-		expect(parallelBackCards('02001').has(code('Holy Rosary', 0))).toBe(true);
+		expect(usableCards('02001', 'parallel').has(code('Holy Rosary', 0))).toBe(true);
 		expect(parallel.has(code('Deduction', 0))).toBe(false);
 		// Parallel Rex Murphy takes Cursed cards of any class, Fortune and Blessed ones only if Cursed.
-		const rex = parallelBackCards('02002');
+		const rex = usableCards('02002', 'parallel');
 		expect(rex.has(code('Promise of Power', 0))).toBe(true);
 		expect(rex.has(code('Spirit of Humanity', 2))).toBe(true);
 		expect(rex.has(code('Surprising Find', 1))).toBe(false);
 		// Parallel Lola Hayes takes level 5 cards only if neutral.
-		const lola = parallelBackCards('03006');
+		const lola = usableCards('03006', 'parallel');
 		expect(lola.has(code('Deduction', 2))).toBe(true);
 		expect(lola.has(code('The Eye of Truth', 5))).toBe(false);
 		// Parallel Jenny Barnes takes Talents of other classes, not the permanent ones.
-		const jenny = parallelBackCards('02003');
+		const jenny = usableCards('02003', 'parallel');
 		expect(jenny.has(code('Physical Training', 2))).toBe(true);
 		expect(jenny.has(code('Studious', 3))).toBe(false);
 		// On her own back Zoey only splashes.
