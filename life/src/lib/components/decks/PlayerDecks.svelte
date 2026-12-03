@@ -172,7 +172,7 @@ and page through every deck they played. Search, sort, page and filters live in 
 	}
 
 	// ─── One deck ───────────────────────────────────────────────────────────────
-	let viewing = $state<Deck | null>(null);
+	let viewing = $state.raw<Deck | null>(null);
 	function view(d: ListDeck) {
 		viewing = buildDeckFromVersions(d.versions, cardResolver, tabooLists);
 	}
@@ -232,9 +232,12 @@ and page through every deck they played. Search, sort, page and filters live in 
 		{data.allCount ? m.decks_page_no_match() : m.decks_page_empty()}
 	</p>
 {:else}
-	<div class="flex flex-col gap-2">
+	<div class="grid grid-cols-1 gap-3 xl:grid-cols-2">
 		{#each data.items as deck (deck.id)}
-			<DeckListItem {deck} onView={() => view(deck)} onEdit={() => (editingId = deck.id)} />
+			<!-- Wrapped: DeckBanner renders a helper svg sibling that would take its own cell. -->
+			<div class="flex min-w-0 flex-col">
+				<DeckListItem {deck} onView={() => view(deck)} onEdit={() => (editingId = deck.id)} />
+			</div>
 		{/each}
 	</div>
 	<div class="mt-6 flex justify-center">

@@ -68,9 +68,20 @@ export function buildDeckFromVersions(
 	}
 }
 
-/** An empty AhdbDeck, so an investigator recorded without a deck renders like a deck. */
-function blankDeckJson(investigatorCode: string): string {
+/** An empty AhdbDeck with the investigator's choices, so one recorded without a deck renders like a
+ *  deck. */
+function blankDeckJson(investigator: DeckInvestigator): string {
+	const { investigatorCode } = investigator;
 	const name = cardByCode(investigatorCode)?.name ?? investigatorCode;
+	const meta = {
+		alternate_front: investigator.alternateFrontCode,
+		alternate_back: investigator.alternateBackCode,
+		faction_selected: investigator.factionSelected,
+		faction_1: investigator.faction1,
+		faction_2: investigator.faction2,
+		option_selected: investigator.optionSelected,
+		deck_size_selected: investigator.deckSizeSelected
+	};
 	const epoch = '1970-01-01T00:00:00Z';
 	const blank: AhdbDeck = {
 		id: `deckless-${investigatorCode}`,
@@ -90,7 +101,7 @@ function blankDeckJson(investigatorCode: string): string {
 		xp_adjustment: null,
 		exile_string: null,
 		taboo_id: 0,
-		meta: '{}',
+		meta: JSON.stringify(Object.fromEntries(Object.entries(meta).filter(([, v]) => v != null))),
 		tags: '',
 		previous_deck: null,
 		next_deck: null
@@ -98,15 +109,15 @@ function blankDeckJson(investigatorCode: string): string {
 	return JSON.stringify(blank);
 }
 
-/** The deck to show for a record's deck; a deck-less investigator shows an empty deck. */
+/** The deck to show for a recorded deck; a deck-less investigator shows an empty deck. */
 export function deckPreview(
-	deck: DeckRecord,
+	deck: Pick<DeckRecord, 'investigator' | 'versions'>,
 	cardResolver: CardResolver,
 	tabooLists: TabooLists
 ): Deck | null {
 	const versions = deck.versions.length
 		? deck.versions
-		: [{ sequenceIndex: 0, ahdbJson: blankDeckJson(deck.investigator.investigatorCode) }];
+		: [{ sequenceIndex: 0, ahdbJson: blankDeckJson(deck.investigator) }];
 	return buildDeckFromVersions(versions, cardResolver, tabooLists);
 }
 

@@ -69,7 +69,7 @@ needed; it starts with nothing ticked.
 								checked={ticked.has(deck.id)}
 								onChange={() => toggle(deck.id)}
 							/>
-							<FreeDeckLine {deck} />
+							<div class="min-w-0 flex-1"><FreeDeckLine {deck} /></div>
 						</li>
 					{/each}
 				</ul>

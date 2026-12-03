@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { linearizeDeck, type AhdbDeck } from '@5argon/arkham-kohaku';
 import { createCardResolver } from '$lib/card-data';
 import type { DeckVersion } from '$lib/database/document';
-import { buildDeckFromVersions } from './deck-records';
+import { buildDeckFromVersions, deckPreview } from './deck-records';
 
 function version(
 	sequenceIndex: number,
@@ -56,5 +56,31 @@ describe('buildDeckFromVersions', () => {
 
 	it('keeps versions that share an id apart', () => {
 		expect(chainOf([version(0, 'x'), version(1, 'x')])).toEqual(['Roland v0', 'Roland v1']);
+	});
+});
+
+describe('deckPreview', () => {
+	it('shows a deck-less investigator with the faces it was played with', () => {
+		const deck = deckPreview(
+			{
+				investigator: {
+					investigatorCode: '01001',
+					alternateFrontCode: '90024',
+					alternateBackCode: null,
+					factionSelected: null,
+					faction1: null,
+					faction2: null,
+					optionSelected: null,
+					deckSizeSelected: null
+				},
+				versions: []
+			},
+			createCardResolver(),
+			[]
+		);
+		expect(deck?.name).toBe('Roland Banks');
+		expect(deck?.mainDeck).toEqual([]);
+		expect(deck?.meta.alternateFront?.code).toBe('90024');
+		expect(deck?.meta.alternateBack).toBeUndefined();
 	});
 });
