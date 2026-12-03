@@ -33,6 +33,7 @@ Render Font Awesome icons using webfont with Tailwind styling support.
 		[FaIconType.CheckBox]: 'fa-square',
 		[FaIconType.CheckBoxChecked]: 'fa-square-check',
 		[FaIconType.Investigator]: 'fa-user',
+		[FaIconType.PlayGroup]: 'fa-people-group',
 		[FaIconType.Expand]: 'fa-arrow-up-right-and-arrow-down-left-from-center',
 		[FaIconType.Advanced]: 'fa-triple-chevrons-up',
 		[FaIconType.Reward]: 'fa-gift',
