@@ -4,6 +4,7 @@ Block element with fixed height that display some overall information about the 
 -->
 <script lang="ts">
 	import type { CardTextHtml } from '../review/review-entry.js';
+	import type { Snippet } from 'svelte';
 	import {
 		Product,
 		type Card,
@@ -94,10 +95,19 @@ Block element with fixed height that display some overall information about the 
 		headerOnly?: boolean;
 		/**
 		 * If true, fills the parent's width instead of a fixed width, so the parent must give it
-		 * one (a shrink-to-fit parent collapses it). Only for the full banner, not `small` or
-		 * `headerOnly`. The layout follows the banner's own width either way.
+		 * one (a shrink-to-fit parent collapses it). The full banner's layout follows its own width
+		 * either way; a `small` one follows the viewport unless this is set.
 		 */
 		fluid?: boolean;
+		/**
+		 * If true, a `small` banner also shows the packs the deck's cards are from and its interesting
+		 * cards. The full banner always does.
+		 */
+		showHighlights?: boolean;
+		/**
+		 * A strip at the bottom for what the page knows about the deck, such as where it was played.
+		 */
+		footer?: Snippet;
 		/**
 		 * The point in time the deck is based on. Only shown on the full banner.
 		 */
@@ -119,9 +129,14 @@ Block element with fixed height that display some overall information about the 
 		smallSingleLine = false,
 		headerOnly = false,
 		fluid = false,
+		showHighlights = false,
+		footer,
 		environment
 	}: Prop = $props();
 	const fullBanner = $derived(!headerOnly && !small);
+	const fluidSmall = $derived(!headerOnly && small && fluid);
+	/** The layout follows the banner's own width rather than the viewport's. */
+	const ownWidth = $derived(fullBanner || fluidSmall);
 
 	// Generate unique ID for this component instance to avoid SVG mask ID collisions
 	const uniqueId = `mask-${Math.random().toString(36).substring(2, 11)}`;
@@ -158,6 +173,7 @@ Block element with fixed height that display some overall information about the 
 	);
 
 	const allowSideDeck = $derived(mode === 'decklist' ? true : false);
+	const highlights = $derived(showHighlights && deckLatestForwarded.mainDeck.length > 0);
 
 	// The markdown sanitizer needs a DOM, so the excerpt renders after hydration.
 	let mounted = $state(false);
@@ -214,13 +230,15 @@ Block element with fixed height that display some overall information about the 
 	class={clsx(
 		headerOnly
 			? 'w-full'
-			: fullBanner && fluid
+			: fluid
 				? 'w-full'
 				: !(small && smallSingleLine) && 'w-[330px] md:w-[550px]',
-		fullBanner && '@container',
+		ownWidth && '@container',
+		// In a flex column taller than itself, e.g. beside a taller banner, the footer keeps to the bottom.
+		footer && 'flex grow flex-col',
 		'relative border bg-white/50 shadow-lg dark:bg-black/30',
 		borderColorClass,
-		small && 'md:w-auto'
+		small && !fluid && 'md:w-auto'
 	)}
 >
 	{#if !hideTitle}
@@ -228,9 +246,11 @@ Block element with fixed height that display some overall information about the 
 		<div
 			class={clsx(
 				'flex items-center justify-center px-2 text-center text-ellipsis text-black dark:text-white',
-				fullBanner
-					? 'h-6 text-sm @min-[500px]:justify-start @min-[500px]:text-left @min-[500px]:text-base'
-					: 'line-clamp-2 h-12 text-xs md:line-clamp-1 md:h-6 md:justify-start md:text-left md:text-base',
+				ownWidth && 'h-6 text-sm',
+				fullBanner && '@min-[500px]:justify-start @min-[500px]:text-left @min-[500px]:text-base',
+				fluidSmall && '@min-[440px]:justify-start @min-[440px]:text-left @min-[440px]:text-base',
+				!ownWidth &&
+					'line-clamp-2 h-12 text-xs md:line-clamp-1 md:h-6 md:justify-start md:text-left md:text-base',
 				bgColorClass,
 				onClick && 'cursor-pointer transition-opacity hover:opacity-80'
 			)}
@@ -249,10 +269,10 @@ Block element with fixed height that display some overall information about the 
 			{#if onClick && typeof onClick === 'string'}
 				<a
 					href={resolve(onClick as any)}
-					class={clsx('block w-full', fullBanner && 'truncate')}
-					title={fullBanner ? deckLatestForwarded.name : undefined}>{deckLatestForwarded.name}</a
+					class={clsx('block w-full', ownWidth && 'truncate')}
+					title={ownWidth ? deckLatestForwarded.name : undefined}>{deckLatestForwarded.name}</a
 				>
-			{:else if fullBanner}
+			{:else if ownWidth}
 				<span class="w-full truncate" title={deckLatestForwarded.name}
 					>{deckLatestForwarded.name}</span
 				>
@@ -264,7 +284,9 @@ Block element with fixed height that display some overall information about the 
 			<div
 				class={clsx(
 					'flex flex-wrap items-center justify-center gap-x-1.5 px-2 pb-0.5 text-[0.65rem] leading-tight text-black/80 dark:text-white/80',
-					fullBanner ? '@min-[500px]:justify-start' : 'md:justify-start',
+					fullBanner && '@min-[500px]:justify-start',
+					fluidSmall && '@min-[440px]:justify-start',
+					!ownWidth && 'md:justify-start',
 					bgColorClass
 				)}
 			>
@@ -367,38 +389,77 @@ Block element with fixed height that display some overall information about the 
 			</div>
 		{/if}
 	{:else if !headerOnly}
-		<!-- Small mode: Only show investigator CardLine -->
+		<!-- Small mode: the investigator and, when asked for, the packs and interesting cards. -->
 		<div
 			class={clsx(
 				'px-3 py-1',
-				smallSingleLine ? 'flex-row' : 'flex-col',
-				'flex items-center justify-center gap-1'
+				highlights && [
+					'flex flex-col items-center gap-1',
+					fluidSmall && '@min-[440px]:flex-row @min-[440px]:gap-3'
+				]
 			)}
 		>
-			<div class="flex justify-center gap-1">
-				{@render investigatorCardLine()}
-				<ParallelSides front={isParallelFront} back={isParallelBack} />
-			</div>
-			<div class="flex items-center justify-center gap-2">
-				<span
-					><HealthSanity health={frontInvestigator.health} sanity={frontInvestigator.sanity} />
-				</span>
-				<span class="hidden md:block"
-					><ImageIconCommit
-						card={frontInvestigator}
-						highlightAtLeast={highlightStatsAtLeast}
-						dimAtMost={dimStatsAtMost}
-					/></span
+			<div
+				class={clsx(
+					'flex justify-center gap-1',
+					fluidSmall
+						? [
+								'min-w-0 flex-1 flex-col items-center @min-[440px]:items-start',
+								!highlights &&
+									'@min-[720px]:flex-row @min-[720px]:items-center @min-[720px]:justify-between'
+							]
+						: ['items-center', smallSingleLine ? 'flex-row' : 'flex-col']
+				)}
+			>
+				<div
+					class={clsx(
+						'flex justify-center gap-1',
+						fluidSmall && 'flex-wrap @min-[440px]:justify-start'
+					)}
 				>
-				<div>
-					<DeckSpecificInformation
-						onlyDeckbuildingChoices
-						deck={deckLatestForwarded}
-						onCardHover={tooltip.show}
-						onCardLeave={tooltip.hide}
-					/>
+					{@render investigatorCardLine()}
+					<ParallelSides front={isParallelFront} back={isParallelBack} />
+				</div>
+				<div
+					class={clsx(
+						'flex items-center justify-center gap-2',
+						fluidSmall && 'flex-wrap @min-[440px]:justify-start'
+					)}
+				>
+					<span
+						><HealthSanity health={frontInvestigator.health} sanity={frontInvestigator.sanity} />
+					</span>
+					<span class={fluidSmall ? 'block' : 'hidden md:block'}
+						><ImageIconCommit
+							card={frontInvestigator}
+							highlightAtLeast={highlightStatsAtLeast}
+							dimAtMost={dimStatsAtMost}
+						/></span
+					>
+					<div>
+						<DeckSpecificInformation
+							onlyDeckbuildingChoices
+							deck={deckLatestForwarded}
+							onCardHover={tooltip.show}
+							onCardLeave={tooltip.hide}
+						/>
+					</div>
 				</div>
 			</div>
+			{#if highlights}
+				<DeckBannerSecondColumn
+					deck={deckLatestForwarded}
+					{allowSideDeck}
+					small
+					onCardHover={tooltip.show}
+					onCardLeave={tooltip.hide}
+				/>
+			{/if}
+		</div>
+	{/if}
+	{#if footer}
+		<div class="border-t-primary-400/20 mt-auto border-t bg-white/20 px-2 py-1 dark:bg-black/20">
+			{@render footer()}
 		</div>
 	{/if}
 </div>
