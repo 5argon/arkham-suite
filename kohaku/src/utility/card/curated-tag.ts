@@ -200,6 +200,62 @@ export const curatedTags = {
     '12066', // Will of the Cosmos
     '60474', // Dread Curse of Azathoth (3)
   ],
+  /** Searches an investigator's deck, or plays off of such a search. Not searches of bonded cards, the
+   *  chaos bag, the collection, or only a discard pile. */
+  deckSearch: [
+    '01031', // Old Book of Lore
+    '01032', // Research Librarian
+    '01063', // Arcane Initiate
+    '02115', // Flare (1)
+    '02184', // Prepared for the Worst
+    '03026', // No Stone Unturned
+    '03158', // Calling in Favors
+    '03231', // Eureka!
+    '03264', // Stick to the Plan (3)
+    '03271', // Arcane Initiate (3)
+    '03307', // No Stone Unturned (5)
+    '04021', // Dr. Elli Horowitz
+    '04037', // Backpack
+    '05153', // Mr. "Rook"
+    '05196', // The Council's Coffer (2)
+    '05283', // Anna Kaslow (4)
+    '06023', // Astounding Revelation
+    '06155', // Tetsuo Mori
+    '06197', // Practice Makes Perfect
+    '06202', // Word of Command (2)
+    '06205', // Lucid Dreaming (2)
+    '06278', // Surprising Find (1)
+    '06279', // Old Book of Lore (3)
+    '07223', // Guided by the Unseen (3)
+    '09036', // Prepared for the Worst (2)
+    '09047', // Captivating Discovery
+    '10079', // Bewitching (3)
+    '10080', // Dirty Deeds (3)
+    '11080', // Eldritch Brand (5)
+    '12023', // Right Tool for the Job
+    '12040', // Mysterious Grimoire (2)
+    '50010', // Rabbit's Foot (3)
+    '53011', // Backpack (2)
+    '60105', // Boxing Gloves
+    '60127', // Boxing Gloves (3)
+    '60159', // Protective Vest
+    '60181', // Protective Vest (4)
+    '60213', // Whitton Greene
+    '60223', // Whitton Greene (2)
+    '60260', // University Archivist
+    '60268', // Establish Motive
+    '60326', // Lucky Cigarette Case (3)
+  ],
+  /** Searches the encounter deck. */
+  encounterDeckSearch: [
+    '03263', // On the Hunt
+    '06158', // Otherworld Codex (2)
+    '08028', // On the Hunt (3)
+    '09068', // Kicking the Hornet's Nest
+    '11053', // "Where's the party?"
+    '12051', // Paint the Town Red
+    '60567', // Stalk Prey
+  ],
   /** The Tarot assets of The Circle Undone and its Return-to box, and the cards that support them. */
   tarot: [
     '05023', // Ace of Swords (1)
