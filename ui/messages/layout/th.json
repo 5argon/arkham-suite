@@ -8,5 +8,10 @@
 	"layout_why_save_aria": "ทำไมการบันทึกจึงสำคัญ",
 	"layout_theme_to_dark": "เปลี่ยนเป็นโหมดมืด",
 	"layout_theme_to_light": "เปลี่ยนเป็นโหมดสว่าง",
-	"layout_menu": "เมนู"
+	"layout_menu": "เมนู",
+	"layout_copyright_about": "ข้อมูลทั้งข้อความและภาพเกี่ยวกับเกม",
+	"layout_copyright_game": "Arkham Horror: The Card Game",
+	"layout_copyright_by": " บนเว็บไซต์นี้เป็นลิขสิทธิ์ของ",
+	"layout_copyright_publisher": "Fantasy Flight Games",
+	"layout_copyright_unaffiliated": " เว็บไซต์นี้ไม่ได้ผลิต รับรอง สนับสนุน หรือมีส่วนเกี่ยวข้องกับ Fantasy Flight Games"
 }
