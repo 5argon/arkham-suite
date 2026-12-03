@@ -85,6 +85,9 @@ export enum FaIconType {
 	ExternalLink,
 	Logout,
 
+	/** People who play together, in front of their group's name. */
+	PlayGroup,
+
 	/** Widget depends on data from the "Extra" archive tab. */
 	WidgetRequiresExtra,
 
