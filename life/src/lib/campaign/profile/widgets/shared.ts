@@ -2,7 +2,7 @@
  *  lists them in this order. */
 import * as m from '$lib/paraglide/messages.js';
 import type { Needs, PaneId } from '../profile-settings';
-import { DECK_PANES, type WidgetConfigOption, type WidgetDef } from '../widget-def';
+import { DECK_PANES, type WidgetDef } from '../widget-def';
 
 /** A widget of the Player Cards and Investigators pages reads decks, which Log-only mode hides. */
 const def = (
@@ -38,9 +38,6 @@ const ranking = (id: string, slug: string, label: () => string, page: PaneId): W
 /** A usage grid of a card type's page. */
 const usage = (id: string, slug: string, label: () => string, page: PaneId): WidgetDef =>
 	def(id, slug, label, 'playerCards', [page], page, wide);
-
-/** Sixes fill the two, three and six columns the cards lay out in. */
-const MAINS_COUNT: WidgetConfigOption[] = [{ kind: 'count', fallback: 6, choices: [6, 12, 18] }];
 
 export const SHARED_WIDGETS: WidgetDef[] = [
 	def(
@@ -316,9 +313,13 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'player-card-usage',
 		m.framework_label_player_card_usage,
 		'playerCards',
-		['home', ...CARD_PAGES],
+		['home', ...CARD_PAGES, 'investigatorDetail'],
 		'cardsHome',
-		{ ...wide, classLabel: m.framework_label_player_card_usage_class }
+		{
+			...wide,
+			classLabel: m.framework_label_player_card_usage_class,
+			investigatorLabel: m.framework_label_player_card_usage_investigator
+		}
 	),
 	def(
 		'cardHistory',
@@ -938,18 +939,6 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 
 	def(
-		'deckRecords',
-		'deck-records',
-		m.framework_label_deck_records,
-		'playerCards',
-		['investigatorClassDetail'],
-		'investigatorClassDetail',
-		{
-			classLabel: m.framework_label_deck_records_class
-		}
-	),
-
-	def(
 		'investigatorCareer',
 		'investigator-career',
 		m.framework_label_investigator_career,
@@ -959,19 +948,6 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		{
 			...wide,
 			classLabel: m.framework_label_investigator_career_class
-		}
-	),
-	def(
-		'investigatorMains',
-		'most-played-investigators',
-		m.framework_label_investigator_mains,
-		'playerCards',
-		['investigatorClassDetail', 'home'],
-		'investigatorClassDetail',
-		{
-			...wide,
-			classLabel: m.framework_label_investigator_mains_class,
-			config: MAINS_COUNT
 		}
 	),
 	def(
@@ -985,26 +961,6 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 			...wide,
 			classLabel: m.framework_label_investigator_usage_class
 		}
-	),
-	def(
-		'investigatorTable',
-		'all-investigators-played',
-		m.framework_label_investigator_table,
-		'playerCards',
-		['investigatorClassDetail'],
-		'investigatorClassDetail',
-		{
-			...wide,
-			classLabel: m.framework_label_investigator_table_class
-		}
-	),
-	def(
-		'investigatorPartners',
-		'seen-together',
-		m.framework_label_investigator_partners,
-		'both',
-		['investigatorDetail'],
-		'investigatorDetail'
 	),
 	def(
 		'investigatorVersions',
@@ -1038,23 +994,16 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		m.framework_label_investigator_favorite_cards,
 		'playerCards',
 		['investigatorDetail'],
-		'investigatorDetail'
+		'investigatorDetail',
+		{ ...wide, config: [{ kind: 'count', fallback: 5, choices: [5, 10] }] }
 	),
 	def(
-		'investigatorPurchases',
-		'most-bought-with-xp',
-		m.framework_label_investigator_purchases,
-		'playerCards',
-		['investigatorDetail'],
-		'investigatorDetail'
-	),
-	def(
-		'investigatorWeaknesses',
-		'basic-weaknesses-drawn',
-		m.framework_label_investigator_weaknesses,
+		'investigatorUpgradedCards',
+		'most-used-upgraded-cards',
+		m.framework_label_investigator_upgraded_cards,
 		'playerCards',
 		['investigatorDetail'],
 		'investigatorDetail',
-		wide
+		{ ...wide, config: [{ kind: 'count', fallback: 5, choices: [5, 10] }] }
 	)
 ];

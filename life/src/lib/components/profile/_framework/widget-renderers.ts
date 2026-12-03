@@ -1,5 +1,10 @@
+import type { CardCode } from '@5argon/arkham-kohaku';
+import { cardByCode } from '$lib/card-data';
+import type { InvestigatorStatSlug } from '$lib/campaign/profile/investigator-stat-slugs';
+import { statDisplayName } from '$lib/campaign/profile/profile-slugs';
 import { WIDGET_CATALOGUE, type WidgetDef } from '$lib/campaign/profile/profile-widgets';
 import * as m from '$lib/paraglide/messages.js';
+import { INVESTIGATOR_RENDERERS } from './investigator-renderers';
 import { SHARED_RENDERERS } from './shared-renderers';
 import type { WidgetRenderer } from './widget-renderer';
 import boa from '../campaigns/campaign/boa';
@@ -37,7 +42,8 @@ export const WIDGET_RENDERERS: Record<string, WidgetRenderer> = {
 	...boa,
 	...cob,
 	...ttn,
-	...side
+	...side,
+	...INVESTIGATOR_RENDERERS
 };
 
 /** Catalogue ids with no renderer; kept empty by a test. */
@@ -45,9 +51,21 @@ export const UNRENDERED_WIDGETS = WIDGET_CATALOGUE.filter((w) => !WIDGET_RENDERE
 	(w) => w.id
 );
 
-/** The frame title when the renderer has none: the catalogue label, with the class on a class page. */
-export function defaultWidgetTitle(def: WidgetDef, classFilter: string | null): string {
-	if (classFilter && def.classLabel)
-		return def.classLabel({ cls: m.shared_class({ class: classFilter }) });
+/** The frame title when the renderer has none: the catalogue label, with the class, the stat or the
+ *  investigator on its page. */
+export function defaultWidgetTitle(
+	def: WidgetDef,
+	classFilter: string | null,
+	stat: InvestigatorStatSlug | null,
+	investigator: CardCode | null
+): string {
+	if (investigator !== null && def.investigatorLabel)
+		return def.investigatorLabel({ name: cardByCode(investigator)?.name ?? investigator });
+	const of = classFilter
+		? m.shared_class({ class: classFilter })
+		: stat
+			? statDisplayName(stat)
+			: null;
+	if (of !== null && def.classLabel) return def.classLabel({ cls: of });
 	return def.label();
 }

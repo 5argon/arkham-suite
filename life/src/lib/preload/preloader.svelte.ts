@@ -23,8 +23,10 @@ type PreloadProgress = {
 /** Any class slug warms the investigators `[class]` chunk, and the one `cards/[section]` chunk that
  *  serves every card sub-page and class. */
 const REPRESENTATIVE_CLASS = 'guardian';
+/** Any stat slug warms the investigators `[stat]` chunk. */
+const REPRESENTATIVE_STAT = 'willpower';
 /** Any investigator slug warms the shared `[investigator]` chunk. */
-const REPRESENTATIVE_INVESTIGATOR = 'roland-banks';
+const REPRESENTATIVE_INVESTIGATOR = '01001';
 /** How long the "ready" caption lingers before the bar collapses (ms). */
 const READY_LINGER_MS = 2500;
 
@@ -78,6 +80,7 @@ class Preloader {
 			`${base}/cards/${REPRESENTATIVE_CLASS}`,
 			`${base}/investigators`,
 			`${base}/investigators/${REPRESENTATIVE_CLASS}`,
+			`${base}/investigators/${REPRESENTATIVE_STAT}`,
 			`${base}/investigators/${REPRESENTATIVE_INVESTIGATOR}`
 		];
 		// One campaign warms the shared `[campaign]` chunk.

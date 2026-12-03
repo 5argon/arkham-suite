@@ -72,6 +72,20 @@ export function rankedCards(cardStats: CardStats, filter: CardFilter = {}): Card
 	return out;
 }
 
+/** Counted cards as card stats, in no order. */
+export const countStats = (counts: CardCount[]): CardStats =>
+	Object.fromEntries(counts.map(({ code, decks }) => [code, { decks, bought: 0 }]));
+
+/** Counted cards by card type. */
+export function ranksByType(counts: CardCount[]): Record<PlayerCardType, CardRank[]> {
+	const ranks = counts.flatMap(({ code, decks }): CardRank[] => {
+		const card = cardByCode(code);
+		return card ? [{ card, stat: { decks, bought: 0 } }] : [];
+	});
+	const of = (type: PlayerCardType) => ranks.filter((r) => r.card.cardType === TYPE_OF[type]);
+	return { asset: of('asset'), event: of('event'), skill: of('skill') };
+}
+
 /** Every player card with an owned printing, one per card, optionally of one class. */
 export function ownedCanonCards(ownedProducts: Product[] | null, cls: string | null): Card[] {
 	return canonPlayerCards().filter(
@@ -283,13 +297,18 @@ function shownPrinting(card: Card, ownedProducts: Product[] | null): Card {
  *  order, then by class run, then by card number. A card sits under its canonical printing, or,
  *  when that printing isn't owned, under the first owned one; a reward card sits with the other
  *  reward cards of its chapter. Sorting by class first puts the boxes printed before Edge of the
- *  Earth in the class order of the later ones. */
+ *  Earth in the class order of the later ones. With `usable`, only those cards and any a deck ran
+ *  anyway (Versatile lets others in). */
 export function playerCardUsage(
 	cardStats: CardStats,
 	ownedProducts: Product[] | null,
-	cls: string | null
+	cls: string | null,
+	usable: ReadonlySet<CardCode> | null = null
 ): CardUsageCell[] {
-	const cells = ownedCanonCards(ownedProducts, cls).map((card) => {
+	const cards = ownedCanonCards(ownedProducts, cls).filter(
+		(card) => !usable || usable.has(card.code) || decksOf(cardStats, card.code) > 0
+	);
+	const cells = cards.map((card) => {
 		const shown = shownPrinting(card, ownedProducts);
 		const classes = cardClasses(card);
 		return {
@@ -505,40 +524,6 @@ export function cardLabels(codes: CardCode[]): Map<CardCode, string> {
 export function halves<T>(list: T[]): [T[], T[]] {
 	const mid = Math.ceil(list.length / 2);
 	return [list.slice(0, mid), list.slice(mid)];
-}
-
-/** A card with the figure shown beside it. */
-interface CardFigure {
-	code: CardCode;
-	text: string;
-	/** A muted figure after the text. */
-	sub?: string;
-}
-
-/** Cards with the share of `lists` decklists each was in. */
-export function shareFigures(cards: CardCount[], lists: number): CardFigure[] {
-	return cards.map((c) => ({
-		code: c.code,
-		text: m.cards_of_decks({ count: c.decks, total: lists })
-	}));
-}
-
-/** A square tile of a card, lit by a count. */
-interface CardTile {
-	id: string;
-	code: CardCode;
-	count: number;
-	detail: string;
-}
-
-/** Cards as tiles lit by the share of `lists` decklists each was in. */
-export function shareTiles(cards: CardCount[], lists: number): CardTile[] {
-	return cards.map((c) => ({
-		id: c.code,
-		code: c.code,
-		count: c.decks,
-		detail: m.cards_of_decks({ count: c.decks, total: lists })
-	}));
 }
 
 /** A product's player cards that went into exactly one deck, by card number, with that deck. */

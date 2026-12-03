@@ -4,6 +4,7 @@ import { match as playerClass } from './playerClass.ts';
 import { match as cardSection } from './cardSection.ts';
 import { match as campaignSlug } from './campaignSlug.ts';
 import { match as investigatorSlug } from './investigatorSlug.ts';
+import { match as investigatorStat } from './investigatorStat.ts';
 
 // The route matchers decide which URLs under the profile tree exist.
 describe('profile route matchers', () => {
@@ -47,6 +48,14 @@ describe('profile route matchers', () => {
 		expect(investigatorSlug('guardian')).toBe(false);
 		expect(investigatorSlug('roland-banks')).toBe(false);
 		expect(investigatorSlug('0100')).toBe(false);
+	});
+
+	it('investigatorStat matches a skill or other, which no class or code is', () => {
+		for (const s of ['willpower', 'intellect', 'combat', 'agility', 'other']) {
+			expect(investigatorStat(s)).toBe(true);
+			expect(playerClass(s) || investigatorSlug(s)).toBe(false);
+		}
+		expect(investigatorStat('health')).toBe(false);
 	});
 
 	it('campaignSlug matches known campaign slugs only', () => {

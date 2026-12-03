@@ -132,8 +132,7 @@ Use them instead of writing the colour classes again.
 | A campaign as a square of its art with its icon on a coloured bar | `CampaignSquare` (`$lib/components/campaign`) | `campaignCode`, `dimmed`, `compact`; the parent sets size, corners and border. Never the `campaign-background` images: they are pale reference-card art for white paper. |
 | A difficulty's symbol (Easy circle, Standard 4-pointed, Hard 5-pointed, Expert 8-pointed star) | `DifficultyMark` | `tier`; drawn in the current text colour. |
 | A small label pill | `Chip` | Neutral by default; `class` recolours it. |
-| Card rows with a count | `CardCountList` | Ranked card rows for the deck pages. |
-| Investigator rows with a figure | `InvestigatorRows` | Portrait, name and a trailing figure, linking to the investigator page. |
+| Decks one per row | `DeckRows` | Name over the investigator, and where it was played; the rows of `DecksModal`. |
 | Full card scans with a count pill | `CardScanWall` | `items {card, count}[]`, `cols`, `dimUnused`, `badge` snippet. |
 | A link tile to a sub-page | `NavTile` | |
 | An equal-width icon sequence with sublabels | `IconTrack` | Powers `RoutingTrack`, `PtcTokenChain`, the two-sided chains. |
@@ -217,8 +216,13 @@ These pages read decks, not logs. Their data is the deck career:
   level, keywords like `permanent` or `exceptional`) instead.
 - A widget narrows to its page through `scopeOf(c)` in `shared-renderers.ts`: every deck, a class
   (`classFilter`) or one investigator (`c.investigator`, on `/investigators/<name-slug>`). Slices come
-  from `deck-views.ts` (`scopedSums`, `scopedCareers`, `scopedDecks`) and `card-views.ts`
+  from `deck-views.ts` (`scopedSums`, `decksOf`) and `card-views.ts`
   (`rankedCards`, `topBy`, `topBySlot`).
+- Some investigators have widgets of their own, below the ones every investigator's page has: defs in
+  `widgets/investigators.ts`, renderers in `investigator-renderers.ts`. Their titles say whose decks
+  they count (`investigatorLabel`). On an investigator's page `cardStatsOf(c)` counts that
+  investigator's decks, and `deck-access.ts` says which cards they can use, splash or take as a
+  secondary class.
 - The `bonded` theme tags the card a deck takes (the one a bonded card's `bonded_to` names), not
   the bonded card. Campaign dates reach deck-side numbers at assembly through `meta.playDates`, so a
   date edit never changes the cards segment.

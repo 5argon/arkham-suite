@@ -74,6 +74,13 @@ import {
 } from './card-views';
 import { COVERAGE_AWARDS } from '$lib/campaign/profile/profile-settings';
 import { deckCareerAccumulator, type DeckInput } from './deck-career';
+import {
+	parallelBackCards,
+	secondaryClassCards,
+	secondaryClasses,
+	splashableCards,
+	usableCards
+} from './deck-access';
 import { buildDeckHistory, namedInsightDecks } from './deck-history';
 import { emptyDeckTotals } from './deck-totals';
 import { parseDeckVersions, type DeckVersionSlots } from './deck-versions';
@@ -82,16 +89,19 @@ import {
 	eligibilityAccumulator,
 	multiClassAccessAccumulator
 } from './insight-scan';
-import { commitIcons, countedDecks, deckListing, deckRecordLines, perList } from './deck-views';
+import { commitIcons, countedDecks, deckListing, perList } from './deck-views';
 import {
 	investigatorUsage,
+	decksByClass,
+	dominantStats,
+	ofClass,
+	ofStat,
 	ownedInvestigatorRoster,
 	playedByClass,
 	playedOf,
 	usageByClass,
 	usageByProduct
 } from './investigator-views';
-import { winRate } from './play-record';
 import { REWARD_CARDS_GROUP, STARTER_DECKS_GROUP } from './product-groups';
 
 describe('card identity', () => {
@@ -113,7 +123,12 @@ describe('card identity', () => {
 		expect(canonInvestigator('90024')).toBe('01001'); // parallel Roland
 		expect(canonInvestigator('98004')).toBe('01001'); // novella Roland
 		expect(canonInvestigator('98010')).toBe('05001'); // promo Carolyn Fern, the Guardian one
-		expect(canonInvestigator('11008')).toBe('11007'); // Agatha Crane's other class
+		// Agatha Crane came as two investigators, one of each class.
+		expect(canonInvestigator('11008')).toBe('11008');
+		expect([investigatorName('11007'), investigatorName('11008')]).toEqual([
+			'Agatha Crane (Seeker)',
+			'Agatha Crane (Mystic)'
+		]);
 	});
 
 	it('keeps a Chapter 2 namesake apart, with its own name and page', () => {
@@ -212,7 +227,6 @@ function deck(
 				ahdbJson: JSON.stringify({ name: `Deck ${id}`, ...v })
 			}))
 		}),
-		tableInvestigators: [],
 		...extra
 	};
 }
@@ -307,15 +321,58 @@ describe('deck career', () => {
 		expect(investigatorDecks.map((i) => i.code).sort()).toEqual(['01001', '01002']);
 	});
 
-	it('records the other investigators at the table', () => {
+	it("keeps an investigator's level 0 cards apart from core sets and from upgraded cards", () => {
 		const acc = deckCareerAccumulator();
-		acc.add(
-			deck('a', '01001', [{ slots: {} }], {
-				tableInvestigators: ['01502', '90001']
-			})
+		// Machete and Beat Cop (2) are Core Set cards; Lantern is not.
+		const lantern = getAllCards().find((c) => c.name === 'Lantern' && !c.xp)!.code;
+		acc.add(deck('a', '01001', [{ slots: { '01020': 2, '01028': 1, [lantern]: 1 } }]));
+		acc.add(deck('b', '01001', [{ slots: { [lantern]: 1 } }]));
+		const [roland] = acc.result().investigatorDecks;
+		expect(roland.levelZeroCards).toEqual([{ code: canonCardCode(lantern), decks: 2 }]);
+		expect(roland.upgradedCards).toEqual([{ code: canonCardCode('01028'), decks: 1 }]);
+	});
+
+	it('counts every player card an investigator ran', () => {
+		const acc = deckCareerAccumulator();
+		acc.add(deck('a', '01002', [{ slots: { '01031': 1, '01035': 1 } }]));
+		acc.add(deck('b', '01002', [{ slots: { '01031': 1 } }]));
+		acc.add(deck('c', '01001', [{ slots: { '01035': 1 } }]));
+		const daisy = acc.result().investigatorDecks.find((i) => i.code === '01002')!;
+		expect(daisy.cards).toEqual([
+			{ code: canonCardCode('01031'), decks: 2 },
+			{ code: canonCardCode('01035'), decks: 1 }
+		]);
+	});
+
+	it('counts apart what the decks with the parallel back ran', () => {
+		const acc = deckCareerAccumulator();
+		acc.add(deck('a', '02001', [{ slots: { '01020': 1 } }]));
+		const parallel = deck('b', '02001', [{ slots: { '01020': 1, '01059': 1 } }]);
+		acc.add({
+			...parallel,
+			investigator: { ...parallel.investigator, alternateBackCode: '90059' }
+		});
+		const [zoey] = acc.result().investigatorDecks;
+		expect(zoey.cards.map((c) => c.decks).sort()).toEqual([1, 2]);
+		expect(zoey.parallelBackCards).toEqual(
+			[canonCardCode('01020'), canonCardCode('01059')].sort().map((code) => ({ code, decks: 1 }))
 		);
-		const r = acc.result();
-		expect(r.investigatorDecks[0].partners).toEqual([{ code: '01002', decks: 1 }]);
+	});
+
+	it('counts as splashed only what the level 0 allowance let in', () => {
+		const acc = deckCareerAccumulator();
+		// Zoey Samaras (Guardian) splashes Working a Hunch (Seeker), not Machete or Emergency Cache.
+		acc.add(deck('a', '02001', [{ slots: { '01037': 2, '01020': 1, '01088': 1 } }]));
+		acc.add(deck('b', '02001', [{ slots: { '01020': 1 } }, { slots: { '01037': 1 } }]));
+		// Roland Banks takes it as one of his own Seeker cards.
+		acc.add(deck('c', '01001', [{ slots: { '01037': 1 } }]));
+		const { decks, investigatorDecks } = acc.result();
+		const hunch = canonCardCode('01037');
+		expect(investigatorDecks.find((i) => i.code === '02001')!.splashes).toEqual([
+			{ code: hunch, decks: 2 }
+		]);
+		expect(investigatorDecks.find((i) => i.code === '01001')!.splashes).toEqual([]);
+		expect(decks.map((d) => d.splashes)).toEqual([[hunch], [hunch], undefined]);
 	});
 
 	it('a deck recorded without a decklist still counts as a deck', () => {
@@ -328,19 +385,6 @@ describe('deck career', () => {
 });
 
 describe('the deck scan beyond one deck', () => {
-	it("counts an investigator's partners once per deck, by canonical printing", () => {
-		const acc = deckCareerAccumulator();
-		// Two-handed: Roland and Daisy are the subject's, Wendy is a friend's.
-		acc.add(deck('a', '01001', [], { campaignId: 'c1', tableInvestigators: ['01002', '01005'] }));
-		acc.add(deck('b', '01002', [], { campaignId: 'c1', tableInvestigators: ['01001', '01505'] }));
-		acc.add(deck('c', '01001', [], { campaignId: 'c2', tableInvestigators: ['01005'] }));
-		const { investigatorDecks } = acc.result();
-		expect(investigatorDecks.find((i) => i.code === '01001')?.partners).toEqual([
-			{ code: '01005', decks: 2 },
-			{ code: '01002', decks: 1 }
-		]);
-	});
-
 	it('remembers the one deck behind a card used once, under its canonical printing', () => {
 		const acc = deckCareerAccumulator();
 		acc.add(deck('a', '01001', [{ slots: { '01088': 1, '01020': 1 } }]));
@@ -383,10 +427,11 @@ describe('deck history', () => {
 	const ran: InvestigatorDecks[] = [
 		{
 			code: '01001',
-			cards: [{ code: '01020', decks: 2 }],
-			bought: [],
-			weaknesses: [],
-			partners: []
+			levelZeroCards: [{ code: '02302', decks: 2 }],
+			upgradedCards: [],
+			cards: [{ code: '02302', decks: 2 }],
+			parallelBackCards: [],
+			splashes: []
 		}
 	];
 	const history = buildDeckHistory({
@@ -447,11 +492,7 @@ describe('deck history', () => {
 	it('sums an investigator across its decks', () => {
 		const roland = history.investigatorCareers[0];
 		expect(roland).toMatchObject({ code: '01001', decks: 2, xp: 15, cls: 'guardian' });
-		expect(roland.record).toMatchObject({ losses: 1, special: 0 });
-		expect(roland.record.plays).toEqual({ total: 2, byTier: { standard: 1, hard: 1 } });
-		expect(roland.record.wins.total).toBe(1);
-		expect(winRate(roland.record)).toBe(50);
-		expect(roland.cards).toEqual([{ code: '01020', decks: 2 }]);
+		expect(roland.levelZeroCards).toEqual([{ code: '02302', decks: 2 }]);
 		expect(new Date(roland.firstPlayed!).getUTCFullYear()).toBe(2022);
 	});
 
@@ -463,34 +504,74 @@ describe('deck history', () => {
 			['guardian', 2],
 			['seeker', 1]
 		]);
-		expect(winRate(history.investigatorCareers[1].record)).toBeNull();
+	});
+});
+
+describe('what an investigator can use', () => {
+	const code = (name: string, xp: number) =>
+		canonCardCode(getAllCards().find((c) => c.name === name && (c.xp ?? 0) === xp)!.code);
+
+	it('takes in every printing and every deckbuilding choice', () => {
+		const daisy = usableCards('01002');
+		expect(daisy.has(code('Shrivelling', 0))).toBe(true);
+		expect(daisy.has(code('Shrivelling', 3))).toBe(false);
+		// Only her parallel back lets in level 0 Guardian cards.
+		expect(daisy.has(code('Machete', 0))).toBe(true);
+		// Charlie Kane picks two classes of the five.
+		const charlie = usableCards('09018');
+		for (const name of ['Machete', 'Deduction', 'Switchblade', 'Shrivelling', 'Lucky!'])
+			expect(charlie.has(code(name, 0)), name).toBe(true);
+		// Akachi Onyele takes cards that use charges.
+		expect(usableCards('03004').has(code('Archaic Glyphs', 3))).toBe(true);
 	});
 
-	it('counts an investigator with printings in two classes under the one most decks were', () => {
-		// Carolyn Fern: one Guardian deck (05001), two Seeker decks (60251).
-		const carolyn = buildDeckHistory({
-			decks: [
-				entry('a', '05001', 'guardian'),
-				entry('b', '05001', 'seeker'),
-				entry('c', '05001', 'seeker')
-			],
-			investigatorDecks: [],
-			campaigns: [],
-			playDates: {},
-			playOutcomes: {},
-			traumaEvents: [],
-			memberUids: []
-		});
-		expect(carolyn.investigatorCareers[0].cls).toBe('seeker');
-		expect(carolyn.deckHistory.map((d) => d.cls)).toEqual(['seeker', 'seeker', 'seeker']);
-		expect(carolyn.deckCareer.classes.map((k) => [k.cls, k.decks])).toEqual([['seeker', 3]]);
-		const roster = ownedInvestigatorRoster(null, 'seeker', carolyn.investigatorCareers);
-		expect(roster.find((r) => r.card.code === '05001')).toMatchObject({ cls: 'seeker', decks: 3 });
-		expect(
-			ownedInvestigatorRoster(null, 'guardian', carolyn.investigatorCareers).some(
-				(r) => r.card.code === '05001'
-			)
-		).toBe(false);
+	it('takes a secondary class beside its own', () => {
+		expect(secondaryClasses('01001')).toEqual(['seeker']);
+		const roland = secondaryClassCards('01001');
+		expect(roland.has(code('Deduction', 0))).toBe(true);
+		expect(roland.has(code('Deduction', 2))).toBe(true);
+		expect(roland.has(code('Pathfinder', 1))).toBe(true);
+		expect(roland.has(code('Higher Education', 3))).toBe(false);
+		expect(roland.has(code('Machete', 0))).toBe(false);
+		expect(roland.has(code('Emergency Cache', 0))).toBe(false);
+		// A choice of three, events and skills only.
+		expect(secondaryClasses('06002')).toEqual(['rogue', 'mystic', 'survivor']);
+		const mandy = secondaryClassCards('06002');
+		expect(mandy.has(code('Lucky!', 0))).toBe(true);
+		expect(mandy.has(code('Shrivelling', 0))).toBe(false);
+		// The Edge of the Earth investigators: a few of level 0, and level 1 to 5.
+		const daniela = secondaryClassCards('08001');
+		expect(daniela.has(code('Lucky!', 0))).toBe(true);
+		expect(daniela.has(code('Will to Survive', 3))).toBe(true);
+		// Zoey Samaras's parallel back splashes Mystic cards that are not Blessed or a Charm.
+		const parallel = parallelBackCards('02001', { splash: true });
+		expect(parallel.has(code('Shrivelling', 0))).toBe(true);
+		expect(parallel.has(code('Holy Rosary', 0))).toBe(false);
+		expect(parallelBackCards('02001').has(code('Holy Rosary', 0))).toBe(true);
+		expect(parallel.has(code('Deduction', 0))).toBe(false);
+		// Parallel Rex Murphy takes Cursed cards of any class, Fortune and Blessed ones only if Cursed.
+		const rex = parallelBackCards('02002');
+		expect(rex.has(code('Promise of Power', 0))).toBe(true);
+		expect(rex.has(code('Spirit of Humanity', 2))).toBe(true);
+		expect(rex.has(code('Surprising Find', 1))).toBe(false);
+		// Parallel Lola Hayes takes level 5 cards only if neutral.
+		const lola = parallelBackCards('03006');
+		expect(lola.has(code('Deduction', 2))).toBe(true);
+		expect(lola.has(code('The Eye of Truth', 5))).toBe(false);
+		// Parallel Jenny Barnes takes Talents of other classes, not the permanent ones.
+		const jenny = parallelBackCards('02003');
+		expect(jenny.has(code('Physical Training', 2))).toBe(true);
+		expect(jenny.has(code('Studious', 3))).toBe(false);
+		// On her own back Zoey only splashes.
+		expect(secondaryClasses('02001')).toEqual([]);
+	});
+
+	it('splashes only level 0 cards of other classes', () => {
+		const zoey = splashableCards('02001');
+		expect(zoey.has(code('Deduction', 0))).toBe(true);
+		expect(zoey.has(code('Deduction', 2))).toBe(false);
+		expect(zoey.has(code('Machete', 0))).toBe(false);
+		expect(zoey.has(code('Emergency Cache', 0))).toBe(false);
 	});
 });
 
@@ -535,7 +616,7 @@ describe('investigator usage', () => {
 	});
 
 	it('gives a parallel its own portrait, right after the original, with its front and back decks', () => {
-		const entries = investigatorUsage(null, 'guardian', [roland], true);
+		const entries = investigatorUsage(null, ofClass('guardian'), [roland], true);
 		const at = entries.findIndex((e) => e.code === '01001');
 		expect(entries[at]).toMatchObject({ decks: 2 });
 		expect(entries[at + 1]).toMatchObject({
@@ -546,7 +627,7 @@ describe('investigator usage', () => {
 			sides: { front: 2, back: 2 }
 		});
 		expect(
-			investigatorUsage(null, 'guardian', [roland], false).find((e) => e.code === '01001')
+			investigatorUsage(null, ofClass('guardian'), [roland], false).find((e) => e.code === '01001')
 		).toMatchObject({ decks: 5 });
 	});
 
@@ -709,13 +790,26 @@ describe('owned products never leave a blank to fill', () => {
 		const roster = ownedInvestigatorRoster(owned, null, played);
 		expect(roster).toHaveLength(none.length + 1);
 		expect(playedOf(roster)).toBe(1);
-		const guardians = ownedInvestigatorRoster(owned, 'guardian', played).length;
+		const guardians = ownedInvestigatorRoster(owned, ofClass('guardian'), played).length;
 		expect(playedByClass(roster)[0]).toEqual({ cls: 'guardian', played: 1, total: guardians });
-		expect(names(ownedInvestigatorRoster(owned, 'guardian', played))).toEqual(
+		expect(names(ownedInvestigatorRoster(owned, ofClass('guardian'), played))).toEqual(
 			expect.arrayContaining(['Roland Banks', 'Zoey Samaras'])
 		);
 		const [chapterOne] = usageByClass(investigatorUsage(owned, null, played, false));
 		expect(chapterOne.groups.find((g) => g.key === 'guardian')).toMatchObject({ played: 1 });
+	});
+
+	it('puts an investigator on the page of each skill of 4 or more, or on the other page', () => {
+		const stats = (code: string) => dominantStats(cardByCode(code)!);
+		expect(stats('01001')).toEqual(['combat']); // Roland Banks: 3 3 4 2
+		expect(stats('11008')).toEqual(['willpower', 'intellect']); // Agatha Crane: 4 4 1 3
+		expect(stats('03006')).toEqual(['other']); // Lola Hayes: 3 3 3 3
+		for (const c of investigatorIdentities()) expect(stats(c.code).length).toBeGreaterThan(0);
+		const willpower = ownedInvestigatorRoster(null, ofStat('willpower'), [
+			career('11008', 'mystic')
+		]);
+		expect(willpower.every((r) => (r.card.skillWillpower ?? 0) >= 4)).toBe(true);
+		expect(decksByClass(willpower)).toEqual([{ cls: 'mystic', decks: 1 }]);
 	});
 
 	it('owning everything lists every investigator', () => {
@@ -889,16 +983,6 @@ describe('deck views', () => {
 			campaign: { title: id, code: 'notz', difficulty: 'standard', playerCount: 1 },
 			totals: { ...emptyDeckTotals(), lists: size ? 1 : 0, size }
 		}) as DeckHistoryEntry;
-
-	it('names the smallest list only when it is another deck', () => {
-		expect(deckRecordLines([listed('a', 33, 12)]).map((l) => l.id)).toEqual(['xp', 'size']);
-		const two = deckRecordLines([listed('a', 33), listed('b', 30)]);
-		expect(two.map((l) => [l.id, l.deck.id])).toEqual([
-			['size', 'a'],
-			['slim', 'b']
-		]);
-		expect(deckRecordLines([listed('a', 0)])).toEqual([]);
-	});
 
 	it('averages the commit icons over the lists', () => {
 		const totals = {

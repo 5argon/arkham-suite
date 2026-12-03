@@ -1,4 +1,6 @@
-/** The widget catalogue: the shared widgets plus every campaign's own. */
+/** The widget catalogue: the shared widgets plus every campaign's, standalone's and investigator's
+ *  own. */
+import type { CardCode } from '@5argon/arkham-kohaku';
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import { shows, type PaneId, type ProfileRow, type ProfileSettings } from './profile-settings';
 import {
@@ -7,6 +9,7 @@ import {
 	type StandaloneWidgetModule,
 	type WidgetDef
 } from './widget-def';
+import { INVESTIGATOR_MODULES } from './widgets/investigators';
 import { SHARED_WIDGETS } from './widgets/shared';
 import boa from './widgets/boa';
 import cob from './widgets/cob';
@@ -54,7 +57,8 @@ const STANDALONE_MODULES: StandaloneWidgetModule[] = [ttn, ...side];
 export const WIDGET_CATALOGUE: WidgetDef[] = [
 	...SHARED_WIDGETS,
 	...CAMPAIGN_MODULES.flatMap((c) => c.widgets),
-	...STANDALONE_MODULES.flatMap((s) => s.widgets)
+	...STANDALONE_MODULES.flatMap((s) => s.widgets),
+	...INVESTIGATOR_MODULES.flatMap((i) => i.widgets)
 ];
 
 export const WIDGET_BY_ID: Record<string, WidgetDef> = Object.fromEntries(
@@ -78,8 +82,13 @@ export function isHiddenWidget(
 	return !!def && !shows(def.needs, settings);
 }
 
+/** Not one campaign's, standalone's or investigator's own. */
+export function isSharedWidget(w: WidgetDef): boolean {
+	return !w.campaign && !w.standalone && !w.investigators;
+}
+
 export function sharedWidgetsForPane(pane: PaneId): WidgetDef[] {
-	return WIDGET_CATALOGUE.filter((w) => !w.campaign && !w.standalone && w.panes.includes(pane));
+	return WIDGET_CATALOGUE.filter((w) => isSharedWidget(w) && w.panes.includes(pane));
 }
 
 function bespokeWidgetsForCampaign(slug: string): WidgetDef[] {
@@ -122,6 +131,13 @@ export function standaloneDetailWidgetIds(key: string): string[] {
 
 export function defaultStandaloneLayout(key: string): ProfileRow[] {
 	return STANDALONE_MODULES.find((s) => s.key === key)?.layout() ?? standaloneLayout(key);
+}
+
+/** An investigator's own widgets, one full row each. Their page shows them below its shared layout. */
+export function investigatorRows(code: CardCode): ProfileRow[] {
+	return INVESTIGATOR_MODULES.filter((i) => i.investigators.includes(code)).flatMap((i) =>
+		i.widgets.map((w) => full(w.id))
+	);
 }
 
 export { parseStandaloneKey };

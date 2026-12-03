@@ -17,7 +17,7 @@
 	"cards_usage_split_levels": "Lv. 0 / Lv. 1~5",
 	"cards_usage_level_zero": "Level 0",
 	"cards_usage_level_upgraded": "Level 1–5",
-	"cards_usage_size_by_decks": "Size by number of decks",
+	"cards_usage_size_by_decks": "Show frequencies",
 	"cards_usage_tier_range": "{from}–{to} decks",
 	"cards_usage_tier_over": "{count}+ decks",
 	"cards_eligibility_min_willpower": "Only the decks of investigators with {count} or more willpower.",
@@ -93,7 +93,6 @@
 			}
 		}
 	],
-	"cards_of_decks": "{count} of {total}",
 	"cards_slot": [
 		{
 			"declarations": ["input slot"],
@@ -111,7 +110,6 @@
 			}
 		}
 	],
-	"cards_purchases_empty": "No XP purchases recorded yet.",
 	"cards_xp_by_level": "Purchases by card level",
 	"cards_xp_by_level_detail": [
 		{
@@ -148,7 +146,6 @@
 	"cards_cost_range": "Cost {from}–{to}",
 	"cards_cost_over": "Cost {cost}+",
 	"decks_no_lists": "No decklists recorded yet.",
-	"decks_records_empty": "No deck to single out yet.",
 	"cards_keywords_level": "L{level}",
 	"cards_none_owned": "No owned player cards of this kind.",
 	"cards_weaknesses_none_owned": "No basic weaknesses owned.",
@@ -161,32 +158,6 @@
 				"type=event": "Events",
 				"type=skill": "Skills",
 				"type=*": "{type}"
-			}
-		}
-	],
-	"decks_record": [
-		{
-			"declarations": ["input id"],
-			"selectors": ["id"],
-			"match": {
-				"id=xp": "Most XP spent",
-				"id=upgrades": "Most upgrades",
-				"id=size": "Largest deck",
-				"id=slim": "Smallest deck",
-				"id=*": "{id}"
-			}
-		}
-	],
-	"decks_record_unit": [
-		{
-			"declarations": ["input id"],
-			"selectors": ["id"],
-			"match": {
-				"id=xp": "XP",
-				"id=upgrades": "upgrades",
-				"id=size": "cards",
-				"id=slim": "cards",
-				"id=*": "{id}"
 			}
 		}
 	],

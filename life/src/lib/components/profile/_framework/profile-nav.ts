@@ -1,12 +1,18 @@
-import { CardClass } from '@5argon/arkham-kohaku';
+import { CardClass, type ArkhamInlineIcon } from '@5argon/arkham-kohaku';
 import { investigatorName } from '$lib/campaign/decks/card-identity';
 import { CARD_SUBPAGES, type CardSubpage } from '$lib/campaign/profile/profile-card-subpages';
 import {
 	classDisplayName,
 	playedFamiliesFrom,
 	resolveInvestigatorSlug,
-	slugForFamily
+	resolveStatSlug,
+	slugForFamily,
+	statDisplayName
 } from '$lib/campaign/profile/profile-slugs';
+import {
+	INVESTIGATOR_STAT_SLUGS,
+	type InvestigatorStatSlug
+} from '$lib/campaign/profile/investigator-stat-slugs';
 import {
 	ALL_CAMPAIGN_GROUPS,
 	shows,
@@ -20,15 +26,31 @@ import * as m from '$lib/paraglide/messages.js';
 import type { ProfilePayload } from '$lib/profile/profile-types';
 import { classTone } from '../_primitives/class-tone';
 
-/** The investigator a slug names, as the page shows them; undefined for a class slug. */
-function investigatorLabel(slug: string): string | undefined {
+/** A by-stat page with its skill's icon; undefined for the one without a skill. */
+const statIcon = (stat: InvestigatorStatSlug): LabelIcon | undefined =>
+	stat === 'other'
+		? undefined
+		: { icon: `[${stat}]` as ArkhamInlineIcon, text: m.investigators_stat_dominant_short() };
+
+/** What a slug of the Investigators pages names: an investigator, a stat or a class. */
+function investigatorsLabel(slug: string): string {
 	const card = resolveInvestigatorSlug(slug);
-	return card ? investigatorName(card.code) : undefined;
+	if (card) return investigatorName(card.code);
+	const stat = resolveStatSlug(slug);
+	return stat ? statDisplayName(stat) : classDisplayName(slug);
 }
 
 export interface Crumb {
 	label: string;
 	href: string;
+	/** Drawn with a shorter text in place of the label. */
+	icon?: LabelIcon;
+}
+
+/** A label with an icon for its first word: "[willpower] 4+". */
+export interface LabelIcon {
+	icon: ArkhamInlineIcon;
+	text: string;
 }
 
 export interface NavLink {
@@ -38,6 +60,8 @@ export interface NavLink {
 	tone?: string;
 	/** Drawn as the campaign's square instead of a text button; the label shows on hover. */
 	campaignCode?: string;
+	/** Drawn with a shorter text in place of the label. */
+	icon?: LabelIcon;
 }
 
 export interface NavGroup {
@@ -45,6 +69,15 @@ export interface NavGroup {
 	links: NavLink[];
 	/** Drawn as larger buttons, for the profile's sections. */
 	large?: boolean;
+	/** In place of links, too many to list: a button that opens the page's chooser. */
+	choose?: {
+		/** The button's. */
+		label: string;
+		/** The chooser's. */
+		title: string;
+		/** The page is one of those to choose from. */
+		current: boolean;
+	};
 }
 
 /** The pages between the profile's home and the current page, the current page last. */
@@ -64,11 +97,14 @@ export function profileCrumbs(pathname: string, base: string, payload: ProfilePa
 			});
 	} else if (section === 'investigators') {
 		out.push({ label: m.framework_page_crumb_investigators(), href: `${base}/investigators` });
-		if (slug)
+		if (slug) {
+			const stat = resolveStatSlug(slug);
 			out.push({
-				label: investigatorLabel(slug) ?? classDisplayName(slug),
+				label: investigatorsLabel(slug),
+				icon: stat ? statIcon(stat) : undefined,
 				href: `${base}/investigators/${slug}`
 			});
+		}
 	} else if (section === 'standalones') {
 		out.push({ label: m.framework_page_crumb_standalones(), href: `${base}/standalones` });
 		// standalones / (pack | campaign) / [campaign] / scenario
@@ -158,9 +194,29 @@ export function cardsNav(base: string): NavGroup[] {
 	];
 }
 
-/** The Investigators sub-pages, one per class. */
-export function investigatorsNav(base: string): NavGroup[] {
-	return [{ title: m.investigators_index_by_class(), links: classLinks(base, 'investigators') }];
+/** The Investigators sub-pages: one per class, one per stat, and one per investigator, of which
+ *  `investigator` is the current page's. */
+export function investigatorsNav(base: string, investigator: string | null = null): NavGroup[] {
+	return [
+		{ title: m.investigators_index_by_class(), links: classLinks(base, 'investigators') },
+		{
+			title: m.investigators_index_by_stat(),
+			links: INVESTIGATOR_STAT_SLUGS.map((stat) => ({
+				label: statDisplayName(stat),
+				icon: statIcon(stat),
+				href: `${base}/investigators/${stat}`
+			}))
+		},
+		{
+			title: m.investigators_index_by_investigator(),
+			links: [],
+			choose: {
+				label: investigator ? investigatorName(investigator) : m.investigators_choose(),
+				title: m.investigators_choose(),
+				current: investigator !== null
+			}
+		}
+	];
 }
 
 const CHAPTER_TITLE: Record<CampaignGroup, () => string> = {

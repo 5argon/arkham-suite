@@ -61,7 +61,10 @@ function stripCountedDecks(payload: ProfilePayload): ProfilePayload {
 	return {
 		...payload,
 		deckHistory: payload.deckHistory.map(
-			({ weaknesses: _, checks: __, customized: ___, access: ____, ...d }) => ({ ...d, cards: [] })
+			({ weaknesses: _, splashes: __, checks: ___, customized: ____, access: _____, ...d }) => ({
+				...d,
+				cards: []
+			})
 		),
 		insightDecks: payload.insightDecks.map(({ id: _, ...d }) => d)
 	};

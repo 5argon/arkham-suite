@@ -1,4 +1,4 @@
-<!-- @component The most-run assets, events and skills side by side, each under its card type icon and linking to its type's page. -->
+<!-- @component The most-run assets, events and skills side by side, each under its card type icon, which can link to its type's page. -->
 <script lang="ts">
 	import type { CardCode } from '@5argon/arkham-kohaku';
 	import type { CountedDecks } from '$lib/campaign/decks/deck-views';
@@ -20,13 +20,16 @@
 	let {
 		byType,
 		count,
-		decksRunning
+		decksRunning,
+		linked = true
 	}: {
 		/** The cards the decks ran, per card type. */
 		byType: Record<PlayerCardType, CardRank[]>;
 		count: number;
 		/** The decks behind a card's count. */
 		decksRunning: (code: CardCode) => CountedDecks;
+		/** Whether a type's name links to its page. */
+		linked?: boolean;
 	} = $props();
 
 	const modal = new DecksModalState();
@@ -55,13 +58,20 @@
 			{#each columns as col (col.type)}
 				<div class="min-w-0">
 					<SectionLabel variant="heading">
-						<a
-							href="{ctx.base}/cards/{col.type}"
-							class="inline-flex items-center gap-1.5 hover:underline"
-						>
-							<CardTypeIcon cardType={CARD_TYPE[col.type]} />
-							{m.framework_link_to({ label: m.decks_type({ type: col.type }) })}
-						</a>
+						{#if linked}
+							<a
+								href="{ctx.base}/cards/{col.type}"
+								class="inline-flex items-center gap-1.5 hover:underline"
+							>
+								<CardTypeIcon cardType={CARD_TYPE[col.type]} />
+								{m.framework_link_to({ label: m.decks_type({ type: col.type }) })}
+							</a>
+						{:else}
+							<span class="inline-flex items-center gap-1.5">
+								<CardTypeIcon cardType={CARD_TYPE[col.type]} />
+								{m.decks_type({ type: col.type })}
+							</span>
+						{/if}
 					</SectionLabel>
 					<CardLineList items={col.items} align="right" key={(item) => item.code} hideCardTypeIcon>
 						{#snippet trailing(item)}<CardDeckCount

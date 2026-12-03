@@ -41,12 +41,15 @@
 		cardStats,
 		ownedProducts,
 		cls,
+		usable = null,
 		decksRunning
 	}: {
 		cardStats: Record<CardCode, CardStat>;
 		ownedProducts: Product[] | null;
 		/** The page's class, or null for every card. */
 		cls: string | null;
+		/** On an investigator's page, the cards they can build with. */
+		usable?: ReadonlySet<CardCode> | null;
 		/** The decks behind a card's count. */
 		decksRunning: (code: CardCode) => CountedDecks;
 	} = $props();
@@ -60,17 +63,19 @@
 		{ value: 'class' as const, label: m.shared_usage_by_class() }
 	];
 
-	const cells = $derived(playerCardUsage(cardStats, ownedProducts, cls));
+	const cells = $derived(playerCardUsage(cardStats, ownedProducts, cls, usable));
 	// A class page has one class to show, so it always goes by product.
 	const outer = $derived(cls ? 'product' : groupBy);
-	const chapters = $derived(cardUsageChapters(cells, outer, splitLevels));
+	const canSplit = $derived(cells.some((c) => !c.level) && cells.some((c) => c.level > 0));
+	const split = $derived(canSplit && splitLevels);
+	const chapters = $derived(cardUsageChapters(cells, outer, split));
 	const share = (list: CardUsageCell[]) => ({
 		played: list.filter((c) => c.decks > 0).length,
 		total: list.length
 	});
 	/** The whole, then its level bands when they are split. */
 	const bandShares = $derived(
-		splitLevels
+		split
 			? [
 					{ band: 'zero' as const, ...share(cells.filter((c) => !c.level)) },
 					{ band: 'upgraded' as const, ...share(cells.filter((c) => c.level > 0)) }
@@ -186,7 +191,9 @@
 					bind:selectedValue={groupBy}
 				/>
 			{/if}
-			<Checkbox small label={m.cards_usage_split_levels()} bind:checked={splitLevels} />
+			{#if canSplit}
+				<Checkbox small label={m.cards_usage_split_levels()} bind:checked={splitLevels} />
+			{/if}
 			<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
 				<Checkbox small label={m.cards_usage_size_by_decks()} bind:checked={sizeByDecks} />
 				{#if sizeByDecks}

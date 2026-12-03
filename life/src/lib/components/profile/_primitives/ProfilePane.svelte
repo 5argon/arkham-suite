@@ -16,6 +16,7 @@
 		needs,
 		unknown = null,
 		nav,
+		chooser,
 		children
 	}: {
 		title: string;
@@ -25,6 +26,8 @@
 		unknown?: string | null;
 		/** The pages one step away, shown in the navigation band. */
 		nav?: (data: ProfilePayload, base: string) => NavGroup[];
+		/** What a `choose` group of the navigation opens in a modal; gets what closes it. */
+		chooser?: Snippet<[() => void]>;
 		/** Gets the payload and the profile's URL prefix. */
 		children: Snippet<[ProfilePayload, string]>;
 	} = $props();
@@ -52,6 +55,7 @@
 		host={ctx.host}
 		crumbs={profileCrumbs(page.url.pathname, ctx.base, ctx.payload)}
 		groups={hidden || unknown ? [] : (nav?.(ctx.payload, ctx.base) ?? [])}
+		{chooser}
 		current={page.url.pathname}
 	/>
 	{#if hiddenText !== null}

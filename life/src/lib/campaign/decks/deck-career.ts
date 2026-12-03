@@ -1,7 +1,7 @@
 /** The deck scan behind the Player Cards and Investigators pages: one ledger entry per deck chain,
  *  per-card usage, and what each investigator's decks ran. Reads decks only, so it lives in the
  *  cards segment; campaign outcomes and dates join at assembly (deck-history.ts). */
-import { card as cardUtils, type Card, type CardCode } from '@5argon/arkham-kohaku';
+import { card as cardUtils, type Card, type CardCode, type CardType } from '@5argon/arkham-kohaku';
 import { cardByCode } from '$lib/card-data';
 import type {
 	CardCount,
@@ -19,23 +19,37 @@ import {
 	canonInvestigator,
 	countsFor,
 	deckFrontCode,
+	hasCorePrinting,
+	hasParallelBack,
 	investigatorClass,
 	parallelSides
 } from './card-identity';
-import { bump, topCounts } from './counts';
+import { bump, bumpIn, topCounts } from './counts';
 import { emptyDeckTotals } from './deck-totals';
+import { canSplash, deckBuilder, isSplash } from './deck-access';
 import { customizationTicks, type DeckVersionSlots } from './deck-versions';
 
 /** The stand-in ArkhamDB lists before a random basic weakness is drawn. */
 const RANDOM_BASIC_WEAKNESS = '01000';
 
-const INVESTIGATOR_CARDS = 12;
-const INVESTIGATOR_BOUGHT = 8;
-const INVESTIGATOR_PARTNERS = 6;
+/** An investigator's most-run cards kept of each card type. */
+const INVESTIGATOR_CARDS = 10;
 
 /** The field, left out when it holds nothing. */
 const filled = <K extends string, V>(key: K, value: Record<string, V> | undefined) =>
 	value && Object.keys(value).length ? ({ [key]: value } as Record<K, Record<string, V>>) : {};
+
+/** The most-run cards that pass, most first, up to `INVESTIGATOR_CARDS` of each card type. */
+function topOfTypes(counts: Map<CardCode, number>, pred: (c: Card) => boolean): CardCount[] {
+	const ofType = new Map<CardType, number>();
+	return topCounts(counts).filter(({ code }) => {
+		const c = cardByCode(code);
+		if (!c || !pred(c)) return false;
+		const kept = ofType.get(c.cardType) ?? 0;
+		ofType.set(c.cardType, kept + 1);
+		return kept < INVESTIGATOR_CARDS;
+	});
+}
 
 const isDeckCard = (c: Card): boolean => cardUtils.deckbuildingPlayerCardsFilter(c);
 
@@ -76,6 +90,24 @@ function chainXp(versions: DeckVersionSlots[], slots: Map<CardCode, number>[]): 
 export function deckChainXp(versions: DeckVersionSlots[]): number {
 	const sorted = [...versions].sort((a, b) => a.sequenceIndex - b.sequenceIndex);
 	return chainXp(sorted, sorted.map(canonSlots));
+}
+
+/** The canonical codes of the cards a deck splashed in any version. */
+function splashesOf(
+	investigator: DeckInput['investigator'],
+	versions: DeckVersionSlots[],
+	slots: Map<CardCode, number>[]
+): CardCode[] {
+	const out = new Set<CardCode>();
+	versions.forEach((v, i) => {
+		const builder = deckBuilder(investigator, v.meta);
+		if (!canSplash(builder)) return;
+		for (const code of [...slots[i].keys()].flatMap(countsFor)) {
+			const c = cardByCode(code);
+			if (c && isSplash(builder, c)) out.add(code);
+		}
+	});
+	return [...out].sort();
 }
 
 function listTotals(slots: Map<CardCode, number>): DeckTotals {
@@ -133,8 +165,6 @@ export interface DeckInput {
 	customized?: Record<CardCode, DeckCustomization>;
 	/** Which classes its multi-class cards got in by. */
 	access?: Record<CardCode, string[]>;
-	/** The other decks' investigators in the same campaign. */
-	tableInvestigators: CardCode[];
 }
 
 /** Collects every deck of a subject; `result` is the deck part of the cards segment. */
@@ -149,15 +179,12 @@ export function deckCareerAccumulator() {
 		if (!s) stats.set(code, (s = { decks: 0, bought: 0, last: null }));
 		return s;
 	};
-	const perInvestigator = new Map<
-		CardCode,
-		{
-			cards: Map<CardCode, number>;
-			bought: Map<CardCode, number>;
-			weaknesses: Map<CardCode, number>;
-			partners: Map<CardCode, number>;
-		}
-	>();
+	/** Investigator → card → their decks that ran it. */
+	const perInvestigator = new Map<CardCode, Map<CardCode, number>>();
+	/** Investigator → card → their decks on the parallel back that ran it. */
+	const onParallelBack = new Map<CardCode, Map<CardCode, number>>();
+	/** Investigator → card → their decks that splashed it. */
+	const splashed = new Map<CardCode, Map<CardCode, number>>();
 	const weaknessDraws = new Map<CardCode, { decks: number; by: Map<CardCode, number> }>();
 
 	return {
@@ -165,20 +192,8 @@ export function deckCareerAccumulator() {
 			// The printing played: a picked non-parallel front decides the investigator.
 			const raw = deckFrontCode(d.investigator);
 			const investigator = canonInvestigator(raw);
-			const mine =
-				perInvestigator.get(investigator) ??
-				perInvestigator
-					.set(investigator, {
-						cards: new Map(),
-						bought: new Map(),
-						weaknesses: new Map(),
-						partners: new Map()
-					})
-					.get(investigator)!;
-			if (d.campaignId) {
-				for (const other of new Set(d.tableInvestigators.map(canonInvestigator)))
-					bump(mine.partners, other);
-			}
+			let mine = perInvestigator.get(investigator);
+			if (!mine) perInvestigator.set(investigator, (mine = new Map()));
 
 			const versions = [...d.versions].sort((a, b) => a.sequenceIndex - b.sequenceIndex);
 			const slots = versions.map(canonSlots);
@@ -199,7 +214,6 @@ export function deckCareerAccumulator() {
 					w.decks++;
 					bump(w.by, investigator);
 					weaknessDraws.set(code, w);
-					bump(mine.weaknesses, code);
 					weaknesses.push(code);
 					continue;
 				}
@@ -210,17 +224,21 @@ export function deckCareerAccumulator() {
 				const s = stat(code);
 				s.decks++;
 				s.last = { owner: d.owner, investigator: raw, campaignId: d.campaignId };
-				bump(mine.cards, code);
+				bump(mine, code);
 				if ((c.xp ?? 0) > 0 && first && !inFirst.has(code)) {
 					s.bought++;
-					bump(mine.bought, code);
 				}
 			}
 
+			const splashes = splashesOf(d.investigator, versions, slots).filter((c) => cards.includes(c));
 			const parallel = parallelSides(
 				d.investigator.alternateFrontCode,
 				d.investigator.alternateBackCode
 			);
+			for (const code of splashes) bumpIn(splashed, investigator, code);
+			if (hasParallelBack(parallel))
+				for (const code of cards) bumpIn(onParallelBack, investigator, code);
+
 			const options = deckOptions(d.investigator);
 			decks.push({
 				id: d.id,
@@ -238,6 +256,7 @@ export function deckCareerAccumulator() {
 				totals: last ? listTotals(last) : emptyDeckTotals(),
 				cards: cards.sort(),
 				...(weaknesses.length ? { weaknesses: weaknesses.sort() } : {}),
+				...(splashes.length ? { splashes } : {}),
 				...filled('checks', d.checks),
 				...filled('customized', d.customized),
 				...filled('access', d.access)
@@ -261,12 +280,13 @@ export function deckCareerAccumulator() {
 				decks,
 				cardStats,
 				usedOnceRaw,
-				investigatorDecks: [...perInvestigator].map(([code, m]) => ({
+				investigatorDecks: [...perInvestigator].map(([code, cards]) => ({
 					code,
-					cards: topCounts(m.cards, INVESTIGATOR_CARDS),
-					bought: topCounts(m.bought, INVESTIGATOR_BOUGHT),
-					weaknesses: topCounts(m.weaknesses),
-					partners: topCounts(m.partners, INVESTIGATOR_PARTNERS)
+					levelZeroCards: topOfTypes(cards, (c) => !c.xp && !hasCorePrinting(c.code)),
+					upgradedCards: topOfTypes(cards, (c) => !!c.xp),
+					cards: topCounts(cards),
+					parallelBackCards: topCounts(onParallelBack.get(code) ?? new Map()),
+					splashes: topCounts(splashed.get(code) ?? new Map())
 				})),
 				weaknessDraws: [...weaknessDraws]
 					.map(([code, w]) => ({

@@ -125,7 +125,7 @@ const isParallelCode = (code: CardCode): boolean => code.startsWith('90');
 
 /** Printed in a Chapter 2 product: the 2026 Core Set or an Investigator Deck. Such an investigator
  *  is new even where a Chapter 1 one has the same name, while a novella or promo printing (or a
- *  reprint, a parallel, a second class) repeats its investigator. */
+ *  reprint, a parallel) repeats its investigator. */
 const isChapterTwo = (c: Card): boolean => productChapterTwo.includes(c.product);
 
 let _canonInvestigator: Map<CardCode, CardCode> | null = null;
@@ -134,7 +134,8 @@ function canonInvestigatorMap(): Map<CardCode, CardCode> {
 	const byName = new Map<string, Card[]>();
 	for (const c of getAllCards()) {
 		if (c.cardType !== CardType.Investigator) continue;
-		const key = `${c.name}|${isChapterTwo(c) ? 2 : 1}`;
+		// Agatha Crane came as two investigators, one of each class.
+		const key = `${c.name}|${isChapterTwo(c) ? 2 : 1}|${investigatorClass(c.code)}`;
 		const group = byName.get(key);
 		if (group) group.push(c);
 		else byName.set(key, [c]);
@@ -153,8 +154,8 @@ function canonInvestigatorMap(): Map<CardCode, CardCode> {
 	return _canonInvestigator;
 }
 
-/** The printing every version of an investigator (reprint, parallel, novella or promo, second
- *  class) is counted under. */
+/** The printing every version of an investigator (reprint, parallel, novella or promo) is counted
+ *  under. */
 export function canonInvestigator(code: CardCode): CardCode {
 	return canonInvestigatorMap().get(code) ?? code;
 }
@@ -205,8 +206,7 @@ export function deckBackAsksForChoice(
 	canon: CardCode,
 	parallel: 'front' | 'back' | 'both' | undefined
 ): boolean {
-	const back =
-		parallel === 'back' || parallel === 'both' ? parallelPrinting(canon) : cardByCode(canon);
+	const back = hasParallelBack(parallel) ? parallelPrinting(canon) : cardByCode(canon);
 	return !!back && asksForChoice(back);
 }
 
@@ -216,15 +216,32 @@ export function isChapterTwoNamesake(canon: CardCode): boolean {
 	return (
 		!!card &&
 		isChapterTwo(card) &&
-		investigatorIdentities().some((c) => c.name === card.name && c.code !== canon)
+		investigatorIdentities().some((c) => c.name === card.name && !isChapterTwo(c))
 	);
 }
 
-/** An investigator's name, marked "(Chapter 2)" for a Chapter 2 namesake. */
+/** An investigator sharing a name with one of another class in the same chapter. */
+function isClassNamesake(canon: CardCode): boolean {
+	const card = cardByCode(canon);
+	return (
+		!!card &&
+		investigatorIdentities().some(
+			(c) => c.name === card.name && c.code !== canon && isChapterTwo(c) === isChapterTwo(card)
+		)
+	);
+}
+
+/** An investigator's name, marked "(Chapter 2)" for a Chapter 2 namesake, and with the class for one
+ *  of two classes ("Agatha Crane (Mystic)"). */
 export function investigatorName(code: CardCode): string {
 	const card = cardByCode(code);
 	if (!card) return code;
 	const canon = canonInvestigator(code);
+	if (isClassNamesake(canon))
+		return m.investigators_name_class({
+			name: card.name,
+			cls: m.shared_class({ class: investigatorClass(canon) })
+		});
 	return isChapterTwoNamesake(canon)
 		? m.investigators_name_chapter_two({ name: card.name })
 		: card.name;
@@ -250,6 +267,10 @@ export function parallelSides(
 	const b = !!back && isParallelCode(back);
 	return f && b ? 'both' : f ? 'front' : b ? 'back' : null;
 }
+
+/** Whether the sides a deck took from the parallel include the back. */
+export const hasParallelBack = (sides: 'front' | 'back' | 'both' | null | undefined): boolean =>
+	sides === 'back' || sides === 'both';
 
 /** The class printed on an investigator card (`neutral` for an unknown code). */
 export function investigatorClass(code: CardCode): string {

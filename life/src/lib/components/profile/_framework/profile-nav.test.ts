@@ -23,6 +23,12 @@ describe('profileCrumbs', () => {
 		expect(hrefs('/campaigns/tsk')).toEqual([`${base}/campaigns`, `${base}/campaigns/tsk`]);
 	});
 
+	it('names a by-stat page', () => {
+		const crumbs = profileCrumbs(`${base}/investigators/willpower`, base, payload);
+		expect(crumbs.map((c) => c.label)).toEqual(['Investigators', 'Willpower 4+']);
+		expect(profileCrumbs(`${base}/investigators/other`, base, payload)[1].label).toBe('Other');
+	});
+
 	it('names a standalone page after its scenario, from a pack or a campaign', () => {
 		const pack = profileCrumbs(
 			`${base}/standalones/pack/the_blob_that_ate_everything`,

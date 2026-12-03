@@ -2,11 +2,12 @@
 <script lang="ts">
 	import { sharePercent } from '$lib/campaign/decks/card-views';
 	import {
+		decksByClass,
 		playedByClass,
 		playedOf,
 		type RosterEntry
 	} from '$lib/campaign/decks/investigator-views';
-	import type { ClassCareer, DeckSums } from '$lib/profile/profile-types';
+	import type { DeckSums } from '$lib/profile/profile-types';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import {
 		BarList,
@@ -20,13 +21,13 @@
 	let {
 		sums,
 		roster,
-		classes = null
+		byClass = true
 	}: {
 		sums: DeckSums;
 		/** The investigators there are to play. */
 		roster: RosterEntry[];
-		/** The decks of each class; null on a class's own page, which has no split by class. */
-		classes?: ClassCareer[] | null;
+		/** Whether to split them by class, which a class's own page has nothing to split. */
+		byClass?: boolean;
 	} = $props();
 
 	const ctx = getProfileContext();
@@ -44,7 +45,7 @@
 				]
 			]}
 		/>
-		{#if classes?.length}
+		{#if byClass}
 			<div>
 				<SectionLabel variant="heading">{m.investigators_career_played_by_class()}</SectionLabel>
 				<BarList
@@ -64,7 +65,7 @@
 			<div>
 				<SectionLabel variant="heading">{m.investigators_career_decks_by_class()}</SectionLabel>
 				<ShareBar
-					segments={classes.map((c) => ({
+					segments={decksByClass(roster).map((c) => ({
 						id: c.cls,
 						label: m.shared_class({ class: c.cls }),
 						value: c.decks,

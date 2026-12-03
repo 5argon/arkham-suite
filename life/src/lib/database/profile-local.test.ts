@@ -392,7 +392,7 @@ describe('free decks (recorded without a campaign)', () => {
 		expect(buildSubjectPayload(doc, bUid).cardUsage['01039']).toBeUndefined();
 	});
 
-	it('join the deck history with their own date and no campaign, outcome or partners', () => {
+	it('join the deck history with their own date and no campaign or outcome', () => {
 		const { doc, aUid } = build();
 		const [free] = addFreeDecks(doc, aUid, [
 			{ investigator: '01003', versions: version({ '01039': 1 }), date: 1_600_000_000_000 }
@@ -408,8 +408,7 @@ describe('free decks (recorded without a campaign)', () => {
 			fate: null
 		});
 		const career = p.investigatorCareers.find((c) => c.code === '01003');
-		expect(career).toMatchObject({ decks: 1, partners: [] });
-		expect(career?.record.plays.total).toBe(0);
+		expect(career).toMatchObject({ decks: 1 });
 		expect(p.usedOnce['01039']).toBeUndefined();
 	});
 

@@ -12,7 +12,6 @@ import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
 import type { CampaignStandaloneUsage } from '$lib/campaign/outcomes/standalone-usage';
 import type { StandaloneArchiveStat } from '$lib/campaign/outcomes/standalone-archives';
 import type { TraumaTally } from '$lib/campaign/outcomes/trauma';
-import type { Tally } from '$lib/campaign/utils/tally';
 import type { BespokeBlobs } from '$lib/campaign/campaigns/registry';
 import type { RewardUnlock } from '$lib/campaign/rewards/rewards';
 import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
@@ -188,7 +187,7 @@ export interface DeckEntry {
 	free?: true;
 	/** The investigator's canonical printing: every reprint and parallel shares it. */
 	investigator: CardCode;
-	/** The class printed on the investigator card played. */
+	/** The investigator's class. */
 	cls: string;
 	/** Which side was the parallel printing. */
 	parallel?: 'front' | 'back' | 'both';
@@ -205,6 +204,8 @@ export interface DeckEntry {
 	cards: CardCode[];
 	/** Canonical codes of the basic weaknesses it drew, over every version. */
 	weaknesses?: CardCode[];
+	/** Canonical codes of the cards it splashed, in any version. */
+	splashes?: CardCode[];
 	/** How it treated each tracked card it could include (`eligibilityTargets`). */
 	checks?: Record<string, DeckCheck>;
 	/** How it customized each customizable card it ran, at its furthest. */
@@ -237,14 +238,18 @@ export interface CardStat {
 /** What one investigator's decks ran, keyed by the canonical printing. */
 export interface InvestigatorDecks {
 	code: CardCode;
-	/** Their most-included player cards, most first. */
+	/** Their most-run level 0 cards without a core set printing, most first: up to ten of each card
+	 *  type. */
+	levelZeroCards: CardCount[];
+	/** The same of level 1 to 5 cards, core sets included. */
+	upgradedCards: CardCount[];
+	/** Every player card they ran, most first. */
 	cards: CardCount[];
-	/** The levelled cards their decks bought, most first. */
-	bought: CardCount[];
-	/** The basic weaknesses their decks drew, most first. */
-	weaknesses: CardCount[];
-	/** The investigators most often in the same campaign, most first. */
-	partners: CardCount[];
+	/** The same of their decks with the parallel back. */
+	parallelBackCards: CardCount[];
+	/** The cards they splashed, most first: those only an allowance of a few level 0 cards ("up to
+	 *  five level 0 cards from any other classes") let in. */
+	splashes: CardCount[];
 }
 
 /** The outcome of a tracked campaign play. */
@@ -259,12 +264,10 @@ export interface DeckHistoryEntry extends Omit<DeckEntry, 'owner' | 'name'> {
 	/** The deck's own name; null when stripped. */
 	name: string | null;
 	/** Empty for a deck the profile doesn't list (neither free nor of a listed campaign), whose
-	 *  `weaknesses`, `checks`, `customized`, `access` and `member` are unset too. */
+	 *  `weaknesses`, `splashes`, `checks`, `customized`, `access` and `member` are unset too. */
 	cards: CardCode[];
 	/** In a group's profile, whose deck it is: an index into the subject's `members`. */
 	member?: number;
-	/** The class the investigator is counted under: the one most of their decks were printed in. */
-	cls: string;
 	/** The campaign's finish date, else its start date. */
 	date: number | null;
 	/** The campaign, when it is listed on the profile. */
@@ -283,16 +286,6 @@ export interface DeckHistoryEntry extends Omit<DeckEntry, 'owner' | 'name'> {
 	tier: string | null;
 	/** The resolution killed or drove insane every investigator of the play. */
 	fate: 'killed' | 'insane' | null;
-}
-
-/** Campaigns finished with a deck: `plays` counts those with a recorded ending, `wins` the clears;
- *  both hover to their per-difficulty breakdown. */
-export interface PlayRecord {
-	plays: Tally;
-	wins: Tally;
-	/** Rival-faction endings: neither a clear nor a loss. */
-	special: number;
-	losses: number;
 }
 
 /** Everything the subject did with one investigator. */
@@ -314,7 +307,6 @@ export interface InvestigatorCareer extends InvestigatorDecks, DeckSums {
 /** What a set of decks adds up to: the whole career, one class or one investigator. */
 export interface DeckSums {
 	decks: number;
-	record: PlayRecord;
 	xp: number;
 	upgrades: number;
 	totals: DeckTotals;
@@ -325,10 +317,18 @@ export interface ClassCareer extends DeckSums {
 	cls: string;
 }
 
+/** The subject's decks of the investigators of one by-stat page (`dominantStats`): each skill they
+ *  have 4 or more of, or `other` without any. A deck counts in each of its investigator's. */
+export interface StatCareer extends DeckSums {
+	stat: string;
+}
+
 /** Lifetime sums over every deck. */
 export interface DeckCareer extends DeckSums {
 	/** In class order, classes without a deck left out. */
 	classes: ClassCareer[];
+	/** In page order, stats without a deck left out. */
+	stats: StatCareer[];
 }
 
 /** Lifetime headline numbers across every campaign, assembled from the logs and cards segments. */

@@ -1,5 +1,9 @@
 /** The investigator roster and what the played ones have in common, for the Investigators pages. */
 import type { Card, CardCode, Product } from '@5argon/arkham-kohaku';
+import {
+	INVESTIGATOR_STAT_SLUGS,
+	type InvestigatorStatSlug
+} from '$lib/campaign/profile/investigator-stat-slugs';
 import { isCardOwned } from '$lib/campaign/utils/ownership';
 import type { InvestigatorCareer } from '$lib/profile/profile-types';
 import {
@@ -21,33 +25,42 @@ function printings(): Map<CardCode, Card[]> {
 	));
 }
 
-/** An investigator on the roster, under the one class they are counted in. */
+/** An investigator on the roster. */
 export interface RosterEntry {
 	card: Card;
-	/** A played investigator's class is their career's; an unplayed one's is that of their first
-	 *  owned printing. */
 	cls: string;
 	/** Decks the subject played with them. */
 	decks: number;
 }
 
-/** The investigator roster: one per investigator, optionally of one class. An investigator is on it
- *  when a printing is owned, so one from a product the subject doesn't own is never a blank to fill,
- *  or when the subject played them anyway (a borrowed deck). */
+/** Which investigators a page is about. */
+export type InvestigatorFilter = (card: Card) => boolean;
+export const ofClass =
+	(cls: string): InvestigatorFilter =>
+	(card) =>
+		investigatorClass(card.code) === cls;
+export const ofStat =
+	(stat: InvestigatorStatSlug): InvestigatorFilter =>
+	(card) =>
+		dominantStats(card).includes(stat);
+
+/** The investigator roster: one per investigator, those of the filter when there is one. An
+ *  investigator is on it when a printing is owned, so one from a product the subject doesn't own is
+ *  never a blank to fill, or when the subject played them anyway (a borrowed deck). */
 export function ownedInvestigatorRoster(
 	ownedProducts: Product[] | null,
-	cls: string | null,
+	filter: InvestigatorFilter | null,
 	careers: InvestigatorCareer[]
 ): RosterEntry[] {
 	const played = new Map(careers.map((c) => [c.code, c]));
 	return investigatorIdentities().flatMap((card): RosterEntry[] => {
+		if (filter && !filter(card)) return [];
 		const career = played.get(card.code);
-		const owned = (printings().get(card.code) ?? []).find((p) =>
+		const owned = (printings().get(card.code) ?? []).some((p) =>
 			isCardOwned(p.product, ownedProducts)
 		);
 		if (!career && !owned) return [];
-		const own = career?.cls ?? investigatorClass((owned ?? card).code);
-		return !cls || own === cls ? [{ card, cls: own, decks: career?.decks ?? 0 }] : [];
+		return [{ card, cls: investigatorClass(card.code), decks: career?.decks ?? 0 }];
 	});
 }
 
@@ -59,6 +72,13 @@ export const playedByClass = (roster: RosterEntry[]): (UsageShare & { cls: strin
 	PLAYER_CLASSES.flatMap((cls) => {
 		const own = roster.filter((r) => r.cls === cls);
 		return own.length ? [{ cls, played: playedOf(own), total: own.length }] : [];
+	});
+
+/** How many decks the subject played with each class's investigators, in class order. */
+export const decksByClass = (roster: RosterEntry[]): { cls: string; decks: number }[] =>
+	PLAYER_CLASSES.flatMap((cls) => {
+		const decks = roster.reduce((n, r) => (r.cls === cls ? n + r.decks : n), 0);
+		return decks ? [{ cls, decks }] : [];
 	});
 
 /** One square of the Investigator Usage widget. */
@@ -86,12 +106,12 @@ export interface UsageEntry {
  *  portrait keeps the rest. The parallel portrait shows when the parallel is owned or was played. */
 export function investigatorUsage(
 	ownedProducts: Product[] | null,
-	cls: string | null,
+	filter: InvestigatorFilter | null,
 	careers: InvestigatorCareer[],
 	parallelApart: boolean
 ): UsageEntry[] {
 	const byCode = new Map(careers.map((c) => [c.code, c]));
-	return ownedInvestigatorRoster(ownedProducts, cls, careers).flatMap((r): UsageEntry[] => {
+	return ownedInvestigatorRoster(ownedProducts, filter, careers).flatMap((r): UsageEntry[] => {
 		const career = byCode.get(r.card.code);
 		const own: UsageEntry = {
 			code: r.card.code,
@@ -167,29 +187,21 @@ export const usageByClass = (entries: UsageEntry[]): UsageChapter[] =>
 export const usageByProduct = (entries: UsageEntry[]): UsageChapter[] =>
 	usageChapters(entries, (e) => e.group, productGroupRank);
 
-const INVESTIGATOR_STATS = [
-	'willpower',
-	'intellect',
-	'combat',
-	'agility',
-	'health',
-	'sanity'
-] as const;
-type InvestigatorStatId = (typeof INVESTIGATOR_STATS)[number];
-
-/** The four skills of the stat line; the rest are health and sanity. */
-export const SKILL_STATS: readonly InvestigatorStatId[] = INVESTIGATOR_STATS.slice(0, 4);
-
-const STAT_OF: Record<InvestigatorStatId, (c: Card) => number> = {
+const SKILL_OF: Record<Exclude<InvestigatorStatSlug, 'other'>, (c: Card) => number> = {
 	willpower: (c) => c.skillWillpower ?? 0,
 	intellect: (c) => c.skillIntellect ?? 0,
 	combat: (c) => c.skillCombat ?? 0,
-	agility: (c) => c.skillAgility ?? 0,
-	health: (c) => c.health ?? 0,
-	sanity: (c) => c.sanity ?? 0
+	agility: (c) => c.skillAgility ?? 0
 };
 
-/** An investigator card's stat line, in `INVESTIGATOR_STATS` order. */
-export function statLine(card: Card): { stat: InvestigatorStatId; value: number }[] {
-	return INVESTIGATOR_STATS.map((stat) => ({ stat, value: STAT_OF[stat](card) }));
+/** From which a skill is one the investigator is played for, and up to which one is weak. */
+export const DOMINANT_SKILL = 4;
+export const WEAK_SKILL = 2;
+
+/** The by-stat pages an investigator is on: one per skill of 4 or more, or `other` without any. */
+export function dominantStats(card: Card): InvestigatorStatSlug[] {
+	const skills = INVESTIGATOR_STAT_SLUGS.filter(
+		(stat) => stat !== 'other' && SKILL_OF[stat](card) >= DOMINANT_SKILL
+	);
+	return skills.length ? skills : ['other'];
 }

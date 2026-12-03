@@ -1,7 +1,8 @@
 <!-- @component The band at the top of every profile page: who the profile is (a play group with its members) and whose sub-profile, where this page sits, a switch between the profile and its sub-profiles, and the pages one step away. Tinted apart from the widgets below. The first row sticks under the title bar, solid from then on; once the pages one step away have scrolled behind it, it offers a way back up to them. -->
 <script lang="ts">
-	import { CardCircle, FaIcon, FaIconType } from '@5argon/arkham-life-ui';
-	import { onMount } from 'svelte';
+	import { ArkhamIcon } from '@5argon/arkham-icon';
+	import { CardCircle, FaIcon, FaIconType, Modal } from '@5argon/arkham-life-ui';
+	import { onMount, type Snippet } from 'svelte';
 	import { cardByCode } from '$lib/card-data';
 	import SubjectName from '$lib/components/SubjectName.svelte';
 	import SubjectNames from '$lib/components/SubjectNames.svelte';
@@ -11,7 +12,7 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import type { ProfileSubject } from '$lib/profile/profile-types';
 	import type { SwitchableProfile } from './profile-context';
-	import type { Crumb, NavGroup } from './profile-nav';
+	import type { Crumb, LabelIcon, NavGroup } from './profile-nav';
 	import ProfileChooser from './ProfileChooser.svelte';
 	import ProfileSwitch from './ProfileSwitch.svelte';
 	import { PROFILE_BUTTONS, ProfileSwitching, SWITCH_SQUARE } from './profile-switching.svelte';
@@ -23,6 +24,7 @@
 		host = null,
 		crumbs,
 		groups = [],
+		chooser,
 		current
 	}: {
 		subject: ProfileSubject;
@@ -33,6 +35,8 @@
 		host?: SwitchableProfile | null;
 		crumbs: Crumb[];
 		groups?: NavGroup[];
+		/** What a group's button opens in a modal; gets what closes it. */
+		chooser?: Snippet<[() => void]>;
 		/** The current page's path; the link to it is highlighted. */
 		current: string;
 	} = $props();
@@ -52,6 +56,8 @@
 	}
 	onMount(check);
 
+	/** The title of the chooser while it is open. */
+	let choosing = $state<string | null>(null);
 	const switching = new ProfileSwitching(() => bar);
 	/** The switch is a button per profile, which needs a line of its own on a phone. */
 	const wideSwitch = $derived(profiles.length > 0 && profiles.length <= PROFILE_BUTTONS);
@@ -69,7 +75,7 @@
 
 	const groupRow = 'flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3';
 	const groupTitle =
-		'text-primary-500 dark:text-primary-400 shrink-0 text-xs font-semibold tracking-wide uppercase sm:w-28';
+		'text-primary-500 dark:text-primary-400 shrink-0 text-xs font-semibold tracking-wide uppercase sm:w-36';
 	const crumbLink =
 		'rounded-md px-1.5 py-0.5 text-primary-600 dark:text-primary-300 hover:bg-white/70 hover:text-black dark:hover:bg-primary-950/50 dark:hover:text-white';
 	const pill =
@@ -130,10 +136,10 @@
 			<li>
 				{#if i === crumbs.length - 1}
 					<span aria-current="page" class="px-1.5 py-0.5 font-semibold text-black dark:text-white"
-						>{crumb.label}</span
+						>{@render linkLabel(crumb.label, crumb.icon)}</span
 					>
 				{:else}
-					<a href={crumb.href} class={crumbLink}>{crumb.label}</a>
+					<a href={crumb.href} class={crumbLink}>{@render linkLabel(crumb.label, crumb.icon)}</a>
 				{/if}
 			</li>
 		{/each}
@@ -182,7 +188,19 @@
 				{#if group.title}
 					<span class={groupTitle}>{group.title}</span>
 				{/if}
-				{#if group.links.every((l) => l.campaignCode)}
+				{#if group.choose}
+					<button
+						type="button"
+						aria-haspopup="dialog"
+						onclick={() => (choosing = group.choose?.title ?? null)}
+						class="{group.choose.current ? pillCurrent : pill} {group.choose.current
+							? ''
+							: 'text-black dark:text-white'} flex cursor-pointer items-center gap-1.5 self-start"
+					>
+						<FaIcon icon={FaIconType.Magnify} />
+						{group.choose.label}
+					</button>
+				{:else if group.links.every((l) => l.campaignCode)}
 					<ul class="flex flex-wrap gap-2">
 						{#each group.links as link (link.href)}
 							<li>
@@ -218,12 +236,14 @@
 						{#each group.links as link (link.href)}
 							<li>
 								{#if isCurrent(link.href)}
-									<span aria-current="page" class="{pillCurrent} inline-block">{link.label}</span>
+									<span aria-current="page" class="{pillCurrent} inline-block"
+										>{@render linkLabel(link.label, link.icon)}</span
+									>
 								{:else}
 									<a
 										href={link.href}
 										class="{pill} {link.tone ?? 'text-black dark:text-white'} inline-block"
-										>{link.label}</a
+										>{@render linkLabel(link.label, link.icon)}</a
 									>
 								{/if}
 							</li>
@@ -237,9 +257,31 @@
 <!-- Where the band ends: once it passes under the sticky row, the row offers a way back up. -->
 <div bind:this={end} class="mb-6"></div>
 <HoverTip {tip} />
+{#if chooser}
+	<Modal
+		isOpen={choosing !== null}
+		onClose={() => (choosing = null)}
+		maxWidth="xl"
+		title={choosing ?? ''}
+	>
+		{@render chooser(() => (choosing = null))}
+	</Modal>
+{/if}
 {#if profiles.length}
 	<ProfileChooser {profiles} {base} {switching} />
 {/if}
+
+{#snippet linkLabel(label: string, icon?: LabelIcon)}
+	{#if icon}
+		<span class="inline-flex items-center gap-1 align-top leading-tight">
+			<span class="flex leading-none"><ArkhamIcon icon={icon.icon} /></span>
+			<span class="sr-only">{label}</span>
+			<span aria-hidden="true">{icon.text}</span>
+		</span>
+	{:else}
+		{label}
+	{/if}
+{/snippet}
 
 <!-- A group's members follow its name as avatars where the line has room for them. -->
 {#snippet identity()}

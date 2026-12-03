@@ -14,6 +14,7 @@ import {
 	defaultCampaignLayout,
 	isFullWidth,
 	isHiddenWidget,
+	isSharedWidget,
 	sharedWidgetsForPane
 } from './profile-widgets';
 import { DECK_PANES } from './widget-def';
@@ -233,8 +234,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		// Campaign and standalone pages build their own default layouts.
 		const shared = WIDGET_CATALOGUE.filter(
 			(w) =>
-				!w.campaign &&
-				!w.standalone &&
+				isSharedWidget(w) &&
 				w.primaryPane !== 'campaignDetail' &&
 				w.primaryPane !== 'standaloneDetail'
 		);
@@ -288,7 +288,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 	it('an investigator page offers the investigator widgets, the home page does not', () => {
 		const detail = sharedWidgetsForPane('investigatorDetail').map((w) => w.id);
 		expect(detail).toEqual(
-			expect.arrayContaining(['investigatorHeader', 'investigatorDecks', 'investigatorPartners'])
+			expect.arrayContaining(['investigatorHeader', 'investigatorDecks', 'investigatorVersions'])
 		);
 		expect(sharedWidgetsForPane('investigatorsHome').map((w) => w.id)).not.toContain(
 			'investigatorHeader'
@@ -327,7 +327,6 @@ describe('what the profile shows', () => {
 		expect(row(false, true)).toEqual([true, false, false, true]);
 		expect(row(true, true)).toEqual([false, false, false, false]);
 		expect(isHiddenWidget('rewardsUnlocked', set(true, false))).toBe(true);
-		expect(isHiddenWidget('investigatorPartners', set(true, false))).toBe(true);
 		expect(isHiddenWidget('investigatorUsage', set(true, false))).toBe(false);
 		expect(isHiddenWidget('investigatorUsage', set(false, true))).toBe(true);
 	});

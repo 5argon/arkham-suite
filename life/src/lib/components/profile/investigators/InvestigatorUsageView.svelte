@@ -1,4 +1,4 @@
-<!-- @component Every investigator there is to play, lit with the decks that ran them, by chapter and then by product or by class, with the share played of each and of all; a parallel investigator can count apart, with its front and back decks. Each square hovers to the investigator's card line and links to their page. -->
+<!-- @component Every investigator there is to play, lit with the decks that ran them, by chapter and then by product or by class (always by class on a class or by-stat page), with the share played of each and of all; a parallel investigator can count apart, with its front and back decks. Each square hovers to the investigator's card line and links to their page. -->
 <script lang="ts">
 	import { Checkbox, RadioButtons } from '@5argon/arkham-life-ui';
 	import { ArkhamIcon, ProductIcon } from '@5argon/arkham-icon';
@@ -8,6 +8,7 @@
 		investigatorUsage,
 		usageByClass,
 		usageByProduct,
+		type InvestigatorFilter,
 		type UsageEntry
 	} from '$lib/campaign/decks/investigator-views';
 	import {
@@ -32,25 +33,29 @@
 
 	let {
 		ownedProducts,
-		cls,
-		careers
+		filter,
+		careers,
+		onpick
 	}: {
 		ownedProducts: Product[] | null;
-		/** The page's class, or null for every investigator. */
-		cls: string | null;
+		/** Those of the page's class or stat, which are always by class; null for every investigator. */
+		filter: InvestigatorFilter | null;
 		careers: InvestigatorCareer[];
+		/** An investigator's link was clicked. */
+		onpick?: () => void;
 	} = $props();
 
 	const ctx = getProfileContext();
 
-	let groupBy = $state<'product' | 'class'>('product');
+	let picked = $state<'product' | 'class'>('product');
+	const groupBy = $derived(filter ? 'class' : picked);
 	let parallelApart = $state(false);
 	const groupChoices = [
 		{ value: 'product' as const, label: m.shared_usage_by_product() },
 		{ value: 'class' as const, label: m.shared_usage_by_class() }
 	];
 
-	const entries = $derived(investigatorUsage(ownedProducts, cls, careers, parallelApart));
+	const entries = $derived(investigatorUsage(ownedProducts, filter, careers, parallelApart));
 	const chapters = $derived(groupBy === 'class' ? usageByClass(entries) : usageByProduct(entries));
 
 	const groupLabel = (key: string): string =>
@@ -92,6 +97,7 @@
 				dim={e.decks === 0}
 				detail={usageLine(e)}
 				{tip}
+				onclick={onpick}
 			/>
 		{/each}
 	</div>
@@ -99,13 +105,34 @@
 
 <div class="@container space-y-4">
 	<div class="flex flex-wrap items-end gap-x-4 gap-y-2">
-		<RadioButtons
-			label={m.shared_usage_group_by()}
-			size="text"
-			choices={groupChoices}
-			bind:selectedValue={groupBy}
-		/>
-		<Checkbox small label={m.investigators_usage_parallel_apart()} bind:checked={parallelApart} />
+		{#if !filter}
+			<RadioButtons
+				label={m.shared_usage_group_by()}
+				size="text"
+				choices={groupChoices}
+				bind:selectedValue={picked}
+			/>
+		{/if}
+		<!-- The Parallel Investigators icon says it, as on their portraits; hovering spells it out. -->
+		<span
+			role="presentation"
+			class="inline-flex"
+			onmouseenter={(e) => tip.showText(m.investigators_usage_parallel_apart(), e)}
+			onmouseleave={tip.hide}
+		>
+			<Checkbox
+				small
+				hideLabel
+				label={m.investigators_usage_parallel_apart()}
+				bind:checked={parallelApart}
+			>
+				{#snippet mark()}
+					<span class="flex text-lg leading-none"
+						><ProductIcon product={Product.ParallelInvestigators} /></span
+					>
+				{/snippet}
+			</Checkbox>
+		</span>
 		{#if all.total}
 			<span class="sm:ml-auto"><UsedShare {...share(all)} /></span>
 		{/if}

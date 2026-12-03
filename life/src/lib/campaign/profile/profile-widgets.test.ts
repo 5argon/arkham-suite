@@ -1,9 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import {
+	canonInvestigator,
+	investigatorIdentities,
+	parallelPrinting
+} from '$lib/campaign/decks/card-identity';
+import { secondaryClasses, splashableCards } from '$lib/campaign/decks/deck-access';
+import {
+	PARALLEL_BACK_SPLASHES,
+	PARALLEL_BACK_TRAITS,
+	SECONDARY_CLASS_INVESTIGATORS,
+	SPLASH_INVESTIGATORS
+} from './widgets/investigators';
+import type { ProfileRow } from './profile-settings';
+import {
 	WIDGET_BY_ID,
 	WIDGET_CATALOGUE,
 	campaignDetailWidgetIds,
 	defaultCampaignLayout,
+	investigatorRows,
 	isFullWidth,
 	sharedWidgetsForPane,
 	standaloneDetailWidgetIds
@@ -66,6 +80,62 @@ describe('Log-only: every audited campaign widget is classified', () => {
 	});
 });
 
+const placedIds = (rows: ProfileRow[]): string[] =>
+	rows.flatMap((r) =>
+		(r.kind === 'full' ? [r.slot] : [r.left, r.right]).flatMap((s) => (s ? [s.id] : []))
+	);
+
+describe("investigators' own widgets", () => {
+	const own = WIDGET_CATALOGUE.filter((w) => w.investigators);
+
+	it("are placed on their investigators' pages and offered on no other", () => {
+		const offered = new Set(sharedWidgetsForPane('investigatorDetail').map((w) => w.id));
+		for (const w of own) {
+			for (const code of w.investigators!) {
+				expect(canonInvestigator(code), w.id).toBe(code);
+				expect(placedIds(investigatorRows(code)), w.id).toContain(w.id);
+			}
+			expect(offered.has(w.id), w.id).toBe(false);
+		}
+		expect(investigatorRows('03001')).toEqual([]);
+	});
+
+	it('the secondary class widget is for every investigator with a secondary class', () => {
+		const able = investigatorIdentities().filter((c) => secondaryClasses(c.code).length > 0);
+		expect(SECONDARY_CLASS_INVESTIGATORS).toEqual(able.map((c) => c.code));
+	});
+
+	it('the parallel back widgets are for every trait and splash class a parallel back lets in', () => {
+		const traits: string[] = [];
+		const splashes: string[] = [];
+		for (const { code } of investigatorIdentities()) {
+			const options = (parallelPrinting(code)?.deckOptions ?? []).filter((o) => !o.not);
+			for (const o of options) {
+				const named = [o, ...(o.optionSelect ?? [])].flatMap((x) => x.trait ?? []);
+				const seals = o.tag?.includes('se') ? ['seal'] : [];
+				for (const trait of [...named, ...seals]) traits.push(`${code} ${trait}`);
+				if (o.limit && o.level?.max === 0) splashes.push(`${code} ${o.faction?.join('/')}`);
+			}
+		}
+		const sorted = (list: string[]) => [...new Set(list)].sort();
+		expect(
+			sorted(PARALLEL_BACK_TRAITS.flatMap((t) => t.investigators.map((c) => `${c} ${t.trait}`)))
+		).toEqual(sorted(traits));
+		expect(
+			sorted(
+				PARALLEL_BACK_SPLASHES.flatMap((t) =>
+					t.investigators.map((c) => `${c} ${t.classes.join('/')}`)
+				)
+			)
+		).toEqual(sorted(splashes));
+	});
+
+	it('the splash widgets are for every investigator with a splash allowance', () => {
+		const able = investigatorIdentities().filter((c) => splashableCards(c.code).size > 0);
+		expect(SPLASH_INVESTIGATORS).toEqual(able.map((c) => c.code));
+	});
+});
+
 describe('widget slugs', () => {
 	it('are lowercase words joined by hyphens', () => {
 		for (const w of WIDGET_CATALOGUE) expect(w.slug, w.id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
@@ -78,6 +148,11 @@ describe('widget slugs', () => {
 		for (const w of WIDGET_CATALOGUE) {
 			if (w.campaign) pages[w.campaign] = campaignDetailWidgetIds(w.campaign);
 			if (w.standalone) pages[w.standalone] = standaloneDetailWidgetIds(w.standalone);
+			for (const code of w.investigators ?? [])
+				pages[code] = [
+					...sharedWidgetsForPane('investigatorDetail').map((s) => s.id),
+					...placedIds(investigatorRows(code))
+				];
 		}
 		for (const [page, ids] of Object.entries(pages)) {
 			const slugs = ids.map((id) => WIDGET_BY_ID[id].slug);

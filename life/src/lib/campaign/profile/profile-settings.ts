@@ -9,6 +9,7 @@ import {
 	WIDGET_BY_ID,
 	campaignDetailWidgetIds,
 	isFullWidth,
+	isSharedWidget,
 	isStandaloneKey,
 	standaloneDetailWidgetIds
 } from './profile-widgets';
@@ -74,6 +75,7 @@ export type PaneId =
 	| 'cardsExtra'
 	| 'cardsMultiClass'
 	| 'investigatorsHome'
+	/** The class pages and the by-stat pages. */
 	| 'investigatorClassDetail'
 	| 'investigatorDetail';
 
@@ -300,19 +302,14 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('multiClassAccess')
 		],
 		investigatorsHome: [full('investigatorCareer'), full('investigatorUsage')],
-		investigatorClassDetail: [
-			full('investigatorMains'),
-			full('investigatorUsage'),
-			full('investigatorTable'),
-			full('deckRecords')
-		],
+		investigatorClassDetail: [full('investigatorCareer'), full('investigatorUsage')],
 		investigatorDetail: [
 			full('investigatorHeader'),
 			full('investigatorVersions'),
 			full('investigatorDecks'),
-			split('investigatorFavoriteCards', 'investigatorPurchases'),
-			full('investigatorPartners'),
-			full('investigatorWeaknesses')
+			full('playerCardUsage'),
+			full('investigatorFavoriteCards'),
+			full('investigatorUpgradedCards')
 		]
 	};
 }
@@ -521,7 +518,7 @@ export function resolveProfileSettings(
 					stored,
 					(id) => {
 						const def = WIDGET_BY_ID[id];
-						return !!def && !def.campaign && !def.standalone && def.panes.includes(pane);
+						return !!def && isSharedWidget(def) && def.panes.includes(pane);
 					},
 					REPLACED_ON_PANE[pane]
 				)

@@ -2,10 +2,15 @@
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"investigators_index_title": "Investigators – arkham.life",
 	"investigators_index_by_class": "By class",
+	"investigators_index_by_stat": "By stat",
+	"investigators_index_by_investigator": "By investigator",
+	"investigators_choose": "Choose an investigator",
+	"investigators_stat_dominant": "{stat} 4+",
+	"investigators_stat_dominant_short": "4+",
+	"investigators_stat_other": "Other",
+	"investigators_header_front": "{name}, front",
+	"investigators_header_back": "{name}, back",
 	"investigators_empty": "No decks recorded yet.",
-	"investigators_record": "{wins}W {losses}L",
-	"investigators_record_special": "{count}S",
-	"investigators_rank": "#{n}",
 	"investigators_decks_unit": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
@@ -16,7 +21,6 @@
 			}
 		}
 	],
-	"investigators_xp_unit": "XP",
 	"investigators_option_deck_size": "{count} cards",
 	"investigators_option": [
 		{
@@ -36,24 +40,12 @@
 	"investigators_roster_empty": "No investigators owned.",
 	"investigators_career_played": "Investigators played",
 	"investigators_career_decks": "Decks",
-	"investigators_career_won": "Campaigns won ({wins}/{plays})",
 	"investigators_career_xp": "XP spent",
 	"investigators_career_upgrades": "Upgrades",
 	"investigators_career_played_by_class": "Investigators played by class",
 	"investigators_career_share": "{percent}% played",
 	"investigators_career_decks_by_class": "Decks played by investigator class",
-	"investigators_col_decks": "Decks",
-	"investigators_col_record": "Record",
-	"investigators_col_win_rate": "Won",
-	"investigators_col_investigator": "Investigator",
-	"investigators_col_xp": "XP",
-	"investigators_col_last_played": "Last played",
-	"investigators_col_campaign": "Campaign",
-	"investigators_col_date": "Date",
-	"investigators_col_deck": "Deck",
 	"investigators_col_difficulty": "Difficulty",
-	"investigators_col_upgrades": "Upgrades",
-	"investigators_col_ending": "Ending",
 	"investigators_stat": [
 		{
 			"declarations": ["input stat"],
@@ -70,54 +62,21 @@
 		}
 	],
 	"investigators_usage_parallel_apart": "Count parallel investigators apart",
+	"investigators_name_class": "{name} ({cls})",
 	"investigators_name_chapter_two": "{name} (Chapter 2)",
 	"investigators_usage_sides_badge": "{front} · {back}",
 	"investigators_usage_share": "{percent}% played ({played} / {total})",
 	"investigators_usage_unplayed": "Not played yet",
-	"investigators_sort_by": "Sort by",
-	"investigators_sort_decks": "Decks",
-	"investigators_sort_wins": "Wins",
-	"investigators_sort_rate": "Win rate",
-	"investigators_sort_xp": "XP",
-	"investigators_sort_recent": "Recent",
-	"investigators_partners_campaigns": [
-		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "{count} campaign",
-				"countPlural=other": "{count} campaigns"
-			}
-		}
-	],
-	"investigators_partners_empty": "No other investigators at the table yet.",
 	"investigators_versions_parallel_sides": "Parallel front ×{front} · back ×{back}",
 	"investigators_versions_empty": "No deckbuilding options or parallel sides played yet.",
 	"investigators_versions_sides_heading": "Sides played",
-	"investigators_versions_original": "Original",
 	"investigators_versions_parallel_front": "Parallel front",
 	"investigators_versions_parallel_back": "Parallel back",
 	"investigators_versions_choices_heading": "Deckbuilding choices",
 	"investigators_versions_no_choice": "No choice recorded",
-	"investigators_header_vitals": "{health} health · {sanity} sanity",
 	"investigators_header_played_on": "Played on {date}",
 	"investigators_header_played_between": "First played {first} · last played {last}",
 	"investigators_header_unplayed": "Not played yet.",
-	"investigators_outcome_won": "Won",
-	"investigators_outcome_lost": "Lost",
-	"investigators_outcome_special": "Special ending",
-	"investigators_outcome_none": "No ending recorded",
-	"investigators_deck_fate": [
-		{
-			"declarations": ["input fate"],
-			"selectors": ["fate"],
-			"match": {
-				"fate=killed": "Killed",
-				"fate=insane": "Insane",
-				"fate=*": "{fate}"
-			}
-		}
-	],
 	"investigators_decks_hidden": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
@@ -128,7 +87,6 @@
 			}
 		}
 	],
-	"investigators_weaknesses_empty": "No basic weakness drawn yet.",
 	"investigators_detail_title": "{name} – arkham.life",
 	"investigators_detail_fallback_name": "Investigator",
 	"investigators_detail_unknown": "Unknown investigator.",

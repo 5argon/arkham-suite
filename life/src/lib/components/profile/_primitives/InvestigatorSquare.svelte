@@ -13,7 +13,8 @@
 		count,
 		dim = false,
 		detail,
-		tip
+		tip,
+		onclick
 	}: {
 		code: string;
 		href: string;
@@ -24,6 +25,7 @@
 		detail?: string;
 		/** The widget's shared tooltip; render it once with `<HoverTip {tip} />`. */
 		tip: HoverTipState;
+		onclick?: () => void;
 	} = $props();
 
 	const card = $derived(cardByCode(code));
@@ -35,6 +37,7 @@
 			{href}
 			aria-label={investigatorName(code)}
 			class="relative block hover:brightness-120"
+			{onclick}
 			onmouseenter={(e) => tip.showCard(card, e, detail)}
 			onmouseleave={tip.hide}
 		>

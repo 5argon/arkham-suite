@@ -468,9 +468,7 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 	/** One deck chain. `playId` is its campaign, or for a free deck the deck itself. */
 	function scanDeck(
 		deck: Pick<DeckRecord, 'id' | 'ownerUid' | 'investigator' | 'versions'>,
-		play: Pick<DeckInput, 'campaignId' | 'standalone' | 'free' | 'tableInvestigators'> & {
-			playId: string;
-		}
+		play: Pick<DeckInput, 'campaignId' | 'standalone' | 'free'> & { playId: string }
 	): void {
 		const inv = deckFrontCode(deck.investigator);
 		const versions = parseDeckVersions(deck);
@@ -506,8 +504,7 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 			versions,
 			checks,
 			customized,
-			access,
-			tableInvestigators: play.tableInvestigators
+			access
 		});
 	}
 
@@ -523,10 +520,7 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 			scanDeck(deck, {
 				playId: c.id,
 				campaignId: c.id,
-				standalone: standaloneIds.has(c.id),
-				tableInvestigators: c.decks
-					.filter((other) => other !== deck)
-					.map((other) => deckFrontCode(other.investigator))
+				standalone: standaloneIds.has(c.id)
 			});
 		}
 	}
@@ -538,8 +532,7 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 			playId: deck.id,
 			campaignId: null,
 			standalone: false,
-			free: true,
-			tableInvestigators: []
+			free: true
 		});
 	}
 
@@ -696,8 +689,6 @@ function cardsSig(doc: DatabaseDocument, uids: Set<string> | null): string {
 	const parts: string[] = [];
 	for (const c of allRecords(doc)) {
 		if (c.draft || !campaignInSubject(c, uids)) continue;
-		// Every deck of the campaign: the other investigators at the table are the subject's partners.
-		parts.push(c.decks.map((d) => d.investigator.investigatorCode).join(','));
 		for (const d of c.decks) {
 			if (deckInSubject(d.ownerUid, uids)) parts.push([c.id, deckToken(d)].join('§'));
 		}

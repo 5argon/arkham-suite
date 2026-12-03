@@ -1,26 +1,31 @@
 <!-- @component One investigator's page, from the name in the URL. -->
 <script lang="ts">
 	import { page } from '$app/state';
+	import { investigatorName } from '$lib/campaign/decks/card-identity';
+	import { investigatorRows } from '$lib/campaign/profile/profile-widgets';
 	import { resolveInvestigatorSlug } from '$lib/campaign/profile/profile-slugs';
 	import ProfileWidgets from '$lib/components/profile/_framework/ProfileWidgets.svelte';
-	import { ProfilePane } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import InvestigatorsPane from '../InvestigatorsPane.svelte';
 
 	const card = $derived(resolveInvestigatorSlug(page.params.investigator ?? ''));
 </script>
 
-<ProfilePane
+<InvestigatorsPane
 	title={m.investigators_detail_title({
-		name: card?.name ?? m.investigators_detail_fallback_name()
+		name: card ? investigatorName(card.code) : m.investigators_detail_fallback_name()
 	})}
-	needs="playerCards"
+	investigator={card?.code ?? null}
 	unknown={card ? null : m.investigators_detail_unknown()}
 >
 	{#snippet children(data)}
 		<ProfileWidgets
-			rows={data.settings.panes.investigatorDetail}
+			rows={[
+				...data.settings.panes.investigatorDetail,
+				...(card ? investigatorRows(card.code) : [])
+			]}
 			payload={data}
 			investigator={card?.code ?? null}
 		/>
 	{/snippet}
-</ProfilePane>
+</InvestigatorsPane>

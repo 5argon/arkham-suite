@@ -1,5 +1,6 @@
 /** Slices of the deck career for one page: every deck, one investigator class, or one investigator. */
 import type { CardCode } from '@5argon/arkham-kohaku';
+import type { InvestigatorStatSlug } from '$lib/campaign/profile/investigator-stat-slugs';
 import type {
 	DeckHistoryEntry,
 	DeckOptions,
@@ -10,19 +11,19 @@ import type {
 } from '$lib/profile/profile-types';
 import * as m from '$lib/paraglide/messages.js';
 import { emptyDeckTotals } from './deck-totals';
-import { emptyPlayRecord } from './play-record';
 
-/** Which decks a widget covers; both null covers them all. */
+/** Which decks a widget covers: one investigator's, one class's, one stat's (`dominantStats`), or all
+ *  of them with none set. */
 export interface DeckScope {
 	cls: string | null;
+	stat: InvestigatorStatSlug | null;
 	investigator: CardCode | null;
 }
 
-type CareerData = Pick<ProfilePayload, 'deckCareer' | 'deckHistory' | 'investigatorCareers'>;
+type CareerData = Pick<ProfilePayload, 'deckCareer' | 'investigatorCareers'>;
 
 const EMPTY_SUMS: DeckSums = {
 	decks: 0,
-	record: emptyPlayRecord(),
 	xp: 0,
 	upgrades: 0,
 	totals: emptyDeckTotals()
@@ -40,22 +41,15 @@ export function careerOf(
 export function scopedSums(p: CareerData, scope: DeckScope): DeckSums {
 	if (scope.investigator) return careerOf(p, scope.investigator) ?? EMPTY_SUMS;
 	if (scope.cls) return p.deckCareer.classes.find((c) => c.cls === scope.cls) ?? EMPTY_SUMS;
+	if (scope.stat) return p.deckCareer.stats.find((c) => c.stat === scope.stat) ?? EMPTY_SUMS;
 	return p.deckCareer;
 }
 
-/** The scope's investigators, most decks first. */
-export function scopedCareers(p: CareerData, scope: DeckScope): InvestigatorCareer[] {
-	if (scope.investigator) return p.investigatorCareers.filter((i) => i.code === scope.investigator);
-	return scope.cls
-		? p.investigatorCareers.filter((i) => i.cls === scope.cls)
-		: p.investigatorCareers;
-}
-
-/** The scope's decks, newest first. */
-export function scopedDecks(p: CareerData, scope: DeckScope): DeckHistoryEntry[] {
-	if (scope.investigator) return p.deckHistory.filter((d) => d.investigator === scope.investigator);
-	return scope.cls ? p.deckHistory.filter((d) => d.cls === scope.cls) : p.deckHistory;
-}
+/** One investigator's decks, newest first. */
+export const decksOf = (
+	p: Pick<ProfilePayload, 'deckHistory'>,
+	investigator: CardCode | null
+): DeckHistoryEntry[] => p.deckHistory.filter((d) => d.investigator === investigator);
 
 /** A sum per decklist, to one decimal; null without a list. */
 export function perList(sum: number, totals: DeckTotals): number | null {
@@ -70,37 +64,6 @@ export function commitIcons(
 	totals: DeckTotals
 ): { icon: (typeof COMMIT_ICONS)[number]; count: number }[] {
 	return COMMIT_ICONS.map((icon, i) => ({ icon, count: perList(totals.icons[i], totals) ?? 0 }));
-}
-
-export interface DeckRecordLine {
-	id: 'xp' | 'upgrades' | 'size' | 'slim';
-	deck: DeckHistoryEntry;
-	value: number;
-}
-
-/** The standout decks of a set: most XP, most upgrades, the largest list and, when it is another
- *  deck, the smallest. */
-export function deckRecordLines(decks: DeckHistoryEntry[]): DeckRecordLine[] {
-	const best = (
-		id: DeckRecordLine['id'],
-		value: (d: DeckHistoryEntry) => number,
-		pool: DeckHistoryEntry[] = decks,
-		lowest = false
-	): DeckRecordLine[] => {
-		let top: DeckHistoryEntry | null = null;
-		for (const d of pool)
-			if (!top || (lowest ? value(d) < value(top) : value(d) > value(top))) top = d;
-		return top && value(top) > 0 ? [{ id, deck: top, value: value(top) }] : [];
-	};
-	const listed = decks.filter((d) => d.totals.lists > 0);
-	const size = best('size', (d) => d.totals.size, listed);
-	const slim = best('slim', (d) => d.totals.size, listed, true);
-	return [
-		...best('xp', (d) => d.xp),
-		...best('upgrades', (d) => d.upgrades),
-		...size,
-		...slim.filter((line) => line.deck.id !== size[0]?.deck.id)
-	];
 }
 
 /** One investigator's decks as a list: those of a listed campaign or of none (free decks), and how

@@ -1,3 +1,4 @@
+import type { CardCode } from '@5argon/arkham-kohaku';
 import { scenarioName } from '$lib/campaign/records/campaign-log-source';
 import type { Needs, PaneId, ProfileRow, SharedPaneId } from './profile-settings';
 
@@ -14,6 +15,8 @@ export interface WidgetDef {
 	label: () => string;
 	/** Label on a class page, e.g. "Guardian Permanent Cards". */
 	classLabel?: (a: { cls: string }) => string;
+	/** Label on an investigator's page, e.g. "Player Card Usage in Daisy Walker's Decks". */
+	investigatorLabel?: (a: { name: string }) => string;
 	/** Panes the picker offers it on. */
 	panes: PaneId[];
 	primaryPane: PaneId;
@@ -21,6 +24,8 @@ export interface WidgetDef {
 	campaign?: string;
 	/** Page key (`side.ttn`) of a standalone-specific widget. */
 	standalone?: string;
+	/** Canonical codes of the investigators an investigator-specific widget is for. */
+	investigators?: readonly CardCode[];
 	/** The scenario a passport widget covers; its encounter icon joins the frame title. */
 	scenario?: string;
 	/** Only fits a full-width row. */
@@ -130,6 +135,35 @@ export function standaloneWidgets(
 			standalone: key,
 			// A standalone's page is its records.
 			needs: 'campaigns' as const
+		}))
+	};
+}
+
+type InvestigatorWidgetInput = Omit<
+	WidgetDef,
+	'panes' | 'primaryPane' | 'campaign' | 'standalone' | 'investigators' | 'needs' | 'nonLog'
+>;
+
+export interface InvestigatorWidgetModule {
+	investigators: readonly CardCode[];
+	widgets: WidgetDef[];
+}
+
+/** Some investigators' own widgets, on their pages only, in this order. */
+export function investigatorWidgets(
+	investigators: readonly CardCode[],
+	widgets: InvestigatorWidgetInput[]
+): InvestigatorWidgetModule {
+	return {
+		investigators,
+		widgets: widgets.map((w) => ({
+			...w,
+			panes: ['investigatorDetail'],
+			primaryPane: 'investigatorDetail',
+			investigators,
+			// An investigator's page is its decks, which Log-only mode hides.
+			needs: 'playerCards' as const,
+			nonLog: 'full' as const
 		}))
 	};
 }

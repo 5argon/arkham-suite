@@ -1,6 +1,7 @@
 import type { Component } from 'svelte';
 import type { BespokeBlobs, BespokeFamily } from '$lib/campaign/campaigns/registry';
 import type { StandaloneBespokeKey, StandaloneBlobs } from '$lib/campaign/standalones/registry';
+import type { InvestigatorStatSlug } from '$lib/campaign/profile/investigator-stat-slugs';
 import type { WidgetSlot } from '$lib/campaign/profile/profile-settings';
 import type { WidgetDef } from '$lib/campaign/profile/widget-def';
 import type { ProfilePayload } from '$lib/profile/profile-types';
@@ -15,6 +16,8 @@ export interface RenderContext {
 	family: string | null;
 	/** Set on a class detail page. */
 	classFilter: string | null;
+	/** Set on a by-stat page of the investigators. */
+	stat: InvestigatorStatSlug | null;
 	/** Set on an investigator's page: their canonical printing. */
 	investigator: string | null;
 	ctx: WidgetContext;

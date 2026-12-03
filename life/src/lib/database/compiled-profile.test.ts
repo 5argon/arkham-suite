@@ -231,12 +231,7 @@ function payload(): ProfilePayload {
 			xp: 0,
 			upgrades: 0,
 			classes: [],
-			record: {
-				plays: { total: 0, byTier: {} },
-				wins: { total: 0, byTier: {} },
-				special: 0,
-				losses: 0
-			},
+			stats: [],
 			totals: {
 				lists: 0,
 				size: 0,

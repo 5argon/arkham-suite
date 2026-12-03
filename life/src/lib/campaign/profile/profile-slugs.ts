@@ -3,7 +3,9 @@
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import { Campaign, CardClass, type Card, type CardCode } from '@5argon/arkham-kohaku';
 import { canonInvestigator, investigatorIdentities } from '$lib/campaign/decks/card-identity';
+import * as m from '$lib/paraglide/messages.js';
 import { u as stringUtils } from '@5argon/arkham-string';
+import { INVESTIGATOR_STAT_SLUGS, type InvestigatorStatSlug } from './investigator-stat-slugs';
 
 const FAMILY_TO_SLUG = new Map<string, string>();
 for (const c of Object.values(Campaign)) {
@@ -17,6 +19,18 @@ export function classDisplayName(slug: string): string {
 	return (Object.values(CardClass) as string[]).includes(slug)
 		? stringUtils.cardClass(slug as CardClass)
 		: slug;
+}
+
+/** A by-stat page of the investigators by name: "Willpower 4+". */
+export function statDisplayName(stat: InvestigatorStatSlug): string {
+	return stat === 'other'
+		? m.investigators_stat_other()
+		: m.investigators_stat_dominant({ stat: m.investigators_stat({ stat }) });
+}
+
+/** Validate a by-stat URL slug. */
+export function resolveStatSlug(slug: string): InvestigatorStatSlug | null {
+	return INVESTIGATOR_STAT_SLUGS.find((s) => s === slug) ?? null;
 }
 
 export function slugForFamily(family: string): string {

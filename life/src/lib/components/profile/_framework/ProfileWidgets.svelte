@@ -3,6 +3,7 @@
 	import { onMount } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { navigating } from '$app/state';
+	import type { InvestigatorStatSlug } from '$lib/campaign/profile/investigator-stat-slugs';
 	import type { ProfileRow, WidgetSlot } from '$lib/campaign/profile/profile-settings';
 	import { WIDGET_BY_ID, isHiddenWidget } from '$lib/campaign/profile/profile-widgets';
 	import type { WidgetDef } from '$lib/campaign/profile/widget-def';
@@ -20,6 +21,7 @@
 		campaign = null,
 		standalone = null,
 		classFilter = null,
+		stat = null,
 		investigator = null
 	}: {
 		rows: ProfileRow[];
@@ -30,6 +32,8 @@
 		standalone?: string | null;
 		/** Set on a class detail page. */
 		classFilter?: string | null;
+		/** Set on a by-stat page of the investigators. */
+		stat?: InvestigatorStatSlug | null;
 		/** Set on an investigator's page: their canonical printing. */
 		investigator?: string | null;
 	} = $props();
@@ -108,6 +112,7 @@
 			slot,
 			family,
 			classFilter,
+			stat,
 			investigator,
 			blob,
 			ctx: {
@@ -132,7 +137,7 @@
 		{@const c = context(slot, def)}
 		{@const Body = renderer.component}
 		<WidgetFrame
-			title={renderer.title?.(c) ?? defaultWidgetTitle(def, classFilter)}
+			title={renderer.title?.(c) ?? defaultWidgetTitle(def, classFilter, stat, investigator)}
 			slug={def.slug}
 			image={def.image ?? null}
 			noteDoc={def.noteDoc ?? null}

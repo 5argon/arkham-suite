@@ -1,7 +1,7 @@
 /** Joins the deck ledger with each deck's campaign (date, listing, outcome, fate) and sums it per
- *  investigator, per class and over the whole career. Runs at payload assembly, since it spans all
+ *  investigator, per class, per stat and over the whole career. Runs at payload assembly, since it spans all
  *  three segments. */
-import type { CardCode } from '@5argon/arkham-kohaku';
+import { cardByCode } from '$lib/card-data';
 import type { TraumaEvent } from '$lib/campaign/outcomes/trauma';
 import type {
 	ClassCareer,
@@ -14,25 +14,13 @@ import type {
 	InvestigatorCareer,
 	InvestigatorDecks,
 	PlayOutcome,
-	PlayRecord,
-	ProfileCampaign
+	ProfileCampaign,
+	StatCareer
 } from '$lib/profile/profile-types';
-import { bumpTally } from '../utils/tally';
-import { PLAYER_CLASSES, deckBackAsksForChoice } from './card-identity';
+import { INVESTIGATOR_STAT_SLUGS } from '$lib/campaign/profile/investigator-stat-slugs';
+import { PLAYER_CLASSES, deckBackAsksForChoice, hasParallelBack } from './card-identity';
 import { sumDeckTotals } from './deck-totals';
-import { emptyPlayRecord } from './play-record';
-
-function recordOf(decks: DeckHistoryEntry[]): PlayRecord {
-	const r = emptyPlayRecord();
-	for (const d of decks) {
-		if (!d.outcome || !d.tier) continue;
-		bumpTally(r.plays, d.tier);
-		if (d.outcome === 'cleared') bumpTally(r.wins, d.tier);
-		else if (d.outcome === 'special') r.special++;
-		else r.losses++;
-	}
-	return r;
-}
+import { dominantStats } from './investigator-views';
 
 function groupBy<T, K>(items: T[], key: (item: T) => K): Map<K, T[]> {
 	const out = new Map<K, T[]>();
@@ -43,17 +31,6 @@ function groupBy<T, K>(items: T[], key: (item: T) => K): Map<K, T[]> {
 		else out.set(k, [item]);
 	}
 	return out;
-}
-
-/** The class each investigator is counted under: the one most of their decks were printed in
- *  (Carolyn Fern and Agatha Crane have a printing in two). The first deck's class wins a tie. */
-function careerClasses(decks: DeckEntry[]): Map<CardCode, string> {
-	return new Map(
-		[...groupBy(decks, (d) => d.investigator)].map(([code, own]) => [
-			code,
-			[...groupBy(own, (d) => d.cls)].sort((a, b) => b[1].length - a[1].length)[0][0]
-		])
-	);
 }
 
 /** The profile's decks as insights read them, told apart only when the profile names them. */
@@ -84,7 +61,6 @@ function joinDecks(
 	const newestFirst = decks
 		.map((d) => ({ d, date: playDates[d.campaignId ?? d.id] ?? null }))
 		.sort((a, b) => (b.date ?? 0) - (a.date ?? 0));
-	const classOf = careerClasses(newestFirst.map((x) => x.d));
 	return newestFirst.map(({ d, date }): DeckHistoryEntry => {
 		const { owner, ...deck } = d;
 		const member = owner ? memberUids.indexOf(owner) : -1;
@@ -98,11 +74,11 @@ function joinDecks(
 				: {
 						cards: [],
 						weaknesses: undefined,
+						splashes: undefined,
 						checks: undefined,
 						customized: undefined,
 						access: undefined
 					}),
-			cls: classOf.get(d.investigator) ?? d.cls,
 			date,
 			campaign: c
 				? {
@@ -123,7 +99,6 @@ function joinDecks(
 function deckSums(decks: DeckHistoryEntry[]): DeckSums {
 	return {
 		decks: decks.length,
-		record: recordOf(decks),
 		xp: decks.reduce((n, d) => n + d.xp, 0),
 		upgrades: decks.reduce((n, d) => n + d.upgrades, 0),
 		totals: sumDeckTotals(decks.map((d) => d.totals))
@@ -159,10 +134,11 @@ function investigatorCareers(
 		.map(([code, decks]): InvestigatorCareer => {
 			const dates = decks.flatMap((d) => (d.date == null ? [] : [d.date]));
 			return {
+				levelZeroCards: [],
+				upgradedCards: [],
 				cards: [],
-				bought: [],
-				weaknesses: [],
-				partners: [],
+				parallelBackCards: [],
+				splashes: [],
 				...ran.get(code),
 				code,
 				...deckSums(decks),
@@ -175,7 +151,7 @@ function investigatorCareers(
 				).length,
 				parallel: decks.filter((d) => d.parallel).length,
 				parallelFront: decks.filter((d) => d.parallel === 'front' || d.parallel === 'both').length,
-				parallelBack: decks.filter((d) => d.parallel === 'back' || d.parallel === 'both').length
+				parallelBack: decks.filter((d) => hasParallelBack(d.parallel)).length
 			};
 		})
 		.sort(
@@ -191,6 +167,17 @@ function classCareers(history: DeckHistoryEntry[]): ClassCareer[] {
 	return PLAYER_CLASSES.flatMap((cls): ClassCareer[] => {
 		const decks = by.get(cls);
 		return decks ? [{ cls, ...deckSums(decks) }] : [];
+	});
+}
+
+function statCareers(history: DeckHistoryEntry[]): StatCareer[] {
+	const statsOf = (d: DeckHistoryEntry) => {
+		const card = cardByCode(d.investigator);
+		return card ? dominantStats(card) : [];
+	};
+	return INVESTIGATOR_STAT_SLUGS.flatMap((stat): StatCareer[] => {
+		const decks = history.filter((d) => statsOf(d).includes(stat));
+		return decks.length ? [{ stat, ...deckSums(decks) }] : [];
 	});
 }
 
@@ -224,7 +211,8 @@ export function buildDeckHistory(input: {
 		investigatorCareers: investigatorCareers(deckHistory, input.investigatorDecks),
 		deckCareer: {
 			...deckSums(deckHistory),
-			classes: classCareers(deckHistory)
+			classes: classCareers(deckHistory),
+			stats: statCareers(deckHistory)
 		}
 	};
 }

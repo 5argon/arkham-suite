@@ -8,8 +8,15 @@
 		items,
 		limit = 10,
 		modalTitle,
+		modalWidth = 'md',
 		list
-	}: { items: T[]; limit?: number; modalTitle: string; list: Snippet<[T[]]> } = $props();
+	}: {
+		items: T[];
+		limit?: number;
+		modalTitle: string;
+		modalWidth?: 'md' | 'lg';
+		list: Snippet<[T[]]>;
+	} = $props();
 
 	let open = $state(false);
 </script>
@@ -19,7 +26,7 @@
 	<div class="mt-2 flex justify-end">
 		<Button label={m.framework_show_all({ count: items.length })} onClick={() => (open = true)} />
 	</div>
-	<Modal isOpen={open} onClose={() => (open = false)} title={modalTitle}>
+	<Modal isOpen={open} onClose={() => (open = false)} title={modalTitle} maxWidth={modalWidth}>
 		{@render list(items)}
 	</Modal>
 {/if}
