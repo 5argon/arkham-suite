@@ -46,6 +46,7 @@
 	const tip = new HoverTipState();
 </script>
 
+<!-- Whole pixels high: a fraction would round up on some rows and down on others. -->
 {#snippet gauge(size: string)}
 	<span
 		aria-hidden="true"
@@ -89,11 +90,11 @@
 		{:else}
 			<!-- The gauge and its stars move to a second line together. -->
 			<span class="inline-flex items-center {small ? 'gap-1' : 'gap-2'}">
-				{@render gauge(small ? 'h-1 w-10' : 'h-1 w-20')}
+				{@render gauge(small ? 'h-[4px] w-10' : 'h-[4px] w-20')}
 				{@render stars()}
 			</span>
 		{/if}
 	</span>
-	{#if under}{@render gauge('h-0.5 w-full')}{/if}
+	{#if under}{@render gauge('h-[2px] w-full')}{/if}
 </span>
 {#if brief}<HoverTip {tip} />{/if}

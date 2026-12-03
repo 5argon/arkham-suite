@@ -65,7 +65,7 @@
 		<div
 			role="img"
 			aria-label="{r.label}: {r.text ?? r.value}"
-			class="bg-primary-100 dark:bg-primary-800 h-2.5 overflow-hidden rounded"
+			class="bg-primary-100 dark:bg-primary-800 h-[11px] overflow-hidden rounded"
 			onmouseenter={(e) => tip.show(r.label, r.detail ?? '', e)}
 			onmouseleave={tip.hide}
 		>
