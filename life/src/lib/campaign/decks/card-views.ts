@@ -297,8 +297,7 @@ function shownPrinting(card: Card, ownedProducts: Product[] | null): Card {
  *  order, then by class run, then by card number. A card sits under its canonical printing, or,
  *  when that printing isn't owned, under the first owned one; a reward card sits with the other
  *  reward cards of its chapter. Sorting by class first puts the boxes printed before Edge of the
- *  Earth in the class order of the later ones. With `usable`, only those cards and any a deck ran
- *  anyway (Versatile lets others in). */
+ *  Earth in the class order of the later ones. With `usable`, only those cards. */
 export function playerCardUsage(
 	cardStats: CardStats,
 	ownedProducts: Product[] | null,
@@ -306,7 +305,7 @@ export function playerCardUsage(
 	usable: ReadonlySet<CardCode> | null = null
 ): CardUsageCell[] {
 	const cards = ownedCanonCards(ownedProducts, cls).filter(
-		(card) => !usable || usable.has(card.code) || decksOf(cardStats, card.code) > 0
+		(card) => !usable || usable.has(card.code)
 	);
 	const cells = cards.map((card) => {
 		const shown = shownPrinting(card, ownedProducts);
@@ -497,8 +496,32 @@ export function weaknessChapters(
 	});
 }
 
-/** A card's name with its level: "Vicious Blow (2)". */
-export const cardLabel = (c: Card): string => (c.xp ? `${c.name} (${c.xp})` : c.name);
+const PLAYER_CARD_TYPES = new Set<CardType>(Object.values(TYPE_OF));
+
+const nameKey = (c: Card): string => `${c.name}|${c.xp ?? 0}`;
+
+let _subnames: Map<string, Set<string | undefined>> | null = null;
+/** A card's subname, when it tells the card apart from another of the same name and level (Roland
+ *  Banks's Directives). */
+export function tellingSubname(c: Card): string | null {
+	if (!_subnames) {
+		_subnames = new Map();
+		for (const card of getAllCards()) {
+			if (!PLAYER_CARD_TYPES.has(card.cardType) || card.encounterSet !== undefined) continue;
+			const subnames = _subnames.get(nameKey(card)) ?? new Set();
+			_subnames.set(nameKey(card), subnames.add(card.subname));
+		}
+	}
+	return c.subname && (_subnames.get(nameKey(c))?.size ?? 0) > 1 ? c.subname : null;
+}
+
+/** A card's name with its level, and its subname where it tells: "Vicious Blow (2)", "Directive: Red
+ *  Tape". */
+export function cardLabel(c: Card): string {
+	const subname = tellingSubname(c);
+	const name = subname ? `${c.name}: ${subname}` : c.name;
+	return c.xp ? `${name} (${c.xp})` : name;
+}
 
 /** Labels for cards shown side by side: the name with its level, or the subname where two of them
  *  share a name (Lily Chen's Disciplines). */
@@ -509,12 +532,11 @@ export function cardLabels(codes: CardCode[]): Map<CardCode, string> {
 	});
 	const names = new Map<string, number>();
 	for (const c of cards) {
-		const key = `${c.name}|${c.xp ?? 0}`;
-		names.set(key, (names.get(key) ?? 0) + 1);
+		names.set(nameKey(c), (names.get(nameKey(c)) ?? 0) + 1);
 	}
 	return new Map(
 		cards.map((c) => {
-			const clash = (names.get(`${c.name}|${c.xp ?? 0}`) ?? 0) > 1;
+			const clash = (names.get(nameKey(c)) ?? 0) > 1;
 			return [c.code, clash && c.subname ? cardLabel({ ...c, name: c.subname }) : cardLabel(c)];
 		})
 	);

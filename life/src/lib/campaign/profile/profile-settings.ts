@@ -139,6 +139,10 @@ export interface ProfileSettings {
 	hidePlayerCards?: boolean;
 	/** Keep the decks behind a count to themselves: no count can be clicked to list them. */
 	hideCountedDecks?: boolean;
+	/** Widgets' "Lv. 0 / Lv. 1~5" checkboxes start ticked. */
+	splitLevels?: boolean;
+	/** The checkbox counting parallel investigators apart starts ticked. */
+	parallelApart?: boolean;
 	/** The coverage awards given; `[]` gives none. */
 	coverageAwards: CoverageAward[];
 	/** Take the players' own campaign names out of the `.ahlifepro` file. */
@@ -309,7 +313,8 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('investigatorDecks'),
 			full('playerCardUsage'),
 			full('investigatorFavoriteCards'),
-			full('investigatorUpgradedCards')
+			full('investigatorUpgradedCards'),
+			full('investigatorSpecialists')
 		]
 	};
 }
@@ -329,6 +334,8 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	hideCampaigns: false,
 	hidePlayerCards: false,
 	hideCountedDecks: false,
+	splitLevels: false,
+	parallelApart: false,
 	coverageAwards: [...COVERAGE_AWARDS],
 	stripCampaignNames: false,
 	stripDeckNames: false,
@@ -493,6 +500,8 @@ export function resolveProfileSettings(
 			p.hidePlayerCards === true ||
 			(p as { campaignCategoriesOnly?: boolean }).campaignCategoriesOnly === true,
 		hideCountedDecks: p.hideCountedDecks === true,
+		splitLevels: p.splitLevels === true,
+		parallelApart: p.parallelApart === true,
 		coverageAwards: pickValid(p.coverageAwards, COVERAGE_AWARDS, [...COVERAGE_AWARDS]),
 		stripCampaignNames: p.stripCampaignNames === true,
 		stripDeckNames: p.stripDeckNames === true,

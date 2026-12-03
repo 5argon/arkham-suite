@@ -317,9 +317,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'cardsHome',
 		{
 			...wide,
-			classLabel: m.framework_label_player_card_usage_class,
-			investigatorLabel: m.framework_label_player_card_usage_investigator,
-			back: 'regular'
+			classLabel: m.framework_label_player_card_usage_class
 		}
 	),
 	def(
@@ -1006,5 +1004,14 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		['investigatorDetail'],
 		'investigatorDetail',
 		{ ...wide, config: [{ kind: 'count', fallback: 5, choices: [5, 10] }] }
+	),
+	def(
+		'investigatorSpecialists',
+		'specialist-card-usage',
+		m.framework_label_specialist_usage,
+		'playerCards',
+		['investigatorDetail'],
+		'investigatorDetail',
+		wide
 	)
 ];

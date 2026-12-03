@@ -9,9 +9,13 @@ import {
 	PARALLEL_BACK_SPLASHES,
 	PARALLEL_BACK_TRAITS,
 	PARALLEL_INVESTIGATORS,
+	PARALLEL_SPECIALIST_INVESTIGATORS,
+	REGULAR_BACK_TRAITS,
 	SECONDARY_CLASS_INVESTIGATORS,
 	SPLASH_INVESTIGATORS
 } from './widgets/investigators';
+import { parallelChangesSpecialists } from '$lib/campaign/decks/specialists';
+import { cardByCode } from '$lib/card-data';
 import type { ProfileRow } from './profile-settings';
 import {
 	WIDGET_BY_ID,
@@ -98,12 +102,17 @@ describe("investigators' own widgets", () => {
 			}
 			expect(offered.has(w.id), w.id).toBe(false);
 		}
-		expect(investigatorRows('03001')).toEqual([]);
+		expect(investigatorRows('60101')).toEqual([]);
 	});
 
 	it('the secondary class widget is for every investigator with a secondary class', () => {
 		const able = investigatorIdentities().filter((c) => secondaryClasses(c.code).length > 0);
 		expect(SECONDARY_CLASS_INVESTIGATORS).toEqual(able.map((c) => c.code));
+	});
+
+	it('the parallel specialist widget is for every parallel front that changes them', () => {
+		const able = investigatorIdentities().filter((c) => parallelChangesSpecialists(c.code));
+		expect(PARALLEL_SPECIALIST_INVESTIGATORS).toEqual(able.map((c) => c.code));
 	});
 
 	it('the parallel widgets are for every investigator with a parallel', () => {
@@ -134,6 +143,26 @@ describe("investigators' own widgets", () => {
 				)
 			)
 		).toEqual(sorted(splashes));
+	});
+
+	it('the regular back trait widgets are for every trait a regular back lets in', () => {
+		// Their own widgets: Charlie Kane's Ally assets, the Agatha Cranes' events.
+		const otherwise = new Set(['09018 ally', '11007 insight', '11008 spell']);
+		const traits: string[] = [];
+		for (const { code } of investigatorIdentities())
+			for (const o of (cardByCode(code)?.deckOptions ?? []).filter((o) => !o.not))
+				for (const trait of o.trait ?? [])
+					if (!otherwise.has(`${code} ${trait}`)) traits.push(`${code} ${trait}`);
+		const sorted = (list: string[]) => [...new Set(list)].sort();
+		expect(
+			sorted(REGULAR_BACK_TRAITS.flatMap((t) => t.investigators.map((c) => `${c} ${t.trait}`)))
+		).toEqual(sorted(traits));
+	});
+
+	it('a trait access names only its own investigators', () => {
+		for (const t of [...REGULAR_BACK_TRAITS, ...PARALLEL_BACK_TRAITS])
+			for (const list of [t.accessOnly, t.parallelOnly, t.eitherBack])
+				for (const code of list ?? []) expect(t.investigators, t.id).toContain(code);
 	});
 
 	it('the splash widgets are for every investigator with a splash allowance', () => {

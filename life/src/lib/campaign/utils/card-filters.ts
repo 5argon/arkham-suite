@@ -64,11 +64,11 @@ export const searchesBonded = (c: Card): boolean => (c.bondedCards?.length ?? 0)
 export const isCustomizable = (c: Card): boolean => c.customizationOptions !== undefined;
 
 /** The investigator traits a specialist card allows, lowercased. */
-const specialistTraitsOf = (c: Card): string[] =>
+export const specialistTraitsOf = (c: Card): string[] =>
 	(c.restrictions?.trait ?? []).map((t) => t.toLowerCase());
 
 /** A card's own traits, lowercased. */
-const traitsOf = (c: Card): string[] => (c.traits ?? []).map((t) => t.toLowerCase());
+export const traitsOf = (c: Card): string[] => (c.traits ?? []).map((t) => t.toLowerCase());
 
 /** An asset taking this slot. */
 export const hasSlot =
@@ -88,6 +88,27 @@ export const typeWithTrait =
 	(type: CardType, ...traits: string[]) =>
 	(c: Card): boolean =>
 		c.cardType === type && hasTrait(...traits)(c);
+
+/** With a wild skill icon. */
+export const hasWildIcon = (c: Card): boolean => (c.skillWild ?? 0) > 0;
+
+/** With this much health or more. */
+export const hasHealth =
+	(min: number) =>
+	(c: Card): boolean =>
+		(c.health ?? 0) >= min;
+
+/** With this much sanity or more. */
+export const hasSanity =
+	(min: number) =>
+	(c: Card): boolean =>
+		(c.sanity ?? 0) >= min;
+
+/** With an ability that costs an action. */
+export const hasActionAbility = (c: Card): boolean => c.text?.includes('[action]') ?? false;
+
+/** "Uses (3 charges)". */
+export const usesCharges = (c: Card): boolean => /Uses \([^)]*\bcharges?\)/.test(c.text ?? '');
 
 export const isFastEvent = (c: Card): boolean => c.cardType === CardType.Event && c.fast === true;
 

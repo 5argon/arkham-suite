@@ -1,10 +1,10 @@
 import type { CardCode } from '@5argon/arkham-kohaku';
 import type { InvestigatorStatSlug } from '$lib/campaign/profile/investigator-stat-slugs';
+import { investigatorClass } from '$lib/campaign/decks/card-identity';
 import { statDisplayName } from '$lib/campaign/profile/profile-slugs';
 import { WIDGET_CATALOGUE, type WidgetDef } from '$lib/campaign/profile/profile-widgets';
 import * as m from '$lib/paraglide/messages.js';
 import { INVESTIGATOR_RENDERERS } from './investigator-renderers';
-import { decksLabel } from './investigator-title';
 import { SHARED_RENDERERS } from './shared-renderers';
 import type { WidgetRenderer } from './widget-renderer';
 import boa from '../campaigns/campaign/boa';
@@ -60,7 +60,10 @@ export function defaultWidgetTitle(
 	investigator: CardCode | null
 ): string {
 	if (investigator !== null && def.investigatorLabel)
-		return def.investigatorLabel({ decks: decksLabel(investigator, def.back) });
+		return def.investigatorLabel({
+			investigator,
+			cls: m.shared_class({ class: investigatorClass(investigator) })
+		});
 	const of = classFilter
 		? m.shared_class({ class: classFilter })
 		: stat

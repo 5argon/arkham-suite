@@ -16,8 +16,10 @@
 		isSingleProduct,
 		productGroupLabel
 	} from '$lib/campaign/decks/product-groups';
+	import { isCardOwned } from '$lib/campaign/utils/ownership';
 	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
+	import { profileStarts } from '$lib/components/profile/_framework/profile-starts';
 	import {
 		HoverTip,
 		HoverTipState,
@@ -49,13 +51,19 @@
 
 	let picked = $state<'product' | 'class'>('product');
 	const groupBy = $derived(filter ? 'class' : picked);
-	let parallelApart = $state(false);
+	const starts = profileStarts();
+	/** What the checkbox was set to; null leaves it as it starts. */
+	let apartPicked = $state<boolean | null>(null);
+	const parallelApart = $derived(apartPicked ?? starts.parallelApart);
 	const groupChoices = [
 		{ value: 'product' as const, label: m.shared_usage_by_product() },
 		{ value: 'class' as const, label: m.shared_usage_by_class() }
 	];
 
-	const entries = $derived(investigatorUsage(ownedProducts, filter, careers, parallelApart));
+	const ownsParallels = $derived(isCardOwned(Product.ParallelInvestigators, ownedProducts));
+	const entries = $derived(
+		investigatorUsage(ownedProducts, filter, careers, ownsParallels && parallelApart)
+	);
 	const chapters = $derived(groupBy === 'class' ? usageByClass(entries) : usageByProduct(entries));
 
 	const groupLabel = (key: string): string =>
@@ -114,25 +122,25 @@
 			/>
 		{/if}
 		<!-- The Parallel Investigators icon says it, as on their portraits; hovering spells it out. -->
-		<span
-			role="presentation"
-			class="inline-flex"
-			onmouseenter={(e) => tip.showText(m.investigators_usage_parallel_apart(), e)}
-			onmouseleave={tip.hide}
-		>
-			<Checkbox
-				small
-				hideLabel
-				label={m.investigators_usage_parallel_apart()}
-				bind:checked={parallelApart}
+		{#if ownsParallels}<span
+				role="presentation"
+				class="inline-flex"
+				onmouseenter={(e) => tip.showText(m.investigators_usage_parallel_apart(), e)}
+				onmouseleave={tip.hide}
 			>
-				{#snippet mark()}
-					<span class="flex text-lg leading-none"
-						><ProductIcon product={Product.ParallelInvestigators} /></span
-					>
-				{/snippet}
-			</Checkbox>
-		</span>
+				<Checkbox
+					small
+					hideLabel
+					label={m.investigators_usage_parallel_apart()}
+					bind:checked={() => parallelApart, (on) => (apartPicked = on)}
+				>
+					{#snippet mark()}
+						<span class="flex text-lg leading-none"
+							><ProductIcon product={Product.ParallelInvestigators} /></span
+						>
+					{/snippet}
+				</Checkbox>
+			</span>{/if}
 		{#if all.total}
 			<span class="sm:ml-auto"><UsedShare {...share(all)} /></span>
 		{/if}

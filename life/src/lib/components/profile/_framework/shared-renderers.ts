@@ -52,7 +52,15 @@ import { campaignCodeForFamily } from '$lib/components/campaign/campaign-identit
 import type { DifficultyTier } from '$lib/campaign/profile/profile-settings';
 import type { ProfilePayload } from '$lib/profile/profile-types';
 import * as m from '$lib/paraglide/messages.js';
-import { campaignsShown, deckSource, decksOnBack, ranOnBack } from './deck-source';
+import {
+	campaignsShown,
+	decksOnBack,
+	decksOnFront,
+	deckSource,
+	ownedParallel,
+	ranOnBack,
+	ranOnFront
+} from './deck-source';
 import { widget, type RenderContext, type WidgetRenderer } from './widget-renderer';
 import AllAchievements from '../campaigns/AllAchievements.svelte';
 import TraumaTallyView from '../campaigns/TraumaTallyView.svelte';
@@ -93,9 +101,8 @@ import type { Card, CardCode } from '@5argon/arkham-kohaku';
 import {
 	PLAYER_CLASSES,
 	canonCardCode,
-	hasDeckbuildingChoice,
+	hasCorePrinting,
 	investigatorName,
-	parallelPrinting,
 	type PlayerCardType
 } from '$lib/campaign/decks/card-identity';
 import {
@@ -110,7 +117,13 @@ import {
 	utilizationItems,
 	weaknessChapters
 } from '$lib/campaign/decks/card-views';
+import {
+	parallelChangesSpecialists,
+	specialistsOnFront,
+	type CardFront
+} from '$lib/campaign/decks/specialists';
 import { usableCards, type CardBack } from '$lib/campaign/decks/deck-access';
+import { choiceSets } from '$lib/campaign/decks/deck-choices';
 import {
 	careerOf,
 	countedDecks,
@@ -129,6 +142,7 @@ import {
 import CardSlotsView from '../cards/CardSlotsView.svelte';
 import BasicWeaknessesView from '../cards/BasicWeaknessesView.svelte';
 import PlayerCardUsageView from '../cards/PlayerCardUsageView.svelte';
+import CardSetView from '../cards/CardSetView.svelte';
 import CardStaplesView from '../cards/CardStaplesView.svelte';
 import XpSpendingView from '../cards/XpSpendingView.svelte';
 import DeckIconsView from '../decks/DeckIconsView.svelte';
@@ -187,13 +201,13 @@ function clearGrid(
 /** The decklists every share of the page is out of. */
 const lists = (c: RenderContext): number => c.payload.deckCareer.totals.lists;
 
-const utilization = (c: RenderContext, predicate: (card: Card) => boolean) => ({
+export const utilization = (c: RenderContext, predicate: (card: Card) => boolean) => ({
 	...utilizationItems(predicate, cardStatsOf(c), c.payload.settings.ownedProducts, c.classFilter),
 	decksRunning: decksRunning(c)
 });
 
 /** Every owned card matching `predicate`, lit by use; on an investigator's page, by their decks. */
-export const cardUtilization = (predicate: (card: Card) => boolean, kinds?: () => CardKinds) =>
+const cardUtilization = (predicate: (card: Card) => boolean, kinds?: () => CardKinds) =>
 	widget(CardUtilizationView, (c) => ({
 		...utilization(c, predicate),
 		oneClass: !!c.classFilter,
@@ -327,13 +341,13 @@ const ranksOf = (c: RenderContext, type: PlayerCardType | null = null, core?: bo
 	rankedCards(c.payload.cardStats, { cls: c.classFilter, type, core });
 
 /** The decks that ran each card; an investigator's page counts theirs. */
-const cardStatsOf = (c: RenderContext): ProfilePayload['cardStats'] =>
+export const cardStatsOf = (c: RenderContext): ProfilePayload['cardStats'] =>
 	c.investigator
 		? countStats(careerOf(c.payload, c.investigator)?.cards ?? [])
 		: c.payload.cardStats;
 
 /** The decks behind a card's count, for the count to open. */
-const decksRunning =
+export const decksRunning =
 	(c: RenderContext) =>
 	(printing: CardCode): CountedDecks => {
 		const code = canonCardCode(printing);
@@ -349,25 +363,54 @@ const decksDrawing =
 		return countedDecks(deckSource(c), total ?? 0, (d) => !!d.weaknesses?.includes(code));
 	};
 
-/** An investigator's most-run cards of a kind, by card type. */
-const investigatorMostUsed = (pick: 'levelZeroCards' | 'upgradedCards'): WidgetRenderer =>
+const isNonCoreLevelZero = (card: Card): boolean => !card.xp && !hasCorePrinting(card.code);
+const isUpgraded = (card: Card): boolean => !!card.xp;
+
+/** The cards meeting `pred` an investigator's decks with a back ran most, by card type. */
+const mostUsedOnBack = (back: CardBack, pred: (card: Card) => boolean): WidgetRenderer =>
 	widget(CardStaplesView, (c) => ({
-		byType: ranksByType(careerOf(c.payload, c.investigator)?.[pick] ?? []),
+		byType: ranksByType(
+			ranOnBack(c, back).filter(({ code }) => {
+				const card = cardByCode(code);
+				return !!card && pred(card);
+			})
+		),
 		count: count(c),
-		decksRunning: decksRunning(c),
+		decksRunning: decksOnBack(c, back),
 		linked: false
 	}));
 
-/** The cards a back lets in as tiles, filled by the decks with it; with `only`, just those. */
-export const cardsOfBack = (
-	c: RenderContext,
-	back: CardBack,
-	usable: ReadonlySet<CardCode>,
-	{ only = false }: { only?: boolean } = {}
-) => ({
-	cardStats: countStats(ranOnBack(c, back).filter((x) => !only || usable.has(x.code))),
+export const mostUsedLevelZero = (back: CardBack) => mostUsedOnBack(back, isNonCoreLevelZero);
+export const mostUsedUpgraded = (back: CardBack) => mostUsedOnBack(back, isUpgraded);
+
+/** The cards a back lets in as tiles, filled by the decks with it. */
+export const cardsOfBack = (c: RenderContext, back: CardBack, usable: ReadonlySet<CardCode>) => ({
+	cardStats: countStats(ranOnBack(c, back)),
 	usable,
 	decksRunning: decksOnBack(c, back)
+});
+
+/** The owned Specialist cards a front of the page's investigator can take, lit by the decks with it;
+ *  by every deck where the parallel front takes the same ones. */
+const specialistSet = (c: RenderContext, front: CardFront) => {
+	const investigator = c.investigator ?? '';
+	const codes = specialistsOnFront(investigator, front);
+	const apart = parallelChangesSpecialists(investigator);
+	return {
+		...utilizationItems(
+			(card) => codes.has(card.code),
+			apart ? countStats(ranOnFront(c, front)) : cardStatsOf(c),
+			c.payload.settings.ownedProducts,
+			null
+		),
+		decksRunning: apart ? decksOnFront(c, front) : decksRunning(c)
+	};
+};
+
+/** Left out without an owned Specialist card to take, so without The Drowned City. */
+export const specialistUsage = (front: CardFront): WidgetRenderer => ({
+	...widget(CardSetView, (c) => specialistSet(c, front)),
+	skip: (c) => (front === 'parallel' && !ownedParallel(c)) || !specialistSet(c, front).items.length
 });
 
 export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
@@ -726,19 +769,17 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 			InvestigatorVersionsView,
 			(c) => ({
 				career: careerOf(c.payload, c.investigator),
-				investigator: c.investigator
+				parallel: ownedParallel(c),
+				sets: c.investigator ? choiceSets(c.investigator, !!ownedParallel(c)) : []
 			}),
 			(c) =>
-				c.investigator && !parallelPrinting(c.investigator)
+				c.investigator && !ownedParallel(c)
 					? m.framework_title_investigator_choices()
 					: c.def.label()
 		),
-		// Only for an investigator with a parallel or a deckbuilding choice.
-		skip: (c) =>
-			!!c.investigator &&
-			!parallelPrinting(c.investigator) &&
-			!hasDeckbuildingChoice(c.investigator) &&
-			!careerOf(c.payload, c.investigator)?.choices.length
+		// Only for an investigator with an owned parallel or a deckbuilding choice. Wendy Adams and Lola
+		// Hayes have theirs on the parallel.
+		skip: (c) => !!c.investigator && !ownedParallel(c) && !choiceSets(c.investigator, false).length
 	},
 	investigatorHeader: widget(
 		InvestigatorHeaderView,
@@ -752,8 +793,9 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		listing: deckListing(decksOf(c.payload, c.investigator)),
 		campaigns: campaignsShown(c)
 	})),
-	investigatorFavoriteCards: investigatorMostUsed('levelZeroCards'),
-	investigatorUpgradedCards: investigatorMostUsed('upgradedCards')
+	investigatorFavoriteCards: mostUsedLevelZero('regular'),
+	investigatorUpgradedCards: mostUsedUpgraded('regular'),
+	investigatorSpecialists: specialistUsage('regular')
 };
 
 /** The page's standalone key, from its scenario's plays. */

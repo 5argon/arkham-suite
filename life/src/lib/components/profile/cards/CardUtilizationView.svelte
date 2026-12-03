@@ -28,6 +28,7 @@
 		WidgetEmpty,
 		cardDecksContent
 	} from '$lib/components/profile/_primitives';
+	import { profileStarts } from '$lib/components/profile/_framework/profile-starts';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let {
@@ -65,7 +66,10 @@
 
 	let groupBy = $state<'class' | 'product'>('class');
 	// Upgraded cards are far harder to fill in than level 0 ones, so they can be set apart.
-	let splitLevels = $state(false);
+	const starts = profileStarts();
+	/** What the checkbox was set to; null leaves it as it starts. */
+	let splitPicked = $state<boolean | null>(null);
+	const splitLevels = $derived(splitPicked ?? starts.splitLevels);
 	const canSplit = $derived(
 		shown.some((i) => !i.card.xp) && shown.some((i) => (i.card.xp ?? 0) > 0)
 	);
@@ -127,7 +131,11 @@
 					/>
 				{/if}
 				{#if canSplit}
-					<Checkbox small label={m.cards_usage_split_levels()} bind:checked={splitLevels} />
+					<Checkbox
+						small
+						label={m.cards_usage_split_levels()}
+						bind:checked={() => splitLevels, (on) => (splitPicked = on)}
+					/>
 				{/if}
 			</div>
 		{/if}

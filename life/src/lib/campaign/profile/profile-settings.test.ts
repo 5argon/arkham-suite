@@ -254,6 +254,15 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		expect(awards([100, 50, '75'])).toEqual([100]);
 	});
 
+	it('checkboxes start unticked unless told otherwise', () => {
+		expect(resolveProfileSettings(null)).toMatchObject({
+			splitLevels: false,
+			parallelApart: false
+		});
+		const on = JSON.stringify({ v: 5, splitLevels: true, parallelApart: 'yes' });
+		expect(resolveProfileSettings(on)).toMatchObject({ splitLevels: true, parallelApart: false });
+	});
+
 	it('inner-page widgets stay offered on the outer page, but not on the class pages', () => {
 		const keywordsOffered = sharedWidgetsForPane('cardsKeywords').map((w) => w.id);
 		expect(keywordsOffered).toEqual(

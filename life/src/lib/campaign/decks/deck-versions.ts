@@ -80,3 +80,20 @@ export function parseDeckVersions(deck: {
 	}
 	return out;
 }
+
+/** The deck size chosen in a deck's meta (Mandy Thompson's); ArkhamDB writes it as text. */
+export function deckSizeOf(meta: Record<string, unknown>): number | null {
+	const size = Number(meta['deck_size_selected'] ?? NaN);
+	return Number.isInteger(size) && size > 0 ? size : null;
+}
+
+/** The cards of the second deck a version's meta holds, in no quantity (parallel Jim Culver's spirit
+ *  deck). */
+export function extraDeckOf(meta: string | undefined): CardCode[] {
+	try {
+		const { extra_deck } = JSON.parse(meta ?? '{}') as { extra_deck?: unknown };
+		return typeof extra_deck === 'string' ? extra_deck.split(',').filter(Boolean) : [];
+	} catch {
+		return [];
+	}
+}

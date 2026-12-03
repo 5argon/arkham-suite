@@ -4,6 +4,7 @@
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
 		ACCENT,
+		COUNT_ZERO,
 		IconTrack,
 		SectionLabel,
 		StatNumbers,
@@ -52,7 +53,7 @@
 			label: r.label,
 			tooltip: r.tip({ n: r.count }),
 			dim: r.count === 0,
-			tint: r.count === 0 ? 'text-primary-300 dark:text-primary-600' : r.tint
+			tint: r.count === 0 ? COUNT_ZERO : r.tint
 		}))
 	);
 	const processed = $derived(rungs.some((r) => r.count > 0));

@@ -195,11 +195,6 @@ export function parallelPrinting(canon: CardCode): Card | undefined {
 const asksForChoice = (c: Card): boolean =>
 	(c.deckOptions ?? []).some((o) => o.factionSelect || o.optionSelect || o.deckSizeSelect);
 
-/** Some printing of the investigator asks for a deckbuilding choice. */
-export function hasDeckbuildingChoice(canon: CardCode): boolean {
-	return investigatorPrintings(canon).some(asksForChoice);
-}
-
 /** The back a deck was built on asks for a deckbuilding choice: the parallel back when the deck
  *  used it, else the investigator's own (parallel Wendy Adams' does, hers doesn't). */
 export function deckBackAsksForChoice(
@@ -268,8 +263,13 @@ export function parallelSides(
 	return f && b ? 'both' : f ? 'front' : b ? 'back' : null;
 }
 
-/** Whether the sides a deck took from the parallel include the back. */
-export const hasParallelBack = (sides: 'front' | 'back' | 'both' | null | undefined): boolean =>
+/** Which sides a deck took from the parallel; none when null or unset. */
+export type ParallelSides = 'front' | 'back' | 'both' | null | undefined;
+
+export const hasParallelFront = (sides: ParallelSides): boolean =>
+	sides === 'front' || sides === 'both';
+
+export const hasParallelBack = (sides: ParallelSides): boolean =>
 	sides === 'back' || sides === 'both';
 
 /** The class printed on an investigator card (`neutral` for an unknown code). */

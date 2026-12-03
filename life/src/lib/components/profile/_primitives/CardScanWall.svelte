@@ -3,6 +3,7 @@
 	import type { Snippet } from 'svelte';
 	import type { Card } from '@5argon/arkham-kohaku';
 	import { CardScanFullSmall } from '@5argon/arkham-life-ui';
+	import { tellingSubname } from '$lib/campaign/decks/card-views';
 	import CardLineList from './CardLineList.svelte';
 
 	let {
@@ -69,6 +70,9 @@
 			hideQuantity
 			greyedOutQuantity={isDim(t) ? 1 : 0}
 		/>
+		{#if tellingSubname(t.card)}
+			<span class="text-primary-500 text-center text-[10px]">{tellingSubname(t.card)}</span>
+		{/if}
 		{@render count(t, true)}
 	</div>
 {/snippet}

@@ -15,7 +15,7 @@
 		productOther,
 		productReturnTo,
 		productStandalone,
-		type Product
+		Product
 	} from '@5argon/arkham-kohaku';
 	import {
 		ALL_TIERS,
@@ -87,6 +87,8 @@
 	let coverageAwards = $state<Set<CoverageAward>>(
 		untrack(() => new Set(initialSettings.coverageAwards))
 	);
+	let splitLevels = $state(untrack(() => initialSettings.splitLevels ?? false));
+	let parallelApart = $state(untrack(() => initialSettings.parallelApart ?? false));
 	let combineReturnTo = $state(untrack(() => initialSettings.combineReturnTo ?? false));
 	let alwaysDefaultLayouts = $state(untrack(() => initialSettings.alwaysDefaultLayouts ?? false));
 
@@ -148,6 +150,8 @@
 			hideCampaigns: !showCampaigns,
 			hidePlayerCards: !showPlayerCards,
 			hideCountedDecks: !showCountedDecks,
+			splitLevels,
+			parallelApart,
 			stripCampaignNames,
 			stripDeckNames,
 			stripDates,
@@ -312,6 +316,28 @@
 		bind:checked={logOnly}
 		onChange={changed}
 	/>
+</div>
+
+<!-- ── Checkboxes ─────────────────────────────────────────────────────────── -->
+<div class="mt-6">
+	<SectionSeparator title={m.framework_globals_checkboxes_title()} />
+	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_checkboxes_description()}</p>
+	<div class="flex flex-col items-start gap-2">
+		<Checkbox
+			small
+			label={m.cards_usage_split_levels()}
+			bind:checked={splitLevels}
+			onChange={changed}
+		/>
+		{#if owned.has(Product.ParallelInvestigators)}
+			<Checkbox
+				small
+				label={m.investigators_usage_parallel_apart()}
+				bind:checked={parallelApart}
+				onChange={changed}
+			/>
+		{/if}
+	</div>
 </div>
 
 <!-- ── Page layouts ───────────────────────────────────────────────────────── -->

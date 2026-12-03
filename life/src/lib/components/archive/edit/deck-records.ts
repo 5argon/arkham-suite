@@ -10,6 +10,7 @@ import {
 	type service
 } from '@5argon/arkham-kohaku';
 import { cardByCode, cardXpByCode } from '$lib/card-data';
+import { deckSizeOf } from '$lib/campaign/decks/deck-versions';
 import { deckExperience, xpRangeTier, type XpTier } from '$lib/campaign/utils/deck-experience';
 import type { DeckInvestigator, DeckRecord, DeckVersion } from '$lib/database/document';
 
@@ -30,8 +31,7 @@ export function investigatorFromAhdbDeck(deck: AhdbDeck): DeckInvestigator {
 		faction1: str('faction_1'),
 		faction2: str('faction_2'),
 		optionSelected: str('option_selected'),
-		deckSizeSelected:
-			typeof meta['deck_size_selected'] === 'number' ? (meta['deck_size_selected'] as number) : null
+		deckSizeSelected: deckSizeOf(meta)
 	};
 }
 

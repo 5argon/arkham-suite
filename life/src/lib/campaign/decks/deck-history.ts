@@ -18,7 +18,12 @@ import type {
 	StatCareer
 } from '$lib/profile/profile-types';
 import { INVESTIGATOR_STAT_SLUGS } from '$lib/campaign/profile/investigator-stat-slugs';
-import { PLAYER_CLASSES, deckBackAsksForChoice, hasParallelBack } from './card-identity';
+import {
+	PLAYER_CLASSES,
+	deckBackAsksForChoice,
+	hasParallelBack,
+	hasParallelFront
+} from './card-identity';
 import { sumDeckTotals } from './deck-totals';
 import { dominantStats } from './investigator-views';
 
@@ -75,6 +80,9 @@ function joinDecks(
 						cards: [],
 						weaknesses: undefined,
 						splashes: undefined,
+						extraDeck: undefined,
+						chosenCards: undefined,
+						chosenLater: undefined,
 						checks: undefined,
 						customized: undefined,
 						access: undefined
@@ -134,11 +142,12 @@ function investigatorCareers(
 		.map(([code, decks]): InvestigatorCareer => {
 			const dates = decks.flatMap((d) => (d.date == null ? [] : [d.date]));
 			return {
-				levelZeroCards: [],
-				upgradedCards: [],
 				cards: [],
+				extraDeck: [],
+				parallelFrontCards: [],
 				parallelBackCards: [],
 				splashes: [],
+				chosenCards: [],
 				...ran.get(code),
 				code,
 				...deckSums(decks),
@@ -150,7 +159,7 @@ function investigatorCareers(
 					(d) => !d.options && deckBackAsksForChoice(code, d.parallel)
 				).length,
 				parallel: decks.filter((d) => d.parallel).length,
-				parallelFront: decks.filter((d) => d.parallel === 'front' || d.parallel === 'both').length,
+				parallelFront: decks.filter((d) => hasParallelFront(d.parallel)).length,
 				parallelBack: decks.filter((d) => hasParallelBack(d.parallel)).length
 			};
 		})

@@ -38,16 +38,19 @@ left out, and `empty` shows when nothing is left.
 	import HoverTip from './HoverTip.svelte';
 	import { HoverTipState } from './hover-tip.svelte';
 	import SectionLabel from './SectionLabel.svelte';
-	import { BIG_NUMBER, COUNT_ACCENT } from './tones';
+	import { BIG_NUMBER, COUNT_ACCENT, COUNT_ZERO } from './tones';
 	import WidgetEmpty from './WidgetEmpty.svelte';
 
 	let {
 		rows,
 		logOnly = false,
+		fadeZero = false,
 		empty
 	}: {
 		rows: (Stat[] | StatGroup)[];
 		logOnly?: boolean;
+		/** Fades the values of zero, where the zeros are only there to list every option. */
+		fadeZero?: boolean;
 		/** Shown when no group is left to display. */
 		empty?: string;
 	} = $props();
@@ -104,7 +107,10 @@ left out, and `empty` shows when nothing is left.
 								</div>
 							{:else}
 								<div class={number}>
-									<span class={award === 100 ? COUNT_ACCENT : ''}>{value}</span>{@render outOf(s)}
+									<span
+										class={fadeZero && value === 0 ? COUNT_ZERO : award === 100 ? COUNT_ACCENT : ''}
+										>{value}</span
+									>{@render outOf(s)}
 								</div>
 							{/if}
 							<div class="text-primary-500 mt-1.5 text-sm">{s.label}</div>

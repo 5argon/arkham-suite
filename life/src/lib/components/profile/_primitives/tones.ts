@@ -7,6 +7,9 @@ export const COUNT_ACCENT = 'text-secondary-600 dark:text-secondary-400';
 /** A count that is context beside an accented one (Failed beside Succeed). */
 export const COUNT_MUTED = 'text-primary-700 dark:text-primary-300';
 
+/** A count of zero beside counts that are not. */
+export const COUNT_ZERO = 'text-primary-300 dark:text-primary-600';
+
 /** Something offered but never reached: an ending, an achievement, a row. */
 export const UNREACHED = 'opacity-45';
 

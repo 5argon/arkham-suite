@@ -110,7 +110,7 @@ export const buildDwl = defineCampaignBuilder<CampaignDwl>('dwl', (plays) => ({
 ## Primitive catalogue
 
 Import primitives from `$lib/components/profile/_primitives` (a barrel). Shared tones live in
-`_primitives/tones.ts`: `COUNT_ACCENT` / `COUNT_MUTED` for counts, `ACCENT.{good,caution,bad,sky,violet}`
+`_primitives/tones.ts`: `COUNT_ACCENT` / `COUNT_MUTED` / `COUNT_ZERO` for counts, `ACCENT.{good,caution,bad,sky,violet}`
 for meaning, `UNREACHED` for something not reached yet, `ROW_DIVIDER`, `PANEL`, `COUNT_BADGE` (a tile's
 count badge), and `BIG_NUMBER.{lg,md,sm}`.
 Use them instead of writing the colour classes again.
@@ -119,7 +119,7 @@ Use them instead of writing the colour classes again.
 |---|---|---|
 | A per-scenario passport | `ScenarioInfo` (campaigns/campaign/) | `ctx`, `empty` (replaces `stats`), `headerCards` (card or portrait thumbs), `showPlays`, snippets `stats` / `children` / `headerMeta` / `cornerExtra`. Plays, Succeed/Failed, resolutions, reward highscore and the scenario's achievements come for free. |
 | A per-version table | `ScenarioVersionTable` (campaigns/campaign/) | Register the version axis in `stats/version-stats.ts` `VERSION_AXES`; pass `label(version)`. Log-only safety and VP/XP wording are derived. `VersionBreakdown` is the raw table under it. |
-| Big numbers with captions | `StatNumbers` | A stat's `of` adds a muted `/ max`. Rows of `Stat[]` or `{ heading, stats, nonLog?, keepEmpty? }`. A stat takes `value` or `tally` (hovers to its per-difficulty breakdown). All-zero groups hide themselves; `empty` shows when nothing is left; `logOnly` hides `nonLog` groups. |
+| Big numbers with captions | `StatNumbers` | A stat's `of` adds a muted `/ max`. Rows of `Stat[]` or `{ heading, stats, nonLog?, keepEmpty? }`. A stat takes `value` or `tally` (hovers to its per-difficulty breakdown). All-zero groups hide themselves; `empty` shows when nothing is left; `logOnly` hides `nonLog` groups; `fadeZero` fades zeros that are only there to list every option. |
 | One number in a table cell with a difficulty hover | `CountWithBreakdown` | `tally` or `value` + `byTier`. |
 | A table | `WidgetTable` | `columns` + a `row` snippet. Never a raw `<table>`. |
 | A first cell with a scenario icon and name | `ScenarioNameCell` (campaigns/campaign/) | |
@@ -219,8 +219,8 @@ These pages read decks, not logs. Their data is the deck career:
   from `deck-views.ts` (`scopedSums`, `decksOf`) and `card-views.ts`
   (`rankedCards`, `topBy`, `topBySlot`).
 - Some investigators have widgets of their own, below the ones every investigator's page has: defs in
-  `widgets/investigators.ts`, renderers in `investigator-renderers.ts`. Their titles say whose decks
-  they count (`investigatorLabel`). On an investigator's page `cardStatsOf(c)` counts that
+  `widgets/investigators.ts`, renderers in `investigator-renderers.ts`. Their titles don't name
+  the investigator; only a parallel side is named ("… in Parallel Back Decks"). On an investigator's page `cardStatsOf(c)` counts that
   investigator's decks, and `deck-access.ts` says which cards they can use, splash or take as a
   secondary class.
 - The `bonded` theme tags the card a deck takes (the one a bonded card's `bonded_to` names), not

@@ -206,6 +206,14 @@ export interface DeckEntry {
 	weaknesses?: CardCode[];
 	/** Canonical codes of the cards it splashed, in any version. */
 	splashes?: CardCode[];
+	/** Canonical codes of the player cards of its extra deck, in any version (parallel Jim Culver's
+	 *  spirit deck). */
+	extraDeck?: CardCode[];
+	/** Codes of the cards it chose of those its investigator offers (Roland Banks's Directives, Lily
+	 *  Chen's Disciplines). */
+	chosenCards?: CardCode[];
+	/** Those it added after deck creation. */
+	chosenLater?: CardCode[];
 	/** How it treated each tracked card it could include (`eligibilityTargets`). */
 	checks?: Record<string, DeckCheck>;
 	/** How it customized each customizable card it ran, at its furthest. */
@@ -238,18 +246,20 @@ export interface CardStat {
 /** What one investigator's decks ran, keyed by the canonical printing. */
 export interface InvestigatorDecks {
 	code: CardCode;
-	/** Their most-run level 0 cards without a core set printing, most first: up to ten of each card
-	 *  type. */
-	levelZeroCards: CardCount[];
-	/** The same of level 1 to 5 cards, core sets included. */
-	upgradedCards: CardCount[];
 	/** Every player card they ran, most first. */
 	cards: CardCount[];
-	/** The same of their decks with the parallel back. */
+	/** The decks whose extra deck had each card, most first (parallel Jim Culver's spirit deck). */
+	extraDeck: CardCount[];
+	/** Every player card their decks with the parallel front ran. */
+	parallelFrontCards: CardCount[];
+	/** Every player card their decks with the parallel back ran. */
 	parallelBackCards: CardCount[];
-	/** The cards their decks with the regular back splashed, most first: those only an allowance of a few level 0 cards ("up to
+	/** The cards their decks splashed, most first: those only an allowance of a few level 0 cards ("up to
 	 *  five level 0 cards from any other classes") let in. */
 	splashes: CardCount[];
+	/** The cards their decks chose of those the investigator offers (Roland Banks's Directives, Lily
+	 *  Chen's Disciplines), most first; `later` of the decks added it after deck creation. */
+	chosenCards: (CardCount & { later: number })[];
 }
 
 /** The outcome of a tracked campaign play. */
@@ -264,7 +274,9 @@ export interface DeckHistoryEntry extends Omit<DeckEntry, 'owner' | 'name'> {
 	/** The deck's own name; null when stripped. */
 	name: string | null;
 	/** Empty for a deck the profile doesn't list (neither free nor of a listed campaign), whose
-	 *  `weaknesses`, `splashes`, `checks`, `customized`, `access` and `member` are unset too. */
+	 *  `weaknesses`, `splashes`, `extraDeck`, `chosenCards`, `chosenLater`, `checks`,
+	 *  `customized`, `access` and `member` are unset
+	 *  too. */
 	cards: CardCode[];
 	/** In a group's profile, whose deck it is: an index into the subject's `members`. */
 	member?: number;

@@ -5,26 +5,31 @@
 		getCardBackImagePath,
 		getCardImagePath
 	} from '@5argon/arkham-life-ui';
-	import { parallelPrinting } from '$lib/campaign/decks/card-identity';
+	import type { Card } from '@5argon/arkham-kohaku';
+	import { choiceCounts, type ChoiceSet } from '$lib/campaign/decks/deck-choices';
 	import { deckOptionsLabel } from '$lib/campaign/decks/deck-views';
 	import type { InvestigatorCareer } from '$lib/profile/profile-types';
 	import {
 		BIG_NUMBER,
-		BarList,
+		COUNT_ZERO,
 		SectionLabel,
+		StatNumbers,
 		WidgetEmpty,
-		type BarRow
+		type StatGroup
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import CardSideButton from './CardSideButton.svelte';
 
 	let {
 		career,
-		investigator
+		parallel,
+		sets
 	}: {
 		career: InvestigatorCareer | undefined;
-		/** Their canonical printing. */
-		investigator: string | null;
+		/** Their parallel, when owned. */
+		parallel: Card | undefined;
+		/** The deckbuilding choices they offer. */
+		sets: ChoiceSet[];
 	} = $props();
 
 	interface Side {
@@ -33,7 +38,6 @@
 		src: string | undefined;
 	}
 
-	const parallel = $derived(investigator ? parallelPrinting(investigator) : undefined);
 	const sides = $derived.by((): Side[] => {
 		if (!parallel) return [];
 		return [
@@ -50,15 +54,17 @@
 		];
 	});
 	let magnified = $state(false);
-	const choiceRows = $derived.by((): BarRow[] => {
-		if (!career) return [];
-		const rows: BarRow[] = career.choices.map((c) => {
-			const label = deckOptionsLabel(c.options);
-			return { id: label, label, value: c.decks };
-		});
-		if (career.unrecordedChoices)
-			rows.push({
-				id: 'none',
+	/** Every option of each choice with the decks that took it, a row per choice. */
+	const choiceRows = $derived.by((): StatGroup[] => {
+		const rows = sets.map((set): StatGroup => ({
+			stats: choiceCounts(set, career?.choices ?? []).map((c) => ({
+				label: deckOptionsLabel(c.options),
+				value: c.decks
+			})),
+			keepEmpty: true
+		}));
+		if (career?.unrecordedChoices)
+			rows[0]?.stats.push({
 				label: m.investigators_versions_no_choice(),
 				value: career.unrecordedChoices
 			});
@@ -66,7 +72,7 @@
 	});
 </script>
 
-{#if career && (sides.length || choiceRows.length)}
+{#if sides.length || choiceRows.length}
 	<div class="space-y-4">
 		{#if sides.length}
 			<section>
@@ -84,7 +90,9 @@
 									onclick={() => (magnified = true)}
 								/>
 							{/if}
-							<div class="{BIG_NUMBER.lg} mt-3">{side.decks}</div>
+							<div class="{BIG_NUMBER.lg} mt-3">
+								<span class={side.decks ? '' : COUNT_ZERO}>{side.decks}</span>
+							</div>
 							<div class="text-primary-500 mt-1.5 text-sm">{side.label}</div>
 						</div>
 					{/each}
@@ -96,7 +104,7 @@
 				{#if sides.length}
 					<SectionLabel>{m.investigators_versions_choices_heading()}</SectionLabel>
 				{/if}
-				<BarList rows={choiceRows} />
+				<StatNumbers rows={choiceRows} fadeZero />
 			</section>
 		{/if}
 	</div>

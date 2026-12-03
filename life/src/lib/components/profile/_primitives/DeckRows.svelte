@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { CardLine, ParallelSides } from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
+	import { hasParallelBack, hasParallelFront } from '$lib/campaign/decks/card-identity';
 	import { deckOptionsLabel } from '$lib/campaign/decks/deck-views';
 	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
@@ -77,8 +78,8 @@
 							</a>
 						{/if}
 						<ParallelSides
-							front={d.parallel === 'front' || d.parallel === 'both'}
-							back={d.parallel === 'back' || d.parallel === 'both'}
+							front={hasParallelFront(d.parallel)}
+							back={hasParallelBack(d.parallel)}
 						/>
 						{#if notes(d).length}
 							<span>{notes(d).join(' · ')}</span>

@@ -18,6 +18,7 @@ import {
 	coreNeutralSkillUpgradeCards,
 	desperateCards,
 	eligibilityTargets,
+	hasActionAbility,
 	hasSlot,
 	typeWithTrait,
 	costsBetween,
@@ -49,7 +50,6 @@ import {
 	deckBackAsksForChoice,
 	deckFrontCode,
 	hasCorePrinting,
-	hasDeckbuildingChoice,
 	investigatorIdentities,
 	investigatorName
 } from './card-identity';
@@ -74,6 +74,7 @@ import {
 } from './card-views';
 import { COVERAGE_AWARDS } from '$lib/campaign/profile/profile-settings';
 import { deckCareerAccumulator, type DeckInput } from './deck-career';
+import { choiceCounts, choiceSets } from './deck-choices';
 import { secondaryClassCards, secondaryClasses, splashableCards, usableCards } from './deck-access';
 import { buildDeckHistory, namedInsightDecks } from './deck-history';
 import { emptyDeckTotals } from './deck-totals';
@@ -315,17 +316,6 @@ describe('deck career', () => {
 		expect(investigatorDecks.map((i) => i.code).sort()).toEqual(['01001', '01002']);
 	});
 
-	it("keeps an investigator's level 0 cards apart from core sets and from upgraded cards", () => {
-		const acc = deckCareerAccumulator();
-		// Machete and Beat Cop (2) are Core Set cards; Lantern is not.
-		const lantern = getAllCards().find((c) => c.name === 'Lantern' && !c.xp)!.code;
-		acc.add(deck('a', '01001', [{ slots: { '01020': 2, '01028': 1, [lantern]: 1 } }]));
-		acc.add(deck('b', '01001', [{ slots: { [lantern]: 1 } }]));
-		const [roland] = acc.result().investigatorDecks;
-		expect(roland.levelZeroCards).toEqual([{ code: canonCardCode(lantern), decks: 2 }]);
-		expect(roland.upgradedCards).toEqual([{ code: canonCardCode('01028'), decks: 1 }]);
-	});
-
 	it('counts every player card an investigator ran', () => {
 		const acc = deckCareerAccumulator();
 		acc.add(deck('a', '01002', [{ slots: { '01031': 1, '01035': 1 } }]));
@@ -352,7 +342,58 @@ describe('deck career', () => {
 		expect(zoey.parallelBackCards).toEqual(
 			[canonCardCode('01020'), canonCardCode('01060')].sort().map((code) => ({ code, decks: 1 }))
 		);
-		expect(zoey.splashes).toEqual([]);
+		expect(zoey.splashes).toEqual([{ code: canonCardCode('01060'), decks: 1 }]);
+	});
+
+	it("counts Roland Banks's Directives on his parallel front only", () => {
+		const acc = deckCareerAccumulator();
+		const front = (d: DeckInput): DeckInput => ({
+			...d,
+			investigator: { ...d.investigator, alternateFrontCode: '90024' }
+		});
+		acc.add(front(deck('a', '01001', [{ slots: { '90025': 1, '90026': 1, '90029': 1 } }])));
+		acc.add(front(deck('b', '01001', [{ slots: { '90025': 1 } }, { slots: { '90025': 1 } }])));
+		acc.add(deck('c', '01001', [{ slots: { '90025': 1 } }]));
+		const { decks, investigatorDecks } = acc.result();
+		expect(investigatorDecks[0].chosenCards).toEqual([
+			{ code: '90025', decks: 2, later: 0 },
+			{ code: '90026', decks: 1, later: 0 },
+			{ code: '90029', decks: 1, later: 0 }
+		]);
+		expect(decks.map((d) => d.chosenCards)).toEqual([
+			['90025', '90026', '90029'],
+			['90025'],
+			undefined
+		]);
+	});
+
+	it("tells Lily Chen's first Discipline from those added later", () => {
+		const acc = deckCareerAccumulator();
+		// The first saved version has none yet.
+		acc.add(
+			deck('a', '08010', [
+				{ slots: { '01088': 1 } },
+				{ slots: { '08013a': 1 } },
+				{ slots: { '08011a': 1, '08013a': 1 } }
+			])
+		);
+		acc.add(deck('b', '08010', [{ slots: { '08011a': 1 } }]));
+		const { decks, investigatorDecks } = acc.result();
+		expect(investigatorDecks[0].chosenCards).toEqual([
+			{ code: '08011a', decks: 2, later: 1 },
+			{ code: '08013a', decks: 1, later: 0 }
+		]);
+		expect(decks.map((d) => d.chosenLater)).toEqual([['08011a'], undefined]);
+	});
+
+	it('counts apart what the decks with the parallel front ran', () => {
+		const acc = deckCareerAccumulator();
+		const front = deck('a', '01004', [{ slots: { '01065': 1 } }]);
+		acc.add({ ...front, investigator: { ...front.investigator, alternateFrontCode: '90017' } });
+		acc.add(deck('b', '01004', [{ slots: { '01065': 1, '01060': 1 } }]));
+		const [agnes] = acc.result().investigatorDecks;
+		expect(agnes.parallelFrontCards).toEqual([{ code: canonCardCode('01065'), decks: 1 }]);
+		expect(agnes.parallelBackCards).toEqual([]);
 	});
 
 	it('counts as splashed only what the level 0 allowance let in', () => {
@@ -423,11 +464,12 @@ describe('deck history', () => {
 	const ran: InvestigatorDecks[] = [
 		{
 			code: '01001',
-			levelZeroCards: [{ code: '02302', decks: 2 }],
-			upgradedCards: [],
 			cards: [{ code: '02302', decks: 2 }],
+			extraDeck: [],
+			parallelFrontCards: [],
 			parallelBackCards: [],
-			splashes: []
+			splashes: [],
+			chosenCards: []
 		}
 	];
 	const history = buildDeckHistory({
@@ -488,7 +530,7 @@ describe('deck history', () => {
 	it('sums an investigator across its decks', () => {
 		const roland = history.investigatorCareers[0];
 		expect(roland).toMatchObject({ code: '01001', decks: 2, xp: 15, cls: 'guardian' });
-		expect(roland.levelZeroCards).toEqual([{ code: '02302', decks: 2 }]);
+		expect(roland.cards).toEqual([{ code: '02302', decks: 2 }]);
 		expect(new Date(roland.firstPlayed!).getUTCFullYear()).toBe(2022);
 	});
 
@@ -518,6 +560,9 @@ describe('what an investigator can use', () => {
 		const charlie = usableCards('09018');
 		for (const name of ['Machete', 'Deduction', 'Switchblade', 'Shrivelling', 'Lucky!'])
 			expect(charlie.has(code(name, 0)), name).toBe(true);
+		// The card data keeps which cards cost an action to use.
+		expect(hasActionAbility(cardByCode(code('Scrying', 0))!)).toBe(true);
+		expect(hasActionAbility(cardByCode(code('Ward of Protection', 0))!)).toBe(false);
 		// Akachi Onyele takes cards that use charges.
 		expect(usableCards('03004').has(code('Archaic Glyphs', 3))).toBe(true);
 	});
@@ -582,8 +627,51 @@ describe('deckbuilding choices', () => {
 		// Carson Sinclair picks a class; Roland Banks picks nothing.
 		expect(deckBackAsksForChoice('09001', undefined)).toBe(true);
 		expect(deckBackAsksForChoice('01001', undefined)).toBe(false);
-		expect(hasDeckbuildingChoice('01005')).toBe(true);
-		expect(hasDeckbuildingChoice('01001')).toBe(false);
+	});
+
+	it('lists every option of a choice, chosen or not', () => {
+		const options = (code: string, parallel = false) =>
+			choiceSets(code, parallel).map((s) => s.options.length);
+		expect(options('01001', true)).toEqual([]);
+		expect(options('06003')).toEqual([3]);
+		// A class and a deck size.
+		expect(options('06002')).toEqual([3, 3]);
+		// Any two of the five classes.
+		expect(options('09018')).toEqual([10]);
+		// Wendy Adams's is on her parallel.
+		expect(options('01005')).toEqual([]);
+		expect(options('01005', true)).toEqual([3]);
+
+		const [charlie] = choiceSets('09018', false);
+		const counts = choiceCounts(charlie, [
+			{ options: { factions: ['survivor', 'guardian'] }, decks: 2 }
+		]);
+		expect(counts).toHaveLength(10);
+		expect(counts.filter((c) => c.decks)).toEqual([
+			{ options: { factions: ['guardian', 'survivor'] }, decks: 2 }
+		]);
+	});
+
+	it("counts the cards of a deck's extra deck, over its versions", () => {
+		const acc = deckCareerAccumulator();
+		const jim = deck('a', '02004', [{ slots: {} }, { slots: {} }]);
+		// Vengeful Shade is no player card.
+		jim.versions[0].meta = JSON.stringify({ extra_deck: '90053,01048,01033' });
+		jim.versions[1].meta = JSON.stringify({ extra_deck: '90053,01033,01018' });
+		acc.add(jim);
+		const { decks, investigatorDecks } = acc.result();
+		const spirits = ['01048', '01033', '01018'].map(canonCardCode).sort();
+		expect(decks[0].extraDeck).toEqual(spirits);
+		expect(investigatorDecks[0].extraDeck).toEqual(spirits.map((code) => ({ code, decks: 1 })));
+		expect(decks[0].cards).toEqual([]);
+	});
+
+	it('reads a deck size written as text', () => {
+		const acc = deckCareerAccumulator();
+		const mandy = deck('a', '06002', [{ slots: {} }]);
+		mandy.versions[0].meta = JSON.stringify({ deck_size_selected: '50' });
+		acc.add(mandy);
+		expect(acc.result().decks[0].options).toEqual({ deckSize: 50 });
 	});
 });
 
