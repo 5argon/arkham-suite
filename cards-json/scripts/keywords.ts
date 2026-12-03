@@ -21,6 +21,9 @@ export function extractKeywords(text: string | undefined): string {
   for (const action of actions) {
     if (hasAction(text, action)) found.push(`<b>${action}.</b>`)
   }
+  // Akachi Onyele's deckbuilding asks for cards that use charges.
+  const charges = text.match(/Uses \([^)]*\bcharges?\)/)
+  if (charges) found.push(charges[0] + ".")
   // "Dreaming 3." is its own line, kept on a line of its own for kohaku to find.
   const dreaming = text.match(/(?:^|\n)(Dreaming \d+\.)/)
   if (dreaming) found.push("\n" + dreaming[1])
