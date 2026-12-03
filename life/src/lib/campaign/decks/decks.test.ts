@@ -84,12 +84,10 @@ import {
 } from './insight-scan';
 import { commitIcons, countedDecks, deckListing, deckRecordLines, perList } from './deck-views';
 import {
-	classAffinities,
-	investigatorFates,
 	investigatorUsage,
 	ownedInvestigatorRoster,
+	playedByClass,
 	playedOf,
-	statAverages,
 	usageByClass,
 	usageByProduct
 } from './investigator-views';
@@ -254,11 +252,15 @@ describe('deck career', () => {
 		const acc = deckCareerAccumulator();
 		acc.add(deck('a', '01001', [{ slots: { '01000': 1 } }, { slots: { '01096': 1 } }]));
 		acc.add(deck('b', '01002', [{ slots: { '01596': 1 } }]));
-		const { weaknessDraws, cardStats } = acc.result();
+		const { weaknessDraws, cardStats, decks } = acc.result();
 		expect(weaknessDraws).toEqual([
 			{ code: canonCardCode('01096'), decks: 2, investigators: ['01001', '01002'] }
 		]);
 		expect(Object.keys(cardStats)).toHaveLength(0);
+		expect(decks.map((d) => d.weaknesses)).toEqual([
+			[canonCardCode('01096')],
+			[canonCardCode('01096')]
+		]);
 	});
 
 	it('counts a significant modified reprint for the original too, never the other way', () => {
@@ -326,18 +328,13 @@ describe('deck career', () => {
 });
 
 describe('the deck scan beyond one deck', () => {
-	it('counts a table partner once per campaign, however many decks the subject brought', () => {
+	it("counts an investigator's partners once per deck, by canonical printing", () => {
 		const acc = deckCareerAccumulator();
 		// Two-handed: Roland and Daisy are the subject's, Wendy is a friend's.
 		acc.add(deck('a', '01001', [], { campaignId: 'c1', tableInvestigators: ['01002', '01005'] }));
 		acc.add(deck('b', '01002', [], { campaignId: 'c1', tableInvestigators: ['01001', '01505'] }));
 		acc.add(deck('c', '01001', [], { campaignId: 'c2', tableInvestigators: ['01005'] }));
-		const { partners, investigatorDecks } = acc.result();
-		expect(partners).toEqual([
-			{ code: '01005', decks: 2 },
-			{ code: '01001', decks: 1 },
-			{ code: '01002', decks: 1 }
-		]);
+		const { investigatorDecks } = acc.result();
 		expect(investigatorDecks.find((i) => i.code === '01001')?.partners).toEqual([
 			{ code: '01005', decks: 2 },
 			{ code: '01002', decks: 1 }
@@ -458,17 +455,13 @@ describe('deck history', () => {
 		expect(new Date(roland.firstPlayed!).getUTCFullYear()).toBe(2022);
 	});
 
-	it('sums the career, its classes and its years', () => {
+	it('sums the career and its classes', () => {
 		const c = history.deckCareer;
 		expect(c).toMatchObject({ decks: 3, xp: 15 });
 		expect(history.investigatorCareers).toHaveLength(2);
 		expect(c.classes.map((k) => [k.cls, k.decks])).toEqual([
 			['guardian', 2],
 			['seeker', 1]
-		]);
-		expect(c.years.map((y) => [y.year, y.decks, y.debuts])).toEqual([
-			[2022, 1, ['01001']],
-			[2023, 2, ['01002']]
 		]);
 		expect(winRate(history.investigatorCareers[1].record)).toBeNull();
 	});
@@ -716,6 +709,8 @@ describe('owned products never leave a blank to fill', () => {
 		const roster = ownedInvestigatorRoster(owned, null, played);
 		expect(roster).toHaveLength(none.length + 1);
 		expect(playedOf(roster)).toBe(1);
+		const guardians = ownedInvestigatorRoster(owned, 'guardian', played).length;
+		expect(playedByClass(roster)[0]).toEqual({ cls: 'guardian', played: 1, total: guardians });
 		expect(names(ownedInvestigatorRoster(owned, 'guardian', played))).toEqual(
 			expect.arrayContaining(['Roland Banks', 'Zoey Samaras'])
 		);
@@ -934,56 +929,6 @@ describe('deck views', () => {
 			standalone: 1,
 			listed: [{ id: 'a' }]
 		});
-	});
-});
-
-describe('investigator views', () => {
-	const career = (code: string, cls: string, decks: number, more = {}) =>
-		({ code, cls, decks, killed: 0, insane: 0, ...more }) as InvestigatorCareer;
-
-	it('averages the stat line by decks, against the roster', () => {
-		// Roland Banks (3 willpower) twice, Daisy Walker (3 willpower) once.
-		const careers = [career('01001', 'guardian', 2), career('01002', 'seeker', 1)];
-		const roster = ownedInvestigatorRoster([Product.RevisedCoreSet], null, careers);
-		const combat = statAverages(careers, roster).find((a) => a.stat === 'combat')!;
-		// Roland fights at 4, Daisy at 2.
-		expect(combat.played).toBeCloseTo(10 / 3);
-		expect(combat.gap).toBe(Math.round((combat.played - combat.roster) * 10) / 10);
-	});
-
-	it('lists the investigators an ending killed or drove insane, most often first', () => {
-		const fates = investigatorFates([
-			career('01001', 'guardian', 3, { killed: 1 }),
-			career('01002', 'seeker', 3, { killed: 2, insane: 1 }),
-			career('01003', 'rogue', 1)
-		]);
-		expect(fates.killed).toEqual([
-			{ code: '01002', count: 2 },
-			{ code: '01001', count: 1 }
-		]);
-		expect(fates).toMatchObject({ killedTotal: 3, insaneTotal: 1 });
-	});
-
-	it("reads each class's affinity from the career and the owned cards", () => {
-		const careers = [career('01001', 'guardian', 2), career('01002', 'seeker', 1)];
-		const sums = { decks: 0, xp: 0, record: { plays: { total: 0 }, wins: { total: 0 } } };
-		const affinities = classAffinities({
-			deckCareer: {
-				...sums,
-				decks: 3,
-				classes: [
-					{ ...sums, cls: 'guardian', decks: 2, xp: 9 },
-					{ ...sums, cls: 'seeker', decks: 1 }
-				]
-			},
-			investigatorCareers: careers,
-			cardStats: { '01520': { decks: 2, bought: 0 } },
-			settings: { ownedProducts: [Product.RevisedCoreSet] }
-		} as unknown as Parameters<typeof classAffinities>[0]);
-		expect(affinities.map((a) => a.cls).slice(0, 2)).toEqual(['guardian', 'seeker']);
-		expect(affinities[0]).toMatchObject({ decks: 2, played: 1, cardsPlayed: 1, xp: 9 });
-		expect(affinities[0].share).toBeCloseTo(2 / 3);
-		expect(affinities[0].top).toEqual(['01001']);
 	});
 });
 

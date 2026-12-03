@@ -141,7 +141,7 @@
 						{/each}
 					</div>
 				{:else}
-					<div class="grid gap-3 @2xl:grid-cols-2 @5xl:grid-cols-3">
+					<div class="grid grid-cols-1 gap-3 @2xl:grid-cols-2 @5xl:grid-cols-3">
 						{#each ch.groups as g (g.key)}
 							<!-- Every parallel investigator is one product, too many for a narrow box. -->
 							<div

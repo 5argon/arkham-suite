@@ -231,7 +231,6 @@ function payload(): ProfilePayload {
 			xp: 0,
 			upgrades: 0,
 			classes: [],
-			years: [],
 			record: {
 				plays: { total: 0, byTier: {} },
 				wins: { total: 0, byTier: {} },
@@ -244,7 +243,6 @@ function payload(): ProfilePayload {
 				icons: [0, 0, 0, 0, 0]
 			}
 		},
-		partners: [],
 		settings: {
 			v: 5,
 			ownedProducts: null,

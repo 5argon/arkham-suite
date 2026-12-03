@@ -158,8 +158,6 @@ export function deckCareerAccumulator() {
 			partners: Map<CardCode, number>;
 		}
 	>();
-	/** Campaign → every investigator at a table with one of the subject's decks. */
-	const campaignPartners = new Map<string, Set<CardCode>>();
 	const weaknessDraws = new Map<CardCode, { decks: number; by: Map<CardCode, number> }>();
 
 	return {
@@ -178,13 +176,8 @@ export function deckCareerAccumulator() {
 					})
 					.get(investigator)!;
 			if (d.campaignId) {
-				const table = new Set(d.tableInvestigators.map(canonInvestigator));
-				const seenInCampaign = campaignPartners.get(d.campaignId) ?? new Set<CardCode>();
-				campaignPartners.set(d.campaignId, seenInCampaign);
-				for (const other of table) {
+				for (const other of new Set(d.tableInvestigators.map(canonInvestigator)))
 					bump(mine.partners, other);
-					seenInCampaign.add(other);
-				}
 			}
 
 			const versions = [...d.versions].sort((a, b) => a.sequenceIndex - b.sequenceIndex);
@@ -196,6 +189,7 @@ export function deckCareerAccumulator() {
 			const inDeck = new Set(slots.flatMap((s) => [...s.keys()]));
 			const inFirst = new Set([...(first?.keys() ?? [])].flatMap(countsFor));
 			const cards: CardCode[] = [];
+			const weaknesses: CardCode[] = [];
 
 			for (const code of new Set([...inDeck].flatMap(countsFor))) {
 				const c = cardByCode(code);
@@ -206,6 +200,7 @@ export function deckCareerAccumulator() {
 					bump(w.by, investigator);
 					weaknessDraws.set(code, w);
 					bump(mine.weaknesses, code);
+					weaknesses.push(code);
 					continue;
 				}
 				// Story assets and weaknesses picked up in campaigns are not deck cards.
@@ -242,6 +237,7 @@ export function deckCareerAccumulator() {
 				xp: chainXp(versions, slots),
 				totals: last ? listTotals(last) : emptyDeckTotals(),
 				cards: cards.sort(),
+				...(weaknesses.length ? { weaknesses: weaknesses.sort() } : {}),
 				...filled('checks', d.checks),
 				...filled('customized', d.customized),
 				...filled('access', d.access)
@@ -253,7 +249,6 @@ export function deckCareerAccumulator() {
 			cardStats: Record<CardCode, CardStat>;
 			usedOnceRaw: Record<CardCode, UsedOnceContext>;
 			investigatorDecks: InvestigatorDecks[];
-			partners: CardCount[];
 			weaknessDraws: (CardCount & { investigators: CardCode[] })[];
 		} {
 			const cardStats: Record<CardCode, CardStat> = {};
@@ -262,9 +257,6 @@ export function deckCareerAccumulator() {
 				cardStats[code] = { decks: s.decks, bought: s.bought };
 				if (s.decks === 1 && s.last) usedOnceRaw[code] = s.last;
 			}
-			const partnerCampaigns = new Map<CardCode, number>();
-			for (const seen of campaignPartners.values())
-				for (const code of seen) bump(partnerCampaigns, code);
 			return {
 				decks,
 				cardStats,
@@ -276,7 +268,6 @@ export function deckCareerAccumulator() {
 					weaknesses: topCounts(m.weaknesses),
 					partners: topCounts(m.partners, INVESTIGATOR_PARTNERS)
 				})),
-				partners: topCounts(partnerCampaigns),
 				weaknessDraws: [...weaknessDraws]
 					.map(([code, w]) => ({
 						code,

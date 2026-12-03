@@ -287,7 +287,9 @@ describe('stripping names and dates', () => {
 		const hidden = payloadWith({ hideCountedDecks: true });
 		const file = fileOf(hidden);
 		expect(
-			file.deckHistory.every((d) => !d.cards.length && !d.checks && !d.customized && !d.access)
+			file.deckHistory.every(
+				(d) => !d.cards.length && !d.weaknesses && !d.checks && !d.customized && !d.access
+			)
 		).toBe(true);
 		expect(file.insightDecks.every((d) => !d.id)).toBe(true);
 		// The counts stay.
@@ -314,7 +316,6 @@ describe('stripping names and dates', () => {
 		const screen = payloadWith({ stripDates: true, stripPrivateToo: true });
 		for (const p of [file, screen]) {
 			expect(p.datesStripped).toBe(true);
-			expect(p.deckCareer.years).toEqual([]);
 			expect(places(p)).toEqual(
 				[
 					[c1.id, null, 2],

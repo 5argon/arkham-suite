@@ -203,6 +203,8 @@ export interface DeckEntry {
 	totals: DeckTotals;
 	/** Canonical codes of the player cards it counts for, over every version. */
 	cards: CardCode[];
+	/** Canonical codes of the basic weaknesses it drew, over every version. */
+	weaknesses?: CardCode[];
 	/** How it treated each tracked card it could include (`eligibilityTargets`). */
 	checks?: Record<string, DeckCheck>;
 	/** How it customized each customizable card it ran, at its furthest. */
@@ -257,7 +259,7 @@ export interface DeckHistoryEntry extends Omit<DeckEntry, 'owner' | 'name'> {
 	/** The deck's own name; null when stripped. */
 	name: string | null;
 	/** Empty for a deck the profile doesn't list (neither free nor of a listed campaign), whose
-	 *  `checks`, `customized`, `access` and `member` are unset too. */
+	 *  `weaknesses`, `checks`, `customized`, `access` and `member` are unset too. */
 	cards: CardCode[];
 	/** In a group's profile, whose deck it is: an index into the subject's `members`. */
 	member?: number;
@@ -298,8 +300,6 @@ export interface InvestigatorCareer extends InvestigatorDecks, DeckSums {
 	cls: string;
 	firstPlayed: number | null;
 	lastPlayed: number | null;
-	killed: number;
-	insane: number;
 	/** Each distinct set of deckbuilding choices played, with its decks. */
 	choices: DeckChoice[];
 	/** Decks built on a back that asks for a choice, with none recorded. */
@@ -325,22 +325,10 @@ export interface ClassCareer extends DeckSums {
 	cls: string;
 }
 
-/** A calendar year of decks. */
-export interface CareerYear {
-	year: number;
-	decks: number;
-	/** The investigators played that year, most played first. */
-	investigators: CardCode[];
-	/** Those played for the first time. */
-	debuts: CardCode[];
-}
-
 /** Lifetime sums over every deck. */
 export interface DeckCareer extends DeckSums {
 	/** In class order, classes without a deck left out. */
 	classes: ClassCareer[];
-	/** Oldest first; undated decks are left out. Empty when dates are stripped. */
-	years: CareerYear[];
 }
 
 /** Lifetime headline numbers across every campaign, assembled from the logs and cards segments. */
@@ -422,9 +410,6 @@ export interface CardsSegment {
 	/** Canonical card code → how the decks used it. */
 	cardStats: Record<CardCode, CardStat>;
 	investigatorDecks: InvestigatorDecks[];
-	/** Every investigator at a table with one of the subject's decks, with the campaigns they shared,
-	 *  most first. */
-	partners: CardCount[];
 	/** Basic weaknesses drawn, most first. */
 	weaknessDraws: (CardCount & { investigators: CardCode[] })[];
 }

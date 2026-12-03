@@ -39,7 +39,9 @@
 	"investigators_career_won": "Campaigns won ({wins}/{plays})",
 	"investigators_career_xp": "XP spent",
 	"investigators_career_upgrades": "Upgrades",
-	"investigators_career_by_class": "Decks by class",
+	"investigators_career_played_by_class": "Investigators played by class",
+	"investigators_career_share": "{percent}% played",
+	"investigators_career_decks_by_class": "Decks played by investigator class",
 	"investigators_col_decks": "Decks",
 	"investigators_col_record": "Record",
 	"investigators_col_win_rate": "Won",
@@ -67,8 +69,6 @@
 			}
 		}
 	],
-	"investigators_stat_detail": "Your decks average {played}. Every investigator averages {roster}.",
-	"investigators_stat_note": "Averaged over your decks. The second figure is the gap to the average investigator.",
 	"investigators_usage_parallel_apart": "Count parallel investigators apart",
 	"investigators_name_chapter_two": "{name} (Chapter 2)",
 	"investigators_usage_sides_badge": "{front} · {back}",
@@ -80,23 +80,6 @@
 	"investigators_sort_rate": "Win rate",
 	"investigators_sort_xp": "XP",
 	"investigators_sort_recent": "Recent",
-	"investigators_years_summary": [
-		{
-			"declarations": ["input decks", "input debuts", "local decksPlural = decks: plural"],
-			"selectors": ["decksPlural"],
-			"match": {
-				"decksPlural=one": "{decks} deck · {debuts} new",
-				"decksPlural=other": "{decks} decks · {debuts} new"
-			}
-		}
-	],
-	"investigators_years_debut": "{name}: first time played",
-	"investigators_years_note": "A dot marks an investigator played for the first time.",
-	"investigators_years_empty": "No dated campaigns yet.",
-	"investigators_fates_killed": "Killed",
-	"investigators_fates_insane": "Driven insane",
-	"investigators_fates_empty": "No investigator was killed or driven insane by an ending.",
-	"investigators_fates_note": "Counts the endings that kill or madden every investigator.",
 	"investigators_partners_campaigns": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
@@ -109,7 +92,6 @@
 	],
 	"investigators_partners_empty": "No other investigators at the table yet.",
 	"investigators_versions_parallel_sides": "Parallel front ×{front} · back ×{back}",
-	"investigators_versions_choice": "{label} ×{count}",
 	"investigators_versions_empty": "No deckbuilding options or parallel sides played yet.",
 	"investigators_versions_sides_heading": "Sides played",
 	"investigators_versions_original": "Original",
@@ -151,24 +133,6 @@
 	"investigators_detail_fallback_name": "Investigator",
 	"investigators_detail_unknown": "Unknown investigator.",
 	"investigators_detail_customize_name": "Investigator page",
-	"investigators_affinity_main": "Main class",
-	"investigators_affinity_decks": [
-		{
-			"declarations": ["input count", "input percent", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "{count} deck · {percent} of all decks",
-				"countPlural=other": "{count} decks · {percent} of all decks"
-			}
-		}
-	],
-	"investigators_affinity_xp": "{xp} XP spent",
-	"investigators_affinity_investigators": "Investigators played",
-	"investigators_affinity_cards": "Class cards used",
-	"investigators_affinity_won": "Campaigns won",
-	"investigators_affinity_link_investigators": "{cls} investigators",
-	"investigators_affinity_link_cards": "{cls} cards",
-	"investigators_affinity_unplayed": "Not played yet:",
 	"investigators_decks_standalone": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],

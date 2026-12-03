@@ -4,7 +4,6 @@
 import type { CardCode } from '@5argon/arkham-kohaku';
 import type { TraumaEvent } from '$lib/campaign/outcomes/trauma';
 import type {
-	CareerYear,
 	ClassCareer,
 	DeckCareer,
 	DeckChoice,
@@ -20,7 +19,6 @@ import type {
 } from '$lib/profile/profile-types';
 import { bumpTally } from '../utils/tally';
 import { PLAYER_CLASSES, deckBackAsksForChoice } from './card-identity';
-import { bump, topCounts } from './counts';
 import { sumDeckTotals } from './deck-totals';
 import { emptyPlayRecord } from './play-record';
 
@@ -97,7 +95,13 @@ function joinDecks(
 			// What a deck ran, and whose it is, is told only for a deck that is named.
 			...(c || d.free
 				? { member: member < 0 ? undefined : member }
-				: { cards: [], checks: undefined, customized: undefined, access: undefined }),
+				: {
+						cards: [],
+						weaknesses: undefined,
+						checks: undefined,
+						customized: undefined,
+						access: undefined
+					}),
 			cls: classOf.get(d.investigator) ?? d.cls,
 			date,
 			campaign: c
@@ -114,13 +118,6 @@ function joinDecks(
 			fate: (d.campaignId && fates.get(d.campaignId)) || null
 		};
 	});
-}
-
-/** Up to `cap` distinct investigators, most decks first. */
-function topInvestigators(decks: DeckHistoryEntry[], cap: number): CardCode[] {
-	const counts = new Map<CardCode, number>();
-	for (const d of decks) bump(counts, d.investigator);
-	return topCounts(counts, cap).map((x) => x.code);
 }
 
 function deckSums(decks: DeckHistoryEntry[]): DeckSums {
@@ -172,8 +169,6 @@ function investigatorCareers(
 				cls: decks[0].cls,
 				firstPlayed: dates.length ? Math.min(...dates) : null,
 				lastPlayed: dates.length ? Math.max(...dates) : null,
-				killed: decks.filter((d) => d.fate === 'killed').length,
-				insane: decks.filter((d) => d.fate === 'insane').length,
 				choices: deckChoices(decks),
 				unrecordedChoices: decks.filter(
 					(d) => !d.options && deckBackAsksForChoice(code, d.parallel)
@@ -197,19 +192,6 @@ function classCareers(history: DeckHistoryEntry[]): ClassCareer[] {
 		const decks = by.get(cls);
 		return decks ? [{ cls, ...deckSums(decks) }] : [];
 	});
-}
-
-function careerYears(history: DeckHistoryEntry[]): CareerYear[] {
-	const dated = history.filter((d) => d.date != null).sort((a, b) => a.date! - b.date!);
-	const seen = new Set<CardCode>();
-	return [...groupBy(dated, (d) => new Date(d.date!).getFullYear())]
-		.sort((a, b) => a[0] - b[0])
-		.map(([year, decks]) => {
-			const investigators = topInvestigators(decks, Infinity);
-			const debuts = investigators.filter((code) => !seen.has(code));
-			for (const code of investigators) seen.add(code);
-			return { year, decks: decks.length, investigators, debuts };
-		});
 }
 
 interface DeckHistory {
@@ -242,8 +224,7 @@ export function buildDeckHistory(input: {
 		investigatorCareers: investigatorCareers(deckHistory, input.investigatorDecks),
 		deckCareer: {
 			...deckSums(deckHistory),
-			classes: classCareers(deckHistory),
-			years: careerYears(deckHistory)
+			classes: classCareers(deckHistory)
 		}
 	};
 }

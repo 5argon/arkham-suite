@@ -1,8 +1,7 @@
 /** The investigator roster and what the played ones have in common, for the Investigators pages. */
 import type { Card, CardCode, Product } from '@5argon/arkham-kohaku';
-import { cardByCode } from '$lib/card-data';
 import { isCardOwned } from '$lib/campaign/utils/ownership';
-import type { InvestigatorCareer, PlayRecord, ProfilePayload } from '$lib/profile/profile-types';
+import type { InvestigatorCareer } from '$lib/profile/profile-types';
 import {
 	PLAYER_CLASSES,
 	investigatorClass,
@@ -11,8 +10,7 @@ import {
 	investigatorPrintings,
 	parallelPrinting
 } from './card-identity';
-import { cardInsights } from './card-views';
-import { emptyPlayRecord } from './play-record';
+import type { UsageShare } from './card-views';
 import { chapterOf, productGroupOf, productGroupRank, type Chapter } from './product-groups';
 
 let _printings: Map<CardCode, Card[]> | null = null;
@@ -55,6 +53,13 @@ export function ownedInvestigatorRoster(
 
 /** How many of a roster the subject has played. */
 export const playedOf = (roster: RosterEntry[]): number => roster.filter((r) => r.decks > 0).length;
+
+/** How many of each class's investigators the subject has played, in class order. */
+export const playedByClass = (roster: RosterEntry[]): (UsageShare & { cls: string })[] =>
+	PLAYER_CLASSES.flatMap((cls) => {
+		const own = roster.filter((r) => r.cls === cls);
+		return own.length ? [{ cls, played: playedOf(own), total: own.length }] : [];
+	});
 
 /** One square of the Investigator Usage widget. */
 export interface UsageEntry {
@@ -187,97 +192,4 @@ const STAT_OF: Record<InvestigatorStatId, (c: Card) => number> = {
 /** An investigator card's stat line, in `INVESTIGATOR_STATS` order. */
 export function statLine(card: Card): { stat: InvestigatorStatId; value: number }[] {
 	return INVESTIGATOR_STATS.map((stat) => ({ stat, value: STAT_OF[stat](card) }));
-}
-
-export interface StatAverage {
-	stat: InvestigatorStatId;
-	/** The played investigators' average, each weighted by its decks. */
-	played: number;
-	/** The average over every investigator there is to play. */
-	roster: number;
-	/** `played` less `roster`, to one decimal. */
-	gap: number;
-}
-
-/** The stat line the subject tends to pick, against the roster's. */
-export function statAverages(careers: InvestigatorCareer[], roster: RosterEntry[]): StatAverage[] {
-	const decks = careers.reduce((n, c) => n + c.decks, 0);
-	return INVESTIGATOR_STATS.map((stat) => {
-		const of = STAT_OF[stat];
-		const sum = careers.reduce((n, c) => {
-			const card = cardByCode(c.code);
-			return card ? n + of(card) * c.decks : n;
-		}, 0);
-		const played = decks ? sum / decks : 0;
-		const average = roster.length ? roster.reduce((n, r) => n + of(r.card), 0) / roster.length : 0;
-		return { stat, played, roster: average, gap: Math.round((played - average) * 10) / 10 };
-	});
-}
-
-/** The investigators a campaign's ending killed or drove insane, most often first. */
-export interface Fates {
-	killed: { code: CardCode; count: number }[];
-	insane: { code: CardCode; count: number }[];
-	killedTotal: number;
-	insaneTotal: number;
-}
-
-export function investigatorFates(careers: InvestigatorCareer[]): Fates {
-	const list = (pick: (c: InvestigatorCareer) => number) =>
-		careers
-			.filter((c) => pick(c) > 0)
-			.map((c) => ({ code: c.code, count: pick(c) }))
-			.sort((a, b) => b.count - a.count);
-	const killed = list((c) => c.killed);
-	const insane = list((c) => c.insane);
-	const total = (rows: { count: number }[]) => rows.reduce((n, r) => n + r.count, 0);
-	return { killed, insane, killedTotal: total(killed), insaneTotal: total(insane) };
-}
-
-/** How far the subject has gone with one class. */
-export interface ClassAffinity {
-	cls: string;
-	decks: number;
-	/** 0–1 of every deck. */
-	share: number;
-	/** Investigators of the class played, out of the class's roster (`ownedInvestigatorRoster`). */
-	played: number;
-	roster: number;
-	/** Player cards of the class ever run, out of those owned. */
-	cardsPlayed: number;
-	cardsOwned: number;
-	record: PlayRecord;
-	xp: number;
-	/** Its most-played investigators, most first. */
-	top: CardCode[];
-}
-
-/** Every class's affinity, most decks first (class order on ties). */
-export function classAffinities(
-	p: Pick<ProfilePayload, 'deckCareer' | 'investigatorCareers' | 'cardStats' | 'settings'>
-): ClassAffinity[] {
-	const owned = p.settings.ownedProducts;
-	return PLAYER_CLASSES.map((cls, order) => {
-		const career = p.deckCareer.classes.find((c) => c.cls === cls);
-		const cards = cardInsights(p.cardStats, owned, cls);
-		const roster = ownedInvestigatorRoster(owned, cls, p.investigatorCareers);
-		return {
-			order,
-			cls,
-			decks: career?.decks ?? 0,
-			share: career && p.deckCareer.decks ? career.decks / p.deckCareer.decks : 0,
-			played: playedOf(roster),
-			roster: roster.length,
-			cardsPlayed: cards.played,
-			cardsOwned: cards.total,
-			record: career?.record ?? emptyPlayRecord(),
-			xp: career?.xp ?? 0,
-			top: p.investigatorCareers
-				.filter((i) => i.cls === cls)
-				.slice(0, 5)
-				.map((i) => i.code)
-		};
-	})
-		.sort((a, b) => b.decks - a.decks || a.order - b.order)
-		.map(({ order: _order, ...rest }) => rest);
 }

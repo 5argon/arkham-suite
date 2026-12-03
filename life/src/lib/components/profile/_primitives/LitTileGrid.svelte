@@ -42,6 +42,7 @@ tiles differently in a wide box.
 		fit = 'cover',
 		objectTop = false,
 		markup = false,
+		tileAction,
 		empty
 	}: {
 		tiles?: LitTile[] | null;
@@ -61,6 +62,8 @@ tiles differently in a wide box.
 		objectTop?: boolean;
 		/** Render labels and tooltip titles as Arkham markup (chaos-token glyphs). */
 		markup?: boolean;
+		/** What clicking a tile does, undefined for nothing. */
+		tileAction?: (tile: LitTile) => (() => void) | undefined;
 		/** Shown instead of the wall when `tiles` is empty. */
 		empty?: string;
 	} = $props();
@@ -87,67 +90,89 @@ tiles differently in a wide box.
 {#snippet tile(t: LitTile)}
 	{@const label = t.label ?? (t.code ? (cardByCode(t.code)?.name ?? t.code) : t.id)}
 	{@const image = t.image ?? (t.code ? getCardImagePath(t.code, 'square') : '')}
-	<div
-		role="img"
-		aria-label="{label} — {t.detail}"
-		class="flex w-full cursor-default flex-col items-center gap-1"
-		onmouseenter={(e) => tip.show(label, t.detail, e)}
-		onmouseleave={tip.hide}
-	>
-		<div
-			class="bg-primary-200 dark:bg-primary-700 relative aspect-square w-full overflow-hidden rounded {fit ===
-			'contain'
-				? 'p-1.5'
-				: ''} {t.count > 0 ? 'ring-primary-500 ring-2' : ''}"
+	{@const action = tileAction?.(t)}
+	{#if action}
+		<button
+			type="button"
+			aria-haspopup="dialog"
+			aria-label="{label} — {t.detail}"
+			class="flex w-full cursor-pointer flex-col items-center gap-1 hover:brightness-120"
+			onclick={() => {
+				tip.hide();
+				action();
+			}}
+			onmouseenter={(e) => tip.show(label, t.detail, e)}
+			onmouseleave={tip.hide}
 		>
-			{#if image && !failed[t.id]}
-				<img
-					src={image}
-					alt=""
-					onerror={() => (failed = { ...failed, [t.id]: true })}
-					class="h-full w-full {imgFit} {t.count > 0 ? '' : 'opacity-30 grayscale'}"
-				/>
-			{:else}
-				<span
-					class="text-primary-500 dark:text-primary-300 absolute inset-0 flex items-center justify-center px-1 text-center text-[0.65rem] leading-tight font-medium {t.count >
-					0
-						? ''
-						: 'opacity-40'}"
-					>{#if markup}{@html safeMarkup(label)}{:else}{label}{/if}</span
-				>
-			{/if}
-			{#if t.count > 0 && countPosition === 'corner' && showCount}
-				<span class="{COUNT_BADGE} absolute top-0.5 right-0.5">{t.count}</span>
-			{/if}
-			{#if t.cornerCode && !failed[`${t.id}-corner`]}
-				<img
-					src={getCardImagePath(t.cornerCode, 'square')}
-					alt=""
-					onerror={() => (failed = { ...failed, [`${t.id}-corner`]: true })}
-					class="border-primary-100 dark:border-primary-800 absolute right-0.5 bottom-0.5 h-1/3 w-1/3 rounded-sm border object-cover shadow {t.count >
-					0
-						? ''
-						: 'opacity-40 grayscale'}"
-				/>
-			{/if}
+			{@render face(t, label, image)}
+		</button>
+	{:else}
+		<div
+			role="img"
+			aria-label="{label} — {t.detail}"
+			class="flex w-full cursor-default flex-col items-center gap-1"
+			onmouseenter={(e) => tip.show(label, t.detail, e)}
+			onmouseleave={tip.hide}
+		>
+			{@render face(t, label, image)}
 		</div>
-		<!-- A tile without an image already shows its name inside. -->
-		{#if showLabel && image && !failed[t.id]}
+	{/if}
+{/snippet}
+
+{#snippet face(t: LitTile, label: string, image: string)}
+	<div
+		class="bg-primary-200 dark:bg-primary-700 relative aspect-square w-full overflow-hidden rounded {fit ===
+		'contain'
+			? 'p-1.5'
+			: ''} {t.count > 0 ? 'ring-primary-500 ring-2' : ''}"
+	>
+		{#if image && !failed[t.id]}
+			<img
+				src={image}
+				alt=""
+				onerror={() => (failed = { ...failed, [t.id]: true })}
+				class="h-full w-full {imgFit} {t.count > 0 ? '' : 'opacity-30 grayscale'}"
+			/>
+		{:else}
 			<span
-				class="line-clamp-2 w-full text-center text-[0.7rem] leading-tight break-words {t.count > 0
-					? 'text-black dark:text-white'
-					: 'text-primary-400'}"
+				class="text-primary-500 dark:text-primary-300 absolute inset-0 flex items-center justify-center px-1 text-center text-[0.65rem] leading-tight font-medium {t.count >
+				0
+					? ''
+					: 'opacity-40'}"
 				>{#if markup}{@html safeMarkup(label)}{:else}{label}{/if}</span
 			>
 		{/if}
-		{#if countPosition === 'below' && showCount}
-			<span
-				class="text-center text-[0.65rem] tabular-nums {t.count > 0
-					? 'font-semibold text-black dark:text-white'
-					: 'text-primary-400'}">{t.count > 0 ? `×${t.count}` : '—'}</span
-			>
+		{#if t.count > 0 && countPosition === 'corner' && showCount}
+			<span class="{COUNT_BADGE} absolute top-0.5 right-0.5">{t.count}</span>
+		{/if}
+		{#if t.cornerCode && !failed[`${t.id}-corner`]}
+			<img
+				src={getCardImagePath(t.cornerCode, 'square')}
+				alt=""
+				onerror={() => (failed = { ...failed, [`${t.id}-corner`]: true })}
+				class="border-primary-100 dark:border-primary-800 absolute right-0.5 bottom-0.5 h-1/3 w-1/3 rounded-sm border object-cover shadow {t.count >
+				0
+					? ''
+					: 'opacity-40 grayscale'}"
+			/>
 		{/if}
 	</div>
+	<!-- A tile without an image already shows its name inside. -->
+	{#if showLabel && image && !failed[t.id]}
+		<span
+			class="line-clamp-2 w-full text-center text-[0.7rem] leading-tight break-words {t.count > 0
+				? 'text-black dark:text-white'
+				: 'text-primary-400'}"
+			>{#if markup}{@html safeMarkup(label)}{:else}{label}{/if}</span
+		>
+	{/if}
+	{#if countPosition === 'below' && showCount}
+		<span
+			class="text-center text-[0.65rem] tabular-nums {t.count > 0
+				? 'font-semibold text-black dark:text-white'
+				: 'text-primary-400'}">{t.count > 0 ? `×${t.count}` : '—'}</span
+		>
+	{/if}
 {/snippet}
 
 {#if rows && wideRows}

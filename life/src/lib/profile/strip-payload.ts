@@ -51,7 +51,6 @@ function stripDates(payload: ProfilePayload): ProfilePayload {
 		...out,
 		deckHistory: out.deckHistory.map((d) => ({ ...d, id: ids.get(d.id)! })),
 		insightDecks: out.insightDecks.map((d) => (d.id ? { ...d, id: ids.get(d.id) } : d)),
-		deckCareer: { ...out.deckCareer, years: [] },
 		datesStripped: true,
 		settings
 	};
@@ -61,10 +60,9 @@ function stripDates(payload: ProfilePayload): ProfilePayload {
 function stripCountedDecks(payload: ProfilePayload): ProfilePayload {
 	return {
 		...payload,
-		deckHistory: payload.deckHistory.map(({ checks: _, customized: __, access: ___, ...d }) => ({
-			...d,
-			cards: []
-		})),
+		deckHistory: payload.deckHistory.map(
+			({ weaknesses: _, checks: __, customized: ___, access: ____, ...d }) => ({ ...d, cards: [] })
+		),
 		insightDecks: payload.insightDecks.map(({ id: _, ...d }) => d)
 	};
 }

@@ -12,12 +12,15 @@ export interface DecksModalContent {
 }
 
 /** What a card's count opens: the card's name over its decks. */
-export function cardDecksContent(code: string, decks: CountedDecks): DecksModalContent {
+export function cardDecksContent(
+	code: string,
+	decks: CountedDecks,
+	summary: (counted: { count: number }) => string = m.cards_usage_used_in
+): DecksModalContent {
 	const card = cardByCode(code);
-	const count = decks.listed.length + decks.hidden;
 	return {
 		title: card ? cardLabel(card) : code,
-		summary: m.cards_usage_used_in({ count }),
+		summary: summary({ count: decks.listed.length + decks.hidden }),
 		decks
 	};
 }

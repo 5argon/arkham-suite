@@ -1,9 +1,15 @@
-<!-- @component The headline numbers of a set of decks: investigators played, decks, campaigns won (while campaigns show), XP, and the split by class. -->
+<!-- @component The headline numbers of a set of decks (investigators played, decks, XP, upgrades), then by class the investigators played and the decks played. -->
 <script lang="ts">
-	import { winRate } from '$lib/campaign/decks/play-record';
+	import { sharePercent } from '$lib/campaign/decks/card-views';
+	import {
+		playedByClass,
+		playedOf,
+		type RosterEntry
+	} from '$lib/campaign/decks/investigator-views';
 	import type { ClassCareer, DeckSums } from '$lib/profile/profile-types';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import {
+		BarList,
 		SectionLabel,
 		ShareBar,
 		StatNumbers,
@@ -13,24 +19,17 @@
 
 	let {
 		sums,
-		played,
 		roster,
-		classes = null,
-		campaigns
+		classes = null
 	}: {
 		sums: DeckSums;
-		/** Distinct investigators played. */
-		played: number;
 		/** The investigators there are to play. */
-		roster: number;
-		/** The split by class; null on a class's own page. */
+		roster: RosterEntry[];
+		/** The decks of each class; null on a class's own page, which has no split by class. */
 		classes?: ClassCareer[] | null;
-		/** Show what comes from campaign records (wins, endings); off while campaigns are hidden. */
-		campaigns: boolean;
 	} = $props();
 
 	const ctx = getProfileContext();
-	const rate = $derived(winRate(sums.record));
 </script>
 
 {#if sums.decks}
@@ -38,20 +37,8 @@
 		<StatNumbers
 			rows={[
 				[
-					{ value: `${played}/${roster}`, label: m.investigators_career_played() },
+					{ value: `${playedOf(roster)}/${roster.length}`, label: m.investigators_career_played() },
 					{ value: sums.decks, label: m.investigators_career_decks() },
-					...(campaigns
-						? [
-								{
-									value: rate === null ? null : `${rate}%`,
-									label: m.investigators_career_won({
-										wins: sums.record.wins.total,
-										plays: sums.record.plays.total
-									}),
-									tally: sums.record.wins
-								}
-							]
-						: []),
 					{ value: sums.xp, label: m.investigators_career_xp() },
 					{ value: sums.upgrades, label: m.investigators_career_upgrades() }
 				]
@@ -59,9 +46,23 @@
 		/>
 		{#if classes?.length}
 			<div>
-				<SectionLabel variant="heading" align="center"
-					>{m.investigators_career_by_class()}</SectionLabel
-				>
+				<SectionLabel variant="heading">{m.investigators_career_played_by_class()}</SectionLabel>
+				<BarList
+					rows={playedByClass(roster).map((s) => ({
+						id: s.cls,
+						label: m.shared_class({ class: s.cls }),
+						value: s.played,
+						max: s.total,
+						text: `${s.played}/${s.total}`,
+						detail: m.investigators_career_share({ percent: sharePercent(s) }),
+						share: s,
+						tone: s.cls,
+						href: `${ctx.base}/investigators/${s.cls}`
+					}))}
+				/>
+			</div>
+			<div>
+				<SectionLabel variant="heading">{m.investigators_career_decks_by_class()}</SectionLabel>
 				<ShareBar
 					segments={classes.map((c) => ({
 						id: c.cls,

@@ -1,11 +1,8 @@
 /** Widgets that are not tied to one campaign, grouped by the page they belong to. A page's picker
  *  lists them in this order. */
 import * as m from '$lib/paraglide/messages.js';
-import { PLAYER_CLASSES } from '$lib/campaign/decks/card-identity';
 import type { Needs, PaneId } from '../profile-settings';
 import { DECK_PANES, type WidgetConfigOption, type WidgetDef } from '../widget-def';
-
-const className = (cls: string) => m.shared_class({ class: cls });
 
 /** A widget of the Player Cards and Investigators pages reads decks, which Log-only mode hides. */
 const def = (
@@ -945,8 +942,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'deck-records',
 		m.framework_label_deck_records,
 		'playerCards',
-		INVESTIGATOR_PAGES,
-		'investigatorsHome',
+		['investigatorClassDetail'],
+		'investigatorClassDetail',
 		{
 			classLabel: m.framework_label_deck_records_class
 		}
@@ -969,44 +966,12 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'most-played-investigators',
 		m.framework_label_investigator_mains,
 		'playerCards',
-		[...INVESTIGATOR_PAGES, 'home'],
-		'investigatorsHome',
+		['investigatorClassDetail', 'home'],
+		'investigatorClassDetail',
 		{
 			...wide,
 			classLabel: m.framework_label_investigator_mains_class,
 			config: MAINS_COUNT
-		}
-	),
-	// No Neutral variant: too few neutral investigators.
-	...PLAYER_CLASSES.filter((cls) => cls !== 'neutral').map((cls) =>
-		def(
-			`investigatorMains_${cls}`,
-			`most-played-${cls}-investigators`,
-			() => m.framework_label_investigator_mains_class({ cls: className(cls) }),
-			'playerCards',
-			['investigatorsHome', 'home'],
-			'investigatorsHome',
-			{ ...wide, defaultHidden: true, variantClass: cls, config: MAINS_COUNT }
-		)
-	),
-	def(
-		'classAffinity',
-		'class-affinity',
-		m.framework_label_class_affinity,
-		'playerCards',
-		['investigatorsHome', 'home'],
-		'investigatorsHome',
-		wide
-	),
-	def(
-		'investigatorSkills',
-		'favourite-stat-line',
-		m.framework_label_investigator_skills,
-		'playerCards',
-		INVESTIGATOR_PAGES,
-		'investigatorsHome',
-		{
-			classLabel: m.framework_label_investigator_skills_class
 		}
 	),
 	def(
@@ -1026,31 +991,11 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'all-investigators-played',
 		m.framework_label_investigator_table,
 		'playerCards',
-		INVESTIGATOR_PAGES,
-		'investigatorsHome',
+		['investigatorClassDetail'],
+		'investigatorClassDetail',
 		{
 			...wide,
 			classLabel: m.framework_label_investigator_table_class
-		}
-	),
-	def(
-		'investigatorYears',
-		'year-by-year',
-		m.framework_label_investigator_years,
-		'playerCards',
-		['investigatorsHome'],
-		'investigatorsHome',
-		wide
-	),
-	def(
-		'investigatorFates',
-		'killed-and-insane',
-		m.framework_label_investigator_fates,
-		'both',
-		INVESTIGATOR_PAGES,
-		'investigatorsHome',
-		{
-			classLabel: m.framework_label_investigator_fates_class
 		}
 	),
 	def(
@@ -1058,19 +1003,16 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'seen-together',
 		m.framework_label_investigator_partners,
 		'both',
-		['investigatorsHome', 'investigatorDetail'],
-		'investigatorsHome'
+		['investigatorDetail'],
+		'investigatorDetail'
 	),
 	def(
 		'investigatorVersions',
 		'versions-played',
 		m.framework_label_investigator_versions,
 		'playerCards',
-		[...INVESTIGATOR_PAGES, 'investigatorDetail'],
-		'investigatorsHome',
-		{
-			classLabel: m.framework_label_investigator_versions_class
-		}
+		['investigatorDetail'],
+		'investigatorDetail'
 	),
 	def(
 		'investigatorHeader',

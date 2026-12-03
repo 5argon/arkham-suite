@@ -299,17 +299,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('circleUndoneMultiClass'),
 			full('multiClassAccess')
 		],
-		investigatorsHome: [
-			full('investigatorCareer'),
-			full('classAffinity'),
-			full('investigatorMains'),
-			full('investigatorUsage'),
-			full('investigatorTable'),
-			full('investigatorYears'),
-			split('investigatorSkills', 'deckRecords'),
-			split('investigatorFates', 'investigatorPartners'),
-			full('investigatorVersions')
-		],
+		investigatorsHome: [full('investigatorCareer'), full('investigatorUsage')],
 		investigatorClassDetail: [
 			full('investigatorMains'),
 			full('investigatorUsage'),

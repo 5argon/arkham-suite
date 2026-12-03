@@ -14,8 +14,6 @@ export interface WidgetDef {
 	label: () => string;
 	/** Label on a class page, e.g. "Guardian Permanent Cards". */
 	classLabel?: (a: { cls: string }) => string;
-	/** A per-class variant's fixed class (the `_guardian` in `favoriteCard_guardian`). */
-	variantClass?: string;
 	/** Panes the picker offers it on. */
 	panes: PaneId[];
 	primaryPane: PaneId;

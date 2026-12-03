@@ -174,14 +174,6 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		expect(s.ownedProducts).toEqual(['dwlc', 'rtnotz']);
 	});
 
-	it('default-hidden per-class variants are offered by the picker but not placed by default', () => {
-		const offered = sharedWidgetsForPane('investigatorsHome').map((w) => w.id);
-		expect(offered).toContain('investigatorMains_guardian');
-		expect(placed(freshDefaultPanes().investigatorsHome)).not.toContain(
-			'investigatorMains_guardian'
-		);
-	});
-
 	it('a format 4 doc keeps its campaign pages and takes the new deck pages', () => {
 		const v4 = JSON.stringify({
 			v: 4,
@@ -278,13 +270,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 			expect(cardsHomeOffered).toContain(id);
 		}
 		const classOffered = sharedWidgetsForPane('cardClassDetail').map((w) => w.id);
-		for (const id of [
-			...keywordsOffered,
-			'skillCards',
-			'level5Cards',
-			'specialistCards',
-			'classAffinity'
-		])
+		for (const id of [...keywordsOffered, 'skillCards', 'level5Cards', 'specialistCards'])
 			expect(classOffered).not.toContain(id);
 	});
 
@@ -341,7 +327,7 @@ describe('what the profile shows', () => {
 		expect(row(false, true)).toEqual([true, false, false, true]);
 		expect(row(true, true)).toEqual([false, false, false, false]);
 		expect(isHiddenWidget('rewardsUnlocked', set(true, false))).toBe(true);
-		expect(isHiddenWidget('investigatorFates', set(true, false))).toBe(true);
+		expect(isHiddenWidget('investigatorPartners', set(true, false))).toBe(true);
 		expect(isHiddenWidget('investigatorUsage', set(true, false))).toBe(false);
 		expect(isHiddenWidget('investigatorUsage', set(false, true))).toBe(true);
 	});

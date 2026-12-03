@@ -12,7 +12,6 @@
 		href = null,
 		size = 'h-12 w-12',
 		badge = null,
-		marked = false,
 		title
 	}: {
 		code: string;
@@ -21,8 +20,6 @@
 		size?: string;
 		/** A count in the corner. */
 		badge?: number | string | null;
-		/** A dot in the corner, e.g. a first appearance. */
-		marked?: boolean;
 		/** Native tooltip; defaults to the investigator's name. */
 		title?: string;
 	} = $props();
@@ -49,13 +46,6 @@
 			>
 				<ProductIcon product={Product.ParallelInvestigators} />
 			</span>
-		{/if}
-		{#if marked}
-			<span
-				class="bg-secondary-500 absolute top-0.5 {parallel
-					? 'left-0.5'
-					: 'right-0.5'} h-2 w-2 rounded-full ring-1 ring-white dark:ring-black"
-			></span>
 		{/if}
 		{#if badge != null}
 			<span

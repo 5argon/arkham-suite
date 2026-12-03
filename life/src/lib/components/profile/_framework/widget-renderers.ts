@@ -47,7 +47,7 @@ export const UNRENDERED_WIDGETS = WIDGET_CATALOGUE.filter((w) => !WIDGET_RENDERE
 
 /** The frame title when the renderer has none: the catalogue label, with the class on a class page. */
 export function defaultWidgetTitle(def: WidgetDef, classFilter: string | null): string {
-	if (classFilter && def.classLabel && !def.variantClass)
+	if (classFilter && def.classLabel)
 		return def.classLabel({ cls: m.shared_class({ class: classFilter }) });
 	return def.label();
 }

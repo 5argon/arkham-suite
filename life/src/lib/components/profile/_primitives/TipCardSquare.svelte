@@ -8,7 +8,6 @@
 		card,
 		tip,
 		detail,
-		count,
 		greyedOut = false,
 		small = false,
 		onclick
@@ -18,7 +17,6 @@
 		tip: HoverTipState;
 		/** Under the card line on hover. */
 		detail?: string;
-		count?: number;
 		greyedOut?: boolean;
 		small?: boolean;
 		onclick?: () => void;
@@ -37,7 +35,7 @@
 		onmouseenter={(e) => tip.showCard(card, e, detail)}
 		onmouseleave={tip.hide}
 	>
-		<CardSquare {card} {count} {greyedOut} {small} />
+		<CardSquare {card} {greyedOut} {small} />
 	</button>
 {:else}
 	<span
@@ -47,6 +45,6 @@
 		onmouseenter={(e) => tip.showCard(card, e, detail)}
 		onmouseleave={tip.hide}
 	>
-		<CardSquare {card} {count} {greyedOut} {small} />
+		<CardSquare {card} {greyedOut} {small} />
 	</span>
 {/if}

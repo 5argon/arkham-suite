@@ -1,8 +1,9 @@
-<!-- @component Every basic weakness there is to draw as a card square, lit with the times it was drawn: by chapter, then by product. Each square hovers to its card line and who drew it. -->
+<!-- @component Every basic weakness there is to draw as a card square, lit with the times it was drawn: by chapter, then by product. Each square hovers to its card line and who drew it, and clicking a lit one opens the decks. -->
 <script lang="ts">
 	import { ProductIcon } from '@5argon/arkham-icon';
-	import type { Product } from '@5argon/arkham-kohaku';
+	import type { CardCode, Product } from '@5argon/arkham-kohaku';
 	import type { weaknessChapters } from '$lib/campaign/decks/card-views';
+	import type { CountedDecks } from '$lib/campaign/decks/deck-views';
 	import {
 		chapterLabel,
 		isSingleProduct,
@@ -10,13 +11,30 @@
 	} from '$lib/campaign/decks/product-groups';
 	import {
 		CardSquares,
+		DecksModal,
+		DecksModalState,
 		PANEL,
 		SectionLabel,
-		WidgetEmpty
+		WidgetEmpty,
+		cardDecksContent,
+		type CardSquareItem
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	let { chapters }: { chapters: ReturnType<typeof weaknessChapters> } = $props();
+	let {
+		chapters,
+		decksDrawing
+	}: {
+		chapters: ReturnType<typeof weaknessChapters>;
+		/** The decks behind a weakness's count. */
+		decksDrawing: (code: CardCode) => CountedDecks;
+	} = $props();
+
+	const modal = new DecksModalState();
+	const openDecks = ({ code, count }: CardSquareItem) =>
+		count && modal.available
+			? () => modal.open(cardDecksContent(code, decksDrawing(code), m.cards_weakness_drawn_by))
+			: undefined;
 </script>
 
 {#if chapters.length}
@@ -40,13 +58,14 @@
 									>{g.drawn}/{g.items.length}</span
 								>
 							</p>
-							<CardSquares items={g.items} />
+							<CardSquares items={g.items} action={openDecks} />
 						</div>
 					{/each}
 				</div>
 			</section>
 		{/each}
 	</div>
+	<DecksModal {modal} />
 {:else}
 	<WidgetEmpty>{m.cards_weaknesses_none_owned()}</WidgetEmpty>
 {/if}

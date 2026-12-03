@@ -1,6 +1,5 @@
-<!-- @component Investigators one per row: portrait, name linking to their page, an optional caption, and a trailing figure or cell. -->
+<!-- @component Investigators one per row: portrait, name linking to their page, an optional caption, and a trailing figure. -->
 <script lang="ts" generics="T extends { code: string }">
-	import type { Snippet } from 'svelte';
 	import { cardByCode } from '$lib/card-data';
 	import { investigatorName } from '$lib/campaign/decks/card-identity';
 	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
@@ -14,7 +13,6 @@
 		items,
 		caption,
 		figure,
-		trailing,
 		empty
 	}: {
 		items: T[];
@@ -22,8 +20,6 @@
 		caption?: (item: T) => string;
 		/** A trailing figure: "3 campaigns". */
 		figure?: (item: T) => string;
-		/** A trailing cell, instead of `figure`. */
-		trailing?: Snippet<[T]>;
 		/** Shown when there are no rows. */
 		empty?: string;
 	} = $props();
@@ -50,9 +46,7 @@
 						<p class="text-primary-500 truncate text-xs">{caption(item)}</p>
 					{/if}
 				</div>
-				{#if trailing}
-					<div class="shrink-0 text-right text-sm tabular-nums">{@render trailing(item)}</div>
-				{:else if figure}
+				{#if figure}
 					<div class="{COUNT_MUTED} shrink-0 text-right text-sm font-semibold tabular-nums">
 						{figure(item)}
 					</div>
