@@ -290,6 +290,7 @@ export function ahdbCardToCard(ahdbCard: AhdbCard): Card {
         name: ahdbDeckOption.name,
         id: ahdbDeckOption.id,
         optionSelect: ahdbDeckOption.option_select?.map((opt, index) => convertDeckOptions(opt)),
+        ignoreMatch: ahdbDeckOption.ignore_match,
         uses: ahdbDeckOption.uses,
         size: ahdbDeckOption.size,
         type: ahdbDeckOption.type?.map((type) => utility.ahdb.typeToCardType(type)),

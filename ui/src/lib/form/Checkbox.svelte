@@ -10,6 +10,8 @@
 		checked: boolean;
 		onChange?: () => void;
 		icon?: FaIconType;
+		/** Any other icon in the same place. */
+		mark?: Snippet;
 		/**
 		 * The label remains required for accessibility, but can be visually hidden.
 		 */
@@ -29,6 +31,7 @@
 		checked = $bindable(),
 		onChange,
 		icon,
+		mark,
 		hideLabel = false,
 		small = false,
 		helpMd,
@@ -62,6 +65,7 @@
 	{#if icon}
 		<FaIcon duotone {icon} />
 	{/if}
+	{@render mark?.()}
 	{#if hideLabel}
 		<span class="sr-only">{label}</span>
 	{:else}
