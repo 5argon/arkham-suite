@@ -9,6 +9,8 @@ one at a time or a whole play group.
 	import * as m from '$lib/paraglide/messages.js';
 	import { cardByCode } from '$lib/card-data';
 	import ListRow from '$lib/components/ListRow.svelte';
+	import SubjectName from '$lib/components/SubjectName.svelte';
+	import SubjectNames from '$lib/components/SubjectNames.svelte';
 	import PickButton from '$lib/components/PickButton.svelte';
 	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
 	import { databaseStore } from '$lib/database/database.svelte';
@@ -116,7 +118,7 @@ one at a time or a whole play group.
 	{#if playGroups.length > 0}
 		<Button
 			label={m.archive_add_play_group()}
-			icon={FaIconType.Add}
+			icon={FaIconType.PlayGroup}
 			onClick={() => (addPlayGroupOpen = true)}
 		/>
 	{/if}
@@ -131,20 +133,14 @@ one at a time or a whole play group.
 	<div class="flex flex-col gap-2 py-2">
 		{#each playGroups as group (group.uid)}
 			<PickButton class="flex flex-col gap-2" onclick={() => addPlayGroup(group.memberUids)}>
-				<span class="text-primary-900 dark:text-primary-100 text-sm font-semibold"
-					>{group.name}</span
-				>
-				<div class="flex flex-wrap items-center gap-2">
-					{#each group.memberUids as memberUid (memberUid)}
-						{@const member = doc && findPlayer(doc, memberUid)}
-						{#if member}
-							<UserDisplay
-								username={member.name}
-								card={cardByCode(member.iconCardCode) ?? null}
-								size="sm"
-							/>
-						{/if}
-					{/each}
+				<SubjectName subject={{ kind: 'group', name: group.name, iconCardCode: null }} />
+				<div class="pl-9.5">
+					<SubjectNames
+						subjects={group.memberUids.flatMap((uid) => {
+							const member = doc && findPlayer(doc, uid);
+							return member ? [{ ...member, kind: 'player' as const }] : [];
+						})}
+					/>
 				</div>
 			</PickButton>
 		{/each}

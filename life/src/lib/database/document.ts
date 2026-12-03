@@ -63,6 +63,9 @@ export interface LocalPlayer {
 	/** A sub-player marked as frequent: listed before the others everywhere, and the only ones
 	 *  shown in Other Players until the rest are asked for. Never set on the owner. */
 	starred?: true;
+	/** The players and play groups whose profiles go along in this one's; read it through
+	 *  `subProfileUids`. A play group has none. */
+	subProfiles?: string[];
 }
 
 /** A named group of roster members with its own combined profile; never recorded onto a campaign. */
@@ -403,6 +406,7 @@ export function removePlayer(doc: DatabaseDocument, uid: string): void {
 	for (const c of bakeFromRoster(allRecords(doc), new Map([[uid, member]]))) c.updatedAt = ts;
 	doc.players = doc.players.filter((p) => p.uid !== uid);
 	for (const g of doc.playGroups) g.memberUids = g.memberUids.filter((m) => m !== uid);
+	dropSubProfile(doc, uid);
 	doc.freeDecks = doc.freeDecks.filter((d) => d.ownerUid !== uid);
 	doc.updatedAt = ts;
 }
@@ -448,7 +452,48 @@ export function updatePlayGroup(
 export function removePlayGroup(doc: DatabaseDocument, uid: string): void {
 	const before = doc.playGroups.length;
 	doc.playGroups = doc.playGroups.filter((g) => g.uid !== uid);
-	if (doc.playGroups.length !== before) touch(doc);
+	if (doc.playGroups.length === before) return;
+	dropSubProfile(doc, uid);
+	touch(doc);
+}
+
+// ─── Sub-profiles ────────────────────────────────────────────────────────────
+
+/** The uids of everyone whose profile can go along in a player's: the play groups, then the other
+ *  players. */
+export function subProfileChoices(doc: DatabaseDocument, uid: string): string[] {
+	return [
+		...doc.playGroups.map((g) => g.uid),
+		...allPlayers(doc).flatMap((p) => (p.uid === uid ? [] : [p.uid]))
+	];
+}
+
+/** The sub-profiles of a player, in the order they were offered; a play group has none. */
+export function subProfileUids(doc: DatabaseDocument, uid: string): string[] {
+	const picked = findPlayer(doc, uid)?.subProfiles ?? [];
+	return subProfileChoices(doc, uid).filter((u) => picked.includes(u));
+}
+
+export function setSubProfiles(
+	doc: DatabaseDocument,
+	uid: string,
+	subProfiles: readonly string[]
+): void {
+	const player = findPlayer(doc, uid);
+	if (!player) return;
+	const picked = subProfileChoices(doc, uid).filter((u) => subProfiles.includes(u));
+	if (picked.length) player.subProfiles = picked;
+	else delete player.subProfiles;
+	touch(doc);
+}
+
+/** Someone removed is nobody's sub-profile any more. */
+function dropSubProfile(doc: DatabaseDocument, uid: string): void {
+	for (const p of allPlayers(doc)) {
+		if (!p.subProfiles?.includes(uid)) continue;
+		p.subProfiles = p.subProfiles.filter((u) => u !== uid);
+		if (!p.subProfiles.length) delete p.subProfiles;
+	}
 }
 
 // ─── Records (campaigns and standalones) ─────────────────────────────────────

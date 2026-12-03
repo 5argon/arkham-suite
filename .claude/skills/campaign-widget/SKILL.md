@@ -244,6 +244,12 @@ These pages read decks, not logs. Their data is the deck career:
 - A decklist is optional: a deck recorded with only its investigator still counts as a deck. Widgets
   that read lists say how many lists they read and show `decks_no_lists` when there are none.
 
+### Sub-profiles
+
+A player's profile can be switched to its sub-profiles' without leaving the page, so a widget lives on
+while its payload changes to another profile's. That keeps what the viewer picked (grouping, filters).
+Never start a `$state` from the payload: it would go on showing the profile before. Derive it.
+
 ## The player's own names and dates
 
 A campaign's title and a deck's name can be stripped from a profile (`stripPayload`, always in the file

@@ -49,6 +49,12 @@
 	"players_group_no_roster": "No players to add yet.",
 	"players_group_remove_title": "Remove play group",
 	"players_group_remove_confirm": "Remove the play group {name}? The players in it are not affected — only the group is deleted. This can't be undone from here.",
+	"players_sub_profiles": "Sub-profiles",
+	"players_sub_profiles_help": "A player's profile can host sub-profiles of play groups and other players. Compiling it includes them in the same .ahlifepro, and its pages get a switch between them.",
+	"players_sub_profiles_title": "Sub-profiles of {name}",
+	"players_sub_profiles_description": "The profiles picked here are included when you compile the profile of {name}.",
+	"players_sub_profiles_players": "Players",
+	"players_sub_profiles_empty": "No play groups or other players to pick from yet.",
 	"players_icon_label": "Player Icon",
 	"players_icon_randomize": "Randomize",
 	"players_icon_random": "Random icon"

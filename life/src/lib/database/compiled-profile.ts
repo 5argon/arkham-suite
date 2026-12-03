@@ -9,7 +9,7 @@ import { DatabaseError } from './errors';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
 
 /** Bumped on every breaking change to the file's shape; see compiled-profile-versions.md. */
-export const COMPILED_PROFILE_VERSION = 78;
+export const COMPILED_PROFILE_VERSION = 79;
 
 /** The oldest format whose blob shapes the current widgets read. */
 const MIN_COMPILED_PROFILE_VERSION = 78;
@@ -65,24 +65,44 @@ export interface CompiledProfileFile {
 	exportedAt: string;
 	subject: ProfileSubject;
 	profile: CompiledProfile;
+	/** The profiles that go along with a player's, each a whole file of its own that has none. Only a
+	 *  player's file has any, and never one of the same subject. */
+	subProfiles?: CompiledProfileFile[];
 }
 
 export function makeCompiledProfileFile(
 	subject: ProfileSubject,
 	payload: ProfilePayload,
-	exportedAt: string
+	exportedAt: string,
+	subProfiles: ProfilePayload[] = []
 ): CompiledProfileFile {
 	return {
 		kind: 'arkham-life-compiled-profile',
 		v: COMPILED_PROFILE_VERSION,
 		exportedAt,
 		subject,
-		profile: stripCompiledProfile(stripPayload(payload, payload.settings))
+		profile: stripCompiledProfile(stripPayload(payload, payload.settings)),
+		...(subProfiles.length
+			? { subProfiles: subProfiles.map((p) => makeCompiledProfileFile(p.subject, p, exportedAt)) }
+			: {})
 	};
 }
 
-/** Validate the envelope and version; the profile body is trusted to match its version. */
+/** Validate the envelopes and versions; the profile bodies are trusted to match their version. A
+ *  sub-profile loses any of its own, and only the first of a subject stays. */
 export function parseCompiledProfileFile(value: unknown): CompiledProfileFile {
+	const { subProfiles, ...file } = parseEnvelope(value);
+	const seen = new Set([file.subject.uid]);
+	const subs = (Array.isArray(subProfiles) ? subProfiles : []).flatMap((nested) => {
+		const { subProfiles: _, ...sub } = parseEnvelope(nested);
+		if (seen.has(sub.subject.uid)) return [];
+		seen.add(sub.subject.uid);
+		return [sub];
+	});
+	return subs.length ? { ...file, subProfiles: subs } : file;
+}
+
+function parseEnvelope(value: unknown): CompiledProfileFile {
 	const v = value as Record<string, unknown> | null;
 	if (
 		typeof v !== 'object' ||
@@ -99,6 +119,9 @@ export function parseCompiledProfileFile(value: unknown): CompiledProfileFile {
 	}
 	if (v.v < MIN_COMPILED_PROFILE_VERSION) {
 		throw new DatabaseError('profile-too-old', { found: v.v });
+	}
+	if (typeof (v.subject as Partial<ProfileSubject> | undefined)?.uid !== 'string') {
+		throw new DatabaseError('profile-unrecognized');
 	}
 	return value as CompiledProfileFile;
 }

@@ -27,6 +27,9 @@ import {
 	resolveParticipant,
 	rosterTier,
 	setPlayerStarred,
+	setSubProfiles,
+	subProfileChoices,
+	subProfileUids,
 	setRecordLinkedLogs,
 	setRecordLogs,
 	setManualAchievement,
@@ -532,5 +535,43 @@ describe('play groups', () => {
 		expect(taken.has(g.uid)).toBe(true);
 		const fresh = generateUniqueUid(doc);
 		expect(taken.has(fresh)).toBe(false);
+	});
+});
+
+describe('sub-profiles', () => {
+	const setup = () => {
+		const doc = createEmptyDatabase({ name: 'Owner' });
+		const bob = addPlayer(doc, { name: 'Bob' });
+		const crew = createPlayGroup(doc, { name: 'Crew', memberUids: [doc.owner.uid, bob.uid] });
+		return { doc, owner: doc.owner.uid, bob: bob.uid, crew: crew.uid };
+	};
+
+	it('offers a player the play groups, then everyone else', () => {
+		const { doc, owner, bob, crew } = setup();
+		expect(subProfileChoices(doc, owner)).toEqual([crew, bob]);
+		expect(subProfileChoices(doc, bob)).toEqual([crew, owner]);
+	});
+
+	it('keeps those offered, in their order, and forgets an empty pick', () => {
+		const { doc, owner, bob, crew } = setup();
+		setSubProfiles(doc, owner, [bob, owner, 'nobody', crew]);
+		expect(subProfileUids(doc, owner)).toEqual([crew, bob]);
+		setSubProfiles(doc, owner, []);
+		expect(doc.owner).not.toHaveProperty('subProfiles');
+	});
+
+	it('a play group has none', () => {
+		const { doc, bob, crew } = setup();
+		setSubProfiles(doc, crew, [bob]);
+		expect(subProfileUids(doc, crew)).toEqual([]);
+	});
+
+	it("someone removed is nobody's any more", () => {
+		const { doc, owner, bob, crew } = setup();
+		setSubProfiles(doc, owner, [crew, bob]);
+		removePlayGroup(doc, crew);
+		expect(doc.owner.subProfiles).toEqual([bob]);
+		removePlayer(doc, bob);
+		expect(doc.owner).not.toHaveProperty('subProfiles');
 	});
 });

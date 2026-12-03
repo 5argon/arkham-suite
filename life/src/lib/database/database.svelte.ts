@@ -9,6 +9,7 @@ import {
 	resolveProfileSettings,
 	type DifficultyTier
 } from '$lib/campaign/profile/profile-settings';
+import { parseProfileHandle, profileHandle } from '$lib/profile/profile-handle';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
 
 import { importCampaignShare } from './campaign-share';
@@ -68,7 +69,8 @@ export class DatabaseStore {
 	#dirty = false;
 	/** The stored value that failed to load, kept so it can be saved out before starting over. */
 	#unreadable: unknown = null;
-	/** Hydrated loaded profiles by uid; null memoizes a file that failed to hydrate. */
+	/** Hydrated loaded profiles and sub-profiles by handle; null memoizes one that failed to
+	 *  hydrate. */
 	#hydratedLoaded = new Map<string, ProfilePayload | null>();
 
 	doc = $state<DatabaseDocument | null>(null);
@@ -212,50 +214,79 @@ export class DatabaseStore {
 
 	/** One person's or group's compiled profile. The account aggregate is never exported. */
 	async exportCompiledProfileFor(subjectUid: string, format: 'gzip' | 'json'): Promise<void> {
-		if (subjectUid === ACCOUNT_SUBJECT) return;
+		const file = this.compileProfile(subjectUid);
+		if (file) await saveCompiledProfile(file, format);
+	}
+
+	/** The compiled profile of one person or group with their sub-profiles; null for the account. */
+	compileProfile(subjectUid: string): CompiledProfileFile | null {
+		if (subjectUid === ACCOUNT_SUBJECT) return null;
 		const payload = this.getProfilePayload(subjectUid);
-		if (!payload) return;
-		const file = makeCompiledProfileFile(payload.subject, payload, new Date().toISOString());
-		await saveCompiledProfile(file, format);
+		if (!payload) return null;
+		const subProfiles = this.profileSubjects(subjectUid)
+			.slice(1)
+			.flatMap((s) => this.getProfilePayload(s.uid) ?? []);
+		return makeCompiledProfileFile(payload.subject, payload, new Date().toISOString(), subProfiles);
 	}
 
 	// ─── Loaded compiled profiles ────────────────────────────────────────────
 
-	loadedSubjects(): { subject: ProfileSubject; exportedAt: string }[] {
+	loadedSubjects(): {
+		subject: ProfileSubject;
+		subProfiles: ProfileSubject[];
+		exportedAt: string;
+	}[] {
 		return (this.doc?.loadedProfiles ?? []).map((f) => ({
 			subject: f.subject,
+			subProfiles: (f.subProfiles ?? []).map((sub) => sub.subject),
 			exportedAt: f.exportedAt
 		}));
 	}
 
+	/** Who a loaded profile is about, then its sub-profiles; empty when it is not loaded. */
+	loadedProfileSubjects(uid: string): ProfileSubject[] {
+		const file = this.doc && ops.findLoadedProfile(this.doc, uid);
+		return file ? [file.subject, ...(file.subProfiles ?? []).map((sub) => sub.subject)] : [];
+	}
+
 	/** Keep an opened `.ahlifepro`, replacing any earlier file for the same subject. */
 	loadCompiledProfile(file: CompiledProfileFile): void {
-		this.#hydratedLoaded.delete(file.subject.uid);
+		this.#forgetHydrated(file.subject.uid);
 		this.#mutate((d) => ops.addLoadedProfile(d, file));
 	}
 
 	removeLoadedProfile(uid: string): void {
-		this.#hydratedLoaded.delete(uid);
+		this.#forgetHydrated(uid);
 		this.#mutate((d) => ops.removeLoadedProfile(d, uid));
 	}
 
+	/** Drop a loaded profile's hydrated payload and those of its sub-profiles. */
+	#forgetHydrated(uid: string): void {
+		for (const handle of this.#hydratedLoaded.keys())
+			if (parseProfileHandle(handle).main === uid) this.#hydratedLoaded.delete(handle);
+	}
+
 	/**
-	 * A loaded profile's payload, hydrated from the stored file. Null when `uid` is not loaded or
-	 * the file fails to hydrate. Never writes reactive state, so it is safe from a `$derived`.
+	 * A loaded profile's payload, or one of its sub-profiles', hydrated from the stored file. Null
+	 * when it is not loaded or fails to hydrate. Never writes reactive state, so it is safe from a
+	 * `$derived`.
 	 */
-	getLoadedProfilePayload(uid: string): ProfilePayload | null {
-		const file = this.doc && ops.findLoadedProfile(this.doc, uid);
+	getLoadedProfilePayload(uid: string, sub: string | null = null): ProfilePayload | null {
+		const main = this.doc && ops.findLoadedProfile(this.doc, uid);
+		const file =
+			sub === null ? main : main?.subProfiles?.find((nested) => nested.subject.uid === sub);
 		if (!file) return null;
-		if (!this.#hydratedLoaded.has(uid)) {
+		const handle = profileHandle(uid, sub);
+		if (!this.#hydratedLoaded.has(handle)) {
 			let payload: ProfilePayload | null = null;
 			try {
 				payload = hydrateCompiledProfile(file);
 			} catch (e) {
-				console.error(`Loaded profile ${uid} could not be hydrated`, e);
+				console.error(`Loaded profile ${handle} could not be hydrated`, e);
 			}
-			this.#hydratedLoaded.set(uid, payload);
+			this.#hydratedLoaded.set(handle, payload);
 		}
-		return this.#hydratedLoaded.get(uid) ?? null;
+		return this.#hydratedLoaded.get(handle) ?? null;
 	}
 
 	/** Save a kept `.ahlifepro` verbatim. */
@@ -287,6 +318,9 @@ export class DatabaseStore {
 	}
 	setPlayerStarred(uid: string, starred: boolean): void {
 		this.#mutate((d) => ops.setPlayerStarred(d, uid, starred));
+	}
+	setSubProfiles(uid: string, subProfiles: readonly string[]): void {
+		this.#mutate((d) => ops.setSubProfiles(d, uid, subProfiles));
 	}
 	removePlayer(uid: string): void {
 		this.#mutate((d) => ops.removePlayer(d, uid));
@@ -507,6 +541,16 @@ export class DatabaseStore {
 		} finally {
 			this.profileStatus = 'idle';
 		}
+	}
+
+	/** Who a profile of this database is about, then its sub-profiles; empty for a uid that is no
+	 *  one's. */
+	profileSubjects(uid: string): ProfileSubject[] {
+		const doc = this.doc;
+		if (!doc) return [];
+		return [uid, ...ops.subProfileUids(doc, uid)]
+			.map((u) => buildSubjectIdentity(doc, u))
+			.filter((s) => s.kind !== 'unknown');
 	}
 
 	/**

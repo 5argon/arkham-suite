@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { parseCompiledProfileFile } from './compiled-profile';
 import { DatabaseStore } from './database.svelte';
 import { DATABASE_FORMAT_VERSION, createEmptyDatabase, type DatabaseDocument } from './document';
 import type { PersistenceAdapter } from './persistence';
@@ -88,5 +89,33 @@ describe('change counting', () => {
 
 		await store.persistNow();
 		expect(saveStatus.changes).toBe(1);
+	});
+});
+
+describe('sub-profiles', () => {
+	it('go along in a compiled profile and are read back beside it', async () => {
+		const store = new DatabaseStore();
+		await store.init(fakeAdapter(null));
+		await store.createNew({ name: 'Owner' });
+		const owner = store.doc!.owner.uid;
+		const bob = store.addPlayer({ name: 'Bob' })!;
+		const crew = store.createPlayGroup({ name: 'Crew', memberUids: [owner, bob.uid] })!;
+		store.setSubProfiles(owner, [crew.uid]);
+		expect(store.profileSubjects(owner).map((s) => s.name)).toEqual(['Owner', 'Crew']);
+		expect(store.profileSubjects(crew.uid).map((s) => s.name)).toEqual(['Crew']);
+		expect(store.profileSubjects('nobody')).toEqual([]);
+
+		const file = store.compileProfile(owner)!;
+		store.loadCompiledProfile(parseCompiledProfileFile(JSON.parse(JSON.stringify(file))));
+		expect(store.loadedSubjects()[0].subProfiles.map((s) => s.name)).toEqual(['Crew']);
+		expect(store.loadedProfileSubjects(owner).map((s) => s.name)).toEqual(['Owner', 'Crew']);
+		expect(store.getLoadedProfilePayload(owner)?.subject.name).toBe('Owner');
+		expect(store.getLoadedProfilePayload(owner, crew.uid)?.subject.members).toHaveLength(2);
+		expect(store.getLoadedProfilePayload(owner, bob.uid)).toBeNull();
+
+		// A newer file without it takes its sub-profile away.
+		store.setSubProfiles(owner, []);
+		store.loadCompiledProfile(parseCompiledProfileFile(store.compileProfile(owner)));
+		expect(store.getLoadedProfilePayload(owner, crew.uid)).toBeNull();
 	});
 });

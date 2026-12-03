@@ -64,8 +64,8 @@ class Preloader {
 		if (databaseStore.hasDatabase) warm();
 	}
 
-	/** Warm a profile's subtree under `base` (`/p/<scope>/<uid>`). A loaded profile is also hydrated,
-	 *  which the store keeps; a private one is assembled by its page from the store's cache. */
+	/** Warm a profile's subtree under `base` (`/p/<scope>/<handle>`). A loaded profile and its
+	 *  sub-profiles are also hydrated, which the store keeps; a private one is assembled by its page from the store's cache. */
 	warmProfile(uid: string, base: string, scope: 'private' | 'loaded' = 'private'): void {
 		void this.#withDatabase(() => this.#warmProfile(uid, base, scope));
 	}
@@ -85,7 +85,13 @@ class Preloader {
 		if (firstCampaign) hrefs.push(`${base}/campaigns/${firstCampaign}`);
 
 		const hydrate =
-			scope === 'loaded' ? () => void databaseStore.getLoadedProfilePayload(uid) : undefined;
+			scope === 'loaded'
+				? () => {
+						const [, ...subs] = databaseStore.loadedProfileSubjects(uid);
+						databaseStore.getLoadedProfilePayload(uid);
+						for (const sub of subs) databaseStore.getLoadedProfilePayload(uid, sub.uid);
+					}
+				: undefined;
 		this.#warm(`profile:${scope}:${uid}`, hrefs, hydrate);
 	}
 

@@ -16,13 +16,21 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import { cardByCode, randomPlayerCard } from '$lib/card-data';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import { allPlayers, freeDecksOf, otherPlayers, type LocalPlayer } from '$lib/database/document';
+	import {
+		allPlayers,
+		freeDecksOf,
+		otherPlayers,
+		subProfileUids,
+		type LocalPlayer
+	} from '$lib/database/document';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
-	import ListRow from '$lib/components/ListRow.svelte';
 	import StarredPlayerList from '$lib/components/StarredPlayerList.svelte';
 	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import PlayerIdentityForm from '$lib/components/PlayerIdentityForm.svelte';
+	import SubProfiles from '$lib/components/profiles/SubProfiles.svelte';
+	import SubjectRow from '$lib/components/profiles/SubjectRow.svelte';
 	import PlayGroupModal, { type PlayGroupDraft } from './PlayGroupModal.svelte';
+	import SubProfilesModal, { type SubProfilesDraft } from './SubProfilesModal.svelte';
 
 	const toast = getToastContext();
 
@@ -30,7 +38,6 @@
 	const subPlayers = $derived(databaseStore.doc ? otherPlayers(databaseStore.doc) : []);
 	const roster = $derived(databaseStore.doc ? allPlayers(databaseStore.doc) : []);
 	const playGroups = $derived(databaseStore.doc?.playGroups ?? []);
-	const memberName = (uid: string) => roster.find((p) => p.uid === uid)?.name ?? uid;
 
 	async function copyUid(uid: string) {
 		try {
@@ -63,7 +70,14 @@
 	let showAllPlayers = $state(false);
 	let removeTarget = $state<LocalPlayer | null>(null);
 	let groupDraft = $state<PlayGroupDraft | null>(null);
+	let subProfilesDraft = $state<SubProfilesDraft | null>(null);
 	let removeGroupTarget = $state<{ uid: string; name: string } | null>(null);
+
+	const ownerSubProfiles = $derived(owner ? databaseStore.profileSubjects(owner.uid).slice(1) : []);
+	const editSubProfiles = ({ uid, name }: LocalPlayer) => {
+		if (databaseStore.doc)
+			subProfilesDraft = { uid, name, picked: subProfileUids(databaseStore.doc, uid) };
+	};
 
 	function submitGroup({ uid, name, memberUids }: PlayGroupDraft) {
 		if (uid) databaseStore.updatePlayGroup(uid, { name, memberUids });
@@ -76,8 +90,14 @@
 	<title>{m.players_page_title()}</title>
 </svelte:head>
 
-{#snippet rowActions(uid: string, onEdit: () => void, onRemove?: () => void, starred?: boolean)}
-	<div class="ml-auto flex gap-1">
+{#snippet rowActions(
+	uid: string,
+	onEdit: () => void,
+	onRemove?: () => void,
+	starred?: boolean,
+	onSubProfiles?: () => void
+)}
+	<div class="flex gap-1">
 		{#if starred !== undefined}
 			<Button
 				label={starred ? m.players_unstar() : m.players_star()}
@@ -99,6 +119,14 @@
 			hideLabel
 			onClick={() => copyUid(uid)}
 		/>
+		{#if onSubProfiles}
+			<Button
+				label={m.players_sub_profiles()}
+				icon={FaIconType.Swap}
+				hideLabel
+				onClick={onSubProfiles}
+			/>
+		{/if}
 		<Button label={m.players_edit()} icon={FaIconType.Edit} hideLabel onClick={onEdit} />
 		{#if onRemove}
 			<Button
@@ -131,7 +159,7 @@
 						>
 						<span class="font-mono text-lg text-black dark:text-white">{owner.uid}</span>
 					</div>
-					<div class="ml-auto flex gap-2">
+					<div class="ml-auto flex flex-wrap gap-2">
 						<Button
 							label={m.players_view_profile()}
 							icon={FaIconType.ExternalLink}
@@ -143,14 +171,23 @@
 							onClick={() => copyUid(owner.uid)}
 						/>
 						<Button
+							label={m.players_sub_profiles()}
+							icon={FaIconType.Swap}
+							onClick={() => editSubProfiles(owner)}
+						/>
+						<Button
 							label={m.players_edit()}
 							icon={FaIconType.Edit}
 							onClick={() => editPlayer(owner)}
 						/>
 					</div>
+					{#if ownerSubProfiles.length}
+						<div class="w-full"><SubProfiles subjects={ownerSubProfiles} /></div>
+					{/if}
 				</div>
 			</BorderedContainer>
 			<HelpParagraph>{m.players_you_help()}</HelpParagraph>
+			<HelpParagraph>{m.players_sub_profiles_help()}</HelpParagraph>
 
 			<SectionSeparator title={m.players_others()} />
 			<HelpParagraph>{m.players_others_help()}</HelpParagraph>
@@ -159,20 +196,20 @@
 				{#if subPlayers.length}
 					<StarredPlayerList players={subPlayers} bind:showAll={showAllPlayers}>
 						{#snippet row(p)}
-							<ListRow wrap>
-								<UserDisplay
-									username={p.name}
-									card={cardByCode(p.iconCardCode) ?? null}
-									size="sm"
-								/>
-								<span class="font-mono text-sm text-black dark:text-white">{p.uid}</span>
-								{@render rowActions(
-									p.uid,
-									() => editPlayer(p),
-									() => (removeTarget = p),
-									!!p.starred
-								)}
-							</ListRow>
+							{@const [subject, ...subProfiles] = databaseStore.profileSubjects(p.uid)}
+							{#if subject}
+								<SubjectRow {subject} {subProfiles}>
+									{#snippet actions()}
+										{@render rowActions(
+											p.uid,
+											() => editPlayer(p),
+											() => (removeTarget = p),
+											!!p.starred,
+											() => editSubProfiles(p)
+										)}
+									{/snippet}
+								</SubjectRow>
+							{/if}
 						{/snippet}
 					</StarredPlayerList>
 				{:else}
@@ -191,22 +228,18 @@
 
 			<div class="mb-4 flex flex-col gap-2">
 				{#each playGroups as g (g.uid)}
-					<ListRow wrap>
-						<div class="flex flex-col">
-							<span class="text-base font-semibold text-black dark:text-white">{g.name}</span>
-							<span class="font-mono text-sm text-black dark:text-white">{g.uid}</span>
-							<span class="text-primary-500 dark:text-primary-400 text-xs">
-								{g.memberUids.length
-									? g.memberUids.map(memberName).join(', ')
-									: m.players_group_no_members()}
-							</span>
-						</div>
-						{@render rowActions(
-							g.uid,
-							() => (groupDraft = { uid: g.uid, name: g.name, memberUids: [...g.memberUids] }),
-							() => (removeGroupTarget = g)
-						)}
-					</ListRow>
+					{@const [subject] = databaseStore.profileSubjects(g.uid)}
+					{#if subject}
+						<SubjectRow {subject}>
+							{#snippet actions()}
+								{@render rowActions(
+									g.uid,
+									() => (groupDraft = { uid: g.uid, name: g.name, memberUids: [...g.memberUids] }),
+									() => (removeGroupTarget = g)
+								)}
+							{/snippet}
+						</SubjectRow>
+					{/if}
 				{:else}
 					<p class="text-primary-500 dark:text-primary-400 text-sm">{m.players_groups_empty()}</p>
 				{/each}
@@ -259,6 +292,17 @@
 		{/if}
 	{/if}
 </ConfirmModal>
+
+<SubProfilesModal
+	bind:draft={subProfilesDraft}
+	{roster}
+	groups={playGroups}
+	onClose={() => (subProfilesDraft = null)}
+	onSubmit={({ uid, picked }) => {
+		databaseStore.setSubProfiles(uid, picked);
+		subProfilesDraft = null;
+	}}
+/>
 
 <PlayGroupModal
 	bind:draft={groupDraft}

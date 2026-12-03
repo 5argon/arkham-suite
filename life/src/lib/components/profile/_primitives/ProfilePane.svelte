@@ -48,6 +48,8 @@
 	<ProfileNavBand
 		subject={ctx.payload.subject}
 		base={ctx.base}
+		profiles={ctx.profiles}
+		host={ctx.host}
 		crumbs={profileCrumbs(page.url.pathname, ctx.base, ctx.payload)}
 		groups={hidden || unknown ? [] : (nav?.(ctx.payload, ctx.base) ?? [])}
 		current={page.url.pathname}

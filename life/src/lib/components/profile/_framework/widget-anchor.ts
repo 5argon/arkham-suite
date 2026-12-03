@@ -9,7 +9,38 @@ const HOLD_MS = 3000;
 export function jumpToHash(hash: string, rows: HTMLElement): () => void {
 	const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
 	if (!target || !rows.contains(target)) return () => {};
-	const place = () => target.scrollIntoView();
+	return hold(() => target.scrollIntoView(), rows);
+}
+
+/** The widget `markPlace` last put back, and where the page was scrolled then. */
+let placed: { id: string; at: number; y: number } | null = null;
+
+/** Notes which widget is at the top of the screen, below `top`, and where. Calling what it returns
+ *  puts that widget of another profile's same page there, and keeps it there the same way. */
+export function markPlace(top: number): () => void {
+	// While the page hasn't been scrolled since, the mark is the same, so rounding never adds up.
+	let mark = placed?.y === window.scrollY ? placed : null;
+	if (!mark) {
+		const frames = [...document.querySelectorAll<HTMLElement>('.widget-frame[id]')];
+		const frame = frames.find((f) => f.getBoundingClientRect().bottom > top);
+		if (!frame) return () => {};
+		mark = { id: frame.id, at: frame.getBoundingClientRect().top, y: window.scrollY };
+	}
+	const { id, at } = mark;
+	return () => {
+		const target = document.getElementById(id);
+		const rows = target?.closest<HTMLElement>('.widget-rows');
+		if (!target || !rows) return;
+		hold(() => {
+			window.scrollBy(0, target.getBoundingClientRect().top - at);
+			placed = { id, at, y: window.scrollY };
+		}, rows);
+	};
+}
+
+/** Runs `place` now and whenever the rows change size, until the user takes over. Returns what stops
+ *  it. */
+function hold(place: () => void, rows: HTMLElement): () => void {
 	const observer = new ResizeObserver(place);
 	const stop = () => {
 		observer.disconnect();

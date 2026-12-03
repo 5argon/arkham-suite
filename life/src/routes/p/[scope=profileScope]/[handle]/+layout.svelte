@@ -16,6 +16,7 @@
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { setProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import { preloader } from '$lib/preload/preloader.svelte';
+	import { parseProfileHandle, profileHandle } from '$lib/profile/profile-handle';
 	import type { ProfileScope } from '$lib/profile/profile-scope';
 	import { usePageToolbar } from '$lib/components/page-toolbar.svelte';
 
@@ -24,15 +25,29 @@
 	// Warm the whole profile subtree so moving between its pages is instant.
 	onMount(() => {
 		const { scope, handle } = page.params as { scope: ProfileScope; handle: string };
-		preloader.warmProfile(handle, `/p/${scope}/${handle}`, scope);
+		preloader.warmProfile(parseProfileHandle(handle).main, `/p/${scope}/${handle}`, scope);
 	});
 
 	// `private`: a roster member or play group, built from the database. `loaded`: an opened
-	// `.ahlifepro`, read-only.
+	// `.ahlifepro`, read-only. Either can show one of its sub-profiles in its place.
 	const scope = $derived((page.params as { scope: ProfileScope }).scope);
 	const handle = $derived((page.params as { handle: string }).handle);
 	const isReadOnly = $derived(scope !== 'private');
 	const base = $derived(`/p/${scope}/${handle}`);
+	const main = $derived(parseProfileHandle(handle).main);
+	const sub = $derived(parseProfileHandle(handle).sub);
+	/** The profile's own subject, then its sub-profiles'. */
+	const subjects = $derived(
+		scope === 'loaded'
+			? databaseStore.loadedProfileSubjects(main)
+			: databaseStore.profileSubjects(main)
+	);
+	const profiles = $derived(
+		subjects.map((subject, i) => ({
+			subject,
+			base: `/p/${scope}/${profileHandle(main, i ? subject.uid : null)}`
+		}))
+	);
 	/** The list this profile is in. */
 	const list = $derived(
 		scope === 'loaded'
@@ -41,11 +56,11 @@
 	);
 
 	const payload = $derived(
-		!databaseStore.doc
+		!databaseStore.doc || (sub !== null && !profiles.some((p) => p.base === base))
 			? null
 			: scope === 'loaded'
-				? databaseStore.getLoadedProfilePayload(handle)
-				: databaseStore.getProfilePayload(handle)
+				? databaseStore.getLoadedProfilePayload(main, sub)
+				: databaseStore.getProfilePayload(sub ?? main)
 	);
 	setProfileContext({
 		get payload() {
@@ -53,6 +68,12 @@
 		},
 		get base() {
 			return base;
+		},
+		get profiles() {
+			return profiles.length > 1 ? profiles : [];
+		},
+		get host() {
+			return sub === null ? null : (profiles[0] ?? null);
 		}
 	});
 
@@ -98,7 +119,18 @@
 		{#snippet empty()}
 			<NoDatabaseNotice message={m.framework_page_no_database_see_profile()} />
 		{/snippet}
-		{#if scope === 'loaded' && !payload}
+		{#if !payload && sub !== null && profiles.length}
+			<BorderedContainer>
+				<div class="flex flex-col items-center gap-3 p-8 text-center">
+					<HelpParagraph>{m.framework_page_sub_profile_not_found()}</HelpParagraph>
+					<Button
+						highlighted
+						label={profiles[0].subject.name || m.common_unknown_profile()}
+						onClick={profiles[0].base}
+					/>
+				</div>
+			</BorderedContainer>
+		{:else if !payload && (scope === 'loaded' || sub !== null)}
 			<BorderedContainer>
 				<div class="flex flex-col items-center gap-3 p-8 text-center">
 					<HelpParagraph>{m.framework_page_loaded_profile_not_found()}</HelpParagraph>

@@ -137,7 +137,11 @@ until Apply.
 							>{m.archive_filter_play_group_shortcut()}</span
 						>
 						{#each playGroups as g (g.uid)}
-							<Button label={g.name} onClick={() => toggleGroup(g.memberUids)} />
+							<Button
+								label={g.name}
+								icon={FaIconType.PlayGroup}
+								onClick={() => toggleGroup(g.memberUids)}
+							/>
 						{/each}
 					</div>
 				{/if}
