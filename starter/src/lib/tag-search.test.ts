@@ -70,6 +70,22 @@ describe('tag search', () => {
 		]);
 	});
 
+	it('works numbers out the way arkham.build does', () => {
+		// Hired Muscle: 4 for 1. Beat Cop: 4 for 4. Guiding Spirit has no health, so no sum: 3 sanity for 1.
+		const value = codes('t == "asset" & tr == "ally" & co >= 0 & hp + sa >= co * 2').map(identity);
+		expect(value).toContain('02027');
+		expect(value).not.toContain('01018');
+		expect(value).not.toContain('05236');
+		expect(codes('tr == "ally" & co >= 0 & (hp = null & sa >= co * 2)')).toEqual(['05236']);
+		// * before +, and a group first.
+		expect(codes('tr == "ally" & co = 1 & hp + sa * 0 >= 4')).toEqual(
+			codes('tr == "ally" & co = 1 & hp >= 4')
+		);
+		expect(codes('(co + 1) * 2 = 4 & t == "event" & ct == "c-draw"')).toEqual(
+			codes('co = 1 & t == "event" & ct == "c-draw"')
+		);
+	});
+
 	it('says what is wrong with a query', () => {
 		expect(searchCards('ct ==')).toEqual({ error: { kind: 'end' } });
 		expect(searchCards('ct == "c-draw" & )')).toEqual({ error: { kind: 'unexpected', text: ')' } });

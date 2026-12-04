@@ -5,7 +5,9 @@ import { fieldName, tokenizeBuildQl, type BuildQlToken } from './buildql.js';
  * tags (`card_tag`, `ct`) finds its cards without arkham.build. The comparisons work as arkham.build's
  * do: `=` finds the words in order a little apart, each maybe part of a longer word, and `==` the whole
  * value of a string field or the exact words in a text field; a list compares any of its values (`?`,
- * `??`), or none of them (`!?`, `!??`). `&` binds before `|`.
+ * `??`), or none of them (`!?`, `!??`). Numbers can be worked out on either side, `hp + sa >= co * 2`,
+ * and a missing one (no sanity) makes the sum missing and the comparison false, as on arkham.build.
+ * `&` binds before `|`.
  *
  * A `card_tag` value is a tag or compound id, and may ask for details of the tag in braces:
  * `ct == "chaos-bag-add-curse{value:2}"`, `ct == "cost-free-spend-resource{source:!card}"`, where `!`
@@ -42,9 +44,14 @@ class QueryError extends Error {
 
 type Value = string | number | boolean | null | RegExp;
 
+/** A query as arkham.build's parser reads it: `*` `/` `%` before `+` `-`, those before one comparison,
+ *  that before `&`, and `&` before `|`. */
 type Node =
 	| { join: '&' | '|'; left: Node; right: Node }
-	| { field: string; operator: string; value: Value | Value[] };
+	| { compare: string; left: Node; right: Node | { list: Value[] } }
+	| { arithmetic: string; left: Node; right: Node }
+	| { field: string }
+	| { value: Value };
 
 const COMPARISONS = ['!??', '!==', '!=', '==', '!?', '??', '>=', '<=', '=', '?', '>', '<'];
 
@@ -57,9 +64,7 @@ function parse(query: string): { tree: Node | null } | { error: BuildQlError } {
 		throw new QueryError(token ? { kind: 'unexpected', text: token.text } : { kind: 'end' });
 	};
 
-	const value = (): Value => {
-		const t = tokens[at++];
-		if (!t) return fail();
+	const value = (t: BuildQlToken): Value => {
 		if (t.kind === 'string') return t.text.slice(1, -1).replace(/\\(.)/g, '$1');
 		if (t.kind === 'number') return Number(t.text);
 		if (t.kind === 'keyword') {
@@ -70,41 +75,50 @@ function parse(query: string): { tree: Node | null } | { error: BuildQlError } {
 		return fail(t);
 	};
 
-	const comparison = (): Node => {
+	const primary = (): Node => {
 		const t = tokens[at++];
-		if (!t || t.kind !== 'field') return fail(t);
-		const op = tokens[at++];
-		if (!op || op.kind !== 'operator' || !COMPARISONS.includes(op.text)) return fail(op);
-		let v: Value | Value[];
-		if (peek()?.text === '[') {
-			at++;
-			const list: Value[] = [];
-			while (peek() && peek()!.text !== ']') {
-				list.push(value());
-				if (peek()?.text === ',') at++;
-			}
-			if (tokens[at]?.text !== ']') return fail(tokens[at]);
-			at++;
-			v = list;
-		} else v = value();
-		return { field: fieldName(t.text), operator: op.text, value: v };
-	};
-
-	const term = (): Node => {
-		if (peek()?.text === '(') {
-			at++;
+		if (!t) return fail();
+		if (t.text === '(') {
 			const inner = or();
 			if (tokens[at]?.text !== ')') return fail(tokens[at]);
 			at++;
 			return inner;
 		}
-		return comparison();
+		if (t.kind === 'field') return { field: fieldName(t.text) };
+		return { value: value(t) };
+	};
+	const arithmetic = (ops: string[], next: () => Node) => (): Node => {
+		let left = next();
+		while (peek()?.kind === 'operator' && ops.includes(peek()!.text)) {
+			const op = tokens[at++].text;
+			left = { arithmetic: op, left, right: next() };
+		}
+		return left;
+	};
+	const multiplicative = arithmetic(['*', '/', '%'], primary);
+	const additive = arithmetic(['+', '-'], multiplicative);
+
+	const comparison = (): Node => {
+		const left = additive();
+		const op = peek();
+		if (op?.kind !== 'operator' || !COMPARISONS.includes(op.text)) return left;
+		at++;
+		if (peek()?.text !== '[') return { compare: op.text, left, right: additive() };
+		at++;
+		const list: Value[] = [];
+		while (peek() && peek()!.text !== ']') {
+			list.push(value(tokens[at++]));
+			if (peek()?.text === ',') at++;
+		}
+		if (tokens[at]?.text !== ']') return fail(tokens[at]);
+		at++;
+		return { compare: op.text, left, right: { list } };
 	};
 	const and = (): Node => {
-		let left = term();
+		let left = comparison();
 		while (peek()?.text === '&') {
 			at++;
-			left = { join: '&', left, right: term() };
+			left = { join: '&', left, right: comparison() };
 		}
 		return left;
 	};
@@ -227,38 +241,75 @@ function meets(
 	}
 }
 
-function holds(
-	node: Node,
-	card: unknown,
-	readers: Record<string, BuildQlFieldReader<unknown>>
-): boolean {
+type Readers = Record<string, BuildQlFieldReader<unknown>>;
+
+/** A side of a comparison as a number, the way arkham.build works it out: a missing one (no sanity,
+ *  an X cost) makes the whole sum missing, as does dividing by 0. */
+function numberOf(node: Node, card: unknown, readers: Readers): number | null {
+	if ('value' in node) return typeof node.value === 'number' ? node.value : null;
+	if ('field' in node) {
+		const reader = readers[node.field];
+		return reader.kind === 'number' ? (reader.value(card) ?? null) : null;
+	}
+	if (!('arithmetic' in node)) return null;
+	const l = numberOf(node.left, card, readers);
+	const r = numberOf(node.right, card, readers);
+	if (l === null || r === null) return null;
+	switch (node.arithmetic) {
+		case '+':
+			return l + r;
+		case '-':
+			return l - r;
+		case '*':
+			return l * r;
+		case '/':
+			return r === 0 ? null : l / r;
+		default:
+			return r === 0 ? null : l % r;
+	}
+}
+
+function holds(node: Node, card: unknown, readers: Readers): boolean {
 	if ('join' in node)
 		return node.join === '&'
 			? holds(node.left, card, readers) && holds(node.right, card, readers)
 			: holds(node.left, card, readers) || holds(node.right, card, readers);
-	const reader = readers[node.field];
-	const { operator: op, value } = node;
+	if ('field' in node) {
+		const reader = readers[node.field];
+		return reader.kind === 'boolean' && reader.value(card) === true;
+	}
+	if (!('compare' in node)) return false;
+	const { compare: op, left, right } = node;
 	const exact = op.includes('==') || op.includes('??');
 	const negated = op.startsWith('!');
-	if (Array.isArray(value)) {
-		const any = value.some((v) => meets(reader, card, exact, v));
-		return negated ? !any : any;
+	const ordered = ['>', '>=', '<', '<='].includes(op);
+	// A field against a value or a list: what that field is, a tag, access, text, decides.
+	if ('field' in left && ('list' in right || ('value' in right && !ordered))) {
+		const reader = readers[left.field];
+		const wanted = 'list' in right ? right.list : [right.value];
+		const met = wanted.some((v) => meets(reader, card, exact, v));
+		return negated ? !met : met;
 	}
-	if (['>', '>=', '<', '<='].includes(op)) {
-		if (reader.kind !== 'number') return false;
-		const v = reader.value(card);
-		if (typeof v !== 'number' || typeof value !== 'number') return false;
-		return op === '>' ? v > value : op === '>=' ? v >= value : op === '<' ? v < value : v <= value;
+	if ('list' in right) return false;
+	// Numbers, maybe worked out: a missing one fails an ordering and equals only a missing one.
+	const l = numberOf(left, card, readers);
+	const r = numberOf(right, card, readers);
+	if (ordered) {
+		if (l === null || r === null) return false;
+		return op === '>' ? l > r : op === '>=' ? l >= r : op === '<' ? l < r : l <= r;
 	}
-	const met = meets(reader, card, exact, value);
-	return negated ? !met : met;
+	const equal = l === r;
+	return negated ? !equal : equal;
 }
 
 /** The fields a query uses that the site can't read. */
 function unreadFields(node: Node, readers: Record<string, unknown>): string[] {
-	if ('join' in node)
-		return [...unreadFields(node.left, readers), ...unreadFields(node.right, readers)];
-	return readers[node.field] ? [] : [node.field];
+	if ('field' in node) return readers[node.field] ? [] : [node.field];
+	if ('left' in node) {
+		const right = 'list' in node.right ? [] : unreadFields(node.right, readers);
+		return [...unreadFields(node.left, readers), ...right];
+	}
+	return [];
 }
 
 /** The query as a test of a card, or what is wrong with it. An empty query finds every card. */
@@ -272,6 +323,6 @@ export function compileBuildQl<C>(
 	if (!tree) return { test: () => true };
 	const unread = [...new Set(unreadFields(tree, readers))];
 	if (unread.length) return { error: { kind: 'unread', fields: unread } };
-	const r = readers as Record<string, BuildQlFieldReader<unknown>>;
+	const r = readers as Readers;
 	return { test: (card) => holds(tree, card, r) };
 }
