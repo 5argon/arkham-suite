@@ -305,7 +305,8 @@
   },
   "play-area-play-ignoring-cost": {
     "rulings": [
-      "Play a card WITHOUT paying its resource cost ('its resource cost is considered paid' — Shining Trapezohedron 06329). Mechanically distinct from cost-discount (user ruling 2026-07-16) but an Economy compound member. Ability-cost waivers → action-activate-ignoring-cost."
+      "Play a card WITHOUT paying its resource cost ('its resource cost is considered paid' — Shining Trapezohedron 06329). Mechanically distinct from cost-discount (user ruling 2026-07-16) but an Economy compound member. Ability-cost waivers → action-activate-ignoring-cost.",
+      "self: true when it plays only this card or another copy of it at no cost (ruled 2026-12-05, for the Discount widget): Tristan Botley, Easy Mark, Tony's .38 Long Colt. No other card gets cheaper, so Economy leaves it out, as it leaves out cost-discount-self. Into-Play Cheat keeps it: the free copy still goes into play."
     ]
   },
   "action-activate-ignoring-cost": {

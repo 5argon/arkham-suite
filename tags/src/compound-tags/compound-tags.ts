@@ -794,7 +794,8 @@ export const compoundTagEconomy = defineCompound({
     TagTypeGainResource.GainResourceInvestigator,
     TagTypeGainResource.GainResourceMoveInvestigator,
     TagTypeCostDiscount.CostDiscount,
-    TagTypePlayArea.PlayAreaPlayIgnoringCost,
+    // a play at no cost of only itself or its copy makes nothing else cheaper (Easy Mark)
+    { type: TagTypePlayArea.PlayAreaPlayIgnoringCost, unless: { self: true } },
     TagTypeCostOther.CostAlternatePayment,
   ],
 });
