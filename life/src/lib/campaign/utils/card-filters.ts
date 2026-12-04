@@ -20,6 +20,7 @@ import {
 } from '$lib/campaign/decks/card-identity';
 import { countedDecks, type CountedDecks, type DeckSource } from '$lib/campaign/decks/deck-views';
 import { hasTag } from './card-tags';
+import { allOf, noneOf, oneOf, queried, type CardFilter } from './card-query';
 import { isCardOwned } from './ownership';
 import type { UsageShare } from '$lib/campaign/decks/card-views';
 import type {
@@ -29,28 +30,42 @@ import type {
 	InsightDeck
 } from '$lib/profile/profile-types';
 
-export const isPermanent = (c: Card): boolean => c.permanent === true;
-export const isExceptional = (c: Card): boolean => c.exceptional === true;
+export const isPermanent: CardFilter = queried(
+	(c: Card): boolean => c.permanent === true,
+	'perm = true'
+);
+export const isExceptional: CardFilter = queried(
+	(c: Card): boolean => c.exceptional === true,
+	'ex = true'
+);
 /** Restricted by investigator trait (On Their Heels → Detective / Hunter / Police / Reporter), unlike
  *  signature cards, which are restricted by investigator. */
 const isSpecialist = (c: Card): boolean => (c.restrictions?.trait?.length ?? 0) > 0;
-export const isLevel =
-	(level: number) =>
-	(c: Card): boolean =>
-		c.xp === level;
+export const isLevel = (level: number): CardFilter =>
+	queried((c) => c.xp === level, `lvl == ${level}`);
 /** Level `min` to `max`; a card without a level is level 0. */
-export const levelBetween =
-	(min: number, max: number) =>
-	(c: Card): boolean =>
-		(c.xp ?? 0) >= min && (c.xp ?? 0) <= max;
-export const isMultiClass = (c: Card): boolean => cardClasses(c).length > 1;
-export const isSkillCard = (c: Card): boolean => c.cardType === CardType.Skill;
+export const levelBetween = (min: number, max: number): CardFilter =>
+	queried(
+		(c) => (c.xp ?? 0) >= min && (c.xp ?? 0) <= max,
+		min === max ? `lvl == ${min}` : min === 0 ? `lvl <= ${max}` : `lvl >= ${min} & lvl <= ${max}`
+	);
+export const isMultiClass: CardFilter = queried(
+	(c: Card): boolean => cardClasses(c).length > 1,
+	'mu = true'
+);
+export const isSkillCard: CardFilter = queried(
+	(c: Card): boolean => c.cardType === CardType.Skill,
+	't == "skill"'
+);
 /** Exiles itself, or can be exiled, as its effect. */
-export const isExile = (c: Card): boolean => c.exile === true;
-export const isMyriad = (c: Card): boolean => c.myriad === true;
+export const isExile: CardFilter = queried((c: Card): boolean => c.exile === true, 'exl = true');
+export const isMyriad: CardFilter = queried((c: Card): boolean => c.myriad === true, 'my = true');
 /** Has bonded cards for it to search for. */
 export const searchesBonded = (c: Card): boolean => (c.bondedCards?.length ?? 0) > 0;
-export const isCustomizable = (c: Card): boolean => c.customizationOptions !== undefined;
+export const isCustomizable: CardFilter = queried(
+	(c: Card): boolean => c.customizationOptions !== undefined,
+	'cus = true'
+);
 
 /** The investigator traits a specialist card allows, lowercased. */
 export const specialistTraitsOf = (c: Card): string[] =>
@@ -60,38 +75,42 @@ export const specialistTraitsOf = (c: Card): string[] =>
 export const traitsOf = (c: Card): string[] => (c.traits ?? []).map((t) => t.toLowerCase());
 
 /** An asset taking this slot. */
-export const hasSlot =
-	(...slots: Slot[]) =>
-	(c: Card): boolean =>
-		c.cardType === CardType.Asset && (c.slots ?? []).some((s) => slots.includes(s));
+export const hasSlot = (...slots: Slot[]): CardFilter =>
+	queried(
+		(c) => c.cardType === CardType.Asset && (c.slots ?? []).some((s) => slots.includes(s)),
+		`t == "asset" & ${oneOf('sl', slots)}`
+	);
 export const isAlly = hasSlot(Slot.Ally);
 
 /** With any of these traits (lowercase). */
-export const hasTrait =
-	(...traits: string[]) =>
-	(c: Card): boolean =>
-		traitsOf(c).some((t) => traits.includes(t));
+export const hasTrait = (...traits: string[]): CardFilter =>
+	queried((c) => traitsOf(c).some((t) => traits.includes(t)), oneOf('tr', traits));
+
+/** With none of these traits (lowercase). */
+export const lacksTrait = (...traits: string[]): CardFilter =>
+	queried((c) => !traitsOf(c).some((t) => traits.includes(t)), noneOf('tr', traits));
+
+/** A card of this type. */
+export const ofCardType = (type: CardType): CardFilter =>
+	queried((c) => c.cardType === type, oneOf('t', [type]));
 
 /** A card of this type with any of these traits (lowercase). */
-export const typeWithTrait =
-	(type: CardType, ...traits: string[]) =>
-	(c: Card): boolean =>
-		c.cardType === type && hasTrait(...traits)(c);
+export const typeWithTrait = (type: CardType, ...traits: string[]): CardFilter =>
+	allOf(ofCardType(type), hasTrait(...traits));
 
 /** With a wild skill icon. */
-export const hasWildIcon = (c: Card): boolean => (c.skillWild ?? 0) > 0;
+export const hasWildIcon: CardFilter = queried(
+	(c: Card): boolean => (c.skillWild ?? 0) > 0,
+	'wd >= 1'
+);
 
 /** With this much health or more. */
-export const hasHealth =
-	(min: number) =>
-	(c: Card): boolean =>
-		(c.health ?? 0) >= min;
+export const hasHealth = (min: number): CardFilter =>
+	queried((c) => (c.health ?? 0) >= min, `hp >= ${min}`);
 
 /** With this much sanity or more. */
-export const hasSanity =
-	(min: number) =>
-	(c: Card): boolean =>
-		(c.sanity ?? 0) >= min;
+export const hasSanity = (min: number): CardFilter =>
+	queried((c) => (c.sanity ?? 0) >= min, `sa >= ${min}`);
 
 /** With an ability that is any of these actions. */
 export const hasAction = (...actions: TestingBasicAction[]): ((c: Card) => boolean) =>
@@ -149,10 +168,11 @@ export function isCircleUndoneMultiClass(c: Card): boolean {
 }
 
 /** Whether the printed resource cost is from `min` to `max`; a card with no cost, or X, never is. */
-export const costsBetween =
-	(min: number, max: number) =>
-	(c: Card): boolean =>
-		typeof c.cost === 'number' && c.cost >= min && c.cost <= max;
+export const costsBetween = (min: number, max: number): CardFilter =>
+	queried(
+		(c) => typeof c.cost === 'number' && c.cost >= min && c.cost <= max,
+		[`co >= ${min}`, ...(Number.isFinite(max) ? [`co <= ${max}`] : [])].join(' & ')
+	);
 
 /** The cards behind `codes` that the bundled database knows, in order. */
 export function resolveCards(

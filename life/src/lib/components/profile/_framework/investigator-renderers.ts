@@ -5,7 +5,12 @@ import {
 	type CardClass,
 	type CardCode
 } from '@5argon/arkham-kohaku';
-import { canonCardCode, cardClasses, investigatorClass } from '$lib/campaign/decks/card-identity';
+import {
+	canonCardCode,
+	cardClasses,
+	investigatorClass,
+	parallelPrinting
+} from '$lib/campaign/decks/card-identity';
 import { choosableCards, choosesLater } from '$lib/campaign/decks/chosen-cards';
 import { countStats, utilizationItems } from '$lib/campaign/decks/card-views';
 import {
@@ -25,6 +30,8 @@ import {
 	hasSanity,
 	hasTrait,
 	hasWildIcon,
+	lacksTrait,
+	ofCardType,
 	isPermanent,
 	levelBetween,
 	typeWithTrait,
@@ -32,6 +39,15 @@ import {
 	healsHorror
 } from '$lib/campaign/utils/card-filters';
 import { hasTag } from '$lib/campaign/utils/card-tags';
+import {
+	accessOf,
+	allOf,
+	allQueries,
+	noneOf,
+	oneOf,
+	queried,
+	type CardFilter
+} from '$lib/campaign/utils/card-query';
 import {
 	PARALLEL_BACK_SPLASHES,
 	PARALLEL_BACK_TRAITS,
@@ -62,7 +78,12 @@ import {
 	specialistUsage,
 	utilization
 } from './shared-renderers';
-import { widget, type RenderContext, type WidgetRenderer } from './widget-renderer';
+import {
+	widget,
+	type CardSearch,
+	type RenderContext,
+	type WidgetRenderer
+} from './widget-renderer';
 
 /** The page's investigator. */
 const inv = (c: RenderContext): CardCode => c.investigator ?? '';
@@ -127,20 +148,33 @@ const ofParallel = (renderer: WidgetRenderer): WidgetRenderer => ({
 const ofBack = (back: CardBack, renderer: WidgetRenderer): WidgetRenderer =>
 	back === 'parallel' ? ofParallel(renderer) : renderer;
 
-/** The cards of a back as tiles, filled by the decks with it; `cls` when they are of one class. */
+/** The investigator a back is, to search the cards it takes on arkham.build: their code, or the
+ *  parallel's. */
+const backAccess = (c: RenderContext, back: CardBack): string =>
+	accessOf(back === 'parallel' ? (parallelPrinting(inv(c))?.code ?? inv(c)) : inv(c));
+
+/** A search of the cards a back takes that `query` says, when it says them. */
+const backSearch =
+	(back: CardBack, query: string | undefined) =>
+	(c: RenderContext): CardSearch | null =>
+		query === undefined ? null : { scope: backAccess(c, back), query };
+
+/** The cards of a back as tiles, filled by the decks with it; `cls` when they are of one class. With
+ *  `query`, the BuildQL that says them on the back. */
 const backTiles = (
 	back: CardBack,
 	cards: (investigator: CardCode) => ReadonlySet<CardCode>,
-	cls: CardClass | null = null
+	cls: CardClass | null = null,
+	query?: string
 ): WidgetRenderer =>
-	ofBack(
-		back,
-		widget(PlayerCardUsageView, (c) => ({
+	ofBack(back, {
+		...widget(PlayerCardUsageView, (c) => ({
 			...cardsOfBack(c, back, cards(inv(c))),
 			ownedProducts: c.payload.settings.ownedProducts,
 			cls
-		}))
-	);
+		})),
+		search: backSearch(back, query)
+	});
 
 /** The cards a back lets in as a form meeting `pred`, by canonical code. */
 const usableOf =
@@ -156,12 +190,13 @@ const usableOf =
  *  for an investigator of `eitherBack`. */
 const backGrid = (
 	back: CardBack,
-	predicate: (card: Card, investigator: CardCode) => boolean,
-	eitherBack: readonly CardCode[] = []
+	predicate: ((card: Card, investigator: CardCode) => boolean) & { buildQl?: string },
+	eitherBack: readonly CardCode[] = [],
+	search: WidgetRenderer['search'] = backSearch(back, predicate.buildQl)
 ): WidgetRenderer =>
-	ofBack(
-		back,
-		widget(CardSetView, (c) => {
+	ofBack(back, {
+		search,
+		...widget(CardSetView, (c) => {
 			const usable = usableOf(back, predicate)(inv(c));
 			const either = eitherBack.includes(inv(c));
 			return {
@@ -174,10 +209,13 @@ const backGrid = (
 				decksRunning: either ? decksRunning(c) : decksOnBack(c, back)
 			};
 		})
-	);
+	});
 
 /** A card of a class or more; anyone can take a neutral one. */
-const isOfClass = (card: Card): boolean => !cardClasses(card).includes('neutral');
+const isOfClass: CardFilter = queried(
+	(card) => !cardClasses(card).includes('neutral'),
+	noneOf('cls', ['neutral'])
+);
 
 /** A card with "seal", as a deckbuilding option asks: one that only works with sealed tokens too. */
 const saysSeal = (card: Card): boolean => !!card.tags?.includes('se');
@@ -198,7 +236,20 @@ const traitGrid = (
 			ofTrait(card) &&
 			(!accessOnly?.includes(investigator) || ofOtherClass(card, investigator)) &&
 			!(parallelOnly?.includes(investigator) && usableCards(investigator).has(card.code)),
-		eitherBack
+		eitherBack,
+		// BuildQL can't say "with seal" nor what only the parallel back takes.
+		(c) =>
+			trait === 'seal' || parallelOnly?.includes(inv(c))
+				? null
+				: {
+						scope: backAccess(c, back),
+						query: allQueries(
+							oneOf('tr', [trait]),
+							accessOnly?.includes(inv(c))
+								? noneOf('cls', [investigatorClass(inv(c)), 'neutral'])
+								: ''
+						)!
+					}
 	);
 };
 
@@ -235,12 +286,13 @@ const inExtraDeck = (c: RenderContext): CardCount[] =>
 
 /** The Ally assets parallel Jim Culver's spirit deck can hold, level 0–2 of any class, lit by the decks
  *  that had each in theirs. */
-const jimSpiritDeck = ofParallel(
-	widget(CardSetView, (c) => {
-		const isAllyAsset = typeWithTrait(CardType.Asset, 'ally');
+const spiritDeckAlly = allOf(typeWithTrait(CardType.Asset, 'ally'), isOfClass, levelBetween(0, 2));
+const jimSpiritDeck = ofParallel({
+	search: () => ({ scope: null, query: spiritDeckAlly.buildQl! }),
+	...widget(CardSetView, (c) => {
 		return {
 			...utilizationItems(
-				(card) => isAllyAsset(card) && isOfClass(card) && (card.xp ?? 0) <= 2,
+				spiritDeckAlly,
 				countStats(inExtraDeck(c)),
 				c.payload.settings.ownedProducts,
 				null
@@ -252,39 +304,50 @@ const jimSpiritDeck = ofParallel(
 			}
 		};
 	})
-);
-
-/** The Tome assets Daisy Walker's regular back takes, lit by every deck of hers. */
-const daisyTomes: WidgetRenderer = widget(CardUtilizationView, (c) => {
-	const usable = usableOf('regular', typeWithTrait(CardType.Asset, 'tome'))(inv(c));
-	return utilization(c, (card) => usable.has(card.code));
 });
 
-const isAsset = (card: Card): boolean => card.cardType === CardType.Asset;
-const isEvent = (card: Card): boolean => card.cardType === CardType.Event;
-const isSkill = (card: Card): boolean => card.cardType === CardType.Skill;
+/** The Tome assets Daisy Walker's regular back takes, lit by every deck of hers. */
+const tomeAsset = typeWithTrait(CardType.Asset, 'tome');
+const daisyTomes: WidgetRenderer = {
+	...widget(CardUtilizationView, (c) => {
+		const usable = usableOf('regular', tomeAsset)(inv(c));
+		return utilization(c, (card) => usable.has(card.code));
+	}),
+	search: backSearch('regular', tomeAsset.buildQl)
+};
+
+const isAsset = ofCardType(CardType.Asset);
+const isEvent = ofCardType(CardType.Event);
+const isSkill = ofCardType(CardType.Skill);
 /** An asset to soak damage or horror. */
-const isSoakAsset = (card: Card): boolean =>
-	isAsset(card) && (hasHealth(1)(card) || hasSanity(1)(card));
+const isSoakAsset: CardFilter = queried(
+	(card) => isAsset(card) && (hasHealth(1)(card) || hasSanity(1)(card)),
+	`${isAsset.buildQl} & (${hasHealth(1).buildQl} | ${hasSanity(1).buildQl})`
+);
 
 /** Cards of a class or more, of these levels. */
-const classLevels = (min: number, max: number) => {
-	const ofLevels = levelBetween(min, max);
-	return (card: Card): boolean => isOfClass(card) && ofLevels(card);
-};
+const classLevels = (min: number, max: number): CardFilter =>
+	allOf(isOfClass, levelBetween(min, max));
+
+/** The cards a back takes that meet `filter`, as tiles, with the search that says them. */
+const backTilesOf = (back: CardBack, filter: CardFilter): WidgetRenderer =>
+	backTiles(back, usableOf(back, filter), null, filter.buildQl);
 
 /** The events either back takes as tiles, filled by every deck: Wendy Adams's amulet and the others'
  *  own abilities have nothing to do with the back. */
-const eventUsage = widget(PlayerCardUsageView, (c) => {
-	const backs: CardBack[] = ownedParallel(c) ? ['regular', 'parallel'] : ['regular'];
-	return {
-		cardStats: cardStatsOf(c),
-		ownedProducts: c.payload.settings.ownedProducts,
-		cls: null,
-		usable: new Set(backs.flatMap((back) => [...usableOf(back, isEvent)(inv(c))])),
-		decksRunning: decksRunning(c)
-	};
-});
+const eventUsage: WidgetRenderer = {
+	search: backSearch('regular', isEvent.buildQl),
+	...widget(PlayerCardUsageView, (c) => {
+		const backs: CardBack[] = ownedParallel(c) ? ['regular', 'parallel'] : ['regular'];
+		return {
+			cardStats: cardStatsOf(c),
+			ownedProducts: c.payload.settings.ownedProducts,
+			cls: null,
+			usable: new Set(backs.flatMap((back) => [...usableOf(back, isEvent)(inv(c))])),
+			decksRunning: decksRunning(c)
+		};
+	})
+};
 
 /** The renderers of the investigators' own widgets, by widget id. */
 export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
@@ -295,8 +358,8 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	minhWildIcons: backGrid('regular', hasWildIcon),
 	eventUsage,
 	akachiCharges: backGrid('regular', hasTag('uses-starting-charge')),
-	assetUsage: backTiles('regular', usableOf('regular', isAsset)),
-	yorickSoakAssets: backGrid('regular', (card) => isSoakAsset(card) && !hasTrait('ally')(card)),
+	assetUsage: backTilesOf('regular', isAsset),
+	yorickSoakAssets: backGrid('regular', allOf(isSoakAsset, lacksTrait('ally'))),
 	allyUsage: backGrid('regular', typeWithTrait(CardType.Asset, 'ally')),
 	tommySoakAssets: backGrid('regular', isSoakAsset),
 	ritaEvade: backGrid('regular', hasAction(BasicAction.Evade)),
@@ -308,7 +371,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	kateScienceAssets: backGrid('regular', typeWithTrait(CardType.Asset, 'science')),
 	toolAssetUsage: backGrid('regular', typeWithTrait(CardType.Asset, 'tool')),
 	bobItems: backGrid('regular', typeWithTrait(CardType.Asset, 'item')),
-	aminaAssets: backGrid('regular', (card) => isAsset(card) && costsBetween(3, Infinity)(card)),
+	aminaAssets: backGrid('regular', allOf(isAsset, costsBetween(3, Infinity))),
 	darrellEvidence: backGrid('regular', hasTag('c-evidence')),
 	darrellShroudReduction: backGrid('regular', hasTag('location-shroud-reduction')),
 	darrellDifficultyReduction: backGrid(
@@ -344,17 +407,14 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 		(card) => hasTrait('spell')(card) && hasTag('ability-action')(card)
 	),
 	maryBless: backGrid('regular', hasTag('c-bless')),
-	skillUsage: backTiles('regular', usableOf('regular', isSkill)),
+	skillUsage: backTilesOf('regular', isSkill),
 	agathaEvents: backGrid('regular', typeWithTrait(CardType.Event, 'spell', 'insight')),
 	agathaSeal: backGrid('regular', hasTag('c-seal')),
 	agathaCancel: backGrid('regular', hasTag('cancel-chaos')),
 	agathaIgnore: backGrid('regular', hasTag('c-ignore-token')),
-	charlieLevel1To2: backTiles(
-		'regular',
-		usableOf('regular', (card) => classLevels(1, 2)(card) && !hasTrait('ally')(card))
-	),
-	lolaLevel3: backTiles('regular', usableOf('regular', classLevels(3, 3))),
-	lolaParallelLevel3To4: backTiles('parallel', usableOf('parallel', classLevels(3, 4))),
+	charlieLevel1To2: backTilesOf('regular', allOf(classLevels(1, 2), lacksTrait('ally'))),
+	lolaLevel3: backTilesOf('regular', classLevels(3, 3)),
+	lolaParallelLevel3To4: backTilesOf('parallel', classLevels(3, 4)),
 	lilyDisciplines: chosenCardScans,
 	rolandDirectives: ofParallel(chosenCardScans),
 	parallelSpecialists: specialistUsage('parallel'),
@@ -397,7 +457,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	})),
 	parallelLevelZeroCards: ofParallel(mostUsedLevelZero('parallel')),
 	parallelUpgradedCards: ofParallel(mostUsedUpgraded('parallel')),
-	parallelPlayerCardUsage: backTiles('parallel', (i) => usableCards(i, 'parallel')),
+	parallelPlayerCardUsage: backTiles('parallel', (i) => usableCards(i, 'parallel'), null, ''),
 	...Object.fromEntries(
 		PARALLEL_BACK_SPLASHES.map(({ id, classes }) => [
 			id,

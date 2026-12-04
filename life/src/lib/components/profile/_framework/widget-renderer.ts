@@ -38,6 +38,16 @@ export interface WidgetRenderer {
 	title?: (c: RenderContext) => string;
 	/** The widget has nothing to say on this page, so its slot is left out. */
 	skip?: (c: RenderContext) => boolean;
+	/** Its cards as a search on arkham.build, for a widget whose filter BuildQL says exactly. */
+	search?: (c: RenderContext) => CardSearch | null;
+}
+
+/** A widget's cards as a BuildQL query. */
+export interface CardSearch {
+	/** What the page narrows to: the investigator's access, the class. */
+	scope: string | null;
+	/** What the widget is about; empty when it is the whole scope. */
+	query: string;
 }
 
 export function widget<P extends object>(

@@ -1,13 +1,23 @@
 <!--
 @component
 A widget's card: a header tab with the title (plus the scenario's icon, optional right-aligned art,
-and an info button opening `noteDoc`) above the body. With a `slug` it is the page's anchor of that
+a magnifying glass searching its cards on arkham.build, and an info button opening `noteDoc`) above
+the body. With a `slug` it is the page's anchor of that
 name, and its header links to it. A placed widget keeps its frame even when
 empty, as a visible blank to fill in.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { EncounterSetIcon, FaIcon, FaIconType, Modal } from '@5argon/arkham-life-ui';
+	import {
+		BuildQlQuery,
+		buildQlSearchUrl,
+		EncounterSetIcon,
+		FaIcon,
+		FaIconType,
+		HoverTooltip,
+		Modal
+	} from '@5argon/arkham-life-ui';
+	import type { CardSearch } from '$lib/components/profile/_framework/widget-renderer';
 	import * as m from '$lib/paraglide/messages.js';
 	import Doc from '$lib/docs/Doc.svelte';
 	import { scenarioIconSet } from './ScenarioSetIcon.svelte';
@@ -18,6 +28,7 @@ empty, as a visible blank to fill in.
 		image = null,
 		noteDoc = null,
 		scenario = null,
+		search = null,
 		children
 	}: {
 		/** No title, no tab. */
@@ -29,6 +40,8 @@ empty, as a visible blank to fill in.
 		/** Doc path under src/lib/docs. */
 		noteDoc?: string | null;
 		scenario?: string | null;
+		/** Its cards as a search on arkham.build. */
+		search?: CardSearch | null;
 		children: Snippet;
 	} = $props();
 
@@ -38,6 +51,13 @@ empty, as a visible blank to fill in.
 	const iconSet = $derived(scenario ? scenarioIconSet(scenario) : null);
 
 	let noteOpen = $state(false);
+
+	const searchPrefix = $derived(search?.scope ? `${search.scope} ${search.query ? '&' : ''}` : '');
+	const searchUrl = $derived(
+		search ? buildQlSearchUrl([search.scope, search.query].filter(Boolean).join(' & ')) : null
+	);
+	let searchLink = $state<HTMLElement | null>(null);
+	let searchShown = $state(false);
 </script>
 
 {#snippet heading()}
@@ -85,13 +105,34 @@ empty, as a visible blank to fill in.
 					{@render heading()}
 				{/if}
 			</h3>
+			{#if search && searchUrl}
+				<!-- eslint-disable svelte/no-navigation-without-resolve -->
+				<a
+					bind:this={searchLink}
+					href={searchUrl}
+					target="_blank"
+					rel="noopener"
+					aria-label={m.framework_widget_search_label()}
+					onmouseenter={() => (searchShown = true)}
+					onmouseleave={() => (searchShown = false)}
+					onfocus={() => (searchShown = true)}
+					onblur={() => (searchShown = false)}
+					class="bg-primary-100/90 dark:bg-primary-800/80 text-secondary-700 dark:text-secondary-200 hover:text-secondary-900 dark:hover:text-secondary-50 relative z-20 ml-auto shrink-0 rounded-full p-1 leading-none"
+				>
+					<FaIcon icon={FaIconType.Search} />
+				</a>
+				<!-- eslint-enable svelte/no-navigation-without-resolve -->
+			{/if}
 			{#if noteDoc}
 				<button
 					type="button"
 					onclick={() => (noteOpen = true)}
 					aria-label={m.framework_widget_note_label()}
 					title={m.framework_widget_note_label()}
-					class="bg-primary-100/90 dark:bg-primary-800/80 text-secondary-700 dark:text-secondary-200 hover:text-secondary-900 dark:hover:text-secondary-50 relative z-20 ml-auto shrink-0 cursor-pointer rounded-full p-1 leading-none"
+					class={[
+						'bg-primary-100/90 dark:bg-primary-800/80 text-secondary-700 dark:text-secondary-200 hover:text-secondary-900 dark:hover:text-secondary-50 relative z-20 shrink-0 cursor-pointer rounded-full p-1 leading-none',
+						search ? 'ml-1.5' : 'ml-auto'
+					]}
 				>
 					<FaIcon icon={FaIconType.NoticeInfo} />
 				</button>
@@ -102,6 +143,15 @@ empty, as a visible blank to fill in.
 		{@render children()}
 	</div>
 </section>
+
+{#if search}
+	<HoverTooltip visible={searchShown} referenceElement={searchLink}>
+		<p class="text-primary-700 dark:text-primary-300 pt-2 text-xs">
+			{m.framework_widget_search_label()}
+		</p>
+		<BuildQlQuery prefix={searchPrefix} query={search.query} />
+	</HoverTooltip>
+{/if}
 
 {#if noteDoc}
 	<Modal isOpen={noteOpen} onClose={() => (noteOpen = false)} title={title ?? ''} maxWidth="md">

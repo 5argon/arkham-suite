@@ -46,6 +46,7 @@ import {
 	isCircleUndoneMultiClass
 } from '$lib/campaign/utils/card-filters';
 import { hasTag } from '$lib/campaign/utils/card-tags';
+import { oneOf, type CardFilter } from '$lib/campaign/utils/card-query';
 import { ILLUSTRATORS, type Illustrator } from '$lib/campaign/utils/illustrators';
 import { isCardOwned } from '$lib/campaign/utils/ownership';
 import type { ClearGridRow } from '$lib/campaign/outcomes/clear-status';
@@ -211,13 +212,22 @@ export const utilization = (c: RenderContext, predicate: (card: Card) => boolean
 	decksRunning: decksRunning(c)
 });
 
-/** Every owned card matching `predicate`, lit by use; on an investigator's page, by their decks. */
-const cardUtilization = (predicate: (card: Card) => boolean, kinds?: () => CardKinds) =>
-	widget(CardUtilizationView, (c) => ({
+/** The page's class, as BuildQL. */
+const classScope = (c: RenderContext): string | null =>
+	c.classFilter ? oneOf('cls', [c.classFilter]) : null;
+
+/** Every owned card matching `predicate`, lit by use; on an investigator's page, by their decks. A
+ *  predicate that says itself in BuildQL makes it a search on arkham.build. */
+const cardUtilization = (predicate: CardFilter, kinds?: () => CardKinds): WidgetRenderer => ({
+	...widget(CardUtilizationView, (c) => ({
 		...utilization(c, predicate),
 		oneClass: !!c.classFilter,
 		kinds: kinds?.()
-	}));
+	})),
+	search: predicate.buildQl
+		? (c) => ({ scope: classScope(c), query: predicate.buildQl! })
+		: undefined
+});
 
 /** The same for a series of one product, in card number order. */
 const seriesUtilization = (predicate: (card: Card) => boolean) =>

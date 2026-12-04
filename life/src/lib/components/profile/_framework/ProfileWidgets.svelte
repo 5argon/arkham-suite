@@ -142,6 +142,7 @@
 			image={def.image ?? null}
 			noteDoc={def.noteDoc ?? null}
 			scenario={def.scenario ?? null}
+			search={renderer.search?.(c) ?? null}
 		>
 			{#if def.nonLog === 'full' && c.ctx.logOnly}
 				<NonLogPlaceholder />
