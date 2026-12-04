@@ -887,5 +887,10 @@
     "rulings": [
       "Power of the Dreamlands (2026-12-04): flipping YOUR asset facedown with dreams as a fail branch is a penalty (Explorer's Sextant, Lash of Ulthar), though Staff of Atal makes it pay."
     ]
+  },
+  "action-bold-fight": {
+    "rulings": [
+      "READ OFF THE TEXT since 2026-12-04, like ability-* and keyword-* (src/derived.ts, also from upgrade texts): every bold Fight/Evade/Investigate/Parley/Engage/Move/Resign of an ability (\"<b>Fight.</b>\", \"<b>Fight/Evade.</b>\", \"<b>Engage. Fight.</b>\", \"<b>Investigate</b> (your location)\"), not a mention (\"a <b>Fight</b> action\"). Lint `derived-written` refuses a hand-written copy. Write one only for an ability that performs the action without the bold word (Doppelgänger's evasion attempt). An investigator's ability gets none; one that has you take the action is action-take-immediate{action} (Ursula Downs, Daniela Reyes)."
+    ]
   }
 }

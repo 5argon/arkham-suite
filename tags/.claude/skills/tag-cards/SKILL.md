@@ -95,6 +95,12 @@ MEAN under the Arkham Horror LCG rules. The full rules reference ships in this p
   to it — a Fast event (Devil's Luck), a **[reaction]** (Armor of Ardennes), or a **Forced** ability
   (Sophie) — is a **separate axis**. Never bake "forced" into a window tag just because one member is
   Forced (`timing-when-take-damage`, not `timing-forced-when-take-damage`).
+- **Read off the text, never written**: the ability types (`ability-*`), the bold actions an ability
+  performs (`action-bold-*`: "<b>Fight.</b>", "<b>Fight/Evade.</b>") and the keywords (`keyword-*`)
+  come from `src/derived.ts` when the package builds, upgrade texts included. Lint `derived-written`
+  refuses a hand-written copy. Write `action-bold-*` only for an ability that performs the action
+  without the bold word (Doppelgänger); a card that has you TAKE an action is
+  `action-take-immediate` with `action`.
 - **Keywords** (Aloof, Retaliate, Hunter, Elusive, Massive, Peril, Bonded, Exceptional, Permanent,
   Myriad, Composure, Trap, Seal, Bless/Curse, …) each have a precise rules meaning — check the
   glossary before tagging an effect that references one.
@@ -137,7 +143,7 @@ or the review fixes are clobbered.
    variants + most similar confirmed cards with their tags), then fill its `tags` array with
    **TS object-literal expression strings** using the EXACT enum references from the digest —
    citing a precedent (or noFit-flagging) per the second cardinal rule. Examples:
-   - `"{ type: TagTypeActionBold.ActionBoldFight }"`
+   - `"{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Fight }"`
    - `"{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }"`
    - `"{ type: TagTypeHeal.HealHorrorInvestigator, value: 1 }"`
    - `"{ type: TagTypeDeckSearch.DeckSearchYou, range: { type: \"top\", cards: 3 } }"`

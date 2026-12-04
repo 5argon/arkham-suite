@@ -1,7 +1,6 @@
 import {
   TagTypeActionActivate,
   TagTypeActionAdditional,
-  TagTypeActionBold,
   TagTypeActionLose,
   TagTypeAoo,
   TagTypeAttach,
@@ -112,7 +111,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeLocationYour.LocationYourEnemy },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeEnemyRestriction.EnemyTargetAttacking },
@@ -182,7 +180,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["agility", "agility", "wild"],
     tags: [
       { type: TagTypeDeckMisc.DeckRestriction },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
       { type: TagTypeAuto.AutoEvade },
@@ -336,7 +333,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["combat", "agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeAuto.AutoSuccess },
     ],
@@ -367,7 +363,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "combat"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeMulticlass.MulticlassClassCount, reward: "combat" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: "dynamic", action: BasicAction.Fight },
       { type: TagTypeMulticlass.MulticlassClassCount, reward: "damage" },
@@ -382,7 +377,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["combat", "agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
@@ -408,7 +402,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat", "agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight },
       { type: TagTypeActionAdditional.ActionAdditionalAttack },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Fight },
@@ -476,7 +469,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["combat", "combat", "agility", "agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeLocationMove.LocationMoveInvestigatorSelf },
       { type: TagTypeRemote.RemoteMove },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Fight },
@@ -492,7 +484,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat", "agility", "wild"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight },
       { type: TagTypeActionAdditional.ActionAdditionalAttack },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Fight },
@@ -629,7 +620,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "intellect", "agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldInvestigate },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
       { type: TagTypeTraitSupport.TraitSupportRelic },
@@ -756,7 +746,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["agility", "agility"],
     tags: [
       { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
-      { type: TagTypeActionBold.ActionBoldMove },
       { type: TagTypeLocationMove.LocationMoveInvestigatorSelf },
       { type: TagTypeBuffCannot.CannotEngageYou },
     ],
@@ -956,7 +945,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat"],
     tags: [
       { type: TagTypeSlotAdditional.SlotAdditionalArcane },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: "dynamic", action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
     ],
@@ -1241,11 +1229,9 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["agility", "agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeCostAction.CostActionDiscardSelf },
-      { type: TagTypeActionBold.ActionBoldEvade },
       { type: TagTypeAuto.AutoEvade },
       { type: TagTypeEnemyEngage.EnemyEngageTargetEngaged },
       { type: TagTypeEnemyEngage.EnemyEngageEvadeMultiple },
@@ -1386,7 +1372,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeUsesStarting.UsesStartingAmmo, value: 0 },
       { type: TagTypeCostAction.CostActionSpendAmmo },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 3, action: BasicAction.Fight },
       { type: TagTypeDamage.DamageInsteadRange, from: 1, to: 3 },
       { type: TagTypeSkillValue.SkillValueSucceedByDynamic },
@@ -1417,7 +1402,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat"],
     tags: [
       { type: TagTypeUsesStarting.UsesStartingCharge, value: 6 },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1, action: BasicAction.Fight },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
@@ -1454,7 +1438,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "combat"],
     tags: [
       { type: TagTypeUsesStarting.UsesStartingCharge, value: 9 },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2, action: BasicAction.Fight },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
@@ -1470,7 +1453,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower", "willpower", "combat", "combat"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
@@ -1488,7 +1470,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeCostAction.CostActionMultiple },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight },
@@ -1516,7 +1497,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat", "combat", "combat"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeCostAction.CostActionMultiple },
@@ -1533,7 +1513,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect"],
     tags: [
       { type: TagTypeCostFree.CostFreeExhaustSelf },
-      { type: TagTypeActionBold.ActionBoldInvestigate },
       { type: TagTypeRemote.RemoteInvestigate },
     ],
   },
@@ -1602,7 +1581,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect"],
     tags: [
       { type: TagTypeUsesStarting.UsesStartingCharge, value: 4 },
-      { type: TagTypeActionBold.ActionBoldInvestigate },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Intellect, action: BasicAction.Investigate },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1, action: BasicAction.Investigate },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
@@ -1636,7 +1614,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "intellect"],
     tags: [
       { type: TagTypeUsesStarting.UsesStartingCharge, value: 6 },
-      { type: TagTypeActionBold.ActionBoldInvestigate },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Intellect, action: BasicAction.Investigate },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2, action: BasicAction.Investigate },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
@@ -1736,7 +1713,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeUsesStarting.UsesStartingCharge, value: 3 },
       { type: TagTypeCostAction.CostActionSpendCharge },
-      { type: TagTypeActionBold.ActionBoldEvade },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Agility, action: BasicAction.Evade },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1, action: BasicAction.Evade },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade },
@@ -1769,7 +1745,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeUsesStarting.UsesStartingCharge, value: 4 },
       { type: TagTypeCostAction.CostActionSpendCharge },
-      { type: TagTypeActionBold.ActionBoldEvade },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Agility, action: BasicAction.Evade },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2, action: BasicAction.Evade },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade },
@@ -1889,7 +1864,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeUsesStarting.UsesStartingCharge, value: 3 },
       { type: TagTypeCostAction.CostActionExhaustSelf },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1, action: BasicAction.Fight },
@@ -2049,9 +2023,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSlotShare.SlotShare, copies: 2 },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeCondition.ConditionCopies, zone: "in-play" },
-      { type: TagTypeActionBold.ActionBoldMove },
       { type: TagTypeLocationMove.LocationMoveInvestigatorSelf },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: "dynamic", action: BasicAction.Fight },
       { type: TagTypeSoak.SoakHealth, value: 2 },
       { type: TagTypeSoak.SoakSanity, value: 2 },

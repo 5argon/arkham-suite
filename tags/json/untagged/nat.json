@@ -118,7 +118,6 @@
   "name": "Clean Them Out",
   "text": "<b>Fight.</b> When this action begins, gain 2 resources.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 2 }"
   ]
  },
@@ -128,7 +127,6 @@
   "text": "Fast. Play after an enemy attacks you, even if that attack was canceled.\n<b>Fight.</b> This attack targets the attacking enemy.",
   "tags": [
    "{ type: TagTypeTimingAfter.TimingAfterEnemyAttacks }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeEnemyRestriction.EnemyTargetAttacking }"
   ]
  },
@@ -148,8 +146,6 @@
   "text": "<b>Engage.</b> <b>Fight.</b> Choose a non-[[Elite]] enemy at your location or a connecting location. Move that enemy to your location, engage it, and attack it.",
   "tags": [
    "{ type: TagTypeEnemyEngage.EnemyEngageEffect }",
-   "{ type: TagTypeActionBold.ActionBoldEngage }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeLocationConnecting.LocationConnectingEnemy }",
    "{ type: TagTypeLocationMove.LocationMoveEnemyToYou }",
@@ -171,7 +167,6 @@
   "name": "Monster Slayer",
   "text": "<b>Fight.</b> This attack deals +1 damage.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeSkillCommit.SkillCommitWildIcon }"
   ]
@@ -181,7 +176,6 @@
   "name": "One-Two Punch",
   "text": "<b>Fight.</b> You get +1 [combat] for this attack. If you succeed, you may fight that enemy again. You get +2 [combat] and deal +1 damage for that attack.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
    "{ type: TagTypeActionAdditional.ActionAdditionalAttack }",
@@ -235,7 +229,6 @@
   "text": "Fast. Play when an enemy attacks you <i>(before resolving that attack)</i>.\n<b>Fight.</b> This attack targets the attacking enemy. You get +2 [combat] and deal +1 damage for this attack.",
   "tags": [
    "{ type: TagTypeTimingWhen.TimingWhenEnemyAttacks }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeEnemyRestriction.EnemyTargetAttacking }"
@@ -247,8 +240,6 @@
   "text": "Fast. Play during any [free] window.\n<b>Engage. Fight.</b> Choose a non-[[Elite]] enemy up to 2 locations away. Move that enemy to your location, engage it, and attack it.",
   "tags": [
    "{ type: TagTypeEnemyEngage.EnemyEngageEffect }",
-   "{ type: TagTypeActionBold.ActionBoldEngage }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeLocationConnecting.LocationConnectingEnemy }",
    "{ type: TagTypeLocationMove.LocationMoveEnemyToYou }",
@@ -359,7 +350,6 @@
   "name": "One-Two Punch",
   "text": "<b>Fight.</b> You automatically succeed and deal +1 damage for this attack. You may fight again. You get +3 [combat] and deal +2 damage for that attack.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeAuto.AutoSuccess }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeActionAdditional.ActionAdditionalAttack }",

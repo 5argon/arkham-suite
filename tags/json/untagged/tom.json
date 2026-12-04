@@ -18,7 +18,6 @@
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 2 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
@@ -45,7 +44,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 4 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }"
   ]
@@ -82,7 +80,6 @@
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 }",
    "{ type: TagTypeTimingAfter.TimingAfterEnemyAttacks }",
    "{ type: TagTypeCostReaction.CostReactionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeEnemyRestriction.EnemyTargetAttacking }"
@@ -105,7 +102,6 @@
   "name": "\"Make 'em sing\"",
   "text": "<b>Parley.</b> Choose an enemy at your location and test [combat] (X), where X is that enemy's remaining health. If you succeed, automatically evade that enemy and discover 1 clue at your location.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldParley }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeTestInitiate.TestInitiateCombat, difficulty: \"dynamic\" }",
    "{ type: TagTypeEnemyValue.EnemyValueRemainingHealth }",
@@ -159,7 +155,6 @@
   "name": "Physical Fitness",
   "text": "<b>Move.</b> After this move, heal 2 damage.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldMove }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }",
    "{ type: TagTypeHeal.HealDamageYou, value: 2 }"
   ]
@@ -185,7 +180,6 @@
   "text": "<b>Investigate</b> ([intellect]). You get +2 [intellect] for this investigation. If you succeed, heal 1 horror.",
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 2, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeHeal.HealHorrorYou, value: 1 }"
@@ -237,7 +231,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 4 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: \"Retaliate\" }"
@@ -270,7 +263,6 @@
   "name": "Physical Fitness",
   "text": "<b>Move.</b> After this move, heal 3 damage.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldMove }",
    "{ type: TagTypeHeal.HealDamageYou, value: 3 }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }"
   ]
@@ -328,7 +320,6 @@
   "name": "Stakeout",
   "text": "<b>Investigate</b> ([intellect]). You get +3 [intellect] for this investigation. If you succeed, discover 1 additional clue at your location and heal 2 horror.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 3, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 }",
@@ -363,7 +354,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 6 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 3, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeCostReaction.CostReactionSpendAmmo }",

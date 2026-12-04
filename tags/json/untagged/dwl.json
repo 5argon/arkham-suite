@@ -28,7 +28,6 @@
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: \"dynamic\" }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }"
@@ -56,10 +55,8 @@
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModSetBase.StatsModSetBase, value: 4, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModSetBase.StatsModSetBase, value: 4, action: BasicAction.Investigate }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }",
    "{ type: TagTypeSoak.SoakHealth, value: 2 }",
@@ -71,7 +68,6 @@
   "name": "Blackjack",
   "text": "[action]: <b>Fight.</b> You get +1 [combat] for this attack. If you perform this attack against an enemy engaged with another investigator and you fail, you deal no damage.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeEnemyEngage.EnemyEngageWithAnother }"
   ]
@@ -152,7 +148,6 @@
   "name": "Seeking Answers",
   "text": "<b>Investigate.</b> If you succeed, instead of discovering a clue at your location, discover a clue at a connecting location.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeClueAdditional.ClueAdditionalOtherLocation, value: 1, instead: true }"
   ]
@@ -209,7 +204,6 @@
   "tags": [
    "{ type: TagTypeChaosDownside.ChaosDownsideAction }",
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 3 }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Intellect, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 }",
@@ -255,7 +249,6 @@
   "name": "Bind Monster",
   "text": "<b>Evade.</b> This evasion attempt uses [willpower] instead of [agility]. If you succeed and the enemy is non‑[[Elite]], evade it and attach Bind Monster to it.\n[reaction] When attached enemy would ready: Test [willpower] (3). If you succeed, attached enemy does not ready. If you fail, discard Bind Monster.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Agility, action: BasicAction.Evade }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
@@ -273,7 +266,6 @@
   "tags": [
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\", action: BasicAction.Fight }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 2 }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeCondition.ConditionResource, comparison: \"max\", value: 0 }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeCostFree.CostFreeSpendResource }"
@@ -296,7 +288,6 @@
   "text": "<b>Evade.</b> If you succeed, if the enemy is non-[[Elite]], evade the enemy and move it to a connecting location.",
   "tags": [
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeLocationMove.LocationMoveEnemyDisplace }"
   ]
@@ -318,7 +309,6 @@
   "name": "Kukri",
   "text": "[action]: <b>Fight.</b> You get +1 [combat] for this attack. If you succeed, you may spend 1 additional action to deal +1 damage for this attack.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
    "{ type: TagTypeCostAction.CostActionMultiple }",
@@ -358,7 +348,6 @@
   "tags": [
    "{ type: TagTypeCondition.ConditionClueHeld }",
    "{ type: TagTypeDamage.DamagePlus, value: \"dynamic\" }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Intellect, instead: SkillType.Combat, action: BasicAction.Fight }"
   ]
  },
@@ -408,7 +397,6 @@
   "tags": [
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }",
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 5 }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenSkull }",
@@ -436,9 +424,7 @@
   "name": "Fire Extinguisher",
   "text": "[action]: <b>Fight.</b> You get +1 [combat] for this attack.\n[action] Exile Fire Extinguisher: <b>Evade.</b> You get +3 [agility] for this test. If you are successful, evade each other enemy engaged with you, as well.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeExile.ExileSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: 3, action: BasicAction.Evade }",
    "{ type: TagTypeTestless.TestlessEvade }",
@@ -453,7 +439,6 @@
   "text": "Either (choose one):\n- <b>Fight.</b> You get +3 [combat] and deal +2 damage for this attack. Exile Flare.\n- Search the top 9 cards of any investigator's deck for an [[Ally]] asset and put it into play under your control. Then, exile Flare. Shuffle the searched deck.",
   "tags": [
    "{ type: TagTypePlayArea.PlayAreaFromInvestigator }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 3, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 2 }",
    "{ type: TagTypeExile.ExileSelf }",
@@ -535,8 +520,7 @@
   "name": "\"I'm outta here!\"",
   "text": "Play only if there is a scenario card with a 'resign' ability in play.\n<b>Resign.</b> You get the hell out of here.",
   "tags": [
-   "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
-   "{ type: TagTypeActionBold.ActionBoldResign }"
+   "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }"
   ]
  },
  {
@@ -544,7 +528,6 @@
   "name": "Switchblade",
   "text": "Fast.\n[action] <b>Fight.</b> You get +2 [combat] for this attack. If you succeed by 2 or more, this attack deals +1 damage.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }"
@@ -575,7 +558,6 @@
   "text": "Uses (4 charges).\n[action] Spend one charge: <b>Fight.</b> This attack uses [willpower] instead of [combat]. You get +2 [willpower] and deal +1 damage for this attack. If a [skull], [cultist], [tablet], [elder_thing], or [auto_fail] symbol is revealed during this attack, take 1 horror. ",
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 4 }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
@@ -764,7 +746,6 @@
   "text": "Uses (3 ammo).\n[action] Spend 1 ammo: <b>Fight.</b> You get +3 [combat] and deal +2 damage for this attack. Cannot be used to attack enemies engaged with you.",
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 3, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 2 }",
    "{ type: TagTypeEnemyEngage.EnemyEngageNotWithYou }",
@@ -849,7 +830,6 @@
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeChaosDownside.ChaosDownsideAction }",
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 3 }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Intellect, action: BasicAction.Investigate }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: 2, action: BasicAction.Investigate }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 2 }",
@@ -927,7 +907,6 @@
   "text": "Researched. Uses (3 supplies).\n[action] Spend 1 supply: <b>Fight.</b> Attack with a base [combat] skill of 6. This attack deals +2 damage.",
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingSupply, value: 3 }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModSetBase.StatsModSetBase, value: 6 }",
    "{ type: TagTypeDamage.DamagePlus, value: 2 }",
    "{ type: TagTypeCostAction.CostActionSpendSupply }"
@@ -939,7 +918,6 @@
   "text": "Researched. Uses (4 supplies).\n[action] Spend 1 supply: <b>Evade.</b> Evade with a base [agility] skill of 6.",
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingSupply, value: 4 }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeStatsModSetBase.StatsModSetBase, value: 6 }",
    "{ type: TagTypeCostAction.CostActionSpendSupply }"
   ]
@@ -1064,7 +1042,6 @@
   "name": "Monster Slayer",
   "text": "<b>Fight.</b> If this attack succeeds against a non-[[Elite]] enemy, defeat that enemy.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeEnemyMitigation.EnemyMitigationDefeat }"
@@ -1076,7 +1053,6 @@
   "text": "Uses (3 ammo).\n[action] Spend 1 ammo: <b>Fight.</b> You get +5 [combat] for this attack. This attack deals +2 damage.",
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 5, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 2 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }"
@@ -1101,7 +1077,6 @@
   "name": "Deciphered Reality",
   "text": "<b>Investigate.</b> The difficulty of this skill test is equal to the highest shroud value among revealed locations in play. If you succeed, discover 1 clue from each revealed location in play.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeLocationShroud.LocationShroudDependent }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeClueAdditional.ClueAdditionalOtherLocation, value: \"dynamic\", instead: false }"
@@ -1115,7 +1090,6 @@
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\", action: BasicAction.Fight }",
    "{ type: TagTypeCostAction.CostActionMultiple }",
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 4 }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeDamage.DamagePlus, value: 2 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }"
   ]
@@ -1136,7 +1110,6 @@
   "text": "Uses (4 charges).\n[action] Spend 1 charge: <b>Fight.</b> This attack uses [willpower] instead of [combat]. You get +3 [willpower] and deal +2 damage for this attack. If a [skull], [cultist], [tablet], [elder_thing], or [auto_fail] symbol is revealed during this attack, take 2 horror.",
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 4 }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: 3, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 2 }",

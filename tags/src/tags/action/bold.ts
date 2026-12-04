@@ -10,6 +10,11 @@ export enum TagTypeActionBold {
   ActionBoldResign = "action-bold-resign",
 }
 
+/**
+ * An ability that performs the action, bold on the card ("<b>Fight.</b>"). Read off the text when the
+ * JSON is compiled (`src/derived.ts`); write one only for an ability that performs the action without
+ * the bold word (Doppelgänger). A card that has you TAKE the action is action-take-immediate.
+ */
 interface TagActionBoldBase extends TagBase {}
 
 export interface TagActionBoldFight extends TagActionBoldBase {

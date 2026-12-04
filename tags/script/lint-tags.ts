@@ -77,6 +77,9 @@ const typeIs = (prefix: string) => (t: Tag) => t.type.startsWith(prefix);
 const typeEq = (id: string) => (t: Tag) => t.type === id;
 
 const cardText = await loadCardText();
+const { deriveTags } = await import("../dist/derived.js");
+/** What each card has written by hand, apart from what its text gives it. */
+const writtenTags = new Map((await loadCorpus()).map((c) => [c.code, c.tags]));
 
 // ---------- per-card checks ----------
 for (const c of corpus) {
@@ -88,6 +91,11 @@ for (const c of corpus) {
     if (c.tags.length) report("ERROR", "weakness-tagged", c, `${c.subtype} card carries ${c.tags.length} tag(s) — weaknesses stay untagged`);
     continue;
   }
+
+  // derived-written: a tag the text gives (src/derived.ts) is never written by hand too
+  for (const d of deriveTags(c as never) as Tag[])
+    if (writtenTags.get(c.code)?.some((t) => t.type === d.type && t.upgrade === d.upgrade))
+      report("ERROR", "derived-written", c, `${d.type}${d.upgrade ? ` (${d.upgrade})` : ""} is read off the text — drop the hand-written one`);
 
   // text-drift: the card database words the card differently now (an erratum, a reprint's fix, a
   // typo) — read the new text, then `yarn sync-text --write` takes it

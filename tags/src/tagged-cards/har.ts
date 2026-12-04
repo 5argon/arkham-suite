@@ -1,5 +1,4 @@
 import {
-  TagTypeActionBold,
   TagTypeAuto,
   TagTypeClueAdditional,
   TagTypeClueDiscover,
@@ -248,7 +247,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldInvestigate },
       { type: TagTypeGainResource.GainResourceYou, value: 2 },
     ],
   },
@@ -290,7 +288,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "combat"],
     tags: [
       { type: TagTypeCostOther.CostDiscardCard },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Intellect, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: "dynamic", action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: "dynamic" },
@@ -407,7 +404,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "intellect", "combat"],
     tags: [
       { type: TagTypeCondition.ConditionClueHeld },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Intellect, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 2, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: "dynamic" },
@@ -436,7 +432,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "agility", "agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldInvestigate },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 },
       { type: TagTypeClueAdditional.ClueAdditionalOtherLocation, value: 2, instead: true },

@@ -6,7 +6,6 @@
   "tags": [
    "{ type: TagTypeTimingAfter.TimingAfterEnemyAttacks }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
    "{ type: TagTypeEnemyRestriction.EnemyTargetAttacking }",
    "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Fight }"
@@ -22,7 +21,6 @@
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeEnemyEngage.EnemyEngageEffect }",
    "{ type: TagTypeEnemyEngage.EnemyEngageWithYou }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeEnemyRestriction.EnemyTargetAttacking }"
@@ -148,7 +146,6 @@
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 6 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
@@ -207,7 +204,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 4 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }"
   ]
@@ -217,7 +213,6 @@
   "name": "Machete",
   "text": "[action]: <b>Fight</b> ([combat]). You get +1 [combat] for this attack. If you succeed and the attacked enemy is the only enemy engaged with you, you may exhaust Machete to deal +1 damage for this attack.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeCondition.ConditionEngagedAlone }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
@@ -306,7 +301,6 @@
   "name": "Sledgehammer",
   "text": "[action]: <b>Fight</b> ([combat]). This attack deals + 1 damage.\n[action][action]: <b>Fight</b> ([combat]). You get +3 [combat] for this attack. If you succeed, you may exhaust Sledgehammer for this attack to deal +2 damage.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeCostAction.CostActionMultiple }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 3, action: BasicAction.Fight }",
@@ -322,7 +316,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 3, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: \"dynamic\" }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByDynamic }",
@@ -350,7 +343,6 @@
    "{ type: TagTypeUsesStarting.UsesStartingSupply, value: 3 }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeCostAction.CostActionSpendSupply }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 1, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 }"
@@ -374,7 +366,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingSecret, value: 4 }",
    "{ type: TagTypeCostAction.CostActionSpendSecret }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeRemote.RemoteInvestigate }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 1, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
@@ -416,7 +407,6 @@
   "name": "Through the Cracks",
   "text": "<b>Evade</b> ([agility]). You get +1 [agility] for this evasion for each clue you control (to a maximum of +3). If you succeed, you may disengage from each enemy engaged with you and move to a revealed connecting location.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\", action: BasicAction.Evade }",
    "{ type: TagTypeCondition.ConditionClueHeld }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }",
@@ -463,7 +453,6 @@
   "name": "Through the Cracks",
   "text": "<b>Evade</b> ([agility]). You get +2 [agility] for this evasion for each clue you control (to a maximum of +6). If you succeed, you may disengage from each enemy engaged with you and move to a revealed connecting location.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\", action: BasicAction.Evade }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }",
    "{ type: TagTypeEnemyEngage.EnemyEngageDisengage, fromAll: true }",
@@ -509,7 +498,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 4 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeEnemyRestriction.EnemyTargetExhausted }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }"
@@ -556,7 +544,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingSupply, value: 6 }",
    "{ type: TagTypeCostAction.CostActionSpendSupply }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Intellect, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 1 }"
@@ -567,7 +554,6 @@
   "name": "Breaking and Entering",
   "text": "<b>Investigate</b> ([intellect]). Add your [agility] to your [intellect] for this investigation. If you succeed by 2 or more, you may automatically evade an enemy at this location. This action does not provoke attacks of opportunity.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
    "{ type: TagTypeAuto.AutoEvade }",
@@ -581,7 +567,6 @@
   "name": "Paint the Town Red",
   "text": "<b>Parley.</b> Search the top 9 cards of the encounter deck for a non-[[Elite]] enemy, draw it, and gain resources equal to that enemy's printed health. Shuffle the encounter deck.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldParley }",
    "{ type: TagTypeDeckSearch.DeckSearchEncounter, range: { type: \"top\", cards: 9 } }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeDeckDraw.DeckDrawEncounter, value: 1 }",
@@ -627,7 +612,6 @@
   "name": "Decisive Strike",
   "text": "<b>Fight</b> ([combat]). You get +2 [combat] and deal +1 damage for this attack. If this attack defeats an enemy, gain 5 resources.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 5 }"
@@ -673,7 +657,6 @@
   "text": "Uses (3 charges).\n[action]: <b>Fight</b> ([willpower]). If you succeed, you may spend 1 charge to deal +1 damage for this attack. If you reveal a [skull] token during this test, remove 1 charge from Cosmic Flame (if you cannot, take 1 damage and discard this card).",
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 3 }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
    "{ type: TagTypeCostAction.CostActionSpendCharge }",
@@ -717,7 +700,6 @@
   "text": "Uses (3 charges).\n[action]: <b>Investigate</b> ([willpower]). If you succeed, you may spend 1 charge to discover 1 additional clue at your location. If you reveal a [cultist] token during this test, remove 1 charge from Second Sight (if you cannot, take 1 horror and discard this card).",
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 3 }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Intellect, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeCostAction.CostActionSpendCharge }",
@@ -818,7 +800,6 @@
   "name": "Augur of Elokoss",
   "text": "<b>Investigate</b> ([intellect]). Add your [willpower] to your [intellect] for this investigation. If you succeed, discover 1 additional clue at your location. If you succeed and a token with a symbol was revealed during this test, you may discard a [[Terror]] or [[Hex]] treachery from any investigator's threat area.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 }",
@@ -838,7 +819,6 @@
   "text": "Uses (4 charges).\n[action]: <b>Fight</b> ([willpower]). You get +2 [willpower] and deal +1 damage for this attack. If you succeed, you may spend 1 charge to deal 1 damage to an enemy at your location. If you reveal a [skull] token during this test, remove 1 charge from Cosmic Flame (if you cannot, take 1 damage and discard this card).",
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 4 }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
@@ -923,7 +903,6 @@
   "name": "Meat Cleaver",
   "text": "[action]: <b>Fight</b> ([combat]). You get +1 [combat] for this attack (+2 [combat] instead if you have 3 or fewer remaining sanity). If this attack defeats an enemy, you may heal 1 horror.\n[reaction] When you trigger the above [action] ability, take 1 horror: This attack deals +1 damage.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeCondition.ConditionSanity, comparison: \"max\", value: 3 }",
@@ -950,7 +929,6 @@
   "name": "\"Shove off!\"",
   "text": "<b>Evade</b> ([agility]). If you succeed, deal 1 damage to the evaded enemy. If you fail, return \"Shove off!\" to your hand at the end of your turn.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }",
    "{ type: TagTypeTestless.TestlessDamageEvadedEnemy, value: 1 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionFail }",
@@ -1001,7 +979,6 @@
   "name": "Old Compass",
   "text": "[action]: <b>Investigate</b> ([intellect]). Your location gets -1 shroud for this investigation. If you fail, you may exhaust Old Compass to attempt this test again. If you do, your location gets -2 shroud for this investigation, instead.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeLocationShroud.LocationShroudReduction, value: 1 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionFail }",
    "{ type: TagTypeTestRepeat.TestRepeatFailed }",
@@ -1026,7 +1003,6 @@
   "name": "Meat Cleaver",
   "text": "[action]: <b>Fight</b> ([combat]). You get +2 [combat] for this attack (+3 [combat] instead if you have 3 or fewer remaining sanity). If this attack defeats an enemy, you may heal 1 horror.\n[reaction] When you trigger the above [action] ability, take 1 horror: This attack deals +1 damage.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 3, action: BasicAction.Fight }",
    "{ type: TagTypeCondition.ConditionSanity, comparison: \"max\", value: 3 }",
@@ -1040,7 +1016,6 @@
   "name": "Broken Bottle",
   "text": "[action]: <b>Fight</b> ([combat]). You get +1 [combat] for this attack. If you succeed, you may discard Broken Bottle to deal +1 damage for this attack.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
    "{ type: TagTypeCostAction.CostActionDiscardSelf }",
@@ -1058,7 +1033,6 @@
   "name": "Hand-Crank Flashlight",
   "text": "[action]: <b>Investigate</b> ([intellect]). You get +1 [intellect] for this test. If you succeed, you may discard Hand-Crank Flashlight for your location to get -1 shroud until the end of the round.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 1, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeCostAction.CostActionDiscardSelf }",

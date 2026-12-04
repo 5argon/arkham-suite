@@ -1,6 +1,5 @@
 import {
   TagTypeActionAdditional,
-  TagTypeActionBold,
   TagTypeAttach,
   TagTypeAuto,
   TagTypeChaosDownside,
@@ -150,7 +149,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldInvestigate },
       { type: TagTypeLocationShroud.LocationShroudReduction, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionFail },
       { type: TagTypeTestRepeat.TestRepeatFailed },
@@ -165,7 +163,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1, action: BasicAction.Fight },
       { type: TagTypeGainResource.GainResourceYou, value: 1 },
@@ -215,7 +212,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLimit.LimitInPlay, trait: "Trap", count: 1, per: "location" },
       { type: TagTypeTimingForced.TimingForcedEntersLocation },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
-      { type: TagTypeActionBold.ActionBoldEvade },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Intellect, instead: SkillType.Agility, action: BasicAction.Evade },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1, action: BasicAction.Evade },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade },
@@ -237,7 +233,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeAttach.AttachLocation },
       { type: TagTypeTimingForced.TimingForcedEntersLocation },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
-      { type: TagTypeActionBold.ActionBoldInvestigate },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Intellect, action: BasicAction.Investigate },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1, action: BasicAction.Investigate },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
@@ -255,8 +250,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["combat", "agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
-      { type: TagTypeActionBold.ActionBoldEvade },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1 },
       { type: TagTypeLocationConnecting.LocationConnectingEnemy },
     ],
@@ -295,7 +288,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLimit.LimitInPlay, trait: "Trap", count: 1, per: "location" },
       { type: TagTypeTimingForced.TimingForcedEntersLocation },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1, action: BasicAction.Fight },
       { type: TagTypeCostReaction.CostReactionDiscardSelf },
@@ -433,7 +425,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeUsesStarting.UsesStartingAmmo, value: 2 },
       { type: TagTypeCostAction.CostActionSpendAmmo },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 3, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeCostAction.CostActionDiscardSelf },
@@ -449,8 +440,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["combat", "agility", "wild"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
-      { type: TagTypeActionBold.ActionBoldEvade },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeLocationConnecting.LocationConnectingEnemy },
@@ -515,7 +504,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat", "agility", "wild"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: 2, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 2 },

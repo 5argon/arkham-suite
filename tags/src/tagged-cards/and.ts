@@ -1,6 +1,5 @@
 import {
   TagTypeActionAdditional,
-  TagTypeActionBold,
   TagTypeActionSupport,
   TagTypeAuto,
   TagTypeBuffInvestigatorStats,
@@ -142,7 +141,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses },
       { type: TagTypeLocationYour.LocationYourEnemy },
-      { type: TagTypeActionBold.ActionBoldParley },
       { type: TagTypeGainResource.GainResourceYou, value: 2 },
     ],
   },
@@ -156,7 +154,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses },
       { type: TagTypeCostAction.CostActionExhaustSelf },
-      { type: TagTypeActionBold.ActionBoldParley },
       { type: TagTypeLocationConnecting.LocationConnectingEnemy },
       { type: TagTypeLocationMove.LocationMoveInvestigatorSelf },
       { type: TagTypeEnemyEngage.EnemyEngageEffect },
@@ -186,7 +183,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect"],
     tags: [
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
-      { type: TagTypeActionBold.ActionBoldInvestigate },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Investigate },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
@@ -213,7 +209,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Fight },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
@@ -229,7 +224,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldInvestigate },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 2, action: BasicAction.Investigate },
       { type: TagTypeLocationProperty.LocationClueZero },
       { type: TagTypeLocationMove.LocationMoveInvestigatorSelf },
@@ -243,7 +237,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "intellect"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldParley },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
       { type: TagTypeEnemyEngage.EnemyEngageDisengage },
@@ -262,7 +255,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldEvade },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: 2, action: BasicAction.Evade },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
@@ -277,7 +269,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["combat", "agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight },
       { type: TagTypeEnemyRestriction.EnemyTargetExhausted },
       { type: TagTypeDamage.DamagePlus, value: 1 },
@@ -350,7 +341,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeUsesStarting.UsesStartingSupply, value: 3 },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses },
       { type: TagTypeCostAction.CostActionExhaustSelf },
-      { type: TagTypeActionBold.ActionBoldInvestigate },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Investigate },
     ],
   },
@@ -376,7 +366,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "agility"],
     tags: [
       { type: TagTypeCostAction.CostActionExhaustSelf },
-      { type: TagTypeActionBold.ActionBoldParley },
       { type: TagTypeLocationConnecting.LocationConnectingEnemy },
       { type: TagTypeLocationMove.LocationMoveInvestigatorSelf },
       { type: TagTypeEnemyEngage.EnemyEngageEffect },
@@ -406,7 +395,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "intellect", "wild"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldInvestigate },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Intellect, action: BasicAction.Investigate },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Intellect, action: BasicAction.Investigate },
       { type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After },
@@ -421,7 +409,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "willpower", "wild"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldEvade },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Evade },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
@@ -436,7 +423,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["combat", "combat", "wild"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeEnemyRestriction.EnemyTargetExhausted },

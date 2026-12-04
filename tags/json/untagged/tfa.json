@@ -36,7 +36,6 @@
   "text": "[reaction] After you move to a location: Take an investigate action. (Limit once per round.)\n[elder_sign] effect: +1. After this test ends, you may move to a connecting location.",
   "tags": [
    "{ type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }",
    "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Investigate }"
   ]
@@ -93,7 +92,6 @@
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeEnemyEngage.EnemyEngageNotWithYou }"
@@ -176,7 +174,6 @@
   "text": "[action]: <b>Fight.</b> You get +1 [combat] for this attack.\n[reaction] After an enemy attack deals damage to you during the enemy phase, exhaust Survival Knife: <b>Fight.</b> This attack targets the attacking enemy. You get +2 [combat] and deal +1 damage for this attack.",
   "tags": [
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage, source: \"enemy-attack\" }",
@@ -205,7 +202,6 @@
   "text": "[action] If Handcuffs is not attached to an enemy: <b>Evade.</b> Use only on a [[Humanoid]] enemy. This evasion attempt uses [combat] instead of [agility]. If you succeed, attach Handcuffs to the just-evaded enemy.\nIf the attached enemy is non-[[Elite]], it cannot ready and doom cannot be placed on it.",
   "tags": [
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeEnemyRestriction.EnemyTraitRestriction, trait: \"Humanoid\" }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Combat, instead: SkillType.Agility, action: BasicAction.Evade }",
    "{ type: TagTypeAttach.AttachEnemy }",
@@ -342,7 +338,6 @@
   "tags": [
    "{ type: TagTypeDamage.DamagePlus, value: \"dynamic\" }",
    "{ type: TagTypeCostOther.CostDamageSelf }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: \"dynamic\", action: BasicAction.Fight }"
   ]
@@ -354,7 +349,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 8 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModPump.StatsModPumpUses, useType: \"ammo\", valuePerPump: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\", action: BasicAction.Fight }"
   ]
@@ -367,7 +361,6 @@
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 4 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeEnemyEngage.EnemyEngageTargetEngaged }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 4, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamageSpread, value: 4 }"
@@ -416,7 +409,6 @@
   "tags": [
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }",
    "{ type: TagTypeTraitSupport.TraitSupportRelic }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }"
@@ -428,7 +420,6 @@
   "text": "<b>Parley.</b> Choose a non-weakness [[Humanoid]] enemy at your location and test [intellect] (3). This test gets +X difficulty, where X is that enemy's horror value. If you succeed, shuffle the chosen enemy into the encounter deck. If the chosen enemy is [[Elite]], automatically evade it instead.",
   "tags": [
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
-   "{ type: TagTypeActionBold.ActionBoldParley }",
    "{ type: TagTypeTestInitiate.TestInitiateIntellect, difficulty: 3 }",
    "{ type: TagTypeEnemyRestriction.EnemyTraitRestriction, trait: \"Humanoid\" }",
    "{ type: TagTypeEnemyRestriction.EnemyNonWeakness }",
@@ -475,7 +466,6 @@
   "name": "Ancient Stone",
   "text": "[action]: <b>Investigate.</b> Your location gets +3 shroud for this investigation. If you succeed, discover 1 additional clue at your location, discard Ancient Stone, and record in your Campaign Log that \"you have identified the stone.\" Next to this, in parentheses, record the difficulty of this skill test.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelf }"
@@ -496,7 +486,6 @@
   "name": "Otherworldly Compass",
   "text": "[action] Exhaust Otherworldly Compass: <b>Investigate.</b> Your location gets -X shroud for this investigation. X is the number of revealed locations connected to your location.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeLocationShroud.LocationShroudReduction, value: \"dynamic\" }"
   ]
@@ -604,7 +593,6 @@
    "{ type: TagTypeTimingPhaseSequence.PhaseUpkeepEnds, timing: TimingQualifier.AtIf }",
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 5 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelf }"
@@ -637,7 +625,6 @@
   "name": "Slip Away",
   "text": "<b>Evade.</b> Add your [intellect] to your skill value for this evasion attempt. If you succeed by 2 or more and the evaded enemy is non-[[Elite]], it does not ready during the next upkeep phase.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Intellect, action: BasicAction.Evade }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
@@ -773,7 +760,6 @@
    "{ type: TagTypeChaosDownside.ChaosDownsideDiscard }",
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 4 }",
    "{ type: TagTypeCostAction.CostActionSpendCharge }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Agility, action: BasicAction.Evade }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenSkull }",
@@ -940,7 +926,6 @@
    "{ type: TagTypeChaosSeal.ChaosSealToken0 }",
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 3 }",
    "{ type: TagTypeCostAction.CostActionSpendCharge }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: \"dynamic\", action: BasicAction.Fight }",
@@ -963,7 +948,6 @@
    "{ type: TagTypeChaosDownside.ChaosDownsideDiscard }",
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 5 }",
    "{ type: TagTypeCostAction.CostActionSpendCharge }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Agility, action: BasicAction.Evade }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: 3, action: BasicAction.Evade }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }",
@@ -997,7 +981,6 @@
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
    "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeEnemyValue.EnemyValueFightReduction }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeDiscardPile.DiscardPileToDeck }"
@@ -1050,7 +1033,6 @@
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
    "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeLocationShroud.LocationShroudReduction, value: 1 }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 }",
    "{ type: TagTypeDiscardPile.DiscardPileToDeck }"
@@ -1066,7 +1048,6 @@
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
    "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeEnemyValue.EnemyValueEvadeReduction }",
    "{ type: TagTypeEnemyEngage.EnemyEngageEvadeMultiple }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByDynamic }",
@@ -1167,7 +1148,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 3, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 2 }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenSkull }",
@@ -1231,7 +1211,6 @@
    "{ type: TagTypeUsesReplenish.UsesReplenish, useType: \"ammo\", conditional: true }",
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 1 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 2 }"
@@ -1251,7 +1230,6 @@
   "name": "Timeworn Brand",
   "text": "[action] If Timeworn Brand is ready: <b>Fight.</b> You get +2 [combat] and deal +1 damage for this attack.\n[action] Exhaust Timeworn Brand: <b>Fight.</b> Add your [willpower] to your skill value for this attack. This attack deals +3 damage. If this attack defeats an [[Elite]] enemy, draw 3 cards. (Max once per game.)",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",

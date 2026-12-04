@@ -1,5 +1,4 @@
 import {
-  TagTypeActionBold,
   TagTypeChaosDownside,
   TagTypeChaosReveal,
   TagTypeChaosSeal,
@@ -46,7 +45,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeDamage.DamagePlus, value: 2 },
       { type: TagTypeCostOther.CostDamageSelf },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: 2, action: BasicAction.Fight },
     ],
@@ -59,7 +57,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat", "combat"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeTimingWhen.TimingWhenEnemyAttacks },
@@ -124,7 +121,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingPhaseSequence.PhaseUpkeepEnds, timing: TimingQualifier.AtIf },
       { type: TagTypeUsesStarting.UsesStartingAmmo, value: 5 },
       { type: TagTypeCostAction.CostActionSpendAmmo },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
@@ -142,7 +138,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosDownside.ChaosDownsideDiscard },
       { type: TagTypeUsesStarting.UsesStartingCharge, value: 5 },
       { type: TagTypeCostAction.CostActionSpendCharge },
-      { type: TagTypeActionBold.ActionBoldEvade },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Agility, action: BasicAction.Evade },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: 1, action: BasicAction.Evade },
       { type: TagTypeLocationMove.LocationMoveInvestigatorSelf },

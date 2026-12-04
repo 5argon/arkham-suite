@@ -1,6 +1,5 @@
 import {
   TagTypeActionAdditional,
-  TagTypeActionBold,
   TagTypeCampaign,
   TagTypeCancel,
   TagTypeChaosEffect,
@@ -102,7 +101,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeUsesStarting.UsesStartingAmmo, value: 2 },
       { type: TagTypeCostAction.CostActionSpendAmmo },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionFail },
@@ -136,7 +134,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeUsesStarting.UsesStartingKey, value: 2 },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses },
-      { type: TagTypeActionBold.ActionBoldInvestigate },
       { type: TagTypeLocationShroud.LocationShroudReduction, value: 2 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
     ],
@@ -360,7 +357,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeUsesSelfPlace.UsesSelfPlace, useType: "ammo", conditional: true },
       { type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 },
       { type: TagTypeCostAction.CostActionSpendAmmo },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionFail },
@@ -473,7 +469,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTestless.TestlessDamageYourLocation, value: 1, ownFight: true },
       { type: TagTypeUsesStarting.UsesStartingSupply, value: 3 },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeCostAction.CostActionSpendSupply },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 2 },
