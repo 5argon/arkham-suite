@@ -56,6 +56,8 @@ describe('card queries', () => {
 		}
 		expect(searched).toContain('regularTactic');
 		expect(searched).toContain('weaponAssets');
+		expect(searched).toContain('ritaEvade');
+		expect(searched).toContain('fightEvents');
 		expect(searched).not.toContain('harveyDraws');
 	});
 });

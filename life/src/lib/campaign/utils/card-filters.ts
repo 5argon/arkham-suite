@@ -112,27 +112,28 @@ export const hasHealth = (min: number): CardFilter =>
 export const hasSanity = (min: number): CardFilter =>
 	queried((c) => (c.sanity ?? 0) >= min, `sa >= ${min}`);
 
-/** With an ability that is any of these actions. */
-export const hasAction = (...actions: TestingBasicAction[]): ((c: Card) => boolean) =>
-	hasTag(...actions.map((action) => `action-bold-${action}`));
+/** With an ability that is any of these actions. Its BuildQL looks for the bold word in the text, the
+ *  way arkham-starter.com's searches do ("<b>Evade", "Fight/Evade"): close to the tags, which are read
+ *  off the same words, but it also finds a weakness or a card that only names the action, and misses
+ *  an action an upgrade adds (Summoned Servitor) or one without the bold word (Doppelgänger). */
+export const hasAction = (...actions: TestingBasicAction[]): CardFilter =>
+	queried(
+		hasTag(...actions.map((action) => `action-bold-${action}`)),
+		`text ?? [${actions.flatMap((action) => [`"<b>${action}"`, `"/${action}"`]).join(', ')}]`
+	);
 
 /** A card of this type that also meets `pred`. */
-const ofType =
-	(type: CardType, pred: (c: Card) => boolean) =>
-	(c: Card): boolean =>
-		c.cardType === type && pred(c);
+const ofType = (type: CardType, pred: CardFilter): CardFilter => allOf(ofCardType(type), pred);
 
 export const isFastEvent = ofType(CardType.Event, hasTag('keyword-fast'));
 
 /** An event with an ability that is this action. */
-export const eventWithAction = (action: TestingBasicAction): ((c: Card) => boolean) =>
+export const eventWithAction = (action: TestingBasicAction): CardFilter =>
 	ofType(CardType.Event, hasAction(action));
 
 /** A Spell asset with an ability that is any of these actions. */
-export const spellAssetWithAction = (...actions: TestingBasicAction[]): ((c: Card) => boolean) => {
-	const acts = hasAction(...actions);
-	return ofType(CardType.Asset, (c) => hasTrait('spell')(c) && acts(c));
-};
+export const spellAssetWithAction = (...actions: TestingBasicAction[]): CardFilter =>
+	ofType(CardType.Asset, allOf(hasTrait('spell'), hasAction(...actions)));
 
 export const healsDamage = hasTag('c-heal-damage');
 
