@@ -283,7 +283,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "intellect"],
     tags: [
-      { type: TagTypeTimingAfter.TimingAfterEvadeEnemy },
+      { type: TagTypeTimingAfter.TimingAfterEvadeEnemy, successful: true },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
       { type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 1 },
@@ -484,7 +484,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "intellect", "wild"],
     tags: [
-      { type: TagTypeTimingAfter.TimingAfterEvadeEnemy },
+      { type: TagTypeTimingAfter.TimingAfterEvadeEnemy, successful: true },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },

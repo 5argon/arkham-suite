@@ -701,7 +701,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect"],
     tags: [
-      { type: TagTypeTimingAfter.TimingAfterEvadeEnemy },
+      { type: TagTypeTimingAfter.TimingAfterEvadeEnemy, successful: true },
       { type: TagTypeTimingWhen.TimingWhenDefeatEnemy },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
@@ -948,7 +948,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect", "intellect"],
     tags: [
-      { type: TagTypeTimingAfter.TimingAfterEvadeEnemy },
+      { type: TagTypeTimingAfter.TimingAfterEvadeEnemy, successful: true },
       { type: TagTypeTimingWhen.TimingWhenDefeatEnemy },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeUsesAccumulate.UsesAccumulate, tokenName: "evidence" },

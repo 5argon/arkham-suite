@@ -976,7 +976,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "agility"],
     tags: [
-      { type: TagTypeTimingAfter.TimingAfterEvadeEnemy },
+      { type: TagTypeTimingAfter.TimingAfterEvadeEnemy, successful: true },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeTestless.TestlessClue, value: 1 },

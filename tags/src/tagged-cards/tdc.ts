@@ -134,7 +134,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "willpower", "intellect", "intellect", "intellect", "intellect", "combat", "agility", "agility", "agility", "agility", "agility"],
     tags: [
       { type: TagTypeTestless.TestlessClue, value: 1 },
-      { type: TagTypeTimingAfter.TimingAfterEvadeEnemy },
+      { type: TagTypeTimingAfter.TimingAfterEvadeEnemy, successful: true },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
     ],

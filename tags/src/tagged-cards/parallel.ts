@@ -289,7 +289,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     icons: ["willpower", "willpower", "willpower", "willpower", "intellect", "intellect", "intellect", "combat", "agility", "agility", "agility", "agility"],
     tags: [
-      { type: TagTypeTimingAfter.TimingAfterEvadeEnemy },
+      { type: TagTypeTimingAfter.TimingAfterEvadeEnemy, successful: true },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
       { type: TagTypeChaosSeal.ChaosSealTokenBless },
       { type: TagTypeChaosSeal.ChaosSealTokenCurse },

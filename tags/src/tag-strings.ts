@@ -1273,6 +1273,8 @@ export const tagStrings: Record<string, Record<string, string>> = {
     "desc_compound_uses": "Starts with uses of its own (Canteen's 3 supplies), which playing it again renews.",
     "tag_compound_near_death": "Near Death",
     "tag_compound_testless": "Testless",
+    "tag_compound_evade_consequence": "Evade Consequence",
+    "desc_compound_evade_consequence": "Automatically evades an enemy as a skill test's result (e.g. Cheap Shot, Breaking and Entering): it counts for \"after you evade\" (Rita Young), not for \"after you successfully evade\" (Sticky Fingers).",
     "desc_compound_testless": "Gets a result with no skill test, whatever your skills: clues, damage, evading, moving or removing an enemy (e.g. Sneak Attack, Stray Cat). Not an effect during a skill test, such as an \"if successful\" result or an automatic success (Cheap Shot, Toe to Toe).",
     "desc_compound_near_death": "Better the more hurt you are: with little health or sanity left, or scaling with the damage or horror on you (e.g. Desperate Search, Fight or Flight).",
     "tag_compound_precision": "Precision",

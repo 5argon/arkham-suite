@@ -1257,7 +1257,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "agility"],
     tags: [
-      { type: TagTypeTimingAfter.TimingAfterEvadeEnemy },
+      { type: TagTypeTimingAfter.TimingAfterEvadeEnemy, successful: true },
       { type: TagTypeTimingAfter.TimingAfterSuccessfullyInvestigate },
       { type: TagTypeCostDiscount.CostDiscount, amount: "dynamic" },
       { type: TagTypeSkillValue.SkillValueSucceedByDynamic },

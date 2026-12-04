@@ -181,6 +181,7 @@ export enum CompoundTagType {
   Uses = "c-uses",
   NearDeath = "c-near-death",
   Testless = "c-testless",
+  EvadeConsequence = "c-evade-consequence",
 }
 
 const registry: CompoundTagBase[] = [];
@@ -1316,6 +1317,22 @@ export const compoundTagNearDeath = defineCompound({
     { type: TagTypeCondition.ConditionHealth, where: { comparison: "max" } },
     { type: TagTypeCondition.ConditionDamageOnYou, unless: { comparison: "max" } },
     { type: TagTypeCondition.ConditionHorrorOnYou, unless: { comparison: "max" } },
+  ],
+});
+
+/**
+ * Evade Consequence: an enemy automatically evaded as a skill test's result, in ST.7 (Cheap Shot after
+ * an attack, Breaking and Entering after an investigation, Stunning Blow). It counts as evading for
+ * "after you evade" (Rita Young, Covert Ops), not as a successful evasion (Sticky Fingers). An automatic
+ * evade with no test (Stray Cat) is not one.
+ */
+export const compoundTagEvadeConsequence = defineCompound({
+  type: CompoundTagType.EvadeConsequence,
+  tags: [TagTypeAuto.AutoEvade],
+  onlyWith: [
+    ...Object.values(TagTypeSkillTestCondition),
+    ...Object.values(TagTypeSkillValue),
+    ...Object.values(TagTypeTimingSkill),
   ],
 });
 

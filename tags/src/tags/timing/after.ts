@@ -49,6 +49,13 @@ export interface TagTimingAfterEngageEnemy extends TagTimingAfterBase {
 /** Reaction/play window after an enemy is evaded (you evade, or an enemy at your location is evaded) — the evade counterpart to timing-after-engage-enemy. */
 export interface TagTimingAfterEvadeEnemy extends TagTimingAfterBase {
   type: TagTypeTimingAfter.TimingAfterEvadeEnemy;
+  /**
+   * "After you SUCCESSFULLY evade" (Sticky Fingers, Lucius Galloway): only a successful evasion
+   * attempt. An enemy evaded automatically, with no test (Stray Cat) or as a result of another test
+   * in ST.7 (Cheap Shot, Breaking and Entering), is not successfully evaded, so it triggers only the
+   * plain "after you evade" (Rita Young, Covert Ops).
+   */
+  successful?: true;
 }
 
 /**
