@@ -61,6 +61,14 @@ describe('card tags', () => {
 		const named = (name: string) => getAllCards().find((c) => c.name === name)!;
 		expect(addsTwoCurses(named('Deep Knowledge'))).toBe(true);
 		expect(addsTwoCurses(named('Tempt Fate'))).toBe(false);
+		// You choose how many.
+		expect(addsTwoCurses(named('Ríastrad'))).toBe(true);
+		expect(addsTwoCurses(named('Accursed'))).toBe(true);
+		expect(addsTwoCurses(named('Wicked Athame'))).toBe(true);
+		expect(addsTwoCurses(named('Rite of Equilibrium'))).toBe(true);
+		// The game sets how many.
+		expect(addsTwoCurses(named('Stirring Up Trouble'))).toBe(false);
+		expect(addsTwoCurses(named('Justify the Means'))).toBe(false);
 		expect(placesOwnClue(named('Forewarned'))).toBe(true);
 		expect(placesOwnClue(named('Quick Study'))).toBe(true);
 		// From the token bank, and up to 3 at once.

@@ -87,25 +87,44 @@ export function lacksTag(...ids: string[]): CardFilter {
 
 type DetailValue = string | number | boolean;
 
-/** The details a tag must have, each a value or `{ not: value }` for any other. */
-export type WantedDetails = Record<string, DetailValue | { not: DetailValue }>;
+/** The details a tag must have, each a value, `{ not: value }` for any other, or `{ atLeast: n }`. */
+export type WantedDetails = Record<
+	string,
+	DetailValue | { not: DetailValue } | { atLeast: number }
+>;
 
-/** Has one of these tags with the details: `hasTagWhere('chaos-bag-add-curse', { value: 2 })`. A form of
- *  a customizable card has its printed tags and its upgrade's. Says itself with the details in braces,
- *  `ct == "chaos-bag-add-curse{value:2}"`, `!` before a value it must not be. */
-export function hasTagWhere(types: string | string[], details: WantedDetails): CardFilter {
+/** Whether a tag has the details. */
+function hasDetails(t: TagDetail, details: WantedDetails): boolean {
+	return Object.entries(details).every(([key, v]) => {
+		const own = t[key];
+		if (typeof v !== 'object') return String(own ?? '') === String(v);
+		if ('not' in v) return String(own ?? '') !== String(v.not);
+		return typeof own === 'number' && own >= v.atLeast;
+	});
+}
+
+/** The details in braces: `value:2`, `source:!card`, `value:>=2`. */
+function detailsQuery(details: WantedDetails): string {
+	return Object.entries(details)
+		.map(([key, v]) =>
+			typeof v !== 'object'
+				? `${key}:${v}`
+				: 'not' in v
+					? `${key}:!${v.not}`
+					: `${key}:>=${v.atLeast}`
+		)
+		.join(',');
+}
+
+/** Has one of these tags with the details, or with any of the other sets of details given:
+ *  `hasTagWhere('chaos-bag-add-curse', { value: 2 })`. A form of a customizable card has its printed
+ *  tags and its upgrade's. Says itself with the details in braces, `ct == "chaos-bag-add-curse{value:2}"`. */
+export function hasTagWhere(
+	types: string | string[],
+	...alternatives: [WantedDetails, ...WantedDetails[]]
+): CardFilter {
 	const ids = typeof types === 'string' ? [types] : types;
 	for (const id of ids) askedTags.add(id);
-	const wanted = Object.entries(details);
-	const accepts = (t: TagDetail) =>
-		wanted.every(([key, v]) =>
-			typeof v === 'object'
-				? String(t[key] ?? '') !== String(v.not)
-				: String(t[key] ?? '') === String(v)
-		);
-	const asked = wanted
-		.map(([key, v]) => (typeof v === 'object' ? `${key}:!${v.not}` : `${key}:${v}`))
-		.join(',');
 	return queried(
 		(c) => {
 			const upgrade = FORM_UPGRADE.get(c);
@@ -113,10 +132,10 @@ export function hasTagWhere(types: string | string[], details: WantedDetails): C
 				(t) =>
 					ids.includes(t.type) &&
 					(upgrade === undefined || t.upgrade === undefined || t.upgrade === upgrade) &&
-					accepts(t)
+					alternatives.some((details) => hasDetails(t, details))
 			);
 		},
-		tagQuery(ids.map((id) => `${id}{${asked}}`))
+		tagQuery(ids.flatMap((id) => alternatives.map((d) => `${id}{${detailsQuery(d)}}`)))
 	);
 }
 

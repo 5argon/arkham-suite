@@ -223,8 +223,14 @@ export const isInvestigationSucceedBy = allOf(
 	anyOf(isNotSkill, hasIntellectIcon, hasWildIcon)
 );
 
-/** Adds exactly 2 curse tokens to the chaos bag (Deep Knowledge). */
-export const addsTwoCurses = hasTagWhere('chaos-bag-add-curse', { value: 2 });
+/** Can add exactly 2 curse tokens to the chaos bag: it adds 2 (Deep Knowledge), or as many as you choose
+ *  up to 2 or more (Ríastrad's "up to 3"), or any number you choose (Rite of Equilibrium's X). */
+export const addsTwoCurses = hasTagWhere(
+	'chaos-bag-add-curse',
+	{ value: 2 },
+	{ comparison: 'max', value: { atLeast: 2 } },
+	{ comparison: 'max', value: 'dynamic' }
+);
 
 /** A talent that turns your resources into skill value. */
 export const isResourceTalent = allOf(hasTrait('talent'), pumpsOwnResources);

@@ -79,6 +79,9 @@ describe('card queries', () => {
 			hasTagWhere('clue-place-your-location', { value: 1, fromBank: { not: true } }).buildQl
 		).toBe('ct == "clue-place-your-location{value:1,fromBank:!true}"');
 		expect(lacksTag('c-seal', 'c-bless').buildQl).toBe('ct !?? ["c-seal", "c-bless"]');
+		expect(filters.addsTwoCurses.buildQl).toBe(
+			'ct ?? ["chaos-bag-add-curse{value:2}", "chaos-bag-add-curse{comparison:max,value:>=2}", "chaos-bag-add-curse{comparison:max,value:dynamic}"]'
+		);
 	});
 
 	it('find the same cards as their filters', () => {
@@ -93,7 +96,8 @@ describe('card queries', () => {
 			['costsBetween', filters.costsBetween(2, Infinity)],
 			['typeWithTrait', typeWithTrait(CardType.Event, 'tactic')],
 			['lacksTag', lacksTag('c-draw', 'c-seal')],
-			['hasTagWhere', hasTagWhere('chaos-bag-add-curse', { value: { not: 2 } })]
+			['hasTagWhere', hasTagWhere('chaos-bag-add-curse', { value: { not: 2 } })],
+			['hasTagWhere atLeast', hasTagWhere('chaos-bag-add-curse', { value: { atLeast: 3 } })]
 		];
 		// A text search only roughly follows the tags of the bold actions and Fast.
 		const exact = [...said, ...made].filter(
