@@ -17,6 +17,7 @@ import {
 	isValueAlly,
 	isTestless,
 	isStatFreeSupport,
+	usesSpellAction,
 	forcesElderSign,
 	findsElderSign,
 	isToughAsset,
@@ -185,6 +186,10 @@ describe('card tags', () => {
 		expect(hasTag('c-support')(named('Double Team'))).toBe(true);
 		expect(isStatFreeSupport(named('Double Team'))).toBe(false);
 		expect(isStatFreeSupport(named('Stand Together'))).toBe(true);
+		// Played with an action, or an [action] ability; not a Fast event nor a skill.
+		expect(usesSpellAction(named('Shrivelling'))).toBe(true);
+		expect(usesSpellAction(named('Ward of Protection'))).toBe(false);
+		expect(usesSpellAction(named('Seal of the Elder Sign'))).toBe(false);
 		// An automatic evade as a test's result, not one with no test.
 		for (const name of ['Polished Cane', 'Breaking and Entering', 'Stunning Blow', 'Cheap Shot']) {
 			expect(hasTag('c-evade-consequence')(named(name)), name).toBe(true);

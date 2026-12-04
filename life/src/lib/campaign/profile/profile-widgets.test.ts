@@ -148,8 +148,9 @@ describe("investigators' own widgets", () => {
 	});
 
 	it('the regular back trait widgets are for every trait a regular back lets in', () => {
-		// Their own widgets: Charlie Kane's Ally assets, the Agatha Cranes' events.
-		const otherwise = new Set(['09018 ally', '11007 insight', '11008 spell']);
+		// Their own widgets: Charlie Kane's Ally assets, the Agatha Cranes' events, Marie Lambeau's Spell
+		// cards her extra action can go to.
+		const otherwise = new Set(['09018 ally', '11007 insight', '11008 spell', '05006 spell']);
 		const traits: string[] = [];
 		for (const { code } of investigatorIdentities())
 			for (const o of (cardByCode(code)?.deckOptions ?? []).filter((o) => !o.not))

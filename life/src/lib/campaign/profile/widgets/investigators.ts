@@ -151,7 +151,6 @@ export const REGULAR_BACK_TRAITS: TraitAccess[] = [
 	// Ursula Downs
 	{ id: 'regularRelic', trait: 'relic', investigators: ['04002'], accessOnly: ['04002'] },
 	// Marie Lambeau
-	{ id: 'regularSpell', trait: 'spell', investigators: ['05006'] },
 	// Akachi Onyele, Marie Lambeau, Kōhaku Narukami
 	{
 		id: 'regularOccult',
@@ -1028,8 +1027,8 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			{
 				id: 'marieSpellActions',
 				slug: 'action-ability-spell-card-usage',
-				label: m.framework_label_spell_action_abilities,
-				why: 'Her doom gives an extra action for Spell abilities: Spell cards with an action ability.',
+				label: m.framework_label_marie_spell_actions,
+				why: 'With doom among her cards she gets an extra action, only to play a Spell card or activate a Spell [action] ability: Spell assets and events played with an action, and Spell cards with an [action] ability. Not a Fast Spell event, which takes no action to play (Ward of Protection, Deny Existence), nor a Spell skill, which is committed.',
 				fullWidth: true
 			}
 		]

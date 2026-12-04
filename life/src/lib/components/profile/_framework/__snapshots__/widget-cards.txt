@@ -6723,166 +6723,6 @@ rule: ia = "04002" & tr == "relic" & cls !?? ["seeker", "neutral"]
 54002 Hallowed Mirror
 60421 Grotesque Statue
 
-## regularSpell · 05006 Marie Lambeau (154)
-title: Spell Card Usage
-why: Cards with the spell trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
-ability: While you have 1 or more doom among cards you control, you may take an additional action during your turn, which can only be used to play [[Spell]] cards or activate [[Spell]] [action] abilities. / [elder_sign] effect: +1. You may add 1 doom to or remove 1 doom from a card you control.
-rule: ia = "05006" & tr == "spell"
-01560 Shrivelling
-01561 Scrying
-01565 Ward of Protection
-01566 Blinding Light
-01568 Mind Wipe
-01569 Blinding Light
-01689 Rite of Seeking
-01690 Scrying
-02028 Rite of Seeking
-02030 Clarity of Mind
-02031 Bind Monster
-02112 Song of the Dead
-02153 Hypnotic Gaze
-02154 Shrivelling
-02191 Blood Pact
-02233 Rite of Seeking
-02267 Moonlight Ritual
-02306 Shrivelling
-02307 Ward of Protection
-03032 Alchemical Transmutation
-03034 Astral Travel
-03153 Storm of Spirits
-03192 Archaic Glyphs
-03193 Archaic Glyphs
-03197 Recharge
-03266 Arcane Insight
-03268 Suggestion
-03270 Ward of Protection
-03311 Time Warp
-03312 Seal of the Elder Sign
-04029 Mists of R'lyeh
-04110 Counterspell
-04266 Blood Eclipse
-04267 Feed the Mind
-04271 Mists of R'lyeh
-04310 Shards of the Void
-04311 Seal of the Seventh Sign
-04313 Alter Fate
-05032 Deny Existence
-05033 Eldritch Inspiration
-05113 Banish
-05157 Wither
-05158 Sixth Sense
-05280 Deny Existence
-05321 Wither
-05322 Sixth Sense
-06029 Open Gate
-06117 Read the Signs
-06163 Healing Words
-06164 Ethereal Form
-06201 Spectral Razor
-06202 Word of Command
-06205 Lucid Dreaming
-06325 The Eye of Truth
-07020 Hand of Fate
-07027 Obfuscation
-07030 Tides of Fate
-07117 Armageddon
-07118 Eye of Chaos
-07119 Shroud of Shadows
-07153 Radiant Smite
-07155 Gaze of Ouraxsh
-07158 Blood Pact
-07162 Manipulate Destiny
-07193 Ríastrad
-07221 Shield of Faith
-07226 Armageddon
-07227 Eye of Chaos
-07228 Shroud of Shadows
-07261 Enchant Weapon
-07301 Hallow
-07308 Rite of Equilibrium
-08029 Fang of Tyr'thrha
-08068 Healing Words
-08090 Brand of Cthugha
-08092 Brand of Cthugha
-08101 Divination
-08103 Divination
-08108 Ethereal Slip
-08109 Blur
-08110 Ethereal Slip
-08111 Blur
-08117 Earthly Serenity
-08118 Enchanted Bow
-08119 Earthly Serenity
-09051 Orphic Theory
-09081 Power Word
-09087 Explosive Ward
-09088 String of Curses
-09090 Ghastly Possession
-09093 Moonlight Ritual
-10024 Absolution
-10035 Eyes of Valusia
-10094 Drain Essence
-10100 Ethereal Form
-10101 Read the Signs
-10102 Spectral Razor
-10105 Seal of the Elders
-11026 Hunter's Mark
-11041 Cosmic Revelation
-11058 Doppelgänger
-11066 Breath of the Sleeper
-11067 Eyes of the Dreamer
-11071 Spectral Shield
-11072 Whispers of Doom
-11114 Blood of K'n-yan
-11124 Dimensional Vortex
-12059 Cosmic Flame
-12062 Second Sight
-12067 Soul Link
-12070 Augur of Elokoss
-12071 Cosmic Flame
-14048 Veil of Thalarion
-14054 Lunar Sight
-14055 Reality Fracture
-50008 Mind Wipe
-51008 Clarity of Mind
-52004 Archaic Glyphs
-52006 Suggestion
-52007 Alchemical Transmutation
-52008 Storm of Spirits
-53001 Blood Eclipse
-53007 Mists of R'lyeh
-53009 Alter Fate
-60209 Feed the Mind
-60217 Occult Invocation
-60282 Commune with the Cosmos
-60407 Azure Flame
-60408 Clairvoyance
-60409 Ineffable Truth
-60416 Voice of Ra
-60420 Eldritch Inspiration
-60423 Hypnotic Gaze
-60425 Azure Flame
-60426 Clairvoyance
-60427 Ineffable Truth
-60429 Recharge
-60430 Azure Flame
-60431 Clairvoyance
-60432 Ineffable Truth
-60461 Shadowmeld
-60462 Consume Life
-60464 Infuse Life
-60465 Mirror Form
-60466 Spiritual Charm
-60467 Blood Curse
-60472 Blood Ward
-60473 Retribution
-60474 Dread Curse of Azathoth
-60477 Blood Curse
-60480 Ultimate Sacrifice
-60481 Second Sight
-60482 Shadowmeld
-60483 Bend Blood
-
 ## regularOccult · 03004 Akachi Onyele (7)
 title: Non-mystic Occult Card Usage
 why: Cards with the occult trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
@@ -10283,55 +10123,97 @@ rule: ia = "60501" & ct == "c-fail-forward"
 60558 Old Compass
 60569 On the Brink
 
-## marieSpellActions · 05006 Marie Lambeau (66)
-title: Action Ability Spell Card Usage
-why: Her doom gives an extra action for Spell abilities: Spell cards with an action ability.
+## marieSpellActions · 05006 Marie Lambeau (119)
+title: Extra Action Spell Card Usage
+why: With doom among her cards she gets an extra action, only to play a Spell card or activate a Spell [action] ability: Spell assets and events played with an action, and Spell cards with an [action] ability. Not a Fast Spell event, which takes no action to play (Ward of Protection, Deny Existence), nor a Spell skill, which is committed.
 ability: While you have 1 or more doom among cards you control, you may take an additional action during your turn, which can only be used to play [[Spell]] cards or activate [[Spell]] [action] abilities. / [elder_sign] effect: +1. You may add 1 doom to or remove 1 doom from a card you control.
-rule: ia = "05006" & tr == "spell" & ct == "ability-action"
+rule: ia = "05006" & tr == "spell" & (ct == "ability-action" | ((t == "asset" | t == "event") & ct !== "keyword-fast"))
 01560 Shrivelling
 01561 Scrying
+01566 Blinding Light
+01569 Blinding Light
 01689 Rite of Seeking
+01690 Scrying
 02028 Rite of Seeking
 02030 Clarity of Mind
+02031 Bind Monster
 02112 Song of the Dead
 02154 Shrivelling
+02191 Blood Pact
 02233 Rite of Seeking
+02267 Moonlight Ritual
 02306 Shrivelling
 03032 Alchemical Transmutation
+03034 Astral Travel
+03153 Storm of Spirits
 03192 Archaic Glyphs
 03193 Archaic Glyphs
+03197 Recharge
+03266 Arcane Insight
 03268 Suggestion
 04029 Mists of R'lyeh
+04266 Blood Eclipse
 04267 Feed the Mind
 04271 Mists of R'lyeh
 04310 Shards of the Void
+04311 Seal of the Seventh Sign
+05113 Banish
 05157 Wither
 05158 Sixth Sense
 05321 Wither
 05322 Sixth Sense
+06117 Read the Signs
 06163 Healing Words
+06164 Ethereal Form
+06201 Spectral Razor
+06202 Word of Command
+06205 Lucid Dreaming
 07117 Armageddon
 07118 Eye of Chaos
 07119 Shroud of Shadows
+07153 Radiant Smite
+07155 Gaze of Ouraxsh
+07158 Blood Pact
+07162 Manipulate Destiny
+07193 Ríastrad
+07221 Shield of Faith
 07226 Armageddon
 07227 Eye of Chaos
 07228 Shroud of Shadows
+07261 Enchant Weapon
+07301 Hallow
+07308 Rite of Equilibrium
+08029 Fang of Tyr'thrha
 08068 Healing Words
 08090 Brand of Cthugha
 08092 Brand of Cthugha
 08101 Divination
 08103 Divination
+08108 Ethereal Slip
 08109 Blur
+08110 Ethereal Slip
 08111 Blur
 08117 Earthly Serenity
 08118 Enchanted Bow
 08119 Earthly Serenity
+09051 Orphic Theory
 09081 Power Word
+09087 Explosive Ward
+09088 String of Curses
+10024 Absolution
 10035 Eyes of Valusia
+10094 Drain Essence
+10100 Ethereal Form
+10101 Read the Signs
+10102 Spectral Razor
+11041 Cosmic Revelation
 11066 Breath of the Sleeper
 11067 Eyes of the Dreamer
+11072 Whispers of Doom
+11114 Blood of K'n-yan
 12059 Cosmic Flame
 12062 Second Sight
+12070 Augur of Elokoss
 12071 Cosmic Flame
 14054 Lunar Sight
 14055 Reality Fracture
@@ -10339,21 +10221,32 @@ rule: ia = "05006" & tr == "spell" & ct == "ability-action"
 52004 Archaic Glyphs
 52006 Suggestion
 52007 Alchemical Transmutation
+52008 Storm of Spirits
+53001 Blood Eclipse
 53007 Mists of R'lyeh
+53009 Alter Fate
 60209 Feed the Mind
+60217 Occult Invocation
+60282 Commune with the Cosmos
 60407 Azure Flame
 60408 Clairvoyance
 60409 Ineffable Truth
+60416 Voice of Ra
 60425 Azure Flame
 60426 Clairvoyance
 60427 Ineffable Truth
+60429 Recharge
 60430 Azure Flame
 60431 Clairvoyance
 60432 Ineffable Truth
 60461 Shadowmeld
+60462 Consume Life
+60464 Infuse Life
+60466 Spiritual Charm
 60474 Dread Curse of Azathoth
 60481 Second Sight
 60482 Shadowmeld
+60483 Bend Blood
 
 ## maryBless · 07001 Sister Mary (27)
 title: Bless Token Card Usage

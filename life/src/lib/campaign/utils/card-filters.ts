@@ -371,6 +371,17 @@ export const isStatFreeSupport = allOf(
 	lacksTag('c-protector-tank')
 );
 
+/** A Spell card an extra action for Spells can go to: one played with an action (an asset or event
+ *  without Fast), or one with an [action] ability. Not a Fast one, played with no action (Ward of
+ *  Protection), nor a skill, which is committed. */
+export const usesSpellAction = allOf(
+	hasTrait('spell'),
+	anyOf(
+		hasTag('ability-action'),
+		allOf(anyOf(ofCardType(CardType.Asset), ofCardType(CardType.Event)), lacksTag('keyword-fast'))
+	)
+);
+
 /** Can add exactly 2 curse tokens to the chaos bag: it adds 2 (Deep Knowledge), or as many as you choose
  *  up to 2 or more (Ríastrad's "up to 3"), or any number you choose (Rite of Equilibrium's X). */
 export const addsTwoCurses = hasTagWhere(
