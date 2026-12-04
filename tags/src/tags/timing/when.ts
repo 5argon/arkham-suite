@@ -74,10 +74,16 @@ export interface TagTimingWhenDefeated extends TagTimingWhenBase {
 export interface TagTimingWhenTakeDamage extends TagTimingWhenBase {
   type: TagTypeTimingWhen.TimingWhenTakeDamage;
   source?: "enemy-attack";
+  /** What the trigger does is bad for you, a Forced test or limit (Enchanted Armor, Miskatonic Archaeology
+   *  Funding): no payoff for being hurt. */
+  penalty?: true;
 }
 
 /** The horror twin of timing-when-take-damage, with the same `source` narrowing. */
 export interface TagTimingWhenTakeHorror extends TagTimingWhenBase {
   type: TagTypeTimingWhen.TimingWhenTakeHorror;
   source?: "enemy-attack";
+  /** What the trigger does is bad for you, a Forced test or limit (Enchanted Armor, Miskatonic Archaeology
+   *  Funding): no payoff for being hurt. */
+  penalty?: true;
 }

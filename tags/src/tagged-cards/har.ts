@@ -505,8 +505,8 @@ const taggedCards: TaggedCard[] = [
     icons: [],
     tags: [
       { type: TagTypeSlotAdditional.SlotAdditionalAlly, restrictedToTrait: "Miskatonic" },
-      { type: TagTypeTimingWhen.TimingWhenTakeDamage },
-      { type: TagTypeTimingWhen.TimingWhenTakeHorror },
+      { type: TagTypeTimingWhen.TimingWhenTakeDamage, penalty: true },
+      { type: TagTypeTimingWhen.TimingWhenTakeHorror, penalty: true },
     ],
   },
   {

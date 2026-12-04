@@ -130,7 +130,8 @@
   },
   "timing-when-take-damage": {
     "rulings": [
-      "A timing WINDOW is neutral — never bake 'forced' into it just because one member responds with a Forced ability (Sophie). How the card responds (Fast event / [reaction] / Forced) is a separate axis."
+      "A timing WINDOW is neutral — never bake 'forced' into it just because one member responds with a Forced ability (Sophie). How the card responds (Fast event / [reaction] / Forced) is a separate axis.",
+      "penalty: true when the trigger is bad for you, a Forced test or limit (ruled 2026-12-05, for the Thorns widget): Enchanted Armor's willpower test, Miskatonic Archaeology Funding's limit on Miskatonic assets. Not a payoff for being hurt (Detective Sherman, Lesson Learned)."
     ]
   },
   "skill-value-*": {
