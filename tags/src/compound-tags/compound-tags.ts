@@ -179,6 +179,7 @@ export enum CompoundTagType {
   Parley = "c-parley",
   Uses = "c-uses",
   NearDeath = "c-near-death",
+  Testless = "c-testless",
 }
 
 const registry: CompoundTagBase[] = [];
@@ -295,6 +296,8 @@ export const compoundTagSupport = defineCompound({
     // giving a teammate resources, or committing to a teammate's test
     TagTypeGainResource.GainResourceInvestigator,
     TagTypeCommit.CommitOtherInvestigator,
+    // your skill added to another investigator's test (Double Team)
+    { type: TagTypeStatsModAddStat.StatsModAddStat, where: { other: true } },
   ],
 });
 
@@ -1312,6 +1315,31 @@ export const compoundTagNearDeath = defineCompound({
     { type: TagTypeCondition.ConditionHealth, where: { comparison: "max" } },
     { type: TagTypeCondition.ConditionDamageOnYou, unless: { comparison: "max" } },
     { type: TagTypeCondition.ConditionHorrorOnYou, unless: { comparison: "max" } },
+  ],
+});
+
+/** Testless: a result with no skill test, so whatever your skills: clues, damage, evading, moving or
+ *  removing an enemy, or succeeding outright (Sneak Attack, Toe to Toe, Lola Santiago). An effect
+ *  that needs a test's result first (Cheap Shot, Belly of the Beast) still carries these; a consumer
+ *  leaves it out by its skill-test-condition / skill-value / after-test timing tags. */
+export const compoundTagTestless = defineCompound({
+  type: CompoundTagType.Testless,
+  tags: [
+    TagTypeTestless.TestlessClue,
+    TagTypeTestless.TestlessDamageYourLocation,
+    TagTypeTestless.TestlessDamageYourLocationMultiple,
+    TagTypeTestless.TestlessDamageConnectingLocation,
+    TagTypeTestless.TestlessDamageAttackingEnemy,
+    TagTypeTestless.TestlessDamageEngagedEnemy,
+    TagTypeTestless.TestlessDamageEvadedEnemy,
+    TagTypeDamage.DamageRedirectAttack,
+    TagTypeLocationMove.LocationMoveDamage,
+    TagTypeTestless.TestlessEvade,
+    TagTypeAuto.AutoEvade,
+    TagTypeAuto.AutoSuccess,
+    TagTypeTestless.TestlessMoveEnemy,
+    TagTypeEnemyMitigation.EnemyMitigationDefeat,
+    TagTypeEnemyMitigation.EnemyMitigationDiscard,
   ],
 });
 

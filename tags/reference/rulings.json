@@ -924,6 +924,11 @@
       "Created 2026-12-04 for Vincent Lee's healing payoff widget: the damage twin of timing-after-heal-horror (Vincent Lee, Surgical Kit's \"when one of your card effects heals damage\"). Soul Sanctification takes both, since its offerings come from damage and/or horror healed past what's there."
     ]
   },
+  "stats-mod-add-stat": {
+    "rulings": [
+      "other: true when your skill is added to ANOTHER investigator's test (Double Team, ruled 2026-12-04): that makes it Support. It still uses your skill, so a consumer after support that needs no skill of yours (Preston Fairmont, Carson Sinclair) leaves it out by the tag itself."
+    ]
+  },
   "chaos-bag-*": {
     "rulings": [
       "comparison:\"max\" when you choose how many (ruled 2026-12-04, for parallel Rex Murphy's exactly-2-curses widget): \"up to 3\" and \"1-3\" are value 3 with comparison max (Ríastrad, Accursed, Scrimshaw Charm, Wicked Athame), a chosen X is value dynamic with comparison max (Rite of Equilibrium). An amount the card or the game sets has none: Deep Knowledge's 2, Signum Crucis's X (the difficulty gap), Harmony Restored's X (the bless count), Stirring Up Trouble's shroud."
