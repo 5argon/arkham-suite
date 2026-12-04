@@ -1,4 +1,5 @@
 import { TagBase } from "../../base.js";
+import { DynamicValue } from "../../type.js";
 
 export enum TagTypeCostOther {
   CostDamageSelf = "cost-damage-self",
@@ -7,6 +8,7 @@ export enum TagTypeCostOther {
   CostAddDoomSelf = "cost-add-doom-self",
   CostAlternatePayment = "cost-alternate-payment",
   CostPlaySpendAction = "cost-play-spend-action",
+  CostCommitSpendResource = "cost-commit-spend-resource",
 }
 
 interface TagCostOtherBase extends TagBase {}
@@ -59,4 +61,16 @@ export interface TagCostAlternatePayment extends TagCostOtherBase {
  */
 export interface TagCostPlaySpendAction extends TagCostOtherBase {
   type: TagTypeCostOther.CostPlaySpendAction;
+}
+
+/**
+ * As an ADDITIONAL COST TO COMMIT this card to a skill test, spend resources from your pool ("Watch
+ * this!": "spend up to 3 resources"). A commit cost, not an ability cost: the cost-*-spend-resource
+ * families are costs before a colon.
+ */
+export interface TagCostCommitSpendResource extends TagCostOtherBase {
+  type: TagTypeCostOther.CostCommitSpendResource;
+  /** How many resources it spends, as on cost-*-spend-resource: "up to 3" is 3 with comparison "max". */
+  value: DynamicValue;
+  comparison?: "max";
 }

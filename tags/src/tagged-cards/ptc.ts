@@ -904,6 +904,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["willpower", "combat", "agility"],
     tags: [
+      { type: TagTypeCostOther.CostCommitSpendResource, value: 3, comparison: "max" },
       { type: TagTypeTestMisc.TestYouPerform },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 1 },
       { type: TagTypeGainResource.GainResourceYou, value: "dynamic" },

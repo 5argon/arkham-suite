@@ -180,6 +180,7 @@ import type {
   TagCostActionSpendSupply,
   TagCostAddDoomSelf,
   TagCostAlternatePayment,
+  TagCostCommitSpendResource,
   TagCostDamageSelf,
   TagCostDiscardCard,
   TagCostDiscount,
@@ -812,6 +813,7 @@ export type Tag =
   | TagCostActionSpendSupply
   | TagCostAddDoomSelf
   | TagCostAlternatePayment
+  | TagCostCommitSpendResource
   | TagCostDamageSelf
   | TagCostDiscardCard
   | TagCostDiscount
