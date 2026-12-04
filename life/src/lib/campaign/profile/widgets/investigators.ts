@@ -1025,10 +1025,17 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 		['05006'],
 		[
 			{
-				id: 'marieSpellActions',
-				slug: 'action-ability-spell-card-usage',
-				label: m.framework_label_marie_spell_actions,
-				why: 'With doom among her cards she gets an extra action, only to play a Spell card or activate a Spell [action] ability: Spell assets and events played with an action, and Spell cards with an [action] ability. Not a Fast Spell event, which takes no action to play (Ward of Protection, Deny Existence), nor a Spell skill, which is committed.',
+				id: 'marieSpellEvents',
+				slug: 'extra-action-spell-event-usage',
+				label: m.framework_label_marie_spell_events,
+				why: "With doom among her cards she gets an extra action, only to play a Spell card or activate a Spell [action] ability: the Spell events it can play, the ones without Fast, or activate once in play (Power Word's [action] Parley). Not a Fast Spell event with nothing to activate, which takes no action (Ward of Protection, Deny Existence). The interesting choices, beside the Spell assets.",
+				fullWidth: true
+			},
+			{
+				id: 'marieSpellAssets',
+				slug: 'extra-action-spell-asset-usage',
+				label: m.framework_label_marie_spell_assets,
+				why: 'With doom among her cards she gets an extra action, only to play a Spell card or activate a Spell [action] ability: Spell assets played with an action, or with an [action] ability to activate (Shrivelling, Scrying).',
 				fullWidth: true
 			}
 		]

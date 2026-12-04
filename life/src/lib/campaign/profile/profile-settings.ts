@@ -406,7 +406,8 @@ const RENAMED_WIDGETS: Record<string, string> = {
 	jennyBigMoney: 'bigMoneyUsage',
 	jennyBigSpending: 'bigSpendingUsage',
 	ritaEvadeConsequence: 'evadeConsequenceUsage',
-	regularSpell: 'marieSpellActions'
+	regularSpell: 'marieSpellAssets',
+	marieSpellActions: 'marieSpellAssets'
 };
 
 /** Widgets no longer offered on a pane, with the one that took their place there. */
