@@ -232,6 +232,13 @@
    "anyOf": ["c-precision"],
    "note": "Checked against every text with \"exactly\" or a margin to change (2026-12-04). Not an exact count of something else (Time Warp, Garrote Wire, The Red Clock, Black Market, Esoteric Atlas), nor a margin changed on a failure (Granny Orne). In by their wording: \"when you would succeed: +N\" and \"succeed by 0 instead\", which change the margin.",
    "cards": ["03030", "09050", "10021", "10040", "10041", "10053", "11033", "11034", "11040", "11049", "11101", "12030", "12082", "54005", "60322", "60360", "60411"]
+  },
+  {
+   "id": "evade-payoff",
+   "for": "Rita Young: Evade Payoff Card Usage",
+   "anyOf": ["timing-after-evade-enemy"],
+   "note": "Checked against every text with an evade trigger (2026-12-04): \"after you evade\", \"successfully evade\", \"is evaded\", and an attached enemy's \"after you evade this enemy\" (Transmogrify). Not what helps while evading (String Along, Trench Coat), nor a failed evasion (Dumb Luck, Daniel Jameson).",
+   "cards": ["01046", "01083", "03195", "05160", "07305", "09067", "09073", "10042", "10050", "10058", "11035", "12048", "12054", "60368", "60382"]
   }
  ]
 }
