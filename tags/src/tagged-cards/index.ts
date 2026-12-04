@@ -30,6 +30,7 @@ import blbe from "./blbe.js";
 import promo from "./promo.js";
 import parallel from "./parallel.js";
 import potd from "./potd.js";
+import reward from "./reward.js";
 
 /**
  * Every tagged card across all packs, in pack/position order.
@@ -69,4 +70,5 @@ export const allTaggedCards: TaggedCard[] = [
   ...promo,
   ...blbe,
   ...potd,
+  ...reward,
 ];

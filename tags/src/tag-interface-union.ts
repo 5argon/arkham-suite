@@ -368,6 +368,7 @@ import type {
   TagKeywordMyriad,
   TagKeywordPermanent,
   TagKeywordResearched,
+  TagKeywordReward,
   TagKeywordStarting,
 } from "./tags/keyword/index.js";
 
@@ -965,6 +966,7 @@ export type Tag =
   | TagKeywordMyriad
   | TagKeywordPermanent
   | TagKeywordResearched
+  | TagKeywordReward
   | TagKeywordStarting
   // Limit tags
   | TagLimitInPlay

@@ -9,6 +9,7 @@ export enum TagTypeKeyword {
   KeywordResearched = "keyword-researched",
   KeywordStarting = "keyword-starting",
   KeywordDreaming = "keyword-dreaming",
+  KeywordReward = "keyword-reward",
 }
 
 interface TagKeywordBase extends TagBase {}
@@ -47,4 +48,9 @@ export interface TagKeywordStarting extends TagKeywordBase {
 export interface TagKeywordDreaming extends TagKeywordBase {
   type: TagTypeKeyword.KeywordDreaming;
   value: number;
+}
+
+/** Reward: earned from a scenario, then a card a deck can include. */
+export interface TagKeywordReward extends TagKeywordBase {
+  type: TagTypeKeyword.KeywordReward;
 }

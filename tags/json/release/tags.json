@@ -1598,6 +1598,11 @@
    "group": "keyword",
    "description": "Can only be taken by upgrading its unidentified or untranslated version (e.g. Strange Solution)."
   },
+  "keyword-reward": {
+   "name": "Keyword/Reward",
+   "group": "keyword",
+   "description": "Earned as a reward from a scenario, then a card a deck can include (e.g. Aziza Steer)."
+  },
   "keyword-starting": {
    "name": "Keyword/Starting",
    "group": "keyword",

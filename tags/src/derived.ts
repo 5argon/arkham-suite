@@ -29,6 +29,7 @@ const KEYWORDS: [RegExp, Exclude<TagTypeKeyword, TagTypeKeyword.KeywordDreaming>
   [keyword("Myriad"), TagTypeKeyword.KeywordMyriad],
   [keyword("Researched"), TagTypeKeyword.KeywordResearched],
   [keyword("Starting"), TagTypeKeyword.KeywordStarting],
+  [keyword("Reward"), TagTypeKeyword.KeywordReward],
 ];
 
 /** The tags a card's text gives it by itself. Weaknesses get none, like they get no tags. */

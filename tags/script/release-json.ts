@@ -5,7 +5,9 @@
  *
  *   - card-tags.json   card code → its tag ids: the tags written by hand, those read off the text
  *                      (`ability-*`, `keyword-*`) and the compounds they add up to (`c-*`). Every
- *                      printing has its own entry. One card per line, so a diff reads well.
+ *                      printing has its own entry, an empty list when nothing is worth a tag (weaknesses
+ *                      too); a card without an entry hasn't been tagged. One card per line, so a diff
+ *                      reads well.
  *   - tags.json        what the ids mean: { groups, tags, compounds }, each with its English name and
  *                      description, a tag's group and a compound's members.
  *
@@ -61,7 +63,7 @@ for (const [code, ids] of own) {
 const entries = new Map<string, string[]>();
 for (const code of new Set([...codes, ...own.keys()])) {
   const ids = own.get(code) ?? byOriginal.get(originalOf(code));
-  if (ids?.length) entries.set(code, ids);
+  if (ids) entries.set(code, ids);
 }
 const cardTags =
   "{\n" +

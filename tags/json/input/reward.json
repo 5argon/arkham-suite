@@ -1,0 +1,31 @@
+[
+ {
+  "code": "12181",
+  "name": "Collector",
+  "text": "Permanent. Reward. Limit 1 per deck. Purchase only at deck creation.\nYou get +5 deck size.\nYour investigator's Deckbuilding Options gains: \"one other [[Relic]] or [[Charm]] asset of any class ([guardian], [seeker], [rogue], [mystic], [survivor]) level 0-3.\"",
+  "type": "asset",
+  "traits": "Talent.",
+  "xp": 0,
+  "icons": []
+ },
+ {
+  "code": "13093a",
+  "name": "Chosen of Zburamoarte",
+  "text": "Permanent. Reward.\nChosen of Zburamoarte begins the game <i>(Fighting the Hunger)</i> side faceup.\n<b>Forced</b> - When the game begins: Add 5 [blood] tokens to the chaos bag for the duration of the game.\nEach investigator treats each [blood] token revealed during a skill test as \"-1. Reveal another token. After this test resolves, flip the Chosen of Zburamoarte asset, <i>(Compelled to Feed)</i> side faceup, and seal this token on it.\"\nYou get +1 [combat], and +1 [agility].\nEach investigator treats each [blood] token revealed during a skill test as \"-1. Reveal another token. After this test resolves, seal this token on the Chosen of Zburamoarte asset.\"\n[fast] Exhaust this card and release 1 [blood] token sealed on it: Deal 1 damage to an enemy at your location and heal 1 damage. If there are no [blood] tokens sealed here, flip this card.",
+  "type": "asset",
+  "traits": "Condition. Blight.",
+  "xp": 0,
+  "icons": []
+ },
+ {
+  "code": "73059",
+  "name": "Aziza Steer",
+  "text": "Reward.\n[reaction] After you play an event during your turn, exhaust Aziza Steer. If that event was ...\n- ...an [[Insight]] event: Discover 1 clue at your location.\n- ...a [[Tactic]] event: Deal 1 damage to an enemy at your location.\n- ...a [[Trick]] event: Gain 2 resources.",
+  "type": "asset",
+  "traits": "Ally. Detective.",
+  "xp": 3,
+  "icons": [],
+  "health": 3,
+  "sanity": 3
+ }
+]

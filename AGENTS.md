@@ -23,6 +23,10 @@ Both are SvelteKit site using Svelte 5.
     - Always import with: `import * as m from '../paraglide/messages.js';`
   - **Critical Import Rule**: The `ui` package MUST NOT use `$lib` imports. Since this package exports source files for hot-reload by consuming packages, all internal imports must use relative paths (e.g., `'../layout/Modal.svelte'`, `'./card-item.js'`). Using `$lib` breaks Vite hot-reload in `starter` and `life` packages.
 - `icon` : Icons for this game presented as Svelte components.
+- `tags` : What each player card does, tagged in TypeScript (`src/tagged-cards`) and compiled to JSON that sites ship (`json/release`).
+  - After tagging or changing a tag, run `yarn release` in `tags`. It builds, lints, checks `reference/acceptance.json` and writes the JSON, with a copy into `life/src/lib/data/card-tags.json`.
+  - `life` never reads the card text or keeps a list of cards by hand for what a card does. It asks tags and compounds (`hasTag` in `life/src/lib/campaign/utils/card-tags.ts`). A new widget about an effect needs a tag or compound first.
+  - Follow `tags/.claude/skills/tag-cards/SKILL.md` when tagging new cards.
 
 ## Package Build System
 

@@ -1270,6 +1270,8 @@ export const tagStrings: Record<string, Record<string, string>> = {
     "tag_action_support_parley": "Action/Support Parley",
     "desc_tag_action_support_parley": "Works with parleying without being a parley: a bonus while parleying, a trigger on one, or playing parley events again (e.g. Fine Clothes).",
     "tag_compound_parley": "Parley",
-    "desc_compound_parley": "Parleys, and what works with parleying (Alessandra Zorzi)."
+    "desc_compound_parley": "Parleys, and what works with parleying (Alessandra Zorzi).",
+    "tag_keyword_reward": "Keyword/Reward",
+    "desc_tag_keyword_reward": "Earned as a reward from a scenario, then a card a deck can include (e.g. Aziza Steer)."
   }
 };
