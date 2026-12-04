@@ -1,0 +1,25 @@
+import { getContext, setContext } from 'svelte';
+import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
+
+/** One of the profiles a profile can be switched between. */
+export interface SwitchableProfile {
+	subject: ProfileSubject;
+	/** URL prefix of its pages. */
+	base: string;
+}
+
+/** Shared by every page under a profile layout, which builds the payload once. */
+export interface ProfileContext {
+	readonly payload: ProfilePayload | null;
+	/** URL prefix for links within this profile. */
+	readonly base: string;
+	/** The profile and its sub-profiles, itself first; empty when it has none. */
+	readonly profiles: SwitchableProfile[];
+	/** The profile this one is a sub-profile of; null when it is not one. */
+	readonly host: SwitchableProfile | null;
+}
+
+const KEY = Symbol('profile');
+
+export const setProfileContext = (ctx: ProfileContext) => setContext(KEY, ctx);
+export const getProfileContext = () => getContext<ProfileContext>(KEY);

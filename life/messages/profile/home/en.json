@@ -1,0 +1,73 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"home_calendar_undated": "Undated",
+	"home_calendar_empty": "No dated campaigns yet.",
+	"home_cleargrid_empty": "No owned campaigns to show.",
+	"home_overview_empty": "No owned campaigns to show.",
+	"home_overview_focus_label": "Difficulty",
+	"home_overview_focus_all": "Combined difficulty",
+	"home_overview_played": "Played {times}",
+	"home_overview_not_played": "Not played yet",
+	"home_overview_cleared": "Cleared {times}",
+	"home_overview_not_cleared": "Not cleared yet",
+	"home_overview_best_reached": "Best ending reached",
+	"home_overview_started": "Campaigns",
+	"home_overview_difficulty": "Difficulty",
+	"home_overview_endings": "Endings",
+	"home_overview_players": "Players",
+	"home_overview_players_unknown": "Unknown",
+	"home_overview_ending_level": [
+		{
+			"declarations": ["input kind"],
+			"selectors": ["kind"],
+			"match": {
+				"kind=best": "Best ending",
+				"kind=win": "Win",
+				"kind=special": "Special ending",
+				"kind=loss": "Loss",
+				"kind=*": "{kind}"
+			}
+		}
+	],
+	"home_overview_return_to_share": "Original ×{original} · Return to ×{returnTo}",
+	"home_overview_group_chapter_one": "Chapter 1",
+	"home_overview_group_chapter_one_return_to": "Chapter 1: Return To",
+	"home_overview_group_chapter_two": "Chapter 2",
+	"home_calendar_state_win": "Win",
+	"home_calendar_state_loss": "Loss",
+	"home_calendar_state_special": "Special",
+	"home_cleargrid_col_campaign": "Campaign",
+	"home_cleargrid_reached": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Reached {count} time",
+				"countPlural=other": "Reached {count} times"
+			}
+		}
+	],
+	"home_cleargrid_not_reached": "Not reached yet",
+	"home_cleargrid_cleared": "Cleared",
+	"home_cleargrid_special_ending": "Special ending",
+	"home_cleargrid_attempted_lost": "Attempted — lost",
+	"home_nav_campaigns_label": "Campaigns",
+	"home_nav_cards_label": "Player Cards",
+	"home_nav_investigators_label": "Investigators",
+	"home_page_title": "Profile – arkham.life",
+	"home_standalone_count": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "standalone",
+				"countPlural=other": "standalones"
+			}
+		}
+	],
+	"home_standalone_played": "played",
+	"home_standalone_scope_campaign": "inside this campaign",
+	"home_standalone_scope_all": "across your campaigns",
+	"home_standalone_empty": "No standalones recorded yet — add the ones you played in a campaign's Extra tab to tally them here.",
+	"home_nav_standalones_label": "Standalones"
+}

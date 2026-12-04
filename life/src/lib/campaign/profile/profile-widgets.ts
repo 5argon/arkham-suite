@@ -1,0 +1,143 @@
+/** The widget catalogue: the shared widgets plus every campaign's, standalone's and investigator's
+ *  own. */
+import type { CardCode } from '@5argon/arkham-kohaku';
+import { getCampaignLog } from '@5argon/arkham-campaign-data';
+import { shows, type PaneId, type ProfileRow, type ProfileSettings } from './profile-settings';
+import {
+	full,
+	type CampaignWidgetModule,
+	type StandaloneWidgetModule,
+	type WidgetDef
+} from './widget-def';
+import { INVESTIGATOR_MODULES } from './widgets/investigators';
+import { SHARED_WIDGETS } from './widgets/shared';
+import boa from './widgets/boa';
+import cob from './widgets/cob';
+import dwl from './widgets/dwl';
+import eote from './widgets/eote';
+import fhv from './widgets/fhv';
+import notz from './widgets/notz';
+import ptc from './widgets/ptc';
+import tcu from './widgets/tcu';
+import tdc from './widgets/tdc';
+import tdea from './widgets/tdea';
+import tdeb from './widgets/tdeb';
+import tfa from './widgets/tfa';
+import tic from './widgets/tic';
+import tsk from './widgets/tsk';
+import {
+	parseStandaloneKey,
+	standaloneLayout,
+	standaloneWidgetFits
+} from './widgets/standalone/layout';
+import side from './widgets/standalone/side';
+import ttn from './widgets/standalone/ttn';
+
+export type { WidgetDef } from './widget-def';
+
+const CAMPAIGN_MODULES: CampaignWidgetModule[] = [
+	notz,
+	dwl,
+	ptc,
+	tfa,
+	tcu,
+	tdea,
+	tdeb,
+	tic,
+	eote,
+	tsk,
+	fhv,
+	tdc,
+	boa,
+	cob
+];
+
+const STANDALONE_MODULES: StandaloneWidgetModule[] = [ttn, ...side];
+
+export const WIDGET_CATALOGUE: WidgetDef[] = [
+	...SHARED_WIDGETS,
+	...CAMPAIGN_MODULES.flatMap((c) => c.widgets),
+	...STANDALONE_MODULES.flatMap((s) => s.widgets),
+	...INVESTIGATOR_MODULES.flatMap((i) => i.widgets)
+];
+
+export const WIDGET_BY_ID: Record<string, WidgetDef> = Object.fromEntries(
+	WIDGET_CATALOGUE.map((w) => [w.id, w])
+);
+
+export function widgetLabel(id: string): string {
+	return WIDGET_BY_ID[id]?.label() ?? id;
+}
+
+export function isFullWidth(id: string): boolean {
+	return !!WIDGET_BY_ID[id]?.fullWidth;
+}
+
+/** Whether the profile's settings hide a widget wherever it is placed: what it needs is hidden. */
+export function isHiddenWidget(
+	id: string,
+	settings: Pick<ProfileSettings, 'hideCampaigns' | 'hidePlayerCards'>
+): boolean {
+	const def = WIDGET_BY_ID[id];
+	return !!def && !shows(def.needs, settings);
+}
+
+/** Not one campaign's, standalone's or investigator's own. */
+export function isSharedWidget(w: WidgetDef): boolean {
+	return !w.campaign && !w.standalone && !w.investigators;
+}
+
+export function sharedWidgetsForPane(pane: PaneId): WidgetDef[] {
+	return WIDGET_CATALOGUE.filter((w) => isSharedWidget(w) && w.panes.includes(pane));
+}
+
+function bespokeWidgetsForCampaign(slug: string): WidgetDef[] {
+	return CAMPAIGN_MODULES.find((c) => c.slug === slug)?.widgets ?? [];
+}
+
+function hasSpecialInteractions(slug: string): boolean {
+	return Boolean(getCampaignLog(slug)?.db.specialInteractions?.some((s) => !s.optional));
+}
+
+/** Every widget a campaign's detail page may hold: the applicable shared ones and its own. */
+export function campaignDetailWidgetIds(slug: string): string[] {
+	const shared = sharedWidgetsForPane('campaignDetail').filter(
+		(w) => w.id !== 'specialInteractions' || hasSpecialInteractions(slug)
+	);
+	return [...shared, ...bespokeWidgetsForCampaign(slug)].map((w) => w.id);
+}
+
+export function defaultCampaignLayout(slug: string): ProfileRow[] {
+	const mod = CAMPAIGN_MODULES.find((c) => c.slug === slug);
+	if (mod) return mod.layout();
+	return [full('overview'), full('scenarioXp'), full('resolutionCoverage'), full('achievements')];
+}
+
+export function isStandaloneKey(key: string): boolean {
+	return parseStandaloneKey(key) != null;
+}
+
+function bespokeWidgetsForStandalone(key: string): WidgetDef[] {
+	return STANDALONE_MODULES.find((s) => s.key === key)?.widgets ?? [];
+}
+
+/** Every widget a standalone page may hold: the applicable shared ones and its own. */
+export function standaloneDetailWidgetIds(key: string): string[] {
+	const shared = sharedWidgetsForPane('standaloneDetail').filter((w) =>
+		standaloneWidgetFits(w.id, key)
+	);
+	return [...shared, ...bespokeWidgetsForStandalone(key)].map((w) => w.id);
+}
+
+export function defaultStandaloneLayout(key: string): ProfileRow[] {
+	return STANDALONE_MODULES.find((s) => s.key === key)?.layout() ?? standaloneLayout(key);
+}
+
+/** An investigator's own widgets, one full row each. Their page shows them below its shared layout. */
+export function investigatorRows(code: CardCode): ProfileRow[] {
+	return INVESTIGATOR_MODULES.filter((i) => i.investigators.includes(code)).flatMap((i) =>
+		i.widgets.map((w) => full(w.id))
+	);
+}
+
+export { parseStandaloneKey };

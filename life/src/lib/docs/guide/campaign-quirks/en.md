@@ -1,0 +1,138 @@
+<!-- Maintained alongside the campaign pages: when a change handles a campaign's quirk, it adds it to
+     that campaign's section here (see the campaign-widget skill). Sections are campaign-data names;
+     campaign-quirks.test.ts requires one for every campaign with Extra questions or ending rules. -->
+
+Your profile is compiled from each campaign's log. Most campaigns record everything the widgets need.
+Some don't: a log entry can mean two things, or a decision leaves no entry at all. This page lists
+those cases per campaign, how the profile decides, and what an answer in the **Extra** tab adds.
+
+## Every campaign
+
+- **One ending per play.** A play's result is the one ending its log reaches. When a finale records
+  two endings in a row, the later one counts. The endings lists and the finale widgets count the
+  same way.
+- **Drafts count for nothing.** A campaign marked as a draft is in no statistic until you untick it.
+- **Resolutions and Victory Display** are Extra inputs. A blank box means "not recorded", which is
+  not the same as 0.
+- **Log-only mode** (in Compile Settings) hides everything that needs an Extra answer.
+- **Return to.** With "Combine Return-to" on, a Return-to play counts as a play of its original
+  campaign, in the original's scenarios. A resolution only the Return-to version has joins the
+  original's list. With it off, the Return-to box keeps its own pages.
+- **Decks.** A deck counts as the investigator on its front. Picking a 2026 Core Set front for an
+  original investigator makes it the 2026 one, who is a different investigator with the same name. A
+  parallel front or back still counts as the investigator's own.
+
+## The Night of the Zealot
+
+- **Lita sacrificed** at The Devourer Below (R3) is a special ending, not a win.
+
+## The Dunwich Legacy
+
+- **Lost in Time and Space** can end with no resolution while you are at Act 4. The investigators win
+  the campaign but are never seen again, and the log records nothing for it. Answer _Act reached
+  when it ended_ with Act 4 so the play counts as that win.
+- **Two endings read almost the same.** "Yog-Sothoth tore apart the barrier between worlds" is
+  Where Doom Awaits R2, which ends the campaign one scenario early. "Yog-Sothoth tore apart the
+  barriers between worlds" is Lost in Time and Space R4. Both are losses and are listed as two
+  endings.
+- **The Miskatonic Museum** asks how you got in. The museum widget shows it.
+- Return to The Dunwich Legacy asks the same two questions.
+
+## The Path to Carcosa
+
+Many widgets here rebuild a play from pieces. The more you answer, the fewer gaps.
+
+- **Doubt and Conviction.** The log records most marks but not all. A Phantom of Truth (the vision),
+  The Pallid Mask (how Act 2 advanced) and Black Stars Rise ask for theirs. Without them the chain has
+  holes and the lean can be wrong.
+- **Chaos tokens.** The special tokens in the bag for each scenario follow from the resolutions
+  before it. The Last King's mix comes from Curtain Call's Act 2b, which is an Extra answer.
+- **Scenario versions** are worked out. The Unspeakable Oath's Act 2 depends on the onyx clasp. A
+  Phantom of Truth's Act 1 depends on your lean. The Pallid Mask's Act 2 uses your answer, else the
+  lean. Echoes of the Past follows the player count and needs its resolution entered.
+- **The Stranger.** Curtain Call adds its marks from the log. Defeats in later scenarios are Extra
+  counters. Dim Carcosa's starting doom is worked out from your marks on arrival.
+- **Hastur's version** at Dim Carcosa decides which Hastur you defeated. Answer it in Extra.
+- **The dinner party.** The log records whom you interviewed. Whom you slew, and where, are Extra
+  answers.
+- **Weaknesses** drawn at The Pallid Mask and Black Stars Rise, and who drew them, are Extra pickers.
+- **Carcosa merges with our world** at Black Stars Rise (R3) or at Dim Carcosa (R4) with the same
+  log entry. Enter Dim Carcosa's resolution so a merge there shows in the finale.
+
+## The Forgotten Age
+
+- **Turned back time** at Shattered Aeons is not an ending. The play goes on to Turn Back Time. The
+  finale shows sealing the Relic of Ages forever (R5) instead.
+- Poisoned investigators, Eztli replays, damage on the Harbinger of Valusia, whom you consulted,
+  when Ichtaca confronted you, the Yithian aftermath and the final depth at The Depths of Yoth are
+  Extra answers. Each feeds its scenario's widget.
+
+## The Circle Undone
+
+- **Before the Black Throne** R4 records Azathoth slumbering and then signing the Black Book. It
+  counts as the Black Book. R2 counts as joining the Pipers.
+- **Union and Disillusion** can end the campaign early with the Lodge's true work begun. It is a
+  special ending.
+- **Twist of Fate** versions are counted only when Before the Black Throne's resolution is entered.
+- Return to The Circle Undone's R6 also lulls Azathoth to sleep and counts as Azathoth slumbers.
+
+## The Dream-Quest
+
+- **Where the Gods Dwell** records escaping or banishing Nyarlathotep, then the dreamers' fate. The
+  fate is the ending. Banishing him and waking up is the best one. Staying in the Dreamlands or
+  going beneath the monastery is bittersweet.
+
+## The Web of Dreams
+
+- **Weaver of the Cosmos** records destroying the bridge, then the dreamers' fate. The fate is the
+  ending. Never escaping is a loss.
+
+## The Innsmouth Conspiracy
+
+- **Into the Maelstrom** records several notes in a row. Escaping Y'ha-nthlei is not an ending.
+  Thwarting the plot is a win. Agent Harper's act card in the victory display after the alignment
+  was shattered is the best ending. With the Earth flooded, the act card gives the "at what cost"
+  endings, which are special.
+
+## Edge of the Earth
+
+- **City of the Elder Things** comes in versions the log doesn't name. Answer _City version_ in Extra.
+- The City, Mementos and Fatal Mirage widgets use Extra data.
+
+## The Scarlet Keys
+
+The Scarlet Keys leaves the most to work out. Many widgets can only fill in what the log proves, so
+expect gaps without Extra answers.
+
+- **Enter your logs in play order.** The route you took is read from the order of the entries.
+- **Who took a Key** depends on the resolution of the scenario that hands it out. Many resolutions
+  record the same "haven't seen the last of…" note whether you won or lost. Enter each resolution.
+- **A Key can be stolen later** without anything in the log. Counts show that you took a Key, not
+  that you still had it at the end.
+- **Time.** Each scenario's version or time level is an Extra pick. At Dead Heat the late level and
+  R5 imply each other, so entering one fills the other.
+- **The chaos bag.** Three swaps of Tablet and Elder Thing leave no log entry: travelling to London
+  in Riddles and Rain, what you told Oficial Bolívar in Sanguine Shadows, and Thorne's Raw Deal in
+  On Thin Ice. Answer them in Extra.
+- Dead Heat's rescued and slain civilians, Sanguine Shadows' targets, the revealed token of Dealings
+  in the Dark's Act 2 and Desi's back side at the Congress of the Keys are Extra answers.
+
+## The Feast of Hemlock Vale
+
+- **Day and night.** The log never records when you played each scenario. Set the day and phase of
+  each one in Extra for the Day/Night Schedule. The two fixed night scenarios are read from the log.
+- The Argument at Hemlock House, confronting or hiding from Mother Rachel and the damage on the
+  Captives at the end are Extra answers.
+
+## The Drowned City
+
+- **The best ending** is halting Cthulhu's awakening at Sepulchre of the Sleeper, which ends the
+  campaign early. The Doom of Arkham's endings are plain wins.
+- **One Last Job**'s side tasks and who held each are Extra pickers.
+
+## Children of Blood
+
+- **Blood Money** R2 records "failed to stop the children of blood", the same entry a defeat records.
+  From the log alone it counts as a loss. Enter Blood Money's resolution as R2 to count it as the
+  win. The two show as separate endings with the same text.
+- Whether an investigator had The Blood Blight is an Extra answer.

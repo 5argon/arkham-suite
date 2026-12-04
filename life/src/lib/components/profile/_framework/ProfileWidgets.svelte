@@ -1,0 +1,194 @@
+<!-- @component Renders a pane's widget rows; a split row sits side by side when there is room. -->
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
+	import { navigating } from '$app/state';
+	import type { InvestigatorStatSlug } from '$lib/campaign/profile/investigator-stat-slugs';
+	import type { ProfileRow, WidgetSlot } from '$lib/campaign/profile/profile-settings';
+	import { WIDGET_BY_ID, isHiddenWidget } from '$lib/campaign/profile/profile-widgets';
+	import type { WidgetDef } from '$lib/campaign/profile/widget-def';
+	import type { ProfilePayload } from '$lib/profile/profile-types';
+	import { standaloneKey } from '$lib/campaign/standalones/define';
+	import NonLogPlaceholder from '../_primitives/NonLogPlaceholder.svelte';
+	import WidgetFrame from '../_primitives/WidgetFrame.svelte';
+	import { jumpToHash } from './widget-anchor';
+	import type { RenderContext } from './widget-renderer';
+	import { WIDGET_RENDERERS, defaultWidgetTitle } from './widget-renderers';
+
+	let {
+		rows,
+		payload,
+		campaign = null,
+		standalone = null,
+		classFilter = null,
+		stat = null,
+		investigator = null
+	}: {
+		rows: ProfileRow[];
+		payload: ProfilePayload;
+		/** Set on a campaign detail page. */
+		campaign?: { slug: string; family: string } | null;
+		/** Set on a standalone page: its page key (`side.ttn`). */
+		standalone?: string | null;
+		/** Set on a class detail page. */
+		classFilter?: string | null;
+		/** Set on a by-stat page of the investigators. */
+		stat?: InvestigatorStatSlug | null;
+		/** Set on an investigator's page: their canonical printing. */
+		investigator?: string | null;
+	} = $props();
+
+	const family = $derived(campaign?.family ?? null);
+	const settings = $derived(payload.settings);
+	const campaignLogOnly = $derived(
+		campaign ? settings.campaignLogOnly?.[campaign.slug] === true : false
+	);
+	const achievements = $derived(
+		payload.achievements.families.find((f) => f.family === family)?.achievements ?? []
+	);
+	const scenarios = $derived(payload.scenarios.find((s) => s.family === family) ?? null);
+	const blob = $derived(
+		standalone
+			? ((payload.standaloneBespoke as Record<string, unknown> | undefined)?.[standalone] ?? null)
+			: family
+				? ((payload.bespoke as Record<string, unknown>)[family] ?? null)
+				: null
+	);
+	const standaloneStat = $derived(
+		standalone
+			? (payload.standalones.find(
+					(s) => standaloneKey(s.catalogueCode, s.scenario) === standalone
+				) ?? null)
+			: null
+	);
+
+	/** Leaves out a widget whose renderer skips this page and one the profile's settings hide; a
+	 *  split row that loses one half becomes full, an empty one goes. */
+	const visibleRows = $derived.by((): ProfileRow[] => {
+		const keep = (slot: WidgetSlot | null): WidgetSlot | null => {
+			if (!slot) return null;
+			if (isHiddenWidget(slot.id, settings)) return null;
+			const def = WIDGET_BY_ID[slot.id];
+			const skip = WIDGET_RENDERERS[slot.id]?.skip;
+			return def && skip?.(context(slot, def)) ? null : slot;
+		};
+		return rows.flatMap((row): ProfileRow[] => {
+			if (row.kind === 'full') {
+				const slot = keep(row.slot);
+				return slot ? [{ kind: 'full', slot }] : [];
+			}
+			const left = keep(row.left);
+			const right = keep(row.right);
+			if (left && right) return [{ kind: 'split', left, right }];
+			return left || right ? [{ kind: 'full', slot: left ?? right }] : [];
+		});
+	});
+
+	let rowsElement: HTMLElement;
+	let stopJump = () => {};
+	function jump() {
+		stopJump();
+		stopJump = jumpToHash(location.hash, rowsElement);
+	}
+	onMount(() => {
+		// The first page shows its widgets after the navigation is over, once the profile is read.
+		if (!navigating.to) jump();
+		return () => stopJump();
+	});
+	afterNavigate(({ type }) => {
+		// Going back returns to where the page was scrolled.
+		if (type !== 'popstate') jump();
+	});
+
+	const rowKey = (row: ProfileRow): string =>
+		row.kind === 'full' ? `full:${row.slot?.id}` : `split:${row.left?.id}|${row.right?.id}`;
+
+	function context(slot: WidgetSlot, def: WidgetDef): RenderContext {
+		const logOnly =
+			settings.logOnly === true || campaignLogOnly || slot.config?.ignoreNonLog === true;
+		return {
+			payload,
+			def,
+			slot,
+			family,
+			classFilter,
+			stat,
+			investigator,
+			blob,
+			ctx: {
+				family,
+				scenario: def.scenario ?? null,
+				scenarios,
+				achievements,
+				logOnly,
+				config: slot.config ?? {},
+				standalone: standaloneStat
+			},
+			slice: (list) => (family ? list.filter((x) => x.family === family) : list),
+			pick: (list) => (family ? (list.find((x) => x.family === family) ?? null) : null)
+		};
+	}
+</script>
+
+{#snippet widgetBody(slot: WidgetSlot)}
+	{@const def = WIDGET_BY_ID[slot.id]}
+	{@const renderer = WIDGET_RENDERERS[slot.id]}
+	{#if def && renderer}
+		{@const c = context(slot, def)}
+		{@const Body = renderer.component}
+		<WidgetFrame
+			title={renderer.title?.(c) ?? defaultWidgetTitle(def, classFilter, stat, investigator)}
+			slug={def.slug}
+			image={def.image ?? null}
+			noteDoc={def.noteDoc ?? null}
+			scenario={def.scenario ?? null}
+		>
+			{#if def.nonLog === 'full' && c.ctx.logOnly}
+				<NonLogPlaceholder />
+			{:else}
+				<Body {...renderer.props(c)} />
+			{/if}
+		</WidgetFrame>
+	{/if}
+{/snippet}
+
+<div bind:this={rowsElement} class="widget-rows mt-6 space-y-6">
+	{#each visibleRows as row (rowKey(row))}
+		{#if row.kind === 'full'}
+			{#if row.slot}
+				<div>{@render widgetBody(row.slot)}</div>
+			{/if}
+		{:else}
+			<div class="widget-split">
+				<div>
+					{#if row.left}{@render widgetBody(row.left)}{/if}
+				</div>
+				<div>
+					{#if row.right}{@render widgetBody(row.right)}{/if}
+				</div>
+			</div>
+		{/if}
+	{/each}
+</div>
+
+<style>
+	.widget-rows {
+		/* Break on the content width, not the viewport. */
+		container-type: inline-size;
+	}
+	.widget-split {
+		/* One half-width slot: 34rem leaves ~512px of body, a 4-wide card row. The container floor
+		   below is 2 × this + the 1.5rem gap − the 6rem bleed, with slack. */
+		--widget-half-width: 34rem;
+		display: grid;
+		gap: 1.5rem;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	@container (min-width: 64rem) {
+		.widget-split {
+			grid-template-columns: var(--widget-half-width) var(--widget-half-width);
+			justify-content: center;
+			margin-inline: -3rem;
+		}
+	}
+</style>

@@ -1,0 +1,220 @@
+<!-- @component Every investigator there is to play, lit with the decks that ran them, by chapter and then by product or by class (always by class on a class or by-stat page), with the share played of each and of all; a parallel investigator can count apart, with its front and back decks. Each square hovers to the investigator's card line and links to their page. -->
+<script lang="ts">
+	import { Checkbox, RadioButtons } from '@5argon/arkham-life-ui';
+	import { ArkhamIcon, ProductIcon } from '@5argon/arkham-icon';
+	import { Product, type ArkhamInlineIcon } from '@5argon/arkham-kohaku';
+	import { sharePercent, type UsageShare } from '$lib/campaign/decks/card-views';
+	import {
+		investigatorUsage,
+		usageByClass,
+		usageByProduct,
+		type InvestigatorFilter,
+		type UsageEntry
+	} from '$lib/campaign/decks/investigator-views';
+	import {
+		chapterLabel,
+		isSingleProduct,
+		productGroupLabel
+	} from '$lib/campaign/decks/product-groups';
+	import { isCardOwned } from '$lib/campaign/utils/ownership';
+	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
+	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
+	import { profileStarts } from '$lib/components/profile/_framework/profile-starts';
+	import {
+		HoverTip,
+		HoverTipState,
+		InvestigatorSquare,
+		PANEL,
+		SectionLabel,
+		UsedShare,
+		WidgetEmpty,
+		classTone
+	} from '$lib/components/profile/_primitives';
+	import type { InvestigatorCareer } from '$lib/profile/profile-types';
+	import * as m from '$lib/paraglide/messages.js';
+
+	let {
+		ownedProducts,
+		filter,
+		careers,
+		onpick
+	}: {
+		ownedProducts: Product[] | null;
+		/** Those of the page's class or stat, which are always by class; null for every investigator. */
+		filter: InvestigatorFilter | null;
+		careers: InvestigatorCareer[];
+		/** An investigator's link was clicked. */
+		onpick?: () => void;
+	} = $props();
+
+	const ctx = getProfileContext();
+
+	let picked = $state<'product' | 'class'>('product');
+	const groupBy = $derived(filter ? 'class' : picked);
+	const starts = profileStarts();
+	/** What the checkbox was set to; null leaves it as it starts. */
+	let apartPicked = $state<boolean | null>(null);
+	const parallelApart = $derived(apartPicked ?? starts.parallelApart);
+	const groupChoices = [
+		{ value: 'product' as const, label: m.shared_usage_by_product() },
+		{ value: 'class' as const, label: m.shared_usage_by_class() }
+	];
+
+	const ownsParallels = $derived(isCardOwned(Product.ParallelInvestigators, ownedProducts));
+	const entries = $derived(
+		investigatorUsage(ownedProducts, filter, careers, ownsParallels && parallelApart)
+	);
+	const chapters = $derived(groupBy === 'class' ? usageByClass(entries) : usageByProduct(entries));
+
+	const groupLabel = (key: string): string =>
+		groupBy === 'class' ? m.shared_class({ class: key }) : productGroupLabel(key);
+
+	function badge(e: UsageEntry): string | number | null {
+		if (!e.decks) return null;
+		return e.sides ? m.investigators_usage_sides_badge(e.sides) : e.decks;
+	}
+	/** Under the card line: "Not played yet", or which number of a parallel badge is which side. */
+	function usageLine(e: UsageEntry): string {
+		if (!e.decks) return m.investigators_usage_unplayed();
+		return e.sides ? m.investigators_versions_parallel_sides(e.sides) : '';
+	}
+
+	/** As a UsedShare shows it. */
+	const share = (s: UsageShare) => ({
+		...s,
+		text: m.investigators_usage_share({ ...s, percent: sharePercent(s) })
+	});
+	const all = $derived.by((): UsageShare => {
+		const groups = chapters.flatMap((ch) => ch.groups);
+		return {
+			played: groups.reduce((n, g) => n + g.played, 0),
+			total: groups.reduce((n, g) => n + g.entries.length, 0)
+		};
+	});
+
+	const tip = new HoverTipState();
+</script>
+
+{#snippet squares(list: UsageEntry[])}
+	<div class="-mb-1.5 flex flex-wrap gap-1">
+		{#each list as e (e.code)}
+			<InvestigatorSquare
+				code={e.code}
+				href="{ctx.base}/investigators/{investigatorSlug(e.canon)}"
+				count={badge(e)}
+				dim={e.decks === 0}
+				detail={usageLine(e)}
+				{tip}
+				onclick={onpick}
+			/>
+		{/each}
+	</div>
+{/snippet}
+
+<div class="@container space-y-4">
+	<div class="flex flex-wrap items-end gap-x-4 gap-y-2">
+		{#if !filter}
+			<RadioButtons
+				label={m.shared_usage_group_by()}
+				size="text"
+				choices={groupChoices}
+				bind:selectedValue={picked}
+			/>
+		{/if}
+		<!-- The Parallel Investigators icon says it, as on their portraits; hovering spells it out. -->
+		{#if ownsParallels}<span
+				role="presentation"
+				class="inline-flex"
+				onmouseenter={(e) => tip.showText(m.investigators_usage_parallel_apart(), e)}
+				onmouseleave={tip.hide}
+			>
+				<Checkbox
+					small
+					hideLabel
+					label={m.investigators_usage_parallel_apart()}
+					bind:checked={() => parallelApart, (on) => (apartPicked = on)}
+				>
+					{#snippet mark()}
+						<span class="flex text-lg leading-none"
+							><ProductIcon product={Product.ParallelInvestigators} /></span
+						>
+					{/snippet}
+				</Checkbox>
+			</span>{/if}
+		{#if all.total}
+			<span class="sm:ml-auto"><UsedShare {...share(all)} /></span>
+		{/if}
+	</div>
+
+	{#if chapters.length}
+		{#each chapters as ch (ch.chapter)}
+			<section>
+				<SectionLabel>{chapterLabel(ch.chapter)}</SectionLabel>
+				{#if groupBy === 'class'}
+					<div class="space-y-3">
+						{#each ch.groups as g (g.key)}
+							<div class="flex flex-col gap-1.5 @xl:flex-row @xl:items-start @xl:gap-3">
+								<div class="w-44 shrink-0 @xl:pt-2">
+									<UsedShare
+										{...share({ played: g.played, total: g.entries.length })}
+										small
+										brief
+										under
+									>
+										{#snippet lead()}
+											<span class="{classTone(g.key).text} flex items-center gap-1 font-semibold">
+												<span class="flex text-base"
+													><ArkhamIcon icon={`[${g.key}]` as ArkhamInlineIcon} /></span
+												>
+												{groupLabel(g.key)}
+											</span>
+										{/snippet}
+									</UsedShare>
+								</div>
+								{@render squares(g.entries)}
+							</div>
+						{/each}
+					</div>
+				{:else}
+					<div class="grid grid-cols-1 gap-3 @2xl:grid-cols-2 @5xl:grid-cols-3">
+						{#each ch.groups as g (g.key)}
+							<!-- Every parallel investigator is one product, too many for a narrow box. -->
+							<div
+								class="{PANEL} p-2.5 {g.key === Product.ParallelInvestigators
+									? 'col-span-full'
+									: ''}"
+							>
+								<div class="mb-2">
+									<UsedShare
+										{...share({ played: g.played, total: g.entries.length })}
+										small
+										brief
+										under
+									>
+										{#snippet lead()}
+											<span
+												class="text-primary-800 dark:text-primary-100 flex items-center gap-1.5 font-semibold"
+											>
+												{#if isSingleProduct(g.key)}
+													<span class="text-primary-600 dark:text-primary-300 shrink-0">
+														<ProductIcon product={g.key as Product} />
+													</span>
+												{/if}
+												<span class="min-w-0 truncate">{groupLabel(g.key)}</span>
+											</span>
+										{/snippet}
+									</UsedShare>
+								</div>
+								{@render squares(g.entries)}
+							</div>
+						{/each}
+					</div>
+				{/if}
+			</section>
+		{/each}
+	{:else}
+		<WidgetEmpty>{m.investigators_roster_empty()}</WidgetEmpty>
+	{/if}
+</div>
+
+<HoverTip {tip} />

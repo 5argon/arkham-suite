@@ -1,0 +1,439 @@
+import { describe, expect, it } from 'vitest';
+
+import {
+	DEFAULT_PROFILE_SETTINGS,
+	type ProfileSettings
+} from '$lib/campaign/profile/profile-settings';
+import {
+	addDeck,
+	addFreeDecks,
+	addParticipant,
+	addPlayer,
+	createCampaign,
+	createEmptyDatabase,
+	createPlayGroup,
+	setRecordLogs,
+	updateFreeDeck,
+	updateRecordGeneral
+} from './document';
+import { makeCompiledProfileFile } from './compiled-profile';
+import { ACCOUNT_SUBJECT } from './profile-cache';
+import { buildSubjectPayload, segmentSignatures } from './profile-local';
+import type { ProfilePayload } from '$lib/profile/profile-types';
+
+/** One AhdbDeck version JSON with the given in-play slots. */
+function version(slots: Record<string, number>) {
+	return [{ sequenceIndex: 0, ahdbJson: JSON.stringify({ slots }) }];
+}
+
+/**
+ * Owner Anna (A) + sub-player Bob (B). Campaign C1: only A, with A's deck
+ * (card 01021). Campaign C2: A + B, with B's deck (card 01088).
+ */
+function build() {
+	const doc = createEmptyDatabase({ name: 'Anna' });
+	const bob = addPlayer(doc, { name: 'Bob' });
+	const c1 = createCampaign(doc, { campaignCode: 'notz', title: 'C1' });
+	addDeck(doc, c1.id, {
+		ownerUid: doc.owner.uid,
+		investigator: '01001',
+		versions: version({ '01021': 2 })
+	});
+	const c2 = createCampaign(doc, { campaignCode: 'notz', title: 'C2' });
+	addParticipant(doc, c2.id, { uid: bob.uid, name: 'Bob', iconCardCode: '01001' });
+	addDeck(doc, c2.id, {
+		ownerUid: bob.uid,
+		investigator: '01002',
+		versions: version({ '01088': 1 })
+	});
+	return { doc, aUid: doc.owner.uid, bUid: bob.uid, c1, c2 };
+}
+
+describe('subject-scoped payloads', () => {
+	it('the account subject sees every campaign and every deck', () => {
+		const { doc } = build();
+		const p = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		expect(p.campaigns).toHaveLength(2);
+		expect(p.cardUsage['01021']).toBe(1);
+		expect(p.cardUsage['01088']).toBe(1);
+	});
+
+	it('a player sees only campaigns they were in, and only their own decks', () => {
+		const { doc, aUid, bUid } = build();
+
+		const a = buildSubjectPayload(doc, aUid);
+		expect(a.campaigns).toHaveLength(2); // A is in C1 and C2
+		expect(a.cardUsage['01021']).toBe(1); // A's deck
+		expect(a.cardUsage['01088']).toBeUndefined(); // B's deck excluded
+		expect(a.summary).toMatchObject({ investigatorsPlayed: 1, cardsPlayed: 1 });
+
+		const b = buildSubjectPayload(doc, bUid);
+		expect(b.campaigns).toHaveLength(1); // B is only in C2
+		expect(b.cardUsage['01088']).toBe(1);
+		expect(b.cardUsage['01021']).toBeUndefined();
+	});
+
+	it('a play group unions its members; an unknown subject is empty', () => {
+		const { doc, aUid, bUid } = build();
+		const group = createPlayGroup(doc, { name: 'Crew', memberUids: [aUid, bUid] });
+
+		const g = buildSubjectPayload(doc, group.uid);
+		expect(g.campaigns).toHaveLength(2);
+		expect(g.cardUsage['01021']).toBe(1);
+		expect(g.cardUsage['01088']).toBe(1);
+
+		const empty = buildSubjectPayload(doc, 'ZZZ-2DE-FGH');
+		expect(empty.campaigns).toHaveLength(0);
+		expect(empty.cardUsage).toEqual({});
+	});
+});
+
+describe('baked subject identity (renders the header without the live doc)', () => {
+	it('bakes account / player / group / unknown identity into the payload', () => {
+		const { doc, aUid, bUid } = build();
+		const group = createPlayGroup(doc, { name: 'Crew', memberUids: [aUid, bUid] });
+
+		const account = buildSubjectPayload(doc, ACCOUNT_SUBJECT).subject;
+		expect(account).toMatchObject({ kind: 'account', uid: ACCOUNT_SUBJECT, name: 'Anna' });
+
+		const player = buildSubjectPayload(doc, bUid).subject;
+		expect(player).toMatchObject({ kind: 'player', uid: bUid, name: 'Bob' });
+
+		const g = buildSubjectPayload(doc, group.uid).subject;
+		expect(g).toMatchObject({ kind: 'group', uid: group.uid, name: 'Crew' });
+		expect(g.members.map((mem) => mem.name)).toEqual(['Anna', 'Bob']);
+		expect(g.iconCardCode).toBeNull();
+
+		const unknown = buildSubjectPayload(doc, 'ZZZ-2DE-FGH').subject;
+		expect(unknown.kind).toBe('unknown');
+	});
+});
+
+describe('displayInProfile gates campaign existence, never statistics', () => {
+	it('a Hidden campaign drops from the calendar + campaigns list but still aggregates stats', () => {
+		const { doc, c1 } = build();
+		const before = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		expect(before.campaigns).toHaveLength(2);
+		expect(before.calendar).toHaveLength(2);
+		expect(before.cardUsage['01021']).toBe(1); // c1's deck card
+
+		updateRecordGeneral(doc, c1.id, { displayInProfile: 'hidden' });
+		const after = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		expect(after.campaigns.map((c) => c.id)).not.toContain(c1.id); // existence hidden
+		expect(after.calendar.find((e) => e.campaignId === c1.id)).toBeUndefined();
+		expect(after.cardUsage['01021']).toBe(1); // …but stats still count it
+	});
+
+	it('the account default hides Default archives; explicit Visible overrides', () => {
+		const { doc, c2 } = build(); // both campaigns are created on 'default'
+		doc.profileSettings = JSON.stringify({ defaultArchiveDisplayInProfile: 'hidden' });
+		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).campaigns).toHaveLength(0);
+
+		updateRecordGeneral(doc, c2.id, { displayInProfile: 'visible' });
+		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).campaigns.map((c) => c.id)).toEqual([c2.id]);
+	});
+
+	it('a visibility edit or default change invalidates ONLY the meta signature', () => {
+		const { doc, c1 } = build();
+		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		updateRecordGeneral(doc, c1.id, { displayInProfile: 'hidden' });
+		const s1 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		expect(s1.meta).not.toBe(s0.meta);
+		expect(s1.cards).toBe(s0.cards);
+		expect(s1.logs).toBe(s0.logs);
+
+		doc.profileSettings = JSON.stringify({ defaultArchiveDisplayInProfile: 'hidden' });
+		const s2 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		expect(s2.meta).not.toBe(s1.meta);
+	});
+});
+
+describe('a draft feeds no statistic', () => {
+	it('a draft campaign is listed but leaves the logs and cards segments alone', () => {
+		const { doc, c1 } = build();
+		setRecordLogs(doc, c1.id, [{ key: 'k', section: 's', args: [{ type: 'number', value: '1' }] }]);
+		const before = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		expect(before.summary.totalPlays).toBe(2);
+		expect(before.deckHistory).toHaveLength(2);
+
+		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		updateRecordGeneral(doc, c1.id, { draft: true });
+		const s1 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		expect(s1.logs).not.toBe(s0.logs);
+
+		const after = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		expect(after.campaigns.find((c) => c.id === c1.id)?.draft).toBe(true);
+		expect(after.summary.totalPlays).toBe(1);
+		expect(after.winLossRecord.reduce((n, r) => n + r.plays, 0)).toBe(1);
+		expect(after.deckHistory).toHaveLength(1);
+		expect(after.cardUsage['01021']).toBeUndefined();
+	});
+});
+
+describe('customizable upgrades follow the play dates', () => {
+	/** A deck that ran Hunter's Armor with its first option unlocked. */
+	const armored = () => [
+		{
+			sequenceIndex: 0,
+			ahdbJson: JSON.stringify({
+				slots: { '09021': 1 },
+				meta: JSON.stringify({ cus_09021: '0|1' })
+			})
+		}
+	];
+
+	it('a date edit reorders the most recent investigators without touching the cards signature', () => {
+		const doc = createEmptyDatabase({ name: 'Anna' });
+		const c1 = createCampaign(doc, { campaignCode: 'notz', title: 'C1' });
+		addDeck(doc, c1.id, { ownerUid: doc.owner.uid, investigator: '01001', versions: armored() });
+		const c2 = createCampaign(doc, { campaignCode: 'notz', title: 'C2' });
+		addDeck(doc, c2.id, { ownerUid: doc.owner.uid, investigator: '01002', versions: armored() });
+		updateRecordGeneral(doc, c1.id, { finishDate: 2_000 });
+		updateRecordGeneral(doc, c2.id, { finishDate: 1_000 });
+
+		const option = () =>
+			buildSubjectPayload(doc, ACCOUNT_SUBJECT).customizableUsage['09021'].options['0'];
+		expect(option()).toEqual({ count: 2, recent: ['01001', '01002'] });
+
+		const before = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		updateRecordGeneral(doc, c2.id, { finishDate: 3_000 });
+		expect(segmentSignatures(doc, ACCOUNT_SUBJECT).cards).toBe(before.cards);
+		expect(option()).toEqual({ count: 2, recent: ['01002', '01001'] });
+	});
+});
+
+describe('whose deck it is', () => {
+	it('names the member in a group profile only', () => {
+		const doc = createEmptyDatabase({ name: 'Anna' });
+		const bea = addPlayer(doc, { name: 'Bea' });
+		const group = createPlayGroup(doc, { name: 'Pair', memberUids: [doc.owner.uid, bea.uid] });
+		const c = createCampaign(doc, { campaignCode: 'notz', title: 'C1' });
+		addDeck(doc, c.id, { ownerUid: bea.uid, investigator: '01001', versions: [] });
+		updateRecordGeneral(doc, c.id, { finishDate: 1_000 });
+
+		const payload = buildSubjectPayload(doc, group.uid);
+		const { member } = payload.deckHistory[0];
+		expect(payload.subject.members[member!].name).toBe('Bea');
+		for (const key of [ACCOUNT_SUBJECT, bea.uid])
+			expect(buildSubjectPayload(doc, key).deckHistory[0].member).toBeUndefined();
+	});
+});
+
+describe('stripping names and dates', () => {
+	/** A listed campaign and a free deck whose names appear nowhere else, under these settings. */
+	const profile = (settings: Partial<ProfileSettings>) => {
+		const doc = createEmptyDatabase({ name: 'Anna' });
+		const named = (name: string) => [
+			{
+				sequenceIndex: 0,
+				ahdbJson: JSON.stringify({ name, slots: { '01021': 1, '01088': 2 } })
+			}
+		];
+		const c = createCampaign(doc, { campaignCode: 'notz', title: 'Zebra Campaign' });
+		addDeck(doc, c.id, {
+			ownerUid: doc.owner.uid,
+			investigator: '01001',
+			versions: named('Zebra Deck')
+		});
+		updateRecordGeneral(doc, c.id, { finishDate: 1_000 });
+		doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, ...settings });
+		const payload = buildSubjectPayload(doc, doc.owner.uid);
+		const file = makeCompiledProfileFile(payload.subject, payload, '');
+		return { screen: JSON.stringify(payload), file: JSON.stringify(file) };
+	};
+
+	it('takes nothing out by default', () => {
+		const { screen, file } = profile({});
+		for (const json of [screen, file]) {
+			expect(json).toContain('Zebra Campaign');
+			expect(json).toContain('Zebra Deck');
+		}
+	});
+
+	it('takes each kind out of the file alone', () => {
+		const campaigns = profile({ stripCampaignNames: true });
+		expect(campaigns.file).not.toContain('Zebra Campaign');
+		expect(campaigns.file).toContain('Zebra Deck');
+		expect(campaigns.screen).toContain('Zebra Campaign');
+		const decks = profile({ stripDeckNames: true });
+		expect(decks.file).not.toContain('Zebra Deck');
+		expect(decks.file).toContain('Zebra Campaign');
+		expect(decks.screen).toContain('Zebra Deck');
+	});
+
+	it('takes them out of the private profiles too when asked', () => {
+		const both = profile({
+			stripCampaignNames: true,
+			stripDeckNames: true,
+			stripPrivateToo: true
+		});
+		expect(both.screen).not.toContain('Zebra');
+		expect(both.file).not.toContain('Zebra');
+		// On its own it strips nothing.
+		expect(profile({ stripPrivateToo: true }).screen).toContain('Zebra Deck');
+	});
+
+	it('takes the decks behind a count out of the file', () => {
+		const { doc, c1, aUid } = build();
+		updateRecordGeneral(doc, c1.id, { finishDate: 1_000 });
+		const payloadWith = (settings: Partial<ProfileSettings>) => {
+			doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, ...settings });
+			return buildSubjectPayload(doc, aUid);
+		};
+		const fileOf = (p: ProfilePayload) =>
+			makeCompiledProfileFile(p.subject, p, '').profile as ProfilePayload;
+		expect(fileOf(payloadWith({})).deckHistory.some((d) => d.cards.length)).toBe(true);
+
+		const hidden = payloadWith({ hideCountedDecks: true });
+		const file = fileOf(hidden);
+		expect(
+			file.deckHistory.every(
+				(d) => !d.cards.length && !d.weaknesses && !d.checks && !d.customized && !d.access
+			)
+		).toBe(true);
+		expect(file.insightDecks.every((d) => !d.id)).toBe(true);
+		// The counts stay.
+		expect(file.cardStats).toEqual(hidden.cardStats);
+	});
+
+	it('keeps only the order of the dates', () => {
+		const { doc, c1, c2, aUid } = build();
+		const [early, late] = [1_500_000_000_000, 1_700_000_000_000];
+		updateRecordGeneral(doc, c1.id, { finishDate: late });
+		updateRecordGeneral(doc, c2.id, { startDate: early, finishDate: late + 1 });
+		const payloadWith = (settings: Partial<ProfileSettings>) => {
+			doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, ...settings });
+			return buildSubjectPayload(doc, aUid);
+		};
+
+		const real = payloadWith({ stripDates: true });
+		expect(real.datesStripped).toBeUndefined();
+		expect(JSON.stringify(real)).toContain(String(late));
+
+		const places = (p: ProfilePayload) =>
+			p.campaigns.map((c) => [c.id, c.startDate, c.finishDate]).sort();
+		const file = makeCompiledProfileFile(real.subject, real, '').profile as ProfilePayload;
+		const screen = payloadWith({ stripDates: true, stripPrivateToo: true });
+		for (const p of [file, screen]) {
+			expect(p.datesStripped).toBe(true);
+			expect(places(p)).toEqual(
+				[
+					[c1.id, null, 2],
+					[c2.id, 1, 3]
+				].sort()
+			);
+			// No timestamp is left anywhere, and no deck keeps the number its site gave it.
+			expect(JSON.stringify(p)).not.toMatch(/[:[,]\d{10,}[,\]}]/);
+			expect(p.deckHistory.every((d) => /^deck-\d+$/.test(d.id))).toBe(true);
+		}
+		// Stripping what is already stripped changes nothing.
+		expect(makeCompiledProfileFile(screen.subject, screen, '').profile).toEqual({
+			...file,
+			settings: screen.settings
+		});
+	});
+});
+
+describe('segment signatures (partial-recompute change detection)', () => {
+	it('a date-only edit changes meta + logs (per-play dates feed the logs widgets) but NOT cards', () => {
+		const { doc, c1 } = build();
+		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		updateRecordGeneral(doc, c1.id, { finishDate: 1_700_000_000_000 });
+		const s1 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		expect(s1.meta).not.toBe(s0.meta);
+		expect(s1.logs).not.toBe(s0.logs);
+		expect(s1.cards).toBe(s0.cards);
+	});
+
+	it('a deck edit changes cards + logs (decks scope the subject) but NOT meta', () => {
+		const { doc, c2, aUid } = build();
+		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		addDeck(doc, c2.id, {
+			ownerUid: aUid,
+			investigator: '01001',
+			versions: version({ '01030': 1 })
+		});
+		const s1 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		expect(s1.cards).not.toBe(s0.cards);
+		expect(s1.logs).not.toBe(s0.logs);
+		expect(s1.meta).toBe(s0.meta);
+	});
+
+	it('a participant or a decklist edit changes logs: both scope what the logs segment reads', () => {
+		const { doc, c1, bUid } = build();
+		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		addParticipant(doc, c1.id, { uid: bUid, name: 'Bob', iconCardCode: '01001' });
+		const s1 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		expect(s1.logs).not.toBe(s0.logs);
+
+		// The Core-Set purist feat reads the lists.
+		doc.campaigns[0].decks[0].versions = version({ '02020': 1 });
+		expect(segmentSignatures(doc, ACCOUNT_SUBJECT).logs).not.toBe(s1.logs);
+	});
+
+	it('a log edit changes logs + meta (calendar state is log-derived) but NOT cards', () => {
+		const { doc, c1 } = build();
+		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		setRecordLogs(doc, c1.id, [{ key: 'k', section: 's', args: [{ type: 'number', value: '1' }] }]);
+		const s1 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		expect(s1.logs).not.toBe(s0.logs);
+		expect(s1.meta).not.toBe(s0.meta);
+		expect(s1.cards).toBe(s0.cards);
+	});
+});
+
+describe('free decks (recorded without a campaign)', () => {
+	it('count toward their owner and the account, never toward another player', () => {
+		const { doc, aUid, bUid } = build();
+		addFreeDecks(doc, aUid, [{ investigator: '01003', versions: version({ '01039': 1 }) }]);
+
+		expect(buildSubjectPayload(doc, aUid).cardUsage['01039']).toBe(1);
+		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).cardUsage['01039']).toBe(1);
+		expect(buildSubjectPayload(doc, bUid).cardUsage['01039']).toBeUndefined();
+	});
+
+	it('join the deck history with their own date and no campaign or outcome', () => {
+		const { doc, aUid } = build();
+		const [free] = addFreeDecks(doc, aUid, [
+			{ investigator: '01003', versions: version({ '01039': 1 }), date: 1_600_000_000_000 }
+		]);
+		const p = buildSubjectPayload(doc, aUid);
+		const entry = p.deckHistory.find((d) => d.id === free.id);
+		expect(entry).toMatchObject({
+			free: true,
+			campaignId: null,
+			date: 1_600_000_000_000,
+			campaign: null,
+			outcome: null,
+			fate: null
+		});
+		const career = p.investigatorCareers.find((c) => c.code === '01003');
+		expect(career).toMatchObject({ decks: 1 });
+		expect(p.usedOnce['01039']).toBeUndefined();
+	});
+
+	it('an investigator played without a deck adds a play and no card figure', () => {
+		const doc = createEmptyDatabase({ name: 'Anna' });
+		addFreeDecks(doc, doc.owner.uid, [
+			{ investigator: '01001', versions: [] },
+			{ investigator: '01001', versions: [] }
+		]);
+		const p = buildSubjectPayload(doc, doc.owner.uid);
+		expect(p.investigatorCareers.find((c) => c.code === '01001')?.decks).toBe(2);
+		expect(p.cardUsage).toEqual({});
+		expect(p.summary.investigatorsPlayed).toBe(1);
+		// No decklist says nothing about which cards it could have used.
+		for (const insight of Object.values(p.eligibilityInsights)) expect(insight.canUse).toBe(0);
+	});
+
+	it('a free deck edit changes only the cards signature', () => {
+		const { doc, aUid } = build();
+		const [free] = addFreeDecks(doc, aUid, [{ investigator: '01003', versions: [] }]);
+		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		updateFreeDeck(doc, free.id, { date: 1_700_000_000_000 });
+		const s1 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		expect(s1.cards).not.toBe(s0.cards);
+		expect(s1.meta).toBe(s0.meta);
+		expect(s1.logs).toBe(s0.logs);
+	});
+});

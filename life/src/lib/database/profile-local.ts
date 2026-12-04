@@ -1,0 +1,887 @@
+/**
+ * Builds a profile subject's payload from the local database: the account (no filter), one roster
+ * member, or a play group. Built in three cacheable segments (see profile-cache.ts) that
+ * `assemblePayload` recombines.
+ */
+import {
+	achievementInferScope,
+	getCampaignLog,
+	standaloneScenarios
+} from '@5argon/arkham-campaign-data';
+import type { CardCode, Product } from '@5argon/arkham-kohaku';
+import {
+	toRecordedState,
+	scenarioXpFromLogs,
+	scenarioChoicesFromLogs,
+	scenarioResolutionsFromLogs,
+	scenarioSkippedFromLogs,
+	nameChoicesFromLogs,
+	standalonesFromLogs,
+	scenarioSequence,
+	scenarioTiersFromLogs,
+	scarletKeyBearersFromLogs,
+	erasedFromExistenceFromLogs,
+	possessedInvestigatorsFromLogs,
+	type LocalLog,
+	manualTickKey
+} from '$lib/campaign/records/recorded-state';
+import {
+	aggregateOfficialTiered,
+	type ProfileFamily
+} from '$lib/campaign/achievements/achievement-aggregate';
+import type { CampaignRecord } from '$lib/campaign/records/campaign-record';
+import {
+	buildFullClearGrid,
+	buildWinLossRecord,
+	buildEndings
+} from '$lib/campaign/outcomes/clear-status';
+import { filterTrackedRecords, groupTracked, tierTracked } from '$lib/campaign/records/tracking';
+import { buildScenarioStats } from '$lib/campaign/stats/scenario-stats';
+import { buildStandaloneUsage } from '$lib/campaign/outcomes/standalone-usage';
+import {
+	buildStandaloneArchives,
+	type InsertedStandalonePlay
+} from '$lib/campaign/outcomes/standalone-archives';
+import type { StandaloneEntry } from '$lib/campaign/records/recorded-state';
+import { standaloneResolvedEntries } from '$lib/campaign/outcomes/standalone-logs';
+import { buildTraumaTally, attributeTraumaInvestigators } from '$lib/campaign/outcomes/trauma';
+import { buildBespoke } from '$lib/campaign/campaigns/registry';
+import { canonInvestigator, cardClasses, deckFrontCode } from '$lib/campaign/decks/card-identity';
+import { deckCareerAccumulator, type DeckInput } from '$lib/campaign/decks/deck-career';
+import { buildDeckHistory, namedInsightDecks } from '$lib/campaign/decks/deck-history';
+import { stripPayload } from '$lib/profile/strip-payload';
+import { parseDeckVersions } from '$lib/campaign/decks/deck-versions';
+import {
+	chainFootprint,
+	customizableAccumulator,
+	customizableUsage,
+	multiClassAccessAccumulator,
+	eligibilityAccumulator,
+	spotlightAccumulator
+} from '$lib/campaign/decks/insight-scan';
+import { buildPlayOutcomes } from '$lib/campaign/outcomes/play-outcomes';
+import { buildRewards } from '$lib/campaign/rewards/rewards';
+import { standaloneKey } from '$lib/campaign/standalones/define';
+import { buildStandaloneBespoke } from '$lib/campaign/standalones/registry';
+import { isCoreOnlyCampaign } from '$lib/campaign/utils/deck-purity';
+import { familyOf } from '$lib/campaign/records/campaign-family';
+import { tierOf } from '$lib/campaign/records/play';
+import { applyTskTierResolutionInference } from '$lib/campaign/campaigns/tsk/rules';
+import {
+	buildSpecialInteractions,
+	resolveSpecialInteractions,
+	type CardLookup
+} from '$lib/campaign/outcomes/special-interactions';
+import { cardXpByCode, getAllCards } from '$lib/card-data';
+import { cleanGlyphText } from '$lib/campaign/utils/entry-text';
+import {
+	pageLayouts,
+	resolveProfileSettings,
+	type CampaignGroup,
+	type DifficultyTier,
+	type ProfileSettings
+} from '$lib/campaign/profile/profile-settings';
+import {
+	coreCantripCards,
+	insightTrackedCodeSet,
+	specialistCodeSet
+} from '$lib/campaign/utils/card-filters';
+import type {
+	CalendarEntry,
+	ProfileAchievementsData,
+	InsightDeck,
+	ProfileCampaign,
+	ProfilePayload,
+	MetaSegment,
+	LogsSegment,
+	ProfileSubject,
+	ProfileSummary,
+	UsedOnceContext,
+	UsedOnceMap
+} from '$lib/profile/profile-types';
+import {
+	allRecords,
+	findPlayer,
+	findPlayGroup,
+	resolvePlayerCount,
+	type CampaignRecord as DocCampaign,
+	type DatabaseDocument,
+	type DeckRecord
+} from './document';
+import { ACCOUNT_SUBJECT, type CardsScan } from './profile-cache';
+import { recordClearState } from './record-clear-state';
+import { familyName } from './record-names';
+
+// ─── Subject resolution + filtering ──────────────────────────────────────────
+
+/** The uids a subject key covers: `null` for the whole account, empty for an unknown key. */
+export function subjectUids(doc: DatabaseDocument, key: string): Set<string> | null {
+	if (key === ACCOUNT_SUBJECT) return null;
+	if (doc.owner.uid === key || doc.players.some((p) => p.uid === key)) return new Set([key]);
+	const group = findPlayGroup(doc, key);
+	if (group) return new Set(group.memberUids);
+	return new Set();
+}
+
+/** Who a payload is about plus the settings that decide which plays count. */
+interface ProfileScope {
+	uids: Set<string> | null;
+	ownedProducts: Product[] | null;
+	trackedTiers: DifficultyTier[];
+	trackedGroups: CampaignGroup[];
+	defaultViz: 'visible' | 'hidden';
+	/** Return-to plays also count toward their original campaign. */
+	mergeReturnTo: boolean;
+	/** Return-to boxes have no rows or pages of their own. */
+	hideReturnTo: boolean;
+}
+
+function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
+	const settings = resolveProfileSettings(doc.profileSettings);
+	const combine = settings.combineReturnTo === true;
+	return {
+		uids: subjectUids(doc, key),
+		ownedProducts: settings.ownedProducts,
+		trackedTiers: settings.trackedTiers,
+		trackedGroups: settings.trackedCampaignGroups,
+		defaultViz: settings.defaultArchiveDisplayInProfile,
+		mergeReturnTo: combine,
+		hideReturnTo: combine
+	};
+}
+
+function campaignInSubject(c: DocCampaign, uids: Set<string> | null): boolean {
+	return uids === null || c.participants.some((p) => uids.has(p.uid));
+}
+
+function deckInSubject(ownerUid: string | null, uids: Set<string> | null): boolean {
+	return uids === null || (ownerUid !== null && uids.has(ownerUid));
+}
+
+// ─── Record hydration ────────────────────────────────────────────────────────
+
+function toLocalLogs(c: DocCampaign): LocalLog[] {
+	return c.logs.map((e, i) => ({
+		clientId: `${c.id}:${i}`,
+		key: e.key,
+		section: e.section,
+		args: e.args.map((a) => ({ type: a.type, value: a.value }))
+	}));
+}
+
+/** Distinct investigator codes the subject ran in a campaign (its in-subject decks). */
+function subjectInvestigators(c: DocCampaign, uids: Set<string> | null): CardCode[] {
+	const codes = new Set<CardCode>();
+	for (const deck of c.decks) {
+		if (deckInSubject(deck.ownerUid, uids)) codes.add(deckFrontCode(deck.investigator) as CardCode);
+	}
+	return [...codes];
+}
+
+function recordFor(
+	c: DocCampaign,
+	log: NonNullable<ReturnType<typeof getCampaignLog>>,
+	uids: Set<string> | null
+): CampaignRecord {
+	const localLogs = toLocalLogs(c);
+	// Cross-fill TSK tier ⇄ resolution implications (Dead Heat's 25+ time tier ⇔ R5).
+	const { resolutions: scenarioResolutions, tiers: scenarioTiers } =
+		applyTskTierResolutionInference(
+			scenarioResolutionsFromLogs(localLogs),
+			scenarioTiersFromLogs(localLogs)
+		);
+	return {
+		campaignCode: c.campaignCode,
+		campaignId: c.id,
+		recorded: toRecordedState(log, localLogs, { difficulty: c.difficulty }),
+		manual: new Set(c.manualAchievements.map((a) => manualTickKey(a.achievementId, a.itemId))),
+		scenarioXp: scenarioXpFromLogs(localLogs),
+		scenarioChoices: scenarioChoicesFromLogs(localLogs),
+		scenarioResolutions,
+		scenarioSkipped: scenarioSkippedFromLogs(localLogs),
+		nameChoices: nameChoicesFromLogs(log, localLogs),
+		standalones: standalonesFromLogs(localLogs),
+		route: scenarioSequence(log, localLogs),
+		scenarioTiers,
+		scarletKeyBearers: scarletKeyBearersFromLogs(log, localLogs),
+		erasedCards: erasedFromExistenceFromLogs(localLogs),
+		possessedInvestigators: possessedInvestigatorsFromLogs(localLogs),
+		subjectInvestigators: subjectInvestigators(c, uids),
+		coreOnly: isCoreOnlyCampaign(c.decks.filter((d) => deckInSubject(d.ownerUid, uids))),
+		finishDate: c.finishDate ?? null,
+		playerCount: resolvePlayerCount(c.playerCount, c.participants.length),
+		multiHanded: c.multiHanded,
+		linked: new Set((c.linkedLog ?? []).map((e) => e.key))
+	};
+}
+
+/** The subject's finished campaigns with a known campaign-data log; a draft feeds no statistic. */
+function subjectRecords(doc: DatabaseDocument, uids: Set<string> | null): CampaignRecord[] {
+	const records: CampaignRecord[] = [];
+	for (const c of doc.campaigns) {
+		if (c.draft || !campaignInSubject(c, uids)) continue;
+		const log = getCampaignLog(c.campaignCode);
+		if (!log) continue;
+		records.push(recordFor(c, log, uids));
+	}
+	return records;
+}
+
+/** A side story played inside a campaign, as a play of the `side` catalogue: its resolution, its own
+ *  Extra choices and the Campaign Notes it added to the host's log, at the host campaign's difficulty
+ *  and finish date. Two plays of one side story in a campaign share those notes. */
+function sideStoryRecord(s: StandaloneEntry, host: CampaignRecord): CampaignRecord {
+	const own = new Set(standaloneResolvedEntries('side', s.standalone).map((e) => e.key));
+	return {
+		campaignCode: 'side',
+		campaignId: host.campaignId,
+		recorded: {
+			difficulty: host.recorded.difficulty,
+			recordedLogs: new Set([...(host.recorded.recordedLogs ?? [])].filter((k) => own.has(k))),
+			crossedLogs: new Set(),
+			recordedSectionItems: {}
+		},
+		manual: new Set(),
+		scenarioResolutions: s.resolution ? { [s.standalone]: s.resolution } : {},
+		scenarioChoices: Object.fromEntries(
+			Object.entries(s.choices ?? {}).map(([id, value]) => [`${s.standalone}.${id}`, value])
+		),
+		finishDate: host.finishDate ?? null
+	};
+}
+
+/** The side stories played inside the subject's campaigns, each with its play record. */
+function insertedSideStories(
+	doc: DatabaseDocument,
+	records: CampaignRecord[]
+): { play: InsertedStandalonePlay; rec: CampaignRecord }[] {
+	const sideStories = new Set(standaloneScenarios().map((s) => s.scenario));
+	const decksById = new Map(doc.campaigns.map((c) => [c.id, c.decks]));
+	return records.flatMap((host) => {
+		const log = getCampaignLog(host.campaignCode);
+		if (!log) return [];
+		const investigators = (host.campaignId ? decksById.get(host.campaignId) : undefined)?.map((d) =>
+			deckFrontCode(d.investigator)
+		);
+		return (host.standalones ?? [])
+			.filter((s) => sideStories.has(s.standalone))
+			.map((s) => ({
+				play: {
+					scenario: s.standalone,
+					tier: tierOf(host),
+					date: host.finishDate ?? null,
+					resolution: s.resolution ?? null,
+					victoryDisplay: s.victoryDisplay ?? null,
+					investigators: investigators ?? [],
+					hostFamily: familyOf(log)
+				},
+				rec: sideStoryRecord(s, host)
+			}));
+	});
+}
+
+/** Build achievements data (families / custom / coverage). */
+function buildAchievementsData(records: CampaignRecord[]): ProfileAchievementsData {
+	const byFamily = aggregateOfficialTiered(records);
+	const families: ProfileFamily[] = [...byFamily.entries()]
+		.map(([family, list]) => ({
+			family,
+			name: familyName(family),
+			earned: list.filter((e) => e.earned).length,
+			total: list.length,
+			achievements: list.map((e) => ({
+				id: e.def.id,
+				title: e.en.title,
+				text: cleanGlyphText(e.en.text),
+				earned: e.earned,
+				inferred: achievementInferScope(e.def) !== 'manual',
+				earnCount: e.earnCount,
+				earnedTiers: e.earnedTiers,
+				// List achievements ("There and Back Again"): each item's lifetime state.
+				...(e.items && e.def.items
+					? {
+							items: e.def.items.map((id) => ({
+								id,
+								label: e.en.items?.[id] ?? id,
+								earned: e.items![id] === true
+							}))
+						}
+					: {})
+			}))
+		}))
+		.sort((a, b) => a.name.localeCompare(b.name));
+	return { families };
+}
+
+// ─── Segment builders ────────────────────────────────────────────────────────
+
+/** Whether the campaign itself is listed (calendar, campaigns played); its stats count either way. */
+function archiveVisible(c: DocCampaign, defaultViz: 'visible' | 'hidden'): boolean {
+	const v = c.displayInProfile ?? 'default';
+	return v === 'default' ? defaultViz === 'visible' : v === 'visible';
+}
+
+/** The listed campaigns (drafts included) and the chronological calendar. */
+function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegment {
+	const { uids, defaultViz, trackedTiers, trackedGroups } = scope;
+	const campaigns: ProfileCampaign[] = doc.campaigns
+		.filter(
+			(c) =>
+				c.campaignCode &&
+				getCampaignLog(c.campaignCode) &&
+				campaignInSubject(c, uids) &&
+				archiveVisible(c, defaultViz) &&
+				tierTracked(c.difficulty, trackedTiers) &&
+				groupTracked(c.campaignCode, trackedGroups)
+		)
+		.map((c) => {
+			const playerCount = resolvePlayerCount(c.playerCount, c.participants.length);
+			return {
+				id: c.id,
+				title: c.title,
+				campaignCode: c.campaignCode,
+				difficulty: c.difficulty,
+				playerCount,
+				...(playerCount === 1 && c.multiHanded ? { multiHanded: true as const } : {}),
+				finishDate: c.finishDate,
+				startDate: c.startDate,
+				draft: c.draft
+			};
+		});
+
+	const calendar: CalendarEntry[] = [];
+	for (const c of doc.campaigns) {
+		const log = getCampaignLog(c.campaignCode);
+		if (
+			!log ||
+			c.draft ||
+			!campaignInSubject(c, uids) ||
+			!archiveVisible(c, defaultViz) ||
+			!tierTracked(c.difficulty, trackedTiers) ||
+			!groupTracked(c.campaignCode, trackedGroups)
+		)
+			continue;
+		const finish = c.finishDate ?? null;
+		const start = c.startDate ?? null;
+		calendar.push({
+			campaignId: c.id,
+			title: c.title,
+			campaignCode: c.campaignCode,
+			family: familyOf(log),
+			difficulty: c.difficulty,
+			date: finish ?? start,
+			dateKind: finish !== null ? 'finish' : start !== null ? 'start' : null,
+			state: recordClearState(c).state
+		});
+	}
+	calendar.sort((a, b) => (a.date ?? Infinity) - (b.date ?? Infinity));
+
+	const playDates: Record<string, number | null> = {};
+	for (const c of allRecords(doc)) {
+		if (c.draft || !campaignInSubject(c, uids)) continue;
+		playDates[c.id] = c.finishDate ?? c.startDate ?? null;
+	}
+
+	return { campaigns, calendar, playDates };
+}
+
+function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegment {
+	const { ownedProducts, trackedGroups, mergeReturnTo, hideReturnTo } = scope;
+	const records = filterTrackedRecords(
+		subjectRecords(doc, scope.uids),
+		scope.trackedTiers,
+		trackedGroups
+	);
+	const soloRecords = records.filter((r) => r.playerCount === 1);
+	const trueSoloRecords = soloRecords.filter((r) => !r.multiHanded);
+	const clearGrid = (recs: CampaignRecord[]) =>
+		buildFullClearGrid(recs, ownedProducts, trackedGroups, mergeReturnTo, hideReturnTo);
+	const subjectStandalones = doc.standalones.filter(
+		(s) => !s.draft && campaignInSubject(s, scope.uids)
+	);
+	const grid = clearGrid(records);
+	const inserted = insertedSideStories(doc, records);
+	const standalonePlays = [
+		...subjectStandalones.flatMap((s) => {
+			const log = getCampaignLog(s.campaignCode);
+			return log
+				? [{ key: standaloneKey(s.campaignCode, s.scenario), rec: recordFor(s, log, scope.uids) }]
+				: [];
+		}),
+		...inserted.map((i) => ({ key: standaloneKey('side', i.play.scenario), rec: i.rec }))
+	];
+	return {
+		achievements: records.length ? buildAchievementsData(records) : { families: [] },
+		clearGrid: grid,
+		soloClearGrid: clearGrid(soloRecords),
+		trueSoloClearGrid: clearGrid(trueSoloRecords),
+		winLossRecord: buildWinLossRecord(records, mergeReturnTo, hideReturnTo),
+		endings: buildEndings(
+			records,
+			mergeReturnTo,
+			grid.filter((r) => r.owned).map((r) => r.family)
+		),
+		scenarios: buildScenarioStats(records, mergeReturnTo),
+		standaloneUsage: buildStandaloneUsage(records, mergeReturnTo),
+		// Standalone Archives are not tier/group filtered; side stories follow their campaign's.
+		standalones: buildStandaloneArchives(
+			subjectStandalones,
+			cardXpByCode(),
+			inserted.map((i) => i.play)
+		),
+		standaloneBespoke: buildStandaloneBespoke(standalonePlays),
+		rewards: buildRewards([...records, ...standalonePlays.map((p) => p.rec)]),
+		traumaTally: buildTraumaTally(records, mergeReturnTo),
+		bespoke: buildBespoke(records, { mergeReturnTo }),
+		specialInteractions: buildSpecialInteractions(records, mergeReturnTo),
+		playOutcomes: buildPlayOutcomes(records, mergeReturnTo)
+	};
+}
+
+/** Investigator code → classes/traits, for special-interaction roster matching. */
+let cardLookupCache: CardLookup | null = null;
+function cardClassTraitLookup(): CardLookup {
+	if (!cardLookupCache) {
+		const byCode = new Map<string, { factions: string[]; traits: string[] }>();
+		for (const c of getAllCards())
+			byCode.set(c.code, { factions: c.cardClass ? cardClasses(c) : [], traits: c.traits ?? [] });
+		cardLookupCache = (code) => byCode.get(code);
+	}
+	return cardLookupCache;
+}
+
+/** Everything read from the subject's non-draft decks. */
+function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): CardsScan {
+	const cardUsage: Record<CardCode, number> = {};
+	const investigatorsByCampaign: Record<string, CardCode[]> = {};
+	const specialistCodes = specialistCodeSet();
+	const specialistUsage: Record<CardCode, Record<CardCode, number>> = {};
+	const insightCodes = insightTrackedCodeSet();
+	const cantripGroups = coreCantripCards().map((s) => s.codes);
+	const insightDecks: InsightDeck[] = [];
+	const eligibility = eligibilityAccumulator();
+	const spotlight = spotlightAccumulator();
+	const customizable = customizableAccumulator();
+	const multiClassAccess = multiClassAccessAccumulator();
+	const career = deckCareerAccumulator();
+
+	/** One deck chain. `playId` is its campaign, or for a free deck the deck itself. */
+	function scanDeck(
+		deck: Pick<DeckRecord, 'id' | 'ownerUid' | 'investigator' | 'versions'>,
+		play: Pick<DeckInput, 'campaignId' | 'standalone' | 'free'> & { playId: string }
+	): void {
+		const inv = deckFrontCode(deck.investigator);
+		const versions = parseDeckVersions(deck);
+		const chain = chainFootprint(versions, insightCodes, cantripGroups);
+		if (Object.keys(chain.insightSlots).length) {
+			insightDecks.push({
+				id: deck.id,
+				inv,
+				slots: chain.insightSlots,
+				cantripMax: chain.cantripMax
+			});
+		}
+		for (const code of chain.inPlay) {
+			cardUsage[code] = (cardUsage[code] ?? 0) + 1;
+			if (specialistCodes.has(code)) {
+				const users = (specialistUsage[code] ??= {});
+				const canon = canonInvestigator(inv);
+				users[canon] = (users[canon] ?? 0) + 1;
+			}
+		}
+		// Without a decklist a deck says nothing about which cards it could have used.
+		const checks = versions.length ? eligibility.add(deck.investigator, chain) : {};
+		spotlight.add(inv, versions);
+		const customized = customizable.add(inv, versions, chain.inPlay, play.playId);
+		const access = multiClassAccess.add(deck.investigator, chain);
+		career.add({
+			id: deck.id,
+			owner: deck.ownerUid,
+			campaignId: play.campaignId,
+			standalone: play.standalone,
+			free: play.free,
+			investigator: deck.investigator,
+			versions,
+			checks,
+			customized,
+			access
+		});
+	}
+
+	const standaloneIds = new Set(doc.standalones.map((s) => s.id));
+	// A card played is a card played: standalone decks count too. A used-once context that
+	// lands on a standalone is dropped at assembly.
+	for (const c of allRecords(doc)) {
+		if (c.draft || !campaignInSubject(c, uids)) continue;
+		const campaignInvs = subjectInvestigators(c, uids);
+		if (campaignInvs.length) investigatorsByCampaign[c.id] = campaignInvs;
+		for (const deck of c.decks) {
+			if (!deckInSubject(deck.ownerUid, uids)) continue;
+			scanDeck(deck, {
+				playId: c.id,
+				campaignId: c.id,
+				standalone: standaloneIds.has(c.id)
+			});
+		}
+	}
+	const freeDeckDates: Record<string, number | null> = {};
+	for (const deck of doc.freeDecks) {
+		if (!deckInSubject(deck.ownerUid, uids)) continue;
+		freeDeckDates[deck.id] = deck.date;
+		scanDeck(deck, {
+			playId: deck.id,
+			campaignId: null,
+			standalone: false,
+			free: true
+		});
+	}
+
+	return {
+		cardUsage,
+		investigatorsByCampaign,
+		specialistUsage,
+		insightDecks,
+		eligibilityInsights: eligibility.result(),
+		charismaTopDecks: spotlight.charismaTopDecks(),
+		relicTopDecks: spotlight.relicTopDecks(),
+		customizableUsage: customizable.result(),
+		multiClassAccess: multiClassAccess.result(),
+		freeDeckDates,
+		...career.result()
+	};
+}
+
+// ─── Signatures (cheap change-detection for the cache) ────────────────────────
+
+/** FNV-1a 32-bit, base36. */
+function hashString(s: string): string {
+	let h = 0x811c9dc5;
+	for (let i = 0; i < s.length; i++) {
+		h ^= s.charCodeAt(i);
+		h = Math.imul(h, 0x01000193);
+	}
+	return (h >>> 0).toString(36);
+}
+
+function logsToken(c: DocCampaign): string {
+	return c.logs
+		.map((e) => `${e.key}|${e.section}|${e.args.map((a) => `${a.type}:${a.value}`).join('~')}`)
+		.join(';');
+}
+
+function metaSig(doc: DatabaseDocument, scope: ProfileScope): string {
+	const { uids, defaultViz, trackedTiers, trackedGroups } = scope;
+	const parts: string[] = [
+		defaultViz,
+		[...trackedTiers].sort().join(','),
+		[...trackedGroups].sort().join(',')
+	];
+	for (const c of doc.campaigns) {
+		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, uids)) continue;
+		const pids = c.participants
+			.map((p) => p.uid)
+			.sort()
+			.join(',');
+		parts.push(
+			[
+				c.id,
+				c.title,
+				c.difficulty,
+				c.campaignCode,
+				c.startDate,
+				c.finishDate,
+				c.draft,
+				c.displayInProfile ?? 'default',
+				c.playerCount ?? 'auto',
+				pids,
+				logsToken(c)
+			].join('§')
+		);
+	}
+	// The standalone plays' dates feed `playDates`.
+	for (const s of doc.standalones) {
+		if (!campaignInSubject(s, uids)) continue;
+		parts.push(['SA', s.id, s.startDate, s.finishDate, s.draft].join('§'));
+	}
+	return hashString(parts.join('¶'));
+}
+
+/** Everything `recordFor` reads from a campaign or standalone record. */
+function recordToken(c: DocCampaign): string {
+	const manual = c.manualAchievements
+		.map((a) => `${a.achievementId}/${a.itemId ?? ''}`)
+		.sort()
+		.join(',');
+	const linked = (c.linkedLog ?? [])
+		.map((e) => e.key)
+		.sort()
+		.join(',');
+	const participants = c.participants
+		.map((p) => p.uid)
+		.sort()
+		.join(',');
+	// The Core-Set purist feat reads every version of every deck.
+	const decks = c.decks
+		.map((d) =>
+			[
+				d.ownerUid ?? '',
+				d.investigator.investigatorCode,
+				d.investigator.alternateFrontCode ?? '',
+				d.investigator.alternateBackCode ?? '',
+				d.versions.map((v) => v.ahdbJson).join('~')
+			].join(':')
+		)
+		.join('|');
+	return [
+		c.id,
+		c.campaignCode,
+		c.difficulty,
+		c.draft,
+		c.playerCount ?? 'auto',
+		c.multiHanded ?? false,
+		c.finishDate ?? '',
+		participants,
+		linked,
+		decks,
+		logsToken(c),
+		manual
+	].join('§');
+}
+
+function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
+	const { uids, ownedProducts, trackedGroups, trackedTiers, mergeReturnTo, hideReturnTo } = scope;
+	const parts: string[] = [
+		ownedProducts === null ? 'ALL' : [...ownedProducts].sort().join(','),
+		[...trackedGroups].sort().join(','),
+		[...trackedTiers].sort().join(','),
+		`merge:${mergeReturnTo ? 1 : 0}:${hideReturnTo ? 1 : 0}`
+	];
+	for (const c of doc.campaigns) {
+		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, uids)) continue;
+		parts.push(recordToken(c));
+	}
+	for (const s of doc.standalones) {
+		if (!campaignInSubject(s, uids)) continue;
+		parts.push(['SA', s.scenario, s.source, recordToken(s)].join('§'));
+	}
+	return hashString(parts.join('¶'));
+}
+
+/** A deck's owner, investigator choices and every version. */
+function deckToken(d: Pick<DeckRecord, 'id' | 'ownerUid' | 'investigator' | 'versions'>): string {
+	const inv = d.investigator;
+	return [
+		d.id,
+		d.ownerUid ?? '',
+		inv.investigatorCode,
+		inv.alternateFrontCode ?? '',
+		inv.alternateBackCode ?? '',
+		inv.factionSelected ?? '',
+		inv.faction1 ?? '',
+		inv.faction2 ?? '',
+		inv.optionSelected ?? '',
+		inv.deckSizeSelected ?? '',
+		d.versions.map((v) => `${v.sequenceIndex}:${v.ahdbJson}`).join('~')
+	].join('§');
+}
+
+function cardsSig(doc: DatabaseDocument, uids: Set<string> | null): string {
+	const parts: string[] = [];
+	for (const c of allRecords(doc)) {
+		if (c.draft || !campaignInSubject(c, uids)) continue;
+		for (const d of c.decks) {
+			if (deckInSubject(d.ownerUid, uids)) parts.push([c.id, deckToken(d)].join('§'));
+		}
+	}
+	for (const d of doc.freeDecks) {
+		if (!deckInSubject(d.ownerUid, uids)) continue;
+		parts.push(['F', d.id, d.date ?? '', deckToken(d)].join('§'));
+	}
+	return hashString(parts.join('¶'));
+}
+
+/** The three segment signatures for a subject; an unchanged signature skips the rebuild. */
+export function segmentSignatures(
+	doc: DatabaseDocument,
+	key: string
+): { meta: string; logs: string; cards: string } {
+	const scope = profileScope(doc, key);
+	return { meta: metaSig(doc, scope), logs: logsSig(doc, scope), cards: cardsSig(doc, scope.uids) };
+}
+
+export function buildMetaSegmentFor(doc: DatabaseDocument, key: string): MetaSegment {
+	return buildMetaSegment(doc, profileScope(doc, key));
+}
+
+export function buildLogsSegmentFor(doc: DatabaseDocument, key: string): LogsSegment {
+	return buildLogsSegment(doc, profileScope(doc, key));
+}
+
+export function buildCardsSegmentFor(doc: DatabaseDocument, key: string): CardsScan {
+	return buildCardsSegment(doc, subjectUids(doc, key));
+}
+
+// ─── Assembly ────────────────────────────────────────────────────────────────
+
+/** A subject's display identity; cheap, so assembled fresh rather than cached. */
+export function buildSubjectIdentity(doc: DatabaseDocument, key: string): ProfileSubject {
+	if (key === ACCOUNT_SUBJECT) {
+		return {
+			kind: 'account',
+			uid: ACCOUNT_SUBJECT,
+			name: doc.owner.name,
+			iconCardCode: doc.owner.iconCardCode,
+			members: []
+		};
+	}
+	const player = findPlayer(doc, key);
+	if (player) {
+		return {
+			kind: 'player',
+			uid: key,
+			name: player.name,
+			iconCardCode: player.iconCardCode,
+			members: []
+		};
+	}
+	const group = findPlayGroup(doc, key);
+	if (group) {
+		const members = group.memberUids.map((u) => {
+			const m = findPlayer(doc, u);
+			return { name: m?.name ?? '?', iconCardCode: m?.iconCardCode ?? null };
+		});
+		return { kind: 'group', uid: key, name: group.name, iconCardCode: null, members };
+	}
+	return { kind: 'unknown', uid: key, name: '', iconCardCode: null, members: [] };
+}
+
+/** The uids of a group subject's `members`, in their order; empty for any other subject. */
+export function subjectMemberUids(doc: DatabaseDocument, key: string): string[] {
+	if (key === ACCOUNT_SUBJECT || findPlayer(doc, key)) return [];
+	return findPlayGroup(doc, key)?.memberUids ?? [];
+}
+
+/** Joins each card used once with the campaign of its one deck; a deck of a campaign that is not
+ *  listed (or of a Standalone Archive) is left out. */
+function resolveUsedOnce(
+	raw: Record<CardCode, UsedOnceContext>,
+	campaigns: ProfileCampaign[],
+	memberUids: string[]
+): UsedOnceMap {
+	const byId = new Map(campaigns.map((c) => [c.id, c]));
+	const out: UsedOnceMap = {};
+	for (const [code, ctx] of Object.entries(raw)) {
+		const camp = ctx.campaignId ? byId.get(ctx.campaignId) : undefined;
+		if (!camp || !ctx.campaignId) continue;
+		const member = ctx.owner ? memberUids.indexOf(ctx.owner) : -1;
+		out[code] = {
+			investigator: ctx.investigator,
+			...(member < 0 ? {} : { member }),
+			campaignId: ctx.campaignId,
+			campaignCode: camp.campaignCode,
+			campaignTitle: camp.title,
+			difficulty: camp.difficulty,
+			finishDate: camp.finishDate
+		};
+	}
+	return out;
+}
+
+/** Lifetime headline totals; spans the logs and cards segments, so it is summed at assembly. */
+function buildProfileSummary(
+	logs: LogsSegment,
+	cards: CardsScan,
+	investigatorsPlayed: number
+): ProfileSummary {
+	const wl = logs.winLossRecord;
+	const owned = logs.clearGrid.filter((r) => r.owned);
+	const clearedByTier: Record<string, number> = {};
+	for (const r of owned)
+		for (const [tier, state] of Object.entries(r.byTier))
+			if (state === 'cleared') clearedByTier[tier] = (clearedByTier[tier] ?? 0) + 1;
+	return {
+		totalPlays: wl.reduce((n, r) => n + r.plays, 0),
+		totalWins: wl.reduce((n, r) => n + r.wins, 0),
+		campaignsPlayed: wl.filter((r) => r.plays > 0).length,
+		ownedCampaigns: owned.length,
+		campaignsClearedAny: owned.filter((r) => Object.values(r.byTier).some((s) => s === 'cleared'))
+			.length,
+		campaignsClearedByTier: clearedByTier,
+		achievementsEarned: logs.achievements.families.reduce((n, f) => n + f.earned, 0),
+		achievementsTotal: logs.achievements.families.reduce((n, f) => n + f.total, 0),
+		investigatorsPlayed,
+		cardsPlayed: Object.keys(cards.cardStats).length,
+		standalonePlays: logs.standaloneUsage.reduce((n, r) => n + r.totalPlays, 0)
+	};
+}
+
+/** Recombine three cached or fresh segments into the page payload. Fields share references with
+ *  the segments, so the payload is read-only. */
+export function assemblePayload(
+	seg: { meta: MetaSegment; logs: LogsSegment; cards: CardsScan },
+	settings: ProfileSettings,
+	subject: ProfileSubject,
+	/** The uids of the subject's `members`, in their order. */
+	memberUids: string[]
+): ProfilePayload {
+	const {
+		investigatorsByCampaign,
+		usedOnceRaw,
+		decks,
+		freeDeckDates,
+		investigatorDecks,
+		...cards
+	} = seg.cards;
+	const { playDates: campaignDates, ...meta } = seg.meta;
+	// Campaign and free deck ids are both random UUIDs, so one map holds every play's date.
+	const playDates = { ...campaignDates, ...freeDeckDates };
+	const { playOutcomes, ...logs } = seg.logs;
+	const history = buildDeckHistory({
+		decks,
+		investigatorDecks,
+		campaigns: seg.meta.campaigns,
+		playDates,
+		playOutcomes,
+		traumaEvents: seg.logs.traumaTally.events,
+		memberUids
+	});
+	const payload: ProfilePayload = {
+		...meta,
+		...logs,
+		...cards,
+		...history,
+		insightDecks: namedInsightDecks(seg.cards.insightDecks, history.deckHistory),
+		subject,
+		summary: buildProfileSummary(seg.logs, seg.cards, history.investigatorCareers.length),
+		traumaTally: {
+			...seg.logs.traumaTally,
+			perInvestigator: attributeTraumaInvestigators(
+				seg.logs.traumaTally.events,
+				investigatorsByCampaign
+			)
+		},
+		specialInteractions: resolveSpecialInteractions(
+			seg.logs.specialInteractions,
+			investigatorsByCampaign,
+			cardClassTraitLookup()
+		),
+		usedOnce: resolveUsedOnce(usedOnceRaw, seg.meta.campaigns, memberUids),
+		customizableUsage: customizableUsage(seg.cards.customizableUsage, playDates),
+		settings
+	};
+	return settings.stripPrivateToo ? stripPayload(payload, settings) : payload;
+}
+
+/** Build a subject's payload fresh, bypassing the cache. */
+export function buildSubjectPayload(doc: DatabaseDocument, key: string): ProfilePayload {
+	return assemblePayload(
+		{
+			meta: buildMetaSegmentFor(doc, key),
+			logs: buildLogsSegmentFor(doc, key),
+			cards: buildCardsSegmentFor(doc, key)
+		},
+		pageLayouts(resolveProfileSettings(doc.profileSettings)),
+		buildSubjectIdentity(doc, key),
+		subjectMemberUids(doc, key)
+	);
+}
