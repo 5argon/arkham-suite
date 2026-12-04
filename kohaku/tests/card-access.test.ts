@@ -41,3 +41,48 @@ describe('restricted cards', () => {
     expect(canUse(investigator, {}, neutral({}))).toBe(false);
   });
 });
+
+describe('customizable cards', () => {
+  const axe = {
+    code: '09022',
+    cardClass: { class1: CardClass.Guardian },
+    xp: 0,
+    traits: ['Item', 'Weapon', 'Melee'],
+    customizationOptions: [
+      { xp: 1, traits: ['Item', 'Weapon', 'Melee', 'Relic'] },
+      { xp: 1, tags: ['hd', 'hh'] },
+      { xp: 3 },
+    ],
+  } as unknown as Card;
+  const checked = (...boxes: [index: number, checked: number][]) => ({
+    customizableMetas: boxes.map(([index, n]) => ({
+      forCustomizableCard: '09022',
+      index,
+      checked: n,
+    })),
+  });
+  const building = (...deckOptions: object[]) =>
+    ({ ...investigator, deckOptions }) as unknown as Card;
+
+  it('have the traits of their upgrades', () => {
+    const relics = building({ trait: ['relic'], level: { min: 0, max: 4 } });
+    expect(canUse(relics, {}, axe)).toBe(false);
+    expect(canUse(relics, checked([0, 1]), axe)).toBe(true);
+    expect(canUse(relics, checked([1, 1]), axe)).toBe(false);
+  });
+
+  it('have the tags of their upgrades', () => {
+    const healing = building({ tag: ['hh'], level: { min: 0, max: 5 } });
+    expect(canUse(healing, {}, axe)).toBe(false);
+    expect(canUse(healing, checked([1, 1]), axe)).toBe(true);
+  });
+
+  it('have the level of their boxes', () => {
+    const levelZero = building({ faction: [CardClass.Guardian], level: { min: 0, max: 0 } });
+    expect(canUse(levelZero, {}, axe)).toBe(true);
+    expect(canUse(levelZero, checked([0, 1]), axe)).toBe(false);
+    const levelOne = building({ faction: [CardClass.Guardian], level: { min: 0, max: 1 } });
+    expect(canUse(levelOne, checked([0, 1], [1, 1]), axe)).toBe(true);
+    expect(canUse(levelOne, checked([2, 3]), axe)).toBe(false);
+  });
+});

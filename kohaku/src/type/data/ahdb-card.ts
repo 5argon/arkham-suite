@@ -28,6 +28,9 @@ export interface AhdbCard {
     position?: number;
     quantity?: number;
     tags?: string;
+    real_traits?: string;
+    health?: number;
+    sanity?: number;
   }[];
   customization_text?: string;
   deck_limit?: number;
