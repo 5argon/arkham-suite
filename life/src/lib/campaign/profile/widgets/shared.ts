@@ -13,6 +13,12 @@ const WHY: Record<string, string> = {
 	healingCards: 'Cards that heal damage or horror, any target.',
 	blessCurseCards: 'Cards that add, remove, seal or reward bless or curse tokens.',
 	doomPlayCards: 'Cards that place doom on purpose or play with it.',
+	agendaDoomCards:
+		"Cards that work on the agenda's own doom: take doom off the agenda (Burn After Reading, Fickle Fortune) or off any card in play (Hallow), or cancel doom placed on it (Fortune or Fate). Keeping it from advancing is Mystifying Song, a signature this list leaves out. Not doom on your own cards or an enemy (Moonlight Ritual, Vamp, Handcuffs, Elle Rubash), which never touches the agenda's.",
+	phaseCards:
+		'Cards that skip or repeat a phase or a step of one: an extra investigation phase (Ultimate Sacrifice), skipping or repeating any phase (The Gold Pocket Watch), or skipping the mythos "draw encounter cards" step (A Watchful Peace, Deliverance).',
+	treacheryHandlingCards:
+		"Cards that answer a treachery or another encounter card: cancel its revelation (Ward of Protection, Protective Gear, \"Fool me once...\"), discard or blank it, take it from another investigator (\"Let me handle this!\") or hand yours over (\"You handle this one!\"), deal the draws out (First Watch), skip drawing them (A Watchful Peace), ignore what it would make you do (Deny Existence), or get through its test (Tooth of Eztli, Pnakotic Manuscripts). Not a reward for having passed it (Holy Rosary), nor discarding every card in your threat area to escape defeat (Cheat Death).",
 	parleyCards: 'Cards that parley or reward it.',
 	sealCards: "Cards that seal chaos tokens, or only work with sealed ones (ArkhamDB's seal list).",
 	deckSearchCards: 'Cards that search your deck or the encounter deck.',
@@ -525,6 +531,33 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'doomPlayCards',
 		'doom-play-card-usage',
 		m.framework_label_doom_play_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'agendaDoomCards',
+		'agenda-doom-card-usage',
+		m.framework_label_agenda_doom_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'phaseCards',
+		'phase-skipping-repeating-card-usage',
+		m.framework_label_phase_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'treacheryHandlingCards',
+		'treachery-handling-card-usage',
+		m.framework_label_treachery_handling_cards,
 		'playerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',

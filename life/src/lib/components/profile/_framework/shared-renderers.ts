@@ -673,6 +673,9 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		]
 	})),
 	doomPlayCards: cardUtilization(hasTag('c-doom-play')),
+	agendaDoomCards: cardUtilization(hasTag('c-agenda-doom')),
+	phaseCards: cardUtilization(hasTag('phase-skip', 'phase-repeat')),
+	treacheryHandlingCards: cardUtilization(hasTag('c-treachery-handling')),
 	parleyCards: cardUtilization(hasTag('c-parley')),
 	sealCards: cardUtilization(hasTag('c-seal')),
 	deckSearchCards: cardUtilization(hasTag('c-deck-search', 'deck-search-encounter'), () => ({
