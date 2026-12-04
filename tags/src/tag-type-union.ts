@@ -198,9 +198,6 @@ import {
   TagTypeTestDifficulty,
 } from "./tags/test-difficulty/index.js";
 import {
-  TagTypeTestless,
-} from "./tags/testless/index.js";
-import {
   TagTypeTimingAfter,
   TagTypeTimingDuring,
   TagTypeTimingGame,
@@ -324,7 +321,6 @@ export type TagType =
   | TagTypeTestInitiate
   | TagTypeTestMisc
   | TagTypeTestRepeat
-  | TagTypeTestless
   | TagTypeTimingAfter
   | TagTypeTimingDuring
   | TagTypeTimingGame

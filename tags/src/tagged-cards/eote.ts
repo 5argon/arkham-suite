@@ -67,7 +67,6 @@ import {
   TagTypeTank,
   TagTypeTestInitiate,
   TagTypeTestMisc,
-  TagTypeTestless,
   TagTypeTimingAfter,
   TagTypeTimingDuring,
   TagTypeTimingGame,
@@ -94,8 +93,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "willpower", "willpower", "willpower", "intellect", "combat", "combat", "combat", "combat", "combat", "agility", "agility"],
     tags: [
       { type: TagTypeTimingAfter.TimingAfterEnemyAttacks },
-      { type: TagTypeTestless.TestlessDamageAttackingEnemy, value: 1 },
-      { type: TagTypeTestless.TestlessEvade },
+      { type: TagTypeDamage.DamageToAttackingEnemy, value: 1 },
       { type: TagTypeAuto.AutoEvade },
       { type: TagTypeAuto.AutoSuccess },
     ],
@@ -421,7 +419,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCancel.CancelAttack },
       { type: TagTypeTestInitiate.TestInitiateAgility, difficulty: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
-      { type: TagTypeTestless.TestlessDamageAttackingEnemy, value: 1 },
+      { type: TagTypeDamage.DamageToAttackingEnemy, value: 1 },
     ],
   },
   {
@@ -656,7 +654,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
       { type: TagTypeLocationMove.LocationMoveInvestigatorAny },
       { type: TagTypeRemote.RemoteMove },
-      { type: TagTypeTestless.TestlessDamageConnectingLocation, value: 1 },
+      { type: TagTypeDamage.DamageToEnemyConnectingLocation, value: 1 },
     ],
   },
   {
@@ -689,7 +687,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationMove.LocationMoveInvestigatorAny },
       { type: TagTypeAuto.AutoEvade },
       { type: TagTypeAoo.AooNoProvoke },
-      { type: TagTypeTestless.TestlessEvade },
     ],
   },
   {
@@ -1179,7 +1176,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["wild"],
     tags: [
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 },
-      { type: TagTypeTestless.TestlessClue, value: 2 },
       { type: TagTypeDoom.DoomRemove, from: "agenda" },
       { type: TagTypeExile.ExileSelf },
       { type: TagTypeCostOther.CostDiscardCard },
@@ -1234,7 +1230,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeAuto.AutoEvade },
       { type: TagTypeEnemyEngage.EnemyEngageTargetEngaged },
       { type: TagTypeEnemyEngage.EnemyEngageEvadeMultiple },
-      { type: TagTypeTestless.TestlessEvade },
       { type: TagTypeExile.ExileSelf },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
       { type: TagTypeEnemyMitigation.EnemyMitigationDiscard },
@@ -1269,7 +1264,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingWhen.TimingWhenEnemySpawnsYourLocation },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
       { type: TagTypeAuto.AutoEvade },
-      { type: TagTypeTestless.TestlessEvade },
       { type: TagTypeAttach.AttachEnemy },
       { type: TagTypeEnemyDebuff.EnemyDoesNotReady },
     ],
@@ -1299,7 +1293,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "agility"],
     tags: [
-      { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeLocationMove.LocationMoveInvestigatorSelf },
       { type: TagTypeClueDiscover.ClueDiscoverAnyLocation, value: 1 },
     ],
@@ -1314,7 +1307,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeLocationMove.LocationMoveInvestigatorSelf },
       { type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 2 },
-      { type: TagTypeTestless.TestlessClue, value: 2 },
     ],
   },
   {
@@ -2052,10 +2044,9 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeMulticlass.MulticlassClassCount, reward: "effect" },
       { type: TagTypeLocationMove.LocationMoveInvestigatorSelf },
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: 1 },
+      { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
-      { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeHeal.HealHorrorInvestigator, value: 1 },
       { type: TagTypeHeal.HealHorrorAlly, value: 1 },
       { type: TagTypeHeal.HealDamageInvestigator, value: 1 },

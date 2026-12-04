@@ -65,7 +65,6 @@ import {
   TagTypeTank,
   TagTypeTestInitiate,
   TagTypeTestMisc,
-  TagTypeTestless,
   TagTypeTimingAfter,
   TagTypeTimingDuring,
   TagTypeTimingGame,
@@ -369,7 +368,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeTank.TankRedirectAttack },
       { type: TagTypeEnemyEngage.EnemyEngageWithYou },
-      { type: TagTypeTestless.TestlessDamageAttackingEnemy, value: 1 },
+      { type: TagTypeDamage.DamageToAttackingEnemy, value: 1 },
     ],
   },
   {
@@ -454,7 +453,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeAttach.AttachLocation },
       { type: TagTypeTimingWhen.TimingWhenEnemySpawnsYourLocation },
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: 2 },
+      { type: TagTypeDamage.DamageToEnemyYourLocation, value: 2 },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
     ],
   },
@@ -466,7 +465,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "combat"],
     tags: [
-      { type: TagTypeTestless.TestlessDamageEngagedEnemy, value: 1 },
+      { type: TagTypeDamage.DamageToEngagedEnemy, value: 1 },
       { type: TagTypeEnemyEngage.EnemyEngageTargetEngaged },
       { type: TagTypeAoo.AooNoProvoke },
     ],
@@ -992,7 +991,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "combat", "combat"],
     tags: [
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: 2 },
+      { type: TagTypeDamage.DamageToEnemyYourLocation, value: 2 },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeEnemyEngage.EnemyEngageNotWithYou },
     ],
@@ -1143,7 +1142,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "combat"],
     tags: [
-      { type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 2, ownFight: true },
+      { type: TagTypeDamage.DamageToEachEnemy, value: 2, ownFight: true },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
       { type: TagTypeLocationYour.LocationYourEnemy },
@@ -1334,7 +1333,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeLocationShroud.LocationShroudReduction, value: 1 },
       { type: TagTypeCostAction.CostActionDiscardSelf },
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: 1 },
+      { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
       { type: TagTypeAoo.AooNoProvoke },
     ],
   },
@@ -1346,7 +1345,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat"],
     tags: [
-      { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight },
       { type: TagTypeCostAction.CostActionDiscardSelf },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },

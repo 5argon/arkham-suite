@@ -38,7 +38,6 @@ import {
   TagTypeStatsModPump,
   TagTypeStatsModUseInstead,
   TagTypeTestInitiate,
-  TagTypeTestless,
   TagTypeTimingAfter,
   TagTypeTimingDuring,
   TagTypeTimingWhen,
@@ -130,8 +129,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower"],
     tags: [
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: 2 },
-      { type: TagTypeTestless.TestlessEvade },
+      { type: TagTypeDamage.DamageToEnemyYourLocation, value: 2 },
       { type: TagTypeTimingWhen.TimingWhenEnemySpawnsYourLocation },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
       { type: TagTypeCostReaction.CostReactionDiscardSelf },
@@ -275,7 +273,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeHandSize.HandSizeDependent, comparison: "min" },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 },
-      { type: TagTypeTestless.TestlessClue, value: 2 },
     ],
   },
   {
@@ -475,7 +472,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect", "agility", "wild"],
     tags: [
-      { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeCostAction.CostActionMultiple },
       { type: TagTypeLocationMove.LocationMoveInvestigatorSelf },
@@ -519,9 +515,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect", "intellect", "intellect", "intellect", "intellect"],
     tags: [
-      { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeEnemyEngage.EnemyEngageTargetEngaged },
-      { type: TagTypeTestless.TestlessDamageEngagedEnemy, value: 3 },
+      { type: TagTypeDamage.DamageToEngagedEnemy, value: 3 },
       { type: TagTypeUsesStarting.UsesStartingSecret, value: 6 },
       { type: TagTypeCostFree.CostFreeSpendSecret },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: "dynamic" },

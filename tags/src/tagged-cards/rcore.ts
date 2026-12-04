@@ -57,7 +57,6 @@ import {
   TagTypeStatsModUseInstead,
   TagTypeTestInitiate,
   TagTypeTestMisc,
-  TagTypeTestless,
   TagTypeTimingAfter,
   TagTypeTimingDuring,
   TagTypeTimingPhaseSequence,
@@ -178,7 +177,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 },
       { type: TagTypeCostFree.CostFreeDiscardSelf },
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: 1 },
+      { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeSoak.SoakHealth, value: 2 },
       { type: TagTypeSoak.SoakSanity, value: 2 },
@@ -222,7 +221,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat"],
     tags: [
       { type: TagTypeTimingWhen.TimingWhenTakeDamage, source: "enemy-attack" },
-      { type: TagTypeTestless.TestlessDamageAttackingEnemy, value: 1 },
+      { type: TagTypeDamage.DamageToAttackingEnemy, value: 1 },
       { type: TagTypeSoak.SoakHealth, value: 3 },
     ],
   },
@@ -237,7 +236,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeTimingAfter.TimingAfterDefeatEnemy },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
-      { type: TagTypeTestless.TestlessClue, value: 1 },
     ],
   },
   {
@@ -261,8 +259,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower"],
     tags: [
-      { type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 3 },
-      { type: TagTypeTestless.TestlessDamageConnectingLocation, value: 3 },
+      { type: TagTypeDamage.DamageToEachEnemy, value: 3 },
+      { type: TagTypeDamage.DamageToEnemyConnectingLocation, value: 3 },
       { type: TagTypeDamage.DamageToInvestigator, value: 3 },
     ],
   },
@@ -315,7 +313,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: 1 },
+      { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeSoak.SoakHealth, value: 3 },
       { type: TagTypeSoak.SoakSanity, value: 2 },
@@ -445,7 +443,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
-      { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
     ],
   },
@@ -645,7 +642,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "combat"],
     tags: [
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: 2 },
+      { type: TagTypeDamage.DamageToEnemyYourLocation, value: 2 },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeEnemyRestriction.EnemyTargetExhausted },
     ],
@@ -823,7 +820,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "intellect"],
     tags: [
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 },
-      { type: TagTypeTestless.TestlessClue, value: 2 },
       { type: TagTypeDeckDraw.DeckDrawEncounter, value: 1 },
     ],
   },
@@ -857,7 +853,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade },
       { type: TagTypeActionLose.ActionLoseAction },
-      { type: TagTypeTestless.TestlessDamageEvadedEnemy, value: 1 },
+      { type: TagTypeDamage.DamageToEvadedEnemy, value: 1 },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
     ],
   },
@@ -897,7 +893,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeChaosDownside.ChaosDownsideAction, value: 1 },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Agility, action: BasicAction.Evade },
-      { type: TagTypeTestless.TestlessDamageEvadedEnemy, value: 2 },
+      { type: TagTypeDamage.DamageToEvadedEnemy, value: 2 },
       { type: TagTypeChaosReveal.ChaosRevealTokenSkull },
       { type: TagTypeChaosReveal.ChaosRevealTokenCultist },
       { type: TagTypeChaosReveal.ChaosRevealTokenTablet },
@@ -1008,7 +1004,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCostFree.CostFreeDiscardSelf },
       { type: TagTypeAuto.AutoEvade },
-      { type: TagTypeTestless.TestlessEvade },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
       { type: TagTypeLocationYour.LocationYourEnemy },
     ],
@@ -1037,7 +1032,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeAuto.AutoEvade },
-      { type: TagTypeTestless.TestlessEvade },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeEnemyEngage.EnemyEngageEvadeMultiple },
       { type: TagTypeSkillCommit.SkillCommitWildIcon },
@@ -1055,7 +1049,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
       { type: TagTypeSkillValue.SkillValueFailByOrLess, value: 2 },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 },
-      { type: TagTypeTestless.TestlessClue, value: 2 },
       { type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After },
     ],
   },
@@ -1490,7 +1483,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingAfter.TimingAfterDefeatEnemy },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
-      { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeLocationProperty.LocationClueExist },
     ],
   },
@@ -1530,7 +1522,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCondition.ConditionHorrorOnYou },
       { type: TagTypeTimingWhen.TimingWhenTakeHorror },
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: 1 },
+      { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
       { type: TagTypeLocationYour.LocationYourEnemy },
     ],
   },

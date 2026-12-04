@@ -80,7 +80,6 @@ import {
   TagTypeTank,
   TagTypeTestDifficulty,
   TagTypeTestRepeat,
-  TagTypeTestless,
   TagTypeTimingAfter,
   TagTypeTimingSkill,
   TagTypeTimingWhen,
@@ -186,6 +185,23 @@ export enum CompoundTagType {
   LeavesPlay = "c-leaves-play",
 }
 
+/**
+ * Tags that put a card's result on a skill test: skill test timing, "if successful", an amount succeeded
+ * or failed by, or a trigger waiting on a test's result. Testless and Testless Damage leave such a card
+ * out.
+ */
+const onATest = [
+  ...Object.values(TagTypeTimingSkill),
+  ...Object.values(TagTypeSkillTestCondition),
+  ...Object.values(TagTypeSkillValue),
+  TagTypeStatsModAddStat.StatsModAddStat,
+  TagTypeTimingAfter.TimingAfterEvadeEnemy,
+  TagTypeTimingAfter.TimingAfterSuccessfullyEvadeEnemy,
+  TagTypeTimingAfter.TimingAfterFailSkillTest,
+  TagTypeTimingAfter.TimingAfterSuccessfullyInvestigate,
+  TagTypeTimingWhen.TimingWhenWouldFailTest,
+];
+
 const registry: CompoundTagBase[] = [];
 /** Register a compound so `compoundTags` lists it in definition order. */
 function defineCompound(def: CompoundTagBase): CompoundTagBase {
@@ -225,7 +241,7 @@ export const compoundTagAttackMitigation = defineCompound({
 });
 
 /**
- * Thorns: hurt an enemy BACK for attacking — testless damage to the attacker (Guard Dog,
+ * Thorns: hurt an enemy BACK for attacking — damage to the attacker (Guard Dog,
  * Daniela Reyes, Hypnotic Gaze) or an attack aimed at it (Counterpunch, Survival Knife,
  * Service Revolver). A plain "after an enemy attacks you" trigger with some other payoff
  * (Blood Will Have Blood's draw, Lesson Learned's clue) is not thorns.
@@ -233,7 +249,7 @@ export const compoundTagAttackMitigation = defineCompound({
 export const compoundTagThorns = defineCompound({
   type: CompoundTagType.Thorns,
   tags: [
-    TagTypeTestless.TestlessDamageAttackingEnemy,
+    TagTypeDamage.DamageToAttackingEnemy,
     TagTypeEnemyRestriction.EnemyTargetAttacking,
   ],
 });
@@ -307,15 +323,14 @@ export const compoundTagSupport = defineCompound({
 
 /**
  * Compound tag for clue-finding technology: discovering clues while bypassing or easing
- * the normal investigate test — discover-without-investigating, shroud reduction, or
- * testless clues. NOTE: discovering EXTRA clues on a *successful* investigation is not
+ * the normal investigate test — discovering clues without investigating, or shroud reduction.
+ * NOTE: discovering EXTRA clues on a *successful* investigation is not
  * clue-tech (it still requires investigating); those live in the Investigate compound.
  */
 export const compoundTagClueTech = defineCompound({
   type: CompoundTagType.ClueTech,
   tags: [
     TagTypeLocationShroud.LocationShroudReduction,
-    TagTypeTestless.TestlessClue,
     TagTypeClueDiscover.ClueDiscoverAnyLocation,
     TagTypeClueDiscover.ClueDiscoverConnectingLocation,
     TagTypeClueDiscover.ClueDiscoverYourLocation,
@@ -444,12 +459,11 @@ export const compoundTagBigMoney = defineCompound({
   ],
 });
 
-/** Evasion package: the EVADE mechanic — auto/testless evade, mass evade, making evade easier. Disengaging (Elusive, Stealth) counts: fleeing is the point of evasion. Rewards for having evaded are Evade Payoff. */
+/** Evasion package: the EVADE mechanic — automatic evade, mass evade, making evade easier. Disengaging (Elusive, Stealth) counts: fleeing is the point of evasion. Rewards for having evaded are Evade Payoff. */
 export const compoundTagEvasionPackage = defineCompound({
   type: CompoundTagType.EvasionPackage,
   tags: [
     TagTypeAuto.AutoEvade,
-    TagTypeTestless.TestlessEvade,
     TagTypeEnemyEngage.EnemyEngageEvadeMultiple,
     TagTypeEnemyValue.EnemyValueEvadeReduction,
     TagTypeEnemyEngage.EnemyEngageDisengage,
@@ -664,7 +678,7 @@ export const compoundTagCancel = defineCompound({
   ],
 });
 
-/** Enemy mitigation: neutralize an enemy outright — discard, defeat regardless of health, shuffle back, push it away with no test, or stop it attacking / engaging. */
+/** Enemy mitigation: neutralize an enemy outright — discard, defeat regardless of health, shuffle back, push it away (Bait and Switch, Warning Shot), or stop it attacking / engaging. */
 export const compoundTagEnemyMitigation = defineCompound({
   type: CompoundTagType.EnemyMitigation,
   tags: [
@@ -675,7 +689,7 @@ export const compoundTagEnemyMitigation = defineCompound({
     TagTypeEnemyDebuff.EnemyCannotAttack,
     TagTypeBuffCannot.CannotEngageYou,
     TagTypeEnemyDebuff.EnemyExhaust,
-    TagTypeTestless.TestlessMoveEnemy,
+    TagTypeLocationMove.LocationMoveEnemyDisplace,
   ],
 });
 
@@ -683,7 +697,7 @@ export const compoundTagEnemyMitigation = defineCompound({
 export const compoundTagAreaDamage = defineCompound({
   type: CompoundTagType.AreaDamage,
   tags: [
-    TagTypeTestless.TestlessDamageYourLocationMultiple,
+    TagTypeDamage.DamageToEachEnemy,
     TagTypeDamage.DamageSpread,
   ],
 });
@@ -701,24 +715,26 @@ export const compoundTagEfficientDamage = defineCompound({
 });
 
 /**
- * Testless damage: deals damage WITHOUT a skill test — to enemies at your location, at a
- * connecting location, the attacking or engaged enemy, or by turning an enemy's attack onto
- * another enemy (Beat Cop, Dynamite Blast, Guard Dog, Aquinnah). Efficient Damage is the
- * +damage / extra-attack family.
+ * Testless damage: deals damage WITHOUT a skill test, as Testless decides it — to enemies at your
+ * location, at a connecting location, the attacking or engaged enemy, or by turning an enemy's attack
+ * onto another enemy (Beat Cop, Dynamite Blast, Guard Dog, Aquinnah). Damage after a test or as its
+ * result (Blinding Light, Long Shot) is Automatic Damage only. Efficient Damage is the +damage /
+ * extra-attack family.
  */
 export const compoundTagTestlessDamage = defineCompound({
   type: CompoundTagType.TestlessDamage,
   tags: [
-    TagTypeTestless.TestlessDamageYourLocation,
-    TagTypeTestless.TestlessDamageYourLocationMultiple,
-    TagTypeTestless.TestlessDamageConnectingLocation,
-    TagTypeTestless.TestlessDamageAttackingEnemy,
-    TagTypeTestless.TestlessDamageEngagedEnemy,
-    TagTypeTestless.TestlessDamageEvadedEnemy,
+    TagTypeDamage.DamageToEnemyYourLocation,
+    TagTypeDamage.DamageToEachEnemy,
+    TagTypeDamage.DamageToEnemyConnectingLocation,
+    TagTypeDamage.DamageToAttackingEnemy,
+    TagTypeDamage.DamageToEngagedEnemy,
+    TagTypeDamage.DamageToEvadedEnemy,
     TagTypeDamage.DamageRedirectAttack,
     // moving your own damage onto an enemy (Drain Essence, The Home Front)
     TagTypeLocationMove.LocationMoveDamage,
   ],
+  notWith: onATest,
 });
 
 /**
@@ -838,7 +854,7 @@ export const compoundTagActionUsesCost = defineCompound({
 export const compoundTagMultiEnemy = defineCompound({
   type: CompoundTagType.MultiEnemy,
   tags: [
-    TagTypeTestless.TestlessDamageYourLocationMultiple,
+    TagTypeDamage.DamageToEachEnemy,
     TagTypeDamage.DamageSpread,
     TagTypeEnemyEngage.EnemyEngageEvadeMultiple,
     TagTypeEnemyEngage.EnemyEngageWithYouMultiple,
@@ -1368,32 +1384,23 @@ export const compoundTagLeavesPlay = defineCompound({
 export const compoundTagTestless = defineCompound({
   type: CompoundTagType.Testless,
   tags: [
-    TagTypeTestless.TestlessClue,
-    TagTypeTestless.TestlessDamageYourLocation,
-    TagTypeTestless.TestlessDamageYourLocationMultiple,
-    TagTypeTestless.TestlessDamageConnectingLocation,
-    TagTypeTestless.TestlessDamageAttackingEnemy,
-    TagTypeTestless.TestlessDamageEngagedEnemy,
-    TagTypeTestless.TestlessDamageEvadedEnemy,
+    TagTypeClueDiscover.ClueDiscoverYourLocation,
+    TagTypeClueDiscover.ClueDiscoverConnectingLocation,
+    TagTypeClueDiscover.ClueDiscoverAnyLocation,
+    TagTypeDamage.DamageToEnemyYourLocation,
+    TagTypeDamage.DamageToEachEnemy,
+    TagTypeDamage.DamageToEnemyConnectingLocation,
+    TagTypeDamage.DamageToAttackingEnemy,
+    TagTypeDamage.DamageToEngagedEnemy,
+    TagTypeDamage.DamageToEvadedEnemy,
     TagTypeDamage.DamageRedirectAttack,
     TagTypeLocationMove.LocationMoveDamage,
-    TagTypeTestless.TestlessEvade,
     TagTypeAuto.AutoEvade,
-    TagTypeTestless.TestlessMoveEnemy,
+    TagTypeLocationMove.LocationMoveEnemyDisplace,
     TagTypeEnemyMitigation.EnemyMitigationDefeat,
     TagTypeEnemyMitigation.EnemyMitigationDiscard,
   ],
-  notWith: [
-    ...Object.values(TagTypeTimingSkill),
-    ...Object.values(TagTypeSkillTestCondition),
-    ...Object.values(TagTypeSkillValue),
-    TagTypeStatsModAddStat.StatsModAddStat,
-    TagTypeTimingAfter.TimingAfterEvadeEnemy,
-    TagTypeTimingAfter.TimingAfterSuccessfullyEvadeEnemy,
-    TagTypeTimingAfter.TimingAfterFailSkillTest,
-    TagTypeTimingAfter.TimingAfterSuccessfullyInvestigate,
-    TagTypeTimingWhen.TimingWhenWouldFailTest,
-  ],
+  notWith: onATest,
 });
 
 /** Starts with uses of its own, "Uses (3 supplies)" (Canteen, Venturer), which playing it again renews. */
@@ -1431,12 +1438,12 @@ export const compoundTagPrecision = defineCompound({
 export const compoundTagAutomaticDamage = defineCompound({
   type: CompoundTagType.AutomaticDamage,
   tags: [
-    { type: TagTypeTestless.TestlessDamageYourLocation, unless: { ownFight: true } },
-    { type: TagTypeTestless.TestlessDamageYourLocationMultiple, unless: { ownFight: true } },
-    { type: TagTypeTestless.TestlessDamageConnectingLocation, unless: { ownFight: true } },
-    { type: TagTypeTestless.TestlessDamageAttackingEnemy, unless: { ownFight: true } },
-    { type: TagTypeTestless.TestlessDamageEngagedEnemy, unless: { ownFight: true } },
-    { type: TagTypeTestless.TestlessDamageEvadedEnemy, unless: { ownFight: true } },
+    { type: TagTypeDamage.DamageToEnemyYourLocation, unless: { ownFight: true } },
+    { type: TagTypeDamage.DamageToEachEnemy, unless: { ownFight: true } },
+    { type: TagTypeDamage.DamageToEnemyConnectingLocation, unless: { ownFight: true } },
+    { type: TagTypeDamage.DamageToAttackingEnemy, unless: { ownFight: true } },
+    { type: TagTypeDamage.DamageToEngagedEnemy, unless: { ownFight: true } },
+    { type: TagTypeDamage.DamageToEvadedEnemy, unless: { ownFight: true } },
     TagTypeDamage.DamageRedirectAttack,
     { type: TagTypeDamage.DamageRedirectOwnAttack, unless: { ownFight: true } },
     TagTypeLocationMove.LocationMoveDamage,

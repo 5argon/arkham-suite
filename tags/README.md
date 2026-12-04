@@ -116,6 +116,5 @@ The most important helper to figure out the tags to add is that all tag type enu
 
 But there are some unexpected ones : 
 
-- It might sounds like there should be a "deal" category for deal damage and deal horror, however I've made "testless" category instead to also include testless evade and that's not a "deal".
 - You might expect "draw" and "search" to be top level category, but they are under "deck".
-- Explicit "Testless" category exists. We need this because for example, the "discover clues" sometimes follows a test and also check for test's result and doesn't really feel like they are testless even though that part is testless.
+- There is no "testless" category. "Deal 1 damage to an enemy at your location" is `damage-to-enemy-your-location` and "discover 1 clue" is `clue-discover-your-location`, whether a test comes first or not. The Testless compound (`c-testless`) works out from the card's other tags (skill test timing, "if successful", succeed by) whether the result needs a test.

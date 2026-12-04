@@ -31,7 +31,6 @@ import {
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostPassive,
   TagTypeStatsModPump,
-  TagTypeTestless,
   TagTypeTimingAfter,
   TagTypeTimingDuring,
   TagTypeTimingWhen,
@@ -136,7 +135,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect", "combat"],
     tags: [
-      { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeSoak.SoakHealth, value: 3 },
       { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 },
@@ -310,7 +308,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "intellect"],
     tags: [
-      { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeTimingAfter.TimingAfterDefeatEnemy },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 },
@@ -368,7 +365,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingWhen.TimingWhenTakeDamage, source: "enemy-attack" },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 },
-      { type: TagTypeTestless.TestlessClue, value: 2 },
     ],
   },
   {
@@ -381,7 +377,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeEnemyEngage.EnemyEngageTargetEngaged },
       { type: TagTypeAoo.AooNoProvoke },
-      { type: TagTypeTestless.TestlessDamageEngagedEnemy, value: 2 },
+      { type: TagTypeDamage.DamageToEngagedEnemy, value: 2 },
     ],
   },
   {
@@ -424,7 +420,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect", "combat", "wild"],
     tags: [
-      { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1 },
       { type: TagTypeSoak.SoakHealth, value: 4 },
@@ -443,8 +438,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "willpower", "combat", "combat"],
     tags: [
-      { type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 3 },
-      { type: TagTypeTestless.TestlessDamageConnectingLocation, value: 3 },
+      { type: TagTypeDamage.DamageToEachEnemy, value: 3 },
+      { type: TagTypeDamage.DamageToEnemyConnectingLocation, value: 3 },
       { type: TagTypeDamage.DamageToInvestigator, value: 3 },
     ],
   },
@@ -461,8 +456,8 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeEnemyEngage.EnemyEngageWithYou },
       { type: TagTypeEnemyEngage.EnemyEngageWithYouMultiple },
-      { type: TagTypeTestless.TestlessDamageEngagedEnemy, value: 1 },
-      { type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 1 },
+      { type: TagTypeDamage.DamageToEngagedEnemy, value: 1 },
+      { type: TagTypeDamage.DamageToEachEnemy, value: 1 },
     ],
   },
   {

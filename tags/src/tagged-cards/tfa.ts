@@ -68,7 +68,6 @@ import {
   TagTypeTestInitiate,
   TagTypeTestMisc,
   TagTypeTestRepeat,
-  TagTypeTestless,
   TagTypeTimingAfter,
   TagTypeTimingDuring,
   TagTypeTimingPhaseSequence,
@@ -367,7 +366,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "combat"],
     tags: [
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 },
-      { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeAoo.AooNoProvoke },
@@ -741,7 +739,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeUsesStarting.UsesStartingSecret, value: "dynamic" },
       { type: TagTypeCostReaction.CostReactionSpendSecret },
       { type: TagTypeLocationYour.LocationYourEnemy },
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: "dynamic" },
+      { type: TagTypeDamage.DamageToEnemyYourLocation, value: "dynamic" },
       { type: TagTypeTimingAfter.TimingAfterDrawCard },
     ],
   },
@@ -880,7 +878,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat", "combat"],
     tags: [
       { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: 1 },
+      { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeActionLose.ActionEndTurn },
       { type: TagTypeAoo.AooNoProvoke },
@@ -979,7 +977,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect", "intellect"],
     tags: [
-      { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAgility, value: 1 },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
@@ -1379,7 +1376,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: [],
     tags: [
-      { type: TagTypeTestless.TestlessEvade },
       { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },

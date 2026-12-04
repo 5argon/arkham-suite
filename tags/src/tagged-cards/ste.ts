@@ -34,7 +34,6 @@ import {
   TagTypeTestInitiate,
   TagTypeTestMisc,
   TagTypeTestRepeat,
-  TagTypeTestless,
   TagTypeTimingAfter,
   TagTypeTimingDuring,
   TagTypeTimingSkill,
@@ -162,7 +161,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect"],
     tags: [
-      { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeCostFree.CostFreeDiscardSelf },
       { type: TagTypeCostFree.CostFreeHorrorSelf },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
@@ -280,7 +278,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "intellect"],
     tags: [
       { type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After },
-      { type: TagTypeTestless.TestlessClue, value: 2 },
       { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
       { type: TagTypeSkillValue.SkillValueFailByOrLess, value: 2 },
@@ -387,7 +384,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "intellect", "agility"],
     tags: [
       { type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After },
-      { type: TagTypeTestless.TestlessClue, value: 2 },
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
       { type: TagTypeSkillValue.SkillValueFailByOrLess, value: 3 },
       { type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 2 },
@@ -466,7 +462,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat", "combat", "combat"],
     tags: [
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: 1, ownFight: true },
+      { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1, ownFight: true },
       { type: TagTypeUsesStarting.UsesStartingSupply, value: 3 },
       { type: TagTypeCostAction.CostActionSpendSupply },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight },

@@ -37,7 +37,6 @@ import {
   TagTypeStatsModBoostInTest,
   TagTypeStatsModUseInstead,
   TagTypeTank,
-  TagTypeTestless,
   TagTypeTimingAfter,
   TagTypeTimingDuring,
   TagTypeTimingPhaseSequence,
@@ -123,8 +122,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeUsesStarting.UsesStartingAmmo, value: 4 },
       { type: TagTypeTimingAfter.TimingAfterEntersPlay },
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: 1 },
-      { type: TagTypeTestless.TestlessDamageConnectingLocation, value: 1 },
+      { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
+      { type: TagTypeDamage.DamageToEnemyConnectingLocation, value: 1 },
       { type: TagTypeCostAction.CostActionSpendAmmo },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
@@ -186,7 +185,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "intellect"],
     tags: [
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
-      { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeAttach.AttachLocation },
       { type: TagTypeLocationShroud.LocationShroudReduction, value: 2 },
@@ -466,7 +464,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeDream.DreamPlay },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
-      { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeDream.DreamRemove, value: 1 },
       { type: TagTypeGainResource.GainResourceYou, value: 1 },
