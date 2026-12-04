@@ -7155,7 +7155,7 @@ rule: ia = "05003" & ((ct ?? ["cost-free-spend-resource{source:!card,value:>=3}"
 60380 Silver Tongue
 60511 Scrapper
 
-## testlessCards · 05003 Preston Fairmont (31)
+## testlessCards · 05003 Preston Fairmont (35)
 title: Testless Card Usage
 why: Their skills are too low to test with: cards that get a result with no skill test, as the rules have it (clues, damage, evading, moving or removing an enemy: Sneak Attack, Stray Cat, Lola Santiago). Not an effect during skill test timing, which is the test's: an 'if successful' result or an amount succeeded by (Cheap Shot's evade in ST.7), or an automatic success, which still makes the test (Toe to Toe); nor one waiting on a test's result (Belly of the Beast). A card with a test of its own besides stays (Lantern's discard for damage).
 ability: Anytime you gain 1 or more resources from a card effect, place them on Family Inheritance instead of in your resource pool. / [elder_sign] effect: +0. You may spend 2 resources to automatically succeed, instead.
@@ -7176,10 +7176,14 @@ rule: ia = "05003" & ct == "c-testless"
 07157 Under Surveillance
 07162 Manipulate Destiny
 08076 Burn After Reading
+08099 Gené Beauregard
+08108 Ethereal Slip
+08110 Ethereal Slip
 08129 Call for Backup
 09068 Kicking the Hornet's Nest
 09078 Clean Sneak
 09100 Makeshift Trap
+09107 Predator or Prey
 09111 Nature of the Beast
 10112 Elaborate Distraction
 10119 "Devil"
@@ -7192,7 +7196,7 @@ rule: ia = "05003" & ct == "c-testless"
 60578 Rope Trap
 73059 Aziza Steer
 
-## testlessCards · 09001 Carson Sinclair (63)
+## testlessCards · 09001 Carson Sinclair (64)
 title: Testless Card Usage
 why: Their skills are too low to test with: cards that get a result with no skill test, as the rules have it (clues, damage, evading, moving or removing an enemy: Sneak Attack, Stray Cat, Lola Santiago). Not an effect during skill test timing, which is the test's: an 'if successful' result or an amount succeeded by (Cheap Shot's evade in ST.7), or an automatic success, which still makes the test (Toe to Toe); nor one waiting on a test's result (Belly of the Beast). A card with a test of its own besides stays (Lantern's discard for damage).
 ability: You may take an additional action during your turn, which can only be used on the below [action] ability. / [action]: Choose another investigator at your location. They immediately take an action as if it were their turn. (Limit once per round for each investigator.) / [elder_sign] effect: +0. Draw 1 card. You may resolve this effect anytime another investigator at your location resolves their [elder_sign] effect.
@@ -7234,6 +7238,7 @@ rule: ia = "09001" & ct == "c-testless"
 09087 Explosive Ward
 09088 String of Curses
 09100 Makeshift Trap
+09107 Predator or Prey
 09111 Nature of the Beast
 10027 Task Force
 10112 Elaborate Distraction
@@ -9399,7 +9404,7 @@ rule: ia = "12007" & ct == "timing-after-successfully-evade-enemy"
 60368 Right Under Their Noses
 60382 Right Under Their Noses
 
-## evadeConsequenceUsage · 04003 Finn Edwards (14)
+## evadeConsequenceUsage · 04003 Finn Edwards (15)
 title: Evade Consequence Card Usage
 why: Cards that automatically evade an enemy as another test's result, in ST.7 (Cheap Shot or Polished Cane after an attack, Breaking and Entering after an investigation, Stunning Blow), so a Fight or an investigation evades too. They set off "after you evade" (Rita's ability, Covert Ops, Pickpocketing), not "after you successfully evade" (Sticky Fingers).
 ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +1 for each exhausted enemy in play. If you succeed by 2 or more, you may discover 1 clue at your location.
@@ -9409,6 +9414,7 @@ rule: ia = "04003" & ct == "c-evade-consequence"
 04112 Stunning Blow
 05191 Tennessee Sour Mash
 07114 Breaking and Entering
+09059 Damning Testimony
 09074 Breaking and Entering
 09105 Exploit Weakness
 10049 "Throw the Book at Them!"
@@ -9442,7 +9448,7 @@ rule: ia = "05005" & ct == "c-evade-consequence"
 60323 Cheap Shot
 60575 Winchester Model 52
 
-## evadeConsequenceUsage · 12007 Trish Scarborough (12)
+## evadeConsequenceUsage · 12007 Trish Scarborough (13)
 title: Evade Consequence Card Usage
 why: Cards that automatically evade an enemy as another test's result, in ST.7 (Cheap Shot or Polished Cane after an attack, Breaking and Entering after an investigation, Stunning Blow), so a Fight or an investigation evades too. They set off "after you evade" (Rita's ability, Covert Ops, Pickpocketing), not "after you successfully evade" (Sticky Fingers).
 ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +0. After this test resolves, you may disengage from each enemy and move to a connecting location.
@@ -9451,6 +9457,7 @@ rule: ia = "12007" & ct == "c-evade-consequence"
 04105 Persuasion
 07114 Breaking and Entering
 09052 Existential Riddle
+09059 Damning Testimony
 09074 Breaking and Entering
 10049 "Throw the Book at Them!"
 10074 Vamp
