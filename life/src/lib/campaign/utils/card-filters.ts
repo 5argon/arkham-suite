@@ -115,12 +115,7 @@ export const spellAssetWithAction = (...actions: TestingBasicAction[]): ((c: Car
 	return ofType(CardType.Asset, (c) => hasTrait('spell')(c) && acts(c));
 };
 
-export const healsDamage = hasTag(
-	'heal-damage-you',
-	'heal-damage-investigator',
-	'heal-damage-ally',
-	'heal-damage-self'
-);
+export const healsDamage = hasTag('c-heal-damage');
 
 export const healsHorror = hasTag(
 	'heal-horror-you',
