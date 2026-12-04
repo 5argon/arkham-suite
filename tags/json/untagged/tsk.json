@@ -1621,7 +1621,8 @@
    "{ type: TagTypeHeal.HealHorrorInvestigator, value: 3 }",
    "{ type: TagTypeDoom.DoomRemove, from: \"agenda\" }",
    "{ type: TagTypeDamage.DamageToInvestigator, value: 1 }",
-   "{ type: TagTypeRfg.RfgSelf }"
+   "{ type: TagTypeRfg.RfgSelf }",
+   "{ type: TagTypeCostOther.CostHorrorSelf }"
   ]
  },
  {

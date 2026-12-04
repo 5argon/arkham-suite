@@ -239,6 +239,13 @@
    "anyOf": ["timing-after-evade-enemy"],
    "note": "Checked against every text with an evade trigger (2026-12-04): \"after you evade\", \"successfully evade\", \"is evaded\", and an attached enemy's \"after you evade this enemy\" (Transmogrify). Not what helps while evading (String Along, Trench Coat), nor a failed evasion (Dumb Luck, Daniel Jameson).",
    "cards": ["01046", "01083", "03195", "05160", "07305", "09067", "09073", "10042", "10050", "10058", "11035", "12048", "12054", "60368", "60382"]
+  },
+  {
+   "id": "self-harm-horror",
+   "for": "Agnes Baker: Horror Taking Card Usage",
+   "anyOf": ["c-self-harm-horror"],
+   "note": "Checked against every text that makes you take horror (2026-12-04): a cost, a price in the effect (Scrying, Feed the Mind, Promise of Power, Fickle Fortune) or a chaos token penalty. Not horror on an asset (Protective Gear), nor what only reacts to horror (Jim Culver).",
+   "cards": ["01058", "01060", "01065", "01069", "02117", "02154", "02306", "02307", "03236", "03270", "04267", "05114", "07032", "07229", "07273", "09118", "11103", "12062", "12067", "12068", "12082", "12085", "60255", "60279", "60280", "60281", "60282", "60408", "60426", "60431", "60481", "60509"]
   }
  ]
 }
