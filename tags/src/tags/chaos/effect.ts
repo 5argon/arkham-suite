@@ -73,4 +73,7 @@ export interface TagChaosEffectTreatTokenAs extends TagChaosEffectBase {
 
 export interface TagChaosEffectResolveAdditional extends TagChaosEffectBase {
   type: TagTypeChaosEffect.ChaosEffectResolveAdditional;
+  /** The token whose effect it resolves on top of the others, when it names one (Evanescent Ascension:
+   *  your [elder_sign] effect). */
+  token?: "bless" | "curse" | "skull" | "elder-sign" | "auto-fail" | "cultist" | "tablet" | "elder-thing";
 }

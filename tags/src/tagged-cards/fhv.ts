@@ -654,7 +654,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeTimingSkill.TimingSkillSt6DetermineResult, timing: TimingQualifier.When },
-      { type: TagTypeChaosEffect.ChaosEffectResolveAdditional },
+      { type: TagTypeChaosEffect.ChaosEffectResolveAdditional, token: "elder-sign" },
     ],
   },
   {
