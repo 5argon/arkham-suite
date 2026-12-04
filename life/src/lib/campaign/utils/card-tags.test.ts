@@ -17,6 +17,9 @@ import {
 	isValueAlly,
 	forcesElderSign,
 	findsElderSign,
+	isToughAsset,
+	preventsDefeat,
+	hurtsYourself,
 	isClueDropping,
 	isInvestigationSucceedBy,
 	placesOwnClue,
@@ -141,6 +144,14 @@ describe('card tags', () => {
 		expect(forcesElderSign(named('Miracle Wish'))).toBe(true);
 		expect(findsElderSign(named('Olive McBride'))).toBe(true);
 		expect(findsElderSign(named('Crystalline Elder Sign'))).toBe(false);
+		expect(isToughAsset(named('Key of Ys'))).toBe(true);
+		expect(isToughAsset(named('Peter Sylvestre'))).toBe(true);
+		expect(isToughAsset(named('Stray Cat'))).toBe(false);
+		expect(preventsDefeat(named('Perseverance'))).toBe(true);
+		expect(preventsDefeat(named('Dodge'))).toBe(true);
+		expect(preventsDefeat(named('Fearless'))).toBe(false);
+		expect(hurtsYourself(named('Ward of Protection'))).toBe(true);
+		expect(hurtsYourself(named('Perseverance'))).toBe(false);
 	});
 
 	it('needs nothing of the card text', () => {

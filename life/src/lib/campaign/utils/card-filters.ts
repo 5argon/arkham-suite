@@ -310,6 +310,16 @@ export const forcesElderSign = anyOf(
 	allOf(hasTag('chaos-seal-token-elder-sign'), hasTag('chaos-reveal-sealed-instead'))
 );
 
+/** An asset, ally or not, with 2 or more health or 2 or more sanity (Bulletproof Vest, Key of Ys). */
+export const isToughAsset = allOf(ofCardType(CardType.Asset), anyOf(hasHealth(2), hasSanity(2)));
+
+/** Keeps you from being defeated: stops an attack (Dodge, Counterattack), or cancels damage or horror
+ *  (Perseverance, "I've had worse…"). Not healing, which undoes them. */
+export const preventsDefeat = hasTag('c-attack-mitigation', 'cancel-damage', 'cancel-horror');
+
+/** Deals you damage or horror: as a cost (Ward of Protection, Smoking Pipe), or on a chaos token. */
+export const hurtsYourself = hasTag('c-self-harm-damage', 'c-self-harm-horror');
+
 /** Can add exactly 2 curse tokens to the chaos bag: it adds 2 (Deep Knowledge), or as many as you choose
  *  up to 2 or more (Ríastrad's "up to 3"), or any number you choose (Rite of Equilibrium's X). */
 export const addsTwoCurses = hasTagWhere(

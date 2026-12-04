@@ -562,6 +562,30 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
+	// Calvin Wright: stronger with each damage and horror on him, so he stays near defeat
+	investigatorWidgets(
+		['04005'],
+		[
+			{
+				id: 'calvinToughAssets',
+				slug: 'health-sanity-asset-usage',
+				label: m.framework_label_tough_assets,
+				fullWidth: true
+			},
+			{
+				id: 'calvinDefeatPrevention',
+				slug: 'defeat-prevention-card-usage',
+				label: m.framework_label_defeat_prevention,
+				fullWidth: true
+			},
+			{
+				id: 'calvinSelfHarm',
+				slug: 'self-damage-horror-card-usage',
+				label: m.framework_label_self_harm,
+				fullWidth: true
+			}
+		]
+	),
 	// Ursula Downs, Monterey Jack: their abilities answer moving
 	investigatorWidgets(
 		['04002', '08007'],
