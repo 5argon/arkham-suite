@@ -138,5 +138,9 @@ export enum FaIconType {
 	EndingSpecial,
 	Search,
 	/** Marked as a favourite or frequent choice. */
-	Star
+	Star,
+
+	// Card tags
+	Tag,
+	Tags
 }

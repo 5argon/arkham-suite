@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { InnerHeading, TextParagraph, ThumbnailCardButton } from '@5argon/arkham-life-ui';
 
+	import { dev } from '$app/env';
 	import * as m from '$lib/paraglide/messages.js';
 </script>
 
@@ -72,6 +73,15 @@
 		onClick="/tool/who"
 		title={m.resource_who_can_use_title()}
 	/>
+	<!-- Not public yet: only reached by its URL. -->
+	{#if dev}
+		<ThumbnailCardButton
+			description={m.resource_tag_browser_description()}
+			imageUrl="image/resource/card.webp"
+			onClick="/tool/tag-browser"
+			title={m.resource_tag_browser_title()}
+		/>
+	{/if}
 	<ThumbnailCardButton
 		description={m.resource_upgrade_planner_description()}
 		imageUrl="image/resource/upgrade.webp"
