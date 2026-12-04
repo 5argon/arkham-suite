@@ -57,7 +57,8 @@
   "uses-support-*": {
     "rulings": [
       "conditional: true when the placement is gated on a trigger/symbol (Luke Robinson's elder sign, Twila's reaction) rather than a plain play/action effect (Extra Ammunition, Recharge) — mirrors uses-self-place's flag (Empty Vessel). Ruled 2026-07-16 for Luke/Empty Vessel consistency.",
-      "A pool whose tokens \"may be spent as if they were on\" your other assets is uses-support-<use>{supportType:\"pool\"} — the tokens stay on the card, nothing moves (Typewriter, Cleaning Kit ×2, Lost Arcana, Ariadne's Twine's first clause; corrected 2026-09-26 after they were mis-tagged \"move\"). \"move\" is only for tokens relocated onto another asset (Eldritch Sophist, Ariadne's Twine's pool→asset ability)."
+      "A pool whose tokens \"may be spent as if they were on\" your other assets is uses-support-<use>{supportType:\"pool\"} — the tokens stay on the card, nothing moves (Typewriter, Cleaning Kit ×2, Lost Arcana, Ariadne's Twine's first clause; corrected 2026-09-26 after they were mis-tagged \"move\"). \"move\" is only for tokens relocated onto another asset (Eldritch Sophist, Ariadne's Twine's pool→asset ability).",
+      "replenish: true when the uses are replenished, or placed \"until it has ... equal to its uses (X) value\" (Swift Reload): never above the asset's uses value, nothing on Old Shotgun (Uses (0 ammo)) outside an event (ruled 2026-12-05). double: true for \"Double the number of\" tokens (Contraband): nothing on an empty asset. Contraband (Return to)'s \"Place 2\" option stays a plain tag beside its double one."
     ]
   },
   "uses-starting-*": {
@@ -957,6 +958,11 @@
   "test-on-treachery": {
     "rulings": [
       "Added 2026-12-05 for the Treachery Handling widget: the words \"on a treachery\", \"treachery card\", \"revelation effect / abilities\" (Tooth of Eztli, Tennessee Sour Mash, Pnakotic Manuscripts, Survival Technique, \"Let me handle this!\", Martyr's Vambrace, The Eye of Truth, Dreams of the Clay), and a skill test \"on an encounter card\", which a treachery's revelation test is (Grizzled, Ruth Westmacott: ruled by the maintainer, even with fighting and evading enemies alongside). after: true for \"After you succeed at a test on a treachery\", a reward for having passed it (Holy Rosary), which Treachery Handling leaves out."
+    ]
+  },
+  "play-area-play-*": {
+    "rulings": [
+      "What a play may be, in the card's words (ruled 2026-12-05, for Old Shotgun, which enters play with 2 ammo while playing an event): trait (one tag per trait named: Favor of Baalshandor's Spell or Ritual is two), cls (Unearth the Ancients' [seeker]), cardType (asset/event/skill when named), level (Oneiric Insight's level 0), keyword (\"a card with dreaming X\"), self (plays only itself or a copy: Short Rest, the Tarot cards' \"Put it into play\", Improvised Weapon), named (only the cards it names or records: Hope/Zeal/Augur, Eldritch Brand), later (played after this card resolves: Custom Grip's ability once attached, Black Market's set-aside cards). \"Play it\" on drawing (Winds of Power, Cryptic Writings, Quick Shot) is play-area-play-from-hand with self, a play, not put into play."
     ]
   }
 }

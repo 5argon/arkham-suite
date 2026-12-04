@@ -240,7 +240,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeTimingAfter.TimingAfterDefeatEnemy },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", cardType: "asset" },
       { type: TagTypeRecursion.RecursionAsset },
       { type: TagTypeDiscardPile.DiscardPileToHand },
     ],
@@ -442,6 +442,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "intellect"],
     tags: [
       { type: TagTypeCostDiscount.CostDiscount, value: 1 },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, cardType: "asset" },
     ],
   },
   {
@@ -530,7 +531,8 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingGame.TimingGameDrawOpeningHands },
       { type: TagTypeDeckSearch.DeckSearchYou, range: "all" },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "attached" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "attached", trait: "Tactic", cardType: "event" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "attached", trait: "Supply", cardType: "event" },
       { type: TagTypeTraitSupport.TraitSupportTactic },
       { type: TagTypeTraitSupport.TraitSupportSupply },
     ],
@@ -761,7 +763,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "agility"],
     tags: [
       { type: TagTypePlayArea.PlayAreaFromInvestigator },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", trait: "Insight", cardType: "event" },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
       { type: TagTypeTraitSupport.TraitSupportInsight },
       { type: TagTypeRfg.RfgSelf },
@@ -849,7 +851,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "agility"],
     tags: [
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, trait: "Item", cardType: "asset" },
       { type: TagTypeTraitSupport.TraitSupportItem },
       { type: TagTypePlayArea.PlayAreaToHand },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
@@ -1112,6 +1114,8 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeCostDiscount.CostDiscount, value: 3 },
       { type: TagTypeTraitSupport.TraitSupportSpell },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Spell" },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Ritual" },
     ],
   },
   {
@@ -1536,7 +1540,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "intellect"],
     tags: [
       { type: TagTypePlayArea.PlayAreaFromInvestigator },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard, trait: "Ally", cardType: "asset" },
       { type: TagTypeTraitSupport.TraitSupportAlly },
       { type: TagTypeRecursion.RecursionAsset },
     ],
@@ -1579,7 +1583,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypePlayArea.PlayAreaToHand },
       { type: TagTypeDeckSearch.DeckSearchYou, range: { type: "top", cards: 9 } },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck", trait: "Ally", cardType: "asset" },
       { type: TagTypeCostDiscount.CostDiscount, value: "dynamic" },
       { type: TagTypeTraitSupport.TraitSupportAlly },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },

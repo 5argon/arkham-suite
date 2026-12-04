@@ -323,7 +323,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "wild", "wild"],
     tags: [
       { type: TagTypeDeckMisc.DeckRestriction },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", cardType: "event" },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
       { type: TagTypeTimingAfter.TimingAfterPlayCard, cardType: "event" },
       { type: TagTypePlayArea.PlayAreaToDeck },
@@ -389,7 +389,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosReveal.ChaosRevealTokenCurse },
       { type: TagTypeTestMisc.TestYouPerform },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
-      { type: TagTypeUsesSupport.UsesSupportCharge, supportType: "place", conditional: true },
+      { type: TagTypeUsesSupport.UsesSupportCharge, supportType: "place", conditional: true, replenish: true },
       { type: TagTypeControl.ControlYourCard },
       { type: TagTypeChaosReveal.ChaosRevealTokenElderSign },
       { type: TagTypeChaosEffect.ChaosEffectTreatTokenAs, to: "skull" },
@@ -499,7 +499,8 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckSearch.DeckSearchYou, range: { type: "top", cards: "dynamic" } },
       { type: TagTypeTraitSupport.TraitSupportCharm },
       { type: TagTypeTraitSupport.TraitSupportRelic },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck", trait: "Charm", cardType: "asset" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck", trait: "Relic", cardType: "asset" },
       { type: TagTypeCostDiscount.CostDiscount, value: "dynamic" },
       { type: TagTypeLocationShroud.LocationShroudDependent },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
@@ -674,6 +675,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Fight },
       { type: TagTypeGainKeyword.GainKeywordFastOther },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand },
     ],
   },
   {
@@ -688,6 +690,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Investigate },
       { type: TagTypeGainKeyword.GainKeywordFastOther },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand },
     ],
   },
   {
@@ -702,6 +705,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Evade },
       { type: TagTypeGainKeyword.GainKeywordFastOther },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand },
     ],
   },
   {
@@ -716,6 +720,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeDoom.DoomRemove, from: "own-card" },
       { type: TagTypeGainKeyword.GainKeywordFastOther },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand },
     ],
   },
   {
@@ -731,6 +736,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeHeal.HealDamageYou, value: 1 },
       { type: TagTypeHeal.HealHorrorYou, value: 1 },
       { type: TagTypeGainKeyword.GainKeywordFastOther },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand },
     ],
   },
   {

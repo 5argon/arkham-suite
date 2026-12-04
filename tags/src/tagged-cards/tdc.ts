@@ -170,7 +170,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken, seal: true },
       { type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnEnds, timing: TimingQualifier.AtIf },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", trait: "Spell", cardType: "event" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", trait: "Insight", cardType: "event" },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
       { type: TagTypeTraitSupport.TraitSupportSpell },
       { type: TagTypeTraitSupport.TraitSupportInsight },
@@ -188,7 +189,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken, seal: true },
       { type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnEnds, timing: TimingQualifier.AtIf },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", trait: "Spell", cardType: "event" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", trait: "Insight", cardType: "event" },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
       { type: TagTypeTraitSupport.TraitSupportSpell },
       { type: TagTypeTraitSupport.TraitSupportInsight },
@@ -380,6 +382,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCostDiscount.CostDiscount, value: 2 },
       { type: TagTypeTraitSupport.TraitSupportFirearm },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Firearm", cardType: "asset" },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Upgrade", cardType: "event" },
     ],
   },
   {
@@ -498,7 +502,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, self: true },
       { type: TagTypeCostDiscount.CostDiscountSelf, value: 2 },
       { type: TagTypeLocationYour.LocationYourEnemy },
     ],
@@ -1309,7 +1313,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingGame.TimingGameDrawOpeningHands },
       { type: TagTypeDeckSearch.DeckSearchYou, range: "all" },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck", named: true },
       { type: TagTypeTraitSupport.TraitSupportSpell },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
     ],
@@ -1386,7 +1390,7 @@ const taggedCards: TaggedCard[] = [
     icons: [],
     tags: [
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", self: true },
       { type: TagTypeTimingWhen.TimingWhenDefeated },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
       { type: TagTypeSoak.SoakSanity, value: 3 },
@@ -1466,7 +1470,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
       { type: TagTypeDiscardPile.DiscardPileToHand },
       { type: TagTypeRecursion.RecursionSelfToHand },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", self: true },
       { type: TagTypeCondition.ConditionCopies, zone: "discard" },
     ],
   },
@@ -1494,7 +1498,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", self: true },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeEnemyValue.EnemyValueFightReduction },
@@ -1559,6 +1563,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeLocationYour.LocationYourAlly },
       { type: TagTypeCondition.ConditionCopies, zone: "hand" },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, self: true },
     ],
   },
   {
@@ -1788,7 +1793,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTraitSupport.TraitSupportTool },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 },
       { type: TagTypeSkillTestCondition.SkillTestConditionFail },
-      { type: TagTypeUsesSupport.UsesSupportSupply, supportType: "place", conditional: true },
+      { type: TagTypeUsesSupport.UsesSupportSupply, supportType: "place", conditional: true, replenish: true },
       { type: TagTypeGainResource.GainResourceYou, value: 1 },
     ],
   },
@@ -1873,7 +1878,8 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeTraitSupport.TraitSupportAlly },
-      { type: TagTypePlayArea.PlayAreaPlayIgnoringCost },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Ally", cardType: "asset" },
+      { type: TagTypePlayArea.PlayAreaPlayIgnoringCost, trait: "Ally", cardType: "asset" },
       { type: TagTypeActionActivate.ActionActivateIgnoringCost },
     ],
   },
@@ -2011,7 +2017,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeRfg.RfgSelf },
-      { type: TagTypePlayArea.PlayAreaPlayIgnoringCost },
+      { type: TagTypePlayArea.PlayAreaPlayIgnoringCost, level: 0 },
     ],
   },
   {

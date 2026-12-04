@@ -218,6 +218,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, self: true },
       { type: TagTypePlayArea.PlayAreaPlayIgnoringCost, self: true },
       { type: TagTypeCostAction.CostActionSpendAmmo },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: "dynamic", action: BasicAction.Fight },
@@ -397,6 +398,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "agility"],
     tags: [
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, self: true },
       { type: TagTypePlayArea.PlayAreaPlayIgnoringCost, self: true },
       { type: TagTypeCondition.ConditionCopies, zone: "hand" },
       { type: TagTypeGainResource.GainResourceYou, value: 2 },
@@ -472,7 +474,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeStatsModSetBase.StatsModSetBase, value: 5 },
       { type: TagTypeAuto.AutoSuccess },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard, named: true },
     ],
   },
   {
@@ -489,7 +491,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeStatsModSetBase.StatsModSetBase, value: 5 },
       { type: TagTypeAuto.AutoSuccess },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard, named: true },
     ],
   },
   {
@@ -505,7 +507,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeStatsModSetBase.StatsModSetBase, value: 5, action: BasicAction.Investigate },
       { type: TagTypeAuto.AutoSuccess },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard, named: true },
       { type: TagTypeTimingAfter.TimingAfterEntersPlay },
     ],
   },
@@ -792,7 +794,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeControl.ControlYourCard },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeTraitSupport.TraitSupportFirearm },
-      { type: TagTypeUsesSupport.UsesSupportAmmo, supportType: "place" },
+      { type: TagTypeUsesSupport.UsesSupportAmmo, supportType: "place", replenish: true },
     ],
   },
   {
@@ -1011,7 +1013,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAgility, value: 1 },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", self: true },
     ],
   },
   {
@@ -1216,7 +1218,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
       { type: TagTypeDiscardPile.DiscardPileToHand },
       { type: TagTypeRecursion.RecursionSelfToHand },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", self: true },
       { type: TagTypeCondition.ConditionCopies, zone: "discard" },
     ],
   },
@@ -1507,7 +1509,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower", "intellect", "agility"],
     tags: [
-      { type: TagTypePlayArea.PlayAreaPlayIgnoringCost },
+      { type: TagTypePlayArea.PlayAreaPlayIgnoringCost, trait: "Spell" },
       { type: TagTypeTimingAfter.TimingAfterPlayCard, trait: "Spell" },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: "dynamic" },
@@ -1554,7 +1556,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeTraitSupport.TraitSupportItem },
       { type: TagTypeDiscardPile.DiscardPileToHand },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", trait: "Item" },
       { type: TagTypeRecursion.RecursionAsset },
     ],
   },

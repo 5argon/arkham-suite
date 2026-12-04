@@ -61,6 +61,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeUsesSupport.UsesSupportAmmo, supportType: "place" },
       { type: TagTypeCostAction.CostActionSpendResource, value: 1 },
       { type: TagTypeCostOther.CostDiscardCard },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Firearm", cardType: "asset" },
     ],
   },
   {
@@ -217,6 +218,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostFree.CostFreeDiscardSelf },
       { type: TagTypePlayArea.PlayAreaToHand },
       { type: TagTypeGainKeyword.GainKeywordFastOther },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Firearm", cardType: "asset", later: true },
     ],
   },
   {
