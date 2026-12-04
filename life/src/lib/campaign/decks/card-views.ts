@@ -92,8 +92,7 @@ export function ownedCanonCards(ownedProducts: Product[] | null, cls: string | n
 	return canonPlayerCards().filter(
 		(c) =>
 			(!cls || cardClasses(c).includes(cls)) &&
-			(ownedProducts === null ||
-				cardPrintings(c.code).some((p) => isCardOwned(p.product, ownedProducts)))
+			cardPrintings(c.code).some((p) => isCardOwned(p.product, ownedProducts))
 	);
 }
 

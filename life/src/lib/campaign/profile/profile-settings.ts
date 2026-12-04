@@ -117,7 +117,7 @@ export type ProfileRow =
 
 export interface ProfileSettings {
 	v: 5;
-	/** `null` = owns everything. */
+	/** `null` = owns everything that is out. */
 	ownedProducts: Product[] | null;
 	/** Tiers whose plays count; `[]` = all tiers. */
 	trackedTiers: DifficultyTier[];

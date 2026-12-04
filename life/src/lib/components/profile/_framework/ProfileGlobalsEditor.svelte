@@ -4,12 +4,14 @@
 	import { Checkbox, SectionSeparator, TextButton } from '@5argon/arkham-life-ui';
 	import { awardStars } from '$lib/campaign/decks/card-views';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
+	import { isReleased } from '$lib/campaign/utils/ownership';
 	import { u as stringUtils } from '@5argon/arkham-string';
 	import {
 		productChapterOneCampaignExpansions,
 		productChapterOneInvestigatorExpansions,
 		productChapterTwoCampaignExpansions,
 		productCoreSets,
+		productDeckbuildingExpansions,
 		productInvestigatorDeck,
 		productInvestigatorStarterDeck,
 		productOther,
@@ -47,6 +49,10 @@
 			label: m.framework_product_group_investigator(),
 			products: productChapterOneInvestigatorExpansions
 		},
+		{
+			label: m.framework_product_group_deckbuilding(),
+			products: productDeckbuildingExpansions
+		},
 		{ label: m.framework_product_group_return_to(), products: productReturnTo },
 		{
 			label: m.framework_product_group_decks(),
@@ -74,7 +80,10 @@
 		untrack(() => initialSettings.defaultArchiveDisplayInProfile === 'hidden')
 	);
 	let owned = $state<Set<Product>>(
-		untrack(() => new Set<Product>(initialSettings.ownedProducts ?? ALL_PRODUCTS))
+		untrack(
+			() =>
+				new Set<Product>(initialSettings.ownedProducts ?? ALL_PRODUCTS.filter((p) => isReleased(p)))
+		)
 	);
 	let logOnly = $state(untrack(() => initialSettings.logOnly ?? false));
 	let showCampaigns = $state(untrack(() => !initialSettings.hideCampaigns));
@@ -138,7 +147,8 @@
 	}
 
 	function payload(): string {
-		const ownAll = ALL_PRODUCTS.every((p) => owned.has(p));
+		// Owning everything doesn't take in what isn't out yet.
+		const ownAll = ALL_PRODUCTS.every((p) => owned.has(p) === isReleased(p));
 		const next: ProfileSettings = {
 			...initialSettings,
 			ownedProducts: ownAll ? null : [...owned],

@@ -95,6 +95,7 @@ import {
 } from './deck-access';
 import { anyForm } from '$lib/campaign/utils/card-forms';
 import { hasTag } from '$lib/campaign/utils/card-tags';
+import { isReleased } from '$lib/campaign/utils/ownership';
 import { buildDeckHistory, namedInsightDecks } from './deck-history';
 import { emptyDeckTotals } from './deck-totals';
 import { parseDeckVersions, type DeckVersionSlots } from './deck-versions';
@@ -797,7 +798,7 @@ describe('player card usage', () => {
 
 	it('lists every player card once, played when any printing ran', () => {
 		const cells = playerCardUsage(stats(['01516']), null, null);
-		expect(cells).toHaveLength(canonPlayerCards().length);
+		expect(cells).toHaveLength(canonPlayerCards().filter((c) => isReleased(c.product)).length);
 		expect(new Set(cells.map((c) => c.code)).size).toBe(cells.length);
 		expect(cells.filter((c) => c.decks > 0).map((c) => c.code)).toEqual(['01516']);
 		// The old Core Set printing of .45 Automatic counts as the Revised Core Set one.
