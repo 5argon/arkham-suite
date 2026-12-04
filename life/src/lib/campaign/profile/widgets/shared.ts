@@ -13,6 +13,27 @@ const WHY: Record<string, string> = {
 	healingCards: 'Cards that heal damage or horror, any target.',
 	blessCurseCards: 'Cards that add, remove, seal or reward bless or curse tokens.',
 	doomPlayCards: 'Cards that place doom on purpose or play with it.',
+	passiveBoostAssets:
+		'Assets with a skill bonus that is always on, conditions or not (Dario El-Amin), not one only during an action (Magnifying Glass).',
+	chargeAssets: 'Assets that start with charges: "Uses (X charges)".',
+	secretAssets: 'Assets that start with secrets: "Uses (X secrets)".',
+	ammoAssets: 'Assets that start with ammo: "Uses (X ammo)".',
+	supplyAssets: 'Assets that start with supplies: "Uses (X supplies)".',
+	tankCards:
+		'Cards that take hits for the team: another investigator\'s attack, damage or horror, or encounter card ("Let me handle this!"), or a teammate\'s damage moved onto your cards.',
+	chargeSupportCards:
+		'Cards that place, move or pool charges for other assets (Recharge, Akachi Onyele).',
+	secretSupportCards:
+		'Cards that place, move or pool secrets for other assets (Truth from Fiction).',
+	ammoSupportCards:
+		'Cards that place, move or pool ammo for other assets (Extra Ammunition, Cleaning Kit).',
+	supplySupportCards: 'Cards that place, move or pool supplies for other assets (Venturer).',
+	thornsCards:
+		'Cards that hurt an enemy back: damage to the attacker or an attack at it (Guard Dog, Hunter\'s Armor), damage dealt when defeated (Brother Xavier), or something gained each time you are hurt (Detective Sherman). Not stopping the hit ("I\'ve had worse…").',
+	bigHandCards:
+		"Cards that want a big hand: scaling with the cards in it, or raising your hand size (Harvey Walters's cards).",
+	handDiscardCards:
+		'Cards that cost discarding cards from your hand (Occult Invocation, Idol of Xanatos): what a big hand pays with.',
 	economyCards:
 		"Cards that gain or give resources, make cards cheaper, pay from a card's stored resources, or play cards at no cost. Not a refund of what the card spent (High Roller).",
 	resourceGainCards:
@@ -494,6 +515,51 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		wide
 	),
 	def(
+		'passiveBoostAssets',
+		'passive-stat-boost-asset-usage',
+		m.framework_label_passive_boost_assets,
+		'playerCards',
+		['cardsHome', 'cardsAsset'],
+		'cardsAsset',
+		wide
+	),
+	def(
+		'chargeAssets',
+		'charge-asset-usage',
+		m.framework_label_charge_assets,
+		'playerCards',
+		['cardsHome', 'cardsAsset'],
+		'cardsAsset',
+		wide
+	),
+	def(
+		'secretAssets',
+		'secret-asset-usage',
+		m.framework_label_secret_assets,
+		'playerCards',
+		['cardsHome', 'cardsAsset'],
+		'cardsAsset',
+		wide
+	),
+	def(
+		'ammoAssets',
+		'ammo-asset-usage',
+		m.framework_label_ammo_assets,
+		'playerCards',
+		['cardsHome', 'cardsAsset'],
+		'cardsAsset',
+		wide
+	),
+	def(
+		'supplyAssets',
+		'supply-asset-usage',
+		m.framework_label_supply_assets,
+		'playerCards',
+		['cardsHome', 'cardsAsset'],
+		'cardsAsset',
+		wide
+	),
+	def(
 		'maskCards',
 		'masks',
 		m.framework_label_mask_cards,
@@ -623,6 +689,78 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'treacheryHandlingCards',
 		'treachery-handling-card-usage',
 		m.framework_label_treachery_handling_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'tankCards',
+		'tanking-archetype-card-usage',
+		m.framework_label_tanking_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'chargeSupportCards',
+		'charge-support-card-usage',
+		m.framework_label_charge_support_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'secretSupportCards',
+		'secret-support-card-usage',
+		m.framework_label_secret_support_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'ammoSupportCards',
+		'ammo-support-card-usage',
+		m.framework_label_ammo_support_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'supplySupportCards',
+		'supply-support-card-usage',
+		m.framework_label_supply_support_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'thornsCards',
+		'thorns-card-usage',
+		m.framework_label_thorns_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'bigHandCards',
+		'big-hand-card-usage',
+		m.framework_label_big_hand_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'handDiscardCards',
+		'hand-discarding-card-usage',
+		m.framework_label_hand_discard_cards,
 		'playerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',

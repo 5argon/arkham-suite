@@ -146,6 +146,10 @@ export interface ProfileSettings {
 	splitLevels?: boolean;
 	/** The checkbox counting parallel investigators apart starts ticked. */
 	parallelApart?: boolean;
+	/** A Chapter 1 investigator's player card widgets count only Chapter 1 cards. */
+	chapterOneCardsOnly?: boolean;
+	/** A Chapter 2 investigator's player card widgets count only Chapter 2 cards. */
+	chapterTwoCardsOnly?: boolean;
 	/** The coverage awards given; `[]` gives none. */
 	coverageAwards: CoverageAward[];
 	/** Take the players' own campaign names out of the `.ahlifepro` file. */
@@ -232,6 +236,11 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('arcaneAssets'),
 			full('spellActionAssets'),
 			full('allyAssets'),
+			full('passiveBoostAssets'),
+			full('chargeAssets'),
+			full('secretAssets'),
+			full('ammoAssets'),
+			full('supplyAssets'),
 			full('accessoryAssets'),
 			full('bodyAssets'),
 			full('footwearAssets'),
@@ -306,6 +315,14 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('agendaDoomCards'),
 			full('phaseCards'),
 			full('treacheryHandlingCards'),
+			full('tankCards'),
+			full('chargeSupportCards'),
+			full('secretSupportCards'),
+			full('ammoSupportCards'),
+			full('supplySupportCards'),
+			full('thornsCards'),
+			full('bigHandCards'),
+			full('handDiscardCards'),
 			full('parleyCards'),
 			full('sealCards'),
 			full('tokenCancelCards'),
@@ -362,6 +379,8 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	hideCountedDecks: false,
 	splitLevels: false,
 	parallelApart: false,
+	chapterOneCardsOnly: false,
+	chapterTwoCardsOnly: false,
 	coverageAwards: [...COVERAGE_AWARDS],
 	stripCampaignNames: false,
 	stripDeckNames: false,
@@ -538,6 +557,8 @@ export function resolveProfileSettings(
 		hideCountedDecks: p.hideCountedDecks === true,
 		splitLevels: p.splitLevels === true,
 		parallelApart: p.parallelApart === true,
+		chapterOneCardsOnly: p.chapterOneCardsOnly === true,
+		chapterTwoCardsOnly: p.chapterTwoCardsOnly === true,
 		coverageAwards: pickValid(p.coverageAwards, COVERAGE_AWARDS, [...COVERAGE_AWARDS]),
 		stripCampaignNames: p.stripCampaignNames === true,
 		stripDeckNames: p.stripDeckNames === true,

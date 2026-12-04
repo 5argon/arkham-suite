@@ -865,6 +865,331 @@ rule: tr == "tarot" | ct == "trait-support-tarot"
 54012 Moon Pendant
 54013 Observed
 
+## passiveBoostAssets (82)
+title: Passive Stat Boost Asset Usage
+why: Assets with a skill bonus that is always on, conditions or not (Dario El-Amin), not one only during an action (Magnifying Glass).
+rule: t == "asset" & ct ?? ["stats-mod-boost-passive-combat{action:}", "stats-mod-boost-passive-agility{action:}", "stats-mod-boost-passive-intellect{action:}", "stats-mod-boost-passive-willpower{action:}", "stats-mod-boost-passive-any{action:}"]
+01518 Beat Cop
+01527 Police Badge
+01528 Beat Cop
+01533 Dr. Milan Christopher
+01555 Cat Burglar
+01559 Holy Rosary
+02027 Hired Muscle
+02033 Peter Sylvestre
+02035 Peter Sylvestre
+02106 Brother Xavier
+02232 Alyssa Graham
+02234 Dark Horse
+03112 David Renfield
+03151 Dario El-Amin
+03269 St. Hubert's Key
+03315 Key of Ys
+04023 Tooth of Eztli
+04025 Treasure Hunter
+04196 Lola Santiago
+04235 Crystalline Elder Sign
+04275 Hemispheric Map
+05023 Ace of Swords
+05027 Death • XIII
+05031 The Moon • XVIII
+05035 Four of Cups
+05036 Track Shoes
+05151 Alice Luxley
+05154 Hawk-Eye Folding Camera
+05236 Guiding Spirit
+06118 Jessica Hyde
+06203 Moonstone
+06281 Delilah O'Rourke
+07220 Holy Rosary
+07262 Nephthys
+07265 Geas
+07267 Ikiaq
+08027 Combat Training
+08032 Jeremiah Kirby
+08035 Hiking Boots
+08040 Scientific Theory
+08045 Prophesiae Profana
+08056 Moxie
+08057 The Black Fan
+08069 Grounded
+08081 Plucky
+08086 Michael Leigh
+08099 Gené Beauregard
+09033 Field Agent
+09037 Martyr's Vambrace
+09043 Dissection Tools
+09079 Living Ink
+09092 Elle Rubash
+10052 Gabriel Carillo
+10127 Dark Horse
+11027 Alice Luxley
+11033 Alton O'Connell
+11051 Robert Castaigne
+11062 Robert Castaigne
+11073 Eye of Ghatanothoa
+11083 Lawrence Carlisle
+11103 Forbidden Sutra
+11110 Dakota Garofalo
+11117 Archibald MacVeigh
+12018 Logan Hastings
+12030 Dorothy Simmons
+12046 Olivier Bishop
+12060 Jim Culver
+13093a Chosen of Zburamoarte
+51001 Bandolier
+60107 Grete Wagner
+60128 Grete Wagner
+60177 Detective Sherman
+60206 Celaeno Fragments
+60213 Whitton Greene
+60223 Whitton Greene
+60309 Lonnie Ritter
+60411 Crystal Pendulum
+60457 Bloodstone
+60479 Jim Culver
+60508 Granny Orne
+60527 Granny Orne
+60555 Daniel Jameson
+
+## chargeAssets (88)
+title: Charge Asset Usage
+why: Assets that start with charges: "Uses (X charges)".
+rule: ct == "uses-starting-charge"
+01560 Shrivelling
+01561 Scrying
+01571 Grotesque Statue
+01689 Rite of Seeking
+01690 Scrying
+02028 Rite of Seeking
+02030 Clarity of Mind
+02112 Song of the Dead
+02154 Shrivelling
+02233 Rite of Seeking
+02306 Shrivelling
+03032 Alchemical Transmutation
+03192 Archaic Glyphs
+03193 Archaic Glyphs
+03266 Arcane Insight
+03268 Suggestion
+04026 Decorated Skull
+04029 Mists of R'lyeh
+04271 Mists of R'lyeh
+04310 Shards of the Void
+04311 Seal of the Seventh Sign
+05118 Enchanted Blade
+05192 Enchanted Blade
+05193 Enchanted Blade
+06021 Segment of Onyx
+06163 Healing Words
+06276 Empty Vessel
+07027 Obfuscation
+07117 Armageddon
+07118 Eye of Chaos
+07119 Shroud of Shadows
+07226 Armageddon
+07227 Eye of Chaos
+07228 Shroud of Shadows
+08053 The Red Clock
+08058 The Red Clock
+08062 Close the Circle
+08068 Healing Words
+08070 True Magick
+08075 Bangle of Jinxes
+08090 Brand of Cthugha
+08092 Brand of Cthugha
+08101 Divination
+08103 Divination
+08109 Blur
+08111 Blur
+08117 Earthly Serenity
+08118 Enchanted Bow
+08119 Earthly Serenity
+09022 Runic Axe
+09032 Bestow Resolve
+09079 Living Ink
+10022 Ofuda
+10128 Eldritch Tongue
+11035 Dial of Ancients
+11046 Dial of Ancients
+11047 Dial of Ancients
+11048 Dial of Ancients
+11066 Breath of the Sleeper
+11067 Eyes of the Dreamer
+11070 Sign of Xelotaph
+11078 Lost Arcana
+12059 Cosmic Flame
+12061 Lucky Charm
+12062 Second Sight
+12068 Mask of Silenus
+12071 Cosmic Flame
+51008 Clarity of Mind
+52004 Archaic Glyphs
+52006 Suggestion
+52007 Alchemical Transmutation
+53005 Decorated Skull
+53007 Mists of R'lyeh
+53008 The Chthonian Stone
+60106 Flesh Ward
+60407 Azure Flame
+60408 Clairvoyance
+60409 Ineffable Truth
+60421 Grotesque Statue
+60425 Azure Flame
+60426 Clairvoyance
+60427 Ineffable Truth
+60430 Azure Flame
+60431 Clairvoyance
+60432 Ineffable Truth
+60461 Shadowmeld
+60481 Second Sight
+60482 Shadowmeld
+
+## secretAssets (47)
+title: Secret Asset Usage
+why: Assets that start with secrets: "Uses (X secrets)".
+rule: ct == "uses-starting-secret"
+01558 Forbidden Knowledge
+01686 Old Book of Lore
+03027 In the Know
+04230 Ancient Stone
+04231 Ancient Stone
+04267 Feed the Mind
+04307 Pnakotic Manuscripts
+05116 Scroll of Secrets
+05153 Mr. "Rook"
+05188 Scroll of Secrets
+05189 Scroll of Secrets
+05232 Esoteric Atlas
+05279 Dayana Esperence
+06116 Scroll of Prophecies
+06158 Otherworld Codex
+06328 Mind's Eye
+07017 Book of Psalms
+07021 Cryptographic Cipher
+07111 Eldritch Sophist
+07223 Guided by the Unseen
+07304 Ariadne's Twine
+08072 Schoffner's Catalogue
+08098 Eon Chart
+08100 Eon Chart
+08104 Professor William Webb
+08106 Professor William Webb
+09044 Grim Memoir
+09051 Orphic Theory
+11020 The Book of War
+11117 Archibald MacVeigh
+12033 Local Map
+12040 Mysterious Grimoire
+53004 Ancient Stone
+60208 Encyclopedia
+60209 Feed the Mind
+60210 Forbidden Tome
+60222 Esoteric Atlas
+60233 The Necronomicon
+60255 Dreamer's Chronicle
+60256 Occult Records
+60259 Scroll of the Pharaohs
+60272 Typewriter
+60279 Scroll of the Pharaohs
+60280 Scroll of the Pharaohs
+60281 Scroll of the Pharaohs
+60406 Scrying Mirror
+60506 Grimm's Fairy Tales
+
+## ammoAssets (43)
+title: Ammo Asset Usage
+why: Assets that start with ammo: "Uses (X ammo)".
+rule: ct == "uses-starting-ammo"
+01516 .45 Automatic
+01529 Shotgun
+01547 .41 Derringer
+01688 .41 Derringer
+02226 Springfield M1903
+02301 Lightning Gun
+02304 Chicago Typewriter
+03020 .32 Colt
+03190 .45 Automatic
+03309 Lupara
+04204 Ornate Bow
+04229 M1918 BAR
+04268 Colt Vest Pocket
+04273 Old Hunting Rifle
+04305 Flamethrower
+05115 .45 Thompson
+05186 .45 Thompson
+05187 .45 Thompson
+06195 .35 Winchester
+06327 Sawed-Off Shotgun
+07025 .25 Automatic
+07305 .25 Automatic
+08088 Old Shotgun
+10065 British Bull Dog
+10077 British Bull Dog
+11022 Remington Model 1858
+11032 Remington Model 1858
+11050 Luger P08
+11064 Gatling Gun
+12019 M1911
+12029 Winchester Model 12
+12045 M1903 Hammerless
+52001 .32 Colt
+53006 Colt Vest Pocket
+60158 Service Revolver
+60171 M1911
+60182 Thompson Submachine Gun
+60306 Mauser C96
+60321 Mauser C96
+60331 Beretta M1918
+60505 .18 Derringer
+60522 .18 Derringer
+60575 Winchester Model 52
+
+## supplyAssets (40)
+title: Supply Asset Usage
+why: Assets that start with supplies: "Uses (X supplies)".
+rule: ct == "uses-starting-supply"
+01519 First Aid
+01587 Flashlight
+01683 First Aid
+01687 Lockpicks
+02024 Liquid Courage
+02116 Smoking Pipe
+02117 Painkillers
+02262 Strange Solution
+02263 Strange Solution
+02264 Strange Solution
+04018 Venturer
+04274 Thermos
+04304 Kerosene
+05024 Fingerprint Kit
+05117 Tennessee Sour Mash
+05190 Tennessee Sour Mash
+05191 Tennessee Sour Mash
+05233 Investments
+05273 Mk 1 Grenades
+08073 Bandages
+09040 Alchemical Distillation
+09056 Surgical Kit
+09057 Fingerprint Kit
+09062 Disguise
+09064 Thieves' Kit
+09075 Thieves' Kit
+09122 Flashlight
+10020 Cleaning Kit
+10033 Cleaning Kit
+10108 Matchbox
+11036 Forensic Kit
+11089 Ample Supplies
+12074 Hunter's Instinct
+51004 Strange Solution
+60320 Liquid Courage
+60529 Chainsaw
+60561 Same Old Thing
+60570 Extra Rations
+60573 Canteen
+60574 Hunter's Instinct
+
 ## xpCards (13)
 title: Deck Progression Card Usage
 why: Deck progression: cards that earn experience or victory points, or make upgrading and buying cards cheaper.
@@ -1759,6 +2084,198 @@ rule: ct == "c-treachery-handling"
 54009 Nine of Rods
 60513 A Test of Will
 60523 A Test of Will
+
+## tankCards (25)
+title: Tanking Card Usage
+why: Cards that take hits for the team: another investigator's attack, damage or horror, or encounter card ("Let me handle this!"), or a teammate's damage moved onto your cards.
+rule: ct == "c-protector-tank"
+02106 Brother Xavier
+03021 True Grit
+03022 "Let me handle this!"
+03106 Heroic Rescue
+05109 Something Worth Fighting For
+05274 Agency Backup
+06020 Solemn Vow
+06110 First Watch
+06155 Tetsuo Mori
+06234 Heroic Rescue
+08021 "Get behind me!"
+09021 Hunter's Armor
+09024 Obsidian Bracelet
+09037 Martyr's Vambrace
+09038 Girish Kadakia
+09080 Summoned Servitor
+10061 Ravenous Myconid
+11079 Deliverance
+11112 Sound Support
+12016 Bodyguard
+12027 Bodyguard
+12061 Lucky Charm
+60157 Rookie Cop
+60177 Detective Sherman
+60473 Retribution
+
+## chargeSupportCards (18)
+title: Charge Support Card Usage
+why: Cards that place, move or pool charges for other assets (Recharge, Akachi Onyele).
+rule: ct == "uses-support-charge"
+01570 Book of Shadows
+03154 Book of Shadows
+03197 Recharge
+04157 Enraptured
+06244 Twila Katherine Price
+07111 Eldritch Sophist
+08063 Winds of Power
+09040 Alchemical Distillation
+09042 The Raven Quill
+09090 Ghastly Possession
+09094 Sin-Eater
+10092 Wicked Athame
+10099 Call the Beyond
+11040 Correlate All Its Contents
+11077 Enraptured
+11078 Lost Arcana
+60429 Recharge
+60471 Eldritch Whispers
+
+## secretSupportCards (15)
+title: Secret Support Card Usage
+why: Cards that place, move or pool secrets for other assets (Truth from Fiction).
+rule: ct == "uses-support-secret"
+04152 Truth from Fiction
+04157 Enraptured
+06023 Astounding Revelation
+07111 Eldritch Sophist
+07304 Ariadne's Twine
+09040 Alchemical Distillation
+09042 The Raven Quill
+09090 Ghastly Possession
+10099 Call the Beyond
+11040 Correlate All Its Contents
+11077 Enraptured
+53003 Truth from Fiction
+60269 Literary Analysis
+60272 Typewriter
+60471 Eldritch Whispers
+
+## ammoSupportCards (13)
+title: Ammo Support Card Usage
+why: Cards that place, move or pool ammo for other assets (Extra Ammunition, Cleaning Kit).
+rule: ct == "uses-support-ammo"
+01526 Extra Ammunition
+02109 Contraband
+04018 Venturer
+04193 Custom Ammunition
+06161 Swift Reload
+09023 Custom Modifications
+09029 One in the Chamber
+09090 Ghastly Possession
+10020 Cleaning Kit
+10033 Cleaning Kit
+11030 Locked and Loaded
+51005 Contraband
+60175 Stock Ammo Reload
+
+## supplySupportCards (8)
+title: Supply Support Card Usage
+why: Cards that place, move or pool supplies for other assets (Venturer).
+rule: ct == "uses-support-supply"
+02109 Contraband
+03239 Emergency Cache
+04018 Venturer
+09090 Ghastly Possession
+10020 Cleaning Kit
+10033 Cleaning Kit
+11111 Nose to the Grindstone
+51005 Contraband
+
+## thornsCards (28)
+title: Thorns Card Usage
+why: Cards that hurt an enemy back: damage to the attacker or an attack at it (Guard Dog, Hunter's Armor), damage dealt when defeated (Brother Xavier), or something gained each time you are hurt (Detective Sherman). Not stopping the hit ("I've had worse…").
+rule: ct == "c-thorns" | (ct == "timing-when-defeated" & ct ?? ["damage-to-enemy-your-location", "damage-to-each-enemy", "damage-to-enemy-connecting-location", "damage-to-attacking-enemy", "damage-to-engaged-enemy"]) | (ct ?? ["timing-when-take-damage{penalty:}", "timing-when-take-horror{penalty:}"] & ct !?? ["cancel-damage", "cancel-horror", "ignore-damage", "ignore-horror", "heal-damage-you", "heal-damage-investigator", "heal-damage-ally", "heal-damage-self", "heal-horror-you", "heal-horror-investigator", "heal-horror-ally", "heal-horror-self"])
+01521 Guard Dog
+02106 Brother Xavier
+02153 Hypnotic Gaze
+03106 Heroic Rescue
+03315 Key of Ys
+04017 Survival Knife
+06234 Heroic Rescue
+08026 Dodge
+09021 Hunter's Armor
+09034 Guard Dog
+09041 Empirical Hypothesis
+09061 Honed Instinct
+10111 Sparrow Mask
+10119 "Devil"
+11038 Oculus Mortuum
+12016 Bodyguard
+12026 Counterattack
+12027 Bodyguard
+12058 Cloak of Resonance
+12060 Jim Culver
+53002 Survival Knife
+60112 Counterpunch
+60122 Counterpunch
+60124 Lesson Learned
+60158 Service Revolver
+60177 Detective Sherman
+60423 Hypnotic Gaze
+60479 Jim Culver
+
+## bigHandCards (17)
+title: Big Hand Card Usage
+why: Cards that want a big hand: scaling with the cards in it, or raising your hand size (Harvey Walters's cards).
+rule: ct == "c-big-hand"
+02020 Laboratory Assistant
+02187 Higher Education
+05026 Curiosity
+06159 Dream-Enhancing Serum
+06198 Extensive Research
+06238 Dream Diary
+09052 Existential Riddle
+54003 The World • XXI
+60205 Arcane Enlightenment
+60206 Celaeno Fragments
+60210 Forbidden Tome
+60211 Higher Education
+60216 Extensive Research
+60224 Cryptic Writings
+60229 Forbidden Tome
+60230 Forbidden Tome
+60231 Farsight
+
+## handDiscardCards (28)
+title: Hand Discarding Card Usage
+why: Cards that cost discarding cards from your hand (Occult Invocation, Idol of Xanatos): what a big hand pays with.
+rule: ct == "cost-discard-card"
+03025 Archaic Glyphs
+04160 Cornered
+04234 Sacrifice
+05037 Act of Desperation
+05231 Knowledge is Power
+05316 Occult Lexicon
+06323 Spiritual Resolve
+06326 Joey "The Rat" Vigil
+06328 Mind's Eye
+08076 Burn After Reading
+09080 Summoned Servitor
+09087 Explosive Ward
+09095 Uncage the Soul
+09102 Idol of Xanatos
+11034 Artistic Inspiration
+11051 Robert Castaigne
+11062 Robert Castaigne
+11070 Sign of Xelotaph
+11081 Anchor Chain
+11082 Hand Hook
+11084 Nautical Charts
+11086 "Catch!"
+11087 Unconventional Method
+11094 Gift of Nodens
+11102 Bound for the Horizon
+54004 Occult Lexicon
+60217 Occult Invocation
+60266 Insidious Truths
 
 ## parleyCards (51)
 title: Parley Card Usage
@@ -9175,6 +9692,14 @@ rule: ia = "04005" & ct == "c-near-death"
 12085 Meat Cleaver
 60572 Rough
 
+## danielaAttackRedirect · 08001 Daniela Reyes (2)
+title: Attack Redirection Card Usage
+why: Her ability answers an enemy attacking her, not anyone at her location as in Chapter 2: cards that make an enemy attack her instead of another investigator.
+ability: [reaction] After an enemy attacks you (except an attack of opportunity you provoked), even if that attack was canceled: Either deal 1 damage to that enemy, or automatically evade it. / [elder_sign] effect: +1. If you were attacked by an enemy this round, you automatically succeed, instead.
+rule: ia = "08001" & ct == "tank-redirect-attack"
+03106 Heroic Rescue
+08021 "Get behind me!"
+
 ## tankingCards · 04005 Calvin Wright (7)
 title: Tanking Card Usage
 why: Taking the others' attacks and damage: it hurts Calvin sooner, and brings Daniela the attacks her abilities answer.
@@ -10614,6 +11139,42 @@ rule: ia = "60201" & ct == "c-draw"
 60268 Establish Motive
 60278 Psychoanalysis
 
+## harveyBigHand · 60201 Harvey Walters (17)
+title: Big Hand Card Usage
+why: He draws a lot: cards that want a big hand, scaling with the cards in it or raising your hand size.
+ability: [reaction] After an investigator at your location draws 1 or more cards from their deck during the investigation phase: That investigator draws 1 card. (Limit once per round.) / [elder_sign] effect: +1. Draw 1 card.
+rule: ia = "60201" & ct == "c-big-hand"
+02020 Laboratory Assistant
+02187 Higher Education
+05026 Curiosity
+06159 Dream-Enhancing Serum
+06198 Extensive Research
+06238 Dream Diary
+09052 Existential Riddle
+54003 The World • XXI
+60205 Arcane Enlightenment
+60206 Celaeno Fragments
+60210 Forbidden Tome
+60211 Higher Education
+60216 Extensive Research
+60224 Cryptic Writings
+60229 Forbidden Tome
+60230 Forbidden Tome
+60231 Farsight
+
+## harveyHandDiscard · 60201 Harvey Walters (7)
+title: Hand Discarding Card Usage
+why: What a big hand pays with: cards that cost discarding cards from your hand (Occult Invocation, Idol of Xanatos).
+ability: [reaction] After an investigator at your location draws 1 or more cards from their deck during the investigation phase: That investigator draws 1 card. (Limit once per round.) / [elder_sign] effect: +1. Draw 1 card.
+rule: ia = "60201" & ct == "cost-discard-card"
+03025 Archaic Glyphs
+05231 Knowledge is Power
+05316 Occult Lexicon
+11034 Artistic Inspiration
+54004 Occult Lexicon
+60217 Occult Invocation
+60266 Insidious Truths
+
 ## luciusPrecision · 11004 Lucius Galloway (13)
 title: Precision Card Usage
 why: Cards that reward succeeding by an exact amount, or adjust the amount to reach it.
@@ -11440,6 +12001,86 @@ rule: ia = "11008" & ct == "c-ignore-token"
 12068 Mask of Silenus
 60421 Grotesque Statue
 60458 Sacrificial Doll
+
+## lolaPassiveBoost · 03006 Lola Hayes (73)
+title: Passive Stat Boost Asset Usage
+why: Her role decides which cards she can play, but an asset that is in play keeps its skill bonus whatever her role: assets with a bonus that is always on, conditions or not (Dario El-Amin), not one only during an action (Magnifying Glass).
+ability: <b>Forced</b> - After you draw your opening hand: Choose a role ([survivor], [guardian], [seeker], [rogue], [mystic], or Neutral). / You can only play, commit, or trigger abilities on Neutral cards or cards of your role. / [free]: Switch your role. (Limit once per round.) / [elder_sign] effect: +2. You may switch roles.
+parallel ability: You begin the game in the Neutral role. / You can only play or commit Neutral cards or cards of your current role. / <b>Forced</b> - When your turn begins: Switch your role ([guardian], [seeker], [rogue], [mystic], [survivor], or Neutral). / [elder_sign] effect: +2. You may switch roles.
+rule: ia = "03006" & t == "asset" & ct ?? ["stats-mod-boost-passive-combat{action:}", "stats-mod-boost-passive-agility{action:}", "stats-mod-boost-passive-intellect{action:}", "stats-mod-boost-passive-willpower{action:}", "stats-mod-boost-passive-any{action:}"]
+01518 Beat Cop
+01527 Police Badge
+01528 Beat Cop
+01533 Dr. Milan Christopher
+01555 Cat Burglar
+01559 Holy Rosary
+02027 Hired Muscle
+02033 Peter Sylvestre
+02035 Peter Sylvestre
+02106 Brother Xavier
+02232 Alyssa Graham
+02234 Dark Horse
+03112 David Renfield
+03151 Dario El-Amin
+03269 St. Hubert's Key
+03315 Key of Ys
+04023 Tooth of Eztli
+04025 Treasure Hunter
+04196 Lola Santiago
+04235 Crystalline Elder Sign
+04275 Hemispheric Map
+05023 Ace of Swords
+05027 Death • XIII
+05031 The Moon • XVIII
+05035 Four of Cups
+05036 Track Shoes
+05151 Alice Luxley
+05154 Hawk-Eye Folding Camera
+05236 Guiding Spirit
+06118 Jessica Hyde
+06203 Moonstone
+06281 Delilah O'Rourke
+07220 Holy Rosary
+07265 Geas
+07267 Ikiaq
+08027 Combat Training
+08032 Jeremiah Kirby
+08035 Hiking Boots
+08040 Scientific Theory
+08056 Moxie
+08057 The Black Fan
+08069 Grounded
+08081 Plucky
+08099 Gené Beauregard
+09033 Field Agent
+09037 Martyr's Vambrace
+09043 Dissection Tools
+09079 Living Ink
+09092 Elle Rubash
+10052 Gabriel Carillo
+11027 Alice Luxley
+11033 Alton O'Connell
+11051 Robert Castaigne
+11073 Eye of Ghatanothoa
+11083 Lawrence Carlisle
+12018 Logan Hastings
+12030 Dorothy Simmons
+12046 Olivier Bishop
+12060 Jim Culver
+13093a Chosen of Zburamoarte
+51001 Bandolier
+60107 Grete Wagner
+60128 Grete Wagner
+60177 Detective Sherman
+60206 Celaeno Fragments
+60213 Whitton Greene
+60223 Whitton Greene
+60309 Lonnie Ritter
+60411 Crystal Pendulum
+60457 Bloodstone
+60508 Granny Orne
+60527 Granny Orne
+60555 Daniel Jameson
 
 ## rolandInsightEvents · 01001 Roland Banks (69)
 title: Non-Fast Insight Event Usage in Parallel Front Decks

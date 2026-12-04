@@ -650,6 +650,19 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
+	// Daniela Reyes: her ability answers attacks on her alone
+	investigatorWidgets(
+		['08001'],
+		[
+			{
+				id: 'danielaAttackRedirect',
+				slug: 'attack-redirection-card-usage',
+				label: m.framework_label_attack_redirect_cards,
+				why: 'Her ability answers an enemy attacking her, not anyone at her location as in Chapter 2: cards that make an enemy attack her instead of another investigator.',
+				fullWidth: true
+			}
+		]
+	),
 	// Calvin Wright, Daniela Reyes: taking the others' attacks and damage hurts Calvin sooner, and brings
 	// Daniela the attacks her abilities answer
 	investigatorWidgets(
@@ -992,6 +1005,20 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				label: m.framework_label_deck_draw_cards,
 				why: 'His ability answers drawing: cards that draw.',
 				fullWidth: true
+			},
+			{
+				id: 'harveyBigHand',
+				slug: 'big-hand-card-usage',
+				label: m.framework_label_big_hand_cards,
+				why: 'He draws a lot: cards that want a big hand, scaling with the cards in it or raising your hand size.',
+				fullWidth: true
+			},
+			{
+				id: 'harveyHandDiscard',
+				slug: 'hand-discarding-card-usage',
+				label: m.framework_label_hand_discard_cards,
+				why: 'What a big hand pays with: cards that cost discarding cards from your hand (Occult Invocation, Idol of Xanatos).',
+				fullWidth: true
 			}
 		]
 	),
@@ -1160,6 +1187,13 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'lolaLevel3',
 				slug: 'level-3-card-usage',
 				label: m.framework_label_lola_level_3,
+				fullWidth: true
+			},
+			{
+				id: 'lolaPassiveBoost',
+				slug: 'passive-stat-boost-asset-usage',
+				label: m.framework_label_passive_boost_assets,
+				why: 'Her role decides which cards she can play, but an asset that is in play keeps its skill bonus whatever her role: assets with a bonus that is always on, conditions or not (Dario El-Amin), not one only during an action (Magnifying Glass).',
 				fullWidth: true
 			}
 		]

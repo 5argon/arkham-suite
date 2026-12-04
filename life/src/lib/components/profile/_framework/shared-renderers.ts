@@ -29,6 +29,9 @@ import {
 	hasAction,
 	spellAssetWithAction,
 	gainsResources,
+	givesPassiveBoost,
+	ofCardType,
+	isThorns,
 	givesDiscount,
 	hasTrait,
 	covenantCards,
@@ -51,7 +54,7 @@ import {
 } from '$lib/campaign/utils/card-filters';
 import { hasTag } from '$lib/campaign/utils/card-tags';
 import { anyForm, upgradesWhere } from '$lib/campaign/utils/card-forms';
-import { accessOf, oneOf, type CardFilter } from '$lib/campaign/utils/card-query';
+import { accessOf, allOf, oneOf, type CardFilter } from '$lib/campaign/utils/card-query';
 import { ILLUSTRATORS, type Illustrator } from '$lib/campaign/utils/illustrators';
 import { isCardOwned } from '$lib/campaign/utils/ownership';
 import type { ClearGridRow } from '$lib/campaign/outcomes/clear-status';
@@ -73,6 +76,7 @@ import {
 	upgradesOfCode,
 	type UpgradesOf
 } from './deck-source';
+import { trackedProducts } from './tracked-chapter';
 import { widget, type RenderContext, type WidgetRenderer } from './widget-renderer';
 import AllAchievements from '../campaigns/AllAchievements.svelte';
 import TraumaTallyView from '../campaigns/TraumaTallyView.svelte';
@@ -217,7 +221,7 @@ function clearGrid(
 const lists = (c: RenderContext): number => c.payload.deckCareer.totals.lists;
 
 export const utilization = (c: RenderContext, predicate: (card: Card) => boolean) => ({
-	...utilizationItems(predicate, cardStatsOf(c), c.payload.settings.ownedProducts, c.classFilter),
+	...utilizationItems(predicate, cardStatsOf(c), trackedProducts(c), c.classFilter),
 	decksRunning: decksRunning(c, upgradesWhere(predicate))
 });
 
@@ -320,7 +324,7 @@ const cardScans = (spotlights: () => SpotlightCard[], cols = 5) =>
 		spotlights: ownedSpotlights(
 			spotlights(),
 			c.payload.cardStats,
-			c.payload.settings.ownedProducts
+			trackedProducts(c)
 		),
 		cols: Math.min(cols, spotlights().length),
 		cardStats: c.payload.cardStats,
@@ -333,7 +337,7 @@ const illustratorUsage = (illustrator: Illustrator) =>
 		const { cards, investigators } = illustratorItems(
 			illustrator,
 			c.payload,
-			c.payload.settings.ownedProducts
+			trackedProducts(c)
 		);
 		const cardDecks = decksRunning(c);
 		const investigatorDecks = decksPlaying(c);
@@ -388,7 +392,7 @@ const investigatorFilter = (c: RenderContext): InvestigatorFilter | null =>
 /** The investigator roster of the widget's page: owned or played, of the page's class or stat. */
 const rosterOf = (c: RenderContext) =>
 	ownedInvestigatorRoster(
-		c.payload.settings.ownedProducts,
+		trackedProducts(c),
 		investigatorFilter(c),
 		c.payload.investigatorCareers
 	);
@@ -396,7 +400,7 @@ const rosterOf = (c: RenderContext) =>
 /** The basic weaknesses there are to draw: owned or drawn. */
 const weaknessPool = (c: RenderContext) =>
 	basicWeaknessPool(
-		c.payload.settings.ownedProducts,
+		trackedProducts(c),
 		c.payload.weaknessDraws.map((w) => w.code)
 	);
 
@@ -477,7 +481,7 @@ const specialistSet = (c: RenderContext, front: CardFront) => {
 		...utilizationItems(
 			(card) => codes.has(card.code),
 			apart ? countStats(ranOnFront(c, front)) : cardStatsOf(c),
-			c.payload.settings.ownedProducts,
+			trackedProducts(c),
 			null
 		),
 		decksRunning: apart ? decksOnFront(c, front) : decksRunning(c)
@@ -578,7 +582,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		rewards: (c.payload.rewards ?? []).filter(
 			(r) =>
 				r.earned.total > 0 ||
-				isCardOwned(cardByCode(r.code)?.product, c.payload.settings.ownedProducts)
+				isCardOwned(cardByCode(r.code)?.product, trackedProducts(c))
 		)
 	})),
 	standaloneSources: widget(StandaloneSources, (c) => ({ stat: c.ctx.standalone })),
@@ -616,7 +620,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	standaloneDeckXp: widget(StandaloneDeckXp, (c) => ({ stat: c.ctx.standalone })),
 
 	cardInsights: widget(CardInsightsView, (c) => ({
-		insights: cardInsights(c.payload.cardStats, c.payload.settings.ownedProducts, c.classFilter),
+		insights: cardInsights(c.payload.cardStats, trackedProducts(c), c.classFilter),
 		classFilter: c.classFilter
 	})),
 	cardHistory: coreSetHistory(Product.RevisedCoreSet),
@@ -644,7 +648,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	multiClassCards: cardUtilization(isMultiClass),
 	circleUndoneMultiClass: seriesUtilization(isCircleUndoneMultiClass),
 	multiClassAccess: widget(MultiClassAccessView, (c) => ({
-		cards: ownedCanonCards(c.payload.settings.ownedProducts, null).filter(isMultiClass),
+		cards: ownedCanonCards(trackedProducts(c), null).filter(isMultiClass),
 		access: c.payload.multiClassAccess,
 		source: deckSource(c)
 	})),
@@ -690,6 +694,19 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		]
 	})),
 	doomPlayCards: cardUtilization(hasTag('c-doom-play')),
+	passiveBoostAssets: cardUtilization(allOf(ofCardType(CardType.Asset), givesPassiveBoost)),
+	chargeAssets: cardUtilization(hasTag('uses-starting-charge')),
+	secretAssets: cardUtilization(hasTag('uses-starting-secret')),
+	ammoAssets: cardUtilization(hasTag('uses-starting-ammo')),
+	supplyAssets: cardUtilization(hasTag('uses-starting-supply')),
+	tankCards: cardUtilization(hasTag('c-protector-tank')),
+	chargeSupportCards: cardScanUtilization(hasTag('uses-support-charge')),
+	secretSupportCards: cardScanUtilization(hasTag('uses-support-secret')),
+	ammoSupportCards: cardScanUtilization(hasTag('uses-support-ammo')),
+	supplySupportCards: cardScanUtilization(hasTag('uses-support-supply')),
+	thornsCards: cardUtilization(isThorns),
+	bigHandCards: cardUtilization(hasTag('c-big-hand')),
+	handDiscardCards: cardUtilization(hasTag('cost-discard-card')),
 	economyCards: cardUtilization(hasTag('c-economy')),
 	resourceGainCards: cardUtilization(gainsResources),
 	discountCards: cardUtilization(givesDiscount),
@@ -814,7 +831,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	specialistCards: widget(SpecialistCardsView, (c) => ({
 		specialistUsage: c.payload.specialistUsage,
 		roster: rosterOf(c).map((r) => r.card),
-		ownedProducts: c.payload.settings.ownedProducts,
+		ownedProducts: trackedProducts(c),
 		source: deckSource(c)
 	})),
 	charismaRelic: widget(CharismaRelicView, (c) => ({
@@ -930,7 +947,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 			chapters: weaknessChapters(
 				weaknessPool(c),
 				c.payload.weaknessDraws,
-				c.payload.settings.ownedProducts
+				trackedProducts(c)
 			),
 			decksDrawing: decksDrawing(c)
 		}),
@@ -942,7 +959,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	),
 	playerCardUsage: {
 		...widget(PlayerCardUsageView, (c) => ({
-			ownedProducts: c.payload.settings.ownedProducts,
+			ownedProducts: trackedProducts(c),
 			cls: scopeOf(c).cls,
 			...(c.investigator
 				? cardsOfBack(c, 'regular', usableCards(c.investigator))
@@ -962,7 +979,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		byClass: !c.classFilter
 	})),
 	investigatorUsage: widget(InvestigatorUsageView, (c) => ({
-		ownedProducts: c.payload.settings.ownedProducts,
+		ownedProducts: trackedProducts(c),
 		filter: investigatorFilter(c),
 		careers: c.payload.investigatorCareers
 	})),

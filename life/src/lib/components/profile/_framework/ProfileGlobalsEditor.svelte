@@ -98,6 +98,8 @@
 	);
 	let splitLevels = $state(untrack(() => initialSettings.splitLevels ?? false));
 	let parallelApart = $state(untrack(() => initialSettings.parallelApart ?? false));
+	let chapterOneCardsOnly = $state(untrack(() => initialSettings.chapterOneCardsOnly ?? false));
+	let chapterTwoCardsOnly = $state(untrack(() => initialSettings.chapterTwoCardsOnly ?? false));
 	let combineReturnTo = $state(untrack(() => initialSettings.combineReturnTo ?? false));
 	let alwaysDefaultLayouts = $state(untrack(() => initialSettings.alwaysDefaultLayouts ?? false));
 
@@ -162,6 +164,8 @@
 			hideCountedDecks: !showCountedDecks,
 			splitLevels,
 			parallelApart,
+			chapterOneCardsOnly,
+			chapterTwoCardsOnly,
 			stripCampaignNames,
 			stripDeckNames,
 			stripDates,
@@ -347,6 +351,26 @@
 				onChange={changed}
 			/>
 		{/if}
+	</div>
+</div>
+
+<!-- ── Chapters ───────────────────────────────────────────────────────────── -->
+<div class="mt-6">
+	<SectionSeparator title={m.framework_globals_chapters_title()} />
+	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_chapters_description()}</p>
+	<div class="flex flex-col items-start gap-2">
+		<Checkbox
+			small
+			label={m.framework_globals_chapter_one_cards_only()}
+			bind:checked={chapterOneCardsOnly}
+			onChange={changed}
+		/>
+		<Checkbox
+			small
+			label={m.framework_globals_chapter_two_cards_only()}
+			bind:checked={chapterTwoCardsOnly}
+			onChange={changed}
+		/>
 	</div>
 </div>
 

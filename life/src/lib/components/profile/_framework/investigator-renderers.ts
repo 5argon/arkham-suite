@@ -5,6 +5,7 @@ import {
 	type CardClass,
 	type CardCode
 } from '@5argon/arkham-kohaku';
+import { trackedProducts } from './tracked-chapter';
 import {
 	canonCardCode,
 	cardClasses,
@@ -50,6 +51,7 @@ import {
 	preventsDefeat,
 	hurtsYourself,
 	gainsResources,
+	givesPassiveBoost,
 	isBigSpending,
 	isAnyEvadePayoff,
 	isSuccessfulEvadePayoff,
@@ -199,7 +201,7 @@ const backTiles = (
 	ofBack(back, {
 		...widget(PlayerCardUsageView, (c) => ({
 			...cardsOfBack(c, back, cards(inv(c))),
-			ownedProducts: c.payload.settings.ownedProducts,
+			ownedProducts: trackedProducts(c),
 			cls
 		})),
 		search: backSearch(back, query)
@@ -253,7 +255,7 @@ const backGrid = (
 				...utilizationItems(
 					(card) => usable.has(card.code),
 					either ? cardStatsOf(c) : countStats(ranOnBack(c, back)),
-					c.payload.settings.ownedProducts,
+					trackedProducts(c),
 					null,
 					upgradesOf
 				),
@@ -358,7 +360,7 @@ const frontCards = (front: CardFront, filter: CardFilter): WidgetRenderer => {
 				...utilizationItems(
 					owned.has,
 					countStats(ranOnFront(c, front)),
-					c.payload.settings.ownedProducts,
+					trackedProducts(c),
 					null,
 					owned.upgradesOf
 				),
@@ -379,7 +381,7 @@ const everyDeckCards = (filter: CardFilter): WidgetRenderer => ({
 			...utilizationItems(
 				owned.has,
 				cardStatsOf(c),
-				c.payload.settings.ownedProducts,
+				trackedProducts(c),
 				null,
 				owned.upgradesOf
 			),
@@ -409,7 +411,7 @@ const jimSpiritDeck = ofParallel({
 			...utilizationItems(
 				spiritDeckAlly,
 				countStats(inExtraDeck(c)),
-				c.payload.settings.ownedProducts,
+				trackedProducts(c),
 				null
 			),
 			decksRunning: (printing: CardCode) => {
@@ -451,7 +453,7 @@ const eventUsage: WidgetRenderer = {
 		const backs: CardBack[] = ownedParallel(c) ? ['regular', 'parallel'] : ['regular'];
 		return {
 			cardStats: cardStatsOf(c),
-			ownedProducts: c.payload.settings.ownedProducts,
+			ownedProducts: trackedProducts(c),
 			cls: null,
 			usable: new Set(backs.flatMap((back) => [...usableOf(back, isEvent)(inv(c))])),
 			decksRunning: decksRunning(c)
@@ -520,6 +522,10 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	nathanielFightEvents: backGrid('regular', eventWithAction(BasicAction.Fight)),
 	nathanielDamageEvents: backGrid('regular', allOf(isEvent, hasTag('c-automatic-damage'))),
 	harveyDraws: backGrid('regular', hasTag('c-draw')),
+	harveyBigHand: backGrid('regular', hasTag('c-big-hand')),
+	harveyHandDiscard: backGrid('regular', hasTag('cost-discard-card')),
+	lolaPassiveBoost: backGrid('regular', allOf(ofCardType(CardType.Asset), givesPassiveBoost)),
+	danielaAttackRedirect: backGrid('regular', hasTag('tank-redirect-attack')),
 	jacquelineTokenReveal: backGrid('regular', hasTag('c-token-reveal')),
 	luciusPrecision: backGrid('regular', hasTag('c-precision')),
 	winifredSucceedBy: backGrid('regular', hasTag('c-succeed-by')),
@@ -583,7 +589,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 				const classes = secondaryClasses(inv(c));
 				return {
 					...cardsOfBack(c, 'regular', secondaryClassCards(inv(c))),
-					ownedProducts: c.payload.settings.ownedProducts,
+					ownedProducts: trackedProducts(c),
 					cls: classes.length === 1 ? classes[0] : null
 				};
 			},
@@ -599,7 +605,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	},
 	splashUsage: widget(PlayerCardUsageView, (c) => ({
 		cardStats: countStats(splashesOf(c)),
-		ownedProducts: c.payload.settings.ownedProducts,
+		ownedProducts: trackedProducts(c),
 		cls: null,
 		usable: splashableCards(inv(c)),
 		decksRunning: decksSplashing(c)

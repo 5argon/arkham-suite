@@ -422,6 +422,54 @@ export const givesDiscount = anyOf(
 	hasTagWhere('play-area-play-ignoring-cost', { self: { not: true } })
 );
 
+/** A skill bonus that is always on, conditions or not (Dario El-Amin), not one only during an action
+ *  (Magnifying Glass). */
+export const givesPassiveBoost = hasTagWhere(
+	[
+		'stats-mod-boost-passive-combat',
+		'stats-mod-boost-passive-agility',
+		'stats-mod-boost-passive-intellect',
+		'stats-mod-boost-passive-willpower',
+		'stats-mod-boost-passive-any'
+	],
+	{ action: '' }
+);
+
+/** Hurts an enemy back, or gains from being hurt: damage to the attacker or an attack at it (Guard Dog,
+ *  Hunter's Armor), damage dealt when defeated (Brother Xavier), or a trigger on taking damage or horror
+ *  that doesn't stop or heal it, nor works against you (Detective Sherman), unlike "I've had worse…",
+ *  Bandages or Enchanted Armor. */
+export const isThorns = anyOf(
+	hasTag('c-thorns'),
+	allOf(
+		hasTag('timing-when-defeated'),
+		hasTag(
+			'damage-to-enemy-your-location',
+			'damage-to-each-enemy',
+			'damage-to-enemy-connecting-location',
+			'damage-to-attacking-enemy',
+			'damage-to-engaged-enemy'
+		)
+	),
+	allOf(
+		hasTagWhere(['timing-when-take-damage', 'timing-when-take-horror'], { penalty: '' }),
+		lacksTag(
+			'cancel-damage',
+			'cancel-horror',
+			'ignore-damage',
+			'ignore-horror',
+			'heal-damage-you',
+			'heal-damage-investigator',
+			'heal-damage-ally',
+			'heal-damage-self',
+			'heal-horror-you',
+			'heal-horror-investigator',
+			'heal-horror-ally',
+			'heal-horror-self'
+		)
+	)
+);
+
 /** Can add exactly 2 curse tokens to the chaos bag: it adds 2 (Deep Knowledge), or as many as you choose
  *  up to 2 or more (Ríastrad's "up to 3"), or any number you choose (Rite of Equilibrium's X). */
 export const addsTwoCurses = hasTagWhere(

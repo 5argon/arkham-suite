@@ -13,6 +13,7 @@
 	import WidgetFrame from '../_primitives/WidgetFrame.svelte';
 	import { jumpToHash } from './widget-anchor';
 	import type { RenderContext } from './widget-renderer';
+	import { chapterSearch } from './tracked-chapter';
 	import { WIDGET_RENDERERS, defaultWidgetTitle } from './widget-renderers';
 
 	let {
@@ -142,7 +143,7 @@
 			image={def.image ?? null}
 			noteDoc={def.noteDoc ?? null}
 			scenario={def.scenario ?? null}
-			search={renderer.search?.(c) ?? null}
+			search={chapterSearch(renderer.search?.(c) ?? null, c)}
 		>
 			{#if def.nonLog === 'full' && c.ctx.logOnly}
 				<NonLogPlaceholder />
