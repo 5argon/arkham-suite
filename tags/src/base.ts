@@ -53,4 +53,9 @@ export interface CompoundTagBase {
    * card whose effect sits in skill test timing (Cheap Shot's evade comes in ST.7 of its Fight).
    */
   notWith?: TagType[];
+  /**
+   * A card is a member only if it also has one of these tags: Evade Consequence keeps an automatic
+   * evade that comes as a test's result (Cheap Shot), not one with no test (Stray Cat).
+   */
+  onlyWith?: TagType[];
 }

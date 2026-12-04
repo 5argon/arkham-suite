@@ -3671,6 +3671,15 @@
     }
    ]
   },
+  "c-evade-consequence": {
+   "name": "Evade Consequence",
+   "description": "Automatically evades an enemy as a skill test's result (e.g. Cheap Shot, Breaking and Entering): it counts for \"after you evade\" (Rita Young), not for \"after you successfully evade\" (Sticky Fingers).",
+   "members": [
+    {
+     "tag": "auto-evade"
+    }
+   ]
+  },
   "c-evade-payoff": {
    "name": "Evade Payoff",
    "description": "Rewarded for evading in general — a passive evade boost, or a trigger after you evade (Pickpocketing). Cards that do the evading are Evasion Package.",
