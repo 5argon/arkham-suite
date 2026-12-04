@@ -13,7 +13,7 @@
 	{#if tip.card}
 		<span class="block py-1 text-xs text-neutral-900 dark:text-neutral-100">
 			<!-- The hover target shows the card's art already, as the ui's own card tooltips assume. -->
-			<CardLine card={tip.card} hideQuantity hideStrip noReserveCardTypeIcon />
+			<CardLine card={tip.card} hideQuantity hideStrip />
 			{#each tip.details as line, i (i)}
 				<span class="mt-1 block text-neutral-600 dark:text-neutral-300">{line}</span>
 			{/each}
