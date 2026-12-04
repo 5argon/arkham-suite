@@ -47,7 +47,7 @@ import {
 	isCircleUndoneMultiClass
 } from '$lib/campaign/utils/card-filters';
 import { hasTag } from '$lib/campaign/utils/card-tags';
-import { oneOf, type CardFilter } from '$lib/campaign/utils/card-query';
+import { accessOf, oneOf, type CardFilter } from '$lib/campaign/utils/card-query';
 import { ILLUSTRATORS, type Illustrator } from '$lib/campaign/utils/illustrators';
 import { isCardOwned } from '$lib/campaign/utils/ownership';
 import type { ClearGridRow } from '$lib/campaign/outcomes/clear-status';
@@ -777,6 +777,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	succeedByCards: cardUtilization(hasTag('c-succeed-by')),
 	precisionCards: cardUtilization(hasTag('c-precision')),
 	evadePayoffCards: cardUtilization(isEvadePayoff),
+	horrorTakingCards: cardUtilization(hasTag('c-self-harm-horror')),
 	damageCards: cardUtilization(hasTag('c-automatic-damage')),
 	failBenefitCards: cardUtilization(hasTag('c-fail-forward')),
 	evidenceCards: cardUtilization(hasTag('c-evidence')),
@@ -911,13 +912,20 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 				total: weaknessPool(c).length
 			})
 	),
-	playerCardUsage: widget(PlayerCardUsageView, (c) => ({
-		ownedProducts: c.payload.settings.ownedProducts,
-		cls: scopeOf(c).cls,
-		...(c.investigator
-			? cardsOfBack(c, 'regular', usableCards(c.investigator))
-			: { cardStats: c.payload.cardStats, decksRunning: decksRunning(c) })
-	})),
+	playerCardUsage: {
+		...widget(PlayerCardUsageView, (c) => ({
+			ownedProducts: c.payload.settings.ownedProducts,
+			cls: scopeOf(c).cls,
+			...(c.investigator
+				? cardsOfBack(c, 'regular', usableCards(c.investigator))
+				: { cardStats: c.payload.cardStats, decksRunning: decksRunning(c) })
+		})),
+		// Every card the investigator, or the page's class, takes; every player card is no search.
+		search: (c) => {
+			const scope = c.investigator ? accessOf(c.investigator) : classScope(c);
+			return scope ? { scope, query: '' } : null;
+		}
+	},
 	deckIcons: widget(DeckIconsView, (c) => ({ totals: scopedSums(c.payload, scopeOf(c)).totals })),
 
 	investigatorCareer: widget(InvestigatorCareerView, (c) => ({

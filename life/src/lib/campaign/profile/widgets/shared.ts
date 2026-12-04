@@ -591,6 +591,15 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		wide
 	),
 	def(
+		'horrorTakingCards',
+		'horror-taking-card-usage',
+		m.framework_label_horror_taking_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
 		'evadePayoffCards',
 		'evade-payoff-card-usage',
 		m.framework_label_evade_payoff_cards,

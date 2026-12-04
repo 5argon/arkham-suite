@@ -256,15 +256,22 @@ const traitGrid = (
 
 /** The events of a trait an investigator's parallel front does something with: those either back takes,
  *  lit by the decks with that front. */
-const parallelFrontEvents = (
-	trait: string,
-	pred: (card: Card) => boolean = () => true
-): WidgetRenderer => {
-	const ofTrait = typeWithTrait(CardType.Event, trait);
-	return ofParallel(
-		widget(CardSetView, (c) => {
+const parallelFrontEvents = (trait: string, pred?: CardFilter): WidgetRenderer => {
+	const filter = pred
+		? allOf(typeWithTrait(CardType.Event, trait), pred)
+		: typeWithTrait(CardType.Event, trait);
+	return ofParallel({
+		// Either back's cards: what one of the two investigators takes.
+		search: (c) =>
+			filter.buildQl === undefined
+				? null
+				: {
+						scope: `(${backAccess(c, 'regular')} | ${backAccess(c, 'parallel')})`,
+						query: filter.buildQl
+					},
+		...widget(CardSetView, (c) => {
 			const backs = (['regular', 'parallel'] as const).map((back) =>
-				usableOf(back, (form) => ofTrait(form) && pred(form))(inv(c))
+				usableOf(back, filter)(inv(c))
 			);
 			return {
 				...utilizationItems(
@@ -276,11 +283,11 @@ const parallelFrontEvents = (
 				decksRunning: decksOnFront(c, 'parallel')
 			};
 		})
-	);
+	});
 };
 
 const isFast = hasTag('keyword-fast');
-const isNotFast = (card: Card): boolean => !isFast(card);
+const isNotFast: CardFilter = (card) => !isFast(card);
 
 const inExtraDeck = (c: RenderContext): CardCount[] =>
 	careerOf(c.payload, c.investigator)?.extraDeck ?? [];
@@ -422,29 +429,38 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	parallelSpecialists: specialistUsage('parallel'),
 	jimSpiritDeck,
 	agnesSpellEvents: parallelFrontEvents('spell'),
+	agnesHorrorTaking: backGrid('regular', hasTag('c-self-harm-horror')),
 	// His Red Tape makes one fast.
 	rolandInsightEvents: parallelFrontEvents('insight', isNotFast),
 	rolandTacticEvents: parallelFrontEvents('tactic', isNotFast),
 	daisyTomes,
-	secondaryClassUsage: widget(
-		PlayerCardUsageView,
-		(c) => {
-			const classes = secondaryClasses(inv(c));
-			return {
-				...cardsOfBack(c, 'regular', secondaryClassCards(inv(c))),
-				ownedProducts: c.payload.settings.ownedProducts,
-				cls: classes.length === 1 ? classes[0] : null
-			};
-		},
-		(c) => {
-			const classes = secondaryClasses(inv(c));
-			return classes.length > 2
-				? c.def.label()
-				: m.framework_title_class_usage({
-						classes: classes.map((cls) => m.shared_class({ class: cls })).join(' / ')
-					});
-		}
-	),
+	secondaryClassUsage: {
+		// A card of the secondary class that the investigator's own class takes too (a multi-class
+		// one) is in the search, not in the widget.
+		search: (c) => ({
+			scope: backAccess(c, 'regular'),
+			query: oneOf('cls', secondaryClasses(inv(c)))
+		}),
+		...widget(
+			PlayerCardUsageView,
+			(c) => {
+				const classes = secondaryClasses(inv(c));
+				return {
+					...cardsOfBack(c, 'regular', secondaryClassCards(inv(c))),
+					ownedProducts: c.payload.settings.ownedProducts,
+					cls: classes.length === 1 ? classes[0] : null
+				};
+			},
+			(c) => {
+				const classes = secondaryClasses(inv(c));
+				return classes.length > 2
+					? c.def.label()
+					: m.framework_title_class_usage({
+							classes: classes.map((cls) => m.shared_class({ class: cls })).join(' / ')
+						});
+			}
+		)
+	},
 	splashUsage: widget(PlayerCardUsageView, (c) => ({
 		cardStats: countStats(splashesOf(c)),
 		ownedProducts: c.payload.settings.ownedProducts,

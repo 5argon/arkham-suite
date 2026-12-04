@@ -58,6 +58,10 @@ describe('card queries', () => {
 		expect(searched).toContain('weaponAssets');
 		expect(searched).toContain('ritaEvade');
 		expect(searched).toContain('fightEvents');
+		expect(searched).toContain('agnesSpellEvents');
+		expect(searched).toContain('playerCardUsage');
+		expect(searched).toContain('secondaryClassUsage');
+		expect(searched).not.toContain('rolandInsightEvents');
 		expect(searched).not.toContain('harveyDraws');
 		// A tag a text search would only roughly follow gets none.
 		expect(searched).not.toContain('ritaEvadePayoff');

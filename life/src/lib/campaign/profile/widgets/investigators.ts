@@ -328,6 +328,18 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 	...REGULAR_BACK_TRAITS.map((access) =>
 		traitWidgets(access, `${access.trait}-card-usage`, m.framework_label_trait_usage)
 	),
+	// Agnes Baker: her ability answers horror placed on her
+	investigatorWidgets(
+		['01004'],
+		[
+			{
+				id: 'agnesHorrorTaking',
+				slug: 'horror-taking-card-usage',
+				label: m.framework_label_horror_taking_cards,
+				fullWidth: true
+			}
+		]
+	),
 	// Mark Harrigan
 	investigatorWidgets(
 		['03001'],
