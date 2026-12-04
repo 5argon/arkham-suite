@@ -6,6 +6,8 @@ export enum TagTypeDoom {
   DoomRemove = "doom-remove",
   DoomPreventAdvance = "doom-prevent-advance",
   DoomMove = "doom-move",
+  DoomCannotBePlaced = "doom-cannot-be-placed",
+  DoomNotCounted = "doom-not-counted",
 }
 
 interface TagDoomBase extends TagBase {}
@@ -28,18 +30,18 @@ export interface TagDoomCheck extends TagDoomBase {
 /**
  * Takes doom off. `from` says WHERE: "own-card" is the cleanup side of the Marie/Amina archetype (the
  * Ceremonial Sickle's own doom, Moonlight Ritual), "enemy" an enemy's (Vamp), "agenda" the current
- * agenda's (Burn After Reading), "any-card" whichever card in play (Hallow), "scenario-card" doom just
- * placed on a scenario card (Fortune or Fate).
+ * agenda's (Burn After Reading), "any-card" whichever card in play (Hallow). Doom cancelled as it is
+ * placed is cancel-doom (Fortune or Fate).
  */
 export interface TagDoomRemove extends TagDoomBase {
   type: TagTypeDoom.DoomRemove;
-  from: "own-card" | "enemy" | "agenda" | "any-card" | "scenario-card";
+  from: "own-card" | "enemy" | "agenda" | "any-card";
 }
 
 /**
- * Keep doom from advancing the agenda — a stall effect: the agenda cannot advance by reaching
- * its threshold (Mystifying Song), doom on a card does not count toward it (Elle Rubash), or
- * doom cannot be placed / is cancelled as it is placed (Handcuffs, Fortune or Fate).
+ * "The agenda cannot advance by reaching its doom threshold" (Mystifying Song). Doom that cannot be
+ * placed is doom-cannot-be-placed (Handcuffs), doom that does not count is doom-not-counted (Elle
+ * Rubash), doom cancelled as it is placed is cancel-doom (Fortune or Fate).
  */
 export interface TagDoomPreventAdvance extends TagDoomBase {
   type: TagTypeDoom.DoomPreventAdvance;
@@ -52,4 +54,15 @@ export interface TagDoomPreventAdvance extends TagDoomBase {
  */
 export interface TagDoomMove extends TagDoomBase {
   type: TagTypeDoom.DoomMove;
+}
+
+/** "Doom cannot be placed on" a card (Handcuffs: the attached enemy). `target` says where, as doom-add. */
+export interface TagDoomCannotBePlaced extends TagDoomBase {
+  type: TagTypeDoom.DoomCannotBePlaced;
+  target: "own-card" | "agenda" | "enemy";
+}
+
+/** Doom on a card "does not count towards the agenda's doom threshold" (Elle Rubash: 1 on each attached asset). */
+export interface TagDoomNotCounted extends TagDoomBase {
+  type: TagTypeDoom.DoomNotCounted;
 }

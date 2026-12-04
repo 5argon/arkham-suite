@@ -2016,6 +2016,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypePlayArea.PlayAreaToHand },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 },
+      { type: TagTypeTestMisc.TestOnTreachery },
     ],
   },
   {

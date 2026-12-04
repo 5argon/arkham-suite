@@ -652,7 +652,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeAttach.AttachEnemy },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
       { type: TagTypeEnemyDebuff.EnemyDoesNotReady },
-      { type: TagTypeDoom.DoomPreventAdvance },
+      { type: TagTypeDoom.DoomCannotBePlaced, target: "enemy" },
     ],
   },
   {
@@ -684,6 +684,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTank.TankRedirectEncounter },
       { type: TagTypeSoak.SoakHealth, value: 2 },
       { type: TagTypeSoak.SoakSanity, value: 2 },
+      { type: TagTypeTestMisc.TestOnTreachery },
     ],
   },
   {
@@ -1732,7 +1733,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeAttach.AttachAsset },
       { type: TagTypeSoak.SoakSanity, value: 2 },
-      { type: TagTypeDoom.DoomPreventAdvance },
+      { type: TagTypeDoom.DoomNotCounted },
       { type: TagTypeDoom.DoomCheck },
     ],
   },
@@ -1924,8 +1925,10 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTestDifficulty.TestDifficultyReduce, value: 1, upgrade: "Nemesis" },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful, upgrade: "Mythos-Hardened" },
       { type: TagTypeVictory.VictoryDisplayAddEncounter, upgrade: "Mythos-Hardened" },
+      { type: TagTypeTestMisc.TestOnTreachery, upgrade: "Mythos-Hardened" },
       { type: TagTypeDiscardPile.DiscardPileToHand, upgrade: "Always Prepared" },
       { type: TagTypeRecursion.RecursionSelfToHand, upgrade: "Always Prepared" },
+      { type: TagTypeTestMisc.TestOnTreachery },
     ],
   },
   {

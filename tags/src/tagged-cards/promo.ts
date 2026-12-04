@@ -19,6 +19,7 @@ import {
   TagTypeSoak,
   TagTypeStatsModBoostPassive,
   TagTypeTestDifficulty,
+  TagTypeTestMisc,
   TagTypeTimingAfter,
   TagTypeTimingDuring,
   TagTypeTimingGame,
@@ -194,6 +195,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSoak.SoakSanity, value: 3 },
       { type: TagTypeTestDifficulty.TestDifficultyReduce, value: 2 },
       { type: TagTypeTimingSkill.TimingSkillSt1DetermineSkillType, timing: TimingQualifier.When },
+      { type: TagTypeTestMisc.TestOnTreachery },
     ],
   },
   {

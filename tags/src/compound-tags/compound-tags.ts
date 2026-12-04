@@ -79,6 +79,7 @@ import {
   TagTypeStatsModUseInstead,
   TagTypeTank,
   TagTypeTestDifficulty,
+  TagTypeTestMisc,
   TagTypeTestRepeat,
   TagTypeTimingAfter,
   TagTypeTimingSkill,
@@ -183,6 +184,7 @@ export enum CompoundTagType {
   Testless = "c-testless",
   EvadeConsequence = "c-evade-consequence",
   LeavesPlay = "c-leaves-play",
+  AgendaDoom = "c-agenda-doom",
 }
 
 /**
@@ -986,7 +988,12 @@ export const compoundTagCommit = defineCompound({
   ],
 });
 
-/** Treachery handling: cancel, discard, blank, skip drawing, or otherwise answer treacheries / encounter effects — a major Mystic & Survivor defensive archetype. */
+/**
+ * Treachery handling: cancel, discard, blank, skip drawing, take another investigator's or hand yours
+ * over, ignore part of it, help through its test, or otherwise answer treacheries / encounter effects —
+ * a major Mystic & Survivor defensive archetype. A reward for having passed its test (Holy Rosary) is
+ * not.
+ */
 export const compoundTagTreacheryHandling = defineCompound({
   type: CompoundTagType.TreacheryHandling,
   tags: [
@@ -999,6 +1006,16 @@ export const compoundTagTreacheryHandling = defineCompound({
     TagTypePhase.PhaseSkip,
     // handing your encounter card to another investigator ("You handle this one!")
     TagTypeEncounter.EncounterOffload,
+    // taking another investigator's encounter card ("Let me handle this!", Martyr's Vambrace)
+    TagTypeTank.TankRedirectEncounter,
+    // ignoring what an encounter card would make you do (Deny Existence)
+    TagTypeIgnore.IgnoreDamage,
+    TagTypeIgnore.IgnoreHorror,
+    TagTypeIgnore.IgnoreLoseAction,
+    TagTypeIgnore.IgnoreLoseResource,
+    TagTypeIgnore.IgnoreDiscardFromHand,
+    // a bonus for its test or a way through it (Tooth of Eztli, Pnakotic Manuscripts)
+    { type: TagTypeTestMisc.TestOnTreachery, unless: { after: true } },
   ],
 });
 
@@ -1215,13 +1232,32 @@ export const compoundTagSeal = defineCompound({
   ],
 });
 
-/** Doom control: keep doom from advancing the agenda — remove it, move it, or stop it counting / being placed (Mystifying Song, Moonlight Ritual). The counterpart of Doom Adding. */
+/** Doom control: keep doom from advancing the agenda — remove it, move it, or stop it counting / being placed (Mystifying Song, Moonlight Ritual, Fortune or Fate). The counterpart of Doom Adding. */
 export const compoundTagDoomControl = defineCompound({
   type: CompoundTagType.DoomControl,
   tags: [
     TagTypeDoom.DoomRemove,
     TagTypeDoom.DoomMove,
     TagTypeDoom.DoomPreventAdvance,
+    TagTypeDoom.DoomCannotBePlaced,
+    TagTypeDoom.DoomNotCounted,
+    TagTypeCancel.CancelDoom,
+  ],
+});
+
+/**
+ * Agenda doom: the agenda's own doom clock — doom taken off the agenda (Burn After Reading, Fickle
+ * Fortune) or off any card in play, the agenda among them (Hallow), doom cancelled as it is placed on a
+ * scenario card (Fortune or Fate), or the agenda kept from advancing (Mystifying Song). Doom on your
+ * own cards or an enemy is Doom Control only.
+ */
+export const compoundTagAgendaDoom = defineCompound({
+  type: CompoundTagType.AgendaDoom,
+  tags: [
+    { type: TagTypeDoom.DoomRemove, where: { from: "agenda" } },
+    { type: TagTypeDoom.DoomRemove, where: { from: "any-card" } },
+    TagTypeDoom.DoomPreventAdvance,
+    { type: TagTypeCancel.CancelDoom, where: { target: "scenario-card" } },
   ],
 });
 

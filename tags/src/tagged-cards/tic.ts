@@ -1212,6 +1212,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeChaosBag.ChaosBagAddBless, value: 2 },
       { type: TagTypeSoak.SoakSanity, value: 2 },
+      { type: TagTypeTestMisc.TestOnTreachery, after: true },
     ],
   },
   {

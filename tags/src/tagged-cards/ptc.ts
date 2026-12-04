@@ -352,6 +352,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTank.TankRedirectEncounter },
       { type: TagTypeStatsModBoostLasting.StatsModBoostLastingAny, value: 2 },
       { type: TagTypeLocationYour.LocationYourInvestigator },
+      { type: TagTypeTestMisc.TestOnTreachery },
     ],
   },
   {
@@ -1038,7 +1039,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["wild"],
     tags: [
       { type: TagTypeEnemyEngage.EnemyEngageDisengage, fromAll: true },
-      { type: TagTypeDiscardFromPlay.DiscardTreacheryInPlay },
       { type: TagTypeHeal.HealHorrorYou, value: 2 },
       { type: TagTypeHeal.HealDamageYou, value: 2 },
       { type: TagTypeRemote.RemoteMove },
