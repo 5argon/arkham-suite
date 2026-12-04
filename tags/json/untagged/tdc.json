@@ -1122,7 +1122,8 @@
    "{ type: TagTypeCommit.CommitBenefitsPerformer }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
-   "{ type: TagTypeLocationConnecting.LocationConnectingInvestigator }"
+   "{ type: TagTypeLocationConnecting.LocationConnectingInvestigator }",
+   "{ type: TagTypeActionSupport.ActionSupportParley }"
   ]
  },
  {
@@ -1312,7 +1313,8 @@
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 1 }",
    "{ type: TagTypeSoak.SoakHealth, value: 2 }",
-   "{ type: TagTypeSoak.SoakSanity, value: 2 }"
+   "{ type: TagTypeSoak.SoakSanity, value: 2 }",
+   "{ type: TagTypeActionSupport.ActionSupportParley }"
   ]
  },
  {

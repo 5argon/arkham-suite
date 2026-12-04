@@ -818,7 +818,8 @@
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
    "{ type: TagTypeTimingAfter.TimingAfterFailSkillTest }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }"
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }",
+   "{ type: TagTypeActionSupport.ActionSupportParley }"
   ]
  },
  {
@@ -982,7 +983,8 @@
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: \"Aloof\" }",
    "{ type: TagTypeTimingAfter.TimingAfterFailSkillTest }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }"
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }",
+   "{ type: TagTypeActionSupport.ActionSupportParley }"
   ]
  },
  {
@@ -993,7 +995,8 @@
    "{ type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 2 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 2 }"
+   "{ type: TagTypeTestless.TestlessClue, value: 2 }",
+   "{ type: TagTypeActionSupport.ActionSupportParley }"
   ]
  },
  {
@@ -1678,7 +1681,8 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 4 }",
    "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
-   "{ type: TagTypeRecursion.RecursionPlayFromDiscard }"
+   "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
+   "{ type: TagTypeActionSupport.ActionSupportParley }"
   ]
  },
  {
@@ -1697,7 +1701,8 @@
   "text": "While Well-Dressed is committed to a skill test during a parley action, it gains [wild] [wild] [wild].",
   "tags": [
    "{ type: TagTypeCommit.CommitDuringBasicAction, action: BasicAction.Parley }",
-   "{ type: TagTypeSkillCommit.SkillCommitGainIcon }"
+   "{ type: TagTypeSkillCommit.SkillCommitGainIcon }",
+   "{ type: TagTypeActionSupport.ActionSupportParley }"
   ]
  },
  {

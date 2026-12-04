@@ -3,6 +3,7 @@ import {
   TagTypeActionAdditional,
   TagTypeActionBold,
   TagTypeActionLose,
+  TagTypeActionSupport,
   TagTypeAoo,
   TagTypeAttach,
   TagTypeAuto,
@@ -1196,6 +1197,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: "Aloof" },
       { type: TagTypeActionAdditional.ActionTakeImmediate },
+      { type: TagTypeActionSupport.ActionSupportParley },
     ],
   },
   {
@@ -1665,6 +1667,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCustomizable.Customizable },
       { type: TagTypeSkillCommit.SkillCommitGainIcon },
+      { type: TagTypeActionSupport.ActionSupportParley },
     ],
   },
   {

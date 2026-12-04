@@ -1,5 +1,6 @@
 import {
   TagTypeActionBold,
+  TagTypeActionSupport,
   TagTypeClueAdditional,
   TagTypeClueDiscover,
   TagTypeCommit,
@@ -449,6 +450,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: "dynamic" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: "dynamic" },
+      { type: TagTypeActionSupport.ActionSupportParley },
     ],
   },
   {

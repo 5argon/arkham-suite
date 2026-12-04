@@ -261,7 +261,8 @@
   "tags": [
    "{ type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnBegins, timing: TimingQualifier.When }",
    "{ type: TagTypeStatsModBoostLasting.StatsModBoostLastingAny, value: 3 }",
-   "{ type: TagTypeDuration.DurationUntilEndTurn }"
+   "{ type: TagTypeDuration.DurationUntilEndTurn }",
+   "{ type: TagTypeActionSupport.ActionSupportParley }"
   ]
  },
  {

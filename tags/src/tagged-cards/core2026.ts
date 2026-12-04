@@ -1,6 +1,7 @@
 import {
   TagTypeActionAdditional,
   TagTypeActionBold,
+  TagTypeActionSupport,
   TagTypeAoo,
   TagTypeAuto,
   TagTypeCancel,
@@ -565,6 +566,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostFree.CostFreeSpendResource },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: "dynamic" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: "dynamic" },
+      { type: TagTypeActionSupport.ActionSupportParley },
     ],
   },
   {
@@ -737,6 +739,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostFree.CostFreeSpendResource },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: "dynamic" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: "dynamic" },
+      { type: TagTypeActionSupport.ActionSupportParley },
     ],
   },
   {

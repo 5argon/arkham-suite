@@ -330,7 +330,8 @@
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
    "{ type: TagTypeCostFree.CostFreeSpendResource }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\" }",
-   "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\" }"
+   "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\" }",
+   "{ type: TagTypeActionSupport.ActionSupportParley }"
   ]
  },
  {

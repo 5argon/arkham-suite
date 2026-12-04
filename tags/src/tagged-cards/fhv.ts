@@ -3,6 +3,7 @@ import {
   TagTypeActionAdditional,
   TagTypeActionBold,
   TagTypeActionLose,
+  TagTypeActionSupport,
   TagTypeAoo,
   TagTypeAttach,
   TagTypeAuto,
@@ -1088,6 +1089,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostAction.CostActionSpendAmmo },
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
       { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypeActionSupport.ActionSupportParley },
     ],
   },
   {
@@ -1288,6 +1290,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: "Aloof" },
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
       { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypeActionSupport.ActionSupportParley },
     ],
   },
   {
@@ -1302,6 +1305,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 },
       { type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 2 },
       { type: TagTypeTestless.TestlessClue, value: 2 },
+      { type: TagTypeActionSupport.ActionSupportParley },
     ],
   },
   {
@@ -2130,6 +2134,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeUsesStarting.UsesStartingCharge, value: 4 },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
+      { type: TagTypeActionSupport.ActionSupportParley },
     ],
   },
   {
@@ -2155,6 +2160,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCommit.CommitDuringBasicAction, action: BasicAction.Parley },
       { type: TagTypeSkillCommit.SkillCommitGainIcon },
+      { type: TagTypeActionSupport.ActionSupportParley },
     ],
   },
   {

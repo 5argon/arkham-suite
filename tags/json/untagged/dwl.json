@@ -1033,7 +1033,8 @@
   "name": "Fine Clothes",
   "text": "Reduce the difficulty of skill tests you perform during 'parley' actions by 2.",
   "tags": [
-   "{ type: TagTypeTestDifficulty.TestDifficultyReduce, value: 2, action: BasicAction.Parley }"
+   "{ type: TagTypeTestDifficulty.TestDifficultyReduce, value: 2, action: BasicAction.Parley }",
+   "{ type: TagTypeActionSupport.ActionSupportParley }"
   ]
  },
  {

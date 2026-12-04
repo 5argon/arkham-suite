@@ -895,7 +895,8 @@
    "{ type: TagTypeTimingAfter.TimingAfterEvadeEnemy }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: \"Aloof\" }",
-   "{ type: TagTypeActionAdditional.ActionTakeImmediate }"
+   "{ type: TagTypeActionAdditional.ActionTakeImmediate }",
+   "{ type: TagTypeActionSupport.ActionSupportParley }"
   ]
  },
  {
@@ -1280,7 +1281,8 @@
   "text": "Customizable. When you purchase Grizzled, choose and record two [[Traits]] on its upgrade sheet.\nIf this is a skill test on or against an encounter card <i>(including fighting, evading, or parleying)</i>, Grizzled gains [wild][wild] for each of the chosen traits that encounter card possesses.",
   "tags": [
    "{ type: TagTypeCustomizable.Customizable }",
-   "{ type: TagTypeSkillCommit.SkillCommitGainIcon }"
+   "{ type: TagTypeSkillCommit.SkillCommitGainIcon }",
+   "{ type: TagTypeActionSupport.ActionSupportParley }"
   ]
  },
  {

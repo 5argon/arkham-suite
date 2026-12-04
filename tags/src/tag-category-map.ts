@@ -9,6 +9,7 @@ import {
   TagTypeActionAdditional,
   TagTypeActionBold,
   TagTypeActionLose,
+  TagTypeActionSupport,
 } from "./tags/action/index.js";
 import {
   TagTypeAoo,
@@ -225,7 +226,7 @@ import {
  */
 const enumsByCategory: Record<string, object[]> = {
   "ability": [TagTypeAbility],
-  "action": [TagTypeActionActivate, TagTypeActionAdditional, TagTypeActionBold, TagTypeActionLose],
+  "action": [TagTypeActionActivate, TagTypeActionAdditional, TagTypeActionBold, TagTypeActionLose, TagTypeActionSupport],
   "aoo": [TagTypeAoo],
   "attach": [TagTypeAttach],
   "auto": [TagTypeAuto],

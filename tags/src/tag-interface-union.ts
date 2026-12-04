@@ -22,6 +22,7 @@ import type {
   TagActionBoldResign,
   TagActionEndTurn,
   TagActionLoseAction,
+  TagActionSupportParley,
   TagActionTakeImmediate,
 } from "./tags/action/index.js";
 
@@ -676,6 +677,7 @@ export type Tag =
   | TagActionBoldResign
   | TagActionEndTurn
   | TagActionLoseAction
+  | TagActionSupportParley
   | TagActionTakeImmediate
   // Aoo tags
   | TagAooIgnore

@@ -2,6 +2,7 @@ import {
   TagTypeActionActivate,
   TagTypeActionAdditional,
   TagTypeActionBold,
+  TagTypeActionSupport,
   TagTypeAoo,
   TagTypeAttach,
   TagTypeBuffCannot,
@@ -1465,6 +1466,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeLocationConnecting.LocationConnectingInvestigator },
+      { type: TagTypeActionSupport.ActionSupportParley },
     ],
   },
   {
@@ -1703,6 +1705,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeGainResource.GainResourceYou, value: 1 },
       { type: TagTypeSoak.SoakHealth, value: 2 },
       { type: TagTypeSoak.SoakSanity, value: 2 },
+      { type: TagTypeActionSupport.ActionSupportParley },
     ],
   },
   {

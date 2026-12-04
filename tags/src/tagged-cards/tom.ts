@@ -1,6 +1,7 @@
 import {
   TagTypeActionAdditional,
   TagTypeActionBold,
+  TagTypeActionSupport,
   TagTypeAoo,
   TagTypeAttach,
   TagTypeAuto,
@@ -382,6 +383,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnBegins, timing: TimingQualifier.When },
       { type: TagTypeStatsModBoostLasting.StatsModBoostLastingAny, value: 3 },
       { type: TagTypeDuration.DurationUntilEndTurn },
+      { type: TagTypeActionSupport.ActionSupportParley },
     ],
   },
   {

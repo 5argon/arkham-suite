@@ -1174,7 +1174,7 @@ export const tagStrings: Record<string, Record<string, string>> = {
     "tag_timing_when_enemy_enters_location": "Timing/When Enemy Enters Location",
     "desc_tag_timing_when_enemy_enters_location": "Triggers when an enemy enters a location by moving or spawning, usually the location this card is attached to (e.g. Snare Trap).",
     "tag_compound_seal": "Seal",
-    "desc_compound_seal": "The Seal keyword and its relatives — seal chaos tokens on a card, spend or release them, or resolve a sealed token instead of a revealed one.",
+    "desc_compound_seal": "Seals chaos tokens out of the bag, or reveals a sealed one.",
     "tag_compound_doom_control": "Doom Control",
     "desc_compound_doom_control": "Keeps doom from advancing the agenda — remove it, move it, or stop it counting or being placed (Mystifying Song, Moonlight Ritual).",
     "tag_group_ability": "Ability",
@@ -1266,6 +1266,10 @@ export const tagStrings: Record<string, Record<string, string>> = {
     "tag_compound_dreaming": "Dreaming",
     "desc_compound_dreaming": "Dreaming cards and everything that works with dreams.",
     "tag_compound_deck_search": "Deck Search",
-    "desc_compound_deck_search": "Searches an investigator's deck, or pays off being found by a search (Mandy Thompson)."
+    "desc_compound_deck_search": "Searches an investigator's deck, or pays off being found by a search (Mandy Thompson).",
+    "tag_action_support_parley": "Action/Support Parley",
+    "desc_tag_action_support_parley": "Works with parleying without being a parley: a bonus while parleying, a trigger on one, or playing parley events again (e.g. Fine Clothes).",
+    "tag_compound_parley": "Parley",
+    "desc_compound_parley": "Parleys, and what works with parleying (Alessandra Zorzi)."
   }
 };

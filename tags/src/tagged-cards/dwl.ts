@@ -2,6 +2,7 @@ import {
   TagTypeActionAdditional,
   TagTypeActionBold,
   TagTypeActionLose,
+  TagTypeActionSupport,
   TagTypeAttach,
   TagTypeAuto,
   TagTypeCampaign,
@@ -1371,6 +1372,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["agility"],
     tags: [
       { type: TagTypeTestDifficulty.TestDifficultyReduce, value: 2, action: BasicAction.Parley },
+      { type: TagTypeActionSupport.ActionSupportParley },
     ],
   },
   {

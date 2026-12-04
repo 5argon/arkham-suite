@@ -3,6 +3,7 @@ import {
   TagTypeActionActivate,
   TagTypeActionAdditional,
   TagTypeActionBold,
+  TagTypeActionSupport,
   TagTypeAoo,
   TagTypeAuto,
   TagTypeBuffAssetStats,
@@ -174,6 +175,7 @@ export enum CompoundTagType {
   NonFightDamage = "c-non-fight-damage",
   Dreaming = "c-dreaming",
   DeckSearch = "c-deck-search",
+  Parley = "c-parley",
 }
 
 const registry: CompoundTagBase[] = [];
@@ -1170,7 +1172,7 @@ export const compoundTagSeal = defineCompound({
     TagTypeChaosSeal.ChaosSealTokenBless,
     TagTypeChaosSeal.ChaosSealTokenCurse,
     TagTypeChaosSeal.ChaosSealRevealed,
-    TagTypeChaosTokenPool.ChaosSpendSealed,
+    // chaos-spend-sealed is not here: a card that only spends tokens sealed elsewhere (Hallow) seals none
     TagTypeChaosReveal.ChaosRevealSealedInstead,
   ],
 });
@@ -1348,6 +1350,12 @@ export const compoundTagDreaming = defineCompound({
     TagTypeDream.DreamCondition,
     TagTypeDream.DreamPlay,
   ],
+});
+
+/** Parley: parleys, and what works with parleying (Alessandra Zorzi). */
+export const compoundTagParley = defineCompound({
+  type: CompoundTagType.Parley,
+  tags: [TagTypeActionBold.ActionBoldParley, TagTypeActionSupport.ActionSupportParley],
 });
 
 /**

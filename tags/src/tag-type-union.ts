@@ -9,6 +9,7 @@ import {
   TagTypeActionAdditional,
   TagTypeActionBold,
   TagTypeActionLose,
+  TagTypeActionSupport,
 } from "./tags/action/index.js";
 import {
   TagTypeAoo,
@@ -229,6 +230,7 @@ export type TagType =
   | TagTypeActionAdditional
   | TagTypeActionBold
   | TagTypeActionLose
+  | TagTypeActionSupport
   | TagTypeAoo
   | TagTypeAttach
   | TagTypeAuto

@@ -303,6 +303,11 @@
    "group": "action",
    "description": "Lose one or more actions, usually as a drawback or when a bad chaos token is revealed (e.g. Blinding Light)."
   },
+  "action-support-parley": {
+   "name": "Action/Support Parley",
+   "group": "action",
+   "description": "Works with parleying without being a parley: a bonus while parleying, a trigger on one, or playing parley events again (e.g. Fine Clothes)."
+  },
   "action-take-immediate": {
    "name": "Action/Take Immediate",
    "group": "action",
@@ -4073,6 +4078,18 @@
     }
    ]
   },
+  "c-parley": {
+   "name": "Parley",
+   "description": "Parleys, and what works with parleying (Alessandra Zorzi).",
+   "members": [
+    {
+     "tag": "action-bold-parley"
+    },
+    {
+     "tag": "action-support-parley"
+    }
+   ]
+  },
   "c-passive-boost": {
    "name": "Passive Boost",
    "description": "An always-on (or condition-gated) skill boost while the card is in play — no per-test commitment needed.",
@@ -4198,7 +4215,7 @@
   },
   "c-seal": {
    "name": "Seal",
-   "description": "The Seal keyword and its relatives — seal chaos tokens on a card, spend or release them, or resolve a sealed token instead of a revealed one.",
+   "description": "Seals chaos tokens out of the bag, or reveals a sealed one.",
    "members": [
     {
      "tag": "chaos-seal-token-0"
@@ -4235,9 +4252,6 @@
     },
     {
      "tag": "chaos-seal-revealed"
-    },
-    {
-     "tag": "chaos-spend-sealed"
     },
     {
      "tag": "chaos-reveal-sealed-instead"

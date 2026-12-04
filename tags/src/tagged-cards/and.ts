@@ -1,6 +1,7 @@
 import {
   TagTypeActionAdditional,
   TagTypeActionBold,
+  TagTypeActionSupport,
   TagTypeAuto,
   TagTypeBuffInvestigatorStats,
   TagTypeCancel,
@@ -469,6 +470,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostFree.CostFreeSpendResource },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: "dynamic" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: "dynamic" },
+      { type: TagTypeActionSupport.ActionSupportParley },
     ],
   },
   {
