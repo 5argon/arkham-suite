@@ -1,5 +1,18 @@
 import { Tag } from "./tag-interface-union.js";
 
+/** An upgrade of a customizable card's upgrade sheet. */
+export interface CardUpgrade {
+  name: string;
+  /** Its index among the card database's `customization_options`. */
+  option: number;
+  /** The checkboxes to mark, each costing 1 experience. */
+  boxes: number;
+  text: string;
+}
+
+/** The lowest level a customizable card has with this many boxes marked. */
+export const levelOfBoxes = (boxes: number): number => Math.ceil(boxes / 2);
+
 /**
  * A card with its tags. `level` / `cardType` / `subtype` / `icons` are stat metadata (not tags) carried
  * alongside the text so tag authors can judge icon/level/type-aware tags; the ingress scripts
@@ -20,6 +33,8 @@ export interface TaggedCard {
   subtype?: "weakness" | "basicweakness";
   /** Printed commit/skill icons, one entry per icon, e.g. ["willpower","wild"]. */
   icons?: string[];
+  /** A customizable card's upgrades. A tag one of them gives names it (`TagBase.upgrade`). */
+  upgrades?: CardUpgrade[];
   tags: Tag[];
 }
 

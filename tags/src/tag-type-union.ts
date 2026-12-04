@@ -207,6 +207,7 @@ import {
   TagTypeTimingWhen,
 } from "./tags/timing/index.js";
 import {
+  TagTypeTraitGain,
   TagTypeTraitSupport,
 } from "./tags/trait/index.js";
 import {
@@ -328,6 +329,7 @@ export type TagType =
   | TagTypeTimingPhaseSequence
   | TagTypeTimingSkill
   | TagTypeTimingWhen
+  | TagTypeTraitGain
   | TagTypeTraitSupport
   | TagTypeUsesAccumulate
   | TagTypeUsesMarker

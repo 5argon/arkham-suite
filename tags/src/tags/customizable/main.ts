@@ -7,9 +7,8 @@ export enum TagTypeCustomizable {
 /**
  * The card is CUSTOMIZABLE — it ships with an upgrade sheet whose checkboxes are
  * marked with experience to unlock added abilities (the Scarlet Keys system:
- * Runic Axe, Damning Testimony, Pocket Multi Tool, …). Only the printed BASE
- * text is tagged mechanically; this tag marks the card as belonging to the
- * upgradeable class so a deckbuilder can browse them (a meta-designation, like Myriad).
+ * Runic Axe, Damning Testimony, Pocket Multi Tool, …). What an upgrade gives is tagged like
+ * the printed text, naming the upgrade (`TagBase.upgrade`), which tells the level it takes.
  */
 export interface TagCustomizable extends TagBase {
   type: TagTypeCustomizable.Customizable;

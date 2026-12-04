@@ -25,6 +25,7 @@ export interface CorpusCard {
   cardType?: string;
   subtype?: "weakness" | "basicweakness";
   icons?: string[];
+  upgrades?: { name: string; option: number; boxes: number; text: string }[];
   tags: CorpusTag[];
   /** The `src/tagged-cards/<pack>.ts` file the card comes from. */
   pack: string;
@@ -217,6 +218,11 @@ export function tagExpression(tag: CorpusTag, defs: Map<string, TagDef>): string
   const parts = [`type: ${def.ref}`];
   for (const [k, v] of Object.entries(tag)) {
     if (k === "type") continue;
+    // any tag of a customizable card may name the upgrade that gives it
+    if (k === "upgrade") {
+      parts.push(`upgrade: ${JSON.stringify(v)}`);
+      continue;
+    }
     const field = def.fields[k];
     if (!field) throw new Error(`${tag.type} has no argument "${k}" (declared: ${Object.keys(def.fields).join(", ") || "none"})`);
     // kohaku's TestingBasicAction is a BasicAction subset

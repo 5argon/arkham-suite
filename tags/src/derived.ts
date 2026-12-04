@@ -32,9 +32,20 @@ const KEYWORDS: [RegExp, Exclude<TagTypeKeyword, TagTypeKeyword.KeywordDreaming>
   [keyword("Reward"), TagTypeKeyword.KeywordReward],
 ];
 
-/** The tags a card's text gives it by itself. Weaknesses get none, like they get no tags. */
-export function deriveTags({ text, cardType, subtype }: TaggedCard): Tag[] {
-  if (subtype || !text) return [];
+/** What an upgrade gives besides the abilities and keywords it spells out: "gains fast and "play during…"",
+ *  "is now a [reaction] ability". */
+const UPGRADE_ABILITIES: [RegExp, TagTypeAbility][] = [
+  ...ABILITIES,
+  [/is now a \[reaction\] ability/, TagTypeAbility.AbilityReaction],
+];
+const UPGRADE_KEYWORDS: [RegExp, TagTypeKeyword.KeywordFast][] = [
+  [/["“]Fast\.|gains fast\b/, TagTypeKeyword.KeywordFast],
+];
+
+/** The tags a card's text gives it by itself, and those its upgrades' texts add. Weaknesses get none, like
+ *  they get no tags. */
+export function deriveTags({ text, cardType, subtype, upgrades = [] }: TaggedCard): Tag[] {
+  if (subtype) return [];
   const tags: Tag[] = [];
   // An investigator's abilities are not something a deck can include.
   if (cardType !== "investigator")
@@ -42,6 +53,10 @@ export function deriveTags({ text, cardType, subtype }: TaggedCard): Tag[] {
   for (const [pattern, type] of KEYWORDS) if (pattern.test(text)) tags.push({ type } as Tag);
   const dreaming = /(?:^|\n)Dreaming (\d+)\./.exec(text);
   if (dreaming) tags.push({ type: TagTypeKeyword.KeywordDreaming, value: Number(dreaming[1]) });
+  const printed = new Set<string>(tags.map((t) => t.type));
+  for (const upgrade of upgrades)
+    for (const [pattern, type] of [...UPGRADE_ABILITIES, ...UPGRADE_KEYWORDS])
+      if (!printed.has(type) && pattern.test(upgrade.text)) tags.push({ type, upgrade: upgrade.name } as Tag);
   return tags;
 }
 

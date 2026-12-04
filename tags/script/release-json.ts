@@ -3,11 +3,17 @@
  * no code of this package needed. Reads the BUILT package, so run `yarn build` first; `yarn release`
  * does both. Writes to `json/release/` (committed):
  *
- *   - card-tags.json   card code → its tag ids: the tags written by hand, those read off the text
+ *   - card-tags.json   { cards, upgrades }
+ *                      cards: card code → its tag ids: the tags written by hand, those read off the text
  *                      (`ability-*`, `keyword-*`) and the compounds they add up to (`c-*`). Every
  *                      printing has its own entry, an empty list when nothing is worth a tag (weaknesses
- *                      too); a card without an entry hasn't been tagged. One card per line, so a diff
- *                      reads well.
+ *                      too); a card without an entry hasn't been tagged. A customizable card has what
+ *                      any of its upgrades gives as well.
+ *                      upgrades: code of a customizable card → the upgrades that give it an id its printed
+ *                      text lacks: { option, name, boxes, level, tags }, where `option` is the index in
+ *                      ArkhamDB's `customization_options` and `level` the one the boxes alone make the
+ *                      card, which is what decides who may take it.
+ *                      One card per line, so a diff reads well.
  *   - tags.json        what the ids mean: { groups, tags, compounds }, each with its English name and
  *                      description, a tag's group and a compound's members.
  *
@@ -38,6 +44,7 @@ import {
 } from "../dist/index.js";
 import { tagTypeCategory } from "../dist/tag-category-map.js";
 import { allTaggedCards } from "../dist/tagged-cards/index.js";
+import { levelOfBoxes, type Tag, type TaggedCard } from "../dist/type.js";
 import { root } from "./lib.ts";
 import { loadPrintings } from "./printings.ts";
 
@@ -47,33 +54,56 @@ const COPIES = [join(root, "..", "life", "src", "lib", "data", "card-tags.json")
 const check = process.argv.includes("--check");
 const releaseDir = join(root, "json", "release");
 
-const idsOf = (card: (typeof allTaggedCards)[number]): string[] => {
+interface UpgradeTags {
+  option: number;
+  name: string;
+  boxes: number;
+  level: number;
+  tags: string[];
+}
+interface Entry {
+  tags: string[];
+  upgrades: UpgradeTags[];
+}
+
+const idsOf = (tags: readonly Tag[]): string[] =>
+  [...new Set([...tags.map((t) => t.type as string), ...resolveCompounds([...tags])])].sort();
+
+function entryOf(card: TaggedCard): Entry {
   const tags = allTagsOf(card);
-  return [...new Set([...tags.map((t) => t.type as string), ...resolveCompounds(tags)])].sort();
-};
+  const printedTags = tags.filter((t) => !t.upgrade);
+  const printed = new Set(idsOf(printedTags));
+  const upgrades = (card.upgrades ?? []).map(({ option, name, boxes }) => ({
+    option,
+    name,
+    boxes,
+    level: levelOfBoxes(boxes),
+    tags: idsOf([...printedTags, ...tags.filter((t) => t.upgrade === name)]).filter((id) => !printed.has(id)),
+  }));
+  return { tags: idsOf(tags), upgrades: upgrades.filter((u) => u.tags.length) };
+}
 
 const { codes, originalOf } = await loadPrintings();
-const own = new Map(allTaggedCards.map((c) => [c.code, idsOf(c)]));
-/** Original printing → the tags of the first tagged printing, the original itself if it is tagged. */
-const byOriginal = new Map<string, string[]>();
-for (const [code, ids] of own) {
+const own = new Map(allTaggedCards.map((c) => [c.code, entryOf(c)]));
+/** Original printing → the entry of the first tagged printing, the original itself if it is tagged. */
+const byOriginal = new Map<string, Entry>();
+for (const [code, entry] of own) {
   const original = originalOf(code);
-  if (code === original || !byOriginal.has(original)) byOriginal.set(original, ids);
+  if (code === original || !byOriginal.has(original)) byOriginal.set(original, entry);
 }
-const entries = new Map<string, string[]>();
+const entries = new Map<string, Entry>();
 for (const code of new Set([...codes, ...own.keys()])) {
-  const ids = own.get(code) ?? byOriginal.get(originalOf(code));
-  if (ids) entries.set(code, ids);
+  const entry = own.get(code) ?? byOriginal.get(originalOf(code));
+  if (entry) entries.set(code, entry);
 }
+const byCode = [...entries].sort(([a], [b]) => (a < b ? -1 : 1));
+const lines = (list: [string, unknown][]) =>
+  list.map(([code, value]) => `${JSON.stringify(code)}:${JSON.stringify(value)}`).join(",\n");
 const cardTags =
-  "{\n" +
-  [...entries]
-    .sort(([a], [b]) => (a < b ? -1 : 1))
-    .map(([code, ids]) => `${JSON.stringify(code)}:${JSON.stringify(ids)}`)
-    .join(",\n") +
-  "\n}\n";
+  `{"cards":{\n${lines(byCode.map(([code, { tags }]) => [code, tags]))}\n},"upgrades":{\n` +
+  `${lines(byCode.flatMap(([code, { upgrades }]) => (upgrades.length ? [[code, upgrades] as [string, unknown]] : [])))}\n}}\n`;
 
-const used = new Set([...entries.values()].flat());
+const used = new Set([...entries.values()].flatMap(({ tags }) => tags));
 const sorted = <T>(list: Iterable<[string, T]>) => Object.fromEntries([...list].sort(([a], [b]) => (a < b ? -1 : 1)));
 const vocabulary =
   JSON.stringify(

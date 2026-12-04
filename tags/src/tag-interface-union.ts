@@ -599,6 +599,7 @@ import type {
 } from "./tags/timing/index.js";
 
 import type {
+  TagTraitGainRelic,
   TagTraitSupportAlly,
   TagTraitSupportArmor,
   TagTraitSupportCharm,
@@ -1155,6 +1156,7 @@ export type Tag =
   | TagTimingWhenSearchDeck
   | TagTimingWhenWouldFailTest
   // Trait tags
+  | TagTraitGainRelic
   | TagTraitSupportAlly
   | TagTraitSupportArmor
   | TagTraitSupportCharm

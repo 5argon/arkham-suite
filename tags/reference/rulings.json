@@ -29,7 +29,7 @@
       "FULL-GAME SWEEP (2026-09-26): every card re-read in release order against the compact glossary with `yarn suggest` hints (18 agents, ~103 cards each), judged by \"does this card's tagging lead a player to its functional peers / sidegrades?\". 125 card edits + compound fixes (move-damage into Testless Damage & Health Safety, the Shotguns into Efficient Damage, encounter-offload into Treachery Handling, gain-aloof into Enemy Nerf); every tag and compound got a player-facing description. Report: reference/reports/2026-09-26-descriptions-harness-sweep.md.",
       "Tags now power arkham.life (2026-12-04): reference/acceptance.json lists what a consumer expects of a tag or compound, judged by hand before. `yarn acceptance` must pass; a newer card is free to join. When a list differs, the tag is wrong until the list is shown to be.",
       "ability-* and keyword-* are never written by hand: src/derived.ts reads them off the text when the JSON is compiled. Never add them to a pack file.",
-      "An upgrade a customizable card may buy is not what the card does: text that is only on the upgrade sheet earns no tag (Grizzled's difficulty reduction, The Raven Quill's deck search)."
+      "CUSTOMIZABLE CARDS ARE TAGGED FOR THEIR UPGRADES TOO (maintainer ruling 2026-12-04): what a card can reach through its upgrade sheet earns the tag, with `upgrade` naming the box that gives it (`{ type: TestDifficultyReduce, value: 1, upgrade: \"Nemesis\" }` on Grizzled; Runic Axe's Heirloom is trait-gain-relic, Power Word's Mercy heals). Grizzled in general IS a difficulty reduction card. Who may take it is the consumer's question, answered with the level the boxes make the card: Nemesis is 3 boxes, so level 2, and Zoey, who takes survivor cards at level 0 only, can't. `upgrade` goes on every tag the printed card doesn't already have; a value an upgrade raises is a second tag with the higher value and the upgrade, the printed one stays. ability-*/keyword-* are read off the upgrade texts by themselves. Lint `upgrade-name`."
     ]
   },
   "uses-replenish": {
@@ -381,7 +381,7 @@
   },
   "customizable": {
     "rulings": [
-      "AUTONOMOUS TAG (2026-07-17, TSK ingestion — REVIEW WELCOME): marks the 17 Scarlet Keys customizable cards (upgrade-sheet system). Only base text tagged mechanically. Meta-designation like Myriad — keep for a browsable upgradeable class, or drop."
+      "Marks the customizable cards of The Scarlet Keys (upgrade-sheet system), 2026-07-17. Meta-designation like Myriad, kept for a browsable upgradeable class. Upgrades are tagged since 2026-12-04, see _general."
     ]
   },
   "uses-board-marker": {

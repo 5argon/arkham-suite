@@ -31,6 +31,7 @@ const cards = allTaggedCards.map((c) => ({
   cardType: c.cardType,
   subtype: c.subtype,
   icons: c.icons,
+  upgrades: c.upgrades,
   tags: [
     ...allTagsOf(c),
     ...resolveCompounds(allTagsOf(c)).map((type) => ({ type })),

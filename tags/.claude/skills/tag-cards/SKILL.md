@@ -284,6 +284,11 @@ Cheap high-value checks (write a tiny node script over the JSON):
   `SkillType.{Combat,Agility,Intellect,Willpower}` for skill args; `TimingQualifier.{Before,When,AtIf,
   After}` for `timing`; trait strings like `"Spell"`/`"Monster"`. Match every interface's required
   args exactly.
+- **Customizable cards are tagged for their upgrades too**: the pack entry lists the sheet in
+  `upgrades`. What an upgrade gives beyond the printed card is tagged with `upgrade: "<name>"` (any tag
+  takes it, after its own args; lint `upgrade-name`). A trait it gains is `trait-gain-*`, a value it
+  raises a second tag with the higher value, which stays beside the printed one. Nothing about who may
+  take it: consumers get the level from the boxes.
 - **Weaknesses are never tagged** — signature, bonded or basic. Their pack entry carries
   `subtype: "weakness" | "basicweakness"` (from the card database) and `tags: []`; leave it empty,
   stat-derived tags included (lint `weakness-tagged` is an ERROR). Nobody picks a weakness for what

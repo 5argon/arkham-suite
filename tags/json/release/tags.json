@@ -2383,6 +2383,11 @@
    "group": "timing",
    "description": "Triggers when a skill test would fail, so a last-second boost can still flip it (e.g. Lucky!); once it has failed is Timing/After Fail Skill Test."
   },
+  "trait-gain-relic": {
+   "name": "Trait/Gain Relic",
+   "group": "trait",
+   "description": "Can gain the Relic trait itself, through an upgrade (e.g. Runic Axe)."
+  },
   "trait-support-ally": {
    "name": "Trait/Support Ally",
    "group": "trait",

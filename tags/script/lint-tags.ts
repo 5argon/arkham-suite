@@ -87,6 +87,11 @@ for (const c of corpus) {
     continue;
   }
 
+  // upgrade-name: a tag's `upgrade` names one on the card's upgrade sheet
+  for (const t of c.tags)
+    if (t.upgrade && !c.upgrades?.some((u) => u.name === t.upgrade))
+      report("ERROR", "upgrade-name", c, `${t.type} names the upgrade ${JSON.stringify(t.upgrade)}, which the card doesn't have`);
+
   // dup-identical: two byte-identical tags carry no information (ledger: dedup convention)
   const seen = new Set<string>();
   for (const t of c.tags) {
@@ -121,11 +126,15 @@ for (const c of corpus) {
   if (has(c, typeIs("soak-")) && has(c, (t) => /^cost-(?:free-|reaction-)?(damage|horror)-self$/.test(t.type)))
     report("WARN", "selfharm-soak", c, "both soak-* and a self-harm cost — if text deals to IT/THIS, drop the self-harm tag");
 
-  // margin-rider: 'succeed by N' riders get skill-value-* ONLY
-  if (has(c, typeIs("skill-value-succeed-by")) && has(c, typeIs("skill-test-condition-successful")))
-    report("WARN", "margin-rider", c, "skill-value-succeed-by-* alongside skill-test-condition-successful* (margin-only riders get skill-value only)");
-  if (has(c, typeIs("skill-value-fail-by")) && has(c, typeEq("skill-test-condition-fail")))
-    report("WARN", "margin-rider", c, "skill-value-fail-by-* alongside skill-test-condition-fail");
+  // margin-rider: 'succeed by N' riders get skill-value-* ONLY. The printed text and every upgrade are
+  // clauses of their own, so only tags of the same one count.
+  for (const upgrade of new Set(c.tags.map((t) => t.upgrade))) {
+    const clause = (pred: (t: Tag) => boolean) => has(c, (t) => t.upgrade === upgrade && pred(t));
+    if (clause(typeIs("skill-value-succeed-by")) && clause(typeIs("skill-test-condition-successful")))
+      report("WARN", "margin-rider", c, "skill-value-succeed-by-* alongside skill-test-condition-successful* (margin-only riders get skill-value only)");
+    if (clause(typeIs("skill-value-fail-by")) && clause(typeEq("skill-test-condition-fail")))
+      report("WARN", "margin-rider", c, "skill-value-fail-by-* alongside skill-test-condition-fail");
+  }
 
   // success-variant: one success clause gets ONE of skill-test-condition-successful /
   // -during-an-attack / -during-an-evade — both together is usually the same clause tagged twice
@@ -174,10 +183,11 @@ for (const c of corpus) {
 
   // both-values: same tag type+action with two different numeric values — legit for
   // 'N or M instead' replacements (allowlist those), a bug for equal-increment additives
-  // (collapse to ceiling — Enchanted Blade class)
+  // (collapse to ceiling — Enchanted Blade class). What an upgrade raises a value to stands beside the
+  // printed value.
   const byTypeAction = new Map<string, Set<number>>();
   for (const t of c.tags) {
-    if (typeof t.value !== "number") continue;
+    if (typeof t.value !== "number" || t.upgrade) continue;
     const k = `${t.type}|${t.action ?? ""}`;
     (byTypeAction.get(k) ?? byTypeAction.set(k, new Set()).get(k)!).add(t.value);
   }

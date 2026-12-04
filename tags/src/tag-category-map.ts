@@ -207,6 +207,7 @@ import {
   TagTypeTimingWhen,
 } from "./tags/timing/index.js";
 import {
+  TagTypeTraitGain,
   TagTypeTraitSupport,
 } from "./tags/trait/index.js";
 import {
@@ -276,7 +277,7 @@ const enumsByCategory: Record<string, object[]> = {
   "test-difficulty": [TagTypeTestDifficulty],
   "testless": [TagTypeTestless],
   "timing": [TagTypeTimingAfter, TagTypeTimingDuring, TagTypeTimingForced, TagTypeTimingGame, TagTypeTimingPhaseSequence, TagTypeTimingSkill, TagTypeTimingWhen],
-  "trait": [TagTypeTraitSupport],
+  "trait": [TagTypeTraitGain, TagTypeTraitSupport],
   "uses": [TagTypeUsesAccumulate, TagTypeUsesMarker, TagTypeUsesReplenish, TagTypeUsesSelfPlace, TagTypeUsesStarting, TagTypeUsesSupport],
   "victory": [TagTypeVictory],
 };

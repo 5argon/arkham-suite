@@ -15,6 +15,11 @@ import { TagType } from "./tag-type-union.js";
  */
 export interface TagBase {
   type: TagType;
+  /**
+   * The upgrade of a customizable card that gives it this, by name (one of the card's `upgrades`).
+   * Unset when the card has it as printed.
+   */
+  upgrade?: string;
 }
 
 /**
