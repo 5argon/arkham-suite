@@ -64,7 +64,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
-      { type: TagTypeCluePlace.CluePlaceYourLocation, value: 1 },
+      { type: TagTypeCluePlace.CluePlaceYourLocation, value: 1, fromBank: true },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeRfg.RfgSelf },

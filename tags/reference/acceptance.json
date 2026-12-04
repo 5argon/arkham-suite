@@ -246,6 +246,13 @@
    "anyOf": ["c-self-harm-horror"],
    "note": "Checked against every text that makes you take horror (2026-12-04): a cost, a price in the effect (Scrying, Feed the Mind, Promise of Power, Fickle Fortune) or a chaos token penalty. Not horror on an asset (Protective Gear), nor what only reacts to horror (Jim Culver).",
    "cards": ["01058", "01060", "01065", "01069", "02117", "02154", "02306", "02307", "03236", "03270", "04267", "05114", "07032", "07229", "07273", "09118", "11103", "12062", "12067", "12068", "12082", "12085", "60255", "60279", "60280", "60281", "60282", "60408", "60426", "60431", "60481", "60509"]
+  },
+  {
+   "id": "engage",
+   "for": "Zoey Samaras: Engage Card Usage",
+   "anyOf": ["enemy-engage-effect"],
+   "note": "Checked against every text that engages an enemy (2026-12-04), bold or not (Dakota Garofalo, Taunt). Not what only reacts to engaging (Hunter's Instinct, Stouthearted), which is timing-after-engage-enemy.",
+   "cards": ["02017", "02019", "03106", "03263", "06201", "06234", "07109", "08021", "08028", "09022", "09034", "09068", "10102", "11053", "11110", "60114", "60123", "60130", "60359", "60374", "60466"]
   }
  ]
 }

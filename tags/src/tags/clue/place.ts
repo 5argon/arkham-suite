@@ -16,4 +16,6 @@ interface TagCluePlaceBase extends TagBase {
  */
 export interface TagCluePlaceYourLocation extends TagCluePlaceBase {
   type: TagTypeCluePlace.CluePlaceYourLocation;
+  /** The clue comes from the token bank, not from you (Mysteries Remain). */
+  fromBank?: true;
 }
