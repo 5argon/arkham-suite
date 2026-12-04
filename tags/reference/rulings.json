@@ -892,5 +892,10 @@
     "rulings": [
       "READ OFF THE TEXT since 2026-12-04, like ability-* and keyword-* (src/derived.ts, also from upgrade texts): every bold Fight/Evade/Investigate/Parley/Engage/Move/Resign of an ability (\"<b>Fight.</b>\", \"<b>Fight/Evade.</b>\", \"<b>Engage. Fight.</b>\", \"<b>Investigate</b> (your location)\"), not a mention (\"a <b>Fight</b> action\"). Lint `derived-written` refuses a hand-written copy. Write one only for an ability that performs the action without the bold word (Doppelgänger's evasion attempt). An investigator's ability gets none; one that has you take the action is action-take-immediate{action} (Ursula Downs, Daniela Reyes)."
     ]
+  },
+  "timing-after-place-clue": {
+    "rulings": [
+      "Added 2026-12-04 for parallel Rex Murphy's clue-dropping widget: a payoff for placing your clues on your location (Research Notes) or spending them (Press Pass). Placing a clue as a cost or an effect stays cost-*-spend-clue / clue-place-your-location."
+    ]
   }
 }

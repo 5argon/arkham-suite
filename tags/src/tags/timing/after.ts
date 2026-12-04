@@ -11,6 +11,7 @@ export enum TagTypeTimingAfter {
   TimingAfterPlayCardOfTrait = "timing-after-play-card-of-trait",
   TimingAfterHealHorror = "timing-after-heal-horror",
   TimingAfterDiscoverClue = "timing-after-discover-clue",
+  TimingAfterPlaceClue = "timing-after-place-clue",
   TimingAfterDrawCard = "timing-after-draw-card",
   TimingAfterSealCancelIgnoreToken = "timing-after-seal-cancel-ignore-token",
 }
@@ -79,6 +80,15 @@ export interface TagTimingAfterHealHorror extends TagTimingAfterBase {
  */
 export interface TagTimingAfterDiscoverClue extends TagTimingAfterBase {
   type: TagTypeTimingAfter.TimingAfterDiscoverClue;
+}
+
+/**
+ * Reaction window after your clues are PLACED on your location, or spent (Research Notes, Press Pass):
+ * a payoff for the clue-dropping cards (clue-place-your-location, cost-*-spend-clue), not discovery,
+ * which is timing-after-discover-clue.
+ */
+export interface TagTimingAfterPlaceClue extends TagTimingAfterBase {
+  type: TagTypeTimingAfter.TimingAfterPlaceClue;
 }
 
 /**
