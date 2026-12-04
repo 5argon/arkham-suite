@@ -11,6 +11,7 @@ import {
 	cardFields,
 	compileBuildQl,
 	fieldName,
+	readDetail,
 	tokenizeBuildQl,
 	type BuildQlError,
 	type BuildQlTag,
@@ -38,8 +39,8 @@ export function cardTagValue(type: string, details: Record<string, unknown> = {}
 	return asked.length ? `${type}{${asked.map(([k, v]) => `${k}:${v}`).join(',')}}` : type;
 }
 
-/** A `card_tag` value read for a chip: the tag's id and name, and the details it asks, with `≠` on
- *  those it asks to differ. */
+/** A `card_tag` value read for a chip: the tag's id and name, and the details it asks, with `≠`, `≥`
+ *  and the like on those not asked to be equal. */
 export function readCardTag(value: string): {
 	id: string;
 	name: string;
@@ -48,11 +49,12 @@ export function readCardTag(value: string): {
 } {
 	const [, id = '', inBraces = ''] = /^([^{]*)(?:\{(.*)\})?$/.exec(value.trim()) ?? [];
 	const compound = id.startsWith(COMPOUND_PREFIX);
+	const signs = { '=': '', '!': '≠ ', '>=': '≥ ', '<=': '≤ ', '>': '> ', '<': '< ' };
 	const details = inBraces
 		.split(',')
-		.map((pair) => pair.split(':').map((s) => s.trim()))
-		.filter(([key]) => key)
-		.map(([key, v = '']) => ({ key, value: v.startsWith('!') ? `≠ ${v.slice(1)}` : v }));
+		.map(readDetail)
+		.filter((d) => d.key)
+		.map((d) => ({ key: d.key, value: `${signs[d.comparison]}${d.value}` }));
 	return {
 		id,
 		name: compound ? compoundTagName(id as CompoundTagType) : tagName(id as TagType),
