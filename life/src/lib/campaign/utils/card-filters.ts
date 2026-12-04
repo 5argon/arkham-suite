@@ -167,19 +167,15 @@ export const healsHorror = hasTag(
 export const healsAny = anyOf(healsDamage, healsHorror);
 
 /** Rewarded after an enemy is evaded (Pickpocketing), any way or by a successful evasion. */
-export const isEvadePayoff = hasTag('timing-after-evade-enemy');
+export const isEvadePayoff = hasTag('timing-after-evade-enemy', 'timing-after-successfully-evade-enemy');
 
 /** Rewarded after any evade, an automatic one too, as another test's ST.7 result (Pickpocketing,
  *  Dirty Fighting, Covert Ops). */
-export const isAnyEvadePayoff = hasTagWhere('timing-after-evade-enemy', {
-	successful: { not: true }
-});
+export const isAnyEvadePayoff = hasTag('timing-after-evade-enemy');
 
 /** Rewarded only after a successful evasion attempt, at ST.6 (Sticky Fingers, Belly of the Beast); an
  *  automatic evade is no successful one. */
-export const isSuccessfulEvadePayoff = hasTagWhere('timing-after-evade-enemy', {
-	successful: true
-});
+export const isSuccessfulEvadePayoff = hasTag('timing-after-successfully-evade-enemy');
 
 /** Evades: a bold Evade, or taking an evade action without one (Grappling Hook, Discipline). */
 export const performsEvade = anyOf(
@@ -237,6 +233,7 @@ const notOnOtherTest = lacksTag(
 	'skill-test-condition-successful-during-an-attack',
 	'skill-test-condition-successful-during-an-evade',
 	'timing-after-evade-enemy',
+	'timing-after-successfully-evade-enemy',
 	'damage-plus',
 	'test-initiate-agility',
 	'test-initiate-combat',
@@ -336,11 +333,12 @@ export const forcesElderSign = anyOf(
 /** An asset, ally or not, with 2 or more health or 2 or more sanity (Bulletproof Vest, Key of Ys). */
 export const isToughAsset = allOf(ofCardType(CardType.Asset), anyOf(hasHealth(2), hasSanity(2)));
 
-/** Keeps you from being defeated: stops an attack (Dodge, Counterattack), or cancels damage or horror
- *  (Perseverance, "I've had worse…"). Not healing, which undoes them, nor tanking, which brings others'
- *  attacks and damage onto you even when it cancels some ("Get behind me!"). */
+/** Keeps you from being defeated: stops an attack (Dodge, Counterattack), or cancels or ignores damage
+ *  or horror (Perseverance, "I've had worse…", Deny Existence). Not healing, which undoes them, nor
+ *  tanking, which brings others' attacks and damage onto you even when it cancels some ("Get behind
+ *  me!"). */
 export const preventsDefeat = allOf(
-	hasTag('c-attack-mitigation', 'cancel-damage', 'cancel-horror'),
+	hasTag('c-attack-mitigation', 'cancel-damage', 'cancel-horror', 'ignore-damage', 'ignore-horror'),
 	lacksTag('c-protector-tank')
 );
 
@@ -388,6 +386,24 @@ export const isSpellAssetForAction = spellForAction(CardType.Asset);
 
 /** A Spell card an extra action for Spells can go to; not a skill, which is committed. */
 export const usesSpellAction = anyOf(isSpellEventForAction, isSpellAssetForAction);
+
+/** An asset that can take damage or horror: with health or sanity. */
+export const isSoakAsset = allOf(ofCardType(CardType.Asset), anyOf(hasHealth(1), hasSanity(1)));
+
+/** An asset whose health and sanity add up to 4 or more, a missing one counting 0 (Guard Dog's 3 and
+ *  1, Bulletproof Vest's 4). On arkham.build a missing number makes the sum missing, so the query asks
+ *  each case. */
+export const soaksFourOrMore = allOf(
+	ofCardType(CardType.Asset),
+	queried(
+		(c) => (c.health ?? 0) + (c.sanity ?? 0) >= 4,
+		'hp + sa >= 4 | hp = null & sa >= 4 | sa = null & hp >= 4'
+	)
+);
+
+/** Does something of its own when a card is defeated (Rookie Cop, Bodyguard, Decorated Skull after an
+ *  Ally asset). Not one that exiles itself on defeat (Leather Coat). */
+export const paysOffDefeat = allOf(hasTag('timing-when-defeated'), lacksTag('exile-self'));
 
 /** Can add exactly 2 curse tokens to the chaos bag: it adds 2 (Deep Knowledge), or as many as you choose
  *  up to 2 or more (Ríastrad's "up to 3"), or any number you choose (Rite of Equilibrium's X). */

@@ -18,6 +18,8 @@ import {
 	isTestless,
 	isStatFreeSupport,
 	usesSpellAction,
+	soaksFourOrMore,
+	paysOffDefeat,
 	forcesElderSign,
 	findsElderSign,
 	isToughAsset,
@@ -190,6 +192,19 @@ describe('card tags', () => {
 		expect(usesSpellAction(named('Shrivelling'))).toBe(true);
 		expect(usesSpellAction(named('Ward of Protection'))).toBe(false);
 		expect(usesSpellAction(named('Seal of the Elder Sign'))).toBe(false);
+		// Health and sanity adding up to 4, a missing one counting 0.
+		for (const name of ['Guard Dog', 'Bulletproof Vest', 'Beat Cop']) {
+			expect(soaksFourOrMore(named(name)), name).toBe(true);
+		}
+		expect(soaksFourOrMore(named('Leather Coat'))).toBe(false);
+		// Something of its own when defeated; not exiling itself.
+		for (const name of ['Bodyguard', 'Brother Xavier', 'Decorated Skull']) {
+			expect(paysOffDefeat(named(name)), name).toBe(true);
+		}
+		// The Rookie Cop with "When Rookie Cop is defeated" (another card shares the name).
+		expect(paysOffDefeat(getAllCards().find((c) => c.code === '60157')!)).toBe(true);
+		expect(paysOffDefeat(named('Leather Coat'))).toBe(false);
+		expect(paysOffDefeat(named('Key of Ys'))).toBe(false);
 		// An automatic evade as a test's result, not one with no test.
 		for (const name of ['Polished Cane', 'Breaking and Entering', 'Stunning Blow', 'Cheap Shot']) {
 			expect(hasTag('c-evade-consequence')(named(name)), name).toBe(true);

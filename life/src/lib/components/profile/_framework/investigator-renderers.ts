@@ -27,7 +27,6 @@ import {
 	eventWithAction,
 	hasAction,
 	hasHealth,
-	hasSanity,
 	hasTrait,
 	hasWildIcon,
 	addsTwoCurses,
@@ -42,6 +41,9 @@ import {
 	isSkillCard,
 	isSpellEventForAction,
 	isSpellAssetForAction,
+	isSoakAsset,
+	soaksFourOrMore,
+	paysOffDefeat,
 	forcesElderSign,
 	findsElderSign,
 	isToughAsset,
@@ -372,11 +374,6 @@ const isAsset = ofCardType(CardType.Asset);
 const isEvent = ofCardType(CardType.Event);
 const isSkill = ofCardType(CardType.Skill);
 /** An asset to soak damage or horror. */
-const isSoakAsset: CardFilter = queried(
-	(card) => isAsset(card) && (hasHealth(1)(card) || hasSanity(1)(card)),
-	`${isAsset.buildQl} & (${hasHealth(1).buildQl} | ${hasSanity(1).buildQl})`
-);
-
 /** Cards of a class or more, of these levels. */
 const classLevels = (min: number, max: number): CardFilter =>
 	allOf(isOfClass, levelBetween(min, max));
@@ -427,7 +424,9 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	mateoTokenManipulation: frontCards('regular', findsElderSign),
 	mateoBless: frontCards('parallel', hasTag('c-bless')),
 	allyUsage: backGrid('regular', typeWithTrait(CardType.Asset, 'ally')),
-	tommySoakAssets: backGrid('regular', isSoakAsset),
+	tommySoakNonAllies: backGrid('regular', allOf(isSoakAsset, lacksTrait('ally'))),
+	tommyBigSoak: backGrid('regular', soaksFourOrMore),
+	tommyDefeatPayoff: backGrid('regular', paysOffDefeat),
 	evadeActionUsage: backGrid('regular', performsEvade),
 	evadePayoffUsage: backGrid('regular', isAnyEvadePayoff),
 	successfulEvadePayoffUsage: backGrid('regular', isSuccessfulEvadePayoff),

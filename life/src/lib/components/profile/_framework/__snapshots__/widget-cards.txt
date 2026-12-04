@@ -1933,7 +1933,7 @@ rule: ct == "c-precision"
 ## evadePayoffCards (15)
 title: Evade Payoff Card Usage
 why: Cards that reward evading an enemy (Pickpocketing).
-rule: ct == "timing-after-evade-enemy"
+rule: ct ?? ["timing-after-evade-enemy", "timing-after-successfully-evade-enemy"]
 01546 Pickpocketing
 01583 Close Call
 03195 Pickpocketing
@@ -7017,7 +7017,7 @@ title: Investigation Succeed By Card Usage
 why: His ability rewards succeeding an investigation by 2 or more: Succeed By cards an investigation can use, on an investigation or general. Not ones only on a Fight, Evade or Parley (Switchblade), nor skills without an intellect or wild icon (Overpower).
 ability: [reaction] After you succeed at a skill test by 2 or more while investigating: Discover 1 clue at your location. / [elder_sign] effect: +2. You may instead choose to automatically fail this skill test to draw 3 cards.
 parallel ability: [reaction] When you would either place 1 of your clues on your location, or add 2 [curse] tokens to the chaos bag: Do the other instead. (This can still satisfy the cost of an ability.) / [elder_sign] effect: +2 for each [curse] token revealed during this test. Draw 1 card for each [curse] token revealed during this test.
-rule: ia = "02002" & ct == "c-succeed-by" & (ct == "action-bold-investigate" | ct !?? ["action-bold-fight", "action-bold-evade", "action-bold-parley", "skill-test-condition-successful-during-an-attack", "skill-test-condition-successful-during-an-evade", "timing-after-evade-enemy", "damage-plus", "test-initiate-agility", "test-initiate-combat", "test-initiate-intellect", "test-initiate-willpower"]) & (t !== "skill" | int >= 1 | wd >= 1)
+rule: ia = "02002" & ct == "c-succeed-by" & (ct == "action-bold-investigate" | ct !?? ["action-bold-fight", "action-bold-evade", "action-bold-parley", "skill-test-condition-successful-during-an-attack", "skill-test-condition-successful-during-an-evade", "timing-after-evade-enemy", "timing-after-successfully-evade-enemy", "damage-plus", "test-initiate-agility", "test-initiate-combat", "test-initiate-intellect", "test-initiate-willpower"]) & (t !== "skill" | int >= 1 | wd >= 1)
 01553 Opportunist
 01573 Scavenging
 02150 Deduction
@@ -8282,6 +8282,62 @@ rule: ia = "09018" & t == "asset" & tr == "ally"
 60556 Hunting Dog
 73059 Aziza Steer
 
+## allyUsage · 06001 Tommy Muldoon (50)
+title: Ally Asset Usage
+why: Allies, which these investigators build around.
+ability: [reaction] When an asset you control is defeated: Gain X resources, where X is the total amount of damage and horror on that asset. Shuffle that asset into your deck. / [elder_sign] effect: +2. You may move up to 2 damage and/or horror from Tommy Muldoon to an asset you control, or vice versa.
+rule: ia = "06001" & t == "asset" & tr == "ally"
+01518 Beat Cop
+01521 Guard Dog
+01528 Beat Cop
+01576 Stray Cat
+01582 Aquinnah
+02033 Peter Sylvestre
+02035 Peter Sylvestre
+02106 Brother Xavier
+02310 The Red-Gloved Man
+03198 Madame Labranche
+04018 Venturer
+04035 Yaotl
+05151 Alice Luxley
+05236 Guiding Spirit
+05274 Agency Backup
+05283 Anna Kaslow
+06030 Miss Doyle
+06118 Jessica Hyde
+06155 Tetsuo Mori
+06285 The Black Cat
+07262 Nephthys
+08083 Medical Student
+08086 Michael Leigh
+08091 Nkosi Mabati
+08104 Professor William Webb
+08106 Professor William Webb
+08127 Sled Dog
+09033 Field Agent
+09034 Guard Dog
+09038 Girish Kadakia
+09114 Katja Eastbank
+10119 "Devil"
+11027 Alice Luxley
+11083 Lawrence Carlisle
+12016 Bodyguard
+12018 Logan Hastings
+12027 Bodyguard
+12072 Aleksey Saburov
+14002 Knight of Celephaïs
+60107 Grete Wagner
+60128 Grete Wagner
+60156 Police Dog
+60157 Rookie Cop
+60170 Police Dog
+60177 Detective Sherman
+60508 Granny Orne
+60509 Mysterious Raven
+60555 Daniel Jameson
+60556 Hunting Dog
+73059 Aziza Steer
+
 ## leoValueAllies · 04001 Leo Anderson (8)
 title: Value Ally Usage
 why: He plays an Ally each turn for 1 less: allies whose health and sanity together are at least twice their printed cost (Guard Dog's 6 for 3), a missing one counting 0.
@@ -8510,7 +8566,7 @@ rule: ia = "04005" & t == "asset" & (hp >= 2 | sa >= 2)
 title: Defeat Prevention Card Usage
 why: Near defeat, what keeps him alive: stopping an attack or cancelling damage or horror (Perseverance). Not healing, which undoes his plan, nor tanking, which brings attacks onto him even when it cancels some ("Get behind me!").
 ability: You get +1 [willpower] and +1 [intellect] for each horror on you. / You get +1 [combat] and +1 [agility] for each damage on you. / [elder_sign] effect: +0. You may either heal 1 damage or horror, or take 1 direct damage or direct horror.
-rule: ia = "04005" & ct ?? ["c-attack-mitigation", "cancel-damage", "cancel-horror"] & ct !== "c-protector-tank"
+rule: ia = "04005" & ct ?? ["c-attack-mitigation", "cancel-damage", "cancel-horror", "ignore-damage", "ignore-horror"] & ct !== "c-protector-tank"
 01582 Aquinnah
 01691 Aquinnah
 03157 Devil's Luck
@@ -8969,55 +9025,80 @@ rule: ia = "06002" & ct == "deck-search-encounter"
 12051 Paint the Town Red
 60567 Stalk Prey
 
-## tommySoakAssets · 06001 Tommy Muldoon (86)
-title: Health / Sanity Asset Usage
-why: His ability pays off an asset defeated while soaking: assets with health or sanity.
+## tommySoakNonAllies · 06001 Tommy Muldoon (36)
+title: Non-Ally Health / Sanity Asset Usage
+why: When an asset of his is defeated he gains a resource for each damage and horror on it and shuffles it back: assets other than allies with health or sanity (Bulletproof Vest, Leather Coat).
 ability: [reaction] When an asset you control is defeated: Gain X resources, where X is the total amount of damage and horror on that asset. Shuffle that asset into your deck. / [elder_sign] effect: +2. You may move up to 2 damage and/or horror from Tommy Muldoon to an asset you control, or vice versa.
-rule: ia = "06001" & t == "asset" & (hp >= 1 | sa >= 1)
-01518 Beat Cop
-01521 Guard Dog
-01528 Beat Cop
+rule: ia = "06001" & t == "asset" & (hp >= 1 | sa >= 1) & tr !== "ally"
 01572 Leather Coat
-01576 Stray Cat
-01582 Aquinnah
 01594 Bulletproof Vest
 01595 Elder Sign Amulet
-02033 Peter Sylvestre
-02035 Peter Sylvestre
-02106 Brother Xavier
 02147 Bandolier
 02272 Fine Clothes
-02310 The Red-Gloved Man
 03021 True Grit
 03107 Combat Training
 03114 Cherished Keepsake
 03115 Plucky
+03305 Armor of Ardennes
+03315 Key of Ys
+04203 Trench Coat
+05109 Something Worth Fighting For
+06323 Spiritual Resolve
+07220 Holy Rosary
+08027 Combat Training
+08095 Protective Gear
+08126 Heavy Furs
+09021 Hunter's Armor
+09024 Obsidian Bracelet
+09037 Martyr's Vambrace
+09103 Improvised Shield
+10019 Ancestral Token
+10121 Hunting Jacket
+11085 Profane Idol
+11112 Sound Support
+11113 Trench Armor
+12021 Resilience
+12075 Jumpsuit
+12087 Fedora
+51001 Bandolier
+60106 Flesh Ward
+60159 Protective Vest
+60181 Protective Vest
+60520 Cherished Keepsake
+60521 Leather Coat
+
+## tommyBigSoak · 06001 Tommy Muldoon (51)
+title: 4+ Health and Sanity Asset Usage
+why: The more it soaked, the more he gains when it is defeated: assets, allies too, whose health and sanity add up to 4 or more (Guard Dog, Bulletproof Vest), a missing one counting 0.
+ability: [reaction] When an asset you control is defeated: Gain X resources, where X is the total amount of damage and horror on that asset. Shuffle that asset into your deck. / [elder_sign] effect: +2. You may move up to 2 damage and/or horror from Tommy Muldoon to an asset you control, or vice versa.
+rule: ia = "06001" & t == "asset" & (hp + sa >= 4 | hp = null & sa >= 4 | sa = null & hp >= 4)
+01518 Beat Cop
+01521 Guard Dog
+01528 Beat Cop
+01582 Aquinnah
+01594 Bulletproof Vest
+01595 Elder Sign Amulet
+02035 Peter Sylvestre
+02106 Brother Xavier
+02310 The Red-Gloved Man
 03198 Madame Labranche
 03305 Armor of Ardennes
 03315 Key of Ys
 04018 Venturer
 04035 Yaotl
-04203 Trench Coat
-05109 Something Worth Fighting For
 05151 Alice Luxley
-05236 Guiding Spirit
 05274 Agency Backup
-05283 Anna Kaslow
 06030 Miss Doyle
 06118 Jessica Hyde
 06155 Tetsuo Mori
 06285 The Black Cat
 06323 Spiritual Resolve
-07220 Holy Rosary
 07262 Nephthys
 08027 Combat Training
-08083 Medical Student
 08086 Michael Leigh
 08091 Nkosi Mabati
 08095 Protective Gear
-08104 Professor William Webb
 08106 Professor William Webb
-08126 Heavy Furs
 08127 Sled Dog
 09021 Hunter's Armor
 09024 Obsidian Bracelet
@@ -9025,41 +9106,39 @@ rule: ia = "06001" & t == "asset" & (hp >= 1 | sa >= 1)
 09034 Guard Dog
 09037 Martyr's Vambrace
 09038 Girish Kadakia
-09103 Improvised Shield
 09114 Katja Eastbank
-10019 Ancestral Token
-10119 "Devil"
 10121 Hunting Jacket
 11027 Alice Luxley
-11083 Lawrence Carlisle
-11085 Profane Idol
 11112 Sound Support
-11113 Trench Armor
-12016 Bodyguard
-12018 Logan Hastings
 12021 Resilience
 12027 Bodyguard
 12072 Aleksey Saburov
-12075 Jumpsuit
-12087 Fedora
 14002 Knight of Celephaïs
-51001 Bandolier
-60106 Flesh Ward
 60107 Grete Wagner
 60128 Grete Wagner
-60156 Police Dog
 60157 Rookie Cop
-60159 Protective Vest
-60170 Police Dog
 60177 Detective Sherman
-60181 Protective Vest
 60508 Granny Orne
-60509 Mysterious Raven
 60520 Cherished Keepsake
 60521 Leather Coat
 60555 Daniel Jameson
-60556 Hunting Dog
 73059 Aziza Steer
+
+## tommyDefeatPayoff · 06001 Tommy Muldoon (10)
+title: Defeat Payoff Card Usage
+why: When an asset of his is defeated he gains a resource for each damage and horror on it and shuffles it back: cards that do something of their own when an asset is defeated (Rookie Cop's clue, Bodyguard's damage, Brother Xavier, Decorated Skull), so a defeat pays twice. Not one that exiles itself on defeat (Leather Coat, Cherished Keepsake), which leaves the game instead of coming back.
+ability: [reaction] When an asset you control is defeated: Gain X resources, where X is the total amount of damage and horror on that asset. Shuffle that asset into your deck. / [elder_sign] effect: +2. You may move up to 2 damage and/or horror from Tommy Muldoon to an asset you control, or vice versa.
+rule: ia = "06001" & ct == "timing-when-defeated" & ct !== "exile-self"
+02106 Brother Xavier
+06155 Tetsuo Mori
+09103 Improvised Shield
+10119 "Devil"
+10121 Hunting Jacket
+11085 Profane Idol
+12016 Bodyguard
+12027 Bodyguard
+14002 Knight of Celephaïs
+60157 Rookie Cop
 
 ## kateScienceAssets · 10004 Kate Winthrop (32)
 title: Science Asset Usage
@@ -9257,7 +9336,7 @@ rule: ia = "12007" & (text ?? ["<b>evade", "/evade"] | ct == "action-take-immedi
 title: Evade Payoff Card Usage
 why: Cards rewarding any evade, an automatic one in another test's ST.7 too (Pickpocketing, Dirty Fighting, Close Call), so the evade consequence cards set them off as well.
 ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +1 for each exhausted enemy in play. If you succeed by 2 or more, you may discover 1 clue at your location.
-rule: ia = "04003" & ct == "timing-after-evade-enemy{successful:!true}"
+rule: ia = "04003" & ct == "timing-after-evade-enemy"
 01546 Pickpocketing
 03195 Pickpocketing
 07305 .25 Automatic
@@ -9269,7 +9348,7 @@ rule: ia = "04003" & ct == "timing-after-evade-enemy{successful:!true}"
 title: Evade Payoff Card Usage
 why: Cards rewarding any evade, an automatic one in another test's ST.7 too (Pickpocketing, Dirty Fighting, Close Call), so the evade consequence cards set them off as well.
 ability: [reaction] After you evade an enemy: Either deal 1 damage to that enemy, or move to a connecting location. (Limit once per round.) / [elder_sign] effect: +2. Until the end of the round, ignore the limit on the above [reaction] ability.
-rule: ia = "05005" & ct == "timing-after-evade-enemy{successful:!true}"
+rule: ia = "05005" & ct == "timing-after-evade-enemy"
 01583 Close Call
 09073 Dirty Fighting
 
@@ -9277,7 +9356,7 @@ rule: ia = "05005" & ct == "timing-after-evade-enemy{successful:!true}"
 title: Evade Payoff Card Usage
 why: Cards rewarding any evade, an automatic one in another test's ST.7 too (Pickpocketing, Dirty Fighting, Close Call), so the evade consequence cards set them off as well.
 ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +0. After this test resolves, you may disengage from each enemy and move to a connecting location.
-rule: ia = "12007" & ct == "timing-after-evade-enemy{successful:!true}"
+rule: ia = "12007" & ct == "timing-after-evade-enemy"
 01546 Pickpocketing
 03195 Pickpocketing
 07305 .25 Automatic
@@ -9289,7 +9368,7 @@ rule: ia = "12007" & ct == "timing-after-evade-enemy{successful:!true}"
 title: Successful Evade Payoff Card Usage
 why: Cards rewarding a successful evasion attempt, at ST.6 (Sticky Fingers, Belly of the Beast, Right Under Their Noses). An automatic evade is no successful one, so only their evade actions set these off.
 ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +1 for each exhausted enemy in play. If you succeed by 2 or more, you may discover 1 clue at your location.
-rule: ia = "04003" & ct == "timing-after-evade-enemy{successful:true}"
+rule: ia = "04003" & ct == "timing-after-successfully-evade-enemy"
 05160 Belly of the Beast
 09067 "I'll take that!"
 10042 Microscope
@@ -9302,7 +9381,7 @@ rule: ia = "04003" & ct == "timing-after-evade-enemy{successful:true}"
 title: Successful Evade Payoff Card Usage
 why: Cards rewarding a successful evasion attempt, at ST.6 (Sticky Fingers, Belly of the Beast, Right Under Their Noses). An automatic evade is no successful one, so only their evade actions set these off.
 ability: [reaction] After you evade an enemy: Either deal 1 damage to that enemy, or move to a connecting location. (Limit once per round.) / [elder_sign] effect: +2. Until the end of the round, ignore the limit on the above [reaction] ability.
-rule: ia = "05005" & ct == "timing-after-evade-enemy{successful:true}"
+rule: ia = "05005" & ct == "timing-after-successfully-evade-enemy"
 05160 Belly of the Beast
 09067 "I'll take that!"
 60368 Right Under Their Noses
@@ -9312,7 +9391,7 @@ rule: ia = "05005" & ct == "timing-after-evade-enemy{successful:true}"
 title: Successful Evade Payoff Card Usage
 why: Cards rewarding a successful evasion attempt, at ST.6 (Sticky Fingers, Belly of the Beast, Right Under Their Noses). An automatic evade is no successful one, so only their evade actions set these off.
 ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +0. After this test resolves, you may disengage from each enemy and move to a connecting location.
-rule: ia = "12007" & ct == "timing-after-evade-enemy{successful:true}"
+rule: ia = "12007" & ct == "timing-after-successfully-evade-enemy"
 09067 "I'll take that!"
 10042 Microscope
 12048 Sticky Fingers

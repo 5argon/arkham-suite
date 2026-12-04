@@ -524,9 +524,9 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
-	// William Yorick, Leo Anderson, Charlie Kane
+	// William Yorick, Leo Anderson, Charlie Kane, Tommy Muldoon
 	investigatorWidgets(
-		['03005', '04001', '09018'],
+		['03005', '04001', '09018', '06001'],
 		[
 			{
 				id: 'allyUsage',
@@ -735,10 +735,24 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 		['06001'],
 		[
 			{
-				id: 'tommySoakAssets',
+				id: 'tommySoakNonAllies',
+				slug: 'non-ally-health-sanity-asset-usage',
+				label: m.framework_label_soak_non_allies,
+				why: 'When an asset of his is defeated he gains a resource for each damage and horror on it and shuffles it back: assets other than allies with health or sanity (Bulletproof Vest, Leather Coat).',
+				fullWidth: true
+			},
+			{
+				id: 'tommyBigSoak',
 				slug: 'health-sanity-asset-usage',
-				label: m.framework_label_health_sanity_assets,
-				why: 'His ability pays off an asset defeated while soaking: assets with health or sanity.',
+				label: m.framework_label_big_soak_assets,
+				why: 'The more it soaked, the more he gains when it is defeated: assets, allies too, whose health and sanity add up to 4 or more (Guard Dog, Bulletproof Vest), a missing one counting 0.',
+				fullWidth: true
+			},
+			{
+				id: 'tommyDefeatPayoff',
+				slug: 'defeat-payoff-card-usage',
+				label: m.framework_label_defeat_payoff,
+				why: "When an asset of his is defeated he gains a resource for each damage and horror on it and shuffles it back: cards that do something of their own when an asset is defeated (Rookie Cop's clue, Bodyguard's damage, Brother Xavier, Decorated Skull), so a defeat pays twice. Not one that exiles itself on defeat (Leather Coat, Cherished Keepsake), which leaves the game instead of coming back.",
 				fullWidth: true
 			}
 		]
