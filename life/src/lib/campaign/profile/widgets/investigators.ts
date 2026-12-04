@@ -90,7 +90,7 @@ export const PARALLEL_BACK_SPLASHES: {
 /** A trait a card back lets cards in by. */
 export interface TraitAccess {
 	id: string;
-	/** `seal` for the cards that seal chaos tokens. */
+	/** `seal` for the cards with "seal". */
 	trait: string;
 	investigators: CardCode[];
 	/** Those of them the trait is nothing but access to: their ability doesn't name it, so a card of

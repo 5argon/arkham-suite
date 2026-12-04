@@ -179,6 +179,9 @@ const backGrid = (
 /** A card of a class or more; anyone can take a neutral one. */
 const isOfClass = (card: Card): boolean => !cardClasses(card).includes('neutral');
 
+/** A card with "seal", as a deckbuilding option asks: one that only works with sealed tokens too. */
+const saysSeal = (card: Card): boolean => !!card.tags?.includes('se');
+
 /** The owned cards of a trait that a back lets in. Where the trait is access only, not the neutral ones
  *  or those of the investigator's class, and where it is parallel only, not those the regular back
  *  takes. */
@@ -186,7 +189,7 @@ const traitGrid = (
 	back: CardBack,
 	{ trait, accessOnly, parallelOnly, eitherBack }: TraitAccess
 ): WidgetRenderer => {
-	const ofTrait = trait === 'seal' ? hasTag('c-seal') : hasTrait(trait);
+	const ofTrait = trait === 'seal' ? saysSeal : hasTrait(trait);
 	const ofOtherClass = (card: Card, investigator: CardCode) =>
 		isOfClass(card) && !cardClasses(card).includes(investigatorClass(investigator));
 	return backGrid(

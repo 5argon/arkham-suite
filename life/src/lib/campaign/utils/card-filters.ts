@@ -427,7 +427,7 @@ let _xpCards: SpotlightCard[] | null = null;
 export function xpCards(): SpotlightCard[] {
 	return (_xpCards ??= spotlightsByCode(
 		canonPlayerCards()
-			.filter(hasTag('c-experience'))
+			.filter(hasTag('c-deck-progression'))
 			.map((c) => c.code)
 			.sort()
 	));
