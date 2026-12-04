@@ -617,14 +617,32 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
-	// Carolyn Fern
+	// Carolyn Fern, both chapters: their abilities answer healing horror
 	investigatorWidgets(
-		['05001'],
+		['05001', '60251'],
 		[
 			{
 				id: 'healsHorror',
 				slug: 'heals-horror-card-usage',
 				label: m.framework_label_heals_horror,
+				fullWidth: true
+			},
+			{
+				id: 'healHorrorPayoff',
+				slug: 'horror-healing-payoff-card-usage',
+				label: m.framework_label_heal_horror_payoff,
+				fullWidth: true
+			}
+		]
+	),
+	// Vincent Lee: his ability answers healing damage
+	investigatorWidgets(
+		['09004'],
+		[
+			{
+				id: 'healDamagePayoff',
+				slug: 'damage-healing-payoff-card-usage',
+				label: m.framework_label_heal_damage_payoff,
 				fullWidth: true
 			}
 		]
