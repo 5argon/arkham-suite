@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { BasicAction, type Card } from '@5argon/arkham-kohaku';
 import cardTags from '$lib/data/card-tags.json';
+import { getAllCards } from '$lib/card-data';
 import { canonPlayerCards } from '$lib/campaign/decks/card-identity';
 import { INVESTIGATOR_RENDERERS } from '$lib/components/profile/_framework/investigator-renderers';
 import { SHARED_RENDERERS } from '$lib/components/profile/_framework/shared-renderers';
 import { anyForm, cardForms } from './card-forms';
 import {
+	addsTwoCurses,
+	placesOwnClue,
 	eventWithAction,
 	hasAction,
 	healsDamage,
@@ -51,6 +54,17 @@ describe('card tags', () => {
 		expect(forms.every(hasAction(BasicAction.Fight))).toBe(true);
 	});
 
+	it('read the details of a tag', () => {
+		const named = (name: string) => getAllCards().find((c) => c.name === name)!;
+		expect(addsTwoCurses(named('Deep Knowledge'))).toBe(true);
+		expect(addsTwoCurses(named('Tempt Fate'))).toBe(false);
+		expect(placesOwnClue(named('Forewarned'))).toBe(true);
+		expect(placesOwnClue(named('Quick Study'))).toBe(true);
+		// From the token bank, and up to 3 at once.
+		expect(placesOwnClue(named('Mysteries Remain'))).toBe(false);
+		expect(placesOwnClue(named('Captivating Discovery'))).toBe(false);
+	});
+
 	it('needs nothing of the card text', () => {
 		const filters = [
 			hasAction(BasicAction.Fight),
@@ -59,6 +73,8 @@ describe('card tags', () => {
 			healsDamage,
 			healsHorror,
 			isFastEvent,
+			addsTwoCurses,
+			placesOwnClue,
 			isResourceTalent,
 			isTarot
 		];

@@ -30,7 +30,9 @@ import {
 	hasSanity,
 	hasTrait,
 	hasWildIcon,
+	addsTwoCurses,
 	isEvadePayoff,
+	placesOwnClue,
 	isNotFast,
 	lacksTrait,
 	ofCardType,
@@ -255,13 +257,10 @@ const traitGrid = (
 	);
 };
 
-/** The events of a trait an investigator's parallel front does something with: those either back takes,
- *  lit by the decks with that front. */
-const parallelFrontEvents = (trait: string, pred?: CardFilter): WidgetRenderer => {
-	const filter = pred
-		? allOf(typeWithTrait(CardType.Event, trait), pred)
-		: typeWithTrait(CardType.Event, trait);
-	return ofParallel({
+/** The cards an investigator's parallel front does something with: those either back takes that meet
+ *  `filter`, lit by the decks with that front. */
+const parallelFrontCards = (filter: CardFilter): WidgetRenderer =>
+	ofParallel({
 		// Either back's cards: what one of the two investigators takes.
 		search: (c) =>
 			filter.buildQl === undefined
@@ -285,7 +284,12 @@ const parallelFrontEvents = (trait: string, pred?: CardFilter): WidgetRenderer =
 			};
 		})
 	});
-};
+
+/** The events of a trait an investigator's parallel front does something with. */
+const parallelFrontEvents = (trait: string, pred?: CardFilter): WidgetRenderer =>
+	parallelFrontCards(
+		pred ? allOf(typeWithTrait(CardType.Event, trait), pred) : typeWithTrait(CardType.Event, trait)
+	);
 
 const inExtraDeck = (c: RenderContext): CardCount[] =>
 	careerOf(c.payload, c.investigator)?.extraDeck ?? [];
@@ -429,6 +433,10 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	agnesSpellEvents: parallelFrontEvents('spell'),
 	agnesCostlySpellEvents: parallelFrontEvents('spell', costsBetween(2, Infinity)),
 	agnesHorrorTaking: backGrid('regular', hasTag('c-self-harm-horror')),
+	zoeyEngage: backGrid('regular', hasTag('enemy-engage-effect')),
+	rexSucceedBy: backGrid('regular', hasTag('c-succeed-by')),
+	rexClueDropping: parallelFrontCards(placesOwnClue),
+	rexTwoCurses: parallelFrontCards(addsTwoCurses),
 	// His Red Tape makes one fast.
 	rolandInsightEvents: parallelFrontEvents('insight', isNotFast),
 	rolandTacticEvents: parallelFrontEvents('tactic', isNotFast),

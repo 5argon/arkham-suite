@@ -19,7 +19,7 @@ import {
 	cardPrintings
 } from '$lib/campaign/decks/card-identity';
 import { countedDecks, type CountedDecks, type DeckSource } from '$lib/campaign/decks/deck-views';
-import { hasTag } from './card-tags';
+import { hasTag, hasTagWhere } from './card-tags';
 import { allOf, noneOf, oneOf, queried, type CardFilter } from './card-query';
 import { isCardOwned } from './ownership';
 import type { UsageShare } from '$lib/campaign/decks/card-views';
@@ -154,6 +154,18 @@ export const healsHorror = hasTag(
 /** Rewarded after an enemy is evaded (Pickpocketing). No BuildQL: a text search would only
  *  roughly follow the tag and drift from it. */
 export const isEvadePayoff = hasTag('timing-after-evade-enemy');
+
+/** Places 1 of your clues on your location, as an effect or a cost (Forewarned, Quick Study); not one
+ *  from the token bank, nor several at once. */
+export const placesOwnClue = (c: Card): boolean => placesOneClue(c) || spendsClue(c);
+const placesOneClue = hasTagWhere(
+	'clue-place-your-location',
+	(t) => t.value === 1 && t.fromBank !== true
+);
+const spendsClue = hasTag('cost-free-spend-clue', 'cost-reaction-spend-clue');
+
+/** Adds exactly 2 curse tokens to the chaos bag (Deep Knowledge). */
+export const addsTwoCurses = hasTagWhere('chaos-bag-add-curse', (t) => t.value === 2);
 
 const pumpsResources = hasTag('stats-mod-pump-resource');
 const paysForOthers = hasTag('cost-alternate-payment');

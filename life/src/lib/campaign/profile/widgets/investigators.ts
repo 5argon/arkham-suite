@@ -328,6 +328,30 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 	...REGULAR_BACK_TRAITS.map((access) =>
 		traitWidgets(access, `${access.trait}-card-usage`, m.framework_label_trait_usage)
 	),
+	// Zoey Samaras: her ability answers becoming engaged
+	investigatorWidgets(
+		['02001'],
+		[
+			{
+				id: 'zoeyEngage',
+				slug: 'engage-card-usage',
+				label: m.framework_label_engage_cards,
+				fullWidth: true
+			}
+		]
+	),
+	// Rex Murphy: his ability answers succeeding by 2 or more
+	investigatorWidgets(
+		['02002'],
+		[
+			{
+				id: 'rexSucceedBy',
+				slug: 'succeed-by-card-usage',
+				label: m.framework_label_succeed_by_cards,
+				fullWidth: true
+			}
+		]
+	),
 	// Agnes Baker: her ability answers horror placed on her
 	investigatorWidgets(
 		['01004'],
@@ -878,6 +902,24 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'jimSpiritDeck',
 				slug: 'spirit-deck-ally-usage',
 				label: m.framework_label_jim_spirit_deck,
+				fullWidth: true
+			}
+		]
+	),
+	// Rex Murphy, on his parallel front, which places a clue for 2 curse tokens or the other way round
+	investigatorWidgets(
+		['02002'],
+		[
+			{
+				id: 'rexClueDropping',
+				slug: 'parallel-front-clue-dropping-card-usage',
+				label: m.framework_label_rex_clue_dropping,
+				fullWidth: true
+			},
+			{
+				id: 'rexTwoCurses',
+				slug: 'parallel-front-two-curse-token-card-usage',
+				label: m.framework_label_rex_two_curses,
 				fullWidth: true
 			}
 		]
