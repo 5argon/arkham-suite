@@ -340,6 +340,7 @@ export const compoundTagSpendResource = defineCompound({
     TagTypeCostFree.CostFreeSpendResource,
     TagTypeCostReaction.CostReactionSpendResource,
     TagTypeCostAction.CostActionSpendResource,
+    TagTypeCostOther.CostCommitSpendResource,
   ],
 });
 

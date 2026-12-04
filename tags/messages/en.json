@@ -1128,6 +1128,8 @@
   "desc_group_customizable": "Customizable cards with an upgrade sheet.",
   "tag_cost_play_spend_action": "Cost/Play Spend Action",
   "desc_tag_cost_play_spend_action": "As an additional cost to play it, spend one or more actions on top of its resource cost (e.g. Bank Job).",
+  "tag_cost_commit_spend_resource": "Cost/Commit Spend Resource",
+  "desc_tag_cost_commit_spend_resource": "As an additional cost to commit it to a skill test, spend resources from your pool (e.g. \"Watch this!\").",
   "tag_enemy_value_health": "Enemy/Value Health",
   "desc_tag_enemy_value_health": "Uses an enemy's printed health as a number, such as a reward for defeating it or a test's difficulty (e.g. Ancestral Token).",
   "tag_trait_support_talent": "Trait/Support Talent",

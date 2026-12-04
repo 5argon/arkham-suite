@@ -1002,6 +1002,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["wild", "wild", "wild"],
     tags: [
+      { type: TagTypeCostOther.CostCommitSpendResource, value: 3, comparison: "max" },
       { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeTestMisc.TestYouPerform },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 1 },

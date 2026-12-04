@@ -898,6 +898,11 @@
    "group": "cost",
    "description": "Resources or other tokens on this card can be spent to pay for cards with certain traits (e.g. Prophetic)."
   },
+  "cost-commit-spend-resource": {
+   "name": "Cost/Commit Spend Resource",
+   "group": "cost",
+   "description": "As an additional cost to commit it to a skill test, spend resources from your pool (e.g. \"Watch this!\")."
+  },
   "cost-damage-self": {
    "name": "Cost/Damage Self",
    "group": "cost",
@@ -4402,6 +4407,9 @@
     },
     {
      "tag": "cost-action-spend-resource"
+    },
+    {
+     "tag": "cost-commit-spend-resource"
     }
    ]
   },
