@@ -1,5 +1,11 @@
 {
   "code": "rttfa",
+  "scenarioResolutionOutcomes": {
+    "_notes": "Each Return-to scenario inherits The Forgotten Age's verdicts (apply.mjs returnToResolutionOutcomes); this is only the resolution the Return-to version adds. Heart of the Elders Part 1 R2 enters K'n-yan with the pillars unsolved, takes the penalty and proceeds to Resolution 1 = win.",
+    "return_to_heart_of_the_elders_part_1": {
+      "R2": "win"
+    }
+  },
   "scenarios": {
     "eztli": "the_doom_of_eztli",
     "wilds": "the_untamed_wilds"

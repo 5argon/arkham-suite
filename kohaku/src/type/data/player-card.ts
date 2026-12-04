@@ -1,3 +1,4 @@
+import { BasicAction, type TestingBasicAction } from '../game/basic-action.js';
 import type { ClassSlots } from '../game/card-class.js';
 import { CardType, WeaknessType } from '../game/card-type.js';
 import type { EncounterSet } from '../game/encounter-set.js';
@@ -51,6 +52,11 @@ export interface Card {
   sideDeckOptions?: DeckOption[];
   sideDeckRequirements?: DeckRequirements;
   doubleSided?: boolean;
+  /**
+   * The X of "Dreaming X.": how many dreams it enters play facedown with. A dreaming card has no
+   * cost, it can only be dreamed into play.
+   */
+  dreaming?: number;
   duplicates?: CardCode[];
   duplicateOf?: CardCode;
   encounterSet?: EncounterSet;
@@ -80,6 +86,10 @@ export interface Card {
   permanent: boolean;
   position: number;
   quantity: number;
+  /**
+   * The bold actions its abilities are, undefined when it has none.
+   */
+  actions?: TestingBasicAction[];
   researched?: boolean;
   starting?: boolean;
   restrictions?: { investigator: Card[]; investigatorCardCodes: CardCode[]; trait: string[] };
@@ -106,6 +116,23 @@ export interface Card {
    * This is the change in XP cost, not the absolute value.
    */
   chained?: number;
+}
+
+/**
+ * "<b>Fight.</b>", or "<b>Fight</b> ([combat])" since Chapter 2. Text about an action ("when you
+ * perform a <b>Fight</b> action") is not one.
+ */
+const actionPatterns: [TestingBasicAction, RegExp][] = [
+  [BasicAction.Fight, /<b>[^<]*\bFight\.[^<]*<\/b>|<b>Fight<\/b>\s*[(.]/],
+  [BasicAction.Evade, /<b>[^<]*\bEvade\.[^<]*<\/b>|<b>Evade<\/b>\s*[(.]/],
+  [BasicAction.Investigate, /<b>[^<]*\bInvestigate\.[^<]*<\/b>|<b>Investigate<\/b>\s*[(.]/],
+  [BasicAction.Parley, /<b>[^<]*\bParley\.[^<]*<\/b>|<b>Parley<\/b>\s*[(.]/],
+];
+
+function parseActions(text: string | undefined): TestingBasicAction[] | undefined {
+  if (!text) return undefined;
+  const found = actionPatterns.filter(([, pattern]) => pattern.test(text)).map(([action]) => action);
+  return found.length ? found : undefined;
 }
 
 export interface CustomizationOption {
@@ -171,6 +198,14 @@ export function ahdbCardToCard(ahdbCard: AhdbCard): Card {
               ? utility.ahdb.factionToCardClass(ahdbCard.faction3_code)
               : undefined,
           };
+
+    /**
+     * The keyword is its own line, so other text mentioning dreaming cards doesn't count.
+     */
+    function parseDreaming(text: string | undefined): number | undefined {
+      const match = text?.match(/(?:^|\n)Dreaming (\d+)\./);
+      return match ? parseInt(match[1]) : undefined;
+    }
 
     function convertCost(ahdbCard: AhdbCard): Cost | undefined {
       if (ahdbCard.cost === -2) {
@@ -255,6 +290,7 @@ export function ahdbCardToCard(ahdbCard: AhdbCard): Card {
         name: ahdbDeckOption.name,
         id: ahdbDeckOption.id,
         optionSelect: ahdbDeckOption.option_select?.map((opt, index) => convertDeckOptions(opt)),
+        ignoreMatch: ahdbDeckOption.ignore_match,
         uses: ahdbDeckOption.uses,
         size: ahdbDeckOption.size,
         type: ahdbDeckOption.type?.map((type) => utility.ahdb.typeToCardType(type)),
@@ -314,8 +350,9 @@ export function ahdbCardToCard(ahdbCard: AhdbCard): Card {
       }),
       sideDeckRequirements: parseDeckRequirements(ahdbCard.side_deck_requirements),
       doubleSided: ahdbCard.double_sided,
+      dreaming: parseDreaming(ahdbCard.text),
       duplicates: ahdbCard.duplicated_by,
-      duplicateOf: ahdbCard.duplicate_of_code,
+      duplicateOf: ahdbCard.duplicate_of_code ?? ahdbCard.duplicate_of,
       encounterSet: ahdbCard.encounter_code
         ? utility.ahdb.encounterSetToEncounterSet(ahdbCard.encounter_code)
         : undefined,
@@ -335,6 +372,7 @@ export function ahdbCardToCard(ahdbCard: AhdbCard): Card {
       illustrator: ahdbCard.illustrator,
       unique: ahdbCard.is_unique,
       myriad: ahdbCard.myriad,
+      actions: parseActions(ahdbCard.text),
       researched: ahdbCard.text?.includes('Researched.') ? true : undefined,
       starting: ahdbCard.text?.includes('Starting.') ? true : undefined,
       restrictions: restrictions,

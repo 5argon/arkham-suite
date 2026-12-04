@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import {
 		Button,
+		ButtonGroup,
 		CardCircle,
 		DeckDisplay,
 		FaIconType,
@@ -11,6 +12,7 @@
 		SmallTabs
 	} from '@5argon/arkham-life-ui';
 	import { deck as deckUtils, linkedAhdbDeckToDeck } from '@5argon/arkham-kohaku';
+	import { tick } from 'svelte';
 	import { quintOut } from 'svelte/easing';
 	import { fly } from 'svelte/transition';
 
@@ -32,7 +34,7 @@
 		starterDeckJsonLd
 	} from '$lib/starter-content/seo';
 	import { protoStringRestore } from '$lib/tool/script/export/proto-string-restore';
-	import { starterTeam } from '$lib/tool/starter/team-cart.svelte';
+	import { STARTER_TEAM_ANCHOR, starterTeam } from '$lib/tool/starter/team-cart.svelte';
 
 	const { data } = $props();
 	const resolver = createCardResolver();
@@ -87,6 +89,13 @@
 			)
 	);
 
+	// Jumps to the team strip so the newly added deck is in view.
+	async function addToTeam() {
+		starterTeam.add(member);
+		await tick();
+		document.getElementById(STARTER_TEAM_ANCHOR)?.scrollIntoView({ block: 'start' });
+	}
+
 	let showDownload = $state(false);
 	// While the full description reader is open, the header DeckDisplay takes
 	// over the page; the extra content below must step aside too.
@@ -138,7 +147,7 @@
 				{entry.series.name}
 			</a>
 		</p>
-		<div class="flex flex-wrap justify-center gap-2">
+		<ButtonGroup>
 			<Button
 				highlighted={!inTeam && !starterTeam.isFull && !investigatorTaken}
 				disabled={!inTeam && (starterTeam.isFull || investigatorTaken)}
@@ -150,14 +159,14 @@
 						: investigatorTaken
 							? m.starter_decks_investigator_taken()
 							: m.starter_decks_add_to_team()}
-				onClick={() => (inTeam ? starterTeam.remove(member) : starterTeam.add(member))}
+				onClick={() => (inTeam ? starterTeam.remove(member) : addToTeam())}
 			/>
 			<Button
 				icon={FaIconType.Export}
 				label={m.starter_decks_download_json()}
 				onClick={() => (showDownload = true)}
 			/>
-		</div>
+		</ButtonGroup>
 	</div>
 	<p class="text-primary-700 dark:text-primary-300 mb-4 text-center text-sm">
 		{#if entry.series.sourceUrl}

@@ -22,7 +22,7 @@ Each file is a list. A source can talk about any number of cards, and anything t
 - `media` is `{ "youtube": id }`, `{ "twitch": id }`, or `{ "url": page }` for anything else, adding `"as": "video"` or `"as": "audio"` when it isn't something to read. Everything opens on its own site in a new tab.
 - A video card can add `"start"`, and its link opens at that time. An article card can add `"text"`, the words to jump to on the page. Don't add the creator's verdict: readers should go and find out.
 - Something about a campaign adds `"campaigns": ["cob"]`, and is listed on that campaign's page behind a button. `"cards"` can be empty then, and it can be older than the Chapter 2 announcement. For a site with its own page per campaign, link that page rather than every article it lists. Something only about a whole product, like an unboxing of a box with no campaign, doesn't go on this site.
-- `"language": "es"` when it isn't in English, and `"humor": true` for satire.
+- `"language": "es"` when it isn't in English.
 - A roundup or any post going through many cards is one source, with each card's `text` jumping to its own paragraph. Cards sharing a paragraph share the `text`. It's separate from that creator's own preview of the card, since what it says differs.
 
 ## `card/<code>/`: hand-written reviews
@@ -40,6 +40,8 @@ The review starts here.
 ```
 
 `updated` is when it was last changed, like `updated: 2026-11-10`, shown beside `date` on the review as "Nov 4, 2026 (Updated: Nov 10, 2026)". Only `date` decides what's latest, so an update doesn't bring a review back to the top. A test fails when `updated` isn't after `date`.
+
+`preview: true` marks a review written before every card of the products that began its point was revealed. The slot of those products gets an asterisk, like "POTD*", and the review opens with a small note saying it was reviewed before seeing every card in that product. So the review itself doesn't need to say it's from preview season. Its link stays the same, and taking `preview` out later doesn't change it. A test fails on `preview` with an Evergreen point, or with a `date` on or after the point began.
 
 `originalUrl` is where the same review was first published, like `https://arkhamdb.com/card/12070#review-5992`, a blog post or a video. It shows as a link at the top of the review. The text is the author's own: bring it over word for word. Someone appearing once uses `guest` instead of `by`, with `name` and optionally `url` and `avatarUrl` under it. A review has no title: the card and its author are enough, and a subsection heading is how to say what a part is about.
 
@@ -83,6 +85,7 @@ To narrow a preset down to some levels or costs, give its use a range instead of
 | `{ "preset": "spell-event", "level": [1, 5] }` | Lv. 1~5 [[Spell]] event | `xp >= 1 & xp <= 5` |
 | `{ "preset": "asset", "cost": [2, 2] }` | Asset costed exactly 2 | `cost = 2` |
 | `{ "preset": "asset", "cost": [3, null] }` | Asset costed 3 or more | `cost >= 3` |
+| `{ "preset": "asset", "cost": [0, null] }` | Asset with cost | `cost >= 0`, which leaves out "-" and X costs, so dreaming cards too |
 | `{ "preset": "asset", "cost": [0, 2] }` | Asset costed 2 or less | `cost >= 0 & cost <= 2`, which leaves out X costs |
 | `{ "preset": "asset", "cost": [1, 2] }` | Asset costed 1~2 | `cost >= 1 & cost <= 2` |
 | `{ "preset": "event", "level": [0, 0], "doubleCommit": true }` | Lv. 0 event for a double commit | `xp = 0 & (willpower + wild >= 2 \| intellect + wild >= 2 \| combat + wild >= 2 \| agility + wild >= 2)`, a card giving 2 or more icons to a test of one skill |
@@ -117,9 +120,9 @@ Check a query against the card text before adding it, in `src/lib/server/data/ca
 
 ## `preview/*.json`: Preview Season
 
-What creators said from the review copies they got before the cards were sold, in the order it came out. Each file is one season, with sources grouped as they were on the schedule, and each group lists the `products` whose preview season it's part of. `"official": true` keeps a post off the card pages. `"media": { "discord": true }` credits what can't be linked to.
+What creators said from the review copies they got before the cards were sold, in the order it came out. Each file is one season, with sources grouped as they were on the schedule, and each group lists the `products` whose preview season it's part of. `"official": true` keeps a post off the card pages, unless it also has `"cardByCard": true` because it gives each card its own paragraph, like FFG's First Look articles. `"media": { "discord": true }` credits what can't be linked to.
 
-A card that's just been revealed isn't in the card data yet, so it's stated by hand instead of by `code`. A test asks for its `code` once the card data has it.
+A card that's just been revealed isn't in the card data yet, so it's stated by hand instead of by `code`. A test asks for its `code` once the card data has it. When an article shows the whole card, it can go in the card data ahead of the community instead (`cards-json/preview/`), and then it's listed by `code` like any other.
 
 ```json
 { "name": "Some New Card", "type": "asset", "class": "guardian", "level": 2 }

@@ -31,12 +31,15 @@
     "torch": "the_gathering"
   },
   "outcomes": {
-    "_notes": "Auto-proposed by tools/outcomes.mjs from the ArkhamCards resolution->step graph; verify before trusting.",
+    "_notes": "The Devourer Below: R1 ritual_broken wins, R2 umordhoth_repelled is the better win, R3 lita_sacrificed only survives (the guide's result is 'survived', neither win nor loss), no resolution arkham_succumbed loses.",
     "win": [
       "campaign_notes.ritual_broken"
     ],
     "loss": [
       "campaign_notes.arkham_succumbed"
+    ],
+    "special": [
+      "campaign_notes.lita_sacrificed"
     ],
     "betterWin": [
       "campaign_notes.umordhoth_repelled"

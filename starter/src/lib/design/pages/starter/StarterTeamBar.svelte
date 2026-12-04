@@ -23,7 +23,11 @@ reads Resolve Overlaps instead.
 	import { starterDeck } from '$lib/starter-content';
 	import { encodeEvergreen } from '$lib/tool/evergreen-team/codec';
 	import { defaultTeamInfo } from '$lib/tool/evergreen-team/team-info';
-	import { STARTER_TEAM_MAX, starterTeam } from '$lib/tool/starter/team-cart.svelte';
+	import {
+		STARTER_TEAM_ANCHOR,
+		STARTER_TEAM_MAX,
+		starterTeam
+	} from '$lib/tool/starter/team-cart.svelte';
 	import { poolUsage } from '$lib/tool/evergreen-team/team-display';
 	import { starterTeamOverlaps, starterTeamState } from '$lib/tool/starter/team-export';
 
@@ -67,7 +71,8 @@ reads Resolve Overlaps instead.
 </script>
 
 <div
-	class="border-primary-300 dark:border-primary-700 bg-primary-50/60 dark:bg-primary-950/40 mb-3 rounded-lg border px-3 py-2"
+	id={STARTER_TEAM_ANCHOR}
+	class="border-primary-300 dark:border-primary-700 bg-primary-50/60 dark:bg-primary-950/40 mb-3 scroll-mt-2 rounded-lg border px-3 py-2"
 >
 	<div class="flex flex-wrap items-center justify-between gap-2">
 		<span class="text-primary-900 dark:text-primary-100 text-sm font-bold">
@@ -102,7 +107,15 @@ reads Resolve Overlaps instead.
 				<tbody>
 					{#each entries as { member, entry }, i (member.author + '/' + member.series + '/' + member.slug)}
 						{@const investigator = resolver.resolve(entry.primary.investigator_code)}
-						<tr class="bg-primary-50 dark:bg-primary-900">
+						{@const rowBg = 'bg-primary-50 dark:bg-primary-900'}
+						<!-- Every row reserves the border, so only its color changes on the deck just added. -->
+						<tr
+							class="{rowBg} [&>td]:border-y-2 [&>td:first-child]:border-l-2 [&>td:last-child]:border-r-2 {starterTeam.isLastAdded(
+								member
+							)
+								? '[&>td]:border-secondary-500'
+								: '[&>td]:border-transparent'}"
+						>
 							<td class="rounded-l-md py-0.5 pl-2 whitespace-nowrap">
 								<CardLine noReserveCardTypeIcon hideIcons card={investigator} />
 								<a
@@ -135,7 +148,8 @@ reads Resolve Overlaps instead.
 									</span>
 								{/if}
 							</td>
-							<td class="w-px rounded-r-md py-0.5 pr-1 text-right">
+							<!-- Pinned to the right edge so it stays in reach while the stats scroll. -->
+							<td class="sticky right-0 w-px rounded-r-md py-0.5 pr-1 pl-1 text-right {rowBg}">
 								<button
 									type="button"
 									class="text-primary-600 hover:bg-primary-300 dark:text-primary-300 dark:hover:bg-primary-700 cursor-pointer rounded-full px-1.5 leading-tight"

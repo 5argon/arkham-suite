@@ -2,7 +2,7 @@
 	import {
 		BorderedContainer,
 		Button,
-		type CardItem,
+		ButtonGroup,
 		Checkbox,
 		DeckBanner,
 		DeckDisplay,
@@ -13,9 +13,8 @@
 		Modal,
 		PageLead,
 		Tabs,
-
-		TextParagraph
-
+		TextParagraph,
+		type CardItem
 	} from '@5argon/arkham-life-ui';
 	import {
 		type Card,
@@ -123,7 +122,10 @@
 			} else {
 				// Create new item
 				const labels: NonNullable<CardItem['labels']> = [
-					{ text: copy.campaign, color: copy.campaign === 'A' ? CardClass.Guardian : CardClass.Seeker }
+					{
+						text: copy.campaign,
+						color: copy.campaign === 'A' ? CardClass.Guardian : CardClass.Seeker
+					}
 				];
 				// Only add deck part label for side and extra
 				if (copy.deckPart === 'side') {
@@ -215,7 +217,10 @@
 		});
 
 		const query = searchParams.join('&');
-		goto(resolve(query.length > 0 ? `/tool/campaign-overlaps?${query}` : '/tool/campaign-overlaps'), { replace: true });
+		goto(
+			resolve(query.length > 0 ? `/tool/campaign-overlaps?${query}` : '/tool/campaign-overlaps'),
+			{ replace: true }
+		);
 	}
 
 	const sharingUrl = $derived.by(() => {
@@ -256,7 +261,7 @@
 			<BorderedContainer>
 				<div class="flex flex-col gap-2">
 					<h3 class="text-lg font-bold text-primary-900 dark:text-primary-100">Campaign A</h3>
-					<div class="flex flex-wrap items-center gap-2">
+					<ButtonGroup align="start">
 						<Button
 							icon={FaIconType.Import}
 							label="Import Decks"
@@ -265,7 +270,7 @@
 						{#if campaignADecks.length > 0}
 							<Button label="Clear All" icon={FaIconType.Delete} onClick={handleClearDecksA} />
 						{/if}
-					</div>
+					</ButtonGroup>
 					{#if campaignADecks.length > 0}
 						<div class="flex flex-wrap gap-2">
 							{#each campaignADecks as deck (deck.id)}
@@ -285,7 +290,7 @@
 			<BorderedContainer>
 				<div class="flex flex-col gap-2">
 					<h3 class="text-lg font-bold text-primary-900 dark:text-primary-100">Campaign B</h3>
-					<div class="flex flex-wrap items-center gap-2">
+					<ButtonGroup align="start">
 						<Button
 							icon={FaIconType.Import}
 							label="Import Decks"
@@ -294,7 +299,7 @@
 						{#if campaignBDecks.length > 0}
 							<Button label="Clear All" icon={FaIconType.Delete} onClick={handleClearDecksB} />
 						{/if}
-					</div>
+					</ButtonGroup>
 					{#if campaignBDecks.length > 0}
 						<div class="flex flex-wrap gap-2">
 							{#each campaignBDecks as deck (deck.id)}
@@ -314,13 +319,13 @@
 		<!-- Actions -->
 		{#if campaignADecks.length > 0 || campaignBDecks.length > 0}
 			<BorderedContainer>
-				<div class="flex flex-wrap items-center gap-2">
+				<ButtonGroup align="start">
 					<Button label="Swap Campaigns" icon={FaIconType.Export} onClick={handleSwapCampaigns} />
 					<Button
 						label="Copy Sharing URL"
 						onClick={() => navigator.clipboard.writeText(sharingUrl)}
 					/>
-				</div>
+				</ButtonGroup>
 			</BorderedContainer>
 		{/if}
 

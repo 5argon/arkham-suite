@@ -59,6 +59,11 @@
         "R1",
         "R2"
       ],
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "no_resolution": "loss"
+      },
       "choices": [
         {
           "id": "approach",
@@ -78,7 +83,12 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "blood_on_the_altar",
@@ -89,7 +99,13 @@
         "R1",
         "R2",
         "R3"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "R3": "loss",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "dwl_interlude2",
@@ -103,7 +119,12 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "R1": "loss",
+        "R2": "win",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "where_doom_awaits",
@@ -133,6 +154,11 @@
           ],
           "result": "lose"
         }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "no_resolution": "loss"
       }
     },
     {
@@ -164,6 +190,11 @@
           ],
           "result": "win"
         }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R3": "loss",
+        "no_resolution": "loss"
       },
       "choices": [
         {
@@ -214,7 +245,12 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "return_to_essex_county_express",
@@ -224,7 +260,12 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "return_to_blood_on_the_altar",
@@ -235,7 +276,13 @@
         "R1",
         "R2",
         "R3"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "R3": "loss",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "return_to_undimensioned_and_unseen",
@@ -245,7 +292,12 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "R1": "loss",
+        "R2": "win",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "return_to_where_doom_awaits",
@@ -275,6 +327,11 @@
           ],
           "result": "lose"
         }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "no_resolution": "loss"
       }
     },
     {
@@ -306,6 +363,11 @@
           ],
           "result": "win"
         }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R3": "loss",
+        "no_resolution": "loss"
       }
     }
   ],

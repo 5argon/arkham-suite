@@ -275,8 +275,8 @@ rules.ts, shared by drag-drop and the click picker.
 		});
 	}
 
-	// Solo view state: when any member is soloed, only those areas render,
-	// bringing far-apart decks closer for drag and drop.
+	// Solo view state: when any member is soloed, the others shrink to their
+	// faded headers, bringing far-apart decks closer for drag and drop.
 	const soloIndices = new SvelteSet<number>();
 	function toggleSolo(deckIndex: number) {
 		if (soloIndices.has(deckIndex)) {
@@ -339,10 +339,11 @@ rules.ts, shared by drag-drop and the click picker.
 		<div class="decks-panel-outer">
 			<div class="decks-panel">
 				<div class="grid min-w-0 gap-2">
-					{#each visibleDeckIndices as deckIndex (team.decks[deckIndex].investigator)}
+					{#each team.decks as deck, deckIndex (deck.investigator)}
 						<InvestigatorArea
 							{team}
 							{deckIndex}
+							collapsed={!visibleDeckIndices.includes(deckIndex)}
 							{pool}
 							{eligibility}
 							{dnd}
@@ -473,9 +474,11 @@ rules.ts, shared by drag-drop and the click picker.
 		}
 
 		/* Stacked layout: both panels keep their own scrollbar so dragging
-		   between them never depends on page scroll. */
+		   between them never depends on page scroll. The decks panel shrinks
+		   to fit when few areas show, such as with Solo on. */
 		.decks-panel {
-			height: 45vh;
+			height: auto;
+			max-height: 45vh;
 		}
 
 		.collection-panel-outer {

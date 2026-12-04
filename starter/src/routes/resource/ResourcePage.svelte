@@ -1,16 +1,7 @@
 <script lang="ts">
 	import { InnerHeading, TextParagraph, ThumbnailCardButton } from '@5argon/arkham-life-ui';
-	import type { Snippet } from 'svelte';
 
 	import * as m from '$lib/paraglide/messages.js';
-
-	interface Prop {
-		/**
-		 * Shown between the starter contents and the reference materials.
-		 */
-		afterStarterContents?: Snippet;
-	}
-	const { afterStarterContents }: Prop = $props();
 </script>
 
 <InnerHeading title={m.resource_heading_starter_contents()}></InnerHeading>
@@ -18,6 +9,12 @@
 <TextParagraph>{m.resource_intro()}</TextParagraph>
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+	<ThumbnailCardButton
+		description={m.resource_card_reviews_description()}
+		imageUrl="image/resource/review.webp"
+		onClick="/review"
+		title={m.resource_card_reviews_title()}
+	/>
 	<ThumbnailCardButton
 		description={m.resource_starter_decks_description()}
 		imageUrl="image/resource/starter.webp"
@@ -36,15 +33,7 @@
 		onClick="/tool/team-builder"
 		title={m.resource_team_builder_title()}
 	/>
-	<ThumbnailCardButton
-		description={m.resource_card_reviews_description()}
-		imageUrl="image/resource/review.webp"
-		onClick="/review"
-		title={m.resource_card_reviews_title()}
-	/>
 </div>
-
-{@render afterStarterContents?.()}
 
 <InnerHeading title={m.resource_heading_reference_materials()}></InnerHeading>
 

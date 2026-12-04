@@ -3,6 +3,7 @@
 	import { resolve } from '$app/paths';
 	import {
 		Button,
+		ButtonGroup,
 		FaIconType,
 		MarginFull,
 		MarginText,
@@ -81,13 +82,15 @@
 		<a href={resolve('/team')}>{m.starter_decks_teams_note_link()}</a>
 		{m.starter_decks_teams_note_after()}
 	</TextParagraph>
-	<div class="mb-4 flex flex-wrap justify-center gap-2">
-		<Button
-			icon={FaIconType.NoticeInfo}
-			label={m.starter_decks_whats()}
-			onClick={() => (showWhatsStarterDeck = true)}
-		/>
-		<Button label={m.starter_decks_authors_button()} onClick="/starter/authors" />
+	<div class="mb-4">
+		<ButtonGroup>
+			<Button
+				icon={FaIconType.NoticeInfo}
+				label={m.starter_decks_whats()}
+				onClick={() => (showWhatsStarterDeck = true)}
+			/>
+			<Button label={m.starter_decks_authors_button()} onClick="/starter/authors" />
+		</ButtonGroup>
 	</div>
 	<StarterFilter onChange={changeFilter} />
 	<div class="mt-3 mb-4 flex flex-col items-center gap-2">
@@ -102,13 +105,11 @@
 			</p>
 		{/if}
 		{#if randomPool.length > 0}
-			<div class="flex flex-wrap justify-center gap-2">
+			<ButtonGroup>
 				<Button
 					highlighted
 					icon={FaIconType.Randomize}
-					label={nothingPicked
-						? m.starter_decks_randomize()
-						: m.starter_decks_randomize_filtered()}
+					label={nothingPicked ? m.starter_decks_randomize() : m.starter_decks_randomize_filtered()}
 					onClick={randomize}
 				/>
 				{#if randomDeck !== null}
@@ -118,7 +119,7 @@
 						onClick={() => (randomHref = null)}
 					/>
 				{/if}
-			</div>
+			</ButtonGroup>
 		{/if}
 	</div>
 </MarginText>
@@ -127,7 +128,9 @@
 	<div
 		bind:this={decksEl}
 		class="decks"
-		style:min-height={randomDeck !== null && randomHeight !== null ? `${randomHeight}px` : undefined}
+		style:min-height={randomDeck !== null && randomHeight !== null
+			? `${randomHeight}px`
+			: undefined}
 	>
 		{#if randomDeck !== null}
 			<StarterDeckList entries={[randomDeck]} {filter} />
@@ -142,6 +145,11 @@
 		{/if}
 	</div>
 </MarginFull>
+
+<WhatsStarterDeckModal
+	isOpen={showWhatsStarterDeck}
+	onClose={() => (showWhatsStarterDeck = false)}
+/>
 
 <style>
 	/* Counteracts the site Main's reading padding so two banners fit per row. */
@@ -163,5 +171,3 @@
 		}
 	}
 </style>
-
-<WhatsStarterDeckModal isOpen={showWhatsStarterDeck} onClose={() => (showWhatsStarterDeck = false)} />

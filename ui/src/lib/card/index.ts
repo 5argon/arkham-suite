@@ -7,6 +7,8 @@ export { default as TemporaryCardLine, type TemporaryCard } from './TemporaryCar
 export { default as CardLineNotes, type CardLineNote } from './CardLineNotes.svelte';
 export { default as CardLineHoverTooltip } from './CardLineHoverTooltip.svelte';
 export { default as CardMagnifiedModal } from './CardMagnifiedModal.svelte';
+export { default as ParallelSides } from './ParallelSides.svelte';
+export { default as CardSquareCount } from './CardSquareCount.svelte';
 export { default as CardSquareGrid } from './CardSquareGrid.svelte';
 export { default as CardLineList } from './CardLineList.svelte';
 export { default as FlexibleCardDisplay } from './FlexibleCardDisplay.svelte';

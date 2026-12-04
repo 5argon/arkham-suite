@@ -28,6 +28,12 @@
             }
           ]
         }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "win",
+        "R1": "win",
+        "R2": "win",
+        "R3": "loss"
       }
     },
     {
@@ -100,6 +106,11 @@
             "elder_sign": 1
           }
         }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "win",
+        "R1": "win",
+        "R2": "loss"
       }
     },
     {
@@ -122,6 +133,12 @@
           ],
           "result": "lose"
         }
+      },
+      "resolutionOutcomes": {
+        "no_resolution": "loss",
+        "R1": "win",
+        "R2": "win",
+        "R3": "win"
       }
     }
   ],

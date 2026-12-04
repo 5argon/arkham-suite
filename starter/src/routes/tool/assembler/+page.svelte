@@ -1,9 +1,8 @@
 <script lang="ts">
 	import {
-		applyGroupingSorting,
 		BorderedContainer,
 		Button,
-		type CardItem,
+		ButtonGroup,
 		CardLineList,
 		CardScanFullSmallGrid,
 		Checkbox,
@@ -15,7 +14,9 @@
 		Modal,
 		PageLead,
 		Pagination,
-		Tabs
+		Tabs,
+		applyGroupingSorting,
+		type CardItem
 	} from '@5argon/arkham-life-ui';
 	import {
 		type Card,
@@ -337,7 +338,7 @@
 		<div class="flex flex-col gap-4">
 			<BorderedContainer>
 				<!-- Actions -->
-				<div class="flex flex-wrap items-center gap-2">
+				<ButtonGroup align="start">
 					<Button
 						label="Change Decks"
 						icon={FaIconType.Import}
@@ -354,7 +355,7 @@
 					<div class="ml-auto text-sm text-primary-700 dark:text-primary-300">
 						{importedDecks.length} deck{importedDecks.length === 1 ? '' : 's'} imported
 					</div>
-				</div>
+				</ButtonGroup>
 			</BorderedContainer>
 
 			<!-- Team Size Tabs -->
@@ -411,7 +412,7 @@
 											onClick={() => (deckModalDeck = deck)}
 										/>
 									{/each}
-									<div class="flex flex-wrap gap-2">
+									<ButtonGroup align="start">
 										<Button
 											label={m.tool_assembler_open_gather()}
 											icon={FaIconType.ExternalLink}
@@ -422,7 +423,7 @@
 											icon={FaIconType.ExternalLink}
 											onClick={() => handleOpenTeamBuilder(combo)}
 										/>
-									</div>
+									</ButtonGroup>
 								</div>
 
 								<!-- Right: Overlaps -->

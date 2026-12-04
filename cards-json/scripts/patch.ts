@@ -11,6 +11,7 @@ import { decode as decodeAvif, encode as encodeAvif } from "@jsquash/avif"
 import { decode as decodeJpeg } from "@jsquash/jpeg"
 import { decode as decodePng } from "@jsquash/png"
 import { decode as decodeWebp } from "@jsquash/webp"
+import { extractKeywords } from "./keywords.ts"
 import { manualEdit } from "./manual-edit.ts"
 import { AhdbCard } from "./interfaces.ts"
 
@@ -111,15 +112,10 @@ manualEdit(playerdb)
 
 // Reduce JSON size by clearing text fields (keep only important keywords)
 console.log("Clearing text fields to reduce JSON size...")
-const importantKeywords = ["Fast.", "Reward.", "Advanced.", "Researched."]
-const extractKeywords = (text: string | undefined) => {
-  if (!text) return ""
-  const found = importantKeywords.filter(keyword => text.includes(keyword))
-  return found.join(" ")
-}
-
 for (const card of playerdb) {
-  card.text = extractKeywords(card.text)
+  const isPlayerAssetOrEvent =
+    (card.type_code === "asset" || card.type_code === "event") && !(card as any).encounter_code
+  card.text = extractKeywords(card.text, { abilities: isPlayerAssetOrEvent })
   card.flavor = extractKeywords(card.flavor)
   if ((card as any).back_text !== undefined) {
     (card as any).back_text = extractKeywords((card as any).back_text)

@@ -13,6 +13,8 @@ export interface AhdbDeckOption {
   limit?: number;
   error?: string;
   atleast?: { factions: number; min: number };
+  /** The option only checks the deck; it lets no card in. */
+  ignore_match?: boolean;
   name?: string;
   id?: string;
   option_select?: AhdbDeckOption[];
@@ -34,6 +36,8 @@ export interface DeckOption {
   tag?: string[];
   limit?: number;
   atLeast?: { factions: number; min: number };
+  /** The option only checks the deck; it lets no card in. */
+  ignoreMatch?: boolean;
   name?: string;
   id?: string;
   optionSelect?: DeckOption[];

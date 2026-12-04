@@ -29,18 +29,19 @@ export function doesCardQualifiedDeckOption(
     let passedInvestigatorRestriction = false;
     const investigatorTraits: string[] = investigator.traits?.map((x) => x.toLowerCase()) ?? [];
 
-    if (cardRestrictions.investigator !== undefined) {
-      hasInvestigatorRestriction = true;
-      cardRestrictions.investigatorCardCodes.forEach((k) => {
-        if (k === investigator.code || k === investigator.alternateOfCardCode) {
-          passedInvestigatorRestriction = true;
-        }
-      });
-    } else if (cardRestrictions.trait !== undefined) {
+    // A Specialist lists traits, every other restricted card its investigators.
+    if (cardRestrictions.trait.length > 0) {
       hasTraitRestriction = true;
       cardRestrictions.trait.forEach((k) => {
         if (investigatorTraits?.includes(k.toLowerCase())) {
           passedTraitRestriction = true;
+        }
+      });
+    } else {
+      hasInvestigatorRestriction = true;
+      cardRestrictions.investigatorCardCodes.forEach((k) => {
+        if (k === investigator.code || k === investigator.alternateOfCardCode) {
+          passedInvestigatorRestriction = true;
         }
       });
     }
@@ -55,6 +56,10 @@ export function doesCardQualifiedDeckOption(
     }
   }
 
+  if (opt.ignoreMatch) {
+    return 'next';
+  }
+
   if (opt.trait !== undefined) {
     const optTraits = opt.trait;
     const smallTraits = card.traits?.map((x) => {
@@ -63,18 +68,11 @@ export function doesCardQualifiedDeckOption(
     if (smallTraits === undefined) {
       return 'next';
     }
-    const traitQualify = smallTraits.find((x) => {
-      const found = optTraits.includes(x);
-      const parallelRexCode = '90078';
-      if (investigator.code === parallelRexCode && found) {
-        // Turn into not found if card is also Cursed.
-        if (smallTraits.includes('cursed')) {
-          return !found;
-        }
-      } else {
-        return found;
-      }
-    });
+    const parallelRexCode = '90078';
+    // Parallel Rex Murphy's restriction spares a card that is also Cursed.
+    const spared =
+      investigator.code === parallelRexCode && opt.not === true && smallTraits.includes('cursed');
+    const traitQualify = !spared && smallTraits.some((x) => optTraits.includes(x));
     if (!traitQualify) {
       return 'next';
     }
@@ -184,10 +182,8 @@ export function doesCardQualifiedDeckOption(
     }
   }
 
-  if (opt.permanent !== undefined && opt.permanent === true) {
-    if (!card.permanent) {
-      return 'next';
-    }
+  if (opt.permanent !== undefined && opt.permanent !== (card.permanent === true)) {
+    return 'next';
   }
 
   if (opt.not !== undefined && opt.not === true) {

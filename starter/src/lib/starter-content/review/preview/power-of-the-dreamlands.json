@@ -9,9 +9,20 @@
 			],
 			"sources": [
 				{
+					"by": "rite-of-seeking",
+					"title": "New Dreamlands Deckbuilding Expansion Gives Investigators New Cards to Beat Elekoss Over and Over and Over Again",
+					"date": "2026-11-01",
+					"environment": "potd",
+					"media": {
+						"url": "https://riteofseeking.com/2026/11/01/new-dreamlands-deckbuilding-expansion-gives-investigators-new-cards-to-beat-elekoss-over-and-over-and-over-again/"
+					},
+					"cards": []
+				},
+				{
 					"by": "playing-board-games",
 					"title": "A new expansion was announced for Arkham Horror: The Card Game!",
 					"date": "2026-11-04",
+					"environment": "potd",
 					"media": {
 						"youtube": "IOPtLm0VlGA"
 					},
@@ -25,6 +36,779 @@
 							"name": "Guiding Light",
 							"type": "skill",
 							"class": "survivor"
+						}
+					]
+				}
+			]
+		},
+		{
+			"title": "First Look",
+			"products": [
+				"potd"
+			],
+			"sources": [
+				{
+					"guest": {
+						"name": "Fantasy Flight Games"
+					},
+					"title": "Power of the Dreamlands",
+					"date": "2026-11-19",
+					"environment": "potd",
+					"official": true,
+					"cardByCard": true,
+					"media": {
+						"url": "https://www.fantasyflightgames.com/power-of-the-dreamlands/"
+					},
+					"cards": [
+						{
+							"code": "14071",
+							"text": "Call of the Dreamlands"
+						},
+						{
+							"code": "14003",
+							"text": "Knight’s Longsword"
+						},
+						{
+							"code": "14008",
+							"text": "Dream Mastery"
+						},
+						{
+							"code": "14013",
+							"text": "Somnium Shotcaster"
+						},
+						{
+							"code": "14002",
+							"text": "Knight of Celephaïs"
+						},
+						{
+							"code": "14011",
+							"text": "Oathsworn"
+						},
+						{
+							"code": "14016",
+							"text": "Grimoire of Ages"
+						},
+						{
+							"code": "14017",
+							"text": "Lunar Charts"
+						},
+						{
+							"code": "14026",
+							"text": "Light of Ilarnek"
+						},
+						{
+							"code": "14028",
+							"text": "Idol of Bokrug"
+						},
+						{
+							"code": "14021",
+							"text": "Oneiric Insight"
+						},
+						{
+							"code": "14030",
+							"text": "Dalkura"
+						},
+						{
+							"code": "14033",
+							"text": "Corsair’s Cache"
+						},
+						{
+							"code": "14034",
+							"text": "Double Team"
+						},
+						{
+							"code": "14040",
+							"text": "Blade of the Sky-Sea"
+						},
+						{
+							"code": "14042",
+							"text": "Boarding Party"
+						},
+						{
+							"code": "14043",
+							"text": "Enchanting Fife"
+						},
+						{
+							"code": "14048",
+							"text": "Veil of Thalarion"
+						},
+						{
+							"code": "14045",
+							"text": "Luke Robinson"
+						},
+						{
+							"code": "14052",
+							"text": "Sigil of Thalarion"
+						},
+						{
+							"code": "14054",
+							"text": "Lunar Sight"
+						},
+						{
+							"code": "14055",
+							"text": "Reality Fracture"
+						},
+						{
+							"code": "14057",
+							"text": "Explorer’s Sextant"
+						},
+						{
+							"code": "14060",
+							"text": "Dream Quest"
+						},
+						{
+							"code": "14061",
+							"text": "Dreams of Peace"
+						},
+						{
+							"code": "14067",
+							"text": "Lash of Ulthar"
+						},
+						{
+							"code": "14070",
+							"text": "Staff of Atal"
+						}
+					]
+				},
+				{
+					"by": "playing-board-games",
+					"title": "The First Look at Arkham Horror: The Card Game's Next Expansion! (Power of the Dreamlands)",
+					"date": "2026-11-20",
+					"environment": "potd",
+					"media": {
+						"youtube": "qkNBcHBX7wA"
+					},
+					"cards": [
+						{
+							"code": "14071",
+							"start": "4:14"
+						},
+						{
+							"code": "14003",
+							"start": "5:58"
+						},
+						{
+							"code": "14008",
+							"start": "10:00"
+						},
+						{
+							"code": "14013",
+							"start": "12:33"
+						},
+						{
+							"code": "14002",
+							"start": "15:10"
+						},
+						{
+							"code": "14011",
+							"start": "17:04"
+						},
+						{
+							"code": "14016",
+							"start": "21:19"
+						},
+						{
+							"code": "14017",
+							"start": "23:45"
+						},
+						{
+							"code": "14026",
+							"start": "25:29"
+						},
+						{
+							"code": "14028",
+							"start": "26:42"
+						},
+						{
+							"code": "14021",
+							"start": "28:48"
+						},
+						{
+							"code": "14030",
+							"start": "30:08"
+						},
+						{
+							"code": "14033",
+							"start": "31:35"
+						},
+						{
+							"code": "14034",
+							"start": "34:00"
+						},
+						{
+							"code": "14040",
+							"start": "36:17"
+						},
+						{
+							"code": "14042",
+							"start": "38:38"
+						},
+						{
+							"code": "14043",
+							"start": "40:51"
+						},
+						{
+							"code": "14048",
+							"start": "44:52"
+						},
+						{
+							"code": "14045",
+							"start": "47:33"
+						},
+						{
+							"code": "14054",
+							"start": "50:38"
+						},
+						{
+							"code": "14055",
+							"start": "52:31"
+						},
+						{
+							"code": "14052",
+							"start": "53:40"
+						},
+						{
+							"code": "14060",
+							"start": "55:07"
+						},
+						{
+							"code": "14057",
+							"start": "58:08"
+						},
+						{
+							"code": "14067",
+							"start": "59:03"
+						},
+						{
+							"code": "14070",
+							"start": "1:01:45"
+						},
+						{
+							"code": "14061",
+							"start": "1:04:05"
+						}
+					]
+				},
+				{
+					"by": "rite-of-seeking",
+					"title": "OPINION: Jokes on You, FFG. I Was Already Playing All My Cards Facedown.",
+					"date": "2026-11-20",
+					"environment": "potd",
+					"media": {
+						"url": "https://riteofseeking.com/2026/11/20/opinion-jokes-on-you-ffg-i-was-already-playing-all-my-cards-facedown/"
+					},
+					"cards": []
+				},
+				{
+					"by": "ancient-evils",
+					"title": "Dreamlands: Spoiler Roundup #1",
+					"date": "2026-11-20",
+					"environment": "potd",
+					"media": {
+						"url": "https://derbk.com/ancientevils/dreamlands-spoiler-roundup-1/"
+					},
+					"cards": [
+						{
+							"code": "14002",
+							"text": "I’m enjoying how many Guardian allies"
+						},
+						{
+							"code": "14003",
+							"text": "This is much more interesting. With Machete"
+						},
+						{
+							"code": "14008",
+							"text": "If only this has either two willpower"
+						},
+						{
+							"code": "14011",
+							"text": "Something that is worth noting here is that this card puts a replacement effect"
+						},
+						{
+							"code": "14013",
+							"text": "Fast on a dreaming card is interesting."
+						},
+						{
+							"code": "14016",
+							"text": "Hey, chapter 2 has its own Scroll of Secrets"
+						},
+						{
+							"code": "14017",
+							"text": "Awww, not a tome."
+						},
+						{
+							"code": "14021",
+							"text": "You get to dream up any card in your deck."
+						},
+						{
+							"code": "14026",
+							"text": "As someone who plays only two-handed"
+						},
+						{
+							"code": "14028",
+							"text": "Turns one dream counter per round into a secret."
+						},
+						{
+							"code": "14030",
+							"text": "Rogue does get the flexibility to just ignore Dreaming"
+						},
+						{
+							"code": "14033",
+							"text": "Searching for any Item, not restricted to Tool or Weapon"
+						},
+						{
+							"code": "14034",
+							"text": "I am not a fan of all these quasi-skill events"
+						},
+						{
+							"code": "14040",
+							"text": "This one I like a lot. An excellent weapon to have as a sidearm"
+						},
+						{
+							"code": "14042",
+							"text": "This is what I am looking for in a level 5 event."
+						},
+						{
+							"code": "14043",
+							"text": "As long as you have a “sacrificial” dream card"
+						},
+						{
+							"code": "14045",
+							"text": "That’s… kind of neat."
+						},
+						{
+							"code": "14048",
+							"text": "An example of how we are rewarded for keeping one dream card in suspension"
+						},
+						{
+							"code": "14052",
+							"text": "Even more than the Veil of Thalarion"
+						},
+						{
+							"code": "14054",
+							"text": "Mystics also get the regularly scheduled spell assets"
+						},
+						{
+							"code": "14055",
+							"text": "Mystics also get the regularly scheduled spell assets"
+						},
+						{
+							"code": "14057",
+							"text": "Pretty good. A repeatable source of extra clues for Survivor"
+						},
+						{
+							"code": "14060",
+							"text": "It’s a Perception that costs 1"
+						},
+						{
+							"code": "14061",
+							"text": "Eh, not quite. Survivors are usually able to handle their treacheries"
+						},
+						{
+							"code": "14067",
+							"text": "The fighting counterpart to the Sextant."
+						},
+						{
+							"code": "14070",
+							"text": "This is crazy good in the right deck."
+						},
+						{
+							"code": "14071",
+							"text": "A tutor and cost reduction in one?"
+						}
+					]
+				},
+				{
+					"by": "rite-of-seeking",
+					"title": "Dexter Makes Luke Dream Forever — “Power of the Dreamlands” Deck Concept for Current",
+					"date": "2026-11-22",
+					"environment": "potd",
+					"media": {
+						"url": "https://riteofseeking.com/2026/11/22/dexter-makes-luke-dream-forever-power-of-the-dreamlands-deck-concept-for-current/"
+					},
+					"cards": [
+						{
+							"code": "14045",
+							"text": "the new Ally form of Luke Robinson"
+						},
+						{
+							"code": "12010",
+							"text": "Chapter 2 Dexter Drake is probably one of the biggest winners"
+						},
+						{
+							"code": "14071",
+							"text": "Particularly the neutral card Call of the Dreamlands"
+						},
+						{
+							"code": "14052",
+							"text": "With Sigil of Thalarion, if you have a card"
+						},
+						{
+							"code": "14054",
+							"text": "Let’s start with level 3 Lunar Sight and Reality Fracture"
+						},
+						{
+							"code": "14055",
+							"text": "Let’s start with level 3 Lunar Sight and Reality Fracture"
+						},
+						{
+							"code": "14048",
+							"text": "Veil of Thalarion is a huge support card that works perfectly"
+						},
+						{
+							"code": "14043",
+							"text": "Enchanting Fife also makes an investigator heal a horror"
+						},
+						{
+							"code": "14033",
+							"text": "that I want to highlight for Dexter is Corsair’s Cache"
+						},
+						{
+							"code": "12063",
+							"text": "Then, we can take Spiritual Intuition."
+						}
+					]
+				},
+				{
+					"by": "rite-of-seeking",
+					"title": "In 3 Rounds From Now, These Enemies Will Be Sorry They Messed With Me",
+					"date": "2026-11-23",
+					"environment": "potd",
+					"media": {
+						"url": "https://riteofseeking.com/2026/11/23/in-3-rounds-from-now-these-enemies-will-be-sorry-they-messed-with-me/"
+					},
+					"cards": [
+						{
+							"code": "14003"
+						}
+					]
+				},
+				{
+					"by": "quick-learner",
+					"title": "Our First Thoughts About the Power of the Dreamlands Cards! (Arkham Horror Discussion)",
+					"date": "2026-11-24",
+					"environment": "potd",
+					"media": {
+						"youtube": "9XXSrT88tto"
+					},
+					"cards": [
+						{
+							"code": "14002",
+							"start": "22:06"
+						},
+						{
+							"code": "14003",
+							"start": "26:53"
+						},
+						{
+							"code": "14013",
+							"start": "31:11"
+						},
+						{
+							"code": "14011",
+							"start": "34:42"
+						},
+						{
+							"code": "14008",
+							"start": "38:43"
+						},
+						{
+							"code": "14016",
+							"start": "42:46"
+						},
+						{
+							"code": "14017",
+							"start": "46:13"
+						},
+						{
+							"code": "14028",
+							"start": "48:47"
+						},
+						{
+							"code": "14026",
+							"start": "52:17"
+						},
+						{
+							"code": "14021",
+							"start": "54:44"
+						},
+						{
+							"code": "14040",
+							"start": "58:52"
+						},
+						{
+							"code": "14030",
+							"start": "1:02:33"
+						},
+						{
+							"code": "14042",
+							"start": "1:06:32"
+						},
+						{
+							"code": "14033",
+							"start": "1:09:08"
+						},
+						{
+							"code": "14034",
+							"start": "1:12:16"
+						},
+						{
+							"code": "14043",
+							"start": "1:15:05"
+						},
+						{
+							"code": "14045",
+							"start": "1:17:38"
+						},
+						{
+							"code": "14054",
+							"start": "1:21:27"
+						},
+						{
+							"code": "14055",
+							"start": "1:21:27"
+						},
+						{
+							"code": "14052",
+							"start": "1:27:39"
+						},
+						{
+							"code": "14048",
+							"start": "1:30:59"
+						},
+						{
+							"code": "14057",
+							"start": "1:34:30"
+						},
+						{
+							"code": "14067",
+							"start": "1:39:03"
+						},
+						{
+							"code": "14070",
+							"start": "1:41:36"
+						},
+						{
+							"code": "14060",
+							"start": "1:45:49"
+						},
+						{
+							"code": "14061",
+							"start": "1:55:45"
+						},
+						{
+							"code": "14071",
+							"start": "1:57:54"
+						}
+					]
+				},
+				{
+					"by": "playing-board-games",
+					"title": "Let's chat about the new Dreaming mechanic | The Arkham Horror \"Podcast\"",
+					"date": "2026-11-26",
+					"environment": "potd",
+					"media": {
+						"youtube": "Rfk7Aulow78"
+					},
+					"cards": [
+						{
+							"code": "14013",
+							"start": "5:06"
+						},
+						{
+							"code": "14003",
+							"start": "7:21"
+						},
+						{
+							"code": "14002",
+							"start": "11:10"
+						},
+						{
+							"code": "14016",
+							"start": "19:10"
+						},
+						{
+							"code": "14021",
+							"start": "20:29"
+						},
+						{
+							"code": "14060",
+							"start": "21:50"
+						},
+						{
+							"code": "14070",
+							"start": "23:20"
+						},
+						{
+							"code": "14067",
+							"start": "25:10"
+						},
+						{
+							"code": "14057",
+							"start": "25:49"
+						},
+						{
+							"code": "14040",
+							"start": "29:24"
+						},
+						{
+							"code": "14042",
+							"start": "31:26"
+						},
+						{
+							"code": "14034",
+							"start": "34:25"
+						},
+						{
+							"code": "14054",
+							"start": "36:35"
+						},
+						{
+							"code": "14055",
+							"start": "36:35"
+						},
+						{
+							"code": "14043",
+							"start": "40:43"
+						},
+						{
+							"code": "14028",
+							"start": "42:53"
+						},
+						{
+							"code": "14017",
+							"start": "43:29"
+						},
+						{
+							"code": "14071",
+							"start": "49:47"
+						},
+						{
+							"code": "14045",
+							"start": "54:31"
+						},
+						{
+							"code": "14011",
+							"start": "56:22"
+						}
+					]
+				},
+				{
+					"by": "playing-board-games",
+					"title": "Our initial thoughts on Power of the Dreamlands (Arkham Horror: The Card Game)",
+					"date": "2026-11-29",
+					"environment": "potd",
+					"media": {
+						"youtube": "h89mjZjt888"
+					},
+					"cards": [
+						{
+							"code": "14003",
+							"start": "10:20"
+						},
+						{
+							"code": "14013",
+							"start": "11:25"
+						},
+						{
+							"code": "14008",
+							"start": "12:20"
+						},
+						{
+							"code": "14002",
+							"start": "12:41"
+						},
+						{
+							"code": "14011",
+							"start": "18:14"
+						},
+						{
+							"code": "14016",
+							"start": "19:03"
+						},
+						{
+							"code": "14017",
+							"start": "20:31"
+						},
+						{
+							"code": "14028",
+							"start": "21:25"
+						},
+						{
+							"code": "14026",
+							"start": "23:59"
+						},
+						{
+							"code": "14021",
+							"start": "25:11"
+						},
+						{
+							"code": "14071",
+							"start": "26:33"
+						},
+						{
+							"code": "14030",
+							"start": "27:00"
+						},
+						{
+							"code": "14040",
+							"start": "27:39"
+						},
+						{
+							"code": "14034",
+							"start": "28:04"
+						},
+						{
+							"code": "14033",
+							"start": "29:59"
+						},
+						{
+							"code": "14042",
+							"start": "31:38"
+						},
+						{
+							"code": "14043",
+							"start": "32:28"
+						},
+						{
+							"code": "14045",
+							"start": "33:32"
+						},
+						{
+							"code": "14054",
+							"start": "36:39"
+						},
+						{
+							"code": "14055",
+							"start": "36:39"
+						},
+						{
+							"code": "14052",
+							"start": "40:14"
+						},
+						{
+							"code": "14048",
+							"start": "41:01"
+						},
+						{
+							"code": "14057",
+							"start": "41:56"
+						},
+						{
+							"code": "14067",
+							"start": "44:39"
+						},
+						{
+							"code": "14070",
+							"start": "46:37"
+						},
+						{
+							"code": "14060",
+							"start": "47:34"
+						},
+						{
+							"code": "14061",
+							"start": "50:00"
 						}
 					]
 				}

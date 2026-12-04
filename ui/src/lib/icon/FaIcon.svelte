@@ -35,6 +35,7 @@ Render Font Awesome icons using webfont with Tailwind styling support.
 		[FaIconType.CheckBox]: 'fa-square',
 		[FaIconType.CheckBoxChecked]: 'fa-square-check',
 		[FaIconType.Investigator]: 'fa-user',
+		[FaIconType.PlayGroup]: 'fa-people-group',
 		[FaIconType.Expand]: 'fa-arrow-up-right-and-arrow-down-left-from-center',
 		[FaIconType.Advanced]: 'fa-triple-chevrons-up',
 		[FaIconType.Reward]: 'fa-gift',
@@ -48,6 +49,7 @@ Render Font Awesome icons using webfont with Tailwind styling support.
 		[FaIconType.Researched]: 'fa-graduation-cap',
 		[FaIconType.Fast]: 'fa-bolt',
 		[FaIconType.Starting]: 'fa-hand-holding-star',
+		[FaIconType.Dreaming]: 'fa-crystal-ball',
 		[FaIconType.Ultimatum]: 'fa-galaxy',
 		[FaIconType.Boon]: 'fa-sparkles',
 		[FaIconType.GroupingSorting]: 'fa-sliders-h',
@@ -91,6 +93,7 @@ Render Font Awesome icons using webfont with Tailwind styling support.
 		[FaIconType.Logout]: 'fa-right-from-bracket',
 		[FaIconType.WidgetRequiresExtra]: 'fa-clipboard',
 		[FaIconType.StandaloneSource]: 'fa-puzzle-piece',
+		[FaIconType.Key]: 'fa-key',
 		[FaIconType.Achievement]: 'fa-trophy',
 		[FaIconType.AchievementManual]: 'fa-pencil',
 		[FaIconType.AchievementInferred]: 'fa-gears',
@@ -106,7 +109,9 @@ Render Font Awesome icons using webfont with Tailwind styling support.
 		[FaIconType.Sanity]: 'fa-brain',
 		[FaIconType.Resource]: 'fa-coins',
 		[FaIconType.DrawCards]: 'fa-cards',
-		[FaIconType.RuleReference]: 'fa-book'
+		[FaIconType.RuleReference]: 'fa-book',
+		[FaIconType.Search]: 'fa-magnifying-glass',
+		[FaIconType.Star]: 'fa-star'
 	};
 </script>
 

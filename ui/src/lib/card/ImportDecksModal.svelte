@@ -25,7 +25,10 @@ Has three phases: input, loading, and result display with tabs.
 		isOpen: boolean;
 		onClose: () => void;
 		confirmButtonText: string;
-		onConfirm: (decks: Deck[]) => void;
+		/**
+		 * The fetched decks. In batch mode, also the lines that could not be fetched.
+		 */
+		onConfirm: (decks: Deck[], failed?: { input: string; error: string }[]) => void;
 		cardResolver: CardResolver;
 		taboos: Taboo[];
 		localizationResolver?: LocalizationResolver;
@@ -213,7 +216,10 @@ Has three phases: input, loading, and result display with tabs.
 			const successfulDecks = importResults
 				.filter((result): result is { success: true; deck: Deck } => result.success)
 				.map((result) => result.deck);
-			onConfirm(successfulDecks);
+			const failed = importResults.flatMap((result, i) =>
+				result.success ? [] : [{ input: validInputs[i], error: result.error }]
+			);
+			onConfirm(successfulDecks, failed);
 		} else {
 			phase = 'result';
 			activeTabIndex = 0;

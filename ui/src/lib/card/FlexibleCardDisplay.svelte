@@ -56,10 +56,18 @@ Flexible card display with multiple rendering modes and checklist functionality.
 		/** Render each card's `iconCount` as a small badge in the icons and scans views. */
 		showIconCount?: boolean;
 		/**
+		 * In the icons view, the groups flow on as one with a thin bar where each next one starts.
+		 */
+		groupBars?: boolean;
+		/**
 		 * Fired whenever the user applies new grouping/sorting from the modal.
 		 * Use this to mirror state to the URL, storage, or analytics.
 		 */
 		onSettingsApply?: (settings: GroupingSortingSettings) => void;
+		/**
+		 * What clicking a card does instead of magnifying it, null for nothing, except in checklist mode.
+		 */
+		cardAction?: (item: CardItem) => (() => void) | null;
 		/**
 		 * Makes each card a link instead of magnifying it, except in checklist mode.
 		 */
@@ -68,6 +76,10 @@ Flexible card display with multiple rendering modes and checklist functionality.
 		 * Shown with each card, in every view.
 		 */
 		cardFooter?: Snippet<[CardItem]>;
+		/**
+		 * Shown beside a card's magnified picture, such as its text.
+		 */
+		magnifiedAside?: Snippet<[Card]>;
 	}
 
 	const {
@@ -82,9 +94,12 @@ Flexible card display with multiple rendering modes and checklist functionality.
 		hideViewMode = false,
 		hideGroupingSorting = false,
 		showIconCount = false,
+		groupBars = false,
 		onSettingsApply,
+		cardAction,
 		cardHref,
-		cardFooter
+		cardFooter,
+		magnifiedAside
 	}: Prop = $props();
 
 	type DisplayMode = 'icons' | 'scans' | 'list';
@@ -175,6 +190,10 @@ Flexible card display with multiple rendering modes and checklist functionality.
 		checklistState = new SvelteMap(checklistState); // Trigger reactivity
 	}
 
+	const handleAction = $derived(
+		cardAction ? (_card: Card, item: CardItem) => cardAction(item)?.() : undefined
+	);
+
 	function handleChecklistModeChange() {
 		checklistMode = !checklistMode;
 		if (checklistMode && !isChecklistInitialized) {
@@ -241,9 +260,12 @@ Flexible card display with multiple rendering modes and checklist functionality.
 				groups={displayGroups}
 				{languageCode}
 				{showIconCount}
+				{groupBars}
 				onClick={checklistMode ? handleIconsOrListClick : undefined}
+				{cardAction}
 				cardHref={checklistMode ? undefined : cardHref}
 				{cardFooter}
+				{magnifiedAside}
 			/>
 		</div>
 	{:else if displayMode === 'scans'}
@@ -251,9 +273,10 @@ Flexible card display with multiple rendering modes and checklist functionality.
 			<CardScanFullSmallGrid
 				groups={displayGroups}
 				{languageCode}
-				onClick={checklistMode ? handleScansClick : undefined}
+				onClick={checklistMode ? handleScansClick : handleAction}
 				cardHref={checklistMode ? undefined : cardHref}
 				{cardFooter}
+				{magnifiedAside}
 				showCardName
 				{hideQuantity}
 				{showIconCount}
@@ -264,9 +287,10 @@ Flexible card display with multiple rendering modes and checklist functionality.
 			<CardLineList
 				groups={displayGroups}
 				{languageCode}
-				onClick={checklistMode ? handleIconsOrListClick : undefined}
+				onClick={checklistMode ? handleIconsOrListClick : handleAction}
 				cardHref={checklistMode ? undefined : cardHref}
 				{cardFooter}
+				{magnifiedAside}
 				{hideQuantity}
 			/>
 		</div>

@@ -356,7 +356,7 @@ Complete deck display with banner, investigator cards, list view, and grid view.
 {/snippet}
 
 {#snippet deckDisplayList()}
-	<div class="flex justify-center">
+	<div class="flex justify-center-safe">
 		<DeckDisplayList
 			{mainCards}
 			{sideCards}
@@ -385,11 +385,11 @@ Complete deck display with banner, investigator cards, list view, and grid view.
 		}}
 	/>
 {:else if showDescriptionReader}
-	<!-- Two-column layout with description reader -->
-	<div class="flex flex-wrap justify-center gap-2">
+	<!-- Deck list beside the description where both fit, the description alone where they don't. -->
+	<div class="flex justify-center gap-2">
 		<!-- Left column: Deck list -->
 		<div
-			class="border-primary-300 dark:border-primary-700 h-[80vh] w-[550px] overflow-y-auto rounded border p-4"
+			class="border-primary-300 dark:border-primary-700 hidden h-[80vh] w-[550px] min-w-0 overflow-y-auto rounded border p-4 xl:block"
 		>
 			<div class="flex flex-col gap-2">
 				{@render bannerAndInvestigator()}
@@ -399,7 +399,7 @@ Complete deck display with banner, investigator cards, list view, and grid view.
 
 		<!-- Right column: Description reader -->
 		<div
-			class="border-primary-300 dark:border-primary-700 h-[80vh] w-[600px] overflow-hidden rounded border"
+			class="border-primary-300 dark:border-primary-700 w-full shrink-0 overflow-clip rounded border xl:h-[80vh] xl:w-[600px]"
 		>
 			<DeckDescriptionReader
 				descriptionMd={deckLatestForwarded.descriptionMd}

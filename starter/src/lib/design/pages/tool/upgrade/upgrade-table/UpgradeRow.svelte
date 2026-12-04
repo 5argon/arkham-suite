@@ -6,7 +6,7 @@
 	import { placeholderCard, type Row } from '$lib/tool/upgrade/interface';
 	import type { RowActionEvents, RowEditEvents } from '$lib/tool/upgrade/upgrade-table/row-events';
 	import { type CardResolver } from '@5argon/arkham-kohaku';
-	import { CardLine, FaIcon, FaIconType } from '@5argon/arkham-life-ui';
+	import { FaIcon, FaIconType } from '@5argon/arkham-life-ui';
 
 	import CardBlockUpDown from './CardBlockUpDown.svelte';
 	import EditableNumberCell from './EditableNumberCell.svelte';
@@ -27,7 +27,6 @@
 		rowEditEvents: RowEditEvents;
 		rowDragging?: boolean;
 		onRowDraggingChanged: (dragging: boolean) => void;
-		viewMode: boolean;
 	}
 
 	let {
@@ -39,8 +38,7 @@
 		rowActionEvents,
 		rowEditEvents,
 		rowDragging = false,
-		onRowDraggingChanged,
-		viewMode
+		onRowDraggingChanged
 	}: Props = $props();
 
 	let leftCard = $derived(
@@ -155,27 +153,22 @@
 <!-- Must not have preventDefault on the dragstart below, otherwise it disables dragging of the individual card
 nested inside this table row. -->
 <tr
-	class={viewMode
-		? 'border-b border-primary-200 dark:border-primary-700'
-		: 'bg-primary-100 dark:bg-primary-900 rounded'}
+	class="bg-primary-100 dark:bg-primary-900 rounded"
 	class:divider-row={row.divider}
 	draggable={rowDraggable ? 'true' : false}
 	ondragend={rowDraggable ? dragEndHander : undefined}
 	ondragstart={rowDraggable ? dragStartHandler : undefined}
 	tabindex={index}
 >
-	{#if !viewMode}
-		<RowActionFront
-			onDelete={rowActionEvents.onDelete}
-			hoveringOnGrip={(hovering) => {
-				rowDraggable = hovering;
-			}}
-		/>
-	{/if}
+	<RowActionFront
+		onDelete={rowActionEvents.onDelete}
+		hoveringOnGrip={(hovering) => {
+			rowDraggable = hovering;
+		}}
+	/>
 	{#if row.divider}
 		<td class="divider-cell" colspan={5}>
 			<UpgradeDivider
-				{viewMode}
 				text={row.dividerText}
 				onTextChanged={(t) => {
 					rowEditEvents.onDividerTextChanged(t);
@@ -185,72 +178,50 @@ nested inside this table row. -->
 		<td class="xp-cell col-xp-total">
 			<EditableNumberCell
 				currentNumber={row.dividerXpCumulativeUnlock ? row.carryoverXp : calculatedCumulativeXp}
-				editingLevel={viewMode
-					? 'just-text'
-					: row.dividerXpCumulativeUnlock
-						? 'editable'
-						: 'greyed-out'}
+				editingLevel={row.dividerXpCumulativeUnlock ? 'editable' : 'greyed-out'}
 				onEndEdit={rowEditEvents.onCarryoverXpChanged}
 				suffixText="XP"
 			/>
 		</td>
 	{:else}
 		<td class="mark-cell col-mark">
-			{#if viewMode}
-				<EditableSmallCell
-					justText={true}
-					currentText={row.mark}
-					onChange={rowEditEvents.onMarkChanged}
-				/>
-			{:else}
-				<EditableSmallCell
-					justText={false}
-					currentText={row.mark}
-					onChange={rowEditEvents.onMarkChanged}
-				/>
-			{/if}
+			<EditableSmallCell currentText={row.mark} onChange={rowEditEvents.onMarkChanged} />
 		</td>
 		<td class="card-cell col-left-card">
 			{#if leftCard !== null}
-				{#if viewMode}
-					<CardLine card={leftCard} />
-				{:else}
-					<CardBlockUpDown
-						card={leftCard}
-						cardId={leftCard.code}
-						customizable={leftCard.customizationOptions !== undefined}
-						onClickDelete={rowActionEvents.onDeleteLeft}
-						showDeleteButtons={true}
-						onDropSwap={(fi, fr, fc) => {
-							rowEditEvents.onDropSwap(fi, fr, fc, false);
-						}}
-						{index}
-						right={false}
-						disableHoverEffects={rowDragging}
-					/>
-				{/if}
-			{:else if !viewMode}
-				{#if row.left === placeholderCard}
-					<CardBlockUpDown
-						card={null}
-						cardId={placeholderCard}
-						onClickDelete={rowActionEvents.onDeleteLeft}
-						showDeleteButtons={true}
-						{index}
-						right={false}
-						onDropSwap={(fi, fr, fc) => {
-							rowEditEvents.onDropSwap(fi, fr, fc, false);
-						}}
-						disableHoverEffects={rowDragging}
-					/>
-				{:else}
-					<GreyEmpty
-						onDropSwap={(fi, fr, fc) => {
-							rowEditEvents.onDropSwap(fi, fr, fc, false);
-						}}
-						disableHoverEffects={rowDragging}
-					/>
-				{/if}
+				<CardBlockUpDown
+					card={leftCard}
+					cardId={leftCard.code}
+					customizable={leftCard.customizationOptions !== undefined}
+					onClickDelete={rowActionEvents.onDeleteLeft}
+					showDeleteButtons={true}
+					onDropSwap={(fi, fr, fc) => {
+						rowEditEvents.onDropSwap(fi, fr, fc, false);
+					}}
+					{index}
+					right={false}
+					disableHoverEffects={rowDragging}
+				/>
+			{:else if row.left === placeholderCard}
+				<CardBlockUpDown
+					card={null}
+					cardId={placeholderCard}
+					onClickDelete={rowActionEvents.onDeleteLeft}
+					showDeleteButtons={true}
+					{index}
+					right={false}
+					onDropSwap={(fi, fr, fc) => {
+						rowEditEvents.onDropSwap(fi, fr, fc, false);
+					}}
+					disableHoverEffects={rowDragging}
+				/>
+			{:else}
+				<GreyEmpty
+					onDropSwap={(fi, fr, fc) => {
+						rowEditEvents.onDropSwap(fi, fr, fc, false);
+					}}
+					disableHoverEffects={rowDragging}
+				/>
 			{/if}
 		</td>
 		<td class="arrow-cell col-arrow">
@@ -265,62 +236,55 @@ nested inside this table row. -->
 		</td>
 		<td class="card-cell col-right-card">
 			{#if rightCard !== null}
-				{#if viewMode}
-					<CardLine card={rightCard} />
-				{:else}
-					<CardBlockUpDown
-						card={rightCard}
-						cardId={rightCard.code}
-						{viewMode}
-						customizable={rightCard.customizationOptions !== undefined}
-						checkedBoxes={row.custom ? customizationBoxes : 0}
-						isCustomActive={row.custom}
-						customizationChoice={row.customizationChoice}
-						customizationCount={rightCard.customizationOptions?.filter((x) => x.xp > 0).length ?? 0}
-						customizationText={rightCard.customizationOptions?.filter((x) => x.xp > 0)[
-							row.customizationChoice
-						]?.text}
-						onClickDelete={rowActionEvents.onDeleteRight}
-						showDeleteButtons={!viewMode}
-						{index}
-						right={true}
-						onDropSwap={(fi, fr, fc) => {
-							rowEditEvents.onDropSwap(fi, fr, fc, true);
-						}}
-						onCustomizableCycle={() => {
-							rowEditEvents.onCustomizableCycle(cardResolver);
-						}}
-						disableHoverEffects={rowDragging}
-					/>
-				{/if}
-			{:else if !viewMode}
-				{#if row.right === placeholderCard}
-					<CardBlockUpDown
-						card={null}
-						cardId={placeholderCard}
-						onClickDelete={rowActionEvents.onDeleteRight}
-						showDeleteButtons={true}
-						{index}
-						right={true}
-						onDropSwap={(fi, fr, fc) => {
-							rowEditEvents.onDropSwap(fi, fr, fc, true);
-						}}
-						disableHoverEffects={rowDragging}
-					/>
-				{:else}
-					<GreyEmpty
-						onDropSwap={(fi, fr, fc) => {
-							rowEditEvents.onDropSwap(fi, fr, fc, true);
-						}}
-						disableHoverEffects={rowDragging}
-					/>
-				{/if}
+				<CardBlockUpDown
+					card={rightCard}
+					cardId={rightCard.code}
+					customizable={rightCard.customizationOptions !== undefined}
+					checkedBoxes={row.custom ? customizationBoxes : 0}
+					isCustomActive={row.custom}
+					customizationChoice={row.customizationChoice}
+					customizationCount={rightCard.customizationOptions?.filter((x) => x.xp > 0).length ?? 0}
+					customizationText={rightCard.customizationOptions?.filter((x) => x.xp > 0)[
+						row.customizationChoice
+					]?.text}
+					onClickDelete={rowActionEvents.onDeleteRight}
+					showDeleteButtons={true}
+					{index}
+					right={true}
+					onDropSwap={(fi, fr, fc) => {
+						rowEditEvents.onDropSwap(fi, fr, fc, true);
+					}}
+					onCustomizableCycle={() => {
+						rowEditEvents.onCustomizableCycle(cardResolver);
+					}}
+					disableHoverEffects={rowDragging}
+				/>
+			{:else if row.right === placeholderCard}
+				<CardBlockUpDown
+					card={null}
+					cardId={placeholderCard}
+					onClickDelete={rowActionEvents.onDeleteRight}
+					showDeleteButtons={true}
+					{index}
+					right={true}
+					onDropSwap={(fi, fr, fc) => {
+						rowEditEvents.onDropSwap(fi, fr, fc, true);
+					}}
+					disableHoverEffects={rowDragging}
+				/>
+			{:else}
+				<GreyEmpty
+					onDropSwap={(fi, fr, fc) => {
+						rowEditEvents.onDropSwap(fi, fr, fc, true);
+					}}
+					disableHoverEffects={rowDragging}
+				/>
 			{/if}
 		</td>
 		<td class="xp-cell col-xp-cost">
 			<EditableNumberCell
 				currentNumber={row.xpUnlock ? row.xp : calculatedXp}
-				editingLevel={viewMode ? 'just-text' : row.xpUnlock ? 'editable' : 'greyed-out'}
+				editingLevel={row.xpUnlock ? 'editable' : 'greyed-out'}
 				onEndEdit={rowEditEvents.onXpChanged}
 				suffixText="XP"
 			/>
@@ -328,23 +292,21 @@ nested inside this table row. -->
 		<td class="xp-cell col-xp-total">
 			<EditableNumberCell
 				currentNumber={calculatedCumulativeXp}
-				editingLevel={viewMode ? 'just-text' : 'greyed-out'}
+				editingLevel="greyed-out"
 				suffixText="XP"
 			/>
 		</td>
 	{/if}
-	{#if !viewMode}
-		{#if row.divider}
-			<RowActionBack
-				xpLock={row.dividerXpCumulativeUnlock}
-				onXpLockChanged={(e) => rowEditEvents.onXpCumulativeLockChanged(e, calculatedCumulativeXp)}
-			/>
-		{:else}
-			<RowActionBack
-				xpLock={row.xpUnlock}
-				onXpLockChanged={(e) => rowEditEvents.onXpLockChanged(e, calculatedXp)}
-			/>
-		{/if}
+	{#if row.divider}
+		<RowActionBack
+			xpLock={row.dividerXpCumulativeUnlock}
+			onXpLockChanged={(e) => rowEditEvents.onXpCumulativeLockChanged(e, calculatedCumulativeXp)}
+		/>
+	{:else}
+		<RowActionBack
+			xpLock={row.xpUnlock}
+			onXpLockChanged={(e) => rowEditEvents.onXpLockChanged(e, calculatedXp)}
+		/>
 	{/if}
 </tr>
 

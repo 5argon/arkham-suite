@@ -47,7 +47,7 @@ I'm not talking about [<span class="fg-rogue">Trish Scarborough</span>](/card/12
 
 In a hypothetical situation where you are not getting any enemies despite having all the ingredients for every step, playing [<span class="fg-rogue">Paint the Town Red</span>](/card/12051) would be excellent.
 
-Since it is a team card, you will rarely see it in online decklists, because those are built in a vacuum, ready to slot in, and not for a specific team. I do think this card is **great** if you build your Rogue together with your friends, after looking at their decklists and seeing some of the example cards above. The table talk will be fun, and when you group up to execute your plan, it'll be a good time.
+Since it is a team card you will rarely see it in online decklists. Those are built in a vacuum, ready to slot in and not for a specific team. I do think this card is **great** if you build your Rogue together with your friends after looking at their decklists and seeing some of the example cards above. The table talk will be fun. And when you group up to execute your plan it'll be a good time.
 
 And by the way, "draw it" means that you still have to follow its Spawn instruction. It might not land where you are standing, ruining your plan!
 

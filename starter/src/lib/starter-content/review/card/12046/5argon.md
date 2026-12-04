@@ -42,7 +42,7 @@ You only need to satisfy the restriction at the time you initiate the test. Be i
 
 {{rule 5.001 "Check play restrictions"}}
 
-By the time you arrive at the <span class="icon-free"></span> player windows before and after ST.2, you are free to move, and you'd still be doing the same test on the same target you initiated it with.
+By the time you arrive at the <span class="icon-free"></span> player windows before and after ST.2 you are free to move. And you'd still be doing the same test on the same target you initiated it with.
 
 This comes from the previous chapter's FAQ :
 
@@ -58,9 +58,9 @@ Using the window **before** ST.2, you can get commits from friends who aren't at
 
 For example, you attempt to grab the last 2 remaining clues at your dead-end location. You don't have anything that could get 2 clues in one action. Your friend is waiting nearby with a [<span class="fg-seeker">Deduction</span>](/card/12039) commit in hand. You can move out of this dead end and get the commit, both at once. Passing this test is big action compression for both you and your friend. The clues are discovered at your original location, as if you vacuumed them in from range.
 
-You can also start a **Fight** action against an enemy that's engaged with your friend, then move away to take commits from another friend. When this test resolves, it'll look as if you performed a ranged attack. However, if the enemy has Retaliate and you fail, you'll also get a ranged Retaliate attack from that enemy, on top of hitting your friend, since that is also baked in as a consequence of the test you must resolve in ST.7.
+You can also start a **Fight** action against an enemy that's engaged with your friend, then move away to take commits from another friend. When this test resolves, it'll look as if you performed a ranged attack. However if the enemy has Retaliate and you fail, you'll also get a ranged Retaliate attack from that enemy on top of hitting your friend. That is also baked in as a consequence of the test you must resolve in ST.7.
 
-Maybe the location simply has some sort of hazard you want gone, for example, an Aloof enemy that reduces your stats as long as it's there. If the location's own text says something bad happens, read closely to see whether being away lets you avoid it. For example, this one is pretty clear: you do discover a clue there, but you are no longer at that location.
+Maybe the location simply has some sort of hazard you want gone. For example an Aloof enemy that reduces your stats as long as it's there. If the location's own text says something bad happens, read closely to see whether being away lets you avoid it. For example, this one is pretty clear: you do discover a clue there, but you are no longer at that location.
 
 > **Forced -** After the last clue is discovered from this location: Each investigator at this location takes 1 direct horror.
 
@@ -68,4 +68,4 @@ Maybe the location simply has some sort of hazard you want gone, for example, an
 
 {{timing 4.002 after 4.002 4.006}}
 
-If you decide to move after the commit step, you can receive the commits at your original location, then change where the test will be resolved. You can use this on an evasion to drop an enemy off at a different location from the one where you started and received the commits. Or you can change the target location of anything that triggers in later steps, like [<span class="fg-rogue">Right Under Their Noses</span>](/card/60368) / [<span class="fg-rogue">Right Under Their Noses (3)</span>](/card/60382). If a theoretical investigator that could use both [<span class="fg-rogue">Olivier Bishop</span>](/card/12046) and [<span class="fg-survivor">"Look what I found!"</span>](/card/12078) exist, they would be able to control where they'll get 2 clues!
+If you decide to move after the commit step, you can receive the commits at your original location and then change where the test will be resolved. You can use this on an evasion to drop an enemy off at a different location from the one where you started and received the commits. Or you can change the target location of anything that triggers in later steps, like [<span class="fg-rogue">Right Under Their Noses</span>](/card/60368) / [<span class="fg-rogue">Right Under Their Noses (3)</span>](/card/60382). If a theoretical investigator that could use both [<span class="fg-rogue">Olivier Bishop</span>](/card/12046) and [<span class="fg-survivor">"Look what I found!"</span>](/card/12078) exist, they would be able to control where they'll get 2 clues!

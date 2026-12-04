@@ -53,7 +53,7 @@ Evergreen investigators on the first row and the rest on the second.
 	</div>
 {/snippet}
 
-{@render grid(users.columns, users.rows, 'grid lg:hidden')}
+{@render grid(users.columns, users.rows, 'grid max-md:mx-auto lg:hidden')}
 {@render grid(users.wideColumns, users.wideRows, 'hidden lg:grid')}
 
 <CardLineHoverTooltip card={hovered?.card} referenceElement={hovered?.element} {visible} />

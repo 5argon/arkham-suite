@@ -2,19 +2,20 @@
 	import {
 		BorderedContainer,
 		Button,
-		type CardItem,
+		ButtonGroup,
 		Checkbox,
 		DeckBanner,
 		DeckDisplay,
 		FaIconType,
-		findLinkedCardsSpecial,
 		FlexibleCardDisplay,
 		ImportDecksModal,
 		MarginFull,
 		Modal,
 		PageLead,
 		Tabs,
-		TextParagraph
+		TextParagraph,
+		findLinkedCardsSpecial,
+		type CardItem
 	} from '@5argon/arkham-life-ui';
 	import {
 		type Card,
@@ -320,7 +321,7 @@
 			{#if handedOver === null}
 				<BorderedContainer>
 					<!-- Actions -->
-					<div class="flex flex-wrap items-center gap-2">
+					<ButtonGroup align="start">
 						<Button
 							label="Add More Decks"
 							icon={FaIconType.Plus}
@@ -331,7 +332,7 @@
 							label="Copy Sharing URL"
 							onClick={() => navigator.clipboard.writeText(sharingUrl)}
 						/>
-					</div>
+					</ButtonGroup>
 				</BorderedContainer>
 			{/if}
 

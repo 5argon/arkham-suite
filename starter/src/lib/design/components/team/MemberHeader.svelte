@@ -35,8 +35,19 @@ at a glance. Shared by the deck areas and the team banner.
 		 * Peek row of small card squares under the stats, clipped to one line.
 		 */
 		notableCards?: Card[];
+		/**
+		 * Only the colored strip and the class bar, without the stats row.
+		 */
+		stripOnly?: boolean;
 	}
-	const { investigator, mainCount, classCounts, trailing, notableCards }: Prop = $props();
+	const {
+		investigator,
+		mainCount,
+		classCounts,
+		trailing,
+		notableCards,
+		stripOnly = false
+	}: Prop = $props();
 
 	// The last card stays after leaving, so the tooltip can animate out.
 	let tooltipCard = $state<Card | null>(null);
@@ -128,14 +139,16 @@ at a glance. Shared by the deck areas and the team banner.
 		></div>
 	{/each}
 </div>
-<div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 px-2 py-1">
-	<span class="flex items-center gap-2">
-		<HealthSanity health={investigator.health} sanity={investigator.sanity} />
-		<ImageIconCommit card={investigator} />
-	</span>
-	<AccessSummary {investigator} />
-</div>
-{#if notableCards !== undefined && notableCards.length > 0}
+{#if !stripOnly}
+	<div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 px-2 py-1">
+		<span class="flex items-center gap-2">
+			<HealthSanity health={investigator.health} sanity={investigator.sanity} />
+			<ImageIconCommit card={investigator} />
+		</span>
+		<AccessSummary {investigator} />
+	</div>
+{/if}
+{#if !stripOnly && notableCards !== undefined && notableCards.length > 0}
 	<div class="notable-row px-2 pb-1.5">
 		{#each notableCards as card (card.code)}
 			<div

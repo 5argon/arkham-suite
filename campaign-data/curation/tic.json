@@ -51,10 +51,9 @@
     ]
   },
   "outcomes": {
-    "_notes": "From into_the_maelstrom finale only (R1-R7 win, R8/no_resolution lose). Mid-campaign possess_the_key/possess_a_map (recorded in a_light_in_the_fog's losing resolution too) and the flood-axis flood_has_begun are excluded — they are not clear-signals.",
+    "_notes": "From into_the_maelstrom only. R1 records escaped_yhanthlei on every path, so it is no ending. Its R2 records plot_of_the_deep_ones_was_thwarted (a win), then R4 / R5 add the better wins; its R3 records flood_has_begun, then R6 / R7 add the at-what-cost endings, which win the campaign only with a question mark. R8 / no resolution lose. Mid-campaign possess_the_key / possess_a_map (recorded in a_light_in_the_fog's losing resolution too) are not clear-signals either.",
     "win": [
-      "campaign_notes.plot_of_the_deep_ones_was_thwarted",
-      "campaign_notes.escaped_yhanthlei"
+      "campaign_notes.plot_of_the_deep_ones_was_thwarted"
     ],
     "loss": [
       "campaign_notes.deep_ones_have_flooded_the_earth"

@@ -9,6 +9,7 @@ in Deck Gather or the Team Builder.
 <script lang="ts">
 	import {
 		Button,
+		ButtonGroup,
 		CardLine,
 		FaIconType,
 		HelpParagraph,
@@ -167,7 +168,7 @@ in Deck Gather or the Team Builder.
 				</table>
 			</div>
 		{/each}
-		<div class="flex flex-wrap items-center justify-center gap-2">
+		<ButtonGroup>
 			<Button
 				icon={FaIconType.Reset}
 				label={m.tool_assembler_reset_resolution()}
@@ -197,6 +198,6 @@ in Deck Gather or the Team Builder.
 				label={m.tool_assembler_open_team_builder()}
 				onClick={openTeamBuilder}
 			/>
-		</div>
+		</ButtonGroup>
 	</div>
 </Modal>

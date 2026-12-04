@@ -4,11 +4,11 @@ date: 2026-11-14
 environment: evergreen
 ---
 
-Very powerful card. You get even more clues than when you win, plus it makes any shroud look reachable, even for someone like [<span class="fg-guardian">Daniela Reyes</span>](/card/12001) with just 2 <span class="icon-intellect"></span>. The play cost of 2 is well worth it. It even has decent <span class="icon-intellect"></span><span class="icon-intellect"></span> icons for regular investigation!
+Very powerful card. You get even more clues than when you win. Plus it makes any shroud look reachable, even for someone like [<span class="fg-guardian">Daniela Reyes</span>](/card/12001) with just 2 <span class="icon-intellect"></span>. The play cost of 2 is well worth it. It even has decent <span class="icon-intellect"></span><span class="icon-intellect"></span> icons for regular investigation!
 
-Normally you need around 6 <span class="icon-intellect"></span> to have a go at 4 shroud, and having a go may still need commits to get there, or a valuable [<span class="fg-seeker">Deduction</span>](/card/12039), to get the same amount of clues. If you fail, you might lose a lot of those limited resources. Suddenly, having <span class="icon-intellect"></span> exactly equal to the shroud looks even more appetizing, because you are going to get even more clues than by winning. And since this is a reactive card, you can keep retrying in that general range without losing the [<span class="fg-survivor">"Look what I found!"</span>](/card/12078) in your hand.
+Normally you need around 6 <span class="icon-intellect"></span> to have a go at 4 shroud. And having a go may still need commits to get there or a valuable [<span class="fg-seeker">Deduction</span>](/card/12039) to get the same amount of clues. If you fail, you might lose a lot of those limited resources. Suddenly, having <span class="icon-intellect"></span> exactly equal to the shroud looks even more appetizing because you are going to get even more clues than by winning. And since this is a reactive card, you can keep retrying in that general range without losing the [<span class="fg-survivor">"Look what I found!"</span>](/card/12078) in your hand.
 
-It might look like a test insurance card, but in practice it's used more to intentionally snipe the fail range and cheat 2 clues, since you get more out of failing. [<span class="fg-survivor">Timely Intervention</span>](/card/12081) and [<span class="fg-survivor">Scrape By</span>](/card/12082) also come to mind. Both let you hold the "I win" in hand indefinitely until the right moment comes.
+It might look like a test insurance card, but in practice it's used more to intentionally snipe the fail range and cheat 2 clues since you get more out of failing. [<span class="fg-survivor">Timely Intervention</span>](/card/12081) and [<span class="fg-survivor">Scrape By</span>](/card/12082) also come to mind. Both let you hold the "I win" in hand indefinitely until the right moment comes.
 
 # Play timing
 
@@ -20,7 +20,7 @@ It might look like a test insurance card, but in practice it's used more to inte
 
 {{rule 1.150 "The word \"after\""}}
 
-Having known the game since the previous chapter, I'm sure this knowledge will let you exploit plenty of Survivor BS down the road. For now, take something as basic as [<span class="fg-survivor">Rabbit's Foot</span>](/card/60560) drawing into [<span class="fg-survivor">"Look what I found!"</span>](/card/12078) and playing it right away: you can answer that it's possible, since it lands on the exact same step.
+Having known the game since the previous chapter, I'm sure this knowledge will let you exploit plenty of Survivor BS down the road. For now, take something as basic as [<span class="fg-survivor">Rabbit's Foot</span>](/card/60560) drawing into [<span class="fg-survivor">"Look what I found!"</span>](/card/12078) and playing it right away: you can answer that it's possible since it lands on the exact same step.
 
 # The 2 shroud technique
 

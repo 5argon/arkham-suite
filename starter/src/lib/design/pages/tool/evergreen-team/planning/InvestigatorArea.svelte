@@ -46,6 +46,11 @@ destination zone is decided by the card's level, not the drop position.
 		resolver: CardResolver;
 		viewMode?: boolean;
 		/**
+		 * Another member is soloed: only the header shows, faded, and nothing
+		 * in it responds or accepts drops.
+		 */
+		collapsed?: boolean;
+		/**
 		 * View mode only: smaller cards so more fit on screen (screencaps).
 		 */
 		compact?: boolean;
@@ -81,6 +86,7 @@ destination zone is decided by the card's level, not the drop position.
 		dnd,
 		resolver,
 		viewMode = false,
+		collapsed = false,
 		compact = false,
 		focus = 'none',
 		onStackClick,
@@ -153,14 +159,14 @@ destination zone is decided by the card's level, not the drop position.
 
 	const eligible = $derived.by(() => {
 		const active = dnd.active;
-		if (viewMode || active === null) return false;
+		if (viewMode || collapsed || active === null) return false;
 		if (active.kind === 'deck' && active.deckIndex === deckIndex) return false;
 		if (!(eligibility.get(active.cardCode)?.[deckIndex] ?? false)) return false;
 		return moveQuantityFor(active) > 0;
 	});
 	const dragRejected = $derived.by(() => {
 		const active = dnd.active;
-		if (viewMode || active === null || eligible) return false;
+		if (viewMode || collapsed || active === null || eligible) return false;
 		// The source deck itself is not a target; do not grey it out.
 		return !(active.kind === 'deck' && active.deckIndex === deckIndex);
 	});
@@ -228,8 +234,10 @@ destination zone is decided by the card's level, not the drop position.
 		borderColorClass(investigatorClass),
 		eligible && 'eligible',
 		eligible && hovering && 'hovering',
-		dragRejected && 'drag-rejected'
+		dragRejected && 'drag-rejected',
+		collapsed && 'opacity-40'
 	)}
+	inert={collapsed}
 	role="region"
 	ondragover={handleDragOver}
 	ondragenter={(ev) => {
@@ -244,6 +252,7 @@ destination zone is decided by the card's level, not the drop position.
 		investigator={resolver.resolve(deck.investigator)}
 		mainCount={member.mainCount}
 		classCounts={member.classCounts}
+		stripOnly={collapsed}
 	>
 		{#snippet trailing()}
 			{#if viewMode && onOpenDeck}
@@ -290,129 +299,132 @@ destination zone is decided by the card's level, not the drop position.
 			{/if}
 		{/snippet}
 	</MemberHeader>
-	<div class="px-2 pb-2">
-		<div class="fixed-row mb-1 flex flex-wrap gap-1 opacity-80">
-			{#each focusedFixedItems as item, idx (item.code + idx)}
-				<div
-					role="img"
-					onmouseenter={(ev) => onCardHover?.(item, ev.currentTarget as HTMLElement)}
-					onmouseleave={() => onCardHoverEnd?.()}
-				>
-					<CardScanFullTiny card={item} hideQuantity width={Math.round(cardWidth * 0.75)} />
-				</div>
-			{/each}
-		</div>
+	{#if !collapsed}
+		<div class="px-2 pb-2">
+			<div class="fixed-row mb-1 flex flex-wrap gap-1 opacity-80">
+				{#each focusedFixedItems as item, idx (item.code + idx)}
+					<div
+						role="img"
+						onmouseenter={(ev) => onCardHover?.(item, ev.currentTarget as HTMLElement)}
+						onmouseleave={() => onCardHoverEnd?.()}
+					>
+						<CardScanFullTiny card={item} hideQuantity width={Math.round(cardWidth * 0.75)} />
+					</div>
+				{/each}
+			</div>
 
-		<div class="flex flex-wrap gap-1">
-			{#each focusedMainEntries as entry (entry.card.code)}
-				<div
-					class:overlap={overlaps?.has(entry.card.code) ?? false}
-					animate:flip={{ duration: 200 }}
-					in:scale={{ duration: 150 }}
-					out:fade={{ duration: 100 }}
-				>
-					{#if viewMode}
-						<div
-							role="img"
-							onmouseenter={(ev) => onCardHover?.(entry.card, ev.currentTarget as HTMLElement)}
-							onmouseleave={() => onCardHoverEnd?.()}
-						>
-							<CardScanFullTiny
+			<div class="flex flex-wrap gap-1">
+				{#each focusedMainEntries as entry (entry.card.code)}
+					<div
+						class:overlap={overlaps?.has(entry.card.code) ?? false}
+						animate:flip={{ duration: 200 }}
+						in:scale={{ duration: 150 }}
+						out:fade={{ duration: 100 }}
+					>
+						{#if viewMode}
+							<div
+								role="img"
+								onmouseenter={(ev) => onCardHover?.(entry.card, ev.currentTarget as HTMLElement)}
+								onmouseleave={() => onCardHoverEnd?.()}
+							>
+								<CardScanFullTiny
+									card={entry.card}
+									quantity={entry.quantity}
+									maxQuantity={zoneMax(mainEntries)}
+									width={cardWidth}
+									badge={entry.quantity}
+								/>
+							</div>
+						{:else}
+							<CardStack
 								card={entry.card}
+								source={deckSource('main', entry.card.code)}
+								{dnd}
 								quantity={entry.quantity}
 								maxQuantity={zoneMax(mainEntries)}
 								width={cardWidth}
 								badge={entry.quantity}
+								dragCopies={team.pickMode === 'one' ? 1 : entry.quantity}
+								onClick={(source) => onStackClick?.(source)}
+								onHover={onCardHover}
+								onHoverEnd={onCardHoverEnd}
 							/>
-						</div>
-					{:else}
-						<CardStack
-							card={entry.card}
-							source={deckSource('main', entry.card.code)}
-							{dnd}
-							quantity={entry.quantity}
-							maxQuantity={zoneMax(mainEntries)}
-							width={cardWidth}
-							badge={entry.quantity}
-							dragCopies={team.pickMode === 'one' ? 1 : entry.quantity}
-							onClick={(source) => onStackClick?.(source)}
-							onHover={onCardHover}
-							onHoverEnd={onCardHoverEnd}
-						/>
-					{/if}
-					{@render overlapCount(entry.card.code)}
-				</div>
-			{/each}
-		</div>
+						{/if}
+						{@render overlapCount(entry.card.code)}
+					</div>
+				{/each}
+			</div>
 
-		{#if showSideZone}
-			<div
-				class="border-primary-400 dark:border-primary-600 mt-2 rounded border border-dashed p-1"
-				transition:fade={{ duration: 150 }}
-			>
-				<div class="flex items-baseline gap-2 px-1 text-sm">
-					<span class="text-primary-900 dark:text-primary-100 font-semibold">
-						{m.tool_evergreen_team_side_deck()}
-					</span>
-					<span class="text-primary-700 dark:text-primary-300 font-bold">
-						{m.tool_evergreen_team_side_deck_xp({ xp: sideXp })}
-					</span>
-					{#if !viewMode && onClearZone}
-						<button
-							type="button"
-							class="clear-zone ml-auto"
-							aria-label={m.tool_evergreen_team_clear_section()}
-							title={m.tool_evergreen_team_clear_section()}
-							onclick={() => onClearZone(deckIndex, 'side')}
-						>
-							✕
-						</button>
-					{/if}
-				</div>
-				<div class="mt-1 flex min-h-8 flex-wrap gap-1">
-					{#each focusedSideEntries as entry (entry.card.code)}
-						<div
-							class:overlap={overlaps?.has(entry.card.code) ?? false}
-							animate:flip={{ duration: 200 }}
-							in:scale={{ duration: 150 }}
-							out:fade={{ duration: 100 }}
-						>
-							{#if viewMode}
-								<div
-									role="img"
-									onmouseenter={(ev) => onCardHover?.(entry.card, ev.currentTarget as HTMLElement)}
-									onmouseleave={() => onCardHoverEnd?.()}
-								>
-									<CardScanFullTiny
+			{#if showSideZone}
+				<div
+					class="border-primary-400 dark:border-primary-600 mt-2 rounded border border-dashed p-1"
+					transition:fade={{ duration: 150 }}
+				>
+					<div class="flex items-baseline gap-2 px-1 text-sm">
+						<span class="text-primary-900 dark:text-primary-100 font-semibold">
+							{m.tool_evergreen_team_side_deck()}
+						</span>
+						<span class="text-primary-700 dark:text-primary-300 font-bold">
+							{m.tool_evergreen_team_side_deck_xp({ xp: sideXp })}
+						</span>
+						{#if !viewMode && onClearZone}
+							<button
+								type="button"
+								class="clear-zone ml-auto"
+								aria-label={m.tool_evergreen_team_clear_section()}
+								title={m.tool_evergreen_team_clear_section()}
+								onclick={() => onClearZone(deckIndex, 'side')}
+							>
+								✕
+							</button>
+						{/if}
+					</div>
+					<div class="mt-1 flex min-h-8 flex-wrap gap-1">
+						{#each focusedSideEntries as entry (entry.card.code)}
+							<div
+								class:overlap={overlaps?.has(entry.card.code) ?? false}
+								animate:flip={{ duration: 200 }}
+								in:scale={{ duration: 150 }}
+								out:fade={{ duration: 100 }}
+							>
+								{#if viewMode}
+									<div
+										role="img"
+										onmouseenter={(ev) =>
+											onCardHover?.(entry.card, ev.currentTarget as HTMLElement)}
+										onmouseleave={() => onCardHoverEnd?.()}
+									>
+										<CardScanFullTiny
+											card={entry.card}
+											quantity={entry.quantity}
+											maxQuantity={zoneMax(sideEntries)}
+											width={cardWidth}
+											badge={entry.quantity}
+										/>
+									</div>
+								{:else}
+									<CardStack
 										card={entry.card}
+										source={deckSource('side', entry.card.code)}
+										{dnd}
 										quantity={entry.quantity}
 										maxQuantity={zoneMax(sideEntries)}
 										width={cardWidth}
 										badge={entry.quantity}
+										dragCopies={team.pickMode === 'one' ? 1 : entry.quantity}
+										onClick={(source) => onStackClick?.(source)}
+										onHover={onCardHover}
+										onHoverEnd={onCardHoverEnd}
 									/>
-								</div>
-							{:else}
-								<CardStack
-									card={entry.card}
-									source={deckSource('side', entry.card.code)}
-									{dnd}
-									quantity={entry.quantity}
-									maxQuantity={zoneMax(sideEntries)}
-									width={cardWidth}
-									badge={entry.quantity}
-									dragCopies={team.pickMode === 'one' ? 1 : entry.quantity}
-									onClick={(source) => onStackClick?.(source)}
-									onHover={onCardHover}
-									onHoverEnd={onCardHoverEnd}
-								/>
-							{/if}
-							{@render overlapCount(entry.card.code)}
-						</div>
-					{/each}
+								{/if}
+								{@render overlapCount(entry.card.code)}
+							</div>
+						{/each}
+					</div>
 				</div>
-			</div>
-		{/if}
-	</div>
+			{/if}
+		</div>
+	{/if}
 </div>
 
 <style>

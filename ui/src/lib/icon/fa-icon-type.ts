@@ -17,6 +17,7 @@ export enum FaIconType {
 	Researched,
 	Fast,
 	Starting,
+	Dreaming,
 
 	Ultimatum,
 	Boon,
@@ -84,11 +85,17 @@ export enum FaIconType {
 	ExternalLink,
 	Logout,
 
+	/** People who play together, in front of their group's name. */
+	PlayGroup,
+
 	/** Widget depends on data from the "Extra" archive tab. */
 	WidgetRequiresExtra,
 
 	/** A log entry contributed by a standalone scenario played inside the campaign. */
 	StandaloneSource,
+
+	/** A key (The Scarlet Keys). */
+	Key,
 
 	// Achievements
 	/** An earnable achievement (the marker/bullet). */
@@ -129,6 +136,9 @@ export enum FaIconType {
 	EndingLoss,
 	/** A special / rival-faction ending. */
 	EndingSpecial,
+	Search,
+	/** Marked as a favourite or frequent choice. */
+	Star,
 
 	// Card tags
 	Tag,

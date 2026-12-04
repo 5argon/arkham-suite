@@ -53,12 +53,13 @@ certain cards is their card lines in a divider.
 
 <article class="[&_[id]]:scroll-mt-4">
 	<header class="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-		<span class="flex min-w-0 flex-1 basis-24 items-center gap-2">
+		<!-- As wide as the name, so the time point and date go below a name they don't fit beside. -->
+		<span class="flex min-w-0 grow items-center gap-2">
 			<PersonAvatar person={entry.person} size="sm" />
 			{#if entry.person.href}
 				<!-- eslint-disable svelte/no-navigation-without-resolve -->
 				<a
-					class="text-primary-900 dark:text-primary-100 font-semibold"
+					class="text-primary-900 dark:text-primary-100 min-w-0 font-semibold wrap-anywhere"
 					href={entry.person.href}
 					rel={entry.person.href.startsWith('http') ? 'noopener' : undefined}
 					target={entry.person.href.startsWith('http') ? '_blank' : undefined}
@@ -67,7 +68,9 @@ certain cards is their card lines in a divider.
 				</a>
 				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 			{:else}
-				<span class="text-primary-900 dark:text-primary-100 font-semibold">{entry.person.name}</span>
+				<span class="text-primary-900 dark:text-primary-100 min-w-0 font-semibold wrap-anywhere"
+					>{entry.person.name}</span
+				>
 			{/if}
 		</span>
 		<span class="ml-auto flex shrink-0 items-center gap-2">
@@ -82,6 +85,14 @@ certain cards is their card lines in a divider.
 			{/if}
 		</span>
 	</header>
+	{#if entry.previewProductName}
+		<!-- The asterisk is the one on the new product's slot of the time point. -->
+		<p
+			class="border-primary-300 bg-primary-100/60 text-primary-800 dark:border-primary-700 dark:bg-primary-900/40 dark:text-primary-200 mb-3 rounded-md border px-3 py-1.5 text-xs"
+		>
+			{m.card_review_before_reveal({ product: entry.previewProductName })}
+		</p>
+	{/if}
 	{#if entry.originalUrl}
 		<!-- eslint-disable svelte/no-navigation-without-resolve -->
 		<a
@@ -102,7 +113,7 @@ certain cards is their card lines in a divider.
 		{#each parts as part, i (i)}
 			{#if part.kind === 'text'}
 				<!-- Quotes in a review are only ever rules. -->
-				<div class="prose dark:prose-invert description-content rule-snippets max-w-none">
+				<div class="prose dark:prose-invert description-content rule-snippets max-w-none px-(--page-text-inset)">
 					<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 					{@html part.html}
 				</div>

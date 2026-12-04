@@ -212,7 +212,7 @@ function withRanges(
 			label = `${label} costed exactly ${from}`;
 			clauses.push(`cost = ${from}`);
 		} else if (to === null) {
-			label = `${label} costed ${from} or more`;
+			label = from === 0 ? `${label} with cost` : `${label} costed ${from} or more`;
 			clauses.push(`cost >= ${from}`);
 		} else {
 			label = `${label} costed ${from === 0 ? `${to} or less` : `${from}~${to}`}`;
@@ -291,7 +291,7 @@ export function slimCard(card: Card): Card {
 /**
  * All a card square and the card line shown when hovering it need.
  */
-function squareCard(card: Card): Card {
+export function squareCard(card: Card): Card {
 	const { code, name, subname, cardClass, cardType, product, position, xp } = card;
 	return compact({ code, name, subname, cardClass, cardType, product, position, xp } as Card, []);
 }

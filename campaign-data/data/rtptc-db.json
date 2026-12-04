@@ -21,7 +21,12 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "the_last_king",
@@ -49,6 +54,11 @@
             "elder_sign": 1
           }
         }
+      },
+      "resolutionOutcomes": {
+        "R3": "win",
+        "no_resolution_defeated": "loss",
+        "no_resolution_resigned": "neutral"
       }
     },
     {
@@ -59,7 +69,12 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "return_to_the_last_king",
@@ -69,7 +84,12 @@
         "no_resolution_resigned",
         "no_resolution_defeated",
         "R3"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "R3": "win",
+        "no_resolution_defeated": "loss",
+        "no_resolution_resigned": "neutral"
+      }
     },
     {
       "id": "ptc_interlude1",
@@ -89,7 +109,14 @@
         "R2",
         "R3",
         "R4"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "R3": "win",
+        "R4": "loss",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "the_unspeakable_oath",
@@ -118,6 +145,11 @@
           }
         }
       },
+      "resolutionOutcomes": {
+        "R2": "win",
+        "R3": "win",
+        "no_resolution": "loss"
+      },
       "choices": [
         {
           "id": "daniel_fate",
@@ -143,7 +175,13 @@
         "R1",
         "R2",
         "R3"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "R3": "loss",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "the_pallid_mask",
@@ -171,6 +209,11 @@
             "elder_sign": 1
           }
         }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "no_resolution": "loss"
       }
     },
     {
@@ -202,6 +245,12 @@
           ],
           "result": "lose"
         }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "R3": "loss",
+        "no_resolution": "loss"
       }
     },
     {
@@ -235,6 +284,14 @@
           ],
           "result": "lose"
         }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "R3": "win",
+        "R4": "loss",
+        "R5": "loss",
+        "no_resolution": "loss"
       },
       "choices": [
         {

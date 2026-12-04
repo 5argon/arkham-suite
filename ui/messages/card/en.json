@@ -32,7 +32,6 @@
 	"card_extra": "Extra",
 	"card_read_full_description": "Read Full Description",
 	"card_close_description": "Close Description",
-	"card_deck_description": "Deck Description",
 	"card_add_qr_code": "Add QR Code",
 	"card_qr_code_explanation": "The QR code links to the \"Persistent Deck URL\", check out the Export Deck modal to learn more about it.",
 	"card_arkhamdb_incompatibility_title": "Incompatibility with arkhamdb.com",
@@ -53,12 +52,14 @@
 	"card_review_date": "Came out on {date}",
 	"card_review_updated": "(Updated: {date})",
 	"card_review_originally_on": "Originally reviewed on {site}",
+	"card_review_before_reveal": "*Reviewed before seeing every card in {product}, the new product of this Current Environment.",
 	"card_review_back_to_contents": "Back to the list of reviews",
 	"card_review_preview": "Preview Season",
 	"card_review_official": "Official",
-	"card_review_humor": "Just for fun",
 	"card_review_starts_at": "From {time}",
 	"card_review_count_written": "Reviews on this site: {count}",
 	"card_review_count_external": "External reviews: {count}",
-	"card_text_customization": "Customizable"
+	"card_text_customization": "Customizable",
+	"card_link_go_to_card": "Go to Card",
+	"card_link_show_larger": "Show Larger"
 }
