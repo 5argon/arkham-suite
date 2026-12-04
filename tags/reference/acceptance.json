@@ -134,7 +134,7 @@
   },
   {
    "id": "deck-progression",
-   "for": "Extra: XP Related Cards",
+   "for": "Extra: Deck Progression Cards",
    "anyOf": ["c-deck-progression"],
    "note": "The hand list had neither The Raven Quill, Pelt Shipment nor Déjà Vu, which make buying cheaper.",
    "cards": ["02111", "03308", "04106", "04109", "06160", "08059", "08125", "09042", "09121", "10109", "11068a", "11095", "60531"]
