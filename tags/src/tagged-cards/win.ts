@@ -220,6 +220,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingSkill.TimingSkillSt6DetermineResult, timing: TimingQualifier.When },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 },
       { type: TagTypeSkillCommit.SkillCommitWildIcon },
+      { type: TagTypeSkillValue.SkillValueMarginAdjust, on: "success" },
     ],
   },
   {
@@ -354,6 +355,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 3 },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeTimingSkill.TimingSkillSt6DetermineResult, timing: TimingQualifier.When },
+      { type: TagTypeSkillValue.SkillValueMarginAdjust, on: "success" },
     ],
   },
   {

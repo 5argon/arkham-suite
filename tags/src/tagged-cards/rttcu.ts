@@ -13,6 +13,7 @@ import {
   TagTypePlayArea,
   TagTypeReady,
   TagTypeSkillCommit,
+  TagTypeSkillValue,
   TagTypeSkillValueSource,
   TagTypeSlotAdditional,
   TagTypeSlotConvert,
@@ -98,6 +99,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostReaction.CostReactionDiscardSelf },
       { type: TagTypeTimingGame.TimingGameBegins },
       { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypeSkillValue.SkillValueMarginAdjust, on: "success" },
     ],
   },
   {
