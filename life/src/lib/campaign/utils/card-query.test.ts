@@ -106,6 +106,7 @@ describe('card queries', () => {
 		);
 		expect(exact.map(([name]) => name)).toContain('isBigSpending');
 		expect(exact.map(([name]) => name)).toContain('isInvestigationSucceedBy');
+		expect(exact.map(([name]) => name)).toContain('isValueAlly');
 		for (const [name, filter] of exact) expect(disagreement(filter), name).toEqual([]);
 	});
 
@@ -175,6 +176,9 @@ describe('card queries', () => {
 		expect(tagSearched).toContain('dianaCancel');
 		expect(tagSearched).toContain('healingCards');
 		expect(tagSearched).not.toContain('ritaEvade');
+		// Arithmetic, which arkham.build reads the same way.
+		expect(searched).toContain('leoValueAllies');
+		expect(tagSearched).not.toContain('leoValueAllies');
 		expect(tagSearched).not.toContain('fastEvents');
 	});
 });

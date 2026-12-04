@@ -131,6 +131,7 @@ describe('card tags', () => {
 		expect(isValueAlly(named('Hired Muscle'))).toBe(true);
 		expect(isValueAlly(named('Beat Cop'))).toBe(false);
 		expect(isValueAlly(named('Knight of Celephaïs'))).toBe(false);
+		expect(isValueAlly(named('Guiding Spirit'))).toBe(true);
 	});
 
 	it('needs nothing of the card text', () => {

@@ -279,12 +279,16 @@ export const isSelfDiscardingAsset = allOf(
 	hasTag('c-discard-self', 'discard-from-play-self', 'discard-from-play-self-no-uses')
 );
 
-/** An ally worth its price: health and sanity together at least twice its cost (Guard Dog's 6 for 3). One
- *  costing X, or one that can't be played (Dreaming), has no cost to compare. No BuildQL: arkham.build
- *  doesn't say how its arithmetic reads a missing sanity. */
+/** An ally worth its price: health and sanity together at least twice its cost (Guard Dog's 6 for 3), a
+ *  missing one counting 0 (Guiding Spirit's 3 sanity for 1). One costing X, or one that can't be played
+ *  (Dreaming), has no cost to compare. On arkham.build a missing number makes the whole sum missing, so
+ *  the query asks each case. */
 export const isValueAlly: CardFilter = allOf(
 	typeWithTrait(CardType.Asset, 'ally'),
-	(c) => typeof c.cost === 'number' && (c.health ?? 0) + (c.sanity ?? 0) >= 2 * c.cost
+	queried(
+		(c) => typeof c.cost === 'number' && (c.health ?? 0) + (c.sanity ?? 0) >= 2 * c.cost,
+		'co >= 0 & (hp + sa >= co * 2 | hp = null & sa >= co * 2 | sa = null & hp >= co * 2)'
+	)
 );
 
 /** Can add exactly 2 curse tokens to the chaos bag: it adds 2 (Deep Knowledge), or as many as you choose
