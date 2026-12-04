@@ -658,7 +658,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	maskCards: cardScans(maskCards, 6),
 	eoteLevelOneSkills: cardScans(eoteLevelOneSkills),
 	synergyCards: cardScans(synergyCards, 6),
-	xpCards: cardUtilization(hasTag('c-deck-progression')),
+	xpCards: cardScanUtilization(hasTag('c-deck-progression')),
 	healingCards: cardUtilization(healsAny, () => ({
 		label: m.cards_extra_heals(),
 		choices: [
