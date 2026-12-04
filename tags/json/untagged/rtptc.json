@@ -6,7 +6,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 6 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeCostFree.CostFreeSpendResource }",
    "{ type: TagTypePlayArea.PlayAreaToHand }"
@@ -41,7 +40,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 3 }",
    "{ type: TagTypeCostAction.CostActionSpendCharge }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByDynamic }"
@@ -54,7 +52,6 @@
   "tags": [
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeEnemyValue.EnemyValueEvadeReduction }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }",
    "{ type: TagTypeEnemyEngage.EnemyEngageDisengage, withoutExhaust: true }",
@@ -70,7 +67,6 @@
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 3 }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Evade }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }"
   ]
@@ -101,7 +97,6 @@
   "text": "<b>Fight.</b> This attack uses [willpower] instead of [combat]. You get +2 [willpower] for this attack. If you succeed, instead of its standard damage, this attack deals 3 damage to each enemy at the attacked enemy's location <i>(any additional damage is dealt to the attacked enemy)</i>. If a [skull], [cultist], [tablet], [elder_thing], or [auto_fail] token is revealed during this attack, deal 2 damage to each investigator at the attacked enemy's location.",
   "tags": [
    "{ type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 3, ownFight: true }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
@@ -122,7 +117,6 @@
   "text": "[action]: <b>Investigate.</b> Your location gets -1 shroud for this investigation.\n[action] Discard Lantern: Deal 1 damage to an enemy at your location (or remove Lantern from the game to deal 2 damage, instead). This action does not provoke attacks of opportunity.",
   "tags": [
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeLocationShroud.LocationShroudReduction, value: 1 }",
    "{ type: TagTypeCostAction.CostActionDiscardSelf }",
    "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
@@ -137,7 +131,6 @@
   "text": "[action]: <b>Fight.</b> You get +2 [combat] for this attack.\n[action] Discard Gravedigger's Shovel: Discover 1 clue at your location (or remove Gravedigger's Shovel from the game to discover 2 clues, instead).",
   "tags": [
    "{ type: TagTypeTestless.TestlessClue, value: 1 }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeCostAction.CostActionDiscardSelf }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",

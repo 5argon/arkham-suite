@@ -1,5 +1,4 @@
 import {
-  TagTypeActionBold,
   TagTypeAuto,
   TagTypeClueAdditional,
   TagTypeCommit,
@@ -99,7 +98,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect"],
     tags: [
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
-      { type: TagTypeActionBold.ActionBoldInvestigate },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Investigate },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
@@ -114,7 +112,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["agility"],
     tags: [
       { type: TagTypeUsesStarting.UsesStartingAmmo, value: 5 },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeCostAction.CostActionSpendAmmo },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight },
@@ -132,7 +129,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
       { type: TagTypeDamage.DamagePlus, value: 1 },
     ],
@@ -203,7 +199,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["combat", "agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Fight },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
       { type: TagTypeAuto.AutoEvade },
@@ -231,7 +226,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldEvade },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Intellect, action: BasicAction.Evade },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
@@ -246,7 +240,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldInvestigate },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Intellect, action: BasicAction.Investigate },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 2 },
@@ -261,7 +254,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["agility", "agility"],
     tags: [
       { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
-      { type: TagTypeActionBold.ActionBoldEvade },
       { type: TagTypeGainResource.GainResourceYou, value: 2 },
     ],
   },
@@ -335,7 +327,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeUsesStarting.UsesStartingAmmo, value: 5 },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeCostAction.CostActionSpendAmmo },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
@@ -366,7 +357,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["combat", "agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Fight },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 1 },
       { type: TagTypeAuto.AutoEvade },
@@ -382,7 +372,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldEvade },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Intellect, action: BasicAction.Evade },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 1 },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
@@ -447,7 +436,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "agility"],
     tags: [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
-      { type: TagTypeActionBold.ActionBoldInvestigate },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Intellect, action: BasicAction.Investigate },
       { type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 2 },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
@@ -462,7 +450,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["combat", "agility"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 2 },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
@@ -496,7 +483,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeUsesStarting.UsesStartingAmmo, value: 4 },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeCostAction.CostActionSpendAmmo },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 4, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 2 },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },

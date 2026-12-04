@@ -11,6 +11,8 @@
     "lint-tags": "node ./script/lint-tags.ts",
     "build": "node ./script/build-strings.ts && tsc -b && node ./script/export-json.ts",
     "import-cards": "node ./script/import-cards.ts",
+    "sync-text": "node ./script/sync-text.ts",
+    "wording": "node ./script/wording.ts",
     "scaffold-untagged": "node ./script/scaffold-untagged.ts",
     "sync-worklists": "node ./script/sync-worklists.ts",
     "glossary": "node ./script/build-glossary.ts",

@@ -181,7 +181,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 6 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }"
   ]
  },
@@ -202,7 +201,6 @@
   "tags": [
    "{ type: TagTypeEnemyEngage.EnemyEngageTargetEngaged }",
    "{ type: TagTypeAoo.AooNoProvoke }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\", action: BasicAction.Fight }"
   ]
  },
@@ -314,7 +312,6 @@
   "text": "Uses (4 ammo).\n[action] Spend 1 ammo: <b>Fight.</b> You get +2 [combat] for this attack. This attack deals +1 damage. Ignore the retaliate keyword for this attack.",
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 4 }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
@@ -473,7 +470,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingSecret, value: 3 }",
    "{ type: TagTypeCostAction.CostActionSpendSecret }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeRemote.RemoteInvestigate }"
   ]
  },
@@ -506,7 +502,6 @@
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeAttach.AttachLocation }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldMove }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorAny }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }"
   ]
@@ -518,7 +513,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 3 }",
    "{ type: TagTypeCostAction.CostActionSpendCharge }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByDynamic }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: \"dynamic\" }"
   ]
@@ -530,7 +524,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 3 }",
    "{ type: TagTypeCostAction.CostActionSpendCharge }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeAuto.AutoEvade }",
    "{ type: TagTypeAoo.AooNoProvoke }",
@@ -577,7 +570,6 @@
   "text": "[action] Exhaust Stealth: <b>Evade.</b> The chosen enemy gets -2 evade for this evasion attempt. If you successfully evade the enemy, disengage with it but do not exhaust it. Until the end of your turn, that enemy cannot engage you.",
   "tags": [
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeEnemyValue.EnemyValueEvadeReduction }",
    "{ type: TagTypeEnemyEngage.EnemyEngageDisengage, withoutExhaust: true }",
    "{ type: TagTypeBuffCannot.CannotEngageYou }",
@@ -591,7 +583,6 @@
   "text": "[action]: <b>Fight.</b> This attack deals +1 damage. The attacked enemy gains retaliate for this attack.",
   "tags": [
    "{ type: TagTypeGainKeyword.GainKeywordRetaliate }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }"
   ]
  },
@@ -637,7 +628,6 @@
   "name": "Cheap Shot",
   "text": "<b>Fight.</b> Add your [agility] value to your skill value for this attack. If you succeed by 2 or more, automatically evade the attacked enemy.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Fight }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
    "{ type: TagTypeAuto.AutoEvade }"
@@ -674,7 +664,6 @@
    "{ type: TagTypeUsesStarting.UsesStartingSupply, value: 3 }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Investigate }"
   ]
  },
@@ -716,7 +705,6 @@
   "text": "Uses (3 ammo).\n[action] Spend 1 ammo: <b>Fight.</b> You get +2 [combat] for this attack. If you succeed by 1 or more, this attack deals +1 damage. Once per turn, if you succeed by 3 or more, you may take an additional action this turn.",
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 1 }",
@@ -742,7 +730,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 2 }",
    "{ type: TagTypeAoo.AooNoProvoke }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 2 }"
@@ -755,7 +742,6 @@
   "tags": [
    "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 3 }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Evade }",
    "{ type: TagTypeTimingWhen.TimingWhenEnemyAttacks }",
@@ -840,7 +826,6 @@
   "text": "<b>Move.</b> Move to any revealed location and reveal a random token from the chaos bag. If you reveal a [skull], [cultist], [tablet], [elder_thing], or [auto_fail] symbol, you must discard an [[Item]] or [[Ally]] asset you control (if you cannot, take 1 damage).",
   "tags": [
    "{ type: TagTypeChaosDownside.ChaosDownsideDiscard }",
-   "{ type: TagTypeActionBold.ActionBoldMove }",
    "{ type: TagTypeRemote.RemoteMove }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }",
    "{ type: TagTypeChaosReveal.ChaosRevealManual }",
@@ -858,7 +843,6 @@
   "text": "<b>Fight.</b> This attack uses [willpower] instead of [combat]. If you succeed, instead of its standard damage, this attack deals 2 damage to each enemy at the attacked enemy's location <i>(any additional damage is dealt to the attacked enemy)</i>. If a [skull], [cultist], [tablet], [elder_thing], or [auto_fail] token is revealed during this attack, deal 1 damage to each investigator at the attacked enemy's location.",
   "tags": [
    "{ type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 2, ownFight: true }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
@@ -900,7 +884,6 @@
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }"
   ]
@@ -1011,7 +994,6 @@
   "text": "[action]: <b>Investigate.</b> Your location gets -1 shroud for this investigation.\n[action] Discard Lantern: Deal 1 damage to an enemy at your location. This action does not provoke attacks of opportunity.",
   "tags": [
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeLocationShroud.LocationShroudReduction, value: 1 }",
    "{ type: TagTypeCostAction.CostActionDiscardSelf }",
    "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
@@ -1024,7 +1006,6 @@
   "text": "[action]: <b>Fight.</b> You get +2 [combat] for this attack.\n[action] Discard Gravedigger's Shovel: Discover 1 clue at your location.",
   "tags": [
    "{ type: TagTypeTestless.TestlessClue, value: 1 }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeCostAction.CostActionDiscardSelf }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }"

@@ -49,7 +49,6 @@
   "text": "Vincent Lee deck only.\n[action]: <b>Fight.</b> You get +2 [combat] for this attack. If this attack is successful, you may take 1 damage to deal +1 damage for this attack.\n[action]: Heal 5 damage from an investigator at your location. Test [intellect] (4). If you fail, that investigator suffers 1 physical trauma. (Max once per game.)",
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
    "{ type: TagTypeCostOther.CostDamageSelf }",
@@ -250,7 +249,6 @@
    "{ type: TagTypeCustomizable.Customizable }",
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 4 }",
    "{ type: TagTypeUsesReplenish.UsesReplenish, useType: \"charge\", conditional: false }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeCostAction.CostActionSpendCharge }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 3, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
@@ -314,7 +312,6 @@
   "name": "Bolas",
   "text": "<b>Evade.</b> Attempt to evade using [combat] instead of [agility]. If you succeed and the enemy is non-[[Elite]], attach Bolas to it.\nAttached enemy gets -1 evade value.\n<b>Forced</b> - After attached enemy moves: Exhaust it.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Combat, instead: SkillType.Agility, action: BasicAction.Evade }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
@@ -354,7 +351,6 @@
   "name": "Motivational Speech",
   "text": "<b>Parley.</b> Choose an investigator at your location. That investigator may play an [[Ally]] asset from their hand, reducing its cost by 3.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldParley }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeTraitSupport.TraitSupportAlly }",
    "{ type: TagTypeCostDiscount.CostDiscount, amount: 3 }"
@@ -435,7 +431,6 @@
   "name": "Handcuffs",
   "text": "Fast.\n[action] If Handcuffs is not attached to an enemy: <b>Evade.</b> Use only on a [[Humanoid]] enemy. This evasion attempt uses [combat] instead of [agility]. If you succeed, remove all doom from the just-evaded enemy and attach Handcuffs to it.\nIf the attached enemy is non-[[Elite]], it cannot ready and doom cannot be placed on it.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeEnemyRestriction.EnemyTraitRestriction, trait: \"Humanoid\" }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Combat, instead: SkillType.Agility, action: BasicAction.Evade }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }",
@@ -565,7 +560,8 @@
    "{ type: TagTypeReady.ReadyAsset, upgrade: \"Interwoven Ink\" }",
    "{ type: TagTypeDeckSearch.DeckSearchYou, range: \"all\", upgrade: \"Supernatural Record\" }",
    "{ type: TagTypeDeckSearch.DeckSearchDiscard, range: \"all\", upgrade: \"Supernatural Record\" }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"deck\", upgrade: \"Supernatural Record\" }"
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"deck\", upgrade: \"Supernatural Record\" }",
+   "{ type: TagTypeDeckShuffle.DeckShufflePlayer, upgrade: \"Supernatural Record\" }"
   ]
  },
  {
@@ -588,7 +584,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingSecret, value: 4 }",
    "{ type: TagTypeCostAction.CostActionSpendSecret }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 2, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }"
@@ -634,7 +629,6 @@
   "name": "Map the Area",
   "text": "<b>Investigate.</b> Add your [willpower] or [agility] to your skill value for this investigation. If you succeed, instead of discovering clues at this location, attach Map the Area to it. Limit 1 per location.\nReduce the difficulty of all skill tests at attached location by 1.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Investigate }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
@@ -683,7 +677,6 @@
   "name": "Existential Riddle",
   "text": "<b>Parley.</b> Choose a non-[[Elite]] enemy at your location and test [willpower] or [intellect] (8). This test gets -1 difficulty for each other card in your hand. If you succeed, automatically evade the chosen enemy and attach Existential Riddle to it.\nAttached enemy gains aloof.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldParley }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: 8 }",
@@ -756,7 +749,6 @@
    "{ type: TagTypeUsesStarting.UsesStartingSupply, value: 3 }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeCostAction.CostActionSpendSupply }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 2, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 2 }"
@@ -785,7 +777,6 @@
    "{ type: TagTypeCustomizable.Customizable }",
    "{ type: TagTypeUsesStarting.UsesStartingEvidence, value: 3 }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeCostAction.CostActionSpendResource, source: \"card\" }",
    "{ type: TagTypeClueAdditional.ClueAdditionalOtherLocation, value: 1, instead: false }",
@@ -839,7 +830,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingSupply, value: 4 }",
    "{ type: TagTypeCostAction.CostActionSpendSupply }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: 2, action: BasicAction.Evade }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
@@ -863,7 +853,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingSupply, value: 6 }",
    "{ type: TagTypeCostAction.CostActionSpendSupply }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Intellect, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 1 }"
@@ -928,7 +917,6 @@
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
    "{ type: TagTypeTimingWhen.TimingWhenEnemyAttacks }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }",
    "{ type: TagTypeCancel.CancelAttack }"
   ]
@@ -993,7 +981,6 @@
   "name": "Breaking and Entering",
   "text": "<b>Investigate.</b> Add your [agility] value to your skill value for this investigation. If you succeed by 1 or more, you may automatically evade an enemy at this location. If you succeed by 3 or more, return Breaking and Entering to your hand at the end of your turn. This action does not provoke attacks of opportunity.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 1 }",
    "{ type: TagTypeAuto.AutoEvade }",
@@ -1011,7 +998,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingSupply, value: 6 }",
    "{ type: TagTypeCostAction.CostActionSpendSupply }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Intellect, action: BasicAction.Investigate }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
@@ -1092,16 +1078,13 @@
    "{ type: TagTypeCostOther.CostDiscardCard }",
    "{ type: TagTypeSoak.SoakHealth, value: 3, upgrade: \"Armored Carapace\" }",
    "{ type: TagTypeTank.TankRedirectDamageHorror, upgrade: \"Armored Carapace\" }",
-   "{ type: TagTypeActionBold.ActionBoldFight, upgrade: \"Claws that Catch\" }",
    "{ type: TagTypeStatsModSetBase.StatsModSetBase, value: 4, action: BasicAction.Fight, upgrade: \"Claws that Catch\" }",
    "{ type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: \"Aloof\", upgrade: \"Claws that Catch\" }",
    "{ type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: \"Retaliate\", upgrade: \"Claws that Catch\" }",
    "{ type: TagTypeLocationConnecting.LocationConnectingEnemy, upgrade: \"Claws that Catch\" }",
-   "{ type: TagTypeActionBold.ActionBoldEvade, upgrade: \"Jaws that Snatch\" }",
    "{ type: TagTypeStatsModSetBase.StatsModSetBase, value: 4, action: BasicAction.Evade, upgrade: \"Jaws that Snatch\" }",
    "{ type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: \"Alert\", upgrade: \"Jaws that Snatch\" }",
    "{ type: TagTypeLocationConnecting.LocationConnectingEnemy, upgrade: \"Jaws that Snatch\" }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate, upgrade: \"Eyes of Flame\" }",
    "{ type: TagTypeStatsModSetBase.StatsModSetBase, value: 4, action: BasicAction.Investigate, upgrade: \"Eyes of Flame\" }",
    "{ type: TagTypeRemote.RemoteInvestigate, upgrade: \"Eyes of Flame\" }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf, upgrade: \"Wings of Night\" }",
@@ -1118,7 +1101,6 @@
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeAttach.AttachEnemy }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
-   "{ type: TagTypeActionBold.ActionBoldParley }",
    "{ type: TagTypeEnemyDebuff.EnemyExhaust }",
    "{ type: TagTypeLocationMove.LocationMoveEnemyDisplace }",
    "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1, upgrade: \"Betray\" }",
@@ -1145,7 +1127,6 @@
   "name": "Ceremonial Sickle",
   "text": "[action]: <b>Fight.</b> Either use your [willpower] or get +1 [combat] for this attack. When you initiate this ability, choose one -\n- Exhaust Ceremonial Sickle and place 1 doom on it to get +1 skill value and deal +1 damage for this attack.\n- If this attack defeats an enemy, remove 1 doom from Ceremonial Sickle.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
@@ -1160,7 +1141,6 @@
   "name": "Dowsing Rod",
   "text": "[action]: <b>Investigate.</b> Either use your [willpower] or get +1 [intellect] for this investigation. When you initiate this ability, choose one -\n- Exhaust Dowsing Rod and place 1 doom on it to move to a connecting location.\n- If this investigation discovers the last clue at a location, remove 1 doom from Dowsing Rod.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Intellect, action: BasicAction.Investigate }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 1, action: BasicAction.Investigate }",
    "{ type: TagTypeCostOther.CostAddDoomSelf, value: 1 }",
@@ -1190,7 +1170,6 @@
   "name": "Onyx Pentacle",
   "text": "[action]: <b>Evade.</b> Either use your [willpower] or get +1 [agility] for this evasion attempt. When you initiate this ability, choose one -\n- Exhaust Onyx Pentacle and place 1 doom on it to target any enemy at your location or a connecting location, and get +1 skill value for this evasion attempt.\n- If you succeed by 2 or more, remove 1 doom from Onyx Pentacle.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Agility, action: BasicAction.Evade }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: 1, action: BasicAction.Evade }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
@@ -1229,7 +1208,6 @@
   "name": "String of Curses",
   "text": "<b>Parley.</b> Choose a non-[[Elite]] enemy at your location and either (choose one):\n- Automatically evade that enemy and place 1 doom on it. It cannot take damage for the remainder of the round. Discover 1 clue at your location.\n- If that enemy has 1 or more doom on it, defeat it. Gain 1 resource for each doom that was on it.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldParley }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeAuto.AutoEvade }",
@@ -1333,7 +1311,6 @@
   "name": "Ceremonial Sickle",
   "text": "[action]: <b>Fight.</b> Either use your [willpower] or get +1 [combat] for this attack. When you initiate this ability, choose one -\n- Exhaust Ceremonial Sickle and place 1 doom on it to get +3 skill value and deal +1 damage for this attack.\n- If this attack defeats an enemy, ready Ceremonial Sickle and remove all doom from it.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
@@ -1349,7 +1326,6 @@
   "name": "Dowsing Rod",
   "text": "[action]: <b>Investigate.</b> Either use your [willpower] or get +1 [intellect] for this investigation. When you initiate this ability, choose one -\n- Exhaust Dowsing Rod and place 1 doom on it to move to a connecting location and get +2 skill value for this investigation.\n- If this investigation discovers the last clue at a location, ready Dowsing Rod and remove all doom from it.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Intellect, action: BasicAction.Investigate }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 1, action: BasicAction.Investigate }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
@@ -1366,7 +1342,6 @@
   "name": "Onyx Pentacle",
   "text": "[action]: <b>Evade.</b> Either use your [willpower] or get +1 [agility] for this evasion attempt. When you initiate this ability, choose one -\n- Exhaust Onyx Pentacle and place 1 doom on it to target any enemy at your location or a connecting location, and get +3 skill value for this evasion attempt.\n- If you succeed by 2 or more, ready Onyx Pentacle and remove all doom from it.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Agility, action: BasicAction.Evade }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: 1, action: BasicAction.Evade }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
@@ -1576,7 +1551,6 @@
   "name": "Baseball Bat",
   "text": "[action]: <b>Fight.</b> You get +2 [combat] for this attack. This attack deals +1 damage. If a [skull] or [auto_fail] symbol is revealed during this attack, either (choose one):\n- Return Baseball Bat to your hand after this attack.\n- This attack deals an additional +1 damage. Discard Baseball Bat after this attack.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 2 }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenSkull }",
@@ -1630,7 +1604,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingKey, value: 3 }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeLocationShroud.LocationShroudReduction, value: 2 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 }",
@@ -1660,18 +1633,15 @@
    "{ type: TagTypeSkillCommit.SkillCommitWildIcon }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldFight, upgrade: \"Railshooter\" }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight, upgrade: \"Railshooter\" }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Intellect, instead: SkillType.Combat, action: BasicAction.Fight, upgrade: \"Railshooter\" }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Combat, action: BasicAction.Fight, upgrade: \"Railshooter\" }",
    "{ type: TagTypeDamage.DamagePlus, value: 1, upgrade: \"Railshooter\" }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate, upgrade: \"Telescanner\" }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Intellect, action: BasicAction.Investigate, upgrade: \"Telescanner\" }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Combat, instead: SkillType.Intellect, action: BasicAction.Investigate, upgrade: \"Telescanner\" }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Intellect, action: BasicAction.Investigate, upgrade: \"Telescanner\" }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful, upgrade: \"Telescanner\" }",
    "{ type: TagTypeClueAdditional.ClueAdditionalOtherLocation, value: 1, instead: true, upgrade: \"Telescanner\" }",
-   "{ type: TagTypeActionBold.ActionBoldEvade, upgrade: \"Translocator\" }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Agility, action: BasicAction.Evade, upgrade: \"Translocator\" }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Intellect, instead: SkillType.Agility, action: BasicAction.Evade, upgrade: \"Translocator\" }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Combat, instead: SkillType.Agility, action: BasicAction.Evade, upgrade: \"Translocator\" }",

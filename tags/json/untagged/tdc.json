@@ -211,9 +211,7 @@
   "text": "[action] Exhaust Crowbar: <b>Investigate.</b> This investigation attempt uses [combat] instead of [intellect].\n[action] Exhaust Crowbar: <b>Fight.</b> You get +2 [combat] for this attack.",
   "tags": [
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Combat, instead: SkillType.Intellect, action: BasicAction.Investigate }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }"
   ]
  },
@@ -224,7 +222,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 2 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }",
@@ -342,7 +339,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeTimingAfter.TimingAfterEntersPlay }",
@@ -402,7 +398,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingSupply, value: 4 }",
    "{ type: TagTypeCostAction.CostActionSpendSupply }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Intellect, action: BasicAction.Investigate }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
@@ -466,7 +461,6 @@
   "name": "Correlate All Its Contents",
   "text": "<b>Investigate.</b> You may cancel the first chaos token revealed for this skill test, return it to the bag, and reveal a new one. If you succeed at this skill test, place 1 charge or secret on an asset controlled by an investigator at your location (if you succeed by exactly 1 or 3, place 2 charges or secrets on that asset instead).",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
    "{ type: TagTypeCancel.CancelChaos }",
    "{ type: TagTypeChaosReveal.ChaosRevealAnotherInstead }",
@@ -554,8 +548,6 @@
   "text": "Researched. Limit 1 per deck. Uses (4 charges).\n[action]: <b>Fight/Evade.</b> When you reveal a chaos token during this attack or evasion attempt, you may spend 1 charge to cancel that token, return it to the bag, and reveal a new one. You may do this any number of times. If this test succeeds, deal 1 damage to the targeted enemy.",
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 4 }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
    "{ type: TagTypeCancel.CancelChaos }",
    "{ type: TagTypeChaosReveal.ChaosRevealAnotherInstead }",
@@ -572,7 +564,6 @@
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 4 }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeCostFree.CostFreeSpendCharge }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
    "{ type: TagTypeChaosReveal.ChaosRevealMore }",
    "{ type: TagTypeChaosEffect.ChaosEffectResolveChoose }",
@@ -604,7 +595,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 2 }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeCostAction.CostActionSpendResource }",
    "{ type: TagTypeUsesReplenish.UsesReplenish, useType: \"ammo\", conditional: true }",
@@ -644,7 +634,6 @@
   "name": "\"Where's the party?\"",
   "text": "<b>Parley.</b> Search the encounter deck and discard pile for a non-[[Elite]] enemy and spawn it exhausted and engaged with you. Draw cards equal to that enemy's combined damage and horror values.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldParley }",
    "{ type: TagTypeDeckSearch.DeckSearchEncounter, range: \"all\" }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeEnemyEngage.EnemyEngageEffect }",
@@ -673,7 +662,6 @@
   "name": "Bum's Rush",
   "text": "<b>Evade.</b> Add your [combat] value to your skill value for this evasion attempt. If you succeed by 2 or more, deal that enemy 1 damage. If that enemy is non-[[Elite]], you may move it to a connecting location.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Combat, action: BasicAction.Evade }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
    "{ type: TagTypeTestless.TestlessDamageEvadedEnemy, value: 1 }",
@@ -686,7 +674,6 @@
   "name": "Intimidation",
   "text": "<b>Parley.</b> Choose an enemy at your location and test [combat] (X), where X is the chosen enemy's remaining health. If you succeed, shuffle that enemy into the encounter deck (or deal 2 damage to it instead if it is [[Elite]]).",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldParley }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeTestInitiate.TestInitiateCombat, difficulty: \"dynamic\" }",
    "{ type: TagTypeEnemyValue.EnemyValueRemainingHealth }",
@@ -716,9 +703,9 @@
    "{ type: TagTypeAttach.AttachLocation }",
    "{ type: TagTypeTimingForced.TimingForcedEntersLocation }",
    "{ type: TagTypePlayArea.PlayAreaToHand }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }",
-   "{ type: TagTypeRemote.RemoteMove }"
+   "{ type: TagTypeRemote.RemoteMove }",
+   "{ type: TagTypeActionBold.ActionBoldEvade }"
   ]
  },
  {
@@ -743,8 +730,6 @@
    "{ type: TagTypeTimingAfter.TimingAfterEngageEnemy }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeChaosTokenPool.ChaosSpendSealed }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeLocationShroud.LocationShroudDependent }"
   ]
  },
@@ -766,7 +751,6 @@
   "tags": [
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeTraitSupport.TraitSupportFirearm }",
    "{ type: TagTypeActionActivate.ActionActivateIgnoringCost }",
    "{ type: TagTypeActionActivate.ActionActivateFromHand }",
@@ -797,7 +781,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 12 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModPump.StatsModPumpUses, useType: \"ammo\", valuePerPump: 1 }",
    "{ type: TagTypeDamage.DamageSpread, value: \"dynamic\" }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
@@ -825,7 +808,6 @@
   "text": "Uses (9 charges).\n[action]: <b>Fight.</b> Use your [willpower] instead of your [combat] for this test. Before revealing chaos tokens for this test, you may spend up to 3 charges to reveal that many additional chaos tokens. Choose 1 of the revealed tokens to resolve and ignore the rest. If you succeed and the chosen token matches an ignored token, this attack deals +2 damage.",
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 9 }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeCostAction.CostActionSpendCharge }",
    "{ type: TagTypeChaosReveal.ChaosRevealMore }",
@@ -842,7 +824,6 @@
   "text": "Uses (9 charges).\n[action]: <b>Investigate.</b> Use your [willpower] instead of your [intellect] for this test. Before revealing chaos tokens for this test, you may spend up to 3 charges to reveal that many additional chaos tokens. Choose 1 of the revealed tokens to resolve and ignore the rest. If you succeed and the chosen token matches an ignored token, discover 1 additional clue at your location.",
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 9 }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Intellect, action: BasicAction.Investigate }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.Before }",
    "{ type: TagTypeChaosEffect.ChaosEffectRevealBeforeEffect }",
@@ -914,7 +895,6 @@
   "name": "Whispers of Doom",
   "text": "<b>Parley.</b> Choose a non-weakness enemy at your location and test [willpower] (3). This test gets +X difficulty, where X is that enemy's horror value. If you succeed, defeat that enemy (or deal it 3 damage instead if it is [[Elite]]). If you fail, place 1 doom on that enemy.",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldParley }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeEnemyRestriction.EnemyNonWeakness }",
    "{ type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: 3 }",
@@ -947,8 +927,6 @@
    "{ type: TagTypeTestless.TestlessDamageEngagedEnemy, value: 1 }",
    "{ type: TagTypeActionActivate.ActionActivateIgnoringCost }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Agility, action: BasicAction.Evade }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1 }"
@@ -1016,7 +994,8 @@
    "{ type: TagTypeTimingGame.TimingGameDrawOpeningHands }",
    "{ type: TagTypeDeckSearch.DeckSearchYou, range: \"all\" }",
    "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"deck\" }",
-   "{ type: TagTypeTraitSupport.TraitSupportSpell }"
+   "{ type: TagTypeTraitSupport.TraitSupportSpell }",
+   "{ type: TagTypeDeckShuffle.DeckShufflePlayer }"
   ]
  },
  {
@@ -1026,7 +1005,6 @@
   "tags": [
    "{ type: TagTypeActionActivate.ActionActivateFromHand, discardInstead: true }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: 1, action: BasicAction.Evade }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
@@ -1041,7 +1019,6 @@
   "tags": [
    "{ type: TagTypeActionActivate.ActionActivateFromHand, discardInstead: true }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
    "{ type: TagTypeCostOther.CostDiscardCard }",
@@ -1066,7 +1043,6 @@
   "tags": [
    "{ type: TagTypeActionActivate.ActionActivateFromHand, discardInstead: true }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 1, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeCostOther.CostDiscardCard }",
@@ -1093,7 +1069,6 @@
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
    "{ type: TagTypeCostOther.CostDiscardCard }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\", action: BasicAction.Evade }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
@@ -1107,7 +1082,6 @@
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
    "{ type: TagTypeCostOther.CostDiscardCard }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\", action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 }"
@@ -1171,7 +1145,6 @@
    "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeEnemyValue.EnemyValueFightReduction }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeDiscardPile.DiscardPileToDeck }"
@@ -1285,7 +1258,6 @@
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeCostOther.CostDiscardCard }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldMove }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }"
   ]
  },
@@ -1323,7 +1295,6 @@
   "text": "[[Criminal]], [[Socialite]] deck only.\n<b>Parley.</b> Deal 10 damage to an enemy at your location (5 damage instead if that enemy is [[Elite]]). Remove Name Your Price from the game.",
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
-   "{ type: TagTypeActionBold.ActionBoldParley }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 10 }",
    "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 5 }",
@@ -1443,7 +1414,6 @@
   "text": "[[Clairvoyant]], [[Hunter]], [[Sorcerer]] deck only.\n<b>Fight.</b> You may use your [willpower] instead of your [combat] for this attack. For each empty hand slot you have, you get +2 skill value and deal +1 damage for this attack. If this attack defeats a non-[[Elite]] enemy, add that enemy to the victory display and attach Blood of K'n-yan to it.",
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: \"dynamic\", action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: \"dynamic\" }",
@@ -1458,7 +1428,6 @@
   "text": "[[Blessed]], [[Clairvoyant]], [[Sorcerer]] deck only.\n[action]: <b>Fight.</b> Add your [willpower] value to your skill value for this attack. If this attack is successful, in addition to its standard damage, you may exhaust Storm Ruler to deal 1 damage to an enemy at your location for each [skull], [cultist], [tablet], and [elder_thing] symbol revealed during this attack (to a maximum of 3 additional damage).",
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Fight }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
@@ -1478,7 +1447,6 @@
   "text": "[[Civic]], [[Performer]], [[Socialite]] deck only.\n<b>Parley.</b> Choose an investigator at your location. That investigator may play an [[Ally]] asset from their hand at no cost. Then, that investigator may trigger an [action] or [fast] ability on that asset, ignoring all costs.",
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
-   "{ type: TagTypeActionBold.ActionBoldParley }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeTraitSupport.TraitSupportAlly }",
    "{ type: TagTypePlayArea.PlayAreaPlayIgnoringCost }",
@@ -1520,7 +1488,6 @@
   "text": "[[Hunter]], [[Veteran]], [[Warden]] deck only. Uses (1 shell).\n[action] If Mauser Tankgewehr M1918 is ready, spend 1 shell: <b>Fight.</b> You get +5 [combat] for this attack and this attack deals +3 damage.\n[action] Exhaust Mauser Tankgewehr M1918: Replenish 1 shell on it.",
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 5, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 3 }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",

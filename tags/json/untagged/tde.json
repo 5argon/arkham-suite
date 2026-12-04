@@ -64,7 +64,6 @@
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 2 }",
    "{ type: TagTypeUsesSelfPlace.UsesSelfPlace, useType: \"ammo\", conditional: true }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }"
   ]
@@ -113,7 +112,6 @@
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 }",
    "{ type: TagTypePlayArea.PlayAreaPlayIgnoringCost }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\", action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeCondition.ConditionCopies, zone: \"hand\" }"
@@ -172,7 +170,6 @@
   "tags": [
    "{ type: TagTypeBonded.BondedFetch }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\", action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeUsesAccumulate.UsesAccumulate, tokenName: \"offering\" }"
@@ -314,7 +311,6 @@
    "{ type: TagTypeTimingAfter.TimingAfterEntersPlay }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeCostAction.CostActionDiscardSelf }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeStatsModSetBase.StatsModSetBase, value: 5 }",
    "{ type: TagTypeAuto.AutoSuccess }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
@@ -330,7 +326,6 @@
    "{ type: TagTypeTimingAfter.TimingAfterEntersPlay }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeCostAction.CostActionDiscardSelf }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModSetBase.StatsModSetBase, value: 5 }",
    "{ type: TagTypeAuto.AutoSuccess }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
@@ -345,7 +340,6 @@
    "{ type: TagTypeBonded.BondedCard }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeCostAction.CostActionDiscardSelf }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModSetBase.StatsModSetBase, value: 5, action: BasicAction.Investigate }",
    "{ type: TagTypeAuto.AutoSuccess }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
@@ -360,7 +354,6 @@
   "tags": [
    "{ type: TagTypeCondition.ConditionCopies, zone: \"discard\" }",
    "{ type: TagTypeSkillCommit.SkillCommitNoIcons }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\", action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: \"dynamic\" }"
@@ -439,7 +432,6 @@
   "text": "<b>Investigate.</b> Choose an enemy at your location. You get +1 [intellect] for this investigation for each damage on the chosen enemy (to a maximum of +5 [intellect]). If you succeed, discover 1 additional clue at this location. This action does not provoke attacks of opportunity from the chosen enemy.",
   "tags": [
    "{ type: TagTypeEnemyValue.EnemyValueRemainingHealth }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\", action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
@@ -475,7 +467,6 @@
   "text": "<b>Investigate.</b> Add your [willpower] value to your skill value for this investigation. You may ignore any effect or keyword on your location which would trigger during this investigation. If you succeed, discover 1 additional clue at this location.",
   "tags": [
    "{ type: TagTypeLocationProperty.LocationIgnoreEffects }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 }"
@@ -611,7 +602,6 @@
   "text": "<b>Evade.</b> Add your [willpower] value to your skill value for this evasion attempt. If you succeed, disengage from each other enemy engaged with you, and for the remainder of the round, you are ethereal (enemies cannot engage or be engaged with you, and you cannot attack or deal damage to enemies).",
   "tags": [
    "{ type: TagTypeBuffCannot.CannotEngageYou }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Evade }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }",
    "{ type: TagTypeEnemyEngage.EnemyEngageDisengage, fromAll: true }",
@@ -652,7 +642,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 5 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderSign }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }",
@@ -716,7 +705,6 @@
   "text": "[action] Exhaust Burglary: <b>Investigate.</b> If you succeed, instead of discovering clues, gain 2 resources, +1 additional resource for each point you succeed by (to a maximum of +3 resources).",
   "tags": [
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByDynamic }"
@@ -727,7 +715,6 @@
   "name": "Spectral Razor",
   "text": "<b>Fight.</b> Add your [willpower] value to your skill value for this attack. Immediately before this attack, you may engage the attacked enemy. This attack deals +1 damage (+2 damage instead if the enemy is non-[[Elite]]).",
   "tags": [
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Fight }",
    "{ type: TagTypeEnemyEngage.EnemyEngageEffect }",
    "{ type: TagTypeEnemyEngage.EnemyEngageWithYou }",
@@ -1003,7 +990,6 @@
    "{ type: TagTypeEnemyValue.EnemyValueRemainingHealth, comparison: \"exact\", value: 1 }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }"
   ]
  },
@@ -1034,9 +1020,7 @@
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModSetBase.StatsModSetBase, value: 5, action: BasicAction.Fight }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
    "{ type: TagTypeStatsModSetBase.StatsModSetBase, value: 5, action: BasicAction.Investigate }",
    "{ type: TagTypeSoak.SoakHealth, value: 3 }"
   ]
@@ -1136,7 +1120,6 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 2 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
-   "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeDamage.DamageInsteadRange, from: 1, to: 6 }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByDynamic }",
    "{ type: TagTypeDamage.DamageInsteadFailRange, from: 1, to: 6 }"

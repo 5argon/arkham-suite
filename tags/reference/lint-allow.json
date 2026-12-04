@@ -488,5 +488,10 @@
     "rule": "replenish-cap",
     "key": "14045",
     "note": "Luke Robinson (14045): 'replenish 1 charge on an asset you control' fuels another asset, uses-support-charge"
+  },
+  {
+    "rule": "margin-rider",
+    "key": "10082",
+    "note": "Two clauses: 'If you succeed, discover 1 clue' and 'If you did not succeed by 2 or more, place suspicion' (Lockpicks' wording)."
   }
 ]

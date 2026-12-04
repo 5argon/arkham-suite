@@ -1,6 +1,5 @@
 import {
   TagTypeActionAdditional,
-  TagTypeActionBold,
   TagTypeAoo,
   TagTypeAuto,
   TagTypeCancel,
@@ -196,7 +195,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "combat"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeGainResource.GainResourceYou, value: 2 },
     ],
   },
@@ -209,7 +207,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat", "agility"],
     tags: [
       { type: TagTypeTimingAfter.TimingAfterEnemyAttacks },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeEnemyRestriction.EnemyTargetAttacking },
     ],
   },
@@ -235,8 +232,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "combat"],
     tags: [
       { type: TagTypeEnemyEngage.EnemyEngageEffect },
-      { type: TagTypeActionBold.ActionBoldEngage },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
       { type: TagTypeLocationConnecting.LocationConnectingEnemy },
       { type: TagTypeLocationMove.LocationMoveEnemyToYou },
@@ -264,7 +259,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["wild"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeSkillCommit.SkillCommitWildIcon },
     ],
@@ -277,7 +271,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["combat"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
       { type: TagTypeActionAdditional.ActionAdditionalAttack },
@@ -346,7 +339,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat", "combat", "agility"],
     tags: [
       { type: TagTypeTimingWhen.TimingWhenEnemyAttacks },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeEnemyRestriction.EnemyTargetAttacking },
@@ -361,8 +353,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "willpower", "combat"],
     tags: [
       { type: TagTypeEnemyEngage.EnemyEngageEffect },
-      { type: TagTypeActionBold.ActionBoldEngage },
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
       { type: TagTypeLocationConnecting.LocationConnectingEnemy },
       { type: TagTypeLocationMove.LocationMoveEnemyToYou },
@@ -500,7 +490,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["combat", "combat", "combat", "combat"],
     tags: [
-      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeAuto.AutoSuccess },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeActionAdditional.ActionAdditionalAttack },

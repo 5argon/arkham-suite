@@ -371,7 +371,7 @@
   },
   "cost-play-spend-action": {
     "rulings": [
-      "AUTONOMOUS TAG (2026-07-17, FHV ingestion — REVIEW WELCOME): the 'Double' keyword — spend an action as an additional cost to PLAY (11 FHV members). A play cost, distinct from the icon-scoped ability spend-cost families."
+      "Created during tagging (2026-07-17, FHV ingestion), reviewed and kept 2026-12-04: the 'Double' keyword — spend an action as an additional cost to PLAY (11 FHV members). A play cost, distinct from the icon-scoped ability spend-cost families."
     ]
   },
   "enemy-value-health": {
@@ -386,32 +386,32 @@
   },
   "uses-board-marker": {
     "rulings": [
-      "AUTONOMOUS TAG (2026-07-17, EOTE ingestion — REVIEW WELCOME): use-tokens moved onto BOARD entities as markers for remote effects (Archive of Conduits gates, Darrell's Kodak's evidence; 6 members — Occult Reliquary is a slot card and was never a member)."
+      "Created during tagging (2026-07-17, EOTE ingestion), reviewed and kept 2026-12-04: use-tokens moved onto BOARD entities as markers for remote effects (Archive of Conduits gates, Darrell's Kodak's evidence; 6 members — Occult Reliquary is a slot card and was never a member)."
     ]
   },
   "cost-alternate-payment": {
     "rulings": [
-      "AUTONOMOUS TAG (2026-07-17, EOTE ingestion — REVIEW WELCOME): card-local resources pay for trait-X cards (the EOTE wallet family: Prophetic/Sleuth/Bruiser/Crafty/Antiquary/Schoffner's; traits arg lists what it pays for). trait-support-* enum extended with Fortune/Charm/Armor/Tool/Creature for these; Favor/Ritual/Tactic-wallet halves use existing members where available."
+      "Created during tagging (2026-07-17, EOTE ingestion), reviewed and kept 2026-12-04: card-local resources pay for trait-X cards (the EOTE wallet family: Prophetic/Sleuth/Bruiser/Crafty/Antiquary/Schoffner's; traits arg lists what it pays for). trait-support-* enum extended with Fortune/Charm/Armor/Tool/Creature for these; Favor/Ritual/Tactic-wallet halves use existing members where available."
     ]
   },
   "chaos-recycle-token": {
     "rulings": [
-      "AUTONOMOUS TAG (2026-07-17, TIC ingestion — REVIEW WELCOME): revealed bless/curse returns to the BAG instead of the token pool (the Innsmouth conservation mechanic; 5 TIC members)."
+      "Created during tagging (2026-07-17, TIC ingestion), reviewed and kept 2026-12-04: revealed bless/curse returns to the BAG instead of the token pool (the Innsmouth conservation mechanic; 5 TIC members)."
     ]
   },
   "chaos-spend-sealed": {
     "rulings": [
-      "AUTONOMOUS TAG (2026-07-17, TIC ingestion — REVIEW WELCOME): sealed tokens used as a RESOURCE — released/spent as costs or consumed by effects (4 TIC members)."
+      "Created during tagging (2026-07-17, TIC ingestion), reviewed and kept 2026-12-04: sealed tokens used as a RESOURCE — released/spent as costs or consumed by effects (4 TIC members)."
     ]
   },
   "chaos-bag-count-condition": {
     "rulings": [
-      "AUTONOMOUS TAG (2026-07-17, TIC ingestion — REVIEW WELCOME): gates/scales on the number of bless/curse in the bag (Favor family, 3 TIC members)."
+      "Created during tagging (2026-07-17, TIC ingestion), reviewed and kept 2026-12-04: gates/scales on the number of bless/curse in the bag (Favor family, 3 TIC members)."
     ]
   },
   "commit-count-condition": {
     "rulings": [
-      "AUTONOMOUS TAG (2026-07-17, TIC ingestion — REVIEW WELCOME): gates/scales on committed-card count — the Silas/Amanda skills-matter archetype (3 TIC members)."
+      "Created during tagging (2026-07-17, TIC ingestion), reviewed and kept 2026-12-04: gates/scales on committed-card count — the Silas/Amanda skills-matter archetype (3 TIC members)."
     ]
   },
   "cost-free-spend-offering": {
@@ -603,22 +603,22 @@
   },
   "doom-move": {
     "rulings": [
-      "AUTONOMOUS TAG (2026-09-05, coverage/retro pass — REVIEW WELCOME): resolves the OPEN 'doom relocation' cluster flagged in the TSK ingestion. Members: Amina Zidane 09011 (card → card at your location, elder sign), Sin-Eater 09094 (asset → itself). Handcuffs 09035 stays doom-remove only ('remove all doom' + 'doom cannot be placed' is removal + prevention, not relocation)."
+      "Created during tagging (2026-09-05, coverage/retro pass), reviewed and kept 2026-12-04: resolves the OPEN 'doom relocation' cluster flagged in the TSK ingestion. Members: Amina Zidane 09011 (card → card at your location, elder sign), Sin-Eater 09094 (asset → itself). Handcuffs 09035 stays doom-remove only ('remove all doom' + 'doom cannot be placed' is removal + prevention, not relocation)."
     ]
   },
   "test-difficulty-increase": {
     "rulings": [
-      "AUTONOMOUS TAG (2026-09-05 — REVIEW WELCOME): the deferred 'Drawing Thin difficulty increase' one-off grew past one member at 1851 cards (Drawing Thin 05159, Quick Learner 60530, Fake Credentials 10066/10082, Interrogate, Persuasion, Double or Nothing, Whispers of Doom). Only for text that RAISES a test's difficulty; 'the difficulty of this test is equal to X' (Deciphered Reality, Unearth the Ancients) is a dynamic difficulty, not an increase — untagged."
+      "Created during tagging (2026-09-05), reviewed and kept 2026-12-04: the deferred 'Drawing Thin difficulty increase' one-off grew past one member at 1851 cards (Drawing Thin 05159, Quick Learner 60530, Fake Credentials 10066/10082, Interrogate, Persuasion, Double or Nothing, Whispers of Doom). Only for text that RAISES a test's difficulty; 'the difficulty of this test is equal to X' (Deciphered Reality, Unearth the Ancients) is a dynamic difficulty, not an increase — untagged."
     ]
   },
   "test-difficulty-condition": {
     "rulings": [
-      "AUTONOMOUS TAG (2026-09-05 — REVIEW WELCOME): gates on the test's difficulty itself — Rise to the Occasion 02192/51010 and Signum Crucis 07197 ('difficulty higher than your base skill'), Exploit Weakness 09105 / Shed a Light 09108 ('difficulty is currently 0'). No value: a condition, not a change."
+      "Created during tagging (2026-09-05), reviewed and kept 2026-12-04: gates on the test's difficulty itself — Rise to the Occasion 02192/51010 and Signum Crucis 07197 ('difficulty higher than your base skill'), Exploit Weakness 09105 / Shed a Light 09108 ('difficulty is currently 0'). No value: a condition, not a change."
     ]
   },
   "timing-after-seal-cancel-ignore-token": {
     "rulings": [
-      "AUTONOMOUS TAG (2026-09-05 — REVIEW WELCOME): resolves the OPEN 'TDC seal/cancel/ignore-token trigger' cluster — Agatha Crane 11007/11008 ('if you sealed, canceled, or ignored 1 or more chaos tokens this round') and Oculus Mortuum 11038 ('After you seal, cancel, or ignore a chaos token'). A payoff window; the control effects themselves stay on chaos-seal-* / cancel-chaos / chaos-ignore-*.",
+      "Created during tagging (2026-09-05), reviewed and kept 2026-12-04: resolves the OPEN 'TDC seal/cancel/ignore-token trigger' cluster — Agatha Crane 11007/11008 ('if you sealed, canceled, or ignored 1 or more chaos tokens this round') and Oculus Mortuum 11038 ('After you seal, cancel, or ignore a chaos token'). A payoff window; the control effects themselves stay on chaos-seal-* / cancel-chaos / chaos-ignore-*.",
       "`seal: true` when sealing is one of the ways (Oculus Mortuum, Agatha Crane), which makes them Seal cards. The Seal compound follows ArkhamDB's `se` tag, cards with \"seal\" (maintainer ruling 2026-12-04): Hallow, which spends sealed tokens, and Oculus Mortuum are in."
     ],
     "notMembers": [
@@ -886,6 +886,11 @@
   "dream-flip-asset": {
     "rulings": [
       "Power of the Dreamlands (2026-12-04): flipping YOUR asset facedown with dreams as a fail branch is a penalty (Explorer's Sextant, Lash of Ulthar), though Staff of Atal makes it pay."
+    ]
+  },
+  "action-bold-fight": {
+    "rulings": [
+      "READ OFF THE TEXT since 2026-12-04, like ability-* and keyword-* (src/derived.ts, also from upgrade texts): every bold Fight/Evade/Investigate/Parley/Engage/Move/Resign of an ability (\"<b>Fight.</b>\", \"<b>Fight/Evade.</b>\", \"<b>Engage. Fight.</b>\", \"<b>Investigate</b> (your location)\"), not a mention (\"a <b>Fight</b> action\"). Lint `derived-written` refuses a hand-written copy. Write one only for an ability that performs the action without the bold word (Doppelgänger's evasion attempt). An investigator's ability gets none; one that has you take the action is action-take-immediate{action} (Ursula Downs, Daniela Reyes)."
     ]
   }
 }

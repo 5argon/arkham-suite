@@ -2,7 +2,7 @@
  * Shared helpers for the tags maintenance scripts: package paths, the built corpus, and
  * command-line flags.
  */
-import { readdir } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -129,7 +129,6 @@ export interface TagDef {
 
 /** Every tag id defined under src/tags, with its enum reference, JSDoc and argument types. */
 export async function loadTagDefs(): Promise<Map<string, TagDef>> {
-  const { readFile } = await import("node:fs/promises");
   const defs = new Map<string, TagDef>();
   for (const file of await listTagFiles()) {
     const src = await readFile(file, "utf8");
@@ -246,7 +245,38 @@ export function sameTag(a: unknown, b: unknown): boolean {
 
 /** messages/en.json — the display names and descriptions. */
 export async function loadMessages(): Promise<Record<string, string>> {
-  const { readFile } = await import("node:fs/promises");
   return JSON.parse(await readFile(join(root, "messages", "en.json"), "utf8"));
 }
 export const i18nKey = (id: string) => id.replace(/^c-/, "").replaceAll("-", "_");
+
+/** The card database's full text (front and back), by code: `starter`'s copy, made by cards-json's
+ *  `card-text` from the community's data. */
+export async function loadCardText(): Promise<Map<string, { text?: string; back_text?: string }>> {
+  const raw = JSON.parse(await readFile(join(root, "..", "starter", "src", "lib", "server", "data", "card-text.json"), "utf8"));
+  return new Map(Object.entries(raw));
+}
+
+/** Text as worded, without markup or the ways two databases write the same thing ([free] and [fast],
+ *  spacing between icons, curly quotes). */
+export const comparableText = (text: string | undefined): string =>
+  (text ?? "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\[\[|\]\]/g, "")
+    .replace(/\[free\]/g, "[fast]")
+    .replace(/[“”]/g, '"')
+    .replace(/’/g, "'")
+    .replace(/\]\s*\[/g, "][")
+    .replace(/\]\s*(?=\w)/g, "] ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** The database's wording of a card that `text` was taken from: its front, or for the few tagged with
+ *  both sides, front and back. Undefined when it says the same. */
+export function changedText(text: string, card: { text?: string; back_text?: string } | undefined): string | undefined {
+  if (!card) return undefined;
+  const front = card.text ?? "";
+  const both = card.back_text ? `${front}\n${card.back_text}` : undefined;
+  const now = comparableText(text);
+  if (now === comparableText(front) || (both && now === comparableText(both))) return undefined;
+  return both && now.length > comparableText(front).length + 20 ? both : front;
+}

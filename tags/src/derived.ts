@@ -1,11 +1,13 @@
 import type { Tag } from "./tag-interface-union.js";
-import { TagTypeAbility, TagTypeKeyword } from "./tags/index.js";
+import { TagTypeAbility, TagTypeActionBold, TagTypeKeyword } from "./tags/index.js";
 import type { TaggedCard } from "./type.js";
 
 /**
  * Tags nobody writes by hand, because the text box always tells: the kinds of ability a card has
- * (`ability-*`) and its keywords (`keyword-*`). They are added when the JSON is compiled, so a consumer
- * never needs the text itself.
+ * (`ability-*`), the actions its abilities perform in bold (`action-bold-*`) and its keywords
+ * (`keyword-*`). They are added when the JSON is compiled, so a consumer never needs the text itself.
+ * A bold action can still be written by hand for an ability that performs one without the bold word
+ * (Doppelgänger's "perform an evasion attempt").
  */
 
 /** An ability starts a line, or the quoted text another card gains ("[fast] Draw the top card…"). */
@@ -42,23 +44,54 @@ const UPGRADE_KEYWORDS: [RegExp, TagTypeKeyword.KeywordFast][] = [
   [/["“]Fast\.|gains fast\b/, TagTypeKeyword.KeywordFast],
 ];
 
+const BOLD_ACTIONS: [string, TagTypeActionBold][] = [
+  ["Fight", TagTypeActionBold.ActionBoldFight],
+  ["Evade", TagTypeActionBold.ActionBoldEvade],
+  ["Investigate", TagTypeActionBold.ActionBoldInvestigate],
+  ["Parley", TagTypeActionBold.ActionBoldParley],
+  ["Engage", TagTypeActionBold.ActionBoldEngage],
+  ["Move", TagTypeActionBold.ActionBoldMove],
+  ["Resign", TagTypeActionBold.ActionBoldResign],
+];
+
+/** The actions an ability performs in bold: "<b>Fight.</b>", "<b>Fight/Evade.</b>", "<b>Fight</b>/<b>Evade.</b>",
+ *  "<b>Engage. Fight.</b>", "<b>Investigate</b> <i>(your location)</i>". Not one the text only names ("a
+ *  <b>Fight</b> action", "<b>Fight</b> ability"). */
+export function boldActions(text: string): TagTypeActionBold[] {
+  const found = new Set<TagTypeActionBold>();
+  for (const m of text.matchAll(/<b>([^<]*)<\/b>(?=([^]{0,24}))/g)) {
+    if (/^\s*(?:actions?|abilit(?:y|ies))\b/i.test(m[2].replace(/<\/?i>/g, ""))) continue;
+    const words = m[1].split(/[/.]/).map((w) => w.trim());
+    for (const [word, type] of BOLD_ACTIONS) if (words.includes(word)) found.add(type);
+  }
+  return [...found];
+}
+
 /** The tags a card's text gives it by itself, and those its upgrades' texts add. Weaknesses get none, like
  *  they get no tags. */
 export function deriveTags({ text, cardType, subtype, upgrades = [] }: TaggedCard): Tag[] {
   if (subtype) return [];
   const tags: Tag[] = [];
   // An investigator's abilities are not something a deck can include.
-  if (cardType !== "investigator")
+  if (cardType !== "investigator") {
     for (const [pattern, type] of ABILITIES) if (pattern.test(text)) tags.push({ type } as Tag);
+    for (const type of boldActions(text)) tags.push({ type } as Tag);
+  }
   for (const [pattern, type] of KEYWORDS) if (pattern.test(text)) tags.push({ type } as Tag);
   const dreaming = /(?:^|\n)Dreaming (\d+)\./.exec(text);
   if (dreaming) tags.push({ type: TagTypeKeyword.KeywordDreaming, value: Number(dreaming[1]) });
   const printed = new Set<string>(tags.map((t) => t.type));
-  for (const upgrade of upgrades)
+  for (const upgrade of upgrades) {
     for (const [pattern, type] of [...UPGRADE_ABILITIES, ...UPGRADE_KEYWORDS])
       if (!printed.has(type) && pattern.test(upgrade.text)) tags.push({ type, upgrade: upgrade.name } as Tag);
+    for (const type of boldActions(upgrade.text))
+      if (!printed.has(type)) tags.push({ type, upgrade: upgrade.name } as Tag);
+  }
   return tags;
 }
 
-/** Every tag of a card: those written by hand, then those its text gives it. */
-export const allTagsOf = (card: TaggedCard): Tag[] => [...card.tags, ...deriveTags(card)];
+/** Every tag of a card: those written by hand, then those its text gives it that aren't written. */
+export function allTagsOf(card: TaggedCard): Tag[] {
+  const written = new Set(card.tags.map((t) => `${t.type} ${t.upgrade ?? ""}`));
+  return [...card.tags, ...deriveTags(card).filter((t) => !written.has(`${t.type} ${t.upgrade ?? ""}`))];
+}

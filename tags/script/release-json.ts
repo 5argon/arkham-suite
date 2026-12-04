@@ -14,6 +14,10 @@
  *                      ArkhamDB's `customization_options` and `level` the one the boxes alone make the
  *                      card, which is what decides who may take it.
  *                      One card per line, so a diff reads well.
+ *   - card-tag-details.json
+ *                      card code → its tags with their details ({ type, value, action, upgrade, … }): the
+ *                      written and the read-off ones, no compounds. For a consumer that wants how much a
+ *                      card heals, not only that it heals. One card per line.
  *   - tags.json        what the ids mean: { groups, tags, compounds }, each with its English name and
  *                      description, a tag's group and a compound's members.
  *
@@ -64,6 +68,8 @@ interface UpgradeTags {
 interface Entry {
   tags: string[];
   upgrades: UpgradeTags[];
+  /** The base tags with their details. */
+  details: Tag[];
 }
 
 const idsOf = (tags: readonly Tag[]): string[] =>
@@ -80,7 +86,7 @@ function entryOf(card: TaggedCard): Entry {
     level: levelOfBoxes(boxes),
     tags: idsOf([...printedTags, ...tags.filter((t) => t.upgrade === name)]).filter((id) => !printed.has(id)),
   }));
-  return { tags: idsOf(tags), upgrades: upgrades.filter((u) => u.tags.length) };
+  return { tags: idsOf(tags), upgrades: upgrades.filter((u) => u.tags.length), details: tags };
 }
 
 const { codes, originalOf } = await loadPrintings();
@@ -102,6 +108,8 @@ const lines = (list: [string, unknown][]) =>
 const cardTags =
   `{"cards":{\n${lines(byCode.map(([code, { tags }]) => [code, tags]))}\n},"upgrades":{\n` +
   `${lines(byCode.flatMap(([code, { upgrades }]) => (upgrades.length ? [[code, upgrades] as [string, unknown]] : [])))}\n}}\n`;
+
+const cardTagDetails = `{\n${lines(byCode.map(([code, { details }]) => [code, details]))}\n}\n`;
 
 const used = new Set([...entries.values()].flatMap(({ tags }) => tags));
 const sorted = <T>(list: Iterable<[string, T]>) => Object.fromEntries([...list].sort(([a], [b]) => (a < b ? -1 : 1)));
@@ -131,6 +139,7 @@ const vocabulary =
 
 const files: [string, string][] = [
   [join(releaseDir, "card-tags.json"), cardTags],
+  [join(releaseDir, "card-tag-details.json"), cardTagDetails],
   [join(releaseDir, "tags.json"), vocabulary],
   ...COPIES.filter((path) => existsSync(dirname(path))).map((path): [string, string] => [path, cardTags]),
 ];

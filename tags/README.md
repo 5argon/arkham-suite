@@ -24,7 +24,8 @@ The **TypeScript objects are the source of truth** — the design lives in the t
 
 A consumer uses the tags the way it uses the card database: as plain JSON it ships with itself, with none of this package's code. `yarn release` builds, lints, checks the acceptance lists and compiles `json/release/`, which is committed:
 
-- `card-tags.json` — `{ cards, upgrades }`. `cards` is card code → its tag ids, for every printing: `{"01031":["c-deck-search","cost-action-exhaust-self",…],…}`. The list has the tags written by hand, the ones read off the text (`ability-action`, `keyword-fast`, … see `src/derived.ts`) and the compounds they add up to (`c-*`). A consumer asks whether a card has an id and needs neither the card's text nor the tag definitions. A customizable card has the ids of all its upgrades as well: Grizzled is a difficulty reduction card, through Nemesis. `upgrades` says which upgrade brings what, for asking who may take the card for it: `{"09101":[{"option":3,"name":"Nemesis","boxes":3,"level":2,"tags":["c-difficulty-reduction",…]},…]}`. `option` is the index in ArkhamDB's `customization_options`, `level` is the one those boxes make the card, and `tags` are the ids the printed card lacks. Zoey Samaras takes survivor cards at level 0 only, so Nemesis is out of her reach and Grizzled reduces no difficulty for her.
+- `card-tags.json` — `{ cards, upgrades }`. `cards` is card code → its tag ids, for every printing: `{"01031":["c-deck-search","cost-action-exhaust-self",…],…}`. The list has the tags written by hand, the ones read off the text (`ability-action`, `action-bold-fight`, `keyword-fast`, … see `src/derived.ts`) and the compounds they add up to (`c-*`). A consumer asks whether a card has an id and needs neither the card's text nor the tag definitions. A customizable card has the ids of all its upgrades as well: Grizzled is a difficulty reduction card, through Nemesis. `upgrades` says which upgrade brings what, for asking who may take the card for it: `{"09101":[{"option":3,"name":"Nemesis","boxes":3,"level":2,"tags":["c-difficulty-reduction",…]},…]}`. `option` is the index in ArkhamDB's `customization_options`, `level` is the one those boxes make the card, and `tags` are the ids the printed card lacks. Zoey Samaras takes survivor cards at level 0 only, so Nemesis is out of her reach and Grizzled reduces no difficulty for her.
+- `card-tag-details.json` — card code → its tags with their details, for every printing: `{"02105":[{"type":"heal-damage-ally","value":1},…],…}`. The written tags and the ones read off the text, not the compounds; a tag an upgrade gives says so in `upgrade`. For when how much matters (heals 1 or 3), where `card-tags.json` only says that it heals.
 - `tags.json` — what the ids mean, for showing or searching them: every group, tag and compound with its English name and description, a tag's group, and a compound's members.
 
 It also copies `card-tags.json` into arkham.life's `src/lib/data`, beside its `cards.json`. After tagging new cards, `yarn release` is all it takes for a consumer's lists to include them. `yarn check-release` fails when a committed file is out of date.
@@ -33,9 +34,9 @@ It also copies `card-tags.json` into arkham.life's `src/lib/data`, beside its `c
 
 ### Acceptance lists
 
-`reference/acceptance.json` holds lists of cards judged by hand, or by the card text, before tags replaced them in arkham.life (doom play, what cancels a chaos token, what searches a deck…). `yarn acceptance` checks that a tag or compound brings up exactly those among the cards judged then; newer cards are free to join. It is the test that the tags say what a consumer takes them to say: when it fails, fix the tag first, and change a list only when its judgement was wrong.
+`reference/acceptance.json` holds lists of cards judged by hand, or by the card text, before tags replaced them in arkham.life (doom play, what cancels a chaos token, what searches a deck…). `yarn acceptance` checks that a tag or compound brings up exactly those among the cards judged then; newer cards are free to join. It is the test that the tags say what a consumer takes them to say: when it fails, fix the tag first, and change a list only when its judgement was wrong. The lists are edited by hand, never rebuilt from the tags, and each one was checked against the card text; its `note` says what that check left in or out.
 
-> Note: `json/input/<pack>.json` holds the raw card rows (code, name, text, stats) each pack was scaffolded from, and `json/untagged/<pack>.json` is the tagging worklist — regenerated from the typed pack files by `yarn sync-worklists`, so it mirrors `src/tagged-cards/<pack>.ts` rather than the other way round. The authoritative card text comes from `@5argon/arkham-kohaku`.
+> Note: `json/input/<pack>.json` holds the raw card rows (code, name, text, stats) each pack was scaffolded from, and `json/untagged/<pack>.json` is the tagging worklist — regenerated from the typed pack files by `yarn sync-worklists`, so it mirrors `src/tagged-cards/<pack>.ts` rather than the other way round. The authoritative card text is the card database's (`starter/src/lib/server/data/card-text.json`, made by cards-json's `card-text`): lint `text-drift` flags a card worded differently since it was tagged, and `yarn sync-text --write` takes the new wording once its tags are re-read.
 
 What's inside `src/tags` folder follows very rigid pattern.
 
@@ -80,7 +81,7 @@ members, missing descriptions, compound ratchet), `yarn digest` (full taxonomy d
 `_tag-glossary.md` for agents), `yarn precedent <code>` (most similar tagged cards), `yarn roster
 <tag>` (every member of a tag or compound), `yarn corpus` (one-card-per-line TSV), `yarn suggest`
 (tags a card's look-alikes carry but it lacks), `yarn apply-ops <ops.json>` (bulk card edits from
-plain tag objects), `yarn import-cards` (what has no tags yet, and the input for a new pack), `yarn acceptance` (the lists consumers rely on), `yarn release` (all the checks, then
+plain tag objects), `yarn wording [--pack <pack>]` (cards worded like others but tagged apart, to read after tagging a pack), `yarn sync-text` (the card database's new wording), `yarn import-cards` (what has no tags yet, and the input for a new pack), `yarn acceptance` (the lists consumers rely on), `yarn release` (all the checks, then
 the JSON consumers ship). Details in `.claude/skills/tag-cards/SKILL.md`.
 
 ## Tagging Mechanism
@@ -94,6 +95,10 @@ You can use go to reference on any of the `TagType___` type to jump to the file 
 It is recommended to tag in the order that appears in the text, so we can see easier what's missing.
 
 Each pack/cycle is one file under `src/tagged-cards/<pack>.ts` (mirroring `rcore.ts`: explicit `TagType*` imports, `const taggedCards: TaggedCard[] = [...]`, `export default taggedCards`). Register every pack in `src/tagged-cards/index.ts` (one import + one spread) so it joins the aggregated `allTaggedCards`. Consumers hydrate the exported `json/export/cards.json` and query it through `createRepository()` (`src/repository.ts`: `listUsedTagTypes`, `cardsByTagType`, `cardsByCompoundTag`, `tagsOfCard`, …); `src/query.ts` holds the pure compound-definition helpers.
+
+### Families, not one-offs
+
+Many tags are used by a single card name (`uses-starting-key`, `trait-support-armor`, `timing-phase-enemy-ends`). They are members of families, one tag per token type, trait or timing window, so a consumer asking a plain id gets exactly what it means: the released `card-tags.json` carries ids, not details. Merging a family into one tag with an argument would lose that, so a new card that needs a new member gets one. A few members are defined before any card uses them, to keep a family whole (the phase windows, `stats-mod-boost-lasting-willpower`); `tags.json` lists only the tags in use.
 
 ## Tagging Fundamentals
 

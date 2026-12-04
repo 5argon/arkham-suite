@@ -11,9 +11,10 @@ import {
   TagTypeTimingAfter,
   TagTypeTimingDuring,
   TagTypeTimingGame,
+  TagTypeTimingSkill,
   TagTypeTraitSupport,
 } from "../tags/index.js";
-import { TaggedCard } from "../type.js";
+import { TaggedCard, TimingQualifier } from "../type.js";
 
 const taggedCards: TaggedCard[] = [
   {
@@ -28,7 +29,7 @@ const taggedCards: TaggedCard[] = [
   {
     code: "13093a",
     name: "Chosen of Zburamoarte",
-    text: "Permanent. Reward.\nChosen of Zburamoarte begins the game <i>(Fighting the Hunger)</i> side faceup.\n<b>Forced</b> - When the game begins: Add 5 [blood] tokens to the chaos bag for the duration of the game.\nEach investigator treats each [blood] token revealed during a skill test as \"-1. Reveal another token. After this test resolves, flip the Chosen of Zburamoarte asset, <i>(Compelled to Feed)</i> side faceup, and seal this token on it.\"\nYou get +1 [combat], and +1 [agility].\nEach investigator treats each [blood] token revealed during a skill test as \"-1. Reveal another token. After this test resolves, seal this token on the Chosen of Zburamoarte asset.\"\n[fast] Exhaust this card and release 1 [blood] token sealed on it: Deal 1 damage to an enemy at your location and heal 1 damage. If there are no [blood] tokens sealed here, flip this card.",
+    text: "Permanent. Reward.\nChosen of Zburamoarte begins the game <i>(Fighting the Hunger)</i> side faceup.\n<b>Forced</b> - When the game begins: Add 5 [blood] tokens to the chaos bag for the duration of the game.\nEach investigator treats each [blood] token revealed during a skill test as \"-1. Reveal another token. After this test resolves, flip the Chosen of Zburamoarte asset, <i>(Compelled to Feed)</i> side faceup, and seal this token on it.\"\nPermanent. Reward.\nYou get +1 [combat], and +1 [agility].\nEach investigator treats each [blood] token revealed during a skill test as \"-1. Reveal another token. After this test resolves, seal this token on the Chosen of Zburamoarte asset.\"\n[fast] Exhaust this card and release 1 [blood] token sealed on it: Deal 1 damage to an enemy at your location and heal 1 damage. If there are no [blood] tokens sealed here, flip this card.",
     level: 0,
     cardType: "asset",
     icons: [],
@@ -40,6 +41,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTestless.TestlessDamageYourLocation, value: 1 },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeHeal.HealDamageYou, value: 1 },
+      { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
     ],
   },
   {
