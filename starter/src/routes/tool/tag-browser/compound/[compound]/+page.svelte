@@ -1,5 +1,6 @@
 <script lang="ts">
 	import {
+		Button,
 		CardTagChip,
 		FaIconType,
 		MarginFull,
@@ -10,6 +11,7 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import { getAllCards } from '$lib/card-data';
 	import { memberArgPairs, tagHref, tagRepo, toCardItems } from '$lib/tag-browser';
+	import { tagSearchHref } from '$lib/tag-search';
 	import TagCardResults from '../../TagCardResults.svelte';
 	import TagErrorReport from '../../TagErrorReport.svelte';
 
@@ -30,6 +32,13 @@
 <PageLead title={compoundTagName(type)} description={compoundTagDescription(type)} />
 
 <MarginFull>
+	<div class="mb-3">
+		<Button
+			icon={FaIconType.Search}
+			label={m.tool_tag_browser_search_with_tag()}
+			onClick={tagSearchHref(`ct == ${JSON.stringify(type)}`)}
+		/>
+	</div>
 	<SectionSeparator title={m.tool_tag_browser_members()} inner />
 	<div class="mt-2 mb-4 flex flex-wrap gap-2">
 		{#each members as member (member.type + JSON.stringify([member.where, member.unless]))}

@@ -59,6 +59,11 @@ export interface BuildQlField {
 const fieldAliases: Record<string, string[]> = {
 	agility: ['ag', 'foot', 'a'],
 	bonded: ['bo'],
+	/**
+	 * Not arkham.build's: a tag or compound of the tags package (arkham-starter.com), with its details in
+	 * braces, `ct == "chaos-bag-add-curse{value:2}"`.
+	 */
+	card_tag: ['ct'],
 	chapter: ['ch'],
 	clues: ['cl'],
 	combat: ['cb', 'fist', 'c'],
@@ -121,6 +126,7 @@ const fieldAliases: Record<string, string[]> = {
  * Fields whose `=` is fuzzy, from the field list of the BuildQL docs. Codes are left out.
  */
 const comparedAsText = new Set([
+	'card_tag',
 	'cycle',
 	'encounter_set',
 	'faction',
@@ -147,6 +153,14 @@ const fieldByAlias = new Map<string, string>(
 		[field, ...aliases].map((alias) => [alias, field] as const)
 	)
 );
+
+/**
+ * A field by its full name, from any name it goes by: `ct` is `card_tag`.
+ */
+export function fieldName(alias: string): string {
+	const lower = alias.toLowerCase();
+	return fieldByAlias.get(lower) ?? lower;
+}
 
 /**
  * Names written in capitals rather than as a word.
@@ -382,6 +396,29 @@ export function buildQlSearchUrl(query: string): string {
 	const params = new URLSearchParams({ q: query, card_type: 'player' });
 	return `${service.arkhamBuildBaseUrl}/search?${params}`;
 }
+
+/**
+ * Whether a query asks the tags (`card_tag`), which only arkham-starter.com's tag search knows.
+ */
+export function asksCardTags(query: string): boolean {
+	return tokenizeBuildQl(query).some(
+		(token) => token.kind === 'field' && fieldName(token.text) === 'card_tag'
+	);
+}
+
+/**
+ * The search a query runs on: arkham-starter.com's tag search when it asks the tags, arkham.build's
+ * otherwise.
+ */
+export function cardSearchUrl(query: string): string {
+	if (!asksCardTags(query)) return buildQlSearchUrl(query);
+	return `${service.arkhamStarterBaseUrl}${tagSearchPath}?${new URLSearchParams({ q: query })}`;
+}
+
+/**
+ * arkham-starter.com's page that runs a query with `card_tag` in it.
+ */
+export const tagSearchPath = '/tool/tag-browser/search';
 
 interface ChainNode {
 	joiner?: '&' | '|';

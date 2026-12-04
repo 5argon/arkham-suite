@@ -1,5 +1,6 @@
 export const arkhamdbBaseUrl = 'https://arkhamdb.com';
 export const arkhamBuildBaseUrl = 'https://arkham.build';
+export const arkhamStarterBaseUrl = 'https://arkham-starter.com';
 const arkhamdbApiPublic: string[] = [arkhamdbBaseUrl, 'api', 'public'];
 export const arkhamdbApiOneCard = [...arkhamdbApiPublic, 'card'];
 export const arkhamdbApiAllCards = [...arkhamdbApiPublic, 'cards'];

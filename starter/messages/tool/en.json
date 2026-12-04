@@ -224,5 +224,18 @@
 	"tool_tag_browser_next": "Next",
 	"tool_tag_browser_not_tagged": "Not tagged yet.",
 	"tool_tag_browser_search_label": "Search tags",
-	"tool_tag_browser_search_placeholder": "e.g. resource, evade, heal, sanity"
+	"tool_tag_browser_search_placeholder": "e.g. resource, evade, heal, sanity",
+	"tool_tag_browser_mode_search": "Search",
+	"tool_tag_browser_query_label": "BuildQL query",
+	"tool_tag_browser_query_placeholder": "e.g. ct == \"c-draw\" & t == \"event\"",
+	"tool_tag_browser_query_end": "The query ends too early.",
+	"tool_tag_browser_query_unexpected": "\"{text}\" doesn't belong there.",
+	"tool_tag_browser_query_unread": "This search can't ask {fields}.",
+	"tool_tag_browser_asked_tags": "Tags in this search",
+	"tool_tag_browser_without": "Without {name}",
+	"tool_tag_browser_remove_tag": "Remove from the search",
+	"tool_tag_browser_add_tag": "Add a tag",
+	"tool_tag_browser_add_tag_placeholder": "Search tags by name",
+	"tool_tag_browser_found": "Cards",
+	"tool_tag_browser_search_with_tag": "Search with this tag"
 }

@@ -27,6 +27,7 @@
 		tagRepo,
 		toCardItems
 	} from '$lib/tag-browser';
+	import { cardTagValue, tagSearchHref } from '$lib/tag-search';
 	import TagCardResults from '../../TagCardResults.svelte';
 	import TagErrorReport from '../../TagErrorReport.svelte';
 
@@ -57,9 +58,16 @@
 <PageLead title={tagName(type)} description={tagDescription(type)} />
 
 <MarginFull>
-	<p class="text-primary-500 dark:text-primary-400 mb-3 text-sm">
-		{tagGroupName(groupOfTagType(type))} · {type}
-	</p>
+	<div class="mb-3 flex flex-wrap items-center gap-3">
+		<p class="text-primary-500 dark:text-primary-400 text-sm">
+			{tagGroupName(groupOfTagType(type))} · {type}
+		</p>
+		<Button
+			icon={FaIconType.Search}
+			label={m.tool_tag_browser_search_with_tag()}
+			onClick={tagSearchHref(`ct == ${JSON.stringify(cardTagValue(type, where))}`)}
+		/>
+	</div>
 
 	{#if where}
 		<div
