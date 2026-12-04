@@ -1138,7 +1138,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["combat", "combat"],
     tags: [
-      { type: TagTypeChaosBag.ChaosBagAddCurse, value: 3 },
+      { type: TagTypeChaosBag.ChaosBagAddCurse, value: 3, comparison: "max" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 3, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 3 },
     ],
@@ -1737,10 +1737,10 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["wild"],
     tags: [
-      { type: TagTypeChaosBag.ChaosBagAddCurse, value: "dynamic" },
-      { type: TagTypeChaosBag.ChaosBagAddBless, value: "dynamic" },
-      { type: TagTypeChaosBag.ChaosBagRemoveCurse, value: "dynamic" },
-      { type: TagTypeChaosBag.ChaosBagRemoveBless, value: "dynamic" },
+      { type: TagTypeChaosBag.ChaosBagAddCurse, value: "dynamic", comparison: "max" },
+      { type: TagTypeChaosBag.ChaosBagAddBless, value: "dynamic", comparison: "max" },
+      { type: TagTypeChaosBag.ChaosBagRemoveCurse, value: "dynamic", comparison: "max" },
+      { type: TagTypeChaosBag.ChaosBagRemoveBless, value: "dynamic", comparison: "max" },
       { type: TagTypeHeal.HealHorrorInvestigator, value: "dynamic" },
       { type: TagTypeHeal.HealHorrorAlly, value: "dynamic" },
       { type: TagTypeLocationYour.LocationYourInvestigator },

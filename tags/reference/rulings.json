@@ -897,5 +897,10 @@
     "rulings": [
       "Added 2026-12-04 for parallel Rex Murphy's clue-dropping widget: a payoff for placing your clues on your location (Research Notes) or spending them (Press Pass). Placing a clue as a cost or an effect stays cost-*-spend-clue / clue-place-your-location."
     ]
+  },
+  "chaos-bag-*": {
+    "rulings": [
+      "comparison:\"max\" when you choose how many (ruled 2026-12-04, for parallel Rex Murphy's exactly-2-curses widget): \"up to 3\" and \"1-3\" are value 3 with comparison max (Ríastrad, Accursed, Scrimshaw Charm, Wicked Athame), a chosen X is value dynamic with comparison max (Rite of Equilibrium). An amount the card or the game sets has none: Deep Knowledge's 2, Signum Crucis's X (the difficulty gap), Harmony Restored's X (the bless count), Stirring Up Trouble's shroud."
+    ]
   }
 }

@@ -9,7 +9,8 @@ import { fieldName, tokenizeBuildQl, type BuildQlToken } from './buildql.js';
  *
  * A `card_tag` value is a tag or compound id, and may ask for details of the tag in braces:
  * `ct == "chaos-bag-add-curse{value:2}"`, `ct == "cost-free-spend-resource{source:!card}"`, where `!`
- * is "anything but". Like the rest of a query, the case of the letters doesn't matter.
+ * is "anything but", and `>=`, `<=`, `>`, `<` compare a number: `{comparison:max,value:>=2}`. Like the
+ * rest of a query, the case of the letters doesn't matter.
  */
 
 /** A tag of a card as its details: `{ type: "chaos-bag-add-curse", value: 2 }`. */
@@ -138,17 +139,45 @@ const fuzzy = (needle: string, haystack: string): boolean =>
 			.join('[^]{0,20}')
 	).test(haystack.toLowerCase());
 
+/** How a detail is compared: equal, anything but (`!`), or a number at least or at most (`>=2`). */
+type DetailComparison = '=' | '!' | '>=' | '<=' | '>' | '<';
+
+interface AskedDetail {
+	key: string;
+	comparison: DetailComparison;
+	value: string;
+}
+
+/** A detail as asked in braces, `value:2`, `source:!card`, `value:>=2`. */
+export function readDetail(pair: string): AskedDetail {
+	const at = pair.indexOf(':');
+	const key = (at < 0 ? pair : pair.slice(0, at)).trim();
+	const asked = at < 0 ? '' : pair.slice(at + 1).trim();
+	const comparison = (['>=', '<=', '!', '>', '<'] as const).find((c) => asked.startsWith(c)) ?? '=';
+	return { key, comparison, value: asked.slice(comparison === '=' ? 0 : comparison.length).trim() };
+}
+
 /** A `card_tag` value: the id, and the details asked of it. */
-function tagNeedle(text: string): { id: string; details: [string, string, boolean][] } {
+function tagNeedle(text: string): { id: string; details: AskedDetail[] } {
 	const m = /^([^{]*)(?:\{(.*)\})?$/.exec(text.trim())!;
 	const details = (m[2] ?? '')
 		.split(',')
-		.map((pair) => pair.split(':').map((s) => s.trim()))
-		.filter(([key]) => key)
-		.map(([key, v = '']): [string, string, boolean] =>
-			v.startsWith('!') ? [key, v.slice(1), true] : [key, v, false]
-		);
+		.map(readDetail)
+		.filter((d) => d.key);
 	return { id: m[1].trim().toLowerCase(), details };
+}
+
+/** Whether a tag has a detail the way it is asked. A number comparison needs a number. */
+function hasDetail(tag: BuildQlTag, { key, comparison, value }: AskedDetail): boolean {
+	const own = detailOf(tag, key);
+	if (comparison === '=') return own === value.toLowerCase();
+	if (comparison === '!') return own !== value.toLowerCase();
+	const n = Number(own);
+	const wanted = Number(value);
+	if (own === '' || Number.isNaN(n) || Number.isNaN(wanted)) return false;
+	if (comparison === '>=') return n >= wanted;
+	if (comparison === '<=') return n <= wanted;
+	return comparison === '>' ? n > wanted : n < wanted;
 }
 
 /** A detail of a tag as text, its name and value in any case: `frombank` reads `fromBank`. Empty when
@@ -190,8 +219,7 @@ function meets(
 				.tags(card)
 				.some(
 					(t) =>
-						(exact ? t.type === id : t.type.includes(id)) &&
-						details.every(([key, v, not]) => (detailOf(t, key) === v.toLowerCase()) !== not)
+						(exact ? t.type === id : t.type.includes(id)) && details.every((d) => hasDetail(t, d))
 				);
 		}
 		case 'access':

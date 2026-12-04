@@ -1112,7 +1112,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower"],
     tags: [
-      { type: TagTypeChaosBag.ChaosBagAddCurse, value: 3 },
+      { type: TagTypeChaosBag.ChaosBagAddCurse, value: 3, comparison: "max" },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeGainResource.GainResourceYou, value: 4 },
     ],
@@ -1499,7 +1499,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat"],
     tags: [
-      { type: TagTypeChaosBag.ChaosBagAddCurse, value: 3 },
+      { type: TagTypeChaosBag.ChaosBagAddCurse, value: 3, comparison: "max" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 6, action: BasicAction.Fight },
       { type: TagTypeUsesSupport.UsesSupportCharge, supportType: "place", conditional: true },
     ],
@@ -1542,7 +1542,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["wild"],
     tags: [
-      { type: TagTypeChaosBag.ChaosBagAddCurse, value: 3 },
+      { type: TagTypeChaosBag.ChaosBagAddCurse, value: 3, comparison: "max" },
       { type: TagTypeChaosReveal.ChaosRevealTokenCurse },
       { type: TagTypeChaosEffect.ChaosEffectIgnoreModifier, replaced: true },
     ],

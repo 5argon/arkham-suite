@@ -85,8 +85,9 @@
 	<HelpParagraph>
 		Search player cards with BuildQL, the query language of arkham.build. <code>ct</code> asks a tag
 		or a compound tag: <code>ct == "c-draw"</code>. Put details of a tag in braces:
-		<code>ct == "chaos-bag-add-curse&#123;value:2&#125;"</code>. A <code>!</code> before a detail asks
-		for anything but it. A customizable card has what any of its upgrades does.
+		<code>ct == "chaos-bag-add-curse&#123;value:2&#125;"</code>. A <code>!</code> before a detail
+		asks for anything but it, and <code>&gt;=</code> or <code>&lt;=</code> compares a number. A customizable
+		card has what any of its upgrades does.
 	</HelpParagraph>
 </MarginText>
 <MarginFull>

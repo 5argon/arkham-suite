@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { CompoundTagType } from '@5argon/arkham-tags';
 import { cardByCode, tagRepo } from './tag-browser';
-import { askedTags, searchCards, searchedCards, withoutTag, withTag } from './tag-search';
+import {
+	askedTags,
+	readCardTag,
+	searchCards,
+	searchedCards,
+	withoutTag,
+	withTag
+} from './tag-search';
 
 /** A card by its first printing, which its reprints are duplicates of. */
 const identity = (code: string): string => cardByCode(code)?.duplicateOf ?? code;
@@ -37,6 +44,15 @@ describe('tag search', () => {
 		expect(codes('ct == "chaos-bag-add-curse{value:2}"')).toContain('07023');
 		expect(codes('ct == "chaos-bag-add-curse{value:!2}"')).not.toContain('07023');
 		expect(codes('ct == "clue-place-your-location{value:1,fromBank:!true}"')).toContain('03150');
+		// Ríastrad adds up to 3; Tempt Fate adds 3.
+		const upTo = codes('ct == "chaos-bag-add-curse{comparison:max,value:>=2}"');
+		expect(upTo).toContain('07193');
+		expect(upTo).not.toContain('07037');
+		expect(codes('ct == "chaos-bag-add-curse{value:<3}"')).not.toContain('07193');
+		expect(readCardTag('chaos-bag-add-curse{comparison:max,value:>=2}').details).toEqual([
+			{ key: 'comparison', value: 'max' },
+			{ key: 'value', value: '≥ 2' }
+		]);
 	});
 
 	it('counts what an upgrade of a customizable card does', () => {
