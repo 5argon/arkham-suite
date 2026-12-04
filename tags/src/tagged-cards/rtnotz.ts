@@ -17,7 +17,6 @@ import {
   TagTypeSkillValue,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModPump,
-  TagTypeTestless,
   TagTypeTimingAfter,
   TagTypeTimingSkill,
 } from "../tags/index.js";
@@ -46,8 +45,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "combat"],
     tags: [
-      { type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 3 },
-      { type: TagTypeTestless.TestlessDamageConnectingLocation, value: 3 },
+      { type: TagTypeDamage.DamageToEachEnemy, value: 3 },
+      { type: TagTypeDamage.DamageToEnemyConnectingLocation, value: 3 },
       { type: TagTypeDamage.DamageToInvestigator, value: 3 },
       { type: TagTypeAoo.AooNoProvoke },
     ],

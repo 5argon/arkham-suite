@@ -66,7 +66,7 @@ export interface TagEnemyEngageDisengage extends TagEnemyEngageBase {
   fromAll?: true;
 }
 
-/** Evade ALL/each enemy engaged with you (or at your location) at once — mass evade, the evade analog of testless-damage-your-location-multiple. */
+/** Evade ALL/each enemy engaged with you (or at your location) at once — mass evade, the evade analog of damage-to-each-enemy. */
 export interface TagEnemyEngageEvadeMultiple extends TagEnemyEngageBase {
   type: TagTypeEnemyEngage.EnemyEngageEvadeMultiple;
 }

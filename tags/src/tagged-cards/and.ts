@@ -41,7 +41,6 @@ import {
   TagTypeStatsModPump,
   TagTypeStatsModUseInstead,
   TagTypeTestMisc,
-  TagTypeTestless,
   TagTypeTimingAfter,
   TagTypeTimingPhaseSequence,
   TagTypeTimingSkill,
@@ -243,7 +242,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeEnemyEngage.EnemyEngageDisengage },
       { type: TagTypeGainKeyword.GainKeywordAloof },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
-      { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeEnemyValue.EnemyValueRemainingHealth },
       { type: TagTypeDuration.DurationUntilEndRound },
     ],
@@ -287,7 +285,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
       { type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 1 },
-      { type: TagTypeTestless.TestlessClue, value: 1 },
     ],
   },
   {
@@ -486,7 +483,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingAfter.TimingAfterSuccessfullyEvadeEnemy },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
-      { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
       { type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 1 },
     ],

@@ -36,7 +36,6 @@ import {
   TagTypeStatsModPump,
   TagTypeStatsModUseInstead,
   TagTypeTestInitiate,
-  TagTypeTestless,
   TagTypeTimingAfter,
   TagTypeTimingDuring,
   TagTypeTraitSupport,
@@ -54,7 +53,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     icons: ["willpower", "willpower", "willpower", "intellect", "intellect", "intellect", "intellect", "intellect", "combat", "agility", "agility", "agility"],
     tags: [
-      { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeTimingAfter.TimingAfterHealHorror },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeHeal.HealHorrorInvestigator, value: 1 },

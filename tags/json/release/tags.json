@@ -200,10 +200,6 @@
    "name": "Test Difficulty",
    "description": "Raising or lowering a skill test's difficulty, or caring what it is."
   },
-  "testless": {
-   "name": "Testless",
-   "description": "Doing without a skill test what normally needs one — dealing damage, evading, discovering clues, moving enemies."
-  },
   "timing": {
    "name": "Timing",
    "description": "When an ability triggers — game and phase steps, skill test steps, and \"when\" / \"after\" windows."
@@ -1071,6 +1067,36 @@
    "name": "Damage/Spread",
    "group": "damage",
    "description": "Divide damage as you choose among several enemies at once (e.g. Flamethrower)."
+  },
+  "damage-to-attacking-enemy": {
+   "name": "Damage/To Attacking Enemy",
+   "group": "damage",
+   "description": "Deal damage to an enemy that attacks (e.g. Guard Dog)."
+  },
+  "damage-to-each-enemy": {
+   "name": "Damage/To Each Enemy",
+   "group": "damage",
+   "description": "Deal damage to each enemy at a location, or to several at once (e.g. Dynamite Blast)."
+  },
+  "damage-to-enemy-connecting-location": {
+   "name": "Damage/To Enemy Connecting Location",
+   "group": "damage",
+   "description": "Deal damage to an enemy at a connecting location or farther away (e.g. Dynamite Blast)."
+  },
+  "damage-to-enemy-your-location": {
+   "name": "Damage/To Enemy Your Location",
+   "group": "damage",
+   "description": "Deal damage to an enemy at your location (e.g. Beat Cop)."
+  },
+  "damage-to-engaged-enemy": {
+   "name": "Damage/To Engaged Enemy",
+   "group": "damage",
+   "description": "Deal damage to one enemy engaged with you, often one that just engaged you (e.g. Zoey's Cross)."
+  },
+  "damage-to-evaded-enemy": {
+   "name": "Damage/To Evaded Enemy",
+   "group": "damage",
+   "description": "Deal damage to the enemy you just evaded (e.g. Blinding Light)."
   },
   "damage-to-investigator": {
    "name": "Damage/To Investigator",
@@ -2167,51 +2193,6 @@
    "group": "test",
    "description": "Only works on skill tests you perform yourself, not on other investigators' tests (e.g. Opportunist)."
   },
-  "testless-clue": {
-   "name": "Testless/Clue",
-   "group": "testless",
-   "description": "Discover clues without investigating or taking a test (e.g. Working a Hunch)."
-  },
-  "testless-damage-attacking-enemy": {
-   "name": "Testless/Damage Attacking Enemy",
-   "group": "testless",
-   "description": "Deal damage without a test to an enemy that attacks (e.g. Guard Dog)."
-  },
-  "testless-damage-connecting-location": {
-   "name": "Testless/Damage Connecting Location",
-   "group": "testless",
-   "description": "Deal damage without a test to an enemy at a connecting location or farther away (e.g. Dynamite Blast)."
-  },
-  "testless-damage-engaged-enemy": {
-   "name": "Testless/Damage Engaged Enemy",
-   "group": "testless",
-   "description": "Deal damage without a test to one enemy engaged with you, often one that just engaged you (e.g. Zoey's Cross)."
-  },
-  "testless-damage-evaded-enemy": {
-   "name": "Testless/Damage Evaded Enemy",
-   "group": "testless",
-   "description": "Deal damage without a test to the enemy you just evaded (e.g. Blinding Light)."
-  },
-  "testless-damage-your-location": {
-   "name": "Testless/Damage Your Location",
-   "group": "testless",
-   "description": "Deal damage to an enemy at your location without a test (e.g. Beat Cop)."
-  },
-  "testless-damage-your-location-multiple": {
-   "name": "Testless/Damage Your Location Multiple",
-   "group": "testless",
-   "description": "Deal damage to several or all enemies at a location at once, with no test against each one (e.g. Dynamite Blast)."
-  },
-  "testless-evade": {
-   "name": "Testless/Evade",
-   "group": "testless",
-   "description": "Evades an enemy you never test against — no evasion attempt against that enemy at all (e.g. Stray Cat, or the extra enemies Survival Instinct evades)."
-  },
-  "testless-move-enemy": {
-   "name": "Testless/Move Enemy",
-   "group": "testless",
-   "description": "Move an enemy away from you without a test (e.g. Warning Shot)."
-  },
   "timing-after-defeat-enemy": {
    "name": "Timing/After Defeat Enemy",
    "group": "timing",
@@ -2805,7 +2786,7 @@
    "description": "Hits MULTIPLE enemies at once — every enemy at a location, or damage spread among them.",
    "members": [
     {
-     "tag": "testless-damage-your-location-multiple"
+     "tag": "damage-to-each-enemy"
     },
     {
      "tag": "damage-spread"
@@ -2835,37 +2816,37 @@
    "description": "Deals damage without an attack of its own: without a test, or an attack's damage sent elsewhere. Not damage added to an attack.",
    "members": [
     {
-     "tag": "testless-damage-your-location",
+     "tag": "damage-to-enemy-your-location",
      "unless": {
       "ownFight": true
      }
     },
     {
-     "tag": "testless-damage-your-location-multiple",
+     "tag": "damage-to-each-enemy",
      "unless": {
       "ownFight": true
      }
     },
     {
-     "tag": "testless-damage-connecting-location",
+     "tag": "damage-to-enemy-connecting-location",
      "unless": {
       "ownFight": true
      }
     },
     {
-     "tag": "testless-damage-attacking-enemy",
+     "tag": "damage-to-attacking-enemy",
      "unless": {
       "ownFight": true
      }
     },
     {
-     "tag": "testless-damage-engaged-enemy",
+     "tag": "damage-to-engaged-enemy",
      "unless": {
       "ownFight": true
      }
     },
     {
-     "tag": "testless-damage-evaded-enemy",
+     "tag": "damage-to-evaded-enemy",
      "unless": {
       "ownFight": true
      }
@@ -3213,13 +3194,10 @@
   },
   "c-clue-tech": {
    "name": "Clue Tech",
-   "description": "Clue-finding technology: discover clues bypassing or easing the investigate test — discover-without-investigating, shroud reduction, or testless clues. (Extra clues on a SUCCESSFUL investigation is not clue-tech — see Investigate.)",
+   "description": "Clue-finding technology: discover clues bypassing or easing the investigate test — discovering clues without investigating, or shroud reduction. (Extra clues on a SUCCESSFUL investigation is not clue-tech — see Investigate.)",
    "members": [
     {
      "tag": "location-shroud-reduction"
-    },
-    {
-     "tag": "testless-clue"
     },
     {
      "tag": "clue-discover-any-location"
@@ -3657,7 +3635,7 @@
      "tag": "enemy-exhaust"
     },
     {
-     "tag": "testless-move-enemy"
+     "tag": "location-move-enemy-displace"
     }
    ]
   },
@@ -3744,13 +3722,10 @@
   },
   "c-evasion-package": {
    "name": "Evasion Package",
-   "description": "The EVADE mechanic — auto/testless evade, mass evade, making evade easier, and disengaging. Rewards for having evaded are Evade Payoff.",
+   "description": "The EVADE mechanic — automatic evade, mass evade, making evade easier, and disengaging. Rewards for having evaded are Evade Payoff.",
    "members": [
     {
      "tag": "auto-evade"
-    },
-    {
-     "tag": "testless-evade"
     },
     {
      "tag": "enemy-evade-multiple"
@@ -4092,7 +4067,7 @@
    "description": "Deals with MULTIPLE enemies at once — area damage, mass evade, mass disengage, or mass engage (Dynamite Blast, Elusive, Cat Burglar).",
    "members": [
     {
-     "tag": "testless-damage-your-location-multiple"
+     "tag": "damage-to-each-enemy"
     },
     {
      "tag": "damage-spread"
@@ -4593,25 +4568,31 @@
    "description": "Gets a result with no skill test, whatever your skills: clues, damage, evading, moving or removing an enemy (e.g. Sneak Attack, Stray Cat). Not an effect during a skill test, such as an \"if successful\" result or an automatic success (Cheap Shot, Toe to Toe).",
    "members": [
     {
-     "tag": "testless-clue"
+     "tag": "clue-discover-your-location"
     },
     {
-     "tag": "testless-damage-your-location"
+     "tag": "clue-discover-connecting-location"
     },
     {
-     "tag": "testless-damage-your-location-multiple"
+     "tag": "clue-discover-any-location"
     },
     {
-     "tag": "testless-damage-connecting-location"
+     "tag": "damage-to-enemy-your-location"
     },
     {
-     "tag": "testless-damage-attacking-enemy"
+     "tag": "damage-to-each-enemy"
     },
     {
-     "tag": "testless-damage-engaged-enemy"
+     "tag": "damage-to-enemy-connecting-location"
     },
     {
-     "tag": "testless-damage-evaded-enemy"
+     "tag": "damage-to-attacking-enemy"
+    },
+    {
+     "tag": "damage-to-engaged-enemy"
+    },
+    {
+     "tag": "damage-to-evaded-enemy"
     },
     {
      "tag": "damage-redirect-attack"
@@ -4620,13 +4601,10 @@
      "tag": "location-move-damage"
     },
     {
-     "tag": "testless-evade"
-    },
-    {
      "tag": "auto-evade"
     },
     {
-     "tag": "testless-move-enemy"
+     "tag": "location-move-enemy-displace"
     },
     {
      "tag": "enemy-mitigation-defeat"
@@ -4638,25 +4616,25 @@
   },
   "c-testless-damage": {
    "name": "Testless Damage",
-   "description": "Deals damage without a skill test — at your or a connecting location, to the attacking or engaged enemy, by turning an enemy’s attack on another enemy, or by moving your damage onto an enemy.",
+   "description": "Deals damage without a skill test — at your or a connecting location, to the attacking or engaged enemy, by turning an enemy’s attack on another enemy, or by moving your damage onto an enemy. Damage after a test or as its result is Automatic Damage.",
    "members": [
     {
-     "tag": "testless-damage-your-location"
+     "tag": "damage-to-enemy-your-location"
     },
     {
-     "tag": "testless-damage-your-location-multiple"
+     "tag": "damage-to-each-enemy"
     },
     {
-     "tag": "testless-damage-connecting-location"
+     "tag": "damage-to-enemy-connecting-location"
     },
     {
-     "tag": "testless-damage-attacking-enemy"
+     "tag": "damage-to-attacking-enemy"
     },
     {
-     "tag": "testless-damage-engaged-enemy"
+     "tag": "damage-to-engaged-enemy"
     },
     {
-     "tag": "testless-damage-evaded-enemy"
+     "tag": "damage-to-evaded-enemy"
     },
     {
      "tag": "damage-redirect-attack"
@@ -4668,10 +4646,10 @@
   },
   "c-thorns": {
    "name": "Thorns",
-   "description": "Hurts an enemy back for attacking — testless damage to the attacker, or an attack aimed at it (Guard Dog, Counterpunch).",
+   "description": "Hurts an enemy back for attacking — damage to the attacker, or an attack aimed at it (Guard Dog, Counterpunch).",
    "members": [
     {
-     "tag": "testless-damage-attacking-enemy"
+     "tag": "damage-to-attacking-enemy"
     },
     {
      "tag": "enemy-target-attacking"

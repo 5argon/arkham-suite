@@ -51,7 +51,6 @@ export * from "./stats-mod/index.js";
 export * from "./tank/index.js";
 export * from "./test/index.js";
 export * from "./test-difficulty/index.js";
-export * from "./testless/index.js";
 export * from "./timing/index.js";
 export * from "./trait/index.js";
 export * from "./uses/index.js";

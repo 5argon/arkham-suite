@@ -198,9 +198,6 @@ import {
   TagTypeTestDifficulty,
 } from "./tags/test-difficulty/index.js";
 import {
-  TagTypeTestless,
-} from "./tags/testless/index.js";
-import {
   TagTypeTimingAfter,
   TagTypeTimingDuring,
   TagTypeTimingGame,
@@ -278,7 +275,6 @@ const enumsByCategory: Record<string, object[]> = {
   "tank": [TagTypeTank],
   "test": [TagTypeTestInitiate, TagTypeTestMisc, TagTypeTestRepeat],
   "test-difficulty": [TagTypeTestDifficulty],
-  "testless": [TagTypeTestless],
   "timing": [TagTypeTimingAfter, TagTypeTimingDuring, TagTypeTimingGame, TagTypeTimingPhaseSequence, TagTypeTimingSkill, TagTypeTimingWhen],
   "trait": [TagTypeTraitGain, TagTypeTraitSupport],
   "uses": [TagTypeUsesAccumulate, TagTypeUsesMarker, TagTypeUsesReplenish, TagTypeUsesSelfPlace, TagTypeUsesStarting, TagTypeUsesSupport],

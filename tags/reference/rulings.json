@@ -20,7 +20,7 @@
       "A card playing itself from hand on a special trigger (Cryptic Writings) is play-from-hand, NOT recursion — recursion tags need a non-hand zone.",
       "Discovery vs investigation payoff: timing-after-discover-clue fires on clue DISCOVERY including testless; timing-after-successfully-investigate requires a successful investigate TEST by someone.",
       "PLAY ≠ INTO PLAY, generalized corpus-wide (2026-09-05 retro review): a card that lets you PLAY another card 'paying its cost' or 'reducing its cost' is a play (cost-discount / play-area-play-from-other-zone / play-area-play-ignoring-cost), NOT play-area-into-play-from-*. Into-play tags are only for text that puts a card into play bypassing the play action ('put it into play', 'enters play'). Stripped from 27 cards (Old Book of Lore, Joey, Leo Anderson, Dexter, Tommy, Prestidigitation, Ever Vigilant, Motivational Speech, …); searches that then play the card use play-area-play-from-other-zone{zone:'deck'}. A card playing ITSELF on a draw trigger (Cryptic Writings, Winds of Power, Quick Shot) keeps play-area-into-play-from-hand per the 2026-07-03 ruling.",
-      "Test-free clue discovery ALWAYS pairs clue-discover-* with testless-clue (2026-09-05): the 2026-07-03 rule was applied to Revised Core only; 15 later cards (Evidence! 60120, Art Student, Grete Wagner, Lucius Galloway, Lesson Learned, …) were brought in line.",
+      "Test-free clue discovery is clue-discover-* alone (2026-12-05): testless-clue, which used to pair with it (2026-09-05), went with the testless-* family. Whether a test comes first is Testless's job (c-testless).",
       "Signature investigators and their signature player cards are tagged for EVERY product, including Core/Dunwich (added 2026-09-05), parallel investigators (Advanced/Replacement signatures, Directives, Leading Ladies) and novella promos.",
       "WEAKNESSES ARE NEVER TAGGED (maintainer ruling 2026-09-26): signature, bonded and basic weaknesses — every card whose pack file carries `subtype: \"weakness\" | \"basicweakness\"` — keep `tags: []`, including the stat-derived skill-commit-* / soak-* tags. Nobody picks a weakness for what it does, so it has no peers to lead to; tagged, weaknesses spawned tags of their own (heal-removes-weakness, deleted) and crowded player tags with their removal chores (before the strip: cost-action-multiple 30 of 38 names, discard-from-play-self 50 of 87, damage-to-investigator 23 of 33, timing-game-ends 12 of 17) and leaked into 19 compounds. Lint `weakness-tagged` enforces it. PLAYER cards that interact with weaknesses (cancel-weakness-draw, enemy-nonweakness, …) are tagged as usual.",
       "COMPOUND ROSTER AUDIT (2026-09-05, whole game tagged): every compound's evaluated roster was read card by card. Removed 10 compounds that were single-tag aliases or strict subsets (enemy-field-control, shroud-reduction, self-harm-cost, healing, exile-package, multiclass-payoff, copies-matter, return-to-hand, failure-prevention, getaway — disengage now lives in Evasion Package); added Willpower Boost, Skill Value Boost (the stat-agnostic '+N skill value' family, split out of Combat/Agility/Intellect Boost) and Testless Damage (split out of Efficient Damage). Over-broad members dropped: deck-shuffle-encounter from Encounter Deck (Persuasion/Hypnotize/Close Call are enemy removal), discard-from-play-self from Discard Self (weakness self-removal is not the discard-for-value archetype), play-area-play-from-other-zone from Into-Play Cheat, the into-play-* trio from Economy, weakness doom on the agenda from Doom Adding (doom-add now carries target). Attack Mitigation and Investigate Payoff were widened instead of deleted. Bold Action (406) and Exhausts (366) are wide by design — mechanical properties the ready/action synergies key on.",
@@ -459,11 +459,6 @@
       "Recursion = playing/retrieving from a non-hand zone (discard, deck, exile). A card played normally from HAND — even on a special trigger like 'when you draw it' (Cryptic Writings) — is not recursion."
     ]
   },
-  "testless-clue": {
-    "rulings": [
-      "PAIRS WITH clue-discover-* when the discovery is test-free — the discover tag says where, testless-clue says how. Don't drop one for the other."
-    ]
-  },
   "cost-discount": {
     "rulings": [
       "Discounts OTHER cards (Fence, Chuck Fergus, Ever Vigilant) — the Economy sense. A card reducing only its OWN cost (Extensive Research offsetting its printed 10) is cost-discount-self and NOT economy ('you have been tricked' — ruled 2026-07-17)."
@@ -517,9 +512,10 @@
       "Creates map connections (Open Gate pairs) — a Mobility compound member (ruled 2026-07-17: Open Gate's main function was untagged)."
     ]
   },
-  "testless-damage-*": {
+  "damage-to-*": {
     "rulings": [
-      "attacking-enemy vs engaged-enemy: when the card responds to an ATTACK and damages that attacker, it is testless-damage-attacking-enemy even if the card also engages the enemy first (Heroic Rescue 03106 — 'resolve its attack against you instead. Then, deal it 1 damage'; also Hypnotic Gaze). engaged-enemy is for damaging an enemy engaged with you OUTSIDE an attack context (Taunt(3) 60130)."
+      "attacking-enemy vs engaged-enemy: when the card responds to an ATTACK and damages that attacker, it is damage-to-attacking-enemy even if the card also engages the enemy first (Heroic Rescue 03106 — 'resolve its attack against you instead. Then, deal it 1 damage'; also Hypnotic Gaze). engaged-enemy is for damaging an enemy engaged with you OUTSIDE an attack context (Taunt(3) 60130).",
+      "Plain words, test or not (ruled 2026-12-05: the testless-* family became damage-to-*, and testless-clue, testless-evade and testless-move-enemy went, since their cards carry clue-discover-*, auto-evade or location-move-enemy-*). Whether a test comes first is the Testless compound's job (c-testless), from the card's other tags."
     ]
   },
   "cost-reaction-exhaust-self": {
@@ -685,7 +681,7 @@
   },
   "location-your-enemy": {
     "rulings": [
-      "'Deal N damage to an enemy at your location' always pairs testless-damage-your-location with location-your-enemy (swept 2026-09-05: Coup de Grâce, Blood-Rite, Dr. Charles West III, Quick Shot)."
+      "'Deal N damage to an enemy at your location' always pairs damage-to-enemy-your-location with location-your-enemy (swept 2026-09-05: Coup de Grâce, Blood-Rite, Dr. Charles West III, Quick Shot)."
     ]
   },
   "location-clue-zero": {
@@ -760,7 +756,7 @@
   },
   "enemy-target-attacking": {
     "rulings": [
-      "Counterattacks — an attack of yours that targets the enemy that attacked you. With testless-damage-attacking-enemy it forms Thorns; a bare \"after an enemy attacks you\" trigger with another payoff is not thorns."
+      "Counterattacks — an attack of yours that targets the enemy that attacked you. With damage-to-attacking-enemy it forms Thorns; a bare \"after an enemy attacks you\" trigger with another payoff is not thorns."
     ]
   },
   "doom-prevent-advance": {
@@ -813,7 +809,7 @@
   },
   "auto-evade": {
     "rulings": [
-      "auto-evade = the text says \"automatically evade\" (a whole effect, or a rider after a successful test of any kind). testless-evade = an enemy evaded with no evasion attempt against IT. A card evading the enemy it just tested (Cheap Shot) is auto-evade only; one evading a different, untested enemy (Breaking and Entering, Silas's Net, Survival Instinct) also carries testless-evade."
+      "auto-evade = the text says \"automatically evade\" (a whole effect, or a rider after a successful test of any kind), the enemy just tested (Cheap Shot) or a different one (Breaking and Entering, Silas's Net). Each other enemy evaded at once is enemy-evade-multiple (Survival Instinct). testless-evade went 2026-12-05: whether any test was made against that enemy is Testless's job (c-testless)."
     ]
   },
   "timing-when-leaves-play": {

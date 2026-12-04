@@ -39,8 +39,8 @@ export interface TagEnemyTargetExhausted extends TagBase {
 
 /**
  * An attack of yours TARGETS the enemy that attacked you — the counterattack ("This attack
- * targets the attacking enemy": Counterpunch, Survival Knife, Service Revolver). Testless
- * damage to the attacker is testless-damage-attacking-enemy; both are the Thorns compound.
+ * targets the attacking enemy": Counterpunch, Survival Knife, Service Revolver). Dealing
+ * damage to the attacker is damage-to-attacking-enemy; both are the Thorns compound.
  */
 export interface TagEnemyTargetAttacking extends TagBase {
   type: TagTypeEnemyRestriction.EnemyTargetAttacking;

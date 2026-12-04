@@ -220,6 +220,12 @@ import type {
   TagDamageRedirectAttack,
   TagDamageRedirectOwnAttack,
   TagDamageSpread,
+  TagDamageToAttackingEnemy,
+  TagDamageToEachEnemy,
+  TagDamageToEnemyConnectingLocation,
+  TagDamageToEnemyYourLocation,
+  TagDamageToEngagedEnemy,
+  TagDamageToEvadedEnemy,
   TagDamageToInvestigator,
 } from "./tags/damage/index.js";
 
@@ -542,18 +548,6 @@ import type {
 } from "./tags/test-difficulty/index.js";
 
 import type {
-  TagTestlessClue,
-  TagTestlessDamageAttackingEnemy,
-  TagTestlessDamageConnectingLocation,
-  TagTestlessDamageEngagedEnemy,
-  TagTestlessDamageEvadedEnemy,
-  TagTestlessDamageYourLocation,
-  TagTestlessDamageYourLocationMultiple,
-  TagTestlessEvade,
-  TagTestlessMoveEnemy,
-} from "./tags/testless/index.js";
-
-import type {
   TagTimingAfterDefeatEnemy,
   TagTimingAfterDiscoverClue,
   TagTimingAfterDrawCard,
@@ -861,6 +855,12 @@ export type Tag =
   | TagDamageRedirectAttack
   | TagDamageRedirectOwnAttack
   | TagDamageSpread
+  | TagDamageToAttackingEnemy
+  | TagDamageToEachEnemy
+  | TagDamageToEnemyConnectingLocation
+  | TagDamageToEnemyYourLocation
+  | TagDamageToEngagedEnemy
+  | TagDamageToEvadedEnemy
   | TagDamageToInvestigator
   // Deck tags
   | TagDeckDiscardCardChoose
@@ -1114,16 +1114,6 @@ export type Tag =
   | TagTestDifficultyCondition
   | TagTestDifficultyIncrease
   | TagTestDifficultyReduce
-  // Testless tags
-  | TagTestlessClue
-  | TagTestlessDamageAttackingEnemy
-  | TagTestlessDamageConnectingLocation
-  | TagTestlessDamageEngagedEnemy
-  | TagTestlessDamageEvadedEnemy
-  | TagTestlessDamageYourLocation
-  | TagTestlessDamageYourLocationMultiple
-  | TagTestlessEvade
-  | TagTestlessMoveEnemy
   // Timing tags
   | TagTimingAfterDefeatEnemy
   | TagTimingAfterDiscoverClue

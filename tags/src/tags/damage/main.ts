@@ -9,6 +9,12 @@ export enum TagTypeDamage {
   DamageRedirectAttack = "damage-redirect-attack",
   DamageSpread = "damage-spread",
   DamageRedirectOwnAttack = "damage-redirect-own-attack",
+  DamageToEnemyYourLocation = "damage-to-enemy-your-location",
+  DamageToEachEnemy = "damage-to-each-enemy",
+  DamageToEnemyConnectingLocation = "damage-to-enemy-connecting-location",
+  DamageToAttackingEnemy = "damage-to-attacking-enemy",
+  DamageToEvadedEnemy = "damage-to-evaded-enemy",
+  DamageToEngagedEnemy = "damage-to-engaged-enemy",
 }
 
 interface TagDamageBase extends TagBase {}
@@ -70,4 +76,50 @@ export interface TagDamageRedirectOwnAttack extends TagDamageBase {
   type: TagTypeDamage.DamageRedirectOwnAttack;
   /** The attack is the card's own Fight ability (.45 Thompson), not one of another card (Oops!). */
   ownFight?: true;
+}
+
+/**
+ * "Deal N damage to an enemy", in those words, not an attack's damage. Whether a test comes first is
+ * not part of the tag: Testless (c-testless) works that out from the card's other tags.
+ */
+interface TagDamageToEnemyBase extends TagDamageBase {
+  value: DynamicValue;
+  /** Dealt as part of the card's OWN Fight ability (Storm of Spirits, Chainsaw), not beside it. */
+  ownFight?: true;
+}
+
+/** Deal damage to an enemy at your location (Beat Cop). Pairs with location-your-enemy. */
+export interface TagDamageToEnemyYourLocation extends TagDamageToEnemyBase {
+  type: TagTypeDamage.DamageToEnemyYourLocation;
+}
+
+/** Deal damage to each enemy at a location, or to several at once (Dynamite Blast, Stir the Pot). */
+export interface TagDamageToEachEnemy extends TagDamageToEnemyBase {
+  type: TagTypeDamage.DamageToEachEnemy;
+}
+
+/** Deal damage to an enemy at a connecting location or farther away (Dynamite Blast, Long Shot). */
+export interface TagDamageToEnemyConnectingLocation extends TagDamageToEnemyBase {
+  type: TagTypeDamage.DamageToEnemyConnectingLocation;
+}
+
+/**
+ * Deal damage to the attacking enemy (Guard Dog). A card responding to an ATTACK takes this one even when
+ * it engages the attacker first (Heroic Rescue, Hypnotic Gaze).
+ */
+export interface TagDamageToAttackingEnemy extends TagDamageToEnemyBase {
+  type: TagTypeDamage.DamageToAttackingEnemy;
+}
+
+/** Deal damage to the enemy you just evaded, only that one (Blinding Light). */
+export interface TagDamageToEvadedEnemy extends TagDamageToEnemyBase {
+  type: TagTypeDamage.DamageToEvadedEnemy;
+}
+
+/**
+ * Deal damage to an enemy engaged with you outside an attack: the one that just engaged you (Zoey's
+ * Cross) or one you engage (Taunt (3), Mano a Mano). Each enemy at your location is damage-to-each-enemy.
+ */
+export interface TagDamageToEngagedEnemy extends TagDamageToEnemyBase {
+  type: TagTypeDamage.DamageToEngagedEnemy;
 }
