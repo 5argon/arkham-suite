@@ -54,7 +54,7 @@ export interface TagSkillValueFailByExactly extends TagSkillValueBase {
 
 /**
  * SHIFT how much a test succeeds or fails by without flipping the result — Steady-Handed
- * ("succeed by 1 more or 1 less"), Inquisitive, Granny Orne ("fails by either 1 less or 1
+ * ("succeed by 1 more or 1 less"), Inquisitive, Daring Maneuver ("when you would succeed… +2"), Granny Orne ("fails by either 1 less or 1
  * more") — or set it (Lab Coat: "You succeed by 0, instead"). The enabler for exact-margin
  * payoffs. `on` is the result it works on: "success" joins Succeed By and Precision, "fail" joins
  * Fail By, "any" (Artistic Inspiration, before the result is known) joins all of them. Lab Coat

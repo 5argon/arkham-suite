@@ -875,6 +875,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 },
       { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeTimingSkill.TimingSkillSt6DetermineResult, timing: TimingQualifier.When },
+      { type: TagTypeSkillValue.SkillValueMarginAdjust, on: "success" },
     ],
   },
   {
