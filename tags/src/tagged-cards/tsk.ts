@@ -144,6 +144,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     icons: ["willpower", "willpower", "willpower", "intellect", "intellect", "intellect", "intellect", "combat", "combat", "combat", "agility"],
     tags: [
+      { type: TagTypeTimingAfter.TimingAfterHealDamage },
       { type: TagTypeBonded.BondedFetch },
       { type: TagTypeHeal.HealDamageInvestigator, value: 1 },
       { type: TagTypeHeal.HealDamageAlly, value: 1 },
@@ -1039,6 +1040,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect", "intellect"],
     tags: [
+      { type: TagTypeTimingAfter.TimingAfterHealDamage },
       { type: TagTypeUsesStarting.UsesStartingSupply, value: 4 },
       { type: TagTypeCostReaction.CostReactionSpendSupply },
       { type: TagTypeHeal.HealDamageInvestigator, value: 1 },
@@ -2301,6 +2303,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: [],
     tags: [
+      { type: TagTypeTimingAfter.TimingAfterHealDamage },
       { type: TagTypeUsesAccumulate.UsesAccumulate, tokenName: "offering" },
       { type: TagTypeCostFree.CostFreeSpendOffering },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: "dynamic" },

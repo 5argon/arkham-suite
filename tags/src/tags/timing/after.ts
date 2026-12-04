@@ -10,6 +10,7 @@ export enum TagTypeTimingAfter {
   TimingAfterEvadeEnemy = "timing-after-evade-enemy",
   TimingAfterPlayCardOfTrait = "timing-after-play-card-of-trait",
   TimingAfterHealHorror = "timing-after-heal-horror",
+  TimingAfterHealDamage = "timing-after-heal-damage",
   TimingAfterDiscoverClue = "timing-after-discover-clue",
   TimingAfterPlaceClue = "timing-after-place-clue",
   TimingAfterDrawCard = "timing-after-draw-card",
@@ -71,6 +72,14 @@ export interface TagTimingAfterPlayCardOfTrait extends TagTimingAfterBase {
  */
 export interface TagTimingAfterHealHorror extends TagTimingAfterBase {
   type: TagTypeTimingAfter.TimingAfterHealHorror;
+}
+
+/**
+ * The same window for damage: "after (or when) a card effect heals damage" (Vincent Lee, Surgical
+ * Kit), the heal-payoff trigger rather than the heal itself.
+ */
+export interface TagTimingAfterHealDamage extends TagTimingAfterBase {
+  type: TagTypeTimingAfter.TimingAfterHealDamage;
 }
 
 /**

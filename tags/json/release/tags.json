@@ -2228,6 +2228,11 @@
    "group": "timing",
    "description": "Triggers after you fail a skill test, turning the failure into a benefit (e.g. Rabbit's Foot); a card's own \"if you fail\" clause doesn't count."
   },
+  "timing-after-heal-damage": {
+   "name": "Timing/After Heal Damage",
+   "group": "timing",
+   "description": "Triggers when or after you heal damage, rewarding the healing rather than doing it (e.g. Vincent Lee, Surgical Kit)."
+  },
   "timing-after-heal-horror": {
    "name": "Timing/After Heal Horror",
    "group": "timing",
