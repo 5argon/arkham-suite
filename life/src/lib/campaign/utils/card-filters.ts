@@ -279,6 +279,14 @@ export const isSelfDiscardingAsset = allOf(
 	hasTag('c-discard-self', 'discard-from-play-self', 'discard-from-play-self-no-uses')
 );
 
+/** An ally worth its price: health and sanity together at least twice its cost (Guard Dog's 6 for 3). One
+ *  costing X, or one that can't be played (Dreaming), has no cost to compare. No BuildQL: arkham.build
+ *  doesn't say how its arithmetic reads a missing sanity. */
+export const isValueAlly: CardFilter = allOf(
+	typeWithTrait(CardType.Asset, 'ally'),
+	(c) => typeof c.cost === 'number' && (c.health ?? 0) + (c.sanity ?? 0) >= 2 * c.cost
+);
+
 /** Can add exactly 2 curse tokens to the chaos bag: it adds 2 (Deep Knowledge), or as many as you choose
  *  up to 2 or more (Ríastrad's "up to 3"), or any number you choose (Rite of Equilibrium's X). */
 export const addsTwoCurses = hasTagWhere(

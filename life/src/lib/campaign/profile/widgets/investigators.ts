@@ -502,6 +502,24 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
+	// Leo Anderson: his ability plays an Ally each turn for 1 less
+	investigatorWidgets(
+		['04001'],
+		[
+			{
+				id: 'leoValueAllies',
+				slug: 'value-ally-usage',
+				label: m.framework_label_value_allies,
+				fullWidth: true
+			},
+			{
+				id: 'leoAllySupport',
+				slug: 'ally-support-card-usage',
+				label: m.framework_label_ally_support_cards,
+				fullWidth: true
+			}
+		]
+	),
 	// Ursula Downs
 	investigatorWidgets(
 		['04002'],

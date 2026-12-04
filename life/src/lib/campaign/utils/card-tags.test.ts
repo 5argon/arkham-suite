@@ -14,6 +14,7 @@ import {
 	isSelfExhaustingAsset,
 	isExpendableAsset,
 	isSelfDiscardingAsset,
+	isValueAlly,
 	isClueDropping,
 	isInvestigationSucceedBy,
 	placesOwnClue,
@@ -126,6 +127,10 @@ describe('card tags', () => {
 			expect(isSelfDiscardingAsset(named(name)), name).toBe(true);
 		}
 		expect(isSelfDiscardingAsset(named('Canteen'))).toBe(false);
+		// Health and sanity at least twice the cost.
+		expect(isValueAlly(named('Hired Muscle'))).toBe(true);
+		expect(isValueAlly(named('Beat Cop'))).toBe(false);
+		expect(isValueAlly(named('Knight of Celephaïs'))).toBe(false);
 	});
 
 	it('needs nothing of the card text', () => {
