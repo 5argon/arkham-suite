@@ -2888,6 +2888,12 @@
      "where": {
       "comparison": "min"
      }
+    },
+    {
+     "tag": "gain-resource-you",
+     "where": {
+      "refund": true
+     }
     }
    ]
   },
@@ -3520,7 +3526,10 @@
    "description": "Resources and discounts — gaining or moving resources, cheaper plays, paying from a card’s stored resources, plays at no cost.",
    "members": [
     {
-     "tag": "gain-resource-you"
+     "tag": "gain-resource-you",
+     "unless": {
+      "refund": true
+     }
     },
     {
      "tag": "gain-resource-investigator"

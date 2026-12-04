@@ -589,6 +589,7 @@
   },
   "gain-resource-*": {
     "rulings": [
+      "refund: true on gain-resource-you when the card gains back exactly what it made you spend (High Roller: spend 3, gain 3 if you succeed; ruled 2026-12-04). No income, so not Economy; Big Money, since it needs the pool and keeps it. Gaining MORE than spent is an investment, not a refund (\"Watch this!\" and parallel Skids gain twice).",
       "Variable amounts use value:\"dynamic\" (the old dynamic?:boolean flag is retired). Conditional-upgrade gains tag both values (Cryptic Writings 3 AND 4)."
     ]
   },
