@@ -157,7 +157,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 1 },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeHeal.HealDamageAlly, value: 1 },
       { type: TagTypeHeal.HealHorrorSelf, value: 1 },
@@ -186,7 +186,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "agility"],
     tags: [
       { type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 2 },
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 2 },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: "dynamic" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: "dynamic" },
     ],

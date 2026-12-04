@@ -427,7 +427,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeLimit.LimitInPlay, trait: "Composure", count: 1, per: "in-play" },
       { type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 },
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 1 },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: "dynamic" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: "dynamic" },
     ],
@@ -689,7 +689,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeLimit.LimitInPlay, trait: "Composure", count: 1, per: "in-play" },
       { type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 },
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 1 },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: "dynamic" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: "dynamic" },
     ],
@@ -934,7 +934,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeLimit.LimitInPlay, trait: "Composure", count: 1, per: "in-play" },
       { type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 },
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 1 },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: "dynamic" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: "dynamic" },
     ],
@@ -1206,7 +1206,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeLimit.LimitInPlay, trait: "Composure", count: 1, per: "in-play" },
       { type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 },
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 1 },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: "dynamic" },
       { type: TagTypeTraitSupport.TraitSupportSpell },
     ],
@@ -1220,7 +1220,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect"],
     tags: [
       { type: TagTypeCostAction.CostActionExhaustSelf },
-      { type: TagTypeCostAction.CostActionSpendResource },
+      { type: TagTypeCostAction.CostActionSpendResource, value: 1 },
       { type: TagTypeUsesSupport.UsesSupportCharge, supportType: "place" },
       { type: TagTypeTraitSupport.TraitSupportSpell },
     ],
@@ -1461,7 +1461,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeLimit.LimitInPlay, trait: "Composure", count: 1, per: "in-play" },
       { type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 },
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 1 },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: "dynamic" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: "dynamic" },
     ],

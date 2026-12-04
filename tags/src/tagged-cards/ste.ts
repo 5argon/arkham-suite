@@ -195,7 +195,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: "dynamic" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: "dynamic" },
       { type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 },
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 1 },
     ],
   },
   {

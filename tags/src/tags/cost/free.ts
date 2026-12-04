@@ -1,4 +1,5 @@
 import { TagBase } from "../../base.js";
+import { DynamicValue } from "../../type.js";
 
 /**
  * Costs of a FREE TRIGGERED ABILITY — the [free] icon (older printings show [fast]).
@@ -45,6 +46,13 @@ export interface TagCostFreeSpendResource extends TagCostFreeBase {
   type: TagTypeCostFree.CostFreeSpendResource;
   /** Where the spent resources live: pool (omit, default), the card's own uses ("card"), or pool-or-card ("either" — the Physical Training family). */
   source?: "card" | "either";
+  /**
+   * How many resources one use spends: 2 for "Spend 2 resources". With comparison "max" you choose
+   * how many, up to it ("up to 3", "1-5": Dalkura), or any number with a dynamic value (Lola
+   * Santiago's X). A dynamic value without it is set by the game (Alton O'Connell's X is the shroud).
+   */
+  value: DynamicValue;
+  comparison?: "max";
 }
 
 export interface TagCostFreeSpendSecret extends TagCostFreeBase {

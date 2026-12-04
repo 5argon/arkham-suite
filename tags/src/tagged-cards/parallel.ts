@@ -111,7 +111,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     icons: ["willpower", "willpower", "intellect", "intellect", "intellect", "combat", "combat", "combat", "agility", "agility", "agility", "agility"],
     tags: [
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 3, comparison: "max" },
       { type: TagTypeStatsModSetBase.StatsModSetBase, value: 3 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeGainResource.GainResourceYou, value: "dynamic" },
@@ -472,7 +472,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeTimingAfter.TimingAfterEngageEnemy },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
-      { type: TagTypeCostReaction.CostReactionSpendResource },
+      { type: TagTypeCostReaction.CostReactionSpendResource, value: 1 },
       { type: TagTypeTestless.TestlessDamageEngagedEnemy, value: 1 },
       { type: TagTypeChaosBag.ChaosBagRemoveBless, value: 2 },
       { type: TagTypeEnemyEngage.EnemyEngageEffect },

@@ -1,4 +1,5 @@
 import { TagBase } from "../../base.js";
+import { DynamicValue } from "../../type.js";
 
 export enum TagTypeCostReaction {
   CostReactionDamageSelf = "cost-reaction-damage-self",
@@ -50,6 +51,13 @@ export interface TagCostReactionSpendResource extends TagCostReactionBase {
    * Uses (9 resources)). "either" for pool-or-card costs.
    */
   source?: "card" | "either";
+  /**
+   * How many resources one use spends: 2 for "Spend 2 resources". With comparison "max" you choose
+   * how many, up to it ("up to 3", "1-5": Dalkura), or any number with a dynamic value (Lola
+   * Santiago's X). A dynamic value without it is set by the game (Alton O'Connell's X is the shroud).
+   */
+  value: DynamicValue;
+  comparison?: "max";
 }
 
 /** Spend/place one of your OWN clues (pay with progress) as a reaction cost. Distinct from clue-place (a beneficial placement). */
