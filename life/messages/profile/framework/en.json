@@ -385,6 +385,7 @@
 	"framework_label_specialist_usage": "Specialist Card Usage",
 	"framework_label_parallel_specialists": "Specialist Card Usage in Parallel Front Decks",
 	"framework_label_agnes_spell_events": "Spell Event Usage in Parallel Front Decks",
+	"framework_label_agnes_costly_spell_events": "Cost 2 or More Spell Event Usage in Parallel Front Decks",
 	"framework_label_roland_insight_events": "Non-Fast Insight Event Usage in Parallel Front Decks",
 	"framework_label_roland_tactic_events": "Non-Fast Tactic Event Usage in Parallel Front Decks",
 	"framework_label_roland_directives": "Directives Taken in Parallel Front Decks",

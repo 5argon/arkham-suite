@@ -31,6 +31,7 @@ import {
 	hasTrait,
 	hasWildIcon,
 	isEvadePayoff,
+	isNotFast,
 	lacksTrait,
 	ofCardType,
 	isPermanent,
@@ -286,9 +287,6 @@ const parallelFrontEvents = (trait: string, pred?: CardFilter): WidgetRenderer =
 	});
 };
 
-const isFast = hasTag('keyword-fast');
-const isNotFast: CardFilter = (card) => !isFast(card);
-
 const inExtraDeck = (c: RenderContext): CardCount[] =>
 	careerOf(c.payload, c.investigator)?.extraDeck ?? [];
 
@@ -429,6 +427,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	parallelSpecialists: specialistUsage('parallel'),
 	jimSpiritDeck,
 	agnesSpellEvents: parallelFrontEvents('spell'),
+	agnesCostlySpellEvents: parallelFrontEvents('spell', costsBetween(2, Infinity)),
 	agnesHorrorTaking: backGrid('regular', hasTag('c-self-harm-horror')),
 	// His Red Tape makes one fast.
 	rolandInsightEvents: parallelFrontEvents('insight', isNotFast),

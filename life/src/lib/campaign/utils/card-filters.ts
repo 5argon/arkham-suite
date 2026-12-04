@@ -125,7 +125,14 @@ export const hasAction = (...actions: TestingBasicAction[]): CardFilter =>
 /** A card of this type that also meets `pred`. */
 const ofType = (type: CardType, pred: CardFilter): CardFilter => allOf(ofCardType(type), pred);
 
-export const isFastEvent = ofType(CardType.Event, hasTag('keyword-fast'));
+/** With the Fast keyword. Its BuildQL is the keyword's own word, which the tag is read off too: exact
+ *  for events, while an asset that only gives fast ("That event gains fast.") is found as well. */
+export const isFast: CardFilter = queried(hasTag('keyword-fast'), 'text == "fast."');
+
+/** Without the Fast keyword, said the same way. */
+export const isNotFast: CardFilter = queried((c) => !isFast(c), 'text !== "fast."');
+
+export const isFastEvent = ofType(CardType.Event, isFast);
 
 /** An event with an ability that is this action. */
 export const eventWithAction = (action: TestingBasicAction): CardFilter =>

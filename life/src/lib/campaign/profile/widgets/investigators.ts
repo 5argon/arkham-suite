@@ -891,6 +891,13 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				slug: 'parallel-front-spell-event-usage',
 				label: m.framework_label_agnes_spell_events,
 				fullWidth: true
+			},
+			{
+				// Her front takes 2 off a Spell event's cost for 1 damage, all of it from cost 2 up.
+				id: 'agnesCostlySpellEvents',
+				slug: 'parallel-front-cost-2-spell-event-usage',
+				label: m.framework_label_agnes_costly_spell_events,
+				fullWidth: true
 			}
 		]
 	),
