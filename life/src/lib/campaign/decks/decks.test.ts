@@ -38,7 +38,6 @@ import {
 	isCircleUndoneMultiClass,
 	isResourceTalent,
 	isTarot,
-	xpCards,
 	isCoreAllyL0,
 	searchesBonded,
 	spellAssetWithAction,
@@ -647,7 +646,7 @@ describe('what an investigator can use', () => {
 		expect(anyForm(healsHorror)(powerWord)).toBe(true);
 		expect(takes('05001', powerWord, healsHorror)).toBe(true);
 		expect(takes('09004', powerWord, healsDamage)).toBe(true);
-		expect(takes('09004', powerWord, hasTag('c-non-fight-damage'))).toBe(true);
+		expect(takes('09004', powerWord, hasTag('c-automatic-damage'))).toBe(true);
 		// A Weapon of level 1 or more is nothing for Carolyn Fern.
 		expect(takes('05001', axe)).toBe(true);
 		expect(takes('05001', axe, healsHorror)).toBe(false);
@@ -1423,7 +1422,6 @@ describe('card type filters', () => {
 			...['05186', '05187', '05188', '05189', '05190'],
 			...['05191', '05192', '05193', '05194', '05195']
 		]);
-		expect(xpCards().map((c) => c.name)).toContain('The Great Work');
 	});
 	it("counts a specialist card on the rows of its users' traits", () => {
 		const onTheirHeels = getAllCards().find((c) => c.name === 'On Their Heels')!;

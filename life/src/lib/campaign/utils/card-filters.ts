@@ -417,17 +417,6 @@ export function footwearCards(): SpotlightCard[] {
 	));
 }
 
-let _xpCards: SpotlightCard[] | null = null;
-/** The cards that earn experience or make buying with it cheaper, by product and card number. */
-export function xpCards(): SpotlightCard[] {
-	return (_xpCards ??= spotlightsByCode(
-		canonPlayerCards()
-			.filter(hasTag('c-deck-progression'))
-			.map((c) => c.code)
-			.sort()
-	));
-}
-
 /** One spotlight per (name, level), merging every reprint across all products; a level above 0 is
  *  appended to the name so "Vicious Blow (2)" stays distinct. */
 function reprintSpotlights(specs: { name: string; xp: number }[]): SpotlightCard[] {

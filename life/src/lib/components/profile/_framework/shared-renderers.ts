@@ -36,7 +36,6 @@ import {
 	multiClassTalents,
 	synergyCards,
 	footwearCards,
-	xpCards,
 	typeWithTrait,
 	type EligibilityCardId,
 	type SpotlightCard,
@@ -627,7 +626,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	maskCards: cardScans(maskCards, 6),
 	eoteLevelOneSkills: cardScans(eoteLevelOneSkills),
 	synergyCards: cardScans(synergyCards, 6),
-	xpCards: cardScans(xpCards),
+	xpCards: cardUtilization(hasTag('c-deck-progression')),
 	healingCards: cardUtilization(
 		(card) => healsDamage(card) || healsHorror(card),
 		() => ({
@@ -766,7 +765,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	})),
 	succeedByCards: cardUtilization(hasTag('c-succeed-by')),
 	precisionCards: cardUtilization(hasTag('c-precision')),
-	damageCards: cardUtilization(hasTag('c-non-fight-damage')),
+	damageCards: cardUtilization(hasTag('c-automatic-damage')),
 	failBenefitCards: cardUtilization(hasTag('c-fail-forward')),
 	evidenceCards: cardUtilization(hasTag('c-evidence')),
 	firearmSupportCards: cardUtilization(hasTag('trait-support-firearm')),

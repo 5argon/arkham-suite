@@ -328,7 +328,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	nathanielFightEvents: backGrid('regular', eventWithAction(BasicAction.Fight)),
 	nathanielDamageEvents: backGrid(
 		'regular',
-		(card) => isEvent(card) && hasTag('c-non-fight-damage')(card)
+		(card) => isEvent(card) && hasTag('c-automatic-damage')(card)
 	),
 	harveyDraws: backGrid('regular', hasTag('c-draw')),
 	jacquelineTokenReveal: backGrid('regular', hasTag('c-token-reveal')),
