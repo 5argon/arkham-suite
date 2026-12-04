@@ -3,6 +3,9 @@ import { TagBase } from "../../base.js";
 export enum TagTypeCondition {
   ConditionResource = "condition-resource",
   ConditionSanity = "condition-sanity",
+  ConditionHealth = "condition-health",
+  ConditionDamageOnYou = "condition-damage-on-you",
+  ConditionHorrorOnYou = "condition-horror-on-you",
   ConditionHandSize = "condition-hand-size",
   ConditionEngagedAlone = "condition-engaged-alone",
   ConditionClueHeld = "condition-clue-held",
@@ -25,6 +28,29 @@ export interface TagConditionResource extends TagConditionBase {
 /** Gates or scales on the investigator's current remaining sanity. */
 export interface TagConditionSanity extends TagConditionBase {
   type: TagTypeCondition.ConditionSanity;
+}
+
+/** Gates on the investigator's current remaining health, the twin of condition-sanity (Sacrificial Doll:
+ *  3 or fewer). */
+export interface TagConditionHealth extends TagConditionBase {
+  type: TagTypeCondition.ConditionHealth;
+}
+
+/**
+ * Gates or scales on the damage on the investigator: scales with it when there's no threshold (Rough
+ * gains a wild icon per 2 damage), or needs at least `value` (Sophie flips at 5 or more).
+ */
+export interface TagConditionDamageOnYou extends TagBase {
+  type: TagTypeCondition.ConditionDamageOnYou;
+  comparison?: "min" | "max";
+  value?: number;
+}
+
+/** The same for the horror on the investigator (Fight or Flight's +X, Commune with the Cosmos's X clues). */
+export interface TagConditionHorrorOnYou extends TagBase {
+  type: TagTypeCondition.ConditionHorrorOnYou;
+  comparison?: "min" | "max";
+  value?: number;
 }
 
 /** Gates or scales on the number of cards in the investigator's hand. */

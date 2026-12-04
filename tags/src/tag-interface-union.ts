@@ -157,9 +157,12 @@ import type {
 import type {
   TagConditionClueHeld,
   TagConditionCopies,
+  TagConditionDamageOnYou,
   TagConditionEngagedAlone,
   TagConditionFailedTests,
   TagConditionHandSize,
+  TagConditionHealth,
+  TagConditionHorrorOnYou,
   TagConditionResource,
   TagConditionSanity,
 } from "./tags/condition/index.js";
@@ -794,9 +797,12 @@ export type Tag =
   // Condition tags
   | TagConditionClueHeld
   | TagConditionCopies
+  | TagConditionDamageOnYou
   | TagConditionEngagedAlone
   | TagConditionFailedTests
   | TagConditionHandSize
+  | TagConditionHealth
+  | TagConditionHorrorOnYou
   | TagConditionResource
   | TagConditionSanity
   // Control tags

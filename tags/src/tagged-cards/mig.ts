@@ -49,6 +49,7 @@ import {
   TagTypeTraitSupport,
   TagTypeUsesReplenish,
   TagTypeUsesStarting,
+  TagTypeCondition,
 } from "../tags/index.js";
 import { BasicAction, SkillType } from "../kohaku.js";
 import { TaggedCard, TimingQualifier } from "../type.js";
@@ -381,6 +382,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["combat", "wild"],
     tags: [
+      { type: TagTypeCondition.ConditionDamageOnYou },
       { type: TagTypeSkillCommit.SkillCommitGainIcon },
     ],
   },

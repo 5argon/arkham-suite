@@ -1529,6 +1529,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     icons: ["willpower", "willpower", "willpower", "willpower", "willpower", "intellect", "intellect", "combat", "combat", "agility", "agility", "agility"],
     tags: [
+      { type: TagTypeCondition.ConditionHorrorOnYou },
       { type: TagTypeTimingForced.TimingForcedWhenTakeHorror },
       { type: TagTypeTestless.TestlessDamageYourLocation, value: 1 },
       { type: TagTypeLocationYour.LocationYourEnemy },

@@ -2046,6 +2046,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["willpower", "combat", "wild"],
     tags: [
+      { type: TagTypeCondition.ConditionDamageOnYou },
+      { type: TagTypeCondition.ConditionHorrorOnYou },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeChaosBag.ChaosBagAddBless, value: "dynamic" },
     ],

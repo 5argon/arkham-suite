@@ -178,6 +178,7 @@ export enum CompoundTagType {
   DeckSearch = "c-deck-search",
   Parley = "c-parley",
   Uses = "c-uses",
+  NearDeath = "c-near-death",
 }
 
 const registry: CompoundTagBase[] = [];
@@ -1299,6 +1300,18 @@ export const compoundTagEvidence = defineCompound({
   tags: [
     TagTypeUsesStarting.UsesStartingEvidence,
     { type: TagTypeUsesAccumulate.UsesAccumulate, where: { tokenName: "evidence" } },
+  ],
+});
+
+/** Near death: better the more hurt you are, with little health or sanity left (Desperate Search, Sacrificial
+ *  Doll), or scaling with the damage or horror on you (Fight or Flight, Rough). */
+export const compoundTagNearDeath = defineCompound({
+  type: CompoundTagType.NearDeath,
+  tags: [
+    { type: TagTypeCondition.ConditionSanity, where: { comparison: "max" } },
+    { type: TagTypeCondition.ConditionHealth, where: { comparison: "max" } },
+    { type: TagTypeCondition.ConditionDamageOnYou, unless: { comparison: "max" } },
+    { type: TagTypeCondition.ConditionHorrorOnYou, unless: { comparison: "max" } },
   ],
 });
 
