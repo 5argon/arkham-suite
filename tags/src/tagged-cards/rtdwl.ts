@@ -35,7 +35,7 @@ const taggedCards: TaggedCard[] = [
   {
     code: "51001",
     name: "Bandolier",
-    text: "You have two additional hand slots, which can only be used to hold [[Weapon]] assets.\nWhile you have [[Weapon]] assets held in 2 or more hand slots, you get +1 [willpower].",
+    text: "You have 2 additional hand slots, which can only be used to hold [[Weapon]] assets.\nWhile you have [[Weapon]] assets held in 2 or more hand slots, you get +1 [willpower].",
     level: 2,
     cardType: "asset",
     icons: ["willpower", "combat"],

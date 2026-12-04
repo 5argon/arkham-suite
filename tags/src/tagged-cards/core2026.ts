@@ -335,7 +335,7 @@ const taggedCards: TaggedCard[] = [
   {
     code: "12020",
     name: "Machete",
-    text: "[action]: <b>Fight</b> ([combat]). You get +1 [combat] for this attack. If the attacked enemy is the only enemy engaged with you, you may exhaust Machete to deal +1 damage for this attack.",
+    text: "[action]: <b>Fight</b> ([combat]). You get +1 [combat] for this attack. If you succeed and the attacked enemy is the only enemy engaged with you, you may exhaust Machete to deal +1 damage for this attack.",
     level: 0,
     cardType: "asset",
     icons: ["combat"],
@@ -345,6 +345,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCondition.ConditionEngagedAlone },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeCostAction.CostActionExhaustSelf },
+      { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
     ],
   },
   {
@@ -1286,7 +1287,7 @@ const taggedCards: TaggedCard[] = [
   {
     code: "12082",
     name: "Scrape By",
-    text: "Fast. Play when you would fail a skill test during which a non-[auto_fail] token was revealed.\nYou succeed at that skill test instead. If a token with a symbol was revealed during that skill test, take 1 horror.",
+    text: "Fast. Play when you would fail a skill test during which a non-[auto_fail] token was revealed.\nYou succeed at that skill test by 0 instead. If a token with a symbol was revealed during that skill test, take 1 horror.",
     level: 1,
     cardType: "event",
     icons: ["wild"],
@@ -1301,6 +1302,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },
       { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },
       { type: TagTypeChaosReveal.ChaosRevealTokenElderSign },
+      { type: TagTypeSkillValue.SkillValueMarginAdjust, on: "success" },
     ],
   },
   {

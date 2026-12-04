@@ -227,7 +227,7 @@ const taggedCards: TaggedCard[] = [
   {
     code: "60563",
     name: "Glassing",
-    text: "Fast. Attach to your location. Limit 1 [[Trap]] per location.\n[reaction] After an enemy enters attached location, exhaust Glassing: <b>Investigate</b> ([intellect] or [agility]). You get +1 skill value for this investigation. If you succeed, you may discard Glassing to discover 1 additional clue at this location. <i>(You may trigger this ability from any location.)</i>",
+    text: "Fast. Attach to your location. Limit 1 [[Trap]] per location.\n[reaction] After an enemy enters attached location, exhaust Glassing: <b>Investigate</b> ([intellect] or [agility]). Investigate attached location. You get +1 skill value for this investigation. If you succeed, you may discard Glassing to discover 1 additional clue at this location. <i>(You may trigger this ability from any location.)</i>",
     level: 0,
     cardType: "event",
     icons: ["intellect", "agility", "wild"],
@@ -284,7 +284,7 @@ const taggedCards: TaggedCard[] = [
   {
     code: "60566",
     name: "Lie in Wait",
-    text: "Fast. Attach to your location. Limit 1 [[Trap]] per location.\n[reaction] After an enemy enters this location, exhaust Lie in Wait: <b>Fight</b> ([combat] or [agility]). Fight that enemy. You get +1 skill value for this attack. You may discard Lie in Wait for this attack to deal +1 damage. <i>(You may trigger this ability from any location.)</i>",
+    text: "Fast. Attach to your location. Limit 1 [[Trap]] per location.\n[reaction] After an enemy enters this location, exhaust Lie in Wait: <b>Fight</b> ([combat] or [agility]). Fight that enemy. You get +1 skill value for this attack. If you succeed, you may discard Lie in Wait for this attack to deal +1 damage. <i>(You may trigger this ability from any location.)</i>",
     level: 0,
     cardType: "event",
     icons: ["willpower", "combat", "wild"],
@@ -300,6 +300,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1, action: BasicAction.Fight },
       { type: TagTypeCostReaction.CostReactionDiscardSelf },
       { type: TagTypeDamage.DamagePlus, value: 1 },
+      { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
     ],
   },
   {
@@ -408,7 +409,7 @@ const taggedCards: TaggedCard[] = [
   {
     code: "60574",
     name: "Hunter's Instinct",
-    text: "Limit 1 per investigator. Uses (3 supplies).\n[reaction] After you engage an enemy, spend 1 supply and exhaust Hunter's Instinct: Add a level 0-2 event in your discard pile to your hand.",
+    text: "Limit 1 per investigator. Uses (3 supplies). If there are no supplies on Hunter's Instinct, discard it.\n[reaction] After you engage an enemy, spend 1 supply and exhaust Hunter's Instinct: Add a level 0-2 event in your discard pile to your hand.",
     level: 2,
     cardType: "asset",
     icons: ["combat", "agility", "wild"],
@@ -419,6 +420,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeDiscardPile.DiscardPileToHand },
       { type: TagTypeRecursion.RecursionEvent },
+      { type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses },
     ],
   },
   {
