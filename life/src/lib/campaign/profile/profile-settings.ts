@@ -296,6 +296,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('healingCards'),
 			full('economyCards'),
 			full('resourceGainCards'),
+			full('discountCards'),
 			full('blessCurseCards'),
 			full('blessedCursedCards'),
 			full('improvisedCards'),

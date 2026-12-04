@@ -17,6 +17,8 @@ const WHY: Record<string, string> = {
 		"Cards that gain or give resources, make cards cheaper, pay from a card's stored resources, or play cards at no cost. Not a refund of what the card spent (High Roller).",
 	resourceGainCards:
 		'Cards that gain resources, for you or an investigator you choose: the part of Economy without discounts or plays at no cost. Not a refund of what the card spent (High Roller).',
+	discountCards:
+		"Cards that make cards cheaper: a discount (Charles Ross, Esq.), a play at no cost (Uncage the Soul), or paying from a card's stored resources (Ceremonial Robes). Not a card playing only itself or its copy at no cost (Tristan Botley, Easy Mark), nor moving resources between investigators (Teamwork).",
 	improvisedCards: 'Cards with the Improvised trait.',
 	gambitCards: 'Cards with the Gambit trait, events and skills.',
 	fortuneCards: 'Cards with the Fortune trait, events and skills.',
@@ -531,6 +533,15 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'resourceGainCards',
 		'resource-gaining-card-usage',
 		m.framework_label_resource_gain_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'discountCards',
+		'discount-card-usage',
+		m.framework_label_discount_cards,
 		'playerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',

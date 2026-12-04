@@ -415,6 +415,13 @@ export const gainsResources = anyOf(
 	hasTag('gain-resource-investigator')
 );
 
+/** Makes a card cheaper: a discount, a play at no cost, or paying from a card's stored resources. Not a
+ *  card playing only itself or its copy at no cost (Easy Mark, Tristan Botley). */
+export const givesDiscount = anyOf(
+	hasTag('cost-discount', 'cost-alternate-payment'),
+	hasTagWhere('play-area-play-ignoring-cost', { self: { not: true } })
+);
+
 /** Can add exactly 2 curse tokens to the chaos bag: it adds 2 (Deep Knowledge), or as many as you choose
  *  up to 2 or more (Ríastrad's "up to 3"), or any number you choose (Rite of Equilibrium's X). */
 export const addsTwoCurses = hasTagWhere(

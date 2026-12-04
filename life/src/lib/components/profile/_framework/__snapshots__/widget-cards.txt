@@ -984,7 +984,7 @@ rule: ct == "c-heal-damage" | ct ?? ["heal-horror-you", "heal-horror-investigato
 60571 Field Dressing
 60573 Canteen
 
-## economyCards (163)
+## economyCards (162)
 title: Economy Card Usage
 why: Cards that gain or give resources, make cards cheaper, pay from a card's stored resources, or play cards at no cost. Not a refund of what the card spent (High Roller).
 rule: ct == "c-economy"
@@ -1044,7 +1044,6 @@ rule: ct == "c-economy"
 07019 Rite of Sanctification
 07028 Faustian Bargain
 07191 Cryptic Grimoire
-07194 Tristan Botley
 07230 Harmony Restored
 07271 Favor of the Moon
 07304 Ariadne's Twine
@@ -1269,6 +1268,57 @@ rule: ct == "gain-resource-you{refund:!true}" | ct == "gain-resource-investigato
 60559 Pocketknife
 60565 Hidden Shelter
 73059 Aziza Steer
+
+## discountCards (46)
+title: Discount Card Usage
+why: Cards that make cards cheaper: a discount (Charles Ross, Esq.), a play at no cost (Uncage the Soul), or paying from a card's stored resources (Ceremonial Robes). Not a card playing only itself or its copy at no cost (Tristan Botley, Easy Mark), nor moving resources between investigators (Teamwork).
+rule: ct ?? ["cost-discount", "cost-alternate-payment"] | ct == "play-area-play-ignoring-cost{self:!true}"
+01686 Old Book of Lore
+03023 Ever Vigilant
+03033 Uncage the Soul
+03149 Charles Ross, Esq.
+03158 Calling in Favors
+04108 Fence
+04236 On Your Own
+05196 The Council's Coffer
+05235 De Vermis Mysteriis
+06329 Shining Trapezohedron
+07019 Rite of Sanctification
+07191 Cryptic Grimoire
+08019 Geared Up
+08064 Foresight
+08072 Schoffner's Catalogue
+08120 Prophetic
+08121 Sleuth
+08122 Bruiser
+08123 Crafty
+08124 Antiquary
+08128 Rod of Animalism
+09028 Motivational Speech
+09039 Ever Vigilant
+09041 Empirical Hypothesis
+09067 "I'll take that!"
+09072 Chuck Fergus
+09095 Uncage the Soul
+09119 Hyperphysical Shotcaster
+10026 Hold Up
+10070 False Surrender
+10103 Ethereal Weaving
+11023 Primed for Action
+11037 Mortar and Pestle
+11116 Motivational Speech
+11117 Archibald MacVeigh
+11125 Memories of Another Life
+12052 Prestidigitation
+53010 On Your Own
+54011 The Fool • 0
+60220 Library Docent
+60332 Chuck Fergus
+60412 Robes of Endless Night
+60422 Robes of Endless Night
+60463 Favor of Baalshandor
+60470 Ceremonial Robes
+60561 Same Old Thing
 
 ## blessCurseCards (89)
 title: Bless & Curse Token Card Usage
