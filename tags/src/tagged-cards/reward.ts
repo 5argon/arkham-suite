@@ -54,7 +54,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeSoak.SoakHealth, value: 3 },
       { type: TagTypeSoak.SoakSanity, value: 3 },
-      { type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, cardType: "event" },
+      { type: TagTypeTimingAfter.TimingAfterPlayCard, cardType: "event" },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeTraitSupport.TraitSupportInsight },

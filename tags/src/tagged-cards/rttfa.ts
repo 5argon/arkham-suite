@@ -99,9 +99,10 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower", "combat"],
     tags: [
+      { type: TagTypeTimingWhen.TimingWhenDefeated },
       { type: TagTypeUsesStarting.UsesStartingCharge, value: 0 },
       { type: TagTypeUsesAccumulate.UsesAccumulate, tokenName: "charge" },
-      { type: TagTypeTimingWhen.TimingWhenDefeatEnemy },
+      { type: TagTypeTimingAfter.TimingAfterDefeatEnemy },
       { type: TagTypeCostAction.CostActionSpendCharge },
       { type: TagTypeDeckDraw.DeckDrawYou, value: "dynamic" },
       { type: TagTypeGainResource.GainResourceYou, value: "dynamic" },
@@ -188,9 +189,9 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: [],
     tags: [
-      { type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, cardType: "event" },
+      { type: TagTypeTimingAfter.TimingAfterPlayCard, cardType: "event" },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
-      { type: TagTypeCostDiscount.CostDiscount, amount: 2 },
+      { type: TagTypeCostDiscount.CostDiscount, value: 2 },
     ],
   },
   {

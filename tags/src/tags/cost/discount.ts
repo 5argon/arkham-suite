@@ -10,7 +10,7 @@ interface TagCostDiscountBase extends TagBase {
   /**
    * The amount of discount. Use "dynamic" for a variable (X) amount.
    */
-  amount: DynamicValue;
+  value: DynamicValue;
 }
 
 /**

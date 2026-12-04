@@ -19,5 +19,5 @@ export interface TagDiscardPileToHand extends TagDiscardPileBase {
 export interface TagDiscardPileToDeck extends TagDiscardPileBase {
   type: TagTypeDiscardPile.DiscardPileToDeck;
   /** True when it goes to the BOTTOM of the deck (Copycat, Gift of Nodens) rather than being shuffled in. */
-  bottom?: boolean;
+  bottom?: true;
 }

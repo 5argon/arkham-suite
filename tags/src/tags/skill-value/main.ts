@@ -25,17 +25,17 @@ export interface TagSkillValueSucceedByDynamic extends TagSkillValueBase {
 
 export interface TagSkillValueSucceedByOrMore extends TagSkillValueBase {
   type: TagTypeSkillValue.SkillValueSucceedByOrMore;
-  amount: DynamicValue;
+  value: DynamicValue;
 }
 
 export interface TagSkillValueFailByOrLess extends TagSkillValueBase {
   type: TagTypeSkillValue.SkillValueFailByOrLess;
-  amount: DynamicValue;
+  value: DynamicValue;
 }
 
 export interface TagSkillValueFailByOrMore extends TagSkillValueBase {
   type: TagTypeSkillValue.SkillValueFailByOrMore;
-  amount: DynamicValue;
+  value: DynamicValue;
 }
 
 export interface TagSkillValueFailByDynamic extends TagSkillValueBase {
@@ -44,12 +44,12 @@ export interface TagSkillValueFailByDynamic extends TagSkillValueBase {
 
 export interface TagSkillValueSucceedByExactly extends TagSkillValueBase {
   type: TagTypeSkillValue.SkillValueSucceedByExactly;
-  amount: DynamicValue;
+  value: DynamicValue;
 }
 
 export interface TagSkillValueFailByExactly extends TagSkillValueBase {
   type: TagTypeSkillValue.SkillValueFailByExactly;
-  amount: DynamicValue;
+  value: DynamicValue;
 }
 
 /**

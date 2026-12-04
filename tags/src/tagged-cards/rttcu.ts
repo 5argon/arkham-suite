@@ -186,7 +186,7 @@ const taggedCards: TaggedCard[] = [
     icons: [],
     tags: [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
-      { type: TagTypeCostDiscount.CostDiscount, amount: 1 },
+      { type: TagTypeCostDiscount.CostDiscount, value: 1 },
       { type: TagTypeTimingGame.TimingGameBegins },
       { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
     ],

@@ -41,7 +41,6 @@ import {
   TagTypeTestless,
   TagTypeTimingAfter,
   TagTypeTimingDuring,
-  TagTypeTimingForced,
   TagTypeTimingWhen,
   TagTypeTraitSupport,
   TagTypeUsesStarting,
@@ -272,7 +271,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "intellect"],
     tags: [
-      { type: TagTypeCostDiscount.CostDiscountSelf, amount: "dynamic" },
+      { type: TagTypeCostDiscount.CostDiscountSelf, value: "dynamic" },
       { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeHandSize.HandSizeDependent, comparison: "min" },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 },
@@ -329,7 +328,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingAfter.TimingAfterEntersPlay },
       { type: TagTypePlayArea.PlayAreaToHand },
       { type: TagTypeTraitSupport.TraitSupportTome },
-      { type: TagTypeCostDiscount.CostDiscount, amount: 2 },
+      { type: TagTypeCostDiscount.CostDiscount, value: 2 },
     ],
   },
   {
@@ -449,7 +448,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 2 },
-      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
       { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },
@@ -508,8 +507,8 @@ const taggedCards: TaggedCard[] = [
     icons: [],
     tags: [
       { type: TagTypeSlotAdditional.SlotAdditionalAlly, restrictedToTrait: "Miskatonic" },
-      { type: TagTypeTimingForced.TimingForcedWhenTakeDamage },
-      { type: TagTypeTimingForced.TimingForcedWhenTakeHorror },
+      { type: TagTypeTimingWhen.TimingWhenTakeDamage },
+      { type: TagTypeTimingWhen.TimingWhenTakeHorror },
     ],
   },
   {

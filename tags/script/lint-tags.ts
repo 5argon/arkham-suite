@@ -166,8 +166,8 @@ for (const c of corpus) {
     report("WARN", "shared-pool", c, "'may be spent as if they were on …' but no uses-support-*{supportType:\"pool\"}");
 
   // own-action-defeat: defeat riders on the card's own attack don't get the persistent window
-  if (has(c, typeEq("timing-when-defeat-enemy")) && (has(c, typeEq("action-bold-fight")) || /\bFight\./.test(text)))
-    report("WARN", "own-action-defeat", c, "timing-when-defeat-enemy on a card with its own Fight — own-action riders don't get the window");
+  if (has(c, typeEq("timing-after-defeat-enemy")) && (has(c, typeEq("action-bold-fight")) || /\bFight\./.test(text)))
+    report("WARN", "own-action-defeat", c, "timing-after-defeat-enemy on a card with its own Fight — own-action riders don't get the window");
 
   // trait-restriction-args: Weakness/Elite are not traits; bare tag is banned
   for (const t of c.tags.filter(typeEq("enemy-trait-restriction"))) {
@@ -202,7 +202,8 @@ for (const c of corpus) {
   // printed value.
   const byTypeAction = new Map<string, Set<number>>();
   for (const t of c.tags) {
-    if (typeof t.value !== "number" || t.upgrade) continue;
+    // A margin threshold is a condition, not an amount: Cheap Shot's "succeed by 1 / by 3" are two.
+    if (typeof t.value !== "number" || t.upgrade || t.type.startsWith("skill-value-")) continue;
     const k = `${t.type}|${t.action ?? ""}`;
     (byTypeAction.get(k) ?? byTypeAction.set(k, new Set()).get(k)!).add(t.value);
   }

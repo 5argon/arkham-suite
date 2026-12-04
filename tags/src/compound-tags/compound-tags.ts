@@ -12,6 +12,7 @@ import {
   TagTypeBuffInvestigatorStats,
   TagTypeCampaign,
   TagTypeCancel,
+  TagTypeIgnore,
   TagTypeChaosBag,
   TagTypeChaosDownside,
   TagTypeChaosEffect,
@@ -182,6 +183,7 @@ export enum CompoundTagType {
   NearDeath = "c-near-death",
   Testless = "c-testless",
   EvadeConsequence = "c-evade-consequence",
+  LeavesPlay = "c-leaves-play",
 }
 
 const registry: CompoundTagBase[] = [];
@@ -530,6 +532,7 @@ export const compoundTagHealthSafety = defineCompound({
     TagTypeSoak.SoakHealth,
     TagTypeBuffInvestigatorStats.BuffInvestigatorHealth,
     TagTypeCancel.CancelDamage,
+    TagTypeIgnore.IgnoreDamage,
     TagTypeLocationMove.LocationMoveDamage,
     TagTypeHeal.HealDamageYou,
     TagTypeHeal.HealDamageInvestigator,
@@ -549,6 +552,7 @@ export const compoundTagSanitySafety = defineCompound({
     TagTypeSoak.SoakSanity,
     TagTypeBuffInvestigatorStats.BuffInvestigatorSanity,
     TagTypeCancel.CancelHorror,
+    TagTypeIgnore.IgnoreHorror,
     TagTypeHeal.HealHorrorYou,
     TagTypeHeal.HealHorrorInvestigator,
     TagTypeHeal.HealHorrorAlly,
@@ -635,7 +639,7 @@ export const compoundTagPassiveBoost = defineCompound({
   ],
 });
 
-/** Cancel: negates an incoming attack, damage, horror, draw, test result, weakness, or other effect (Diana Stanley payoff). */
+/** Cancel: cancels or ignores an incoming attack, damage, horror, draw, test result, weakness, or other effect (Diana Stanley payoff). */
 export const compoundTagCancel = defineCompound({
   type: CompoundTagType.Cancel,
   tags: [
@@ -646,14 +650,17 @@ export const compoundTagCancel = defineCompound({
     TagTypeCancel.CancelEncounterEffect,
     TagTypeCancel.CancelHorror,
     TagTypeCancel.CancelRevelation,
-    TagTypeCancel.CancelLoseAction,
-    TagTypeCancel.CancelLoseResource,
-    TagTypeCancel.CancelDiscardFromHand,
     TagTypeCancel.CancelFailedTestEffects,
     TagTypeCancel.CancelWeaknessDraw,
-    TagTypeCancel.CancelUseInstead,
     TagTypeCancel.CancelDoom,
     TagTypeCancel.CancelOwnEffect,
+    TagTypeIgnore.IgnoreDamage,
+    TagTypeIgnore.IgnoreHorror,
+    TagTypeIgnore.IgnoreLoseAction,
+    TagTypeIgnore.IgnoreLoseResource,
+    TagTypeIgnore.IgnoreDiscardFromHand,
+    TagTypeIgnore.IgnoreUseInstead,
+    TagTypeIgnore.IgnoreWeaknessDraw,
   ],
 });
 
@@ -1104,6 +1111,7 @@ export const compoundTagEvadePayoff = defineCompound({
   type: CompoundTagType.EvadePayoff,
   tags: [
     TagTypeTimingAfter.TimingAfterEvadeEnemy,
+    TagTypeTimingAfter.TimingAfterSuccessfullyEvadeEnemy,
     { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAgility, where: { action: "evade" } },
     { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAny, where: { action: "evade" } },
   ],
@@ -1244,22 +1252,22 @@ export const compoundTagDoomPlay = defineCompound({
 });
 
 /**
- * Cancels a card or game effect, in those words — everything in Cancel but chaos tokens and what is
- * ignored or just not resolved (Diana Stanley). Chaos tokens are cancel-chaos.
+ * Cancels a card or game effect, in those words: every cancel-* tag but chaos tokens, which are
+ * cancel-chaos (Diana Stanley). Ignoring is Ignore Effect.
  */
 export const compoundTagCancelEffect = defineCompound({
   type: CompoundTagType.CancelEffect,
   tags: [
     TagTypeCancel.CancelAttack,
-    { type: TagTypeCancel.CancelDamage, unless: { ignore: true } },
-    { type: TagTypeCancel.CancelHorror, unless: { ignore: true } },
+    TagTypeCancel.CancelDamage,
+    TagTypeCancel.CancelHorror,
     TagTypeCancel.CancelEncounterDraw,
     TagTypeCancel.CancelEncounterEffect,
     TagTypeCancel.CancelRevelation,
     TagTypeCancel.CancelFailedTestEffects,
     TagTypeCancel.CancelDoom,
     TagTypeCancel.CancelOwnEffect,
-    { type: TagTypeCancel.CancelWeaknessDraw, unless: { ignore: true } },
+    TagTypeCancel.CancelWeaknessDraw,
   ],
 });
 
@@ -1271,12 +1279,12 @@ export const compoundTagCancelEffect = defineCompound({
 export const compoundTagIgnoreEffect = defineCompound({
   type: CompoundTagType.IgnoreEffect,
   tags: [
-    { type: TagTypeCancel.CancelDamage, where: { ignore: true } },
-    { type: TagTypeCancel.CancelHorror, where: { ignore: true } },
-    { type: TagTypeCancel.CancelLoseAction, where: { ignore: true } },
-    { type: TagTypeCancel.CancelLoseResource, where: { ignore: true } },
-    { type: TagTypeCancel.CancelDiscardFromHand, where: { ignore: true } },
-    { type: TagTypeCancel.CancelUseInstead, where: { ignore: true } },
+    TagTypeIgnore.IgnoreDamage,
+    TagTypeIgnore.IgnoreHorror,
+    TagTypeIgnore.IgnoreLoseAction,
+    TagTypeIgnore.IgnoreLoseResource,
+    TagTypeIgnore.IgnoreDiscardFromHand,
+    TagTypeIgnore.IgnoreUseInstead,
     { type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, unless: { loses: true } },
     TagTypeLocationProperty.LocationIgnoreEffects,
     TagTypeAoo.AooIgnore,
@@ -1288,8 +1296,8 @@ export const compoundTagIgnoreToken = defineCompound({
   type: CompoundTagType.IgnoreToken,
   tags: [
     TagTypeChaosEffect.ChaosEffectResolveChoose,
-    { type: TagTypeChaosEffect.ChaosEffectIgnoreEffect, unless: { replaced: true } },
-    { type: TagTypeChaosEffect.ChaosEffectIgnoreModifier, unless: { replaced: true } },
+    TagTypeChaosEffect.ChaosEffectIgnoreEffect,
+    TagTypeChaosEffect.ChaosEffectIgnoreModifier,
   ],
 });
 
@@ -1340,6 +1348,15 @@ export const compoundTagEvadeConsequence = defineCompound({
 });
 
 /**
+ * Leaves play: a card leaving play in any way. A defeated card leaves play too, so "when ... is
+ * defeated" (Rookie Cop) joins "when ... leaves play" (Key of Ys).
+ */
+export const compoundTagLeavesPlay = defineCompound({
+  type: CompoundTagType.LeavesPlay,
+  tags: [TagTypeTimingWhen.TimingWhenLeavesPlay, TagTypeTimingWhen.TimingWhenDefeated],
+});
+
+/**
  * Testless: a result with no skill test, so whatever your skills: clues, damage, evading, moving or
  * removing an enemy (Sneak Attack, Stray Cat, Lola Santiago). By the rules, an effect during skill test
  * timing is part of the test: "if this test is successful", or an amount succeeded or failed by,
@@ -1372,6 +1389,7 @@ export const compoundTagTestless = defineCompound({
     ...Object.values(TagTypeSkillValue),
     TagTypeStatsModAddStat.StatsModAddStat,
     TagTypeTimingAfter.TimingAfterEvadeEnemy,
+    TagTypeTimingAfter.TimingAfterSuccessfullyEvadeEnemy,
     TagTypeTimingAfter.TimingAfterFailSkillTest,
     TagTypeTimingAfter.TimingAfterSuccessfullyInvestigate,
     TagTypeTimingWhen.TimingWhenWouldFailTest,

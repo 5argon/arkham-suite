@@ -59,7 +59,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     icons: ["willpower", "willpower", "intellect", "intellect", "intellect", "combat", "combat", "agility", "agility", "agility", "agility", "agility"],
     tags: [
-      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
       { type: TagTypeActionAdditional.ActionAdditional, value: 1 },
       { type: TagTypeGainResource.GainResourceYou, value: 1 },
     ],
@@ -183,7 +183,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect"],
     tags: [
-      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Investigate },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
@@ -211,7 +211,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["agility"],
     tags: [
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Fight },
-      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
       { type: TagTypeAuto.AutoEvade },
       { type: TagTypeCostAction.CostActionExhaustSelf },
@@ -257,7 +257,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "agility"],
     tags: [
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: 2, action: BasicAction.Evade },
-      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
       { type: TagTypeEnemyDebuff.EnemyDoesNotReady },
     ],
@@ -283,9 +283,9 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "intellect"],
     tags: [
-      { type: TagTypeTimingAfter.TimingAfterEvadeEnemy, successful: true },
+      { type: TagTypeTimingAfter.TimingAfterSuccessfullyEvadeEnemy },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
-      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
       { type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 1 },
       { type: TagTypeTestless.TestlessClue, value: 1 },
     ],
@@ -327,7 +327,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCostOther.CostCommitSpendResource, value: 3, comparison: "max" },
       { type: TagTypeTestMisc.TestYouPerform },
-      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 1 },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 1 },
       { type: TagTypeGainResource.GainResourceYou, value: "dynamic" },
     ],
   },
@@ -339,7 +339,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect"],
     tags: [
-      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
       { type: TagTypeUsesStarting.UsesStartingSupply, value: 3 },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses },
       { type: TagTypeCostAction.CostActionExhaustSelf },
@@ -484,10 +484,10 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "intellect", "wild"],
     tags: [
-      { type: TagTypeTimingAfter.TimingAfterEvadeEnemy, successful: true },
+      { type: TagTypeTimingAfter.TimingAfterSuccessfullyEvadeEnemy },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeTestless.TestlessClue, value: 1 },
-      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
       { type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 1 },
     ],
   },

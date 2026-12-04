@@ -41,7 +41,6 @@ import {
   TagTypeTestless,
   TagTypeTimingAfter,
   TagTypeTimingDuring,
-  TagTypeTimingForced,
   TagTypeTimingPhaseSequence,
   TagTypeTimingWhen,
   TagTypeTraitSupport,
@@ -137,7 +136,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTank.TankRedirectDamageHorror },
       { type: TagTypeLocationYour.LocationYourInvestigator },
-      { type: TagTypeTimingForced.TimingForcedLeavesPlay },
+      { type: TagTypeTimingWhen.TimingWhenDefeated },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeSoak.SoakHealth, value: 2 },
@@ -199,7 +198,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["combat"],
     tags: [
-      { type: TagTypeTimingWhen.TimingWhenDefeatEnemy },
+      { type: TagTypeTimingAfter.TimingAfterDefeatEnemy },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeGainResource.GainResourceInvestigator, value: "dynamic" },
       { type: TagTypeEnemyValue.EnemyValueHealth },
@@ -412,7 +411,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
       { type: TagTypeDamage.DamagePlus, value: 1, attack: "any" },
-      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
       { type: TagTypeDamage.DamagePlus, value: 2, attack: "any" },
       { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
@@ -428,7 +427,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 },
       { type: TagTypeTank.TankRedirectDamageHorror },
       { type: TagTypeLocationYour.LocationYourInvestigator },
-      { type: TagTypeTimingForced.TimingForcedWhenTakeDamage },
+      { type: TagTypeTimingWhen.TimingWhenTakeDamage },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeTestless.TestlessClue, value: 1 },

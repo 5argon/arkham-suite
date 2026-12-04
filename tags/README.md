@@ -6,6 +6,8 @@ This is similar to "heal damage" and "heal horror" already in use in arkhamdb ca
 
 ## Compound Tags
 
+A plain tag reads like the card's words, split up and lightly made consistent: "When Rookie Cop is defeated" is `timing-when-defeated`. Grouping what the rules relate (a defeated card leaves play too) is a compound's job (`c-leaves-play`), or the consumer ORs the plain tags.
+
 One compound tag is a predetermined collection of tags. One tag can participate in multiple compound tags. This system allows tagging only the most specific case available and don't have to think about any broader ones, they joins the broader group automatically. A member can ask for arguments (`where`) or leave some out (`unless`): "Fail forward" takes `skill-test-condition-fail` unless it is a penalty.
 
 For example, a card that trigger things on a certain symbols, and a card that seal symbol tokens, are both considered related to a compound tag of cards "playing" with symbols.

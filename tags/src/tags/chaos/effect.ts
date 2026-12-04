@@ -13,14 +13,9 @@ export enum TagTypeChaosEffect {
 
 interface TagChaosEffectBase extends TagBase {}
 
-interface TagChaosEffectIgnoreBase extends TagChaosEffectBase {
-  /**
-   * The token's effect or modifier stops counting WITHOUT the text ignoring the token: it is treated as
-   * something else (Snipe, Accursed, The Black Cat) or just not resolved (Ancient Covenant). Agatha
-   * Crane and Diana Stanley need a token that is ignored.
-   */
-  replaced?: true;
-}
+/** Ignoring a token's effect or modifier, in those words (Agatha Crane and Diana Stanley need that). A
+ *  token treated as another one or as 0 is chaos-treat-token-as / chaos-modifier. */
+interface TagChaosEffectIgnoreBase extends TagChaosEffectBase {}
 
 export interface TagChaosEffectDoNotReveal extends TagChaosEffectBase {
   type: TagTypeChaosEffect.ChaosEffectDoNotReveal;
@@ -30,18 +25,15 @@ export interface TagChaosEffectIgnoreEffect extends TagChaosEffectIgnoreBase {
   type: TagTypeChaosEffect.ChaosEffectIgnoreEffect;
 }
 
-/**
- * A revealed token's MODIFIER stops counting — "ignore the modifier" (Dawn Star, Defiance)
- * or, equivalently, "treat its modifier as 0" (Accursed, Jim Culver, Snipe).
- */
+/** "Ignore the modifier" of a revealed token (Dawn Star, Defiance). "Treat its modifier as 0" is
+ *  chaos-modifier with treatAs: 0 (Jim Culver, Accursed). */
 export interface TagChaosEffectIgnoreModifier extends TagChaosEffectIgnoreBase {
   type: TagTypeChaosEffect.ChaosEffectIgnoreModifier;
 }
 
 /**
- * CHANGE a revealed token's modifier to something else — flip its sign (Sure Gamble,
- * "Hit me!") or set it to a value (`treatAs`: Skeptic's +1). Setting it to 0 is
- * chaos-ignore-modifier instead.
+ * CHANGE a revealed token's modifier to something else: flip its sign (Sure Gamble, "Hit me!") or treat
+ * it as a value (`treatAs`: Skeptic's +1, Jim Culver's 0). "Ignore the modifier" is chaos-ignore-modifier.
  */
 export interface TagChaosEffectModifier extends TagChaosEffectBase {
   type: TagTypeChaosEffect.ChaosEffectModifier;
@@ -63,12 +55,12 @@ export interface TagChaosEffectRevealBeforeEffect extends TagChaosEffectBase {
 }
 
 /**
- * Treat a revealed token as a DIFFERENT token (`to`) — Eucatastrophe and Father Mateo
- * turn it into an [elder_sign]; Jim Culver may treat an [elder_sign] as a [skull].
+ * Treat a revealed token as a DIFFERENT token (`to`): Eucatastrophe and Father Mateo turn it into an
+ * [elder_sign], Jim Culver may treat an [elder_sign] as a [skull], Snipe treats symbols as a "0" token.
  */
 export interface TagChaosEffectTreatTokenAs extends TagChaosEffectBase {
   type: TagTypeChaosEffect.ChaosEffectTreatTokenAs;
-  to: "bless" | "curse" | "skull" | "elder-sign" | "auto-fail" | "cultist" | "tablet" | "elder-thing";
+  to: "0" | "bless" | "curse" | "skull" | "elder-sign" | "auto-fail" | "cultist" | "tablet" | "elder-thing";
 }
 
 export interface TagChaosEffectResolveAdditional extends TagChaosEffectBase {

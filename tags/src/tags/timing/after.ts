@@ -8,7 +8,9 @@ export enum TagTypeTimingAfter {
   TimingAfterFailSkillTest = "timing-after-fail-skill-test",
   TimingAfterEngageEnemy = "timing-after-engage-enemy",
   TimingAfterEvadeEnemy = "timing-after-evade-enemy",
-  TimingAfterPlayCardOfTrait = "timing-after-play-card-of-trait",
+  TimingAfterSuccessfullyEvadeEnemy = "timing-after-successfully-evade-enemy",
+  TimingAfterDefeatEnemy = "timing-after-defeat-enemy",
+  TimingAfterPlayCard = "timing-after-play-card",
   TimingAfterHealHorror = "timing-after-heal-horror",
   TimingAfterHealDamage = "timing-after-heal-damage",
   TimingAfterDiscoverClue = "timing-after-discover-clue",
@@ -46,26 +48,40 @@ export interface TagTimingAfterEngageEnemy extends TagTimingAfterBase {
   type: TagTypeTimingAfter.TimingAfterEngageEnemy;
 }
 
-/** Reaction/play window after an enemy is evaded (you evade, or an enemy at your location is evaded) — the evade counterpart to timing-after-engage-enemy. */
+/**
+ * Reaction/play window after an enemy is evaded (you evade, or an enemy at your location is evaded), the
+ * evade counterpart to timing-after-engage-enemy. Any evasion counts: an automatic one with no test (Stray
+ * Cat) or as another test's ST.7 result (Cheap Shot), as for Rita Young and Covert Ops.
+ */
 export interface TagTimingAfterEvadeEnemy extends TagTimingAfterBase {
   type: TagTypeTimingAfter.TimingAfterEvadeEnemy;
-  /**
-   * "After you SUCCESSFULLY evade" (Sticky Fingers, Lucius Galloway): only a successful evasion
-   * attempt. An enemy evaded automatically, with no test (Stray Cat) or as a result of another test
-   * in ST.7 (Cheap Shot, Breaking and Entering), is not successfully evaded, so it triggers only the
-   * plain "after you evade" (Rita Young, Covert Ops).
-   */
-  successful?: true;
 }
 
 /**
- * Reaction/forced trigger firing 'after you play a card of trait X' (Heirloom of
- * Hyperborea) or of card type Y (Wendy's Amulet, Double Double: "after you play an
- * event"). Give at least one of `trait` / `cardType`. Distinct from trait-support-X
- * (synergy, not a timing window).
+ * "After you SUCCESSFULLY evade" (Sticky Fingers, Lucius Galloway): only a successful evasion attempt.
+ * An enemy evaded automatically is evaded but not successfully evaded, so it triggers only
+ * timing-after-evade-enemy. "Successfully evaded or defeated" (Microscope) takes this one.
  */
-export interface TagTimingAfterPlayCardOfTrait extends TagTimingAfterBase {
-  type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait;
+export interface TagTimingAfterSuccessfullyEvadeEnemy extends TagTimingAfterBase {
+  type: TagTypeTimingAfter.TimingAfterSuccessfullyEvadeEnemy;
+}
+
+/**
+ * "After you defeat an enemy" (Roland Banks), or one at your location is defeated (Bounty), or an attached
+ * enemy (On the Hunt). A weapon's own "if this attack defeats" bonus doesn't count. Your own card being
+ * defeated is timing-when-defeated.
+ */
+export interface TagTimingAfterDefeatEnemy extends TagTimingAfterBase {
+  type: TagTypeTimingAfter.TimingAfterDefeatEnemy;
+}
+
+/**
+ * Reaction/forced trigger firing "after you play a card" of trait X (Heirloom of Hyperborea: a Spell) or
+ * of card type Y (Wendy's Amulet, Double Double: "after you play an event"). Give at least one of
+ * `trait` / `cardType`. Distinct from trait-support-X (synergy, not a timing window).
+ */
+export interface TagTimingAfterPlayCard extends TagTimingAfterBase {
+  type: TagTypeTimingAfter.TimingAfterPlayCard;
   /** The played card's trait, e.g. "Spell", "Item", "Tactic". */
   trait?: string;
   /** The played card's type, when the trigger keys on type instead of trait. */
