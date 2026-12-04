@@ -177,6 +177,7 @@ export enum CompoundTagType {
   Dreaming = "c-dreaming",
   DeckSearch = "c-deck-search",
   Parley = "c-parley",
+  Uses = "c-uses",
 }
 
 const registry: CompoundTagBase[] = [];
@@ -1299,6 +1300,12 @@ export const compoundTagEvidence = defineCompound({
     TagTypeUsesStarting.UsesStartingEvidence,
     { type: TagTypeUsesAccumulate.UsesAccumulate, where: { tokenName: "evidence" } },
   ],
+});
+
+/** Starts with uses of its own, "Uses (3 supplies)" (Canteen, Venturer), which playing it again renews. */
+export const compoundTagUses = defineCompound({
+  type: CompoundTagType.Uses,
+  tags: Object.values(TagTypeUsesStarting),
 });
 
 /** Deck Progression: earns experience, banks victory points, or makes buying with it cheaper or free. */
