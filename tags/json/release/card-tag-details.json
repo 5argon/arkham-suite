@@ -503,7 +503,7 @@
 "04153":[{"type":"skill-test-condition-successful"},{"type":"clue-discover-your-location","value":1}],
 "04154":[{"type":"cost-free-exhaust-self"},{"type":"stats-mod-boost-in-test-any","value":3},{"type":"cost-free-spend-clue"},{"type":"ability-free"}],
 "04155":[{"type":"skill-test-condition-successful-during-an-evade"},{"type":"damage-plus","value":1,"attack":"any"},{"type":"duration-next","window":"turn"}],
-"04156":[{"type":"cost-free-spend-resource","value":3},{"type":"cost-free-exhaust-self"},{"type":"stats-mod-boost-in-test-any","value":2},{"type":"skill-test-condition-successful"},{"type":"gain-resource-you","value":3},{"type":"ability-free"}],
+"04156":[{"type":"cost-free-spend-resource","value":3},{"type":"cost-free-exhaust-self"},{"type":"stats-mod-boost-in-test-any","value":2},{"type":"skill-test-condition-successful"},{"type":"gain-resource-you","value":3,"refund":true},{"type":"ability-free"}],
 "04157":[{"type":"skill-test-condition-successful"},{"type":"uses-support-charge","supportType":"place"},{"type":"uses-support-secret","supportType":"place"}],
 "04158":[{"type":"cost-reaction-exhaust-self"},{"type":"chaos-predict"},{"type":"test-you-perform"},{"type":"stats-mod-boost-in-test-any","value":2},{"type":"timing-skill-st1-determine-skill-type","timing":"when"},{"type":"ability-reaction"}],
 "04159":[{"type":"uses-starting-try","value":3},{"type":"discard-from-play-self-no-uses"},{"type":"timing-after-fail-skill-test"},{"type":"cost-reaction-exhaust-self"},{"type":"recursion-skill"}],

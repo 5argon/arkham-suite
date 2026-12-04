@@ -13,6 +13,11 @@ interface TagGainResourceBase extends TagBase {
 
 export interface TagGainResourceYou extends TagGainResourceBase {
   type: TagTypeGainResource.GainResourceYou;
+  /**
+   * Gains back exactly what this card made you spend (High Roller: spend 3, and gain 3 if you
+   * succeed). No income, so not Economy; the card wants a pool to spend from and keeps it: Big Money.
+   */
+  refund?: true;
 }
 
 export interface TagGainResourceInvestigator extends TagGainResourceBase {

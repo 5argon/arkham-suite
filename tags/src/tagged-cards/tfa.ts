@@ -955,7 +955,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
-      { type: TagTypeGainResource.GainResourceYou, value: 3 },
+      { type: TagTypeGainResource.GainResourceYou, value: 3, refund: true },
     ],
   },
   {

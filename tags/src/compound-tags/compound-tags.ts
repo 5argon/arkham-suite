@@ -437,6 +437,8 @@ export const compoundTagBigMoney = defineCompound({
   tags: [
     TagTypeSkillValueSource.SkillValueFromResource,
     { type: TagTypeCondition.ConditionResource, where: { comparison: "min" } },
+    // spends from your pool and gains it back (High Roller)
+    { type: TagTypeGainResource.GainResourceYou, where: { refund: true } },
   ],
 });
 
@@ -762,7 +764,8 @@ export const compoundTagSearch = defineCompound({
 export const compoundTagEconomy = defineCompound({
   type: CompoundTagType.Economy,
   tags: [
-    TagTypeGainResource.GainResourceYou,
+    // a refund of what the card spent is no income (High Roller)
+    { type: TagTypeGainResource.GainResourceYou, unless: { refund: true } },
     TagTypeGainResource.GainResourceInvestigator,
     TagTypeGainResource.GainResourceMoveInvestigator,
     TagTypeCostDiscount.CostDiscount,
