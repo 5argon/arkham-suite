@@ -14,8 +14,14 @@ export interface TagSkillTestConditionSuccessful extends TagSkillTestConditionBa
   type: TagTypeSkillTestCondition.SkillTestConditionSuccessful;
 }
 
+/**
+ * Does something when a test FAILS. `penalty` when that something is bad for you (Medical Texts
+ * dealing damage, Grift's attack), or only undoes the card's own gain (Out the Door); without it
+ * failing has an upside, such as getting the card back (Stall for Time) or the ammo (.18 Derringer).
+ */
 export interface TagSkillTestConditionFail extends TagSkillTestConditionBase {
   type: TagTypeSkillTestCondition.SkillTestConditionFail;
+  penalty?: true;
 }
 
 export interface TagSkillTestConditionSuccessfulDuringAnAttack extends TagSkillTestConditionBase {

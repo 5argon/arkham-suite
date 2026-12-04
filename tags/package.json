@@ -16,7 +16,10 @@
     "corpus": "node ./script/corpus.ts",
     "roster": "node ./script/roster.ts",
     "suggest": "node ./script/suggest-tags.ts",
-    "apply-ops": "node ./script/apply-tag-ops.ts"
+    "apply-ops": "node ./script/apply-tag-ops.ts",
+    "acceptance": "node ./script/check-acceptance.ts",
+    "release": "yarn build && node ./script/lint-tags.ts && node ./script/check-acceptance.ts && node ./script/release-json.ts",
+    "check-release": "node ./script/release-json.ts --check"
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -25,11 +28,14 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
-    "./cards.json": "./json/export/cards.json"
+    "./cards.json": "./json/export/cards.json",
+    "./card-tags.json": "./json/release/card-tags.json",
+    "./tags.json": "./json/release/tags.json"
   },
   "files": [
     "dist",
-    "json/export/cards.json"
+    "json/export/cards.json",
+    "json/release"
   ],
   "dependencies": {
     "@5argon/arkham-kohaku": "workspace:*"

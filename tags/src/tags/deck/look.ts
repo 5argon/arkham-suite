@@ -6,6 +6,8 @@ export enum TagTypeDeckLook {
   DeckLookEncounter = "deck-look-encounter",
   DeckLookInvestigator = "deck-look-investigator",
   DeckLookBottom = "deck-look-place-bottom",
+  DeckLookTake = "deck-look-take",
+  DeckRevealEncounter = "deck-reveal-encounter",
 }
 
 interface TagDeckLookBase extends TagBase {
@@ -24,7 +26,7 @@ export interface TagDeckLookYou extends TagDeckLookBase {
   type: TagTypeDeckLook.DeckLookYou;
 }
 
-/** Look at / reorder the top of the encounter deck (encounter-deck "look at"). */
+/** LOOK AT cards of the encounter deck, in those words (Gloria Goldberg works on these). Revealing them is deck-reveal-encounter. */
 export interface TagDeckLookEncounter extends TagDeckLookBase {
   type: TagTypeDeckLook.DeckLookEncounter;
 }
@@ -37,4 +39,19 @@ export interface TagDeckLookInvestigator extends TagDeckLookBase {
 /** Move a looked-at card to the BOTTOM of the deck — draw-smoothing distinct from reorder-on-top. Accompanies a deck-look-* tag. */
 export interface TagDeckLookBottom extends TagBase {
   type: TagTypeDeckLook.DeckLookBottom;
+}
+
+/**
+ * Take looked-at cards into a hand (Scroll of Secrets, Friends in Low Places) — finding a card the way a
+ * search does, though the text does not search. Accompanies a deck-look-* tag.
+ */
+export interface TagDeckLookTake extends TagBase {
+  type: TagTypeDeckLook.DeckLookTake;
+}
+
+/** REVEAL cards of the encounter deck, seen by everyone, and deal with them (Antediluvian Hymn, Nature of the Beast). */
+export interface TagDeckRevealEncounter extends TagBase {
+  type: TagTypeDeckLook.DeckRevealEncounter;
+  /** Number of cards revealed ("dynamic" for a variable amount). */
+  value: DynamicValue;
 }

@@ -1,7 +1,13 @@
 import { card as cardUtil, sorter, type Card, type Product } from '@5argon/arkham-kohaku';
 import { u as stringUtils } from '@5argon/arkham-string';
 import type { CardItem, CardTagChipArg } from '@5argon/arkham-life-ui';
-import { createRepository, hydrate, tagName, type Tag, type HydratedCard } from '@5argon/arkham-tags';
+import {
+	createRepository,
+	hydrate,
+	tagName,
+	type Tag,
+	type HydratedCard
+} from '@5argon/arkham-tags';
 import rawCards from '@5argon/arkham-tags/cards.json';
 import { getAllCards } from '$lib/card-data';
 import { productToExploreRoute } from '$lib/utility/product';
@@ -131,10 +137,19 @@ export function tagArgPairs(tag: Tag): CardTagChipArg[] {
 	return pairs;
 }
 
-/** A compound member's `where` condition as {key, value} pairs for a rich tag chip. */
-export function whereArgPairs(where: Record<string, unknown> | undefined): CardTagChipArg[] {
-	if (!where) return [];
-	return Object.entries(where).map(([key, v]) => ({ key, value: formatArgValue(v) }));
+/** A compound member's conditions as {key, value} pairs for a rich tag chip: the arguments it needs, and
+ *  those that leave it out. */
+export function memberArgPairs({
+	where = {},
+	unless = {}
+}: {
+	where?: Record<string, unknown>;
+	unless?: Record<string, unknown>;
+}): CardTagChipArg[] {
+	return [
+		...Object.entries(where).map(([key, v]) => ({ key, value: formatArgValue(v) })),
+		...Object.entries(unless).map(([key, v]) => ({ key, value: `≠ ${formatArgValue(v)}` }))
+	];
 }
 
 let cardMapCache: Map<string, Card> | null = null;

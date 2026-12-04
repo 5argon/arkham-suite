@@ -22,10 +22,14 @@ export interface TagBase {
  * match every field in `where`. Use this when a compound should include a tag ONLY
  * for a specific argument value — e.g. "Tome support" includes
  * `SlotAdditionalHand` only `where: { restrictedToTrait: "Tome" }`.
+ *
+ * `unless` is the opposite: the tag is left out when its arguments match every field in it — e.g.
+ * "Fail forward" counts `SkillTestConditionFail` `unless: { penalty: true }`.
  */
 export interface CompoundTagMember {
   type: TagType;
   where?: Record<string, string | number | boolean>;
+  unless?: Record<string, string | number | boolean>;
 }
 
 /**
@@ -34,7 +38,7 @@ export interface CompoundTagMember {
  *
  * A member is either a bare `TagType` (matches any card with that tag, regardless of
  * arguments) or a {@link CompoundTagMember} (matches only when the tag's arguments
- * satisfy `where`).
+ * satisfy `where` and not `unless`).
  */
 export interface CompoundTagBase {
   type: CompoundTagType;

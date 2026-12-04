@@ -305,7 +305,7 @@
    "{ type: TagTypeTraitSupport.TraitSupportFirearm }",
    "{ type: TagTypeTraitSupport.TraitSupportRanged }",
    "{ type: TagTypeLocationConnecting.LocationConnectingEnemy }",
-   "{ type: TagTypeDamage.DamagePlus, value: 1 }",
+   "{ type: TagTypeDamage.DamagePlus, value: 1, attack: \"any\" }",
    "{ type: TagTypeEnemyEngage.EnemyEngageNotWithYou }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
    "{ type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: \"Aloof\" }",
@@ -331,7 +331,7 @@
    "{ type: TagTypeUsesSupport.UsesSupportAmmo, supportType: \"place\" }",
    "{ type: TagTypeAttach.AttachAsset }",
    "{ type: TagTypeTraitSupport.TraitSupportFirearm }",
-   "{ type: TagTypeDamage.DamagePlus, value: 1 }",
+   "{ type: TagTypeDamage.DamagePlus, value: 1, attack: \"any\" }",
    "{ type: TagTypeEnemyRestriction.EnemyTraitRestriction, trait: \"Monster\" }"
   ]
  },
@@ -406,7 +406,7 @@
   "name": "Shrewd Analysis",
   "text": "Permanent. Limit 1 per deck.\nAnytime you upgrade a card with the <i>(Unidentified)</i> or <i>(Untranslated)</i> subtitle, you may upgrade a second copy of that card at no experience cost. If you do, the two upgraded versions are chosen at random from among the eligible options. <i>(You must still meet all deckbuilding restrictions.)</i>",
   "tags": [
-   "{ type: TagTypeCampaign.DeckSwapBetweenGames }"
+   "{ type: TagTypeCampaign.CampaignUpgradeDiscount }"
   ]
  },
  {
@@ -663,7 +663,7 @@
   "text": "If this skill test is successful during an evasion attempt, the next time the evaded enemy takes damage this turn, deal it 1 additional damage.",
   "tags": [
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }",
-   "{ type: TagTypeDamage.DamagePlus, value: 1 }",
+   "{ type: TagTypeDamage.DamagePlus, value: 1, attack: \"any\" }",
    "{ type: TagTypeDuration.DurationNext, window: \"turn\" }"
   ]
  },
@@ -759,7 +759,7 @@
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByDynamic }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: \"dynamic\" }",
-   "{ type: TagTypeCancel.CancelWeaknessDraw }",
+   "{ type: TagTypeCancel.CancelWeaknessDraw, ignore: true }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }"
   ]
@@ -805,7 +805,7 @@
   "text": "Permanent.\nWhen you purchase Arcane Research, suffer 1 mental trauma.\nAfter each scenario of a campaign, reduce the experience cost of the first [[Spell]] card you upgrade before the next scenario by 1.",
   "tags": [
    "{ type: TagTypeTraitSupport.TraitSupportSpell }",
-   "{ type: TagTypeCampaign.DeckSwapBetweenGames }"
+   "{ type: TagTypeCampaign.CampaignUpgradeDiscount }"
   ]
  },
  {

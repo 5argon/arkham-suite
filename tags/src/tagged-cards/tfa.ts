@@ -460,7 +460,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTraitSupport.TraitSupportFirearm },
       { type: TagTypeTraitSupport.TraitSupportRanged },
       { type: TagTypeLocationConnecting.LocationConnectingEnemy },
-      { type: TagTypeDamage.DamagePlus, value: 1 },
+      { type: TagTypeDamage.DamagePlus, value: 1, attack: "any" },
       { type: TagTypeEnemyEngage.EnemyEngageNotWithYou },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
       { type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: "Aloof" },
@@ -492,7 +492,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeUsesSupport.UsesSupportAmmo, supportType: "place" },
       { type: TagTypeAttach.AttachAsset },
       { type: TagTypeTraitSupport.TraitSupportFirearm },
-      { type: TagTypeDamage.DamagePlus, value: 1 },
+      { type: TagTypeDamage.DamagePlus, value: 1, attack: "any" },
       { type: TagTypeEnemyRestriction.EnemyTraitRestriction, trait: "Monster" },
     ],
   },
@@ -585,7 +585,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: [],
     tags: [
-      { type: TagTypeCampaign.DeckSwapBetweenGames },
+      { type: TagTypeCampaign.CampaignUpgradeDiscount },
     ],
   },
   {
@@ -905,7 +905,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["agility"],
     tags: [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade },
-      { type: TagTypeDamage.DamagePlus, value: 1 },
+      { type: TagTypeDamage.DamagePlus, value: 1, attack: "any" },
       { type: TagTypeDuration.DurationNext, window: "turn" },
     ],
   },
@@ -1025,7 +1025,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeSkillValue.SkillValueSucceedByDynamic },
       { type: TagTypeDeckDraw.DeckDrawYou, value: "dynamic" },
-      { type: TagTypeCancel.CancelWeaknessDraw },
+      { type: TagTypeCancel.CancelWeaknessDraw, ignore: true },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
       { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
@@ -1080,7 +1080,7 @@ const taggedCards: TaggedCard[] = [
     icons: [],
     tags: [
       { type: TagTypeTraitSupport.TraitSupportSpell },
-      { type: TagTypeCampaign.DeckSwapBetweenGames },
+      { type: TagTypeCampaign.CampaignUpgradeDiscount },
     ],
   },
   {

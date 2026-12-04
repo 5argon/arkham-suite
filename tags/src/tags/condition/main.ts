@@ -7,6 +7,7 @@ export enum TagTypeCondition {
   ConditionEngagedAlone = "condition-engaged-alone",
   ConditionClueHeld = "condition-clue-held",
   ConditionCopies = "condition-copies",
+  ConditionFailedTests = "condition-failed-tests",
 }
 
 interface TagConditionBase extends TagBase {
@@ -65,4 +66,9 @@ export interface TagConditionCopies extends TagBase {
   type: TagTypeCondition.ConditionCopies;
   zone?: "in-play" | "hand" | "discard" | "committed";
   of?: "self" | "chosen";
+}
+
+/** Scales with how many skill tests an investigator FAILED (Lifeline). */
+export interface TagConditionFailedTests extends TagBase {
+  type: TagTypeCondition.ConditionFailedTests;
 }

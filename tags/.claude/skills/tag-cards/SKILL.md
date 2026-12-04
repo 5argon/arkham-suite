@@ -213,7 +213,8 @@ not the noun in the text. Groups that have caused confusion (some were regrouped
 
 - **You never put a `c-*` compound tag on a card.** A card belongs to a compound iff it carries the
   compound's member base tags (some members are arg-filtered with a `where`, e.g. Big Money's
-  `condition-resource` only counts `{comparison:"min"}`). Compounds live in
+  `condition-resource` only counts `{comparison:"min"}`, or with an `unless`, e.g. Fail Forward leaves
+  out `skill-test-condition-fail` `{penalty:true}`). Compounds live in
   `src/compound-tags/compound-tags.ts`.
 - **The base-tag blind spot:** when you tag a card you see its base tags but NOT which compounds they
   roll into. A perfectly reasonable base-tag combo can silently land a card in the wrong archetype.

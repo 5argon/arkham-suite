@@ -5,6 +5,7 @@ import {
   TagTypeAoo,
   TagTypeAttach,
   TagTypeBuffCannot,
+  TagTypeCampaign,
   TagTypeCancel,
   TagTypeChaosEffect,
   TagTypeChaosPayoff,
@@ -423,7 +424,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeAttach.AttachEnemy },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1, action: BasicAction.Fight },
       { type: TagTypeCostReaction.CostReactionDiscardSelf },
-      { type: TagTypeDamage.DamagePlus, value: 1 },
+      { type: TagTypeDamage.DamagePlus, value: 1, attack: "any" },
     ],
   },
   {
@@ -559,7 +560,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
       { type: TagTypeTestMisc.TestYouPerform },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1 },
-      { type: TagTypeSkillValue.SkillValueMarginAdjust },
+      { type: TagTypeSkillValue.SkillValueMarginAdjust, on: "any" },
     ],
   },
   {
@@ -985,6 +986,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeTimingForced.TimingForcedLeavesPlay },
       { type: TagTypeTraitSupport.TraitSupportIllicit },
+      { type: TagTypeDeckDraw.DeckDrawAttached, value: 1 },
     ],
   },
   {
@@ -1131,6 +1133,17 @@ const taggedCards: TaggedCard[] = [
     ],
   },
   {
+    code: "11068a",
+    name: "The Great Work",
+    text: "Permanent. Limit 1 per deck. Purchase only at deck creation.\nYou earn 1 additional experience after each scenario of this campaign. If you are defeated, you are usurped by the homunculus (replace each signature card in your deck with a random basic weakness, flip this card, and swap it with your investigator for the remainder of the campaign).",
+    level: 0,
+    cardType: "asset",
+    icons: [],
+    tags: [
+      { type: TagTypeCampaign.CampaignExperience },
+    ],
+  },
+  {
     code: "11069",
     name: "Katarina Sojka",
     text: "[reaction] When you would reveal a chaos token during a skill test you are performing, exhaust Katarina Sojka: Reveal tokens from the chaos bag until a token with a symbol is revealed. Resolve that token and ignore the rest.",
@@ -1143,6 +1156,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeChaosReveal.ChaosRevealMore },
       { type: TagTypeSoak.SoakSanity, value: 2 },
+      { type: TagTypeChaosEffect.ChaosEffectIgnoreEffect },
     ],
   },
   {
@@ -1203,7 +1217,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeEnemyMitigation.EnemyMitigationDefeat },
       { type: TagTypeTestless.TestlessDamageYourLocation, value: 3 },
       { type: TagTypeEnemyElite.EnemyEliteReducedEffect },
-      { type: TagTypeSkillTestCondition.SkillTestConditionFail },
+      { type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true },
       { type: TagTypeTestDifficulty.TestDifficultyIncrease, value: "dynamic" },
       { type: TagTypeDoom.DoomAdd, target: "enemy" },
     ],
@@ -1218,7 +1232,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 },
       { type: TagTypeSoak.SoakHealth, value: 3 },
-      { type: TagTypeDeckLook.DeckLookEncounter, value: 1, reorder: false },
+      { type: TagTypeDeckLook.DeckRevealEncounter, value: 1 },
     ],
   },
   {
@@ -1554,7 +1568,9 @@ const taggedCards: TaggedCard[] = [
     level: 0,
     cardType: "asset",
     icons: [],
-    tags: [],
+    tags: [
+      { type: TagTypeCampaign.CampaignExperience },
+    ],
   },
   {
     code: "11096",
@@ -1637,7 +1653,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeCommit.CommitBenefitsPerformer },
-      { type: TagTypeSkillValue.SkillValueMarginAdjust },
+      { type: TagTypeSkillValue.SkillValueMarginAdjust, on: "success" },
     ],
   },
   {
@@ -1867,7 +1883,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Fight },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
       { type: TagTypeCostAction.CostActionExhaustSelf },
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: "dynamic" },
+      { type: TagTypeTestless.TestlessDamageYourLocation, value: "dynamic", ownFight: true },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeChaosPayoff.ChaosSymbolPayoff },
       { type: TagTypeChaosReveal.ChaosRevealTokenSkull },

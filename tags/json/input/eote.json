@@ -153,6 +153,38 @@
   ]
  },
  {
+  "code": "08011a",
+  "name": "Discipline",
+  "text": "Lily Chen deck only. Permanent.\nYou get +1 [willpower].\n[action]: Take 1 direct damage to heal 3 horror, or take 1 direct horror to heal 3 damage. Flip this asset over.",
+  "type": "asset",
+  "traits": "Unbroken.",
+  "icons": []
+ },
+ {
+  "code": "08012a",
+  "name": "Discipline",
+  "text": "Lily Chen deck only. Permanent.\nYou get +1 [intellect].\n[action]: If you have fewer than 5 cards in your hand: Draw cards until there are 5 cards in your hand. Flip this asset over.",
+  "type": "asset",
+  "traits": "Unbroken.",
+  "icons": []
+ },
+ {
+  "code": "08013a",
+  "name": "Discipline",
+  "text": "Lily Chen deck only. Permanent.\nYou get +1 [combat].\n[action]: You get +5 skill value for the next skill test you perform this turn. After that skill test ends, flip this asset over. This action does not provoke attacks of opportunity.",
+  "type": "asset",
+  "traits": "Unbroken.",
+  "icons": []
+ },
+ {
+  "code": "08014a",
+  "name": "Discipline",
+  "text": "Lily Chen deck only. Permanent.\nYou get +1 [agility].\n[action]: One at a time, take up to 3 different fight or evade actions. Flip this asset over. This action does not provoke attacks of opportunity.",
+  "type": "asset",
+  "traits": "Unbroken.",
+  "icons": []
+ },
+ {
   "code": "08015",
   "name": "Burden of Destiny",
   "text": "<b>Revelation</b> - You must either (choose one):\n- Flip a Discipline you control to its [[Broken]] side. It cannot be flipped back this round.\n- Take 1 damage and 1 horror.",

@@ -307,7 +307,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat"],
     tags: [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
-      { type: TagTypeDamage.DamagePlus, value: 1 },
+      { type: TagTypeDamage.DamagePlus, value: 1, attack: "any" },
     ],
   },
   {

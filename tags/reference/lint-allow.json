@@ -483,5 +483,10 @@
     "rule": "compound-dead-member",
     "key": "c-willpower-boost:stats-mod-boost-lasting-willpower",
     "note": "kept for symmetry with the other three stat boosts — no card grants a lasting willpower-only boost yet"
+  },
+  {
+    "rule": "replenish-cap",
+    "key": "14045",
+    "note": "Luke Robinson (14045): 'replenish 1 charge on an asset you control' fuels another asset, uses-support-charge"
   }
 ]

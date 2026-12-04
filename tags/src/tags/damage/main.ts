@@ -13,9 +13,14 @@ export enum TagTypeDamage {
 
 interface TagDamageBase extends TagBase {}
 
+/**
+ * Deals MORE damage. `attack: "any"` when it adds to an attack (or other damage) that is not the card's
+ * own — Vicious Blow, Marksmanship, Enchant Weapon, Hunter's Mark — and can go with any weapon.
+ */
 export interface TagDamagePlus extends TagDamageBase {
   type: TagTypeDamage.DamagePlus;
   value: DynamicValue;
+  attack?: "any";
 }
 
 export interface TagDamageInsteadRange extends TagDamageBase {
@@ -63,4 +68,6 @@ export interface TagDamageSpread extends TagDamageBase {
  */
 export interface TagDamageRedirectOwnAttack extends TagDamageBase {
   type: TagTypeDamage.DamageRedirectOwnAttack;
+  /** The attack is the card's own Fight ability (.45 Thompson), not one of another card (Oops!). */
+  ownFight?: true;
 }

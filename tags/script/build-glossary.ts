@@ -16,7 +16,7 @@ import { flagValue, i18nKey, loadCorpus, loadMessages, loadTagDefs, referenceDir
 const outPath = flagValue(process.argv.slice(2), "--out") ?? join(referenceDir, "_tag-glossary.md");
 const defs = await loadTagDefs();
 const messages = await loadMessages();
-const corpus = await loadCorpus();
+const corpus = await loadCorpus({ derived: true });
 const { compoundTags, resolveCompounds } = await import("../dist/index.js");
 
 const names = new Map<string, Set<string>>();
@@ -47,7 +47,7 @@ for (const [group, ids] of [...groups.entries()].sort(([a], [b]) => a.localeComp
 
 out += "## Compounds — archetypes derived from member tags (never written on cards)\n";
 for (const c of compoundTags as { type: string; tags: (string | { type: string; where?: object })[] }[]) {
-  const members = c.tags.map((m) => (typeof m === "string" ? m : `${m.type}${m.where ? JSON.stringify(m.where) : ""}`));
+  const members = c.tags.map((m) => (typeof m === "string" ? m : `${m.type}${m.where ? JSON.stringify(m.where) : ""}${m.unless ? ` unless ${JSON.stringify(m.unless)}` : ""}`));
   out += `- \`${c.type}\` — ${messages[`tag_compound_${i18nKey(c.type)}`] ?? c.type} (${count(c.type)}) — ${messages[`desc_compound_${i18nKey(c.type)}`] || "(no description)"} Members: ${members.join(", ")}\n`;
 }
 

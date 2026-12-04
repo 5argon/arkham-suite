@@ -99,6 +99,53 @@
   ]
  },
  {
+  "code": "08011a",
+  "name": "Discipline",
+  "text": "Lily Chen deck only. Permanent.\nYou get +1 [willpower].\n[action]: Take 1 direct damage to heal 3 horror, or take 1 direct horror to heal 3 damage. Flip this asset over.",
+  "tags": [
+   "{ type: TagTypeDeckMisc.DeckRestriction }",
+   "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 }",
+   "{ type: TagTypeCostOther.CostDamageSelf }",
+   "{ type: TagTypeCostOther.CostHorrorSelf }",
+   "{ type: TagTypeHeal.HealHorrorYou, value: 3 }",
+   "{ type: TagTypeHeal.HealDamageYou, value: 3 }"
+  ]
+ },
+ {
+  "code": "08012a",
+  "name": "Discipline",
+  "text": "Lily Chen deck only. Permanent.\nYou get +1 [intellect].\n[action]: If you have fewer than 5 cards in your hand: Draw cards until there are 5 cards in your hand. Flip this asset over.",
+  "tags": [
+   "{ type: TagTypeDeckMisc.DeckRestriction }",
+   "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1 }",
+   "{ type: TagTypeHandSize.HandSizeDependent, comparison: \"max\" }",
+   "{ type: TagTypeDeckDraw.DeckDrawYou, value: \"dynamic\" }"
+  ]
+ },
+ {
+  "code": "08013a",
+  "name": "Discipline",
+  "text": "Lily Chen deck only. Permanent.\nYou get +1 [combat].\n[action]: You get +5 skill value for the next skill test you perform this turn. After that skill test ends, flip this asset over. This action does not provoke attacks of opportunity.",
+  "tags": [
+   "{ type: TagTypeDeckMisc.DeckRestriction }",
+   "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 }",
+   "{ type: TagTypeStatsModBoostLasting.StatsModBoostLastingAny, value: 5 }",
+   "{ type: TagTypeDuration.DurationNext }",
+   "{ type: TagTypeAoo.AooNoProvoke }"
+  ]
+ },
+ {
+  "code": "08014a",
+  "name": "Discipline",
+  "text": "Lily Chen deck only. Permanent.\nYou get +1 [agility].\n[action]: One at a time, take up to 3 different fight or evade actions. Flip this asset over. This action does not provoke attacks of opportunity.",
+  "tags": [
+   "{ type: TagTypeDeckMisc.DeckRestriction }",
+   "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAgility, value: 1 }",
+   "{ type: TagTypeActionAdditional.ActionTakeImmediate }",
+   "{ type: TagTypeAoo.AooNoProvoke }"
+  ]
+ },
+ {
   "code": "08015",
   "name": "Burden of Destiny",
   "text": "<b>Revelation</b> - You must either (choose one):\n- Flip a Discipline you control to its [[Broken]] side. It cannot be flipped back this round.\n- Take 1 damage and 1 horror.",
@@ -379,7 +426,7 @@
    "{ type: TagTypeHeal.HealDamageInvestigator, value: 1 }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
    "{ type: TagTypeHeal.HealDamageInvestigator, value: 2 }",
-   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail }",
+   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true }",
    "{ type: TagTypeDamage.DamageToInvestigator, value: 1 }"
   ]
  },
@@ -476,7 +523,8 @@
    "{ type: TagTypeAoo.AooNoProvoke }",
    "{ type: TagTypeTimingAfter.TimingAfterEntersPlay }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorAny }",
-   "{ type: TagTypeRemote.RemoteMove }"
+   "{ type: TagTypeRemote.RemoteMove }",
+   "{ type: TagTypeAoo.AooIgnore }"
   ]
  },
  {
@@ -643,7 +691,7 @@
   "name": "Down the Rabbit Hole",
   "text": "Permanent. Limit 1 per deck. Purchase at deck creation.\nAfter each scenario of a campaign, reduce the experience cost of the first 2 cards you upgrade before the next scenario by 1.\nIncrease the experience cost for you to purchase new cards by 1.",
   "tags": [
-   "{ type: TagTypeCampaign.DeckSwapBetweenGames }"
+   "{ type: TagTypeCampaign.CampaignUpgradeDiscount }"
   ]
  },
  {
@@ -841,7 +889,7 @@
   "tags": [
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 }",
    "{ type: TagTypeTestless.TestlessClue, value: 2 }",
-   "{ type: TagTypeDoom.DoomRemove }",
+   "{ type: TagTypeDoom.DoomRemove, from: \"agenda\" }",
    "{ type: TagTypeExile.ExileSelf }",
    "{ type: TagTypeCostOther.CostDiscardCard }"
   ]
@@ -966,7 +1014,7 @@
    "{ type: TagTypeTimingSkill.TimingSkillSt1DetermineSkillType, timing: TimingQualifier.When }",
    "{ type: TagTypeTestMisc.TestYouPerform }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeDamage.DamagePlus, value: 1 }",
+   "{ type: TagTypeDamage.DamagePlus, value: 1, attack: \"any\" }",
    "{ type: TagTypeSoak.SoakHealth, value: 3 }",
    "{ type: TagTypeSoak.SoakSanity, value: 3 }"
   ]
@@ -986,9 +1034,9 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderThing }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenAutoFail }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
-   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreModifier }",
+   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreModifier, replaced: true }",
    "{ type: TagTypeAoo.AooNoProvoke }",
-   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreEffect }"
+   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreEffect, replaced: true }"
   ]
  },
  {
@@ -1264,7 +1312,7 @@
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeCostFree.CostFreeDiscardSelf }",
-   "{ type: TagTypeDamage.DamagePlus, value: 1 }",
+   "{ type: TagTypeDamage.DamagePlus, value: 1, attack: \"any\" }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 }"
   ]
  },
@@ -1521,7 +1569,9 @@
   "code": "08125",
   "name": "In the Thick of It",
   "text": "Permanent. Limit 1 per deck. Purchase at deck creation.\nWhen you purchase In the Thick of It, suffer 2 total physical and/or mental trauma. Then, earn 3 experience.",
-  "tags": []
+  "tags": [
+   "{ type: TagTypeCampaign.CampaignExperience }"
+  ]
  },
  {
   "code": "08126",

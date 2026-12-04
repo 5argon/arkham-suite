@@ -25,7 +25,7 @@ if (!id) {
   process.exit(1);
 }
 
-const corpus = await loadCorpus();
+const corpus = await loadCorpus({ derived: true });
 const messages = await loadMessages();
 const { compoundTags, memberMatches } = await import("../dist/index.js");
 const text = (s: string) => s.replace(/\s*\n\s*/g, " | ");

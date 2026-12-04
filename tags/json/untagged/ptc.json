@@ -693,7 +693,9 @@
   "code": "03308",
   "name": "Charon's Obol",
   "text": "Permanent. Exceptional.\nWhen earning experience during the resolution of a scenario, if you were not defeated during that scenario, you earn 2 additional experience. If you were defeated during that scenario, you are <b>killed</b>.",
-  "tags": []
+  "tags": [
+   "{ type: TagTypeCampaign.CampaignExperience }"
+  ]
  },
  {
   "code": "03195",
@@ -854,7 +856,7 @@
   "name": "Storm of Spirits",
   "text": "<b>Fight.</b> This attack uses [willpower] instead of [combat]. If you succeed, instead of its standard damage, this attack deals 2 damage to each enemy at the attacked enemy's location <i>(any additional damage is dealt to the attacked enemy)</i>. If a [skull], [cultist], [tablet], [elder_thing], or [auto_fail] token is revealed during this attack, deal 1 damage to each investigator at the attacked enemy's location.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 2 }",
+   "{ type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 2, ownFight: true }",
    "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",

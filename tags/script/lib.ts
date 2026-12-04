@@ -38,12 +38,18 @@ export async function listPacks(): Promise<string[]> {
     .sort();
 }
 
-/** Every tagged card from the BUILT package (run `yarn build` first), stamped with its pack. */
-export async function loadCorpus(): Promise<CorpusCard[]> {
+/**
+ * Every tagged card from the BUILT package (run `yarn build` first), stamped with its pack. With
+ * `derived`, its tags include those read off its text (`src/derived.ts`), as in the exported JSON;
+ * without, they are what its pack file says.
+ */
+export async function loadCorpus({ derived = false } = {}): Promise<CorpusCard[]> {
+  const { allTagsOf } = await import("../dist/derived.js");
   const corpus: CorpusCard[] = [];
   for (const pack of await listPacks()) {
     const mod = await import(join(distDir, "tagged-cards", `${pack}.js`));
-    for (const c of mod.default as Omit<CorpusCard, "pack">[]) corpus.push({ ...c, pack });
+    for (const c of mod.default as Omit<CorpusCard, "pack">[])
+      corpus.push({ ...c, tags: derived ? (allTagsOf(c as never) as CorpusTag[]) : c.tags, pack });
   }
   return corpus;
 }

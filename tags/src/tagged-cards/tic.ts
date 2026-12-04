@@ -387,7 +387,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["wild"],
     tags: [
-      { type: TagTypeChaosTokenPool.ChaosBagCountCondition },
+      { type: TagTypeChaosTokenPool.ChaosBagCountCondition, token: "curse" },
       { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeChaosBag.ChaosBagAddCurse, value: 1 },
       { type: TagTypeCostAction.CostActionDiscardSelf },
@@ -787,7 +787,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeChaosPayoff.ChaosSymbolPayoff },
       { type: TagTypeChaosReveal.ChaosRevealTokenCurse },
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: 1 },
+      { type: TagTypeTestless.TestlessDamageYourLocation, value: 1, ownFight: true },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeUsesSelfPlace.UsesSelfPlace, useType: "charge", conditional: true },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
@@ -883,7 +883,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeChaosReveal.ChaosRevealTokenBless },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
-      { type: TagTypeChaosEffect.ChaosEffectIgnoreEffect },
+      { type: TagTypeChaosEffect.ChaosEffectIgnoreEffect, replaced: true },
       { type: TagTypeTimingSkill.TimingSkillSt4ApplyChaosEffect, timing: TimingQualifier.When },
     ],
   },
@@ -1087,7 +1087,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeTimingForced.TimingForcedWhenTakeDamage },
       { type: TagTypeTimingForced.TimingForcedWhenTakeHorror },
-      { type: TagTypeSkillTestCondition.SkillTestConditionFail },
+      { type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
       { type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: "dynamic" },
     ],
@@ -1209,6 +1209,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosSeal.ChaosSealTokenAny },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 2 },
       { type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After },
+      { type: TagTypeChaosSeal.ChaosSealTokenBless },
     ],
   },
   {
@@ -1342,7 +1343,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeChaosPayoff.ChaosSymbolPayoff },
       { type: TagTypeChaosReveal.ChaosRevealTokenCurse },
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: "dynamic" },
+      { type: TagTypeTestless.TestlessDamageYourLocation, value: "dynamic", ownFight: true },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeUsesSelfPlace.UsesSelfPlace, useType: "charge", conditional: true },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
@@ -1419,7 +1420,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "willpower"],
     tags: [
-      { type: TagTypeChaosTokenPool.ChaosBagCountCondition },
+      { type: TagTypeChaosTokenPool.ChaosBagCountCondition, token: "bless" },
       { type: TagTypeChaosBag.ChaosBagRemoveCurse, value: "dynamic" },
       { type: TagTypeGainResource.GainResourceYou, value: "dynamic" },
     ],
@@ -1437,7 +1438,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Fight },
-      { type: TagTypeDamage.DamagePlus, value: 1 },
+      { type: TagTypeDamage.DamagePlus, value: 1, attack: "any" },
       { type: TagTypeTraitSupport.TraitSupportRelic },
     ],
   },
@@ -1468,7 +1469,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "willpower", "willpower"],
     tags: [
-      { type: TagTypeChaosTokenPool.ChaosBagCountCondition },
+      { type: TagTypeChaosTokenPool.ChaosBagCountCondition, token: "curse" },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeCostDiscount.CostDiscountSelf, amount: "dynamic" },
       { type: TagTypeStatsModBoostLasting.StatsModBoostLastingAny, value: 3 },
@@ -1651,7 +1652,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeChaosTokenPool.ChaosSpendSealed },
       { type: TagTypeChaosBag.ChaosBagRemoveBless, value: 10 },
-      { type: TagTypeDoom.DoomRemove },
+      { type: TagTypeDoom.DoomRemove, from: "any-card" },
     ],
   },
   {
@@ -1681,7 +1682,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingGame.TimingGameDrawOpeningHands },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
-      { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
+      { type: TagTypeDeckDraw.DeckDrawAttached, value: 1 },
     ],
   },
   {

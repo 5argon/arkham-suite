@@ -2,6 +2,13 @@
 // Do not edit manually - run 'yarn sync-unions' to regenerate
 
 import type {
+  TagAbilityAction,
+  TagAbilityForced,
+  TagAbilityFree,
+  TagAbilityReaction,
+} from "./tags/ability/index.js";
+
+import type {
   TagActionActivateFromHand,
   TagActionActivateIgnoringCost,
   TagActionAdditional,
@@ -19,6 +26,7 @@ import type {
 } from "./tags/action/index.js";
 
 import type {
+  TagAooIgnore,
   TagAooNoProvoke,
 } from "./tags/aoo/index.js";
 
@@ -49,6 +57,10 @@ import type {
 } from "./tags/buff/index.js";
 
 import type {
+  TagCampaignExperience,
+  TagCampaignPurchaseDiscount,
+  TagCampaignUpgradeDiscount,
+  TagCampaignUpgradeSheet,
   TagDeckSwapBetweenGames,
 } from "./tags/campaign/index.js";
 
@@ -57,12 +69,14 @@ import type {
   TagCancelChaos,
   TagCancelDamage,
   TagCancelDiscardFromHand,
+  TagCancelDoom,
   TagCancelEncounterDraw,
   TagCancelEncounterEffect,
   TagCancelFailedTestEffects,
   TagCancelHorror,
   TagCancelLoseAction,
   TagCancelLoseResource,
+  TagCancelOwnEffect,
   TagCancelRevelation,
   TagCancelUseInstead,
   TagCancelWeaknessDraw,
@@ -143,6 +157,7 @@ import type {
   TagConditionClueHeld,
   TagConditionCopies,
   TagConditionEngagedAlone,
+  TagConditionFailedTests,
   TagConditionHandSize,
   TagConditionResource,
   TagConditionSanity,
@@ -212,6 +227,7 @@ import type {
   TagDeckDiscardCardRandom,
   TagDeckDiscardDeck,
   TagDeckDiscardEncounter,
+  TagDeckDrawAttached,
   TagDeckDrawEncounter,
   TagDeckDrawFillHand,
   TagDeckDrawInvestigator,
@@ -219,8 +235,10 @@ import type {
   TagDeckLookBottom,
   TagDeckLookEncounter,
   TagDeckLookInvestigator,
+  TagDeckLookTake,
   TagDeckLookYou,
   TagDeckRestriction,
+  TagDeckRevealEncounter,
   TagDeckSearchDiscard,
   TagDeckSearchEncounter,
   TagDeckSearchInvestigator,
@@ -252,6 +270,15 @@ import type {
   TagDoomPreventAdvance,
   TagDoomRemove,
 } from "./tags/doom/index.js";
+
+import type {
+  TagDreamCondition,
+  TagDreamFlipAsset,
+  TagDreamMove,
+  TagDreamPlace,
+  TagDreamPlay,
+  TagDreamRemove,
+} from "./tags/dream/index.js";
 
 import type {
   TagDurationEnemyPhase,
@@ -332,6 +359,16 @@ import type {
   TagHealHorrorSelf,
   TagHealHorrorYou,
 } from "./tags/heal/index.js";
+
+import type {
+  TagKeywordDreaming,
+  TagKeywordExceptional,
+  TagKeywordFast,
+  TagKeywordMyriad,
+  TagKeywordPermanent,
+  TagKeywordResearched,
+  TagKeywordStarting,
+} from "./tags/keyword/index.js";
 
 import type {
   TagLimitInPlay,
@@ -579,6 +616,7 @@ import type {
   TagTraitSupportSupply,
   TagTraitSupportTactic,
   TagTraitSupportTalent,
+  TagTraitSupportTarot,
   TagTraitSupportTome,
   TagTraitSupportTool,
   TagTraitSupportTrick,
@@ -619,8 +657,13 @@ import type {
  * Union type of all possible tag instances.
  */
 export type Tag =
+  // Ability tags
+  TagAbilityAction
+  | TagAbilityForced
+  | TagAbilityFree
+  | TagAbilityReaction
   // Action tags
-  TagActionActivateFromHand
+  | TagActionActivateFromHand
   | TagActionActivateIgnoringCost
   | TagActionAdditional
   | TagActionAdditionalAttack
@@ -635,6 +678,7 @@ export type Tag =
   | TagActionLoseAction
   | TagActionTakeImmediate
   // Aoo tags
+  | TagAooIgnore
   | TagAooNoProvoke
   // Attach tags
   | TagAttachAsset
@@ -655,18 +699,24 @@ export type Tag =
   | TagBuffInvestigatorHealth
   | TagBuffInvestigatorSanity
   // Campaign tags
+  | TagCampaignExperience
+  | TagCampaignPurchaseDiscount
+  | TagCampaignUpgradeDiscount
+  | TagCampaignUpgradeSheet
   | TagDeckSwapBetweenGames
   // Cancel tags
   | TagCancelAttack
   | TagCancelChaos
   | TagCancelDamage
   | TagCancelDiscardFromHand
+  | TagCancelDoom
   | TagCancelEncounterDraw
   | TagCancelEncounterEffect
   | TagCancelFailedTestEffects
   | TagCancelHorror
   | TagCancelLoseAction
   | TagCancelLoseResource
+  | TagCancelOwnEffect
   | TagCancelRevelation
   | TagCancelUseInstead
   | TagCancelWeaknessDraw
@@ -739,6 +789,7 @@ export type Tag =
   | TagConditionClueHeld
   | TagConditionCopies
   | TagConditionEngagedAlone
+  | TagConditionFailedTests
   | TagConditionHandSize
   | TagConditionResource
   | TagConditionSanity
@@ -798,6 +849,7 @@ export type Tag =
   | TagDeckDiscardCardRandom
   | TagDeckDiscardDeck
   | TagDeckDiscardEncounter
+  | TagDeckDrawAttached
   | TagDeckDrawEncounter
   | TagDeckDrawFillHand
   | TagDeckDrawInvestigator
@@ -805,8 +857,10 @@ export type Tag =
   | TagDeckLookBottom
   | TagDeckLookEncounter
   | TagDeckLookInvestigator
+  | TagDeckLookTake
   | TagDeckLookYou
   | TagDeckRestriction
+  | TagDeckRevealEncounter
   | TagDeckSearchDiscard
   | TagDeckSearchEncounter
   | TagDeckSearchInvestigator
@@ -829,6 +883,13 @@ export type Tag =
   | TagDoomMove
   | TagDoomPreventAdvance
   | TagDoomRemove
+  // Dream tags
+  | TagDreamCondition
+  | TagDreamFlipAsset
+  | TagDreamMove
+  | TagDreamPlace
+  | TagDreamPlay
+  | TagDreamRemove
   // Duration tags
   | TagDurationEnemyPhase
   | TagDurationNext
@@ -895,6 +956,14 @@ export type Tag =
   | TagHealHorrorInvestigator
   | TagHealHorrorSelf
   | TagHealHorrorYou
+  // Keyword tags
+  | TagKeywordDreaming
+  | TagKeywordExceptional
+  | TagKeywordFast
+  | TagKeywordMyriad
+  | TagKeywordPermanent
+  | TagKeywordResearched
+  | TagKeywordStarting
   // Limit tags
   | TagLimitInPlay
   // Location tags
@@ -1101,6 +1170,7 @@ export type Tag =
   | TagTraitSupportSupply
   | TagTraitSupportTactic
   | TagTraitSupportTalent
+  | TagTraitSupportTarot
   | TagTraitSupportTome
   | TagTraitSupportTool
   | TagTraitSupportTrick

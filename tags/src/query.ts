@@ -14,13 +14,13 @@ export function memberType(m: TagType | CompoundTagMember): TagType {
   return typeof m === "string" ? m : m.type;
 }
 
-/** Whether a card's tag satisfies a compound member (type match + `where` args match). */
+/** Whether a card's tag satisfies a compound member (type, `where` and `unless`). */
 export function memberMatches(m: TagType | CompoundTagMember, tag: Tag): boolean {
   if (typeof m === "string") return tag.type === m;
   if (tag.type !== m.type) return false;
-  if (!m.where) return true;
   const fields = tag as unknown as Record<string, unknown>;
-  return Object.entries(m.where).every(([k, v]) => fields[k] === v);
+  const all = (args: Record<string, unknown>) => Object.entries(args).every(([k, v]) => fields[k] === v);
+  return all(m.where ?? {}) && !(m.unless && all(m.unless));
 }
 
 /** Whether a single tag is one of a compound's members (honoring the member's `where`). */

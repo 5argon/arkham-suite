@@ -409,7 +409,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat"],
     tags: [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
-      { type: TagTypeDamage.DamagePlus, value: 1 },
+      { type: TagTypeDamage.DamagePlus, value: 1, attack: "any" },
     ],
   },
   {
@@ -1116,7 +1116,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
       { type: TagTypeCostAction.CostActionSpendCharge },
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: 1 },
+      { type: TagTypeTestless.TestlessDamageYourLocation, value: 1, ownFight: true },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeChaosReveal.ChaosRevealTokenSkull },
       { type: TagTypeChaosDownside.ChaosDownsideDamage, value: 1 },

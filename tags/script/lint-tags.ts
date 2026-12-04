@@ -28,7 +28,7 @@ const argv = process.argv.slice(2);
 const snapshot = argv.includes("--snapshot");
 const onlyPack = flagValue(argv, "--pack");
 
-const corpus = await loadCorpus();
+const corpus = await loadCorpus({ derived: true });
 const { resolveCompounds } = await import("../dist/index.js");
 
 // ---------- compound snapshot mode ----------

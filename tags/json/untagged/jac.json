@@ -263,7 +263,7 @@
   "name": "Eldritch Inspiration",
   "text": "Fast. Play when you would resolve an effect on a [mystic] card that triggers \"when,\" \"if,\" or \"after\" a chaos token is revealed.\nEither cancel that effect, or resolve it an additional time.",
   "tags": [
-   "{ type: TagTypeCancel.CancelChaos }",
+   "{ type: TagTypeCancel.CancelOwnEffect }",
    "{ type: TagTypeChaosEffect.ChaosEffectResolveAdditional }"
   ]
  },

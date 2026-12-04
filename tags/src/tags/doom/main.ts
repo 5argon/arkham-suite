@@ -25,8 +25,15 @@ export interface TagDoomCheck extends TagDoomBase {
   type: TagTypeDoom.DoomCheck;
 }
 
+/**
+ * Takes doom off. `from` says WHERE: "own-card" is the cleanup side of the Marie/Amina archetype (the
+ * Ceremonial Sickle's own doom, Moonlight Ritual), "enemy" an enemy's (Vamp), "agenda" the current
+ * agenda's (Burn After Reading), "any-card" whichever card in play (Hallow), "scenario-card" doom just
+ * placed on a scenario card (Fortune or Fate).
+ */
 export interface TagDoomRemove extends TagDoomBase {
   type: TagTypeDoom.DoomRemove;
+  from: "own-card" | "enemy" | "agenda" | "any-card" | "scenario-card";
 }
 
 /**

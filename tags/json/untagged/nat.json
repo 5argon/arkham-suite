@@ -205,7 +205,7 @@
   "text": "If this skill test is successful during an attack, that attack deals +1 damage.",
   "tags": [
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
-   "{ type: TagTypeDamage.DamagePlus, value: 1 }"
+   "{ type: TagTypeDamage.DamagePlus, value: 1, attack: \"any\" }"
   ]
  },
  {

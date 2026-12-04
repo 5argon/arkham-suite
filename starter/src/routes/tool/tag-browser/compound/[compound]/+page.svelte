@@ -9,7 +9,7 @@
 	import { compoundTagDescription, compoundTagName } from '@5argon/arkham-tags';
 	import * as m from '$lib/paraglide/messages.js';
 	import { getAllCards } from '$lib/card-data';
-	import { tagHref, tagRepo, toCardItems, whereArgPairs } from '$lib/tag-browser';
+	import { memberArgPairs, tagHref, tagRepo, toCardItems } from '$lib/tag-browser';
 	import TagCardResults from '../../TagCardResults.svelte';
 	import TagErrorReport from '../../TagErrorReport.svelte';
 
@@ -32,10 +32,10 @@
 <MarginFull>
 	<SectionSeparator title={m.tool_tag_browser_members()} inner />
 	<div class="mt-2 mb-4 flex flex-wrap gap-2">
-		{#each members as member (member.type + JSON.stringify(member.where ?? {}))}
+		{#each members as member (member.type + JSON.stringify([member.where, member.unless]))}
 			<CardTagChip
 				label={member.label}
-				args={whereArgPairs(member.where)}
+				args={memberArgPairs(member)}
 				count={member.count}
 				icon={FaIconType.Tag}
 				onClick={tagHref(member.type, member.where)}

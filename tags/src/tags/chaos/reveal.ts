@@ -49,10 +49,18 @@ export interface TagChaosRevealTokenTablet extends TagChaosRevealBase {
   type: TagTypeChaosReveal.ChaosRevealTokenTablet;
 }
 
+/**
+ * Reveal MORE tokens than the skill test asks for (Grotesque Statue, "Eat lead!", Katarina Sojka).
+ * Replacing the revealed token with another is chaos-reveal-another-instead.
+ */
 export interface TagChaosRevealMore extends TagChaosRevealBase {
   type: TagTypeChaosReveal.ChaosRevealMore;
 }
 
+/**
+ * The card ITSELF asks to reveal tokens, with no skill test revealing them (Voice of Ra, Rod of
+ * Carnamagos, Hypnotic Gaze). Jacqueline Fine works on these as well as on a test's.
+ */
 export interface TagChaosRevealManual extends TagChaosRevealBase {
   type: TagTypeChaosReveal.ChaosRevealManual;
 }

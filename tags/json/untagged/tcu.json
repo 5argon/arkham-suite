@@ -62,7 +62,7 @@
    "{ type: TagTypeActionAdditional.ActionAdditional, value: 1 }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }",
    "{ type: TagTypeDoom.DoomAdd, target: \"own-card\" }",
-   "{ type: TagTypeDoom.DoomRemove }"
+   "{ type: TagTypeDoom.DoomRemove, from: \"own-card\" }"
   ]
  },
  {
@@ -342,11 +342,11 @@
   "text": "Fast. Play when an encounter card or an enemy attack would cause you to do one of the following (choose one): Discard cards from hand, lose resources, lose actions, take damage, or take horror.\nYou ignore that aspect of the effect. <i>(Each other aspect resolves normally.)</i>",
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitWildIcon }",
-   "{ type: TagTypeCancel.CancelDiscardFromHand }",
-   "{ type: TagTypeCancel.CancelLoseResource }",
-   "{ type: TagTypeCancel.CancelLoseAction }",
-   "{ type: TagTypeCancel.CancelDamage }",
-   "{ type: TagTypeCancel.CancelHorror }",
+   "{ type: TagTypeCancel.CancelDiscardFromHand, ignore: true }",
+   "{ type: TagTypeCancel.CancelLoseResource, ignore: true }",
+   "{ type: TagTypeCancel.CancelLoseAction, ignore: true }",
+   "{ type: TagTypeCancel.CancelDamage, ignore: true }",
+   "{ type: TagTypeCancel.CancelHorror, ignore: true }",
    "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
    "{ type: TagTypeTimingForced.TimingForcedWhenTakeHorror }"
   ]
@@ -361,7 +361,7 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenTablet }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderThing }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenAutoFail }",
-   "{ type: TagTypeCancel.CancelChaos }",
+   "{ type: TagTypeCancel.CancelOwnEffect }",
    "{ type: TagTypeChaosEffect.ChaosEffectResolveAdditional }"
   ]
  },
@@ -549,8 +549,6 @@
   "name": "Scroll of Secrets",
   "text": "Uses (3 secrets).\n[action] Exhaust Scroll of Secrets and spend 1 secret: Look at the bottom card of any investigator's deck or the encounter deck. Then, either discard that card, add it to its owner's hand, place it on the bottom of its deck, or place it on the top of its deck.",
   "tags": [
-   "{ type: TagTypeDeckSearch.DeckSearchInvestigator, range: { type: \"bottom\", cards: 1 } }",
-   "{ type: TagTypeDeckSearch.DeckSearchYou, range: { type: \"bottom\", cards: 1 } }",
    "{ type: TagTypeDeckDiscard.DeckDiscardEncounter }",
    "{ type: TagTypeDeckDiscard.DeckDiscardDeck }",
    "{ type: TagTypeUsesStarting.UsesStartingSecret, value: 3 }",
@@ -559,7 +557,8 @@
    "{ type: TagTypeDeckLook.DeckLookYou, value: 1, reorder: true }",
    "{ type: TagTypeDeckLook.DeckLookInvestigator, value: 1, reorder: true }",
    "{ type: TagTypeDeckLook.DeckLookEncounter, value: 1, reorder: true }",
-   "{ type: TagTypeDeckLook.DeckLookBottom }"
+   "{ type: TagTypeDeckLook.DeckLookBottom }",
+   "{ type: TagTypeDeckLook.DeckLookTake }"
   ]
  },
  {
@@ -761,7 +760,7 @@
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: \"dynamic\" }",
-   "{ type: TagTypeDamage.DamageRedirectOwnAttack }",
+   "{ type: TagTypeDamage.DamageRedirectOwnAttack, ownFight: true }",
    "{ type: TagTypeEnemyValue.EnemyValueFight }"
   ]
  },
@@ -779,8 +778,7 @@
    "{ type: TagTypeDeckLook.DeckLookBottom }",
    "{ type: TagTypeDeckDiscard.DeckDiscardDeck }",
    "{ type: TagTypeDeckDiscard.DeckDiscardEncounter }",
-   "{ type: TagTypeDeckSearch.DeckSearchYou, range: { type: \"bottom\", cards: 3 } }",
-   "{ type: TagTypeDeckSearch.DeckSearchInvestigator, range: { type: \"bottom\", cards: 3 } }"
+   "{ type: TagTypeDeckLook.DeckLookTake }"
   ]
  },
  {
@@ -788,8 +786,6 @@
   "name": "Scroll of Secrets",
   "text": "Uses (4 secrets).\n[action] Exhaust Scroll of Secrets and spend 1 secret: Look at the top or bottom card of any investigator's deck or the encounter deck. Then, either discard that card, add it to its owner's hand, place it on the bottom of its deck, or place it on top of its deck.",
   "tags": [
-   "{ type: TagTypeDeckSearch.DeckSearchYou, range: { type: \"top\", cards: 1 } }",
-   "{ type: TagTypeDeckSearch.DeckSearchInvestigator, range: { type: \"top\", cards: 1 } }",
    "{ type: TagTypeUsesStarting.UsesStartingSecret, value: 4 }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeCostAction.CostActionSpendSecret }",
@@ -798,7 +794,8 @@
    "{ type: TagTypeDeckLook.DeckLookEncounter, value: 1, reorder: true }",
    "{ type: TagTypeDeckLook.DeckLookBottom }",
    "{ type: TagTypeDeckDiscard.DeckDiscardDeck }",
-   "{ type: TagTypeDeckDiscard.DeckDiscardEncounter }"
+   "{ type: TagTypeDeckDiscard.DeckDiscardEncounter }",
+   "{ type: TagTypeDeckLook.DeckLookTake }"
   ]
  },
  {
@@ -1023,9 +1020,10 @@
   "name": "Fortune or Fate",
   "text": "Fast. Play when doom would be placed on any scenario card.\nMax 1 per game.\nCancel 1 doom just placed on that card. Exile Fortune or Fate.",
   "tags": [
-   "{ type: TagTypeDoom.DoomRemove }",
+   "{ type: TagTypeDoom.DoomRemove, from: \"scenario-card\" }",
    "{ type: TagTypeExile.ExileSelf }",
-   "{ type: TagTypeDoom.DoomPreventAdvance }"
+   "{ type: TagTypeDoom.DoomPreventAdvance }",
+   "{ type: TagTypeCancel.CancelDoom }"
   ]
  },
  {
@@ -1039,7 +1037,7 @@
    "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 2 }",
+   "{ type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 2, ownFight: true }",
    "{ type: TagTypeDamage.DamageToInvestigator, value: 2 }"
   ]
  },
@@ -1122,11 +1120,11 @@
   "tags": [
    "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
    "{ type: TagTypeTimingForced.TimingForcedWhenTakeHorror }",
-   "{ type: TagTypeCancel.CancelDiscardFromHand }",
-   "{ type: TagTypeCancel.CancelLoseResource }",
-   "{ type: TagTypeCancel.CancelLoseAction }",
-   "{ type: TagTypeCancel.CancelDamage }",
-   "{ type: TagTypeCancel.CancelHorror }",
+   "{ type: TagTypeCancel.CancelDiscardFromHand, ignore: true }",
+   "{ type: TagTypeCancel.CancelLoseResource, ignore: true }",
+   "{ type: TagTypeCancel.CancelLoseAction, ignore: true }",
+   "{ type: TagTypeCancel.CancelDamage, ignore: true }",
+   "{ type: TagTypeCancel.CancelHorror, ignore: true }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: \"dynamic\" }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }",
    "{ type: TagTypeActionAdditional.ActionAdditional }",
@@ -1168,7 +1166,8 @@
    "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }",
    "{ type: TagTypeTimingAfter.TimingAfterEntersPlay }",
    "{ type: TagTypeDeckSearch.DeckSearchYou, range: \"all\" }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromDeck }"
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromDeck }",
+   "{ type: TagTypeTraitSupport.TraitSupportTarot }"
   ]
  },
  {

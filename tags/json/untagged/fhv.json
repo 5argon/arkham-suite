@@ -117,7 +117,7 @@
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeActionBold.ActionBoldParley }",
    "{ type: TagTypeLocationMove.LocationMoveEnemyDisplace }",
-   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail }",
+   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelf }",
    "{ type: TagTypeRemote.RemoteInvestigate }"
   ]
@@ -139,7 +139,7 @@
    "{ type: TagTypeChaosBag.ChaosBagRemoveBless, value: 2 }",
    "{ type: TagTypeChaosBag.ChaosBagRemoveCurse, value: 2 }",
    "{ type: TagTypeActionAdditional.ActionAdditional, value: 1 }",
-   "{ type: TagTypeChaosTokenPool.ChaosBagCountCondition }"
+   "{ type: TagTypeChaosTokenPool.ChaosBagCountCondition, token: \"both\" }"
   ]
  },
  {
@@ -150,7 +150,7 @@
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.Before }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeChaosTokenPool.ChaosBagCountCondition }",
+   "{ type: TagTypeChaosTokenPool.ChaosBagCountCondition, token: \"both\" }",
    "{ type: TagTypeChaosReveal.ChaosRevealAnotherInstead }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }"
   ]
@@ -237,10 +237,10 @@
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeCostFree.CostFreeSpendCharge }",
-   "{ type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: \"Alert\" }",
-   "{ type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: \"Aloof\" }",
-   "{ type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: \"Elusive\" }",
-   "{ type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: \"Retaliate\" }",
+   "{ type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: \"Alert\", loses: true }",
+   "{ type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: \"Aloof\", loses: true }",
+   "{ type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: \"Elusive\", loses: true }",
+   "{ type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: \"Retaliate\", loses: true }",
    "{ type: TagTypeDuration.DurationUntilEndRound }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenBless }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
@@ -362,7 +362,7 @@
    "{ type: TagTypeCommit.CommitDuringAttack }",
    "{ type: TagTypeTraitSupport.TraitSupportMelee }",
    "{ type: TagTypeTraitSupport.TraitSupportRanged }",
-   "{ type: TagTypeDamage.DamagePlus, value: 1 }",
+   "{ type: TagTypeDamage.DamagePlus, value: 1, attack: \"any\" }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
    "{ type: TagTypeCancel.CancelChaos }",
    "{ type: TagTypeChaosReveal.ChaosRevealAnotherInstead }",
@@ -655,7 +655,7 @@
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, amount: 2 }",
    "{ type: TagTypeHeal.HealHorrorYou, value: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueMarginAdjust }"
+   "{ type: TagTypeSkillValue.SkillValueMarginAdjust, on: \"success\" }"
   ]
  },
  {
@@ -778,7 +778,7 @@
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeActionBold.ActionBoldParley }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }",
-   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail }",
+   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true }",
    "{ type: TagTypeBonded.BondedFetch }",
    "{ type: TagTypeSoak.SoakHealth, value: 2 }",
    "{ type: TagTypeTestInitiate.TestInitiateAgility, difficulty: \"dynamic\" }",
@@ -834,7 +834,7 @@
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
    "{ type: TagTypeUsesAccumulate.UsesAccumulate, tokenName: \"generic\" }",
-   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail }",
+   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelf }"
   ]
  },
@@ -894,7 +894,7 @@
    "{ type: TagTypeTestInitiate.TestInitiateAgility, difficulty: 0 }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByDynamic }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }",
-   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail }"
+   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true }"
   ]
  },
  {
@@ -937,7 +937,7 @@
    "{ type: TagTypeTestInitiate.TestInitiateCombat, difficulty: 3 }",
    "{ type: TagTypeTestInitiate.TestInitiateAgility, difficulty: 3 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
-   "{ type: TagTypeDoom.DoomRemove }",
+   "{ type: TagTypeDoom.DoomRemove, from: \"enemy\" }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
    "{ type: TagTypeAuto.AutoEvade }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
@@ -1008,7 +1008,8 @@
    "{ type: TagTypeTimingAfter.TimingAfterEngageEnemy }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeDeckSearch.DeckSearchYou, range: { type: \"top\", cards: 9 } }",
-   "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }"
+   "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
+   "{ type: TagTypeDeckDraw.DeckDrawAttached, value: 1 }"
   ]
  },
  {
@@ -1036,7 +1037,7 @@
    "{ type: TagTypeTestInitiate.TestInitiateAgility, difficulty: 2 }",
    "{ type: TagTypeTestInitiate.TestInitiateCombat, difficulty: 2 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
-   "{ type: TagTypeDoom.DoomRemove }",
+   "{ type: TagTypeDoom.DoomRemove, from: \"enemy\" }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
    "{ type: TagTypeAuto.AutoEvade }",
    "{ type: TagTypeLocationMove.LocationMoveEnemyDisplace }",
@@ -1056,7 +1057,7 @@
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 1 }",
-   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail }",
+   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true }",
    "{ type: TagTypePlayArea.PlayAreaToHand }",
    "{ type: TagTypeUsesAccumulate.UsesAccumulate, tokenName: \"generic\" }"
   ]
@@ -1192,7 +1193,7 @@
   "text": "As an additional cost to play Antediluvian Hymn, spend an action.\nReveal the top 5 cards of the encounter deck. For each card revealed, you may add 1 [curse] token to the chaos bag to place that card on the bottom of the encounter deck. Return the rest to the top of the encounter deck in any order.",
   "tags": [
    "{ type: TagTypeCostOther.CostPlaySpendAction }",
-   "{ type: TagTypeDeckLook.DeckLookEncounter, value: 5, reorder: true }",
+   "{ type: TagTypeDeckLook.DeckRevealEncounter, value: 5 }",
    "{ type: TagTypeChaosBag.ChaosBagAddCurse, value: \"dynamic\" }",
    "{ type: TagTypeDeckLook.DeckLookBottom }"
   ]
@@ -1218,7 +1219,7 @@
   "tags": [
    "{ type: TagTypeChaosBag.ChaosBagAddCurse, value: 3 }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenCurse }",
-   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreModifier }"
+   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreModifier, replaced: true }"
   ]
  },
  {
@@ -1350,7 +1351,7 @@
   "name": "The Key of Solomon",
   "text": "[fast] If there are more [bless] than [curse] tokens in the chaos bag, remove 1 [bless] token from the chaos bag and exhaust The Key of Solomon: Heal up to 2 damage and/or horror from an investigator or [[Ally]] asset at your location.\n[fast] If there are more [curse] than [bless] tokens in the chaos bag, remove 1 [curse] token from the chaos bag and exhaust The Key of Solomon: Gain 2 resources.",
   "tags": [
-   "{ type: TagTypeChaosTokenPool.ChaosBagCountCondition }",
+   "{ type: TagTypeChaosTokenPool.ChaosBagCountCondition, token: \"both\" }",
    "{ type: TagTypeChaosBag.ChaosBagRemoveBless, value: 1 }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeHeal.HealDamageInvestigator, value: 2 }",
@@ -1428,7 +1429,7 @@
   "text": "While Pelt Shipment is in your hand, your maximum hand size is reduced by 3.\n[reaction] When the game ends or you resign, if Pelt Shipment is in your hand: Reduce the experience cost of the next new card you purchase before the next scenario by 1.",
   "tags": [
    "{ type: TagTypeHandSize.HandSizeMaxDecrease, value: 3 }",
-   "{ type: TagTypeCampaign.DeckSwapBetweenGames }",
+   "{ type: TagTypeCampaign.CampaignPurchaseDiscount }",
    "{ type: TagTypeTimingGame.TimingGameEnds }"
   ]
  },
@@ -1596,7 +1597,8 @@
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }",
    "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }",
    "{ type: TagTypeSoak.SoakHealth, value: 2 }",
-   "{ type: TagTypeSoak.SoakSanity, value: 2 }"
+   "{ type: TagTypeSoak.SoakSanity, value: 2 }",
+   "{ type: TagTypeDeckDraw.DeckDrawAttached, value: \"dynamic\" }"
   ]
  },
  {

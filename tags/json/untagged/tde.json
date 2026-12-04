@@ -565,7 +565,8 @@
   "tags": [
    "{ type: TagTypeVictory.VictoryDisplaySelf }",
    "{ type: TagTypeActionLose.ActionEndTurn }",
-   "{ type: TagTypeEnemyValue.EnemyValueHealth }"
+   "{ type: TagTypeEnemyValue.EnemyValueHealth }",
+   "{ type: TagTypeCampaign.CampaignExperience }"
   ]
  },
  {
@@ -635,7 +636,7 @@
    "{ type: TagTypeCommit.CommitMax, value: 1 }",
    "{ type: TagTypeSkillCommit.SkillCommitGainIcon }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
-   "{ type: TagTypeDamage.DamagePlus, value: 2 }"
+   "{ type: TagTypeDamage.DamagePlus, value: 2, attack: \"any\" }"
   ]
  },
  {
@@ -871,7 +872,7 @@
   "text": "Myriad. Limit 1 Empower Self <i>(Stamina)</i> per deck.\nUp to 3 Empower Self cards take up a single arcane slot.\nAnytime a card effect requires you to use [willpower] instead of [combat], you may ignore that aspect of the effect.\n[fast] Exhaust Empower Self: You get +2 [combat] for this test.",
   "tags": [
    "{ type: TagTypeSlotShare.SlotShare, copies: 3 }",
-   "{ type: TagTypeCancel.CancelUseInstead, stat: SkillType.Combat }",
+   "{ type: TagTypeCancel.CancelUseInstead, stat: SkillType.Combat, ignore: true }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2 }"
   ]
@@ -882,7 +883,7 @@
   "text": "Myriad. Limit 1 Empower Self <i>(Alacrity)</i> per deck.\nUp to 3 Empower Self cards take up a single arcane slot.\nAnytime a card effect requires you to use [willpower] instead of [agility], you may ignore that aspect of the effect.\n[fast] Exhaust Empower Self: You get +2 [agility] for this test.",
   "tags": [
    "{ type: TagTypeSlotShare.SlotShare, copies: 3 }",
-   "{ type: TagTypeCancel.CancelUseInstead, stat: SkillType.Agility }",
+   "{ type: TagTypeCancel.CancelUseInstead, stat: SkillType.Agility, ignore: true }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: 2 }"
   ]
@@ -893,7 +894,7 @@
   "text": "Myriad. Limit 1 Empower Self <i>(Acuity)</i> per deck.\nUp to 3 Empower Self cards take up a single arcane slot.\nAnytime a card effect requires you to use [willpower] instead of [intellect], you may ignore that aspect of the effect.\n[fast] Exhaust Empower Self: You get +2 [intellect] for this test.",
   "tags": [
    "{ type: TagTypeSlotShare.SlotShare, copies: 3 }",
-   "{ type: TagTypeCancel.CancelUseInstead, stat: SkillType.Intellect }",
+   "{ type: TagTypeCancel.CancelUseInstead, stat: SkillType.Intellect, ignore: true }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 2 }"
   ]
@@ -1068,8 +1069,8 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenTablet }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderThing }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderSign }",
-   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreEffect }",
-   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreModifier }",
+   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreEffect, replaced: true }",
+   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreModifier, replaced: true }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }",
    "{ type: TagTypeHeal.HealDamageSelf, value: \"dynamic\" }",
    "{ type: TagTypeHeal.HealHorrorSelf, value: \"dynamic\" }",
@@ -1167,7 +1168,7 @@
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: \"dynamic\" }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
-   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail }",
+   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }"
   ]
  },

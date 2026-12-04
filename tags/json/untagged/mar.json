@@ -85,7 +85,8 @@
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeCancel.CancelChaos }",
    "{ type: TagTypeChaosReveal.ChaosRevealMore }",
-   "{ type: TagTypeChaosReveal.ChaosRevealAnotherInstead }"
+   "{ type: TagTypeChaosReveal.ChaosRevealAnotherInstead }",
+   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreEffect }"
   ]
  },
  {
@@ -298,7 +299,7 @@
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
-   "{ type: TagTypeDoom.DoomRemove }",
+   "{ type: TagTypeDoom.DoomRemove, from: \"own-card\" }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenSkull }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderThing }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
@@ -424,7 +425,7 @@
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: 3, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 1 }",
+   "{ type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 1, ownFight: true }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeBuffCannot.CannotAttackYou }",
    "{ type: TagTypeDuration.DurationUntilEndRound }"

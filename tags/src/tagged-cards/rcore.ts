@@ -280,7 +280,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat"],
     tags: [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
-      { type: TagTypeDamage.DamagePlus, value: 1 },
+      { type: TagTypeDamage.DamagePlus, value: 1, attack: "any" },
     ],
   },
   {
@@ -423,7 +423,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTestInitiate.TestInitiateIntellect, difficulty: 2 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeHeal.HealDamageInvestigator, value: 1 },
-      { type: TagTypeSkillTestCondition.SkillTestConditionFail },
+      { type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true },
       { type: TagTypeDamage.DamageToInvestigator, value: 1 },
     ],
   },

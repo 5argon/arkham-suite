@@ -136,14 +136,17 @@
    "{ type: TagTypeSlotAdditional.SlotAdditionalTarot }",
    "{ type: TagTypeSkillCommit.SkillCommitGainIcon }",
    "{ type: TagTypeTimingGame.TimingGameBegins }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }"
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }",
+   "{ type: TagTypeTraitSupport.TraitSupportTarot }"
   ]
  },
  {
   "code": "54013",
   "name": "Observed",
   "text": "Permanent. Limit 1 per investigator.\nBefore setting up each game, draw 3 random cards from the tarot deck and choose 1. Place the chosen card in front of you, in the upright position. Each other investigator ignores its effects. Shuffle the rest back into the tarot deck.",
-  "tags": []
+  "tags": [
+   "{ type: TagTypeTraitSupport.TraitSupportTarot }"
+  ]
  },
  {
   "code": "54014",

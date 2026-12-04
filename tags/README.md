@@ -6,7 +6,7 @@ This is similar to "heal damage" and "heal horror" already in use in arkhamdb ca
 
 ## Compound Tags
 
-One compound tag is a predetermined collection of tags. One tag can participate in multiple compound tags. This system allows tagging only the most specific case available and don't have to think about any broader ones, they joins the broader group automatically.
+One compound tag is a predetermined collection of tags. One tag can participate in multiple compound tags. This system allows tagging only the most specific case available and don't have to think about any broader ones, they joins the broader group automatically. A member can ask for arguments (`where`) or leave some out (`unless`): "Fail forward" takes `skill-test-condition-fail` unless it is a penalty.
 
 For example, a card that trigger things on a certain symbols, and a card that seal symbol tokens, are both considered related to a compound tag of cards "playing" with symbols.
 
@@ -18,7 +18,22 @@ Additionally for each tag, search all compound tags that use it. For each compou
 
 ## Format
 
-The **TypeScript objects are the source of truth** — the design lives in the type definitions so it is hard to make mistakes (a wrong `type` or a missing argument fails to compile). Consumers read the JSON export: `yarn build` produces `json/export/` (`cards.json` — every card with its base tags and `c-`-prefixed compound archetypes merged into one `tags` list, plus `compound-tags.json` and a `tags.json` vocabulary). `hydrate()` and `createRepository()` from the package turn `cards.json` into typed, queryable cards.
+The **TypeScript objects are the source of truth** — the design lives in the type definitions so it is hard to make mistakes (a wrong `type` or a missing argument fails to compile).
+
+### The JSON consumers ship
+
+A consumer uses the tags the way it uses the card database: as plain JSON it ships with itself, with none of this package's code. `yarn release` builds, lints, checks the acceptance lists and compiles `json/release/`, which is committed:
+
+- `card-tags.json` — card code → its tag ids, for every printing: `{"01031":["c-deck-search","cost-action-exhaust-self",…],…}`. The list has the tags written by hand, the ones read off the text (`ability-action`, `keyword-fast`, … see `src/derived.ts`) and the compounds they add up to (`c-*`). A consumer asks whether a card has an id and needs neither the card's text nor the tag definitions.
+- `tags.json` — what the ids mean, for showing or searching them: every group, tag and compound with its English name and description, a tag's group, and a compound's members.
+
+It also copies `card-tags.json` into arkham.life's `src/lib/data`, beside its `cards.json`. After tagging new cards, `yarn release` is all it takes for a consumer's lists to include them. `yarn check-release` fails when a committed file is out of date.
+
+`yarn build` also writes `json/export/` (not committed): `cards.json` has every card with its tags **and their arguments**, plus `compound-tags.json` and a `tags.json` vocabulary. `hydrate()` and `createRepository()` from the package turn that `cards.json` into typed, queryable cards, which is what the Tag Browser does.
+
+### Acceptance lists
+
+`reference/acceptance.json` holds lists of cards judged by hand, or by the card text, before tags replaced them in arkham.life (doom play, what cancels a chaos token, what searches a deck…). `yarn acceptance` checks that a tag or compound brings up exactly those among the cards judged then; newer cards are free to join. It is the test that the tags say what a consumer takes them to say: when it fails, fix the tag first, and change a list only when its judgement was wrong.
 
 > Note: `json/input/<pack>.json` holds the raw card rows (code, name, text, stats) each pack was scaffolded from, and `json/untagged/<pack>.json` is the tagging worklist — regenerated from the typed pack files by `yarn sync-worklists`, so it mirrors `src/tagged-cards/<pack>.ts` rather than the other way round. The authoritative card text comes from `@5argon/arkham-kohaku`.
 
@@ -65,7 +80,8 @@ members, missing descriptions, compound ratchet), `yarn digest` (full taxonomy d
 `_tag-glossary.md` for agents), `yarn precedent <code>` (most similar tagged cards), `yarn roster
 <tag>` (every member of a tag or compound), `yarn corpus` (one-card-per-line TSV), `yarn suggest`
 (tags a card's look-alikes carry but it lacks), `yarn apply-ops <ops.json>` (bulk card edits from
-plain tag objects). Details in `.claude/skills/tag-cards/SKILL.md`.
+plain tag objects), `yarn acceptance` (the lists consumers rely on), `yarn release` (all the checks, then
+the JSON consumers ship). Details in `.claude/skills/tag-cards/SKILL.md`.
 
 ## Tagging Mechanism
 

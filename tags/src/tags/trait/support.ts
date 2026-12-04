@@ -24,6 +24,7 @@ export enum TagTypeTraitSupport {
   TraitSupportArmor = "trait-support-armor",
   TraitSupportTool = "trait-support-tool",
   TraitSupportTalent = "trait-support-talent",
+  TraitSupportTarot = "trait-support-tarot",
 }
 
 interface TagTraitSupportBase extends TagBase {}
@@ -118,4 +119,8 @@ export interface TagTraitSupportTool extends TagTraitSupportBase {
 
 export interface TagTraitSupportTalent extends TagTraitSupportBase {
   type: TagTypeTraitSupport.TraitSupportTalent;
+}
+
+export interface TagTraitSupportTarot extends TagTraitSupportBase {
+  type: TagTypeTraitSupport.TraitSupportTarot;
 }

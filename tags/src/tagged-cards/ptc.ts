@@ -6,6 +6,7 @@ import {
   TagTypeAttach,
   TagTypeAuto,
   TagTypeBuffCannot,
+  TagTypeCampaign,
   TagTypeCancel,
   TagTypeChaosDownside,
   TagTypeChaosEffect,
@@ -956,7 +957,9 @@ const taggedCards: TaggedCard[] = [
     level: 1,
     cardType: "asset",
     icons: [],
-    tags: [],
+    tags: [
+      { type: TagTypeCampaign.CampaignExperience },
+    ],
   },
   {
     code: "03195",
@@ -1153,7 +1156,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "combat"],
     tags: [
-      { type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 2 },
+      { type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 2, ownFight: true },
       { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },

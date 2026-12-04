@@ -26,7 +26,10 @@
       "COMPOUND ROSTER AUDIT (2026-09-05, whole game tagged): every compound's evaluated roster was read card by card. Removed 10 compounds that were single-tag aliases or strict subsets (enemy-field-control, shroud-reduction, self-harm-cost, healing, exile-package, multiclass-payoff, copies-matter, return-to-hand, failure-prevention, getaway — disengage now lives in Evasion Package); added Willpower Boost, Skill Value Boost (the stat-agnostic '+N skill value' family, split out of Combat/Agility/Intellect Boost) and Testless Damage (split out of Efficient Damage). Over-broad members dropped: deck-shuffle-encounter from Encounter Deck (Persuasion/Hypnotize/Close Call are enemy removal), discard-from-play-self from Discard Self (weakness self-removal is not the discard-for-value archetype), play-area-play-from-other-zone from Into-Play Cheat, the into-play-* trio from Economy, weakness doom on the agenda from Doom Adding (doom-add now carries target). Attack Mitigation and Investigate Payoff were widened instead of deleted. Bold Action (406) and Exhausts (366) are wide by design — mechanical properties the ready/action synergies key on.",
       "ADVERSARIAL REVIEW (2026-09-05/06, whole game): 31 hostile reviewer agents re-read all 1851 cards against the digest (one ~60-card chunk each, every claim quoted + precedent-cited); 323 findings, 9 chunks also skeptic-verified (91% agreement, so the rest were adjudicated by hand). 366 edits landed across ~300 cards; ~8 findings refuted. Recurring classes, each swept corpus-wide and recorded under its tag: own-Fight/Evade success riders use the during-an-attack/-evade variant; 'would reveal' → Before; 'skill test at your location' and 'enemy at your location' scope tags; cost-discard vs discard-from-play-self; 'last clue' → location-clue-zero; Footwear limit; reducedeffect vs noneliteonly; chaos-symbol-payoff on every symbol bonus; deferred self-exhaust riders; ammo pump; 'After this test ends' → st8{after}. Lint rules rejected two proposals (own-action defeat window on Jenny's Twin .45s, margin rider + success condition on Momentum) — the rules stand.",
       "MEMBERSHIP SUSPECT PASS (2026-09-26): every tag with ≤4 distinct names and every compound was hunted corpus-wide for missed members, merges and intruders (report: reference/reports/2026-09-25-membership-suspects.md). Merged: chaos-treat-as-elder-sign → chaos-treat-token-as{elder-sign}; test-succeed-by → skill-value-succeed-by-dynamic (test-fail-by dropped); cost-reaction-spend-evidence → cost-reaction-spend-resource{card}; cost-action-discard-from-hand → cost-discard-card; enemy-defeat-on-attack-success → enemy-mitigation-defeat; ready-ally → ready-asset{restrictedToTrait}; discard-pile-to-bottom-deck → discard-pile-to-deck{bottom}; the shroud trio → location-shroud-reduction{value}; the duration-next trio → duration-next{window}; pump ammo/charge → stats-mod-pump-uses{useType}; timing-after-enemy-deal-damage-* → timing-when-take-damage/-horror{source}; timing-forced-spawn-your-location → timing-when-enemy-spawns-your-location. Renamed: timing-forced-enters-location → timing-when-enemy-enters-location, enemy-blank-text → encounter-blank-text{target}, clue-additional-revealed-locations → clue-additional-other-location{instead}. New: chaos-seal-token-plus-1, enemy-target-attacking, testless-move-enemy, skill-value-margin-adjust; compounds Seal and Doom Control. Section G (policy calls) of the report was left open.",
-      "FULL-GAME SWEEP (2026-09-26): every card re-read in release order against the compact glossary with `yarn suggest` hints (18 agents, ~103 cards each), judged by \"does this card's tagging lead a player to its functional peers / sidegrades?\". 125 card edits + compound fixes (move-damage into Testless Damage & Health Safety, the Shotguns into Efficient Damage, encounter-offload into Treachery Handling, gain-aloof into Enemy Nerf); every tag and compound got a player-facing description. Report: reference/reports/2026-09-26-descriptions-harness-sweep.md."
+      "FULL-GAME SWEEP (2026-09-26): every card re-read in release order against the compact glossary with `yarn suggest` hints (18 agents, ~103 cards each), judged by \"does this card's tagging lead a player to its functional peers / sidegrades?\". 125 card edits + compound fixes (move-damage into Testless Damage & Health Safety, the Shotguns into Efficient Damage, encounter-offload into Treachery Handling, gain-aloof into Enemy Nerf); every tag and compound got a player-facing description. Report: reference/reports/2026-09-26-descriptions-harness-sweep.md.",
+      "Tags now power arkham.life (2026-12-04): reference/acceptance.json lists what a consumer expects of a tag or compound, judged by hand before. `yarn acceptance` must pass; a newer card is free to join. When a list differs, the tag is wrong until the list is shown to be.",
+      "ability-* and keyword-* are never written by hand: src/derived.ts reads them off the text when the JSON is compiled. Never add them to a pack file.",
+      "An upgrade a customizable card may buy is not what the card does: text that is only on the upgrade sheet earns no tag (Grizzled's difficulty reduction, The Raven Quill's deck search)."
     ]
   },
   "uses-replenish": {
@@ -419,7 +422,8 @@
   "chaos-reveal-manual": {
     "rulings": [
       "Reveal-and-hope gambles (Hypnotic Gaze, Astral Travel, Recharge, Voice of Ra). This is NOT token control — it was dropped from the Chaos Token Control compound.",
-      "A manual reveal is NOT a skill-test step: do not pair with timing-skill-st3-reveal-chaos-token unless the card ALSO interacts with in-test reveals (Premonition substitutes into real reveal windows and keeps it; the pure gambles were stripped 2026-07-13)."
+      "A manual reveal is NOT a skill-test step: do not pair with timing-skill-st3-reveal-chaos-token unless the card ALSO interacts with in-test reveals (Premonition substitutes into real reveal windows and keeps it; the pure gambles were stripped 2026-07-13).",
+      "The card ITSELF asks to reveal (Voice of Ra, Rod of Carnamagos). Adding to a test's reveal and ignoring some (Grotesque Statue, Olive McBride) is chaos-reveal-more. Token Reveal has both (Jacqueline Fine)."
     ]
   },
   "timing-skill-st3-reveal-chaos-token": {
@@ -814,6 +818,72 @@
   "chaos-predict": {
     "rulings": [
       "Also: committing AFTER the reveal (Timely Intervention) and a sealed token you know will resolve next (Premonition ×2)."
+    ]
+  },
+  "skill-test-condition-fail": {
+    "rulings": [
+      "penalty: true when the failure branch is bad for you (Medical Texts, Grift) or only undoes the card's own gain (Out the Door). Without it failing has an upside and joins Fail Forward: the card, its ammo or its committed cards come back (Stall for Time, .18 Derringer, On the Brink), or something is gained (Take Heart)."
+    ]
+  },
+  "timing-after-fail-skill-test": {
+    "rulings": [
+      "penalty: true for a forced drawback (Marcus Sengstacke)."
+    ]
+  },
+  "skill-value-margin-adjust": {
+    "rulings": [
+      "on: the RESULT it works on. Granny Orne = fail; Steady-Handed, Inquisitive, Extravagant Ring and Lab Coat (it leaves a success by 0) = success; Artistic Inspiration = any. Precision and Succeed By leave out 'fail', Fail By leaves out 'success', Fail Forward takes 'fail' only."
+    ]
+  },
+  "doom-remove": {
+    "rulings": [
+      "from: whose doom. Only own-card is Doom Play (the owner's hand list left out Handcuffs, Vamp, Burn After Reading, Hallow, Fickle Fortune and Fortune or Fate). Moonlight Ritual (2) 'a card at your location' is own-card: that is what it is for."
+    ]
+  },
+  "cancel-damage": {
+    "rulings": [
+      "ignore: true when the text IGNORES the effect instead of cancelling it (Deny Existence), or just doesn't resolve it (All In's weaknesses). Cancel Effect leaves those out, Ignore Effect takes the ignored ones; the wider Cancel compound has both."
+    ]
+  },
+  "cancel-own-effect": {
+    "rulings": [
+      "Eldritch Inspiration cancels an effect of YOUR card that a token would trigger; the token itself still counts, so it is not cancel-chaos."
+    ]
+  },
+  "chaos-ignore-effect": {
+    "rulings": [
+      "replaced: true when the text doesn't ignore the token but treats it as something else (Snipe, The Black Cat, Jim Culver, Accursed) or doesn't resolve it (Ancient Covenant). Ignore Chaos Token needs the word.",
+      "'Reveal tokens until a symbol, resolve it and ignore the rest' (Katarina Sojka, Sacrificial Doll) is this tag; choosing which to resolve is chaos-resolve-choose."
+    ]
+  },
+  "deck-look-take": {
+    "rulings": [
+      "2026-12-04: Scroll of Secrets and Friends in Low Places LOOK AT cards and take some. They lost deck-search-* (the text never searches, so Mandy Thompson doesn't work on them) and carry deck-look-take, which keeps them in Search."
+    ]
+  },
+  "deck-reveal-encounter": {
+    "rulings": [
+      "REVEALING the encounter deck (Antediluvian Hymn, Scroll of the Pharaohs, Nature of the Beast, Eye of Ghatanothoa) is not looking at it: Gloria Goldberg works on 'look at' only, deck-look-encounter."
+    ]
+  },
+  "deck-draw-attached": {
+    "rulings": [
+      "Drawing cards set aside under or attached to a card is no draw from a deck, so it is not in Draw (Harvey Walters)."
+    ]
+  },
+  "damage-plus": {
+    "rulings": [
+      "attack: 'any' when it adds to an attack that is not the card's own (Vicious Blow, Marksmanship, Enchant Weapon, Hunter's Mark). Only these join Non-Fight Damage."
+    ]
+  },
+  "campaign-upgrade-discount": {
+    "rulings": [
+      "2026-12-04: campaign-deck-swap-between-games was split. Swapping = deck-swap (Adaptable); cheaper upgrades = upgrade-discount; cheaper purchases = purchase-discount; a free checkbox = upgrade-sheet; experience itself = campaign-experience. Experience is the compound of them with victory-display-self."
+    ]
+  },
+  "dream-flip-asset": {
+    "rulings": [
+      "Power of the Dreamlands (2026-12-04): flipping YOUR asset facedown with dreams as a fail branch is a penalty (Explorer's Sextant, Lash of Ulthar), though Staff of Atal makes it pay."
     ]
   }
 }

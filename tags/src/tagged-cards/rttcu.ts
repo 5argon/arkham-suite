@@ -201,6 +201,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillCommit.SkillCommitGainIcon },
       { type: TagTypeTimingGame.TimingGameBegins },
       { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypeTraitSupport.TraitSupportTarot },
     ],
   },
   {
@@ -210,7 +211,9 @@ const taggedCards: TaggedCard[] = [
     level: 4,
     cardType: "asset",
     icons: [],
-    tags: [],
+    tags: [
+      { type: TagTypeTraitSupport.TraitSupportTarot },
+    ],
   },
   {
     code: "54014",

@@ -13,11 +13,20 @@ export enum TagTypeChaosEffect {
 
 interface TagChaosEffectBase extends TagBase {}
 
+interface TagChaosEffectIgnoreBase extends TagChaosEffectBase {
+  /**
+   * The token's effect or modifier stops counting WITHOUT the text ignoring the token: it is treated as
+   * something else (Snipe, Accursed, The Black Cat) or just not resolved (Ancient Covenant). Agatha
+   * Crane and Diana Stanley need a token that is ignored.
+   */
+  replaced?: true;
+}
+
 export interface TagChaosEffectDoNotReveal extends TagChaosEffectBase {
   type: TagTypeChaosEffect.ChaosEffectDoNotReveal;
 }
 
-export interface TagChaosEffectIgnoreEffect extends TagChaosEffectBase {
+export interface TagChaosEffectIgnoreEffect extends TagChaosEffectIgnoreBase {
   type: TagTypeChaosEffect.ChaosEffectIgnoreEffect;
 }
 
@@ -25,7 +34,7 @@ export interface TagChaosEffectIgnoreEffect extends TagChaosEffectBase {
  * A revealed token's MODIFIER stops counting — "ignore the modifier" (Dawn Star, Defiance)
  * or, equivalently, "treat its modifier as 0" (Accursed, Jim Culver, Snipe).
  */
-export interface TagChaosEffectIgnoreModifier extends TagChaosEffectBase {
+export interface TagChaosEffectIgnoreModifier extends TagChaosEffectIgnoreBase {
   type: TagTypeChaosEffect.ChaosEffectIgnoreModifier;
 }
 
@@ -39,6 +48,7 @@ export interface TagChaosEffectModifier extends TagChaosEffectBase {
   treatAs?: number;
 }
 
+/** Several tokens are revealed, you CHOOSE which to resolve and IGNORE the rest (Grotesque Statue, Olive McBride). */
 export interface TagChaosEffectResolveChoose extends TagChaosEffectBase {
   type: TagTypeChaosEffect.ChaosEffectResolveChoose;
 }

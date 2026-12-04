@@ -35,4 +35,6 @@ export interface TagChaosSpendSealed extends TagChaosTokenPoolBase {
  */
 export interface TagChaosBagCountCondition extends TagChaosTokenPoolBase {
   type: TagTypeChaosTokenPool.ChaosBagCountCondition;
+  /** Which tokens are counted; "both" when the bag's bless and curse tokens are compared. */
+  token: "bless" | "curse" | "both";
 }

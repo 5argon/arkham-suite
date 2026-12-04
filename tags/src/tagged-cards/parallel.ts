@@ -461,7 +461,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosBag.ChaosBagRemoveBless, value: 3 },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.Before },
-      { type: TagTypeChaosTokenPool.ChaosBagCountCondition },
+      { type: TagTypeChaosTokenPool.ChaosBagCountCondition, token: "bless" },
     ],
   },
   {
@@ -719,7 +719,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
-      { type: TagTypeDoom.DoomRemove },
+      { type: TagTypeDoom.DoomRemove, from: "own-card" },
       { type: TagTypeGainKeyword.GainKeywordFastOther },
     ],
   },

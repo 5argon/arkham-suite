@@ -56,8 +56,11 @@ export interface TagSkillValueFailByExactly extends TagSkillValueBase {
  * SHIFT how much a test succeeds or fails by without flipping the result — Steady-Handed
  * ("succeed by 1 more or 1 less"), Inquisitive, Granny Orne ("fails by either 1 less or 1
  * more") — or set it (Lab Coat: "You succeed by 0, instead"). The enabler for exact-margin
- * payoffs; joins both Succeed By and Fail By.
+ * payoffs. `on` is the result it works on: "success" joins Succeed By and Precision, "fail" joins
+ * Fail By, "any" (Artistic Inspiration, before the result is known) joins all of them. Lab Coat
+ * works on a failure but leaves a success, so it is "success".
  */
 export interface TagSkillValueMarginAdjust extends TagSkillValueBase {
   type: TagTypeSkillValue.SkillValueMarginAdjust;
+  on: "success" | "fail" | "any";
 }

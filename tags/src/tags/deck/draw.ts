@@ -6,6 +6,7 @@ export enum TagTypeDeckDraw {
   DeckDrawInvestigator = "deck-draw-investigator",
   DeckDrawFillHand = "deck-draw-fill-hand",
   DeckDrawEncounter = "deck-draw-encounter",
+  DeckDrawAttached = "deck-draw-attached",
 }
 
 interface TagDeckDrawBase extends TagBase {
@@ -35,4 +36,9 @@ export interface TagDeckDrawFillHand extends TagDeckDrawBase {
 /** Voluntarily draw/resolve a card from the ENCOUNTER deck (Drawn to the Flame, Delve Too Deep) — a self-inflicted encounter, usually for a payoff. */
 export interface TagDeckDrawEncounter extends TagDeckDrawBase {
   type: TagTypeDeckDraw.DeckDrawEncounter;
+}
+
+/** Draw cards set aside under or attached to another card, not from a deck (Ancestral Knowledge, Hunting Jacket, Mob Connections). */
+export interface TagDeckDrawAttached extends TagDeckDrawBase {
+  type: TagTypeDeckDraw.DeckDrawAttached;
 }

@@ -168,7 +168,7 @@
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: 2 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
-   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail }",
+   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true }",
    "{ type: TagTypeDeckDiscard.DeckDiscardCardRandom }"
   ]
  },
@@ -262,7 +262,7 @@
    "{ type: TagTypeAttach.AttachEnemy }",
    "{ type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: 3 }",
    "{ type: TagTypeEnemyDebuff.EnemyDoesNotReady }",
-   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail }",
+   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelf }"
   ]
  },
@@ -972,7 +972,7 @@
   "text": "Remove all doom from 1 card you control.",
   "tags": [
    "{ type: TagTypeControl.ControlYourCard }",
-   "{ type: TagTypeDoom.DoomRemove }"
+   "{ type: TagTypeDoom.DoomRemove, from: \"own-card\" }"
   ]
  },
  {
@@ -1052,9 +1052,9 @@
   "text": "If this skill test is successful during an attack, that attack deals +1 damage (+2 damage instead if it succeeds by 2 or more).",
   "tags": [
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
-   "{ type: TagTypeDamage.DamagePlus, value: 1 }",
+   "{ type: TagTypeDamage.DamagePlus, value: 1, attack: \"any\" }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
-   "{ type: TagTypeDamage.DamagePlus, value: 2 }",
+   "{ type: TagTypeDamage.DamagePlus, value: 2, attack: \"any\" }",
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }"
   ]
  },
@@ -1233,7 +1233,7 @@
   "text": "Treat the modifier on [skull] tokens you reveal as \"0.\"\nAnytime you reveal a [elder_sign] token, you may choose to instead treat it as a [skull] token.\n[elder_sign] effect: +1.",
   "tags": [
    "{ type: TagTypeChaosReveal.ChaosRevealTokenSkull }",
-   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreModifier }",
+   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreModifier, replaced: true }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderSign }",
    "{ type: TagTypeChaosEffect.ChaosEffectTreatTokenAs, to: \"skull\" }"
   ]

@@ -247,7 +247,7 @@
   "name": "Cryptic Grimoire",
   "text": "[action]: Add 1 [curse] token to the chaos bag.\n[action] If there are 10 [curse] tokens in the chaos bag, discard Cryptic Grimoire: Record in your Campaign Log that \"you have translated the grimoire.\" Replace 5 [curse] tokens in the chaos bag with 5 [bless] tokens.",
   "tags": [
-   "{ type: TagTypeChaosTokenPool.ChaosBagCountCondition }",
+   "{ type: TagTypeChaosTokenPool.ChaosBagCountCondition, token: \"curse\" }",
    "{ type: TagTypeSkillCommit.SkillCommitWildIcon }",
    "{ type: TagTypeChaosBag.ChaosBagAddCurse, value: 1 }",
    "{ type: TagTypeCostAction.CostActionDiscardSelf }",
@@ -563,7 +563,7 @@
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenCurse }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
+   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1, ownFight: true }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeUsesSelfPlace.UsesSelfPlace, useType: \"charge\", conditional: true }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }"
@@ -644,7 +644,7 @@
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenBless }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreEffect }",
+   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreEffect, replaced: true }",
    "{ type: TagTypeTimingSkill.TimingSkillSt4ApplyChaosEffect, timing: TimingQualifier.When }"
   ]
  },
@@ -812,7 +812,7 @@
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
    "{ type: TagTypeTimingForced.TimingForcedWhenTakeHorror }",
-   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail }",
+   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelf }",
    "{ type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: \"dynamic\" }"
   ]
@@ -912,7 +912,8 @@
    "{ type: TagTypeCommit.CommitMax, value: 1 }",
    "{ type: TagTypeChaosSeal.ChaosSealTokenAny }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 2 }",
-   "{ type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After }"
+   "{ type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After }",
+   "{ type: TagTypeChaosSeal.ChaosSealTokenBless }"
   ]
  },
  {
@@ -1022,7 +1023,7 @@
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenCurse }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: \"dynamic\" }",
+   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: \"dynamic\", ownFight: true }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeUsesSelfPlace.UsesSelfPlace, useType: \"charge\", conditional: true }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }"
@@ -1087,7 +1088,7 @@
   "name": "Harmony Restored",
   "text": "Search the chaos bag for X [curse] tokens and return them to the token pool. X is the number of [bless] tokens in the chaos bag. Gain 1 resource for each [curse] token removed in this way.",
   "tags": [
-   "{ type: TagTypeChaosTokenPool.ChaosBagCountCondition }",
+   "{ type: TagTypeChaosTokenPool.ChaosBagCountCondition, token: \"bless\" }",
    "{ type: TagTypeChaosBag.ChaosBagRemoveCurse, value: \"dynamic\" }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }"
   ]
@@ -1102,7 +1103,7 @@
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Fight }",
-   "{ type: TagTypeDamage.DamagePlus, value: 1 }",
+   "{ type: TagTypeDamage.DamagePlus, value: 1, attack: \"any\" }",
    "{ type: TagTypeTraitSupport.TraitSupportRelic }"
   ]
  },
@@ -1127,7 +1128,7 @@
   "name": "The Stygian Eye",
   "text": "Fast. Play only during your turn.\nReduce the cost to play The Stygian Eye by 1 for each [curse] token in the chaos bag.\nUntil the end of the round, you get +3 to each of your skills.",
   "tags": [
-   "{ type: TagTypeChaosTokenPool.ChaosBagCountCondition }",
+   "{ type: TagTypeChaosTokenPool.ChaosBagCountCondition, token: \"curse\" }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeCostDiscount.CostDiscountSelf, amount: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostLasting.StatsModBoostLastingAny, value: 3 }",
@@ -1277,7 +1278,7 @@
   "tags": [
    "{ type: TagTypeChaosTokenPool.ChaosSpendSealed }",
    "{ type: TagTypeChaosBag.ChaosBagRemoveBless, value: 10 }",
-   "{ type: TagTypeDoom.DoomRemove }"
+   "{ type: TagTypeDoom.DoomRemove, from: \"any-card\" }"
   ]
  },
  {
@@ -1301,7 +1302,7 @@
   "tags": [
    "{ type: TagTypeTimingGame.TimingGameDrawOpeningHands }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
-   "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }"
+   "{ type: TagTypeDeckDraw.DeckDrawAttached, value: 1 }"
   ]
  },
  {

@@ -1,6 +1,7 @@
 import type { Tag } from "./tag-interface-union.js";
 import type { TagType } from "./tag-type-union.js";
 import { CompoundTagType, compoundTags } from "./compound-tags/compound-tags.js";
+import type { CompoundTagMember } from "./base.js";
 import type { HydratedCard } from "./hydrate.js";
 import { groupOfTagType, type TagGroupId } from "./tag-group.js";
 import { tagName, tagGroupName, compoundTagName } from "./strings.js";
@@ -29,8 +30,10 @@ export interface CompoundTagUsage {
 /** Usage summary for one member of a compound tag (its type, optional `where`, and count). */
 export interface CompoundMemberUsage {
   type: TagType;
-  /** The per-member argument condition, if this member is conditioned. */
+  /** The arguments this member needs, if it is conditioned. */
   where?: Record<string, string | number | boolean>;
+  /** The arguments that leave this member out, if any. */
+  unless?: Record<string, string | number | boolean>;
   /** Localized display name of the member tag. */
   label: string;
   /** Number of cards matching this member specifically (honoring `where`). */
@@ -175,9 +178,9 @@ export function createRepository(cards: HydratedCard[]): TagRepository {
     const members = compoundTags.find((c) => c.type === type)?.tags ?? [];
     return members.map((m) => {
       const mt = memberType(m);
-      const where = typeof m === "string" ? undefined : m.where;
+      const { where, unless } = typeof m === "string" ? {} as CompoundTagMember : m;
       const count = cards.filter((c) => c.tags.some((t) => memberMatches(m, t))).length;
-      return { type: mt, where, label: tagName(mt, { locale: opts.locale }), count };
+      return { type: mt, where, unless, label: tagName(mt, { locale: opts.locale }), count };
     });
   };
 

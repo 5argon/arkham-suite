@@ -35,6 +35,8 @@ export interface TagTimingAfterSuccessfullyInvestigate extends TagTimingAfterBas
  */
 export interface TagTimingAfterFailSkillTest extends TagTimingAfterBase {
   type: TagTypeTimingAfter.TimingAfterFailSkillTest;
+  /** What the trigger does is bad for you (Marcus Sengstacke's horror). */
+  penalty?: true;
 }
 
 /** "After you engage an enemy" trigger (e.g. Zoey's Cross). */

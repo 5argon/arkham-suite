@@ -29,6 +29,7 @@ import rttcu from "./rttcu.js";
 import blbe from "./blbe.js";
 import promo from "./promo.js";
 import parallel from "./parallel.js";
+import potd from "./potd.js";
 
 /**
  * Every tagged card across all packs, in pack/position order.
@@ -67,4 +68,5 @@ export const allTaggedCards: TaggedCard[] = [
   ...parallel,
   ...promo,
   ...blbe,
+  ...potd,
 ];

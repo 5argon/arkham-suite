@@ -289,7 +289,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: 2 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
-      { type: TagTypeSkillTestCondition.SkillTestConditionFail },
+      { type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true },
       { type: TagTypeDeckDiscard.DeckDiscardCardRandom },
     ],
   },
@@ -404,7 +404,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeAttach.AttachEnemy },
       { type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: 3 },
       { type: TagTypeEnemyDebuff.EnemyDoesNotReady },
-      { type: TagTypeSkillTestCondition.SkillTestConditionFail },
+      { type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
     ],
   },
@@ -1294,7 +1294,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "agility"],
     tags: [
       { type: TagTypeControl.ControlYourCard },
-      { type: TagTypeDoom.DoomRemove },
+      { type: TagTypeDoom.DoomRemove, from: "own-card" },
     ],
   },
   {
@@ -1395,9 +1395,9 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat", "combat"],
     tags: [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
-      { type: TagTypeDamage.DamagePlus, value: 1 },
+      { type: TagTypeDamage.DamagePlus, value: 1, attack: "any" },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
-      { type: TagTypeDamage.DamagePlus, value: 2 },
+      { type: TagTypeDamage.DamagePlus, value: 2, attack: "any" },
       { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },
@@ -1617,7 +1617,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "willpower", "willpower", "willpower", "intellect", "intellect", "intellect", "combat", "combat", "combat", "agility", "agility"],
     tags: [
       { type: TagTypeChaosReveal.ChaosRevealTokenSkull },
-      { type: TagTypeChaosEffect.ChaosEffectIgnoreModifier },
+      { type: TagTypeChaosEffect.ChaosEffectIgnoreModifier, replaced: true },
       { type: TagTypeChaosReveal.ChaosRevealTokenElderSign },
       { type: TagTypeChaosEffect.ChaosEffectTreatTokenAs, to: "skull" },
     ],

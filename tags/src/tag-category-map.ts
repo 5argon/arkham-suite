@@ -2,6 +2,9 @@
 // Do not edit manually - run 'yarn sync-unions' to regenerate
 
 import {
+  TagTypeAbility,
+} from "./tags/ability/index.js";
+import {
   TagTypeActionActivate,
   TagTypeActionAdditional,
   TagTypeActionBold,
@@ -88,6 +91,9 @@ import {
   TagTypeDoom,
 } from "./tags/doom/index.js";
 import {
+  TagTypeDream,
+} from "./tags/dream/index.js";
+import {
   TagTypeDuration,
 } from "./tags/duration/index.js";
 import {
@@ -114,6 +120,9 @@ import {
 import {
   TagTypeHeal,
 } from "./tags/heal/index.js";
+import {
+  TagTypeKeyword,
+} from "./tags/keyword/index.js";
 import {
   TagTypeLimit,
 } from "./tags/limit/index.js";
@@ -215,6 +224,7 @@ import {
  * Maps each category folder to the TagType enum objects defined under it.
  */
 const enumsByCategory: Record<string, object[]> = {
+  "ability": [TagTypeAbility],
   "action": [TagTypeActionActivate, TagTypeActionAdditional, TagTypeActionBold, TagTypeActionLose],
   "aoo": [TagTypeAoo],
   "attach": [TagTypeAttach],
@@ -236,6 +246,7 @@ const enumsByCategory: Record<string, object[]> = {
   "discard": [TagTypeDiscardFromPlay],
   "discard-pile": [TagTypeDiscardPile],
   "doom": [TagTypeDoom],
+  "dream": [TagTypeDream],
   "duration": [TagTypeDuration],
   "encounter": [TagTypeEncounter],
   "enemy": [TagTypeEnemyDebuff, TagTypeEnemyElite, TagTypeEnemyEngage, TagTypeEnemyMitigation, TagTypeEnemyRestriction, TagTypeEnemyValue],
@@ -243,6 +254,7 @@ const enumsByCategory: Record<string, object[]> = {
   "gain": [TagTypeGainKeyword, TagTypeGainResource],
   "hand-size": [TagTypeHandSize],
   "heal": [TagTypeHeal],
+  "keyword": [TagTypeKeyword],
   "limit": [TagTypeLimit],
   "location": [TagTypeLocationConnecting, TagTypeLocationMove, TagTypeLocationProperty, TagTypeLocationShroud, TagTypeLocationYour],
   "multiclass": [TagTypeMulticlass],

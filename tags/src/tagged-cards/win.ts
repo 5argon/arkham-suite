@@ -319,7 +319,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: 2 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeDeckDraw.DeckDrawInvestigator, value: 1 },
-      { type: TagTypeSkillTestCondition.SkillTestConditionFail },
+      { type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true },
       { type: TagTypeDeckDiscard.DeckDiscardCardRandom },
     ],
   },

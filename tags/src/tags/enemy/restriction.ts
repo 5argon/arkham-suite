@@ -51,4 +51,6 @@ export interface TagEnemyIgnoreKeyword extends TagBase {
   type: TagTypeEnemyRestriction.EnemyIgnoreKeyword;
   /** The ignored keyword, e.g. "Retaliate". */
   keyword: string;
+  /** The enemy LOSES the keyword for a while (Ofuda) instead of you ignoring it. */
+  loses?: true;
 }

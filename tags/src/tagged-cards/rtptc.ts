@@ -161,7 +161,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "combat", "combat"],
     tags: [
-      { type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 3 },
+      { type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 3, ownFight: true },
       { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: 2, action: BasicAction.Fight },

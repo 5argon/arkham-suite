@@ -272,7 +272,7 @@
   "text": "If this skill test is successful during an attack, that attack deals +1 damage.",
   "tags": [
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
-   "{ type: TagTypeDamage.DamagePlus, value: 1 }"
+   "{ type: TagTypeDamage.DamagePlus, value: 1, attack: \"any\" }"
   ]
  },
  {
@@ -841,7 +841,7 @@
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
    "{ type: TagTypeCostAction.CostActionSpendCharge }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
+   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1, ownFight: true }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenSkull }",
    "{ type: TagTypeChaosDownside.ChaosDownsideDamage, value: 1 }",

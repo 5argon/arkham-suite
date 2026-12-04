@@ -218,7 +218,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeActionAdditional.ActionAdditional, value: 1 },
       { type: TagTypeTraitSupport.TraitSupportSpell },
       { type: TagTypeDoom.DoomAdd, target: "own-card" },
-      { type: TagTypeDoom.DoomRemove },
+      { type: TagTypeDoom.DoomRemove, from: "own-card" },
     ],
   },
   {

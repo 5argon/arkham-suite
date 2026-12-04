@@ -67,7 +67,7 @@
    "{ type: TagTypeHeal.HealHorrorInvestigator, value: 2 }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: 2 }",
-   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail }",
+   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true }",
    "{ type: TagTypeDeckDiscard.DeckDiscardCardRandom }"
   ]
  },
@@ -344,7 +344,7 @@
    "{ type: TagTypeUsesStarting.UsesStartingSecret, value: 4 }",
    "{ type: TagTypeCostOther.CostHorrorSelf }",
    "{ type: TagTypeCostAction.CostActionSpendSecret }",
-   "{ type: TagTypeDeckLook.DeckLookEncounter, value: \"dynamic\", reorder: true }",
+   "{ type: TagTypeDeckLook.DeckRevealEncounter, value: \"dynamic\" }",
    "{ type: TagTypeDeckDiscard.DeckDiscardEncounter }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }"
   ]

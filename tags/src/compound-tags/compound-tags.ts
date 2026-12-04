@@ -8,6 +8,7 @@ import {
   TagTypeBuffAssetStats,
   TagTypeBuffCannot,
   TagTypeBuffInvestigatorStats,
+  TagTypeCampaign,
   TagTypeCancel,
   TagTypeChaosBag,
   TagTypeChaosDownside,
@@ -35,6 +36,7 @@ import {
   TagTypeDiscardFromPlay,
   TagTypeDiscardPile,
   TagTypeDoom,
+  TagTypeDream,
   TagTypeEncounter,
   TagTypeEnemyDebuff,
   TagTypeEnemyEngage,
@@ -46,6 +48,7 @@ import {
   TagTypeGainResource,
   TagTypeHandSize,
   TagTypeHeal,
+  TagTypeKeyword,
   TagTypeLocationConnecting,
   TagTypeLocationMove,
   TagTypeLocationProperty,
@@ -79,6 +82,7 @@ import {
   TagTypeTimingWhen,
   TagTypeTraitSupport,
   TagTypeUsesAccumulate,
+  TagTypeUsesStarting,
   TagTypeVictory,
 } from "../tags/index.js";
 
@@ -157,6 +161,19 @@ export enum CompoundTagType {
   VictoryDisplay = "c-victory-display",
   Seal = "c-seal",
   DoomControl = "c-doom-control",
+  Bless = "c-bless",
+  Curse = "c-curse",
+  DoomPlay = "c-doom-play",
+  CancelEffect = "c-cancel-effect",
+  IgnoreEffect = "c-ignore-effect",
+  IgnoreToken = "c-ignore-token",
+  TokenReveal = "c-token-reveal",
+  Evidence = "c-evidence",
+  Experience = "c-experience",
+  Precision = "c-precision",
+  NonFightDamage = "c-non-fight-damage",
+  Dreaming = "c-dreaming",
+  DeckSearch = "c-deck-search",
 }
 
 const registry: CompoundTagBase[] = [];
@@ -172,7 +189,7 @@ export const compoundTagSucceedBy = defineCompound({
     TagTypeSkillValue.SkillValueSucceedByDynamic,
     TagTypeSkillValue.SkillValueSucceedByOrMore,
     TagTypeSkillValue.SkillValueSucceedByExactly,
-    TagTypeSkillValue.SkillValueMarginAdjust,
+    { type: TagTypeSkillValue.SkillValueMarginAdjust, unless: { on: "fail" } },
   ],
 });
 
@@ -183,7 +200,7 @@ export const compoundTagFailBy = defineCompound({
     TagTypeSkillValue.SkillValueFailByOrLess,
     TagTypeSkillValue.SkillValueFailByOrMore,
     TagTypeSkillValue.SkillValueFailByExactly,
-    TagTypeSkillValue.SkillValueMarginAdjust,
+    { type: TagTypeSkillValue.SkillValueMarginAdjust, unless: { on: "success" } },
   ],
 });
 
@@ -437,19 +454,21 @@ export const compoundTagProtectorTank = defineCompound({
 });
 
 /**
- * Fail-forward: turning a failed test into upside or softening it — after-fail payoffs,
- * retries, fail-by margins, or canceling a failed test's effects. NOTE: a plain "on
- * failure, something bad happens" branch (SkillTestConditionFail) is NOT fail-forward.
+ * Fail-forward: turning a failed test into upside or softening it — after-fail payoffs, "if you fail"
+ * upsides (getting the card or its ammo back), retries, failing by another amount, counting failed
+ * tests, or canceling a failed test's effects (Stella Clark). A branch that is bad for you (`penalty`)
+ * is not, and neither is turning the failure into a success (Lucky!, Lab Coat).
  */
 export const compoundTagFailForward = defineCompound({
   type: CompoundTagType.FailForward,
   tags: [
-    TagTypeTimingAfter.TimingAfterFailSkillTest,
+    { type: TagTypeTimingAfter.TimingAfterFailSkillTest, unless: { penalty: true } },
+    { type: TagTypeSkillTestCondition.SkillTestConditionFail, unless: { penalty: true } },
     TagTypeTestRepeat.TestRepeatFailed,
     TagTypeCancel.CancelFailedTestEffects,
-    TagTypeSkillValue.SkillValueFailByOrLess,
+    { type: TagTypeSkillValue.SkillValueMarginAdjust, where: { on: "fail" } },
     TagTypeSkillValue.SkillValueFailByExactly,
-    TagTypeSkillValue.SkillValueFailByDynamic,
+    TagTypeCondition.ConditionFailedTests,
   ],
 });
 
@@ -620,6 +639,8 @@ export const compoundTagCancel = defineCompound({
     TagTypeCancel.CancelFailedTestEffects,
     TagTypeCancel.CancelWeaknessDraw,
     TagTypeCancel.CancelUseInstead,
+    TagTypeCancel.CancelDoom,
+    TagTypeCancel.CancelOwnEffect,
   ],
 });
 
@@ -719,6 +740,8 @@ export const compoundTagSearch = defineCompound({
     TagTypeDeckSearch.DeckSearchEncounter,
     // cards that pay off being found by a search (Mandy Thompson's Occult Evidence)
     TagTypeDeckSearch.DeckSearchReaction,
+    // finding a card among looked-at ones (Scroll of Secrets) is the same job
+    TagTypeDeckLook.DeckLookTake,
     // bonded-fetch is deliberately NOT here: fetching from the set-aside bonded pool is not a
     // deck search.
   ],
@@ -947,6 +970,7 @@ export const compoundTagEncounterDeck = defineCompound({
   tags: [
     TagTypeDeckDraw.DeckDrawEncounter,
     TagTypeDeckLook.DeckLookEncounter,
+    TagTypeDeckLook.DeckRevealEncounter,
     TagTypeDeckSearch.DeckSearchEncounter,
     TagTypeDeckDiscard.DeckDiscardEncounter,
   ],
@@ -1158,6 +1182,184 @@ export const compoundTagDoomControl = defineCompound({
     TagTypeDoom.DoomRemove,
     TagTypeDoom.DoomMove,
     TagTypeDoom.DoomPreventAdvance,
+  ],
+});
+
+/** Bless: adding, removing, sealing, counting or paying off [bless] tokens (Sister Mary). */
+export const compoundTagBless = defineCompound({
+  type: CompoundTagType.Bless,
+  tags: [
+    TagTypeChaosBag.ChaosBagAddBless,
+    TagTypeChaosBag.ChaosBagRemoveBless,
+    TagTypeChaosBag.ChaosBagReplace,
+    TagTypeChaosSeal.ChaosSealTokenBless,
+    TagTypeChaosReveal.ChaosRevealTokenBless,
+    { type: TagTypeChaosTokenPool.ChaosBagCountCondition, unless: { token: "curse" } },
+  ],
+});
+
+/** Curse: adding, removing, sealing, counting or paying off [curse] tokens. */
+export const compoundTagCurse = defineCompound({
+  type: CompoundTagType.Curse,
+  tags: [
+    TagTypeChaosBag.ChaosBagAddCurse,
+    TagTypeChaosBag.ChaosBagRemoveCurse,
+    TagTypeChaosBag.ChaosBagReplace,
+    TagTypeChaosSeal.ChaosSealTokenCurse,
+    TagTypeChaosReveal.ChaosRevealTokenCurse,
+    { type: TagTypeChaosTokenPool.ChaosBagCountCondition, unless: { token: "bless" } },
+  ],
+});
+
+/**
+ * Doom play: places doom on your own side or on an enemy for a benefit, cleans it up, moves it, or plays
+ * off of it (Marie Lambeau, Amina Zidane). Stalling the agenda or removing doom from it or from an enemy
+ * is Doom Control, not this.
+ */
+export const compoundTagDoomPlay = defineCompound({
+  type: CompoundTagType.DoomPlay,
+  tags: [
+    TagTypeCostOther.CostAddDoomSelf,
+    { type: TagTypeDoom.DoomAdd, unless: { target: "agenda" } },
+    { type: TagTypeDoom.DoomRemove, where: { from: "own-card" } },
+    TagTypeDoom.DoomMove,
+    TagTypeDoom.DoomCheck,
+  ],
+});
+
+/**
+ * Cancels a card or game effect, in those words — everything in Cancel but chaos tokens and what is
+ * ignored or just not resolved (Diana Stanley). Chaos tokens are cancel-chaos.
+ */
+export const compoundTagCancelEffect = defineCompound({
+  type: CompoundTagType.CancelEffect,
+  tags: [
+    TagTypeCancel.CancelAttack,
+    { type: TagTypeCancel.CancelDamage, unless: { ignore: true } },
+    { type: TagTypeCancel.CancelHorror, unless: { ignore: true } },
+    TagTypeCancel.CancelEncounterDraw,
+    TagTypeCancel.CancelEncounterEffect,
+    TagTypeCancel.CancelRevelation,
+    TagTypeCancel.CancelFailedTestEffects,
+    TagTypeCancel.CancelDoom,
+    TagTypeCancel.CancelOwnEffect,
+    { type: TagTypeCancel.CancelWeaknessDraw, unless: { ignore: true } },
+  ],
+});
+
+/**
+ * Ignores a card or game effect, in those words: an aspect of an effect, a keyword, what a location
+ * triggers, attacks of opportunity (Diana Stanley). Chaos tokens are Ignore Token; ignoring a cost is
+ * not ignoring an effect.
+ */
+export const compoundTagIgnoreEffect = defineCompound({
+  type: CompoundTagType.IgnoreEffect,
+  tags: [
+    { type: TagTypeCancel.CancelDamage, where: { ignore: true } },
+    { type: TagTypeCancel.CancelHorror, where: { ignore: true } },
+    { type: TagTypeCancel.CancelLoseAction, where: { ignore: true } },
+    { type: TagTypeCancel.CancelLoseResource, where: { ignore: true } },
+    { type: TagTypeCancel.CancelDiscardFromHand, where: { ignore: true } },
+    { type: TagTypeCancel.CancelUseInstead, where: { ignore: true } },
+    { type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, unless: { loses: true } },
+    TagTypeLocationProperty.LocationIgnoreEffects,
+    TagTypeAoo.AooIgnore,
+  ],
+});
+
+/** Ignores a chaos token, its effects or its modifier, in those words (Agatha Crane, Oculus Mortuum). */
+export const compoundTagIgnoreToken = defineCompound({
+  type: CompoundTagType.IgnoreToken,
+  tags: [
+    TagTypeChaosEffect.ChaosEffectResolveChoose,
+    { type: TagTypeChaosEffect.ChaosEffectIgnoreEffect, unless: { replaced: true } },
+    { type: TagTypeChaosEffect.ChaosEffectIgnoreModifier, unless: { replaced: true } },
+  ],
+});
+
+/**
+ * Reveals chaos tokens itself (Voice of Ra) or more of them than a test asks for (Grotesque Statue):
+ * everything that reveals extra tokens (Jacqueline Fine). Replacing one with another is not.
+ */
+export const compoundTagTokenReveal = defineCompound({
+  type: CompoundTagType.TokenReveal,
+  tags: [TagTypeChaosReveal.ChaosRevealManual, TagTypeChaosReveal.ChaosRevealMore],
+});
+
+/** Holds evidence (Darrell Simmons). */
+export const compoundTagEvidence = defineCompound({
+  type: CompoundTagType.Evidence,
+  tags: [
+    TagTypeUsesStarting.UsesStartingEvidence,
+    { type: TagTypeUsesAccumulate.UsesAccumulate, where: { tokenName: "evidence" } },
+  ],
+});
+
+/** Experience: earns it, banks victory points, or makes buying with it cheaper or free. */
+export const compoundTagExperience = defineCompound({
+  type: CompoundTagType.Experience,
+  tags: [
+    TagTypeCampaign.CampaignExperience,
+    TagTypeVictory.VictoryDisplaySelf,
+    TagTypeCampaign.CampaignUpgradeDiscount,
+    TagTypeCampaign.CampaignPurchaseDiscount,
+    TagTypeCampaign.CampaignUpgradeSheet,
+  ],
+});
+
+/** Precision: rewards succeeding by an exact amount, or adjusts the amount to reach it (Book of Verse). */
+export const compoundTagPrecision = defineCompound({
+  type: CompoundTagType.Precision,
+  tags: [
+    TagTypeSkillValue.SkillValueSucceedByExactly,
+    { type: TagTypeSkillValue.SkillValueMarginAdjust, unless: { on: "fail" } },
+  ],
+});
+
+/**
+ * Non-Fight damage: every damage that is not the card's own Fight ability — testless damage, damage
+ * added to any attack, or an attack's damage sent elsewhere (Nathaniel Cho's events beside his Fights).
+ */
+export const compoundTagNonFightDamage = defineCompound({
+  type: CompoundTagType.NonFightDamage,
+  tags: [
+    { type: TagTypeTestless.TestlessDamageYourLocation, unless: { ownFight: true } },
+    { type: TagTypeTestless.TestlessDamageYourLocationMultiple, unless: { ownFight: true } },
+    { type: TagTypeTestless.TestlessDamageConnectingLocation, unless: { ownFight: true } },
+    { type: TagTypeTestless.TestlessDamageAttackingEnemy, unless: { ownFight: true } },
+    { type: TagTypeTestless.TestlessDamageEngagedEnemy, unless: { ownFight: true } },
+    { type: TagTypeTestless.TestlessDamageEvadedEnemy, unless: { ownFight: true } },
+    { type: TagTypeDamage.DamagePlus, where: { attack: "any" } },
+    TagTypeDamage.DamageRedirectAttack,
+    { type: TagTypeDamage.DamageRedirectOwnAttack, unless: { ownFight: true } },
+    TagTypeLocationMove.LocationMoveDamage,
+  ],
+});
+
+/** Dreaming: the dreaming cards of Power of the Dreamlands and everything that works with dreams. */
+export const compoundTagDreaming = defineCompound({
+  type: CompoundTagType.Dreaming,
+  tags: [
+    TagTypeKeyword.KeywordDreaming,
+    TagTypeDream.DreamRemove,
+    TagTypeDream.DreamMove,
+    TagTypeDream.DreamPlace,
+    TagTypeDream.DreamFlipAsset,
+    TagTypeDream.DreamCondition,
+    TagTypeDream.DreamPlay,
+  ],
+});
+
+/**
+ * Deck search: searches an investigator's deck or pays off being found by a search (Mandy Thompson,
+ * beside the encounter deck's deck-search-encounter). Search is the wider family.
+ */
+export const compoundTagDeckSearch = defineCompound({
+  type: CompoundTagType.DeckSearch,
+  tags: [
+    TagTypeDeckSearch.DeckSearchYou,
+    TagTypeDeckSearch.DeckSearchInvestigator,
+    TagTypeDeckSearch.DeckSearchReaction,
   ],
 });
 

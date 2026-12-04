@@ -173,7 +173,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingSkill.TimingSkillSt6DetermineResult, timing: TimingQualifier.When },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 },
-      { type: TagTypeSkillValue.SkillValueMarginAdjust },
+      { type: TagTypeSkillValue.SkillValueMarginAdjust, on: "success" },
     ],
   },
   {
@@ -201,7 +201,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeGainResource.GainResourceYou, value: 1 },
       { type: TagTypeSoak.SoakSanity, value: 2 },
-      { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
+      { type: TagTypeTimingAfter.TimingAfterFailSkillTest, penalty: true },
     ],
   },
   {
@@ -321,7 +321,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCommit.CommitBenefitsPerformer },
       { type: TagTypeGainResource.GainResourceInvestigator, value: 2 },
-      { type: TagTypeSkillTestCondition.SkillTestConditionFail },
+      { type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true },
     ],
   },
   {
@@ -363,7 +363,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCommit.CommitBenefitsPerformer },
       { type: TagTypeGainResource.GainResourceInvestigator, value: 4 },
-      { type: TagTypeSkillTestCondition.SkillTestConditionFail },
+      { type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true },
     ],
   },
   {
@@ -394,7 +394,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeGainResource.GainResourceYou, value: 1 },
       { type: TagTypeSoak.SoakSanity, value: 3 },
-      { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
+      { type: TagTypeTimingAfter.TimingAfterFailSkillTest, penalty: true },
     ],
   },
   {

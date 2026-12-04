@@ -84,7 +84,7 @@
    "{ type: TagTypeTimingWhen.TimingWhenWouldFailTest }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeSkillValue.SkillValueMarginAdjust }"
+   "{ type: TagTypeSkillValue.SkillValueMarginAdjust, on: \"fail\" }"
   ]
  },
  {
@@ -263,7 +263,7 @@
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeCancel.CancelRevelation }",
    "{ type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: 3 }",
-   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail }",
+   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true }",
    "{ type: TagTypeExile.ExileSelf }"
   ]
  },
@@ -316,7 +316,7 @@
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueMarginAdjust }"
+   "{ type: TagTypeSkillValue.SkillValueMarginAdjust, on: \"fail\" }"
   ]
  },
  {
@@ -337,7 +337,7 @@
   "name": "Chainsaw",
   "text": "Uses (3 supplies).\n[action] Spend 1 supply: <b>Fight.</b> You get +2 [combat] and deal +2 damage for this attack. If this attack fails, either place 1 supply on Chainsaw or deal 1 damage to the attacked enemy.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
+   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1, ownFight: true }",
    "{ type: TagTypeUsesStarting.UsesStartingSupply, value: 3 }",
    "{ type: TagTypeActionBold.ActionBoldFight }",
    "{ type: TagTypeCostAction.CostActionSpendSupply }",
@@ -363,7 +363,7 @@
   "name": "Déjà Vu",
   "text": "Permanent.\nIn between two scenarios of a campaign, reduce the experience cost to repurchase up to 3 cards that you exiled during the last scenario by 1 each.",
   "tags": [
-   "{ type: TagTypeCampaign.DeckSwapBetweenGames }"
+   "{ type: TagTypeCampaign.CampaignPurchaseDiscount }"
   ]
  }
 ]

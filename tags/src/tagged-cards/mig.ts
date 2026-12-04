@@ -453,9 +453,9 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeLocationConnecting.LocationConnectingEnemy },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: 1 },
-      { type: TagTypeTestless.TestlessDamageConnectingLocation, value: 1 },
-      { type: TagTypeTestless.TestlessDamageEvadedEnemy, value: 1 },
+      { type: TagTypeTestless.TestlessDamageYourLocation, value: 1, ownFight: true },
+      { type: TagTypeTestless.TestlessDamageConnectingLocation, value: 1, ownFight: true },
+      { type: TagTypeTestless.TestlessDamageEvadedEnemy, value: 1, ownFight: true },
     ],
   },
   {

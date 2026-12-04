@@ -851,6 +851,15 @@
   ]
  },
  {
+  "code": "11068a",
+  "name": "The Great Work",
+  "text": "Permanent. Limit 1 per deck. Purchase only at deck creation.\nYou earn 1 additional experience after each scenario of this campaign. If you are defeated, you are usurped by the homunculus (replace each signature card in your deck with a random basic weakness, flip this card, and swap it with your investigator for the remainder of the campaign).",
+  "type": "asset",
+  "traits": "Pact. Science.",
+  "icons": [],
+  "xp": 0
+ },
+ {
   "code": "11069",
   "name": "Katarina Sojka",
   "text": "[reaction] When you would reveal a chaos token during a skill test you are performing, exhaust Katarina Sojka: Reveal tokens from the chaos bag until a token with a symbol is revealed. Resolve that token and ignore the rest.",

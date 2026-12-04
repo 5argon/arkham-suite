@@ -217,7 +217,7 @@
   "text": "If this skill test is successful during an attack, that attack deals +1 damage.",
   "tags": [
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
-   "{ type: TagTypeDamage.DamagePlus, value: 1 }"
+   "{ type: TagTypeDamage.DamagePlus, value: 1, attack: \"any\" }"
   ]
  },
  {
@@ -289,9 +289,9 @@
   "text": "If this skill test is successful during an attack, that attack deals +1 damage (+2 damage instead if it succeeds by 2 or more).",
   "tags": [
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
-   "{ type: TagTypeDamage.DamagePlus, value: 1 }",
+   "{ type: TagTypeDamage.DamagePlus, value: 1, attack: \"any\" }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
-   "{ type: TagTypeDamage.DamagePlus, value: 2 }",
+   "{ type: TagTypeDamage.DamagePlus, value: 2, attack: \"any\" }",
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }"
   ]
  },

@@ -14,6 +14,7 @@ import { writeFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 // Internal module: allTaggedCards is intentionally NOT part of the public API.
 import { allTaggedCards } from "../dist/tagged-cards/index.js";
+import { allTagsOf } from "../dist/derived.js";
 import { COMPOUND_PREFIX, compoundTags, resolveCompounds } from "../dist/index.js";
 import { root } from "./lib.ts";
 
@@ -31,8 +32,8 @@ const cards = allTaggedCards.map((c) => ({
   subtype: c.subtype,
   icons: c.icons,
   tags: [
-    ...c.tags,
-    ...resolveCompounds(c.tags).map((type) => ({ type })),
+    ...allTagsOf(c),
+    ...resolveCompounds(allTagsOf(c)).map((type) => ({ type })),
   ],
 }));
 await writeFile(join(outDir, "cards.json"), JSON.stringify(cards, null, 2));
@@ -44,7 +45,7 @@ await writeFile(join(outDir, "compound-tags.json"), JSON.stringify(compounds, nu
 // 3. Sorted vocabulary of every distinct base tag type used on a card.
 const vocab = new Set<string>();
 for (const c of allTaggedCards) {
-  for (const t of c.tags) vocab.add(t.type);
+  for (const t of allTagsOf(c)) vocab.add(t.type);
 }
 await writeFile(
   join(outDir, "tags.json"),

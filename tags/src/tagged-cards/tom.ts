@@ -325,7 +325,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat"],
     tags: [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
-      { type: TagTypeDamage.DamagePlus, value: 1 },
+      { type: TagTypeDamage.DamagePlus, value: 1, attack: "any" },
     ],
   },
   {
@@ -418,9 +418,9 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat", "combat"],
     tags: [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
-      { type: TagTypeDamage.DamagePlus, value: 1 },
+      { type: TagTypeDamage.DamagePlus, value: 1, attack: "any" },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
-      { type: TagTypeDamage.DamagePlus, value: 2 },
+      { type: TagTypeDamage.DamagePlus, value: 2, attack: "any" },
       { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },

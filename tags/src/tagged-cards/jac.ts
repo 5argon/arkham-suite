@@ -370,7 +370,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "intellect", "intellect"],
     tags: [
-      { type: TagTypeCancel.CancelChaos },
+      { type: TagTypeCancel.CancelOwnEffect },
       { type: TagTypeChaosEffect.ChaosEffectResolveAdditional },
     ],
   },

@@ -15,7 +15,7 @@ import { join } from "node:path";
 import { flagValue, loadCorpus, referenceDir } from "./lib.ts";
 
 const outPath = flagValue(process.argv.slice(2), "--out") ?? join(referenceDir, "_corpus.tsv");
-const corpus = await loadCorpus();
+const corpus = await loadCorpus({ derived: true });
 const { resolveCompounds } = await import("../dist/index.js");
 
 const argsOf = (t: Record<string, unknown>) => {

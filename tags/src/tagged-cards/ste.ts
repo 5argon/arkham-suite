@@ -155,7 +155,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingWhen.TimingWhenWouldFailTest },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
-      { type: TagTypeSkillValue.SkillValueMarginAdjust },
+      { type: TagTypeSkillValue.SkillValueMarginAdjust, on: "fail" },
     ],
   },
   {
@@ -379,7 +379,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeCancel.CancelRevelation },
       { type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: 3 },
-      { type: TagTypeSkillTestCondition.SkillTestConditionFail },
+      { type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true },
       { type: TagTypeExile.ExileSelf },
     ],
   },
@@ -444,7 +444,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1 },
-      { type: TagTypeSkillValue.SkillValueMarginAdjust },
+      { type: TagTypeSkillValue.SkillValueMarginAdjust, on: "fail" },
     ],
   },
   {
@@ -471,7 +471,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat", "combat", "combat"],
     tags: [
-      { type: TagTypeTestless.TestlessDamageYourLocation, value: 1 },
+      { type: TagTypeTestless.TestlessDamageYourLocation, value: 1, ownFight: true },
       { type: TagTypeUsesStarting.UsesStartingSupply, value: 3 },
       { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeCostAction.CostActionSpendSupply },
@@ -503,7 +503,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: [],
     tags: [
-      { type: TagTypeCampaign.DeckSwapBetweenGames },
+      { type: TagTypeCampaign.CampaignPurchaseDiscount },
     ],
   },
 ];

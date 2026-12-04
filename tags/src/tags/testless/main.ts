@@ -19,19 +19,24 @@ interface TagTestlessWithValueBase extends TagTestlessBase {
   value: DynamicValue;
 }
 
-export interface TagTestlessDamageYourLocation extends TagTestlessWithValueBase {
+interface TagTestlessDamageBase extends TagTestlessWithValueBase {
+  /** Dealt as part of the card's OWN Fight ability (Storm of Spirits, Chainsaw), not beside it. */
+  ownFight?: true;
+}
+
+export interface TagTestlessDamageYourLocation extends TagTestlessDamageBase {
   type: TagTypeTestless.TestlessDamageYourLocation;
 }
 
-export interface TagTestlessDamageYourLocationMultiple extends TagTestlessWithValueBase {
+export interface TagTestlessDamageYourLocationMultiple extends TagTestlessDamageBase {
   type: TagTypeTestless.TestlessDamageYourLocationMultiple;
 }
 
-export interface TagTestlessDamageConnectingLocation extends TagTestlessWithValueBase {
+export interface TagTestlessDamageConnectingLocation extends TagTestlessDamageBase {
   type: TagTypeTestless.TestlessDamageConnectingLocation;
 }
 
-export interface TagTestlessDamageAttackingEnemy extends TagTestlessWithValueBase {
+export interface TagTestlessDamageAttackingEnemy extends TagTestlessDamageBase {
   type: TagTypeTestless.TestlessDamageAttackingEnemy;
 }
 
@@ -49,12 +54,12 @@ export interface TagTestlessEvade extends TagTestlessBase {
 }
 
 /** Deal damage with no test to the enemy you just EVADED (only that enemy, not any at your location) — e.g. Blinding Light. */
-export interface TagTestlessDamageEvadedEnemy extends TagTestlessWithValueBase {
+export interface TagTestlessDamageEvadedEnemy extends TagTestlessDamageBase {
   type: TagTypeTestless.TestlessDamageEvadedEnemy;
 }
 
 /** Deal testless damage to an enemy ENGAGED with you outside an attack — the one that just engaged you (Zoey's Cross) or ones you engage (Taunt (3), Mano a Mano) — not every enemy at your location (testless-damage-your-location-multiple). */
-export interface TagTestlessDamageEngagedEnemy extends TagTestlessWithValueBase {
+export interface TagTestlessDamageEngagedEnemy extends TagTestlessDamageBase {
   type: TagTypeTestless.TestlessDamageEngagedEnemy;
 }
 

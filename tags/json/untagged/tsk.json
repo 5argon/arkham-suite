@@ -57,7 +57,7 @@
    "{ type: TagTypeHeal.HealDamageInvestigator, value: 5 }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeTestInitiate.TestInitiateIntellect, difficulty: 4 }",
-   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail }"
+   "{ type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true }"
   ]
  },
  {
@@ -397,7 +397,7 @@
    "{ type: TagTypeEnemyRestriction.EnemyTraitRestriction, trait: \"Humanoid\" }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Combat, instead: SkillType.Agility, action: BasicAction.Evade }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }",
-   "{ type: TagTypeDoom.DoomRemove }",
+   "{ type: TagTypeDoom.DoomRemove, from: \"enemy\" }",
    "{ type: TagTypeAttach.AttachEnemy }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeEnemyDebuff.EnemyDoesNotReady }",
@@ -494,7 +494,8 @@
    "{ type: TagTypeTraitSupport.TraitSupportTome }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }",
    "{ type: TagTypeAttach.AttachAsset }",
-   "{ type: TagTypeCampaign.DeckSwapBetweenGames }",
+   "{ type: TagTypeCampaign.CampaignUpgradeSheet }",
+   "{ type: TagTypeCampaign.CampaignUpgradeDiscount }",
    "{ type: TagTypeTimingGame.TimingGameEnds }"
   ]
  },
@@ -593,7 +594,7 @@
    "{ type: TagTypeSkillValue.SkillValueFailByOrLess, amount: 1 }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeAuto.AutoSuccess }",
-   "{ type: TagTypeSkillValue.SkillValueMarginAdjust }"
+   "{ type: TagTypeSkillValue.SkillValueMarginAdjust, on: \"success\" }"
   ]
  },
  {
@@ -700,7 +701,7 @@
    "{ type: TagTypeTestInitiate.TestInitiateIntellect, difficulty: 1 }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByDynamic }",
    "{ type: TagTypeDuration.DurationNext, window: \"round\" }",
-   "{ type: TagTypeDamage.DamagePlus, value: \"dynamic\" }",
+   "{ type: TagTypeDamage.DamagePlus, value: \"dynamic\", attack: \"any\" }",
    "{ type: TagTypeHeal.HealDamageInvestigator, value: \"dynamic\" }",
    "{ type: TagTypeHeal.HealHorrorInvestigator, value: \"dynamic\" }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
@@ -727,9 +728,9 @@
   "text": "Customizable. When you purchase Friends in Low Places, choose and record a [[Trait]] on its upgrade sheet.\nLook at the top 6 cards of your deck. For each looked-at card with the chosen [[Trait]](s), you may spend 1 resource to add that card to your hand. Shuffle the remaining cards into your deck.",
   "tags": [
    "{ type: TagTypeCustomizable.Customizable }",
-   "{ type: TagTypeDeckSearch.DeckSearchYou, range: { type: \"top\", cards: 6 } }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
-   "{ type: TagTypeDeckLook.DeckLookYou, value: 6, reorder: false }"
+   "{ type: TagTypeDeckLook.DeckLookYou, value: 6, reorder: false }",
+   "{ type: TagTypeDeckLook.DeckLookTake }"
   ]
  },
  {
@@ -954,7 +955,8 @@
    "{ type: TagTypeTimingGame.TimingGameDrawOpeningHands }",
    "{ type: TagTypeTraitSupport.TraitSupportIllicit }",
    "{ type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnBegins, timing: TimingQualifier.When }",
-   "{ type: TagTypeCostReaction.CostReactionSpendResource }"
+   "{ type: TagTypeCostReaction.CostReactionSpendResource }",
+   "{ type: TagTypeDeckDraw.DeckDrawAttached, value: 1 }"
   ]
  },
  {
@@ -1019,7 +1021,7 @@
    "{ type: TagTypeCostOther.CostAddDoomSelf, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
-   "{ type: TagTypeDoom.DoomRemove }"
+   "{ type: TagTypeDoom.DoomRemove, from: \"own-card\" }"
   ]
  },
  {
@@ -1033,7 +1035,7 @@
    "{ type: TagTypeCostOther.CostAddDoomSelf, value: 1 }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }",
    "{ type: TagTypeLocationProperty.LocationClueZero }",
-   "{ type: TagTypeDoom.DoomRemove }",
+   "{ type: TagTypeDoom.DoomRemove, from: \"own-card\" }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }"
   ]
  },
@@ -1049,7 +1051,7 @@
    "{ type: TagTypeHeal.HealHorrorInvestigator, value: 2 }",
    "{ type: TagTypeHeal.HealDamageInvestigator, value: 1 }",
    "{ type: TagTypeHeal.HealHorrorInvestigator, value: 1 }",
-   "{ type: TagTypeDoom.DoomRemove }"
+   "{ type: TagTypeDoom.DoomRemove, from: \"own-card\" }"
   ]
  },
  {
@@ -1065,7 +1067,7 @@
    "{ type: TagTypeLocationConnecting.LocationConnectingEnemy }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1, action: BasicAction.Evade }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
-   "{ type: TagTypeDoom.DoomRemove }",
+   "{ type: TagTypeDoom.DoomRemove, from: \"own-card\" }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }"
   ]
  },
@@ -1130,7 +1132,7 @@
    "{ type: TagTypeDoom.DoomAdd, target: \"own-card\" }",
    "{ type: TagTypeSkillCommit.SkillCommitGainIcon }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
-   "{ type: TagTypeDoom.DoomRemove }",
+   "{ type: TagTypeDoom.DoomRemove, from: \"own-card\" }",
    "{ type: TagTypeUsesSupport.UsesSupportAmmo, supportType: \"place\", conditional: true }",
    "{ type: TagTypeUsesSupport.UsesSupportCharge, supportType: \"place\", conditional: true }",
    "{ type: TagTypeUsesSupport.UsesSupportSupply, supportType: \"place\", conditional: true }",
@@ -1166,7 +1168,7 @@
   "text": "Fast. Play only during your turn.\nRemove all doom from a non-[[Elite]] card at your location.",
   "tags": [
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
-   "{ type: TagTypeDoom.DoomRemove }",
+   "{ type: TagTypeDoom.DoomRemove, from: \"own-card\" }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }"
   ]
  },
@@ -1180,7 +1182,7 @@
    "{ type: TagTypeControl.ControlYourCard }",
    "{ type: TagTypeReady.ReadyAsset }",
    "{ type: TagTypeUsesSupport.UsesSupportCharge, supportType: \"place\" }",
-   "{ type: TagTypeDoom.DoomRemove }"
+   "{ type: TagTypeDoom.DoomRemove, from: \"own-card\" }"
   ]
  },
  {
@@ -1208,7 +1210,7 @@
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 3, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeReady.ReadySelf }",
-   "{ type: TagTypeDoom.DoomRemove }"
+   "{ type: TagTypeDoom.DoomRemove, from: \"own-card\" }"
   ]
  },
  {
@@ -1224,7 +1226,7 @@
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2, action: BasicAction.Investigate }",
    "{ type: TagTypeReady.ReadySelf }",
-   "{ type: TagTypeDoom.DoomRemove }",
+   "{ type: TagTypeDoom.DoomRemove, from: \"own-card\" }",
    "{ type: TagTypeLocationProperty.LocationClueZero }"
   ]
  },
@@ -1243,7 +1245,7 @@
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 3, action: BasicAction.Evade }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
    "{ type: TagTypeReady.ReadySelf }",
-   "{ type: TagTypeDoom.DoomRemove }"
+   "{ type: TagTypeDoom.DoomRemove, from: \"own-card\" }"
   ]
  },
  {
@@ -1390,7 +1392,8 @@
   "tags": [
    "{ type: TagTypeActionAdditional.ActionAdditional, target: \"investigator\" }",
    "{ type: TagTypeExile.ExileSelf }",
-   "{ type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnEnds, timing: TimingQualifier.Before }"
+   "{ type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnEnds, timing: TimingQualifier.Before }",
+   "{ type: TagTypeCondition.ConditionFailedTests }"
   ]
  },
  {
@@ -1400,7 +1403,7 @@
   "tags": [
    "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeSkillCommit.SkillCommitNoIcons }",
-   "{ type: TagTypeDeckLook.DeckLookEncounter, value: 3, reorder: false }",
+   "{ type: TagTypeDeckLook.DeckRevealEncounter, value: 3 }",
    "{ type: TagTypeDeckDraw.DeckDrawEncounter, value: 1 }",
    "{ type: TagTypeDeckDiscard.DeckDiscardEncounter }",
    "{ type: TagTypeClueDiscover.ClueDiscoverAnyLocation, value: 1 }"
@@ -1441,7 +1444,8 @@
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeSoak.SoakHealth, value: 2 }",
    "{ type: TagTypeSoak.SoakSanity, value: 2 }",
-   "{ type: TagTypeTimingAfter.TimingAfterDrawCard }"
+   "{ type: TagTypeTimingAfter.TimingAfterDrawCard }",
+   "{ type: TagTypeDeckDraw.DeckDrawAttached, value: 1 }"
   ]
  },
  {
@@ -1489,7 +1493,7 @@
    "{ type: TagTypeDoom.DoomAdd, target: \"agenda\" }",
    "{ type: TagTypeHeal.HealDamageInvestigator, value: 3 }",
    "{ type: TagTypeHeal.HealHorrorInvestigator, value: 3 }",
-   "{ type: TagTypeDoom.DoomRemove }",
+   "{ type: TagTypeDoom.DoomRemove, from: \"agenda\" }",
    "{ type: TagTypeDamage.DamageToInvestigator, value: 1 }",
    "{ type: TagTypeRfg.RfgSelf }"
   ]
@@ -1522,7 +1526,7 @@
   "text": "As an additional cost to play Refine, spend an action.\nImmediately mark a checkbox on an upgrade sheet for a customizable card you own, even if it is not in play.\nMax once per game for each investigator.",
   "tags": [
    "{ type: TagTypeCostOther.CostPlaySpendAction }",
-   "{ type: TagTypeCampaign.DeckSwapBetweenGames }"
+   "{ type: TagTypeCampaign.CampaignUpgradeSheet }"
   ]
  },
  {
