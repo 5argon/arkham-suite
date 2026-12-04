@@ -43,5 +43,6 @@ export function compoundTagsContaining(type: TagType): CompoundTagBase[] {
 export function resolveCompounds(tags: Tag[]): CompoundTagType[] {
   return compoundTags
     .filter((ct) => ct.tags.some((m) => tags.some((t) => memberMatches(m, t))))
+    .filter((ct) => !ct.notWith?.some((type) => tags.some((t) => t.type === type)))
     .map((c) => c.type);
 }

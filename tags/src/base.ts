@@ -48,4 +48,9 @@ export interface CompoundTagMember {
 export interface CompoundTagBase {
   type: CompoundTagType;
   tags: (TagType | CompoundTagMember)[];
+  /**
+   * A card with any of these tags is not a member, whatever its members say: Testless leaves out a
+   * card whose effect sits in skill test timing (Cheap Shot's evade comes in ST.7 of its Fight).
+   */
+  notWith?: TagType[];
 }
