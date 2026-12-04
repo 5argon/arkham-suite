@@ -192,6 +192,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingAfter.TimingAfterPlayCard, cardType: "asset" },
       { type: TagTypePlayArea.PlayAreaToHand },
       { type: TagTypeGainKeyword.GainKeywordFastOther },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, cardType: "asset" },
     ],
   },
   {
@@ -205,7 +206,8 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckSearch.DeckSearchYou, range: "all" },
       { type: TagTypeTraitSupport.TraitSupportSpell },
       { type: TagTypeTraitSupport.TraitSupportItem },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck", trait: "Spell", cardType: "asset" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck", trait: "Item", cardType: "asset" },
       { type: TagTypeCostDiscount.CostDiscount, value: 2 },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
       { type: TagTypeAoo.AooNoProvoke },
@@ -796,6 +798,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTraitSupport.TraitSupportItem },
       { type: TagTypeCostDiscount.CostDiscount, value: 2 },
       { type: TagTypePlayArea.PlayAreaToHand },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Item", cardType: "asset" },
     ],
   },
   {

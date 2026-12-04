@@ -109,6 +109,67 @@ describe('tag search', () => {
 		expect(searchCards('')).toHaveProperty('cards');
 	});
 
+	it('finds every card that gives Old Shotgun ammo', () => {
+		// Old Shotgun: "Uses (0 ammo). While playing an event, treat Old Shotgun's uses value as 2." An
+		// event playing it (an asset that is an Item, Weapon or Firearm, or any card) makes it enter play
+		// with 2. Then a card placing ammo on it; one replenishing only during an event (Swift Reload).
+		const plays = [
+			'play-area-play-from-hand',
+			'play-area-into-play-from-hand',
+			'play-area-into-play-from-deck',
+			'play-area-into-play-from-discard',
+			'play-area-play-from-other-zone',
+			'play-area-play-ignoring-cost'
+		];
+		const anyAsset =
+			'cardType:!event,cardType:!skill,cls:,level:,keyword:,self:!true,named:!true,later:!true';
+		const playsIt = plays.flatMap((tag) =>
+			['Item', 'Weapon', 'Firearm', ''].map((trait) => `"${tag}{trait:${trait},${anyAsset}}"`)
+		);
+		const query =
+			`t == "event" & ct ?? [${playsIt.join(', ')}]` +
+			' | ct == "uses-support-ammo{double:!true,replenish:!true}"' +
+			' | t == "event" & ct == "uses-support-ammo{replenish:true}"';
+		const found = codes(query)
+			.map((c) => `${cardByCode(c)?.name} (${c})`)
+			.sort();
+		// Not Contraband (02109), doubling 0 ammo, nor Ghastly Possession, replenishing outside an event;
+		// not Custom Grip nor Black Market, whose plays come after the event resolves.
+		expect(found).toEqual([
+			'"For my next trick..." (12011)',
+			'"I\'ll take that!" (09067)',
+			'"You owe me one!" (05319)',
+			'Cleaning Kit (10020)',
+			'Cleaning Kit (10033)',
+			'Contraband (51005)',
+			'Custom Ammunition (04193)',
+			'Custom Modifications (09023)',
+			'Ever Vigilant (03023)',
+			'Ever Vigilant (09039)',
+			'Extra Ammunition (01526)',
+			'False Surrender (10070)',
+			'Hold Up (10026)',
+			'Leading Lady (Enchantress) (90091)',
+			'Leading Lady (Femme Fatale) (90090)',
+			'Leading Lady (Final Girl) (90092)',
+			'Leading Lady (Heroine) (90088)',
+			'Leading Lady (Mentor) (90089)',
+			'Locked and Loaded (11030)',
+			'Michael McGlen (11011)',
+			'One in the Chamber (09029)',
+			'Prepared for the Worst (09036)',
+			'Prestidigitation (12052)',
+			'Primed for Action (11023)',
+			'Salvage (09116)',
+			'Sleight of Hand (03029)',
+			'Stock Ammo Reload (60175)',
+			'Swift Reload (06161)',
+			'Tommy Muldoon (60151)',
+			'Untimely Transaction (08051)',
+			'Venturer (04018)'
+		]);
+	});
+
 	it('adds and removes tags in the text of a query', () => {
 		expect(withTag('', 'c-draw')).toBe('ct == "c-draw"');
 		expect(withTag('t == "event" | t == "skill"', 'c-draw')).toBe(

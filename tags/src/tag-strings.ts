@@ -595,6 +595,8 @@ export const tagStrings: Record<string, Record<string, string>> = {
     "desc_tag_play_area_to_hand": "Returns a card from play to your hand, often to replay it or save it from the discard pile (e.g. Magnifying Glass).",
     "desc_tag_play_area_to_deck": "Sends a card back into your deck instead of the discard pile, shuffled in or placed on the bottom (e.g. Improvised Shield).",
     "desc_tag_play_area_into_play_from_hand": "Puts a card from your hand directly into play, skipping the normal play action or cost (e.g. Sleight of Hand).",
+    "tag_play_area_play_from_hand": "Play Area/Play From Hand",
+    "desc_tag_play_area_play_from_hand": "Plays a card from your hand as part of its effect, often cheaper (e.g. Ever Vigilant, Primed for Action), or plays itself (Winds of Power).",
     "desc_tag_play_area_into_play_from_deck": "Puts a card directly into play from a deck, skipping your hand (e.g. Dr. Elli Horowitz).",
     "desc_tag_play_area_into_play_from_discard": "Puts a card directly into play from a discard pile (e.g. A Chance Encounter).",
     "desc_tag_play_area_play_from_other_zone": "Plays a card, paying its cost, from outside your hand, such as a discard pile, your deck or another player's hand (e.g. Wendy's Amulet).",

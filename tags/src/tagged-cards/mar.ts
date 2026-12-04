@@ -84,7 +84,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeCostFree.CostFreeDamageSelf },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
-      { type: TagTypeUsesSupport.UsesSupportCharge, supportType: "place" },
+      { type: TagTypeUsesSupport.UsesSupportCharge, supportType: "place", replenish: true },
       { type: TagTypeSoak.SoakHealth, value: 3 },
     ],
   },
@@ -259,6 +259,8 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTraitSupport.TraitSupportSpell },
       { type: TagTypeCostDiscount.CostDiscount, value: 3 },
       { type: TagTypeAoo.AooNoProvoke },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Spell", cardType: "asset" },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Ritual", cardType: "asset" },
     ],
   },
   {
@@ -285,7 +287,8 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "agility"],
     tags: [
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, trait: "Spell", cardType: "asset" },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, trait: "Charm", cardType: "asset" },
       { type: TagTypeTraitSupport.TraitSupportSpell },
       { type: TagTypeTraitSupport.TraitSupportCharm },
       { type: TagTypePlayArea.PlayAreaToDeck },

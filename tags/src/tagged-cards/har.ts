@@ -255,7 +255,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "intellect"],
     tags: [
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, self: true },
       { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeGainResource.GainResourceYou, value: 2 },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
@@ -326,6 +326,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypePlayArea.PlayAreaToHand },
       { type: TagTypeTraitSupport.TraitSupportTome },
       { type: TagTypeCostDiscount.CostDiscount, value: 2 },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Tome", cardType: "asset" },
     ],
   },
   {
@@ -383,7 +384,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "wild"],
     tags: [
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, self: true },
       { type: TagTypeGainResource.GainResourceYou, value: 3 },
       { type: TagTypeGainResource.GainResourceYou, value: 4 },
       { type: TagTypeCondition.ConditionHandSize, comparison: "min", value: 10 },
@@ -492,6 +493,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeCondition.ConditionHandSize, comparison: "min", value: 8 },
       { type: TagTypeGainKeyword.GainKeywordFastOther },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, cardType: "event" },
     ],
   },
   {

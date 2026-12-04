@@ -171,7 +171,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "agility"],
     tags: [
       { type: TagTypeDeckSearch.DeckSearchInvestigator, range: { type: "top", cards: 9 } },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck", cardType: "asset", level: 0 },
       { type: TagTypeDream.DreamPlay },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
     ],
@@ -216,7 +216,8 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostAction.CostActionSpendResource, value: 5, comparison: "max" },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeDream.DreamPlay },
-      { type: TagTypePlayArea.PlayAreaPlayIgnoringCost },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, keyword: "dreaming" },
+      { type: TagTypePlayArea.PlayAreaPlayIgnoringCost, keyword: "dreaming" },
     ],
   },
   {
@@ -310,7 +311,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingAfter.TimingAfterEntersPlay },
       { type: TagTypeHeal.HealDamageYou, value: 1 },
       { type: TagTypeGainResource.GainResourceYou, value: 1 },
-      { type: TagTypeUsesSupport.UsesSupportCharge, supportType: "place" },
+      { type: TagTypeUsesSupport.UsesSupportCharge, supportType: "place", replenish: true },
       { type: TagTypeCostFree.CostFreeSpendResource, value: 2 },
       { type: TagTypeDream.DreamFlipAsset, value: 2 },
       { type: TagTypeTraitSupport.TraitSupportSpell },
@@ -346,6 +347,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnEnds, timing: TimingQualifier.When },
       { type: TagTypeDream.DreamCondition },
       { type: TagTypeDream.DreamPlay },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, keyword: "dreaming" },
     ],
   },
   {
@@ -416,7 +418,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", self: true },
       { type: TagTypeDream.DreamFlipAsset, value: 2 },
       { type: TagTypeDiscardPile.DiscardPileToDeck, bottom: true },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 2, action: BasicAction.Investigate },
@@ -479,7 +481,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeDeckSearch.DeckSearchYou, range: { type: "top", cards: 9 } },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck", trait: "Dreamlands" },
       { type: TagTypeCostDiscount.CostDiscount, value: 1 },
       { type: TagTypeDream.DreamPlay },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },

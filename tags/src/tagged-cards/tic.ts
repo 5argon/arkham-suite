@@ -137,6 +137,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypePlayArea.PlayAreaToHand },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeGainKeyword.GainKeywordFastOther },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, cardType: "asset" },
     ],
   },
   {
@@ -1148,6 +1149,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosReveal.ChaosRevealTokenCurse },
       { type: TagTypeChaosReveal.ChaosRevealTokenBless },
       { type: TagTypeChaosPayoff.ChaosSymbolPayoff },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, self: true },
       { type: TagTypePlayArea.PlayAreaPlayIgnoringCost, self: true },
       { type: TagTypeSoak.SoakHealth, value: 3 },
       { type: TagTypeSoak.SoakSanity, value: 2 },

@@ -88,7 +88,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeUsesStarting.UsesStartingCharge, value: 3 },
       { type: TagTypeCostAction.CostActionSpendCharge },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, cardType: "asset" },
       { type: TagTypeSkillValue.SkillValueSucceedByDynamic },
     ],
   },

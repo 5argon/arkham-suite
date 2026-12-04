@@ -538,8 +538,8 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "intellect"],
     tags: [
       { type: TagTypeLocationYour.LocationYourInvestigator },
-      { type: TagTypeUsesSupport.UsesSupportAmmo, supportType: "place" },
-      { type: TagTypeUsesSupport.UsesSupportSupply, supportType: "place" },
+      { type: TagTypeUsesSupport.UsesSupportAmmo, supportType: "place", double: true },
+      { type: TagTypeUsesSupport.UsesSupportSupply, supportType: "place", double: true },
     ],
   },
   {
@@ -630,7 +630,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDamage.DamagePlus, value: 2 },
       { type: TagTypeExile.ExileSelf },
       { type: TagTypeDeckSearch.DeckSearchInvestigator, range: { type: "top", cards: 9 } },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromDeck },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromDeck, trait: "Ally", cardType: "asset" },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
       { type: TagTypeTraitSupport.TraitSupportAlly },
     ],
@@ -1315,7 +1315,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "intellect"],
     tags: [
       { type: TagTypePlayArea.PlayAreaFromInvestigator },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard, trait: "Ally", cardType: "asset" },
       { type: TagTypeTraitSupport.TraitSupportAlly },
       { type: TagTypeRecursion.RecursionAsset },
     ],

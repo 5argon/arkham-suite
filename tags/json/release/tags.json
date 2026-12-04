@@ -1823,6 +1823,11 @@
    "group": "play-area",
    "description": "Puts a card from your hand directly into play, skipping the normal play action or cost (e.g. Sleight of Hand)."
   },
+  "play-area-play-from-hand": {
+   "name": "Play Area/Play From Hand",
+   "group": "play-area",
+   "description": "Plays a card from your hand as part of its effect, often cheaper (e.g. Ever Vigilant, Primed for Action), or plays itself (Winds of Power)."
+  },
   "play-area-play-from-other-zone": {
    "name": "Play Area/Play From Other Zone",
    "group": "play-area",

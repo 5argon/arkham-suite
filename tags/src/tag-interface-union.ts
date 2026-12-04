@@ -431,6 +431,7 @@ import type {
   TagPlayAreaIntoPlayFromDeck,
   TagPlayAreaIntoPlayFromDiscard,
   TagPlayAreaIntoPlayFromHand,
+  TagPlayAreaPlayFromHand,
   TagPlayAreaPlayFromOtherZone,
   TagPlayAreaPlayIgnoringCost,
   TagPlayAreaToDeck,
@@ -1029,6 +1030,7 @@ export type Tag =
   | TagPlayAreaIntoPlayFromDeck
   | TagPlayAreaIntoPlayFromDiscard
   | TagPlayAreaIntoPlayFromHand
+  | TagPlayAreaPlayFromHand
   | TagPlayAreaPlayFromOtherZone
   | TagPlayAreaPlayIgnoringCost
   | TagPlayAreaToDeck

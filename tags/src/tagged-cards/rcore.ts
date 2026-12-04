@@ -131,7 +131,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["wild", "wild"],
     tags: [
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", cardType: "event" },
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeTimingAfter.TimingAfterPlayCard, cardType: "event" },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },

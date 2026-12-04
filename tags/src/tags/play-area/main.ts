@@ -3,6 +3,7 @@ import { TagBase } from "../../base.js";
 export enum TagTypePlayArea {
   PlayAreaToHand = "play-area-to-hand",
   PlayAreaToDeck = "play-area-to-deck",
+  PlayAreaPlayFromHand = "play-area-play-from-hand",
   PlayAreaIntoPlayFromHand = "play-area-into-play-from-hand",
   PlayAreaIntoPlayFromDeck = "play-area-into-play-from-deck",
   PlayAreaIntoPlayFromDiscard = "play-area-into-play-from-discard",
@@ -13,6 +14,34 @@ export enum TagTypePlayArea {
 
 interface TagPlayAreaBase extends TagBase {}
 
+/**
+ * What a play may be, in the card's words: each detail narrows it, none leaves any card. Give one tag per
+ * trait named ("a [[Spell]] or [[Ritual]] asset" is two).
+ */
+interface TagPlayAreaPlayBase extends TagPlayAreaBase {
+  /** A trait the played card has ("an [[Item]] asset"). */
+  trait?: string;
+  /** A class the played card is ("[seeker] assets", Unearth the Ancients). */
+  cls?: string;
+  /** The type of the played card, when named ("an event", Farsight; "assets", Ever Vigilant). */
+  cardType?: "asset" | "event" | "skill";
+  /** The level the played card is ("a level 0 non-weakness asset", Oneiric Insight). */
+  level?: number;
+  /** A keyword the played card has ("a card with dreaming X", Sigil of Thalarion). */
+  keyword?: string;
+  /** It plays only itself or a copy of it (Short Rest, Winds of Power, the Tarot cards' "Put it into
+   *  play"): no other card. */
+  self?: true;
+  /** Only the cards it names or records (Hope, Zeal and Augur; Eldritch Brand's branded spell). */
+  named?: true;
+  /**
+   * The card is played later, not while this card resolves: an ability of an event once attached (Custom
+   * Grip), or cards set aside to be played until the next phase (Black Market). An asset entering play
+   * this way is not entering "while playing an event" (Old Shotgun's 2 ammo).
+   */
+  later?: true;
+}
+
 export interface TagPlayAreaToHand extends TagPlayAreaBase {
   type: TagTypePlayArea.PlayAreaToHand;
 }
@@ -21,18 +50,27 @@ export interface TagPlayAreaToDeck extends TagPlayAreaBase {
   type: TagTypePlayArea.PlayAreaToDeck;
 }
 
+/**
+ * "Play a card from your hand" as part of this effect, paying its cost or less (Ever Vigilant, Primed for
+ * Action, Prestidigitation), "Play it" (Winds of Power, of itself). Putting it into play instead, without
+ * playing it, is play-area-into-play-from-hand.
+ */
+export interface TagPlayAreaPlayFromHand extends TagPlayAreaPlayBase {
+  type: TagTypePlayArea.PlayAreaPlayFromHand;
+}
+
 /** Put a card directly INTO play from hand, bypassing the normal play action/cost. */
-export interface TagPlayAreaIntoPlayFromHand extends TagPlayAreaBase {
+export interface TagPlayAreaIntoPlayFromHand extends TagPlayAreaPlayBase {
   type: TagTypePlayArea.PlayAreaIntoPlayFromHand;
 }
 
 /** Tutor a card directly into play from your deck. */
-export interface TagPlayAreaIntoPlayFromDeck extends TagPlayAreaBase {
+export interface TagPlayAreaIntoPlayFromDeck extends TagPlayAreaPlayBase {
   type: TagTypePlayArea.PlayAreaIntoPlayFromDeck;
 }
 
 /** Put a card (or a copy) directly into play from a discard pile. */
-export interface TagPlayAreaIntoPlayFromDiscard extends TagPlayAreaBase {
+export interface TagPlayAreaIntoPlayFromDiscard extends TagPlayAreaPlayBase {
   type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard;
 }
 
@@ -41,7 +79,7 @@ export interface TagPlayAreaIntoPlayFromDiscard extends TagPlayAreaBase {
  * another investigator play it. Distinct from the into-play "cheat" members
  * (which bypass the play action) and from recursion (return-to-hand-first).
  */
-export interface TagPlayAreaPlayFromOtherZone extends TagPlayAreaBase {
+export interface TagPlayAreaPlayFromOtherZone extends TagPlayAreaPlayBase {
   type: TagTypePlayArea.PlayAreaPlayFromOtherZone;
   zone: "discard" | "top-deck" | "deck" | "other-hand" | "attached" | "set-aside";
 }
@@ -62,11 +100,8 @@ export interface TagPlayAreaFromInvestigator extends TagPlayAreaBase {
  * from cost-discount (which reduces the price), this waives it. Ability-activation
  * cost waivers are action-activate-ignoring-cost instead.
  */
-export interface TagPlayAreaPlayIgnoringCost extends TagPlayAreaBase {
+export interface TagPlayAreaPlayIgnoringCost extends TagPlayAreaPlayBase {
   type: TagTypePlayArea.PlayAreaPlayIgnoringCost;
-  /**
-   * It plays only this card, or another copy of it (Tristan Botley, Easy Mark, Tony's .38 Long Colt):
-   * no other card gets cheaper, so it is not Economy, as cost-discount-self is not.
-   */
-  self?: true;
+  // `self` (Tristan Botley, Easy Mark, Tony's .38 Long Colt): no other card gets cheaper, so it is not
+  // Economy, as cost-discount-self is not.
 }

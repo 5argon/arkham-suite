@@ -39,7 +39,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeBuffAssetStats.BuffAssetHealth, value: 1 },
       { type: TagTypeBuffAssetStats.BuffAssetSanity, value: 1 },
       { type: TagTypeTimingGame.TimingGameBegins },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true },
     ],
   },
   {
@@ -68,7 +68,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCondition.ConditionHandSize, comparison: "min", value: 8 },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeTimingGame.TimingGameBegins },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true },
     ],
   },
   {
@@ -98,7 +98,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 3 },
       { type: TagTypeCostReaction.CostReactionDiscardSelf },
       { type: TagTypeTimingGame.TimingGameBegins },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true },
       { type: TagTypeSkillValue.SkillValueMarginAdjust, on: "success" },
     ],
   },
@@ -128,7 +128,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSlotAdditional.SlotAdditionalArcane },
       { type: TagTypeSlotConvert.SlotConvert, from: "arcane", to: "accessory" },
       { type: TagTypeTimingGame.TimingGameBegins },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true },
     ],
   },
   {
@@ -160,7 +160,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckShuffle.DeckShuffleEncounter },
       { type: TagTypeDeckDraw.DeckDrawEncounter, value: 1 },
       { type: TagTypeTimingGame.TimingGameBegins },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true },
     ],
   },
   {
@@ -188,7 +188,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeCostDiscount.CostDiscount, value: 1 },
       { type: TagTypeTimingGame.TimingGameBegins },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true },
     ],
   },
   {
@@ -202,7 +202,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSlotAdditional.SlotAdditionalTarot },
       { type: TagTypeSkillCommit.SkillCommitGainIcon },
       { type: TagTypeTimingGame.TimingGameBegins },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true },
       { type: TagTypeTraitSupport.TraitSupportTarot },
     ],
   },

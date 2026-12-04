@@ -96,6 +96,8 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeUsesSupport.UsesSupportAmmo, supportType: "place" },
       { type: TagTypeUsesSupport.UsesSupportSupply, supportType: "place" },
+      { type: TagTypeUsesSupport.UsesSupportAmmo, supportType: "place", double: true },
+      { type: TagTypeUsesSupport.UsesSupportSupply, supportType: "place", double: true },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
     ],
   },

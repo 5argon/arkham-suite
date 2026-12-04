@@ -22,6 +22,14 @@ interface TagUsesSupportBase extends TagBase {
    * mirrors the `conditional` flag on uses-self-place (Empty Vessel).
    */
   conditional?: boolean
+  /**
+   * It REPLENISHES the uses, or places them "until it has ... equal to its uses (X) value" (Swift
+   * Reload): by the rules never above the asset's uses value, so nothing on an asset whose value is 0
+   * (Old Shotgun, outside an event).
+   */
+  replenish?: true
+  /** "Double the number of" tokens on the asset (Contraband): nothing on an asset with none. */
+  double?: true
 }
 
 export interface TagUsesSupportAmmo extends TagUsesSupportBase {

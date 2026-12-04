@@ -244,7 +244,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "attached" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "attached", cardType: "event" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "attached", cardType: "skill" },
       { type: TagTypeCommit.CommitFromNonHand, source: "attached" },
     ],
   },
@@ -383,7 +384,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 },
       { type: TagTypeTimingGame.TimingGameBegins },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true },
     ],
   },
   {
@@ -440,7 +441,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1 },
       { type: TagTypeTimingGame.TimingGameBegins },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true },
     ],
   },
   {
@@ -491,7 +492,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAgility, value: 1 },
       { type: TagTypeTimingGame.TimingGameBegins },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true },
     ],
   },
   {
@@ -551,7 +552,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 },
       { type: TagTypeTimingGame.TimingGameBegins },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true },
     ],
   },
   {
@@ -606,7 +607,7 @@ const taggedCards: TaggedCard[] = [
     icons: [],
     tags: [
       { type: TagTypeTimingGame.TimingGameBegins },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true },
       { type: TagTypeBuffInvestigatorStats.BuffInvestigatorHealth, value: 1 },
       { type: TagTypeBuffInvestigatorStats.BuffInvestigatorSanity, value: 1 },
     ],
@@ -624,7 +625,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeActionAdditional.ActionAdditional, value: 1 },
       { type: TagTypeStatsModBoostLasting.StatsModBoostLastingAny, value: 2 },
       { type: TagTypeTimingGame.TimingGameBegins },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true },
     ],
   },
   {
@@ -1168,6 +1169,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckSearch.DeckSearchDiscard, range: "all" },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck" },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
+      { type: TagTypePlayArea.PlayAreaPlayIgnoringCost },
       { type: TagTypeExile.ExileSelf },
       { type: TagTypeCostAction.CostActionMultiple },
       { type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: 5 },
@@ -1176,7 +1178,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTestInitiate.TestInitiateAgility, difficulty: 5 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeLocationYour.LocationYourInvestigator },
-      { type: TagTypePlayArea.PlayAreaPlayIgnoringCost },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
     ],
@@ -1290,7 +1291,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeCostOther.CostAddDoomSelf, value: 1 },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", trait: "Spell", cardType: "event" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", trait: "Insight", cardType: "event" },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
       { type: TagTypeTraitSupport.TraitSupportSpell },
       { type: TagTypeTraitSupport.TraitSupportInsight },
@@ -1424,7 +1426,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeUsesStarting.UsesStartingSecret, value: 3 },
       { type: TagTypeSoak.SoakHealth, value: 3 },
       { type: TagTypeTraitSupport.TraitSupportSpell },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "attached" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "attached", trait: "Spell", cardType: "event" },
       { type: TagTypeRecursion.RecursionReplay },
     ],
   },
@@ -1489,10 +1491,10 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeSlotAdditional.SlotAdditionalTarot },
       { type: TagTypeTimingGame.TimingGameBegins },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromDeck, trait: "Tarot", cardType: "asset" },
       { type: TagTypeTimingAfter.TimingAfterEntersPlay },
       { type: TagTypeDeckSearch.DeckSearchYou, range: "all" },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromDeck },
       { type: TagTypeTraitSupport.TraitSupportTarot },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
     ],

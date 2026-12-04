@@ -315,7 +315,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
-      { type: TagTypeUsesSupport.UsesSupportSecret, supportType: "place" },
+      { type: TagTypeUsesSupport.UsesSupportSecret, supportType: "place", replenish: true },
       { type: TagTypeTraitSupport.TraitSupportTome },
     ],
   },

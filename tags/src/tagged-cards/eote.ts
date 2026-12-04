@@ -278,7 +278,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeActionAdditional.ActionAdditional, canOnlyBeUsedTo: BasicAction.Play, value: 1 },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "other-hand" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "other-hand", trait: "Item", cardType: "asset" },
       { type: TagTypeTraitSupport.TraitSupportItem },
       { type: TagTypeGainResource.GainResourceMoveInvestigator },
       { type: TagTypePlayArea.PlayAreaFromInvestigator },
@@ -320,6 +320,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTraitSupport.TraitSupportItem },
       { type: TagTypeCostDiscount.CostDiscount, value: 1 },
       { type: TagTypeActionLose.ActionLoseAction },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Item", cardType: "asset" },
     ],
   },
   {
@@ -618,7 +619,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "intellect", "agility"],
     tags: [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, cls: "seeker", cardType: "asset" },
       { type: TagTypeTraitSupport.TraitSupportRelic },
       { type: TagTypeDeckDraw.DeckDrawYou, value: "dynamic" },
     ],
@@ -804,7 +805,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTraitSupport.TraitSupportItem },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypePlayArea.PlayAreaFromInvestigator },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "other-hand" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "other-hand", trait: "Item", cardType: "asset" },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeGainResource.GainResourceYou, value: "dynamic" },
       { type: TagTypeControl.ControlTransferAsset },
@@ -865,7 +866,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingPhaseSequence.PhaseInvestigationBegins, timing: TimingQualifier.AtIf },
       { type: TagTypeDeckLook.DeckLookYou, value: 5, reorder: false },
       { type: TagTypeDeckLook.DeckLookInvestigator, value: 5, reorder: false },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "set-aside" },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "set-aside", later: true },
       { type: TagTypePlayArea.PlayAreaFromInvestigator },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
     ],
@@ -984,7 +985,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "willpower"],
     tags: [
       { type: TagTypeUsesSupport.UsesSupportCharge, supportType: "place" },
-      { type: TagTypePlayArea.PlayAreaIntoPlayFromHand },
+      { type: TagTypePlayArea.PlayAreaPlayFromHand, self: true },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
     ],
   },
