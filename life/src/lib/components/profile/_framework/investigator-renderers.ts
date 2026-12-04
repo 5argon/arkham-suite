@@ -381,6 +381,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	yorickSelfDiscardingAssets: backGrid('regular', isSelfDiscardingAsset),
 	leoValueAllies: backGrid('regular', isValueAlly),
 	leoAllySupport: backGrid('regular', hasTag('c-ally-support')),
+	movementCards: backGrid('regular', hasTag('c-mobility')),
 	allyUsage: backGrid('regular', typeWithTrait(CardType.Asset, 'ally')),
 	tommySoakAssets: backGrid('regular', isSoakAsset),
 	ritaEvade: backGrid('regular', hasAction(BasicAction.Evade)),

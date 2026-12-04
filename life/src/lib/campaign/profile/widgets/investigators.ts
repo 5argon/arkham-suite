@@ -532,6 +532,18 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
+	// Ursula Downs, Monterey Jack: their abilities answer moving
+	investigatorWidgets(
+		['04002', '08007'],
+		[
+			{
+				id: 'movementCards',
+				slug: 'movement-card-usage',
+				label: m.framework_label_movement_cards,
+				fullWidth: true
+			}
+		]
+	),
 	// Carolyn Fern
 	investigatorWidgets(
 		['05001'],
