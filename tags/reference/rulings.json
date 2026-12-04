@@ -919,6 +919,11 @@
       "Created 2026-12-04 with condition-horror-on-you: an effect that scales with the damage on you takes it with no threshold (Rough, Providential, Calvin Wright, Mark Harrigan's elder sign); one that needs an amount takes comparison/value (Sophie: min 5). Damage on another card (Key of Ys, Relentless) is not on you."
     ]
   },
+  "timing-after-heal-damage": {
+    "rulings": [
+      "Created 2026-12-04 for Vincent Lee's healing payoff widget: the damage twin of timing-after-heal-horror (Vincent Lee, Surgical Kit's \"when one of your card effects heals damage\"). Soul Sanctification takes both, since its offerings come from damage and/or horror healed past what's there."
+    ]
+  },
   "chaos-bag-*": {
     "rulings": [
       "comparison:\"max\" when you choose how many (ruled 2026-12-04, for parallel Rex Murphy's exactly-2-curses widget): \"up to 3\" and \"1-3\" are value 3 with comparison max (Ríastrad, Accursed, Scrimshaw Charm, Wicked Athame), a chosen X is value dynamic with comparison max (Rite of Equilibrium). An amount the card or the game sets has none: Deep Knowledge's 2, Signum Crucis's X (the difficulty gap), Harmony Restored's X (the bless count), Stirring Up Trouble's shroud."
