@@ -352,6 +352,24 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
+	// Jenny Barnes: her elder sign counts her resources, and she gains more of them
+	investigatorWidgets(
+		['02003'],
+		[
+			{
+				id: 'jennyBigMoney',
+				slug: 'big-money-card-usage',
+				label: m.framework_label_big_money_cards,
+				fullWidth: true
+			},
+			{
+				id: 'jennyBigSpending',
+				slug: 'big-spending-card-usage',
+				label: m.framework_label_big_spending_cards,
+				fullWidth: true
+			}
+		]
+	),
 	// Agnes Baker: her ability answers horror placed on her
 	investigatorWidgets(
 		['01004'],

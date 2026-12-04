@@ -8,6 +8,7 @@ import { SHARED_RENDERERS } from '$lib/components/profile/_framework/shared-rend
 import { anyForm, cardForms } from './card-forms';
 import {
 	addsTwoCurses,
+	isBigSpending,
 	placesOwnClue,
 	eventWithAction,
 	hasAction,
@@ -63,6 +64,12 @@ describe('card tags', () => {
 		// From the token bank, and up to 3 at once.
 		expect(placesOwnClue(named('Mysteries Remain'))).toBe(false);
 		expect(placesOwnClue(named('Captivating Discovery'))).toBe(false);
+		// Resources from the pool, pumped into a stat, or a big price; not evidence on the card.
+		expect(isBigSpending(named('Streetwise'))).toBe(true);
+		expect(isBigSpending(named('Small Favor'))).toBe(true);
+		expect(isBigSpending(named('Name Your Price'))).toBe(true);
+		expect(isBigSpending(named('Damning Testimony'))).toBe(false);
+		expect(isBigSpending(named('Prophetic'))).toBe(false);
 	});
 
 	it('needs nothing of the card text', () => {
@@ -74,6 +81,7 @@ describe('card tags', () => {
 			healsHorror,
 			isFastEvent,
 			addsTwoCurses,
+			isBigSpending,
 			placesOwnClue,
 			isResourceTalent,
 			isTarot

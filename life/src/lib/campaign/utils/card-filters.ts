@@ -164,6 +164,18 @@ const placesOneClue = hasTagWhere(
 );
 const spendsClue = hasTag('cost-free-spend-clue', 'cost-reaction-spend-clue');
 
+const spendsOwnResources = (['free', 'reaction', 'action'] as const).map((kind) =>
+	hasTagWhere(`cost-${kind}-spend-resource`, (t) => t.source !== 'card')
+);
+const pumpsOwnResources = (c: Card): boolean => pumpsResources(c) && !paysForOthers(c);
+/** Spends a lot of resources from your pool: an ability paid with them (not with tokens on the card,
+ *  like evidence), a stat pumped with them (Streetwise), or a printed cost of 5 or more (Name Your
+ *  Price). */
+export const isBigSpending = (c: Card): boolean =>
+	spendsOwnResources.some((spends) => spends(c)) ||
+	pumpsOwnResources(c) ||
+	(typeof c.cost === 'number' && c.cost >= 5);
+
 /** Adds exactly 2 curse tokens to the chaos bag (Deep Knowledge). */
 export const addsTwoCurses = hasTagWhere('chaos-bag-add-curse', (t) => t.value === 2);
 

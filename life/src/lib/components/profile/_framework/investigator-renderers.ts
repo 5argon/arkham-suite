@@ -31,6 +31,7 @@ import {
 	hasTrait,
 	hasWildIcon,
 	addsTwoCurses,
+	isBigSpending,
 	isEvadePayoff,
 	placesOwnClue,
 	isNotFast,
@@ -435,6 +436,8 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	agnesHorrorTaking: backGrid('regular', hasTag('c-self-harm-horror')),
 	zoeyEngage: backGrid('regular', hasTag('enemy-engage-effect')),
 	rexSucceedBy: backGrid('regular', hasTag('c-succeed-by')),
+	jennyBigMoney: backGrid('regular', hasTag('c-big-money')),
+	jennyBigSpending: backGrid('regular', isBigSpending),
 	rexClueDropping: parallelFrontCards(placesOwnClue),
 	rexTwoCurses: parallelFrontCards(addsTwoCurses),
 	// His Red Tape makes one fast.
