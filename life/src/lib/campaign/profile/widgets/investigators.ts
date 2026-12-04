@@ -346,8 +346,8 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 		[
 			{
 				id: 'rexSucceedBy',
-				slug: 'succeed-by-card-usage',
-				label: m.framework_label_succeed_by_cards,
+				slug: 'investigation-succeed-by-card-usage',
+				label: m.framework_label_investigation_succeed_by_cards,
 				fullWidth: true
 			}
 		]

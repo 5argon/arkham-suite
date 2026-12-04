@@ -9,6 +9,7 @@ import { anyForm, cardForms } from './card-forms';
 import {
 	addsTwoCurses,
 	isBigSpending,
+	isInvestigationSucceedBy,
 	placesOwnClue,
 	eventWithAction,
 	hasAction,
@@ -70,6 +71,12 @@ describe('card tags', () => {
 		expect(isBigSpending(named('Name Your Price'))).toBe(true);
 		expect(isBigSpending(named('Damning Testimony'))).toBe(false);
 		expect(isBigSpending(named('Prophetic'))).toBe(false);
+		// Succeed By an investigation can use: on one, or general; not a Fight, nor an [combat] skill.
+		expect(isInvestigationSucceedBy(named('Lockpicks'))).toBe(true);
+		expect(isInvestigationSucceedBy(named('Daring Maneuver'))).toBe(true);
+		expect(isInvestigationSucceedBy(named('Switchblade'))).toBe(false);
+		expect(isInvestigationSucceedBy(named('Overpower'))).toBe(false);
+		expect(isInvestigationSucceedBy(named('Pickpocketing'))).toBe(false);
 	});
 
 	it('needs nothing of the card text', () => {
@@ -82,6 +89,7 @@ describe('card tags', () => {
 			isFastEvent,
 			addsTwoCurses,
 			isBigSpending,
+			isInvestigationSucceedBy,
 			placesOwnClue,
 			isResourceTalent,
 			isTarot

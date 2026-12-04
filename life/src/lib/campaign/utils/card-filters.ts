@@ -176,6 +176,30 @@ export const isBigSpending = (c: Card): boolean =>
 	pumpsOwnResources(c) ||
 	(typeof c.cost === 'number' && c.cost >= 5);
 
+const succeedsBy = hasTag('c-succeed-by');
+const investigates = hasTag('action-bold-investigate');
+/** Its succeed by is on another kind of test: a Fight, Evade or Parley ability, a success that only
+ *  counts while attacking or evading, an evade trigger, damage, or a test of its own. */
+const onOtherTest = hasTag(
+	'action-bold-fight',
+	'action-bold-evade',
+	'action-bold-parley',
+	'skill-test-condition-successful-during-an-attack',
+	'skill-test-condition-successful-during-an-evade',
+	'timing-after-evade-enemy',
+	'damage-plus',
+	'test-initiate-agility',
+	'test-initiate-combat',
+	'test-initiate-intellect',
+	'test-initiate-willpower'
+);
+/** Succeed By that an investigation can use: on an investigation of its own, or a general one. A skill
+ *  needs an [intellect] or wild icon to go on one (not Overpower, nor Switchblade's Fight). */
+export const isInvestigationSucceedBy = (c: Card): boolean =>
+	succeedsBy(c) &&
+	(investigates(c) || !onOtherTest(c)) &&
+	(c.cardType !== CardType.Skill || !!c.skillIntellect || !!c.skillWild);
+
 /** Adds exactly 2 curse tokens to the chaos bag (Deep Knowledge). */
 export const addsTwoCurses = hasTagWhere('chaos-bag-add-curse', (t) => t.value === 2);
 
