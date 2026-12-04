@@ -186,16 +186,17 @@ const pumpsOwnResources = allOf(
 	lacksTag('cost-alternate-payment')
 );
 
-/** Spends a lot of resources from your pool: an ability paid with them (not with tokens on the card,
- *  like evidence), a stat pumped with them (Streetwise), or a printed cost of 5 or more (Name Your
- *  Price). */
+/** Spends a lot of resources from your pool: an ability that spends 3 or more at once, or as many as
+ *  you choose (Lola Santiago's X, Dalkura's 1-5), not with tokens on the card (evidence); a stat pumped
+ *  with them (Streetwise); or an event costing 5 or more (Name Your Price). */
 export const isBigSpending = anyOf(
 	hasTagWhere(
 		['cost-free-spend-resource', 'cost-reaction-spend-resource', 'cost-action-spend-resource'],
-		{ source: { not: 'card' } }
+		{ source: { not: 'card' }, value: { atLeast: 3 } },
+		{ source: { not: 'card' }, value: 'dynamic' }
 	),
 	pumpsOwnResources,
-	costsBetween(5, Infinity)
+	allOf(ofCardType(CardType.Event), costsBetween(5, Infinity))
 );
 
 /** Its succeed by is on another kind of test: a Fight, Evade or Parley ability, a success that only
@@ -222,6 +223,37 @@ export const isInvestigationSucceedBy = allOf(
 	anyOf(hasTag('action-bold-investigate'), notOnOtherTest),
 	anyOf(isNotSkill, hasIntellectIcon, hasWildIcon)
 );
+
+/** Changes which chaos token is revealed, so a sought one turns up more often: reveals more or another
+ *  instead, resolves a chosen or a sealed one, predicts it, seals others away, or treats one as a skull
+ *  (Olive McBride, Premonition, Curse of Aeons). Not one that only cancels or ignores a token. */
+export const findsSkull = anyOf(
+	hasTag(
+		'chaos-reveal-more',
+		'chaos-reveal-another-instead',
+		'chaos-reveal-sealed-instead',
+		'chaos-resolve-choose',
+		'chaos-resolve-additional',
+		'chaos-predict',
+		'chaos-seal-revealed',
+		'chaos-seal-token-any',
+		'chaos-seal-token-auto-fail',
+		'chaos-seal-token-cultist',
+		'chaos-seal-token-tablet',
+		'chaos-seal-token-elder-thing'
+	),
+	hasTagWhere('chaos-treat-token-as', { to: 'skull' })
+);
+
+/** Rewarded when a skull is revealed, alone or among the other symbols (Song of the Dead, Ritual
+ *  Candles). */
+export const isSkullPayoff = allOf(
+	hasTag('chaos-symbol-payoff'),
+	hasTag('chaos-reveal-token-skull')
+);
+
+/** An asset with an ability that exhausts it (Duke, Olive McBride), for one that readies it. */
+export const isSelfExhaustingAsset = allOf(ofCardType(CardType.Asset), hasTag('c-exhausts'));
 
 /** Can add exactly 2 curse tokens to the chaos bag: it adds 2 (Deep Knowledge), or as many as you choose
  *  up to 2 or more (Ríastrad's "up to 3"), or any number you choose (Rite of Equilibrium's X). */

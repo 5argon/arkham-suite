@@ -370,6 +370,36 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
+	// Jim Culver: his ability makes the skull 0, and his elder sign a skull
+	investigatorWidgets(
+		['02004'],
+		[
+			{
+				id: 'jimFindsSkull',
+				slug: 'token-manipulation-card-usage',
+				label: m.framework_label_token_manipulation_cards,
+				fullWidth: true
+			},
+			{
+				id: 'jimSkullPayoff',
+				slug: 'skull-payoff-card-usage',
+				label: m.framework_label_skull_payoff_cards,
+				fullWidth: true
+			}
+		]
+	),
+	// "Ashcan" Pete: his ability readies an asset
+	investigatorWidgets(
+		['02005'],
+		[
+			{
+				id: 'peteExhaustingAssets',
+				slug: 'self-exhausting-asset-usage',
+				label: m.framework_label_self_exhausting_assets,
+				fullWidth: true
+			}
+		]
+	),
 	// Agnes Baker: her ability answers horror placed on her
 	investigatorWidgets(
 		['01004'],
@@ -939,6 +969,18 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'rexTwoCurses',
 				slug: 'parallel-front-two-curse-token-card-usage',
 				label: m.framework_label_rex_two_curses,
+				fullWidth: true
+			}
+		]
+	),
+	// Jim Culver, on his parallel front, which answers a skull or curse token revealed
+	investigatorWidgets(
+		['02004'],
+		[
+			{
+				id: 'jimCurses',
+				slug: 'parallel-front-curse-token-card-usage',
+				label: m.framework_label_jim_curses,
 				fullWidth: true
 			}
 		]

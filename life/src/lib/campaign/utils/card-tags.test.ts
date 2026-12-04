@@ -9,6 +9,9 @@ import { anyForm, cardForms } from './card-forms';
 import {
 	addsTwoCurses,
 	isBigSpending,
+	findsSkull,
+	isSkullPayoff,
+	isSelfExhaustingAsset,
 	isClueDropping,
 	isInvestigationSucceedBy,
 	placesOwnClue,
@@ -80,7 +83,13 @@ describe('card tags', () => {
 		expect(isClueDropping(named('Research Notes'))).toBe(true);
 		// Resources from the pool, pumped into a stat, or a big price; not evidence on the card.
 		expect(isBigSpending(named('Streetwise'))).toBe(true);
-		expect(isBigSpending(named('Small Favor'))).toBe(true);
+		expect(isBigSpending(named('Lola Santiago'))).toBe(true);
+		expect(isBigSpending(named('High Roller'))).toBe(true);
+		// 2 at a time, or an asset however much it costs.
+		expect(isBigSpending(named('Small Favor'))).toBe(false);
+		expect(isBigSpending(named('Luke Robinson'))).toBe(false);
+		expect(isBigSpending(named('Lucky Dice'))).toBe(false);
+		expect(isBigSpending(named('Leo De Luca'))).toBe(false);
 		expect(isBigSpending(named('Name Your Price'))).toBe(true);
 		expect(isBigSpending(named('Damning Testimony'))).toBe(false);
 		expect(isBigSpending(named('Prophetic'))).toBe(false);
@@ -90,6 +99,18 @@ describe('card tags', () => {
 		expect(isInvestigationSucceedBy(named('Switchblade'))).toBe(false);
 		expect(isInvestigationSucceedBy(named('Overpower'))).toBe(false);
 		expect(isInvestigationSucceedBy(named('Pickpocketing'))).toBe(false);
+		// Turns up a sought token more often; not one that only cancels or ignores it.
+		for (const name of ['Olive McBride', 'Premonition', 'Curse of Aeons', 'Nkosi Mabati']) {
+			expect(findsSkull(named(name)), name).toBe(true);
+		}
+		expect(findsSkull(named('Counterspell'))).toBe(false);
+		expect(findsSkull(named('Defiance'))).toBe(false);
+		// A skull among the symbols, not bless alone.
+		expect(isSkullPayoff(named('Song of the Dead'))).toBe(true);
+		expect(isSkullPayoff(named('Ritual Candles'))).toBe(true);
+		expect(isSkullPayoff(named('Blessed Blade'))).toBe(false);
+		expect(isSelfExhaustingAsset(named('Duke'))).toBe(true);
+		expect(isSelfExhaustingAsset(named('Song of the Dead'))).toBe(false);
 	});
 
 	it('needs nothing of the card text', () => {
@@ -102,6 +123,9 @@ describe('card tags', () => {
 			isFastEvent,
 			addsTwoCurses,
 			isBigSpending,
+			findsSkull,
+			isSkullPayoff,
+			isSelfExhaustingAsset,
 			isInvestigationSucceedBy,
 			placesOwnClue,
 			isResourceTalent,
