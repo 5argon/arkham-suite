@@ -23,12 +23,9 @@ import {
 	isFastEvent,
 	isLevel,
 	isPermanent,
-	isResearched,
 	isSkillCard,
 	levelBetween,
 	isMultiClass,
-	hasTag,
-	hasCuratedTag,
 	hasAction,
 	spellAssetWithAction,
 	hasTrait,
@@ -42,8 +39,14 @@ import {
 	xpCards,
 	typeWithTrait,
 	type EligibilityCardId,
-	type SpotlightCard
+	type SpotlightCard,
+	healsDamage,
+	healsHorror,
+	isResourceTalent,
+	isTarot,
+	isCircleUndoneMultiClass
 } from '$lib/campaign/utils/card-filters';
+import { hasTag } from '$lib/campaign/utils/card-tags';
 import { isCardOwned } from '$lib/campaign/utils/ownership';
 import type { ClearGridRow } from '$lib/campaign/outcomes/clear-status';
 import { playedFamiliesFrom } from '$lib/campaign/profile/profile-slugs';
@@ -565,13 +568,13 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	classLevel1To2Cards: cardUtilization(levelBetween(1, 2)),
 	classLevel3To5Cards: cardUtilization(levelBetween(3, 5)),
 	multiClassCards: cardUtilization(isMultiClass),
-	circleUndoneMultiClass: seriesUtilization(hasCuratedTag('circleUndoneMultiClass')),
+	circleUndoneMultiClass: seriesUtilization(isCircleUndoneMultiClass),
 	multiClassAccess: widget(MultiClassAccessView, (c) => ({
 		cards: ownedCanonCards(c.payload.settings.ownedProducts, null).filter(isMultiClass),
 		access: c.payload.multiClassAccess,
 		source: deckSource(c)
 	})),
-	researchedCards: cardUtilization(isResearched),
+	researchedCards: cardUtilization(hasTag('keyword-researched')),
 	exileCards: cardUtilization(isExile),
 	myriadCards: cardUtilization(isMyriad),
 	bondedSearchingCards: cardUtilization(searchesBonded),
@@ -582,26 +585,33 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	})),
 	...spotlightWidgets,
 	covenantCards: cardScans(covenantCards),
-	tarotCards: cardUtilization(hasCuratedTag('tarot')),
+	tarotCards: cardUtilization(isTarot),
 	multiClassTalents: cardScans(multiClassTalents),
 	maskCards: cardScans(maskCards, 6),
 	eoteLevelOneSkills: cardScans(eoteLevelOneSkills),
 	synergyCards: cardScans(synergyCards, 6),
 	xpCards: cardScans(xpCards),
-	healingCards: cardUtilization(hasTag('hd', 'hh'), () => ({
-		label: m.cards_extra_heals(),
-		choices: [
-			{ value: 'both', label: m.cards_extra_both(), has: hasTag('hd', 'hh') },
-			{ value: 'damage', label: m.cards_extra_heals_damage(), has: hasTag('hd') },
-			{ value: 'horror', label: m.cards_extra_heals_horror(), has: hasTag('hh') }
-		]
-	})),
-	blessCurseCards: cardUtilization(hasCuratedTag('bless', 'curse'), () => ({
+	healingCards: cardUtilization(
+		(card) => healsDamage(card) || healsHorror(card),
+		() => ({
+			label: m.cards_extra_heals(),
+			choices: [
+				{
+					value: 'both',
+					label: m.cards_extra_both(),
+					has: (card) => healsDamage(card) || healsHorror(card)
+				},
+				{ value: 'damage', label: m.cards_extra_heals_damage(), has: healsDamage },
+				{ value: 'horror', label: m.cards_extra_heals_horror(), has: healsHorror }
+			]
+		})
+	),
+	blessCurseCards: cardUtilization(hasTag('c-bless', 'c-curse'), () => ({
 		label: m.cards_extra_tokens(),
 		choices: [
-			{ value: 'both', label: m.cards_extra_both(), has: hasCuratedTag('bless', 'curse') },
-			{ value: 'bless', label: m.cards_extra_tokens_bless(), has: hasCuratedTag('bless') },
-			{ value: 'curse', label: m.cards_extra_tokens_curse(), has: hasCuratedTag('curse') }
+			{ value: 'both', label: m.cards_extra_both(), has: hasTag('c-bless', 'c-curse') },
+			{ value: 'bless', label: m.cards_extra_tokens_bless(), has: hasTag('c-bless') },
+			{ value: 'curse', label: m.cards_extra_tokens_curse(), has: hasTag('c-curse') }
 		]
 	})),
 	blessedCursedCards: cardUtilization(hasTrait('blessed', 'cursed'), () => ({
@@ -612,117 +622,117 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 			{ value: 'cursed', label: m.cards_extra_traits_cursed(), has: hasTrait('cursed') }
 		]
 	})),
-	doomPlayCards: cardUtilization(hasCuratedTag('doomPlay')),
-	parleyCards: cardUtilization(hasTag('pa')),
-	sealCards: cardUtilization(hasTag('se')),
-	deckSearchCards: cardUtilization(hasCuratedTag('deckSearch', 'encounterDeckSearch'), () => ({
+	doomPlayCards: cardUtilization(hasTag('c-doom-play')),
+	parleyCards: cardUtilization(hasTag('c-parley')),
+	sealCards: cardUtilization(hasTag('c-seal')),
+	deckSearchCards: cardUtilization(hasTag('c-deck-search', 'deck-search-encounter'), () => ({
 		label: m.cards_extra_deck(),
 		choices: [
 			{
 				value: 'both',
 				label: m.cards_extra_both(),
-				has: hasCuratedTag('deckSearch', 'encounterDeckSearch')
+				has: hasTag('c-deck-search', 'deck-search-encounter')
 			},
 			{
 				value: 'investigator',
 				label: m.cards_extra_deck_investigator(),
-				has: hasCuratedTag('deckSearch')
+				has: hasTag('c-deck-search')
 			},
 			{
 				value: 'encounter',
 				label: m.cards_extra_deck_encounter(),
-				has: hasCuratedTag('encounterDeckSearch')
+				has: hasTag('deck-search-encounter')
 			}
 		]
 	})),
-	encounterDeckLookCards: cardUtilization(hasCuratedTag('encounterDeckLook')),
-	deckDrawCards: cardUtilization(hasCuratedTag('drawCards')),
+	encounterDeckLookCards: cardUtilization(hasTag('deck-look-encounter')),
+	deckDrawCards: cardUtilization(hasTag('c-draw')),
 	// A chaos token is a game effect too.
 	effectCancelCards: cardUtilization(
-		hasCuratedTag('cancelEffect', 'cancelChaosToken', 'ignoreEffect', 'ignoreChaosToken'),
+		hasTag('c-cancel-effect', 'cancel-chaos', 'c-ignore-effect', 'c-ignore-token'),
 		() => ({
 			label: m.cards_extra_kind(),
 			choices: [
 				{
 					value: 'both',
 					label: m.cards_extra_both(),
-					has: hasCuratedTag('cancelEffect', 'cancelChaosToken', 'ignoreEffect', 'ignoreChaosToken')
+					has: hasTag('c-cancel-effect', 'cancel-chaos', 'c-ignore-effect', 'c-ignore-token')
 				},
 				{
 					value: 'cancel',
 					label: m.cards_extra_cancels(),
-					has: hasCuratedTag('cancelEffect', 'cancelChaosToken')
+					has: hasTag('c-cancel-effect', 'cancel-chaos')
 				},
 				{
 					value: 'ignore',
 					label: m.cards_extra_ignores(),
-					has: hasCuratedTag('ignoreEffect', 'ignoreChaosToken')
+					has: hasTag('c-ignore-effect', 'c-ignore-token')
 				}
 			]
 		})
 	),
-	tokenCancelCards: cardUtilization(hasCuratedTag('cancelChaosToken', 'ignoreChaosToken'), () => ({
+	tokenCancelCards: cardUtilization(hasTag('cancel-chaos', 'c-ignore-token'), () => ({
 		label: m.cards_extra_kind(),
 		choices: [
 			{
 				value: 'both',
 				label: m.cards_extra_both(),
-				has: hasCuratedTag('cancelChaosToken', 'ignoreChaosToken')
+				has: hasTag('cancel-chaos', 'c-ignore-token')
 			},
-			{ value: 'cancel', label: m.cards_extra_cancels(), has: hasCuratedTag('cancelChaosToken') },
-			{ value: 'ignore', label: m.cards_extra_ignores(), has: hasCuratedTag('ignoreChaosToken') }
+			{ value: 'cancel', label: m.cards_extra_cancels(), has: hasTag('cancel-chaos') },
+			{ value: 'ignore', label: m.cards_extra_ignores(), has: hasTag('c-ignore-token') }
 		]
 	})),
-	tokenRevealCards: cardUtilization(
-		hasCuratedTag('revealChaosToken', 'revealMultipleChaosTokens'),
-		() => ({
-			label: m.cards_extra_kind(),
-			choices: [
-				{
-					value: 'both',
-					label: m.cards_extra_both(),
-					has: hasCuratedTag('revealChaosToken', 'revealMultipleChaosTokens')
-				},
-				{
-					value: 'manual',
-					label: m.cards_extra_reveals_manual(),
-					has: hasCuratedTag('revealChaosToken')
-				},
-				{
-					value: 'multiple',
-					label: m.cards_extra_reveals_multiple(),
-					has: hasCuratedTag('revealMultipleChaosTokens')
-				}
-			]
-		})
-	),
-	difficultyReductionCards: cardUtilization(
-		hasCuratedTag('shroudReduction', 'difficultyReduction'),
-		() => ({
-			label: m.cards_extra_reduces(),
-			choices: [
-				{
-					value: 'both',
-					label: m.cards_extra_both(),
-					has: hasCuratedTag('shroudReduction', 'difficultyReduction')
-				},
-				{
-					value: 'shroud',
-					label: m.cards_extra_reduces_shroud(),
-					has: hasCuratedTag('shroudReduction')
-				},
-				{
-					value: 'difficulty',
-					label: m.cards_extra_reduces_difficulty(),
-					has: hasCuratedTag('difficultyReduction')
-				}
-			]
-		})
-	),
-	damageCards: cardUtilization(hasCuratedTag('dealDamage')),
-	failBenefitCards: cardUtilization(hasCuratedTag('failBenefit')),
-	evidenceCards: cardUtilization(hasCuratedTag('evidence')),
-	firearmSupportCards: cardUtilization(hasTag('fa')),
+	tokenRevealCards: cardUtilization(hasTag('c-token-reveal'), () => ({
+		label: m.cards_extra_kind(),
+		choices: [
+			{
+				value: 'both',
+				label: m.cards_extra_both(),
+				has: hasTag('c-token-reveal')
+			},
+			{
+				value: 'manual',
+				label: m.cards_extra_reveals_manual(),
+				has: hasTag('chaos-reveal-manual')
+			},
+			{
+				value: 'extra',
+				label: m.cards_extra_reveals_extra(),
+				has: hasTag('chaos-reveal-more')
+			}
+		]
+	})),
+	difficultyReductionCards: cardUtilization(hasTag('c-difficulty-reduction'), () => ({
+		label: m.cards_extra_reduces(),
+		choices: [
+			{
+				value: 'both',
+				label: m.cards_extra_both(),
+				has: hasTag('c-difficulty-reduction')
+			},
+			{
+				value: 'shroud',
+				label: m.cards_extra_reduces_shroud(),
+				has: hasTag('location-shroud-reduction')
+			},
+			{
+				value: 'difficulty',
+				label: m.cards_extra_reduces_difficulty(),
+				has: hasTag(
+					'test-difficulty-reduce',
+					'enemy-value-fight-reduction',
+					'enemy-value-evade-reduction'
+				)
+			}
+		]
+	})),
+	succeedByCards: cardUtilization(hasTag('c-succeed-by')),
+	precisionCards: cardUtilization(hasTag('c-precision')),
+	damageCards: cardUtilization(hasTag('c-non-fight-damage')),
+	failBenefitCards: cardUtilization(hasTag('c-fail-forward')),
+	evidenceCards: cardUtilization(hasTag('c-evidence')),
+	firearmSupportCards: cardUtilization(hasTag('trait-support-firearm')),
 	specialistCards: widget(SpecialistCardsView, (c) => ({
 		specialistUsage: c.payload.specialistUsage,
 		roster: rosterOf(c).map((r) => r.card),
@@ -808,7 +818,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	allyAssets: cardUtilization(isAlly),
 	accessoryAssets: cardUtilization(hasSlot(Slot.Accessory)),
 	footwearAssets: cardScans(footwearCards),
-	resourceTalents: cardUtilization(hasCuratedTag('resourceTalent')),
+	resourceTalents: cardUtilization(isResourceTalent),
 	bodyAssets: cardUtilization(hasSlot(Slot.Body)),
 	eventsByClass: ranksByClass('event'),
 	eventsByCost: ranksByCost('event'),
