@@ -56,6 +56,7 @@ import {
   TagTypeTraitSupport,
   TagTypeUsesStarting,
   TagTypeUsesSupport,
+  TagTypeCondition,
 } from "../tags/index.js";
 import { BasicAction, SkillType } from "../kohaku.js";
 import { TaggedCard, TimingQualifier } from "../type.js";
@@ -162,6 +163,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower", "combat"],
     tags: [
+      { type: TagTypeCondition.ConditionHealth, comparison: "max", value: 3 },
       { type: TagTypeSlotIgnore.SlotIgnore, slot: "hand" },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
       { type: TagTypeTestMisc.TestYouPerform },

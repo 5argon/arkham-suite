@@ -909,6 +909,16 @@
       "token names the token whose effect it resolves on top of the others (ruled 2026-12-04, for Father Mateo's elder sign widget): Evanescent Ascension resolves your elder sign effect, token elder-sign. Eldritch Inspiration resolves a Mystic card's effect again, not a token's: no token."
     ]
   },
+  "condition-health": {
+    "rulings": [
+      "Created 2026-12-04 for Calvin Wright's Near Death widget: the remaining-health twin of condition-sanity (Sacrificial Doll {comparison:max, value:3}). Total remaining health and sanity (Steadfast) is neither, and stays untagged."
+    ]
+  },
+  "condition-damage-on-you": {
+    "rulings": [
+      "Created 2026-12-04 with condition-horror-on-you: an effect that scales with the damage on you takes it with no threshold (Rough, Providential, Calvin Wright, Mark Harrigan's elder sign); one that needs an amount takes comparison/value (Sophie: min 5). Damage on another card (Key of Ys, Relentless) is not on you."
+    ]
+  },
   "chaos-bag-*": {
     "rulings": [
       "comparison:\"max\" when you choose how many (ruled 2026-12-04, for parallel Rex Murphy's exactly-2-curses widget): \"up to 3\" and \"1-3\" are value 3 with comparison max (Ríastrad, Accursed, Scrimshaw Charm, Wicked Athame), a chosen X is value dynamic with comparison max (Rite of Equilibrium). An amount the card or the game sets has none: Deep Knowledge's 2, Signum Crucis's X (the difficulty gap), Harmony Restored's X (the bless count), Stirring Up Trouble's shroud."

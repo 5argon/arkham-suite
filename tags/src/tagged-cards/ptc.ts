@@ -90,6 +90,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     icons: ["willpower", "willpower", "willpower", "intellect", "intellect", "combat", "combat", "combat", "combat", "combat", "agility", "agility", "agility"],
     tags: [
+      { type: TagTypeCondition.ConditionDamageOnYou },
       { type: TagTypeTimingGame.TimingGameBegins },
       { type: TagTypeTimingForced.TimingForcedWhenTakeDamage },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
@@ -124,6 +125,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: [],
     tags: [
+      { type: TagTypeCondition.ConditionDamageOnYou, comparison: "min", value: 5 },
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeCostFree.CostFreeDamageSelf },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 },
@@ -1403,6 +1405,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: [],
     tags: [
+      { type: TagTypeCondition.ConditionHorrorOnYou },
       { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeStatsModBoostLasting.StatsModBoostLastingCombat, value: "dynamic" },

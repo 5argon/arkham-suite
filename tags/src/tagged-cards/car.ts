@@ -516,6 +516,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "intellect", "wild"],
     tags: [
+      { type: TagTypeCondition.ConditionHorrorOnYou },
       { type: TagTypeCostOther.CostHorrorSelf },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 2, action: BasicAction.Investigate },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },

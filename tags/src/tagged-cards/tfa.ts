@@ -78,6 +78,7 @@ import {
   TagTypeUsesReplenish,
   TagTypeUsesStarting,
   TagTypeUsesSupport,
+  TagTypeCondition,
 } from "../tags/index.js";
 import { BasicAction, SkillType } from "../kohaku.js";
 import { TaggedCard, TimingQualifier } from "../type.js";
@@ -259,6 +260,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     icons: [],
     tags: [
+      { type: TagTypeCondition.ConditionDamageOnYou },
+      { type: TagTypeCondition.ConditionHorrorOnYou },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: "dynamic" },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: "dynamic" },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: "dynamic" },
