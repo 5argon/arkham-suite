@@ -120,6 +120,12 @@ export interface CustomizationOption {
   position?: number;
   quantity?: number;
   tags?: string[];
+  /** Every trait of the card with the upgrade. */
+  traits?: string[];
+  /** Health the upgrade adds. */
+  health?: number;
+  /** Sanity the upgrade adds. */
+  sanity?: number;
   text?: CustomizationText;
 }
 
@@ -316,6 +322,12 @@ export function ahdbCardToCard(ahdbCard: AhdbCard): Card {
           position: option.position,
           quantity: option.quantity,
           tags: option.tags?.split('.').filter((tag) => tag !== ''),
+          traits: option.real_traits
+            ?.split('.')
+            .map((trait) => trait.trim())
+            .filter((trait) => trait !== ''),
+          health: option.health,
+          sanity: option.sanity,
           text: text,
         };
       }),
