@@ -541,6 +541,12 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				slug: 'elder-sign-forcing-card-usage',
 				label: m.framework_label_mateo_elder_sign,
 				fullWidth: true
+			},
+			{
+				id: 'mateoTokenManipulation',
+				slug: 'regular-front-token-manipulation-card-usage',
+				label: m.framework_label_mateo_token_manipulation,
+				fullWidth: true
 			}
 		]
 	),

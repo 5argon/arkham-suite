@@ -16,6 +16,7 @@ import {
 	isSelfDiscardingAsset,
 	isValueAlly,
 	forcesElderSign,
+	findsElderSign,
 	isClueDropping,
 	isInvestigationSucceedBy,
 	placesOwnClue,
@@ -136,6 +137,10 @@ describe('card tags', () => {
 		expect(forcesElderSign(named('Seal of the Elder Sign'))).toBe(true);
 		expect(forcesElderSign(named('The Codex of Ages'))).toBe(true);
 		expect(forcesElderSign(named('Crystalline Elder Sign'))).toBe(false);
+		// Through the card bonded to it, Evanescent Ascension.
+		expect(forcesElderSign(named('Miracle Wish'))).toBe(true);
+		expect(findsElderSign(named('Olive McBride'))).toBe(true);
+		expect(findsElderSign(named('Crystalline Elder Sign'))).toBe(false);
 	});
 
 	it('needs nothing of the card text', () => {

@@ -230,26 +230,36 @@ export const isInvestigationSucceedBy = allOf(
 	anyOf(isNotSkill, hasIntellectIcon, hasWildIcon)
 );
 
+/** The symbol tokens a card can seal away from the bag. */
+const SEALABLE = ['auto-fail', 'skull', 'cultist', 'tablet', 'elder-thing'] as const;
+
 /** Changes which chaos token is revealed, so a sought one turns up more often: reveals more or another
- *  instead, resolves a chosen or a sealed one, predicts it, seals others away, or treats one as a skull
- *  (Olive McBride, Premonition, Curse of Aeons). Not one that only cancels or ignores a token. */
+ *  instead, resolves a chosen, a sealed or an extra one, predicts it, or seals other tokens away (not the
+ *  sought one). Not one that only cancels or ignores a token. */
+const manipulatesTokens = (sought: 'skull' | 'elder-sign'): CardFilter =>
+	anyOf(
+		hasTag(
+			'chaos-reveal-more',
+			'chaos-reveal-another-instead',
+			'chaos-reveal-sealed-instead',
+			'chaos-resolve-choose',
+			'chaos-predict',
+			'chaos-seal-revealed',
+			'chaos-seal-token-any',
+			...SEALABLE.filter((token) => token !== sought).map((token) => `chaos-seal-token-${token}`)
+		),
+		hasTagWhere('chaos-resolve-additional', { token: { not: sought } })
+	);
+
+/** Turns up a skull more often (Olive McBride, Premonition), or treats a token as one (Curse of Aeons). */
 export const findsSkull = anyOf(
-	hasTag(
-		'chaos-reveal-more',
-		'chaos-reveal-another-instead',
-		'chaos-reveal-sealed-instead',
-		'chaos-resolve-choose',
-		'chaos-resolve-additional',
-		'chaos-predict',
-		'chaos-seal-revealed',
-		'chaos-seal-token-any',
-		'chaos-seal-token-auto-fail',
-		'chaos-seal-token-cultist',
-		'chaos-seal-token-tablet',
-		'chaos-seal-token-elder-thing'
-	),
+	manipulatesTokens('skull'),
 	hasTagWhere('chaos-treat-token-as', { to: 'skull' })
 );
+
+/** Turns up an elder sign more often (Olive McBride, Premonition); forcesElderSign has the cards that make
+ *  one. */
+export const findsElderSign = manipulatesTokens('elder-sign');
 
 /** Rewarded when a skull is revealed, alone or among the other symbols (Song of the Dead, Ritual
  *  Candles). */
@@ -291,11 +301,12 @@ export const isValueAlly: CardFilter = allOf(
 	)
 );
 
-/** Makes the chaos token an elder sign: treats one as it (Eucatastrophe, Seal of the Elder Sign), or
- *  resolves an elder sign sealed for it (The Codex of Ages). Not one that seals it away (Crystalline
- *  Elder Sign). */
+/** Makes the chaos token an elder sign: treats one as it (Eucatastrophe, Seal of the Elder Sign),
+ *  resolves its effect on top (Evanescent Ascension, which Miracle Wish brings), or resolves an elder sign
+ *  sealed for it (The Codex of Ages). Not one that seals it away (Crystalline Elder Sign). */
 export const forcesElderSign = anyOf(
 	hasTagWhere('chaos-treat-token-as', { to: 'elder-sign' }),
+	hasTagWhere('chaos-resolve-additional', { token: 'elder-sign' }),
 	allOf(hasTag('chaos-seal-token-elder-sign'), hasTag('chaos-reveal-sealed-instead'))
 );
 

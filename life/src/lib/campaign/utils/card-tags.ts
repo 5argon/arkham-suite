@@ -1,7 +1,7 @@
 /** What cards do, from the tags package: `$lib/data/card-tags.json` is its compiled JSON, copied here by
  *  `yarn release` in `tags`, and `card-tag-details.json` the same tags with their details (how much,
  *  which skill). An id is a tag, or a compound of them when it starts with `c-`. Lists of cards ask these
- *  ids, never the card text. */
+ *  ids, never the card text. A card has the tags of the cards bonded to it too. */
 import type { Card } from '@5argon/arkham-kohaku';
 import { queried, type CardFilter } from './card-query';
 import cardTags from '$lib/data/card-tags.json';
@@ -66,9 +66,16 @@ function tagQuery(values: string[], none = false): string {
 	return `ct ${none ? '!??' : '??'} [${values.map((v) => JSON.stringify(v)).join(', ')}]`;
 }
 
+/** The cards bonded to a card, which a deck holds with it: what Evanescent Ascension does, Miracle Wish
+ *  brings. A bonded card can't be in a deck, so its tags count on the card that brings it. */
+const bondedCodes = (c: Card): readonly string[] => c.bondedCardsCardCodes ?? [];
+
 const hasAny = (ids: string[]) => (c: Card) => {
 	const tags = FORM_TAGS.get(c) ?? TAGS.get(c.code) ?? NO_TAGS;
-	return ids.some((id) => tags.has(id));
+	return (
+		ids.some((id) => tags.has(id)) ||
+		bondedCodes(c).some((code) => ids.some((id) => TAGS.get(code)?.has(id)))
+	);
 };
 
 /** Has any of these tags or compounds. A customizable card has what any of its upgrades gives, one of its
@@ -123,11 +130,13 @@ function tagsWhere(types: string | string[], alternatives: WantedDetails[]) {
 	return {
 		has: (c: Card) => {
 			const upgrade = FORM_UPGRADE.get(c);
-			return (DETAILS[c.code] ?? []).some(
-				(t) =>
-					ids.includes(t.type) &&
-					(upgrade === undefined || t.upgrade === undefined || t.upgrade === upgrade) &&
-					alternatives.some((details) => hasDetails(t, details))
+			const meets = (t: TagDetail) =>
+				ids.includes(t.type) && alternatives.some((details) => hasDetails(t, details));
+			return (
+				(DETAILS[c.code] ?? []).some(
+					(t) =>
+						meets(t) && (upgrade === undefined || t.upgrade === undefined || t.upgrade === upgrade)
+				) || bondedCodes(c).some((code) => (DETAILS[code] ?? []).some(meets))
 			);
 		},
 		values: ids.flatMap((id) => alternatives.map((d) => `${id}{${detailsQuery(d)}}`))
