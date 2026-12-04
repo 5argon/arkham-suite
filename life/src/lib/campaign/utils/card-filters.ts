@@ -160,7 +160,8 @@ export const isEvadePayoff = hasTag('timing-after-evade-enemy');
 export const placesOwnClue = (c: Card): boolean => placesOneClue(c) || spendsClue(c);
 
 const afterClueDropped = hasTag('timing-after-place-clue');
-/** Drops 1 of your clues (`placesOwnClue`), or pays off dropping them (Research Notes, Press Pass). */
+/** The clue dropping archetype: drops 1 of your clues (`placesOwnClue`), or pays off dropping them
+ *  (Research Notes, Press Pass). */
 export const isClueDropping = (c: Card): boolean => placesOwnClue(c) || afterClueDropped(c);
 const placesOneClue = hasTagWhere(
 	'clue-place-your-location',

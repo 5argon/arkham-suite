@@ -390,7 +390,7 @@
 	"framework_label_investigation_succeed_by_cards": "Investigation Succeed By Card Usage",
 	"framework_label_big_money_cards": "Big Money Card Usage",
 	"framework_label_big_spending_cards": "Big Spending Card Usage",
-	"framework_label_rex_clue_dropping": "Clue Dropping Card Usage in Parallel Front Decks",
+	"framework_label_rex_clue_dropping": "Clue Dropping Archetype Card Usage in Parallel Front Decks",
 	"framework_label_rex_two_curses": "Two Curse Token Card Usage in Parallel Front Decks",
 	"framework_label_roland_insight_events": "Non-Fast Insight Event Usage in Parallel Front Decks",
 	"framework_label_roland_tactic_events": "Non-Fast Tactic Event Usage in Parallel Front Decks",

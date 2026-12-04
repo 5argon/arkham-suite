@@ -924,7 +924,8 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
-	// Rex Murphy, on his parallel front, which places a clue for 2 curse tokens or the other way round
+	// Rex Murphy, on his parallel front, which places a clue for 2 curse tokens or the other way round:
+	// the clue dropping archetype, and exactly 2 curse tokens
 	investigatorWidgets(
 		['02002'],
 		[
