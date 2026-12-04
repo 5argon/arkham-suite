@@ -291,6 +291,14 @@ export const isValueAlly: CardFilter = allOf(
 	)
 );
 
+/** Makes the chaos token an elder sign: treats one as it (Eucatastrophe, Seal of the Elder Sign), or
+ *  resolves an elder sign sealed for it (The Codex of Ages). Not one that seals it away (Crystalline
+ *  Elder Sign). */
+export const forcesElderSign = anyOf(
+	hasTagWhere('chaos-treat-token-as', { to: 'elder-sign' }),
+	allOf(hasTag('chaos-seal-token-elder-sign'), hasTag('chaos-reveal-sealed-instead'))
+);
+
 /** Can add exactly 2 curse tokens to the chaos bag: it adds 2 (Deep Knowledge), or as many as you choose
  *  up to 2 or more (Ríastrad's "up to 3"), or any number you choose (Rite of Equilibrium's X). */
 export const addsTwoCurses = hasTagWhere(

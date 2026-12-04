@@ -532,6 +532,30 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
+	// Father Mateo: his regular front turns an auto-fail into an elder sign, and his elder sign succeeds
+	investigatorWidgets(
+		['04004'],
+		[
+			{
+				id: 'mateoElderSign',
+				slug: 'elder-sign-forcing-card-usage',
+				label: m.framework_label_mateo_elder_sign,
+				fullWidth: true
+			}
+		]
+	),
+	// Father Mateo, on his parallel front, which seals and resolves bless tokens
+	investigatorWidgets(
+		['04004'],
+		[
+			{
+				id: 'mateoBless',
+				slug: 'parallel-front-bless-token-card-usage',
+				label: m.framework_label_mateo_bless,
+				fullWidth: true
+			}
+		]
+	),
 	// Ursula Downs, Monterey Jack: their abilities answer moving
 	investigatorWidgets(
 		['04002', '08007'],

@@ -37,6 +37,7 @@ import {
 	isExpendableAsset,
 	isSelfDiscardingAsset,
 	isValueAlly,
+	forcesElderSign,
 	isBigSpending,
 	isEvadePayoff,
 	isInvestigationSucceedBy,
@@ -70,6 +71,7 @@ import type { CardCount, DeckHistoryEntry } from '$lib/profile/profile-types';
 import * as m from '$lib/paraglide/messages.js';
 import CardRankListView from '../cards/CardRankListView.svelte';
 import CardSetView from '../cards/CardSetView.svelte';
+import type { CardFront } from '$lib/campaign/decks/specialists';
 import CardUtilizationView from '../cards/CardUtilizationView.svelte';
 import PlayerCardUsageView from '../cards/PlayerCardUsageView.svelte';
 import ChosenCardsView from '../investigators/detail/ChosenCardsView.svelte';
@@ -267,31 +269,41 @@ const traitGrid = (
 
 /** The cards an investigator's parallel front does something with: those either back takes that meet
  *  `filter`, lit by the decks with that front. */
-const parallelFrontCards = (filter: CardFilter): WidgetRenderer =>
-	ofParallel({
-		// Either back's cards: what one of the two investigators takes.
+/** The backs a page's investigator builds on: the parallel's too when the profile owns it. */
+const ownedBacks = (c: RenderContext): CardBack[] =>
+	ownedParallel(c) ? ['regular', 'parallel'] : ['regular'];
+
+/** The cards meeting `filter` that a front does something with, on either back it may go with, lit by
+ *  the decks with that front. The parallel front's is left out where the parallel isn't owned. */
+const frontCards = (front: CardFront, filter: CardFilter): WidgetRenderer => {
+	const renderer: WidgetRenderer = {
 		search: (c) =>
 			filter.buildQl === undefined
 				? null
 				: {
-						scope: `(${backAccess(c, 'regular')} | ${backAccess(c, 'parallel')})`,
+						scope:
+							ownedBacks(c).length > 1
+								? `(${backAccess(c, 'regular')} | ${backAccess(c, 'parallel')})`
+								: backAccess(c, 'regular'),
 						query: filter.buildQl
 					},
 		...widget(CardSetView, (c) => {
-			const backs = (['regular', 'parallel'] as const).map((back) =>
-				usableOf(back, filter)(inv(c))
-			);
+			const backs = ownedBacks(c).map((back) => usableOf(back, filter)(inv(c)));
 			return {
 				...utilizationItems(
 					(card) => backs.some((usable) => usable.has(card.code)),
-					countStats(ranOnFront(c, 'parallel')),
+					countStats(ranOnFront(c, front)),
 					c.payload.settings.ownedProducts,
 					null
 				),
-				decksRunning: decksOnFront(c, 'parallel')
+				decksRunning: decksOnFront(c, front)
 			};
 		})
-	});
+	};
+	return front === 'parallel' ? ofParallel(renderer) : renderer;
+};
+
+const parallelFrontCards = (filter: CardFilter): WidgetRenderer => frontCards('parallel', filter);
 
 /** The events of a trait an investigator's parallel front does something with. */
 const parallelFrontEvents = (trait: string, pred?: CardFilter): WidgetRenderer =>
@@ -382,6 +394,8 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	leoValueAllies: backGrid('regular', isValueAlly),
 	leoAllySupport: backGrid('regular', hasTag('c-ally-support')),
 	movementCards: backGrid('regular', hasTag('c-mobility')),
+	mateoElderSign: frontCards('regular', forcesElderSign),
+	mateoBless: frontCards('parallel', hasTag('c-bless')),
 	allyUsage: backGrid('regular', typeWithTrait(CardType.Asset, 'ally')),
 	tommySoakAssets: backGrid('regular', isSoakAsset),
 	evadeActionUsage: backGrid('regular', hasAction(BasicAction.Evade)),

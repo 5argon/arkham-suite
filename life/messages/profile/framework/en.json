@@ -426,6 +426,8 @@
 	"framework_label_value_allies": "Value Ally Usage",
 	"framework_label_ally_support_cards": "Ally Support Card Usage",
 	"framework_label_movement_cards": "Movement Card Usage",
+	"framework_label_mateo_elder_sign": "Elder Sign Forcing Card Usage in Regular Front Decks",
+	"framework_label_mateo_bless": "Bless Token Card Usage in Parallel Front Decks",
 	"framework_label_asset_usage": "Asset Usage",
 	"framework_label_investigate_cards": "Investigate Action Card Usage",
 	"framework_label_heals_horror": "Heals Horror Card Usage",

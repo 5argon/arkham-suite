@@ -15,6 +15,7 @@ import {
 	isExpendableAsset,
 	isSelfDiscardingAsset,
 	isValueAlly,
+	forcesElderSign,
 	isClueDropping,
 	isInvestigationSucceedBy,
 	placesOwnClue,
@@ -132,6 +133,9 @@ describe('card tags', () => {
 		expect(isValueAlly(named('Beat Cop'))).toBe(false);
 		expect(isValueAlly(named('Knight of Celephaïs'))).toBe(false);
 		expect(isValueAlly(named('Guiding Spirit'))).toBe(true);
+		expect(forcesElderSign(named('Seal of the Elder Sign'))).toBe(true);
+		expect(forcesElderSign(named('The Codex of Ages'))).toBe(true);
+		expect(forcesElderSign(named('Crystalline Elder Sign'))).toBe(false);
 	});
 
 	it('needs nothing of the card text', () => {
