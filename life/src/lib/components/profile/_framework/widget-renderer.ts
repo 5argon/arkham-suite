@@ -1,4 +1,5 @@
 import type { Component } from 'svelte';
+import type { CardCode } from '@5argon/arkham-kohaku';
 import type { BespokeBlobs, BespokeFamily } from '$lib/campaign/campaigns/registry';
 import type { StandaloneBespokeKey, StandaloneBlobs } from '$lib/campaign/standalones/registry';
 import type { InvestigatorStatSlug } from '$lib/campaign/profile/investigator-stat-slugs';
@@ -40,6 +41,9 @@ export interface WidgetRenderer {
 	skip?: (c: RenderContext) => boolean;
 	/** Its cards as a search on arkham.build, for a widget whose filter BuildQL says exactly. */
 	search?: (c: RenderContext) => CardSearch | null;
+	/** Every card it can show for an investigator (null on a page of none) whatever the profile owns, by
+	 *  canonical code. widget-cards.test keeps these lists as reviewed. */
+	cards?: (investigator: CardCode | null) => ReadonlySet<CardCode>;
 }
 
 /** A widget's cards as a BuildQL query. */

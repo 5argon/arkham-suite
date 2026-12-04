@@ -12,6 +12,8 @@
 		"lint": "prettier --ignore-path .gitignore --ignore-path .prettierignore --check . && eslint .",
 		"format": "prettier --ignore-path .gitignore --ignore-path .prettierignore --write .",
 		"test": "vitest",
+		"widget-cards": "vitest run src/lib/components/profile/_framework/widget-cards.test.ts",
+		"widget-cards:accept": "vitest run src/lib/components/profile/_framework/widget-cards.test.ts -u",
 		"test:e2e": "playwright test",
 		"docs:sync": "node scripts/sync-doc-images.mjs",
 		"arkhamcards-export": "node scripts/arkhamcards-export.mjs",

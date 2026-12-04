@@ -214,6 +214,8 @@ const backGrid = (
 ): WidgetRenderer =>
 	ofBack(back, {
 		search,
+		cards: (investigator) =>
+			investigator ? usableOf(back, predicate)(investigator) : new Set<CardCode>(),
 		...widget(CardSetView, (c) => {
 			const usable = usableOf(back, predicate)(inv(c));
 			const either = eitherBack.includes(inv(c));
@@ -281,6 +283,15 @@ const ownedBacks = (c: RenderContext): CardBack[] =>
  *  the decks with that front. The parallel front's is left out where the parallel isn't owned. */
 const frontCards = (front: CardFront, filter: CardFilter): WidgetRenderer => {
 	const renderer: WidgetRenderer = {
+		// Either back, as where the profile owns the parallel.
+		cards: (investigator) =>
+			new Set(
+				investigator
+					? (['regular', 'parallel'] as const).flatMap((back) => [
+							...usableOf(back, filter)(investigator)
+						])
+					: []
+			),
 		search: (c) =>
 			filter.buildQl === undefined
 				? null

@@ -48,6 +48,7 @@ import {
 	isCircleUndoneMultiClass
 } from '$lib/campaign/utils/card-filters';
 import { hasTag } from '$lib/campaign/utils/card-tags';
+import { anyForm } from '$lib/campaign/utils/card-forms';
 import { accessOf, oneOf, type CardFilter } from '$lib/campaign/utils/card-query';
 import { ILLUSTRATORS, type Illustrator } from '$lib/campaign/utils/illustrators';
 import { isCardOwned } from '$lib/campaign/utils/ownership';
@@ -221,6 +222,12 @@ const classScope = (c: RenderContext): string | null =>
 /** Every owned card matching `predicate`, lit by use; on an investigator's page, by their decks. A
  *  predicate that says itself in BuildQL makes it a search on arkham.build. */
 const cardUtilization = (predicate: CardFilter, kinds?: () => CardKinds): WidgetRenderer => ({
+	cards: () =>
+		new Set(
+			ownedCanonCards(null, null)
+				.filter(anyForm(predicate))
+				.map((c) => c.code)
+		),
 	...widget(CardUtilizationView, (c) => ({
 		...utilization(c, predicate),
 		oneClass: !!c.classFilter,
