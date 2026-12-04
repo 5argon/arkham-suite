@@ -598,7 +598,8 @@
    "{ type: TagTypeTestInitiate.TestInitiateIntellect, difficulty: 0 }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByDynamic }",
    "{ type: TagTypeCostAction.CostActionSpendResource, source: \"card\" }",
-   "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: \"dynamic\" }"
+   "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: \"dynamic\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlaceClue }"
   ]
  },
  {
@@ -721,7 +722,8 @@
   "text": "[reaction] After you spend 1 or more clues or place 1 or more clues on your location, exhaust Press Pass: You may take an additional action during this turn (or your next turn if it is not currently your turn).",
   "tags": [
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeActionAdditional.ActionAdditional, value: 1 }"
+   "{ type: TagTypeActionAdditional.ActionAdditional, value: 1 }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlaceClue }"
   ]
  },
  {

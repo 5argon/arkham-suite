@@ -874,6 +874,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillValue.SkillValueSucceedByDynamic },
       { type: TagTypeCostAction.CostActionSpendResource, source: "card" },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: "dynamic" },
+      { type: TagTypeTimingAfter.TimingAfterPlaceClue },
     ],
   },
   {
@@ -1027,6 +1028,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeActionAdditional.ActionAdditional, value: 1 },
+      { type: TagTypeTimingAfter.TimingAfterPlaceClue },
     ],
   },
   {

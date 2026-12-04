@@ -2213,6 +2213,11 @@
    "group": "timing",
    "description": "Triggers after you heal horror, rewarding the healing rather than doing it (e.g. Carolyn Fern)."
   },
+  "timing-after-place-clue": {
+   "name": "Timing/After Place Clue",
+   "group": "timing",
+   "description": "Triggers after your clues are placed on your location or spent, rewarding the clue droppers (e.g. Press Pass)."
+  },
   "timing-after-play-card-of-trait": {
    "name": "Timing/After Play Card of Trait",
    "group": "timing",

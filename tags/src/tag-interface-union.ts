@@ -552,6 +552,7 @@ import type {
   TagTimingAfterEvadeEnemy,
   TagTimingAfterFailSkillTest,
   TagTimingAfterHealHorror,
+  TagTimingAfterPlaceClue,
   TagTimingAfterPlayCardOfTrait,
   TagTimingAfterSealCancelIgnoreToken,
   TagTimingAfterSuccessfullyInvestigate,
@@ -1111,6 +1112,7 @@ export type Tag =
   | TagTimingAfterEvadeEnemy
   | TagTimingAfterFailSkillTest
   | TagTimingAfterHealHorror
+  | TagTimingAfterPlaceClue
   | TagTimingAfterPlayCardOfTrait
   | TagTimingAfterSealCancelIgnoreToken
   | TagTimingAfterSuccessfullyInvestigate

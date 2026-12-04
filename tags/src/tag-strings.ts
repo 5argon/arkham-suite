@@ -1274,6 +1274,8 @@ export const tagStrings: Record<string, Record<string, string>> = {
     "tag_keyword_reward": "Keyword/Reward",
     "desc_tag_keyword_reward": "Earned as a reward from a scenario, then a card a deck can include (e.g. Aziza Steer).",
     "tag_trait_gain_relic": "Trait/Gain Relic",
-    "desc_tag_trait_gain_relic": "Can gain the Relic trait itself, through an upgrade (e.g. Runic Axe)."
+    "desc_tag_trait_gain_relic": "Can gain the Relic trait itself, through an upgrade (e.g. Runic Axe).",
+    "tag_timing_after_place_clue": "Timing/After Place Clue",
+    "desc_tag_timing_after_place_clue": "Triggers after your clues are placed on your location or spent, rewarding the clue droppers (e.g. Press Pass)."
   }
 };
