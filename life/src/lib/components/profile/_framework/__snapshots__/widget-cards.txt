@@ -9317,17 +9317,18 @@ rule: ia = "10004" & t == "asset" & tr == "tool"
 12088 Hand-Crank Flashlight
 60272 Typewriter
 
-## evadeActionUsage · 04003 Finn Edwards (27)
+## evadeActionUsage · 04003 Finn Edwards (28)
 title: Evade Action Card Usage
-why: Their abilities answer evading: cards with a bold Evade.
+why: They evade a lot: Finn's and Trish's extra action is only for evading, and Rita's ability answers any evade. Cards with a bold Evade, or that take an evade action without one (Grappling Hook, Discipline).
 ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +1 for each exhausted enemy in play. If you succeed by 2 or more, you may discover 1 clue at your location.
-rule: ia = "04003" & text ?? ["<b>evade", "/evade"]
+rule: ia = "04003" & (text ?? ["<b>evade", "/evade"] | ct == "action-take-immediate{action:evade}")
 01578 Cunning Distraction
 02034 Bait and Switch
 03028 Stealth
 04232 Slip Away
 04312 Impromptu Barrier
 05234 Decoy
+08098 Eon Chart
 08109 Blur
 09062 Disguise
 09069 Quick Getaway
@@ -9352,9 +9353,9 @@ rule: ia = "04003" & text ?? ["<b>evade", "/evade"]
 
 ## evadeActionUsage · 05005 Rita Young (25)
 title: Evade Action Card Usage
-why: Their abilities answer evading: cards with a bold Evade.
+why: They evade a lot: Finn's and Trish's extra action is only for evading, and Rita's ability answers any evade. Cards with a bold Evade, or that take an evade action without one (Grappling Hook, Discipline).
 ability: [reaction] After you evade an enemy: Either deal 1 damage to that enemy, or move to a connecting location. (Limit once per round.) / [elder_sign] effect: +2. Until the end of the round, ignore the limit on the above [reaction] ability.
-rule: ia = "05005" & text ?? ["<b>evade", "/evade"]
+rule: ia = "05005" & (text ?? ["<b>evade", "/evade"] | ct == "action-take-immediate{action:evade}")
 01578 Cunning Distraction
 02034 Bait and Switch
 02114 Fire Extinguisher
@@ -9381,40 +9382,127 @@ rule: ia = "05005" & text ?? ["<b>evade", "/evade"]
 60564 Guerrilla Tactics
 60576 Guerrilla Tactics
 
-## evadePayoffUsage · 04003 Finn Edwards (13)
+## evadeActionUsage · 12007 Trish Scarborough (25)
+title: Evade Action Card Usage
+why: They evade a lot: Finn's and Trish's extra action is only for evading, and Rita's ability answers any evade. Cards with a bold Evade, or that take an evade action without one (Grappling Hook, Discipline).
+ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +0. After this test resolves, you may disengage from each enemy and move to a connecting location.
+rule: ia = "12007" & (text ?? ["<b>evade", "/evade"] | ct == "action-take-immediate{action:evade}")
+03028 Stealth
+03268 Suggestion
+04232 Slip Away
+05234 Decoy
+08098 Eon Chart
+08100 Eon Chart
+08109 Blur
+08111 Blur
+09062 Disguise
+09069 Quick Getaway
+09119 Hyperphysical Shotcaster
+10050 Transmogrify
+11055 Bum's Rush
+11058 Doppelgänger
+11060 Obscure
+12037 Through the Cracks
+12041 Through the Cracks
+52005 Stealth
+52006 Suggestion
+60262 Unflappable
+60271 Unflappable
+60316 Sneak By
+60324 Slip Away
+60366 Quick Exit
+60377 Quick Exit
+
+## evadePayoffUsage · 04003 Finn Edwards (6)
 title: Evade Payoff Card Usage
-why: Cards that reward evading an enemy (Pickpocketing, Sticky Fingers).
+why: Cards rewarding any evade, an automatic one in another test's ST.7 too (Pickpocketing, Dirty Fighting, Close Call), so the evade consequence cards set them off as well.
 ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +1 for each exhausted enemy in play. If you succeed by 2 or more, you may discover 1 clue at your location.
-rule: ia = "04003" & ct == "timing-after-evade-enemy"
+rule: ia = "04003" & ct == "timing-after-evade-enemy{successful:!true}"
 01546 Pickpocketing
 03195 Pickpocketing
-05160 Belly of the Beast
 07305 .25 Automatic
-09067 "I'll take that!"
 09073 Dirty Fighting
-10042 Microscope
 10050 Transmogrify
 11035 Dial of Ancients
+
+## evadePayoffUsage · 05005 Rita Young (2)
+title: Evade Payoff Card Usage
+why: Cards rewarding any evade, an automatic one in another test's ST.7 too (Pickpocketing, Dirty Fighting, Close Call), so the evade consequence cards set them off as well.
+ability: [reaction] After you evade an enemy: Either deal 1 damage to that enemy, or move to a connecting location. (Limit once per round.) / [elder_sign] effect: +2. Until the end of the round, ignore the limit on the above [reaction] ability.
+rule: ia = "05005" & ct == "timing-after-evade-enemy{successful:!true}"
+01583 Close Call
+09073 Dirty Fighting
+
+## evadePayoffUsage · 12007 Trish Scarborough (6)
+title: Evade Payoff Card Usage
+why: Cards rewarding any evade, an automatic one in another test's ST.7 too (Pickpocketing, Dirty Fighting, Close Call), so the evade consequence cards set them off as well.
+ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +0. After this test resolves, you may disengage from each enemy and move to a connecting location.
+rule: ia = "12007" & ct == "timing-after-evade-enemy{successful:!true}"
+01546 Pickpocketing
+03195 Pickpocketing
+07305 .25 Automatic
+09073 Dirty Fighting
+10050 Transmogrify
+11035 Dial of Ancients
+
+## successfulEvadePayoffUsage · 04003 Finn Edwards (7)
+title: Successful Evade Payoff Card Usage
+why: Cards rewarding a successful evasion attempt, at ST.6 (Sticky Fingers, Belly of the Beast, Right Under Their Noses). An automatic evade is no successful one, so only their evade actions set these off.
+ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +1 for each exhausted enemy in play. If you succeed by 2 or more, you may discover 1 clue at your location.
+rule: ia = "04003" & ct == "timing-after-evade-enemy{successful:true}"
+05160 Belly of the Beast
+09067 "I'll take that!"
+10042 Microscope
 12048 Sticky Fingers
 12054 Sticky Fingers
 60368 Right Under Their Noses
 60382 Right Under Their Noses
 
-## evadePayoffUsage · 05005 Rita Young (6)
-title: Evade Payoff Card Usage
-why: Cards that reward evading an enemy (Pickpocketing, Sticky Fingers).
+## successfulEvadePayoffUsage · 05005 Rita Young (4)
+title: Successful Evade Payoff Card Usage
+why: Cards rewarding a successful evasion attempt, at ST.6 (Sticky Fingers, Belly of the Beast, Right Under Their Noses). An automatic evade is no successful one, so only their evade actions set these off.
 ability: [reaction] After you evade an enemy: Either deal 1 damage to that enemy, or move to a connecting location. (Limit once per round.) / [elder_sign] effect: +2. Until the end of the round, ignore the limit on the above [reaction] ability.
-rule: ia = "05005" & ct == "timing-after-evade-enemy"
-01583 Close Call
+rule: ia = "05005" & ct == "timing-after-evade-enemy{successful:true}"
 05160 Belly of the Beast
 09067 "I'll take that!"
-09073 Dirty Fighting
 60368 Right Under Their Noses
 60382 Right Under Their Noses
 
-## ritaEvadeConsequence · 05005 Rita Young (17)
+## successfulEvadePayoffUsage · 12007 Trish Scarborough (6)
+title: Successful Evade Payoff Card Usage
+why: Cards rewarding a successful evasion attempt, at ST.6 (Sticky Fingers, Belly of the Beast, Right Under Their Noses). An automatic evade is no successful one, so only their evade actions set these off.
+ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +0. After this test resolves, you may disengage from each enemy and move to a connecting location.
+rule: ia = "12007" & ct == "timing-after-evade-enemy{successful:true}"
+09067 "I'll take that!"
+10042 Microscope
+12048 Sticky Fingers
+12054 Sticky Fingers
+60368 Right Under Their Noses
+60382 Right Under Their Noses
+
+## evadeConsequenceUsage · 04003 Finn Edwards (14)
 title: Evade Consequence Card Usage
-why: Her ability answers any evade: cards that automatically evade an enemy as another test's result, in ST.7 (Cheap Shot or Polished Cane after an attack, Breaking and Entering after an investigation, Stunning Blow), so a Fight or an investigation triggers her too. They count for "after you evade" (Covert Ops), not for "after you successfully evade" (Sticky Fingers).
+why: Cards that automatically evade an enemy as another test's result, in ST.7 (Cheap Shot or Polished Cane after an attack, Breaking and Entering after an investigation, Stunning Blow), so a Fight or an investigation evades too. They set off "after you evade" (Rita's ability, Covert Ops, Pickpocketing), not "after you successfully evade" (Sticky Fingers).
+ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +1 for each exhausted enemy in play. If you succeed by 2 or more, you may discover 1 clue at your location.
+rule: ia = "04003" & ct == "c-evade-consequence"
+03194 Cheap Shot
+04105 Persuasion
+04112 Stunning Blow
+05191 Tennessee Sour Mash
+07114 Breaking and Entering
+09074 Breaking and Entering
+09105 Exploit Weakness
+10049 "Throw the Book at Them!"
+10074 Vamp
+10076 Lightfooted
+10081 Vamp
+14034 Double Team
+60323 Cheap Shot
+60363 Polished Cane
+
+## evadeConsequenceUsage · 05005 Rita Young (17)
+title: Evade Consequence Card Usage
+why: Cards that automatically evade an enemy as another test's result, in ST.7 (Cheap Shot or Polished Cane after an attack, Breaking and Entering after an investigation, Stunning Blow), so a Fight or an investigation evades too. They set off "after you evade" (Rita's ability, Covert Ops, Pickpocketing), not "after you successfully evade" (Sticky Fingers).
 ability: [reaction] After you evade an enemy: Either deal 1 damage to that enemy, or move to a connecting location. (Limit once per round.) / [elder_sign] effect: +2. Until the end of the round, ignore the limit on the above [reaction] ability.
 rule: ia = "05005" & ct == "c-evade-consequence"
 03194 Cheap Shot
@@ -9434,6 +9522,24 @@ rule: ia = "05005" & ct == "c-evade-consequence"
 14067 Lash of Ulthar
 60323 Cheap Shot
 60575 Winchester Model 52
+
+## evadeConsequenceUsage · 12007 Trish Scarborough (12)
+title: Evade Consequence Card Usage
+why: Cards that automatically evade an enemy as another test's result, in ST.7 (Cheap Shot or Polished Cane after an attack, Breaking and Entering after an investigation, Stunning Blow), so a Fight or an investigation evades too. They set off "after you evade" (Rita's ability, Covert Ops, Pickpocketing), not "after you successfully evade" (Sticky Fingers).
+ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +0. After this test resolves, you may disengage from each enemy and move to a connecting location.
+rule: ia = "12007" & ct == "c-evade-consequence"
+03194 Cheap Shot
+04105 Persuasion
+07114 Breaking and Entering
+09052 Existential Riddle
+09074 Breaking and Entering
+10049 "Throw the Book at Them!"
+10074 Vamp
+10076 Lightfooted
+10081 Vamp
+14034 Double Team
+60323 Cheap Shot
+60363 Polished Cane
 
 ## prestonServices · 05003 Preston Fairmont (4)
 title: Service Card Usage

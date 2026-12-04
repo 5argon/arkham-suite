@@ -782,35 +782,37 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
-	// Finn Edwards, Rita Young: their abilities answer evading
+	// Finn Edwards, Rita Young, Trish Scarborough (Chapter 2): the evade ecosystem. Finn and Trish have an
+	// extra action only for evading, Rita's ability answers any evade, and evading feeds both payoffs.
 	investigatorWidgets(
-		['04003', '05005'],
+		['04003', '05005', '12007'],
 		[
 			{
 				id: 'evadeActionUsage',
 				slug: 'evade-action-card-usage',
 				label: m.framework_label_evade_cards,
-				why: 'Their abilities answer evading: cards with a bold Evade.',
+				why: "They evade a lot: Finn's and Trish's extra action is only for evading, and Rita's ability answers any evade. Cards with a bold Evade, or that take an evade action without one (Grappling Hook, Discipline).",
 				fullWidth: true
 			},
 			{
 				id: 'evadePayoffUsage',
 				slug: 'evade-payoff-card-usage',
 				label: m.framework_label_evade_payoff_cards,
-				why: 'Cards that reward evading an enemy (Pickpocketing, Sticky Fingers).',
+				why: "Cards rewarding any evade, an automatic one in another test's ST.7 too (Pickpocketing, Dirty Fighting, Close Call), so the evade consequence cards set them off as well.",
 				fullWidth: true
-			}
-		]
-	),
-	// Rita Young: her ability answers any evade, an automatic one too
-	investigatorWidgets(
-		['05005'],
-		[
+			},
 			{
-				id: 'ritaEvadeConsequence',
+				id: 'successfulEvadePayoffUsage',
+				slug: 'successful-evade-payoff-card-usage',
+				label: m.framework_label_successful_evade_payoff_cards,
+				why: 'Cards rewarding a successful evasion attempt, at ST.6 (Sticky Fingers, Belly of the Beast, Right Under Their Noses). An automatic evade is no successful one, so only their evade actions set these off.',
+				fullWidth: true
+			},
+			{
+				id: 'evadeConsequenceUsage',
 				slug: 'evade-consequence-card-usage',
 				label: m.framework_label_evade_consequence_cards,
-				why: 'Her ability answers any evade: cards that automatically evade an enemy as another test\'s result, in ST.7 (Cheap Shot or Polished Cane after an attack, Breaking and Entering after an investigation, Stunning Blow), so a Fight or an investigation triggers her too. They count for "after you evade" (Covert Ops), not for "after you successfully evade" (Sticky Fingers).',
+				why: 'Cards that automatically evade an enemy as another test\'s result, in ST.7 (Cheap Shot or Polished Cane after an attack, Breaking and Entering after an investigation, Stunning Blow), so a Fight or an investigation evades too. They set off "after you evade" (Rita\'s ability, Covert Ops, Pickpocketing), not "after you successfully evade" (Sticky Fingers).',
 				fullWidth: true
 			}
 		]

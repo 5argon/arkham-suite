@@ -437,6 +437,7 @@
 	"framework_label_stat_free_support": "Stat-free Support Card Usage",
 	"framework_label_diana_skills": "Cancel / Ignore Skill Usage",
 	"framework_label_evade_consequence_cards": "Evade Consequence Card Usage",
+	"framework_label_successful_evade_payoff_cards": "Successful Evade Payoff Card Usage",
 	"framework_label_mateo_elder_sign": "Elder Sign Forcing Card Usage in Regular Front Decks",
 	"framework_label_mateo_token_manipulation": "Token Manipulation Card Usage in Regular Front Decks",
 	"framework_label_mateo_bless": "Bless Token Card Usage in Parallel Front Decks",

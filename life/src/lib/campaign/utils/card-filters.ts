@@ -1,6 +1,7 @@
 /** Card-data queries behind the card spotlight widgets: filter predicates, the spotlight card sets,
  *  and the derivations those widgets render. */
 import {
+	BasicAction,
 	card as cardUtils,
 	CardType,
 	Product,
@@ -165,8 +166,26 @@ export const healsHorror = hasTag(
 /** Heals damage or horror. */
 export const healsAny = anyOf(healsDamage, healsHorror);
 
-/** Rewarded after an enemy is evaded (Pickpocketing). */
+/** Rewarded after an enemy is evaded (Pickpocketing), any way or by a successful evasion. */
 export const isEvadePayoff = hasTag('timing-after-evade-enemy');
+
+/** Rewarded after any evade, an automatic one too, as another test's ST.7 result (Pickpocketing,
+ *  Dirty Fighting, Covert Ops). */
+export const isAnyEvadePayoff = hasTagWhere('timing-after-evade-enemy', {
+	successful: { not: true }
+});
+
+/** Rewarded only after a successful evasion attempt, at ST.6 (Sticky Fingers, Belly of the Beast); an
+ *  automatic evade is no successful one. */
+export const isSuccessfulEvadePayoff = hasTagWhere('timing-after-evade-enemy', {
+	successful: true
+});
+
+/** Evades: a bold Evade, or taking an evade action without one (Grappling Hook, Discipline). */
+export const performsEvade = anyOf(
+	hasAction(BasicAction.Evade),
+	hasTagWhere('action-take-immediate', { action: 'evade' })
+);
 
 /** Places 1 of your clues on your location, as an effect or a cost (Forewarned, Quick Study); not one
  *  from the token bank, nor several at once. */

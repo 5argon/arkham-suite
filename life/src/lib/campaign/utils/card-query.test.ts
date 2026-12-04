@@ -177,7 +177,8 @@ describe('card queries', () => {
 		expect(tagSearched).toContain('bigSpendingUsage');
 		expect(tagSearched).toContain('dianaCancel');
 		expect(tagSearched).toContain('healingCards');
-		expect(tagSearched).not.toContain('evadeActionUsage');
+		// A bold Evade, or taking an evade action without one, which only the tags say.
+		expect(tagSearched).toContain('evadeActionUsage');
 		// Arithmetic, which arkham.build reads the same way.
 		expect(searched).toContain('leoValueAllies');
 		expect(tagSearched).not.toContain('leoValueAllies');
