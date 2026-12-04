@@ -170,7 +170,7 @@ export enum CompoundTagType {
   IgnoreToken = "c-ignore-token",
   TokenReveal = "c-token-reveal",
   Evidence = "c-evidence",
-  Experience = "c-experience",
+  DeckProgression = "c-deck-progression",
   Precision = "c-precision",
   NonFightDamage = "c-non-fight-damage",
   Dreaming = "c-dreaming",
@@ -1297,9 +1297,9 @@ export const compoundTagEvidence = defineCompound({
   ],
 });
 
-/** Experience: earns it, banks victory points, or makes buying with it cheaper or free. */
-export const compoundTagExperience = defineCompound({
-  type: CompoundTagType.Experience,
+/** Deck Progression: earns experience, banks victory points, or makes buying with it cheaper or free. */
+export const compoundTagDeckProgression = defineCompound({
+  type: CompoundTagType.DeckProgression,
   tags: [
     TagTypeCampaign.CampaignExperience,
     TagTypeVictory.VictoryDisplaySelf,

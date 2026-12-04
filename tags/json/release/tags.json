@@ -3230,6 +3230,26 @@
     }
    ]
   },
+  "c-deck-progression": {
+   "name": "c-deck-progression",
+   "members": [
+    {
+     "tag": "campaign-experience"
+    },
+    {
+     "tag": "victory-display-self"
+    },
+    {
+     "tag": "campaign-upgrade-discount"
+    },
+    {
+     "tag": "campaign-purchase-discount"
+    },
+    {
+     "tag": "campaign-upgrade-sheet"
+    }
+   ]
+  },
   "c-deck-search": {
    "name": "Deck Search",
    "description": "Searches an investigator's deck, or pays off being found by a search (Mandy Thompson).",
@@ -3635,27 +3655,6 @@
     },
     {
      "tag": "cost-free-exhaust-self"
-    }
-   ]
-  },
-  "c-experience": {
-   "name": "Experience",
-   "description": "Earns experience or victory points, or makes upgrading and purchasing cards cheaper.",
-   "members": [
-    {
-     "tag": "campaign-experience"
-    },
-    {
-     "tag": "victory-display-self"
-    },
-    {
-     "tag": "campaign-upgrade-discount"
-    },
-    {
-     "tag": "campaign-purchase-discount"
-    },
-    {
-     "tag": "campaign-upgrade-sheet"
     }
    ]
   },
