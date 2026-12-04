@@ -171,7 +171,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     icons: ["willpower", "willpower", "willpower", "willpower", "intellect", "intellect", "intellect", "intellect", "combat", "agility", "agility", "agility"],
     tags: [
-      { type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken },
+      { type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken, seal: true },
       { type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnEnds, timing: TimingQualifier.AtIf },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
@@ -189,7 +189,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     icons: ["willpower", "willpower", "willpower", "willpower", "intellect", "intellect", "intellect", "intellect", "combat", "agility", "agility", "agility"],
     tags: [
-      { type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken },
+      { type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken, seal: true },
       { type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnEnds, timing: TimingQualifier.AtIf },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
@@ -623,7 +623,7 @@ const taggedCards: TaggedCard[] = [
     icons: [],
     tags: [
       { type: TagTypeTestless.TestlessClue, value: 1 },
-      { type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken },
+      { type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken, seal: true },
       { type: TagTypeUsesAccumulate.UsesAccumulate, tokenName: "evidence" },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeTimingWhen.TimingWhenEnemyAttacks },

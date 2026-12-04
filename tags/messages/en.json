@@ -1169,7 +1169,7 @@
   "tag_timing_when_enemy_enters_location": "Timing/When Enemy Enters Location",
   "desc_tag_timing_when_enemy_enters_location": "Triggers when an enemy enters a location by moving or spawning, usually the location this card is attached to (e.g. Snare Trap).",
   "tag_compound_seal": "Seal",
-  "desc_compound_seal": "Seals chaos tokens out of the bag, or reveals a sealed one.",
+  "desc_compound_seal": "Seals chaos tokens, spends or reveals sealed ones, or pays off sealing.",
   "tag_compound_doom_control": "Doom Control",
   "desc_compound_doom_control": "Keeps doom from advancing the agenda — remove it, move it, or stop it counting or being placed (Mystifying Song, Moonlight Ritual).",
   "tag_group_ability": "Ability",

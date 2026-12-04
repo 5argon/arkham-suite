@@ -63,7 +63,7 @@
   "name": "Agatha Crane",
   "text": "[reaction] When your turn ends, if you sealed, canceled, or ignored 1 or more chaos tokens this round: Play a [[Spell]] or [[Insight]] event from your discard pile. After that event resolves, remove it from the game.\n[elder_sign] effect: +2. You may cancel this token and draw another in its place. If you do, draw 1 card.",
   "tags": [
-   "{ type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken }",
+   "{ type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken, seal: true }",
    "{ type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnEnds, timing: TimingQualifier.AtIf }",
    "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
@@ -79,7 +79,7 @@
   "name": "Agatha Crane",
   "text": "[reaction] When your turn ends, if you sealed, canceled, or ignored 1 or more chaos tokens this round: Play a [[Spell]] or [[Insight]] event from your discard pile. After that event resolves, remove it from the game.\n[elder_sign] effect: +2. You may cancel this token and draw another in its place. If you do, draw 1 card.",
   "tags": [
-   "{ type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken }",
+   "{ type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken, seal: true }",
    "{ type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnEnds, timing: TimingQualifier.AtIf }",
    "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
@@ -430,7 +430,7 @@
   "text": "Uses (0 evidence).\n[reaction] After you seal, cancel, or ignore a chaos token, exhaust Oculus Mortuum: Place 1 evidence on it.\n[reaction] When an enemy attacks an investigator at your location, spend 1 evidence and exhaust Oculus Mortuum: Discover 1 clue at your location. If that enemy has the [[Geist]] trait, deal 1 damage to it.",
   "tags": [
    "{ type: TagTypeTestless.TestlessClue, value: 1 }",
-   "{ type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken }",
+   "{ type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken, seal: true }",
    "{ type: TagTypeUsesAccumulate.UsesAccumulate, tokenName: \"evidence\" }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeTimingWhen.TimingWhenEnemyAttacks }",

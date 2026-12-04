@@ -132,7 +132,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After },
       { type: TagTypeActionBold.ActionBoldInvestigate },
       { type: TagTypeLocationMove.LocationMoveInvestigatorSelf },
-      { type: TagTypeActionAdditional.ActionTakeImmediate },
+      { type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Investigate },
     ],
   },
   {

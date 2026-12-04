@@ -3951,6 +3951,12 @@
      "tag": "action-bold-move"
     },
     {
+     "tag": "action-take-immediate",
+     "where": {
+      "action": "move"
+     }
+    },
+    {
      "tag": "location-create-connection"
     }
    ]
@@ -4263,7 +4269,19 @@
      "tag": "chaos-seal-revealed"
     },
     {
+     "tag": "chaos-spend-sealed",
+     "unless": {
+      "implied": true
+     }
+    },
+    {
      "tag": "chaos-reveal-sealed-instead"
+    },
+    {
+     "tag": "timing-after-seal-cancel-ignore-token",
+     "where": {
+      "seal": true
+     }
     }
    ]
   },

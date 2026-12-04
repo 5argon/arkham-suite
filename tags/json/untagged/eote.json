@@ -141,7 +141,8 @@
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAgility, value: 1 }",
-   "{ type: TagTypeActionAdditional.ActionTakeImmediate }",
+   "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Fight }",
+   "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Evade }",
    "{ type: TagTypeAoo.AooNoProvoke }"
   ]
  },
@@ -479,8 +480,7 @@
    "{ type: TagTypeUsesMarker.UsesBoardMarker }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorAny }",
    "{ type: TagTypeRemote.RemoteMove }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
-   "{ type: TagTypeActionAdditional.ActionTakeImmediate }"
+   "{ type: TagTypeActionAdditional.ActionTakeImmediate, target: \"investigator\", action: BasicAction.Investigate }"
   ]
  },
  {
@@ -1179,10 +1179,9 @@
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeCostFree.CostFreeSpendSecret }",
-   "{ type: TagTypeActionBold.ActionBoldMove }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }",
-   "{ type: TagTypeActionAdditional.ActionTakeImmediate }"
+   "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Move }",
+   "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Evade }",
+   "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Investigate }"
   ]
  },
  {
@@ -1213,10 +1212,9 @@
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeCostFree.CostFreeSpendSecret }",
-   "{ type: TagTypeActionAdditional.ActionTakeImmediate }",
-   "{ type: TagTypeActionBold.ActionBoldMove }",
-   "{ type: TagTypeActionBold.ActionBoldEvade }",
-   "{ type: TagTypeActionBold.ActionBoldInvestigate }"
+   "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Move }",
+   "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Evade }",
+   "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Investigate }"
   ]
  },
  {

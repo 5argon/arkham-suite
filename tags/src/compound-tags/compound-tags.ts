@@ -1,4 +1,5 @@
 import { CompoundTagBase } from "../base.js";
+import { BasicAction } from "../kohaku.js";
 import {
   TagTypeActionActivate,
   TagTypeActionAdditional,
@@ -840,6 +841,7 @@ export const compoundTagMobility = defineCompound({
     TagTypeLocationMove.LocationMoveInvestigatorPerformer,
     TagTypeLocationMove.LocationMoveInvestigatorAny,
     TagTypeActionBold.ActionBoldMove,
+    { type: TagTypeActionAdditional.ActionTakeImmediate, where: { action: BasicAction.Move } },
     // creating map connections is mobility enablement (Open Gate)
     TagTypeLocationConnecting.LocationCreateConnection,
   ],
@@ -1153,9 +1155,9 @@ export const compoundTagCrossDeck = defineCompound({
 });
 
 /**
- * Seal: the Seal keyword and its relatives — seal any kind of chaos token on a card, spend /
- * release sealed tokens, or resolve a sealed token instead of a revealed one (The Codex of
- * Ages, the TDC "Seal (X)" cycle, Premonition).
+ * Seal: cards with "seal", as ArkhamDB tags them — seal any kind of chaos token on a card, spend /
+ * release sealed tokens wherever they are (Hallow), resolve a sealed token instead of a revealed one,
+ * or pay off sealing (The Codex of Ages, the TDC "Seal (X)" cycle, Premonition, Oculus Mortuum).
  */
 export const compoundTagSeal = defineCompound({
   type: CompoundTagType.Seal,
@@ -1172,8 +1174,9 @@ export const compoundTagSeal = defineCompound({
     TagTypeChaosSeal.ChaosSealTokenBless,
     TagTypeChaosSeal.ChaosSealTokenCurse,
     TagTypeChaosSeal.ChaosSealRevealed,
-    // chaos-spend-sealed is not here: a card that only spends tokens sealed elsewhere (Hallow) seals none
+    { type: TagTypeChaosTokenPool.ChaosSpendSealed, unless: { implied: true } },
     TagTypeChaosReveal.ChaosRevealSealedInstead,
+    { type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken, where: { seal: true } },
   ],
 });
 

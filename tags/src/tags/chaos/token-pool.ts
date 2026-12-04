@@ -26,6 +26,8 @@ export interface TagChaosRecycleToken extends TagChaosTokenPoolBase {
  */
 export interface TagChaosSpendSealed extends TagChaosTokenPoolBase {
   type: TagTypeChaosTokenPool.ChaosSpendSealed;
+  /** It takes tokens from cards in play, so sealed ones, without saying "seal" (A Watchful Peace). */
+  implied?: true;
 }
 
 /**

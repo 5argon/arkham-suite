@@ -99,4 +99,6 @@ export interface TagTimingAfterDrawCard extends TagTimingAfterBase {
  */
 export interface TagTimingAfterSealCancelIgnoreToken extends TagTimingAfterBase {
   type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken;
+  /** Sealing a token is one of the ways (not Jacqueline Fine, who only looks for canceled and ignored). */
+  seal?: true;
 }

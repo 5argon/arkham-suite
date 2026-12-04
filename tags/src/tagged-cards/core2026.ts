@@ -84,7 +84,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeTestless.TestlessDamageYourLocation, value: 1 },
       { type: TagTypeEnemyRestriction.EnemyTargetAttacking },
-      { type: TagTypeActionAdditional.ActionTakeImmediate },
+      { type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Fight },
     ],
   },
   {

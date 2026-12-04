@@ -48,4 +48,9 @@ export interface TagActionTakeImmediate extends TagActionAdditionalBase {
    * (The Stars Are Right).
    */
   target?: "self" | "investigator";
+  /**
+   * The action it has to be, one tag for each it names (Eon Chart's move, evade or investigate). A card
+   * giving the action has no ability of that action itself, so it carries no action-bold-*.
+   */
+  action?: BasicAction;
 }

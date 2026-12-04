@@ -102,7 +102,9 @@
    "{ type: TagTypeAoo.AooNoProvoke }",
    "{ type: TagTypeCostAction.CostActionMultiple }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
-   "{ type: TagTypeActionAdditional.ActionTakeImmediate }",
+   "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Evade }",
+   "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Investigate }",
+   "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Move }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Intellect, action: BasicAction.Investigate }"
   ]
  },
@@ -982,7 +984,7 @@
    "{ type: TagTypeTimingAfter.TimingAfterEvadeEnemy }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: \"Aloof\" }",
-   "{ type: TagTypeActionAdditional.ActionTakeImmediate }",
+   "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Fight }",
    "{ type: TagTypeActionSupport.ActionSupportParley }"
   ]
  },

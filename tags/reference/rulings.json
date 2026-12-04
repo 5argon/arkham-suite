@@ -470,7 +470,8 @@
   },
   "action-take-immediate": {
     "rulings": [
-      "'Take an action as if it were your turn' / Haste's repeat = an IMMEDIATE out-of-sequence action (Quick Thinking, Swift Reflexes, Haste, The Stars Are Right), distinct from action-additional (a bigger action pool — Leo De Luca). Both are Extra Actions compound members (ruled 2026-07-17)."
+      "'Take an action as if it were your turn' / Haste's repeat = an IMMEDIATE out-of-sequence action (Quick Thinking, Swift Reflexes, Haste, The Stars Are Right), distinct from action-additional (a bigger action pool — Leo De Luca). Both are Extra Actions compound members (ruled 2026-07-17).",
+      "A card that has you TAKE an action it names is action-take-immediate with `action`, one tag per action, and never action-bold-*: it has no such ability itself (maintainer ruling 2026-12-04: Eon Chart, Archive of Conduits (4) are out of the Investigate list; same for Grappling Hook, Dirty Fighting, Discipline, the Leading Ladies). Performing the test itself is the ability: Doppelgänger's evasion attempt stays action-bold-evade."
     ]
   },
   "condition-copies": {
@@ -617,7 +618,8 @@
   },
   "timing-after-seal-cancel-ignore-token": {
     "rulings": [
-      "AUTONOMOUS TAG (2026-09-05 — REVIEW WELCOME): resolves the OPEN 'TDC seal/cancel/ignore-token trigger' cluster — Agatha Crane 11007/11008 ('if you sealed, canceled, or ignored 1 or more chaos tokens this round') and Oculus Mortuum 11038 ('After you seal, cancel, or ignore a chaos token'). A payoff window; the control effects themselves stay on chaos-seal-* / cancel-chaos / chaos-ignore-*."
+      "AUTONOMOUS TAG (2026-09-05 — REVIEW WELCOME): resolves the OPEN 'TDC seal/cancel/ignore-token trigger' cluster — Agatha Crane 11007/11008 ('if you sealed, canceled, or ignored 1 or more chaos tokens this round') and Oculus Mortuum 11038 ('After you seal, cancel, or ignore a chaos token'). A payoff window; the control effects themselves stay on chaos-seal-* / cancel-chaos / chaos-ignore-*.",
+      "`seal: true` when sealing is one of the ways (Oculus Mortuum, Agatha Crane), which makes them Seal cards. The Seal compound follows ArkhamDB's `se` tag, cards with \"seal\" (maintainer ruling 2026-12-04): Hallow, which spends sealed tokens, and Oculus Mortuum are in."
     ],
     "notMembers": [
       {

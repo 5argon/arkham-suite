@@ -1574,7 +1574,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosBag.ChaosBagRemoveBless, value: 5 },
       { type: TagTypeTimingPhaseSequence.PhaseMythosDrawEncounter, timing: TimingQualifier.When },
       { type: TagTypePhase.PhaseSkip },
-      { type: TagTypeChaosTokenPool.ChaosSpendSealed },
+      { type: TagTypeChaosTokenPool.ChaosSpendSealed, implied: true },
     ],
   },
   {
