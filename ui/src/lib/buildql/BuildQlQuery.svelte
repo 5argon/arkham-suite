@@ -1,18 +1,18 @@
 <!--
 @component
-A BuildQL query with its parts colored, and what each field in it is. The start every preset
-shares goes on a smaller first line, so the lines below are what this one is about, two clauses
-to a line.
+A BuildQL query with its parts colored, and what each field in it is. The start every query of a
+page shares goes on a smaller first line, so the lines below are what this one is about, two
+clauses to a line. Either can be empty.
 -->
 <script lang="ts">
-	import * as m from '$lib/paraglide/messages.js';
+	import * as m from '../paraglide/messages.js';
 	import {
 		type BuildQlField,
 		type BuildQlTokenKind,
 		fieldsOf,
 		tokenizeBuildQl
-	} from '$lib/review/buildql';
-	import { buildQlLines } from '$lib/review/buildql-lines';
+	} from './buildql.js';
+	import { buildQlLines } from './buildql-lines.js';
 
 	interface Prop {
 		/**
@@ -43,12 +43,12 @@ to a line.
 	 */
 	function matchText({ match, negated, list }: BuildQlField): string {
 		if (list && match === 'fuzzy') {
-			return negated ? m.review_buildql_fuzzy_none() : m.review_buildql_fuzzy_any();
+			return negated ? m.card_buildql_fuzzy_none() : m.card_buildql_fuzzy_any();
 		}
-		if (list) return negated ? m.review_buildql_exact_none() : m.review_buildql_exact_any();
-		if (match === 'fuzzy') return negated ? m.review_buildql_fuzzy_not() : m.review_buildql_fuzzy();
-		if (match === 'exact') return negated ? m.review_buildql_exact_not() : m.review_buildql_exact();
-		return negated ? m.review_buildql_pattern_not() : m.review_buildql_pattern();
+		if (list) return negated ? m.card_buildql_exact_none() : m.card_buildql_exact_any();
+		if (match === 'fuzzy') return negated ? m.card_buildql_fuzzy_not() : m.card_buildql_fuzzy();
+		if (match === 'exact') return negated ? m.card_buildql_exact_not() : m.card_buildql_exact();
+		return negated ? m.card_buildql_pattern_not() : m.card_buildql_pattern();
 	}
 	const lines = $derived(buildQlLines(tokens));
 
@@ -67,12 +67,14 @@ to a line.
 </script>
 
 <div class="w-max max-w-[min(32rem,calc(100vw-2rem))] py-2">
-	<code
-		class="block font-mono text-[0.65rem] leading-snug wrap-break-word whitespace-pre-wrap opacity-80"
-	>
-		{#each prefix as token, i (i)}<span class={colors[token.kind]}>{token.text}</span>{/each}
-	</code>
-	{#each lines as line, l (l)}
+	{#if prefix.length > 0}
+		<code
+			class="block font-mono text-[0.65rem] leading-snug wrap-break-word whitespace-pre-wrap opacity-80"
+		>
+			{#each prefix as token, i (i)}<span class={colors[token.kind]}>{token.text}</span>{/each}
+		</code>
+	{/if}
+	{#each lines.filter((line) => line.length > 0) as line, l (l)}
 		<code
 			class="block font-mono text-xs leading-snug wrap-break-word whitespace-pre-wrap {l > 0
 				? 'pl-[1ch]'

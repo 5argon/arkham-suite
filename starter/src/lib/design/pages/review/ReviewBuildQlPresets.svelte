@@ -7,6 +7,8 @@ named by what they find instead. Hovering shows the investigator and the query i
 -->
 <script lang="ts">
 	import {
+		BuildQlQuery,
+		buildQlSearchUrl,
 		CardLine,
 		CardSquare,
 		FaIcon,
@@ -15,10 +17,8 @@ named by what they find instead. Hovering shows the investigator and the query i
 		parseArkhamDbText
 	} from '@5argon/arkham-life-ui';
 
-	import { buildQlSearchUrl } from '$lib/review/buildql';
 	import type { BuildQlSearch, BuildQlTopic } from '$lib/server/card-users';
 
-	import BuildQlQuery from './BuildQlQuery.svelte';
 
 	interface Prop {
 		topics: BuildQlTopic[];

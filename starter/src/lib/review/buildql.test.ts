@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { tokenizeBuildQl } from './buildql';
-import { buildQlLines } from './buildql-lines';
+import { buildQlLines, tokenizeBuildQl } from '@5argon/arkham-life-ui/buildql';
 
 const text = (lines: ReturnType<typeof buildQlLines>) =>
 	lines.map((line) => line.map((t) => t.text).join(''));

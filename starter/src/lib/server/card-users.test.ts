@@ -2,7 +2,7 @@ import { stringify } from 'devalue';
 import { describe, expect, it } from 'vitest';
 
 import { getAllCards } from '$lib/card-data';
-import { buildQlSearchUrl, fieldsOf, mismatchedFields, tokenizeBuildQl } from '$lib/review/buildql';
+import { buildQlSearchUrl, fieldsOf, mismatchedFields, tokenizeBuildQl } from '@5argon/arkham-life-ui/buildql';
 
 import { buildQlProblems, buildQlTopics, cardUsers } from './card-users';
 import { reviewCardCodes, reviewCardPage } from './reviews';
