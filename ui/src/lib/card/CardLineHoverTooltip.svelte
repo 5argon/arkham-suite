@@ -1,6 +1,6 @@
 <!--
 @component
-A tooltip that displays a CardLine with hideStrip and no quantity inside a rounded frame.
+A tooltip that displays a CardLine with its card type, hideStrip and no quantity inside a rounded frame.
 Uses Floating UI for robust positioning that works correctly with browser zoom.
 Keep it mounted and switch `visible`, keeping the last card after hiding, so it animates in and out.
 -->
@@ -23,6 +23,6 @@ Keep it mounted and switch `visible`, keeping the last card after hiding, so it 
 
 <HoverTooltip {visible} {referenceElement}>
 	{#if card}
-		<CardLine {card} {localizationResolver} {languageCode} {quantity} hideStrip noReserveCardTypeIcon />
+		<CardLine {card} {localizationResolver} {languageCode} {quantity} hideStrip />
 	{/if}
 </HoverTooltip>
