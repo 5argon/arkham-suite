@@ -13,6 +13,7 @@ import {
 	isStandaloneKey,
 	standaloneDetailWidgetIds
 } from './profile-widgets';
+import { ILLUSTRATORS } from '$lib/campaign/utils/illustrators';
 import { DECK_PANES, full, split } from './widget-def';
 
 const PRODUCT_VALUES = new Set<string>(Object.values(Product));
@@ -73,6 +74,7 @@ export type PaneId =
 	| 'cardsKeywords'
 	| 'cardsLevels'
 	| 'cardsExtra'
+	| 'cardsIllustrator'
 	| 'cardsMultiClass'
 	| 'investigatorsHome'
 	/** The class pages and the by-stat pages. */
@@ -93,6 +95,7 @@ export const SHARED_PANES: readonly SharedPaneId[] = [
 	'cardsKeywords',
 	'cardsLevels',
 	'cardsExtra',
+	'cardsIllustrator',
 	'cardsMultiClass',
 	'investigatorsHome',
 	'investigatorClassDetail',
@@ -312,6 +315,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('synergyCards'),
 			full('specialistCards')
 		],
+		cardsIllustrator: ILLUSTRATORS.map((i) => full(i.id)),
 		cardsMultiClass: [
 			full('multiClassCards'),
 			full('circleUndoneMultiClass'),

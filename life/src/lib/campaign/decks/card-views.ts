@@ -101,18 +101,18 @@ export function ownedCanonCards(ownedProducts: Product[] | null, cls: string | n
 const decksOf = (cardStats: CardStats, code: CardCode): number =>
 	cardStats[canonCardCode(code)]?.decks ?? 0;
 
+/** An icon-grid item lit by the decks that ran the card. */
+export const litItem = (card: Card, decks: number): CardItem => ({
+	card,
+	quantity: card.quantity,
+	id: card.code,
+	greyedOutQuantity: decks > 0 ? 0 : card.quantity,
+	iconCount: decks
+});
+
 /** Icon-grid items lit by the decks that ran each card. */
 function litItems(cards: Card[], cardStats: CardStats): { items: CardItem[]; played: number } {
-	const items: CardItem[] = cards.map((c) => {
-		const count = decksOf(cardStats, c.code);
-		return {
-			card: c,
-			quantity: c.quantity,
-			id: c.code,
-			greyedOutQuantity: count > 0 ? 0 : c.quantity,
-			iconCount: count
-		};
-	});
+	const items = cards.map((c) => litItem(c, decksOf(cardStats, c.code)));
 	return { items, played: items.filter((i) => (i.iconCount ?? 0) > 0).length };
 }
 

@@ -47,6 +47,7 @@ import {
 	isCircleUndoneMultiClass
 } from '$lib/campaign/utils/card-filters';
 import { hasTag } from '$lib/campaign/utils/card-tags';
+import { ILLUSTRATORS, type Illustrator } from '$lib/campaign/utils/illustrators';
 import { isCardOwned } from '$lib/campaign/utils/ownership';
 import type { ClearGridRow } from '$lib/campaign/outcomes/clear-status';
 import { playedFamiliesFrom } from '$lib/campaign/profile/profile-slugs';
@@ -104,6 +105,7 @@ import type { Card, CardCode } from '@5argon/arkham-kohaku';
 import {
 	PLAYER_CLASSES,
 	canonCardCode,
+	canonInvestigator,
 	hasCorePrinting,
 	investigatorName,
 	type PlayerCardType
@@ -125,6 +127,7 @@ import {
 	specialistsOnFront,
 	type CardFront
 } from '$lib/campaign/decks/specialists';
+import { illustratorItems } from '$lib/campaign/decks/illustrator-views';
 import { usableCards, type CardBack } from '$lib/campaign/decks/deck-access';
 import { choiceSets } from '$lib/campaign/decks/deck-choices';
 import {
@@ -290,6 +293,31 @@ const cardScans = (spotlights: () => SpotlightCard[], cols = 5) =>
 		decksRunning: decksRunning(c)
 	}));
 
+/** What an illustrator painted: investigators and player cards, lit by use. */
+const illustratorUsage = (illustrator: Illustrator) =>
+	widget(CardUtilizationView, (c) => {
+		const { cards, investigators } = illustratorItems(
+			illustrator,
+			c.payload,
+			c.payload.settings.ownedProducts
+		);
+		const cardDecks = decksRunning(c);
+		const investigatorDecks = decksPlaying(c);
+		return {
+			items: cards,
+			played: cards.filter((i) => i.iconCount).length,
+			apart: {
+				items: investigators,
+				label: m.cards_illustrator_investigators(),
+				restLabel: m.cards_illustrator_cards()
+			},
+			decksRunning: (code: CardCode): CountedDecks =>
+				cardByCode(code)?.cardType === CardType.Investigator
+					? investigatorDecks(code)
+					: cardDecks(code)
+		};
+	});
+
 const coreSetHistory = (product: Product) =>
 	widget(CardUtilizationView, (c) => ({
 		...productItems(product, c.payload.cardStats),
@@ -356,6 +384,15 @@ export const decksRunning =
 		const code = canonCardCode(printing);
 		const total = cardStatsOf(c)[code]?.decks;
 		return countedDecks(deckSource(c), total ?? 0, (d) => d.cards.includes(code));
+	};
+
+/** The decks behind an investigator's count, whatever the printing, for the count to open. */
+const decksPlaying =
+	(c: RenderContext) =>
+	(printing: CardCode): CountedDecks => {
+		const code = canonInvestigator(printing);
+		const total = careerOf(c.payload, code)?.decks;
+		return countedDecks(deckSource(c), total ?? 0, (d) => d.investigator === code);
 	};
 
 /** The decks behind a basic weakness's count, for the count to open. */
@@ -733,6 +770,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	failBenefitCards: cardUtilization(hasTag('c-fail-forward')),
 	evidenceCards: cardUtilization(hasTag('c-evidence')),
 	firearmSupportCards: cardUtilization(hasTag('trait-support-firearm')),
+	...Object.fromEntries(ILLUSTRATORS.map((i) => [i.id, illustratorUsage(i)])),
 	specialistCards: widget(SpecialistCardsView, (c) => ({
 		specialistUsage: c.payload.specialistUsage,
 		roster: rosterOf(c).map((r) => r.card),

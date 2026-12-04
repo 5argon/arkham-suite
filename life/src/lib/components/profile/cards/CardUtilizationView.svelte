@@ -1,4 +1,4 @@
-<!-- @component A set of cards as a lit icon grid, with the share ever used: every owned card matching a filter, or one core set. They flow in class order or in product order, and level 0 can be set apart from levels 1–5 when they have both. With `kinds`, a choice narrows them to one kind. Clicking a lit card opens its decks. -->
+<!-- @component A set of cards as a lit icon grid, with the share ever used: every owned card matching a filter, or one core set. They flow in class order or in product order, and level 0 can be set apart from levels 1–5 when they have both. With `kinds`, a choice narrows them to one kind; `apart` adds cards of another type above them. Clicking a lit card opens its decks. -->
 <script lang="ts" module>
 	/** Parts of the cards to look at one at a time; the first shows first. */
 	export interface CardKinds {
@@ -6,6 +6,14 @@
 		/** Choices as wide as their words, for long ones. */
 		flexible?: boolean;
 		choices: { value: string; label: string; has: (card: Card) => boolean }[];
+	}
+
+	/** Cards of another type, in a section of their own above the rest. */
+	export interface CardsApart {
+		items: CardItem[];
+		label: string;
+		/** What the rest are called. */
+		restLabel: string;
 	}
 </script>
 
@@ -38,16 +46,18 @@
 		oneClass = false,
 		byNumber = false,
 		kinds,
+		apart,
 		decksRunning
 	}: {
 		items: CardItem[];
-		/** How many of them a deck ever ran. */
+		/** How many of them a deck ever ran, those apart left out. */
 		played: number;
 		/** The page is about one class, so there is nothing to group by. */
 		oneClass?: boolean;
 		/** In card number order, for a series of one product. */
 		byNumber?: boolean;
 		kinds?: CardKinds;
+		apart?: CardsApart;
 		/** The decks behind a card's count. */
 		decksRunning: (code: CardCode) => CountedDecks;
 	} = $props();
@@ -76,7 +86,7 @@
 	);
 	const lit = (list: CardItem[]) => list.filter((i) => (i.iconCount ?? 0) > 0).length;
 	// The first section stays through a change of levels, so the cards that stay in it are kept.
-	const sections = $derived(
+	const levelSections = $derived(
 		canSplit && splitLevels
 			? [
 					{ key: 'main', label: m.cards_usage_level_zero(), list: shown.filter((i) => !i.card.xp) },
@@ -87,6 +97,17 @@
 					}
 				]
 			: [{ key: 'main', label: null, list: shown }]
+	);
+	const cardsApart = $derived(apart?.items ?? []);
+	const sections = $derived(
+		apart && cardsApart.length
+			? [
+					{ key: 'apart', label: apart.label, list: cardsApart },
+					...levelSections
+						.filter((s) => s.list.length)
+						.map((s) => ({ ...s, label: s.label ?? apart.restLabel }))
+				]
+			: levelSections
 	);
 	/** Cards of one product or one class are not grouped. */
 	const groupable = $derived(
@@ -108,7 +129,7 @@
 	});
 </script>
 
-{#if items.length}
+{#if items.length || cardsApart.length}
 	<div class="mb-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
 		{#if kinds || canSplit || groupable}
 			<!-- Two radios of different heights line up at the top where each is a column. -->
@@ -141,7 +162,10 @@
 			</div>
 		{/if}
 		<span class="sm:ml-auto"
-			><UsedShare played={kinds ? lit(shown) : played} total={shown.length} /></span
+			><UsedShare
+				played={(kinds ? lit(shown) : played) + lit(cardsApart)}
+				total={shown.length + cardsApart.length}
+			/></span
 		>
 	</div>
 	<div class="space-y-4">

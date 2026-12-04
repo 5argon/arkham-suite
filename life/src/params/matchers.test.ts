@@ -31,6 +31,7 @@ describe('profile route matchers', () => {
 			'keywords',
 			'levels',
 			'extra',
+			'illustrator',
 			'multi-class'
 		]) {
 			expect(cardSection(s)).toBe(true);

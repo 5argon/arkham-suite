@@ -1,5 +1,5 @@
 /** The card-type pages under a profile's cards page (core set, asset, event, skill, keywords,
- *  levels, extra) and the multi-class cards', beside the per-class pages: each slug's layout pane and display name. */
+ *  levels, extra, illustrator) and the multi-class cards', beside the per-class pages: each slug's layout pane and display name. */
 import * as m from '$lib/paraglide/messages.js';
 import { CARD_SUBPAGE_SLUGS, type CardSubpageSlug } from './card-subpage-slugs';
 import type { SharedPaneId } from './profile-settings';
@@ -24,6 +24,7 @@ const PAGES: Record<CardSubpageSlug, Omit<CardSubpage, 'slug'>> = {
 	keywords: { pane: 'cardsKeywords', name: m.cards_keywords_name },
 	levels: { pane: 'cardsLevels', name: m.cards_levels_name },
 	extra: { pane: 'cardsExtra', name: m.cards_extra_name },
+	illustrator: { pane: 'cardsIllustrator', name: m.cards_illustrator_name },
 	'multi-class': { pane: 'cardsMultiClass', name: m.cards_multi_class_name, byClass: true }
 };
 

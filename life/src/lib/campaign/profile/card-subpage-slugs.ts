@@ -8,6 +8,7 @@ export const CARD_SUBPAGE_SLUGS = [
 	'keywords',
 	'levels',
 	'extra',
+	'illustrator',
 	'multi-class'
 ] as const;
 export type CardSubpageSlug = (typeof CARD_SUBPAGE_SLUGS)[number];

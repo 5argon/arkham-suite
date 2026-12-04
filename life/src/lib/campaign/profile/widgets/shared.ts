@@ -1,5 +1,6 @@
 /** Widgets that are not tied to one campaign, grouped by the page they belong to. A page's picker
  *  lists them in this order. */
+import { ILLUSTRATORS } from '$lib/campaign/utils/illustrators';
 import * as m from '$lib/paraglide/messages.js';
 import type { Needs, PaneId } from '../profile-settings';
 import { DECK_PANES, type WidgetDef } from '../widget-def';
@@ -634,6 +635,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'cardsExtra',
 		wide
 	),
+	...ILLUSTRATORS.map(({ id, slug, name }) => usage(id, slug, () => name, 'cardsIllustrator')),
 	// A class page's cards by how far an investigator has to reach for them.
 	def(
 		'classLevel0Cards',
