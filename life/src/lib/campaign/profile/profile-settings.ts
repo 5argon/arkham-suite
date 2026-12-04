@@ -249,7 +249,6 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('insightEvents'),
 			full('trickEvents'),
 			full('spiritEvents'),
-			full('fortuneEvents'),
 			full('dilemmaEvents'),
 			full('boldFatedEvents'),
 			full('doubleEvents'),
@@ -295,8 +294,13 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 		cardsExtra: [
 			full('xpCards'),
 			full('healingCards'),
+			full('economyCards'),
+			full('resourceGainCards'),
 			full('blessCurseCards'),
 			full('blessedCursedCards'),
+			full('improvisedCards'),
+			full('gambitCards'),
+			full('fortuneCards'),
 			full('doomPlayCards'),
 			full('agendaDoomCards'),
 			full('phaseCards'),
@@ -402,6 +406,7 @@ function normalizeCampaignLogOnly(raw: unknown): Record<string, boolean> {
 
 /** Widget ids a stored layout may still name, with the id each one became. */
 const RENAMED_WIDGETS: Record<string, string> = {
+	fortuneEvents: 'fortuneCards',
 	investigatorRoster: 'investigatorUsage',
 	cardLoadout: 'cardSlots',
 	yorickSoakAssets: 'yorickExpendableAssets',

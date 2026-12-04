@@ -354,6 +354,19 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
+	// "Skids" O'Toole: his extra action costs money he has to bring in
+	investigatorWidgets(
+		['01003'],
+		[
+			{
+				id: 'skidsResourceGain',
+				slug: 'resource-gaining-card-usage',
+				label: m.framework_label_resource_gain_cards,
+				why: 'His regular front buys an extra action for 2 resources every turn and brings no money in, and his parallel front gambles resources to double them, a big-money build: cards that gain resources, for him or an investigator he chooses, counted on every deck of his. Not a refund of what the card spent (High Roller), nor a discount or a play at no cost (Economy).',
+				fullWidth: true
+			}
+		]
+	),
 	// Jenny Barnes, Preston Fairmont: money is their engine
 	investigatorWidgets(
 		['02003', '05003'],

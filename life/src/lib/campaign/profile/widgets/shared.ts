@@ -13,12 +13,19 @@ const WHY: Record<string, string> = {
 	healingCards: 'Cards that heal damage or horror, any target.',
 	blessCurseCards: 'Cards that add, remove, seal or reward bless or curse tokens.',
 	doomPlayCards: 'Cards that place doom on purpose or play with it.',
+	economyCards:
+		"Cards that gain or give resources, make cards cheaper, pay from a card's stored resources, or play cards at no cost. Not a refund of what the card spent (High Roller).",
+	resourceGainCards:
+		'Cards that gain resources, for you or an investigator you choose: the part of Economy without discounts or plays at no cost. Not a refund of what the card spent (High Roller).',
+	improvisedCards: 'Cards with the Improvised trait.',
+	gambitCards: 'Cards with the Gambit trait, events and skills.',
+	fortuneCards: 'Cards with the Fortune trait, events and skills.',
 	agendaDoomCards:
 		"Cards that work on the agenda's own doom: take doom off the agenda (Burn After Reading, Fickle Fortune) or off any card in play (Hallow), or cancel doom placed on it (Fortune or Fate). Keeping it from advancing is Mystifying Song, a signature this list leaves out. Not doom on your own cards or an enemy (Moonlight Ritual, Vamp, Handcuffs, Elle Rubash), which never touches the agenda's.",
 	phaseCards:
 		'Cards that skip or repeat a phase or a step of one: an extra investigation phase (Ultimate Sacrifice), skipping or repeating any phase (The Gold Pocket Watch), or skipping the mythos "draw encounter cards" step (A Watchful Peace, Deliverance).',
 	treacheryHandlingCards:
-		"Cards that answer a treachery or another encounter card: cancel its revelation (Ward of Protection, Protective Gear, \"Fool me once...\"), discard or blank it, take it from another investigator (\"Let me handle this!\") or hand yours over (\"You handle this one!\"), deal the draws out (First Watch), skip drawing them (A Watchful Peace), ignore what it would make you do (Deny Existence), or get through its test (Tooth of Eztli, Pnakotic Manuscripts). Not a reward for having passed it (Holy Rosary), nor discarding every card in your threat area to escape defeat (Cheat Death).",
+		'Cards that answer a treachery or another encounter card: cancel its revelation (Ward of Protection, Protective Gear, "Fool me once..."), discard or blank it, take it from another investigator ("Let me handle this!") or hand yours over ("You handle this one!"), deal the draws out (First Watch), skip drawing them (A Watchful Peace), ignore what it would make you do (Deny Existence), or get through its test (Tooth of Eztli, Pnakotic Manuscripts). Not a reward for having passed it (Holy Rosary), nor discarding every card in your threat area to escape defeat (Cheat Death).',
 	parleyCards: 'Cards that parley or reward it.',
 	sealCards: "Cards that seal chaos tokens, or only work with sealed ones (ArkhamDB's seal list).",
 	deckSearchCards: 'Cards that search your deck or the encounter deck.',
@@ -512,6 +519,24 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		wide
 	),
 	def(
+		'economyCards',
+		'economy-card-usage',
+		m.framework_label_economy_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'resourceGainCards',
+		'resource-gaining-card-usage',
+		m.framework_label_resource_gain_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
 		'blessCurseCards',
 		'bless-curse-card-usage',
 		m.framework_label_bless_curse_cards,
@@ -524,6 +549,33 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'blessedCursedCards',
 		'blessed-cursed-trait-card-usage',
 		m.framework_label_blessed_cursed_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'improvisedCards',
+		'improvised-trait-card-usage',
+		m.framework_label_improvised_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'gambitCards',
+		'gambit-trait-card-usage',
+		m.framework_label_gambit_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'fortuneCards',
+		'fortune-trait-card-usage',
+		m.framework_label_fortune_cards,
 		'playerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',
@@ -1052,7 +1104,6 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	usage('insightEvents', 'insight-event-usage', m.framework_label_insight_events, 'cardsEvent'),
 	usage('trickEvents', 'trick-event-usage', m.framework_label_trick_events, 'cardsEvent'),
 	usage('spiritEvents', 'spirit-event-usage', m.framework_label_spirit_events, 'cardsEvent'),
-	usage('fortuneEvents', 'fortune-event-usage', m.framework_label_fortune_events, 'cardsEvent'),
 	usage('dilemmaEvents', 'dilemmas', m.framework_label_dilemma_events, 'cardsEvent'),
 	usage(
 		'boldFatedEvents',

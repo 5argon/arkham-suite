@@ -167,7 +167,10 @@ export const healsHorror = hasTag(
 export const healsAny = anyOf(healsDamage, healsHorror);
 
 /** Rewarded after an enemy is evaded (Pickpocketing), any way or by a successful evasion. */
-export const isEvadePayoff = hasTag('timing-after-evade-enemy', 'timing-after-successfully-evade-enemy');
+export const isEvadePayoff = hasTag(
+	'timing-after-evade-enemy',
+	'timing-after-successfully-evade-enemy'
+);
 
 /** Rewarded after any evade, an automatic one too, as another test's ST.7 result (Pickpocketing,
  *  Dirty Fighting, Covert Ops). */
@@ -404,6 +407,13 @@ export const soaksFourOrMore = allOf(
 /** Does something of its own when a card is defeated (Rookie Cop, Bodyguard, Decorated Skull after an
  *  Ally asset). Not one that exiles itself on defeat (Leather Coat). */
 export const paysOffDefeat = allOf(hasTag('timing-when-defeated'), lacksTag('exile-self'));
+
+/** Gains resources, for you or an investigator you choose. Not a refund of what the card spent
+ *  (High Roller), nor a discount or a play at no cost, which Economy has too. */
+export const gainsResources = anyOf(
+	hasTagWhere('gain-resource-you', { refund: { not: true } }),
+	hasTag('gain-resource-investigator')
+);
 
 /** Can add exactly 2 curse tokens to the chaos bag: it adds 2 (Deep Knowledge), or as many as you choose
  *  up to 2 or more (Ríastrad's "up to 3"), or any number you choose (Rite of Equilibrium's X). */

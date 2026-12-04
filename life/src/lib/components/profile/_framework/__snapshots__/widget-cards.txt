@@ -984,6 +984,292 @@ rule: ct == "c-heal-damage" | ct ?? ["heal-horror-you", "heal-horror-investigato
 60571 Field Dressing
 60573 Canteen
 
+## economyCards (163)
+title: Economy Card Usage
+why: Cards that gain or give resources, make cards cheaper, pay from a card's stored resources, or play cards at no cost. Not a refund of what the card spent (High Roller).
+rule: ct == "c-economy"
+01533 Dr. Milan Christopher
+01545 Burglary
+01557 Hot Streak
+01558 Forbidden Knowledge
+01588 Emergency Cache
+01684 "I've had worse…"
+01686 Old Book of Lore
+01693 Emergency Cache
+02018 Teamwork
+02148 Stand Together
+02188 Lone Wolf
+02269 Jewel of Aureolus
+03023 Ever Vigilant
+03025 Archaic Glyphs
+03032 Alchemical Transmutation
+03033 Uncage the Soul
+03112 David Renfield
+03149 Charles Ross, Esq.
+03151 Dario El-Amin
+03158 Calling in Favors
+03195 Pickpocketing
+03198 Madame Labranche
+03233 "Watch this!"
+03239 Emergency Cache
+04026 Decorated Skull
+04028 "You handle this one!"
+04108 Fence
+04201 Take Heart
+04233 Pay Day
+04234 Sacrifice
+04236 On Your Own
+05037 Act of Desperation
+05110 Crack the Case
+05155 Henry Wan
+05159 Drawing Thin
+05186 .45 Thompson
+05196 The Council's Coffer
+05233 Investments
+05235 De Vermis Mysteriis
+05278 Another Day, Another Dollar
+05280 Deny Existence
+05315 "I've had worse…"
+05316 Occult Lexicon
+06023 Astounding Revelation
+06026 Easy Mark
+06027 Stargazing
+06162 Gregory Gry
+06199 Three Aces
+06200 Burglary
+06235 Leadership
+06284 Nothing Left to Lose
+06326 Joey "The Rat" Vigil
+06329 Shining Trapezohedron
+07019 Rite of Sanctification
+07028 Faustian Bargain
+07191 Cryptic Grimoire
+07194 Tristan Botley
+07230 Harmony Restored
+07271 Favor of the Moon
+07304 Ariadne's Twine
+08019 Geared Up
+08028 On the Hunt
+08033 Archive of Conduits
+08048 21 or Bust
+08050 Cheat the System
+08051 Untimely Transaction
+08053 The Red Clock
+08058 The Red Clock
+08064 Foresight
+08072 Schoffner's Catalogue
+08113 Unscrupulous Loan
+08120 Prophetic
+08121 Sleuth
+08122 Bruiser
+08123 Crafty
+08124 Antiquary
+08128 Rod of Animalism
+09028 Motivational Speech
+09039 Ever Vigilant
+09040 Alchemical Distillation
+09041 Empirical Hypothesis
+09064 Thieves' Kit
+09067 "I'll take that!"
+09068 Kicking the Hornet's Nest
+09071 Stylish Coat
+09072 Chuck Fergus
+09075 Thieves' Kit
+09078 Clean Sneak
+09088 String of Curses
+09095 Uncage the Soul
+09104 End of the Road
+09116 Salvage
+09119 Hyperphysical Shotcaster
+10026 Hold Up
+10040 Chemistry Set
+10044 Ravenous Myconid
+10062 Bianca "Die Katz"
+10068 Scrimshaw Charm
+10069 Bank Job
+10070 False Surrender
+10071 Grift
+10072 "I'll Pay You Back!"
+10085 Rod of Carnamagos
+10098 Rod of Carnamagos
+10103 Ethereal Weaving
+10104 The Key of Solomon
+10121 Hunting Jacket
+11023 Primed for Action
+11037 Mortar and Pestle
+11049 Antikythera
+11061 "Watch this!"
+11063 "You've had worse..."
+11083 Lawrence Carlisle
+11089 Ample Supplies
+11104 Walter Fitzpatrick
+11111 Nose to the Grindstone
+11116 Motivational Speech
+11117 Archibald MacVeigh
+11125 Memories of Another Life
+12018 Logan Hastings
+12030 Dorothy Simmons
+12048 Sticky Fingers
+12051 Paint the Town Red
+12052 Prestidigitation
+12054 Sticky Fingers
+12055 Decisive Strike
+50006 Hot Streak
+51004 Strange Solution
+52007 Alchemical Transmutation
+53005 Decorated Skull
+53010 On Your Own
+54004 Occult Lexicon
+54011 The Fool • 0
+60109 Relentless
+60111 Clean Them Out
+60118 Stand Together
+60161 Bounty
+60214 Burning the Midnight Oil
+60215 Cryptic Writings
+60220 Library Docent
+60224 Cryptic Writings
+60257 Private Practice
+60306 Mauser C96
+60316 Sneak By
+60321 Mauser C96
+60332 Chuck Fergus
+60358 Fame
+60362 Marcus Sengstacke
+60370 Out the Door
+60373 Out the Door
+60375 Marcus Sengstacke
+60412 Robes of Endless Night
+60416 Voice of Ra
+60422 Robes of Endless Night
+60456 Offering Bowl
+60463 Favor of Baalshandor
+60466 Spiritual Charm
+60470 Ceremonial Robes
+60479 Jim Culver
+60559 Pocketknife
+60561 Same Old Thing
+60565 Hidden Shelter
+73059 Aziza Steer
+
+## resourceGainCards (113)
+title: Resource Gaining Card Usage
+why: Cards that gain resources, for you or an investigator you choose: the part of Economy without discounts or plays at no cost. Not a refund of what the card spent (High Roller).
+rule: ct == "gain-resource-you{refund:!true}" | ct == "gain-resource-investigator"
+01533 Dr. Milan Christopher
+01545 Burglary
+01557 Hot Streak
+01558 Forbidden Knowledge
+01588 Emergency Cache
+01684 "I've had worse…"
+01693 Emergency Cache
+02148 Stand Together
+02188 Lone Wolf
+02269 Jewel of Aureolus
+03025 Archaic Glyphs
+03032 Alchemical Transmutation
+03112 David Renfield
+03151 Dario El-Amin
+03195 Pickpocketing
+03198 Madame Labranche
+03233 "Watch this!"
+03239 Emergency Cache
+04026 Decorated Skull
+04028 "You handle this one!"
+04201 Take Heart
+04233 Pay Day
+04234 Sacrifice
+05037 Act of Desperation
+05110 Crack the Case
+05155 Henry Wan
+05159 Drawing Thin
+05186 .45 Thompson
+05233 Investments
+05278 Another Day, Another Dollar
+05280 Deny Existence
+05315 "I've had worse…"
+05316 Occult Lexicon
+06023 Astounding Revelation
+06026 Easy Mark
+06027 Stargazing
+06162 Gregory Gry
+06199 Three Aces
+06200 Burglary
+06235 Leadership
+06284 Nothing Left to Lose
+06326 Joey "The Rat" Vigil
+07028 Faustian Bargain
+07230 Harmony Restored
+07271 Favor of the Moon
+07304 Ariadne's Twine
+08028 On the Hunt
+08033 Archive of Conduits
+08048 21 or Bust
+08050 Cheat the System
+08051 Untimely Transaction
+08053 The Red Clock
+08058 The Red Clock
+08113 Unscrupulous Loan
+09040 Alchemical Distillation
+09064 Thieves' Kit
+09068 Kicking the Hornet's Nest
+09071 Stylish Coat
+09075 Thieves' Kit
+09078 Clean Sneak
+09088 String of Curses
+09104 End of the Road
+09116 Salvage
+10040 Chemistry Set
+10044 Ravenous Myconid
+10062 Bianca "Die Katz"
+10068 Scrimshaw Charm
+10069 Bank Job
+10071 Grift
+10085 Rod of Carnamagos
+10098 Rod of Carnamagos
+10104 The Key of Solomon
+10121 Hunting Jacket
+11049 Antikythera
+11061 "Watch this!"
+11083 Lawrence Carlisle
+11089 Ample Supplies
+11104 Walter Fitzpatrick
+11111 Nose to the Grindstone
+12018 Logan Hastings
+12030 Dorothy Simmons
+12048 Sticky Fingers
+12051 Paint the Town Red
+12054 Sticky Fingers
+12055 Decisive Strike
+50006 Hot Streak
+51004 Strange Solution
+52007 Alchemical Transmutation
+53005 Decorated Skull
+54004 Occult Lexicon
+60109 Relentless
+60111 Clean Them Out
+60118 Stand Together
+60161 Bounty
+60214 Burning the Midnight Oil
+60215 Cryptic Writings
+60224 Cryptic Writings
+60257 Private Practice
+60306 Mauser C96
+60316 Sneak By
+60321 Mauser C96
+60358 Fame
+60362 Marcus Sengstacke
+60370 Out the Door
+60373 Out the Door
+60375 Marcus Sengstacke
+60416 Voice of Ra
+60456 Offering Bowl
+60466 Spiritual Charm
+60479 Jim Culver
+60559 Pocketknife
+60565 Hidden Shelter
+73059 Aziza Steer
+
 ## blessCurseCards (89)
 title: Bless & Curse Token Card Usage
 why: Cards that add, remove, seal or reward bless or curse tokens.
@@ -1212,6 +1498,116 @@ rule: tr ?? ["blessed", "cursed"]
 60477 Blood Curse
 60483 Bend Blood
 60531 Déjà Vu
+
+## improvisedCards (11)
+title: Improvised Trait Card Usage
+why: Cards with the Improvised trait.
+rule: tr == "improvised"
+03199 Snare Trap
+04033 Improvised Weapon
+04272 Winging It
+04312 Impromptu Barrier
+09100 Makeshift Trap
+09103 Improvised Shield
+10049 "Throw the Book at Them!"
+10113 Pushed to the Limit
+11053 "Where's the party?"
+11092 Improvised Weapon
+12086 Broken Bottle
+
+## gambitCards (33)
+title: Gambit Trait Card Usage
+why: Cards with the Gambit trait, events and skills.
+rule: tr == "gambit"
+03030 Daring Maneuver
+03233 "Watch this!"
+04036 Last Chance
+05029 Money Talks
+05037 Act of Desperation
+05156 Swift Reflexes
+05160 Belly of the Beast
+05319 "You owe me one!"
+06197 Practice Makes Perfect
+08048 21 or Bust
+08054 Money Talks
+08082 Fend Off
+08112 "Hit me!"
+09061 Honed Instinct
+09068 Kicking the Hornet's Nest
+09070 Calculated Risk
+09078 Clean Sneak
+10049 "Throw the Book at Them!"
+10050 Transmogrify
+10069 Bank Job
+10072 "I'll Pay You Back!"
+10073 Stir the Pot
+10083 Stir the Pot
+11061 "Watch this!"
+11093 Last Chance
+12051 Paint the Town Red
+12055 Decisive Strike
+12084 On the Brink
+60322 Daring Maneuver
+60330 Copycat
+60370 Out the Door
+60373 Out the Door
+60569 On the Brink
+
+## fortuneCards (51)
+title: Fortune Trait Card Usage
+why: Cards with the Fortune trait, events and skills.
+rule: tr == "fortune"
+01556 Sure Gamble
+01557 Hot Streak
+01579 "Look what I found!"
+01580 Lucky!
+01583 Close Call
+01584 Lucky!
+01692 Eucatastrophe
+02026 Double or Nothing
+02113 Oops!
+02270 A Chance Encounter
+02271 Stroke of Luck
+03157 Devil's Luck
+03238 A Chance Encounter
+03267 Narrow Escape
+04034 Dumb Luck
+04309 All In
+05237 Fortune or Fate
+06034 Fortuitous Discovery
+06165 Scrounge for Supplies
+06199 Three Aces
+06240 Daredevil
+06245 A Glimmer of Hope
+06278 Surprising Find
+07034 Keep Faith
+07035 Predestined
+07037 Tempt Fate
+07230 Harmony Restored
+07310 Shrine of the Moirai
+08048 21 or Bust
+08112 "Hit me!"
+09029 One in the Chamber
+09110 Lifeline
+09118 Fickle Fortune
+10051 Well-Funded
+10075 Diabolical Luck
+10124 Keep Faith
+10130 Well-Dressed
+11090 A Glimmer of Hope
+11091 Good Weather
+12051 Paint the Town Red
+12081 Timely Intervention
+12082 Scrape By
+50006 Hot Streak
+51009 Oops!
+60161 Bounty
+60318 Daredevil
+60524 "Look what I found!"
+60525 Dumb Luck
+60528 Lucky!
+60568 Do-or-Die
+60582 Timely Intervention
 
 ## doomPlayCards (27)
 title: Doom Play Card Usage
@@ -5496,47 +5892,6 @@ rule: t == "event" & tr == "spirit"
 60571 Field Dressing
 60577 Respite
 
-## fortuneEvents (37)
-title: Fortune Event Usage
-rule: t == "event" & tr == "fortune"
-01556 Sure Gamble
-01557 Hot Streak
-01579 "Look what I found!"
-01580 Lucky!
-01583 Close Call
-01584 Lucky!
-01692 Eucatastrophe
-02113 Oops!
-02270 A Chance Encounter
-03157 Devil's Luck
-03238 A Chance Encounter
-03267 Narrow Escape
-04034 Dumb Luck
-05237 Fortune or Fate
-06034 Fortuitous Discovery
-06165 Scrounge for Supplies
-06245 A Glimmer of Hope
-07034 Keep Faith
-07037 Tempt Fate
-07230 Harmony Restored
-07310 Shrine of the Moirai
-08048 21 or Bust
-08112 "Hit me!"
-09029 One in the Chamber
-09110 Lifeline
-09118 Fickle Fortune
-10124 Keep Faith
-11090 A Glimmer of Hope
-11091 Good Weather
-12051 Paint the Town Red
-12082 Scrape By
-50006 Hot Streak
-51009 Oops!
-60161 Bounty
-60524 "Look what I found!"
-60525 Dumb Luck
-60528 Lucky!
-
 ## dilemmaEvents (6)
 title: The Scarlet Keys : Dilemmas
 why: Dilemma events of The Scarlet Keys: drawn from your deck, their Revelation makes you choose (Predator or Prey, Fickle Fortune).
@@ -7131,6 +7486,77 @@ rule: ia = "02002" & ct == "c-succeed-by" & (ct == "action-bold-investigate" | c
 60305 Lockpicks
 60360 Extravagant Ring
 60411 Crystal Pendulum
+
+## skidsResourceGain · 01003 "Skids" O'Toole (65)
+title: Resource Gaining Card Usage
+why: His regular front buys an extra action for 2 resources every turn and brings no money in, and his parallel front gambles resources to double them, a big-money build: cards that gain resources, for him or an investigator he chooses, counted on every deck of his. Not a refund of what the card spent (High Roller), nor a discount or a play at no cost (Economy).
+parallel ability: [fast] Spend up to 3 resources: Test a base skill value of 3 against a difficulty equal to the amount of resources just spent. If you succeed, gain twice the number of spent resources. Only [agility] and [wild] skill icons may be committed to this test. (Limit once per round.) / [elder_sign] effect: +1. Choose a level 2 or less card in your discard pile. Add the chosen card to your hand.
+rule: (ia = "01003" | ia = "90008") & (ct == "gain-resource-you{refund:!true}" | ct == "gain-resource-investigator")
+01545 Burglary
+01557 Hot Streak
+01588 Emergency Cache
+01693 Emergency Cache
+02188 Lone Wolf
+03151 Dario El-Amin
+03195 Pickpocketing
+03233 "Watch this!"
+03239 Emergency Cache
+04026 Decorated Skull
+04028 "You handle this one!"
+04233 Pay Day
+05037 Act of Desperation
+05155 Henry Wan
+05233 Investments
+05278 Another Day, Another Dollar
+05315 "I've had worse…"
+06026 Easy Mark
+06162 Gregory Gry
+06199 Three Aces
+06200 Burglary
+06235 Leadership
+06326 Joey "The Rat" Vigil
+07028 Faustian Bargain
+07230 Harmony Restored
+07271 Favor of the Moon
+08048 21 or Bust
+08050 Cheat the System
+08051 Untimely Transaction
+08053 The Red Clock
+08058 The Red Clock
+08113 Unscrupulous Loan
+09064 Thieves' Kit
+09068 Kicking the Hornet's Nest
+09071 Stylish Coat
+09075 Thieves' Kit
+09078 Clean Sneak
+10062 Bianca "Die Katz"
+10068 Scrimshaw Charm
+10069 Bank Job
+10071 Grift
+11061 "Watch this!"
+11111 Nose to the Grindstone
+12018 Logan Hastings
+12048 Sticky Fingers
+12051 Paint the Town Red
+12054 Sticky Fingers
+12055 Decisive Strike
+14033 Corsair's Cache
+14040 Blade of the Sky-Sea
+50006 Hot Streak
+53005 Decorated Skull
+60109 Relentless
+60111 Clean Them Out
+60118 Stand Together
+60161 Bounty
+60306 Mauser C96
+60316 Sneak By
+60321 Mauser C96
+60358 Fame
+60362 Marcus Sengstacke
+60370 Out the Door
+60373 Out the Door
+60375 Marcus Sengstacke
+73059 Aziza Steer
 
 ## bigMoneyUsage · 02003 Jenny Barnes (9)
 title: Big Money Card Usage

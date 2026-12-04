@@ -49,6 +49,7 @@ import {
 	isToughAsset,
 	preventsDefeat,
 	hurtsYourself,
+	gainsResources,
 	isBigSpending,
 	isAnyEvadePayoff,
 	isSuccessfulEvadePayoff,
@@ -288,44 +289,67 @@ const traitGrid = (
 const ownedBacks = (c: RenderContext): CardBack[] =>
 	ownedParallel(c) ? ['regular', 'parallel'] : ['regular'];
 
+/** The cards meeting `filter` on either back, and their search on the backs the profile owns. */
+const eitherBackCards = (filter: CardFilter): Pick<WidgetRenderer, 'cards' | 'search'> => ({
+	// Either back, as where the profile owns the parallel.
+	cards: (investigator) =>
+		new Set(
+			investigator
+				? (['regular', 'parallel'] as const).flatMap((back) => [
+						...usableOf(back, filter)(investigator)
+					])
+				: []
+		),
+	search: (c) =>
+		filter.buildQl === undefined
+			? null
+			: {
+					scope:
+						ownedBacks(c).length > 1
+							? `(${backAccess(c, 'regular')} | ${backAccess(c, 'parallel')})`
+							: backAccess(c, 'regular'),
+					query: filter.buildQl
+				}
+});
+
+/** The owned cards meeting `filter` on a back the profile owns. */
+const onOwnedBacks = (c: RenderContext, filter: CardFilter) => {
+	const backs = ownedBacks(c).map((back) => usableOf(back, filter)(inv(c)));
+	return (card: Card) => backs.some((usable) => usable.has(card.code));
+};
+
 /** The cards meeting `filter` that a front does something with, on either back it may go with, lit by
  *  the decks with that front. The parallel front's is left out where the parallel isn't owned. */
 const frontCards = (front: CardFront, filter: CardFilter): WidgetRenderer => {
 	const renderer: WidgetRenderer = {
-		// Either back, as where the profile owns the parallel.
-		cards: (investigator) =>
-			new Set(
-				investigator
-					? (['regular', 'parallel'] as const).flatMap((back) => [
-							...usableOf(back, filter)(investigator)
-						])
-					: []
+		...eitherBackCards(filter),
+		...widget(CardSetView, (c) => ({
+			...utilizationItems(
+				onOwnedBacks(c, filter),
+				countStats(ranOnFront(c, front)),
+				c.payload.settings.ownedProducts,
+				null
 			),
-		search: (c) =>
-			filter.buildQl === undefined
-				? null
-				: {
-						scope:
-							ownedBacks(c).length > 1
-								? `(${backAccess(c, 'regular')} | ${backAccess(c, 'parallel')})`
-								: backAccess(c, 'regular'),
-						query: filter.buildQl
-					},
-		...widget(CardSetView, (c) => {
-			const backs = ownedBacks(c).map((back) => usableOf(back, filter)(inv(c)));
-			return {
-				...utilizationItems(
-					(card) => backs.some((usable) => usable.has(card.code)),
-					countStats(ranOnFront(c, front)),
-					c.payload.settings.ownedProducts,
-					null
-				),
-				decksRunning: decksOnFront(c, front)
-			};
-		})
+			decksRunning: decksOnFront(c, front)
+		}))
 	};
 	return front === 'parallel' ? ofParallel(renderer) : renderer;
 };
+
+/** The cards meeting `filter` on either back, lit by every deck, whichever front: for what both fronts
+ *  want, so their uses add up. */
+const everyDeckCards = (filter: CardFilter): WidgetRenderer => ({
+	...eitherBackCards(filter),
+	...widget(CardSetView, (c) => ({
+		...utilizationItems(
+			onOwnedBacks(c, filter),
+			cardStatsOf(c),
+			c.payload.settings.ownedProducts,
+			null
+		),
+		decksRunning: decksRunning(c)
+	}))
+});
 
 const parallelFrontCards = (filter: CardFilter): WidgetRenderer => frontCards('parallel', filter);
 
@@ -488,6 +512,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	zoeyEngage: backGrid('regular', hasTag('enemy-engage-effect')),
 	rexSucceedBy: backGrid('regular', isInvestigationSucceedBy),
 	bigMoneyUsage: backGrid('regular', hasTag('c-big-money')),
+	skidsResourceGain: everyDeckCards(gainsResources),
 	bigSpendingUsage: backGrid('regular', isBigSpending),
 	testlessCards: backGrid('regular', isTestless),
 	statFreeSupport: backGrid('regular', isStatFreeSupport),
