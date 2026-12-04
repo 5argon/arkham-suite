@@ -41,6 +41,7 @@ import {
 	type SpotlightCard,
 	healsDamage,
 	healsHorror,
+	healsAny,
 	isEvadePayoff,
 	isResourceTalent,
 	isTarot,
@@ -640,21 +641,14 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	eoteLevelOneSkills: cardScans(eoteLevelOneSkills),
 	synergyCards: cardScans(synergyCards, 6),
 	xpCards: cardUtilization(hasTag('c-deck-progression')),
-	healingCards: cardUtilization(
-		(card) => healsDamage(card) || healsHorror(card),
-		() => ({
-			label: m.cards_extra_heals(),
-			choices: [
-				{
-					value: 'both',
-					label: m.cards_extra_both(),
-					has: (card) => healsDamage(card) || healsHorror(card)
-				},
-				{ value: 'damage', label: m.cards_extra_heals_damage(), has: healsDamage },
-				{ value: 'horror', label: m.cards_extra_heals_horror(), has: healsHorror }
-			]
-		})
-	),
+	healingCards: cardUtilization(healsAny, () => ({
+		label: m.cards_extra_heals(),
+		choices: [
+			{ value: 'both', label: m.cards_extra_both(), has: healsAny },
+			{ value: 'damage', label: m.cards_extra_heals_damage(), has: healsDamage },
+			{ value: 'horror', label: m.cards_extra_heals_horror(), has: healsHorror }
+		]
+	})),
 	blessCurseCards: cardUtilization(hasTag('c-bless', 'c-curse'), () => ({
 		label: m.cards_extra_tokens(),
 		choices: [

@@ -270,6 +270,7 @@
 	"framework_page_remove_confirm": "Remove this loaded profile from this browser? A .ahlifedb you saved earlier keeps its own copy.",
 	"framework_widget_note_label": "About this widget's data",
 	"framework_widget_search_label": "Search these cards on arkham.build",
+	"framework_widget_tag_search_label": "Search these cards by their tags on arkham-starter.com",
 	"framework_ignore_non_log": "Ignore non-log data",
 	"framework_campaign_log_only": "Log-only mode for this campaign",
 	"framework_non_log_needed": "Needs data beyond the campaign log (the Extra tab or imported decks).",

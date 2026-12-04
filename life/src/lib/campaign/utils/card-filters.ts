@@ -19,8 +19,8 @@ import {
 	cardPrintings
 } from '$lib/campaign/decks/card-identity';
 import { countedDecks, type CountedDecks, type DeckSource } from '$lib/campaign/decks/deck-views';
-import { hasTag, hasTagWhere } from './card-tags';
-import { allOf, noneOf, oneOf, queried, type CardFilter } from './card-query';
+import { hasTag, hasTagWhere, lacksTag } from './card-tags';
+import { allOf, anyOf, noneOf, oneOf, queried, type CardFilter } from './card-query';
 import { isCardOwned } from './ownership';
 import type { UsageShare } from '$lib/campaign/decks/card-views';
 import type {
@@ -33,6 +33,10 @@ import type {
 export const isPermanent: CardFilter = queried(
 	(c: Card): boolean => c.permanent === true,
 	'perm = true'
+);
+export const isNotPermanent: CardFilter = queried(
+	(c: Card): boolean => c.permanent !== true,
+	'perm = false'
 );
 export const isExceptional: CardFilter = queried(
 	(c: Card): boolean => c.exceptional === true,
@@ -142,6 +146,13 @@ export const eventWithAction = (action: TestingBasicAction): CardFilter =>
 export const spellAssetWithAction = (...actions: TestingBasicAction[]): CardFilter =>
 	ofType(CardType.Asset, allOf(hasTrait('spell'), hasAction(...actions)));
 
+/** Whether the printed resource cost is from `min` to `max`; a card with no cost, or X, never is. */
+export const costsBetween = (min: number, max: number): CardFilter =>
+	queried(
+		(c) => typeof c.cost === 'number' && c.cost >= min && c.cost <= max,
+		[`co >= ${min}`, ...(Number.isFinite(max) ? [`co <= ${max}`] : [])].join(' & ')
+	);
+
 export const healsDamage = hasTag('c-heal-damage');
 
 export const healsHorror = hasTag(
@@ -151,41 +162,45 @@ export const healsHorror = hasTag(
 	'heal-horror-self'
 );
 
-/** Rewarded after an enemy is evaded (Pickpocketing). No BuildQL: a text search would only
- *  roughly follow the tag and drift from it. */
+/** Heals damage or horror. */
+export const healsAny = anyOf(healsDamage, healsHorror);
+
+/** Rewarded after an enemy is evaded (Pickpocketing). */
 export const isEvadePayoff = hasTag('timing-after-evade-enemy');
 
 /** Places 1 of your clues on your location, as an effect or a cost (Forewarned, Quick Study); not one
  *  from the token bank, nor several at once. */
-export const placesOwnClue = (c: Card): boolean => placesOneClue(c) || spendsClue(c);
+export const placesOwnClue = anyOf(
+	hasTagWhere('clue-place-your-location', { value: 1, fromBank: { not: true } }),
+	hasTag('cost-free-spend-clue', 'cost-reaction-spend-clue')
+);
 
-const afterClueDropped = hasTag('timing-after-place-clue');
 /** The clue dropping archetype: drops 1 of your clues (`placesOwnClue`), or pays off dropping them
  *  (Research Notes, Press Pass). */
-export const isClueDropping = (c: Card): boolean => placesOwnClue(c) || afterClueDropped(c);
-const placesOneClue = hasTagWhere(
-	'clue-place-your-location',
-	(t) => t.value === 1 && t.fromBank !== true
-);
-const spendsClue = hasTag('cost-free-spend-clue', 'cost-reaction-spend-clue');
+export const isClueDropping = anyOf(placesOwnClue, hasTag('timing-after-place-clue'));
 
-const spendsOwnResources = (['free', 'reaction', 'action'] as const).map((kind) =>
-	hasTagWhere(`cost-${kind}-spend-resource`, (t) => t.source !== 'card')
+/** Pumps a stat with your resources (Streetwise), unlike one of Edge of the Earth's talents that three
+ *  classes share, which brings its own. */
+const pumpsOwnResources = allOf(
+	hasTag('stats-mod-pump-resource'),
+	lacksTag('cost-alternate-payment')
 );
-const pumpsOwnResources = (c: Card): boolean => pumpsResources(c) && !paysForOthers(c);
+
 /** Spends a lot of resources from your pool: an ability paid with them (not with tokens on the card,
  *  like evidence), a stat pumped with them (Streetwise), or a printed cost of 5 or more (Name Your
  *  Price). */
-export const isBigSpending = (c: Card): boolean =>
-	spendsOwnResources.some((spends) => spends(c)) ||
-	pumpsOwnResources(c) ||
-	(typeof c.cost === 'number' && c.cost >= 5);
+export const isBigSpending = anyOf(
+	hasTagWhere(
+		['cost-free-spend-resource', 'cost-reaction-spend-resource', 'cost-action-spend-resource'],
+		{ source: { not: 'card' } }
+	),
+	pumpsOwnResources,
+	costsBetween(5, Infinity)
+);
 
-const succeedsBy = hasTag('c-succeed-by');
-const investigates = hasTag('action-bold-investigate');
 /** Its succeed by is on another kind of test: a Fight, Evade or Parley ability, a success that only
  *  counts while attacking or evading, an evade trigger, damage, or a test of its own. */
-const onOtherTest = hasTag(
+const notOnOtherTest = lacksTag(
 	'action-bold-fight',
 	'action-bold-evade',
 	'action-bold-parley',
@@ -198,26 +213,24 @@ const onOtherTest = hasTag(
 	'test-initiate-intellect',
 	'test-initiate-willpower'
 );
+const isNotSkill: CardFilter = queried((c) => c.cardType !== CardType.Skill, 't !== "skill"');
+const hasIntellectIcon: CardFilter = queried((c) => (c.skillIntellect ?? 0) > 0, 'int >= 1');
 /** Succeed By that an investigation can use: on an investigation of its own, or a general one. A skill
  *  needs an [intellect] or wild icon to go on one (not Overpower, nor Switchblade's Fight). */
-export const isInvestigationSucceedBy = (c: Card): boolean =>
-	succeedsBy(c) &&
-	(investigates(c) || !onOtherTest(c)) &&
-	(c.cardType !== CardType.Skill || !!c.skillIntellect || !!c.skillWild);
+export const isInvestigationSucceedBy = allOf(
+	hasTag('c-succeed-by'),
+	anyOf(hasTag('action-bold-investigate'), notOnOtherTest),
+	anyOf(isNotSkill, hasIntellectIcon, hasWildIcon)
+);
 
 /** Adds exactly 2 curse tokens to the chaos bag (Deep Knowledge). */
-export const addsTwoCurses = hasTagWhere('chaos-bag-add-curse', (t) => t.value === 2);
+export const addsTwoCurses = hasTagWhere('chaos-bag-add-curse', { value: 2 });
 
-const pumpsResources = hasTag('stats-mod-pump-resource');
-const paysForOthers = hasTag('cost-alternate-payment');
-/** A talent that turns your resources into skill value, unlike one of Edge of the Earth's that three
- *  classes share, which brings its own. */
-export const isResourceTalent = (c: Card): boolean =>
-	hasTrait('talent')(c) && pumpsResources(c) && !paysForOthers(c);
+/** A talent that turns your resources into skill value. */
+export const isResourceTalent = allOf(hasTrait('talent'), pumpsOwnResources);
 
-const supportsTarot = hasTag('trait-support-tarot');
 /** A Tarot card, or one that works with them. */
-export const isTarot = (c: Card): boolean => hasTrait('tarot')(c) || supportsTarot(c);
+export const isTarot = anyOf(hasTrait('tarot'), hasTag('trait-support-tarot'));
 
 let _circleUndoneMultiClass: Set<string> | null = null;
 /** The multi-class assets of The Circle Undone, and their upgrades, which are of one class each. */
@@ -231,13 +244,6 @@ export function isCircleUndoneMultiClass(c: Card): boolean {
 	);
 	return ofCircleUndone(c) && _circleUndoneMultiClass.has(c.name);
 }
-
-/** Whether the printed resource cost is from `min` to `max`; a card with no cost, or X, never is. */
-export const costsBetween = (min: number, max: number): CardFilter =>
-	queried(
-		(c) => typeof c.cost === 'number' && c.cost >= min && c.cost <= max,
-		[`co >= ${min}`, ...(Number.isFinite(max) ? [`co <= ${max}`] : [])].join(' & ')
-	);
 
 /** The cards behind `codes` that the bundled database knows, in order. */
 export function resolveCards(

@@ -1,7 +1,8 @@
-/** Card filters that can say themselves as a BuildQL query, so a widget can send its cards to
- *  arkham.build's search. Only a filter BuildQL says exactly gets one. A tag gets one only when it is
- *  read off the very words the query looks for (the bold actions); a text search that only roughly
- *  follows a tag would drift from it. */
+/** Card filters that can say themselves as a BuildQL query, so a widget can send its cards to a search.
+ *  Only a filter a query says exactly gets one. A tag says itself with `card_tag` (`ct`), which only
+ *  arkham-starter.com's tag search knows, so a query with it goes there and the rest to arkham.build. A
+ *  filter on a tag read off the very words a text search looks for (the bold actions, Fast) says the
+ *  text instead, for arkham.build. */
 import type { Card } from '@5argon/arkham-kohaku';
 
 export type CardFilter = ((c: Card) => boolean) & {
@@ -14,13 +15,17 @@ export function queried(filter: (c: Card) => boolean, buildQl: string): CardFilt
 	return Object.assign((c: Card) => filter(c), { buildQl });
 }
 
-/** A query to join with `&`: in parentheses when it joins its own parts with `|`. */
-function joinable(query: string): string {
+/** A query to join with `joiner`: in parentheses when it joins its own parts with the other one. */
+function joinable(query: string, joiner: '&' | '|' = '&'): string {
+	const other = joiner === '&' ? '|' : '&';
 	let depth = 0;
+	let quote = false;
 	for (const ch of query) {
-		if (ch === '(') depth++;
+		if (ch === '"') quote = !quote;
+		else if (quote) continue;
+		else if (ch === '(') depth++;
 		else if (ch === ')') depth--;
-		else if (ch === '|' && depth === 0) return `(${query})`;
+		else if (ch === other && depth === 0) return `(${query})`;
 	}
 	return query;
 }
@@ -30,8 +35,14 @@ export function allQueries(...queries: (string | undefined | null)[]): string | 
 	if (queries.some((q) => q === undefined || q === null)) return undefined;
 	return (queries as string[])
 		.filter((q) => q !== '')
-		.map(joinable)
+		.map((q) => joinable(q))
 		.join(' & ');
+}
+
+/** A widget's search as one query: the cards of its scope (`ia = "01001"`) that the query finds. */
+export function searchQueryOf({ scope, query }: { scope: string | null; query: string }): string {
+	if (!scope) return query;
+	return query ? `${scope} & ${joinable(query)}` : scope;
 }
 
 /** Every one of the filters. Says itself when each of them does. */
@@ -39,6 +50,14 @@ export function allOf(...filters: CardFilter[]): CardFilter {
 	const all = (c: Card) => filters.every((f) => f(c));
 	const buildQl = allQueries(...filters.map((f) => f.buildQl));
 	return buildQl === undefined ? all : queried(all, buildQl);
+}
+
+/** Any of the filters. Says itself when each of them does. */
+export function anyOf(...filters: CardFilter[]): CardFilter {
+	const any = (c: Card) => filters.some((f) => f(c));
+	const queries = filters.map((f) => f.buildQl);
+	if (queries.some((q) => q === undefined)) return any;
+	return queried(any, (queries as string[]).map((q) => joinable(q, '|')).join(' | '));
 }
 
 /** A string value, quoted for BuildQL. */

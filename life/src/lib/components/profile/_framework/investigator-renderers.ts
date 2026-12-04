@@ -38,7 +38,7 @@ import {
 	isNotFast,
 	lacksTrait,
 	ofCardType,
-	isPermanent,
+	isNotPermanent,
 	levelBetween,
 	typeWithTrait,
 	healsDamage,
@@ -394,18 +394,15 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	// A chaos token is a game effect too. The card goes beneath her, which a permanent can't.
 	dianaCancel: backGrid(
 		'regular',
-		(card) => hasTag('c-cancel-effect', 'cancel-chaos')(card) && !isPermanent(card)
+		allOf(hasTag('c-cancel-effect', 'cancel-chaos'), isNotPermanent)
 	),
 	dianaIgnore: backGrid(
 		'regular',
-		(card) => hasTag('c-ignore-effect', 'c-ignore-token')(card) && !isPermanent(card)
+		allOf(hasTag('c-ignore-effect', 'c-ignore-token'), isNotPermanent)
 	),
 	gloriaEncounterDeckLook: backGrid('regular', hasTag('deck-look-encounter')),
 	nathanielFightEvents: backGrid('regular', eventWithAction(BasicAction.Fight)),
-	nathanielDamageEvents: backGrid(
-		'regular',
-		(card) => isEvent(card) && hasTag('c-automatic-damage')(card)
-	),
+	nathanielDamageEvents: backGrid('regular', allOf(isEvent, hasTag('c-automatic-damage'))),
 	harveyDraws: backGrid('regular', hasTag('c-draw')),
 	jacquelineTokenReveal: backGrid('regular', hasTag('c-token-reveal')),
 	luciusPrecision: backGrid('regular', hasTag('c-precision')),
@@ -415,10 +412,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	mandyDeckSearch: backGrid('regular', hasTag('c-deck-search')),
 	mandyEncounterDeckSearch: backGrid('regular', hasTag('deck-search-encounter')),
 	doomPlay: backGrid('regular', hasTag('c-doom-play')),
-	marieSpellActions: backGrid(
-		'regular',
-		(card) => hasTrait('spell')(card) && hasTag('ability-action')(card)
-	),
+	marieSpellActions: backGrid('regular', allOf(hasTrait('spell'), hasTag('ability-action'))),
 	maryBless: backGrid('regular', hasTag('c-bless')),
 	skillUsage: backTilesOf('regular', isSkill),
 	agathaEvents: backGrid('regular', typeWithTrait(CardType.Event, 'spell', 'insight')),

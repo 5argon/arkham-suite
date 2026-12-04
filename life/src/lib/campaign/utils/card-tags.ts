@@ -3,6 +3,7 @@
  *  which skill). An id is a tag, or a compound of them when it starts with `c-`. Lists of cards ask these
  *  ids, never the card text. */
 import type { Card } from '@5argon/arkham-kohaku';
+import { queried, type CardFilter } from './card-query';
 import cardTags from '$lib/data/card-tags.json';
 import cardTagDetails from '$lib/data/card-tag-details.json';
 
@@ -58,32 +59,65 @@ export function narrowTags(form: Card, option?: number): void {
 /** Every id a filter was made for, so a test can tell one the data doesn't have. */
 export const askedTags = new Set<string>();
 
-/** Has any of these tags or compounds. A customizable card has what any of its upgrades gives, one of its
- *  forms only what that form has (`cardForms`). */
-export function hasTag(...ids: string[]): (c: Card) => boolean {
-	for (const id of ids) askedTags.add(id);
-	return (c) => {
-		const tags = FORM_TAGS.get(c) ?? TAGS.get(c.code) ?? NO_TAGS;
-		return ids.some((id) => tags.has(id));
-	};
+/** Tags in a query, as written: `ct == "c-draw"`, `ct ?? ["c-draw", "c-seal"]`, or the cards with none of
+ *  them. */
+function tagQuery(values: string[], none = false): string {
+	if (values.length === 1) return `ct ${none ? '!==' : '=='} ${JSON.stringify(values[0])}`;
+	return `ct ${none ? '!??' : '??'} [${values.map((v) => JSON.stringify(v)).join(', ')}]`;
 }
 
-/** Has the tag with details that `where` accepts: `hasTagWhere('chaos-bag-add-curse', (t) => t.value
- *  === 2)`. A form of a customizable card has its printed tags and its upgrade's. */
-export function hasTagWhere(
-	type: string,
-	where: (tag: TagDetail) => boolean
-): (c: Card) => boolean {
-	askedTags.add(type);
-	return (c) => {
-		const upgrade = FORM_UPGRADE.get(c);
-		return (DETAILS[c.code] ?? []).some(
-			(t) =>
-				t.type === type &&
-				(upgrade === undefined || t.upgrade === undefined || t.upgrade === upgrade) &&
-				where(t)
+const hasAny = (ids: string[]) => (c: Card) => {
+	const tags = FORM_TAGS.get(c) ?? TAGS.get(c.code) ?? NO_TAGS;
+	return ids.some((id) => tags.has(id));
+};
+
+/** Has any of these tags or compounds. A customizable card has what any of its upgrades gives, one of its
+ *  forms only what that form has (`cardForms`). Says itself with `card_tag`, `ct ?? ["c-draw"]`. */
+export function hasTag(...ids: string[]): CardFilter {
+	for (const id of ids) askedTags.add(id);
+	return queried(hasAny(ids), tagQuery(ids));
+}
+
+/** Has none of these tags or compounds. */
+export function lacksTag(...ids: string[]): CardFilter {
+	for (const id of ids) askedTags.add(id);
+	const has = hasAny(ids);
+	return queried((c) => !has(c), tagQuery(ids, true));
+}
+
+type DetailValue = string | number | boolean;
+
+/** The details a tag must have, each a value or `{ not: value }` for any other. */
+export type WantedDetails = Record<string, DetailValue | { not: DetailValue }>;
+
+/** Has one of these tags with the details: `hasTagWhere('chaos-bag-add-curse', { value: 2 })`. A form of
+ *  a customizable card has its printed tags and its upgrade's. Says itself with the details in braces,
+ *  `ct == "chaos-bag-add-curse{value:2}"`, `!` before a value it must not be. */
+export function hasTagWhere(types: string | string[], details: WantedDetails): CardFilter {
+	const ids = typeof types === 'string' ? [types] : types;
+	for (const id of ids) askedTags.add(id);
+	const wanted = Object.entries(details);
+	const accepts = (t: TagDetail) =>
+		wanted.every(([key, v]) =>
+			typeof v === 'object'
+				? String(t[key] ?? '') !== String(v.not)
+				: String(t[key] ?? '') === String(v)
 		);
-	};
+	const asked = wanted
+		.map(([key, v]) => (typeof v === 'object' ? `${key}:!${v.not}` : `${key}:${v}`))
+		.join(',');
+	return queried(
+		(c) => {
+			const upgrade = FORM_UPGRADE.get(c);
+			return (DETAILS[c.code] ?? []).some(
+				(t) =>
+					ids.includes(t.type) &&
+					(upgrade === undefined || t.upgrade === undefined || t.upgrade === upgrade) &&
+					accepts(t)
+			);
+		},
+		tagQuery(ids.map((id) => `${id}{${asked}}`))
+	);
 }
 
 /** Whether the tags package knows the card. */

@@ -1,7 +1,7 @@
 <!--
 @component
 A widget's card: a header tab with the title (plus the scenario's icon, optional right-aligned art,
-a magnifying glass searching its cards on arkham.build, and an info button opening `noteDoc`) above
+a magnifying glass searching its cards, and an info button opening `noteDoc`) above
 the body. With a `slug` it is the page's anchor of that
 name, and its header links to it. A placed widget keeps its frame even when
 empty, as a visible blank to fill in.
@@ -9,8 +9,9 @@ empty, as a visible blank to fill in.
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import {
+		asksCardTags,
 		BuildQlQuery,
-		buildQlSearchUrl,
+		cardSearchUrl,
 		EncounterSetIcon,
 		FaIcon,
 		FaIconType,
@@ -18,6 +19,7 @@ empty, as a visible blank to fill in.
 		Modal
 	} from '@5argon/arkham-life-ui';
 	import type { CardSearch } from '$lib/components/profile/_framework/widget-renderer';
+	import { searchQueryOf } from '$lib/campaign/utils/card-query';
 	import * as m from '$lib/paraglide/messages.js';
 	import Doc from '$lib/docs/Doc.svelte';
 	import { scenarioIconSet } from './ScenarioSetIcon.svelte';
@@ -40,7 +42,8 @@ empty, as a visible blank to fill in.
 		/** Doc path under src/lib/docs. */
 		noteDoc?: string | null;
 		scenario?: string | null;
-		/** Its cards as a search on arkham.build. */
+		/** Its cards as a search: on arkham-starter.com's tag search when it asks the tags, on
+		 *  arkham.build otherwise. */
 		search?: CardSearch | null;
 		children: Snippet;
 	} = $props();
@@ -52,9 +55,17 @@ empty, as a visible blank to fill in.
 
 	let noteOpen = $state(false);
 
+	const searchQuery = $derived(search ? searchQueryOf(search) : null);
+	/** The scope on a line of its own, above what the widget is about. */
 	const searchPrefix = $derived(search?.scope ? `${search.scope} ${search.query ? '&' : ''}` : '');
-	const searchUrl = $derived(
-		search ? buildQlSearchUrl([search.scope, search.query].filter(Boolean).join(' & ')) : null
+	const searchRest = $derived(
+		search && searchQuery !== null ? searchQuery.slice(searchPrefix.length).trim() : ''
+	);
+	const searchUrl = $derived(searchQuery === null ? null : cardSearchUrl(searchQuery));
+	const searchLabel = $derived(
+		searchQuery !== null && asksCardTags(searchQuery)
+			? m.framework_widget_tag_search_label()
+			: m.framework_widget_search_label()
 	);
 	let searchLink = $state<HTMLElement | null>(null);
 	let searchShown = $state(false);
@@ -112,7 +123,7 @@ empty, as a visible blank to fill in.
 					href={searchUrl}
 					target="_blank"
 					rel="noopener"
-					aria-label={m.framework_widget_search_label()}
+					aria-label={searchLabel}
 					onmouseenter={() => (searchShown = true)}
 					onmouseleave={() => (searchShown = false)}
 					onfocus={() => (searchShown = true)}
@@ -147,9 +158,9 @@ empty, as a visible blank to fill in.
 {#if search}
 	<HoverTooltip visible={searchShown} referenceElement={searchLink}>
 		<p class="text-primary-700 dark:text-primary-300 pt-2 text-xs">
-			{m.framework_widget_search_label()}
+			{searchLabel}
 		</p>
-		<BuildQlQuery prefix={searchPrefix} query={search.query} />
+		<BuildQlQuery prefix={searchPrefix} query={searchRest} />
 	</HoverTooltip>
 {/if}
 
