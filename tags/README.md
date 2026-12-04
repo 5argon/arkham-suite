@@ -33,9 +33,9 @@ It also copies `card-tags.json` into arkham.life's `src/lib/data`, beside its `c
 
 ### Acceptance lists
 
-`reference/acceptance.json` holds lists of cards judged by hand, or by the card text, before tags replaced them in arkham.life (doom play, what cancels a chaos token, what searches a deck…). `yarn acceptance` checks that a tag or compound brings up exactly those among the cards judged then; newer cards are free to join. It is the test that the tags say what a consumer takes them to say: when it fails, fix the tag first, and change a list only when its judgement was wrong.
+`reference/acceptance.json` holds lists of cards judged by hand, or by the card text, before tags replaced them in arkham.life (doom play, what cancels a chaos token, what searches a deck…). `yarn acceptance` checks that a tag or compound brings up exactly those among the cards judged then; newer cards are free to join. It is the test that the tags say what a consumer takes them to say: when it fails, fix the tag first, and change a list only when its judgement was wrong. The lists are edited by hand, never rebuilt from the tags, and each one was checked against the card text; its `note` says what that check left in or out.
 
-> Note: `json/input/<pack>.json` holds the raw card rows (code, name, text, stats) each pack was scaffolded from, and `json/untagged/<pack>.json` is the tagging worklist — regenerated from the typed pack files by `yarn sync-worklists`, so it mirrors `src/tagged-cards/<pack>.ts` rather than the other way round. The authoritative card text comes from `@5argon/arkham-kohaku`.
+> Note: `json/input/<pack>.json` holds the raw card rows (code, name, text, stats) each pack was scaffolded from, and `json/untagged/<pack>.json` is the tagging worklist — regenerated from the typed pack files by `yarn sync-worklists`, so it mirrors `src/tagged-cards/<pack>.ts` rather than the other way round. The authoritative card text is the card database's (`starter/src/lib/server/data/card-text.json`, made by cards-json's `card-text`): lint `text-drift` flags a card worded differently since it was tagged, and `yarn sync-text --write` takes the new wording once its tags are re-read.
 
 What's inside `src/tags` folder follows very rigid pattern.
 
