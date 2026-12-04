@@ -9,7 +9,7 @@
     "digest": "node ./script/build-digest.ts && node ./script/build-glossary.ts",
     "precedent": "node ./script/find-precedent.ts",
     "lint-tags": "node ./script/lint-tags.ts",
-    "build": "tsc -b && node ./script/export-json.ts",
+    "build": "node ./script/build-strings.ts && tsc -b && node ./script/export-json.ts",
     "import-cards": "node ./script/import-cards.ts",
     "scaffold-untagged": "node ./script/scaffold-untagged.ts",
     "sync-worklists": "node ./script/sync-worklists.ts",

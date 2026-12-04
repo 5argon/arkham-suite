@@ -3231,7 +3231,8 @@
    ]
   },
   "c-deck-progression": {
-   "name": "c-deck-progression",
+   "name": "Deck Progression",
+   "description": "Earns experience or victory points, or makes upgrading and purchasing cards cheaper.",
    "members": [
     {
      "tag": "campaign-experience"
@@ -4230,7 +4231,7 @@
   },
   "c-seal": {
    "name": "Seal",
-   "description": "Seals chaos tokens out of the bag, or reveals a sealed one.",
+   "description": "Seals chaos tokens, spends or reveals sealed ones, or pays off sealing.",
    "members": [
     {
      "tag": "chaos-seal-token-0"
