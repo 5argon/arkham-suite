@@ -440,12 +440,14 @@ export const cardsOfBack = (c: RenderContext, back: CardBack, usable: ReadonlySe
 	decksRunning: decksOnBack(c, back)
 });
 
-/** The owned Specialist cards a front of the page's investigator can take, lit by the decks with it;
- *  by every deck where the parallel front takes the same ones. */
+/** The owned Specialist cards a front of the page's investigator can take, lit by every deck. Where
+ *  the parallel front's traits take others, its own widget is lit by the decks with that front only;
+ *  the regular front's still counts every deck, as a parallel deck can run one of its Specialists too
+ *  (Rex Murphy's On Their Heels). */
 const specialistSet = (c: RenderContext, front: CardFront) => {
 	const investigator = c.investigator ?? '';
 	const codes = specialistsOnFront(investigator, front);
-	const apart = parallelChangesSpecialists(investigator);
+	const apart = front === 'parallel' && parallelChangesSpecialists(investigator);
 	return {
 		...utilizationItems(
 			(card) => codes.has(card.code),
