@@ -5,6 +5,44 @@ import * as m from '$lib/paraglide/messages.js';
 import type { Needs, PaneId } from '../profile-settings';
 import { DECK_PANES, type WidgetDef } from '../widget-def';
 
+/** Why a card widget shows the cards it does, for whoever reviews a change to its card list. */
+const WHY: Record<string, string> = {
+	researchedCards: 'Cards with the Researched keyword, which a campaign unlocks.',
+	xpCards:
+		'Deck progression: cards that earn experience or victory points, or make upgrading and buying cards cheaper.',
+	healingCards: 'Cards that heal damage or horror, any target.',
+	blessCurseCards: 'Cards that add, remove, seal or reward bless or curse tokens.',
+	doomPlayCards: 'Cards that place doom on purpose or play with it.',
+	parleyCards: 'Cards that parley or reward it.',
+	sealCards: "Cards that seal chaos tokens, or only work with sealed ones (ArkhamDB's seal list).",
+	deckSearchCards: 'Cards that search your deck or the encounter deck.',
+	encounterDeckLookCards: 'Cards that look at the encounter deck.',
+	deckDrawCards: 'Cards that draw from your deck.',
+	effectCancelCards: 'Cards that cancel or ignore an effect or a chaos token.',
+	tokenCancelCards: 'Cards that cancel or ignore a chaos token.',
+	tokenRevealCards: 'Cards that reveal chaos tokens, more of them, or choose among them.',
+	difficultyReductionCards:
+		"Cards that lower a test's difficulty, a shroud, or an enemy's fight or evade value.",
+	succeedByCards: 'Cards that reward succeeding a test by an amount.',
+	precisionCards:
+		'Cards that reward succeeding by an exact amount, or adjust the amount to reach it.',
+	evadePayoffCards: 'Cards that reward evading an enemy (Pickpocketing).',
+	damageCards:
+		"Automatic damage, as players call it: damage without an attack of the card's own. Not damage added to an attack (Vicious Blow, Enchant Weapon).",
+	failBenefitCards: 'Cards that reward failing a test.',
+	evidenceCards: 'Cards that hold or spend evidence.',
+	firearmSupportCards: 'Cards that support Firearm assets: ammo, slots, playing or refilling them.',
+	resourceTalents:
+		'Talents that turn your resources into skill value (Physical Training), not the Edge of the Earth ones that bring their own.',
+	tarotCards: 'Tarot cards, and cards that work with them.',
+	fastEvents: 'Events with the Fast keyword.',
+	fightEvents: 'Events with a bold Fight.',
+	evadeEvents: 'Events with a bold Evade.',
+	investigateEvents: 'Events with a bold Investigate.',
+	parleyEvents: 'Events with a bold Parley.',
+	spellActionAssets: 'Spell assets with a Fight, Investigate or Evade ability.'
+};
+
 /** A widget of the Player Cards and Investigators pages reads decks, which Log-only mode hides. */
 const def = (
 	id: string,
@@ -22,6 +60,7 @@ const def = (
 	panes,
 	primaryPane,
 	...((DECK_PANES as readonly PaneId[]).includes(primaryPane) ? { nonLog: 'full' as const } : {}),
+	...(WHY[id] ? { why: WHY[id] } : {}),
 	...rest
 });
 

@@ -29,3 +29,6 @@ vite.config.ts.timestamp-*
 
 # Wrangler local runtime state
 .wrangler/
+
+# Written by widget-cards.test when a widget card list changes
+widget-cards-review.md

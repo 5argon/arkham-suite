@@ -1,4 +1,6 @@
 ## permanentCards (47)
+title: Permanent Card Usage
+rule: perm = true
 01694 Charisma
 01695 Relic Hunter
 02110 Adaptable
@@ -48,6 +50,8 @@
 60531 Déjà Vu
 
 ## exceptionalCards (26)
+title: Exceptional Card Usage
+rule: ex = true
 02230 Lucky Dice
 02266 Ace in the Hole
 02305 The Gold Pocket Watch
@@ -76,6 +80,8 @@
 60474 Dread Curse of Azathoth
 
 ## level1Cards (157)
+title: Level 1 Card Usage
+rule: lvl == 1
 01526 Extra Ammunition
 01540 Magnifying Glass
 01554 Leo De Luca
@@ -235,6 +241,8 @@
 60572 Rough
 
 ## level2Cards (234)
+title: Level 2 Card Usage
+rule: lvl == 2
 01527 Police Badge
 01528 Beat Cop
 01541 Disc of Itzamna
@@ -471,6 +479,8 @@
 60578 Rope Trap
 
 ## level3Cards (195)
+title: Level 3 Card Usage
+rule: lvl == 3
 01556 Sure Gamble
 01570 Book of Shadows
 01585 Will to Survive
@@ -668,6 +678,8 @@
 73059 Aziza Steer
 
 ## level4Cards (94)
+title: Level 4 Card Usage
+rule: lvl == 4
 01529 Shotgun
 01543 Cryptic Research
 01557 Hot Streak
@@ -764,6 +776,8 @@
 60530 Quick Learner
 
 ## level5Cards (66)
+title: Level 5 Card Usage
+rule: lvl == 5
 02300 Monster Slayer
 02301 Lightning Gun
 02303 Deciphered Reality
@@ -832,6 +846,9 @@
 60531 Déjà Vu
 
 ## tarotCards (15)
+title: The Circle Undone : Tarot Assets
+why: Tarot cards, and cards that work with them.
+rule: tr == "tarot" | ct == "trait-support-tarot"
 05023 Ace of Swords
 05027 Death • XIII
 05031 The Moon • XVIII
@@ -849,6 +866,9 @@
 54013 Observed
 
 ## xpCards (13)
+title: Deck Progression Card Usage
+why: Deck progression: cards that earn experience or victory points, or make upgrading and buying cards cheaper.
+rule: ct == "c-deck-progression"
 02111 Delve Too Deep
 03308 Charon's Obol
 04106 Shrewd Analysis
@@ -864,6 +884,9 @@
 60531 Déjà Vu
 
 ## healingCards (96)
+title: Healing Card Usage
+why: Cards that heal damage or horror, any target.
+rule: ct == "c-heal-damage" | ct ?? ["heal-horror-you", "heal-horror-investigator", "heal-horror-ally", "heal-horror-self"]
 01519 First Aid
 01535 Medical Texts
 01567 Fearless
@@ -962,6 +985,9 @@
 60573 Canteen
 
 ## blessCurseCards (89)
+title: Bless & Curse Token Card Usage
+why: Cards that add, remove, seal or reward bless or curse tokens.
+rule: ct ?? ["c-bless", "c-curse"]
 07017 Book of Psalms
 07018 Blessed Blade
 07019 Rite of Sanctification
@@ -1053,6 +1079,8 @@
 10133 Broken Diadem
 
 ## blessedCursedCards (131)
+title: Blessed & Cursed Trait Card Usage
+rule: tr ?? ["blessed", "cursed"]
 01692 Eucatastrophe
 04026 Decorated Skull
 04030 The Chthonian Stone
@@ -1186,6 +1214,9 @@
 60531 Déjà Vu
 
 ## doomPlayCards (27)
+title: Doom Play Card Usage
+why: Cards that place doom on purpose or play with it.
+rule: ct == "c-doom-play"
 01563 Arcane Initiate
 02191 Blood Pact
 02232 Alyssa Graham
@@ -1215,6 +1246,9 @@
 60474 Dread Curse of Azathoth
 
 ## parleyCards (51)
+title: Parley Card Usage
+why: Cards that parley or reward it.
+rule: ct == "c-parley"
 02272 Fine Clothes
 04105 Persuasion
 05020 Interrogate
@@ -1268,6 +1302,9 @@
 60466 Spiritual Charm
 
 ## sealCards (24)
+title: Token Sealing Card Usage
+why: Cards that seal chaos tokens, or only work with sealed ones (ArkhamDB's seal list).
+rule: ct == "c-seal"
 04030 The Chthonian Stone
 04031 Protective Incantation
 04199 Premonition
@@ -1294,6 +1331,9 @@
 53008 The Chthonian Stone
 
 ## tokenCancelCards (37)
+title: Token Canceling & Ignoring Card Usage
+why: Cards that cancel or ignore a chaos token.
+rule: ct ?? ["cancel-chaos", "c-ignore-token"]
 01571 Grotesque Statue
 01692 Eucatastrophe
 02190 Defiance
@@ -1333,6 +1373,9 @@
 60458 Sacrificial Doll
 
 ## tokenRevealCards (34)
+title: Token Revealing Card Usage
+why: Cards that reveal chaos tokens, more of them, or choose among them.
+rule: ct == "c-token-reveal"
 01571 Grotesque Statue
 02153 Hypnotic Gaze
 03034 Astral Travel
@@ -1369,6 +1412,9 @@
 60578 Rope Trap
 
 ## effectCancelCards (112)
+title: Effect Canceling & Ignoring Card Usage
+why: Cards that cancel or ignore an effect or a chaos token.
+rule: ct ?? ["c-cancel-effect", "cancel-chaos", "c-ignore-effect", "c-ignore-token"]
 01523 Dodge
 01565 Ward of Protection
 01571 Grotesque Statue
@@ -1483,6 +1529,9 @@
 60580 Longbow
 
 ## deckSearchCards (50)
+title: Deck Search Card Usage
+why: Cards that search your deck or the encounter deck.
+rule: ct ?? ["c-deck-search", "deck-search-encounter"]
 01531 Old Book of Lore
 01532 Research Librarian
 01563 Arcane Initiate
@@ -1535,6 +1584,9 @@
 60567 Stalk Prey
 
 ## deckDrawCards (146)
+title: Investigator Deck Draw Card Usage
+why: Cards that draw from your deck.
+rule: ct == "c-draw"
 01531 Old Book of Lore
 01543 Cryptic Research
 01546 Pickpocketing
@@ -1683,6 +1735,9 @@
 60577 Respite
 
 ## encounterDeckLookCards (9)
+title: Encounter Deck Look Card Usage
+why: Cards that look at the encounter deck.
+rule: ct == "deck-look-encounter"
 01561 Scrying
 01690 Scrying
 02232 Alyssa Graham
@@ -1694,6 +1749,9 @@
 60415 Parallel Fates
 
 ## difficultyReductionCards (38)
+title: Shroud & Difficulty Reduction Card Usage
+why: Cards that lower a test's difficulty, a shroud, or an enemy's fight or evade value.
+rule: ct == "c-difficulty-reduction"
 01587 Flashlight
 02228 Expose Weakness
 02272 Fine Clothes
@@ -1734,6 +1792,9 @@
 60558 Old Compass
 
 ## succeedByCards (112)
+title: Succeed By Card Usage
+why: Cards that reward succeeding a test by an amount.
+rule: ct == "c-succeed-by"
 01529 Shotgun
 01544 Switchblade
 01547 .41 Derringer
@@ -1848,6 +1909,9 @@
 60424 Guts
 
 ## precisionCards (17)
+title: Precision Card Usage
+why: Cards that reward succeeding by an exact amount, or adjust the amount to reach it.
+rule: ct == "c-precision"
 03030 Daring Maneuver
 09050 Lab Coat
 10021 Katana
@@ -1867,6 +1931,9 @@
 60411 Crystal Pendulum
 
 ## evadePayoffCards (15)
+title: Evade Payoff Card Usage
+why: Cards that reward evading an enemy (Pickpocketing).
+rule: ct == "timing-after-evade-enemy"
 01546 Pickpocketing
 01583 Close Call
 03195 Pickpocketing
@@ -1884,6 +1951,9 @@
 60382 Right Under Their Noses
 
 ## damageCards (89)
+title: Automatic Damage Card Usage
+why: Automatic damage, as players call it: damage without an attack of the card's own. Not damage added to an attack (Vicious Blow, Enchant Weapon).
+rule: ct == "c-automatic-damage"
 01518 Beat Cop
 01521 Guard Dog
 01524 Dynamite Blast
@@ -1975,6 +2045,9 @@
 73059 Aziza Steer
 
 ## failBenefitCards (46)
+title: Fail Benefit Card Usage
+why: Cards that reward failing a test.
+rule: ct == "c-fail-forward"
 01575 Rabbit's Foot
 01579 "Look what I found!"
 02113 Oops!
@@ -2023,6 +2096,9 @@
 60569 On the Brink
 
 ## evidenceCards (10)
+title: Evidence Card Usage
+why: Cards that hold or spend evidence.
+rule: ct == "c-evidence"
 05154 Hawk-Eye Folding Camera
 08086 Michael Leigh
 09041 Empirical Hypothesis
@@ -2035,6 +2111,9 @@
 11038 Oculus Mortuum
 
 ## firearmSupportCards (25)
+title: Firearm Support Card Usage
+why: Cards that support Firearm assets: ammo, slots, playing or refilling them.
+rule: ct == "trait-support-firearm"
 01526 Extra Ammunition
 03304 "Eat lead!"
 04104 Marksmanship
@@ -2062,6 +2141,8 @@
 60327 Sharpshooter
 
 ## classLevel0Cards (627)
+title: Level 0 Card Usage
+rule: lvl == 0
 01516 .45 Automatic
 01517 Physical Training
 01518 Beat Cop
@@ -2691,6 +2772,8 @@
 60569 On the Brink
 
 ## classLevel1To2Cards (391)
+title: Level 1–2 Card Usage
+rule: lvl >= 1 & lvl <= 2
 01526 Extra Ammunition
 01527 Police Badge
 01528 Beat Cop
@@ -3084,6 +3167,8 @@
 60578 Rope Trap
 
 ## classLevel3To5Cards (355)
+title: Level 3–5 Card Usage
+rule: lvl >= 3 & lvl <= 5
 01529 Shotgun
 01543 Cryptic Research
 01556 Sure Gamble
@@ -3441,6 +3526,8 @@
 73059 Aziza Steer
 
 ## multiClassCards (47)
+title: Multi-Class Card Usage
+rule: mu = true
 05115 .45 Thompson
 05116 Scroll of Secrets
 05117 Tennessee Sour Mash
@@ -3490,6 +3577,8 @@
 08124 Antiquary
 
 ## skillCards (139)
+title: Skill Usage
+rule: t == "skill"
 01525 Vicious Blow
 01539 Deduction
 01553 Opportunist
@@ -3631,6 +3720,9 @@
 60582 Timely Intervention
 
 ## researchedCards (30)
+title: Researched Card Usage
+why: Cards with the Researched keyword, which a campaign unlocks.
+rule: ct == "keyword-researched"
 02262 Strange Solution
 02263 Strange Solution
 02264 Strange Solution
@@ -3663,6 +3755,8 @@
 60281 Scroll of the Pharaohs
 
 ## exileCards (15)
+title: Exile Card Usage
+rule: exl = true
 02114 Fire Extinguisher
 02115 Flare
 02271 Stroke of Luck
@@ -3680,6 +3774,8 @@
 60523 A Test of Will
 
 ## myriadCards (25)
+title: Myriad Card Usage
+rule: my = true
 06020 Solemn Vow
 06021 Segment of Onyx
 06023 Astounding Revelation
@@ -3707,6 +3803,7 @@
 11123 Sacred Oath
 
 ## bondedSearchingCards (27)
+title: Bonded Searching Card Usage
 05313 Hallowed Mirror
 05316 Occult Lexicon
 06018 The Hungering Blade
@@ -3736,6 +3833,7 @@
 54004 Occult Lexicon
 
 ## coreAlliesL0 (14)
+title: Level 0 Core Set Allies
 01518 Beat Cop
 01521 Guard Dog
 01532 Research Librarian
@@ -3752,6 +3850,8 @@
 12072 Aleksey Saburov
 
 ## weaponAssets (104)
+title: Weapon Asset Usage
+rule: t == "asset" & tr == "weapon"
 01516 .45 Automatic
 01520 Machete
 01529 Shotgun
@@ -3858,6 +3958,8 @@
 60580 Longbow
 
 ## firearmAssets (44)
+title: Firearm Asset Usage
+rule: t == "asset" & tr == "firearm"
 01516 .45 Automatic
 01529 Shotgun
 01547 .41 Derringer
@@ -3904,6 +4006,8 @@
 60575 Winchester Model 52
 
 ## meleeAssets (56)
+title: Melee Asset Usage
+rule: t == "asset" & tr == "melee"
 01520 Machete
 01544 Switchblade
 01574 Baseball Bat
@@ -3962,6 +4066,8 @@
 60559 Pocketknife
 
 ## toolAssets (54)
+title: Tool Asset Usage
+rule: t == "asset" & tr == "tool"
 01530 Magnifying Glass
 01540 Magnifying Glass
 01587 Flashlight
@@ -4018,6 +4124,8 @@
 60559 Pocketknife
 
 ## spellAssets (71)
+title: Spell Asset Usage
+rule: t == "asset" & tr == "spell"
 01560 Shrivelling
 01561 Scrying
 01689 Rite of Seeking
@@ -4091,6 +4199,9 @@
 60482 Shadowmeld
 
 ## spellActionAssets (52)
+title: Fight, Investigate & Evade Spell Asset Usage
+why: Spell assets with a Fight, Investigate or Evade ability.
+rule: t == "asset" & tr == "spell" & text ?? ["<b>fight", "/fight", "<b>investigate", "/investigate", "<b>evade", "/evade"]
 01560 Shrivelling
 01689 Rite of Seeking
 02028 Rite of Seeking
@@ -4145,6 +4256,8 @@
 60482 Shadowmeld
 
 ## tomeAssets (57)
+title: Tome Asset Usage
+rule: t == "asset" & tr == "tome"
 01531 Old Book of Lore
 01535 Medical Texts
 01542 Encyclopedia
@@ -4204,6 +4317,8 @@
 60506 Grimm's Fairy Tales
 
 ## relicAssets (80)
+title: Relic Asset Usage
+rule: t == "asset" & tr == "relic"
 01541 Disc of Itzamna
 01571 Grotesque Statue
 01595 Elder Sign Amulet
@@ -4286,6 +4401,8 @@
 60421 Grotesque Statue
 
 ## creatureAssets (14)
+title: Creature Asset Usage
+rule: t == "asset" & tr == "creature"
 01521 Guard Dog
 01576 Stray Cat
 06030 Miss Doyle
@@ -4302,6 +4419,8 @@
 60556 Hunting Dog
 
 ## handAssets (187)
+title: Hand Asset Usage
+rule: t == "asset" & sl == "hand"
 01516 .45 Automatic
 01520 Machete
 01530 Magnifying Glass
@@ -4491,6 +4610,8 @@
 60559 Pocketknife
 
 ## twoHandedAssets (37)
+title: Two-Handed Asset Usage
+rule: t == "asset" & sl == "hand x2"
 01529 Shotgun
 01574 Baseball Bat
 02226 Springfield M1903
@@ -4530,6 +4651,8 @@
 60580 Longbow
 
 ## arcaneAssets (112)
+title: Arcane Asset Usage
+rule: t == "asset" & sl ?? ["arcane", "arcane x2"]
 01560 Shrivelling
 01561 Scrying
 01689 Rite of Seeking
@@ -4644,6 +4767,8 @@
 60482 Shadowmeld
 
 ## allyAssets (117)
+title: Ally Asset Usage
+rule: t == "asset" & sl == "ally"
 01518 Beat Cop
 01521 Guard Dog
 01528 Beat Cop
@@ -4763,6 +4888,8 @@
 73059 Aziza Steer
 
 ## accessoryAssets (70)
+title: Accessory Asset Usage
+rule: t == "asset" & sl == "accessory"
 01527 Police Badge
 01541 Disc of Itzamna
 01559 Holy Rosary
@@ -4835,6 +4962,8 @@
 60573 Canteen
 
 ## bodyAssets (32)
+title: Body Asset Usage
+rule: t == "asset" & sl == "body"
 01572 Leather Coat
 01594 Bulletproof Vest
 02147 Bandolier
@@ -4869,6 +4998,9 @@
 60521 Leather Coat
 
 ## resourceTalents (43)
+title: Resource to Stats Talents
+why: Talents that turn your resources into skill value (Physical Training), not the Edge of the Earth ones that bring their own.
+rule: tr == "talent" & ct == "stats-mod-pump-resource" & ct !== "cost-alternate-payment"
 01517 Physical Training
 01534 Hyperawareness
 01549 Hard Knocks
@@ -4914,6 +5046,8 @@
 60579 Levelheaded
 
 ## tacticEvents (107)
+title: Tactic Event Usage
+rule: t == "event" & tr == "tactic"
 01523 Dodge
 01524 Dynamite Blast
 01538 Barricade
@@ -5023,6 +5157,8 @@
 60576 Guerrilla Tactics
 
 ## insightEvents (106)
+title: Insight Event Usage
+rule: t == "event" & tr == "insight"
 01522 Evidence!
 01536 Mind over Matter
 01537 Working a Hunch
@@ -5131,6 +5267,8 @@
 60563 Glassing
 
 ## trickEvents (71)
+title: Trick Event Usage
+rule: t == "event" & tr == "trick"
 02025 Think on Your Feet
 02034 Bait and Switch
 02151 "I'm outta here!"
@@ -5204,6 +5342,8 @@
 60578 Rope Trap
 
 ## spiritEvents (82)
+title: Spirit Event Usage
+rule: t == "event" & tr == "spirit"
 01565 Ward of Protection
 01585 Will to Survive
 01684 "I've had worse…"
@@ -5288,6 +5428,8 @@
 60577 Respite
 
 ## fortuneEvents (37)
+title: Fortune Event Usage
+rule: t == "event" & tr == "fortune"
 01556 Sure Gamble
 01557 Hot Streak
 01579 "Look what I found!"
@@ -5327,6 +5469,8 @@
 60528 Lucky!
 
 ## boldFatedEvents (12)
+title: Bold & Fated Event Usage
+rule: t == "event" & tr ?? ["bold", "fated"]
 03229 Mano a Mano
 03310 Cheat Death
 04103 Scene of the Crime
@@ -5341,6 +5485,8 @@
 60125 Mano a Mano
 
 ## doubleEvents (12)
+title: Double Event Usage
+rule: t == "event" & tr == "double"
 09121 Refine
 10027 Task Force
 10037 Flurry of Blows
@@ -5355,6 +5501,9 @@
 10129 Bide Your Time
 
 ## fastEvents (186)
+title: Fast Event Usage
+why: Events with the Fast keyword.
+rule: t == "event" & text == "fast."
 01522 Evidence!
 01523 Dodge
 01536 Mind over Matter
@@ -5543,6 +5692,9 @@
 60571 Field Dressing
 
 ## fightEvents (46)
+title: Fight Event Usage
+why: Events with a bold Fight.
+rule: t == "event" & text ?? ["<b>fight", "/fight"]
 01551 Backstab
 02107 "I've got a plan!"
 02115 Flare
@@ -5591,6 +5743,9 @@
 60576 Guerrilla Tactics
 
 ## evadeEvents (30)
+title: Evade Event Usage
+why: Events with a bold Evade.
+rule: t == "event" & text ?? ["<b>evade", "/evade"]
 01566 Blinding Light
 01569 Blinding Light
 01578 Cunning Distraction
@@ -5623,6 +5778,9 @@
 60576 Guerrilla Tactics
 
 ## investigateEvents (27)
+title: Investigate Event Usage
+why: Events with a bold Investigate.
+rule: t == "event" & text ?? ["<b>investigate", "/investigate"]
 01685 Seeking Answers
 02023 Seeking Answers
 02303 Deciphered Reality
@@ -5652,6 +5810,9 @@
 60563 Glassing
 
 ## parleyEvents (27)
+title: Parley Event Usage
+why: Events with a bold Parley.
+rule: t == "event" & text ?? ["<b>parley", "/parley"]
 04105 Persuasion
 05020 Interrogate
 09028 Motivational Speech
@@ -5681,6 +5842,8 @@
 60466 Spiritual Charm
 
 ## practicedSkills (48)
+title: Practiced Skill Usage
+rule: t == "skill" & tr == "practiced"
 01525 Vicious Blow
 01539 Deduction
 01590 Perception
@@ -5731,6 +5894,8 @@
 60419 Prescient
 
 ## innateSkills (62)
+title: Innate Skill Usage
+rule: t == "skill" & tr == "innate"
 01553 Opportunist
 01567 Fearless
 01581 Survival Instinct
@@ -5795,6 +5960,8 @@
 60572 Rough
 
 ## developedSkills (15)
+title: Developed Skill Usage
+rule: t == "skill" & tr == "developed"
 02231 Opportunist
 02235 Survival Instinct
 02268 Fearless
@@ -5812,6 +5979,8 @@
 60526 Unexpected Courage
 
 ## fortuneSkills (14)
+title: Fortune Skill Usage
+rule: t == "skill" & tr == "fortune"
 02026 Double or Nothing
 02271 Stroke of Luck
 04309 All In
@@ -5828,6 +5997,8 @@
 60582 Timely Intervention
 
 ## gambitSkills (10)
+title: Gambit Skill Usage
+rule: t == "skill" & tr == "gambit"
 03233 "Watch this!"
 04036 Last Chance
 09070 Calculated Risk
@@ -5840,6 +6011,8 @@
 60569 On the Brink
 
 ## expertSkills (11)
+title: Expert Skill Usage
+rule: t == "skill" & tr == "expert"
 02150 Deduction
 02299 Vicious Blow
 03312 Seal of the Elder Sign
@@ -5853,6 +6026,11 @@
 60383 Contingency
 
 ## regularBlessed · 04004 Father Mateo (43)
+title: Non-mystic Blessed Card Usage
+why: Cards with the blessed trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: [reaction] When an investigator reveals an [auto_fail] chaos token: Cancel that token and treat it as an [elder_sign] token, instead. (Limit once per game.) / [elder_sign] effect: You automatically succeed. After this test ends, either (choose one): / - Draw 1 card and gain 1 resource. / - If it is your turn, you may take an additional action this turn.
+parallel ability: [fast] During your turn: Seal a [bless] token on an investigator at your location with no [bless] token sealed on them. (Limit once per round.) / [reaction] When an investigator would reveal a chaos token: Resolve the [bless] token sealed on them instead. Release that token. / [elder_sign] effect: +1. Resolve Father Mateo's [fast] ability, ignoring its limit.
+rule: ia = "04004" & tr == "blessed" & cls !?? ["mystic", "neutral"]
 01692 Eucatastrophe
 04193 Custom Ammunition
 04313 Alter Fate
@@ -5898,6 +6076,10 @@
 54002 Hallowed Mirror
 
 ## regularBlessed · 10012 Kōhaku Narukami (50)
+title: Non-mystic Blessed Card Usage
+why: Cards with the blessed trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: [reaction] At the start of your turn: Either add 1 [bless] token or 1 [curse] token to the chaos bag, whichever there are fewer of <i>(in case of a tie, you choose)</i>, or remove 2 [bless] tokens and 2 [curse] tokens from the chaos bag to take an additional action this turn. / [elder_sign] effect: +2. Add 1 [bless] and 1 [curse] token to the chaos bag.
+rule: ia = "10012" & tr == "blessed" & cls !?? ["mystic", "neutral"]
 01692 Eucatastrophe
 04193 Custom Ammunition
 04313 Alter Fate
@@ -5950,6 +6132,10 @@
 54002 Hallowed Mirror
 
 ## regularCursed · 10012 Kōhaku Narukami (42)
+title: Non-mystic Cursed Card Usage
+why: Cards with the cursed trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: [reaction] At the start of your turn: Either add 1 [bless] token or 1 [curse] token to the chaos bag, whichever there are fewer of <i>(in case of a tie, you choose)</i>, or remove 2 [bless] tokens and 2 [curse] tokens from the chaos bag to take an additional action this turn. / [elder_sign] effect: +2. Add 1 [bless] and 1 [curse] token to the chaos bag.
+rule: ia = "10012" & tr == "cursed" & cls !?? ["mystic", "neutral"]
 04026 Decorated Skull
 04270 The Skeleton Key
 05194 Grisly Totem
@@ -5994,6 +6180,10 @@
 60531 Déjà Vu
 
 ## regularCharm · 09011 Amina Zidane (33)
+title: Non-mystic Charm Card Usage
+why: Cards with the charm trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: [reaction] When you play an asset: Reduce its resource cost by 3. It enters play with 1 doom on it. (Limit once per round.) / [elder_sign] effect: +2. You may move all doom from a card at your location to another card at your location.
+rule: ia = "09011" & tr == "charm" & cls !?? ["mystic", "neutral"]
 01575 Rabbit's Foot
 03114 Cherished Keepsake
 04107 Lucky Cigarette Case
@@ -6029,6 +6219,10 @@
 60520 Cherished Keepsake
 
 ## regularFirearm · 11011 Michael McGlen (45)
+title: Firearm Card Usage
+why: Cards with the firearm trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: [reaction] After you spend 1 or more ammo from a [[Firearm]] asset: Gain 1 resource. (Limit once per [[Firearm]] asset per round.) / [elder_sign] effect: +2. You may place 1 ammo on a [[Firearm]] asset you control.
+rule: ia = "11011" & tr == "firearm"
 01516 .45 Automatic
 01529 Shotgun
 01547 .41 Derringer
@@ -6076,12 +6270,20 @@
 60575 Winchester Model 52
 
 ## regularIllicit · 04003 Finn Edwards (4)
+title: Non-rogue Illicit Card Usage
+why: Cards with the illicit trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +1 for each exhausted enemy in play. If you succeed by 2 or more, you may discover 1 clue at your location.
+rule: ia = "04003" & tr == "illicit" & cls !?? ["rogue", "neutral"]
 05186 .45 Thompson
 05191 Tennessee Sour Mash
 60505 .18 Derringer
 60522 .18 Derringer
 
 ## regularTool · 09008 Kymani Jones (46)
+title: Non-rogue Tool Card Usage
+why: Cards with the tool trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: [fast]: Engage an exhausted enemy at your location. / [reaction] When you attempt to evade an exhausted non-[[Elite]] enemy: Add your [intellect] to your skill value for this attempt. If you succeed by at least X, discard that enemy. X is that enemy's remaining health. / [elder_sign] effect: +1. If there is an exhausted enemy at your location, you automatically succeed instead.
+rule: ia = "09008" & tr == "tool" & cls !?? ["rogue", "neutral"]
 01530 Magnifying Glass
 01540 Magnifying Glass
 02114 Fire Extinguisher
@@ -6130,6 +6332,10 @@
 60559 Pocketknife
 
 ## regularTool · 10001 Wilson Richards (55)
+title: Tool Card Usage
+why: Cards with the tool trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: Reduce the resource cost of the first [[Tool]] asset you play each round by 1. / You get +1 skill value during skill tests on [[Tool]] assets. / [elder_sign] effect: +0. You may swap a [[Tool]] asset in your play area with a [[Tool]] asset in your hand with equal or lower printed cost.
+rule: ia = "10001" & tr == "tool"
 01530 Magnifying Glass
 01540 Magnifying Glass
 01587 Flashlight
@@ -6187,6 +6393,10 @@
 60559 Pocketknife
 
 ## regularImprovised · 10001 Wilson Richards (8)
+title: Non-guardian Improvised Card Usage
+why: Cards with the improvised trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: Reduce the resource cost of the first [[Tool]] asset you play each round by 1. / You get +1 skill value during skill tests on [[Tool]] assets. / [elder_sign] effect: +0. You may swap a [[Tool]] asset in your play area with a [[Tool]] asset in your hand with equal or lower printed cost.
+rule: ia = "10001" & tr == "improvised" & cls !?? ["guardian", "neutral"]
 04033 Improvised Weapon
 04272 Winging It
 04312 Impromptu Barrier
@@ -6197,6 +6407,10 @@
 11053 "Where's the party?"
 
 ## regularImprovised · 11001 Marion Tavares (10)
+title: Non-guardian Improvised Card Usage
+why: Cards with the improvised trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: You have 1 fewer hand slots. / [reaction] After you play an event during your turn: Draw 1 card. Then, you may play a different event. (Limit once per round.) / [elder_sign] effect: +1. Search the top 3 cards of your deck for an event and draw it. Shuffle your deck.
+rule: ia = "11001" & tr == "improvised" & cls !?? ["guardian", "neutral"]
 03199 Snare Trap
 04033 Improvised Weapon
 04272 Winging It
@@ -6209,6 +6423,10 @@
 11092 Improvised Weapon
 
 ## regularUpgrade · 10001 Wilson Richards (5)
+title: Non-guardian Upgrade Card Usage
+why: Cards with the upgrade trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: Reduce the resource cost of the first [[Tool]] asset you play each round by 1. / You get +1 skill value during skill tests on [[Tool]] assets. / [elder_sign] effect: +0. You may swap a [[Tool]] asset in your play area with a [[Tool]] asset in your hand with equal or lower printed cost.
+rule: ia = "10001" & tr == "upgrade" & cls !?? ["guardian", "neutral"]
 08074 Jury-Rig
 09042 The Raven Quill
 09065 Hidden Pocket
@@ -6216,6 +6434,10 @@
 10054 Fine Tuning
 
 ## regularFortune · 11001 Marion Tavares (31)
+title: Non-guardian Fortune Card Usage
+why: Cards with the fortune trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: You have 1 fewer hand slots. / [reaction] After you play an event during your turn: Draw 1 card. Then, you may play a different event. (Limit once per round.) / [elder_sign] effect: +1. Search the top 3 cards of your deck for an event and draw it. Shuffle your deck.
+rule: ia = "11001" & tr == "fortune" & cls !?? ["guardian", "neutral"]
 01579 "Look what I found!"
 01580 Lucky!
 01583 Close Call
@@ -6249,6 +6471,10 @@
 60568 Do-or-Die
 
 ## regularGambit · 11001 Marion Tavares (22)
+title: Non-guardian Gambit Card Usage
+why: Cards with the gambit trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: You have 1 fewer hand slots. / [reaction] After you play an event during your turn: Draw 1 card. Then, you may play a different event. (Limit once per round.) / [elder_sign] effect: +1. Search the top 3 cards of your deck for an event and draw it. Shuffle your deck.
+rule: ia = "11001" & tr == "gambit" & cls !?? ["guardian", "neutral"]
 03030 Daring Maneuver
 04036 Last Chance
 05029 Money Talks
@@ -6273,6 +6499,10 @@
 60569 On the Brink
 
 ## regularInnate · 07005 Silas Marsh (31)
+title: Non-survivor Innate Card Usage
+why: Cards with the innate trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: [reaction] After you reveal a chaos token during a skill test you are performing: Return a skill you committed to this test to your hand. (Limit once per round.) / [elder_sign] effect: +0. You may commit a skill from your discard pile to this test. After this test ends, return that skill to your hand instead of discarding it.
+rule: ia = "07005" & tr == "innate" & cls !?? ["survivor", "neutral"]
 01553 Opportunist
 01567 Fearless
 02190 Defiance
@@ -6306,6 +6536,10 @@
 60471 Eldritch Whispers
 
 ## regularInnate · 10015 Hank Samson (31)
+title: Non-survivor Innate Card Usage
+why: Cards with the innate trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: You may be assigned damage/horror dealt to [[Ally]] assets or other investigators at your location. / [reaction] When you would be defeated by damage and/or horror: Instead, heal all of your damage and horror and swap this card with its bonded [[Resolute]] version, either side faceup. / [elder_sign] effect: +1.
+rule: ia = "10015" & tr == "innate" & cls !?? ["survivor", "neutral"]
 01553 Opportunist
 01567 Fearless
 02190 Defiance
@@ -6339,6 +6573,10 @@
 60471 Eldritch Whispers
 
 ## regularScience · 10004 Kate Winthrop (5)
+title: Non-seeker Science Card Usage
+why: Cards with the science trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: You begin the game with Flux Stabilizer <i>(Inactive)</i> side faceup. / [fast]: Move 1 clue from Kate Winthrop to a [[Science]] or [[Tool]] asset you control with no clues on it. / <b>Forced</b> - When an asset you control with a clue on it leaves play: Place its clue on your location. / [elder_sign] effect: +0. You may move 1 clue from an asset you control back to Kate Winthrop.
+rule: ia = "10004" & tr == "science" & cls !?? ["seeker", "neutral"]
 01519 First Aid
 01683 First Aid
 02105 Emergency Aid
@@ -6346,6 +6584,10 @@
 11068a The Great Work
 
 ## regularInsight · 10004 Kate Winthrop (31)
+title: Non-seeker Insight Card Usage
+why: Cards with the insight trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: You begin the game with Flux Stabilizer <i>(Inactive)</i> side faceup. / [fast]: Move 1 clue from Kate Winthrop to a [[Science]] or [[Tool]] asset you control with no clues on it. / <b>Forced</b> - When an asset you control with a clue on it leaves play: Place its clue on your location. / [elder_sign] effect: +0. You may move 1 clue from an asset you control back to Kate Winthrop.
+rule: ia = "10004" & tr == "insight" & cls !?? ["seeker", "neutral"]
 01522 Evidence!
 01564 Drawn to the Flame
 02105 Emergency Aid
@@ -6379,6 +6621,10 @@
 60563 Glassing
 
 ## regularPracticed · 07002 Amanda Sharpe (49)
+title: Practiced Card Usage
+why: Cards with the practiced trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: <b>Forced</b> - At the start of the investigation phase: Draw 1 card. Discard the card beneath Amanda Sharpe. Choose a card from your hand and place it beneath her. / <b>Forced</b> - At the start of a skill test you are performing: Commit the card beneath Amanda Sharpe, if able. Do not discard it when the test ends. / [elder_sign] effect: +0. For this test, you may double the number of skill icons on the card beneath Amanda Sharpe.
+rule: ia = "07002" & tr == "practiced"
 01525 Vicious Blow
 01539 Deduction
 01590 Perception
@@ -6430,6 +6676,10 @@
 60419 Prescient
 
 ## regularRelic · 04002 Ursula Downs (42)
+title: Non-seeker Relic Card Usage
+why: Cards with the relic trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: [reaction] After you move to a location: Take an investigate action. (Limit once per round.) / [elder_sign] effect: +1. After this test ends, you may move to a connecting location.
+rule: ia = "04002" & tr == "relic" & cls !?? ["seeker", "neutral"]
 01571 Grotesque Statue
 02230 Lucky Dice
 02269 Jewel of Aureolus
@@ -6474,6 +6724,10 @@
 60421 Grotesque Statue
 
 ## regularSpell · 05006 Marie Lambeau (154)
+title: Spell Card Usage
+why: Cards with the spell trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: While you have 1 or more doom among cards you control, you may take an additional action during your turn, which can only be used to play [[Spell]] cards or activate [[Spell]] [action] abilities. / [elder_sign] effect: +1. You may add 1 doom to or remove 1 doom from a card you control.
+rule: ia = "05006" & tr == "spell"
 01560 Shrivelling
 01561 Scrying
 01565 Ward of Protection
@@ -6630,6 +6884,10 @@
 60483 Bend Blood
 
 ## regularOccult · 03004 Akachi Onyele (7)
+title: Non-mystic Occult Card Usage
+why: Cards with the occult trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: Your assets with "uses (charges)" enter play with 1 additional charge on them. / [elder_sign] effect: +1. Add 1 charge to an asset with "uses (charges)" you control.
+rule: ia = "03004" & tr == "occult" & cls !?? ["mystic", "neutral"]
 03025 Archaic Glyphs
 05313 Hallowed Mirror
 05316 Occult Lexicon
@@ -6639,6 +6897,10 @@
 60256 Occult Records
 
 ## regularOccult · 05006 Marie Lambeau (7)
+title: Non-mystic Occult Card Usage
+why: Cards with the occult trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: While you have 1 or more doom among cards you control, you may take an additional action during your turn, which can only be used to play [[Spell]] cards or activate [[Spell]] [action] abilities. / [elder_sign] effect: +1. You may add 1 doom to or remove 1 doom from a card you control.
+rule: ia = "05006" & tr == "occult" & cls !?? ["mystic", "neutral"]
 03025 Archaic Glyphs
 05313 Hallowed Mirror
 05316 Occult Lexicon
@@ -6648,6 +6910,10 @@
 60256 Occult Records
 
 ## regularOccult · 10012 Kōhaku Narukami (8)
+title: Non-mystic Occult Card Usage
+why: Cards with the occult trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: [reaction] At the start of your turn: Either add 1 [bless] token or 1 [curse] token to the chaos bag, whichever there are fewer of <i>(in case of a tie, you choose)</i>, or remove 2 [bless] tokens and 2 [curse] tokens from the chaos bag to take an additional action this turn. / [elder_sign] effect: +2. Add 1 [bless] and 1 [curse] token to the chaos bag.
+rule: ia = "10012" & tr == "occult" & cls !?? ["mystic", "neutral"]
 03025 Archaic Glyphs
 05313 Hallowed Mirror
 05316 Occult Lexicon
@@ -6658,6 +6924,10 @@
 60256 Occult Records
 
 ## regularSpirit · 04005 Calvin Wright (55)
+title: Non-survivor Spirit Card Usage
+why: Cards with the spirit trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: You get +1 [willpower] and +1 [intellect] for each horror on you. / You get +1 [combat] and +1 [agility] for each damage on you. / [elder_sign] effect: +0. You may either heal 1 damage or horror, or take 1 direct damage or direct horror.
+rule: ia = "04005" & tr == "spirit" & cls !?? ["survivor", "neutral"]
 01565 Ward of Protection
 02148 Stand Together
 02151 "I'm outta here!"
@@ -6715,6 +6985,10 @@
 60473 Retribution
 
 ## regularSpirit · 10015 Hank Samson (48)
+title: Non-survivor Spirit Card Usage
+why: Cards with the spirit trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: You may be assigned damage/horror dealt to [[Ally]] assets or other investigators at your location. / [reaction] When you would be defeated by damage and/or horror: Instead, heal all of your damage and horror and swap this card with its bonded [[Resolute]] version, either side faceup. / [elder_sign] effect: +1.
+rule: ia = "10015" & tr == "spirit" & cls !?? ["survivor", "neutral"]
 01565 Ward of Protection
 02151 "I'm outta here!"
 03022 "Let me handle this!"
@@ -6765,6 +7039,10 @@
 60473 Retribution
 
 ## regularTactic · 03001 Mark Harrigan (39)
+title: Non-guardian Tactic Card Usage
+why: Cards with the tactic trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: You begin the game with Sophie <i>(In Loving Memory)</i> in play. / [reaction] After damage is placed on a card you control: Draw 1 card. (Limit once per phase.) / [elder_sign] effect: +1 for each damage on Mark Harrigan.
+rule: ia = "03001" & tr == "tactic" & cls !?? ["guardian", "neutral"]
 01538 Barricade
 01550 Elusive
 01551 Backstab
@@ -6806,6 +7084,10 @@
 60567 Stalk Prey
 
 ## regularTrick · 05005 Rita Young (57)
+title: Non-survivor Trick Card Usage
+why: Cards with the trick trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: [reaction] After you evade an enemy: Either deal 1 damage to that enemy, or move to a connecting location. (Limit once per round.) / [elder_sign] effect: +2. Until the end of the round, ignore the limit on the above [reaction] ability.
+rule: ia = "05005" & tr == "trick" & cls !?? ["survivor", "neutral"]
 02025 Think on Your Feet
 02151 "I'm outta here!"
 02266 Ace in the Hole
@@ -6865,6 +7147,11 @@
 60466 Spiritual Charm
 
 ## zoeyEngage · 02001 Zoey Samaras (19)
+title: Engage Card Usage
+why: Her ability answers enemies engaging her: cards that make an enemy engage you or engage one, bold Engage or not (Dakota Garofalo).
+ability: [reaction] After you become engaged with an enemy: Gain 1 resource. / [elder_sign] effect: +1. If this skill test is successful during an attack, that attack deals +1 damage.
+parallel ability: [reaction] After you deal 1 or more damage to an enemy: Add 1 [bless] token to the chaos bag. (Limit once per phase.) / [fast] Before you reveal chaos tokens during an attack, remove 3 [bless] tokens from the chaos bag: This attack deals +1 damage. (Limit once per round.) / [elder_sign] effect: +1 for each [bless] token in the chaos bag.
+rule: ia = "02001" & ct == "enemy-engage-effect"
 02017 Taunt
 02019 Taunt
 03106 Heroic Rescue
@@ -6886,6 +7173,11 @@
 60466 Spiritual Charm
 
 ## rexSucceedBy · 02002 Rex Murphy (33)
+title: Investigation Succeed By Card Usage
+why: His ability rewards succeeding an investigation by 2 or more: Succeed By cards an investigation can use, on an investigation or general. Not ones only on a Fight, Evade or Parley (Switchblade), nor skills without an intellect or wild icon (Overpower).
+ability: [reaction] After you succeed at a skill test by 2 or more while investigating: Discover 1 clue at your location. / [elder_sign] effect: +2. You may instead choose to automatically fail this skill test to draw 3 cards.
+parallel ability: [reaction] When you would either place 1 of your clues on your location, or add 2 [curse] tokens to the chaos bag: Do the other instead. (This can still satisfy the cost of an ability.) / [elder_sign] effect: +2 for each [curse] token revealed during this test. Draw 1 card for each [curse] token revealed during this test.
+rule: ia = "02002" & ct == "c-succeed-by" & (ct == "action-bold-investigate" | ct !?? ["action-bold-fight", "action-bold-evade", "action-bold-parley", "skill-test-condition-successful-during-an-attack", "skill-test-condition-successful-during-an-evade", "timing-after-evade-enemy", "damage-plus", "test-initiate-agility", "test-initiate-combat", "test-initiate-intellect", "test-initiate-willpower"]) & (t !== "skill" | int >= 1 | wd >= 1)
 01553 Opportunist
 01573 Scavenging
 02150 Deduction
@@ -6921,6 +7213,11 @@
 60411 Crystal Pendulum
 
 ## jennyBigMoney · 02003 Jenny Barnes (8)
+title: Big Money Card Usage
+why: Her elder sign counts her resources: cards that want a big resource pool or grow it (Well Connected, Easy Street, The Black Fan).
+ability: You collect 1 additional resource during each upkeep phase. / [elder_sign] effect: +1 for each resource you have.
+parallel ability: [reaction] After your turn begins: Play a [[Talent]] asset, reducing its cost by 1. / [fast] Discard a [[Talent]] asset you control: Gain resources equal to that asset's printed cost. (Limit 5 resources per round.) / [elder_sign] effect: +0. If you succeed, gain 3 resources.
+rule: ia = "02003" & ct == "c-big-money"
 03151 Dario El-Amin
 05028 Well Connected
 05029 Money Talks
@@ -6931,6 +7228,11 @@
 60369 Easy Street
 
 ## jennyBigSpending · 02003 Jenny Barnes (33)
+title: Big Spending Card Usage
+why: Her money is for spending: an ability or a commit spending 3 or more resources at once or as many as you choose (Lola Santiago's X, Dalkura's 1-5, "Watch this!"), a stat pumped with them (Streetwise), or an event costing 5 or more. Not 2 at a time (Luke Robinson, Lucky Dice), nor an expensive asset, nor evidence spent from a card.
+ability: You collect 1 additional resource during each upkeep phase. / [elder_sign] effect: +1 for each resource you have.
+parallel ability: [reaction] After your turn begins: Play a [[Talent]] asset, reducing its cost by 1. / [fast] Discard a [[Talent]] asset you control: Gain resources equal to that asset's printed cost. (Limit 5 resources per round.) / [elder_sign] effect: +0. If you succeed, gain 3 resources.
+rule: ia = "02003" & (ct ?? ["cost-free-spend-resource{source:!card,value:>=3}", "cost-free-spend-resource{source:!card,value:dynamic}", "cost-reaction-spend-resource{source:!card,value:>=3}", "cost-reaction-spend-resource{source:!card,value:dynamic}", "cost-action-spend-resource{source:!card,value:>=3}", "cost-action-spend-resource{source:!card,value:dynamic}", "cost-commit-spend-resource{source:!card,value:>=3}", "cost-commit-spend-resource{source:!card,value:dynamic}"] | (ct == "stats-mod-pump-resource" & ct !== "cost-alternate-payment") | (t == "event" & co >= 5))
 01517 Physical Training
 01524 Dynamite Blast
 01534 Hyperawareness
@@ -6966,6 +7268,11 @@
 60511 Scrapper
 
 ## jimFindsSkull · 02004 Jim Culver (35)
+title: Token Manipulation Card Usage
+why: A skull is 0 for him and his elder sign can be one, so cards that make a skull turn up more often: reveal more or another, choose, predict, seal other tokens away (Olive McBride, Premonition, Nkosi Mabati), or treat a token as a skull (Curse of Aeons). Not ones that only cancel or ignore a token.
+ability: Treat the modifier on [skull] tokens you reveal as "0." / Anytime you reveal a [elder_sign] token, you may choose to instead treat it as a [skull] token. / [elder_sign] effect: +1.
+parallel ability: [reaction] After you reveal 1 or more [skull] or [curse] tokens during a skill test you are performing: Replenish 1 charge on an asset you control. (Limit once per round.) / [elder_sign] effect: +2. You may treat this token as if it were a [skull] or [curse] token instead.
+rule: ia = "02004" & (ct ?? ["chaos-reveal-more", "chaos-reveal-another-instead", "chaos-reveal-sealed-instead", "chaos-resolve-choose", "chaos-predict", "chaos-seal-revealed", "chaos-seal-token-any", "chaos-seal-token-auto-fail", "chaos-seal-token-cultist", "chaos-seal-token-tablet", "chaos-seal-token-elder-thing"] | ct == "chaos-resolve-additional{token:!skull}" | ct == "chaos-treat-token-as{to:skull}")
 01571 Grotesque Statue
 04030 The Chthonian Stone
 04031 Protective Incantation
@@ -7003,6 +7310,11 @@
 60458 Sacrificial Doll
 
 ## jimSkullPayoff · 02004 Jim Culver (18)
+title: Skull Payoff Card Usage
+why: Aiming for skulls, cards with a bonus when a skull is revealed, alone or among the other symbols (Song of the Dead, Ritual Candles). Not bless- or curse-only payoffs.
+ability: Treat the modifier on [skull] tokens you reveal as "0." / Anytime you reveal a [elder_sign] token, you may choose to instead treat it as a [skull] token. / [elder_sign] effect: +1.
+parallel ability: [reaction] After you reveal 1 or more [skull] or [curse] tokens during a skill test you are performing: Replenish 1 charge on an asset you control. (Limit once per round.) / [elder_sign] effect: +2. You may treat this token as if it were a [skull] or [curse] token instead.
+rule: ia = "02004" & ct == "chaos-symbol-payoff" & ct == "chaos-reveal-token-skull"
 02029 Ritual Candles
 02112 Song of the Dead
 02153 Hypnotic Gaze
@@ -7023,6 +7335,11 @@
 60474 Dread Curse of Azathoth
 
 ## peteExhaustingAssets · 02005 "Ashcan" Pete (176)
+title: Self-Exhausting Asset Usage
+why: His ability readies an asset: assets with an ability that exhausts them, so readying gives another use. Duke is his signature and stays out like every signature.
+ability: You begin the game with Duke in play. / [fast] Discard a card from your hand: Ready an asset you control. (Limit once per round.) / [elder_sign] effect: +2. Ready Duke.
+parallel ability: You begin the game with Pete's Guitar in play. / [reaction] When a card you own that is attached to a scenario card would be discarded: Add it to your hand instead. (Limit once per round.) / [elder_sign] effect: +1. Choose a card you own attached to a scenario card. You may return the chosen card to your hand.
+rule: ia = "02005" & t == "asset" & ct == "c-exhausts"
 01531 Old Book of Lore
 01545 Burglary
 01546 Pickpocketing
@@ -7201,6 +7518,10 @@
 73059 Aziza Steer
 
 ## agnesHorrorTaking · 01004 Agnes Baker (25)
+title: Horror Taking Card Usage
+why: Her ability answers horror placed on her: cards that make you take horror, as a cost or on a chaos token.
+parallel ability: As an additional cost to play a [[Spell]] event, you may take 1 damage. If you do, reduce the cost to play that event by 2, and you may shuffle that event back into your deck instead of discarding it. / [elder_sign] effect: +1. You may heal 1 damage.
+rule: ia = "01004" & ct == "c-self-harm-horror"
 01558 Forbidden Knowledge
 01560 Shrivelling
 01565 Ward of Protection
@@ -7228,6 +7549,10 @@
 60509 Mysterious Raven
 
 ## markHealth · 03001 Mark Harrigan (42)
+title: 2 or More Health Card Usage
+why: Damage placed on his assets feeds his ability: assets with 2 or more health to take it.
+ability: You begin the game with Sophie <i>(In Loving Memory)</i> in play. / [reaction] After damage is placed on a card you control: Draw 1 card. (Limit once per phase.) / [elder_sign] effect: +1 for each damage on Mark Harrigan.
+rule: ia = "03001" & hp >= 2
 01518 Beat Cop
 01521 Guard Dog
 01528 Beat Cop
@@ -7272,6 +7597,10 @@
 73059 Aziza Steer
 
 ## minhWildIcons · 03002 Minh Thi Phan (120)
+title: Wild Icon Card Usage
+why: Cards with a wild icon, for her ability on committed cards.
+ability: [reaction] After an investigator at your location commits a card to a skill test: That card gains a [wild] icon until the end of the test. (Limit once for each investigator per round.) / [elder_sign] effect: +1. You may choose a skill card committed to this skill test to return to its owner's hand after this test ends.
+rule: ia = "03002" & wd >= 1
 01542 Encyclopedia
 01575 Rabbit's Foot
 01578 Cunning Distraction
@@ -7394,6 +7723,10 @@
 60577 Respite
 
 ## akachiCharges · 03004 Akachi Onyele (89)
+title: Uses (Charges) Card Usage
+why: Her ability adds a charge to an asset entering play with charges: assets that start with charges.
+ability: Your assets with "uses (charges)" enter play with 1 additional charge on them. / [elder_sign] effect: +1. Add 1 charge to an asset with "uses (charges)" you control.
+rule: ia = "03004" & ct == "uses-starting-charge"
 01560 Shrivelling
 01561 Scrying
 01571 Grotesque Statue
@@ -7485,6 +7818,10 @@
 60482 Shadowmeld
 
 ## yorickExpendableAssets · 03005 William Yorick (90)
+title: Expendable Asset Usage
+why: He plays an asset from his discard pile after defeating an enemy, so assets worth losing and playing again: a non-ally with health or sanity that can be defeated, or any asset, ally too, whose uses playing it again renews (Canteen, Venturer). Not uses that refill themselves each round (Prophetic).
+ability: [reaction] After you defeat an enemy: Play an asset from your discard pile <i>(paying its cost)</i>. (Limit once per round.) / [elder_sign] effect: +2. If this test is successful, return 1 card from your discard pile to your hand.
+rule: ia = "03005" & t == "asset" & ((tr !== "ally" & (hp >= 1 | sa >= 1)) | (ct == "c-uses" & ct !== "uses-replenish{conditional:false}"))
 01516 .45 Automatic
 01519 First Aid
 01572 Leather Coat
@@ -7577,6 +7914,10 @@
 60575 Winchester Model 52
 
 ## yorickSelfDiscardingAssets · 03005 William Yorick (49)
+title: Self-Discarding Asset Usage
+why: Assets that put themselves in his discard pile to play again: when their uses run out (Schoffner's Catalogue, Hunter's Instinct), for their ability (Beat Cop), or after their effect.
+ability: [reaction] After you defeat an enemy: Play an asset from your discard pile <i>(paying its cost)</i>. (Limit once per round.) / [elder_sign] effect: +2. If this test is successful, return 1 card from your discard pile to your hand.
+rule: ia = "03005" & t == "asset" & ct ?? ["c-discard-self", "discard-from-play-self", "discard-from-play-self-no-uses"]
 01518 Beat Cop
 01519 First Aid
 01527 Police Badge
@@ -7628,6 +7969,10 @@
 60575 Winchester Model 52
 
 ## allyUsage · 03005 William Yorick (46)
+title: Ally Asset Usage
+why: Allies, which these investigators build around.
+ability: [reaction] After you defeat an enemy: Play an asset from your discard pile <i>(paying its cost)</i>. (Limit once per round.) / [elder_sign] effect: +2. If this test is successful, return 1 card from your discard pile to your hand.
+rule: ia = "03005" & t == "asset" & tr == "ally"
 01518 Beat Cop
 01521 Guard Dog
 01528 Beat Cop
@@ -7676,6 +8021,10 @@
 73059 Aziza Steer
 
 ## allyUsage · 04001 Leo Anderson (51)
+title: Ally Asset Usage
+why: Allies, which these investigators build around.
+ability: [reaction] After your turn begins: Play an [[Ally]] asset, reducing its cost by 1. / [elder_sign] effect: +2. Search the top 3 cards of your deck for an [[Ally]] asset and draw it. Shuffle your deck.
+rule: ia = "04001" & t == "asset" & tr == "ally"
 01518 Beat Cop
 01521 Guard Dog
 01528 Beat Cop
@@ -7729,6 +8078,10 @@
 73059 Aziza Steer
 
 ## allyUsage · 09018 Charlie Kane (117)
+title: Ally Asset Usage
+why: Allies, which these investigators build around.
+ability: You have 3 additional ally slots. / [fast] During a skill test you are performing, exhaust an [[Ally]] asset you control: For this test, you get +1 skill value, plus an additional +1 for each skill icon that [[Ally]] asset has that matches this test's type. / [elder_sign] effect: +3. Ready an [[Ally]] asset at your location.
+rule: ia = "09018" & t == "asset" & tr == "ally"
 01518 Beat Cop
 01521 Guard Dog
 01528 Beat Cop
@@ -7848,6 +8201,10 @@
 73059 Aziza Steer
 
 ## leoValueAllies · 04001 Leo Anderson (8)
+title: Value Ally Usage
+why: He plays an Ally each turn for 1 less: allies whose health and sanity together are at least twice their printed cost (Guard Dog's 6 for 3), a missing one counting 0.
+ability: [reaction] After your turn begins: Play an [[Ally]] asset, reducing its cost by 1. / [elder_sign] effect: +2. Search the top 3 cards of your deck for an [[Ally]] asset and draw it. Shuffle your deck.
+rule: ia = "04001" & t == "asset" & tr == "ally" & co >= 0 & (hp + sa >= co * 2 | hp = null & sa >= co * 2 | sa = null & hp >= co * 2)
 02027 Hired Muscle
 02310 The Red-Gloved Man
 04025 Treasure Hunter
@@ -7858,6 +8215,10 @@
 73059 Aziza Steer
 
 ## leoAllySupport · 04001 Leo Anderson (11)
+title: Ally Support Card Usage
+why: Cards that support allies: more ally slots, or putting and swapping allies into play (Hit and Run, Calling in Favors, Charisma).
+ability: [reaction] After your turn begins: Play an [[Ally]] asset, reducing its cost by 1. / [elder_sign] effect: +2. Search the top 3 cards of your deck for an [[Ally]] asset and draw it. Shuffle your deck.
+rule: ia = "04001" & ct == "c-ally-support"
 01694 Charisma
 02018 Teamwork
 03158 Calling in Favors
@@ -7871,6 +8232,10 @@
 54001 The Star • XVII
 
 ## ursulaInvestigate · 04002 Ursula Downs (41)
+title: Investigate Action Card Usage
+why: She investigates after moving: cards with a bold Investigate.
+ability: [reaction] After you move to a location: Take an investigate action. (Limit once per round.) / [elder_sign] effect: +1. After this test ends, you may move to a connecting location.
+rule: ia = "04002" & text ?? ["<b>investigate", "/investigate"]
 01587 Flashlight
 01685 Seeking Answers
 02023 Seeking Answers
@@ -7914,6 +8279,11 @@
 60282 Commune with the Cosmos
 
 ## mateoElderSign · 04004 Father Mateo (5)
+title: Elder Sign Forcing Card Usage in Regular Front Decks
+why: His regular front turns an auto-fail into an elder sign, and his elder sign succeeds: cards that make an elder sign, treating a token as one or resolving its effect (Seal of the Elder Sign, Eucatastrophe, Miracle Wish through its bonded Evanescent Ascension). Not ones that seal it away (Crystalline Elder Sign).
+ability: [reaction] When an investigator reveals an [auto_fail] chaos token: Cancel that token and treat it as an [elder_sign] token, instead. (Limit once per game.) / [elder_sign] effect: You automatically succeed. After this test ends, either (choose one): / - Draw 1 card and gain 1 resource. / - If it is your turn, you may take an additional action this turn.
+parallel ability: [fast] During your turn: Seal a [bless] token on an investigator at your location with no [bless] token sealed on them. (Limit once per round.) / [reaction] When an investigator would reveal a chaos token: Resolve the [bless] token sealed on them instead. Release that token. / [elder_sign] effect: +1. Resolve Father Mateo's [fast] ability, ignoring its limit.
+rule: (ia = "04004" | ia = "90081") & (ct == "chaos-treat-token-as{to:elder-sign}" | ct == "chaos-resolve-additional{token:elder-sign}" | (ct == "chaos-seal-token-elder-sign" & ct == "chaos-reveal-sealed-instead"))
 01692 Eucatastrophe
 03312 Seal of the Elder Sign
 07190 Blessing of Isis
@@ -7921,6 +8291,11 @@
 10133 Broken Diadem
 
 ## mateoTokenManipulation · 04004 Father Mateo (30)
+title: Token Manipulation Card Usage in Regular Front Decks
+why: Beside the forcing ones, cards that make an elder sign turn up more often: reveal more or another, choose, predict, or seal other tokens away (Olive McBride, Grotesque Statue).
+ability: [reaction] When an investigator reveals an [auto_fail] chaos token: Cancel that token and treat it as an [elder_sign] token, instead. (Limit once per game.) / [elder_sign] effect: You automatically succeed. After this test ends, either (choose one): / - Draw 1 card and gain 1 resource. / - If it is your turn, you may take an additional action this turn.
+parallel ability: [fast] During your turn: Seal a [bless] token on an investigator at your location with no [bless] token sealed on them. (Limit once per round.) / [reaction] When an investigator would reveal a chaos token: Resolve the [bless] token sealed on them instead. Release that token. / [elder_sign] effect: +1. Resolve Father Mateo's [fast] ability, ignoring its limit.
+rule: (ia = "04004" | ia = "90081") & (ct ?? ["chaos-reveal-more", "chaos-reveal-another-instead", "chaos-reveal-sealed-instead", "chaos-resolve-choose", "chaos-predict", "chaos-seal-revealed", "chaos-seal-token-any", "chaos-seal-token-auto-fail", "chaos-seal-token-skull", "chaos-seal-token-cultist", "chaos-seal-token-tablet", "chaos-seal-token-elder-thing"] | ct == "chaos-resolve-additional{token:!elder-sign}")
 01571 Grotesque Statue
 04030 The Chthonian Stone
 04031 Protective Incantation
@@ -7953,6 +8328,11 @@
 60458 Sacrificial Doll
 
 ## mateoBless · 04004 Father Mateo (45)
+title: Bless Token Card Usage in Parallel Front Decks
+why: His parallel front seals and resolves bless tokens: bless token cards either back can take.
+ability: [reaction] When an investigator reveals an [auto_fail] chaos token: Cancel that token and treat it as an [elder_sign] token, instead. (Limit once per game.) / [elder_sign] effect: You automatically succeed. After this test ends, either (choose one): / - Draw 1 card and gain 1 resource. / - If it is your turn, you may take an additional action this turn.
+parallel ability: [fast] During your turn: Seal a [bless] token on an investigator at your location with no [bless] token sealed on them. (Limit once per round.) / [reaction] When an investigator would reveal a chaos token: Resolve the [bless] token sealed on them instead. Release that token. / [elder_sign] effect: +1. Resolve Father Mateo's [fast] ability, ignoring its limit.
+rule: (ia = "04004" | ia = "90081") & ct == "c-bless"
 07017 Book of Psalms
 07018 Blessed Blade
 07019 Rite of Sanctification
@@ -8000,6 +8380,10 @@
 10133 Broken Diadem
 
 ## calvinToughAssets · 04005 Calvin Wright (39)
+title: Health / Sanity Asset Usage
+why: He grows stronger with each damage and horror on him, so he stays near defeat: assets, allies too, with 2 or more health or sanity to take hits for him.
+ability: You get +1 [willpower] and +1 [intellect] for each horror on you. / You get +1 [combat] and +1 [agility] for each damage on you. / [elder_sign] effect: +0. You may either heal 1 damage or horror, or take 1 direct damage or direct horror.
+rule: ia = "04005" & t == "asset" & (hp >= 2 | sa >= 2)
 01572 Leather Coat
 01582 Aquinnah
 01594 Bulletproof Vest
@@ -8041,6 +8425,10 @@
 73059 Aziza Steer
 
 ## calvinDefeatPrevention · 04005 Calvin Wright (11)
+title: Defeat Prevention Card Usage
+why: Near defeat, what keeps him alive: stopping an attack or cancelling damage or horror (Perseverance). Not healing, which undoes his plan, nor tanking, which brings attacks onto him even when it cancels some ("Get behind me!").
+ability: You get +1 [willpower] and +1 [intellect] for each horror on you. / You get +1 [combat] and +1 [agility] for each damage on you. / [elder_sign] effect: +0. You may either heal 1 damage or horror, or take 1 direct damage or direct horror.
+rule: ia = "04005" & ct ?? ["c-attack-mitigation", "cancel-damage", "cancel-horror"] & ct !== "c-protector-tank"
 01582 Aquinnah
 01691 Aquinnah
 03157 Devil's Luck
@@ -8054,6 +8442,10 @@
 12026 Counterattack
 
 ## calvinSelfHarm · 04005 Calvin Wright (14)
+title: Self Damage / Horror Card Usage
+why: Cards that hurt him on purpose, as a cost or on a chaos token, to get near defeat sooner.
+ability: You get +1 [willpower] and +1 [intellect] for each horror on you. / You get +1 [combat] and +1 [agility] for each damage on you. / [elder_sign] effect: +0. You may either heal 1 damage or horror, or take 1 direct damage or direct horror.
+rule: ia = "04005" & ct ?? ["c-self-harm-damage", "c-self-harm-horror"]
 01565 Ward of Protection
 02116 Smoking Pipe
 02117 Painkillers
@@ -8070,6 +8462,10 @@
 60509 Mysterious Raven
 
 ## calvinNearDeath · 04005 Calvin Wright (9)
+title: Near Death Payoff Card Usage
+why: Cards better the more hurt you are: little health or sanity left (Desperate Search, Sacrificial Doll), or scaling with the damage or horror on you (Fight or Flight).
+ability: You get +1 [willpower] and +1 [intellect] for each horror on you. / You get +1 [combat] and +1 [agility] for each damage on you. / [elder_sign] effect: +0. You may either heal 1 damage or horror, or take 1 direct damage or direct horror.
+rule: ia = "04005" & ct == "c-near-death"
 03116 Say Your Prayers
 03117 Desperate Search
 03118 Reckless Assault
@@ -8081,6 +8477,10 @@
 60572 Rough
 
 ## tankingCards · 04005 Calvin Wright (7)
+title: Tanking Card Usage
+why: Taking the others' attacks and damage: it hurts Calvin sooner, and brings Daniela the attacks her abilities answer.
+ability: You get +1 [willpower] and +1 [intellect] for each horror on you. / You get +1 [combat] and +1 [agility] for each damage on you. / [elder_sign] effect: +0. You may either heal 1 damage or horror, or take 1 direct damage or direct horror.
+rule: ia = "04005" & ct == "c-protector-tank"
 03022 "Let me handle this!"
 03106 Heroic Rescue
 06020 Solemn Vow
@@ -8090,6 +8490,10 @@
 60473 Retribution
 
 ## tankingCards · 08001 Daniela Reyes (12)
+title: Tanking Card Usage
+why: Taking the others' attacks and damage: it hurts Calvin sooner, and brings Daniela the attacks her abilities answer.
+ability: [reaction] After an enemy attacks you (except an attack of opportunity you provoked), even if that attack was canceled: Either deal 1 damage to that enemy, or automatically evade it. / [elder_sign] effect: +1. If you were attacked by an enemy this round, you automatically succeed, instead.
+rule: ia = "08001" & ct == "c-protector-tank"
 03021 True Grit
 03022 "Let me handle this!"
 03106 Heroic Rescue
@@ -8104,6 +8508,10 @@
 60157 Rookie Cop
 
 ## tankingCards · 12001 Daniela Reyes (21)
+title: Tanking Card Usage
+why: Taking the others' attacks and damage: it hurts Calvin sooner, and brings Daniela the attacks her abilities answer.
+ability: [reaction] After an enemy attacks an investigator at your location: Fight that enemy <i>(using either a basic fight action or a </i><b>Fight</b><i> ability on a card)</i>. (Limit once per round.) / [elder_sign] effect: +1. Deal 1 damage to an enemy at your location.
+rule: ia = "12001" & ct == "c-protector-tank"
 02106 Brother Xavier
 03021 True Grit
 03022 "Let me handle this!"
@@ -8127,6 +8535,10 @@
 60177 Detective Sherman
 
 ## movementCards · 04002 Ursula Downs (31)
+title: Movement Card Usage
+why: Their abilities answer moving: cards that move you or another investigator, give a Move, or connect locations (Shortcut, Pathfinder).
+ability: [reaction] After you move to a location: Take an investigate action. (Limit once per round.) / [elder_sign] effect: +1. After this test ends, you may move to a connecting location.
+rule: ia = "04002" & ct == "c-mobility"
 02022 Shortcut
 02108 Pathfinder
 03232 Shortcut
@@ -8160,6 +8572,11 @@
 60230 Forbidden Tome
 
 ## movementCards · 08007 Monterey Jack (39)
+title: Movement Card Usage
+why: Their abilities answer moving: cards that move you or another investigator, give a Move, or connect locations (Shortcut, Pathfinder).
+ability: [reaction] At the end of your turn, if you started this round 1 location away from your current location: Either gain 1 resource or draw 1 card (if you started this round 2 or more locations away, do both instead). / [elder_sign] effect: +1. If you started this round 1 or more locations away from your current location, gain 1 resource or draw 1 card.
+parallel ability: [reaction] After you discover the last clue at your location: Search the top X cards of your deck for a [[Charm]] or [[Relic]] asset and play it, reducing its cost by X. X is the printed shroud of your location. Shuffle your deck. (Limit once per round.) / [elder_sign] effect: +1. Gain 1 resource for each [[Charm]] asset and each [[Relic]] asset you control.
+rule: ia = "08007" & ct == "c-mobility"
 01550 Elusive
 02022 Shortcut
 02025 Think on Your Feet
@@ -8201,6 +8618,10 @@
 60364 Clean Sweep
 
 ## healsHorror · 05001 Carolyn Fern (70)
+title: Heals Horror Card Usage
+why: Their abilities answer healing horror: cards that heal horror.
+ability: [reaction] After one of your card effects heals horror from an investigator or [[Ally]] asset: The healed card's controller gains 1 resource. / [elder_sign] effect: +1. You may heal 1 horror from an investigator or [[Ally]] asset at your location.
+rule: ia = "05001" & ct ?? ["heal-horror-you", "heal-horror-investigator", "heal-horror-ally", "heal-horror-self"]
 01519 First Aid
 01567 Fearless
 01683 First Aid
@@ -8273,6 +8694,10 @@
 60573 Canteen
 
 ## healsHorror · 60251 Carolyn Fern (26)
+title: Heals Horror Card Usage
+why: Their abilities answer healing horror: cards that heal horror.
+ability: [reaction] After you heal 1 or more horror from an investigator or [[Ally]] asset: Discover 1 clue at your location. (Limit once per round.) / [elder_sign] effect: +1. Heal 1 horror from an investigator at your location.
+rule: ia = "60251" & ct ?? ["heal-horror-you", "heal-horror-investigator", "heal-horror-ally", "heal-horror-self"]
 02116 Smoking Pipe
 02273 Moment of Respite
 03191 Logical Reasoning
@@ -8301,18 +8726,34 @@
 60278 Psychoanalysis
 
 ## healHorrorPayoff · 05001 Carolyn Fern (2)
+title: Horror Healing Payoff Card Usage
+why: Cards that reward healing horror rather than doing it (Soul Sanctification, Private Practice).
+ability: [reaction] After one of your card effects heals horror from an investigator or [[Ally]] asset: The healed card's controller gains 1 resource. / [elder_sign] effect: +1. You may heal 1 horror from an investigator or [[Ally]] asset at your location.
+rule: ia = "05001" & ct == "timing-after-heal-horror"
 09123 Soul Sanctification
 60257 Private Practice
 
 ## healHorrorPayoff · 60251 Carolyn Fern (2)
+title: Horror Healing Payoff Card Usage
+why: Cards that reward healing horror rather than doing it (Soul Sanctification, Private Practice).
+ability: [reaction] After you heal 1 or more horror from an investigator or [[Ally]] asset: Discover 1 clue at your location. (Limit once per round.) / [elder_sign] effect: +1. Heal 1 horror from an investigator at your location.
+rule: ia = "60251" & ct == "timing-after-heal-horror"
 09123 Soul Sanctification
 60257 Private Practice
 
 ## healDamagePayoff · 09004 Vincent Lee (2)
+title: Damage Healing Payoff Card Usage
+why: His ability answers healing damage: cards that reward healing damage rather than doing it (Surgical Kit, Soul Sanctification).
+ability: [reaction] After one of your card effects heals damage from an investigator or an investigator's [[Ally]] asset: Add one of your set-aside On the Mend skills to that investigator's hand. / [elder_sign] effect: +1. You may heal 1 damage from an investigator or [[Ally]] asset at your location.
+rule: ia = "09004" & ct == "timing-after-heal-damage"
 09056 Surgical Kit
 09123 Soul Sanctification
 
 ## joeInsightEvents · 05002 Joe Diamond (86)
+title: Insight Event Usage
+why: His hunch deck is of Insight events.
+ability: <b>Forced</b> - When the investigation phase begins: Reveal the top card of your hunch deck. Until the end of the phase, you may play that card as if it were in your hand, at -2 cost. If it is still revealed at the end of the phase, shuffle it back into your hunch deck. / [elder_sign] effect: +1. You may move an [[Insight]] event from your discard pile to the bottom of your hunch deck.
+rule: ia = "05002" & t == "event" & tr == "insight"
 01522 Evidence!
 01536 Mind over Matter
 01537 Working a Hunch
@@ -8401,6 +8842,10 @@
 60278 Psychoanalysis
 
 ## mandyDeckSearch · 06002 Mandy Thompson (29)
+title: Deck Search Card Usage
+why: Her ability rewards searching your deck: cards that search it.
+ability: [reaction] When an investigator at your location would search their deck or the encounter deck: They may either search 3 additional cards or resolve 1 additional target of the search. (Limit once per round.) / [elder_sign] effect: +0. Search the top 3 cards of your deck for a card and either draw it or commit it to this test, if able. Shuffle your deck.
+rule: ia = "06002" & ct == "c-deck-search"
 01531 Old Book of Lore
 01532 Research Librarian
 01686 Old Book of Lore
@@ -8432,6 +8877,10 @@
 60268 Establish Motive
 
 ## mandyEncounterDeckSearch · 06002 Mandy Thompson (5)
+title: Encounter Deck Search Card Usage
+why: Cards that search the encounter deck, beside the ones that search yours.
+ability: [reaction] When an investigator at your location would search their deck or the encounter deck: They may either search 3 additional cards or resolve 1 additional target of the search. (Limit once per round.) / [elder_sign] effect: +0. Search the top 3 cards of your deck for a card and either draw it or commit it to this test, if able. Shuffle your deck.
+rule: ia = "06002" & ct == "deck-search-encounter"
 06158 Otherworld Codex
 09068 Kicking the Hornet's Nest
 11053 "Where's the party?"
@@ -8439,6 +8888,10 @@
 60567 Stalk Prey
 
 ## tommySoakAssets · 06001 Tommy Muldoon (86)
+title: Health / Sanity Asset Usage
+why: His ability pays off an asset defeated while soaking: assets with health or sanity.
+ability: [reaction] When an asset you control is defeated: Gain X resources, where X is the total amount of damage and horror on that asset. Shuffle that asset into your deck. / [elder_sign] effect: +2. You may move up to 2 damage and/or horror from Tommy Muldoon to an asset you control, or vice versa.
+rule: ia = "06001" & t == "asset" & (hp >= 1 | sa >= 1)
 01518 Beat Cop
 01521 Guard Dog
 01528 Beat Cop
@@ -8527,6 +8980,10 @@
 73059 Aziza Steer
 
 ## kateScienceAssets · 10004 Kate Winthrop (32)
+title: Science Asset Usage
+why: Science assets, which her ability rewards.
+ability: You begin the game with Flux Stabilizer <i>(Inactive)</i> side faceup. / [fast]: Move 1 clue from Kate Winthrop to a [[Science]] or [[Tool]] asset you control with no clues on it. / <b>Forced</b> - When an asset you control with a clue on it leaves play: Place its clue on your location. / [elder_sign] effect: +0. You may move 1 clue from an asset you control back to Kate Winthrop.
+rule: ia = "10004" & t == "asset" & tr == "science"
 01519 First Aid
 01683 First Aid
 02020 Laboratory Assistant
@@ -8561,6 +9018,10 @@
 60276 Autopsy Report
 
 ## toolAssetUsage · 05002 Joe Diamond (25)
+title: Tool Asset Usage
+why: Tool assets, which their deckbuilding and abilities lean on.
+ability: <b>Forced</b> - When the investigation phase begins: Reveal the top card of your hunch deck. Until the end of the phase, you may play that card as if it were in your hand, at -2 cost. If it is still revealed at the end of the phase, shuffle it back into your hunch deck. / [elder_sign] effect: +1. You may move an [[Insight]] event from your discard pile to the bottom of your hunch deck.
+rule: ia = "05002" & t == "asset" & tr == "tool"
 01530 Magnifying Glass
 01540 Magnifying Glass
 01587 Flashlight
@@ -8588,6 +9049,10 @@
 60272 Typewriter
 
 ## toolAssetUsage · 10004 Kate Winthrop (21)
+title: Tool Asset Usage
+why: Tool assets, which their deckbuilding and abilities lean on.
+ability: You begin the game with Flux Stabilizer <i>(Inactive)</i> side faceup. / [fast]: Move 1 clue from Kate Winthrop to a [[Science]] or [[Tool]] asset you control with no clues on it. / <b>Forced</b> - When an asset you control with a clue on it leaves play: Place its clue on your location. / [elder_sign] effect: +0. You may move 1 clue from an asset you control back to Kate Winthrop.
+rule: ia = "10004" & t == "asset" & tr == "tool"
 01530 Magnifying Glass
 01540 Magnifying Glass
 01587 Flashlight
@@ -8611,6 +9076,10 @@
 60272 Typewriter
 
 ## evadeActionUsage · 04003 Finn Edwards (27)
+title: Evade Action Card Usage
+why: Their abilities answer evading: cards with a bold Evade.
+ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +1 for each exhausted enemy in play. If you succeed by 2 or more, you may discover 1 clue at your location.
+rule: ia = "04003" & text ?? ["<b>evade", "/evade"]
 01578 Cunning Distraction
 02034 Bait and Switch
 03028 Stealth
@@ -8640,6 +9109,10 @@
 60564 Guerrilla Tactics
 
 ## evadeActionUsage · 05005 Rita Young (25)
+title: Evade Action Card Usage
+why: Their abilities answer evading: cards with a bold Evade.
+ability: [reaction] After you evade an enemy: Either deal 1 damage to that enemy, or move to a connecting location. (Limit once per round.) / [elder_sign] effect: +2. Until the end of the round, ignore the limit on the above [reaction] ability.
+rule: ia = "05005" & text ?? ["<b>evade", "/evade"]
 01578 Cunning Distraction
 02034 Bait and Switch
 02114 Fire Extinguisher
@@ -8667,6 +9140,10 @@
 60576 Guerrilla Tactics
 
 ## evadePayoffUsage · 04003 Finn Edwards (13)
+title: Evade Payoff Card Usage
+why: Cards that reward evading an enemy (Pickpocketing, Sticky Fingers).
+ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +1 for each exhausted enemy in play. If you succeed by 2 or more, you may discover 1 clue at your location.
+rule: ia = "04003" & ct == "timing-after-evade-enemy"
 01546 Pickpocketing
 03195 Pickpocketing
 05160 Belly of the Beast
@@ -8682,6 +9159,10 @@
 60382 Right Under Their Noses
 
 ## evadePayoffUsage · 05005 Rita Young (6)
+title: Evade Payoff Card Usage
+why: Cards that reward evading an enemy (Pickpocketing, Sticky Fingers).
+ability: [reaction] After you evade an enemy: Either deal 1 damage to that enemy, or move to a connecting location. (Limit once per round.) / [elder_sign] effect: +2. Until the end of the round, ignore the limit on the above [reaction] ability.
+rule: ia = "05005" & ct == "timing-after-evade-enemy"
 01583 Close Call
 05160 Belly of the Beast
 09067 "I'll take that!"
@@ -8690,12 +9171,20 @@
 60382 Right Under Their Noses
 
 ## prestonServices · 05003 Preston Fairmont (4)
+title: Service Card Usage
+why: Service assets, which his money pays for.
+ability: Anytime you gain 1 or more resources from a card effect, place them on Family Inheritance instead of in your resource pool. / [elder_sign] effect: +0. You may spend 2 resources to automatically succeed, instead.
+rule: ia = "05003" & tr == "service"
 05111 Intel Report
 05234 Decoy
 05277 Small Favor
 08049 Counterespionage
 
 ## bobItems · 08016 Bob Jenkins (128)
+title: Item Asset Usage
+why: Item assets, which his ability trades and plays.
+ability: At any time, an investigator at your location may reveal to you the [[Item]] assets in their hand. / You may take an additional action during your turn, which can only be used to play an [[Item]] asset from the hand of an investigator at your location, under their control. (Both investigators may spend resources to pay its cost). / [elder_sign] effect: +1 for each [[Item]] asset you control.
+rule: ia = "08016" & t == "asset" & tr == "item"
 01544 Switchblade
 01547 .41 Derringer
 01572 Leather Coat
@@ -8826,6 +9315,10 @@
 60559 Pocketknife
 
 ## aminaAssets · 09011 Amina Zidane (104)
+title: 3 or More Cost Asset Usage
+why: Assets costing 3 or more, which her ability pays for.
+ability: [reaction] When you play an asset: Reduce its resource cost by 3. It enters play with 1 doom on it. (Limit once per round.) / [elder_sign] effect: +2. You may move all doom from a card at your location to another card at your location.
+rule: ia = "09011" & t == "asset" & co >= 3
 01560 Shrivelling
 01570 Book of Shadows
 01689 Rite of Seeking
@@ -8932,6 +9425,10 @@
 73059 Aziza Steer
 
 ## doomPlay · 05006 Marie Lambeau (24)
+title: Doom Play Card Usage
+why: Their abilities want doom in play: cards that place doom or play with it.
+ability: While you have 1 or more doom among cards you control, you may take an additional action during your turn, which can only be used to play [[Spell]] cards or activate [[Spell]] [action] abilities. / [elder_sign] effect: +1. You may add 1 doom to or remove 1 doom from a card you control.
+rule: ia = "05006" & ct == "c-doom-play"
 01563 Arcane Initiate
 02191 Blood Pact
 02232 Alyssa Graham
@@ -8958,6 +9455,10 @@
 60474 Dread Curse of Azathoth
 
 ## doomPlay · 09011 Amina Zidane (27)
+title: Doom Play Card Usage
+why: Their abilities want doom in play: cards that place doom or play with it.
+ability: [reaction] When you play an asset: Reduce its resource cost by 3. It enters play with 1 doom on it. (Limit once per round.) / [elder_sign] effect: +2. You may move all doom from a card at your location to another card at your location.
+rule: ia = "09011" & ct == "c-doom-play"
 01563 Arcane Initiate
 02191 Blood Pact
 02232 Alyssa Graham
@@ -8987,6 +9488,10 @@
 60474 Dread Curse of Azathoth
 
 ## darrellEvidence · 09015 Darrell Simmons (7)
+title: Evidence Card Usage
+why: His Kodak and ability run on evidence: cards that hold evidence.
+ability: You begin the game with Darrell's Kodak in play. / [fast] During a skill test at your location, spend 1 evidence from an asset you control: Reduce the difficulty of this test by 2. (Limit once per test.) / [elder_sign] effect: +1. Place 1 evidence on an asset you control.
+rule: ia = "09015" & ct == "c-evidence"
 05154 Hawk-Eye Folding Camera
 09041 Empirical Hypothesis
 09043 Dissection Tools
@@ -8996,6 +9501,10 @@
 11038 Oculus Mortuum
 
 ## darrellShroudReduction · 09015 Darrell Simmons (13)
+title: Shroud Reduction Card Usage
+why: Cards that reduce a location's shroud, as his evidence does.
+ability: You begin the game with Darrell's Kodak in play. / [fast] During a skill test at your location, spend 1 evidence from an asset you control: Reduce the difficulty of this test by 2. (Limit once per test.) / [elder_sign] effect: +1. Place 1 evidence on an asset you control.
+rule: ia = "09015" & ct == "location-shroud-reduction"
 01587 Flashlight
 03036 Lantern
 04194 Otherworldly Compass
@@ -9011,6 +9520,10 @@
 60558 Old Compass
 
 ## darrellDifficultyReduction · 09015 Darrell Simmons (13)
+title: Difficulty Reduction Card Usage
+why: Cards that reduce a test's difficulty or an enemy's fight or evade value.
+ability: You begin the game with Darrell's Kodak in play. / [fast] During a skill test at your location, spend 1 evidence from an asset you control: Reduce the difficulty of this test by 2. (Limit once per test.) / [elder_sign] effect: +1. Place 1 evidence on an asset you control.
+rule: ia = "09015" & ct ?? ["test-difficulty-reduce", "enemy-value-fight-reduction", "enemy-value-evade-reduction"]
 02228 Expose Weakness
 02272 Fine Clothes
 03108 Anatomical Diagrams
@@ -9026,6 +9539,10 @@
 60530 Quick Learner
 
 ## dianaCancel · 05004 Diana Stanley (37)
+title: Effect Canceling Card Usage
+why: Her ability answers cancelling: cards that cancel an effect or a chaos token. Not permanents, since the card goes beneath her.
+ability: Diana Stanley gets +1 [willpower] for each card beneath her. / [reaction] After a card you own cancels or ignores a card effect or game effect, if there are fewer than 5 cards beneath Diana Stanley: Place that card facedown beneath her. Draw 1 card and gain 1 resource. (Limit once per phase.) / [elder_sign] effect: +2. You may choose a card beneath Diana Stanley and add it to your hand.
+rule: ia = "05004" & ct ?? ["c-cancel-effect", "cancel-chaos"] & perm = false
 01523 Dodge
 01565 Ward of Protection
 02153 Hypnotic Gaze
@@ -9065,6 +9582,10 @@
 60472 Blood Ward
 
 ## dianaIgnore · 05004 Diana Stanley (29)
+title: Effect Ignoring Card Usage
+why: Her ability answers ignoring too: cards that ignore an effect or a chaos token. Not permanents, since the card goes beneath her.
+ability: Diana Stanley gets +1 [willpower] for each card beneath her. / [reaction] After a card you own cancels or ignores a card effect or game effect, if there are fewer than 5 cards beneath Diana Stanley: Place that card facedown beneath her. Draw 1 card and gain 1 resource. (Limit once per phase.) / [elder_sign] effect: +2. You may choose a card beneath Diana Stanley and add it to your hand.
+rule: ia = "05004" & ct ?? ["c-ignore-effect", "c-ignore-token"] & perm = false
 01571 Grotesque Statue
 02190 Defiance
 03190 .45 Automatic
@@ -9096,6 +9617,10 @@
 60458 Sacrificial Doll
 
 ## gloriaEncounterDeckLook · 11014 Gloria Goldberg (8)
+title: Encounter Deck Look Card Usage
+why: Her ability looks at the encounter deck: cards that look at it.
+ability: You choose the investigator order during the mythos phase. / [reaction] When you look at 1 or more cards from the encounter deck: Look at 1 additional card and choose 1 non-[[Elite]] card among them. Either discard it, put it on top of the encounter deck, or place it facedown beneath Gloria Goldberg (max 3 cards beneath her). / [elder_sign] effect: +1. Look at the top card of the encounter deck.
+rule: ia = "11014" & ct == "deck-look-encounter"
 01561 Scrying
 01690 Scrying
 02232 Alyssa Graham
@@ -9106,6 +9631,10 @@
 60415 Parallel Fates
 
 ## nathanielFightEvents · 60101 Nathaniel Cho (17)
+title: Fight Event Usage
+why: His ability answers events: events with a bold Fight.
+ability: [reaction] When you deal damage to an enemy by an event or a fight ability on an event: Deal 1 additional damage. (Limit once per phase.) / [elder_sign] effect: +1. If this skill test is successful during an attack, return an event from your discard pile to your hand.
+rule: ia = "60101" & t == "event" & text ?? ["<b>fight", "/fight"]
 02300 Monster Slayer
 04266 Blood Eclipse
 07153 Radiant Smite
@@ -9125,6 +9654,10 @@
 60132 One-Two Punch
 
 ## nathanielDamageEvents · 60101 Nathaniel Cho (18)
+title: Automatic Damage Event Usage
+why: Events that deal damage without an attack of their own (automatic damage).
+ability: [reaction] When you deal damage to an enemy by an event or a fight ability on an event: Deal 1 additional damage. (Limit once per phase.) / [elder_sign] effect: +1. If this skill test is successful during an attack, return an event from your discard pile to your hand.
+rule: ia = "60101" & t == "event" & ct == "c-automatic-damage"
 01524 Dynamite Blast
 03106 Heroic Rescue
 03148 Ambush
@@ -9145,6 +9678,10 @@
 60130 Taunt
 
 ## harveyDraws · 60201 Harvey Walters (67)
+title: Investigator Deck Draw Card Usage
+why: His ability answers drawing: cards that draw.
+ability: [reaction] After an investigator at your location draws 1 or more cards from their deck during the investigation phase: That investigator draws 1 card. (Limit once per round.) / [elder_sign] effect: +1. Draw 1 card.
+rule: ia = "60201" & ct == "c-draw"
 01531 Old Book of Lore
 01543 Cryptic Research
 01589 Guts
@@ -9214,6 +9751,10 @@
 60278 Psychoanalysis
 
 ## luciusPrecision · 11004 Lucius Galloway (13)
+title: Precision Card Usage
+why: Cards that reward succeeding by an exact amount, or adjust the amount to reach it.
+ability: [reaction] After you successfully evade an enemy by 2 or more: Discover 1 clue at your location. (Limit once per round.) / [elder_sign] effect: +1 for each enemy at your location.
+rule: ia = "11004" & ct == "c-precision"
 03030 Daring Maneuver
 09050 Lab Coat
 10040 Chemistry Set
@@ -9229,6 +9770,10 @@
 60360 Extravagant Ring
 
 ## winifredSucceedBy · 60301 Winifred Habbamock (56)
+title: Succeed By Card Usage
+why: Cards that reward succeeding by an amount.
+ability: [free] If 2 different non-weakness cards you control are committed to this skill test: Draw 1 card. (Limit once per test.) / [elder_sign] effect: +1. After this test ends, for every 2 points you succeeded by, return a card you committed to this test to your hand.
+rule: ia = "60301" & ct == "c-succeed-by"
 01544 Switchblade
 01547 .41 Derringer
 01553 Opportunist
@@ -9287,6 +9832,10 @@
 60382 Right Under Their Noses
 
 ## jacquelineTokenReveal · 60401 Jacqueline Fine (23)
+title: Token Revealing Card Usage
+why: Her ability reveals more chaos tokens: cards that reveal tokens or choose among them.
+ability: [reaction] When an investigator at your location would reveal any number of chaos tokens: Reveal 2 additional tokens. Of the revealed tokens, choose and cancel 2 non-[auto_fail] tokens, or 1 [auto_fail] token. (Limit once per round.) / [elder_sign] effect: +1. If this effect is canceled or ignored, draw 1 card.
+rule: ia = "60401" & ct == "c-token-reveal"
 01571 Grotesque Statue
 02153 Hypnotic Gaze
 03034 Astral Travel
@@ -9312,6 +9861,10 @@
 60458 Sacrificial Doll
 
 ## stellaFailBenefit · 60501 Stella Clark (35)
+title: Fail Benefit Card Usage
+why: Her ability answers failing: cards that reward failing a test.
+ability: [reaction] After you fail a skill test: You may take an additional action during your turn this round. (Limit once per round.) / [elder_sign] effect: +1. You may instead choose to automatically fail this skill test to heal 1 damage and 1 horror.
+rule: ia = "60501" & ct == "c-fail-forward"
 01575 Rabbit's Foot
 01579 "Look what I found!"
 02113 Oops!
@@ -9349,6 +9902,10 @@
 60569 On the Brink
 
 ## marieSpellActions · 05006 Marie Lambeau (66)
+title: Action Ability Spell Card Usage
+why: Her doom gives an extra action for Spell abilities: Spell cards with an action ability.
+ability: While you have 1 or more doom among cards you control, you may take an additional action during your turn, which can only be used to play [[Spell]] cards or activate [[Spell]] [action] abilities. / [elder_sign] effect: +1. You may add 1 doom to or remove 1 doom from a card you control.
+rule: ia = "05006" & tr == "spell" & ct == "ability-action"
 01560 Shrivelling
 01561 Scrying
 01689 Rite of Seeking
@@ -9417,6 +9974,10 @@
 60482 Shadowmeld
 
 ## maryBless · 07001 Sister Mary (27)
+title: Bless Token Card Usage
+why: Her ability adds bless tokens: bless token cards.
+ability: During setup, add 2 [bless] tokens to the chaos bag. / [reaction] When the round ends: Add 1 [bless] token to the chaos bag. / [elder_sign] effect: +1. If you succeed, add 1 [bless] token to the chaos bag.
+rule: ia = "07001" & ct == "c-bless"
 07017 Book of Psalms
 07018 Blessed Blade
 07019 Rite of Sanctification
@@ -9446,6 +10007,10 @@
 10133 Broken Diadem
 
 ## healsDamage · 03001 Mark Harrigan (24)
+title: Heals Damage Card Usage
+why: Healing damage feeds Vincent's ability and gives Mark more damage to take: cards that heal damage.
+ability: You begin the game with Sophie <i>(In Loving Memory)</i> in play. / [reaction] After damage is placed on a card you control: Draw 1 card. (Limit once per phase.) / [elder_sign] effect: +1 for each damage on Mark Harrigan.
+rule: ia = "03001" & ct == "c-heal-damage"
 01519 First Aid
 01683 First Aid
 02105 Emergency Aid
@@ -9472,6 +10037,10 @@
 60174 Physical Fitness
 
 ## healsDamage · 09004 Vincent Lee (58)
+title: Heals Damage Card Usage
+why: Healing damage feeds Vincent's ability and gives Mark more damage to take: cards that heal damage.
+ability: [reaction] After one of your card effects heals damage from an investigator or an investigator's [[Ally]] asset: Add one of your set-aside On the Mend skills to that investigator's hand. / [elder_sign] effect: +1. You may heal 1 damage from an investigator or [[Ally]] asset at your location.
+rule: ia = "09004" & ct == "c-heal-damage"
 01519 First Aid
 01535 Medical Texts
 01683 First Aid
@@ -9532,6 +10101,10 @@
 60571 Field Dressing
 
 ## parleyUsage · 10009 Alessandra Zorzi (52)
+title: Parley Card Usage
+why: Her ability answers parleying: cards with a Parley.
+ability: You may take an additional action during your turn, which can only be used to parley. / [elder_sign] effect: +2. If you succeed, choose a non-[[Elite]] enemy at your location or at a revealed connecting location. Automatically evade that enemy.
+rule: ia = "10009" & ct == "c-parley"
 02272 Fine Clothes
 04105 Persuasion
 05020 Interrogate
@@ -9586,6 +10159,10 @@
 60466 Spiritual Charm
 
 ## agathaEvents · 11007 Agatha Crane (138)
+title: Spell / Insight Event Usage
+why: Spell and Insight events, which her ability answers.
+ability: [reaction] When your turn ends, if you sealed, canceled, or ignored 1 or more chaos tokens this round: Play a [[Spell]] or [[Insight]] event from your discard pile. After that event resolves, remove it from the game. / [elder_sign] effect: +2. You may cancel this token and draw another in its place. If you do, draw 1 card.
+rule: ia = "11007" & t == "event" & tr ?? ["spell", "insight"]
 01522 Evidence!
 01536 Mind over Matter
 01537 Working a Hunch
@@ -9726,6 +10303,10 @@
 60563 Glassing
 
 ## agathaEvents · 11008 Agatha Crane (117)
+title: Spell / Insight Event Usage
+why: Spell and Insight events, which her ability answers.
+ability: [reaction] When your turn ends, if you sealed, canceled, or ignored 1 or more chaos tokens this round: Play a [[Spell]] or [[Insight]] event from your discard pile. After that event resolves, remove it from the game. / [elder_sign] effect: +2. You may cancel this token and draw another in its place. If you do, draw 1 card.
+rule: ia = "11008" & t == "event" & tr ?? ["spell", "insight"]
 01536 Mind over Matter
 01537 Working a Hunch
 01538 Barricade
@@ -9845,6 +10426,10 @@
 60483 Bend Blood
 
 ## agathaSeal · 11007 Agatha Crane (8)
+title: Token Sealing Card Usage
+why: Cards that seal chaos tokens.
+ability: [reaction] When your turn ends, if you sealed, canceled, or ignored 1 or more chaos tokens this round: Play a [[Spell]] or [[Insight]] event from your discard pile. After that event resolves, remove it from the game. / [elder_sign] effect: +2. You may cancel this token and draw another in its place. If you do, draw 1 card.
+rule: ia = "11007" & ct == "c-seal"
 04030 The Chthonian Stone
 04199 Premonition
 07271 Favor of the Moon
@@ -9855,6 +10440,10 @@
 11070 Sign of Xelotaph
 
 ## agathaSeal · 11008 Agatha Crane (14)
+title: Token Sealing Card Usage
+why: Cards that seal chaos tokens.
+ability: [reaction] When your turn ends, if you sealed, canceled, or ignored 1 or more chaos tokens this round: Play a [[Spell]] or [[Insight]] event from your discard pile. After that event resolves, remove it from the game. / [elder_sign] effect: +2. You may cancel this token and draw another in its place. If you do, draw 1 card.
+rule: ia = "11008" & ct == "c-seal"
 04030 The Chthonian Stone
 04031 Protective Incantation
 04199 Premonition
@@ -9871,6 +10460,10 @@
 53008 The Chthonian Stone
 
 ## agathaCancel · 11007 Agatha Crane (6)
+title: Token Canceling Card Usage
+why: Cards that cancel a chaos token.
+ability: [reaction] When your turn ends, if you sealed, canceled, or ignored 1 or more chaos tokens this round: Play a [[Spell]] or [[Insight]] event from your discard pile. After that event resolves, remove it from the game. / [elder_sign] effect: +2. You may cancel this token and draw another in its place. If you do, draw 1 card.
+rule: ia = "11007" & ct == "cancel-chaos"
 08126 Heavy Furs
 09049 Analysis
 11039 Uncanny Specimen
@@ -9879,6 +10472,10 @@
 60458 Sacrificial Doll
 
 ## agathaCancel · 11008 Agatha Crane (7)
+title: Token Canceling Card Usage
+why: Cards that cancel a chaos token.
+ability: [reaction] When your turn ends, if you sealed, canceled, or ignored 1 or more chaos tokens this round: Play a [[Spell]] or [[Insight]] event from your discard pile. After that event resolves, remove it from the game. / [elder_sign] effect: +2. You may cancel this token and draw another in its place. If you do, draw 1 card.
+rule: ia = "11008" & ct == "cancel-chaos"
 04110 Counterspell
 07195 Curse of Aeons
 08126 Heavy Furs
@@ -9888,6 +10485,10 @@
 60458 Sacrificial Doll
 
 ## agathaIgnore · 11007 Agatha Crane (9)
+title: Token Ignoring Card Usage
+why: Cards that ignore a chaos token.
+ability: [reaction] When your turn ends, if you sealed, canceled, or ignored 1 or more chaos tokens this round: Play a [[Spell]] or [[Insight]] event from your discard pile. After that event resolves, remove it from the game. / [elder_sign] effect: +2. You may cancel this token and draw another in its place. If you do, draw 1 card.
+rule: ia = "11007" & ct == "c-ignore-token"
 02190 Defiance
 04032 Dark Prophecy
 04197 Olive McBride
@@ -9899,6 +10500,10 @@
 60458 Sacrificial Doll
 
 ## agathaIgnore · 11008 Agatha Crane (13)
+title: Token Ignoring Card Usage
+why: Cards that ignore a chaos token.
+ability: [reaction] When your turn ends, if you sealed, canceled, or ignored 1 or more chaos tokens this round: Play a [[Spell]] or [[Insight]] event from your discard pile. After that event resolves, remove it from the game. / [elder_sign] effect: +2. You may cancel this token and draw another in its place. If you do, draw 1 card.
+rule: ia = "11008" & ct == "c-ignore-token"
 01571 Grotesque Statue
 02190 Defiance
 04032 Dark Prophecy
@@ -9914,6 +10519,10 @@
 60458 Sacrificial Doll
 
 ## rolandInsightEvents · 01001 Roland Banks (69)
+title: Non-Fast Insight Event Usage in Parallel Front Decks
+why: His parallel front's Red Tape makes one event fast: Insight events that aren't fast already.
+parallel ability: At deck creation, choose 3 different Directive assets to add to your deck. / [fast]: Flip a Directive asset facedown <i>(ignoring its permanent keyword)</i>. (Limit once per game.) / [elder_sign] effect: +2. Choose a Directive asset. You may ignore its regulation ability this round.
+rule: (ia = "01001" | ia = "90024") & t == "event" & tr == "insight" & text !== "fast."
 01538 Barricade
 01564 Drawn to the Flame
 01685 Seeking Answers
@@ -9985,6 +10594,10 @@
 60278 Psychoanalysis
 
 ## rolandTacticEvents · 01001 Roland Banks (73)
+title: Non-Fast Tactic Event Usage in Parallel Front Decks
+why: His parallel front's Red Tape makes one event fast: Tactic events that aren't fast already.
+parallel ability: At deck creation, choose 3 different Directive assets to add to your deck. / [fast]: Flip a Directive asset facedown <i>(ignoring its permanent keyword)</i>. (Limit once per game.) / [elder_sign] effect: +2. Choose a Directive asset. You may ignore its regulation ability this round.
+rule: (ia = "01001" | ia = "90024") & t == "event" & tr == "tactic" & text !== "fast."
 01524 Dynamite Blast
 01538 Barricade
 01551 Backstab
@@ -10060,6 +10673,11 @@
 60576 Guerrilla Tactics
 
 ## rexClueDropping · 02002 Rex Murphy (8)
+title: Clue Dropping Archetype Card Usage in Parallel Front Decks
+why: His parallel front swaps placing 1 of his clues and adding 2 curse tokens: the clue dropping archetype, cards that place 1 of your clues (Forewarned) or pay off placing them (Research Notes, Press Pass).
+ability: [reaction] After you succeed at a skill test by 2 or more while investigating: Discover 1 clue at your location. / [elder_sign] effect: +2. You may instead choose to automatically fail this skill test to draw 3 cards.
+parallel ability: [reaction] When you would either place 1 of your clues on your location, or add 2 [curse] tokens to the chaos bag: Do the other instead. (This can still satisfy the cost of an ability.) / [elder_sign] effect: +2 for each [curse] token revealed during this test. Draw 1 card for each [curse] token revealed during this test.
+rule: (ia = "02002" | ia = "90078") & (ct == "clue-place-your-location{value:1,fromBank:!true}" | ct ?? ["cost-free-spend-clue", "cost-reaction-spend-clue"] | ct == "timing-after-place-clue")
 02302 Dr. William T. Maleson
 03150 Forewarned
 04154 Quick Study
@@ -10070,6 +10688,11 @@
 09055 Press Pass
 
 ## rexTwoCurses · 02002 Rex Murphy (7)
+title: Two Curse Token Card Usage in Parallel Front Decks
+why: The other side of the swap: cards that can add exactly 2 curse tokens, as many as you choose too (Ríastrad, Accursed, Rite of Equilibrium's X).
+ability: [reaction] After you succeed at a skill test by 2 or more while investigating: Discover 1 clue at your location. / [elder_sign] effect: +2. You may instead choose to automatically fail this skill test to draw 3 cards.
+parallel ability: [reaction] When you would either place 1 of your clues on your location, or add 2 [curse] tokens to the chaos bag: Do the other instead. (This can still satisfy the cost of an ability.) / [elder_sign] effect: +2 for each [curse] token revealed during this test. Draw 1 card for each [curse] token revealed during this test.
+rule: (ia = "02002" | ia = "90078") & ct ?? ["chaos-bag-add-curse{value:2}", "chaos-bag-add-curse{comparison:max,value:>=2}", "chaos-bag-add-curse{comparison:max,value:dynamic}"]
 07023 Deep Knowledge
 07028 Faustian Bargain
 07193 Ríastrad
@@ -10079,6 +10702,11 @@
 10095 Accursed
 
 ## jimCurses · 02004 Jim Culver (53)
+title: Curse Token Card Usage in Parallel Front Decks
+why: His parallel front replenishes a charge after a skull or curse token: cards that add curse tokens, or reward resolving them (Favor of the Moon).
+ability: Treat the modifier on [skull] tokens you reveal as "0." / Anytime you reveal a [elder_sign] token, you may choose to instead treat it as a [skull] token. / [elder_sign] effect: +1.
+parallel ability: [reaction] After you reveal 1 or more [skull] or [curse] tokens during a skill test you are performing: Replenish 1 charge on an asset you control. (Limit once per round.) / [elder_sign] effect: +2. You may treat this token as if it were a [skull] or [curse] token instead.
+rule: (ia = "02004" | ia = "90049") & ct == "c-curse"
 07022 Cryptic Grimoire
 07023 Deep Knowledge
 07026 Dark Ritual
@@ -10134,6 +10762,10 @@
 10133 Broken Diadem
 
 ## agnesSpellEvents · 01004 Agnes Baker (73)
+title: Spell Event Usage in Parallel Front Decks
+why: Her parallel front pays for Spell events with damage: Spell events either back can take.
+parallel ability: As an additional cost to play a [[Spell]] event, you may take 1 damage. If you do, reduce the cost to play that event by 2, and you may shuffle that event back into your deck instead of discarding it. / [elder_sign] effect: +1. You may heal 1 damage.
+rule: (ia = "01004" | ia = "90017") & t == "event" & tr == "spell"
 01565 Ward of Protection
 01566 Blinding Light
 01568 Mind Wipe
@@ -10209,6 +10841,10 @@
 60483 Bend Blood
 
 ## agnesCostlySpellEvents · 01004 Agnes Baker (35)
+title: Cost 2 or More Spell Event Usage in Parallel Front Decks
+why: Her parallel front takes 2 off a Spell event's cost for 1 damage, all of it from cost 2 up: Spell events costing 2 or more.
+parallel ability: As an additional cost to play a [[Spell]] event, you may take 1 damage. If you do, reduce the cost to play that event by 2, and you may shuffle that event back into your deck instead of discarding it. / [elder_sign] effect: +1. You may heal 1 damage.
+rule: (ia = "01004" | ia = "90017") & t == "event" & tr == "spell" & co >= 2
 01566 Blinding Light
 02031 Bind Monster
 02153 Hypnotic Gaze
@@ -10246,6 +10882,9 @@
 60483 Bend Blood
 
 ## parallelTome · 01002 Daisy Walker (12)
+title: Parallel Back Only Tome Card Usage
+why: Cards with the tome trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+parallel ability: You get +1 [willpower] and +1 sanity for each [[Tome]] asset you control. / [fast]: One at a time, resolve an [action] ability on each [[Tome]] asset you control, ignoring their [action] cost. (Limit once per game.) / [elder_sign] effect: +1. You may return a [[Tome]] asset from your discard pile to your hand.
 01570 Book of Shadows
 05189 Scroll of Secrets
 07017 Book of Psalms
@@ -10260,6 +10899,10 @@
 60506 Grimm's Fairy Tales
 
 ## parallelInsight · 01001 Roland Banks (86)
+title: Non-guardian Insight Card Usage in Parallel Back Decks
+why: Cards with the insight trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+parallel ability: At deck creation, choose 3 different Directive assets to add to your deck. / [fast]: Flip a Directive asset facedown <i>(ignoring its permanent keyword)</i>. (Limit once per game.) / [elder_sign] effect: +2. Choose a Directive asset. You may ignore its regulation ability this round.
+rule: ia = "90024" & tr == "insight" & cls !?? ["guardian", "neutral"]
 01536 Mind over Matter
 01537 Working a Hunch
 01538 Barricade
@@ -10348,6 +10991,10 @@
 60563 Glassing
 
 ## parallelTactic · 01001 Roland Banks (54)
+title: Non-guardian Tactic Card Usage in Parallel Back Decks
+why: Cards with the tactic trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+parallel ability: At deck creation, choose 3 different Directive assets to add to your deck. / [fast]: Flip a Directive asset facedown <i>(ignoring its permanent keyword)</i>. (Limit once per game.) / [elder_sign] effect: +2. Choose a Directive asset. You may ignore its regulation ability this round.
+rule: ia = "90024" & tr == "tactic" & cls !?? ["guardian", "neutral"]
 01538 Barricade
 01550 Elusive
 01551 Backstab
@@ -10404,6 +11051,11 @@
 60576 Guerrilla Tactics
 
 ## parallelTactic · 02005 "Ashcan" Pete (85)
+title: Non-survivor Tactic Card Usage in Parallel Back Decks
+why: Cards with the tactic trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: You begin the game with Duke in play. / [fast] Discard a card from your hand: Ready an asset you control. (Limit once per round.) / [elder_sign] effect: +2. Ready Duke.
+parallel ability: You begin the game with Pete's Guitar in play. / [reaction] When a card you own that is attached to a scenario card would be discarded: Add it to your hand instead. (Limit once per round.) / [elder_sign] effect: +1. Choose a card you own attached to a scenario card. You may return the chosen card to your hand.
+rule: ia = "90046" & tr == "tactic" & cls !?? ["survivor", "neutral"]
 01523 Dodge
 01524 Dynamite Blast
 01538 Barricade
@@ -10491,10 +11143,19 @@
 60378 A Sudden Fall
 
 ## parallelImprovised · 02005 "Ashcan" Pete (2)
+title: Non-survivor Improvised Card Usage in Parallel Back Decks
+why: Cards with the improvised trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: You begin the game with Duke in play. / [fast] Discard a card from your hand: Ready an asset you control. (Limit once per round.) / [elder_sign] effect: +2. Ready Duke.
+parallel ability: You begin the game with Pete's Guitar in play. / [reaction] When a card you own that is attached to a scenario card would be discarded: Add it to your hand instead. (Limit once per round.) / [elder_sign] effect: +1. Choose a card you own attached to a scenario card. You may return the chosen card to your hand.
+rule: ia = "90046" & tr == "improvised" & cls !?? ["survivor", "neutral"]
 10049 "Throw the Book at Them!"
 11053 "Where's the party?"
 
 ## parallelGambit · 01003 "Skids" O'Toole (10)
+title: Non-rogue Gambit Card Usage in Parallel Back Decks
+why: Cards with the gambit trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+parallel ability: [fast] Spend up to 3 resources: Test a base skill value of 3 against a difficulty equal to the amount of resources just spent. If you succeed, gain twice the number of spent resources. Only [agility] and [wild] skill icons may be committed to this test. (Limit once per round.) / [elder_sign] effect: +1. Choose a level 2 or less card in your discard pile. Add the chosen card to your hand.
+rule: ia = "90008" & tr == "gambit" & cls !?? ["rogue", "neutral"]
 04036 Last Chance
 05037 Act of Desperation
 05160 Belly of the Beast
@@ -10507,6 +11168,11 @@
 60569 On the Brink
 
 ## parallelGambit · 02002 Rex Murphy (26)
+title: Non-seeker Gambit Card Usage in Parallel Back Decks
+why: Cards with the gambit trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: [reaction] After you succeed at a skill test by 2 or more while investigating: Discover 1 clue at your location. / [elder_sign] effect: +2. You may instead choose to automatically fail this skill test to draw 3 cards.
+parallel ability: [reaction] When you would either place 1 of your clues on your location, or add 2 [curse] tokens to the chaos bag: Do the other instead. (This can still satisfy the cost of an ability.) / [elder_sign] effect: +2 for each [curse] token revealed during this test. Draw 1 card for each [curse] token revealed during this test.
+rule: ia = "90078" & tr == "gambit" & cls !?? ["seeker", "neutral"]
 03030 Daring Maneuver
 03233 "Watch this!"
 04036 Last Chance
@@ -10535,6 +11201,10 @@
 60569 On the Brink
 
 ## parallelFortune · 01003 "Skids" O'Toole (36)
+title: Non-rogue Fortune Card Usage in Parallel Back Decks
+why: Cards with the fortune trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+parallel ability: [fast] Spend up to 3 resources: Test a base skill value of 3 against a difficulty equal to the amount of resources just spent. If you succeed, gain twice the number of spent resources. Only [agility] and [wild] skill icons may be committed to this test. (Limit once per round.) / [elder_sign] effect: +1. Choose a level 2 or less card in your discard pile. Add the chosen card to your hand.
+rule: ia = "90008" & tr == "fortune" & cls !?? ["rogue", "neutral"]
 01579 "Look what I found!"
 01580 Lucky!
 01583 Close Call
@@ -10573,6 +11243,10 @@
 60582 Timely Intervention
 
 ## parallelSpell · 01004 Agnes Baker (24)
+title: Non-mystic Spell Card Usage in Parallel Back Decks
+why: Cards with the spell trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+parallel ability: As an additional cost to play a [[Spell]] event, you may take 1 damage. If you do, reduce the cost to play that event by 2, and you may shuffle that event back into your deck instead of discarding it. / [elder_sign] effect: +1. You may heal 1 damage.
+rule: ia = "90017" & tr == "spell" & cls !?? ["mystic", "neutral"]
 03192 Archaic Glyphs
 03193 Archaic Glyphs
 04266 Blood Eclipse
@@ -10599,6 +11273,11 @@
 60217 Occult Invocation
 
 ## parallelSpell · 02004 Jim Culver (28)
+title: Non-mystic Spell Card Usage in Parallel Back Decks
+why: Cards with the spell trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: Treat the modifier on [skull] tokens you reveal as "0." / Anytime you reveal a [elder_sign] token, you may choose to instead treat it as a [skull] token. / [elder_sign] effect: +1.
+parallel ability: [reaction] After you reveal 1 or more [skull] or [curse] tokens during a skill test you are performing: Replenish 1 charge on an asset you control. (Limit once per round.) / [elder_sign] effect: +2. You may treat this token as if it were a [skull] or [curse] token instead.
+rule: ia = "90049" & tr == "spell" & cls !?? ["mystic", "neutral"]
 03192 Archaic Glyphs
 03193 Archaic Glyphs
 03266 Arcane Insight
@@ -10629,6 +11308,10 @@
 60217 Occult Invocation
 
 ## parallelOccult · 01004 Agnes Baker (10)
+title: Non-mystic Occult Card Usage in Parallel Back Decks
+why: Cards with the occult trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+parallel ability: As an additional cost to play a [[Spell]] event, you may take 1 damage. If you do, reduce the cost to play that event by 2, and you may shuffle that event back into your deck instead of discarding it. / [elder_sign] effect: +1. You may heal 1 damage.
+rule: ia = "90017" & tr == "occult" & cls !?? ["mystic", "neutral"]
 03025 Archaic Glyphs
 05313 Hallowed Mirror
 05316 Occult Lexicon
@@ -10641,6 +11324,10 @@
 60256 Occult Records
 
 ## parallelBlessed · 01005 Wendy Adams (37)
+title: Non-survivor Blessed Card Usage in Parallel Back Decks
+why: Cards with the blessed trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+parallel ability: Add Tidal Memento to your deck. / [reaction] After you successfully evade a non-[[Elite]] enemy: Seal either 1 [bless] or [curse] token from the chaos bag, or any [bless] or [curse] tokens revealed from the chaos bag during this test, on that enemy. / [elder_sign] effect: +2. Search the chaos bag for up to 2 [bless] and/or [curse] tokens and reveal them, ignoring their effects.
+rule: ia = "90037" & tr == "blessed" & cls !?? ["survivor", "neutral"]
 04031 Protective Incantation
 04110 Counterspell
 04193 Custom Ammunition
@@ -10680,6 +11367,11 @@
 54002 Hallowed Mirror
 
 ## parallelBlessed · 02001 Zoey Samaras (35)
+title: Non-guardian Blessed Card Usage in Parallel Back Decks
+why: Cards with the blessed trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: [reaction] After you become engaged with an enemy: Gain 1 resource. / [elder_sign] effect: +1. If this skill test is successful during an attack, that attack deals +1 damage.
+parallel ability: [reaction] After you deal 1 or more damage to an enemy: Add 1 [bless] token to the chaos bag. (Limit once per phase.) / [fast] Before you reveal chaos tokens during an attack, remove 3 [bless] tokens from the chaos bag: This attack deals +1 damage. (Limit once per round.) / [elder_sign] effect: +1 for each [bless] token in the chaos bag.
+rule: ia = "90059" & tr == "blessed" & cls !?? ["guardian", "neutral"]
 01692 Eucatastrophe
 04031 Protective Incantation
 04110 Counterspell
@@ -10717,6 +11409,10 @@
 53009 Alter Fate
 
 ## parallelBlessed · 04004 Father Mateo (7)
+title: Parallel Back Only Non-mystic Blessed Card Usage
+why: Cards with the blessed trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: [reaction] When an investigator reveals an [auto_fail] chaos token: Cancel that token and treat it as an [elder_sign] token, instead. (Limit once per game.) / [elder_sign] effect: You automatically succeed. After this test ends, either (choose one): / - Draw 1 card and gain 1 resource. / - If it is your turn, you may take an additional action this turn.
+parallel ability: [fast] During your turn: Seal a [bless] token on an investigator at your location with no [bless] token sealed on them. (Limit once per round.) / [reaction] When an investigator would reveal a chaos token: Resolve the [bless] token sealed on them instead. Release that token. / [elder_sign] effect: +1. Resolve Father Mateo's [fast] ability, ignoring its limit.
 06276 Empty Vessel
 07192 Cryptic Grimoire
 07262 Nephthys
@@ -10726,6 +11422,10 @@
 10038 Miracle Wish
 
 ## parallelCursed · 01005 Wendy Adams (61)
+title: Non-survivor Cursed Card Usage in Parallel Back Decks
+why: Cards with the cursed trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+parallel ability: Add Tidal Memento to your deck. / [reaction] After you successfully evade a non-[[Elite]] enemy: Seal either 1 [bless] or [curse] token from the chaos bag, or any [bless] or [curse] tokens revealed from the chaos bag during this test, on that enemy. / [elder_sign] effect: +2. Search the chaos bag for up to 2 [bless] and/or [curse] tokens and reveal them, ignoring their effects.
+rule: ia = "90037" & tr == "cursed" & cls !?? ["survivor", "neutral"]
 04026 Decorated Skull
 04030 The Chthonian Stone
 04270 The Skeleton Key
@@ -10789,6 +11489,11 @@
 60483 Bend Blood
 
 ## parallelCursed · 02002 Rex Murphy (50)
+title: Non-seeker Cursed Card Usage in Parallel Back Decks
+why: Cards with the cursed trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: [reaction] After you succeed at a skill test by 2 or more while investigating: Discover 1 clue at your location. / [elder_sign] effect: +2. You may instead choose to automatically fail this skill test to draw 3 cards.
+parallel ability: [reaction] When you would either place 1 of your clues on your location, or add 2 [curse] tokens to the chaos bag: Do the other instead. (This can still satisfy the cost of an ability.) / [elder_sign] effect: +2 for each [curse] token revealed during this test. Draw 1 card for each [curse] token revealed during this test.
+rule: ia = "90078" & tr == "cursed" & cls !?? ["seeker", "neutral"]
 04026 Decorated Skull
 04030 The Chthonian Stone
 04270 The Skeleton Key
@@ -10841,6 +11546,11 @@
 60477 Blood Curse
 
 ## parallelCursed · 02004 Jim Culver (41)
+title: Non-mystic Cursed Card Usage in Parallel Back Decks
+why: Cards with the cursed trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: Treat the modifier on [skull] tokens you reveal as "0." / Anytime you reveal a [elder_sign] token, you may choose to instead treat it as a [skull] token. / [elder_sign] effect: +1.
+parallel ability: [reaction] After you reveal 1 or more [skull] or [curse] tokens during a skill test you are performing: Replenish 1 charge on an asset you control. (Limit once per round.) / [elder_sign] effect: +2. You may treat this token as if it were a [skull] or [curse] token instead.
+rule: ia = "90049" & tr == "cursed" & cls !?? ["mystic", "neutral"]
 04026 Decorated Skull
 04270 The Skeleton Key
 05194 Grisly Totem
@@ -10884,6 +11594,11 @@
 60266 Insidious Truths
 
 ## parallelCharm · 02001 Zoey Samaras (43)
+title: Non-guardian Charm Card Usage in Parallel Back Decks
+why: Cards with the charm trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: [reaction] After you become engaged with an enemy: Gain 1 resource. / [elder_sign] effect: +1. If this skill test is successful during an attack, that attack deals +1 damage.
+parallel ability: [reaction] After you deal 1 or more damage to an enemy: Add 1 [bless] token to the chaos bag. (Limit once per phase.) / [fast] Before you reveal chaos tokens during an attack, remove 3 [bless] tokens from the chaos bag: This attack deals +1 damage. (Limit once per round.) / [elder_sign] effect: +1 for each [bless] token in the chaos bag.
+rule: ia = "90059" & tr == "charm" & cls !?? ["guardian", "neutral"]
 01559 Holy Rosary
 01575 Rabbit's Foot
 03114 Cherished Keepsake
@@ -10929,6 +11644,11 @@
 60520 Cherished Keepsake
 
 ## parallelCharm · 08007 Monterey Jack (51)
+title: Charm Card Usage in Parallel Back Decks
+why: Cards with the charm trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: [reaction] At the end of your turn, if you started this round 1 location away from your current location: Either gain 1 resource or draw 1 card (if you started this round 2 or more locations away, do both instead). / [elder_sign] effect: +1. If you started this round 1 or more locations away from your current location, gain 1 resource or draw 1 card.
+parallel ability: [reaction] After you discover the last clue at your location: Search the top X cards of your deck for a [[Charm]] or [[Relic]] asset and play it, reducing its cost by X. X is the printed shroud of your location. Shuffle your deck. (Limit once per round.) / [elder_sign] effect: +1. Gain 1 resource for each [[Charm]] asset and each [[Relic]] asset you control.
+rule: ia = "90062" & tr == "charm"
 01559 Holy Rosary
 01575 Rabbit's Foot
 03114 Cherished Keepsake
@@ -10982,6 +11702,11 @@
 60520 Cherished Keepsake
 
 ## parallelRelic · 08007 Monterey Jack (74)
+title: Relic Card Usage in Parallel Back Decks
+why: Cards with the relic trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: [reaction] At the end of your turn, if you started this round 1 location away from your current location: Either gain 1 resource or draw 1 card (if you started this round 2 or more locations away, do both instead). / [elder_sign] effect: +1. If you started this round 1 or more locations away from your current location, gain 1 resource or draw 1 card.
+parallel ability: [reaction] After you discover the last clue at your location: Search the top X cards of your deck for a [[Charm]] or [[Relic]] asset and play it, reducing its cost by X. X is the printed shroud of your location. Shuffle your deck. (Limit once per round.) / [elder_sign] effect: +1. Gain 1 resource for each [[Charm]] asset and each [[Relic]] asset you control.
+rule: ia = "90062" & tr == "relic"
 01541 Disc of Itzamna
 01571 Grotesque Statue
 01595 Elder Sign Amulet
@@ -11058,6 +11783,11 @@
 60421 Grotesque Statue
 
 ## parallelTalent · 02003 Jenny Barnes (99)
+title: Talent Card Usage in Parallel Back Decks
+why: Cards with the talent trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: You collect 1 additional resource during each upkeep phase. / [elder_sign] effect: +1 for each resource you have.
+parallel ability: [reaction] After your turn begins: Play a [[Talent]] asset, reducing its cost by 1. / [fast] Discard a [[Talent]] asset you control: Gain resources equal to that asset's printed cost. (Limit 5 resources per round.) / [elder_sign] effect: +0. If you succeed, gain 3 resources.
+rule: ia = "90084" & tr == "talent"
 01517 Physical Training
 01519 First Aid
 01534 Hyperawareness
@@ -11159,6 +11889,10 @@
 60579 Levelheaded
 
 ## parallelSeal · 04004 Father Mateo (13)
+title: Non-mystic Seal Card Usage in Parallel Back Decks
+why: Cards with the seal trait, which the investigator's deckbuilding singles out (from other classes, where only those count).
+ability: [reaction] When an investigator reveals an [auto_fail] chaos token: Cancel that token and treat it as an [elder_sign] token, instead. (Limit once per game.) / [elder_sign] effect: You automatically succeed. After this test ends, either (choose one): / - Draw 1 card and gain 1 resource. / - If it is your turn, you may take an additional action this turn.
+parallel ability: [fast] During your turn: Seal a [bless] token on an investigator at your location with no [bless] token sealed on them. (Limit once per round.) / [reaction] When an investigator would reveal a chaos token: Resolve the [bless] token sealed on them instead. Release that token. / [elder_sign] effect: +1. Resolve Father Mateo's [fast] ability, ignoring its limit.
 07019 Rite of Sanctification
 07026 Dark Ritual
 07153 Radiant Smite

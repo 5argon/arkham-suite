@@ -278,6 +278,7 @@ function traitWidgets(
 			id,
 			slug,
 			label: () => label({ cards: cards() }),
+			why: `Cards with the ${trait} trait, which the investigator's deckbuilding singles out (from other classes, where only those count).`,
 			investigatorLabel: ({ investigator, cls }) => {
 				const shown = accessOnly?.includes(investigator)
 					? m.framework_trait_other_classes({ cls, cards: cards() })
@@ -336,6 +337,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'zoeyEngage',
 				slug: 'engage-card-usage',
 				label: m.framework_label_engage_cards,
+				why: 'Her ability answers enemies engaging her: cards that make an enemy engage you or engage one, bold Engage or not (Dakota Garofalo).',
 				fullWidth: true
 			}
 		]
@@ -348,6 +350,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'rexSucceedBy',
 				slug: 'investigation-succeed-by-card-usage',
 				label: m.framework_label_investigation_succeed_by_cards,
+				why: 'His ability rewards succeeding an investigation by 2 or more: Succeed By cards an investigation can use, on an investigation or general. Not ones only on a Fight, Evade or Parley (Switchblade), nor skills without an intellect or wild icon (Overpower).',
 				fullWidth: true
 			}
 		]
@@ -360,12 +363,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'jennyBigMoney',
 				slug: 'big-money-card-usage',
 				label: m.framework_label_big_money_cards,
+				why: 'Her elder sign counts her resources: cards that want a big resource pool or grow it (Well Connected, Easy Street, The Black Fan).',
 				fullWidth: true
 			},
 			{
 				id: 'jennyBigSpending',
 				slug: 'big-spending-card-usage',
 				label: m.framework_label_big_spending_cards,
+				why: 'Her money is for spending: an ability or a commit spending 3 or more resources at once or as many as you choose (Lola Santiago\'s X, Dalkura\'s 1-5, "Watch this!"), a stat pumped with them (Streetwise), or an event costing 5 or more. Not 2 at a time (Luke Robinson, Lucky Dice), nor an expensive asset, nor evidence spent from a card.',
 				fullWidth: true
 			}
 		]
@@ -378,12 +383,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'jimFindsSkull',
 				slug: 'token-manipulation-card-usage',
 				label: m.framework_label_token_manipulation_cards,
+				why: 'A skull is 0 for him and his elder sign can be one, so cards that make a skull turn up more often: reveal more or another, choose, predict, seal other tokens away (Olive McBride, Premonition, Nkosi Mabati), or treat a token as a skull (Curse of Aeons). Not ones that only cancel or ignore a token.',
 				fullWidth: true
 			},
 			{
 				id: 'jimSkullPayoff',
 				slug: 'skull-payoff-card-usage',
 				label: m.framework_label_skull_payoff_cards,
+				why: 'Aiming for skulls, cards with a bonus when a skull is revealed, alone or among the other symbols (Song of the Dead, Ritual Candles). Not bless- or curse-only payoffs.',
 				fullWidth: true
 			}
 		]
@@ -396,6 +403,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'peteExhaustingAssets',
 				slug: 'self-exhausting-asset-usage',
 				label: m.framework_label_self_exhausting_assets,
+				why: 'His ability readies an asset: assets with an ability that exhausts them, so readying gives another use. Duke is his signature and stays out like every signature.',
 				fullWidth: true
 			}
 		]
@@ -408,6 +416,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'agnesHorrorTaking',
 				slug: 'horror-taking-card-usage',
 				label: m.framework_label_horror_taking_cards,
+				why: 'Her ability answers horror placed on her: cards that make you take horror, as a cost or on a chaos token.',
 				fullWidth: true
 			}
 		]
@@ -420,6 +429,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'markHealth',
 				slug: 'two-health-card-usage',
 				label: m.framework_label_two_health_cards,
+				why: 'Damage placed on his assets feeds his ability: assets with 2 or more health to take it.',
 				fullWidth: true
 			}
 		]
@@ -432,6 +442,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'minhWildIcons',
 				slug: 'wild-icon-card-usage',
 				label: m.framework_label_wild_icon_cards,
+				why: 'Cards with a wild icon, for her ability on committed cards.',
 				fullWidth: true
 			}
 		]
@@ -456,6 +467,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'akachiCharges',
 				slug: 'charges-card-usage',
 				label: m.framework_label_charges_cards,
+				why: 'Her ability adds a charge to an asset entering play with charges: assets that start with charges.',
 				fullWidth: true
 			}
 		]
@@ -480,12 +492,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'yorickExpendableAssets',
 				slug: 'expendable-asset-usage',
 				label: m.framework_label_expendable_assets,
+				why: 'He plays an asset from his discard pile after defeating an enemy, so assets worth losing and playing again: a non-ally with health or sanity that can be defeated, or any asset, ally too, whose uses playing it again renews (Canteen, Venturer). Not uses that refill themselves each round (Prophetic).',
 				fullWidth: true
 			},
 			{
 				id: 'yorickSelfDiscardingAssets',
 				slug: 'self-discarding-asset-usage',
 				label: m.framework_label_self_discarding_assets,
+				why: "Assets that put themselves in his discard pile to play again: when their uses run out (Schoffner's Catalogue, Hunter's Instinct), for their ability (Beat Cop), or after their effect.",
 				fullWidth: true
 			}
 		]
@@ -498,6 +512,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'allyUsage',
 				slug: 'ally-asset-usage',
 				label: m.framework_label_ally_assets,
+				why: 'Allies, which these investigators build around.',
 				fullWidth: true
 			}
 		]
@@ -510,12 +525,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'leoValueAllies',
 				slug: 'value-ally-usage',
 				label: m.framework_label_value_allies,
+				why: "He plays an Ally each turn for 1 less: allies whose health and sanity together are at least twice their printed cost (Guard Dog's 6 for 3), a missing one counting 0.",
 				fullWidth: true
 			},
 			{
 				id: 'leoAllySupport',
 				slug: 'ally-support-card-usage',
 				label: m.framework_label_ally_support_cards,
+				why: 'Cards that support allies: more ally slots, or putting and swapping allies into play (Hit and Run, Calling in Favors, Charisma).',
 				fullWidth: true
 			}
 		]
@@ -528,6 +545,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'ursulaInvestigate',
 				slug: 'investigate-action-card-usage',
 				label: m.framework_label_investigate_cards,
+				why: 'She investigates after moving: cards with a bold Investigate.',
 				fullWidth: true
 			}
 		]
@@ -540,12 +558,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'mateoElderSign',
 				slug: 'elder-sign-forcing-card-usage',
 				label: m.framework_label_mateo_elder_sign,
+				why: 'His regular front turns an auto-fail into an elder sign, and his elder sign succeeds: cards that make an elder sign, treating a token as one or resolving its effect (Seal of the Elder Sign, Eucatastrophe, Miracle Wish through its bonded Evanescent Ascension). Not ones that seal it away (Crystalline Elder Sign).',
 				fullWidth: true
 			},
 			{
 				id: 'mateoTokenManipulation',
 				slug: 'regular-front-token-manipulation-card-usage',
 				label: m.framework_label_mateo_token_manipulation,
+				why: 'Beside the forcing ones, cards that make an elder sign turn up more often: reveal more or another, choose, predict, or seal other tokens away (Olive McBride, Grotesque Statue).',
 				fullWidth: true
 			}
 		]
@@ -558,6 +578,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'mateoBless',
 				slug: 'parallel-front-bless-token-card-usage',
 				label: m.framework_label_mateo_bless,
+				why: 'His parallel front seals and resolves bless tokens: bless token cards either back can take.',
 				fullWidth: true
 			}
 		]
@@ -570,24 +591,28 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'calvinToughAssets',
 				slug: 'health-sanity-asset-usage',
 				label: m.framework_label_tough_assets,
+				why: 'He grows stronger with each damage and horror on him, so he stays near defeat: assets, allies too, with 2 or more health or sanity to take hits for him.',
 				fullWidth: true
 			},
 			{
 				id: 'calvinDefeatPrevention',
 				slug: 'defeat-prevention-card-usage',
 				label: m.framework_label_defeat_prevention,
+				why: 'Near defeat, what keeps him alive: stopping an attack or cancelling damage or horror (Perseverance). Not healing, which undoes his plan, nor tanking, which brings attacks onto him even when it cancels some ("Get behind me!").',
 				fullWidth: true
 			},
 			{
 				id: 'calvinSelfHarm',
 				slug: 'self-damage-horror-card-usage',
 				label: m.framework_label_self_harm,
+				why: 'Cards that hurt him on purpose, as a cost or on a chaos token, to get near defeat sooner.',
 				fullWidth: true
 			},
 			{
 				id: 'calvinNearDeath',
 				slug: 'near-death-payoff-card-usage',
 				label: m.framework_label_near_death,
+				why: 'Cards better the more hurt you are: little health or sanity left (Desperate Search, Sacrificial Doll), or scaling with the damage or horror on you (Fight or Flight).',
 				fullWidth: true
 			}
 		]
@@ -601,6 +626,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'tankingCards',
 				slug: 'tanking-card-usage',
 				label: m.framework_label_tanking_cards,
+				why: "Taking the others' attacks and damage: it hurts Calvin sooner, and brings Daniela the attacks her abilities answer.",
 				fullWidth: true
 			}
 		]
@@ -613,6 +639,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'movementCards',
 				slug: 'movement-card-usage',
 				label: m.framework_label_movement_cards,
+				why: 'Their abilities answer moving: cards that move you or another investigator, give a Move, or connect locations (Shortcut, Pathfinder).',
 				fullWidth: true
 			}
 		]
@@ -625,12 +652,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'healsHorror',
 				slug: 'heals-horror-card-usage',
 				label: m.framework_label_heals_horror,
+				why: 'Their abilities answer healing horror: cards that heal horror.',
 				fullWidth: true
 			},
 			{
 				id: 'healHorrorPayoff',
 				slug: 'horror-healing-payoff-card-usage',
 				label: m.framework_label_heal_horror_payoff,
+				why: 'Cards that reward healing horror rather than doing it (Soul Sanctification, Private Practice).',
 				fullWidth: true
 			}
 		]
@@ -643,6 +672,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'healDamagePayoff',
 				slug: 'damage-healing-payoff-card-usage',
 				label: m.framework_label_heal_damage_payoff,
+				why: 'His ability answers healing damage: cards that reward healing damage rather than doing it (Surgical Kit, Soul Sanctification).',
 				fullWidth: true
 			}
 		]
@@ -655,6 +685,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'joeInsightEvents',
 				slug: 'insight-event-usage',
 				label: m.framework_label_insight_events,
+				why: 'His hunch deck is of Insight events.',
 				fullWidth: true
 			}
 		]
@@ -667,12 +698,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'mandyDeckSearch',
 				slug: 'deck-search-card-usage',
 				label: m.framework_label_deck_search_cards,
+				why: 'Her ability rewards searching your deck: cards that search it.',
 				fullWidth: true
 			},
 			{
 				id: 'mandyEncounterDeckSearch',
 				slug: 'encounter-deck-search-card-usage',
 				label: m.framework_label_encounter_deck_search_cards,
+				why: 'Cards that search the encounter deck, beside the ones that search yours.',
 				fullWidth: true
 			}
 		]
@@ -685,6 +718,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'tommySoakAssets',
 				slug: 'health-sanity-asset-usage',
 				label: m.framework_label_health_sanity_assets,
+				why: 'His ability pays off an asset defeated while soaking: assets with health or sanity.',
 				fullWidth: true
 			}
 		]
@@ -697,6 +731,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'kateScienceAssets',
 				slug: 'science-asset-usage',
 				label: m.framework_label_science_assets,
+				why: 'Science assets, which her ability rewards.',
 				fullWidth: true
 			}
 		]
@@ -709,6 +744,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'toolAssetUsage',
 				slug: 'tool-asset-usage',
 				label: m.framework_label_tool_assets,
+				why: 'Tool assets, which their deckbuilding and abilities lean on.',
 				fullWidth: true
 			}
 		]
@@ -733,12 +769,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'evadeActionUsage',
 				slug: 'evade-action-card-usage',
 				label: m.framework_label_evade_cards,
+				why: 'Their abilities answer evading: cards with a bold Evade.',
 				fullWidth: true
 			},
 			{
 				id: 'evadePayoffUsage',
 				slug: 'evade-payoff-card-usage',
 				label: m.framework_label_evade_payoff_cards,
+				why: 'Cards that reward evading an enemy (Pickpocketing, Sticky Fingers).',
 				fullWidth: true
 			}
 		]
@@ -751,6 +789,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'prestonServices',
 				slug: 'service-card-usage',
 				label: m.framework_label_service_cards,
+				why: 'Service assets, which his money pays for.',
 				fullWidth: true
 			}
 		]
@@ -763,6 +802,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'bobItems',
 				slug: 'item-asset-usage',
 				label: m.framework_label_item_assets,
+				why: 'Item assets, which his ability trades and plays.',
 				fullWidth: true
 			}
 		]
@@ -775,6 +815,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'aminaAssets',
 				slug: 'cost-3-or-more-asset-usage',
 				label: m.framework_label_cost_three_assets,
+				why: 'Assets costing 3 or more, which her ability pays for.',
 				fullWidth: true
 			}
 		]
@@ -787,6 +828,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'doomPlay',
 				slug: 'doom-play-card-usage',
 				label: m.framework_label_doom_play_cards,
+				why: 'Their abilities want doom in play: cards that place doom or play with it.',
 				fullWidth: true
 			}
 		]
@@ -799,18 +841,21 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'darrellEvidence',
 				slug: 'evidence-card-usage',
 				label: m.framework_label_evidence_cards,
+				why: 'His Kodak and ability run on evidence: cards that hold evidence.',
 				fullWidth: true
 			},
 			{
 				id: 'darrellShroudReduction',
 				slug: 'shroud-reduction-card-usage',
 				label: m.framework_label_shroud_reduction_cards,
+				why: "Cards that reduce a location's shroud, as his evidence does.",
 				fullWidth: true
 			},
 			{
 				id: 'darrellDifficultyReduction',
 				slug: 'difficulty-reduction-card-usage',
 				label: m.framework_label_difficulty_reduction_cards,
+				why: "Cards that reduce a test's difficulty or an enemy's fight or evade value.",
 				fullWidth: true
 			}
 		]
@@ -823,12 +868,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'dianaCancel',
 				slug: 'effect-canceling-card-usage',
 				label: m.framework_label_effect_canceling_cards,
+				why: 'Her ability answers cancelling: cards that cancel an effect or a chaos token. Not permanents, since the card goes beneath her.',
 				fullWidth: true
 			},
 			{
 				id: 'dianaIgnore',
 				slug: 'effect-ignoring-card-usage',
 				label: m.framework_label_effect_ignoring_cards,
+				why: 'Her ability answers ignoring too: cards that ignore an effect or a chaos token. Not permanents, since the card goes beneath her.',
 				fullWidth: true
 			}
 		]
@@ -841,6 +888,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'gloriaEncounterDeckLook',
 				slug: 'encounter-deck-look-card-usage',
 				label: m.framework_label_encounter_deck_look_cards,
+				why: 'Her ability looks at the encounter deck: cards that look at it.',
 				fullWidth: true
 			}
 		]
@@ -853,12 +901,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'nathanielFightEvents',
 				slug: 'fight-event-usage',
 				label: m.framework_label_fight_events,
+				why: 'His ability answers events: events with a bold Fight.',
 				fullWidth: true
 			},
 			{
 				id: 'nathanielDamageEvents',
 				slug: 'non-fight-damage-event-usage',
 				label: m.framework_label_damage_events,
+				why: 'Events that deal damage without an attack of their own (automatic damage).',
 				fullWidth: true
 			}
 		]
@@ -871,6 +921,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'harveyDraws',
 				slug: 'investigator-deck-draw-card-usage',
 				label: m.framework_label_deck_draw_cards,
+				why: 'His ability answers drawing: cards that draw.',
 				fullWidth: true
 			}
 		]
@@ -883,6 +934,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'luciusPrecision',
 				slug: 'precision-card-usage',
 				label: m.framework_label_precision_cards,
+				why: 'Cards that reward succeeding by an exact amount, or adjust the amount to reach it.',
 				fullWidth: true
 			}
 		]
@@ -895,6 +947,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'winifredSucceedBy',
 				slug: 'succeed-by-card-usage',
 				label: m.framework_label_succeed_by_cards,
+				why: 'Cards that reward succeeding by an amount.',
 				fullWidth: true
 			}
 		]
@@ -907,6 +960,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'jacquelineTokenReveal',
 				slug: 'token-revealing-card-usage',
 				label: m.framework_label_token_reveal_cards,
+				why: 'Her ability reveals more chaos tokens: cards that reveal tokens or choose among them.',
 				fullWidth: true
 			}
 		]
@@ -919,6 +973,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'stellaFailBenefit',
 				slug: 'fail-benefit-card-usage',
 				label: m.framework_label_fail_benefit_cards,
+				why: 'Her ability answers failing: cards that reward failing a test.',
 				fullWidth: true
 			}
 		]
@@ -931,6 +986,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'marieSpellActions',
 				slug: 'action-ability-spell-card-usage',
 				label: m.framework_label_spell_action_abilities,
+				why: 'Her doom gives an extra action for Spell abilities: Spell cards with an action ability.',
 				fullWidth: true
 			}
 		]
@@ -943,6 +999,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'maryBless',
 				slug: 'bless-token-card-usage',
 				label: m.framework_label_bless_cards,
+				why: 'Her ability adds bless tokens: bless token cards.',
 				fullWidth: true
 			}
 		]
@@ -967,6 +1024,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'healsDamage',
 				slug: 'heals-damage-card-usage',
 				label: m.framework_label_heals_damage,
+				why: "Healing damage feeds Vincent's ability and gives Mark more damage to take: cards that heal damage.",
 				fullWidth: true
 			}
 		]
@@ -979,6 +1037,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'parleyUsage',
 				slug: 'parley-card-usage',
 				label: m.framework_label_parley_usage,
+				why: 'Her ability answers parleying: cards with a Parley.',
 				fullWidth: true
 			}
 		]
@@ -991,24 +1050,28 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'agathaEvents',
 				slug: 'spell-insight-event-usage',
 				label: m.framework_label_agatha_events,
+				why: 'Spell and Insight events, which her ability answers.',
 				fullWidth: true
 			},
 			{
 				id: 'agathaSeal',
 				slug: 'token-sealing-card-usage',
 				label: m.framework_label_seal_cards,
+				why: 'Cards that seal chaos tokens.',
 				fullWidth: true
 			},
 			{
 				id: 'agathaCancel',
 				slug: 'token-canceling-card-usage',
 				label: m.framework_label_token_canceling_cards,
+				why: 'Cards that cancel a chaos token.',
 				fullWidth: true
 			},
 			{
 				id: 'agathaIgnore',
 				slug: 'token-ignoring-card-usage',
 				label: m.framework_label_token_ignoring_cards,
+				why: 'Cards that ignore a chaos token.',
 				fullWidth: true
 			}
 		]
@@ -1051,12 +1114,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'rolandInsightEvents',
 				slug: 'parallel-front-non-fast-insight-event-usage',
 				label: m.framework_label_roland_insight_events,
+				why: "His parallel front's Red Tape makes one event fast: Insight events that aren't fast already.",
 				fullWidth: true
 			},
 			{
 				id: 'rolandTacticEvents',
 				slug: 'parallel-front-non-fast-tactic-event-usage',
 				label: m.framework_label_roland_tactic_events,
+				why: "His parallel front's Red Tape makes one event fast: Tactic events that aren't fast already.",
 				fullWidth: true
 			}
 		]
@@ -1090,12 +1155,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'rexClueDropping',
 				slug: 'parallel-front-clue-dropping-card-usage',
 				label: m.framework_label_rex_clue_dropping,
+				why: 'His parallel front swaps placing 1 of his clues and adding 2 curse tokens: the clue dropping archetype, cards that place 1 of your clues (Forewarned) or pay off placing them (Research Notes, Press Pass).',
 				fullWidth: true
 			},
 			{
 				id: 'rexTwoCurses',
 				slug: 'parallel-front-two-curse-token-card-usage',
 				label: m.framework_label_rex_two_curses,
+				why: "The other side of the swap: cards that can add exactly 2 curse tokens, as many as you choose too (Ríastrad, Accursed, Rite of Equilibrium's X).",
 				fullWidth: true
 			}
 		]
@@ -1108,6 +1175,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'jimCurses',
 				slug: 'parallel-front-curse-token-card-usage',
 				label: m.framework_label_jim_curses,
+				why: 'His parallel front replenishes a charge after a skull or curse token: cards that add curse tokens, or reward resolving them (Favor of the Moon).',
 				fullWidth: true
 			}
 		]
@@ -1120,6 +1188,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'agnesSpellEvents',
 				slug: 'parallel-front-spell-event-usage',
 				label: m.framework_label_agnes_spell_events,
+				why: 'Her parallel front pays for Spell events with damage: Spell events either back can take.',
 				fullWidth: true
 			},
 			{
@@ -1127,6 +1196,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'agnesCostlySpellEvents',
 				slug: 'parallel-front-cost-2-spell-event-usage',
 				label: m.framework_label_agnes_costly_spell_events,
+				why: "Her parallel front takes 2 off a Spell event's cost for 1 damage, all of it from cost 2 up: Spell events costing 2 or more.",
 				fullWidth: true
 			}
 		]
