@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'vitest';
+import { CompoundTagType } from '@5argon/arkham-tags';
+import { cardByCode, tagRepo } from './tag-browser';
+import { askedTags, searchCards, searchedCards, withoutTag, withTag } from './tag-search';
+
+/** A card by its first printing, which its reprints are duplicates of. */
+const identity = (code: string): string => cardByCode(code)?.duplicateOf ?? code;
+
+const codes = (query: string): string[] => {
+	const found = searchCards(query);
+	if ('error' in found) throw new Error(JSON.stringify(found.error));
+	return found.cards.map((c) => c.code);
+};
+
+describe('tag search', () => {
+	it('looks through every tagged card once', () => {
+		const searched = searchedCards().map((c) => identity(c.code));
+		expect(new Set(searched).size).toBe(searched.length);
+		const missing = tagRepo.cards
+			.filter((c) => c.tags.length > 0 && !searched.includes(identity(c.code)))
+			.map((c) => c.code);
+		expect(missing).toEqual([]);
+	});
+
+	it('finds the cards of a tag or compound, by either name of the field', () => {
+		const compound = [
+			...new Set(
+				tagRepo.cardsByCompoundTag('c-draw' as CompoundTagType).map((c) => identity(c.code))
+			)
+		];
+		expect(codes('ct == "c-draw"').map(identity).sort()).toEqual(compound.sort());
+		expect(codes('card_tag ?? ["c-draw"]').map(identity).sort()).toEqual(compound.sort());
+		expect(codes('ct !== "c-draw"').map(identity)).not.toContain(compound[0]);
+	});
+
+	it('asks the details of a tag', () => {
+		expect(codes('ct == "chaos-bag-add-curse{value:2}"')).toContain('07023');
+		expect(codes('ct == "chaos-bag-add-curse{value:!2}"')).not.toContain('07023');
+		expect(codes('ct == "clue-place-your-location{value:1,fromBank:!true}"')).toContain('03150');
+	});
+
+	it('counts what an upgrade of a customizable card does', () => {
+		expect(codes('ct == "tank-redirect-damage-horror"')).toContain('09021');
+	});
+
+	it('joins tags with the other fields', () => {
+		const roland = codes('ia = "01001" & ct == "c-draw"');
+		expect(roland.length).toBeGreaterThan(0);
+		expect(roland.every((code) => codes('ct == "c-draw"').includes(code))).toBe(true);
+		// Deep Knowledge and Faustian Bargain.
+		expect(codes('t == "event" & ct == "chaos-bag-add-curse{value:2}"')).toEqual([
+			'07023',
+			'07028'
+		]);
+	});
+
+	it('says what is wrong with a query', () => {
+		expect(searchCards('ct ==')).toEqual({ error: { kind: 'end' } });
+		expect(searchCards('ct == "c-draw" & )')).toEqual({ error: { kind: 'unexpected', text: ')' } });
+		expect(searchCards('ct == "c-draw" & in_deck >= 1')).toEqual({
+			error: { kind: 'unread', fields: ['in_deck'] }
+		});
+		expect(searchCards('')).toHaveProperty('cards');
+	});
+
+	it('adds and removes tags in the text of a query', () => {
+		expect(withTag('', 'c-draw')).toBe('ct == "c-draw"');
+		expect(withTag('t == "event" | t == "skill"', 'c-draw')).toBe(
+			'(t == "event" | t == "skill") & ct == "c-draw"'
+		);
+		expect(withTag('t == "event"', 'c-draw', true)).toBe('t == "event" & ct !== "c-draw"');
+
+		const query = 'ia = "01001" & ct ?? ["c-draw", "c-seal"] & ct !== "c-bless"';
+		expect(askedTags(query)).toEqual([
+			{ value: 'c-draw', without: false },
+			{ value: 'c-seal', without: false },
+			{ value: 'c-bless', without: true }
+		]);
+		expect(withoutTag(query, { value: 'c-seal', without: false })).toBe(
+			'ia = "01001" & ct ?? ["c-draw"] & ct !== "c-bless"'
+		);
+		expect(withoutTag(query, { value: 'c-bless', without: true })).toBe(
+			'ia = "01001" & ct ?? ["c-draw", "c-seal"]'
+		);
+		expect(withoutTag('ct == "c-draw" & t == "event"', { value: 'c-draw', without: false })).toBe(
+			't == "event"'
+		);
+		expect(withoutTag('t == "event" | (ct == "c-draw")', { value: 'c-draw', without: false })).toBe(
+			't == "event"'
+		);
+	});
+});

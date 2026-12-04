@@ -125,12 +125,15 @@
 	</FormLabelWithHelp>
 	{#if feedback}
 		<div
-			class="bg-primary-950/80 dark:bg-primary-950/70 mt-1 flex h-6 w-full max-w-xl items-center rounded p-2 text-xs {feedback.type ===
-			'info'
-				? 'text-white'
-				: feedback.type === 'error'
-					? 'text-red-300'
-					: 'text-green-300'}"
+			class={[
+				'bg-primary-950/80 dark:bg-primary-950/70 mt-1 flex h-6 w-full max-w-xl items-center rounded p-2 text-xs',
+				feedback.type === 'info'
+					? 'text-white'
+					: feedback.type === 'error'
+						? 'text-red-300'
+						: 'text-green-300',
+				feedback.message === undefined && 'invisible'
+			]}
 		>
 			{#if feedback.type !== 'info'}
 				<i class="w-3 fill-current">

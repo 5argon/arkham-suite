@@ -141,6 +141,10 @@ export const backRoutes = {
 		label: ({ backName }) => m.common_back_to({ name: backName! }),
 		parent: '/tool/tag-browser'
 	},
+	'/tool/tag-browser/search': {
+		label: () => m.common_back_to_tag_search(),
+		parent: '/tool/tag-browser'
+	},
 	'/tool/tag-browser/pack/[pack]': {
 		label: ({ backName }) => m.common_back_to({ name: backName! }),
 		parent: '/tool/tag-browser/cards'

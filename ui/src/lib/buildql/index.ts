@@ -1,3 +1,2 @@
-export * from './buildql.js';
-export * from './buildql-lines.js';
+export * from './query.js';
 export { default as BuildQlQuery } from './BuildQlQuery.svelte';

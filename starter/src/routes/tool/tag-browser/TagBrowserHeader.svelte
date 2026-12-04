@@ -1,6 +1,6 @@
 <!--
 @component
-The title and the Tags / Cards tabs of the tag browser's two front pages.
+The title and the Tags / Cards / Search tabs of the tag browser's front pages.
 -->
 <script lang="ts">
 	import { MarginFull, PageLead, Tabs } from '@5argon/arkham-life-ui';
@@ -9,15 +9,26 @@ The title and the Tags / Cards tabs of the tag browser's two front pages.
 	import OpenGraph from '$lib/components/OpenGraph.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 
-	let { active }: { active: 'tags' | 'cards' } = $props();
+	let { active }: { active: 'tags' | 'cards' | 'search' } = $props();
 
-	const tabs = [
-		{ label: m.tool_tag_browser_mode_tags() },
-		{ label: m.tool_tag_browser_mode_card() }
-	];
+	const pages = [
+		{ id: 'tags', label: m.tool_tag_browser_mode_tags(), href: resolve('/tool/tag-browser') },
+		{
+			id: 'cards',
+			label: m.tool_tag_browser_mode_card(),
+			href: resolve('/tool/tag-browser/cards')
+		},
+		{
+			id: 'search',
+			label: m.tool_tag_browser_mode_search(),
+			href: resolve('/tool/tag-browser/search')
+		}
+	] as const;
+
+	const tabs = pages.map((p) => ({ label: p.label }));
 
 	function onTabChange(index: number) {
-		goto(index === 0 ? resolve('/tool/tag-browser') : resolve('/tool/tag-browser/cards'));
+		goto(pages[index].href);
 	}
 </script>
 
@@ -38,5 +49,10 @@ The title and the Tags / Cards tabs of the tag browser's two front pages.
 />
 
 <MarginFull>
-	<Tabs direction="horizontal" {tabs} activeTabIndex={active === 'tags' ? 0 : 1} {onTabChange} />
+	<Tabs
+		direction="horizontal"
+		{tabs}
+		activeTabIndex={pages.findIndex((p) => p.id === active)}
+		{onTabChange}
+	/>
 </MarginFull>
