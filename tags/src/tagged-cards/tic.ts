@@ -1148,7 +1148,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosReveal.ChaosRevealTokenCurse },
       { type: TagTypeChaosReveal.ChaosRevealTokenBless },
       { type: TagTypeChaosPayoff.ChaosSymbolPayoff },
-      { type: TagTypePlayArea.PlayAreaPlayIgnoringCost },
+      { type: TagTypePlayArea.PlayAreaPlayIgnoringCost, self: true },
       { type: TagTypeSoak.SoakHealth, value: 3 },
       { type: TagTypeSoak.SoakSanity, value: 2 },
     ],

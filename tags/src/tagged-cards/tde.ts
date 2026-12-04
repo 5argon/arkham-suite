@@ -218,7 +218,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 },
-      { type: TagTypePlayArea.PlayAreaPlayIgnoringCost },
+      { type: TagTypePlayArea.PlayAreaPlayIgnoringCost, self: true },
       { type: TagTypeCostAction.CostActionSpendAmmo },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: "dynamic", action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
@@ -397,7 +397,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "agility"],
     tags: [
-      { type: TagTypePlayArea.PlayAreaPlayIgnoringCost },
+      { type: TagTypePlayArea.PlayAreaPlayIgnoringCost, self: true },
       { type: TagTypeCondition.ConditionCopies, zone: "hand" },
       { type: TagTypeGainResource.GainResourceYou, value: 2 },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },

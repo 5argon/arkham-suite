@@ -64,4 +64,9 @@ export interface TagPlayAreaFromInvestigator extends TagPlayAreaBase {
  */
 export interface TagPlayAreaPlayIgnoringCost extends TagPlayAreaBase {
   type: TagTypePlayArea.PlayAreaPlayIgnoringCost;
+  /**
+   * It plays only this card, or another copy of it (Tristan Botley, Easy Mark, Tony's .38 Long Colt):
+   * no other card gets cheaper, so it is not Economy, as cost-discount-self is not.
+   */
+  self?: true;
 }
