@@ -59,5 +59,8 @@ describe('card queries', () => {
 		expect(searched).toContain('ritaEvade');
 		expect(searched).toContain('fightEvents');
 		expect(searched).not.toContain('harveyDraws');
+		// A tag a text search would only roughly follow gets none.
+		expect(searched).not.toContain('ritaEvadePayoff');
+		expect(searched).not.toContain('evadePayoffCards');
 	});
 });

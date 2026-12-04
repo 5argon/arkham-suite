@@ -1,5 +1,7 @@
 /** Card filters that can say themselves as a BuildQL query, so a widget can send its cards to
- *  arkham.build's search. Only a filter BuildQL says exactly gets one: what the tags decide doesn't. */
+ *  arkham.build's search. Only a filter BuildQL says exactly gets one. A tag gets one only when it is
+ *  read off the very words the query looks for (the bold actions); a text search that only roughly
+ *  follows a tag would drift from it. */
 import type { Card } from '@5argon/arkham-kohaku';
 
 export type CardFilter = ((c: Card) => boolean) & {

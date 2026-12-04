@@ -523,6 +523,12 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				slug: 'evade-action-card-usage',
 				label: m.framework_label_evade_cards,
 				fullWidth: true
+			},
+			{
+				id: 'ritaEvadePayoff',
+				slug: 'evade-payoff-card-usage',
+				label: m.framework_label_evade_payoff_cards,
+				fullWidth: true
 			}
 		]
 	),

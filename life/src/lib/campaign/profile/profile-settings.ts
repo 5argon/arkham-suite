@@ -308,6 +308,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('difficultyReductionCards'),
 			full('succeedByCards'),
 			full('precisionCards'),
+			full('evadePayoffCards'),
 			full('damageCards'),
 			full('failBenefitCards'),
 			full('evidenceCards'),

@@ -41,6 +41,7 @@ import {
 	type SpotlightCard,
 	healsDamage,
 	healsHorror,
+	isEvadePayoff,
 	isResourceTalent,
 	isTarot,
 	isCircleUndoneMultiClass
@@ -775,6 +776,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	})),
 	succeedByCards: cardUtilization(hasTag('c-succeed-by')),
 	precisionCards: cardUtilization(hasTag('c-precision')),
+	evadePayoffCards: cardUtilization(isEvadePayoff),
 	damageCards: cardUtilization(hasTag('c-automatic-damage')),
 	failBenefitCards: cardUtilization(hasTag('c-fail-forward')),
 	evidenceCards: cardUtilization(hasTag('c-evidence')),

@@ -591,6 +591,15 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		wide
 	),
 	def(
+		'evadePayoffCards',
+		'evade-payoff-card-usage',
+		m.framework_label_evade_payoff_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
 		'damageCards',
 		'non-fight-damage-card-usage',
 		m.framework_label_damage_cards,

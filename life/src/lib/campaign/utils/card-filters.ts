@@ -144,6 +144,10 @@ export const healsHorror = hasTag(
 	'heal-horror-self'
 );
 
+/** Rewarded after an enemy is evaded (Pickpocketing). No BuildQL: a text search would only
+ *  roughly follow the tag and drift from it. */
+export const isEvadePayoff = hasTag('timing-after-evade-enemy');
+
 const pumpsResources = hasTag('stats-mod-pump-resource');
 const paysForOthers = hasTag('cost-alternate-payment');
 /** A talent that turns your resources into skill value, unlike one of Edge of the Earth's that three
