@@ -186,12 +186,18 @@ const pumpsOwnResources = allOf(
 	lacksTag('cost-alternate-payment')
 );
 
-/** Spends a lot of resources from your pool: an ability that spends 3 or more at once, or as many as
- *  you choose (Lola Santiago's X, Dalkura's 1-5), not with tokens on the card (evidence); a stat pumped
+/** Spends a lot of resources from your pool: an ability, or committing a card, that spends 3 or more at
+ *  once, or as many as you choose (Lola Santiago's X, Dalkura's 1-5, "Watch this!"'s up to 3), not with
+ *  tokens on the card (evidence); a stat pumped
  *  with them (Streetwise); or an event costing 5 or more (Name Your Price). */
 export const isBigSpending = anyOf(
 	hasTagWhere(
-		['cost-free-spend-resource', 'cost-reaction-spend-resource', 'cost-action-spend-resource'],
+		[
+			'cost-free-spend-resource',
+			'cost-reaction-spend-resource',
+			'cost-action-spend-resource',
+			'cost-commit-spend-resource'
+		],
 		{ source: { not: 'card' }, value: { atLeast: 3 } },
 		{ source: { not: 'card' }, value: 'dynamic' }
 	),

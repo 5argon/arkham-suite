@@ -85,6 +85,7 @@ describe('card tags', () => {
 		expect(isBigSpending(named('Streetwise'))).toBe(true);
 		expect(isBigSpending(named('Lola Santiago'))).toBe(true);
 		expect(isBigSpending(named('High Roller'))).toBe(true);
+		expect(isBigSpending(named('"Watch this!"'))).toBe(true);
 		// 2 at a time, or an asset however much it costs.
 		expect(isBigSpending(named('Small Favor'))).toBe(false);
 		expect(isBigSpending(named('Luke Robinson'))).toBe(false);
