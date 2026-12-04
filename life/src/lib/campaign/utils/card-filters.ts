@@ -261,6 +261,20 @@ export const isSkullPayoff = allOf(
 /** An asset with an ability that exhausts it (Duke, Olive McBride), for one that readies it. */
 export const isSelfExhaustingAsset = allOf(ofCardType(CardType.Asset), hasTag('c-exhausts'));
 
+/** An asset worth playing again: one that can be defeated, with health or sanity (not an ally), or one
+ *  whose uses playing it again renews (Canteen, and an ally like Venturer). */
+export const isExpendableAsset = allOf(
+	ofCardType(CardType.Asset),
+	anyOf(allOf(lacksTrait('ally'), anyOf(hasHealth(1), hasSanity(1))), hasTag('c-uses'))
+);
+
+/** An asset that puts itself in the discard pile: discarding itself for its ability (Beat Cop), when its
+ *  uses run out (Schoffner's Catalogue, Hunter's Instinct), or after its effect. */
+export const isSelfDiscardingAsset = allOf(
+	ofCardType(CardType.Asset),
+	hasTag('c-discard-self', 'discard-from-play-self', 'discard-from-play-self-no-uses')
+);
+
 /** Can add exactly 2 curse tokens to the chaos bag: it adds 2 (Deep Knowledge), or as many as you choose
  *  up to 2 or more (Ríastrad's "up to 3"), or any number you choose (Rite of Equilibrium's X). */
 export const addsTwoCurses = hasTagWhere(

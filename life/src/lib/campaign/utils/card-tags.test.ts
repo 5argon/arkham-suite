@@ -12,6 +12,8 @@ import {
 	findsSkull,
 	isSkullPayoff,
 	isSelfExhaustingAsset,
+	isExpendableAsset,
+	isSelfDiscardingAsset,
 	isClueDropping,
 	isInvestigationSucceedBy,
 	placesOwnClue,
@@ -112,6 +114,15 @@ describe('card tags', () => {
 		expect(isSkullPayoff(named('Blessed Blade'))).toBe(false);
 		expect(isSelfExhaustingAsset(named('Duke'))).toBe(true);
 		expect(isSelfExhaustingAsset(named('Song of the Dead'))).toBe(false);
+		// Can be defeated, not as an ally; or its uses renew, an ally too.
+		for (const name of ['Leather Coat', 'Canteen', 'Venturer']) {
+			expect(isExpendableAsset(named(name)), name).toBe(true);
+		}
+		expect(isExpendableAsset(named('Beat Cop'))).toBe(false);
+		for (const name of ["Schoffner's Catalogue", "Hunter's Instinct", 'Beat Cop']) {
+			expect(isSelfDiscardingAsset(named(name)), name).toBe(true);
+		}
+		expect(isSelfDiscardingAsset(named('Canteen'))).toBe(false);
 	});
 
 	it('needs nothing of the card text', () => {
@@ -127,6 +138,8 @@ describe('card tags', () => {
 			findsSkull,
 			isSkullPayoff,
 			isSelfExhaustingAsset,
+			isExpendableAsset,
+			isSelfDiscardingAsset,
 			isInvestigationSucceedBy,
 			placesOwnClue,
 			isResourceTalent,

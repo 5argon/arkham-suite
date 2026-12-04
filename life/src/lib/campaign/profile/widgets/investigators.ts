@@ -472,14 +472,20 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
-	// William Yorick
+	// William Yorick: his ability plays an asset or event from his discard pile
 	investigatorWidgets(
 		['03005'],
 		[
 			{
-				id: 'yorickSoakAssets',
-				slug: 'non-ally-health-sanity-asset-usage',
-				label: m.framework_label_soak_assets,
+				id: 'yorickExpendableAssets',
+				slug: 'expendable-asset-usage',
+				label: m.framework_label_expendable_assets,
+				fullWidth: true
+			},
+			{
+				id: 'yorickSelfDiscardingAssets',
+				slug: 'self-discarding-asset-usage',
+				label: m.framework_label_self_discarding_assets,
 				fullWidth: true
 			}
 		]

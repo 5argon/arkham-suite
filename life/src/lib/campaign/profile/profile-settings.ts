@@ -399,7 +399,8 @@ function normalizeCampaignLogOnly(raw: unknown): Record<string, boolean> {
 /** Widget ids a stored layout may still name, with the id each one became. */
 const RENAMED_WIDGETS: Record<string, string> = {
 	investigatorRoster: 'investigatorUsage',
-	cardLoadout: 'cardSlots'
+	cardLoadout: 'cardSlots',
+	yorickSoakAssets: 'yorickExpendableAssets'
 };
 
 /** Widgets no longer offered on a pane, with the one that took their place there. */
