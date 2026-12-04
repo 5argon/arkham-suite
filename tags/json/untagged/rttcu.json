@@ -54,7 +54,8 @@
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 3 }",
    "{ type: TagTypeCostReaction.CostReactionDiscardSelf }",
    "{ type: TagTypeTimingGame.TimingGameBegins }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }"
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }",
+   "{ type: TagTypeSkillValue.SkillValueMarginAdjust, on: \"success\" }"
   ]
  },
  {

@@ -135,7 +135,8 @@
   "tags": [
    "{ type: TagTypeTimingSkill.TimingSkillSt6DetermineResult, timing: TimingQualifier.When }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 }",
-   "{ type: TagTypeSkillCommit.SkillCommitWildIcon }"
+   "{ type: TagTypeSkillCommit.SkillCommitWildIcon }",
+   "{ type: TagTypeSkillValue.SkillValueMarginAdjust, on: \"success\" }"
   ]
  },
  {
@@ -242,7 +243,8 @@
   "tags": [
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 3 }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
-   "{ type: TagTypeTimingSkill.TimingSkillSt6DetermineResult, timing: TimingQualifier.When }"
+   "{ type: TagTypeTimingSkill.TimingSkillSt6DetermineResult, timing: TimingQualifier.When }",
+   "{ type: TagTypeSkillValue.SkillValueMarginAdjust, on: \"success\" }"
   ]
  },
  {
