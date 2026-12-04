@@ -15,6 +15,11 @@ interface TagStatsModAddStatBase extends TagBase {
    * Which action this addition applies to, when restricted to one.
    */
   action?: TestingBasicAction;
+  /**
+   * Added to another investigator's test, not yours (Double Team: your [agility] to the performing
+   * investigator's attack). Support.
+   */
+  other?: true;
 }
 
 /**

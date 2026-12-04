@@ -4535,6 +4535,63 @@
     },
     {
      "tag": "commit-other-investigator"
+    },
+    {
+     "tag": "stats-mod-add-stat",
+     "where": {
+      "other": true
+     }
+    }
+   ]
+  },
+  "c-testless": {
+   "name": "Testless",
+   "description": "Gets a result with no skill test, whatever your skills: clues, damage, evading, moving or removing an enemy, or succeeding outright (e.g. Sneak Attack, Toe to Toe).",
+   "members": [
+    {
+     "tag": "testless-clue"
+    },
+    {
+     "tag": "testless-damage-your-location"
+    },
+    {
+     "tag": "testless-damage-your-location-multiple"
+    },
+    {
+     "tag": "testless-damage-connecting-location"
+    },
+    {
+     "tag": "testless-damage-attacking-enemy"
+    },
+    {
+     "tag": "testless-damage-engaged-enemy"
+    },
+    {
+     "tag": "testless-damage-evaded-enemy"
+    },
+    {
+     "tag": "damage-redirect-attack"
+    },
+    {
+     "tag": "location-move-damage"
+    },
+    {
+     "tag": "testless-evade"
+    },
+    {
+     "tag": "auto-evade"
+    },
+    {
+     "tag": "auto-success"
+    },
+    {
+     "tag": "testless-move-enemy"
+    },
+    {
+     "tag": "enemy-mitigation-defeat"
+    },
+    {
+     "tag": "enemy-mitigation-discard"
     }
    ]
   },

@@ -1272,6 +1272,8 @@ export const tagStrings: Record<string, Record<string, string>> = {
     "tag_compound_uses": "Uses",
     "desc_compound_uses": "Starts with uses of its own (Canteen's 3 supplies), which playing it again renews.",
     "tag_compound_near_death": "Near Death",
+    "tag_compound_testless": "Testless",
+    "desc_compound_testless": "Gets a result with no skill test, whatever your skills: clues, damage, evading, moving or removing an enemy, or succeeding outright (e.g. Sneak Attack, Toe to Toe).",
     "desc_compound_near_death": "Better the more hurt you are: with little health or sanity left, or scaling with the damage or horror on you (e.g. Desperate Search, Fight or Flight).",
     "tag_compound_precision": "Precision",
     "desc_compound_precision": "Rewards succeeding by an exact amount, or adjusts the amount to reach it (Book of Verse).",
