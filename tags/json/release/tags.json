@@ -4546,7 +4546,7 @@
   },
   "c-testless": {
    "name": "Testless",
-   "description": "Gets a result with no skill test, whatever your skills: clues, damage, evading, moving or removing an enemy, or succeeding outright (e.g. Sneak Attack, Toe to Toe).",
+   "description": "Gets a result with no skill test, whatever your skills: clues, damage, evading, moving or removing an enemy (e.g. Sneak Attack, Stray Cat). Not an effect during a skill test, such as an \"if successful\" result or an automatic success (Cheap Shot, Toe to Toe).",
    "members": [
     {
      "tag": "testless-clue"
@@ -4580,9 +4580,6 @@
     },
     {
      "tag": "auto-evade"
-    },
-    {
-     "tag": "auto-success"
     },
     {
      "tag": "testless-move-enemy"

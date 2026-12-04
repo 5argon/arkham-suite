@@ -81,6 +81,7 @@ import {
   TagTypeTestRepeat,
   TagTypeTestless,
   TagTypeTimingAfter,
+  TagTypeTimingSkill,
   TagTypeTimingWhen,
   TagTypeTraitSupport,
   TagTypeUsesAccumulate,
@@ -1318,10 +1319,15 @@ export const compoundTagNearDeath = defineCompound({
   ],
 });
 
-/** Testless: a result with no skill test, so whatever your skills: clues, damage, evading, moving or
- *  removing an enemy, or succeeding outright (Sneak Attack, Toe to Toe, Lola Santiago). An effect
- *  that needs a test's result first (Cheap Shot, Belly of the Beast) still carries these; a consumer
- *  leaves it out by its skill-test-condition / skill-value / after-test timing tags. */
+/**
+ * Testless: a result with no skill test, so whatever your skills: clues, damage, evading, moving or
+ * removing an enemy (Sneak Attack, Stray Cat, Lola Santiago). By the rules, an effect during skill test
+ * timing is part of the test: "if this test is successful", or an amount succeeded or failed by,
+ * resolves in ST.7 (Cheap Shot's evade, Long Shot's damage), and "automatically succeeds" still makes
+ * the test (Toe to Toe), unlike "automatically evades" (Stray Cat). Such a card is left out, and so is
+ * one waiting on a test's result first (Belly of the Beast after an evade, "Look what I found!" after a
+ * failed one).
+ */
 export const compoundTagTestless = defineCompound({
   type: CompoundTagType.Testless,
   tags: [
@@ -1336,10 +1342,19 @@ export const compoundTagTestless = defineCompound({
     TagTypeLocationMove.LocationMoveDamage,
     TagTypeTestless.TestlessEvade,
     TagTypeAuto.AutoEvade,
-    TagTypeAuto.AutoSuccess,
     TagTypeTestless.TestlessMoveEnemy,
     TagTypeEnemyMitigation.EnemyMitigationDefeat,
     TagTypeEnemyMitigation.EnemyMitigationDiscard,
+  ],
+  notWith: [
+    ...Object.values(TagTypeTimingSkill),
+    ...Object.values(TagTypeSkillTestCondition),
+    ...Object.values(TagTypeSkillValue),
+    TagTypeStatsModAddStat.StatsModAddStat,
+    TagTypeTimingAfter.TimingAfterEvadeEnemy,
+    TagTypeTimingAfter.TimingAfterFailSkillTest,
+    TagTypeTimingAfter.TimingAfterSuccessfullyInvestigate,
+    TagTypeTimingWhen.TimingWhenWouldFailTest,
   ],
 });
 
