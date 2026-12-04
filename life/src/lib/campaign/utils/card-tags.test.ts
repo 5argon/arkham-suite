@@ -119,6 +119,9 @@ describe('card tags', () => {
 			expect(isExpendableAsset(named(name)), name).toBe(true);
 		}
 		expect(isExpendableAsset(named('Beat Cop'))).toBe(false);
+		// Replenishes its uses each round; a mask only when something happens.
+		expect(isExpendableAsset(named('Prophetic'))).toBe(false);
+		expect(isExpendableAsset(named('Wolf Mask'))).toBe(true);
 		for (const name of ["Schoffner's Catalogue", "Hunter's Instinct", 'Beat Cop']) {
 			expect(isSelfDiscardingAsset(named(name)), name).toBe(true);
 		}

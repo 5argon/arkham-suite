@@ -29,7 +29,7 @@ import {
 	type CardFilter
 } from './card-query';
 import * as filters from './card-filters';
-import { hasTag, hasTagWhere, lacksTag } from './card-tags';
+import { hasTag, hasTagWhere, lacksTag, lacksTagWhere } from './card-tags';
 
 const { hasTrait, levelBetween, typeWithTrait } = filters;
 
@@ -97,7 +97,8 @@ describe('card queries', () => {
 			['typeWithTrait', typeWithTrait(CardType.Event, 'tactic')],
 			['lacksTag', lacksTag('c-draw', 'c-seal')],
 			['hasTagWhere', hasTagWhere('chaos-bag-add-curse', { value: { not: 2 } })],
-			['hasTagWhere atLeast', hasTagWhere('chaos-bag-add-curse', { value: { atLeast: 3 } })]
+			['hasTagWhere atLeast', hasTagWhere('chaos-bag-add-curse', { value: { atLeast: 3 } })],
+			['lacksTagWhere', lacksTagWhere('uses-replenish', { conditional: false })]
 		];
 		// A text search only roughly follows the tags of the bold actions and Fast.
 		const exact = [...said, ...made].filter(

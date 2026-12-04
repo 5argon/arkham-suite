@@ -116,17 +116,12 @@ function detailsQuery(details: WantedDetails): string {
 		.join(',');
 }
 
-/** Has one of these tags with the details, or with any of the other sets of details given:
- *  `hasTagWhere('chaos-bag-add-curse', { value: 2 })`. A form of a customizable card has its printed
- *  tags and its upgrade's. Says itself with the details in braces, `ct == "chaos-bag-add-curse{value:2}"`. */
-export function hasTagWhere(
-	types: string | string[],
-	...alternatives: [WantedDetails, ...WantedDetails[]]
-): CardFilter {
+/** Whether a card has one of these tags with one of the sets of details, and the tags in a query. */
+function tagsWhere(types: string | string[], alternatives: WantedDetails[]) {
 	const ids = typeof types === 'string' ? [types] : types;
 	for (const id of ids) askedTags.add(id);
-	return queried(
-		(c) => {
+	return {
+		has: (c: Card) => {
 			const upgrade = FORM_UPGRADE.get(c);
 			return (DETAILS[c.code] ?? []).some(
 				(t) =>
@@ -135,8 +130,29 @@ export function hasTagWhere(
 					alternatives.some((details) => hasDetails(t, details))
 			);
 		},
-		tagQuery(ids.flatMap((id) => alternatives.map((d) => `${id}{${detailsQuery(d)}}`)))
-	);
+		values: ids.flatMap((id) => alternatives.map((d) => `${id}{${detailsQuery(d)}}`))
+	};
+}
+
+/** Has one of these tags with the details, or with any of the other sets of details given:
+ *  `hasTagWhere('chaos-bag-add-curse', { value: 2 })`. A form of a customizable card has its printed
+ *  tags and its upgrade's. Says itself with the details in braces, `ct == "chaos-bag-add-curse{value:2}"`. */
+export function hasTagWhere(
+	types: string | string[],
+	...alternatives: [WantedDetails, ...WantedDetails[]]
+): CardFilter {
+	const { has, values } = tagsWhere(types, alternatives);
+	return queried(has, tagQuery(values));
+}
+
+/** Has none of these tags with the details: `lacksTagWhere('uses-replenish', { conditional: false })`,
+ *  `ct !== "uses-replenish{conditional:false}"`. */
+export function lacksTagWhere(
+	types: string | string[],
+	...alternatives: [WantedDetails, ...WantedDetails[]]
+): CardFilter {
+	const { has, values } = tagsWhere(types, alternatives);
+	return queried((c) => !has(c), tagQuery(values, true));
 }
 
 /** Whether the tags package knows the card. */

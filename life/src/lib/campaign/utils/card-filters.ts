@@ -19,7 +19,7 @@ import {
 	cardPrintings
 } from '$lib/campaign/decks/card-identity';
 import { countedDecks, type CountedDecks, type DeckSource } from '$lib/campaign/decks/deck-views';
-import { hasTag, hasTagWhere, lacksTag } from './card-tags';
+import { hasTag, hasTagWhere, lacksTag, lacksTagWhere } from './card-tags';
 import { allOf, anyOf, noneOf, oneOf, queried, type CardFilter } from './card-query';
 import { isCardOwned } from './ownership';
 import type { UsageShare } from '$lib/campaign/decks/card-views';
@@ -262,10 +262,14 @@ export const isSkullPayoff = allOf(
 export const isSelfExhaustingAsset = allOf(ofCardType(CardType.Asset), hasTag('c-exhausts'));
 
 /** An asset worth playing again: one that can be defeated, with health or sanity (not an ally), or one
- *  whose uses playing it again renews (Canteen, and an ally like Venturer). */
+ *  whose uses playing it again renews (Canteen, and an ally like Venturer); not one that replenishes
+ *  them itself each round (Prophetic). */
 export const isExpendableAsset = allOf(
 	ofCardType(CardType.Asset),
-	anyOf(allOf(lacksTrait('ally'), anyOf(hasHealth(1), hasSanity(1))), hasTag('c-uses'))
+	anyOf(
+		allOf(lacksTrait('ally'), anyOf(hasHealth(1), hasSanity(1))),
+		allOf(hasTag('c-uses'), lacksTagWhere('uses-replenish', { conditional: false }))
+	)
 );
 
 /** An asset that puts itself in the discard pile: discarding itself for its ability (Beat Cop), when its
