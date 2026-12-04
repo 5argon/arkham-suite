@@ -401,6 +401,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	calvinToughAssets: backGrid('regular', isToughAsset),
 	calvinDefeatPrevention: backGrid('regular', preventsDefeat),
 	calvinSelfHarm: backGrid('regular', hurtsYourself),
+	calvinNearDeath: backGrid('regular', hasTag('c-near-death')),
 	mateoElderSign: frontCards('regular', forcesElderSign),
 	mateoTokenManipulation: frontCards('regular', findsElderSign),
 	mateoBless: frontCards('parallel', hasTag('c-bless')),

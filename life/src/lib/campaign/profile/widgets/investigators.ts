@@ -583,6 +583,12 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				slug: 'self-damage-horror-card-usage',
 				label: m.framework_label_self_harm,
 				fullWidth: true
+			},
+			{
+				id: 'calvinNearDeath',
+				slug: 'near-death-payoff-card-usage',
+				label: m.framework_label_near_death,
+				fullWidth: true
 			}
 		]
 	),

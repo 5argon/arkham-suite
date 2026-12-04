@@ -152,6 +152,11 @@ describe('card tags', () => {
 		expect(preventsDefeat(named('Fearless'))).toBe(false);
 		expect(hurtsYourself(named('Ward of Protection'))).toBe(true);
 		expect(hurtsYourself(named('Perseverance'))).toBe(false);
+		// Better the more hurt you are; not better while healthy.
+		for (const name of ['Fight or Flight', 'Sacrificial Doll', 'Desperate Search', 'Rough']) {
+			expect(hasTag('c-near-death')(named(name)), name).toBe(true);
+		}
+		expect(hasTag('c-near-death')(named('Anatomical Diagrams'))).toBe(false);
 	});
 
 	it('needs nothing of the card text', () => {

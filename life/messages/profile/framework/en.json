@@ -429,6 +429,7 @@
 	"framework_label_tough_assets": "Health / Sanity Asset Usage",
 	"framework_label_defeat_prevention": "Defeat Prevention Card Usage",
 	"framework_label_self_harm": "Self Damage / Horror Card Usage",
+	"framework_label_near_death": "Near Death Payoff Card Usage",
 	"framework_label_mateo_elder_sign": "Elder Sign Forcing Card Usage in Regular Front Decks",
 	"framework_label_mateo_token_manipulation": "Token Manipulation Card Usage in Regular Front Decks",
 	"framework_label_mateo_bless": "Bless Token Card Usage in Parallel Front Decks",
