@@ -11,6 +11,7 @@ import {
 import type { CardItem } from '@5argon/arkham-life-ui';
 import { cardByCode, getAllCards } from '$lib/card-data';
 import { COVERAGE_AWARDS, type CoverageAward } from '$lib/campaign/profile/profile-settings';
+import { anyForm } from '$lib/campaign/utils/card-forms';
 import { isCardOwned } from '$lib/campaign/utils/ownership';
 import type {
 	CardCount,
@@ -115,14 +116,15 @@ function litItems(cards: Card[], cardStats: CardStats): { items: CardItem[]; pla
 	return { items, played: items.filter((i) => (i.iconCount ?? 0) > 0).length };
 }
 
-/** The icon-grid items for a card-filter widget: every owned player card matching `predicate`. */
+/** The icon-grid items for a card-filter widget: every owned player card matching `predicate`, a
+ *  customizable one in any of its forms. */
 export function utilizationItems(
 	predicate: (c: Card) => boolean,
 	cardStats: CardStats,
 	ownedProducts: Product[] | null,
 	cls: string | null
 ): { items: CardItem[]; played: number } {
-	return litItems(ownedCanonCards(ownedProducts, cls).filter(predicate), cardStats);
+	return litItems(ownedCanonCards(ownedProducts, cls).filter(anyForm(predicate)), cardStats);
 }
 
 /** The icon-grid items for one product: each of its player cards, lit when any printing was run. */

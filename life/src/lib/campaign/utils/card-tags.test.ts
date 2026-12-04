@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { BasicAction, type Card } from '@5argon/arkham-kohaku';
+import cardTags from '$lib/data/card-tags.json';
 import { canonPlayerCards } from '$lib/campaign/decks/card-identity';
 import { INVESTIGATOR_RENDERERS } from '$lib/components/profile/_framework/investigator-renderers';
 import { SHARED_RENDERERS } from '$lib/components/profile/_framework/shared-renderers';
+import { anyForm, cardForms } from './card-forms';
 import {
 	eventWithAction,
 	hasAction,
 	healsDamage,
 	healsHorror,
+	hasTrait,
+	isCustomizable,
 	isFastEvent,
 	isResourceTalent,
 	isTarot
@@ -29,6 +33,22 @@ describe('card tags', () => {
 				.filter((c) => !isTagged(c))
 				.map((c) => c.name)
 		).toEqual([]);
+	});
+
+	it('has what the upgrades of a customizable card give, each in its own form', () => {
+		const customizable = canonPlayerCards().filter(isCustomizable);
+		expect(Object.keys(cardTags.upgrades).sort()).toEqual(customizable.map((c) => c.code).sort());
+		for (const c of customizable) {
+			const ids = cardTags.cards[c.code as keyof typeof cardTags.cards];
+			for (const { option, boxes } of cardTags.upgrades[c.code as keyof typeof cardTags.upgrades])
+				expect(c.customizationOptions?.[option]?.xp, `${c.name} ${option}`).toBe(boxes);
+			for (const id of ids) expect(anyForm(hasTag(id))(c), `${c.name} ${id}`).toBe(true);
+		}
+		const axe = customizable.find((c) => c.name === 'Runic Axe')!;
+		const forms = cardForms(axe).map((f) => f.card);
+		expect(forms.map(hasTrait('relic'))).toEqual(forms.map((_, i) => i === 1));
+		expect(forms.map(healsHorror)).toEqual(forms.map((_, i) => i === 2));
+		expect(forms.every(hasAction(BasicAction.Fight))).toBe(true);
 	});
 
 	it('needs nothing of the card text', () => {

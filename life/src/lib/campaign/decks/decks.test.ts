@@ -7,7 +7,8 @@ import {
 	CardType,
 	Product,
 	Slot,
-	type Card
+	type Card,
+	type CardCode
 } from '@5argon/arkham-kohaku';
 import type {
 	CardStat,
@@ -85,7 +86,15 @@ import {
 import { COVERAGE_AWARDS } from '$lib/campaign/profile/profile-settings';
 import { deckCareerAccumulator, type DeckInput } from './deck-career';
 import { choiceCounts, choiceSets } from './deck-choices';
-import { secondaryClassCards, secondaryClasses, splashableCards, usableCards } from './deck-access';
+import {
+	secondaryClassCards,
+	secondaryClasses,
+	splashableCards,
+	usableCards,
+	usableForms
+} from './deck-access';
+import { anyForm } from '$lib/campaign/utils/card-forms';
+import { hasTag } from '$lib/campaign/utils/card-tags';
 import { buildDeckHistory, namedInsightDecks } from './deck-history';
 import { emptyDeckTotals } from './deck-totals';
 import { parseDeckVersions, type DeckVersionSlots } from './deck-versions';
@@ -613,6 +622,34 @@ describe('what an investigator can use', () => {
 		expect(jenny.has(code('Studious', 3))).toBe(false);
 		// On her own back Zoey only splashes.
 		expect(secondaryClasses('02001')).toEqual([]);
+	});
+
+	it('takes the upgrades of a customizable card its boxes leave within the level', () => {
+		const [axe, powerWord, grizzled] = ['Runic Axe', 'Power Word', 'Grizzled'].map((name) =>
+			cardByCode(code(name, 0))!
+		);
+		const reducesDifficulty = hasTag('test-difficulty-reduce');
+		const takes = (
+			investigator: CardCode,
+			card: Card,
+			pred: (form: Card) => boolean = () => true
+		) => (usableForms(investigator).get(card.code) ?? []).some(pred);
+		// Nemesis reduces difficulty: 3 boxes, so level 2, and Zoey Samaras splashes only level 0.
+		expect(anyForm(reducesDifficulty)(grizzled)).toBe(true);
+		expect(takes('02001', grizzled)).toBe(true);
+		expect(takes('02001', grizzled, reducesDifficulty)).toBe(false);
+		expect(takes('02005', grizzled, reducesDifficulty)).toBe(true);
+		// Heirloom makes the axe a Relic, for Ursula Downs.
+		expect(takes('04002', axe)).toBe(true);
+		expect(usableCards('04002').has(powerWord.code)).toBe(false);
+		// Mercy heals, for Carolyn Fern and Vincent Lee, who may check other boxes beside it.
+		expect(anyForm(healsHorror)(powerWord)).toBe(true);
+		expect(takes('05001', powerWord, healsHorror)).toBe(true);
+		expect(takes('09004', powerWord, healsDamage)).toBe(true);
+		expect(takes('09004', powerWord, hasTag('c-non-fight-damage'))).toBe(true);
+		// A Weapon of level 1 or more is nothing for Carolyn Fern.
+		expect(takes('05001', axe)).toBe(true);
+		expect(takes('05001', axe, healsHorror)).toBe(false);
 	});
 
 	it('splashes only level 0 cards of other classes', () => {

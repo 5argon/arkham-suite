@@ -8,7 +8,7 @@ import type { CustomizableScan } from '$lib/campaign/decks/insight-scan';
 import type { CardsSegment, LogsSegment, MetaSegment } from '$lib/profile/profile-types';
 
 /** Bump when a builder's output changes, so a running session drops segments built by older code. */
-export const CACHE_VERSION = 173;
+export const CACHE_VERSION = 174;
 
 /** The cache key for the account-wide profile. */
 export const ACCOUNT_SUBJECT = '__account__';
