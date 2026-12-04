@@ -589,6 +589,7 @@
   },
   "gain-resource-*": {
     "rulings": [
+      "A gain handed over first and taken back if the test fails (Out the Door) is Economy, a gamble on the test, and never spending: the money comes first, the inverse of spending (ruled 2026-12-05). No refund, no loan detail; its skill-test-condition-fail{penalty} says the loss.",
       "refund: true on gain-resource-you when the card gains back exactly what it made you spend (High Roller: spend 3, gain 3 if you succeed; ruled 2026-12-04). No income, so not Economy; Big Money, since it needs the pool and keeps it. Gaining MORE than spent is an investment, not a refund (\"Watch this!\" and parallel Skids gain twice).",
       "Variable amounts use value:\"dynamic\" (the old dynamic?:boolean flag is retired). Conditional-upgrade gains tag both values (Cryptic Writings 3 AND 4)."
     ]
