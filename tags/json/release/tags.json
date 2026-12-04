@@ -2773,7 +2773,7 @@
   },
   "c-automatic-damage": {
    "name": "Automatic Damage",
-   "description": "Deals damage other than by its own Fight: without a test, on top of any attack, or an attack's damage sent elsewhere.",
+   "description": "Deals damage without an attack of its own: without a test, or an attack's damage sent elsewhere. Not damage added to an attack.",
    "members": [
     {
      "tag": "testless-damage-your-location",
@@ -2809,12 +2809,6 @@
      "tag": "testless-damage-evaded-enemy",
      "unless": {
       "ownFight": true
-     }
-    },
-    {
-     "tag": "damage-plus",
-     "where": {
-      "attack": "any"
      }
     },
     {

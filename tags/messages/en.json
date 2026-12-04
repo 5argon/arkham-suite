@@ -1257,7 +1257,7 @@
   "tag_compound_precision": "Precision",
   "desc_compound_precision": "Rewards succeeding by an exact amount, or adjusts the amount to reach it (Book of Verse).",
   "tag_compound_automatic_damage": "Automatic Damage",
-  "desc_compound_automatic_damage": "Deals damage other than by its own Fight: without a test, on top of any attack, or an attack's damage sent elsewhere.",
+  "desc_compound_automatic_damage": "Deals damage without an attack of its own: without a test, or an attack's damage sent elsewhere. Not damage added to an attack.",
   "tag_compound_dreaming": "Dreaming",
   "desc_compound_dreaming": "Dreaming cards and everything that works with dreams.",
   "tag_compound_deck_search": "Deck Search",
