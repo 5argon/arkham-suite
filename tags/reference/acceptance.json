@@ -236,7 +236,7 @@
   {
    "id": "evade-payoff",
    "for": "Rita Young: Evade Payoff Card Usage",
-   "anyOf": ["timing-after-evade-enemy"],
+   "anyOf": ["timing-after-evade-enemy", "timing-after-successfully-evade-enemy"],
    "note": "Checked against every text with an evade trigger (2026-12-04): \"after you evade\", \"successfully evade\", \"is evaded\", and an attached enemy's \"after you evade this enemy\" (Transmogrify). Not what helps while evading (String Along, Trench Coat), nor a failed evasion (Dumb Luck, Daniel Jameson).",
    "cards": ["01046", "01083", "03195", "05160", "07305", "09067", "09073", "10042", "10050", "10058", "11035", "12048", "12054", "60368", "60382"]
   },

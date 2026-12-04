@@ -101,9 +101,10 @@
       "Use the optional action arg to discriminate multiple base-set abilities on one card (Duke: combat-4 for Fight vs intellect-4 for Investigate must differ by action, not be two identical tags)."
     ]
   },
-  "timing-when-defeat-enemy": {
+  "timing-after-defeat-enemy": {
     "rulings": [
-      "A PERSISTENT 'when/after you defeat an enemy' window only. A rider on the card's OWN attack ('Fight. If this attack defeats…') does NOT get this tag — the card's own success is skill-test-condition-successful territory (Meat Cleaver, Timeworn Brand, Coup de Grâce, Enchanted Blade(3), Detective's Colt 05009 all stripped)."
+      "A PERSISTENT 'when/after you defeat an enemy' window only. A rider on the card's OWN attack ('Fight. If this attack defeats…') does NOT get this tag — the card's own success is skill-test-condition-successful territory (Meat Cleaver, Timeworn Brand, Coup de Grâce, Enchanted Blade(3), Detective's Colt 05009 all stripped).",
+      "Renamed from timing-when-defeat-enemy (2026-12-05): nearly every text says \"After you defeat an enemy\". \"When attached enemy is defeated\" (Aember Rot, On the Hunt) is lightly made the same."
     ]
   },
   "timing-after-successfully-investigate": {
@@ -121,9 +122,9 @@
       "The heal-payoff archetype window (Carolyn Fern 05001, Hypnotic Therapy 05007)."
     ]
   },
-  "timing-after-play-card-of-trait": {
+  "timing-after-play-card": {
     "rulings": [
-      "trait is OPTIONAL; optional cardType (\"event\"|\"asset\"|\"skill\") covers 'after you play an event' (Wendy's Amulet 01514 {cardType:\"event\"}, Double Double 05320)."
+      "trait is OPTIONAL; optional cardType (\"event\"|\"asset\"|\"skill\") covers 'after you play an event' (Wendy's Amulet 01514 {cardType:\"event\"}, Double Double 05320). Renamed from timing-after-play-card-of-trait (2026-12-05) since it takes a card type too."
     ]
   },
   "timing-when-take-damage": {
@@ -272,7 +273,7 @@
       "Copies sharing ONE slot (Empower Self trio, copies:3). Not slot-additional (extra slot) and not slot-convert (type change)."
     ]
   },
-  "cancel-use-instead": {
+  "ignore-use-instead": {
     "rulings": [
       "Ignore a forced 'use X instead of Y' substitution (Empower Self trio); stat arg = the protected stat. The inverse of stats-mod-use-instead."
     ]
@@ -847,7 +848,7 @@
   },
   "cancel-damage": {
     "rulings": [
-      "ignore: true when the text IGNORES the effect instead of cancelling it (Deny Existence), or just doesn't resolve it (All In's weaknesses). Cancel Effect leaves those out, Ignore Effect takes the ignored ones; the wider Cancel compound has both."
+      "Cancel-* is the word cancel. Ignoring an aspect of an effect is ignore-* (ruled 2026-12-05: Deny Existence was cancel-* with ignore: true): ignore-damage, ignore-horror, ignore-lose-action, ignore-lose-resource, ignore-discard-from-hand, ignore-use-instead (Empower Self), and ignore-weakness-draw for All In's weaknesses shuffled back without resolving. Cancel Effect is every cancel-* but chaos tokens, Ignore Effect takes the ignore-* in those words (not All In); the wider Cancel compound (Diana Stanley) has both."
     ]
   },
   "cancel-own-effect": {
@@ -857,7 +858,7 @@
   },
   "chaos-ignore-effect": {
     "rulings": [
-      "replaced: true when the text doesn't ignore the token but treats it as something else (Snipe, The Black Cat, Jim Culver, Accursed) or doesn't resolve it (Ancient Covenant). Ignore Chaos Token needs the word.",
+      "Only the word ignore (ruled 2026-12-05, the replaced: true detail is gone): a token treated as something else takes the treat-as tag, chaos-modifier with treatAs: 0 for \"treat its modifier as 0\" (Jim Culver, Accursed), chaos-treat-token-as with to: \"0\" for \"treat it as a 0 token\" (Snipe). The Black Cat's own effects instead of the symbol's are its chaos-modifier and chaos-symbol-payoff; Ancient Covenant's \"Do not reveal another token\" is chaos-do-not-reveal.",
       "'Reveal tokens until a symbol, resolve it and ignore the rest' (Katarina Sojka, Sacrificial Doll) is this tag; choosing which to resolve is chaos-resolve-choose."
     ]
   },
@@ -933,7 +934,12 @@
   },
   "timing-after-evade-enemy": {
     "rulings": [
-      "successful: true only for \"after you SUCCESSFULLY evade\" (ruled 2026-12-04, for Rita Young's evade consequence widget): an automatic evade, with no test or as another test's ST.7 result (Breaking and Entering), is not a successful evasion, so it triggers the plain \"after you evade\" (Rita Young, Covert Ops) and not Sticky Fingers. \"Successfully evaded or defeated\" (Microscope) is successful too."
+      "Any evasion, an automatic one too, with no test or as another test's ST.7 result (Breaking and Entering), triggers the plain \"after you evade\" (Rita Young, Covert Ops). \"After you SUCCESSFULLY evade\" is its own tag, timing-after-successfully-evade-enemy (ruled 2026-12-04 as a detail for Rita Young's evade consequence widget, made a tag 2026-12-05 beside timing-after-successfully-investigate): an automatic evade is not a successful evasion, so it doesn't trigger Sticky Fingers. \"Successfully evaded or defeated\" (Microscope) is successful too."
+    ]
+  },
+  "timing-when-defeated": {
+    "rulings": [
+      "Its own tag, not a detail of timing-when-leaves-play (ruled 2026-12-05, for Tommy Muldoon's defeat payoff widget): a plain tag reads like the card's words, so \"When ... is defeated\" is timing-when-defeated, and c-leaves-play joins the two for \"leaves play in any way\". Rookie Cop, Bodyguard, Brother Xavier, Leather Coat's exile, Decorated Skull after an investigator or Ally asset (beside timing-after-defeat-enemy), Protecting the Anirniq (\"discarded by a card effect or is defeated\" takes both). Not \"would be defeated\", which is prevention (Oathsworn)."
     ]
   },
   "chaos-bag-*": {

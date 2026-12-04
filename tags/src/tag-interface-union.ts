@@ -69,17 +69,13 @@ import type {
   TagCancelAttack,
   TagCancelChaos,
   TagCancelDamage,
-  TagCancelDiscardFromHand,
   TagCancelDoom,
   TagCancelEncounterDraw,
   TagCancelEncounterEffect,
   TagCancelFailedTestEffects,
   TagCancelHorror,
-  TagCancelLoseAction,
-  TagCancelLoseResource,
   TagCancelOwnEffect,
   TagCancelRevelation,
-  TagCancelUseInstead,
   TagCancelWeaknessDraw,
 } from "./tags/cancel/index.js";
 
@@ -366,6 +362,16 @@ import type {
 } from "./tags/heal/index.js";
 
 import type {
+  TagIgnoreDamage,
+  TagIgnoreDiscardFromHand,
+  TagIgnoreHorror,
+  TagIgnoreLoseAction,
+  TagIgnoreLoseResource,
+  TagIgnoreUseInstead,
+  TagIgnoreWeaknessDraw,
+} from "./tags/ignore/index.js";
+
+import type {
   TagKeywordDreaming,
   TagKeywordExceptional,
   TagKeywordFast,
@@ -548,6 +554,7 @@ import type {
 } from "./tags/testless/index.js";
 
 import type {
+  TagTimingAfterDefeatEnemy,
   TagTimingAfterDiscoverClue,
   TagTimingAfterDrawCard,
   TagTimingAfterEnemyAttacks,
@@ -558,14 +565,11 @@ import type {
   TagTimingAfterHealDamage,
   TagTimingAfterHealHorror,
   TagTimingAfterPlaceClue,
-  TagTimingAfterPlayCardOfTrait,
+  TagTimingAfterPlayCard,
   TagTimingAfterSealCancelIgnoreToken,
+  TagTimingAfterSuccessfullyEvadeEnemy,
   TagTimingAfterSuccessfullyInvestigate,
   TagTimingDuringYourTurn,
-  TagTimingForcedEntersLocation,
-  TagTimingForcedLeavesPlay,
-  TagTimingForcedWhenTakeDamage,
-  TagTimingForcedWhenTakeHorror,
   TagTimingGameBegins,
   TagTimingGameDrawOpeningHands,
   TagTimingGameEnds,
@@ -597,10 +601,14 @@ import type {
   TagTimingSkillSt6DetermineResult,
   TagTimingSkillSt7ApplyResults,
   TagTimingSkillSt8TestEnds,
-  TagTimingWhenDefeatEnemy,
+  TagTimingWhenDefeated,
   TagTimingWhenEnemyAttacks,
   TagTimingWhenEnemySpawnsYourLocation,
+  TagTimingWhenEntersLocation,
+  TagTimingWhenLeavesPlay,
   TagTimingWhenSearchDeck,
+  TagTimingWhenTakeDamage,
+  TagTimingWhenTakeHorror,
   TagTimingWhenWouldFailTest,
 } from "./tags/timing/index.js";
 
@@ -718,17 +726,13 @@ export type Tag =
   | TagCancelAttack
   | TagCancelChaos
   | TagCancelDamage
-  | TagCancelDiscardFromHand
   | TagCancelDoom
   | TagCancelEncounterDraw
   | TagCancelEncounterEffect
   | TagCancelFailedTestEffects
   | TagCancelHorror
-  | TagCancelLoseAction
-  | TagCancelLoseResource
   | TagCancelOwnEffect
   | TagCancelRevelation
-  | TagCancelUseInstead
   | TagCancelWeaknessDraw
   // Chaos tags
   | TagChaosBagAddBless
@@ -970,6 +974,14 @@ export type Tag =
   | TagHealHorrorInvestigator
   | TagHealHorrorSelf
   | TagHealHorrorYou
+  // Ignore tags
+  | TagIgnoreDamage
+  | TagIgnoreDiscardFromHand
+  | TagIgnoreHorror
+  | TagIgnoreLoseAction
+  | TagIgnoreLoseResource
+  | TagIgnoreUseInstead
+  | TagIgnoreWeaknessDraw
   // Keyword tags
   | TagKeywordDreaming
   | TagKeywordExceptional
@@ -1113,6 +1125,7 @@ export type Tag =
   | TagTestlessEvade
   | TagTestlessMoveEnemy
   // Timing tags
+  | TagTimingAfterDefeatEnemy
   | TagTimingAfterDiscoverClue
   | TagTimingAfterDrawCard
   | TagTimingAfterEnemyAttacks
@@ -1123,14 +1136,11 @@ export type Tag =
   | TagTimingAfterHealDamage
   | TagTimingAfterHealHorror
   | TagTimingAfterPlaceClue
-  | TagTimingAfterPlayCardOfTrait
+  | TagTimingAfterPlayCard
   | TagTimingAfterSealCancelIgnoreToken
+  | TagTimingAfterSuccessfullyEvadeEnemy
   | TagTimingAfterSuccessfullyInvestigate
   | TagTimingDuringYourTurn
-  | TagTimingForcedEntersLocation
-  | TagTimingForcedLeavesPlay
-  | TagTimingForcedWhenTakeDamage
-  | TagTimingForcedWhenTakeHorror
   | TagTimingGameBegins
   | TagTimingGameDrawOpeningHands
   | TagTimingGameEnds
@@ -1162,10 +1172,14 @@ export type Tag =
   | TagTimingSkillSt6DetermineResult
   | TagTimingSkillSt7ApplyResults
   | TagTimingSkillSt8TestEnds
-  | TagTimingWhenDefeatEnemy
+  | TagTimingWhenDefeated
   | TagTimingWhenEnemyAttacks
   | TagTimingWhenEnemySpawnsYourLocation
+  | TagTimingWhenEntersLocation
+  | TagTimingWhenLeavesPlay
   | TagTimingWhenSearchDeck
+  | TagTimingWhenTakeDamage
+  | TagTimingWhenTakeHorror
   | TagTimingWhenWouldFailTest
   // Trait tags
   | TagTraitGainRelic

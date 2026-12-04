@@ -122,7 +122,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Evade },
-      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
     ],
   },
   {

@@ -169,7 +169,14 @@ or the review fixes are clobbered.
 
 - A tag **IS** a concrete mechanical thing the card *does*: an effect, a cost (before the colon), a
   condition/restriction, or a timing window. If two cards do the same mechanical thing, they share
-  the tag regardless of wording.
+  the tag however the sentence is phrased.
+- A plain tag **reads like the card's words**, split up and lightly made consistent. When the words
+  name a different thing, even one the rules nest inside another, it is its own tag: "When Rookie Cop
+  is defeated" is `timing-when-defeated` though a defeated card leaves play, "ignore that aspect" is
+  `ignore-*` and not `cancel-*`, "after you successfully evade" sits beside "after you evade". The
+  rules relationship is a compound's job (`c-leaves-play`), or a consumer ORs the plain tags. A
+  detail qualifies the same words (an amount, a token, `other`, `refund`); it never renames them, so
+  a user finds the tag by searching the card's words.
 - A tag is **NOT** a keyword or word that appears in the text, **NOT** a consequence you infer that
   the card doesn't actually state, and **NOT** a compound archetype (you never write those — see
   Compound tags).
@@ -275,7 +282,7 @@ Cheap high-value checks (write a tiny node script over the JSON):
 - **Cost tags — match the use-token**: `[action]` spending **ammo** → `CostActionSpendAmmo`; **charge**
   → `CostActionSpendCharge`; **supply** → `CostActionSpendSupply`; etc. The `cost-free-*` /
   `cost-reaction-*` spend tags are only for the `[free]` / `[reaction]` icon.
-- **Variable amounts use `"dynamic"`**, never a numeric sentinel. `value`, `amount`, `difficulty`,
+- **Variable amounts use `"dynamic"`**, never a numeric sentinel. `value`, `difficulty`,
   and a search range's `cards` are all `number | "dynamic"`.
 - **Never emit two identical tags** — they're indistinguishable and get deduped, so they carry no
   extra information. Instead:

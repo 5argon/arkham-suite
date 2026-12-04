@@ -60,7 +60,6 @@ import {
   TagTypeTestless,
   TagTypeTimingAfter,
   TagTypeTimingDuring,
-  TagTypeTimingForced,
   TagTypeTimingPhaseSequence,
   TagTypeTimingSkill,
   TagTypeTimingWhen,
@@ -123,7 +122,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeTraitSupport.TraitSupportSpell },
-      { type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, trait: "Spell" },
+      { type: TagTypeTimingAfter.TimingAfterPlayCard, trait: "Spell" },
     ],
   },
   {
@@ -135,7 +134,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard" },
       { type: TagTypeDeckMisc.DeckRestriction },
-      { type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, cardType: "event" },
+      { type: TagTypeTimingAfter.TimingAfterPlayCard, cardType: "event" },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
       { type: TagTypePlayArea.PlayAreaToDeck },
       { type: TagTypeDiscardPile.DiscardPileToDeck, bottom: true },
@@ -222,7 +221,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat"],
     tags: [
-      { type: TagTypeTimingForced.TimingForcedWhenTakeDamage, source: "enemy-attack" },
+      { type: TagTypeTimingWhen.TimingWhenTakeDamage, source: "enemy-attack" },
       { type: TagTypeTestless.TestlessDamageAttackingEnemy, value: 1 },
       { type: TagTypeSoak.SoakHealth, value: 3 },
     ],
@@ -236,7 +235,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "intellect"],
     tags: [
       { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
-      { type: TagTypeTimingWhen.TimingWhenDefeatEnemy },
+      { type: TagTypeTimingAfter.TimingAfterDefeatEnemy },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeTestless.TestlessClue, value: 1 },
     ],
@@ -539,7 +538,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["agility"],
     tags: [
-      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
       { type: TagTypeDamage.DamagePlus, value: 1 },
     ],
   },
@@ -579,7 +578,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight },
-      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeCostAction.CostActionSpendAmmo },
     ],
@@ -660,7 +659,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["wild"],
     tags: [
       { type: TagTypeTestMisc.TestYouPerform },
-      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 3 },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 3 },
       { type: TagTypeRecursion.RecursionSelfToHand },
     ],
   },
@@ -960,7 +959,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect"],
     tags: [
       { type: TagTypeTimingAfter.TimingAfterSuccessfullyInvestigate },
-      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeDiscardPile.DiscardPileToHand },
       { type: TagTypeTraitSupport.TraitSupportItem },
@@ -1054,7 +1053,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
-      { type: TagTypeSkillValue.SkillValueFailByOrLess, amount: 2 },
+      { type: TagTypeSkillValue.SkillValueFailByOrLess, value: 2 },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 },
       { type: TagTypeTestless.TestlessClue, value: 2 },
       { type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After },
@@ -1305,8 +1304,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "willpower", "agility"],
     tags: [
-      { type: TagTypeTimingForced.TimingForcedWhenTakeDamage },
-      { type: TagTypeTimingForced.TimingForcedWhenTakeHorror },
+      { type: TagTypeTimingWhen.TimingWhenTakeDamage },
+      { type: TagTypeTimingWhen.TimingWhenTakeHorror },
       { type: TagTypeCancel.CancelDamage },
       { type: TagTypeCancel.CancelHorror },
       { type: TagTypeGainResource.GainResourceYou, value: "dynamic" },
@@ -1340,7 +1339,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckDraw.DeckDrawInvestigator, value: 1 },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
       { type: TagTypeCostAction.CostActionSpendSecret },
-      { type: TagTypeCostDiscount.CostDiscount, amount: 2 },
+      { type: TagTypeCostDiscount.CostDiscount, value: 2 },
     ],
   },
   {
@@ -1355,7 +1354,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Investigate },
-      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
     ],
   },
   {
@@ -1368,9 +1367,9 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight },
-      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 1 },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 1 },
       { type: TagTypeDamage.DamagePlus, value: 1 },
-      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 3 },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 3 },
       { type: TagTypeActionAdditional.ActionAdditional, value: 1 },
       { type: TagTypeCostAction.CostActionSpendAmmo },
     ],
@@ -1489,7 +1488,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     icons: ["willpower", "willpower", "willpower", "intellect", "intellect", "intellect", "combat", "combat", "combat", "combat", "agility", "agility"],
     tags: [
-      { type: TagTypeTimingWhen.TimingWhenDefeatEnemy },
+      { type: TagTypeTimingAfter.TimingAfterDefeatEnemy },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeTestless.TestlessClue, value: 1 },
       { type: TagTypeLocationProperty.LocationClueExist },
@@ -1530,7 +1529,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "willpower", "willpower", "willpower", "willpower", "intellect", "intellect", "combat", "combat", "agility", "agility", "agility"],
     tags: [
       { type: TagTypeCondition.ConditionHorrorOnYou },
-      { type: TagTypeTimingForced.TimingForcedWhenTakeHorror },
+      { type: TagTypeTimingWhen.TimingWhenTakeHorror },
       { type: TagTypeTestless.TestlessDamageYourLocation, value: 1 },
       { type: TagTypeLocationYour.LocationYourEnemy },
     ],

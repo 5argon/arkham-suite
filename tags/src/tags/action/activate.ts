@@ -24,5 +24,5 @@ export interface TagActionActivateFromHand extends TagActionActivateBase {
   type: TagTypeActionActivate.ActionActivateFromHand;
 
   /** True when activating discards the card instead of exhausting it. */
-  discardInstead?: boolean;
+  discardInstead?: true;
 }

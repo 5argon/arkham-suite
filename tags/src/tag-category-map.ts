@@ -122,6 +122,9 @@ import {
   TagTypeHeal,
 } from "./tags/heal/index.js";
 import {
+  TagTypeIgnore,
+} from "./tags/ignore/index.js";
+import {
   TagTypeKeyword,
 } from "./tags/keyword/index.js";
 import {
@@ -200,7 +203,6 @@ import {
 import {
   TagTypeTimingAfter,
   TagTypeTimingDuring,
-  TagTypeTimingForced,
   TagTypeTimingGame,
   TagTypeTimingPhaseSequence,
   TagTypeTimingSkill,
@@ -256,6 +258,7 @@ const enumsByCategory: Record<string, object[]> = {
   "gain": [TagTypeGainKeyword, TagTypeGainResource],
   "hand-size": [TagTypeHandSize],
   "heal": [TagTypeHeal],
+  "ignore": [TagTypeIgnore],
   "keyword": [TagTypeKeyword],
   "limit": [TagTypeLimit],
   "location": [TagTypeLocationConnecting, TagTypeLocationMove, TagTypeLocationProperty, TagTypeLocationShroud, TagTypeLocationYour],
@@ -276,7 +279,7 @@ const enumsByCategory: Record<string, object[]> = {
   "test": [TagTypeTestInitiate, TagTypeTestMisc, TagTypeTestRepeat],
   "test-difficulty": [TagTypeTestDifficulty],
   "testless": [TagTypeTestless],
-  "timing": [TagTypeTimingAfter, TagTypeTimingDuring, TagTypeTimingForced, TagTypeTimingGame, TagTypeTimingPhaseSequence, TagTypeTimingSkill, TagTypeTimingWhen],
+  "timing": [TagTypeTimingAfter, TagTypeTimingDuring, TagTypeTimingGame, TagTypeTimingPhaseSequence, TagTypeTimingSkill, TagTypeTimingWhen],
   "trait": [TagTypeTraitGain, TagTypeTraitSupport],
   "uses": [TagTypeUsesAccumulate, TagTypeUsesMarker, TagTypeUsesReplenish, TagTypeUsesSelfPlace, TagTypeUsesStarting, TagTypeUsesSupport],
   "victory": [TagTypeVictory],

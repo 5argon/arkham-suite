@@ -61,9 +61,9 @@ export interface TagEnemyEngageTargetEngaged extends TagEnemyEngageBase {
  */
 export interface TagEnemyEngageDisengage extends TagEnemyEngageBase {
   type: TagTypeEnemyEngage.EnemyEngageDisengage;
-  withoutExhaust?: boolean;
+  withoutExhaust?: true;
   /** True when you disengage from EVERY enemy engaged with you at once (Elusive, Cat Burglar) — a mass getaway. */
-  fromAll?: boolean;
+  fromAll?: true;
 }
 
 /** Evade ALL/each enemy engaged with you (or at your location) at once — mass evade, the evade analog of testless-damage-your-location-multiple. */

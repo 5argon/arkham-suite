@@ -22,8 +22,8 @@ import {
   TagTypeTestDifficulty,
   TagTypeTestMisc,
   TagTypeTimingAfter,
-  TagTypeTimingForced,
   TagTypeTimingSkill,
+  TagTypeTimingWhen,
   TagTypeUsesStarting,
   TagTypeUsesSupport,
 } from "../tags/index.js";
@@ -107,7 +107,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "agility", "agility"],
     tags: [
-      { type: TagTypeTimingForced.TimingForcedEntersLocation },
+      { type: TagTypeTimingWhen.TimingWhenEnemyEntersLocation },
       { type: TagTypeLocationMove.LocationMoveInvestigatorSelf },
     ],
   },
@@ -160,7 +160,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After },
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
-      { type: TagTypeSkillValue.SkillValueFailByOrLess, amount: 3 },
+      { type: TagTypeSkillValue.SkillValueFailByOrLess, value: 3 },
       { type: TagTypeDamage.DamageRedirectOwnAttack },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeEnemyEngage.EnemyEngageWithAnother },

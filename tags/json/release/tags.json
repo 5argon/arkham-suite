@@ -34,7 +34,7 @@
   },
   "cancel": {
    "name": "Cancel",
-   "description": "Cancelling things before they happen — attacks, damage, horror, treacheries, chaos tokens, and more."
+   "description": "Cancelling things before they happen, in those words: attacks, damage, horror, treacheries, chaos tokens, and more."
   },
   "chaos": {
    "name": "Chaos",
@@ -119,6 +119,10 @@
   "heal": {
    "name": "Heal",
    "description": "Healing damage or horror — from you, another investigator, an ally, or the card itself."
+  },
+  "ignore": {
+   "name": "Ignore",
+   "description": "Ignoring part of an effect, in those words, so it resolves without that part for you (e.g. Deny Existence)."
   },
   "keyword": {
    "name": "Keyword",
@@ -433,11 +437,6 @@
    "group": "cancel",
    "description": "Cancel damage as it is dealt or assigned, so it is never placed (e.g. Armor of Ardennes)."
   },
-  "cancel-discard-from-hand": {
-   "name": "Cancel/Discard From Hand",
-   "group": "cancel",
-   "description": "Ignore the \"discard cards from hand\" part of an encounter card or enemy attack (e.g. Deny Existence)."
-  },
   "cancel-doom": {
    "name": "Cancel/Doom",
    "group": "cancel",
@@ -463,16 +462,6 @@
    "group": "cancel",
    "description": "Cancel horror as it is dealt or assigned, so it is never placed (e.g. Devil's Luck)."
   },
-  "cancel-lose-action": {
-   "name": "Cancel/Lose Action",
-   "group": "cancel",
-   "description": "Ignore the \"lose actions\" part of an encounter card or enemy attack (e.g. Deny Existence)."
-  },
-  "cancel-lose-resource": {
-   "name": "Cancel/Lose Resource",
-   "group": "cancel",
-   "description": "Ignore the \"lose resources\" part of an encounter card or enemy attack (e.g. Deny Existence)."
-  },
   "cancel-own-effect": {
    "name": "Cancel/Own Effect",
    "group": "cancel",
@@ -483,15 +472,10 @@
    "group": "cancel",
    "description": "Cancel the revelation effect of a treachery as it is drawn (e.g. Forewarned)."
   },
-  "cancel-use-instead": {
-   "name": "Cancel/Use Instead",
-   "group": "cancel",
-   "description": "Ignore a card effect that forces you to use willpower in place of another skill (e.g. Empower Self)."
-  },
   "cancel-weakness-draw": {
    "name": "Cancel/Weakness Draw",
    "group": "cancel",
-   "description": "Cancel a weakness as it is drawn, or send it back without resolving it (e.g. Ikiaq)."
+   "description": "Cancel a weakness as it is drawn (e.g. Ikiaq). Sending it back without resolving it is Ignore/Weakness Draw."
   },
   "chaos-bag-add-bless": {
    "name": "Chaos/Bag Add Bless",
@@ -561,12 +545,12 @@
   "chaos-ignore-modifier": {
    "name": "Chaos/Ignore Modifier",
    "group": "chaos",
-   "description": "Ignore a revealed chaos token's modifier, or treat it as 0 (e.g. Jim Culver)."
+   "description": "Ignore a revealed chaos token's modifier (e.g. Dawn Star). Treating it as 0 is Chaos/Modifier."
   },
   "chaos-modifier": {
    "name": "Chaos/Modifier",
    "group": "chaos",
-   "description": "Change a revealed chaos token's modifier, flipping a minus to a plus or setting it to a value like +1 (e.g. Sure Gamble). Setting it to 0 is Chaos/Ignore Modifier."
+   "description": "Change a revealed chaos token's modifier, flipping a minus to a plus or treating it as a value like +1 or 0 (e.g. Sure Gamble, Jim Culver)."
   },
   "chaos-predict": {
    "name": "Chaos/Predict",
@@ -726,7 +710,7 @@
   "chaos-treat-token-as": {
    "name": "Chaos/Treat Token As",
    "group": "chaos",
-   "description": "Treat a revealed chaos token as a different token, such as turning it into an elder sign (e.g. Eucatastrophe)."
+   "description": "Treat a revealed chaos token as a different token, such as an elder sign or a \"0\" token (e.g. Eucatastrophe, Snipe)."
   },
   "clue-additional-other-location": {
    "name": "Clue/Additional Other Location",
@@ -1588,6 +1572,41 @@
    "group": "heal",
    "description": "Heals horror from your own investigator (e.g. Moment of Respite)."
   },
+  "ignore-damage": {
+   "name": "Ignore/Damage",
+   "group": "ignore",
+   "description": "Ignore the \"take damage\" part of an encounter card or enemy attack (e.g. Deny Existence)."
+  },
+  "ignore-discard-from-hand": {
+   "name": "Ignore/Discard From Hand",
+   "group": "ignore",
+   "description": "Ignore the \"discard cards from hand\" part of an encounter card or enemy attack (e.g. Deny Existence)."
+  },
+  "ignore-horror": {
+   "name": "Ignore/Horror",
+   "group": "ignore",
+   "description": "Ignore the \"take horror\" part of an encounter card or enemy attack (e.g. Deny Existence)."
+  },
+  "ignore-lose-action": {
+   "name": "Ignore/Lose Action",
+   "group": "ignore",
+   "description": "Ignore the \"lose actions\" part of an encounter card or enemy attack (e.g. Deny Existence)."
+  },
+  "ignore-lose-resource": {
+   "name": "Ignore/Lose Resource",
+   "group": "ignore",
+   "description": "Ignore the \"lose resources\" part of an encounter card or enemy attack (e.g. Deny Existence)."
+  },
+  "ignore-use-instead": {
+   "name": "Ignore/Use Instead",
+   "group": "ignore",
+   "description": "Ignore a card effect that forces you to use willpower in place of another skill (e.g. Empower Self)."
+  },
+  "ignore-weakness-draw": {
+   "name": "Ignore/Weakness Draw",
+   "group": "ignore",
+   "description": "Send a drawn weakness back without resolving it (e.g. All In)."
+  },
   "keyword-dreaming": {
    "name": "Keyword/Dreaming",
    "group": "keyword",
@@ -2193,6 +2212,11 @@
    "group": "testless",
    "description": "Move an enemy away from you without a test (e.g. Warning Shot)."
   },
+  "timing-after-defeat-enemy": {
+   "name": "Timing/After Defeat Enemy",
+   "group": "timing",
+   "description": "Triggers after you (or someone at your location) defeat an enemy (e.g. Roland Banks); a weapon's own \"if this attack defeats\" bonus doesn't count. Your own card being defeated is Timing/When Defeated."
+  },
   "timing-after-discover-clue": {
    "name": "Timing/After Discover Clue",
    "group": "timing",
@@ -2221,7 +2245,7 @@
   "timing-after-evade-enemy": {
    "name": "Timing/After Evade Enemy",
    "group": "timing",
-   "description": "Triggers after you evade an enemy, or after an enemy at your location is evaded (e.g. Pickpocketing)."
+   "description": "Triggers after you evade an enemy, or after an enemy at your location is evaded, an automatic evasion included (e.g. Pickpocketing). \"After you successfully evade\" is Timing/After Successfully Evade Enemy."
   },
   "timing-after-fail-skill-test": {
    "name": "Timing/After Fail Skill Test",
@@ -2243,8 +2267,8 @@
    "group": "timing",
    "description": "Triggers after your clues are placed on your location or spent, rewarding the clue droppers (e.g. Press Pass)."
   },
-  "timing-after-play-card-of-trait": {
-   "name": "Timing/After Play Card of Trait",
+  "timing-after-play-card": {
+   "name": "Timing/After Play Card",
    "group": "timing",
    "description": "Triggers when or after you play a card of a certain trait or type, such as a Spell or any event (e.g. Heirloom of Hyperborea)."
   },
@@ -2252,6 +2276,11 @@
    "name": "Timing/After Seal Cancel Ignore Token",
    "group": "timing",
    "description": "Triggers after you seal, cancel or ignore a chaos token, or checks whether you did so this round (e.g. Oculus Mortuum)."
+  },
+  "timing-after-successfully-evade-enemy": {
+   "name": "Timing/After Successfully Evade Enemy",
+   "group": "timing",
+   "description": "Triggers after you successfully evade an enemy, which an automatic evasion is not (e.g. Sticky Fingers)."
   },
   "timing-after-successfully-investigate": {
    "name": "Timing/After Successfully Investigate",
@@ -2368,10 +2397,10 @@
    "group": "timing",
    "description": "Triggers when or after a skill test ends, once all its results have resolved (e.g. Live and Learn)."
   },
-  "timing-when-defeat-enemy": {
-   "name": "Timing/When Defeat Enemy",
+  "timing-when-defeated": {
+   "name": "Timing/When Defeated",
    "group": "timing",
-   "description": "Triggers after you (or someone at your location) defeat an enemy (e.g. Roland Banks); a weapon's own \"if this attack defeats\" bonus doesn't count."
+   "description": "Triggers when a card is defeated, usually the card itself (e.g. Rookie Cop), or one it watches (e.g. Tommy Muldoon's assets)."
   },
   "timing-when-enemy-attacks": {
    "name": "Timing/When Enemy Attacks",
@@ -2391,7 +2420,7 @@
   "timing-when-leaves-play": {
    "name": "Timing/When Leaves Play",
    "group": "timing",
-   "description": "Triggers when a card leaves play (defeated, discarded or otherwise), usually the card itself (e.g. Brother Xavier)."
+   "description": "Triggers when a card leaves play or is discarded, usually the card itself (e.g. Key of Ys). Being defeated is Timing/When Defeated."
   },
   "timing-when-search-deck": {
    "name": "Timing/When Search Deck",
@@ -2983,7 +3012,7 @@
   },
   "c-cancel": {
    "name": "Cancel",
-   "description": "Negates an incoming thing outright — an attack, damage, horror, a draw, a test result, a weakness, or another effect (a Diana Stanley payoff).",
+   "description": "Cancels or ignores an incoming thing: an attack, damage, horror, a draw, a test result, a weakness, or another effect (a Diana Stanley payoff).",
    "members": [
     {
      "tag": "cancel-attack"
@@ -3007,28 +3036,37 @@
      "tag": "cancel-revelation"
     },
     {
-     "tag": "cancel-lose-action"
-    },
-    {
-     "tag": "cancel-lose-resource"
-    },
-    {
-     "tag": "cancel-discard-from-hand"
-    },
-    {
      "tag": "cancel-failed-test-effects"
     },
     {
      "tag": "cancel-weakness-draw"
     },
     {
-     "tag": "cancel-use-instead"
-    },
-    {
      "tag": "cancel-doom"
     },
     {
      "tag": "cancel-own-effect"
+    },
+    {
+     "tag": "ignore-damage"
+    },
+    {
+     "tag": "ignore-horror"
+    },
+    {
+     "tag": "ignore-lose-action"
+    },
+    {
+     "tag": "ignore-lose-resource"
+    },
+    {
+     "tag": "ignore-discard-from-hand"
+    },
+    {
+     "tag": "ignore-use-instead"
+    },
+    {
+     "tag": "ignore-weakness-draw"
     }
    ]
   },
@@ -3040,16 +3078,10 @@
      "tag": "cancel-attack"
     },
     {
-     "tag": "cancel-damage",
-     "unless": {
-      "ignore": true
-     }
+     "tag": "cancel-damage"
     },
     {
-     "tag": "cancel-horror",
-     "unless": {
-      "ignore": true
-     }
+     "tag": "cancel-horror"
     },
     {
      "tag": "cancel-encounter-draw"
@@ -3070,10 +3102,7 @@
      "tag": "cancel-own-effect"
     },
     {
-     "tag": "cancel-weakness-draw",
-     "unless": {
-      "ignore": true
-     }
+     "tag": "cancel-weakness-draw"
     }
    ]
   },
@@ -3697,6 +3726,9 @@
      "tag": "timing-after-evade-enemy"
     },
     {
+     "tag": "timing-after-successfully-evade-enemy"
+    },
+    {
      "tag": "stats-mod-boost-passive-agility",
      "where": {
       "action": "evade"
@@ -3886,6 +3918,9 @@
      "tag": "cancel-damage"
     },
     {
+     "tag": "ignore-damage"
+    },
+    {
      "tag": "location-move-damage"
     },
     {
@@ -3907,40 +3942,22 @@
    "description": "Ignores a card or game effect other than a chaos token: part of an effect, a keyword, what a location triggers, or attacks of opportunity (Diana Stanley).",
    "members": [
     {
-     "tag": "cancel-damage",
-     "where": {
-      "ignore": true
-     }
+     "tag": "ignore-damage"
     },
     {
-     "tag": "cancel-horror",
-     "where": {
-      "ignore": true
-     }
+     "tag": "ignore-horror"
     },
     {
-     "tag": "cancel-lose-action",
-     "where": {
-      "ignore": true
-     }
+     "tag": "ignore-lose-action"
     },
     {
-     "tag": "cancel-lose-resource",
-     "where": {
-      "ignore": true
-     }
+     "tag": "ignore-lose-resource"
     },
     {
-     "tag": "cancel-discard-from-hand",
-     "where": {
-      "ignore": true
-     }
+     "tag": "ignore-discard-from-hand"
     },
     {
-     "tag": "cancel-use-instead",
-     "where": {
-      "ignore": true
-     }
+     "tag": "ignore-use-instead"
     },
     {
      "tag": "enemy-ignore-keyword",
@@ -3964,16 +3981,10 @@
      "tag": "chaos-resolve-choose"
     },
     {
-     "tag": "chaos-ignore-effect",
-     "unless": {
-      "replaced": true
-     }
+     "tag": "chaos-ignore-effect"
     },
     {
-     "tag": "chaos-ignore-modifier",
-     "unless": {
-      "replaced": true
-     }
+     "tag": "chaos-ignore-modifier"
     }
    ]
   },
@@ -4034,6 +4045,18 @@
     },
     {
      "tag": "enemy-ignore-keyword"
+    }
+   ]
+  },
+  "c-leaves-play": {
+   "name": "Leaves Play",
+   "description": "Triggers when a card leaves play in any way, being defeated included (e.g. Key of Ys, Rookie Cop).",
+   "members": [
+    {
+     "tag": "timing-when-leaves-play"
+    },
+    {
+     "tag": "timing-when-defeated"
     }
    ]
   },
@@ -4286,6 +4309,9 @@
     },
     {
      "tag": "cancel-horror"
+    },
+    {
+     "tag": "ignore-horror"
     },
     {
      "tag": "heal-horror-you"

@@ -122,6 +122,9 @@ import {
   TagTypeHeal,
 } from "./tags/heal/index.js";
 import {
+  TagTypeIgnore,
+} from "./tags/ignore/index.js";
+import {
   TagTypeKeyword,
 } from "./tags/keyword/index.js";
 import {
@@ -200,7 +203,6 @@ import {
 import {
   TagTypeTimingAfter,
   TagTypeTimingDuring,
-  TagTypeTimingForced,
   TagTypeTimingGame,
   TagTypeTimingPhaseSequence,
   TagTypeTimingSkill,
@@ -286,6 +288,7 @@ export type TagType =
   | TagTypeGainResource
   | TagTypeHandSize
   | TagTypeHeal
+  | TagTypeIgnore
   | TagTypeKeyword
   | TagTypeLimit
   | TagTypeLocationConnecting
@@ -324,7 +327,6 @@ export type TagType =
   | TagTypeTestless
   | TagTypeTimingAfter
   | TagTypeTimingDuring
-  | TagTypeTimingForced
   | TagTypeTimingGame
   | TagTypeTimingPhaseSequence
   | TagTypeTimingSkill

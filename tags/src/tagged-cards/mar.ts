@@ -8,6 +8,7 @@ import {
   TagTypeChaosReveal,
   TagTypeClueAdditional,
   TagTypeCommit,
+  TagTypeCondition,
   TagTypeCostAction,
   TagTypeCostDiscount,
   TagTypeCostFree,
@@ -49,14 +50,12 @@ import {
   TagTypeTestless,
   TagTypeTimingAfter,
   TagTypeTimingDuring,
-  TagTypeTimingForced,
   TagTypeTimingPhaseSequence,
   TagTypeTimingSkill,
   TagTypeTimingWhen,
   TagTypeTraitSupport,
   TagTypeUsesStarting,
   TagTypeUsesSupport,
-  TagTypeCondition,
 } from "../tags/index.js";
 import { BasicAction, SkillType } from "../kohaku.js";
 import { TaggedCard, TimingQualifier } from "../type.js";
@@ -69,7 +68,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     icons: ["willpower", "willpower", "willpower", "willpower", "intellect", "intellect", "intellect", "intellect", "combat", "agility", "agility", "agility"],
     tags: [
-      { type: TagTypeTimingForced.TimingForcedWhenTakeDamage },
+      { type: TagTypeTimingWhen.TimingWhenTakeDamage },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 2 },
       { type: TagTypeDeckDiscard.DeckDiscardCardChoose },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
@@ -259,7 +258,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeCostOther.CostDamageSelf },
       { type: TagTypeTraitSupport.TraitSupportSpell },
-      { type: TagTypeCostDiscount.CostDiscount, amount: 3 },
+      { type: TagTypeCostDiscount.CostDiscount, value: 3 },
       { type: TagTypeAoo.AooNoProvoke },
     ],
   },
@@ -359,7 +358,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["wild"],
     tags: [
-      { type: TagTypeCostDiscount.CostDiscount, amount: 1 },
+      { type: TagTypeCostDiscount.CostDiscount, value: 1 },
       { type: TagTypeTraitSupport.TraitSupportSpell },
     ],
   },
@@ -443,7 +442,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "combat", "wild"],
     tags: [
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Fight },
-      { type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, trait: "Spell" },
+      { type: TagTypeTimingAfter.TimingAfterPlayCard, trait: "Spell" },
       { type: TagTypeCostReaction.CostReactionDamageSelf },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
@@ -500,8 +499,8 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "willpower"],
     tags: [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 },
-      { type: TagTypeTimingForced.TimingForcedWhenTakeDamage },
-      { type: TagTypeTimingForced.TimingForcedWhenTakeHorror },
+      { type: TagTypeTimingWhen.TimingWhenTakeDamage },
+      { type: TagTypeTimingWhen.TimingWhenTakeHorror },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeGainResource.GainResourceYou, value: 1 },
