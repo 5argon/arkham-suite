@@ -2771,6 +2771,66 @@
     }
    ]
   },
+  "c-automatic-damage": {
+   "name": "Automatic Damage",
+   "description": "Deals damage other than by its own Fight: without a test, on top of any attack, or an attack's damage sent elsewhere.",
+   "members": [
+    {
+     "tag": "testless-damage-your-location",
+     "unless": {
+      "ownFight": true
+     }
+    },
+    {
+     "tag": "testless-damage-your-location-multiple",
+     "unless": {
+      "ownFight": true
+     }
+    },
+    {
+     "tag": "testless-damage-connecting-location",
+     "unless": {
+      "ownFight": true
+     }
+    },
+    {
+     "tag": "testless-damage-attacking-enemy",
+     "unless": {
+      "ownFight": true
+     }
+    },
+    {
+     "tag": "testless-damage-engaged-enemy",
+     "unless": {
+      "ownFight": true
+     }
+    },
+    {
+     "tag": "testless-damage-evaded-enemy",
+     "unless": {
+      "ownFight": true
+     }
+    },
+    {
+     "tag": "damage-plus",
+     "where": {
+      "attack": "any"
+     }
+    },
+    {
+     "tag": "damage-redirect-attack"
+    },
+    {
+     "tag": "damage-redirect-own-attack",
+     "unless": {
+      "ownFight": true
+     }
+    },
+    {
+     "tag": "location-move-damage"
+    }
+   ]
+  },
   "c-big-hand": {
    "name": "Big Hand",
    "description": "Cares about how many cards are in your hand — scaling with, or raising, your hand size (Harvey Walters).",
@@ -3983,66 +4043,6 @@
      "where": {
       "fromAll": true
      }
-    }
-   ]
-  },
-  "c-non-fight-damage": {
-   "name": "Non-Fight Damage",
-   "description": "Deals damage other than by its own fight: without a test, on top of any attack, or an attack's damage sent elsewhere.",
-   "members": [
-    {
-     "tag": "testless-damage-your-location",
-     "unless": {
-      "ownFight": true
-     }
-    },
-    {
-     "tag": "testless-damage-your-location-multiple",
-     "unless": {
-      "ownFight": true
-     }
-    },
-    {
-     "tag": "testless-damage-connecting-location",
-     "unless": {
-      "ownFight": true
-     }
-    },
-    {
-     "tag": "testless-damage-attacking-enemy",
-     "unless": {
-      "ownFight": true
-     }
-    },
-    {
-     "tag": "testless-damage-engaged-enemy",
-     "unless": {
-      "ownFight": true
-     }
-    },
-    {
-     "tag": "testless-damage-evaded-enemy",
-     "unless": {
-      "ownFight": true
-     }
-    },
-    {
-     "tag": "damage-plus",
-     "where": {
-      "attack": "any"
-     }
-    },
-    {
-     "tag": "damage-redirect-attack"
-    },
-    {
-     "tag": "damage-redirect-own-attack",
-     "unless": {
-      "ownFight": true
-     }
-    },
-    {
-     "tag": "location-move-damage"
     }
    ]
   },
