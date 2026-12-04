@@ -1974,7 +1974,7 @@
 "90093":[],
 "98002":[{"type":"deck-restriction"},{"type":"cost-free-spend-resource"},{"type":"cost-free-exhaust-self"},{"type":"uses-accumulate","tokenName":"offering"},{"type":"timing-game-ends"},{"type":"campaign-deck-swap-between-games"},{"type":"ability-free"},{"type":"ability-reaction"}],
 "98003":[],
-"98005":[{"type":"deck-restriction"},{"type":"timing-during-your-turn"},{"type":"clue-place-your-location","value":1},{"type":"clue-discover-your-location","value":1},{"type":"testless-clue","value":1},{"type":"rfg-self"},{"type":"keyword-fast"}],
+"98005":[{"type":"deck-restriction"},{"type":"timing-during-your-turn"},{"type":"clue-place-your-location","value":1,"fromBank":true},{"type":"clue-discover-your-location","value":1},{"type":"testless-clue","value":1},{"type":"rfg-self"},{"type":"keyword-fast"}],
 "98006":[],
 "98008":[{"type":"deck-restriction"},{"type":"deck-look-encounter","value":1,"reorder":false},{"type":"cost-free-exhaust-self"},{"type":"deck-discard-deck"},{"type":"deck-discard-encounter"},{"type":"ability-action"},{"type":"ability-free"}],
 "98009":[],

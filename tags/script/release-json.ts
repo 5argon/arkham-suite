@@ -21,8 +21,8 @@
  *   - tags.json        what the ids mean: { groups, tags, compounds }, each with its English name and
  *                      description, a tag's group and a compound's members.
  *
- * Then copies card-tags.json into the sites of this repository that use it. Tag arguments (how much, which
- * skill) are only in `json/export/cards.json`; what a consumer asks about often is a compound.
+ * Then copies card-tags.json and card-tag-details.json into arkham.life's data. What a consumer asks
+ * about often is a compound; a detail (how much, which skill) is in card-tag-details.json.
  *
  *   node ./script/release-json.ts [--check]
  *
@@ -52,8 +52,8 @@ import { levelOfBoxes, type Tag, type TaggedCard } from "../dist/type.js";
 import { root } from "./lib.ts";
 import { loadPrintings } from "./printings.ts";
 
-/** Where the sites keep their copy; one that isn't in this checkout is skipped. */
-const COPIES = [join(root, "..", "life", "src", "lib", "data", "card-tags.json")];
+/** Where the sites keep their copies; one that isn't in this checkout is skipped. */
+const LIFE_DATA = join(root, "..", "life", "src", "lib", "data");
 
 const check = process.argv.includes("--check");
 const releaseDir = join(root, "json", "release");
@@ -141,7 +141,12 @@ const files: [string, string][] = [
   [join(releaseDir, "card-tags.json"), cardTags],
   [join(releaseDir, "card-tag-details.json"), cardTagDetails],
   [join(releaseDir, "tags.json"), vocabulary],
-  ...COPIES.filter((path) => existsSync(dirname(path))).map((path): [string, string] => [path, cardTags]),
+  ...(existsSync(LIFE_DATA)
+    ? ([
+        [join(LIFE_DATA, "card-tags.json"), cardTags],
+        [join(LIFE_DATA, "card-tag-details.json"), cardTagDetails],
+      ] as [string, string][])
+    : []),
 ];
 const stale: string[] = [];
 for (const [path, content] of files) {
