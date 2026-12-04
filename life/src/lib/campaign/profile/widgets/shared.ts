@@ -509,6 +509,96 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		wide
 	),
 	def(
+		'tokenCancelCards',
+		'token-canceling-ignoring-card-usage',
+		m.framework_label_token_cancel_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'tokenRevealCards',
+		'token-revealing-card-usage',
+		m.framework_label_token_reveal_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'effectCancelCards',
+		'effect-canceling-ignoring-card-usage',
+		m.framework_label_effect_cancel_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'deckSearchCards',
+		'deck-search-card-usage',
+		m.framework_label_deck_search_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'deckDrawCards',
+		'deck-draw-card-usage',
+		m.framework_label_deck_draw_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'encounterDeckLookCards',
+		'encounter-deck-look-card-usage',
+		m.framework_label_encounter_deck_look_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'difficultyReductionCards',
+		'shroud-difficulty-reduction-card-usage',
+		m.framework_label_shroud_difficulty_reduction_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'damageCards',
+		'non-fight-damage-card-usage',
+		m.framework_label_damage_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'failBenefitCards',
+		'fail-benefit-card-usage',
+		m.framework_label_fail_benefit_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'evidenceCards',
+		'evidence-card-usage',
+		m.framework_label_evidence_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
 		'firearmSupportCards',
 		'firearm-support-card-usage',
 		m.framework_label_firearm_support_cards,

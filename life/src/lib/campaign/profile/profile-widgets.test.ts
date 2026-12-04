@@ -102,7 +102,9 @@ describe("investigators' own widgets", () => {
 			}
 			expect(offered.has(w.id), w.id).toBe(false);
 		}
-		expect(investigatorRows('60101')).toEqual([]);
+		const named = new Set(own.flatMap((w) => w.investigators!));
+		for (const { code } of investigatorIdentities())
+			if (!named.has(code)) expect(investigatorRows(code), code).toEqual([]);
 	});
 
 	it('the secondary class widget is for every investigator with a secondary class', () => {
@@ -151,7 +153,7 @@ describe("investigators' own widgets", () => {
 		const traits: string[] = [];
 		for (const { code } of investigatorIdentities())
 			for (const o of (cardByCode(code)?.deckOptions ?? []).filter((o) => !o.not))
-				for (const trait of o.trait ?? [])
+				for (const trait of [o, ...(o.optionSelect ?? [])].flatMap((x) => x.trait ?? []))
 					if (!otherwise.has(`${code} ${trait}`)) traits.push(`${code} ${trait}`);
 		const sorted = (list: string[]) => [...new Set(list)].sort();
 		expect(
@@ -168,6 +170,13 @@ describe("investigators' own widgets", () => {
 	it('the splash widgets are for every investigator with a splash allowance', () => {
 		const able = investigatorIdentities().filter((c) => splashableCards(c.code).size > 0);
 		expect(SPLASH_INVESTIGATORS).toEqual(able.map((c) => c.code));
+	});
+});
+
+describe('widget ids', () => {
+	it('name one widget each', () => {
+		const ids = WIDGET_CATALOGUE.map((w) => w.id);
+		expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
 	});
 });
 

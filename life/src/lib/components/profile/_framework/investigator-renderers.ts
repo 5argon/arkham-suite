@@ -17,6 +17,8 @@ import {
 } from '$lib/campaign/decks/deck-access';
 import { careerOf, countedDecks, type CountedDecks } from '$lib/campaign/decks/deck-views';
 import {
+	costsBetween,
+	eventWithAction,
 	hasAction,
 	hasActionAbility,
 	hasCuratedTag,
@@ -25,6 +27,7 @@ import {
 	hasTag,
 	hasTrait,
 	hasWildIcon,
+	isPermanent,
 	levelBetween,
 	typeWithTrait,
 	usesCharges
@@ -36,7 +39,7 @@ import {
 	type TraitAccess
 } from '$lib/campaign/profile/widgets/investigators';
 import { cardByCode } from '$lib/card-data';
-import type { CardCount } from '$lib/profile/profile-types';
+import type { CardCount, DeckHistoryEntry } from '$lib/profile/profile-types';
 import * as m from '$lib/paraglide/messages.js';
 import CardRankListView from '../cards/CardRankListView.svelte';
 import CardSetView from '../cards/CardSetView.svelte';
@@ -94,21 +97,25 @@ const chosenCardScans: WidgetRenderer = widget(ChosenCardsView, (c) => {
 			code
 		})),
 		split: later,
-		decksRunning: (code: CardCode): CountedDecks => ({
-			...countedDecks(
-				deckSource(c),
-				chosen.find((x) => x.code === code)?.decks ?? 0,
-				(d) => !!d.chosenCards?.includes(code)
-			),
-			...(later
-				? {
-						figure: (d) =>
-							d.chosenLater?.includes(code)
-								? m.investigators_chosen_later()
-								: m.investigators_chosen_start()
-					}
-				: {})
-		})
+		decksRunning: (code: CardCode, when?: 'start' | 'later'): CountedDecks => {
+			const counted = chosen.find((x) => x.code === code);
+			const total = counted?.decks ?? 0;
+			const addedLater = counted?.later ?? 0;
+			const isLater = (d: DeckHistoryEntry) => !!d.chosenLater?.includes(code);
+			return {
+				...countedDecks(
+					deckSource(c),
+					when === 'later' ? addedLater : when === 'start' ? total - addedLater : total,
+					(d) => !!d.chosenCards?.includes(code) && (!when || isLater(d) === (when === 'later'))
+				),
+				...(later
+					? {
+							figure: (d) =>
+								isLater(d) ? m.investigators_chosen_later() : m.investigators_chosen_start()
+						}
+					: {})
+			};
+		}
 	};
 });
 
@@ -163,29 +170,28 @@ const backGrid = (
 /** A card of a class or more; anyone can take a neutral one. */
 const isOfClass = (card: Card): boolean => !cardClasses(card).includes('neutral');
 
-/** The owned cards of a trait that a back lets in, no neutral ones. Where the trait is access only, not
- *  those of the investigator's class either, and where it is parallel only, not those the regular back
+/** The owned cards of a trait that a back lets in. Where the trait is access only, not the neutral ones
+ *  or those of the investigator's class, and where it is parallel only, not those the regular back
  *  takes. */
 const traitGrid = (
 	back: CardBack,
 	{ trait, accessOnly, parallelOnly, eitherBack }: TraitAccess
 ): WidgetRenderer => {
 	const ofTrait = trait === 'seal' ? hasTag('se') : hasTrait(trait);
-	const ofOwnClass = (card: Card, investigator: CardCode) =>
-		cardClasses(card).includes(investigatorClass(investigator));
+	const ofOtherClass = (card: Card, investigator: CardCode) =>
+		isOfClass(card) && !cardClasses(card).includes(investigatorClass(investigator));
 	return backGrid(
 		back,
 		(card, investigator) =>
 			ofTrait(card) &&
-			isOfClass(card) &&
-			!(accessOnly?.includes(investigator) && ofOwnClass(card, investigator)) &&
+			(!accessOnly?.includes(investigator) || ofOtherClass(card, investigator)) &&
 			!(parallelOnly?.includes(investigator) && usableCards(investigator).has(card.code)),
 		eitherBack
 	);
 };
 
 /** The events of a trait an investigator's parallel front does something with: those either back takes,
- *  no neutral ones, lit by the decks with that front. */
+ *  lit by the decks with that front. */
 const parallelFrontEvents = (
 	trait: string,
 	pred: (card: Card) => boolean = () => true
@@ -196,11 +202,7 @@ const parallelFrontEvents = (
 			const backs = [usableCards(inv(c)), usableCards(inv(c), 'parallel')];
 			return {
 				...utilizationItems(
-					(card) =>
-						ofTrait(card) &&
-						pred(card) &&
-						isOfClass(card) &&
-						backs.some((usable) => usable.has(card.code)),
+					(card) => ofTrait(card) && pred(card) && backs.some((usable) => usable.has(card.code)),
 					countStats(ranOnFront(c, 'parallel')),
 					c.payload.settings.ownedProducts,
 					null
@@ -257,15 +259,10 @@ const usableOf =
 
 const isAsset = (card: Card): boolean => card.cardType === CardType.Asset;
 const isEvent = (card: Card): boolean => card.cardType === CardType.Event;
+const isSkill = (card: Card): boolean => card.cardType === CardType.Skill;
 /** An asset to soak damage or horror. */
 const isSoakAsset = (card: Card): boolean =>
 	isAsset(card) && (hasHealth(1)(card) || hasSanity(1)(card));
-
-/** Events with any of these traits, no neutral ones. */
-const eventsOf = (...traits: string[]) => {
-	const ofTraits = typeWithTrait(CardType.Event, ...traits);
-	return (card: Card): boolean => ofTraits(card) && isOfClass(card);
-};
 
 /** Cards of a class or more, of these levels. */
 const classLevels = (min: number, max: number) => {
@@ -295,7 +292,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	minhWildIcons: backGrid('regular', hasWildIcon),
 	eventUsage,
 	akachiCharges: backGrid('regular', usesCharges),
-	yorickAssets: backTiles('regular', usableOf('regular', isAsset)),
+	assetUsage: backTiles('regular', usableOf('regular', isAsset)),
 	yorickSoakAssets: backGrid('regular', (card) => isSoakAsset(card) && !hasTrait('ally')(card)),
 	allyUsage: backGrid('regular', typeWithTrait(CardType.Asset, 'ally')),
 	tommySoakAssets: backGrid('regular', isSoakAsset),
@@ -304,20 +301,51 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	healsHorror: backGrid('regular', hasTag('hh')),
 	healsDamage: backGrid('regular', hasTag('hd')),
 	parleyUsage: backGrid('regular', hasTag('pa')),
-	joeInsightEvents: backGrid('regular', eventsOf('insight')),
-	joeTools: backGrid(
+	joeInsightEvents: backGrid('regular', typeWithTrait(CardType.Event, 'insight')),
+	kateScienceAssets: backGrid('regular', typeWithTrait(CardType.Asset, 'science')),
+	toolAssetUsage: backGrid('regular', typeWithTrait(CardType.Asset, 'tool')),
+	bobItems: backGrid('regular', typeWithTrait(CardType.Asset, 'item')),
+	aminaAssets: backGrid('regular', (card) => isAsset(card) && costsBetween(3, Infinity)(card)),
+	darrellEvidence: backGrid('regular', hasCuratedTag('evidence')),
+	darrellShroudReduction: backGrid('regular', hasCuratedTag('shroudReduction')),
+	darrellDifficultyReduction: backGrid('regular', hasCuratedTag('difficultyReduction')),
+	// A chaos token is a game effect too. The card goes beneath her, which a permanent can't.
+	dianaCancel: backGrid(
 		'regular',
-		(card) => isAsset(card) && isOfClass(card) && hasTrait('tool')(card)
+		(card) => hasCuratedTag('cancelEffect', 'cancelChaosToken')(card) && !isPermanent(card)
 	),
-	prestonServices: backGrid('regular', (card) => isOfClass(card) && hasTrait('service')(card)),
+	dianaIgnore: backGrid(
+		'regular',
+		(card) => hasCuratedTag('ignoreEffect', 'ignoreChaosToken')(card) && !isPermanent(card)
+	),
+	gloriaEncounterDeckLook: backGrid('regular', hasCuratedTag('encounterDeckLook')),
+	nathanielFightEvents: backGrid('regular', eventWithAction(BasicAction.Fight)),
+	nathanielDamageEvents: backGrid(
+		'regular',
+		(card) => isEvent(card) && hasCuratedTag('dealDamage')(card)
+	),
+	harveyDraws: backGrid('regular', hasCuratedTag('drawCards')),
+	jacquelineManualReveal: backGrid('regular', hasCuratedTag('revealChaosToken')),
+	jacquelineMultipleReveal: backGrid('regular', hasCuratedTag('revealMultipleChaosTokens')),
+	stellaFailBenefit: backGrid('regular', hasCuratedTag('failBenefit')),
+	prestonServices: backGrid('regular', hasTrait('service')),
 	mandyDeckSearch: backGrid('regular', hasCuratedTag('deckSearch')),
 	mandyEncounterDeckSearch: backGrid('regular', hasCuratedTag('encounterDeckSearch')),
-	marieDoomPlay: backGrid('regular', hasCuratedTag('doomPlay')),
+	doomPlay: backGrid('regular', hasCuratedTag('doomPlay')),
 	marieSpellActions: backGrid(
 		'regular',
-		(card) => hasTrait('spell')(card) && isOfClass(card) && hasActionAbility(card)
+		(card) => hasTrait('spell')(card) && hasActionAbility(card)
 	),
-	agathaEvents: backGrid('regular', eventsOf('spell', 'insight')),
+	maryBless: backGrid('regular', hasCuratedTag('bless')),
+	skillUsage: backTiles('regular', usableOf('regular', isSkill)),
+	agathaEvents: backGrid('regular', typeWithTrait(CardType.Event, 'spell', 'insight')),
+	agathaSeal: backGrid('regular', hasTag('se')),
+	agathaCancel: backGrid('regular', hasCuratedTag('cancelChaosToken')),
+	agathaIgnore: backGrid('regular', hasCuratedTag('ignoreChaosToken')),
+	charlieLevel1To2: backTiles(
+		'regular',
+		usableOf('regular', (card) => classLevels(1, 2)(card) && !hasTrait('ally')(card))
+	),
 	lolaLevel3: backTiles('regular', usableOf('regular', classLevels(3, 3))),
 	lolaParallelLevel3To4: backTiles('parallel', usableOf('parallel', classLevels(3, 4))),
 	lilyDisciplines: chosenCardScans,

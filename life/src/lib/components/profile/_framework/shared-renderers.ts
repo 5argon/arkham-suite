@@ -615,6 +615,113 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	doomPlayCards: cardUtilization(hasCuratedTag('doomPlay')),
 	parleyCards: cardUtilization(hasTag('pa')),
 	sealCards: cardUtilization(hasTag('se')),
+	deckSearchCards: cardUtilization(hasCuratedTag('deckSearch', 'encounterDeckSearch'), () => ({
+		label: m.cards_extra_deck(),
+		choices: [
+			{
+				value: 'both',
+				label: m.cards_extra_both(),
+				has: hasCuratedTag('deckSearch', 'encounterDeckSearch')
+			},
+			{
+				value: 'investigator',
+				label: m.cards_extra_deck_investigator(),
+				has: hasCuratedTag('deckSearch')
+			},
+			{
+				value: 'encounter',
+				label: m.cards_extra_deck_encounter(),
+				has: hasCuratedTag('encounterDeckSearch')
+			}
+		]
+	})),
+	encounterDeckLookCards: cardUtilization(hasCuratedTag('encounterDeckLook')),
+	deckDrawCards: cardUtilization(hasCuratedTag('drawCards')),
+	// A chaos token is a game effect too.
+	effectCancelCards: cardUtilization(
+		hasCuratedTag('cancelEffect', 'cancelChaosToken', 'ignoreEffect', 'ignoreChaosToken'),
+		() => ({
+			label: m.cards_extra_kind(),
+			choices: [
+				{
+					value: 'both',
+					label: m.cards_extra_both(),
+					has: hasCuratedTag('cancelEffect', 'cancelChaosToken', 'ignoreEffect', 'ignoreChaosToken')
+				},
+				{
+					value: 'cancel',
+					label: m.cards_extra_cancels(),
+					has: hasCuratedTag('cancelEffect', 'cancelChaosToken')
+				},
+				{
+					value: 'ignore',
+					label: m.cards_extra_ignores(),
+					has: hasCuratedTag('ignoreEffect', 'ignoreChaosToken')
+				}
+			]
+		})
+	),
+	tokenCancelCards: cardUtilization(hasCuratedTag('cancelChaosToken', 'ignoreChaosToken'), () => ({
+		label: m.cards_extra_kind(),
+		choices: [
+			{
+				value: 'both',
+				label: m.cards_extra_both(),
+				has: hasCuratedTag('cancelChaosToken', 'ignoreChaosToken')
+			},
+			{ value: 'cancel', label: m.cards_extra_cancels(), has: hasCuratedTag('cancelChaosToken') },
+			{ value: 'ignore', label: m.cards_extra_ignores(), has: hasCuratedTag('ignoreChaosToken') }
+		]
+	})),
+	tokenRevealCards: cardUtilization(
+		hasCuratedTag('revealChaosToken', 'revealMultipleChaosTokens'),
+		() => ({
+			label: m.cards_extra_kind(),
+			choices: [
+				{
+					value: 'both',
+					label: m.cards_extra_both(),
+					has: hasCuratedTag('revealChaosToken', 'revealMultipleChaosTokens')
+				},
+				{
+					value: 'manual',
+					label: m.cards_extra_reveals_manual(),
+					has: hasCuratedTag('revealChaosToken')
+				},
+				{
+					value: 'multiple',
+					label: m.cards_extra_reveals_multiple(),
+					has: hasCuratedTag('revealMultipleChaosTokens')
+				}
+			]
+		})
+	),
+	difficultyReductionCards: cardUtilization(
+		hasCuratedTag('shroudReduction', 'difficultyReduction'),
+		() => ({
+			label: m.cards_extra_reduces(),
+			choices: [
+				{
+					value: 'both',
+					label: m.cards_extra_both(),
+					has: hasCuratedTag('shroudReduction', 'difficultyReduction')
+				},
+				{
+					value: 'shroud',
+					label: m.cards_extra_reduces_shroud(),
+					has: hasCuratedTag('shroudReduction')
+				},
+				{
+					value: 'difficulty',
+					label: m.cards_extra_reduces_difficulty(),
+					has: hasCuratedTag('difficultyReduction')
+				}
+			]
+		})
+	),
+	damageCards: cardUtilization(hasCuratedTag('dealDamage')),
+	failBenefitCards: cardUtilization(hasCuratedTag('failBenefit')),
+	evidenceCards: cardUtilization(hasCuratedTag('evidence')),
 	firearmSupportCards: cardUtilization(hasTag('fa')),
 	specialistCards: widget(SpecialistCardsView, (c) => ({
 		specialistUsage: c.payload.specialistUsage,

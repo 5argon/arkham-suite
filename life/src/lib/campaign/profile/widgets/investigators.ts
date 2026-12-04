@@ -87,14 +87,15 @@ export const PARALLEL_BACK_SPLASHES: {
 	{ id: 'parallelSeekerSplash', classes: [CardClass.Seeker], investigators: ['08007'] }
 ];
 
-/** A trait a card back lets cards in by. Its widgets have no neutral cards, which anyone can take. */
+/** A trait a card back lets cards in by. */
 export interface TraitAccess {
 	id: string;
 	/** `seal` for the cards that seal chaos tokens. */
 	trait: string;
 	investigators: CardCode[];
 	/** Those of them the trait is nothing but access to: their ability doesn't name it, so a card of
-	 *  their own class is no different from the rest of that class. Their widget leaves those out. */
+	 *  their own class, or a neutral one, is no different from the rest of those. Their widget leaves
+	 *  these out. */
 	accessOnly?: CardCode[];
 	/** Those whose regular back takes most of the trait already: the parallel back's widget is the cards
 	 *  only it can take. */
@@ -104,8 +105,8 @@ export interface TraitAccess {
 	eitherBack?: CardCode[];
 }
 
-/** The traits the regular backs let cards in by. The abilities of Marie Lambeau, Wilson Richards, Kate
- *  Winthrop and Michael McGlen name one. */
+/** The traits the regular backs let cards in by. The abilities of Marie Lambeau, Wilson Richards
+ *  and Michael McGlen name one. */
 export const REGULAR_BACK_TRAITS: TraitAccess[] = [
 	// Kōhaku Narukami; Father Mateo
 	{
@@ -125,8 +126,16 @@ export const REGULAR_BACK_TRAITS: TraitAccess[] = [
 	{ id: 'regularIllicit', trait: 'illicit', investigators: ['04003'], accessOnly: ['04003'] },
 	// Wilson Richards, beside the Tools his ability names
 	{ id: 'regularTool', trait: 'tool', investigators: ['09008', '10001'], accessOnly: ['09008'] },
-	{ id: 'regularImprovised', trait: 'improvised', investigators: ['10001'], accessOnly: ['10001'] },
+	{
+		id: 'regularImprovised',
+		trait: 'improvised',
+		investigators: ['10001', '11001'],
+		accessOnly: ['10001', '11001']
+	},
 	{ id: 'regularUpgrade', trait: 'upgrade', investigators: ['10001'], accessOnly: ['10001'] },
+	// Marion Tavares, who chooses one of them
+	{ id: 'regularFortune', trait: 'fortune', investigators: ['11001'], accessOnly: ['11001'] },
+	{ id: 'regularGambit', trait: 'gambit', investigators: ['11001'], accessOnly: ['11001'] },
 	// Silas Marsh, Hank Samson
 	{
 		id: 'regularInnate',
@@ -134,11 +143,11 @@ export const REGULAR_BACK_TRAITS: TraitAccess[] = [
 		investigators: ['07005', '10015'],
 		accessOnly: ['07005', '10015']
 	},
-	// Kate Winthrop, beside the Science cards her ability names
-	{ id: 'regularScience', trait: 'science', investigators: ['10004'] },
+	// Kate Winthrop, whose ability uses the assets (kateScienceAssets)
+	{ id: 'regularScience', trait: 'science', investigators: ['10004'], accessOnly: ['10004'] },
 	{ id: 'regularInsight', trait: 'insight', investigators: ['10004'], accessOnly: ['10004'] },
-	// Amanda Sharpe
-	{ id: 'regularPracticed', trait: 'practiced', investigators: ['07002'], accessOnly: ['07002'] },
+	// Amanda Sharpe, whose own class has Practiced skills for her ability to repeat
+	{ id: 'regularPracticed', trait: 'practiced', investigators: ['07002'] },
 	// Ursula Downs
 	{ id: 'regularRelic', trait: 'relic', investigators: ['04002'], accessOnly: ['04002'] },
 	// Marie Lambeau
@@ -343,9 +352,9 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
-	// Wendy Adams, for her amulet, Sefina Rousseau and Luke Robinson
+	// Wendy Adams, for her amulet, Sefina Rousseau, Luke Robinson and Marion Tavares
 	investigatorWidgets(
-		['01005', '03003', '06004'],
+		['01005', '03003', '06004', '11001'],
 		[
 			{
 				id: 'eventUsage',
@@ -367,16 +376,22 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
+	// William Yorick, Dexter Drake
+	investigatorWidgets(
+		['03005', '07004'],
+		[
+			{
+				id: 'assetUsage',
+				slug: 'asset-usage',
+				label: m.framework_label_asset_usage,
+				fullWidth: true
+			}
+		]
+	),
 	// William Yorick
 	investigatorWidgets(
 		['03005'],
 		[
-			{
-				id: 'yorickAssets',
-				slug: 'asset-usage',
-				label: m.framework_label_asset_usage,
-				fullWidth: true
-			},
 			{
 				id: 'yorickSoakAssets',
 				slug: 'non-ally-health-sanity-asset-usage',
@@ -430,12 +445,6 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				slug: 'insight-event-usage',
 				label: m.framework_label_insight_events,
 				fullWidth: true
-			},
-			{
-				id: 'joeTools',
-				slug: 'tool-asset-usage',
-				label: m.framework_label_tool_assets,
-				fullWidth: true
 			}
 		]
 	),
@@ -469,6 +478,42 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
+	// Kate Winthrop
+	investigatorWidgets(
+		['10004'],
+		[
+			{
+				id: 'kateScienceAssets',
+				slug: 'science-asset-usage',
+				label: m.framework_label_science_assets,
+				fullWidth: true
+			}
+		]
+	),
+	// Joe Diamond, Kate Winthrop
+	investigatorWidgets(
+		['05002', '10004'],
+		[
+			{
+				id: 'toolAssetUsage',
+				slug: 'tool-asset-usage',
+				label: m.framework_label_tool_assets,
+				fullWidth: true
+			}
+		]
+	),
+	// Charlie Kane
+	investigatorWidgets(
+		['09018'],
+		[
+			{
+				id: 'charlieLevel1To2',
+				slug: 'level-1-2-non-ally-card-usage',
+				label: m.framework_label_charlie_level_1_2,
+				fullWidth: true
+			}
+		]
+	),
 	// Rita Young
 	investigatorWidgets(
 		['05005'],
@@ -493,20 +538,188 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
-	// Marie Lambeau: her ability is for Spells and doom
+	// Bob Jenkins
+	investigatorWidgets(
+		['08016'],
+		[
+			{
+				id: 'bobItems',
+				slug: 'item-asset-usage',
+				label: m.framework_label_item_assets,
+				fullWidth: true
+			}
+		]
+	),
+	// Amina Zidane
+	investigatorWidgets(
+		['09011'],
+		[
+			{
+				id: 'aminaAssets',
+				slug: 'cost-3-or-more-asset-usage',
+				label: m.framework_label_cost_three_assets,
+				fullWidth: true
+			}
+		]
+	),
+	// Marie Lambeau, Amina Zidane
+	investigatorWidgets(
+		['05006', '09011'],
+		[
+			{
+				id: 'doomPlay',
+				slug: 'doom-play-card-usage',
+				label: m.framework_label_doom_play_cards,
+				fullWidth: true
+			}
+		]
+	),
+	// Darrell Simmons
+	investigatorWidgets(
+		['09015'],
+		[
+			{
+				id: 'darrellEvidence',
+				slug: 'evidence-card-usage',
+				label: m.framework_label_evidence_cards,
+				fullWidth: true
+			},
+			{
+				id: 'darrellShroudReduction',
+				slug: 'shroud-reduction-card-usage',
+				label: m.framework_label_shroud_reduction_cards,
+				fullWidth: true
+			},
+			{
+				id: 'darrellDifficultyReduction',
+				slug: 'difficulty-reduction-card-usage',
+				label: m.framework_label_difficulty_reduction_cards,
+				fullWidth: true
+			}
+		]
+	),
+	// Diana Stanley
+	investigatorWidgets(
+		['05004'],
+		[
+			{
+				id: 'dianaCancel',
+				slug: 'effect-canceling-card-usage',
+				label: m.framework_label_effect_canceling_cards,
+				fullWidth: true
+			},
+			{
+				id: 'dianaIgnore',
+				slug: 'effect-ignoring-card-usage',
+				label: m.framework_label_effect_ignoring_cards,
+				fullWidth: true
+			}
+		]
+	),
+	// Gloria Goldberg
+	investigatorWidgets(
+		['11014'],
+		[
+			{
+				id: 'gloriaEncounterDeckLook',
+				slug: 'encounter-deck-look-card-usage',
+				label: m.framework_label_encounter_deck_look_cards,
+				fullWidth: true
+			}
+		]
+	),
+	// Nathaniel Cho
+	investigatorWidgets(
+		['60101'],
+		[
+			{
+				id: 'nathanielFightEvents',
+				slug: 'fight-event-usage',
+				label: m.framework_label_fight_events,
+				fullWidth: true
+			},
+			{
+				id: 'nathanielDamageEvents',
+				slug: 'non-fight-damage-event-usage',
+				label: m.framework_label_damage_events,
+				fullWidth: true
+			}
+		]
+	),
+	// Harvey Walters
+	investigatorWidgets(
+		['60201'],
+		[
+			{
+				id: 'harveyDraws',
+				slug: 'deck-draw-card-usage',
+				label: m.framework_label_deck_draw_cards,
+				fullWidth: true
+			}
+		]
+	),
+	// Jacqueline Fine
+	investigatorWidgets(
+		['60401'],
+		[
+			{
+				id: 'jacquelineManualReveal',
+				slug: 'manual-token-revealing-card-usage',
+				label: m.framework_label_manual_token_revealing_cards,
+				fullWidth: true
+			},
+			{
+				id: 'jacquelineMultipleReveal',
+				slug: 'multiple-token-revealing-card-usage',
+				label: m.framework_label_multiple_token_revealing_cards,
+				fullWidth: true
+			}
+		]
+	),
+	// Stella Clark
+	investigatorWidgets(
+		['60501'],
+		[
+			{
+				id: 'stellaFailBenefit',
+				slug: 'fail-benefit-card-usage',
+				label: m.framework_label_fail_benefit_cards,
+				fullWidth: true
+			}
+		]
+	),
+	// Marie Lambeau
 	investigatorWidgets(
 		['05006'],
 		[
 			{
-				id: 'marieDoomPlay',
-				slug: 'doom-play-card-usage',
-				label: m.framework_label_doom_play_cards,
-				fullWidth: true
-			},
-			{
 				id: 'marieSpellActions',
 				slug: 'action-ability-spell-card-usage',
 				label: m.framework_label_spell_action_abilities,
+				fullWidth: true
+			}
+		]
+	),
+	// Sister Mary
+	investigatorWidgets(
+		['07001'],
+		[
+			{
+				id: 'maryBless',
+				slug: 'bless-token-card-usage',
+				label: m.framework_label_bless_cards,
+				fullWidth: true
+			}
+		]
+	),
+	// Amanda Sharpe, Silas Marsh
+	investigatorWidgets(
+		['07002', '07005'],
+		[
+			{
+				id: 'skillUsage',
+				slug: 'skill-usage',
+				label: m.framework_label_skill_cards,
 				fullWidth: true
 			}
 		]
@@ -543,6 +756,24 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'agathaEvents',
 				slug: 'spell-insight-event-usage',
 				label: m.framework_label_agatha_events,
+				fullWidth: true
+			},
+			{
+				id: 'agathaSeal',
+				slug: 'token-sealing-card-usage',
+				label: m.framework_label_seal_cards,
+				fullWidth: true
+			},
+			{
+				id: 'agathaCancel',
+				slug: 'token-canceling-card-usage',
+				label: m.framework_label_token_canceling_cards,
+				fullWidth: true
+			},
+			{
+				id: 'agathaIgnore',
+				slug: 'token-ignoring-card-usage',
+				label: m.framework_label_token_ignoring_cards,
 				fullWidth: true
 			}
 		]

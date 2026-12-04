@@ -55,21 +55,15 @@
 	});
 	let magnified = $state(false);
 	/** Every option of each choice with the decks that took it, a row per choice. */
-	const choiceRows = $derived.by((): StatGroup[] => {
-		const rows = sets.map((set): StatGroup => ({
+	const choiceRows = $derived(
+		sets.map((set): StatGroup => ({
 			stats: choiceCounts(set, career?.choices ?? []).map((c) => ({
 				label: deckOptionsLabel(c.options),
 				value: c.decks
 			})),
 			keepEmpty: true
-		}));
-		if (career?.unrecordedChoices)
-			rows[0]?.stats.push({
-				label: m.investigators_versions_no_choice(),
-				value: career.unrecordedChoices
-			});
-		return rows;
-	});
+		}))
+	);
 </script>
 
 {#if sides.length || choiceRows.length}

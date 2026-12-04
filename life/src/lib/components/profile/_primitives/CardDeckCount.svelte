@@ -12,7 +12,8 @@
 		code,
 		text,
 		modal,
-		decksRunning
+		decksRunning,
+		class: tone = `${COUNT_MUTED} font-semibold`
 	}: {
 		code: string;
 		/** The count as shown: "×5", "3 of 3". */
@@ -20,6 +21,8 @@
 		modal: DecksModalState;
 		/** The decks behind a card's count. */
 		decksRunning: (code: CardCode) => CountedDecks;
+		/** The look of the count. */
+		class?: string;
 	} = $props();
 
 	const card = $derived(cardByCode(code));
@@ -30,7 +33,7 @@
 	label="{title}: {text}"
 	{modal}
 	content={() => cardDecksContent(code, decksRunning(code))}
-	class="{COUNT_MUTED} font-semibold"
+	class={tone}
 >
 	{text}
 </DecksButton>
