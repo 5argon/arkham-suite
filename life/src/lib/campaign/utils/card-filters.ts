@@ -324,6 +324,49 @@ export const preventsDefeat = allOf(
 /** Deals you damage or horror: as a cost (Ward of Protection, Smoking Pipe), or on a chaos token. */
 export const hurtsYourself = hasTag('c-self-harm-damage', 'c-self-harm-horror');
 
+/** An effect waiting on a test's outcome: if it succeeds or fails, by how much, or after an evade, a
+ *  failed test or a successful investigation. */
+const WAITS_ON_A_TEST = [
+	'skill-test-condition-successful',
+	'skill-test-condition-successful-during-an-attack',
+	'skill-test-condition-successful-during-an-evade',
+	'skill-test-condition-fail',
+	'skill-value-succeed-by-or-more',
+	'skill-value-succeed-by-exactly',
+	'skill-value-succeed-by-dynamic',
+	'skill-value-fail-by-or-more',
+	'skill-value-fail-by-or-less',
+	'skill-value-fail-by-exactly',
+	'skill-value-fail-by-dynamic',
+	'timing-after-evade-enemy',
+	'timing-after-fail-skill-test',
+	'timing-after-successfully-investigate',
+	'timing-when-would-fail-test'
+];
+
+/** A result with no skill test, whatever your skills (Sneak Attack, Lola Santiago, Toe to Toe). Not one
+ *  that waits on a test's outcome (Cheap Shot, Belly of the Beast, "Look what I found!"). */
+export const isTestless = allOf(hasTag('c-testless'), lacksTag(...WAITS_ON_A_TEST));
+
+/** Support that needs no skill of yours: helping another investigator (Leadership, Stand Together)
+ *  without testing your skill, adding it to their test (Double Team), or tanking. */
+export const isStatFreeSupport = allOf(
+	hasTag('c-support'),
+	lacksTag(
+		'test-initiate-agility',
+		'test-initiate-combat',
+		'test-initiate-intellect',
+		'test-initiate-willpower',
+		'action-bold-fight',
+		'action-bold-investigate',
+		'action-bold-evade',
+		'action-bold-parley',
+		'test-you-perform',
+		'stats-mod-add-stat'
+	),
+	lacksTag('c-protector-tank')
+);
+
 /** Can add exactly 2 curse tokens to the chaos bag: it adds 2 (Deep Knowledge), or as many as you choose
  *  up to 2 or more (Ríastrad's "up to 3"), or any number you choose (Rite of Equilibrium's X). */
 export const addsTwoCurses = hasTagWhere(

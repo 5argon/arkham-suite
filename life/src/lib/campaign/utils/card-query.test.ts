@@ -174,7 +174,7 @@ describe('card queries', () => {
 		expect(tagSearched).toContain('evadePayoffCards');
 		expect(tagSearched).toContain('rexClueDropping');
 		expect(tagSearched).toContain('rexTwoCurses');
-		expect(tagSearched).toContain('jennyBigSpending');
+		expect(tagSearched).toContain('bigSpendingUsage');
 		expect(tagSearched).toContain('dianaCancel');
 		expect(tagSearched).toContain('healingCards');
 		expect(tagSearched).not.toContain('evadeActionUsage');

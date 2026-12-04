@@ -355,22 +355,43 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
-	// Jenny Barnes: her elder sign counts her resources, and she gains more of them
+	// Jenny Barnes, Preston Fairmont: money is their engine
 	investigatorWidgets(
-		['02003'],
+		['02003', '05003'],
 		[
 			{
-				id: 'jennyBigMoney',
+				id: 'bigMoneyUsage',
 				slug: 'big-money-card-usage',
 				label: m.framework_label_big_money_cards,
-				why: 'Her elder sign counts her resources: cards that want a big resource pool or grow it (Well Connected, Easy Street, The Black Fan).',
+				why: "Jenny's elder sign counts her resources, and Preston's gains go to Family Inheritance: cards that want a big resource pool or grow it (Well Connected, Easy Street, The Black Fan).",
 				fullWidth: true
 			},
 			{
-				id: 'jennyBigSpending',
+				id: 'bigSpendingUsage',
 				slug: 'big-spending-card-usage',
 				label: m.framework_label_big_spending_cards,
-				why: 'Her money is for spending: an ability or a commit spending 3 or more resources at once or as many as you choose (Lola Santiago\'s X, Dalkura\'s 1-5, "Watch this!"), a stat pumped with them (Streetwise), or an event costing 5 or more. Not 2 at a time (Luke Robinson, Lucky Dice), nor an expensive asset, nor evidence spent from a card.',
+				why: 'Their money is for spending: an ability or a commit spending 3 or more resources at once or as many as you choose (Lola Santiago\'s X, Dalkura\'s 1-5, "Watch this!"), a stat pumped with them (Streetwise), or an event costing 5 or more. Not 2 at a time (Luke Robinson, Lucky Dice), nor an expensive asset, nor evidence spent from a card.',
+				fullWidth: true
+			}
+		]
+	),
+	// Preston Fairmont, Carson Sinclair: their skills are too low to test with, so results without a
+	// test, and helping the others without a skill of their own
+	investigatorWidgets(
+		['05003', '09001'],
+		[
+			{
+				id: 'testlessCards',
+				slug: 'testless-card-usage',
+				label: m.framework_label_testless_cards,
+				why: "Their skills are too low to test with: cards that get a result with no skill test (clues, damage, evading, moving or removing an enemy, succeeding outright: Sneak Attack, Lola Santiago, Toe to Toe). Not one whose result needs a test's outcome first (Cheap Shot's evade after succeeding by 2, Belly of the Beast after an evade, \"Look what I found!\" after a failed investigation). A card with a test of its own besides stays (Lantern's discard for damage).",
+				fullWidth: true
+			},
+			{
+				id: 'statFreeSupport',
+				slug: 'stat-free-support-card-usage',
+				label: m.framework_label_stat_free_support,
+				why: "Helping the others is what they can do best: support cards (draw, heal, resources, commits to their tests, moving them) that need no skill of theirs. Not ones that test their own skill, add it to another's test (Double Team), or tank, which brings attacks onto them.",
 				fullWidth: true
 			}
 		]

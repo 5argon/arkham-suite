@@ -15,6 +15,8 @@ import {
 	isExpendableAsset,
 	isSelfDiscardingAsset,
 	isValueAlly,
+	isTestless,
+	isStatFreeSupport,
 	forcesElderSign,
 	findsElderSign,
 	isToughAsset,
@@ -159,6 +161,22 @@ describe('card tags', () => {
 			expect(hasTag('c-near-death')(named(name)), name).toBe(true);
 		}
 		expect(hasTag('c-near-death')(named('Anatomical Diagrams'))).toBe(false);
+		// A result with no test; not one waiting on a test's outcome.
+		for (const name of ['Sneak Attack', 'Toe to Toe', 'Lola Santiago', 'Lantern']) {
+			expect(isTestless(named(name)), name).toBe(true);
+		}
+		for (const name of [
+			'Cheap Shot',
+			'Belly of the Beast',
+			'Stunning Blow',
+			'"Look what I found!"'
+		]) {
+			expect(isTestless(named(name)), name).toBe(false);
+		}
+		// Double Team is support, with your agility.
+		expect(hasTag('c-support')(named('Double Team'))).toBe(true);
+		expect(isStatFreeSupport(named('Double Team'))).toBe(false);
+		expect(isStatFreeSupport(named('Stand Together'))).toBe(true);
 	});
 
 	it('needs nothing of the card text', () => {

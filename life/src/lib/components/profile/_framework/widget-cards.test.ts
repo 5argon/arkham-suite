@@ -114,7 +114,7 @@ function keptLists(): Map<string, Set<string>> {
 		const [first, ...rest] = block.trim().split('\n');
 		const heading = /^## (.*) \(\d+\)$/.exec(first ?? '')?.[1];
 		if (!heading) continue;
-		const codes = rest.filter((l) => !/^[a-z]+: /.test(l)).map((l) => l.split(' ')[0]);
+		const codes = rest.filter((l) => !/^[a-z][a-z ]*: /.test(l)).map((l) => l.split(' ')[0]);
 		kept.set(heading, new Set(codes));
 	}
 	return kept;

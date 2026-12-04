@@ -402,7 +402,9 @@ const RENAMED_WIDGETS: Record<string, string> = {
 	cardLoadout: 'cardSlots',
 	yorickSoakAssets: 'yorickExpendableAssets',
 	ritaEvade: 'evadeActionUsage',
-	ritaEvadePayoff: 'evadePayoffUsage'
+	ritaEvadePayoff: 'evadePayoffUsage',
+	jennyBigMoney: 'bigMoneyUsage',
+	jennyBigSpending: 'bigSpendingUsage'
 };
 
 /** Widgets no longer offered on a pane, with the one that took their place there. */
