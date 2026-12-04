@@ -1,164 +1,1378 @@
 import { CompoundTagBase } from "../base.js";
-import { TagTypeClueAdditional } from "../tags/clue/additional.js";
-import { TagTypeLocationShroud } from "../tags/location/shroud.js";
-import { TagTypeTestless } from "../tags/testless/index.js";
-import { TagTypeClueDiscover } from "../tags/clue/discover.js";
+import { BasicAction } from "../kohaku.js";
 import {
-  TagTypeCostFast,
+  TagTypeActionActivate,
+  TagTypeActionAdditional,
+  TagTypeActionBold,
+  TagTypeActionSupport,
+  TagTypeAoo,
+  TagTypeAuto,
+  TagTypeBuffAssetStats,
+  TagTypeBuffCannot,
+  TagTypeBuffInvestigatorStats,
+  TagTypeCampaign,
+  TagTypeCancel,
+  TagTypeChaosBag,
+  TagTypeChaosDownside,
+  TagTypeChaosEffect,
+  TagTypeChaosPredict,
+  TagTypeChaosReveal,
+  TagTypeChaosSeal,
+  TagTypeChaosTokenPool,
+  TagTypeClueAdditional,
+  TagTypeClueDiscover,
+  TagTypeCluePlace,
+  TagTypeCommit,
+  TagTypeCondition,
+  TagTypeCostAction,
+  TagTypeCostDiscount,
   TagTypeCostFree,
+  TagTypeCostOther,
   TagTypeCostReaction,
-} from "../tags/cost/index.js";
-import { TagTypeLocationYour } from "../tags/location/your.js";
-import { TagTypeDiscardFromPlay } from "../tags/discard/from-play.js";
-import { TagTypeTimingWhen } from "../tags/timing/when.js";
-import { TagTypeTimingAfter } from "../tags/timing/after.js";
-import { TagTypeCancel } from "../tags/cancel/main.js";
-import { TagTypeSkillValue } from "../tags/skill-value/main.js";
-import { TagTypeDeckDraw } from "../tags/deck/draw.js";
-import { TagTypeDeckSearch } from "../tags/deck/search.js";
-import { TagTypeHeal } from "../tags/heal/main.js";
-import { TagTypeEnemyDebuff } from "../tags/enemy/debuff.js";
+  TagTypeDamage,
+  TagTypeDeckDiscard,
+  TagTypeDeckDraw,
+  TagTypeDeckLook,
+  TagTypeDeckSearch,
+  TagTypeDeckShuffle,
+  TagTypeDiscardFromPlay,
+  TagTypeDiscardPile,
+  TagTypeDoom,
+  TagTypeDream,
+  TagTypeEncounter,
+  TagTypeEnemyDebuff,
+  TagTypeEnemyEngage,
+  TagTypeEnemyMitigation,
+  TagTypeEnemyRestriction,
+  TagTypeEnemyValue,
+  TagTypeExile,
+  TagTypeGainKeyword,
+  TagTypeGainResource,
+  TagTypeHandSize,
+  TagTypeHeal,
+  TagTypeKeyword,
+  TagTypeLocationConnecting,
+  TagTypeLocationMove,
+  TagTypeLocationProperty,
+  TagTypeLocationShroud,
+  TagTypeLocationYour,
+  TagTypeMulticlass,
+  TagTypePhase,
+  TagTypePlayArea,
+  TagTypeReady,
+  TagTypeRecursion,
+  TagTypeRemote,
+  TagTypeSkillCommit,
+  TagTypeSkillTestCondition,
+  TagTypeSkillValue,
+  TagTypeSkillValueSource,
+  TagTypeSlotAdditional,
+  TagTypeSlotConvert,
+  TagTypeSlotIgnore,
+  TagTypeSlotShare,
+  TagTypeSoak,
+  TagTypeStatsModAddStat,
+  TagTypeStatsModBoostInTest,
+  TagTypeStatsModBoostLasting,
+  TagTypeStatsModBoostPassive,
+  TagTypeStatsModUseInstead,
+  TagTypeTank,
+  TagTypeTestDifficulty,
+  TagTypeTestRepeat,
+  TagTypeTestless,
+  TagTypeTimingAfter,
+  TagTypeTimingWhen,
+  TagTypeTraitSupport,
+  TagTypeUsesAccumulate,
+  TagTypeUsesStarting,
+  TagTypeVictory,
+} from "../tags/index.js";
 
 export enum CompoundTagType {
-  Thorns = "thorns",
-  DiscardSelf = "discard-self",
-  Support = "support",
-  ClueTech = "clue-tech",
-  ShroudReduction = "shroud-reduction",
-  SpendResource = "spend-resource",
-  AttackMitigation = "attack-mitigation",
-  SucceedBy = "succeed-by",
-  FailBy = "fail-by",
-  Investigate = "investigate",
-  EnemyFieldControl = "enemy-field-control",
+  Thorns = "c-thorns",
+  DiscardSelf = "c-discard-self",
+  Support = "c-support",
+  ClueTech = "c-clue-tech",
+  DifficultyReduction = "c-difficulty-reduction",
+  SpendResource = "c-spend-resource",
+  AttackMitigation = "c-attack-mitigation",
+  SucceedBy = "c-succeed-by",
+  FailBy = "c-fail-by",
+  Investigate = "c-investigate",
+  IntoPlayCheat = "c-into-play-cheat",
+  BoldAction = "c-bold-action",
+  ChaosTokenControl = "c-chaos-token-control",
+  BlessCurseBag = "c-bless-curse-bag",
+  BigMoney = "c-big-money",
+  EvasionPackage = "c-evasion-package",
+  ProtectorTank = "c-protector-tank",
+  FailForward = "c-fail-forward",
+  DiscardPileValue = "c-discard-pile-value",
+  ActionCompression = "c-action-compression",
+  HealthSafety = "c-health-safety",
+  SanitySafety = "c-sanity-safety",
+  TomeSupport = "c-tome-support",
+  SpellSupport = "c-spell-support",
+  RelicSupport = "c-relic-support",
+  WeaponSupport = "c-weapon-support",
+  AllySupport = "c-ally-support",
+  AllyHealing = "c-ally-healing",
+  PassiveBoost = "c-passive-boost",
+  Cancel = "c-cancel",
+  EnemyMitigation = "c-enemy-mitigation",
+  AreaDamage = "c-area-damage",
+  EfficientDamage = "c-efficient-damage",
+  TestlessDamage = "c-testless-damage",
+  Search = "c-search",
+  Economy = "c-economy",
+  ClueOnLocation = "c-clue-on-location",
+  OffStatCombat = "c-off-stat-combat",
+  OffStatInvestigation = "c-off-stat-investigation",
+  ExtraActions = "c-extra-actions",
+  ActionUsesCost = "c-action-uses-cost",
+  RemoteClue = "c-remote-clue",
+  MultiEnemy = "c-multi-enemy",
+  CombatBoost = "c-combat-boost",
+  AgilityBoost = "c-agility-boost",
+  IntellectBoost = "c-intellect-boost",
+  WillpowerBoost = "c-willpower-boost",
+  SkillValueBoost = "c-skill-value-boost",
+  Draw = "c-draw",
+  BigHand = "c-big-hand",
+  Commit = "c-commit",
+  TreacheryHandling = "c-treachery-handling",
+  EncounterDeck = "c-encounter-deck",
+  ChaosTokenDownside = "c-chaos-token-downside",
+  DoomAdding = "c-doom-adding",
+  SelfHarmDamage = "c-self-harm-damage",
+  SelfHarmHorror = "c-self-harm-horror",
+  HealDamage = "c-heal-damage",
+  HealHorror = "c-heal-horror",
+  ConditionalPassiveBoost = "c-conditional-passive-boost",
+  Exhausts = "c-exhausts",
+  PlayerDeckLook = "c-player-deck-look",
+  KeywordSuppression = "c-keyword-suppression",
+  AdditionalSlot = "c-additional-slot",
+  EfficientClue = "c-efficient-clue",
+  EvadePayoff = "c-evade-payoff",
+  EnemyNerf = "c-enemy-nerf",
+  Engagement = "c-engagement",
+  Mobility = "c-mobility",
+  CrossDeck = "c-cross-deck",
+  SlotTech = "c-slot-tech",
+  VictoryDisplay = "c-victory-display",
+  Seal = "c-seal",
+  DoomControl = "c-doom-control",
+  Bless = "c-bless",
+  Curse = "c-curse",
+  DoomPlay = "c-doom-play",
+  CancelEffect = "c-cancel-effect",
+  IgnoreEffect = "c-ignore-effect",
+  IgnoreToken = "c-ignore-token",
+  TokenReveal = "c-token-reveal",
+  Evidence = "c-evidence",
+  DeckProgression = "c-deck-progression",
+  Precision = "c-precision",
+  NonFightDamage = "c-non-fight-damage",
+  Dreaming = "c-dreaming",
+  DeckSearch = "c-deck-search",
+  Parley = "c-parley",
 }
 
-export const compoundTagEnemyFieldControl: CompoundTagBase = {
-  type: CompoundTagType.EnemyFieldControl,
-  tags: [TagTypeEnemyDebuff.EnemyCannotMoveIntoLocation],
-};
+const registry: CompoundTagBase[] = [];
+/** Register a compound so `compoundTags` lists it in definition order. */
+function defineCompound(def: CompoundTagBase): CompoundTagBase {
+  registry.push(def);
+  return def;
+}
 
-export const compoundTagSucceedBy: CompoundTagBase = {
+export const compoundTagSucceedBy = defineCompound({
   type: CompoundTagType.SucceedBy,
   tags: [
     TagTypeSkillValue.SkillValueSucceedByDynamic,
     TagTypeSkillValue.SkillValueSucceedByOrMore,
     TagTypeSkillValue.SkillValueSucceedByExactly,
+    { type: TagTypeSkillValue.SkillValueMarginAdjust, unless: { on: "fail" } },
   ],
-};
+});
 
-export const compoundTagFailBy: CompoundTagBase = {
+export const compoundTagFailBy = defineCompound({
   type: CompoundTagType.FailBy,
   tags: [
     TagTypeSkillValue.SkillValueFailByDynamic,
     TagTypeSkillValue.SkillValueFailByOrLess,
+    TagTypeSkillValue.SkillValueFailByOrMore,
     TagTypeSkillValue.SkillValueFailByExactly,
+    { type: TagTypeSkillValue.SkillValueMarginAdjust, unless: { on: "success" } },
   ],
-};
+});
 
-export const compoundTagAttackMitigation: CompoundTagBase = {
+export const compoundTagAttackMitigation = defineCompound({
   type: CompoundTagType.AttackMitigation,
-  tags: [TagTypeCancel.CancelAttack],
-};
+  tags: [
+    TagTypeCancel.CancelAttack,
+    TagTypeBuffCannot.CannotAttackYou,
+    TagTypeEnemyDebuff.EnemyCannotAttack,
+    TagTypeDamage.DamageRedirectAttack,
+  ],
+});
 
-export const compoundTagThorns: CompoundTagBase = {
+/**
+ * Thorns: hurt an enemy BACK for attacking — testless damage to the attacker (Guard Dog,
+ * Daniela Reyes, Hypnotic Gaze) or an attack aimed at it (Counterpunch, Survival Knife,
+ * Service Revolver). A plain "after an enemy attacks you" trigger with some other payoff
+ * (Blood Will Have Blood's draw, Lesson Learned's clue) is not thorns.
+ */
+export const compoundTagThorns = defineCompound({
   type: CompoundTagType.Thorns,
   tags: [
-    TagTypeTimingAfter.TimingAfterEnemyDealDamageSelf,
-    TagTypeTimingAfter.TimingAfterEnemyAttacks,
+    TagTypeTestless.TestlessDamageAttackingEnemy,
+    TagTypeEnemyRestriction.EnemyTargetAttacking,
   ],
-};
+});
 
-export const compoundTagDiscardSelf: CompoundTagBase = {
+/**
+ * Self-discard: the card DELIBERATELY discards itself as an act/cost (an ability, not
+ * running out of uses) — Beat Cop's "Discard Beat Cop: …", or the TDC cycle discarding
+ * itself from hand to use its ability (Anchor Chain). Distinct from
+ * discard-from-play-self-no-uses (a consumable depleting), which is NOT self-discard.
+ */
+export const compoundTagDiscardSelf = defineCompound({
   type: CompoundTagType.DiscardSelf,
   tags: [
     TagTypeCostFree.CostFreeDiscardSelf,
-    TagTypeCostFast.CostFastDiscardSelf,
-    TagTypeDiscardFromPlay.DiscardFromPlaySelf,
+    TagTypeCostReaction.CostReactionDiscardSelf,
+    TagTypeCostAction.CostActionDiscardSelf,
+    { type: TagTypeActionActivate.ActionActivateFromHand, where: { discardInstead: true } },
   ],
-};
+});
 
 /**
- * Provide support for those who performs the investigate action.
+ * Investigate payoff: a PERSISTENT trigger that rewards you AFTER any successful
+ * investigation — fires off investigations you make with OTHER cards, not its own action
+ * (Dr. Milan Christopher, Scavenging, Vault of Knowledge: "[reaction] After you
+ * successfully investigate: …"). Deliberately narrow:
+ *   - NOT a passive boost while investigating (Magnifying Glass, Newspaper) — that is just
+ *     a conditional/passive boost.
+ *   - NOT a card whose OWN investigate has a success rider (Rite of Seeking, Winging It,
+ *     Pilfer, Clairvoyance) — that is skill-test-condition-successful + Efficient Clue,
+ *     because the effect is tied to that one investigation.
  */
-export const compoundTagInvestigate: CompoundTagBase = {
+export const compoundTagInvestigate = defineCompound({
   type: CompoundTagType.Investigate,
-  tags: [TagTypeTimingAfter.TimingAfterSuccessfullyInvestigate],
-};
+  tags: [
+    TagTypeTimingAfter.TimingAfterSuccessfullyInvestigate,
+    TagTypeTimingAfter.TimingAfterDiscoverClue,
+  ],
+});
 
 /**
  * Any tags that suggests you can help out other investigators
  * are collected in this compound tag.
  */
-export const compoundTagSupport: CompoundTagBase = {
+export const compoundTagSupport = defineCompound({
   type: CompoundTagType.Support,
   tags: [
-    TagTypeLocationYour.LocationYourInvestigator,
-    TagTypeLocationYour.LocationYourAlly,
     TagTypeDeckDraw.DeckDrawInvestigator,
     TagTypeDeckSearch.DeckSearchInvestigator,
+    TagTypeDeckLook.DeckLookInvestigator,
     TagTypeHeal.HealDamageInvestigator,
     TagTypeHeal.HealHorrorInvestigator,
     TagTypeHeal.HealDamageAlly,
     TagTypeHeal.HealHorrorAlly,
+    // A committed skill whose effect benefits the PERFORMING investigator (may be another
+    // player) is true support — Survival Instinct moves the evading investigator;
+    // Eureka!/Take Heart give the performer cards/resources (commit-benefits-performer).
+    TagTypeLocationMove.LocationMoveInvestigatorPerformer,
+    TagTypeCommit.CommitBenefitsPerformer,
+    // Protecting others IS support: the tank family joins, cross-investigator scope only for moves.
+    TagTypeTank.TankRedirectAttack,
+    TagTypeTank.TankRedirectEncounter,
+    TagTypeTank.TankRedirectDamageHorror,
+    { type: TagTypeTank.TankMoveDamageHorror, where: { scope: "cross-investigator" } },
+    // giving a teammate resources, or committing to a teammate's test
+    TagTypeGainResource.GainResourceInvestigator,
+    TagTypeCommit.CommitOtherInvestigator,
   ],
-};
+});
 
 /**
- * Compound tag for clue-finding technology.
- * Groups tags related to discovering clues in various ways.
+ * Compound tag for clue-finding technology: discovering clues while bypassing or easing
+ * the normal investigate test — discover-without-investigating, shroud reduction, or
+ * testless clues. NOTE: discovering EXTRA clues on a *successful* investigation is not
+ * clue-tech (it still requires investigating); those live in the Investigate compound.
  */
-export const compoundTagClueTech: CompoundTagBase = {
+export const compoundTagClueTech = defineCompound({
   type: CompoundTagType.ClueTech,
   tags: [
-    TagTypeClueAdditional.ClueAdditionalAdjacentLocations,
-    TagTypeClueAdditional.ClueAdditionalRevealedLocations,
-    TagTypeClueAdditional.ClueAdditionalThisLocation,
-    TagTypeLocationShroud.LocationShroudMinus1,
-    TagTypeLocationShroud.LocationShroudMinus2,
     TagTypeLocationShroud.LocationShroudReduction,
     TagTypeTestless.TestlessClue,
     TagTypeClueDiscover.ClueDiscoverAnyLocation,
     TagTypeClueDiscover.ClueDiscoverConnectingLocation,
     TagTypeClueDiscover.ClueDiscoverYourLocation,
   ],
-};
+});
 
 /**
- * Compound tag for shroud reduction.
- * Groups all tags that reduce shroud value.
+ * Compound tag for difficulty reduction — every way to lower the effective difficulty
+ * (target number) of a test: a direct cut (test-difficulty-reduce), reducing a location's
+ * shroud (the difficulty of an investigation), or lowering an enemy's fight / evade value
+ * (the difficulty of an attack / evasion). The target-lowering counterpart to boosting your
+ * own skill value.
  */
-export const compoundTagShroudReduction: CompoundTagBase = {
-  type: CompoundTagType.ShroudReduction,
+export const compoundTagDifficultyReduction = defineCompound({
+  type: CompoundTagType.DifficultyReduction,
   tags: [
-    TagTypeLocationShroud.LocationShroudMinus1,
-    TagTypeLocationShroud.LocationShroudMinus2,
+    TagTypeTestDifficulty.TestDifficultyReduce,
     TagTypeLocationShroud.LocationShroudReduction,
+    TagTypeEnemyValue.EnemyValueFightReduction,
+    TagTypeEnemyValue.EnemyValueEvadeReduction,
   ],
-};
+});
 
 /**
  * Compound tag for spending resources.
  * Groups all tags that involve spending resources as a cost.
  */
-export const compoundTagSpendResource: CompoundTagBase = {
+export const compoundTagSpendResource = defineCompound({
   type: CompoundTagType.SpendResource,
   tags: [
     TagTypeCostFree.CostFreeSpendResource,
     TagTypeCostReaction.CostReactionSpendResource,
+    TagTypeCostAction.CostActionSpendResource,
   ],
-};
+});
 
-export const compoundTags: CompoundTagBase[] = [
-  compoundTagThorns,
-  compoundTagDiscardSelf,
-  compoundTagSupport,
-  compoundTagClueTech,
-  compoundTagShroudReduction,
-  compoundTagSpendResource,
-  compoundTagAttackMitigation,
-  compoundTagSucceedBy,
-  compoundTagFailBy,
-  compoundTagInvestigate,
-  compoundTagEnemyFieldControl,
-];
+/**
+ * Into-play "cheat": putting cards directly into play from hand/deck/discard,
+ * bypassing the normal play action / sometimes the cost. A tempo / recursion enabler.
+ */
+export const compoundTagIntoPlayCheat = defineCompound({
+  type: CompoundTagType.IntoPlayCheat,
+  tags: [
+    TagTypePlayArea.PlayAreaIntoPlayFromHand,
+    TagTypePlayArea.PlayAreaIntoPlayFromDeck,
+    TagTypePlayArea.PlayAreaIntoPlayFromDiscard,
+    TagTypePlayArea.PlayAreaPlayIgnoringCost,
+  ],
+});
+
+/**
+ * Bold action: any card that bundles a basic action (Fight/Evade/Investigate/Parley/
+ * Resign) into its own ability, regardless of which action.
+ */
+export const compoundTagBoldAction = defineCompound({
+  type: CompoundTagType.BoldAction,
+  tags: [
+    TagTypeActionBold.ActionBoldFight,
+    TagTypeActionBold.ActionBoldEvade,
+    TagTypeActionBold.ActionBoldInvestigate,
+    TagTypeActionBold.ActionBoldParley,
+    TagTypeActionBold.ActionBoldResign,
+  ],
+});
+
+/**
+ * Chaos-token control: reveal more / ignore / cancel / predict / treat-as / seal —
+ * the whole "play with the chaos bag draw" archetype.
+ */
+export const compoundTagChaosTokenControl = defineCompound({
+  type: CompoundTagType.ChaosTokenControl,
+  tags: [
+    TagTypeChaosReveal.ChaosRevealMore,
+    TagTypeChaosReveal.ChaosRevealAnotherInstead,
+    TagTypeChaosReveal.ChaosRevealSealedInstead,
+    TagTypeChaosEffect.ChaosEffectResolveChoose,
+    TagTypeChaosEffect.ChaosEffectIgnoreEffect,
+    TagTypeChaosEffect.ChaosEffectIgnoreModifier,
+    TagTypeChaosEffect.ChaosEffectDoNotReveal,
+    TagTypeChaosEffect.ChaosEffectModifier,
+    TagTypeChaosEffect.ChaosEffectTreatTokenAs,
+    TagTypeChaosEffect.ChaosEffectResolveAdditional,
+    TagTypeChaosPredict.ChaosPredict,
+    TagTypeCancel.CancelChaos,
+    TagTypeChaosSeal.ChaosSealRevealed,
+    TagTypeChaosSeal.ChaosSealTokenAny,
+    // sealing a BAD token out of the bag (Seal of the Seventh Sign, The Chthonian Stone)
+    TagTypeChaosSeal.ChaosSealTokenAutoFail,
+    TagTypeChaosSeal.ChaosSealTokenSkull,
+    TagTypeChaosSeal.ChaosSealTokenCultist,
+    TagTypeChaosSeal.ChaosSealTokenTablet,
+    TagTypeChaosSeal.ChaosSealTokenElderThing,
+  ],
+});
+
+/** Bless/curse bag: adding, removing, replacing, sealing, or paying off bless/curse tokens. */
+export const compoundTagBlessCurseBag = defineCompound({
+  type: CompoundTagType.BlessCurseBag,
+  tags: [
+    TagTypeChaosBag.ChaosBagAddBless,
+    TagTypeChaosBag.ChaosBagAddCurse,
+    TagTypeChaosBag.ChaosBagRemoveBless,
+    TagTypeChaosBag.ChaosBagRemoveCurse,
+    TagTypeChaosBag.ChaosBagReplace,
+    TagTypeChaosSeal.ChaosSealTokenBless,
+    TagTypeChaosSeal.ChaosSealTokenCurse,
+    TagTypeChaosReveal.ChaosRevealTokenBless,
+    TagTypeChaosReveal.ChaosRevealTokenCurse,
+    TagTypeChaosTokenPool.ChaosBagCountCondition,
+  ],
+});
+
+/**
+ * Big money: caring about HAVING a large resource pool — converting resources into power
+ * or scaling with how many you hold. NOTE: merely generating resources is Economy, not
+ * Big Money.
+ */
+export const compoundTagBigMoney = defineCompound({
+  type: CompoundTagType.BigMoney,
+  tags: [
+    TagTypeSkillValueSource.SkillValueFromResource,
+    { type: TagTypeCondition.ConditionResource, where: { comparison: "min" } },
+  ],
+});
+
+/** Evasion package: the EVADE mechanic — auto/testless evade, mass evade, making evade easier. Disengaging (Elusive, Stealth) counts: fleeing is the point of evasion. Rewards for having evaded are Evade Payoff. */
+export const compoundTagEvasionPackage = defineCompound({
+  type: CompoundTagType.EvasionPackage,
+  tags: [
+    TagTypeAuto.AutoEvade,
+    TagTypeTestless.TestlessEvade,
+    TagTypeEnemyEngage.EnemyEngageEvadeMultiple,
+    TagTypeEnemyValue.EnemyValueEvadeReduction,
+    TagTypeEnemyEngage.EnemyEngageDisengage,
+  ],
+});
+
+/** Protector/tank: take hits for the team — redirect attacks, encounter cards, or damage/horror onto yourself, or move a teammate's damage onto your cards. */
+export const compoundTagProtectorTank = defineCompound({
+  type: CompoundTagType.ProtectorTank,
+  tags: [
+    TagTypeTank.TankRedirectAttack,
+    TagTypeTank.TankRedirectEncounter,
+    TagTypeTank.TankRedirectDamageHorror,
+    // only the cross-investigator scope protects others; scope "self" (Tommy) is out
+    { type: TagTypeTank.TankMoveDamageHorror, where: { scope: "cross-investigator" } },
+  ],
+});
+
+/**
+ * Fail-forward: turning a failed test into upside or softening it — after-fail payoffs, "if you fail"
+ * upsides (getting the card or its ammo back), retries, failing by another amount, counting failed
+ * tests, or canceling a failed test's effects (Stella Clark). A branch that is bad for you (`penalty`)
+ * is not, and neither is turning the failure into a success (Lucky!, Lab Coat).
+ */
+export const compoundTagFailForward = defineCompound({
+  type: CompoundTagType.FailForward,
+  tags: [
+    { type: TagTypeTimingAfter.TimingAfterFailSkillTest, unless: { penalty: true } },
+    { type: TagTypeSkillTestCondition.SkillTestConditionFail, unless: { penalty: true } },
+    TagTypeTestRepeat.TestRepeatFailed,
+    TagTypeCancel.CancelFailedTestEffects,
+    { type: TagTypeSkillValue.SkillValueMarginAdjust, where: { on: "fail" } },
+    TagTypeSkillValue.SkillValueFailByExactly,
+    TagTypeCondition.ConditionFailedTests,
+  ],
+});
+
+/**
+ * Discard-pile value: replaying / recurring cards from the discard pile — play, commit, or
+ * put into play from it, or return its cards to hand or deck. Returning a committed skill to
+ * hand after the test (recursion-skill) never touches the discard pile and is not here.
+ */
+export const compoundTagDiscardPileValue = defineCompound({
+  type: CompoundTagType.DiscardPileValue,
+  tags: [
+    TagTypeRecursion.RecursionPlayFromDiscard,
+    TagTypeRecursion.RecursionEvent,
+    TagTypeRecursion.RecursionAsset,
+    TagTypePlayArea.PlayAreaIntoPlayFromDiscard,
+    { type: TagTypeCommit.CommitFromNonHand, where: { source: "discard" } },
+    TagTypeDiscardPile.DiscardPileToHand,
+    TagTypeDiscardPile.DiscardPileToDeck,
+  ],
+});
+
+/**
+ * Action compression: doing MORE PER ACTION — cheaper/free activations, an extra attack
+ * inside one action, or readying to act again. NOTE: simply gaining extra actions is not
+ * compression (you still do one thing per action); that is Extra Actions.
+ */
+export const compoundTagActionCompression = defineCompound({
+  type: CompoundTagType.ActionCompression,
+  tags: [
+    TagTypeActionActivate.ActionActivateIgnoringCost,
+    TagTypeActionActivate.ActionActivateFromHand,
+    TagTypeActionAdditional.ActionAdditionalAttack,
+    TagTypeReady.ReadySelf,
+    TagTypeReady.ReadyAsset,
+  ],
+});
+
+/**
+ * Health safety: cards whose point is protecting your HEALTH — extra effective health
+ * capacity (Bulletproof Vest's soak, Five of Pentacles' +1 health), cancelling damage, and
+ * damage healing.
+ */
+export const compoundTagHealthSafety = defineCompound({
+  type: CompoundTagType.HealthSafety,
+  tags: [
+    TagTypeSoak.SoakHealth,
+    TagTypeBuffInvestigatorStats.BuffInvestigatorHealth,
+    TagTypeCancel.CancelDamage,
+    TagTypeLocationMove.LocationMoveDamage,
+    TagTypeHeal.HealDamageYou,
+    TagTypeHeal.HealDamageInvestigator,
+    TagTypeHeal.HealDamageAlly,
+    TagTypeHeal.HealDamageSelf,
+  ],
+});
+
+/**
+ * Sanity safety: cards whose point is protecting your SANITY — extra effective sanity
+ * capacity (Elder Sign Amulet's soak, Directive's +3 sanity), cancelling horror, and horror
+ * healing (Peter Sylvestre).
+ */
+export const compoundTagSanitySafety = defineCompound({
+  type: CompoundTagType.SanitySafety,
+  tags: [
+    TagTypeSoak.SoakSanity,
+    TagTypeBuffInvestigatorStats.BuffInvestigatorSanity,
+    TagTypeCancel.CancelHorror,
+    TagTypeHeal.HealHorrorYou,
+    TagTypeHeal.HealHorrorInvestigator,
+    TagTypeHeal.HealHorrorAlly,
+    TagTypeHeal.HealHorrorSelf,
+  ],
+});
+
+// Trait "support" archetypes: an argument-bearing tag (e.g. an extra slot restricted to a
+// trait) joins ONLY when its argument matches, via `{ type, where }` members.
+
+/** Cards that have something to do with the Tome trait (support + Tome-only slots). */
+export const compoundTagTomeSupport = defineCompound({
+  type: CompoundTagType.TomeSupport,
+  tags: [
+    TagTypeTraitSupport.TraitSupportTome,
+    { type: TagTypeSlotAdditional.SlotAdditionalHand, where: { restrictedToTrait: "Tome" } },
+  ],
+});
+
+/** Spell trait support (incl. Spell-only arcane slots). */
+export const compoundTagSpellSupport = defineCompound({
+  type: CompoundTagType.SpellSupport,
+  tags: [
+    TagTypeTraitSupport.TraitSupportSpell,
+    { type: TagTypeSlotAdditional.SlotAdditionalArcane, where: { restrictedToTrait: "Spell" } },
+  ],
+});
+
+/** Relic trait support. */
+export const compoundTagRelicSupport = defineCompound({
+  type: CompoundTagType.RelicSupport,
+  tags: [
+    TagTypeTraitSupport.TraitSupportRelic,
+  ],
+});
+
+/**
+ * Weapon support: cards that support the Weapon trait or its sub-traits Firearm / Melee /
+ * Ranged (Extra Ammunition, Enchant Weapon), incl. hand slots restricted to them ("Viola"
+ * Case, Bandolier).
+ */
+export const compoundTagWeaponSupport = defineCompound({
+  type: CompoundTagType.WeaponSupport,
+  tags: [
+    TagTypeTraitSupport.TraitSupportWeapon,
+    TagTypeTraitSupport.TraitSupportFirearm,
+    TagTypeTraitSupport.TraitSupportMelee,
+    TagTypeTraitSupport.TraitSupportRanged,
+    { type: TagTypeSlotAdditional.SlotAdditionalHand, where: { restrictedToTrait: "Weapon" } },
+    { type: TagTypeSlotAdditional.SlotAdditionalHand, where: { restrictedToTrait: "Firearm" } },
+  ],
+});
+
+/** Ally support: cares about Ally assets — ally slots, readying allies, buffing their health/sanity (Charisma, Bonnie Walsh, The Star). */
+export const compoundTagAllySupport = defineCompound({
+  type: CompoundTagType.AllySupport,
+  tags: [
+    TagTypeTraitSupport.TraitSupportAlly,
+    TagTypeSlotAdditional.SlotAdditionalAlly,
+    { type: TagTypeReady.ReadyAsset, where: { restrictedToTrait: "Ally" } },
+    TagTypeBuffAssetStats.BuffAssetHealth,
+    TagTypeBuffAssetStats.BuffAssetSanity,
+  ],
+});
+
+/** Ally Healing: heals an ally/asset (damage or horror) — the keep-your-allies-alive package (First Aid, Emergency Aid, Inspiring Presence). */
+export const compoundTagAllyHealing = defineCompound({
+  type: CompoundTagType.AllyHealing,
+  tags: [
+    TagTypeHeal.HealDamageAlly,
+    TagTypeHeal.HealHorrorAlly,
+  ],
+});
+
+/** Passive boost: an always-on (or condition-gated) skill boost while the card is in play — no per-test commitment. */
+export const compoundTagPassiveBoost = defineCompound({
+  type: CompoundTagType.PassiveBoost,
+  tags: [
+    TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat,
+    TagTypeStatsModBoostPassive.StatsModBoostPassiveAgility,
+    TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect,
+    TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower,
+    TagTypeStatsModBoostPassive.StatsModBoostPassiveAny,
+  ],
+});
+
+/** Cancel: negates an incoming attack, damage, horror, draw, test result, weakness, or other effect (Diana Stanley payoff). */
+export const compoundTagCancel = defineCompound({
+  type: CompoundTagType.Cancel,
+  tags: [
+    TagTypeCancel.CancelAttack,
+    TagTypeCancel.CancelChaos,
+    TagTypeCancel.CancelDamage,
+    TagTypeCancel.CancelEncounterDraw,
+    TagTypeCancel.CancelEncounterEffect,
+    TagTypeCancel.CancelHorror,
+    TagTypeCancel.CancelRevelation,
+    TagTypeCancel.CancelLoseAction,
+    TagTypeCancel.CancelLoseResource,
+    TagTypeCancel.CancelDiscardFromHand,
+    TagTypeCancel.CancelFailedTestEffects,
+    TagTypeCancel.CancelWeaknessDraw,
+    TagTypeCancel.CancelUseInstead,
+    TagTypeCancel.CancelDoom,
+    TagTypeCancel.CancelOwnEffect,
+  ],
+});
+
+/** Enemy mitigation: neutralize an enemy outright — discard, defeat regardless of health, shuffle back, push it away with no test, or stop it attacking / engaging. */
+export const compoundTagEnemyMitigation = defineCompound({
+  type: CompoundTagType.EnemyMitigation,
+  tags: [
+    TagTypeEnemyMitigation.EnemyMitigationDiscard,
+    TagTypeEnemyMitigation.EnemyMitigationDefeat,
+    TagTypeEnemyMitigation.EnemyMitigationBackToEncounterDeck,
+    TagTypeBuffCannot.CannotAttackYou,
+    TagTypeEnemyDebuff.EnemyCannotAttack,
+    TagTypeBuffCannot.CannotEngageYou,
+    TagTypeEnemyDebuff.EnemyExhaust,
+    TagTypeTestless.TestlessMoveEnemy,
+  ],
+});
+
+/** Area damage: hits MULTIPLE enemies at once — every enemy at a location, or damage spread among them. */
+export const compoundTagAreaDamage = defineCompound({
+  type: CompoundTagType.AreaDamage,
+  tags: [
+    TagTypeTestless.TestlessDamageYourLocationMultiple,
+    TagTypeDamage.DamageSpread,
+  ],
+});
+
+/** Efficient damage: more damage per action — bonus damage, an extra attack, damage scaling with your success margin (the Shotguns), or carrying your attack's damage onto another enemy (Oops!). Damage without an attack is Testless Damage. */
+export const compoundTagEfficientDamage = defineCompound({
+  type: CompoundTagType.EfficientDamage,
+  tags: [
+    TagTypeDamage.DamagePlus,
+    // "instead of its standard damage, 1 per point you succeed by" (the Shotguns)
+    TagTypeDamage.DamageInsteadRange,
+    TagTypeDamage.DamageRedirectOwnAttack,
+    TagTypeActionAdditional.ActionAdditionalAttack,
+  ],
+});
+
+/**
+ * Testless damage: deals damage WITHOUT a skill test — to enemies at your location, at a
+ * connecting location, the attacking or engaged enemy, or by turning an enemy's attack onto
+ * another enemy (Beat Cop, Dynamite Blast, Guard Dog, Aquinnah). Efficient Damage is the
+ * +damage / extra-attack family.
+ */
+export const compoundTagTestlessDamage = defineCompound({
+  type: CompoundTagType.TestlessDamage,
+  tags: [
+    TagTypeTestless.TestlessDamageYourLocation,
+    TagTypeTestless.TestlessDamageYourLocationMultiple,
+    TagTypeTestless.TestlessDamageConnectingLocation,
+    TagTypeTestless.TestlessDamageAttackingEnemy,
+    TagTypeTestless.TestlessDamageEngagedEnemy,
+    TagTypeTestless.TestlessDamageEvadedEnemy,
+    TagTypeDamage.DamageRedirectAttack,
+    // moving your own damage onto an enemy (Drain Essence, The Home Front)
+    TagTypeLocationMove.LocationMoveDamage,
+  ],
+});
+
+/**
+ * Efficient clue: more clues per investigation — additional clues at the investigated
+ * location or elsewhere on top of the normal one (the clue twin of Efficient Damage). Rite
+ * of Seeking, Deciphered Reality. Distinct from Investigate Payoff (rewarded for
+ * investigating generally) — this is the card's OWN investigation netting extra clues.
+ */
+export const compoundTagEfficientClue = defineCompound({
+  type: CompoundTagType.EfficientClue,
+  tags: [
+    TagTypeClueAdditional.ClueAdditionalThisLocation,
+    { type: TagTypeClueAdditional.ClueAdditionalOtherLocation, where: { instead: false } },
+  ],
+});
+
+/**
+ * Remote clue: gather clues from a location OTHER than your own — investigate / discover at
+ * a connecting, adjacent, revealed, or any location (Seeking Answers grabs clues from a
+ * connecting location). Distinct from Efficient Clue (volume) — this is about REACH.
+ */
+export const compoundTagRemoteClue = defineCompound({
+  type: CompoundTagType.RemoteClue,
+  tags: [
+    TagTypeClueDiscover.ClueDiscoverConnectingLocation,
+    TagTypeClueDiscover.ClueDiscoverAnyLocation,
+    TagTypeClueAdditional.ClueAdditionalOtherLocation,
+    TagTypeRemote.RemoteInvestigate,
+  ],
+});
+
+/** Search: dig through a deck (yours, another investigator's, the discard, encounter, or bonded) for a specific card. */
+export const compoundTagSearch = defineCompound({
+  type: CompoundTagType.Search,
+  tags: [
+    TagTypeDeckSearch.DeckSearchYou,
+    TagTypeDeckSearch.DeckSearchInvestigator,
+    TagTypeDeckSearch.DeckSearchDiscard,
+    TagTypeDeckSearch.DeckSearchEncounter,
+    // cards that pay off being found by a search (Mandy Thompson's Occult Evidence)
+    TagTypeDeckSearch.DeckSearchReaction,
+    // finding a card among looked-at ones (Scroll of Secrets) is the same job
+    TagTypeDeckLook.DeckLookTake,
+    // bonded-fetch is deliberately NOT here: fetching from the set-aside bonded pool is not a
+    // deck search.
+  ],
+});
+
+/** Economy: generate resources, share them, discount costs, pay from a card's stored resources (the EOTE wallets), or put cards into play skipping their normal cost. */
+export const compoundTagEconomy = defineCompound({
+  type: CompoundTagType.Economy,
+  tags: [
+    TagTypeGainResource.GainResourceYou,
+    TagTypeGainResource.GainResourceInvestigator,
+    TagTypeGainResource.GainResourceMoveInvestigator,
+    TagTypeCostDiscount.CostDiscount,
+    TagTypePlayArea.PlayAreaPlayIgnoringCost,
+    TagTypeCostOther.CostAlternatePayment,
+  ],
+});
+
+/** Clue-on-location: cares about whether clues are ON a location — keyed to clue presence/absence, or dropping clues to set it up. */
+export const compoundTagClueOnLocation = defineCompound({
+  type: CompoundTagType.ClueOnLocation,
+  tags: [
+    TagTypeLocationProperty.LocationClueExist,
+    TagTypeLocationProperty.LocationClueZero,
+    TagTypeCluePlace.CluePlaceYourLocation,
+    TagTypeCostFree.CostFreeSpendClue,
+    TagTypeCostReaction.CostReactionSpendClue,
+  ],
+});
+
+/** Off-stat combat: fight with a non-[combat] stat or evade with a non-[agility] stat — use it instead, or ADD it on top (Mind over Matter, Spectral Razor, Mystic willpower-fighters). */
+export const compoundTagOffStatCombat = defineCompound({
+  type: CompoundTagType.OffStatCombat,
+  tags: [
+    { type: TagTypeStatsModUseInstead.StatsModUseInstead, where: { instead: "combat" } },
+    { type: TagTypeStatsModUseInstead.StatsModUseInstead, where: { instead: "agility" } },
+    { type: TagTypeStatsModAddStat.StatsModAddStat, where: { action: "fight" } },
+    { type: TagTypeStatsModAddStat.StatsModAddStat, where: { action: "evade" } },
+  ],
+});
+
+/** Off-stat investigation: investigate with a non-[intellect] stat — use another stat instead (Rite of Seeking → willpower) or ADD one on top (Lockpicks → agility). */
+export const compoundTagOffStatInvestigation = defineCompound({
+  type: CompoundTagType.OffStatInvestigation,
+  tags: [
+    { type: TagTypeStatsModUseInstead.StatsModUseInstead, where: { instead: "intellect" } },
+    { type: TagTypeStatsModAddStat.StatsModAddStat, where: { action: "investigate" } },
+  ],
+});
+
+/** Extra actions: grants additional actions for the turn — MORE actions, not more per action (distinct from action compression). */
+export const compoundTagExtraActions = defineCompound({
+  type: CompoundTagType.ExtraActions,
+  tags: [
+    TagTypeActionAdditional.ActionAdditional,
+    // immediate out-of-sequence actions (Quick Thinking, Haste) are still extra actions
+    TagTypeActionAdditional.ActionTakeImmediate,
+  ],
+});
+
+/** Action uses-count cost: an [action] ability gated on spending a printed use-token — any uses-count type (charge/ammo, supply, or secret) — the 'Uses (N): [action] spend 1' weapon/tool/spell engine. */
+export const compoundTagActionUsesCost = defineCompound({
+  type: CompoundTagType.ActionUsesCost,
+  tags: [
+    TagTypeCostAction.CostActionSpendCharge,
+    TagTypeCostAction.CostActionSpendAmmo,
+    TagTypeCostAction.CostActionSpendSupply,
+    TagTypeCostAction.CostActionSpendSecret,
+  ],
+});
+
+/** Multi-enemy: deals with MULTIPLE enemies at once — area damage, mass evade, mass disengage, or mass engage (Dynamite Blast, Elusive, Cat Burglar). */
+export const compoundTagMultiEnemy = defineCompound({
+  type: CompoundTagType.MultiEnemy,
+  tags: [
+    TagTypeTestless.TestlessDamageYourLocationMultiple,
+    TagTypeDamage.DamageSpread,
+    TagTypeEnemyEngage.EnemyEngageEvadeMultiple,
+    TagTypeEnemyEngage.EnemyEngageWithYouMultiple,
+    { type: TagTypeEnemyEngage.EnemyEngageDisengage, where: { fromAll: true } },
+  ],
+});
+
+/**
+ * Mobility: the card MOVES you (or the performing investigator) — repositioning / movement
+ * compression (move and act in one action: Duke moves to investigate; Pathfinder grants an
+ * extra move). A card may be both Mobility and Evasion Package (Elusive moves AND disengages);
+ * Duke is Mobility only (it does not escape anything).
+ */
+export const compoundTagMobility = defineCompound({
+  type: CompoundTagType.Mobility,
+  tags: [
+    TagTypeLocationMove.LocationMoveInvestigatorSelf,
+    TagTypeLocationMove.LocationMoveInvestigatorPerformer,
+    TagTypeLocationMove.LocationMoveInvestigatorAny,
+    TagTypeActionBold.ActionBoldMove,
+    { type: TagTypeActionAdditional.ActionTakeImmediate, where: { action: BasicAction.Move } },
+    // creating map connections is mobility enablement (Open Gate)
+    TagTypeLocationConnecting.LocationCreateConnection,
+  ],
+});
+
+/** Slot Tech: slot juggling — converting a slot's type, copies sharing one slot, or a card ignoring its slot entirely (Abigail Foreman; Trigger Man). Granting EXTRA slots is the AdditionalSlot compound. */
+export const compoundTagSlotTech = defineCompound({
+  type: CompoundTagType.SlotTech,
+  tags: [
+    TagTypeSlotConvert.SlotConvert,
+    TagTypeSlotShare.SlotShare,
+    TagTypeSlotIgnore.SlotIgnore,
+  ],
+});
+
+/** Victory Display: banks victory points — adding itself (Delve Too Deep) or encounter cards (The Eye of Truth; Blood of K'n-yan) to the victory display. */
+export const compoundTagVictoryDisplay = defineCompound({
+  type: CompoundTagType.VictoryDisplay,
+  tags: [
+    TagTypeVictory.VictoryDisplaySelf,
+    TagTypeVictory.VictoryDisplayAddEncounter,
+  ],
+});
+
+/** Combat Boost: makes you better at FIGHTING — any [combat] boost, in-test / passive / lasting. Stat-agnostic "+N skill value" boosts are Skill Value Boost. */
+export const compoundTagCombatBoost = defineCompound({
+  type: CompoundTagType.CombatBoost,
+  tags: [
+    TagTypeStatsModBoostInTest.StatsModBoostInTestCombat,
+    TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat,
+    TagTypeStatsModBoostLasting.StatsModBoostLastingCombat,
+  ],
+});
+
+/** Agility Boost: makes you better at EVADING — any [agility] boost, in-test / passive / lasting. Stat-agnostic "+N skill value" boosts are Skill Value Boost. */
+export const compoundTagAgilityBoost = defineCompound({
+  type: CompoundTagType.AgilityBoost,
+  tags: [
+    TagTypeStatsModBoostInTest.StatsModBoostInTestAgility,
+    TagTypeStatsModBoostPassive.StatsModBoostPassiveAgility,
+    TagTypeStatsModBoostLasting.StatsModBoostLastingAgility,
+  ],
+});
+
+/** Intellect Boost: makes you better at INVESTIGATING — any [intellect] boost, in-test / passive / lasting. Stat-agnostic "+N skill value" boosts are Skill Value Boost. */
+export const compoundTagIntellectBoost = defineCompound({
+  type: CompoundTagType.IntellectBoost,
+  tags: [
+    TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect,
+    TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect,
+    TagTypeStatsModBoostLasting.StatsModBoostLastingIntellect,
+  ],
+});
+
+/** Willpower boost: raises willpower — in a test, passively, or for a duration. The fourth stat compound. */
+export const compoundTagWillpowerBoost = defineCompound({
+  type: CompoundTagType.WillpowerBoost,
+  tags: [
+    TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower,
+    TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower,
+    TagTypeStatsModBoostLasting.StatsModBoostLastingWillpower,
+  ],
+});
+
+/**
+ * Skill-value boost: "+N skill value" / "+N to each of your skills" — stat-agnostic boosts
+ * (Lucky!, the EOTE wallets, Well Prepared). Split out of the four per-stat compounds so
+ * Combat/Agility/Intellect/Willpower Boost list only cards that name that stat.
+ */
+export const compoundTagSkillValueBoost = defineCompound({
+  type: CompoundTagType.SkillValueBoost,
+  tags: [
+    TagTypeStatsModBoostInTest.StatsModBoostInTestAny,
+    TagTypeStatsModBoostPassive.StatsModBoostPassiveAny,
+    TagTypeStatsModBoostLasting.StatsModBoostLastingAny,
+  ],
+});
+
+/** Card draw: refilling your hand — draw cards for yourself or another investigator (the Harvey Walters engine). */
+export const compoundTagDraw = defineCompound({
+  type: CompoundTagType.Draw,
+  tags: [
+    TagTypeDeckDraw.DeckDrawYou,
+    TagTypeDeckDraw.DeckDrawInvestigator,
+    TagTypeDeckDraw.DeckDrawFillHand,
+  ],
+});
+
+/** Big hand: cares about how many cards are in your hand — scaling with, or raising, your hand size (Harvey Walters). */
+export const compoundTagBigHand = defineCompound({
+  type: CompoundTagType.BigHand,
+  tags: [
+    { type: TagTypeCondition.ConditionHandSize, where: { comparison: "min" } },
+    { type: TagTypeHandSize.HandSizeDependent, where: { comparison: "min" } },
+    TagTypeHandSize.HandSizeMaxIncrease,
+  ],
+});
+
+/** Commit: the committing-skill-cards archetype — commit to others, from outside hand, fetch, add icons, or care how many cards are committed (Winifred Habbamock, Silas Marsh). */
+export const compoundTagCommit = defineCompound({
+  type: CompoundTagType.Commit,
+  tags: [
+    TagTypeCommit.CommitOtherInvestigator,
+    TagTypeCommit.CommitFromNonHand,
+    TagTypeCommit.CommitFetch,
+    TagTypeSkillCommit.SkillCommitGainIcon,
+    TagTypeCommit.CommitCountCondition,
+  ],
+});
+
+/** Treachery handling: cancel, discard, blank, skip drawing, or otherwise answer treacheries / encounter effects — a major Mystic & Survivor defensive archetype. */
+export const compoundTagTreacheryHandling = defineCompound({
+  type: CompoundTagType.TreacheryHandling,
+  tags: [
+    TagTypeCancel.CancelRevelation,
+    TagTypeDiscardFromPlay.DiscardTreacheryInPlay,
+    TagTypeCancel.CancelEncounterEffect,
+    TagTypeCancel.CancelEncounterDraw,
+    { type: TagTypeEncounter.EncounterBlankText, where: { target: "treachery" } },
+    // skipping the mythos "draw encounter cards" step (A Watchful Peace, Deliverance)
+    TagTypePhase.PhaseSkip,
+    // handing your encounter card to another investigator ("You handle this one!")
+    TagTypeEncounter.EncounterOffload,
+  ],
+});
+
+/** Encounter deck: interacting with the ENCOUNTER deck — voluntarily drawing, looking, searching, discarding, shuffling, or choosing a revealed card. */
+export const compoundTagEncounterDeck = defineCompound({
+  type: CompoundTagType.EncounterDeck,
+  tags: [
+    TagTypeDeckDraw.DeckDrawEncounter,
+    TagTypeDeckLook.DeckLookEncounter,
+    TagTypeDeckLook.DeckRevealEncounter,
+    TagTypeDeckSearch.DeckSearchEncounter,
+    TagTypeDeckDiscard.DeckDiscardEncounter,
+  ],
+});
+
+/** Chaos-token downside: the card suffers when a bad symbol is revealed (the risk side of spell weapons — Shrivelling, Blinding Light). */
+export const compoundTagChaosTokenDownside = defineCompound({
+  type: CompoundTagType.ChaosTokenDownside,
+  tags: [
+    TagTypeChaosDownside.ChaosDownsideDamage,
+    TagTypeChaosDownside.ChaosDownsideHorror,
+    TagTypeChaosDownside.ChaosDownsideResource,
+    TagTypeChaosDownside.ChaosDownsideAction,
+    TagTypeChaosDownside.ChaosDownsideDiscard,
+  ],
+});
+
+/**
+ * Doom adding: puts doom into play (power at the price of advancing the agenda) — a big Mystic
+ * archetype. Every doom-add target counts: your own cards (Arcane Initiate), an enemy (String of
+ * Curses) or the agenda (Fickle Fortune).
+ */
+export const compoundTagDoomAdding = defineCompound({
+  type: CompoundTagType.DoomAdding,
+  tags: [
+    TagTypeDoom.DoomAdd,
+    TagTypeCostOther.CostAddDoomSelf,
+  ],
+});
+
+/** Self-harm (damage): you take your own DAMAGE — to activate an ability, or as a card's chaos-token risk. */
+export const compoundTagSelfHarmDamage = defineCompound({
+  type: CompoundTagType.SelfHarmDamage,
+  tags: [
+    TagTypeCostFree.CostFreeDamageSelf,
+    TagTypeCostReaction.CostReactionDamageSelf,
+    TagTypeCostOther.CostDamageSelf,
+    TagTypeChaosDownside.ChaosDownsideDamage,
+  ],
+});
+
+/** Self-harm (horror): you take your own HORROR — to activate an ability, a flat cost (Ward of Protection), or a card's chaos-token risk (Shrivelling). */
+export const compoundTagSelfHarmHorror = defineCompound({
+  type: CompoundTagType.SelfHarmHorror,
+  tags: [
+    TagTypeCostFree.CostFreeHorrorSelf,
+    TagTypeCostReaction.CostReactionHorrorSelf,
+    TagTypeCostOther.CostHorrorSelf,
+    TagTypeChaosDownside.ChaosDownsideHorror,
+  ],
+});
+
+/** Heal (damage): removes DAMAGE — from you, another investigator, an ally/asset, or this card (Vincent Lee cares). */
+export const compoundTagHealDamage = defineCompound({
+  type: CompoundTagType.HealDamage,
+  tags: [
+    TagTypeHeal.HealDamageYou,
+    TagTypeHeal.HealDamageInvestigator,
+    TagTypeHeal.HealDamageAlly,
+    TagTypeHeal.HealDamageSelf,
+  ],
+});
+
+/** Heal (horror): removes HORROR — from you, another investigator, an ally/asset, or this card — or pays off healing it (Carolyn Fern, Private Practice). */
+export const compoundTagHealHorror = defineCompound({
+  type: CompoundTagType.HealHorror,
+  tags: [
+    TagTypeHeal.HealHorrorYou,
+    TagTypeHeal.HealHorrorInvestigator,
+    TagTypeHeal.HealHorrorAlly,
+    TagTypeHeal.HealHorrorSelf,
+    TagTypeTimingAfter.TimingAfterHealHorror,
+  ],
+});
+
+/** Conditional passive boost: an always-on boost that only applies to a specific action (Magnifying Glass — +1 [int] only when investigating). */
+export const compoundTagConditionalPassiveBoost = defineCompound({
+  type: CompoundTagType.ConditionalPassiveBoost,
+  tags: [
+    { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, where: { action: "fight" } },
+    { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAgility, where: { action: "evade" } },
+    { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, where: { action: "investigate" } },
+    { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAny, where: { action: "fight" } },
+    { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAny, where: { action: "evade" } },
+    { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAny, where: { action: "parley" } },
+  ],
+});
+
+/** Exhaust to activate: an ability that exhausts the card as its cost (action / reaction / free). */
+export const compoundTagExhausts = defineCompound({
+  type: CompoundTagType.Exhausts,
+  tags: [
+    TagTypeCostAction.CostActionExhaustSelf,
+    TagTypeCostReaction.CostReactionExhaustSelf,
+    TagTypeCostFree.CostFreeExhaustSelf,
+  ],
+});
+
+/** Player-deck look: look at / reorder the top of a player deck — yours or an ally's. */
+export const compoundTagPlayerDeckLook = defineCompound({
+  type: CompoundTagType.PlayerDeckLook,
+  tags: [TagTypeDeckLook.DeckLookYou, TagTypeDeckLook.DeckLookInvestigator],
+});
+
+/** Keyword suppression: turn off an enemy's abilities — blank its text, or ignore one keyword (Retaliate/Aloof/Elusive). Mind Wipe, .45 Automatic (2). */
+export const compoundTagKeywordSuppression = defineCompound({
+  type: CompoundTagType.KeywordSuppression,
+  tags: [
+    { type: TagTypeEncounter.EncounterBlankText, where: { target: "enemy" } },
+    TagTypeEnemyRestriction.EnemyIgnoreKeyword,
+  ],
+});
+
+/** Evade payoff: rewarded for evading GENERALLY — a passive evade boost, or a trigger after you evade (Pickpocketing). The evade twin of Investigate Payoff; distinct from the evasion package (cards that DO the evading). */
+export const compoundTagEvadePayoff = defineCompound({
+  type: CompoundTagType.EvadePayoff,
+  tags: [
+    TagTypeTimingAfter.TimingAfterEvadeEnemy,
+    { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAgility, where: { action: "evade" } },
+    { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAny, where: { action: "evade" } },
+  ],
+});
+
+/** Additional slot: grants an EXTRA play slot (arcane / hand / ally / accessory / tarot / generic), letting you field more permanents than normal. Book of Shadows, Charisma. */
+export const compoundTagAdditionalSlot = defineCompound({
+  type: CompoundTagType.AdditionalSlot,
+  tags: [
+    TagTypeSlotAdditional.SlotAdditionalAccessory,
+    TagTypeSlotAdditional.SlotAdditionalAlly,
+    TagTypeSlotAdditional.SlotAdditionalArcane,
+    TagTypeSlotAdditional.SlotAdditionalHand,
+    TagTypeSlotAdditional.SlotAdditionalTarot,
+  ],
+});
+
+/** Enemy nerf: applies a lingering NEGATIVE modifier to an enemy (the inverse of a buff) — it cannot attack/move/engage, gains aloof, doesn't ready, is forced to exhaust, or has its text blanked. Mind Wipe. */
+export const compoundTagEnemyNerf = defineCompound({
+  type: CompoundTagType.EnemyNerf,
+  tags: [
+    TagTypeEnemyDebuff.EnemyDoesNotReady,
+    TagTypeEnemyDebuff.EnemyCannotMoveIntoLocation,
+    TagTypeEnemyDebuff.EnemyCannotAttack,
+    TagTypeEnemyDebuff.EnemyCannotMove,
+    TagTypeEnemyDebuff.EnemyExhaust,
+    { type: TagTypeEncounter.EncounterBlankText, where: { target: "enemy" } },
+    // giving an enemy aloof so it won't engage you (Hiding Spot, Blackmail File)
+    TagTypeGainKeyword.GainKeywordAloof,
+  ],
+});
+
+/**
+ * Engagement: the card revolves around enemy ENGAGEMENT — pulling enemies to you (Taunt),
+ * triggering off engaging (Zoey's Cross), or caring about being engaged with exactly one
+ * enemy (Machete). The aggro/tank "I'll hold the line" cluster.
+ */
+export const compoundTagEngagement = defineCompound({
+  type: CompoundTagType.Engagement,
+  tags: [
+    TagTypeEnemyEngage.EnemyEngageWithYou,
+    TagTypeEnemyEngage.EnemyEngageWithYouMultiple,
+    TagTypeTimingAfter.TimingAfterEngageEnemy,
+    TagTypeCondition.ConditionEngagedAlone,
+  ],
+});
+
+/**
+ * Cross-deck: USE a card or resource belonging to ANOTHER investigator — play a teammate's
+ * card from their deck/discard (Flare, A Chance Encounter) or move resources between
+ * investigators (Teamwork). NOT `deck-search-investigator`, which is helping a teammate
+ * search their OWN deck (Old Book of Lore, No Stone Unturned = support, not cross-deck).
+ */
+export const compoundTagCrossDeck = defineCompound({
+  type: CompoundTagType.CrossDeck,
+  tags: [
+    TagTypePlayArea.PlayAreaFromInvestigator,
+    TagTypeGainResource.GainResourceMoveInvestigator,
+  ],
+});
+
+/**
+ * Seal: cards with "seal", as ArkhamDB tags them — seal any kind of chaos token on a card, spend /
+ * release sealed tokens wherever they are (Hallow), resolve a sealed token instead of a revealed one,
+ * or pay off sealing (The Codex of Ages, the TDC "Seal (X)" cycle, Premonition, Oculus Mortuum).
+ */
+export const compoundTagSeal = defineCompound({
+  type: CompoundTagType.Seal,
+  tags: [
+    TagTypeChaosSeal.ChaosSealToken0,
+    TagTypeChaosSeal.ChaosSealTokenPlus1,
+    TagTypeChaosSeal.ChaosSealTokenAny,
+    TagTypeChaosSeal.ChaosSealTokenAutoFail,
+    TagTypeChaosSeal.ChaosSealTokenCultist,
+    TagTypeChaosSeal.ChaosSealTokenElderSign,
+    TagTypeChaosSeal.ChaosSealTokenElderThing,
+    TagTypeChaosSeal.ChaosSealTokenSkull,
+    TagTypeChaosSeal.ChaosSealTokenTablet,
+    TagTypeChaosSeal.ChaosSealTokenBless,
+    TagTypeChaosSeal.ChaosSealTokenCurse,
+    TagTypeChaosSeal.ChaosSealRevealed,
+    { type: TagTypeChaosTokenPool.ChaosSpendSealed, unless: { implied: true } },
+    TagTypeChaosReveal.ChaosRevealSealedInstead,
+    { type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken, where: { seal: true } },
+  ],
+});
+
+/** Doom control: keep doom from advancing the agenda — remove it, move it, or stop it counting / being placed (Mystifying Song, Moonlight Ritual). The counterpart of Doom Adding. */
+export const compoundTagDoomControl = defineCompound({
+  type: CompoundTagType.DoomControl,
+  tags: [
+    TagTypeDoom.DoomRemove,
+    TagTypeDoom.DoomMove,
+    TagTypeDoom.DoomPreventAdvance,
+  ],
+});
+
+/** Bless: adding, removing, sealing, counting or paying off [bless] tokens (Sister Mary). */
+export const compoundTagBless = defineCompound({
+  type: CompoundTagType.Bless,
+  tags: [
+    TagTypeChaosBag.ChaosBagAddBless,
+    TagTypeChaosBag.ChaosBagRemoveBless,
+    TagTypeChaosBag.ChaosBagReplace,
+    TagTypeChaosSeal.ChaosSealTokenBless,
+    TagTypeChaosReveal.ChaosRevealTokenBless,
+    { type: TagTypeChaosTokenPool.ChaosBagCountCondition, unless: { token: "curse" } },
+  ],
+});
+
+/** Curse: adding, removing, sealing, counting or paying off [curse] tokens. */
+export const compoundTagCurse = defineCompound({
+  type: CompoundTagType.Curse,
+  tags: [
+    TagTypeChaosBag.ChaosBagAddCurse,
+    TagTypeChaosBag.ChaosBagRemoveCurse,
+    TagTypeChaosBag.ChaosBagReplace,
+    TagTypeChaosSeal.ChaosSealTokenCurse,
+    TagTypeChaosReveal.ChaosRevealTokenCurse,
+    { type: TagTypeChaosTokenPool.ChaosBagCountCondition, unless: { token: "bless" } },
+  ],
+});
+
+/**
+ * Doom play: places doom on your own side or on an enemy for a benefit, cleans it up, moves it, or plays
+ * off of it (Marie Lambeau, Amina Zidane). Stalling the agenda or removing doom from it or from an enemy
+ * is Doom Control, not this.
+ */
+export const compoundTagDoomPlay = defineCompound({
+  type: CompoundTagType.DoomPlay,
+  tags: [
+    TagTypeCostOther.CostAddDoomSelf,
+    { type: TagTypeDoom.DoomAdd, unless: { target: "agenda" } },
+    { type: TagTypeDoom.DoomRemove, where: { from: "own-card" } },
+    TagTypeDoom.DoomMove,
+    TagTypeDoom.DoomCheck,
+  ],
+});
+
+/**
+ * Cancels a card or game effect, in those words — everything in Cancel but chaos tokens and what is
+ * ignored or just not resolved (Diana Stanley). Chaos tokens are cancel-chaos.
+ */
+export const compoundTagCancelEffect = defineCompound({
+  type: CompoundTagType.CancelEffect,
+  tags: [
+    TagTypeCancel.CancelAttack,
+    { type: TagTypeCancel.CancelDamage, unless: { ignore: true } },
+    { type: TagTypeCancel.CancelHorror, unless: { ignore: true } },
+    TagTypeCancel.CancelEncounterDraw,
+    TagTypeCancel.CancelEncounterEffect,
+    TagTypeCancel.CancelRevelation,
+    TagTypeCancel.CancelFailedTestEffects,
+    TagTypeCancel.CancelDoom,
+    TagTypeCancel.CancelOwnEffect,
+    { type: TagTypeCancel.CancelWeaknessDraw, unless: { ignore: true } },
+  ],
+});
+
+/**
+ * Ignores a card or game effect, in those words: an aspect of an effect, a keyword, what a location
+ * triggers, attacks of opportunity (Diana Stanley). Chaos tokens are Ignore Token; ignoring a cost is
+ * not ignoring an effect.
+ */
+export const compoundTagIgnoreEffect = defineCompound({
+  type: CompoundTagType.IgnoreEffect,
+  tags: [
+    { type: TagTypeCancel.CancelDamage, where: { ignore: true } },
+    { type: TagTypeCancel.CancelHorror, where: { ignore: true } },
+    { type: TagTypeCancel.CancelLoseAction, where: { ignore: true } },
+    { type: TagTypeCancel.CancelLoseResource, where: { ignore: true } },
+    { type: TagTypeCancel.CancelDiscardFromHand, where: { ignore: true } },
+    { type: TagTypeCancel.CancelUseInstead, where: { ignore: true } },
+    { type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, unless: { loses: true } },
+    TagTypeLocationProperty.LocationIgnoreEffects,
+    TagTypeAoo.AooIgnore,
+  ],
+});
+
+/** Ignores a chaos token, its effects or its modifier, in those words (Agatha Crane, Oculus Mortuum). */
+export const compoundTagIgnoreToken = defineCompound({
+  type: CompoundTagType.IgnoreToken,
+  tags: [
+    TagTypeChaosEffect.ChaosEffectResolveChoose,
+    { type: TagTypeChaosEffect.ChaosEffectIgnoreEffect, unless: { replaced: true } },
+    { type: TagTypeChaosEffect.ChaosEffectIgnoreModifier, unless: { replaced: true } },
+  ],
+});
+
+/**
+ * Reveals chaos tokens itself (Voice of Ra) or more of them than a test asks for (Grotesque Statue):
+ * everything that reveals extra tokens (Jacqueline Fine). Replacing one with another is not.
+ */
+export const compoundTagTokenReveal = defineCompound({
+  type: CompoundTagType.TokenReveal,
+  tags: [TagTypeChaosReveal.ChaosRevealManual, TagTypeChaosReveal.ChaosRevealMore],
+});
+
+/** Holds evidence (Darrell Simmons). */
+export const compoundTagEvidence = defineCompound({
+  type: CompoundTagType.Evidence,
+  tags: [
+    TagTypeUsesStarting.UsesStartingEvidence,
+    { type: TagTypeUsesAccumulate.UsesAccumulate, where: { tokenName: "evidence" } },
+  ],
+});
+
+/** Deck Progression: earns experience, banks victory points, or makes buying with it cheaper or free. */
+export const compoundTagDeckProgression = defineCompound({
+  type: CompoundTagType.DeckProgression,
+  tags: [
+    TagTypeCampaign.CampaignExperience,
+    TagTypeVictory.VictoryDisplaySelf,
+    TagTypeCampaign.CampaignUpgradeDiscount,
+    TagTypeCampaign.CampaignPurchaseDiscount,
+    TagTypeCampaign.CampaignUpgradeSheet,
+  ],
+});
+
+/** Precision: rewards succeeding by an exact amount, or adjusts the amount to reach it (Book of Verse). */
+export const compoundTagPrecision = defineCompound({
+  type: CompoundTagType.Precision,
+  tags: [
+    TagTypeSkillValue.SkillValueSucceedByExactly,
+    { type: TagTypeSkillValue.SkillValueMarginAdjust, unless: { on: "fail" } },
+  ],
+});
+
+/**
+ * Non-Fight damage: every damage that is not the card's own Fight ability — testless damage, damage
+ * added to any attack, or an attack's damage sent elsewhere (Nathaniel Cho's events beside his Fights).
+ */
+export const compoundTagNonFightDamage = defineCompound({
+  type: CompoundTagType.NonFightDamage,
+  tags: [
+    { type: TagTypeTestless.TestlessDamageYourLocation, unless: { ownFight: true } },
+    { type: TagTypeTestless.TestlessDamageYourLocationMultiple, unless: { ownFight: true } },
+    { type: TagTypeTestless.TestlessDamageConnectingLocation, unless: { ownFight: true } },
+    { type: TagTypeTestless.TestlessDamageAttackingEnemy, unless: { ownFight: true } },
+    { type: TagTypeTestless.TestlessDamageEngagedEnemy, unless: { ownFight: true } },
+    { type: TagTypeTestless.TestlessDamageEvadedEnemy, unless: { ownFight: true } },
+    { type: TagTypeDamage.DamagePlus, where: { attack: "any" } },
+    TagTypeDamage.DamageRedirectAttack,
+    { type: TagTypeDamage.DamageRedirectOwnAttack, unless: { ownFight: true } },
+    TagTypeLocationMove.LocationMoveDamage,
+  ],
+});
+
+/** Dreaming: the dreaming cards of Power of the Dreamlands and everything that works with dreams. */
+export const compoundTagDreaming = defineCompound({
+  type: CompoundTagType.Dreaming,
+  tags: [
+    TagTypeKeyword.KeywordDreaming,
+    TagTypeDream.DreamRemove,
+    TagTypeDream.DreamMove,
+    TagTypeDream.DreamPlace,
+    TagTypeDream.DreamFlipAsset,
+    TagTypeDream.DreamCondition,
+    TagTypeDream.DreamPlay,
+  ],
+});
+
+/** Parley: parleys, and what works with parleying (Alessandra Zorzi). */
+export const compoundTagParley = defineCompound({
+  type: CompoundTagType.Parley,
+  tags: [TagTypeActionBold.ActionBoldParley, TagTypeActionSupport.ActionSupportParley],
+});
+
+/**
+ * Deck search: searches an investigator's deck or pays off being found by a search (Mandy Thompson,
+ * beside the encounter deck's deck-search-encounter). Search is the wider family.
+ */
+export const compoundTagDeckSearch = defineCompound({
+  type: CompoundTagType.DeckSearch,
+  tags: [
+    TagTypeDeckSearch.DeckSearchYou,
+    TagTypeDeckSearch.DeckSearchInvestigator,
+    TagTypeDeckSearch.DeckSearchReaction,
+  ],
+});
+
+/** Every compound tag, in definition order. */
+export const compoundTags: CompoundTagBase[] = registry;

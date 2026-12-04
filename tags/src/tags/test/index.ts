@@ -1,3 +1,3 @@
 export * from "./initiate.js";
-export * from "./result.js";
+export * from "./repeat.js";
 export * from "./misc.js";

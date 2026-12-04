@@ -1,0 +1,891 @@
+{
+  "_comment": [
+    "Per-tag convention RULINGS + anti-examples (notMembers), migrated from the tagging review ledger.",
+    "This file is the durable, by-tag home of every adjudicated call — the digest builder inlines each",
+    "entry under its tag so taggers see the ruling at the moment they read the definition.",
+    "Keys: exact tag id, or a prefix key ending in '*' (applies to every tag id starting with the prefix),",
+    "or '_general' (rendered at the top of the digest). build-digest.ts validates every key resolves.",
+    "Shape: { rulings: string[], notMembers: [{ card, reason, instead? }] } — 'instead' is the tag that",
+    "DOES apply (omit when the answer is 'nothing')."
+  ],
+  "_general": {
+    "rulings": [
+      "MYRIAD is intentionally untagged (deckbuilding keyword, like Permanent/Exceptional) — ruled 2026-07-16 during TDE wave 2.",
+      "Tony Morgan's BOUNTY economy is intentionally untagged — investigator-specific, not useful for cross-deck search (ruled 2026-07-16). Bounty Contracts' 'Uses (6 bounties)' also gets no uses-starting-* tag.",
+      "Bonded SET-ASIDE plumbing ('set it aside, out of play', return-to-set-aside instead of discard) is intentionally untagged — inherent bonded-card behavior; bonded-card + bonded-fetch carry the archetype (ruled 2026-07-16).",
+      "A timing WINDOW id must stay neutral even when most members are Forced — timing-forced-leaves-play was renamed timing-when-leaves-play when Tetsuo Mori responded with a [reaction] (2026-07-16; same precedent as timing-when-take-damage).",
+      "TimingQualifier conventions: 'at the end of <phase/round/turn>' forced triggers → AtIf; 'when your turn begins' → When; 'would reveal/would advance' pre-windows → Before.",
+      "Level variants of the same card may LEGITIMATELY diverge — the higher-level card is intentionally better (Survival Instinct 01581 'disengage' vs 02235 'evade' is a real design difference, ruled 2026-07-03). Never force different-level variants to match; but DO check same-name twins for accidental divergence (values, missing halves) — that was a large bug class.",
+      "Self-harm (cost-*-damage/horror-self) is only for VOLUNTARY player-ability cards (asset/event). Harm a card forces on you is not a self-harm cost.",
+      "A card playing itself from hand on a special trigger (Cryptic Writings) is play-from-hand, NOT recursion — recursion tags need a non-hand zone.",
+      "Discovery vs investigation payoff: timing-after-discover-clue fires on clue DISCOVERY including testless; timing-after-successfully-investigate requires a successful investigate TEST by someone.",
+      "PLAY ≠ INTO PLAY, generalized corpus-wide (2026-09-05 retro review): a card that lets you PLAY another card 'paying its cost' or 'reducing its cost' is a play (cost-discount / play-area-play-from-other-zone / play-area-play-ignoring-cost), NOT play-area-into-play-from-*. Into-play tags are only for text that puts a card into play bypassing the play action ('put it into play', 'enters play'). Stripped from 27 cards (Old Book of Lore, Joey, Leo Anderson, Dexter, Tommy, Prestidigitation, Ever Vigilant, Motivational Speech, …); searches that then play the card use play-area-play-from-other-zone{zone:'deck'}. A card playing ITSELF on a draw trigger (Cryptic Writings, Winds of Power, Quick Shot) keeps play-area-into-play-from-hand per the 2026-07-03 ruling.",
+      "Test-free clue discovery ALWAYS pairs clue-discover-* with testless-clue (2026-09-05): the 2026-07-03 rule was applied to Revised Core only; 15 later cards (Evidence! 60120, Art Student, Grete Wagner, Lucius Galloway, Lesson Learned, …) were brought in line.",
+      "Signature investigators and their signature player cards are tagged for EVERY product, including Core/Dunwich (added 2026-09-05), parallel investigators (Advanced/Replacement signatures, Directives, Leading Ladies) and novella promos.",
+      "WEAKNESSES ARE NEVER TAGGED (maintainer ruling 2026-09-26): signature, bonded and basic weaknesses — every card whose pack file carries `subtype: \"weakness\" | \"basicweakness\"` — keep `tags: []`, including the stat-derived skill-commit-* / soak-* tags. Nobody picks a weakness for what it does, so it has no peers to lead to; tagged, weaknesses spawned tags of their own (heal-removes-weakness, deleted) and crowded player tags with their removal chores (before the strip: cost-action-multiple 30 of 38 names, discard-from-play-self 50 of 87, damage-to-investigator 23 of 33, timing-game-ends 12 of 17) and leaked into 19 compounds. Lint `weakness-tagged` enforces it. PLAYER cards that interact with weaknesses (cancel-weakness-draw, enemy-nonweakness, …) are tagged as usual.",
+      "COMPOUND ROSTER AUDIT (2026-09-05, whole game tagged): every compound's evaluated roster was read card by card. Removed 10 compounds that were single-tag aliases or strict subsets (enemy-field-control, shroud-reduction, self-harm-cost, healing, exile-package, multiclass-payoff, copies-matter, return-to-hand, failure-prevention, getaway — disengage now lives in Evasion Package); added Willpower Boost, Skill Value Boost (the stat-agnostic '+N skill value' family, split out of Combat/Agility/Intellect Boost) and Testless Damage (split out of Efficient Damage). Over-broad members dropped: deck-shuffle-encounter from Encounter Deck (Persuasion/Hypnotize/Close Call are enemy removal), discard-from-play-self from Discard Self (weakness self-removal is not the discard-for-value archetype), play-area-play-from-other-zone from Into-Play Cheat, the into-play-* trio from Economy, weakness doom on the agenda from Doom Adding (doom-add now carries target). Attack Mitigation and Investigate Payoff were widened instead of deleted. Bold Action (406) and Exhausts (366) are wide by design — mechanical properties the ready/action synergies key on.",
+      "ADVERSARIAL REVIEW (2026-09-05/06, whole game): 31 hostile reviewer agents re-read all 1851 cards against the digest (one ~60-card chunk each, every claim quoted + precedent-cited); 323 findings, 9 chunks also skeptic-verified (91% agreement, so the rest were adjudicated by hand). 366 edits landed across ~300 cards; ~8 findings refuted. Recurring classes, each swept corpus-wide and recorded under its tag: own-Fight/Evade success riders use the during-an-attack/-evade variant; 'would reveal' → Before; 'skill test at your location' and 'enemy at your location' scope tags; cost-discard vs discard-from-play-self; 'last clue' → location-clue-zero; Footwear limit; reducedeffect vs noneliteonly; chaos-symbol-payoff on every symbol bonus; deferred self-exhaust riders; ammo pump; 'After this test ends' → st8{after}. Lint rules rejected two proposals (own-action defeat window on Jenny's Twin .45s, margin rider + success condition on Momentum) — the rules stand.",
+      "MEMBERSHIP SUSPECT PASS (2026-09-26): every tag with ≤4 distinct names and every compound was hunted corpus-wide for missed members, merges and intruders (report: reference/reports/2026-09-25-membership-suspects.md). Merged: chaos-treat-as-elder-sign → chaos-treat-token-as{elder-sign}; test-succeed-by → skill-value-succeed-by-dynamic (test-fail-by dropped); cost-reaction-spend-evidence → cost-reaction-spend-resource{card}; cost-action-discard-from-hand → cost-discard-card; enemy-defeat-on-attack-success → enemy-mitigation-defeat; ready-ally → ready-asset{restrictedToTrait}; discard-pile-to-bottom-deck → discard-pile-to-deck{bottom}; the shroud trio → location-shroud-reduction{value}; the duration-next trio → duration-next{window}; pump ammo/charge → stats-mod-pump-uses{useType}; timing-after-enemy-deal-damage-* → timing-when-take-damage/-horror{source}; timing-forced-spawn-your-location → timing-when-enemy-spawns-your-location. Renamed: timing-forced-enters-location → timing-when-enemy-enters-location, enemy-blank-text → encounter-blank-text{target}, clue-additional-revealed-locations → clue-additional-other-location{instead}. New: chaos-seal-token-plus-1, enemy-target-attacking, testless-move-enemy, skill-value-margin-adjust; compounds Seal and Doom Control. Section G (policy calls) of the report was left open.",
+      "FULL-GAME SWEEP (2026-09-26): every card re-read in release order against the compact glossary with `yarn suggest` hints (18 agents, ~103 cards each), judged by \"does this card's tagging lead a player to its functional peers / sidegrades?\". 125 card edits + compound fixes (move-damage into Testless Damage & Health Safety, the Shotguns into Efficient Damage, encounter-offload into Treachery Handling, gain-aloof into Enemy Nerf); every tag and compound got a player-facing description. Report: reference/reports/2026-09-26-descriptions-harness-sweep.md.",
+      "Tags now power arkham.life (2026-12-04): reference/acceptance.json lists what a consumer expects of a tag or compound, judged by hand before. `yarn acceptance` must pass; a newer card is free to join. When a list differs, the tag is wrong until the list is shown to be.",
+      "ability-* and keyword-* are never written by hand: src/derived.ts reads them off the text when the JSON is compiled. Never add them to a pack file.",
+      "CUSTOMIZABLE CARDS ARE TAGGED FOR THEIR UPGRADES TOO (maintainer ruling 2026-12-04): what a card can reach through its upgrade sheet earns the tag, with `upgrade` naming the box that gives it (`{ type: TestDifficultyReduce, value: 1, upgrade: \"Nemesis\" }` on Grizzled; Runic Axe's Heirloom is trait-gain-relic, Power Word's Mercy heals). Grizzled in general IS a difficulty reduction card. Who may take it is the consumer's question, answered with the level the boxes make the card: Nemesis is 3 boxes, so level 2, and Zoey, who takes survivor cards at level 0 only, can't. `upgrade` goes on every tag the printed card doesn't already have; a value an upgrade raises is a second tag with the higher value and the upgrade, the printed one stays. ability-*/keyword-* are read off the upgrade texts by themselves. Lint `upgrade-name`."
+    ]
+  },
+  "uses-replenish": {
+    "rulings": [
+      "REQUIRES an explicit cap: either 'Replenish … at the start of each round' (Physical Training / Arcane Studies style) or a printed 'Limit N' line (Ornate Bow 04204). A weapon that merely places a use back on itself with NO written cap is uses-self-place, not replenish."
+    ],
+    "notMembers": [
+      {
+        "card": ".18 Derringer (60505/60522)",
+        "reason": "self-refund on a miss, no written cap",
+        "instead": "uses-self-place"
+      },
+      {
+        "card": "Chainsaw (60529)",
+        "reason": "self-refund on a miss, no written cap",
+        "instead": "uses-self-place"
+      }
+    ]
+  },
+  "uses-self-place": {
+    "rulings": [
+      "The card places a use-token on ITSELF (.18 Derringer, Chainsaw, Ornate Bow). Distinct from uses-support (places on OTHER cards) and uses-replenish (capped auto/triggered refill). An 'on fail' condition is carried by the card's skill-test-condition-fail, not by this tag."
+    ]
+  },
+  "uses-support-*": {
+    "rulings": [
+      "conditional: true when the placement is gated on a trigger/symbol (Luke Robinson's elder sign, Twila's reaction) rather than a plain play/action effect (Extra Ammunition, Recharge) — mirrors uses-self-place's flag (Empty Vessel). Ruled 2026-07-16 for Luke/Empty Vessel consistency.",
+      "A pool whose tokens \"may be spent as if they were on\" your other assets is uses-support-<use>{supportType:\"pool\"} — the tokens stay on the card, nothing moves (Typewriter, Cleaning Kit ×2, Lost Arcana, Ariadne's Twine's first clause; corrected 2026-09-26 after they were mis-tagged \"move\"). \"move\" is only for tokens relocated onto another asset (Eldritch Sophist, Ariadne's Twine's pool→asset ability)."
+    ]
+  },
+  "uses-starting-*": {
+    "rulings": [
+      "Printed starting pool ('Uses (X …)') only. Investigators have no printed use pool — never tag one from an ability that merely interacts with charges.",
+      "Newer kinds exist: try / key / lock; optional perInvestigator flag for 'X per investigator' pools."
+    ],
+    "notMembers": [
+      {
+        "card": "Akachi Onyele (03004)",
+        "reason": "investigator; no printed Uses pool"
+      }
+    ]
+  },
+  "uses-accumulate": {
+    "rulings": [
+      "Grow a counter on the card from empty. Card-local tokens are NOT your resource pool — this tag was dropped from the Big Money compound for exactly that confusion."
+    ]
+  },
+  "stats-mod-pump-*": {
+    "rulings": [
+      "A REPEATABLE spend-resource boost (Streetwise, Higher Education, Dig Deep) = stats-mod-pump-resource PLUS the boost tag with value:\"dynamic\". valuePerPump = the boost of ONE activation (Fire Axe 1res→+2 ⇒ 2; Streetwise 2res→+3 ⇒ 3).",
+      "EXHAUST-gated boosts are NOT repeatable — no pump tag; keep the flat boost value (High Roller 04156 stays value:2).",
+      "One pump tag per card even when a conditional doubles the boost ('+1, +2 instead if this is an evasion or parley'): valuePerPump is the base rate (Silver Tongue/Endurance/Spiritual Intuition = 1); Sharp Rhetoric and Levelheaded were carrying a second {valuePerPump:2} and were trimmed (2026-09-05).",
+      "Use-token pumps are ONE tag, stats-mod-pump-uses{useType} (2026-09-26; replaced stats-mod-pump-ammo/-charge): M1918 BAR and Gatling Gun spend ammo, Enchanted Blade and Blade of Yoth charges, The Necronomicon (John Dee) secrets, Soul Sanctification offerings — useType keeps ammo ≠ charge as in the cost family. A limited repeat ('Limit twice per test') is still a pump (Fire Axe precedent)."
+    ]
+  },
+  "stats-mod-boost-in-test-*": {
+    "rulings": [
+      "Additive base + conditional bonus with EQUAL increments ('+1; +1 more if …' / 'spend a charge to empower') = ONE tag at the CEILING value plus the condition/cost tags — never two identical tags (Enchanted Blade 05118 = value:2).",
+      "'N, or M instead if …' REPLACEMENT = two tags with the DIFFERENT values (value:1 AND value:2 — Deduction, Fearless, Vicious Blow shape)."
+    ]
+  },
+  "stats-mod-boost-passive-*": {
+    "rulings": [
+      "Passive = genuinely always-on while in play. A boost that EXPIRES (asset discards at end of round, 'until end of turn') is lasting/duration, not passive (Intrepid was mistagged passive)."
+    ]
+  },
+  "stats-mod-set-base": {
+    "rulings": [
+      "Use the optional action arg to discriminate multiple base-set abilities on one card (Duke: combat-4 for Fight vs intellect-4 for Investigate must differ by action, not be two identical tags)."
+    ]
+  },
+  "timing-when-defeat-enemy": {
+    "rulings": [
+      "A PERSISTENT 'when/after you defeat an enemy' window only. A rider on the card's OWN attack ('Fight. If this attack defeats…') does NOT get this tag — the card's own success is skill-test-condition-successful territory (Meat Cleaver, Timeworn Brand, Coup de Grâce, Enchanted Blade(3), Detective's Colt 05009 all stripped)."
+    ]
+  },
+  "timing-after-successfully-investigate": {
+    "rulings": [
+      "PERSISTENT reaction firing after ANY investigation (Dr. Milan Christopher, Scavenging, Vault of Knowledge). A card's own 'Investigate. If you succeed, …' uses skill-test-condition-successful, NOT this tag (Deduction, Pilfer, Winging It, Seeking Answers, Clairvoyance were all de-tagged)."
+    ]
+  },
+  "timing-after-discover-clue": {
+    "rulings": [
+      "Fires on clue DISCOVERY including testless discovery (Alice Luxley 05151, Hawk-Eye Camera 05154) — broader than timing-after-successfully-investigate."
+    ]
+  },
+  "timing-after-heal-horror": {
+    "rulings": [
+      "The heal-payoff archetype window (Carolyn Fern 05001, Hypnotic Therapy 05007)."
+    ]
+  },
+  "timing-after-play-card-of-trait": {
+    "rulings": [
+      "trait is OPTIONAL; optional cardType (\"event\"|\"asset\"|\"skill\") covers 'after you play an event' (Wendy's Amulet 01514 {cardType:\"event\"}, Double Double 05320)."
+    ]
+  },
+  "timing-when-take-damage": {
+    "rulings": [
+      "A timing WINDOW is neutral — never bake 'forced' into it just because one member responds with a Forced ability (Sophie). How the card responds (Fast event / [reaction] / Forced) is a separate axis."
+    ]
+  },
+  "skill-value-*": {
+    "rulings": [
+      "Margin-only riders ('succeed by N or more', 'fail by N or less') get skill-value-* ONLY — never skill-test-condition-successful/fail alongside. The margin already implies the result.",
+      "A margin tag marks a margin the card REWARDS. A PENALTY keyed to a margin is untagged: Chemistry Set's \"fail by exactly 2, discard\" and the \"if you succeed by 0, lose / take …\" riders on Brand of Cthugha, Divination, Blur and Earthly Serenity (removed 2026-09-26). Cards that SHIFT the margin (Steady-Handed, Inquisitive, Granny Orne 60508, Lab Coat) are skill-value-margin-adjust."
+    ]
+  },
+  "skill-test-condition-*": {
+    "rulings": [
+      "Skill cards do not use timing tags; their 'if this test succeeds/fails' effects use these tags.",
+      "Conditional-upgrade values tag BOTH numbers: 'draw 1 (2 instead if you succeed by 2+)' → deck-draw-you value:1 AND value:2 (Perception 60228, Guts 60424, Overpower 60126, Manual Dexterity 60325 all fixed to match Deduction/Fearless/Vicious Blow)."
+    ]
+  },
+  "tank-redirect-damage-horror": {
+    "rulings": [
+      "Composure-style SELF-soak routing text ('…before it can be assigned to your investigator', card soaks its controller's damage) is NOT tanking — tank tags mean protecting OTHERS (removed from 03107/03109/03111/03115/05236).",
+      "Retribution ('You take all damage and horror from this attack') is redirect-damage-horror, not redirect-attack: the attack still resolves against the other investigator, only its damage/horror lands on you (moved 2026-09-06). redirect-attack needs 'resolve its attack against you instead' (Heroic Rescue)."
+    ]
+  },
+  "trait-support-*": {
+    "rulings": [
+      "Only when the card MECHANICALLY supports trait X: boosts/refills/cares about OTHER cards of that trait. Merely HAVING the trait is not support.",
+      "A trait-restricted extra slot does NOT also get trait-support-X — the AdditionalSlot compound already arg-matches the slot (Bandolier, Arcane Enlightenment stripped)."
+    ]
+  },
+  "enemy-trait-restriction": {
+    "rulings": [
+      "REQUIRES a real printed trait (Monster, Humanoid, …). 'Weakness' and 'Elite' are card classifications, NOT traits: non-weakness → enemy-nonweakness; Elite conditions → enemy-elite-* tags. Never emit this tag with no trait arg."
+    ]
+  },
+  "enemy-nonweakness": {
+    "rulings": [
+      "'non-weakness enemy' conditions (Close Call 01583, Persuasion 04105)."
+    ]
+  },
+  "enemy-elite-noneliteonly": {
+    "rulings": [
+      "The Monster Slayer shape: effect only works 'against a NON-Elite enemy'. Do not confuse with enemy-elite-reducedeffect (the Persuasion 'if Elite, <lesser effect> instead' shape) — Tennessee Sour Mash 05191 had wrongly copied Persuasion's pair."
+    ]
+  },
+  "enemy-engage-effect": {
+    "rulings": [
+      "The card CAUSES engagement as an effect (Taunt, 'Get over here!', Heroic Rescue, On the Hunt — the 9 force-engagers). NOT for conditions on an already-engaged enemy, and NOT the basic [Engage] action."
+    ],
+    "notMembers": [
+      {
+        "card": "Blackjack (02016)",
+        "reason": "conditions on an enemy engaged with ANOTHER investigator; causes no engagement",
+        "instead": "enemy-engage-with-another"
+      }
+    ]
+  },
+  "enemy-engage-with-you": {
+    "rulings": [
+      "FORCE an enemy to engage you, only (Taunt, Heroic Rescue, On the Hunt). Targeting/conditions on an enemy ALREADY engaged with you → enemy-engage-target-engaged (the 2026-07-03 split)."
+    ]
+  },
+  "enemy-engage-target-engaged": {
+    "rulings": [
+      "Targets or conditions on an enemy engaged with you (Oops! 02113/60518, Fire Extinguisher 02114, Flamethrower 04305, Mano a Mano, Necronomicon 60233, Trench Knife)."
+    ]
+  },
+  "location-connecting-*": {
+    "rulings": [
+      "An investigator/enemy located AT a connecting location — a targeting SCOPE only (Jim's Trumpet; 'Get over here!', Telescopic Sight, Decoy, Marksmanship). MOVING TO a connecting location is a normal location-move-* effect, never this tag (Shortcut, Pathfinder, Think on Your Feet were all stripped)."
+    ]
+  },
+  "clue-place-your-location": {
+    "rulings": [
+      "PLACING a clue on your location as an EFFECT — one of your own (Forewarned, Bizarre Diagnosis, Analysis, Search for the Truth) or from the token bank (Mysteries Remain). Placing one of your OWN clues as a reaction COST is cost-reaction-spend-clue — Dr. Maleson 02302 is the canonical (and once-reversed) case; final ruling: Maleson = cost-reaction-spend-clue."
+    ]
+  },
+  "cost-reaction-spend-clue": {
+    "rulings": [
+      "Includes 'place 1 of your clues on your location' as a reaction cost (Dr. William T. Maleson 02302) — you lose the clue; where it goes doesn't change that it's a cost."
+    ]
+  },
+  "cancel-encounter-draw": {
+    "rulings": [
+      "Cancels the DRAWING of an encounter card itself (Dr. Maleson). Cancelling a drawn card's EFFECTS → cancel-encounter-effect (Ward of Protection 02307, Dark Insight 05014). REPLACING the draw with something else ('Instead, search…' — On the Hunt 03263) is not a cancel at all. Discarding an in-play treachery → discard-treachery-in-play."
+    ],
+    "notMembers": [
+      {
+        "card": "Cryptic Grimoire (4) (07192)",
+        "reason": "\"Draw a card from your deck instead\" replaces the draw — not a cancel (the On the Hunt ruling)"
+      }
+    ]
+  },
+  "deck-look-place-bottom": {
+    "rulings": [
+      "Means 'MOVE a looked-at card to the bottom of the deck' (Alyssa Graham, Scroll of Secrets) — it never meant 'look at the bottom'. Renamed from deck-look-bottom for exactly this trap."
+    ],
+    "notMembers": [
+      {
+        "card": "Underworld Market (09077)",
+        "reason": "puts cards under the MARKET deck, not a player deck"
+      }
+    ]
+  },
+  "cost-action-spend-charge": {
+    "rulings": [
+      "Charges (spells/charged relics) ONLY since the 2026-07-03 split. A firearm spending AMMO is cost-action-spend-ammo — 28 guns were once embarrassingly tagged as spending charges. Match the printed use-token type: ammo/charge/supply/secret/resource are all distinct tags."
+    ]
+  },
+  "deck-draw-*": {
+    "rulings": [
+      "In-game card draw only. Opening-hand manipulation (Sefina's 13-card reveal) is NOT draw.",
+      "Conditional-upgrade draw ('draw 1, or 2 instead') → both values (see skill-test-condition rulings)."
+    ],
+    "notMembers": [
+      {
+        "card": "Sefina Rousseau (03003)",
+        "reason": "opening-hand setup, not in-game draw"
+      },
+      {
+        "card": "Scroll of Secrets (05189)",
+        "reason": "looks at + takes specific cards — a search, not a draw",
+        "instead": "deck-search-you"
+      }
+    ]
+  },
+  "deck-discard-card-*": {
+    "rulings": [
+      "NAME TRAP: despite the deck- prefix (the group folder), deck-discard-card-choose/-random mean discarding from your HAND (choose vs random — Mists of R'lyeh / Liquid Courage, Occult Records). Milling the player deck is deck-discard-deck. (An earlier ruling here had this backwards and cost a calibration miss — corrected 2026-07-13.)"
+    ]
+  },
+  "deck-search-*": {
+    "rulings": [
+      "Searching your DECK (or discard, via deck-search-discard). Searching the COLLECTION/outside the game is not a deck search — untagged.",
+      "'Search' is a MECHANICAL term (looking through hidden cards) — apply deck-search-* ONLY when the text literally searches. Choosing a card from the OPEN discard pile ('Choose a card in your discard pile' — Scrounge for Supplies, A Chance Encounter, Resourceful) is NOT a search; discard-pile-to-* carries it (ruled 2026-07-17, full-TDE review; 4 cards stripped)."
+    ]
+  },
+  "deck-search-reaction": {
+    "rulings": [
+      "The FOUND card's own trigger ('when you search your deck and X is among the searched cards' — TDE Research archetype: Occult Evidence 06008, Astounding Revelation 06023, Surprising Find 06278). The searcher-side window is timing-when-search-deck (Mandy). Mandy's search-widening effect ('search 3 additional cards or resolve 1 additional target') deliberately has NO tag yet."
+    ]
+  },
+  "slot-share": {
+    "rulings": [
+      "Copies sharing ONE slot (Empower Self trio, copies:3). Not slot-additional (extra slot) and not slot-convert (type change)."
+    ]
+  },
+  "cancel-use-instead": {
+    "rulings": [
+      "Ignore a forced 'use X instead of Y' substitution (Empower Self trio); stat arg = the protected stat. The inverse of stats-mod-use-instead."
+    ]
+  },
+  "commit-during-basic-action": {
+    "rulings": [
+      "Committed-skill bonus gated on a BASIC action's test (Brute Force fight, Sharp Vision investigate, Expeditious Retreat evade). Cards reacting to PERFORMING basic actions in general (Close the Circle, EotE) are a DIFFERENT mechanic — new tag when that pack lands (ruled 2026-07-16)."
+    ]
+  },
+  "control-transfer-asset": {
+    "rulings": [
+      "Asset control moving between investigators: give (Teamwork 02018, Solemn Vow 06020 and Shrewd Dealings' items played under another's control) or take (Pitchfork 10110 left at a location for anyone there to take). Resource transfers = gain-resource-move-investigator (Teamwork). Moving DAMAGE/HORROR between player cards (Solemn Vow's second ability, Tommy Muldoon) still has NO tag."
+    ]
+  },
+  "remote-play-event": {
+    "rulings": [
+      "Play an event as if at another location (Luke Robinson 06004). Becomes common in Chapter 2 (Miguel de la Cruz) — per user 2026-07-16."
+    ]
+  },
+  "victory-display-add-encounter": {
+    "rulings": [
+      "Bank an ENCOUNTER card into the victory display (The Eye of Truth 06325). Future member: Blood of K'n-yan (TDC) — per user 2026-07-16."
+    ]
+  },
+  "gain-alert": {
+    "rulings": [
+      "An enemy gains ALERT (Daring 06111, paired with gain-retaliate like Knuckleduster). Future member: String Along (TDC) — per user 2026-07-16."
+    ]
+  },
+  "play-area-play-ignoring-cost": {
+    "rulings": [
+      "Play a card WITHOUT paying its resource cost ('its resource cost is considered paid' — Shining Trapezohedron 06329). Mechanically distinct from cost-discount (user ruling 2026-07-16) but an Economy compound member. Ability-cost waivers → action-activate-ignoring-cost."
+    ]
+  },
+  "action-activate-ignoring-cost": {
+    "rulings": [
+      "Also covers RE-resolving an ability without paying its [action] cost (Abigail Foreman 06324 replaying a Tome ability — retagged off recursion-replay, whose members replay event CARDS, not abilities)."
+    ]
+  },
+  "bonded-card": {
+    "rulings": [
+      "The bonded card itself, living set aside outside the deck (Soothing Melody 05314, Blood-Rite 05317, Wish Eater). The OWNER side that fetches bonded cards = bonded-fetch. Both were deck-* prefixed until 2026-07-16 — regrouped because bonded cards are NOT deck contents (Guardian review)."
+    ]
+  },
+  "bonded-fetch": {
+    "rulings": [
+      "Fetch from the SET-ASIDE bonded pool (Gate Box, Dream Diary, Empty Vessel). NOT a deck search: no range arg, and deliberately NOT a Search-compound member (ruled 2026-07-16)."
+    ]
+  },
+  "tank-move-damage-horror": {
+    "rulings": [
+      "Relocating EXISTING damage/horror between player cards. scope 'cross-investigator' (Solemn Vow — protective, joins ProtectorTank/Support via where-filter; Lucky Charm (Core 2026)) vs scope 'self' (Tommy Muldoon's elder sign — own-board bookkeeping, joins neither). Not tank-redirect-* (incoming damage) and not heal-* (removal). Ruled 2026-07-16 after the Guardian review caught Solemn Vow with its main benefit untagged.",
+      "\"Devil\" (10119) moves damage from YOUR investigator onto your own asset — scope \"self\", not cross-investigator (corrected 2026-09-26). Moving your OWN tokens onto teammates' cards is scope \"offload\" (Wrong Place, Right Time) — they protect you, so it joins neither ProtectorTank nor Support."
+    ]
+  },
+  "encounter-offload": {
+    "rulings": [
+      "Another investigator resolves an encounter card you would have ('You handle this one!' 04028 — whose main feature was untagged until this review; First Watch's distribution). Taking another's card onto YOURSELF is tank-redirect-encounter ('Let me handle this!'; First Watch carries both directions)."
+    ]
+  },
+  "commit-during-attack": {
+    "rulings": [
+      "Commit restricted to / gated on ATTACK tests — any attack, not just the basic Fight action (Daring; contrast commit-during-basic-action). Marks a skill as attack support; commit-during-evade is the evasion twin (Daring carries both)."
+    ]
+  },
+  "chaos-symbol-payoff": {
+    "rulings": [
+      "BONUS on revealing a symbol token (Song of the Dead) — the positive counterpart of chaos-downside; Shrivelling/Blinding Light-style penalties are chaos-downside instead.",
+      "Applied to EVERY bonus keyed to a specific symbol reveal, not only damage: ready (Jacob Morrison), return-to-hand (Fey), clue (Control Variable, Keeper of the Key), enemy debuff (Wither, Banish), remote investigate (Sixth Sense), auto-success (Beloved), doom removal (Dread Curse of Azathoth), enemy self-damage on a manual reveal (Hypnotic Gaze ×3, Voice of Ra) — added 2026-09-06.",
+      "Manual-reveal sweep 2026-09-26: Rod of Carnamagos ×2, Speak to the Dead, Gaze of Ouraxsh, Manipulate Destiny, Ward of Radiance, Absolution; reaction payoffs Jim's Trumpet ×2, Ritual Candles ×2, Jewel of Aureolus, Jim Culver 90049, Diabolical Luck."
+    ]
+  },
+  "soak-*": {
+    "rulings": [
+      "STAT-DERIVED: printed health ≥ 2 → soak-health value:<health>; sanity ≥ 2 → soak-sanity value:<sanity>.",
+      "'Deal/place X damage/horror to IT/THIS/HER' (onto the asset itself) is SOAK routing, NOT a self-harm cost — never double-tag with cost-*-damage/horror-self (Aquinnah 01582/01691, Grete Wagner 60107/60128, Beat Cop(2) 01528)."
+    ]
+  },
+  "chaos-downside-*": {
+    "rulings": [
+      "Needs a CONCRETE loss on a bad symbol (lose actions, take horror, break the card, lose resources). A 'nothing happens' gamble (Henry Wan) stays out — chaos-reveal-manual already covers the reveal mechanic.",
+      "chaos-downside-action value is OPTIONAL ('lose all remaining actions' = no value). chaos-downside-discard covers self-break, hand-discard, and controlled-asset-discard shapes.",
+      "Manual-reveal gambles WITH a real loss (Astral Travel, Recharge) DO carry their downside tag.",
+      "Heuristics beat agents here: an agent sweep once found ZERO of these; a word-heuristic found 8. Trust the lint flag."
+    ],
+    "notMembers": [
+      {
+        "card": "The Chthonian Stone (04030/53008), Lucky Dice (07307)",
+        "reason": "a bad token BOUNCES the card to hand (or drains a charge until it does) — no downside tag models returning to hand; a discard / removal from the game is chaos-downside-discard (Lucky Dice 02230)"
+      },
+      {
+        "card": "The Black Cat (06285)",
+        "reason": "the damage / horror lands on the Cat as an optional modifier trade, not on you (removed 2026-09-26)"
+      }
+    ]
+  },
+  "cost-play-spend-action": {
+    "rulings": [
+      "AUTONOMOUS TAG (2026-07-17, FHV ingestion — REVIEW WELCOME): the 'Double' keyword — spend an action as an additional cost to PLAY (11 FHV members). A play cost, distinct from the icon-scoped ability spend-cost families."
+    ]
+  },
+  "enemy-value-health": {
+    "rulings": [
+      "AUTONOMOUS TAG (2026-07-17, FHV): completes the enemy-value family (fight/evade/horror/damage → +health) — references an enemy's PRINTED health as a value (Ancestral Token, Blackmail File). Distinct from enemy-value-remaining-health (current damage) and enemy-value-health-reduction (shrinks it)."
+    ]
+  },
+  "customizable": {
+    "rulings": [
+      "Marks the customizable cards of The Scarlet Keys (upgrade-sheet system), 2026-07-17. Meta-designation like Myriad, kept for a browsable upgradeable class. Upgrades are tagged since 2026-12-04, see _general."
+    ]
+  },
+  "uses-board-marker": {
+    "rulings": [
+      "AUTONOMOUS TAG (2026-07-17, EOTE ingestion — REVIEW WELCOME): use-tokens moved onto BOARD entities as markers for remote effects (Archive of Conduits gates, Darrell's Kodak's evidence; 6 members — Occult Reliquary is a slot card and was never a member)."
+    ]
+  },
+  "cost-alternate-payment": {
+    "rulings": [
+      "AUTONOMOUS TAG (2026-07-17, EOTE ingestion — REVIEW WELCOME): card-local resources pay for trait-X cards (the EOTE wallet family: Prophetic/Sleuth/Bruiser/Crafty/Antiquary/Schoffner's; traits arg lists what it pays for). trait-support-* enum extended with Fortune/Charm/Armor/Tool/Creature for these; Favor/Ritual/Tactic-wallet halves use existing members where available."
+    ]
+  },
+  "chaos-recycle-token": {
+    "rulings": [
+      "AUTONOMOUS TAG (2026-07-17, TIC ingestion — REVIEW WELCOME): revealed bless/curse returns to the BAG instead of the token pool (the Innsmouth conservation mechanic; 5 TIC members)."
+    ]
+  },
+  "chaos-spend-sealed": {
+    "rulings": [
+      "AUTONOMOUS TAG (2026-07-17, TIC ingestion — REVIEW WELCOME): sealed tokens used as a RESOURCE — released/spent as costs or consumed by effects (4 TIC members)."
+    ]
+  },
+  "chaos-bag-count-condition": {
+    "rulings": [
+      "AUTONOMOUS TAG (2026-07-17, TIC ingestion — REVIEW WELCOME): gates/scales on the number of bless/curse in the bag (Favor family, 3 TIC members)."
+    ]
+  },
+  "commit-count-condition": {
+    "rulings": [
+      "AUTONOMOUS TAG (2026-07-17, TIC ingestion — REVIEW WELCOME): gates/scales on committed-card count — the Silas/Amanda skills-matter archetype (3 TIC members)."
+    ]
+  },
+  "cost-free-spend-offering": {
+    "rulings": [
+      "AUTONOMOUS TAG (2026-07-17): systematic extension of the closed spend-cost family for offering tokens (Jacob Morrison)."
+    ]
+  },
+  "chaos-reveal-manual": {
+    "rulings": [
+      "Reveal-and-hope gambles (Hypnotic Gaze, Astral Travel, Recharge, Voice of Ra). This is NOT token control — it was dropped from the Chaos Token Control compound.",
+      "A manual reveal is NOT a skill-test step: do not pair with timing-skill-st3-reveal-chaos-token unless the card ALSO interacts with in-test reveals (Premonition substitutes into real reveal windows and keeps it; the pure gambles were stripped 2026-07-13).",
+      "The card ITSELF asks to reveal (Voice of Ra, Rod of Carnamagos). Adding to a test's reveal and ignoring some (Grotesque Statue, Olive McBride) is chaos-reveal-more. Token Reveal has both (Jacqueline Fine)."
+    ]
+  },
+  "timing-skill-st3-reveal-chaos-token": {
+    "rulings": [
+      "ST.3 of a SKILL TEST ('the investigator performing the skill test reveals one chaos token'). A card that manually reveals tokens outside a test (chaos-reveal-manual gambles) does NOT get this timing tag (ruled 2026-07-13; 7 cards stripped).",
+      "'When you would reveal a chaos token' / 'When a chaos token would be revealed' → timing Before, per the general qualifier convention (swept 2026-09-05: The Codex of Ages, Olive McBride ×2, Premonition 04199, Katarina Sojka).",
+      "\"After a <token> is revealed\" reactions use timing When — the reveal step itself (22 cards); Before is only for \"would reveal\". Jim Culver 90049 aligned 2026-09-26."
+    ]
+  },
+  "skill-commit-nonskill-lv0-two-effective-icons": {
+    "rulings": [
+      "STAT-DERIVED: cardType ∈ {asset,event} AND level === 0 AND max(count of ONE skill's icons) + wild ≥ 2. Two DIFFERENT icons (willpower+combat) do NOT qualify (Taunt, Physical Training were over-tagged by the old icons.length rule). Use rederive-icons-scoped.ts — derive-stat-tags-all.ts still has the old buggy rules."
+    ]
+  },
+  "skill-commit-nonskill-lv0-wild-icon": {
+    "rulings": [
+      "STAT-DERIVED: cardType ∈ {asset,event} AND level === 0 EXACTLY AND icons include wild. A card with UNDEFINED level (Search for the Truth) is NOT level 0."
+    ]
+  },
+  "commit-benefits-performer": {
+    "rulings": [
+      "Core 2026 reprints of Guts/Manual Dexterity/Overpower/Perception (12090–12093) say 'the performing investigator draws 1 card' → deck-draw-investigator + commit-benefits-performer (Support), unlike their Core originals which say 'draw 1 card' (deck-draw-you). A legit twin divergence (2026-09-05 text-drift pass)."
+    ]
+  },
+  "attach-asset": {
+    "rulings": [
+      "The card ATTACHES to something. HOSTING attachments is not attaching — Dayana Esperence receives Spells but attaches nothing (removed; no 'receives-attachment' tag exists, deliberately)."
+    ]
+  },
+  "recursion-*": {
+    "rulings": [
+      "Recursion = playing/retrieving from a non-hand zone (discard, deck, exile). A card played normally from HAND — even on a special trigger like 'when you draw it' (Cryptic Writings) — is not recursion."
+    ]
+  },
+  "testless-clue": {
+    "rulings": [
+      "PAIRS WITH clue-discover-* when the discovery is test-free — the discover tag says where, testless-clue says how. Don't drop one for the other."
+    ]
+  },
+  "cost-discount": {
+    "rulings": [
+      "Discounts OTHER cards (Fence, Chuck Fergus, Ever Vigilant) — the Economy sense. A card reducing only its OWN cost (Extensive Research offsetting its printed 10) is cost-discount-self and NOT economy ('you have been tricked' — ruled 2026-07-17)."
+    ]
+  },
+  "action-take-immediate": {
+    "rulings": [
+      "'Take an action as if it were your turn' / Haste's repeat = an IMMEDIATE out-of-sequence action (Quick Thinking, Swift Reflexes, Haste, The Stars Are Right), distinct from action-additional (a bigger action pool — Leo De Luca). Both are Extra Actions compound members (ruled 2026-07-17).",
+      "A card that has you TAKE an action it names is action-take-immediate with `action`, one tag per action, and never action-bold-*: it has no such ability itself (maintainer ruling 2026-12-04: Eon Chart, Archive of Conduits (4) are out of the Investigate list; same for Grappling Hook, Dirty Fighting, Discipline, the Leading Ladies). Performing the test itself is the ability: Doppelgänger's evasion attempt stays action-bold-evade."
+    ]
+  },
+  "condition-copies": {
+    "rulings": [
+      "Renamed from condition-own-copies (2026-07-17): also covers fetching duplicates of a CHOSEN card (Lucid Dreaming, of:'chosen'). zone = where copies are counted. All members roll into the Copies Matter compound. Myriad itself stays untagged — this tag is for copies-referencing EFFECTS."
+    ]
+  },
+  "enemy-value-remaining-health": {
+    "rulings": [
+      "Damage already ON an enemy / remaining health: finisher gates (Garrote Wire, comparison exact 1) and scaling payoffs (Followed, args omitted). Not enemy-value-health-reduction (which shrinks printed health — Wither(4))."
+    ]
+  },
+  "slot-ignore": {
+    "rulings": [
+      "A card occupies NO slot it normally would (Abigail Foreman's attached Tome). Future member: Trigger Man (TSK). Rolls into Slot Tech with slot-convert/slot-share; it is NOT slot-additional (Abigail grants no slot — mistagged in wave 1, caught by user review)."
+    ]
+  },
+  "play-area-into-play-from-*": {
+    "rulings": [
+      "For cards ENTERING PLAY out-of-band (assets cheated in — Ever Vigilant, Sleight of Hand). EVENTS just PLAY — 'play another Easy Mark at no cost' is play-area-play-ignoring-cost, not into-play (events are never 'put into play'). A self-committing skill's 'put it into play' bookkeeping (Surprising Find) is also NOT this tag (ruled 2026-07-17)."
+    ]
+  },
+  "cost-reaction-spend-resource": {
+    "rulings": [
+      "Default = pool resources. When the resources are USES printed on the card (Gregory Gry's Uses (9 resources)), set source:'card'; pool-or-card costs (Physical Training family, on the cost-free twin) may use source:'either'.",
+      "Evidence (\"resources … as evidence\", \"Uses (N evidence)\") is resources on the card: every evidence spend is cost-*-spend-resource{source:\"card\"} (cost-reaction-spend-evidence retired 2026-09-26; Michael Leigh, Oculus Mortuum). Evidence stays searchable through uses-accumulate / uses-starting-evidence."
+    ]
+  },
+  "timing-after-draw-card": {
+    "rulings": [
+      "Generic 'after you draw a card' reaction windows (Dream-Enhancing Serum's duplicate trigger). NOT for drawing ITSELF (Cryptic Writings = play-from-hand trigger) and NOT encounter draws ('You handle this one!' = encounter-offload)."
+    ]
+  },
+  "location-ignore-effects": {
+    "rulings": [
+      "Ignore your location's effects/keywords during an action (Read the Signs). Future member: Mesmeric Influence (FHV) — per user 2026-07-17."
+    ]
+  },
+  "location-create-connection": {
+    "rulings": [
+      "Creates map connections (Open Gate pairs) — a Mobility compound member (ruled 2026-07-17: Open Gate's main function was untagged)."
+    ]
+  },
+  "testless-damage-*": {
+    "rulings": [
+      "attacking-enemy vs engaged-enemy: when the card responds to an ATTACK and damages that attacker, it is testless-damage-attacking-enemy even if the card also engages the enemy first (Heroic Rescue 03106 — 'resolve its attack against you instead. Then, deal it 1 damage'; also Hypnotic Gaze). engaged-enemy is for damaging an enemy engaged with you OUTSIDE an attack context (Taunt(3) 60130)."
+    ]
+  },
+  "cost-reaction-exhaust-self": {
+    "rulings": [
+      "Includes a DEFERRED/CONDITIONAL self-exhaust written inside the [reaction] effect, not only exhaust-before-the-colon: Recall the Future 04158 exhausts only if its named token is revealed, and still carries this cost tag — the exhaust gates the ability either way."
+    ]
+  },
+  "timing-skill-st8-test-ends": {
+    "rulings": [
+      "'After this test ends' riders get this window with timing:after — even on a SKILL card (Prescient 60419). The 'skill cards use skill-test-condition-*, not timing tags' convention covers success/fail conditions only; an explicit step-boundary reference like 'after this test ends' is still this timing tag."
+    ]
+  },
+  "location-your-*": {
+    "rulings": [
+      "A pure targeting SCOPE, beneficial or harmful: Medical Texts 01535 'if you fail, deal 1 damage to that investigator' carries location-your-investigator for its harmful branch too. Don't drop scope tags because the effect is negative."
+    ]
+  },
+  "buff-cannot-attack-you": {
+    "rulings": [
+      "'Enemies cannot attack YOU' is a BUFF on you, not an enemy debuff (same for buff-cannot-engage-you — moved out of the enemy group for this reason)."
+    ]
+  },
+  "buff-investigator-health": {
+    "rulings": [
+      "Investigator counterpart of buff-asset-* (Five of Pentacles 05039, Hawk-Eye Camera 05154 sanity)."
+    ]
+  },
+  "test-difficulty-reduce": {
+    "rulings": [
+      "Optional action arg scopes the reduction (Fine Clothes = {action:\"parley\"})."
+    ]
+  },
+  "deck-restriction": {
+    "rulings": [
+      "Signature '<Investigator> deck only.' cards — 23 were once missing it; the scaffold/lint should catch the 'deck only' line."
+    ]
+  },
+  "defeat-self": {
+    "rulings": [
+      "The card defeats YOUR OWN investigator as an effect/cost ('I'll see you in hell!', Ghastly Revelation)."
+    ]
+  },
+  "limit-in-play": {
+    "rulings": [
+      "'Limit 1 [[Mask]] per investigator' gets limit-in-play{trait:'Mask',count:1} on every Mask (2026-09-05 — Fox Mask had it, the other five FHV Masks did not).",
+      "'Limit 1 [[Footwear]] per investigator' is limit-in-play{trait:'Footwear',count:1} exactly like the Masks (Track Shoes, Hiking Boots added 2026-09-05). 'Limit 1 [[Covenant]] per deck' is a deckbuilding limit and stays untagged."
+    ]
+  },
+  "control-your-card": {
+    "rulings": [
+      "Targets an asset/investigator YOU CONTROL as scope (Moonlight Ritual)."
+    ]
+  },
+  "phase-skip": {
+    "rulings": [
+      "Phase-manipulation EFFECTS (skip/repeat a phase) — Gold Pocket Watch. Future members: Deliverance, Ultimate Sacrifice. Distinct from timing-phase-* which are timing POINTS."
+    ]
+  },
+  "campaign-deck-swap-between-games": {
+    "rulings": [
+      "Between-scenario deckbuilding swaps (Adaptable). Covers every between-scenarios deckbuilding benefit: swaps (Adaptable), cheaper upgrades / purchases (Arcane Research, Down the Rabbit Hole, Déjà Vu, Shrewd Analysis, Pelt Shipment, Green Man Medallion) and upgrade-sheet checkboxes (The Raven Quill, Refine). Earning XP or removing trauma is not a deckbuilding benefit and is untagged."
+    ]
+  },
+  "enemy-value-health-reduction": {
+    "rulings": [
+      "Reduces an enemy's printed health (Wither(4) 05321)."
+    ]
+  },
+  "gain-resource-*": {
+    "rulings": [
+      "Variable amounts use value:\"dynamic\" (the old dynamic?:boolean flag is retired). Conditional-upgrade gains tag both values (Cryptic Writings 3 AND 4)."
+    ]
+  },
+  "cost-action-multiple": {
+    "rulings": [
+      "Player abilities that cost two or more actions or take extra actions for more effect (Sledgehammer, Chicago Typewriter, Microscope, Grappling Hook). The '[action][action]: discard this' way out of a weakness is not a member — weaknesses are untagged."
+    ]
+  },
+  "condition-resource": {
+    "rulings": [
+      "Compound note: Big Money membership is where-filtered to {comparison:\"min\"} — a 'max 0' (empty pool) condition is the OPPOSITE of big (Madame Labranche lesson; same for condition-hand-size / Big Hand)."
+    ]
+  },
+  "doom-move": {
+    "rulings": [
+      "AUTONOMOUS TAG (2026-09-05, coverage/retro pass — REVIEW WELCOME): resolves the OPEN 'doom relocation' cluster flagged in the TSK ingestion. Members: Amina Zidane 09011 (card → card at your location, elder sign), Sin-Eater 09094 (asset → itself). Handcuffs 09035 stays doom-remove only ('remove all doom' + 'doom cannot be placed' is removal + prevention, not relocation)."
+    ]
+  },
+  "test-difficulty-increase": {
+    "rulings": [
+      "AUTONOMOUS TAG (2026-09-05 — REVIEW WELCOME): the deferred 'Drawing Thin difficulty increase' one-off grew past one member at 1851 cards (Drawing Thin 05159, Quick Learner 60530, Fake Credentials 10066/10082, Interrogate, Persuasion, Double or Nothing, Whispers of Doom). Only for text that RAISES a test's difficulty; 'the difficulty of this test is equal to X' (Deciphered Reality, Unearth the Ancients) is a dynamic difficulty, not an increase — untagged."
+    ]
+  },
+  "test-difficulty-condition": {
+    "rulings": [
+      "AUTONOMOUS TAG (2026-09-05 — REVIEW WELCOME): gates on the test's difficulty itself — Rise to the Occasion 02192/51010 and Signum Crucis 07197 ('difficulty higher than your base skill'), Exploit Weakness 09105 / Shed a Light 09108 ('difficulty is currently 0'). No value: a condition, not a change."
+    ]
+  },
+  "timing-after-seal-cancel-ignore-token": {
+    "rulings": [
+      "AUTONOMOUS TAG (2026-09-05 — REVIEW WELCOME): resolves the OPEN 'TDC seal/cancel/ignore-token trigger' cluster — Agatha Crane 11007/11008 ('if you sealed, canceled, or ignored 1 or more chaos tokens this round') and Oculus Mortuum 11038 ('After you seal, cancel, or ignore a chaos token'). A payoff window; the control effects themselves stay on chaos-seal-* / cancel-chaos / chaos-ignore-*.",
+      "`seal: true` when sealing is one of the ways (Oculus Mortuum, Agatha Crane), which makes them Seal cards. The Seal compound follows ArkhamDB's `se` tag, cards with \"seal\" (maintainer ruling 2026-12-04): Hallow, which spends sealed tokens, and Oculus Mortuum are in."
+    ],
+    "notMembers": [
+      {
+        "card": "Diana Stanley (05004)",
+        "reason": "her trigger is ANY cancelled / ignored card or game effect, not a chaos token"
+      }
+    ]
+  },
+  "trait-support-talent": {
+    "rulings": [
+      "Added 2026-09-05 for parallel Jenny Barnes 90084 (plays a Talent asset at a discount each turn, cashes Talents in for resources) — the Talent member of the trait-support family."
+    ]
+  },
+  "cost-reaction-spend-ammo": {
+    "rulings": [
+      "Added 2026-09-05: ammo spent inside a [reaction]/[fast] ability (Service Revolver 60158, the follow-up shots on Thompson Submachine Gun 60182 / Isabelle's Twin .45s 12014). cost-action-spend-ammo is ONLY for the [action] icon — the 2026-07-03 ammo/charge split applies per icon family. Luger P08 11050's [fast] ammo spend is left untagged (no cost-free-spend-ammo yet)."
+    ]
+  },
+  "play-area-play-from-other-zone": {
+    "rulings": [
+      "zone 'deck' (added 2026-09-05) = search your deck (any depth) and PLAY the found card paying/discounting its cost: 'For my next trick…' 12011, Prepared for the Worst 09036, Dirty Deeds 10080, Eldritch Brand 11080, Calling in Favors 03158, parallel Monterey Jack 90062. 'top-deck' stays for Norman Withers / Joe Diamond (the literal top card)."
+    ]
+  },
+  "doom-add": {
+    "rulings": [
+      "target (added 2026-09-05): 'own-card' = doom placed on an asset/investigator you control (Arcane Initiate, Marie's elder sign, Amina's enters-play doom, Ghastly Possession); 'agenda' = doom on the current agenda (Fickle Fortune's heal-for-doom choice); 'enemy' = doom on an enemy (Whispers of Doom, String of Curses). All three targets join Doom Adding (maintainer ruling 2026-09-26: they all put doom into play; the own-card-only filter existed to keep weakness doom out, and weaknesses are untagged). cost-add-doom-self stays the COST-side sibling."
+    ]
+  },
+  "hand-size-max-decrease": {
+    "rulings": [
+      "Added 2026-09-05: a hand-size REDUCTION (Patrice Hathaway 3, Pelt Shipment 3, George Barnaby) with a positive value, so Big Hand no longer lists drawbacks. hand-size-max-increase values are now always positive."
+    ]
+  },
+  "damage-redirect-attack": {
+    "rulings": [
+      "Split 2026-09-05: damage-redirect-attack = an ENEMY's attack damage lands on another enemy instead of you (Aquinnah ×3) → Attack Mitigation + Efficient Damage. Your OWN attack's damage moved to a different enemy (Oops! ×3, .45 Thompson (5)) is damage-redirect-own-attack → Efficient Damage only."
+    ]
+  },
+  "skill-test-condition-successful": {
+    "rulings": [
+      "A success rider on the card's OWN bold Fight / Evade uses skill-test-condition-successful-during-an-attack / -during-an-evade; the plain tag is for every other test (investigate, parley, a generic test, or a boost that applies to fights AND investigations like Ice Pick). Never both variants on one clause (2026-09-05 adversarial review: Bind Monster, Stealth ×2, Handcuffs ×2, Ethereal Form ×2, Bolas, Quick Getaway, Transmogrify → evade variant; Tennessee Sour Mash, Enchanted Blade (3), Cyclopean Hammer → attack variant; the redundant plain tag was dropped from Blinding Light ×2 and Fire Extinguisher)."
+    ]
+  },
+  "discard-from-play-self": {
+    "rulings": [
+      "NOT applied when the only self-discard is the cost of a triggered ability — cost-*-discard-self already carries it (Police Badge, St. Hubert's Key, The Codex of Ages, Relentless, Disc of Itzamna, Mysterious Raven trimmed 2026-09-05). Keep it when a SEPARATE clause discards the card (Delay the Inevitable's Forced upkeep tax, Backpack's 'if there are no cards attached, discard it')."
+    ]
+  },
+  "duration-until-end-round": {
+    "rulings": [
+      "A Forced 'at the end of the round: Discard X' is timing-phase-upkeep-ends{at/if} + discard-from-play-self, not a duration (Colt Vest Pocket, Intrepid, Lure L1 convention; Lure L2's duration tag trimmed 2026-09-05)."
+    ]
+  },
+  "location-your-investigator": {
+    "rulings": [
+      "'during a skill test at your location' / 'a chaos token revealed at your location' triggers carry the scope even when the card is a Fast event (swept 2026-09-05: Darrell Simmons, Book of Living Myths, Ofuda, Miracle Wish, Seal of the Elders, Keeper of the Key, Dawn Star).",
+      "An \"any investigator (at any location)\" scope also carries this tag — it includes your location, and the tag is how teammate-help cards are browsed (2026-09-26: Ward of Protection (2), Psychic Sensitivity, Money Talks (2), Sacred Covenant, Ravenous Myconid, \"Let me handle this!\")."
+    ]
+  },
+  "location-your-enemy": {
+    "rulings": [
+      "'Deal N damage to an enemy at your location' always pairs testless-damage-your-location with location-your-enemy (swept 2026-09-05: Coup de Grâce, Blood-Rite, Dr. Charles West III, Quick Shot)."
+    ]
+  },
+  "location-clue-zero": {
+    "rulings": [
+      "'After the last clue is discovered at/from your location' pairs timing-after-discover-clue with location-clue-zero (swept 2026-09-05: Hawk-Eye Folding Camera, Hiking Boots, Dowsing Rod (4), Misdirection, Lost Arcana, Monterey Jack)."
+    ]
+  },
+  "enemy-elite-reducedeffect": {
+    "rulings": [
+      "'+1 damage (+2 damage instead if the enemy is non-[[Elite]])' (Spectral Razor ×2) and 'up to 2 damage instead if the chosen enemy is non-[[Elite]]' (Drain Essence) are reducedeffect: the effect still works on an Elite, just less. noneliteonly is only for effects that do NOTHING against an Elite (Monster Slayer, Ofuda)."
+    ]
+  },
+  "cost-action-exhaust-self": {
+    "rulings": [
+      "A DEFERRED/OPTIONAL self-exhaust written inside an [action] ability's effect ('If you succeed, you may exhaust X to …') still gates the rider and carries the tag, like the reaction ruling: Trusty Bullwhip ×2, Butterfly Swords (2), Prismatic Spectacles, Dowsing Rod (0), Machete 12020 added 2026-09-06 (Sledgehammer, Katana, Blessed Blade precedent)."
+    ]
+  },
+  "skill-value-fail-by-dynamic": {
+    "rulings": [
+      "A punishment that scales per point failed by stays UNTAGGED — the fail-forward archetype must hold only player payoffs."
+    ]
+  },
+  "clue-additional-*": {
+    "rulings": [
+      "Clues gained as part of a SUCCESSFUL INVESTIGATION's result are clue-additional-* (this-location = more clues here; other-location = clues elsewhere, instead:true when they replace the normal clue). clue-discover-* is a standalone discovery effect (testless, or after a non-investigate test like Eavesdrop / Interrogate). Seeking Answers ×3, Divination ×2, Professor William Webb ×2, Damning Testimony and Second Sight (5) moved off clue-discover-* 2026-09-26 — it put investigate riders into Clue Tech. Deciphered Reality's old clue-additional-revealed-locations became clue-additional-other-location."
+    ]
+  },
+  "chaos-ignore-modifier": {
+    "rulings": [
+      "\"Treat the modifier as 0\" IS ignoring the modifier (Accursed, Jim Culver 02004, Snipe moved here from chaos-modifier{treatAs:0}, 2026-09-26). chaos-modifier is only for changing a modifier to something else."
+    ]
+  },
+  "chaos-seal-token-any": {
+    "rulings": [
+      "A token of your CHOICE searched out of the bag. A random token (both Premonitions) is chaos-seal-revealed."
+    ]
+  },
+  "chaos-reveal-token-*": {
+    "rulings": [
+      "A card keyed to ANY symbol token (\"a chaos token with a symbol\") carries the six scenario / fixed symbol tags but NOT chaos-reveal-token-bless/-curse — those two mark cards that care about Bless/Curse specifically and feed Bless Curse Bag (Butterfly Effect, Ethereal Form, Read the Signs, Spectral Razor 10102, Eldritch Whispers, Mask of Silenus, Augur of Elokoss, Scrape By trimmed 2026-09-26)."
+    ]
+  },
+  "skill-value-succeed-by-dynamic": {
+    "rulings": [
+      "\"For each point you succeed by\" on the Shotgun family is this tag (test-succeed-by merged in 2026-09-26). Their friendly-fire \"for each point you fail by\" is recorded by damage-instead-fail-range only — it is a drawback, never skill-value-fail-by-*."
+    ]
+  },
+  "timing-skill-st5-determine-skill-value": {
+    "rulings": [
+      "Ordinary \"[fast]/[free]: +N skill value for this test\" boosts are used in the player window after commits, not at ST.5 — they carry stats-mod-boost-in-test-* only (Yaotl, Cornered, Girish Kadakia, Police Dog trimmed 2026-09-26). Kept as a systematic ST slot."
+    ]
+  },
+  "enemy-mitigation-defeat": {
+    "rulings": [
+      "Defeating an enemy outright on a successful ATTACK is still this tag (Monster Slayer; enemy-defeat-on-attack-success merged in 2026-09-26)."
+    ]
+  },
+  "hand-size-dependent": {
+    "rulings": [
+      "comparison \"min\" = more cards in hand is better; \"max\" = more cards is worse (Last Chance, Feed the Mind's excess horror). Only \"min\" is Big Hand."
+    ]
+  },
+  "discard-pile-to-deck": {
+    "rulings": [
+      "Also a card USED from the discard pile that then goes back into the deck (Isabelle Barnes, Persistence, Winging It, Improvised Weapon, Wendy's Amulet); bottom:true when it goes under the deck instead of shuffled in (Copycat, Gift of Nodens, Joe Diamond — discard-pile-to-bottom-deck merged in 2026-09-26)."
+    ]
+  },
+  "duration-next": {
+    "rulings": [
+      "One tag for every \"next X\" one-shot; window = the turn / phase / round it must happen in (duration-next-skill-test-this-turn/-this-phase merged in 2026-09-26). A \"next skill test this round\" buff is duration-next{window:\"round\"}, not duration-until-end-round (Experimental Psychology)."
+    ]
+  },
+  "enemy-target-attacking": {
+    "rulings": [
+      "Counterattacks — an attack of yours that targets the enemy that attacked you. With testless-damage-attacking-enemy it forms Thorns; a bare \"after an enemy attacks you\" trigger with another payoff is not thorns."
+    ]
+  },
+  "doom-prevent-advance": {
+    "rulings": [
+      "Any stall: the agenda cannot advance, doom on a card does not count toward the threshold (Elle Rubash), or doom cannot be placed / is cancelled as placed (Handcuffs, Fortune or Fate, Tidal Memento — Fortune or Fate also keeps doom-remove (it cancels doom already placed); Tidal Memento only prevents placement, so no doom-remove (2026-09-26))."
+    ]
+  },
+  "cost-damage-self": {
+    "rulings": [],
+    "notMembers": [
+      {
+        "card": "Blood Curse (60467)",
+        "reason": "\"If this skill test is successful, take 1 direct damage\" is a conditional drawback, not a price you choose to pay",
+        "instead": "damage-to-investigator"
+      }
+    ]
+  },
+  "cost-horror-self": {
+    "rulings": [],
+    "notMembers": [
+      {
+        "card": "Scrying (01690/03236)",
+        "reason": "\"If a Terror or Omen card is among the looked-at cards, take 1 horror\" is a conditional drawback, not a cost (removed 2026-09-26; also Feed the Mind's excess-hand horror)"
+      }
+    ]
+  },
+  "enemy-exhaust": {
+    "rulings": [],
+    "notMembers": [
+      {
+        "card": "\"Where's the party?\" (11053)",
+        "reason": "spawns an enemy exhausted — it adds an enemy, it does not debuff one (removed 2026-09-26)"
+      }
+    ]
+  },
+  "cost-free-spend-secret": {
+    "rulings": [
+      "Converting a card's uses into resources counts as spending them — Forbidden Knowledge and Ariadne's Twine keep cost-free-spend-secret (players replacing them look among the secret spenders)."
+    ]
+  },
+  "doom-check": {
+    "rulings": [
+      "Also a trigger on doom being PLACED on your cards (Blood of Thoth, Cat Mask) — the doom-matters payoff side."
+    ]
+  },
+  "gain-fast-other": {
+    "rulings": [
+      "Widened 2026-09-26 from \"gains fast\" to any play of ANOTHER card without spending an action: through a fast ability (Joey \"The Rat\" Vigil, Farsight, Custom Grip, Dexter Drake 07004), a reaction (Dexter Drake 12010, Marion Tavares), or a Fast event (Leading Lady ×5)."
+    ]
+  },
+  "auto-evade": {
+    "rulings": [
+      "auto-evade = the text says \"automatically evade\" (a whole effect, or a rider after a successful test of any kind). testless-evade = an enemy evaded with no evasion attempt against IT. A card evading the enemy it just tested (Cheap Shot) is auto-evade only; one evading a different, untested enemy (Breaking and Entering, Silas's Net, Survival Instinct) also carries testless-evade."
+    ]
+  },
+  "timing-when-leaves-play": {
+    "rulings": [
+      "Bonded plumbing — \"when X leaves play, set the bonded cards aside, out of play\" — is not this window (general bonded ruling; Hallowed Mirror, Occult Lexicon, Miss Doyle, Nightmare Bauble stripped 2026-09-26)."
+    ]
+  },
+  "chaos-predict": {
+    "rulings": [
+      "Also: committing AFTER the reveal (Timely Intervention) and a sealed token you know will resolve next (Premonition ×2)."
+    ]
+  },
+  "skill-test-condition-fail": {
+    "rulings": [
+      "penalty: true when the failure branch is bad for you (Medical Texts, Grift) or only undoes the card's own gain (Out the Door). Without it failing has an upside and joins Fail Forward: the card, its ammo or its committed cards come back (Stall for Time, .18 Derringer, On the Brink), or something is gained (Take Heart)."
+    ]
+  },
+  "timing-after-fail-skill-test": {
+    "rulings": [
+      "penalty: true for a forced drawback (Marcus Sengstacke)."
+    ]
+  },
+  "skill-value-margin-adjust": {
+    "rulings": [
+      "on: the RESULT it works on. Granny Orne = fail; Steady-Handed, Inquisitive, Extravagant Ring and Lab Coat (it leaves a success by 0) = success; Artistic Inspiration = any. Precision and Succeed By leave out 'fail', Fail By leaves out 'success', Fail Forward takes 'fail' only."
+    ]
+  },
+  "doom-remove": {
+    "rulings": [
+      "from: whose doom. Only own-card is Doom Play (the owner's hand list left out Handcuffs, Vamp, Burn After Reading, Hallow, Fickle Fortune and Fortune or Fate). Moonlight Ritual (2) 'a card at your location' is own-card: that is what it is for."
+    ]
+  },
+  "cancel-damage": {
+    "rulings": [
+      "ignore: true when the text IGNORES the effect instead of cancelling it (Deny Existence), or just doesn't resolve it (All In's weaknesses). Cancel Effect leaves those out, Ignore Effect takes the ignored ones; the wider Cancel compound has both."
+    ]
+  },
+  "cancel-own-effect": {
+    "rulings": [
+      "Eldritch Inspiration cancels an effect of YOUR card that a token would trigger; the token itself still counts, so it is not cancel-chaos."
+    ]
+  },
+  "chaos-ignore-effect": {
+    "rulings": [
+      "replaced: true when the text doesn't ignore the token but treats it as something else (Snipe, The Black Cat, Jim Culver, Accursed) or doesn't resolve it (Ancient Covenant). Ignore Chaos Token needs the word.",
+      "'Reveal tokens until a symbol, resolve it and ignore the rest' (Katarina Sojka, Sacrificial Doll) is this tag; choosing which to resolve is chaos-resolve-choose."
+    ]
+  },
+  "deck-look-take": {
+    "rulings": [
+      "2026-12-04: Scroll of Secrets and Friends in Low Places LOOK AT cards and take some. They lost deck-search-* (the text never searches, so Mandy Thompson doesn't work on them) and carry deck-look-take, which keeps them in Search."
+    ]
+  },
+  "deck-reveal-encounter": {
+    "rulings": [
+      "REVEALING the encounter deck (Antediluvian Hymn, Scroll of the Pharaohs, Nature of the Beast, Eye of Ghatanothoa) is not looking at it: Gloria Goldberg works on 'look at' only, deck-look-encounter."
+    ]
+  },
+  "deck-draw-attached": {
+    "rulings": [
+      "Drawing cards set aside under or attached to a card is no draw from a deck, so it is not in Draw (Harvey Walters)."
+    ]
+  },
+  "damage-plus": {
+    "rulings": [
+      "attack: 'any' when it adds to an attack that is not the card's own (Vicious Blow, Marksmanship, Enchant Weapon, Hunter's Mark). Only these join Non-Fight Damage."
+    ]
+  },
+  "campaign-upgrade-discount": {
+    "rulings": [
+      "2026-12-04: campaign-deck-swap-between-games was split. Swapping = deck-swap (Adaptable); cheaper upgrades = upgrade-discount; cheaper purchases = purchase-discount; a free checkbox = upgrade-sheet; experience itself = campaign-experience. Experience is the compound of them with victory-display-self."
+    ]
+  },
+  "dream-flip-asset": {
+    "rulings": [
+      "Power of the Dreamlands (2026-12-04): flipping YOUR asset facedown with dreams as a fail branch is a penalty (Explorer's Sextant, Lash of Ulthar), though Staff of Atal makes it pay."
+    ]
+  }
+}

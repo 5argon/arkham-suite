@@ -1,4 +1,3 @@
-import { BasicAction, type TestingBasicAction } from '../game/basic-action.js';
 import type { ClassSlots } from '../game/card-class.js';
 import { CardType, WeaknessType } from '../game/card-type.js';
 import type { EncounterSet } from '../game/encounter-set.js';
@@ -86,10 +85,6 @@ export interface Card {
   permanent: boolean;
   position: number;
   quantity: number;
-  /**
-   * The bold actions its abilities are, undefined when it has none.
-   */
-  actions?: TestingBasicAction[];
   researched?: boolean;
   starting?: boolean;
   restrictions?: { investigator: Card[]; investigatorCardCodes: CardCode[]; trait: string[] };
@@ -118,23 +113,6 @@ export interface Card {
   chained?: number;
 }
 
-/**
- * "<b>Fight.</b>", or "<b>Fight</b> ([combat])" since Chapter 2. Text about an action ("when you
- * perform a <b>Fight</b> action") is not one.
- */
-const actionPatterns: [TestingBasicAction, RegExp][] = [
-  [BasicAction.Fight, /<b>[^<]*\bFight\.[^<]*<\/b>|<b>Fight<\/b>\s*[(.]/],
-  [BasicAction.Evade, /<b>[^<]*\bEvade\.[^<]*<\/b>|<b>Evade<\/b>\s*[(.]/],
-  [BasicAction.Investigate, /<b>[^<]*\bInvestigate\.[^<]*<\/b>|<b>Investigate<\/b>\s*[(.]/],
-  [BasicAction.Parley, /<b>[^<]*\bParley\.[^<]*<\/b>|<b>Parley<\/b>\s*[(.]/],
-];
-
-function parseActions(text: string | undefined): TestingBasicAction[] | undefined {
-  if (!text) return undefined;
-  const found = actionPatterns.filter(([, pattern]) => pattern.test(text)).map(([action]) => action);
-  return found.length ? found : undefined;
-}
-
 export interface CustomizationOption {
   xp: number;
   textChange: 'replace' | 'insert' | 'append';
@@ -142,6 +120,12 @@ export interface CustomizationOption {
   position?: number;
   quantity?: number;
   tags?: string[];
+  /** Every trait of the card with the upgrade. */
+  traits?: string[];
+  /** Health the upgrade adds. */
+  health?: number;
+  /** Sanity the upgrade adds. */
+  sanity?: number;
   text?: CustomizationText;
 }
 
@@ -338,6 +322,12 @@ export function ahdbCardToCard(ahdbCard: AhdbCard): Card {
           position: option.position,
           quantity: option.quantity,
           tags: option.tags?.split('.').filter((tag) => tag !== ''),
+          traits: option.real_traits
+            ?.split('.')
+            .map((trait) => trait.trim())
+            .filter((trait) => trait !== ''),
+          health: option.health,
+          sanity: option.sanity,
           text: text,
         };
       }),
@@ -372,7 +362,6 @@ export function ahdbCardToCard(ahdbCard: AhdbCard): Card {
       illustrator: ahdbCard.illustrator,
       unique: ahdbCard.is_unique,
       myriad: ahdbCard.myriad,
-      actions: parseActions(ahdbCard.text),
       researched: ahdbCard.text?.includes('Researched.') ? true : undefined,
       starting: ahdbCard.text?.includes('Starting.') ? true : undefined,
       restrictions: restrictions,

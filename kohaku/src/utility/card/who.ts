@@ -1,6 +1,10 @@
 import { Card, CardClass, DeckOption, DecodedMeta } from '../../type/index.js';
 import * as cardClass from '../cardClass/index.js';
-import { resolveCustomizableLevel } from './customizable.js';
+import {
+  resolveCustomizableLevel,
+  resolveCustomizableTags,
+  resolveCustomizableTraits,
+} from './customizable.js';
 
 export function canUse(investigator: Card, withThisMeta: DecodedMeta, canUseCard: Card): boolean {
   if (investigator.deckOptions === undefined) {
@@ -62,7 +66,7 @@ export function doesCardQualifiedDeckOption(
 
   if (opt.trait !== undefined) {
     const optTraits = opt.trait;
-    const smallTraits = card.traits?.map((x) => {
+    const smallTraits = resolveCustomizableTraits(card, withThisMeta)?.map((x) => {
       return x.toLowerCase();
     });
     if (smallTraits === undefined) {
@@ -133,10 +137,11 @@ export function doesCardQualifiedDeckOption(
 
   if (opt.tag !== undefined) {
     const optTag = opt.tag;
-    if (card.tags === undefined) {
+    const tags = resolveCustomizableTags(card, withThisMeta);
+    if (tags === undefined) {
       return 'next';
     }
-    const tagQualify = card.tags.find((x) => {
+    const tagQualify = tags.find((x) => {
       return optTag.includes(x);
     });
     if (!tagQualify) {

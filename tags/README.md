@@ -6,19 +6,36 @@ This is similar to "heal damage" and "heal horror" already in use in arkhamdb ca
 
 ## Compound Tags
 
-One compound tag is a predetermined collection of tags. One tag can participate in multiple compound tags. This system allows tagging only the most specific case available and don't have to think about any broader ones, they joins the broader group automatically.
+One compound tag is a predetermined collection of tags. One tag can participate in multiple compound tags. This system allows tagging only the most specific case available and don't have to think about any broader ones, they joins the broader group automatically. A member can ask for arguments (`where`) or leave some out (`unless`): "Fail forward" takes `skill-test-condition-fail` unless it is a penalty.
 
 For example, a card that trigger things on a certain symbols, and a card that seal symbol tokens, are both considered related to a compound tag of cards "playing" with symbols.
 
 ## Example Usages
 
-Cards were overlapping between decks to play with one collection. Each overlapping cards contains a number of tags. For each tag, we can search for all other cards in the game with the same tag but possibly different arguments, as potentially good enough replacement of that card. We can then further filter by investigator access but it is not the task of this package.
+Cards were overlapping between decks to play with one collection. Each overlapping cards contains a number of tags. Weaknesses (signature, bonded and basic) are left untagged: nobody picks one for what it does, so they carry `subtype` and an empty `tags` list. For each tag, we can search for all other cards in the game with the same tag but possibly different arguments, as potentially good enough replacement of that card. We can then further filter by investigator access but it is not the task of this package.
 
 Additionally for each tag, search all compound tags that use it. For each compound tag found, all its tags could also be used to search for more cards that are broadly matching.
 
 ## Format
 
-The tags are to be distributed in JSON format. But the design came from TypeScript type definitions so it is harder to make mistakes.
+The **TypeScript objects are the source of truth** — the design lives in the type definitions so it is hard to make mistakes (a wrong `type` or a missing argument fails to compile).
+
+### The JSON consumers ship
+
+A consumer uses the tags the way it uses the card database: as plain JSON it ships with itself, with none of this package's code. `yarn release` builds, lints, checks the acceptance lists and compiles `json/release/`, which is committed:
+
+- `card-tags.json` — `{ cards, upgrades }`. `cards` is card code → its tag ids, for every printing: `{"01031":["c-deck-search","cost-action-exhaust-self",…],…}`. The list has the tags written by hand, the ones read off the text (`ability-action`, `keyword-fast`, … see `src/derived.ts`) and the compounds they add up to (`c-*`). A consumer asks whether a card has an id and needs neither the card's text nor the tag definitions. A customizable card has the ids of all its upgrades as well: Grizzled is a difficulty reduction card, through Nemesis. `upgrades` says which upgrade brings what, for asking who may take the card for it: `{"09101":[{"option":3,"name":"Nemesis","boxes":3,"level":2,"tags":["c-difficulty-reduction",…]},…]}`. `option` is the index in ArkhamDB's `customization_options`, `level` is the one those boxes make the card, and `tags` are the ids the printed card lacks. Zoey Samaras takes survivor cards at level 0 only, so Nemesis is out of her reach and Grizzled reduces no difficulty for her.
+- `tags.json` — what the ids mean, for showing or searching them: every group, tag and compound with its English name and description, a tag's group, and a compound's members.
+
+It also copies `card-tags.json` into arkham.life's `src/lib/data`, beside its `cards.json`. After tagging new cards, `yarn release` is all it takes for a consumer's lists to include them. `yarn check-release` fails when a committed file is out of date.
+
+`yarn build` also writes `json/export/` (not committed): `cards.json` has every card with its tags **and their arguments**, plus `compound-tags.json` and a `tags.json` vocabulary. `hydrate()` and `createRepository()` from the package turn that `cards.json` into typed, queryable cards, which is what the Tag Browser does.
+
+### Acceptance lists
+
+`reference/acceptance.json` holds lists of cards judged by hand, or by the card text, before tags replaced them in arkham.life (doom play, what cancels a chaos token, what searches a deck…). `yarn acceptance` checks that a tag or compound brings up exactly those among the cards judged then; newer cards are free to join. It is the test that the tags say what a consumer takes them to say: when it fails, fix the tag first, and change a list only when its judgement was wrong.
+
+> Note: `json/input/<pack>.json` holds the raw card rows (code, name, text, stats) each pack was scaffolded from, and `json/untagged/<pack>.json` is the tagging worklist — regenerated from the typed pack files by `yarn sync-worklists`, so it mirrors `src/tagged-cards/<pack>.ts` rather than the other way round. The authoritative card text comes from `@5argon/arkham-kohaku`.
 
 What's inside `src/tags` folder follows very rigid pattern.
 
@@ -36,15 +53,17 @@ If there is only to be one kind of tag inside the file, the `[Something]` can be
 After adding or modifying tags in the `src/tags/` folder structure, you MUST regenerate the union files to ensure TypeScript can properly type-check your tags. Run:
 
 ```bash
-bun run sync-unions
+yarn sync-unions
 ```
 
 This will automatically:
 1. Scan all `.ts` files in `src/tags/` subdirectories
 2. Extract all `export enum TagType*` declarations
-3. Extract all `export interface Tag*` declarations (excluding those ending with "Base")
+3. Extract all `export interface Tag*` declarations (base interfaces are not exported)
 4. Regenerate `src/tag-type-union.ts` with all enum types
 5. Regenerate `src/tag-interface-union.ts` with all tag interfaces
+6. Regenerate `src/tag-category-map.ts` (maps each tag `type` value to its category folder)
+7. Regenerate the top-level `src/tags/index.ts` barrel
 
 The script follows the established conventions:
 - Only scans first-level subdirectories in `src/tags/`
@@ -53,6 +72,16 @@ The script follows the established conventions:
 - Sorts all types and interfaces alphabetically
 
 **Important**: Do NOT manually edit `tag-type-union.ts` or `tag-interface-union.ts` - they are auto-generated. If the generated files are out of sync, the `Tag` type will show as `any` and TypeScript will not catch errors.
+
+## Maintenance Tools
+
+All read the built package (`yarn build` first). `yarn lint-tags` (convention checks, dead compound
+members, missing descriptions, compound ratchet), `yarn digest` (full taxonomy digest + compact
+`_tag-glossary.md` for agents), `yarn precedent <code>` (most similar tagged cards), `yarn roster
+<tag>` (every member of a tag or compound), `yarn corpus` (one-card-per-line TSV), `yarn suggest`
+(tags a card's look-alikes carry but it lacks), `yarn apply-ops <ops.json>` (bulk card edits from
+plain tag objects), `yarn import-cards` (what has no tags yet, and the input for a new pack), `yarn acceptance` (the lists consumers rely on), `yarn release` (all the checks, then
+the JSON consumers ship). Details in `.claude/skills/tag-cards/SKILL.md`.
 
 ## Tagging Mechanism
 
@@ -64,7 +93,7 @@ You can use go to reference on any of the `TagType___` type to jump to the file 
 
 It is recommended to tag in the order that appears in the text, so we can see easier what's missing.
 
-After we tags all cards in TypeScript, I hope to convert them to JSON later to become real source of truth.
+Each pack/cycle is one file under `src/tagged-cards/<pack>.ts` (mirroring `rcore.ts`: explicit `TagType*` imports, `const taggedCards: TaggedCard[] = [...]`, `export default taggedCards`). Register every pack in `src/tagged-cards/index.ts` (one import + one spread) so it joins the aggregated `allTaggedCards`. Consumers hydrate the exported `json/export/cards.json` and query it through `createRepository()` (`src/repository.ts`: `listUsedTagTypes`, `cardsByTagType`, `cardsByCompoundTag`, `tagsOfCard`, …); `src/query.ts` holds the pure compound-definition helpers.
 
 ## Tagging Fundamentals
 

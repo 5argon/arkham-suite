@@ -1,0 +1,4640 @@
+{
+ "groups": {
+  "ability": {
+   "name": "Ability",
+   "description": "Which kinds of ability the card has — action, fast, reaction or forced."
+  },
+  "action": {
+   "name": "Action",
+   "description": "Taking, gaining, or losing actions — extra actions, immediate actions, and cards whose ability performs a fight, evade, investigate, move, parley, or engage."
+  },
+  "aoo": {
+   "name": "Attack of Opportunity",
+   "description": "Attacks of opportunity — actions and plays that avoid provoking them."
+  },
+  "attach": {
+   "name": "Attach",
+   "description": "Cards that attach to an asset, enemy, investigator, or location."
+  },
+  "auto": {
+   "name": "Auto",
+   "description": "Automatic results with no skill test — automatically succeed, or automatically evade."
+  },
+  "bonded": {
+   "name": "Bonded",
+   "description": "Bonded cards — set aside outside your deck and brought in by their partner card."
+  },
+  "buff": {
+   "name": "Buff",
+   "description": "Lasting benefits on you or your assets — enemies cannot attack or engage you, or extra health and sanity."
+  },
+  "campaign": {
+   "name": "Campaign",
+   "description": "Benefits between scenarios — improving your deck for less experience."
+  },
+  "cancel": {
+   "name": "Cancel",
+   "description": "Cancelling things before they happen — attacks, damage, horror, treacheries, chaos tokens, and more."
+  },
+  "chaos": {
+   "name": "Chaos",
+   "description": "The chaos bag — revealing, ignoring, changing, sealing, predicting, and adding or removing tokens."
+  },
+  "clue": {
+   "name": "Clue",
+   "description": "Clues — discovering them (extra, or at other locations) and placing them."
+  },
+  "commit": {
+   "name": "Commit",
+   "description": "Committing cards to skill tests — to other investigators, from outside your hand, and limits on committing."
+  },
+  "condition": {
+   "name": "Condition",
+   "description": "Effects that only work, or scale, at a threshold — resources, sanity, cards in hand, clues, or copies."
+  },
+  "control": {
+   "name": "Control",
+   "description": "Who controls a card — targeting your own cards, or giving an asset to another investigator."
+  },
+  "cost": {
+   "name": "Cost",
+   "description": "What an ability costs — exhausting, discarding, spending uses or resources, taking damage or horror — and discounts."
+  },
+  "customizable": {
+   "name": "Customizable",
+   "description": "Customizable cards with an upgrade sheet."
+  },
+  "damage": {
+   "name": "Damage",
+   "description": "Dealing damage — extra damage, spreading it, redirecting it, or dealing it to investigators."
+  },
+  "deck": {
+   "name": "Deck",
+   "description": "Decks — drawing, searching, looking at the top, discarding from them, and shuffling."
+  },
+  "defeat": {
+   "name": "Defeat",
+   "description": "Cards that defeat your own investigator on purpose."
+  },
+  "discard": {
+   "name": "Discard",
+   "description": "Cards discarding themselves from play, and discarding treacheries already in play."
+  },
+  "discard-pile": {
+   "name": "Discard Pile",
+   "description": "Getting cards back out of the discard pile, into your hand or your deck."
+  },
+  "doom": {
+   "name": "Doom",
+   "description": "Doom — placing it, removing it, moving it, stalling the agenda, or caring how much there is."
+  },
+  "dream": {
+   "name": "Dream",
+   "description": "Dreaming cards — removing, moving or placing dreams, flipping cards facedown, and playing dreaming cards."
+  },
+  "duration": {
+   "name": "Duration",
+   "description": "How long an effect lasts — until the end of the turn, phase, or round, or until the next time something happens."
+  },
+  "encounter": {
+   "name": "Encounter",
+   "description": "Encounter cards — handing yours to another investigator, or blanking an enemy or treachery."
+  },
+  "enemy": {
+   "name": "Enemy",
+   "description": "Enemies — engaging them, restricting or hindering them, getting rid of them, and using their printed values."
+  },
+  "exile": {
+   "name": "Exile",
+   "description": "Exile — cards removed from your deck when used, bought back with experience."
+  },
+  "gain": {
+   "name": "Gain",
+   "description": "Gaining or moving resources, and giving enemies or cards a keyword such as aloof, retaliate, or fast."
+  },
+  "hand-size": {
+   "name": "Hand Size",
+   "description": "Maximum hand size, and effects that care how many cards are in your hand."
+  },
+  "heal": {
+   "name": "Heal",
+   "description": "Healing damage or horror — from you, another investigator, an ally, or the card itself."
+  },
+  "keyword": {
+   "name": "Keyword",
+   "description": "The card's keywords, such as fast, permanent, exceptional, myriad or dreaming."
+  },
+  "limit": {
+   "name": "Limit",
+   "description": "Printed limits on how many of a kind of card can be in play."
+  },
+  "location": {
+   "name": "Location",
+   "description": "Locations — moving investigators, enemies, and clues; shroud; connections; and effects scoped to your or a connecting location."
+  },
+  "multiclass": {
+   "name": "Multiclass",
+   "description": "Payoffs that scale with how many different classes you control."
+  },
+  "phase": {
+   "name": "Phase",
+   "description": "Skipping or repeating a phase."
+  },
+  "play-area": {
+   "name": "Play Area",
+   "description": "Moving cards into or out of play — putting them into play directly, playing them from other zones, or returning them to hand or deck."
+  },
+  "ready": {
+   "name": "Ready",
+   "description": "Readying exhausted cards so they can be used again."
+  },
+  "recursion": {
+   "name": "Recursion",
+   "description": "Using cards again — getting them back from the discard pile, playing them from there, or returning them to hand to reuse."
+  },
+  "remote": {
+   "name": "Remote",
+   "description": "Acting at a distance — investigating, moving, or playing events as if you were elsewhere."
+  },
+  "rfg": {
+   "name": "Remove From Game",
+   "description": "Cards that remove themselves from the game for the rest of the scenario."
+  },
+  "skill-commit": {
+   "name": "Skill Commit",
+   "description": "Skill icons for committing — cards that gain icons, and printed icon patterns that make a card a good commit."
+  },
+  "skill-test-condition": {
+   "name": "Skill Test Condition",
+   "description": "Effects that depend on a skill test succeeding or failing, including on an attack or evasion."
+  },
+  "skill-value": {
+   "name": "Skill Value",
+   "description": "How much you succeed or fail a skill test by — margin payoffs, shifting the margin, and skill value from resources."
+  },
+  "slot": {
+   "name": "Slot",
+   "description": "Asset slots — extra slots, converting a slot, sharing one, or taking up no slot."
+  },
+  "soak": {
+   "name": "Soak",
+   "description": "Assets with enough health or sanity to take damage or horror for you."
+  },
+  "stats-mod": {
+   "name": "Stats Mod",
+   "description": "Changing your skill values — boosts for one test, lasting or always-on boosts, pumps, substitutions, and set values."
+  },
+  "tank": {
+   "name": "Tank",
+   "description": "Protecting teammates — taking their attacks, encounter cards, or damage and horror onto yourself or your cards."
+  },
+  "test": {
+   "name": "Test",
+   "description": "Skill tests a card makes you take, repeating a failed test, and effects limited to tests you perform."
+  },
+  "test-difficulty": {
+   "name": "Test Difficulty",
+   "description": "Raising or lowering a skill test's difficulty, or caring what it is."
+  },
+  "testless": {
+   "name": "Testless",
+   "description": "Doing without a skill test what normally needs one — dealing damage, evading, discovering clues, moving enemies."
+  },
+  "timing": {
+   "name": "Timing",
+   "description": "When an ability triggers — game and phase steps, skill test steps, and \"when\" / \"after\" windows."
+  },
+  "trait": {
+   "name": "Trait",
+   "description": "Cards that support a trait — finding, discounting, powering up, or rewarding Tomes, Spells, Firearms, Allies, and more."
+  },
+  "uses": {
+   "name": "Uses",
+   "description": "Uses — the printed pool of charges, ammo, supplies, or secrets on a card, refilling it, placing tokens elsewhere, or building them up."
+  },
+  "victory": {
+   "name": "Victory",
+   "description": "The victory display — adding this card or an encounter card to it."
+  }
+ },
+ "tags": {
+  "ability-action": {
+   "name": "Ability/Action",
+   "group": "ability",
+   "description": "Has an ability that costs an action (e.g. Old Book of Lore)."
+  },
+  "ability-forced": {
+   "name": "Ability/Forced",
+   "group": "ability",
+   "description": "Has a forced ability, which always happens (e.g. Occult Lexicon)."
+  },
+  "ability-free": {
+   "name": "Ability/Fast",
+   "group": "ability",
+   "description": "Has a fast ability, used without an action (e.g. Beat Cop)."
+  },
+  "ability-reaction": {
+   "name": "Ability/Reaction",
+   "group": "ability",
+   "description": "Has a reaction ability (e.g. Dr. Milan Christopher)."
+  },
+  "action-activate-from-hand": {
+   "name": "Action/Activate From Hand",
+   "group": "action",
+   "description": "Use an asset's ability while the card is still in your hand, without playing it first (e.g. Anchor Chain)."
+  },
+  "action-activate-ignoring-cost": {
+   "name": "Action/Activate Ignoring Cost",
+   "group": "action",
+   "description": "Resolve an asset's action or fast ability (or resolve one again) without paying its cost, often saving the action (e.g. Hand-Eye Coordination)."
+  },
+  "action-additional": {
+   "name": "Action/Additional",
+   "group": "action",
+   "description": "Gain extra actions for a turn, for you or another investigator, sometimes usable only for one kind of action (e.g. Leo De Luca)."
+  },
+  "action-additional-attack": {
+   "name": "Action/Additional Attack",
+   "group": "action",
+   "description": "Attack again as part of the same card or ability, without spending another action (e.g. One-Two Punch)."
+  },
+  "action-bold-engage": {
+   "name": "Action/Bold Engage",
+   "group": "action",
+   "description": "An event or ability that performs an engage (bold \"Engage.\"), often reaching an enemy at another location (e.g. Righteous Hunt)."
+  },
+  "action-bold-evade": {
+   "name": "Action/Bold Evade",
+   "group": "action",
+   "description": "An event or ability that performs an evasion attempt (bold \"Evade.\"), often with a different skill or an extra effect (e.g. Blinding Light)."
+  },
+  "action-bold-fight": {
+   "name": "Action/Bold Fight",
+   "group": "action",
+   "description": "An event or ability that performs a fight (bold \"Fight.\"), usually adding its own bonus to the attack (e.g. Machete)."
+  },
+  "action-bold-investigate": {
+   "name": "Action/Bold Investigate",
+   "group": "action",
+   "description": "An event or ability that performs an investigation (bold \"Investigate.\"), often with a bonus or an extra reward (e.g. Flashlight)."
+  },
+  "action-bold-move": {
+   "name": "Action/Bold Move",
+   "group": "action",
+   "description": "An event or ability that performs a move (bold \"Move.\"), often going farther or adding a bonus (e.g. Astral Travel)."
+  },
+  "action-bold-parley": {
+   "name": "Action/Bold Parley",
+   "group": "action",
+   "description": "An event or ability that performs a parley (bold \"Parley.\"), usually dealing with an enemy without fighting it (e.g. Persuasion)."
+  },
+  "action-bold-resign": {
+   "name": "Action/Bold Resign",
+   "group": "action",
+   "description": "Resign through a card (bold \"Resign.\") from any location, if the scenario has a resign ability in play (e.g. \"I'm outta here!\")."
+  },
+  "action-end-turn": {
+   "name": "Action/End Turn",
+   "group": "action",
+   "description": "End your turn immediately as the price of a powerful effect (e.g. Pay Day)."
+  },
+  "action-lose": {
+   "name": "Action/Lose",
+   "group": "action",
+   "description": "Lose one or more actions, usually as a drawback or when a bad chaos token is revealed (e.g. Blinding Light)."
+  },
+  "action-support-parley": {
+   "name": "Action/Support Parley",
+   "group": "action",
+   "description": "Works with parleying without being a parley: a bonus while parleying, a trigger on one, or playing parley events again (e.g. Fine Clothes)."
+  },
+  "action-take-immediate": {
+   "name": "Action/Take Immediate",
+   "group": "action",
+   "description": "Take an action right away, outside the normal action sequence (e.g. Swift Reflexes); extra actions to spend during your turn are Action/Additional."
+  },
+  "aoo-ignore": {
+   "name": "Attack of Opportunity/Ignore",
+   "group": "aoo",
+   "description": "You may ignore attacks of opportunity (e.g. Prophesiae Profana)."
+  },
+  "aoo-no-provoke": {
+   "name": "Attack of Opportunity/No Provoke",
+   "group": "aoo",
+   "description": "An action, card play, or ability that does not provoke attacks of opportunity from engaged enemies (e.g. Cat Burglar)."
+  },
+  "attach-asset": {
+   "name": "Attach/Asset",
+   "group": "attach",
+   "description": "Attaches to an asset to upgrade it, or attaches assets to itself to hold them (e.g. Trusted)."
+  },
+  "attach-enemy": {
+   "name": "Attach/Enemy",
+   "group": "attach",
+   "description": "Attaches to an enemy, hindering it or rewarding you while it stays attached (e.g. Bind Monster)."
+  },
+  "attach-investigator": {
+   "name": "Attach/Investigator",
+   "group": "attach",
+   "description": "Attaches to an investigator, so it goes wherever they go instead of staying at a location (e.g. Delay the Inevitable)."
+  },
+  "attach-location": {
+   "name": "Attach/Location",
+   "group": "attach",
+   "description": "Attaches to a location, changing what happens there for enemies or investigators (e.g. Barricade)."
+  },
+  "auto-evade": {
+   "name": "Auto/Evade",
+   "group": "auto",
+   "description": "The card automatically evades an enemy — as its whole effect, or as a bonus after a successful test such as an attack (e.g. Cheap Shot)."
+  },
+  "auto-success": {
+   "name": "Auto/Success",
+   "group": "auto",
+   "description": "Makes a skill test automatically succeed, or turns a failed test into a success (e.g. Stroke of Luck)."
+  },
+  "bonded-card": {
+   "name": "Bonded/Card",
+   "group": "bonded",
+   "description": "A bonded card: set aside outside your deck, brought in by its partner card, and set aside again instead of discarded (e.g. Soothing Melody)."
+  },
+  "bonded-fetch": {
+   "name": "Bonded/Fetch",
+   "group": "bonded",
+   "description": "Brings a card from your set-aside bonded cards into your hand, deck, or play (e.g. Hallowed Mirror); this is not a deck search."
+  },
+  "buff-asset-health": {
+   "name": "Buff/Asset Health",
+   "group": "buff",
+   "description": "Raises the health of your assets, so they can soak more damage (e.g. Trusted)."
+  },
+  "buff-asset-sanity": {
+   "name": "Buff/Asset Sanity",
+   "group": "buff",
+   "description": "Raises the sanity of your assets, so they can soak more horror (e.g. Trusted)."
+  },
+  "buff-cannot-attack-you": {
+   "name": "Buff/Cannot Attack You",
+   "group": "buff",
+   "description": "Enemies cannot attack you for a while, usually until the end of the round (e.g. On the Lam)."
+  },
+  "buff-cannot-engage-you": {
+   "name": "Buff/Cannot Engage You",
+   "group": "buff",
+   "description": "Enemies cannot engage you for a while, letting you move past them freely (e.g. Stealth)."
+  },
+  "buff-investigator-health": {
+   "name": "Buff/Investigator Health",
+   "group": "buff",
+   "description": "Raises your investigator's maximum health (e.g. Five of Pentacles)."
+  },
+  "buff-investigator-sanity": {
+   "name": "Buff/Investigator Sanity",
+   "group": "buff",
+   "description": "Raises your investigator's maximum sanity (e.g. Five of Pentacles)."
+  },
+  "campaign-deck-swap-between-games": {
+   "name": "Campaign/Deck Swap Between Games",
+   "group": "campaign",
+   "description": "Swaps cards of your deck between scenarios (e.g. Adaptable)."
+  },
+  "campaign-experience": {
+   "name": "Campaign/Experience",
+   "group": "campaign",
+   "description": "Earns or gives you experience (e.g. Charon's Obol)."
+  },
+  "campaign-purchase-discount": {
+   "name": "Campaign/Purchase Discount",
+   "group": "campaign",
+   "description": "Purchasing cards costs less experience (e.g. Pelt Shipment)."
+  },
+  "campaign-upgrade-discount": {
+   "name": "Campaign/Upgrade Discount",
+   "group": "campaign",
+   "description": "Upgrading cards costs less experience (e.g. Arcane Research)."
+  },
+  "campaign-upgrade-sheet": {
+   "name": "Campaign/Upgrade Sheet",
+   "group": "campaign",
+   "description": "Marks a checkbox on an upgrade sheet without spending experience (e.g. Refine)."
+  },
+  "cancel-attack": {
+   "name": "Cancel/Attack",
+   "group": "cancel",
+   "description": "Cancel an enemy attack, including attacks of opportunity (e.g. Dodge)."
+  },
+  "cancel-chaos": {
+   "name": "Cancel/Chaos",
+   "group": "cancel",
+   "description": "Cancel a revealed chaos token, or the card effect it triggers, often returning it to the bag and revealing a new one (e.g. Counterspell)."
+  },
+  "cancel-damage": {
+   "name": "Cancel/Damage",
+   "group": "cancel",
+   "description": "Cancel damage as it is dealt or assigned, so it is never placed (e.g. Armor of Ardennes)."
+  },
+  "cancel-discard-from-hand": {
+   "name": "Cancel/Discard From Hand",
+   "group": "cancel",
+   "description": "Ignore the \"discard cards from hand\" part of an encounter card or enemy attack (e.g. Deny Existence)."
+  },
+  "cancel-doom": {
+   "name": "Cancel/Doom",
+   "group": "cancel",
+   "description": "Cancels doom as it is placed (e.g. Fortune or Fate)."
+  },
+  "cancel-encounter-draw": {
+   "name": "Cancel/Encounter Draw",
+   "group": "cancel",
+   "description": "Cancel the drawing of an encounter card and draw a different one instead (e.g. Dr. William T. Maleson); cancelling a drawn card's effects is Cancel/Encounter Effect."
+  },
+  "cancel-encounter-effect": {
+   "name": "Cancel/Encounter Effect",
+   "group": "cancel",
+   "description": "Cancel all effects of a drawn encounter card, not only a treachery's revelation (e.g. Dark Insight)."
+  },
+  "cancel-failed-test-effects": {
+   "name": "Cancel/Failed Test Effects",
+   "group": "cancel",
+   "description": "Cancel all effects of a failed skill test (e.g. Neither Rain nor Snow)."
+  },
+  "cancel-horror": {
+   "name": "Cancel/Horror",
+   "group": "cancel",
+   "description": "Cancel horror as it is dealt or assigned, so it is never placed (e.g. Devil's Luck)."
+  },
+  "cancel-lose-action": {
+   "name": "Cancel/Lose Action",
+   "group": "cancel",
+   "description": "Ignore the \"lose actions\" part of an encounter card or enemy attack (e.g. Deny Existence)."
+  },
+  "cancel-lose-resource": {
+   "name": "Cancel/Lose Resource",
+   "group": "cancel",
+   "description": "Ignore the \"lose resources\" part of an encounter card or enemy attack (e.g. Deny Existence)."
+  },
+  "cancel-own-effect": {
+   "name": "Cancel/Own Effect",
+   "group": "cancel",
+   "description": "Cancels an effect of one of your own cards, such as what a symbol would trigger (e.g. Eldritch Inspiration)."
+  },
+  "cancel-revelation": {
+   "name": "Cancel/Revelation",
+   "group": "cancel",
+   "description": "Cancel the revelation effect of a treachery as it is drawn (e.g. Forewarned)."
+  },
+  "cancel-use-instead": {
+   "name": "Cancel/Use Instead",
+   "group": "cancel",
+   "description": "Ignore a card effect that forces you to use willpower in place of another skill (e.g. Empower Self)."
+  },
+  "cancel-weakness-draw": {
+   "name": "Cancel/Weakness Draw",
+   "group": "cancel",
+   "description": "Cancel a weakness as it is drawn, or send it back without resolving it (e.g. Ikiaq)."
+  },
+  "chaos-bag-add-bless": {
+   "name": "Chaos/Bag Add Bless",
+   "group": "chaos",
+   "description": "Add bless tokens to the chaos bag (e.g. Keep Faith)."
+  },
+  "chaos-bag-add-curse": {
+   "name": "Chaos/Bag Add Curse",
+   "group": "chaos",
+   "description": "Add curse tokens to the chaos bag, as an effect or as a cost to play or trigger the card (e.g. Promise of Power)."
+  },
+  "chaos-bag-count-condition": {
+   "name": "Chaos/Bag Count Condition",
+   "group": "chaos",
+   "description": "Only works or scales based on how many bless or curse tokens are in the chaos bag (e.g. The Stygian Eye)."
+  },
+  "chaos-bag-remove-bless": {
+   "name": "Chaos/Bag Remove Bless",
+   "group": "chaos",
+   "description": "Remove bless tokens from the chaos bag, often as a cost to pay for a powerful effect (e.g. Hallow)."
+  },
+  "chaos-bag-remove-curse": {
+   "name": "Chaos/Bag Remove Curse",
+   "group": "chaos",
+   "description": "Remove curse tokens from the chaos bag, returning them to the token pool (e.g. Harmony Restored)."
+  },
+  "chaos-bag-replace": {
+   "name": "Chaos/Bag Replace",
+   "group": "chaos",
+   "description": "Swap tokens in the chaos bag, replacing curse tokens with bless tokens or the other way around (e.g. Tides of Fate)."
+  },
+  "chaos-do-not-reveal": {
+   "name": "Chaos/Do Not Reveal",
+   "group": "chaos",
+   "description": "Skip revealing chaos tokens for a skill test entirely, so the chaos bag can't hurt you (e.g. Will to Survive)."
+  },
+  "chaos-downside-action": {
+   "name": "Chaos/Downside Action",
+   "group": "chaos",
+   "description": "Lose actions (one, or all you have left) as a penalty when certain chaos tokens are revealed for this card (e.g. Blinding Light)."
+  },
+  "chaos-downside-damage": {
+   "name": "Chaos/Downside Damage",
+   "group": "chaos",
+   "description": "Causes damage as a penalty when certain chaos tokens are revealed for this card (e.g. Alchemical Transmutation)."
+  },
+  "chaos-downside-discard": {
+   "name": "Chaos/Downside Discard",
+   "group": "chaos",
+   "description": "Discard something when certain chaos tokens are revealed for this card: the card itself, a card in hand, or an asset (e.g. Baseball Bat)."
+  },
+  "chaos-downside-horror": {
+   "name": "Chaos/Downside Horror",
+   "group": "chaos",
+   "description": "Causes horror as a penalty when certain chaos tokens are revealed for this card (e.g. Shrivelling)."
+  },
+  "chaos-downside-resource": {
+   "name": "Chaos/Downside Resource",
+   "group": "chaos",
+   "description": "Lose resources as a penalty when certain chaos tokens are revealed for this card (e.g. Ineffable Truth)."
+  },
+  "chaos-ignore-effect": {
+   "name": "Chaos/Ignore Effect",
+   "group": "chaos",
+   "description": "Ignore a revealed chaos token's effects, either its symbol effect or the whole token (e.g. Defiance)."
+  },
+  "chaos-ignore-modifier": {
+   "name": "Chaos/Ignore Modifier",
+   "group": "chaos",
+   "description": "Ignore a revealed chaos token's modifier, or treat it as 0 (e.g. Jim Culver)."
+  },
+  "chaos-modifier": {
+   "name": "Chaos/Modifier",
+   "group": "chaos",
+   "description": "Change a revealed chaos token's modifier, flipping a minus to a plus or setting it to a value like +1 (e.g. Sure Gamble). Setting it to 0 is Chaos/Ignore Modifier."
+  },
+  "chaos-predict": {
+   "name": "Chaos/Predict",
+   "group": "chaos",
+   "description": "Know a chaos token's outcome early: name a token, number, or even/odd before the test, or reveal before committing (e.g. Recall the Future)."
+  },
+  "chaos-recycle-token": {
+   "name": "Chaos/Recycle Token",
+   "group": "chaos",
+   "description": "Return a revealed bless or curse token to the chaos bag after the test instead of to the token pool (e.g. Sacred Covenant)."
+  },
+  "chaos-resolve-additional": {
+   "name": "Chaos/Resolve Additional",
+   "group": "chaos",
+   "description": "Resolve a chaos token effect an additional time, or resolve an elder sign effect on top of the tokens revealed (e.g. Eldritch Inspiration)."
+  },
+  "chaos-resolve-choose": {
+   "name": "Chaos/Resolve Choose",
+   "group": "chaos",
+   "description": "Reveal extra chaos tokens, then choose which ones to resolve and ignore the rest (e.g. Olive McBride)."
+  },
+  "chaos-reveal-another-instead": {
+   "name": "Chaos/Reveal Another Instead",
+   "group": "chaos",
+   "description": "Cancel or ignore a revealed chaos token and reveal a new one in its place, or resolve a specific token instead (e.g. Wendy Adams)."
+  },
+  "chaos-reveal-before-effect": {
+   "name": "Chaos/Reveal Before Effect",
+   "group": "chaos",
+   "description": "Acts just before chaos tokens are revealed for a test: add tokens, name a symbol to ignore, or reveal extra or early (e.g. Blessed Blade)."
+  },
+  "chaos-reveal-manual": {
+   "name": "Chaos/Reveal Manual",
+   "group": "chaos",
+   "description": "The card itself asks you to reveal chaos tokens, outside a skill test's own reveal (e.g. Voice of Ra)."
+  },
+  "chaos-reveal-more": {
+   "name": "Chaos/Reveal More",
+   "group": "chaos",
+   "description": "Reveal additional chaos tokens for a skill test, often so you can pick which one to resolve (e.g. Olive McBride)."
+  },
+  "chaos-reveal-sealed-instead": {
+   "name": "Chaos/Reveal Sealed Instead",
+   "group": "chaos",
+   "description": "When a chaos token would be revealed, resolve a token sealed on a card instead of drawing from the bag (e.g. Favor of the Sun)."
+  },
+  "chaos-reveal-token-auto-fail": {
+   "name": "Chaos/Reveal Token Auto Fail",
+   "group": "chaos",
+   "description": "Has an effect keyed to the auto-fail token being revealed, as a bonus or a penalty (e.g. Baseball Bat)."
+  },
+  "chaos-reveal-token-bless": {
+   "name": "Chaos/Reveal Token Bless",
+   "group": "chaos",
+   "description": "Has an effect keyed to a bless token being revealed, as a bonus or a penalty (e.g. Blessed Blade)."
+  },
+  "chaos-reveal-token-cultist": {
+   "name": "Chaos/Reveal Token Cultist",
+   "group": "chaos",
+   "description": "Has an effect keyed to a cultist token being revealed, as a bonus or a penalty (e.g. Second Sight)."
+  },
+  "chaos-reveal-token-curse": {
+   "name": "Chaos/Reveal Token Curse",
+   "group": "chaos",
+   "description": "Has an effect keyed to a curse token being revealed, as a bonus or a penalty (e.g. Armageddon)."
+  },
+  "chaos-reveal-token-elder-sign": {
+   "name": "Chaos/Reveal Token Elder Sign",
+   "group": "chaos",
+   "description": "Has an effect keyed to an elder sign token being revealed, as a bonus or a penalty (e.g. .35 Winchester)."
+  },
+  "chaos-reveal-token-elder-thing": {
+   "name": "Chaos/Reveal Token Elder Thing",
+   "group": "chaos",
+   "description": "Has an effect keyed to an elder thing token being revealed, as a bonus or a penalty (e.g. Dread Curse of Azathoth)."
+  },
+  "chaos-reveal-token-skull": {
+   "name": "Chaos/Reveal Token Skull",
+   "group": "chaos",
+   "description": "Has an effect keyed to a skull token being revealed, as a bonus or a penalty (e.g. Song of the Dead)."
+  },
+  "chaos-reveal-token-tablet": {
+   "name": "Chaos/Reveal Token Tablet",
+   "group": "chaos",
+   "description": "Has an effect keyed to a tablet token being revealed, as a bonus or a penalty (e.g. Shadowmeld)."
+  },
+  "chaos-seal-revealed": {
+   "name": "Chaos/Seal Revealed",
+   "group": "chaos",
+   "description": "Seal a token that was revealed, during a skill test or at random from the bag, rather than one you chose (e.g. Premonition)."
+  },
+  "chaos-seal-token-0": {
+   "name": "Chaos/Seal Token 0",
+   "group": "chaos",
+   "description": "Seal a 0 token, taking it out of the chaos bag (e.g. Shards of the Void)."
+  },
+  "chaos-seal-token-any": {
+   "name": "Chaos/Seal Token Any",
+   "group": "chaos",
+   "description": "Search the chaos bag for tokens of your choice and seal them (e.g. Protective Incantation)."
+  },
+  "chaos-seal-token-auto-fail": {
+   "name": "Chaos/Seal Token Auto Fail",
+   "group": "chaos",
+   "description": "Seal the auto-fail token, taking it out of the chaos bag (e.g. Seal of the Seventh Sign)."
+  },
+  "chaos-seal-token-bless": {
+   "name": "Chaos/Seal Token Bless",
+   "group": "chaos",
+   "description": "Seal bless tokens from the chaos bag, usually to release or spend them later (e.g. Shield of Faith)."
+  },
+  "chaos-seal-token-cultist": {
+   "name": "Chaos/Seal Token Cultist",
+   "group": "chaos",
+   "description": "Can seal a cultist token, taking it out of the chaos bag (e.g. The Chthonian Stone)."
+  },
+  "chaos-seal-token-curse": {
+   "name": "Chaos/Seal Token Curse",
+   "group": "chaos",
+   "description": "Seal curse tokens, taking them out of the chaos bag until they are released (e.g. Favor of the Moon)."
+  },
+  "chaos-seal-token-elder-sign": {
+   "name": "Chaos/Seal Token Elder Sign",
+   "group": "chaos",
+   "description": "Seal an elder sign token, taking it out of the chaos bag (e.g. The Codex of Ages)."
+  },
+  "chaos-seal-token-elder-thing": {
+   "name": "Chaos/Seal Token Elder Thing",
+   "group": "chaos",
+   "description": "Can seal an elder thing token, taking it out of the chaos bag (e.g. The Chthonian Stone)."
+  },
+  "chaos-seal-token-plus-1": {
+   "name": "Chaos/Seal Token +1",
+   "group": "chaos",
+   "description": "Seal a +1 token, taking it out of the chaos bag (e.g. Crystalline Elder Sign)."
+  },
+  "chaos-seal-token-skull": {
+   "name": "Chaos/Seal Token Skull",
+   "group": "chaos",
+   "description": "Can seal a skull token, taking it out of the chaos bag (e.g. The Chthonian Stone)."
+  },
+  "chaos-seal-token-tablet": {
+   "name": "Chaos/Seal Token Tablet",
+   "group": "chaos",
+   "description": "Can seal a tablet token, taking it out of the chaos bag (e.g. The Chthonian Stone)."
+  },
+  "chaos-spend-sealed": {
+   "name": "Chaos/Spend Sealed",
+   "group": "chaos",
+   "description": "Release sealed chaos tokens, or return them to the token pool, to pay for or power an effect (e.g. Shield of Faith)."
+  },
+  "chaos-symbol-payoff": {
+   "name": "Chaos/Symbol Payoff",
+   "group": "chaos",
+   "description": "Gain a bonus when a specific chaos token is revealed, such as extra damage, a clue, readying, or returning to hand (e.g. Song of the Dead)."
+  },
+  "chaos-treat-token-as": {
+   "name": "Chaos/Treat Token As",
+   "group": "chaos",
+   "description": "Treat a revealed chaos token as a different token, such as turning it into an elder sign (e.g. Eucatastrophe)."
+  },
+  "clue-additional-other-location": {
+   "name": "Clue/Additional Other Location",
+   "group": "clue",
+   "description": "On a successful investigation, discover clues at another location, as well as or instead of the normal clue (e.g. Seeking Answers)."
+  },
+  "clue-additional-this-location": {
+   "name": "Clue/Additional This Location",
+   "group": "clue",
+   "description": "Discover additional clues beyond the normal amount, usually on a successful investigation (e.g. Deduction)."
+  },
+  "clue-discover-any-location": {
+   "name": "Clue/Discover Any Location",
+   "group": "clue",
+   "description": "Discover clues at a location that can be anywhere, not just yours or a connecting one (e.g. Connect the Dots)."
+  },
+  "clue-discover-connecting-location": {
+   "name": "Clue/Discover Connecting Location",
+   "group": "clue",
+   "description": "Discover clues at a connecting location, or split them among your location and connecting ones (e.g. Snitch)."
+  },
+  "clue-discover-your-location": {
+   "name": "Clue/Discover Your Location",
+   "group": "clue",
+   "description": "Discover clues at your location directly, not as the result of a successful investigation (e.g. Working a Hunch)."
+  },
+  "clue-place-your-location": {
+   "name": "Clue/Place Your Location",
+   "group": "clue",
+   "description": "Place clues on your location as an effect, usually your own clues and sometimes from the token bank (e.g. Forewarned)."
+  },
+  "commit-benefits-performer": {
+   "name": "Commit/Benefits Performer",
+   "group": "commit",
+   "description": "Its benefit goes to the investigator performing the test, so it fully helps whoever you commit it to (e.g. Take Heart)."
+  },
+  "commit-count-condition": {
+   "name": "Commit/Count Condition",
+   "group": "commit",
+   "description": "Only works or scales based on how many cards you committed to the test (e.g. Sea Change Harpoon)."
+  },
+  "commit-during-attack": {
+   "name": "Commit/During Attack",
+   "group": "commit",
+   "description": "Can only be committed to, or only gets its bonus during, a test made during an attack (e.g. Fighting Lessons)."
+  },
+  "commit-during-basic-action": {
+   "name": "Commit/During Basic Action",
+   "group": "commit",
+   "description": "Gains extra icons or text only when committed during a specific action, such as a basic fight, investigate, or evade (e.g. Sharp Vision)."
+  },
+  "commit-during-evade": {
+   "name": "Commit/During Evade",
+   "group": "commit",
+   "description": "Can only be committed to, or only gets its bonus during, a test made during an evasion attempt (e.g. Daring)."
+  },
+  "commit-fetch": {
+   "name": "Commit/Fetch",
+   "group": "commit",
+   "description": "Dig a card out of a deck or discard pile and commit it straight to the current skill test (e.g. Practice Makes Perfect)."
+  },
+  "commit-from-non-hand": {
+   "name": "Commit/From Non Hand",
+   "group": "commit",
+   "description": "Commit cards from somewhere other than your hand: your deck, a discard pile, or cards attached or set beneath (e.g. Persistence)."
+  },
+  "commit-max": {
+   "name": "Commit/Max",
+   "group": "commit",
+   "description": "Limits how many can be committed to one skill test, usually \"Max 1 committed per skill test\" (e.g. Guts)."
+  },
+  "commit-other-investigator": {
+   "name": "Commit/Other Investigator",
+   "group": "commit",
+   "description": "Commit cards to another investigator's skill test, sometimes even at a different location (e.g. Fighting Lessons)."
+  },
+  "condition-clue-held": {
+   "name": "Condition/Clue Held",
+   "group": "condition",
+   "description": "Only works or scales based on how many clues you control (e.g. Newspaper)."
+  },
+  "condition-copies": {
+   "name": "Condition/Copies",
+   "group": "condition",
+   "description": "Cares about multiple copies of a card, usually itself, whether in play, in hand, in your discard pile, or committed (e.g. Three Aces)."
+  },
+  "condition-engaged-alone": {
+   "name": "Condition/Engaged Alone",
+   "group": "condition",
+   "description": "Only works when the enemy is the only one engaged with you (e.g. Machete)."
+  },
+  "condition-failed-tests": {
+   "name": "Condition/Failed Tests",
+   "group": "condition",
+   "description": "Scales with how many skill tests were failed (e.g. Lifeline)."
+  },
+  "condition-hand-size": {
+   "name": "Condition/Hand Size",
+   "group": "condition",
+   "description": "Only works or scales based on how many cards are in your hand (e.g. Higher Education)."
+  },
+  "condition-resource": {
+   "name": "Condition/Resource",
+   "group": "condition",
+   "description": "Only works or scales based on how many resources you have, whether a big pile or none at all (e.g. Dark Horse)."
+  },
+  "condition-sanity": {
+   "name": "Condition/Sanity",
+   "group": "condition",
+   "description": "Only works or scales based on your remaining sanity, most often when it is 3 or lower (e.g. Say Your Prayers)."
+  },
+  "control-transfer-asset": {
+   "name": "Control/Transfer Asset",
+   "group": "control",
+   "description": "Move control of an asset between investigators: give it, take it, or play it under someone else's control (e.g. Teamwork)."
+  },
+  "control-your-card": {
+   "name": "Control/Your Card",
+   "group": "control",
+   "description": "The effect targets a card you control, such as one of your assets, rather than something chosen by location (e.g. Moonlight Ritual)."
+  },
+  "cost-action-discard-self": {
+   "name": "Cost/Action Discard Self",
+   "group": "cost",
+   "description": "An action ability that costs discarding this card (e.g. Knife)."
+  },
+  "cost-action-exhaust-self": {
+   "name": "Cost/Action Exhaust Self",
+   "group": "cost",
+   "description": "An action ability that costs exhausting this card, including an optional exhaust written into its effect (e.g. Burglary)."
+  },
+  "cost-action-multiple": {
+   "name": "Cost/Action Multiple",
+   "group": "cost",
+   "description": "An ability costing two or more actions, or letting you spend extra actions for more effect (e.g. Sledgehammer)."
+  },
+  "cost-action-spend-ammo": {
+   "name": "Cost/Action Spend Ammo",
+   "group": "cost",
+   "description": "An action ability that costs ammo, usually a firearm's attack (e.g. .45 Automatic)."
+  },
+  "cost-action-spend-charge": {
+   "name": "Cost/Action Spend Charge",
+   "group": "cost",
+   "description": "An action ability that costs charges, usually a spell (e.g. Shrivelling); a firearm spending ammo is Cost/Action Spend Ammo."
+  },
+  "cost-action-spend-resource": {
+   "name": "Cost/Action Spend Resource",
+   "group": "cost",
+   "description": "An action ability that costs resources, from your pool or from resources such as evidence on the card (e.g. Book of Shadows)."
+  },
+  "cost-action-spend-secret": {
+   "name": "Cost/Action Spend Secret",
+   "group": "cost",
+   "description": "An action ability that costs secrets (e.g. In the Know)."
+  },
+  "cost-action-spend-supply": {
+   "name": "Cost/Action Spend Supply",
+   "group": "cost",
+   "description": "An action ability that costs supplies (e.g. First Aid)."
+  },
+  "cost-add-doom-self": {
+   "name": "Cost/Add Doom Self",
+   "group": "cost",
+   "description": "Place doom on a card you control as a cost, trading doom for power (e.g. Blood Pact)."
+  },
+  "cost-alternate-payment": {
+   "name": "Cost/Alternate Payment",
+   "group": "cost",
+   "description": "Resources or other tokens on this card can be spent to pay for cards with certain traits (e.g. Prophetic)."
+  },
+  "cost-damage-self": {
+   "name": "Cost/Damage Self",
+   "group": "cost",
+   "description": "Take damage as an additional cost to play or as an optional price in the effect, not as a fast or reaction cost (e.g. Blood Eclipse)."
+  },
+  "cost-discard-card": {
+   "name": "Cost/Discard Card",
+   "group": "cost",
+   "description": "Discard other cards, from your hand or an asset you control, as a cost to play the card or use an ability (e.g. Cornered)."
+  },
+  "cost-discount": {
+   "name": "Cost/Discount",
+   "group": "cost",
+   "description": "Reduces the cost of other cards you or others play (e.g. Ever Vigilant); a card lowering only its own cost is Cost/Discount Self."
+  },
+  "cost-discount-self": {
+   "name": "Cost/Discount Self",
+   "group": "cost",
+   "description": "Reduces its own cost to play, usually offsetting a high printed cost (e.g. Extensive Research)."
+  },
+  "cost-free-damage-self": {
+   "name": "Cost/Free Damage Self",
+   "group": "cost",
+   "description": "A fast ability that costs taking damage on your investigator (e.g. Sophie)."
+  },
+  "cost-free-discard-self": {
+   "name": "Cost/Free Discard Self",
+   "group": "cost",
+   "description": "A fast ability that costs discarding this card (e.g. Stray Cat)."
+  },
+  "cost-free-exhaust-self": {
+   "name": "Cost/Free Exhaust Self",
+   "group": "cost",
+   "description": "A fast ability that costs exhausting this card (e.g. Arcane Initiate)."
+  },
+  "cost-free-horror-self": {
+   "name": "Cost/Free Horror Self",
+   "group": "cost",
+   "description": "A fast ability that costs taking horror on your investigator (e.g. Painkillers)."
+  },
+  "cost-free-spend-charge": {
+   "name": "Cost/Free Spend Charge",
+   "group": "cost",
+   "description": "A fast ability that costs charges (e.g. Bangle of Jinxes)."
+  },
+  "cost-free-spend-clue": {
+   "name": "Cost/Free Spend Clue",
+   "group": "cost",
+   "description": "A fast ability that costs one of your clues, placed on your location (e.g. Quick Study)."
+  },
+  "cost-free-spend-durability": {
+   "name": "Cost/Free Spend Durability",
+   "group": "cost",
+   "description": "A fast ability that costs durability (e.g. Jury-Rig)."
+  },
+  "cost-free-spend-offering": {
+   "name": "Cost/Free Spend Offering",
+   "group": "cost",
+   "description": "A fast ability that costs offerings (e.g. Wolf Mask)."
+  },
+  "cost-free-spend-resource": {
+   "name": "Cost/Free Spend Resource",
+   "group": "cost",
+   "description": "A fast ability that costs resources, from your pool or from the card itself (e.g. Physical Training)."
+  },
+  "cost-free-spend-secret": {
+   "name": "Cost/Free Spend Secret",
+   "group": "cost",
+   "description": "A fast ability that costs secrets (e.g. Eon Chart)."
+  },
+  "cost-free-spend-supply": {
+   "name": "Cost/Free Spend Supply",
+   "group": "cost",
+   "description": "A fast ability that costs supplies (e.g. Canteen)."
+  },
+  "cost-horror-self": {
+   "name": "Cost/Horror Self",
+   "group": "cost",
+   "description": "Take horror as an additional cost or built-in price of the card's effect, not as a fast or reaction cost (e.g. Ward of Protection)."
+  },
+  "cost-play-spend-action": {
+   "name": "Cost/Play Spend Action",
+   "group": "cost",
+   "description": "As an additional cost to play it, spend one or more actions on top of its resource cost (e.g. Bank Job)."
+  },
+  "cost-reaction-damage-self": {
+   "name": "Cost/Reaction Damage Self",
+   "group": "cost",
+   "description": "A reaction that costs taking damage on your investigator (e.g. Ritual Dagger)."
+  },
+  "cost-reaction-discard-self": {
+   "name": "Cost/Reaction Discard Self",
+   "group": "cost",
+   "description": "A reaction that costs discarding this card (e.g. Disc of Itzamna)."
+  },
+  "cost-reaction-exhaust-self": {
+   "name": "Cost/Reaction Exhaust Self",
+   "group": "cost",
+   "description": "A reaction that costs exhausting this card, including a conditional exhaust written into its effect (e.g. Rabbit's Foot)."
+  },
+  "cost-reaction-horror-self": {
+   "name": "Cost/Reaction Horror Self",
+   "group": "cost",
+   "description": "A reaction that costs taking horror on your investigator, not horror placed on the card itself (e.g. Meat Cleaver)."
+  },
+  "cost-reaction-spend-ammo": {
+   "name": "Cost/Reaction Spend Ammo",
+   "group": "cost",
+   "description": "A reaction that costs ammo, such as a counter-shot or follow-up attack (e.g. Service Revolver)."
+  },
+  "cost-reaction-spend-charge": {
+   "name": "Cost/Reaction Spend Charge",
+   "group": "cost",
+   "description": "A reaction that costs charges (e.g. Grotesque Statue)."
+  },
+  "cost-reaction-spend-clue": {
+   "name": "Cost/Reaction Spend Clue",
+   "group": "cost",
+   "description": "A reaction that costs one of your clues, placed on your location (e.g. Dr. William T. Maleson)."
+  },
+  "cost-reaction-spend-resource": {
+   "name": "Cost/Reaction Spend Resource",
+   "group": "cost",
+   "description": "A reaction that costs resources, from your pool or from resources such as evidence on the card (e.g. Lucky Dice)."
+  },
+  "cost-reaction-spend-secret": {
+   "name": "Cost/Reaction Spend Secret",
+   "group": "cost",
+   "description": "A reaction that costs secrets (e.g. Scrying Mirror)."
+  },
+  "cost-reaction-spend-supply": {
+   "name": "Cost/Reaction Spend Supply",
+   "group": "cost",
+   "description": "A reaction that costs supplies (e.g. Bandages)."
+  },
+  "customizable": {
+   "name": "Customizable",
+   "group": "customizable",
+   "description": "Comes with an upgrade sheet: spend experience to check boxes and unlock new abilities (e.g. Runic Axe)."
+  },
+  "damage-instead-fail-range": {
+   "name": "Damage/Instead Fail Range",
+   "group": "damage",
+   "description": "If the attack fails and would hit another investigator, it deals damage equal to how much you failed by, within set limits (e.g. Shotgun)."
+  },
+  "damage-instead-range": {
+   "name": "Damage/Instead Range",
+   "group": "damage",
+   "description": "Instead of standard damage, the attack deals damage equal to how much you succeed by, within a minimum and maximum (e.g. Shotgun)."
+  },
+  "damage-plus": {
+   "name": "Damage/Plus",
+   "group": "damage",
+   "description": "An attack or other damage effect deals extra damage (e.g. .45 Automatic)."
+  },
+  "damage-redirect-attack": {
+   "name": "Damage/Redirect Attack",
+   "group": "damage",
+   "description": "Turns an enemy's attack damage onto another enemy instead of you (e.g. Aquinnah); redirecting your own attack is Damage/Redirect Own Attack."
+  },
+  "damage-redirect-own-attack": {
+   "name": "Damage/Redirect Own Attack",
+   "group": "damage",
+   "description": "Moves your own attack's damage onto a different enemy (e.g. Oops!); an enemy's attack turned on another enemy is Damage/Redirect Attack."
+  },
+  "damage-spread": {
+   "name": "Damage/Spread",
+   "group": "damage",
+   "description": "Divide damage as you choose among several enemies at once (e.g. Flamethrower)."
+  },
+  "damage-to-investigator": {
+   "name": "Damage/To Investigator",
+   "group": "damage",
+   "description": "Deals damage to an investigator, yourself or others, as an effect or penalty (e.g. Dynamite Blast)."
+  },
+  "deck-discard-card-choose": {
+   "name": "Deck/Discard Card Choose",
+   "group": "deck",
+   "description": "Discard a card of your choice from your hand, often after drawing extra cards (e.g. Scroll of Prophecies)."
+  },
+  "deck-discard-card-random": {
+   "name": "Deck/Discard Card Random",
+   "group": "deck",
+   "description": "Discard a random card from your hand (e.g. Liquid Courage)."
+  },
+  "deck-discard-deck": {
+   "name": "Deck/Discard Deck",
+   "group": "deck",
+   "description": "Discard cards from a player deck, usually from the top (e.g. Short Supply)."
+  },
+  "deck-discard-encounter": {
+   "name": "Deck/Discard Encounter",
+   "group": "deck",
+   "description": "Discard cards from the encounter deck to thin out what's coming (e.g. Scroll of Secrets)."
+  },
+  "deck-draw-attached": {
+   "name": "Deck/Draw Attached",
+   "group": "deck",
+   "description": "Draws cards set aside under or attached to a card, not from a deck (e.g. Ancestral Knowledge)."
+  },
+  "deck-draw-encounter": {
+   "name": "Deck/Draw Encounter",
+   "group": "deck",
+   "description": "Voluntarily draw cards from the encounter deck, usually for a payoff (e.g. Drawn to the Flame)."
+  },
+  "deck-draw-fill-hand": {
+   "name": "Deck/Draw Fill Hand",
+   "group": "deck",
+   "description": "Draw until your hand reaches a set size, so the number of cards varies (e.g. Nothing Left to Lose)."
+  },
+  "deck-draw-investigator": {
+   "name": "Deck/Draw Investigator",
+   "group": "deck",
+   "description": "Lets you choose an investigator, possibly another player, to draw cards (e.g. Cryptic Research)."
+  },
+  "deck-draw-you": {
+   "name": "Deck/Draw You",
+   "group": "deck",
+   "description": "Draw cards from your deck (e.g. Rabbit's Foot)."
+  },
+  "deck-look-encounter": {
+   "name": "Deck/Look Encounter",
+   "group": "deck",
+   "description": "Looks at cards of the encounter deck (e.g. Scrying)."
+  },
+  "deck-look-investigator": {
+   "name": "Deck/Look Investigator",
+   "group": "deck",
+   "description": "Look at or reveal the top cards of another investigator's deck, maybe reordering them (e.g. Parallel Fates)."
+  },
+  "deck-look-place-bottom": {
+   "name": "Deck/Look Place Bottom",
+   "group": "deck",
+   "description": "Put a looked-at card on the bottom of its deck instead of back on top (e.g. Alyssa Graham)."
+  },
+  "deck-look-take": {
+   "name": "Deck/Look Take",
+   "group": "deck",
+   "description": "Takes cards you looked at into a hand, without searching (e.g. Scroll of Secrets)."
+  },
+  "deck-look-you": {
+   "name": "Deck/Look You",
+   "group": "deck",
+   "description": "Look at or reveal the top cards of your deck (or any player's), maybe reordering them, without searching (e.g. Unbridled Knowledge)."
+  },
+  "deck-restriction": {
+   "name": "Deck/Restriction",
+   "group": "deck",
+   "description": "Can only go in one specific investigator's deck, or in decks of investigators with certain traits (e.g. Roland's .38 Special)."
+  },
+  "deck-reveal-encounter": {
+   "name": "Deck/Reveal Encounter",
+   "group": "deck",
+   "description": "Reveals cards from the encounter deck for everyone to see (e.g. Antediluvian Hymn)."
+  },
+  "deck-search-discard": {
+   "name": "Deck/Search Discard",
+   "group": "deck",
+   "description": "Search a discard pile, yours or another investigator's, for a card (e.g. Smuggled Goods)."
+  },
+  "deck-search-encounter": {
+   "name": "Deck/Search Encounter",
+   "group": "deck",
+   "description": "Search the encounter deck for a card, usually to pull out an enemy (e.g. On the Hunt)."
+  },
+  "deck-search-investigator": {
+   "name": "Deck/Search Investigator",
+   "group": "deck",
+   "description": "Lets you choose an investigator, possibly another player, to search their deck for a card (e.g. No Stone Unturned)."
+  },
+  "deck-search-reaction": {
+   "name": "Deck/Search Reaction",
+   "group": "deck",
+   "description": "Triggers when this card is among the cards searched from your deck (e.g. Surprising Find)."
+  },
+  "deck-search-you": {
+   "name": "Deck/Search You",
+   "group": "deck",
+   "description": "Search your deck for a card (e.g. Research Librarian)."
+  },
+  "deck-shuffle-encounter": {
+   "name": "Deck/Shuffle Encounter",
+   "group": "deck",
+   "description": "Shuffle cards, often an enemy, into the encounter deck, or shuffle the encounter deck (e.g. Close Call)."
+  },
+  "deck-shuffle-player": {
+   "name": "Deck/Shuffle Player",
+   "group": "deck",
+   "description": "Shuffle cards into a player deck, or shuffle it after a search (e.g. Quantum Flux)."
+  },
+  "defeat-self": {
+   "name": "Defeat/Self",
+   "group": "defeat",
+   "description": "Defeats your own investigator on purpose as part of its effect (e.g. Ghastly Revelation)."
+  },
+  "discard-from-play-self": {
+   "name": "Discard/From Play Self",
+   "group": "discard",
+   "description": "Discards itself from play through its own effect or a Forced condition, not merely as an ability's cost (e.g. Baseball Bat)."
+  },
+  "discard-from-play-self-no-uses": {
+   "name": "Discard/From Play Self No Uses",
+   "group": "discard",
+   "description": "Discards itself once it runs out of uses or sealed tokens (e.g. First Aid)."
+  },
+  "discard-pile-to-deck": {
+   "name": "Discard Pile/To Deck",
+   "group": "discard-pile",
+   "description": "Puts cards from a discard pile back into a deck: the whole pile, chosen cards, or a card played from there (e.g. Quantum Flux)."
+  },
+  "discard-pile-to-hand": {
+   "name": "Discard Pile/To Hand",
+   "group": "discard-pile",
+   "description": "Return cards from your discard pile to your hand, or play them from there (e.g. Scavenging)."
+  },
+  "discard-treachery-in-play": {
+   "name": "Discard/Treachery in Play",
+   "group": "discard",
+   "description": "Discard a treachery that is already in play, such as one in a threat area; removal, not a cancel (e.g. Alter Fate)."
+  },
+  "doom-add": {
+   "name": "Doom/Add",
+   "group": "doom",
+   "description": "Places doom on your own cards, on an enemy or on the agenda, usually for a payoff (e.g. Arcane Initiate)."
+  },
+  "doom-check": {
+   "name": "Doom/Check",
+   "group": "doom",
+   "description": "Only works, scales, or triggers when there is doom on your cards or doom is placed on one (e.g. Prophesy, Blood of Thoth)."
+  },
+  "doom-move": {
+   "name": "Doom/Move",
+   "group": "doom",
+   "description": "Moves doom from one card to another, rather than removing it or placing new doom (e.g. Sin-Eater)."
+  },
+  "doom-prevent-advance": {
+   "name": "Doom/Prevent Advance",
+   "group": "doom",
+   "description": "Stalls the agenda: it can't advance by doom, some doom doesn't count, or doom can't be placed (e.g. Mystifying Song)."
+  },
+  "doom-remove": {
+   "name": "Doom/Remove",
+   "group": "doom",
+   "description": "Removes doom from a card: your own, an enemy, the agenda or any card in play (e.g. Moonlight Ritual)."
+  },
+  "dream-condition": {
+   "name": "Dream/Condition",
+   "group": "dream",
+   "description": "Counts the dreams on a dreaming card (e.g. Veil of Thalarion)."
+  },
+  "dream-flip-asset": {
+   "name": "Dream/Flip Asset",
+   "group": "dream",
+   "description": "Flips a card in play facedown with dreams on it, as a cost, a drawback or instead of losing it (e.g. Oathsworn)."
+  },
+  "dream-move": {
+   "name": "Dream/Move",
+   "group": "dream",
+   "description": "Moves dreams from one dreaming card to another (e.g. Grimoire of Ages)."
+  },
+  "dream-place": {
+   "name": "Dream/Place",
+   "group": "dream",
+   "description": "Places dreams on a dreaming card, as a cost or a drawback (e.g. Enchanting Fife)."
+  },
+  "dream-play": {
+   "name": "Dream/Play",
+   "group": "dream",
+   "description": "Helps play dreaming cards: more of them, for no cost or with fewer dreams (e.g. Staff of Atal)."
+  },
+  "dream-remove": {
+   "name": "Dream/Remove",
+   "group": "dream",
+   "description": "Removes dreams from a dreaming card, so it wakes sooner (e.g. Dream Mastery)."
+  },
+  "duration-enemy-phase": {
+   "name": "Duration/Enemy Phase",
+   "group": "duration",
+   "description": "The effect applies during the enemy phase (e.g. Lure)."
+  },
+  "duration-next": {
+   "name": "Duration/Next",
+   "group": "duration",
+   "description": "A one-shot effect that applies to your next skill test, attack, or similar event, then ends (e.g. Fieldwork)."
+  },
+  "duration-until-end-phase": {
+   "name": "Duration/Until End Phase",
+   "group": "duration",
+   "description": "The effect lasts until the end of the phase (e.g. Encyclopedia)."
+  },
+  "duration-until-end-round": {
+   "name": "Duration/Until End Round",
+   "group": "duration",
+   "description": "The effect lasts until the end of the round (e.g. Mind over Matter)."
+  },
+  "duration-until-end-turn": {
+   "name": "Duration/Until End Turn",
+   "group": "duration",
+   "description": "The effect lasts until the end of the turn (e.g. Will to Survive)."
+  },
+  "encounter-blank-text": {
+   "name": "Encounter/Blank Text",
+   "group": "encounter",
+   "description": "Treat an enemy's or treachery's text box as blank, removing its abilities and keywords but not its traits (e.g. Mind Wipe)."
+  },
+  "encounter-offload": {
+   "name": "Encounter/Offload",
+   "group": "encounter",
+   "description": "Another investigator resolves an encounter card you would have drawn (e.g. \"You handle this one!\")."
+  },
+  "enemy-cannot-attack": {
+   "name": "Enemy/Cannot Attack",
+   "group": "enemy",
+   "description": "The attached enemy cannot attack anyone while the card stays on it (e.g. Abyssal Rot)."
+  },
+  "enemy-cannot-move": {
+   "name": "Enemy/Cannot Move",
+   "group": "enemy",
+   "description": "The attached enemy cannot move, pinning it where it is (e.g. Virescent Rot); keeping enemies out of a location is Enemy/Cannot Move Into Location."
+  },
+  "enemy-cannot-move-into-location": {
+   "name": "Enemy/Cannot Move Into Location",
+   "group": "enemy",
+   "description": "Non-Elite enemies cannot move into the attached location, walling it off from enemy movement (e.g. Barricade)."
+  },
+  "enemy-does-not-ready": {
+   "name": "Enemy/Does Not Ready",
+   "group": "enemy",
+   "description": "Keeps an enemy from readying, so it stays exhausted through the next upkeep phase or while the card is attached (e.g. Slip Away)."
+  },
+  "enemy-elite-noneliteonly": {
+   "name": "Enemy/Elite Non-Elite Only",
+   "group": "enemy",
+   "description": "Only works against non-Elite enemies; an Elite enemy is unaffected (e.g. Disc of Itzamna). A weaker version against Elites is Elite Reduced Effect."
+  },
+  "enemy-elite-reducedeffect": {
+   "name": "Enemy/Elite Reduced Effect",
+   "group": "enemy",
+   "description": "Still works on an Elite enemy, but gives a weaker result against it than against a non-Elite (e.g. Spectral Razor)."
+  },
+  "enemy-engage-disengage": {
+   "name": "Enemy/Engage Disengage",
+   "group": "enemy",
+   "description": "Disengages you from enemies, or an enemy from everyone, usually as part of an escape; some versions leave the enemy ready (e.g. Elusive)."
+  },
+  "enemy-engage-effect": {
+   "name": "Enemy/Engage Effect",
+   "group": "enemy",
+   "description": "Causes one or more enemies to become engaged through a card effect rather than the basic engage action (e.g. Taunt)."
+  },
+  "enemy-engage-none": {
+   "name": "Enemy/Engage None",
+   "group": "enemy",
+   "description": "Only works while you are not engaged with any enemies (e.g. Pathfinder)."
+  },
+  "enemy-engage-not-with-you": {
+   "name": "Enemy/Engage Not with You",
+   "group": "enemy",
+   "description": "The effect targets, or gets a bonus against, an enemy that is not engaged with you (e.g. Springfield M1903)."
+  },
+  "enemy-engage-target-engaged": {
+   "name": "Enemy/Engage Target Engaged",
+   "group": "enemy",
+   "description": "The effect targets, or scales with, enemies already engaged with you (e.g. Mano a Mano)."
+  },
+  "enemy-engage-with-another": {
+   "name": "Enemy/Engage with Another",
+   "group": "enemy",
+   "description": "The effect targets, or changes when used against, an enemy engaged with another investigator (e.g. Blackjack)."
+  },
+  "enemy-engage-with-you": {
+   "name": "Enemy/Engage with You",
+   "group": "enemy",
+   "description": "Forces an enemy to engage you, pulling it off a teammate or onto you to tank it (e.g. Heroic Rescue). Effects on enemies already engaged with you are Engage Target Engaged."
+  },
+  "enemy-engage-with-you-multiple": {
+   "name": "Enemy/Engage with You Multiple",
+   "group": "enemy",
+   "description": "Engages several or all enemies at your location with you at once, pulling the whole fight onto you (e.g. Taunt)."
+  },
+  "enemy-evade-multiple": {
+   "name": "Enemy/Evade Multiple",
+   "group": "enemy",
+   "description": "Evades several or all enemies at once, such as each enemy engaged with you or at your location (e.g. Cunning Distraction)."
+  },
+  "enemy-exhaust": {
+   "name": "Enemy/Exhaust",
+   "group": "enemy",
+   "description": "Exhausts an enemy, so it won't attack or engage until it readies (e.g. Snare Trap)."
+  },
+  "enemy-ignore-keyword": {
+   "name": "Enemy/Ignore Keyword",
+   "group": "enemy",
+   "description": "Ignores or removes a specific enemy keyword such as aloof, retaliate, alert or elusive, without blanking the enemy (e.g. .45 Automatic)."
+  },
+  "enemy-mitigation-back-to-encounter-deck": {
+   "name": "Enemy/Mitigation Back to Encounter Deck",
+   "group": "enemy",
+   "description": "Shuffles an enemy back into the encounter deck, or places it on the top or bottom, getting rid of it for now (e.g. Close Call)."
+  },
+  "enemy-mitigation-defeat": {
+   "name": "Enemy/Mitigation Defeat",
+   "group": "enemy",
+   "description": "Defeats an enemy outright regardless of its remaining health, with no test, a special test, or a successful attack (e.g. Monster Slayer)."
+  },
+  "enemy-mitigation-discard": {
+   "name": "Enemy/Mitigation Discard",
+   "group": "enemy",
+   "description": "Discards an enemy outright, removing it from play without defeating it (e.g. Disc of Itzamna)."
+  },
+  "enemy-nonweakness": {
+   "name": "Enemy/Non-Weakness",
+   "group": "enemy",
+   "description": "Only works on non-weakness enemies; a weakness enemy cannot be chosen (e.g. Close Call)."
+  },
+  "enemy-target-attacking": {
+   "name": "Enemy/Target Attacking",
+   "group": "enemy",
+   "description": "A counterattack: your attack targets the enemy that attacked you (e.g. Counterpunch)."
+  },
+  "enemy-target-exhausted": {
+   "name": "Enemy/Target Exhausted",
+   "group": "enemy",
+   "description": "Only works on, or gets a bonus against, an exhausted enemy, so it pairs well with evading first (e.g. Sneak Attack)."
+  },
+  "enemy-trait-restriction": {
+   "name": "Enemy/Trait Restriction",
+   "group": "enemy",
+   "description": "Only works on enemies with a specific printed trait, such as Monster or Humanoid (e.g. Handcuffs)."
+  },
+  "enemy-value-damage": {
+   "name": "Enemy/Value Damage",
+   "group": "enemy",
+   "description": "Uses an enemy's damage value as a number, redirecting its attack's damage or setting a difficulty or reward (e.g. Aquinnah)."
+  },
+  "enemy-value-evade": {
+   "name": "Enemy/Value Evade",
+   "group": "enemy",
+   "description": "Uses an enemy's evade value as a number, such as a test's difficulty or a cost (e.g. Waylay)."
+  },
+  "enemy-value-evade-reduction": {
+   "name": "Enemy/Value Evade Reduction",
+   "group": "enemy",
+   "description": "Lowers an enemy's evade value, making it easier to evade (e.g. Stealth)."
+  },
+  "enemy-value-fight": {
+   "name": "Enemy/Value Fight",
+   "group": "enemy",
+   "description": "Uses an enemy's fight value as a number, usually as the difficulty of a test (e.g. Expose Weakness)."
+  },
+  "enemy-value-fight-reduction": {
+   "name": "Enemy/Value Fight Reduction",
+   "group": "enemy",
+   "description": "Lowers an enemy's fight value, making it easier to hit (e.g. Improvised Weapon)."
+  },
+  "enemy-value-health": {
+   "name": "Enemy/Value Health",
+   "group": "enemy",
+   "description": "Uses an enemy's printed health as a number, such as a reward for defeating it or a test's difficulty (e.g. Ancestral Token)."
+  },
+  "enemy-value-health-reduction": {
+   "name": "Enemy/Value Health Reduction",
+   "group": "enemy",
+   "description": "Lowers an enemy's health, so less damage is needed to defeat it (e.g. Wither, level 4)."
+  },
+  "enemy-value-horror": {
+   "name": "Enemy/Value Horror",
+   "group": "enemy",
+   "description": "Uses an enemy's horror value as a number, such as healing, a test's difficulty or a reward (e.g. Hand of Fate)."
+  },
+  "enemy-value-remaining-health": {
+   "name": "Enemy/Value Remaining Health",
+   "group": "enemy",
+   "description": "Cares about damage on an enemy or its remaining health, as a finisher that needs it low or a bonus that scales with it (e.g. Garrote Wire)."
+  },
+  "exile-self": {
+   "name": "Exile/Self",
+   "group": "exile",
+   "description": "This card is exiled when used: removed from your deck until you spend experience to buy it again (e.g. A Test of Will)."
+  },
+  "gain-alert": {
+   "name": "Gain/Alert",
+   "group": "gain",
+   "description": "Gives an enemy the alert keyword, so a failed evasion attempt against it provokes an attack (e.g. String Along)."
+  },
+  "gain-aloof": {
+   "name": "Gain/Aloof",
+   "group": "gain",
+   "description": "Gives an enemy the aloof keyword, so it won't engage you on its own (e.g. Hiding Spot)."
+  },
+  "gain-fast-other": {
+   "name": "Gain/Fast Other",
+   "group": "gain",
+   "description": "Play another card without spending an action — it gains fast, or you play it through a fast ability or reaction (e.g. Joey \"The Rat\" Vigil, Fence)."
+  },
+  "gain-resource-investigator": {
+   "name": "Gain/Resource Investigator",
+   "group": "gain",
+   "description": "Another investigator, or whoever performs the test, gains resources: economy support for the team (e.g. Stand Together)."
+  },
+  "gain-resource-move-investigator": {
+   "name": "Gain/Resource Move Investigator",
+   "group": "gain",
+   "description": "Moves or trades resources between investigators rather than gaining new ones (e.g. Teamwork)."
+  },
+  "gain-resource-you": {
+   "name": "Gain/Resource You",
+   "group": "gain",
+   "description": "You gain resources (e.g. Hot Streak)."
+  },
+  "gain-retaliate": {
+   "name": "Gain/Retaliate",
+   "group": "gain",
+   "description": "Gives an enemy the retaliate keyword, so a failed attack against it provokes an attack back (e.g. Knuckleduster)."
+  },
+  "hand-size-dependent": {
+   "name": "Hand Size/Dependent",
+   "group": "hand-size",
+   "description": "Scales with, or only works at, a number of cards in your hand; some reward a big hand, others punish it (e.g. Higher Education)."
+  },
+  "hand-size-max-decrease": {
+   "name": "Hand Size/Max Decrease",
+   "group": "hand-size",
+   "description": "Reduces your maximum hand size, forcing more discards in the upkeep phase: a drawback (e.g. Patrice Hathaway)."
+  },
+  "hand-size-max-increase": {
+   "name": "Hand Size/Max Increase",
+   "group": "hand-size",
+   "description": "Increases your maximum hand size, so you discard less at the end of the upkeep phase (e.g. Laboratory Assistant)."
+  },
+  "heal-damage-ally": {
+   "name": "Heal/Damage Ally",
+   "group": "heal",
+   "description": "Heals damage from an Ally or other asset, keeping it in play longer (e.g. Inspiring Presence)."
+  },
+  "heal-damage-investigator": {
+   "name": "Heal/Damage Investigator",
+   "group": "heal",
+   "description": "Heals damage from an investigator you choose, including other players (e.g. Emergency Aid)."
+  },
+  "heal-damage-self": {
+   "name": "Heal/Damage Self",
+   "group": "heal",
+   "description": "This card heals damage from itself, restoring its own soak over time (e.g. Jessica Hyde)."
+  },
+  "heal-damage-you": {
+   "name": "Heal/Damage You",
+   "group": "heal",
+   "description": "Heals damage from your own investigator (e.g. Second Wind)."
+  },
+  "heal-horror-ally": {
+   "name": "Heal/Horror Ally",
+   "group": "heal",
+   "description": "Heals horror from an Ally or other asset, keeping it in play longer (e.g. Inspiring Presence)."
+  },
+  "heal-horror-investigator": {
+   "name": "Heal/Horror Investigator",
+   "group": "heal",
+   "description": "Heals horror from an investigator you choose, including other players (e.g. Liquid Courage)."
+  },
+  "heal-horror-self": {
+   "name": "Heal/Horror Self",
+   "group": "heal",
+   "description": "This card heals horror from itself, restoring its own soak over time (e.g. Peter Sylvestre)."
+  },
+  "heal-horror-you": {
+   "name": "Heal/Horror You",
+   "group": "heal",
+   "description": "Heals horror from your own investigator (e.g. Moment of Respite)."
+  },
+  "keyword-dreaming": {
+   "name": "Keyword/Dreaming",
+   "group": "keyword",
+   "description": "Enters play facedown with dreams on it and wakes when they are gone (e.g. Knight's Longsword)."
+  },
+  "keyword-exceptional": {
+   "name": "Keyword/Exceptional",
+   "group": "keyword",
+   "description": "Costs twice its experience, with 1 copy per deck (e.g. Lucky Dice)."
+  },
+  "keyword-fast": {
+   "name": "Keyword/Fast",
+   "group": "keyword",
+   "description": "Is fast, so playing it doesn't cost an action (e.g. Working a Hunch)."
+  },
+  "keyword-myriad": {
+   "name": "Keyword/Myriad",
+   "group": "keyword",
+   "description": "Up to 3 copies per deck, where the other copies cost no experience (e.g. Easy Mark)."
+  },
+  "keyword-permanent": {
+   "name": "Keyword/Permanent",
+   "group": "keyword",
+   "description": "Starts each game in play and can't be discarded (e.g. Charisma)."
+  },
+  "keyword-researched": {
+   "name": "Keyword/Researched",
+   "group": "keyword",
+   "description": "Can only be taken by upgrading its unidentified or untranslated version (e.g. Strange Solution)."
+  },
+  "keyword-reward": {
+   "name": "Keyword/Reward",
+   "group": "keyword",
+   "description": "Earned as a reward from a scenario, then a card a deck can include (e.g. Aziza Steer)."
+  },
+  "keyword-starting": {
+   "name": "Keyword/Starting",
+   "group": "keyword",
+   "description": "One starting card may begin the game in your opening hand (e.g. Endurance, level 3)."
+  },
+  "limit-in-play": {
+   "name": "Limit/In Play",
+   "group": "limit",
+   "description": "A printed cap on how many cards with a trait can be in play, per investigator or per location (e.g. Moxie: Limit 1 Composure in play)."
+  },
+  "location-clue-exist": {
+   "name": "Location/Clue Exist",
+   "group": "location",
+   "description": "Only works, or gets stronger, while there is at least 1 clue on your location (e.g. Preposterous Sketches)."
+  },
+  "location-clue-zero": {
+   "name": "Location/Clue Zero",
+   "group": "location",
+   "description": "Only works when your location has no clues, or triggers when its last clue is discovered (e.g. Connect the Dots)."
+  },
+  "location-connecting-enemy": {
+   "name": "Location/Connecting Enemy",
+   "group": "location",
+   "description": "The effect targets an enemy at a connecting location, such as attacking, evading or pulling it from afar (e.g. Marksmanship)."
+  },
+  "location-connecting-investigator": {
+   "name": "Location/Connecting Investigator",
+   "group": "location",
+   "description": "The effect targets an investigator at a connecting location, reaching beyond your own location (e.g. Guardian Angel)."
+  },
+  "location-create-connection": {
+   "name": "Location/Create Connection",
+   "group": "location",
+   "description": "Creates a connection between locations that aren't normally connected, letting investigators move between them (e.g. Open Gate)."
+  },
+  "location-enemy-zero": {
+   "name": "Location/Enemy Zero",
+   "group": "location",
+   "description": "Only works when there are no enemies at your location, or moves you to a location with none (e.g. Moment of Respite)."
+  },
+  "location-ignore-effects": {
+   "name": "Location/Ignore Effects",
+   "group": "location",
+   "description": "Ignores effects or keywords on your location that would trigger while you act there (e.g. Read the Signs)."
+  },
+  "location-move-clue": {
+   "name": "Location/Move Clue",
+   "group": "location",
+   "description": "Moves or places clues onto a location, investigator or card instead of discovering them (e.g. Vantage Point)."
+  },
+  "location-move-damage": {
+   "name": "Location/Move Damage",
+   "group": "location",
+   "description": "Moves damage from you or your cards onto an enemy (e.g. Drain Essence)."
+  },
+  "location-move-enemy-control": {
+   "name": "Location/Move Enemy Control",
+   "group": "location",
+   "description": "Moves an enemy to a location of your choice, or controls where enemies move (e.g. Lure)."
+  },
+  "location-move-enemy-displace": {
+   "name": "Location/Move Enemy Displace",
+   "group": "location",
+   "description": "Pushes an enemy away, moving it to a connecting location or swapping places with it (e.g. Bait and Switch)."
+  },
+  "location-move-enemy-to-you": {
+   "name": "Location/Move Enemy to You",
+   "group": "location",
+   "description": "Pulls an enemy from another location to your location (e.g. \"Get over here!\")."
+  },
+  "location-move-investigator-any": {
+   "name": "Location/Move Investigator Any",
+   "group": "location",
+   "description": "Moves an investigator you choose, not only yourself, to another location (e.g. Shortcut)."
+  },
+  "location-move-investigator-performer": {
+   "name": "Location/Move Investigator Performer",
+   "group": "location",
+   "description": "The investigator performing the skill test moves, so this skill can help a teammate reposition (e.g. Survival Instinct)."
+  },
+  "location-move-investigator-self": {
+   "name": "Location/Move Investigator Self",
+   "group": "location",
+   "description": "You move to another location through a card effect, often without spending a move action (e.g. Think on Your Feet)."
+  },
+  "location-shroud-dependent": {
+   "name": "Location/Shroud Dependent",
+   "group": "location",
+   "description": "Uses a location's shroud value as a number, such as a difficulty, cost or condition (e.g. Lola Santiago)."
+  },
+  "location-shroud-reduction": {
+   "name": "Location/Shroud Reduction",
+   "group": "location",
+   "description": "Lowers a location's shroud, making it easier to investigate (e.g. Flashlight)."
+  },
+  "location-your-ally": {
+   "name": "Location/Your Ally",
+   "group": "location",
+   "description": "The effect targets an Ally asset at your location, yours or another investigator's (e.g. Inspiring Presence)."
+  },
+  "location-your-enemy": {
+   "name": "Location/Your Enemy",
+   "group": "location",
+   "description": "The effect targets an enemy at your location, whether or not it is engaged with you (e.g. Beat Cop)."
+  },
+  "location-your-investigator": {
+   "name": "Location/Your Investigator",
+   "group": "location",
+   "description": "The effect targets or helps an investigator at your location, including effects that reach any investigator anywhere (e.g. First Aid)."
+  },
+  "multiclass-class-count": {
+   "name": "Multiclass/Class Count",
+   "group": "multiclass",
+   "description": "Scales with the number of different classes among cards you control: the more classes, the bigger the payoff (e.g. Gang Up)."
+  },
+  "phase-repeat": {
+   "name": "Phase/Repeat",
+   "group": "phase",
+   "description": "Repeats an entire phase, such as taking a whole extra investigation phase (e.g. Ultimate Sacrifice)."
+  },
+  "phase-skip": {
+   "name": "Phase/Skip",
+   "group": "phase",
+   "description": "Skips a phase or a step of one, such as drawing encounter cards in the mythos phase (e.g. The Gold Pocket Watch)."
+  },
+  "play-area-from-investigator": {
+   "name": "Play Area/From Investigator",
+   "group": "play-area",
+   "description": "Plays or puts into play a card from another investigator's deck, discard pile or hand (e.g. A Chance Encounter)."
+  },
+  "play-area-into-play-from-deck": {
+   "name": "Play Area/Into Play From Deck",
+   "group": "play-area",
+   "description": "Puts a card directly into play from a deck, skipping your hand (e.g. Dr. Elli Horowitz)."
+  },
+  "play-area-into-play-from-discard": {
+   "name": "Play Area/Into Play From Discard",
+   "group": "play-area",
+   "description": "Puts a card directly into play from a discard pile (e.g. A Chance Encounter)."
+  },
+  "play-area-into-play-from-hand": {
+   "name": "Play Area/Into Play From Hand",
+   "group": "play-area",
+   "description": "Puts a card from your hand directly into play, skipping the normal play action or cost (e.g. Sleight of Hand)."
+  },
+  "play-area-play-from-other-zone": {
+   "name": "Play Area/Play From Other Zone",
+   "group": "play-area",
+   "description": "Plays a card, paying its cost, from outside your hand, such as a discard pile, your deck or another player's hand (e.g. Wendy's Amulet)."
+  },
+  "play-area-play-ignoring-cost": {
+   "name": "Play Area/Play Ignoring Cost",
+   "group": "play-area",
+   "description": "Plays a card without paying its resource cost (e.g. Easy Mark)."
+  },
+  "play-area-to-deck": {
+   "name": "Play Area/To Deck",
+   "group": "play-area",
+   "description": "Sends a card back into your deck instead of the discard pile, shuffled in or placed on the bottom (e.g. Improvised Shield)."
+  },
+  "play-area-to-hand": {
+   "name": "Play Area/To Hand",
+   "group": "play-area",
+   "description": "Returns a card from play to your hand, often to replay it or save it from the discard pile (e.g. Magnifying Glass)."
+  },
+  "ready-asset": {
+   "name": "Ready/Asset",
+   "group": "ready",
+   "description": "Readies another asset, sometimes only one of a certain trait or class, so its exhaust ability can be used again (e.g. Galvanize)."
+  },
+  "ready-self": {
+   "name": "Ready/Self",
+   "group": "ready",
+   "description": "Readies itself after being exhausted, so you can use its exhaust ability again (e.g. Mauser C96)."
+  },
+  "recursion-asset": {
+   "name": "Recursion/Asset",
+   "group": "recursion",
+   "description": "Gets an asset back from the discard pile, into your hand or straight into play (e.g. A Chance Encounter)."
+  },
+  "recursion-event": {
+   "name": "Recursion/Event",
+   "group": "recursion",
+   "description": "Gets an event back after it has been played, usually returning it from your discard pile to your hand (e.g. The Book of War)."
+  },
+  "recursion-play-from-discard": {
+   "name": "Recursion/Play From Discard",
+   "group": "recursion",
+   "description": "Play a card directly from your discard pile, without returning it to your hand first (e.g. Improvised Weapon)."
+  },
+  "recursion-replay": {
+   "name": "Recursion/Replay",
+   "group": "recursion",
+   "description": "Play an event a second time, or keep replaying it without it going to your discard pile (e.g. Double, Double)."
+  },
+  "recursion-self-to-hand": {
+   "name": "Recursion/Self to Hand",
+   "group": "recursion",
+   "description": "Returns itself to your hand instead of being discarded, often when you succeed by enough, so you can use it again (e.g. Opportunist)."
+  },
+  "recursion-skill": {
+   "name": "Recursion/Skill",
+   "group": "recursion",
+   "description": "Returns a committed skill card to your hand, or lets you commit a skill again from your discard pile (e.g. Try and Try Again)."
+  },
+  "remote-investigate": {
+   "name": "Remote/Investigate",
+   "group": "remote",
+   "description": "Investigate a location other than your own, as if you were there (e.g. In the Know)."
+  },
+  "remote-move": {
+   "name": "Remote/Move",
+   "group": "remote",
+   "description": "Move to a location that doesn't have to connect to yours, such as any revealed location (e.g. Elusive)."
+  },
+  "remote-play-event": {
+   "name": "Remote/Play Event",
+   "group": "remote",
+   "description": "Play an event as if you were at another location, such as a connecting one (e.g. Luke Robinson)."
+  },
+  "rfg-self": {
+   "name": "Remove From Game/Self",
+   "group": "rfg",
+   "description": "Removes itself from the game after use or as a cost: gone for this scenario, but unlike exile it needs no XP to return (e.g. The Gold Pocket Watch)."
+  },
+  "skill-commit-gain-icon": {
+   "name": "Skill Commit/Gain Icon",
+   "group": "skill-commit",
+   "description": "A committed card gains extra skill icons, often wild icons or a number that scales with a count (e.g. Leadership)."
+  },
+  "skill-commit-no-commit-icons": {
+   "name": "Skill Commit/No Commit Icons",
+   "group": "skill-commit",
+   "description": "An event with no skill icons at all, so it can never be committed to a skill test, only played (e.g. Lucky!)."
+  },
+  "skill-commit-nonskill-lv0-two-effective-icons": {
+   "name": "Skill Commit/Non-Skill Lv0 Two Effective Icons",
+   "group": "skill-commit",
+   "description": "A level 0 asset or event with two icons for the same skill (a wild counts), so it commits like a skill card (e.g. \"Look what I found!\")."
+  },
+  "skill-commit-nonskill-lv0-wild-icon": {
+   "name": "Skill Commit/Non-Skill Lv0 Wild Icon",
+   "group": "skill-commit",
+   "description": "A level 0 asset or event with a wild icon, so it doubles as a flexible commit to any skill test (e.g. Rabbit's Foot)."
+  },
+  "skill-commit-skill-double-icon": {
+   "name": "Skill Commit/Skill Double Icon",
+   "group": "skill-commit",
+   "description": "A skill card with two or more icons of the same skill, or two or more wild icons (e.g. Overpower)."
+  },
+  "skill-test-condition-fail": {
+   "name": "Skill Test Condition/Fail",
+   "group": "skill-test-condition",
+   "description": "Has an effect that happens only if the skill test fails, either a consolation or a penalty (e.g. Take Heart)."
+  },
+  "skill-test-condition-successful": {
+   "name": "Skill Test Condition/Successful",
+   "group": "skill-test-condition",
+   "description": "Has an effect that happens only if the skill test succeeds (e.g. Fearless); success effects on an attack or evasion are Successful During an Attack / Evade."
+  },
+  "skill-test-condition-successful-during-an-attack": {
+   "name": "Skill Test Condition/Successful During an Attack",
+   "group": "skill-test-condition",
+   "description": "Has an effect that happens only if an attack succeeds, such as extra damage (e.g. Vicious Blow)."
+  },
+  "skill-test-condition-successful-during-an-evade": {
+   "name": "Skill Test Condition/Successful During an Evade",
+   "group": "skill-test-condition",
+   "description": "Has an effect that happens only if an evasion attempt succeeds (e.g. Blinding Light)."
+  },
+  "skill-value-fail-by-dynamic": {
+   "name": "Skill Value/Fail By Dynamic",
+   "group": "skill-value",
+   "description": "A benefit that grows with how much you fail a skill test by (e.g. Rabbit's Foot, level 3)."
+  },
+  "skill-value-fail-by-exactly": {
+   "name": "Skill Value/Fail By Exactly",
+   "group": "skill-value",
+   "description": "Pays off only when you fail by an exact amount (e.g. Crystal Pendulum)."
+  },
+  "skill-value-fail-by-or-less": {
+   "name": "Skill Value/Fail By Or Less",
+   "group": "skill-value",
+   "description": "Rewards a near miss: triggers when you fail a skill test by a set amount or less (e.g. \"Look what I found!\")."
+  },
+  "skill-value-fail-by-or-more": {
+   "name": "Skill Value/Fail By Or More",
+   "group": "skill-value",
+   "description": "Triggers when you fail a skill test by a set amount or more (e.g. Precious Memento)."
+  },
+  "skill-value-from-resource": {
+   "name": "Skill Value/From Resource",
+   "group": "skill-value",
+   "description": "Adds to or sets your skill value based on how many resources you have, without spending them (e.g. Well Connected)."
+  },
+  "skill-value-margin-adjust": {
+   "name": "Skill Value/Margin Adjust",
+   "group": "skill-value",
+   "description": "Shifts or sets how much a skill test succeeds or fails by, setting up exact-margin payoffs (e.g. Steady-Handed)."
+  },
+  "skill-value-succeed-by-dynamic": {
+   "name": "Skill Value/Succeed By Dynamic",
+   "group": "skill-value",
+   "description": "The effect grows with how much you succeed by, \"for each point you succeed by\" (e.g. Shotgun)."
+  },
+  "skill-value-succeed-by-exactly": {
+   "name": "Skill Value/Succeed By Exactly",
+   "group": "skill-value",
+   "description": "Pays off only when you succeed by an exact amount (e.g. Katana)."
+  },
+  "skill-value-succeed-by-or-more": {
+   "name": "Skill Value/Succeed By Or More",
+   "group": "skill-value",
+   "description": "Gives a bonus only if you succeed by a set amount or more, such as 2 or more (e.g. Switchblade)."
+  },
+  "slot-additional-accessory": {
+   "name": "Slot/Additional Accessory",
+   "group": "slot",
+   "description": "Gives you an extra accessory slot, sometimes only for certain traits (e.g. Relic Hunter)."
+  },
+  "slot-additional-ally": {
+   "name": "Slot/Additional Ally",
+   "group": "slot",
+   "description": "Gives you an extra ally slot, sometimes only for certain allies (e.g. Charisma)."
+  },
+  "slot-additional-arcane": {
+   "name": "Slot/Additional Arcane",
+   "group": "slot",
+   "description": "Gives you an extra arcane slot, sometimes only for certain traits such as Spell (e.g. Book of Shadows)."
+  },
+  "slot-additional-hand": {
+   "name": "Slot/Additional Hand",
+   "group": "slot",
+   "description": "Gives you an extra hand slot, sometimes only for certain traits such as Weapon or Tome (e.g. Bandolier)."
+  },
+  "slot-additional-tarot": {
+   "name": "Slot/Additional Tarot",
+   "group": "slot",
+   "description": "Gives you an extra tarot slot (e.g. Anna Kaslow)."
+  },
+  "slot-convert": {
+   "name": "Slot/Convert",
+   "group": "slot",
+   "description": "Lets slots of one type hold cards that normally take up another type (e.g. The Hierophant • V)."
+  },
+  "slot-ignore": {
+   "name": "Slot/Ignore",
+   "group": "slot",
+   "description": "Lets certain assets take up none of the slots they normally would (e.g. Detective's Colt 1911s)."
+  },
+  "slot-share": {
+   "name": "Slot/Share",
+   "group": "slot",
+   "description": "Several copies of this card fit together in a single slot (e.g. Empower Self)."
+  },
+  "soak-health": {
+   "name": "Soak/Health",
+   "group": "soak",
+   "description": "An asset (usually an ally) with 2 or more health, so it can take damage for you and survive to be healed (e.g. Guard Dog)."
+  },
+  "soak-sanity": {
+   "name": "Soak/Sanity",
+   "group": "soak",
+   "description": "An asset (usually an ally) with 2 or more sanity, so it can take horror for you and survive to be healed (e.g. Dr. Milan Christopher)."
+  },
+  "stats-mod-add-stat": {
+   "name": "Stats Mod/Add Stat",
+   "group": "stats-mod",
+   "description": "Adds the value of a second skill on top of the skill being tested (e.g. Lockpicks)."
+  },
+  "stats-mod-boost-in-test-agility": {
+   "name": "Stats Mod/Boost in Test Agility",
+   "group": "stats-mod",
+   "description": "Gives you an agility bonus for a single skill test, such as one evasion attempt (e.g. Hard Knocks)."
+  },
+  "stats-mod-boost-in-test-any": {
+   "name": "Stats Mod/Boost in Test Any",
+   "group": "stats-mod",
+   "description": "Adds to your skill value for a single skill test, whatever skill is being tested (e.g. Lucky!)."
+  },
+  "stats-mod-boost-in-test-combat": {
+   "name": "Stats Mod/Boost in Test Combat",
+   "group": "stats-mod",
+   "description": "Gives you a combat bonus for a single skill test, such as one attack (e.g. Machete)."
+  },
+  "stats-mod-boost-in-test-intellect": {
+   "name": "Stats Mod/Boost in Test Intellect",
+   "group": "stats-mod",
+   "description": "Gives you an intellect bonus for a single skill test, such as one investigation (e.g. Hyperawareness)."
+  },
+  "stats-mod-boost-in-test-willpower": {
+   "name": "Stats Mod/Boost in Test Willpower",
+   "group": "stats-mod",
+   "description": "Gives you a willpower bonus for a single skill test (e.g. Arcane Studies)."
+  },
+  "stats-mod-boost-lasting-agility": {
+   "name": "Stats Mod/Boost Lasting Agility",
+   "group": "stats-mod",
+   "description": "Gives an agility bonus that lasts beyond one test, such as until the end of the round (e.g. Fight or Flight)."
+  },
+  "stats-mod-boost-lasting-any": {
+   "name": "Stats Mod/Boost Lasting Any",
+   "group": "stats-mod",
+   "description": "Gives a bonus to any skill that outlasts the current test, such as for your next test or until the end of the phase (e.g. Encyclopedia)."
+  },
+  "stats-mod-boost-lasting-combat": {
+   "name": "Stats Mod/Boost Lasting Combat",
+   "group": "stats-mod",
+   "description": "Gives a combat bonus that lasts beyond one test, such as until the end of the phase or round (e.g. Keen Eye)."
+  },
+  "stats-mod-boost-lasting-intellect": {
+   "name": "Stats Mod/Boost Lasting Intellect",
+   "group": "stats-mod",
+   "description": "Gives an intellect bonus that lasts beyond one test, such as until the end of the phase (e.g. Keen Eye)."
+  },
+  "stats-mod-boost-passive-agility": {
+   "name": "Stats Mod/Boost Passive Agility",
+   "group": "stats-mod",
+   "description": "An always-on agility bonus while the card is in play, sometimes only under a condition (e.g. Cat Burglar)."
+  },
+  "stats-mod-boost-passive-any": {
+   "name": "Stats Mod/Boost Passive Any",
+   "group": "stats-mod",
+   "description": "An always-on bonus to each of your skills or to your skill value, sometimes only in certain tests or conditions (e.g. Key of Ys)."
+  },
+  "stats-mod-boost-passive-combat": {
+   "name": "Stats Mod/Boost Passive Combat",
+   "group": "stats-mod",
+   "description": "An always-on combat bonus while the card is in play, sometimes only under a condition (e.g. Beat Cop)."
+  },
+  "stats-mod-boost-passive-intellect": {
+   "name": "Stats Mod/Boost Passive Intellect",
+   "group": "stats-mod",
+   "description": "An always-on intellect bonus while in play, sometimes only under a condition such as while investigating (e.g. Magnifying Glass)."
+  },
+  "stats-mod-boost-passive-willpower": {
+   "name": "Stats Mod/Boost Passive Willpower",
+   "group": "stats-mod",
+   "description": "An always-on willpower bonus while the card is in play, sometimes only under a condition (e.g. Holy Rosary)."
+  },
+  "stats-mod-pump-resource": {
+   "name": "Stats Mod/Pump Resource",
+   "group": "stats-mod",
+   "description": "Spend resources as many times as you like for a bigger skill bonus: the more you pay, the more you get (e.g. Physical Training)."
+  },
+  "stats-mod-pump-uses": {
+   "name": "Stats Mod/Pump Uses",
+   "group": "stats-mod",
+   "description": "Spend any number of uses from the card (ammo, charges, secrets or offerings) for a bigger bonus (e.g. M1918 BAR)."
+  },
+  "stats-mod-set-base": {
+   "name": "Stats Mod/Set Base",
+   "group": "stats-mod",
+   "description": "Sets a skill's base value to a fixed number instead of adding a bonus (e.g. Duke)."
+  },
+  "stats-mod-use-instead": {
+   "name": "Stats Mod/Use Instead",
+   "group": "stats-mod",
+   "description": "Lets a test use one skill in place of another, such as agility instead of combat (e.g. Backstab)."
+  },
+  "tank-move-damage-horror": {
+   "name": "Tank/Move Damage Horror",
+   "group": "tank",
+   "description": "Moves damage or horror already on player cards onto other player cards, rather than healing it (e.g. Solemn Vow)."
+  },
+  "tank-redirect-attack": {
+   "name": "Tank/Redirect Attack",
+   "group": "tank",
+   "description": "An enemy attacking another investigator resolves its attack against you instead (e.g. Heroic Rescue)."
+  },
+  "tank-redirect-damage-horror": {
+   "name": "Tank/Redirect Damage Horror",
+   "group": "tank",
+   "description": "Lets you or your cards take damage or horror dealt to other investigators (e.g. True Grit); taking the whole enemy attack instead is Tank/Redirect Attack."
+  },
+  "tank-redirect-encounter": {
+   "name": "Tank/Redirect Encounter",
+   "group": "tank",
+   "description": "Draw or resolve an encounter card in place of another investigator (e.g. \"Let me handle this!\")."
+  },
+  "test-difficulty-condition": {
+   "name": "Test Difficulty/Condition",
+   "group": "test-difficulty",
+   "description": "Only works when the test's difficulty meets a condition, such as being higher than your base skill value (e.g. Rise to the Occasion)."
+  },
+  "test-difficulty-increase": {
+   "name": "Test Difficulty/Increase",
+   "group": "test-difficulty",
+   "description": "Raises a skill test's difficulty, usually as a cost or drawback (e.g. Double or Nothing)."
+  },
+  "test-difficulty-reduce": {
+   "name": "Test Difficulty/Reduce",
+   "group": "test-difficulty",
+   "description": "Lowers a skill test's difficulty directly, rather than boosting your skill or reducing a location's shroud (e.g. Fine Clothes)."
+  },
+  "test-initiate-agility": {
+   "name": "Test/Initiate Agility",
+   "group": "test",
+   "description": "Has you or another investigator test agility against a difficulty set by the card, outside a normal evasion attempt (e.g. Waylay)."
+  },
+  "test-initiate-combat": {
+   "name": "Test/Initiate Combat",
+   "group": "test",
+   "description": "Has you or another investigator test combat against a difficulty set by the card, outside a normal attack (e.g. Interrogate)."
+  },
+  "test-initiate-intellect": {
+   "name": "Test/Initiate Intellect",
+   "group": "test",
+   "description": "Has you or another investigator test intellect against a difficulty set by the card, outside a normal investigation (e.g. Medical Texts)."
+  },
+  "test-initiate-willpower": {
+   "name": "Test/Initiate Willpower",
+   "group": "test",
+   "description": "Has you or another investigator test willpower against a difficulty set by the card (e.g. Liquid Courage)."
+  },
+  "test-repeat-failed": {
+   "name": "Test/Repeat Failed",
+   "group": "test",
+   "description": "Lets you attempt a failed skill test again (e.g. Live and Learn)."
+  },
+  "test-you-perform": {
+   "name": "Test/You Perform",
+   "group": "test",
+   "description": "Only works on skill tests you perform yourself, not on other investigators' tests (e.g. Opportunist)."
+  },
+  "testless-clue": {
+   "name": "Testless/Clue",
+   "group": "testless",
+   "description": "Discover clues without investigating or taking a test (e.g. Working a Hunch)."
+  },
+  "testless-damage-attacking-enemy": {
+   "name": "Testless/Damage Attacking Enemy",
+   "group": "testless",
+   "description": "Deal damage without a test to an enemy that attacks (e.g. Guard Dog)."
+  },
+  "testless-damage-connecting-location": {
+   "name": "Testless/Damage Connecting Location",
+   "group": "testless",
+   "description": "Deal damage without a test to an enemy at a connecting location or farther away (e.g. Dynamite Blast)."
+  },
+  "testless-damage-engaged-enemy": {
+   "name": "Testless/Damage Engaged Enemy",
+   "group": "testless",
+   "description": "Deal damage without a test to one enemy engaged with you, often one that just engaged you (e.g. Zoey's Cross)."
+  },
+  "testless-damage-evaded-enemy": {
+   "name": "Testless/Damage Evaded Enemy",
+   "group": "testless",
+   "description": "Deal damage without a test to the enemy you just evaded (e.g. Blinding Light)."
+  },
+  "testless-damage-your-location": {
+   "name": "Testless/Damage Your Location",
+   "group": "testless",
+   "description": "Deal damage to an enemy at your location without a test (e.g. Beat Cop)."
+  },
+  "testless-damage-your-location-multiple": {
+   "name": "Testless/Damage Your Location Multiple",
+   "group": "testless",
+   "description": "Deal damage to several or all enemies at a location at once, with no test against each one (e.g. Dynamite Blast)."
+  },
+  "testless-evade": {
+   "name": "Testless/Evade",
+   "group": "testless",
+   "description": "Evades an enemy you never test against — no evasion attempt against that enemy at all (e.g. Stray Cat, or the extra enemies Survival Instinct evades)."
+  },
+  "testless-move-enemy": {
+   "name": "Testless/Move Enemy",
+   "group": "testless",
+   "description": "Move an enemy away from you without a test (e.g. Warning Shot)."
+  },
+  "timing-after-discover-clue": {
+   "name": "Timing/After Discover Clue",
+   "group": "timing",
+   "description": "Triggers after you discover clues by any means, with or without a test, or after the last clue at your location is discovered (e.g. Alice Luxley)."
+  },
+  "timing-after-draw-card": {
+   "name": "Timing/After Draw Card",
+   "group": "timing",
+   "description": "Triggers when or after you draw cards from your deck (e.g. Dream-Enhancing Serum); not encounter draws, nor a card reacting to being drawn itself."
+  },
+  "timing-after-enemy-attacks": {
+   "name": "Timing/After Enemy Attacks",
+   "group": "timing",
+   "description": "Triggers after an enemy attacks you or an investigator at your location, even if the attack was canceled (e.g. Daniela Reyes)."
+  },
+  "timing-after-engage-enemy": {
+   "name": "Timing/After Engage Enemy",
+   "group": "timing",
+   "description": "Triggers when or after you become engaged with an enemy (e.g. Zoey's Cross)."
+  },
+  "timing-after-enters-play": {
+   "name": "Timing/After Enters Play",
+   "group": "timing",
+   "description": "Triggers after the card itself enters play, for a one-time effect on arrival such as a search or draw (e.g. Research Librarian)."
+  },
+  "timing-after-evade-enemy": {
+   "name": "Timing/After Evade Enemy",
+   "group": "timing",
+   "description": "Triggers after you evade an enemy, or after an enemy at your location is evaded (e.g. Pickpocketing)."
+  },
+  "timing-after-fail-skill-test": {
+   "name": "Timing/After Fail Skill Test",
+   "group": "timing",
+   "description": "Triggers after you fail a skill test, turning the failure into a benefit (e.g. Rabbit's Foot); a card's own \"if you fail\" clause doesn't count."
+  },
+  "timing-after-heal-horror": {
+   "name": "Timing/After Heal Horror",
+   "group": "timing",
+   "description": "Triggers after you heal horror, rewarding the healing rather than doing it (e.g. Carolyn Fern)."
+  },
+  "timing-after-play-card-of-trait": {
+   "name": "Timing/After Play Card of Trait",
+   "group": "timing",
+   "description": "Triggers when or after you play a card of a certain trait or type, such as a Spell or any event (e.g. Heirloom of Hyperborea)."
+  },
+  "timing-after-seal-cancel-ignore-token": {
+   "name": "Timing/After Seal Cancel Ignore Token",
+   "group": "timing",
+   "description": "Triggers after you seal, cancel or ignore a chaos token, or checks whether you did so this round (e.g. Oculus Mortuum)."
+  },
+  "timing-after-successfully-investigate": {
+   "name": "Timing/After Successfully Investigate",
+   "group": "timing",
+   "description": "Triggers each time you successfully investigate (e.g. Dr. Milan Christopher); a card's own \"Investigate. If you succeed…\" bonus doesn't count."
+  },
+  "timing-during-your-turn": {
+   "name": "Timing/During Your Turn",
+   "group": "timing",
+   "description": "Can only be played or used during your turn, or triggers on something you do during your turn (e.g. Working a Hunch)."
+  },
+  "timing-game-begins": {
+   "name": "Timing/Game Begins",
+   "group": "timing",
+   "description": "Takes effect as the game begins: start with a card in play or extra resources, or put a card from your opening hand into play (e.g. Ace of Swords)."
+  },
+  "timing-game-draw-opening-hands": {
+   "name": "Timing/Game Draw Opening Hands",
+   "group": "timing",
+   "description": "Triggers before, when or after you draw your opening hand, such as setting cards aside or changing its size (e.g. Stick to the Plan)."
+  },
+  "timing-game-ends": {
+   "name": "Timing/Game Ends",
+   "group": "timing",
+   "description": "Triggers when the game ends (or when you resign or are eliminated), often costing or rewarding you based on the card's state (e.g. Green Man Medallion)."
+  },
+  "timing-phase-enemy-begins": {
+   "name": "Timing/Phase Enemy Begins",
+   "group": "timing",
+   "description": "Triggers when the enemy phase begins (e.g. Infighting)."
+  },
+  "timing-phase-enemy-ends": {
+   "name": "Timing/Phase Enemy Ends",
+   "group": "timing",
+   "description": "Triggers at the end of the enemy phase (e.g. Hiding Spot)."
+  },
+  "timing-phase-investigation-begins": {
+   "name": "Timing/Phase Investigation Begins",
+   "group": "timing",
+   "description": "Triggers at the start of the investigation phase (e.g. Joe Diamond)."
+  },
+  "timing-phase-investigation-ends": {
+   "name": "Timing/Phase Investigation Ends",
+   "group": "timing",
+   "description": "Triggers when the investigation phase ends (e.g. Ultimate Sacrifice)."
+  },
+  "timing-phase-investigation-take-action": {
+   "name": "Timing/Phase Investigation Take Action",
+   "group": "timing",
+   "description": "Triggers after an action is performed, such as repeating or undoing it (e.g. Haste)."
+  },
+  "timing-phase-investigation-turn-begins": {
+   "name": "Timing/Phase Investigation Turn Begins",
+   "group": "timing",
+   "description": "Triggers when or after your turn begins (e.g. Leo Anderson)."
+  },
+  "timing-phase-investigation-turn-ends": {
+   "name": "Timing/Phase Investigation Turn Ends",
+   "group": "timing",
+   "description": "Triggers when or after your turn ends (e.g. Peter Sylvestre)."
+  },
+  "timing-phase-mythos-check-doom": {
+   "name": "Timing/Phase Mythos Check Doom",
+   "group": "timing",
+   "description": "Triggers when the doom threshold is checked, such as when the agenda would advance (e.g. Mystifying Song)."
+  },
+  "timing-phase-mythos-draw-encounter": {
+   "name": "Timing/Phase Mythos Draw Encounter",
+   "group": "timing",
+   "description": "Triggers at the mythos phase's \"draw encounter cards\" step, usually replacing your encounter draw (e.g. On the Hunt)."
+  },
+  "timing-phase-mythos-ends": {
+   "name": "Timing/Phase Mythos Ends",
+   "group": "timing",
+   "description": "Triggers at the end of the mythos phase (e.g. Dark Ritual)."
+  },
+  "timing-phase-upkeep-ends": {
+   "name": "Timing/Phase Upkeep Ends",
+   "group": "timing",
+   "description": "Triggers at the end of the upkeep phase, which is also the end of the round (e.g. Hired Muscle)."
+  },
+  "timing-skill-st1-determine-skill-type": {
+   "name": "Timing/Skill Test Step 1 Determine Skill Type",
+   "group": "timing",
+   "description": "Triggers as a skill test begins, before cards are committed, such as changing which skill is tested (e.g. Money Talks)."
+  },
+  "timing-skill-st2-commit-cards": {
+   "name": "Timing/Skill Test Step 2 Commit Cards",
+   "group": "timing",
+   "description": "Triggers when or after cards are committed to a skill test (e.g. Grisly Totem)."
+  },
+  "timing-skill-st3-reveal-chaos-token": {
+   "name": "Timing/Skill Test Step 3 Reveal Chaos Token",
+   "group": "timing",
+   "description": "Triggers around revealing chaos tokens in a skill test, including \"if a skull, cultist, tablet or elder thing is revealed\" riders (e.g. Shrivelling)."
+  },
+  "timing-skill-st4-apply-chaos-effect": {
+   "name": "Timing/Skill Test Step 4 Apply Chaos Effect",
+   "group": "timing",
+   "description": "Triggers as revealed chaos tokens' effects resolve, such as ignoring or reacting to their symbols (e.g. Defiance)."
+  },
+  "timing-skill-st6-determine-result": {
+   "name": "Timing/Skill Test Step 6 Determine Result",
+   "group": "timing",
+   "description": "Triggers when a skill test would succeed or fail, while the result can still change (e.g. Lucky!)."
+  },
+  "timing-skill-st7-apply-results": {
+   "name": "Timing/Skill Test Step 7 Apply Results",
+   "group": "timing",
+   "description": "Triggers after you succeed at or fail a skill test, as its results are applied (e.g. Lucky Cigarette Case)."
+  },
+  "timing-skill-st8-test-ends": {
+   "name": "Timing/Skill Test Step 8 Test Ends",
+   "group": "timing",
+   "description": "Triggers when or after a skill test ends, once all its results have resolved (e.g. Live and Learn)."
+  },
+  "timing-when-defeat-enemy": {
+   "name": "Timing/When Defeat Enemy",
+   "group": "timing",
+   "description": "Triggers after you (or someone at your location) defeat an enemy (e.g. Roland Banks); a weapon's own \"if this attack defeats\" bonus doesn't count."
+  },
+  "timing-when-enemy-attacks": {
+   "name": "Timing/When Enemy Attacks",
+   "group": "timing",
+   "description": "Triggers when an enemy attacks you or an investigator at your location, before the attack resolves, such as to cancel it (e.g. Dodge)."
+  },
+  "timing-when-enemy-enters-location": {
+   "name": "Timing/When Enemy Enters Location",
+   "group": "timing",
+   "description": "Triggers when an enemy enters a location by moving or spawning, usually the location this card is attached to (e.g. Snare Trap)."
+  },
+  "timing-when-enemy-spawns-your-location": {
+   "name": "Timing/When Enemy Spawns Your Location",
+   "group": "timing",
+   "description": "Triggers when an enemy spawns at your location (e.g. Disc of Itzamna)."
+  },
+  "timing-when-leaves-play": {
+   "name": "Timing/When Leaves Play",
+   "group": "timing",
+   "description": "Triggers when a card leaves play (defeated, discarded or otherwise), usually the card itself (e.g. Brother Xavier)."
+  },
+  "timing-when-search-deck": {
+   "name": "Timing/When Search Deck",
+   "group": "timing",
+   "description": "Triggers when an investigator would search their deck or the encounter deck, improving the search (e.g. Mandy Thompson)."
+  },
+  "timing-when-take-damage": {
+   "name": "Timing/When Take Damage",
+   "group": "timing",
+   "description": "Triggers when damage is dealt to or placed on you or one of your cards; some count only damage from an enemy attack (e.g. Guard Dog)."
+  },
+  "timing-when-take-horror": {
+   "name": "Timing/When Take Horror",
+   "group": "timing",
+   "description": "Triggers when horror is dealt to or placed on you or one of your cards (e.g. Agnes Baker); some count only horror from an enemy attack."
+  },
+  "timing-when-would-fail-test": {
+   "name": "Timing/When Would Fail Test",
+   "group": "timing",
+   "description": "Triggers when a skill test would fail, so a last-second boost can still flip it (e.g. Lucky!); once it has failed is Timing/After Fail Skill Test."
+  },
+  "trait-gain-relic": {
+   "name": "Trait/Gain Relic",
+   "group": "trait",
+   "description": "Can gain the Relic trait itself, through an upgrade (e.g. Runic Axe)."
+  },
+  "trait-support-ally": {
+   "name": "Trait/Support Ally",
+   "group": "trait",
+   "description": "Retrieves, plays, trades or protects Ally assets (e.g. A Chance Encounter)."
+  },
+  "trait-support-armor": {
+   "name": "Trait/Support Armor",
+   "group": "trait",
+   "description": "Pays for Armor cards (e.g. Bruiser)."
+  },
+  "trait-support-charm": {
+   "name": "Trait/Support Charm",
+   "group": "trait",
+   "description": "Finds, plays or pays for Charm assets (e.g. Mirror Form)."
+  },
+  "trait-support-firearm": {
+   "name": "Trait/Support Firearm",
+   "group": "trait",
+   "description": "Supports Firearm assets with extra ammo, attack bonuses, searches or discounts (e.g. Extra Ammunition)."
+  },
+  "trait-support-fortune": {
+   "name": "Trait/Support Fortune",
+   "group": "trait",
+   "description": "Pays for or boosts Fortune cards (e.g. Prophetic)."
+  },
+  "trait-support-illicit": {
+   "name": "Trait/Support Illicit",
+   "group": "trait",
+   "description": "Finds, speeds up or stores Illicit cards (e.g. Fence)."
+  },
+  "trait-support-innate": {
+   "name": "Trait/Support Innate",
+   "group": "trait",
+   "description": "Recovers or otherwise supports Innate skills (e.g. True Survivor)."
+  },
+  "trait-support-insight": {
+   "name": "Trait/Support Insight",
+   "group": "trait",
+   "description": "Finds, replays or rewards Insight events (e.g. Eidetic Memory)."
+  },
+  "trait-support-item": {
+   "name": "Trait/Support Item",
+   "group": "trait",
+   "description": "Retrieves, discounts, plays or trades Item assets (e.g. Scavenging)."
+  },
+  "trait-support-melee": {
+   "name": "Trait/Support Melee",
+   "group": "trait",
+   "description": "Rewards attacking with Melee assets, or helps pay for them (e.g. Flurry of Blows)."
+  },
+  "trait-support-practiced": {
+   "name": "Trait/Support Practiced",
+   "group": "trait",
+   "description": "Finds and commits Practiced skills (e.g. Practice Makes Perfect)."
+  },
+  "trait-support-ranged": {
+   "name": "Trait/Support Ranged",
+   "group": "trait",
+   "description": "Boosts attacks made with Ranged assets (e.g. Marksmanship)."
+  },
+  "trait-support-relic": {
+   "name": "Trait/Support Relic",
+   "group": "trait",
+   "description": "Finds, recharges or rewards controlling Relic assets (e.g. Dr. Elli Horowitz)."
+  },
+  "trait-support-science": {
+   "name": "Trait/Support Science",
+   "group": "trait",
+   "description": "Powers up or rewards controlling Science assets (e.g. Fine Tuning)."
+  },
+  "trait-support-spell": {
+   "name": "Trait/Support Spell",
+   "group": "trait",
+   "description": "Finds, discounts, recharges or rewards playing Spell cards (e.g. Book of Shadows)."
+  },
+  "trait-support-spirit": {
+   "name": "Trait/Support Spirit",
+   "group": "trait",
+   "description": "Finds or pays for Spirit cards (e.g. Boxing Gloves)."
+  },
+  "trait-support-supply": {
+   "name": "Trait/Support Supply",
+   "group": "trait",
+   "description": "Finds or stores Supply cards (e.g. Backpack)."
+  },
+  "trait-support-tactic": {
+   "name": "Trait/Support Tactic",
+   "group": "trait",
+   "description": "Finds, discounts or speeds up Tactic events (e.g. Chuck Fergus)."
+  },
+  "trait-support-talent": {
+   "name": "Trait/Support Talent",
+   "group": "trait",
+   "description": "Plays Talent assets at a discount or cashes them in for resources (e.g. the parallel Jenny Barnes)."
+  },
+  "trait-support-tarot": {
+   "name": "Trait/Support Tarot",
+   "group": "trait",
+   "description": "Finds, boosts or has room for Tarot cards (e.g. Moon Pendant)."
+  },
+  "trait-support-tome": {
+   "name": "Trait/Support Tome",
+   "group": "trait",
+   "description": "Finds, plays or rewards Tome assets, such as searching for one or a bonus while you control one (e.g. Research Librarian)."
+  },
+  "trait-support-tool": {
+   "name": "Trait/Support Tool",
+   "group": "trait",
+   "description": "Discounts, boosts or rewards controlling Tool assets (e.g. Wilson Richards)."
+  },
+  "trait-support-trick": {
+   "name": "Trait/Support Trick",
+   "group": "trait",
+   "description": "Finds, discounts or speeds up Trick cards (e.g. Chuck Fergus)."
+  },
+  "trait-support-weapon": {
+   "name": "Trait/Support Weapon",
+   "group": "trait",
+   "description": "Finds, plays or upgrades Weapon assets (e.g. Prepared for the Worst)."
+  },
+  "uses-accumulate": {
+   "name": "Uses/Accumulate",
+   "group": "uses",
+   "description": "Starts empty and builds up tokens on itself as you play (evidence, offerings and the like), then spends them for a payoff (e.g. Decorated Skull)."
+  },
+  "uses-board-marker": {
+   "name": "Uses/Board Marker",
+   "group": "uses",
+   "description": "Moves its tokens onto locations, enemies, or investigators as markers that power later effects there (e.g. Archive of Conduits)."
+  },
+  "uses-replenish": {
+   "name": "Uses/Replenish",
+   "group": "uses",
+   "description": "Refills its own uses up to a limit, each round or when a condition is met (e.g. Physical Training)."
+  },
+  "uses-self-place": {
+   "name": "Uses/Self Place",
+   "group": "uses",
+   "description": "Places a use token back on itself, often refunding one after a failed attack (e.g. .18 Derringer)."
+  },
+  "uses-starting-ammo": {
+   "name": "Uses/Starting Ammo",
+   "group": "uses",
+   "description": "Has a printed ammo pool, \"Uses (X ammo)\", spent to fuel its abilities (e.g. .45 Automatic)."
+  },
+  "uses-starting-charge": {
+   "name": "Uses/Starting Charge",
+   "group": "uses",
+   "description": "Has a printed charge pool, \"Uses (X charges)\", spent to fuel its abilities (e.g. Shrivelling)."
+  },
+  "uses-starting-durability": {
+   "name": "Uses/Starting Durability",
+   "group": "uses",
+   "description": "Has a printed durability pool, \"Uses (X durability)\", spent to boost the asset it is attached to (e.g. Jury-Rig)."
+  },
+  "uses-starting-evidence": {
+   "name": "Uses/Starting Evidence",
+   "group": "uses",
+   "description": "Has a printed evidence pool, \"Uses (X evidence)\", spent to fuel its abilities (e.g. Damning Testimony)."
+  },
+  "uses-starting-inspiration": {
+   "name": "Uses/Starting Inspiration",
+   "group": "uses",
+   "description": "Has a printed inspiration pool, \"Uses (X inspiration)\", spent to fuel its abilities (e.g. Book of Verse)."
+  },
+  "uses-starting-key": {
+   "name": "Uses/Starting Key",
+   "group": "uses",
+   "description": "Has a printed key pool, \"Uses (X keys)\", used up as you investigate with it (e.g. Old Keyring)."
+  },
+  "uses-starting-leyline": {
+   "name": "Uses/Starting Leyline",
+   "group": "uses",
+   "description": "Has a printed leyline pool, \"Uses (X leylines)\", moved onto the board to power its effects (e.g. Archive of Conduits)."
+  },
+  "uses-starting-lock": {
+   "name": "Uses/Starting Lock",
+   "group": "uses",
+   "description": "Has a printed lock pool, \"Uses (X locks)\" per investigator, removed to unlock its payoff (e.g. The Council's Coffer)."
+  },
+  "uses-starting-offering": {
+   "name": "Uses/Starting Offering",
+   "group": "uses",
+   "description": "Has a printed offering pool, \"Uses (X offerings)\", spent to fuel its abilities (e.g. Wolf Mask)."
+  },
+  "uses-starting-resource": {
+   "name": "Uses/Starting Resource",
+   "group": "uses",
+   "description": "Has a printed pool of resources on the card, \"Uses (X resources)\", kept separate from your resource pool (e.g. Physical Training)."
+  },
+  "uses-starting-secret": {
+   "name": "Uses/Starting Secret",
+   "group": "uses",
+   "description": "Has a printed secret pool, \"Uses (X secrets)\", spent to fuel its abilities (e.g. Old Book of Lore)."
+  },
+  "uses-starting-supply": {
+   "name": "Uses/Starting Supply",
+   "group": "uses",
+   "description": "Has a printed supply pool, \"Uses (X supplies)\", spent to fuel its abilities (e.g. Flashlight)."
+  },
+  "uses-starting-try": {
+   "name": "Uses/Starting Try",
+   "group": "uses",
+   "description": "Has a printed pool of tries, \"Uses (X tries)\", spent to fuel its ability (e.g. Try and Try Again)."
+  },
+  "uses-support-ammo": {
+   "name": "Uses/Support Ammo",
+   "group": "uses",
+   "description": "Gives your Firearms more ammo — adds it to them, or holds ammo they can spend as if it were their own (e.g. Extra Ammunition, Cleaning Kit)."
+  },
+  "uses-support-charge": {
+   "name": "Uses/Support Charge",
+   "group": "uses",
+   "description": "Gives your assets more charges — adds or moves charges onto them, or holds charges they can spend as if they were their own (e.g. Book of Shadows, Lost Arcana)."
+  },
+  "uses-support-evidence": {
+   "name": "Uses/Support Evidence",
+   "group": "uses",
+   "description": "Adds evidence to an asset you control (e.g. Darrell Simmons)."
+  },
+  "uses-support-secret": {
+   "name": "Uses/Support Secret",
+   "group": "uses",
+   "description": "Gives your assets more secrets — adds or moves secrets onto them, or holds secrets they can spend as if they were their own (e.g. Truth from Fiction, Typewriter)."
+  },
+  "uses-support-supply": {
+   "name": "Uses/Support Supply",
+   "group": "uses",
+   "description": "Gives your assets more supplies — adds them, or holds supplies they can spend as if they were their own (e.g. Emergency Cache, Cleaning Kit)."
+  },
+  "victory-display-add-encounter": {
+   "name": "Victory/Display Add Encounter",
+   "group": "victory",
+   "description": "Adds an encounter card, such as a defeated enemy or a passed treachery, to the victory display (e.g. The Eye of Truth)."
+  },
+  "victory-display-self": {
+   "name": "Victory/Display Self",
+   "group": "victory",
+   "description": "Adds itself to the victory display, often scoring victory points or extra experience (e.g. Delve Too Deep)."
+  }
+ },
+ "compounds": {
+  "c-action-compression": {
+   "name": "Action Compression",
+   "description": "Do MORE PER ACTION — cheaper/free activations, an extra attack inside one action, or readying to act again. (Simply gaining extra actions is Extra Actions, not compression.)",
+   "members": [
+    {
+     "tag": "action-activate-ignoring-cost"
+    },
+    {
+     "tag": "action-activate-from-hand"
+    },
+    {
+     "tag": "action-additional-attack"
+    },
+    {
+     "tag": "ready-self"
+    },
+    {
+     "tag": "ready-asset"
+    }
+   ]
+  },
+  "c-action-uses-cost": {
+   "name": "Action Uses-Count Cost",
+   "description": "An action ability paid for by spending a printed use token — the \"Uses (N): spend 1\" weapon, tool, and spell engine.",
+   "members": [
+    {
+     "tag": "cost-action-spend-charge"
+    },
+    {
+     "tag": "cost-action-spend-ammo"
+    },
+    {
+     "tag": "cost-action-spend-supply"
+    },
+    {
+     "tag": "cost-action-spend-secret"
+    }
+   ]
+  },
+  "c-additional-slot": {
+   "name": "Additional Slot",
+   "description": "Grants an extra play slot (arcane, hand, ally, accessory, tarot) so you can field more assets (Book of Shadows, Charisma).",
+   "members": [
+    {
+     "tag": "slot-additional-accessory"
+    },
+    {
+     "tag": "slot-additional-ally"
+    },
+    {
+     "tag": "slot-additional-arcane"
+    },
+    {
+     "tag": "slot-additional-hand"
+    },
+    {
+     "tag": "slot-additional-tarot"
+    }
+   ]
+  },
+  "c-agility-boost": {
+   "name": "Agility Boost",
+   "description": "Makes you better at EVADING — any agility boost, whether for one test, passive, or lasting.",
+   "members": [
+    {
+     "tag": "stats-mod-boost-in-test-agility"
+    },
+    {
+     "tag": "stats-mod-boost-passive-agility"
+    },
+    {
+     "tag": "stats-mod-boost-lasting-agility"
+    }
+   ]
+  },
+  "c-ally-healing": {
+   "name": "Ally Healing",
+   "description": "Heals an ally asset (damage or horror) — the keep-your-allies-alive package (First Aid, Emergency Aid).",
+   "members": [
+    {
+     "tag": "heal-damage-ally"
+    },
+    {
+     "tag": "heal-horror-ally"
+    }
+   ]
+  },
+  "c-ally-support": {
+   "name": "Ally Support",
+   "description": "Cares about Ally assets — ally slots, readying allies, buffing their health and sanity.",
+   "members": [
+    {
+     "tag": "trait-support-ally"
+    },
+    {
+     "tag": "slot-additional-ally"
+    },
+    {
+     "tag": "ready-asset",
+     "where": {
+      "restrictedToTrait": "Ally"
+     }
+    },
+    {
+     "tag": "buff-asset-health"
+    },
+    {
+     "tag": "buff-asset-sanity"
+    }
+   ]
+  },
+  "c-area-damage": {
+   "name": "Area Damage",
+   "description": "Hits MULTIPLE enemies at once — every enemy at a location, or damage spread among them.",
+   "members": [
+    {
+     "tag": "testless-damage-your-location-multiple"
+    },
+    {
+     "tag": "damage-spread"
+    }
+   ]
+  },
+  "c-attack-mitigation": {
+   "name": "Attack Mitigation",
+   "description": "Stops an enemy attack from landing on you — cancels, \"cannot attack you\", redirecting the damage to another enemy.",
+   "members": [
+    {
+     "tag": "cancel-attack"
+    },
+    {
+     "tag": "buff-cannot-attack-you"
+    },
+    {
+     "tag": "enemy-cannot-attack"
+    },
+    {
+     "tag": "damage-redirect-attack"
+    }
+   ]
+  },
+  "c-big-hand": {
+   "name": "Big Hand",
+   "description": "Cares about how many cards are in your hand — scaling with, or raising, your hand size (Harvey Walters).",
+   "members": [
+    {
+     "tag": "condition-hand-size",
+     "where": {
+      "comparison": "min"
+     }
+    },
+    {
+     "tag": "hand-size-dependent",
+     "where": {
+      "comparison": "min"
+     }
+    },
+    {
+     "tag": "hand-size-max-increase"
+    }
+   ]
+  },
+  "c-big-money": {
+   "name": "Big Money",
+   "description": "Cares about HAVING a large resource pool — converting resources into power or scaling with how many you hold. (Merely generating resources is Economy.)",
+   "members": [
+    {
+     "tag": "skill-value-from-resource"
+    },
+    {
+     "tag": "condition-resource",
+     "where": {
+      "comparison": "min"
+     }
+    }
+   ]
+  },
+  "c-bless": {
+   "name": "Bless",
+   "description": "Plays with bless tokens — adds, removes, seals, counts or pays them off (Sister Mary).",
+   "members": [
+    {
+     "tag": "chaos-bag-add-bless"
+    },
+    {
+     "tag": "chaos-bag-remove-bless"
+    },
+    {
+     "tag": "chaos-bag-replace"
+    },
+    {
+     "tag": "chaos-seal-token-bless"
+    },
+    {
+     "tag": "chaos-reveal-token-bless"
+    },
+    {
+     "tag": "chaos-bag-count-condition",
+     "unless": {
+      "token": "curse"
+     }
+    }
+   ]
+  },
+  "c-bless-curse-bag": {
+   "name": "Bless Curse Bag",
+   "description": "Adds, removes, replaces, seals, or counts Bless / Curse tokens in the chaos bag, or pays off revealing them.",
+   "members": [
+    {
+     "tag": "chaos-bag-add-bless"
+    },
+    {
+     "tag": "chaos-bag-add-curse"
+    },
+    {
+     "tag": "chaos-bag-remove-bless"
+    },
+    {
+     "tag": "chaos-bag-remove-curse"
+    },
+    {
+     "tag": "chaos-bag-replace"
+    },
+    {
+     "tag": "chaos-seal-token-bless"
+    },
+    {
+     "tag": "chaos-seal-token-curse"
+    },
+    {
+     "tag": "chaos-reveal-token-bless"
+    },
+    {
+     "tag": "chaos-reveal-token-curse"
+    },
+    {
+     "tag": "chaos-bag-count-condition"
+    }
+   ]
+  },
+  "c-bold-action": {
+   "name": "Bold Action",
+   "description": "Bundles a basic action (Fight / Evade / Investigate / Parley / Resign) into the card's own ability, whichever action it is.",
+   "members": [
+    {
+     "tag": "action-bold-fight"
+    },
+    {
+     "tag": "action-bold-evade"
+    },
+    {
+     "tag": "action-bold-investigate"
+    },
+    {
+     "tag": "action-bold-parley"
+    },
+    {
+     "tag": "action-bold-resign"
+    }
+   ]
+  },
+  "c-cancel": {
+   "name": "Cancel",
+   "description": "Negates an incoming thing outright — an attack, damage, horror, a draw, a test result, a weakness, or another effect (a Diana Stanley payoff).",
+   "members": [
+    {
+     "tag": "cancel-attack"
+    },
+    {
+     "tag": "cancel-chaos"
+    },
+    {
+     "tag": "cancel-damage"
+    },
+    {
+     "tag": "cancel-encounter-draw"
+    },
+    {
+     "tag": "cancel-encounter-effect"
+    },
+    {
+     "tag": "cancel-horror"
+    },
+    {
+     "tag": "cancel-revelation"
+    },
+    {
+     "tag": "cancel-lose-action"
+    },
+    {
+     "tag": "cancel-lose-resource"
+    },
+    {
+     "tag": "cancel-discard-from-hand"
+    },
+    {
+     "tag": "cancel-failed-test-effects"
+    },
+    {
+     "tag": "cancel-weakness-draw"
+    },
+    {
+     "tag": "cancel-use-instead"
+    },
+    {
+     "tag": "cancel-doom"
+    },
+    {
+     "tag": "cancel-own-effect"
+    }
+   ]
+  },
+  "c-cancel-effect": {
+   "name": "Cancel Effect",
+   "description": "Cancels a card or game effect other than a chaos token: an attack, damage, horror, a revelation and more (Diana Stanley).",
+   "members": [
+    {
+     "tag": "cancel-attack"
+    },
+    {
+     "tag": "cancel-damage",
+     "unless": {
+      "ignore": true
+     }
+    },
+    {
+     "tag": "cancel-horror",
+     "unless": {
+      "ignore": true
+     }
+    },
+    {
+     "tag": "cancel-encounter-draw"
+    },
+    {
+     "tag": "cancel-encounter-effect"
+    },
+    {
+     "tag": "cancel-revelation"
+    },
+    {
+     "tag": "cancel-failed-test-effects"
+    },
+    {
+     "tag": "cancel-doom"
+    },
+    {
+     "tag": "cancel-own-effect"
+    },
+    {
+     "tag": "cancel-weakness-draw",
+     "unless": {
+      "ignore": true
+     }
+    }
+   ]
+  },
+  "c-chaos-token-control": {
+   "name": "Chaos Token Control",
+   "description": "Plays with the chaos-bag draw: reveal more, ignore, cancel, predict, change a modifier, treat tokens as something else, or seal bad tokens away.",
+   "members": [
+    {
+     "tag": "chaos-reveal-more"
+    },
+    {
+     "tag": "chaos-reveal-another-instead"
+    },
+    {
+     "tag": "chaos-reveal-sealed-instead"
+    },
+    {
+     "tag": "chaos-resolve-choose"
+    },
+    {
+     "tag": "chaos-ignore-effect"
+    },
+    {
+     "tag": "chaos-ignore-modifier"
+    },
+    {
+     "tag": "chaos-do-not-reveal"
+    },
+    {
+     "tag": "chaos-modifier"
+    },
+    {
+     "tag": "chaos-treat-token-as"
+    },
+    {
+     "tag": "chaos-resolve-additional"
+    },
+    {
+     "tag": "chaos-predict"
+    },
+    {
+     "tag": "cancel-chaos"
+    },
+    {
+     "tag": "chaos-seal-revealed"
+    },
+    {
+     "tag": "chaos-seal-token-any"
+    },
+    {
+     "tag": "chaos-seal-token-auto-fail"
+    },
+    {
+     "tag": "chaos-seal-token-skull"
+    },
+    {
+     "tag": "chaos-seal-token-cultist"
+    },
+    {
+     "tag": "chaos-seal-token-tablet"
+    },
+    {
+     "tag": "chaos-seal-token-elder-thing"
+    }
+   ]
+  },
+  "c-chaos-token-downside": {
+   "name": "Chaos Token Downside",
+   "description": "Suffers when a bad chaos symbol is revealed — the risk side of spell weapons (Shrivelling, Blinding Light).",
+   "members": [
+    {
+     "tag": "chaos-downside-damage"
+    },
+    {
+     "tag": "chaos-downside-horror"
+    },
+    {
+     "tag": "chaos-downside-resource"
+    },
+    {
+     "tag": "chaos-downside-action"
+    },
+    {
+     "tag": "chaos-downside-discard"
+    }
+   ]
+  },
+  "c-clue-on-location": {
+   "name": "Clue On Location",
+   "description": "Cares about whether clues are ON a location — keyed to clue presence/absence, or dropping clues to set that up.",
+   "members": [
+    {
+     "tag": "location-clue-exist"
+    },
+    {
+     "tag": "location-clue-zero"
+    },
+    {
+     "tag": "clue-place-your-location"
+    },
+    {
+     "tag": "cost-free-spend-clue"
+    },
+    {
+     "tag": "cost-reaction-spend-clue"
+    }
+   ]
+  },
+  "c-clue-tech": {
+   "name": "Clue Tech",
+   "description": "Clue-finding technology: discover clues bypassing or easing the investigate test — discover-without-investigating, shroud reduction, or testless clues. (Extra clues on a SUCCESSFUL investigation is not clue-tech — see Investigate.)",
+   "members": [
+    {
+     "tag": "location-shroud-reduction"
+    },
+    {
+     "tag": "testless-clue"
+    },
+    {
+     "tag": "clue-discover-any-location"
+    },
+    {
+     "tag": "clue-discover-connecting-location"
+    },
+    {
+     "tag": "clue-discover-your-location"
+    }
+   ]
+  },
+  "c-combat-boost": {
+   "name": "Combat Boost",
+   "description": "Makes you better at FIGHTING — any combat boost, whether for one test, passive, or lasting.",
+   "members": [
+    {
+     "tag": "stats-mod-boost-in-test-combat"
+    },
+    {
+     "tag": "stats-mod-boost-passive-combat"
+    },
+    {
+     "tag": "stats-mod-boost-lasting-combat"
+    }
+   ]
+  },
+  "c-commit": {
+   "name": "Commit",
+   "description": "The committing-skill-cards archetype — commit to others, from outside your hand, fetch skills, add icons, or care how many cards are committed (Winifred Habbamock).",
+   "members": [
+    {
+     "tag": "commit-other-investigator"
+    },
+    {
+     "tag": "commit-from-non-hand"
+    },
+    {
+     "tag": "commit-fetch"
+    },
+    {
+     "tag": "skill-commit-gain-icon"
+    },
+    {
+     "tag": "commit-count-condition"
+    }
+   ]
+  },
+  "c-conditional-passive-boost": {
+   "name": "Conditional Passive Boost",
+   "description": "An always-on boost that only applies to one kind of action (Magnifying Glass: +1 intellect only while investigating).",
+   "members": [
+    {
+     "tag": "stats-mod-boost-passive-combat",
+     "where": {
+      "action": "fight"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-passive-agility",
+     "where": {
+      "action": "evade"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-passive-intellect",
+     "where": {
+      "action": "investigate"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-passive-any",
+     "where": {
+      "action": "fight"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-passive-any",
+     "where": {
+      "action": "evade"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-passive-any",
+     "where": {
+      "action": "parley"
+     }
+    }
+   ]
+  },
+  "c-cross-deck": {
+   "name": "Cross-Deck (Borrow)",
+   "description": "Uses a card or resources belonging to another investigator — play a teammate’s card, or move resources between investigators.",
+   "members": [
+    {
+     "tag": "play-area-from-investigator"
+    },
+    {
+     "tag": "gain-resource-move-investigator"
+    }
+   ]
+  },
+  "c-curse": {
+   "name": "Curse",
+   "description": "Plays with curse tokens — adds, removes, seals, counts or pays them off.",
+   "members": [
+    {
+     "tag": "chaos-bag-add-curse"
+    },
+    {
+     "tag": "chaos-bag-remove-curse"
+    },
+    {
+     "tag": "chaos-bag-replace"
+    },
+    {
+     "tag": "chaos-seal-token-curse"
+    },
+    {
+     "tag": "chaos-reveal-token-curse"
+    },
+    {
+     "tag": "chaos-bag-count-condition",
+     "unless": {
+      "token": "bless"
+     }
+    }
+   ]
+  },
+  "c-deck-progression": {
+   "name": "c-deck-progression",
+   "members": [
+    {
+     "tag": "campaign-experience"
+    },
+    {
+     "tag": "victory-display-self"
+    },
+    {
+     "tag": "campaign-upgrade-discount"
+    },
+    {
+     "tag": "campaign-purchase-discount"
+    },
+    {
+     "tag": "campaign-upgrade-sheet"
+    }
+   ]
+  },
+  "c-deck-search": {
+   "name": "Deck Search",
+   "description": "Searches an investigator's deck, or pays off being found by a search (Mandy Thompson).",
+   "members": [
+    {
+     "tag": "deck-search-you"
+    },
+    {
+     "tag": "deck-search-investigator"
+    },
+    {
+     "tag": "deck-search-reaction"
+    }
+   ]
+  },
+  "c-difficulty-reduction": {
+   "name": "Difficulty Reduction",
+   "description": "Every way to lower the effective difficulty (target number) of a test — a direct difficulty cut or a location's shroud reduction. The target-lowering counterpart to boosting your own skill value.",
+   "members": [
+    {
+     "tag": "test-difficulty-reduce"
+    },
+    {
+     "tag": "location-shroud-reduction"
+    },
+    {
+     "tag": "enemy-value-fight-reduction"
+    },
+    {
+     "tag": "enemy-value-evade-reduction"
+    }
+   ]
+  },
+  "c-discard-pile-value": {
+   "name": "Discard Pile Value",
+   "description": "Gets value back out of the discard pile — play, commit, or put cards into play from it, or return them to hand or deck.",
+   "members": [
+    {
+     "tag": "recursion-play-from-discard"
+    },
+    {
+     "tag": "recursion-event"
+    },
+    {
+     "tag": "recursion-asset"
+    },
+    {
+     "tag": "play-area-into-play-from-discard"
+    },
+    {
+     "tag": "commit-from-non-hand",
+     "where": {
+      "source": "discard"
+     }
+    },
+    {
+     "tag": "discard-pile-to-hand"
+    },
+    {
+     "tag": "discard-pile-to-deck"
+    }
+   ]
+  },
+  "c-discard-self": {
+   "name": "Discard Self",
+   "description": "Discards itself as the cost of a triggered ability (Beat Cop, Knife, Stray Cat) — the discard-for-value archetype.",
+   "members": [
+    {
+     "tag": "cost-free-discard-self"
+    },
+    {
+     "tag": "cost-reaction-discard-self"
+    },
+    {
+     "tag": "cost-action-discard-self"
+    },
+    {
+     "tag": "action-activate-from-hand",
+     "where": {
+      "discardInstead": true
+     }
+    }
+   ]
+  },
+  "c-doom-adding": {
+   "name": "Doom Adding",
+   "description": "Puts doom into play for power — on cards you control (the Marie / Amina archetype), on an enemy or on the agenda — or pays doom as a cost.",
+   "members": [
+    {
+     "tag": "doom-add"
+    },
+    {
+     "tag": "cost-add-doom-self"
+    }
+   ]
+  },
+  "c-doom-control": {
+   "name": "Doom Control",
+   "description": "Keeps doom from advancing the agenda — remove it, move it, or stop it counting or being placed (Mystifying Song, Moonlight Ritual).",
+   "members": [
+    {
+     "tag": "doom-remove"
+    },
+    {
+     "tag": "doom-move"
+    },
+    {
+     "tag": "doom-prevent-advance"
+    }
+   ]
+  },
+  "c-doom-play": {
+   "name": "Doom Play",
+   "description": "Places doom on your own cards or on an enemy for a benefit, cleans it up, or plays off of it (Marie Lambeau, Amina Zidane). Removing doom from the agenda or an enemy is Doom Control.",
+   "members": [
+    {
+     "tag": "cost-add-doom-self"
+    },
+    {
+     "tag": "doom-add",
+     "unless": {
+      "target": "agenda"
+     }
+    },
+    {
+     "tag": "doom-remove",
+     "where": {
+      "from": "own-card"
+     }
+    },
+    {
+     "tag": "doom-move"
+    },
+    {
+     "tag": "doom-check"
+    }
+   ]
+  },
+  "c-draw": {
+   "name": "Draw",
+   "description": "Refills your hand — draw cards for yourself or another investigator (the Harvey Walters engine).",
+   "members": [
+    {
+     "tag": "deck-draw-you"
+    },
+    {
+     "tag": "deck-draw-investigator"
+    },
+    {
+     "tag": "deck-draw-fill-hand"
+    }
+   ]
+  },
+  "c-dreaming": {
+   "name": "Dreaming",
+   "description": "Dreaming cards and everything that works with dreams.",
+   "members": [
+    {
+     "tag": "keyword-dreaming"
+    },
+    {
+     "tag": "dream-remove"
+    },
+    {
+     "tag": "dream-move"
+    },
+    {
+     "tag": "dream-place"
+    },
+    {
+     "tag": "dream-flip-asset"
+    },
+    {
+     "tag": "dream-condition"
+    },
+    {
+     "tag": "dream-play"
+    }
+   ]
+  },
+  "c-economy": {
+   "name": "Economy",
+   "description": "Resources and discounts — gaining or moving resources, cheaper plays, paying from a card’s stored resources, plays at no cost.",
+   "members": [
+    {
+     "tag": "gain-resource-you"
+    },
+    {
+     "tag": "gain-resource-investigator"
+    },
+    {
+     "tag": "gain-resource-move-investigator"
+    },
+    {
+     "tag": "cost-discount"
+    },
+    {
+     "tag": "play-area-play-ignoring-cost"
+    },
+    {
+     "tag": "cost-alternate-payment"
+    }
+   ]
+  },
+  "c-efficient-clue": {
+   "name": "Efficient Clue",
+   "description": "More clues per investigation — additional clues at the location or elsewhere, on top of the normal one (Rite of Seeking, Deciphered Reality).",
+   "members": [
+    {
+     "tag": "clue-additional-this-location"
+    },
+    {
+     "tag": "clue-additional-other-location",
+     "where": {
+      "instead": false
+     }
+    }
+   ]
+  },
+  "c-efficient-damage": {
+   "name": "Efficient Damage",
+   "description": "Deals more damage per attack — +damage riders, extra attacks, damage that scales with how much you succeed by, or carrying an attack’s damage to another enemy.",
+   "members": [
+    {
+     "tag": "damage-plus"
+    },
+    {
+     "tag": "damage-instead-range"
+    },
+    {
+     "tag": "damage-redirect-own-attack"
+    },
+    {
+     "tag": "action-additional-attack"
+    }
+   ]
+  },
+  "c-encounter-deck": {
+   "name": "Encounter Deck",
+   "description": "Draws, looks at, searches, or discards from the encounter deck.",
+   "members": [
+    {
+     "tag": "deck-draw-encounter"
+    },
+    {
+     "tag": "deck-look-encounter"
+    },
+    {
+     "tag": "deck-reveal-encounter"
+    },
+    {
+     "tag": "deck-search-encounter"
+    },
+    {
+     "tag": "deck-discard-encounter"
+    }
+   ]
+  },
+  "c-enemy-mitigation": {
+   "name": "Enemy Mitigation",
+   "description": "Neutralizes an enemy outright — discard it, defeat it regardless of health, shuffle it back, push it away, or stop it attacking or engaging.",
+   "members": [
+    {
+     "tag": "enemy-mitigation-discard"
+    },
+    {
+     "tag": "enemy-mitigation-defeat"
+    },
+    {
+     "tag": "enemy-mitigation-back-to-encounter-deck"
+    },
+    {
+     "tag": "buff-cannot-attack-you"
+    },
+    {
+     "tag": "enemy-cannot-attack"
+    },
+    {
+     "tag": "buff-cannot-engage-you"
+    },
+    {
+     "tag": "enemy-exhaust"
+    },
+    {
+     "tag": "testless-move-enemy"
+    }
+   ]
+  },
+  "c-enemy-nerf": {
+   "name": "Enemy Nerf",
+   "description": "Puts a lingering negative on an enemy — it cannot attack, move, ready, or engage you on its own, is exhausted, or has its text blanked (Mind Wipe, Hiding Spot).",
+   "members": [
+    {
+     "tag": "enemy-does-not-ready"
+    },
+    {
+     "tag": "enemy-cannot-move-into-location"
+    },
+    {
+     "tag": "enemy-cannot-attack"
+    },
+    {
+     "tag": "enemy-cannot-move"
+    },
+    {
+     "tag": "enemy-exhaust"
+    },
+    {
+     "tag": "encounter-blank-text",
+     "where": {
+      "target": "enemy"
+     }
+    },
+    {
+     "tag": "gain-aloof"
+    }
+   ]
+  },
+  "c-engagement": {
+   "name": "Engagement",
+   "description": "Revolves around enemy engagement — pulling enemies to you, triggering off engaging, or caring about being engaged with exactly one (Taunt, Machete).",
+   "members": [
+    {
+     "tag": "enemy-engage-with-you"
+    },
+    {
+     "tag": "enemy-engage-with-you-multiple"
+    },
+    {
+     "tag": "timing-after-engage-enemy"
+    },
+    {
+     "tag": "condition-engaged-alone"
+    }
+   ]
+  },
+  "c-evade-payoff": {
+   "name": "Evade Payoff",
+   "description": "Rewarded for evading in general — a passive evade boost, or a trigger after you evade (Pickpocketing). Cards that do the evading are Evasion Package.",
+   "members": [
+    {
+     "tag": "timing-after-evade-enemy"
+    },
+    {
+     "tag": "stats-mod-boost-passive-agility",
+     "where": {
+      "action": "evade"
+     }
+    },
+    {
+     "tag": "stats-mod-boost-passive-any",
+     "where": {
+      "action": "evade"
+     }
+    }
+   ]
+  },
+  "c-evasion-package": {
+   "name": "Evasion Package",
+   "description": "The EVADE mechanic — auto/testless evade, mass evade, making evade easier, and disengaging. Rewards for having evaded are Evade Payoff.",
+   "members": [
+    {
+     "tag": "auto-evade"
+    },
+    {
+     "tag": "testless-evade"
+    },
+    {
+     "tag": "enemy-evade-multiple"
+    },
+    {
+     "tag": "enemy-value-evade-reduction"
+    },
+    {
+     "tag": "enemy-engage-disengage"
+    }
+   ]
+  },
+  "c-evidence": {
+   "name": "Evidence",
+   "description": "Holds evidence (Darrell Simmons).",
+   "members": [
+    {
+     "tag": "uses-starting-evidence"
+    },
+    {
+     "tag": "uses-accumulate",
+     "where": {
+      "tokenName": "evidence"
+     }
+    }
+   ]
+  },
+  "c-exhausts": {
+   "name": "Exhausts",
+   "description": "An ability that exhausts the card as its cost (action / reaction / free) — the broad exhaust-engine surface.",
+   "members": [
+    {
+     "tag": "cost-action-exhaust-self"
+    },
+    {
+     "tag": "cost-reaction-exhaust-self"
+    },
+    {
+     "tag": "cost-free-exhaust-self"
+    }
+   ]
+  },
+  "c-extra-actions": {
+   "name": "Extra Actions",
+   "description": "Grants additional actions for the turn — MORE actions, not more per action (distinct from action compression).",
+   "members": [
+    {
+     "tag": "action-additional"
+    },
+    {
+     "tag": "action-take-immediate"
+    }
+   ]
+  },
+  "c-fail-by": {
+   "name": "Fail By",
+   "description": "Cares about how much you fail a test by — margin payoffs, and cards that shift the margin.",
+   "members": [
+    {
+     "tag": "skill-value-fail-by-dynamic"
+    },
+    {
+     "tag": "skill-value-fail-by-or-less"
+    },
+    {
+     "tag": "skill-value-fail-by-or-more"
+    },
+    {
+     "tag": "skill-value-fail-by-exactly"
+    },
+    {
+     "tag": "skill-value-margin-adjust",
+     "unless": {
+      "on": "success"
+     }
+    }
+   ]
+  },
+  "c-fail-forward": {
+   "name": "Fail Forward",
+   "description": "Turns failure into upside, or softens it — payoffs for failing, retries, getting the card back, or failing by another amount (Stella Clark). Not turning the failure into a success.",
+   "members": [
+    {
+     "tag": "timing-after-fail-skill-test",
+     "unless": {
+      "penalty": true
+     }
+    },
+    {
+     "tag": "skill-test-condition-fail",
+     "unless": {
+      "penalty": true
+     }
+    },
+    {
+     "tag": "test-repeat-failed"
+    },
+    {
+     "tag": "cancel-failed-test-effects"
+    },
+    {
+     "tag": "skill-value-margin-adjust",
+     "where": {
+      "on": "fail"
+     }
+    },
+    {
+     "tag": "skill-value-fail-by-exactly"
+    },
+    {
+     "tag": "condition-failed-tests"
+    }
+   ]
+  },
+  "c-heal-damage": {
+   "name": "Heal Damage",
+   "description": "Removes DAMAGE — from you, another investigator, an ally/asset, or this card (Vincent Lee).",
+   "members": [
+    {
+     "tag": "heal-damage-you"
+    },
+    {
+     "tag": "heal-damage-investigator"
+    },
+    {
+     "tag": "heal-damage-ally"
+    },
+    {
+     "tag": "heal-damage-self"
+    }
+   ]
+  },
+  "c-heal-horror": {
+   "name": "Heal Horror",
+   "description": "Removes HORROR — from you, another investigator, an ally/asset, or this card — or pays off healing it (Carolyn Fern).",
+   "members": [
+    {
+     "tag": "heal-horror-you"
+    },
+    {
+     "tag": "heal-horror-investigator"
+    },
+    {
+     "tag": "heal-horror-ally"
+    },
+    {
+     "tag": "heal-horror-self"
+    },
+    {
+     "tag": "timing-after-heal-horror"
+    }
+   ]
+  },
+  "c-health-safety": {
+   "name": "Health Safety",
+   "description": "Protects your HEALTH — extra health (soak, +health), cancelling damage, healing it, or moving it off you onto an enemy.",
+   "members": [
+    {
+     "tag": "soak-health"
+    },
+    {
+     "tag": "buff-investigator-health"
+    },
+    {
+     "tag": "cancel-damage"
+    },
+    {
+     "tag": "location-move-damage"
+    },
+    {
+     "tag": "heal-damage-you"
+    },
+    {
+     "tag": "heal-damage-investigator"
+    },
+    {
+     "tag": "heal-damage-ally"
+    },
+    {
+     "tag": "heal-damage-self"
+    }
+   ]
+  },
+  "c-ignore-effect": {
+   "name": "Ignore Effect",
+   "description": "Ignores a card or game effect other than a chaos token: part of an effect, a keyword, what a location triggers, or attacks of opportunity (Diana Stanley).",
+   "members": [
+    {
+     "tag": "cancel-damage",
+     "where": {
+      "ignore": true
+     }
+    },
+    {
+     "tag": "cancel-horror",
+     "where": {
+      "ignore": true
+     }
+    },
+    {
+     "tag": "cancel-lose-action",
+     "where": {
+      "ignore": true
+     }
+    },
+    {
+     "tag": "cancel-lose-resource",
+     "where": {
+      "ignore": true
+     }
+    },
+    {
+     "tag": "cancel-discard-from-hand",
+     "where": {
+      "ignore": true
+     }
+    },
+    {
+     "tag": "cancel-use-instead",
+     "where": {
+      "ignore": true
+     }
+    },
+    {
+     "tag": "enemy-ignore-keyword",
+     "unless": {
+      "loses": true
+     }
+    },
+    {
+     "tag": "location-ignore-effects"
+    },
+    {
+     "tag": "aoo-ignore"
+    }
+   ]
+  },
+  "c-ignore-token": {
+   "name": "Ignore Chaos Token",
+   "description": "Ignores a chaos token, its effects or its modifier (Agatha Crane).",
+   "members": [
+    {
+     "tag": "chaos-resolve-choose"
+    },
+    {
+     "tag": "chaos-ignore-effect",
+     "unless": {
+      "replaced": true
+     }
+    },
+    {
+     "tag": "chaos-ignore-modifier",
+     "unless": {
+      "replaced": true
+     }
+    }
+   ]
+  },
+  "c-intellect-boost": {
+   "name": "Intellect Boost",
+   "description": "Makes you better at INVESTIGATING — any intellect boost, whether for one test, passive, or lasting.",
+   "members": [
+    {
+     "tag": "stats-mod-boost-in-test-intellect"
+    },
+    {
+     "tag": "stats-mod-boost-passive-intellect"
+    },
+    {
+     "tag": "stats-mod-boost-lasting-intellect"
+    }
+   ]
+  },
+  "c-into-play-cheat": {
+   "name": "Into Play Cheat",
+   "description": "Puts a card into play bypassing the play action, or plays it at no cost.",
+   "members": [
+    {
+     "tag": "play-area-into-play-from-hand"
+    },
+    {
+     "tag": "play-area-into-play-from-deck"
+    },
+    {
+     "tag": "play-area-into-play-from-discard"
+    },
+    {
+     "tag": "play-area-play-ignoring-cost"
+    }
+   ]
+  },
+  "c-investigate": {
+   "name": "Investigate Payoff",
+   "description": "Payoffs that fire after a successful investigation or a clue discovery.",
+   "members": [
+    {
+     "tag": "timing-after-successfully-investigate"
+    },
+    {
+     "tag": "timing-after-discover-clue"
+    }
+   ]
+  },
+  "c-keyword-suppression": {
+   "name": "Keyword Suppression",
+   "description": "Turns off an enemy’s abilities — blank its text, or ignore one keyword like Retaliate / Aloof / Elusive.",
+   "members": [
+    {
+     "tag": "encounter-blank-text",
+     "where": {
+      "target": "enemy"
+     }
+    },
+    {
+     "tag": "enemy-ignore-keyword"
+    }
+   ]
+  },
+  "c-mobility": {
+   "name": "Mobility",
+   "description": "Moves you or the performing investigator — repositioning or moving as part of another action (Duke, Pathfinder).",
+   "members": [
+    {
+     "tag": "location-move-investigator-self"
+    },
+    {
+     "tag": "location-move-investigator-performer"
+    },
+    {
+     "tag": "location-move-investigator-any"
+    },
+    {
+     "tag": "action-bold-move"
+    },
+    {
+     "tag": "action-take-immediate",
+     "where": {
+      "action": "move"
+     }
+    },
+    {
+     "tag": "location-create-connection"
+    }
+   ]
+  },
+  "c-multi-enemy": {
+   "name": "Multi Enemy",
+   "description": "Deals with MULTIPLE enemies at once — area damage, mass evade, mass disengage, or mass engage (Dynamite Blast, Elusive, Cat Burglar).",
+   "members": [
+    {
+     "tag": "testless-damage-your-location-multiple"
+    },
+    {
+     "tag": "damage-spread"
+    },
+    {
+     "tag": "enemy-evade-multiple"
+    },
+    {
+     "tag": "enemy-engage-with-you-multiple"
+    },
+    {
+     "tag": "enemy-engage-disengage",
+     "where": {
+      "fromAll": true
+     }
+    }
+   ]
+  },
+  "c-non-fight-damage": {
+   "name": "Non-Fight Damage",
+   "description": "Deals damage other than by its own fight: without a test, on top of any attack, or an attack's damage sent elsewhere.",
+   "members": [
+    {
+     "tag": "testless-damage-your-location",
+     "unless": {
+      "ownFight": true
+     }
+    },
+    {
+     "tag": "testless-damage-your-location-multiple",
+     "unless": {
+      "ownFight": true
+     }
+    },
+    {
+     "tag": "testless-damage-connecting-location",
+     "unless": {
+      "ownFight": true
+     }
+    },
+    {
+     "tag": "testless-damage-attacking-enemy",
+     "unless": {
+      "ownFight": true
+     }
+    },
+    {
+     "tag": "testless-damage-engaged-enemy",
+     "unless": {
+      "ownFight": true
+     }
+    },
+    {
+     "tag": "testless-damage-evaded-enemy",
+     "unless": {
+      "ownFight": true
+     }
+    },
+    {
+     "tag": "damage-plus",
+     "where": {
+      "attack": "any"
+     }
+    },
+    {
+     "tag": "damage-redirect-attack"
+    },
+    {
+     "tag": "damage-redirect-own-attack",
+     "unless": {
+      "ownFight": true
+     }
+    },
+    {
+     "tag": "location-move-damage"
+    }
+   ]
+  },
+  "c-off-stat-combat": {
+   "name": "Off Stat Combat",
+   "description": "Fight with a stat other than combat, or evade with one other than agility — use it instead, or add it on top (Mind over Matter, Spectral Razor).",
+   "members": [
+    {
+     "tag": "stats-mod-use-instead",
+     "where": {
+      "instead": "combat"
+     }
+    },
+    {
+     "tag": "stats-mod-use-instead",
+     "where": {
+      "instead": "agility"
+     }
+    },
+    {
+     "tag": "stats-mod-add-stat",
+     "where": {
+      "action": "fight"
+     }
+    },
+    {
+     "tag": "stats-mod-add-stat",
+     "where": {
+      "action": "evade"
+     }
+    }
+   ]
+  },
+  "c-off-stat-investigation": {
+   "name": "Off-Stat Investigation",
+   "description": "Investigate with a stat other than intellect — use another stat instead (Rite of Seeking) or add one on top (Lockpicks).",
+   "members": [
+    {
+     "tag": "stats-mod-use-instead",
+     "where": {
+      "instead": "intellect"
+     }
+    },
+    {
+     "tag": "stats-mod-add-stat",
+     "where": {
+      "action": "investigate"
+     }
+    }
+   ]
+  },
+  "c-parley": {
+   "name": "Parley",
+   "description": "Parleys, and what works with parleying (Alessandra Zorzi).",
+   "members": [
+    {
+     "tag": "action-bold-parley"
+    },
+    {
+     "tag": "action-support-parley"
+    }
+   ]
+  },
+  "c-passive-boost": {
+   "name": "Passive Boost",
+   "description": "An always-on (or condition-gated) skill boost while the card is in play — no per-test commitment needed.",
+   "members": [
+    {
+     "tag": "stats-mod-boost-passive-combat"
+    },
+    {
+     "tag": "stats-mod-boost-passive-agility"
+    },
+    {
+     "tag": "stats-mod-boost-passive-intellect"
+    },
+    {
+     "tag": "stats-mod-boost-passive-willpower"
+    },
+    {
+     "tag": "stats-mod-boost-passive-any"
+    }
+   ]
+  },
+  "c-player-deck-look": {
+   "name": "Player Deck Look",
+   "description": "Look at / reorder the top of a player deck — yours or an ally’s.",
+   "members": [
+    {
+     "tag": "deck-look-you"
+    },
+    {
+     "tag": "deck-look-investigator"
+    }
+   ]
+  },
+  "c-precision": {
+   "name": "Precision",
+   "description": "Rewards succeeding by an exact amount, or adjusts the amount to reach it (Book of Verse).",
+   "members": [
+    {
+     "tag": "skill-value-succeed-by-exactly"
+    },
+    {
+     "tag": "skill-value-margin-adjust",
+     "unless": {
+      "on": "fail"
+     }
+    }
+   ]
+  },
+  "c-protector-tank": {
+   "name": "Protector Tank",
+   "description": "Take hits for the team — redirect attacks, encounter cards, or damage/horror onto yourself, or move a teammate’s damage onto your cards.",
+   "members": [
+    {
+     "tag": "tank-redirect-attack"
+    },
+    {
+     "tag": "tank-redirect-encounter"
+    },
+    {
+     "tag": "tank-redirect-damage-horror"
+    },
+    {
+     "tag": "tank-move-damage-horror",
+     "where": {
+      "scope": "cross-investigator"
+     }
+    }
+   ]
+  },
+  "c-relic-support": {
+   "name": "Relic Support",
+   "description": "Cards that care about the Relic trait.",
+   "members": [
+    {
+     "tag": "trait-support-relic"
+    }
+   ]
+  },
+  "c-remote-clue": {
+   "name": "Remote Clue",
+   "description": "Gathers clues from a location other than your own — investigate or discover at a connecting, revealed, or any location (Seeking Answers, In the Know).",
+   "members": [
+    {
+     "tag": "clue-discover-connecting-location"
+    },
+    {
+     "tag": "clue-discover-any-location"
+    },
+    {
+     "tag": "clue-additional-other-location"
+    },
+    {
+     "tag": "remote-investigate"
+    }
+   ]
+  },
+  "c-sanity-safety": {
+   "name": "Sanity Safety",
+   "description": "Protects your SANITY — extra sanity (soak, +sanity), cancelling horror, and horror healing (e.g. Peter Sylvestre).",
+   "members": [
+    {
+     "tag": "soak-sanity"
+    },
+    {
+     "tag": "buff-investigator-sanity"
+    },
+    {
+     "tag": "cancel-horror"
+    },
+    {
+     "tag": "heal-horror-you"
+    },
+    {
+     "tag": "heal-horror-investigator"
+    },
+    {
+     "tag": "heal-horror-ally"
+    },
+    {
+     "tag": "heal-horror-self"
+    }
+   ]
+  },
+  "c-seal": {
+   "name": "Seal",
+   "description": "Seals chaos tokens out of the bag, or reveals a sealed one.",
+   "members": [
+    {
+     "tag": "chaos-seal-token-0"
+    },
+    {
+     "tag": "chaos-seal-token-plus-1"
+    },
+    {
+     "tag": "chaos-seal-token-any"
+    },
+    {
+     "tag": "chaos-seal-token-auto-fail"
+    },
+    {
+     "tag": "chaos-seal-token-cultist"
+    },
+    {
+     "tag": "chaos-seal-token-elder-sign"
+    },
+    {
+     "tag": "chaos-seal-token-elder-thing"
+    },
+    {
+     "tag": "chaos-seal-token-skull"
+    },
+    {
+     "tag": "chaos-seal-token-tablet"
+    },
+    {
+     "tag": "chaos-seal-token-bless"
+    },
+    {
+     "tag": "chaos-seal-token-curse"
+    },
+    {
+     "tag": "chaos-seal-revealed"
+    },
+    {
+     "tag": "chaos-spend-sealed",
+     "unless": {
+      "implied": true
+     }
+    },
+    {
+     "tag": "chaos-reveal-sealed-instead"
+    },
+    {
+     "tag": "timing-after-seal-cancel-ignore-token",
+     "where": {
+      "seal": true
+     }
+    }
+   ]
+  },
+  "c-search": {
+   "name": "Search",
+   "description": "Digs through a deck for a specific card, or finds one among looked-at cards.",
+   "members": [
+    {
+     "tag": "deck-search-you"
+    },
+    {
+     "tag": "deck-search-investigator"
+    },
+    {
+     "tag": "deck-search-discard"
+    },
+    {
+     "tag": "deck-search-encounter"
+    },
+    {
+     "tag": "deck-search-reaction"
+    },
+    {
+     "tag": "deck-look-take"
+    }
+   ]
+  },
+  "c-self-harm-damage": {
+   "name": "Self Harm Damage",
+   "description": "Pay with your own HEALTH to activate an ability.",
+   "members": [
+    {
+     "tag": "cost-free-damage-self"
+    },
+    {
+     "tag": "cost-reaction-damage-self"
+    },
+    {
+     "tag": "cost-damage-self"
+    },
+    {
+     "tag": "chaos-downside-damage"
+    }
+   ]
+  },
+  "c-self-harm-horror": {
+   "name": "Self Harm Horror",
+   "description": "Pay with your own SANITY to activate an ability.",
+   "members": [
+    {
+     "tag": "cost-free-horror-self"
+    },
+    {
+     "tag": "cost-reaction-horror-self"
+    },
+    {
+     "tag": "cost-horror-self"
+    },
+    {
+     "tag": "chaos-downside-horror"
+    }
+   ]
+  },
+  "c-skill-value-boost": {
+   "name": "Skill Value Boost",
+   "description": "Stat-agnostic \"+N skill value\" or \"+N to each skill\" boosts (Lucky!, Well Prepared, the Edge of the Earth wallets).",
+   "members": [
+    {
+     "tag": "stats-mod-boost-in-test-any"
+    },
+    {
+     "tag": "stats-mod-boost-passive-any"
+    },
+    {
+     "tag": "stats-mod-boost-lasting-any"
+    }
+   ]
+  },
+  "c-slot-tech": {
+   "name": "Slot Tech",
+   "description": "Slot juggling — converting a slot’s type, copies sharing one slot, or a card ignoring its slot entirely (Abigail Foreman, Trigger Man).",
+   "members": [
+    {
+     "tag": "slot-convert"
+    },
+    {
+     "tag": "slot-share"
+    },
+    {
+     "tag": "slot-ignore"
+    }
+   ]
+  },
+  "c-spell-support": {
+   "name": "Spell Support",
+   "description": "Cards that care about the Spell trait — Spell support and Spell-only arcane slots.",
+   "members": [
+    {
+     "tag": "trait-support-spell"
+    },
+    {
+     "tag": "slot-additional-arcane",
+     "where": {
+      "restrictedToTrait": "Spell"
+     }
+    }
+   ]
+  },
+  "c-spend-resource": {
+   "name": "Spend Resource",
+   "description": "Spends resources as a cost — a payoff for a 'big money' economy.",
+   "members": [
+    {
+     "tag": "cost-free-spend-resource"
+    },
+    {
+     "tag": "cost-reaction-spend-resource"
+    },
+    {
+     "tag": "cost-action-spend-resource"
+    }
+   ]
+  },
+  "c-succeed-by": {
+   "name": "Succeed By",
+   "description": "Cares about how much you succeed a test by — margin payoffs, and cards that shift the margin.",
+   "members": [
+    {
+     "tag": "skill-value-succeed-by-dynamic"
+    },
+    {
+     "tag": "skill-value-succeed-by-or-more"
+    },
+    {
+     "tag": "skill-value-succeed-by-exactly"
+    },
+    {
+     "tag": "skill-value-margin-adjust",
+     "unless": {
+      "on": "fail"
+     }
+    }
+   ]
+  },
+  "c-support": {
+   "name": "Support",
+   "description": "Helps OTHER investigators, not just yourself — a non-selfish, team-oriented effect (healing others, sharing draws/searches, buffing allies).",
+   "members": [
+    {
+     "tag": "deck-draw-investigator"
+    },
+    {
+     "tag": "deck-search-investigator"
+    },
+    {
+     "tag": "deck-look-investigator"
+    },
+    {
+     "tag": "heal-damage-investigator"
+    },
+    {
+     "tag": "heal-horror-investigator"
+    },
+    {
+     "tag": "heal-damage-ally"
+    },
+    {
+     "tag": "heal-horror-ally"
+    },
+    {
+     "tag": "location-move-investigator-performer"
+    },
+    {
+     "tag": "commit-benefits-performer"
+    },
+    {
+     "tag": "tank-redirect-attack"
+    },
+    {
+     "tag": "tank-redirect-encounter"
+    },
+    {
+     "tag": "tank-redirect-damage-horror"
+    },
+    {
+     "tag": "tank-move-damage-horror",
+     "where": {
+      "scope": "cross-investigator"
+     }
+    },
+    {
+     "tag": "gain-resource-investigator"
+    },
+    {
+     "tag": "commit-other-investigator"
+    }
+   ]
+  },
+  "c-testless-damage": {
+   "name": "Testless Damage",
+   "description": "Deals damage without a skill test — at your or a connecting location, to the attacking or engaged enemy, by turning an enemy’s attack on another enemy, or by moving your damage onto an enemy.",
+   "members": [
+    {
+     "tag": "testless-damage-your-location"
+    },
+    {
+     "tag": "testless-damage-your-location-multiple"
+    },
+    {
+     "tag": "testless-damage-connecting-location"
+    },
+    {
+     "tag": "testless-damage-attacking-enemy"
+    },
+    {
+     "tag": "testless-damage-engaged-enemy"
+    },
+    {
+     "tag": "testless-damage-evaded-enemy"
+    },
+    {
+     "tag": "damage-redirect-attack"
+    },
+    {
+     "tag": "location-move-damage"
+    }
+   ]
+  },
+  "c-thorns": {
+   "name": "Thorns",
+   "description": "Hurts an enemy back for attacking — testless damage to the attacker, or an attack aimed at it (Guard Dog, Counterpunch).",
+   "members": [
+    {
+     "tag": "testless-damage-attacking-enemy"
+    },
+    {
+     "tag": "enemy-target-attacking"
+    }
+   ]
+  },
+  "c-token-reveal": {
+   "name": "Token Reveal",
+   "description": "Reveals chaos tokens by itself, or more of them than a test asks for (Jacqueline Fine).",
+   "members": [
+    {
+     "tag": "chaos-reveal-manual"
+    },
+    {
+     "tag": "chaos-reveal-more"
+    }
+   ]
+  },
+  "c-tome-support": {
+   "name": "Tome Support",
+   "description": "Cards that care about the Tome trait — Tome support and Tome-only slots.",
+   "members": [
+    {
+     "tag": "trait-support-tome"
+    },
+    {
+     "tag": "slot-additional-hand",
+     "where": {
+      "restrictedToTrait": "Tome"
+     }
+    }
+   ]
+  },
+  "c-treachery-handling": {
+   "name": "Treachery Handling",
+   "description": "Answers treacheries / encounter effects — cancel a revelation or effect, discard or blank a treachery, skip drawing encounter cards, or hand yours to another investigator.",
+   "members": [
+    {
+     "tag": "cancel-revelation"
+    },
+    {
+     "tag": "discard-treachery-in-play"
+    },
+    {
+     "tag": "cancel-encounter-effect"
+    },
+    {
+     "tag": "cancel-encounter-draw"
+    },
+    {
+     "tag": "encounter-blank-text",
+     "where": {
+      "target": "treachery"
+     }
+    },
+    {
+     "tag": "phase-skip"
+    },
+    {
+     "tag": "encounter-offload"
+    }
+   ]
+  },
+  "c-victory-display": {
+   "name": "Victory Display",
+   "description": "Banks victory points — adding itself (Delve Too Deep) or encounter cards (The Eye of Truth) to the victory display.",
+   "members": [
+    {
+     "tag": "victory-display-self"
+    },
+    {
+     "tag": "victory-display-add-encounter"
+    }
+   ]
+  },
+  "c-weapon-support": {
+   "name": "Weapon Support",
+   "description": "Supports Weapons and their Firearm / Melee / Ranged sub-traits, including hand slots restricted to them.",
+   "members": [
+    {
+     "tag": "trait-support-weapon"
+    },
+    {
+     "tag": "trait-support-firearm"
+    },
+    {
+     "tag": "trait-support-melee"
+    },
+    {
+     "tag": "trait-support-ranged"
+    },
+    {
+     "tag": "slot-additional-hand",
+     "where": {
+      "restrictedToTrait": "Weapon"
+     }
+    },
+    {
+     "tag": "slot-additional-hand",
+     "where": {
+      "restrictedToTrait": "Firearm"
+     }
+    }
+   ]
+  },
+  "c-willpower-boost": {
+   "name": "Willpower Boost",
+   "description": "Raises willpower — in a test, passively, or for a duration.",
+   "members": [
+    {
+     "tag": "stats-mod-boost-in-test-willpower"
+    },
+    {
+     "tag": "stats-mod-boost-passive-willpower"
+    },
+    {
+     "tag": "stats-mod-boost-lasting-willpower"
+    }
+   ]
+  }
+ }
+}
