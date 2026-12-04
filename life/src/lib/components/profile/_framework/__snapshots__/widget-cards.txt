@@ -7212,13 +7212,14 @@ rule: ia = "02002" & ct == "c-succeed-by" & (ct == "action-bold-investigate" | c
 60360 Extravagant Ring
 60411 Crystal Pendulum
 
-## bigMoneyUsage · 02003 Jenny Barnes (8)
+## bigMoneyUsage · 02003 Jenny Barnes (9)
 title: Big Money Card Usage
-why: Jenny's elder sign counts her resources, and Preston's gains go to Family Inheritance: cards that want a big resource pool or grow it (Well Connected, Easy Street, The Black Fan).
+why: Jenny's elder sign counts her resources, and Preston's gains go to Family Inheritance: cards that want a big resource pool or grow it (Well Connected, Easy Street, The Black Fan), or spend from it and get it back (High Roller).
 ability: You collect 1 additional resource during each upkeep phase. / [elder_sign] effect: +1 for each resource you have.
 parallel ability: [reaction] After your turn begins: Play a [[Talent]] asset, reducing its cost by 1. / [fast] Discard a [[Talent]] asset you control: Gain resources equal to that asset's printed cost. (Limit 5 resources per round.) / [elder_sign] effect: +0. If you succeed, gain 3 resources.
 rule: ia = "02003" & ct == "c-big-money"
 03151 Dario El-Amin
+04156 High Roller
 05028 Well Connected
 05029 Money Talks
 05030 Cunning
@@ -7227,12 +7228,13 @@ rule: ia = "02003" & ct == "c-big-money"
 54006 Well Connected
 60369 Easy Street
 
-## bigMoneyUsage · 05003 Preston Fairmont (8)
+## bigMoneyUsage · 05003 Preston Fairmont (9)
 title: Big Money Card Usage
-why: Jenny's elder sign counts her resources, and Preston's gains go to Family Inheritance: cards that want a big resource pool or grow it (Well Connected, Easy Street, The Black Fan).
+why: Jenny's elder sign counts her resources, and Preston's gains go to Family Inheritance: cards that want a big resource pool or grow it (Well Connected, Easy Street, The Black Fan), or spend from it and get it back (High Roller).
 ability: Anytime you gain 1 or more resources from a card effect, place them on Family Inheritance instead of in your resource pool. / [elder_sign] effect: +0. You may spend 2 resources to automatically succeed, instead.
 rule: ia = "05003" & ct == "c-big-money"
 03151 Dario El-Amin
+04156 High Roller
 05028 Well Connected
 05029 Money Talks
 05030 Cunning
@@ -7241,12 +7243,12 @@ rule: ia = "05003" & ct == "c-big-money"
 54006 Well Connected
 60369 Easy Street
 
-## bigSpendingUsage · 02003 Jenny Barnes (33)
+## bigSpendingUsage · 02003 Jenny Barnes (32)
 title: Big Spending Card Usage
-why: Their money is for spending: an ability or a commit spending 3 or more resources at once or as many as you choose (Lola Santiago's X, Dalkura's 1-5, "Watch this!"), a stat pumped with them (Streetwise), or an event costing 5 or more. Not 2 at a time (Luke Robinson, Lucky Dice), nor an expensive asset, nor evidence spent from a card.
+why: Their money is for spending: an ability or a commit spending 3 or more resources at once or as many as you choose (Lola Santiago's X, Dalkura's 1-5, "Watch this!"), a stat pumped with them (Streetwise), or an event costing 5 or more. Not 2 at a time (Luke Robinson, Lucky Dice), nor an expensive asset, nor evidence spent from a card, nor a spend that comes back (High Roller gains its 3 back: Big Money).
 ability: You collect 1 additional resource during each upkeep phase. / [elder_sign] effect: +1 for each resource you have.
 parallel ability: [reaction] After your turn begins: Play a [[Talent]] asset, reducing its cost by 1. / [fast] Discard a [[Talent]] asset you control: Gain resources equal to that asset's printed cost. (Limit 5 resources per round.) / [elder_sign] effect: +0. If you succeed, gain 3 resources.
-rule: ia = "02003" & (ct ?? ["cost-free-spend-resource{source:!card,value:>=3}", "cost-free-spend-resource{source:!card,value:dynamic}", "cost-reaction-spend-resource{source:!card,value:>=3}", "cost-reaction-spend-resource{source:!card,value:dynamic}", "cost-action-spend-resource{source:!card,value:>=3}", "cost-action-spend-resource{source:!card,value:dynamic}", "cost-commit-spend-resource{source:!card,value:>=3}", "cost-commit-spend-resource{source:!card,value:dynamic}"] | (ct == "stats-mod-pump-resource" & ct !== "cost-alternate-payment") | (t == "event" & co >= 5))
+rule: ia = "02003" & ((ct ?? ["cost-free-spend-resource{source:!card,value:>=3}", "cost-free-spend-resource{source:!card,value:dynamic}", "cost-reaction-spend-resource{source:!card,value:>=3}", "cost-reaction-spend-resource{source:!card,value:dynamic}", "cost-action-spend-resource{source:!card,value:>=3}", "cost-action-spend-resource{source:!card,value:dynamic}", "cost-commit-spend-resource{source:!card,value:>=3}", "cost-commit-spend-resource{source:!card,value:dynamic}"] & ct !== "gain-resource-you{refund:true}") | (ct == "stats-mod-pump-resource" & ct !== "cost-alternate-payment") | (t == "event" & co >= 5))
 01517 Physical Training
 01524 Dynamite Blast
 01534 Hyperawareness
@@ -7258,7 +7260,6 @@ rule: ia = "02003" & (ct ?? ["cost-free-spend-resource{source:!card,value:>=3}",
 02189 Streetwise
 03111 Moxie
 03233 "Watch this!"
-04156 High Roller
 04196 Lola Santiago
 06281 Delilah O'Rourke
 07121 Mariner's Compass
@@ -7281,11 +7282,11 @@ rule: ia = "02003" & (ct ?? ["cost-free-spend-resource{source:!card,value:>=3}",
 60380 Silver Tongue
 60511 Scrapper
 
-## bigSpendingUsage · 05003 Preston Fairmont (28)
+## bigSpendingUsage · 05003 Preston Fairmont (27)
 title: Big Spending Card Usage
-why: Their money is for spending: an ability or a commit spending 3 or more resources at once or as many as you choose (Lola Santiago's X, Dalkura's 1-5, "Watch this!"), a stat pumped with them (Streetwise), or an event costing 5 or more. Not 2 at a time (Luke Robinson, Lucky Dice), nor an expensive asset, nor evidence spent from a card.
+why: Their money is for spending: an ability or a commit spending 3 or more resources at once or as many as you choose (Lola Santiago's X, Dalkura's 1-5, "Watch this!"), a stat pumped with them (Streetwise), or an event costing 5 or more. Not 2 at a time (Luke Robinson, Lucky Dice), nor an expensive asset, nor evidence spent from a card, nor a spend that comes back (High Roller gains its 3 back: Big Money).
 ability: Anytime you gain 1 or more resources from a card effect, place them on Family Inheritance instead of in your resource pool. / [elder_sign] effect: +0. You may spend 2 resources to automatically succeed, instead.
-rule: ia = "05003" & (ct ?? ["cost-free-spend-resource{source:!card,value:>=3}", "cost-free-spend-resource{source:!card,value:dynamic}", "cost-reaction-spend-resource{source:!card,value:>=3}", "cost-reaction-spend-resource{source:!card,value:dynamic}", "cost-action-spend-resource{source:!card,value:>=3}", "cost-action-spend-resource{source:!card,value:dynamic}", "cost-commit-spend-resource{source:!card,value:>=3}", "cost-commit-spend-resource{source:!card,value:dynamic}"] | (ct == "stats-mod-pump-resource" & ct !== "cost-alternate-payment") | (t == "event" & co >= 5))
+rule: ia = "05003" & ((ct ?? ["cost-free-spend-resource{source:!card,value:>=3}", "cost-free-spend-resource{source:!card,value:dynamic}", "cost-reaction-spend-resource{source:!card,value:>=3}", "cost-reaction-spend-resource{source:!card,value:dynamic}", "cost-action-spend-resource{source:!card,value:>=3}", "cost-action-spend-resource{source:!card,value:dynamic}", "cost-commit-spend-resource{source:!card,value:>=3}", "cost-commit-spend-resource{source:!card,value:dynamic}"] & ct !== "gain-resource-you{refund:true}") | (ct == "stats-mod-pump-resource" & ct !== "cost-alternate-payment") | (t == "event" & co >= 5))
 01549 Hard Knocks
 01577 Dig Deep
 01578 Cunning Distraction
@@ -7294,7 +7295,6 @@ rule: ia = "05003" & (ct ?? ["cost-free-spend-resource{source:!card,value:>=3}",
 03111 Moxie
 03115 Plucky
 03233 "Watch this!"
-04156 High Roller
 04196 Lola Santiago
 06281 Delilah O'Rourke
 07121 Mariner's Compass

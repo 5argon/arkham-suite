@@ -363,14 +363,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'bigMoneyUsage',
 				slug: 'big-money-card-usage',
 				label: m.framework_label_big_money_cards,
-				why: "Jenny's elder sign counts her resources, and Preston's gains go to Family Inheritance: cards that want a big resource pool or grow it (Well Connected, Easy Street, The Black Fan).",
+				why: "Jenny's elder sign counts her resources, and Preston's gains go to Family Inheritance: cards that want a big resource pool or grow it (Well Connected, Easy Street, The Black Fan), or spend from it and get it back (High Roller).",
 				fullWidth: true
 			},
 			{
 				id: 'bigSpendingUsage',
 				slug: 'big-spending-card-usage',
 				label: m.framework_label_big_spending_cards,
-				why: 'Their money is for spending: an ability or a commit spending 3 or more resources at once or as many as you choose (Lola Santiago\'s X, Dalkura\'s 1-5, "Watch this!"), a stat pumped with them (Streetwise), or an event costing 5 or more. Not 2 at a time (Luke Robinson, Lucky Dice), nor an expensive asset, nor evidence spent from a card.',
+				why: 'Their money is for spending: an ability or a commit spending 3 or more resources at once or as many as you choose (Lola Santiago\'s X, Dalkura\'s 1-5, "Watch this!"), a stat pumped with them (Streetwise), or an event costing 5 or more. Not 2 at a time (Luke Robinson, Lucky Dice), nor an expensive asset, nor evidence spent from a card, nor a spend that comes back (High Roller gains its 3 back: Big Money).',
 				fullWidth: true
 			}
 		]

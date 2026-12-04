@@ -503,7 +503,7 @@
 "04153":["c-clue-tech","clue-discover-your-location","skill-test-condition-successful"],
 "04154":["ability-free","c-clue-on-location","c-exhausts","c-skill-value-boost","cost-free-exhaust-self","cost-free-spend-clue","stats-mod-boost-in-test-any"],
 "04155":["c-efficient-damage","damage-plus","duration-next","skill-test-condition-successful-during-an-evade"],
-"04156":["ability-free","c-economy","c-exhausts","c-skill-value-boost","c-spend-resource","cost-free-exhaust-self","cost-free-spend-resource","gain-resource-you","skill-test-condition-successful","stats-mod-boost-in-test-any"],
+"04156":["ability-free","c-big-money","c-exhausts","c-skill-value-boost","c-spend-resource","cost-free-exhaust-self","cost-free-spend-resource","gain-resource-you","skill-test-condition-successful","stats-mod-boost-in-test-any"],
 "04157":["skill-test-condition-successful","uses-support-charge","uses-support-secret"],
 "04158":["ability-reaction","c-chaos-token-control","c-exhausts","c-skill-value-boost","chaos-predict","cost-reaction-exhaust-self","stats-mod-boost-in-test-any","test-you-perform","timing-skill-st1-determine-skill-type"],
 "04159":["c-exhausts","c-fail-forward","c-uses","cost-reaction-exhaust-self","discard-from-play-self-no-uses","recursion-skill","timing-after-fail-skill-test","uses-starting-try"],

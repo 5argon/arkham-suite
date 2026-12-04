@@ -94,7 +94,10 @@ describe('card tags', () => {
 		// Resources from the pool, pumped into a stat, or a big price; not evidence on the card.
 		expect(isBigSpending(named('Streetwise'))).toBe(true);
 		expect(isBigSpending(named('Lola Santiago'))).toBe(true);
-		expect(isBigSpending(named('High Roller'))).toBe(true);
+		// Spends 3 and gains 3 back if you succeed: a pool to keep, not to spend.
+		expect(isBigSpending(named('High Roller'))).toBe(false);
+		expect(hasTag('c-big-money')(named('High Roller'))).toBe(true);
+		expect(hasTag('c-economy')(named('High Roller'))).toBe(false);
 		expect(isBigSpending(named('"Watch this!"'))).toBe(true);
 		// 2 at a time, or an asset however much it costs.
 		expect(isBigSpending(named('Small Favor'))).toBe(false);
