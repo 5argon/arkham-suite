@@ -23,7 +23,8 @@
 		},
 		"./markdown": "./src/lib/card/markdown-processor.ts",
 		"./icon-type": "./src/lib/icon/fa-icon-type.ts",
-		"./arkham-markup": "./src/lib/typography/arkham-markup.ts"
+		"./arkham-markup": "./src/lib/typography/arkham-markup.ts",
+		"./buildql": "./src/lib/buildql/query.ts"
 	},
 	"main": "./src/lib/index.ts",
 	"peerDependencies": {

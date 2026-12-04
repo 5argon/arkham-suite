@@ -1,4 +1,4 @@
-import type { BuildQlToken } from './buildql';
+import type { BuildQlToken } from './buildql.js';
 
 /**
  * Splits a query into lines of a few clauses each, breaking after the `&` and `|` that join its

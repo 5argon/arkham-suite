@@ -61,5 +61,15 @@
 	"card_review_count_external": "External reviews: {count}",
 	"card_text_customization": "Customizable",
 	"card_link_go_to_card": "Go to Card",
-	"card_link_show_larger": "Show Larger"
+	"card_link_show_larger": "Show Larger",
+	"card_buildql_fuzzy": "fuzzy matching",
+	"card_buildql_exact": "exact matching",
+	"card_buildql_pattern": "pattern matching",
+	"card_buildql_fuzzy_not": "fuzzy not matching",
+	"card_buildql_exact_not": "exact not matching",
+	"card_buildql_pattern_not": "pattern not matching",
+	"card_buildql_fuzzy_any": "fuzzy matching any",
+	"card_buildql_exact_any": "exact matching any",
+	"card_buildql_fuzzy_none": "fuzzy matching none",
+	"card_buildql_exact_none": "exact matching none"
 }

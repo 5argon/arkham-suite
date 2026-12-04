@@ -9,7 +9,7 @@ import {
 	mismatchedFields,
 	tokenizeBuildQl,
 	unknownWords
-} from '$lib/review/buildql';
+} from '@5argon/arkham-life-ui/buildql';
 
 import sharedPresetsJson from '../starter-content/review/buildql-presets.json';
 
