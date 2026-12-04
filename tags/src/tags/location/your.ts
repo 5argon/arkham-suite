@@ -1,10 +1,9 @@
 import { TagBase } from "../../base.js";
 
 export enum TagTypeLocationYour {
-  LocationYourEnemy = "your-location-enemy",
-  LocationYourInvestigator = "your-location-investigator",
-  LocationYourAlly = "your-location-ally",
-  LocationYourClue = "your-location-clue",
+  LocationYourEnemy = "location-your-enemy",
+  LocationYourInvestigator = "location-your-investigator",
+  LocationYourAlly = "location-your-ally",
 }
 
 interface TagLocationYourBase extends TagBase {}
@@ -28,6 +27,3 @@ export interface TagLocationYourAlly extends TagLocationYourBase {
   type: TagTypeLocationYour.LocationYourAlly;
 }
 
-export interface TagLocationYourClue extends TagLocationYourBase {
-  type: TagTypeLocationYour.LocationYourClue;
-}

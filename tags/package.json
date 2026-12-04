@@ -2,20 +2,48 @@
   "name": "@5argon/arkham-tags",
   "type": "module",
   "scripts": {
-    "sync": "deno run --allow-read --allow-write ./script/sync.ts",
-    "sync-unions": "deno run --allow-read --allow-write ./script/generate-unions.ts",
-    "build": "tsc -b"
+    "sync-unions": "node ./script/generate-unions.ts",
+    "seed-strings": "node ./script/seed-strings.ts",
+    "build-strings": "node ./script/build-strings.ts",
+    "export-json": "node ./script/export-json.ts",
+    "digest": "node ./script/build-digest.ts && node ./script/build-glossary.ts",
+    "precedent": "node ./script/find-precedent.ts",
+    "lint-tags": "node ./script/lint-tags.ts",
+    "build": "tsc -b && node ./script/export-json.ts",
+    "import-cards": "node ./script/import-cards.ts",
+    "scaffold-untagged": "node ./script/scaffold-untagged.ts",
+    "sync-worklists": "node ./script/sync-worklists.ts",
+    "glossary": "node ./script/build-glossary.ts",
+    "corpus": "node ./script/corpus.ts",
+    "roster": "node ./script/roster.ts",
+    "suggest": "node ./script/suggest-tags.ts",
+    "apply-ops": "node ./script/apply-tag-ops.ts",
+    "acceptance": "node ./script/check-acceptance.ts",
+    "release": "yarn build && node ./script/lint-tags.ts && node ./script/check-acceptance.ts && node ./script/release-json.ts",
+    "check-release": "node ./script/release-json.ts --check"
   },
   "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./cards.json": "./json/export/cards.json",
+    "./card-tags.json": "./json/release/card-tags.json",
+    "./tags.json": "./json/release/tags.json"
+  },
+  "files": [
+    "dist",
+    "json/export/cards.json",
+    "json/release"
+  ],
   "dependencies": {
     "@5argon/arkham-kohaku": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
-    "@typescript-eslint/eslint-plugin": "^8.72.1",
-    "@typescript-eslint/parser": "^8.72.1",
-    "eslint": "^10.13.0",
-    "prettier": "^3.9.10",
+    "jsdom": "^30.1.3",
     "typescript": "~6.0.3"
   }
 }

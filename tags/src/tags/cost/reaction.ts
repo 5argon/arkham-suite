@@ -1,5 +1,4 @@
 import { TagBase } from "../../base.js";
-import type { TimingQualifier } from "../../type.js";
 
 export enum TagTypeCostReaction {
   CostReactionDamageSelf = "cost-reaction-damage-self",
@@ -8,6 +7,10 @@ export enum TagTypeCostReaction {
   CostReactionHorrorSelf = "cost-reaction-horror-self",
   CostReactionSpendCharge = "cost-reaction-spend-charge",
   CostReactionSpendResource = "cost-reaction-spend-resource",
+  CostReactionSpendClue = "cost-reaction-spend-clue",
+  CostReactionSpendSecret = "cost-reaction-spend-secret",
+  CostReactionSpendSupply = "cost-reaction-spend-supply",
+  CostReactionSpendAmmo = "cost-reaction-spend-ammo",
 }
 
 interface TagCostReactionBase extends TagBase {
@@ -25,6 +28,12 @@ export interface TagCostReactionExhaustSelf extends TagCostReactionBase {
   type: TagTypeCostReaction.CostReactionExhaustSelf;
 }
 
+/**
+ * Take horror on the INVESTIGATOR (you, or freely assignable like Forbidden Knowledge) as
+ * a [reaction] cost. NOT horror placed on THIS card itself — that is soak (soak-sanity),
+ * e.g. Aquinnah taking the redirected horror onto its own sanity, which is a tank, not
+ * self-harm. The same "self = investigator, not this card" rule applies to *-damage-self.
+ */
 export interface TagCostReactionHorrorSelf extends TagCostReactionBase {
   type: TagTypeCostReaction.CostReactionHorrorSelf;
 }
@@ -35,4 +44,33 @@ export interface TagCostReactionSpendCharge extends TagCostReactionBase {
 
 export interface TagCostReactionSpendResource extends TagCostReactionBase {
   type: TagTypeCostReaction.CostReactionSpendResource;
+  /**
+   * Where the spent resources live: your POOL (omit — the default: Zoey's Cross,
+   * Lucky Dice) or resource-USES on the card itself ("card" — Gregory Gry's
+   * Uses (9 resources)). "either" for pool-or-card costs.
+   */
+  source?: "card" | "either";
+}
+
+/** Spend/place one of your OWN clues (pay with progress) as a reaction cost. Distinct from clue-place (a beneficial placement). */
+export interface TagCostReactionSpendClue extends TagCostReactionBase {
+  type: TagTypeCostReaction.CostReactionSpendClue;
+}
+
+/** Spend a secret use-token as the cost of a [reaction] triggered ability. */
+export interface TagCostReactionSpendSecret extends TagCostReactionBase {
+  type: TagTypeCostReaction.CostReactionSpendSecret;
+}
+
+export interface TagCostReactionSpendSupply extends TagCostReactionBase {
+  type: TagTypeCostReaction.CostReactionSpendSupply;
+}
+
+/**
+ * Spend an AMMO use-token as the cost of a [reaction] triggered ability (Service Revolver's
+ * "After an enemy attacks you, spend 1 ammo: Fight", the follow-up shot on Thompson
+ * Submachine Gun / Isabelle's Twin .45s). The reaction sibling of cost-action-spend-ammo.
+ */
+export interface TagCostReactionSpendAmmo extends TagCostReactionBase {
+  type: TagTypeCostReaction.CostReactionSpendAmmo;
 }

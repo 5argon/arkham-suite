@@ -3,11 +3,16 @@ import { TagBase } from "../../base.js";
 // Timing triggers that occur after specific game events
 export enum TagTypeTimingAfter {
   TimingAfterEnemyAttacks = "timing-after-enemy-attacks",
-  TimingAfterEnemyDealDamageSelf = "timing-after-enemy-deal-damage-self",
-  TimingAfterEnemyDealDamageYou = "timing-after-enemy-deal-damage-you",
-  TimingAfterEnemyDealDamageInvestigator = "timing-after-enemy-deal-damage-investigator",
   TimingAfterEntersPlay = "timing-after-enters-play",
   TimingAfterSuccessfullyInvestigate = "timing-after-successfully-investigate",
+  TimingAfterFailSkillTest = "timing-after-fail-skill-test",
+  TimingAfterEngageEnemy = "timing-after-engage-enemy",
+  TimingAfterEvadeEnemy = "timing-after-evade-enemy",
+  TimingAfterPlayCardOfTrait = "timing-after-play-card-of-trait",
+  TimingAfterHealHorror = "timing-after-heal-horror",
+  TimingAfterDiscoverClue = "timing-after-discover-clue",
+  TimingAfterDrawCard = "timing-after-draw-card",
+  TimingAfterSealCancelIgnoreToken = "timing-after-seal-cancel-ignore-token",
 }
 
 interface TagTimingAfterBase extends TagBase {}
@@ -16,22 +21,84 @@ export interface TagTimingAfterEnemyAttacks extends TagTimingAfterBase {
   type: TagTypeTimingAfter.TimingAfterEnemyAttacks;
 }
 
-export interface TagTimingAfterEnemyDealDamageSelf extends TagTimingAfterBase {
-  type: TagTypeTimingAfter.TimingAfterEnemyDealDamageSelf;
-}
-
-export interface TagTimingAfterEnemyDealDamageYou extends TagTimingAfterBase {
-  type: TagTypeTimingAfter.TimingAfterEnemyDealDamageYou;
-}
-
-export interface TagTimingAfterEnemyDealDamageInvestigator extends TagTimingAfterBase {
-  type: TagTypeTimingAfter.TimingAfterEnemyDealDamageInvestigator;
-}
-
 export interface TagTimingAfterEntersPlay extends TagTimingAfterBase {
   type: TagTypeTimingAfter.TimingAfterEntersPlay;
 }
 
 export interface TagTimingAfterSuccessfullyInvestigate extends TagTimingAfterBase {
   type: TagTypeTimingAfter.TimingAfterSuccessfullyInvestigate;
+}
+
+/**
+ * The "after you fail a skill test" reaction/play window — the defining Survivor
+ * fail-forward trigger. Distinct from SkillTestConditionFail (a result-gate).
+ */
+export interface TagTimingAfterFailSkillTest extends TagTimingAfterBase {
+  type: TagTypeTimingAfter.TimingAfterFailSkillTest;
+  /** What the trigger does is bad for you (Marcus Sengstacke's horror). */
+  penalty?: true;
+}
+
+/** "After you engage an enemy" trigger (e.g. Zoey's Cross). */
+export interface TagTimingAfterEngageEnemy extends TagTimingAfterBase {
+  type: TagTypeTimingAfter.TimingAfterEngageEnemy;
+}
+
+/** Reaction/play window after an enemy is evaded (you evade, or an enemy at your location is evaded) — the evade counterpart to timing-after-engage-enemy. */
+export interface TagTimingAfterEvadeEnemy extends TagTimingAfterBase {
+  type: TagTypeTimingAfter.TimingAfterEvadeEnemy;
+}
+
+/**
+ * Reaction/forced trigger firing 'after you play a card of trait X' (Heirloom of
+ * Hyperborea) or of card type Y (Wendy's Amulet, Double Double: "after you play an
+ * event"). Give at least one of `trait` / `cardType`. Distinct from trait-support-X
+ * (synergy, not a timing window).
+ */
+export interface TagTimingAfterPlayCardOfTrait extends TagTimingAfterBase {
+  type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait;
+  /** The played card's trait, e.g. "Spell", "Item", "Tactic". */
+  trait?: string;
+  /** The played card's type, when the trigger keys on type instead of trait. */
+  cardType?: "event" | "asset" | "skill";
+}
+
+/**
+ * Reaction window "after a card effect heals horror" (Carolyn Fern, Hypnotic
+ * Therapy) — the heal-payoff trigger, distinct from the heal effect itself
+ * (TagTypeHeal, which these cards reward rather than perform).
+ */
+export interface TagTimingAfterHealHorror extends TagTimingAfterBase {
+  type: TagTypeTimingAfter.TimingAfterHealHorror;
+}
+
+/**
+ * Reaction window "after you discover a clue" (Alice Luxley, Hawk-Eye Folding
+ * Camera). Fires on clue DISCOVERY by any means, including testless — distinct
+ * from timing-after-successfully-investigate, which keys on the investigate test.
+ */
+export interface TagTimingAfterDiscoverClue extends TagTimingAfterBase {
+  type: TagTypeTimingAfter.TimingAfterDiscoverClue;
+}
+
+/**
+ * Reaction window "after you draw a card" (conditions may narrow WHICH card —
+ * Dream-Enhancing Serum fires on drawing a duplicate). NOT for a card reacting
+ * to drawing ITSELF (Cryptic Writings — a play-from-hand trigger) and NOT for
+ * encounter draws ("You handle this one!").
+ */
+export interface TagTimingAfterDrawCard extends TagTimingAfterBase {
+  type: TagTypeTimingAfter.TimingAfterDrawCard;
+}
+
+/**
+ * Reaction window after you SEAL, CANCEL, or IGNORE a chaos token — the Drowned City
+ * token-control payoff (Agatha Crane's turn-end trigger, Oculus Mortuum accumulating
+ * evidence). Distinct from the control effects themselves (chaos-seal-*, cancel-chaos,
+ * chaos-ignore-*), which these cards reward rather than perform.
+ */
+export interface TagTimingAfterSealCancelIgnoreToken extends TagTimingAfterBase {
+  type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken;
+  /** Sealing a token is one of the ways (not Jacqueline Fine, who only looks for canceled and ignored). */
+  seal?: true;
 }
