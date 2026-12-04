@@ -875,7 +875,7 @@
   },
   "damage-plus": {
     "rulings": [
-      "attack: 'any' when it adds to an attack that is not the card's own (Vicious Blow, Marksmanship, Enchant Weapon, Hunter's Mark). Only these join Non-Fight Damage."
+      "attack: 'any' when it adds to an attack that is not the card's own (Vicious Blow, Marksmanship, Enchant Weapon, Hunter's Mark). Only these join Automatic Damage."
     ]
   },
   "campaign-upgrade-discount": {

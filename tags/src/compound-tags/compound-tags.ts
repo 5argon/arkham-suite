@@ -173,7 +173,7 @@ export enum CompoundTagType {
   Evidence = "c-evidence",
   DeckProgression = "c-deck-progression",
   Precision = "c-precision",
-  NonFightDamage = "c-non-fight-damage",
+  AutomaticDamage = "c-automatic-damage",
   Dreaming = "c-dreaming",
   DeckSearch = "c-deck-search",
   Parley = "c-parley",
@@ -1322,11 +1322,12 @@ export const compoundTagPrecision = defineCompound({
 });
 
 /**
- * Non-Fight damage: every damage that is not the card's own Fight ability — testless damage, damage
- * added to any attack, or an attack's damage sent elsewhere (Nathaniel Cho's events beside his Fights).
+ * Automatic damage, as players call it: every damage that is not the card's own Fight ability —
+ * testless damage, damage added to any attack, or an attack's damage sent elsewhere (Nathaniel Cho's
+ * events beside his Fights).
  */
-export const compoundTagNonFightDamage = defineCompound({
-  type: CompoundTagType.NonFightDamage,
+export const compoundTagAutomaticDamage = defineCompound({
+  type: CompoundTagType.AutomaticDamage,
   tags: [
     { type: TagTypeTestless.TestlessDamageYourLocation, unless: { ownFight: true } },
     { type: TagTypeTestless.TestlessDamageYourLocationMultiple, unless: { ownFight: true } },
