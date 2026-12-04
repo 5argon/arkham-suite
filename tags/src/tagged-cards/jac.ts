@@ -507,7 +507,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeUsesStarting.UsesStartingResource, value: 2 },
       { type: TagTypeUsesReplenish.UsesReplenish, useType: "resource", conditional: false },
       { type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 },
-      { type: TagTypeCostFree.CostFreeSpendResource, source: "either" },
+      { type: TagTypeCostFree.CostFreeSpendResource, source: "either", value: 1 },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: "dynamic" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: "dynamic" },
     ],

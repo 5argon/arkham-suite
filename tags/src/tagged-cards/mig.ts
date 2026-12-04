@@ -491,7 +491,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "agility", "wild"],
     tags: [
       { type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 },
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 1 },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: "dynamic" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: "dynamic" },
     ],

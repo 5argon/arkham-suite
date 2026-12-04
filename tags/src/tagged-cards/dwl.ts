@@ -93,7 +93,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeTimingAfter.TimingAfterEngageEnemy },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
-      { type: TagTypeCostReaction.CostReactionSpendResource },
+      { type: TagTypeCostReaction.CostReactionSpendResource, value: 1 },
       { type: TagTypeTestless.TestlessDamageEngagedEnemy, value: 1 },
     ],
   },
@@ -413,7 +413,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 2 },
       { type: TagTypeCondition.ConditionResource, comparison: "max", value: 0 },
       { type: TagTypeDamage.DamagePlus, value: 1 },
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 1 },
     ],
   },
   {
@@ -861,7 +861,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: [],
     tags: [
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 2 },
       { type: TagTypeStatsModBoostLasting.StatsModBoostLastingIntellect, value: "dynamic" },
       { type: TagTypeStatsModBoostLasting.StatsModBoostLastingCombat, value: "dynamic" },
       { type: TagTypeDuration.DurationUntilEndPhase },
@@ -891,7 +891,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeHandSize.HandSizeDependent, comparison: "min" },
       { type: TagTypeCondition.ConditionHandSize, comparison: "min", value: 5 },
       { type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 2 },
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 1 },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: "dynamic" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: "dynamic" },
     ],
@@ -917,7 +917,7 @@ const taggedCards: TaggedCard[] = [
     icons: [],
     tags: [
       { type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 3 },
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 2 },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: "dynamic" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: "dynamic" },
     ],
@@ -975,7 +975,7 @@ const taggedCards: TaggedCard[] = [
     icons: [],
     tags: [
       { type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 },
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 1 },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: "dynamic" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: "dynamic" },
     ],
@@ -1071,7 +1071,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower", "agility"],
     tags: [
-      { type: TagTypeCostReaction.CostReactionSpendResource },
+      { type: TagTypeCostReaction.CostReactionSpendResource, value: 2 },
       { type: TagTypeChaosEffect.ChaosEffectIgnoreEffect },
       { type: TagTypeChaosReveal.ChaosRevealAnotherInstead },
       { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },
@@ -1243,7 +1243,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect", "agility"],
     tags: [
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 1 },
       { type: TagTypeTraitSupport.TraitSupportItem },
       { type: TagTypeSoak.SoakHealth, value: 3 },
       { type: TagTypeSoak.SoakSanity, value: 2 },

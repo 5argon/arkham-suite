@@ -496,6 +496,7 @@
   },
   "cost-reaction-spend-resource": {
     "rulings": [
+      "value is how many resources one use spends (ruled 2026-12-04, for Jenny Barnes' Big Spending widget, which counts 3 or more): the printed number; \"up to 3\" and \"1-5\" are the top number with comparison:\"max\" (Skids O'Toole 90008, Green Man Medallion, Dalkura); an X you choose is value dynamic with comparison max (Lola Santiago, Delilah O'Rourke), an X the game sets has none (Alton O'Connell: the shroud). \"Increase its cost by 2\" (Intel Report, Small Favor) is 2. Placing resources on a card from your pool (Luke Robinson's 2 dreams) counts as spending them. A card whose abilities spend different amounts takes its printed ability's (Empirical Hypothesis: 1).",
       "Default = pool resources. When the resources are USES printed on the card (Gregory Gry's Uses (9 resources)), set source:'card'; pool-or-card costs (Physical Training family, on the cost-free twin) may use source:'either'.",
       "Evidence (\"resources … as evidence\", \"Uses (N evidence)\") is resources on the card: every evidence spend is cost-*-spend-resource{source:\"card\"} (cost-reaction-spend-evidence retired 2026-09-26; Michael Leigh, Oculus Mortuum). Evidence stays searchable through uses-accumulate / uses-starting-evidence."
     ]

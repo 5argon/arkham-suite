@@ -215,7 +215,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "agility"],
     tags: [
       { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeCostAction.CostActionSpendResource },
+      { type: TagTypeCostAction.CostActionSpendResource, value: 5, comparison: "max" },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeDream.DreamPlay },
       { type: TagTypePlayArea.PlayAreaPlayIgnoringCost },
@@ -313,7 +313,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeHeal.HealDamageYou, value: 1 },
       { type: TagTypeGainResource.GainResourceYou, value: 1 },
       { type: TagTypeUsesSupport.UsesSupportCharge, supportType: "place" },
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 2 },
       { type: TagTypeDream.DreamFlipAsset, value: 2 },
       { type: TagTypeTraitSupport.TraitSupportSpell },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 },

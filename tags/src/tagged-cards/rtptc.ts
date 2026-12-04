@@ -46,7 +46,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeUsesStarting.UsesStartingAmmo, value: 6 },
       { type: TagTypeCostAction.CostActionSpendAmmo },
       { type: TagTypeDamage.DamagePlus, value: 1 },
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 1 },
       { type: TagTypePlayArea.PlayAreaToHand },
     ],
   },

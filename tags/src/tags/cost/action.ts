@@ -1,4 +1,5 @@
 import { TagBase } from "../../base.js";
+import { DynamicValue } from "../../type.js";
 
 export enum TagTypeCostAction {
   CostActionDiscardSelf = "cost-action-discard-self",
@@ -29,6 +30,13 @@ export interface TagCostActionSpendResource extends TagCostActionBase {
   type: TagTypeCostAction.CostActionSpendResource;
   /** Where the spent resources live: pool (omit, default), the card's own uses ("card"), or pool-or-card ("either"). */
   source?: "card" | "either";
+  /**
+   * How many resources one use spends: 2 for "Spend 2 resources". With comparison "max" you choose
+   * how many, up to it ("up to 3", "1-5": Dalkura), or any number with a dynamic value (Lola
+   * Santiago's X). A dynamic value without it is set by the game (Alton O'Connell's X is the shroud).
+   */
+  value: DynamicValue;
+  comparison?: "max";
 }
 
 /**

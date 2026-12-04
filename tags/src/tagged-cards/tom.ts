@@ -61,7 +61,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTraitSupport.TraitSupportFirearm },
       { type: TagTypeUsesSupport.UsesSupportAmmo, supportType: "place" },
-      { type: TagTypeCostAction.CostActionSpendResource },
+      { type: TagTypeCostAction.CostActionSpendResource, value: 1 },
       { type: TagTypeCostOther.CostDiscardCard },
     ],
   },
@@ -445,7 +445,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat", "agility"],
     tags: [
       { type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 },
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 1 },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: "dynamic" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: "dynamic" },
     ],

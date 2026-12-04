@@ -112,7 +112,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeSkillValueSource.SkillValueFromResource, per: 4 },
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 2 },
       { type: TagTypeReady.ReadySelf },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: "dynamic" },
     ],

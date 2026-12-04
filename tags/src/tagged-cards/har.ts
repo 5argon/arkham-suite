@@ -203,7 +203,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 },
       { type: TagTypeHandSize.HandSizeDependent, comparison: "min" },
       { type: TagTypeCondition.ConditionHandSize, comparison: "min", value: 5 },
-      { type: TagTypeCostFree.CostFreeSpendResource },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 1 },
     ],
   },
   {
