@@ -832,9 +832,9 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
-	// Vincent Lee
+	// Mark Harrigan, whose ability answers taking damage; Vincent Lee
 	investigatorWidgets(
-		['09004'],
+		['03001', '09004'],
 		[
 			{
 				id: 'healsDamage',
