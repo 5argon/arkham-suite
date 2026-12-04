@@ -339,7 +339,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeAttach.AttachEnemy },
       { type: TagTypeEnemyDebuff.EnemyDoesNotReady },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
-      { type: TagTypeDoom.DoomPreventAdvance },
+      { type: TagTypeDoom.DoomCannotBePlaced, target: "enemy" },
     ],
   },
   {
@@ -568,6 +568,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After },
+      { type: TagTypeTestMisc.TestOnTreachery },
     ],
   },
   {
@@ -775,6 +776,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.Before },
       { type: TagTypeDuration.DurationNext, window: "round" },
+      { type: TagTypeTestMisc.TestOnTreachery },
     ],
   },
   {

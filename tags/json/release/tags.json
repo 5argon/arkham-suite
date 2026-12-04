@@ -436,7 +436,7 @@
   "cancel-doom": {
    "name": "Cancel/Doom",
    "group": "cancel",
-   "description": "Cancels doom as it is placed (e.g. Fortune or Fate)."
+   "description": "Cancels doom as it is placed, on any scenario card or on an enemy (e.g. Fortune or Fate)."
   },
   "cancel-encounter-draw": {
    "name": "Cancel/Encounter Draw",
@@ -1253,6 +1253,11 @@
    "group": "doom",
    "description": "Places doom on your own cards, on an enemy or on the agenda, usually for a payoff (e.g. Arcane Initiate)."
   },
+  "doom-cannot-be-placed": {
+   "name": "Doom/Cannot Be Placed",
+   "group": "doom",
+   "description": "Doom cannot be placed on a card, such as an attached enemy (e.g. Handcuffs)."
+  },
   "doom-check": {
    "name": "Doom/Check",
    "group": "doom",
@@ -1263,10 +1268,15 @@
    "group": "doom",
    "description": "Moves doom from one card to another, rather than removing it or placing new doom (e.g. Sin-Eater)."
   },
+  "doom-not-counted": {
+   "name": "Doom/Not Counted",
+   "group": "doom",
+   "description": "Doom on a card does not count towards the agenda's doom threshold (e.g. Elle Rubash)."
+  },
   "doom-prevent-advance": {
    "name": "Doom/Prevent Advance",
    "group": "doom",
-   "description": "Stalls the agenda: it can't advance by doom, some doom doesn't count, or doom can't be placed (e.g. Mystifying Song)."
+   "description": "The agenda cannot advance by reaching its doom threshold (e.g. Mystifying Song)."
   },
   "doom-remove": {
    "name": "Doom/Remove",
@@ -2183,6 +2193,11 @@
    "group": "test",
    "description": "Has you or another investigator test willpower against a difficulty set by the card (e.g. Liquid Courage)."
   },
+  "test-on-treachery": {
+   "name": "Test/On Treachery",
+   "group": "test",
+   "description": "A skill test on a treachery or during its revelation: a bonus for it, a way through it, or what passing it does (e.g. Tooth of Eztli, Tennessee Sour Mash)."
+  },
   "test-repeat-failed": {
    "name": "Test/Repeat Failed",
    "group": "test",
@@ -2727,6 +2742,33 @@
     },
     {
      "tag": "slot-additional-tarot"
+    }
+   ]
+  },
+  "c-agenda-doom": {
+   "name": "Agenda Doom",
+   "description": "Works on the agenda's doom: takes doom off it or off any card in play, cancels doom placed on it, or keeps it from advancing (e.g. Fortune or Fate, Hallow, Mystifying Song).",
+   "members": [
+    {
+     "tag": "doom-remove",
+     "where": {
+      "from": "agenda"
+     }
+    },
+    {
+     "tag": "doom-remove",
+     "where": {
+      "from": "any-card"
+     }
+    },
+    {
+     "tag": "doom-prevent-advance"
+    },
+    {
+     "tag": "cancel-doom",
+     "where": {
+      "target": "scenario-card"
+     }
     }
    ]
   },
@@ -3446,7 +3488,7 @@
   },
   "c-doom-control": {
    "name": "Doom Control",
-   "description": "Keeps doom from advancing the agenda — remove it, move it, or stop it counting or being placed (Mystifying Song, Moonlight Ritual).",
+   "description": "Keeps doom from advancing the agenda — remove it, move it, or stop it counting or being placed (Mystifying Song, Moonlight Ritual, Fortune or Fate).",
    "members": [
     {
      "tag": "doom-remove"
@@ -3456,6 +3498,15 @@
     },
     {
      "tag": "doom-prevent-advance"
+    },
+    {
+     "tag": "doom-cannot-be-placed"
+    },
+    {
+     "tag": "doom-not-counted"
+    },
+    {
+     "tag": "cancel-doom"
     }
    ]
   },
@@ -4685,7 +4736,7 @@
   },
   "c-treachery-handling": {
    "name": "Treachery Handling",
-   "description": "Answers treacheries / encounter effects — cancel a revelation or effect, discard or blank a treachery, skip drawing encounter cards, or hand yours to another investigator.",
+   "description": "Answers treacheries / encounter effects — cancel a revelation or effect, discard or blank a treachery, skip drawing encounter cards, take another investigator's or hand yours over, ignore what it would make you do, or get through its test.",
    "members": [
     {
      "tag": "cancel-revelation"
@@ -4710,6 +4761,30 @@
     },
     {
      "tag": "encounter-offload"
+    },
+    {
+     "tag": "tank-redirect-encounter"
+    },
+    {
+     "tag": "ignore-damage"
+    },
+    {
+     "tag": "ignore-horror"
+    },
+    {
+     "tag": "ignore-lose-action"
+    },
+    {
+     "tag": "ignore-lose-resource"
+    },
+    {
+     "tag": "ignore-discard-from-hand"
+    },
+    {
+     "tag": "test-on-treachery",
+     "unless": {
+      "after": true
+     }
     }
    ]
   },

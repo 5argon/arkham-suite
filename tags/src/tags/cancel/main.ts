@@ -56,9 +56,13 @@ export interface TagCancelWeaknessDraw extends TagCancelBase {
   type: TagTypeCancel.CancelWeaknessDraw;
 }
 
-/** Cancel doom as it is placed (Fortune or Fate). */
+/**
+ * Cancel doom as it is placed. `target` says on what: "scenario-card" any scenario card, the agenda
+ * among them (Fortune or Fate), "enemy" an enemy (Tidal Memento).
+ */
 export interface TagCancelDoom extends TagCancelBase {
   type: TagTypeCancel.CancelDoom;
+  target: "scenario-card" | "enemy";
 }
 
 /**

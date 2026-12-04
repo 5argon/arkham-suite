@@ -16,7 +16,11 @@ export interface TagDiscardFromPlaySelfNoUses extends TagDiscardFromPlayBase {
   type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses;
 }
 
-/** Discard/remove a treachery that is ALREADY in play (ongoing/attached) — e.g. discarding your threat-area cards (Cheat Death) or a treachery from play (Alter Fate). Removal, NOT a cancel. */
+/**
+ * Discard a treachery that is ALREADY in play (ongoing/attached), named as one or by a treachery trait
+ * (Alter Fate, Logical Reasoning's Terror card), or a chosen encounter card (Otherworld Codex). Removal,
+ * NOT a cancel. "Discard all cards in your threat area" (Cheat Death) names no treachery: not this.
+ */
 export interface TagDiscardTreacheryInPlay extends TagDiscardFromPlayBase {
   type: TagTypeDiscardFromPlay.DiscardTreacheryInPlay;
 }

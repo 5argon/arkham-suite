@@ -785,6 +785,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: 2 },
       { type: TagTypeCostAction.CostActionDiscardSelf },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 3, action: BasicAction.Fight },
+      { type: TagTypeTestMisc.TestOnTreachery },
     ],
   },
   {
@@ -1067,6 +1068,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostAction.CostActionDiscardSelf },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 3, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
+      { type: TagTypeTestMisc.TestOnTreachery },
     ],
   },
   {
@@ -1086,6 +1088,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
       { type: TagTypeAuto.AutoEvade },
+      { type: TagTypeTestMisc.TestOnTreachery },
     ],
   },
   {
@@ -1316,10 +1319,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["wild"],
     tags: [
-      { type: TagTypeDoom.DoomRemove, from: "scenario-card" },
       { type: TagTypeExile.ExileSelf },
-      { type: TagTypeDoom.DoomPreventAdvance },
-      { type: TagTypeCancel.CancelDoom },
+      { type: TagTypeCancel.CancelDoom, target: "scenario-card" },
     ],
   },
   {

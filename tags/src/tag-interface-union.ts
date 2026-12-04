@@ -272,8 +272,10 @@ import type {
 
 import type {
   TagDoomAdd,
+  TagDoomCannotBePlaced,
   TagDoomCheck,
   TagDoomMove,
+  TagDoomNotCounted,
   TagDoomPreventAdvance,
   TagDoomRemove,
 } from "./tags/doom/index.js";
@@ -537,6 +539,7 @@ import type {
   TagTestInitiateCombat,
   TagTestInitiateIntellect,
   TagTestInitiateWillpower,
+  TagTestOnTreachery,
   TagTestRepeatFailed,
   TagTestYouPerform,
 } from "./tags/test/index.js";
@@ -897,8 +900,10 @@ export type Tag =
   | TagDiscardPileToHand
   // Doom tags
   | TagDoomAdd
+  | TagDoomCannotBePlaced
   | TagDoomCheck
   | TagDoomMove
+  | TagDoomNotCounted
   | TagDoomPreventAdvance
   | TagDoomRemove
   // Dream tags
@@ -1108,6 +1113,7 @@ export type Tag =
   | TagTestInitiateCombat
   | TagTestInitiateIntellect
   | TagTestInitiateWillpower
+  | TagTestOnTreachery
   | TagTestRepeatFailed
   | TagTestYouPerform
   // Test Difficulty tags

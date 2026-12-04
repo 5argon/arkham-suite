@@ -1445,6 +1445,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeVictory.VictoryDisplayAddEncounter },
       { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
+      { type: TagTypeTestMisc.TestOnTreachery },
     ],
   },
   {

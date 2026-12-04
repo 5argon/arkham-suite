@@ -4,6 +4,7 @@ import {
   TagTypeAuto,
   TagTypeBuffCannot,
   TagTypeBuffInvestigatorStats,
+  TagTypeCancel,
   TagTypeChaosBag,
   TagTypeChaosEffect,
   TagTypeChaosPayoff,
@@ -311,7 +312,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosReveal.ChaosRevealSealedInstead },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.Before },
       { type: TagTypeTestMisc.TestYouPerform },
-      { type: TagTypeDoom.DoomPreventAdvance },
+      { type: TagTypeCancel.CancelDoom, target: "enemy" },
     ],
   },
   {

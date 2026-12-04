@@ -1612,6 +1612,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeRfg.RfgSelf },
       { type: TagTypeCancel.CancelRevelation },
+      { type: TagTypeTestMisc.TestOnTreachery },
     ],
   },
   {
