@@ -370,7 +370,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'bigSpendingUsage',
 				slug: 'big-spending-card-usage',
 				label: m.framework_label_big_spending_cards,
-				why: 'Their money is for spending: an ability or a commit spending 3 or more resources at once or as many as you choose (Lola Santiago\'s X, Dalkura\'s 1-5, "Watch this!"), a stat pumped with them (Streetwise), or an event costing 5 or more. Not 2 at a time (Luke Robinson, Lucky Dice), nor an expensive asset, nor evidence spent from a card, nor a spend that comes back (High Roller gains its 3 back: Big Money).',
+				why: 'Their money is for spending: an ability or a commit spending 3 or more resources at once or as many as you choose (Lola Santiago\'s X, Dalkura\'s 1-5, "Watch this!"), a stat pumped with them (Streetwise), or an event costing 5 or more, one that can discount itself too, as a deck without its engine pays it in full (Extensive Research costs 8 with a hand of 5). Left out only where the text makes a big spend impossible, not where it offers a cheaper way: not 2 at a time (Luke Robinson, Lucky Dice), nor an expensive asset, nor evidence spent from a card, nor a spend that comes back (High Roller gains its 3 back: Big Money).',
 				fullWidth: true
 			}
 		]

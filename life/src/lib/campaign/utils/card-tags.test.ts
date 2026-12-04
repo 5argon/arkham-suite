@@ -105,6 +105,9 @@ describe('card tags', () => {
 		expect(isBigSpending(named('Lucky Dice'))).toBe(false);
 		expect(isBigSpending(named('Leo De Luca'))).toBe(false);
 		expect(isBigSpending(named('Name Your Price'))).toBe(true);
+		// It can discount itself, but a deck without the engine pays it in full.
+		expect(isBigSpending(named('Extensive Research'))).toBe(true);
+		expect(isBigSpending(named('Veil of Thalarion'))).toBe(true);
 		expect(isBigSpending(named('Damning Testimony'))).toBe(false);
 		expect(isBigSpending(named('Prophetic'))).toBe(false);
 		// Succeed By an investigation can use: on one, or general; not a Fight, nor an [combat] skill.
