@@ -2197,6 +2197,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDoom.DoomRemove, from: "agenda" },
       { type: TagTypeDamage.DamageToInvestigator, value: 1 },
       { type: TagTypeRfg.RfgSelf },
+      { type: TagTypeCostOther.CostHorrorSelf },
     ],
   },
   {

@@ -526,6 +526,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeChaosBag.ChaosBagAddCurse, value: 1 },
+      { type: TagTypeCostOther.CostHorrorSelf },
     ],
   },
   {

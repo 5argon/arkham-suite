@@ -1414,6 +1414,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckLook.DeckLookYou, value: 3, reorder: true },
       { type: TagTypeDeckLook.DeckLookEncounter, value: 3, reorder: true },
       { type: TagTypeDeckLook.DeckLookInvestigator, value: 3, reorder: true },
+      { type: TagTypeCostOther.CostHorrorSelf },
     ],
   },
   {

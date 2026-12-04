@@ -707,6 +707,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTestInitiate.TestInitiateIntellect, difficulty: 0 },
       { type: TagTypeSkillValue.SkillValueSucceedByDynamic },
       { type: TagTypeDeckDraw.DeckDrawYou, value: "dynamic" },
+      { type: TagTypeCostOther.CostHorrorSelf },
     ],
   },
   {
