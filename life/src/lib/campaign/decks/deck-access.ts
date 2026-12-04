@@ -9,6 +9,7 @@ import {
 	type DecodedMeta
 } from '@5argon/arkham-kohaku';
 import { cardByCode, createCardResolver } from '$lib/card-data';
+import { cardForms, formInDecks } from '$lib/campaign/utils/card-forms';
 import {
 	canonPlayerCards,
 	cardClasses,
@@ -105,28 +106,49 @@ const printingsOn = (investigator: CardCode, back: CardBack): Card[] => {
 	);
 };
 
-/** The player cards meeting `pred` on one of the printings with the back, by canonical code; worked out
- *  once for each. */
-function cardsOnBack(pred: (printing: Card, card: Card) => boolean) {
-	const known = new Map<string, ReadonlySet<CardCode>>();
-	return (investigator: CardCode, back: CardBack = 'regular'): ReadonlySet<CardCode> => {
+/** `make` worked out once for each back of an investigator. */
+function perBack<T>(make: (investigator: CardCode, back: CardBack) => T) {
+	const known = new Map<string, T>();
+	return (investigator: CardCode, back: CardBack = 'regular'): T => {
 		const key = `${back} ${investigator}`;
-		let cards = known.get(key);
-		if (!cards) {
-			const printings = printingsOn(investigator, back);
-			cards = new Set(
-				canonPlayerCards()
-					.filter((card) => printings.some((p) => pred(p, card)))
-					.map((card) => card.code)
-			);
-			known.set(key, cards);
-		}
-		return cards;
+		let value = known.get(key);
+		if (value === undefined) known.set(key, (value = make(investigator, back)));
+		return value;
 	};
 }
 
+/** The forms of player cards that meet `pred` on one of the printings with the back, the way a deck may
+ *  hold them, by canonical code. */
+const formsOnBack = (pred: (printing: Card, form: Card) => boolean) =>
+	perBack((investigator, back): ReadonlyMap<CardCode, readonly Card[]> => {
+		const printings = printingsOn(investigator, back);
+		return new Map(
+			canonPlayerCards().flatMap((card) => {
+				const forms = cardForms(card)
+					.filter((form) => formInDecks(form).some((f) => printings.some((p) => pred(p, f))))
+					.map((form) => form.card);
+				return forms.length ? [[card.code, forms] as const] : [];
+			})
+		);
+	});
+
+/** The player cards meeting `pred` on one of the printings with the back, by canonical code. */
+function cardsOnBack(pred: (printing: Card, form: Card) => boolean) {
+	const forms = formsOnBack(pred);
+	return perBack(
+		(investigator, back): ReadonlySet<CardCode> => new Set(forms(investigator, back).keys())
+	);
+}
+
+/** Every player card an investigator can build with on a back, under any deckbuilding choice, as the
+ *  forms of it they can: a customizable card without the upgrades that would raise it past their
+ *  level. */
+export const usableForms = formsOnBack((p, form) => cardUtils.canUseWithMetaExpansion(p, {}, form));
+
 /** Every player card an investigator can build with on a back, under any deckbuilding choice. */
-export const usableCards = cardsOnBack((p, card) => cardUtils.canUseWithMetaExpansion(p, {}, card));
+export const usableCards = perBack(
+	(investigator, back): ReadonlySet<CardCode> => new Set(usableForms(investigator, back).keys())
+);
 
 /** Every player card an investigator can splash on a back. */
 export const splashableCards = cardsOnBack((p, card) =>

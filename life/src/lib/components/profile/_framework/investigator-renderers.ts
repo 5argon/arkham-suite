@@ -13,6 +13,7 @@ import {
 	secondaryClasses,
 	splashableCards,
 	usableCards,
+	usableForms,
 	type CardBack
 } from '$lib/campaign/decks/deck-access';
 import { careerOf, countedDecks, type CountedDecks } from '$lib/campaign/decks/deck-views';
@@ -37,7 +38,6 @@ import {
 	REGULAR_BACK_TRAITS,
 	type TraitAccess
 } from '$lib/campaign/profile/widgets/investigators';
-import { cardByCode } from '$lib/card-data';
 import type { CardCount, DeckHistoryEntry } from '$lib/profile/profile-types';
 import * as m from '$lib/paraglide/messages.js';
 import CardRankListView from '../cards/CardRankListView.svelte';
@@ -142,6 +142,16 @@ const backTiles = (
 		}))
 	);
 
+/** The cards a back lets in as a form meeting `pred`, by canonical code. */
+const usableOf =
+	(back: CardBack, pred: (form: Card, investigator: CardCode) => boolean) =>
+	(investigator: CardCode): ReadonlySet<CardCode> =>
+		new Set(
+			[...usableForms(investigator, back)].flatMap(([code, forms]) =>
+				forms.some((form) => pred(form, investigator)) ? [code] : []
+			)
+		);
+
 /** The owned cards meeting `predicate` that a back lets in, lit by the decks with it, or by every deck
  *  for an investigator of `eitherBack`. */
 const backGrid = (
@@ -152,11 +162,11 @@ const backGrid = (
 	ofBack(
 		back,
 		widget(CardSetView, (c) => {
-			const usable = usableCards(inv(c), back);
+			const usable = usableOf(back, predicate)(inv(c));
 			const either = eitherBack.includes(inv(c));
 			return {
 				...utilizationItems(
-					(card) => usable.has(card.code) && predicate(card, inv(c)),
+					(card) => usable.has(card.code),
 					either ? cardStatsOf(c) : countStats(ranOnBack(c, back)),
 					c.payload.settings.ownedProducts,
 					null
@@ -198,10 +208,12 @@ const parallelFrontEvents = (
 	const ofTrait = typeWithTrait(CardType.Event, trait);
 	return ofParallel(
 		widget(CardSetView, (c) => {
-			const backs = [usableCards(inv(c)), usableCards(inv(c), 'parallel')];
+			const backs = (['regular', 'parallel'] as const).map((back) =>
+				usableOf(back, (form) => ofTrait(form) && pred(form))(inv(c))
+			);
 			return {
 				...utilizationItems(
-					(card) => ofTrait(card) && pred(card) && backs.some((usable) => usable.has(card.code)),
+					(card) => backs.some((usable) => usable.has(card.code)),
 					countStats(ranOnFront(c, 'parallel')),
 					c.payload.settings.ownedProducts,
 					null
@@ -241,21 +253,9 @@ const jimSpiritDeck = ofParallel(
 
 /** The Tome assets Daisy Walker's regular back takes, lit by every deck of hers. */
 const daisyTomes: WidgetRenderer = widget(CardUtilizationView, (c) => {
-	const usable = usableCards(inv(c));
-	const isTome = typeWithTrait(CardType.Asset, 'tome');
-	return utilization(c, (card) => usable.has(card.code) && isTome(card));
+	const usable = usableOf('regular', typeWithTrait(CardType.Asset, 'tome'))(inv(c));
+	return utilization(c, (card) => usable.has(card.code));
 });
-
-/** The cards meeting `pred` a back lets in. */
-const usableOf =
-	(back: CardBack, pred: (card: Card) => boolean) =>
-	(investigator: CardCode): ReadonlySet<CardCode> =>
-		new Set(
-			[...usableCards(investigator, back)].filter((code) => {
-				const card = cardByCode(code);
-				return !!card && pred(card);
-			})
-		);
 
 const isAsset = (card: Card): boolean => card.cardType === CardType.Asset;
 const isEvent = (card: Card): boolean => card.cardType === CardType.Event;

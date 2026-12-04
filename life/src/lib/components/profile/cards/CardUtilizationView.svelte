@@ -20,6 +20,7 @@
 		type GroupingSortingSettings
 	} from '@5argon/arkham-life-ui';
 	import type { Card, CardCode } from '@5argon/arkham-kohaku';
+	import { anyForm } from '$lib/campaign/utils/card-forms';
 	import type { CountedDecks } from '$lib/campaign/decks/deck-views';
 	import {
 		DecksModal,
@@ -60,7 +61,7 @@
 	let kind = $state(untrack(() => kinds?.choices[0].value));
 	const shown = $derived.by(() => {
 		const has = kinds?.choices.find((c) => c.value === kind)?.has;
-		const list = has ? items.filter((i) => has(i.card)) : items;
+		const list = has ? items.filter((i) => anyForm(has)(i.card)) : items;
 		return byNumber ? [...list].sort((a, b) => a.card.code.localeCompare(b.card.code)) : list;
 	});
 
