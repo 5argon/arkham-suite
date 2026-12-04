@@ -9,6 +9,7 @@ import { anyForm, cardForms } from './card-forms';
 import {
 	addsTwoCurses,
 	isBigSpending,
+	isClueDropping,
 	isInvestigationSucceedBy,
 	placesOwnClue,
 	eventWithAction,
@@ -65,6 +66,10 @@ describe('card tags', () => {
 		// From the token bank, and up to 3 at once.
 		expect(placesOwnClue(named('Mysteries Remain'))).toBe(false);
 		expect(placesOwnClue(named('Captivating Discovery'))).toBe(false);
+		// Pays off dropping clues, without dropping one.
+		expect(placesOwnClue(named('Press Pass'))).toBe(false);
+		expect(isClueDropping(named('Press Pass'))).toBe(true);
+		expect(isClueDropping(named('Research Notes'))).toBe(true);
 		// Resources from the pool, pumped into a stat, or a big price; not evidence on the card.
 		expect(isBigSpending(named('Streetwise'))).toBe(true);
 		expect(isBigSpending(named('Small Favor'))).toBe(true);

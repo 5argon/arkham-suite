@@ -34,7 +34,7 @@ import {
 	isBigSpending,
 	isEvadePayoff,
 	isInvestigationSucceedBy,
-	placesOwnClue,
+	isClueDropping,
 	isNotFast,
 	lacksTrait,
 	ofCardType,
@@ -439,7 +439,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	rexSucceedBy: backGrid('regular', isInvestigationSucceedBy),
 	jennyBigMoney: backGrid('regular', hasTag('c-big-money')),
 	jennyBigSpending: backGrid('regular', isBigSpending),
-	rexClueDropping: parallelFrontCards(placesOwnClue),
+	rexClueDropping: parallelFrontCards(isClueDropping),
 	rexTwoCurses: parallelFrontCards(addsTwoCurses),
 	// His Red Tape makes one fast.
 	rolandInsightEvents: parallelFrontEvents('insight', isNotFast),

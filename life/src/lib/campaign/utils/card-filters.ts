@@ -158,6 +158,10 @@ export const isEvadePayoff = hasTag('timing-after-evade-enemy');
 /** Places 1 of your clues on your location, as an effect or a cost (Forewarned, Quick Study); not one
  *  from the token bank, nor several at once. */
 export const placesOwnClue = (c: Card): boolean => placesOneClue(c) || spendsClue(c);
+
+const afterClueDropped = hasTag('timing-after-place-clue');
+/** Drops 1 of your clues (`placesOwnClue`), or pays off dropping them (Research Notes, Press Pass). */
+export const isClueDropping = (c: Card): boolean => placesOwnClue(c) || afterClueDropped(c);
 const placesOneClue = hasTagWhere(
 	'clue-place-your-location',
 	(t) => t.value === 1 && t.fromBank !== true
