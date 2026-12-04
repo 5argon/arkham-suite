@@ -875,7 +875,7 @@
   },
   "damage-plus": {
     "rulings": [
-      "attack: 'any' when it adds to an attack that is not the card's own (Vicious Blow, Marksmanship, Enchant Weapon, Hunter's Mark). Only these join Automatic Damage."
+      "attack: 'any' when it adds to an attack that is not the card's own (Vicious Blow, Marksmanship, Enchant Weapon, Hunter's Mark). These used to join Automatic Damage; since 2026-12-04 they don't (owner: Enchant Weapon and Custom Ammunition are no automatic damage, the damage is the attack's)."
     ]
   },
   "campaign-upgrade-discount": {

@@ -265,7 +265,9 @@
    "{ type: TagTypeAttach.AttachEnemy }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeCostReaction.CostReactionDiscardSelf }",
-   "{ type: TagTypeDamage.DamagePlus, value: 1, attack: \"any\" }"
+   "{ type: TagTypeDamage.DamagePlus, value: 1, attack: \"any\" }",
+   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
+   "{ type: TagTypeLocationYour.LocationYourEnemy }"
   ]
  },
  {

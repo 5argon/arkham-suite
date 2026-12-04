@@ -1292,7 +1292,7 @@
 "11023":[{"type":"cost-discount","amount":2},{"type":"trait-support-firearm"}],
 "11024":[{"type":"deck-draw-you","value":1},{"type":"deck-draw-you","value":2},{"type":"heal-horror-you","value":1},{"type":"aoo-no-provoke"}],
 "11025":[{"type":"commit-max","value":1},{"type":"skill-commit-gain-icon"}],
-"11026":[{"type":"attach-enemy"},{"type":"stats-mod-boost-passive-combat","value":1,"action":"fight"},{"type":"cost-reaction-discard-self"},{"type":"damage-plus","value":1,"attack":"any"},{"type":"ability-reaction"},{"type":"keyword-fast"}],
+"11026":[{"type":"attach-enemy"},{"type":"stats-mod-boost-passive-combat","value":1,"action":"fight"},{"type":"cost-reaction-discard-self"},{"type":"damage-plus","value":1,"attack":"any"},{"type":"testless-damage-your-location","value":1},{"type":"location-your-enemy"},{"type":"ability-reaction"},{"type":"keyword-fast"}],
 "11027":[{"type":"stats-mod-boost-passive-intellect","value":1},{"type":"aoo-no-provoke"},{"type":"timing-after-discover-clue"},{"type":"cost-reaction-exhaust-self"},{"type":"testless-damage-your-location","value":1},{"type":"location-your-enemy"},{"type":"soak-health","value":2},{"type":"soak-sanity","value":3},{"type":"ability-reaction"}],
 "11028":[{"type":"chaos-seal-token-elder-sign"},{"type":"timing-when-enemy-attacks"},{"type":"location-your-investigator"},{"type":"cost-reaction-exhaust-self"},{"type":"cancel-attack"},{"type":"ready-asset"},{"type":"chaos-spend-sealed"},{"type":"timing-when-defeat-enemy"},{"type":"chaos-seal-token-plus-1"},{"type":"ability-reaction"}],
 "11029":[{"type":"skill-test-condition-successful"},{"type":"ready-asset","restrictedToTrait":"Ally"},{"type":"location-your-ally"},{"type":"heal-damage-ally","value":1},{"type":"heal-horror-ally","value":1}],

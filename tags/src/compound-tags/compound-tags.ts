@@ -1322,9 +1322,9 @@ export const compoundTagPrecision = defineCompound({
 });
 
 /**
- * Automatic damage, as players call it: every damage that is not the card's own Fight ability —
- * testless damage, damage added to any attack, or an attack's damage sent elsewhere (Nathaniel Cho's
- * events beside his Fights).
+ * Automatic damage, as players call it: damage dealt without an attack of the card's own — without a
+ * test, or an attack's damage sent elsewhere (Nathaniel Cho's events beside his Fights). Not damage
+ * added to an attack (Vicious Blow, Custom Ammunition): that damage is the attack's.
  */
 export const compoundTagAutomaticDamage = defineCompound({
   type: CompoundTagType.AutomaticDamage,
@@ -1335,7 +1335,6 @@ export const compoundTagAutomaticDamage = defineCompound({
     { type: TagTypeTestless.TestlessDamageAttackingEnemy, unless: { ownFight: true } },
     { type: TagTypeTestless.TestlessDamageEngagedEnemy, unless: { ownFight: true } },
     { type: TagTypeTestless.TestlessDamageEvadedEnemy, unless: { ownFight: true } },
-    { type: TagTypeDamage.DamagePlus, where: { attack: "any" } },
     TagTypeDamage.DamageRedirectAttack,
     { type: TagTypeDamage.DamageRedirectOwnAttack, unless: { ownFight: true } },
     TagTypeLocationMove.LocationMoveDamage,
