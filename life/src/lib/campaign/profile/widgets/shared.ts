@@ -41,6 +41,8 @@ const WHY: Record<string, string> = {
 	resourceTalents:
 		'Talents that turn your resources into skill value (Physical Training), not the Edge of the Earth ones that bring their own.',
 	tarotCards: 'Tarot cards, and cards that work with them.',
+	dilemmaEvents:
+		'Dilemma events of The Scarlet Keys: drawn from your deck, their Revelation makes you choose (Predator or Prey, Fickle Fortune).',
 	fastEvents: 'Events with the Fast keyword.',
 	fightEvents: 'Events with a bold Fight.',
 	evadeEvents: 'Events with a bold Evade.',
@@ -1051,6 +1053,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	usage('trickEvents', 'trick-event-usage', m.framework_label_trick_events, 'cardsEvent'),
 	usage('spiritEvents', 'spirit-event-usage', m.framework_label_spirit_events, 'cardsEvent'),
 	usage('fortuneEvents', 'fortune-event-usage', m.framework_label_fortune_events, 'cardsEvent'),
+	usage('dilemmaEvents', 'dilemmas', m.framework_label_dilemma_events, 'cardsEvent'),
 	usage(
 		'boldFatedEvents',
 		'bold-fated-event-usage',

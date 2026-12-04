@@ -250,6 +250,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('trickEvents'),
 			full('spiritEvents'),
 			full('fortuneEvents'),
+			full('dilemmaEvents'),
 			full('boldFatedEvents'),
 			full('doubleEvents'),
 			full('fastEvents'),

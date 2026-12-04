@@ -5537,6 +5537,17 @@ rule: t == "event" & tr == "fortune"
 60525 Dumb Luck
 60528 Lucky!
 
+## dilemmaEvents (6)
+title: The Scarlet Keys : Dilemmas
+why: Dilemma events of The Scarlet Keys: drawn from your deck, their Revelation makes you choose (Predator or Prey, Fickle Fortune).
+rule: t == "event" & tr == "dilemma"
+09106 Making Preparations
+09107 Predator or Prey
+09109 At a Crossroads
+09111 Nature of the Beast
+09115 Heed the Dream
+09118 Fickle Fortune
+
 ## boldFatedEvents (12)
 title: Bold & Fated Event Usage
 rule: t == "event" & tr ?? ["bold", "fated"]

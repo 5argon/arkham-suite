@@ -221,7 +221,11 @@ const classScope = (c: RenderContext): string | null =>
 
 /** Every owned card matching `predicate`, lit by use; on an investigator's page, by their decks. A
  *  predicate that says itself in BuildQL makes it a search on arkham.build. */
-const cardUtilization = (predicate: CardFilter, kinds?: () => CardKinds): WidgetRenderer => ({
+const cardUtilization = (
+	predicate: CardFilter,
+	kinds?: () => CardKinds,
+	scanRows?: number
+): WidgetRenderer => ({
 	cards: () =>
 		new Set(
 			ownedCanonCards(null, null)
@@ -231,12 +235,18 @@ const cardUtilization = (predicate: CardFilter, kinds?: () => CardKinds): Widget
 	...widget(CardUtilizationView, (c) => ({
 		...utilization(c, predicate),
 		oneClass: !!c.classFilter,
-		kinds: kinds?.()
+		kinds: kinds?.(),
+		scanRows
 	})),
 	search: predicate.buildQl
 		? (c) => ({ scope: classScope(c), query: predicate.buildQl! })
 		: undefined
 });
+
+/** The same, as full scans while the owned cards fit in two rows at the widget's width, and as icons
+ *  once a new product, more products owned or a narrower screen make them more. */
+const cardScanUtilization = (predicate: CardFilter): WidgetRenderer =>
+	cardUtilization(predicate, undefined, 2);
 
 /** The same for a series of one product, in card number order. */
 const seriesUtilization = (predicate: (card: Card) => boolean) =>
@@ -673,8 +683,8 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		]
 	})),
 	doomPlayCards: cardUtilization(hasTag('c-doom-play')),
-	agendaDoomCards: cardUtilization(hasTag('c-agenda-doom')),
-	phaseCards: cardUtilization(hasTag('phase-skip', 'phase-repeat')),
+	agendaDoomCards: cardScanUtilization(hasTag('c-agenda-doom')),
+	phaseCards: cardScanUtilization(hasTag('phase-skip', 'phase-repeat')),
 	treacheryHandlingCards: cardUtilization(hasTag('c-treachery-handling')),
 	parleyCards: cardUtilization(hasTag('c-parley')),
 	sealCards: cardUtilization(hasTag('c-seal')),
@@ -882,8 +892,9 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	trickEvents: cardUtilization(typeWithTrait(CardType.Event, 'trick')),
 	spiritEvents: cardUtilization(typeWithTrait(CardType.Event, 'spirit')),
 	fortuneEvents: cardUtilization(typeWithTrait(CardType.Event, 'fortune')),
-	boldFatedEvents: cardUtilization(typeWithTrait(CardType.Event, 'bold', 'fated')),
-	doubleEvents: cardUtilization(typeWithTrait(CardType.Event, 'double')),
+	dilemmaEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'dilemma')),
+	boldFatedEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'bold', 'fated')),
+	doubleEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'double')),
 	fastEvents: cardUtilization(isFastEvent),
 	fightEvents: cardUtilization(eventWithAction(BasicAction.Fight)),
 	evadeEvents: cardUtilization(eventWithAction(BasicAction.Evade)),

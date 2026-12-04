@@ -1,4 +1,4 @@
-<!-- @component A set of cards as a lit icon grid, with the share ever used: every owned card matching a filter, or one core set. They flow in class order or in product order, and level 0 can be set apart from levels 1–5 when they have both. With `kinds`, a choice narrows them to one kind; `apart` adds cards of another type above them. Clicking a lit card opens its decks. -->
+<!-- @component A set of cards as a lit icon grid, with the share ever used: every owned card matching a filter, or one core set. They flow in class order or in product order, and level 0 can be set apart from levels 1–5 when they have both. With `kinds`, a choice narrows them to one kind; `apart` adds cards of another type above them. Clicking a lit card opens its decks. With `scanRows`, they show as full scans in class order while they fit in that many rows at the width they have, so a new product, more products owned or a narrower screen bring the icons back. -->
 <script lang="ts" module>
 	/** Parts of the cards to look at one at a time; the first shows first. */
 	export interface CardKinds {
@@ -25,12 +25,15 @@
 		RadioButtons,
 		applyGroupingSorting,
 		type CardItem,
-		type GroupingSortingSettings
+		type GroupingSortingSettings,
+		type RecursivelyGroupedCardItem
 	} from '@5argon/arkham-life-ui';
 	import type { Card, CardCode } from '@5argon/arkham-kohaku';
 	import { anyForm } from '$lib/campaign/utils/card-forms';
 	import type { CountedDecks } from '$lib/campaign/decks/deck-views';
 	import {
+		CardDeckCount,
+		CardScanWall,
 		DecksModal,
 		DecksModalState,
 		UsedShare,
@@ -47,6 +50,7 @@
 		byNumber = false,
 		kinds,
 		apart,
+		scanRows,
 		decksRunning
 	}: {
 		items: CardItem[];
@@ -58,6 +62,8 @@
 		byNumber?: boolean;
 		kinds?: CardKinds;
 		apart?: CardsApart;
+		/** Full scans, nothing to group or split, while they fit in this many rows. */
+		scanRows?: number;
 		/** The decks behind a card's count. */
 		decksRunning: (code: CardCode) => CountedDecks;
 	} = $props();
@@ -75,6 +81,17 @@
 		return byNumber ? [...list].sort((a, b) => a.card.code.localeCompare(b.card.code)) : list;
 	});
 
+	// CardScanWall's 120 px scans 8 px apart. Below 4 a row it lists them as card rows, counted as 4.
+	let boxWidth = $state<number>();
+	const scansPerRow = $derived(
+		boxWidth === undefined ? 4 : Math.max(4, Math.floor((boxWidth + 8) / (120 + 8)))
+	);
+	const scans = $derived(
+		scanRows !== undefined && !apart && shown.length > 0 && shown.length <= scanRows * scansPerRow
+	);
+	/** As many to a row as keep the rows even: 12 over two rows is 6 and 6. */
+	const scanCols = $derived(Math.ceil(shown.length / Math.ceil(shown.length / scansPerRow)));
+
 	let groupBy = $state<'class' | 'product'>('class');
 	// Upgraded cards are far harder to fill in than level 0 ones, so they can be set apart.
 	const starts = profileStarts();
@@ -82,7 +99,7 @@
 	let splitPicked = $state<boolean | null>(null);
 	const splitLevels = $derived(splitPicked ?? starts.splitLevels);
 	const canSplit = $derived(
-		shown.some((i) => !i.card.xp) && shown.some((i) => (i.card.xp ?? 0) > 0)
+		!scans && shown.some((i) => !i.card.xp) && shown.some((i) => (i.card.xp ?? 0) > 0)
 	);
 	const lit = (list: CardItem[]) => list.filter((i) => (i.iconCount ?? 0) > 0).length;
 	// The first section stays through a change of levels, so the cards that stay in it are kept.
@@ -111,7 +128,7 @@
 	);
 	/** Cards of one product or one class are not grouped. */
 	const groupable = $derived(
-		!oneClass && !byNumber && new Set(items.map((i) => i.card.product)).size > 1
+		!scans && !oneClass && !byNumber && new Set(items.map((i) => i.card.product)).size > 1
 	);
 	const groupChoices = [
 		{ value: 'class' as const, label: m.shared_usage_by_class() },
@@ -127,10 +144,25 @@
 			? { grouping: ['set'], sortingOrder: ['class', 'position'] }
 			: { grouping: [], sortingOrder: ['class', 'set', 'position'] };
 	});
+	const flat = (groups: RecursivelyGroupedCardItem[]): CardItem[] =>
+		groups.flatMap((g) =>
+			g.items.flatMap((i) => ('card' in i ? [i] : flat([i as RecursivelyGroupedCardItem])))
+		);
+	const scanTiles = $derived(
+		scans
+			? flat(applyGroupingSorting(shown, settings)).map((i) => ({
+					card: i.card,
+					count: i.iconCount ?? 0
+				}))
+			: []
+	);
 </script>
 
 {#if items.length || cardsApart.length}
-	<div class="mb-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+	<div
+		class="mb-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-2"
+		bind:clientWidth={boxWidth}
+	>
 		{#if kinds || canSplit || groupable}
 			<!-- Two radios of different heights line up at the top where each is a column. -->
 			<div
@@ -168,23 +200,37 @@
 			/></span
 		>
 	</div>
-	<div class="space-y-4">
-		{#each sections as sec (sec.key)}
-			<div>
-				{#if sec.label}
-					<p class="mb-1">
-						<UsedShare label={sec.label} played={lit(sec.list)} total={sec.list.length} small />
-					</p>
-				{/if}
-				<CardSquareGrid
-					groups={applyGroupingSorting(sec.list, settings)}
-					groupBars
-					showIconCount
-					cardAction={openDecks}
-				/>
-			</div>
-		{/each}
-	</div>
+	{#if scans}
+		<CardScanWall items={scanTiles} cols={scanCols} dimUnused>
+			{#snippet badge(t)}
+				<span class="mt-1 text-xs">
+					{#if t.count}
+						<CardDeckCount code={t.card.code} text="{t.count}×" {modal} {decksRunning} />
+					{:else}
+						<span class="text-primary-400 font-semibold tabular-nums">{t.count}×</span>
+					{/if}
+				</span>
+			{/snippet}
+		</CardScanWall>
+	{:else}
+		<div class="space-y-4">
+			{#each sections as sec (sec.key)}
+				<div>
+					{#if sec.label}
+						<p class="mb-1">
+							<UsedShare label={sec.label} played={lit(sec.list)} total={sec.list.length} small />
+						</p>
+					{/if}
+					<CardSquareGrid
+						groups={applyGroupingSorting(sec.list, settings)}
+						groupBars
+						showIconCount
+						cardAction={openDecks}
+					/>
+				</div>
+			{/each}
+		</div>
+	{/if}
 	<DecksModal {modal} />
 {:else}
 	<WidgetEmpty>{m.cards_none_owned()}</WidgetEmpty>
