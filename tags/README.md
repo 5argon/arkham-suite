@@ -80,7 +80,7 @@ members, missing descriptions, compound ratchet), `yarn digest` (full taxonomy d
 `_tag-glossary.md` for agents), `yarn precedent <code>` (most similar tagged cards), `yarn roster
 <tag>` (every member of a tag or compound), `yarn corpus` (one-card-per-line TSV), `yarn suggest`
 (tags a card's look-alikes carry but it lacks), `yarn apply-ops <ops.json>` (bulk card edits from
-plain tag objects), `yarn import-cards` (what has no tags yet, and the input for a new pack), `yarn acceptance` (the lists consumers rely on), `yarn release` (all the checks, then
+plain tag objects), `yarn wording [--pack <pack>]` (cards worded like others but tagged apart, to read after tagging a pack), `yarn sync-text` (the card database's new wording), `yarn import-cards` (what has no tags yet, and the input for a new pack), `yarn acceptance` (the lists consumers rely on), `yarn release` (all the checks, then
 the JSON consumers ship). Details in `.claude/skills/tag-cards/SKILL.md`.
 
 ## Tagging Mechanism

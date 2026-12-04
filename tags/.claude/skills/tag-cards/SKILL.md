@@ -159,6 +159,8 @@ or the review fixes are clobbered.
    archetype vs `reference/compound-membership.json`). Adjudicate every ERROR/WARN: fix the card,
    or — only when genuinely legit — add an entry with a `note` to `reference/lint-allow.json`.
    When the compound joins/leaves are all confirmed, re-run `node script/lint-tags.ts --snapshot`.
+   Then `yarn wording --pack <pack>`: cards of the pack worded like others but tagged apart. Read
+   each pair; most are a more specific tag doing the job, the rest are tags you missed.
 7. **Tag-major review**: for each tag the new pack uses, re-read its full member list in the
    fresh digest (`yarn digest`) — old and new members side by side is where convention drift
    shows. Then verify against the JSON export (below).
