@@ -4587,6 +4587,51 @@
     }
    ]
   },
+  "c-uses": {
+   "name": "Uses",
+   "description": "Starts with uses of its own (Canteen's 3 supplies), which playing it again renews.",
+   "members": [
+    {
+     "tag": "uses-starting-ammo"
+    },
+    {
+     "tag": "uses-starting-charge"
+    },
+    {
+     "tag": "uses-starting-supply"
+    },
+    {
+     "tag": "uses-starting-secret"
+    },
+    {
+     "tag": "uses-starting-evidence"
+    },
+    {
+     "tag": "uses-starting-offering"
+    },
+    {
+     "tag": "uses-starting-resource"
+    },
+    {
+     "tag": "uses-starting-inspiration"
+    },
+    {
+     "tag": "uses-starting-try"
+    },
+    {
+     "tag": "uses-starting-key"
+    },
+    {
+     "tag": "uses-starting-lock"
+    },
+    {
+     "tag": "uses-starting-leyline"
+    },
+    {
+     "tag": "uses-starting-durability"
+    }
+   ]
+  },
   "c-victory-display": {
    "name": "Victory Display",
    "description": "Banks victory points — adding itself (Delve Too Deep) or encounter cards (The Eye of Truth) to the victory display.",
