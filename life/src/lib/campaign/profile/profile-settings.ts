@@ -400,7 +400,9 @@ function normalizeCampaignLogOnly(raw: unknown): Record<string, boolean> {
 const RENAMED_WIDGETS: Record<string, string> = {
 	investigatorRoster: 'investigatorUsage',
 	cardLoadout: 'cardSlots',
-	yorickSoakAssets: 'yorickExpendableAssets'
+	yorickSoakAssets: 'yorickExpendableAssets',
+	ritaEvade: 'evadeActionUsage',
+	ritaEvadePayoff: 'evadePayoffUsage'
 };
 
 /** Widgets no longer offered on a pane, with the one that took their place there. */

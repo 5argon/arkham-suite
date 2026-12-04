@@ -159,7 +159,7 @@ describe('card queries', () => {
 		}
 		expect(searched).toContain('regularTactic');
 		expect(searched).toContain('weaponAssets');
-		expect(searched).toContain('ritaEvade');
+		expect(searched).toContain('evadeActionUsage');
 		expect(searched).toContain('fightEvents');
 		expect(searched).toContain('agnesSpellEvents');
 		expect(searched).toContain('playerCardUsage');
@@ -168,14 +168,14 @@ describe('card queries', () => {
 		expect(searched).toContain('fastEvents');
 		// Tags go to arkham-starter.com's tag search; the bold actions to arkham.build's text search.
 		expect(tagSearched).toContain('harveyDraws');
-		expect(tagSearched).toContain('ritaEvadePayoff');
+		expect(tagSearched).toContain('evadePayoffUsage');
 		expect(tagSearched).toContain('evadePayoffCards');
 		expect(tagSearched).toContain('rexClueDropping');
 		expect(tagSearched).toContain('rexTwoCurses');
 		expect(tagSearched).toContain('jennyBigSpending');
 		expect(tagSearched).toContain('dianaCancel');
 		expect(tagSearched).toContain('healingCards');
-		expect(tagSearched).not.toContain('ritaEvade');
+		expect(tagSearched).not.toContain('evadeActionUsage');
 		// Arithmetic, which arkham.build reads the same way.
 		expect(searched).toContain('leoValueAllies');
 		expect(tagSearched).not.toContain('leoValueAllies');

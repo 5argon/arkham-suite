@@ -634,18 +634,18 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
-	// Rita Young
+	// Finn Edwards, Rita Young: their abilities answer evading
 	investigatorWidgets(
-		['05005'],
+		['04003', '05005'],
 		[
 			{
-				id: 'ritaEvade',
+				id: 'evadeActionUsage',
 				slug: 'evade-action-card-usage',
 				label: m.framework_label_evade_cards,
 				fullWidth: true
 			},
 			{
-				id: 'ritaEvadePayoff',
+				id: 'evadePayoffUsage',
 				slug: 'evade-payoff-card-usage',
 				label: m.framework_label_evade_payoff_cards,
 				fullWidth: true
