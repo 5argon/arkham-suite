@@ -105,6 +105,10 @@ MEAN under the Arkham Horror LCG rules. The full rules reference ships in this p
 
 ## Inputs
 
+`yarn import-cards` lists the player cards of the site's database that have no tags yet, by pack code, and
+`yarn import-cards <pack> <pack code…>` writes their `json/input/<pack>.json` (text, icons, stats). Reward
+cards count: they become part of a deck.
+
 A worklist at **`json/untagged/<pack>.json`**: an array of `{ code, name, text, tags: [] }`.
 Create it first if needed:
 
