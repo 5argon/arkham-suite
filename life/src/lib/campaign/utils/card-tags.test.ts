@@ -161,12 +161,14 @@ describe('card tags', () => {
 			expect(hasTag('c-near-death')(named(name)), name).toBe(true);
 		}
 		expect(hasTag('c-near-death')(named('Anatomical Diagrams'))).toBe(false);
-		// A result with no test; not one waiting on a test's outcome.
-		for (const name of ['Sneak Attack', 'Toe to Toe', 'Lola Santiago', 'Lantern']) {
+		// A result with no test. An effect in skill test timing is the test's, an automatic success
+		// too; so is one waiting on a test's outcome.
+		for (const name of ['Sneak Attack', 'Stray Cat', 'Lola Santiago', 'Lantern']) {
 			expect(isTestless(named(name)), name).toBe(true);
 		}
 		for (const name of [
 			'Cheap Shot',
+			'Toe to Toe',
 			'Belly of the Beast',
 			'Stunning Blow',
 			'"Look what I found!"'

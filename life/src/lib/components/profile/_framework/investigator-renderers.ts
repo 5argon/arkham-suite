@@ -39,6 +39,7 @@ import {
 	isValueAlly,
 	isTestless,
 	isStatFreeSupport,
+	isSkillCard,
 	forcesElderSign,
 	findsElderSign,
 	isToughAsset,
@@ -484,6 +485,13 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	bigSpendingUsage: backGrid('regular', isBigSpending),
 	testlessCards: backGrid('regular', isTestless),
 	statFreeSupport: backGrid('regular', isStatFreeSupport),
+	dianaSkills: backGrid(
+		'regular',
+		allOf(
+			isSkillCard,
+			hasTag('c-cancel-effect', 'cancel-chaos', 'c-ignore-effect', 'c-ignore-token')
+		)
+	),
 	rexClueDropping: parallelFrontCards(isClueDropping),
 	rexTwoCurses: parallelFrontCards(addsTwoCurses),
 	jimFindsSkull: backGrid('regular', findsSkull),

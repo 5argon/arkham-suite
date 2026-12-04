@@ -384,7 +384,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'testlessCards',
 				slug: 'testless-card-usage',
 				label: m.framework_label_testless_cards,
-				why: "Their skills are too low to test with: cards that get a result with no skill test (clues, damage, evading, moving or removing an enemy, succeeding outright: Sneak Attack, Lola Santiago, Toe to Toe). Not one whose result needs a test's outcome first (Cheap Shot's evade after succeeding by 2, Belly of the Beast after an evade, \"Look what I found!\" after a failed investigation). A card with a test of its own besides stays (Lantern's discard for damage).",
+				why: "Their skills are too low to test with: cards that get a result with no skill test, as the rules have it (clues, damage, evading, moving or removing an enemy: Sneak Attack, Stray Cat, Lola Santiago). Not an effect during skill test timing, which is the test's: an 'if successful' result or an amount succeeded by (Cheap Shot's evade in ST.7), or an automatic success, which still makes the test (Toe to Toe); nor one waiting on a test's result (Belly of the Beast). A card with a test of its own besides stays (Lantern's discard for damage).",
 				fullWidth: true
 			},
 			{
@@ -897,6 +897,13 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				slug: 'effect-ignoring-card-usage',
 				label: m.framework_label_effect_ignoring_cards,
 				why: 'Her ability answers ignoring too: cards that ignore an effect or a chaos token. Not permanents, since the card goes beneath her.',
+				fullWidth: true
+			},
+			{
+				id: 'dianaSkills',
+				slug: 'cancel-ignore-skill-usage',
+				label: m.framework_label_diana_skills,
+				why: 'Her ability puts a card that cancels or ignores an effect beneath her, and her Twilight Blade commits skills from there: skills that cancel or ignore an effect or a chaos token (Defiance, Mesmeric Influence), which come back again and again.',
 				fullWidth: true
 			}
 		]

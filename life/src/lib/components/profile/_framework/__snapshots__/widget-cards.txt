@@ -7315,16 +7315,15 @@ rule: ia = "05003" & (ct ?? ["cost-free-spend-resource{source:!card,value:>=3}",
 60380 Silver Tongue
 60511 Scrapper
 
-## testlessCards · 05003 Preston Fairmont (41)
+## testlessCards · 05003 Preston Fairmont (31)
 title: Testless Card Usage
-why: Their skills are too low to test with: cards that get a result with no skill test (clues, damage, evading, moving or removing an enemy, succeeding outright: Sneak Attack, Lola Santiago, Toe to Toe). Not one whose result needs a test's outcome first (Cheap Shot's evade after succeeding by 2, Belly of the Beast after an evade, "Look what I found!" after a failed investigation). A card with a test of its own besides stays (Lantern's discard for damage).
+why: Their skills are too low to test with: cards that get a result with no skill test, as the rules have it (clues, damage, evading, moving or removing an enemy: Sneak Attack, Stray Cat, Lola Santiago). Not an effect during skill test timing, which is the test's: an 'if successful' result or an amount succeeded by (Cheap Shot's evade in ST.7), or an automatic success, which still makes the test (Toe to Toe); nor one waiting on a test's result (Belly of the Beast). A card with a test of its own besides stays (Lantern's discard for damage).
 ability: Anytime you gain 1 or more resources from a card effect, place them on Family Inheritance instead of in your resource pool. / [elder_sign] effect: +0. You may spend 2 resources to automatically succeed, instead.
-rule: ia = "05003" & ct == "c-testless" & ct !?? ["skill-test-condition-successful", "skill-test-condition-successful-during-an-attack", "skill-test-condition-successful-during-an-evade", "skill-test-condition-fail", "skill-value-succeed-by-or-more", "skill-value-succeed-by-exactly", "skill-value-succeed-by-dynamic", "skill-value-fail-by-or-more", "skill-value-fail-by-or-less", "skill-value-fail-by-exactly", "skill-value-fail-by-dynamic", "timing-after-evade-enemy", "timing-after-fail-skill-test", "timing-after-successfully-investigate", "timing-when-would-fail-test"]
+rule: ia = "05003" & ct == "c-testless"
 01552 Sneak Attack
 01576 Stray Cat
 01578 Cunning Distraction
 01582 Aquinnah
-02271 Stroke of Luck
 03036 Lantern
 03037 Gravedigger's Shovel
 03152 Sneak Attack
@@ -7333,27 +7332,18 @@ rule: ia = "05003" & ct == "c-testless" & ct !?? ["skill-test-condition-successf
 05111 Intel Report
 05234 Decoy
 05277 Small Favor
-06030 Miss Doyle
-06199 Three Aces
 06281 Delilah O'Rourke
-07036 Beloved
 07157 Under Surveillance
 07162 Manipulate Destiny
-07306 Justify the Means
 08076 Burn After Reading
 08129 Call for Backup
 09068 Kicking the Hornet's Nest
 09078 Clean Sneak
 09100 Makeshift Trap
-09105 Exploit Weakness
-09108 Shed a Light
 09111 Nature of the Beast
-10078 Snitch
 10112 Elaborate Distraction
 10119 "Devil"
-10131 Dawn Star
 11105 Name Your Price
-13093a Chosen of Zburamoarte
 52009 Lantern
 52010 Gravedigger's Shovel
 60365 Pay Your Dues
@@ -7362,11 +7352,11 @@ rule: ia = "05003" & ct == "c-testless" & ct !?? ["skill-test-condition-successf
 60578 Rope Trap
 73059 Aziza Steer
 
-## testlessCards · 09001 Carson Sinclair (71)
+## testlessCards · 09001 Carson Sinclair (63)
 title: Testless Card Usage
-why: Their skills are too low to test with: cards that get a result with no skill test (clues, damage, evading, moving or removing an enemy, succeeding outright: Sneak Attack, Lola Santiago, Toe to Toe). Not one whose result needs a test's outcome first (Cheap Shot's evade after succeeding by 2, Belly of the Beast after an evade, "Look what I found!" after a failed investigation). A card with a test of its own besides stays (Lantern's discard for damage).
+why: Their skills are too low to test with: cards that get a result with no skill test, as the rules have it (clues, damage, evading, moving or removing an enemy: Sneak Attack, Stray Cat, Lola Santiago). Not an effect during skill test timing, which is the test's: an 'if successful' result or an amount succeeded by (Cheap Shot's evade in ST.7), or an automatic success, which still makes the test (Toe to Toe); nor one waiting on a test's result (Belly of the Beast). A card with a test of its own besides stays (Lantern's discard for damage).
 ability: You may take an additional action during your turn, which can only be used on the below [action] ability. / [action]: Choose another investigator at your location. They immediately take an action as if it were their turn. (Limit once per round for each investigator.) / [elder_sign] effect: +0. Draw 1 card. You may resolve this effect anytime another investigator at your location resolves their [elder_sign] effect.
-rule: ia = "09001" & ct == "c-testless" & ct !?? ["skill-test-condition-successful", "skill-test-condition-successful-during-an-attack", "skill-test-condition-successful-during-an-evade", "skill-test-condition-fail", "skill-value-succeed-by-or-more", "skill-value-succeed-by-exactly", "skill-value-succeed-by-dynamic", "skill-value-fail-by-or-more", "skill-value-fail-by-or-less", "skill-value-fail-by-exactly", "skill-value-fail-by-dynamic", "timing-after-evade-enemy", "timing-after-fail-skill-test", "timing-after-successfully-investigate", "timing-when-would-fail-test"]
+rule: ia = "09001" & ct == "c-testless"
 01518 Beat Cop
 01521 Guard Dog
 01522 Evidence!
@@ -7389,11 +7379,9 @@ rule: ia = "09001" & ct == "c-testless" & ct !?? ["skill-test-condition-successf
 05275 Ghastly Revelation
 06198 Extensive Research
 06234 Heroic Rescue
-07036 Beloved
 07112 Stirring Up Trouble
 07162 Manipulate Destiny
 07262 Nephthys
-08020 Toe to Toe
 08076 Burn After Reading
 08084 On the Trail
 08085 On the Trail
@@ -7406,13 +7394,9 @@ rule: ia = "09001" & ct == "c-testless" & ct !?? ["skill-test-condition-successf
 09087 Explosive Ward
 09088 String of Curses
 09100 Makeshift Trap
-09105 Exploit Weakness
-09108 Shed a Light
 09111 Nature of the Beast
 10027 Task Force
-10046 Control Variable
 10112 Elaborate Distraction
-10131 Dawn Star
 11026 Hunter's Mark
 11027 Alice Luxley
 11031 Quick Shot
@@ -7421,7 +7405,6 @@ rule: ia = "09001" & ct == "c-testless" & ct !?? ["skill-test-condition-successf
 12026 Counterattack
 12027 Bodyguard
 12066 Will of the Cosmos
-13093a Chosen of Zburamoarte
 14013 Somnium Shotcaster
 50002 Dynamite Blast
 60107 Grete Wagner
@@ -7431,7 +7414,6 @@ rule: ia = "09001" & ct == "c-testless" & ct !?? ["skill-test-condition-successf
 60128 Grete Wagner
 60129 Dynamite Blast
 60130 Taunt
-60132 One-Two Punch
 60157 Rookie Cop
 60165 Restrained
 60177 Detective Sherman
@@ -9875,6 +9857,17 @@ rule: ia = "05004" & ct ?? ["c-ignore-effect", "c-ignore-token"] & perm = false
 60171 M1911
 60421 Grotesque Statue
 60458 Sacrificial Doll
+
+## dianaSkills · 05004 Diana Stanley (5)
+title: Cancel / Ignore Skill Usage
+why: Her ability puts a card that cancels or ignores an effect beneath her, and her Twilight Blade commits skills from there: skills that cancel or ignore an effect or a chaos token (Defiance, Mesmeric Influence), which come back again and again.
+ability: Diana Stanley gets +1 [willpower] for each card beneath her. / [reaction] After a card you own cancels or ignores a card effect or game effect, if there are fewer than 5 cards beneath Diana Stanley: Place that card facedown beneath her. Draw 1 card and gain 1 resource. (Limit once per phase.) / [elder_sign] effect: +2. You may choose a card beneath Diana Stanley and add it to your hand.
+rule: ia = "05004" & t == "skill" & ct ?? ["c-cancel-effect", "cancel-chaos", "c-ignore-effect", "c-ignore-token"]
+02190 Defiance
+04198 Defiance
+10031 Strong-Armed
+10096 Mesmeric Influence
+60167 Adapt and Overcome
 
 ## gloriaEncounterDeckLook · 11014 Gloria Goldberg (8)
 title: Encounter Deck Look Card Usage

@@ -435,6 +435,7 @@
 	"framework_label_heal_damage_payoff": "Damage Healing Payoff Card Usage",
 	"framework_label_testless_cards": "Testless Card Usage",
 	"framework_label_stat_free_support": "Stat-free Support Card Usage",
+	"framework_label_diana_skills": "Cancel / Ignore Skill Usage",
 	"framework_label_mateo_elder_sign": "Elder Sign Forcing Card Usage in Regular Front Decks",
 	"framework_label_mateo_token_manipulation": "Token Manipulation Card Usage in Regular Front Decks",
 	"framework_label_mateo_bless": "Bless Token Card Usage in Parallel Front Decks",
