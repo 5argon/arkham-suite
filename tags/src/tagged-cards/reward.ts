@@ -11,9 +11,10 @@ import {
   TagTypeTimingAfter,
   TagTypeTimingDuring,
   TagTypeTimingGame,
+  TagTypeTimingSkill,
   TagTypeTraitSupport,
 } from "../tags/index.js";
-import { TaggedCard } from "../type.js";
+import { TaggedCard, TimingQualifier } from "../type.js";
 
 const taggedCards: TaggedCard[] = [
   {
@@ -40,6 +41,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTestless.TestlessDamageYourLocation, value: 1 },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeHeal.HealDamageYou, value: 1 },
+      { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
     ],
   },
   {

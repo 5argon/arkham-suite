@@ -885,7 +885,8 @@
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypePlayArea.PlayAreaPlayIgnoringCost }",
-   "{ type: TagTypeRecursion.RecursionPlayFromDiscard }"
+   "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
+   "{ type: TagTypeDeckShuffle.DeckShufflePlayer }"
   ]
  },
  {
@@ -1146,7 +1147,8 @@
    "{ type: TagTypeTimingAfter.TimingAfterEntersPlay }",
    "{ type: TagTypeDeckSearch.DeckSearchYou, range: \"all\" }",
    "{ type: TagTypePlayArea.PlayAreaIntoPlayFromDeck }",
-   "{ type: TagTypeTraitSupport.TraitSupportTarot }"
+   "{ type: TagTypeTraitSupport.TraitSupportTarot }",
+   "{ type: TagTypeDeckShuffle.DeckShufflePlayer }"
   ]
  },
  {

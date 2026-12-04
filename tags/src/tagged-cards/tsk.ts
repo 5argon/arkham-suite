@@ -827,6 +827,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckSearch.DeckSearchYou, range: "all", upgrade: "Supernatural Record" },
       { type: TagTypeDeckSearch.DeckSearchDiscard, range: "all", upgrade: "Supernatural Record" },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck", upgrade: "Supernatural Record" },
+      { type: TagTypeDeckShuffle.DeckShufflePlayer, upgrade: "Supernatural Record" },
     ],
   },
   {

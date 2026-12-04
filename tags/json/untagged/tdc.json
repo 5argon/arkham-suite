@@ -994,7 +994,8 @@
    "{ type: TagTypeTimingGame.TimingGameDrawOpeningHands }",
    "{ type: TagTypeDeckSearch.DeckSearchYou, range: \"all\" }",
    "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"deck\" }",
-   "{ type: TagTypeTraitSupport.TraitSupportSpell }"
+   "{ type: TagTypeTraitSupport.TraitSupportSpell }",
+   "{ type: TagTypeDeckShuffle.DeckShufflePlayer }"
   ]
  },
  {

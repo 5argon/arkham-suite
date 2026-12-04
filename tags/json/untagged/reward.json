@@ -16,7 +16,8 @@
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
-   "{ type: TagTypeHeal.HealDamageYou, value: 1 }"
+   "{ type: TagTypeHeal.HealDamageYou, value: 1 }",
+   "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }"
   ]
  },
  {

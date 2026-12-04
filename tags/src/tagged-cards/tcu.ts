@@ -1178,6 +1178,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypePlayArea.PlayAreaPlayIgnoringCost },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
+      { type: TagTypeDeckShuffle.DeckShufflePlayer },
     ],
   },
   {
@@ -1499,6 +1500,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckSearch.DeckSearchYou, range: "all" },
       { type: TagTypePlayArea.PlayAreaIntoPlayFromDeck },
       { type: TagTypeTraitSupport.TraitSupportTarot },
+      { type: TagTypeDeckShuffle.DeckShufflePlayer },
     ],
   },
   {

@@ -1312,6 +1312,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck" },
       { type: TagTypeActionActivate.ActionActivateIgnoringCost },
       { type: TagTypeAoo.AooNoProvoke },
+      { type: TagTypeDeckShuffle.DeckShufflePlayer },
     ],
   },
   {
@@ -1353,6 +1354,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true },
       { type: TagTypePlayArea.PlayAreaToHand },
       { type: TagTypeUsesAccumulate.UsesAccumulate, tokenName: "generic" },
+      { type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 },
     ],
   },
   {

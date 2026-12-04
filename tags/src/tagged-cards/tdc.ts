@@ -1314,6 +1314,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckSearch.DeckSearchYou, range: "all" },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck" },
       { type: TagTypeTraitSupport.TraitSupportSpell },
+      { type: TagTypeDeckShuffle.DeckShufflePlayer },
     ],
   },
   {
