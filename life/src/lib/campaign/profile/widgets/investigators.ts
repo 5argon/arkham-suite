@@ -802,6 +802,19 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
+	// Rita Young: her ability answers any evade, an automatic one too
+	investigatorWidgets(
+		['05005'],
+		[
+			{
+				id: 'ritaEvadeConsequence',
+				slug: 'evade-consequence-card-usage',
+				label: m.framework_label_evade_consequence_cards,
+				why: 'Her ability answers any evade: cards that automatically evade an enemy as another test\'s result, in ST.7 (Cheap Shot or Polished Cane after an attack, Breaking and Entering after an investigation, Stunning Blow), so a Fight or an investigation triggers her too. They count for "after you evade" (Covert Ops), not for "after you successfully evade" (Sticky Fingers).',
+				fullWidth: true
+			}
+		]
+	),
 	// Preston Fairmont
 	investigatorWidgets(
 		['05003'],

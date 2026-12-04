@@ -9412,6 +9412,29 @@ rule: ia = "05005" & ct == "timing-after-evade-enemy"
 60368 Right Under Their Noses
 60382 Right Under Their Noses
 
+## ritaEvadeConsequence · 05005 Rita Young (17)
+title: Evade Consequence Card Usage
+why: Her ability answers any evade: cards that automatically evade an enemy as another test's result, in ST.7 (Cheap Shot or Polished Cane after an attack, Breaking and Entering after an investigation, Stunning Blow), so a Fight or an investigation triggers her too. They count for "after you evade" (Covert Ops), not for "after you successfully evade" (Sticky Fingers).
+ability: [reaction] After you evade an enemy: Either deal 1 damage to that enemy, or move to a connecting location. (Limit once per round.) / [elder_sign] effect: +2. Until the end of the round, ignore the limit on the above [reaction] ability.
+rule: ia = "05005" & ct == "c-evade-consequence"
+03194 Cheap Shot
+04105 Persuasion
+04112 Stunning Blow
+05191 Tennessee Sour Mash
+06246 Expeditious Retreat
+07114 Breaking and Entering
+08023 Sweeping Kick
+09074 Breaking and Entering
+09105 Exploit Weakness
+10057 Confound
+10074 Vamp
+10076 Lightfooted
+10081 Vamp
+14034 Double Team
+14067 Lash of Ulthar
+60323 Cheap Shot
+60575 Winchester Model 52
+
 ## prestonServices · 05003 Preston Fairmont (4)
 title: Service Card Usage
 why: Service assets, which his money pays for.

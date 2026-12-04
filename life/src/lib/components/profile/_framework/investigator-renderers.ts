@@ -426,6 +426,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	tommySoakAssets: backGrid('regular', isSoakAsset),
 	evadeActionUsage: backGrid('regular', hasAction(BasicAction.Evade)),
 	evadePayoffUsage: backGrid('regular', isEvadePayoff),
+	ritaEvadeConsequence: backGrid('regular', hasTag('c-evade-consequence')),
 	ursulaInvestigate: backGrid('regular', hasAction(BasicAction.Investigate)),
 	healsHorror: backGrid('regular', healsHorror),
 	healsDamage: backGrid('regular', healsDamage),

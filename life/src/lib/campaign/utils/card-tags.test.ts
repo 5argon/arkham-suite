@@ -179,6 +179,11 @@ describe('card tags', () => {
 		expect(hasTag('c-support')(named('Double Team'))).toBe(true);
 		expect(isStatFreeSupport(named('Double Team'))).toBe(false);
 		expect(isStatFreeSupport(named('Stand Together'))).toBe(true);
+		// An automatic evade as a test's result, not one with no test.
+		for (const name of ['Polished Cane', 'Breaking and Entering', 'Stunning Blow', 'Cheap Shot']) {
+			expect(hasTag('c-evade-consequence')(named(name)), name).toBe(true);
+		}
+		expect(hasTag('c-evade-consequence')(named('Stray Cat'))).toBe(false);
 	});
 
 	it('needs nothing of the card text', () => {
