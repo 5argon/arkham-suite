@@ -71,7 +71,9 @@ const tagsByCode = new Map<string, BuildQlTag[]>(
 );
 
 const fields = cardFields({
-	tags: (c) => tagsByCode.get(c.code) ?? [],
+	// A card has the tags of the cards bonded to it too: Miracle Wish brings Evanescent Ascension.
+	tags: (c) =>
+		[c.code, ...(c.bondedCardsCardCodes ?? [])].flatMap((code) => tagsByCode.get(code) ?? []),
 	access: (c, code) => {
 		const investigator = cardByCode(code);
 		return (

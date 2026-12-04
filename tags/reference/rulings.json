@@ -904,6 +904,11 @@
       "Created 2026-12-04 for Jenny Barnes' Big Spending widget: an additional cost to COMMIT the card that spends resources (\"Watch this!\" ×3, value 3 with comparison max for \"up to 3\"). The commit-side twin of cost-play-spend-action; part of c-spend-resource."
     ]
   },
+  "chaos-resolve-additional": {
+    "rulings": [
+      "token names the token whose effect it resolves on top of the others (ruled 2026-12-04, for Father Mateo's elder sign widget): Evanescent Ascension resolves your elder sign effect, token elder-sign. Eldritch Inspiration resolves a Mystic card's effect again, not a token's: no token."
+    ]
+  },
   "chaos-bag-*": {
     "rulings": [
       "comparison:\"max\" when you choose how many (ruled 2026-12-04, for parallel Rex Murphy's exactly-2-curses widget): \"up to 3\" and \"1-3\" are value 3 with comparison max (Ríastrad, Accursed, Scrimshaw Charm, Wicked Athame), a chosen X is value dynamic with comparison max (Rite of Equilibrium). An amount the card or the game sets has none: Deep Knowledge's 2, Signum Crucis's X (the difficulty gap), Harmony Restored's X (the bless count), Stirring Up Trouble's shroud."

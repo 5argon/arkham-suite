@@ -87,7 +87,7 @@
 		or a compound tag: <code>ct == "c-draw"</code>. Put details of a tag in braces:
 		<code>ct == "chaos-bag-add-curse&#123;value:2&#125;"</code>. A <code>!</code> before a detail
 		asks for anything but it, and <code>&gt;=</code> or <code>&lt;=</code> compares a number. A customizable
-		card has what any of its upgrades does.
+		card has what any of its upgrades does, and a card what the cards bonded to it do.
 	</HelpParagraph>
 </MarginText>
 <MarginFull>

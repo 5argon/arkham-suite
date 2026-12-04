@@ -30,9 +30,17 @@ describe('tag search', () => {
 	});
 
 	it('finds the cards of a tag or compound, by either name of the field', () => {
+		// The cards in the compound, and the cards that bring one bonded to them.
+		const inCompound = new Set(
+			tagRepo.cardsByCompoundTag('c-draw' as CompoundTagType).map((c) => c.code)
+		);
 		const compound = [
 			...new Set(
-				tagRepo.cardsByCompoundTag('c-draw' as CompoundTagType).map((c) => identity(c.code))
+				searchedCards()
+					.filter((c) =>
+						[c.code, ...(c.bondedCardsCardCodes ?? [])].some((code) => inCompound.has(code))
+					)
+					.map((c) => identity(c.code))
 			)
 		];
 		expect(codes('ct == "c-draw"').map(identity).sort()).toEqual(compound.sort());
@@ -53,6 +61,12 @@ describe('tag search', () => {
 			{ key: 'comparison', value: 'max' },
 			{ key: 'value', value: '≥ 2' }
 		]);
+	});
+
+	it('counts what a bonded card does on the card that brings it', () => {
+		const found = codes('ct == "chaos-resolve-additional{token:elder-sign}"');
+		expect(found).toContain('10038');
+		expect(found).toContain('10039');
 	});
 
 	it('counts what an upgrade of a customizable card does', () => {
