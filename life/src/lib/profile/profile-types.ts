@@ -144,6 +144,9 @@ export interface CalendarEntry {
 export interface CardCount {
 	code: CardCode;
 	decks: number;
+	/** A customizable card's decks by the options they unlocked: the option indexes joined by commas,
+	 *  '' for none. */
+	unlocked?: Record<string, number>;
 }
 
 /** Sums over deck lists: what the decks hold, by role, type, cost, level and commit icon. */
@@ -241,6 +244,8 @@ export interface CardStat {
 	decks: number;
 	/** Decks that bought it with XP: a levelled card missing from the first version. */
 	bought: number;
+	/** A customizable card's decks by the options they unlocked, as `CardCount.unlocked`. */
+	unlocked?: Record<string, number>;
 }
 
 /** What one investigator's decks ran, keyed by the canonical printing. */

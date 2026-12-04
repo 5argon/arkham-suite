@@ -23,6 +23,8 @@ const withOption = (card: Card, { traits, tags, health, sanity }: CustomizationO
 });
 
 const FORMS = new WeakMap<Card, readonly CardForm[]>();
+/** The customization option an upgraded form has. */
+const FORM_OPTION = new WeakMap<Card, number>();
 
 /** The forms of a card, the printed one first. */
 export function cardForms(card: Card): readonly CardForm[] {
@@ -37,6 +39,7 @@ export function cardForms(card: Card): readonly CardForm[] {
 			if (!option.xp) return;
 			const form = withOption(card, option);
 			narrowTags(form, i);
+			FORM_OPTION.set(form, i);
 			forms.push({ card: form, boxes: option.xp });
 		});
 	} else {
@@ -45,6 +48,36 @@ export function cardForms(card: Card): readonly CardForm[] {
 	FORMS.set(card, forms);
 	return forms;
 }
+
+/** Which decks a count of a card takes: every deck that ran it, or only those that unlocked one of
+ *  these customization options. */
+export type Upgrades = 'any' | ReadonlySet<number>;
+
+/** The decks a count of these forms of a card takes: every deck when one is the printed card, else those
+ *  that unlocked one of their options (Empirical Hypothesis is a discount only with Research Grant). */
+export function upgradesOfForms(forms: readonly Card[]): Upgrades {
+	const options = new Set<number>();
+	for (const form of forms) {
+		const option = FORM_OPTION.get(form);
+		if (option === undefined) return 'any';
+		options.add(option);
+	}
+	return options;
+}
+
+/** The decks a count of the card's forms meeting `pred` takes. */
+export const upgradesWhere =
+	(pred: (form: Card) => boolean) =>
+	(card: Card): Upgrades =>
+		upgradesOfForms(
+			cardForms(card)
+				.map((form) => form.card)
+				.filter(pred)
+		);
+
+/** Whether a deck that customized a card like this counts for `upgrades`. */
+export const unlockedOne = (options: readonly number[] | undefined, upgrades: Upgrades): boolean =>
+	upgrades === 'any' || (options ?? []).some((o) => upgrades.has(o));
 
 /** Whether a form of the card meets `pred`. */
 export const anyForm =

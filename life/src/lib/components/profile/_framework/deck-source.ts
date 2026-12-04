@@ -18,6 +18,18 @@ import {
 import { shows } from '$lib/campaign/profile/profile-settings';
 import { isCardOwned } from '$lib/campaign/utils/ownership';
 import type { CardCount, DeckHistoryEntry } from '$lib/profile/profile-types';
+import { cardByCode } from '$lib/card-data';
+import { decksWith } from '$lib/campaign/decks/card-views';
+import { unlockedOne, type Upgrades } from '$lib/campaign/utils/card-forms';
+
+/** Which decks a card's count takes, by the card. */
+export type UpgradesOf = (card: Card) => Upgrades;
+
+/** `upgradesOf` for a card by code; every deck for a code that is no card. */
+export function upgradesOfCode(upgradesOf: UpgradesOf, code: CardCode): Upgrades {
+	const card = cardByCode(code);
+	return card ? upgradesOf(card) : 'any';
+}
 import type { RenderContext } from './widget-renderer';
 
 /** Whether a deck-page widget shows what comes from campaign records (wins, endings). */
@@ -45,14 +57,37 @@ const onBack =
 	(d: DeckHistoryEntry): boolean =>
 		hasParallelBack(d.parallel) === (back === 'parallel');
 
+/** What some decks unlocked, taken from what all of them did. */
+function lessUnlocked(
+	all: Record<string, number>,
+	some: Record<string, number> | undefined
+): Record<string, number> {
+	return Object.fromEntries(
+		Object.entries(all).flatMap(([key, decks]) => {
+			const rest = decks - (some?.[key] ?? 0);
+			return rest > 0 ? [[key, rest]] : [];
+		})
+	);
+}
+
 /** Counts less the counts of some of their decks. */
 function lessCounts(all: CardCount[], some: CardCount[]): CardCount[] {
-	const counted = new Map(some.map((x) => [x.code, x.decks]));
-	return all.flatMap(({ code, decks }) => {
-		const rest = decks - (counted.get(code) ?? 0);
-		return rest > 0 ? [{ code, decks: rest }] : [];
+	const counted = new Map(some.map((x) => [x.code, x]));
+	return all.flatMap(({ code, decks, unlocked }) => {
+		const less = counted.get(code);
+		const rest = decks - (less?.decks ?? 0);
+		if (rest <= 0) return [];
+		return [
+			unlocked
+				? { code, decks: rest, unlocked: lessUnlocked(unlocked, less?.unlocked) }
+				: { code, decks: rest }
+		];
 	});
 }
+
+/** Whether a deck ran the card in a form `upgrades` takes. */
+export const ranWith = (d: DeckHistoryEntry, code: CardCode, upgrades: Upgrades): boolean =>
+	d.cards.includes(code) && unlockedOne(d.customized?.[code]?.options, upgrades);
 
 /** What an investigator's decks with a back ran; the regular back's are all of theirs less the
  *  parallel's. */
@@ -64,17 +99,17 @@ export function ranOnBack(c: RenderContext, back: CardBack): CardCount[] {
 		: lessCounts(career.cards, career.parallelBackCards);
 }
 
-/** The decks with a back behind a card's count, for the count to open. */
+/** The decks with a back behind a card's count, for the count to open: those `upgradesOf` takes. */
 export const decksOnBack =
-	(c: RenderContext, back: CardBack) =>
+	(c: RenderContext, back: CardBack, upgradesOf: UpgradesOf = () => 'any') =>
 	(printing: CardCode): CountedDecks => {
 		const code = canonCardCode(printing);
-		const total = ranOnBack(c, back).find((x) => x.code === code)?.decks;
-		return countedDecks(
-			deckSource(c),
-			total ?? 0,
-			(d) => onBack(back)(d) && d.cards.includes(code)
+		const upgrades = upgradesOfCode(upgradesOf, code);
+		const total = decksWith(
+			ranOnBack(c, back).find((x) => x.code === code),
+			upgrades
 		);
+		return countedDecks(deckSource(c), total, (d) => onBack(back)(d) && ranWith(d, code, upgrades));
 	};
 
 /** What an investigator's decks with a front ran, on either back; the regular front's are all of theirs
@@ -87,15 +122,19 @@ export function ranOnFront(c: RenderContext, front: CardFront): CardCount[] {
 		: lessCounts(career.cards, career.parallelFrontCards);
 }
 
-/** The decks with a front behind a card's count, for the count to open. */
+/** The decks with a front behind a card's count, for the count to open: those `upgradesOf` takes. */
 export const decksOnFront =
-	(c: RenderContext, front: CardFront) =>
+	(c: RenderContext, front: CardFront, upgradesOf: UpgradesOf = () => 'any') =>
 	(printing: CardCode): CountedDecks => {
 		const code = canonCardCode(printing);
-		const total = ranOnFront(c, front).find((x) => x.code === code)?.decks;
+		const upgrades = upgradesOfCode(upgradesOf, code);
+		const total = decksWith(
+			ranOnFront(c, front).find((x) => x.code === code),
+			upgrades
+		);
 		return countedDecks(
 			deckSource(c),
-			total ?? 0,
-			(d) => hasParallelFront(d.parallel) === (front === 'parallel') && d.cards.includes(code)
+			total,
+			(d) => hasParallelFront(d.parallel) === (front === 'parallel') && ranWith(d, code, upgrades)
 		);
 	};

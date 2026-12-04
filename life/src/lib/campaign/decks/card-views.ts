@@ -11,7 +11,7 @@ import {
 import type { CardItem } from '@5argon/arkham-life-ui';
 import { cardByCode, getAllCards } from '$lib/card-data';
 import { COVERAGE_AWARDS, type CoverageAward } from '$lib/campaign/profile/profile-settings';
-import { anyForm } from '$lib/campaign/utils/card-forms';
+import { anyForm, upgradesWhere, type Upgrades } from '$lib/campaign/utils/card-forms';
 import { isCardOwned } from '$lib/campaign/utils/ownership';
 import type {
 	CardCount,
@@ -75,7 +75,27 @@ export function rankedCards(cardStats: CardStats, filter: CardFilter = {}): Card
 
 /** Counted cards as card stats, in no order. */
 export const countStats = (counts: CardCount[]): CardStats =>
-	Object.fromEntries(counts.map(({ code, decks }) => [code, { decks, bought: 0 }]));
+	Object.fromEntries(
+		counts.map(({ code, decks, unlocked }) => [
+			code,
+			{ decks, bought: 0, ...(unlocked ? { unlocked } : {}) }
+		])
+	);
+
+/** The decks of a count that `upgrades` takes: all of them, or those of a customizable card that
+ *  unlocked one of those options. */
+export function decksWith(
+	count: Pick<CardCount, 'decks' | 'unlocked'> | undefined,
+	upgrades: Upgrades = 'any'
+): number {
+	if (!count) return 0;
+	if (upgrades === 'any') return count.decks;
+	return Object.entries(count.unlocked ?? {}).reduce(
+		(sum, [key, decks]) =>
+			key && key.split(',').some((o) => upgrades.has(Number(o))) ? sum + decks : sum,
+		0
+	);
+}
 
 /** Counted cards by card type. */
 export function ranksByType(counts: CardCount[]): Record<PlayerCardType, CardRank[]> {
@@ -97,8 +117,6 @@ export function ownedCanonCards(ownedProducts: Product[] | null, cls: string | n
 }
 
 /** Decks that ran a card, whatever its printing. */
-const decksOf = (cardStats: CardStats, code: CardCode): number =>
-	cardStats[canonCardCode(code)]?.decks ?? 0;
 
 /** An icon-grid item lit by the decks that ran the card. */
 export const litItem = (card: Card, decks: number): CardItem => ({
@@ -109,21 +127,34 @@ export const litItem = (card: Card, decks: number): CardItem => ({
 	iconCount: decks
 });
 
-/** Icon-grid items lit by the decks that ran each card. */
-function litItems(cards: Card[], cardStats: CardStats): { items: CardItem[]; played: number } {
-	const items = cards.map((c) => litItem(c, decksOf(cardStats, c.code)));
+/** Icon-grid items lit by the decks that ran each card, those `upgradesOf` takes. */
+function litItems(
+	cards: Card[],
+	cardStats: CardStats,
+	upgradesOf: (card: Card) => Upgrades = () => 'any'
+): { items: CardItem[]; played: number } {
+	const items = cards.map((c) =>
+		litItem(c, decksWith(cardStats[canonCardCode(c.code)], upgradesOf(c)))
+	);
 	return { items, played: items.filter((i) => (i.iconCount ?? 0) > 0).length };
 }
 
 /** The icon-grid items for a card-filter widget: every owned player card matching `predicate`, a
- *  customizable one in any of its forms. */
+ *  customizable one in any of its forms, lit by the decks that had a form that matches (only those
+ *  that unlocked Research Grant count Empirical Hypothesis as a discount). `upgradesOf` says it
+ *  instead where `predicate` only says which cards. */
 export function utilizationItems(
 	predicate: (c: Card) => boolean,
 	cardStats: CardStats,
 	ownedProducts: Product[] | null,
-	cls: string | null
+	cls: string | null,
+	upgradesOf: (card: Card) => Upgrades = upgradesWhere(predicate)
 ): { items: CardItem[]; played: number } {
-	return litItems(ownedCanonCards(ownedProducts, cls).filter(anyForm(predicate)), cardStats);
+	return litItems(
+		ownedCanonCards(ownedProducts, cls).filter(anyForm(predicate)),
+		cardStats,
+		upgradesOf
+	);
 }
 
 /** The icon-grid items for one product: each of its player cards, lit when any printing was run. */
@@ -320,7 +351,7 @@ export function playerCardUsage(
 				group: card.reward ? REWARD_CARDS_GROUP : productGroupOf(shown.product),
 				chapter: chapterOf(shown.product),
 				level: card.xp ?? 0,
-				decks: decksOf(cardStats, card.code)
+				decks: decksWith(cardStats[canonCardCode(card.code)])
 			},
 			position: shown.position
 		};

@@ -50,7 +50,7 @@ import {
 	isCircleUndoneMultiClass
 } from '$lib/campaign/utils/card-filters';
 import { hasTag } from '$lib/campaign/utils/card-tags';
-import { anyForm } from '$lib/campaign/utils/card-forms';
+import { anyForm, upgradesWhere } from '$lib/campaign/utils/card-forms';
 import { accessOf, oneOf, type CardFilter } from '$lib/campaign/utils/card-query';
 import { ILLUSTRATORS, type Illustrator } from '$lib/campaign/utils/illustrators';
 import { isCardOwned } from '$lib/campaign/utils/ownership';
@@ -68,7 +68,10 @@ import {
 	deckSource,
 	ownedParallel,
 	ranOnBack,
-	ranOnFront
+	ranOnFront,
+	ranWith,
+	upgradesOfCode,
+	type UpgradesOf
 } from './deck-source';
 import { widget, type RenderContext, type WidgetRenderer } from './widget-renderer';
 import AllAchievements from '../campaigns/AllAchievements.svelte';
@@ -119,6 +122,7 @@ import {
 	basicWeaknessPool,
 	cardInsights,
 	countStats,
+	decksWith,
 	ownedCanonCards,
 	topBySlot,
 	productItems,
@@ -214,7 +218,7 @@ const lists = (c: RenderContext): number => c.payload.deckCareer.totals.lists;
 
 export const utilization = (c: RenderContext, predicate: (card: Card) => boolean) => ({
 	...utilizationItems(predicate, cardStatsOf(c), c.payload.settings.ownedProducts, c.classFilter),
-	decksRunning: decksRunning(c)
+	decksRunning: decksRunning(c, upgradesWhere(predicate))
 });
 
 /** The page's class, as BuildQL. */
@@ -407,13 +411,14 @@ export const cardStatsOf = (c: RenderContext): ProfilePayload['cardStats'] =>
 		? countStats(careerOf(c.payload, c.investigator)?.cards ?? [])
 		: c.payload.cardStats;
 
-/** The decks behind a card's count, for the count to open. */
+/** The decks behind a card's count, for the count to open: those `upgradesOf` takes. */
 export const decksRunning =
-	(c: RenderContext) =>
+	(c: RenderContext, upgradesOf: UpgradesOf = () => 'any') =>
 	(printing: CardCode): CountedDecks => {
 		const code = canonCardCode(printing);
-		const total = cardStatsOf(c)[code]?.decks;
-		return countedDecks(deckSource(c), total ?? 0, (d) => d.cards.includes(code));
+		const upgrades = upgradesOfCode(upgradesOf, code);
+		const total = decksWith(cardStatsOf(c)[code], upgrades);
+		return countedDecks(deckSource(c), total, (d) => ranWith(d, code, upgrades));
 	};
 
 /** The decks behind an investigator's count, whatever the printing, for the count to open. */

@@ -24,7 +24,7 @@ import {
 	investigatorClass,
 	parallelSides
 } from './card-identity';
-import { bump, bumpIn, topCounts } from './counts';
+import { bump, bumpIn, bumpUnlocked, topCounts, unlockedKey, type UnlockedCounts } from './counts';
 import { emptyDeckTotals } from './deck-totals';
 import { chosenCards } from './chosen-cards';
 import { canSplash, deckBuilder, isSplash } from './deck-access';
@@ -195,6 +195,17 @@ export function deckCareerAccumulator() {
 		if (!s) stats.set(code, (s = { decks: 0, bought: 0, last: null }));
 		return s;
 	};
+	/** Customizable card → every deck that ran it, by what it unlocked. */
+	const unlocked: UnlockedCounts = new Map();
+	/** Investigator → the same, for their decks, those on the parallel front and on the parallel back. */
+	const unlockedBy = new Map<CardCode, UnlockedCounts>();
+	const unlockedOnParallelFront = new Map<CardCode, UnlockedCounts>();
+	const unlockedOnParallelBack = new Map<CardCode, UnlockedCounts>();
+	const unlockedOf = (groups: Map<CardCode, UnlockedCounts>, investigator: CardCode) => {
+		let counts = groups.get(investigator);
+		if (!counts) groups.set(investigator, (counts = new Map()));
+		return counts;
+	};
 	/** Investigator → card → their decks that ran it. */
 	const perInvestigator = new Map<CardCode, Map<CardCode, number>>();
 	/** Investigator → card → their decks whose extra deck had it. */
@@ -228,6 +239,8 @@ export function deckCareerAccumulator() {
 			const inFirst = new Set([...(first?.keys() ?? [])].flatMap(countsFor));
 			const cards: CardCode[] = [];
 			const weaknesses: CardCode[] = [];
+			/** A customizable card it ran → what it unlocked. */
+			const keys = new Map<CardCode, string>();
 
 			for (const code of new Set([...inDeck].flatMap(countsFor))) {
 				const c = cardByCode(code);
@@ -248,6 +261,13 @@ export function deckCareerAccumulator() {
 				s.decks++;
 				s.last = { owner: d.owner, investigator: raw, campaignId: d.campaignId };
 				bump(mine, code);
+				const customized = d.customized?.[code];
+				if (customized) {
+					const key = unlockedKey(customized.options);
+					keys.set(code, key);
+					bumpUnlocked(unlocked, code, key);
+					bumpUnlocked(unlockedOf(unlockedBy, investigator), code, key);
+				}
 				if ((c.xp ?? 0) > 0 && first && !inFirst.has(code)) {
 					s.bought++;
 				}
@@ -268,9 +288,19 @@ export function deckCareerAccumulator() {
 			for (const code of chosen.all) bumpIn(chosenBy, investigator, code);
 			for (const code of chosen.later) bumpIn(chosenLaterBy, investigator, code);
 			if (hasParallelFront(parallel))
-				for (const code of cards) bumpIn(onParallelFront, investigator, code);
+				for (const code of cards) {
+					bumpIn(onParallelFront, investigator, code);
+					const key = keys.get(code);
+					if (key !== undefined)
+						bumpUnlocked(unlockedOf(unlockedOnParallelFront, investigator), code, key);
+				}
 			if (hasParallelBack(parallel))
-				for (const code of cards) bumpIn(onParallelBack, investigator, code);
+				for (const code of cards) {
+					bumpIn(onParallelBack, investigator, code);
+					const key = keys.get(code);
+					if (key !== undefined)
+						bumpUnlocked(unlockedOf(unlockedOnParallelBack, investigator), code, key);
+				}
 			for (const code of splashes) bumpIn(splashed, investigator, code);
 
 			const options = deckOptions(d.investigator, versions);
@@ -310,7 +340,12 @@ export function deckCareerAccumulator() {
 			const cardStats: Record<CardCode, CardStat> = {};
 			const usedOnceRaw: Record<CardCode, UsedOnceContext> = {};
 			for (const [code, s] of stats) {
-				cardStats[code] = { decks: s.decks, bought: s.bought };
+				const keys = unlocked.get(code);
+				cardStats[code] = {
+					decks: s.decks,
+					bought: s.bought,
+					...(keys ? { unlocked: Object.fromEntries(keys) } : {})
+				};
 				if (s.decks === 1 && s.last) usedOnceRaw[code] = s.last;
 			}
 			return {
@@ -319,10 +354,18 @@ export function deckCareerAccumulator() {
 				usedOnceRaw,
 				investigatorDecks: [...perInvestigator].map(([code, cards]) => ({
 					code,
-					cards: topCounts(cards),
+					cards: topCounts(cards, Infinity, unlockedBy.get(code)),
 					extraDeck: topCounts(inExtraDeck.get(code) ?? new Map()),
-					parallelFrontCards: topCounts(onParallelFront.get(code) ?? new Map()),
-					parallelBackCards: topCounts(onParallelBack.get(code) ?? new Map()),
+					parallelFrontCards: topCounts(
+						onParallelFront.get(code) ?? new Map(),
+						Infinity,
+						unlockedOnParallelFront.get(code)
+					),
+					parallelBackCards: topCounts(
+						onParallelBack.get(code) ?? new Map(),
+						Infinity,
+						unlockedOnParallelBack.get(code)
+					),
 					splashes: topCounts(splashed.get(code) ?? new Map()),
 					chosenCards: topCounts(chosenBy.get(code) ?? new Map()).map((x) => ({
 						...x,

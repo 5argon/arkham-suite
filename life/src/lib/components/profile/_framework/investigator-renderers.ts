@@ -66,6 +66,7 @@ import {
 	healsHorror
 } from '$lib/campaign/utils/card-filters';
 import { hasTag } from '$lib/campaign/utils/card-tags';
+import { upgradesOfForms, type Upgrades } from '$lib/campaign/utils/card-forms';
 import {
 	accessOf,
 	allOf,
@@ -204,15 +205,33 @@ const backTiles = (
 		search: backSearch(back, query)
 	});
 
+/** The cards a back lets in as a form meeting `pred`, by canonical code, with the decks their counts
+ *  take: a customizable card only by the upgrades the investigator can take that meet it. */
+const usableUpgradesOf =
+	(back: CardBack, pred: (form: Card, investigator: CardCode) => boolean) =>
+	(investigator: CardCode): ReadonlyMap<CardCode, Upgrades> =>
+		new Map(
+			[...usableForms(investigator, back)].flatMap(([code, forms]) => {
+				const meeting = forms.filter((form) => pred(form, investigator));
+				return meeting.length ? [[code, upgradesOfForms(meeting)] as const] : [];
+			})
+		);
+
 /** The cards a back lets in as a form meeting `pred`, by canonical code. */
 const usableOf =
 	(back: CardBack, pred: (form: Card, investigator: CardCode) => boolean) =>
 	(investigator: CardCode): ReadonlySet<CardCode> =>
-		new Set(
-			[...usableForms(investigator, back)].flatMap(([code, forms]) =>
-				forms.some((form) => pred(form, investigator)) ? [code] : []
-			)
-		);
+		new Set(usableUpgradesOf(back, pred)(investigator).keys());
+
+/** Both decks' takes on a card: every deck if either takes every deck, else the options of both. */
+const bothUpgrades = (a: Upgrades | undefined, b: Upgrades | undefined): Upgrades | undefined =>
+	a === undefined
+		? b
+		: b === undefined
+			? a
+			: a === 'any' || b === 'any'
+				? 'any'
+				: new Set([...a, ...b]);
 
 /** The owned cards meeting `predicate` that a back lets in, lit by the decks with it, or by every deck
  *  for an investigator of `eitherBack`. */
@@ -227,16 +246,18 @@ const backGrid = (
 		cards: (investigator) =>
 			investigator ? usableOf(back, predicate)(investigator) : new Set<CardCode>(),
 		...widget(CardSetView, (c) => {
-			const usable = usableOf(back, predicate)(inv(c));
+			const usable = usableUpgradesOf(back, predicate)(inv(c));
+			const upgradesOf = (card: Card): Upgrades => usable.get(card.code) ?? 'any';
 			const either = eitherBack.includes(inv(c));
 			return {
 				...utilizationItems(
 					(card) => usable.has(card.code),
 					either ? cardStatsOf(c) : countStats(ranOnBack(c, back)),
 					c.payload.settings.ownedProducts,
-					null
+					null,
+					upgradesOf
 				),
-				decksRunning: either ? decksRunning(c) : decksOnBack(c, back)
+				decksRunning: either ? decksRunning(c, upgradesOf) : decksOnBack(c, back, upgradesOf)
 			};
 		})
 	});
@@ -312,10 +333,18 @@ const eitherBackCards = (filter: CardFilter): Pick<WidgetRenderer, 'cards' | 'se
 				}
 });
 
-/** The owned cards meeting `filter` on a back the profile owns. */
+/** The cards meeting `filter` on a back the profile owns, and the decks their counts take. */
 const onOwnedBacks = (c: RenderContext, filter: CardFilter) => {
-	const backs = ownedBacks(c).map((back) => usableOf(back, filter)(inv(c)));
-	return (card: Card) => backs.some((usable) => usable.has(card.code));
+	const backs = ownedBacks(c).map((back) => usableUpgradesOf(back, filter)(inv(c)));
+	const upgradesOf = (card: Card): Upgrades =>
+		backs.reduce<Upgrades | undefined>(
+			(both, usable) => bothUpgrades(both, usable.get(card.code)),
+			undefined
+		) ?? 'any';
+	return {
+		has: (card: Card) => backs.some((usable) => usable.has(card.code)),
+		upgradesOf
+	};
 };
 
 /** The cards meeting `filter` that a front does something with, on either back it may go with, lit by
@@ -323,15 +352,19 @@ const onOwnedBacks = (c: RenderContext, filter: CardFilter) => {
 const frontCards = (front: CardFront, filter: CardFilter): WidgetRenderer => {
 	const renderer: WidgetRenderer = {
 		...eitherBackCards(filter),
-		...widget(CardSetView, (c) => ({
-			...utilizationItems(
-				onOwnedBacks(c, filter),
-				countStats(ranOnFront(c, front)),
-				c.payload.settings.ownedProducts,
-				null
-			),
-			decksRunning: decksOnFront(c, front)
-		}))
+		...widget(CardSetView, (c) => {
+			const owned = onOwnedBacks(c, filter);
+			return {
+				...utilizationItems(
+					owned.has,
+					countStats(ranOnFront(c, front)),
+					c.payload.settings.ownedProducts,
+					null,
+					owned.upgradesOf
+				),
+				decksRunning: decksOnFront(c, front, owned.upgradesOf)
+			};
+		})
 	};
 	return front === 'parallel' ? ofParallel(renderer) : renderer;
 };
@@ -340,15 +373,19 @@ const frontCards = (front: CardFront, filter: CardFilter): WidgetRenderer => {
  *  want, so their uses add up. */
 const everyDeckCards = (filter: CardFilter): WidgetRenderer => ({
 	...eitherBackCards(filter),
-	...widget(CardSetView, (c) => ({
-		...utilizationItems(
-			onOwnedBacks(c, filter),
-			cardStatsOf(c),
-			c.payload.settings.ownedProducts,
-			null
-		),
-		decksRunning: decksRunning(c)
-	}))
+	...widget(CardSetView, (c) => {
+		const owned = onOwnedBacks(c, filter);
+		return {
+			...utilizationItems(
+				owned.has,
+				cardStatsOf(c),
+				c.payload.settings.ownedProducts,
+				null,
+				owned.upgradesOf
+			),
+			decksRunning: decksRunning(c, owned.upgradesOf)
+		};
+	})
 });
 
 const parallelFrontCards = (filter: CardFilter): WidgetRenderer => frontCards('parallel', filter);

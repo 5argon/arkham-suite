@@ -79,6 +79,7 @@ import {
 	topBySlot,
 	usageTier,
 	usageTierCut,
+	utilizationItems,
 	weaknessChapters,
 	type CardUsageCell
 } from './card-views';
@@ -437,6 +438,51 @@ describe('deck career', () => {
 		const { decks } = acc.result();
 		expect(decks).toHaveLength(1);
 		expect(decks[0].totals).toEqual(emptyDeckTotals());
+	});
+});
+
+describe('customizable cards by what a deck unlocked', () => {
+	// Empirical Hypothesis is a discount only with Research Grant, its option 5.
+	const EMPIRICAL_HYPOTHESIS = '09041';
+	const RESEARCH_GRANT = 5;
+	const decks = () => {
+		const acc = deckCareerAccumulator();
+		acc.add(
+			deck('a', '09001', [{ slots: { [EMPIRICAL_HYPOTHESIS]: 1 } }], {
+				customized: { [EMPIRICAL_HYPOTHESIS]: { level: 1, options: [RESEARCH_GRANT] } }
+			})
+		);
+		acc.add(
+			deck('b', '09001', [{ slots: { [EMPIRICAL_HYPOTHESIS]: 1 } }], {
+				customized: { [EMPIRICAL_HYPOTHESIS]: { level: 1, options: [1, 0] } }
+			})
+		);
+		acc.add(
+			deck('c', '09001', [{ slots: { [EMPIRICAL_HYPOTHESIS]: 1 } }], {
+				customized: { [EMPIRICAL_HYPOTHESIS]: { level: 0, options: [] } }
+			})
+		);
+		return acc.result();
+	};
+
+	it('counts its decks by the options they unlocked', () => {
+		const { cardStats, investigatorDecks } = decks();
+		const unlocked = { [String(RESEARCH_GRANT)]: 1, '0,1': 1, '': 1 };
+		expect(cardStats[EMPIRICAL_HYPOTHESIS]).toEqual({ decks: 3, bought: 0, unlocked });
+		expect(investigatorDecks[0].cards).toEqual([
+			{ code: EMPIRICAL_HYPOTHESIS, decks: 3, unlocked }
+		]);
+	});
+
+	it('counts for a widget only the decks with an upgrade that meets it', () => {
+		const { cardStats } = decks();
+		const count = (predicate: (c: Card) => boolean) =>
+			utilizationItems(predicate, cardStats, null, null).items.find(
+				(i) => i.card.code === EMPIRICAL_HYPOTHESIS
+			)?.iconCount;
+		expect(count(hasTag('cost-discount'))).toBe(1);
+		// The printed card meets a filter of its own: every deck.
+		expect(count((c) => c.code === EMPIRICAL_HYPOTHESIS)).toBe(3);
 	});
 });
 
