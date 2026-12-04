@@ -592,6 +592,19 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
+	// Calvin Wright, Daniela Reyes: taking the others' attacks and damage hurts Calvin sooner, and brings
+	// Daniela the attacks her abilities answer
+	investigatorWidgets(
+		['04005', '08001', '12001'],
+		[
+			{
+				id: 'tankingCards',
+				slug: 'tanking-card-usage',
+				label: m.framework_label_tanking_cards,
+				fullWidth: true
+			}
+		]
+	),
 	// Ursula Downs, Monterey Jack: their abilities answer moving
 	investigatorWidgets(
 		['04002', '08007'],

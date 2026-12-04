@@ -150,6 +150,8 @@ describe('card tags', () => {
 		expect(preventsDefeat(named('Perseverance'))).toBe(true);
 		expect(preventsDefeat(named('Dodge'))).toBe(true);
 		expect(preventsDefeat(named('Fearless'))).toBe(false);
+		// Cancels 1 horror of each attack it brings onto you.
+		expect(preventsDefeat(named('"Get behind me!"'))).toBe(false);
 		expect(hurtsYourself(named('Ward of Protection'))).toBe(true);
 		expect(hurtsYourself(named('Perseverance'))).toBe(false);
 		// Better the more hurt you are; not better while healthy.

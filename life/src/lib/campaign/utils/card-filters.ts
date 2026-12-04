@@ -314,8 +314,12 @@ export const forcesElderSign = anyOf(
 export const isToughAsset = allOf(ofCardType(CardType.Asset), anyOf(hasHealth(2), hasSanity(2)));
 
 /** Keeps you from being defeated: stops an attack (Dodge, Counterattack), or cancels damage or horror
- *  (Perseverance, "I've had worse…"). Not healing, which undoes them. */
-export const preventsDefeat = hasTag('c-attack-mitigation', 'cancel-damage', 'cancel-horror');
+ *  (Perseverance, "I've had worse…"). Not healing, which undoes them, nor tanking, which brings others'
+ *  attacks and damage onto you even when it cancels some ("Get behind me!"). */
+export const preventsDefeat = allOf(
+	hasTag('c-attack-mitigation', 'cancel-damage', 'cancel-horror'),
+	lacksTag('c-protector-tank')
+);
 
 /** Deals you damage or horror: as a cost (Ward of Protection, Smoking Pipe), or on a chaos token. */
 export const hurtsYourself = hasTag('c-self-harm-damage', 'c-self-harm-horror');
