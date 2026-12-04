@@ -652,8 +652,32 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 		[
 			{
 				id: 'harveyDraws',
-				slug: 'deck-draw-card-usage',
+				slug: 'investigator-deck-draw-card-usage',
 				label: m.framework_label_deck_draw_cards,
+				fullWidth: true
+			}
+		]
+	),
+	// Lucius Galloway: his Book of Verse adjusts the skill value
+	investigatorWidgets(
+		['11004'],
+		[
+			{
+				id: 'luciusPrecision',
+				slug: 'precision-card-usage',
+				label: m.framework_label_precision_cards,
+				fullWidth: true
+			}
+		]
+	),
+	// Winifred Habbamock
+	investigatorWidgets(
+		['60301'],
+		[
+			{
+				id: 'winifredSucceedBy',
+				slug: 'succeed-by-card-usage',
+				label: m.framework_label_succeed_by_cards,
 				fullWidth: true
 			}
 		]
@@ -663,15 +687,9 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 		['60401'],
 		[
 			{
-				id: 'jacquelineManualReveal',
-				slug: 'manual-token-revealing-card-usage',
-				label: m.framework_label_manual_token_revealing_cards,
-				fullWidth: true
-			},
-			{
-				id: 'jacquelineMultipleReveal',
-				slug: 'multiple-token-revealing-card-usage',
-				label: m.framework_label_multiple_token_revealing_cards,
+				id: 'jacquelineTokenReveal',
+				slug: 'token-revealing-card-usage',
+				label: m.framework_label_token_reveal_cards,
 				fullWidth: true
 			}
 		]

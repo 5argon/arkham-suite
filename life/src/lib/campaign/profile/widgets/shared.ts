@@ -546,7 +546,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'deckDrawCards',
-		'deck-draw-card-usage',
+		'investigator-deck-draw-card-usage',
 		m.framework_label_deck_draw_cards,
 		'playerCards',
 		['cardsHome', 'cardsExtra'],
@@ -566,6 +566,24 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'difficultyReductionCards',
 		'shroud-difficulty-reduction-card-usage',
 		m.framework_label_shroud_difficulty_reduction_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'succeedByCards',
+		'succeed-by-card-usage',
+		m.framework_label_succeed_by_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'precisionCards',
+		'precision-card-usage',
+		m.framework_label_precision_cards,
 		'playerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',

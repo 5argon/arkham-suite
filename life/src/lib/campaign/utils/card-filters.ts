@@ -19,6 +19,7 @@ import {
 	cardPrintings
 } from '$lib/campaign/decks/card-identity';
 import { countedDecks, type CountedDecks, type DeckSource } from '$lib/campaign/decks/deck-views';
+import { hasTag } from './card-tags';
 import { isCardOwned } from './ownership';
 import type { UsageShare } from '$lib/campaign/decks/card-views';
 import type {
@@ -46,18 +47,6 @@ export const isMultiClass = (c: Card): boolean => cardClasses(c).length > 1;
 export const isSkillCard = (c: Card): boolean => c.cardType === CardType.Skill;
 /** Exiles itself, or can be exiled, as its effect. */
 export const isExile = (c: Card): boolean => c.exile === true;
-/** Carries any of ArkhamDB's tags: `hd` heals damage, `hh` heals horror, `pa` parleys, `se` seals
- *  chaos tokens, `fa` works with Firearms. */
-export const hasTag =
-	(...tags: string[]) =>
-	(c: Card): boolean =>
-		tags.some((tag) => c.tags?.includes(tag) ?? false);
-/** Has any of our own tags. */
-export const hasCuratedTag =
-	(...tags: cardUtils.CuratedTag[]) =>
-	(c: Card): boolean =>
-		tags.some((tag) => cardUtils.hasCuratedTag(c, tag));
-export const isResearched = (c: Card): boolean => c.researched === true;
 export const isMyriad = (c: Card): boolean => c.myriad === true;
 /** Has bonded cards for it to search for. */
 export const searchesBonded = (c: Card): boolean => (c.bondedCards?.length ?? 0) > 0;
@@ -104,31 +93,65 @@ export const hasSanity =
 	(c: Card): boolean =>
 		(c.sanity ?? 0) >= min;
 
-/** With an ability that costs an action. */
-export const hasActionAbility = (c: Card): boolean => c.text?.includes('[action]') ?? false;
-
-/** "Uses (3 charges)". */
-export const usesCharges = (c: Card): boolean => /Uses \([^)]*\bcharges?\)/.test(c.text ?? '');
-
-export const isFastEvent = (c: Card): boolean => c.cardType === CardType.Event && c.fast === true;
-
 /** With an ability that is any of these actions. */
-export const hasAction =
-	(...actions: TestingBasicAction[]) =>
+export const hasAction = (...actions: TestingBasicAction[]): ((c: Card) => boolean) =>
+	hasTag(...actions.map((action) => `action-bold-${action}`));
+
+/** A card of this type that also meets `pred`. */
+const ofType =
+	(type: CardType, pred: (c: Card) => boolean) =>
 	(c: Card): boolean =>
-		actions.some((action) => c.actions?.includes(action) ?? false);
+		c.cardType === type && pred(c);
+
+export const isFastEvent = ofType(CardType.Event, hasTag('keyword-fast'));
 
 /** An event with an ability that is this action. */
-export const eventWithAction =
-	(action: TestingBasicAction) =>
-	(c: Card): boolean =>
-		c.cardType === CardType.Event && hasAction(action)(c);
+export const eventWithAction = (action: TestingBasicAction): ((c: Card) => boolean) =>
+	ofType(CardType.Event, hasAction(action));
 
 /** A Spell asset with an ability that is any of these actions. */
-export const spellAssetWithAction =
-	(...actions: TestingBasicAction[]) =>
-	(c: Card): boolean =>
-		c.cardType === CardType.Asset && hasTrait('spell')(c) && hasAction(...actions)(c);
+export const spellAssetWithAction = (...actions: TestingBasicAction[]): ((c: Card) => boolean) => {
+	const acts = hasAction(...actions);
+	return ofType(CardType.Asset, (c) => hasTrait('spell')(c) && acts(c));
+};
+
+export const healsDamage = hasTag(
+	'heal-damage-you',
+	'heal-damage-investigator',
+	'heal-damage-ally',
+	'heal-damage-self'
+);
+
+export const healsHorror = hasTag(
+	'heal-horror-you',
+	'heal-horror-investigator',
+	'heal-horror-ally',
+	'heal-horror-self'
+);
+
+const pumpsResources = hasTag('stats-mod-pump-resource');
+const paysForOthers = hasTag('cost-alternate-payment');
+/** A talent that turns your resources into skill value, unlike one of Edge of the Earth's that three
+ *  classes share, which brings its own. */
+export const isResourceTalent = (c: Card): boolean =>
+	hasTrait('talent')(c) && pumpsResources(c) && !paysForOthers(c);
+
+const supportsTarot = hasTag('trait-support-tarot');
+/** A Tarot card, or one that works with them. */
+export const isTarot = (c: Card): boolean => hasTrait('tarot')(c) || supportsTarot(c);
+
+let _circleUndoneMultiClass: Set<string> | null = null;
+/** The multi-class assets of The Circle Undone, and their upgrades, which are of one class each. */
+export function isCircleUndoneMultiClass(c: Card): boolean {
+	const ofCircleUndone = (x: Card) =>
+		x.cardType === CardType.Asset && x.product === Product.TheCircleUndoneInvestigatorExpansion;
+	_circleUndoneMultiClass ??= new Set(
+		canonPlayerCards()
+			.filter((x) => ofCircleUndone(x) && isMultiClass(x))
+			.map((x) => x.name)
+	);
+	return ofCircleUndone(c) && _circleUndoneMultiClass.has(c.name);
+}
 
 /** Whether the printed resource cost is from `min` to `max`; a card with no cost, or X, never is. */
 export const costsBetween =
@@ -402,18 +425,12 @@ export function footwearCards(): SpotlightCard[] {
 let _xpCards: SpotlightCard[] | null = null;
 /** The cards that earn experience or make buying with it cheaper, by product and card number. */
 export function xpCards(): SpotlightCard[] {
-	return (_xpCards ??= spotlightsByCode([
-		'02111', // Delve Too Deep
-		'03308', // Charon's Obol
-		'04106', // Shrewd Analysis
-		'04109', // Arcane Research
-		'06160', // "Let God sort them out..."
-		'08059', // Down the Rabbit Hole
-		'08125', // In the Thick of It
-		'09121', // Refine
-		'11068a', // The Great Work
-		'11095' // Ascetic
-	]));
+	return (_xpCards ??= spotlightsByCode(
+		canonPlayerCards()
+			.filter(hasTag('c-experience'))
+			.map((c) => c.code)
+			.sort()
+	));
 }
 
 /** One spotlight per (name, level), merging every reprint across all products; a level above 0 is

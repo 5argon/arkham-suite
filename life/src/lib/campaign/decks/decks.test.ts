@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { cardByCode, getAllCards } from '$lib/card-data';
 import cardsData from '$lib/data/cards.json';
-import { BasicAction, card as cardUtils, CardType, Product, Slot } from '@5argon/arkham-kohaku';
+import {
+	BasicAction,
+	card as cardUtils,
+	CardType,
+	Product,
+	Slot,
+	type Card
+} from '@5argon/arkham-kohaku';
 import type {
 	CardStat,
 	DeckEntry,
@@ -18,7 +25,6 @@ import {
 	coreNeutralSkillUpgradeCards,
 	desperateCards,
 	eligibilityTargets,
-	hasActionAbility,
 	hasSlot,
 	typeWithTrait,
 	costsBetween,
@@ -26,10 +32,14 @@ import {
 	isAlly,
 	isFastEvent,
 	levelBetween,
-	hasTag,
+	healsDamage,
+	healsHorror,
+	isCircleUndoneMultiClass,
+	isResourceTalent,
+	isTarot,
+	xpCards,
 	isCoreAllyL0,
 	searchesBonded,
-	hasCuratedTag,
 	spellAssetWithAction,
 	hasTrait,
 	specialistCards,
@@ -560,9 +570,6 @@ describe('what an investigator can use', () => {
 		const charlie = usableCards('09018');
 		for (const name of ['Machete', 'Deduction', 'Switchblade', 'Shrivelling', 'Lucky!'])
 			expect(charlie.has(code(name, 0)), name).toBe(true);
-		// The card data keeps which cards cost an action to use.
-		expect(hasActionAbility(cardByCode(code('Scrying', 0))!)).toBe(true);
-		expect(hasActionAbility(cardByCode(code('Ward of Protection', 0))!)).toBe(false);
 		// Akachi Onyele takes cards that use charges.
 		expect(usableCards('03004').has(code('Archaic Glyphs', 3))).toBe(true);
 	});
@@ -1329,17 +1336,9 @@ describe('card type filters', () => {
 		expect(bands[0](card('01588'))).toBe(true); // Emergency Cache
 		expect(bands[2](card('01694'))).toBe(true); // Charisma
 	});
-	it('finds every card of our own tags by its original printing', () => {
-		for (const codes of Object.values(cardUtils.curatedTags))
-			for (const code of codes) {
-				expect(card(code), code).toBeDefined();
-				expect(card(code).duplicateOf, code).toBeUndefined();
-				expect(cardUtils.deckbuildingPlayerCardsFilter(card(code)), code).toBe(true);
-			}
-	});
 	it('counts every level of the resource talents once, whatever the printing', () => {
-		const talents = canonPlayerCards().filter(hasCuratedTag('resourceTalent'));
-		expect(talents).toHaveLength(cardUtils.curatedTags.resourceTalent.length);
+		const talents = canonPlayerCards().filter(isResourceTalent);
+		expect(talents).toHaveLength(43);
 		expect(new Set(talents.map((c) => c.name)).size).toBe(19);
 		// No other card of these names is left out.
 		const names = new Set(talents.map((c) => c.name));
@@ -1365,10 +1364,28 @@ describe('card type filters', () => {
 		expect(fight(card('01020'))).toBe(false); // Machete, no Spell
 	});
 	it('reads healing from the tags', () => {
-		const [damage, horror] = [hasTag('hd'), hasTag('hh')];
-		expect([damage(card('01035')), horror(card('01035'))]).toEqual([true, false]); // Medical Texts
-		expect([damage(card('01019')), horror(card('01019'))]).toEqual([true, true]); // First Aid
-		expect(hasTag('hd', 'hh')(card('01088'))).toBe(false); // Emergency Cache
+		const heals = (code: string) => [healsDamage(card(code)), healsHorror(card(code))];
+		expect(heals('01035')).toEqual([true, false]); // Medical Texts
+		expect(heals('01019')).toEqual([true, true]); // First Aid
+		expect(heals('01088')).toEqual([false, false]); // Emergency Cache
+		// Paying off healing is not healing.
+		expect(heals('60257')).toEqual([false, false]); // Private Practice
+	});
+	it('finds the series of a product by what its cards are', () => {
+		const codes = (has: (c: Card) => boolean) =>
+			canonPlayerCards()
+				.filter(has)
+				.map((c) => c.code)
+				.sort();
+		expect(codes(isTarot)).toHaveLength(15);
+		expect(isTarot(card('05283'))).toBe(true); // Anna Kaslow
+		// Five multi-class assets and two upgrades of each.
+		expect(codes(isCircleUndoneMultiClass)).toEqual([
+			...['05115', '05116', '05117', '05118', '05119'],
+			...['05186', '05187', '05188', '05189', '05190'],
+			...['05191', '05192', '05193', '05194', '05195']
+		]);
+		expect(xpCards().map((c) => c.name)).toContain('The Great Work');
 	});
 	it("counts a specialist card on the rows of its users' traits", () => {
 		const onTheirHeels = getAllCards().find((c) => c.name === 'On Their Heels')!;

@@ -20,18 +20,17 @@ import {
 	costsBetween,
 	eventWithAction,
 	hasAction,
-	hasActionAbility,
-	hasCuratedTag,
 	hasHealth,
 	hasSanity,
-	hasTag,
 	hasTrait,
 	hasWildIcon,
 	isPermanent,
 	levelBetween,
 	typeWithTrait,
-	usesCharges
+	healsDamage,
+	healsHorror
 } from '$lib/campaign/utils/card-filters';
+import { hasTag } from '$lib/campaign/utils/card-tags';
 import {
 	PARALLEL_BACK_SPLASHES,
 	PARALLEL_BACK_TRAITS,
@@ -177,7 +176,7 @@ const traitGrid = (
 	back: CardBack,
 	{ trait, accessOnly, parallelOnly, eitherBack }: TraitAccess
 ): WidgetRenderer => {
-	const ofTrait = trait === 'seal' ? hasTag('se') : hasTrait(trait);
+	const ofTrait = trait === 'seal' ? hasTag('c-seal') : hasTrait(trait);
 	const ofOtherClass = (card: Card, investigator: CardCode) =>
 		isOfClass(card) && !cardClasses(card).includes(investigatorClass(investigator));
 	return backGrid(
@@ -213,7 +212,8 @@ const parallelFrontEvents = (
 	);
 };
 
-const isNotFast = (card: Card): boolean => !card.fast;
+const isFast = hasTag('keyword-fast');
+const isNotFast = (card: Card): boolean => !isFast(card);
 
 const inExtraDeck = (c: RenderContext): CardCount[] =>
 	careerOf(c.payload, c.investigator)?.extraDeck ?? [];
@@ -291,57 +291,61 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	markHealth: backGrid('regular', hasHealth(2)),
 	minhWildIcons: backGrid('regular', hasWildIcon),
 	eventUsage,
-	akachiCharges: backGrid('regular', usesCharges),
+	akachiCharges: backGrid('regular', hasTag('uses-starting-charge')),
 	assetUsage: backTiles('regular', usableOf('regular', isAsset)),
 	yorickSoakAssets: backGrid('regular', (card) => isSoakAsset(card) && !hasTrait('ally')(card)),
 	allyUsage: backGrid('regular', typeWithTrait(CardType.Asset, 'ally')),
 	tommySoakAssets: backGrid('regular', isSoakAsset),
 	ritaEvade: backGrid('regular', hasAction(BasicAction.Evade)),
 	ursulaInvestigate: backGrid('regular', hasAction(BasicAction.Investigate)),
-	healsHorror: backGrid('regular', hasTag('hh')),
-	healsDamage: backGrid('regular', hasTag('hd')),
-	parleyUsage: backGrid('regular', hasTag('pa')),
+	healsHorror: backGrid('regular', healsHorror),
+	healsDamage: backGrid('regular', healsDamage),
+	parleyUsage: backGrid('regular', hasTag('c-parley')),
 	joeInsightEvents: backGrid('regular', typeWithTrait(CardType.Event, 'insight')),
 	kateScienceAssets: backGrid('regular', typeWithTrait(CardType.Asset, 'science')),
 	toolAssetUsage: backGrid('regular', typeWithTrait(CardType.Asset, 'tool')),
 	bobItems: backGrid('regular', typeWithTrait(CardType.Asset, 'item')),
 	aminaAssets: backGrid('regular', (card) => isAsset(card) && costsBetween(3, Infinity)(card)),
-	darrellEvidence: backGrid('regular', hasCuratedTag('evidence')),
-	darrellShroudReduction: backGrid('regular', hasCuratedTag('shroudReduction')),
-	darrellDifficultyReduction: backGrid('regular', hasCuratedTag('difficultyReduction')),
+	darrellEvidence: backGrid('regular', hasTag('c-evidence')),
+	darrellShroudReduction: backGrid('regular', hasTag('location-shroud-reduction')),
+	darrellDifficultyReduction: backGrid(
+		'regular',
+		hasTag('test-difficulty-reduce', 'enemy-value-fight-reduction', 'enemy-value-evade-reduction')
+	),
 	// A chaos token is a game effect too. The card goes beneath her, which a permanent can't.
 	dianaCancel: backGrid(
 		'regular',
-		(card) => hasCuratedTag('cancelEffect', 'cancelChaosToken')(card) && !isPermanent(card)
+		(card) => hasTag('c-cancel-effect', 'cancel-chaos')(card) && !isPermanent(card)
 	),
 	dianaIgnore: backGrid(
 		'regular',
-		(card) => hasCuratedTag('ignoreEffect', 'ignoreChaosToken')(card) && !isPermanent(card)
+		(card) => hasTag('c-ignore-effect', 'c-ignore-token')(card) && !isPermanent(card)
 	),
-	gloriaEncounterDeckLook: backGrid('regular', hasCuratedTag('encounterDeckLook')),
+	gloriaEncounterDeckLook: backGrid('regular', hasTag('deck-look-encounter')),
 	nathanielFightEvents: backGrid('regular', eventWithAction(BasicAction.Fight)),
 	nathanielDamageEvents: backGrid(
 		'regular',
-		(card) => isEvent(card) && hasCuratedTag('dealDamage')(card)
+		(card) => isEvent(card) && hasTag('c-non-fight-damage')(card)
 	),
-	harveyDraws: backGrid('regular', hasCuratedTag('drawCards')),
-	jacquelineManualReveal: backGrid('regular', hasCuratedTag('revealChaosToken')),
-	jacquelineMultipleReveal: backGrid('regular', hasCuratedTag('revealMultipleChaosTokens')),
-	stellaFailBenefit: backGrid('regular', hasCuratedTag('failBenefit')),
+	harveyDraws: backGrid('regular', hasTag('c-draw')),
+	jacquelineTokenReveal: backGrid('regular', hasTag('c-token-reveal')),
+	luciusPrecision: backGrid('regular', hasTag('c-precision')),
+	winifredSucceedBy: backGrid('regular', hasTag('c-succeed-by')),
+	stellaFailBenefit: backGrid('regular', hasTag('c-fail-forward')),
 	prestonServices: backGrid('regular', hasTrait('service')),
-	mandyDeckSearch: backGrid('regular', hasCuratedTag('deckSearch')),
-	mandyEncounterDeckSearch: backGrid('regular', hasCuratedTag('encounterDeckSearch')),
-	doomPlay: backGrid('regular', hasCuratedTag('doomPlay')),
+	mandyDeckSearch: backGrid('regular', hasTag('c-deck-search')),
+	mandyEncounterDeckSearch: backGrid('regular', hasTag('deck-search-encounter')),
+	doomPlay: backGrid('regular', hasTag('c-doom-play')),
 	marieSpellActions: backGrid(
 		'regular',
-		(card) => hasTrait('spell')(card) && hasActionAbility(card)
+		(card) => hasTrait('spell')(card) && hasTag('ability-action')(card)
 	),
-	maryBless: backGrid('regular', hasCuratedTag('bless')),
+	maryBless: backGrid('regular', hasTag('c-bless')),
 	skillUsage: backTiles('regular', usableOf('regular', isSkill)),
 	agathaEvents: backGrid('regular', typeWithTrait(CardType.Event, 'spell', 'insight')),
-	agathaSeal: backGrid('regular', hasTag('se')),
-	agathaCancel: backGrid('regular', hasCuratedTag('cancelChaosToken')),
-	agathaIgnore: backGrid('regular', hasCuratedTag('ignoreChaosToken')),
+	agathaSeal: backGrid('regular', hasTag('c-seal')),
+	agathaCancel: backGrid('regular', hasTag('cancel-chaos')),
+	agathaIgnore: backGrid('regular', hasTag('c-ignore-token')),
 	charlieLevel1To2: backTiles(
 		'regular',
 		usableOf('regular', (card) => classLevels(1, 2)(card) && !hasTrait('ally')(card))
