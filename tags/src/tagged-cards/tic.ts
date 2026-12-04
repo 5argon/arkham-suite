@@ -1061,8 +1061,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeControl.ControlTransferAsset },
       { type: TagTypeLocationYour.LocationYourInvestigator },
-      { type: TagTypeTimingWhen.TimingWhenTakeDamage },
-      { type: TagTypeTimingWhen.TimingWhenTakeHorror },
+      { type: TagTypeTimingWhen.TimingWhenTakeDamage, penalty: true },
+      { type: TagTypeTimingWhen.TimingWhenTakeHorror, penalty: true },
       { type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
       { type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: "dynamic" },
