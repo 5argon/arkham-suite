@@ -151,6 +151,7 @@ import type {
 } from "./tags/commit/index.js";
 
 import type {
+  TagConditionActions,
   TagConditionClueHeld,
   TagConditionCopies,
   TagConditionDamageOnYou,
@@ -553,6 +554,7 @@ import type {
 
 import type {
   TagTimingAfterDefeatEnemy,
+  TagTimingAfterDiscardFromHand,
   TagTimingAfterDiscoverClue,
   TagTimingAfterDrawCard,
   TagTimingAfterEnemyAttacks,
@@ -798,6 +800,7 @@ export type Tag =
   | TagCommitMax
   | TagCommitOtherInvestigator
   // Condition tags
+  | TagConditionActions
   | TagConditionClueHeld
   | TagConditionCopies
   | TagConditionDamageOnYou
@@ -1124,6 +1127,7 @@ export type Tag =
   | TagTestDifficultyReduce
   // Timing tags
   | TagTimingAfterDefeatEnemy
+  | TagTimingAfterDiscardFromHand
   | TagTimingAfterDiscoverClue
   | TagTimingAfterDrawCard
   | TagTimingAfterEnemyAttacks

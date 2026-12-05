@@ -11,6 +11,7 @@ export enum TagTypeCondition {
   ConditionClueHeld = "condition-clue-held",
   ConditionCopies = "condition-copies",
   ConditionFailedTests = "condition-failed-tests",
+  ConditionActions = "condition-actions",
 }
 
 interface TagConditionBase extends TagBase {
@@ -97,4 +98,18 @@ export interface TagConditionCopies extends TagBase {
 /** Scales with how many skill tests an investigator FAILED (Lifeline). */
 export interface TagConditionFailedTests extends TagBase {
   type: TagTypeCondition.ConditionFailedTests;
+}
+
+/**
+ * Scales with how many actions were taken: "for each action you performed this turn" (Pay Day,
+ * Calculated Risk), "this round" (Center Stage), "completed by any investigator this phase" (Take the
+ * Initiative), or "being spent" on this ability (Chicago Typewriter). Not "Play only as your first
+ * action", which gates on no action yet.
+ */
+export interface TagConditionActions extends TagBase {
+  type: TagTypeCondition.ConditionActions;
+  /** Which actions count. */
+  span: "turn" | "round" | "phase" | "ability";
+  /** More actions work against you (Take the Initiative loses a [wild] for each). */
+  penalty?: true;
 }

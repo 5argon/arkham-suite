@@ -13,7 +13,9 @@ export enum TagTypeActionBold {
 /**
  * An ability that performs the action, bold on the card ("<b>Fight.</b>"). Read off the text when the
  * JSON is compiled (`src/derived.ts`); write one only for an ability that performs the action without
- * the bold word (Doppelgänger). A card that has you TAKE the action is action-take-immediate.
+ * the bold word (Doppelgänger, Hold Up, Beguile). That is the same action, but its test is not "on" that
+ * card (Grounded's [free] can't help a Doppelgänger evasion). A card that has you TAKE the action is
+ * action-take-immediate.
  */
 interface TagActionBoldBase extends TagBase {}
 

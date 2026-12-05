@@ -261,37 +261,37 @@
   "action-bold-engage": {
    "name": "Action/Bold Engage",
    "group": "action",
-   "description": "An event or ability that performs an engage (bold \"Engage.\"), often reaching an enemy at another location (e.g. Righteous Hunt)."
+   "description": "An event or ability that performs an engage (bold \"Engage.\"), often reaching an enemy at another location (e.g. Righteous Hunt). Also a card that performs one without the bold word."
   },
   "action-bold-evade": {
    "name": "Action/Bold Evade",
    "group": "action",
-   "description": "An event or ability that performs an evasion attempt (bold \"Evade.\"), often with a different skill or an extra effect (e.g. Blinding Light)."
+   "description": "An event or ability that performs an evasion attempt (bold \"Evade.\"), often with a different skill or an extra effect (e.g. Blinding Light). Also a card that performs one without the bold word (e.g. Doppelgänger, Beguile). It works the same, but its test is not \"on\" that card, so Grounded can't help a Doppelgänger evasion."
   },
   "action-bold-fight": {
    "name": "Action/Bold Fight",
    "group": "action",
-   "description": "An event or ability that performs a fight (bold \"Fight.\"), usually adding its own bonus to the attack (e.g. Machete)."
+   "description": "An event or ability that performs a fight (bold \"Fight.\"), usually adding its own bonus to the attack (e.g. Machete). Also a card that performs one without the bold word (e.g. Hold Up). It works the same, but its test is not \"on\" that card."
   },
   "action-bold-investigate": {
    "name": "Action/Bold Investigate",
    "group": "action",
-   "description": "An event or ability that performs an investigation (bold \"Investigate.\"), often with a bonus or an extra reward (e.g. Flashlight)."
+   "description": "An event or ability that performs an investigation (bold \"Investigate.\"), often with a bonus or an extra reward (e.g. Flashlight). Also a card that performs one without the bold word (e.g. Beguile). It works the same, but its test is not \"on\" that card."
   },
   "action-bold-move": {
    "name": "Action/Bold Move",
    "group": "action",
-   "description": "An event or ability that performs a move (bold \"Move.\"), often going farther or adding a bonus (e.g. Astral Travel)."
+   "description": "An event or ability that performs a move (bold \"Move.\"), often going farther or adding a bonus (e.g. Astral Travel). Also a card that performs one without the bold word."
   },
   "action-bold-parley": {
    "name": "Action/Bold Parley",
    "group": "action",
-   "description": "An event or ability that performs a parley (bold \"Parley.\"), usually dealing with an enemy without fighting it (e.g. Persuasion)."
+   "description": "An event or ability that performs a parley (bold \"Parley.\"), usually dealing with an enemy without fighting it (e.g. Persuasion). Also a card that performs one without the bold word. It works the same, but its test is not \"on\" that card."
   },
   "action-bold-resign": {
    "name": "Action/Bold Resign",
    "group": "action",
-   "description": "Resign through a card (bold \"Resign.\") from any location, if the scenario has a resign ability in play (e.g. \"I'm outta here!\")."
+   "description": "Resign through a card (bold \"Resign.\") from any location, if the scenario has a resign ability in play (e.g. \"I'm outta here!\"). Also a card that performs one without the bold word."
   },
   "action-end-turn": {
    "name": "Action/End Turn",
@@ -782,6 +782,11 @@
    "name": "Commit/Other Investigator",
    "group": "commit",
    "description": "Commit cards to another investigator's skill test, sometimes even at a different location (e.g. Fighting Lessons)."
+  },
+  "condition-actions": {
+   "name": "Condition/Actions",
+   "group": "condition",
+   "description": "Scales with how many actions were taken this turn, round or phase, or spent on the ability (e.g. Pay Day)."
   },
   "condition-clue-held": {
    "name": "Condition/Clue Held",
@@ -2218,6 +2223,11 @@
    "group": "timing",
    "description": "Triggers after you (or someone at your location) defeat an enemy (e.g. Roland Banks); a weapon's own \"if this attack defeats\" bonus doesn't count. Your own card being defeated is Timing/When Defeated."
   },
+  "timing-after-discard-from-hand": {
+   "name": "Timing/After Discard From Hand",
+   "group": "timing",
+   "description": "A payoff after you discard cards from your hand (e.g. Lawrence Carlisle)."
+  },
   "timing-after-discover-clue": {
    "name": "Timing/After Discover Clue",
    "group": "timing",
@@ -3019,7 +3029,7 @@
   },
   "c-bold-action": {
    "name": "Bold Action",
-   "description": "Bundles a basic action (Fight / Evade / Investigate / Parley / Resign) into the card's own ability, whichever action it is.",
+   "description": "Bundles a basic action (Fight / Evade / Investigate / Parley / Resign) into the card's own ability, whichever action it is. Also a card that performs one without the bold word (e.g. Doppelgänger).",
    "members": [
     {
      "tag": "action-bold-fight"
@@ -3899,6 +3909,21 @@
     }
    ]
   },
+  "c-gain-resource": {
+   "name": "Gain Resource",
+   "description": "Gaining resources, or giving them to an investigator. Not a refund of what the card spent (High Roller), nor moving resources between investigators.",
+   "members": [
+    {
+     "tag": "gain-resource-you",
+     "unless": {
+      "refund": true
+     }
+    },
+    {
+     "tag": "gain-resource-investigator"
+    }
+   ]
+  },
   "c-heal-damage": {
    "name": "Heal Damage",
    "description": "Removes DAMAGE — from you, another investigator, an ally/asset, or this card (Vincent Lee).",
@@ -4508,6 +4533,24 @@
     }
    ]
   },
+  "c-small-hand": {
+   "name": "Small Hand",
+   "description": "Better with few cards in your hand: needs at most so many, or gets stronger the fewer you hold (e.g. Last Chance).",
+   "members": [
+    {
+     "tag": "condition-hand-size",
+     "where": {
+      "comparison": "max"
+     }
+    },
+    {
+     "tag": "hand-size-dependent",
+     "where": {
+      "comparison": "max"
+     }
+    }
+   ]
+  },
   "c-spell-support": {
    "name": "Spell Support",
    "description": "Cards that care about the Spell trait — Spell support and Spell-only arcane slots.",
@@ -4895,6 +4938,96 @@
     },
     {
      "tag": "stats-mod-boost-lasting-willpower"
+    }
+   ]
+  },
+  "c-your-location": {
+   "name": "Your Location",
+   "description": "What it does depends on where you are: something at your location or a connecting one, enemies engaged with you, or a Fight, Investigate, Evade, Engage, Parley or Move there (e.g. Mano a Mano).",
+   "members": [
+    {
+     "tag": "location-your-investigator",
+     "unless": {
+      "anyLocation": true
+     }
+    },
+    {
+     "tag": "location-your-enemy"
+    },
+    {
+     "tag": "location-your-ally"
+    },
+    {
+     "tag": "damage-to-enemy-your-location"
+    },
+    {
+     "tag": "clue-discover-your-location"
+    },
+    {
+     "tag": "clue-place-your-location"
+    },
+    {
+     "tag": "clue-additional-this-location"
+    },
+    {
+     "tag": "attach-location"
+    },
+    {
+     "tag": "location-connecting-enemy"
+    },
+    {
+     "tag": "location-connecting-investigator"
+    },
+    {
+     "tag": "clue-discover-connecting-location"
+    },
+    {
+     "tag": "damage-to-enemy-connecting-location"
+    },
+    {
+     "tag": "location-move-investigator-self"
+    },
+    {
+     "tag": "location-shroud-dependent"
+    },
+    {
+     "tag": "damage-to-engaged-enemy"
+    },
+    {
+     "tag": "enemy-engage-with-you"
+    },
+    {
+     "tag": "location-clue-exist"
+    },
+    {
+     "tag": "location-clue-zero"
+    },
+    {
+     "tag": "location-enemy-zero"
+    },
+    {
+     "tag": "timing-when-enemy-enters-location"
+    },
+    {
+     "tag": "timing-when-enemy-spawns-your-location"
+    },
+    {
+     "tag": "action-bold-fight"
+    },
+    {
+     "tag": "action-bold-investigate"
+    },
+    {
+     "tag": "action-bold-evade"
+    },
+    {
+     "tag": "action-bold-engage"
+    },
+    {
+     "tag": "action-bold-parley"
+    },
+    {
+     "tag": "action-bold-move"
     }
    ]
   }

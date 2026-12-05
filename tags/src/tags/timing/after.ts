@@ -14,6 +14,7 @@ export enum TagTypeTimingAfter {
   TimingAfterHealHorror = "timing-after-heal-horror",
   TimingAfterHealDamage = "timing-after-heal-damage",
   TimingAfterDiscoverClue = "timing-after-discover-clue",
+  TimingAfterDiscardFromHand = "timing-after-discard-from-hand",
   TimingAfterPlaceClue = "timing-after-place-clue",
   TimingAfterDrawCard = "timing-after-draw-card",
   TimingAfterSealCancelIgnoreToken = "timing-after-seal-cancel-ignore-token",
@@ -112,6 +113,16 @@ export interface TagTimingAfterHealDamage extends TagTimingAfterBase {
  */
 export interface TagTimingAfterDiscoverClue extends TagTimingAfterBase {
   type: TagTypeTimingAfter.TimingAfterDiscoverClue;
+}
+
+/**
+ * Reaction window "after you discard 1 or more cards from your hand" (Lawrence Carlisle, Ample Supplies,
+ * George Barnaby): a payoff for discarding, not the discarding itself (cost-discard-card).
+ */
+export interface TagTimingAfterDiscardFromHand extends TagTimingAfterBase {
+  type: TagTypeTimingAfter.TimingAfterDiscardFromHand;
+  /** Only this card being discarded ("After you discard Moonstone from your hand"). */
+  self?: true;
 }
 
 /**

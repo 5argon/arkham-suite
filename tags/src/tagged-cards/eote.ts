@@ -851,7 +851,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingSkill.TimingSkillSt1DetermineSkillType, timing: TimingQualifier.When },
       { type: TagTypeSkillValueSource.SkillValueFromResource, per: 2 },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
-      { type: TagTypeLocationYour.LocationYourInvestigator },
+      { type: TagTypeLocationYour.LocationYourInvestigator, anyLocation: true },
     ],
   },
   {

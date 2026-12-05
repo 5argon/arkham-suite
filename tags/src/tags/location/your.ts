@@ -17,6 +17,9 @@ export interface TagLocationYourEnemy extends TagLocationYourBase {
  */
 export interface TagLocationYourInvestigator extends TagLocationYourBase {
   type: TagTypeLocationYour.LocationYourInvestigator;
+  /** The investigator can be at any location ("an investigator at any location", Ward of Protection (2));
+   *  yours is one of them, so it still carries the tag. */
+  anyLocation?: true;
 }
 
 /**

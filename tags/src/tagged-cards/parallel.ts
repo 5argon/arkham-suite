@@ -715,6 +715,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "wild"],
     tags: [
+      { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },

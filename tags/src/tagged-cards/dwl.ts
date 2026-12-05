@@ -1440,6 +1440,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat", "combat"],
     tags: [
+      { type: TagTypeCondition.ConditionActions, span: "ability" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: "dynamic", action: BasicAction.Fight },
       { type: TagTypeCostAction.CostActionMultiple },
       { type: TagTypeUsesStarting.UsesStartingAmmo, value: 4 },

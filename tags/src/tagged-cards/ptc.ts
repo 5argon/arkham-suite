@@ -1261,7 +1261,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCostOther.CostHorrorSelf },
       { type: TagTypeCancel.CancelRevelation },
-      { type: TagTypeLocationYour.LocationYourInvestigator },
+      { type: TagTypeLocationYour.LocationYourInvestigator, anyLocation: true },
     ],
   },
   {
