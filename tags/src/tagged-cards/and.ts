@@ -33,7 +33,6 @@ import {
   TagTypeSkillTestCondition,
   TagTypeSkillValue,
   TagTypeSkillValueSource,
-  TagTypeSoak,
   TagTypeStatsModAddStat,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostLasting,
@@ -199,7 +198,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "intellect"],
     tags: [
       { type: TagTypeGainResource.GainResourceYou, value: 1 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest, penalty: true },
     ],
   },
@@ -384,7 +382,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "intellect"],
     tags: [
       { type: TagTypeGainResource.GainResourceYou, value: 1 },
-      { type: TagTypeSoak.SoakSanity, value: 3 },
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest, penalty: true },
     ],
   },
@@ -497,7 +494,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["wild", "wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
       { type: TagTypeCancel.CancelChaos },
       { type: TagTypeChaosReveal.ChaosRevealAnotherInstead },

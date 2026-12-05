@@ -6,7 +6,6 @@ import {
   TagTypeGainResource,
   TagTypeHeal,
   TagTypeLocationYour,
-  TagTypeSoak,
   TagTypeStatsModBoostPassive,
   TagTypeTimingAfter,
   TagTypeTimingDuring,
@@ -52,8 +51,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: [],
     tags: [
-      { type: TagTypeSoak.SoakHealth, value: 3 },
-      { type: TagTypeSoak.SoakSanity, value: 3 },
       { type: TagTypeTimingAfter.TimingAfterPlayCard, cardType: "event" },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },

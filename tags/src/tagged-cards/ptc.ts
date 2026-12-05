@@ -55,7 +55,6 @@ import {
   TagTypeSkillCommit,
   TagTypeSkillTestCondition,
   TagTypeSkillValue,
-  TagTypeSoak,
   TagTypeStatsModAddStat,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostLasting,
@@ -104,7 +103,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
       { type: TagTypeLocationMove.LocationMoveDamage },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },
   {
@@ -330,7 +328,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower"],
     tags: [
-      { type: TagTypeSoak.SoakHealth, value: 3 },
       { type: TagTypeTank.TankRedirectDamageHorror },
       { type: TagTypeLocationYour.LocationYourInvestigator },
     ],
@@ -388,7 +385,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat", "combat"],
     tags: [
       { type: TagTypeDefeat.DefeatSelf },
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeEnemyMitigation.EnemyMitigationDefeat },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
       { type: TagTypeEnemyEngage.EnemyEngageTargetEngaged },
@@ -552,7 +548,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower", "willpower", "combat", "combat"],
     tags: [
-      { type: TagTypeSoak.SoakHealth, value: 4 },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeCancel.CancelDamage },
       { type: TagTypeTimingWhen.TimingWhenTakeDamage },
@@ -594,7 +589,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect"],
     tags: [
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeCostDiscount.CostDiscount, value: 1 },
@@ -614,7 +608,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckSearch.DeckSearchInvestigator, range: { type: "top", cards: 6 } },
       { type: TagTypeDeckDraw.DeckDrawInvestigator, value: 1 },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
     ],
   },
   {
@@ -642,7 +635,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "willpower"],
     tags: [
       { type: TagTypeCondition.ConditionClueHeld, comparison: "min", value: 1 },
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeHeal.HealHorrorInvestigator, value: 2 },
       { type: TagTypeDiscardFromPlay.DiscardTreacheryInPlay },
@@ -658,7 +650,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeActionAdditional.ActionAdditional, value: 1, target: "investigator" },
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
     ],
   },
   {
@@ -840,8 +831,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect"],
     tags: [
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeCondition.ConditionResource, comparison: "min", value: 10 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1 },
@@ -874,7 +863,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["wild"],
     tags: [
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 },
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeTimingSkill.TimingSkillSt6DetermineResult, timing: TimingQualifier.When },
       { type: TagTypeSkillValue.SkillValueMarginAdjust, on: "success" },
     ],
@@ -900,7 +888,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["agility", "agility"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeTimingWhen.TimingWhenEnemyAttacks },
       { type: TagTypeCancel.CancelAttack },
       { type: TagTypeStatsModBoostLasting.StatsModBoostLastingAny, value: 2 },
@@ -1090,7 +1077,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect"],
     tags: [
       { type: TagTypeDoom.DoomCheck },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeCostOther.CostAddDoomSelf, value: 1 },
@@ -1120,7 +1106,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "willpower"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeCostDiscount.CostDiscount, value: 3 },
       { type: TagTypeTraitSupport.TraitSupportSpell },
       { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Spell" },
@@ -1181,7 +1166,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeRfg.RfgSelf },
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
     ],
   },
   {
@@ -1281,7 +1265,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: [],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeTimingPhaseSequence.PhaseInvestigationTakeAction, timing: TimingQualifier.After },
     ],
@@ -1311,7 +1294,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower", "combat"],
     tags: [
-      { type: TagTypeSoak.SoakSanity, value: 3 },
       { type: TagTypeTimingAfter.TimingAfterEntersPlay },
       { type: TagTypeDoom.DoomAdd, target: "own-card" },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
@@ -1371,7 +1353,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower"],
     tags: [
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -1382,8 +1363,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect"],
     tags: [
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeCondition.ConditionHandSize, comparison: "max", value: 0 },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
@@ -1399,7 +1378,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["agility", "agility"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeAttach.AttachLocation },
       { type: TagTypeGainKeyword.GainKeywordAloof },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
@@ -1416,7 +1394,6 @@ const taggedCards: TaggedCard[] = [
     icons: [],
     tags: [
       { type: TagTypeCondition.ConditionHorrorOnYou },
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeStatsModBoostLasting.StatsModBoostLastingCombat, value: "dynamic" },
       { type: TagTypeStatsModBoostLasting.StatsModBoostLastingAgility, value: "dynamic" },
@@ -1432,7 +1409,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["agility", "agility"],
     tags: [
       { type: TagTypeLocationYour.LocationYourEnemy },
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeTestInitiate.TestInitiateAgility, difficulty: "dynamic" },
       { type: TagTypeEnemyValue.EnemyValueEvade },
       { type: TagTypeEnemyRestriction.EnemyTargetExhausted },
@@ -1562,7 +1538,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: [],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeRecursion.RecursionSkill },
       { type: TagTypeDiscardPile.DiscardPileToHand },
       { type: TagTypeTraitSupport.TraitSupportInnate },
@@ -1608,7 +1583,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeCondition.ConditionSanity, comparison: "max", value: 3 },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },
   {
@@ -1621,7 +1595,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeCondition.ConditionSanity, comparison: "max", value: 3 },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },
   {
@@ -1634,7 +1607,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeCondition.ConditionSanity, comparison: "max", value: 3 },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },
   {
@@ -1647,7 +1619,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeCondition.ConditionSanity, comparison: "max", value: 3 },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },
   {
@@ -1658,7 +1629,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: [],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeGainResource.GainResourceYou, value: 4 },
       { type: TagTypeUsesSupport.UsesSupportSupply, supportType: "place", choice: true },
       { type: TagTypeLocationYour.LocationYourInvestigator },
@@ -1672,7 +1642,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower", "wild"],
     tags: [
-      { type: TagTypeSoak.SoakSanity, value: 4 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAny, value: "dynamic" },
       { type: TagTypeTimingWhen.TimingWhenTakeHorror },
       { type: TagTypeTimingWhen.TimingWhenLeavesPlay },
@@ -1682,7 +1651,6 @@ const taggedCards: TaggedCard[] = [
       change: "This card gains the Exceptional keyword.",
       text: "Exceptional.\nYou get +1 to each of your skills for each horror on Key of Ys.\n<b>Forced</b> - When any amount of horror would be placed on you: Place 1 of that horror on Key of Ys.\n<b>Forced</b> - When Key of Ys leaves play: Discard the top 10 cards of your deck.",
       tags: [
-        { type: TagTypeSoak.SoakSanity, value: 4 },
         { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAny, value: "dynamic" },
         { type: TagTypeTimingWhen.TimingWhenTakeHorror },
         { type: TagTypeTimingWhen.TimingWhenLeavesPlay },

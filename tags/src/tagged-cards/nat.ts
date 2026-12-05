@@ -24,10 +24,8 @@ import {
   TagTypePlayArea,
   TagTypeReady,
   TagTypeRecursion,
-  TagTypeSkillCommit,
   TagTypeSkillTestCondition,
   TagTypeSkillValue,
-  TagTypeSoak,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostPassive,
   TagTypeStatsModPump,
@@ -64,7 +62,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "intellect", "wild"],
     tags: [
       { type: TagTypeDeckMisc.DeckRestriction },
-      { type: TagTypeSoak.SoakSanity, value: 3 },
       { type: TagTypeTimingAfter.TimingAfterEntersPlay },
       { type: TagTypeHeal.HealDamageYou, value: 3 },
       { type: TagTypeDeckSearch.DeckSearchYou, range: "all" },
@@ -135,8 +132,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect", "combat"],
     tags: [
-      { type: TagTypeSoak.SoakHealth, value: 3 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 },
       { type: TagTypeTimingAfter.TimingAfterDefeatEnemy },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
@@ -243,7 +238,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "intellect"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeTimingAfter.TimingAfterDefeatEnemy },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 2 },
     ],
@@ -257,7 +251,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["wild"],
     tags: [
       { type: TagTypeDamage.DamagePlus, value: 1 },
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
     ],
   },
   {
@@ -393,7 +386,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 2 },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },
   {
@@ -422,8 +414,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1 },
-      { type: TagTypeSoak.SoakHealth, value: 4 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeTimingAfter.TimingAfterDefeatEnemy },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },

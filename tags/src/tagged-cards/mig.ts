@@ -33,7 +33,6 @@ import {
   TagTypeRemote,
   TagTypeSkillCommit,
   TagTypeSkillTestCondition,
-  TagTypeSoak,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostPassive,
   TagTypeStatsModPump,
@@ -77,7 +76,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeRemote.RemotePlayEvent },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
     ],
   },
   {
@@ -111,8 +109,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeTestRepeat.TestRepeatFailed },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1 },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -176,7 +172,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
       { type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
@@ -205,8 +200,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["combat", "agility", "wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeAttach.AttachLocation },
       { type: TagTypeLimit.LimitInPlay, trait: "Trap", count: 1, per: "location" },
       { type: TagTypeTimingWhen.TimingWhenEnemyEntersLocation },
@@ -227,8 +220,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "agility", "wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeAttach.AttachLocation },
       { type: TagTypeTimingWhen.TimingWhenEnemyEntersLocation },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
@@ -261,7 +252,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: [],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeAttach.AttachLocation },
       { type: TagTypeTimingPhaseSequence.PhaseUpkeepEnds, timing: TimingQualifier.When },
       { type: TagTypeLocationYour.LocationYourInvestigator },
@@ -281,8 +271,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "combat", "wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeAttach.AttachLocation },
       { type: TagTypeLimit.LimitInPlay, trait: "Trap", count: 1, per: "location" },
       { type: TagTypeTimingWhen.TimingWhenEnemyEntersLocation },
@@ -534,7 +522,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["wild", "wild", "wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
       { type: TagTypeTestMisc.TestYouPerform },

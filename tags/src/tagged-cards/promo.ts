@@ -17,7 +17,6 @@ import {
   TagTypeLocationYour,
   TagTypeRfg,
   TagTypeSkillCommit,
-  TagTypeSoak,
   TagTypeStatsModBoostPassive,
   TagTypeTestDifficulty,
   TagTypeTestMisc,
@@ -125,7 +124,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["wild", "wild"],
     tags: [
       { type: TagTypeDeckMisc.DeckRestriction },
-      { type: TagTypeSoak.SoakSanity, value: 4 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAny, value: 1 },
     ],
   },
@@ -169,8 +167,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "agility", "wild"],
     tags: [
       { type: TagTypeDeckMisc.DeckRestriction },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 4 },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
@@ -193,8 +189,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "intellect", "wild"],
     tags: [
       { type: TagTypeDeckMisc.DeckRestriction },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 3 },
       { type: TagTypeTestDifficulty.TestDifficultyReduce, value: 2 },
       { type: TagTypeTimingSkill.TimingSkillSt1DetermineSkillType, timing: TimingQualifier.When },
       { type: TagTypeTestMisc.TestOnTreachery },

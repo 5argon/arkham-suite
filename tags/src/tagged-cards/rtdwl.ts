@@ -177,7 +177,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["wild", "wild"],
     tags: [
       { type: TagTypeTestDifficulty.TestDifficultyCondition },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeTestMisc.TestYouPerform },
       { type: TagTypeSkillCommit.SkillCommitGainIcon },
     ],

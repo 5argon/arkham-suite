@@ -240,8 +240,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeDeckLook.DeckLookYou, value: 3, reorder: true },
       { type: TagTypeDeckLook.DeckLookInvestigator, value: 3, reorder: true },
@@ -258,7 +256,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "willpower"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeHeal.HealHorrorYou, value: "dynamic" },
       { type: TagTypeEnemyValue.EnemyValueHorror },
@@ -313,7 +310,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["intellect", "intellect"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeUsesSupport.UsesSupportSecret, supportType: "place", replenish: true },
       { type: TagTypeTraitSupport.TraitSupportTome },
@@ -407,7 +403,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 },
       { type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 2 },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },
   {

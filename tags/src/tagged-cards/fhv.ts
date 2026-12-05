@@ -62,7 +62,6 @@ import {
   TagTypeSkillValue,
   TagTypeSlotAdditional,
   TagTypeSlotIgnore,
-  TagTypeSoak,
   TagTypeStatsModAddStat,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostLasting,
@@ -332,7 +331,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingAfter.TimingAfterDefeatEnemy },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeChaosBag.ChaosBagAddBless, value: "dynamic" },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -412,7 +410,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "willpower"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeChaosReveal.ChaosRevealManual },
       { type: TagTypeChaosBag.ChaosBagAddBless, value: "dynamic" },
       { type: TagTypeChaosReveal.ChaosRevealTokenBless },
@@ -693,7 +690,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillValue.SkillValueSucceedByExactly, value: 3 },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeLocationYour.LocationYourEnemy },
     ],
   },
@@ -752,7 +748,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: [],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeBonded.BondedCard },
       { type: TagTypeSkillValue.SkillValueSucceedByDynamic },
       { type: TagTypeSkillTestCondition.SkillTestConditionFail },
@@ -796,8 +791,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "agility", "wild"],
     tags: [
       { type: TagTypeCostOther.CostPlaySpendAction },
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeDeckDraw.DeckDrawInvestigator, value: 5 },
     ],
@@ -859,7 +852,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnBegins, timing: TimingQualifier.When },
       { type: TagTypeChaosBag.ChaosBagAddCurse, value: 1 },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
     ],
   },
   {
@@ -900,7 +892,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["wild", "wild", "wild", "wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After },
       { type: TagTypeChaosBag.ChaosBagAddCurse, value: "dynamic" },
       { type: TagTypeSkillValue.SkillValueSucceedByDynamic },
@@ -1006,8 +997,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTank.TankMoveDamageHorror, scope: "cross-investigator" },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeLocationYour.LocationYourAlly },
-      { type: TagTypeSoak.SoakHealth, value: 3 },
-      { type: TagTypeSoak.SoakSanity, value: 3 },
     ],
   },
   {
@@ -1023,7 +1012,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeGainResource.GainResourceYou, value: "dynamic" },
       { type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true },
       { type: TagTypeBonded.BondedFetch },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
       { type: TagTypeTestInitiate.TestInitiateAgility, difficulty: "dynamic" },
       { type: TagTypeRfg.RfgSelf },
     ],
@@ -1205,7 +1193,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: 3 },
       { type: TagTypeTestInitiate.TestInitiateIntellect, difficulty: 3 },
@@ -1419,7 +1406,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: [],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeBonded.BondedCard },
       { type: TagTypeEnemyDebuff.EnemyCannotAttack },
     ],
@@ -1432,7 +1418,6 @@ const taggedCards: TaggedCard[] = [
     icons: [],
     tags: [
       { type: TagTypeEnemyValue.EnemyValueHealth },
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeBonded.BondedCard },
       { type: TagTypeTimingAfter.TimingAfterDefeatEnemy },
       { type: TagTypeGainResource.GainResourceYou, value: "dynamic" },
@@ -1445,7 +1430,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: [],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeBonded.BondedCard },
       { type: TagTypeEnemyValue.EnemyValueFightReduction },
       { type: TagTypeEnemyValue.EnemyValueEvadeReduction },
@@ -1458,7 +1442,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: [],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeBonded.BondedCard },
       { type: TagTypeTimingPhaseSequence.PhaseUpkeepEnds, timing: TimingQualifier.AtIf },
       { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
@@ -1471,7 +1454,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: [],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeBonded.BondedCard },
       { type: TagTypeEnemyDebuff.EnemyCannotMove },
     ],
@@ -1576,7 +1558,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosReveal.ChaosRevealMore },
       { type: TagTypeChaosEffect.ChaosEffectResolveChoose },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.Before },
-      { type: TagTypeSoak.SoakSanity, value: 3 },
     ],
   },
   {
@@ -1749,7 +1730,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosReveal.ChaosRevealTokenBless },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 1 },
-      { type: TagTypeSoak.SoakSanity, value: 4 },
       { type: TagTypeChaosPayoff.ChaosSymbolPayoff },
       { type: TagTypeLocationYour.LocationYourInvestigator },
     ],
@@ -1769,7 +1749,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDamage.DamageToEnemyYourLocation, value: 2 },
       { type: TagTypeDamage.DamageToEnemyConnectingLocation, value: 2 },
       { type: TagTypeLocationYour.LocationYourEnemy },
-      { type: TagTypeSoak.SoakHealth, value: 4 },
     ],
   },
   {
@@ -1898,8 +1877,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "agility", "wild"],
     tags: [
       { type: TagTypeCostOther.CostPlaySpendAction },
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeTank.TankMoveDamageHorror, scope: "offload" },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeDeckDraw.DeckDrawYou, value: "dynamic" },
@@ -1967,7 +1944,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingWhen.TimingWhenDefeated },
       { type: TagTypeDamage.DamageToEachEnemy, value: 2 },
       { type: TagTypeDamage.DamageToInvestigator, value: 2 },
-      { type: TagTypeSoak.SoakHealth, value: 3 },
     ],
   },
   {
@@ -1996,8 +1972,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeGainResource.GainResourceYou, value: "dynamic" },
       { type: TagTypeTimingWhen.TimingWhenDefeated },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeDeckDraw.DeckDrawAttached, value: "dynamic" },
     ],
   },
@@ -2114,7 +2088,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["wild"],
     tags: [
       { type: TagTypeCostOther.CostPlaySpendAction },
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeActionAdditional.ActionAdditional, value: 2 },
     ],
   },

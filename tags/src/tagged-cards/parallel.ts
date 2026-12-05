@@ -43,7 +43,6 @@ import {
   TagTypeRecursion,
   TagTypeSkillTestCondition,
   TagTypeSlotAdditional,
-  TagTypeSoak,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostPassive,
   TagTypeStatsModSetBase,
@@ -166,8 +165,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "combat", "wild", "wild"],
     tags: [
       { type: TagTypeDeckMisc.DeckRestriction },
-      { type: TagTypeSoak.SoakHealth, value: 3 },
-      { type: TagTypeSoak.SoakSanity, value: 3 },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeTraitSupport.TraitSupportSpell },
       { type: TagTypeTimingAfter.TimingAfterPlayCard, trait: "Spell" },

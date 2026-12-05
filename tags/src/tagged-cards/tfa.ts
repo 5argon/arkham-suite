@@ -53,12 +53,10 @@ import {
   TagTypePlayArea,
   TagTypeRecursion,
   TagTypeRfg,
-  TagTypeSkillCommit,
   TagTypeSkillTestCondition,
   TagTypeSkillValue,
   TagTypeSlotAdditional,
   TagTypeSlotIgnore,
-  TagTypeSoak,
   TagTypeStatsModAddStat,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostPassive,
@@ -108,8 +106,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeSlotAdditional.SlotAdditionalAlly },
       { type: TagTypeTraitSupport.TraitSupportAlly },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -144,8 +140,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
-      { type: TagTypeSoak.SoakHealth, value: 3 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -278,8 +272,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat", "wild"],
     tags: [
       { type: TagTypeDeckMisc.DeckRestriction },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -321,8 +313,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeUsesSupport.UsesSupportSupply, supportType: "place" },
       { type: TagTypeUsesSupport.UsesSupportAmmo, supportType: "place" },
       { type: TagTypeLocationYour.LocationYourInvestigator },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -394,7 +384,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["wild", "wild", "wild"],
     tags: [
       { type: TagTypeCondition.ConditionActions, span: "phase", penalty: true },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeTestMisc.TestYouPerform },
     ],
   },
@@ -546,7 +535,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower"],
     tags: [
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeTimingAfter.TimingAfterEntersPlay },
       { type: TagTypeDeckSearch.DeckSearchYou, range: { type: "top", cards: 9 } },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
@@ -593,7 +581,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "intellect"],
     tags: [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, cls: "seeker", cardType: "asset" },
       { type: TagTypeTraitSupport.TraitSupportRelic },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
@@ -644,7 +631,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "intellect"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeLocationProperty.LocationClueExist },
       { type: TagTypeUsesSupport.UsesSupportSecret, supportType: "place" },
     ],
@@ -897,7 +883,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["combat", "combat"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeActionLose.ActionEndTurn },
@@ -927,8 +912,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect"],
     tags: [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1 },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
       { type: TagTypeTimingPhaseSequence.PhaseUpkeepEnds, timing: TimingQualifier.AtIf },
     ],
@@ -958,7 +941,6 @@ const taggedCards: TaggedCard[] = [
     icons: [],
     tags: [
       { type: TagTypeCondition.ConditionActions, span: "turn" },
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeGainResource.GainResourceYou, value: "dynamic" },
       { type: TagTypeActionLose.ActionEndTurn },
     ],
@@ -1005,8 +987,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostFree.CostFreeSpendResource, value: "dynamic", comparison: "max" },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeLocationShroud.LocationShroudDependent },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -1037,7 +1017,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckDraw.DeckDrawYou, value: "dynamic" },
       { type: TagTypeIgnore.IgnoreWeaknessDraw },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
     taboo: {
       change: "At the end of its ability, this card gains: \"Remove All In from the game.\"",
@@ -1049,7 +1028,6 @@ const taggedCards: TaggedCard[] = [
         { type: TagTypeDeckDraw.DeckDrawYou, value: "dynamic" },
         { type: TagTypeIgnore.IgnoreWeaknessDraw },
         { type: TagTypeDeckShuffle.DeckShufflePlayer },
-        { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
         { type: TagTypeRfg.RfgSelf },
       ],
     },
@@ -1114,7 +1092,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower"],
     tags: [
-      { type: TagTypeSoak.SoakSanity, value: 3 },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeChaosReveal.ChaosRevealMore },
       { type: TagTypeChaosEffect.ChaosEffectResolveChoose },
@@ -1361,7 +1338,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: [],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", self: true },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
@@ -1379,7 +1355,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["agility", "agility"],
     tags: [
       { type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After },
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
       { type: TagTypeSkillValue.SkillValueFailByOrLess, value: 2 },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
@@ -1394,7 +1369,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "willpower"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeCancel.CancelDamage },
       { type: TagTypeCancel.CancelHorror },
       { type: TagTypeTimingWhen.TimingWhenTakeDamage },
@@ -1413,7 +1387,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
       { type: TagTypeTestRepeat.TestRepeatFailed },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 },
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
     ],
   },
   {
@@ -1424,7 +1397,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: [],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", self: true },
@@ -1442,7 +1414,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: [],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", self: true },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
@@ -1462,7 +1433,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeHandSize.HandSizeDependent, comparison: "max" },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },
   {
@@ -1500,8 +1470,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower"],
     tags: [
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: "dynamic" },
       { type: TagTypeDeckDiscard.DeckDiscardDeck },
@@ -1619,7 +1587,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["agility"],
     tags: [
-      { type: TagTypeSoak.SoakHealth, value: 2 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAgility, value: 1, action: BasicAction.Evade },
     ],
   },

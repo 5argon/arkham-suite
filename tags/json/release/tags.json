@@ -166,7 +166,7 @@
   },
   "skill-commit": {
    "name": "Skill Commit",
-   "description": "Skill icons for committing — cards that gain icons, and printed icon patterns that make a card a good commit."
+   "description": "Skill icons for committing — cards that gain icons."
   },
   "skill-test-condition": {
    "name": "Skill Test Condition",
@@ -179,10 +179,6 @@
   "slot": {
    "name": "Slot",
    "description": "Asset slots — extra slots, converting a slot, sharing one, or taking up no slot."
-  },
-  "soak": {
-   "name": "Soak",
-   "description": "Assets with enough health or sanity to take damage or horror for you."
   },
   "stats-mod": {
    "name": "Stats Mod",
@@ -1938,26 +1934,6 @@
    "group": "skill-commit",
    "description": "A committed card gains extra skill icons, often wild icons or a number that scales with a count (e.g. Leadership)."
   },
-  "skill-commit-no-commit-icons": {
-   "name": "Skill Commit/No Commit Icons",
-   "group": "skill-commit",
-   "description": "An event with no skill icons at all, so it can never be committed to a skill test, only played (e.g. Lucky!)."
-  },
-  "skill-commit-nonskill-lv0-two-effective-icons": {
-   "name": "Skill Commit/Non-Skill Lv0 Two Effective Icons",
-   "group": "skill-commit",
-   "description": "A level 0 asset or event with two icons for the same skill (a wild counts), so it commits like a skill card (e.g. \"Look what I found!\")."
-  },
-  "skill-commit-nonskill-lv0-wild-icon": {
-   "name": "Skill Commit/Non-Skill Lv0 Wild Icon",
-   "group": "skill-commit",
-   "description": "A level 0 asset or event with a wild icon, so it doubles as a flexible commit to any skill test (e.g. Rabbit's Foot)."
-  },
-  "skill-commit-skill-double-icon": {
-   "name": "Skill Commit/Skill Double Icon",
-   "group": "skill-commit",
-   "description": "A skill card with two or more icons of the same skill, or two or more wild icons (e.g. Overpower)."
-  },
   "skill-test-condition-fail": {
    "name": "Skill Test Condition/Fail",
    "group": "skill-test-condition",
@@ -2062,16 +2038,6 @@
    "name": "Slot/Share",
    "group": "slot",
    "description": "Several copies of this card fit together in a single slot (e.g. Empower Self)."
-  },
-  "soak-health": {
-   "name": "Soak/Health",
-   "group": "soak",
-   "description": "An asset (usually an ally) with 2 or more health, so it can take damage for you and survive to be healed (e.g. Guard Dog)."
-  },
-  "soak-sanity": {
-   "name": "Soak/Sanity",
-   "group": "soak",
-   "description": "An asset (usually an ally) with 2 or more sanity, so it can take horror for you and survive to be healed (e.g. Dr. Milan Christopher)."
   },
   "stats-mod-add-stat": {
    "name": "Stats Mod/Add Stat",
@@ -4014,9 +3980,6 @@
    "description": "Protects your HEALTH — extra health (soak, +health), cancelling damage, healing it, or moving it off you onto an enemy.",
    "members": [
     {
-     "tag": "soak-health"
-    },
-    {
      "tag": "buff-investigator-health"
     },
     {
@@ -4613,9 +4576,6 @@
    "name": "Sanity Safety",
    "description": "Protects your SANITY — extra sanity (soak, +sanity), cancelling horror, and horror healing (e.g. Peter Sylvestre).",
    "members": [
-    {
-     "tag": "soak-sanity"
-    },
     {
      "tag": "buff-investigator-sanity"
     },

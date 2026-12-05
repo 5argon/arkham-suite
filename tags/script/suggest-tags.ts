@@ -12,8 +12,7 @@
  *   --floor           ignore neighbors below this TF-IDF cosine similarity (default 0.15)
  *   --json            also write the suggestions as JSON
  *
- * Stat-derived and bookkeeping tags (skill-commit-*, soak-*, deck-restriction, bonded-card,
- * customizable) are never suggested. Weaknesses are never tagged, so they are left out both as
+ * Bookkeeping tags (deck-restriction, bonded-card, customizable) are never suggested. Weaknesses are never tagged, so they are left out both as
  * cards to report and as neighbors.
  *
  * Reads the BUILT package (dist/) — run `yarn build` first.
@@ -29,7 +28,7 @@ const min = Number(flagValue(argv, "--min") ?? 3);
 const floor = Number(flagValue(argv, "--floor") ?? 0.15);
 const jsonOut = flagValue(argv, "--json");
 
-const NEVER = /^(skill-commit-|soak-)|^(deck-restriction|bonded-card|customizable)$/;
+const NEVER = /^(deck-restriction|bonded-card|customizable)$/;
 
 const corpus = (await loadCorpus()).filter((c) => !c.subtype);
 const index = tfidfIndex(corpus.map((c) => c.text));

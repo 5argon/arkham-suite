@@ -44,11 +44,9 @@ import {
   TagTypePlayArea,
   TagTypeRecursion,
   TagTypeRemote,
-  TagTypeSkillCommit,
   TagTypeSkillTestCondition,
   TagTypeSkillValue,
   TagTypeSlotAdditional,
-  TagTypeSoak,
   TagTypeStatsModAddStat,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostPassive,
@@ -282,7 +280,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingWhen.TimingWhenDefeated },
       { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
       { type: TagTypeLocationYour.LocationYourEnemy },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
     ],
   },
   {
@@ -311,7 +308,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingAfter.TimingAfterDefeatEnemy },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeGainResource.GainResourceYou, value: 1 },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
     ],
   },
   {
@@ -351,8 +347,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower"],
     tags: [
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -435,8 +429,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingWhen.TimingWhenDefeated },
       { type: TagTypeDamage.DamageToEnemyYourLocation, value: 2 },
       { type: TagTypeLocationYour.LocationYourEnemy },
-      { type: TagTypeSoak.SoakHealth, value: 3 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -514,7 +506,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeHandSize.HandSizeMaxIncrease, value: 2 },
       { type: TagTypeTimingAfter.TimingAfterEntersPlay },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -595,7 +586,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "intellect"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
     ],
@@ -711,7 +701,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeLocationMove.LocationMoveInvestigatorSelf },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
     ],
   },
   {
@@ -863,7 +852,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["agility", "agility", "agility"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 1 },
       { type: TagTypeEnemyEngage.EnemyEngageDisengage, fromAll: true },
@@ -883,7 +871,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
       { type: TagTypeLocationYour.LocationYourEnemy },
-      { type: TagTypeSoak.SoakSanity, value: 3 },
     ],
   },
   {
@@ -918,8 +905,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingWhen.TimingWhenTakeHorror },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -934,7 +919,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostFree.CostFreeSpendCharge },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeTank.TankMoveDamageHorror, scope: "cross-investigator" },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeLocationYour.LocationYourInvestigator },
     ],
   },
@@ -995,7 +979,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeCancel.CancelRevelation },
       { type: TagTypeCostOther.CostHorrorSelf },
     ],
@@ -1021,7 +1004,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["wild", "wild", "wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeCostOther.CostHorrorSelf },
     ],
   },
@@ -1060,7 +1042,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeHeal.HealHorrorYou, value: 1 },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },
   {
@@ -1118,8 +1099,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnBegins, timing: TimingQualifier.When },
       { type: TagTypeHeal.HealDamageSelf, value: 1 },
       { type: TagTypeHeal.HealHorrorSelf, value: 1 },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -1170,7 +1149,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDiscardPile.DiscardPileToHand },
       { type: TagTypeTraitSupport.TraitSupportTool },
       { type: TagTypeTraitSupport.TraitSupportWeapon },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
       { type: TagTypeRecursion.RecursionAsset },
     ],
   },
@@ -1212,7 +1190,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "intellect"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
       { type: TagTypeSkillValue.SkillValueFailByOrLess, value: 2 },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 },
@@ -1305,7 +1282,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["wild", "wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionFail },
       { type: TagTypeRecursion.RecursionSkill },
@@ -1374,7 +1350,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: [],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeGainResource.GainResourceYou, value: 3 },
     ],
   },
@@ -1386,7 +1361,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["willpower", "willpower"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeDeckDraw.DeckDrawInvestigator, value: 1 },
@@ -1401,7 +1375,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["agility", "agility"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeDeckDraw.DeckDrawInvestigator, value: 1 },
@@ -1416,7 +1389,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["combat", "combat"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeDeckDraw.DeckDrawInvestigator, value: 1 },
@@ -1431,7 +1403,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["intellect", "intellect"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeDeckDraw.DeckDrawInvestigator, value: 1 },
@@ -1446,7 +1417,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["wild", "wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeCommit.CommitMax, value: 1 },
     ],
   },

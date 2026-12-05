@@ -9,8 +9,8 @@ description: >-
 
 # Tag a pack of Arkham Horror LCG player cards
 
-You tag player cards by the **game effects in their text box** (plus a couple of stat-derived
-tags), using the single source of truth for the taxonomy: **`reference/_taxonomy-digest.md`**
+You tag player cards by the **game effects in their text box** — never their printed stats (skill
+icons, health, sanity, level, cost), which a search asks as BuildQL fields — using the single source of truth for the taxonomy: **`reference/_taxonomy-digest.md`**
 (every tag type and compound tag, with doc comments and the exact `TagType*` enum references).
 Never invent a tag — if no existing tag fits an effect, omit it.
 
@@ -154,8 +154,8 @@ or the review fixes are clobbered.
 5. **Validate**: `yarn build` (`tsc -b`). Fix every error — a malformed discriminant or a missing/
    wrong argument means the expression doesn't match the digest. Re-assemble and rebuild until green.
 6. **Lint**: `yarn lint-tags` (optionally `--pack <pack>`) — deterministic checks encoding every
-   past fix-class (duplicate tags, ammo-vs-charge, replenish caps, margin riders, stat-derived
-   icon tags, same-text twin drift, …) plus the **compound ratchet** (which cards joined/left each
+   past fix-class (duplicate tags, ammo-vs-charge, replenish caps, margin riders, same-text
+   twin drift, …) plus the **compound ratchet** (which cards joined/left each
    archetype vs `reference/compound-membership.json`). Adjudicate every ERROR/WARN: fix the card,
    or — only when genuinely legit — add an entry with a `note` to `reference/lint-allow.json`.
    When the compound joins/leaves are all confirmed, re-run `node script/lint-tags.ts --snapshot`.
@@ -274,8 +274,9 @@ Cheap high-value checks (write a tiny node script over the JSON):
 - Tag the actual mechanical **effects, conditions, costs, timings, and restrictions**. A unique
   condition ("exhausted enemy", "non-[[Elite]]", a "[[Monster]]" requirement) almost always has a
   dedicated tag — find and use it.
-- **Stat-derived soak**: printed **health ≥ 2** → `{ type: TagTypeSoak.SoakHealth, value: <health> }`;
-  **sanity ≥ 2** → `{ type: TagTypeSoak.SoakSanity, value: <sanity> }`.
+- **Nothing from printed stats**: no tag for health, sanity, skill icons, level or cost — those are
+  card fields a search asks directly (`hp >= 2`, `wd >= 1`). Text that deals damage or horror to the
+  asset itself ("deal 1 damage to IT") is the asset soaking, never a self-harm cost tag.
 - **`trait-support-X`** only when the card *mechanically supports* trait X (grants a trait-restricted
   slot, refills that trait's uses, boosts/cares about that trait's cards) — NOT merely because the
   card *has* the trait in its type line.
@@ -305,8 +306,8 @@ Cheap high-value checks (write a tiny node script over the JSON):
   raises a second tag with the higher value, which stays beside the printed one. Nothing about who may
   take it: consumers get the level from the boxes.
 - **Weaknesses are never tagged** — signature, bonded or basic. Their pack entry carries
-  `subtype: "weakness" | "basicweakness"` (from the card database) and `tags: []`; leave it empty,
-  stat-derived tags included (lint `weakness-tagged` is an ERROR). Nobody picks a weakness for what
+  `subtype: "weakness" | "basicweakness"` (from the card database) and `tags: []`; leave it empty
+  (lint `weakness-tagged` is an ERROR). Nobody picks a weakness for what
   it does, so it has no peers to lead to, and tagging them bred weakness-only tags and filled player
   tags and compounds with their removal chores. Player cards that deal WITH weaknesses
   (`cancel-weakness-draw`, `enemy-nonweakness`) are tagged as usual. Investigators still get few

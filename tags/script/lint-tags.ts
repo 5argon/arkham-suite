@@ -85,8 +85,8 @@ const writtenTags = new Map((await loadCorpus()).map((c) => [c.code, c.tags]));
 for (const c of corpus) {
   const text = c.text ?? "";
 
-  // weakness-tagged: weaknesses (signature, bonded, basic) are never tagged, not even the
-  // stat-derived tags, so none of the checks below apply to them
+  // weakness-tagged: weaknesses (signature, bonded, basic) are never tagged, so none of the
+  // checks below apply to them
   if (c.subtype) {
     if (c.tags.length) report("ERROR", "weakness-tagged", c, `${c.subtype} card carries ${c.tags.length} tag(s) — weaknesses stay untagged`);
     continue;
@@ -137,9 +137,6 @@ for (const c of corpus) {
   if (saysReplenish && !has(c, typeEq("uses-replenish")))
     report("WARN", "replenish-cap", c, "'replenish' in text but no uses-replenish tag");
 
-  // selfharm-soak: 'deal X to IT/HER' is soak routing, not a self-harm cost (Aquinnah class)
-  if (has(c, typeIs("soak-")) && has(c, (t) => /^cost-(?:free-|reaction-)?(damage|horror)-self$/.test(t.type)))
-    report("WARN", "selfharm-soak", c, "both soak-* and a self-harm cost — if text deals to IT/THIS, drop the self-harm tag");
 
   // margin-rider: 'succeed by N' riders get skill-value-* ONLY. The printed text and every upgrade are
   // clauses of their own, so only tags of the same one count.
@@ -217,26 +214,6 @@ for (const c of corpus) {
       );
   }
 
-  // stat-derived: nonskill-lv0-* tags must match level/cardType/icon metadata exactly
-  const isNonskillLv0 = (c.cardType === "asset" || c.cardType === "event") && c.level === 0;
-  const icons = c.icons ?? [];
-  const wild = icons.filter((i) => i === "wild").length;
-  const maxSame = Math.max(0, ...["willpower", "intellect", "combat", "agility"].map((s) => icons.filter((i) => i === s).length));
-  const wantWild = isNonskillLv0 && wild > 0;
-  const wantTwo = isNonskillLv0 && maxSame + wild >= 2;
-  if (has(c, typeEq("skill-commit-nonskill-lv0-wild-icon")) !== wantWild)
-    report("ERROR", "stat-derived", c, `skill-commit-nonskill-lv0-wild-icon ${wantWild ? "missing" : "present but rule says no"} (level=${c.level}, type=${c.cardType}, icons=${icons.join("/") || "none"})`);
-  if (has(c, typeEq("skill-commit-nonskill-lv0-two-effective-icons")) !== wantTwo)
-    report("ERROR", "stat-derived", c, `skill-commit-nonskill-lv0-two-effective-icons ${wantTwo ? "missing" : "present but rule says no"} (level=${c.level}, type=${c.cardType}, icons=${icons.join("/") || "none"})`);
-  const wantNoIcons = c.cardType === "event" && icons.length === 0;
-  if (has(c, typeEq("skill-commit-no-commit-icons")) !== wantNoIcons)
-    report("ERROR", "stat-derived", c, `skill-commit-no-commit-icons ${wantNoIcons ? "missing" : "present but rule says no"} (type=${c.cardType}, icons=${icons.join("/") || "none"})`);
-  // double-icon: 2+ of the SAME printed icon on a skill card, wild counting as its own type
-  const wantDbl =
-    c.cardType === "skill" &&
-    Math.max(0, ...["willpower", "intellect", "combat", "agility", "wild"].map((s) => icons.filter((i) => i === s).length)) >= 2;
-  if (has(c, typeEq("skill-commit-skill-double-icon")) !== wantDbl)
-    report("ERROR", "stat-derived", c, `skill-commit-skill-double-icon ${wantDbl ? "missing" : "present but rule says no"} (icons=${icons.join("/") || "none"})`);
 }
 
 // ---------- twin divergence (corpus-wide; the level-variant drift class) ----------
@@ -251,19 +228,7 @@ for (const [name, group] of byName) {
   }
   // identical text ⇒ tags must match exactly (ERROR, per same-text subgroup); different
   // text (level variants) ⇒ report drift as INFO (may be a legit level difference).
-  // Stat-derived tags come from printed level/icons/health/sanity, which legitimately differ
-  // between same-text level variants (Marcus Sengstacke L0 soak-sanity:2 vs L2 :3); they are
-  // excluded here and validated against metadata by the stat-derived check instead.
-  const STAT_DERIVED = new Set([
-    "skill-commit-nonskill-lv0-wild-icon",
-    "skill-commit-nonskill-lv0-two-effective-icons",
-    "skill-commit-no-commit-icons",
-    "skill-commit-skill-double-icon",
-    "soak-health",
-    "soak-sanity",
-  ]);
-  const tagSet = (c: Card) =>
-    new Set(c.tags.filter((t) => !STAT_DERIVED.has(t.type)).map((t) => JSON.stringify(t, Object.keys(t).sort())));
+  const tagSet = (c: Card) => new Set(c.tags.map((t) => JSON.stringify(t, Object.keys(t).sort())));
   const setsDiffer = (cards: Card[]) => {
     const base = tagSet(cards[0]);
     return cards.some((c) => {
