@@ -283,7 +283,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCancel.CancelEncounterEffect },
       { type: TagTypeCancel.CancelRevelation },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
-      { type: TagTypeLocationYour.LocationYourInvestigator },
+      { type: TagTypeLocationYour.LocationYourInvestigator, anyLocation: true },
     ],
   },
   {
@@ -302,6 +302,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     icons: ["willpower", "willpower", "intellect", "intellect", "intellect", "intellect", "combat", "combat", "combat", "agility", "agility", "agility"],
     tags: [
+      { type: TagTypeTimingAfter.TimingAfterDiscardFromHand },
       { type: TagTypeCommit.CommitFromNonHand, source: "attached" },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeHandSize.HandSizeMaxDecrease, value: "dynamic" },
@@ -1359,6 +1360,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect"],
     tags: [
+      { type: TagTypeTimingAfter.TimingAfterDiscardFromHand },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1 },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeGainResource.GainResourceYou, value: 1 },
@@ -1452,6 +1454,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: [],
     tags: [
+      { type: TagTypeTimingAfter.TimingAfterDiscardFromHand },
       { type: TagTypeUsesStarting.UsesStartingSupply, value: 2 },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeUsesSelfPlace.UsesSelfPlace, useType: "supply", conditional: true },

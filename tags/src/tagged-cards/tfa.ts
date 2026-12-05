@@ -392,6 +392,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["wild", "wild", "wild"],
     tags: [
+      { type: TagTypeCondition.ConditionActions, span: "phase", penalty: true },
       { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeTestMisc.TestYouPerform },
     ],
@@ -939,6 +940,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: [],
     tags: [
+      { type: TagTypeCondition.ConditionActions, span: "turn" },
       { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeGainResource.GainResourceYou, value: "dynamic" },
       { type: TagTypeActionLose.ActionEndTurn },

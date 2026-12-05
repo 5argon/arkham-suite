@@ -679,7 +679,8 @@
   "location-your-investigator": {
     "rulings": [
       "'during a skill test at your location' / 'a chaos token revealed at your location' triggers carry the scope even when the card is a Fast event (swept 2026-09-05: Darrell Simmons, Book of Living Myths, Ofuda, Miracle Wish, Seal of the Elders, Keeper of the Key, Dawn Star).",
-      "An \"any investigator (at any location)\" scope also carries this tag — it includes your location, and the tag is how teammate-help cards are browsed (2026-09-26: Ward of Protection (2), Psychic Sensitivity, Money Talks (2), Sacred Covenant, Ravenous Myconid, \"Let me handle this!\")."
+      "An \"any investigator (at any location)\" scope also carries this tag — it includes your location, and the tag is how teammate-help cards are browsed (2026-09-26: Ward of Protection (2), Psychic Sensitivity, Money Talks (2), Sacred Covenant, Ravenous Myconid, \"Let me handle this!\").",
+      "Such a card carries anyLocation: true (2026-12-05), so what depends on where you are (c-your-location, Luke Robinson) can leave it out: Money Talks (2), Ward of Protection (2), Psychic Sensitivity, Sacred Covenant, Ravenous Myconid. \"A card at your location\" is spelled out as the kinds it can be, as before: Moonlight Ritual's doom is location-your-enemy, Leading Lady (Enchantress)'s \"player card at your location\" location-your-investigator."
     ]
   },
   "location-your-enemy": {
@@ -899,6 +900,27 @@
   "action-bold-fight": {
     "rulings": [
       "READ OFF THE TEXT since 2026-12-04, like ability-* and keyword-* (src/derived.ts, also from upgrade texts): every bold Fight/Evade/Investigate/Parley/Engage/Move/Resign of an ability (\"<b>Fight.</b>\", \"<b>Fight/Evade.</b>\", \"<b>Engage. Fight.</b>\", \"<b>Investigate</b> (your location)\"), not a mention (\"a <b>Fight</b> action\"). Lint `derived-written` refuses a hand-written copy. Write one only for an ability that performs the action without the bold word (Doppelgänger's evasion attempt). An investigator's ability gets none; one that has you take the action is action-take-immediate{action} (Ursula Downs, Daniela Reyes)."
+    ]
+  },
+  "timing-after-discard-from-hand": {
+    "rulings": [
+      "The payoff window \"after you discard 1 or more cards from your hand\" (ruled 2026-12-05): Lawrence Carlisle, Ample Supplies, George Barnaby; self: true when only this card counts (Moonstone). Discarding as a cost is cost-discard-card, and a card discarding itself from hand to use its ability is action-activate-from-hand{discardInstead}."
+    ]
+  },
+  "commit-from-non-hand": {
+    "rulings": [
+      "self: true when the card commits only itself from there (ruled 2026-12-05): Persistence from your discard pile, the way play-area-play-from-other-zone{zone:discard, self} marks Improvised Weapon and Winging It. Committing another card from a discard pile (Silas Marsh, Isabelle Barnes, Written in the Stars) has no self."
+    ]
+  },
+  "condition-actions": {
+    "rulings": [
+      "Scaling with the actions taken (ruled 2026-12-05): span turn (Pay Day, Calculated Risk), round (Center Stage), phase (Take the Initiative, penalty: true, as it loses a [wild] for each), ability for the actions spent on it (Chicago Typewriter). A fixed cost of more than one action is cost-action-multiple, not this. \"Play only as your first action\" gates on no action yet and is not this either."
+    ]
+  },
+  "action-bold-evade": {
+    "rulings": [
+      "Doppelgänger's evasion attempt is action-bold-evade, a bold Evade in all but one way (community answer 2026-12-05): the test is not \"on\" Doppelgänger, so a payoff for tests on a [[Spell]] card (Grounded's [free]) doesn't take it, and no other card's Evade action can stand in for it. A filter for tests on Spell cards can't read [[Spell]] + action-bold-* as one.",
+      "The same goes for an ability that performs another action inside its own (community answer 2026-12-05): Hold Up's \"Perform a fight action\" is action-bold-fight, Beguile's \"perform a basic investigate or evade action\" is action-bold-investigate and action-bold-evade, beside their bold Parley. Not when the card lets another card's action be used: Daniela Reyes (\"or a Fight action on a card\") is action-take-immediate, Quickdraw Holster (\"a fight action on the attached asset\") is action-activate-ignoring-cost."
     ]
   },
   "timing-after-place-clue": {

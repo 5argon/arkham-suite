@@ -6,6 +6,7 @@ import {
   TagTypeActionBold,
   TagTypeActionSupport,
   TagTypeAoo,
+  TagTypeAttach,
   TagTypeAuto,
   TagTypeBuffAssetStats,
   TagTypeBuffCannot,
@@ -127,6 +128,8 @@ export enum CompoundTagType {
   TestlessDamage = "c-testless-damage",
   Search = "c-search",
   Economy = "c-economy",
+  GainResource = "c-gain-resource",
+  YourLocation = "c-your-location",
   ClueOnLocation = "c-clue-on-location",
   OffStatCombat = "c-off-stat-combat",
   OffStatInvestigation = "c-off-stat-investigation",
@@ -141,6 +144,7 @@ export enum CompoundTagType {
   SkillValueBoost = "c-skill-value-boost",
   Draw = "c-draw",
   BigHand = "c-big-hand",
+  SmallHand = "c-small-hand",
   Commit = "c-commit",
   TreacheryHandling = "c-treachery-handling",
   EncounterDeck = "c-encounter-deck",
@@ -800,6 +804,57 @@ export const compoundTagEconomy = defineCompound({
   ],
 });
 
+/** Gain resource: gain resources, or give them to an investigator — the part of Economy that is income.
+ *  A refund of what the card spent is no income (High Roller); moving resources between investigators
+ *  gains nothing. */
+export const compoundTagGainResource = defineCompound({
+  type: CompoundTagType.GainResource,
+  tags: [
+    { type: TagTypeGainResource.GainResourceYou, unless: { refund: true } },
+    TagTypeGainResource.GainResourceInvestigator,
+  ],
+});
+
+/**
+ * Your location: the effect depends on where you are — what is at your location or connects to it,
+ * the enemies engaged with you, your location's clues and enemies, and the actions the rules take
+ * there (Fight, Investigate, Evade, Engage, Parley, Move). An investigator "at any location" is not
+ * (Ward of Protection (2)). A card that reaches any location instead (remote-*) still has its other
+ * tags, so a filter for where you are leaves remote-* out itself.
+ */
+export const compoundTagYourLocation = defineCompound({
+  type: CompoundTagType.YourLocation,
+  tags: [
+    { type: TagTypeLocationYour.LocationYourInvestigator, unless: { anyLocation: true } },
+    TagTypeLocationYour.LocationYourEnemy,
+    TagTypeLocationYour.LocationYourAlly,
+    TagTypeDamage.DamageToEnemyYourLocation,
+    TagTypeClueDiscover.ClueDiscoverYourLocation,
+    TagTypeCluePlace.CluePlaceYourLocation,
+    TagTypeClueAdditional.ClueAdditionalThisLocation,
+    TagTypeAttach.AttachLocation,
+    TagTypeLocationConnecting.LocationConnectingEnemy,
+    TagTypeLocationConnecting.LocationConnectingInvestigator,
+    TagTypeClueDiscover.ClueDiscoverConnectingLocation,
+    TagTypeDamage.DamageToEnemyConnectingLocation,
+    TagTypeLocationMove.LocationMoveInvestigatorSelf,
+    TagTypeLocationShroud.LocationShroudDependent,
+    TagTypeDamage.DamageToEngagedEnemy,
+    TagTypeEnemyEngage.EnemyEngageWithYou,
+    TagTypeLocationProperty.LocationClueExist,
+    TagTypeLocationProperty.LocationClueZero,
+    TagTypeLocationProperty.LocationEnemyZero,
+    TagTypeTimingWhen.TimingWhenEnemyEntersLocation,
+    TagTypeTimingWhen.TimingWhenEnemySpawnsYourLocation,
+    TagTypeActionBold.ActionBoldFight,
+    TagTypeActionBold.ActionBoldInvestigate,
+    TagTypeActionBold.ActionBoldEvade,
+    TagTypeActionBold.ActionBoldEngage,
+    TagTypeActionBold.ActionBoldParley,
+    TagTypeActionBold.ActionBoldMove,
+  ],
+});
+
 /** Clue-on-location: cares about whether clues are ON a location — keyed to clue presence/absence, or dropping clues to set it up. */
 export const compoundTagClueOnLocation = defineCompound({
   type: CompoundTagType.ClueOnLocation,
@@ -974,6 +1029,16 @@ export const compoundTagBigHand = defineCompound({
     { type: TagTypeCondition.ConditionHandSize, where: { comparison: "min" } },
     { type: TagTypeHandSize.HandSizeDependent, where: { comparison: "min" } },
     TagTypeHandSize.HandSizeMaxIncrease,
+  ],
+});
+
+/** Small hand: better with few cards in your hand — gated on, or scaling against, how many you hold
+ *  (Last Chance, Madame Labranche). The mirror of Big Hand (Patrice Hathaway). */
+export const compoundTagSmallHand = defineCompound({
+  type: CompoundTagType.SmallHand,
+  tags: [
+    { type: TagTypeCondition.ConditionHandSize, where: { comparison: "max" } },
+    { type: TagTypeHandSize.HandSizeDependent, where: { comparison: "max" } },
   ],
 });
 

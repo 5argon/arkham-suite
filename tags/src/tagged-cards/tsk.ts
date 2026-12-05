@@ -1307,6 +1307,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: [],
     tags: [
+      { type: TagTypeCondition.ConditionActions, span: "turn" },
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeSkillCommit.SkillCommitGainIcon },
       { type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After },
@@ -1750,6 +1751,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "agility", "wild"],
     tags: [
+      { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeDoom.DoomRemove, from: "own-card" },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },

@@ -1,6 +1,7 @@
 import {
   TagTypeActionActivate,
   TagTypeActionAdditional,
+  TagTypeActionBold,
   TagTypeActionLose,
   TagTypeActionSupport,
   TagTypeAoo,
@@ -229,6 +230,8 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
       { type: TagTypeRemote.RemoteInvestigate },
+      { type: TagTypeActionBold.ActionBoldInvestigate },
+      { type: TagTypeActionBold.ActionBoldEvade },
     ],
   },
   {
@@ -449,6 +452,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeTraitSupport.TraitSupportItem },
+      { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
       { type: TagTypeCostDiscount.CostDiscount, value: "dynamic" },
       { type: TagTypeSkillValue.SkillValueSucceedByDynamic },
@@ -967,7 +971,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCancel.CancelRevelation },
       { type: TagTypeCancel.CancelEncounterEffect },
       { type: TagTypeLocationShroud.LocationShroudDependent },
-      { type: TagTypeLocationYour.LocationYourInvestigator },
+      { type: TagTypeLocationYour.LocationYourInvestigator, anyLocation: true },
     ],
   },
   {
@@ -1934,7 +1938,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["wild"],
     tags: [
-      { type: TagTypeCommit.CommitFromNonHand, source: "discard" },
+      { type: TagTypeCommit.CommitFromNonHand, source: "discard", self: true },
       { type: TagTypeRecursion.RecursionSkill },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
       { type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After },

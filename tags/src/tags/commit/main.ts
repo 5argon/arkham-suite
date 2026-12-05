@@ -39,6 +39,8 @@ export interface TagCommitOtherInvestigator extends TagCommitBase {
 export interface TagCommitFromNonHand extends TagCommitBase {
   type: TagTypeCommit.CommitFromNonHand;
   source?: "deck-top" | "discard" | "attached";
+  /** Only this card itself ("You may commit Persistence to a skill test from your discard pile"). */
+  self?: true;
 }
 
 /** Dig out and force-commit a skill card. */

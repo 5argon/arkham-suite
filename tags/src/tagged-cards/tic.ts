@@ -664,7 +664,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeChaosReveal.ChaosRevealTokenBless },
       { type: TagTypeChaosEffect.ChaosEffectIgnoreModifier },
-      { type: TagTypeLocationYour.LocationYourInvestigator },
+      { type: TagTypeLocationYour.LocationYourInvestigator, anyLocation: true },
     ],
   },
   {
