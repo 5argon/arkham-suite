@@ -772,7 +772,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingWhen.TimingWhenEnemyAttacks },
       { type: TagTypeLocationYour.LocationYourInvestigator },
-      { type: TagTypeCancel.CancelAttack },
+      { type: TagTypeCancel.CancelAttack, others: true },
       { type: TagTypeChaosReveal.ChaosRevealManual },
       { type: TagTypeChaosReveal.ChaosRevealTokenSkull },
       { type: TagTypeChaosReveal.ChaosRevealTokenCultist },
@@ -790,7 +790,7 @@ const taggedCards: TaggedCard[] = [
         { type: TagTypeChaosReveal.ChaosRevealTokenSymbol },
         { type: TagTypeTimingWhen.TimingWhenEnemyAttacks },
         { type: TagTypeLocationYour.LocationYourInvestigator },
-        { type: TagTypeCancel.CancelAttack },
+        { type: TagTypeCancel.CancelAttack, others: true },
         { type: TagTypeChaosReveal.ChaosRevealManual },
         { type: TagTypeChaosReveal.ChaosRevealTokenSkull },
         { type: TagTypeChaosReveal.ChaosRevealTokenCultist },
@@ -1685,7 +1685,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "willpower", "willpower", "willpower", "intellect", "intellect", "combat", "combat", "agility", "agility", "agility"],
     tags: [
       { type: TagTypeTimingGame.TimingGameBegins },
-      { type: TagTypeCostOther.CostDiscardCard },
+      { type: TagTypeCostOther.CostDiscardCard, from: "hand" },
       { type: TagTypeReady.ReadyAsset },
       { type: TagTypeReady.ReadyAsset, restrictedToTrait: "Ally" },
     ],

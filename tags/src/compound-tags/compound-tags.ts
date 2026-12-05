@@ -1,6 +1,8 @@
 import { CompoundTagBase } from "../base.js";
 import { BasicAction } from "../kohaku.js";
 import {
+  TagTypeUsesSupport,
+  TagTypeControl,
   TagTypeActionActivate,
   TagTypeActionAdditional,
   TagTypeActionBold,
@@ -129,6 +131,9 @@ export enum CompoundTagType {
   Search = "c-search",
   Economy = "c-economy",
   GainResource = "c-gain-resource",
+  NeedsEnemy = "c-needs-enemy",
+  NeedsClue = "c-needs-clue",
+  NeedsAsset = "c-needs-asset",
   YourLocation = "c-your-location",
   ClueOnLocation = "c-clue-on-location",
   OffStatCombat = "c-off-stat-combat",
@@ -325,6 +330,8 @@ export const compoundTagSupport = defineCompound({
     TagTypeCommit.CommitOtherInvestigator,
     // your skill added to another investigator's test (Double Team)
     { type: TagTypeStatsModAddStat.StatsModAddStat, where: { other: true } },
+    // canceling an attack on another investigator at your location (Dodge, Bulwark)
+    { type: TagTypeCancel.CancelAttack, where: { others: true } },
   ],
 });
 
@@ -814,6 +821,100 @@ export const compoundTagGainResource = defineCompound({
     { type: TagTypeGainResource.GainResourceYou, unless: { refund: true } },
     TagTypeGainResource.GainResourceInvestigator,
   ],
+});
+
+/**
+ * Needs an enemy: the card acts on one, so it does nothing without one there. It fights, evades or
+ * engages one (bold or not), damages, moves, exhausts, defeats, readies or attaches to one, reads its
+ * values, or helps the next fight (Snipe). An enemy only named is not acted on: Barricade keeps enemies
+ * out, Custom Ammunition adds damage against a trait.
+ */
+export const compoundTagNeedsEnemy = defineCompound({
+  type: CompoundTagType.NeedsEnemy,
+  tags: [
+    TagTypeActionBold.ActionBoldFight,
+    TagTypeActionBold.ActionBoldEvade,
+    TagTypeActionBold.ActionBoldEngage,
+    TagTypeAuto.AutoEvade,
+    TagTypeAttach.AttachEnemy,
+    TagTypeLocationYour.LocationYourEnemy,
+    TagTypeLocationConnecting.LocationConnectingEnemy,
+    TagTypeDamage.DamageToEnemyYourLocation,
+    TagTypeDamage.DamageToEnemyConnectingLocation,
+    TagTypeDamage.DamageToEachEnemy,
+    TagTypeDamage.DamageToEvadedEnemy,
+    TagTypeDamage.DamageToEngagedEnemy,
+    TagTypeDamage.DamageToAttackingEnemy,
+    TagTypeEnemyEngage.EnemyEngageWithYou,
+    TagTypeEnemyEngage.EnemyEngageWithYouMultiple,
+    TagTypeEnemyEngage.EnemyEngageDisengage,
+    TagTypeEnemyEngage.EnemyEngageTargetEngaged,
+    TagTypeEnemyEngage.EnemyEngageEffect,
+    TagTypeEnemyEngage.EnemyEngageEvadeMultiple,
+    TagTypeEnemyRestriction.EnemyTargetExhausted,
+    TagTypeEnemyRestriction.EnemyTargetAttacking,
+    TagTypeEnemyMitigation.EnemyMitigationDefeat,
+    TagTypeEnemyMitigation.EnemyMitigationBackToEncounterDeck,
+    TagTypeEnemyMitigation.EnemyMitigationDiscard,
+    TagTypeEnemyDebuff.EnemyDoesNotReady,
+    TagTypeEnemyDebuff.EnemyExhaust,
+    TagTypeLocationMove.LocationMoveEnemyDisplace,
+    TagTypeLocationMove.LocationMoveEnemyControl,
+    TagTypeLocationMove.LocationMoveEnemyToYou,
+    TagTypeEnemyValue.EnemyValueHealth,
+    TagTypeEnemyValue.EnemyValueRemainingHealth,
+    TagTypeEnemyValue.EnemyValueFight,
+    TagTypeEnemyValue.EnemyValueEvade,
+    TagTypeEnemyValue.EnemyValueDamage,
+    TagTypeEnemyValue.EnemyValueHorror,
+    TagTypeEnemyValue.EnemyValueFightReduction,
+    TagTypeEnemyValue.EnemyValueEvadeReduction,
+    // "during the next fight action you perform" (Snipe)
+    { type: TagTypeTestMisc.TestYouPerform, where: { action: "fight" } },
+  ],
+});
+
+/**
+ * Needs a clue: the card investigates, or discovers or counts clues at a location, so it does nothing
+ * where there are none (Seeking Answers, Working a Hunch, Truth from Fiction). Lowering a shroud is for
+ * investigating there (Breach the Door).
+ */
+export const compoundTagNeedsClue = defineCompound({
+  type: CompoundTagType.NeedsClue,
+  tags: [
+    TagTypeActionBold.ActionBoldInvestigate,
+    TagTypeRemote.RemoteInvestigate,
+    TagTypeLocationShroud.LocationShroudReduction,
+    TagTypeClueDiscover.ClueDiscoverAnyLocation,
+    TagTypeClueDiscover.ClueDiscoverConnectingLocation,
+    TagTypeClueDiscover.ClueDiscoverYourLocation,
+    TagTypeLocationProperty.LocationClueExist,
+  ],
+});
+
+/**
+ * Needs an asset in play: the card works on one, attaching to it, placing uses on it, readying,
+ * resolving, returning or discarding it (Trusted, Extra Ammunition, Galvanize, Hand-Eye Coordination,
+ * Calling in Favors, Sacrifice). Uses placed as one choice beside another are not needed (Emergency
+ * Cache's "gain 4 resources or place 4 supply tokens"), nor an attachment an investigator can take
+ * instead (Spectral Shield).
+ */
+export const compoundTagNeedsAsset = defineCompound({
+  type: CompoundTagType.NeedsAsset,
+  tags: [
+    TagTypeAttach.AttachAsset,
+    { type: TagTypeUsesSupport.UsesSupportAmmo, unless: { choice: true } },
+    { type: TagTypeUsesSupport.UsesSupportCharge, unless: { choice: true } },
+    { type: TagTypeUsesSupport.UsesSupportEvidence, unless: { choice: true } },
+    { type: TagTypeUsesSupport.UsesSupportSecret, unless: { choice: true } },
+    { type: TagTypeUsesSupport.UsesSupportSupply, unless: { choice: true } },
+    TagTypeReady.ReadyAsset,
+    TagTypeActionActivate.ActionActivateIgnoringCost,
+    TagTypeControl.ControlYourCard,
+    TagTypePlayArea.PlayAreaToHand,
+    { type: TagTypeCostOther.CostDiscardCard, where: { from: "play" } },
+  ],
+  notWith: [TagTypeAttach.AttachInvestigator],
 });
 
 /**

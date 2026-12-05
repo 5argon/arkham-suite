@@ -35,9 +35,10 @@ const KEYWORDS: [RegExp, Exclude<TagTypeKeyword, TagTypeKeyword.KeywordDreaming>
 ];
 
 /** A card played only in a window: "Play when…", "Play after…", "Play only if…", "Play during a skill
- *  test"; not "Play only during your turn" nor "Play during any [fast] window". */
+ *  test", "Play this card only after…" (Honed Instinct), "Play during your turn only if…" (End of the
+ *  Road); not "Play only during your turn" nor "Play during any [fast] window". */
 const PLAY_WINDOW =
-  /(?:^|\n|[.)] )Play (?:only |immediately )?(?:when|after|if|as|before|at|during(?! your turn)(?! any))\b/;
+  /(?:^|\n|[.)] )Play (?:this card )?(?:only |immediately )?(?:when|after|if|as|before|at|during(?! your turn)(?! any)|during your turn only if)\b/;
 
 /** What an upgrade gives besides the abilities and keywords it spells out: "gains fast and "play during…"",
  *  "is now a [reaction] ability". */

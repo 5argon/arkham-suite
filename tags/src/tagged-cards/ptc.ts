@@ -581,7 +581,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect"],
     tags: [
       { type: TagTypeUsesAccumulate.UsesAccumulate },
-      { type: TagTypeCostOther.CostDiscardCard },
+      { type: TagTypeCostOther.CostDiscardCard, from: "hand" },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
       { type: TagTypeGainResource.GainResourceYou, value: 5 },
     ],
@@ -1660,7 +1660,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeGainResource.GainResourceYou, value: 4 },
-      { type: TagTypeUsesSupport.UsesSupportSupply, supportType: "place" },
+      { type: TagTypeUsesSupport.UsesSupportSupply, supportType: "place", choice: true },
       { type: TagTypeLocationYour.LocationYourInvestigator },
     ],
   },

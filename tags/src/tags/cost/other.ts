@@ -33,6 +33,9 @@ export interface TagCostHorrorSelf extends TagCostOtherBase {
  */
 export interface TagCostDiscardCard extends TagCostOtherBase {
   type: TagTypeCostOther.CostDiscardCard;
+  /** Where the discarded cards come from: "from your hand" (Cornered), "an asset you control" (Sacrifice,
+   *  Explosive Ward's arcane slots), or "from your hand or play area" (Act of Desperation). */
+  from: "hand" | "play" | "either";
 }
 
 /**

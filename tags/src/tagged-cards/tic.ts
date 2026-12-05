@@ -146,7 +146,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "willpower", "willpower", "willpower", "willpower", "intellect", "intellect", "combat", "combat", "combat", "agility", "agility"],
     tags: [
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
-      { type: TagTypeCostOther.CostDiscardCard },
+      { type: TagTypeCostOther.CostDiscardCard, from: "play" },
       { type: TagTypeCostDiscount.CostDiscount, value: 1 },
       { type: TagTypePlayArea.PlayAreaToHand },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
@@ -363,7 +363,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingWhen.TimingWhenEnemyAttacks },
       { type: TagTypeLocationYour.LocationYourInvestigator },
-      { type: TagTypeCancel.CancelAttack },
+      { type: TagTypeCancel.CancelAttack, others: true },
       { type: TagTypeChaosBag.ChaosBagAddBless, value: "dynamic" },
       { type: TagTypeEnemyValue.EnemyValueDamage },
       { type: TagTypeEnemyValue.EnemyValueHorror },
@@ -1258,7 +1258,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingWhen.TimingWhenEnemyAttacks },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
-      { type: TagTypeCancel.CancelAttack },
+      { type: TagTypeCancel.CancelAttack, others: true },
       { type: TagTypeChaosTokenPool.ChaosSpendSealed },
     ],
   },

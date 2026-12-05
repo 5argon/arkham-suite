@@ -1204,7 +1204,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower"],
     tags: [
-      { type: TagTypeCostOther.CostDiscardCard },
+      { type: TagTypeCostOther.CostDiscardCard, from: "play" },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 3 },
       { type: TagTypeGainResource.GainResourceYou, value: 3 },
     ],
@@ -1530,7 +1530,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower", "combat"],
     tags: [
-      { type: TagTypeCostOther.CostDiscardCard },
+      { type: TagTypeCostOther.CostDiscardCard, from: "hand" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 },
     ],
   },

@@ -16,6 +16,9 @@ interface TagUsesSupportBase extends TagBase {
    * Lost Arcana).
    */
   supportType: "place" | "move" | "pool"
+  /** One of a choice, beside another that needs no asset: "Gain 4 resources or place 4 supply tokens
+   *  among assets…" (Emergency Cache). */
+  choice?: true;
   /**
    * True when the placement is gated on a trigger/condition (Luke Robinson's
    * elder sign) rather than a plain play/action effect (Extra Ammunition) —

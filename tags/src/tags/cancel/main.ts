@@ -19,6 +19,9 @@ interface TagCancelBase extends TagBase {}
 
 export interface TagCancelAttack extends TagCancelBase {
   type: TagTypeCancel.CancelAttack;
+  /** The attack can be on another investigator: "when an enemy attacks an investigator at your location"
+   *  (Dodge, Bulwark). Without it, only one on you (Quick Getaway, Trench Armor). */
+  others?: true;
 }
 
 /** Cancel a CHAOS TOKEN, in those words. Ignoring one is chaos-ignore-*; chaos-resolve-choose. */

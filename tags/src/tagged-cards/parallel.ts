@@ -624,7 +624,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeGainResource.GainResourceYou, value: "dynamic" },
       { type: TagTypeGainResource.GainResourceYou, value: 3 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
-      { type: TagTypeCostOther.CostDiscardCard },
+      { type: TagTypeCostOther.CostDiscardCard, from: "play" },
     ],
   },
   {

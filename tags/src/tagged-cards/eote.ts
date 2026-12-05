@@ -418,7 +418,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingWhen.TimingWhenEnemyAttacks },
       { type: TagTypeLocationYour.LocationYourInvestigator },
-      { type: TagTypeCancel.CancelAttack },
+      { type: TagTypeCancel.CancelAttack, others: true },
       { type: TagTypeTestInitiate.TestInitiateAgility, difficulty: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeDamage.DamageToAttackingEnemy, value: 1 },
@@ -1183,7 +1183,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 },
       { type: TagTypeDoom.DoomRemove, from: "agenda" },
       { type: TagTypeExile.ExileSelf },
-      { type: TagTypeCostOther.CostDiscardCard },
+      { type: TagTypeCostOther.CostDiscardCard, from: "hand" },
     ],
     taboo: { change: "Forbidden.", same: true },
   },
@@ -1345,7 +1345,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat", "agility"],
     tags: [
       { type: TagTypeDuration.DurationNext, window: "turn" },
-      { type: TagTypeTestMisc.TestYouPerform },
+      { type: TagTypeTestMisc.TestYouPerform, action: "fight" },
       { type: TagTypeTraitSupport.TraitSupportRanged },
       { type: TagTypeTraitSupport.TraitSupportFirearm },
       { type: TagTypeChaosReveal.ChaosRevealTokenSkull },

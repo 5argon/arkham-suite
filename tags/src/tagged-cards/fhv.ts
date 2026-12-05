@@ -116,7 +116,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTraitSupport.TraitSupportTool },
       { type: TagTypeTraitSupport.TraitSupportWeapon },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
-      { type: TagTypeCostOther.CostDiscardCard },
+      { type: TagTypeCostOther.CostDiscardCard, from: "hand" },
       { type: TagTypeActionActivate.ActionActivateIgnoringCost },
     ],
   },

@@ -1537,7 +1537,7 @@ const taggedCards: TaggedCard[] = [
     ],
     tags: [
       { type: TagTypeCustomizable.Customizable },
-      { type: TagTypeCostOther.CostDiscardCard },
+      { type: TagTypeCostOther.CostDiscardCard, from: "play" },
       { type: TagTypeSoak.SoakHealth, value: 3, upgrade: "Armored Carapace" },
       { type: TagTypeTank.TankRedirectDamageHorror, upgrade: "Armored Carapace" },
       { type: TagTypeStatsModSetBase.StatsModSetBase, value: 4, action: BasicAction.Fight, upgrade: "Claws that Catch" },
@@ -1717,7 +1717,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
       { type: TagTypeEnemyEngage.EnemyEngageTargetEngaged },
       { type: TagTypeAoo.AooNoProvoke },
-      { type: TagTypeCostOther.CostDiscardCard },
+      { type: TagTypeCostOther.CostDiscardCard, from: "play" },
     ],
   },
   {
@@ -1840,7 +1840,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "wild"],
     tags: [
-      { type: TagTypeCostOther.CostDiscardCard },
+      { type: TagTypeCostOther.CostDiscardCard, from: "play" },
       { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Spell" },
       { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Ritual" },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", trait: "Spell" },
@@ -2011,7 +2011,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingWhen.TimingWhenTakeDamage },
       { type: TagTypeTimingWhen.TimingWhenTakeHorror },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
-      { type: TagTypeCostOther.CostDiscardCard },
+      { type: TagTypeCostOther.CostDiscardCard, from: "hand" },
       { type: TagTypeCancel.CancelDamage },
       { type: TagTypeCancel.CancelHorror },
     ],
