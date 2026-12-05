@@ -10,6 +10,7 @@ export enum TagTypeChaosReveal {
   ChaosRevealTokenSkull = "chaos-reveal-token-skull",
   ChaosRevealTokenTablet = "chaos-reveal-token-tablet",
   ChaosRevealTokenSymbol = "chaos-reveal-token-symbol",
+  ChaosRevealTokenModifier = "chaos-reveal-token-modifier",
   ChaosRevealMore = "chaos-reveal-more",
   ChaosRevealManual = "chaos-reveal-manual",
   ChaosRevealAnotherInstead = "chaos-reveal-another-instead",
@@ -24,6 +25,16 @@ interface TagChaosRevealBase extends TagBase {}
  * symbol tokens too, so these work with them, while chaos-reveal-token-bless/-curse are for a card that
  * names one.
  */
+/**
+ * A token by the sign of its modifier, in the card's words: "a chaos token with a non-negative modifier"
+ * (.35 Winchester under the taboo list), which a [bless] token's +2 is; "a chaos token with a negative
+ * modifier" (Nautical Prowess), which a [curse] token's -2 is.
+ */
+export interface TagChaosRevealTokenModifier extends TagChaosRevealBase {
+  type: TagTypeChaosReveal.ChaosRevealTokenModifier;
+  modifier: "negative" | "non-negative";
+}
+
 export interface TagChaosRevealTokenSymbol extends TagChaosRevealBase {
   type: TagTypeChaosReveal.ChaosRevealTokenSymbol;
   /** The one symbol it leaves out ("a non-[elder_sign] chaos token with a symbol", Nkosi Mabati). */

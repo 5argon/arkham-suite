@@ -4,8 +4,9 @@
   "name": "Mark Harrigan",
   "text": "You begin the game with Sophie <i>(In Loving Memory)</i> in play.\n[reaction] After damage is placed on a card you control: Draw 1 card. (Limit once per phase.)\n[elder_sign] effect: +1 for each damage on Mark Harrigan.",
   "tags": [
+   "{ type: TagTypeCondition.ConditionDamageOnYou }",
    "{ type: TagTypeTimingGame.TimingGameBegins }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }"
   ]
  },
@@ -31,10 +32,11 @@
   "name": "Sophie",
   "text": "Mark Harrigan deck only.\nSophie cannot leave play.\n[free] Take 1 direct damage: You get +2 to your skill value for this skill test.\n<b>Forced</b> - If Mark Harrigan has 5 or more damage on him: Flip Sophie.",
   "tags": [
+   "{ type: TagTypeCondition.ConditionDamageOnYou, comparison: \"min\", value: 5 }",
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeCostFree.CostFreeDamageSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }"
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage }"
   ]
  },
  {
@@ -123,8 +125,8 @@
   "text": "[reaction] After you defeat an enemy: Play an asset from your discard pile <i>(paying its cost)</i>. (Limit once per round.)\n[elder_sign] effect: +2. If this test is successful, return 1 card from your discard pile to your hand.",
   "tags": [
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
-   "{ type: TagTypeTimingWhen.TimingWhenDefeatEnemy }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterDefeatEnemy }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\", cardType: \"asset\" }",
    "{ type: TagTypeRecursion.RecursionAsset }",
    "{ type: TagTypeDiscardPile.DiscardPileToHand }"
   ]
@@ -135,7 +137,7 @@
   "text": "William Yorick deck only.\nFast. Play after a non-[[Elite]] enemy at your location is defeated.\nAdd that enemy <i>(and this card)</i> to the victory display.",
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
-   "{ type: TagTypeTimingWhen.TimingWhenDefeatEnemy }",
+   "{ type: TagTypeTimingAfter.TimingAfterDefeatEnemy }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeVictory.VictoryDisplaySelf }",
@@ -154,7 +156,8 @@
   "text": "<b>Forced</b> - After you draw your opening hand: Choose a role ([survivor], [guardian], [seeker], [rogue], [mystic], or Neutral).\nYou can only play, commit, or trigger abilities on Neutral cards or cards of your role.\n[free]: Switch your role. (Limit once per round.)\n[elder_sign] effect: +2. You may switch roles.",
   "tags": [
    "{ type: TagTypeTimingGame.TimingGameDrawOpeningHands }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card's forced ability is moved to its reverse side, and it should now read: \\\"<b>Additional Setup</b>: After you draw your opening hand, choose a role ([survivor], [guardian], [seeker], [rogue], [mystic], or Neutral).\\\"\\nThis card's front side additionally gains: \\\"[action]: Switch roles. Does not provoke attacks of opportunity.\\\"\",\n      text: \"You can only play, commit, or trigger abilities on Neutral cards or cards of your role.\\n[free]: Switch your role. (Limit once per round.)\\n[action]: Switch roles. Does not provoke attacks of opportunity.\\n[elder_sign] effect: +2. You may switch roles.\",\n      tags: [\n        { type: TagTypeAoo.AooNoProvoke },\n      ],\n    }"
  },
  {
   "code": "03018",
@@ -164,7 +167,7 @@
    "{ type: TagTypeDuration.DurationUntilEndTurn }",
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 3 }",
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 3 }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }"
   ]
  },
@@ -211,7 +214,8 @@
   "tags": [
    "{ type: TagTypeTank.TankRedirectEncounter }",
    "{ type: TagTypeStatsModBoostLasting.StatsModBoostLastingAny, value: 2 }",
-   "{ type: TagTypeLocationYour.LocationYourInvestigator }"
+   "{ type: TagTypeLocationYour.LocationYourInvestigator }",
+   "{ type: TagTypeTestMisc.TestOnTreachery }"
   ]
  },
  {
@@ -225,7 +229,7 @@
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeTank.TankRedirectAttack }",
    "{ type: TagTypeEnemyEngage.EnemyEngageWithYou }",
-   "{ type: TagTypeTestless.TestlessDamageAttackingEnemy, value: 1 }"
+   "{ type: TagTypeDamage.DamageToAttackingEnemy, value: 1 }"
   ]
  },
  {
@@ -272,7 +276,7 @@
   "tags": [
    "{ type: TagTypeLimit.LimitInPlay, trait: \"Composure\", count: 1, per: \"in-play\" }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\" }"
   ]
@@ -282,7 +286,8 @@
   "name": "Ever Vigilant",
   "text": "One at a time, play up to 3 assets from your hand, reducing the resource cost of each by 1.",
   "tags": [
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 1 }"
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 1 }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, cardType: \"asset\" }"
   ]
  },
  {
@@ -292,7 +297,7 @@
   "tags": [
    "{ type: TagTypeAttach.AttachLocation }",
    "{ type: TagTypeTimingWhen.TimingWhenEnemySpawnsYourLocation }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 2 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 2 }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelf }"
   ]
  },
@@ -301,7 +306,7 @@
   "name": "Mano a Mano",
   "text": "Play only as your first action.\nDeal 1 damage to an enemy engaged with you. This action does not provoke attacks of opportunity.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessDamageEngagedEnemy, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEngagedEnemy, value: 1 }",
    "{ type: TagTypeEnemyEngage.EnemyEngageTargetEngaged }",
    "{ type: TagTypeAoo.AooNoProvoke }"
   ]
@@ -353,7 +358,8 @@
    "{ type: TagTypeTimingGame.TimingGameDrawOpeningHands }",
    "{ type: TagTypeDeckSearch.DeckSearchYou, range: \"all\" }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"attached\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"attached\", trait: \"Tactic\", cardType: \"event\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"attached\", trait: \"Supply\", cardType: \"event\" }",
    "{ type: TagTypeTraitSupport.TraitSupportTactic }",
    "{ type: TagTypeTraitSupport.TraitSupportSupply }"
   ]
@@ -366,7 +372,7 @@
    "{ type: TagTypeSoak.SoakHealth, value: 4 }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeCancel.CancelDamage }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }"
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage }"
   ]
  },
  {
@@ -399,7 +405,7 @@
    "{ type: TagTypeSoak.SoakSanity, value: 2 }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 1 }",
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 1 }",
    "{ type: TagTypeTraitSupport.TraitSupportItem }",
    "{ type: TagTypeGainResource.GainResourceMoveInvestigator }"
   ]
@@ -480,7 +486,7 @@
   "tags": [
    "{ type: TagTypeLimit.LimitInPlay, trait: \"Composure\", count: 1, per: \"in-play\" }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\" }"
   ]
@@ -536,7 +542,7 @@
   "text": "Play Eidetic Memory as an exact copy of an [[Insight]] event in any investigator's discard pile <i>(including its resource cost)</i>. Remove that event from the game. Remove Eidetic Memory from the game instead of discarding it.",
   "tags": [
    "{ type: TagTypePlayArea.PlayAreaFromInvestigator }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\", trait: \"Insight\", cardType: \"event\" }",
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
    "{ type: TagTypeTraitSupport.TraitSupportInsight }",
    "{ type: TagTypeRfg.RfgSelf }"
@@ -606,11 +612,12 @@
   "name": "Sleight of Hand",
   "text": "Fast. Play only during your turn.\nPut an [[Item]] asset into play from your hand. At the end of your turn, if that asset is still in play, return it to your hand.",
   "tags": [
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }",
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand, trait: \"Item\", cardType: \"asset\" }",
    "{ type: TagTypeTraitSupport.TraitSupportItem }",
    "{ type: TagTypePlayArea.PlayAreaToHand }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }"
-  ]
+  ],
+  "taboo": "{ change: \"This card's ability now reads: \\\"Put a level 0-3 [[Item]] asset into play from your hand.\\\"\", same: true }"
  },
  {
   "code": "03030",
@@ -629,7 +636,7 @@
   "text": "<b>Fight.</b> Add your [agility] value to your skill value for this attack. If you succeed by 2 or more, automatically evade the attacked enemy.",
   "tags": [
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Fight }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeAuto.AutoEvade }"
   ]
  },
@@ -650,8 +657,9 @@
   "name": "\"Watch this!\"",
   "text": "Commit only to a skill test you are performing. As an additional cost to commit \"Watch this!\" to a skill test, spend up to 3 resources.\nIf you succeed by 1 or more, gain twice that many resources.",
   "tags": [
+   "{ type: TagTypeCostOther.CostCommitSpendResource, value: 3, comparison: \"max\" }",
    "{ type: TagTypeTestMisc.TestYouPerform }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 1 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 1 }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }"
   ]
  },
@@ -660,7 +668,7 @@
   "name": "Lockpicks",
   "text": "Uses (3 supplies). If Lockpicks has no supplies, discard it.\n[action] Exhaust Lockpicks: <b>Investigate.</b> Add your [agility] value to your skill value for this investigation. If you do not succeed by at least 2, remove 1 supply from Lockpicks.",
   "tags": [
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeUsesStarting.UsesStartingSupply, value: 3 }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
@@ -674,7 +682,7 @@
   "tags": [
    "{ type: TagTypeLimit.LimitInPlay, trait: \"Composure\", count: 1, per: \"in-play\" }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\" }"
   ]
@@ -696,7 +704,7 @@
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }"
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }"
   ]
  },
  {
@@ -707,9 +715,9 @@
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 1 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 1 }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 3 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 3 }",
    "{ type: TagTypeActionAdditional.ActionAdditional, value: 1 }"
   ]
  },
@@ -718,7 +726,7 @@
   "name": "Sneak Attack",
   "text": "Deal 2 damage to an enemy not engaged with you at your location.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 2 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 2 }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeEnemyEngage.EnemyEngageNotWithYou }"
   ]
@@ -740,7 +748,7 @@
   "name": "Suggestion",
   "text": "Uses (3 charges).\n[action] Exhaust Suggestion: <b>Evade.</b> Add your [willpower] value to your skill value for this evasion attempt. If you do not succeed by at least 2, remove 1 charge from Suggestion.\n[reaction] When a non-[[Elite]] enemy would attack you, spend 1 charge: Cancel that attack.",
   "tags": [
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 3 }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Evade }",
@@ -756,7 +764,6 @@
   "text": "Fast. Play when you would be defeated.\nDisengage from each enemy engaged with you, discard all cards in your threat area, heal 2 horror and 2 damage, and move to any revealed location with no enemies. If it is your turn, end your turn. Remove Cheat Death from the game.",
   "tags": [
    "{ type: TagTypeEnemyEngage.EnemyEngageDisengage, fromAll: true }",
-   "{ type: TagTypeDiscardFromPlay.DiscardTreacheryInPlay }",
    "{ type: TagTypeHeal.HealHorrorYou, value: 2 }",
    "{ type: TagTypeHeal.HealDamageYou, value: 2 }",
    "{ type: TagTypeRemote.RemoteMove }",
@@ -797,7 +804,8 @@
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeCostOther.CostAddDoomSelf, value: 1 }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }"
-  ]
+  ],
+  "taboo": "{ change: \"This card's [fast] ability now reads: \\\"...Gain 1 resource for each doom on David Renfield (to a maximum of 3 resources).\\\"\", same: true }"
  },
  {
   "code": "03269",
@@ -816,8 +824,10 @@
   "text": "Play a [[Spell]] or [[Ritual]] card from your hand, reducing its resource cost by 3.",
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 3 }",
-   "{ type: TagTypeTraitSupport.TraitSupportSpell }"
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 3 }",
+   "{ type: TagTypeTraitSupport.TraitSupportSpell }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, trait: \"Spell\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, trait: \"Ritual\" }"
   ]
  },
  {
@@ -842,7 +852,7 @@
   "name": "Storm of Spirits",
   "text": "<b>Fight.</b> This attack uses [willpower] instead of [combat]. If you succeed, instead of its standard damage, this attack deals 2 damage to each enemy at the attacked enemy's location <i>(any additional damage is dealt to the attacked enemy)</i>. If a [skull], [cultist], [tablet], [elder_thing], or [auto_fail] token is revealed during this attack, deal 1 damage to each investigator at the attacked enemy's location.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 2, ownFight: true }",
+   "{ type: TagTypeDamage.DamageToEachEnemy, value: 2, ownFight: true }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
@@ -895,7 +905,7 @@
   "tags": [
    "{ type: TagTypeLimit.LimitInPlay, trait: \"Composure\", count: 1, per: \"in-play\" }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: \"dynamic\" }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }"
   ]
@@ -906,7 +916,7 @@
   "text": "[action] Exhaust Book of Shadows and spend 1 resource: Add 1 charge to a [[Spell]] asset you control.",
   "tags": [
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
-   "{ type: TagTypeCostAction.CostActionSpendResource }",
+   "{ type: TagTypeCostAction.CostActionSpendResource, value: 1 }",
    "{ type: TagTypeUsesSupport.UsesSupportCharge, supportType: \"place\" }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }"
   ]
@@ -936,7 +946,7 @@
   "tags": [
    "{ type: TagTypeCostOther.CostHorrorSelf }",
    "{ type: TagTypeCancel.CancelRevelation }",
-   "{ type: TagTypeLocationYour.LocationYourInvestigator }"
+   "{ type: TagTypeLocationYour.LocationYourInvestigator, anyLocation: true }"
   ]
  },
  {
@@ -997,7 +1007,7 @@
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeLocationShroud.LocationShroudReduction, value: 1 }",
    "{ type: TagTypeCostAction.CostActionDiscardSelf }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 }",
    "{ type: TagTypeAoo.AooNoProvoke }"
   ]
  },
@@ -1006,7 +1016,6 @@
   "name": "Gravedigger's Shovel",
   "text": "[action]: <b>Fight.</b> You get +2 [combat] for this attack.\n[action] Discard Gravedigger's Shovel: Discover 1 clue at your location.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeCostAction.CostActionDiscardSelf }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }"
@@ -1052,6 +1061,7 @@
   "name": "Fight or Flight",
   "text": "Fast. Play only during your turn.\nUntil the end of the round, you get +X [combat] and +X [agility], where X is the amount of horror on you.",
   "tags": [
+   "{ type: TagTypeCondition.ConditionHorrorOnYou }",
    "{ type: TagTypeSkillCommit.SkillCommitNoIcons }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeStatsModBoostLasting.StatsModBoostLastingCombat, value: \"dynamic\" }",
@@ -1099,7 +1109,7 @@
   "tags": [
    "{ type: TagTypeLimit.LimitInPlay, trait: \"Composure\", count: 1, per: \"in-play\" }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\" }"
   ]
@@ -1119,8 +1129,8 @@
   "name": "Devil's Luck",
   "text": "Fast. Play when you are dealt damage and/or horror.\nCancel up to 10 damage and/or horror just dealt to you. Exile Devil's Luck.",
   "tags": [
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeHorror }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeHorror }",
    "{ type: TagTypeCancel.CancelDamage }",
    "{ type: TagTypeCancel.CancelHorror }",
    "{ type: TagTypeExile.ExileSelf }"
@@ -1144,7 +1154,7 @@
   "tags": [
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelf }",
    "{ type: TagTypeAttach.AttachLocation }",
-   "{ type: TagTypeTimingForced.TimingForcedEntersLocation }",
+   "{ type: TagTypeTimingWhen.TimingWhenEnemyEntersLocation }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeEnemyDebuff.EnemyExhaust }",
    "{ type: TagTypeEnemyEngage.EnemyEngageDisengage }",
@@ -1158,7 +1168,7 @@
   "text": "Choose an [[Ally]] asset with printed resource cost X in any player's discard pile. Put that asset into play under your control.",
   "tags": [
    "{ type: TagTypePlayArea.PlayAreaFromInvestigator }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard }",
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard, trait: \"Ally\", cardType: \"asset\" }",
    "{ type: TagTypeTraitSupport.TraitSupportAlly }",
    "{ type: TagTypeRecursion.RecursionAsset }"
   ]
@@ -1192,8 +1202,8 @@
   "tags": [
    "{ type: TagTypePlayArea.PlayAreaToHand }",
    "{ type: TagTypeDeckSearch.DeckSearchYou, range: { type: \"top\", cards: 9 } }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"deck\" }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: \"dynamic\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"deck\", trait: \"Ally\", cardType: \"asset\" }",
+   "{ type: TagTypeCostDiscount.CostDiscount, value: \"dynamic\" }",
    "{ type: TagTypeTraitSupport.TraitSupportAlly }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }"
   ]
@@ -1256,10 +1266,11 @@
   "tags": [
    "{ type: TagTypeSoak.SoakSanity, value: 4 }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAny, value: \"dynamic\" }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeHorror }",
-   "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeHorror }",
+   "{ type: TagTypeTimingWhen.TimingWhenLeavesPlay }",
    "{ type: TagTypeDeckDiscard.DeckDiscardDeck }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card gains the Exceptional keyword.\",\n      text: \"Exceptional.\\nYou get +1 to each of your skills for each horror on Key of Ys.\\n<b>Forced</b> - When any amount of horror would be placed on you: Place 1 of that horror on Key of Ys.\\n<b>Forced</b> - When Key of Ys leaves play: Discard the top 10 cards of your deck.\",\n      tags: [\n        { type: TagTypeSoak.SoakSanity, value: 4 },\n        { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAny, value: \"dynamic\" },\n        { type: TagTypeTimingWhen.TimingWhenTakeHorror },\n        { type: TagTypeTimingWhen.TimingWhenLeavesPlay },\n        { type: TagTypeDeckDiscard.DeckDiscardDeck },\n      ],\n    }"
  },
  {
   "code": "03040",

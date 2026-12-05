@@ -48,9 +48,10 @@
   "name": "Decorated Skull",
   "text": "Uses (0 charges).\n[reaction] After an investigator, [[Ally]] asset, or enemy at your location is defeated: Place 1 resource <i>(from the token bank)</i> on Decorated Skull, as a charge.\n[action] Spend up to 3 charges: Draw that many cards and gain that many resources.",
   "tags": [
+   "{ type: TagTypeTimingWhen.TimingWhenDefeated }",
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 0 }",
    "{ type: TagTypeUsesAccumulate.UsesAccumulate, tokenName: \"charge\" }",
-   "{ type: TagTypeTimingWhen.TimingWhenDefeatEnemy }",
+   "{ type: TagTypeTimingAfter.TimingAfterDefeatEnemy }",
    "{ type: TagTypeCostAction.CostActionSpendCharge }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: \"dynamic\" }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }",
@@ -122,9 +123,9 @@
   "name": "On Your Own",
   "text": "Exceptional. Permanent.\nYour investigator gains: \"<b>Deckbuilding Restrictions:</b> No assets that take up an ally slot.\"\n[reaction] When you play a [survivor] event, exhaust On Your Own: Reduce that event's cost by 2.",
   "tags": [
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, cardType: \"event\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, cardType: \"event\" }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 2 }"
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 2 }"
   ]
  },
  {
@@ -136,7 +137,8 @@
    "{ type: TagTypeTimingAfter.TimingAfterEntersPlay }",
    "{ type: TagTypeDeckSearch.DeckSearchYou, range: { type: \"top\", cards: 12 } }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"attached\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"attached\", trait: \"Item\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"attached\", trait: \"Supply\" }",
    "{ type: TagTypeTraitSupport.TraitSupportSupply }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelf }"
   ]

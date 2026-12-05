@@ -111,6 +111,7 @@ import type {
   TagChaosRevealTokenCurse,
   TagChaosRevealTokenElderSign,
   TagChaosRevealTokenElderThing,
+  TagChaosRevealTokenModifier,
   TagChaosRevealTokenSkull,
   TagChaosRevealTokenSymbol,
   TagChaosRevealTokenTablet,
@@ -316,6 +317,7 @@ import type {
   TagEnemyEngageEvadeMultiple,
   TagEnemyEngageNone,
   TagEnemyEngageNotWithYou,
+  TagEnemyEngageStay,
   TagEnemyEngageTargetEngaged,
   TagEnemyEngageWithAnother,
   TagEnemyEngageWithYou,
@@ -411,6 +413,7 @@ import type {
   TagLocationMoveInvestigatorSelf,
   TagLocationPropertyClueExist,
   TagLocationPropertyClueZero,
+  TagLocationPropertyEnemyExist,
   TagLocationPropertyEnemyZero,
   TagLocationShroudDependent,
   TagLocationShroudReduction,
@@ -594,6 +597,7 @@ import type {
   TagTimingPhaseUpkeepEnds,
   TagTimingPhaseUpkeepReadyCards,
   TagTimingPhaseUpkeepResetActions,
+  TagTimingPlayWindow,
   TagTimingSkillSt1DetermineSkillType,
   TagTimingSkillSt2CommitCards,
   TagTimingSkillSt3RevealChaosToken,
@@ -767,6 +771,7 @@ export type Tag =
   | TagChaosRevealTokenCurse
   | TagChaosRevealTokenElderSign
   | TagChaosRevealTokenElderThing
+  | TagChaosRevealTokenModifier
   | TagChaosRevealTokenSkull
   | TagChaosRevealTokenSymbol
   | TagChaosRevealTokenTablet
@@ -940,6 +945,7 @@ export type Tag =
   | TagEnemyEngageEvadeMultiple
   | TagEnemyEngageNone
   | TagEnemyEngageNotWithYou
+  | TagEnemyEngageStay
   | TagEnemyEngageTargetEngaged
   | TagEnemyEngageWithAnother
   | TagEnemyEngageWithYou
@@ -1019,6 +1025,7 @@ export type Tag =
   | TagLocationMoveInvestigatorSelf
   | TagLocationPropertyClueExist
   | TagLocationPropertyClueZero
+  | TagLocationPropertyEnemyExist
   | TagLocationPropertyEnemyZero
   | TagLocationShroudDependent
   | TagLocationShroudReduction
@@ -1168,6 +1175,7 @@ export type Tag =
   | TagTimingPhaseUpkeepEnds
   | TagTimingPhaseUpkeepReadyCards
   | TagTimingPhaseUpkeepResetActions
+  | TagTimingPlayWindow
   | TagTimingSkillSt1DetermineSkillType
   | TagTimingSkillSt2CommitCards
   | TagTimingSkillSt3RevealChaosToken

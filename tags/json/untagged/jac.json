@@ -48,7 +48,8 @@
    "{ type: TagTypeTestMisc.TestYouPerform }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card now reads \\\"a symbol\\\" instead of the list of indicated symbols.\",\n      text: \"[reaction] After a symbol is revealed during a test you are performing: You get +1 skill value for this test.\",\n      tags: [\n        { type: TagTypeChaosReveal.ChaosRevealTokenSymbol },\n        { type: TagTypeChaosReveal.ChaosRevealTokenSkull },\n        { type: TagTypeChaosReveal.ChaosRevealTokenCultist },\n        { type: TagTypeChaosReveal.ChaosRevealTokenTablet },\n        { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },\n        { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },\n        { type: TagTypeChaosReveal.ChaosRevealTokenElderSign },\n        { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1 },\n        { type: TagTypeTestMisc.TestYouPerform },\n        { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },\n        { type: TagTypeChaosPayoff.ChaosSymbolPayoff },\n      ],\n    }"
  },
  {
   "code": "60406",
@@ -105,7 +106,7 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderSign }",
    "{ type: TagTypeChaosDownside.ChaosDownsideResource, value: 1 }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
-   "{ type: TagTypeTestless.TestlessDamageEvadedEnemy, value: 1 }"
+   "{ type: TagTypeDamage.DamageToEvadedEnemy, value: 1 }"
   ]
  },
  {
@@ -126,8 +127,8 @@
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeChaosPredict.ChaosPredict }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, amount: \"dynamic\" }",
-   "{ type: TagTypeSkillValue.SkillValueFailByExactly, amount: \"dynamic\" }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, value: \"dynamic\" }",
+   "{ type: TagTypeSkillValue.SkillValueFailByExactly, value: \"dynamic\" }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeTimingSkill.TimingSkillSt1DetermineSkillType, timing: TimingQualifier.After }"
   ]
@@ -139,8 +140,8 @@
   "tags": [
    "{ type: TagTypeSoak.SoakHealth, value: 2 }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, trait: \"Spell\" }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 1 }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, trait: \"Spell\" }",
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 1 }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }"
   ]
  },
@@ -175,10 +176,11 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenTablet }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderThing }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenAutoFail }",
-   "{ type: TagTypeTestless.TestlessDamageAttackingEnemy, value: \"dynamic\" }",
+   "{ type: TagTypeDamage.DamageToAttackingEnemy, value: \"dynamic\" }",
    "{ type: TagTypeEnemyValue.EnemyValueDamage }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card now reads \\\"a symbol\\\" instead of the list of indicated symbols.\",\n      text: \"Fast. Play when an enemy attacks an investigator at your location.\\nCancel that attack. Then, reveal a random token from the chaos bag. If it has a symbol, deal the attacking enemy's damage to itself.\",\n      tags: [\n        { type: TagTypeChaosReveal.ChaosRevealTokenSymbol },\n        { type: TagTypeLocationYour.LocationYourInvestigator },\n        { type: TagTypeTimingWhen.TimingWhenEnemyAttacks },\n        { type: TagTypeCancel.CancelAttack },\n        { type: TagTypeChaosReveal.ChaosRevealManual },\n        { type: TagTypeChaosReveal.ChaosRevealTokenSkull },\n        { type: TagTypeChaosReveal.ChaosRevealTokenCultist },\n        { type: TagTypeChaosReveal.ChaosRevealTokenTablet },\n        { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },\n        { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },\n        { type: TagTypeChaosReveal.ChaosRevealTokenElderSign },\n        { type: TagTypeDamage.DamageToAttackingEnemy, value: \"dynamic\" },\n        { type: TagTypeEnemyValue.EnemyValueDamage },\n        { type: TagTypeChaosPayoff.ChaosSymbolPayoff },\n      ],\n    }"
  },
  {
   "code": "60415",
@@ -210,7 +212,8 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenAutoFail }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card now reads \\\"a symbol\\\" instead of the list of indicated symbols.\",\n      text: \"Gain 1 resource. Reveal 3 random tokens from the chaos bag. For each symbol revealed, gain an additional 2 resources.\",\n      tags: [\n        { type: TagTypeChaosReveal.ChaosRevealTokenSymbol },\n        { type: TagTypeGainResource.GainResourceYou, value: 1 },\n        { type: TagTypeChaosReveal.ChaosRevealManual },\n        { type: TagTypeChaosReveal.ChaosRevealTokenSkull },\n        { type: TagTypeChaosReveal.ChaosRevealTokenCultist },\n        { type: TagTypeChaosReveal.ChaosRevealTokenTablet },\n        { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },\n        { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },\n        { type: TagTypeChaosReveal.ChaosRevealTokenElderSign },\n        { type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" },\n        { type: TagTypeChaosPayoff.ChaosSymbolPayoff },\n      ],\n    }"
  },
  {
   "code": "60417",
@@ -225,7 +228,8 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenTablet }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderThing }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenAutoFail }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card now reads \\\"a non-[auto_fail] symbol\\\" instead of \\\"a [skull], [cultist], [tablet], or [elder_thing] chaos token.\\\"\",\n      text: \"Fast. Play when you would reveal a chaos token.\\nReveal 5 chaos tokens instead of 1. Choose one of those tokens with a non-[elder_sign] symbol to resolve, and ignore the rest. (If no such token is revealed, choose any one of those tokens to resolve, and ignore the rest.)\",\n      tags: [\n        { type: TagTypeChaosReveal.ChaosRevealTokenSymbol, except: \"elder-sign\" },\n        { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.Before },\n        { type: TagTypeChaosReveal.ChaosRevealMore },\n        { type: TagTypeChaosEffect.ChaosEffectResolveChoose },\n        { type: TagTypeChaosReveal.ChaosRevealTokenSkull },\n        { type: TagTypeChaosReveal.ChaosRevealTokenCultist },\n        { type: TagTypeChaosReveal.ChaosRevealTokenTablet },\n        { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },\n        { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },\n      ],\n    }"
  },
  {
   "code": "60418",
@@ -247,11 +251,13 @@
   "name": "Prescient",
   "text": "Max 1 committed per skill test.\nAfter you commit Prescient to a skill test, name \"even,\" \"odd,\" or \"symbol.\" After this test ends, if a chaos token of the named type was revealed during this test, you may return a [[Spell]] card from your discard pile to your hand.",
   "tags": [
+   "{ type: TagTypeChaosReveal.ChaosRevealTokenSymbol }",
    "{ type: TagTypeCommit.CommitMax, value: 1 }",
    "{ type: TagTypeChaosPredict.ChaosPredict }",
    "{ type: TagTypeDiscardPile.DiscardPileToHand }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }",
-   "{ type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After }"
+   "{ type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After }",
+   "{ type: TagTypeTimingSkill.TimingSkillSt2CommitCards, timing: TimingQualifier.After }"
   ]
  },
  {
@@ -282,9 +288,9 @@
   "text": "[reaction] When you play a [[Spell]] card, exhaust Robes of Endless Night: Reduce the cost of that card by 1. Playing that card does not provoke attacks of opportunity.",
   "tags": [
    "{ type: TagTypeSoak.SoakHealth, value: 2 }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, trait: \"Spell\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, trait: \"Spell\" }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 1 }",
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 1 }",
    "{ type: TagTypeAoo.AooNoProvoke }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }"
   ]
@@ -303,11 +309,12 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenTablet }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderThing }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenAutoFail }",
-   "{ type: TagTypeTestless.TestlessDamageAttackingEnemy, value: \"dynamic\" }",
+   "{ type: TagTypeDamage.DamageToAttackingEnemy, value: \"dynamic\" }",
    "{ type: TagTypeEnemyValue.EnemyValueDamage }",
    "{ type: TagTypeEnemyValue.EnemyValueHorror }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card now reads \\\"a symbol\\\" instead of the list of indicated symbols.\",\n      text: \"Fast. Play when an enemy attacks an investigator at your location.\\nCancel that attack. Then, reveal a random token from the chaos bag. If it has a symbol, deal damage to the attacking enemy equal to its damage or horror.\",\n      tags: [\n        { type: TagTypeChaosReveal.ChaosRevealTokenSymbol },\n        { type: TagTypeLocationYour.LocationYourInvestigator },\n        { type: TagTypeTimingWhen.TimingWhenEnemyAttacks },\n        { type: TagTypeCancel.CancelAttack },\n        { type: TagTypeChaosReveal.ChaosRevealManual },\n        { type: TagTypeChaosReveal.ChaosRevealTokenSkull },\n        { type: TagTypeChaosReveal.ChaosRevealTokenCultist },\n        { type: TagTypeChaosReveal.ChaosRevealTokenTablet },\n        { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },\n        { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },\n        { type: TagTypeChaosReveal.ChaosRevealTokenElderSign },\n        { type: TagTypeDamage.DamageToAttackingEnemy, value: \"dynamic\" },\n        { type: TagTypeEnemyValue.EnemyValueDamage },\n        { type: TagTypeEnemyValue.EnemyValueHorror },\n        { type: TagTypeChaosPayoff.ChaosSymbolPayoff },\n      ],\n    }"
  },
  {
   "code": "60424",
@@ -318,7 +325,7 @@
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 2 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }"
   ]
  },
@@ -359,7 +366,7 @@
   "text": "Uses (3 charges).\n[action] Spend 1 charge: <b>Evade.</b> This evasion attempt uses [willpower] instead of [agility]. You get +2 [willpower] for this evasion attempt. If you succeed, deal 1 damage to the evaded enemy. If an [elder_sign], \"+1,\" or \"0\" token is revealed during this evasion attempt, lose 1 resource.",
   "tags": [
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderSign }",
-   "{ type: TagTypeTestless.TestlessDamageEvadedEnemy, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEvadedEnemy, value: 1 }",
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 3 }",
    "{ type: TagTypeCostAction.CostActionSpendCharge }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Agility, action: BasicAction.Evade }",
@@ -377,7 +384,7 @@
    "{ type: TagTypeUsesStarting.UsesStartingResource, value: 2 }",
    "{ type: TagTypeUsesReplenish.UsesReplenish, useType: \"resource\", conditional: false }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"either\" }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"either\", value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\" }"
   ]
@@ -436,7 +443,7 @@
   "text": "Uses (3 charges).\n[action] Spend 1 charge: <b>Evade.</b> This evasion attempt uses [willpower] instead of [agility]. You get +3 [willpower] for this evasion attempt. If you succeed, deal 2 damage to the evaded enemy. If an [elder_sign], \"+1,\" or \"0\" token is revealed during this evasion attempt, lose 2 resources.",
   "tags": [
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderSign }",
-   "{ type: TagTypeTestless.TestlessDamageEvadedEnemy, value: 2 }",
+   "{ type: TagTypeDamage.DamageToEvadedEnemy, value: 2 }",
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 3 }",
    "{ type: TagTypeCostAction.CostActionSpendCharge }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Agility, action: BasicAction.Evade }",

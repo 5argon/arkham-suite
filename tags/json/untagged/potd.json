@@ -8,7 +8,7 @@
    "{ type: TagTypeSoak.SoakSanity, value: 2 }",
    "{ type: TagTypeTank.TankRedirectDamageHorror }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
-   "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }",
+   "{ type: TagTypeTimingWhen.TimingWhenDefeated }",
    "{ type: TagTypeDream.DreamRemove, value: 1 }"
   ]
  },
@@ -44,7 +44,7 @@
    "{ type: TagTypeTraitSupport.TraitSupportAlly }",
    "{ type: TagTypeBuffAssetStats.BuffAssetHealth, value: 1 }",
    "{ type: TagTypeBuffAssetStats.BuffAssetSanity, value: 1 }",
-   "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }",
+   "{ type: TagTypeTimingWhen.TimingWhenLeavesPlay }",
    "{ type: TagTypeCostReaction.CostReactionDiscardSelf }",
    "{ type: TagTypeDream.DreamFlipAsset, value: 1 }"
   ]
@@ -56,8 +56,8 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 4 }",
    "{ type: TagTypeTimingAfter.TimingAfterEntersPlay }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessDamageConnectingLocation, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEnemyConnectingLocation, value: 1 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }"
@@ -96,7 +96,7 @@
   "text": "Choose an investigator to search the top 9 cards of their deck for a level 0 non-weakness asset. That investigator plays that asset as if it had dreaming X, where X is that asset's printed resource cost. That investigator shuffles their deck.",
   "tags": [
    "{ type: TagTypeDeckSearch.DeckSearchInvestigator, range: { type: \"top\", cards: 9 } }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"deck\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"deck\", cardType: \"asset\", level: 0 }",
    "{ type: TagTypeDream.DreamPlay }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }"
   ]
@@ -107,7 +107,6 @@
   "text": "Dreaming 2. Fast. Play only during your turn.\nDiscover 1 clue at your location. Then, attach Light of Ilarnek to any revealed location. Limit 1 per location.\nAttached location gets -2 shroud.",
   "tags": [
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
    "{ type: TagTypeAttach.AttachLocation }",
    "{ type: TagTypeLocationShroud.LocationShroudReduction, value: 2 }"
@@ -130,10 +129,11 @@
   "text": "Dreaming 3.\n[action] Spend 1-5 resources and exhaust Dalkura: <b>Parley.</b> Choose a card in your hand with dreaming X, where X is the number of resources spent as part of this ability's cost. Play the chosen card, ignoring all costs.",
   "tags": [
    "{ type: TagTypeSoak.SoakHealth, value: 2 }",
-   "{ type: TagTypeCostAction.CostActionSpendResource }",
+   "{ type: TagTypeCostAction.CostActionSpendResource, value: 5, comparison: \"max\" }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeDream.DreamPlay }",
-   "{ type: TagTypePlayArea.PlayAreaPlayIgnoringCost }"
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, keyword: \"dreaming\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayIgnoringCost, keyword: \"dreaming\" }"
   ]
  },
  {
@@ -157,8 +157,8 @@
   "tags": [
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeTimingSkill.TimingSkillSt1DetermineSkillType, timing: TimingQualifier.When }",
-   "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Fight }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Fight, other: true }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeAuto.AutoEvade }"
   ]
  },
@@ -209,8 +209,8 @@
    "{ type: TagTypeTimingAfter.TimingAfterEntersPlay }",
    "{ type: TagTypeHeal.HealDamageYou, value: 1 }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 1 }",
-   "{ type: TagTypeUsesSupport.UsesSupportCharge, supportType: \"place\" }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeUsesSupport.UsesSupportCharge, supportType: \"place\", replenish: true }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 2 }",
    "{ type: TagTypeDream.DreamFlipAsset, value: 2 }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 }"
@@ -222,9 +222,9 @@
   "text": "Fast. Play when an investigator at your location would take damage and/or horror. Reduce this card's cost by 1 for each dream on 1 dreaming card you control.\nCancel all of that damage and/or horror.",
   "tags": [
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeHorror }",
-   "{ type: TagTypeCostDiscount.CostDiscountSelf, amount: \"dynamic\" }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeHorror }",
+   "{ type: TagTypeCostDiscount.CostDiscountSelf, value: \"dynamic\" }",
    "{ type: TagTypeDream.DreamCondition }",
    "{ type: TagTypeCancel.CancelDamage }",
    "{ type: TagTypeCancel.CancelHorror }"
@@ -238,7 +238,8 @@
    "{ type: TagTypeLimit.LimitInPlay, trait: \"Sigil\", count: 1 }",
    "{ type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnEnds, timing: TimingQualifier.When }",
    "{ type: TagTypeDream.DreamCondition }",
-   "{ type: TagTypeDream.DreamPlay }"
+   "{ type: TagTypeDream.DreamPlay }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, keyword: \"dreaming\" }"
   ]
  },
  {
@@ -297,7 +298,7 @@
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitNoIcons }",
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\", self: true }",
    "{ type: TagTypeDream.DreamFlipAsset, value: 2 }",
    "{ type: TagTypeDiscardPile.DiscardPileToDeck, bottom: true }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 2, action: BasicAction.Investigate }",
@@ -336,7 +337,6 @@
   "tags": [
    "{ type: TagTypeDream.DreamPlay }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
    "{ type: TagTypeDream.DreamRemove, value: 1 }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 1 }"
@@ -349,8 +349,8 @@
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitWildIcon }",
    "{ type: TagTypeDeckSearch.DeckSearchYou, range: { type: \"top\", cards: 9 } }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"deck\" }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 1 }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"deck\", trait: \"Dreamlands\" }",
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 1 }",
    "{ type: TagTypeDream.DreamPlay }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }"
   ]

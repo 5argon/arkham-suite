@@ -4,7 +4,7 @@
   "name": "Marion Tavares",
   "text": "You have 1 fewer hand slots.\n[reaction] After you play an event during your turn: Draw 1 card. Then, you may play a different event. (Limit once per round.)\n[elder_sign] effect: +1. Search the top 3 cards of your deck for an event and draw it. Shuffle your deck.",
   "tags": [
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, cardType: \"event\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, cardType: \"event\" }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeDeckSearch.DeckSearchYou, range: { type: \"top\", cards: 3 } }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
@@ -32,9 +32,8 @@
   "name": "Lucius Galloway",
   "text": "[reaction] After you successfully evade an enemy by 2 or more: Discover 1 clue at your location. (Limit once per round.)\n[elder_sign] effect: +1 for each enemy at your location.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
-   "{ type: TagTypeTimingAfter.TimingAfterEvadeEnemy }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeTimingAfter.TimingAfterSuccessfullyEvadeEnemy }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }"
   ]
  },
@@ -48,7 +47,7 @@
    "{ type: TagTypeUsesReplenish.UsesReplenish, useType: \"inspiration\", conditional: true }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, amount: 0 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, value: 0 }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }"
   ]
  },
@@ -65,7 +64,8 @@
   "tags": [
    "{ type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken, seal: true }",
    "{ type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnEnds, timing: TimingQualifier.AtIf }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\", trait: \"Spell\", cardType: \"event\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\", trait: \"Insight\", cardType: \"event\" }",
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }",
    "{ type: TagTypeTraitSupport.TraitSupportInsight }",
@@ -81,7 +81,8 @@
   "tags": [
    "{ type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken, seal: true }",
    "{ type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnEnds, timing: TimingQualifier.AtIf }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\", trait: \"Spell\", cardType: \"event\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\", trait: \"Insight\", cardType: \"event\" }",
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }",
    "{ type: TagTypeTraitSupport.TraitSupportInsight }",
@@ -158,7 +159,7 @@
    "{ type: TagTypeCancel.CancelEncounterEffect }",
    "{ type: TagTypeCancel.CancelRevelation }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
-   "{ type: TagTypeLocationYour.LocationYourInvestigator }"
+   "{ type: TagTypeLocationYour.LocationYourInvestigator, anyLocation: true }"
   ]
  },
  {
@@ -172,6 +173,7 @@
   "name": "George Barnaby",
   "text": "Your max hand size is equal to the number of facedown cards beneath George Barnaby. (Limit 5 cards.)\nYou may commit facedown cards beneath George Barnaby to skill tests as if they were in your hand.\n[reaction] After you discard a card from your hand: Place it facedown beneath George Barnaby, then draw 1 card. (Limit once per phase.)\n[elder_sign] effect: +1. Draw 1 card.",
   "tags": [
+   "{ type: TagTypeTimingAfter.TimingAfterDiscardFromHand }",
    "{ type: TagTypeCommit.CommitFromNonHand, source: \"attached\" }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeHandSize.HandSizeMaxDecrease, value: \"dynamic\" }"
@@ -197,7 +199,7 @@
   "text": "Uses (3 secrets).\n[reaction] After you play a [[Tactic]] event, spend 1 secret and exhaust The Book of War: When your turn ends, return that event to your hand.",
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingSecret, value: 3 }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, trait: \"Tactic\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, trait: \"Tactic\" }",
    "{ type: TagTypeCostReaction.CostReactionSpendSecret }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeRecursion.RecursionEvent }",
@@ -224,7 +226,7 @@
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
-   "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }",
+   "{ type: TagTypeTimingWhen.TimingWhenLeavesPlay }",
    "{ type: TagTypeActionActivate.ActionActivateIgnoringCost }"
   ]
  },
@@ -233,8 +235,10 @@
   "name": "Primed for Action",
   "text": "Play only as your first action.\nPlay a [[Firearm]] asset from your hand, reducing its cost by 2. Then, you may play an [[Upgrade]] event from your hand, attaching it to that asset if able.",
   "tags": [
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 2 }",
-   "{ type: TagTypeTraitSupport.TraitSupportFirearm }"
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 2 }",
+   "{ type: TagTypeTraitSupport.TraitSupportFirearm }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, trait: \"Firearm\", cardType: \"asset\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, trait: \"Upgrade\", cardType: \"event\" }"
   ]
  },
  {
@@ -266,7 +270,7 @@
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeCostReaction.CostReactionDiscardSelf }",
    "{ type: TagTypeDamage.DamagePlus, value: 1, attack: \"any\" }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }"
   ]
  },
@@ -279,7 +283,7 @@
    "{ type: TagTypeAoo.AooNoProvoke }",
    "{ type: TagTypeTimingAfter.TimingAfterDiscoverClue }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeSoak.SoakHealth, value: 2 }",
    "{ type: TagTypeSoak.SoakSanity, value: 3 }"
@@ -297,7 +301,7 @@
    "{ type: TagTypeCancel.CancelAttack }",
    "{ type: TagTypeReady.ReadyAsset }",
    "{ type: TagTypeChaosTokenPool.ChaosSpendSealed }",
-   "{ type: TagTypeTimingWhen.TimingWhenDefeatEnemy }",
+   "{ type: TagTypeTimingAfter.TimingAfterDefeatEnemy }",
    "{ type: TagTypeChaosSeal.ChaosSealTokenPlus1 }"
   ]
  },
@@ -328,9 +332,9 @@
   "text": "Myriad. Fast. Play only during your turn.\nDeal 1 damage to an enemy at your location.\n[reaction] After you draw Quick Shot during your turn: Play it, reducing its resource cost by 2.",
   "tags": [
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }",
-   "{ type: TagTypeCostDiscount.CostDiscountSelf, amount: 2 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, self: true }",
+   "{ type: TagTypeCostDiscount.CostDiscountSelf, value: 2 }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }"
   ]
  },
@@ -344,7 +348,7 @@
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeTimingAfter.TimingAfterEntersPlay }",
-   "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }",
+   "{ type: TagTypeTimingWhen.TimingWhenLeavesPlay }",
    "{ type: TagTypeActionActivate.ActionActivateIgnoringCost }"
   ]
  },
@@ -355,11 +359,10 @@
   "tags": [
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAgility, value: 1 }",
    "{ type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, amount: 3 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, value: 3 }",
    "{ type: TagTypeUsesAccumulate.UsesAccumulate, tokenName: \"evidence\" }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"card\" }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"card\", value: \"dynamic\" }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
    "{ type: TagTypeLocationShroud.LocationShroudDependent }",
    "{ type: TagTypeSoak.SoakHealth, value: 2 }"
@@ -398,6 +401,7 @@
   "name": "Forensic Kit",
   "text": "Uses (4 supplies).\n[action] Spend 1 supply: <b>Investigate.</b> For this investigation, you may use [agility] instead of [intellect], and you get +1 skill value. If you succeed and there is an exhausted enemy at your location, heal 1 horror.",
   "tags": [
+   "{ type: TagTypeLocationProperty.LocationEnemyExist, exhausted: true }",
    "{ type: TagTypeUsesStarting.UsesStartingSupply, value: 4 }",
    "{ type: TagTypeCostAction.CostActionSpendSupply }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Intellect, action: BasicAction.Investigate }",
@@ -426,15 +430,14 @@
   "name": "Oculus Mortuum",
   "text": "Uses (0 evidence).\n[reaction] After you seal, cancel, or ignore a chaos token, exhaust Oculus Mortuum: Place 1 evidence on it.\n[reaction] When an enemy attacks an investigator at your location, spend 1 evidence and exhaust Oculus Mortuum: Discover 1 clue at your location. If that enemy has the [[Geist]] trait, deal 1 damage to it.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeTimingAfter.TimingAfterSealCancelIgnoreToken, seal: true }",
    "{ type: TagTypeUsesAccumulate.UsesAccumulate, tokenName: \"evidence\" }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeTimingWhen.TimingWhenEnemyAttacks }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
-   "{ type: TagTypeCostReaction.CostReactionSpendResource, source: \"card\" }",
+   "{ type: TagTypeCostReaction.CostReactionSpendResource, source: \"card\", value: 1 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessDamageAttackingEnemy, value: 1 }",
+   "{ type: TagTypeDamage.DamageToAttackingEnemy, value: 1 }",
    "{ type: TagTypeEnemyRestriction.EnemyTraitRestriction, trait: \"Geist\" }",
    "{ type: TagTypeUsesStarting.UsesStartingEvidence, value: 0 }"
   ]
@@ -470,8 +473,8 @@
    "{ type: TagTypeUsesSupport.UsesSupportCharge, supportType: \"place\" }",
    "{ type: TagTypeUsesSupport.UsesSupportSecret, supportType: \"place\" }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, amount: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, amount: 3 }"
+   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, value: 1 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, value: 3 }"
   ]
  },
  {
@@ -527,7 +530,6 @@
   "text": "Fast. Play only during your turn.\nDiscover 1 clue from any revealed location.",
   "tags": [
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverAnyLocation, value: 1 }"
   ]
  },
@@ -554,8 +556,8 @@
    "{ type: TagTypeCancel.CancelChaos }",
    "{ type: TagTypeChaosReveal.ChaosRevealAnotherInstead }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessDamageEvadedEnemy, value: 1 }"
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEvadedEnemy, value: 1 }"
   ]
  },
  {
@@ -563,6 +565,7 @@
   "name": "Dial of Ancients",
   "text": "Researched. Limit 1 per deck. Uses (4 charges).\n[fast] During your turn, exhaust Dial of Ancients and spend 1 charge: <b>Investigate.</b> When revealing chaos tokens for this test, reveal X additional tokens, where X is the number of enemies at your location. Choose 1 of the revealed tokens to resolve and ignore the rest.",
   "tags": [
+   "{ type: TagTypeLocationProperty.LocationEnemyExist }",
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 4 }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeCostFree.CostFreeSpendCharge }",
@@ -579,14 +582,14 @@
   "tags": [
    "{ type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, amount: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, amount: 3 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, value: 1 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, value: 3 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, amount: 2 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, amount: 4 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, value: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, value: 4 }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, amount: 5 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByExactly, value: 5 }",
    "{ type: TagTypeActionAdditional.ActionAdditional, value: 1 }"
   ]
  },
@@ -598,7 +601,7 @@
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 2 }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
-   "{ type: TagTypeCostAction.CostActionSpendResource }",
+   "{ type: TagTypeCostAction.CostActionSpendResource, value: 1 }",
    "{ type: TagTypeUsesReplenish.UsesReplenish, useType: \"ammo\", conditional: true }",
    "{ type: TagTypeReady.ReadySelf }"
   ]
@@ -624,6 +627,7 @@
   "name": "String Along",
   "text": "[reaction] When you attempt to evade an enemy, exhaust String Along: For this evasion attempt, you get +1 skill value and that enemy gains alert. If you succeed, draw 1 card and do not disengage from that enemy.",
   "tags": [
+   "{ type: TagTypeEnemyEngage.EnemyEngageStay }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1, action: BasicAction.Evade }",
    "{ type: TagTypeGainKeyword.GainKeywordAlert }",
@@ -651,8 +655,8 @@
   "text": "Fast. Play when an investigator at your location or a connecting location is dealt damage and/or horror.\nThat investigator may spend up to 3 resources. For each resource spent, that investigator cancels 1 damage or 1 horror just dealt.",
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeHorror }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeHorror }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeLocationConnecting.LocationConnectingInvestigator }",
    "{ type: TagTypeCancel.CancelDamage }",
@@ -665,8 +669,8 @@
   "text": "<b>Evade.</b> Add your [combat] value to your skill value for this evasion attempt. If you succeed by 2 or more, deal that enemy 1 damage. If that enemy is non-[[Elite]], you may move it to a connecting location.",
   "tags": [
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Combat, action: BasicAction.Evade }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
-   "{ type: TagTypeTestless.TestlessDamageEvadedEnemy, value: 1 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
+   "{ type: TagTypeDamage.DamageToEvadedEnemy, value: 1 }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeLocationMove.LocationMoveEnemyDisplace }"
   ]
@@ -683,7 +687,7 @@
    "{ type: TagTypeEnemyMitigation.EnemyMitigationBackToEncounterDeck }",
    "{ type: TagTypeDeckShuffle.DeckShuffleEncounter }",
    "{ type: TagTypeEnemyElite.EnemyEliteReducedEffect }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 2 }"
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 2 }"
   ]
  },
  {
@@ -703,7 +707,7 @@
   "tags": [
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeAttach.AttachLocation }",
-   "{ type: TagTypeTimingForced.TimingForcedEntersLocation }",
+   "{ type: TagTypeTimingWhen.TimingWhenEnemyEntersLocation }",
    "{ type: TagTypePlayArea.PlayAreaToHand }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }",
    "{ type: TagTypeRemote.RemoteMove }",
@@ -715,10 +719,10 @@
   "name": "Mob Connections",
   "text": "Exceptional.\n[action] Spend 2 resources: Draw the card attached to Mob Connections.\n[reaction] When an [[Illicit]] asset you control is discarded from play, exhaust Mob Connections: Attach that asset to this card, facedown. Limit 1 attached asset.",
   "tags": [
-   "{ type: TagTypeCostAction.CostActionSpendResource }",
+   "{ type: TagTypeCostAction.CostActionSpendResource, value: 2 }",
    "{ type: TagTypeRecursion.RecursionAsset }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }",
+   "{ type: TagTypeTimingWhen.TimingWhenLeavesPlay }",
    "{ type: TagTypeTraitSupport.TraitSupportIllicit }",
    "{ type: TagTypeDeckDraw.DeckDrawAttached, value: 1 }"
   ]
@@ -740,9 +744,10 @@
   "name": "\"Watch this!\"",
   "text": "Commit only to a skill test you are performing. As an additional cost to commit \"Watch this!\" to a skill test, spend up to 3 resources.\nIf you succeed by 1 or more, gain twice that many resources.",
   "tags": [
+   "{ type: TagTypeCostOther.CostCommitSpendResource, value: 3, comparison: \"max\" }",
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }",
    "{ type: TagTypeTestMisc.TestYouPerform }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 1 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 1 }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }"
   ]
  },
@@ -767,8 +772,8 @@
   "name": "\"You've had worse...\"",
   "text": "Fast. Play when an investigator at your location or a connecting location is dealt damage and/or horror.\nThat investigator may give you up to 5 resources. For each resource given by this effect, that investigator cancels 1 damage or 1 horror just dealt.",
   "tags": [
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeHorror }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeHorror }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeLocationConnecting.LocationConnectingInvestigator }",
    "{ type: TagTypeGainResource.GainResourceMoveInvestigator }",
@@ -781,6 +786,7 @@
   "name": "Gatling Gun",
   "text": "Uses (12 ammo).\n[action] Spend 1-6 ammo: <b>Fight.</b> You get +X [combat] for this attack. The difficulty for this attack is equal to the combined fight values of all enemies at your location. Instead of its standard damage, this attack deals X damage divided as you choose among enemies at your location. X is the amount of ammo spent as part of this ability's cost.",
   "tags": [
+   "{ type: TagTypeLocationProperty.LocationEnemyExist }",
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 12 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
    "{ type: TagTypeStatsModPump.StatsModPumpUses, useType: \"ammo\", valuePerPump: 1 }",
@@ -802,7 +808,8 @@
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeActionAdditional.ActionTakeImmediate, target: \"investigator\" }",
    "{ type: TagTypeDoom.DoomCheck }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card’s [reaction] ability reads \\\"[reaction] When doom is placed on a card you control: Place 1 resource (from the token pool) on Blood of Thoth, as an offering.\\\"\\nThis card’s [fast] ability reads \\\"[fast] During the investigation phase, except during an action, spend 2 offerings and exhaust Blood of Thoth: Choose an investigator at your location to immediately take an action as if it were their turn.\\\"\",\n      text: \"[reaction] When doom is placed on a card you control: Place 1 resource <i>(from the token pool)</i> on Blood of Thoth, as an offering.\\n[fast] During the investigation phase, except during an action, spend 2 offerings and exhaust Blood of Thoth: Choose an investigator at your location to immediately take an action as if it were their turn.\",\n      tags: [\n        { type: TagTypeUsesAccumulate.UsesAccumulate, tokenName: \"offering\" },\n        { type: TagTypeCostFree.CostFreeSpendOffering },\n        { type: TagTypeCostFree.CostFreeExhaustSelf },\n        { type: TagTypeLocationYour.LocationYourInvestigator },\n        { type: TagTypeActionAdditional.ActionTakeImmediate, target: \"investigator\" },\n        { type: TagTypeDoom.DoomCheck },\n      ],\n    }"
  },
  {
   "code": "11066",
@@ -849,6 +856,7 @@
   "name": "Katarina Sojka",
   "text": "[reaction] When you would reveal a chaos token during a skill test you are performing, exhaust Katarina Sojka: Reveal tokens from the chaos bag until a token with a symbol is revealed. Resolve that token and ignore the rest.",
   "tags": [
+   "{ type: TagTypeChaosReveal.ChaosRevealTokenSymbol }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.Before }",
    "{ type: TagTypeTestMisc.TestYouPerform }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
@@ -883,14 +891,15 @@
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeAttach.AttachInvestigator }",
    "{ type: TagTypeAttach.AttachAsset }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeHorror }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeHorror }",
    "{ type: TagTypeCancel.CancelDamage }",
    "{ type: TagTypeCancel.CancelHorror }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelf }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeLocationYour.LocationYourAlly }"
-  ]
+  ],
+  "taboo": "{ change: \"This card's <b>Forced</b> effect now reads \\\"The first time attached card takes 1 or more damage/horror each round...\\\"\", same: true }"
  },
  {
   "code": "11072",
@@ -903,7 +912,7 @@
    "{ type: TagTypeEnemyValue.EnemyValueHorror }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeEnemyMitigation.EnemyMitigationDefeat }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 3 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 3 }",
    "{ type: TagTypeEnemyElite.EnemyEliteReducedEffect }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true }",
    "{ type: TagTypeTestDifficulty.TestDifficultyIncrease, value: \"dynamic\" }",
@@ -926,7 +935,7 @@
   "text": "Fast.\n[reaction] After Sword Cane enters play: You may deal 1 damage to an enemy engaged with you. Immediately trigger the \"[action]\" ability below without paying its cost.\n[action] Exhaust Sword Cane: <b>Fight/Evade.</b> You may use your [willpower] in place of your [combat] or [agility] for this attack or evasion attempt and you get +1 skill value for this test.",
   "tags": [
    "{ type: TagTypeTimingAfter.TimingAfterEntersPlay }",
-   "{ type: TagTypeTestless.TestlessDamageEngagedEnemy, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEngagedEnemy, value: 1 }",
    "{ type: TagTypeActionActivate.ActionActivateIgnoringCost }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
@@ -943,7 +952,8 @@
    "{ type: TagTypeTraitSupport.TraitSupportSpell }",
    "{ type: TagTypeActionActivate.ActionActivateIgnoringCost }",
    "{ type: TagTypePlayArea.PlayAreaToHand }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card gains \\\"Fast. Play only during your turn.\\\"\\nThis card's [reaction] ability now reads \\\"...Return Spiritual Echo to your hand at the end of your turn.\\\" and gains \\\"(Limit once per round.)\\\"\",\n      text: \"Fast. Play only during your turn. Attach to your location. Limit 1 per location.\\n[reaction] After you activate an [action] or [fast] ability on a [[Spell]] or [[Ritual]] asset: Perform that ability again at attached location as if you were there, ignoring that asset's [action] cost, if any. <i>(You may trigger this ability from any location.)</i> Return Spiritual Echo to your hand at the end of your turn. (Limit once per round.)\",\n      tags: [\n        { type: TagTypeTimingDuring.TimingDuringYourTurn },\n        { type: TagTypeAttach.AttachLocation },\n        { type: TagTypeTraitSupport.TraitSupportSpell },\n        { type: TagTypeActionActivate.ActionActivateIgnoringCost },\n        { type: TagTypePlayArea.PlayAreaToHand },\n      ],\n    }"
  },
  {
   "code": "11076",
@@ -995,7 +1005,7 @@
   "tags": [
    "{ type: TagTypeTimingGame.TimingGameDrawOpeningHands }",
    "{ type: TagTypeDeckSearch.DeckSearchYou, range: \"all\" }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"deck\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"deck\", named: true }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }"
   ]
@@ -1032,6 +1042,7 @@
   "name": "Lawrence Carlisle",
   "text": "You get +1 [intellect].\n[reaction] After you discard 1 or more cards from your hand during your turn, exhaust Lawrence Carlisle: Gain 1 resource.",
   "tags": [
+   "{ type: TagTypeTimingAfter.TimingAfterDiscardFromHand }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1 }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 1 }",
@@ -1057,8 +1068,8 @@
   "text": "Profane Idol can only be played from your discard pile.\n<b>Forced</b> - When Profane Idol is defeated: Shuffle it into your deck instead of discarding it.",
   "tags": [
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
-   "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\", self: true }",
+   "{ type: TagTypeTimingWhen.TimingWhenDefeated }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
    "{ type: TagTypeSoak.SoakSanity, value: 3 }",
    "{ type: TagTypePlayArea.PlayAreaToDeck }"
@@ -1107,6 +1118,7 @@
   "name": "Ample Supplies",
   "text": "Limit 1 per investigator. Uses (2 supplies).\n[reaction] After you discard 1 or more cards from hand, exhaust Ample Supplies: Place 1 supply on this card.\n[fast] Discard Ample Supplies: Move each supply on this card to your resource pool, as resources.",
   "tags": [
+   "{ type: TagTypeTimingAfter.TimingAfterDiscardFromHand }",
    "{ type: TagTypeUsesStarting.UsesStartingSupply, value: 2 }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeUsesSelfPlace.UsesSelfPlace, useType: \"supply\", conditional: true }",
@@ -1122,7 +1134,7 @@
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
    "{ type: TagTypeDiscardPile.DiscardPileToHand }",
    "{ type: TagTypeRecursion.RecursionSelfToHand }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\", self: true }",
    "{ type: TagTypeCondition.ConditionCopies, zone: \"discard\" }"
   ]
  },
@@ -1144,7 +1156,7 @@
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitNoIcons }",
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\", self: true }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeEnemyValue.EnemyValueFightReduction }",
@@ -1196,7 +1208,8 @@
    "{ type: TagTypeHeal.HealHorrorAlly, value: 1 }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeLocationYour.LocationYourAlly }",
-   "{ type: TagTypeCondition.ConditionCopies, zone: \"hand\" }"
+   "{ type: TagTypeCondition.ConditionCopies, zone: \"hand\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, self: true }"
   ]
  },
  {
@@ -1221,7 +1234,7 @@
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeAttach.AttachAsset }",
    "{ type: TagTypeTraitSupport.TraitSupportTome }",
    "{ type: TagTypeSlotIgnore.SlotIgnore, restrictedToTrait: \"Tome\" }",
@@ -1237,7 +1250,8 @@
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeRfg.RfgSelf }",
-   "{ type: TagTypeCancel.CancelRevelation }"
+   "{ type: TagTypeCancel.CancelRevelation }",
+   "{ type: TagTypeTestMisc.TestOnTreachery }"
   ]
  },
  {
@@ -1298,8 +1312,8 @@
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 10 }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 5 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 10 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 5 }",
    "{ type: TagTypeEnemyElite.EnemyEliteReducedEffect }",
    "{ type: TagTypeRfg.RfgSelf }"
   ]
@@ -1311,7 +1325,6 @@
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 2 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
    "{ type: TagTypeHeal.HealDamageYou, value: 1 }",
    "{ type: TagTypeHeal.HealHorrorYou, value: 1 }"
@@ -1325,7 +1338,8 @@
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeCommit.CommitMax, value: 1 }",
    "{ type: TagTypeSkillCommit.SkillCommitGainIcon }",
-   "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 2 }"
+   "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 2 }",
+   "{ type: TagTypeTimingSkill.TimingSkillSt2CommitCards, timing: TimingQualifier.After }"
   ]
  },
  {
@@ -1357,6 +1371,7 @@
   "name": "Dakota Garofalo",
   "text": "[[Detective]], [[Hunter]], [[Wayfarer]] deck only.\nWhile there is a [[Creature]] or [[Monster]] enemy at your location, you get +1 [willpower] and +1 [combat].\n[fast] Exhaust Dakota Garofalo: Choose an enemy at your location or a connecting location. Move to the chosen enemy's location and engage it.",
   "tags": [
+   "{ type: TagTypeLocationProperty.LocationEnemyExist }",
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 }",
@@ -1381,7 +1396,7 @@
    "{ type: TagTypeTraitSupport.TraitSupportTool }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionFail }",
-   "{ type: TagTypeUsesSupport.UsesSupportSupply, supportType: \"place\", conditional: true }",
+   "{ type: TagTypeUsesSupport.UsesSupportSupply, supportType: \"place\", conditional: true, replenish: true }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 1 }"
   ]
  },
@@ -1433,7 +1448,7 @@
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Fight }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: \"dynamic\", ownFight: true }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: \"dynamic\", ownFight: true }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenSkull }",
@@ -1451,7 +1466,8 @@
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeTraitSupport.TraitSupportAlly }",
-   "{ type: TagTypePlayArea.PlayAreaPlayIgnoringCost }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, trait: \"Ally\", cardType: \"asset\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayIgnoringCost, trait: \"Ally\", cardType: \"asset\" }",
    "{ type: TagTypeActionActivate.ActionActivateIgnoringCost }"
   ]
  },
@@ -1482,7 +1498,8 @@
    "{ type: TagTypeSlotIgnore.SlotIgnore, restrictedToTrait: \"Tome\" }",
    "{ type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnEnds, timing: TimingQualifier.AtIf }",
    "{ type: TagTypePlayArea.PlayAreaToDeck }"
-  ]
+  ],
+  "taboo": "{ change: \"This card’s <b>Forced</b> effect now reads \\\"When your turn endsL Place attaced asset on the bottom of your deck unless you spend 1 resource.\\\"\", same: true }"
  },
  {
   "code": "11119",
@@ -1501,13 +1518,14 @@
   "name": "On Their Heels",
   "text": "[[Detective]], [[Hunter]], [[Police]], [[Reporter]] deck only.\nLimit 1 per investigator. Uses (5 leads).\n[reaction] After you enter a location with 1 or more enemies, spend 1 lead and exhaust On Their Heels: Either discover 1 clue at your location or deal 1 damage to an enemy at your location.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
+   "{ type: TagTypeLocationProperty.LocationEnemyExist }",
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }"
-  ]
+  ],
+  "taboo": "{\n      change: \"The first line of this card gains: \\\"If On Their Heels has no leads, discard it.\\\"\",\n      text: \"[[Detective]], [[Hunter]], [[Police]], [[Reporter]] deck only.\\nLimit 1 per investigator. Uses (5 leads). If On Their Heels has no leads, discard it.\\n[reaction] After you enter a location with 1 or more enemies, spend 1 lead and exhaust On Their Heels: Either discover 1 clue at your location or deal 1 damage to an enemy at your location.\",\n      tags: [\n        { type: TagTypeLocationProperty.LocationEnemyExist },\n        { type: TagTypeDeckMisc.DeckRestriction },\n        { type: TagTypeCostReaction.CostReactionExhaustSelf },\n        { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },\n        { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },\n        { type: TagTypeLocationYour.LocationYourEnemy },\n        { type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses },\n      ],\n    }"
  },
  {
   "code": "11121",
@@ -1563,7 +1581,7 @@
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeRfg.RfgSelf }",
-   "{ type: TagTypePlayArea.PlayAreaPlayIgnoringCost }"
+   "{ type: TagTypePlayArea.PlayAreaPlayIgnoringCost, level: 0 }"
   ]
  },
  {

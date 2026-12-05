@@ -22,7 +22,7 @@
     "apply-ops": "node ./script/apply-tag-ops.ts",
     "acceptance": "node ./script/check-acceptance.ts",
     "check-taboo": "node ./script/check-taboo.ts",
-    "release": "yarn build && node ./script/lint-tags.ts && node ./script/check-acceptance.ts && node ./script/release-json.ts && node ./script/check-widget-cards.ts",
+    "release": "yarn build && node ./script/lint-tags.ts && node ./script/check-acceptance.ts && node ./script/check-taboo.ts && node ./script/release-json.ts && node ./script/check-widget-cards.ts",
     "check-release": "node ./script/release-json.ts --check"
   },
   "main": "dist/index.js",

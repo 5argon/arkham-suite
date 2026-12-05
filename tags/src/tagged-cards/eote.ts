@@ -322,6 +322,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeActionLose.ActionLoseAction },
       { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Item", cardType: "asset" },
     ],
+    taboo: { change: "This card's <b>Forced</b> effect now reads: \"<b>Forced</b> – When your first turn of the game begins: One at a time, play up to 5 [[Item]] assets...\"", same: true },
   },
   {
     code: "08020",
@@ -517,6 +518,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSoak.SoakHealth, value: 2 },
       { type: TagTypeDeckLook.DeckLookYou, value: 5, reorder: false },
     ],
+    taboo: { change: "This card's ability gains: \"(Max twice per game.)\"", same: true },
   },
   {
     code: "08033",
@@ -724,6 +726,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeRemote.RemoteMove },
       { type: TagTypeAoo.AooIgnore },
     ],
+    taboo: { change: "This card's constant ability now reads: \"...you get +1 [intellect], +1 [agility], and ignore the first attack of opportunity you take each turn.\"", same: true },
   },
   {
     code: "08046",
@@ -870,6 +873,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypePlayArea.PlayAreaFromInvestigator },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
     ],
+    taboo: { change: "This card gains: \"Max once per round.\"", same: true },
   },
   {
     code: "08056",
@@ -1181,6 +1185,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeExile.ExileSelf },
       { type: TagTypeCostOther.CostDiscardCard },
     ],
+    taboo: { change: "Forbidden.", same: true },
   },
   {
     code: "08077",
@@ -1453,6 +1458,20 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 3 },
       { type: TagTypeDamage.DamagePlus, value: 2 },
     ],
+    taboo: {
+      change: "This card's parenthetical now reads: \"...(If you succeed by 3 or more, you may exhaust Cyclopean Hammer to instead deal +2 damage and move the enemy up to two locations away from you.)\"",
+      text: "[action]: <b>Fight.</b> Add your [willpower] to your skill value for this attack. You deal +1 damage for this attack. If you succeed and the enemy is non-[[Elite]], you may move it one location away from you. (If you succeed by 3 or more, you may exhaust Cyclopean Hammer to instead deal +2 damage and move the enemy up to two locations away from you.)",
+      tags: [
+        { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Fight },
+        { type: TagTypeDamage.DamagePlus, value: 1 },
+        { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
+        { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
+        { type: TagTypeLocationMove.LocationMoveEnemyDisplace },
+        { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 3 },
+        { type: TagTypeDamage.DamagePlus, value: 2 },
+        { type: TagTypeCostAction.CostActionExhaustSelf },
+      ],
+    },
   },
   {
     code: "08094",
@@ -1524,6 +1543,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Evade },
       { type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Investigate },
     ],
+    taboo: { change: "This card should read \"basic actions\" instead of \"actions.\"", same: true },
   },
   {
     code: "08099",
@@ -1563,6 +1583,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Evade },
       { type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Investigate },
     ],
+    taboo: { change: "This card should read \"basic actions\" instead of \"actions.\"", same: true },
   },
   {
     code: "08101",
@@ -1773,6 +1794,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCondition.ConditionResource, comparison: "max", value: 9 },
       { type: TagTypeExile.ExileSelf },
     ],
+    taboo: { change: "The first line of this card gains: \"Campaign Mode only.\"", same: true },
   },
   {
     code: "08114",

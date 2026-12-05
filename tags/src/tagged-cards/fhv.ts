@@ -458,6 +458,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillValue.SkillValueSucceedByDynamic },
       { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Item", cardType: "asset" },
     ],
+    taboo: { change: "This card’s ability reads: \"...If you succeed, play the chosen asset, reducing its cost by the amount you succeeded by.\"", same: true },
   },
   {
     code: "10027",
@@ -516,6 +517,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTraitSupport.TraitSupportWeapon },
       { type: TagTypeActionActivate.ActionActivateIgnoringCost },
     ],
+    taboo: { change: "This card’s ability reads: \"Resolve an [action] ability on a level 0–3 [[Tool]] or [[Weapon]] asset you control, ignoring all costs.\"", same: true },
   },
   {
     code: "10031",
@@ -973,6 +975,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationShroud.LocationShroudDependent },
       { type: TagTypeLocationYour.LocationYourInvestigator, anyLocation: true },
     ],
+    taboo: { change: "This card’s [reaction] ability reads: \"[reaction] When an investigator draws a non-weakness treachery card, if their location's shroud is less than Ravenous Myconid's growth...\"", same: true },
   },
   {
     code: "10060",
@@ -1096,6 +1099,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect", "agility"],
     tags: [
+      { type: TagTypeLocationProperty.LocationEnemyExist },
       { type: TagTypeLimit.LimitInPlay, trait: "Mask", count: 1 },
       { type: TagTypeUsesStarting.UsesStartingOffering, value: 2 },
       { type: TagTypeUsesReplenish.UsesReplenish, useType: "offering", conditional: true },
@@ -1544,6 +1548,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosBag.ChaosBagAddCurse, value: 3, comparison: "max" },
       { type: TagTypeChaosReveal.ChaosRevealTokenCurse },
       { type: TagTypeChaosEffect.ChaosEffectModifier, treatAs: 0 },
+      { type: TagTypeTimingSkill.TimingSkillSt2CommitCards, timing: TimingQualifier.When },
     ],
   },
   {
@@ -1871,6 +1876,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "intellect"],
     tags: [
+      { type: TagTypeEnemyEngage.EnemyEngageStay },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeEnemyDebuff.EnemyExhaust },

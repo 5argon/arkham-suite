@@ -881,7 +881,7 @@
   "tag_commit_benefits_performer": "Commit/Benefits Performer",
   "desc_tag_commit_benefits_performer": "Its benefit goes to the investigator performing the test, so it fully helps whoever you commit it to (e.g. Take Heart).",
   "tag_compound_mobility": "Mobility",
-  "desc_compound_mobility": "Moves you or the performing investigator — repositioning or moving as part of another action (Duke, Pathfinder).",
+  "desc_compound_mobility": "Moves you or another investigator, gives a Move, or connects locations: repositioning, or moving as part of another action (e.g. Pathfinder).",
   "tag_compound_engagement": "Engagement",
   "desc_compound_engagement": "Revolves around enemy engagement — pulling enemies to you, triggering off engaging, or caring about being engaged with exactly one (Taunt, Machete).",
   "tag_compound_cross_deck": "Cross-Deck (Borrow)",
@@ -1317,5 +1317,15 @@
   "tag_timing_after_discard_from_hand": "Timing/After Discard From Hand",
   "desc_tag_timing_after_discard_from_hand": "A payoff after you discard cards from your hand (e.g. Lawrence Carlisle).",
   "tag_chaos_reveal_token_symbol": "Chaos/Reveal Token Symbol",
-  "desc_tag_chaos_reveal_token_symbol": "Cares about any token with a symbol, which bless, curse and frost tokens are too (e.g. Eldritch Whispers)."
+  "desc_tag_chaos_reveal_token_symbol": "Cares about any token with a symbol, which bless, curse and frost tokens are too (e.g. Eldritch Whispers).",
+  "tag_enemy_engage_stay": "Enemy/Engage Stay",
+  "desc_tag_enemy_engage_stay": "An enemy stays engaged with you where it would disengage (e.g. String Along).",
+  "tag_location_enemy_exist": "Location/Enemy Exist",
+  "desc_tag_location_enemy_exist": "Better with an enemy at your location: needs one there, or grows with how many (e.g. Scene of the Crime).",
+  "tag_compound_clue_consequence": "Clue Consequence",
+  "desc_compound_clue_consequence": "Clues discovered as the result of a skill test, which a reaction after discovering clues answers (e.g. Interrogate).",
+  "tag_chaos_reveal_token_modifier": "Chaos/Reveal Token Modifier",
+  "desc_tag_chaos_reveal_token_modifier": "Cares about a revealed token by whether its modifier is negative, which a curse token is and a bless token is not (e.g. Nautical Prowess).",
+  "tag_timing_play_window": "Timing/Play Window",
+  "desc_tag_timing_play_window": "Played only when, after or if something happens, read off the card's \"Play when…\" (e.g. Ward of Protection). Not \"Play only during your turn\"."
 }

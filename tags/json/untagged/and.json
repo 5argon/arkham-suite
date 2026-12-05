@@ -4,7 +4,7 @@
   "name": "André Patel",
   "text": "[reaction] After you succeed at a skill test by 2 or more during your turn: You may take an additional action this turn. (Limit once per round.)\n[elder_sign] effect: +2. Gain 1 resource.",
   "tags": [
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeActionAdditional.ActionAdditional, value: 1 }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 1 }"
   ]
@@ -57,6 +57,7 @@
   "name": "Center Stage",
   "text": "Limit 1 per investigator. Uses (3 renown). If there is no renown on Center Stage, discard it.\n[fast] During a skill test, spend 1 renown and exhaust Center Stage: You get +1 skill value for each action you have spent this round <i>(including this one, if this is triggered during one of your actions)</i>.",
   "tags": [
+   "{ type: TagTypeCondition.ConditionActions, span: \"round\" }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: \"dynamic\" }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses }"
@@ -67,6 +68,7 @@
   "name": "Fame",
   "text": "Uses (4 renown). If there is no renown on Fame, discard it.\n[action] If there is an enemy at your location, spend 1 renown: <b>Parley.</b> Gain 2 resources.",
   "tags": [
+   "{ type: TagTypeLocationProperty.LocationEnemyExist }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 2 }"
@@ -101,7 +103,7 @@
   "name": "Lockpicks",
   "text": "[action] Exhaust Lockpicks: <b>Investigate</b> ([intellect]). Add your [agility] to your [intellect] for this test. If you do not succeed by at least 2, discard Lockpicks.",
   "tags": [
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Investigate }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelf }"
@@ -123,7 +125,7 @@
   "text": "[action]: <b>Fight</b> ([combat]). Add your [agility] to your [combat] for this attack. If this attack succeeds by 2 or more against a non-[[Elite]] enemy, you may exhaust Polished Cane to automatically evade that enemy.",
   "tags": [
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Fight }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeAuto.AutoEvade }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }"
@@ -149,7 +151,6 @@
    "{ type: TagTypeEnemyEngage.EnemyEngageDisengage }",
    "{ type: TagTypeGainKeyword.GainKeywordAloof }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeEnemyValue.EnemyValueRemainingHealth }",
    "{ type: TagTypeDuration.DurationUntilEndRound }"
   ]
@@ -160,7 +161,7 @@
   "text": "<b>Evade</b> ([agility]). You get +2 [agility] for this evasion. If you succeed by 2 or more and the evaded enemy is non-[[Elite]], that enemy does not ready during the next upkeep phase.",
   "tags": [
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: 2, action: BasicAction.Evade }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeEnemyDebuff.EnemyDoesNotReady }"
   ]
@@ -180,11 +181,10 @@
   "name": "Right Under Their Noses",
   "text": "Fast. Play after you successfully evade an enemy.\nDiscover 1 clue at your location (if you succeeded by 2 or more, you may discover 1 clue at a connecting location, instead).",
   "tags": [
-   "{ type: TagTypeTimingAfter.TimingAfterEvadeEnemy }",
+   "{ type: TagTypeTimingAfter.TimingAfterSuccessfullyEvadeEnemy }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
-   "{ type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }"
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
+   "{ type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 1 }"
   ]
  },
  {
@@ -213,8 +213,9 @@
   "name": "\"Watch this!\"",
   "text": "Commit only to a skill test you are performing. As an additional cost to commit \"Watch this!\" spend up to 3 resources.\nIf you succeed by 1 or more, gain twice that many resources.",
   "tags": [
+   "{ type: TagTypeCostOther.CostCommitSpendResource, value: 3, comparison: \"max\" }",
    "{ type: TagTypeTestMisc.TestYouPerform }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 1 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 1 }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }"
   ]
  },
@@ -223,7 +224,7 @@
   "name": "Lockpicks",
   "text": "Uses (3 supplies). If there are no supplies on Lockpicks, discard it.\n[action] Exhaust Lockpicks: <b>Investigate</b> ([intellect]). Add your [agility] to your [intellect] for this test. If you do not succeed by at least 2, remove 1 supply from Lockpicks.",
   "tags": [
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeUsesStarting.UsesStartingSupply, value: 3 }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
@@ -315,7 +316,7 @@
   "text": "Starting. <i>(You may begin the game with 1 copy of a starting card in your opening hand.)</i>\n[fast] Spend 1 resource: You get +1 [intellect] for this skill test (+2 [intellect] instead if this is an evasion or parley).\n[fast] Spend 1 resource: You get +1 [agility] for this skill test (+2 [agility] instead if this is an evasion or parley).",
   "tags": [
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\" }",
    "{ type: TagTypeActionSupport.ActionSupportParley }"
@@ -328,7 +329,7 @@
   "tags": [
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeSkillValueSource.SkillValueFromResource, per: 4 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 2 }",
    "{ type: TagTypeReady.ReadySelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: \"dynamic\" }"
   ]
@@ -338,10 +339,9 @@
   "name": "Right Under Their Noses",
   "text": "Fast. Play after you successfully evade an enemy.\nDiscover 1 clue at your location (if you succeeded by 2 or more, you may discover 1 clue at a connecting location, as well).",
   "tags": [
-   "{ type: TagTypeTimingAfter.TimingAfterEvadeEnemy }",
+   "{ type: TagTypeTimingAfter.TimingAfterSuccessfullyEvadeEnemy }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 1 }"
   ]
  },

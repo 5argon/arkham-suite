@@ -4,7 +4,6 @@
   "name": "Carolyn Fern",
   "text": "[reaction] After you heal 1 or more horror from an investigator or [[Ally]] asset: Discover 1 clue at your location. (Limit once per round.)\n[elder_sign] effect: +1. Heal 1 horror from an investigator at your location.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeTimingAfter.TimingAfterHealHorror }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
    "{ type: TagTypeHeal.HealHorrorInvestigator, value: 1 }",
@@ -214,7 +213,7 @@
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
-   "{ type: TagTypeUsesSupport.UsesSupportSecret, supportType: \"place\" }",
+   "{ type: TagTypeUsesSupport.UsesSupportSecret, supportType: \"place\", replenish: true }",
    "{ type: TagTypeTraitSupport.TraitSupportTome }"
   ]
  },
@@ -287,7 +286,7 @@
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 2 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }"
   ]
  },
@@ -296,7 +295,7 @@
   "name": "Autopsy Report",
   "text": "[reaction] After an enemy at your location is defeated, exhaust Autopsy Report: <b>Investigate</b> ([intellect]). You get +X [intellect] for this investigation, where X is the defeated enemy's printed health (to a maximum of +5).",
   "tags": [
-   "{ type: TagTypeTimingWhen.TimingWhenDefeatEnemy }",
+   "{ type: TagTypeTimingAfter.TimingAfterDefeatEnemy }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\", action: BasicAction.Investigate }",
@@ -308,7 +307,7 @@
   "name": "Sharp Rhetoric",
   "text": "Starting. <i>(You may begin the game with 1 copy of a starting card in your opening hand.)</i>\n[fast] Spend 1 resource: You get +1 [intellect] for this skill test (+2 [intellect] instead if this is an investigation or parley).\n[fast] Spend 1 resource: You get +1 [willpower] for this skill test (+2 [willpower] instead if this is an investigation or parley).",
   "tags": [
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: \"dynamic\" }",
@@ -373,6 +372,7 @@
   "name": "Commune with the Cosmos",
   "text": "When you play Commune with the Cosmos, you may take up to 3 horror.\n<b>Investigate</b> ([intellect]). You get +2 [intellect] for this investigation. If you succeed, discover X additional clues at your location, where X is the amount of horror on you (to a maximum of 4 additional clues).",
   "tags": [
+   "{ type: TagTypeCondition.ConditionHorrorOnYou }",
    "{ type: TagTypeCostOther.CostHorrorSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 2, action: BasicAction.Investigate }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",

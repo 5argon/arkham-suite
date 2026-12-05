@@ -278,6 +278,13 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingGame.TimingGameDrawOpeningHands },
     ],
+    taboo: {
+      change: "This card's forced ability is moved to its reverse side, and it should now read: \"<b>Additional Setup</b>: After you draw your opening hand, choose a role ([survivor], [guardian], [seeker], [rogue], [mystic], or Neutral).\"\nThis card's front side additionally gains: \"[action]: Switch roles. Does not provoke attacks of opportunity.\"",
+      text: "You can only play, commit, or trigger abilities on Neutral cards or cards of your role.\n[free]: Switch your role. (Limit once per round.)\n[action]: Switch roles. Does not provoke attacks of opportunity.\n[elder_sign] effect: +2. You may switch roles.",
+      tags: [
+        { type: TagTypeAoo.AooNoProvoke },
+      ],
+    },
   },
   {
     code: "03018",
@@ -856,6 +863,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypePlayArea.PlayAreaToHand },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
     ],
+    taboo: { change: "This card's ability now reads: \"Put a level 0-3 [[Item]] asset into play from your hand.\"", same: true },
   },
   {
     code: "03030",
@@ -1088,6 +1096,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostOther.CostAddDoomSelf, value: 1 },
       { type: TagTypeGainResource.GainResourceYou, value: "dynamic" },
     ],
+    taboo: { change: "This card's [fast] ability now reads: \"...Gain 1 resource for each doom on David Renfield (to a maximum of 3 resources).\"", same: true },
   },
   {
     code: "03269",
@@ -1669,6 +1678,17 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingWhen.TimingWhenLeavesPlay },
       { type: TagTypeDeckDiscard.DeckDiscardDeck },
     ],
+    taboo: {
+      change: "This card gains the Exceptional keyword.",
+      text: "Exceptional.\nYou get +1 to each of your skills for each horror on Key of Ys.\n<b>Forced</b> - When any amount of horror would be placed on you: Place 1 of that horror on Key of Ys.\n<b>Forced</b> - When Key of Ys leaves play: Discard the top 10 cards of your deck.",
+      tags: [
+        { type: TagTypeSoak.SoakSanity, value: 4 },
+        { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAny, value: "dynamic" },
+        { type: TagTypeTimingWhen.TimingWhenTakeHorror },
+        { type: TagTypeTimingWhen.TimingWhenLeavesPlay },
+        { type: TagTypeDeckDiscard.DeckDiscardDeck },
+      ],
+    },
   },
   {
     code: "03040",

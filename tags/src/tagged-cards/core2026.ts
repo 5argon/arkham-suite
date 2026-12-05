@@ -1,4 +1,5 @@
 import {
+  TagTypeLocationProperty,
   TagTypeActionAdditional,
   TagTypeActionSupport,
   TagTypeAoo,
@@ -388,6 +389,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "combat"],
     tags: [
+      { type: TagTypeLocationProperty.LocationEnemyExist },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeLocationYour.LocationYourEnemy },

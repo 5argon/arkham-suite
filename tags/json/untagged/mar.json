@@ -4,7 +4,7 @@
   "name": "Marie Lambeau",
   "text": "[reaction] After damage is placed on Marie Lambeau: Draw 2 cards and discard 1 of them. (Limit once per phase.)\n[elder_sign] effect: +0. If you succeed, heal 1 damage.",
   "tags": [
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 2 }",
    "{ type: TagTypeDeckDiscard.DeckDiscardCardChoose }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
@@ -19,7 +19,7 @@
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeCostFree.CostFreeDamageSelf }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
-   "{ type: TagTypeUsesSupport.UsesSupportCharge, supportType: \"place\" }",
+   "{ type: TagTypeUsesSupport.UsesSupportCharge, supportType: \"place\", replenish: true }",
    "{ type: TagTypeSoak.SoakHealth, value: 3 }"
   ]
  },
@@ -78,6 +78,8 @@
   "name": "Sacrificial Doll",
   "text": "While you have 3 or fewer remaining health, Sacrificial Doll does not take up a hand slot.\n[reaction] After you reveal a non-[auto_fail] chaos token during a skill test, take 1 damage and exhaust Sacrificial Doll: Cancel that token and reveal tokens from the chaos bag until a symbol token is revealed. Resolve that token and ignore the rest.",
   "tags": [
+   "{ type: TagTypeChaosReveal.ChaosRevealTokenSymbol }",
+   "{ type: TagTypeCondition.ConditionHealth, comparison: \"max\", value: 3 }",
    "{ type: TagTypeSlotIgnore.SlotIgnore, slot: \"hand\" }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
    "{ type: TagTypeTestMisc.TestYouPerform }",
@@ -158,8 +160,10 @@
    "{ type: TagTypeSkillCommit.SkillCommitNoIcons }",
    "{ type: TagTypeCostOther.CostDamageSelf }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 3 }",
-   "{ type: TagTypeAoo.AooNoProvoke }"
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 3 }",
+   "{ type: TagTypeAoo.AooNoProvoke }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, trait: \"Spell\", cardType: \"asset\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, trait: \"Ritual\", cardType: \"asset\" }"
   ]
  },
  {
@@ -180,7 +184,8 @@
   "text": "Fast. Play only during your turn.\nChoose a [[Spell]] or [[Charm]] asset in your hand and put it into play under your control. When the round ends, shuffle that asset into your deck if it is still in play.",
   "tags": [
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }",
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand, trait: \"Spell\", cardType: \"asset\" }",
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand, trait: \"Charm\", cardType: \"asset\" }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }",
    "{ type: TagTypeTraitSupport.TraitSupportCharm }",
    "{ type: TagTypePlayArea.PlayAreaToDeck }",
@@ -237,7 +242,7 @@
   "name": "Ceremonial Robes",
   "text": "Reduce the cost of the first [[Spell]] or [[Ritual]] card you play each round by 1.",
   "tags": [
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 1 }",
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 1 }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }"
   ]
  },
@@ -246,6 +251,7 @@
   "name": "Eldritch Whispers",
   "text": "Max 1 committed per skill test.\nIf a symbol token is revealed during this test, place up to 2 charges or 2 secrets among assets you control.",
   "tags": [
+   "{ type: TagTypeChaosReveal.ChaosRevealTokenSymbol }",
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }",
    "{ type: TagTypeCommit.CommitMax, value: 1 }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenSkull }",
@@ -279,7 +285,7 @@
   "tags": [
    "{ type: TagTypeTimingWhen.TimingWhenEnemyAttacks }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: \"dynamic\" }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: \"dynamic\" }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeTank.TankRedirectDamageHorror }"
   ]
@@ -306,7 +312,7 @@
   "text": "[action]: <b>Fight</b> ([combat]). Add your [willpower] to your [combat] for this attack.\n[reaction] After you play a [[Spell]] event, take 1 damage and exhaust Ritual Dagger: Shuffle that event into your deck instead of discarding it.",
   "tags": [
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Fight }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, trait: \"Spell\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, trait: \"Spell\" }",
    "{ type: TagTypeCostReaction.CostReactionDamageSelf }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
@@ -319,7 +325,7 @@
   "name": "Spiritual Intuition",
   "text": "Starting. <i>(You may begin the game with 1 copy of a starting card in your opening hand.)</i>\n[fast] Spend 1 resource: You get +1 [willpower] for this skill test (+2 [willpower] instead if this test is on a [[Spell]] or [[Ritual]] card).\n[fast] Spend 1 resource: You get +1 [combat] for this skill test (+2 [combat] instead if this test is on a [[Spell]] or [[Ritual]] card).",
   "tags": [
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\" }",
@@ -334,7 +340,7 @@
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }",
    "{ type: TagTypeCommit.CommitMax, value: 1 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }"
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 }"
   ]
  },
  {
@@ -351,8 +357,8 @@
   "text": "You get +1 [willpower].\n[reaction] After you take damage and/or horror, exhaust Jim Culver: Draw 1 card and gain 1 resource.",
   "tags": [
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeHorror }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeHorror }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 1 }",
@@ -415,7 +421,7 @@
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: 3, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 1, ownFight: true }",
+   "{ type: TagTypeDamage.DamageToEachEnemy, value: 1, ownFight: true }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeBuffCannot.CannotAttackYou }",
    "{ type: TagTypeDuration.DurationUntilEndRound }"

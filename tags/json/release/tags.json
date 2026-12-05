@@ -623,6 +623,11 @@
    "group": "chaos",
    "description": "Has an effect keyed to an elder thing token being revealed, as a bonus or a penalty (e.g. Dread Curse of Azathoth)."
   },
+  "chaos-reveal-token-modifier": {
+   "name": "Chaos/Reveal Token Modifier",
+   "group": "chaos",
+   "description": "Cares about a revealed token by whether its modifier is negative, which a curse token is and a bless token is not (e.g. Nautical Prowess)."
+  },
   "chaos-reveal-token-skull": {
    "name": "Chaos/Reveal Token Skull",
    "group": "chaos",
@@ -1408,6 +1413,11 @@
    "group": "enemy",
    "description": "The effect targets, or gets a bonus against, an enemy that is not engaged with you (e.g. Springfield M1903)."
   },
+  "enemy-engage-stay": {
+   "name": "Enemy/Engage Stay",
+   "group": "enemy",
+   "description": "An enemy stays engaged with you where it would disengage (e.g. String Along)."
+  },
   "enemy-engage-target-engaged": {
    "name": "Enemy/Engage Target Engaged",
    "group": "enemy",
@@ -1722,6 +1732,11 @@
    "name": "Location/Create Connection",
    "group": "location",
    "description": "Creates a connection between locations that aren't normally connected, letting investigators move between them (e.g. Open Gate)."
+  },
+  "location-enemy-exist": {
+   "name": "Location/Enemy Exist",
+   "group": "location",
+   "description": "Better with an enemy at your location: needs one there, or grows with how many (e.g. Scene of the Crime)."
   },
   "location-enemy-zero": {
    "name": "Location/Enemy Zero",
@@ -2377,6 +2392,11 @@
    "name": "Timing/Phase Upkeep Ends",
    "group": "timing",
    "description": "Triggers at the end of the upkeep phase, which is also the end of the round (e.g. Hired Muscle)."
+  },
+  "timing-play-window": {
+   "name": "Timing/Play Window",
+   "group": "timing",
+   "description": "Played only when, after or if something happens, read off the card's \"Play when…\" (e.g. Ward of Protection). Not \"Play only during your turn\"."
   },
   "timing-skill-st1-determine-skill-type": {
    "name": "Timing/Skill Test Step 1 Determine Skill Type",
@@ -3230,6 +3250,27 @@
     },
     {
      "tag": "chaos-downside-discard"
+    }
+   ]
+  },
+  "c-clue-consequence": {
+   "name": "Clue Consequence",
+   "description": "Clues discovered as the result of a skill test, which a reaction after discovering clues answers (e.g. Interrogate).",
+   "members": [
+    {
+     "tag": "clue-discover-your-location"
+    },
+    {
+     "tag": "clue-discover-connecting-location"
+    },
+    {
+     "tag": "clue-discover-any-location"
+    },
+    {
+     "tag": "clue-additional-this-location"
+    },
+    {
+     "tag": "clue-additional-other-location"
     }
    ]
   },
@@ -4126,7 +4167,7 @@
   },
   "c-mobility": {
    "name": "Mobility",
-   "description": "Moves you or the performing investigator — repositioning or moving as part of another action (Duke, Pathfinder).",
+   "description": "Moves you or another investigator, gives a Move, or connects locations: repositioning, or moving as part of another action (e.g. Pathfinder).",
    "members": [
     {
      "tag": "location-move-investigator-self"

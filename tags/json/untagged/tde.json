@@ -7,7 +7,7 @@
    "{ type: TagTypeTank.TankMoveDamageHorror, scope: \"self\" }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
-   "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }",
+   "{ type: TagTypeTimingWhen.TimingWhenDefeated }",
    "{ type: TagTypePlayArea.PlayAreaToDeck }"
   ]
  },
@@ -23,7 +23,8 @@
    "{ type: TagTypeCommit.CommitFromNonHand, source: \"deck-top\" }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
    "{ type: TagTypeCommit.CommitFetch, source: \"own-deck\" }"
-  ]
+  ],
+  "taboo": "{ change: \"This investigator now reads: \\\"Deck Size: 50\\\" and \\\"Deckbuilding Requirements (do not count towards deck size): 3 copies of Occult Evidence...\\\"\", same: true }"
  },
  {
   "code": "06003",
@@ -82,7 +83,6 @@
    "{ type: TagTypeDeckSearch.DeckSearchReaction }",
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }"
   ]
@@ -99,7 +99,7 @@
   "text": "Permanent. Tony Morgan deck only. Uses (6 bounties).\n[reaction]: After an enemy enters play: Move 1-3 bounties from Bounty Contracts to that enemy, to a maximum of that enemy's health.\n<b>Forced</b> - After you defeat an enemy with 1 or more bounties on it: Move its bounties to your resource pool, as resources.",
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
-   "{ type: TagTypeTimingWhen.TimingWhenDefeatEnemy }",
+   "{ type: TagTypeTimingAfter.TimingAfterDefeatEnemy }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }"
   ]
  },
@@ -110,7 +110,8 @@
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 }",
-   "{ type: TagTypePlayArea.PlayAreaPlayIgnoringCost }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, self: true }",
+   "{ type: TagTypePlayArea.PlayAreaPlayIgnoringCost, self: true }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\", action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
@@ -215,10 +216,9 @@
    "{ type: TagTypeRemote.RemoteMove }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }",
    "{ type: TagTypeClueDiscover.ClueDiscoverAnyLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
-   "{ type: TagTypeAuto.AutoEvade }",
-   "{ type: TagTypeTestless.TestlessEvade }"
-  ]
+   "{ type: TagTypeAuto.AutoEvade }"
+  ],
+  "taboo": "{\n      change: \"This card's constant ability now reads: \\\"If this card has no charges, remove it from the game.\\\"\",\n      text: \"Bonded (Segment of Onyx). Uses (3 charges). If this card has no charges, remove it from the game.\\n[fast] Exhaust Pendant of the Queen and spend 1 charge: Choose a revealed location and select one - move to that location, discover 1 clue at that location, or automatically evade an enemy at that location.\",\n      tags: [\n        { type: TagTypeBonded.BondedCard },\n        { type: TagTypeUsesStarting.UsesStartingCharge, value: 3 },\n        { type: TagTypeRfg.RfgSelf },\n        { type: TagTypeCostFree.CostFreeExhaustSelf },\n        { type: TagTypeCostFree.CostFreeSpendCharge },\n        { type: TagTypeRemote.RemoteMove },\n        { type: TagTypeLocationMove.LocationMoveInvestigatorSelf },\n        { type: TagTypeClueDiscover.ClueDiscoverAnyLocation, value: 1 },\n        { type: TagTypeAuto.AutoEvade },\n      ],\n    }"
  },
  {
   "code": "06023",
@@ -237,7 +237,7 @@
   "tags": [
    "{ type: TagTypeBonded.BondedFetch }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, cardType: \"event\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, cardType: \"event\" }",
    "{ type: TagTypeCommit.CommitFromNonHand, source: \"attached\" }"
   ]
  },
@@ -252,7 +252,8 @@
   "name": "Easy Mark",
   "text": "Myriad.\nGain 2 resources and draw 1 card.\n[reaction] After you play Easy Mark: Play another Easy Mark from your hand, at no cost.",
   "tags": [
-   "{ type: TagTypePlayArea.PlayAreaPlayIgnoringCost }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, self: true }",
+   "{ type: TagTypePlayArea.PlayAreaPlayIgnoringCost, self: true }",
    "{ type: TagTypeCondition.ConditionCopies, zone: \"hand\" }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 2 }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }"
@@ -314,7 +315,7 @@
    "{ type: TagTypeStatsModSetBase.StatsModSetBase, value: 5 }",
    "{ type: TagTypeAuto.AutoSuccess }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard }"
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard, named: true }"
   ]
  },
  {
@@ -329,7 +330,7 @@
    "{ type: TagTypeStatsModSetBase.StatsModSetBase, value: 5 }",
    "{ type: TagTypeAuto.AutoSuccess }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard }"
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard, named: true }"
   ]
  },
  {
@@ -343,7 +344,7 @@
    "{ type: TagTypeStatsModSetBase.StatsModSetBase, value: 5, action: BasicAction.Investigate }",
    "{ type: TagTypeAuto.AutoSuccess }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard }",
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard, named: true }",
    "{ type: TagTypeTimingAfter.TimingAfterEntersPlay }"
   ]
  },
@@ -414,7 +415,7 @@
   "text": "[action]: Search your bonded cards for Essence of the Dream and add it to your hand.\n[reaction] After you succeed by 3 or more during a skill test to which Essence of the Dream is committed: Record in your Campaign Log that \"you have interpreted the dreams.\"",
   "tags": [
    "{ type: TagTypeBonded.BondedFetch }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 3 }"
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 3 }"
   ]
  },
  {
@@ -490,7 +491,7 @@
   "tags": [
    "{ type: TagTypeTank.TankRedirectDamageHorror }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
-   "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }",
+   "{ type: TagTypeTimingWhen.TimingWhenDefeated }",
    "{ type: TagTypeDeckSearch.DeckSearchDiscard, range: \"all\" }",
    "{ type: TagTypeDeckSearch.DeckSearchInvestigator, range: { type: \"top\", cards: 9 } }",
    "{ type: TagTypeDiscardPile.DiscardPileToHand }",
@@ -568,7 +569,7 @@
    "{ type: TagTypeControl.ControlYourCard }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeTraitSupport.TraitSupportFirearm }",
-   "{ type: TagTypeUsesSupport.UsesSupportAmmo, supportType: \"place\" }"
+   "{ type: TagTypeUsesSupport.UsesSupportAmmo, supportType: \"place\", replenish: true }"
   ]
  },
  {
@@ -579,8 +580,8 @@
    "{ type: TagTypeUsesStarting.UsesStartingResource, value: 9 }",
    "{ type: TagTypeTimingSkill.TimingSkillSt1DetermineSkillType, timing: TimingQualifier.When }",
    "{ type: TagTypeTestMisc.TestYouPerform }",
-   "{ type: TagTypeCostReaction.CostReactionSpendResource, source: \"card\" }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: \"dynamic\" }",
+   "{ type: TagTypeCostReaction.CostReactionSpendResource, source: \"card\", value: 3, comparison: \"max\" }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: \"dynamic\" }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }",
    "{ type: TagTypeSoak.SoakSanity, value: 2 }"
   ]
@@ -625,7 +626,7 @@
    "{ type: TagTypeCommit.CommitDuringBasicAction, action: BasicAction.Fight }",
    "{ type: TagTypeCommit.CommitMax, value: 1 }",
    "{ type: TagTypeSkillCommit.SkillCommitGainIcon }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeDamage.DamagePlus, value: 2, attack: \"any\" }"
   ]
  },
@@ -647,7 +648,8 @@
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
    "{ type: TagTypeDamage.DamagePlus, value: 2 }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card's [action] ability now reads: \\\"[action] Spend 1 ammo: <b>Fight.</b> You get +2 [combat] for this attack. If a chaos token with a non-negative modifier is revealed during this attack, this attack deals +2 damage.\\\"\",\n      text: \"Uses (5 ammo).\\n[action] Spend 1 ammo: <b>Fight.</b> You get +2 [combat] for this attack. If a chaos token with a non-negative modifier is revealed during this attack, this attack deals +2 damage.\",\n      tags: [\n        { type: TagTypeUsesStarting.UsesStartingAmmo, value: 5 },\n        { type: TagTypeCostAction.CostActionSpendAmmo },\n        { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight },\n        { type: TagTypeChaosPayoff.ChaosSymbolPayoff },\n        { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },\n        { type: TagTypeDamage.DamagePlus, value: 2 },\n        { type: TagTypeChaosReveal.ChaosRevealTokenModifier, modifier: \"non-negative\" },\n      ],\n    }"
  },
  {
   "code": "06196",
@@ -681,10 +683,9 @@
   "name": "Extensive Research",
   "text": "Reduce the cost to play Extensive Research by 1 for each other card in your hand.\nDiscover 2 clues at your location.",
   "tags": [
-   "{ type: TagTypeCostDiscount.CostDiscountSelf, amount: \"dynamic\" }",
+   "{ type: TagTypeCostDiscount.CostDiscountSelf, value: \"dynamic\" }",
    "{ type: TagTypeHandSize.HandSizeDependent, comparison: \"min\" }",
-   "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 2 }"
+   "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 }"
   ]
  },
  {
@@ -697,7 +698,8 @@
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 3 }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 3 }",
    "{ type: TagTypeChaosEffect.ChaosEffectDoNotReveal }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card's ability gains: \\\"Remove each committed copy of Three Aces from the game.\\\"\",\n      text: \"Myriad.\\nIf you commit 3 copies of Three Aces to a skill test, that test automatically succeeds <i>(do not reveal chaos tokens from the chaos bag)</i>. Then draw 3 cards and gain 3 resources (max once per test). Remove each committed copy of Three Aces from the game.\",\n      tags: [\n        { type: TagTypeCondition.ConditionCopies, zone: \"committed\" },\n        { type: TagTypeAuto.AutoSuccess },\n        { type: TagTypeDeckDraw.DeckDrawYou, value: 3 },\n        { type: TagTypeGainResource.GainResourceYou, value: 3 },\n        { type: TagTypeChaosEffect.ChaosEffectDoNotReveal },\n        { type: TagTypeRfg.RfgSelf },\n      ],\n    }"
  },
  {
   "code": "06200",
@@ -740,10 +742,11 @@
   "name": "Moonstone",
   "text": "You get +1 [willpower] and +1 [agility].\nYou cannot play or commit Moonstone from your hand.\n[reaction] After you discard Moonstone from your hand: Play it <i>(paying its cost)</i>.",
   "tags": [
+   "{ type: TagTypeTimingAfter.TimingAfterDiscardFromHand, self: true }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAgility, value: 1 }",
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }"
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\", self: true }"
   ]
  },
  {
@@ -754,7 +757,7 @@
    "{ type: TagTypeCommit.CommitDuringBasicAction, action: BasicAction.Investigate }",
    "{ type: TagTypeCommit.CommitMax, value: 1 }",
    "{ type: TagTypeSkillCommit.SkillCommitGainIcon }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 }"
   ]
  },
@@ -783,7 +786,7 @@
    "{ type: TagTypeEnemyEngage.EnemyEngageEffect }",
    "{ type: TagTypeEnemyEngage.EnemyEngageWithYou }",
    "{ type: TagTypeTank.TankRedirectAttack }",
-   "{ type: TagTypeTestless.TestlessDamageAttackingEnemy, value: 1 }"
+   "{ type: TagTypeDamage.DamageToAttackingEnemy, value: 1 }"
   ]
  },
  {
@@ -850,7 +853,8 @@
   "tags": [
    "{ type: TagTypeCommit.CommitFetch, source: \"own-deck\" }",
    "{ type: TagTypeCommit.CommitFromNonHand, source: \"deck-top\" }",
-   "{ type: TagTypeDeckShuffle.DeckShufflePlayer }"
+   "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
+   "{ type: TagTypeTimingSkill.TimingSkillSt2CommitCards, timing: TimingQualifier.After }"
   ]
  },
  {
@@ -859,7 +863,7 @@
   "text": "Myriad. Limit 1 Empower Self <i>(Stamina)</i> per deck.\nUp to 3 Empower Self cards take up a single arcane slot.\nAnytime a card effect requires you to use [willpower] instead of [combat], you may ignore that aspect of the effect.\n[fast] Exhaust Empower Self: You get +2 [combat] for this test.",
   "tags": [
    "{ type: TagTypeSlotShare.SlotShare, copies: 3 }",
-   "{ type: TagTypeCancel.CancelUseInstead, stat: SkillType.Combat, ignore: true }",
+   "{ type: TagTypeIgnore.IgnoreUseInstead, stat: SkillType.Combat }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2 }"
   ]
@@ -870,7 +874,7 @@
   "text": "Myriad. Limit 1 Empower Self <i>(Alacrity)</i> per deck.\nUp to 3 Empower Self cards take up a single arcane slot.\nAnytime a card effect requires you to use [willpower] instead of [agility], you may ignore that aspect of the effect.\n[fast] Exhaust Empower Self: You get +2 [agility] for this test.",
   "tags": [
    "{ type: TagTypeSlotShare.SlotShare, copies: 3 }",
-   "{ type: TagTypeCancel.CancelUseInstead, stat: SkillType.Agility, ignore: true }",
+   "{ type: TagTypeIgnore.IgnoreUseInstead, stat: SkillType.Agility }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: 2 }"
   ]
@@ -881,7 +885,7 @@
   "text": "Myriad. Limit 1 Empower Self <i>(Acuity)</i> per deck.\nUp to 3 Empower Self cards take up a single arcane slot.\nAnytime a card effect requires you to use [willpower] instead of [intellect], you may ignore that aspect of the effect.\n[fast] Exhaust Empower Self: You get +2 [intellect] for this test.",
   "tags": [
    "{ type: TagTypeSlotShare.SlotShare, copies: 3 }",
-   "{ type: TagTypeCancel.CancelUseInstead, stat: SkillType.Intellect, ignore: true }",
+   "{ type: TagTypeIgnore.IgnoreUseInstead, stat: SkillType.Intellect }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 2 }"
   ]
@@ -906,7 +910,7 @@
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
    "{ type: TagTypeDiscardPile.DiscardPileToHand }",
    "{ type: TagTypeRecursion.RecursionSelfToHand }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\", self: true }",
    "{ type: TagTypeCondition.ConditionCopies, zone: \"discard\" }"
   ]
  },
@@ -918,9 +922,8 @@
    "{ type: TagTypeCommit.CommitDuringBasicAction, action: BasicAction.Evade }",
    "{ type: TagTypeCommit.CommitMax, value: 1 }",
    "{ type: TagTypeSkillCommit.SkillCommitGainIcon }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeAuto.AutoEvade }",
-   "{ type: TagTypeTestless.TestlessEvade }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeEnemyEngage.EnemyEngageEvadeMultiple }"
   ]
@@ -931,7 +934,7 @@
   "text": "Limit 1 per deck. Uses (0 charges).\n[reaction] After you defeat an enemy: Place 1 charge on Empty Vessel.\n[fast] If there are at least 3 charges on Empty Vessel: Search your bonded cards for Wish Eater and swap it with Empty Vessel, moving all charges from Empty Vessel to Wish Eater.",
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 0 }",
-   "{ type: TagTypeTimingWhen.TimingWhenDefeatEnemy }",
+   "{ type: TagTypeTimingAfter.TimingAfterDefeatEnemy }",
    "{ type: TagTypeUsesSelfPlace.UsesSelfPlace, useType: \"charge\", conditional: true }",
    "{ type: TagTypeBonded.BondedFetch }",
    "{ type: TagTypeUsesAccumulate.UsesAccumulate, tokenName: \"charge\" }"
@@ -979,7 +982,7 @@
    "{ type: TagTypeDeckDraw.DeckDrawInvestigator, value: 1 }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
    "{ type: TagTypeCostAction.CostActionSpendSecret }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 2 }"
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 2 }"
   ]
  },
  {
@@ -1001,10 +1004,10 @@
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAgility, value: 1 }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: \"dynamic\", comparison: \"max\" }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 2 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 2 }",
    "{ type: TagTypeEnemyRestriction.EnemyTargetExhausted }",
    "{ type: TagTypeEnemyValue.EnemyValueEvade }",
    "{ type: TagTypeSoak.SoakHealth, value: 3 }",
@@ -1053,8 +1056,6 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenTablet }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderThing }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderSign }",
-   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreEffect, replaced: true }",
-   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreModifier, replaced: true }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }",
    "{ type: TagTypeHeal.HealDamageSelf, value: \"dynamic\" }",
    "{ type: TagTypeHeal.HealHorrorSelf, value: \"dynamic\" }",
@@ -1096,7 +1097,8 @@
   "tags": [
    "{ type: TagTypeVictory.VictoryDisplayAddEncounter }",
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }",
-   "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }"
+   "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
+   "{ type: TagTypeTestMisc.TestOnTreachery }"
   ]
  },
  {
@@ -1104,7 +1106,7 @@
   "name": "Joey \"The Rat\" Vigil",
   "text": "[fast] Spend 1 resource: Choose an [[Item]] asset from your hand and play it (paying its cost).\n[fast] Discard an [[Item]] asset from play: Gain 2 resources.",
   "tags": [
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeTraitSupport.TraitSupportItem }",
    "{ type: TagTypeCostOther.CostDiscardCard }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 2 }",
@@ -1146,8 +1148,8 @@
   "name": "Shining Trapezohedron",
   "text": "[reaction] When you would pay the cost of a [[Spell]] card, exhaust Shining Trapezohedron: Instead, test [willpower] (X), where X is the card's resource cost. If you succeed, its resource cost is considered paid. If you fail, cancel the playing of that card without paying any of its costs (<i>including its action cost</i>). For the remainder of the round, you cannot play copies of that card.",
   "tags": [
-   "{ type: TagTypePlayArea.PlayAreaPlayIgnoringCost }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, trait: \"Spell\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayIgnoringCost, trait: \"Spell\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, trait: \"Spell\" }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: \"dynamic\" }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
@@ -1180,11 +1182,11 @@
   "text": "[reaction] After you successfully investigate by 2 or more, exhaust Scavenging: Choose an [[Item]] card in your discard pile and either add it to your hand or play it <i>(paying its cost)</i>.",
   "tags": [
    "{ type: TagTypeTimingAfter.TimingAfterSuccessfullyInvestigate }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeTraitSupport.TraitSupportItem }",
    "{ type: TagTypeDiscardPile.DiscardPileToHand }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\", trait: \"Item\" }",
    "{ type: TagTypeRecursion.RecursionAsset }"
   ]
  }

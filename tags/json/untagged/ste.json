@@ -54,7 +54,7 @@
    "{ type: TagTypeUsesStarting.UsesStartingSecret, value: 4 }",
    "{ type: TagTypeTimingAfter.TimingAfterFailSkillTest }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
-   "{ type: TagTypeSkillValue.SkillValueFailByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueFailByOrMore, value: 2 }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeCostReaction.CostReactionSpendSecret }",
    "{ type: TagTypeHeal.HealHorrorInvestigator, value: 1 }"
@@ -90,7 +90,6 @@
   "name": "Mysterious Raven",
   "text": "[fast] Discard Mysterious Raven and take 1 horror: Discover 1 clue at your location.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeCostFree.CostFreeDiscardSelf }",
    "{ type: TagTypeCostFree.CostFreeHorrorSelf }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }"
@@ -116,7 +115,7 @@
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\" }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }"
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }"
   ]
  },
  {
@@ -149,7 +148,7 @@
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
    "{ type: TagTypeTimingAfter.TimingAfterFailSkillTest }",
-   "{ type: TagTypeSkillValue.SkillValueFailByOrLess, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueFailByOrLess, value: 2 }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeEnemyMitigation.EnemyMitigationBackToEncounterDeck }",
    "{ type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After }"
@@ -184,10 +183,9 @@
   "text": "Fast. Play after you fail a skill test by 2 or less while investigating.\nDiscover 2 clues in your location.",
   "tags": [
    "{ type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After }",
-   "{ type: TagTypeTestless.TestlessClue, value: 2 }",
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
    "{ type: TagTypeTimingAfter.TimingAfterFailSkillTest }",
-   "{ type: TagTypeSkillValue.SkillValueFailByOrLess, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueFailByOrLess, value: 2 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 }"
   ]
  },
@@ -200,7 +198,7 @@
    "{ type: TagTypeEnemyEngage.EnemyEngageTargetEngaged }",
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
    "{ type: TagTypeTimingAfter.TimingAfterFailSkillTest }",
-   "{ type: TagTypeSkillValue.SkillValueFailByOrLess, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueFailByOrLess, value: 2 }",
    "{ type: TagTypeDamage.DamageRedirectOwnAttack }",
    "{ type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After }"
   ]
@@ -223,7 +221,7 @@
   "text": "<b>Forced</b> - When Cherished Keepsake is defeated by horror: Exile it.",
   "tags": [
    "{ type: TagTypeSoak.SoakSanity, value: 4 }",
-   "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }",
+   "{ type: TagTypeTimingWhen.TimingWhenDefeated }",
    "{ type: TagTypeExile.ExileSelf }"
   ]
  },
@@ -233,7 +231,7 @@
   "text": "<b>Forced</b> - When Leather Coat is defeated by damage: Exile it.",
   "tags": [
    "{ type: TagTypeSoak.SoakHealth, value: 4 }",
-   "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }",
+   "{ type: TagTypeTimingWhen.TimingWhenDefeated }",
    "{ type: TagTypeExile.ExileSelf }"
   ]
  },
@@ -270,9 +268,8 @@
   "text": "Fast. Play after you fail a skill test by 3 or less while investigating.\nDiscover 2 total clues from among your location and connecting locations.",
   "tags": [
    "{ type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After }",
-   "{ type: TagTypeTestless.TestlessClue, value: 2 }",
    "{ type: TagTypeTimingAfter.TimingAfterFailSkillTest }",
-   "{ type: TagTypeSkillValue.SkillValueFailByOrLess, amount: 3 }",
+   "{ type: TagTypeSkillValue.SkillValueFailByOrLess, value: 3 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 2 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 }"
   ]
@@ -284,7 +281,7 @@
   "tags": [
    "{ type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After }",
    "{ type: TagTypeTimingAfter.TimingAfterFailSkillTest }",
-   "{ type: TagTypeSkillValue.SkillValueFailByOrLess, amount: 3 }",
+   "{ type: TagTypeSkillValue.SkillValueFailByOrLess, value: 3 }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeEnemyMitigation.EnemyMitigationBackToEncounterDeck }"
   ]
@@ -334,7 +331,7 @@
   "name": "Chainsaw",
   "text": "Uses (3 supplies).\n[action] Spend 1 supply: <b>Fight.</b> You get +2 [combat] and deal +2 damage for this attack. If this attack fails, either place 1 supply on Chainsaw or deal 1 damage to the attacked enemy.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1, ownFight: true }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1, ownFight: true }",
    "{ type: TagTypeUsesStarting.UsesStartingSupply, value: 3 }",
    "{ type: TagTypeCostAction.CostActionSpendSupply }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",

@@ -61,8 +61,7 @@
   "name": "Disc of Itzamna",
   "text": "[reaction] When a non-[[Elite]] enemy spawns at your location, discard Disc of Itzamna: Automatically evade that enemy or deal it 2 damage.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 2 }",
-   "{ type: TagTypeTestless.TestlessEvade }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 2 }",
    "{ type: TagTypeTimingWhen.TimingWhenEnemySpawnsYourLocation }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeCostReaction.CostReactionDiscardSelf }",
@@ -121,7 +120,7 @@
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
    "{ type: TagTypeHandSize.HandSizeDependent, comparison: \"min\" }",
    "{ type: TagTypeCondition.ConditionHandSize, comparison: \"min\", value: 5 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }"
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }"
   ]
  },
  {
@@ -164,7 +163,7 @@
   "name": "Cryptic Writings",
   "text": "Gain 2 resources.\n[reaction] After you draw Cryptic Writings during your turn: Play it.",
   "tags": [
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, self: true }",
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 2 }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }"
@@ -175,11 +174,10 @@
   "name": "Extensive Research",
   "text": "Reduce the cost to play Extensive Research by 1 for each other card in your hand.\nDiscover 2 clues at your location.",
   "tags": [
-   "{ type: TagTypeCostDiscount.CostDiscountSelf, amount: \"dynamic\" }",
+   "{ type: TagTypeCostDiscount.CostDiscountSelf, value: \"dynamic\" }",
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
    "{ type: TagTypeHandSize.HandSizeDependent, comparison: \"min\" }",
-   "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 2 }"
+   "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 }"
   ]
  },
  {
@@ -220,7 +218,8 @@
    "{ type: TagTypeTimingAfter.TimingAfterEntersPlay }",
    "{ type: TagTypePlayArea.PlayAreaToHand }",
    "{ type: TagTypeTraitSupport.TraitSupportTome }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 2 }"
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 2 }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, trait: \"Tome\", cardType: \"asset\" }"
   ]
  },
  {
@@ -266,7 +265,7 @@
   "name": "Cryptic Writings",
   "text": "Gain 3 resources (4 resources instead if you have 10 or more other cards in hand).\n[reaction] After you draw Cryptic Writings during your turn: Play it.",
   "tags": [
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, self: true }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 3 }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 4 }",
    "{ type: TagTypeCondition.ConditionHandSize, comparison: \"min\", value: 10 }",
@@ -316,7 +315,7 @@
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 2 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }"
   ]
  },
@@ -337,7 +336,6 @@
   "name": "Forbidden Tome",
   "text": "Researched.\n[action] [action] [action] [action] Exhaust Forbidden Tome: You may move to a connecting location. Discover 1 clue at your location. Reduce this ability's cost by 1 action for every 4 cards in your hand (to a minimum of [action]).",
   "tags": [
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeCostAction.CostActionMultiple }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }",
@@ -354,7 +352,8 @@
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeCondition.ConditionHandSize, comparison: \"min\", value: 8 }",
-   "{ type: TagTypeGainKeyword.GainKeywordFastOther }"
+   "{ type: TagTypeGainKeyword.GainKeywordFastOther }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, cardType: \"event\" }"
   ]
  },
  {
@@ -363,8 +362,8 @@
   "text": "Permanent. Limit 1 per deck.\nYou have 2 additional ally slots, which can only be used to hold [[Miskatonic]] assets.\n<b>Forced</b> - When you take damage or horror: No more than 1 of that damage/horror can be assigned to a [[Miskatonic]] asset.",
   "tags": [
    "{ type: TagTypeSlotAdditional.SlotAdditionalAlly, restrictedToTrait: \"Miskatonic\" }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeHorror }"
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage, penalty: true }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeHorror, penalty: true }"
   ]
  },
  {
@@ -372,15 +371,15 @@
   "name": "The Necronomicon",
   "text": "Uses (6 secrets). Limit 1 per deck.\n[free] Spend 1 secret: You get +2 skill value for this skill test.\n[free] Spend 2 secrets: Draw 2 cards.\n[free] Spend 3 secrets: Discover 1 clue at any location.\n[free] Spend 4 secrets: Deal 3 damage to an enemy engaged with you.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeEnemyEngage.EnemyEngageTargetEngaged }",
-   "{ type: TagTypeTestless.TestlessDamageEngagedEnemy, value: 3 }",
+   "{ type: TagTypeDamage.DamageToEngagedEnemy, value: 3 }",
    "{ type: TagTypeUsesStarting.UsesStartingSecret, value: 6 }",
    "{ type: TagTypeCostFree.CostFreeSpendSecret }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: \"dynamic\" }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 2 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverAnyLocation, value: 1 }",
    "{ type: TagTypeStatsModPump.StatsModPumpUses, useType: \"secret\", valuePerPump: 2 }"
-  ]
+  ],
+  "taboo": "{ change: \"Forbidden.\", same: true }"
  }
 ]

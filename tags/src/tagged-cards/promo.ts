@@ -1,4 +1,5 @@
 import {
+  TagTypeChaosReveal,
   TagTypeActionAdditional,
   TagTypeCampaign,
   TagTypeClueDiscover,
@@ -144,6 +145,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["willpower", "intellect", "wild"],
     tags: [
+      { type: TagTypeChaosReveal.ChaosRevealTokenModifier, modifier: "negative" },
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeSkillCommit.SkillCommitGainIcon },

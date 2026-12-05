@@ -113,6 +113,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
       { type: TagTypeCommit.CommitFetch, source: "own-deck" },
     ],
+    taboo: { change: "This investigator now reads: \"Deck Size: 50\" and \"Deckbuilding Requirements (do not count towards deck size): 3 copies of Occult Evidence...\"", same: true },
   },
   {
     code: "06003",
@@ -353,6 +354,21 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeClueDiscover.ClueDiscoverAnyLocation, value: 1 },
       { type: TagTypeAuto.AutoEvade },
     ],
+    taboo: {
+      change: "This card's constant ability now reads: \"If this card has no charges, remove it from the game.\"",
+      text: "Bonded (Segment of Onyx). Uses (3 charges). If this card has no charges, remove it from the game.\n[fast] Exhaust Pendant of the Queen and spend 1 charge: Choose a revealed location and select one - move to that location, discover 1 clue at that location, or automatically evade an enemy at that location.",
+      tags: [
+        { type: TagTypeBonded.BondedCard },
+        { type: TagTypeUsesStarting.UsesStartingCharge, value: 3 },
+        { type: TagTypeRfg.RfgSelf },
+        { type: TagTypeCostFree.CostFreeExhaustSelf },
+        { type: TagTypeCostFree.CostFreeSpendCharge },
+        { type: TagTypeRemote.RemoteMove },
+        { type: TagTypeLocationMove.LocationMoveInvestigatorSelf },
+        { type: TagTypeClueDiscover.ClueDiscoverAnyLocation, value: 1 },
+        { type: TagTypeAuto.AutoEvade },
+      ],
+    },
   },
   {
     code: "06023",
@@ -895,6 +911,19 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
       { type: TagTypeDamage.DamagePlus, value: 2 },
     ],
+    taboo: {
+      change: "This card's [action] ability now reads: \"[action] Spend 1 ammo: <b>Fight.</b> You get +2 [combat] for this attack. If a chaos token with a non-negative modifier is revealed during this attack, this attack deals +2 damage.\"",
+      text: "Uses (5 ammo).\n[action] Spend 1 ammo: <b>Fight.</b> You get +2 [combat] for this attack. If a chaos token with a non-negative modifier is revealed during this attack, this attack deals +2 damage.",
+      tags: [
+        { type: TagTypeUsesStarting.UsesStartingAmmo, value: 5 },
+        { type: TagTypeCostAction.CostActionSpendAmmo },
+        { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight },
+        { type: TagTypeChaosPayoff.ChaosSymbolPayoff },
+        { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
+        { type: TagTypeDamage.DamagePlus, value: 2 },
+        { type: TagTypeChaosReveal.ChaosRevealTokenModifier, modifier: "non-negative" },
+      ],
+    },
   },
   {
     code: "06196",
@@ -956,6 +985,18 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeGainResource.GainResourceYou, value: 3 },
       { type: TagTypeChaosEffect.ChaosEffectDoNotReveal },
     ],
+    taboo: {
+      change: "This card's ability gains: \"Remove each committed copy of Three Aces from the game.\"",
+      text: "Myriad.\nIf you commit 3 copies of Three Aces to a skill test, that test automatically succeeds <i>(do not reveal chaos tokens from the chaos bag)</i>. Then draw 3 cards and gain 3 resources (max once per test). Remove each committed copy of Three Aces from the game.",
+      tags: [
+        { type: TagTypeCondition.ConditionCopies, zone: "committed" },
+        { type: TagTypeAuto.AutoSuccess },
+        { type: TagTypeDeckDraw.DeckDrawYou, value: 3 },
+        { type: TagTypeGainResource.GainResourceYou, value: 3 },
+        { type: TagTypeChaosEffect.ChaosEffectDoNotReveal },
+        { type: TagTypeRfg.RfgSelf },
+      ],
+    },
   },
   {
     code: "06200",
@@ -1149,6 +1190,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCommit.CommitFetch, source: "own-deck" },
       { type: TagTypeCommit.CommitFromNonHand, source: "deck-top" },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
+      { type: TagTypeTimingSkill.TimingSkillSt2CommitCards, timing: TimingQualifier.After },
     ],
   },
   {

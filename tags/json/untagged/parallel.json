@@ -20,7 +20,7 @@
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeSlotAdditional.SlotAdditionalHand, restrictedToTrait: \"Tome\" }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, trait: \"Tome\", cardType: \"asset\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, trait: \"Tome\", cardType: \"asset\" }",
    "{ type: TagTypeGainKeyword.GainKeywordFastOther }",
    "{ type: TagTypeTraitSupport.TraitSupportTome }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }"
@@ -37,7 +37,7 @@
   "name": "\"Skids\" O'Toole",
   "text": "[fast] Spend up to 3 resources: Test a base skill value of 3 against a difficulty equal to the amount of resources just spent. If you succeed, gain twice the number of spent resources. Only [agility] and [wild] skill icons may be committed to this test. (Limit once per round.)\n[elder_sign] effect: +1. Choose a level 2 or less card in your discard pile. Add the chosen card to your hand.",
   "tags": [
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 3, comparison: \"max\" }",
    "{ type: TagTypeStatsModSetBase.StatsModSetBase, value: 3 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }",
@@ -70,7 +70,7 @@
   "text": "As an additional cost to play a [[Spell]] event, you may take 1 damage. If you do, reduce the cost to play that event by 2, and you may shuffle that event back into your deck instead of discarding it.\n[elder_sign] effect: +1. You may heal 1 damage.",
   "tags": [
    "{ type: TagTypeCostOther.CostDamageSelf }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 2 }",
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 2 }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }",
    "{ type: TagTypePlayArea.PlayAreaToDeck }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
@@ -87,7 +87,7 @@
    "{ type: TagTypeSoak.SoakSanity, value: 3 }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, trait: \"Spell\" }"
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, trait: \"Spell\" }"
   ]
  },
  {
@@ -120,8 +120,8 @@
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, trait: \"Insight\", cardType: \"event\" }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, trait: \"Tactic\", cardType: \"event\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, trait: \"Insight\", cardType: \"event\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, trait: \"Tactic\", cardType: \"event\" }",
    "{ type: TagTypeGainKeyword.GainKeywordFastOther }",
    "{ type: TagTypeTraitSupport.TraitSupportInsight }",
    "{ type: TagTypeTraitSupport.TraitSupportTactic }"
@@ -184,13 +184,13 @@
   "name": "Wendy Adams",
   "text": "Add Tidal Memento to your deck.\n[reaction] After you successfully evade a non-[[Elite]] enemy: Seal either 1 [bless] or [curse] token from the chaos bag, or any [bless] or [curse] tokens revealed from the chaos bag during this test, on that enemy.\n[elder_sign] effect: +2. Search the chaos bag for up to 2 [bless] and/or [curse] tokens and reveal them, ignoring their effects.",
   "tags": [
-   "{ type: TagTypeTimingAfter.TimingAfterEvadeEnemy }",
+   "{ type: TagTypeTimingAfter.TimingAfterSuccessfullyEvadeEnemy }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeChaosSeal.ChaosSealTokenBless }",
    "{ type: TagTypeChaosSeal.ChaosSealTokenCurse }",
    "{ type: TagTypeChaosSeal.ChaosSealRevealed }",
-   "{ type: TagTypeChaosBag.ChaosBagRemoveBless, value: 2 }",
-   "{ type: TagTypeChaosBag.ChaosBagRemoveCurse, value: 2 }",
+   "{ type: TagTypeChaosBag.ChaosBagRemoveBless, value: 2, comparison: \"max\" }",
+   "{ type: TagTypeChaosBag.ChaosBagRemoveCurse, value: 2, comparison: \"max\" }",
    "{ type: TagTypeChaosReveal.ChaosRevealMore }"
   ]
  },
@@ -205,7 +205,7 @@
    "{ type: TagTypeChaosReveal.ChaosRevealSealedInstead }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.Before }",
    "{ type: TagTypeTestMisc.TestYouPerform }",
-   "{ type: TagTypeDoom.DoomPreventAdvance }"
+   "{ type: TagTypeCancel.CancelDoom, target: \"enemy\" }"
   ]
  },
  {
@@ -214,9 +214,9 @@
   "text": "Wendy Adams deck only. Advanced.\nYou may play any event in your discard pile as if it were in your hand.\n<b>Forced</b> - After you play an event or discard an event from play: Place it on the bottom of your deck instead of in your discard pile.",
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\", cardType: \"event\" }",
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, cardType: \"event\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, cardType: \"event\" }",
    "{ type: TagTypePlayArea.PlayAreaToDeck }",
    "{ type: TagTypeDiscardPile.DiscardPileToDeck, bottom: true }"
   ]
@@ -234,7 +234,7 @@
   "tags": [
    "{ type: TagTypeTimingGame.TimingGameBegins }",
    "{ type: TagTypePlayArea.PlayAreaToHand }",
-   "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }"
+   "{ type: TagTypeTimingWhen.TimingWhenLeavesPlay }"
   ]
  },
  {
@@ -250,8 +250,7 @@
    "{ type: TagTypeLocationMove.LocationMoveEnemyDisplace }",
    "{ type: TagTypeLocationProperty.LocationEnemyZero }",
    "{ type: TagTypeHeal.HealHorrorYou, value: 1 }",
-   "{ type: TagTypeGainResource.GainResourceYou, value: 1 }",
-   "{ type: TagTypeTestless.TestlessMoveEnemy }"
+   "{ type: TagTypeGainResource.GainResourceYou, value: 1 }"
   ]
  },
  {
@@ -269,7 +268,7 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenCurse }",
    "{ type: TagTypeTestMisc.TestYouPerform }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
-   "{ type: TagTypeUsesSupport.UsesSupportCharge, supportType: \"place\", conditional: true }",
+   "{ type: TagTypeUsesSupport.UsesSupportCharge, supportType: \"place\", conditional: true, replenish: true }",
    "{ type: TagTypeControl.ControlYourCard }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderSign }",
    "{ type: TagTypeChaosEffect.ChaosEffectTreatTokenAs, to: \"skull\" }",
@@ -337,8 +336,8 @@
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeTimingAfter.TimingAfterEngageEnemy }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeCostReaction.CostReactionSpendResource }",
-   "{ type: TagTypeTestless.TestlessDamageEngagedEnemy, value: 1 }",
+   "{ type: TagTypeCostReaction.CostReactionSpendResource, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEngagedEnemy, value: 1 }",
    "{ type: TagTypeChaosBag.ChaosBagRemoveBless, value: 2 }",
    "{ type: TagTypeEnemyEngage.EnemyEngageEffect }",
    "{ type: TagTypeEnemyEngage.EnemyEngageWithYou }",
@@ -360,8 +359,9 @@
    "{ type: TagTypeDeckSearch.DeckSearchYou, range: { type: \"top\", cards: \"dynamic\" } }",
    "{ type: TagTypeTraitSupport.TraitSupportCharm }",
    "{ type: TagTypeTraitSupport.TraitSupportRelic }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"deck\" }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: \"dynamic\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"deck\", trait: \"Charm\", cardType: \"asset\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"deck\", trait: \"Relic\", cardType: \"asset\" }",
+   "{ type: TagTypeCostDiscount.CostDiscount, value: \"dynamic\" }",
    "{ type: TagTypeLocationShroud.LocationShroudDependent }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }",
@@ -459,7 +459,7 @@
   "tags": [
    "{ type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnBegins, timing: TimingQualifier.After }",
    "{ type: TagTypeTraitSupport.TraitSupportTalent }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 1 }",
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 1 }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 3 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
@@ -504,7 +504,8 @@
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Fight }",
-   "{ type: TagTypeGainKeyword.GainKeywordFastOther }"
+   "{ type: TagTypeGainKeyword.GainKeywordFastOther }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand }"
   ]
  },
  {
@@ -516,7 +517,8 @@
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Investigate }",
-   "{ type: TagTypeGainKeyword.GainKeywordFastOther }"
+   "{ type: TagTypeGainKeyword.GainKeywordFastOther }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand }"
   ]
  },
  {
@@ -528,7 +530,8 @@
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Evade }",
-   "{ type: TagTypeGainKeyword.GainKeywordFastOther }"
+   "{ type: TagTypeGainKeyword.GainKeywordFastOther }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand }"
   ]
  },
  {
@@ -536,11 +539,13 @@
   "name": "Leading Lady (Enchantress)",
   "text": "Lola Hayes deck only. Replacement.\nFast. Play only during your turn.\nPlay a card from your hand, regardless of your current role <i>(paying its cost)</i>. If that card was a Mystic ([mystic]) card, you may either draw 1 card or remove 1 doom from a player card at your location.",
   "tags": [
+   "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeDoom.DoomRemove, from: \"own-card\" }",
-   "{ type: TagTypeGainKeyword.GainKeywordFastOther }"
+   "{ type: TagTypeGainKeyword.GainKeywordFastOther }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand }"
   ]
  },
  {
@@ -553,7 +558,8 @@
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeHeal.HealDamageYou, value: 1 }",
    "{ type: TagTypeHeal.HealHorrorYou, value: 1 }",
-   "{ type: TagTypeGainKeyword.GainKeywordFastOther }"
+   "{ type: TagTypeGainKeyword.GainKeywordFastOther }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand }"
   ]
  },
  {

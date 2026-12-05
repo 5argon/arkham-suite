@@ -1,5 +1,5 @@
 import type { Tag } from "./tag-interface-union.js";
-import { TagTypeAbility, TagTypeActionBold, TagTypeKeyword } from "./tags/index.js";
+import { TagTypeAbility, TagTypeActionBold, TagTypeKeyword, TagTypeTimingDuring } from "./tags/index.js";
 import type { TaggedCard } from "./type.js";
 
 /**
@@ -33,6 +33,11 @@ const KEYWORDS: [RegExp, Exclude<TagTypeKeyword, TagTypeKeyword.KeywordDreaming>
   [keyword("Starting"), TagTypeKeyword.KeywordStarting],
   [keyword("Reward"), TagTypeKeyword.KeywordReward],
 ];
+
+/** A card played only in a window: "Play when…", "Play after…", "Play only if…", "Play during a skill
+ *  test"; not "Play only during your turn" nor "Play during any [fast] window". */
+const PLAY_WINDOW =
+  /(?:^|\n|[.)] )Play (?:only |immediately )?(?:when|after|if|as|before|at|during(?! your turn)(?! any))\b/;
 
 /** What an upgrade gives besides the abilities and keywords it spells out: "gains fast and "play during…"",
  *  "is now a [reaction] ability". */
@@ -78,6 +83,7 @@ export function deriveTags({ text, cardType, subtype, upgrades = [] }: TaggedCar
     for (const type of boldActions(text)) tags.push({ type } as Tag);
   }
   for (const [pattern, type] of KEYWORDS) if (pattern.test(text)) tags.push({ type } as Tag);
+  if (cardType !== "investigator" && PLAY_WINDOW.test(text)) tags.push({ type: TagTypeTimingDuring.TimingPlayWindow } as Tag);
   const dreaming = /(?:^|\n)Dreaming (\d+)\./.exec(text);
   if (dreaming) tags.push({ type: TagTypeKeyword.KeywordDreaming, value: Number(dreaming[1]) });
   const printed = new Set<string>(tags.map((t) => t.type));

@@ -365,6 +365,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "combat"],
     tags: [
+      { type: TagTypeLocationProperty.LocationEnemyExist },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeLocationYour.LocationYourEnemy },
@@ -618,6 +619,22 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckShuffle.DeckShuffleEncounter },
       { type: TagTypeTestDifficulty.TestDifficultyIncrease, value: "dynamic" },
     ],
+    taboo: {
+      change: "This card's ability now reads \"<b>Parley.</b> Choose a non-weakness enemy at your location…\"",
+      text: "<b>Parley.</b> Choose a non-weakness enemy at your location and test [intellect] (3). This test gets +X difficulty, where X is that enemy's horror value. If you succeed, shuffle the chosen enemy into the encounter deck. If the chosen enemy is [[Elite]], automatically evade it instead.",
+      tags: [
+        { type: TagTypeLocationYour.LocationYourEnemy },
+        { type: TagTypeTestInitiate.TestInitiateIntellect, difficulty: 3 },
+        { type: TagTypeEnemyRestriction.EnemyNonWeakness },
+        { type: TagTypeEnemyValue.EnemyValueHorror },
+        { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
+        { type: TagTypeEnemyMitigation.EnemyMitigationBackToEncounterDeck },
+        { type: TagTypeAuto.AutoEvade },
+        { type: TagTypeEnemyElite.EnemyEliteReducedEffect },
+        { type: TagTypeDeckShuffle.DeckShuffleEncounter },
+        { type: TagTypeTestDifficulty.TestDifficultyIncrease, value: "dynamic" },
+      ],
+    },
   },
   {
     code: "04152",
@@ -945,6 +962,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeGainResource.GainResourceYou, value: "dynamic" },
       { type: TagTypeActionLose.ActionEndTurn },
     ],
+    taboo: { change: "This card’s ability now reads: “Gain 1 resource for each action you spent this turn…”", same: true },
   },
   {
     code: "04156",
@@ -1021,6 +1039,20 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
       { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
+    taboo: {
+      change: "At the end of its ability, this card gains: \"Remove All In from the game.\"",
+      text: "Max 1 committed per skill test.\nIf this test is successful, draw 1 card for each point you succeeded by, to a maximum of 5. Shuffle each weakness drawn by this effect back into your deck without resolving it. Remove All In from the game.",
+      tags: [
+        { type: TagTypeCommit.CommitMax, value: 1 },
+        { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
+        { type: TagTypeSkillValue.SkillValueSucceedByDynamic },
+        { type: TagTypeDeckDraw.DeckDrawYou, value: "dynamic" },
+        { type: TagTypeIgnore.IgnoreWeaknessDraw },
+        { type: TagTypeDeckShuffle.DeckShufflePlayer },
+        { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
+        { type: TagTypeRfg.RfgSelf },
+      ],
+    },
   },
   {
     code: "04029",
@@ -1106,6 +1138,21 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosReveal.ChaosRevealMore },
       { type: TagTypeChaosEffect.ChaosEffectResolveChoose },
     ],
+    taboo: {
+      change: "This card now reads \"a non-[elder_sign] symbol\" instead of \"a [skull], [cultist], [tablet], [elder_thing], or [auto_fail] symbol.\"",
+      text: "Fast. Play when you would reveal a chaos token.\nReveal 5 chaos tokens instead of 1. Choose one of those tokens with a non-[elder_sign] symbol to resolve, and ignore the rest. (If no such token is revealed, choose any one of those tokens to resolve, and ignore the rest.)",
+      tags: [
+        { type: TagTypeChaosReveal.ChaosRevealTokenSymbol, except: "elder-sign" },
+        { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.Before },
+        { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },
+        { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },
+        { type: TagTypeChaosReveal.ChaosRevealTokenTablet },
+        { type: TagTypeChaosReveal.ChaosRevealTokenCultist },
+        { type: TagTypeChaosReveal.ChaosRevealTokenSkull },
+        { type: TagTypeChaosReveal.ChaosRevealMore },
+        { type: TagTypeChaosEffect.ChaosEffectResolveChoose },
+      ],
+    },
   },
   {
     code: "04199",
@@ -1193,6 +1240,21 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCancel.CancelChaos },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
     ],
+    taboo: {
+      change: "This card now reads \"a non-[auto_fail] symbol\" instead of \"a [skull], [cultist], [tablet], or [elder_thing] chaos token.\"",
+      text: "Fast. Play when a non-[auto_fail] symbol is revealed during a skill test at your location.\nCancel that chaos token. <i>(Do not reveal a new chaos token to replace it.)</i>",
+      tags: [
+        { type: TagTypeChaosReveal.ChaosRevealTokenSymbol, except: "auto-fail" },
+        { type: TagTypeLocationYour.LocationYourInvestigator },
+        { type: TagTypeChaosReveal.ChaosRevealTokenElderSign },
+        { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },
+        { type: TagTypeChaosReveal.ChaosRevealTokenTablet },
+        { type: TagTypeChaosReveal.ChaosRevealTokenCultist },
+        { type: TagTypeChaosReveal.ChaosRevealTokenSkull },
+        { type: TagTypeCancel.CancelChaos },
+        { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
+      ],
+    },
   },
   {
     code: "04198",
