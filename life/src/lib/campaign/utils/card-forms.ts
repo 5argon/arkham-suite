@@ -1,7 +1,7 @@
 /** What a customizable card can become. Its upgrades are part of the card, so a list of cards has it when
  *  any of them fits; what an investigator can take is judged with the level its boxes make the card. */
 import type { Card, CustomizationOption } from '@5argon/arkham-kohaku';
-import { narrowTags } from './card-tags';
+import { hasTabooBox, narrowTags, tabooTags } from './card-tags';
 import { getAllCards } from '$lib/card-data';
 
 /** A customizable card as printed or with one of its upgrades. Any other card has only itself. */
@@ -23,12 +23,26 @@ const withOption = (card: Card, { traits, tags, health, sanity }: CustomizationO
 	sanity: sanity ? (card.sanity ?? 0) + sanity : card.sanity
 });
 
-const FORMS = new WeakMap<Card, readonly CardForm[]>();
+/** Whether a card is its latest taboo list's text too, by the profile's `taboo` setting. */
+let tabooCounted = false;
+
+/** Count every card as its latest taboo list's text too, or not: the profile on the page's setting.
+ *  The forms are kept apart for each, so switching gives no stale ones. */
+export function countTaboo(on: boolean): void {
+	tabooCounted = on;
+}
+
+/** Whether cards are counted as their latest taboo list's text too. */
+export const tabooIsCounted = (): boolean => tabooCounted;
+
+const FORMS_PRINTED = new WeakMap<Card, readonly CardForm[]>();
+const FORMS_WITH_TABOO = new WeakMap<Card, readonly CardForm[]>();
 /** The customization option an upgraded form has. */
 const FORM_OPTION = new WeakMap<Card, number>();
 
 /** The forms of a card, the printed one first. */
 export function cardForms(card: Card): readonly CardForm[] {
+	const FORMS = tabooCounted ? FORMS_WITH_TABOO : FORMS_PRINTED;
 	const known = FORMS.get(card);
 	if (known) return known;
 	const forms: CardForm[] = [];
@@ -45,6 +59,12 @@ export function cardForms(card: Card): readonly CardForm[] {
 		});
 	} else {
 		forms.push({ card, boxes: 0 });
+	}
+	// The card under the latest taboo list, the whole box: every deck counts it, as the printed one.
+	if (tabooCounted && hasTabooBox(card.code)) {
+		const tabooed = { ...card };
+		tabooTags(tabooed);
+		forms.push({ card: tabooed, boxes: 0 });
 	}
 	FORMS.set(card, forms);
 	return forms;
@@ -87,13 +107,16 @@ export const anyForm =
 		cardForms(card).some((form) => pred(form.card));
 
 let customizableCards: Card[] | undefined;
+let tabooedCards: Card[] | undefined;
 
 /** Whether a query of the filter finds the cards it takes. A query reads a customizable card with every
  *  upgrade at once, a list takes it when one of its forms fits, so the two part when the filter lacks what
  *  only another upgrade gives (Hunter's Armor with Hexdrinker lacks `c-thorns`, the card has it). */
 export function saysExactly(filter: (c: Card) => boolean): boolean {
 	customizableCards ??= getAllCards().filter((c) => c.customizationOptions);
-	return customizableCards.every((card) => filter(card) === anyForm(filter)(card));
+	tabooedCards ??= getAllCards().filter((c) => hasTabooBox(c.code));
+	const forms = tabooCounted ? [...customizableCards, ...tabooedCards] : customizableCards;
+	return forms.every((card) => filter(card) === anyForm(filter)(card));
 }
 
 /** The form as a deck may hold it, for a deckbuilding check: at each level it can be, with its own boxes

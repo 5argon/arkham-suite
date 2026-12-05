@@ -61,6 +61,12 @@ import {
 	attachesToLocationEvent,
 	isDiscardPayoff,
 	worksWithBless,
+	skillActsOnCommitOrReveal,
+	skillWithResultBonus,
+	isAnytimeFastEvent,
+	discoversClues,
+	discoversCluesWhileEngaged,
+	wantsEnemyAround,
 	worksWithCurse,
 	playsFromDiscard,
 	playsItselfFromDiscard,
@@ -198,10 +204,14 @@ const backAccess = (c: RenderContext, back: CardBack): string =>
 	accessOf(back === 'parallel' ? (parallelPrinting(inv(c))?.code ?? inv(c)) : inv(c));
 
 /** A search of the cards a back takes that `query` says, when it says them. */
+/** A back's search for a query read when the widget renders: whether a query says its cards exactly can
+ *  depend on the profile's taboo setting. */
 const backSearch =
-	(back: CardBack, query: string | undefined) =>
-	(c: RenderContext): CardSearch | null =>
-		query === undefined ? null : { scope: backAccess(c, back), query };
+	(back: CardBack, query: () => string | undefined) =>
+	(c: RenderContext): CardSearch | null => {
+		const q = query();
+		return q === undefined ? null : { scope: backAccess(c, back), query: q };
+	};
 
 /** The cards of a back as tiles, filled by the decks with it; `cls` when they are of one class. With
  *  `query`, the BuildQL that says them on the back. */
@@ -209,7 +219,7 @@ const backTiles = (
 	back: CardBack,
 	cards: (investigator: CardCode) => ReadonlySet<CardCode>,
 	cls: CardClass | null = null,
-	query?: string
+	query: () => string | undefined = () => undefined
 ): WidgetRenderer =>
 	ofBack(back, {
 		...widget(PlayerCardUsageView, (c) => ({
@@ -254,7 +264,7 @@ const backGrid = (
 	back: CardBack,
 	predicate: ((card: Card, investigator: CardCode) => boolean) & { buildQl?: string },
 	eitherBack: readonly CardCode[] = [],
-	search: WidgetRenderer['search'] = backSearch(back, predicate.buildQl)
+	search: WidgetRenderer['search'] = backSearch(back, () => predicate.buildQl)
 ): WidgetRenderer =>
 	ofBack(back, {
 		search,
@@ -418,7 +428,7 @@ const inExtraDeck = (c: RenderContext): CardCount[] =>
  *  that had each in theirs. */
 const spiritDeckAlly = allOf(typeWithTrait(CardType.Asset, 'ally'), isOfClass, levelBetween(0, 2));
 const jimSpiritDeck = ofParallel({
-	search: () => ({ scope: null, query: spiritDeckAlly.buildQl! }),
+	search: () => (spiritDeckAlly.buildQl ? { scope: null, query: spiritDeckAlly.buildQl } : null),
 	...widget(CardSetView, (c) => {
 		return {
 			...utilizationItems(
@@ -443,7 +453,7 @@ const daisyTomes: WidgetRenderer = {
 		const usable = usableOf('regular', tomeAsset)(inv(c));
 		return utilization(c, (card) => usable.has(card.code));
 	}),
-	search: backSearch('regular', tomeAsset.buildQl)
+	search: backSearch('regular', () => tomeAsset.buildQl)
 };
 
 const isAsset = ofCardType(CardType.Asset);
@@ -456,12 +466,12 @@ const classLevels = (min: number, max: number): CardFilter =>
 
 /** The cards a back takes that meet `filter`, as tiles, with the search that says them. */
 const backTilesOf = (back: CardBack, filter: CardFilter): WidgetRenderer =>
-	backTiles(back, usableOf(back, filter), null, filter.buildQl);
+	backTiles(back, usableOf(back, filter), null, () => filter.buildQl);
 
 /** The events either back takes as tiles, filled by every deck: Wendy Adams's amulet and the others'
  *  own abilities have nothing to do with the back. */
 const eventUsage: WidgetRenderer = {
-	search: backSearch('regular', isEvent.buildQl),
+	search: backSearch('regular', () => isEvent.buildQl),
 	...widget(PlayerCardUsageView, (c) => {
 		const backs: CardBack[] = ownedParallel(c) ? ['regular', 'parallel'] : ['regular'];
 		return {
@@ -517,6 +527,17 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	lukeRangeEvents: backGrid('regular', reachesConnectingEvent),
 	lukeAttachEvents: backGrid('regular', attachesToLocationEvent),
 	covenantUsage: everyDeckCards(hasTrait('covenant')),
+	trishClues: backGrid('regular', discoversClues),
+	silasCommitRevealSkills: backGrid('regular', skillActsOnCommitOrReveal),
+	silasResultSkills: backGrid('regular', skillWithResultBonus),
+	danielaThorns: backGrid('regular', hasTag('c-thorns')),
+	danielaAttackCancel: backGrid('regular', hasTag('cancel-attack')),
+	anytimeFastEvents: backGrid('regular', isAnytimeFastEvent),
+	normanSkills: backGrid('regular', ofCardType(CardType.Skill)),
+	trishClueConsequence: backGrid('regular', hasTag('c-clue-consequence')),
+	trishCluesWhileEngaged: backGrid('regular', discoversCluesWhileEngaged),
+	trishEvadePayoff: backGrid('regular', isAnyEvadePayoff),
+	trishEnemyPresence: backGrid('regular', wantsEnemyAround),
 	patricePlayFromDiscard: backGrid('regular', playsFromDiscard),
 	patriceSelfFromDiscard: backGrid('regular', playsItselfFromDiscard),
 	patriceDiscardPayoff: backGrid('regular', isDiscardPayoff),
@@ -648,7 +669,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	})),
 	parallelLevelZeroCards: ofParallel(mostUsedLevelZero('parallel')),
 	parallelUpgradedCards: ofParallel(mostUsedUpgraded('parallel')),
-	parallelPlayerCardUsage: backTiles('parallel', (i) => usableCards(i, 'parallel'), null, ''),
+	parallelPlayerCardUsage: backTiles('parallel', (i) => usableCards(i, 'parallel'), null, () => ''),
 	...Object.fromEntries(
 		PARALLEL_BACK_SPLASHES.map(({ id, classes }) => [
 			id,

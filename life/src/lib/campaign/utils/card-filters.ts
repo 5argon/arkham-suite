@@ -261,11 +261,82 @@ export const reachesConnectingEvent = allOf(
  *  Whispers, Read the Signs; not Mask of Silenus, which takes horror for one). */
 const worksWithAnySymbol = hasTagWhere('chaos-reveal-token-symbol', { penalty: '' });
 
-/** Works with [bless] tokens: adds, removes, seals or pays them off (`c-bless`), or any symbol token. */
-export const worksWithBless = anyOf(hasTag('c-bless'), worksWithAnySymbol);
+/** Works with [bless] tokens: adds, removes, seals or pays them off (`c-bless`), or any symbol token, or a
+ *  token with a non-negative modifier, which a [bless] token's +2 is (.35 Winchester under the taboo list). */
+export const worksWithBless = anyOf(
+	hasTag('c-bless'),
+	worksWithAnySymbol,
+	hasTagWhere('chaos-reveal-token-modifier', { modifier: 'non-negative' })
+);
 
-/** Works with [curse] tokens: adds, removes, seals or pays them off (`c-curse`), or any symbol token. */
-export const worksWithCurse = anyOf(hasTag('c-curse'), worksWithAnySymbol);
+/** Works with [curse] tokens: adds, removes, seals or pays them off (`c-curse`), or any symbol token, or a
+ *  token with a negative modifier, which a [curse] token's -2 is (Nautical Prowess). */
+export const worksWithCurse = anyOf(
+	hasTag('c-curse'),
+	worksWithAnySymbol,
+	hasTagWhere('chaos-reveal-token-modifier', { modifier: 'negative' })
+);
+
+/** Discovers clues: at your location, a connecting one or any, or more than an investigation's own. */
+export const discoversClues = hasTag(
+	'clue-discover-your-location',
+	'clue-discover-connecting-location',
+	'clue-discover-any-location',
+	'clue-additional-this-location',
+	'clue-additional-other-location'
+);
+
+/** Discovers clues without an action that provokes attacks of opportunity, so while engaged: a Fast
+ *  event (Working a Hunch), an action that says it doesn't (Scene of the Crime), or a Fight, Evade or
+ *  Parley, which never do (Interrogate). */
+export const discoversCluesWhileEngaged = allOf(
+	discoversClues,
+	anyOf(
+		allOf(ofCardType(CardType.Event), isFast),
+		hasTag('aoo-no-provoke'),
+		hasAction(BasicAction.Fight, BasicAction.Evade, BasicAction.Parley)
+	)
+);
+
+/** Wants an enemy around: better with one at your location (Scene of the Crime) or an exhausted one
+ *  (Clean Sneak, Kymani Jones's elder sign), keeps one engaged (String Along) or exhausted (Handcuffs). */
+export const wantsEnemyAround = hasTag(
+	'location-enemy-exist',
+	'enemy-engage-stay',
+	'enemy-does-not-ready',
+	'enemy-target-exhausted'
+);
+
+/** A skill that acts when committed or on the reveal (ST.2, ST.3): Unrelenting, Eldritch Whispers. */
+export const skillActsOnCommitOrReveal = allOf(
+	ofCardType(CardType.Skill),
+	hasTag('timing-skill-st2-commit-cards', 'timing-skill-st3-reveal-chaos-token')
+);
+
+/** A skill with something more if the test succeeds or fails, or by how much (Deduction, Daring). */
+export const skillWithResultBonus = allOf(
+	ofCardType(CardType.Skill),
+	hasTag(
+		'skill-test-condition-successful',
+		'skill-test-condition-fail',
+		'skill-test-condition-successful-during-an-attack',
+		'skill-test-condition-successful-during-an-evade',
+		'skill-value-succeed-by-dynamic',
+		'skill-value-succeed-by-or-more',
+		'skill-value-succeed-by-exactly',
+		'skill-value-fail-by-dynamic',
+		'skill-value-fail-by-or-less',
+		'skill-value-fail-by-or-more',
+		'skill-value-fail-by-exactly'
+	)
+);
+
+/** A Fast event with no window to play in, so it can just be played (Working a Hunch, Elusive). */
+export const isAnytimeFastEvent = allOf(
+	ofCardType(CardType.Event),
+	isFast,
+	lacksTag('timing-play-window')
+);
 
 /** Played, put into play or committed from the discard pile, itself (Hope, Moonstone) or another card
  *  (Hallowed Mirror's Soothing Melody, Scroll of Secrets). */

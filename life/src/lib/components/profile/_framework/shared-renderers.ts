@@ -252,9 +252,9 @@ const cardUtilization = (
 		kinds: kinds?.(),
 		scanRows
 	})),
-	search: predicate.buildQl
-		? (c) => ({ scope: classScope(c), query: predicate.buildQl! })
-		: undefined
+	// Read when the widget renders: whether the query says its cards exactly can depend on the profile's
+	// taboo setting.
+	search: (c) => (predicate.buildQl ? { scope: classScope(c), query: predicate.buildQl } : null)
 });
 
 /** The same, as full scans while the owned cards fit in two rows at the widget's width, and as icons

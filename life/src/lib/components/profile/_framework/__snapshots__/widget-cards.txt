@@ -1648,7 +1648,7 @@ rule: ct ?? ["cost-discount", "cost-alternate-payment"] | ct == "play-area-play-
 ## blessCurseCards (100)
 title: Bless & Curse Token Card Usage
 why: Cards that add, remove, seal or reward bless or curse tokens.
-rule: ct == "c-bless" | ct == "chaos-reveal-token-symbol{penalty:}" | ct == "c-curse" | ct == "chaos-reveal-token-symbol{penalty:}"
+rule: ct == "c-bless" | ct == "chaos-reveal-token-symbol{penalty:}" | ct == "chaos-reveal-token-modifier{modifier:non-negative}" | ct == "c-curse" | ct == "chaos-reveal-token-symbol{penalty:}" | ct == "chaos-reveal-token-modifier{modifier:negative}"
 07017 Book of Psalms
 07018 Blessed Blade
 07019 Rite of Sanctification
@@ -9624,7 +9624,7 @@ title: Bless Token Card Usage in Parallel Front Decks
 why: His parallel front seals and resolves bless tokens: bless token cards either back can take.
 ability: [reaction] When an investigator reveals an [auto_fail] chaos token: Cancel that token and treat it as an [elder_sign] token, instead. (Limit once per game.) / [elder_sign] effect: You automatically succeed. After this test ends, either (choose one): / - Draw 1 card and gain 1 resource. / - If it is your turn, you may take an additional action this turn.
 parallel ability: [fast] During your turn: Seal a [bless] token on an investigator at your location with no [bless] token sealed on them. (Limit once per round.) / [reaction] When an investigator would reveal a chaos token: Resolve the [bless] token sealed on them instead. Release that token. / [elder_sign] effect: +1. Resolve Father Mateo's [fast] ability, ignoring its limit.
-rule: (ia = "04004" | ia = "90081") & (ct == "c-bless" | ct == "chaos-reveal-token-symbol{penalty:}")
+rule: (ia = "04004" | ia = "90081") & (ct == "c-bless" | ct == "chaos-reveal-token-symbol{penalty:}" | ct == "chaos-reveal-token-modifier{modifier:non-negative}")
 07017 Book of Psalms
 07018 Blessed Blade
 07019 Rite of Sanctification
@@ -9844,8 +9844,8 @@ rule: ia = "12001" & ct == "c-protector-tank"
 60177 Detective Sherman
 
 ## movementCards · 04002 Ursula Downs (31)
-title: Movement Card Usage
-why: Their abilities answer moving: cards that move you or another investigator, give a Move, or connect locations (Shortcut, Pathfinder).
+title: Mobility Card Usage
+why: Their abilities answer moving: Mobility cards, which move you or another investigator, give a Move, or connect locations (Shortcut, Pathfinder).
 ability: [reaction] After you move to a location: Take an investigate action. (Limit once per round.) / [elder_sign] effect: +1. After this test ends, you may move to a connecting location.
 rule: ia = "04002" & ct == "c-mobility"
 02022 Shortcut
@@ -9881,8 +9881,8 @@ rule: ia = "04002" & ct == "c-mobility"
 60230 Forbidden Tome
 
 ## movementCards · 08007 Monterey Jack (39)
-title: Movement Card Usage
-why: Their abilities answer moving: cards that move you or another investigator, give a Move, or connect locations (Shortcut, Pathfinder).
+title: Mobility Card Usage
+why: Their abilities answer moving: Mobility cards, which move you or another investigator, give a Move, or connect locations (Shortcut, Pathfinder).
 ability: [reaction] At the end of your turn, if you started this round 1 location away from your current location: Either gain 1 resource or draw 1 card (if you started this round 2 or more locations away, do both instead). / [elder_sign] effect: +1. If you started this round 1 or more locations away from your current location, gain 1 resource or draw 1 card.
 parallel ability: [reaction] After you discover the last clue at your location: Search the top X cards of your deck for a [[Charm]] or [[Relic]] asset and play it, reducing its cost by X. X is the printed shroud of your location. Shuffle your deck. (Limit once per round.) / [elder_sign] effect: +1. Gain 1 resource for each [[Charm]] asset and each [[Relic]] asset you control.
 rule: ia = "08007" & ct == "c-mobility"
@@ -10410,6 +10410,349 @@ rule: (ia = "02002" | ia = "90078") & tr == "covenant"
 07113 Blasphemous Covenant
 07116 False Covenant
 07120 Paradoxical Covenant
+
+## silasCommitRevealSkills · 07005 Silas Marsh (11)
+title: Commit or Reveal Effect Skill Usage
+why: He takes a committed skill back after the chaos token is revealed: skills that already did their work when committed or on the reveal (Unrelenting, Eldritch Whispers) can come back for the next test.
+ability: [reaction] After you reveal a chaos token during a skill test you are performing: Return a skill you committed to this test to your hand. (Limit once per round.) / [elder_sign] effect: +0. You may commit a skill from your discard pile to this test. After this test ends, return that skill to your hand instead of discarding it.
+rule: ia = "07005" & t == "skill" & ct ?? ["timing-skill-st2-commit-cards", "timing-skill-st3-reveal-chaos-token"]
+02190 Defiance
+02271 Stroke of Luck
+07036 Beloved
+07196 Unrelenting
+07197 Signum Crucis
+09090 Ghastly Possession
+10031 Strong-Armed
+10095 Accursed
+12081 Timely Intervention
+60471 Eldritch Whispers
+60582 Timely Intervention
+
+## silasResultSkills · 07005 Silas Marsh (38)
+title: Success or Failure Bonus Skill Usage
+why: Skills that give something more if the test succeeds or fails, or by how much (Deduction, Daring): seeing the token first, he can take one back when the result won't be the one it needs.
+ability: [reaction] After you reveal a chaos token during a skill test you are performing: Return a skill you committed to this test to your hand. (Limit once per round.) / [elder_sign] effect: +0. You may commit a skill from your discard pile to this test. After this test ends, return that skill to your hand instead of discarding it.
+rule: ia = "07005" & t == "skill" & ct ?? ["skill-test-condition-successful", "skill-test-condition-fail", "skill-test-condition-successful-during-an-attack", "skill-test-condition-successful-during-an-evade", "skill-value-succeed-by-dynamic", "skill-value-succeed-by-or-more", "skill-value-succeed-by-exactly", "skill-value-fail-by-dynamic", "skill-value-fail-by-or-less", "skill-value-fail-by-or-more", "skill-value-fail-by-exactly"]
+01553 Opportunist
+01567 Fearless
+01581 Survival Instinct
+01589 Guts
+01590 Perception
+01591 Overpower
+01592 Manual Dexterity
+02229 Quick Thinking
+02231 Opportunist
+02235 Survival Instinct
+02268 Fearless
+03039 Resourceful
+03228 Inspiring Presence
+03231 Eureka!
+04112 Stunning Blow
+04153 True Understanding
+04192 Intrepid
+04201 Take Heart
+06166 Brute Force
+06204 Sharp Vision
+06246 Expeditious Retreat
+07035 Predestined
+09090 Ghastly Possession
+09101 Grizzled
+10029 Purified
+10116 Long Shot
+10125 Providential
+11029 Inspiring Presence
+11088 Contemplative
+11093 Last Chance
+12080 Slippery
+12084 On the Brink
+60317 Nimble
+60325 Manual Dexterity
+60424 Guts
+60526 Unexpected Courage
+60568 Do-or-Die
+60569 On the Brink
+
+## danielaThorns · 08001 Daniela Reyes (5)
+title: Thorns Card Usage
+why: Her ability already hurts the enemy that attacked: cards that hurt it too (Guard Dog, Counterpunch).
+ability: [reaction] After an enemy attacks you (except an attack of opportunity you provoked), even if that attack was canceled: Either deal 1 damage to that enemy, or automatically evade it. / [elder_sign] effect: +1. If you were attacked by an enemy this round, you automatically succeed, instead.
+rule: ia = "08001" & ct == "c-thorns"
+01521 Guard Dog
+03106 Heroic Rescue
+04017 Survival Knife
+60112 Counterpunch
+60158 Service Revolver
+
+## danielaAttackCancel · 08001 Daniela Reyes (3)
+title: Attack Canceling Card Usage
+why: Her ability answers an attack even if it was canceled: cards that cancel an attack (Dodge, Hypnotic Gaze), so she is attacked without being hurt.
+ability: [reaction] After an enemy attacks you (except an attack of opportunity you provoked), even if that attack was canceled: Either deal 1 damage to that enemy, or automatically evade it. / [elder_sign] effect: +1. If you were attacked by an enemy this round, you automatically succeed, instead.
+rule: ia = "08001" & ct == "cancel-attack"
+01523 Dodge
+03314 Infighting
+07020 Hand of Fate
+
+## anytimeFastEvents · 05002 Joe Diamond (32)
+title: Anytime Fast Event Usage
+why: Their ability lets them play a card that turns up (Joe's hunch, Norman's top card): Fast events with no window to play in, which can just be played as a bonus (Working a Hunch, Elusive).
+ability: <b>Forced</b> - When the investigation phase begins: Reveal the top card of your hunch deck. Until the end of the phase, you may play that card as if it were in your hand, at -2 cost. If it is still revealed at the end of the phase, shuffle it back into your hunch deck. / [elder_sign] effect: +1. You may move an [[Insight]] event from your discard pile to the bottom of your hunch deck.
+rule: ia = "05002" & t == "event" & text == "fast." & ct !== "timing-play-window"
+01536 Mind over Matter
+01537 Working a Hunch
+01543 Cryptic Research
+02017 Taunt
+02019 Taunt
+02022 Shortcut
+02228 Expose Weakness
+03232 Shortcut
+03307 No Stone Unturned
+04019 Trusted
+04020 Reliable
+04195 Expose Weakness
+05021 Delay the Inevitable
+05152 Well-Maintained
+05231 Knowledge is Power
+07037 Tempt Fate
+07263 The Stygian Eye
+08021 "Get behind me!"
+08034 Written in the Stars
+08036 Join the Caravan
+09023 Custom Modifications
+10028 Tinker
+10030 Hand-Eye Coordination
+11026 Hunter's Mark
+11045 Working a Hunch
+14026 Light of Ilarnek
+60121 Galvanize
+60123 "Get over here!"
+60162 Custom Grip
+60163 Iron Sights
+60172 Extended Barrel
+60226 Mind over Matter
+
+## anytimeFastEvents · 08004 Norman Withers (13)
+title: Anytime Fast Event Usage
+why: Their ability lets them play a card that turns up (Joe's hunch, Norman's top card): Fast events with no window to play in, which can just be played as a bonus (Working a Hunch, Elusive).
+ability: Play with the top card of your deck revealed. / Once per round, you may play the top card of your deck as if it were in your hand, at -1 resource cost. / <b>Forced</b> - After a weakness is revealed while on top of your deck: Draw it. / [elder_sign] effect: +X. You may swap the top card of your deck with a card in your hand. X is the resource cost of the top card of your deck.
+rule: ia = "08004" & t == "event" & text == "fast." & ct !== "timing-play-window"
+01536 Mind over Matter
+01537 Working a Hunch
+02022 Shortcut
+04199 Premonition
+05231 Knowledge is Power
+06029 Open Gate
+07030 Tides of Fate
+07037 Tempt Fate
+08034 Written in the Stars
+09081 Power Word
+09093 Moonlight Ritual
+11071 Spectral Shield
+60465 Mirror Form
+
+## normanSkills · 08004 Norman Withers (43)
+title: Skill Usage
+why: Skills he can take, which Livre d'Eibon, Written in the Stars and Astronomical Atlas play with from the top of his deck.
+ability: Play with the top card of your deck revealed. / Once per round, you may play the top card of your deck as if it were in your hand, at -1 resource cost. / <b>Forced</b> - After a weakness is revealed while on top of your deck: Draw it. / [elder_sign] effect: +X. You may swap the top card of your deck with a card in your hand. X is the resource cost of the top card of your deck.
+rule: ia = "08004" & t == "skill"
+01539 Deduction
+01567 Fearless
+01589 Guts
+01590 Perception
+01591 Overpower
+01592 Manual Dexterity
+01593 Unexpected Courage
+02190 Defiance
+02227 Inquiring Mind
+02268 Fearless
+03116 Say Your Prayers
+03117 Desperate Search
+03118 Reckless Assault
+03119 Run For Your Life
+03231 Eureka!
+03235 Torrent of Power
+03312 Seal of the Elder Sign
+04153 True Understanding
+04157 Enraptured
+04198 Defiance
+05026 Curiosity
+05034 Prophesy
+07024 Plan of Action
+07032 Promise of Power
+08065 Occult Theory
+09049 Analysis
+09090 Ghastly Possession
+10051 Well-Funded
+10095 Accursed
+10096 Mesmeric Influence
+10130 Well-Dressed
+11077 Enraptured
+11097 Confidence
+11101 Inquisitive
+12067 Soul Link
+60268 Establish Motive
+60269 Literary Analysis
+60419 Prescient
+60424 Guts
+60467 Blood Curse
+60468 Cosmic Guidance
+60471 Eldritch Whispers
+60477 Blood Curse
+
+## trishClues · 07003 Trish Scarborough (52)
+title: Clue Discovering Card Usage
+why: Her ability answers discovering clues at a location with an enemy: cards that discover clues.
+ability: [reaction] After you discover 1 or more clues at a location with an enemy: Either discover 1 additional clue at that location, or automatically evade that enemy. (Limit once per round.) / [elder_sign] effect: +2. If this is an investigation, you may choose any revealed location; you are now investigating as if you were at that location instead.
+rule: ia = "07003" & ct ?? ["clue-discover-your-location", "clue-discover-connecting-location", "clue-discover-any-location", "clue-additional-this-location", "clue-additional-other-location"]
+01537 Working a Hunch
+01539 Deduction
+01685 Seeking Answers
+02023 Seeking Answers
+02149 Art Student
+02150 Deduction
+04022 Ancient Stone
+04027 Eavesdrop
+04153 True Understanding
+04196 Lola Santiago
+05024 Fingerprint Kit
+05025 Connect the Dots
+05111 Intel Report
+05275 Ghastly Revelation
+06021 Segment of Onyx
+06114 Followed
+06198 Extensive Research
+07112 Stirring Up Trouble
+07157 Under Surveillance
+08084 On the Trail
+08101 Divination
+08104 Professor William Webb
+08106 Professor William Webb
+08129 Call for Backup
+09041 Empirical Hypothesis
+09045 Research Notes
+09059 Damning Testimony
+09068 Kicking the Hornet's Nest
+09078 Clean Sneak
+09119 Hyperphysical Shotcaster
+10040 Chemistry Set
+10042 Microscope
+10046 Control Variable
+10050 Transmogrify
+10056 Prismatic Spectacles
+10066 Fake Credentials
+10074 Vamp
+10078 Snitch
+10081 Vamp
+10082 Fake Credentials
+11033 Alton O'Connell
+11038 Oculus Mortuum
+11045 Working a Hunch
+11120 On Their Heels
+60216 Extensive Research
+60255 Dreamer's Chronicle
+60315 Pilfer
+60328 Pilfer
+60365 Pay Your Dues
+60368 Right Under Their Noses
+60382 Right Under Their Noses
+73059 Aziza Steer
+
+## trishClueConsequence · 07003 Trish Scarborough (30)
+title: Clue Consequence Card Usage
+why: Clues discovered as a skill test's result, in ST.7 (Interrogate, Deduction), which her reaction follows.
+ability: [reaction] After you discover 1 or more clues at a location with an enemy: Either discover 1 additional clue at that location, or automatically evade that enemy. (Limit once per round.) / [elder_sign] effect: +2. If this is an investigation, you may choose any revealed location; you are now investigating as if you were at that location instead.
+rule: ia = "07003" & ct == "c-clue-consequence"
+01539 Deduction
+01685 Seeking Answers
+02023 Seeking Answers
+02150 Deduction
+04022 Ancient Stone
+04027 Eavesdrop
+04153 True Understanding
+05024 Fingerprint Kit
+06114 Followed
+08101 Divination
+09041 Empirical Hypothesis
+09045 Research Notes
+09059 Damning Testimony
+09119 Hyperphysical Shotcaster
+10040 Chemistry Set
+10042 Microscope
+10046 Control Variable
+10050 Transmogrify
+10056 Prismatic Spectacles
+10066 Fake Credentials
+10074 Vamp
+10078 Snitch
+10081 Vamp
+10082 Fake Credentials
+11033 Alton O'Connell
+60255 Dreamer's Chronicle
+60315 Pilfer
+60328 Pilfer
+60368 Right Under Their Noses
+60382 Right Under Their Noses
+
+## trishCluesWhileEngaged · 07003 Trish Scarborough (16)
+title: Clue Discovering While Engaged Card Usage
+why: Clues discovered without an action that provokes attacks of opportunity, so while an enemy is engaged with her: a Fast event (Working a Hunch), an action that says so (Scene of the Crime), or a Fight, Evade or Parley.
+ability: [reaction] After you discover 1 or more clues at a location with an enemy: Either discover 1 additional clue at that location, or automatically evade that enemy. (Limit once per round.) / [elder_sign] effect: +2. If this is an investigation, you may choose any revealed location; you are now investigating as if you were at that location instead.
+01537 Working a Hunch
+05025 Connect the Dots
+05275 Ghastly Revelation
+06114 Followed
+09078 Clean Sneak
+10046 Control Variable
+10050 Transmogrify
+10066 Fake Credentials
+10074 Vamp
+10078 Snitch
+10081 Vamp
+10082 Fake Credentials
+11045 Working a Hunch
+60365 Pay Your Dues
+60368 Right Under Their Noses
+60382 Right Under Their Noses
+
+## trishEvadePayoff · 07003 Trish Scarborough (6)
+title: Evade Payoff Card Usage
+why: Cards rewarding any evade, the automatic one her ability gives too (Pickpocketing, Dirty Fighting).
+ability: [reaction] After you discover 1 or more clues at a location with an enemy: Either discover 1 additional clue at that location, or automatically evade that enemy. (Limit once per round.) / [elder_sign] effect: +2. If this is an investigation, you may choose any revealed location; you are now investigating as if you were at that location instead.
+rule: ia = "07003" & ct == "timing-after-evade-enemy"
+01546 Pickpocketing
+03195 Pickpocketing
+07305 .25 Automatic
+09073 Dirty Fighting
+10050 Transmogrify
+11035 Dial of Ancients
+
+## trishEnemyPresence · 07003 Trish Scarborough (23)
+title: Enemy Presence Card Usage
+why: Her ability needs an enemy where she finds clues: cards better with an enemy at her location or an exhausted one (Scene of the Crime, Clean Sneak), or that keep one engaged (String Along) or exhausted (Handcuffs) instead of getting rid of it.
+ability: [reaction] After you discover 1 or more clues at a location with an enemy: Either discover 1 additional clue at that location, or automatically evade that enemy. (Limit once per round.) / [elder_sign] effect: +2. If this is an investigation, you may choose any revealed location; you are now investigating as if you were at that location instead.
+rule: ia = "07003" & ct ?? ["location-enemy-exist", "enemy-engage-stay", "enemy-does-not-ready", "enemy-target-exhausted"]
+01552 Sneak Attack
+04232 Slip Away
+06281 Delilah O'Rourke
+07025 .25 Automatic
+07157 Under Surveillance
+07305 .25 Automatic
+09062 Disguise
+09073 Dirty Fighting
+09078 Clean Sneak
+10067 Fox Mask
+11036 Forensic Kit
+11052 String Along
+11064 Gatling Gun
+11110 Dakota Garofalo
+11120 On Their Heels
+12045 M1903 Hammerless
+14040 Blade of the Sky-Sea
+60324 Slip Away
+60358 Fame
+60366 Quick Exit
+60367 A Sudden Fall
+60377 Quick Exit
+60378 A Sudden Fall
 
 ## patricePlayFromDiscard · 06005 Patrice Hathaway (20)
 title: Played from Discard Card Usage
@@ -12053,7 +12396,7 @@ rule: ia = "05006" & t == "asset" & tr == "spell" & (text == "[action]" | text !
 title: Bless Token Card Usage
 why: Her ability adds bless tokens: bless token cards.
 ability: During setup, add 2 [bless] tokens to the chaos bag. / [reaction] When the round ends: Add 1 [bless] token to the chaos bag. / [elder_sign] effect: +1. If you succeed, add 1 [bless] token to the chaos bag.
-rule: ia = "07001" & (ct == "c-bless" | ct == "chaos-reveal-token-symbol{penalty:}")
+rule: ia = "07001" & (ct == "c-bless" | ct == "chaos-reveal-token-symbol{penalty:}" | ct == "chaos-reveal-token-modifier{modifier:non-negative}")
 07017 Book of Psalms
 07018 Blessed Blade
 07019 Rite of Sanctification
@@ -12870,7 +13213,7 @@ title: Curse Token Card Usage in Parallel Front Decks
 why: His parallel front replenishes a charge after a skull or curse token: cards that add curse tokens, or reward resolving them (Favor of the Moon).
 ability: Treat the modifier on [skull] tokens you reveal as "0." / Anytime you reveal a [elder_sign] token, you may choose to instead treat it as a [skull] token. / [elder_sign] effect: +1.
 parallel ability: [reaction] After you reveal 1 or more [skull] or [curse] tokens during a skill test you are performing: Replenish 1 charge on an asset you control. (Limit once per round.) / [elder_sign] effect: +2. You may treat this token as if it were a [skull] or [curse] token instead.
-rule: (ia = "02004" | ia = "90049") & (ct == "c-curse" | ct == "chaos-reveal-token-symbol{penalty:}")
+rule: (ia = "02004" | ia = "90049") & (ct == "c-curse" | ct == "chaos-reveal-token-symbol{penalty:}" | ct == "chaos-reveal-token-modifier{modifier:negative}")
 07022 Cryptic Grimoire
 07023 Deep Knowledge
 07026 Dark Ritual

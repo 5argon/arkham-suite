@@ -15,6 +15,7 @@
 	import Spinner from '$lib/components/Spinner.svelte';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { setProfileContext } from '$lib/components/profile/_framework/profile-context';
+	import { countTaboo } from '$lib/campaign/utils/card-forms';
 	import { preloader } from '$lib/preload/preloader.svelte';
 	import { parseProfileHandle, profileHandle } from '$lib/profile/profile-handle';
 	import type { ProfileScope } from '$lib/profile/profile-scope';
@@ -55,13 +56,18 @@
 			: { href: '/p/view', label: m.framework_page_all_profiles() }
 	);
 
-	const payload = $derived(
-		!databaseStore.doc || (sub !== null && !profiles.some((p) => p.base === base))
-			? null
-			: scope === 'loaded'
-				? databaseStore.getLoadedProfilePayload(main, sub)
-				: databaseStore.getProfilePayload(sub ?? main)
-	);
+	const payload = $derived.by(() => {
+		const built =
+			!databaseStore.doc || (sub !== null && !profiles.some((p) => p.base === base))
+				? null
+				: scope === 'loaded'
+					? databaseStore.getLoadedProfilePayload(main, sub)
+					: databaseStore.getProfilePayload(sub ?? main);
+		// The card forms follow the shown profile's taboo setting; they are kept apart for each, so a
+		// switch between profiles never mixes them.
+		countTaboo(built?.settings.taboo === true);
+		return built;
+	});
 	setProfileContext({
 		get payload() {
 			return payload;

@@ -683,9 +683,9 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 		[
 			{
 				id: 'movementCards',
-				slug: 'movement-card-usage',
+				slug: 'mobility-card-usage',
 				label: m.framework_label_movement_cards,
-				why: 'Their abilities answer moving: cards that move you or another investigator, give a Move, or connect locations (Shortcut, Pathfinder).',
+				why: 'Their abilities answer moving: Mobility cards, which move you or another investigator, give a Move, or connect locations (Shortcut, Pathfinder).',
 				fullWidth: true
 			}
 		]
@@ -835,6 +835,114 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				slug: 'covenant-usage',
 				label: m.framework_label_covenant_cards,
 				why: 'A deck holds only one Covenant: the ones either back can take, lit by the decks that ran each, so a valid one not yet played stands out.',
+				fullWidth: true
+			}
+		]
+	),
+	// Silas Marsh: after a chaos token is revealed, a committed skill goes back to his hand
+	investigatorWidgets(
+		['07005'],
+		[
+			{
+				id: 'silasCommitRevealSkills',
+				slug: 'commit-or-reveal-effect-skill-usage',
+				label: m.framework_label_commit_reveal_skills,
+				why: 'He takes a committed skill back after the chaos token is revealed: skills that already did their work when committed or on the reveal (Unrelenting, Eldritch Whispers) can come back for the next test.',
+				fullWidth: true
+			},
+			{
+				id: 'silasResultSkills',
+				slug: 'success-or-failure-bonus-skill-usage',
+				label: m.framework_label_result_bonus_skills,
+				why: 'Skills that give something more if the test succeeds or fails, or by how much (Deduction, Daring): seeing the token first, he can take one back when the result won\'t be the one it needs.',
+				fullWidth: true
+			}
+		]
+	),
+	// Daniela Reyes: after an enemy attacks her, 1 damage to it or an automatic evade
+	investigatorWidgets(
+		['08001'],
+		[
+			{
+				id: 'danielaThorns',
+				slug: 'thorns-card-usage',
+				label: m.framework_label_thorns_cards,
+				why: 'Her ability already hurts the enemy that attacked: cards that hurt it too (Guard Dog, Counterpunch).',
+				fullWidth: true
+			},
+			{
+				id: 'danielaAttackCancel',
+				slug: 'attack-canceling-card-usage',
+				label: m.framework_label_attack_cancel_cards,
+				why: 'Her ability answers an attack even if it was canceled: cards that cancel an attack (Dodge, Hypnotic Gaze), so she is attacked without being hurt.',
+				fullWidth: true
+			}
+		]
+	),
+	// Joe Diamond, Norman Withers: a card comes into play range now and then (the hunch, the top card)
+	investigatorWidgets(
+		['05002', '08004'],
+		[
+			{
+				id: 'anytimeFastEvents',
+				slug: 'anytime-fast-event-usage',
+				label: m.framework_label_anytime_fast_events,
+				why: 'Their ability lets them play a card that turns up (Joe\'s hunch, Norman\'s top card): Fast events with no window to play in, which can just be played as a bonus (Working a Hunch, Elusive).',
+				fullWidth: true
+			}
+		]
+	),
+	// Norman Withers: Livre d'Eibon, Written in the Stars and Astronomical Atlas play with skills
+	investigatorWidgets(
+		['08004'],
+		[
+			{
+				id: 'normanSkills',
+				slug: 'skill-usage',
+				label: m.framework_label_skill_cards,
+				why: 'Skills he can take, which Livre d\'Eibon, Written in the Stars and Astronomical Atlas play with from the top of his deck.',
+				fullWidth: true
+			}
+		]
+	),
+	// Trish Scarborough: after she discovers clues at a location with an enemy, another clue or an
+	// automatic evade
+	investigatorWidgets(
+		['07003'],
+		[
+			{
+				id: 'trishClues',
+				slug: 'clue-discovering-card-usage',
+				label: m.framework_label_clue_discovering_cards,
+				why: 'Her ability answers discovering clues at a location with an enemy: cards that discover clues.',
+				fullWidth: true
+			},
+			{
+				id: 'trishClueConsequence',
+				slug: 'clue-consequence-card-usage',
+				label: m.framework_label_clue_consequence_cards,
+				why: 'Clues discovered as a skill test\'s result, in ST.7 (Interrogate, Deduction), which her reaction follows.',
+				fullWidth: true
+			},
+			{
+				id: 'trishCluesWhileEngaged',
+				slug: 'clue-discovering-while-engaged-card-usage',
+				label: m.framework_label_clues_while_engaged_cards,
+				why: 'Clues discovered without an action that provokes attacks of opportunity, so while an enemy is engaged with her: a Fast event (Working a Hunch), an action that says so (Scene of the Crime), or a Fight, Evade or Parley.',
+				fullWidth: true
+			},
+			{
+				id: 'trishEvadePayoff',
+				slug: 'evade-payoff-card-usage',
+				label: m.framework_label_evade_payoff_cards,
+				why: 'Cards rewarding any evade, the automatic one her ability gives too (Pickpocketing, Dirty Fighting).',
+				fullWidth: true
+			},
+			{
+				id: 'trishEnemyPresence',
+				slug: 'enemy-presence-card-usage',
+				label: m.framework_label_enemy_presence_cards,
+				why: 'Her ability needs an enemy where she finds clues: cards better with an enemy at her location or an exhausted one (Scene of the Crime, Clean Sneak), or that keep one engaged (String Along) or exhausted (Handcuffs) instead of getting rid of it.',
 				fullWidth: true
 			}
 		]

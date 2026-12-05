@@ -6,6 +6,7 @@ import type { Card } from '@5argon/arkham-kohaku';
 import { queried, type CardFilter } from './card-query';
 import cardTags from '$lib/data/card-tags.json';
 import cardTagDetails from '$lib/data/card-tag-details.json';
+import cardTagTabooDetails from '$lib/data/card-tag-taboo-details.json';
 
 /** An upgrade of a customizable card, with the ids the printed card lacks. */
 interface UpgradeTags {
@@ -24,12 +25,33 @@ export interface TagDetail {
 }
 
 const DETAILS = cardTagDetails as unknown as Record<string, TagDetail[]>;
+/** The details of the cards the latest taboo list rewrites, under it. */
+const TABOO_DETAILS = cardTagTabooDetails as unknown as Record<string, TagDetail[]>;
 
-const { cards, upgrades } = cardTags as {
+const { cards, upgrades, taboo } = cardTags as {
 	/** A customizable card has the ids of all its upgrades here. */
 	cards: Record<string, string[]>;
 	upgrades: Record<string, UpgradeTags[]>;
+	/** The cards whose tags the latest taboo list changes: all their ids under it, the whole box. */
+	taboo?: Record<string, { tags: string[] }>;
 };
+
+const TABOO_TAGS = new Map<string, ReadonlySet<string>>(
+	Object.entries(taboo ?? {}).map(([code, box]) => [code, new Set(box.tags)])
+);
+
+/** Whether the latest taboo list changes the card's tags. */
+export const hasTabooBox = (code: string): boolean => TABOO_TAGS.has(code);
+
+/** The taboo forms: a card as the latest taboo list rewrites it. */
+const TABOO_FORMS = new WeakSet<Card>();
+
+/** Gives a copy of a card the tags it has under the latest taboo list, its whole box. */
+export function tabooTags(form: Card): void {
+	FORM_TAGS.set(form, TABOO_TAGS.get(form.code) ?? NO_TAGS);
+	FORM_UPGRADE.set(form, null);
+	TABOO_FORMS.add(form);
+}
 
 const TAGS = new Map<string, ReadonlySet<string>>(
 	Object.entries(cards).map(([code, ids]) => [code, new Set(ids)])
@@ -133,7 +155,7 @@ function tagsWhere(types: string | string[], alternatives: WantedDetails[]) {
 			const meets = (t: TagDetail) =>
 				ids.includes(t.type) && alternatives.some((details) => hasDetails(t, details));
 			return (
-				(DETAILS[c.code] ?? []).some(
+				((TABOO_FORMS.has(c) ? TABOO_DETAILS : DETAILS)[c.code] ?? []).some(
 					(t) =>
 						meets(t) && (upgrade === undefined || t.upgrade === undefined || t.upgrade === upgrade)
 				) || bondedCodes(c).some((code) => (DETAILS[code] ?? []).some(meets))

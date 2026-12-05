@@ -5,7 +5,7 @@ import { getAllCards } from '$lib/card-data';
 import { canonPlayerCards } from '$lib/campaign/decks/card-identity';
 import { INVESTIGATOR_RENDERERS } from '$lib/components/profile/_framework/investigator-renderers';
 import { SHARED_RENDERERS } from '$lib/components/profile/_framework/shared-renderers';
-import { anyForm, cardForms } from './card-forms';
+import { anyForm, cardForms, countTaboo } from './card-forms';
 import {
 	addsTwoCurses,
 	isBigSpending,
@@ -36,7 +36,8 @@ import {
 	isCustomizable,
 	isFastEvent,
 	isResourceTalent,
-	isTarot
+	isTarot,
+	worksWithBless
 } from './card-filters';
 import { askedTags, hasTag, isKnownTag, isTagged } from './card-tags';
 
@@ -243,5 +244,26 @@ describe('card tags', () => {
 			};
 			for (const has of filters) expect(has(stripped), c.name).toBe(has(c));
 		}
+	});
+
+	it('count a card as its latest taboo text only while the taboo list is counted', () => {
+		const byCode = (code: string) => getAllCards().find((c) => c.code === code)!;
+		// Wither: "a symbol token" under the taboo list; .35 Winchester: "a non-negative modifier". A
+		// [bless] token is both, so Sister Mary takes them only with taboo.
+		const wither = byCode('05157');
+		const winchester = byCode('06195');
+		try {
+			countTaboo(false);
+			expect(anyForm(worksWithBless)(wither)).toBe(false);
+			expect(anyForm(worksWithBless)(winchester)).toBe(false);
+			countTaboo(true);
+			expect(anyForm(worksWithBless)(wither)).toBe(true);
+			expect(anyForm(worksWithBless)(winchester)).toBe(true);
+			// The taboo form counts for every deck, like the printed one.
+			expect(cardForms(wither).length).toBe(2);
+		} finally {
+			countTaboo(false);
+		}
+		expect(anyForm(worksWithBless)(wither)).toBe(false);
 	});
 });

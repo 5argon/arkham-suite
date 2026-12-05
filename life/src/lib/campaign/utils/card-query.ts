@@ -4,7 +4,7 @@
  *  filter on a tag read off the very words a text search looks for (the bold actions, Fast) says the
  *  text instead, for arkham.build. */
 import type { Card } from '@5argon/arkham-kohaku';
-import { saysExactly } from './card-forms';
+import { saysExactly, tabooIsCounted } from './card-forms';
 
 export type CardFilter = ((c: Card) => boolean) & {
 	/** The filter in BuildQL, said exactly or not, to join into a bigger query. */
@@ -16,10 +16,17 @@ export type CardFilter = ((c: Card) => boolean) & {
 /** The filter, saying itself as `query`, and as `buildQl` when that finds the cards it takes. */
 export function queried(filter: (c: Card) => boolean, query: string): CardFilter {
 	const queriedFilter = (c: Card) => filter(c);
-	let exact: boolean | undefined;
+	// One answer with the taboo forms counted, one without.
+	const exact = new Map<boolean, boolean>();
 	return Object.defineProperties(queriedFilter, {
 		query: { value: query },
-		buildQl: { get: () => ((exact ??= saysExactly(queriedFilter)) ? query : undefined) }
+		buildQl: {
+			get: () => {
+				const taboo = tabooIsCounted();
+				if (!exact.has(taboo)) exact.set(taboo, saysExactly(queriedFilter));
+				return exact.get(taboo) ? query : undefined;
+			}
+		}
 	});
 }
 
