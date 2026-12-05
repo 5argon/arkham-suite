@@ -1,7 +1,12 @@
-<!-- @component The account-wide profile settings on /settings: tracked tiers and groups, owned products, visibility and log-only switches. Each change goes to `onChange` as the full settings JSON. -->
+<!-- @component The account-wide profile settings on /settings, one tab at a time: what the profile shows, campaigns, player cards and owned products. Each change goes to `onChange` as the full settings JSON. -->
+<script lang="ts" module>
+	export type SettingsTab = 'profile' | 'campaigns' | 'cards' | 'products';
+</script>
+
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
-	import { Checkbox, SectionSeparator, TextButton } from '@5argon/arkham-life-ui';
+	import { Checkbox, GraphicButton, SectionSeparator, TextButton } from '@5argon/arkham-life-ui';
+	import { ProductIcon } from '@5argon/arkham-icon';
 	import { awardStars } from '$lib/campaign/decks/card-views';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import { isReleased } from '$lib/campaign/utils/ownership';
@@ -17,6 +22,7 @@
 		productOther,
 		productReturnTo,
 		productStandalone,
+		color,
 		Product
 	} from '@5argon/arkham-kohaku';
 	import {
@@ -32,9 +38,12 @@
 
 	let {
 		initialSettings,
+		tab,
 		onChange
 	}: {
 		initialSettings: ProfileSettings;
+		/** The tab whose settings show. */
+		tab: SettingsTab;
 		/** Every change, as the full settings with the global switches replaced, in JSON. */
 		onChange: (json: string) => void;
 	} = $props();
@@ -143,6 +152,9 @@
 	function productLabel(p: Product): string {
 		return stringUtils.productName(p, true);
 	}
+	function productAccent(p: Product): string {
+		return color.getColor(color.productToColors(p), 950, false);
+	}
 
 	function changed() {
 		onChange(payload());
@@ -178,243 +190,255 @@
 	}
 </script>
 
-<!-- ── What the profile shows ─────────────────────────────────────────────── -->
-<div>
-	<SectionSeparator title={m.framework_globals_shows_title()} />
-	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_shows_description()}</p>
-	<div class="flex flex-col items-start gap-2">
-		<Checkbox
-			small
-			label={m.framework_globals_shows_campaigns()}
-			bind:checked={showCampaigns}
-			onChange={changed}
-		/>
-		<Checkbox
-			small
-			label={m.framework_globals_shows_player_cards()}
-			bind:checked={showPlayerCards}
-			onChange={changed}
-		/>
-		<Checkbox
-			small
-			label={m.framework_globals_shows_counted_decks()}
-			bind:checked={showCountedDecks}
-			onChange={changed}
-		/>
-	</div>
-</div>
+<div class="flex flex-col gap-6">
+	{#if tab === 'profile'}
+		<section>
+			<SectionSeparator title={m.framework_globals_shows_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_shows_description()}</p>
+			<div class="flex flex-col items-start gap-2">
+				<Checkbox
+					small
+					label={m.framework_globals_shows_campaigns()}
+					bind:checked={showCampaigns}
+					onChange={changed}
+				/>
+				<Checkbox
+					small
+					label={m.framework_globals_shows_player_cards()}
+					bind:checked={showPlayerCards}
+					onChange={changed}
+				/>
+				<Checkbox
+					small
+					label={m.framework_globals_shows_counted_decks()}
+					bind:checked={showCountedDecks}
+					onChange={changed}
+				/>
+			</div>
+		</section>
 
-<!-- ── Names and dates ───────────────────────────────────────────────────────────────── -->
-<div class="mt-6">
-	<SectionSeparator title={m.framework_globals_names_title()} />
-	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_names_description()}</p>
-	<div class="flex flex-col items-start gap-2">
-		<Checkbox
-			small
-			label={m.framework_globals_strip_campaign_names()}
-			bind:checked={stripCampaignNames}
-			onChange={changed}
-		/>
-		<Checkbox
-			small
-			label={m.framework_globals_strip_deck_names()}
-			bind:checked={stripDeckNames}
-			onChange={changed}
-		/>
-		<Checkbox
-			small
-			label={m.framework_globals_strip_dates()}
-			bind:checked={stripDates}
-			onChange={changed}
-		/>
-		{#if stripCampaignNames || stripDeckNames || stripDates}
+		<section>
+			<SectionSeparator title={m.framework_globals_log_only_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_log_only_description()}</p>
 			<Checkbox
 				small
-				label={m.framework_globals_strip_private_too()}
-				bind:checked={stripPrivateToo}
+				label={m.framework_globals_log_only_toggle()}
+				bind:checked={logOnly}
 				onChange={changed}
 			/>
-		{/if}
-	</div>
-</div>
+		</section>
 
-<!-- ── Coverage awards ─────────────────────────────────────────────────────── -->
-<div class="mt-6">
-	<SectionSeparator title={m.framework_globals_awards_title()} />
-	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_awards_description()}</p>
-	<div class="flex flex-wrap gap-4">
-		{#each COVERAGE_AWARDS as a (a)}
-			<Checkbox
-				label={m.framework_globals_award({ percent: a, stars: awardStars(a) })}
-				checked={coverageAwards.has(a)}
-				onChange={() => toggleAward(a)}
-			/>
-		{/each}
-	</div>
-</div>
-
-<!-- ── Default tracked difficulty tiers ───────────────────────────────────── -->
-<div class="mt-6">
-	<SectionSeparator title={m.framework_globals_tiers_title()} />
-	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_tiers_description()}</p>
-	<div class="flex flex-wrap gap-4">
-		{#each ALL_TIERS as t (t)}
-			<Checkbox
-				label={difficultyLabel(t)}
-				checked={trackedTiers.has(t)}
-				onChange={() => toggleTier(t)}
-			/>
-		{/each}
-	</div>
-	<div class="mt-3">
-		<Checkbox
-			small
-			label={m.framework_globals_hide_untracked_difficulty()}
-			bind:checked={hideExpert}
-			onChange={changed}
-		/>
-	</div>
-</div>
-
-<!-- ── Tracked campaign groups ────────────────────────────────────────────── -->
-<div class="mt-6">
-	<SectionSeparator title={m.framework_globals_campaign_groups_title()} />
-	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_campaign_groups_description()}</p>
-	<div class="flex flex-wrap gap-4">
-		{#each ALL_CAMPAIGN_GROUPS as g (g)}
-			<Checkbox
-				label={CAMPAIGN_GROUP_LABELS[g]}
-				checked={trackedCampaignGroups.has(g)}
-				onChange={() => toggleCampaignGroup(g)}
-			/>
-		{/each}
-	</div>
-</div>
-
-<!-- ── Archived Campaign visibility default ───────────────────────────────── -->
-<div class="mt-6">
-	<SectionSeparator title={m.framework_globals_archive_title()} />
-	<p class="text-primary-500 mb-2 text-sm">
-		{m.framework_globals_archive_description_1()}
-		<strong>{m.framework_globals_archive_display_in_profile()}</strong>
-		{m.framework_globals_archive_description_2()} <em>{m.framework_globals_archive_default()}</em>
-		{m.framework_globals_archive_description_3()}
-	</p>
-	<Checkbox
-		small
-		label={m.framework_globals_archive_hide_default()}
-		bind:checked={hideArchivesByDefault}
-		onChange={changed}
-	/>
-</div>
-
-<!-- ── Return-to campaigns ────────────────────────────────────────────────── -->
-<div class="mt-6">
-	<SectionSeparator title={m.framework_globals_return_to_title()} />
-	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_return_to_description()}</p>
-	<Checkbox
-		small
-		label={m.framework_globals_combine_return_to_toggle()}
-		bind:checked={combineReturnTo}
-		onChange={changed}
-	/>
-</div>
-
-<!-- ── Accessibility: log-only players ────────────────────────────────────── -->
-<div class="mt-6">
-	<SectionSeparator title={m.framework_globals_log_only_title()} />
-	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_log_only_description()}</p>
-	<Checkbox
-		small
-		label={m.framework_globals_log_only_toggle()}
-		bind:checked={logOnly}
-		onChange={changed}
-	/>
-</div>
-
-<!-- ── Checkboxes ─────────────────────────────────────────────────────────── -->
-<div class="mt-6">
-	<SectionSeparator title={m.framework_globals_checkboxes_title()} />
-	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_checkboxes_description()}</p>
-	<div class="flex flex-col items-start gap-2">
-		<Checkbox
-			small
-			label={m.cards_usage_split_levels()}
-			bind:checked={splitLevels}
-			onChange={changed}
-		/>
-		{#if owned.has(Product.ParallelInvestigators)}
-			<Checkbox
-				small
-				label={m.investigators_usage_parallel_apart()}
-				bind:checked={parallelApart}
-				onChange={changed}
-			/>
-		{/if}
-	</div>
-</div>
-
-<!-- ── Chapters ───────────────────────────────────────────────────────────── -->
-<div class="mt-6">
-	<SectionSeparator title={m.framework_globals_chapters_title()} />
-	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_chapters_description()}</p>
-	<div class="flex flex-col items-start gap-2">
-		<Checkbox
-			small
-			label={m.framework_globals_chapter_one_cards_only()}
-			bind:checked={chapterOneCardsOnly}
-			onChange={changed}
-		/>
-		<Checkbox
-			small
-			label={m.framework_globals_chapter_two_cards_only()}
-			bind:checked={chapterTwoCardsOnly}
-			onChange={changed}
-		/>
-	</div>
-</div>
-
-<!-- ── Page layouts ───────────────────────────────────────────────────────── -->
-<div class="mt-6">
-	<SectionSeparator title={m.framework_globals_layouts_title()} />
-	<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_layouts_description()}</p>
-	<Checkbox
-		small
-		label={m.framework_globals_always_default_layouts()}
-		bind:checked={alwaysDefaultLayouts}
-		onChange={changed}
-	/>
-</div>
-
-<!-- ── Owned products ─────────────────────────────────────────────────────── -->
-<div class="mt-6">
-	<SectionSeparator title={m.framework_globals_owned_title()} />
-	<p class="text-primary-500 mb-3 text-sm">{m.framework_globals_owned_description()}</p>
-	<div class="space-y-4">
-		{#each PRODUCT_GROUPS as group (group.label)}
-			{@const allOn = group.products.every((p) => owned.has(p))}
-			<div>
-				<div class="mb-1 flex items-center justify-between">
-					<h3 class="text-primary-700 dark:text-primary-300 text-sm font-semibold">
-						{group.label}
-					</h3>
-					<TextButton
-						size="xs"
-						label={allOn ? m.framework_clear_all() : m.framework_select_all()}
-						onClick={() => setGroup(group.products, !allOn)}
+		<section>
+			<SectionSeparator title={m.framework_globals_names_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_names_description()}</p>
+			<div class="flex flex-col items-start gap-2">
+				<Checkbox
+					small
+					label={m.framework_globals_strip_campaign_names()}
+					bind:checked={stripCampaignNames}
+					onChange={changed}
+				/>
+				<Checkbox
+					small
+					label={m.framework_globals_strip_deck_names()}
+					bind:checked={stripDeckNames}
+					onChange={changed}
+				/>
+				<Checkbox
+					small
+					label={m.framework_globals_strip_dates()}
+					bind:checked={stripDates}
+					onChange={changed}
+				/>
+				{#if stripCampaignNames || stripDeckNames || stripDates}
+					<Checkbox
+						small
+						label={m.framework_globals_strip_private_too()}
+						bind:checked={stripPrivateToo}
+						onChange={changed}
 					/>
-				</div>
-				<div class="grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-2">
-					{#each group.products as p (p)}
-						<Checkbox
-							small
-							label={productLabel(p)}
-							checked={owned.has(p)}
-							onChange={() => toggleOwned(p)}
+				{/if}
+			</div>
+		</section>
+
+		<section>
+			<SectionSeparator title={m.framework_globals_layouts_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_layouts_description()}</p>
+			<Checkbox
+				small
+				label={m.framework_globals_always_default_layouts()}
+				bind:checked={alwaysDefaultLayouts}
+				onChange={changed}
+			/>
+		</section>
+	{:else if tab === 'campaigns'}
+		<section>
+			<SectionSeparator title={m.framework_globals_tiers_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_tiers_description()}</p>
+			<div class="flex flex-wrap gap-x-4 gap-y-2">
+				{#each ALL_TIERS as t (t)}
+					<Checkbox
+						small
+						label={difficultyLabel(t)}
+						checked={trackedTiers.has(t)}
+						onChange={() => toggleTier(t)}
+					/>
+				{/each}
+			</div>
+			<div class="mt-3">
+				<Checkbox
+					small
+					label={m.framework_globals_hide_untracked_difficulty()}
+					bind:checked={hideExpert}
+					onChange={changed}
+				/>
+			</div>
+		</section>
+
+		<section>
+			<SectionSeparator title={m.framework_globals_campaign_groups_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_campaign_groups_description()}</p>
+			<div class="flex flex-col items-start gap-2">
+				{#each ALL_CAMPAIGN_GROUPS as g (g)}
+					<Checkbox
+						small
+						label={CAMPAIGN_GROUP_LABELS[g]}
+						checked={trackedCampaignGroups.has(g)}
+						onChange={() => toggleCampaignGroup(g)}
+					/>
+				{/each}
+			</div>
+		</section>
+
+		<section>
+			<SectionSeparator title={m.framework_globals_return_to_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_return_to_description()}</p>
+			<Checkbox
+				small
+				label={m.framework_globals_combine_return_to_toggle()}
+				bind:checked={combineReturnTo}
+				onChange={changed}
+			/>
+		</section>
+
+		<section>
+			<SectionSeparator title={m.framework_globals_archive_title()} />
+			<p class="text-primary-500 mb-2 text-sm">
+				{m.framework_globals_archive_description_1()}
+				<strong>{m.framework_globals_archive_display_in_profile()}</strong>
+				{m.framework_globals_archive_description_2()}
+				<em>{m.framework_globals_archive_default()}</em>
+				{m.framework_globals_archive_description_3()}
+			</p>
+			<Checkbox
+				small
+				label={m.framework_globals_archive_hide_default()}
+				bind:checked={hideArchivesByDefault}
+				onChange={changed}
+			/>
+		</section>
+	{:else if tab === 'cards'}
+		<section>
+			<SectionSeparator title={m.framework_globals_chapters_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_chapters_description()}</p>
+			<div class="flex flex-col items-start gap-2">
+				<Checkbox
+					small
+					label={m.framework_globals_chapter_one_cards_only()}
+					bind:checked={chapterOneCardsOnly}
+					onChange={changed}
+				/>
+				<Checkbox
+					small
+					label={m.framework_globals_chapter_two_cards_only()}
+					bind:checked={chapterTwoCardsOnly}
+					onChange={changed}
+				/>
+			</div>
+		</section>
+
+		<section>
+			<SectionSeparator title={m.framework_globals_checkboxes_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_checkboxes_description()}</p>
+			<div class="flex flex-col items-start gap-2">
+				<Checkbox
+					small
+					label={m.cards_usage_split_levels()}
+					bind:checked={splitLevels}
+					onChange={changed}
+				/>
+				{#if owned.has(Product.ParallelInvestigators)}
+					<Checkbox
+						small
+						label={m.investigators_usage_parallel_apart()}
+						bind:checked={parallelApart}
+						onChange={changed}
+					/>
+				{/if}
+			</div>
+		</section>
+
+		<section>
+			<SectionSeparator title={m.framework_globals_awards_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_awards_description()}</p>
+			<div class="flex flex-wrap gap-x-4 gap-y-2">
+				{#each COVERAGE_AWARDS as a (a)}
+					<Checkbox
+						small
+						label={m.framework_globals_award({ percent: a, stars: awardStars(a) })}
+						checked={coverageAwards.has(a)}
+						onChange={() => toggleAward(a)}
+					/>
+				{/each}
+			</div>
+		</section>
+	{:else}
+		<p class="text-primary-500 text-sm">{m.framework_globals_owned_description()}</p>
+		{#each PRODUCT_GROUPS as group (group.label)}
+			{@const ownedCount = group.products.filter((p) => owned.has(p)).length}
+			{@const allOn = ownedCount === group.products.length}
+			<section>
+				<SectionSeparator title={group.label}>
+					<span class="text-primary-500 ml-1 text-sm">{ownedCount} / {group.products.length}</span>
+					<span class="ml-2 align-middle">
+						<TextButton
+							size="xs"
+							label={allOn ? m.framework_clear_all() : m.framework_select_all()}
+							onClick={() => setGroup(group.products, !allOn)}
 						/>
+					</span>
+				</SectionSeparator>
+				<div class="product-tiles mt-2">
+					{#each group.products as p (p)}
+						<GraphicButton
+							small
+							fill
+							text={productLabel(p)}
+							graphic={`/image/product/${p}.webp`}
+							accentColor={productAccent(p)}
+							active={owned.has(p)}
+							onClick={() => toggleOwned(p)}
+						>
+							<ProductIcon product={p} />
+						</GraphicButton>
 					{/each}
 				</div>
-			</div>
+			</section>
 		{/each}
-	</div>
+	{/if}
 </div>
+
+<style>
+	/* Two columns on a phone, as many as fit from 220px up on wider screens. */
+	.product-tiles {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.25rem;
+	}
+
+	@media (min-width: 640px) {
+		.product-tiles {
+			grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+		}
+	}
+</style>

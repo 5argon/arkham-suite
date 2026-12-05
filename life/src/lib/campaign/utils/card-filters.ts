@@ -435,37 +435,32 @@ export const givesPassiveBoost = hasTagWhere(
 	{ action: '' }
 );
 
-/** Hurts an enemy back, or gains from being hurt: damage to the attacker or an attack at it (Guard Dog,
- *  Hunter's Armor), damage dealt when defeated (Brother Xavier), or a trigger on taking damage or horror
- *  that doesn't stop or heal it, nor works against you (Detective Sherman), unlike "I've had worse…",
- *  Bandages or Enchanted Armor. */
-export const isThorns = anyOf(
-	hasTag('c-thorns'),
-	allOf(
-		hasTag('timing-when-defeated'),
-		hasTag(
-			'damage-to-enemy-your-location',
-			'damage-to-each-enemy',
-			'damage-to-enemy-connecting-location',
-			'damage-to-attacking-enemy',
-			'damage-to-engaged-enemy'
-		)
-	),
-	allOf(
-		hasTagWhere(['timing-when-take-damage', 'timing-when-take-horror'], { penalty: '' }),
-		lacksTag(
-			'cancel-damage',
-			'cancel-horror',
-			'ignore-damage',
-			'ignore-horror',
-			'heal-damage-you',
-			'heal-damage-investigator',
-			'heal-damage-ally',
-			'heal-damage-self',
-			'heal-horror-you',
-			'heal-horror-investigator',
-			'heal-horror-ally',
-			'heal-horror-self'
+/** Pays you back for being hurt: damage dealt when it is defeated (Brother Xavier), or a trigger on taking
+ *  damage or horror that doesn't stop or heal it, nor works against you (Detective Sherman, Lesson Learned),
+ *  unlike "I've had worse…", Bandages or Enchanted Armor. Hurting the attacker back is `c-thorns` instead. */
+export const isHurtPayoff = allOf(
+	lacksTag('c-thorns'),
+	anyOf(
+		allOf(
+			hasTag('timing-when-defeated'),
+			hasTag(
+				'damage-to-enemy-your-location',
+				'damage-to-each-enemy',
+				'damage-to-enemy-connecting-location',
+				'damage-to-attacking-enemy',
+				'damage-to-engaged-enemy'
+			)
+		),
+		allOf(
+			hasTagWhere(['timing-when-take-damage', 'timing-when-take-horror'], { penalty: '' }),
+			lacksTag(
+				'cancel-damage',
+				'cancel-horror',
+				'ignore-damage',
+				'ignore-horror',
+				'c-heal-damage',
+				'c-heal-horror'
+			)
 		)
 	)
 );

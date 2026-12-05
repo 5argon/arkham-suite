@@ -51,9 +51,10 @@ const fields = cardFields({
 	}
 });
 
-/** The player cards a query finds against those the filter does, by name, where they differ. */
+/** The player cards a query finds against those the filter does, by name, where they differ. A
+ *  customizable card is read whole, as the query reads it. */
 function disagreement(filter: CardFilter): string[] {
-	const compiled = compileBuildQl(filter.buildQl!, fields);
+	const compiled = compileBuildQl(filter.query!, fields);
 	if ('error' in compiled) return [JSON.stringify(compiled.error)];
 	return canonPlayerCards()
 		.filter((c: Card) => compiled.test(c) !== filter(c))
@@ -86,10 +87,19 @@ describe('card queries', () => {
 		);
 	});
 
+	it('say nothing where a customizable card in a query parts from its forms in a list', () => {
+		// Hunter's Armor has `c-thorns` by Armor of Thorns: a query never finds it lacking that, a list of
+		// cards takes it with Hexdrinker.
+		expect(lacksTag('c-thorns').query).toBe('ct !== "c-thorns"');
+		expect(lacksTag('c-thorns').buildQl).toBeUndefined();
+		expect(filters.isHurtPayoff.buildQl).toBeUndefined();
+		expect(hasTag('c-thorns').buildQl).toBe('ct == "c-thorns"');
+	});
+
 	it('find the same cards as their filters', () => {
 		const said = Object.entries(filters).filter(
 			(entry): entry is [string, CardFilter] =>
-				typeof entry[1] === 'function' && 'buildQl' in entry[1] && !!entry[1].buildQl
+				typeof entry[1] === 'function' && 'query' in entry[1] && !!entry[1].query
 		);
 		const made: [string, CardFilter][] = [
 			['hasTrait', hasTrait('spell', 'tome')],
@@ -104,7 +114,7 @@ describe('card queries', () => {
 		];
 		// A text search only roughly follows the tags of the bold actions and Fast.
 		const exact = [...said, ...made].filter(
-			([, f]) => !fieldsOf(tokenizeBuildQl(f.buildQl!)).some((field) => field.alias === 'text')
+			([, f]) => !fieldsOf(tokenizeBuildQl(f.query!)).some((field) => field.alias === 'text')
 		);
 		expect(exact.map(([name]) => name)).toContain('isBigSpending');
 		expect(exact.map(([name]) => name)).toContain('isInvestigationSucceedBy');

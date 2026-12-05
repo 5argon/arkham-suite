@@ -2189,37 +2189,42 @@ rule: ct == "uses-support-supply"
 11111 Nose to the Grindstone
 51005 Contraband
 
-## thornsCards (28)
+## thornsCards (15)
 title: Thorns Card Usage
-why: Cards that hurt an enemy back: damage to the attacker or an attack at it (Guard Dog, Hunter's Armor), damage dealt when defeated (Brother Xavier), or something gained each time you are hurt (Detective Sherman). Not stopping the hit ("I've had worse…").
-rule: ct == "c-thorns" | (ct == "timing-when-defeated" & ct ?? ["damage-to-enemy-your-location", "damage-to-each-enemy", "damage-to-enemy-connecting-location", "damage-to-attacking-enemy", "damage-to-engaged-enemy"]) | (ct ?? ["timing-when-take-damage{penalty:}", "timing-when-take-horror{penalty:}"] & ct !?? ["cancel-damage", "cancel-horror", "ignore-damage", "ignore-horror", "heal-damage-you", "heal-damage-investigator", "heal-damage-ally", "heal-damage-self", "heal-horror-you", "heal-horror-investigator", "heal-horror-ally", "heal-horror-self"])
+why: Cards that hurt the enemy that attacked: damage to the attacker (Guard Dog, Hunter's Armor) or an attack aimed at it (Counterpunch, Survival Knife). Not a gain from being hurt, which is Hurt Payoff.
+rule: ct == "c-thorns"
 01521 Guard Dog
-02106 Brother Xavier
 02153 Hypnotic Gaze
 03106 Heroic Rescue
-03315 Key of Ys
 04017 Survival Knife
 06234 Heroic Rescue
 08026 Dodge
 09021 Hunter's Armor
 09034 Guard Dog
+11038 Oculus Mortuum
+12026 Counterattack
+53002 Survival Knife
+60112 Counterpunch
+60122 Counterpunch
+60158 Service Revolver
+60423 Hypnotic Gaze
+
+## hurtPayoffCards (14)
+title: Hurt Payoff Card Usage
+why: Cards that pay you back for being hurt: something gained when you take damage or horror (Detective Sherman, Lesson Learned), or damage dealt when it is defeated (Brother Xavier). Not stopping or healing the hit ("I've had worse…", Bandages), and not hurting the attacker, which is Thorns.
+02106 Brother Xavier
+03315 Key of Ys
+09021 Hunter's Armor
 09041 Empirical Hypothesis
 09061 Honed Instinct
 10111 Sparrow Mask
 10119 "Devil"
-11038 Oculus Mortuum
 12016 Bodyguard
-12026 Counterattack
 12027 Bodyguard
 12058 Cloak of Resonance
 12060 Jim Culver
-53002 Survival Knife
-60112 Counterpunch
-60122 Counterpunch
 60124 Lesson Learned
-60158 Service Revolver
 60177 Detective Sherman
-60423 Hypnotic Gaze
 60479 Jim Culver
 
 ## bigHandCards (17)
@@ -5350,7 +5355,6 @@ rule: t == "asset" & tr == "tome"
 
 ## relicAssets (80)
 title: Relic Asset Usage
-rule: t == "asset" & tr == "relic"
 01541 Disc of Itzamna
 01571 Grotesque Statue
 01595 Elder Sign Amulet
@@ -8712,7 +8716,6 @@ rule: ia = "01004" & ct == "c-self-harm-horror"
 title: 2 or More Health Card Usage
 why: Damage placed on his assets feeds his ability: assets with 2 or more health to take it.
 ability: You begin the game with Sophie <i>(In Loving Memory)</i> in play. / [reaction] After damage is placed on a card you control: Draw 1 card. (Limit once per phase.) / [elder_sign] effect: +1 for each damage on Mark Harrigan.
-rule: ia = "03001" & hp >= 2
 01518 Beat Cop
 01521 Guard Dog
 01528 Beat Cop
@@ -8981,7 +8984,6 @@ rule: ia = "03004" & ct == "uses-starting-charge"
 title: Expendable Asset Usage
 why: He plays an asset from his discard pile after defeating an enemy, so assets worth losing and playing again: a non-ally with health or sanity that can be defeated, or any asset, ally too, whose uses playing it again renews (Canteen, Venturer). Not uses that refill themselves each round (Prophetic).
 ability: [reaction] After you defeat an enemy: Play an asset from your discard pile <i>(paying its cost)</i>. (Limit once per round.) / [elder_sign] effect: +2. If this test is successful, return 1 card from your discard pile to your hand.
-rule: ia = "03005" & t == "asset" & ((tr !== "ally" & (hp >= 1 | sa >= 1)) | (ct == "c-uses" & ct !== "uses-replenish{conditional:false}"))
 01516 .45 Automatic
 01519 First Aid
 01572 Leather Coat
@@ -9599,7 +9601,6 @@ rule: (ia = "04004" | ia = "90081") & ct == "c-bless"
 title: Health / Sanity Asset Usage
 why: He grows stronger with each damage and horror on him, so he stays near defeat: assets, allies too, with 2 or more health or sanity to take hits for him.
 ability: You get +1 [willpower] and +1 [intellect] for each horror on you. / You get +1 [combat] and +1 [agility] for each damage on you. / [elder_sign] effect: +0. You may either heal 1 damage or horror, or take 1 direct damage or direct horror.
-rule: ia = "04005" & t == "asset" & (hp >= 2 | sa >= 2)
 01572 Leather Coat
 01582 Aquinnah
 01594 Bulletproof Vest
@@ -10115,7 +10116,6 @@ rule: ia = "06002" & ct == "deck-search-encounter"
 title: Non-Ally Health / Sanity Asset Usage
 why: When an asset of his is defeated he gains a resource for each damage and horror on it and shuffles it back: assets other than allies with health or sanity (Bulletproof Vest, Leather Coat).
 ability: [reaction] When an asset you control is defeated: Gain X resources, where X is the total amount of damage and horror on that asset. Shuffle that asset into your deck. / [elder_sign] effect: +2. You may move up to 2 damage and/or horror from Tommy Muldoon to an asset you control, or vice versa.
-rule: ia = "06001" & t == "asset" & (hp >= 1 | sa >= 1) & tr !== "ally"
 01572 Leather Coat
 01594 Bulletproof Vest
 01595 Elder Sign Amulet

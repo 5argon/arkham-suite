@@ -1,20 +1,39 @@
 <script lang="ts">
 	import {
 		BackButton,
+		Button,
+		FaIconType,
 		MarginFull,
 		PageLead,
 		SectionSeparator,
-		TextButton,
+		Tabs,
 		getToastContext
 	} from '@5argon/arkham-life-ui';
+	import type { Snapshot } from '@sveltejs/kit';
 	import * as m from '$lib/paraglide/messages.js';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { resolveProfileSettings } from '$lib/campaign/profile/profile-settings';
-	import ProfileGlobalsEditor from '$lib/components/profile/_framework/ProfileGlobalsEditor.svelte';
+	import ProfileGlobalsEditor, {
+		type SettingsTab
+	} from '$lib/components/profile/_framework/ProfileGlobalsEditor.svelte';
 	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 
 	const initialSettings = $derived(resolveProfileSettings(databaseStore.doc?.profileSettings));
+
+	const TABS: { key: SettingsTab; label: string }[] = [
+		{ key: 'profile', label: m.settings_tab_profile() },
+		{ key: 'campaigns', label: m.settings_tab_campaigns() },
+		{ key: 'cards', label: m.settings_tab_player_cards() },
+		{ key: 'products', label: m.framework_globals_owned_title() }
+	];
+	let tab = $state<SettingsTab>('profile');
+	const tabIndex = $derived(TABS.findIndex((t) => t.key === tab));
+
+	export const snapshot: Snapshot<SettingsTab> = {
+		capture: () => tab,
+		restore: (value) => (tab = value)
+	};
 
 	const toast = getToastContext();
 	// Remounts the editor after a reset so its controls show the defaults.
@@ -51,23 +70,33 @@
 	<PageLead title={m.settings_title()} description={m.settings_description()} />
 
 	<DatabaseGate>
+		<div class="mb-4">
+			<Tabs
+				direction="horizontal"
+				activeTabIndex={tabIndex}
+				onTabChange={(i) => (tab = TABS[i]?.key ?? 'profile')}
+				tabs={TABS.map((t) => ({ label: t.label }))}
+			/>
+		</div>
 		{#key editorNonce}
 			<ProfileGlobalsEditor
 				{initialSettings}
+				{tab}
 				onChange={(json) => databaseStore.setProfileSettings(json)}
 			/>
 		{/key}
 
-		<div class="mt-8">
+		<div class="mt-10">
 			<SectionSeparator title={m.settings_reset_title()} />
-			<div class="flex flex-wrap gap-4">
-				<TextButton
-					tone="warning"
+			<div class="mt-2 flex flex-wrap gap-2">
+				<Button
+					icon={FaIconType.Reset}
 					label={m.settings_reset_pages_button()}
 					onClick={() => (pendingReset = 'pages')}
 				/>
-				<TextButton
-					tone="warning"
+				<Button
+					danger
+					icon={FaIconType.Reset}
 					label={m.settings_reset_all_button()}
 					onClick={() => (pendingReset = 'all')}
 				/>

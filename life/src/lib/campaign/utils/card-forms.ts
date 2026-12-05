@@ -2,6 +2,7 @@
  *  any of them fits; what an investigator can take is judged with the level its boxes make the card. */
 import type { Card, CustomizationOption } from '@5argon/arkham-kohaku';
 import { narrowTags } from './card-tags';
+import { getAllCards } from '$lib/card-data';
 
 /** A customizable card as printed or with one of its upgrades. Any other card has only itself. */
 interface CardForm {
@@ -84,6 +85,16 @@ export const anyForm =
 	(pred: (form: Card) => boolean) =>
 	(card: Card): boolean =>
 		cardForms(card).some((form) => pred(form.card));
+
+let customizableCards: Card[] | undefined;
+
+/** Whether a query of the filter finds the cards it takes. A query reads a customizable card with every
+ *  upgrade at once, a list takes it when one of its forms fits, so the two part when the filter lacks what
+ *  only another upgrade gives (Hunter's Armor with Hexdrinker lacks `c-thorns`, the card has it). */
+export function saysExactly(filter: (c: Card) => boolean): boolean {
+	customizableCards ??= getAllCards().filter((c) => c.customizationOptions);
+	return customizableCards.every((card) => filter(card) === anyForm(filter)(card));
+}
 
 /** The form as a deck may hold it, for a deckbuilding check: at each level it can be, with its own boxes
  *  or more, and beside an upgrade whose trait or tag can be what lets it in. */

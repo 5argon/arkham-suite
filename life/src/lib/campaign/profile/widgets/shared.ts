@@ -29,7 +29,9 @@ const WHY: Record<string, string> = {
 		'Cards that place, move or pool ammo for other assets (Extra Ammunition, Cleaning Kit).',
 	supplySupportCards: 'Cards that place, move or pool supplies for other assets (Venturer).',
 	thornsCards:
-		'Cards that hurt an enemy back: damage to the attacker or an attack at it (Guard Dog, Hunter\'s Armor), damage dealt when defeated (Brother Xavier), or something gained each time you are hurt (Detective Sherman). Not stopping the hit ("I\'ve had worse…").',
+		"Cards that hurt the enemy that attacked: damage to the attacker (Guard Dog, Hunter's Armor) or an attack aimed at it (Counterpunch, Survival Knife). Not a gain from being hurt, which is Hurt Payoff.",
+	hurtPayoffCards:
+		'Cards that pay you back for being hurt: something gained when you take damage or horror (Detective Sherman, Lesson Learned), or damage dealt when it is defeated (Brother Xavier). Not stopping or healing the hit ("I\'ve had worse…", Bandages), and not hurting the attacker, which is Thorns.',
 	bigHandCards:
 		"Cards that want a big hand: scaling with the cards in it, or raising your hand size (Harvey Walters's cards).",
 	handDiscardCards:
@@ -743,6 +745,15 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'thornsCards',
 		'thorns-card-usage',
 		m.framework_label_thorns_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'hurtPayoffCards',
+		'hurt-payoff-card-usage',
+		m.framework_label_hurt_payoff_cards,
 		'playerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',

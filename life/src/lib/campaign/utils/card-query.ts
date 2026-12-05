@@ -4,15 +4,23 @@
  *  filter on a tag read off the very words a text search looks for (the bold actions, Fast) says the
  *  text instead, for arkham.build. */
 import type { Card } from '@5argon/arkham-kohaku';
+import { saysExactly } from './card-forms';
 
 export type CardFilter = ((c: Card) => boolean) & {
+	/** The filter in BuildQL, said exactly or not, to join into a bigger query. */
+	readonly query?: string;
 	/** The same filter in BuildQL, when it says it exactly. */
-	buildQl?: string;
+	readonly buildQl?: string;
 };
 
-/** The filter, saying itself as `buildQl`. */
-export function queried(filter: (c: Card) => boolean, buildQl: string): CardFilter {
-	return Object.assign((c: Card) => filter(c), { buildQl });
+/** The filter, saying itself as `query`, and as `buildQl` when that finds the cards it takes. */
+export function queried(filter: (c: Card) => boolean, query: string): CardFilter {
+	const queriedFilter = (c: Card) => filter(c);
+	let exact: boolean | undefined;
+	return Object.defineProperties(queriedFilter, {
+		query: { value: query },
+		buildQl: { get: () => ((exact ??= saysExactly(queriedFilter)) ? query : undefined) }
+	});
 }
 
 /** A query to join with `joiner`: in parentheses when it joins its own parts with the other one. */
@@ -48,14 +56,14 @@ export function searchQueryOf({ scope, query }: { scope: string | null; query: s
 /** Every one of the filters. Says itself when each of them does. */
 export function allOf(...filters: CardFilter[]): CardFilter {
 	const all = (c: Card) => filters.every((f) => f(c));
-	const buildQl = allQueries(...filters.map((f) => f.buildQl));
-	return buildQl === undefined ? all : queried(all, buildQl);
+	const query = allQueries(...filters.map((f) => f.query));
+	return query === undefined ? all : queried(all, query);
 }
 
 /** Any of the filters. Says itself when each of them does. */
 export function anyOf(...filters: CardFilter[]): CardFilter {
 	const any = (c: Card) => filters.some((f) => f(c));
-	const queries = filters.map((f) => f.buildQl);
+	const queries = filters.map((f) => f.query);
 	if (queries.some((q) => q === undefined)) return any;
 	return queried(any, (queries as string[]).map((q) => joinable(q, '|')).join(' | '));
 }
