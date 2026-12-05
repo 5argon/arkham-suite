@@ -9,7 +9,7 @@ import {
 	type DecodedMeta
 } from '@5argon/arkham-kohaku';
 import { cardByCode, createCardResolver } from '$lib/card-data';
-import { cardForms, formInDecks } from '$lib/campaign/utils/card-forms';
+import { cardForms, formInDecks, tabooIsCounted } from '$lib/campaign/utils/card-forms';
 import {
 	canonPlayerCards,
 	cardClasses,
@@ -106,11 +106,12 @@ const printingsOn = (investigator: CardCode, back: CardBack): Card[] => {
 	);
 };
 
-/** `make` worked out once for each back of an investigator. */
+/** `make` worked out once for each back of an investigator, and apart with the latest taboo list counted
+ *  or not, since that changes the cards' forms. */
 function perBack<T>(make: (investigator: CardCode, back: CardBack) => T) {
 	const known = new Map<string, T>();
 	return (investigator: CardCode, back: CardBack = 'regular'): T => {
-		const key = `${back} ${investigator}`;
+		const key = `${back} ${investigator} ${tabooIsCounted()}`;
 		let value = known.get(key);
 		if (value === undefined) known.set(key, (value = make(investigator, back)));
 		return value;

@@ -32,7 +32,7 @@ function placed(rows: ProfileRow[]): string[] {
 
 describe('resolveProfileSettings (per-campaign layouts)', () => {
 	it('falls back to a fresh layout on null / garbage', () => {
-		expect(resolveProfileSettings(null).v).toBe(5);
+		expect(resolveProfileSettings(null).v).toBe(6);
 		expect(resolveProfileSettings(null).trackedTiers).toEqual(['standard', 'hard']);
 		expect(resolveProfileSettings(undefined).ownedProducts).toBeNull();
 		expect(resolveProfileSettings('not json').panes).toEqual(freshDefaultPanes());
@@ -41,7 +41,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 
 	it('the default shared panes mix split and full rows and exclude campaignDetail', () => {
 		const panes = DEFAULT_PROFILE_SETTINGS.panes;
-		expect(DEFAULT_PROFILE_SETTINGS.v).toBe(5);
+		expect(DEFAULT_PROFILE_SETTINGS.v).toBe(6);
 		expect(panes.home[0]).toEqual({ kind: 'full', slot: { id: 'campaignOverview' } });
 		expect(SHARED_PANES.some((pane) => panes[pane].some((r) => r.kind === 'split'))).toBe(true);
 		// A campaign's detail page has its own layout, so campaignDetail is not a shared pane.
@@ -69,7 +69,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 			campaignExtras: { eote: [{ kind: 'full', slot: { id: 'eoeCity' } }] }
 		});
 		const s = resolveProfileSettings(v3);
-		expect(s.v).toBe(5);
+		expect(s.v).toBe(6);
 		expect(s.ownedProducts).toEqual(['dwlc', 'rtnotz']);
 		expect(s.trackedTiers).toEqual(['hard']);
 		expect(s.hideUntrackedDifficultyAchievements).toBe(false);
@@ -186,7 +186,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 			campaigns: { eote: [{ kind: 'full', slot: { id: 'eoeCity' } }] }
 		});
 		const s = resolveProfileSettings(v4);
-		expect(s.v).toBe(5);
+		expect(s.v).toBe(6);
 		expect(placed(s.panes.home)).toEqual(['calendar']);
 		expect(placed(s.campaigns.eote)).toEqual(['eoeCity']);
 		const defaults = freshDefaultPanes();
@@ -375,4 +375,14 @@ describe('home layout without the clear grid', () => {
 		expect(s.panes.home).toEqual([{ kind: 'full', slot: { id: 'campaignOverview' } }]);
 		expect(s.panes.campaignsHome).toEqual([{ kind: 'full', slot: { id: 'clearGrid' } }]);
 	});
+
+	it('counts the latest taboo list unless a format 6 says not to', () => {
+		expect(DEFAULT_PROFILE_SETTINGS.taboo).toBe(true);
+		expect(resolveProfileSettings(null).taboo).toBe(true);
+		// Format 5 wrote the old default, off, without anyone choosing it.
+		expect(resolveProfileSettings(JSON.stringify({ v: 5, taboo: false })).taboo).toBe(true);
+		expect(resolveProfileSettings(JSON.stringify({ v: 6, taboo: false })).taboo).toBe(false);
+		expect(resolveProfileSettings(JSON.stringify({ v: 6 })).taboo).toBe(true);
+	});
 });
+

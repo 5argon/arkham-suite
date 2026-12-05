@@ -16,7 +16,6 @@ import {
 	isSelfDiscardingAsset,
 	isValueAlly,
 	isTestless,
-	isStatFreeSupport,
 	usesSpellAction,
 	soaksFourOrMore,
 	paysOffDefeat,
@@ -188,8 +187,6 @@ describe('card tags', () => {
 		}
 		// Double Team is support, with your agility.
 		expect(hasTag('c-support')(named('Double Team'))).toBe(true);
-		expect(isStatFreeSupport(named('Double Team'))).toBe(false);
-		expect(isStatFreeSupport(named('Stand Together'))).toBe(true);
 		// Played with an action, or an [action] ability; not a Fast event nor a skill.
 		expect(usesSpellAction(named('Shrivelling'))).toBe(true);
 		expect(usesSpellAction(named('Ward of Protection'))).toBe(false);
@@ -261,6 +258,13 @@ describe('card tags', () => {
 			expect(anyForm(worksWithBless)(winchester)).toBe(true);
 			// The taboo form counts for every deck, like the printed one.
 			expect(cardForms(wither).length).toBe(2);
+			// A widget's card list follows the setting both ways, nothing kept from the other mode.
+			const mary = () => INVESTIGATOR_RENDERERS.maryBless.cards!('07001');
+			expect(mary().has('06195')).toBe(true);
+			countTaboo(false);
+			expect(mary().has('06195')).toBe(false);
+			countTaboo(true);
+			expect(mary().has('06195')).toBe(true);
 		} finally {
 			countTaboo(false);
 		}

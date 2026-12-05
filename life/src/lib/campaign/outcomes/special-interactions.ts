@@ -11,9 +11,18 @@ import {
 	type RosterInvestigator
 } from '@5argon/arkham-campaign-data';
 import type { CardCode } from '@5argon/arkham-kohaku';
+import { canonInvestigator } from '../decks/card-identity';
 import type { CampaignRecord } from '../records/campaign-record';
 import { recordsByFamily } from '../records/campaign-family';
 import { recentFirst } from '../utils/tally';
+
+/** A play that triggered a moment. */
+export interface SpecialInteractionPlay {
+	campaignId: string;
+	/** The investigators that met a roster gate, as canonical codes; absent for a log-proven moment,
+	 *  which every deck of the play shares. */
+	investigators?: CardCode[];
+}
 
 /** State only: the text and gating condition re-derive from `(family, id)` via campaign-data. */
 export interface SpecialInteractionState {
@@ -22,6 +31,9 @@ export interface SpecialInteractionState {
 	/** Investigators that satisfied a roster gate, most recent first, capped; empty for
 	 *  log-proven moments. */
 	triggeredBy: CardCode[];
+	/** The plays that triggered it, most recent first: its decks are theirs. Absent in a format 87
+	 *  file. */
+	plays?: SpecialInteractionPlay[];
 }
 
 export interface CampaignSpecialInteractions {
@@ -33,6 +45,8 @@ interface PartialInteraction {
 	def: SpecialInteractionDef;
 	/** Null when the def has no `infer` rule. */
 	inferTriggered: boolean | null;
+	/** The plays its `infer` rule proved it in, most recent first. */
+	inferPlays: string[];
 	/** Plays that reached the gating scenario, most recent first. */
 	rosterPlays: { campaignId: string; finishDate: number | null }[];
 }
@@ -80,10 +94,17 @@ export function buildSpecialInteractions(
 			// A moment without curated text would render blank.
 			if (def.optional || !enSi[def.id]?.text) continue;
 			let inferTriggered: boolean | null = null;
+			let inferPlays: string[] = [];
 			if (def.infer) {
-				inferTriggered = reachedByPlay.some(
+				const proved = reachedByPlay.filter(
 					(p) => evaluateInference(def.infer!, p.rec.recorded) === true
 				);
+				inferTriggered = proved.length > 0;
+				inferPlays = recentFirst(
+					proved
+						.filter((p) => p.rec.campaignId)
+						.map((p) => ({ campaignId: p.rec.campaignId!, finishDate: p.rec.finishDate ?? null }))
+				).map((p) => p.campaignId);
 			}
 			const rosterPlays = def.infer
 				? []
@@ -92,7 +113,7 @@ export function buildSpecialInteractions(
 							.filter((p) => p.reached.has(def.scenario) && p.rec.campaignId)
 							.map((p) => ({ campaignId: p.rec.campaignId!, finishDate: p.rec.finishDate ?? null }))
 					);
-			interactions.push({ def, inferTriggered, rosterPlays });
+			interactions.push({ def, inferTriggered, inferPlays, rosterPlays });
 		}
 		if (interactions.length) out.push({ family, interactions });
 	}
@@ -118,30 +139,31 @@ export function resolveSpecialInteractions(
 	return partials.map((p) => ({
 		family: p.family,
 		interactions: p.interactions.map((it): SpecialInteractionState => {
-			let triggered: boolean;
-			const via: CardCode[] = [];
-			if (it.def.infer) {
-				triggered = it.inferTriggered === true;
-			} else {
-				triggered = false;
-				const seen = new Set<string>();
-				for (const rp of it.rosterPlays) {
-					const { matched, investigators } = evaluateSpecialInteractionMatch(
-						it.def,
-						roster(rp.campaignId)
-					);
-					if (!matched) continue;
-					triggered = true;
-					for (const code of investigators) {
-						if (!seen.has(code)) {
-							seen.add(code);
-							via.push(code as CardCode);
-						}
-					}
-					if (via.length >= VIA_CAP) break;
-				}
+			if (it.def.infer)
+				return {
+					id: it.def.id,
+					triggered: it.inferTriggered === true,
+					triggeredBy: [],
+					plays: it.inferPlays.map((campaignId) => ({ campaignId }))
+				};
+			const via = new Set<CardCode>();
+			const plays: SpecialInteractionPlay[] = [];
+			for (const rp of it.rosterPlays) {
+				const { matched, investigators } = evaluateSpecialInteractionMatch(
+					it.def,
+					roster(rp.campaignId)
+				);
+				if (!matched) continue;
+				const codes = investigators as CardCode[];
+				plays.push({ campaignId: rp.campaignId, investigators: codes.map(canonInvestigator) });
+				for (const code of codes) via.add(code);
 			}
-			return { id: it.def.id, triggered, triggeredBy: via.slice(0, VIA_CAP) };
+			return {
+				id: it.def.id,
+				triggered: plays.length > 0,
+				triggeredBy: [...via].slice(0, VIA_CAP),
+				plays
+			};
 		})
 	}));
 }

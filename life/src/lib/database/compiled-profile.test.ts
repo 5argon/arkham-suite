@@ -239,7 +239,7 @@ function payload(): ProfilePayload {
 			}
 		},
 		settings: {
-			v: 5,
+			v: 6,
 			ownedProducts: null,
 			trackedTiers: [],
 			trackedCampaignGroups: [],

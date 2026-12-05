@@ -401,9 +401,9 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			},
 			{
 				id: 'statFreeSupport',
-				slug: 'stat-free-support-card-usage',
-				label: m.framework_label_stat_free_support,
-				why: "Helping the others is what they can do best: support cards (draw, heal, resources, commits to their tests, moving them) that need no skill of theirs. Not ones that test their own skill, add it to another's test (Double Team), or tank, which brings attacks onto them.",
+				slug: 'support-card-usage',
+				label: m.framework_label_support_cards,
+				why: 'Helping the others is what they can do best: support cards, which draw, heal, give resources, commit to their tests or move them.',
 				fullWidth: true
 			}
 		]
@@ -854,7 +854,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'silasResultSkills',
 				slug: 'success-or-failure-bonus-skill-usage',
 				label: m.framework_label_result_bonus_skills,
-				why: 'Skills that give something more if the test succeeds or fails, or by how much (Deduction, Daring): seeing the token first, he can take one back when the result won\'t be the one it needs.',
+				why: "Skills that give something more if the test succeeds or fails, or by how much (Deduction, Daring): seeing the token first, he can take one back when the result won't be the one it needs.",
 				fullWidth: true
 			}
 		]
@@ -879,15 +879,28 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
-	// Joe Diamond, Norman Withers: a card comes into play range now and then (the hunch, the top card)
+	// Joe Diamond: his hunch deck's Insight events turn up one at a time
 	investigatorWidgets(
-		['05002', '08004'],
+		['05002'],
 		[
 			{
-				id: 'anytimeFastEvents',
-				slug: 'anytime-fast-event-usage',
-				label: m.framework_label_anytime_fast_events,
-				why: 'Their ability lets them play a card that turns up (Joe\'s hunch, Norman\'s top card): Fast events with no window to play in, which can just be played as a bonus (Working a Hunch, Elusive).',
+				id: 'joeUnconditionalInsights',
+				slug: 'unconditional-insight-event-usage',
+				label: m.framework_label_unconditional_insight_events,
+				why: 'His hunch deck is Insight events, and he can play the one that turns up: Insights with nothing to wait for, which can just be played as a bonus (Mind over Matter, Cryptic Research). One with a window to play in, or an enemy, clue or asset in play to act on, is left out.',
+				fullWidth: true
+			}
+		]
+	),
+	// Norman Withers: he can play the top card of his deck
+	investigatorWidgets(
+		['08004'],
+		[
+			{
+				id: 'unconditionalEvents',
+				slug: 'unconditional-event-usage',
+				label: m.framework_label_unconditional_events,
+				why: 'He can play the top card of his deck: events with nothing to wait for, which can just be played as a bonus (Emergency Cache, Deep Knowledge). One with a window to play in, or an enemy, clue or asset in play to act on, is left out.',
 				fullWidth: true
 			}
 		]
@@ -900,7 +913,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'normanSkills',
 				slug: 'skill-usage',
 				label: m.framework_label_skill_cards,
-				why: 'Skills he can take, which Livre d\'Eibon, Written in the Stars and Astronomical Atlas play with from the top of his deck.',
+				why: "Skills he can take, which Livre d'Eibon, Written in the Stars and Astronomical Atlas play with from the top of his deck.",
 				fullWidth: true
 			}
 		]
@@ -921,7 +934,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'trishClueConsequence',
 				slug: 'clue-consequence-card-usage',
 				label: m.framework_label_clue_consequence_cards,
-				why: 'Clues discovered as a skill test\'s result, in ST.7 (Interrogate, Deduction), which her reaction follows.',
+				why: "Clues discovered as a skill test's result, in ST.7 (Interrogate, Deduction), which her reaction follows.",
 				fullWidth: true
 			},
 			{
@@ -952,10 +965,10 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 		['06005'],
 		[
 			{
-				id: 'patricePlayFromDiscard',
-				slug: 'played-from-discard-card-usage',
-				label: m.framework_label_played_from_discard_cards,
-				why: 'Her discard pile fills every upkeep: cards played, put into play or committed from it, themselves or another (Hope, Moonstone).',
+				id: 'patricePlayOtherFromDiscard',
+				slug: 'plays-other-cards-from-discard-card-usage',
+				label: m.framework_label_plays_other_from_discard_cards,
+				why: 'Her discard pile fills every upkeep: cards that play, put into play or commit another card from it (A Chance Encounter, De Vermis Mysteriis, Gift of Nodens). Those that play themselves are in the next widget.',
 				fullWidth: true
 			},
 			{
@@ -980,10 +993,24 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				fullWidth: true
 			},
 			{
+				id: 'patriceStash',
+				slug: 'stashing-card-usage',
+				label: m.framework_label_stashing_cards,
+				why: 'Her hand is discarded every upkeep, but not what is kept out of it: cards that hold cards to draw later (Hunting Jacket, Katja Eastbank).',
+				fullWidth: true
+			},
+			{
 				id: 'patriceHandDiscard',
 				slug: 'hand-discarding-card-usage',
 				label: m.framework_label_hand_discard_cards,
 				why: 'Her hand refills every upkeep, so cards that cost discarding from it are cheap for her (Cornered, Occult Invocation).',
+				fullWidth: true
+			},
+			{
+				id: 'patriceUnconditionalEvents',
+				slug: 'unconditional-event-usage',
+				label: m.framework_label_unconditional_events,
+				why: 'Her hand is discarded and drawn back up every upkeep: events with nothing to wait for, which she can just play before they go (Emergency Cache, Keep Faith). One with a window to play in, or an enemy, clue or asset in play to act on, is left out.',
 				fullWidth: true
 			},
 			{
@@ -998,6 +1025,48 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				slug: 'wild-icon-card-usage',
 				label: m.framework_label_wild_icon_cards,
 				why: 'Cards with a wild icon: her hand is discarded each upkeep anyway, so committing them to any test costs nothing.',
+				fullWidth: true
+			},
+			{
+				id: 'patriceDilemma',
+				slug: 'dilemma-card-usage',
+				label: m.framework_label_dilemma_cards,
+				why: 'She draws back up to 5 every upkeep and her Elder Sign shuffles her discard pile back in, so she draws a Dilemma again and again, and it resolves each time (Making Preparations, Fickle Fortune).',
+				fullWidth: true
+			}
+		]
+	),
+	// George Barnaby: a card discarded from his hand goes beneath him and draws one; his hand size is
+	// the cards beneath him
+	investigatorWidgets(
+		['11017'],
+		[
+			{
+				id: 'georgeHandDiscard',
+				slug: 'hand-discarding-card-usage',
+				label: m.framework_label_hand_discard_cards,
+				why: 'A card discarded from his hand goes beneath him, where he keeps it, and draws him a card: cards that cost discarding from your hand (Cornered, Act of Desperation).',
+				fullWidth: true
+			},
+			{
+				id: 'georgeDiscardPayoff',
+				slug: 'discard-payoff-card-usage',
+				label: m.framework_label_discard_payoff_cards,
+				why: 'His max hand size is only the cards beneath him, so he discards often: cards rewarded after you discard from hand (Lawrence Carlisle, Moonstone), or used from hand by discarding them (Anchor Chain).',
+				fullWidth: true
+			},
+			{
+				id: 'georgeRecursion',
+				slug: 'discard-pile-recursion-card-usage',
+				label: m.framework_label_discard_recursion_cards,
+				why: 'What he discards past the one he keeps can come back: cards that return cards from the discard pile to hand, deck or play (Scrounge for Supplies, Resourceful).',
+				fullWidth: true
+			},
+			{
+				id: 'georgeStash',
+				slug: 'stashing-card-usage',
+				label: m.framework_label_stashing_cards,
+				why: 'Only one discard a phase goes beneath him, and the rest of what his small hand size makes him discard is lost: cards that hold cards out of his hand to draw later (Hunting Jacket, Katja Eastbank).',
 				fullWidth: true
 			}
 		]

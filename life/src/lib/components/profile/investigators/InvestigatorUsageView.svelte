@@ -1,4 +1,4 @@
-<!-- @component Every investigator there is to play, lit with the decks that ran them, by chapter and then by product or by class (always by class on a class or by-stat page), with the share played of each and of all; a parallel investigator can count apart, with its front and back decks. Each square hovers to the investigator's card line and links to their page. -->
+<!-- @component Every investigator there is to play, lit with the decks that ran them (or, to choose one, just their squares), by chapter and then by product or by class (always by class on a class or by-stat page), with the share played of each and of all; a parallel investigator can count apart, with its front and back decks. Each square hovers to the investigator's card line and links to their page. -->
 <script lang="ts">
 	import { Checkbox, RadioButtons } from '@5argon/arkham-life-ui';
 	import { ArkhamIcon, ProductIcon } from '@5argon/arkham-icon';
@@ -37,7 +37,8 @@
 		ownedProducts,
 		filter,
 		careers,
-		onpick
+		onpick,
+		chooser = false
 	}: {
 		ownedProducts: Product[] | null;
 		/** Those of the page's class or stat, which are always by class; null for every investigator. */
@@ -45,6 +46,9 @@
 		careers: InvestigatorCareer[];
 		/** An investigator's link was clicked. */
 		onpick?: () => void;
+		/** Only to choose an investigator's page: no decks counted, no share played, nothing dimmed, and
+		 *  parallels together since they have no page of their own. */
+		chooser?: boolean;
 	} = $props();
 
 	const ctx = getProfileContext();
@@ -54,7 +58,7 @@
 	const starts = profileStarts();
 	/** What the checkbox was set to; null leaves it as it starts. */
 	let apartPicked = $state<boolean | null>(null);
-	const parallelApart = $derived(apartPicked ?? starts.parallelApart);
+	const parallelApart = $derived(!chooser && (apartPicked ?? starts.parallelApart));
 	const groupChoices = [
 		{ value: 'product' as const, label: m.shared_usage_by_product() },
 		{ value: 'class' as const, label: m.shared_usage_by_class() }
@@ -96,14 +100,14 @@
 </script>
 
 {#snippet squares(list: UsageEntry[])}
-	<div class="-mb-1.5 flex flex-wrap gap-1">
+	<div class="{chooser ? '' : '-mb-1.5'} flex flex-wrap gap-1">
 		{#each list as e (e.code)}
 			<InvestigatorSquare
 				code={e.code}
 				href="{ctx.base}/investigators/{investigatorSlug(e.canon)}"
-				count={badge(e)}
-				dim={e.decks === 0}
-				detail={usageLine(e)}
+				count={chooser ? undefined : badge(e)}
+				dim={!chooser && e.decks === 0}
+				detail={chooser ? undefined : usageLine(e)}
 				{tip}
 				onclick={onpick}
 			/>
@@ -122,7 +126,7 @@
 			/>
 		{/if}
 		<!-- The Parallel Investigators icon says it, as on their portraits; hovering spells it out. -->
-		{#if ownsParallels}<span
+		{#if ownsParallels && !chooser}<span
 				role="presentation"
 				class="inline-flex"
 				onmouseenter={(e) => tip.showText(m.investigators_usage_parallel_apart(), e)}
@@ -141,7 +145,7 @@
 					{/snippet}
 				</Checkbox>
 			</span>{/if}
-		{#if all.total}
+		{#if all.total && !chooser}
 			<span class="sm:ml-auto"><UsedShare {...share(all)} /></span>
 		{/if}
 	</div>
@@ -155,21 +159,25 @@
 						{#each ch.groups as g (g.key)}
 							<div class="flex flex-col gap-1.5 @xl:flex-row @xl:items-start @xl:gap-3">
 								<div class="w-44 shrink-0 @xl:pt-2">
-									<UsedShare
-										{...share({ played: g.played, total: g.entries.length })}
-										small
-										brief
-										under
-									>
-										{#snippet lead()}
-											<span class="{classTone(g.key).text} flex items-center gap-1 font-semibold">
-												<span class="flex text-base"
-													><ArkhamIcon icon={`[${g.key}]` as ArkhamInlineIcon} /></span
-												>
-												{groupLabel(g.key)}
-											</span>
-										{/snippet}
-									</UsedShare>
+									{#snippet classLead()}
+										<span class="{classTone(g.key).text} flex items-center gap-1 font-semibold">
+											<span class="flex text-base"
+												><ArkhamIcon icon={`[${g.key}]` as ArkhamInlineIcon} /></span
+											>
+											{groupLabel(g.key)}
+										</span>
+									{/snippet}
+									{#if chooser}
+										<span class="text-sm">{@render classLead()}</span>
+									{:else}
+										<UsedShare
+											{...share({ played: g.played, total: g.entries.length })}
+											small
+											brief
+											under
+											lead={classLead}
+										/>
+									{/if}
 								</div>
 								{@render squares(g.entries)}
 							</div>
@@ -185,25 +193,29 @@
 									: ''}"
 							>
 								<div class="mb-2">
-									<UsedShare
-										{...share({ played: g.played, total: g.entries.length })}
-										small
-										brief
-										under
-									>
-										{#snippet lead()}
-											<span
-												class="text-primary-800 dark:text-primary-100 flex items-center gap-1.5 font-semibold"
-											>
-												{#if isSingleProduct(g.key)}
-													<span class="text-primary-600 dark:text-primary-300 shrink-0">
-														<ProductIcon product={g.key as Product} />
-													</span>
-												{/if}
-												<span class="min-w-0 truncate">{groupLabel(g.key)}</span>
-											</span>
-										{/snippet}
-									</UsedShare>
+									{#snippet productLead()}
+										<span
+											class="text-primary-800 dark:text-primary-100 flex items-center gap-1.5 font-semibold"
+										>
+											{#if isSingleProduct(g.key)}
+												<span class="text-primary-600 dark:text-primary-300 shrink-0">
+													<ProductIcon product={g.key as Product} />
+												</span>
+											{/if}
+											<span class="min-w-0 truncate">{groupLabel(g.key)}</span>
+										</span>
+									{/snippet}
+									{#if chooser}
+										<span class="text-sm">{@render productLead()}</span>
+									{:else}
+										<UsedShare
+											{...share({ played: g.played, total: g.entries.length })}
+											small
+											brief
+											under
+											lead={productLead}
+										/>
+									{/if}
 								</div>
 								{@render squares(g.entries)}
 							</div>

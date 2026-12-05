@@ -34,6 +34,7 @@ import {
 	isActionCountPayoff,
 	isHurtPayoff,
 	worksWithBless,
+	discardsFromHand,
 	worksWithCurse,
 	givesDiscount,
 	hasTrait,
@@ -574,7 +575,8 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		showFamilyName: !c.family
 	})),
 	specialInteractions: widget(SpecialInteractions, (c) => ({
-		special: c.pick(c.payload.specialInteractions)
+		special: c.pick(c.payload.specialInteractions),
+		source: deckSource(c)
 	})),
 	standaloneUsage: widget(StandaloneUsageView, (c) => ({
 		rows: c.family
@@ -711,7 +713,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	thornsCards: cardUtilization(hasTag('c-thorns')),
 	hurtPayoffCards: cardUtilization(isHurtPayoff),
 	bigHandCards: cardUtilization(hasTag('c-big-hand')),
-	handDiscardCards: cardUtilization(hasTag('cost-discard-card')),
+	handDiscardCards: cardUtilization(discardsFromHand),
 	economyCards: cardUtilization(hasTag('c-economy')),
 	resourceGainCards: cardUtilization(gainsResources),
 	discountCards: cardUtilization(givesDiscount),

@@ -225,7 +225,12 @@ export const isActionCountPayoff = hasTagWhere('condition-actions', { penalty: '
 /** No ability of its own, nor of a card it brings into play: an event that does what it does when
  *  played, not later through an ability once attached (Power Word's commands, Transmogrify's
  *  reaction) or through its bonded card (Seal of the Elders' Servant of Brass). */
-const actsWhenPlayed = lacksTag('ability-action', 'ability-free', 'ability-reaction', 'ability-forced');
+const actsWhenPlayed = lacksTag(
+	'ability-action',
+	'ability-free',
+	'ability-reaction',
+	'ability-forced'
+);
 
 /** An event that attaches to your location (Barricade, Shortcut (2), Doppelgänger). */
 export const attachesToLocationEvent = allOf(ofCardType(CardType.Event), hasTag('attach-location'));
@@ -331,19 +336,41 @@ export const skillWithResultBonus = allOf(
 	)
 );
 
-/** A Fast event with no window to play in, so it can just be played (Working a Hunch, Elusive). */
-export const isAnytimeFastEvent = allOf(
-	ofCardType(CardType.Event),
-	isFast,
-	lacksTag('timing-play-window')
+/** Played from hand for resources, an X cost too, or by Dreaming: not a Revelation nor a copy of
+ *  another card, which have no cost (Making Preparations, Eidetic Memory). */
+const playedFromHand = anyOf(
+	queried((c) => typeof c.cost === 'number', 'co != null'),
+	hasTag('keyword-dreaming')
 );
 
-/** Played, put into play or committed from the discard pile, itself (Hope, Moonstone) or another card
- *  (Hallowed Mirror's Soothing Melody, Scroll of Secrets). */
-export const playsFromDiscard = anyOf(
-	hasTag('recursion-play-from-discard', 'play-area-into-play-from-discard'),
-	hasTagWhere('commit-from-non-hand', { source: 'discard' }),
-	hasTagWhere('play-area-play-from-other-zone', { zone: 'discard' })
+/** An event to play whenever it turns up: no window to wait for, and no enemy, clue, treachery or asset
+ *  of yours in play to act on (Emergency Cache, Will to Survive, Keep Faith). */
+export const isUnconditionalEvent = allOf(
+	ofCardType(CardType.Event),
+	playedFromHand,
+	lacksTag(
+		'timing-play-window',
+		'discard-treachery-in-play',
+		'c-needs-enemy',
+		'c-needs-clue',
+		'c-needs-asset'
+	)
+);
+
+/** Costs discarding cards from your hand (Cornered, Idol of Xanatos), or from your hand or play
+ *  (Act of Desperation); not an asset you control (Sacrifice, Explosive Ward). */
+export const discardsFromHand = hasTagWhere(
+	'cost-discard-card',
+	{ from: 'hand' },
+	{ from: 'either' }
+);
+
+/** Plays, puts into play or commits another card from the discard pile (A Chance Encounter, De Vermis
+ *  Mysteriis, Gift of Nodens), where `playsItselfFromDiscard` is the card itself. */
+export const playsOtherFromDiscard = anyOf(
+	hasTag('play-area-into-play-from-discard'),
+	hasTagWhere('commit-from-non-hand', { source: 'discard', self: { not: true } }),
+	hasTagWhere('play-area-play-from-other-zone', { zone: 'discard', self: { not: true } })
 );
 
 /** Plays itself from the discard pile, or commits itself from it (Improvised Weapon, Winging It,
@@ -544,33 +571,10 @@ export const hurtsYourself = hasTag('c-self-harm-damage', 'c-self-harm-horror');
  *  evade in ST.7, Toe to Toe's automatic success), and one waiting on a test's result. */
 export const isTestless = hasTag('c-testless');
 
-/** Support that needs no skill of yours: helping another investigator (Leadership, Stand Together)
- *  without testing your skill, adding it to their test (Double Team), or tanking. */
-export const isStatFreeSupport = allOf(
-	hasTag('c-support'),
-	lacksTag(
-		'test-initiate-agility',
-		'test-initiate-combat',
-		'test-initiate-intellect',
-		'test-initiate-willpower',
-		'action-bold-fight',
-		'action-bold-investigate',
-		'action-bold-evade',
-		'action-bold-parley',
-		'test-you-perform',
-		'stats-mod-add-stat'
-	),
-	lacksTag('c-protector-tank')
-);
-
 /** A Spell card of this type an extra action for Spells can go to: played with an action (without
  *  Fast), or with an [action] ability to activate, an event's once it is in play too (Power Word). */
 const spellForAction = (type: CardType): CardFilter =>
-	allOf(
-		ofCardType(type),
-		hasTrait('spell'),
-		anyOf(hasActionAbility, isNotFast)
-	);
+	allOf(ofCardType(type), hasTrait('spell'), anyOf(hasActionAbility, isNotFast));
 
 /** A Spell event it can play or activate. Not a Fast one with nothing to activate (Ward of Protection). */
 export const isSpellEventForAction = spellForAction(CardType.Event);

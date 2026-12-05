@@ -116,7 +116,9 @@ export type ProfileRow =
 	| { kind: 'split'; left: WidgetSlot | null; right: WidgetSlot | null };
 
 export interface ProfileSettings {
-	v: 5;
+	/** 6 counts the latest taboo list unless turned off; in 5 an absent or false `taboo` was only the
+	 *  old default, so it reads as on. */
+	v: 6;
 	/** `null` = owns everything that is out. */
 	ownedProducts: Product[] | null;
 	/** Tiers whose plays count; `[]` = all tiers. */
@@ -151,7 +153,7 @@ export interface ProfileSettings {
 	/** A Chapter 2 investigator's player card widgets count only Chapter 2 cards. */
 	chapterTwoCardsOnly?: boolean;
 	/** Each card counts as both its printed text and the latest taboo list's, for every deck, and the
-	 *  Extra page shows the cards that list forbids. */
+	 *  Extra page shows the cards that list forbids. On unless turned off. */
 	taboo?: boolean;
 	/** The coverage awards given; `[]` gives none. */
 	coverageAwards: CoverageAward[];
@@ -370,7 +372,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 }
 
 export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
-	v: 5,
+	v: 6,
 	ownedProducts: null,
 	trackedTiers: ['standard', 'hard'],
 	trackedCampaignGroups: [...ALL_CAMPAIGN_GROUPS],
@@ -388,7 +390,7 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	parallelApart: false,
 	chapterOneCardsOnly: false,
 	chapterTwoCardsOnly: false,
-	taboo: false,
+	taboo: true,
 	coverageAwards: [...COVERAGE_AWARDS],
 	stripCampaignNames: false,
 	stripDeckNames: false,
@@ -567,7 +569,7 @@ export function resolveProfileSettings(
 		parallelApart: p.parallelApart === true,
 		chapterOneCardsOnly: p.chapterOneCardsOnly === true,
 		chapterTwoCardsOnly: p.chapterTwoCardsOnly === true,
-		taboo: p.taboo === true,
+		taboo: (p as { v?: number }).v === 6 ? p.taboo !== false : true,
 		coverageAwards: pickValid(p.coverageAwards, COVERAGE_AWARDS, [...COVERAGE_AWARDS]),
 		stripCampaignNames: p.stripCampaignNames === true,
 		stripDeckNames: p.stripDeckNames === true,
@@ -579,7 +581,7 @@ export function resolveProfileSettings(
 	// Format 4 predates the rebuilt Player Cards and Investigators pages: those pages take the new
 	// defaults, every other layout is kept.
 	const version = (p as { v?: number }).v;
-	if (version !== 4 && version !== 5) return fresh(globals);
+	if (version !== 4 && version !== 5 && version !== 6) return fresh(globals);
 	const defaults = freshDefaultPanes();
 
 	const panes = Object.fromEntries(
@@ -602,7 +604,7 @@ export function resolveProfileSettings(
 	) as Record<SharedPaneId, ProfileRow[]>;
 
 	return {
-		v: 5,
+		v: 6,
 		...globals,
 		panes,
 		campaigns: normalizeCampaigns(p.campaigns),

@@ -37,6 +37,7 @@ describe('special interactions builder', () => {
 		const lola = ptc.interactions.find((i) => i.id === 'check_lola_hayes')!;
 		expect(lola.triggered).toBe(true);
 		expect(lola.triggeredBy).toEqual(['03006']);
+		expect(lola.plays).toEqual([{ campaignId: 'c1', investigators: ['03006'] }]);
 	});
 
 	it('does NOT light Lola when she was not in the roster', () => {
@@ -65,6 +66,7 @@ describe('special interactions builder', () => {
 			.find((r) => r.family === 'tcu')!
 			.interactions.find((i) => i.id === 'under_arrest')!;
 		expect(ua.triggered).toBe(true); // log-proven, no roster needed
+		expect(ua.plays).toEqual([{ campaignId: 'c2' }]); // every deck of the play
 	});
 
 	it('skips optional (Tier D) dreams entirely', () => {

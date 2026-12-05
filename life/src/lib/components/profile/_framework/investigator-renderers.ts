@@ -38,7 +38,6 @@ import {
 	isSelfDiscardingAsset,
 	isValueAlly,
 	isTestless,
-	isStatFreeSupport,
 	isSkillCard,
 	isSpellEventForAction,
 	isSpellAssetForAction,
@@ -61,14 +60,15 @@ import {
 	attachesToLocationEvent,
 	isDiscardPayoff,
 	worksWithBless,
+	discardsFromHand,
 	skillActsOnCommitOrReveal,
 	skillWithResultBonus,
-	isAnytimeFastEvent,
+	isUnconditionalEvent,
 	discoversClues,
 	discoversCluesWhileEngaged,
 	wantsEnemyAround,
 	worksWithCurse,
-	playsFromDiscard,
+	playsOtherFromDiscard,
 	playsItselfFromDiscard,
 	returnsFromDiscard,
 	engageForAction,
@@ -401,13 +401,7 @@ const everyDeckCards = (filter: CardFilter): WidgetRenderer => ({
 	...widget(CardSetView, (c) => {
 		const owned = onOwnedBacks(c, filter);
 		return {
-			...utilizationItems(
-				owned.has,
-				cardStatsOf(c),
-				trackedProducts(c),
-				null,
-				owned.upgradesOf
-			),
+			...utilizationItems(owned.has, cardStatsOf(c), trackedProducts(c), null, owned.upgradesOf),
 			decksRunning: decksRunning(c, owned.upgradesOf)
 		};
 	})
@@ -431,12 +425,7 @@ const jimSpiritDeck = ofParallel({
 	search: () => (spiritDeckAlly.buildQl ? { scope: null, query: spiritDeckAlly.buildQl } : null),
 	...widget(CardSetView, (c) => {
 		return {
-			...utilizationItems(
-				spiritDeckAlly,
-				countStats(inExtraDeck(c)),
-				trackedProducts(c),
-				null
-			),
+			...utilizationItems(spiritDeckAlly, countStats(inExtraDeck(c)), trackedProducts(c), null),
 			decksRunning: (printing: CardCode) => {
 				const code = canonCardCode(printing);
 				const total = inExtraDeck(c).find((x) => x.code === code)?.decks;
@@ -532,17 +521,20 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	silasResultSkills: backGrid('regular', skillWithResultBonus),
 	danielaThorns: backGrid('regular', hasTag('c-thorns')),
 	danielaAttackCancel: backGrid('regular', hasTag('cancel-attack')),
-	anytimeFastEvents: backGrid('regular', isAnytimeFastEvent),
+	unconditionalEvents: backGrid('regular', isUnconditionalEvent),
+	joeUnconditionalInsights: backGrid('regular', allOf(isUnconditionalEvent, hasTrait('insight'))),
+	patriceUnconditionalEvents: backGrid('regular', isUnconditionalEvent),
 	normanSkills: backGrid('regular', ofCardType(CardType.Skill)),
 	trishClueConsequence: backGrid('regular', hasTag('c-clue-consequence')),
 	trishCluesWhileEngaged: backGrid('regular', discoversCluesWhileEngaged),
 	trishEvadePayoff: backGrid('regular', isAnyEvadePayoff),
 	trishEnemyPresence: backGrid('regular', wantsEnemyAround),
-	patricePlayFromDiscard: backGrid('regular', playsFromDiscard),
+	patricePlayOtherFromDiscard: backGrid('regular', playsOtherFromDiscard),
+	patriceDilemma: backGrid('regular', hasTrait('dilemma')),
 	patriceSelfFromDiscard: backGrid('regular', playsItselfFromDiscard),
 	patriceDiscardPayoff: backGrid('regular', isDiscardPayoff),
 	patriceRecursion: backGrid('regular', returnsFromDiscard),
-	patriceHandDiscard: backGrid('regular', hasTag('cost-discard-card')),
+	patriceHandDiscard: backGrid('regular', discardsFromHand),
 	patriceSmallHand: backGrid('regular', hasTag('c-small-hand')),
 	patriceWild: backGrid('regular', hasWildIcon),
 	evadeConsequenceUsage: backGrid('regular', hasTag('c-evade-consequence')),
@@ -575,7 +567,12 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	nathanielDamageEvents: backGrid('regular', allOf(isEvent, hasTag('c-automatic-damage'))),
 	harveyDraws: backGrid('regular', hasTag('c-draw')),
 	harveyBigHand: backGrid('regular', hasTag('c-big-hand')),
-	harveyHandDiscard: backGrid('regular', hasTag('cost-discard-card')),
+	harveyHandDiscard: backGrid('regular', discardsFromHand),
+	georgeHandDiscard: backGrid('regular', discardsFromHand),
+	georgeDiscardPayoff: backGrid('regular', isDiscardPayoff),
+	georgeRecursion: backGrid('regular', returnsFromDiscard),
+	georgeStash: backGrid('regular', hasTag('deck-draw-attached')),
+	patriceStash: backGrid('regular', hasTag('deck-draw-attached')),
 	lolaPassiveBoost: backGrid('regular', allOf(ofCardType(CardType.Asset), givesPassiveBoost)),
 	danielaAttackRedirect: backGrid('regular', hasTag('tank-redirect-attack')),
 	jacquelineTokenReveal: backGrid('regular', hasTag('c-token-reveal')),
@@ -610,7 +607,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	skidsResourceGain: everyDeckCards(gainsResources),
 	bigSpendingUsage: backGrid('regular', isBigSpending),
 	testlessCards: backGrid('regular', isTestless),
-	statFreeSupport: backGrid('regular', isStatFreeSupport),
+	statFreeSupport: backGrid('regular', hasTag('c-support')),
 	dianaSkills: backGrid(
 		'regular',
 		allOf(
@@ -669,7 +666,12 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	})),
 	parallelLevelZeroCards: ofParallel(mostUsedLevelZero('parallel')),
 	parallelUpgradedCards: ofParallel(mostUsedUpgraded('parallel')),
-	parallelPlayerCardUsage: backTiles('parallel', (i) => usableCards(i, 'parallel'), null, () => ''),
+	parallelPlayerCardUsage: backTiles(
+		'parallel',
+		(i) => usableCards(i, 'parallel'),
+		null,
+		() => ''
+	),
 	...Object.fromEntries(
 		PARALLEL_BACK_SPLASHES.map(({ id, classes }) => [
 			id,

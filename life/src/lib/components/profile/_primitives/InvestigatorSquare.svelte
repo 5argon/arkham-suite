@@ -1,4 +1,4 @@
-<!-- @component An investigator's card square with a count under it, greyed out when never played, a parallel one marked with the Parallel Investigators icon. Hovers to the card line with an optional line under it, and links to their page when given `href`. -->
+<!-- @component An investigator's card square with a count under it (none at all without `count`), greyed out when never played, a parallel one marked with the Parallel Investigators icon. Hovers to the card line with an optional line under it, and links to their page when given `href`. -->
 <script lang="ts">
 	import { ProductIcon } from '@5argon/arkham-icon';
 	import { Product } from '@5argon/arkham-kohaku';
@@ -18,7 +18,8 @@
 	}: {
 		code: string;
 		href: string;
-		count: number | string | null;
+		/** Under the square; a square without it has no count row. */
+		count?: number | string | null;
 		/** Greyed out: never played. */
 		dim?: boolean;
 		/** Under the card line on hover. */
@@ -51,6 +52,6 @@
 				</span>
 			{/if}
 		</a>
-		<CardSquareCount {count} />
+		{#if count !== undefined}<CardSquareCount {count} />{/if}
 	</div>
 {/if}

@@ -2322,13 +2322,12 @@ rule: ct == "c-big-hand"
 60230 Forbidden Tome
 60231 Farsight
 
-## handDiscardCards (28)
+## handDiscardCards (24)
 title: Hand Discarding Card Usage
 why: Cards that cost discarding cards from your hand (Occult Invocation, Idol of Xanatos): what a big hand pays with.
-rule: ct == "cost-discard-card"
+rule: ct ?? ["cost-discard-card{from:hand}", "cost-discard-card{from:either}"]
 03025 Archaic Glyphs
 04160 Cornered
-04234 Sacrifice
 05037 Act of Desperation
 05231 Knowledge is Power
 05316 Occult Lexicon
@@ -2336,9 +2335,6 @@ rule: ct == "cost-discard-card"
 06326 Joey "The Rat" Vigil
 06328 Mind's Eye
 08076 Burn After Reading
-09080 Summoned Servitor
-09087 Explosive Ward
-09095 Uncage the Soul
 09102 Idol of Xanatos
 11034 Artistic Inspiration
 11051 Robert Castaigne
@@ -8417,21 +8413,24 @@ rule: ia = "09001" & ct == "c-testless"
 60567 Stalk Prey
 73059 Aziza Steer
 
-## statFreeSupport · 05003 Preston Fairmont (26)
-title: Stat-free Support Card Usage
-why: Helping the others is what they can do best: support cards (draw, heal, resources, commits to their tests, moving them) that need no skill of theirs. Not ones that test their own skill, add it to another's test (Double Team), or tank, which brings attacks onto them.
+## statFreeSupport · 05003 Preston Fairmont (30)
+title: Support Card Usage
+why: Helping the others is what they can do best: support cards, which draw, heal, give resources, commit to their tests or move them.
 ability: Anytime you gain 1 or more resources from a card effect, place them on Family Inheritance instead of in your resource pool. / [elder_sign] effect: +0. You may spend 2 resources to automatically succeed, instead.
-rule: ia = "05003" & ct == "c-support" & ct !?? ["test-initiate-agility", "test-initiate-combat", "test-initiate-intellect", "test-initiate-willpower", "action-bold-fight", "action-bold-investigate", "action-bold-evade", "action-bold-parley", "test-you-perform", "stats-mod-add-stat"] & ct !== "c-protector-tank"
+rule: ia = "05003" & ct == "c-support"
 01581 Survival Instinct
+02115 Flare
 02235 Survival Instinct
 04201 Take Heart
 04274 Thermos
+05196 The Council's Coffer
 05319 "You owe me one!"
 07028 Faustian Bargain
 07160 Butterfly Effect
 07162 Manipulate Destiny
 08055 Black Market
 08073 Bandages
+08117 Earthly Serenity
 08129 Call for Backup
 09060 Friends in Low Places
 09109 At a Crossroads
@@ -8441,6 +8440,7 @@ rule: ia = "05003" & ct == "c-support" & ct !?? ["test-initiate-agility", "test-
 11096 Short Rest
 12053 Out of Sight
 12057 Out of Sight
+14034 Double Team
 60309 Lonnie Ritter
 60370 Out the Door
 60373 Out the Door
@@ -8449,57 +8449,90 @@ rule: ia = "05003" & ct == "c-support" & ct !?? ["test-initiate-agility", "test-
 60570 Extra Rations
 60571 Field Dressing
 
-## statFreeSupport · 09001 Carson Sinclair (50)
-title: Stat-free Support Card Usage
-why: Helping the others is what they can do best: support cards (draw, heal, resources, commits to their tests, moving them) that need no skill of theirs. Not ones that test their own skill, add it to another's test (Double Team), or tank, which brings attacks onto them.
+## statFreeSupport · 09001 Carson Sinclair (83)
+title: Support Card Usage
+why: Helping the others is what they can do best: support cards, which draw, heal, give resources, commit to their tests or move them.
 ability: You may take an additional action during your turn, which can only be used on the below [action] ability. / [action]: Choose another investigator at your location. They immediately take an action as if it were their turn. (Limit once per round for each investigator.) / [elder_sign] effect: +0. Draw 1 card. You may resolve this effect anytime another investigator at your location resolves their [elder_sign] effect.
-rule: ia = "09001" & ct == "c-support" & ct !?? ["test-initiate-agility", "test-initiate-combat", "test-initiate-intellect", "test-initiate-willpower", "action-bold-fight", "action-bold-investigate", "action-bold-evade", "action-bold-parley", "test-you-perform", "stats-mod-add-stat"] & ct !== "c-protector-tank"
+rule: ia = "09001" & ct == "c-support"
 01519 First Aid
+01523 Dodge
 01581 Survival Instinct
 01683 First Aid
 02105 Emergency Aid
+02106 Brother Xavier
+02115 Flare
 02148 Stand Together
+02153 Hypnotic Gaze
 02225 "If it bleeds..."
 02260 Leadership
+03021 True Grit
+03022 "Let me handle this!"
 03026 No Stone Unturned
+03106 Heroic Rescue
 03191 Logical Reasoning
 03228 Inspiring Presence
 03231 Eureka!
 04201 Take Heart
 04274 Thermos
 04304 Kerosene
+05109 Something Worth Fighting For
 05110 Crack the Case
+05196 The Council's Coffer
+05274 Agency Backup
 05313 Hallowed Mirror
+06020 Solemn Vow
 06027 Stargazing
+06110 First Watch
+06155 Tetsuo Mori
 06157 Self-Sacrifice
+06234 Heroic Rescue
 06235 Leadership
 07017 Book of Psalms
+07020 Hand of Fate
 07023 Deep Knowledge
 07160 Butterfly Effect
 07162 Manipulate Destiny
+07221 Shield of Faith
+08021 "Get behind me!"
+08026 Dodge
 08083 Medical Student
 08129 Call for Backup
+09021 Hunter's Armor
+09024 Obsidian Bracelet
 09030 Fighting Lessons
 09032 Bestow Resolve
 09036 Prepared for the Worst
+09037 Martyr's Vambrace
+09038 Girish Kadakia
 09046 Bizarre Diagnosis
+09081 Power Word
 09109 At a Crossroads
 10024 Absolution
 10048 Thorough Inquiry
 10096 Mesmeric Influence
 10116 Long Shot
+11028 Bulwark
 11029 Inspiring Presence
 11041 Cosmic Revelation
 11088 Contemplative
 11096 Short Rest
 11101 Inquisitive
+11112 Sound Support
+12016 Bodyguard
+12026 Counterattack
+12027 Bodyguard
+14002 Knight of Celephaïs
 14021 Oneiric Insight
 54002 Hallowed Mirror
 60118 Stand Together
+60157 Rookie Cop
 60161 Bounty
 60167 Adapt and Overcome
+60177 Detective Sherman
 60264 Psychoanalysis
 60268 Establish Motive
+60271 Unflappable
+60462 Consume Life
 60464 Infuse Life
 60468 Cosmic Guidance
 60565 Hidden Shelter
@@ -10492,61 +10525,90 @@ rule: ia = "08001" & ct == "cancel-attack"
 03314 Infighting
 07020 Hand of Fate
 
-## anytimeFastEvents · 05002 Joe Diamond (32)
-title: Anytime Fast Event Usage
-why: Their ability lets them play a card that turns up (Joe's hunch, Norman's top card): Fast events with no window to play in, which can just be played as a bonus (Working a Hunch, Elusive).
+## joeUnconditionalInsights · 05002 Joe Diamond (31)
+title: Unconditional Insight Event Usage
+why: His hunch deck is Insight events, and he can play the one that turns up: Insights with nothing to wait for, which can just be played as a bonus (Mind over Matter, Cryptic Research). One with a window to play in, or an enemy, clue or asset in play to act on, is left out.
 ability: <b>Forced</b> - When the investigation phase begins: Reveal the top card of your hunch deck. Until the end of the phase, you may play that card as if it were in your hand, at -2 cost. If it is still revealed at the end of the phase, shuffle it back into your hunch deck. / [elder_sign] effect: +1. You may move an [[Insight]] event from your discard pile to the bottom of your hunch deck.
-rule: ia = "05002" & t == "event" & text == "fast." & ct !== "timing-play-window"
+rule: ia = "05002" & t == "event" & (co != null | ct == "keyword-dreaming") & ct !?? ["timing-play-window", "discard-treachery-in-play", "c-needs-enemy", "c-needs-clue", "c-needs-asset"] & tr == "insight"
 01536 Mind over Matter
-01537 Working a Hunch
+01538 Barricade
 01543 Cryptic Research
-02017 Taunt
-02019 Taunt
 02022 Shortcut
-02228 Expose Weakness
+02105 Emergency Aid
+03026 No Stone Unturned
 03232 Shortcut
+03265 Guidance
 03307 No Stone Unturned
-04019 Trusted
-04020 Reliable
-04195 Expose Weakness
 05021 Delay the Inevitable
-05152 Well-Maintained
-05231 Knowledge is Power
-07037 Tempt Fate
+05318 Glimpse the Unthinkable
+07023 Deep Knowledge
 07263 The Stygian Eye
-08021 "Get behind me!"
 08034 Written in the Stars
 08036 Join the Caravan
-09023 Custom Modifications
-10028 Tinker
-10030 Hand-Eye Coordination
-11026 Hunter's Mark
-11045 Working a Hunch
-14026 Light of Ilarnek
-60121 Galvanize
-60123 "Get over here!"
-60162 Custom Grip
-60163 Iron Sights
-60172 Extended Barrel
+09046 Bizarre Diagnosis
+09047 Captivating Discovery
+09053 Guidance
+10048 Thorough Inquiry
+11041 Cosmic Revelation
+12023 Right Tool for the Job
+12043 Unbridled Knowledge
+14021 Oneiric Insight
+14071 Call of the Dreamlands
+50004 Barricade
+60215 Cryptic Writings
+60221 Glimpse the Unthinkable
+60224 Cryptic Writings
 60226 Mind over Matter
+60264 Psychoanalysis
+60278 Psychoanalysis
 
-## anytimeFastEvents · 08004 Norman Withers (13)
-title: Anytime Fast Event Usage
-why: Their ability lets them play a card that turns up (Joe's hunch, Norman's top card): Fast events with no window to play in, which can just be played as a bonus (Working a Hunch, Elusive).
+## unconditionalEvents · 08004 Norman Withers (43)
+title: Unconditional Event Usage
+why: He can play the top card of his deck: events with nothing to wait for, which can just be played as a bonus (Emergency Cache, Deep Knowledge). One with a window to play in, or an enemy, clue or asset in play to act on, is left out.
 ability: Play with the top card of your deck revealed. / Once per round, you may play the top card of your deck as if it were in your hand, at -1 resource cost. / <b>Forced</b> - After a weakness is revealed while on top of your deck: Draw it. / [elder_sign] effect: +X. You may swap the top card of your deck with a card in your hand. X is the resource cost of the top card of your deck.
-rule: ia = "08004" & t == "event" & text == "fast." & ct !== "timing-play-window"
+rule: ia = "08004" & t == "event" & (co != null | ct == "keyword-dreaming") & ct !?? ["timing-play-window", "discard-treachery-in-play", "c-needs-enemy", "c-needs-clue", "c-needs-asset"]
 01536 Mind over Matter
-01537 Working a Hunch
+01538 Barricade
+01588 Emergency Cache
+01693 Emergency Cache
 02022 Shortcut
+02111 Delve Too Deep
+03026 No Stone Unturned
+03033 Uncage the Soul
+03034 Astral Travel
+03196 Quantum Flux
+03239 Emergency Cache
+03265 Guidance
 04199 Premonition
-05231 Knowledge is Power
 06029 Open Gate
+06202 Word of Command
+06205 Lucid Dreaming
+07023 Deep Knowledge
 07030 Tides of Fate
 07037 Tempt Fate
+07308 Rite of Equilibrium
 08034 Written in the Stars
-09081 Power Word
-09093 Moonlight Ritual
+08061 Meditative Trance
+08066 Parallel Fates
+09046 Bizarre Diagnosis
+09047 Captivating Discovery
+09086 Eldritch Initiation
+09121 Refine
+10048 Thorough Inquiry
+10093 Antediluvian Hymn
+10103 Ethereal Weaving
+10129 Bide Your Time
 11071 Spectral Shield
+11076 Transfiguration
+11096 Short Rest
+14021 Oneiric Insight
+14071 Call of the Dreamlands
+60215 Cryptic Writings
+60264 Psychoanalysis
+60415 Parallel Fates
+60416 Voice of Ra
+60463 Favor of Baalshandor
+60464 Infuse Life
 60465 Mirror Form
 
 ## normanSkills · 08004 Norman Withers (43)
@@ -10754,31 +10816,20 @@ rule: ia = "07003" & ct ?? ["location-enemy-exist", "enemy-engage-stay", "enemy-
 60377 Quick Exit
 60378 A Sudden Fall
 
-## patricePlayFromDiscard · 06005 Patrice Hathaway (20)
-title: Played from Discard Card Usage
-why: Her discard pile fills every upkeep: cards played, put into play or committed from it, themselves or another (Hope, Moonstone).
+## patricePlayOtherFromDiscard · 06005 Patrice Hathaway (9)
+title: Plays Other Cards from Discard Card Usage
+why: Her discard pile fills every upkeep: cards that play, put into play or commit another card from it (A Chance Encounter, De Vermis Mysteriis, Gift of Nodens). Those that play themselves are in the next widget.
 ability: Your maximum hand size is reduced by 3. / During each upkeep phase, instead of drawing 1 card, discard all non-weakness cards in your hand and draw until you have 5 cards in hand. / [elder_sign] effect: +1. After this test ends, you may shuffle all but 1 card from your discard pile into your deck.
-rule: ia = "06005" & (ct ?? ["recursion-play-from-discard", "play-area-into-play-from-discard"] | ct == "commit-from-non-hand{source:discard}" | ct == "play-area-play-from-other-zone{zone:discard}")
+rule: ia = "06005" & (ct == "play-area-into-play-from-discard" | ct == "commit-from-non-hand{source:discard,self:!true}" | ct == "play-area-play-from-other-zone{zone:discard,self:!true}")
 02270 A Chance Encounter
 03238 A Chance Encounter
-04033 Improvised Weapon
-04272 Winging It
-04312 Impromptu Barrier
 05196 The Council's Coffer
 05235 De Vermis Mysteriis
 06030 Miss Doyle
-06203 Moonstone
-06245 A Glimmer of Hope
 06332 Scavenging
-09103 Improvised Shield
 09116 Salvage
-10118 Persistence
 10128 Eldritch Tongue
-11085 Profane Idol
-11090 A Glimmer of Hope
-11092 Improvised Weapon
 11094 Gift of Nodens
-14060 Dream Quest
 
 ## patriceSelfFromDiscard · 06005 Patrice Hathaway (11)
 title: Plays Itself from Discard Card Usage
@@ -10846,18 +10897,23 @@ rule: ia = "06005" & ct ?? ["discard-pile-to-hand", "discard-pile-to-deck", "rec
 60574 Hunter's Instinct
 60577 Respite
 
-## patriceHandDiscard · 06005 Patrice Hathaway (15)
+## patriceStash · 06005 Patrice Hathaway (2)
+title: Stashing Card Usage
+why: Her hand is discarded every upkeep, but not what is kept out of it: cards that hold cards to draw later (Hunting Jacket, Katja Eastbank).
+ability: Your maximum hand size is reduced by 3. / During each upkeep phase, instead of drawing 1 card, discard all non-weakness cards in your hand and draw until you have 5 cards in hand. / [elder_sign] effect: +1. After this test ends, you may shuffle all but 1 card from your discard pile into your deck.
+rule: ia = "06005" & ct == "deck-draw-attached"
+09114 Katja Eastbank
+10121 Hunting Jacket
+
+## patriceHandDiscard · 06005 Patrice Hathaway (12)
 title: Hand Discarding Card Usage
 why: Her hand refills every upkeep, so cards that cost discarding from it are cheap for her (Cornered, Occult Invocation).
 ability: Your maximum hand size is reduced by 3. / During each upkeep phase, instead of drawing 1 card, discard all non-weakness cards in your hand and draw until you have 5 cards in hand. / [elder_sign] effect: +1. After this test ends, you may shuffle all but 1 card from your discard pile into your deck.
-rule: ia = "06005" & ct == "cost-discard-card"
+rule: ia = "06005" & ct ?? ["cost-discard-card{from:hand}", "cost-discard-card{from:either}"]
 04160 Cornered
-04234 Sacrifice
 05037 Act of Desperation
 06328 Mind's Eye
 08076 Burn After Reading
-09080 Summoned Servitor
-09087 Explosive Ward
 09102 Idol of Xanatos
 11070 Sign of Xelotaph
 11081 Anchor Chain
@@ -10866,6 +10922,59 @@ rule: ia = "06005" & ct == "cost-discard-card"
 11086 "Catch!"
 11087 Unconventional Method
 11094 Gift of Nodens
+
+## patriceUnconditionalEvents · 06005 Patrice Hathaway (47)
+title: Unconditional Event Usage
+why: Her hand is discarded and drawn back up every upkeep: events with nothing to wait for, which she can just play before they go (Emergency Cache, Keep Faith). One with a window to play in, or an enemy, clue or asset in play to act on, is left out.
+ability: Your maximum hand size is reduced by 3. / During each upkeep phase, instead of drawing 1 card, discard all non-weakness cards in your hand and draw until you have 5 cards in hand. / [elder_sign] effect: +1. After this test ends, you may shuffle all but 1 card from your discard pile into your deck.
+rule: ia = "06005" & t == "event" & (co != null | ct == "keyword-dreaming") & ct !?? ["timing-play-window", "discard-treachery-in-play", "c-needs-enemy", "c-needs-clue", "c-needs-asset"]
+01585 Will to Survive
+01588 Emergency Cache
+01693 Emergency Cache
+02111 Delve Too Deep
+02270 A Chance Encounter
+03033 Uncage the Soul
+03034 Astral Travel
+03038 Hiding Spot
+03155 Fight or Flight
+03196 Quantum Flux
+03239 Emergency Cache
+03273 True Survivor
+04199 Premonition
+05281 Trial by Fire
+06029 Open Gate
+06165 Scrounge for Supplies
+06202 Word of Command
+06205 Lucid Dreaming
+06245 A Glimmer of Hope
+06284 Nothing Left to Lose
+07030 Tides of Fate
+07034 Keep Faith
+07037 Tempt Fate
+07230 Harmony Restored
+07310 Shrine of the Moirai
+08061 Meditative Trance
+08066 Parallel Fates
+09086 Eldritch Initiation
+09116 Salvage
+09121 Refine
+10093 Antediluvian Hymn
+10115 Wrong Place, Right Time
+10124 Keep Faith
+10129 Bide Your Time
+11071 Spectral Shield
+11076 Transfiguration
+11090 A Glimmer of Hope
+11096 Short Rest
+14071 Call of the Dreamlands
+54010 Trial by Fire
+60415 Parallel Fates
+60416 Voice of Ra
+60463 Favor of Baalshandor
+60464 Infuse Life
+60465 Mirror Form
+60512 Will to Survive
+60565 Hidden Shelter
 
 ## patriceSmallHand · 06005 Patrice Hathaway (4)
 title: Small Hand Card Usage
@@ -10999,6 +11108,95 @@ rule: ia = "06005" & wd >= 1
 60580 Longbow
 60581 Makeshift Bomb
 60582 Timely Intervention
+
+## patriceDilemma · 06005 Patrice Hathaway (6)
+title: Dilemma Card Usage
+why: She draws back up to 5 every upkeep and her Elder Sign shuffles her discard pile back in, so she draws a Dilemma again and again, and it resolves each time (Making Preparations, Fickle Fortune).
+ability: Your maximum hand size is reduced by 3. / During each upkeep phase, instead of drawing 1 card, discard all non-weakness cards in your hand and draw until you have 5 cards in hand. / [elder_sign] effect: +1. After this test ends, you may shuffle all but 1 card from your discard pile into your deck.
+rule: ia = "06005" & tr == "dilemma"
+09106 Making Preparations
+09107 Predator or Prey
+09109 At a Crossroads
+09111 Nature of the Beast
+09115 Heed the Dream
+09118 Fickle Fortune
+
+## georgeHandDiscard · 11017 George Barnaby (18)
+title: Hand Discarding Card Usage
+why: A card discarded from his hand goes beneath him, where he keeps it, and draws him a card: cards that cost discarding from your hand (Cornered, Act of Desperation).
+ability: Your max hand size is equal to the number of facedown cards beneath George Barnaby. (Limit 5 cards.) / You may commit facedown cards beneath George Barnaby to skill tests as if they were in your hand. / [reaction] After you discard a card from your hand: Place it facedown beneath George Barnaby, then draw 1 card. (Limit once per phase.) / [elder_sign] effect: +1. Draw 1 card.
+rule: ia = "11017" & ct ?? ["cost-discard-card{from:hand}", "cost-discard-card{from:either}"]
+03025 Archaic Glyphs
+04160 Cornered
+05037 Act of Desperation
+05231 Knowledge is Power
+05316 Occult Lexicon
+08076 Burn After Reading
+09102 Idol of Xanatos
+11034 Artistic Inspiration
+11051 Robert Castaigne
+11081 Anchor Chain
+11082 Hand Hook
+11084 Nautical Charts
+11086 "Catch!"
+11087 Unconventional Method
+11094 Gift of Nodens
+11102 Bound for the Horizon
+60217 Occult Invocation
+60266 Insidious Truths
+
+## georgeDiscardPayoff · 11017 George Barnaby (6)
+title: Discard Payoff Card Usage
+why: His max hand size is only the cards beneath him, so he discards often: cards rewarded after you discard from hand (Lawrence Carlisle, Moonstone), or used from hand by discarding them (Anchor Chain).
+ability: Your max hand size is equal to the number of facedown cards beneath George Barnaby. (Limit 5 cards.) / You may commit facedown cards beneath George Barnaby to skill tests as if they were in your hand. / [reaction] After you discard a card from your hand: Place it facedown beneath George Barnaby, then draw 1 card. (Limit once per phase.) / [elder_sign] effect: +1. Draw 1 card.
+rule: ia = "11017" & (ct == "timing-after-discard-from-hand" | ct == "action-activate-from-hand{discardInstead:true}")
+06203 Moonstone
+11081 Anchor Chain
+11082 Hand Hook
+11083 Lawrence Carlisle
+11084 Nautical Charts
+11089 Ample Supplies
+
+## georgeRecursion · 11017 George Barnaby (27)
+title: Discard Pile Recursion Card Usage
+why: What he discards past the one he keeps can come back: cards that return cards from the discard pile to hand, deck or play (Scrounge for Supplies, Resourceful).
+ability: Your max hand size is equal to the number of facedown cards beneath George Barnaby. (Limit 5 cards.) / You may commit facedown cards beneath George Barnaby to skill tests as if they were in your hand. / [reaction] After you discard a card from your hand: Place it facedown beneath George Barnaby, then draw 1 card. (Limit once per phase.) / [elder_sign] effect: +1. Draw 1 card.
+rule: ia = "11017" & ct ?? ["discard-pile-to-hand", "discard-pile-to-deck", "recursion-asset", "recursion-event"]
+01573 Scavenging
+02270 A Chance Encounter
+03039 Resourceful
+03238 A Chance Encounter
+03273 True Survivor
+04033 Improvised Weapon
+04272 Winging It
+04312 Impromptu Barrier
+06165 Scrounge for Supplies
+06245 A Glimmer of Hope
+06332 Scavenging
+07310 Shrine of the Moirai
+08104 Professor William Webb
+08106 Professor William Webb
+09101 Grizzled
+09116 Salvage
+10113 Pushed to the Limit
+10118 Persistence
+11090 A Glimmer of Hope
+11092 Improvised Weapon
+11094 Gift of Nodens
+12074 Hunter's Instinct
+12075 Jumpsuit
+14060 Dream Quest
+60568 Do-or-Die
+60574 Hunter's Instinct
+60577 Respite
+
+## georgeStash · 11017 George Barnaby (2)
+title: Stashing Card Usage
+why: Only one discard a phase goes beneath him, and the rest of what his small hand size makes him discard is lost: cards that hold cards out of his hand to draw later (Hunting Jacket, Katja Eastbank).
+ability: Your max hand size is equal to the number of facedown cards beneath George Barnaby. (Limit 5 cards.) / You may commit facedown cards beneath George Barnaby to skill tests as if they were in your hand. / [reaction] After you discard a card from your hand: Place it facedown beneath George Barnaby, then draw 1 card. (Limit once per phase.) / [elder_sign] effect: +1. Draw 1 card.
+rule: ia = "11017" & ct == "deck-draw-attached"
+09114 Katja Eastbank
+10121 Hunting Jacket
 
 ## mandyDeckSearch · 06002 Mandy Thompson (29)
 title: Deck Search Card Usage
@@ -12101,7 +12299,7 @@ rule: ia = "60201" & ct == "c-big-hand"
 title: Hand Discarding Card Usage
 why: What a big hand pays with: cards that cost discarding cards from your hand (Occult Invocation, Idol of Xanatos).
 ability: [reaction] After an investigator at your location draws 1 or more cards from their deck during the investigation phase: That investigator draws 1 card. (Limit once per round.) / [elder_sign] effect: +1. Draw 1 card.
-rule: ia = "60201" & ct == "cost-discard-card"
+rule: ia = "60201" & ct ?? ["cost-discard-card{from:hand}", "cost-discard-card{from:either}"]
 03025 Archaic Glyphs
 05231 Knowledge is Power
 05316 Occult Lexicon

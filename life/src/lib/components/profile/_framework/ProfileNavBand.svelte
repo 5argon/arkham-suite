@@ -132,9 +132,7 @@
 	<ol
 		class="flex min-w-0 flex-wrap items-center gap-x-1 gap-y-0.5 text-sm {stuck
 			? 'min-h-7'
-			: 'min-h-10'} {wideSwitch
-			? 'order-last basis-full sm:order-none sm:flex-1'
-			: 'flex-1'}"
+			: 'min-h-10'} {wideSwitch ? 'order-last basis-full sm:order-none sm:flex-1' : 'flex-1'}"
 	>
 		{#if host}
 			<li class="flex items-center gap-1 pl-1.5 text-xs {hiddenStuck}">
@@ -218,7 +216,9 @@
 							: pill} text-primary-700 dark:text-primary-200 flex shrink-0 cursor-pointer items-center justify-center gap-1.5"
 				>
 					<FaIcon icon={FaIconType.Contents} />
-					<span class="hidden {profiles.length ? '' : 'sm:inline'}">{m.framework_page_contents()}</span>
+					<span class="hidden {profiles.length ? '' : 'sm:inline'}"
+						>{m.framework_page_contents()}</span
+					>
 				</button>
 			{/if}
 		</div>
@@ -309,37 +309,37 @@
 <!-- Where the band ends: once it passes under the sticky row, the row offers a way back up. -->
 <div bind:this={end} class="mb-6"></div>
 <HoverTip {tip} />
-{#if chooser}
-	<Modal
-		isOpen={contents !== null}
-		onClose={() => (contents = null)}
-		maxWidth="md"
-		title={m.framework_page_contents_title()}
+<Modal
+	isOpen={contents !== null}
+	onClose={() => (contents = null)}
+	maxWidth="md"
+	title={m.framework_page_contents_title()}
+>
+	<button
+		type="button"
+		onclick={() => goTo(null)}
+		class="{pill} text-primary-700 dark:text-primary-200 mb-3 flex cursor-pointer items-center gap-1.5"
 	>
-		<button
-			type="button"
-			onclick={() => goTo(null)}
-			class="{pill} text-primary-700 dark:text-primary-200 mb-3 flex cursor-pointer items-center gap-1.5"
-		>
-			<FaIcon icon={FaIconType.ArrowUp} />
-			{m.framework_page_back_to_top()}
-		</button>
-		<ol class="columns-1 gap-x-4 text-sm sm:columns-2">
-			{#each contents ?? [] as widget (widget.id)}
-				<li class="break-inside-avoid">
-					<a
-						href="#{widget.id}"
-						onclick={(e) => {
-							e.preventDefault();
-							goTo(widget.id);
-						}}
-						class="text-primary-700 dark:text-primary-200 hover:bg-primary-200/60 dark:hover:bg-primary-800/60 block truncate rounded px-1.5 py-1 leading-tight"
-						>{widget.title}</a
-					>
-				</li>
-			{/each}
-		</ol>
-	</Modal>
+		<FaIcon icon={FaIconType.ArrowUp} />
+		{m.framework_page_back_to_top()}
+	</button>
+	<ol class="columns-1 gap-x-4 text-sm sm:columns-2">
+		{#each contents ?? [] as widget (widget.id)}
+			<li class="break-inside-avoid">
+				<a
+					href="#{widget.id}"
+					onclick={(e) => {
+						e.preventDefault();
+						goTo(widget.id);
+					}}
+					class="text-primary-700 dark:text-primary-200 hover:bg-primary-200/60 dark:hover:bg-primary-800/60 block truncate rounded px-1.5 py-1 leading-tight"
+					>{widget.title}</a
+				>
+			</li>
+		{/each}
+	</ol>
+</Modal>
+{#if chooser}
 	<Modal
 		isOpen={choosing !== null}
 		onClose={() => (choosing = null)}

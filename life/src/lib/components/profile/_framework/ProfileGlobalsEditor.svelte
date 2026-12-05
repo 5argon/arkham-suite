@@ -109,7 +109,7 @@
 	let parallelApart = $state(untrack(() => initialSettings.parallelApart ?? false));
 	let chapterOneCardsOnly = $state(untrack(() => initialSettings.chapterOneCardsOnly ?? false));
 	let chapterTwoCardsOnly = $state(untrack(() => initialSettings.chapterTwoCardsOnly ?? false));
-	let taboo = $state(untrack(() => initialSettings.taboo ?? false));
+	let taboo = $state(untrack(() => initialSettings.taboo ?? true));
 	let combineReturnTo = $state(untrack(() => initialSettings.combineReturnTo ?? false));
 	let alwaysDefaultLayouts = $state(untrack(() => initialSettings.alwaysDefaultLayouts ?? false));
 

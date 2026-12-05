@@ -38,6 +38,7 @@
 				filter={null}
 				careers={ctx.payload.investigatorCareers}
 				onpick={close}
+				chooser
 			/>
 		{/if}
 	{/snippet}
