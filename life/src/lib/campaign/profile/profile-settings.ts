@@ -150,6 +150,9 @@ export interface ProfileSettings {
 	chapterOneCardsOnly?: boolean;
 	/** A Chapter 2 investigator's player card widgets count only Chapter 2 cards. */
 	chapterTwoCardsOnly?: boolean;
+	/** Each card counts as both its printed text and the latest taboo list's, for every deck, and the
+	 *  Extra page shows the cards that list forbids. */
+	taboo?: boolean;
 	/** The coverage awards given; `[]` gives none. */
 	coverageAwards: CoverageAward[];
 	/** Take the players' own campaign names out of the `.ahlifepro` file. */
@@ -302,6 +305,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 		],
 		cardsExtra: [
 			full('xpCards'),
+			full('forbiddenCards'),
 			full('healingCards'),
 			full('economyCards'),
 			full('resourceGainCards'),
@@ -384,6 +388,7 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	parallelApart: false,
 	chapterOneCardsOnly: false,
 	chapterTwoCardsOnly: false,
+	taboo: false,
 	coverageAwards: [...COVERAGE_AWARDS],
 	stripCampaignNames: false,
 	stripDeckNames: false,
@@ -562,6 +567,7 @@ export function resolveProfileSettings(
 		parallelApart: p.parallelApart === true,
 		chapterOneCardsOnly: p.chapterOneCardsOnly === true,
 		chapterTwoCardsOnly: p.chapterTwoCardsOnly === true,
+		taboo: p.taboo === true,
 		coverageAwards: pickValid(p.coverageAwards, COVERAGE_AWARDS, [...COVERAGE_AWARDS]),
 		stripCampaignNames: p.stripCampaignNames === true,
 		stripDeckNames: p.stripDeckNames === true,

@@ -33,6 +33,8 @@ import {
 	ofCardType,
 	isActionCountPayoff,
 	isHurtPayoff,
+	worksWithBless,
+	worksWithCurse,
 	givesDiscount,
 	hasTrait,
 	covenantCards,
@@ -55,7 +57,8 @@ import {
 } from '$lib/campaign/utils/card-filters';
 import { hasTag } from '$lib/campaign/utils/card-tags';
 import { anyForm, upgradesWhere } from '$lib/campaign/utils/card-forms';
-import { accessOf, allOf, oneOf, type CardFilter } from '$lib/campaign/utils/card-query';
+import { accessOf, allOf, anyOf, oneOf, type CardFilter } from '$lib/campaign/utils/card-query';
+import { isForbidden } from '$lib/campaign/utils/taboo';
 import { ILLUSTRATORS, type Illustrator } from '$lib/campaign/utils/illustrators';
 import { isCardOwned } from '$lib/campaign/utils/ownership';
 import type { ClearGridRow } from '$lib/campaign/outcomes/clear-status';
@@ -678,12 +681,12 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 			{ value: 'horror', label: m.cards_extra_heals_horror(), has: healsHorror }
 		]
 	})),
-	blessCurseCards: cardUtilization(hasTag('c-bless', 'c-curse'), () => ({
+	blessCurseCards: cardUtilization(anyOf(worksWithBless, worksWithCurse), () => ({
 		label: m.cards_extra_tokens(),
 		choices: [
-			{ value: 'both', label: m.cards_extra_both(), has: hasTag('c-bless', 'c-curse') },
-			{ value: 'bless', label: m.cards_extra_tokens_bless(), has: hasTag('c-bless') },
-			{ value: 'curse', label: m.cards_extra_tokens_curse(), has: hasTag('c-curse') }
+			{ value: 'both', label: m.cards_extra_both(), has: anyOf(worksWithBless, worksWithCurse) },
+			{ value: 'bless', label: m.cards_extra_tokens_bless(), has: worksWithBless },
+			{ value: 'curse', label: m.cards_extra_tokens_curse(), has: worksWithCurse }
 		]
 	})),
 	blessedCursedCards: cardUtilization(hasTrait('blessed', 'cursed'), () => ({
@@ -718,6 +721,11 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	agendaDoomCards: cardScanUtilization(hasTag('c-agenda-doom')),
 	phaseCards: cardScanUtilization(hasTag('phase-skip', 'phase-repeat')),
 	extraActionCards: cardUtilization(hasTag('c-extra-actions')),
+	forbiddenCards: {
+		...cardScanUtilization(isForbidden),
+		// No card is forbidden without the taboo list.
+		skip: (c) => !c.payload.settings.taboo
+	},
 	actionCountPayoffCards: cardScanUtilization(isActionCountPayoff),
 	treacheryHandlingCards: cardUtilization(hasTag('c-treachery-handling')),
 	parleyCards: cardUtilization(hasTag('c-parley')),

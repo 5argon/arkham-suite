@@ -1645,10 +1645,10 @@ rule: ct ?? ["cost-discount", "cost-alternate-payment"] | ct == "play-area-play-
 60470 Ceremonial Robes
 60561 Same Old Thing
 
-## blessCurseCards (89)
+## blessCurseCards (100)
 title: Bless & Curse Token Card Usage
 why: Cards that add, remove, seal or reward bless or curse tokens.
-rule: ct ?? ["c-bless", "c-curse"]
+rule: ct == "c-bless" | ct == "chaos-reveal-token-symbol{penalty:}" | ct == "c-curse" | ct == "chaos-reveal-token-symbol{penalty:}"
 07017 Book of Psalms
 07018 Blessed Blade
 07019 Rite of Sanctification
@@ -1679,6 +1679,7 @@ rule: ct ?? ["c-bless", "c-curse"]
 07153 Radiant Smite
 07155 Gaze of Ouraxsh
 07156 Priest of Two Faiths
+07160 Butterfly Effect
 07162 Manipulate Destiny
 07190 Blessing of Isis
 07191 Cryptic Grimoire
@@ -1711,6 +1712,7 @@ rule: ct ?? ["c-bless", "c-curse"]
 07307 Lucky Dice
 07308 Rite of Equilibrium
 07309 Jacob Morrison
+08091 Nkosi Mabati
 10019 Ancestral Token
 10022 Ofuda
 10024 Absolution
@@ -1731,6 +1733,9 @@ rule: ct ?? ["c-bless", "c-curse"]
 10095 Accursed
 10098 Rod of Carnamagos
 10099 Call the Beyond
+10100 Ethereal Form
+10101 Read the Signs
+10102 Spectral Razor
 10104 The Key of Solomon
 10105 Seal of the Elders
 10124 Keep Faith
@@ -1738,6 +1743,12 @@ rule: ct ?? ["c-bless", "c-curse"]
 10126 Token of Faith
 10131 Dawn Star
 10133 Broken Diadem
+11069 Katarina Sojka
+12070 Augur of Elokoss
+12082 Scrape By
+60419 Prescient
+60458 Sacrificial Doll
+60471 Eldritch Whispers
 
 ## blessedCursedCards (131)
 title: Blessed & Cursed Trait Card Usage
@@ -2230,6 +2241,13 @@ rule: (ct == "timing-when-defeated" & ct ?? ["damage-to-enemy-your-location", "d
 60124 Lesson Learned
 60177 Detective Sherman
 60479 Jim Culver
+
+## forbiddenCards (3)
+title: Forbidden Card Usage
+why: The cards the latest taboo list forbids, lit by every deck that ran one, also before it was forbidden. Shown only while the taboo list is counted.
+02026 Double or Nothing
+08076 Burn After Reading
+60233 The Necronomicon
 
 ## extraActionCards (37)
 title: Extra Action Card Usage
@@ -9601,12 +9619,12 @@ rule: (ia = "04004" | ia = "90081") & (ct ?? ["chaos-reveal-more", "chaos-reveal
 60421 Grotesque Statue
 60458 Sacrificial Doll
 
-## mateoBless · 04004 Father Mateo (45)
+## mateoBless · 04004 Father Mateo (55)
 title: Bless Token Card Usage in Parallel Front Decks
 why: His parallel front seals and resolves bless tokens: bless token cards either back can take.
 ability: [reaction] When an investigator reveals an [auto_fail] chaos token: Cancel that token and treat it as an [elder_sign] token, instead. (Limit once per game.) / [elder_sign] effect: You automatically succeed. After this test ends, either (choose one): / - Draw 1 card and gain 1 resource. / - If it is your turn, you may take an additional action this turn.
 parallel ability: [fast] During your turn: Seal a [bless] token on an investigator at your location with no [bless] token sealed on them. (Limit once per round.) / [reaction] When an investigator would reveal a chaos token: Resolve the [bless] token sealed on them instead. Release that token. / [elder_sign] effect: +1. Resolve Father Mateo's [fast] ability, ignoring its limit.
-rule: (ia = "04004" | ia = "90081") & ct == "c-bless"
+rule: (ia = "04004" | ia = "90081") & (ct == "c-bless" | ct == "chaos-reveal-token-symbol{penalty:}")
 07017 Book of Psalms
 07018 Blessed Blade
 07019 Rite of Sanctification
@@ -9623,6 +9641,7 @@ rule: (ia = "04004" | ia = "90081") & ct == "c-bless"
 07122 Ancient Covenant
 07153 Radiant Smite
 07156 Priest of Two Faiths
+07160 Butterfly Effect
 07162 Manipulate Destiny
 07190 Blessing of Isis
 07196 Unrelenting
@@ -9639,6 +9658,7 @@ rule: (ia = "04004" | ia = "90081") & ct == "c-bless"
 07302 Holy Spear
 07308 Rite of Equilibrium
 07309 Jacob Morrison
+08091 Nkosi Mabati
 10019 Ancestral Token
 10022 Ofuda
 10024 Absolution
@@ -9646,12 +9666,20 @@ rule: (ia = "04004" | ia = "90081") & ct == "c-bless"
 10029 Purified
 10034 Blessed Blade
 10038 Miracle Wish
+10100 Ethereal Form
+10101 Read the Signs
+10102 Spectral Razor
 10104 The Key of Solomon
 10105 Seal of the Elders
 10124 Keep Faith
 10125 Providential
 10126 Token of Faith
 10133 Broken Diadem
+11069 Katarina Sojka
+12070 Augur of Elokoss
+60419 Prescient
+60458 Sacrificial Doll
+60471 Eldritch Whispers
 
 ## calvinToughAssets · 04005 Calvin Wright (39)
 title: Health / Sanity Asset Usage
@@ -12021,11 +12049,11 @@ rule: ia = "05006" & t == "asset" & tr == "spell" & (text == "[action]" | text !
 60481 Second Sight
 60482 Shadowmeld
 
-## maryBless · 07001 Sister Mary (27)
+## maryBless · 07001 Sister Mary (35)
 title: Bless Token Card Usage
 why: Her ability adds bless tokens: bless token cards.
 ability: During setup, add 2 [bless] tokens to the chaos bag. / [reaction] When the round ends: Add 1 [bless] token to the chaos bag. / [elder_sign] effect: +1. If you succeed, add 1 [bless] token to the chaos bag.
-rule: ia = "07001" & ct == "c-bless"
+rule: ia = "07001" & (ct == "c-bless" | ct == "chaos-reveal-token-symbol{penalty:}")
 07017 Book of Psalms
 07018 Blessed Blade
 07019 Rite of Sanctification
@@ -12045,6 +12073,7 @@ rule: ia = "07001" & ct == "c-bless"
 07272 Favor of the Sun
 07301 Hallow
 07302 Holy Spear
+08091 Nkosi Mabati
 10019 Ancestral Token
 10022 Ofuda
 10024 Absolution
@@ -12052,7 +12081,14 @@ rule: ia = "07001" & ct == "c-bless"
 10029 Purified
 10034 Blessed Blade
 10038 Miracle Wish
+10100 Ethereal Form
+10101 Read the Signs
+10102 Spectral Razor
 10133 Broken Diadem
+11069 Katarina Sojka
+60419 Prescient
+60458 Sacrificial Doll
+60471 Eldritch Whispers
 
 ## healsDamage · 03001 Mark Harrigan (24)
 title: Heals Damage Card Usage
@@ -12829,12 +12865,12 @@ rule: (ia = "02002" | ia = "90078") & ct ?? ["chaos-bag-add-curse{value:2}", "ch
 10092 Wicked Athame
 10095 Accursed
 
-## jimCurses · 02004 Jim Culver (53)
+## jimCurses · 02004 Jim Culver (63)
 title: Curse Token Card Usage in Parallel Front Decks
 why: His parallel front replenishes a charge after a skull or curse token: cards that add curse tokens, or reward resolving them (Favor of the Moon).
 ability: Treat the modifier on [skull] tokens you reveal as "0." / Anytime you reveal a [elder_sign] token, you may choose to instead treat it as a [skull] token. / [elder_sign] effect: +1.
 parallel ability: [reaction] After you reveal 1 or more [skull] or [curse] tokens during a skill test you are performing: Replenish 1 charge on an asset you control. (Limit once per round.) / [elder_sign] effect: +2. You may treat this token as if it were a [skull] or [curse] token instead.
-rule: (ia = "02004" | ia = "90049") & ct == "c-curse"
+rule: (ia = "02004" | ia = "90049") & (ct == "c-curse" | ct == "chaos-reveal-token-symbol{penalty:}")
 07022 Cryptic Grimoire
 07023 Deep Knowledge
 07026 Dark Ritual
@@ -12853,6 +12889,7 @@ rule: (ia = "02004" | ia = "90049") & ct == "c-curse"
 07120 Paradoxical Covenant
 07155 Gaze of Ouraxsh
 07156 Priest of Two Faiths
+07160 Butterfly Effect
 07162 Manipulate Destiny
 07191 Cryptic Grimoire
 07193 Ríastrad
@@ -12870,6 +12907,7 @@ rule: (ia = "02004" | ia = "90049") & ct == "c-curse"
 07271 Favor of the Moon
 07306 Justify the Means
 07308 Rite of Equilibrium
+08091 Nkosi Mabati
 10029 Purified
 10046 Control Variable
 10052 Gabriel Carillo
@@ -12884,10 +12922,18 @@ rule: (ia = "02004" | ia = "90049") & ct == "c-curse"
 10095 Accursed
 10098 Rod of Carnamagos
 10099 Call the Beyond
+10100 Ethereal Form
+10101 Read the Signs
+10102 Spectral Razor
 10104 The Key of Solomon
 10105 Seal of the Elders
 10131 Dawn Star
 10133 Broken Diadem
+11069 Katarina Sojka
+12070 Augur of Elokoss
+60419 Prescient
+60458 Sacrificial Doll
+60471 Eldritch Whispers
 
 ## agnesSpellEvents · 01004 Agnes Baker (73)
 title: Spell Event Usage in Parallel Front Decks

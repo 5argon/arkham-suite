@@ -109,6 +109,7 @@
 	let parallelApart = $state(untrack(() => initialSettings.parallelApart ?? false));
 	let chapterOneCardsOnly = $state(untrack(() => initialSettings.chapterOneCardsOnly ?? false));
 	let chapterTwoCardsOnly = $state(untrack(() => initialSettings.chapterTwoCardsOnly ?? false));
+	let taboo = $state(untrack(() => initialSettings.taboo ?? false));
 	let combineReturnTo = $state(untrack(() => initialSettings.combineReturnTo ?? false));
 	let alwaysDefaultLayouts = $state(untrack(() => initialSettings.alwaysDefaultLayouts ?? false));
 
@@ -178,6 +179,7 @@
 			parallelApart,
 			chapterOneCardsOnly,
 			chapterTwoCardsOnly,
+			taboo,
 			stripCampaignNames,
 			stripDeckNames,
 			stripDates,
@@ -338,6 +340,17 @@
 			/>
 		</section>
 	{:else if tab === 'cards'}
+		<section>
+			<SectionSeparator title={m.framework_globals_taboo_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_taboo_description()}</p>
+			<Checkbox
+				small
+				label={m.framework_globals_taboo_toggle()}
+				bind:checked={taboo}
+				onChange={changed}
+			/>
+		</section>
+
 		<section>
 			<SectionSeparator title={m.framework_globals_chapters_title()} />
 			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_chapters_description()}</p>

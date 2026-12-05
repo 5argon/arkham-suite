@@ -257,6 +257,16 @@ export const reachesConnectingEvent = allOf(
 	anyOf(actsWhenPlayed, hasTag('attach-location'))
 );
 
+/** Cares about any symbol token, which [bless] and [curse] tokens are too, and not to its cost (Eldritch
+ *  Whispers, Read the Signs; not Mask of Silenus, which takes horror for one). */
+const worksWithAnySymbol = hasTagWhere('chaos-reveal-token-symbol', { penalty: '' });
+
+/** Works with [bless] tokens: adds, removes, seals or pays them off (`c-bless`), or any symbol token. */
+export const worksWithBless = anyOf(hasTag('c-bless'), worksWithAnySymbol);
+
+/** Works with [curse] tokens: adds, removes, seals or pays them off (`c-curse`), or any symbol token. */
+export const worksWithCurse = anyOf(hasTag('c-curse'), worksWithAnySymbol);
+
 /** Played, put into play or committed from the discard pile, itself (Hope, Moonstone) or another card
  *  (Hallowed Mirror's Soothing Melody, Scroll of Secrets). */
 export const playsFromDiscard = anyOf(

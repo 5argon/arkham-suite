@@ -32,6 +32,8 @@ const WHY: Record<string, string> = {
 		"Cards that hurt the enemy that attacked: damage to the attacker (Guard Dog, Hunter's Armor) or an attack aimed at it (Counterpunch, Survival Knife). One that hits back because you were hurt is Hurt Payoff too (Guard Dog).",
 	hurtPayoffCards:
 		'Cards that pay you back for being hurt: something gained when you take damage or horror (Detective Sherman, Lesson Learned), damage dealt when it is defeated (Brother Xavier), or hitting the attacker back, which is Thorns too (Guard Dog). Not stopping or healing the hit ("I\'ve had worse…", Bandages).',
+	forbiddenCards:
+		'The cards the latest taboo list forbids, lit by every deck that ran one, also before it was forbidden. Shown only while the taboo list is counted.',
 	extraActionCards:
 		'Cards that give you more actions: additional actions this turn (Leo De Luca, Ace in the Hole), or an action taken at once as if it were your turn (Quick Thinking, Grappling Hook).',
 	actionCountPayoffCards:
@@ -758,6 +760,15 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'hurtPayoffCards',
 		'hurt-payoff-card-usage',
 		m.framework_label_hurt_payoff_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'forbiddenCards',
+		'forbidden-card-usage',
+		m.framework_label_forbidden_cards,
 		'playerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',
