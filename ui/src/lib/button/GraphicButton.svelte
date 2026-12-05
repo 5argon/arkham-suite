@@ -28,14 +28,34 @@ TODO: Make the tab index work.
 		 */
 		locked?: boolean;
 		small?: boolean;
+		/**
+		 * Takes the width of its container instead of a fixed one. The height stays.
+		 */
+		fill?: boolean;
 		children?: Snippet;
 	}
-	const { text, subtext, graphic, onClick, accentColor, active, locked, small, children }: Prop =
-		$props();
+	const {
+		text,
+		subtext,
+		graphic,
+		onClick,
+		accentColor,
+		active,
+		locked,
+		small,
+		fill,
+		children
+	}: Prop = $props();
 </script>
 
 {#snippet inside()}
-	<div class:small class:big={!small} class="h-full w-full" style="--accent-color:{accentColor}">
+	<div
+		class:small
+		class:big={!small}
+		class:fill
+		class="h-full w-full"
+		style="--accent-color:{accentColor}"
+	>
 		<div
 			class:pointer-events-none={locked}
 			class="bg-primary-400/30 dark:bg-primary-950/30
@@ -106,7 +126,7 @@ TODO: Make the tab index work.
 						class:padding-big={!small}
 					>
 						<div
-							class="text leading-none text-white"
+							class="text text-right leading-none text-white"
 							class:text1-small={small}
 							class:text1-big={!small}
 						>
@@ -114,7 +134,7 @@ TODO: Make the tab index work.
 						</div>
 						{#if subtext}
 							<div
-								class="subtext text-xs leading-none text-white"
+								class="subtext text-right text-xs leading-none text-white"
 								class:text2-small={small}
 								class:text2-big={!small}
 							>
@@ -132,6 +152,7 @@ TODO: Make the tab index work.
 	<button
 		type="button"
 		disabled={locked}
+		class:w-full={fill}
 		class={locked ? 'cursor-not-allowed' : 'cursor-pointer'}
 		onclick={() => {
 			onClick?.();
@@ -140,7 +161,7 @@ TODO: Make the tab index work.
 		{@render inside()}
 	</button>
 {:else}
-	<a href={resolve(onClick as any)} class="cursor-pointer">
+	<a href={resolve(onClick as any)} class:block={fill} class="cursor-pointer">
 		{@render inside()}
 	</a>
 {/if}
@@ -162,6 +183,12 @@ TODO: Make the tab index work.
 	.small {
 		width: 250px;
 		height: 70px;
+	}
+
+	.small.fill,
+	.big.fill {
+		width: 100%;
+		overflow: hidden;
 	}
 
 	.svg-big {
@@ -212,7 +239,9 @@ TODO: Make the tab index work.
 		filter: grayscale(70%);
 	}
 
+	/* The accent color shows only where there is no art. */
 	.background-part {
+		background-color: var(--accent-color);
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
