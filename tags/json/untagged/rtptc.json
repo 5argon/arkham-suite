@@ -7,7 +7,7 @@
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 6 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypePlayArea.PlayAreaToHand }"
   ]
  },
@@ -41,7 +41,7 @@
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 3 }",
    "{ type: TagTypeCostAction.CostActionSpendCharge }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }",
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand, cardType: \"asset\" }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByDynamic }"
   ]
  },
@@ -68,7 +68,7 @@
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Evade }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }"
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }"
   ]
  },
  {
@@ -96,7 +96,7 @@
   "name": "Storm of Spirits",
   "text": "<b>Fight.</b> This attack uses [willpower] instead of [combat]. You get +2 [willpower] for this attack. If you succeed, instead of its standard damage, this attack deals 3 damage to each enemy at the attacked enemy's location <i>(any additional damage is dealt to the attacked enemy)</i>. If a [skull], [cultist], [tablet], [elder_thing], or [auto_fail] token is revealed during this attack, deal 2 damage to each investigator at the attacked enemy's location.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 3, ownFight: true }",
+   "{ type: TagTypeDamage.DamageToEachEnemy, value: 3, ownFight: true }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
@@ -119,9 +119,9 @@
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeLocationShroud.LocationShroudReduction, value: 1 }",
    "{ type: TagTypeCostAction.CostActionDiscardSelf }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 }",
    "{ type: TagTypeRfg.RfgSelf }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 2 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 2 }",
    "{ type: TagTypeAoo.AooNoProvoke }"
   ]
  },
@@ -130,7 +130,6 @@
   "name": "Gravedigger's Shovel",
   "text": "[action]: <b>Fight.</b> You get +2 [combat] for this attack.\n[action] Discard Gravedigger's Shovel: Discover 1 clue at your location (or remove Gravedigger's Shovel from the game to discover 2 clues, instead).",
   "tags": [
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeCostAction.CostActionDiscardSelf }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",

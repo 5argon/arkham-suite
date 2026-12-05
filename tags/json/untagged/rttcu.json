@@ -7,7 +7,7 @@
    "{ type: TagTypeBuffAssetStats.BuffAssetHealth, value: 1 }",
    "{ type: TagTypeBuffAssetStats.BuffAssetSanity, value: 1 }",
    "{ type: TagTypeTimingGame.TimingGameBegins }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }"
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true }"
   ]
  },
  {
@@ -30,7 +30,7 @@
    "{ type: TagTypeCondition.ConditionHandSize, comparison: \"min\", value: 8 }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeTimingGame.TimingGameBegins }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }"
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true }"
   ]
  },
  {
@@ -54,7 +54,7 @@
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 3 }",
    "{ type: TagTypeCostReaction.CostReactionDiscardSelf }",
    "{ type: TagTypeTimingGame.TimingGameBegins }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }",
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true }",
    "{ type: TagTypeSkillValue.SkillValueMarginAdjust, on: \"success\" }"
   ]
  },
@@ -65,7 +65,7 @@
   "tags": [
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeSkillValueSource.SkillValueFromResource, per: 4 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 2 }",
    "{ type: TagTypeReady.ReadySelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: \"dynamic\" }"
   ]
@@ -78,7 +78,7 @@
    "{ type: TagTypeSlotAdditional.SlotAdditionalArcane }",
    "{ type: TagTypeSlotConvert.SlotConvert, from: \"arcane\", to: \"accessory\" }",
    "{ type: TagTypeTimingGame.TimingGameBegins }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }"
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true }"
   ]
  },
  {
@@ -104,7 +104,7 @@
    "{ type: TagTypeDeckShuffle.DeckShuffleEncounter }",
    "{ type: TagTypeDeckDraw.DeckDrawEncounter, value: 1 }",
    "{ type: TagTypeTimingGame.TimingGameBegins }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }"
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true }"
   ]
  },
  {
@@ -124,9 +124,9 @@
   "text": "[reaction] When you play a card, exhaust The Fool • 0: Reduce that card's cost by 1.\n[reaction] When the game begins, if The Fool • 0 is in your opening hand: Put it into play.",
   "tags": [
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 1 }",
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 1 }",
    "{ type: TagTypeTimingGame.TimingGameBegins }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }"
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true }"
   ]
  },
  {
@@ -137,7 +137,7 @@
    "{ type: TagTypeSlotAdditional.SlotAdditionalTarot }",
    "{ type: TagTypeSkillCommit.SkillCommitGainIcon }",
    "{ type: TagTypeTimingGame.TimingGameBegins }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }",
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true }",
    "{ type: TagTypeTraitSupport.TraitSupportTarot }"
   ]
  },

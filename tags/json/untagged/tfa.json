@@ -5,7 +5,7 @@
   "text": "[reaction] After your turn begins: Play an [[Ally]] asset, reducing its cost by 1.\n[elder_sign] effect: +2. Search the top 3 cards of your deck for an [[Ally]] asset and draw it. Shuffle your deck.",
   "tags": [
    "{ type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnBegins, timing: TimingQualifier.After }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 1 }",
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 1 }",
    "{ type: TagTypeTraitSupport.TraitSupportAlly }",
    "{ type: TagTypeDeckSearch.DeckSearchYou, range: { type: \"top\", cards: 3 } }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
@@ -65,7 +65,7 @@
   "text": "You may take an additional action during your turn, which can only be used to evade.\n[elder_sign] effect: +1 for each exhausted enemy in play. If you succeed by 2 or more, you may discover 1 clue at your location.",
   "tags": [
    "{ type: TagTypeActionAdditional.ActionAdditional, canOnlyBeUsedTo: BasicAction.Evade, value: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
    "{ type: TagTypeEnemyRestriction.EnemyTargetExhausted }"
   ]
@@ -143,6 +143,8 @@
   "name": "Calvin Wright",
   "text": "You get +1 [willpower] and +1 [intellect] for each horror on you.\nYou get +1 [combat] and +1 [agility] for each damage on you.\n[elder_sign] effect: +0. You may either heal 1 damage or horror, or take 1 direct damage or direct horror.",
   "tags": [
+   "{ type: TagTypeCondition.ConditionDamageOnYou }",
+   "{ type: TagTypeCondition.ConditionHorrorOnYou }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: \"dynamic\" }",
@@ -176,7 +178,7 @@
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage, source: \"enemy-attack\" }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage, source: \"enemy-attack\" }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeEnemyRestriction.EnemyTargetAttacking }"
   ]
@@ -207,7 +209,7 @@
    "{ type: TagTypeAttach.AttachEnemy }",
    "{ type: TagTypeEnemyDebuff.EnemyDoesNotReady }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
-   "{ type: TagTypeDoom.DoomPreventAdvance }"
+   "{ type: TagTypeDoom.DoomCannotBePlaced, target: \"enemy\" }"
   ]
  },
  {
@@ -227,8 +229,8 @@
   "name": "Scene of the Crime",
   "text": "Play only as your first action.\nDiscover 1 clue at your location (2 clues instead if there is an enemy at that location). This action does not provoke attacks of opportunity.",
   "tags": [
+   "{ type: TagTypeLocationProperty.LocationEnemyExist }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeAoo.AooNoProvoke }"
@@ -249,6 +251,7 @@
   "name": "Take the Initiative",
   "text": "Commit only to a skill test you are performing.<br/>Take the Initiative loses [wild] for each action that has been completed by any investigator this phase.",
   "tags": [
+   "{ type: TagTypeCondition.ConditionActions, span: \"phase\", penalty: true }",
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }",
    "{ type: TagTypeTestMisc.TestYouPerform }"
   ]
@@ -376,7 +379,7 @@
    "{ type: TagTypeDeckSearch.DeckSearchYou, range: { type: \"top\", cards: 9 } }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
    "{ type: TagTypeAttach.AttachAsset }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromDeck }",
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromDeck, trait: \"Relic\", cardType: \"asset\" }",
    "{ type: TagTypeTraitSupport.TraitSupportRelic }",
    "{ type: TagTypeSlotIgnore.SlotIgnore, restrictedToTrait: \"Relic\" }"
   ]
@@ -391,7 +394,8 @@
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
-   "{ type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After }"
+   "{ type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After }",
+   "{ type: TagTypeTestMisc.TestOnTreachery }"
   ]
  },
  {
@@ -409,7 +413,7 @@
   "tags": [
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }",
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand, cls: \"seeker\", cardType: \"asset\" }",
    "{ type: TagTypeTraitSupport.TraitSupportRelic }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }"
   ]
@@ -430,7 +434,8 @@
    "{ type: TagTypeEnemyElite.EnemyEliteReducedEffect }",
    "{ type: TagTypeDeckShuffle.DeckShuffleEncounter }",
    "{ type: TagTypeTestDifficulty.TestDifficultyIncrease, value: \"dynamic\" }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card's ability now reads \\\"<b>Parley.</b> Choose a non-weakness enemy at your location…\\\"\",\n      text: \"<b>Parley.</b> Choose a non-weakness enemy at your location and test [intellect] (3). This test gets +X difficulty, where X is that enemy's horror value. If you succeed, shuffle the chosen enemy into the encounter deck. If the chosen enemy is [[Elite]], automatically evade it instead.\",\n      tags: [\n        { type: TagTypeLocationYour.LocationYourEnemy },\n        { type: TagTypeTestInitiate.TestInitiateIntellect, difficulty: 3 },\n        { type: TagTypeEnemyRestriction.EnemyNonWeakness },\n        { type: TagTypeEnemyValue.EnemyValueHorror },\n        { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },\n        { type: TagTypeEnemyMitigation.EnemyMitigationBackToEncounterDeck },\n        { type: TagTypeAuto.AutoEvade },\n        { type: TagTypeEnemyElite.EnemyEliteReducedEffect },\n        { type: TagTypeDeckShuffle.DeckShuffleEncounter },\n        { type: TagTypeTestDifficulty.TestDifficultyIncrease, value: \"dynamic\" },\n      ],\n    }"
  },
  {
   "code": "04152",
@@ -527,7 +532,7 @@
    "{ type: TagTypeUsesStarting.UsesStartingSecret, value: \"dynamic\" }",
    "{ type: TagTypeCostReaction.CostReactionSpendSecret }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: \"dynamic\" }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: \"dynamic\" }",
    "{ type: TagTypeTimingAfter.TimingAfterDrawCard }"
   ]
  },
@@ -556,7 +561,8 @@
    "{ type: TagTypeChaosEffect.ChaosEffectDoNotReveal }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.Before }",
-   "{ type: TagTypeDuration.DurationNext, window: \"round\" }"
+   "{ type: TagTypeDuration.DurationNext, window: \"round\" }",
+   "{ type: TagTypeTestMisc.TestOnTreachery }"
   ]
  },
  {
@@ -564,9 +570,10 @@
   "name": "Decorated Skull",
   "text": "Uses (0 charges).\n[reaction] After an investigator, [[Ally]] asset, or enemy at your location is defeated: Place 1 resource <i>(from the token bank)</i> on Decorated Skull, as a charge.\n[action] Spend 1 charge: Draw 1 card and gain 1 resource.",
   "tags": [
+   "{ type: TagTypeTimingWhen.TimingWhenDefeated }",
    "{ type: TagTypeUsesStarting.UsesStartingCharge, value: 0 }",
    "{ type: TagTypeUsesAccumulate.UsesAccumulate, tokenName: \"charge\" }",
-   "{ type: TagTypeTimingWhen.TimingWhenDefeatEnemy }",
+   "{ type: TagTypeTimingAfter.TimingAfterDefeatEnemy }",
    "{ type: TagTypeCostAction.CostActionSpendCharge }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 1 }",
@@ -581,7 +588,7 @@
   "text": "[reaction] After you succeed at a skill test by 2 or more, exhaust Lucky Cigarette Case: Draw 1 card.",
   "tags": [
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After }"
   ]
@@ -627,7 +634,7 @@
   "text": "<b>Evade.</b> Add your [intellect] to your skill value for this evasion attempt. If you succeed by 2 or more and the evaded enemy is non-[[Elite]], it does not ready during the next upkeep phase.",
   "tags": [
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Intellect, action: BasicAction.Evade }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeEnemyDebuff.EnemyDoesNotReady }"
   ]
@@ -638,7 +645,7 @@
   "text": "Deal 1 damage to an enemy at your location. If this effect defeats that enemy, draw 1 card. If it is your turn, end your turn. This action does not provoke attacks of opportunity.",
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeActionLose.ActionEndTurn }",
    "{ type: TagTypeAoo.AooNoProvoke }",
@@ -675,9 +682,9 @@
    "{ type: TagTypeTraitSupport.TraitSupportIllicit }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, trait: \"Illicit\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, trait: \"Illicit\" }",
    "{ type: TagTypeGainKeyword.GainKeywordFastOther }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 1 }"
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 1 }"
   ]
  },
  {
@@ -685,21 +692,23 @@
   "name": "Pay Day",
   "text": "Gain 1 resource for each action you performed this turn <i>(including this one)</i>. If it is your turn, end your turn.",
   "tags": [
+   "{ type: TagTypeCondition.ConditionActions, span: \"turn\" }",
    "{ type: TagTypeSkillCommit.SkillCommitNoIcons }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }",
    "{ type: TagTypeActionLose.ActionEndTurn }"
-  ]
+  ],
+  "taboo": "{ change: \"This card’s ability now reads: “Gain 1 resource for each action you spent this turn…”\", same: true }"
  },
  {
   "code": "04156",
   "name": "High Roller",
   "text": "[free] Spend 3 resources and exhaust High Roller: You get +2 skill value for this skill test. If you succeed, gain 3 resources.",
   "tags": [
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 3 }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
-   "{ type: TagTypeGainResource.GainResourceYou, value: 3 }"
+   "{ type: TagTypeGainResource.GainResourceYou, value: 3, refund: true }"
   ]
  },
  {
@@ -716,11 +725,10 @@
   "name": "Lola Santiago",
   "text": "You get +1 [intellect] and +1 [agility].\n[free] Exhaust Lola Santiago and spend X resources: Discover 1 clue at your location. X is the shroud value of your location.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1 }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAgility, value: 1 }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: \"dynamic\", comparison: \"max\" }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
    "{ type: TagTypeLocationShroud.LocationShroudDependent }",
    "{ type: TagTypeSoak.SoakHealth, value: 2 }",
@@ -747,10 +755,11 @@
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByDynamic }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: \"dynamic\" }",
-   "{ type: TagTypeCancel.CancelWeaknessDraw, ignore: true }",
+   "{ type: TagTypeIgnore.IgnoreWeaknessDraw }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }"
-  ]
+  ],
+  "taboo": "{\n      change: \"At the end of its ability, this card gains: \\\"Remove All In from the game.\\\"\",\n      text: \"Max 1 committed per skill test.\\nIf this test is successful, draw 1 card for each point you succeeded by, to a maximum of 5. Shuffle each weakness drawn by this effect back into your deck without resolving it. Remove All In from the game.\",\n      tags: [\n        { type: TagTypeCommit.CommitMax, value: 1 },\n        { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },\n        { type: TagTypeSkillValue.SkillValueSucceedByDynamic },\n        { type: TagTypeDeckDraw.DeckDrawYou, value: \"dynamic\" },\n        { type: TagTypeIgnore.IgnoreWeaknessDraw },\n        { type: TagTypeDeckShuffle.DeckShufflePlayer },\n        { type: TagTypeSkillCommit.SkillCommitDoubleIcon },\n        { type: TagTypeRfg.RfgSelf },\n      ],\n    }"
  },
  {
   "code": "04029",
@@ -820,7 +829,8 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenSkull }",
    "{ type: TagTypeChaosReveal.ChaosRevealMore }",
    "{ type: TagTypeChaosEffect.ChaosEffectResolveChoose }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card now reads \\\"a non-[elder_sign] symbol\\\" instead of \\\"a [skull], [cultist], [tablet], [elder_thing], or [auto_fail] symbol.\\\"\",\n      text: \"Fast. Play when you would reveal a chaos token.\\nReveal 5 chaos tokens instead of 1. Choose one of those tokens with a non-[elder_sign] symbol to resolve, and ignore the rest. (If no such token is revealed, choose any one of those tokens to resolve, and ignore the rest.)\",\n      tags: [\n        { type: TagTypeChaosReveal.ChaosRevealTokenSymbol, except: \"elder-sign\" },\n        { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.Before },\n        { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },\n        { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },\n        { type: TagTypeChaosReveal.ChaosRevealTokenTablet },\n        { type: TagTypeChaosReveal.ChaosRevealTokenCultist },\n        { type: TagTypeChaosReveal.ChaosRevealTokenSkull },\n        { type: TagTypeChaosReveal.ChaosRevealMore },\n        { type: TagTypeChaosEffect.ChaosEffectResolveChoose },\n      ],\n    }"
  },
  {
   "code": "04199",
@@ -889,7 +899,8 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenSkull }",
    "{ type: TagTypeCancel.CancelChaos }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card now reads \\\"a non-[auto_fail] symbol\\\" instead of \\\"a [skull], [cultist], [tablet], or [elder_thing] chaos token.\\\"\",\n      text: \"Fast. Play when a non-[auto_fail] symbol is revealed during a skill test at your location.\\nCancel that chaos token. <i>(Do not reveal a new chaos token to replace it.)</i>\",\n      tags: [\n        { type: TagTypeChaosReveal.ChaosRevealTokenSymbol, except: \"auto-fail\" },\n        { type: TagTypeLocationYour.LocationYourInvestigator },\n        { type: TagTypeChaosReveal.ChaosRevealTokenElderSign },\n        { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },\n        { type: TagTypeChaosReveal.ChaosRevealTokenTablet },\n        { type: TagTypeChaosReveal.ChaosRevealTokenCultist },\n        { type: TagTypeChaosReveal.ChaosRevealTokenSkull },\n        { type: TagTypeCancel.CancelChaos },\n        { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },\n      ],\n    }"
  },
  {
   "code": "04198",
@@ -969,7 +980,7 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenTablet }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderThing }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
-   "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }",
+   "{ type: TagTypeTimingWhen.TimingWhenLeavesPlay }",
    "{ type: TagTypeChaosDownside.ChaosDownsideDiscard }"
   ]
  },
@@ -980,7 +991,7 @@
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitNoIcons }",
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\", self: true }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
    "{ type: TagTypeEnemyValue.EnemyValueFightReduction }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
@@ -995,7 +1006,7 @@
    "{ type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After }",
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
    "{ type: TagTypeTimingAfter.TimingAfterFailSkillTest }",
-   "{ type: TagTypeSkillValue.SkillValueFailByOrLess, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueFailByOrLess, value: 2 }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeEnemyMitigation.EnemyMitigationBackToEncounterDeck }"
   ]
@@ -1008,8 +1019,8 @@
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
    "{ type: TagTypeCancel.CancelDamage }",
    "{ type: TagTypeCancel.CancelHorror }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeHorror }"
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeHorror }"
   ]
  },
  {
@@ -1032,7 +1043,7 @@
    "{ type: TagTypeSkillCommit.SkillCommitNoIcons }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\", self: true }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
    "{ type: TagTypeLocationShroud.LocationShroudReduction, value: 1 }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 }",
@@ -1044,10 +1055,9 @@
   "name": "Impromptu Barrier",
   "text": "You may play Impromptu Barrier from your discard pile. If you do, shuffle it into your deck after resolving its effects.\n<b>Evade.</b> The chosen enemy gets -1 evade for this evasion attempt. (If you played Impromptu Barrier from your discard pile, you may evade an additional enemy at the same location with evade X or lower. X is the amount you succeed by.)",
   "tags": [
-   "{ type: TagTypeTestless.TestlessEvade }",
    "{ type: TagTypeSkillCommit.SkillCommitNoIcons }",
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\", self: true }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
    "{ type: TagTypeEnemyValue.EnemyValueEvadeReduction }",
    "{ type: TagTypeEnemyEngage.EnemyEngageEvadeMultiple }",
@@ -1136,9 +1146,9 @@
   "name": "On Your Own",
   "text": "Limit 1 per investigator.\nDiscard On Your Own if you control an asset that takes up an ally slot.\n[reaction] When you play a [survivor] event, exhaust On Your Own: Reduce that event's cost by 2.",
   "tags": [
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, cardType: \"event\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, cardType: \"event\" }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 2 }",
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 2 }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelf }"
   ]
  },
@@ -1175,7 +1185,8 @@
    "{ type: TagTypeTimingAfter.TimingAfterEntersPlay }",
    "{ type: TagTypeDeckSearch.DeckSearchYou, range: { type: \"top\", cards: 6 } }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"attached\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"attached\", trait: \"Item\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"attached\", trait: \"Supply\" }",
    "{ type: TagTypeTraitSupport.TraitSupportSupply }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelf }"
   ]

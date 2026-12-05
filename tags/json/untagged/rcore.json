@@ -42,7 +42,7 @@
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, trait: \"Spell\" }"
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, trait: \"Spell\" }"
   ]
  },
  {
@@ -50,9 +50,9 @@
   "name": "Wendy's Amulet",
   "text": "Wendy Adams deck only.\nYou may play the topmost event in your discard pile as if it were in your hand.\n<b>Forced</b> - After you play an event or discard an event from play: Place it on the bottom of your deck instead of in your discard pile.",
   "tags": [
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"discard\", cardType: \"event\" }",
    "{ type: TagTypeDeckMisc.DeckRestriction }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, cardType: \"event\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, cardType: \"event\" }",
    "{ type: TagTypeRecursion.RecursionPlayFromDiscard }",
    "{ type: TagTypePlayArea.PlayAreaToDeck }",
    "{ type: TagTypeDiscardPile.DiscardPileToDeck, bottom: true }"
@@ -75,7 +75,7 @@
   "text": "[free] Spend 1 resource: You get +1 [willpower] for this skill test.\n[free] Spend 1 resource: You get +1 [combat] for this skill test.",
   "tags": [
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\" }"
   ]
@@ -87,7 +87,7 @@
   "tags": [
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 }",
    "{ type: TagTypeCostFree.CostFreeDiscardSelf }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeSoak.SoakHealth, value: 2 }",
    "{ type: TagTypeSoak.SoakSanity, value: 2 }"
@@ -121,8 +121,8 @@
   "name": "Guard Dog",
   "text": "[reaction] When an enemy attack deals damage to Guard Dog: Deal 1 damage to the attacking enemy.",
   "tags": [
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage, source: \"enemy-attack\" }",
-   "{ type: TagTypeTestless.TestlessDamageAttackingEnemy, value: 1 }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage, source: \"enemy-attack\" }",
+   "{ type: TagTypeDamage.DamageToAttackingEnemy, value: 1 }",
    "{ type: TagTypeSoak.SoakHealth, value: 3 }"
   ]
  },
@@ -132,9 +132,8 @@
   "text": "Fast. Play after you defeat an enemy.\nDiscover 1 clue at your location.",
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
-   "{ type: TagTypeTimingWhen.TimingWhenDefeatEnemy }",
-   "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }"
+   "{ type: TagTypeTimingAfter.TimingAfterDefeatEnemy }",
+   "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }"
   ]
  },
  {
@@ -152,8 +151,8 @@
   "name": "Dynamite Blast",
   "text": "Choose either your location or a connecting location. Deal 3 damage to each enemy and to each investigator at the chosen location.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: 3 }",
-   "{ type: TagTypeTestless.TestlessDamageConnectingLocation, value: 3 }",
+   "{ type: TagTypeDamage.DamageToEachEnemy, value: 3 }",
+   "{ type: TagTypeDamage.DamageToEnemyConnectingLocation, value: 3 }",
    "{ type: TagTypeDamage.DamageToInvestigator, value: 3 }"
   ]
  },
@@ -194,7 +193,7 @@
   "tags": [
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeSoak.SoakHealth, value: 3 }",
    "{ type: TagTypeSoak.SoakSanity, value: 2 }"
@@ -261,7 +260,7 @@
   "text": "[free] Spend 1 resource: You get +1 [intellect] for this skill test.\n[free] Spend 1 resource: You get +1 [agility] for this skill test.",
   "tags": [
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\" }"
   ]
@@ -297,7 +296,6 @@
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }"
   ]
  },
@@ -369,7 +367,7 @@
   "name": "Switchblade",
   "text": "Fast.\n[action]: <b>Fight.</b> If you succeed by 2 or more, this attack deals +1 damage.",
   "tags": [
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }"
   ]
  },
@@ -400,7 +398,7 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }"
   ]
@@ -421,7 +419,7 @@
   "text": "[free] Spend 1 resource: You get +1 [combat] for this skill test.\n[free] Spend 1 resource: You get +1 [agility] for this skill test.",
   "tags": [
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\" }"
   ]
@@ -452,7 +450,7 @@
   "name": "Sneak Attack",
   "text": "Deal 2 damage to an exhausted enemy at your location.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 2 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 2 }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeEnemyRestriction.EnemyTargetExhausted }"
   ]
@@ -463,7 +461,7 @@
   "text": "Commit only to a skill test you are performing.\nIf you succeed by 3 or more, return Opportunist to your hand after this test instead of discarding it.",
   "tags": [
    "{ type: TagTypeTestMisc.TestYouPerform }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 3 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 3 }",
    "{ type: TagTypeRecursion.RecursionSelfToHand }"
   ]
  },
@@ -568,7 +566,7 @@
   "text": "[free] Spend 1 resource: You get +1 [willpower] for this skill test.\n[free] Spend 1 resource: You get +1 [intellect] for this skill test.",
   "tags": [
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\" }"
   ]
@@ -594,7 +592,6 @@
   "text": "Draw the top card of the encounter deck. Then, discover 2 clues at your location.",
   "tags": [
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 2 }",
    "{ type: TagTypeDeckDraw.DeckDrawEncounter, value: 1 }"
   ]
  },
@@ -622,7 +619,7 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenAutoFail }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }",
    "{ type: TagTypeActionLose.ActionLoseAction }",
-   "{ type: TagTypeTestless.TestlessDamageEvadedEnemy, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEvadedEnemy, value: 1 }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }"
   ]
  },
@@ -653,7 +650,7 @@
   "tags": [
    "{ type: TagTypeChaosDownside.ChaosDownsideAction, value: 1 }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Agility, action: BasicAction.Evade }",
-   "{ type: TagTypeTestless.TestlessDamageEvadedEnemy, value: 2 }",
+   "{ type: TagTypeDamage.DamageToEvadedEnemy, value: 2 }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenSkull }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenCultist }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenTablet }",
@@ -703,7 +700,7 @@
   "text": "[reaction] After you successfully investigate by 2 or more, exhaust Scavenging: Choose an [[Item]] card in your discard pile and add it to your hand.",
   "tags": [
    "{ type: TagTypeTimingAfter.TimingAfterSuccessfullyInvestigate }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeDiscardPile.DiscardPileToHand }",
    "{ type: TagTypeTraitSupport.TraitSupportItem }",
@@ -743,7 +740,6 @@
   "tags": [
    "{ type: TagTypeCostFree.CostFreeDiscardSelf }",
    "{ type: TagTypeAuto.AutoEvade }",
-   "{ type: TagTypeTestless.TestlessEvade }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }"
   ]
@@ -753,7 +749,7 @@
   "name": "Dig Deep",
   "text": "[free] Spend 1 resource: You get +1 [willpower] for this skill test.\n[free] Spend 1 resource: You get +1 [agility] for this skill test.",
   "tags": [
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\" }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }"
@@ -766,7 +762,6 @@
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
    "{ type: TagTypeAuto.AutoEvade }",
-   "{ type: TagTypeTestless.TestlessEvade }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeEnemyEngage.EnemyEngageEvadeMultiple }",
    "{ type: TagTypeSkillCommit.SkillCommitWildIcon }"
@@ -779,9 +774,8 @@
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
    "{ type: TagTypeTimingAfter.TimingAfterFailSkillTest }",
-   "{ type: TagTypeSkillValue.SkillValueFailByOrLess, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueFailByOrLess, value: 2 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 2 }",
    "{ type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After }"
   ]
  },
@@ -976,8 +970,8 @@
   "name": "\"I've had worse…\"",
   "text": "Fast. Play when you are dealt damage and/or horror.\nCancel up to 5 damage and/or horror just dealt to you. Then, gain that many resources.",
   "tags": [
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeHorror }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeHorror }",
    "{ type: TagTypeCancel.CancelDamage }",
    "{ type: TagTypeCancel.CancelHorror }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }"
@@ -1005,7 +999,7 @@
    "{ type: TagTypeDeckDraw.DeckDrawInvestigator, value: 1 }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
    "{ type: TagTypeCostAction.CostActionSpendSecret }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 2 }"
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 2 }"
   ]
  },
  {
@@ -1017,7 +1011,7 @@
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Investigate }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }"
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }"
   ]
  },
  {
@@ -1027,9 +1021,9 @@
   "tags": [
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 1 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 1 }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 3 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 3 }",
    "{ type: TagTypeActionAdditional.ActionAdditional, value: 1 }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }"
   ]
@@ -1125,9 +1119,8 @@
   "name": "Roland Banks",
   "text": "[reaction] After you defeat an enemy: Discover 1 clue at your location. (Limit once per round.)\n[elder_sign] effect: +1 for each clue on your location.",
   "tags": [
-   "{ type: TagTypeTimingWhen.TimingWhenDefeatEnemy }",
+   "{ type: TagTypeTimingAfter.TimingAfterDefeatEnemy }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeLocationProperty.LocationClueExist }"
   ]
  },
@@ -1148,7 +1141,7 @@
   "text": "[fast] During your turn, spend 2 resources: You may take an additional action this turn. (Limit once per turn.)\n[elder_sign] effect: +2. If you succeed, gain 2 resources.",
   "tags": [
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 2 }",
    "{ type: TagTypeActionAdditional.ActionAdditional, value: 1 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 2 }"
@@ -1159,8 +1152,9 @@
   "name": "Agnes Baker",
   "text": "[reaction] After 1 or more horror is placed on Agnes Baker: Deal 1 damage to an enemy at your location. (Limit once per phase.)\n[elder_sign] effect: +1 for each horror on Agnes Baker.",
   "tags": [
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeHorror }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
+   "{ type: TagTypeCondition.ConditionHorrorOnYou }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeHorror }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }"
   ]
  },

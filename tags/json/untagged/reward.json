@@ -14,7 +14,7 @@
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAgility, value: 1 }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeHeal.HealDamageYou, value: 1 }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }"
@@ -27,14 +27,13 @@
   "tags": [
    "{ type: TagTypeSoak.SoakHealth, value: 3 }",
    "{ type: TagTypeSoak.SoakSanity, value: 3 }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, cardType: \"event\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, cardType: \"event\" }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeTraitSupport.TraitSupportInsight }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
    "{ type: TagTypeTraitSupport.TraitSupportTactic }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeTraitSupport.TraitSupportTrick }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 2 }"

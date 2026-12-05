@@ -37,6 +37,7 @@ import {
   TagTypeTestInitiate,
   TagTypeTestMisc,
   TagTypeTimingAfter,
+  TagTypeTimingDuring,
   TagTypeTimingSkill,
   TagTypeTraitSupport,
   TagTypeUsesStarting,
@@ -282,7 +283,19 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCommit.CommitFromNonHand, source: "deck-top" },
       { type: TagTypeDeckDiscard.DeckDiscardDeck },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
+      { type: TagTypeTimingSkill.TimingSkillSt2CommitCards, timing: TimingQualifier.After },
     ],
+    taboo: {
+      change: "Instead of \"Shuffle each weakness that was discarded…\", this card's ability now reads: \"After this skill test resolves, draw each weakness discarded by this effect.\"",
+      text: "After you commit Daredevil to a skill test, discard cards from the top of your deck until you discard a [rogue] skill you can commit to this test. Commit it. After this skill test resolves, draw each weakness discarded by this effect.",
+      tags: [
+        { type: TagTypeTimingSkill.TimingSkillSt2CommitCards, timing: TimingQualifier.After },
+        { type: TagTypeCommit.CommitFetch, source: "own-deck" },
+        { type: TagTypeCommit.CommitFromNonHand, source: "deck-top" },
+        { type: TagTypeDeckDiscard.DeckDiscardDeck },
+        { type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After },
+      ],
+    },
   },
   {
     code: "60319",
@@ -470,6 +483,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckSearch.DeckSearchDiscard, range: "all" },
       { type: TagTypeDiscardPile.DiscardPileToDeck, bottom: true },
       { type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After },
+      { type: TagTypeTimingSkill.TimingSkillSt2CommitCards, timing: TimingQualifier.After },
     ],
   },
   {
@@ -509,6 +523,23 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTraitSupport.TraitSupportTactic },
       { type: TagTypeTraitSupport.TraitSupportTrick },
     ],
+    taboo: {
+      change: "This card's first bullet point now reads: \"That event gains: \"Fast. Play only during your turn.\"\"",
+      text: "[reaction] When you play a [[Tactic]] or [[Trick]] event, exhaust Chuck Fergus: Choose two -\n- That event gains: \"Fast. Play only during your turn.\"\n- That event costs 2 fewer resources to play.\n- You get +2 skill value while performing a skill test during the resolution of that event.",
+      tags: [
+        { type: TagTypeSoak.SoakHealth, value: 2 },
+        { type: TagTypeSoak.SoakSanity, value: 2 },
+        { type: TagTypeCostReaction.CostReactionExhaustSelf },
+        { type: TagTypeTimingAfter.TimingAfterPlayCard, trait: "Tactic" },
+        { type: TagTypeTimingAfter.TimingAfterPlayCard, trait: "Trick" },
+        { type: TagTypeGainKeyword.GainKeywordFastOther },
+        { type: TagTypeTimingDuring.TimingDuringYourTurn },
+        { type: TagTypeCostDiscount.CostDiscount, value: 2 },
+        { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 },
+        { type: TagTypeTraitSupport.TraitSupportTactic },
+        { type: TagTypeTraitSupport.TraitSupportTrick },
+      ],
+    },
   },
 ];
 export default taggedCards;

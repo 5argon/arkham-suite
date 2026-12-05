@@ -41,6 +41,7 @@ import {
   TagTypeHeal,
   TagTypeLocationConnecting,
   TagTypeLocationMove,
+  TagTypeLocationProperty,
   TagTypeLocationShroud,
   TagTypeLocationYour,
   TagTypePhase,
@@ -118,11 +119,24 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     icons: ["willpower", "willpower", "intellect", "intellect", "intellect", "intellect", "combat", "combat", "agility", "agility", "agility", "agility"],
     tags: [
+      { type: TagTypeLocationProperty.LocationEnemyExist },
       { type: TagTypeTimingAfter.TimingAfterDiscoverClue },
       { type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 },
       { type: TagTypeAuto.AutoEvade },
       { type: TagTypeRemote.RemoteInvestigate },
     ],
+    taboo: {
+      change: "This card's [reaction] ability now reads: \"After you discover 1 or more clues at a location with an enemy: Either discover 1 additional clue at that location, or automatically evade that enemy if it is non-[[Elite]]. (Limit once per round.)\"",
+      text: "[reaction] After you discover 1 or more clues at a location with an enemy: Either discover 1 additional clue at that location, or automatically evade that enemy if it is non-[[Elite]]. (Limit once per round.)\n[elder_sign] effect: +2. If this is an investigation, you may choose any revealed location; you are now investigating as if you were at that location instead.",
+      tags: [
+        { type: TagTypeLocationProperty.LocationEnemyExist },
+        { type: TagTypeTimingAfter.TimingAfterDiscoverClue },
+        { type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 },
+        { type: TagTypeAuto.AutoEvade },
+        { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
+        { type: TagTypeRemote.RemoteInvestigate },
+      ],
+    },
   },
   {
     code: "07004",
@@ -524,6 +538,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeChaosBag.ChaosBagAddCurse, value: 1 },
       { type: TagTypeCostOther.CostHorrorSelf },
+      { type: TagTypeTimingSkill.TimingSkillSt2CommitCards, timing: TimingQualifier.After },
     ],
   },
   {
@@ -867,6 +882,16 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosEffect.ChaosEffectDoNotReveal },
       { type: TagTypeTimingSkill.TimingSkillSt4ApplyChaosEffect, timing: TimingQualifier.When },
     ],
+    taboo: {
+      change: "This card's [reaction] ability now reads: \"When you resolve a [bless] token during a skill test...\"",
+      text: "Permanent. Limit 1 [[Covenant]] per deck.\n[reaction] When you resolve a [bless] token during a skill test, exhaust Ancient Covenant: Do not reveal another token as part of this [bless] token's effect.",
+      tags: [
+        { type: TagTypeChaosReveal.ChaosRevealTokenBless },
+        { type: TagTypeCostReaction.CostReactionExhaustSelf },
+        { type: TagTypeChaosEffect.ChaosEffectDoNotReveal },
+        { type: TagTypeTimingSkill.TimingSkillSt4ApplyChaosEffect, timing: TimingQualifier.When },
+      ],
+    },
   },
   {
     code: "07152",
@@ -1187,6 +1212,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckDraw.DeckDrawYou, value: 2 },
       { type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After },
       { type: TagTypeChaosSeal.ChaosSealTokenBless },
+      { type: TagTypeTimingSkill.TimingSkillSt2CommitCards, timing: TimingQualifier.After },
     ],
   },
   {
@@ -1200,6 +1226,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTestDifficulty.TestDifficultyCondition },
       { type: TagTypeTestMisc.TestYouPerform },
       { type: TagTypeChaosBag.ChaosBagAddBless, value: "dynamic" },
+      { type: TagTypeTimingSkill.TimingSkillSt2CommitCards, timing: TimingQualifier.After },
     ],
   },
   {
@@ -1535,6 +1562,21 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeAoo.AooNoProvoke },
       { type: TagTypeChaosTokenPool.ChaosSpendSealed },
     ],
+    taboo: {
+      change: "This card loses the exceptional keyword and gains \"Limit 1 per deck.\"",
+      text: "Seal (up to X [curse]). Limit 1 per deck.\n[action] Exhaust Flute of the Outer Gods and release 1 [curse] token sealed on it: Choose a non-[[Elite]] enemy at your location. Either move the chosen enemy to a connecting location, or deal its damage to any enemy at its location. This action does not provoke attacks of opportunity.",
+      tags: [
+        { type: TagTypeChaosSeal.ChaosSealTokenCurse },
+        { type: TagTypeCostAction.CostActionExhaustSelf },
+        { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
+        { type: TagTypeLocationYour.LocationYourEnemy },
+        { type: TagTypeLocationMove.LocationMoveEnemyDisplace },
+        { type: TagTypeEnemyValue.EnemyValueDamage },
+        { type: TagTypeDamage.DamageToEnemyYourLocation, value: "dynamic" },
+        { type: TagTypeAoo.AooNoProvoke },
+        { type: TagTypeChaosTokenPool.ChaosSpendSealed },
+      ],
+    },
   },
   {
     code: "07269",
@@ -1549,6 +1591,17 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypePhase.PhaseSkip },
       { type: TagTypeChaosTokenPool.ChaosSpendSealed, implied: true },
     ],
+    taboo: {
+      change: "This card's ability gains: \"Remove A Watchful Peace from the game.\"",
+      text: "As an additional cost to play A Watchful Peace, search the chaos bag and/or cards in play for a total of 5 [bless] tokens and return them to the token pool.\nFast. Play when the \"draw encounter cards\" step of the mythos phase would begin.\nSkip this step of the mythos phase. Remove A Watchful Peace from the game.",
+      tags: [
+        { type: TagTypeChaosBag.ChaosBagRemoveBless, value: 5 },
+        { type: TagTypeTimingPhaseSequence.PhaseMythosDrawEncounter, timing: TimingQualifier.When },
+        { type: TagTypePhase.PhaseSkip },
+        { type: TagTypeChaosTokenPool.ChaosSpendSealed, implied: true },
+        { type: TagTypeRfg.RfgSelf },
+      ],
+    },
   },
   {
     code: "07270",
@@ -1627,6 +1680,16 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosBag.ChaosBagRemoveBless, value: 10 },
       { type: TagTypeDoom.DoomRemove, from: "any-card" },
     ],
+    taboo: {
+      change: "This card's ability gains: \"Remove Hallow from the game.\"",
+      text: "As an additional cost to play Hallow, return a total of 10 [bless] tokens to the token pool from the chaos bag or sealed on cards in play.\nRemove 1 doom from any card in play. Remove Hallow from the game.",
+      tags: [
+        { type: TagTypeChaosTokenPool.ChaosSpendSealed },
+        { type: TagTypeChaosBag.ChaosBagRemoveBless, value: 10 },
+        { type: TagTypeDoom.DoomRemove, from: "any-card" },
+        { type: TagTypeRfg.RfgSelf },
+      ],
+    },
   },
   {
     code: "07302",

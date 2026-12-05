@@ -7,8 +7,8 @@
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeTimingAfter.TimingAfterEngageEnemy }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeCostReaction.CostReactionSpendResource }",
-   "{ type: TagTypeTestless.TestlessDamageEngagedEnemy, value: 1 }"
+   "{ type: TagTypeCostReaction.CostReactionSpendResource, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEngagedEnemy, value: 1 }"
   ]
  },
  {
@@ -184,7 +184,8 @@
    "{ type: TagTypeCommit.CommitMax, value: 1 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeTestDifficulty.TestDifficultyIncrease, value: \"dynamic\" }"
-  ]
+  ],
+  "taboo": "{ change: \"Forbidden.\", same: true }"
  },
  {
   "code": "02027",
@@ -231,7 +232,8 @@
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1 }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card now reads \\\"a symbol\\\" instead of the list of indicated symbols.\",\n      text: \"[reaction] After a symbol is revealed during a test you are performing: You get +1 skill value for this test.\",\n      tags: [\n        { type: TagTypeChaosReveal.ChaosRevealTokenSymbol },\n        { type: TagTypeChaosReveal.ChaosRevealTokenSkull },\n        { type: TagTypeChaosReveal.ChaosRevealTokenCultist },\n        { type: TagTypeChaosReveal.ChaosRevealTokenTablet },\n        { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },\n        { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },\n        { type: TagTypeChaosReveal.ChaosRevealTokenElderSign },\n        { type: TagTypeTestMisc.TestYouPerform },\n        { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1 },\n        { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },\n        { type: TagTypeChaosPayoff.ChaosSymbolPayoff },\n      ],\n    }"
  },
  {
   "code": "02030",
@@ -268,7 +270,7 @@
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 2 }",
    "{ type: TagTypeCondition.ConditionResource, comparison: \"max\", value: 0 }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }"
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }"
   ]
  },
  {
@@ -334,8 +336,8 @@
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 }",
    "{ type: TagTypeTank.TankRedirectDamageHorror }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
-   "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 2 }",
+   "{ type: TagTypeTimingWhen.TimingWhenDefeated }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 2 }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeSoak.SoakHealth, value: 3 }",
    "{ type: TagTypeSoak.SoakSanity, value: 3 }"
@@ -368,8 +370,8 @@
   "text": "Choose an asset controlled by an investigator at your location. Double the number of ammo or supply tokens on that asset.",
   "tags": [
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
-   "{ type: TagTypeUsesSupport.UsesSupportAmmo, supportType: \"place\" }",
-   "{ type: TagTypeUsesSupport.UsesSupportSupply, supportType: \"place\" }"
+   "{ type: TagTypeUsesSupport.UsesSupportAmmo, supportType: \"place\", double: true }",
+   "{ type: TagTypeUsesSupport.UsesSupportSupply, supportType: \"place\", double: true }"
   ]
  },
  {
@@ -388,7 +390,8 @@
    "{ type: TagTypeSkillCommit.SkillCommitNoIcons }",
    "{ type: TagTypeVictory.VictoryDisplaySelf }",
    "{ type: TagTypeDeckDraw.DeckDrawEncounter, value: 1 }"
-  ]
+  ],
+  "taboo": "{ change: \"This card gains: \\\"Group limit 2 copies of Delve Too Deep in the victory display.\\\"\", same: true }"
  },
  {
   "code": "02112",
@@ -413,7 +416,7 @@
    "{ type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After }",
    "{ type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons }",
    "{ type: TagTypeTimingAfter.TimingAfterFailSkillTest }",
-   "{ type: TagTypeSkillValue.SkillValueFailByOrLess, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueFailByOrLess, value: 2 }",
    "{ type: TagTypeEnemyEngage.EnemyEngageTargetEngaged }",
    "{ type: TagTypeDamage.DamageRedirectOwnAttack }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }"
@@ -427,7 +430,6 @@
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeExile.ExileSelf }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: 3, action: BasicAction.Evade }",
-   "{ type: TagTypeTestless.TestlessEvade }",
    "{ type: TagTypeEnemyEngage.EnemyEngageTargetEngaged }",
    "{ type: TagTypeEnemyEngage.EnemyEngageEvadeMultiple }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }"
@@ -443,7 +445,7 @@
    "{ type: TagTypeDamage.DamagePlus, value: 2 }",
    "{ type: TagTypeExile.ExileSelf }",
    "{ type: TagTypeDeckSearch.DeckSearchInvestigator, range: { type: \"top\", cards: 9 } }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromDeck }",
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromDeck, trait: \"Ally\", cardType: \"asset\" }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
    "{ type: TagTypeTraitSupport.TraitSupportAlly }"
   ]
@@ -497,7 +499,6 @@
   "name": "Art Student",
   "text": "[reaction] After Art Student enters play: Discover 1 clue at your location.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeTimingAfter.TimingAfterEntersPlay }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
    "{ type: TagTypeSoak.SoakSanity, value: 2 }"
@@ -511,7 +512,7 @@
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 2 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }"
   ]
  },
@@ -529,7 +530,7 @@
   "text": "Fast.\n[action] <b>Fight.</b> You get +2 [combat] for this attack. If you succeed by 2 or more, this attack deals +1 damage.",
   "tags": [
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }"
   ]
  },
@@ -547,10 +548,11 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenTablet }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderThing }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenAutoFail }",
-   "{ type: TagTypeTestless.TestlessDamageAttackingEnemy, value: \"dynamic\" }",
+   "{ type: TagTypeDamage.DamageToAttackingEnemy, value: \"dynamic\" }",
    "{ type: TagTypeEnemyValue.EnemyValueDamage }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card now reads \\\"a symbol\\\" instead of the list of indicated symbols.\",\n      text: \"Fast. Play when an enemy attacks an investigator at your location.\\nCancel that attack. Then, reveal a random token from the chaos bag. If it has a symbol, deal the attacking enemy's damage to itself.\",\n      tags: [\n        { type: TagTypeChaosReveal.ChaosRevealTokenSymbol },\n        { type: TagTypeTimingWhen.TimingWhenEnemyAttacks },\n        { type: TagTypeLocationYour.LocationYourInvestigator },\n        { type: TagTypeCancel.CancelAttack },\n        { type: TagTypeChaosReveal.ChaosRevealManual },\n        { type: TagTypeChaosReveal.ChaosRevealTokenSkull },\n        { type: TagTypeChaosReveal.ChaosRevealTokenCultist },\n        { type: TagTypeChaosReveal.ChaosRevealTokenTablet },\n        { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },\n        { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },\n        { type: TagTypeChaosReveal.ChaosRevealTokenElderSign },\n        { type: TagTypeDamage.DamageToAttackingEnemy, value: \"dynamic\" },\n        { type: TagTypeEnemyValue.EnemyValueDamage },\n        { type: TagTypeChaosPayoff.ChaosSymbolPayoff },\n      ],\n    }"
  },
  {
   "code": "02154",
@@ -623,7 +625,7 @@
   "name": "Keen Eye",
   "text": "Permanent.\n[free] Spend 2 resources: You get +1 [intellect] until the end of the phase.\n[free] Spend 2 resources: You get +1 [combat] until the end of the phase.",
   "tags": [
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 2 }",
    "{ type: TagTypeStatsModBoostLasting.StatsModBoostLastingIntellect, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostLasting.StatsModBoostLastingCombat, value: \"dynamic\" }",
    "{ type: TagTypeDuration.DurationUntilEndPhase }",
@@ -647,7 +649,7 @@
    "{ type: TagTypeHandSize.HandSizeDependent, comparison: \"min\" }",
    "{ type: TagTypeCondition.ConditionHandSize, comparison: \"min\", value: 5 }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 2 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\" }"
   ]
@@ -667,7 +669,7 @@
   "text": "Permanent.\n[free] Spend 2 resources: You get +3 [intellect] for this skill test.\n[free] Spend 2 resources: You get +3 [agility] for this skill test.",
   "tags": [
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 3 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 2 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\" }"
   ]
@@ -713,7 +715,7 @@
   "text": "Permanent.\n[free] Spend 1 resource: You get +1 [combat] for this skill test.\n[free] Spend 1 resource: You get +1 [agility] for this skill test.",
   "tags": [
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\" }"
   ]
@@ -733,7 +735,7 @@
   "name": "\"If it bleeds...\"",
   "text": "Fast. Play after you defeat a [[Monster]] enemy.\nEach investigator at your location heals horror equal to that enemy's horror value.",
   "tags": [
-   "{ type: TagTypeTimingWhen.TimingWhenDefeatEnemy }",
+   "{ type: TagTypeTimingAfter.TimingAfterDefeatEnemy }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeHeal.HealHorrorInvestigator, value: \"dynamic\" }",
    "{ type: TagTypeEnemyValue.EnemyValueHorror }",
@@ -750,7 +752,8 @@
    "{ type: TagTypeDamage.DamagePlus, value: 2 }",
    "{ type: TagTypeEnemyEngage.EnemyEngageNotWithYou }",
    "{ type: TagTypeCostAction.CostActionSpendAmmo }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card's [action] ability gains: \\\"This attack may target a non-[[Elite]] enemy up to one location away from its standard range, ignoring the aloof and retaliate keywords.\\\"\",\n      text: \"Uses (3 ammo).\\n[action] Spend 1 ammo: <b>Fight.</b> You get +3 [combat] and deal +2 damage for this attack. Cannot be used to attack enemies engaged with you. This attack may target a non-[[Elite]] enemy up to one location away from its standard range, ignoring the aloof and retaliate keywords.\",\n      tags: [\n        { type: TagTypeUsesStarting.UsesStartingAmmo, value: 3 },\n        { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 3, action: BasicAction.Fight },\n        { type: TagTypeDamage.DamagePlus, value: 2 },\n        { type: TagTypeEnemyEngage.EnemyEngageNotWithYou },\n        { type: TagTypeCostAction.CostActionSpendAmmo },\n        { type: TagTypeLocationConnecting.LocationConnectingEnemy },\n        { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },\n        { type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: \"Aloof\" },\n        { type: TagTypeEnemyRestriction.EnemyIgnoreKeyword, keyword: \"Retaliate\" },\n      ],\n    }"
  },
  {
   "code": "02227",
@@ -780,15 +783,16 @@
   "text": "If this skill test is successful by 2 or more, after it resolves, you may immediately take an action as if it were your turn (this action does not count toward the number of actions you can take each turn).",
   "tags": [
    "{ type: TagTypeActionAdditional.ActionTakeImmediate }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }"
-  ]
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }"
+  ],
+  "taboo": "{ change: \"At the end of its ability, this card gains: \\\"(max once per round).\\\"\", same: true }"
  },
  {
   "code": "02230",
   "name": "Lucky Dice",
   "text": "Exceptional.\n[reaction] When you reveal a non-[auto_fail] chaos token, spend 2 resources: Ignore that chaos token and reveal another one to resolve. If that token has a [auto_fail] symbol, remove Lucky Dice from the game (cannot be ignored/canceled).",
   "tags": [
-   "{ type: TagTypeCostReaction.CostReactionSpendResource }",
+   "{ type: TagTypeCostReaction.CostReactionSpendResource, value: 2 }",
    "{ type: TagTypeChaosEffect.ChaosEffectIgnoreEffect }",
    "{ type: TagTypeChaosReveal.ChaosRevealAnotherInstead }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenAutoFail }",
@@ -803,7 +807,7 @@
   "text": "Commit only to a skill test you are performing.\nIf you succeed by 2 or more, return Opportunist to your hand after this test instead of discarding it.",
   "tags": [
    "{ type: TagTypeTestMisc.TestYouPerform }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeRecursion.RecursionSelfToHand }"
   ]
  },
@@ -862,7 +866,6 @@
   "text": "If this test is successful during an evasion attempt, the evading investigator may immediately evade each other enemy engaged with him or her, and may move to a connecting location.",
   "tags": [
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorPerformer }",
-   "{ type: TagTypeTestless.TestlessEvade }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade }",
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }",
    "{ type: TagTypeEnemyEngage.EnemyEngageEvadeMultiple }",
@@ -883,8 +886,8 @@
   "name": "\"I've had worse…\"",
   "text": "Fast. Play when you are dealt damage and/or horror.\nCancel up to 5 damage and/or horror just dealt to you. Then, gain that many resources.",
   "tags": [
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeHorror }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeHorror }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage }",
    "{ type: TagTypeCancel.CancelDamage }",
    "{ type: TagTypeCancel.CancelHorror }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }"
@@ -910,7 +913,8 @@
    "{ type: TagTypeStatsModSetBase.StatsModSetBase, value: 6 }",
    "{ type: TagTypeDamage.DamagePlus, value: 2 }",
    "{ type: TagTypeCostAction.CostActionSpendSupply }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card's fight ability now reads \\\"+1 damage\\\" instead of \\\"+2 damage.\\\"\",\n      text: \"Researched. Uses (3 supplies).\\n[action] Spend 1 supply: <b>Fight.</b> Attack with a base [combat] skill of 6. This attack deals +1 damage.\",\n      tags: [\n        { type: TagTypeUsesStarting.UsesStartingSupply, value: 3 },\n        { type: TagTypeStatsModSetBase.StatsModSetBase, value: 6 },\n        { type: TagTypeDamage.DamagePlus, value: 1 },\n        { type: TagTypeCostAction.CostActionSpendSupply },\n      ],\n    }"
  },
  {
   "code": "02264",
@@ -927,7 +931,7 @@
   "name": "Joey \"The Rat\" Vigil",
   "text": "[free] Spend 1 resource: Choose an [[Item]] asset from your hand and play it (paying its cost).",
   "tags": [
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeTraitSupport.TraitSupportItem }",
    "{ type: TagTypeSoak.SoakHealth, value: 3 }",
    "{ type: TagTypeSoak.SoakSanity, value: 2 }",
@@ -942,7 +946,8 @@
    "{ type: TagTypeSkillCommit.SkillCommitNoIcons }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeActionAdditional.ActionAdditional, value: 3 }"
-  ]
+  ],
+  "taboo": "{ change: \"This card gains: \\\"Max once per round.\\\"\", same: true }"
  },
  {
   "code": "02267",
@@ -961,7 +966,7 @@
    "{ type: TagTypeHeal.HealHorrorYou, value: 2 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeHeal.HealHorrorYou, value: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }"
   ]
  },
@@ -981,7 +986,8 @@
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card now reads \\\"a symbol\\\" instead of the list of indicated symbols.\",\n      text: \"[reaction] After a symbol is revealed during a skill test at your location, exhaust Jewel of Aureolus: Draw 1 card or gain 2 resources.\",\n      tags: [\n        { type: TagTypeChaosReveal.ChaosRevealTokenSymbol },\n        { type: TagTypeChaosReveal.ChaosRevealTokenSkull },\n        { type: TagTypeChaosReveal.ChaosRevealTokenCultist },\n        { type: TagTypeChaosReveal.ChaosRevealTokenTablet },\n        { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },\n        { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },\n        { type: TagTypeChaosReveal.ChaosRevealTokenElderSign },\n        { type: TagTypeCostReaction.CostReactionExhaustSelf },\n        { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },\n        { type: TagTypeGainResource.GainResourceYou, value: 2 },\n        { type: TagTypeLocationYour.LocationYourInvestigator },\n        { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },\n        { type: TagTypeChaosPayoff.ChaosSymbolPayoff },\n      ],\n    }"
  },
  {
   "code": "02270",
@@ -989,7 +995,7 @@
   "text": "Choose an [[Ally]] asset in any player's discard pile. Put that asset into play under your control. At the end of the round, if that asset is still in play, discard it.",
   "tags": [
    "{ type: TagTypePlayArea.PlayAreaFromInvestigator }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard }",
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard, trait: \"Ally\", cardType: \"asset\" }",
    "{ type: TagTypeTraitSupport.TraitSupportAlly }",
    "{ type: TagTypeRecursion.RecursionAsset }"
   ]
@@ -1032,7 +1038,7 @@
   "tags": [
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
    "{ type: TagTypeDamage.DamagePlus, value: 1, attack: \"any\" }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeDamage.DamagePlus, value: 2, attack: \"any\" }",
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }"
   ]
@@ -1087,6 +1093,7 @@
   "name": "Chicago Typewriter",
   "text": "Uses (4 ammo).\n[action] Spend 1 ammo: <b>Fight.</b> You may spend any number of additional actions when you perform this attack. You get +2 [combat] for this attack for each action being spent (including this ability's [action] cost). This attack deals +2 damage.",
   "tags": [
+   "{ type: TagTypeCondition.ConditionActions, span: \"ability\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\", action: BasicAction.Fight }",
    "{ type: TagTypeCostAction.CostActionMultiple }",
    "{ type: TagTypeUsesStarting.UsesStartingAmmo, value: 4 }",
@@ -1186,11 +1193,11 @@
   "text": "[reaction] After you succeed at a skill test by 2 or more while investigating: Discover 1 clue at your location.\n[elder_sign] effect: +2. You may instead choose to automatically fail this skill test to draw 3 cards.",
   "tags": [
    "{ type: TagTypeTimingAfter.TimingAfterSuccessfullyInvestigate }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 3 }"
-  ]
+  ],
+  "taboo": "{ change: \"This card's [reaction] ability gains: \\\"(Limit once per round.)\\\"\", same: true }"
  },
  {
   "code": "02003",
@@ -1207,7 +1214,7 @@
   "text": "Treat the modifier on [skull] tokens you reveal as \"0.\"\nAnytime you reveal a [elder_sign] token, you may choose to instead treat it as a [skull] token.\n[elder_sign] effect: +1.",
   "tags": [
    "{ type: TagTypeChaosReveal.ChaosRevealTokenSkull }",
-   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreModifier, replaced: true }",
+   "{ type: TagTypeChaosEffect.ChaosEffectModifier, treatAs: 0 }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderSign }",
    "{ type: TagTypeChaosEffect.ChaosEffectTreatTokenAs, to: \"skull\" }"
   ]

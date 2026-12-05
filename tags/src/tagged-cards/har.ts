@@ -526,6 +526,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeClueDiscover.ClueDiscoverAnyLocation, value: 1 },
       { type: TagTypeStatsModPump.StatsModPumpUses, useType: "secret", valuePerPump: 2 },
     ],
+    taboo: { change: "Forbidden.", same: true },
   },
 ];
 export default taggedCards;

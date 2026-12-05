@@ -5,8 +5,7 @@
   "text": "[reaction] After an enemy attacks you (except an attack of opportunity you provoked), even if that attack was canceled: Either deal 1 damage to that enemy, or automatically evade it.\n[elder_sign] effect: +1. If you were attacked by an enemy this round, you automatically succeed, instead.",
   "tags": [
    "{ type: TagTypeTimingAfter.TimingAfterEnemyAttacks }",
-   "{ type: TagTypeTestless.TestlessDamageAttackingEnemy, value: 1 }",
-   "{ type: TagTypeTestless.TestlessEvade }",
+   "{ type: TagTypeDamage.DamageToAttackingEnemy, value: 1 }",
    "{ type: TagTypeAuto.AutoEvade }",
    "{ type: TagTypeAuto.AutoSuccess }"
   ]
@@ -36,7 +35,7 @@
   "text": "Play with the top card of your deck revealed.\nOnce per round, you may play the top card of your deck as if it were in your hand, at -1 resource cost.\n<b>Forced</b> - After a weakness is revealed while on top of your deck: Draw it.\n[elder_sign] effect: +X. You may swap the top card of your deck with a card in your hand. X is the resource cost of the top card of your deck.",
   "tags": [
    "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"top-deck\" }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 1 }",
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 1 }",
    "{ type: TagTypeDeckLook.DeckLookYou, value: 1, reorder: false }"
   ]
  },
@@ -157,7 +156,7 @@
   "tags": [
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeActionAdditional.ActionAdditional, canOnlyBeUsedTo: BasicAction.Play, value: 1 }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"other-hand\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"other-hand\", trait: \"Item\", cardType: \"asset\" }",
    "{ type: TagTypeTraitSupport.TraitSupportItem }",
    "{ type: TagTypeGainResource.GainResourceMoveInvestigator }",
    "{ type: TagTypePlayArea.PlayAreaFromInvestigator }"
@@ -169,9 +168,9 @@
   "text": "Bob Jenkins deck only.\nReduce the cost of each [[Item]] asset you play by 1.\n[reaction] When you play an [[Item]] asset: Play it under the control of any investigator at your location.",
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 1 }",
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 1 }",
    "{ type: TagTypeTraitSupport.TraitSupportItem }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, trait: \"Item\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, trait: \"Item\" }",
    "{ type: TagTypeControl.ControlTransferAsset }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }"
   ]
@@ -189,9 +188,11 @@
   "tags": [
    "{ type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnBegins, timing: TimingQualifier.When }",
    "{ type: TagTypeTraitSupport.TraitSupportItem }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 1 }",
-   "{ type: TagTypeActionLose.ActionLoseAction }"
-  ]
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 1 }",
+   "{ type: TagTypeActionLose.ActionLoseAction }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, trait: \"Item\", cardType: \"asset\" }"
+  ],
+  "taboo": "{ change: \"This card's <b>Forced</b> effect now reads: \\\"<b>Forced</b> – When your first turn of the game begins: One at a time, play up to 5 [[Item]] assets...\\\"\", same: true }"
  },
  {
   "code": "08020",
@@ -269,7 +270,7 @@
    "{ type: TagTypeCancel.CancelAttack }",
    "{ type: TagTypeTestInitiate.TestInitiateAgility, difficulty: 1 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
-   "{ type: TagTypeTestless.TestlessDamageAttackingEnemy, value: 1 }"
+   "{ type: TagTypeDamage.DamageToAttackingEnemy, value: 1 }"
   ]
  },
  {
@@ -281,7 +282,7 @@
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAgility, value: 1 }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\" }",
    "{ type: TagTypeSoak.SoakHealth, value: 3 }"
@@ -298,7 +299,7 @@
    "{ type: TagTypeEnemyEngage.EnemyEngageWithYou }",
    "{ type: TagTypeAttach.AttachEnemy }",
    "{ type: TagTypeDeckShuffle.DeckShuffleEncounter }",
-   "{ type: TagTypeTimingWhen.TimingWhenDefeatEnemy }",
+   "{ type: TagTypeTimingAfter.TimingAfterDefeatEnemy }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 3 }"
   ]
  },
@@ -347,7 +348,8 @@
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
    "{ type: TagTypeSoak.SoakHealth, value: 2 }",
    "{ type: TagTypeDeckLook.DeckLookYou, value: 5, reorder: false }"
-  ]
+  ],
+  "taboo": "{ change: \"This card's ability gains: \\\"(Max twice per game.)\\\"\", same: true }"
  },
  {
   "code": "08033",
@@ -394,7 +396,7 @@
   "text": "Fast. Play only during your turn. Reduce the cost of this card by 1 for each different class among cards you control.\nMove to any revealed location.",
   "tags": [
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
-   "{ type: TagTypeCostDiscount.CostDiscountSelf, amount: \"dynamic\" }",
+   "{ type: TagTypeCostDiscount.CostDiscountSelf, value: \"dynamic\" }",
    "{ type: TagTypeMulticlass.MulticlassClassCount, reward: \"cost-reduction\" }",
    "{ type: TagTypeRemote.RemoteMove }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }"
@@ -417,7 +419,7 @@
    "{ type: TagTypeTestInitiate.TestInitiateIntellect, difficulty: 2 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeHeal.HealDamageInvestigator, value: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeHeal.HealDamageInvestigator, value: 2 }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true }",
    "{ type: TagTypeDamage.DamageToInvestigator, value: 1 }"
@@ -429,7 +431,7 @@
   "text": "<b>Investigate.</b> Choose up to 2 [seeker] assets in your hand. The difficulty of this skill test is equal to the combined cost of the chosen assets. If you succeed, put the chosen assets into play, one at a time. For each [[Relic]] asset put into play by this ability, draw 1 card.",
   "tags": [
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }",
+   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand, cls: \"seeker\", cardType: \"asset\" }",
    "{ type: TagTypeTraitSupport.TraitSupportRelic }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: \"dynamic\" }"
   ]
@@ -442,7 +444,7 @@
    "{ type: TagTypeLimit.LimitInPlay, trait: \"Composure\", count: 1, per: \"in-play\" }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1 }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\" }",
@@ -459,7 +461,7 @@
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorAny }",
    "{ type: TagTypeRemote.RemoteMove }",
-   "{ type: TagTypeTestless.TestlessDamageConnectingLocation, value: 1 }"
+   "{ type: TagTypeDamage.DamageToEnemyConnectingLocation, value: 1 }"
   ]
  },
  {
@@ -485,8 +487,7 @@
    "{ type: TagTypeEnemyEngage.EnemyEngageDisengage }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorAny }",
    "{ type: TagTypeAuto.AutoEvade }",
-   "{ type: TagTypeAoo.AooNoProvoke }",
-   "{ type: TagTypeTestless.TestlessEvade }"
+   "{ type: TagTypeAoo.AooNoProvoke }"
   ]
  },
  {
@@ -516,7 +517,8 @@
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorAny }",
    "{ type: TagTypeRemote.RemoteMove }",
    "{ type: TagTypeAoo.AooIgnore }"
-  ]
+  ],
+  "taboo": "{ change: \"This card's constant ability now reads: \\\"...you get +1 [intellect], +1 [agility], and ignore the first attack of opportunity you take each turn.\\\"\", same: true }"
  },
  {
   "code": "08046",
@@ -559,7 +561,7 @@
   "tags": [
    "{ type: TagTypeCancel.CancelRevelation }",
    "{ type: TagTypeDeckDraw.DeckDrawEncounter, value: 1 }",
-   "{ type: TagTypeCostReaction.CostReactionSpendResource }",
+   "{ type: TagTypeCostReaction.CostReactionSpendResource, value: 2 }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }"
   ]
  },
@@ -580,7 +582,7 @@
    "{ type: TagTypeTraitSupport.TraitSupportItem }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypePlayArea.PlayAreaFromInvestigator }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"other-hand\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"other-hand\", trait: \"Item\", cardType: \"asset\" }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeGainResource.GainResourceYou, value: \"dynamic\" }",
    "{ type: TagTypeControl.ControlTransferAsset }"
@@ -617,7 +619,7 @@
    "{ type: TagTypeTimingSkill.TimingSkillSt1DetermineSkillType, timing: TimingQualifier.When }",
    "{ type: TagTypeSkillValueSource.SkillValueFromResource, per: 2 }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
-   "{ type: TagTypeLocationYour.LocationYourInvestigator }"
+   "{ type: TagTypeLocationYour.LocationYourInvestigator, anyLocation: true }"
   ]
  },
  {
@@ -629,10 +631,11 @@
    "{ type: TagTypeTimingPhaseSequence.PhaseInvestigationBegins, timing: TimingQualifier.AtIf }",
    "{ type: TagTypeDeckLook.DeckLookYou, value: 5, reorder: false }",
    "{ type: TagTypeDeckLook.DeckLookInvestigator, value: 5, reorder: false }",
-   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"set-aside\" }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: \"set-aside\", later: true }",
    "{ type: TagTypePlayArea.PlayAreaFromInvestigator }",
    "{ type: TagTypeDeckShuffle.DeckShufflePlayer }"
-  ]
+  ],
+  "taboo": "{ change: \"This card gains: \\\"Max once per round.\\\"\", same: true }"
  },
  {
   "code": "08056",
@@ -643,7 +646,7 @@
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAgility, value: 1 }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\" }",
    "{ type: TagTypeSoak.SoakHealth, value: 3 }"
@@ -724,7 +727,7 @@
   "text": "Place 2 charges on an asset you control.\n[reaction] After you draw Winds of Power during your turn: Play it.",
   "tags": [
    "{ type: TagTypeUsesSupport.UsesSupportCharge, supportType: \"place\" }",
-   "{ type: TagTypePlayArea.PlayAreaIntoPlayFromHand }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, self: true }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }"
   ]
  },
@@ -737,7 +740,7 @@
    "{ type: TagTypeCancel.CancelEncounterEffect }",
    "{ type: TagTypeCancel.CancelRevelation }",
    "{ type: TagTypeCancel.CancelWeaknessDraw }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 2 }"
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 2 }"
   ]
  },
  {
@@ -793,7 +796,7 @@
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAny, value: 1 }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: \"dynamic\" }",
    "{ type: TagTypeSoak.SoakHealth, value: 2 }",
    "{ type: TagTypeSoak.SoakSanity, value: 2 }"
@@ -839,7 +842,7 @@
    "{ type: TagTypeCostReaction.CostReactionSpendSupply }",
    "{ type: TagTypeUsesStarting.UsesStartingSupply, value: 3 }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage }",
    "{ type: TagTypeHeal.HealDamageInvestigator, value: 1 }",
    "{ type: TagTypeHeal.HealDamageAlly, value: 1 }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
@@ -877,11 +880,11 @@
   "text": "Exile a level 0-5 card in your hand. Discover 2 clues at your location. If the exiled card was level 2 or higher, remove 1 doom from the current agenda. Exile Burn After Reading.\n<b>Card designed by the Council-in-Exile at Gen Con 2020</b>",
   "tags": [
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 2 }",
    "{ type: TagTypeDoom.DoomRemove, from: \"agenda\" }",
    "{ type: TagTypeExile.ExileSelf }",
    "{ type: TagTypeCostOther.CostDiscardCard }"
-  ]
+  ],
+  "taboo": "{ change: \"Forbidden.\", same: true }"
  },
  {
   "code": "08077",
@@ -920,7 +923,6 @@
    "{ type: TagTypeAuto.AutoEvade }",
    "{ type: TagTypeEnemyEngage.EnemyEngageTargetEngaged }",
    "{ type: TagTypeEnemyEngage.EnemyEngageEvadeMultiple }",
-   "{ type: TagTypeTestless.TestlessEvade }",
    "{ type: TagTypeExile.ExileSelf }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeEnemyMitigation.EnemyMitigationDiscard }"
@@ -935,7 +937,7 @@
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1 }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\" }",
    "{ type: TagTypeSoak.SoakSanity, value: 3 }"
@@ -949,7 +951,6 @@
    "{ type: TagTypeTimingWhen.TimingWhenEnemySpawnsYourLocation }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeAuto.AutoEvade }",
-   "{ type: TagTypeTestless.TestlessEvade }",
    "{ type: TagTypeAttach.AttachEnemy }",
    "{ type: TagTypeEnemyDebuff.EnemyDoesNotReady }"
   ]
@@ -973,7 +974,6 @@
   "name": "On the Trail",
   "text": "Choose an enemy at any location other than yours. Either move twice toward that enemy, or discover 1 clue at any empty location between you and the chosen enemy, along the shortest path to reach that enemy.",
   "tags": [
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }",
    "{ type: TagTypeClueDiscover.ClueDiscoverAnyLocation, value: 1 }"
   ]
@@ -984,8 +984,7 @@
   "text": "Choose an enemy at any location other than yours. Move twice toward that enemy. Discover 1 clue at each location you entered by this effect.",
   "tags": [
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }",
-   "{ type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 2 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 2 }"
+   "{ type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 2 }"
   ]
  },
  {
@@ -993,7 +992,7 @@
   "name": "Michael Leigh",
   "text": "You get +1 [intellect] and +1 [combat].\n[reaction] After you successfully investigate: Place 1 resource <i>(from the token pool)</i> on Michael Leigh, as evidence (to a maximum of 3 evidence).\n[reaction] When you initiate an attack, exhaust Michael Leigh and spend 1 evidence: You deal +1 damage for this attack.",
   "tags": [
-   "{ type: TagTypeCostReaction.CostReactionSpendResource, source: \"card\" }",
+   "{ type: TagTypeCostReaction.CostReactionSpendResource, source: \"card\", value: 1 }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1 }",
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 }",
    "{ type: TagTypeTimingAfter.TimingAfterSuccessfullyInvestigate }",
@@ -1021,9 +1020,8 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderThing }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenAutoFail }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
-   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreModifier, replaced: true }",
-   "{ type: TagTypeAoo.AooNoProvoke }",
-   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreEffect, replaced: true }"
+   "{ type: TagTypeChaosEffect.ChaosEffectTreatTokenAs, to: \"0\" }",
+   "{ type: TagTypeAoo.AooNoProvoke }"
   ]
  },
  {
@@ -1069,6 +1067,7 @@
   "name": "Nkosi Mabati",
   "text": "[reaction] After Nkosi Mabati enters play: Name a non-[elder_sign] chaos token with a symbol. Until this card leaves play, the named symbol is your \"sigil.\"\n[reaction] When an investigator at your location reveals a [cultist], [tablet], or [elder_thing] symbol, exhaust Nkosi Mabati: Search the chaos bag for your sigil and reveal it, instead <i>(returning the other token to the chaos bag)</i>.",
   "tags": [
+   "{ type: TagTypeChaosReveal.ChaosRevealTokenSymbol, except: \"elder-sign\" }",
    "{ type: TagTypeTimingAfter.TimingAfterEntersPlay }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenCultist }",
@@ -1104,9 +1103,10 @@
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeLocationMove.LocationMoveEnemyDisplace }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 3 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 3 }",
    "{ type: TagTypeDamage.DamagePlus, value: 2 }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card's parenthetical now reads: \\\"...(If you succeed by 3 or more, you may exhaust Cyclopean Hammer to instead deal +2 damage and move the enemy up to two locations away from you.)\\\"\",\n      text: \"[action]: <b>Fight.</b> Add your [willpower] to your skill value for this attack. You deal +1 damage for this attack. If you succeed and the enemy is non-[[Elite]], you may move it one location away from you. (If you succeed by 3 or more, you may exhaust Cyclopean Hammer to instead deal +2 damage and move the enemy up to two locations away from you.)\",\n      tags: [\n        { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Fight },\n        { type: TagTypeDamage.DamagePlus, value: 1 },\n        { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },\n        { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },\n        { type: TagTypeLocationMove.LocationMoveEnemyDisplace },\n        { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 3 },\n        { type: TagTypeDamage.DamagePlus, value: 2 },\n        { type: TagTypeCostAction.CostActionExhaustSelf },\n      ],\n    }"
  },
  {
   "code": "08094",
@@ -1162,7 +1162,8 @@
    "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Move }",
    "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Evade }",
    "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Investigate }"
-  ]
+  ],
+  "taboo": "{ change: \"This card should read \\\"basic actions\\\" instead of \\\"actions.\\\"\", same: true }"
  },
  {
   "code": "08099",
@@ -1195,7 +1196,8 @@
    "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Move }",
    "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Evade }",
    "{ type: TagTypeActionAdditional.ActionTakeImmediate, action: BasicAction.Investigate }"
-  ]
+  ],
+  "taboo": "{ change: \"This card should read \\\"basic actions\\\" instead of \\\"actions.\\\"\", same: true }"
  },
  {
   "code": "08101",
@@ -1221,7 +1223,8 @@
    "{ type: TagTypeDiscardPile.DiscardPileToHand }",
    "{ type: TagTypeRecursion.RecursionAsset }",
    "{ type: TagTypeDeckDraw.DeckDrawInvestigator, value: 3 }",
-   "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }"
+   "{ type: TagTypeTimingWhen.TimingWhenLeavesPlay }",
+   "{ type: TagTypeTimingWhen.TimingWhenDefeated }"
   ]
  },
  {
@@ -1365,7 +1368,8 @@
    "{ type: TagTypeTimingGame.TimingGameEnds }",
    "{ type: TagTypeCondition.ConditionResource, comparison: \"max\", value: 9 }",
    "{ type: TagTypeExile.ExileSelf }"
-  ]
+  ],
+  "taboo": "{ change: \"The first line of this card gains: \\\"Campaign Mode only.\\\"\", same: true }"
  },
  {
   "code": "08114",
@@ -1373,10 +1377,10 @@
   "text": "Limit 1 Precious Memento <i>(From a Former Life)</i> per deck.\n[reaction] After you fail a skill test by 2 or more, exhaust Precious Memento: Heal 1 damage from it.\n[reaction] After you succeed at a skill test by 2 or more, exhaust Precious Memento: Heal 1 horror from it.",
   "tags": [
    "{ type: TagTypeTimingAfter.TimingAfterFailSkillTest }",
-   "{ type: TagTypeSkillValue.SkillValueFailByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueFailByOrMore, value: 2 }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeHeal.HealDamageSelf, value: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeHeal.HealHorrorSelf, value: 1 }",
    "{ type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After }",
    "{ type: TagTypeSoak.SoakHealth, value: 3 }",
@@ -1388,11 +1392,11 @@
   "name": "Precious Memento",
   "text": "Limit 1 Precious Memento <i>(From a Future Life)</i> per deck.\n[reaction] After you fail a skill test by 2 or more, exhaust Precious Memento: Heal 1 horror from it.\n[reaction] After you succeed at a skill test by 2 or more, exhaust Precious Memento: Heal 1 damage from it.",
   "tags": [
-   "{ type: TagTypeSkillValue.SkillValueFailByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueFailByOrMore, value: 2 }",
    "{ type: TagTypeTimingAfter.TimingAfterFailSkillTest }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeHeal.HealHorrorSelf, value: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeHeal.HealDamageSelf, value: 1 }",
    "{ type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After }",
    "{ type: TagTypeSoak.SoakHealth, value: 3 }",
@@ -1410,8 +1414,8 @@
    "{ type: TagTypeCostReaction.CostReactionDiscardSelf }",
    "{ type: TagTypeCancel.CancelDamage }",
    "{ type: TagTypeCancel.CancelHorror }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeHorror }"
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeHorror }"
   ]
  },
  {
@@ -1471,7 +1475,7 @@
    "{ type: TagTypeUsesReplenish.UsesReplenish, useType: \"resource\", conditional: false }",
    "{ type: TagTypeTraitSupport.TraitSupportSpell }",
    "{ type: TagTypeTraitSupport.TraitSupportSpirit }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"card\" }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"card\", value: 1 }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: \"dynamic\" }"
   ]
@@ -1487,7 +1491,7 @@
    "{ type: TagTypeUsesReplenish.UsesReplenish, useType: \"resource\", conditional: false }",
    "{ type: TagTypeTraitSupport.TraitSupportTactic }",
    "{ type: TagTypeTraitSupport.TraitSupportTome }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"card\" }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"card\", value: 1 }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: \"dynamic\" }"
   ]
@@ -1503,7 +1507,7 @@
    "{ type: TagTypeUsesReplenish.UsesReplenish, useType: \"resource\", conditional: false }",
    "{ type: TagTypeTraitSupport.TraitSupportFirearm }",
    "{ type: TagTypeTraitSupport.TraitSupportMelee }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"card\" }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"card\", value: 1 }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: \"dynamic\" }"
   ]
@@ -1519,7 +1523,7 @@
    "{ type: TagTypeUsesReplenish.UsesReplenish, useType: \"resource\", conditional: false }",
    "{ type: TagTypeTraitSupport.TraitSupportInsight }",
    "{ type: TagTypeTraitSupport.TraitSupportTrick }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"card\" }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"card\", value: 1 }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: \"dynamic\" }"
   ]
@@ -1533,7 +1537,7 @@
    "{ type: TagTypeUsesStarting.UsesStartingResource, value: 2 }",
    "{ type: TagTypeUsesReplenish.UsesReplenish, useType: \"resource\", conditional: false }",
    "{ type: TagTypeTraitSupport.TraitSupportRelic }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"card\" }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"card\", value: 1 }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: \"dynamic\" }"
   ]
@@ -1579,9 +1583,9 @@
   "text": "You have 2 additional ally slots, which can only be used to hold [[Creature]] assets.\n[reaction] When you play a [[Creature]] asset during your turn: Reduce that asset's cost by 1.",
   "tags": [
    "{ type: TagTypeSlotAdditional.SlotAdditionalAlly, restrictedToTrait: \"Creature\" }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, trait: \"Creature\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, trait: \"Creature\" }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 1 }"
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 1 }"
   ]
  },
  {
@@ -1591,10 +1595,9 @@
   "tags": [
    "{ type: TagTypeMulticlass.MulticlassClassCount, reward: \"effect\" }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeHeal.HealHorrorInvestigator, value: 1 }",
    "{ type: TagTypeHeal.HealHorrorAlly, value: 1 }",
    "{ type: TagTypeHeal.HealDamageInvestigator, value: 1 }",

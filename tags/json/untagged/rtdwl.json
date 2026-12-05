@@ -49,6 +49,8 @@
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeUsesSupport.UsesSupportAmmo, supportType: \"place\" }",
    "{ type: TagTypeUsesSupport.UsesSupportSupply, supportType: \"place\" }",
+   "{ type: TagTypeUsesSupport.UsesSupportAmmo, supportType: \"place\", double: true }",
+   "{ type: TagTypeUsesSupport.UsesSupportSupply, supportType: \"place\", double: true }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }"
   ]
  },
@@ -57,7 +59,7 @@
   "name": "Think on Your Feet",
   "text": "Fast. Play when an enemy enters your location.\nImmediately move to a connecting location. (The enemy still enters your previous location.)",
   "tags": [
-   "{ type: TagTypeTimingForced.TimingForcedEntersLocation }",
+   "{ type: TagTypeTimingWhen.TimingWhenEnemyEntersLocation }",
    "{ type: TagTypeLocationMove.LocationMoveInvestigatorSelf }"
   ]
  },
@@ -101,7 +103,7 @@
   "tags": [
    "{ type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After }",
    "{ type: TagTypeTimingAfter.TimingAfterFailSkillTest }",
-   "{ type: TagTypeSkillValue.SkillValueFailByOrLess, amount: 3 }",
+   "{ type: TagTypeSkillValue.SkillValueFailByOrLess, value: 3 }",
    "{ type: TagTypeDamage.DamageRedirectOwnAttack }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeEnemyEngage.EnemyEngageWithAnother }"

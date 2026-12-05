@@ -38,7 +38,7 @@
   "name": "Lockpicks",
   "text": "[action] Exhaust Lockpicks: <b>Investigate.</b> Add your [agility] value to your skill value for this investigation. If you do not succeed by at least 2, discard Lockpicks.",
   "tags": [
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeCostAction.CostActionExhaustSelf }",
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Investigate }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelf }"
@@ -54,7 +54,7 @@
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 1, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeReady.ReadySelf }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 1 }"
   ]
@@ -64,7 +64,7 @@
   "name": "Switchblade",
   "text": "Fast.\n[action]: <b>Fight.</b> If you succeed by 2 or more, this attack deals +1 damage.",
   "tags": [
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }"
   ]
  },
@@ -74,7 +74,7 @@
   "text": "[reaction] After you succeed at a skill test by 2 or more, exhaust Lucky Cigarette Case: Draw 1 card.",
   "tags": [
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After }"
   ]
@@ -86,7 +86,7 @@
   "tags": [
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeHeal.HealDamageAlly, value: 1 }",
    "{ type: TagTypeHeal.HealHorrorSelf, value: 1 }",
@@ -109,7 +109,7 @@
   "text": "[free] Spend 2 resources: You get +2 [intellect] for this skill test.\n[free] Spend 2 resources: You get +2 [agility] for this skill test.",
   "tags": [
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 2 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 2 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\" }"
   ]
@@ -120,7 +120,7 @@
   "text": "<b>Fight.</b> Add your [agility] value to your skill value for this attack. If you succeed by 2 or more, automatically evade the attacked enemy.",
   "tags": [
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Fight }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeAuto.AutoEvade }"
   ]
  },
@@ -141,7 +141,7 @@
   "text": "<b>Evade.</b> Add your [intellect] to your skill value for this evasion attempt. If you succeed by 2 or more and the evaded enemy is non-[[Elite]], it does not ready during the next upkeep phase.",
   "tags": [
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Intellect, action: BasicAction.Evade }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeEnemyDebuff.EnemyDoesNotReady }"
   ]
@@ -183,8 +183,10 @@
    "{ type: TagTypeCommit.CommitFetch, source: \"own-deck\" }",
    "{ type: TagTypeCommit.CommitFromNonHand, source: \"deck-top\" }",
    "{ type: TagTypeDeckDiscard.DeckDiscardDeck }",
-   "{ type: TagTypeDeckShuffle.DeckShufflePlayer }"
-  ]
+   "{ type: TagTypeDeckShuffle.DeckShufflePlayer }",
+   "{ type: TagTypeTimingSkill.TimingSkillSt2CommitCards, timing: TimingQualifier.After }"
+  ],
+  "taboo": "{\n      change: \"Instead of \\\"Shuffle each weakness that was discarded…\\\", this card's ability now reads: \\\"After this skill test resolves, draw each weakness discarded by this effect.\\\"\",\n      text: \"After you commit Daredevil to a skill test, discard cards from the top of your deck until you discard a [rogue] skill you can commit to this test. Commit it. After this skill test resolves, draw each weakness discarded by this effect.\",\n      tags: [\n        { type: TagTypeCommit.CommitFetch, source: \"own-deck\" },\n        { type: TagTypeCommit.CommitFromNonHand, source: \"deck-top\" },\n        { type: TagTypeDeckDiscard.DeckDiscardDeck },\n        { type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After },\n      ],\n    }"
  },
  {
   "code": "60319",
@@ -192,7 +194,7 @@
   "text": "Commit only to a skill test you are performing.\nIf you succeed by 3 or more, return Opportunist to your hand after this test instead of discarding it.",
   "tags": [
    "{ type: TagTypeTestMisc.TestYouPerform }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 3 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 3 }",
    "{ type: TagTypeRecursion.RecursionSelfToHand }"
   ]
  },
@@ -222,8 +224,8 @@
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 2, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 4 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 4 }",
    "{ type: TagTypeReady.ReadySelf }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 1 }"
   ]
@@ -245,9 +247,9 @@
   "text": "<b>Fight.</b> Add your [agility] value to your skill value for this attack. If you succeed by 1 or more, automatically evade the attacked enemy. If you succeed by 3 or more, return Cheap Shot to your hand at the end of your turn.",
   "tags": [
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Fight }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 1 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 1 }",
    "{ type: TagTypeAuto.AutoEvade }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 3 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 3 }",
    "{ type: TagTypeRecursion.RecursionSelfToHand }"
   ]
  },
@@ -257,10 +259,10 @@
   "text": "<b>Evade.</b> Add your [intellect] to your skill value for this evasion attempt. If you succeed by 1 or more and the evaded enemy is non-[[Elite]], it does not ready during the next upkeep phase. If you succeed by 3 or more, return Slip Away to your hand at the end of your turn.",
   "tags": [
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Intellect, action: BasicAction.Evade }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 1 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 1 }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeEnemyDebuff.EnemyDoesNotReady }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 3 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 3 }",
    "{ type: TagTypeRecursion.RecursionSelfToHand }"
   ]
  },
@@ -273,7 +275,7 @@
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 2 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }"
   ]
  },
@@ -283,7 +285,7 @@
   "text": "[reaction] After you succeed at a skill test by 1 or more, exhaust Lucky Cigarette Case: Search the top X cards of your deck for a card, draw it, and shuffle the remaining cards into your deck. X is the amount you succeeded by.",
   "tags": [
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 1 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 1 }",
    "{ type: TagTypeSkillValue.SkillValueSucceedByDynamic }",
    "{ type: TagTypeDeckSearch.DeckSearchYou, range: { type: \"top\", cards: \"dynamic\" } }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
@@ -310,7 +312,7 @@
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Intellect, action: BasicAction.Investigate }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 2 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeRecursion.RecursionSelfToHand }"
   ]
  },
@@ -321,7 +323,7 @@
   "tags": [
    "{ type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Combat, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 2 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeRecursion.RecursionSelfToHand }"
   ]
  },
@@ -335,7 +337,8 @@
    "{ type: TagTypeCommit.CommitFetch, source: \"investigator-discard\" }",
    "{ type: TagTypeDeckSearch.DeckSearchDiscard, range: \"all\" }",
    "{ type: TagTypeDiscardPile.DiscardPileToDeck, bottom: true }",
-   "{ type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After }"
+   "{ type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After }",
+   "{ type: TagTypeTimingSkill.TimingSkillSt2CommitCards, timing: TimingQualifier.After }"
   ]
  },
  {
@@ -348,8 +351,8 @@
    "{ type: TagTypeCostAction.CostActionSpendAmmo }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 4, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 2 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 4 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 4 }",
    "{ type: TagTypeReady.ReadySelf }"
   ]
  },
@@ -361,13 +364,14 @@
    "{ type: TagTypeSoak.SoakHealth, value: 2 }",
    "{ type: TagTypeSoak.SoakSanity, value: 2 }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, trait: \"Tactic\" }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, trait: \"Trick\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, trait: \"Tactic\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, trait: \"Trick\" }",
    "{ type: TagTypeGainKeyword.GainKeywordFastOther }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 2 }",
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 2 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 }",
    "{ type: TagTypeTraitSupport.TraitSupportTactic }",
    "{ type: TagTypeTraitSupport.TraitSupportTrick }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card's first bullet point now reads: \\\"That event gains: \\\"Fast. Play only during your turn.\\\"\\\"\",\n      text: \"[reaction] When you play a [[Tactic]] or [[Trick]] event, exhaust Chuck Fergus: Choose two -\\n- That event gains: \\\"Fast. Play only during your turn.\\\"\\n- That event costs 2 fewer resources to play.\\n- You get +2 skill value while performing a skill test during the resolution of that event.\",\n      tags: [\n        { type: TagTypeSoak.SoakHealth, value: 2 },\n        { type: TagTypeSoak.SoakSanity, value: 2 },\n        { type: TagTypeCostReaction.CostReactionExhaustSelf },\n        { type: TagTypeTimingAfter.TimingAfterPlayCard, trait: \"Tactic\" },\n        { type: TagTypeTimingAfter.TimingAfterPlayCard, trait: \"Trick\" },\n        { type: TagTypeGainKeyword.GainKeywordFastOther },\n        { type: TagTypeTimingDuring.TimingDuringYourTurn },\n        { type: TagTypeCostDiscount.CostDiscount, value: 2 },\n        { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 },\n        { type: TagTypeTraitSupport.TraitSupportTactic },\n        { type: TagTypeTraitSupport.TraitSupportTrick },\n      ],\n    }"
  }
 ]

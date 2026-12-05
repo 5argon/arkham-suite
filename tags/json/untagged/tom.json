@@ -6,8 +6,9 @@
   "tags": [
    "{ type: TagTypeTraitSupport.TraitSupportFirearm }",
    "{ type: TagTypeUsesSupport.UsesSupportAmmo, supportType: \"place\" }",
-   "{ type: TagTypeCostAction.CostActionSpendResource }",
-   "{ type: TagTypeCostOther.CostDiscardCard }"
+   "{ type: TagTypeCostAction.CostActionSpendResource, value: 1 }",
+   "{ type: TagTypeCostOther.CostDiscardCard }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, trait: \"Firearm\", cardType: \"asset\" }"
   ]
  },
  {
@@ -65,9 +66,8 @@
   "tags": [
    "{ type: TagTypeTank.TankRedirectDamageHorror }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
-   "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }",
+   "{ type: TagTypeTimingWhen.TimingWhenDefeated }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeSoak.SoakHealth, value: 2 }",
    "{ type: TagTypeSoak.SoakSanity, value: 2 }"
   ]
@@ -115,7 +115,7 @@
   "name": "Bounty",
   "text": "Fast. Play after an enemy at your location is defeated.\nInvestigators at your location gain a total of X resources, distributed as your wish. X is that enemy's printed health (to a maximum of 6).",
   "tags": [
-   "{ type: TagTypeTimingWhen.TimingWhenDefeatEnemy }",
+   "{ type: TagTypeTimingAfter.TimingAfterDefeatEnemy }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeGainResource.GainResourceInvestigator, value: \"dynamic\" }",
    "{ type: TagTypeEnemyValue.EnemyValueHealth }",
@@ -132,7 +132,8 @@
    "{ type: TagTypeTraitSupport.TraitSupportFirearm }",
    "{ type: TagTypeCostFree.CostFreeDiscardSelf }",
    "{ type: TagTypePlayArea.PlayAreaToHand }",
-   "{ type: TagTypeGainKeyword.GainKeywordFastOther }"
+   "{ type: TagTypeGainKeyword.GainKeywordFastOther }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, trait: \"Firearm\", cardType: \"asset\", later: true }"
   ]
  },
  {
@@ -167,7 +168,6 @@
    "{ type: TagTypeTimingAfter.TimingAfterEnemyAttacks }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeAuto.AutoEvade }",
-   "{ type: TagTypeTestless.TestlessEvade }",
    "{ type: TagTypeAttach.AttachEnemy }",
    "{ type: TagTypeEnemyDebuff.EnemyDoesNotReady }",
    "{ type: TagTypeTimingPhaseSequence.PhaseUpkeepEnds, timing: TimingQualifier.AtIf }",
@@ -283,7 +283,7 @@
   "tags": [
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack }",
    "{ type: TagTypeDamage.DamagePlus, value: 1, attack: \"any\" }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeDamage.DamagePlus, value: 2, attack: \"any\" }",
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }"
   ]
@@ -296,10 +296,9 @@
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 }",
    "{ type: TagTypeTank.TankRedirectDamageHorror }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeSoak.SoakHealth, value: 3 }",
    "{ type: TagTypeSoak.SoakSanity, value: 2 }"
   ]
@@ -310,7 +309,7 @@
   "text": "Starting. <i>(You may begin the game with 1 copy of a starting card in your opening hand.)</i>\n[fast] Spend 1 resource: You get +1 [combat] for this skill test (+2 [combat] instead if this is an attack or evasion).\n[fast] Spend 1 resource: You get +1 [agility] for this skill test (+2 [agility] instead if this is an attack or evasion).",
   "tags": [
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\" }"
   ]

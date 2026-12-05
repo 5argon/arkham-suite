@@ -726,7 +726,8 @@
   "chaos-reveal-token-*": {
     "rulings": [
       "A card keyed to ANY symbol token (\"a chaos token with a symbol\") carries the six scenario / fixed symbol tags but NOT chaos-reveal-token-bless/-curse — those two mark cards that care about Bless/Curse specifically and feed Bless Curse Bag (Butterfly Effect, Ethereal Form, Read the Signs, Spectral Razor 10102, Eldritch Whispers, Mask of Silenus, Augur of Elokoss, Scrape By trimmed 2026-09-26).",
-      "It also carries chaos-reveal-token-symbol (2026-12-05): the words \"a symbol token\", \"a token with a symbol\", \"if a symbol was revealed\", with except for the one symbol it leaves out (Nkosi Mabati's non-[elder_sign]) and penalty when a symbol hurts (Mask of Silenus). [bless], [curse] and [frost] are symbol tokens, so a consumer counting what works with them adds this tag to Bless or Curse; the compounds themselves stay for cards that name the token. Not a non-symbol token (Absolution, Ocula Obscura), nor a list of named symbols (Defiance, The Black Cat)."
+      "It also carries chaos-reveal-token-symbol (2026-12-05): the words \"a symbol token\", \"a token with a symbol\", \"if a symbol was revealed\", with except for the one symbol it leaves out (Nkosi Mabati's non-[elder_sign]) and penalty when a symbol hurts (Mask of Silenus). [bless], [curse] and [frost] are symbol tokens, so a consumer counting what works with them adds this tag to Bless or Curse; the compounds themselves stay for cards that name the token. Not a non-symbol token (Absolution, Ocula Obscura), nor a list of named symbols (Defiance, The Black Cat).",
+      "A token by its modifier is chaos-reveal-token-modifier (2026-12-05): \"a chaos token with a non-negative modifier\" (.35 Winchester under the taboo list) is modifier: non-negative; \"a negative modifier\" (Nautical Prowess) is modifier: negative. [bless] (+2) and [curse] (-2) meet them, so a consumer counting what works with those tokens adds these too."
     ]
   },
   "skill-value-succeed-by-dynamic": {
@@ -911,6 +912,26 @@
   "commit-from-non-hand": {
     "rulings": [
       "self: true when the card commits only itself from there (ruled 2026-12-05): Persistence from your discard pile, the way play-area-play-from-other-zone{zone:discard, self} marks Improvised Weapon and Winging It. Committing another card from a discard pile (Silas Marsh, Isabelle Barnes, Written in the Stars) has no self."
+    ]
+  },
+  "location-enemy-exist": {
+    "rulings": [
+      "The mirror of location-enemy-zero (ruled 2026-12-05): gated or scaled on enemies at your location, \"if there is an enemy at your location\" (Scene of the Crime, Fame), \"for each enemy at your location\" (Dial of Ancients, Gatling Gun's combined fight), \"a location with an enemy\" (Fox Mask, On Their Heels, Trish Scarborough); exhausted: true for an exhausted one (Forensic Kit, Clean Sneak, Kymani Jones). Targeting an enemy at your location is location-your-enemy, not this."
+    ]
+  },
+  "enemy-engage-stay": {
+    "rulings": [
+      "\"Do not disengage from that enemy\" (ruled 2026-12-05): String Along, Stall for Time. Keeping an evaded or exhausted enemy engaged, for what wants an enemy around."
+    ]
+  },
+  "timing-play-window": {
+    "rulings": [
+      "READ OFF THE TEXT (src/derived.ts, 2026-12-05), like keyword-*: \"Play when…\", \"Play after…\", \"Play only if…\", \"Play only as…\", \"Play during a skill test…\", \"Play immediately after…\". Not \"Play only during your turn\" (timing-during-your-turn), \"Play during any [fast] window\" or \"during any [free] player window\", which a card played from hand at any time meets. A Fast event without it can just be played (Joe Diamond's hunch, Norman Withers's top card)."
+    ]
+  },
+  "timing-skill-st2-commit-cards": {
+    "rulings": [
+      "A skill's own \"After you commit X to a skill test\" / \"When you commit X\" effect carries it (2026-12-05: Unrelenting, Accursed, Prescient, Double Down, Daredevil, Promise of Power, Signum Crucis, Ghastly Possession, Copycat), so a skill returned to hand after the reveal (Silas Marsh) can do it again."
     ]
   },
   "condition-actions": {

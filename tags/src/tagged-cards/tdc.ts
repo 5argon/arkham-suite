@@ -586,6 +586,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect", "agility"],
     tags: [
+      { type: TagTypeLocationProperty.LocationEnemyExist, exhausted: true },
       { type: TagTypeUsesStarting.UsesStartingSupply, value: 4 },
       { type: TagTypeCostAction.CostActionSpendSupply },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Intellect, action: BasicAction.Investigate },
@@ -785,6 +786,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower", "wild"],
     tags: [
+      { type: TagTypeLocationProperty.LocationEnemyExist },
       { type: TagTypeUsesStarting.UsesStartingCharge, value: 4 },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeCostFree.CostFreeSpendCharge },
@@ -858,6 +860,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["agility"],
     tags: [
+      { type: TagTypeEnemyEngage.EnemyEngageStay },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 1, action: BasicAction.Evade },
       { type: TagTypeGainKeyword.GainKeywordAlert },
@@ -1052,6 +1055,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat", "combat", "agility", "wild"],
     tags: [
+      { type: TagTypeLocationProperty.LocationEnemyExist },
       { type: TagTypeUsesStarting.UsesStartingAmmo, value: 12 },
       { type: TagTypeCostAction.CostActionSpendAmmo },
       { type: TagTypeStatsModPump.StatsModPumpUses, useType: "ammo", valuePerPump: 1 },
@@ -1077,6 +1081,18 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeActionAdditional.ActionTakeImmediate, target: "investigator" },
       { type: TagTypeDoom.DoomCheck },
     ],
+    taboo: {
+      change: "This card’s [reaction] ability reads \"[reaction] When doom is placed on a card you control: Place 1 resource (from the token pool) on Blood of Thoth, as an offering.\"\nThis card’s [fast] ability reads \"[fast] During the investigation phase, except during an action, spend 2 offerings and exhaust Blood of Thoth: Choose an investigator at your location to immediately take an action as if it were their turn.\"",
+      text: "[reaction] When doom is placed on a card you control: Place 1 resource <i>(from the token pool)</i> on Blood of Thoth, as an offering.\n[fast] During the investigation phase, except during an action, spend 2 offerings and exhaust Blood of Thoth: Choose an investigator at your location to immediately take an action as if it were their turn.",
+      tags: [
+        { type: TagTypeUsesAccumulate.UsesAccumulate, tokenName: "offering" },
+        { type: TagTypeCostFree.CostFreeSpendOffering },
+        { type: TagTypeCostFree.CostFreeExhaustSelf },
+        { type: TagTypeLocationYour.LocationYourInvestigator },
+        { type: TagTypeActionAdditional.ActionTakeImmediate, target: "investigator" },
+        { type: TagTypeDoom.DoomCheck },
+      ],
+    },
   },
   {
     code: "11066",
@@ -1184,6 +1200,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeLocationYour.LocationYourAlly },
     ],
+    taboo: { change: "This card's <b>Forced</b> effect now reads \"The first time attached card takes 1 or more damage/horror each round...\"", same: true },
   },
   {
     code: "11072",
@@ -1249,6 +1266,17 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeActionActivate.ActionActivateIgnoringCost },
       { type: TagTypePlayArea.PlayAreaToHand },
     ],
+    taboo: {
+      change: "This card gains \"Fast. Play only during your turn.\"\nThis card's [reaction] ability now reads \"...Return Spiritual Echo to your hand at the end of your turn.\" and gains \"(Limit once per round.)\"",
+      text: "Fast. Play only during your turn. Attach to your location. Limit 1 per location.\n[reaction] After you activate an [action] or [fast] ability on a [[Spell]] or [[Ritual]] asset: Perform that ability again at attached location as if you were there, ignoring that asset's [action] cost, if any. <i>(You may trigger this ability from any location.)</i> Return Spiritual Echo to your hand at the end of your turn. (Limit once per round.)",
+      tags: [
+        { type: TagTypeTimingDuring.TimingDuringYourTurn },
+        { type: TagTypeAttach.AttachLocation },
+        { type: TagTypeTraitSupport.TraitSupportSpell },
+        { type: TagTypeActionActivate.ActionActivateIgnoringCost },
+        { type: TagTypePlayArea.PlayAreaToHand },
+      ],
+    },
   },
   {
     code: "11076",
@@ -1730,6 +1758,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeSkillCommit.SkillCommitGainIcon },
       { type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 2 },
+      { type: TagTypeTimingSkill.TimingSkillSt2CommitCards, timing: TimingQualifier.After },
     ],
   },
   {
@@ -1770,6 +1799,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower", "combat"],
     tags: [
+      { type: TagTypeLocationProperty.LocationEnemyExist },
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveCombat, value: 1 },
@@ -1921,6 +1951,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnEnds, timing: TimingQualifier.AtIf },
       { type: TagTypePlayArea.PlayAreaToDeck },
     ],
+    taboo: { change: "This card’s <b>Forced</b> effect now reads \"When your turn endsL Place attaced asset on the bottom of your deck unless you spend 1 resource.\"", same: true },
   },
   {
     code: "11119",
@@ -1945,12 +1976,26 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect", "combat", "wild"],
     tags: [
+      { type: TagTypeLocationProperty.LocationEnemyExist },
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
       { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
       { type: TagTypeLocationYour.LocationYourEnemy },
     ],
+    taboo: {
+      change: "The first line of this card gains: \"If On Their Heels has no leads, discard it.\"",
+      text: "[[Detective]], [[Hunter]], [[Police]], [[Reporter]] deck only.\nLimit 1 per investigator. Uses (5 leads). If On Their Heels has no leads, discard it.\n[reaction] After you enter a location with 1 or more enemies, spend 1 lead and exhaust On Their Heels: Either discover 1 clue at your location or deal 1 damage to an enemy at your location.",
+      tags: [
+        { type: TagTypeLocationProperty.LocationEnemyExist },
+        { type: TagTypeDeckMisc.DeckRestriction },
+        { type: TagTypeCostReaction.CostReactionExhaustSelf },
+        { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
+        { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
+        { type: TagTypeLocationYour.LocationYourEnemy },
+        { type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses },
+      ],
+    },
   },
   {
     code: "11121",

@@ -5,7 +5,7 @@
   "text": "Jenny Barnes deck only. Replacement.\n[fast] Spend up to 3 resources and exhaust Green Man Medallion: Place those resources on it, as offerings.\n[reaction] When you resign or the game ends: For every 6 offerings on Green Man Medallion, reduce the experience cost of the next card you purchase before the next scenario by 1.",
   "tags": [
    "{ type: TagTypeDeckMisc.DeckRestriction }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 3, comparison: \"max\" }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeUsesAccumulate.UsesAccumulate, tokenName: \"offering\" }",
    "{ type: TagTypeTimingGame.TimingGameEnds }",
@@ -27,7 +27,6 @@
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeCluePlace.CluePlaceYourLocation, value: 1, fromBank: true }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeRfg.RfgSelf }"
   ]
  },
@@ -89,6 +88,7 @@
   "name": "Nautical Prowess",
   "text": "Silas Marsh deck only. Replacement.\nIf a chaos token with a negative modifier is revealed during this test, either draw 1 card or Nautical Prowess gains [wild][wild].",
   "tags": [
+   "{ type: TagTypeChaosReveal.ChaosRevealTokenModifier, comparison: \"max\", value: -1 }",
    "{ type: TagTypeDeckMisc.DeckRestriction }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
    "{ type: TagTypeSkillCommit.SkillCommitGainIcon }",
@@ -129,7 +129,8 @@
    "{ type: TagTypeSoak.SoakHealth, value: 2 }",
    "{ type: TagTypeSoak.SoakSanity, value: 3 }",
    "{ type: TagTypeTestDifficulty.TestDifficultyReduce, value: 2 }",
-   "{ type: TagTypeTimingSkill.TimingSkillSt1DetermineSkillType, timing: TimingQualifier.When }"
+   "{ type: TagTypeTimingSkill.TimingSkillSt1DetermineSkillType, timing: TimingQualifier.When }",
+   "{ type: TagTypeTestMisc.TestOnTreachery }"
   ]
  },
  {

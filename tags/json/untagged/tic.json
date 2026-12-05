@@ -30,12 +30,13 @@
   "name": "Trish Scarborough",
   "text": "[reaction] After you discover 1 or more clues at a location with an enemy: Either discover 1 additional clue at that location, or automatically evade that enemy. (Limit once per round.)\n[elder_sign] effect: +2. If this is an investigation, you may choose any revealed location; you are now investigating as if you were at that location instead.",
   "tags": [
+   "{ type: TagTypeLocationProperty.LocationEnemyExist }",
    "{ type: TagTypeTimingAfter.TimingAfterDiscoverClue }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 }",
    "{ type: TagTypeAuto.AutoEvade }",
-   "{ type: TagTypeTestless.TestlessEvade }",
    "{ type: TagTypeRemote.RemoteInvestigate }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card's [reaction] ability now reads: \\\"After you discover 1 or more clues at a location with an enemy: Either discover 1 additional clue at that location, or automatically evade that enemy if it is non-[[Elite]]. (Limit once per round.)\\\"\",\n      text: \"[reaction] After you discover 1 or more clues at a location with an enemy: Either discover 1 additional clue at that location, or automatically evade that enemy if it is non-[[Elite]]. (Limit once per round.)\\n[elder_sign] effect: +2. If this is an investigation, you may choose any revealed location; you are now investigating as if you were at that location instead.\",\n      tags: [\n        { type: TagTypeLocationProperty.LocationEnemyExist },\n        { type: TagTypeTimingAfter.TimingAfterDiscoverClue },\n        { type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 },\n        { type: TagTypeAuto.AutoEvade },\n        { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },\n        { type: TagTypeRemote.RemoteInvestigate },\n      ],\n    }"
  },
  {
   "code": "07004",
@@ -44,10 +45,11 @@
   "tags": [
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeCostOther.CostDiscardCard }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 1 }",
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 1 }",
    "{ type: TagTypePlayArea.PlayAreaToHand }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 1 }",
-   "{ type: TagTypeGainKeyword.GainKeywordFastOther }"
+   "{ type: TagTypeGainKeyword.GainKeywordFastOther }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, cardType: \"asset\" }"
   ]
  },
  {
@@ -72,7 +74,7 @@
    "{ type: TagTypeTank.TankRedirectDamageHorror }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeLocationConnecting.LocationConnectingInvestigator }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage }",
    "{ type: TagTypeChaosBag.ChaosBagAddBless, value: \"dynamic\" }",
    "{ type: TagTypeSoak.SoakHealth, value: 3 }"
   ]
@@ -160,8 +162,7 @@
    "{ type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.When }",
    "{ type: TagTypePlayArea.PlayAreaToHand }",
    "{ type: TagTypeRecursion.RecursionSkill }",
-   "{ type: TagTypeEnemyEngage.EnemyEngageEvadeMultiple }",
-   "{ type: TagTypeTestless.TestlessEvade }"
+   "{ type: TagTypeEnemyEngage.EnemyEngageEvadeMultiple }"
   ]
  },
  {
@@ -209,7 +210,7 @@
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 2 }"
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 2 }"
   ]
  },
  {
@@ -357,7 +358,8 @@
   "tags": [
    "{ type: TagTypeSkillCommit.SkillCommitDoubleIcon }",
    "{ type: TagTypeChaosBag.ChaosBagAddCurse, value: 1 }",
-   "{ type: TagTypeCostOther.CostHorrorSelf }"
+   "{ type: TagTypeCostOther.CostHorrorSelf }",
+   "{ type: TagTypeTimingSkill.TimingSkillSt2CommitCards, timing: TimingQualifier.After }"
   ]
  },
  {
@@ -465,7 +467,7 @@
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenBless }",
    "{ type: TagTypeChaosEffect.ChaosEffectIgnoreModifier }",
-   "{ type: TagTypeLocationYour.LocationYourInvestigator }"
+   "{ type: TagTypeLocationYour.LocationYourInvestigator, anyLocation: true }"
   ]
  },
  {
@@ -488,7 +490,6 @@
   "tags": [
    "{ type: TagTypeChaosBag.ChaosBagAddCurse, value: \"dynamic\" }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 2 }",
    "{ type: TagTypeLocationShroud.LocationShroudDependent }"
   ]
  },
@@ -512,11 +513,10 @@
   "text": "<b>Investigate.</b> Add your [agility] value to your skill value for this investigation. If you succeed by 2 or more, you may automatically evade an enemy at this location. This action does not provoke attacks of opportunity.",
   "tags": [
    "{ type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Agility, action: BasicAction.Investigate }",
-   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, amount: 2 }",
+   "{ type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 }",
    "{ type: TagTypeAuto.AutoEvade }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
-   "{ type: TagTypeAoo.AooNoProvoke }",
-   "{ type: TagTypeTestless.TestlessEvade }"
+   "{ type: TagTypeAoo.AooNoProvoke }"
   ]
  },
  {
@@ -554,7 +554,7 @@
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenCurse }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 1, ownFight: true }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 1, ownFight: true }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeUsesSelfPlace.UsesSelfPlace, useType: \"charge\", conditional: true }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }"
@@ -574,8 +574,7 @@
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }",
    "{ type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 1 }",
-   "{ type: TagTypeUsesSelfPlace.UsesSelfPlace, useType: \"charge\", conditional: true }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }"
+   "{ type: TagTypeUsesSelfPlace.UsesSelfPlace, useType: \"charge\", conditional: true }"
   ]
  },
  {
@@ -619,7 +618,7 @@
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeCondition.ConditionResource, comparison: \"max\", value: 0 }",
    "{ type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\", action: BasicAction.Investigate }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }"
   ]
@@ -632,16 +631,17 @@
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenBless }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
-   "{ type: TagTypeChaosEffect.ChaosEffectIgnoreEffect, replaced: true }",
+   "{ type: TagTypeChaosEffect.ChaosEffectDoNotReveal }",
    "{ type: TagTypeTimingSkill.TimingSkillSt4ApplyChaosEffect, timing: TimingQualifier.When }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card's [reaction] ability now reads: \\\"When you resolve a [bless] token during a skill test...\\\"\",\n      text: \"Permanent. Limit 1 [[Covenant]] per deck.\\n[reaction] When you resolve a [bless] token during a skill test, exhaust Ancient Covenant: Do not reveal another token as part of this [bless] token's effect.\",\n      tags: [\n        { type: TagTypeChaosReveal.ChaosRevealTokenBless },\n        { type: TagTypeCostReaction.CostReactionExhaustSelf },\n        { type: TagTypeChaosEffect.ChaosEffectDoNotReveal },\n        { type: TagTypeTimingSkill.TimingSkillSt4ApplyChaosEffect, timing: TimingQualifier.When },\n      ],\n    }"
  },
  {
   "code": "07152",
   "name": "Keen Eye",
   "text": "[fast] Spend 2 resources: You get +1 [intellect] until the end of the phase.\n[fast] Spend 2 resources: You get +1 [combat] until the end of the phase.",
   "tags": [
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 2 }",
    "{ type: TagTypeStatsModBoostLasting.StatsModBoostLastingIntellect, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostLasting.StatsModBoostLastingCombat, value: \"dynamic\" }",
    "{ type: TagTypeDuration.DurationUntilEndPhase }",
@@ -677,7 +677,7 @@
    "{ type: TagTypeChaosReveal.ChaosRevealManual }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenCurse }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenAutoFail }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocationMultiple, value: \"dynamic\" }",
+   "{ type: TagTypeDamage.DamageToEachEnemy, value: \"dynamic\" }",
    "{ type: TagTypeDamage.DamageSpread, value: \"dynamic\" }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeAoo.AooNoProvoke }",
@@ -704,13 +704,11 @@
   "text": "Attach to your location. Limit 1 per location.\n<b>Forced</b> - After a non-[[Elite]] enemy enters attached location, discard Under Surveillance: Automatically evade that enemy and discover 1 clue at attached location. That enemy does not ready during the next upkeep phase.",
   "tags": [
    "{ type: TagTypeAttach.AttachLocation }",
-   "{ type: TagTypeTimingForced.TimingForcedEntersLocation }",
+   "{ type: TagTypeTimingWhen.TimingWhenEnemyEntersLocation }",
    "{ type: TagTypeEnemyElite.EnemyEliteNonEliteOnly }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelf }",
    "{ type: TagTypeAuto.AutoEvade }",
-   "{ type: TagTypeTestless.TestlessEvade }",
    "{ type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeEnemyDebuff.EnemyDoesNotReady }"
   ]
  },
@@ -743,6 +741,7 @@
   "name": "Butterfly Effect",
   "text": "Fast. Play when a chaos token with a symbol is revealed during a skill test at your location <i>(before resolving its effects)</i>.\nYou or the performing investigator may either commit a card to this skill test, or return a card they committed to this test to their hand.",
   "tags": [
+   "{ type: TagTypeChaosReveal.ChaosRevealTokenSymbol }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenSkull }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenCultist }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenTablet }",
@@ -778,7 +777,7 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenAutoFail }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenBless }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenElderSign }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 2 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 2 }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeHeal.HealDamageInvestigator, value: 2 }",
    "{ type: TagTypeHeal.HealDamageAlly, value: 2 }",
@@ -795,8 +794,8 @@
   "tags": [
    "{ type: TagTypeControl.ControlTransferAsset }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeDamage }",
-   "{ type: TagTypeTimingForced.TimingForcedWhenTakeHorror }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeDamage, penalty: true }",
+   "{ type: TagTypeTimingWhen.TimingWhenTakeHorror, penalty: true }",
    "{ type: TagTypeSkillTestCondition.SkillTestConditionFail, penalty: true }",
    "{ type: TagTypeDiscardFromPlay.DiscardFromPlaySelf }",
    "{ type: TagTypeTestInitiate.TestInitiateWillpower, difficulty: \"dynamic\" }"
@@ -825,12 +824,12 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenCurse }",
    "{ type: TagTypeTimingSkill.TimingSkillSt4ApplyChaosEffect, timing: TimingQualifier.After }",
    "{ type: TagTypeUsesSelfPlace.UsesSelfPlace, useType: \"secret\", conditional: true }",
-   "{ type: TagTypeTimingAfter.TimingAfterPlayCardOfTrait, trait: \"Insight\" }",
+   "{ type: TagTypeTimingAfter.TimingAfterPlayCard, trait: \"Insight\" }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
    "{ type: TagTypeCostReaction.CostReactionSpendSecret }",
    "{ type: TagTypeTraitSupport.TraitSupportInsight }",
    "{ type: TagTypeGainKeyword.GainKeywordFastOther }",
-   "{ type: TagTypeCostDiscount.CostDiscount, amount: 1 }",
+   "{ type: TagTypeCostDiscount.CostDiscount, value: 1 }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }"
   ]
  },
@@ -852,7 +851,7 @@
   "name": "Ríastrad",
   "text": "<b>Fight.</b> When you initiate this attack, add up to 3 [curse] tokens to the chaos bag. For each [curse] token added to the chaos bag in this way, you get +1 [combat] and deal +1 damage for this attack.",
   "tags": [
-   "{ type: TagTypeChaosBag.ChaosBagAddCurse, value: 3 }",
+   "{ type: TagTypeChaosBag.ChaosBagAddCurse, value: 3, comparison: \"max\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 3, action: BasicAction.Fight }",
    "{ type: TagTypeDamage.DamagePlus, value: 3 }"
   ]
@@ -868,7 +867,8 @@
    "{ type: TagTypeChaosReveal.ChaosRevealTokenCurse }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenBless }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }",
-   "{ type: TagTypePlayArea.PlayAreaPlayIgnoringCost }",
+   "{ type: TagTypePlayArea.PlayAreaPlayFromHand, self: true }",
+   "{ type: TagTypePlayArea.PlayAreaPlayIgnoringCost, self: true }",
    "{ type: TagTypeSoak.SoakHealth, value: 3 }",
    "{ type: TagTypeSoak.SoakSanity, value: 2 }"
   ]
@@ -897,7 +897,8 @@
    "{ type: TagTypeChaosSeal.ChaosSealTokenAny }",
    "{ type: TagTypeDeckDraw.DeckDrawYou, value: 2 }",
    "{ type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After }",
-   "{ type: TagTypeChaosSeal.ChaosSealTokenBless }"
+   "{ type: TagTypeChaosSeal.ChaosSealTokenBless }",
+   "{ type: TagTypeTimingSkill.TimingSkillSt2CommitCards, timing: TimingQualifier.After }"
   ]
  },
  {
@@ -907,7 +908,8 @@
   "tags": [
    "{ type: TagTypeTestDifficulty.TestDifficultyCondition }",
    "{ type: TagTypeTestMisc.TestYouPerform }",
-   "{ type: TagTypeChaosBag.ChaosBagAddBless, value: \"dynamic\" }"
+   "{ type: TagTypeChaosBag.ChaosBagAddBless, value: \"dynamic\" }",
+   "{ type: TagTypeTimingSkill.TimingSkillSt2CommitCards, timing: TimingQualifier.After }"
   ]
  },
  {
@@ -919,7 +921,8 @@
    "{ type: TagTypeSkillTestCondition.SkillTestConditionSuccessful }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeChaosBag.ChaosBagAddBless, value: 2 }",
-   "{ type: TagTypeSoak.SoakSanity, value: 2 }"
+   "{ type: TagTypeSoak.SoakSanity, value: 2 }",
+   "{ type: TagTypeTestMisc.TestOnTreachery, after: true }"
   ]
  },
  {
@@ -1006,7 +1009,7 @@
    "{ type: TagTypeDamage.DamagePlus, value: 1 }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }",
    "{ type: TagTypeChaosReveal.ChaosRevealTokenCurse }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: \"dynamic\", ownFight: true }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: \"dynamic\", ownFight: true }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeUsesSelfPlace.UsesSelfPlace, useType: \"charge\", conditional: true }",
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }"
@@ -1027,7 +1030,6 @@
    "{ type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When }",
    "{ type: TagTypeChaosPayoff.ChaosSymbolPayoff }",
    "{ type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, value: 1 }",
-   "{ type: TagTypeTestless.TestlessClue, value: 1 }",
    "{ type: TagTypeUsesSelfPlace.UsesSelfPlace, useType: \"charge\", conditional: true }"
   ]
  },
@@ -1097,7 +1099,7 @@
    "{ type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 }",
    "{ type: TagTypeChaosSeal.ChaosSealTokenBless }",
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: 2 }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: 2 }",
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeSoak.SoakHealth, value: 2 }",
    "{ type: TagTypeSoak.SoakSanity, value: 2 }",
@@ -1111,7 +1113,7 @@
   "tags": [
    "{ type: TagTypeChaosTokenPool.ChaosBagCountCondition, token: \"curse\" }",
    "{ type: TagTypeTimingDuring.TimingDuringYourTurn }",
-   "{ type: TagTypeCostDiscount.CostDiscountSelf, amount: \"dynamic\" }",
+   "{ type: TagTypeCostDiscount.CostDiscountSelf, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostLasting.StatsModBoostLastingAny, value: 3 }",
    "{ type: TagTypeDuration.DurationUntilEndRound }"
   ]
@@ -1124,7 +1126,7 @@
    "{ type: TagTypeUsesStarting.UsesStartingResource, value: 2 }",
    "{ type: TagTypeUsesReplenish.UsesReplenish, useType: \"resource\", conditional: false }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"either\" }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"either\", value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\" }"
   ]
@@ -1151,7 +1153,7 @@
    "{ type: TagTypeUsesStarting.UsesStartingResource, value: 2 }",
    "{ type: TagTypeUsesReplenish.UsesReplenish, useType: \"resource\", conditional: false }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"either\" }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"either\", value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\" }"
   ]
@@ -1166,7 +1168,7 @@
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",
    "{ type: TagTypeCostReaction.CostReactionExhaustSelf }",
    "{ type: TagTypeCancel.CancelWeaknessDraw }",
-   "{ type: TagTypeTimingForced.TimingForcedLeavesPlay }",
+   "{ type: TagTypeTimingWhen.TimingWhenLeavesPlay }",
    "{ type: TagTypeSoak.SoakHealth, value: 2 }",
    "{ type: TagTypeSoak.SoakSanity, value: 2 }"
   ]
@@ -1182,11 +1184,11 @@
    "{ type: TagTypeLocationYour.LocationYourEnemy }",
    "{ type: TagTypeLocationMove.LocationMoveEnemyDisplace }",
    "{ type: TagTypeEnemyValue.EnemyValueDamage }",
-   "{ type: TagTypeTestless.TestlessDamageYourLocation, value: \"dynamic\" }",
+   "{ type: TagTypeDamage.DamageToEnemyYourLocation, value: \"dynamic\" }",
    "{ type: TagTypeAoo.AooNoProvoke }",
-   "{ type: TagTypeChaosTokenPool.ChaosSpendSealed }",
-   "{ type: TagTypeTestless.TestlessMoveEnemy }"
-  ]
+   "{ type: TagTypeChaosTokenPool.ChaosSpendSealed }"
+  ],
+  "taboo": "{\n      change: \"This card loses the exceptional keyword and gains \\\"Limit 1 per deck.\\\"\",\n      text: \"Seal (up to X [curse]). Limit 1 per deck.\\n[action] Exhaust Flute of the Outer Gods and release 1 [curse] token sealed on it: Choose a non-[[Elite]] enemy at your location. Either move the chosen enemy to a connecting location, or deal its damage to any enemy at its location. This action does not provoke attacks of opportunity.\",\n      tags: [\n        { type: TagTypeChaosSeal.ChaosSealTokenCurse },\n        { type: TagTypeCostAction.CostActionExhaustSelf },\n        { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },\n        { type: TagTypeLocationYour.LocationYourEnemy },\n        { type: TagTypeLocationMove.LocationMoveEnemyDisplace },\n        { type: TagTypeEnemyValue.EnemyValueDamage },\n        { type: TagTypeDamage.DamageToEnemyYourLocation, value: \"dynamic\" },\n        { type: TagTypeAoo.AooNoProvoke },\n        { type: TagTypeChaosTokenPool.ChaosSpendSealed },\n      ],\n    }"
  },
  {
   "code": "07269",
@@ -1197,7 +1199,8 @@
    "{ type: TagTypeTimingPhaseSequence.PhaseMythosDrawEncounter, timing: TimingQualifier.When }",
    "{ type: TagTypePhase.PhaseSkip }",
    "{ type: TagTypeChaosTokenPool.ChaosSpendSealed, implied: true }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card's ability gains: \\\"Remove A Watchful Peace from the game.\\\"\",\n      text: \"As an additional cost to play A Watchful Peace, search the chaos bag and/or cards in play for a total of 5 [bless] tokens and return them to the token pool.\\nFast. Play when the \\\"draw encounter cards\\\" step of the mythos phase would begin.\\nSkip this step of the mythos phase. Remove A Watchful Peace from the game.\",\n      tags: [\n        { type: TagTypeChaosBag.ChaosBagRemoveBless, value: 5 },\n        { type: TagTypeTimingPhaseSequence.PhaseMythosDrawEncounter, timing: TimingQualifier.When },\n        { type: TagTypePhase.PhaseSkip },\n        { type: TagTypeChaosTokenPool.ChaosSpendSealed, implied: true },\n        { type: TagTypeRfg.RfgSelf },\n      ],\n    }"
  },
  {
   "code": "07270",
@@ -1207,7 +1210,7 @@
    "{ type: TagTypeUsesStarting.UsesStartingResource, value: 2 }",
    "{ type: TagTypeUsesReplenish.UsesReplenish, useType: \"resource\", conditional: false }",
    "{ type: TagTypeStatsModPump.StatsModPumpResource, valuePerPump: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"either\" }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, source: \"either\", value: 1 }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestWillpower, value: \"dynamic\" }",
    "{ type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: \"dynamic\" }"
   ]
@@ -1260,7 +1263,8 @@
    "{ type: TagTypeChaosTokenPool.ChaosSpendSealed }",
    "{ type: TagTypeChaosBag.ChaosBagRemoveBless, value: 10 }",
    "{ type: TagTypeDoom.DoomRemove, from: \"any-card\" }"
-  ]
+  ],
+  "taboo": "{\n      change: \"This card's ability gains: \\\"Remove Hallow from the game.\\\"\",\n      text: \"As an additional cost to play Hallow, return a total of 10 [bless] tokens to the token pool from the chaos bag or sealed on cards in play.\\nRemove 1 doom from any card in play. Remove Hallow from the game.\",\n      tags: [\n        { type: TagTypeChaosTokenPool.ChaosSpendSealed },\n        { type: TagTypeChaosBag.ChaosBagRemoveBless, value: 10 },\n        { type: TagTypeDoom.DoomRemove, from: \"any-card\" },\n        { type: TagTypeRfg.RfgSelf },\n      ],\n    }"
  },
  {
   "code": "07302",
@@ -1295,7 +1299,7 @@
    "{ type: TagTypeCostFree.CostFreeExhaustSelf }",
    "{ type: TagTypeCostFree.CostFreeSpendSecret }",
    "{ type: TagTypeGainResource.GainResourceYou, value: 1 }",
-   "{ type: TagTypeCostFree.CostFreeSpendResource }",
+   "{ type: TagTypeCostFree.CostFreeSpendResource, value: 1 }",
    "{ type: TagTypeUsesSupport.UsesSupportSecret, supportType: \"move\" }",
    "{ type: TagTypeUsesSupport.UsesSupportSecret, supportType: \"pool\" }"
   ]
@@ -1343,10 +1347,10 @@
   "name": "Rite of Equilibrium",
   "text": "Either (choose one):\n- Add X [curse] tokens to the chaos bag to add X [bless] tokens to the chaos bag.\n- Remove X [curse] and X [bless] tokens from the chaos bag to heal X total horror from among cards at your location.",
   "tags": [
-   "{ type: TagTypeChaosBag.ChaosBagAddCurse, value: \"dynamic\" }",
-   "{ type: TagTypeChaosBag.ChaosBagAddBless, value: \"dynamic\" }",
-   "{ type: TagTypeChaosBag.ChaosBagRemoveCurse, value: \"dynamic\" }",
-   "{ type: TagTypeChaosBag.ChaosBagRemoveBless, value: \"dynamic\" }",
+   "{ type: TagTypeChaosBag.ChaosBagAddCurse, value: \"dynamic\", comparison: \"max\" }",
+   "{ type: TagTypeChaosBag.ChaosBagAddBless, value: \"dynamic\", comparison: \"max\" }",
+   "{ type: TagTypeChaosBag.ChaosBagRemoveCurse, value: \"dynamic\", comparison: \"max\" }",
+   "{ type: TagTypeChaosBag.ChaosBagRemoveBless, value: \"dynamic\", comparison: \"max\" }",
    "{ type: TagTypeHeal.HealHorrorInvestigator, value: \"dynamic\" }",
    "{ type: TagTypeHeal.HealHorrorAlly, value: \"dynamic\" }",
    "{ type: TagTypeLocationYour.LocationYourInvestigator }",

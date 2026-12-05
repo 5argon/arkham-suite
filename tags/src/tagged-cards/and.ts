@@ -140,6 +140,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["agility"],
     tags: [
+      { type: TagTypeLocationProperty.LocationEnemyExist },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeGainResource.GainResourceYou, value: 2 },

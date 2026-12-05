@@ -8,6 +8,7 @@ export enum TagTypeEnemyEngage {
   EnemyEngageWithYou = "enemy-engage-with-you",
   EnemyEngageTargetEngaged = "enemy-engage-target-engaged",
   EnemyEngageDisengage = "enemy-engage-disengage",
+  EnemyEngageStay = "enemy-engage-stay",
   EnemyEngageEvadeMultiple = "enemy-evade-multiple",
   EnemyEngageWithYouMultiple = "enemy-engage-with-you-multiple",
 }
@@ -59,6 +60,12 @@ export interface TagEnemyEngageTargetEngaged extends TagEnemyEngageBase {
  * engaged enemy — the core of the evasion/escape package. "withoutExhaust"
  * flags the Stealth variant (disengaged but kept ready).
  */
+/** An enemy stays engaged where it would disengage: "do not disengage from that enemy" (String Along, Stall
+ *  for Time). */
+export interface TagEnemyEngageStay extends TagEnemyEngageBase {
+  type: TagTypeEnemyEngage.EnemyEngageStay;
+}
+
 export interface TagEnemyEngageDisengage extends TagEnemyEngageBase {
   type: TagTypeEnemyEngage.EnemyEngageDisengage;
   withoutExhaust?: true;

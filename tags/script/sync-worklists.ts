@@ -55,19 +55,41 @@ function matchBracket(src: string, open: number): number {
   throw new Error("unbalanced brackets");
 }
 
+/** Find the matching `}` for the `{` at `open`, ignoring braces inside string literals. */
+function matchBrace(src: string, open: number): number {
+  let depth = 0;
+  let quote: string | null = null;
+  for (let i = open; i < src.length; i++) {
+    const ch = src[i];
+    if (quote) {
+      if (ch === "\\") i++;
+      else if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") quote = ch;
+    else if (ch === "{") depth++;
+    else if (ch === "}" && --depth === 0) return i;
+  }
+  throw new Error("unbalanced braces");
+}
+
 for (const pack of packs) {
   const src = await readFile(join(srcDir, "tagged-cards", `${pack}.ts`), "utf8");
-  const rows: { code: string; name: string; text: string; tags: string[] }[] = [];
+  const rows: { code: string; name: string; text: string; tags: string[]; taboo?: string }[] = [];
   const cardRe = /^\s{4}code: ("(?:[^"\\]|\\.)*"),\n\s{4}name: ("(?:[^"\\]|\\.)*"),\n\s{4}text: ("(?:[^"\\]|\\.)*"),/gm;
   for (const m of src.matchAll(cardRe)) {
     const tagsAt = src.indexOf("tags: [", m.index! + m[0].length);
     const open = tagsAt + "tags: ".length;
     const close = matchBracket(src, open);
+    // The card's taboo box, kept as written: the source of truth is the typed file.
+    const after = /^\],\n\s{4}taboo: \{/.exec(src.slice(close));
+    const tabooAt = after ? close + after[0].length - 1 : -1;
     rows.push({
       code: JSON.parse(m[1]),
       name: JSON.parse(m[2]),
       text: JSON.parse(m[3]),
       tags: splitTagExpressions(src.slice(open + 1, close)),
+      ...(tabooAt >= 0 ? { taboo: src.slice(tabooAt, matchBrace(src, tabooAt) + 1) } : {}),
     });
   }
   const expected = (src.match(/^\s{4}code: "/gm) ?? []).length;

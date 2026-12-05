@@ -187,6 +187,7 @@ export enum CompoundTagType {
   NearDeath = "c-near-death",
   Testless = "c-testless",
   EvadeConsequence = "c-evade-consequence",
+  ClueConsequence = "c-clue-consequence",
   LeavesPlay = "c-leaves-play",
   AgendaDoom = "c-agenda-doom",
 }
@@ -1458,6 +1459,27 @@ export const compoundTagNearDeath = defineCompound({
 export const compoundTagEvadeConsequence = defineCompound({
   type: CompoundTagType.EvadeConsequence,
   tags: [TagTypeAuto.AutoEvade],
+  onlyWith: [
+    ...Object.values(TagTypeSkillTestCondition),
+    ...Object.values(TagTypeSkillValue),
+    ...Object.values(TagTypeTimingSkill),
+  ],
+});
+
+/**
+ * Clue Consequence: clues discovered as a skill test's result, in ST.7 (Interrogate after a parley,
+ * Deduction after an investigation), which "after you discover clues" answers (Trish Scarborough). A
+ * discovery with no test (Working a Hunch) is not one.
+ */
+export const compoundTagClueConsequence = defineCompound({
+  type: CompoundTagType.ClueConsequence,
+  tags: [
+    TagTypeClueDiscover.ClueDiscoverYourLocation,
+    TagTypeClueDiscover.ClueDiscoverConnectingLocation,
+    TagTypeClueDiscover.ClueDiscoverAnyLocation,
+    TagTypeClueAdditional.ClueAdditionalThisLocation,
+    TagTypeClueAdditional.ClueAdditionalOtherLocation,
+  ],
   onlyWith: [
     ...Object.values(TagTypeSkillTestCondition),
     ...Object.values(TagTypeSkillValue),
