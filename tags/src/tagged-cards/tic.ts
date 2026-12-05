@@ -53,7 +53,6 @@ import {
   TagTypeSkillCommit,
   TagTypeSkillTestCondition,
   TagTypeSkillValue,
-  TagTypeSoak,
   TagTypeStatsModAddStat,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostLasting,
@@ -182,7 +181,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationConnecting.LocationConnectingInvestigator },
       { type: TagTypeTimingWhen.TimingWhenTakeDamage },
       { type: TagTypeChaosBag.ChaosBagAddBless, value: "dynamic" },
-      { type: TagTypeSoak.SoakHealth, value: 3 },
     ],
   },
   {
@@ -394,7 +392,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["wild"],
     tags: [
       { type: TagTypeChaosTokenPool.ChaosBagCountCondition, token: "curse" },
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeChaosBag.ChaosBagAddCurse, value: 1 },
       { type: TagTypeCostAction.CostActionDiscardSelf },
       { type: TagTypeChaosBag.ChaosBagReplace, value: 5, from: "curse", to: "bless" },
@@ -505,7 +502,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeChaosBag.ChaosBagReplace, value: "dynamic", from: "curse", to: "bless" },
       { type: TagTypeTimingPhaseSequence.PhaseUpkeepEnds, timing: TimingQualifier.AtIf },
       { type: TagTypeChaosBag.ChaosBagReplace, value: "dynamic", from: "bless", to: "curse" },
@@ -535,7 +531,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["wild", "wild", "wild", "wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeChaosBag.ChaosBagAddCurse, value: 1 },
       { type: TagTypeCostOther.CostHorrorSelf },
       { type: TagTypeTimingSkill.TimingSkillSt2CommitCards, timing: TimingQualifier.After },
@@ -606,7 +601,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeChaosBag.ChaosBagAddCurse, value: 3 },
       { type: TagTypeChaosBag.ChaosBagAddBless, value: 3 },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
@@ -695,7 +689,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeUsesSupport.UsesSupportSecret, supportType: "move" },
       { type: TagTypeUsesSupport.UsesSupportCharge, supportType: "move" },
       { type: TagTypeLocationYour.LocationYourInvestigator },
-      { type: TagTypeSoak.SoakSanity, value: 3 },
     ],
   },
   {
@@ -966,8 +959,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingPhaseSequence.PhaseUpkeepEnds, timing: TimingQualifier.AtIf },
       { type: TagTypeChaosBag.ChaosBagAddCurse, value: 1 },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -1177,8 +1168,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosPayoff.ChaosSymbolPayoff },
       { type: TagTypePlayArea.PlayAreaPlayFromHand, self: true },
       { type: TagTypePlayArea.PlayAreaPlayIgnoringCost, self: true },
-      { type: TagTypeSoak.SoakHealth, value: 3 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -1241,7 +1230,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeChaosBag.ChaosBagAddBless, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeTestMisc.TestOnTreachery, after: true },
     ],
   },
@@ -1270,7 +1258,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["willpower", "wild", "wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeChaosReveal.ChaosRevealTokenCurse },
       { type: TagTypeRecursion.RecursionSelfToHand },
       { type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.When },
@@ -1457,8 +1444,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeDamage.DamageToEnemyYourLocation, value: 2 },
       { type: TagTypeLocationYour.LocationYourEnemy },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeChaosSeal.ChaosSealRevealed },
     ],
   },
@@ -1540,8 +1525,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeCancel.CancelWeaknessDraw },
       { type: TagTypeTimingWhen.TimingWhenLeavesPlay },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -1819,8 +1802,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
       { type: TagTypeTestMisc.TestYouPerform },
       { type: TagTypeReady.ReadySelf },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeChaosPayoff.ChaosSymbolPayoff },
     ],
   },

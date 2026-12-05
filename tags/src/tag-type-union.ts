@@ -175,9 +175,6 @@ import {
   TagTypeSlotShare,
 } from "./tags/slot/index.js";
 import {
-  TagTypeSoak,
-} from "./tags/soak/index.js";
-import {
   TagTypeStatsModAddStat,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostLasting,
@@ -308,7 +305,6 @@ export type TagType =
   | TagTypeSlotConvert
   | TagTypeSlotIgnore
   | TagTypeSlotShare
-  | TagTypeSoak
   | TagTypeStatsModAddStat
   | TagTypeStatsModBoostInTest
   | TagTypeStatsModBoostLasting

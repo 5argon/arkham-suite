@@ -46,7 +46,6 @@ export * from "./skill-commit/index.js";
 export * from "./skill-test-condition/index.js";
 export * from "./skill-value/index.js";
 export * from "./slot/index.js";
-export * from "./soak/index.js";
 export * from "./stats-mod/index.js";
 export * from "./tank/index.js";
 export * from "./test/index.js";

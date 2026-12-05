@@ -24,11 +24,9 @@ import {
   TagTypeLocationMove,
   TagTypeLocationYour,
   TagTypeRemote,
-  TagTypeSkillCommit,
   TagTypeSkillTestCondition,
   TagTypeSkillValue,
   TagTypeSlotAdditional,
-  TagTypeSoak,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostPassive,
   TagTypeStatsModPump,
@@ -235,7 +233,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["agility"],
     tags: [
-      { type: TagTypeSoak.SoakHealth, value: 2 },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeTimingAfter.TimingAfterPlayCard, trait: "Spell" },
       { type: TagTypeCostDiscount.CostDiscount, value: 1 },
@@ -320,7 +317,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },
       { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },
       { type: TagTypeDeckShuffle.DeckShuffleEncounter },
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
     ],
   },
   {
@@ -463,7 +459,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower", "agility"],
     tags: [
-      { type: TagTypeSoak.SoakHealth, value: 2 },
       { type: TagTypeTimingAfter.TimingAfterPlayCard, trait: "Spell" },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeCostDiscount.CostDiscount, value: 1 },
@@ -528,7 +523,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 2 },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },
   {

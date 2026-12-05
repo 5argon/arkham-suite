@@ -74,7 +74,6 @@ import {
   TagTypeSlotConvert,
   TagTypeSlotIgnore,
   TagTypeSlotShare,
-  TagTypeSoak,
   TagTypeStatsModAddStat,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostLasting,
@@ -550,14 +549,13 @@ export const compoundTagActionCompression = defineCompound({
 });
 
 /**
- * Health safety: cards whose point is protecting your HEALTH — extra effective health
- * capacity (Bulletproof Vest's soak, Five of Pentacles' +1 health), cancelling damage, and
- * damage healing.
+ * Health safety: cards whose point is protecting your HEALTH — extra health (Five of Pentacles'
+ * +1 health), cancelling damage, and damage healing. An asset's printed health to soak with is
+ * its stat, not its text: a search asks `hp` for it.
  */
 export const compoundTagHealthSafety = defineCompound({
   type: CompoundTagType.HealthSafety,
   tags: [
-    TagTypeSoak.SoakHealth,
     TagTypeBuffInvestigatorStats.BuffInvestigatorHealth,
     TagTypeCancel.CancelDamage,
     TagTypeIgnore.IgnoreDamage,
@@ -570,14 +568,13 @@ export const compoundTagHealthSafety = defineCompound({
 });
 
 /**
- * Sanity safety: cards whose point is protecting your SANITY — extra effective sanity
- * capacity (Elder Sign Amulet's soak, Directive's +3 sanity), cancelling horror, and horror
- * healing (Peter Sylvestre).
+ * Sanity safety: cards whose point is protecting your SANITY — extra sanity (Directive's +3
+ * sanity), cancelling horror, and horror healing (Peter Sylvestre). An asset's printed sanity to
+ * soak with is its stat, not its text: a search asks `sa` for it.
  */
 export const compoundTagSanitySafety = defineCompound({
   type: CompoundTagType.SanitySafety,
   tags: [
-    TagTypeSoak.SoakSanity,
     TagTypeBuffInvestigatorStats.BuffInvestigatorSanity,
     TagTypeCancel.CancelHorror,
     TagTypeIgnore.IgnoreHorror,

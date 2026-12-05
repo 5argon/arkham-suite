@@ -22,10 +22,8 @@ import {
   TagTypeLocationShroud,
   TagTypeLocationYour,
   TagTypeRecursion,
-  TagTypeSkillCommit,
   TagTypeSkillTestCondition,
   TagTypeSkillValue,
-  TagTypeSoak,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostLasting,
   TagTypeStatsModBoostPassive,
@@ -68,7 +66,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeCancel.CancelFailedTestEffects },
       { type: TagTypeSkillTestCondition.SkillTestConditionFail },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },
   {
@@ -145,7 +142,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower"],
     tags: [
       { type: TagTypeTimingSkill.TimingSkillSt6DetermineResult, timing: TimingQualifier.When },
-      { type: TagTypeSoak.SoakSanity, value: 3 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 },
       { type: TagTypeTimingWhen.TimingWhenWouldFailTest },
       { type: TagTypeLocationYour.LocationYourInvestigator },
@@ -175,7 +171,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["wild"],
     tags: [
       { type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After },
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
@@ -232,7 +227,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["agility", "agility"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
       { type: TagTypeSkillValue.SkillValueFailByOrLess, value: 2 },
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
@@ -251,7 +245,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
       { type: TagTypeStatsModBoostLasting.StatsModBoostLastingAny, value: 1 },
       { type: TagTypeDuration.DurationUntilEndRound },
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
     ],
   },
   {
@@ -266,7 +259,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
       { type: TagTypeTestRepeat.TestRepeatFailed },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 },
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
     ],
   },
   {
@@ -278,7 +270,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "intellect"],
     tags: [
       { type: TagTypeTimingSkill.TimingSkillSt7ApplyResults, timing: TimingQualifier.After },
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
       { type: TagTypeSkillValue.SkillValueFailByOrLess, value: 2 },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 },
@@ -294,7 +285,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeEnemyEngage.EnemyEngageTargetEngaged },
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeTimingAfter.TimingAfterFailSkillTest },
       { type: TagTypeSkillValue.SkillValueFailByOrLess, value: 2 },
       { type: TagTypeDamage.DamageRedirectOwnAttack },
@@ -324,7 +314,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower"],
     tags: [
-      { type: TagTypeSoak.SoakSanity, value: 4 },
       { type: TagTypeTimingWhen.TimingWhenDefeated },
       { type: TagTypeExile.ExileSelf },
     ],
@@ -337,7 +326,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat"],
     tags: [
-      { type: TagTypeSoak.SoakHealth, value: 4 },
       { type: TagTypeTimingWhen.TimingWhenDefeated },
       { type: TagTypeExile.ExileSelf },
     ],
@@ -416,7 +404,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionFail },
       { type: TagTypeRecursion.RecursionSelfToHand },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },
   {
@@ -430,7 +417,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingSkill.TimingSkillSt6DetermineResult, timing: TimingQualifier.When },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1 },
-      { type: TagTypeSoak.SoakSanity, value: 3 },
       { type: TagTypeTimingWhen.TimingWhenWouldFailTest },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
@@ -447,7 +433,6 @@ const taggedCards: TaggedCard[] = [
     icons: [],
     tags: [
       { type: TagTypeTimingSkill.TimingSkillSt6DetermineResult, timing: TimingQualifier.When },
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeTimingWhen.TimingWhenWouldFailTest },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 3 },

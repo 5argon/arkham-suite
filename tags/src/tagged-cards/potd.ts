@@ -29,10 +29,8 @@ import {
   TagTypeLocationYour,
   TagTypePlayArea,
   TagTypeRecursion,
-  TagTypeSkillCommit,
   TagTypeSkillTestCondition,
   TagTypeSkillValue,
-  TagTypeSoak,
   TagTypeStatsModAddStat,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModUseInstead,
@@ -58,8 +56,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect", "combat"],
     tags: [
-      { type: TagTypeSoak.SoakHealth, value: 3 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeTank.TankRedirectDamageHorror },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeTimingWhen.TimingWhenDefeated },
@@ -74,8 +70,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat", "wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeDream.DreamRemove, value: 1 },
@@ -212,7 +206,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect", "agility"],
     tags: [
-      { type: TagTypeSoak.SoakHealth, value: 2 },
       { type: TagTypeCostAction.CostActionSpendResource, value: 5, comparison: "max" },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeDream.DreamPlay },
@@ -228,8 +221,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["agility", "wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeDeckSearch.DeckSearchInvestigator, range: { type: "top", cards: 9 } },
       { type: TagTypeTraitSupport.TraitSupportItem },
@@ -416,7 +407,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: [],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", self: true },
       { type: TagTypeDream.DreamFlipAsset, value: 2 },
@@ -479,7 +469,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeDeckSearch.DeckSearchYou, range: { type: "top", cards: 9 } },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck", trait: "Dreamlands" },
       { type: TagTypeCostDiscount.CostDiscount, value: 1 },

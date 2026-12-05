@@ -39,7 +39,6 @@ import {
   TagTypeSkillTestCondition,
   TagTypeSlotAdditional,
   TagTypeSlotIgnore,
-  TagTypeSoak,
   TagTypeStatsModAddStat,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostPassive,
@@ -85,7 +84,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostFree.CostFreeDamageSelf },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeUsesSupport.UsesSupportCharge, supportType: "place", replenish: true },
-      { type: TagTypeSoak.SoakHealth, value: 3 },
     ],
   },
   {
@@ -121,7 +119,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
       { type: TagTypeTraitSupport.TraitSupportSpell },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -132,7 +129,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeUsesStarting.UsesStartingOffering, value: 3 },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses },
       { type: TagTypeCostFree.CostFreeSpendOffering },
@@ -150,7 +146,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower"],
     tags: [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
     ],
   },
   {
@@ -255,7 +250,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: [],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitNoIcons },
       { type: TagTypeCostOther.CostDamageSelf },
       { type: TagTypeTraitSupport.TraitSupportSpell },
       { type: TagTypeCostDiscount.CostDiscount, value: 3 },
@@ -272,7 +266,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeHeal.HealDamageInvestigator, value: 3 },
       { type: TagTypeHeal.HealDamageAlly, value: 3 },
       { type: TagTypeLocationYour.LocationYourInvestigator },
@@ -323,7 +316,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["wild", "wild", "wild", "wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeDamage.DamageToInvestigator, value: 1 },
@@ -374,7 +366,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "willpower"],
     tags: [
       { type: TagTypeChaosReveal.ChaosRevealTokenSymbol },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeChaosReveal.ChaosRevealTokenSkull },
       { type: TagTypeChaosReveal.ChaosRevealTokenCultist },
@@ -477,7 +468,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["wild", "wild", "wild", "wild", "wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
@@ -508,8 +498,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeGainResource.GainResourceYou, value: 1 },
-      { type: TagTypeSoak.SoakHealth, value: 3 },
-      { type: TagTypeSoak.SoakSanity, value: 3 },
     ],
   },
   {

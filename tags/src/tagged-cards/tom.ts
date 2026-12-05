@@ -31,7 +31,6 @@ import {
   TagTypeSkillTestCondition,
   TagTypeSkillValue,
   TagTypeSlotAdditional,
-  TagTypeSoak,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostLasting,
   TagTypeStatsModBoostPassive,
@@ -138,8 +137,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeTimingWhen.TimingWhenDefeated },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -170,7 +167,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckSearch.DeckSearchYou, range: { type: "top", cards: 6 } },
       { type: TagTypeTraitSupport.TraitSupportFirearm },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
     ],
   },
   {
@@ -229,7 +225,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeAttach.AttachAsset },
       { type: TagTypeTraitSupport.TraitSupportFirearm },
@@ -276,7 +271,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "intellect"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: 2, action: BasicAction.Investigate },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeHeal.HealHorrorYou, value: 1 },
@@ -412,7 +406,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDamage.DamagePlus, value: 1, attack: "any" },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
       { type: TagTypeDamage.DamagePlus, value: 2, attack: "any" },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },
   {
@@ -429,8 +422,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingWhen.TimingWhenTakeDamage },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 1 },
-      { type: TagTypeSoak.SoakHealth, value: 3 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
     ],
   },
   {
@@ -485,7 +476,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckSearch.DeckSearchYou, range: { type: "top", cards: 9 } },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
       { type: TagTypeTraitSupport.TraitSupportFirearm },
-      { type: TagTypeSoak.SoakHealth, value: 3 },
     ],
   },
   {

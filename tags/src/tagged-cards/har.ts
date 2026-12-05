@@ -26,11 +26,9 @@ import {
   TagTypeLocationYour,
   TagTypePlayArea,
   TagTypeRemote,
-  TagTypeSkillCommit,
   TagTypeSkillTestCondition,
   TagTypeSkillValue,
   TagTypeSlotAdditional,
-  TagTypeSoak,
   TagTypeStatsModAddStat,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostLasting,
@@ -102,7 +100,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower", "willpower"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeHandSize.HandSizeMaxIncrease, value: 1 },
       { type: TagTypeSlotAdditional.SlotAdditionalHand, restrictedToTrait: "Tome" },
     ],
@@ -144,7 +141,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["wild"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeUsesStarting.UsesStartingSecret, value: 5 },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeCostAction.CostActionSpendSecret },
@@ -178,7 +174,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["wild"],
     tags: [
       { type: TagTypeHandSize.HandSizeDependent, comparison: "min" },
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeUsesStarting.UsesStartingSecret, value: 5 },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeCostAction.CostActionSpendSecret },
@@ -211,7 +206,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect"],
     tags: [
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeHandSize.HandSizeMaxIncrease, value: 2 },
       { type: TagTypeTimingAfter.TimingAfterEntersPlay },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 2 },
@@ -225,8 +219,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect"],
     tags: [
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1 },
       { type: TagTypeTraitSupport.TraitSupportTome },
       { type: TagTypeTraitSupport.TraitSupportRelic },
@@ -256,7 +248,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "intellect"],
     tags: [
       { type: TagTypePlayArea.PlayAreaPlayFromHand, self: true },
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeGainResource.GainResourceYou, value: 2 },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
     ],
@@ -270,7 +261,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "intellect"],
     tags: [
       { type: TagTypeCostDiscount.CostDiscountSelf, value: "dynamic" },
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeHandSize.HandSizeDependent, comparison: "min" },
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 },
     ],
@@ -321,7 +311,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect", "agility"],
     tags: [
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeTimingAfter.TimingAfterEntersPlay },
       { type: TagTypePlayArea.PlayAreaToHand },
       { type: TagTypeTraitSupport.TraitSupportTome },
@@ -364,8 +353,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower", "intellect"],
     tags: [
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 3 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1 },
       { type: TagTypeTraitSupport.TraitSupportTome },
@@ -447,7 +434,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 2 },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },
   {

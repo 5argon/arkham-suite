@@ -468,11 +468,7 @@ import type {
 } from "./tags/rfg/index.js";
 
 import type {
-  TagSkillCommitDoubleIcon,
   TagSkillCommitGainIcon,
-  TagSkillCommitNoIcons,
-  TagSkillCommitTwoEffectiveIcons,
-  TagSkillCommitWildIcon,
 } from "./tags/skill-commit/index.js";
 
 import type {
@@ -504,11 +500,6 @@ import type {
   TagSlotIgnore,
   TagSlotShare,
 } from "./tags/slot/index.js";
-
-import type {
-  TagSoakHealth,
-  TagSoakSanity,
-} from "./tags/soak/index.js";
 
 import type {
   TagStatsModAddStat,
@@ -1064,11 +1055,7 @@ export type Tag =
   // Rfg tags
   | TagRfgSelf
   // Skill Commit tags
-  | TagSkillCommitDoubleIcon
   | TagSkillCommitGainIcon
-  | TagSkillCommitNoIcons
-  | TagSkillCommitTwoEffectiveIcons
-  | TagSkillCommitWildIcon
   // Skill Test Condition tags
   | TagSkillTestConditionFail
   | TagSkillTestConditionSuccessful
@@ -1093,9 +1080,6 @@ export type Tag =
   | TagSlotConvert
   | TagSlotIgnore
   | TagSlotShare
-  // Soak tags
-  | TagSoakHealth
-  | TagSoakSanity
   // Stats Mod tags
   | TagStatsModAddStat
   | TagStatsModBoostInTestAgility

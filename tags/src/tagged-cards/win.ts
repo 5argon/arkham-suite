@@ -25,10 +25,8 @@ import {
   TagTypePlayArea,
   TagTypeReady,
   TagTypeRecursion,
-  TagTypeSkillCommit,
   TagTypeSkillTestCondition,
   TagTypeSkillValue,
-  TagTypeSoak,
   TagTypeStatsModAddStat,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostPassive,
@@ -69,7 +67,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTestMisc.TestYouPerform },
       { type: TagTypeDeckMisc.DeckRestriction },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },
   {
@@ -163,8 +160,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeHeal.HealDamageAlly, value: 1 },
       { type: TagTypeHeal.HealHorrorSelf, value: 1 },
       { type: TagTypeTraitSupport.TraitSupportItem },
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 3 },
     ],
   },
   {
@@ -175,7 +170,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat"],
     tags: [
-      { type: TagTypeSoak.SoakHealth, value: 2 },
     ],
   },
   {
@@ -215,7 +209,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingSkill.TimingSkillSt6DetermineResult, timing: TimingQualifier.When },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 },
-      { type: TagTypeSkillCommit.SkillCommitWildIcon },
       { type: TagTypeSkillValue.SkillValueMarginAdjust, on: "success" },
     ],
   },
@@ -254,7 +247,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["agility", "agility"],
     tags: [
-      { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
       { type: TagTypeGainResource.GainResourceYou, value: 2 },
     ],
   },
@@ -406,7 +398,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 2 },
       { type: TagTypeSkillValue.SkillValueSucceedByOrMore, value: 2 },
-      { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
     ],
   },
   {
@@ -512,8 +503,6 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat", "agility", "wild"],
     tags: [
-      { type: TagTypeSoak.SoakHealth, value: 2 },
-      { type: TagTypeSoak.SoakSanity, value: 2 },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeTimingAfter.TimingAfterPlayCard, trait: "Tactic" },
       { type: TagTypeTimingAfter.TimingAfterPlayCard, trait: "Trick" },
@@ -527,8 +516,6 @@ const taggedCards: TaggedCard[] = [
       change: "This card's first bullet point now reads: \"That event gains: \"Fast. Play only during your turn.\"\"",
       text: "[reaction] When you play a [[Tactic]] or [[Trick]] event, exhaust Chuck Fergus: Choose two -\n- That event gains: \"Fast. Play only during your turn.\"\n- That event costs 2 fewer resources to play.\n- You get +2 skill value while performing a skill test during the resolution of that event.",
       tags: [
-        { type: TagTypeSoak.SoakHealth, value: 2 },
-        { type: TagTypeSoak.SoakSanity, value: 2 },
         { type: TagTypeCostReaction.CostReactionExhaustSelf },
         { type: TagTypeTimingAfter.TimingAfterPlayCard, trait: "Tactic" },
         { type: TagTypeTimingAfter.TimingAfterPlayCard, trait: "Trick" },

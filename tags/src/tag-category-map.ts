@@ -175,9 +175,6 @@ import {
   TagTypeSlotShare,
 } from "./tags/slot/index.js";
 import {
-  TagTypeSoak,
-} from "./tags/soak/index.js";
-import {
   TagTypeStatsModAddStat,
   TagTypeStatsModBoostInTest,
   TagTypeStatsModBoostLasting,
@@ -270,7 +267,6 @@ const enumsByCategory: Record<string, object[]> = {
   "skill-test-condition": [TagTypeSkillTestCondition],
   "skill-value": [TagTypeSkillValue, TagTypeSkillValueSource],
   "slot": [TagTypeSlotAdditional, TagTypeSlotConvert, TagTypeSlotIgnore, TagTypeSlotShare],
-  "soak": [TagTypeSoak],
   "stats-mod": [TagTypeStatsModAddStat, TagTypeStatsModBoostInTest, TagTypeStatsModBoostLasting, TagTypeStatsModBoostPassive, TagTypeStatsModPump, TagTypeStatsModSetBase, TagTypeStatsModUseInstead],
   "tank": [TagTypeTank],
   "test": [TagTypeTestInitiate, TagTypeTestMisc, TagTypeTestRepeat],
