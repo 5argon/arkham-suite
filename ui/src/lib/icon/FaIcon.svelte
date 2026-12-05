@@ -9,6 +9,7 @@ Render Font Awesome icons using webfont with Tailwind styling support.
 		[FaIconType.RightSingle]: 'fa-angle-right',
 		[FaIconType.RightDouble]: 'fa-angles-right',
 		[FaIconType.ArrowUp]: 'fa-arrow-up',
+		[FaIconType.Contents]: 'fa-list-ul',
 		[FaIconType.ArrowUpAdd]: 'fa-arrow-up',
 		[FaIconType.ArrowDown]: 'fa-arrow-down',
 		[FaIconType.ArrowDownAdd]: 'fa-arrow-down',

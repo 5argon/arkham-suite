@@ -29,6 +29,8 @@ export enum FaIconType {
 	RightSingle,
 	RightDouble,
 	ArrowUp,
+	/** A list of what is on the page, to jump to. */
+	Contents,
 	ArrowUpAdd,
 	ArrowDown,
 	ArrowDownAdd,
