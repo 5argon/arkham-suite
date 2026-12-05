@@ -725,7 +725,8 @@
   },
   "chaos-reveal-token-*": {
     "rulings": [
-      "A card keyed to ANY symbol token (\"a chaos token with a symbol\") carries the six scenario / fixed symbol tags but NOT chaos-reveal-token-bless/-curse — those two mark cards that care about Bless/Curse specifically and feed Bless Curse Bag (Butterfly Effect, Ethereal Form, Read the Signs, Spectral Razor 10102, Eldritch Whispers, Mask of Silenus, Augur of Elokoss, Scrape By trimmed 2026-09-26)."
+      "A card keyed to ANY symbol token (\"a chaos token with a symbol\") carries the six scenario / fixed symbol tags but NOT chaos-reveal-token-bless/-curse — those two mark cards that care about Bless/Curse specifically and feed Bless Curse Bag (Butterfly Effect, Ethereal Form, Read the Signs, Spectral Razor 10102, Eldritch Whispers, Mask of Silenus, Augur of Elokoss, Scrape By trimmed 2026-09-26).",
+      "It also carries chaos-reveal-token-symbol (2026-12-05): the words \"a symbol token\", \"a token with a symbol\", \"if a symbol was revealed\", with except for the one symbol it leaves out (Nkosi Mabati's non-[elder_sign]) and penalty when a symbol hurts (Mask of Silenus). [bless], [curse] and [frost] are symbol tokens, so a consumer counting what works with them adds this tag to Bless or Curse; the compounds themselves stay for cards that name the token. Not a non-symbol token (Absolution, Ocula Obscura), nor a list of named symbols (Defiance, The Black Cat)."
     ]
   },
   "skill-value-succeed-by-dynamic": {

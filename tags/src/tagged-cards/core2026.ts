@@ -1031,6 +1031,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["wild"],
     tags: [
+      { type: TagTypeChaosReveal.ChaosRevealTokenSymbol, penalty: true },
       { type: TagTypeUsesStarting.UsesStartingCharge, value: 3 },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.Before },
       { type: TagTypeCostReaction.CostReactionSpendCharge },
@@ -1068,6 +1069,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "intellect", "wild"],
     tags: [
+      { type: TagTypeChaosReveal.ChaosRevealTokenSymbol },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Investigate },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeClueAdditional.ClueAdditionalThisLocation, value: 1 },
@@ -1264,6 +1266,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["wild"],
     tags: [
+      { type: TagTypeChaosReveal.ChaosRevealTokenSymbol },
       { type: TagTypeTimingWhen.TimingWhenWouldFailTest },
       { type: TagTypeTimingSkill.TimingSkillSt6DetermineResult, timing: TimingQualifier.When },
       { type: TagTypeAuto.AutoSuccess },

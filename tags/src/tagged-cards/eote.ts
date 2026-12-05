@@ -1408,6 +1408,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower", "willpower"],
     tags: [
+      { type: TagTypeChaosReveal.ChaosRevealTokenSymbol, except: "elder-sign" },
       { type: TagTypeTimingAfter.TimingAfterEntersPlay },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeChaosReveal.ChaosRevealTokenCultist },

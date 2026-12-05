@@ -1135,6 +1135,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower"],
     tags: [
+      { type: TagTypeChaosReveal.ChaosRevealTokenSymbol },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.Before },
       { type: TagTypeTestMisc.TestYouPerform },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },

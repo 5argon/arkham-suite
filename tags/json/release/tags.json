@@ -628,6 +628,11 @@
    "group": "chaos",
    "description": "Has an effect keyed to a skull token being revealed, as a bonus or a penalty (e.g. Song of the Dead)."
   },
+  "chaos-reveal-token-symbol": {
+   "name": "Chaos/Reveal Token Symbol",
+   "group": "chaos",
+   "description": "Cares about any token with a symbol, which bless, curse and frost tokens are too (e.g. Eldritch Whispers)."
+  },
   "chaos-reveal-token-tablet": {
    "name": "Chaos/Reveal Token Tablet",
    "group": "chaos",
