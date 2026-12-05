@@ -1,6 +1,8 @@
 <!--
 @component
-Generic modal with dark overlay that can be closed with Escape or clicking the overlay.
+Generic modal with dark overlay that can be closed with Escape or clicking the overlay. Its frame holds
+the title, the close button and the footer; the content sits inset on the page's own background and
+pattern, so whatever is made for the page looks the same in it.
 -->
 <script lang="ts">
 	import { lockPageScroll } from '../utility/scroll-lock.js';
@@ -88,25 +90,32 @@ Generic modal with dark overlay that can be closed with Escape or clicking the o
 		tabindex="-1"
 	>
 		<div
-			class="bg-primary-100 dark:bg-primary-900 relative flex max-h-[90vh] w-full flex-col rounded-lg shadow-xl {maxWidthClass}"
+			class="bg-primary-100 dark:bg-primary-900 border-primary-300 dark:border-primary-700 relative flex max-h-[90vh] w-full flex-col rounded-lg border shadow-xl {maxWidthClass}"
 			transition:scale={{ duration: 200, start: 0.95 }}
 		>
-			<div class="absolute top-2 right-2 z-10">
+			<div class="flex items-center gap-3 py-1.5 pr-1.5 pl-4">
+				{#if title}
+					<h3
+						class="text-secondary-900 dark:text-secondary-100 min-w-0 flex-1 text-lg leading-snug font-semibold"
+					>
+						{title}
+					</h3>
+				{:else}
+					<div class="flex-1"></div>
+				{/if}
 				<Button label={m.button_close()} hideLabel onClick={onClose} icon={FaIconType.Clear} />
 			</div>
 
-			{#if title}
-				<h3 class="text-secondary-900 dark:text-secondary-100 px-6 pt-6 pb-2 text-xl">
-					{title}
-				</h3>
-			{/if}
-
-			<div class="flex-1 overflow-y-auto overscroll-contain px-6 pb-6 {title ? 'pt-2' : 'pt-6'}">
+			<div
+				class="page-bg bg-primary-100 dark:bg-primary-900 border-primary-300/70 dark:border-primary-950 mx-1.5 flex-1 overflow-y-auto overscroll-contain rounded-md border p-4 sm:p-5 {footer
+					? ''
+					: 'mb-1.5'}"
+			>
 				{@render children()}
 			</div>
 
 			{#if footer}
-				<div class="border-primary-300 dark:border-primary-700 mt-2 border-t px-6 py-4">
+				<div class="px-4 py-3">
 					{@render footer()}
 				</div>
 			{/if}
@@ -115,7 +124,16 @@ Generic modal with dark overlay that can be closed with Escape or clicking the o
 {/if}
 
 <style>
-	h3 {
-		font-family: 'Heading';
+	/* The page's background (Body), so the content reads as it does on the page. It scrolls with the
+	   content, as the page's does. */
+	.page-bg {
+		background-repeat: repeat;
+		background-attachment: local;
+	}
+	:global(.light) .page-bg {
+		background-image: url('/life-ui/subtle-light.webp');
+	}
+	:global(.dark) .page-bg {
+		background-image: url('/life-ui/subtle-dark.webp');
 	}
 </style>
