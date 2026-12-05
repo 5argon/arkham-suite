@@ -1479,7 +1479,7 @@ rule: ct == "c-economy"
 ## resourceGainCards (113)
 title: Resource Gaining Card Usage
 why: Cards that gain resources, for you or an investigator you choose: the part of Economy without discounts or plays at no cost. Not a refund of what the card spent (High Roller).
-rule: ct == "gain-resource-you{refund:!true}" | ct == "gain-resource-investigator"
+rule: ct == "c-gain-resource"
 01533 Dr. Milan Christopher
 01545 Burglary
 01557 Hot Streak
@@ -2191,7 +2191,7 @@ rule: ct == "uses-support-supply"
 
 ## thornsCards (15)
 title: Thorns Card Usage
-why: Cards that hurt the enemy that attacked: damage to the attacker (Guard Dog, Hunter's Armor) or an attack aimed at it (Counterpunch, Survival Knife). Not a gain from being hurt, which is Hurt Payoff.
+why: Cards that hurt the enemy that attacked: damage to the attacker (Guard Dog, Hunter's Armor) or an attack aimed at it (Counterpunch, Survival Knife). One that hits back because you were hurt is Hurt Payoff too (Guard Dog).
 rule: ct == "c-thorns"
 01521 Guard Dog
 02153 Hypnotic Gaze
@@ -2209,12 +2209,16 @@ rule: ct == "c-thorns"
 60158 Service Revolver
 60423 Hypnotic Gaze
 
-## hurtPayoffCards (14)
+## hurtPayoffCards (17)
 title: Hurt Payoff Card Usage
-why: Cards that pay you back for being hurt: something gained when you take damage or horror (Detective Sherman, Lesson Learned), or damage dealt when it is defeated (Brother Xavier). Not stopping or healing the hit ("I've had worse…", Bandages), and not hurting the attacker, which is Thorns.
+why: Cards that pay you back for being hurt: something gained when you take damage or horror (Detective Sherman, Lesson Learned), damage dealt when it is defeated (Brother Xavier), or hitting the attacker back, which is Thorns too (Guard Dog). Not stopping or healing the hit ("I've had worse…", Bandages).
+rule: (ct == "timing-when-defeated" & ct ?? ["damage-to-enemy-your-location", "damage-to-each-enemy", "damage-to-enemy-connecting-location", "damage-to-attacking-enemy", "damage-to-engaged-enemy"]) | (ct ?? ["timing-when-take-damage{penalty:}", "timing-when-take-horror{penalty:}"] & ct !?? ["cancel-damage", "cancel-horror", "ignore-damage", "ignore-horror", "c-heal-damage", "c-heal-horror"])
+01521 Guard Dog
 02106 Brother Xavier
 03315 Key of Ys
+04017 Survival Knife
 09021 Hunter's Armor
+09034 Guard Dog
 09041 Empirical Hypothesis
 09061 Honed Instinct
 10111 Sparrow Mask
@@ -2226,6 +2230,57 @@ why: Cards that pay you back for being hurt: something gained when you take dama
 60124 Lesson Learned
 60177 Detective Sherman
 60479 Jim Culver
+
+## extraActionCards (37)
+title: Extra Action Card Usage
+why: Cards that give you more actions: additional actions this turn (Leo De Luca, Ace in the Hole), or an action taken at once as if it were your turn (Quick Thinking, Grappling Hook).
+rule: ct == "c-extra-actions"
+01527 Police Badge
+01548 Leo De Luca
+01554 Leo De Luca
+01688 .41 Derringer
+02229 Quick Thinking
+02266 Ace in the Hole
+03265 Guidance
+04308 Borrowed Time
+05040 Ace of Rods
+05156 Swift Reflexes
+05280 Deny Existence
+06027 Stargazing
+06239 Haste
+07108 Riot Whistle
+07225 Eye of the Djinn
+08042 Archive of Conduits
+08053 The Red Clock
+08057 The Black Fan
+08058 The Red Clock
+08062 Close the Circle
+08098 Eon Chart
+08100 Eon Chart
+08109 Blur
+08111 Blur
+09053 Guidance
+09055 Press Pass
+09061 Honed Instinct
+09073 Dirty Fighting
+09091 Astral Mirror
+09104 End of the Road
+09109 At a Crossroads
+09110 Lifeline
+10129 Bide Your Time
+11049 Antikythera
+11065 Blood of Thoth
+11108 Captivating Performance
+60121 Galvanize
+
+## actionCountPayoffCards (4)
+title: Many Actions Payoff Card Usage
+why: Cards that get better for each action you took or spend on them: this turn (Pay Day, Calculated Risk), this round (Center Stage), or on the ability (Chicago Typewriter). What extra actions feed. Not Take the Initiative, which gets worse.
+rule: ct == "condition-actions{penalty:}"
+02304 Chicago Typewriter
+04233 Pay Day
+09070 Calculated Risk
+60357 Center Stage
 
 ## bigHandCards (17)
 title: Big Hand Card Usage
@@ -6697,7 +6752,7 @@ rule: t == "event" & text == "fast."
 60566 Lie in Wait
 60571 Field Dressing
 
-## fightEvents (46)
+## fightEvents (47)
 title: Fight Event Usage
 why: Events with a bold Fight.
 rule: t == "event" & text ?? ["<b>fight", "/fight"]
@@ -6717,6 +6772,7 @@ rule: t == "event" & text ?? ["<b>fight", "/fight"]
 08022 Gang Up
 08023 Sweeping Kick
 08029 Fang of Tyr'thrha
+10026 Hold Up
 10037 Flurry of Blows
 10049 "Throw the Book at Them!"
 10102 Spectral Razor
@@ -8062,7 +8118,7 @@ rule: ia = "02002" & ct == "c-succeed-by" & (ct == "action-bold-investigate" | c
 title: Resource Gaining Card Usage
 why: His regular front buys an extra action for 2 resources every turn and brings no money in, and his parallel front gambles resources to double them, a big-money build: cards that gain resources, for him or an investigator he chooses, counted on every deck of his. Not a refund of what the card spent (High Roller), nor a discount or a play at no cost (Economy).
 parallel ability: [fast] Spend up to 3 resources: Test a base skill value of 3 against a difficulty equal to the amount of resources just spent. If you succeed, gain twice the number of spent resources. Only [agility] and [wild] skill icons may be committed to this test. (Limit once per round.) / [elder_sign] effect: +1. Choose a level 2 or less card in your discard pile. Add the chosen card to your hand.
-rule: (ia = "01003" | ia = "90008") & (ct == "gain-resource-you{refund:!true}" | ct == "gain-resource-investigator")
+rule: (ia = "01003" | ia = "90008") & ct == "c-gain-resource"
 01545 Burglary
 01557 Hot Streak
 01588 Emergency Cache
@@ -10066,6 +10122,513 @@ rule: ia = "05002" & t == "event" & tr == "insight"
 60271 Unflappable
 60278 Psychoanalysis
 
+## successfulInvestigationPayoffUsage · 12004 Joe Diamond (7)
+title: Successful Investigation Payoff Card Usage
+why: His ability draws a card after he successfully investigates, at ST.6: cards that also trigger then (Dr. Milan Christopher, Scavenging), so one investigation sets off both.
+ability: [reaction] After you successfully investigate: Draw 1 card. (Limit once per round.) / [elder_sign] effect: +1. If you succeed, draw 1 card and gain 1 resource.
+rule: ia = "12004" & ct == "timing-after-successfully-investigate"
+01533 Dr. Milan Christopher
+08033 Archive of Conduits
+08086 Michael Leigh
+08104 Professor William Webb
+08106 Professor William Webb
+10041 Dr. Charles West III
+12030 Dorothy Simmons
+
+## tonyFightAssets · 06003 Tony Morgan (35)
+title: Fight Action Asset Usage
+why: His extra action can only engage or fight an enemy with bounties: assets with an [action] Fight to spend it on. Not a [fast] or reaction Fight (Garrote Wire, Service Revolver), which takes no action.
+ability: You may take an additional action during your turn, which can only be used to engage or fight an enemy with 1 or more bounties on it. / [elder_sign] effect: +2. Place 1 bounty on Bounty Contracts.
+rule: ia = "06003" & t == "asset" & text ?? ["<b>fight", "/fight"] & text == "[action]"
+01544 Switchblade
+01547 .41 Derringer
+01586 Knife
+01688 .41 Derringer
+02036 Kukri
+02152 Switchblade
+02304 Chicago Typewriter
+03110 Knuckleduster
+03309 Lupara
+04204 Ornate Bow
+04268 Colt Vest Pocket
+04276 Timeworn Brand
+05115 .45 Thompson
+05117 Tennessee Sour Mash
+05187 .45 Thompson
+05190 Tennessee Sour Mash
+06327 Sawed-Off Shotgun
+07025 .25 Automatic
+07305 .25 Automatic
+08088 Old Shotgun
+08127 Sled Dog
+09119 Hyperphysical Shotcaster
+10065 British Bull Dog
+10077 British Bull Dog
+11050 Luger P08
+11064 Gatling Gun
+11119 Mauser Tankgewehr M1918
+12045 M1903 Hammerless
+12086 Broken Bottle
+14040 Blade of the Sky-Sea
+53006 Colt Vest Pocket
+60306 Mauser C96
+60321 Mauser C96
+60331 Beretta M1918
+60363 Polished Cane
+
+## tonyFightEvents · 06003 Tony Morgan (29)
+title: Fight Action Event Usage
+why: His extra action can only engage or fight an enemy with bounties: Fight events played with an action. Not a Fast one (Counterpunch), which takes no action.
+ability: You may take an additional action during your turn, which can only be used to engage or fight an enemy with 1 or more bounties on it. / [elder_sign] effect: +2. Place 1 bounty on Bounty Contracts.
+rule: ia = "06003" & t == "event" & text ?? ["<b>fight", "/fight"] & text !== "fast."
+01551 Backstab
+02107 "I've got a plan!"
+02115 Flare
+03194 Cheap Shot
+04033 Improvised Weapon
+05037 Act of Desperation
+07153 Radiant Smite
+07193 Ríastrad
+08020 Toe to Toe
+08022 Gang Up
+08023 Sweeping Kick
+10026 Hold Up
+10049 "Throw the Book at Them!"
+11114 Blood of K'n-yan
+12055 Decisive Strike
+14042 Boarding Party
+53001 Blood Eclipse
+60111 Clean Them Out
+60114 "Get over here!"
+60116 Monster Slayer
+60117 One-Two Punch
+60217 Occult Invocation
+60261 Caustic Reaction
+60266 Insidious Truths
+60323 Cheap Shot
+60329 Backstab
+60367 A Sudden Fall
+60378 A Sudden Fall
+60564 Guerrilla Tactics
+
+## tonyEngageCards · 06003 Tony Morgan (2)
+title: Engage Action Card Usage
+why: His extra action can also engage: assets and events with an Engage that costs an action (Righteous Hunt). Not a Fast one.
+ability: You may take an additional action during your turn, which can only be used to engage or fight an enemy with 1 or more bounties on it. / [elder_sign] effect: +2. Place 1 bounty on Bounty Contracts.
+rule: ia = "06003" & text ?? ["<b>engage", "/engage"] & ((t == "asset" & text == "[action]") | (t == "event" & text !== "fast."))
+07109 Righteous Hunt
+60114 "Get over here!"
+
+## lukeFightEvents · 06004 Luke Robinson (13)
+title: Fight Event Usage
+why: Fight events, which he can aim at an enemy at a connecting location: he is engaged with each enemy there.
+ability: You begin the game with Gate Box in play. / You may play one event each turn as if you were at a connecting location and engaged with each enemy at that location. / [elder_sign] effect: +1. Place 1 charge on Gate Box.
+rule: ia = "06004" & t == "event" & text ?? ["<b>fight", "/fight"]
+02107 "I've got a plan!"
+03153 Storm of Spirits
+06201 Spectral Razor
+10049 "Throw the Book at Them!"
+10102 Spectral Razor
+52008 Storm of Spirits
+60217 Occult Invocation
+60225 "I've got a plan!"
+60261 Caustic Reaction
+60266 Insidious Truths
+60273 Caustic Reaction
+60462 Consume Life
+60483 Bend Blood
+
+## lukeEvadeEvents · 06004 Luke Robinson (11)
+title: Evade Event Usage
+why: Evade events, which he can aim at an enemy at a connecting location: he is engaged with each enemy there.
+ability: You begin the game with Gate Box in play. / You may play one event each turn as if you were at a connecting location and engaged with each enemy at that location. / [elder_sign] effect: +1. Place 1 charge on Gate Box.
+rule: ia = "06004" & t == "event" & text ?? ["<b>evade", "/evade"]
+01566 Blinding Light
+01569 Blinding Light
+02031 Bind Monster
+05113 Banish
+06164 Ethereal Form
+10050 Transmogrify
+10100 Ethereal Form
+12037 Through the Cracks
+12041 Through the Cracks
+60262 Unflappable
+60271 Unflappable
+
+## lukeInvestigateEvents · 06004 Luke Robinson (11)
+title: Investigate Event Usage
+why: Investigate events, which he can aim at a connecting location, its shroud and its clues.
+ability: You begin the game with Gate Box in play. / You may play one event each turn as if you were at a connecting location and engaged with each enemy at that location. / [elder_sign] effect: +1. Place 1 charge on Gate Box.
+rule: ia = "06004" & t == "event" & text ?? ["<b>investigate", "/investigate"]
+01685 Seeking Answers
+02023 Seeking Answers
+04024 Unearth the Ancients
+06117 Read the Signs
+08039 Unearth the Ancients
+09048 Map the Area
+10047 Testing Sprint
+10101 Read the Signs
+11040 Correlate All Its Contents
+12070 Augur of Elokoss
+60214 Burning the Midnight Oil
+
+## lukeClueEvents · 06004 Luke Robinson (11)
+title: Clue Discovering Event Usage
+why: Events that discover clues at your location (Working a Hunch, Drawn to the Flame), which he can take from a connecting location.
+ability: You begin the game with Gate Box in play. / You may play one event each turn as if you were at a connecting location and engaged with each enemy at that location. / [elder_sign] effect: +1. Place 1 charge on Gate Box.
+rule: ia = "06004" & t == "event" & ct == "clue-discover-your-location" & ct !?? ["ability-action", "ability-free", "ability-reaction", "ability-forced"]
+01537 Working a Hunch
+01564 Drawn to the Flame
+05275 Ghastly Revelation
+06198 Extensive Research
+07112 Stirring Up Trouble
+08129 Call for Backup
+09088 String of Curses
+10046 Control Variable
+11106 True Awakening
+12066 Will of the Cosmos
+60216 Extensive Research
+
+## lukeRangeEvents · 06004 Luke Robinson (7)
+title: Ranged Event Usage
+why: Events that already reach a connecting location (Shortcut, Spiritual Charm): played from one, they reach a location further. Not one that reaches any location anyway (Astral Travel).
+ability: You begin the game with Gate Box in play. / You may play one event each turn as if you were at a connecting location and engaged with each enemy at that location. / [elder_sign] effect: +1. Place 1 charge on Gate Box.
+rule: ia = "06004" & t == "event" & ct ?? ["location-connecting-enemy", "location-connecting-investigator", "clue-discover-connecting-location", "damage-to-enemy-connecting-location", "location-move-investigator-self", "action-bold-move"] & ct !?? ["remote-move", "remote-investigate", "remote-play-event"] & (ct !?? ["ability-action", "ability-free", "ability-reaction", "ability-forced"] | ct == "attach-location")
+03232 Shortcut
+07154 The Truth Beckons
+08084 On the Trail
+08129 Call for Backup
+12037 Through the Cracks
+12041 Through the Cracks
+60466 Spiritual Charm
+
+## lukeAttachEvents · 06004 Luke Robinson (5)
+title: Location Attachment Event Usage
+why: Events that attach to your location (Barricade, Shortcut (2)), which he can attach to a connecting location instead.
+ability: You begin the game with Gate Box in play. / You may play one event each turn as if you were at a connecting location and engaged with each enemy at that location. / [elder_sign] effect: +1. Place 1 charge on Gate Box.
+rule: ia = "06004" & t == "event" & ct == "attach-location"
+01538 Barricade
+03232 Shortcut
+06029 Open Gate
+09048 Map the Area
+11075 Spiritual Echo
+
+## covenantUsage · 07001 Sister Mary (2)
+title: Covenant Usage
+why: A deck holds only one Covenant: the ones either back can take, lit by the decks that ran each, so a valid one not yet played stands out.
+ability: During setup, add 2 [bless] tokens to the chaos bag. / [reaction] When the round ends: Add 1 [bless] token to the chaos bag. / [elder_sign] effect: +1. If you succeed, add 1 [bless] token to the chaos bag.
+rule: ia = "07001" & tr == "covenant"
+07110 Sacred Covenant
+07120 Paradoxical Covenant
+
+## covenantUsage · 10012 Kōhaku Narukami (5)
+title: Covenant Usage
+why: A deck holds only one Covenant: the ones either back can take, lit by the decks that ran each, so a valid one not yet played stands out.
+ability: [reaction] At the start of your turn: Either add 1 [bless] token or 1 [curse] token to the chaos bag, whichever there are fewer of <i>(in case of a tie, you choose)</i>, or remove 2 [bless] tokens and 2 [curse] tokens from the chaos bag to take an additional action this turn. / [elder_sign] effect: +2. Add 1 [bless] and 1 [curse] token to the chaos bag.
+rule: ia = "10012" & tr == "covenant"
+07110 Sacred Covenant
+07113 Blasphemous Covenant
+07116 False Covenant
+07120 Paradoxical Covenant
+07122 Ancient Covenant
+
+## covenantUsage · 04004 Father Mateo (3)
+title: Covenant Usage
+why: A deck holds only one Covenant: the ones either back can take, lit by the decks that ran each, so a valid one not yet played stands out.
+ability: [reaction] When an investigator reveals an [auto_fail] chaos token: Cancel that token and treat it as an [elder_sign] token, instead. (Limit once per game.) / [elder_sign] effect: You automatically succeed. After this test ends, either (choose one): / - Draw 1 card and gain 1 resource. / - If it is your turn, you may take an additional action this turn.
+parallel ability: [fast] During your turn: Seal a [bless] token on an investigator at your location with no [bless] token sealed on them. (Limit once per round.) / [reaction] When an investigator would reveal a chaos token: Resolve the [bless] token sealed on them instead. Release that token. / [elder_sign] effect: +1. Resolve Father Mateo's [fast] ability, ignoring its limit.
+rule: (ia = "04004" | ia = "90081") & tr == "covenant"
+07110 Sacred Covenant
+07120 Paradoxical Covenant
+07122 Ancient Covenant
+
+## covenantUsage · 02001 Zoey Samaras (3)
+title: Covenant Usage
+why: A deck holds only one Covenant: the ones either back can take, lit by the decks that ran each, so a valid one not yet played stands out.
+ability: [reaction] After you become engaged with an enemy: Gain 1 resource. / [elder_sign] effect: +1. If this skill test is successful during an attack, that attack deals +1 damage.
+parallel ability: [reaction] After you deal 1 or more damage to an enemy: Add 1 [bless] token to the chaos bag. (Limit once per phase.) / [fast] Before you reveal chaos tokens during an attack, remove 3 [bless] tokens from the chaos bag: This attack deals +1 damage. (Limit once per round.) / [elder_sign] effect: +1 for each [bless] token in the chaos bag.
+rule: (ia = "02001" | ia = "90059") & tr == "covenant"
+07110 Sacred Covenant
+07120 Paradoxical Covenant
+07122 Ancient Covenant
+
+## covenantUsage · 01005 Wendy Adams (5)
+title: Covenant Usage
+why: A deck holds only one Covenant: the ones either back can take, lit by the decks that ran each, so a valid one not yet played stands out.
+parallel ability: Add Tidal Memento to your deck. / [reaction] After you successfully evade a non-[[Elite]] enemy: Seal either 1 [bless] or [curse] token from the chaos bag, or any [bless] or [curse] tokens revealed from the chaos bag during this test, on that enemy. / [elder_sign] effect: +2. Search the chaos bag for up to 2 [bless] and/or [curse] tokens and reveal them, ignoring their effects.
+rule: (ia = "01005" | ia = "90037") & tr == "covenant"
+07110 Sacred Covenant
+07113 Blasphemous Covenant
+07116 False Covenant
+07120 Paradoxical Covenant
+07122 Ancient Covenant
+
+## covenantUsage · 02004 Jim Culver (3)
+title: Covenant Usage
+why: A deck holds only one Covenant: the ones either back can take, lit by the decks that ran each, so a valid one not yet played stands out.
+ability: Treat the modifier on [skull] tokens you reveal as "0." / Anytime you reveal a [elder_sign] token, you may choose to instead treat it as a [skull] token. / [elder_sign] effect: +1.
+parallel ability: [reaction] After you reveal 1 or more [skull] or [curse] tokens during a skill test you are performing: Replenish 1 charge on an asset you control. (Limit once per round.) / [elder_sign] effect: +2. You may treat this token as if it were a [skull] or [curse] token instead.
+rule: (ia = "02004" | ia = "90049") & tr == "covenant"
+07113 Blasphemous Covenant
+07116 False Covenant
+07120 Paradoxical Covenant
+
+## covenantUsage · 02002 Rex Murphy (3)
+title: Covenant Usage
+why: A deck holds only one Covenant: the ones either back can take, lit by the decks that ran each, so a valid one not yet played stands out.
+ability: [reaction] After you succeed at a skill test by 2 or more while investigating: Discover 1 clue at your location. / [elder_sign] effect: +2. You may instead choose to automatically fail this skill test to draw 3 cards.
+parallel ability: [reaction] When you would either place 1 of your clues on your location, or add 2 [curse] tokens to the chaos bag: Do the other instead. (This can still satisfy the cost of an ability.) / [elder_sign] effect: +2 for each [curse] token revealed during this test. Draw 1 card for each [curse] token revealed during this test.
+rule: (ia = "02002" | ia = "90078") & tr == "covenant"
+07113 Blasphemous Covenant
+07116 False Covenant
+07120 Paradoxical Covenant
+
+## patricePlayFromDiscard · 06005 Patrice Hathaway (20)
+title: Played from Discard Card Usage
+why: Her discard pile fills every upkeep: cards played, put into play or committed from it, themselves or another (Hope, Moonstone).
+ability: Your maximum hand size is reduced by 3. / During each upkeep phase, instead of drawing 1 card, discard all non-weakness cards in your hand and draw until you have 5 cards in hand. / [elder_sign] effect: +1. After this test ends, you may shuffle all but 1 card from your discard pile into your deck.
+rule: ia = "06005" & (ct ?? ["recursion-play-from-discard", "play-area-into-play-from-discard"] | ct == "commit-from-non-hand{source:discard}" | ct == "play-area-play-from-other-zone{zone:discard}")
+02270 A Chance Encounter
+03238 A Chance Encounter
+04033 Improvised Weapon
+04272 Winging It
+04312 Impromptu Barrier
+05196 The Council's Coffer
+05235 De Vermis Mysteriis
+06030 Miss Doyle
+06203 Moonstone
+06245 A Glimmer of Hope
+06332 Scavenging
+09103 Improvised Shield
+09116 Salvage
+10118 Persistence
+10128 Eldritch Tongue
+11085 Profane Idol
+11090 A Glimmer of Hope
+11092 Improvised Weapon
+11094 Gift of Nodens
+14060 Dream Quest
+
+## patriceSelfFromDiscard · 06005 Patrice Hathaway (11)
+title: Plays Itself from Discard Card Usage
+why: Cards that play or commit themselves from the discard pile (Improvised Weapon, Winging It, Persistence): discarded with her hand each upkeep, they are still there to use.
+ability: Your maximum hand size is reduced by 3. / During each upkeep phase, instead of drawing 1 card, discard all non-weakness cards in your hand and draw until you have 5 cards in hand. / [elder_sign] effect: +1. After this test ends, you may shuffle all but 1 card from your discard pile into your deck.
+rule: ia = "06005" & (ct == "play-area-play-from-other-zone{zone:discard,self:true}" | ct == "commit-from-non-hand{source:discard,self:true}")
+04033 Improvised Weapon
+04272 Winging It
+04312 Impromptu Barrier
+06203 Moonstone
+06245 A Glimmer of Hope
+09103 Improvised Shield
+10118 Persistence
+11085 Profane Idol
+11090 A Glimmer of Hope
+11092 Improvised Weapon
+14060 Dream Quest
+
+## patriceDiscardPayoff · 06005 Patrice Hathaway (6)
+title: Discard Payoff Card Usage
+why: She discards her hand every upkeep: cards rewarded after you discard from hand (Lawrence Carlisle, Moonstone), or used from hand by discarding them (Anchor Chain).
+ability: Your maximum hand size is reduced by 3. / During each upkeep phase, instead of drawing 1 card, discard all non-weakness cards in your hand and draw until you have 5 cards in hand. / [elder_sign] effect: +1. After this test ends, you may shuffle all but 1 card from your discard pile into your deck.
+rule: ia = "06005" & (ct == "timing-after-discard-from-hand" | ct == "action-activate-from-hand{discardInstead:true}")
+06203 Moonstone
+11081 Anchor Chain
+11082 Hand Hook
+11083 Lawrence Carlisle
+11084 Nautical Charts
+11089 Ample Supplies
+
+## patriceRecursion · 06005 Patrice Hathaway (31)
+title: Discard Pile Recursion Card Usage
+why: What she discards can come back: cards that return cards from the discard pile to hand, deck or play (Scrounge for Supplies, Resourceful).
+ability: Your maximum hand size is reduced by 3. / During each upkeep phase, instead of drawing 1 card, discard all non-weakness cards in your hand and draw until you have 5 cards in hand. / [elder_sign] effect: +1. After this test ends, you may shuffle all but 1 card from your discard pile into your deck.
+rule: ia = "06005" & ct ?? ["discard-pile-to-hand", "discard-pile-to-deck", "recursion-asset", "recursion-event"]
+01573 Scavenging
+02270 A Chance Encounter
+03039 Resourceful
+03196 Quantum Flux
+03238 A Chance Encounter
+03273 True Survivor
+04033 Improvised Weapon
+04272 Winging It
+04312 Impromptu Barrier
+06165 Scrounge for Supplies
+06245 A Glimmer of Hope
+06332 Scavenging
+07310 Shrine of the Moirai
+08102 Protecting the Anirniq
+08104 Professor William Webb
+08106 Professor William Webb
+09101 Grizzled
+09116 Salvage
+10091 Speak to the Dead
+10113 Pushed to the Limit
+10118 Persistence
+11090 A Glimmer of Hope
+11092 Improvised Weapon
+11094 Gift of Nodens
+12074 Hunter's Instinct
+12075 Jumpsuit
+14060 Dream Quest
+60419 Prescient
+60568 Do-or-Die
+60574 Hunter's Instinct
+60577 Respite
+
+## patriceHandDiscard · 06005 Patrice Hathaway (15)
+title: Hand Discarding Card Usage
+why: Her hand refills every upkeep, so cards that cost discarding from it are cheap for her (Cornered, Occult Invocation).
+ability: Your maximum hand size is reduced by 3. / During each upkeep phase, instead of drawing 1 card, discard all non-weakness cards in your hand and draw until you have 5 cards in hand. / [elder_sign] effect: +1. After this test ends, you may shuffle all but 1 card from your discard pile into your deck.
+rule: ia = "06005" & ct == "cost-discard-card"
+04160 Cornered
+04234 Sacrifice
+05037 Act of Desperation
+06328 Mind's Eye
+08076 Burn After Reading
+09080 Summoned Servitor
+09087 Explosive Ward
+09102 Idol of Xanatos
+11070 Sign of Xelotaph
+11081 Anchor Chain
+11082 Hand Hook
+11084 Nautical Charts
+11086 "Catch!"
+11087 Unconventional Method
+11094 Gift of Nodens
+
+## patriceSmallHand · 06005 Patrice Hathaway (4)
+title: Small Hand Card Usage
+why: Her hand is small and emptied every upkeep: cards better with few cards in hand (Last Chance, Madame Labranche).
+ability: Your maximum hand size is reduced by 3. / During each upkeep phase, instead of drawing 1 card, discard all non-weakness cards in your hand and draw until you have 5 cards in hand. / [elder_sign] effect: +1. After this test ends, you may shuffle all but 1 card from your discard pile into your deck.
+rule: ia = "06005" & ct == "c-small-hand"
+03198 Madame Labranche
+04036 Last Chance
+06284 Nothing Left to Lose
+11093 Last Chance
+
+## patriceWild · 06005 Patrice Hathaway (117)
+title: Wild Icon Card Usage
+why: Cards with a wild icon: her hand is discarded each upkeep anyway, so committing them to any test costs nothing.
+ability: Your maximum hand size is reduced by 3. / During each upkeep phase, instead of drawing 1 card, discard all non-weakness cards in your hand and draw until you have 5 cards in hand. / [elder_sign] effect: +1. After this test ends, you may shuffle all but 1 card from your discard pile into your deck.
+rule: ia = "06005" & wd >= 1
+01565 Ward of Protection
+01575 Rabbit's Foot
+01578 Cunning Distraction
+01585 Will to Survive
+01593 Unexpected Courage
+01594 Bulletproof Vest
+01595 Elder Sign Amulet
+01692 Eucatastrophe
+02115 Flare
+02190 Defiance
+02192 Rise to the Occasion
+02271 Stroke of Luck
+02310 The Red-Gloved Man
+03196 Quantum Flux
+03235 Torrent of Power
+03270 Ward of Protection
+03315 Key of Ys
+04036 Last Chance
+04198 Defiance
+04200 Live and Learn
+04313 Alter Fate
+05032 Deny Existence
+05034 Prophesy
+05196 The Council's Coffer
+05237 Fortune or Fate
+05281 Trial by Fire
+05283 Anna Kaslow
+06027 Stargazing
+06030 Miss Doyle
+06245 A Glimmer of Hope
+06284 Nothing Left to Lose
+06285 The Black Cat
+06330 Nightmare Bauble
+07030 Tides of Fate
+07032 Promise of Power
+07036 Beloved
+07037 Tempt Fate
+07160 Butterfly Effect
+07162 Manipulate Destiny
+07196 Unrelenting
+07197 Signum Crucis
+07273 Purifying Corruption
+07309 Jacob Morrison
+08066 Parallel Fates
+08076 Burn After Reading
+08077 Strength in Numbers
+08106 Professor William Webb
+08114 Precious Memento
+08115 Precious Memento
+08129 Call for Backup
+09090 Ghastly Possession
+09093 Moonlight Ritual
+09099 Pocket Multi Tool
+09101 Grizzled
+09110 Lifeline
+09119 Hyperphysical Shotcaster
+10095 Accursed
+10096 Mesmeric Influence
+10100 Ethereal Form
+10101 Read the Signs
+10102 Spectral Razor
+10115 Wrong Place, Right Time
+10118 Persistence
+10125 Providential
+10129 Bide Your Time
+10130 Well-Dressed
+10131 Dawn Star
+10133 Broken Diadem
+11071 Spectral Shield
+11073 Eye of Ghatanothoa
+11076 Transfiguration
+11077 Enraptured
+11090 A Glimmer of Hope
+11091 Good Weather
+11093 Last Chance
+11097 Confidence
+11100 Dreams of the Clay
+11103 Forbidden Sutra
+11108 Captivating Performance
+11116 Motivational Speech
+11121 Sacred Oath
+11122 Sacred Oath
+11123 Sacred Oath
+11124 Dimensional Vortex
+12067 Soul Link
+12068 Mask of Silenus
+12081 Timely Intervention
+12082 Scrape By
+12084 On the Brink
+12085 Meat Cleaver
+14067 Lash of Ulthar
+14071 Call of the Dreamlands
+50010 Rabbit's Foot
+51010 Rise to the Occasion
+54010 Trial by Fire
+60415 Parallel Fates
+60456 Offering Bowl
+60464 Infuse Life
+60467 Blood Curse
+60470 Ceremonial Robes
+60472 Blood Ward
+60473 Retribution
+60515 Grit Your Teeth
+60526 Unexpected Courage
+60562 Decoy Trap
+60563 Glassing
+60566 Lie in Wait
+60569 On the Brink
+60570 Extra Rations
+60572 Rough
+60574 Hunter's Instinct
+60576 Guerrilla Tactics
+60577 Respite
+60579 Levelheaded
+60580 Longbow
+60581 Makeshift Bomb
+60582 Timely Intervention
+
 ## mandyDeckSearch · 06002 Mandy Thompson (29)
 title: Deck Search Card Usage
 why: Her ability rewards searching your deck: cards that search it.
@@ -11019,7 +11582,7 @@ rule: ia = "11014" & ct == "deck-look-encounter"
 08066 Parallel Fates
 60415 Parallel Fates
 
-## nathanielFightEvents · 60101 Nathaniel Cho (17)
+## nathanielFightEvents · 60101 Nathaniel Cho (18)
 title: Fight Event Usage
 why: His ability answers events: events with a bold Fight.
 ability: [reaction] When you deal damage to an enemy by an event or a fight ability on an event: Deal 1 additional damage. (Limit once per phase.) / [elder_sign] effect: +1. If this skill test is successful during an attack, return an event from your discard pile to your hand.
@@ -11031,6 +11594,7 @@ rule: ia = "60101" & t == "event" & text ?? ["<b>fight", "/fight"]
 08022 Gang Up
 08023 Sweeping Kick
 08029 Fang of Tyr'thrha
+10026 Hold Up
 10037 Flurry of Blows
 53001 Blood Eclipse
 60111 Clean Them Out
@@ -11330,7 +11894,7 @@ rule: ia = "60501" & ct == "c-fail-forward"
 title: Extra Action Spell Event Usage
 why: With doom among her cards she gets an extra action, only to play a Spell card or activate a Spell [action] ability: the Spell events it can play, the ones without Fast, or activate once in play (Power Word's [action] Parley). Not a Fast Spell event with nothing to activate, which takes no action (Ward of Protection, Deny Existence). The interesting choices, beside the Spell assets.
 ability: While you have 1 or more doom among cards you control, you may take an additional action during your turn, which can only be used to play [[Spell]] cards or activate [[Spell]] [action] abilities. / [elder_sign] effect: +1. You may add 1 doom to or remove 1 doom from a card you control.
-rule: ia = "05006" & t == "event" & tr == "spell" & (ct == "ability-action" | ct !== "keyword-fast")
+rule: ia = "05006" & t == "event" & tr == "spell" & (text == "[action]" | text !== "fast.")
 01566 Blinding Light
 01569 Blinding Light
 02031 Bind Monster
@@ -11383,7 +11947,7 @@ rule: ia = "05006" & t == "event" & tr == "spell" & (ct == "ability-action" | ct
 title: Extra Action Spell Asset Usage
 why: With doom among her cards she gets an extra action, only to play a Spell card or activate a Spell [action] ability: Spell assets played with an action, or with an [action] ability to activate (Shrivelling, Scrying).
 ability: While you have 1 or more doom among cards you control, you may take an additional action during your turn, which can only be used to play [[Spell]] cards or activate [[Spell]] [action] abilities. / [elder_sign] effect: +1. You may add 1 doom to or remove 1 doom from a card you control.
-rule: ia = "05006" & t == "asset" & tr == "spell" & (ct == "ability-action" | ct !== "keyword-fast")
+rule: ia = "05006" & t == "asset" & tr == "spell" & (text == "[action]" | text !== "fast.")
 01560 Shrivelling
 01561 Scrying
 01689 Rite of Seeking

@@ -1,12 +1,14 @@
 <!--
 @component
 Big numbers with captions, in fixed rows. A group with a `heading` gets a centred title; a stat
-with a tally hovers to its per-difficulty breakdown. Groups whose values are all zero or empty are
-left out, and `empty` shows when nothing is left.
+with a tally hovers to its per-difficulty breakdown, and one with `decks` and no breakdown opens them
+in `modal`. Groups whose values are all zero or empty are left out, and `empty` shows when nothing is
+left.
 -->
 <script lang="ts" module>
 	import type { UsageShare } from '$lib/campaign/decks/card-views';
 	import type { Tally } from '$lib/campaign/utils/tally';
+	import type { DecksModalContent } from './decks-modal.svelte';
 
 	export interface Stat {
 		label: string;
@@ -19,6 +21,8 @@ left out, and `empty` shows when nothing is left.
 		of?: number | string;
 		/** A share of cards used, which can earn coverage stars beside its value. */
 		share?: UsageShare;
+		/** The decks its value counts, opened in `modal` when pressed. */
+		decks?: () => DecksModalContent;
 	}
 
 	export interface StatGroup {
@@ -35,6 +39,8 @@ left out, and `empty` shows when nothing is left.
 	import { difficultyBreakdown } from '$lib/campaign/utils/difficulty';
 	import { profileAwards } from '$lib/components/profile/_framework/profile-awards';
 	import CoverageStars from './CoverageStars.svelte';
+	import DecksButton from './DecksButton.svelte';
+	import type { DecksModalState } from './decks-modal.svelte';
 	import HoverTip from './HoverTip.svelte';
 	import { HoverTipState } from './hover-tip.svelte';
 	import SectionLabel from './SectionLabel.svelte';
@@ -45,7 +51,8 @@ left out, and `empty` shows when nothing is left.
 		rows,
 		logOnly = false,
 		fadeZero = false,
-		empty
+		empty,
+		modal
 	}: {
 		rows: (Stat[] | StatGroup)[];
 		logOnly?: boolean;
@@ -53,6 +60,8 @@ left out, and `empty` shows when nothing is left.
 		fadeZero?: boolean;
 		/** Shown when no group is left to display. */
 		empty?: string;
+		/** Where a stat with `decks` opens them; the widget renders its DecksModal. */
+		modal?: DecksModalState;
 	} = $props();
 
 	const valueOf = (s: Stat) => s.value ?? s.tally?.total ?? null;
@@ -77,6 +86,14 @@ left out, and `empty` shows when nothing is left.
 	const number = BIG_NUMBER.lg;
 	const tip = new HoverTipState();
 </script>
+
+{#snippet shown(s: Stat, value: number | string, klass: string)}
+	{#if modal && s.decks && typeof value === 'number' && value > 0}
+		<DecksButton label={s.label} {modal} content={s.decks} class={klass}>{value}</DecksButton>
+	{:else}
+		<span class={klass}>{value}</span>
+	{/if}
+{/snippet}
 
 {#snippet outOf(s: Stat)}
 	{#if s.of != null}<span class="text-primary-400 ml-1 text-base font-normal">/ {s.of}</span>{/if}
@@ -107,10 +124,11 @@ left out, and `empty` shows when nothing is left.
 								</div>
 							{:else}
 								<div class={number}>
-									<span
-										class={fadeZero && value === 0 ? COUNT_ZERO : award === 100 ? COUNT_ACCENT : ''}
-										>{value}</span
-									>{@render outOf(s)}
+									{@render shown(
+										s,
+										value,
+										fadeZero && value === 0 ? COUNT_ZERO : award === 100 ? COUNT_ACCENT : ''
+									)}{@render outOf(s)}
 								</div>
 							{/if}
 							<div class="text-primary-500 mt-1.5 text-sm">{s.label}</div>

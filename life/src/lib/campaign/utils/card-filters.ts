@@ -120,7 +120,8 @@ export const hasSanity = (min: number): CardFilter =>
 /** With an ability that is any of these actions. Its BuildQL looks for the bold word in the text, the
  *  way arkham-starter.com's searches do ("<b>Evade", "Fight/Evade"): close to the tags, which are read
  *  off the same words, but it also finds a weakness or a card that only names the action, and misses
- *  an action an upgrade adds (Summoned Servitor) or one without the bold word (Doppelgänger). */
+ *  an action an upgrade adds (Summoned Servitor) or one without the bold word (Doppelgänger, Hold Up,
+ *  Beguile). */
 export const hasAction = (...actions: TestingBasicAction[]): CardFilter =>
 	queried(
 		hasTag(...actions.map((action) => `action-bold-${action}`)),
@@ -136,6 +137,11 @@ export const isFast: CardFilter = queried(hasTag('keyword-fast'), 'text == "fast
 
 /** Without the Fast keyword, said the same way. */
 export const isNotFast: CardFilter = queried((c) => !isFast(c), 'text !== "fast."');
+
+/** With an [action] ability. Its BuildQL is the icon itself, which the tag is read off at the start of
+ *  an ability: it also finds a card that only names it ("without paying its [action] cost", Quickdraw
+ *  Holster), though none among the Fight and Engage assets or the Spells asked for. */
+export const hasActionAbility: CardFilter = queried(hasTag('ability-action'), 'text == "[action]"');
 
 export const isFastEvent = ofType(CardType.Event, isFast);
 
@@ -179,6 +185,110 @@ export const isAnyEvadePayoff = hasTag('timing-after-evade-enemy');
 /** Rewarded only after a successful evasion attempt, at ST.6 (Sticky Fingers, Belly of the Beast); an
  *  automatic evade is no successful one. */
 export const isSuccessfulEvadePayoff = hasTag('timing-after-successfully-evade-enemy');
+
+/** A Fight that costs an action, which an extra action only for fighting can be spent on: an asset's
+ *  [action] Fight. Not a [fast] or reaction Fight (Garrote Wire, Service Revolver, Obscure). */
+export const fightAssetForAction = allOf(
+	ofCardType(CardType.Asset),
+	hasAction(BasicAction.Fight),
+	hasActionAbility
+);
+
+/** The same for an event: a Fight event played with an action, not a Fast one (Counterpunch). */
+export const fightEventForAction = allOf(
+	ofCardType(CardType.Event),
+	hasAction(BasicAction.Fight),
+	isNotFast
+);
+
+/** With a bold Engage, said as the bold word the way `hasAction` is: it also finds a card that only
+ *  names it (Riot Whistle's "used to <b>engage</b>"). */
+const hasEngageAbility: CardFilter = queried(
+	hasTag('action-bold-engage'),
+	'text ?? ["<b>engage", "/engage"]'
+);
+
+/** An Engage that costs an action: an asset's [action] Engage, or an Engage event that isn't Fast
+ *  (Righteous Hunt). */
+export const engageForAction = allOf(
+	hasEngageAbility,
+	anyOf(
+		allOf(ofCardType(CardType.Asset), hasActionAbility),
+		allOf(ofCardType(CardType.Event), isNotFast)
+	)
+);
+
+/** Gets better for each action taken or spent on it (Pay Day, Center Stage, Chicago Typewriter); not
+ *  one that gets worse (Take the Initiative). */
+export const isActionCountPayoff = hasTagWhere('condition-actions', { penalty: '' });
+
+/** No ability of its own, nor of a card it brings into play: an event that does what it does when
+ *  played, not later through an ability once attached (Power Word's commands, Transmogrify's
+ *  reaction) or through its bonded card (Seal of the Elders' Servant of Brass). */
+const actsWhenPlayed = lacksTag('ability-action', 'ability-free', 'ability-reaction', 'ability-forced');
+
+/** An event that attaches to your location (Barricade, Shortcut (2), Doppelgänger). */
+export const attachesToLocationEvent = allOf(ofCardType(CardType.Event), hasTag('attach-location'));
+
+/** An event that discovers clues at your location when played (Working a Hunch, Drawn to the
+ *  Flame). */
+export const discoversClueEvent = allOf(
+	ofCardType(CardType.Event),
+	hasTag('clue-discover-your-location'),
+	actsWhenPlayed
+);
+
+/** An event that already reaches a connecting location when played: an enemy, an investigator or a
+ *  clue there, or moving to it ("Get over here!", Shortcut). Not one that reaches any location anyway
+ *  (Astral Travel). */
+export const reachesConnectingEvent = allOf(
+	ofCardType(CardType.Event),
+	hasTag(
+		'location-connecting-enemy',
+		'location-connecting-investigator',
+		'clue-discover-connecting-location',
+		'damage-to-enemy-connecting-location',
+		'location-move-investigator-self',
+		'action-bold-move'
+	),
+	lacksTag('remote-move', 'remote-investigate', 'remote-play-event'),
+	// Where an event attaches is decided when it is played, so one attached to a location keeps its
+	// abilities' reach from there (Shortcut (2)).
+	anyOf(actsWhenPlayed, hasTag('attach-location'))
+);
+
+/** Played, put into play or committed from the discard pile, itself (Hope, Moonstone) or another card
+ *  (Hallowed Mirror's Soothing Melody, Scroll of Secrets). */
+export const playsFromDiscard = anyOf(
+	hasTag('recursion-play-from-discard', 'play-area-into-play-from-discard'),
+	hasTagWhere('commit-from-non-hand', { source: 'discard' }),
+	hasTagWhere('play-area-play-from-other-zone', { zone: 'discard' })
+);
+
+/** Plays itself from the discard pile, or commits itself from it (Improvised Weapon, Winging It,
+ *  Persistence): no other card. */
+export const playsItselfFromDiscard = anyOf(
+	hasTagWhere('play-area-play-from-other-zone', { zone: 'discard', self: true }),
+	hasTagWhere('commit-from-non-hand', { source: 'discard', self: true })
+);
+
+/** Brings cards back out of the discard pile, to hand, deck or play (Scrounge for Supplies, Resourceful). */
+export const returnsFromDiscard = hasTag(
+	'discard-pile-to-hand',
+	'discard-pile-to-deck',
+	'recursion-asset',
+	'recursion-event'
+);
+
+/** Rewarded for discarding from hand: after you discard (Lawrence Carlisle, Moonstone), or using itself
+ *  from hand by discarding it (Anchor Chain). */
+export const isDiscardPayoff = anyOf(
+	hasTag('timing-after-discard-from-hand'),
+	hasTagWhere('action-activate-from-hand', { discardInstead: true })
+);
+
+/** Rewarded after a successful investigation, at ST.6 (Dr. Milan Christopher, Scavenging). */
+export const isSuccessfulInvestigationPayoff = hasTag('timing-after-successfully-investigate');
 
 /** Evades: a bold Evade, or taking an evade action without one (Grappling Hook, Discipline). */
 export const performsEvade = anyOf(
@@ -378,7 +488,7 @@ const spellForAction = (type: CardType): CardFilter =>
 	allOf(
 		ofCardType(type),
 		hasTrait('spell'),
-		anyOf(hasTag('ability-action'), lacksTag('keyword-fast'))
+		anyOf(hasActionAbility, isNotFast)
 	);
 
 /** A Spell event it can play or activate. Not a Fast one with nothing to activate (Ward of Protection). */
@@ -408,12 +518,9 @@ export const soaksFourOrMore = allOf(
  *  Ally asset). Not one that exiles itself on defeat (Leather Coat). */
 export const paysOffDefeat = allOf(hasTag('timing-when-defeated'), lacksTag('exile-self'));
 
-/** Gains resources, for you or an investigator you choose. Not a refund of what the card spent
- *  (High Roller), nor a discount or a play at no cost, which Economy has too. */
-export const gainsResources = anyOf(
-	hasTagWhere('gain-resource-you', { refund: { not: true } }),
-	hasTag('gain-resource-investigator')
-);
+/** Gains resources, for you or an investigator you choose (`c-gain-resource`). Not a refund of what the
+ *  card spent (High Roller), nor a discount or a play at no cost, which Economy has too. */
+export const gainsResources = hasTag('c-gain-resource');
 
 /** Makes a card cheaper: a discount, a play at no cost, or paying from a card's stored resources. Not a
  *  card playing only itself or its copy at no cost (Easy Mark, Tristan Botley). */
@@ -437,30 +544,29 @@ export const givesPassiveBoost = hasTagWhere(
 
 /** Pays you back for being hurt: damage dealt when it is defeated (Brother Xavier), or a trigger on taking
  *  damage or horror that doesn't stop or heal it, nor works against you (Detective Sherman, Lesson Learned),
- *  unlike "I've had worse…", Bandages or Enchanted Armor. Hurting the attacker back is `c-thorns` instead. */
-export const isHurtPayoff = allOf(
-	lacksTag('c-thorns'),
-	anyOf(
-		allOf(
-			hasTag('timing-when-defeated'),
-			hasTag(
-				'damage-to-enemy-your-location',
-				'damage-to-each-enemy',
-				'damage-to-enemy-connecting-location',
-				'damage-to-attacking-enemy',
-				'damage-to-engaged-enemy'
-			)
-		),
-		allOf(
-			hasTagWhere(['timing-when-take-damage', 'timing-when-take-horror'], { penalty: '' }),
-			lacksTag(
-				'cancel-damage',
-				'cancel-horror',
-				'ignore-damage',
-				'ignore-horror',
-				'c-heal-damage',
-				'c-heal-horror'
-			)
+ *  unlike "I've had worse…", Bandages or Enchanted Armor. Hitting the attacker back when hurt is `c-thorns`
+ *  too (Guard Dog, Survival Knife): leaving those out would leave out Hunter's Armor with Hexdrinker in a
+ *  search, which reads it with Armor of Thorns. */
+export const isHurtPayoff = anyOf(
+	allOf(
+		hasTag('timing-when-defeated'),
+		hasTag(
+			'damage-to-enemy-your-location',
+			'damage-to-each-enemy',
+			'damage-to-enemy-connecting-location',
+			'damage-to-attacking-enemy',
+			'damage-to-engaged-enemy'
+		)
+	),
+	allOf(
+		hasTagWhere(['timing-when-take-damage', 'timing-when-take-horror'], { penalty: '' }),
+		lacksTag(
+			'cancel-damage',
+			'cancel-horror',
+			'ignore-damage',
+			'ignore-horror',
+			'c-heal-damage',
+			'c-heal-horror'
 		)
 	)
 );

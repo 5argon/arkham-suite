@@ -54,6 +54,12 @@ export function choiceSets(investigator: CardCode, parallel: boolean): ChoiceSet
 	return [...sets.values()];
 }
 
+/** Whether a deck took this option of the choice. */
+export const tookOption =
+	(key: keyof DeckOptions, option: DeckOptions) =>
+	(deck: { options?: DeckOptions }): boolean =>
+		!!deck.options && optionKey(deck.options, key) === optionKey(option, key);
+
 /** Every option of a choice with the decks that took it, any recorded one it doesn't offer last. */
 export function choiceCounts({ key, options }: ChoiceSet, choices: DeckChoice[]): DeckChoice[] {
 	const counts = new Map<string, DeckChoice>(

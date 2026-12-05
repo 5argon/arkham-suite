@@ -45,6 +45,8 @@ export interface Crumb {
 	href: string;
 	/** Drawn with a shorter text in place of the label. */
 	icon?: LabelIcon;
+	/** An investigator's card code, drawn as its card strip before the label. */
+	card?: string;
 }
 
 /** A label with an icon for its first word: "[willpower] 4+". */
@@ -77,6 +79,8 @@ export interface NavGroup {
 		title: string;
 		/** The page is one of those to choose from. */
 		current: boolean;
+		/** The current page's investigator, drawn as its card strip before the label. */
+		card?: string;
 	};
 }
 
@@ -102,6 +106,7 @@ export function profileCrumbs(pathname: string, base: string, payload: ProfilePa
 			out.push({
 				label: investigatorsLabel(slug),
 				icon: stat ? statIcon(stat) : undefined,
+				card: resolveInvestigatorSlug(slug)?.code,
 				href: `${base}/investigators/${slug}`
 			});
 		}
@@ -213,7 +218,8 @@ export function investigatorsNav(base: string, investigator: string | null = nul
 			choose: {
 				label: investigator ? investigatorName(investigator) : m.investigators_choose(),
 				title: m.investigators_choose(),
-				current: investigator !== null
+				current: investigator !== null,
+				card: investigator ?? undefined
 			}
 		}
 	];

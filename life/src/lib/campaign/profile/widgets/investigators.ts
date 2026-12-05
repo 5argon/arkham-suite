@@ -736,6 +736,164 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
+	// Joe Diamond (Chapter 2): his ability draws a card after he successfully investigates
+	investigatorWidgets(
+		['12004'],
+		[
+			{
+				id: 'successfulInvestigationPayoffUsage',
+				slug: 'successful-investigation-payoff-card-usage',
+				label: m.framework_label_successful_investigation_payoff_cards,
+				why: 'His ability draws a card after he successfully investigates, at ST.6: cards that also trigger then (Dr. Milan Christopher, Scavenging), so one investigation sets off both.',
+				fullWidth: true
+			}
+		]
+	),
+	// Tony Morgan: his extra action can only engage or fight an enemy with bounties
+	investigatorWidgets(
+		['06003'],
+		[
+			{
+				id: 'tonyFightAssets',
+				slug: 'fight-action-asset-usage',
+				label: m.framework_label_fight_action_assets,
+				why: 'His extra action can only engage or fight an enemy with bounties: assets with an [action] Fight to spend it on. Not a [fast] or reaction Fight (Garrote Wire, Service Revolver), which takes no action.',
+				fullWidth: true
+			},
+			{
+				id: 'tonyFightEvents',
+				slug: 'fight-action-event-usage',
+				label: m.framework_label_fight_action_events,
+				why: 'His extra action can only engage or fight an enemy with bounties: Fight events played with an action. Not a Fast one (Counterpunch), which takes no action.',
+				fullWidth: true
+			},
+			{
+				id: 'tonyEngageCards',
+				slug: 'engage-action-card-usage',
+				label: m.framework_label_engage_action_cards,
+				why: 'His extra action can also engage: assets and events with an Engage that costs an action (Righteous Hunt). Not a Fast one.',
+				fullWidth: true
+			}
+		]
+	),
+	// Luke Robinson: one event each turn as if he were at a connecting location and engaged with each enemy
+	// there
+	investigatorWidgets(
+		['06004'],
+		[
+			{
+				id: 'lukeFightEvents',
+				slug: 'fight-event-usage',
+				label: m.framework_label_fight_events,
+				why: 'Fight events, which he can aim at an enemy at a connecting location: he is engaged with each enemy there.',
+				fullWidth: true
+			},
+			{
+				id: 'lukeEvadeEvents',
+				slug: 'evade-event-usage',
+				label: m.framework_label_evade_events,
+				why: 'Evade events, which he can aim at an enemy at a connecting location: he is engaged with each enemy there.',
+				fullWidth: true
+			},
+			{
+				id: 'lukeInvestigateEvents',
+				slug: 'investigate-event-usage',
+				label: m.framework_label_investigate_events,
+				why: 'Investigate events, which he can aim at a connecting location, its shroud and its clues.',
+				fullWidth: true
+			},
+			{
+				id: 'lukeClueEvents',
+				slug: 'clue-discovering-event-usage',
+				label: m.framework_label_clue_discovering_events,
+				why: 'Events that discover clues at your location (Working a Hunch, Drawn to the Flame), which he can take from a connecting location.',
+				fullWidth: true
+			},
+			{
+				id: 'lukeRangeEvents',
+				slug: 'ranged-event-usage',
+				label: m.framework_label_ranged_events,
+				why: 'Events that already reach a connecting location (Shortcut, Spiritual Charm): played from one, they reach a location further. Not one that reaches any location anyway (Astral Travel).',
+				fullWidth: true
+			},
+			{
+				id: 'lukeAttachEvents',
+				slug: 'location-attachment-event-usage',
+				label: m.framework_label_location_attachment_events,
+				why: 'Events that attach to your location (Barricade, Shortcut (2)), which he can attach to a connecting location instead.',
+				fullWidth: true
+			}
+		]
+	),
+	// Bless and curse investigators: Sister Mary, Kōhaku Narukami, Father Mateo, Jim Culver and Rex Murphy
+	// (parallel front), Zoey Samaras and Wendy Adams (parallel back)
+	investigatorWidgets(
+		['07001', '10012', '04004', '02001', '01005', '02004', '02002'],
+		[
+			{
+				id: 'covenantUsage',
+				slug: 'covenant-usage',
+				label: m.framework_label_covenant_cards,
+				why: 'A deck holds only one Covenant: the ones either back can take, lit by the decks that ran each, so a valid one not yet played stands out.',
+				fullWidth: true
+			}
+		]
+	),
+	// Patrice Hathaway: each upkeep she discards her hand and draws back to 5
+	investigatorWidgets(
+		['06005'],
+		[
+			{
+				id: 'patricePlayFromDiscard',
+				slug: 'played-from-discard-card-usage',
+				label: m.framework_label_played_from_discard_cards,
+				why: 'Her discard pile fills every upkeep: cards played, put into play or committed from it, themselves or another (Hope, Moonstone).',
+				fullWidth: true
+			},
+			{
+				id: 'patriceSelfFromDiscard',
+				slug: 'plays-itself-from-discard-card-usage',
+				label: m.framework_label_plays_itself_from_discard_cards,
+				why: 'Cards that play or commit themselves from the discard pile (Improvised Weapon, Winging It, Persistence): discarded with her hand each upkeep, they are still there to use.',
+				fullWidth: true
+			},
+			{
+				id: 'patriceDiscardPayoff',
+				slug: 'discard-payoff-card-usage',
+				label: m.framework_label_discard_payoff_cards,
+				why: 'She discards her hand every upkeep: cards rewarded after you discard from hand (Lawrence Carlisle, Moonstone), or used from hand by discarding them (Anchor Chain).',
+				fullWidth: true
+			},
+			{
+				id: 'patriceRecursion',
+				slug: 'discard-pile-recursion-card-usage',
+				label: m.framework_label_discard_recursion_cards,
+				why: 'What she discards can come back: cards that return cards from the discard pile to hand, deck or play (Scrounge for Supplies, Resourceful).',
+				fullWidth: true
+			},
+			{
+				id: 'patriceHandDiscard',
+				slug: 'hand-discarding-card-usage',
+				label: m.framework_label_hand_discard_cards,
+				why: 'Her hand refills every upkeep, so cards that cost discarding from it are cheap for her (Cornered, Occult Invocation).',
+				fullWidth: true
+			},
+			{
+				id: 'patriceSmallHand',
+				slug: 'small-hand-card-usage',
+				label: m.framework_label_small_hand_cards,
+				why: 'Her hand is small and emptied every upkeep: cards better with few cards in hand (Last Chance, Madame Labranche).',
+				fullWidth: true
+			},
+			{
+				id: 'patriceWild',
+				slug: 'wild-icon-card-usage',
+				label: m.framework_label_wild_icon_cards,
+				why: 'Cards with a wild icon: her hand is discarded each upkeep anyway, so committing them to any test costs nothing.',
+				fullWidth: true
+			}
+		]
+	),
 	// Mandy Thompson
 	investigatorWidgets(
 		['06002'],

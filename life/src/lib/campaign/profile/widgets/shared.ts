@@ -29,9 +29,13 @@ const WHY: Record<string, string> = {
 		'Cards that place, move or pool ammo for other assets (Extra Ammunition, Cleaning Kit).',
 	supplySupportCards: 'Cards that place, move or pool supplies for other assets (Venturer).',
 	thornsCards:
-		"Cards that hurt the enemy that attacked: damage to the attacker (Guard Dog, Hunter's Armor) or an attack aimed at it (Counterpunch, Survival Knife). Not a gain from being hurt, which is Hurt Payoff.",
+		"Cards that hurt the enemy that attacked: damage to the attacker (Guard Dog, Hunter's Armor) or an attack aimed at it (Counterpunch, Survival Knife). One that hits back because you were hurt is Hurt Payoff too (Guard Dog).",
 	hurtPayoffCards:
-		'Cards that pay you back for being hurt: something gained when you take damage or horror (Detective Sherman, Lesson Learned), or damage dealt when it is defeated (Brother Xavier). Not stopping or healing the hit ("I\'ve had worse…", Bandages), and not hurting the attacker, which is Thorns.',
+		'Cards that pay you back for being hurt: something gained when you take damage or horror (Detective Sherman, Lesson Learned), damage dealt when it is defeated (Brother Xavier), or hitting the attacker back, which is Thorns too (Guard Dog). Not stopping or healing the hit ("I\'ve had worse…", Bandages).',
+	extraActionCards:
+		'Cards that give you more actions: additional actions this turn (Leo De Luca, Ace in the Hole), or an action taken at once as if it were your turn (Quick Thinking, Grappling Hook).',
+	actionCountPayoffCards:
+		"Cards that get better for each action you took or spend on them: this turn (Pay Day, Calculated Risk), this round (Center Stage), or on the ability (Chicago Typewriter). What extra actions feed. Not Take the Initiative, which gets worse.",
 	bigHandCards:
 		"Cards that want a big hand: scaling with the cards in it, or raising your hand size (Harvey Walters's cards).",
 	handDiscardCards:
@@ -754,6 +758,24 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'hurtPayoffCards',
 		'hurt-payoff-card-usage',
 		m.framework_label_hurt_payoff_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'extraActionCards',
+		'extra-action-card-usage',
+		m.framework_label_extra_action_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'actionCountPayoffCards',
+		'many-actions-payoff-card-usage',
+		m.framework_label_action_count_payoff_cards,
 		'playerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',

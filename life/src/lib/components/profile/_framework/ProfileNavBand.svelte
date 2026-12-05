@@ -1,7 +1,7 @@
 <!-- @component The band at the top of every profile page: who the profile is (a play group with its members) and whose sub-profile, where this page sits, a switch between the profile and its sub-profiles, and the pages one step away. Tinted apart from the widgets below. The first row sticks under the title bar, solid from then on; once the pages one step away have scrolled behind it, it offers a way back up to them. -->
 <script lang="ts">
 	import { ArkhamIcon } from '@5argon/arkham-icon';
-	import { CardCircle, FaIcon, FaIconType, Modal } from '@5argon/arkham-life-ui';
+	import { CardCircle, CardStrip, FaIcon, FaIconType, Modal } from '@5argon/arkham-life-ui';
 	import { onMount, type Snippet } from 'svelte';
 	import { cardByCode } from '$lib/card-data';
 	import SubjectName from '$lib/components/SubjectName.svelte';
@@ -136,10 +136,12 @@
 			<li>
 				{#if i === crumbs.length - 1}
 					<span aria-current="page" class="px-1.5 py-0.5 font-semibold text-black dark:text-white"
-						>{@render linkLabel(crumb.label, crumb.icon)}</span
+						>{@render linkLabel(crumb.label, crumb.icon, crumb.card)}</span
 					>
 				{:else}
-					<a href={crumb.href} class={crumbLink}>{@render linkLabel(crumb.label, crumb.icon)}</a>
+					<a href={crumb.href} class={crumbLink}
+						>{@render linkLabel(crumb.label, crumb.icon, crumb.card)}</a
+					>
 				{/if}
 			</li>
 		{/each}
@@ -198,7 +200,7 @@
 							: 'text-black dark:text-white'} flex cursor-pointer items-center gap-1.5 self-start"
 					>
 						<FaIcon icon={FaIconType.Magnify} />
-						{group.choose.label}
+						{@render linkLabel(group.choose.label, undefined, group.choose.card)}
 					</button>
 				{:else if group.links.every((l) => l.campaignCode)}
 					<ul class="flex flex-wrap gap-2">
@@ -271,8 +273,13 @@
 	<ProfileChooser {profiles} {base} {switching} />
 {/if}
 
-{#snippet linkLabel(label: string, icon?: LabelIcon)}
-	{#if icon}
+{#snippet linkLabel(label: string, icon?: LabelIcon, code?: string)}
+	{@const strip = code ? cardByCode(code) : undefined}
+	{#if strip}
+		<span class="inline-flex items-center gap-1.5 align-top"
+			><span class="flex shrink-0"><CardStrip card={strip} /></span>{label}</span
+		>
+	{:else if icon}
 		<span class="inline-flex items-center gap-1 align-top leading-tight">
 			<span class="flex leading-none"><ArkhamIcon icon={icon.icon} /></span>
 			<span class="sr-only">{label}</span>

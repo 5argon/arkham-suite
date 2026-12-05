@@ -92,7 +92,8 @@ describe('card queries', () => {
 		// cards takes it with Hexdrinker.
 		expect(lacksTag('c-thorns').query).toBe('ct !== "c-thorns"');
 		expect(lacksTag('c-thorns').buildQl).toBeUndefined();
-		expect(filters.isHurtPayoff.buildQl).toBeUndefined();
+		// Hunter's Armor and Runic Axe are Relics only by an upgrade, which a query doesn't know.
+		expect(filters.typeWithTrait(CardType.Asset, 'relic').buildQl).toBeUndefined();
 		expect(hasTag('c-thorns').buildQl).toBe('ct == "c-thorns"');
 	});
 

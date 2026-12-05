@@ -31,6 +31,7 @@ import {
 	gainsResources,
 	givesPassiveBoost,
 	ofCardType,
+	isActionCountPayoff,
 	isHurtPayoff,
 	givesDiscount,
 	hasTrait,
@@ -716,6 +717,8 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	fortuneCards: cardUtilization(hasTrait('fortune')),
 	agendaDoomCards: cardScanUtilization(hasTag('c-agenda-doom')),
 	phaseCards: cardScanUtilization(hasTag('phase-skip', 'phase-repeat')),
+	extraActionCards: cardUtilization(hasTag('c-extra-actions')),
+	actionCountPayoffCards: cardScanUtilization(isActionCountPayoff),
 	treacheryHandlingCards: cardUtilization(hasTag('c-treachery-handling')),
 	parleyCards: cardUtilization(hasTag('c-parley')),
 	sealCards: cardUtilization(hasTag('c-seal')),
@@ -990,7 +993,9 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 			(c) => ({
 				career: careerOf(c.payload, c.investigator),
 				parallel: ownedParallel(c),
-				sets: c.investigator ? choiceSets(c.investigator, !!ownedParallel(c)) : []
+				sets: c.investigator ? choiceSets(c.investigator, !!ownedParallel(c)) : [],
+				name: c.investigator ? investigatorName(c.investigator) : '',
+				source: deckSource(c)
 			}),
 			(c) =>
 				c.investigator && !ownedParallel(c)
