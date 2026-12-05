@@ -121,29 +121,74 @@ export const hasSanity = (min: number): CardFilter =>
  *  way arkham-starter.com's searches do ("<b>Evade", "Fight/Evade"): close to the tags, which are read
  *  off the same words, but it also finds a weakness or a card that only names the action, and misses
  *  an action an upgrade adds (Summoned Servitor) or one without the bold word (Doppelgänger, Hold Up,
- *  Beguile). */
-export const hasAction = (...actions: TestingBasicAction[]): CardFilter =>
-	queried(
-		hasTag(...actions.map((action) => `action-bold-${action}`)),
-		`text ?? [${actions.flatMap((action) => [`"<b>${action}"`, `"/${action}"`]).join(', ')}]`
+ *  Beguile). In a query that asks the tags anyway it says the tag, which finds exactly its cards. */
+export const hasAction = (...actions: TestingBasicAction[]): CardFilter => {
+	const tags = hasTag(...actions.map((action) => `action-bold-${action}`));
+	return queried(
+		tags,
+		`text ?? [${actions.flatMap((action) => [`"<b>${action}"`, `"/${action}"`]).join(', ')}]`,
+		tags.query
 	);
+};
 
 /** A card of this type that also meets `pred`. */
 const ofType = (type: CardType, pred: CardFilter): CardFilter => allOf(ofCardType(type), pred);
 
 /** With the Fast keyword. Its BuildQL is the keyword's own word, which the tag is read off too: exact
- *  for events, while an asset that only gives fast ("That event gains fast.") is found as well. */
-export const isFast: CardFilter = queried(hasTag('keyword-fast'), 'text == "fast."');
+ *  for events, while an asset that only gives fast ("That event gains fast.") is found as well. In a query
+ *  that asks the tags anyway it says the tag. */
+export const isFast: CardFilter = queried(
+	hasTag('keyword-fast'),
+	'text == "fast."',
+	hasTag('keyword-fast').query
+);
 
 /** Without the Fast keyword, said the same way. */
-export const isNotFast: CardFilter = queried((c) => !isFast(c), 'text !== "fast."');
+export const isNotFast: CardFilter = queried(
+	(c) => !isFast(c),
+	'text !== "fast."',
+	lacksTag('keyword-fast').query
+);
 
 /** With an [action] ability. Its BuildQL is the icon itself, which the tag is read off at the start of
  *  an ability: it also finds a card that only names it ("without paying its [action] cost", Quickdraw
- *  Holster), though none among the Fight and Engage assets or the Spells asked for. */
-export const hasActionAbility: CardFilter = queried(hasTag('ability-action'), 'text == "[action]"');
+ *  Holster), though none among the Fight and Engage assets or the Spells asked for. In a query that asks
+ *  the tags anyway it says the tag. */
+export const hasActionAbility: CardFilter = queried(
+	hasTag('ability-action'),
+	'text == "[action]"',
+	hasTag('ability-action').query
+);
 
 export const isFastEvent = ofType(CardType.Event, isFast);
+
+/** An asset whose own ability makes a skill test: a Fight, Investigate or Evade on it, or a test it
+ *  initiates (Shrivelling, Rite of Seeking). A basic action taken through it is no test on it. */
+export const assetWithSkillTest = ofType(
+	CardType.Asset,
+	anyOf(
+		hasAction(BasicAction.Fight, BasicAction.Investigate, BasicAction.Evade),
+		hasTag(
+			'test-initiate-agility',
+			'test-initiate-combat',
+			'test-initiate-intellect',
+			'test-initiate-willpower'
+		)
+	)
+);
+
+/** Two or more icons that count for one skill, a wild counting for each: two of a skill, two wilds, or
+ *  a wild beside any other icon. */
+export const hasTwoEffectiveIcons: CardFilter = queried(
+	(c) =>
+		[c.skillWillpower, c.skillIntellect, c.skillCombat, c.skillAgility].some(
+			(icons) => (icons ?? 0) + (c.skillWild ?? 0) >= 2
+		),
+	'wp >= 2 | in >= 2 | cb >= 2 | ag >= 2 | wd >= 2 | (wd >= 1 & (wp >= 1 | in >= 1 | cb >= 1 | ag >= 1))'
+);
+
+/** An asset with an [action] ability. */
+export const assetWithActionAbility = ofType(CardType.Asset, hasActionAbility);
 
 /** An event with an ability that is this action. */
 export const eventWithAction = (action: TestingBasicAction): CardFilter =>
@@ -221,6 +266,13 @@ export const engageForAction = allOf(
 /** Gets better for each action taken or spent on it (Pay Day, Center Stage, Chicago Typewriter); not
  *  one that gets worse (Take the Initiative). */
 export const isActionCountPayoff = hasTagWhere('condition-actions', { penalty: '' });
+
+/** Gets better for each action performed this turn, round or phase (Pay Day, Center Stage), which more
+ *  actions than spent pay into (Grappling Hook); not for actions spent on it (Chicago Typewriter). */
+export const isActionsPerformedPayoff = hasTagWhere('condition-actions', {
+	penalty: '',
+	span: { not: 'ability' }
+});
 
 /** No ability of its own, nor of a card it brings into play: an event that does what it does when
  *  played, not later through an ability once attached (Power Word's commands, Transmogrify's
@@ -404,6 +456,10 @@ export const performsEvade = anyOf(
 	hasTagWhere('action-take-immediate', { action: 'evade' })
 );
 
+/** Leaves an enemy exhausted: evades it, with an evade action or automatically (Cheap Shot after its
+ *  attack, Stray Cat), or exhausts it (Bolas). */
+export const evadesOrExhaustsEnemy = anyOf(performsEvade, hasTag('auto-evade', 'enemy-exhaust'));
+
 /** Places 1 of your clues on your location, as an effect or a cost (Forewarned, Quick Study); not one
  *  from the token bank, nor several at once. */
 export const placesOwnClue = anyOf(
@@ -469,6 +525,41 @@ export const isInvestigationSucceedBy = allOf(
 	hasTag('c-succeed-by'),
 	anyOf(hasTag('action-bold-investigate'), notOnOtherTest),
 	anyOf(isNotSkill, hasIntellectIcon, hasWildIcon)
+);
+
+/** Its succeed by is on a test other than an evasion: a Fight, Investigate or Parley ability, a success
+ *  that only counts while attacking, an investigation trigger, a skill added only to an attack or an
+ *  investigation (Double Team), damage, or a test of its own. */
+const notOnNonEvadeTest = allOf(
+	lacksTag(
+		'action-bold-fight',
+		'action-bold-investigate',
+		'action-bold-parley',
+		'skill-test-condition-successful-during-an-attack',
+		'timing-after-successfully-investigate',
+		'damage-plus',
+		'test-initiate-agility',
+		'test-initiate-combat',
+		'test-initiate-intellect',
+		'test-initiate-willpower'
+	),
+	lacksTagWhere('stats-mod-add-stat', { action: 'fight' }, { action: 'investigate' })
+);
+const hasAgilityIcon: CardFilter = queried((c) => (c.skillAgility ?? 0) > 0, 'ag >= 1');
+/** Succeed By that an evasion attempt can use: on an evade of its own, or a general one. A skill needs an
+ *  [agility] or wild icon to go on one (not Deduction, nor Scavenging's investigation). */
+export const isEvasionSucceedBy = allOf(
+	hasTag('c-succeed-by'),
+	anyOf(
+		hasTag(
+			'action-bold-evade',
+			'skill-test-condition-successful-during-an-evade',
+			'timing-after-evade-enemy',
+			'timing-after-successfully-evade-enemy'
+		),
+		notOnNonEvadeTest
+	),
+	anyOf(isNotSkill, hasAgilityIcon, hasWildIcon)
 );
 
 /** The symbol tokens a card can seal away from the bag. */

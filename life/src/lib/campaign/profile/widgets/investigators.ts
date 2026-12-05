@@ -359,6 +359,20 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 		['01003'],
 		[
 			{
+				id: 'skidsActionPayoff',
+				slug: 'many-actions-payoff-card-usage',
+				label: m.framework_label_action_count_payoff_cards,
+				why: 'His regular front buys an extra action every turn: cards that get better for each action taken this turn or round, or spent on them (Pay Day, Chicago Typewriter).',
+				fullWidth: true
+			},
+			{
+				id: 'skidsExtraActions',
+				slug: 'extra-action-card-usage',
+				label: m.framework_label_extra_action_cards,
+				why: 'His regular front buys one more action a turn, and cards that give more stack on it, for the Many Actions Payoff cards to count: cards that give an additional action.',
+				fullWidth: true
+			},
+			{
 				id: 'skidsResourceGain',
 				slug: 'resource-gaining-card-usage',
 				label: m.framework_label_resource_gain_cards,
@@ -1153,6 +1167,13 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				slug: 'level-1-2-non-ally-card-usage',
 				label: m.framework_label_charlie_level_1_2,
 				fullWidth: true
+			},
+			{
+				id: 'charlieTwoIconAllies',
+				slug: 'two-icon-ally-usage',
+				label: m.framework_label_two_icon_allies,
+				why: 'Exhausting an Ally during a test gives +1, and +1 more for each of its icons that match the test: Ally assets with two or more icons for one skill, a wild counting for any.',
+				fullWidth: true
 			}
 		]
 	),
@@ -1187,6 +1208,40 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				slug: 'evade-consequence-card-usage',
 				label: m.framework_label_evade_consequence_cards,
 				why: 'Cards that automatically evade an enemy as another test\'s result, in ST.7 (Cheap Shot or Polished Cane after an attack, Breaking and Entering after an investigation, Stunning Blow), so a Fight or an investigation evades too. They set off "after you evade" (Rita\'s ability, Covert Ops, Pickpocketing), not "after you successfully evade" (Sticky Fingers).',
+				fullWidth: true
+			}
+		]
+	),
+	// Kymani Jones: an exhausted enemy they evade by its remaining health is discarded
+	investigatorWidgets(
+		['09008'],
+		[
+			{
+				id: 'kymaniEvasion',
+				slug: 'evasion-card-usage',
+				label: m.framework_label_evasion_cards,
+				why: 'Their ability discards an exhausted enemy they evade, so an enemy left exhausted takes one evade instead of two: cards that evade, automatically too, with or without a test (Cheap Shot after an attack, Breaking and Entering after an investigation, Stray Cat), or exhaust an enemy.',
+				fullWidth: true
+			},
+			{
+				id: 'kymaniSucceedBy',
+				slug: 'evasion-succeed-by-card-usage',
+				label: m.framework_label_evasion_succeed_by_cards,
+				why: "Their ability needs an evade to succeed by the enemy's remaining health, so a big evade can pay twice: Succeed By cards an evasion attempt can use, on an evade or general. Not ones only on a Fight, Investigate or Parley, nor skills without an agility or wild icon.",
+				fullWidth: true
+			},
+			{
+				id: 'kymaniActionPayoff',
+				slug: 'many-actions-payoff-card-usage',
+				label: m.framework_label_action_count_payoff_cards,
+				why: 'Grappling Hook takes up to 3 actions for the 2 it costs: cards that get better for each action performed this turn or round (Pay Day, Center Stage). Not one that counts actions spent on it (Chicago Typewriter).',
+				fullWidth: true
+			},
+			{
+				id: 'kymaniExtraActions',
+				slug: 'extra-action-card-usage',
+				label: m.framework_label_extra_action_cards,
+				why: 'More actions for Grappling Hook to turn into more, and for the Many Actions Payoff cards to count: cards that give an additional action.',
 				fullWidth: true
 			}
 		]
@@ -1226,6 +1281,20 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				slug: 'cost-3-or-more-asset-usage',
 				label: m.framework_label_cost_three_assets,
 				why: 'Assets costing 3 or more, which her ability pays for.',
+				fullWidth: true
+			},
+			{
+				id: 'aminaSkillTestAssets',
+				slug: 'skill-test-asset-usage',
+				label: m.framework_label_skill_test_assets,
+				why: 'Her assets come into play with doom, and Word of Weal adds her [willpower] to a skill test on an asset with doom: assets whose own ability makes a test (Shrivelling, Rite of Seeking). A basic action taken through an asset is no test on it.',
+				fullWidth: true
+			},
+			{
+				id: 'aminaActionAssets',
+				slug: 'action-ability-asset-usage',
+				label: m.framework_label_action_ability_assets,
+				why: 'Word of Woe places 1 doom on an asset to resolve its [action] ability without the action: assets with an [action] ability.',
 				fullWidth: true
 			}
 		]

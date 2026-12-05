@@ -2,24 +2,35 @@
  *  Only a filter a query says exactly gets one. A tag says itself with `card_tag` (`ct`), which only
  *  arkham-starter.com's tag search knows, so a query with it goes there and the rest to arkham.build. A
  *  filter on a tag read off the very words a text search looks for (the bold actions, Fast) says the
- *  text instead, for arkham.build. */
+ *  text instead, for arkham.build, unless the query it joins asks the tags anyway: then it says the tag,
+ *  which finds exactly its cards. */
 import type { Card } from '@5argon/arkham-kohaku';
+import { asksCardTags } from '@5argon/arkham-life-ui/buildql';
 import { saysExactly, tabooIsCounted } from './card-forms';
 
 export type CardFilter = ((c: Card) => boolean) & {
 	/** The filter in BuildQL, said exactly or not, to join into a bigger query. */
 	readonly query?: string;
+	/** The same filter said with the tags, where `query` says it with text for arkham.build: what a query
+	 *  that asks the tags anyway takes instead. */
+	readonly tagQuery?: string;
 	/** The same filter in BuildQL, when it says it exactly. */
 	readonly buildQl?: string;
 };
 
-/** The filter, saying itself as `query`, and as `buildQl` when that finds the cards it takes. */
-export function queried(filter: (c: Card) => boolean, query: string): CardFilter {
+/** The filter, saying itself as `query`, and as `buildQl` when that finds the cards it takes. A filter
+ *  said with text can give `tagQuery`, how it says itself among tags. */
+export function queried(
+	filter: (c: Card) => boolean,
+	query: string,
+	tagQuery?: string
+): CardFilter {
 	const queriedFilter = (c: Card) => filter(c);
 	// One answer with the taboo forms counted, one without.
 	const exact = new Map<boolean, boolean>();
 	return Object.defineProperties(queriedFilter, {
 		query: { value: query },
+		tagQuery: { value: tagQuery },
 		buildQl: {
 			get: () => {
 				const taboo = tabooIsCounted();
@@ -60,19 +71,32 @@ export function searchQueryOf({ scope, query }: { scope: string | null; query: s
 	return query ? `${scope} & ${joinable(query)}` : scope;
 }
 
+/** A filter's query among tags: its tag form, when it has one. */
+const tagged = (f: CardFilter): string | undefined => f.tagQuery ?? f.query;
+
+/** The joined query, or the same joined from the tag forms once it asks the tags anyway; and the tag
+ *  form, for a bigger query to take. */
+function joined(plain: string, tags: string): [string, string?] {
+	return asksCardTags(plain) ? [tags] : [plain, tags === plain ? undefined : tags];
+}
+
 /** Every one of the filters. Says itself when each of them does. */
 export function allOf(...filters: CardFilter[]): CardFilter {
 	const all = (c: Card) => filters.every((f) => f(c));
-	const query = allQueries(...filters.map((f) => f.query));
-	return query === undefined ? all : queried(all, query);
+	const plain = allQueries(...filters.map((f) => f.query));
+	if (plain === undefined) return all;
+	return queried(all, ...joined(plain, allQueries(...filters.map(tagged))!));
 }
 
 /** Any of the filters. Says itself when each of them does. */
 export function anyOf(...filters: CardFilter[]): CardFilter {
 	const any = (c: Card) => filters.some((f) => f(c));
-	const queries = filters.map((f) => f.query);
-	if (queries.some((q) => q === undefined)) return any;
-	return queried(any, (queries as string[]).map((q) => joinable(q, '|')).join(' | '));
+	if (filters.some((f) => f.query === undefined)) return any;
+	const either = (queries: string[]) => queries.map((q) => joinable(q, '|')).join(' | ');
+	return queried(
+		any,
+		...joined(either(filters.map((f) => f.query!)), either(filters.map((f) => tagged(f)!)))
+	);
 }
 
 /** A string value, quoted for BuildQL. */

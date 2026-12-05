@@ -8128,6 +8128,45 @@ rule: ia = "02002" & ct == "c-succeed-by" & (ct == "action-bold-investigate" | c
 60360 Extravagant Ring
 60411 Crystal Pendulum
 
+## skidsActionPayoff · 01003 "Skids" O'Toole (4)
+title: Many Actions Payoff Card Usage
+why: His regular front buys an extra action every turn: cards that get better for each action taken this turn or round, or spent on them (Pay Day, Chicago Typewriter).
+parallel ability: [fast] Spend up to 3 resources: Test a base skill value of 3 against a difficulty equal to the amount of resources just spent. If you succeed, gain twice the number of spent resources. Only [agility] and [wild] skill icons may be committed to this test. (Limit once per round.) / [elder_sign] effect: +1. Choose a level 2 or less card in your discard pile. Add the chosen card to your hand.
+rule: ia = "01003" & ct == "condition-actions{penalty:}"
+02304 Chicago Typewriter
+04233 Pay Day
+09070 Calculated Risk
+60357 Center Stage
+
+## skidsExtraActions · 01003 "Skids" O'Toole (23)
+title: Extra Action Card Usage
+why: His regular front buys one more action a turn, and cards that give more stack on it, for the Many Actions Payoff cards to count: cards that give an additional action.
+parallel ability: [fast] Spend up to 3 resources: Test a base skill value of 3 against a difficulty equal to the amount of resources just spent. If you succeed, gain twice the number of spent resources. Only [agility] and [wild] skill icons may be committed to this test. (Limit once per round.) / [elder_sign] effect: +1. Choose a level 2 or less card in your discard pile. Add the chosen card to your hand.
+rule: ia = "01003" & ct == "c-extra-actions"
+01527 Police Badge
+01548 Leo De Luca
+01554 Leo De Luca
+01688 .41 Derringer
+02229 Quick Thinking
+02266 Ace in the Hole
+04308 Borrowed Time
+05040 Ace of Rods
+05156 Swift Reflexes
+06239 Haste
+07108 Riot Whistle
+07225 Eye of the Djinn
+08053 The Red Clock
+08057 The Black Fan
+08058 The Red Clock
+08098 Eon Chart
+08100 Eon Chart
+08109 Blur
+08111 Blur
+09061 Honed Instinct
+09073 Dirty Fighting
+10129 Bide Your Time
+60121 Galvanize
+
 ## skidsResourceGain · 01003 "Skids" O'Toole (65)
 title: Resource Gaining Card Usage
 why: His regular front buys an extra action for 2 resources every turn and brings no money in, and his parallel front gambles resources to double them, a big-money build: cards that gain resources, for him or an investigator he chooses, counted on every deck of his. Not a refund of what the card spent (High Roller), nor a discount or a play at no cost (Economy).
@@ -11454,11 +11493,33 @@ rule: ia = "10004" & t == "asset" & tr == "tool"
 12088 Hand-Crank Flashlight
 60272 Typewriter
 
+## charlieTwoIconAllies · 09018 Charlie Kane (16)
+title: Two-Icon Ally Usage
+why: Exhausting an Ally during a test gives +1, and +1 more for each of its icons that match the test: Ally assets with two or more icons for one skill, a wild counting for any.
+ability: You have 3 additional ally slots. / [fast] During a skill test you are performing, exhaust an [[Ally]] asset you control: For this test, you get +1 skill value, plus an additional +1 for each skill icon that [[Ally]] asset has that matches this test's type. / [elder_sign] effect: +3. Ready an [[Ally]] asset at your location.
+rule: ia = "09018" & t == "asset" & tr == "ally" & (wp >= 2 | in >= 2 | cb >= 2 | ag >= 2 | wd >= 2 | (wd >= 1 & (wp >= 1 | in >= 1 | cb >= 1 | ag >= 1)))
+04196 Lola Santiago
+05279 Dayana Esperence
+06285 The Black Cat
+07262 Nephthys
+08086 Michael Leigh
+08091 Nkosi Mabati
+08106 Professor William Webb
+09038 Girish Kadakia
+10097 Olive McBride
+11027 Alice Luxley
+11062 Robert Castaigne
+12027 Bodyguard
+60128 Grete Wagner
+60177 Detective Sherman
+60332 Chuck Fergus
+60479 Jim Culver
+
 ## evadeActionUsage · 04003 Finn Edwards (28)
 title: Evade Action Card Usage
 why: They evade a lot: Finn's and Trish's extra action is only for evading, and Rita's ability answers any evade. Cards with a bold Evade, or that take an evade action without one (Grappling Hook, Discipline).
 ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +1 for each exhausted enemy in play. If you succeed by 2 or more, you may discover 1 clue at your location.
-rule: ia = "04003" & (text ?? ["<b>evade", "/evade"] | ct == "action-take-immediate{action:evade}")
+rule: ia = "04003" & (ct == "action-bold-evade" | ct == "action-take-immediate{action:evade}")
 01578 Cunning Distraction
 02034 Bait and Switch
 03028 Stealth
@@ -11492,7 +11553,7 @@ rule: ia = "04003" & (text ?? ["<b>evade", "/evade"] | ct == "action-take-immedi
 title: Evade Action Card Usage
 why: They evade a lot: Finn's and Trish's extra action is only for evading, and Rita's ability answers any evade. Cards with a bold Evade, or that take an evade action without one (Grappling Hook, Discipline).
 ability: [reaction] After you evade an enemy: Either deal 1 damage to that enemy, or move to a connecting location. (Limit once per round.) / [elder_sign] effect: +2. Until the end of the round, ignore the limit on the above [reaction] ability.
-rule: ia = "05005" & (text ?? ["<b>evade", "/evade"] | ct == "action-take-immediate{action:evade}")
+rule: ia = "05005" & (ct == "action-bold-evade" | ct == "action-take-immediate{action:evade}")
 01578 Cunning Distraction
 02034 Bait and Switch
 02114 Fire Extinguisher
@@ -11523,7 +11584,7 @@ rule: ia = "05005" & (text ?? ["<b>evade", "/evade"] | ct == "action-take-immedi
 title: Evade Action Card Usage
 why: They evade a lot: Finn's and Trish's extra action is only for evading, and Rita's ability answers any evade. Cards with a bold Evade, or that take an evade action without one (Grappling Hook, Discipline).
 ability: You may take an additional action during your turn, which can only be used to evade. / [elder_sign] effect: +0. After this test resolves, you may disengage from each enemy and move to a connecting location.
-rule: ia = "12007" & (text ?? ["<b>evade", "/evade"] | ct == "action-take-immediate{action:evade}")
+rule: ia = "12007" & (ct == "action-bold-evade" | ct == "action-take-immediate{action:evade}")
 03028 Stealth
 03268 Suggestion
 04232 Slip Away
@@ -11679,6 +11740,119 @@ rule: ia = "12007" & ct == "c-evade-consequence"
 14034 Double Team
 60323 Cheap Shot
 60363 Polished Cane
+
+## kymaniEvasion · 09008 Kymani Jones (34)
+title: Evasion Card Usage
+why: Their ability discards an exhausted enemy they evade, so an enemy left exhausted takes one evade instead of two: cards that evade, automatically too, with or without a test (Cheap Shot after an attack, Breaking and Entering after an investigation, Stray Cat), or exhaust an enemy.
+ability: [fast]: Engage an exhausted enemy at your location. / [reaction] When you attempt to evade an exhausted non-[[Elite]] enemy: Add your [intellect] to your skill value for this attempt. If you succeed by at least X, discard that enemy. X is that enemy's remaining health. / [elder_sign] effect: +1. If there is an exhausted enemy at your location, you automatically succeed instead.
+rule: ia = "09008" & (ct == "action-bold-evade" | ct == "action-take-immediate{action:evade}" | ct ?? ["auto-evade", "enemy-exhaust"])
+02114 Fire Extinguisher
+03028 Stealth
+03194 Cheap Shot
+03268 Suggestion
+04232 Slip Away
+05234 Decoy
+07114 Breaking and Entering
+07157 Under Surveillance
+08080 Fire Extinguisher
+08098 Eon Chart
+08100 Eon Chart
+08109 Blur
+08111 Blur
+09059 Damning Testimony
+09062 Disguise
+09069 Quick Getaway
+09074 Breaking and Entering
+09119 Hyperphysical Shotcaster
+10074 Vamp
+10076 Lightfooted
+10081 Vamp
+11055 Bum's Rush
+11058 Doppelgänger
+11060 Obscure
+11081 Anchor Chain
+14034 Double Team
+52005 Stealth
+52006 Suggestion
+60316 Sneak By
+60323 Cheap Shot
+60324 Slip Away
+60363 Polished Cane
+60366 Quick Exit
+60377 Quick Exit
+
+## kymaniSucceedBy · 09008 Kymani Jones (31)
+title: Evasion Succeed By Card Usage
+why: Their ability needs an evade to succeed by the enemy's remaining health, so a big evade can pay twice: Succeed By cards an evasion attempt can use, on an evade or general. Not ones only on a Fight, Investigate or Parley, nor skills without an agility or wild icon.
+ability: [fast]: Engage an exhausted enemy at your location. / [reaction] When you attempt to evade an exhausted non-[[Elite]] enemy: Add your [intellect] to your skill value for this attempt. If you succeed by at least X, discard that enemy. X is that enemy's remaining health. / [elder_sign] effect: +1. If there is an exhausted enemy at your location, you automatically succeed instead.
+rule: ia = "09008" & ct == "c-succeed-by" & (ct ?? ["action-bold-evade", "skill-test-condition-successful-during-an-evade", "timing-after-evade-enemy", "timing-after-successfully-evade-enemy"] | (ct !?? ["action-bold-fight", "action-bold-investigate", "action-bold-parley", "skill-test-condition-successful-during-an-attack", "timing-after-successfully-investigate", "damage-plus", "test-initiate-agility", "test-initiate-combat", "test-initiate-intellect", "test-initiate-willpower"] & ct !?? ["stats-mod-add-stat{action:fight}", "stats-mod-add-stat{action:investigate}"])) & (t !== "skill" | ag >= 1 | wd >= 1)
+01553 Opportunist
+02229 Quick Thinking
+02231 Opportunist
+03030 Daring Maneuver
+03195 Pickpocketing
+03233 "Watch this!"
+03268 Suggestion
+04107 Lucky Cigarette Case
+04232 Slip Away
+04309 All In
+06115 Momentum
+06162 Gregory Gry
+08114 Precious Memento
+08115 Precious Memento
+09061 Honed Instinct
+09067 "I'll take that!"
+11055 Bum's Rush
+11061 "Watch this!"
+12053 Out of Sight
+12057 Out of Sight
+52006 Suggestion
+54005 Knight of Swords
+60317 Nimble
+60322 Daring Maneuver
+60324 Slip Away
+60325 Manual Dexterity
+60326 Lucky Cigarette Case
+60360 Extravagant Ring
+60366 Quick Exit
+60368 Right Under Their Noses
+60382 Right Under Their Noses
+
+## kymaniActionPayoff · 09008 Kymani Jones (3)
+title: Many Actions Payoff Card Usage
+why: Grappling Hook takes up to 3 actions for the 2 it costs: cards that get better for each action performed this turn or round (Pay Day, Center Stage). Not one that counts actions spent on it (Chicago Typewriter).
+ability: [fast]: Engage an exhausted enemy at your location. / [reaction] When you attempt to evade an exhausted non-[[Elite]] enemy: Add your [intellect] to your skill value for this attempt. If you succeed by at least X, discard that enemy. X is that enemy's remaining health. / [elder_sign] effect: +1. If there is an exhausted enemy at your location, you automatically succeed instead.
+rule: ia = "09008" & ct == "condition-actions{penalty:,span:!ability}"
+04233 Pay Day
+09070 Calculated Risk
+60357 Center Stage
+
+## kymaniExtraActions · 09008 Kymani Jones (21)
+title: Extra Action Card Usage
+why: More actions for Grappling Hook to turn into more, and for the Many Actions Payoff cards to count: cards that give an additional action.
+ability: [fast]: Engage an exhausted enemy at your location. / [reaction] When you attempt to evade an exhausted non-[[Elite]] enemy: Add your [intellect] to your skill value for this attempt. If you succeed by at least X, discard that enemy. X is that enemy's remaining health. / [elder_sign] effect: +1. If there is an exhausted enemy at your location, you automatically succeed instead.
+rule: ia = "09008" & ct == "c-extra-actions"
+01548 Leo De Luca
+01554 Leo De Luca
+01688 .41 Derringer
+02229 Quick Thinking
+02266 Ace in the Hole
+04308 Borrowed Time
+05040 Ace of Rods
+05156 Swift Reflexes
+06239 Haste
+07108 Riot Whistle
+07225 Eye of the Djinn
+08053 The Red Clock
+08057 The Black Fan
+08058 The Red Clock
+08098 Eon Chart
+08100 Eon Chart
+08109 Blur
+08111 Blur
+09061 Honed Instinct
+09073 Dirty Fighting
+10129 Bide Your Time
 
 ## prestonServices · 05003 Preston Fairmont (4)
 title: Service Card Usage
@@ -11933,6 +12107,196 @@ rule: ia = "09011" & t == "asset" & co >= 3
 60479 Jim Culver
 60481 Second Sight
 73059 Aziza Steer
+
+## aminaSkillTestAssets · 09011 Amina Zidane (81)
+title: Skill Test Asset Usage
+why: Her assets come into play with doom, and Word of Weal adds her [willpower] to a skill test on an asset with doom: assets whose own ability makes a test (Shrivelling, Rite of Seeking). A basic action taken through an asset is no test on it.
+ability: [reaction] When you play an asset: Reduce its resource cost by 3. It enters play with 1 doom on it. (Limit once per round.) / [elder_sign] effect: +2. You may move all doom from a card at your location to another card at your location.
+rule: ia = "09011" & t == "asset" & (ct ?? ["action-bold-fight", "action-bold-investigate", "action-bold-evade"] | ct ?? ["test-initiate-agility", "test-initiate-combat", "test-initiate-intellect", "test-initiate-willpower"])
+01560 Shrivelling
+01586 Knife
+01587 Flashlight
+01689 Rite of Seeking
+02028 Rite of Seeking
+02036 Kukri
+02112 Song of the Dead
+02154 Shrivelling
+02233 Rite of Seeking
+02306 Shrivelling
+03032 Alchemical Transmutation
+03035 Spirit Athame
+04029 Mists of R'lyeh
+04204 Ornate Bow
+04271 Mists of R'lyeh
+04276 Timeworn Brand
+04310 Shards of the Void
+05118 Enchanted Blade
+05157 Wither
+05158 Sixth Sense
+05193 Enchanted Blade
+05196 The Council's Coffer
+05321 Wither
+05322 Sixth Sense
+06282 Summoned Hound
+06329 Shining Trapezohedron
+07029 Sword Cane
+07117 Armageddon
+07118 Eye of Chaos
+07119 Shroud of Shadows
+07159 Abyssal Tome
+07226 Armageddon
+07227 Eye of Chaos
+07228 Shroud of Shadows
+08060 Dragon Pole
+08090 Brand of Cthugha
+08092 Brand of Cthugha
+08093 Cyclopean Hammer
+08101 Divination
+08103 Divination
+08109 Blur
+08111 Blur
+08117 Earthly Serenity
+08118 Enchanted Bow
+08119 Earthly Serenity
+08127 Sled Dog
+09080 Summoned Servitor
+09082 Ceremonial Sickle
+09083 Dowsing Rod
+09085 Onyx Pentacle
+09096 Ceremonial Sickle
+09097 Dowsing Rod
+09098 Onyx Pentacle
+09119 Hyperphysical Shotcaster
+10092 Wicked Athame
+11066 Breath of the Sleeper
+11067 Eyes of the Dreamer
+11074 Sword Cane
+12059 Cosmic Flame
+12062 Second Sight
+12071 Cosmic Flame
+12086 Broken Bottle
+12088 Hand-Crank Flashlight
+14054 Lunar Sight
+14055 Reality Fracture
+52007 Alchemical Transmutation
+53007 Mists of R'lyeh
+60407 Azure Flame
+60408 Clairvoyance
+60409 Ineffable Truth
+60425 Azure Flame
+60426 Clairvoyance
+60427 Ineffable Truth
+60430 Azure Flame
+60431 Clairvoyance
+60432 Ineffable Truth
+60461 Shadowmeld
+60474 Dread Curse of Azathoth
+60475 Ritual Dagger
+60481 Second Sight
+60482 Shadowmeld
+
+## aminaActionAssets · 09011 Amina Zidane (97)
+title: Action Ability Asset Usage
+why: Word of Woe places 1 doom on an asset to resolve its [action] ability without the action: assets with an [action] ability.
+ability: [reaction] When you play an asset: Reduce its resource cost by 3. It enters play with 1 doom on it. (Limit once per round.) / [elder_sign] effect: +2. You may move all doom from a card at your location to another card at your location.
+rule: ia = "09011" & t == "asset" & text == "[action]"
+01560 Shrivelling
+01561 Scrying
+01570 Book of Shadows
+01586 Knife
+01587 Flashlight
+01689 Rite of Seeking
+02028 Rite of Seeking
+02030 Clarity of Mind
+02036 Kukri
+02112 Song of the Dead
+02154 Shrivelling
+02233 Rite of Seeking
+02306 Shrivelling
+03032 Alchemical Transmutation
+03035 Spirit Athame
+03154 Book of Shadows
+04029 Mists of R'lyeh
+04204 Ornate Bow
+04271 Mists of R'lyeh
+04274 Thermos
+04276 Timeworn Brand
+04310 Shards of the Void
+05116 Scroll of Secrets
+05118 Enchanted Blade
+05157 Wither
+05158 Sixth Sense
+05189 Scroll of Secrets
+05193 Enchanted Blade
+05196 The Council's Coffer
+05235 De Vermis Mysteriis
+05321 Wither
+05322 Sixth Sense
+06112 Dream Diary
+06116 Scroll of Prophecies
+06163 Healing Words
+07029 Sword Cane
+07117 Armageddon
+07118 Eye of Chaos
+07119 Shroud of Shadows
+07159 Abyssal Tome
+07226 Armageddon
+07227 Eye of Chaos
+07228 Shroud of Shadows
+07268 Flute of the Outer Gods
+08060 Dragon Pole
+08068 Healing Words
+08090 Brand of Cthugha
+08092 Brand of Cthugha
+08093 Cyclopean Hammer
+08101 Divination
+08103 Divination
+08109 Blur
+08111 Blur
+08117 Earthly Serenity
+08118 Enchanted Bow
+08119 Earthly Serenity
+08127 Sled Dog
+09082 Ceremonial Sickle
+09083 Dowsing Rod
+09084 Hallowed Chalice
+09085 Onyx Pentacle
+09094 Sin-Eater
+09096 Ceremonial Sickle
+09097 Dowsing Rod
+09098 Onyx Pentacle
+09119 Hyperphysical Shotcaster
+10068 Scrimshaw Charm
+10091 Speak to the Dead
+10092 Wicked Athame
+11066 Breath of the Sleeper
+11067 Eyes of the Dreamer
+11074 Sword Cane
+12059 Cosmic Flame
+12062 Second Sight
+12071 Cosmic Flame
+12086 Broken Bottle
+12088 Hand-Crank Flashlight
+14043 Enchanting Fife
+14054 Lunar Sight
+14055 Reality Fracture
+51008 Clarity of Mind
+52007 Alchemical Transmutation
+53007 Mists of R'lyeh
+60407 Azure Flame
+60408 Clairvoyance
+60409 Ineffable Truth
+60425 Azure Flame
+60426 Clairvoyance
+60427 Ineffable Truth
+60430 Azure Flame
+60431 Clairvoyance
+60432 Ineffable Truth
+60461 Shadowmeld
+60474 Dread Curse of Azathoth
+60475 Ritual Dagger
+60481 Second Sight
+60482 Shadowmeld
 
 ## doomPlay · 05006 Marie Lambeau (24)
 title: Doom Play Card Usage

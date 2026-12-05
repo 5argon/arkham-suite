@@ -203,15 +203,6 @@ export function cardsNav(base: string): NavGroup[] {
  *  `investigator` is the current page's. */
 export function investigatorsNav(base: string, investigator: string | null = null): NavGroup[] {
 	return [
-		{ title: m.investigators_index_by_class(), links: classLinks(base, 'investigators') },
-		{
-			title: m.investigators_index_by_stat(),
-			links: INVESTIGATOR_STAT_SLUGS.map((stat) => ({
-				label: statDisplayName(stat),
-				icon: statIcon(stat),
-				href: `${base}/investigators/${stat}`
-			}))
-		},
 		{
 			title: m.investigators_index_by_investigator(),
 			links: [],
@@ -221,6 +212,15 @@ export function investigatorsNav(base: string, investigator: string | null = nul
 				current: investigator !== null,
 				card: investigator ?? undefined
 			}
+		},
+		{ title: m.investigators_index_by_class(), links: classLinks(base, 'investigators') },
+		{
+			title: m.investigators_index_by_stat(),
+			links: INVESTIGATOR_STAT_SLUGS.map((stat) => ({
+				label: statDisplayName(stat),
+				icon: statIcon(stat),
+				href: `${base}/investigators/${stat}`
+			}))
 		}
 	];
 }
