@@ -607,6 +607,11 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	agathaCancel: backGrid('regular', hasTag('cancel-chaos')),
 	agathaIgnore: backGrid('regular', hasTag('c-ignore-token')),
 	charlieLevel1To2: backTilesOf('regular', allOf(classLevels(1, 2), lacksTrait('ally'))),
+	wilsonToolTests: backGrid('regular', allOf(assetWithSkillTest, hasTrait('tool'))),
+	charlieCreatureAllies: backGrid(
+		'regular',
+		allOf(typeWithTrait(CardType.Asset, 'ally'), hasTrait('creature'))
+	),
 	charlieTwoIconAllies: backGrid(
 		'regular',
 		allOf(typeWithTrait(CardType.Asset, 'ally'), hasTwoEffectiveIcons)

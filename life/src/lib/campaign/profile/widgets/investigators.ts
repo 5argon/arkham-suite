@@ -1174,6 +1174,13 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				label: m.framework_label_two_icon_allies,
 				why: 'Exhausting an Ally during a test gives +1, and +1 more for each of its icons that match the test: Ally assets with two or more icons for one skill, a wild counting for any.',
 				fullWidth: true
+			},
+			{
+				id: 'charlieCreatureAllies',
+				slug: 'creature-ally-usage',
+				label: m.framework_label_creature_allies,
+				why: 'Rod of Animalism adds 2 more ally slots, only for Creatures, and makes them cheaper: Creature Ally assets, which his deck takes of any class.',
+				fullWidth: true
 			}
 		]
 	),
@@ -1242,6 +1249,19 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				slug: 'extra-action-card-usage',
 				label: m.framework_label_extra_action_cards,
 				why: 'More actions for Grappling Hook to turn into more, and for the Many Actions Payoff cards to count: cards that give an additional action.',
+				fullWidth: true
+			}
+		]
+	),
+	// Wilson Richards: +1 during skill tests on Tool assets
+	investigatorWidgets(
+		['10001'],
+		[
+			{
+				id: 'wilsonToolTests',
+				slug: 'skill-test-tool-usage',
+				label: m.framework_label_skill_test_tools,
+				why: 'He gets +1 skill value during skill tests on Tool assets: Tool assets whose own ability makes a test (a Fight, Investigate or Evade on it, or a test it initiates). A basic action taken through a Tool is no test on it.',
 				fullWidth: true
 			}
 		]

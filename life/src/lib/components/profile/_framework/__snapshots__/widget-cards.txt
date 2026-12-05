@@ -11515,6 +11515,23 @@ rule: ia = "09018" & t == "asset" & tr == "ally" & (wp >= 2 | in >= 2 | cb >= 2 
 60332 Chuck Fergus
 60479 Jim Culver
 
+## charlieCreatureAllies · 09018 Charlie Kane (11)
+title: Creature Ally Usage
+why: Rod of Animalism adds 2 more ally slots, only for Creatures, and makes them cheaper: Creature Ally assets, which his deck takes of any class.
+ability: You have 3 additional ally slots. / [fast] During a skill test you are performing, exhaust an [[Ally]] asset you control: For this test, you get +1 skill value, plus an additional +1 for each skill icon that [[Ally]] asset has that matches this test's type. / [elder_sign] effect: +3. Ready an [[Ally]] asset at your location.
+rule: ia = "09018" & t == "asset" & tr == "ally" & tr == "creature"
+01521 Guard Dog
+01576 Stray Cat
+06030 Miss Doyle
+08127 Sled Dog
+09034 Guard Dog
+10119 "Devil"
+60156 Police Dog
+60170 Police Dog
+60410 Familiar Spirit
+60509 Mysterious Raven
+60556 Hunting Dog
+
 ## evadeActionUsage · 04003 Finn Edwards (28)
 title: Evade Action Card Usage
 why: They evade a lot: Finn's and Trish's extra action is only for evading, and Rita's ability answers any evade. Cards with a bold Evade, or that take an evade action without one (Grappling Hook, Discipline).
@@ -11853,6 +11870,50 @@ rule: ia = "09008" & ct == "c-extra-actions"
 09061 Honed Instinct
 09073 Dirty Fighting
 10129 Bide Your Time
+
+## wilsonToolTests · 10001 Wilson Richards (38)
+title: Skill Test Tool Usage
+why: He gets +1 skill value during skill tests on Tool assets: Tool assets whose own ability makes a test (a Fight, Investigate or Evade on it, or a test it initiates). A basic action taken through a Tool is no test on it.
+ability: Reduce the resource cost of the first [[Tool]] asset you play each round by 1. / You get +1 skill value during skill tests on [[Tool]] assets. / [elder_sign] effect: +0. You may swap a [[Tool]] asset in your play area with a [[Tool]] asset in your hand with equal or lower printed cost.
+rule: ia = "10001" & t == "asset" & (ct ?? ["action-bold-fight", "action-bold-investigate", "action-bold-evade"] | ct ?? ["test-initiate-agility", "test-initiate-combat", "test-initiate-intellect", "test-initiate-willpower"]) & tr == "tool"
+01587 Flashlight
+01687 Lockpicks
+02114 Fire Extinguisher
+03036 Lantern
+03037 Gravedigger's Shovel
+05024 Fingerprint Kit
+07021 Cryptographic Cipher
+07121 Mariner's Compass
+08080 Fire Extinguisher
+08094 Sledgehammer
+08096 Sledgehammer
+08097 Pocket Telescope
+09057 Fingerprint Kit
+09064 Thieves' Kit
+09075 Thieves' Kit
+09117 Old Keyring
+10040 Chemistry Set
+10042 Microscope
+10058 Microscope
+10110 Pitchfork
+10117 Hatchet
+10122 Mariner's Compass
+11021 Crowbar
+11036 Forensic Kit
+11081 Anchor Chain
+11082 Hand Hook
+11084 Nautical Charts
+12028 Sledgehammer
+12083 Old Compass
+12088 Hand-Crank Flashlight
+14057 Explorer's Sextant
+52009 Lantern
+52010 Gravedigger's Shovel
+60305 Lockpicks
+60507 Old Keyring
+60529 Chainsaw
+60558 Old Compass
+60559 Pocketknife
 
 ## prestonServices · 05003 Preston Fairmont (4)
 title: Service Card Usage
