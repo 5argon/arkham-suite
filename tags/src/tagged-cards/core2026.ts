@@ -418,7 +418,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingWhen.TimingWhenEnemyAttacks },
       { type: TagTypeLocationYour.LocationYourInvestigator },
-      { type: TagTypeCancel.CancelAttack },
+      { type: TagTypeCancel.CancelAttack, others: true },
       { type: TagTypeDamage.DamageToAttackingEnemy, value: 1 },
     ],
   },

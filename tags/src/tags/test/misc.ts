@@ -9,6 +9,8 @@ interface TagTestMiscBase extends TagBase {}
 
 export interface TagTestYouPerform extends TagTestMiscBase {
   type: TagTypeTestMisc.TestYouPerform;
+  /** Only a test of that action: "during the next fight action you perform" (Snipe). */
+  action?: "fight" | "evade" | "investigate";
 }
 
 /**

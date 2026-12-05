@@ -248,7 +248,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingWhen.TimingWhenEnemyAttacks },
       { type: TagTypeLocationYour.LocationYourInvestigator },
-      { type: TagTypeCancel.CancelAttack },
+      { type: TagTypeCancel.CancelAttack, others: true },
     ],
   },
   {
@@ -1534,7 +1534,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "willpower", "willpower", "willpower", "intellect", "intellect", "intellect", "combat", "agility", "agility", "agility", "agility"],
     tags: [
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
-      { type: TagTypeCostOther.CostDiscardCard },
+      { type: TagTypeCostOther.CostDiscardCard, from: "hand" },
       { type: TagTypeCancel.CancelChaos },
       { type: TagTypeChaosReveal.ChaosRevealAnotherInstead },
       { type: TagTypeAuto.AutoSuccess },

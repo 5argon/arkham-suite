@@ -283,7 +283,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "combat"],
     tags: [
-      { type: TagTypeCostOther.CostDiscardCard },
+      { type: TagTypeCostOther.CostDiscardCard, from: "hand" },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Intellect, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestIntellect, value: "dynamic", action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: "dynamic" },

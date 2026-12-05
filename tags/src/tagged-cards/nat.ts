@@ -216,7 +216,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "agility"],
     tags: [
       { type: TagTypeTimingWhen.TimingWhenEnemyAttacks },
-      { type: TagTypeCancel.CancelAttack },
+      { type: TagTypeCancel.CancelAttack, others: true },
       { type: TagTypeLocationYour.LocationYourInvestigator },
     ],
   },

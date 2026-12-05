@@ -4246,6 +4246,213 @@
     }
    ]
   },
+  "c-needs-asset": {
+   "name": "Needs Asset",
+   "description": "Does nothing without an asset of yours in play: attaches to one, places uses on one, readies, resolves, returns or discards one (e.g. Trusted, Extra Ammunition). Not one that can give resources instead (Emergency Cache) or attach to an investigator (Spectral Shield).",
+   "members": [
+    {
+     "tag": "attach-asset"
+    },
+    {
+     "tag": "uses-support-ammo",
+     "unless": {
+      "choice": true
+     }
+    },
+    {
+     "tag": "uses-support-charge",
+     "unless": {
+      "choice": true
+     }
+    },
+    {
+     "tag": "uses-support-evidence",
+     "unless": {
+      "choice": true
+     }
+    },
+    {
+     "tag": "uses-support-secret",
+     "unless": {
+      "choice": true
+     }
+    },
+    {
+     "tag": "uses-support-supply",
+     "unless": {
+      "choice": true
+     }
+    },
+    {
+     "tag": "ready-asset"
+    },
+    {
+     "tag": "action-activate-ignoring-cost"
+    },
+    {
+     "tag": "control-your-card"
+    },
+    {
+     "tag": "play-area-to-hand"
+    },
+    {
+     "tag": "cost-discard-card",
+     "where": {
+      "from": "play"
+     }
+    }
+   ]
+  },
+  "c-needs-clue": {
+   "name": "Needs Clue",
+   "description": "Does nothing where there are no clues: investigates, or discovers clues at a location (e.g. Seeking Answers, Working a Hunch).",
+   "members": [
+    {
+     "tag": "action-bold-investigate"
+    },
+    {
+     "tag": "remote-investigate"
+    },
+    {
+     "tag": "location-shroud-reduction"
+    },
+    {
+     "tag": "clue-discover-any-location"
+    },
+    {
+     "tag": "clue-discover-connecting-location"
+    },
+    {
+     "tag": "clue-discover-your-location"
+    },
+    {
+     "tag": "location-clue-exist"
+    }
+   ]
+  },
+  "c-needs-enemy": {
+   "name": "Needs Enemy",
+   "description": "Does nothing without an enemy there: fights, evades or engages one, or damages, moves, exhausts, defeats or attaches to one (e.g. Backstab, Elusive). Not one that only names enemies (Barricade).",
+   "members": [
+    {
+     "tag": "action-bold-fight"
+    },
+    {
+     "tag": "action-bold-evade"
+    },
+    {
+     "tag": "action-bold-engage"
+    },
+    {
+     "tag": "auto-evade"
+    },
+    {
+     "tag": "attach-enemy"
+    },
+    {
+     "tag": "location-your-enemy"
+    },
+    {
+     "tag": "location-connecting-enemy"
+    },
+    {
+     "tag": "damage-to-enemy-your-location"
+    },
+    {
+     "tag": "damage-to-enemy-connecting-location"
+    },
+    {
+     "tag": "damage-to-each-enemy"
+    },
+    {
+     "tag": "damage-to-evaded-enemy"
+    },
+    {
+     "tag": "damage-to-engaged-enemy"
+    },
+    {
+     "tag": "damage-to-attacking-enemy"
+    },
+    {
+     "tag": "enemy-engage-with-you"
+    },
+    {
+     "tag": "enemy-engage-with-you-multiple"
+    },
+    {
+     "tag": "enemy-engage-disengage"
+    },
+    {
+     "tag": "enemy-engage-target-engaged"
+    },
+    {
+     "tag": "enemy-engage-effect"
+    },
+    {
+     "tag": "enemy-evade-multiple"
+    },
+    {
+     "tag": "enemy-target-exhausted"
+    },
+    {
+     "tag": "enemy-target-attacking"
+    },
+    {
+     "tag": "enemy-mitigation-defeat"
+    },
+    {
+     "tag": "enemy-mitigation-back-to-encounter-deck"
+    },
+    {
+     "tag": "enemy-mitigation-discard"
+    },
+    {
+     "tag": "enemy-does-not-ready"
+    },
+    {
+     "tag": "enemy-exhaust"
+    },
+    {
+     "tag": "location-move-enemy-displace"
+    },
+    {
+     "tag": "location-move-enemy-control"
+    },
+    {
+     "tag": "location-move-enemy-to-you"
+    },
+    {
+     "tag": "enemy-value-health"
+    },
+    {
+     "tag": "enemy-value-remaining-health"
+    },
+    {
+     "tag": "enemy-value-fight"
+    },
+    {
+     "tag": "enemy-value-evade"
+    },
+    {
+     "tag": "enemy-value-damage"
+    },
+    {
+     "tag": "enemy-value-horror"
+    },
+    {
+     "tag": "enemy-value-fight-reduction"
+    },
+    {
+     "tag": "enemy-value-evade-reduction"
+    },
+    {
+     "tag": "test-you-perform",
+     "where": {
+      "action": "fight"
+     }
+    }
+   ]
+  },
   "c-off-stat-combat": {
    "name": "Off Stat Combat",
    "description": "Fight with a stat other than combat, or evade with one other than agility — use it instead, or add it on top (Mind over Matter, Spectral Razor).",
@@ -4707,6 +4914,12 @@
      "tag": "stats-mod-add-stat",
      "where": {
       "other": true
+     }
+    },
+    {
+     "tag": "cancel-attack",
+     "where": {
+      "others": true
      }
     }
    ]

@@ -102,6 +102,11 @@
       "Use the optional action arg to discriminate multiple base-set abilities on one card (Duke: combat-4 for Fight vs intellect-4 for Investigate must differ by action, not be two identical tags)."
     ]
   },
+  "test-you-perform": {
+    "rulings": [
+      "action: \"fight\" (or evade, investigate) when the test is only that action's (ruled 2026-12-05): \"during the next fight action you perform\" (Snipe), so a widget can tell it needs an enemy to fight."
+    ]
+  },
   "timing-after-defeat-enemy": {
     "rulings": [
       "A PERSISTENT 'when/after you defeat an enemy' window only. A rider on the card's OWN attack ('Fight. If this attack defeats…') does NOT get this tag — the card's own success is skill-test-condition-successful territory (Meat Cleaver, Timeworn Brand, Coup de Grâce, Enchanted Blade(3), Detective's Colt 05009 all stripped).",
@@ -932,6 +937,16 @@
   "timing-skill-st2-commit-cards": {
     "rulings": [
       "A skill's own \"After you commit X to a skill test\" / \"When you commit X\" effect carries it (2026-12-05: Unrelenting, Accursed, Prescient, Double Down, Daredevil, Promise of Power, Signum Crucis, Ghastly Possession, Copycat), so a skill returned to hand after the reveal (Silas Marsh) can do it again."
+    ]
+  },
+  "cost-discard-card": {
+    "rulings": [
+      "from is where the discarded cards come from (ruled 2026-12-05): hand for \"from your hand\" (Cornered, Idol of Xanatos, Patrice's Violin; Burn After Reading's exile from hand too), play for \"an asset you control\" (Sacrifice, Summoned Servitor, Uncage the Soul, Jenny Barnes, Dexter Drake, Explosive Ward's arcane slots), either for \"from your hand or play area\" (Act of Desperation, Unconventional Method). A hand-discarding widget asks hand or either."
+    ]
+  },
+  "cancel-attack": {
+    "rulings": [
+      "others: true when the attack can be on another investigator (ruled 2026-12-05): \"when an enemy attacks an investigator at your location\" (Dodge, Hypnotic Gaze, Hand of Fate, Counterattack, Blood Ward, Bulwark, Misdirection, Shield of Faith), which makes it Support. Without it, an attack on you only (Quick Getaway, Suggestion, Infighting, Trench Armor, Obfuscation, Narrow Escape, Binder's Jar)."
     ]
   },
   "condition-actions": {

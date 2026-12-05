@@ -594,7 +594,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat", "combat"],
     tags: [
       { type: TagTypeSkillCommit.SkillCommitTwoEffectiveIcons },
-      { type: TagTypeCostOther.CostDiscardCard },
+      { type: TagTypeCostOther.CostDiscardCard, from: "either" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: "dynamic", action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
@@ -1359,7 +1359,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTraitSupport.TraitSupportSpell },
       { type: TagTypeActionActivate.ActionActivateIgnoringCost },
       { type: TagTypeActionActivate.ActionActivateFromHand },
-      { type: TagTypeCostOther.CostDiscardCard },
+      { type: TagTypeCostOther.CostDiscardCard, from: "hand" },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
     ],
   },
@@ -1695,7 +1695,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "intellect", "combat"],
     tags: [
       { type: TagTypeDeckDraw.DeckDrawYou, value: 2 },
-      { type: TagTypeCostOther.CostDiscardCard },
+      { type: TagTypeCostOther.CostDiscardCard, from: "hand" },
       { type: TagTypeGainResource.GainResourceYou, value: "dynamic" },
       { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
       { type: TagTypeAoo.AooNoProvoke },
