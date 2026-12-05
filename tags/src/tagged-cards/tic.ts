@@ -1000,6 +1000,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["wild"],
     tags: [
+      { type: TagTypeChaosReveal.ChaosRevealTokenSymbol },
       { type: TagTypeChaosReveal.ChaosRevealTokenSkull },
       { type: TagTypeChaosReveal.ChaosRevealTokenCultist },
       { type: TagTypeChaosReveal.ChaosRevealTokenTablet },

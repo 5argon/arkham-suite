@@ -14,7 +14,7 @@ import { writeFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 // Internal module: allTaggedCards is intentionally NOT part of the public API.
 import { allTaggedCards } from "../dist/tagged-cards/index.js";
-import { allTagsOf } from "../dist/derived.js";
+import { allTagsOf, tabooTagsOf } from "../dist/derived.js";
 import { COMPOUND_PREFIX, compoundTags, resolveCompounds } from "../dist/index.js";
 import { root } from "./lib.ts";
 
@@ -36,6 +36,17 @@ const cards = allTaggedCards.map((c) => ({
     ...allTagsOf(c),
     ...resolveCompounds(allTagsOf(c)).map((type) => ({ type })),
   ],
+  // Under the latest taboo list: its change note, text and whole tag list, when they differ.
+  taboo: (() => {
+    const tags = tabooTagsOf(c);
+    if (!c.taboo || !tags || "same" in c.taboo) return undefined;
+    return {
+      change: c.taboo.change,
+      text: c.taboo.text,
+      upgrades: c.taboo.upgrades,
+      tags: [...tags, ...resolveCompounds(tags).map((type) => ({ type }))],
+    };
+  })(),
 }));
 await writeFile(join(outDir, "cards.json"), JSON.stringify(cards, null, 2));
 

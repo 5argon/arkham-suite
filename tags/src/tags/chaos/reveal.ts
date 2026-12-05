@@ -9,6 +9,7 @@ export enum TagTypeChaosReveal {
   ChaosRevealTokenElderThing = "chaos-reveal-token-elder-thing",
   ChaosRevealTokenSkull = "chaos-reveal-token-skull",
   ChaosRevealTokenTablet = "chaos-reveal-token-tablet",
+  ChaosRevealTokenSymbol = "chaos-reveal-token-symbol",
   ChaosRevealMore = "chaos-reveal-more",
   ChaosRevealManual = "chaos-reveal-manual",
   ChaosRevealAnotherInstead = "chaos-reveal-another-instead",
@@ -16,6 +17,20 @@ export enum TagTypeChaosReveal {
 }
 
 interface TagChaosRevealBase extends TagBase {}
+
+/**
+ * Any token with a symbol, in the card's words: "a symbol token", "a token with a symbol", "if a symbol
+ * was revealed" (Eldritch Whispers, Read the Signs, Butterfly Effect). [bless], [curse] and [frost] are
+ * symbol tokens too, so these work with them, while chaos-reveal-token-bless/-curse are for a card that
+ * names one.
+ */
+export interface TagChaosRevealTokenSymbol extends TagChaosRevealBase {
+  type: TagTypeChaosReveal.ChaosRevealTokenSymbol;
+  /** The one symbol it leaves out ("a non-[elder_sign] chaos token with a symbol", Nkosi Mabati). */
+  except?: "elder-sign" | "auto-fail";
+  /** A symbol works against you (Mask of Silenus takes 1 horror). */
+  penalty?: true;
+}
 
 export interface TagChaosRevealTokenAutoFail extends TagChaosRevealBase {
   type: TagTypeChaosReveal.ChaosRevealTokenAutoFail;

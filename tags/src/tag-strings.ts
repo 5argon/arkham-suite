@@ -1320,6 +1320,8 @@ export const tagStrings: Record<string, Record<string, string>> = {
     "tag_condition_actions": "Condition/Actions",
     "desc_tag_condition_actions": "Scales with how many actions were taken this turn, round or phase, or spent on the ability (e.g. Pay Day).",
     "tag_timing_after_discard_from_hand": "Timing/After Discard From Hand",
-    "desc_tag_timing_after_discard_from_hand": "A payoff after you discard cards from your hand (e.g. Lawrence Carlisle)."
+    "desc_tag_timing_after_discard_from_hand": "A payoff after you discard cards from your hand (e.g. Lawrence Carlisle).",
+    "tag_chaos_reveal_token_symbol": "Chaos/Reveal Token Symbol",
+    "desc_tag_chaos_reveal_token_symbol": "Cares about any token with a symbol, which bless, curse and frost tokens are too (e.g. Eldritch Whispers)."
   }
 };

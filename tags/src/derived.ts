@@ -95,3 +95,11 @@ export function allTagsOf(card: TaggedCard): Tag[] {
   const written = new Set(card.tags.map((t) => `${t.type} ${t.upgrade ?? ""}`));
   return [...card.tags, ...deriveTags(card).filter((t) => !written.has(`${t.type} ${t.upgrade ?? ""}`))];
 }
+
+/** Every tag of the card as the latest taboo list rewrites it, read off its taboo text like the printed
+ *  ones; undefined when the change leaves the tags as they are, or there is none. */
+export function tabooTagsOf(card: TaggedCard): Tag[] | undefined {
+  const taboo = card.taboo;
+  if (!taboo || "same" in taboo) return undefined;
+  return allTagsOf({ ...card, text: taboo.text, tags: taboo.tags, upgrades: taboo.upgrades ?? card.upgrades, taboo: undefined });
+}

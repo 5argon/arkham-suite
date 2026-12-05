@@ -161,6 +161,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower", "combat"],
     tags: [
+      { type: TagTypeChaosReveal.ChaosRevealTokenSymbol },
       { type: TagTypeCondition.ConditionHealth, comparison: "max", value: 3 },
       { type: TagTypeSlotIgnore.SlotIgnore, slot: "hand" },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
@@ -372,6 +373,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["willpower", "willpower"],
     tags: [
+      { type: TagTypeChaosReveal.ChaosRevealTokenSymbol },
       { type: TagTypeSkillCommit.SkillCommitDoubleIcon },
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeChaosReveal.ChaosRevealTokenSkull },

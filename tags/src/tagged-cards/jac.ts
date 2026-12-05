@@ -349,6 +349,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: ["willpower"],
     tags: [
+      { type: TagTypeChaosReveal.ChaosRevealTokenSymbol },
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeChaosPredict.ChaosPredict },
       { type: TagTypeDiscardPile.DiscardPileToHand },

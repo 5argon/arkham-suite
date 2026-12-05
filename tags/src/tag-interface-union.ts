@@ -112,6 +112,7 @@ import type {
   TagChaosRevealTokenElderSign,
   TagChaosRevealTokenElderThing,
   TagChaosRevealTokenSkull,
+  TagChaosRevealTokenSymbol,
   TagChaosRevealTokenTablet,
   TagChaosSealRevealed,
   TagChaosSealToken0,
@@ -767,6 +768,7 @@ export type Tag =
   | TagChaosRevealTokenElderSign
   | TagChaosRevealTokenElderThing
   | TagChaosRevealTokenSkull
+  | TagChaosRevealTokenSymbol
   | TagChaosRevealTokenTablet
   | TagChaosSealRevealed
   | TagChaosSealToken0
