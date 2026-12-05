@@ -11,6 +11,10 @@ export const PROFILE_BUTTONS = 3;
 export const SWITCH_SQUARE =
 	'min-h-9 w-9 rounded-xl border border-primary-300 bg-white/70 hover:border-secondary-500 dark:border-primary-600 dark:bg-primary-950/40 dark:hover:border-secondary-400';
 
+/** The same, smaller: for the band once it sticks, where the page's content matters more. */
+export const SWITCH_SQUARE_COMPACT =
+	'min-h-7 w-7 rounded-lg text-xs border border-primary-300 bg-white/70 hover:border-secondary-500 dark:border-primary-600 dark:bg-primary-950/40 dark:hover:border-secondary-400';
+
 /** The current page in another profile. `base` is the URL prefix of the profile that shows. */
 export const samePage = (p: SwitchableProfile, base: string): string =>
 	p.base + page.url.pathname.slice(base.length);

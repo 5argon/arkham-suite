@@ -257,6 +257,8 @@
 	"framework_page_updating": "Updating…",
 	"framework_page_customize_this_page": "Customize this page",
 	"framework_page_back_to_top": "Back to top",
+	"framework_page_contents": "Contents",
+	"framework_page_contents_title": "On this page",
 	"framework_page_switch_profile": "Switch profile",
 	"framework_page_select_sub_profile": "Select a sub-profile of {name}",
 	"framework_page_sub_profile_of": "Sub-profile of",

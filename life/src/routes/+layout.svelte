@@ -18,6 +18,7 @@
 	} from '$lib/database/bootstrap';
 	import { saveStatus } from '$lib/database/save-status.svelte';
 	import { pageToolbar } from '$lib/components/page-toolbar.svelte';
+	import { isPublicView } from '$lib/profile/public-view';
 	import { preloader } from '$lib/preload/preloader.svelte';
 
 	import type { LayoutProps } from './$types';
@@ -83,6 +84,9 @@
 		if (page.route.id === '/new') goto('/');
 	}
 
+	/** A visitor's view of a public profile, without the app's tooling. */
+	const publicView = $derived(isPublicView({ id: page.route.id, params: page.params }));
+
 	const menus = $derived<Menu[]>([
 		{
 			label: m.menu_file(),
@@ -140,17 +144,18 @@
 
 <Body {theme}>
 	<ToastHost>
+		<!-- A visitor of a public profile gets the site's name and the theme switch only. -->
 		<HeaderBar
 			iconUrl="/image/icon/stat/agility.png"
 			onThemeChange={handleThemeChange}
 			siteName="arkham.life"
-			{menus}
+			menus={publicView ? undefined : menus}
 			sticky
 			{theme}
-			user={userInfo}
-			{save}
+			user={publicView ? undefined : userInfo}
+			save={publicView ? undefined : save}
 			{loading}
-			toolbar={pageToolbar.snippet ?? undefined}
+			toolbar={publicView ? undefined : (pageToolbar.snippet ?? undefined)}
 		/>
 
 		<Main>

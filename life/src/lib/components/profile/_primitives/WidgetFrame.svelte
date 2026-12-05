@@ -73,7 +73,7 @@ empty, as a visible blank to fill in.
 
 {#snippet heading()}
 	<span
-		class="bg-primary-100/90 dark:bg-primary-800/80 relative flex items-center gap-1.5 rounded px-2"
+		class="bg-primary-100/90 dark:bg-primary-800/80 relative flex items-center gap-1.5 rounded px-1.5 sm:px-2"
 	>
 		{#if iconSet}
 			<span class="leading-none">
@@ -89,11 +89,12 @@ empty, as a visible blank to fill in.
 
 <section
 	id={slug}
+	data-widget-title={title ?? undefined}
 	class="widget-frame border-primary-200 dark:border-primary-700 bg-primary-50/40 dark:bg-primary-900/20 relative scroll-mt-[calc(var(--header-height)+var(--band-height,4rem)+0.75rem)] overflow-hidden rounded-lg border"
 >
 	{#if title}
 		<div
-			class="group border-primary-200 dark:border-primary-700 bg-primary-100 dark:bg-primary-800/70 relative flex items-center overflow-hidden border-b px-4 py-2.5"
+			class="group border-primary-200 dark:border-primary-700 bg-primary-100 dark:bg-primary-800/70 relative flex items-center overflow-hidden border-b px-2.5 py-1.5 sm:px-4 sm:py-2.5"
 		>
 			{#if showImage}
 				<img
@@ -105,7 +106,7 @@ empty, as a visible blank to fill in.
 				/>
 			{/if}
 			<h3
-				class="text-secondary-900 dark:text-secondary-100 dark:text-shadow-primary-900/50 text-lg leading-tight font-semibold"
+				class="text-secondary-900 dark:text-secondary-100 dark:text-shadow-primary-900/50 text-sm leading-tight font-semibold sm:text-lg"
 			>
 				{#if slug}
 					<!-- Its ::after covers the header, under the info button. -->
@@ -150,7 +151,7 @@ empty, as a visible blank to fill in.
 			{/if}
 		</div>
 	{/if}
-	<div class="widget-frame__body dark:bg-primary-950/20 bg-primary-50/40 relative p-4">
+	<div class="widget-frame__body dark:bg-primary-950/20 bg-primary-50/40 relative p-3 sm:p-4">
 		{@render children()}
 	</div>
 </section>

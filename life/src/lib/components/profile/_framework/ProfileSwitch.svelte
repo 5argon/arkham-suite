@@ -10,6 +10,7 @@
 	import {
 		PROFILE_BUTTONS,
 		SWITCH_SQUARE,
+		SWITCH_SQUARE_COMPACT,
 		samePage,
 		type ProfileSwitching
 	} from './profile-switching.svelte';
@@ -17,13 +18,16 @@
 	let {
 		profiles,
 		base,
-		switching
+		switching,
+		compact = false
 	}: {
 		/** The profile itself, then its sub-profiles. */
 		profiles: SwitchableProfile[];
 		/** URL prefix of the profile that shows. */
 		base: string;
 		switching: ProfileSwitching;
+		/** Its square button smaller on a phone, once the band sticks. */
+		compact?: boolean;
 	} = $props();
 
 	const nameOf = (p: SwitchableProfile) => p.subject.name || m.common_unknown_profile();
@@ -77,7 +81,9 @@
 		}}
 		onmouseenter={(e) => tip.showText(hint, e)}
 		onmouseleave={tip.hide}
-		class="{SWITCH_SQUARE} flex cursor-pointer items-center justify-center text-black dark:text-white"
+		class="{compact
+			? SWITCH_SQUARE_COMPACT
+			: SWITCH_SQUARE} flex cursor-pointer items-center justify-center text-black dark:text-white"
 	>
 		<FaIcon icon={FaIconType.Swap} />
 	</button>

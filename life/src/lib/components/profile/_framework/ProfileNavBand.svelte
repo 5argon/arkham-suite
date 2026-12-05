@@ -1,8 +1,8 @@
-<!-- @component The band at the top of every profile page: who the profile is (a play group with its members) and whose sub-profile, where this page sits, a switch between the profile and its sub-profiles, and the pages one step away. Tinted apart from the widgets below. The first row sticks under the title bar, solid from then on; once the pages one step away have scrolled behind it, it offers a way back up to them. -->
+<!-- @component The band at the top of every profile page: who the profile is (a play group with its members) and whose sub-profile, where this page sits, a switch between the profile and its sub-profiles, and the pages one step away. Tinted apart from the widgets below. The first row sticks under the title bar, solid from then on; once the pages one step away have scrolled behind it, it offers the page's contents: every widget to jump to, and the way back up. -->
 <script lang="ts">
 	import { ArkhamIcon } from '@5argon/arkham-icon';
 	import { CardCircle, CardStrip, FaIcon, FaIconType, Modal } from '@5argon/arkham-life-ui';
-	import { onMount, type Snippet } from 'svelte';
+	import { onMount, tick, type Snippet } from 'svelte';
 	import { cardByCode } from '$lib/card-data';
 	import SubjectName from '$lib/components/SubjectName.svelte';
 	import SubjectNames from '$lib/components/SubjectNames.svelte';
@@ -15,7 +15,12 @@
 	import type { Crumb, LabelIcon, NavGroup } from './profile-nav';
 	import ProfileChooser from './ProfileChooser.svelte';
 	import ProfileSwitch from './ProfileSwitch.svelte';
-	import { PROFILE_BUTTONS, ProfileSwitching, SWITCH_SQUARE } from './profile-switching.svelte';
+	import {
+		PROFILE_BUTTONS,
+		ProfileSwitching,
+		SWITCH_SQUARE,
+		SWITCH_SQUARE_COMPACT
+	} from './profile-switching.svelte';
 
 	let {
 		subject,
@@ -56,6 +61,24 @@
 	}
 	onMount(check);
 
+	/** The page's widgets while its contents are open, read off the page when asked. */
+	let contents = $state<{ id: string; title: string }[] | null>(null);
+	function openContents() {
+		contents = [...document.querySelectorAll<HTMLElement>('section[data-widget-title][id]')].map(
+			(s) => ({ id: s.id, title: s.dataset.widgetTitle ?? '' })
+		);
+	}
+	/** Closes the contents, then goes to a widget, or to the top without one. */
+	async function goTo(id: string | null) {
+		contents = null;
+		await tick();
+		if (id === null) window.scrollTo({ top: 0 });
+		else {
+			document.getElementById(id)?.scrollIntoView({ block: 'start' });
+			history.replaceState(history.state, '', `#${id}`);
+		}
+	}
+
 	/** The title of the chooser while it is open. */
 	let choosing = $state<string | null>(null);
 	const switching = new ProfileSwitching(() => bar);
@@ -71,6 +94,11 @@
 		return () => observer.disconnect();
 	}
 	const tip = new HoverTipState();
+	/** Stuck on a phone, the row keeps only where the page is: the profile's name and the crumbs before
+	 *  the last are at the top of the page, where the band is whole. */
+	const hiddenStuck = $derived(stuck ? 'max-sm:hidden' : '');
+	/** On a page under the profile's home, the profile's name too. */
+	const hiddenStuckUnder = $derived(stuck && crumbs.length ? 'max-sm:hidden' : '');
 	const isCurrent = (href: string) => href === current.replace(/\/$/, '');
 
 	const groupRow = 'flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3';
@@ -102,12 +130,14 @@
 	<!-- One line, with whose sub-profile it is in front. On a phone a wide switch takes a line of its
 	     own above it. -->
 	<ol
-		class="flex min-h-10 min-w-0 flex-wrap items-center gap-x-1 gap-y-0.5 text-sm {wideSwitch
+		class="flex min-w-0 flex-wrap items-center gap-x-1 gap-y-0.5 text-sm {stuck
+			? 'min-h-7'
+			: 'min-h-10'} {wideSwitch
 			? 'order-last basis-full sm:order-none sm:flex-1'
 			: 'flex-1'}"
 	>
 		{#if host}
-			<li class="flex items-center gap-1 pl-1.5 text-xs">
+			<li class="flex items-center gap-1 pl-1.5 text-xs {hiddenStuck}">
 				<span class="text-secondary-700 dark:text-secondary-300 font-semibold"
 					>{m.framework_page_sub_profile_of()}</span
 				>
@@ -115,9 +145,12 @@
 					<SubjectName subject={host.subject} size="xs" />
 				</a>
 			</li>
-			<li aria-hidden="true" class="bg-primary-400/60 dark:bg-primary-500/60 mx-1.5 h-6 w-px"></li>
+			<li
+				aria-hidden="true"
+				class="bg-primary-400/60 dark:bg-primary-500/60 mx-1.5 h-6 w-px {hiddenStuck}"
+			></li>
 		{/if}
-		<li>
+		<li class={hiddenStuckUnder}>
 			{#if crumbs.length}
 				<a href={base} class="{crumbLink} flex items-center font-semibold">
 					{@render identity()}
@@ -131,9 +164,23 @@
 				</span>
 			{/if}
 		</li>
+		{#if stuck && crumbs.length}
+			<!-- Stuck on a phone: the way here in small text above the page it leads to. -->
+			<li
+				class="text-primary-500 dark:text-primary-400 hidden basis-full truncate px-1.5 text-[0.65rem] leading-tight max-sm:block"
+			>
+				<a href={base} class="hover:underline">{subject.name}</a>
+				{#each crumbs.slice(0, -1) as crumb (crumb.href)}
+					<span aria-hidden="true">{' › '}</span><a href={crumb.href} class="hover:underline"
+						>{crumb.label}</a
+					>
+				{/each}
+				<span aria-hidden="true">{' ›'}</span>
+			</li>
+		{/if}
 		{#each crumbs as crumb, i (crumb.href)}
-			<li aria-hidden="true" class="text-primary-400 dark:text-primary-500">›</li>
-			<li>
+			<li aria-hidden="true" class="text-primary-400 dark:text-primary-500 {hiddenStuck}">›</li>
+			<li class={i === crumbs.length - 1 ? '' : hiddenStuck}>
 				{#if i === crumbs.length - 1}
 					<span aria-current="page" class="px-1.5 py-0.5 font-semibold text-black dark:text-white"
 						>{@render linkLabel(crumb.label, crumb.icon, crumb.card)}</span
@@ -153,22 +200,25 @@
 				: 'shrink-0'}"
 		>
 			{#if profiles.length}
-				<ProfileSwitch {profiles} {base} {switching} />
+				<ProfileSwitch {profiles} {base} {switching} compact={stuck} />
 			{/if}
 			{#if scrolled}
-				<!-- The arrow alone on a phone and beside a switch, so the crumbs keep their line. -->
+				<!-- The icon alone on a phone and beside a switch, so the crumbs keep their line. -->
 				<button
 					type="button"
-					aria-label={m.framework_page_back_to_top()}
-					onclick={() => window.scrollTo({ top: 0 })}
+					aria-haspopup="dialog"
+					aria-label={m.framework_page_contents()}
+					onclick={openContents}
 					class="{profiles.length
-						? SWITCH_SQUARE
-						: pill} text-primary-700 dark:text-primary-200 flex shrink-0 cursor-pointer items-center justify-center gap-1.5"
+						? stuck
+							? SWITCH_SQUARE_COMPACT
+							: SWITCH_SQUARE
+						: stuck
+							? 'border-primary-300 dark:border-primary-600 dark:bg-primary-950/40 hover:border-secondary-500 dark:hover:border-secondary-400 rounded-full border bg-white/70 px-2.5 py-0.5 text-xs leading-tight whitespace-nowrap'
+							: pill} text-primary-700 dark:text-primary-200 flex shrink-0 cursor-pointer items-center justify-center gap-1.5"
 				>
-					<FaIcon icon={FaIconType.ArrowUp} />
-					<span class="hidden {profiles.length ? '' : 'sm:inline'}"
-						>{m.framework_page_back_to_top()}</span
-					>
+					<FaIcon icon={FaIconType.Contents} />
+					<span class="hidden {profiles.length ? '' : 'sm:inline'}">{m.framework_page_contents()}</span>
 				</button>
 			{/if}
 		</div>
@@ -260,6 +310,36 @@
 <div bind:this={end} class="mb-6"></div>
 <HoverTip {tip} />
 {#if chooser}
+	<Modal
+		isOpen={contents !== null}
+		onClose={() => (contents = null)}
+		maxWidth="md"
+		title={m.framework_page_contents_title()}
+	>
+		<button
+			type="button"
+			onclick={() => goTo(null)}
+			class="{pill} text-primary-700 dark:text-primary-200 mb-3 flex cursor-pointer items-center gap-1.5"
+		>
+			<FaIcon icon={FaIconType.ArrowUp} />
+			{m.framework_page_back_to_top()}
+		</button>
+		<ol class="columns-1 gap-x-4 text-sm sm:columns-2">
+			{#each contents ?? [] as widget (widget.id)}
+				<li class="break-inside-avoid">
+					<a
+						href="#{widget.id}"
+						onclick={(e) => {
+							e.preventDefault();
+							goTo(widget.id);
+						}}
+						class="text-primary-700 dark:text-primary-200 hover:bg-primary-200/60 dark:hover:bg-primary-800/60 block truncate rounded px-1.5 py-1 leading-tight"
+						>{widget.title}</a
+					>
+				</li>
+			{/each}
+		</ol>
+	</Modal>
 	<Modal
 		isOpen={choosing !== null}
 		onClose={() => (choosing = null)}
