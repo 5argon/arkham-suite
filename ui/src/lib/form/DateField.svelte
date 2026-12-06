@@ -21,6 +21,8 @@ form fields (TextInput, RadioButtons, etc.).
 		helpMd?: string;
 		/** Rich modal help as a snippet (e.g. an mdsvex doc); see FormLabelWithHelp. */
 		helpContent?: Snippet;
+		/** Where the help is written, opened in a new tab by the help button. */
+		helpHref?: string;
 		/** HTML form field name for native form submission. */
 		name?: string;
 		disabled?: boolean;
@@ -40,10 +42,11 @@ form fields (TextInput, RadioButtons, etc.).
 		help,
 		helpMd,
 		helpContent,
+		helpHref,
 		name,
 		disabled,
 		clearable,
-		onchange,
+		onchange
 	}: Prop = $props();
 
 	// When clearable and empty, we show a placeholder instead of the date input.
@@ -80,7 +83,7 @@ form fields (TextInput, RadioButtons, etc.).
 	}
 </script>
 
-<FormLabelWithHelp {label} {help} {helpMd} {helpContent} disableClick={true}>
+<FormLabelWithHelp {label} {help} {helpMd} {helpContent} {helpHref} disableClick={true}>
 	<div class="flex w-full items-center">
 		<!-- Hidden input always present so form submission sends the empty value -->
 		{#if name && !showInput}
@@ -93,10 +96,12 @@ form fields (TextInput, RadioButtons, etc.).
 				type="date"
 				{name}
 				{disabled}
-				value={value}
+				{value}
 				onchange={handleChange}
-				onblur={() => { if (!value) showInput = false; }}
-				class="bg-primary-50 dark:bg-primary-950 text-primary-900 dark:text-primary-100 min-w-0 flex-1 border-0 py-1.5 pl-2 pr-2 text-sm focus:outline-none focus:ring-0 {clearable
+				onblur={() => {
+					if (!value) showInput = false;
+				}}
+				class="bg-primary-50 dark:bg-primary-950 text-primary-900 dark:text-primary-100 min-w-0 flex-1 border-0 py-1.5 pr-2 pl-2 text-sm focus:ring-0 focus:outline-none {clearable
 					? 'rounded-l'
 					: 'rounded'}"
 			/>
@@ -117,7 +122,7 @@ form fields (TextInput, RadioButtons, etc.).
 				type="button"
 				onclick={() => (showInput = true)}
 				{disabled}
-				class="bg-primary-50 dark:bg-primary-950 text-primary-400 hover:text-primary-300 dark:hover:text-primary-500 w-full rounded border-0 py-1.5 pl-2 pr-2 text-left text-sm transition-colors"
+				class="bg-primary-50 dark:bg-primary-950 text-primary-400 hover:text-primary-300 dark:hover:text-primary-500 w-full rounded border-0 py-1.5 pr-2 pl-2 text-left text-sm transition-colors"
 			>
 				Not set
 			</button>

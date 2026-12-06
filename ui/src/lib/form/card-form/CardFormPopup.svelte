@@ -89,7 +89,7 @@
 			threshold: 0.2,
 			isCaseSensitive: false,
 			ignoreDiacritics: true,
-			shouldSort: true,
+			shouldSort: true
 		})
 	);
 
@@ -169,7 +169,7 @@
 			isPopupVisible: true,
 			onIndexChange,
 			onSelect,
-			onEscape: () => {}, // CardFormPopup doesn't handle escape, CardForm does
+			onEscape: () => {} // CardFormPopup doesn't handle escape, CardForm does
 		})
 	);
 </script>
@@ -193,8 +193,7 @@
 					type="button"
 					class={clsx(
 						'hover:bg-primary-100 dark:hover:bg-primary-800 w-full p-2 text-left transition-colors',
-						selectedIndex === i &&
-							'bg-primary-200 dark:bg-primary-700'
+						selectedIndex === i && 'bg-primary-200 dark:bg-primary-700'
 					)}
 					onmousedown={() => onSelect(card)}
 					onmouseenter={() => onIndexChange(i)}

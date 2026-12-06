@@ -25,6 +25,8 @@
 		helpMd?: string;
 		/** Rich modal help as a snippet (takes precedence over `helpMd`). */
 		helpContent?: Snippet;
+		/** Where the help is written, opened in a new tab by the help button. */
+		helpHref?: string;
 	}
 	let {
 		label,
@@ -35,7 +37,8 @@
 		hideLabel = false,
 		small = false,
 		helpMd,
-		helpContent
+		helpContent,
+		helpHref
 	}: Prop = $props();
 
 	function handleChange() {
@@ -48,18 +51,20 @@
 	class={clsx(
 		'inline-flex cursor-pointer items-center',
 		small
-			? 'text-primary-800 dark:text-primary-200 gap-1.5 rounded px-1.5 py-0.5 text-sm hover:bg-primary-200/60 active:bg-primary-300/60 dark:hover:bg-primary-700/50 dark:active:bg-primary-600/50'
+			? 'text-primary-800 dark:text-primary-200 hover:bg-primary-200/60 active:bg-primary-300/60 dark:hover:bg-primary-700/50 dark:active:bg-primary-600/50 gap-1.5 rounded px-1.5 py-0.5 text-sm'
 			: 'from-primary-300 to-primary-200 dark:from-primary-800 dark:to-primary-600 dark:border-primary-200 border-primary-500 gap-2 rounded-full border bg-gradient-to-r px-3 py-0.5 text-black hover:brightness-110 active:brightness-125 dark:bg-gradient-to-r dark:text-white dark:hover:brightness-110 dark:active:brightness-125'
 	)}
 >
 	<input
 		type="checkbox"
-		checked={checked}
+		{checked}
 		onchange={handleChange}
 		aria-label={label}
 		class={clsx(
 			'cursor-pointer transition duration-100 ease-in-out',
-			small ? 'accent-primary-600 h-3.5 w-3.5 rounded dark:accent-primary-300 dark:scheme-dark' : 'form-checkbox text-secondary-700 dark:text-secondary-400 h-4 w-4'
+			small
+				? 'accent-primary-600 dark:accent-primary-300 h-3.5 w-3.5 rounded dark:scheme-dark'
+				: 'form-checkbox text-secondary-700 dark:text-secondary-400 h-4 w-4'
 		)}
 	/>
 	{#if icon}
@@ -72,6 +77,6 @@
 		<span class="select-none">{label}</span>
 	{/if}
 </label>
-{#if helpMd || helpContent}
-	<HelpButton {label} {helpMd} {helpContent} class="ml-1" />
+{#if helpMd || helpContent || helpHref}
+	<HelpButton {label} {helpMd} {helpContent} {helpHref} class="ml-1" />
 {/if}

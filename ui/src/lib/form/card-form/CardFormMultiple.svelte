@@ -206,7 +206,7 @@
 									</div>
 									<button
 										type="button"
-										class="flex min-w-0 flex-1 gap-2 space-y-1 align-middle cursor-pointer text-left"
+										class="flex min-w-0 flex-1 cursor-pointer gap-2 space-y-1 text-left align-middle"
 										onclick={() => handleCardClick(card)}
 									>
 										<CardLine {card} meta={(entry as SelectedCardEntry).meta} />

@@ -28,7 +28,14 @@ Form component for managing a sequential list of items. Items can be added from 
 		emptyPlaceholder?: string;
 	}
 
-	let { label, help, sequence = $bindable(), choices, getLabel, emptyPlaceholder = m.form_sorting_placeholder() }: Prop = $props();
+	let {
+		label,
+		help,
+		sequence = $bindable(),
+		choices,
+		getLabel,
+		emptyPlaceholder = m.form_sorting_placeholder()
+	}: Prop = $props();
 
 	function addToSequence(value: T) {
 		if (!sequence.includes(value)) {

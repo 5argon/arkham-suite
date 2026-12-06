@@ -15,6 +15,8 @@
 		helpMd?: string;
 		/** Rich modal help as a snippet (takes precedence over `helpMd`). */
 		helpContent?: Snippet;
+		/** Where the help is written, opened in a new tab by the help button. */
+		helpHref?: string;
 		children: Snippet;
 
 		/**
@@ -23,19 +25,19 @@
 		 */
 		disableClick?: boolean;
 	}
-	const { label, help, helpMd, helpContent, children, disableClick }: Prop = $props();
+	const { label, help, helpMd, helpContent, helpHref, children, disableClick }: Prop = $props();
 </script>
 
 {#snippet inside()}
-	<div class="flex items-center text-primary-900 dark:text-primary-100 mt-2 min-h-4">
+	<div class="text-primary-900 dark:text-primary-100 mt-2 flex min-h-4 items-center">
 		<span class="text-xs">{label || '\u00A0'}</span>
 		{#if help}
 			<FormHelp {help}>
 				<span class="text-primary-500/50 ml-2"><HelpIcon /></span>
 			</FormHelp>
 		{/if}
-		{#if helpMd || helpContent}
-			<HelpButton {label} {helpMd} {helpContent} class="ml-2" />
+		{#if helpMd || helpContent || helpHref}
+			<HelpButton {label} {helpMd} {helpContent} {helpHref} class="ml-2" />
 		{/if}
 	</div>
 	<div class="relative flex w-full max-w-xl items-center">
@@ -52,4 +54,3 @@
 		{@render inside()}
 	</label>
 {/if}
-

@@ -1,7 +1,7 @@
 <!--
 @component
-Modal for importing multiple decks from URLs or IDs.
-Has three phases: input, loading, and result display with tabs.
+Modal for importing multiple decks from URLs or IDs, and with `deckFiles` from deck JSON files too
+(each a lone deck, see deck-json.ts). Has three phases: input, loading, and result display with tabs.
 -->
 <script lang="ts">
 	import type { Deck, LocalizationResolver } from '@5argon/arkham-kohaku';
@@ -19,6 +19,8 @@ Has three phases: input, loading, and result display with tabs.
 	import Tabs, { type TabItem } from '../navigation/Tabs.svelte';
 	import Button from '../button/Button.svelte';
 	import TextArea from '../form/TextArea.svelte';
+	import { FaIconType } from '../icon/fa-icon-type.js';
+	import { parseDeckJson } from './deck-json.js';
 	import * as m from '../paraglide/messages.js';
 
 	interface Prop {
@@ -61,6 +63,11 @@ Has three phases: input, loading, and result display with tabs.
 		 * recognize, e.g. a site-local deck URL. Checked in order.
 		 */
 		localSources?: LocalDeckSource[];
+		/**
+		 * Also offer loading deck JSON files (ArkhamDB's format, which arkham.build's deck export
+		 * uses). A file has no upgrade history, so each deck comes in alone; the form says so.
+		 */
+		deckFiles?: boolean;
 	}
 
 	export interface LocalDeckSource {
@@ -81,7 +88,8 @@ Has three phases: input, loading, and result display with tabs.
 		initialDeckIds = [],
 		batchImport = false,
 		previewMode = 'decklist',
-		localSources = []
+		localSources = [],
+		deckFiles = false
 	}: Prop = $props();
 
 	function localSourceFor(input: string): LocalDeckSource | undefined {
@@ -90,13 +98,42 @@ Has three phases: input, loading, and result display with tabs.
 
 	type Phase = 'input' | 'loading' | 'result';
 	type ImportResult = { success: true; deck: Deck } | { success: false; error: string };
+	/** What a result came from: an input line, or a file's name. */
+	type ImportedItem = { input: string; result: ImportResult };
 
 	let phase = $state<Phase>('input');
 	let deckInputs = $state<string[]>(['']);
 	let batchTextArea = $state<string>('');
 	let savedDeckInputs = $state<string[]>(['']); // Saved state for reset
 	let loadingProgress = $state({ current: 0, total: 0 });
-	let importResults = $state<ImportResult[]>([]);
+	let imported = $state<ImportedItem[]>([]);
+	const importResults = $derived(imported.map((i) => i.result));
+
+	/** Deck JSON files picked, read when picked. */
+	let files = $state<{ name: string; text: string }[]>([]);
+	let fileInput = $state<HTMLInputElement | undefined>();
+
+	async function pickFiles(event: Event) {
+		const el = event.currentTarget as HTMLInputElement;
+		const picked = [...(el.files ?? [])];
+		el.value = ''; // allow picking the same file again
+		const read = await Promise.all(
+			picked.map(async (f) => ({ name: f.name, text: await f.text().catch(() => '') }))
+		);
+		files = [...files, ...read.filter((f) => !files.some((o) => o.name === f.name))];
+	}
+
+	function fileResults(file: { name: string; text: string }): ImportedItem[] {
+		try {
+			return parseDeckJson(file.text).map((linked) => ({
+				input: file.name,
+				result: { success: true, deck: linkedAhdbDeckToDeck(linked, cardResolver, taboos) }
+			}));
+		} catch (error) {
+			const message = error instanceof Error ? error.message : m.form_unknown_error();
+			return [{ input: file.name, result: { success: false, error: message } }];
+		}
+	}
 	let activeTabIndex = $state(0);
 
 	// Initialize from props
@@ -171,7 +208,7 @@ Has three phases: input, loading, and result display with tabs.
 		return stats;
 	});
 
-	const canImport = $derived(validInputs.length > 0);
+	const canImport = $derived(validInputs.length > 0 || files.length > 0);
 
 	const canAddMore = $derived(limit === undefined || deckInputs.length < limit);
 
@@ -183,7 +220,7 @@ Has three phases: input, loading, and result display with tabs.
 
 		phase = 'loading';
 		loadingProgress = { current: 0, total: validInputs.length };
-		importResults = [];
+		imported = [];
 
 		// Custom fetch function that disables caching
 		const noCacheFetch = (input: string | URL | Request, init?: RequestInit) => {
@@ -209,15 +246,19 @@ Has three phases: input, loading, and result display with tabs.
 			}
 		});
 
-		importResults = await Promise.all(promises);
+		const fetched = await Promise.all(promises);
+		imported = [
+			...fetched.map((result, i) => ({ input: validInputs[i], result })),
+			...files.flatMap(fileResults)
+		];
 
 		// In batch mode, skip preview and directly call onConfirm with successful decks
 		if (batchImport) {
 			const successfulDecks = importResults
 				.filter((result): result is { success: true; deck: Deck } => result.success)
 				.map((result) => result.deck);
-			const failed = importResults.flatMap((result, i) =>
-				result.success ? [] : [{ input: validInputs[i], error: result.error }]
+			const failed = imported.flatMap(({ input, result }) =>
+				result.success ? [] : [{ input, error: result.error }]
 			);
 			onConfirm(successfulDecks, failed);
 		} else {
@@ -230,7 +271,7 @@ Has three phases: input, loading, and result display with tabs.
 		phase = 'input';
 		// Restore saved state instead of resetting to empty
 		deckInputs = [...savedDeckInputs];
-		importResults = [];
+		imported = [];
 		activeTabIndex = 0;
 	}
 
@@ -242,8 +283,12 @@ Has three phases: input, loading, and result display with tabs.
 	}
 
 	const tabs = $derived<TabItem[]>(
-		importResults.map((result, index) => ({
-			label: result.success ? result.deck.name : `${m.form_deck()} ${index + 1}`
+		imported.map(({ input, result }, index) => ({
+			label: result.success
+				? result.deck.name
+				: files.some((f) => f.name === input)
+					? input
+					: `${m.form_deck()} ${index + 1}`
 		}))
 	);
 
@@ -256,15 +301,52 @@ Has three phases: input, loading, and result display with tabs.
 	const modalMaxWidth = $derived(phase === 'result' ? 'full' : 'md');
 
 	const fetchButtonText = $derived.by(() => {
-		if (validInputs.length === 0) {
+		const count = validInputs.length + files.length;
+		if (count === 0) {
 			return m.button_fetch_decks();
-		} else if (validInputs.length === 1) {
-			return m.button_fetch_deck_singular({ count: validInputs.length.toString() });
+		} else if (count === 1) {
+			return m.button_fetch_deck_singular({ count: count.toString() });
 		} else {
-			return m.button_fetch_deck_plural({ count: validInputs.length.toString() });
+			return m.button_fetch_deck_plural({ count: count.toString() });
 		}
 	});
 </script>
+
+{#snippet deckFileSection()}
+	<div class="border-primary-300 dark:border-primary-700 mt-4 space-y-2 border-t pt-4">
+		<p class="text-sm font-semibold text-black dark:text-white">{m.form_deck_files_label()}</p>
+		<p class="text-primary-600 dark:text-primary-400 text-sm">{m.form_deck_files_help()}</p>
+		<input
+			bind:this={fileInput}
+			type="file"
+			accept=".json,application/json"
+			multiple
+			class="hidden"
+			onchange={pickFiles}
+		/>
+		<Button
+			label={m.form_deck_files_choose()}
+			icon={FaIconType.Import}
+			onClick={() => fileInput?.click()}
+		/>
+		{#if files.length > 0}
+			<ul class="space-y-1">
+				{#each files as file (file.name)}
+					<li class="flex items-center justify-between gap-2 text-sm text-black dark:text-white">
+						<span class="min-w-0 truncate">{file.name}</span>
+						<Button
+							label={m.form_deck_files_remove({ name: file.name })}
+							icon={FaIconType.Delete}
+							hideLabel
+							danger
+							onClick={() => (files = files.filter((f) => f !== file))}
+						/>
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
+{/snippet}
 
 <Modal
 	{isOpen}
@@ -327,6 +409,7 @@ https://arkham.build/share/asdfasdfasdfasd
 				{/if}
 			</div>
 		{/if}
+		{#if deckFiles}{@render deckFileSection()}{/if}
 	{:else if phase === 'loading'}
 		<div class="flex flex-col items-center gap-4 py-8">
 			<div
