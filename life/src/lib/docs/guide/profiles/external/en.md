@@ -1,5 +1,5 @@
 ---
-title: 'External Profiles'
+title: "View Someone's Profile"
 order: 3
 ---
 
@@ -8,22 +8,37 @@ order: 3
 	import DocButton from '$lib/docs/_components/DocButton.svelte';
 </script>
 
-<DocButton href="/p/external" label="Open External Profiles" icon={FaIconType.RightSingle} />
+<DocButton href="/p/view" label="Open View Someone's Profile" icon={FaIconType.RightSingle} />
 
-## Importing a profile
+This page opens a profile someone else compiled. You don't need a database of your own. It never adds anything to your database.
 
-Press **Import .ahlifepro…** and pick a profile file someone compiled and gave you. It joins the list under **Imported Profiles**.
+## Open a file
 
-## Frozen when it was compiled
+Press **Open .ahlifepro…** and pick the file someone gave you. It stays in this browser until you unload it, with **Unload** on this page or in the **Profile** menu. Opening another file replaces it.
 
-An imported profile shows what its owner compiled, as it was when they compiled it. It can't be customized or recompiled here. To see a newer version, import their newer file. A file of the same person replaces the old copy instead of adding a second one.
+## Open a link
 
-## Kept for any time
+Paste a Google Drive or Dropbox share link to an `.ahlifepro` and press **Open**. The file must be shared with anyone who has the link.
 
-An imported profile is kept in this browser and inside your `.ahlifedb` save file. You can view it any time, offline too, and after you load your save on another device. It stays apart from the players and play groups of your database.
+A linked profile is never kept. It downloads again every time you visit, so you always see what its owner shares now. When they replace the file with a newer one, the same link shows the newer profile.
 
-## Each imported profile
+The address of the profile's pages works as a link too. Copy it from any page to send someone straight there.
 
-- **View** shows it.
-- **Export .ahlifepro** saves the file again, to keep it or pass it on.
-- **Remove** takes it out of this browser and your database.
+## Bookmarks
+
+With a database of your own, you can keep a link to open again. Open the link, then choose **Bookmark This Profile** in the **Profile** menu. Your bookmarks are listed at the top of this page.
+
+A bookmark keeps only the link, labelled with the name and portrait the profile showed the last time it downloaded. Opening it downloads the profile again. Bookmarks are part of your database and its `.ahlifedb` save. A visit that finds the same name and portrait changes nothing that needs saving.
+
+## Sharing your own profile
+
+1. Compile your profile on [Compile Profile](/guides/profiles/compile).
+2. Upload the `.ahlifepro` to Google Drive or Dropbox and get its share link. On Google Drive, set it to **Anyone with the link**.
+3. Paste the share link here and press **Open**.
+4. Copy the address of the page that opens and share it.
+
+To update your profile later, replace the file behind the same share link. Uploading it as a new file gives it a new link. On Google Drive, upload the new file with **Manage versions**.
+
+## Read-only
+
+Someone else's profile shows what its owner compiled. It can't be customized or recompiled here.

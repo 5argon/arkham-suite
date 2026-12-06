@@ -51,14 +51,4 @@ describe('hydrateCompiledProfile', () => {
 		const hydrated = hydrateCompiledProfile(parsed);
 		expect(hydrated).toEqual(built);
 	});
-
-	it('rejects formats older than the current blob shapes', () => {
-		const doc = build();
-		const built = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
-		const file = {
-			...makeCompiledProfileFile(built.subject, built, '2026-01-01T00:00:00.000Z'),
-			v: 58
-		};
-		expect(() => parseCompiledProfileFile(JSON.parse(JSON.stringify(file)))).toThrow();
-	});
 });

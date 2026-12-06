@@ -45,10 +45,9 @@
 			{ label: m.home_overview_decks(), value: overview.decks },
 			{ label: m.home_overview_players(), value: overview.players }
 		];
-		if (overview.guests) out.push({ label: m.home_overview_guests(), value: overview.guests });
 		out.push({ label: m.home_overview_play_groups(), value: overview.playGroups });
-		if (overview.externalProfiles)
-			out.push({ label: m.home_overview_external(), value: overview.externalProfiles });
+		if (overview.bookmarks)
+			out.push({ label: m.home_overview_bookmarks(), value: overview.bookmarks });
 		return out;
 	});
 </script>

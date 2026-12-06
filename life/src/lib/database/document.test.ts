@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { importCampaignShare, serializeCampaignShare } from './campaign-share';
 import {
+	addBookmark,
 	addDeck,
 	addParticipant,
 	addOneOffGuest,
@@ -19,6 +20,8 @@ import {
 	findPlayGroup,
 	insertRecord,
 	parseDatabaseDocument,
+	relabelBookmark,
+	removeBookmark,
 	removeRecord,
 	removeDeck,
 	removeParticipant,
@@ -40,6 +43,7 @@ import {
 	type DatabaseDocument
 } from './document';
 import { listData } from './archive-list';
+import { DatabaseError } from './errors';
 import { resolvedParticipants } from './repository';
 import { collectUids, generateUniqueUid, normalizeUid, UID_PATTERN } from './uid';
 
@@ -60,14 +64,14 @@ describe('createEmptyDatabase', () => {
 	it('stamps the current format and an owner with a uid', () => {
 		const doc = seed();
 		expect(doc.formatVersion).toBe(DATABASE_FORMAT_VERSION);
-		expect(DATABASE_FORMAT_VERSION).toBe(3);
+		expect(DATABASE_FORMAT_VERSION).toBe(1);
 		expect(doc.owner.name).toBe('Keeper');
 		expect(doc.owner.uid).toMatch(UID_PATTERN);
 		expect(doc.players).toEqual([]);
 		expect(doc.playGroups).toEqual([]);
 		expect(doc.campaigns).toEqual([]);
 		expect(doc.standalones).toEqual([]);
-		expect(doc.loadedProfiles).toEqual([]);
+		expect(doc.bookmarks).toEqual([]);
 	});
 
 	it('defaults a missing icon to 01001', () => {
@@ -391,13 +395,10 @@ describe('import validation', () => {
 		expect(round.campaigns).toHaveLength(1);
 	});
 
-	it('fills lists absent from an older format-3 document', () => {
+	it('refuses a document missing one of its lists', () => {
 		const stored: Record<string, unknown> = JSON.parse(JSON.stringify(seed()));
 		delete stored.standalones;
-		delete stored.loadedProfiles;
-		const doc = parseDatabaseDocument(stored);
-		expect(doc.standalones).toEqual([]);
-		expect(doc.loadedProfiles).toEqual([]);
+		expect(() => parseDatabaseDocument(stored)).toThrow(DatabaseError);
 	});
 
 	it('rejects junk and any off-version format', () => {
@@ -466,14 +467,14 @@ describe('campaign share round-trip', () => {
 		for (const p of others) expect(resolveParticipant(docC, p).isGuest).toBe(true);
 	});
 
-	it('fills the lists a shared record lacks', () => {
+	it('refuses a shared record missing its logs or achievements', () => {
 		const docD = createEmptyDatabase({ name: 'Dana' });
-		const imported = importCampaignShare(docD, {
-			shareVersion: 1,
-			campaign: { title: 'Old', campaignCode: 'notz', participants: [], decks: [] }
-		});
-		expect(imported.logs).toEqual([]);
-		expect(imported.manualAchievements).toEqual([]);
+		expect(() =>
+			importCampaignShare(docD, {
+				shareVersion: 1,
+				campaign: { title: 'Old', campaignCode: 'notz', participants: [], decks: [] }
+			})
+		).toThrow(DatabaseError);
 	});
 
 	it('rejects a malformed / newer share file', () => {
@@ -573,5 +574,36 @@ describe('sub-profiles', () => {
 		expect(doc.owner.subProfiles).toEqual([bob]);
 		removePlayer(doc, bob);
 		expect(doc.owner).not.toHaveProperty('subProfiles');
+	});
+});
+
+describe('bookmarks', () => {
+	const pawley = {
+		kind: 'player' as const,
+		uid: '823-HE4-C4C',
+		name: 'Pawley',
+		iconCardCode: '01004',
+		members: []
+	};
+
+	it('keeps a link once and removes it', () => {
+		const doc = seed();
+		addBookmark(doc, { service: 'dr', id: 'a.b', subject: pawley });
+		addBookmark(doc, { service: 'dr', id: 'a.b', subject: pawley });
+		addBookmark(doc, { service: 'gd', id: 'a.b', subject: pawley });
+		expect(doc.bookmarks).toHaveLength(2);
+		removeBookmark(doc, 'dr', 'a.b');
+		expect(doc.bookmarks.map((b) => b.service)).toEqual(['gd']);
+	});
+
+	it('relabels only when the downloaded subject differs', () => {
+		const doc = seed();
+		addBookmark(doc, { service: 'dr', id: 'a.b', subject: pawley });
+		doc.updatedAt = 0;
+		relabelBookmark(doc, 'dr', 'a.b', { ...pawley });
+		expect(doc.updatedAt).toBe(0);
+		relabelBookmark(doc, 'dr', 'a.b', { ...pawley, name: 'Pawley M.' });
+		expect(doc.bookmarks[0].subject.name).toBe('Pawley M.');
+		expect(doc.updatedAt).toBeGreaterThan(0);
 	});
 });

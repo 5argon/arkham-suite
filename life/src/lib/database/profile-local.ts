@@ -317,7 +317,7 @@ function buildAchievementsData(records: CampaignRecord[]): ProfileAchievementsDa
 
 /** Whether the campaign itself is listed (calendar, campaigns played); its stats count either way. */
 function archiveVisible(c: DocCampaign, defaultViz: 'visible' | 'hidden'): boolean {
-	const v = c.displayInProfile ?? 'default';
+	const v = c.displayInProfile;
 	return v === 'default' ? defaultViz === 'visible' : v === 'visible';
 }
 
@@ -591,8 +591,8 @@ function metaSig(doc: DatabaseDocument, scope: ProfileScope): string {
 				c.startDate,
 				c.finishDate,
 				c.draft,
-				c.displayInProfile ?? 'default',
-				c.playerCount ?? 'auto',
+				c.displayInProfile,
+				c.playerCount,
 				pids,
 				logsToken(c)
 			].join('§')
@@ -637,7 +637,7 @@ function recordToken(c: DocCampaign): string {
 		c.campaignCode,
 		c.difficulty,
 		c.draft,
-		c.playerCount ?? 'auto',
+		c.playerCount,
 		c.multiHanded ?? false,
 		c.finishDate ?? '',
 		participants,

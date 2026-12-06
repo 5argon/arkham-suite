@@ -20,6 +20,10 @@
 	import { pageToolbar } from '$lib/components/page-toolbar.svelte';
 	import { isPublicView } from '$lib/profile/public-view';
 	import { preloader } from '$lib/preload/preloader.svelte';
+	import { parseProfileHandle } from '$lib/profile/profile-handle';
+	import { isHostedService, type HostedSource } from '$lib/viewer/hosted-source';
+	import { isViewerPath } from '$lib/viewer/viewer-paths';
+	import { viewer } from '$lib/viewer/viewer.svelte';
 
 	import type { LayoutProps } from './$types';
 
@@ -29,10 +33,13 @@
 
 	onMount(async () => {
 		theme = themeStorage.get();
+		void viewer.restore();
 		await ensureDatabaseLoaded();
 		const path = window.location.pathname;
-		// Home shows its own empty state; other routes need a database.
-		const gated = path !== '/' && !BOOTSTRAP_ROUTES.some((r) => path.startsWith(r));
+		// Home shows its own empty state, viewing someone's profile needs none; other routes need a
+		// database.
+		const gated =
+			path !== '/' && !isViewerPath(path) && !BOOTSTRAP_ROUTES.some((r) => path.startsWith(r));
 		if (databaseStore.status === 'empty' && gated) goto('/new');
 		else if (databaseStore.hasDatabase) void requestPersistentStorage();
 	});
@@ -86,6 +93,57 @@
 
 	/** A visitor's view of a public profile, without the app's tooling. */
 	const publicView = $derived(isPublicView({ id: page.route.id, params: page.params }));
+	/** Pages that work while the stored database can't be opened: help, viewing someone's profile,
+	 *  and Manage Database, which loads or deletes in its place. Every other page shows why it can't. */
+	const needsDatabase = $derived(
+		!isViewerPath(page.url.pathname) &&
+			!['/guides', '/about', '/database'].some(
+				(r) => page.url.pathname === r || page.url.pathname.startsWith(`${r}/`)
+			)
+	);
+
+	async function unloadOpenedProfile() {
+		await viewer.unload();
+		if ((page.params as { scope?: string }).scope === 'external') goto('/p/view');
+	}
+
+	/** The hosted profile this page shows, once it has downloaded. */
+	const hostedHere = $derived.by(() => {
+		const { scope, handle } = page.params as { scope?: string; handle?: string };
+		if (!scope || !handle || !isHostedService(scope)) return null;
+		const source: HostedSource = { service: scope, id: parseProfileHandle(handle).main };
+		const file = viewer.fileOf(scope, source.id);
+		return file ? { source, subject: file.subject } : null;
+	});
+
+	/** Viewing someone's profile: the one menu a visitor of a public profile gets too. */
+	const viewingItems = $derived<Menu['items']>([
+		{ label: m.menu_profile_external(), onClick: '/p/view' },
+		...(hostedHere && databaseStore.hasDatabase
+			? [
+					databaseStore.isBookmarked(hostedHere.source)
+						? {
+								label: m.menu_profile_unbookmark(),
+								onClick: () => databaseStore.removeBookmark(hostedHere.source)
+							}
+						: {
+								label: m.menu_profile_bookmark(),
+								onClick: () => databaseStore.addBookmark(hostedHere.source, hostedHere.subject)
+							}
+				]
+			: []),
+		...(viewer.file
+			? [
+					{
+						label: m.menu_profile_unload({ name: viewer.file.subject.name }),
+						onClick: unloadOpenedProfile
+					}
+				]
+			: [])
+	]);
+
+	/** The stored database can't be opened: only what works without it stays in the menus. */
+	const stuck = $derived(databaseStore.status === 'error');
 
 	const menus = $derived<Menu[]>([
 		{
@@ -98,8 +156,7 @@
 				},
 				{
 					label: m.menu_file_load(),
-					onClick: () => (dialog = 'load'),
-					disabled: databaseStore.status === 'error'
+					onClick: () => (dialog = 'load')
 				},
 				{ label: m.database_title(), onClick: '/database', separated: true }
 			]
@@ -107,24 +164,24 @@
 		{
 			label: m.menu_archive(),
 			items: [
-				{ label: m.menu_archive_campaign(), onClick: '/archive' },
-				{ label: m.menu_archive_standalone(), onClick: '/archive/standalone' },
-				{ label: m.menu_archive_deck(), onClick: '/decks' }
+				{ label: m.menu_archive_campaign(), onClick: '/archive', disabled: stuck },
+				{ label: m.menu_archive_standalone(), onClick: '/archive/standalone', disabled: stuck },
+				{ label: m.menu_archive_deck(), onClick: '/decks', disabled: stuck }
 			]
 		},
 		{
 			label: m.menu_profile(),
 			items: [
-				{ label: m.menu_profile_view(), onClick: '/p/view' },
-				{ label: m.menu_profile_compile(), onClick: '/p/compile' },
-				{ label: m.menu_profile_external(), onClick: '/p/external', separated: true }
+				{ label: m.menu_profile_view(), onClick: '/p', disabled: stuck },
+				{ label: m.menu_profile_compile(), onClick: '/p/compile', disabled: stuck },
+				...viewingItems.map((item, i) => (i ? item : { ...item, separated: true }))
 			]
 		},
 		{
 			label: m.menu_settings(),
 			items: [
-				{ label: m.players_title(), onClick: '/players' },
-				{ label: m.settings_title(), onClick: '/settings' }
+				{ label: m.players_title(), onClick: '/players', disabled: stuck },
+				{ label: m.settings_title(), onClick: '/settings', disabled: stuck }
 			]
 		},
 		{
@@ -150,7 +207,7 @@
 			iconUrl="/image/icon/stat/agility.png"
 			onThemeChange={handleThemeChange}
 			siteName="arkham.life"
-			menus={publicView ? undefined : menus}
+			menus={publicView ? [{ label: m.menu_profile(), items: viewingItems }] : menus}
 			sticky
 			{theme}
 			user={publicView ? undefined : userInfo}
@@ -160,10 +217,10 @@
 		/>
 
 		<Main>
-			{#if databaseStore.status === 'error'}
+			{#if databaseStore.status === 'error' && needsDatabase}
 				<DatabaseLoadError />
 			{:else}
-				{#if databaseStore.lastError}
+				{#if databaseStore.lastError && databaseStore.status !== 'error'}
 					<ErrorNotice class="mb-4">
 						{m.database_save_error({ error: databaseStore.lastError })}
 					</ErrorNotice>

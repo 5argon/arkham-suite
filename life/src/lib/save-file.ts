@@ -53,24 +53,6 @@ async function saveBlob(opts: {
 	return { name: suggestedName, bytes: blob.size };
 }
 
-export async function saveTextFile(opts: {
-	suggestedName: string;
-	text: string;
-	mime?: string;
-	extension?: string;
-	/** What the Save dialog calls this kind of file. */
-	description: string;
-}): Promise<SavedFile | null> {
-	const mime = opts.mime ?? 'application/json';
-	return saveBlob({
-		suggestedName: opts.suggestedName,
-		blob: new Blob([opts.text], { type: mime }),
-		mime,
-		extension: opts.extension ?? '.json',
-		description: opts.description
-	});
-}
-
 export async function saveBinaryFile(opts: {
 	suggestedName: string;
 	data: Uint8Array<ArrayBuffer> | Blob;

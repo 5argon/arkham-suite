@@ -1,14 +1,14 @@
 /**
- * arkham.life files: gzip-compressed JSON under a per-kind extension, or plain `.json` for
- * inspection. Reading tells the two apart by the gzip magic bytes, not the file name.
+ * arkham.life files: gzip-compressed JSON under a per-kind extension. Reading also takes the same
+ * JSON uncompressed, telling the two apart by the gzip magic bytes, not the file name: the site
+ * never writes it, but another program might.
  */
 import { gunzipSync, gzipSync, strFromU8, strToU8 } from 'fflate';
 
 import * as m from '$lib/paraglide/messages.js';
-import { saveBinaryFile, saveTextFile, type SavedFile } from '$lib/save-file';
+import { saveBinaryFile, type SavedFile } from '$lib/save-file';
 
 export type FileKind = 'db' | 'campaign' | 'profile';
-export type FileFormat = 'gzip' | 'json';
 
 export const FILE_EXTENSION: Record<FileKind, string> = {
 	db: '.ahlifedb',
@@ -46,18 +46,9 @@ export function fileStem(prefix: string, name: string, suffix = ''): string {
 export function saveArtifact(
 	kind: FileKind,
 	stem: string,
-	text: string,
-	format: FileFormat
+	text: string
 ): Promise<SavedFile | null> {
 	const description = fileDescription(kind);
-	if (format === 'json') {
-		return saveTextFile({
-			suggestedName: `${stem}.json`,
-			text,
-			extension: '.json',
-			description: m.database_file_json({ description })
-		});
-	}
 	const extension = FILE_EXTENSION[kind];
 	return saveBinaryFile({
 		suggestedName: stem + extension,

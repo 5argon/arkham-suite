@@ -9,8 +9,8 @@ import {
 	resolveProfileSettings,
 	type DifficultyTier
 } from '$lib/campaign/profile/profile-settings';
-import { parseProfileHandle, profileHandle } from '$lib/profile/profile-handle';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
+import type { HostedSource } from '$lib/viewer/hosted-source';
 
 import type { FreeDeckImportResult, ImportPlan } from './arkham-build-import';
 import { importCampaignShare } from './campaign-share';
@@ -29,13 +29,13 @@ import type {
 	LocalPlayer,
 	LocalPlayGroup,
 	ManualAchievement,
+	ProfileBookmark,
 	RecordGeneralFields,
 	StandaloneRecord
 } from './document';
 import { errorMessage } from './error-message';
 import { DatabaseError } from './errors';
 import { saveCompiledProfile, saveDatabase, saveUnreadableDatabase } from './export';
-import { hydrateCompiledProfile } from './hydrate-compiled-profile';
 import type { PersistenceAdapter } from './persistence';
 import { ACCOUNT_SUBJECT, CACHE_VERSION, type SubjectCache } from './profile-cache';
 import {
@@ -68,11 +68,12 @@ export class DatabaseStore {
 	#recomputeTimer: ReturnType<typeof setTimeout> | null = null;
 	/** Edits not yet written through the adapter. */
 	#dirty = false;
-	/** The stored value that failed to load, kept so it can be saved out before starting over. */
+	/** The stored value that failed to load, kept so it can be downloaded before it is replaced. */
 	#unreadable: unknown = null;
+	/** Whether that value was downloaded, so replacing it loses nothing. */
+	#unreadableSaved = $state(false);
 	/** Hydrated loaded profiles and sub-profiles by handle; null memoizes one that failed to
 	 *  hydrate. */
-	#hydratedLoaded = new Map<string, ProfilePayload | null>();
 
 	doc = $state<DatabaseDocument | null>(null);
 	/** Unknown until `init` has read storage, so the UI never flashes the empty state. */
@@ -85,9 +86,14 @@ export class DatabaseStore {
 		return this.doc !== null;
 	}
 
-	/** Whether the failed load left something to save out. */
+	/** Whether the failed load left something to download. */
 	get hasUnreadableCopy(): boolean {
 		return this.#unreadable != null;
+	}
+
+	/** Replacing the stored database would lose a copy that was never downloaded. */
+	get unreadableAtRisk(): boolean {
+		return this.status === 'error' && this.#unreadable != null && !this.#unreadableSaved;
 	}
 
 	/** Attach the adapter and load the stored document. Call once, on the client. */
@@ -154,21 +160,28 @@ export class DatabaseStore {
 
 	#replace(doc: DatabaseDocument | null): void {
 		this.#dirty = false;
-		this.#hydratedLoaded.clear();
 		this.doc = doc;
 		this.status = doc ? 'ready' : 'empty';
 	}
 
-	/** Save the stored value that failed to load, verbatim. */
+	/** Download the stored value that failed to load, verbatim: this version can't open it, but a
+	 *  script or a later version may. */
 	async saveUnreadableCopy(): Promise<boolean> {
-		return this.#unreadable != null && saveUnreadableDatabase(this.#unreadable);
+		const saved = this.#unreadable != null && (await saveUnreadableDatabase(this.#unreadable));
+		if (saved) this.#unreadableSaved = true;
+		return saved;
 	}
 
-	/** Drop the unreadable stored document so a new one can be created or loaded. */
+	/** Drop the unreadable stored database so a new one can be created or loaded. The browser's
+	 *  storage is deleted outright: it may be what could not be opened. */
 	async discardUnreadable(): Promise<void> {
-		await this.deleteDatabase();
+		this.#clearTimers();
+		await this.#adapter?.destroy();
 		this.#unreadable = null;
+		this.#unreadableSaved = false;
 		this.lastError = null;
+		this.#replace(null);
+		saveStatus.clear();
 	}
 
 	/** Append a shared record as a new copy, replacing the free decks it supersedes. Throws a
@@ -205,18 +218,13 @@ export class DatabaseStore {
 
 	/** Save the whole database as an `.ahlifedb` file; false when the user cancelled the dialog. */
 	async saveToFile(): Promise<boolean> {
-		return this.doc !== null && saveDatabase(this.doc, 'gzip');
-	}
-
-	/** Plain JSON for inspection; not a save. */
-	async exportJson(): Promise<void> {
-		if (this.doc) await saveDatabase(this.doc, 'json');
+		return this.doc !== null && saveDatabase(this.doc);
 	}
 
 	/** One person's or group's compiled profile. The account aggregate is never exported. */
-	async exportCompiledProfileFor(subjectUid: string, format: 'gzip' | 'json'): Promise<void> {
+	async exportCompiledProfileFor(subjectUid: string): Promise<void> {
 		const file = this.compileProfile(subjectUid);
-		if (file) await saveCompiledProfile(file, format);
+		if (file) await saveCompiledProfile(file);
 	}
 
 	/** The compiled profile of one person or group with their sub-profiles; null for the account. */
@@ -230,70 +238,30 @@ export class DatabaseStore {
 		return makeCompiledProfileFile(payload.subject, payload, new Date().toISOString(), subProfiles);
 	}
 
-	// ─── Loaded compiled profiles ────────────────────────────────────────────
+	// ─── Bookmarks ───────────────────────────────────────────────────────────
 
-	loadedSubjects(): {
-		subject: ProfileSubject;
-		subProfiles: ProfileSubject[];
-		exportedAt: string;
-	}[] {
-		return (this.doc?.loadedProfiles ?? []).map((f) => ({
-			subject: f.subject,
-			subProfiles: (f.subProfiles ?? []).map((sub) => sub.subject),
-			exportedAt: f.exportedAt
-		}));
+	bookmarks(): ProfileBookmark[] {
+		return this.doc?.bookmarks ?? [];
 	}
 
-	/** Who a loaded profile is about, then its sub-profiles; empty when it is not loaded. */
-	loadedProfileSubjects(uid: string): ProfileSubject[] {
-		const file = this.doc && ops.findLoadedProfile(this.doc, uid);
-		return file ? [file.subject, ...(file.subProfiles ?? []).map((sub) => sub.subject)] : [];
+	isBookmarked(source: HostedSource): boolean {
+		return !!this.doc && !!ops.findBookmark(this.doc, source.service, source.id);
 	}
 
-	/** Keep an opened `.ahlifepro`, replacing any earlier file for the same subject. */
-	loadCompiledProfile(file: CompiledProfileFile): void {
-		this.#forgetHydrated(file.subject.uid);
-		this.#mutate((d) => ops.addLoadedProfile(d, file));
+	addBookmark(source: HostedSource, subject: ProfileSubject): void {
+		this.#mutate((d) => ops.addBookmark(d, { ...source, subject }));
 	}
 
-	removeLoadedProfile(uid: string): void {
-		this.#forgetHydrated(uid);
-		this.#mutate((d) => ops.removeLoadedProfile(d, uid));
+	removeBookmark(source: HostedSource): void {
+		this.#mutate((d) => ops.removeBookmark(d, source.service, source.id));
 	}
 
-	/** Drop a loaded profile's hydrated payload and those of its sub-profiles. */
-	#forgetHydrated(uid: string): void {
-		for (const handle of this.#hydratedLoaded.keys())
-			if (parseProfileHandle(handle).main === uid) this.#hydratedLoaded.delete(handle);
-	}
-
-	/**
-	 * A loaded profile's payload, or one of its sub-profiles', hydrated from the stored file. Null
-	 * when it is not loaded or fails to hydrate. Never writes reactive state, so it is safe from a
-	 * `$derived`.
-	 */
-	getLoadedProfilePayload(uid: string, sub: string | null = null): ProfilePayload | null {
-		const main = this.doc && ops.findLoadedProfile(this.doc, uid);
-		const file =
-			sub === null ? main : main?.subProfiles?.find((nested) => nested.subject.uid === sub);
-		if (!file) return null;
-		const handle = profileHandle(uid, sub);
-		if (!this.#hydratedLoaded.has(handle)) {
-			let payload: ProfilePayload | null = null;
-			try {
-				payload = hydrateCompiledProfile(file);
-			} catch (e) {
-				console.error(`Loaded profile ${handle} could not be hydrated`, e);
-			}
-			this.#hydratedLoaded.set(handle, payload);
-		}
-		return this.#hydratedLoaded.get(handle) ?? null;
-	}
-
-	/** Save a kept `.ahlifepro` verbatim. */
-	async exportLoadedProfile(uid: string, format: 'gzip' | 'json'): Promise<void> {
-		const file = this.doc && ops.findLoadedProfile(this.doc, uid);
-		if (file) await saveCompiledProfile(file, format);
+	/** Label a bookmark with who its profile showed at the latest download. Leaves the database
+	 *  alone when nothing changed, so a visit never asks for a save by itself. */
+	relabelBookmark(source: HostedSource, subject: ProfileSubject): void {
+		const bookmark = this.doc && ops.findBookmark(this.doc, source.service, source.id);
+		if (!bookmark || ops.sameBookmarkSubject(bookmark.subject, subject)) return;
+		this.#mutate((d) => ops.relabelBookmark(d, source.service, source.id, subject));
 	}
 
 	/** Erase the database from this browser. Callers confirm first. */

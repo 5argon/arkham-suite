@@ -1,5 +1,5 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"about_page_title": "arkham.life | About",
-	"about_description": "The irresponsible Arkham Horror LCG campaign archiving system that you can build a game career profile page out of. This site is in development, I took it online for my own use. Not sure how you found out about this but you can mess around WITH NO GUARANTEE ABOUT ANYTHING. Don't get mad at me when your database suddenly won't open, or when you see anything that looks like AI slop because I didn't have the time to de-slop them yet. - 5argon"
+	"about_title": "About"
 }

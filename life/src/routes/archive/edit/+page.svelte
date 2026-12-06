@@ -141,12 +141,10 @@
 		leave(list);
 	}
 
-	let exportModalOpen = $state(false);
-	async function exportRecord(format: 'gzip' | 'json') {
-		exportModalOpen = false;
+	async function exportRecord() {
 		if (!databaseStore.doc) return;
-		const saved = await downloadCampaignShare(databaseStore.doc, id, format);
-		if (saved && format === 'gzip')
+		const saved = await downloadCampaignShare(databaseStore.doc, id);
+		if (saved)
 			toast.success(isStandalone ? m.archive_export_done_standalone() : m.archive_export_done());
 	}
 </script>
@@ -165,12 +163,7 @@
 	<DatabaseGate>
 		{#if record}
 			{#snippet actions()}
-				<Button
-					label={exportLabel}
-					icon={FaIconType.Export}
-					hideLabel
-					onClick={() => (exportModalOpen = true)}
-				/>
+				<Button label={exportLabel} icon={FaIconType.Export} hideLabel onClick={exportRecord} />
 				<Button
 					label={m.archive_history_button()}
 					icon={FaIconType.Reset}
@@ -277,28 +270,6 @@
 		? m.archive_history_restore_confirm_standalone()
 		: m.archive_history_restore_confirm()}
 </ConfirmModal>
-
-<Modal
-	isOpen={exportModalOpen}
-	onClose={() => (exportModalOpen = false)}
-	title={exportLabel}
-	maxWidth="sm"
->
-	<p class="mb-4 text-black dark:text-white">
-		{isStandalone ? m.archive_export_help_standalone() : m.archive_export_help()}
-	</p>
-	{#snippet footer()}
-		<div class="flex justify-end gap-2">
-			<Button label={m.archive_export_json()} onClick={() => exportRecord('json')} />
-			<Button
-				label={m.archive_export_ahlifecam()}
-				icon={FaIconType.Export}
-				highlighted
-				onClick={() => exportRecord('gzip')}
-			/>
-		</div>
-	{/snippet}
-</Modal>
 
 <SnapshotHistoryModal
 	isOpen={historyOpen}

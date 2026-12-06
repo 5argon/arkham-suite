@@ -4,14 +4,15 @@
  */
 import * as m from '$lib/paraglide/messages.js';
 
-import type { CompiledProfileFile } from './compiled-profile';
+import type { ProfileSubject } from '$lib/profile/profile-types';
+import type { HostedService } from '$lib/viewer/hosted-source';
 import { DatabaseError } from './errors';
 import type { ProfileCache } from './profile-cache';
 import { campaignName } from './record-names';
 import { generateUid, generateUniqueUid, normalizeUid } from './uid';
 
 /** Bumped only on a breaking change to this document's shape. */
-export const DATABASE_FORMAT_VERSION = 3;
+export const DATABASE_FORMAT_VERSION = 1;
 
 /** Portrait card for a person created without one. */
 const DEFAULT_ICON = '01001';
@@ -20,15 +21,12 @@ export type Difficulty = 'easy' | 'standard' | 'hard' | 'expert';
 
 /**
  * The head count a campaign is considered to have: `'auto'` = participants clamped to 4, a number
- * overrides it, `'unspecified'` = none. Absent on a record means `'auto'`.
+ * overrides it, `'unspecified'` = none.
  */
 export type PlayerCount = 'auto' | 'unspecified' | 1 | 2 | 3 | 4;
 
 /** The concrete head count, or `null` when there is none to show. */
-export function resolvePlayerCount(
-	setting: PlayerCount | undefined,
-	participantCount: number
-): number | null {
+export function resolvePlayerCount(setting: PlayerCount, participantCount: number): number | null {
 	if (setting === 'unspecified') return null;
 	if (typeof setting === 'number') return setting;
 	const n = Math.min(participantCount, 4);
@@ -39,7 +37,7 @@ export type SoloType = 'true-solo' | 'multi-handed';
 
 /** The solo flavour of a 1-player play, or `null` when it is not solo. */
 export function resolveSoloType(
-	setting: PlayerCount | undefined,
+	setting: PlayerCount,
 	participantCount: number,
 	multiHanded: boolean | undefined
 ): SoloType | null {
@@ -155,11 +153,11 @@ export interface CampaignRecord {
 	/** kohaku `Campaign` value, e.g. "notz"; empty for an unspecified campaign. */
 	campaignCode: string;
 	difficulty: Difficulty;
-	playerCount?: PlayerCount;
+	playerCount: PlayerCount;
 	/** One person piloted several decks; only meaningful when the resolved count is 1. */
 	multiHanded?: boolean;
 	draft: boolean;
-	displayInProfile?: DisplayInProfile;
+	displayInProfile: DisplayInProfile;
 	/** ms since epoch. */
 	startDate: number | null;
 	/** ms since epoch. */
@@ -201,8 +199,18 @@ export interface DatabaseDocument {
 	profileSettings?: string;
 	/** Derived; kept in memory only and rebuilt after load. */
 	profileCache?: ProfileCache;
-	/** Other people's opened `.ahlifepro` files, one per subject uid. */
-	loadedProfiles: CompiledProfileFile[];
+	/** Links to other people's hosted profiles, kept to open again. */
+	bookmarks: ProfileBookmark[];
+}
+
+/** A link to someone's profile hosted on Google Drive or Dropbox. Only the link is kept: the
+ *  profile downloads again on every visit. */
+export interface ProfileBookmark {
+	service: HostedService;
+	/** The file's id on the service, as in `/p/<service>/<id>`. */
+	id: string;
+	/** Who the profile showed at its latest download, to label the bookmark. */
+	subject: ProfileSubject;
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -253,7 +261,7 @@ export function createEmptyDatabase(owner: {
 		campaigns: [],
 		standalones: [],
 		freeDecks: [],
-		loadedProfiles: []
+		bookmarks: []
 	};
 }
 
@@ -924,56 +932,67 @@ export function removeFreeDecks(doc: DatabaseDocument, ids: readonly string[]): 
 	if (doc.freeDecks.length !== before) touch(doc);
 }
 
-// ─── Loaded compiled profiles ────────────────────────────────────────────────
+// ─── Bookmarks ───────────────────────────────────────────────────────────────
 
-export function findLoadedProfile(
+export function findBookmark(
 	doc: DatabaseDocument,
-	uid: string
-): CompiledProfileFile | undefined {
-	return doc.loadedProfiles.find((f) => f.subject.uid === uid);
+	service: HostedService,
+	id: string
+): ProfileBookmark | undefined {
+	return doc.bookmarks.find((b) => b.service === service && b.id === id);
 }
 
-/** Store an opened `.ahlifepro`, replacing any earlier file for the same subject. */
-export function addLoadedProfile(
-	doc: DatabaseDocument,
-	file: CompiledProfileFile
-): CompiledProfileFile {
-	const i = doc.loadedProfiles.findIndex((f) => f.subject.uid === file.subject.uid);
-	if (i >= 0) doc.loadedProfiles[i] = file;
-	else doc.loadedProfiles.push(file);
+/** Keep a link, unless it is kept already. */
+export function addBookmark(doc: DatabaseDocument, bookmark: ProfileBookmark): void {
+	if (findBookmark(doc, bookmark.service, bookmark.id)) return;
+	doc.bookmarks.push(bookmark);
 	touch(doc);
-	return file;
 }
 
-export function removeLoadedProfile(doc: DatabaseDocument, uid: string): void {
-	const before = doc.loadedProfiles.length;
-	doc.loadedProfiles = doc.loadedProfiles.filter((f) => f.subject.uid !== uid);
-	if (doc.loadedProfiles.length !== before) touch(doc);
+export function removeBookmark(doc: DatabaseDocument, service: HostedService, id: string): void {
+	const before = doc.bookmarks.length;
+	doc.bookmarks = doc.bookmarks.filter((b) => b.service !== service || b.id !== id);
+	if (doc.bookmarks.length !== before) touch(doc);
+}
+
+/** Whether two subjects label a bookmark the same. */
+export function sameBookmarkSubject(a: ProfileSubject, b: ProfileSubject): boolean {
+	return JSON.stringify(a) === JSON.stringify(b);
+}
+
+/** Label a bookmark with who its profile showed at the latest download. Changes the document only
+ *  when that differs, so a visit that finds the same profile leaves nothing to save. */
+export function relabelBookmark(
+	doc: DatabaseDocument,
+	service: HostedService,
+	id: string,
+	subject: ProfileSubject
+): void {
+	const bookmark = findBookmark(doc, service, id);
+	if (!bookmark || sameBookmarkSubject(bookmark.subject, subject)) return;
+	bookmark.subject = subject;
+	touch(doc);
 }
 
 // ─── Parsing ─────────────────────────────────────────────────────────────────
 
-/** The stored shape: lists added within format 3 may be absent. */
-type AddedLists = 'playGroups' | 'standalones' | 'freeDecks' | 'loadedProfiles';
-type StoredDocument = Omit<DatabaseDocument, AddedLists> &
-	Partial<Pick<DatabaseDocument, AddedLists>>;
-
-function isStoredDocument(value: unknown): value is StoredDocument {
+function isDatabaseDocument(value: unknown): value is DatabaseDocument {
 	if (typeof value !== 'object' || value === null) return false;
 	const v = value as Record<string, unknown>;
 	return (
 		typeof v.formatVersion === 'number' &&
 		typeof v.owner === 'object' &&
 		v.owner !== null &&
-		Array.isArray(v.players) &&
-		Array.isArray(v.campaigns)
+		['players', 'playGroups', 'campaigns', 'standalones', 'freeDecks', 'bookmarks'].every((list) =>
+			Array.isArray(v[list])
+		)
 	);
 }
 
-/** Validate a stored/opened value as a current-format document and fill absent lists. Throws a
- *  `DatabaseError` for anything else. */
+/** Validate a stored/opened value as a current-format document. Throws a `DatabaseError` for
+ *  anything else. */
 export function parseDatabaseDocument(value: unknown): DatabaseDocument {
-	if (!isStoredDocument(value)) {
+	if (!isDatabaseDocument(value)) {
 		throw new DatabaseError('database-unrecognized');
 	}
 	if (value.formatVersion !== DATABASE_FORMAT_VERSION) {
@@ -982,11 +1001,5 @@ export function parseDatabaseDocument(value: unknown): DatabaseDocument {
 			expected: DATABASE_FORMAT_VERSION
 		});
 	}
-	return {
-		...value,
-		playGroups: value.playGroups ?? [],
-		standalones: value.standalones ?? [],
-		freeDecks: value.freeDecks ?? [],
-		loadedProfiles: value.loadedProfiles ?? []
-	};
+	return value;
 }

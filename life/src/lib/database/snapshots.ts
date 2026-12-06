@@ -16,8 +16,8 @@ export interface SnapshotMeta {
 	campaignTitle: string;
 	/** ms since epoch. */
 	takenAt: number;
-	/** The record's `updatedAt` when taken; absent on older snapshots. */
-	recordUpdatedAt?: number;
+	/** The record's `updatedAt` when taken. */
+	recordUpdatedAt: number;
 }
 
 interface SnapshotRecord extends SnapshotMeta {

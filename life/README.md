@@ -55,20 +55,23 @@ A per-subject precompute **cache** (`src/lib/database/profile-cache.ts`) keeps p
 
 ## Routes
 
-| Route                                                                 | Purpose                                                                                      |
-| --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `/`                                                                   | Home, with what the Database holds and the file it is saved in                               |
-| `/new`                                                                | Create a Database                                                                            |
-| `/archive`, `/archive/new`, `/archive/edit`, `/archive/import-export` | The Campaign Archive                                                                         |
-| `/players`                                                            | Manage You, Other Players, and Play Groups                                                   |
-| `/p`                                                                  | List of profiles (you, players, play groups)                                                 |
-| `/p/view`, `/p/compile`, `/p/external`                                | The same list for one thing at a time, from the Profile menu                                 |
-| `/p/private/[uid]`                                                    | A profile — `home` / `campaigns` / `cards` / `investigators`, each with a `customize` editor |
-| `/database`                                                           | Save, load, or delete the Database                                                           |
-| `/settings`                                                           | Account-wide profile settings (owned products, tracked tiers, defaults)                      |
-| `/guides`                                                             | How arkham.life works                                                                        |
-| `/guides/[...path]`                                                   | A guide page, one per folder in `src/lib/docs/guide/` (title and order in its frontmatter)   |
-| `/about`                                                              | What arkham.life is                                                                          |
+| Route                                                          | Purpose                                                                                      |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `/`                                                            | Home, with what the Database holds and the file it is saved in                               |
+| `/new`                                                         | Create a Database                                                                            |
+| `/archive`, `/archive/new`, `/archive/edit`, `/archive/import` | The Campaign Archive                                                                         |
+| `/players`                                                     | Manage You, Other Players, and Play Groups                                                   |
+| `/p`, `/p/compile`                                             | Your profiles, to view or to compile                                                         |
+| `/p/view`                                                      | View someone's profile: open an `.ahlifepro` or a Google Drive / Dropbox link, no database   |
+| `/p?gd=[id]`, `/p?dr=[id].[rlkey]`                             | Short link to a profile hosted on Google Drive / Dropbox                                     |
+| `/p/private/[uid]`                                             | A profile — `home` / `campaigns` / `cards` / `investigators`, each with a `customize` editor |
+| `/p/external/[uid]`                                            | An opened `.ahlifepro`, kept in this browser until unloaded                                  |
+| `/p/gd/[id]`, `/p/dr/[id].[rlkey]`                             | A hosted profile, downloaded on every visit                                                  |
+| `/database`                                                    | Save, load, or delete the Database                                                           |
+| `/settings`                                                    | Account-wide profile settings (owned products, tracked tiers, defaults)                      |
+| `/guides`                                                      | How arkham.life works                                                                        |
+| `/guides/[...path]`                                            | A guide page, one per folder in `src/lib/docs/guide/` (title and order in its frontmatter)   |
+| `/about`                                                       | What arkham.life is                                                                          |
 
 The File menu of the title bar saves and loads the Database in dialogs over any page (`src/lib/components/database/DatabaseDialogs.svelte`).
 

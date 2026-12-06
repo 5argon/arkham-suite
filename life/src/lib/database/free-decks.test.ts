@@ -15,7 +15,6 @@ import {
 	createEmptyDatabase,
 	findFreeDeck,
 	freeDecksOf,
-	parseDatabaseDocument,
 	removeFreeDecks,
 	removePlayer,
 	updateFreeDeck,
@@ -51,12 +50,9 @@ function seed() {
 }
 
 describe('free decks in the document', () => {
-	it('a new database has none, and an older stored one gains the list', () => {
+	it('a new database has none', () => {
 		const { doc } = seed();
 		expect(doc.freeDecks).toEqual([]);
-		const stored = JSON.parse(JSON.stringify(doc)) as Record<string, unknown>;
-		delete stored.freeDecks;
-		expect(parseDatabaseDocument(stored).freeDecks).toEqual([]);
 	});
 
 	it('adds decks and investigator-only plays for a roster member only', () => {

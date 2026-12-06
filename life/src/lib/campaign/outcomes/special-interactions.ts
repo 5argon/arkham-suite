@@ -31,9 +31,8 @@ export interface SpecialInteractionState {
 	/** Investigators that satisfied a roster gate, most recent first, capped; empty for
 	 *  log-proven moments. */
 	triggeredBy: CardCode[];
-	/** The plays that triggered it, most recent first: its decks are theirs. Absent in a format 87
-	 *  file. */
-	plays?: SpecialInteractionPlay[];
+	/** The plays that triggered it, most recent first: its decks are theirs. */
+	plays: SpecialInteractionPlay[];
 }
 
 export interface CampaignSpecialInteractions {

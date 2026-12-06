@@ -82,7 +82,7 @@
 			<div class="mt-3">
 				<FilePickerButton
 					label={m.archive_import_choose_file()}
-					accept=".ahlifecam,.json,application/gzip,application/json"
+					accept=".ahlifecam,application/gzip"
 					disabled={busy}
 					onFile={handleImportSharedCampaign}
 				/>

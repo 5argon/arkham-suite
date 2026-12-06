@@ -14,7 +14,7 @@ import {
 	standaloneDetailWidgetIds
 } from './profile-widgets';
 import { ILLUSTRATORS } from '$lib/campaign/utils/illustrators';
-import { DECK_PANES, full, split } from './widget-def';
+import { full, split } from './widget-def';
 
 const PRODUCT_VALUES = new Set<string>(Object.values(Product));
 
@@ -142,9 +142,7 @@ export type ProfileRow =
 	| { kind: 'split'; left: WidgetSlot | null; right: WidgetSlot | null };
 
 export interface ProfileSettings {
-	/** 6 counts the latest taboo list unless turned off; in 5 an absent or false `taboo` was only the
-	 *  old default, so it reads as on. */
-	v: 6;
+	v: 1;
 	/** `null` = owns everything that is out. */
 	ownedProducts: Product[] | null;
 	/** Tiers whose plays count; `[]` = all tiers. */
@@ -160,44 +158,44 @@ export interface ProfileSettings {
 	/** Standalone detail layouts by page key (`side.ttn`); a missing key uses its default layout. */
 	standalones: Record<string, ProfileRow[]>;
 	/** Hide everything that needs data beyond the campaign log. */
-	logOnly?: boolean;
+	logOnly: boolean;
 	/** Log-only mode for one campaign, by slug. */
-	campaignLogOnly?: Record<string, boolean>;
+	campaignLogOnly: Record<string, boolean>;
 	/** Hide the campaigns: the Campaigns and Standalones pages, every widget read from campaign
 	 *  records, and the records on the Player Cards and Investigators pages. */
-	hideCampaigns?: boolean;
+	hideCampaigns: boolean;
 	/** Hide the Player Cards and Investigators pages and their widgets, which are read from decks. */
-	hidePlayerCards?: boolean;
+	hidePlayerCards: boolean;
 	/** Keep the decks behind a count to themselves: no count can be clicked to list them. */
-	hideCountedDecks?: boolean;
+	hideCountedDecks: boolean;
 	/** Widgets' "Lv. 0 / Lv. 1~5" checkboxes start ticked. */
-	splitLevels?: boolean;
+	splitLevels: boolean;
 	/** The checkbox counting parallel investigators apart starts ticked. */
-	parallelApart?: boolean;
+	parallelApart: boolean;
 	/** A Chapter 1 investigator's player card widgets count only Chapter 1 cards. */
-	chapterOneCardsOnly?: boolean;
+	chapterOneCardsOnly: boolean;
 	/** A Chapter 2 investigator's player card widgets count only Chapter 2 cards. */
-	chapterTwoCardsOnly?: boolean;
+	chapterTwoCardsOnly: boolean;
 	/** Each card counts as both its printed text and the latest taboo list's, for every deck, and the
 	 *  Extra page shows the cards that list forbids. On unless turned off. */
-	taboo?: boolean;
+	taboo: boolean;
 	/** The coverage awards given; `[]` gives none. */
 	coverageAwards: CoverageAward[];
-	/** How they show; stars only when absent. */
-	coverageIndicators?: CoverageIndicators;
+	/** How they show. */
+	coverageIndicators: CoverageIndicators;
 	/** Take the players' own campaign names out of the `.ahlifepro` file. */
-	stripCampaignNames?: boolean;
+	stripCampaignNames: boolean;
 	/** Take their deck names out of it. */
-	stripDeckNames?: boolean;
+	stripDeckNames: boolean;
 	/** Take the dates out of it, keeping their order. */
-	stripDates?: boolean;
+	stripDates: boolean;
 	/** Take those out of the private profiles too. */
-	stripPrivateToo?: boolean;
+	stripPrivateToo: boolean;
 	/** Treat each Return-to box's plays as plays of its original campaign: one campaign everywhere,
 	 *  with the Return-to box's extra scenarios and endings joined in, and no Return-to pages. */
-	combineReturnTo?: boolean;
+	combineReturnTo: boolean;
 	/** Show every page with its default layout. The stored layouts stay, for when it is off. */
-	alwaysDefaultLayouts?: boolean;
+	alwaysDefaultLayouts: boolean;
 }
 
 export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
@@ -401,7 +399,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 }
 
 export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
-	v: 6,
+	v: 1,
 	ownedProducts: null,
 	trackedTiers: ['standard', 'hard'],
 	trackedCampaignGroups: [...ALL_CAMPAIGN_GROUPS],
@@ -464,68 +462,32 @@ function normalizeCampaignLogOnly(raw: unknown): Record<string, boolean> {
 	return out;
 }
 
-/** Widget ids a stored layout may still name, with the id each one became. */
-const RENAMED_WIDGETS: Record<string, string> = {
-	fortuneEvents: 'fortuneCards',
-	investigatorRoster: 'investigatorUsage',
-	cardLoadout: 'cardSlots',
-	yorickSoakAssets: 'yorickExpendableAssets',
-	ritaEvade: 'evadeActionUsage',
-	ritaEvadePayoff: 'evadePayoffUsage',
-	jennyBigMoney: 'bigMoneyUsage',
-	jennyBigSpending: 'bigSpendingUsage',
-	ritaEvadeConsequence: 'evadeConsequenceUsage',
-	regularSpell: 'marieSpellAssets',
-	marieSpellActions: 'marieSpellAssets',
-	tommySoakAssets: 'tommyBigSoak'
-};
-
-/** Widgets no longer offered on a pane, with the one that took their place there. */
-const REPLACED_ON_PANE: Partial<Record<SharedPaneId, Record<string, string>>> = {
-	home: { clearGrid: 'campaignOverview' },
-	campaignsHome: {
-		campaignTiles: 'campaignOverview',
-		campaignTilesChapterOne: 'campaignOverview',
-		campaignTilesChapterTwo: 'campaignOverview'
-	},
-	cardClassDetail: { level5Cards: 'classLevel3To5Cards' }
-};
-
 function normalizeSlot(
 	raw: unknown,
 	seen: Set<string>,
 	allowFullWidth: boolean,
-	allows: (id: string) => boolean,
-	replaced: Record<string, string> = {}
+	allows: (id: string) => boolean
 ): WidgetSlot | null {
 	if (!raw || typeof raw !== 'object') return null;
-	const { id: stored, config } = raw as WidgetSlot;
-	const renamed = typeof stored === 'string' ? (RENAMED_WIDGETS[stored] ?? stored) : stored;
-	// A replacing widget takes none of the options of the one it replaces.
-	const replacement = typeof renamed === 'string' ? replaced[renamed] : undefined;
-	const id = replacement ?? renamed;
+	const { id, config } = raw as WidgetSlot;
 	if (typeof id !== 'string' || !allows(id) || seen.has(id)) return null;
 	if (!allowFullWidth && isFullWidth(id)) return null;
 	seen.add(id);
-	return config && !replacement ? { id, config } : { id };
+	return config ? { id, config } : { id };
 }
 
-function normalizeRows(
-	raw: unknown,
-	allows: (id: string) => boolean,
-	replaced: Record<string, string> = {}
-): ProfileRow[] {
+function normalizeRows(raw: unknown, allows: (id: string) => boolean): ProfileRow[] {
 	if (!Array.isArray(raw)) return [];
 	const seen = new Set<string>();
 	const out: ProfileRow[] = [];
 	for (const r of raw) {
 		if (!r || typeof r !== 'object') continue;
 		if (r.kind === 'full') {
-			const slot = normalizeSlot(r.slot, seen, true, allows, replaced);
+			const slot = normalizeSlot(r.slot, seen, true, allows);
 			if (slot) out.push({ kind: 'full', slot });
 		} else if (r.kind === 'split') {
-			const left = normalizeSlot(r.left, seen, false, allows, replaced);
-			const right = normalizeSlot(r.right, seen, false, allows, replaced);
+			const left = normalizeSlot(r.left, seen, false, allows);
+			const right = normalizeSlot(r.right, seen, false, allows);
 			if (left || right) out.push({ kind: 'split', left, right });
 		}
 	}
@@ -556,13 +518,6 @@ function normalizeStandalones(raw: unknown): Record<string, ProfileRow[]> {
 	return out;
 }
 
-/** Settings saved before `combineReturnTo` had two switches: counting Return-to plays toward the
- *  original, and hiding the Return-to pages. Both on is what combining means. */
-function readCombineReturnTo(p: Record<string, unknown>): boolean {
-	if (typeof p.combineReturnTo === 'boolean') return p.combineReturnTo;
-	return p.mergeReturnToStats !== false && p.hideReturnToCampaigns === true;
-}
-
 /** Parse and validate stored settings (a JSON string or an object). */
 export function resolveProfileSettings(
 	raw: string | null | undefined | ProfileSettings
@@ -590,52 +545,42 @@ export function resolveProfileSettings(
 		logOnly: p.logOnly === true,
 		campaignLogOnly: normalizeCampaignLogOnly(p.campaignLogOnly),
 		hideCampaigns: p.hideCampaigns === true,
-		// `campaignCategoriesOnly` is the older name of the same setting.
-		hidePlayerCards:
-			p.hidePlayerCards === true ||
-			(p as { campaignCategoriesOnly?: boolean }).campaignCategoriesOnly === true,
+		hidePlayerCards: p.hidePlayerCards === true,
 		hideCountedDecks: p.hideCountedDecks === true,
 		splitLevels: p.splitLevels === true,
 		parallelApart: p.parallelApart === true,
 		chapterOneCardsOnly: p.chapterOneCardsOnly === true,
 		chapterTwoCardsOnly: p.chapterTwoCardsOnly === true,
-		taboo: (p as { v?: number }).v === 6 ? p.taboo !== false : true,
+		taboo: p.taboo !== false,
 		coverageAwards: pickValid(p.coverageAwards, COVERAGE_AWARDS, [...COVERAGE_AWARDS]),
 		coverageIndicators: readCoverageIndicators(p.coverageIndicators),
 		stripCampaignNames: p.stripCampaignNames === true,
 		stripDeckNames: p.stripDeckNames === true,
 		stripDates: p.stripDates === true,
 		stripPrivateToo: p.stripPrivateToo === true,
-		combineReturnTo: readCombineReturnTo(p),
+		combineReturnTo: p.combineReturnTo === true,
 		alwaysDefaultLayouts: p.alwaysDefaultLayouts === true
 	};
-	// Format 4 predates the rebuilt Player Cards and Investigators pages: those pages take the new
-	// defaults, every other layout is kept.
-	const version = (p as { v?: number }).v;
-	if (version !== 4 && version !== 5 && version !== 6) return fresh(globals);
+	// Layouts of an unknown format can't be read: the defaults take their place.
+	if (p.v !== 1) return fresh(globals);
 	const defaults = freshDefaultPanes();
 
 	const panes = Object.fromEntries(
 		SHARED_PANES.map((pane) => {
 			const stored = p.panes?.[pane];
-			if (stored === undefined || (version === 4 && DECK_PANES.includes(pane)))
-				return [pane, defaults[pane]];
+			if (stored === undefined) return [pane, defaults[pane]];
 			return [
 				pane,
-				normalizeRows(
-					stored,
-					(id) => {
-						const def = WIDGET_BY_ID[id];
-						return !!def && isSharedWidget(def) && def.panes.includes(pane);
-					},
-					REPLACED_ON_PANE[pane]
-				)
+				normalizeRows(stored, (id) => {
+					const def = WIDGET_BY_ID[id];
+					return !!def && isSharedWidget(def) && def.panes.includes(pane);
+				})
 			];
 		})
 	) as Record<SharedPaneId, ProfileRow[]>;
 
 	return {
-		v: 6,
+		v: 1,
 		...globals,
 		panes,
 		campaigns: normalizeCampaigns(p.campaigns),

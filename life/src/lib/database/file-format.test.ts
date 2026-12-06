@@ -23,19 +23,6 @@ describe('file-format', () => {
 		expect(await readDataFile(fileFrom(text, 'old-export.json'))).toEqual(sample);
 	});
 
-	it('reads a gzip stream written by pako, which wrote every file before fflate', async () => {
-		// pako.gzip of a small database document, with non-ASCII text.
-		const pakoGzip =
-			'H4sIAAAAAAAAA6vmUlBQSssvyk0sCUstKs7Mz1OyUjDWAYnml+elFilZKVRzKSgoKCiVZqYoWSkoOTo56xq5uOq6uXso6UBk8hJzU0FS3odXphakFik8mrMMJpWZnJ/nnFiU4pyfAlZiYGhgYKjEpaBQC7aiICexMrWoWMlKIToWLJCcmFuQmJmeBxHiqgUAzT718J8AAAA=';
-		const bytes = Uint8Array.from(atob(pakoGzip), (c) => c.charCodeAt(0));
-		expect(await readDataFile(fileFrom(bytes, 'old.ahlifedb'))).toEqual({
-			formatVersion: 3,
-			owner: { uid: 'ABC-2DE-FGH', name: 'Kéeper ✦', iconCardCode: '01001' },
-			players: [],
-			campaigns: []
-		});
-	});
-
 	it('produces a real gzip stream (magic bytes 1f 8b)', () => {
 		const bytes = gzipJsonText('{"a":1}');
 		expect([bytes[0], bytes[1]]).toEqual([0x1f, 0x8b]);

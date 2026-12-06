@@ -574,7 +574,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		family: c.family
 	})),
 	rewardsUnlocked: widget(RewardCards, (c) => ({
-		rewards: (c.payload.rewards ?? []).filter(
+		rewards: c.payload.rewards.filter(
 			(r) => r.earned.total > 0 || isCardOwned(cardByCode(r.code)?.product, trackedProducts(c))
 		)
 	})),
@@ -1039,8 +1039,6 @@ function pageReward(c: RenderContext): RewardUnlock | null {
 	const catalogue = stat && getCampaignLog(stat.catalogueCode)?.db.code;
 	if (!stat || !catalogue) return null;
 	return (
-		(c.payload.rewards ?? []).find(
-			(r) => r.catalogue === catalogue && r.scenario === stat.scenario
-		) ?? null
+		c.payload.rewards.find((r) => r.catalogue === catalogue && r.scenario === stat.scenario) ?? null
 	);
 }

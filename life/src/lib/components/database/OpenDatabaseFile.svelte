@@ -1,8 +1,9 @@
-<!-- @component Picks an `.ahlifedb` (or its plain `.json`) and opens it as the database. Belongs inside a `DatabaseGate`: opening before storage has been read would let the late read land on top of the opened file. -->
+<!-- @component Picks an `.ahlifedb` and opens it as the database. Belongs inside a `DatabaseGate`: opening before storage has been read would let the late read land on top of the opened file. -->
 <script lang="ts">
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { errorMessage } from '$lib/database/error-message';
 	import { readDataFile } from '$lib/database/file-format';
+	import { parseDatabaseDocument } from '$lib/database/document';
 	import * as m from '$lib/paraglide/messages.js';
 
 	import ConfirmModal from '../ConfirmModal.svelte';
@@ -23,8 +24,11 @@
 	/** The picked file, while the replacement waits for a yes. */
 	let pending = $state<File | null>(null);
 
+	/** Loading would replace a stored database that can't be opened and was never downloaded. */
+	const overUnreadable = $derived(databaseStore.unreadableAtRisk);
+
 	function pick(file: File) {
-		if (confirmReplace && databaseStore.hasDatabase) pending = file;
+		if ((confirmReplace && databaseStore.hasDatabase) || overUnreadable) pending = file;
 		else void open(file);
 	}
 
@@ -38,7 +42,11 @@
 		error = null;
 		busy = true;
 		try {
-			await databaseStore.importDocument(await readDataFile(file), {
+			const value = await readDataFile(file);
+			// Storage that could not be read gives way to the opened file, once it is known to open.
+			parseDatabaseDocument(value);
+			if (databaseStore.status === 'error') await databaseStore.discardUnreadable();
+			await databaseStore.importDocument(value, {
 				name: file.name,
 				bytes: file.size,
 				savedAt: file.lastModified
@@ -53,7 +61,7 @@
 
 <FilePickerButton
 	label={m.database_open_choose_file()}
-	accept=".ahlifedb,.json,application/gzip,application/json"
+	accept=".ahlifedb,application/gzip"
 	disabled={disabled || busy}
 	onFile={pick}
 />
@@ -69,5 +77,5 @@
 	onConfirm={confirmPending}
 	onCancel={() => (pending = null)}
 >
-	{m.database_open_replace_confirm()}
+	{overUnreadable ? m.database_open_replace_unreadable() : m.database_open_replace_confirm()}
 </ConfirmModal>

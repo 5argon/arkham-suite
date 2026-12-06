@@ -60,7 +60,7 @@
 			<ThumbnailCardButton
 				description={m.framework_page_view_description()}
 				imageUrl="/image/thumbnail/home-profiles.webp"
-				onClick="/p/view"
+				onClick="/p"
 				title={m.framework_page_view_title()}
 			/>
 			<ThumbnailCardButton
@@ -91,7 +91,7 @@
 		<p class="text-primary-700 dark:text-primary-300 mx-auto mb-6 max-w-2xl text-center">
 			{m.home_empty_intro()}
 		</p>
-		<div class="grid gap-4 lg:grid-cols-2">
+		<div class="grid gap-4 lg:grid-cols-3">
 			<BorderedContainer>
 				<div class="flex h-full flex-col items-center gap-3 p-6 text-center">
 					<h2 class="text-primary-900 dark:text-primary-100 text-lg font-semibold">
@@ -115,6 +115,18 @@
 						{m.home_open_title()}
 					</h2>
 					<OpenDatabaseFile onOpened={() => goto('/archive')} />
+				</div>
+			</BorderedContainer>
+
+			<BorderedContainer>
+				<div class="flex h-full flex-col items-center gap-3 p-6 text-center">
+					<h2 class="text-primary-900 dark:text-primary-100 text-lg font-semibold">
+						{m.home_view_someone_title()}
+					</h2>
+					<p class="text-primary-500 dark:text-primary-400 text-sm">
+						{m.home_view_someone_description()}
+					</p>
+					<Button label={m.home_view_someone_button()} icon={FaIconType.Import} onClick="/p/view" />
 				</div>
 			</BorderedContainer>
 		</div>

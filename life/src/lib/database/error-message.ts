@@ -18,5 +18,8 @@ const MESSAGES: Record<DatabaseErrorCode, (detail: DatabaseError['detail']) => s
  *  failure, a storage failure) shows its own text. */
 export function errorMessage(e: unknown): string {
 	if (e instanceof DatabaseError) return MESSAGES[e.code](e.detail);
+	// The browser holds storage a newer version of the site made.
+	if (e instanceof DOMException && e.name === 'VersionError')
+		return m.database_error_storage_version();
 	return e instanceof Error ? e.message : m.database_open_error();
 }

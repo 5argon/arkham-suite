@@ -1,6 +1,7 @@
 <script lang="ts">
+	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import { onMount, type Snippet } from 'svelte';
+	import type { Snippet } from 'svelte';
 	import * as m from '$lib/paraglide/messages.js';
 	import {
 		BorderedContainer,
@@ -11,6 +12,7 @@
 		MarginFull
 	} from '@5argon/arkham-life-ui';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
+	import ErrorNotice from '$lib/components/ErrorNotice.svelte';
 	import NoDatabaseNotice from '$lib/components/NoDatabaseNotice.svelte';
 	import Spinner from '$lib/components/Spinner.svelte';
 	import { databaseStore } from '$lib/database/database.svelte';
@@ -20,28 +22,47 @@
 	import { parseProfileHandle, profileHandle } from '$lib/profile/profile-handle';
 	import type { ProfileScope } from '$lib/profile/profile-scope';
 	import { usePageToolbar } from '$lib/components/page-toolbar.svelte';
+	import { isHostedService } from '$lib/viewer/hosted-source';
+	import { viewer } from '$lib/viewer/viewer.svelte';
 
 	const { children }: { children: Snippet } = $props();
 
-	// Warm the whole profile subtree so moving between its pages is instant.
-	onMount(() => {
+	// Bring in the profile someone else's pages show: the opened file from this browser, or the
+	// hosted file, downloaded once per page load. Then warm the whole subtree so moving between its
+	// pages is instant.
+	afterNavigate(() => {
 		const { scope, handle } = page.params as { scope: ProfileScope; handle: string };
-		preloader.warmProfile(parseProfileHandle(handle).main, `/p/${scope}/${handle}`, scope);
+		const { main } = parseProfileHandle(handle);
+		const warm = () => preloader.warmProfile(main, `/p/${scope}/${handle}`, scope);
+		if (scope === 'external') void viewer.restore().then(warm);
+		else if (isHostedService(scope))
+			viewer.downloadHosted({ service: scope, id: main }).then(warm, () => {});
+		else warm();
 	});
 
-	// `private`: a roster member or play group, built from the database. `loaded`: an opened
-	// `.ahlifepro`, read-only. Either can show one of its sub-profiles in its place.
+	// `private`: a roster member or play group, built from the database. Any other scope: someone
+	// else's `.ahlifepro`, read-only, from the viewer. Either can show one of its sub-profiles in its
+	// place.
 	const scope = $derived((page.params as { scope: ProfileScope }).scope);
 	const handle = $derived((page.params as { handle: string }).handle);
 	const isReadOnly = $derived(scope !== 'private');
 	const base = $derived(`/p/${scope}/${handle}`);
 	const main = $derived(parseProfileHandle(handle).main);
 	const sub = $derived(parseProfileHandle(handle).sub);
+	/** Someone else's file this profile shows, once it is here. */
+	const viewed = $derived(isReadOnly ? viewer.fileOf(scope, main) : null);
+	const hosted = $derived(
+		isHostedService(scope) ? viewer.hostedState({ service: scope, id: main }) : undefined
+	);
+	/** Someone else's file is still on its way. */
+	const waiting = $derived(
+		scope === 'external'
+			? !viewer.restored
+			: isHostedService(scope) && (!hosted || hosted.status === 'downloading')
+	);
 	/** The profile's own subject, then its sub-profiles'. */
 	const subjects = $derived(
-		scope === 'external'
-			? databaseStore.loadedProfileSubjects(main)
-			: databaseStore.profileSubjects(main)
+		isReadOnly ? viewer.subjects(viewed) : databaseStore.profileSubjects(main)
 	);
 	const profiles = $derived(
 		subjects.map((subject, i) => ({
@@ -51,18 +72,20 @@
 	);
 	/** The list this profile is in. */
 	const list = $derived(
-		scope === 'external'
-			? { href: '/p/external', label: m.framework_page_tab_external_profiles() }
-			: { href: '/p/view', label: m.framework_page_all_profiles() }
+		isReadOnly
+			? { href: '/p/view', label: m.viewer_page_title() }
+			: { href: '/p', label: m.framework_page_all_profiles() }
 	);
 
 	const payload = $derived.by(() => {
 		const built =
-			!databaseStore.doc || (sub !== null && !profiles.some((p) => p.base === base))
+			sub !== null && !profiles.some((p) => p.base === base)
 				? null
-				: scope === 'external'
-					? databaseStore.getLoadedProfilePayload(main, sub)
-					: databaseStore.getProfilePayload(sub ?? main);
+				: isReadOnly
+					? viewed && viewer.payload(viewed, sub)
+					: databaseStore.doc
+						? databaseStore.getProfilePayload(sub ?? main)
+						: null;
 		// The card forms follow the shown profile's taboo setting; they are kept apart for each, so a
 		// switch between profiles never mixes them.
 		countTaboo(built?.settings.taboo === true);
@@ -107,11 +130,7 @@
 				{m.framework_page_updating()}
 			</span>
 		{/if}
-		{#if isReadOnly}
-			<span class="text-primary-500 dark:text-primary-400 px-2 text-xs"
-				>{m.framework_page_loaded_readonly()}</span
-			>
-		{:else if isCustomizable}
+		{#if !isReadOnly && isCustomizable}
 			<a href={customizeHref} class="{tool} text-secondary-700 dark:text-secondary-300">
 				<FaIcon icon={FaIconType.Edit} />
 				{m.framework_page_customize_this_page()}
@@ -120,31 +139,55 @@
 	</div>
 {/snippet}
 
+{#snippet body()}
+	{#if !payload && sub !== null && profiles.length}
+		<BorderedContainer>
+			<div class="flex flex-col items-center gap-3 p-8 text-center">
+				<HelpParagraph>{m.framework_page_sub_profile_not_found()}</HelpParagraph>
+				<Button
+					highlighted
+					label={profiles[0].subject.name || m.common_unknown_profile()}
+					onClick={profiles[0].base}
+				/>
+			</div>
+		</BorderedContainer>
+	{:else if !payload && (isReadOnly || sub !== null)}
+		<BorderedContainer>
+			<div class="flex flex-col items-center gap-3 p-8 text-center">
+				<HelpParagraph
+					>{isReadOnly
+						? m.viewer_profile_not_open()
+						: m.framework_page_sub_profile_not_found()}</HelpParagraph
+				>
+				<Button highlighted label={list.label} onClick={list.href} />
+			</div>
+		</BorderedContainer>
+	{:else}
+		{@render children()}
+	{/if}
+{/snippet}
+
 <MarginFull>
-	<DatabaseGate>
-		{#snippet empty()}
-			<NoDatabaseNotice message={m.framework_page_no_database_see_profile()} />
-		{/snippet}
-		{#if !payload && sub !== null && profiles.length}
-			<BorderedContainer>
-				<div class="flex flex-col items-center gap-3 p-8 text-center">
-					<HelpParagraph>{m.framework_page_sub_profile_not_found()}</HelpParagraph>
-					<Button
-						highlighted
-						label={profiles[0].subject.name || m.common_unknown_profile()}
-						onClick={profiles[0].base}
-					/>
-				</div>
-			</BorderedContainer>
-		{:else if !payload && (scope === 'external' || sub !== null)}
-			<BorderedContainer>
-				<div class="flex flex-col items-center gap-3 p-8 text-center">
-					<HelpParagraph>{m.framework_page_loaded_profile_not_found()}</HelpParagraph>
-					<Button highlighted label={list.label} onClick={list.href} />
-				</div>
-			</BorderedContainer>
-		{:else}
-			{@render children()}
-		{/if}
-	</DatabaseGate>
+	{#if !isReadOnly}
+		<DatabaseGate>
+			{#snippet empty()}
+				<NoDatabaseNotice message={m.framework_page_no_database_see_profile()} />
+			{/snippet}
+			{@render body()}
+		</DatabaseGate>
+	{:else if waiting}
+		<div class="text-primary-400 flex items-center justify-center gap-2 py-16 text-sm">
+			<Spinner />
+			{hosted ? m.viewer_downloading() : m.framework_loading()}
+		</div>
+	{:else if hosted?.status === 'error'}
+		<BorderedContainer>
+			<div class="flex flex-col items-center gap-3 p-8 text-center">
+				<ErrorNotice>{hosted.error}</ErrorNotice>
+				<Button highlighted label={list.label} onClick={list.href} />
+			</div>
+		</BorderedContainer>
+	{:else}
+		{@render body()}
+	{/if}
 </MarginFull>

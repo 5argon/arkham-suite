@@ -130,7 +130,7 @@ field saves as it changes.
 
 	<RadioButtons
 		label={m.archive_display_in_profile()}
-		selectedValue={record.displayInProfile ?? 'default'}
+		selectedValue={record.displayInProfile}
 		onChange={(displayInProfile) => update({ displayInProfile })}
 		helpContent={displayInProfileHelp}
 		choices={displayChoices}

@@ -10,5 +10,5 @@
 <Button
 	label={m.framework_page_compile_button()}
 	icon={FaIconType.Export}
-	onClick={() => databaseStore.exportCompiledProfileFor(uid, 'gzip')}
+	onClick={() => databaseStore.exportCompiledProfileFor(uid)}
 />

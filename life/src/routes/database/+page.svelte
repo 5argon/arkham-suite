@@ -12,6 +12,7 @@
 	import { databaseStore } from '$lib/database/database.svelte';
 	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
+	import DatabaseLoadError from '$lib/components/DatabaseLoadError.svelte';
 	import LoadDatabase from '$lib/components/database/LoadDatabase.svelte';
 	import SaveDatabase from '$lib/components/database/SaveDatabase.svelte';
 	import SectionCard from '$lib/components/SectionCard.svelte';
@@ -22,7 +23,9 @@
 	async function handleDelete() {
 		confirmDelete = false;
 		deleting = true;
-		await databaseStore.deleteDatabase();
+		// Storage that can't be opened is deleted outright; the usual delete goes through it.
+		if (databaseStore.status === 'error') await databaseStore.discardUnreadable();
+		else await databaseStore.deleteDatabase();
 		goto('/');
 	}
 </script>
@@ -31,6 +34,24 @@
 	<title>{m.database_page_title()}</title>
 </svelte:head>
 
+{#snippet loadCard()}
+	<SectionCard title={m.database_load_section_title()}>
+		<LoadDatabase onOpened={() => goto('/archive')} />
+	</SectionCard>
+{/snippet}
+{#snippet deleteCard()}
+	<SectionCard title={m.database_delete_title()} danger>
+		<HelpParagraph>{m.database_delete_body()}</HelpParagraph>
+		<Button
+			danger
+			label={m.database_delete_button()}
+			icon={FaIconType.Delete}
+			disabled={deleting}
+			onClick={() => (confirmDelete = true)}
+		/>
+	</SectionCard>
+{/snippet}
+
 <MarginFull>
 	<div class="mb-4">
 		<BackButton label={m.common_home()} onClick="/" />
@@ -38,41 +59,28 @@
 
 	<PageLead title={m.database_title()} description={m.database_description()} />
 
-	<DatabaseGate>
+	{#if databaseStore.status === 'error'}
+		<!-- The stored database can't be opened: only loading a file or deleting it can help. -->
+		<DatabaseLoadError explainOnly />
 		<div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-			<SectionCard title={m.database_save_action()}>
-				<SaveDatabase />
-			</SectionCard>
-
-			<SectionCard title={m.database_load_section_title()}>
-				<LoadDatabase onOpened={() => goto('/archive')} />
-			</SectionCard>
-
-			<SectionCard title={m.database_advanced_title()}>
-				<HelpParagraph
-					>{m.database_advanced_body_lead()}
-					<strong>{m.database_advanced_body_strong()}</strong
-					>{m.database_advanced_body_tail()}</HelpParagraph
-				>
-				<Button
-					label={m.database_json_button()}
-					icon={FaIconType.Export}
-					onClick={() => databaseStore.exportJson()}
-				/>
-			</SectionCard>
-
-			<SectionCard title={m.database_delete_title()} danger>
-				<HelpParagraph>{m.database_delete_body()}</HelpParagraph>
-				<Button
-					danger
-					label={m.database_delete_button()}
-					icon={FaIconType.Delete}
-					disabled={deleting}
-					onClick={() => (confirmDelete = true)}
-				/>
-			</SectionCard>
+			{@render loadCard()}
+			{@render deleteCard()}
 		</div>
-	</DatabaseGate>
+	{:else}
+		<DatabaseGate>
+			<!-- Saving is the main thing here: it spans the row, loading and deleting share the next. -->
+			<div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+				<div class="lg:col-span-2">
+					<SectionCard title={m.database_save_action()}>
+						<SaveDatabase />
+					</SectionCard>
+				</div>
+
+				{@render loadCard()}
+				{@render deleteCard()}
+			</div>
+		</DatabaseGate>
+	{/if}
 </MarginFull>
 
 <ConfirmModal

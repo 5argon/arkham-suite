@@ -10,6 +10,8 @@ import { preloadCode } from '$app/navigation';
 import { match } from '$app/paths';
 import { ensureDatabaseLoaded } from '$lib/database/bootstrap';
 import { databaseStore } from '$lib/database/database.svelte';
+import type { ProfileScope } from '$lib/profile/profile-scope';
+import { viewer } from '$lib/viewer/viewer.svelte';
 
 type PreloadProgress = {
 	active: boolean;
@@ -44,9 +46,9 @@ class Preloader {
 				this.#warm('home', [
 					'/archive',
 					'/decks',
-					'/p/view',
+					'/p',
 					'/p/compile',
-					'/p/external',
+					'/p/view',
 					'/players',
 					'/settings',
 					'/database',
@@ -66,13 +68,15 @@ class Preloader {
 		if (databaseStore.hasDatabase) warm();
 	}
 
-	/** Warm a profile's subtree under `base` (`/p/<scope>/<handle>`). A loaded profile and its
-	 *  sub-profiles are also hydrated, which the store keeps; a private one is assembled by its page from the store's cache. */
-	warmProfile(uid: string, base: string, scope: 'private' | 'external' = 'private'): void {
-		void this.#withDatabase(() => this.#warmProfile(uid, base, scope));
+	/** Warm a profile's subtree under `base` (`/p/<scope>/<handle>`). Someone else's profile and its
+	 *  sub-profiles are also hydrated, which the viewer keeps, and need no database; a private one is
+	 *  assembled by its page from the store's cache. */
+	warmProfile(main: string, base: string, scope: ProfileScope = 'private'): void {
+		if (scope === 'private') void this.#withDatabase(() => this.#warmProfile(main, base, scope));
+		else this.#warmProfile(main, base, scope);
 	}
 
-	#warmProfile(uid: string, base: string, scope: 'private' | 'external'): void {
+	#warmProfile(main: string, base: string, scope: ProfileScope): void {
 		const hrefs = [
 			base,
 			`${base}/campaigns`,
@@ -88,14 +92,16 @@ class Preloader {
 		if (firstCampaign) hrefs.push(`${base}/campaigns/${firstCampaign}`);
 
 		const hydrate =
-			scope === 'external'
-				? () => {
-						const [, ...subs] = databaseStore.loadedProfileSubjects(uid);
-						databaseStore.getLoadedProfilePayload(uid);
-						for (const sub of subs) databaseStore.getLoadedProfilePayload(uid, sub.uid);
-					}
-				: undefined;
-		this.#warm(`profile:${scope}:${uid}`, hrefs, hydrate);
+			scope === 'private'
+				? undefined
+				: () => {
+						const file = viewer.fileOf(scope, main);
+						if (!file) return;
+						const [, ...subs] = viewer.subjects(file);
+						viewer.payload(file, null);
+						for (const sub of subs) viewer.payload(file, sub.uid);
+					};
+		this.#warm(`profile:${scope}:${main}`, hrefs, hydrate);
 	}
 
 	#warm(key: string, hrefs: string[], finalStep?: () => void): void {

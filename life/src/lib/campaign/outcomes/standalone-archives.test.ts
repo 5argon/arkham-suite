@@ -11,6 +11,8 @@ function archive(scenario: string, resolution: string, finishDate: number): Stan
 		source: 'pack',
 		difficulty: 'standard',
 		draft: false,
+		playerCount: 'auto',
+		displayInProfile: 'default',
 		startDate: null,
 		finishDate,
 		createdAt: 0,

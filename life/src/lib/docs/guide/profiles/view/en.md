@@ -8,7 +8,7 @@ order: 1
 	import DocButton from '$lib/docs/_components/DocButton.svelte';
 </script>
 
-<DocButton href="/p/view" label="Open View Profile" icon={FaIconType.RightSingle} />
+<DocButton href="/p" label="Open View Profile" icon={FaIconType.RightSingle} />
 
 ## What it lists
 
@@ -30,4 +30,4 @@ A player can carry the profiles of play groups and other players. Pick them with
 
 ## Other people's profiles
 
-The **External Profiles** button at the top of the page opens the profiles other people compiled. See [External Profiles](/guides/profiles/external).
+The **View Someone's Profile** button at the top of the page opens a profile other people compiled. See [View Someone's Profile](/guides/profiles/external).

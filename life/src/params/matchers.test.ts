@@ -11,6 +11,8 @@ describe('profile route matchers', () => {
 	it('profileScope matches only the scope words', () => {
 		expect(profileScope('private')).toBe(true);
 		expect(profileScope('external')).toBe(true);
+		expect(profileScope('gd')).toBe(true);
+		expect(profileScope('dr')).toBe(true);
 		expect(profileScope('someone')).toBe(false);
 	});
 

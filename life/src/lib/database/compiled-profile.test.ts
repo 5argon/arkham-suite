@@ -6,6 +6,7 @@ import {
 	parseCompiledProfileFile,
 	stripCompiledProfile
 } from './compiled-profile';
+import { DEFAULT_PROFILE_SETTINGS } from '$lib/campaign/profile/profile-settings';
 import type { Tally } from '$lib/campaign/utils/tally';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
 
@@ -239,16 +240,11 @@ function payload(): ProfilePayload {
 			}
 		},
 		settings: {
-			v: 6,
-			ownedProducts: null,
+			...DEFAULT_PROFILE_SETTINGS,
 			trackedTiers: [],
 			trackedCampaignGroups: [],
-			hideUntrackedDifficultyAchievements: true,
 			coverageAwards: [],
-			defaultArchiveDisplayInProfile: 'visible',
-			panes: {} as never,
-			campaigns: {},
-			standalones: {}
+			panes: {} as never
 		}
 	};
 }
@@ -387,6 +383,6 @@ describe('compiled profile file (envelope)', () => {
 		expect(codeOf({ kind: 'something-else', v: 1, profile: {} })).toBe('profile-unrecognized');
 		const kind = 'arkham-life-compiled-profile';
 		expect(codeOf({ kind, v: COMPILED_PROFILE_VERSION + 1, profile: {} })).toBe('profile-newer');
-		expect(codeOf({ kind, v: 1, profile: {} })).toBe('profile-too-old');
+		expect(codeOf({ kind, v: 0, profile: {} })).toBe('profile-too-old');
 	});
 });

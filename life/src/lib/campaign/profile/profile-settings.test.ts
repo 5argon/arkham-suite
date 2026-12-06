@@ -32,7 +32,7 @@ function placed(rows: ProfileRow[]): string[] {
 
 describe('resolveProfileSettings (per-campaign layouts)', () => {
 	it('falls back to a fresh layout on null / garbage', () => {
-		expect(resolveProfileSettings(null).v).toBe(6);
+		expect(resolveProfileSettings(null).v).toBe(1);
 		expect(resolveProfileSettings(null).trackedTiers).toEqual(['standard', 'hard']);
 		expect(resolveProfileSettings(undefined).ownedProducts).toBeNull();
 		expect(resolveProfileSettings('not json').panes).toEqual(freshDefaultPanes());
@@ -41,7 +41,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 
 	it('the default shared panes mix split and full rows and exclude campaignDetail', () => {
 		const panes = DEFAULT_PROFILE_SETTINGS.panes;
-		expect(DEFAULT_PROFILE_SETTINGS.v).toBe(6);
+		expect(DEFAULT_PROFILE_SETTINGS.v).toBe(1);
 		expect(panes.home[0]).toEqual({ kind: 'full', slot: { id: 'campaignOverview' } });
 		expect(SHARED_PANES.some((pane) => panes[pane].some((r) => r.kind === 'split'))).toBe(true);
 		// A campaign's detail page has its own layout, so campaignDetail is not a shared pane.
@@ -58,18 +58,17 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		expect(DEFAULT_PROFILE_SETTINGS.campaigns).toEqual({});
 	});
 
-	it('does NOT migrate an old (v1/v2/v3) doc but PRESERVES the globals', () => {
-		const v3 = JSON.stringify({
-			v: 3,
+	it('an unknown format keeps the globals but resets every layout', () => {
+		const unknown = JSON.stringify({
+			v: 2,
 			ownedProducts: ['dwlc', 'rtnotz'],
 			trackedTiers: ['hard'],
 			hideUntrackedDifficultyAchievements: false,
 			defaultArchiveDisplayInProfile: 'hidden',
-			panes: { campaignDetail: [{ kind: 'full', slot: { id: 'achievements' } }] },
-			campaignExtras: { eote: [{ kind: 'full', slot: { id: 'eoeCity' } }] }
+			panes: { home: [{ kind: 'full', slot: { id: 'calendar' } }] }
 		});
-		const s = resolveProfileSettings(v3);
-		expect(s.v).toBe(6);
+		const s = resolveProfileSettings(unknown);
+		expect(s.v).toBe(1);
 		expect(s.ownedProducts).toEqual(['dwlc', 'rtnotz']);
 		expect(s.trackedTiers).toEqual(['hard']);
 		expect(s.hideUntrackedDifficultyAchievements).toBe(false);
@@ -81,7 +80,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 
 	it('normalizes a shared pane: drops unknown/not-allowed/duplicate ids, empty rows, unknown kinds', () => {
 		const raw = JSON.stringify({
-			v: 5,
+			v: 1,
 			panes: {
 				home: [
 					{ kind: 'full', slot: { id: 'campaignOverview' } },
@@ -99,7 +98,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 
 	it('a per-campaign layout keeps shared + that campaign’s own widgets, drops foreign/unknown', () => {
 		const raw = JSON.stringify({
-			v: 5,
+			v: 1,
 			panes: {},
 			campaigns: {
 				eote: [
@@ -123,7 +122,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 
 	it('forces a fullWidth widget out of a split slot (shared pane)', () => {
 		const raw = JSON.stringify({
-			v: 5,
+			v: 1,
 			panes: {
 				campaignsHome: [
 					{ kind: 'split', left: { id: 'achievements' }, right: { id: 'winLossRecord' } }
@@ -165,7 +164,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 	it('filters tracked tiers and normalizes ownedProducts', () => {
 		const s = resolveProfileSettings(
 			JSON.stringify({
-				v: 5,
+				v: 1,
 				panes: {},
 				trackedTiers: ['hard', 'bogus'],
 				ownedProducts: ['dwlc', 7, 'rtnotz']
@@ -175,42 +174,14 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		expect(s.ownedProducts).toEqual(['dwlc', 'rtnotz']);
 	});
 
-	it('a format 4 doc keeps its campaign pages and takes the new deck pages', () => {
-		const v4 = JSON.stringify({
-			v: 4,
-			panes: {
-				home: [{ kind: 'full', slot: { id: 'calendar' } }],
-				cardsHome: [{ kind: 'full', slot: { id: 'cardStaples' } }],
-				investigatorsHome: [{ kind: 'full', slot: { id: 'deckStats' } }]
-			},
-			campaigns: { eote: [{ kind: 'full', slot: { id: 'eoeCity' } }] }
-		});
-		const s = resolveProfileSettings(v4);
-		expect(s.v).toBe(6);
-		expect(placed(s.panes.home)).toEqual(['calendar']);
-		expect(placed(s.campaigns.eote)).toEqual(['eoeCity']);
-		const defaults = freshDefaultPanes();
-		for (const pane of DECK_PANES) expect(s.panes[pane]).toEqual(defaults[pane]);
-	});
-
-	it('a format 5 doc keeps its deck pages; a pane it never stored takes the default', () => {
-		const v5 = JSON.stringify({
-			v: 5,
+	it('a pane it never stored takes the default', () => {
+		const stored = JSON.stringify({
+			v: 1,
 			panes: { cardsHome: [{ kind: 'full', slot: { id: 'cardStaples' } }] }
 		});
-		const s = resolveProfileSettings(v5);
+		const s = resolveProfileSettings(stored);
 		expect(placed(s.panes.cardsHome)).toEqual(['cardStaples']);
 		expect(s.panes.investigatorDetail).toEqual(freshDefaultPanes().investigatorDetail);
-	});
-
-	it('a stored layout that names a renamed widget keeps it under the new id', () => {
-		const stored = JSON.stringify({
-			v: 5,
-			panes: { investigatorsHome: [{ kind: 'full', slot: { id: 'investigatorRoster' } }] }
-		});
-		expect(resolveProfileSettings(stored).panes.investigatorsHome).toEqual([
-			{ kind: 'full', slot: { id: 'investigatorUsage' } }
-		]);
 	});
 
 	it('every default page places only widgets its picker offers, each once', () => {
@@ -248,7 +219,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 
 	it('gives every coverage award unless told otherwise, and can give none', () => {
 		const awards = (raw: unknown) =>
-			resolveProfileSettings(JSON.stringify({ v: 5, coverageAwards: raw })).coverageAwards;
+			resolveProfileSettings(JSON.stringify({ v: 1, coverageAwards: raw })).coverageAwards;
 		expect(awards(undefined)).toEqual([75, 90, 100]);
 		expect(awards([])).toEqual([]);
 		expect(awards([100, 50, '75'])).toEqual([100]);
@@ -256,8 +227,8 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 
 	it('shows awards with stars only unless told otherwise, each missing indicator at its default', () => {
 		const indicators = (raw: unknown) =>
-			resolveProfileSettings(JSON.stringify({ v: 6, coverageIndicators: raw })).coverageIndicators;
-		expect(resolveProfileSettings(JSON.stringify({ v: 6 })).coverageIndicators).toEqual({
+			resolveProfileSettings(JSON.stringify({ v: 1, coverageIndicators: raw })).coverageIndicators;
+		expect(resolveProfileSettings(JSON.stringify({ v: 1 })).coverageIndicators).toEqual({
 			stars: true,
 			bar: false,
 			border: false,
@@ -282,7 +253,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 			splitLevels: false,
 			parallelApart: false
 		});
-		const on = JSON.stringify({ v: 5, splitLevels: true, parallelApart: 'yes' });
+		const on = JSON.stringify({ v: 1, splitLevels: true, parallelApart: 'yes' });
 		expect(resolveProfileSettings(on)).toMatchObject({ splitLevels: true, parallelApart: false });
 	});
 
@@ -338,9 +309,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 });
 
 describe('what the profile shows', () => {
-	it('reads the older campaign-categories-only setting as hiding the player cards', () => {
-		const old = resolveProfileSettings(JSON.stringify({ v: 5, campaignCategoriesOnly: true }));
-		expect(old).toMatchObject({ hidePlayerCards: true, hideCampaigns: false });
+	it('shows the campaigns and the player cards by default', () => {
 		expect(resolveProfileSettings(null)).toMatchObject({
 			hidePlayerCards: false,
 			hideCampaigns: false
@@ -374,7 +343,7 @@ describe('what the profile shows', () => {
 describe('alwaysDefaultLayouts', () => {
 	it('shows the defaults on pages but keeps the stored layouts for the editors', () => {
 		const stored = resolveProfileSettings(
-			JSON.stringify({ v: 5, panes: { home: [] }, alwaysDefaultLayouts: true })
+			JSON.stringify({ v: 1, panes: { home: [] }, alwaysDefaultLayouts: true })
 		);
 		expect(stored.alwaysDefaultLayouts).toBe(true);
 		expect(stored.panes.home).toEqual([]);
@@ -384,28 +353,11 @@ describe('alwaysDefaultLayouts', () => {
 	});
 });
 
-describe('home layout without the clear grid', () => {
-	it('a stored home layout gets the Campaign Overview where it had the clear grid', () => {
-		const s = resolveProfileSettings(
-			JSON.stringify({
-				v: 5,
-				panes: {
-					home: [{ kind: 'full', slot: { id: 'clearGrid', config: { count: 3 } } }],
-					campaignsHome: [{ kind: 'full', slot: { id: 'clearGrid' } }]
-				}
-			})
-		);
-		expect(s.panes.home).toEqual([{ kind: 'full', slot: { id: 'campaignOverview' } }]);
-		expect(s.panes.campaignsHome).toEqual([{ kind: 'full', slot: { id: 'clearGrid' } }]);
-	});
-
-	it('counts the latest taboo list unless a format 6 says not to', () => {
+describe('taboo', () => {
+	it('counts the latest taboo list unless turned off', () => {
 		expect(DEFAULT_PROFILE_SETTINGS.taboo).toBe(true);
 		expect(resolveProfileSettings(null).taboo).toBe(true);
-		// Format 5 wrote the old default, off, without anyone choosing it.
-		expect(resolveProfileSettings(JSON.stringify({ v: 5, taboo: false })).taboo).toBe(true);
-		expect(resolveProfileSettings(JSON.stringify({ v: 6, taboo: false })).taboo).toBe(false);
-		expect(resolveProfileSettings(JSON.stringify({ v: 6 })).taboo).toBe(true);
+		expect(resolveProfileSettings(JSON.stringify({ v: 1, taboo: false })).taboo).toBe(false);
+		expect(resolveProfileSettings(JSON.stringify({ v: 1 })).taboo).toBe(true);
 	});
 });
-

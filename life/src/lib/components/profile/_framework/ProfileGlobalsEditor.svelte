@@ -38,7 +38,6 @@
 		ALL_TIERS,
 		ALL_CAMPAIGN_GROUPS,
 		COVERAGE_AWARDS,
-		readCoverageIndicators,
 		type CampaignGroup,
 		type CoverageAward,
 		type DifficultyTier,
@@ -132,27 +131,25 @@
 				new Set<Product>(initialSettings.ownedProducts ?? ALL_PRODUCTS.filter((p) => isReleased(p)))
 		)
 	);
-	let logOnly = $state(untrack(() => initialSettings.logOnly ?? false));
+	let logOnly = $state(untrack(() => initialSettings.logOnly));
 	let showCampaigns = $state(untrack(() => !initialSettings.hideCampaigns));
 	let showPlayerCards = $state(untrack(() => !initialSettings.hidePlayerCards));
 	let showCountedDecks = $state(untrack(() => !initialSettings.hideCountedDecks));
-	let stripCampaignNames = $state(untrack(() => initialSettings.stripCampaignNames ?? false));
-	let stripDeckNames = $state(untrack(() => initialSettings.stripDeckNames ?? false));
-	let stripDates = $state(untrack(() => initialSettings.stripDates ?? false));
-	let stripPrivateToo = $state(untrack(() => initialSettings.stripPrivateToo ?? false));
+	let stripCampaignNames = $state(untrack(() => initialSettings.stripCampaignNames));
+	let stripDeckNames = $state(untrack(() => initialSettings.stripDeckNames));
+	let stripDates = $state(untrack(() => initialSettings.stripDates));
+	let stripPrivateToo = $state(untrack(() => initialSettings.stripPrivateToo));
 	let coverageAwards = $state<Set<CoverageAward>>(
 		untrack(() => new Set(initialSettings.coverageAwards))
 	);
-	let indicators = $state(
-		untrack(() => readCoverageIndicators(initialSettings.coverageIndicators))
-	);
-	let splitLevels = $state(untrack(() => initialSettings.splitLevels ?? false));
-	let parallelApart = $state(untrack(() => initialSettings.parallelApart ?? false));
-	let chapterOneCardsOnly = $state(untrack(() => initialSettings.chapterOneCardsOnly ?? false));
-	let chapterTwoCardsOnly = $state(untrack(() => initialSettings.chapterTwoCardsOnly ?? false));
-	let taboo = $state(untrack(() => initialSettings.taboo ?? true));
-	let combineReturnTo = $state(untrack(() => initialSettings.combineReturnTo ?? false));
-	let alwaysDefaultLayouts = $state(untrack(() => initialSettings.alwaysDefaultLayouts ?? false));
+	let indicators = $state(untrack(() => ({ ...initialSettings.coverageIndicators })));
+	let splitLevels = $state(untrack(() => initialSettings.splitLevels));
+	let parallelApart = $state(untrack(() => initialSettings.parallelApart));
+	let chapterOneCardsOnly = $state(untrack(() => initialSettings.chapterOneCardsOnly));
+	let chapterTwoCardsOnly = $state(untrack(() => initialSettings.chapterTwoCardsOnly));
+	let taboo = $state(untrack(() => initialSettings.taboo));
+	let combineReturnTo = $state(untrack(() => initialSettings.combineReturnTo));
+	let alwaysDefaultLayouts = $state(untrack(() => initialSettings.alwaysDefaultLayouts));
 
 	function toggleTier(t: DifficultyTier) {
 		const next = new Set(trackedTiers);

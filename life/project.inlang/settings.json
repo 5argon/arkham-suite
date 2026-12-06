@@ -20,6 +20,7 @@
 			"./messages/database/{languageTag}.json",
 			"./messages/guides/{languageTag}.json",
 			"./messages/settings/{languageTag}.json",
+			"./messages/viewer/{languageTag}.json",
 			"./messages/profile/{languageTag}.json",
 			"./messages/profile/shared/{languageTag}.json",
 			"./messages/profile/framework/{languageTag}.json",

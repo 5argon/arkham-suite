@@ -12,13 +12,7 @@ import {
 	type DatabaseDocument
 } from './document';
 import { DatabaseError } from './errors';
-import {
-	FILE_EXTENSION,
-	fileStem,
-	safeFileName,
-	saveArtifact,
-	type FileFormat
-} from './file-format';
+import { FILE_EXTENSION, fileStem, safeFileName, saveArtifact } from './file-format';
 
 /** Bumped only on a breaking change to the share file's shape. */
 const CAMPAIGN_SHARE_VERSION = 1;
@@ -52,13 +46,12 @@ export function campaignShareEntryName(doc: DatabaseDocument, campaignId: string
 /** False when the record is missing or the user cancelled the dialog. */
 export async function downloadCampaignShare(
 	doc: DatabaseDocument,
-	campaignId: string,
-	format: FileFormat
+	campaignId: string
 ): Promise<boolean> {
 	const json = serializeCampaignShare(doc, campaignId);
 	if (!json) return false;
 	const stem = fileStem('arkham-campaign', findRecord(doc, campaignId)?.title ?? '');
-	return (await saveArtifact('campaign', stem, json, format)) !== null;
+	return (await saveArtifact('campaign', stem, json)) !== null;
 }
 
 function isShareFile(value: unknown): value is CampaignShareFile {
@@ -79,16 +72,17 @@ export function readCampaignShare(value: unknown): CampaignRecord {
 		throw new DatabaseError('share-newer', { found: value.shareVersion });
 	}
 	const src = value.campaign;
-	if (!Array.isArray(src.participants) || !Array.isArray(src.decks)) {
+	if (
+		![src.participants, src.decks, src.logs, src.manualAchievements].every((list) =>
+			Array.isArray(list)
+		)
+	) {
 		throw new DatabaseError('share-incomplete');
 	}
 	const ts = Date.now();
 	const copy = JSON.parse(JSON.stringify(src)) as CampaignRecord;
 	return {
 		...copy,
-		// A file may lack the lists a record gained after it was shared.
-		logs: copy.logs ?? [],
-		manualAchievements: copy.manualAchievements ?? [],
 		id: crypto.randomUUID(),
 		createdAt: ts,
 		updatedAt: ts

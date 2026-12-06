@@ -39,7 +39,7 @@
 
 <ProfilePane title={m.standalones_index_title()} needs="campaigns">
 	{#snippet children(data, base)}
-		{@const all = data.standalones ?? []}
+		{@const all = data.standalones}
 		{#if all.length === 0}
 			<div><WidgetEmpty>{m.standalones_index_empty()}</WidgetEmpty></div>
 		{:else}

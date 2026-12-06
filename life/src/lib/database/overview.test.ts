@@ -14,9 +14,8 @@ describe('databaseOverview', () => {
 			standalones: 0,
 			decks: 0,
 			players: 1,
-			guests: 0,
 			playGroups: 0,
-			externalProfiles: 0,
+			bookmarks: 0,
 			campaignDates: null
 		});
 	});
@@ -42,7 +41,6 @@ describe('databaseOverview', () => {
 			campaigns: 2,
 			decks: 2,
 			players: 2,
-			guests: 1,
 			playGroups: 1,
 			campaignDates: { first: 50, last: 200 }
 		});

@@ -5,6 +5,7 @@ import { DatabaseStore } from './database.svelte';
 import { DATABASE_FORMAT_VERSION, createEmptyDatabase, type DatabaseDocument } from './document';
 import type { PersistenceAdapter } from './persistence';
 import { saveStatus } from './save-status.svelte';
+import { viewer } from '$lib/viewer/viewer.svelte';
 
 /** Hands back `stored` and records the last written document. */
 function fakeAdapter(stored: unknown): PersistenceAdapter & { saved: DatabaseDocument | null } {
@@ -17,6 +18,9 @@ function fakeAdapter(stored: unknown): PersistenceAdapter & { saved: DatabaseDoc
 			this.saved = JSON.parse(JSON.stringify(doc)) as DatabaseDocument;
 		},
 		async clear() {
+			this.saved = null;
+		},
+		async destroy() {
 			this.saved = null;
 		}
 	};
@@ -105,17 +109,38 @@ describe('sub-profiles', () => {
 		expect(store.profileSubjects(crew.uid).map((s) => s.name)).toEqual(['Crew']);
 		expect(store.profileSubjects('nobody')).toEqual([]);
 
-		const file = store.compileProfile(owner)!;
-		store.loadCompiledProfile(parseCompiledProfileFile(JSON.parse(JSON.stringify(file))));
-		expect(store.loadedSubjects()[0].subProfiles.map((s) => s.name)).toEqual(['Crew']);
-		expect(store.loadedProfileSubjects(owner).map((s) => s.name)).toEqual(['Owner', 'Crew']);
-		expect(store.getLoadedProfilePayload(owner)?.subject.name).toBe('Owner');
-		expect(store.getLoadedProfilePayload(owner, crew.uid)?.subject.members).toHaveLength(2);
-		expect(store.getLoadedProfilePayload(owner, bob.uid)).toBeNull();
+		const file = parseCompiledProfileFile(JSON.parse(JSON.stringify(store.compileProfile(owner))));
+		expect(viewer.subjects(file).map((s) => s.name)).toEqual(['Owner', 'Crew']);
+		expect(viewer.payload(file, null)?.subject.name).toBe('Owner');
+		expect(viewer.payload(file, crew.uid)?.subject.members).toHaveLength(2);
+		expect(viewer.payload(file, bob.uid)).toBeNull();
 
-		// A newer file without it takes its sub-profile away.
+		// A newer file without it has no such sub-profile.
 		store.setSubProfiles(owner, []);
-		store.loadCompiledProfile(parseCompiledProfileFile(store.compileProfile(owner)));
-		expect(store.getLoadedProfilePayload(owner, crew.uid)).toBeNull();
+		const newer = parseCompiledProfileFile(store.compileProfile(owner));
+		expect(viewer.payload(newer, crew.uid)).toBeNull();
+	});
+});
+
+describe('bookmarks', () => {
+	it('a visit that finds the same profile leaves nothing to save', async () => {
+		saveStatus.clear();
+		const store = new DatabaseStore();
+		await store.init(fakeAdapter(null));
+		await store.createNew({ name: 'Owner' });
+		const subject = store.profileSubjects(store.doc!.owner.uid)[0];
+		const source = { service: 'dr', id: 'a.b' } as const;
+		store.addBookmark(source, subject);
+		await store.persistNow();
+		const changes = saveStatus.changes;
+
+		store.relabelBookmark(source, JSON.parse(JSON.stringify(subject)));
+		await store.persistNow();
+		expect(saveStatus.changes).toBe(changes);
+
+		store.relabelBookmark(source, { ...subject, name: 'Renamed' });
+		await store.persistNow();
+		expect(saveStatus.changes).toBe(changes + 1);
+		expect(store.bookmarks()[0].subject.name).toBe('Renamed');
 	});
 });

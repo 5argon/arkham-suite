@@ -1,5 +1,5 @@
 import { toPlainDocument, type DatabaseDocument } from './document';
-import { DOCUMENT_STORE, hasIndexedDb, openDb, tx } from './idb';
+import { DOCUMENT_STORE, deleteDb, hasIndexedDb, openDb, tx } from './idb';
 import type { PersistenceAdapter } from './persistence';
 
 /** The active document lives under this one key. */
@@ -30,5 +30,9 @@ export class IndexedDbAdapter implements PersistenceAdapter {
 
 	async clear(): Promise<void> {
 		await request('readwrite', (s) => s.delete(DOC_KEY));
+	}
+
+	async destroy(): Promise<void> {
+		if (hasIndexedDb()) await deleteDb();
 	}
 }

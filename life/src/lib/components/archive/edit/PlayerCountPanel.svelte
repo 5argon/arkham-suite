@@ -23,7 +23,7 @@ Solo vs Multi-Handed, which the decks alone cannot tell apart.
 	}
 	let { record, playerCount }: Props = $props();
 
-	const setting = $derived<PlayerCount>(record.playerCount ?? 'auto');
+	const setting = $derived<PlayerCount>(record.playerCount);
 	const multiHanded = $derived(record.multiHanded ?? false);
 	const soloTag = $derived(
 		soloLabel(

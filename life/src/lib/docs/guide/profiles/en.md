@@ -7,4 +7,4 @@ A profile is what your Gameplay Archive turns into: the stats, widgets and pages
 
 - **View Profile** opens the profiles of the players and play groups in this database.
 - **Compile Profile** saves a profile as a file you can keep or hand to someone.
-- **External Profiles** imports profiles other people compiled, frozen as they were, to view any time.
+- **View Someone's Profile** opens a profile other people compiled, from a file or a Google Drive or Dropbox link, without a database.

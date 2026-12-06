@@ -10,7 +10,10 @@
 	"menu_profile": "Profile",
 	"menu_profile_view": "View",
 	"menu_profile_compile": "Compile",
-	"menu_profile_external": "View External",
+	"menu_profile_external": "View Someone's Profile",
+	"menu_profile_unload": "Unload {name}",
+	"menu_profile_bookmark": "Bookmark This Profile",
+	"menu_profile_unbookmark": "Remove Bookmark",
 	"menu_settings": "Settings",
 	"menu_help": "Help",
 	"menu_help_about": "About"

@@ -78,7 +78,7 @@
 						: [];
 				const condition = conditionText(def.match);
 				const scenarioName = scenarioNames[def.scenario] ?? def.scenario;
-				const took = triggeredBy(it.plays ?? []);
+				const took = triggeredBy(it.plays);
 				const count = it.triggered ? source.decks.filter(took).length : 0;
 				return {
 					id: it.id,

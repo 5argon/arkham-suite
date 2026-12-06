@@ -1,32 +1,41 @@
-<!-- @component Replaces every page when the stored database fails to load: save what is stored, then start over. -->
+<!-- @component Replaces every page that needs the database when the stored one can't be opened: why, then loading a database file or starting a new one in its place. Whatever could still be read can be downloaded first, in case it can be recovered later; replacing it before that asks first. -->
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import {
-		BorderedContainer,
-		Button,
-		FaIconType,
-		HelpParagraph,
-		PageLead
-	} from '@5argon/arkham-life-ui';
+	import { Button, FaIcon, FaIconType } from '@5argon/arkham-life-ui';
 
 	import { databaseStore } from '$lib/database/database.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 
 	import ConfirmModal from './ConfirmModal.svelte';
+	import OpenDatabaseFile from './database/OpenDatabaseFile.svelte';
 
-	let saved = $state(false);
+	interface Props {
+		/** Only why, and the download: the page around it offers the rest. */
+		explainOnly?: boolean;
+	}
+	let { explainOnly = false }: Props = $props();
+
+	/** Something stored could be read, and can be downloaded. */
+	const hasCopy = databaseStore.hasUnreadableCopy;
+
+	let downloaded = $state(false);
 	let busy = $state(false);
 
-	async function save() {
+	async function download() {
 		busy = true;
 		try {
-			saved = (await databaseStore.saveUnreadableCopy()) || saved;
+			downloaded = (await databaseStore.saveUnreadableCopy()) || downloaded;
 		} finally {
 			busy = false;
 		}
 	}
 
 	let confirmStartOver = $state(false);
+
+	function askStartOver() {
+		if (databaseStore.unreadableAtRisk) confirmStartOver = true;
+		else void startOver();
+	}
 
 	async function startOver() {
 		confirmStartOver = false;
@@ -35,48 +44,63 @@
 	}
 </script>
 
-<PageLead
-	title={m.database_load_error_title()}
-	description={m.database_load_error_body({ error: databaseStore.lastError ?? '' })}
-/>
+<!-- Not a page: a card in the middle of the screen, so it reads as the app being stuck. -->
+<div class="mx-auto my-10 max-w-lg px-2" role="alert">
+	<section
+		class="flex flex-col gap-4 rounded-lg border border-red-300 bg-white/80 p-6 shadow-lg dark:border-red-800 dark:bg-black/50"
+	>
+		<div class="flex items-center gap-3">
+			<span class="text-2xl text-red-700 dark:text-red-400">
+				<FaIcon icon={FaIconType.NoticeError} />
+			</span>
+			<h1 class="text-xl font-semibold text-black dark:text-white">
+				{m.database_load_error_title()}
+			</h1>
+		</div>
 
-<BorderedContainer>
-	<div class="flex max-w-lg flex-col gap-3 p-6">
-		{#if databaseStore.hasUnreadableCopy}
-			<HelpParagraph>{m.database_load_error_save_first()}</HelpParagraph>
-			<div class="flex flex-wrap gap-2">
-				<Button
-					highlighted
-					label={m.database_load_error_save()}
-					icon={FaIconType.Export}
-					disabled={busy}
-					onClick={save}
-				/>
-				<Button
-					danger
-					label={m.database_load_error_start_over()}
-					icon={FaIconType.Delete}
-					disabled={!saved}
-					onClick={() => (confirmStartOver = true)}
-				/>
-			</div>
-			{#if saved}
-				<p class="text-primary-500 dark:text-primary-400 text-sm">
-					{m.database_load_error_saved()}
+		<div class="flex flex-col gap-1.5">
+			<p class="text-primary-800 dark:text-primary-200 text-sm">{m.database_load_error_body()}</p>
+			{#if databaseStore.lastError}
+				<p
+					class="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-900 dark:bg-red-950/40 dark:text-red-200"
+				>
+					{databaseStore.lastError}
 				</p>
 			{/if}
-		{:else}
-			<HelpParagraph>{m.database_load_error_unavailable()}</HelpParagraph>
-			<div>
+		</div>
+
+		{#if !explainOnly}
+			<p class="text-primary-800 dark:text-primary-200 text-sm">{m.database_load_error_next()}</p>
+			<div class="flex flex-wrap gap-2">
+				<OpenDatabaseFile onOpened={() => goto('/')} />
 				<Button
-					highlighted
-					label={m.database_load_error_reload()}
-					onClick={() => location.reload()}
+					label={m.database_load_error_start_over()}
+					icon={FaIconType.Add}
+					onClick={askStartOver}
 				/>
 			</div>
 		{/if}
-	</div>
-</BorderedContainer>
+
+		{#if hasCopy}
+			<p class="text-primary-500 dark:text-primary-400 text-xs">
+				<button
+					type="button"
+					class="cursor-pointer underline disabled:cursor-default"
+					disabled={busy}
+					onclick={download}>{m.database_load_error_save()}</button
+				>{#if downloaded}
+					· {m.database_load_error_downloaded()}{/if}
+			</p>
+		{:else if !explainOnly}
+			<p class="text-primary-500 dark:text-primary-400 text-xs">
+				{m.database_load_error_reload_hint()}
+				<button type="button" class="cursor-pointer underline" onclick={() => location.reload()}
+					>{m.database_load_error_reload()}</button
+				>
+			</p>
+		{/if}
+	</section>
+</div>
 
 <ConfirmModal
 	isOpen={confirmStartOver}

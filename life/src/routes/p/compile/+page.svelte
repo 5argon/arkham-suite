@@ -13,7 +13,7 @@
 >
 	{#snippet children(doc)}
 		<div class="mb-6 flex justify-center">
-			<Button label={m.framework_page_view_title()} icon={FaIconType.Magnify} onClick="/p/view" />
+			<Button label={m.framework_page_view_title()} icon={FaIconType.Magnify} onClick="/p" />
 		</div>
 		<ProfileList {doc}>
 			{#snippet actions(uid)}
