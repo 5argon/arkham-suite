@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { browser } from '$app/env';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import {
@@ -16,6 +17,7 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import { themeStorage } from '$lib/storage';
 	import { cardByCode } from '$lib/card-data';
+	import { fileAccess } from '$lib/database/database-file.svelte';
 	import DatabaseDialogs from '$lib/components/database/DatabaseDialogs.svelte';
 	import DatabaseLoadError from '$lib/components/DatabaseLoadError.svelte';
 	import NoDatabaseWelcome from '$lib/components/database/NoDatabaseWelcome.svelte';
@@ -57,14 +59,29 @@
 
 	let savingFile = $state(false);
 
-	async function saveToFile() {
+	/** Save into the database's file, or with `as` where the user picks; a toast names the file. */
+	async function saveToFile(as = false) {
 		savingFile = true;
 		try {
-			await databaseStore.saveToFile();
+			const saved = as ? await databaseStore.saveToFileAs() : await databaseStore.saveToFile();
+			if (saved) toast?.success(m.database_saved_to({ name: saveStatus.file?.name ?? '' }));
 		} finally {
 			savingFile = false;
 		}
 	}
+
+	/** ⌘S / Ctrl+S saves, adding Shift saves as, in place of the browser saving the page. By the
+	 *  key's place, so other keyboard layouts work too. */
+	function saveShortcut(e: KeyboardEvent) {
+		if (e.code !== 'KeyS' || !(e.metaKey || e.ctrlKey) || e.altKey) return;
+		if (!databaseStore.hasDatabase) return;
+		e.preventDefault();
+		if (e.repeat || savingFile) return;
+		void saveToFile(e.shiftKey && fileAccess);
+	}
+	const onMac = browser && /Mac|iPhone|iPad/.test(navigator.userAgent);
+	const shortcut = (shift: boolean) =>
+		onMac ? `${shift ? '⇧' : ''}⌘S` : `Ctrl+${shift ? 'Shift+' : ''}S`;
 
 	const save = $derived.by(() => {
 		const doc = databaseStore.doc;
@@ -76,14 +93,14 @@
 			state: 'unsaved' as const,
 			escalated: saveStatus.escalated,
 			detail,
-			onSave: saveToFile
+			onSave: () => saveToFile()
 		};
 	});
 
 	/** Toasts, from inside `ToastHost` below (see ToastBridge). */
 	let toast = $state<ReturnType<typeof getToastContext>>();
 
-	let dialog = $state<'save' | 'load' | null>(null);
+	let dialog = $state<'load' | null>(null);
 	/** Bumped when another database is loaded, so the page starts over with it. */
 	let pageSeed = $state(0);
 
@@ -152,9 +169,21 @@
 			items: [
 				{
 					label: m.menu_file_save(),
-					onClick: () => (dialog = 'save'),
-					disabled: !databaseStore.hasDatabase
+					onClick: () => saveToFile(),
+					disabled: !databaseStore.hasDatabase,
+					hint: shortcut(false)
 				},
+				// Where the browser can't write a file again, Save already asks where (or downloads).
+				...(fileAccess
+					? [
+							{
+								label: m.menu_file_save_as(),
+								onClick: () => saveToFile(true),
+								disabled: !databaseStore.hasDatabase,
+								hint: shortcut(true)
+							}
+						]
+					: []),
 				{
 					label: m.menu_file_load(),
 					onClick: () => (dialog = 'load')
@@ -210,6 +239,8 @@
 		}
 	]);
 </script>
+
+<svelte:window onkeydown={saveShortcut} />
 
 <Body {theme}>
 	<ToastHost>

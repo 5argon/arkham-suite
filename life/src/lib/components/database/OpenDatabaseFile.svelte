@@ -1,8 +1,14 @@
-<!-- @component Picks an `.ahlifedb` and opens it as the database. Belongs inside a `DatabaseGate`: opening before storage has been read would let the late read land on top of the opened file. -->
+<!-- @component Picks an `.ahlifedb` and opens it as the database, through the browser's Open dialog where it gives a file Save can write back into, else a file input. Belongs inside a `DatabaseGate`: opening before storage has been read would let the late read land on top of the opened file. -->
 <script lang="ts">
+	import { Button, FaIconType } from '@5argon/arkham-life-ui';
 	import { databaseStore } from '$lib/database/database.svelte';
+	import {
+		fileAccess,
+		pickDatabaseFile,
+		type WritableFileHandle
+	} from '$lib/database/database-file.svelte';
 	import { errorMessage } from '$lib/database/error-message';
-	import { readDataFile } from '$lib/database/file-format';
+	import { fileType, readDataFile } from '$lib/database/file-format';
 	import { parseDatabaseDocument } from '$lib/database/document';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -21,24 +27,38 @@
 
 	let busy = $state(false);
 	let error = $state<string | null>(null);
+	interface Picked {
+		file: File;
+		handle?: WritableFileHandle;
+	}
 	/** The picked file, while the replacement waits for a yes. */
-	let pending = $state<File | null>(null);
+	let pending = $state<Picked | null>(null);
 
 	/** Loading would replace a stored database that can't be opened and was never downloaded. */
 	const overUnreadable = $derived(databaseStore.unreadableAtRisk);
 
-	function pick(file: File) {
-		if ((confirmReplace && databaseStore.hasDatabase) || overUnreadable) pending = file;
-		else void open(file);
+	function pick(picked: Picked) {
+		if ((confirmReplace && databaseStore.hasDatabase) || overUnreadable) pending = picked;
+		else void open(picked);
+	}
+
+	async function pickWithDialog() {
+		error = null;
+		try {
+			const picked = await pickDatabaseFile(fileType('db'));
+			if (picked) pick(picked);
+		} catch (e) {
+			error = errorMessage(e);
+		}
 	}
 
 	function confirmPending() {
-		const file = pending;
+		const picked = pending;
 		pending = null;
-		if (file) void open(file);
+		if (picked) void open(picked);
 	}
 
-	async function open(file: File) {
+	async function open({ file, handle }: Picked) {
 		error = null;
 		busy = true;
 		try {
@@ -46,11 +66,11 @@
 			// Storage that could not be read gives way to the opened file, once it is known to open.
 			parseDatabaseDocument(value);
 			if (databaseStore.status === 'error') await databaseStore.discardUnreadable();
-			await databaseStore.importDocument(value, {
-				name: file.name,
-				bytes: file.size,
-				savedAt: file.lastModified
-			});
+			await databaseStore.importDocument(
+				value,
+				{ name: file.name, bytes: file.size, savedAt: file.lastModified },
+				handle
+			);
 			onOpened();
 		} catch (e) {
 			error = errorMessage(e);
@@ -59,12 +79,21 @@
 	}
 </script>
 
-<FilePickerButton
-	label={m.database_open_choose_file()}
-	accept=".ahlifedb,application/gzip"
-	disabled={disabled || busy}
-	onFile={pick}
-/>
+{#if fileAccess}
+	<Button
+		label={m.database_open_choose_file()}
+		icon={FaIconType.Import}
+		disabled={disabled || busy}
+		onClick={pickWithDialog}
+	/>
+{:else}
+	<FilePickerButton
+		label={m.database_open_choose_file()}
+		accept=".ahlifedb,application/gzip"
+		disabled={disabled || busy}
+		onFile={(file) => pick({ file })}
+	/>
+{/if}
 {#if error}
 	<ErrorNotice class="mt-3">{error}</ErrorNotice>
 {/if}

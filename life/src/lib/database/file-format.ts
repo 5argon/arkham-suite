@@ -7,6 +7,7 @@ import { gunzipSync, gzipSync, strFromU8, strToU8 } from 'fflate';
 
 import * as m from '$lib/paraglide/messages.js';
 import { saveBinaryFile, type SavedFile } from '$lib/save-file';
+import type { WritableFileHandle } from './database-file.svelte';
 
 export type FileKind = 'db' | 'campaign' | 'profile';
 
@@ -15,6 +16,17 @@ export const FILE_EXTENSION: Record<FileKind, string> = {
 	campaign: '.ahlifecam',
 	profile: '.ahlifepro'
 };
+
+/** What the Open and Save dialogs list a kind of file as. */
+export function fileType(kind: FileKind): {
+	description: string;
+	accept: Record<string, string[]>;
+} {
+	return {
+		description: fileDescription(kind),
+		accept: { 'application/gzip': [FILE_EXTENSION[kind]] }
+	};
+}
 
 function fileDescription(kind: FileKind): string {
 	if (kind === 'db') return m.database_file_db();
@@ -42,16 +54,19 @@ export function fileStem(prefix: string, name: string, suffix = ''): string {
 	return `${prefix}-${safeFileName(name)}${suffix}-${new Date().toISOString().slice(0, 10)}`;
 }
 
-/** Offer `text` for saving; null when the user cancelled the dialog. */
+/** Offer `text` for saving; null when the user cancelled the dialog. `name` replaces the suggested
+ *  name, extension included, and the dialog opens in `startIn`'s folder. */
 export function saveArtifact(
 	kind: FileKind,
 	stem: string,
-	text: string
+	text: string,
+	at: { name?: string; startIn?: WritableFileHandle } = {}
 ): Promise<SavedFile | null> {
 	const description = fileDescription(kind);
 	const extension = FILE_EXTENSION[kind];
 	return saveBinaryFile({
-		suggestedName: stem + extension,
+		suggestedName: at.name ?? stem + extension,
+		startIn: at.startIn,
 		data: gzipJsonText(text),
 		mime: 'application/gzip',
 		extension,

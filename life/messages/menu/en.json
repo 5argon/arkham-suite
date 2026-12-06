@@ -1,7 +1,8 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"menu_file": "File",
-	"menu_file_save": "Save Database…",
+	"menu_file_save": "Save Database",
+	"menu_file_save_as": "Save Database As…",
 	"menu_file_load": "Load Database…",
 	"menu_archive": "Archive",
 	"menu_archive_campaign": "Campaign…",

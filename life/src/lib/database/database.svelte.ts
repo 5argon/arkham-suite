@@ -49,6 +49,7 @@ import {
 	subjectMemberUids
 } from './profile-local';
 import { saveStatus, type DatabaseFile } from './save-status.svelte';
+import { databaseFile, type WritableFileHandle } from './database-file.svelte';
 import {
 	clearSnapshots,
 	deleteSnapshotsFor,
@@ -134,16 +135,23 @@ export class DatabaseStore {
 		}
 		this.#replace(doc);
 		saveStatus.clear();
+		await databaseFile.clear();
 		await this.#dropSnapshots();
 		await this.persistNow();
 	}
 
-	/** Adopt an opened `.ahlifedb`. The opened file is the latest save. */
-	async importDocument(value: unknown, file?: DatabaseFile): Promise<void> {
+	/** Adopt an opened `.ahlifedb`. The opened file is the latest save, and with a `handle` (the
+	 *  browser's Open dialog) the file Save writes back into. */
+	async importDocument(
+		value: unknown,
+		file?: DatabaseFile,
+		handle?: WritableFileHandle
+	): Promise<void> {
 		this.#assertReplaceable();
 		const parsed = ops.parseDatabaseDocument(value);
 		this.#replace(parsed);
 		saveStatus.recordSave(parsed, file);
+		await databaseFile.set(handle ?? null);
 		await this.#dropSnapshots();
 		await this.persistNow();
 	}
@@ -182,6 +190,7 @@ export class DatabaseStore {
 		this.lastError = null;
 		this.#replace(null);
 		saveStatus.clear();
+		await databaseFile.clear();
 	}
 
 	/** Append shared records as new copies, replacing the free decks they supersede. */
@@ -215,9 +224,15 @@ export class DatabaseStore {
 
 	// ─── Files ───────────────────────────────────────────────────────────────
 
-	/** Save the whole database as an `.ahlifedb` file; false when the user cancelled the dialog. */
+	/** Save the whole database into the `.ahlifedb` it came from, or where the user picks when there
+	 *  is none to write to; false when the user cancelled the dialog. */
 	async saveToFile(): Promise<boolean> {
-		return this.doc !== null && saveDatabase(this.doc);
+		return this.doc !== null && saveDatabase(this.doc, 'save');
+	}
+
+	/** Save the whole database where the user picks, starting from the file it came from. */
+	async saveToFileAs(): Promise<boolean> {
+		return this.doc !== null && saveDatabase(this.doc, 'saveAs');
 	}
 
 	/** One person's or group's compiled profile. The account aggregate is never exported. */
@@ -274,6 +289,7 @@ export class DatabaseStore {
 		await this.#dropSnapshots();
 		this.#replace(null);
 		saveStatus.clear();
+		await databaseFile.clear();
 	}
 
 	// ─── Mutations ───────────────────────────────────────────────────────────

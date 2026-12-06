@@ -30,6 +30,17 @@ Don't think of saving `.ahlifedb` as "creating a backup". Think of it as typical
 
 <DocButton href="/database" label="Save .ahlifedb" icon={FaIconType.Export} />
 
+## Save and Save As
+
+In Chrome, Edge and other Chromium browsers on a computer, saving works like a desktop program.
+
+- **Save Database** writes into the `.ahlifedb` you loaded or last saved. The browser asks once per visit whether the site may edit that file.
+- **Save Database As…** opens the Save dialog in that file's folder with its name filled in. Keep the name to overwrite it, or pick another. Save then writes into the new file.
+
+The site remembers the file after a reload too. **⌘S** (Ctrl+S on Windows) saves and **⇧⌘S** (Ctrl+Shift+S) saves as, instead of the browser saving the web page.
+
+Safari, Firefox and phones can't write into a file again. There, **Save Database** and both shortcuts download a new `.ahlifedb` each time, into your downloads folder.
+
 ## Instant navigation & offline readiness
 
 This site is made with Svelte and it has some ability to preload pages that you didn't even visit yet. When you know about this mechanic, combined with the fact above that all the work only modifies the in-browser IndexedDB, it is possible to continue working and saving even while internet access is lacking.
