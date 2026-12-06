@@ -387,9 +387,10 @@ Complete deck display with banner, investigator cards, list view, and grid view.
 {:else if showDescriptionReader}
 	<!-- Deck list beside the description where both fit, the description alone where they don't. -->
 	<div class="flex justify-center gap-2">
-		<!-- Left column: Deck list -->
+		<!-- Left column: Deck list. Wider than the 550px banner by its padding and a scrollbar, so the
+		     banner never runs into the border. -->
 		<div
-			class="border-primary-300 dark:border-primary-700 hidden h-[80vh] w-[550px] min-w-0 overflow-y-auto rounded border p-4 xl:block"
+			class="border-primary-300 dark:border-primary-700 hidden h-[80vh] w-[600px] min-w-0 overflow-y-auto rounded border p-4 xl:block"
 		>
 			<div class="flex flex-col gap-2">
 				{@render bannerAndInvestigator()}
@@ -399,7 +400,7 @@ Complete deck display with banner, investigator cards, list view, and grid view.
 
 		<!-- Right column: Description reader -->
 		<div
-			class="border-primary-300 dark:border-primary-700 w-full shrink-0 overflow-clip rounded border xl:h-[80vh] xl:w-[600px]"
+			class="border-primary-300 dark:border-primary-700 w-full shrink-0 overflow-clip rounded border xl:h-[80vh] xl:w-[550px] 2xl:w-[600px]"
 		>
 			<DeckDescriptionReader
 				descriptionMd={deckLatestForwarded.descriptionMd}

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import clsx from 'clsx';
+	import type { Snippet } from 'svelte';
 	import FaIcon from '../icon/FaIcon.svelte';
 	import { FaIconType } from '../icon/fa-icon-type.js';
 	import { resolveLinkTarget } from './link-target.js';
@@ -11,6 +12,10 @@
 		onClick: string | (() => void);
 
 		icon?: FaIconType;
+		/** Any other graphic in the icon's place, such as a scenario's set icon. */
+		mark?: Snippet;
+		/** As wide as its container, with its content at the start: a choice in a list. */
+		fullWidth?: boolean;
 
 		/**
 		 * Rely on only {@link icon} for the graphic.
@@ -31,6 +36,8 @@
 	}
 	const {
 		icon,
+		mark,
+		fullWidth,
 		label,
 		onClick,
 		hideLabel,
@@ -43,6 +50,7 @@
 	}: Prop = $props();
 	const hasText = $derived(!hideLabel);
 	const paddingClass = $derived(hasText ? 'px-3' : 'px-1');
+	const widthClass = $derived(fullWidth ? 'w-full justify-start text-left' : 'justify-center');
 	const link = $derived(resolveLinkTarget(onClick, newTab));
 	const { href, target, rel, clickHandler } = $derived(link);
 	const isLink = $derived(href !== undefined);
@@ -63,14 +71,17 @@
 		tooltipVisible = false;
 	};
 	const baseClasses =
-		'inline-flex cursor-pointer items-center justify-center space-x-2 rounded border py-1 shadow-md hover:brightness-105 active:brightness-100 dark:text-white dark:hover:brightness-110 dark:active:brightness-125 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:brightness-100 disabled:active:brightness-100';
+		'inline-flex cursor-pointer items-center space-x-2 rounded border py-1 shadow-md hover:brightness-105 active:brightness-100 dark:text-white dark:hover:brightness-110 dark:active:brightness-125 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:brightness-100 disabled:active:brightness-100';
 </script>
 
 {#snippet insideButton()}
-	<span class="flex items-center justify-center gap-1">
+	<span
+		class={clsx('flex items-center gap-1', fullWidth ? 'justify-start gap-2' : 'justify-center')}
+	>
 		{#if icon !== undefined}
 			<FaIcon duotone {icon} />
 		{/if}
+		{@render mark?.()}
 		{#if !hideLabel}
 			<span
 				class={clsx(
@@ -94,7 +105,7 @@
 		onmouseleave={hideTooltip}
 		onfocus={showTooltip}
 		onblur={hideTooltip}
-		class={clsx(baseClasses, paddingClass, colorClass)}
+		class={clsx(baseClasses, paddingClass, colorClass, widthClass)}
 	>
 		{@render insideButton()}
 	</a>
@@ -113,7 +124,7 @@
 			hideTooltip();
 			clickHandler?.();
 		}}
-		class={clsx(baseClasses, paddingClass, colorClass)}
+		class={clsx(baseClasses, paddingClass, colorClass, widthClass)}
 	>
 		{@render insideButton()}
 	</button>
