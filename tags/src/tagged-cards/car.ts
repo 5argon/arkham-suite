@@ -325,7 +325,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1, action: BasicAction.Investigate },
       { type: TagTypeLocationProperty.LocationClueZero },
-      { type: TagTypePlayArea.PlayAreaToHand },
+      { type: TagTypePlayArea.PlayAreaToHand, self: true },
     ],
   },
   {
@@ -339,7 +339,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: 3, action: BasicAction.Evade },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnEvade },
       { type: TagTypeHeal.HealHorrorYou, value: 2 },
-      { type: TagTypeHeal.HealHorrorAlly, value: 2 },
+      { type: TagTypeHeal.HealHorrorAlly, value: 2, yours: true },
       { type: TagTypeControl.ControlYourCard },
     ],
   },

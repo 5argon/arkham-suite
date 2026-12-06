@@ -96,7 +96,8 @@ MEAN under the Arkham Horror LCG rules. The full rules reference ships in this p
   (Sophie) — is a **separate axis**. Never bake "forced" into a window tag just because one member is
   Forced (`timing-when-take-damage`, not `timing-forced-when-take-damage`).
 - **Read off the text, never written**: the ability types (`ability-*`), the bold actions an ability
-  performs (`action-bold-*`: "<b>Fight.</b>", "<b>Fight/Evade.</b>") and the keywords (`keyword-*`)
+  performs (`action-bold-*`: "<b>Fight.</b>", "<b>Fight/Evade.</b>"), the keywords (`keyword-*`), the
+  play window (`timing-play-window`) and a trigger on drawing the card itself (`timing-after-draw-self`)
   come from `src/derived.ts` when the package builds, upgrade texts included. Lint `derived-written`
   refuses a hand-written copy. Write `action-bold-*` only for an ability that performs the action
   without the bold word (Doppelgänger); a card that has you TAKE an action is

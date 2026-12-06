@@ -21,6 +21,7 @@
 	import {
 		argsLabel,
 		compoundHref,
+		formatArgValue,
 		parseWhere,
 		tagHref,
 		tagMatchesWhere,
@@ -39,14 +40,29 @@
 	const type = $derived(data.type);
 	/** Narrows the cards to those whose tag arguments match, from a card's tag or a compound member. */
 	const where = $derived(parseWhere(page.url.searchParams.get('where')));
-	/** Every card carrying the tag, before the `where` filter. */
+	/** Leaves out the cards whose tag arguments match, from a compound member. */
+	const unless = $derived(parseWhere(page.url.searchParams.get('unless')));
+	/** Every card carrying the tag, before the `where` and `unless` filters. */
 	const tagCards = $derived(tagRepo.cardsByTagType(type));
 	const shownCards = $derived(
 		toCardItems(
-			where
-				? tagCards.filter((c) => c.tags.some((t) => t.type === type && tagMatchesWhere(t, where)))
+			where || unless
+				? tagCards.filter((c) =>
+						c.tags.some(
+							(t) =>
+								t.type === type &&
+								(!where || tagMatchesWhere(t, where)) &&
+								!(unless && tagMatchesWhere(t, unless))
+						)
+					)
 				: tagCards
 		)
+	);
+	/** The `unless` arguments as `key ≠ value`. */
+	const unlessLabel = $derived(
+		Object.entries(unless ?? {})
+			.map(([k, v]) => `${k} ≠ ${formatArgValue(v)}`)
+			.join(' · ')
 	);
 	const relatedCompounds = $derived(compoundTagsContaining(type));
 </script>
@@ -65,16 +81,18 @@
 		<Button
 			icon={FaIconType.Search}
 			label={m.tool_tag_browser_search_with_tag()}
-			onClick={tagSearchHref(`ct == ${JSON.stringify(cardTagValue(type, where))}`)}
+			onClick={tagSearchHref(`ct == ${JSON.stringify(cardTagValue(type, where, unless))}`)}
 		/>
 	</div>
 
-	{#if where}
+	{#if where || unless}
 		<div
 			class="border-secondary-400 bg-secondary-50 dark:border-secondary-500 dark:bg-secondary-950 mb-4 flex flex-wrap items-center gap-3 rounded border px-3 py-2 text-sm"
 		>
 			<span class="text-primary-800 dark:text-primary-200">
-				Filtered to <strong>{argsLabel(where)}</strong>
+				Filtered to <strong
+					>{[where ? argsLabel(where) : '', unlessLabel].filter(Boolean).join(' · ')}</strong
+				>
 			</span>
 			<Button label={`Show all ${tagName(type)} (${tagCards.length})`} onClick={tagHref(type)} />
 		</div>

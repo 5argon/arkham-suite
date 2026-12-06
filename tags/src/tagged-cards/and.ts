@@ -125,6 +125,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: [],
     tags: [
+      { type: TagTypeUsesStarting.UsesStartingRenown, value: 3 },
       { type: TagTypeCondition.ConditionActions, span: "round" },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: "dynamic" },
@@ -139,6 +140,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["agility"],
     tags: [
+      { type: TagTypeUsesStarting.UsesStartingRenown, value: 4 },
       { type: TagTypeLocationProperty.LocationEnemyExist },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses },
       { type: TagTypeLocationYour.LocationYourEnemy },
@@ -153,6 +155,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["agility"],
     tags: [
+      { type: TagTypeUsesStarting.UsesStartingRumor, value: 3 },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeLocationConnecting.LocationConnectingEnemy },
@@ -169,6 +172,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect"],
     tags: [
+      { type: TagTypeUsesStarting.UsesStartingRenown, value: 3 },
       { type: TagTypeTimingSkill.TimingSkillSt6DetermineResult, timing: TimingQualifier.When },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 },
@@ -364,6 +368,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect", "agility"],
     tags: [
+      { type: TagTypeUsesStarting.UsesStartingRumor, value: 3 },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeLocationConnecting.LocationConnectingEnemy },
       { type: TagTypeLocationMove.LocationMoveInvestigatorSelf },
@@ -497,6 +502,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
       { type: TagTypeCancel.CancelChaos },
       { type: TagTypeChaosReveal.ChaosRevealAnotherInstead },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 3 },
     ],
   },
   {

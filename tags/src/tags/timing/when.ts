@@ -74,6 +74,9 @@ export interface TagTimingWhenDefeated extends TagTimingWhenBase {
 export interface TagTimingWhenTakeDamage extends TagTimingWhenBase {
   type: TagTypeTimingWhen.TimingWhenTakeDamage;
   source?: "enemy-attack";
+  /** Only damage on this card itself counts, "placed on / assigned to / dealt to [this card]" (Guard Dog,
+   *  Detective Sherman, Armor of Ardennes): direct damage, which goes on you, never triggers it. */
+  self?: true;
   /** What the trigger does is bad for you, a Forced test or limit (Enchanted Armor, Miskatonic Archaeology
    *  Funding): no payoff for being hurt. */
   penalty?: true;
@@ -83,6 +86,8 @@ export interface TagTimingWhenTakeDamage extends TagTimingWhenBase {
 export interface TagTimingWhenTakeHorror extends TagTimingWhenBase {
   type: TagTypeTimingWhen.TimingWhenTakeHorror;
   source?: "enemy-attack";
+  /** Only horror on this card itself counts (Cloak of Resonance, Guard Dog): direct horror never triggers it. */
+  self?: true;
   /** What the trigger does is bad for you, a Forced test or limit (Enchanted Armor, Miskatonic Archaeology
    *  Funding): no payoff for being hurt. */
   penalty?: true;

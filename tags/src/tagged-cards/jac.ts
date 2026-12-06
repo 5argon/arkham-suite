@@ -415,6 +415,12 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower"],
     tags: [
       { type: TagTypeChaosReveal.ChaosRevealTokenSymbol },
+      { type: TagTypeChaosReveal.ChaosRevealTokenSkull },
+      { type: TagTypeChaosReveal.ChaosRevealTokenCultist },
+      { type: TagTypeChaosReveal.ChaosRevealTokenTablet },
+      { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },
+      { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },
+      { type: TagTypeChaosReveal.ChaosRevealTokenElderSign },
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeChaosPredict.ChaosPredict },
       { type: TagTypeDiscardPile.DiscardPileToHand },

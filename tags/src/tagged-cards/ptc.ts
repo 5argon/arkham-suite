@@ -550,7 +550,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeCancel.CancelDamage },
-      { type: TagTypeTimingWhen.TimingWhenTakeDamage },
+      { type: TagTypeTimingWhen.TimingWhenTakeDamage, self: true },
     ],
   },
   {

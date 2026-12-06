@@ -31,7 +31,7 @@ export interface TagCostReactionExhaustSelf extends TagCostReactionBase {
 
 /**
  * Take horror on the INVESTIGATOR (you, or freely assignable like Forbidden Knowledge) as
- * a [reaction] cost. NOT horror placed on THIS card itself — that is soak (soak-sanity),
+ * a [reaction] cost. NOT horror placed on THIS card itself — that is the card's own sanity, a stat (BuildQL `sa`), not a tag,
  * e.g. Aquinnah taking the redirected horror onto its own sanity, which is a tank, not
  * self-harm. The same "self = investigator, not this card" rule applies to *-damage-self.
  */

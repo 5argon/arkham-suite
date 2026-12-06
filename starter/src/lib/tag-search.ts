@@ -1,4 +1,10 @@
-import { card as cardUtil, CardType, type Card } from '@5argon/arkham-kohaku';
+import {
+	card as cardUtil,
+	CardType,
+	Product,
+	type Card,
+	type CustomizationOption
+} from '@5argon/arkham-kohaku';
 import type { CardTagChipArg } from '@5argon/arkham-life-ui';
 import {
 	COMPOUND_PREFIX,
@@ -31,12 +37,25 @@ export function tagSearchHref(query = ''): string {
 	return query ? `${path}?${new URLSearchParams({ q: query })}` : path;
 }
 
-/** A tag as a `card_tag` value: its id, and the details it asks in braces. */
-export function cardTagValue(type: string, details: Record<string, unknown> = {}): string {
-	const asked = Object.entries(details).filter(
-		([, v]) => typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean'
-	);
-	return asked.length ? `${type}{${asked.map(([k, v]) => `${k}:${v}`).join(',')}}` : type;
+const isScalar = ([, v]: [string, unknown]): boolean =>
+	typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean';
+
+/** A tag as a `card_tag` value: its id, the details it asks in braces, and those it must not have
+ *  (`on:!fail`). */
+export function cardTagValue(
+	type: string,
+	details: Record<string, unknown> = {},
+	unless: Record<string, unknown> = {}
+): string {
+	const asked = [
+		...Object.entries(details)
+			.filter(isScalar)
+			.map(([k, v]) => `${k}:${v}`),
+		...Object.entries(unless)
+			.filter(isScalar)
+			.map(([k, v]) => `${k}:!${v}`)
+	];
+	return asked.length ? `${type}{${asked.join(',')}}` : type;
 }
 
 /** A `card_tag` value read for a chip: the tag's id and name, and the details it asks, with `≠`, `≥`
@@ -70,33 +89,96 @@ const tagsByCode = new Map<string, BuildQlTag[]>(
 	])
 );
 
+/** The card text from the tags, which the bundled card data leaves out. Deckbuilding reads it for
+ *  "Uses (X charges)". */
+const textByCode = new Map(tagRepo.cards.map((h) => [h.code, h.text]));
+
+/** A customizable card's level is at most this, however many boxes. */
+const MAX_LEVEL = 5;
+
+/** The card with what a customization option adds to it. */
+const withOption = (card: Card, { traits, tags }: CustomizationOption): Card => ({
+	...card,
+	traits: traits ? [...new Set([...(card.traits ?? []), ...traits])] : card.traits,
+	tags: tags ? [...new Set([...(card.tags ?? []), ...tags])] : card.tags
+});
+
+/** A card as a deck may hold it. A customizable card is printed or has an upgrade that adds traits or
+ *  tags, at each level its boxes allow, the way arkham.life judges what an investigator can take. */
+function deckForms(card: Card): Card[] {
+	const options = card.customizationOptions;
+	if (!options) return [card];
+	const builds = [
+		{ card, boxes: 0 },
+		...options
+			.filter((o) => o.traits || o.tags)
+			.map((o) => ({ card: withOption(card, o), boxes: o.xp }))
+	];
+	return builds.flatMap((build) => {
+		const min = Math.ceil(build.boxes / 2);
+		return Array.from({ length: Math.max(0, MAX_LEVEL - min + 1) }, (_, i) => ({
+			...build.card,
+			customizationOptions: undefined,
+			xp: min + i
+		}));
+	});
+}
+
 const fields = cardFields({
 	// A card has the tags of the cards bonded to it too: Miracle Wish brings Evanescent Ascension.
 	tags: (c) =>
 		[c.code, ...(c.bondedCardsCardCodes ?? [])].flatMap((code) => tagsByCode.get(code) ?? []),
 	access: (c, code) => {
 		const investigator = cardByCode(code);
-		return (
-			investigator?.cardType === CardType.Investigator &&
-			cardUtil.canUseWithMetaExpansion(investigator, {}, c)
-		);
+		if (investigator?.cardType !== CardType.Investigator) return false;
+		const card = { ...c, text: textByCode.get(c.code) ?? c.text };
+		return deckForms(card).some((form) => cardUtil.canUseWithMetaExpansion(investigator, {}, form));
 	}
 });
+
+/** Printings in the order the searched one is picked from. */
+const PRINTING_RANK: Partial<Record<Product, number>> = {
+	[Product.RevisedCoreSet]: 0,
+	[Product.CoreSet]: 2
+};
+const printingRank = (c: Card): number => PRINTING_RANK[c.product] ?? 1;
+
+/** The first printing at the end of a card's chain of duplicates, the card all its reprints are. A
+ *  significant modified reprint (the 2026 Core Set's Machete) is a card of its own. */
+export function printingIdentity(code: string): string {
+	let at = cardByCode(code);
+	if (!at) return code;
+	const seen = new Set([at.code]);
+	while (
+		at.duplicateOf &&
+		!seen.has(at.duplicateOf) &&
+		!cardUtil.isSignificantModifiedReprint(at)
+	) {
+		const next = cardByCode(at.duplicateOf);
+		if (!next) return at.duplicateOf;
+		seen.add(next.code);
+		at = next;
+	}
+	return at.code;
+}
 
 let searched: Card[] | null = null;
 
 /** The cards a search looks through: the player cards outside campaigns, each once, as the printing
- *  the tags know (Revised Core's rather than the Core Set's). */
+ *  arkham.life counts them under (the Revised Core Set's, else the lowest code outside the Core Set). */
 export function searchedCards(): Card[] {
 	if (searched) return searched;
 	const printings = new Map<string, Card[]>();
 	for (const c of getAllCards()) {
 		if (!cardUtil.playerCardsNonCampaignFilter(c)) continue;
-		const identity = c.duplicateOf ?? c.code;
+		const identity = printingIdentity(c.code);
 		printings.set(identity, [...(printings.get(identity) ?? []), c]);
 	}
 	searched = [...printings.values()].map(
-		(cards) => cards.find((c) => tagsByCode.has(c.code)) ?? cards[0]
+		(cards) =>
+			[...cards].sort(
+				(a, b) => printingRank(a) - printingRank(b) || a.code.localeCompare(b.code)
+			)[0]
 	);
 	return searched;
 }

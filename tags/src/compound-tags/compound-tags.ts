@@ -1,6 +1,7 @@
 import { CompoundTagBase } from "../base.js";
 import { BasicAction } from "../kohaku.js";
 import {
+  TagTypeTestInitiate,
   TagTypeUsesSupport,
   TagTypeControl,
   TagTypeActionActivate,
@@ -133,6 +134,10 @@ export enum CompoundTagType {
   NeedsEnemy = "c-needs-enemy",
   NeedsClue = "c-needs-clue",
   NeedsAsset = "c-needs-asset",
+  TestAction = "c-test-action",
+  TestInitiate = "c-test-initiate",
+  DiscoverClue = "c-discover-clue",
+  DiscardsItself = "c-discards-itself",
   YourLocation = "c-your-location",
   ClueOnLocation = "c-clue-on-location",
   OffStatCombat = "c-off-stat-combat",
@@ -302,7 +307,9 @@ export const compoundTagInvestigate = defineCompound({
 
 /**
  * Any tags that suggests you can help out other investigators
- * are collected in this compound tag.
+ * are collected in this compound tag: drawing, searching, healing, moving them, giving them resources
+ * or actions, committing to their tests and taking hits for them. Healing only your own cards ("an
+ * Ally asset you control", Extra Rations) is not.
  */
 export const compoundTagSupport = defineCompound({
   type: CompoundTagType.Support,
@@ -312,13 +319,17 @@ export const compoundTagSupport = defineCompound({
     TagTypeDeckLook.DeckLookInvestigator,
     TagTypeHeal.HealDamageInvestigator,
     TagTypeHeal.HealHorrorInvestigator,
-    TagTypeHeal.HealDamageAlly,
-    TagTypeHeal.HealHorrorAlly,
+    { type: TagTypeHeal.HealDamageAlly, unless: { yours: true } },
+    { type: TagTypeHeal.HealHorrorAlly, unless: { yours: true } },
     // A committed skill whose effect benefits the PERFORMING investigator (may be another
     // player) is true support — Survival Instinct moves the evading investigator;
     // Eureka!/Take Heart give the performer cards/resources (commit-benefits-performer).
     TagTypeLocationMove.LocationMoveInvestigatorPerformer,
     TagTypeCommit.CommitBenefitsPerformer,
+    // moving an investigator you choose (Shortcut), and giving one an action (Guidance, Lifeline)
+    TagTypeLocationMove.LocationMoveInvestigatorAny,
+    { type: TagTypeActionAdditional.ActionAdditional, where: { target: "investigator" } },
+    { type: TagTypeActionAdditional.ActionTakeImmediate, where: { target: "investigator" } },
     // Protecting others IS support: the tank family joins, cross-investigator scope only for moves.
     TagTypeTank.TankRedirectAttack,
     TagTypeTank.TankRedirectEncounter,
@@ -892,7 +903,8 @@ export const compoundTagNeedsClue = defineCompound({
 /**
  * Needs an asset in play: the card works on one, attaching to it, placing uses on it, readying,
  * resolving, returning or discarding it (Trusted, Extra Ammunition, Galvanize, Hand-Eye Coordination,
- * Calling in Favors, Sacrifice). Uses placed as one choice beside another are not needed (Emergency
+ * Calling in Favors, Sacrifice), or moving your damage onto assets (Wrong Place, Right Time). A card
+ * returning only itself to hand (Magnifying Glass) needs nothing else. Uses placed as one choice beside another are not needed (Emergency
  * Cache's "gain 4 resources or place 4 supply tokens"), nor an attachment an investigator can take
  * instead (Spectral Shield).
  */
@@ -908,10 +920,65 @@ export const compoundTagNeedsAsset = defineCompound({
     TagTypeReady.ReadyAsset,
     TagTypeActionActivate.ActionActivateIgnoringCost,
     TagTypeControl.ControlYourCard,
-    TagTypePlayArea.PlayAreaToHand,
+    { type: TagTypePlayArea.PlayAreaToHand, unless: { self: true } },
     { type: TagTypeCostOther.CostDiscardCard, where: { from: "play" } },
+    { type: TagTypeTank.TankMoveDamageHorror, where: { scope: "offload" } },
   ],
   notWith: [TagTypeAttach.AttachInvestigator],
+});
+
+/**
+ * Test action: a Fight, Investigate or Evade, each always a skill test. Parley, Engage, Move and Resign
+ * are bold actions too (action-bold-*), but not always a test.
+ */
+export const compoundTagTestAction = defineCompound({
+  type: CompoundTagType.TestAction,
+  tags: [
+    TagTypeActionBold.ActionBoldFight,
+    TagTypeActionBold.ActionBoldInvestigate,
+    TagTypeActionBold.ActionBoldEvade,
+  ],
+});
+
+/** Test initiate: the card starts a skill test of its own, of any skill ("Test [willpower] (3)"). */
+export const compoundTagTestInitiate = defineCompound({
+  type: CompoundTagType.TestInitiate,
+  tags: [
+    TagTypeTestInitiate.TestInitiateAgility,
+    TagTypeTestInitiate.TestInitiateCombat,
+    TagTypeTestInitiate.TestInitiateIntellect,
+    TagTypeTestInitiate.TestInitiateWillpower,
+  ],
+});
+
+/**
+ * Discover clue: discovers clues at a location, or more than one where it discovers them, by a test or
+ * not (Working a Hunch, Deduction). Clue Consequence is the part that comes as a test's result.
+ */
+export const compoundTagDiscoverClue = defineCompound({
+  type: CompoundTagType.DiscoverClue,
+  tags: [
+    TagTypeClueDiscover.ClueDiscoverYourLocation,
+    TagTypeClueDiscover.ClueDiscoverConnectingLocation,
+    TagTypeClueDiscover.ClueDiscoverAnyLocation,
+    TagTypeClueAdditional.ClueAdditionalThisLocation,
+    TagTypeClueAdditional.ClueAdditionalOtherLocation,
+  ],
+});
+
+/**
+ * Discards itself: the card discards itself from play by its own text, as an effect (Archaic Glyphs), as
+ * the cost of an ability (Lantern, Beat Cop), or once its uses run out (First Aid, Lockpicks).
+ */
+export const compoundTagDiscardsItself = defineCompound({
+  type: CompoundTagType.DiscardsItself,
+  tags: [
+    TagTypeDiscardFromPlay.DiscardFromPlaySelf,
+    TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses,
+    TagTypeCostAction.CostActionDiscardSelf,
+    TagTypeCostFree.CostFreeDiscardSelf,
+    TagTypeCostReaction.CostReactionDiscardSelf,
+  ],
 });
 
 /**
@@ -1121,13 +1188,15 @@ export const compoundTagDraw = defineCompound({
   ],
 });
 
-/** Big hand: cares about how many cards are in your hand — scaling with, or raising, your hand size (Harvey Walters). */
+/** Big hand: cares about how many cards are in your hand — scaling with, or raising, your hand size, or
+ *  starting with more of them (Laboratory Assistant, Studious). */
 export const compoundTagBigHand = defineCompound({
   type: CompoundTagType.BigHand,
   tags: [
     { type: TagTypeCondition.ConditionHandSize, where: { comparison: "min" } },
     { type: TagTypeHandSize.HandSizeDependent, where: { comparison: "min" } },
     TagTypeHandSize.HandSizeMaxIncrease,
+    TagTypeHandSize.HandSizeOpeningIncrease,
   ],
 });
 
@@ -1567,14 +1636,15 @@ export const compoundTagEvadeConsequence = defineCompound({
 /**
  * Clue Consequence: clues discovered as a skill test's result, in ST.7 (Interrogate after a parley,
  * Deduction after an investigation), which "after you discover clues" answers (Trish Scarborough). A
- * discovery with no test (Working a Hunch) is not one.
+ * discovery with no test (Working a Hunch) is not one, nor one by an ability of its own beside a test
+ * (`noTest`, Alton O'Connell).
  */
 export const compoundTagClueConsequence = defineCompound({
   type: CompoundTagType.ClueConsequence,
   tags: [
-    TagTypeClueDiscover.ClueDiscoverYourLocation,
-    TagTypeClueDiscover.ClueDiscoverConnectingLocation,
-    TagTypeClueDiscover.ClueDiscoverAnyLocation,
+    { type: TagTypeClueDiscover.ClueDiscoverYourLocation, unless: { noTest: true } },
+    { type: TagTypeClueDiscover.ClueDiscoverConnectingLocation, unless: { noTest: true } },
+    { type: TagTypeClueDiscover.ClueDiscoverAnyLocation, unless: { noTest: true } },
     TagTypeClueAdditional.ClueAdditionalThisLocation,
     TagTypeClueAdditional.ClueAdditionalOtherLocation,
   ],

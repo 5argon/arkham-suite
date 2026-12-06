@@ -15,6 +15,13 @@ export enum TagTypeUsesStarting {
   UsesStartingLock = "uses-starting-lock",
   UsesStartingLeyline = "uses-starting-leyline",
   UsesStartingDurability = "uses-starting-durability",
+  UsesStartingRenown = "uses-starting-renown",
+  UsesStartingRumor = "uses-starting-rumor",
+  UsesStartingAether = "uses-starting-aether",
+  UsesStartingShell = "uses-starting-shell",
+  UsesStartingArrow = "uses-starting-arrow",
+  UsesStartingTime = "uses-starting-time",
+  UsesStartingLead = "uses-starting-lead",
 }
 
 interface TagUsesStartingBase extends TagBase {
@@ -84,4 +91,39 @@ export interface TagUsesStartingLeyline extends TagUsesStartingBase {
 /** Printed use-token type "durability" (EOTE tools). */
 export interface TagUsesStartingDurability extends TagUsesStartingBase {
   type: TagTypeUsesStarting.UsesStartingDurability;
+}
+
+/** Printed use-token type "renown" (Center Stage, Fame, Extravagant Ring). */
+export interface TagUsesStartingRenown extends TagUsesStartingBase {
+  type: TagTypeUsesStarting.UsesStartingRenown;
+}
+
+/** Printed use-token type "rumors" (The Grapevine). */
+export interface TagUsesStartingRumor extends TagUsesStartingBase {
+  type: TagTypeUsesStarting.UsesStartingRumor;
+}
+
+/** Printed use-token type "aether" (Hyperphysical Shotcaster). */
+export interface TagUsesStartingAether extends TagUsesStartingBase {
+  type: TagTypeUsesStarting.UsesStartingAether;
+}
+
+/** Printed use-token type "shell" (Mauser Tankgewehr M1918). */
+export interface TagUsesStartingShell extends TagUsesStartingBase {
+  type: TagTypeUsesStarting.UsesStartingShell;
+}
+
+/** Printed use-token type "arrow" (Longbow). */
+export interface TagUsesStartingArrow extends TagUsesStartingBase {
+  type: TagTypeUsesStarting.UsesStartingArrow;
+}
+
+/** Printed use-token type "time" (Makeshift Trap). */
+export interface TagUsesStartingTime extends TagUsesStartingBase {
+  type: TagTypeUsesStarting.UsesStartingTime;
+}
+
+/** Printed use-token type "leads" (On Their Heels). */
+export interface TagUsesStartingLead extends TagUsesStartingBase {
+  type: TagTypeUsesStarting.UsesStartingLead;
 }

@@ -216,7 +216,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat"],
     tags: [
-      { type: TagTypeTimingWhen.TimingWhenTakeDamage, source: "enemy-attack" },
+      { type: TagTypeTimingWhen.TimingWhenTakeDamage, source: "enemy-attack", self: true },
       { type: TagTypeDamage.DamageToAttackingEnemy, value: 1 },
     ],
   },
@@ -472,7 +472,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1, action: BasicAction.Investigate },
       { type: TagTypeLocationProperty.LocationClueZero },
-      { type: TagTypePlayArea.PlayAreaToHand },
+      { type: TagTypePlayArea.PlayAreaToHand, self: true },
     ],
   },
   {
@@ -682,6 +682,7 @@ const taggedCards: TaggedCard[] = [
     icons: [],
     tags: [
       { type: TagTypeChaosEffect.ChaosEffectModifier },
+      { type: TagTypeChaosReveal.ChaosRevealTokenModifier, modifier: "negative" },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
     ],
   },

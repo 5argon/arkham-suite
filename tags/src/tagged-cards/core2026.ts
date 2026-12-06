@@ -642,6 +642,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: [],
     tags: [
+      { type: TagTypeHandSize.HandSizeOpeningIncrease, value: 1 },
       { type: TagTypeTimingGame.TimingGameDrawOpeningHands },
     ],
   },
@@ -867,7 +868,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["willpower"],
     tags: [
-      { type: TagTypeTimingWhen.TimingWhenTakeHorror },
+      { type: TagTypeTimingWhen.TimingWhenTakeHorror, self: true },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
       { type: TagTypeLocationYour.LocationYourEnemy },
@@ -889,6 +890,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosReveal.ChaosRevealTokenSkull },
       { type: TagTypeChaosDownside.ChaosDownsideDamage, value: 1 },
       { type: TagTypeChaosDownside.ChaosDownsideDiscard },
+      { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
     ],
   },
@@ -938,6 +940,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosReveal.ChaosRevealTokenCultist },
       { type: TagTypeChaosDownside.ChaosDownsideHorror, value: 1 },
       { type: TagTypeChaosDownside.ChaosDownsideDiscard },
+      { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
     ],
   },
@@ -1085,6 +1088,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosReveal.ChaosRevealTokenSkull },
       { type: TagTypeChaosDownside.ChaosDownsideDamage, value: 1 },
       { type: TagTypeChaosDownside.ChaosDownsideDiscard },
+      { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
     ],
   },
@@ -1245,7 +1249,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["wild"],
     tags: [
-      { type: TagTypeChaosReveal.ChaosRevealTokenSymbol },
+      { type: TagTypeChaosReveal.ChaosRevealTokenSymbol, penalty: true },
       { type: TagTypeTimingWhen.TimingWhenWouldFailTest },
       { type: TagTypeTimingSkill.TimingSkillSt6DetermineResult, timing: TimingQualifier.When },
       { type: TagTypeAuto.AutoSuccess },
@@ -1256,7 +1260,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },
       { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },
       { type: TagTypeChaosReveal.ChaosRevealTokenElderSign },
-      { type: TagTypeSkillValue.SkillValueMarginAdjust, on: "success" },
+      { type: TagTypeSkillValue.SkillValueMarginAdjust, on: "success", set: true },
     ],
   },
   {

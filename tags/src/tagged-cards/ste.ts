@@ -299,6 +299,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: [],
     tags: [
+      { type: TagTypeCommit.CommitAnyTest },
       { type: TagTypeCommit.CommitBenefitsPerformer },
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionFail },

@@ -87,11 +87,19 @@ export function tagLabel(tag: Tag): string {
 /** The tag browser's front page. */
 export const tagBrowserHref = '/tool/tag-browser';
 
-/** A tag's page, optionally narrowed to the cards whose tag arguments match `where`. */
-export function tagHref(type: string, where?: Record<string, unknown>): string {
+/** A tag's page, optionally narrowed to the cards whose tag arguments match `where` and don't match
+ *  `unless`. */
+export function tagHref(
+	type: string,
+	where?: Record<string, unknown>,
+	unless?: Record<string, unknown>
+): string {
 	const path = `${tagBrowserHref}/tag/${encodeURIComponent(type)}`;
-	if (!where || Object.keys(where).length === 0) return path;
-	return `${path}?${new URLSearchParams({ where: serializeWhere(where) })}`;
+	const params = new URLSearchParams();
+	if (where && Object.keys(where).length > 0) params.set('where', serializeWhere(where));
+	if (unless && Object.keys(unless).length > 0) params.set('unless', serializeWhere(unless));
+	const qs = params.toString();
+	return qs ? `${path}?${qs}` : path;
 }
 
 /** A compound tag's page. */
@@ -109,8 +117,9 @@ export function cardHref(code: string): string {
 	return `${tagBrowserHref}/card/${code}`;
 }
 
-/** Format a single argument value for display (flattens nested arg objects like `range`). */
+/** Format a single argument value for display (lists joined, nested arg objects like `range` flattened). */
 export function formatArgValue(v: unknown): string {
+	if (Array.isArray(v)) return v.join(', ');
 	if (v !== null && typeof v === 'object') {
 		const o = v as Record<string, unknown>;
 		if ('type' in o && 'cards' in o) return `${o.type} ${o.cards}`;

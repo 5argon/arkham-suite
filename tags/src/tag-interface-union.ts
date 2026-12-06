@@ -141,6 +141,7 @@ import type {
 } from "./tags/clue/index.js";
 
 import type {
+  TagCommitAnyTest,
   TagCommitBenefitsPerformer,
   TagCommitCountCondition,
   TagCommitDuringAttack,
@@ -360,6 +361,7 @@ import type {
   TagHandSizeDependent,
   TagHandSizeMaxDecrease,
   TagHandSizeMaxIncrease,
+  TagHandSizeOpeningIncrease,
 } from "./tags/hand-size/index.js";
 
 import type {
@@ -552,6 +554,7 @@ import type {
   TagTimingAfterDiscardFromHand,
   TagTimingAfterDiscoverClue,
   TagTimingAfterDrawCard,
+  TagTimingAfterDrawSelf,
   TagTimingAfterEnemyAttacks,
   TagTimingAfterEngageEnemy,
   TagTimingAfterEntersPlay,
@@ -641,18 +644,25 @@ import type {
   TagUsesBoardMarker,
   TagUsesReplenish,
   TagUsesSelfPlace,
+  TagUsesStartingAether,
   TagUsesStartingAmmo,
+  TagUsesStartingArrow,
   TagUsesStartingCharge,
   TagUsesStartingDurability,
   TagUsesStartingEvidence,
   TagUsesStartingInspiration,
   TagUsesStartingKey,
+  TagUsesStartingLead,
   TagUsesStartingLeyline,
   TagUsesStartingLock,
   TagUsesStartingOffering,
+  TagUsesStartingRenown,
   TagUsesStartingResource,
+  TagUsesStartingRumor,
   TagUsesStartingSecret,
+  TagUsesStartingShell,
   TagUsesStartingSupply,
+  TagUsesStartingTime,
   TagUsesStartingTry,
   TagUsesSupportAmmo,
   TagUsesSupportCharge,
@@ -788,6 +798,7 @@ export type Tag =
   | TagClueDiscoverYourLocation
   | TagCluePlaceYourLocation
   // Commit tags
+  | TagCommitAnyTest
   | TagCommitBenefitsPerformer
   | TagCommitCountCondition
   | TagCommitDuringAttack
@@ -973,6 +984,7 @@ export type Tag =
   | TagHandSizeDependent
   | TagHandSizeMaxDecrease
   | TagHandSizeMaxIncrease
+  | TagHandSizeOpeningIncrease
   // Heal tags
   | TagHealDamageAlly
   | TagHealDamageInvestigator
@@ -1123,6 +1135,7 @@ export type Tag =
   | TagTimingAfterDiscardFromHand
   | TagTimingAfterDiscoverClue
   | TagTimingAfterDrawCard
+  | TagTimingAfterDrawSelf
   | TagTimingAfterEnemyAttacks
   | TagTimingAfterEngageEnemy
   | TagTimingAfterEntersPlay
@@ -1208,18 +1221,25 @@ export type Tag =
   | TagUsesBoardMarker
   | TagUsesReplenish
   | TagUsesSelfPlace
+  | TagUsesStartingAether
   | TagUsesStartingAmmo
+  | TagUsesStartingArrow
   | TagUsesStartingCharge
   | TagUsesStartingDurability
   | TagUsesStartingEvidence
   | TagUsesStartingInspiration
   | TagUsesStartingKey
+  | TagUsesStartingLead
   | TagUsesStartingLeyline
   | TagUsesStartingLock
   | TagUsesStartingOffering
+  | TagUsesStartingRenown
   | TagUsesStartingResource
+  | TagUsesStartingRumor
   | TagUsesStartingSecret
+  | TagUsesStartingShell
   | TagUsesStartingSupply
+  | TagUsesStartingTime
   | TagUsesStartingTry
   | TagUsesSupportAmmo
   | TagUsesSupportCharge

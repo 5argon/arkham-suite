@@ -44,10 +44,16 @@ interface TagPlayAreaPlayBase extends TagPlayAreaBase {
 
 export interface TagPlayAreaToHand extends TagPlayAreaBase {
   type: TagTypePlayArea.PlayAreaToHand;
+  /** The card itself goes back: "Return Magnifying Glass to your hand", "Shuffle it into your deck
+   *  instead of discarding it" (Improvised Shield). Without it, another card does (Calling in Favors). */
+  self?: true;
 }
 
 export interface TagPlayAreaToDeck extends TagPlayAreaBase {
   type: TagTypePlayArea.PlayAreaToDeck;
+  /** The card itself goes back: "Shuffle it into your deck instead of discarding it" (Improvised
+   *  Shield, Profane Idol). Without it, another card does (Mirror Form, Ritual Dagger). */
+  self?: true;
 }
 
 /**
@@ -82,6 +88,9 @@ export interface TagPlayAreaIntoPlayFromDiscard extends TagPlayAreaPlayBase {
 export interface TagPlayAreaPlayFromOtherZone extends TagPlayAreaPlayBase {
   type: TagTypePlayArea.PlayAreaPlayFromOtherZone;
   zone: "discard" | "top-deck" | "deck" | "other-hand" | "attached" | "set-aside";
+  /** It can only be played from that zone, "can only be played from your discard pile" (A Glimmer of
+   *  Hope, Improvised Shield): never from your hand. */
+  only?: true;
 }
 
 /**

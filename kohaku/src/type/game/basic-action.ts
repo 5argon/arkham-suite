@@ -1,4 +1,5 @@
 export enum BasicAction {
+  Engage = 'engage',
   Fight = 'fight',
   Investigate = 'investigate',
   Evade = 'evade',

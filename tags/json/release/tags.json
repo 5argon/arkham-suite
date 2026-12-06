@@ -744,6 +744,11 @@
    "group": "clue",
    "description": "Place clues on your location as an effect, usually your own clues and sometimes from the token bank (e.g. Forewarned)."
   },
+  "commit-any-test": {
+   "name": "Commit/Any Test",
+   "group": "commit",
+   "description": "\"You may commit it to any type of test\": a skill without icons that commits whatever the test asks for (e.g. Take Heart, Purified)."
+  },
   "commit-benefits-performer": {
    "name": "Commit/Benefits Performer",
    "group": "commit",
@@ -1584,6 +1589,11 @@
    "group": "hand-size",
    "description": "Increases your maximum hand size, so you discard less at the end of the upkeep phase (e.g. Laboratory Assistant)."
   },
+  "hand-size-opening-increase": {
+   "name": "Hand Size/Opening Increase",
+   "group": "hand-size",
+   "description": "Begins each game with more cards in your opening hand (e.g. Studious)."
+  },
   "heal-damage-ally": {
    "name": "Heal/Damage Ally",
    "group": "heal",
@@ -2224,6 +2234,11 @@
    "group": "timing",
    "description": "Triggers when or after you draw cards from your deck (e.g. Dream-Enhancing Serum); not encounter draws, nor a card reacting to being drawn itself."
   },
+  "timing-after-draw-self": {
+   "name": "Timing/After Draw Self",
+   "group": "timing",
+   "description": "Reacts to being drawn itself, usually to be played on the spot (e.g. Cryptic Writings, Winds of Power)."
+  },
   "timing-after-enemy-attacks": {
    "name": "Timing/After Enemy Attacks",
    "group": "timing",
@@ -2353,6 +2368,11 @@
    "name": "Timing/Phase Mythos Ends",
    "group": "timing",
    "description": "Triggers at the end of the mythos phase (e.g. Dark Ritual)."
+  },
+  "timing-phase-upkeep-draw-resource": {
+   "name": "Timing/Phase Upkeep Draw Resource",
+   "group": "timing",
+   "description": "Triggers at the upkeep phase step when each investigator draws 1 card and gains 1 resource."
   },
   "timing-phase-upkeep-ends": {
    "name": "Timing/Phase Upkeep Ends",
@@ -2589,10 +2609,20 @@
    "group": "uses",
    "description": "Places a use token back on itself, often refunding one after a failed attack (e.g. .18 Derringer)."
   },
+  "uses-starting-aether": {
+   "name": "Uses/Starting Aether",
+   "group": "uses",
+   "description": "Has a printed aether pool, \"Uses (X aether)\" (e.g. Hyperphysical Shotcaster)."
+  },
   "uses-starting-ammo": {
    "name": "Uses/Starting Ammo",
    "group": "uses",
    "description": "Has a printed ammo pool, \"Uses (X ammo)\", spent to fuel its abilities (e.g. .45 Automatic)."
+  },
+  "uses-starting-arrow": {
+   "name": "Uses/Starting Arrow",
+   "group": "uses",
+   "description": "Has a printed arrow pool, \"Uses (X arrow)\" (e.g. Longbow)."
   },
   "uses-starting-charge": {
    "name": "Uses/Starting Charge",
@@ -2619,6 +2649,11 @@
    "group": "uses",
    "description": "Has a printed key pool, \"Uses (X keys)\", used up as you investigate with it (e.g. Old Keyring)."
   },
+  "uses-starting-lead": {
+   "name": "Uses/Starting Lead",
+   "group": "uses",
+   "description": "Has a printed lead pool, \"Uses (X leads)\" (e.g. On Their Heels)."
+  },
   "uses-starting-leyline": {
    "name": "Uses/Starting Leyline",
    "group": "uses",
@@ -2634,20 +2669,40 @@
    "group": "uses",
    "description": "Has a printed offering pool, \"Uses (X offerings)\", spent to fuel its abilities (e.g. Wolf Mask)."
   },
+  "uses-starting-renown": {
+   "name": "Uses/Starting Renown",
+   "group": "uses",
+   "description": "Has a printed renown pool, \"Uses (X renown)\" (e.g. Center Stage, Fame)."
+  },
   "uses-starting-resource": {
    "name": "Uses/Starting Resource",
    "group": "uses",
    "description": "Has a printed pool of resources on the card, \"Uses (X resources)\", kept separate from your resource pool (e.g. Physical Training)."
+  },
+  "uses-starting-rumor": {
+   "name": "Uses/Starting Rumor",
+   "group": "uses",
+   "description": "Has a printed rumor pool, \"Uses (X rumors)\" (e.g. The Grapevine)."
   },
   "uses-starting-secret": {
    "name": "Uses/Starting Secret",
    "group": "uses",
    "description": "Has a printed secret pool, \"Uses (X secrets)\", spent to fuel its abilities (e.g. Old Book of Lore)."
   },
+  "uses-starting-shell": {
+   "name": "Uses/Starting Shell",
+   "group": "uses",
+   "description": "Has a printed shell pool, \"Uses (X shell)\" (e.g. Mauser Tankgewehr M1918)."
+  },
   "uses-starting-supply": {
    "name": "Uses/Starting Supply",
    "group": "uses",
    "description": "Has a printed supply pool, \"Uses (X supplies)\", spent to fuel its abilities (e.g. Flashlight)."
+  },
+  "uses-starting-time": {
+   "name": "Uses/Starting Time",
+   "group": "uses",
+   "description": "Has a printed time pool, \"Uses (X time)\" (e.g. Makeshift Trap)."
   },
   "uses-starting-try": {
    "name": "Uses/Starting Try",
@@ -2915,7 +2970,7 @@
   },
   "c-big-hand": {
    "name": "Big Hand",
-   "description": "Cares about how many cards are in your hand — scaling with, or raising, your hand size (Harvey Walters).",
+   "description": "Cares about how many cards are in your hand — scaling with, or raising, your hand size, or starting with more of them (e.g. Laboratory Assistant, Studious).",
    "members": [
     {
      "tag": "condition-hand-size",
@@ -2931,6 +2986,9 @@
     },
     {
      "tag": "hand-size-max-increase"
+    },
+    {
+     "tag": "hand-size-opening-increase"
     }
    ]
   },
@@ -3224,13 +3282,22 @@
    "description": "Clues discovered as the result of a skill test, which a reaction after discovering clues answers (e.g. Interrogate).",
    "members": [
     {
-     "tag": "clue-discover-your-location"
+     "tag": "clue-discover-your-location",
+     "unless": {
+      "noTest": true
+     }
     },
     {
-     "tag": "clue-discover-connecting-location"
+     "tag": "clue-discover-connecting-location",
+     "unless": {
+      "noTest": true
+     }
     },
     {
-     "tag": "clue-discover-any-location"
+     "tag": "clue-discover-any-location",
+     "unless": {
+      "noTest": true
+     }
     },
     {
      "tag": "clue-additional-this-location"
@@ -3498,6 +3565,48 @@
      "where": {
       "discardInstead": true
      }
+    }
+   ]
+  },
+  "c-discards-itself": {
+   "name": "Discards Itself",
+   "description": "Discards itself from play by its own text: as an effect, as an ability's cost, or once its uses run out (e.g. Lantern, First Aid).",
+   "members": [
+    {
+     "tag": "discard-from-play-self"
+    },
+    {
+     "tag": "discard-from-play-self-no-uses"
+    },
+    {
+     "tag": "cost-action-discard-self"
+    },
+    {
+     "tag": "cost-free-discard-self"
+    },
+    {
+     "tag": "cost-reaction-discard-self"
+    }
+   ]
+  },
+  "c-discover-clue": {
+   "name": "Discover Clue",
+   "description": "Discovers clues, or more than one at a time (e.g. Working a Hunch, Deduction).",
+   "members": [
+    {
+     "tag": "clue-discover-your-location"
+    },
+    {
+     "tag": "clue-discover-connecting-location"
+    },
+    {
+     "tag": "clue-discover-any-location"
+    },
+    {
+     "tag": "clue-additional-this-location"
+    },
+    {
+     "tag": "clue-additional-other-location"
     }
    ]
   },
@@ -3977,7 +4086,7 @@
   },
   "c-health-safety": {
    "name": "Health Safety",
-   "description": "Protects your HEALTH — extra health (soak, +health), cancelling damage, healing it, or moving it off you onto an enemy.",
+   "description": "Protects your HEALTH — more health, cancelling or ignoring damage, healing it, or moving it off you onto an enemy.",
    "members": [
     {
      "tag": "buff-investigator-health"
@@ -4256,12 +4365,21 @@
      "tag": "control-your-card"
     },
     {
-     "tag": "play-area-to-hand"
+     "tag": "play-area-to-hand",
+     "unless": {
+      "self": true
+     }
     },
     {
      "tag": "cost-discard-card",
      "where": {
       "from": "play"
+     }
+    },
+    {
+     "tag": "tank-move-damage-horror",
+     "where": {
+      "scope": "offload"
      }
     }
    ]
@@ -4574,7 +4692,7 @@
   },
   "c-sanity-safety": {
    "name": "Sanity Safety",
-   "description": "Protects your SANITY — extra sanity (soak, +sanity), cancelling horror, and horror healing (e.g. Peter Sylvestre).",
+   "description": "Protects your SANITY — more sanity, cancelling or ignoring horror, and horror healing (e.g. Peter Sylvestre).",
    "members": [
     {
      "tag": "buff-investigator-sanity"
@@ -4838,16 +4956,37 @@
      "tag": "heal-horror-investigator"
     },
     {
-     "tag": "heal-damage-ally"
+     "tag": "heal-damage-ally",
+     "unless": {
+      "yours": true
+     }
     },
     {
-     "tag": "heal-horror-ally"
+     "tag": "heal-horror-ally",
+     "unless": {
+      "yours": true
+     }
     },
     {
      "tag": "location-move-investigator-performer"
     },
     {
      "tag": "commit-benefits-performer"
+    },
+    {
+     "tag": "location-move-investigator-any"
+    },
+    {
+     "tag": "action-additional",
+     "where": {
+      "target": "investigator"
+     }
+    },
+    {
+     "tag": "action-take-immediate",
+     "where": {
+      "target": "investigator"
+     }
     },
     {
      "tag": "tank-redirect-attack"
@@ -4881,6 +5020,39 @@
      "where": {
       "others": true
      }
+    }
+   ]
+  },
+  "c-test-action": {
+   "name": "Test Action",
+   "description": "A Fight, Investigate or Evade, each always a skill test (e.g. Shrivelling, Flashlight). Not Parley or Engage.",
+   "members": [
+    {
+     "tag": "action-bold-fight"
+    },
+    {
+     "tag": "action-bold-investigate"
+    },
+    {
+     "tag": "action-bold-evade"
+    }
+   ]
+  },
+  "c-test-initiate": {
+   "name": "Test Initiate",
+   "description": "Starts a skill test of its own, of any skill (e.g. Breach the Door).",
+   "members": [
+    {
+     "tag": "test-initiate-agility"
+    },
+    {
+     "tag": "test-initiate-combat"
+    },
+    {
+     "tag": "test-initiate-intellect"
+    },
+    {
+     "tag": "test-initiate-willpower"
     }
    ]
   },
@@ -5100,6 +5272,27 @@
     },
     {
      "tag": "uses-starting-durability"
+    },
+    {
+     "tag": "uses-starting-renown"
+    },
+    {
+     "tag": "uses-starting-rumor"
+    },
+    {
+     "tag": "uses-starting-aether"
+    },
+    {
+     "tag": "uses-starting-shell"
+    },
+    {
+     "tag": "uses-starting-arrow"
+    },
+    {
+     "tag": "uses-starting-time"
+    },
+    {
+     "tag": "uses-starting-lead"
     }
    ]
   },

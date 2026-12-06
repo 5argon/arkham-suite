@@ -55,6 +55,8 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 		 * product's icon beside it.
 		 */
 		groupBars?: boolean;
+		/** Joins the classes of the box the cards share with `groupBars`. */
+		boxClass?: string;
 	}
 
 	const {
@@ -70,7 +72,8 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 		cardFooter,
 		magnifiedAside,
 		showIconCount,
-		groupBars = false
+		groupBars = false,
+		boxClass = ''
 	}: Prop = $props();
 	const tooltip = createTooltipState<{ card: Card; quantity: number }>();
 	let magnifiedCard = $state<Card | null>(null);
@@ -257,7 +260,7 @@ CSS flex of square card images with hover tooltips, with optional grouping.
 {/snippet}
 
 {#if groupBars}
-	<BorderedContainer>
+	<BorderedContainer class={boxClass}>
 		<div
 			class="flex flex-wrap gap-y-1 {hasBars ? 'gap-x-2' : 'gap-x-1'}{showIconCount
 				? ' -mb-2 lg:-mb-4'

@@ -24,4 +24,7 @@ export interface TagAttachInvestigator extends TagAttachBase {
 
 export interface TagAttachLocation extends TagAttachBase {
   type: TagTypeAttach.AttachLocation;
+  /** It may attach to a connecting location too, "to your location or to a connecting location"
+   *  (Lure (2)). */
+  connecting?: true;
 }

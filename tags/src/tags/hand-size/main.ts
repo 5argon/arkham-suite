@@ -3,6 +3,7 @@ import { DynamicValue } from "../../type.js";
 
 export enum TagTypeHandSize {
   HandSizeMaxIncrease = "hand-size-max-increase",
+  HandSizeOpeningIncrease = "hand-size-opening-increase",
   HandSizeMaxDecrease = "hand-size-max-decrease",
   HandSizeDependent = "hand-size-dependent",
 }
@@ -14,6 +15,15 @@ interface TagHandSizeBase extends TagBase {}
  */
 export interface TagHandSizeMaxIncrease extends TagHandSizeBase {
   type: TagTypeHandSize.HandSizeMaxIncrease;
+  value: DynamicValue;
+}
+
+/**
+ * More cards in the opening hand: "You begin each game with 1 additional card in your opening hand"
+ * (Studious).
+ */
+export interface TagHandSizeOpeningIncrease extends TagHandSizeBase {
+  type: TagTypeHandSize.HandSizeOpeningIncrease;
   value: DynamicValue;
 }
 

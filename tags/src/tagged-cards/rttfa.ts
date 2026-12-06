@@ -164,7 +164,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosSeal.ChaosSealTokenTablet },
       { type: TagTypeChaosSeal.ChaosSealTokenElderThing },
       { type: TagTypeUsesStarting.UsesStartingCharge, value: 3 },
-      { type: TagTypePlayArea.PlayAreaToHand },
+      { type: TagTypePlayArea.PlayAreaToHand, self: true },
       { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
     ],

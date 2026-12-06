@@ -186,38 +186,8 @@
   },
   {
     "rule": "margin-rider",
-    "key": "08090",
-    "note": "Brand of Cthugha — success spends charges + exactly-0 rider: separate clauses"
-  },
-  {
-    "rule": "margin-rider",
-    "key": "08092",
-    "note": "Brand of Cthugha(3) — same shape"
-  },
-  {
-    "rule": "margin-rider",
     "key": "08093",
     "note": "Cyclopean Hammer — success effect + by-3 rider: separate clauses"
-  },
-  {
-    "rule": "margin-rider",
-    "key": "08101",
-    "note": "Divination — success discovery + exactly-0 rider"
-  },
-  {
-    "rule": "margin-rider",
-    "key": "08103",
-    "note": "Divination(4) — same shape"
-  },
-  {
-    "rule": "margin-rider",
-    "key": "08109",
-    "note": "Blur — success + exactly-0 rider"
-  },
-  {
-    "rule": "margin-rider",
-    "key": "08111",
-    "note": "Blur(4) — same shape"
   },
   {
     "rule": "both-values",
@@ -248,11 +218,6 @@
     "rule": "both-values",
     "key": "08096",
     "note": "Sledgehammer(4) — two separate Fight abilities (+1/+1 vs +5/+5)"
-  },
-  {
-    "rule": "both-values",
-    "key": "09022",
-    "note": "Runic Axe — base +1 combat + Accuracy inscription +2 (customizable stackable modifiers)"
   },
   {
     "rule": "margin-rider",
@@ -385,11 +350,6 @@
     "note": "Unbridled Knowledge — reveal 5, or 8 if 2+ clues: conditional replacement"
   },
   {
-    "rule": "manual-reveal-st3",
-    "key": "12064",
-    "note": "Premonition — pre-seals + substitutes into real reveals (matches base 04199)"
-  },
-  {
     "rule": "margin-rider",
     "key": "12069",
     "note": "Fearless — Deduction shape (reprint of 02268)"
@@ -435,19 +395,9 @@
     "note": "Grand-Mère's Charm — replenishes another asset's charge (support), correctly uses-support-charge"
   },
   {
-    "rule": "selfharm-soak",
-    "key": "60452",
-    "note": "Grand-Mère's Charm — 'Take 1 direct damage' is genuine self-harm cost to the investigator; soak-health is stat-derived (health>=2); both correct"
-  },
-  {
     "rule": "chaos-downside",
     "key": "60458",
     "note": "Sacrificial Doll — reveal reaction CANCELS the token (protective); 'take damage' is its own cost, not a symbol penalty"
-  },
-  {
-    "rule": "replenish-cap",
-    "key": "60580",
-    "note": "Longbow — single-arrow self-refill; uses-self-place is a defensible read (review: self-place vs replenish)"
   },
   {
     "rule": "margin-rider",
