@@ -4,6 +4,8 @@ export interface MenuItem {
 	/** URL to navigate to, or what to do. */
 	onClick: string | (() => void);
 	disabled?: boolean;
+	/** A short note after the label, such as why it is disabled ("Coming soon"). */
+	hint?: string;
 	/** A line parts it from the items before. */
 	separated?: boolean;
 }
