@@ -1072,8 +1072,6 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillValue.SkillValueSucceedByDynamic },
       { type: TagTypeDuration.DurationNext, window: "round" },
       { type: TagTypeDamage.DamagePlus, value: "dynamic", attack: "any" },
-      { type: TagTypeHeal.HealDamageInvestigator, value: "dynamic" },
-      { type: TagTypeHeal.HealHorrorInvestigator, value: "dynamic" },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeLocationYour.LocationYourEnemy },
     ],
@@ -1807,7 +1805,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "wild"],
     tags: [
-      { type: TagTypeCostOther.CostDiscardCard, from: "play" },
+      { type: TagTypeCostOther.CostDiscardCard, from: "play", optional: true },
       { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Spell" },
       { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Ritual" },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", trait: "Spell" },
@@ -2220,6 +2218,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDamage.DamageToInvestigator, value: 1 },
       { type: TagTypeRfg.RfgSelf },
       { type: TagTypeCostOther.CostHorrorSelf },
+      { type: TagTypeCostOther.CostDamageSelf },
     ],
   },
   {

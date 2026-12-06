@@ -635,7 +635,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 3, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 2 },
       { type: TagTypeExile.ExileSelf },
-      { type: TagTypeDeckSearch.DeckSearchInvestigator, range: { type: "top", cards: 9 } },
+      { type: TagTypeDeckSearch.DeckSearchInvestigator, range: { type: "top", cards: 9 }, yours: true },
       { type: TagTypePlayArea.PlayAreaIntoPlayFromDeck, trait: "Ally", cardType: "asset" },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
       { type: TagTypeTraitSupport.TraitSupportAlly },

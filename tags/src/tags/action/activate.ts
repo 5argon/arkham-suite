@@ -14,6 +14,8 @@ interface TagActionActivateBase extends TagBase {}
  */
 export interface TagActionActivateIgnoringCost extends TagActionActivateBase {
   type: TagTypeActionActivate.ActionActivateIgnoringCost;
+  /** The asset is in that zone, not in play, "an asset in your discard pile" (Pushed to the Limit). */
+  zone?: "discard";
 }
 
 /**

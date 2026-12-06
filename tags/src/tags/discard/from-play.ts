@@ -23,4 +23,7 @@ export interface TagDiscardFromPlaySelfNoUses extends TagDiscardFromPlayBase {
  */
 export interface TagDiscardTreacheryInPlay extends TagDiscardFromPlayBase {
   type: TagTypeDiscardFromPlay.DiscardTreacheryInPlay;
+  /** One side of a choice whose other side needs no treachery, "Either discard … or heal" (Dreams of
+   *  Peace). */
+  choice?: true;
 }

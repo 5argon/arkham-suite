@@ -892,6 +892,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationConnecting.LocationConnectingInvestigator },
       { type: TagTypeCancel.CancelDamage },
       { type: TagTypeCancel.CancelHorror },
+      { type: TagTypeCostFree.CostFreeSpendResource, value: 3, comparison: "max" },
     ],
   },
   {
@@ -1145,6 +1146,12 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeChaosReveal.ChaosRevealMore },
       { type: TagTypeChaosEffect.ChaosEffectIgnoreEffect },
+      { type: TagTypeChaosReveal.ChaosRevealTokenSkull },
+      { type: TagTypeChaosReveal.ChaosRevealTokenCultist },
+      { type: TagTypeChaosReveal.ChaosRevealTokenTablet },
+      { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },
+      { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },
+      { type: TagTypeChaosReveal.ChaosRevealTokenElderSign },
     ],
   },
   {
@@ -1588,6 +1595,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeSkillCommit.SkillCommitGainIcon },
+      { type: TagTypeCondition.ConditionAdditionalTokensRevealed },
     ],
   },
   {

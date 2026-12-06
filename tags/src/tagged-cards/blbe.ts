@@ -5,6 +5,7 @@ import {
   TagTypeStatsModBoostPassive,
   TagTypeTimingDuring,
   TagTypeTimingGame,
+  TagTypeTimingPhaseSequence,
   TagTypeTimingSkill,
 } from "../tags/index.js";
 import { TaggedCard, TimingQualifier } from "../type.js";
@@ -20,6 +21,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingGame.TimingGameBegins },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
       { type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After },
+      { type: TagTypeTimingPhaseSequence.PhaseUpkeepDrawResource, timing: TimingQualifier.When },
     ],
   },
   {

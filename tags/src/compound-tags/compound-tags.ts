@@ -91,6 +91,7 @@ import {
   TagTypeUsesAccumulate,
   TagTypeUsesStarting,
   TagTypeVictory,
+  TagTypeTimingPhaseSequence,
 } from "../tags/index.js";
 
 export enum CompoundTagType {
@@ -315,7 +316,7 @@ export const compoundTagSupport = defineCompound({
   type: CompoundTagType.Support,
   tags: [
     TagTypeDeckDraw.DeckDrawInvestigator,
-    TagTypeDeckSearch.DeckSearchInvestigator,
+    { type: TagTypeDeckSearch.DeckSearchInvestigator, unless: { yours: true } },
     TagTypeDeckLook.DeckLookInvestigator,
     TagTypeHeal.HealDamageInvestigator,
     TagTypeHeal.HealHorrorInvestigator,
@@ -918,18 +919,19 @@ export const compoundTagNeedsAsset = defineCompound({
     { type: TagTypeUsesSupport.UsesSupportSecret, unless: { choice: true } },
     { type: TagTypeUsesSupport.UsesSupportSupply, unless: { choice: true } },
     TagTypeReady.ReadyAsset,
-    TagTypeActionActivate.ActionActivateIgnoringCost,
+    { type: TagTypeActionActivate.ActionActivateIgnoringCost, unless: { zone: "discard" } },
     TagTypeControl.ControlYourCard,
     { type: TagTypePlayArea.PlayAreaToHand, unless: { self: true } },
-    { type: TagTypeCostOther.CostDiscardCard, where: { from: "play" } },
+    { type: TagTypeCostOther.CostDiscardCard, where: { from: "play" }, unless: { optional: true } },
     { type: TagTypeTank.TankMoveDamageHorror, where: { scope: "offload" } },
   ],
   notWith: [TagTypeAttach.AttachInvestigator],
 });
 
 /**
- * Test action: a Fight, Investigate or Evade, each always a skill test. Parley, Engage, Move and Resign
- * are bold actions too (action-bold-*), but not always a test.
+ * Test action: a Fight, Investigate or Evade, a skill test unless it evades automatically (Cunning
+ * Distraction, Decoy). Parley, Engage, Move and Resign are bold actions too (action-bold-*), but not
+ * always a test.
  */
 export const compoundTagTestAction = defineCompound({
   type: CompoundTagType.TestAction,
@@ -1223,10 +1225,11 @@ export const compoundTagCommit = defineCompound({
 });
 
 /**
- * Treachery handling: cancel, discard, blank, skip drawing, take another investigator's or hand yours
- * over, ignore part of it, help through its test, or otherwise answer treacheries / encounter effects —
- * a major Mystic & Survivor defensive archetype. A reward for having passed its test (Holy Rosary) is
- * not.
+ * Treachery handling: cancel, discard, blank, skip or replace drawing (On the Hunt), discard one from
+ * the encounter deck before it is drawn (Scroll of the Pharaohs), take another investigator's or hand
+ * yours over, ignore part of it, help through its test, or otherwise answer treacheries / encounter
+ * effects — a major Mystic & Survivor defensive archetype. A reward for having passed its test (Holy
+ * Rosary) is not.
  */
 export const compoundTagTreacheryHandling = defineCompound({
   type: CompoundTagType.TreacheryHandling,
@@ -1238,6 +1241,10 @@ export const compoundTagTreacheryHandling = defineCompound({
     { type: TagTypeEncounter.EncounterBlankText, where: { target: "treachery" } },
     // skipping the mythos "draw encounter cards" step (A Watchful Peace, Deliverance)
     TagTypePhase.PhaseSkip,
+    // acting when you would draw your encounter card, instead of it (On the Hunt, First Watch)
+    { type: TagTypeTimingPhaseSequence.PhaseMythosDrawEncounter, where: { timing: "when" } },
+    // discarding an encounter card before anyone draws it (Scroll of the Pharaohs, Scroll of Secrets)
+    TagTypeDeckDiscard.DeckDiscardEncounter,
     // handing your encounter card to another investigator ("You handle this one!")
     TagTypeEncounter.EncounterOffload,
     // taking another investigator's encounter card ("Let me handle this!", Martyr's Vambrace)
@@ -1323,7 +1330,8 @@ export const compoundTagHealDamage = defineCompound({
   ],
 });
 
-/** Heal (horror): removes HORROR — from you, another investigator, an ally/asset, or this card — or pays off healing it (Carolyn Fern, Private Practice). */
+/** Heal (horror): removes HORROR — from you, another investigator, an ally/asset, or this card. Paying off
+ *  a heal (Private Practice) is timing-after-heal-horror, as the damage twin is. */
 export const compoundTagHealHorror = defineCompound({
   type: CompoundTagType.HealHorror,
   tags: [
@@ -1331,7 +1339,6 @@ export const compoundTagHealHorror = defineCompound({
     TagTypeHeal.HealHorrorInvestigator,
     TagTypeHeal.HealHorrorAlly,
     TagTypeHeal.HealHorrorSelf,
-    TagTypeTimingAfter.TimingAfterHealHorror,
   ],
 });
 

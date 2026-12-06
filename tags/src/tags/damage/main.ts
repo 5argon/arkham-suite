@@ -6,6 +6,7 @@ export enum TagTypeDamage {
   DamageInsteadRange = "damage-instead-range",
   DamageInsteadFailRange = "damage-instead-fail-range",
   DamageToInvestigator = "damage-to-investigator",
+  HorrorToInvestigator = "horror-to-investigator",
   DamageRedirectAttack = "damage-redirect-attack",
   DamageSpread = "damage-spread",
   DamageRedirectOwnAttack = "damage-redirect-own-attack",
@@ -43,6 +44,13 @@ export interface TagDamageInsteadFailRange extends TagDamageBase {
 
 export interface TagDamageToInvestigator extends TagDamageBase {
   type: TagTypeDamage.DamageToInvestigator;
+  value: DynamicValue;
+}
+
+/** The horror twin of damage-to-investigator: "Deal 1 horror to an investigator … at your location"
+ *  (Scroll of the Pharaohs), you included. */
+export interface TagHorrorToInvestigator extends TagDamageBase {
+  type: TagTypeDamage.HorrorToInvestigator;
   value: DynamicValue;
 }
 

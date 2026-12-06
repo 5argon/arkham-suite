@@ -77,13 +77,41 @@ const BOLD_ACTIONS: [string, TagTypeActionBold][] = [
  *  "<b>Engage. Fight.</b>", "<b>Investigate</b> <i>(your location)</i>". Not one the text only names ("a
  *  <b>Fight</b> action", "<b>Fight</b> ability"). */
 export function boldActions(text: string): TagTypeActionBold[] {
-  const found = new Set<TagTypeActionBold>();
+  return [...new Set(boldActionsOn(text).map((a) => a.type))];
+}
+
+type AbilityIcon = "action" | "fast" | "reaction" | "free";
+const ABILITY_ICONS: [string, AbilityIcon][] = [
+  ["[action]", "action"],
+  ["[fast]", "fast"],
+  ["[reaction]", "reaction"],
+  ["[free]", "free"],
+];
+
+/** The icon of the ability a spot in the text belongs to: the last one before it on its line. */
+function abilityIconAt(text: string, at: number): AbilityIcon | undefined {
+  const line = text.slice(text.lastIndexOf("\n", at - 1) + 1, at);
+  let found: AbilityIcon | undefined;
+  let last = -1;
+  for (const [icon, on] of ABILITY_ICONS) {
+    const i = line.lastIndexOf(icon);
+    if (i > last) [last, found] = [i, on];
+  }
+  return found;
+}
+
+/** The bold actions with the icon of the ability each is on (Luger P08's Fight is on its [fast]
+ *  ability), once for each icon. */
+export function boldActionsOn(text: string): { type: TagTypeActionBold; on?: AbilityIcon }[] {
+  const found = new Map<string, { type: TagTypeActionBold; on?: AbilityIcon }>();
   for (const m of text.matchAll(/<b>([^<]*)<\/b>(?=([^]{0,24}))/g)) {
     if (/^\s*(?:actions?|abilit(?:y|ies))\b/i.test(m[2].replace(/<\/?i>/g, ""))) continue;
     const words = m[1].split(/[/.]/).map((w) => w.trim());
-    for (const [word, type] of BOLD_ACTIONS) if (words.includes(word)) found.add(type);
+    const on = abilityIconAt(text, m.index);
+    for (const [word, type] of BOLD_ACTIONS)
+      if (words.includes(word)) found.set(`${type}|${on ?? ""}`, on ? { type, on } : { type });
   }
-  return [...found];
+  return [...found.values()];
 }
 
 /** The tags a card's text gives it by itself, and those its upgrades' texts add. Weaknesses get none, like
@@ -94,7 +122,7 @@ export function deriveTags({ name, text, cardType, subtype, upgrades = [] }: Tag
   // An investigator's abilities are not something a deck can include.
   if (cardType !== "investigator") {
     for (const [pattern, type] of ABILITIES) if (pattern.test(text)) tags.push({ type } as Tag);
-    for (const type of boldActions(text)) tags.push({ type } as Tag);
+    for (const action of boldActionsOn(text)) tags.push(action as Tag);
   }
   for (const [pattern, type] of KEYWORDS) if (pattern.test(text)) tags.push({ type } as Tag);
   if (cardType !== "investigator" && PLAY_WINDOW.test(text)) tags.push({ type: TagTypeTimingDuring.TimingPlayWindow } as Tag);
@@ -105,8 +133,8 @@ export function deriveTags({ name, text, cardType, subtype, upgrades = [] }: Tag
   for (const upgrade of upgrades) {
     for (const [pattern, type] of [...UPGRADE_ABILITIES, ...UPGRADE_KEYWORDS])
       if (!printed.has(type) && pattern.test(upgrade.text)) tags.push({ type, upgrade: upgrade.name } as Tag);
-    for (const type of boldActions(upgrade.text))
-      if (!printed.has(type)) tags.push({ type, upgrade: upgrade.name } as Tag);
+    for (const action of boldActionsOn(upgrade.text))
+      if (!printed.has(action.type)) tags.push({ ...action, upgrade: upgrade.name } as Tag);
   }
   return tags;
 }

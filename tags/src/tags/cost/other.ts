@@ -8,6 +8,8 @@ export enum TagTypeCostOther {
   CostAddDoomSelf = "cost-add-doom-self",
   CostAlternatePayment = "cost-alternate-payment",
   CostPlaySpendAction = "cost-play-spend-action",
+  CostPlayExhaustSelf = "cost-play-exhaust-self",
+  CostPlaySpendSecret = "cost-play-spend-secret",
   CostCommitSpendResource = "cost-commit-spend-resource",
 }
 
@@ -36,6 +38,11 @@ export interface TagCostDiscardCard extends TagCostOtherBase {
   /** Where the discarded cards come from: "from your hand" (Cornered), "an asset you control" (Sacrifice,
    *  Explosive Ward's arcane slots), or "from your hand or play area" (Act of Desperation). */
   from: "hand" | "play" | "either";
+  /** The discard is up to you, "You may discard" (Uncage the Soul): the card works without it. */
+  optional?: true;
+  /** It exiles the card instead of discarding it, "Exile a level 0-5 card in your hand" (Burn After
+   *  Reading): nothing that answers a discard sees it. */
+  exile?: true;
 }
 
 /**
@@ -64,6 +71,17 @@ export interface TagCostAlternatePayment extends TagCostOtherBase {
  */
 export interface TagCostPlaySpendAction extends TagCostOtherBase {
   type: TagTypeCostOther.CostPlaySpendAction;
+}
+
+/** As an additional cost to play a card, exhaust this card (Dayana Esperence playing her attached
+ *  event). A play cost, not an ability's, so Exhausts leaves it out. */
+export interface TagCostPlayExhaustSelf extends TagCostOtherBase {
+  type: TagTypeCostOther.CostPlayExhaustSelf;
+}
+
+/** As an additional cost to play a card, spend a secret from this card (Dayana Esperence). */
+export interface TagCostPlaySpendSecret extends TagCostOtherBase {
+  type: TagTypeCostOther.CostPlaySpendSecret;
 }
 
 /**

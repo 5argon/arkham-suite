@@ -175,6 +175,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourAlly },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 3 },
+      { type: TagTypeDamage.HorrorToInvestigator, value: 1 },
     ],
   },
   {

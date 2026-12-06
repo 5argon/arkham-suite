@@ -799,6 +799,16 @@
    "group": "condition",
    "description": "Scales with how many actions were taken this turn, round or phase, or spent on the ability (e.g. Pay Day)."
   },
+  "condition-additional-tokens-revealed": {
+   "name": "Condition/Additional Tokens Revealed",
+   "group": "condition",
+   "description": "Scales with the chaos tokens revealed beyond the first, \"for each additional chaos token revealed\" (e.g. Confidence)."
+  },
+  "condition-assets-defeated": {
+   "name": "Condition/Assets Defeated",
+   "group": "condition",
+   "description": "Scales with the assets its effect defeated, \"for each asset defeated\" (e.g. Wrong Place, Right Time)."
+  },
   "condition-clue-held": {
    "name": "Condition/Clue Held",
    "group": "condition",
@@ -808,6 +818,11 @@
    "name": "Condition/Copies",
    "group": "condition",
    "description": "Cares about multiple copies of a card, usually itself, whether in play, in hand, in your discard pile, or committed (e.g. Three Aces)."
+  },
+  "condition-damage-horror-taken": {
+   "name": "Condition/Damage Horror Taken",
+   "group": "condition",
+   "description": "Scales with the damage and/or horror you just took, \"for each point of damage and/or horror you took\" (e.g. Blood Will Have Blood)."
   },
   "condition-damage-on-you": {
    "name": "Condition/Damage On You",
@@ -994,10 +1009,20 @@
    "group": "cost",
    "description": "Take horror as an additional cost or built-in price of the card's effect, not as a fast or reaction cost (e.g. Ward of Protection)."
   },
+  "cost-play-exhaust-self": {
+   "name": "Cost/Play Exhaust Self",
+   "group": "cost",
+   "description": "As an additional cost to play a card, exhaust this card (e.g. Dayana Esperence for her attached event)."
+  },
   "cost-play-spend-action": {
    "name": "Cost/Play Spend Action",
    "group": "cost",
    "description": "As an additional cost to play it, spend one or more actions on top of its resource cost (e.g. Bank Job)."
+  },
+  "cost-play-spend-secret": {
+   "name": "Cost/Play Spend Secret",
+   "group": "cost",
+   "description": "As an additional cost to play a card, spend a secret from this card (e.g. Dayana Esperence)."
   },
   "cost-reaction-damage-self": {
    "name": "Cost/Reaction Damage Self",
@@ -1633,6 +1658,11 @@
    "name": "Heal/Horror You",
    "group": "heal",
    "description": "Heals horror from your own investigator (e.g. Moment of Respite)."
+  },
+  "horror-to-investigator": {
+   "name": "Damage/Horror To Investigator",
+   "group": "damage",
+   "description": "Deals horror to an investigator, yourself or others, as an effect (e.g. Scroll of the Pharaohs)."
   },
   "ignore-damage": {
    "name": "Ignore/Damage",
@@ -3548,8 +3578,8 @@
    ]
   },
   "c-discard-self": {
-   "name": "Discard Self",
-   "description": "Discards itself as the cost of a triggered ability (Beat Cop, Knife, Stray Cat) — the discard-for-value archetype.",
+   "name": "Discard Self as Cost",
+   "description": "Discards itself to pay for an ability (Beat Cop, Knife, Stray Cat) — the discard-for-value archetype. Discarding itself in any way is Discards Itself.",
    "members": [
     {
      "tag": "cost-free-discard-self"
@@ -4065,7 +4095,7 @@
   },
   "c-heal-horror": {
    "name": "Heal Horror",
-   "description": "Removes HORROR — from you, another investigator, an ally/asset, or this card — or pays off healing it (Carolyn Fern).",
+   "description": "Removes HORROR — from you, another investigator, an ally/asset, or this card (e.g. Peter Sylvestre).",
    "members": [
     {
      "tag": "heal-horror-you"
@@ -4078,9 +4108,6 @@
     },
     {
      "tag": "heal-horror-self"
-    },
-    {
-     "tag": "timing-after-heal-horror"
     }
    ]
   },
@@ -4359,7 +4386,10 @@
      "tag": "ready-asset"
     },
     {
-     "tag": "action-activate-ignoring-cost"
+     "tag": "action-activate-ignoring-cost",
+     "unless": {
+      "zone": "discard"
+     }
     },
     {
      "tag": "control-your-card"
@@ -4374,6 +4404,9 @@
      "tag": "cost-discard-card",
      "where": {
       "from": "play"
+     },
+     "unless": {
+      "optional": true
      }
     },
     {
@@ -4944,7 +4977,10 @@
      "tag": "deck-draw-investigator"
     },
     {
-     "tag": "deck-search-investigator"
+     "tag": "deck-search-investigator",
+     "unless": {
+      "yours": true
+     }
     },
     {
      "tag": "deck-look-investigator"
@@ -5025,7 +5061,7 @@
   },
   "c-test-action": {
    "name": "Test Action",
-   "description": "A Fight, Investigate or Evade, each always a skill test (e.g. Shrivelling, Flashlight). Not Parley or Engage.",
+   "description": "A Fight, Investigate or Evade, a skill test unless it evades automatically (e.g. Shrivelling, Flashlight; not a test: Cunning Distraction). Not Parley or Engage.",
    "members": [
     {
      "tag": "action-bold-fight"
@@ -5178,7 +5214,7 @@
   },
   "c-treachery-handling": {
    "name": "Treachery Handling",
-   "description": "Answers treacheries / encounter effects — cancel a revelation or effect, discard or blank a treachery, skip drawing encounter cards, take another investigator's or hand yours over, ignore what it would make you do, or get through its test.",
+   "description": "Answers treacheries / encounter effects — cancel a revelation or effect, discard or blank a treachery, skip or replace drawing encounter cards (On the Hunt), discard one from the encounter deck before it is drawn (Scroll of the Pharaohs), take another investigator's or hand yours over, ignore what it would make you do, or get through its test.",
    "members": [
     {
      "tag": "cancel-revelation"
@@ -5200,6 +5236,15 @@
     },
     {
      "tag": "phase-skip"
+    },
+    {
+     "tag": "timing-phase-mythos-draw-encounter",
+     "where": {
+      "timing": "when"
+     }
+    },
+    {
+     "tag": "deck-discard-encounter"
     },
     {
      "tag": "encounter-offload"

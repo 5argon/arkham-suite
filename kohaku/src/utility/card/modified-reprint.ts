@@ -24,6 +24,10 @@ export const modifiedReprints: readonly CardCode[] = [
  */
 export const significantModifiedReprints: readonly CardCode[] = [
   '12020', // Machete : +1 damage needs a success and exhausts it, so only once per round.
+  '12090', // Guts : the performing investigator draws, so it supports others.
+  '12091', // Manual Dexterity : the same.
+  '12092', // Overpower : the same.
+  '12093', // Perception : the same.
 ];
 
 export function isModifiedReprint(card: Pick<Card, 'code'>): boolean {

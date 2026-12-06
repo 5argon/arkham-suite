@@ -1842,7 +1842,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTraitSupport.TraitSupportWeapon },
       { type: TagTypeTraitSupport.TraitSupportTool },
-      { type: TagTypeActionActivate.ActionActivateIgnoringCost },
+      { type: TagTypeActionActivate.ActionActivateIgnoringCost, zone: "discard" },
       { type: TagTypeDiscardPile.DiscardPileToDeck },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
       { type: TagTypeAoo.AooNoProvoke },
@@ -1882,6 +1882,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeDeckDraw.DeckDrawYou, value: "dynamic" },
       { type: TagTypeRfg.RfgSelf },
+      { type: TagTypeCondition.ConditionAssetsDefeated },
     ],
   },
   {

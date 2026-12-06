@@ -1536,6 +1536,8 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTraitSupport.TraitSupportSpell },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "attached", trait: "Spell", cardType: "event" },
       { type: TagTypeRecursion.RecursionReplay },
+      { type: TagTypeCostOther.CostPlayExhaustSelf },
+      { type: TagTypeCostOther.CostPlaySpendSecret },
     ],
   },
   {
