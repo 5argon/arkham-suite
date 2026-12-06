@@ -1,16 +1,17 @@
-The irresponsible Arkham Horror LCG campaign archiving system that you can build a game career profile page out of. This site is in development, I took it online for my own use. Not sure how you found out about this but you can mess around WITH NO GUARANTEE ABOUT ANYTHING. Don't get mad at me when your database suddenly won't open, or when you see anything that looks like AI slop because I didn't have the time to de-slop them yet. - 5argon
+arkham.life is a web application to maintain your personal archive of campaigns and decks you have played so far (`.ahlifedb`) in [Arkham Horror: The Card Game](https://www.fantasyflightgames.com/product/arkham-horror-the-card-game/). You can then compile a profile (`.ahlifepro`) out of the database to look back at all the fond memories, fun statistics, or find new ideas for your next plays.
 
-Everything you record stays in your browser and in the files you save. Nothing is uploaded to any server.
+Only the database editing and profile viewing tool is online, your decks and campaign log data are all local in your machine as one `.ahlifedb` file, and you have full ownership of it and full responsibility to keep it safe. There is no automatic collection of your play data anywhere.
 
-## Thanks
+I ([5argon](https://5argon.info)) also made [arkham-starter.com](https://arkham-starter.com) which is a beginner-centric informational site.
 
-arkham.life stands on the work of three other fan projects.
+## Special Thanks
 
-- **[ArkhamCards](https://arkhamcards.com)** — the campaign logs, scenarios and achievements every archive is built on come from its campaign data. Its campaign export is how years of guided campaigns come into arkham.life.
-- **[arkham.build](https://arkham.build)** — decks import from its data export, deck pages link to it, and the magnifying glass on a widget sends its cards to its search.
-- **[ArkhamDB](https://arkhamdb.com)** — the card data, the taboo lists and the decks imported by their link.
+- **[ArkhamCards (iOS, Android application)](https://arkhamcards.com)** : The format of campaign logs, scenarios and achievements in every archive follows all of this app's standards. Not to mention, if not for this app journaling my career even before I thought of arkham.life in the first place, I'd not be able to bring all the memories I've beein playing this game from 3 years ago into one impressive database here.
+- **[arkham.build](https://arkham.build)** : The go-to place that you should keep your decks for later import into arkham.life once you are done with your campaigns.
+- **[arkhamdb.com](https://arkhamdb.com)** : The original AHLCG database and bookkeeping site that laid down foundations for everything. arkham.life can also archive decks hosted in this site.
 
 ## Image and icon credits
 
 - Card images and game icons: Fantasy Flight Games
 - Interface icons: [Font Awesome](https://fontawesome.com)
+- Additional icons from ArkhamCards repository.

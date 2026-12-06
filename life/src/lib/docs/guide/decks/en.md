@@ -1,6 +1,6 @@
 ---
 title: 'Detached Decks'
-order: 4
+order: 5
 ---
 
 The Decks page lists every deck a player has played. A deck is one of three kinds, and the row above the search picks which to show:
@@ -11,7 +11,9 @@ The Decks page lists every deck a player has played. A deck is one of three kind
 
 To record detached decks, open a player on the Decks page and press **Import from URLs**. Paste one deck link or ID per line. Each line brings in the deck's whole upgrade chain, so any version of the deck will do. Decks already recorded somewhere are skipped.
 
-**Import from arkham.build** reads the data export of arkham.build, with every deck you keep there. Press **How to import** on that page to see how to get the file and how the list works.
+The same window also takes **deck JSON files**, such as arkham.build's Export JSON of a deck. A file holds only that one version of the deck, so each one comes in alone, without its earlier versions or upgrades. arkham.build leaves the links to other versions out of the file even when the deck is an upgrade. Use a file only for a deck that has no link to paste.
+
+**Import from arkham.build** reads the data export of arkham.build, with every deck you keep there. [Import from arkham.build](/guides/decks/arkham-build) shows how to get the file and how the list works.
 
 **Add Investigator-only deck** records a play of an investigator without its deck. Use it for campaigns you remember playing but whose deck you no longer have. Set how many plays it stands for. The date is optional, and a play without a date still counts.
 

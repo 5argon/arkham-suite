@@ -302,6 +302,7 @@ and page through every deck they played. Search, sort, page and filters live in 
 		onConfirm={importFree}
 		previewMode="campaign"
 		batchImport
+		deckFiles
 	/>
 {/key}
 

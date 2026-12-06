@@ -25,7 +25,7 @@ export default campaignWidgets(
 			id: 'tdcSepulchre',
 			slug: 'sepulchre-of-the-sleeper',
 			scenario: 'sepulchre_of_the_sleeper',
-			noteDoc: 'widget/tdc/sepulchre'
+			guide: '/guides/profiles/widgets/tdc#sepulchre-of-the-sleeper'
 		},
 		// Part II holds the finale's resolutions; the widget covers both parts.
 		{

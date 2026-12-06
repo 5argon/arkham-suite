@@ -105,8 +105,10 @@ export const buildDwl = defineCampaignBuilder<CampaignDwl>('dwl', (plays) => ({
 - A passport widget passes `{ctx}` to `ScenarioInfo`; the scenario comes from the catalogue entry's
   `scenario`, so the same component can serve several scenarios.
 - The `@component` comment is one line saying what the widget shows. No "built on …", no caller
-  lists, no restating props. Game-rule explanations that a player needs go in a note doc
-  (`noteDoc` on the widget definition, under `life/src/lib/docs/widget/<slug>/`).
+  lists, no restating props. Game-rule explanations that a player needs go in the guide: a `##` section on
+  the campaign's page under `life/src/lib/docs/guide/profiles/widgets/<campaign>/`, and `guide:
+  '/guides/profiles/widgets/<campaign>#<section>'` on the widget definition puts an info button on
+  the widget that opens it in a new tab. A test checks that the section exists.
 
 ## Primitive catalogue
 

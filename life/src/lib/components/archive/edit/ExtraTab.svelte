@@ -7,7 +7,6 @@ campaign-data's curated choices), and the side stories played inside the campaig
 	import type { CampaignLog } from '@5argon/arkham-campaign-data';
 	import { HelpButton } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
-	import Doc from '$lib/docs/Doc.svelte';
 	import { campaignScenarios } from '$lib/campaign/records/campaign-log-source';
 	import type { LocalLog } from '$lib/campaign/records/recorded-state';
 	import type { InvestigatorRef } from '$lib/campaign/utils/investigators';
@@ -31,15 +30,13 @@ campaign-data's curated choices), and the side stories played inside the campaig
 	);
 </script>
 
-{#snippet help()}<Doc path="archive/extra" />{/snippet}
-
 <div class="mt-4 space-y-2">
 	<div class="max-w-xl space-y-2">
 		<div class="text-primary-500 flex items-center justify-end gap-1 text-sm">
 			{m.archive_extra_help()}
-			<HelpButton label={m.archive_extra_help_title()} helpContent={help} />
+			<HelpButton label={m.archive_extra_help_title()} helpHref="/guides/archive/extra" />
 		</div>
-		<CampaignEditNote {log} tab="extra" />
+		<CampaignEditNote {log} />
 		<p class="text-primary-500 mb-2 text-sm">{m.archive_extra_intro()}</p>
 	</div>
 	<!-- A campaign's scenarios side by side on a wide screen; a standalone's one card alone. -->

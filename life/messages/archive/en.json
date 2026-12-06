@@ -189,6 +189,8 @@
 	"archive_ach_campaign_wide": "Throughout the campaign",
 	"archive_extra_help": "About this tab",
 	"archive_extra_help_title": "The Extra tab",
+	"archive_note_quirks": "This campaign's log leaves some things unsaid.",
+	"archive_note_quirks_link": "Read its Campaign Quirks",
 	"archive_extra_intro": "Extra per-scenario data that will enrich certain widgets in the profile. These can't be known from the campaign log, but if you use ArkhamCards guided campaign, you can go into each scenario and see them.",
 	"archive_extra_clear_scenario": "Clear this scenario's Extra fields",
 	"archive_extra_skipped": "Skipped",

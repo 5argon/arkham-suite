@@ -9,7 +9,7 @@ export default campaignWidgets(
 			id: 'tdeaEvidence',
 			slug: 'evidence-of-kadath',
 			label: m.widget_tdea_evidence,
-			noteDoc: 'widget/tdea/evidence-of-kadath'
+			guide: '/guides/profiles/widgets/tde#evidence-of-kadath'
 		},
 		{
 			id: 'tdeaBeyondGates',
@@ -29,7 +29,7 @@ export default campaignWidgets(
 			slug: 'the-black-cat',
 			label: m.widget_tdea_black_cat,
 			fullWidth: true,
-			noteDoc: 'widget/tde/black-cat'
+			guide: '/guides/profiles/widgets/tde#the-black-cat'
 		},
 		{ id: 'tdeaSilverKey', slug: 'the-silver-key', label: m.widget_tdea_silver_key },
 		{ id: 'tdeaRandolph', slug: 'randolph-carter', label: m.widget_tdea_randolph },
@@ -38,7 +38,7 @@ export default campaignWidgets(
 			slug: 'the-epilogue',
 			label: m.widget_tdea_matrix,
 			fullWidth: true,
-			noteDoc: 'widget/tde/epilogue'
+			guide: '/guides/profiles/widgets/tde#the-epilogue'
 		}
 	],
 	() => [

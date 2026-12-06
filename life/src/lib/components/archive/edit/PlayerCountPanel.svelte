@@ -6,7 +6,6 @@ Solo vs Multi-Handed, which the decks alone cannot tell apart.
 <script lang="ts">
 	import { RadioButtons } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
-	import Doc from '$lib/docs/Doc.svelte';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import {
 		distinctHands,
@@ -41,12 +40,10 @@ Solo vs Multi-Handed, which the decks alone cannot tell apart.
 	];
 </script>
 
-{#snippet playerCountHelp()}<Doc path="archive/edit/player-count" />{/snippet}
-
 <div class="mt-4 max-w-xl">
 	<RadioButtons
 		label={m.archive_player_count()}
-		helpContent={playerCountHelp}
+		helpHref="/guides/archive/editing#player-count"
 		selectedValue={setting}
 		onChange={(v) => databaseStore.updateRecordGeneral(record.id, { playerCount: v })}
 		{choices}

@@ -51,7 +51,7 @@ export default campaignWidgets(
 			fullWidth: true,
 			nonLog: 'partial',
 			image: '/image/widget/campaign/tsk/dead-heat.webp',
-			noteDoc: 'widget/tsk/dead-heat',
+			guide: '/guides/profiles/widgets/tsk#dead-heat',
 			config: passport
 		},
 		{
@@ -61,7 +61,7 @@ export default campaignWidgets(
 			fullWidth: true,
 			nonLog: 'partial',
 			image: '/image/widget/campaign/tsk/sanguine-shadows.webp',
-			noteDoc: 'widget/tsk/sanguine-shadows',
+			guide: '/guides/profiles/widgets/tsk#sanguine-shadows',
 			config: passport
 		},
 		{
@@ -89,7 +89,7 @@ export default campaignWidgets(
 			fullWidth: true,
 			nonLog: 'partial',
 			image: '/image/widget/campaign/tsk/on-thin-ice.webp',
-			noteDoc: 'widget/tsk/on-thin-ice',
+			guide: '/guides/profiles/widgets/tsk#on-thin-ice',
 			config: passport
 		},
 		{
@@ -117,7 +117,7 @@ export default campaignWidgets(
 			fullWidth: true,
 			nonLog: 'partial',
 			image: '/image/widget/campaign/tsk/without-a-trace.webp',
-			noteDoc: 'widget/tsk/without-a-trace',
+			guide: '/guides/profiles/widgets/tsk#without-a-trace',
 			config: passport
 		},
 		{
@@ -127,21 +127,21 @@ export default campaignWidgets(
 			fullWidth: true,
 			nonLog: 'partial',
 			image: '/image/widget/campaign/tsk/congress-of-the-keys.webp',
-			noteDoc: 'widget/tsk/congress',
+			guide: '/guides/profiles/widgets/tsk#congress-of-the-keys',
 			config: passport
 		},
 		{
 			id: 'tskTrustDeception',
 			slug: 'foundation-trust-cell-deception',
 			label: m.widget_tsk_trust_deception,
-			noteDoc: 'widget/tsk/foundation-cell'
+			guide: '/guides/profiles/widgets/tsk#foundation-trust-cell-deception'
 		},
 		{
 			id: 'tskTokenBalance',
 			slug: 'trust-vs-deception',
 			label: m.widget_tsk_token_balance,
 			fullWidth: true,
-			noteDoc: 'widget/tsk/token-balance'
+			guide: '/guides/profiles/widgets/tsk#trust-vs-deception'
 		},
 		{
 			id: 'tskTrial',
@@ -149,7 +149,7 @@ export default campaignWidgets(
 			label: m.widget_tsk_trial,
 			fullWidth: true,
 			nonLog: 'partial',
-			noteDoc: 'widget/tsk/the-trial'
+			guide: '/guides/profiles/widgets/tsk#the-trial'
 		},
 		{
 			id: 'tskErased',
@@ -161,19 +161,19 @@ export default campaignWidgets(
 			id: 'tskBaleEngine',
 			slug: 'the-bale-engine',
 			label: m.widget_tsk_bale_engine,
-			noteDoc: 'widget/tsk/bale-engine'
+			guide: '/guides/profiles/widgets/tsk#the-bale-engine'
 		},
 		{
 			id: 'tskRuinousChime',
 			slug: 'the-ruinous-chime',
 			label: m.widget_tsk_ruinous_chime,
-			noteDoc: 'widget/tsk/ruinous-chime'
+			guide: '/guides/profiles/widgets/tsk#the-ruinous-chime'
 		},
 		{
 			id: 'tskSideQuests',
 			slug: 'side-quests',
 			label: m.widget_tsk_side_quests,
-			noteDoc: 'widget/tsk/side-quests'
+			guide: '/guides/profiles/widgets/tsk#side-quests'
 		}
 	],
 	() => [

@@ -54,8 +54,8 @@
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
 			"match": {
-				"countPlural=one": "{count} could not be fetched.",
-				"countPlural=other": "{count} could not be fetched."
+				"countPlural=one": "{count} could not be imported.",
+				"countPlural=other": "{count} could not be imported."
 			}
 		}
 	],

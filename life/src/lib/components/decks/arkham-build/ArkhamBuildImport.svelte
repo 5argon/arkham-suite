@@ -53,7 +53,6 @@ players asks first.
 		type DatabaseDocument,
 		type LocalPlayer
 	} from '$lib/database/document';
-	import Doc from '$lib/docs/Doc.svelte';
 	import ImportConfirmModal from './ImportConfirmModal.svelte';
 	import ImportDeckItem from './ImportDeckItem.svelte';
 	import ImportFilterModal from './ImportFilterModal.svelte';
@@ -157,7 +156,6 @@ players asks first.
 	let sort = $state<RowSort>('updated');
 	let facets = $state.raw<RowFacets>(emptyFacets());
 	let filtersOpen = $state(false);
-	let helpOpen = $state(false);
 	let pageNo = $state(1);
 	/** The ticks as they were when the list was last filtered: a row stays put while it is ticked or
 	 *  unticked, even under the Ticked filter. */
@@ -346,7 +344,8 @@ players asks first.
 		<Button
 			label={m.decks_arkham_build_help()}
 			icon={FaIconType.NoticeInfo}
-			onClick={() => (helpOpen = true)}
+			onClick="/guides/decks/arkham-build"
+			newTab
 		/>
 	</div>
 	{#if reading}<p class="text-primary-500">{m.decks_arkham_build_reading()}</p>{/if}
@@ -530,15 +529,6 @@ players asks first.
 >
 	{m.decks_arkham_build_lose_choices()}
 </ConfirmModal>
-
-<Modal
-	isOpen={helpOpen}
-	onClose={() => (helpOpen = false)}
-	title={m.decks_arkham_build_help()}
-	maxWidth="lg"
->
-	<Doc path="decks/arkham-build" />
-</Modal>
 
 <Modal
 	isOpen={viewing !== null}

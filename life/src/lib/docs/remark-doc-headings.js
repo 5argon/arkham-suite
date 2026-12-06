@@ -5,8 +5,7 @@
  * be linked to (`/guides/decks#detached-decks`). The headings also go into the page's `metadata`
  * (`metadata.headings`), which the guide's side tree lists under the open page.
  *
- * Other docs (widget notes, form help) show in modals, where a link that changes the URL hash
- * would be out of place, so they are left alone.
+ * Other docs (the About page) are left alone.
  */
 
 const GUIDE_SEGMENT = 'src/lib/docs/guide/';

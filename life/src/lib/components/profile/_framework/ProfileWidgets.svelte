@@ -141,7 +141,7 @@
 			title={renderer.title?.(c) ?? defaultWidgetTitle(def, classFilter, stat, investigator)}
 			slug={def.slug}
 			image={def.image ?? null}
-			noteDoc={def.noteDoc ?? null}
+			guide={def.guide ?? null}
 			scenario={def.scenario ?? null}
 			search={chapterSearch(renderer.search?.(c) ?? null, c)}
 		>

@@ -12,7 +12,6 @@ field saves as it changes.
 		TextInput
 	} from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
-	import Doc from '$lib/docs/Doc.svelte';
 	import type { LocalLog } from '$lib/campaign/records/recorded-state';
 	import { DIFFICULTY_ORDER, difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import { databaseStore } from '$lib/database/database.svelte';
@@ -65,12 +64,6 @@ field saves as it changes.
 	];
 </script>
 
-{#snippet difficultyHelp()}<Doc path="archive/edit/difficulty" />{/snippet}
-{#snippet startDateHelp()}<Doc path="archive/edit/start-date" />{/snippet}
-{#snippet finishDateHelp()}<Doc path="archive/edit/finish-date" />{/snippet}
-{#snippet draftModeHelp()}<Doc path="archive/edit/draft-mode" />{/snippet}
-{#snippet displayInProfileHelp()}<Doc path="archive/edit/display-in-profile" />{/snippet}
-
 <div class="mt-4 max-w-xl space-y-4">
 	<TextInput
 		label={isStandalone ? m.archive_standalone_title() : m.archive_campaign_name()}
@@ -98,7 +91,7 @@ field saves as it changes.
 				update({ difficulty: next });
 				onDifficultyChange(next, previous);
 			}}
-			helpContent={difficultyHelp}
+			helpHref="/guides/archive/editing#difficulty"
 			choices={difficultyChoices}
 		/>
 	{/if}
@@ -108,7 +101,7 @@ field saves as it changes.
 		value={toDateInput(record.startDate)}
 		onchange={(v) => update({ startDate: fromDateInput(v) })}
 		name="startDate"
-		helpContent={startDateHelp}
+		helpHref="/guides/archive/editing#start-date"
 		clearable
 	/>
 
@@ -117,7 +110,7 @@ field saves as it changes.
 		value={toDateInput(record.finishDate)}
 		onchange={(v) => update({ finishDate: fromDateInput(v) })}
 		name="finishDate"
-		helpContent={finishDateHelp}
+		helpHref="/guides/archive/editing#finish-date"
 		clearable
 	/>
 
@@ -125,14 +118,14 @@ field saves as it changes.
 		label={m.archive_draft()}
 		checked={record.draft}
 		onChange={() => update({ draft: !record.draft })}
-		helpContent={draftModeHelp}
+		helpHref="/guides/archive/editing#draft-mode"
 	/>
 
 	<RadioButtons
 		label={m.archive_display_in_profile()}
 		selectedValue={record.displayInProfile}
 		onChange={(displayInProfile) => update({ displayInProfile })}
-		helpContent={displayInProfileHelp}
+		helpHref="/guides/archive/editing#display-in-profile"
 		choices={displayChoices}
 	/>
 

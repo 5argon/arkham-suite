@@ -270,6 +270,7 @@ Standalone Mode XP tier; a multi-handed solo numbers each deck's hand.
 		onClose={closeImportModal}
 		onConfirm={importDecks}
 		previewMode="campaign"
+		deckFiles
 	/>
 {/key}
 

@@ -9,7 +9,7 @@ export default campaignWidgets(
 			id: 'tdebSteps',
 			slug: 'steps-of-the-bridge',
 			label: m.widget_tdeb_steps,
-			noteDoc: 'widget/tdeb/steps-of-the-bridge'
+			guide: '/guides/profiles/widgets/tde#steps-of-the-bridge'
 		},
 		{ id: 'tdebWakingNightmare', slug: 'waking-nightmare', scenario: 'waking_nightmare' },
 		{
@@ -29,7 +29,7 @@ export default campaignWidgets(
 			slug: 'the-black-cat',
 			label: m.widget_tdeb_black_cat,
 			fullWidth: true,
-			noteDoc: 'widget/tde/black-cat'
+			guide: '/guides/profiles/widgets/tde#the-black-cat'
 		},
 		{ id: 'tdebSilverKey', slug: 'the-silver-key', label: m.widget_tdeb_silver_key },
 		{ id: 'tdebRandolph', slug: 'randolph-carter', label: m.widget_tdeb_randolph },
@@ -38,7 +38,7 @@ export default campaignWidgets(
 			slug: 'the-epilogue',
 			label: m.widget_tdeb_matrix,
 			fullWidth: true,
-			noteDoc: 'widget/tde/epilogue'
+			guide: '/guides/profiles/widgets/tde#the-epilogue'
 		}
 	],
 	() => [

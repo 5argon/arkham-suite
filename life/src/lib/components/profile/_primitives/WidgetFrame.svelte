@@ -1,7 +1,7 @@
 <!--
 @component
 A widget's card: a header tab with the title (plus the scenario's icon, optional right-aligned art,
-a magnifying glass searching its cards, and an info button opening `noteDoc`) above
+a magnifying glass searching its cards, and an info button opening its `guide` section in a new tab) above
 the body. With a `slug` it is the page's anchor of that
 name, and its header links to it. A placed widget keeps its frame even when
 empty, as a visible blank to fill in.
@@ -15,13 +15,11 @@ empty, as a visible blank to fill in.
 		EncounterSetIcon,
 		FaIcon,
 		FaIconType,
-		HoverTooltip,
-		Modal
+		HoverTooltip
 	} from '@5argon/arkham-life-ui';
 	import type { CardSearch } from '$lib/components/profile/_framework/widget-renderer';
 	import { searchQueryOf } from '$lib/campaign/utils/card-query';
 	import * as m from '$lib/paraglide/messages.js';
-	import Doc from '$lib/docs/Doc.svelte';
 	import { scenarioIconSet } from './ScenarioSetIcon.svelte';
 	import { profileCoverageIndicators } from '$lib/components/profile/_framework/profile-awards';
 	import { coverageRing, provideCoverageFrame } from './coverage-frame.svelte';
@@ -30,7 +28,7 @@ empty, as a visible blank to fill in.
 		title = null,
 		slug = null,
 		image = null,
-		noteDoc = null,
+		guide = null,
 		scenario = null,
 		search = null,
 		children
@@ -41,8 +39,8 @@ empty, as a visible blank to fill in.
 		slug?: string | null;
 		/** Static path of the tab art. */
 		image?: string | null;
-		/** Doc path under src/lib/docs. */
-		noteDoc?: string | null;
+		/** The guide section explaining the widget, `/guides/...#section`. */
+		guide?: string | null;
 		scenario?: string | null;
 		/** Its cards as a search: on arkham-starter.com's tag search when it asks the tags, on
 		 *  arkham.build otherwise. */
@@ -54,8 +52,6 @@ empty, as a visible blank to fill in.
 	const showImage = $derived(!!image && !imageFailed);
 
 	const iconSet = $derived(scenario ? scenarioIconSet(scenario) : null);
-
-	let noteOpen = $state(false);
 
 	const searchQuery = $derived(search ? searchQueryOf(search) : null);
 	/** The scope on a line of its own, above what the widget is about. */
@@ -142,19 +138,22 @@ empty, as a visible blank to fill in.
 				</a>
 				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 			{/if}
-			{#if noteDoc}
-				<button
-					type="button"
-					onclick={() => (noteOpen = true)}
+			{#if guide}
+				<!-- eslint-disable svelte/no-navigation-without-resolve -- a guide section, opened in a new tab -->
+				<a
+					href={guide}
+					target="_blank"
+					rel="noopener"
 					aria-label={m.framework_widget_note_label()}
 					title={m.framework_widget_note_label()}
 					class={[
-						'bg-primary-100/90 dark:bg-primary-800/80 text-secondary-700 dark:text-secondary-200 hover:text-secondary-900 dark:hover:text-secondary-50 relative z-20 shrink-0 cursor-pointer rounded-full p-1 leading-none',
+						'bg-primary-100/90 dark:bg-primary-800/80 text-secondary-700 dark:text-secondary-200 hover:text-secondary-900 dark:hover:text-secondary-50 relative z-20 shrink-0 rounded-full p-1 leading-none',
 						search ? 'ml-1.5' : 'ml-auto'
 					]}
 				>
 					<FaIcon icon={FaIconType.NoticeInfo} />
-				</button>
+				</a>
+				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 			{/if}
 		</div>
 	{/if}
@@ -170,14 +169,6 @@ empty, as a visible blank to fill in.
 		</p>
 		<BuildQlQuery prefix={searchPrefix} query={searchRest} />
 	</HoverTooltip>
-{/if}
-
-{#if noteDoc}
-	<Modal isOpen={noteOpen} onClose={() => (noteOpen = false)} title={title ?? ''} maxWidth="md">
-		<div class="py-2">
-			<Doc path={noteDoc} />
-		</div>
-	</Modal>
 {/if}
 
 <style>

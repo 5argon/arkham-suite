@@ -97,7 +97,7 @@ bag is in the General tab.
 </script>
 
 <div class="mt-2 max-w-xl space-y-4">
-	<CampaignEditNote {log} tab="logs" />
+	<CampaignEditNote {log} />
 	{#if sections.length === 0}
 		<p class="text-primary-400 dark:text-primary-500 text-sm">{m.archive_logs_no_data()}</p>
 	{:else}

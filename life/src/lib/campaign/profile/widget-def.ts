@@ -38,8 +38,8 @@ export interface WidgetDef {
 	/** Why it shows the cards it does, for whoever reviews a change to its card list (widget-cards.test):
 	 *  what the page's investigator wants from them, and what is left out on purpose. Not on the site. */
 	why?: string;
-	/** In-app doc (under src/lib/docs) explaining the widget, opened from its frame. */
-	noteDoc?: string;
+	/** The guide section explaining the widget (`/guides/...#section`), opened from its frame. */
+	guide?: string;
 	/** Needs data beyond the campaign log: `full` shows a placeholder in log-only mode, `partial`
 	 *  hides some sections and gains an "Ignore non-log data" toggle. */
 	nonLog?: 'full' | 'partial';

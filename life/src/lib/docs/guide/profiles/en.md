@@ -1,6 +1,6 @@
 ---
 title: 'Profiles'
-order: 5
+order: 6
 ---
 
 A profile is what your Gameplay Archive turns into: the stats, widgets and pages of one player or one play group. Three pages work with profiles.
