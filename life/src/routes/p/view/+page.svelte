@@ -1,4 +1,4 @@
-<!-- @component View someone's profile: needs no database of one's own. -->
+<!-- @component Shared Profiles: someone else's profile from a file or a link, and the bookmarks. Needs no database of one's own. -->
 <script lang="ts">
 	import { BackButton, MarginFull, PageLead } from '@5argon/arkham-life-ui';
 	import ViewSomeoneProfile from '$lib/components/profiles/ViewSomeoneProfile.svelte';

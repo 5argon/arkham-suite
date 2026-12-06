@@ -11,6 +11,8 @@ buttons to view it and to edit where it lives.
 	import type { ListDeck } from '$lib/database/deck-list';
 	import { campaignName } from '$lib/database/record-names';
 	import * as m from '$lib/paraglide/messages.js';
+	import { playerCardsOnly } from '$lib/features';
+	import ComingSoon from '$lib/components/ComingSoon.svelte';
 	import RecordedDeckBanner from './RecordedDeckBanner.svelte';
 
 	interface Props {
@@ -73,14 +75,16 @@ buttons to view it and to edit where it lives.
 					/>
 				{/if}
 				{#if record}
-					<Button
-						label={deck.source === 'campaign'
-							? m.decks_page_edit_campaign()
-							: m.decks_page_edit_standalone()}
-						icon={FaIconType.Edit}
-						hideLabel
-						onClick={`/archive/edit?id=${record.id}`}
-					/>
+					<ComingSoon when={playerCardsOnly}>
+						<Button
+							label={deck.source === 'campaign'
+								? m.decks_page_edit_campaign()
+								: m.decks_page_edit_standalone()}
+							icon={FaIconType.Edit}
+							hideLabel
+							onClick={`/archive/edit?id=${record.id}`}
+						/>
+					</ComingSoon>
 				{:else}
 					<Button label={m.decks_page_edit()} icon={FaIconType.Edit} hideLabel onClick={onEdit} />
 				{/if}

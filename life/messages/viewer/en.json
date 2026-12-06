@@ -1,6 +1,6 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"viewer_page_title": "View Someone's Profile",
+	"viewer_page_title": "Shared Profiles",
 	"viewer_page_description": "Open a profile someone shared with you. You don't need a database of your own.",
 	"viewer_opened_title": "Opened File",
 	"viewer_unload": "Unload",
@@ -8,6 +8,8 @@
 	"viewer_bookmarks_empty": "No bookmarks yet. Open a link, then choose Bookmark This Profile in the Profile menu.",
 	"viewer_bookmark_remove": "Remove Bookmark",
 	"viewer_bookmark_remove_confirm": "Remove this bookmark from your database? The profile stays where its owner hosts it.",
+	"viewer_bookmark_added": "Bookmarked {name}. Find it on Shared Profiles.",
+	"viewer_bookmark_removed": "Removed the bookmark to {name}.",
 	"viewer_file_title": "Open a File",
 	"viewer_file_description": "Pick an .ahlifepro someone gave you. It stays in this browser until you unload it.",
 	"viewer_file_button": "Open .ahlifepro…",
@@ -20,6 +22,7 @@
 	"viewer_profile_not_open": "This profile is not open in this browser.",
 	"viewer_error_drive_unavailable": "Google Drive links can't be opened on this site yet.",
 	"viewer_error_network": "Couldn't reach {service}. Check your connection and try again.",
+	"viewer_error_drive_limited": "Google Drive is limiting downloads from your network right now. Try again later.",
 	"viewer_error_not_shared": "{service} has no file at this link. It may have been removed, or it is not shared with anyone who has the link.",
 	"viewer_error_download": "{service} refused the download (error {status})."
 }

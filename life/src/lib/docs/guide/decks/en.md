@@ -5,9 +5,9 @@ order: 5
 
 The Decks page lists every deck a player has played. A deck is one of three kinds, and the row above the search picks which to show:
 
-- **Archive-tied decks** are in a campaign or a standalone of the Gameplay Archive.
+- **Archive-tied decks** (coming soon) are in a campaign or a standalone of the Gameplay Archive.
 - **Detached decks** belong to no campaign or standalone.
-- **Investigator-only decks** record an investigator without the cards, in the Gameplay Archive or detached.
+- **Investigator-only decks** record an investigator without the cards, in the Gameplay Archive (coming soon) or detached.
 
 To record detached decks, open a player on the Decks page and press **Import from URLs**. Paste one deck link or ID per line. Each line brings in the deck's whole upgrade chain, so any version of the deck will do. Decks already recorded somewhere are skipped.
 
@@ -21,7 +21,7 @@ The same window also takes **deck JSON files**, such as arkham.build's Export JS
 
 Detached decks count toward the player's deck and card stats on the Player Cards and Investigators pages of their profile. They count toward nothing a campaign log decides, such as clears, wins and losses, achievements or trauma. An investigator-only deck only counts as a play of its investigator.
 
-## Attaching a deck to a campaign later
+## Attaching a deck to a campaign later (coming soon)
 
 When you later import the same deck into a campaign, arkham.life finds the detached copy and asks to attach it. The campaign's deck takes its place. If the campaign's deck has no player yet, it takes the player of the detached deck.
 

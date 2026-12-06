@@ -5,6 +5,7 @@
  * database open; every preload swallows its errors.
  */
 
+import { playerCardsOnly } from '$lib/features';
 import { browser } from '$app/env';
 import { preloadCode } from '$app/navigation';
 import { match } from '$app/paths';
@@ -13,15 +14,6 @@ import { databaseStore } from '$lib/database/database.svelte';
 import type { ProfileScope } from '$lib/profile/profile-scope';
 import { viewer } from '$lib/viewer/viewer.svelte';
 
-type PreloadProgress = {
-	active: boolean;
-	/** Steps done so far: one per route, plus hydrating a loaded profile. */
-	done: number;
-	total: number;
-	/** The run finished; the bar shows "ready" briefly before collapsing. */
-	ready: boolean;
-};
-
 /** Any class slug warms the investigators `[class]` chunk, and the one `cards/[section]` chunk that
  *  serves every card sub-page and class. */
 const REPRESENTATIVE_CLASS = 'guardian';
@@ -29,22 +21,14 @@ const REPRESENTATIVE_CLASS = 'guardian';
 const REPRESENTATIVE_STAT = 'willpower';
 /** Any investigator slug warms the shared `[investigator]` chunk. */
 const REPRESENTATIVE_INVESTIGATOR = '01001';
-/** How long the "ready" caption lingers before the bar collapses (ms). */
-const READY_LINGER_MS = 2500;
-
 class Preloader {
-	progress = $state<PreloadProgress>({ active: false, done: 0, total: 0, ready: false });
-
 	/** Sections already warmed this session. */
 	#warmed = new Set<string>();
-	/** Only the latest run drives the progress bar. */
-	#activeRun = 0;
-
 	warmSection(section: 'home' | 'archive'): void {
 		void this.#withDatabase(() => {
 			if (section === 'home') {
 				this.#warm('home', [
-					'/archive',
+					...(playerCardsOnly ? [] : ['/archive']),
 					'/decks',
 					'/p',
 					'/p/compile',
@@ -79,7 +63,7 @@ class Preloader {
 	#warmProfile(main: string, base: string, scope: ProfileScope): void {
 		const hrefs = [
 			base,
-			`${base}/campaigns`,
+			...(playerCardsOnly ? [] : [`${base}/campaigns`]),
 			`${base}/cards`,
 			`${base}/cards/${REPRESENTATIVE_CLASS}`,
 			`${base}/investigators`,
@@ -88,7 +72,9 @@ class Preloader {
 			`${base}/investigators/${REPRESENTATIVE_INVESTIGATOR}`
 		];
 		// One campaign warms the shared `[campaign]` chunk.
-		const firstCampaign = databaseStore.doc?.campaigns[0]?.campaignCode;
+		const firstCampaign = playerCardsOnly
+			? undefined
+			: databaseStore.doc?.campaigns[0]?.campaignCode;
 		if (firstCampaign) hrefs.push(`${base}/campaigns/${firstCampaign}`);
 
 		const hydrate =
@@ -107,18 +93,10 @@ class Preloader {
 	#warm(key: string, hrefs: string[], finalStep?: () => void): void {
 		if (!browser || this.#warmed.has(key)) return;
 		this.#warmed.add(key);
-		const total = hrefs.length + (finalStep ? 1 : 0);
-		const runId = ++this.#activeRun;
-		this.progress = { active: true, done: 0, total, ready: false };
-		this.#idle(() => void this.#run(runId, hrefs, finalStep));
+		this.#idle(() => void this.#run(hrefs, finalStep));
 	}
 
-	async #run(runId: number, hrefs: string[], finalStep?: () => void): Promise<void> {
-		let done = 0;
-		const bump = () => {
-			done++;
-			if (this.#activeRun === runId) this.progress = { ...this.progress, done };
-		};
+	async #run(hrefs: string[], finalStep?: () => void): Promise<void> {
 		for (const href of hrefs) {
 			try {
 				const route = await match(href);
@@ -126,7 +104,6 @@ class Preloader {
 			} catch {
 				// A failed preload only means that page loads on demand.
 			}
-			bump();
 		}
 		if (finalStep) {
 			try {
@@ -134,21 +111,12 @@ class Preloader {
 			} catch {
 				// The page hydrates the profile itself.
 			}
-			bump();
 		}
-		if (this.#activeRun !== runId) return;
-		this.progress = { ...this.progress, ready: true };
-		this.#idle(() => {
-			if (this.#activeRun === runId)
-				this.progress = { active: false, done: 0, total: 0, ready: false };
-		}, READY_LINGER_MS);
 	}
 
 	/** Low priority, so warming never competes with paint or input. */
-	#idle(fn: () => void, delay?: number): void {
-		if (delay != null) {
-			setTimeout(fn, delay);
-		} else if (typeof requestIdleCallback === 'function') {
+	#idle(fn: () => void): void {
+		if (typeof requestIdleCallback === 'function') {
 			requestIdleCallback(() => fn(), { timeout: 2000 });
 		} else {
 			setTimeout(fn, 200);

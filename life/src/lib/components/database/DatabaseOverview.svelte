@@ -7,6 +7,7 @@
 	import { databaseOverview } from '$lib/database/overview';
 	import { saveStatus } from '$lib/database/save-status.svelte';
 	import * as m from '$lib/paraglide/messages.js';
+	import { playerCardsOnly } from '$lib/features';
 	import { fileSize } from './file-size';
 
 	let { doc }: { doc: DatabaseDocument } = $props();
@@ -35,13 +36,18 @@
 		{ label: m.front_overview_size(), value: file ? fileSize(file.bytes) : '—' },
 		{ label: m.front_overview_last_saved(), value: lastSaved },
 		{ label: m.front_overview_unsaved(), value: String(saveStatus.changes) },
-		{ label: m.front_overview_dates(), value: dates }
+		// Campaign finish dates: a player-cards-only build has no campaigns to date.
+		...(playerCardsOnly ? [] : [{ label: m.front_overview_dates(), value: dates }])
 	]);
 
 	const stats = $derived.by(() => {
 		const out: Stat[] = [
-			{ label: m.front_overview_campaigns(), value: overview.campaigns },
-			{ label: m.front_overview_standalones(), value: overview.standalones },
+			...(playerCardsOnly
+				? []
+				: [
+						{ label: m.front_overview_campaigns(), value: overview.campaigns },
+						{ label: m.front_overview_standalones(), value: overview.standalones }
+					]),
 			{ label: m.front_overview_decks(), value: overview.decks },
 			{ label: m.front_overview_players(), value: overview.players }
 		];

@@ -2,24 +2,30 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { Body, Footer, HeaderBar, Main, ToastHost, type Menu } from '@5argon/arkham-life-ui';
+	import {
+		Body,
+		Footer,
+		getToastContext,
+		HeaderBar,
+		Main,
+		ToastHost,
+		type Menu
+	} from '@5argon/arkham-life-ui';
 	import '../app.css';
+	import { playerCardsOnly } from '$lib/features';
 	import * as m from '$lib/paraglide/messages.js';
 	import { themeStorage } from '$lib/storage';
 	import { cardByCode } from '$lib/card-data';
 	import DatabaseDialogs from '$lib/components/database/DatabaseDialogs.svelte';
 	import DatabaseLoadError from '$lib/components/DatabaseLoadError.svelte';
+	import NoDatabaseWelcome from '$lib/components/database/NoDatabaseWelcome.svelte';
 	import ErrorNotice from '$lib/components/ErrorNotice.svelte';
+	import ToastBridge from '$lib/components/ToastBridge.svelte';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import {
-		BOOTSTRAP_ROUTES,
-		ensureDatabaseLoaded,
-		requestPersistentStorage
-	} from '$lib/database/bootstrap';
+	import { ensureDatabaseLoaded, requestPersistentStorage } from '$lib/database/bootstrap';
 	import { saveStatus } from '$lib/database/save-status.svelte';
 	import { pageToolbar } from '$lib/components/page-toolbar.svelte';
 	import { isPublicView } from '$lib/profile/public-view';
-	import { preloader } from '$lib/preload/preloader.svelte';
 	import { parseProfileHandle } from '$lib/profile/profile-handle';
 	import { isHostedService, type HostedSource } from '$lib/viewer/hosted-source';
 	import { isViewerPath } from '$lib/viewer/viewer-paths';
@@ -34,14 +40,9 @@
 	onMount(async () => {
 		theme = themeStorage.get();
 		void viewer.restore();
+		// Without a database, a page that needs one shows the welcome in its place (below).
 		await ensureDatabaseLoaded();
-		const path = window.location.pathname;
-		// Home shows its own empty state, viewing someone's profile needs none; other routes need a
-		// database.
-		const gated =
-			path !== '/' && !isViewerPath(path) && !BOOTSTRAP_ROUTES.some((r) => path.startsWith(r));
-		if (databaseStore.status === 'empty' && gated) goto('/new');
-		else if (databaseStore.hasDatabase) void requestPersistentStorage();
+		if (databaseStore.hasDatabase) void requestPersistentStorage();
 	});
 
 	function handleThemeChange(newTheme: 'light' | 'dark') {
@@ -76,10 +77,12 @@
 			state: 'unsaved' as const,
 			escalated: saveStatus.escalated,
 			detail,
-			onSave: saveToFile,
-			help: { href: '/guides' }
+			onSave: saveToFile
 		};
 	});
+
+	/** Toasts, from inside `ToastHost` below (see ToastBridge). */
+	let toast = $state<ReturnType<typeof getToastContext>>();
 
 	let dialog = $state<'save' | 'load' | null>(null);
 	/** Bumped when another database is loaded, so the page starts over with it. */
@@ -93,13 +96,18 @@
 
 	/** A visitor's view of a public profile, without the app's tooling. */
 	const publicView = $derived(isPublicView({ id: page.route.id, params: page.params }));
-	/** Pages that work while the stored database can't be opened: help, viewing someone's profile,
-	 *  and Manage Database, which loads or deletes in its place. Every other page shows why it can't. */
+	/** Pages that work without a database: help and viewing someone's profile, and while the stored
+	 *  one can't be opened, Manage Database. Every other page shows why it can't (an error), or the
+	 *  welcome when there is none. */
 	const needsDatabase = $derived(
-		!isViewerPath(page.url.pathname) &&
-			!['/guides', '/about', '/database'].some(
-				(r) => page.url.pathname === r || page.url.pathname.startsWith(`${r}/`)
-			)
+		!isViewerPath(page.url.pathname, page.url.searchParams) &&
+			![
+				'/guides',
+				'/about',
+				// Loading or deleting in place of a database that can't be opened; with none at all,
+				// there is nothing to manage.
+				...(databaseStore.status === 'error' ? ['/database'] : [])
+			].some((r) => page.url.pathname === r || page.url.pathname.startsWith(`${r}/`))
 	);
 
 	async function unloadOpenedProfile() {
@@ -124,11 +132,17 @@
 					databaseStore.isBookmarked(hostedHere.source)
 						? {
 								label: m.menu_profile_unbookmark(),
-								onClick: () => databaseStore.removeBookmark(hostedHere.source)
+								onClick: () => {
+									databaseStore.removeBookmark(hostedHere.source);
+									toast?.info(m.viewer_bookmark_removed({ name: hostedHere.subject.name }));
+								}
 							}
 						: {
 								label: m.menu_profile_bookmark(),
-								onClick: () => databaseStore.addBookmark(hostedHere.source, hostedHere.subject)
+								onClick: () => {
+									databaseStore.addBookmark(hostedHere.source, hostedHere.subject);
+									toast?.success(m.viewer_bookmark_added({ name: hostedHere.subject.name }));
+								}
 							}
 				]
 			: []),
@@ -142,8 +156,9 @@
 			: [])
 	]);
 
-	/** The stored database can't be opened: only what works without it stays in the menus. */
-	const stuck = $derived(databaseStore.status === 'error');
+	/** The stored database can't be opened, or there is none: only what works without one stays in
+	 *  the menus. */
+	const stuck = $derived(databaseStore.status === 'error' || databaseStore.status === 'empty');
 
 	const menus = $derived<Menu[]>([
 		{
@@ -158,14 +173,30 @@
 					label: m.menu_file_load(),
 					onClick: () => (dialog = 'load')
 				},
-				{ label: m.database_title(), onClick: '/database', separated: true }
+				{
+					label: m.database_title(),
+					onClick: '/database',
+					separated: true,
+					// With nothing to manage, the welcome opens a database file instead.
+					disabled: databaseStore.status === 'empty'
+				}
 			]
 		},
 		{
 			label: m.menu_archive(),
 			items: [
-				{ label: m.menu_archive_campaign(), onClick: '/archive', disabled: stuck },
-				{ label: m.menu_archive_standalone(), onClick: '/archive/standalone', disabled: stuck },
+				{
+					label: m.menu_archive_campaign(),
+					onClick: '/archive',
+					disabled: stuck || playerCardsOnly,
+					hint: playerCardsOnly ? m.common_coming_soon() : undefined
+				},
+				{
+					label: m.menu_archive_standalone(),
+					onClick: '/archive/standalone',
+					disabled: stuck || playerCardsOnly,
+					hint: playerCardsOnly ? m.common_coming_soon() : undefined
+				},
 				{ label: m.menu_archive_deck(), onClick: '/decks', disabled: stuck }
 			]
 		},
@@ -192,16 +223,11 @@
 			]
 		}
 	]);
-
-	const loading = $derived({
-		active: preloader.progress.active,
-		progress:
-			preloader.progress.total > 0 ? preloader.progress.done / preloader.progress.total : undefined
-	});
 </script>
 
 <Body {theme}>
 	<ToastHost>
+		<ToastBridge onReady={(t) => (toast = t)} />
 		<!-- A visitor of a public profile gets the site's name and the theme switch only. -->
 		<HeaderBar
 			iconUrl="/image/icon/stat/agility.png"
@@ -212,13 +238,14 @@
 			{theme}
 			user={publicView ? undefined : userInfo}
 			save={publicView ? undefined : save}
-			{loading}
 			toolbar={publicView ? undefined : (pageToolbar.snippet ?? undefined)}
 		/>
 
 		<Main>
 			{#if databaseStore.status === 'error' && needsDatabase}
 				<DatabaseLoadError />
+			{:else if databaseStore.status === 'empty' && needsDatabase && page.url.pathname !== '/new'}
+				<NoDatabaseWelcome />
 			{:else}
 				{#if databaseStore.lastError && databaseStore.status !== 'error'}
 					<ErrorNotice class="mb-4">

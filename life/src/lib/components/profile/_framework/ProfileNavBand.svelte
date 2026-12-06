@@ -7,6 +7,7 @@
 	import SubjectName from '$lib/components/SubjectName.svelte';
 	import SubjectNames from '$lib/components/SubjectNames.svelte';
 	import CampaignSquare from '$lib/components/campaign/CampaignSquare.svelte';
+	import ComingSoon from '$lib/components/ComingSoon.svelte';
 	import HoverTip from '../_primitives/HoverTip.svelte';
 	import { HoverTipState } from '../_primitives/hover-tip.svelte';
 	import * as m from '$lib/paraglide/messages.js';
@@ -275,11 +276,21 @@
 					<ul class="grid min-w-0 flex-1 grid-cols-2 gap-2 sm:grid-cols-4">
 						{#each group.links as link (link.href)}
 							<li>
-								<a href={link.href} class={card}>
-									<span class="block truncate font-semibold text-black dark:text-white"
-										>{link.label}</span
-									>
-								</a>
+								{#if link.comingSoon}
+									<ComingSoon when block>
+										<span class="{card} block">
+											<span class="block truncate font-semibold text-black dark:text-white"
+												>{link.label}</span
+											>
+										</span>
+									</ComingSoon>
+								{:else}
+									<a href={link.href} class={card}>
+										<span class="block truncate font-semibold text-black dark:text-white"
+											>{link.label}</span
+										>
+									</a>
+								{/if}
 							</li>
 						{/each}
 					</ul>

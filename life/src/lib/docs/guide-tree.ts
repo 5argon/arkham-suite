@@ -1,4 +1,5 @@
 import type { Component } from 'svelte';
+import { playerCardsOnly } from '$lib/features';
 import { baseLocale, getLocale } from '$lib/paraglide/runtime.js';
 
 /**
@@ -38,16 +39,25 @@ const modules = import.meta.glob('/src/lib/docs/guide/**/*.md', { eager: true })
 
 const PREFIX = '/src/lib/docs/guide/';
 
+/** Guide pages about campaigns and standalones, with the pages under them. A player-cards-only
+ *  build leaves them out, as it has nothing they explain. */
+const CAMPAIGN_PAGES = ['archive', 'campaign-quirks', 'profiles/widgets'];
+
+const isCampaignPage = (path: string) =>
+	CAMPAIGN_PAGES.some((p) => path === p || path.startsWith(`${p}/`));
+
 /** The folder path of the page a page sits under, or null at the top. */
 export function guideParentPath(path: string): string | null {
 	const at = path.lastIndexOf('/');
 	return at < 0 ? null : path.slice(0, at);
 }
 
-function build(): GuidePage[] {
+function build(withCampaigns: boolean): GuidePage[] {
 	const locale = getLocale();
 	const paths = new Set(
-		Object.keys(modules).map((key) => key.slice(PREFIX.length, key.lastIndexOf('/')))
+		Object.keys(modules)
+			.map((key) => key.slice(PREFIX.length, key.lastIndexOf('/')))
+			.filter((path) => withCampaigns || !isCampaignPage(path))
 	);
 
 	const pages = new Map<string, GuidePage>();
@@ -80,16 +90,19 @@ function build(): GuidePage[] {
 	return roots;
 }
 
-let tree: GuidePage[] | null = null;
+const trees = new Map<boolean, GuidePage[]>();
 
-/** The guide's pages as a tree, in order. Locale is read once (`setLocale` reloads the page). */
-export function guideTree(): GuidePage[] {
-	tree ??= build();
+/** The guide's pages as a tree, in order: this build's, or with `all` every page there is. Locale is
+ *  read once (`setLocale` reloads the page). */
+export function guideTree(all = false): GuidePage[] {
+	const withCampaigns = all || !playerCardsOnly;
+	let tree = trees.get(withCampaigns);
+	if (!tree) trees.set(withCampaigns, (tree = build(withCampaigns)));
 	return tree;
 }
 
 /** Every page in tree order, parents before their children. */
-export function guidePages(): GuidePage[] {
+export function guidePages(all = false): GuidePage[] {
 	const out: GuidePage[] = [];
 	const walk = (list: GuidePage[]) => {
 		for (const p of list) {
@@ -97,7 +110,7 @@ export function guidePages(): GuidePage[] {
 			walk(p.children);
 		}
 	};
-	walk(guideTree());
+	walk(guideTree(all));
 	return out;
 }
 

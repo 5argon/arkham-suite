@@ -11,6 +11,7 @@
 	} from '@5argon/arkham-life-ui';
 	import type { Snapshot } from '@sveltejs/kit';
 	import * as m from '$lib/paraglide/messages.js';
+	import { playerCardsOnly, widgetEditing } from '$lib/features';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { resolveProfileSettings } from '$lib/campaign/profile/profile-settings';
 	import ProfileGlobalsEditor, {
@@ -23,7 +24,8 @@
 
 	const TABS: { key: SettingsTab; label: string }[] = [
 		{ key: 'profile', label: m.settings_tab_profile() },
-		{ key: 'campaigns', label: m.settings_tab_campaigns() },
+		// Every setting on it is about campaigns, which a player-cards-only build doesn't have.
+		...(playerCardsOnly ? [] : [{ key: 'campaigns' as const, label: m.settings_tab_campaigns() }]),
 		{ key: 'cards', label: m.settings_tab_player_cards() },
 		{ key: 'products', label: m.settings_owned_title() }
 	];
@@ -32,7 +34,9 @@
 
 	export const snapshot: Snapshot<SettingsTab> = {
 		capture: () => tab,
-		restore: (value) => (tab = value)
+		restore: (value) => {
+			if (TABS.some((t) => t.key === value)) tab = value;
+		}
 	};
 
 	const toast = getToastContext();
@@ -89,11 +93,14 @@
 		<div class="mt-10">
 			<SectionSeparator title={m.settings_reset_title()} />
 			<div class="mt-2 flex flex-wrap gap-2">
-				<Button
-					icon={FaIconType.Reset}
-					label={m.settings_reset_pages_button()}
-					onClick={() => (pendingReset = 'pages')}
-				/>
+				<!-- Campaign pages' layouts: only there with campaigns and widget editing both on. -->
+				{#if !playerCardsOnly && widgetEditing}
+					<Button
+						icon={FaIconType.Reset}
+						label={m.settings_reset_pages_button()}
+						onClick={() => (pendingReset = 'pages')}
+					/>
+				{/if}
 				<Button
 					danger
 					icon={FaIconType.Reset}

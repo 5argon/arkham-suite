@@ -18,6 +18,8 @@
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { setProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import { countTaboo } from '$lib/campaign/utils/card-forms';
+	import { shownSettings } from '$lib/campaign/profile/profile-settings';
+	import * as features from '$lib/features';
 	import { preloader } from '$lib/preload/preloader.svelte';
 	import { parseProfileHandle, profileHandle } from '$lib/profile/profile-handle';
 	import type { ProfileScope } from '$lib/profile/profile-scope';
@@ -89,7 +91,7 @@
 		// The card forms follow the shown profile's taboo setting; they are kept apart for each, so a
 		// switch between profiles never mixes them.
 		countTaboo(built?.settings.taboo === true);
-		return built;
+		return built && { ...built, settings: shownSettings(built.settings, features) };
 	});
 	setProfileContext({
 		get payload() {
@@ -108,9 +110,12 @@
 
 	const tail = $derived(page.url.pathname.slice(base.length).split('/').filter(Boolean));
 	const customizeHref = $derived(`${page.url.pathname.replace(/\/$/, '')}/customize`);
-	/** Every page but the standalones list, unless pages are held to their default layouts. */
+	/** Every page but the standalones list, in a build with widget editing, unless pages are held to
+	 *  their default layouts. */
 	const isCustomizable = $derived(
-		(tail[0] !== 'standalones' || tail.length > 2) && !payload?.settings.alwaysDefaultLayouts
+		features.widgetEditing &&
+			(tail[0] !== 'standalones' || tail.length > 2) &&
+			!payload?.settings.alwaysDefaultLayouts
 	);
 
 	// Tools act on the page rather than being part of it, so they sit in the title bar and the page

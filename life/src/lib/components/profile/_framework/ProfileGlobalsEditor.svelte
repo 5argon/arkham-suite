@@ -5,6 +5,7 @@
 
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
+	import { playerCardsOnly, widgetEditing } from '$lib/features';
 	import {
 		Checkbox,
 		GraphicButton,
@@ -235,20 +236,28 @@
 	{#if tab === 'profile'}
 		<section>
 			<SectionSeparator title={m.settings_shows_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_shows_description()}</p>
+			<!-- A player-cards-only build has only player cards to show: turning them off would empty the
+			     profile, so only the decks behind a count are left to choose. -->
+			<p class="text-primary-500 mb-2 text-sm">
+				{playerCardsOnly
+					? m.settings_shows_description_player_cards()
+					: m.settings_shows_description()}
+			</p>
 			<div class="flex flex-col items-start gap-2">
-				<Checkbox
-					small
-					label={m.settings_shows_campaigns()}
-					bind:checked={showCampaigns}
-					onChange={changed}
-				/>
-				<Checkbox
-					small
-					label={m.settings_shows_player_cards()}
-					bind:checked={showPlayerCards}
-					onChange={changed}
-				/>
+				{#if !playerCardsOnly}
+					<Checkbox
+						small
+						label={m.settings_shows_campaigns()}
+						bind:checked={showCampaigns}
+						onChange={changed}
+					/>
+					<Checkbox
+						small
+						label={m.settings_shows_player_cards()}
+						bind:checked={showPlayerCards}
+						onChange={changed}
+					/>
+				{/if}
 				<Checkbox
 					small
 					label={m.settings_shows_counted_decks()}
@@ -258,27 +267,35 @@
 			</div>
 		</section>
 
-		<section>
-			<SectionSeparator title={m.settings_log_only_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_log_only_description()}</p>
-			<Checkbox
-				small
-				label={m.settings_log_only_toggle()}
-				bind:checked={logOnly}
-				onChange={changed}
-			/>
-		</section>
+		{#if !playerCardsOnly}
+			<section>
+				<SectionSeparator title={m.settings_log_only_title()} />
+				<p class="text-primary-500 mb-2 text-sm">{m.settings_log_only_description()}</p>
+				<Checkbox
+					small
+					label={m.settings_log_only_toggle()}
+					bind:checked={logOnly}
+					onChange={changed}
+				/>
+			</section>
+		{/if}
 
 		<section>
 			<SectionSeparator title={m.settings_names_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_names_description()}</p>
+			<p class="text-primary-500 mb-2 text-sm">
+				{playerCardsOnly
+					? m.settings_names_description_player_cards()
+					: m.settings_names_description()}
+			</p>
 			<div class="flex flex-col items-start gap-2">
-				<Checkbox
-					small
-					label={m.settings_strip_campaign_names()}
-					bind:checked={stripCampaignNames}
-					onChange={changed}
-				/>
+				{#if !playerCardsOnly}
+					<Checkbox
+						small
+						label={m.settings_strip_campaign_names()}
+						bind:checked={stripCampaignNames}
+						onChange={changed}
+					/>
+				{/if}
 				<Checkbox
 					small
 					label={m.settings_strip_deck_names()}
@@ -302,16 +319,18 @@
 			</div>
 		</section>
 
-		<section>
-			<SectionSeparator title={m.settings_layouts_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_layouts_description()}</p>
-			<Checkbox
-				small
-				label={m.settings_always_default_layouts()}
-				bind:checked={alwaysDefaultLayouts}
-				onChange={changed}
-			/>
-		</section>
+		{#if widgetEditing}
+			<section>
+				<SectionSeparator title={m.settings_layouts_title()} />
+				<p class="text-primary-500 mb-2 text-sm">{m.settings_layouts_description()}</p>
+				<Checkbox
+					small
+					label={m.settings_always_default_layouts()}
+					bind:checked={alwaysDefaultLayouts}
+					onChange={changed}
+				/>
+			</section>
+		{/if}
 	{:else if tab === 'campaigns'}
 		<section>
 			<SectionSeparator title={m.settings_tiers_title()} />

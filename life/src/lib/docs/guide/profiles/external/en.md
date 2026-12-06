@@ -1,5 +1,5 @@
 ---
-title: "View Someone's Profile"
+title: "Shared Profiles"
 order: 3
 ---
 
@@ -8,7 +8,7 @@ order: 3
 	import DocButton from '$lib/docs/_components/DocButton.svelte';
 </script>
 
-<DocButton href="/p/view" label="Open View Someone's Profile" icon={FaIconType.RightSingle} />
+<DocButton href="/p/view" label="Open Shared Profiles" icon={FaIconType.RightSingle} />
 
 This page opens a profile someone else compiled. You don't need a database of your own. It never adds anything to your database.
 

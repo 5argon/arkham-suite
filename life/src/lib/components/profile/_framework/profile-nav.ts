@@ -1,3 +1,4 @@
+import { playerCardsOnly } from '$lib/features';
 import { CardClass, type ArkhamInlineIcon } from '@5argon/arkham-kohaku';
 import { investigatorName } from '$lib/campaign/decks/card-identity';
 import { CARD_SUBPAGES, type CardSubpage } from '$lib/campaign/profile/profile-card-subpages';
@@ -64,6 +65,8 @@ export interface NavLink {
 	campaignCode?: string;
 	/** Drawn with a shorter text in place of the label. */
 	icon?: LabelIcon;
+	/** Not in this build yet: drawn greyed out as a teaser, leading nowhere. */
+	comingSoon?: boolean;
 }
 
 export interface NavGroup {
@@ -123,16 +126,14 @@ export function profileCrumbs(pathname: string, base: string, payload: ProfilePa
 	return out;
 }
 
-/** The profile's sections, from its home page: those the profile's settings show. */
-export function homeNav(data: ProfilePayload, base: string): NavGroup[] {
+/** The profile's sections, from its home page: those the profile's settings show. A
+ *  player-cards-only build keeps the campaign sections as teasers. */
+export function homeNav(
+	data: ProfilePayload,
+	base: string,
+	teaseCampaigns: boolean = playerCardsOnly
+): NavGroup[] {
 	const sections: { needs: Needs; link: NavLink; when?: boolean }[] = [
-		{
-			needs: 'campaigns',
-			link: {
-				label: m.home_nav_campaigns_label(),
-				href: `${base}/campaigns`
-			}
-		},
 		{
 			needs: 'playerCards',
 			link: {
@@ -149,6 +150,13 @@ export function homeNav(data: ProfilePayload, base: string): NavGroup[] {
 		},
 		{
 			needs: 'campaigns',
+			link: {
+				label: m.home_nav_campaigns_label(),
+				href: `${base}/campaigns`
+			}
+		},
+		{
+			needs: 'campaigns',
 			when: data.standalones.length > 0,
 			link: {
 				label: m.home_nav_standalones_label(),
@@ -156,9 +164,10 @@ export function homeNav(data: ProfilePayload, base: string): NavGroup[] {
 			}
 		}
 	];
-	const links = sections
-		.filter((s) => s.when !== false && shows(s.needs, data.settings))
-		.map((s) => s.link);
+	const links = sections.flatMap((s): NavLink[] => {
+		if (s.needs === 'campaigns' && teaseCampaigns) return [{ ...s.link, comingSoon: true }];
+		return s.when !== false && shows(s.needs, data.settings) ? [s.link] : [];
+	});
 	return [{ links, large: true }];
 }
 

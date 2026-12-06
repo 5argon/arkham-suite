@@ -1,0 +1,81 @@
+import { describe, expect, it } from 'vitest';
+import { homeNav } from '$lib/components/profile/_framework/profile-nav';
+import type { ProfilePayload } from '$lib/profile/profile-types';
+import { full } from './widget-def';
+import {
+	DEFAULT_PROFILE_SETTINGS,
+	freshDefaultPanes,
+	resolveProfileSettings,
+	shownSettings,
+	type ProfileSettings
+} from './profile-settings';
+
+/** An owner who customized their pages and turned on campaign-only modes. */
+function stored(): ProfileSettings {
+	return {
+		...resolveProfileSettings(structuredClone(DEFAULT_PROFILE_SETTINGS)),
+		logOnly: true,
+		campaignLogOnly: { tsk: true },
+		hidePlayerCards: true,
+		panes: { ...freshDefaultPanes(), home: [full('playerCardUsage')] }
+	};
+}
+
+const RELEASE = { playerCardsOnly: true, widgetEditing: false };
+const FULL = { playerCardsOnly: false, widgetEditing: true };
+
+describe('shownSettings', () => {
+	it('shows a full build the stored settings as they are', () => {
+		const s = stored();
+		expect(shownSettings(s, FULL)).toBe(s);
+	});
+
+	it('hides campaigns and their log-only modes in a player-cards-only build', () => {
+		const shown = shownSettings(stored(), { playerCardsOnly: true, widgetEditing: true });
+		expect(shown.hideCampaigns).toBe(true);
+		expect(shown.hidePlayerCards).toBe(false);
+		expect(shown.logOnly).toBe(false);
+		expect(shown.campaignLogOnly).toEqual({});
+	});
+
+	it('holds every page to its default layout without widget editing', () => {
+		const shown = shownSettings(stored(), { playerCardsOnly: false, widgetEditing: false });
+		expect(shown.panes.home).toEqual(freshDefaultPanes().home);
+		expect(shown.campaignLogOnly).toEqual({});
+		expect(shown.logOnly).toBe(true);
+	});
+
+	it('never changes the stored settings', () => {
+		const s = stored();
+		const before = structuredClone(s);
+		shownSettings(s, RELEASE);
+		expect(s).toEqual(before);
+	});
+});
+
+describe('profile sections in a player-cards-only build', () => {
+	const payload = (settings: ProfileSettings, standalones: unknown[] = []) =>
+		({ settings, standalones }) as unknown as ProfilePayload;
+
+	it('keeps Campaigns and Standalones as teasers', () => {
+		const settings = shownSettings(stored(), RELEASE);
+		const [group] = homeNav(payload(settings), '/p/private/X', true);
+		expect(group.links.map((l) => [l.href, l.comingSoon === true])).toEqual([
+			['/p/private/X/cards', false],
+			['/p/private/X/investigators', false],
+			['/p/private/X/campaigns', true],
+			['/p/private/X/standalones', true]
+		]);
+	});
+
+	it('shows a full build the sections its settings allow', () => {
+		const settings = { ...stored(), hidePlayerCards: false };
+		const [group] = homeNav(payload(settings), '/p/private/X', false);
+		expect(group.links.map((l) => l.href)).toEqual([
+			'/p/private/X/cards',
+			'/p/private/X/investigators',
+			'/p/private/X/campaigns'
+		]);
+		expect(group.links.some((l) => l.comingSoon)).toBe(false);
+	});
+});

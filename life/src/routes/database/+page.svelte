@@ -9,6 +9,7 @@
 		PageLead
 	} from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
+	import { playerCardsOnly } from '$lib/features';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
@@ -36,7 +37,7 @@
 
 {#snippet loadCard()}
 	<SectionCard title={m.database_load_section_title()}>
-		<LoadDatabase onOpened={() => goto('/archive')} />
+		<LoadDatabase onOpened={() => goto(playerCardsOnly ? '/decks' : '/archive')} />
 	</SectionCard>
 {/snippet}
 {#snippet deleteCard()}

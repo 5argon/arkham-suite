@@ -20,6 +20,7 @@ and page through every deck they played. Search, sort, page and filters live in 
 	} from '@5argon/arkham-life-ui';
 	import type { Deck } from '@5argon/arkham-kohaku';
 	import * as m from '$lib/paraglide/messages.js';
+	import { playerCardsOnly } from '$lib/features';
 	import { createCardResolver, loadAllTabooLists } from '$lib/card-data';
 	import AddInvestigatorModal, {
 		type AddedInvestigator
@@ -218,7 +219,8 @@ and page through every deck they played. Search, sort, page and filters live in 
 		onChange={(v) => navigate({ kind: v === 'all' ? '' : v })}
 		choices={[
 			{ value: 'all', label: m.decks_page_kind_all() },
-			{ value: 'archive', label: m.decks_page_kind_archive() },
+			// A player-cards-only build records no campaigns, so no deck is tied to one.
+			...(playerCardsOnly ? [] : [{ value: 'archive', label: m.decks_page_kind_archive() }]),
 			{ value: 'detached', label: m.decks_page_kind_detached() },
 			{ value: 'investigator', label: m.decks_page_kind_investigator() }
 		]}

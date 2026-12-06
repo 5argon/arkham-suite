@@ -594,3 +594,34 @@ export function pageLayouts(settings: ProfileSettings): ProfileSettings {
 	if (!settings.alwaysDefaultLayouts) return settings;
 	return { ...settings, panes: freshDefaultPanes(), campaigns: {}, standalones: {} };
 }
+
+/** The switches a build is made with (src/lib/features.ts). */
+export interface BuildFeatures {
+	playerCardsOnly: boolean;
+	widgetEditing: boolean;
+}
+
+/**
+ * What a profile page shows under this build's switches. A player-cards-only build hides the
+ * campaigns, and log-only mode with them, which only means something for campaign logs; player
+ * cards always show, being all it has. A build
+ * without widget editing holds every page to its default layout, dropping what the layout editor
+ * sets (per-campaign log-only, widget options).
+ *
+ * For showing only: the stored settings stay as they are, so a build's choice is never saved, and a
+ * compiled `.ahlifepro` carries the owner's own settings for the build that opens it.
+ */
+export function shownSettings(settings: ProfileSettings, build: BuildFeatures): ProfileSettings {
+	let shown = settings;
+	if (build.playerCardsOnly)
+		shown = {
+			...shown,
+			hideCampaigns: true,
+			hidePlayerCards: false,
+			logOnly: false,
+			campaignLogOnly: {}
+		};
+	if (!build.widgetEditing)
+		shown = pageLayouts({ ...shown, alwaysDefaultLayouts: true, campaignLogOnly: {} });
+	return shown;
+}

@@ -16,13 +16,16 @@ You first, then the other players, then the play groups. Each has a **View** but
 
 ## Fresh from your database
 
-A profile you view here is made in this browser from the database you have open. Change a campaign, a deck or a player and the profile shows it the next time you open it. Nothing is uploaded anywhere.
+A profile you view here is made in this browser from the database you have open. Change a campaign (coming soon), a deck or a player and the profile shows it the next time you open it. Nothing is uploaded anywhere.
 
 The settings on **Compile Settings** apply to every profile, such as the products you own and the difficulties you track.
+
+<!-- Widget editing is off in every build for now (PUBLIC_WIDGET_EDITING). Bring this back with it.
 
 ## Customizing a page
 
 Each page of a profile can be customized: which widgets it shows and in what order. The layout is saved in your database, so it comes back with your save file.
+-->
 
 ## Sub-profiles
 
@@ -30,4 +33,4 @@ A player can carry the profiles of play groups and other players. Pick them with
 
 ## Other people's profiles
 
-The **View Someone's Profile** button at the top of the page opens a profile other people compiled. See [View Someone's Profile](/guides/profiles/external).
+The **Shared Profiles** button at the top of the page opens a profile other people compiled. See [Shared Profiles](/guides/profiles/external).

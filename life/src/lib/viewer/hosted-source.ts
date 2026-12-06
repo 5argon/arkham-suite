@@ -82,6 +82,13 @@ export function parseHostedLink(text: string): HostedSource | null {
 /** The short link that opens a hosted profile. */
 export const hostedShareHref = (s: HostedSource): string => `/p?${s.service}=${s.id}`;
 
+/** Where Drive answers what a file is, without its contents: still answered while Drive refuses
+ *  downloads from the visitor's network. Null for Dropbox, or Drive without an API key. */
+export function hostedDetailsUrl(s: HostedSource, googleApiKey: string | undefined): string | null {
+	if (s.service !== 'gd' || !googleApiKey) return null;
+	return `https://www.googleapis.com/drive/v3/files/${s.id}?fields=id&key=${encodeURIComponent(googleApiKey)}`;
+}
+
 /** Where the file downloads from, or null for Google Drive without an API key. */
 export function hostedDownloadUrl(
 	s: HostedSource,

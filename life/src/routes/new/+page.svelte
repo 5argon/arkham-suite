@@ -9,6 +9,7 @@
 	} from '@5argon/arkham-life-ui';
 	import type { Card } from '@5argon/arkham-kohaku';
 	import * as m from '$lib/paraglide/messages.js';
+	import { playerCardsOnly } from '$lib/features';
 	import { ALL_TIERS, type DifficultyTier } from '$lib/campaign/profile/profile-settings';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
@@ -74,23 +75,26 @@
 			canSubmit={canCreate}
 			onSubmit={handleCreate}
 		>
-			<div>
-				<p class="text-primary-900 dark:text-primary-100 mb-1 text-sm font-semibold">
-					{m.database_new_tiers_title()}
-				</p>
-				<p class="text-primary-500 dark:text-primary-400 mb-2 text-xs">
-					{m.database_new_tiers_help()}
-				</p>
-				<div class="flex flex-wrap gap-4">
-					{#each ALL_TIERS as t (t)}
-						<Checkbox
-							label={difficultyLabel(t)}
-							checked={trackedTiers.has(t)}
-							onChange={() => toggleTier(t)}
-						/>
-					{/each}
+			<!-- Difficulties only filter campaigns; a player-cards-only build keeps the default. -->
+			{#if !playerCardsOnly}
+				<div>
+					<p class="text-primary-900 dark:text-primary-100 mb-1 text-sm font-semibold">
+						{m.database_new_tiers_title()}
+					</p>
+					<p class="text-primary-500 dark:text-primary-400 mb-2 text-xs">
+						{m.database_new_tiers_help()}
+					</p>
+					<div class="flex flex-wrap gap-4">
+						{#each ALL_TIERS as t (t)}
+							<Checkbox
+								label={difficultyLabel(t)}
+								checked={trackedTiers.has(t)}
+								onChange={() => toggleTier(t)}
+							/>
+						{/each}
+					</div>
 				</div>
-			</div>
+			{/if}
 		</PlayerIdentityForm>
 	</SectionCard>
 

@@ -5,7 +5,7 @@ import { guideParentPath, guidePages } from './guide-tree';
 import { slugify } from './remark-doc-headings.js';
 
 describe('guide pages', () => {
-	const pages = guidePages();
+	const pages = guidePages(true);
 
 	it.each(pages.map((p) => p.path))('%s has a title and sits under a page', (path) => {
 		const page = pages.find((p) => p.path === path)!;
@@ -47,7 +47,7 @@ function guideLinks(): { file: string; link: string }[] {
 }
 
 describe('links into the guide', () => {
-	const pages = guidePages();
+	const pages = guidePages(true);
 	const links = guideLinks();
 
 	it('finds the help links', () => {
