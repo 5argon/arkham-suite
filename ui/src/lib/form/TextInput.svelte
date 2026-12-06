@@ -38,8 +38,8 @@
 		loading?: boolean;
 
 		/**
-		 * Define to reserve space for message below the box.
-		 * It will stay hidden until a message is set.
+		 * Define to reserve space for message below the box: one line, growing for a longer
+		 * message. It will stay hidden until a message is set.
 		 */
 		feedback?: {
 			type: 'info' | 'error' | 'success';
@@ -126,7 +126,7 @@
 	{#if feedback}
 		<div
 			class={[
-				'bg-primary-950/80 dark:bg-primary-950/70 mt-1 flex h-6 w-full max-w-xl items-center rounded p-2 text-xs',
+				'bg-primary-950/80 dark:bg-primary-950/70 mt-1 flex min-h-6 w-full max-w-xl items-start rounded px-2 py-1 text-xs',
 				feedback.type === 'info'
 					? 'text-white'
 					: feedback.type === 'error'
@@ -136,7 +136,8 @@
 			]}
 		>
 			{#if feedback.type !== 'info'}
-				<i class="w-3 fill-current">
+				<!-- On the first line's middle, however many lines the message takes. -->
+				<i class="mt-0.5 w-3 shrink-0 fill-current">
 					{#if feedback.type === 'error'}
 						{@render errorIcon()}
 					{:else if feedback.type === 'success'}

@@ -19,15 +19,6 @@
 		escalated?: boolean;
 		/** Extra context shown as a hover tooltip, e.g. "12 changes since last save". */
 		detail?: string;
-		/** Optional help link explaining why saving matters. */
-		help?: { href: string };
-	}
-
-	/** A slim progress line pinned to the header's bottom edge — never shifts content. */
-	interface LoadingInfo {
-		active: boolean;
-		/** Determinate progress 0..1; omit for an indeterminate animation. */
-		progress?: number;
 	}
 
 	interface Props {
@@ -42,8 +33,6 @@
 		user?: UserInfo;
 		/** Optional save indicator + Save button (used by arkham.life). */
 		save?: SaveInfo;
-		/** Optional loading bar overlaid on the header's bottom edge. */
-		loading?: LoadingInfo;
 		/** A page's own tools, drawn as a second row under the bar so they read as part of the app, not
 		 *  the page. They scroll away with the page. */
 		toolbar?: Snippet;
@@ -69,7 +58,6 @@
 		onThemeChange,
 		user,
 		save,
-		loading,
 		toolbar
 	}: Props = $props();
 
@@ -160,15 +148,6 @@
 						>
 							{m.layout_save()}
 						</button>
-					{/if}
-					{#if save.help}
-						<a
-							href={save.help.href}
-							class="hidden h-5 w-5 items-center justify-center rounded-full border border-current text-[10px] font-bold opacity-70 hover:opacity-100 sm:flex {saveAccent.text}"
-							aria-label={m.layout_why_save_aria()}
-						>
-							?
-						</a>
 					{/if}
 				{:else}
 					<span
@@ -282,24 +261,6 @@
 			{/if}
 		</div>
 	</div>
-
-	{#if loading?.active}
-		<!-- Slim progress line on the header's bottom edge. Absolutely positioned so it
-		     overlays the border instead of pushing page content down. -->
-		<div
-			class="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 overflow-hidden"
-			aria-hidden="true"
-		>
-			{#if loading.progress != null}
-				<div
-					class="bg-secondary-500 dark:bg-secondary-400 h-full transition-[width] duration-300 ease-out"
-					style="width: {Math.min(100, Math.max(0, Math.round(loading.progress * 100)))}%"
-				></div>
-			{:else}
-				<div class="bg-secondary-500 dark:bg-secondary-400 h-full w-1/3 animate-pulse"></div>
-			{/if}
-		</div>
-	{/if}
 </header>
 
 {#if toolbar}

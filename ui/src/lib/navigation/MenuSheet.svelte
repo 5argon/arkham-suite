@@ -104,14 +104,17 @@ the screen.
 							<li>
 								{#if href !== undefined && !item.disabled}
 									<a {href} {target} {rel} onclick={() => pick(item)} class={itemClass}
-										>{item.label}</a
+										>{item.label}{#if item.hint}<span class="ml-3 text-xs italic">{item.hint}</span
+											>{/if}</a
 									>
 								{:else}
 									<button
 										type="button"
 										disabled={item.disabled}
 										onclick={() => pick(item)}
-										class={itemClass}>{item.label}</button
+										class={itemClass}
+										>{item.label}{#if item.hint}<span class="ml-3 text-xs italic">{item.hint}</span
+											>{/if}</button
 									>
 								{/if}
 							</li>

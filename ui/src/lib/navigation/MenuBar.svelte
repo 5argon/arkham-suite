@@ -188,7 +188,9 @@ others open on hover. The arrow keys move between menus and items. As tall as it
 								{target}
 								{rel}
 								onclick={() => pick(item)}
-								class={itemClass}>{item.label}</a
+								class={itemClass}
+								>{item.label}{#if item.hint}<span class="ml-3 text-xs italic">{item.hint}</span
+									>{/if}</a
 							>
 						{:else}
 							<button
@@ -198,7 +200,9 @@ others open on hover. The arrow keys move between menus and items. As tall as it
 								tabindex="-1"
 								disabled={item.disabled}
 								onclick={() => pick(item)}
-								class={itemClass}>{item.label}</button
+								class={itemClass}
+								>{item.label}{#if item.hint}<span class="ml-3 text-xs italic">{item.hint}</span
+									>{/if}</button
 							>
 						{/if}
 					{/each}
