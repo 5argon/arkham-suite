@@ -1,4 +1,7 @@
 {
+  "unhideSections": [
+    "locations"
+  ],
   "scenarioResolutionOutcomes": {
     "_notes": "Per-scenario Succeed/Failed (curation judgement), verified against the authoritative ArkhamCards source `steps` arrays (references/arkham-cards-data-master/campaigns/tdc). The Drowned City's expedition scenarios (one_last_job, the_western_wall, the_drowned_quarter, the_apiary, the_grand_vault, court_of_the_ancients, obsidian_canyons) are pure ROUTE FORKS — every resolution earns XP and just routes to the next dive site (R1->next_x / R2->other_x), with no win/loss axis — so they are omitted. the_doom_of_arkham_part_1 is finale setup (interludes, all continue) — omitted. Only two scenarios carry a genuine win/loss: the_doom_of_arkham_part_2 (no_resolution steps=lose_campaign => loss; R1 drove Cthulhu off=win_campaign_maybe, R2 banished=win_campaign, R3 banished-but-Arkham-destroyed=win_campaign_in_ruins — all three are campaign wins, R3 a bittersweet ruined-city win), and sepulchre_of_the_sleeper, the optional secret-better-ending gate (R1 halted_cthulhus_awakening=win_campaign => win; no_resolution has empty steps — you failed the gate and simply proceed to the regular finale with no campaign consequence => neutral, a non-ending rather than a loss).",
     "sepulchre_of_the_sleeper": {
@@ -84,85 +87,111 @@
       "type": "glyphs",
       "items": [
         {
-          "id": "tdc_rune_a"
+          "id": "tdc_rune_a",
+          "label": "Depths"
         },
         {
-          "id": "tdc_rune_b"
+          "id": "tdc_rune_b",
+          "label": "Plant"
         },
         {
-          "id": "tdc_rune_c"
+          "id": "tdc_rune_c",
+          "label": "Elder Thing"
         },
         {
-          "id": "tdc_rune_d"
+          "id": "tdc_rune_d",
+          "label": "Wave"
         },
         {
-          "id": "tdc_rune_e"
+          "id": "tdc_rune_e",
+          "label": "Darkness"
         },
         {
-          "id": "tdc_rune_f"
+          "id": "tdc_rune_f",
+          "label": "Stars"
         },
         {
-          "id": "tdc_rune_g"
+          "id": "tdc_rune_g",
+          "label": "Life"
         },
         {
-          "id": "tdc_rune_h"
+          "id": "tdc_rune_h",
+          "label": "Y'ch'lecht"
         },
         {
-          "id": "tdc_rune_i"
+          "id": "tdc_rune_i",
+          "label": "Cthulhu"
         },
         {
-          "id": "tdc_rune_j"
+          "id": "tdc_rune_j",
+          "label": "Sleep"
         },
         {
-          "id": "tdc_rune_k"
+          "id": "tdc_rune_k",
+          "label": "Dreams"
         },
         {
-          "id": "tdc_rune_l"
+          "id": "tdc_rune_l",
+          "label": "Arm"
         },
         {
-          "id": "tdc_rune_m"
+          "id": "tdc_rune_m",
+          "label": "Earth"
         },
         {
-          "id": "tdc_rune_n"
+          "id": "tdc_rune_n",
+          "label": "Doom"
         },
         {
-          "id": "tdc_rune_o"
+          "id": "tdc_rune_o",
+          "label": "Power"
         },
         {
-          "id": "tdc_rune_p"
+          "id": "tdc_rune_p",
+          "label": "Weather"
         },
         {
-          "id": "tdc_rune_q"
+          "id": "tdc_rune_q",
+          "label": "Hand"
         },
         {
-          "id": "tdc_rune_r"
+          "id": "tdc_rune_r",
+          "label": "Time"
         },
         {
-          "id": "tdc_rune_s"
+          "id": "tdc_rune_s",
+          "label": "Machine"
         },
         {
-          "id": "tdc_rune_t"
+          "id": "tdc_rune_t",
+          "label": "Air"
         },
         {
-          "id": "tdc_rune_u"
+          "id": "tdc_rune_u",
+          "label": "Daughters"
         },
         {
-          "id": "tdc_rune_v"
+          "id": "tdc_rune_v",
+          "label": "Stranger"
         },
         {
-          "id": "tdc_rune_w"
+          "id": "tdc_rune_w",
+          "label": "Parasite"
         },
         {
-          "id": "tdc_rune_x"
+          "id": "tdc_rune_x",
+          "label": "Sum"
         },
         {
-          "id": "tdc_rune_y"
+          "id": "tdc_rune_y",
+          "label": "Knowledge"
         },
         {
-          "id": "tdc_rune_z"
+          "id": "tdc_rune_z",
+          "label": "City"
         }
       ],
-      "_note": "Section title 'Alien Glyphs' (campaign_log id 'glyphs', type 'glyphs'). Player-decoded translate puzzle: 26 glyph slots tdc_rune_a..tdc_rune_z, each recording the decoded English letter the player has assigned to that glyph as it is translated during play. Glyphs are unlocked/checked off across scenarios (tdc-db seeds entries tdc_rune_a in 02_one_last_job and tdc_rune_s in 07_the_apiary; remaining runes are added as the campaign proceeds). Achievements infer over logCount of key 'glyphs': 'alien_grad' = all 26 translated (min 26), 'alien_dropout' = none translated (max 0)."
+      "_note": "Section title 'Alien Glyphs' (campaign_log id 'glyphs', type 'glyphs'). 26 glyph slots tdc_rune_a..tdc_rune_z. ArkhamCards asks for each translation as free text, but every word is printed on the card that discovers the glyph ('record \"Stranger\" under [tdc_rune_v] on the glyph record', references/pack/tdc/tdcc.json; Depths from 02_one_last_job), so each item carries that printed word as its label and a recorded glyph is just its id. Achievements infer over logCount of key 'glyphs': 'alien_grad' = all 26 translated (min 26), 'alien_dropout' = none translated (max 0)."
     },
     "task_progress": {
       "type": "investigatorCount",

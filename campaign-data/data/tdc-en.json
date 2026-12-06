@@ -295,6 +295,34 @@
       "text": "Ursula recalls her Amazon expedition."
     }
   },
+  "items": {
+    "tdc_rune_a": "Depths",
+    "tdc_rune_b": "Plant",
+    "tdc_rune_c": "Elder Thing",
+    "tdc_rune_d": "Wave",
+    "tdc_rune_e": "Darkness",
+    "tdc_rune_f": "Stars",
+    "tdc_rune_g": "Life",
+    "tdc_rune_h": "Y'ch'lecht",
+    "tdc_rune_i": "Cthulhu",
+    "tdc_rune_j": "Sleep",
+    "tdc_rune_k": "Dreams",
+    "tdc_rune_l": "Arm",
+    "tdc_rune_m": "Earth",
+    "tdc_rune_n": "Doom",
+    "tdc_rune_o": "Power",
+    "tdc_rune_p": "Weather",
+    "tdc_rune_q": "Hand",
+    "tdc_rune_r": "Time",
+    "tdc_rune_s": "Machine",
+    "tdc_rune_t": "Air",
+    "tdc_rune_u": "Daughters",
+    "tdc_rune_v": "Stranger",
+    "tdc_rune_w": "Parasite",
+    "tdc_rune_x": "Sum",
+    "tdc_rune_y": "Knowledge",
+    "tdc_rune_z": "City"
+  },
   "scenarioChoices": {
     "one_last_job.task_assignment": {
       "label": "Which side task each investigator took"

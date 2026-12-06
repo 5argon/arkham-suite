@@ -459,55 +459,48 @@
       "section": "locations",
       "kind": "note",
       "scenario": "04_expedition_to_ryleh",
-      "crossOut": true,
-      "hidden": true
+      "crossOut": true
     },
     {
       "id": "the_drowned_quarter",
       "section": "locations",
       "kind": "note",
       "scenario": "04_expedition_to_ryleh",
-      "crossOut": true,
-      "hidden": true
+      "crossOut": true
     },
     {
       "id": "the_apiary",
       "section": "locations",
       "kind": "note",
       "scenario": "04_expedition_to_ryleh",
-      "crossOut": true,
-      "hidden": true
+      "crossOut": true
     },
     {
       "id": "the_grand_vault",
       "section": "locations",
       "kind": "note",
       "scenario": "04_expedition_to_ryleh",
-      "crossOut": true,
-      "hidden": true
+      "crossOut": true
     },
     {
       "id": "court_of_the_ancients",
       "section": "locations",
       "kind": "note",
       "scenario": "04_expedition_to_ryleh",
-      "crossOut": true,
-      "hidden": true
+      "crossOut": true
     },
     {
       "id": "obsidian_canyons",
       "section": "locations",
       "kind": "note",
       "scenario": "04_expedition_to_ryleh",
-      "crossOut": true,
-      "hidden": true
+      "crossOut": true
     },
     {
       "id": "sepulchre_of_the_sleeper",
       "section": "locations",
       "kind": "note",
-      "scenario": "04_expedition_to_ryleh",
-      "hidden": true
+      "scenario": "04_expedition_to_ryleh"
     },
     {
       "id": "the_creature_was_defeated",
