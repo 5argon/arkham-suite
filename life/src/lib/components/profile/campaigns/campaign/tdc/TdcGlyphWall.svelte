@@ -1,5 +1,6 @@
 <!-- @component The 26 alien glyphs by the scenario that decrypts them, lit once decrypted. -->
 <script lang="ts">
+	import { TdcGlyphIcon } from '@5argon/arkham-icon';
 	import { getCampaignLog } from '@5argon/arkham-campaign-data';
 	import {
 		TDC_GLYPH_IDS,
@@ -19,7 +20,7 @@
 
 	let { blob: tdc }: CampaignWidgetProps<CampaignTdc> = $props();
 
-	const entries = getCampaignLog('tdc')?.en.entries ?? {};
+	const words = getCampaignLog('tdc')?.en.items ?? {};
 	/** The glyph's slot letter: tdc_rune_a → A. */
 	const letter = (id: string) => id.slice(-1).toUpperCase();
 
@@ -31,10 +32,9 @@
 				shown: tdc?.glyphs.byScenario[scenario] ?? 0,
 				total: ids.length
 			}),
-			glyphs: ids.map((id): IconTrackItem & { letter: string; lit: boolean } => {
+			glyphs: ids.map((id): IconTrackItem & { id: string; lit: boolean } => {
 				const lit = (tdc?.glyphs.collected[id] ?? 0) > 0;
-				const meaning = entries[`glyphs.${id}`]?.text;
-				return { letter: letter(id), lit, tooltip: lit && meaning ? meaning : letter(id) };
+				return { id, lit, tooltip: (lit && words[id]) || letter(id) };
 			})
 		}))
 	);
@@ -50,9 +50,10 @@
 					<IconTrack items={r.glyphs} size="0.95rem" cellWidth="2em" gap="0.25rem">
 						{#snippet icon(g)}
 							<span
-								class="flex h-[2em] w-[2em] items-center justify-center rounded border font-semibold {g.lit
+								class="flex h-[2em] w-[2em] items-center justify-center rounded border {g.lit
 									? 'border-secondary-400 bg-secondary-100 text-secondary-700 dark:bg-secondary-900 dark:text-secondary-300'
-									: 'border-primary-200 text-primary-400 dark:border-primary-700'}">{g.letter}</span
+									: 'border-primary-200 text-primary-300 dark:border-primary-700 dark:text-primary-600'}"
+								><span class="flex text-[1.3em]"><TdcGlyphIcon glyph={g.id} /></span></span
 							>
 						{/snippet}
 					</IconTrack>

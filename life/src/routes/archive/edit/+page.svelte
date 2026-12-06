@@ -31,6 +31,10 @@
 	const id = $derived(page.url.searchParams.get('id') ?? '');
 	const record = $derived(databaseStore.doc ? findRecord(databaseStore.doc, id) : undefined);
 	const isStandalone = $derived(!!record && isStandaloneRecord(record));
+	const exportLabel = $derived(
+		isStandalone ? m.archive_export_standalone() : m.archive_export_campaign()
+	);
+	const deleteLabel = $derived(isStandalone ? m.archive_delete_standalone() : m.archive_delete());
 	/** Bumped when the record is replaced, to re-seed the editor. */
 	let seed = $state(0);
 
@@ -38,7 +42,7 @@
 
 	onMount(() => {
 		if (page.url.searchParams.get('created') === '1') {
-			toast.success(m.archive_created());
+			toast.success(isStandalone ? m.archive_created_standalone() : m.archive_created());
 			const url = new URL(page.url.href);
 			url.searchParams.delete('created');
 			replaceState(url, {});
@@ -142,12 +146,15 @@
 		exportModalOpen = false;
 		if (!databaseStore.doc) return;
 		const saved = await downloadCampaignShare(databaseStore.doc, id, format);
-		if (saved && format === 'gzip') toast.success(m.archive_export_done());
+		if (saved && format === 'gzip')
+			toast.success(isStandalone ? m.archive_export_done_standalone() : m.archive_export_done());
 	}
 </script>
 
 <svelte:head>
-	<title>{m.archive_edit_page_title()}</title>
+	<title
+		>{isStandalone ? m.archive_edit_page_title_standalone() : m.archive_edit_page_title()}</title
+	>
 </svelte:head>
 
 <MarginFull>
@@ -159,7 +166,7 @@
 		{#if record}
 			{#snippet actions()}
 				<Button
-					label={m.archive_export_campaign()}
+					label={exportLabel}
 					icon={FaIconType.Export}
 					hideLabel
 					onClick={() => (exportModalOpen = true)}
@@ -179,7 +186,7 @@
 					/>
 				{/if}
 				<Button
-					label={m.archive_delete()}
+					label={deleteLabel}
 					icon={FaIconType.Delete}
 					hideLabel
 					danger
@@ -250,8 +257,8 @@
 
 <ConfirmModal
 	isOpen={confirmDeleteOpen}
-	title={m.archive_delete()}
-	confirmLabel={m.archive_delete()}
+	title={deleteLabel}
+	confirmLabel={deleteLabel}
 	danger
 	onConfirm={deleteRecord}
 	onCancel={() => (confirmDeleteOpen = false)}
@@ -266,16 +273,20 @@
 	onConfirm={restore}
 	onCancel={() => (restoreId = null)}
 >
-	{m.archive_history_restore_confirm()}
+	{isStandalone
+		? m.archive_history_restore_confirm_standalone()
+		: m.archive_history_restore_confirm()}
 </ConfirmModal>
 
 <Modal
 	isOpen={exportModalOpen}
 	onClose={() => (exportModalOpen = false)}
-	title={m.archive_export_campaign()}
+	title={exportLabel}
 	maxWidth="sm"
 >
-	<p class="mb-4 text-black dark:text-white">{m.archive_export_help()}</p>
+	<p class="mb-4 text-black dark:text-white">
+		{isStandalone ? m.archive_export_help_standalone() : m.archive_export_help()}
+	</p>
 	{#snippet footer()}
 		<div class="flex justify-end gap-2">
 			<Button label={m.archive_export_json()} onClick={() => exportRecord('json')} />
@@ -292,6 +303,7 @@
 <SnapshotHistoryModal
 	isOpen={historyOpen}
 	{snapshots}
+	standalone={isStandalone}
 	onRestore={(id) => {
 		historyOpen = false;
 		restoreId = id;

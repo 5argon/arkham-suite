@@ -3,9 +3,6 @@
 	"guides_title": "Guides",
 	"guides_page_title": "arkham.life | Guides",
 	"guides_description": "How it works in details. It is weird, I recommend checking this out when you have time.",
-	"guides_tab_database": "Database",
-	"guides_tab_file_types": "Exporting File Types",
-	"guides_tab_players": "You, Players & Play Groups",
-	"guides_tab_decks": "Decks Without a Campaign",
-	"guides_tab_campaign_quirks": "Campaign Quirks"
+	"guides_page_title_of": "arkham.life | {page} | Guides",
+	"guides_contents": "Contents"
 }

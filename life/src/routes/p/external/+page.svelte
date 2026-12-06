@@ -7,6 +7,8 @@
 <ProfilesPage
 	title={m.framework_page_tab_external_profiles()}
 	description={m.framework_page_external_description()}
+	guide="/guides/profiles/external"
+	back={{ label: m.framework_page_view_title(), href: '/p/view' }}
 >
 	<ExternalProfiles />
 </ProfilesPage>

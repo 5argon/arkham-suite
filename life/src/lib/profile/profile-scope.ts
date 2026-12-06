@@ -1,10 +1,10 @@
 /**
  * Profiles live under a scope followed by a subject id: `/p/private/<uid>/…` (rebuilt live from
- * this browser's database) and `/p/loaded/<uid>/…` (an opened `.ahlifepro` snapshot). Both mount
+ * this browser's database) and `/p/external/<uid>/…` (an imported `.ahlifepro`, frozen). Both mount
  * the same subtree.
  */
 
-const PROFILE_SCOPES = ['private', 'loaded'] as const;
+const PROFILE_SCOPES = ['private', 'external'] as const;
 export type ProfileScope = (typeof PROFILE_SCOPES)[number];
 
 export function isProfileScope(s: string): s is ProfileScope {

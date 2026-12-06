@@ -108,6 +108,7 @@
 			label: m.menu_archive(),
 			items: [
 				{ label: m.menu_archive_campaign(), onClick: '/archive' },
+				{ label: m.menu_archive_standalone(), onClick: '/archive/standalone' },
 				{ label: m.menu_archive_deck(), onClick: '/decks' }
 			]
 		},

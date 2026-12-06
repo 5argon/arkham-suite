@@ -10,9 +10,13 @@
 	interface Props {
 		title: string;
 		description: string;
+		/** This page's guide, `/guides/...`, linked from the header. */
+		guide?: string;
+		/** Where Back goes; home by default. */
+		back?: { label: string; href: string };
 		children: Snippet<[DatabaseDocument]>;
 	}
-	let { title, description, children }: Props = $props();
+	let { title, description, guide, back, children }: Props = $props();
 </script>
 
 <svelte:head>
@@ -21,10 +25,14 @@
 
 <MarginFull>
 	<div class="mb-4">
-		<BackButton label={m.common_home()} onClick="/" />
+		<BackButton label={back?.label ?? m.common_home()} onClick={back?.href ?? '/'} />
 	</div>
 
-	<PageLead {title} {description} />
+	<PageLead
+		{title}
+		{description}
+		guide={guide ? { href: guide, label: m.common_read_guide() } : undefined}
+	/>
 
 	<DatabaseGate {children}>
 		{#snippet empty()}

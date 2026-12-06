@@ -33,25 +33,33 @@ campaign-data's curated choices), and the side stories played inside the campaig
 
 {#snippet help()}<Doc path="archive/extra" />{/snippet}
 
-<div class="mt-4 max-w-xl space-y-2">
-	<div class="text-primary-500 flex items-center justify-end gap-1 text-sm">
-		{m.archive_extra_help()}
-		<HelpButton label={m.archive_extra_help_title()} helpContent={help} />
+<div class="mt-4 space-y-2">
+	<div class="max-w-xl space-y-2">
+		<div class="text-primary-500 flex items-center justify-end gap-1 text-sm">
+			{m.archive_extra_help()}
+			<HelpButton label={m.archive_extra_help_title()} helpContent={help} />
+		</div>
+		<CampaignEditNote {log} tab="extra" />
+		<p class="text-primary-500 mb-2 text-sm">{m.archive_extra_intro()}</p>
 	</div>
-	<CampaignEditNote {log} tab="extra" />
-	<p class="text-primary-500 mb-2 text-sm">{m.archive_extra_intro()}</p>
-	{#each scenarios as scenario (scenario)}
-		<ScenarioExtraCard
-			{log}
-			{scenario}
-			logs={localLogs}
-			{investigators}
-			showEarnedXp={!!onlyScenario}
-			{onLogsChange}
-		/>
-	{/each}
+	<!-- A campaign's scenarios side by side on a wide screen; a standalone's one card alone. -->
+	<div class="grid grid-cols-1 items-start gap-2 {onlyScenario ? 'max-w-xl' : 'lg:grid-cols-2'}">
+		{#each scenarios as scenario (scenario)}
+			<ScenarioExtraCard
+				{log}
+				{scenario}
+				logs={localLogs}
+				{investigators}
+				showEarnedXp={!!onlyScenario}
+				alone={!!onlyScenario}
+				{onLogsChange}
+			/>
+		{/each}
+	</div>
 
 	{#if !onlyScenario}
-		<SideStoryList logs={localLogs} {investigators} {onLogsChange} />
+		<div class="max-w-xl">
+			<SideStoryList logs={localLogs} {investigators} {onLogsChange} />
+		</div>
 	{/if}
 </div>

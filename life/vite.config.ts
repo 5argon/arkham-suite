@@ -8,6 +8,7 @@ import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
 import { fileURLToPath } from 'node:url';
 import { syncDocImages } from './scripts/sync-doc-images.mjs';
+import { remarkDocHeadings } from './src/lib/docs/remark-doc-headings.js';
 import { remarkDocImages } from './src/lib/docs/remark-doc-images.js';
 
 const DOCS_DIR = fileURLToPath(new URL('./src/lib/docs', import.meta.url));
@@ -42,11 +43,12 @@ function docImages(): Plugin {
  *  components so docs can embed components (DocButton/Figure) and use co-located images.
  *  The layout maps element styling (e.g. `##` → SectionSeparator look); remarkDocImages
  *  rewrites relative `![](./x.webp)` to the served `/docs/...` path (images copied by the
- *  doc-images Vite plugin). See src/lib/docs/. */
+ *  doc-images Vite plugin); remarkDocHeadings gives the guide pages' headings anchors and lists
+ *  them in `metadata`. See src/lib/docs/. */
 const mdsvexConfig = {
 	extensions: ['.md'],
 	layout: fileURLToPath(new URL('./src/lib/docs/_layout.svelte', import.meta.url)),
-	remarkPlugins: [remarkDocImages]
+	remarkPlugins: [remarkDocImages, remarkDocHeadings]
 };
 
 export default defineConfig({

@@ -22,7 +22,7 @@ A deck with 1 version may be a build you never played, or one you played in a st
 
 A deck already in a campaign or standalone can't be ticked. It is the same deck when any of its versions matches.
 
-A deck already here without a campaign can take the newer versions in the file, and starts ticked when the file has more. When it has versions the file doesn't, it is left alone.
+A detached deck already here can take the newer versions in the file, and starts ticked when the file has more. When it has versions the file doesn't, it is left alone.
 
 ## Players and dates
 
@@ -32,6 +32,6 @@ New decks are dated at their last update in arkham.build. Choose **Today** befor
 
 ## After importing
 
-The new decks count toward each player's deck and card stats. Campaigns and standalones don't change.
+The new detached decks count toward each player's deck and card stats. Campaigns and standalones don't change.
 
 Undo works until you leave the page. After that, remove decks one by one on the Decks page.

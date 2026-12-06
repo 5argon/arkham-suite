@@ -2,7 +2,7 @@
  *  so the title bar keeps only the site's name and the light / dark switch, without the app's menus, the
  *  user or the save indicator.
  *
- *  - A loaded `.ahlifepro` profile (`/p/loaded/…`).
+ *  - An imported `.ahlifepro` profile (`/p/external/…`).
  *  - To add when they exist: a link that downloads an `.ahlifepro` from Google Drive before showing it,
  *    and `/p/[slug]`, a slug resolved to a stored profile. */
 export function isPublicView(route: {
@@ -10,6 +10,6 @@ export function isPublicView(route: {
 	params: Record<string, string | undefined>;
 }): boolean {
 	return (
-		!!route.id?.startsWith('/p/[scope=profileScope]/[handle]') && route.params.scope === 'loaded'
+		!!route.id?.startsWith('/p/[scope=profileScope]/[handle]') && route.params.scope === 'external'
 	);
 }

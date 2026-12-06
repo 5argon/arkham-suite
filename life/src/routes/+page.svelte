@@ -5,6 +5,7 @@
 		Button,
 		BorderedContainer,
 		FaIconType,
+		SectionSeparator,
 		ThumbnailCardButton
 	} from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
@@ -23,12 +24,14 @@
 <DatabaseGate>
 	{#snippet children(doc)}
 		<div class="mb-6"><DatabaseOverview {doc} /></div>
-		<div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+		<!-- In the order the site is used: record plays, set up who and how, see the profiles. -->
+		<SectionSeparator title={m.home_group_record()} />
+		<div class="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
 			<ThumbnailCardButton
-				description={m.archive_description()}
+				description={m.archive_home_description()}
 				imageUrl="/image/thumbnail/home-campaign-archive.webp"
 				onClick="/archive"
-				title={m.archive_title()}
+				title={m.archive_home_title()}
 			/>
 			<ThumbnailCardButton
 				description={m.decks_page_description()}
@@ -36,12 +39,9 @@
 				onClick="/decks"
 				title={m.decks_page_title()}
 			/>
-			<ThumbnailCardButton
-				description={m.framework_page_profiles_description()}
-				imageUrl="/image/thumbnail/home-profiles.webp"
-				onClick="/p"
-				title={m.framework_page_profiles_title()}
-			/>
+		</div>
+		<SectionSeparator title={m.home_group_setup()} />
+		<div class="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
 			<ThumbnailCardButton
 				description={m.players_description()}
 				imageUrl="/image/thumbnail/home-players.webp"
@@ -49,16 +49,34 @@
 				title={m.players_title()}
 			/>
 			<ThumbnailCardButton
-				description={m.database_description()}
-				imageUrl="/image/thumbnail/home-database.webp"
-				onClick="/database"
-				title={m.database_title()}
-			/>
-			<ThumbnailCardButton
 				description={m.settings_description()}
 				imageUrl="/image/thumbnail/home-settings.webp"
 				onClick="/settings"
 				title={m.settings_title()}
+			/>
+		</div>
+		<SectionSeparator title={m.home_group_profiles()} />
+		<div class="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+			<ThumbnailCardButton
+				description={m.framework_page_view_description()}
+				imageUrl="/image/thumbnail/home-profiles.webp"
+				onClick="/p/view"
+				title={m.framework_page_view_title()}
+			/>
+			<ThumbnailCardButton
+				description={m.framework_page_compile_description()}
+				imageUrl="/image/thumbnail/home-profiles.webp"
+				onClick="/p/compile"
+				title={m.framework_page_compile_title()}
+			/>
+		</div>
+		<SectionSeparator title={m.home_group_more()} />
+		<div class="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+			<ThumbnailCardButton
+				description={m.database_description()}
+				imageUrl="/image/thumbnail/home-database.webp"
+				onClick="/database"
+				title={m.database_title()}
 			/>
 			<ThumbnailCardButton
 				description={m.guides_description()}

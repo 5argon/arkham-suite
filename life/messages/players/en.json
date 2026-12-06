@@ -35,8 +35,8 @@
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
 			"match": {
-				"countPlural=one": "Their {count} deck without a campaign is removed with them.",
-				"countPlural=other": "Their {count} decks without a campaign are removed with them."
+				"countPlural=one": "Their {count} detached deck is removed with them.",
+				"countPlural=other": "Their {count} detached decks are removed with them."
 			}
 		}
 	],

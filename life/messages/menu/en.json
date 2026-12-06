@@ -5,6 +5,7 @@
 	"menu_file_load": "Load Database…",
 	"menu_archive": "Archive",
 	"menu_archive_campaign": "Campaign…",
+	"menu_archive_standalone": "Standalone…",
 	"menu_archive_deck": "Deck…",
 	"menu_profile": "Profile",
 	"menu_profile_view": "View",

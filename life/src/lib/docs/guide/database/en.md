@@ -1,3 +1,8 @@
+---
+title: 'Database'
+order: 1
+---
+
 <script>
 	import { FaIconType } from '@5argon/arkham-life-ui';
 	import DocButton from '$lib/docs/_components/DocButton.svelte';

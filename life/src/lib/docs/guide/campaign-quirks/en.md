@@ -1,3 +1,8 @@
+---
+title: 'Campaign Quirks'
+order: 6
+---
+
 <!-- Maintained alongside the campaign pages: when a change handles a campaign's quirk, it adds it to
      that campaign's section here (see the campaign-widget skill). Sections are campaign-data names;
      campaign-quirks.test.ts requires one for every campaign with Extra questions or ending rules. -->

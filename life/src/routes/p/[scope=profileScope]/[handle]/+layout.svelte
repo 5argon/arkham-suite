@@ -39,7 +39,7 @@
 	const sub = $derived(parseProfileHandle(handle).sub);
 	/** The profile's own subject, then its sub-profiles'. */
 	const subjects = $derived(
-		scope === 'loaded'
+		scope === 'external'
 			? databaseStore.loadedProfileSubjects(main)
 			: databaseStore.profileSubjects(main)
 	);
@@ -51,7 +51,7 @@
 	);
 	/** The list this profile is in. */
 	const list = $derived(
-		scope === 'loaded'
+		scope === 'external'
 			? { href: '/p/external', label: m.framework_page_tab_external_profiles() }
 			: { href: '/p/view', label: m.framework_page_all_profiles() }
 	);
@@ -60,7 +60,7 @@
 		const built =
 			!databaseStore.doc || (sub !== null && !profiles.some((p) => p.base === base))
 				? null
-				: scope === 'loaded'
+				: scope === 'external'
 					? databaseStore.getLoadedProfilePayload(main, sub)
 					: databaseStore.getProfilePayload(sub ?? main);
 		// The card forms follow the shown profile's taboo setting; they are kept apart for each, so a
@@ -136,7 +136,7 @@
 					/>
 				</div>
 			</BorderedContainer>
-		{:else if !payload && (scope === 'loaded' || sub !== null)}
+		{:else if !payload && (scope === 'external' || sub !== null)}
 			<BorderedContainer>
 				<div class="flex flex-col items-center gap-3 p-8 text-center">
 					<HelpParagraph>{m.framework_page_loaded_profile_not_found()}</HelpParagraph>

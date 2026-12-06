@@ -81,5 +81,5 @@
 	"shared_resolution_none_tail": "No resolution — {tail}",
 	"shared_resolution_short_none": "No",
 	"shared_resolution_short_none_tail": "No·{tail}",
-	"shared_deck_no_campaign": "No campaign"
+	"shared_deck_no_campaign": "Detached deck"
 }

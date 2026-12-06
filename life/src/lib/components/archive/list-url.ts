@@ -2,6 +2,8 @@ import type { ReadonlyURL } from '$app/state';
 
 /** The archive lists keep their search, sort, page and facet filters in the URL. */
 export const PAGE_SIZE = 20;
+/** Deck lists show more at once: a deck banner is read at a glance. */
+export const DECK_PAGE_SIZE = 100;
 
 /** A comma-separated multi-select query param. */
 export function listParam(url: ReadonlyURL, key: string): string[] {

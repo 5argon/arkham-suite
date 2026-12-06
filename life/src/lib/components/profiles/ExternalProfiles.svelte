@@ -73,21 +73,17 @@
 					<Button
 						label={m.framework_page_loaded_open()}
 						icon={FaIconType.ExternalLink}
-						onClick={`/p/loaded/${entry.subject.uid}`}
+						onClick={`/p/external/${entry.subject.uid}`}
 					/>
 					<Button
-						label={m.framework_page_export_profile_compiled()}
+						label={m.framework_page_export_ahlifepro()}
 						icon={FaIconType.Export}
 						onClick={() => databaseStore.exportLoadedProfile(entry.subject.uid, 'gzip')}
 					/>
 					<Button
-						label={m.framework_page_export_profile_json()}
-						icon={FaIconType.Export}
-						onClick={() => databaseStore.exportLoadedProfile(entry.subject.uid, 'json')}
-					/>
-					<Button
 						label={m.framework_page_remove()}
 						icon={FaIconType.Delete}
+						danger
 						onClick={() => (removeUid = entry.subject.uid)}
 					/>
 				{/snippet}

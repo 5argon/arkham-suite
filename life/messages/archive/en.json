@@ -167,7 +167,7 @@
 	"archive_deck_xp_title": "Higher-level XP in this deck: {xp}",
 	"archive_deck_xp_over": "{xp} XP — over the 49-XP limit",
 	"archive_deck_xp_over_title": "A standalone deck may not include 50+ XP worth of cards.",
-	"archive_add_investigator": "Add Investigator",
+	"archive_add_investigator": "Add Investigator-only deck",
 	"archive_add_investigator_help": "Add an investigator without a full deck — useful when deck data is unavailable.",
 	"archive_add_investigator_search": "Search Investigator",
 	"archive_add_investigator_front": "Front",
@@ -232,5 +232,15 @@
 	"archive_import_choose_file": "Choose campaign file…",
 	"archive_import_whole_database": "Saving, loading, or deleting your whole database (all campaigns at once) is on another page:",
 	"archive_edit_missing": "This Archived Campaign is not in the database.",
-	"archive_campaign_unspecified_title": "Unspecified Campaign"
+	"archive_campaign_unspecified_title": "Unspecified Campaign",
+	"archive_home_title": "Gameplay Archive",
+	"archive_home_description": "Record finished campaigns and standalones with their decks. They are compiled into profiles.",
+	"archive_edit_page_title_standalone": "arkham.life | Edit Standalone Archive",
+	"archive_export_standalone": "Export standalone",
+	"archive_export_help_standalone": "Share this standalone as a compressed .ahlifecam file, or export plain .json for inspection.",
+	"archive_export_done_standalone": "Standalone exported — give the file to another player to import.",
+	"archive_history_help_standalone": "Snapshots of this standalone, taken when you leave the editor and before restoring it (the 10 most recent). Restoring replaces this standalone with the chosen snapshot; the version it replaces is kept here too.",
+	"archive_history_restore_confirm_standalone": "Replace this standalone with the selected autosave? Your current version will be overwritten.",
+	"archive_delete_standalone": "Delete Standalone",
+	"archive_created_standalone": "New Standalone Archive created — you're now editing it."
 }

@@ -44,7 +44,6 @@ class Preloader {
 				this.#warm('home', [
 					'/archive',
 					'/decks',
-					'/p',
 					'/p/view',
 					'/p/compile',
 					'/p/external',
@@ -52,6 +51,7 @@ class Preloader {
 					'/settings',
 					'/database',
 					'/guides',
+					'/guides/database',
 					'/about'
 				]);
 			} else {
@@ -68,11 +68,11 @@ class Preloader {
 
 	/** Warm a profile's subtree under `base` (`/p/<scope>/<handle>`). A loaded profile and its
 	 *  sub-profiles are also hydrated, which the store keeps; a private one is assembled by its page from the store's cache. */
-	warmProfile(uid: string, base: string, scope: 'private' | 'loaded' = 'private'): void {
+	warmProfile(uid: string, base: string, scope: 'private' | 'external' = 'private'): void {
 		void this.#withDatabase(() => this.#warmProfile(uid, base, scope));
 	}
 
-	#warmProfile(uid: string, base: string, scope: 'private' | 'loaded'): void {
+	#warmProfile(uid: string, base: string, scope: 'private' | 'external'): void {
 		const hrefs = [
 			base,
 			`${base}/campaigns`,
@@ -88,7 +88,7 @@ class Preloader {
 		if (firstCampaign) hrefs.push(`${base}/campaigns/${firstCampaign}`);
 
 		const hydrate =
-			scope === 'loaded'
+			scope === 'external'
 				? () => {
 						const [, ...subs] = databaseStore.loadedProfileSubjects(uid);
 						databaseStore.getLoadedProfilePayload(uid);

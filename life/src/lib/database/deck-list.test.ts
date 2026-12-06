@@ -145,11 +145,14 @@ describe('deckListData', () => {
 		]);
 	});
 
-	it('filters by source, decklist, investigator and campaign', () => {
+	it('filters by source, kind, investigator and campaign', () => {
 		const { doc, a } = build();
 		const only = (p: Partial<DeckListParams>) => names(deckListData(doc, a, params(p)).items);
 		expect(only({ sources: ['free'] })).toEqual(['Skids', '']);
-		expect(only({ decklist: ['without'] })).toEqual(['']);
+		expect(only({ kind: 'investigator' })).toEqual(['']);
+		expect(only({ kind: 'detached' })).toEqual(['Skids']);
+		expect(only({ kind: 'archive' })).not.toContain('Skids');
+		expect(only({ kind: 'archive' })).not.toContain('');
 		expect(only({ investigators: ['01004'] })).toEqual(['Agnes']);
 		expect(only({ campaigns: ['notz'] })).toEqual(['Roland']);
 		expect(only({ classes: ['seeker'] })).toEqual(['Daisy']);

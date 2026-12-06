@@ -31,7 +31,7 @@ and page through every deck they played. Search, sort, page and filters live in 
 	} from '$lib/components/archive/edit/deck-records';
 	import { ListFilters } from '$lib/components/archive/list-filters.svelte';
 	import { gotoKeepingFocus } from '$lib/components/archive/list-navigation';
-	import { listParam, pageOf, PAGE_SIZE } from '$lib/components/archive/list-url';
+	import { DECK_PAGE_SIZE, listParam, pageOf } from '$lib/components/archive/list-url';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { sortFreeImport } from '$lib/database/deck-identity';
 	import {
@@ -39,8 +39,9 @@ and page through every deck they played. Search, sort, page and filters live in 
 		deckListData,
 		type DeckListParams,
 		type DeckSort,
+		DECK_KINDS,
+		type DeckKind,
 		type DeckSource,
-		type DecklistFilter,
 		type ListDeck
 	} from '$lib/database/deck-list';
 	import {
@@ -68,9 +69,10 @@ and page through every deck they played. Search, sort, page and filters live in 
 
 	const params = $derived.by((): DeckListParams => {
 		const sort = page.url.searchParams.get('sort') as DeckSort | null;
+		const kind = page.url.searchParams.get('kind') as DeckKind | null;
 		return {
 			page: pageOf(page.url),
-			pageSize: PAGE_SIZE,
+			pageSize: DECK_PAGE_SIZE,
 			name: page.url.searchParams.get('name') ?? '',
 			sort: sort && DECK_SORTS.includes(sort) ? sort : 'date',
 			investigators: listParam(page.url, 'inv'),
@@ -78,10 +80,11 @@ and page through every deck they played. Search, sort, page and filters live in 
 			classes: listParam(page.url, 'cls'),
 			sources: listParam(page.url, 'src') as DeckSource[],
 			campaigns: listParam(page.url, 'camp'),
-			decklist: listParam(page.url, 'list') as DecklistFilter[]
+			kind: kind && DECK_KINDS.includes(kind) ? kind : null
 		};
 	});
 	const data = $derived(deckListData(doc, player.uid, params));
+	const pageCount = $derived(Math.max(1, Math.ceil(data.totalCount / DECK_PAGE_SIZE)));
 
 	const sortOptions = [
 		{ value: 'date', label: m.decks_page_sort_date() },
@@ -91,16 +94,26 @@ and page through every deck they played. Search, sort, page and filters live in 
 		{ value: 'name', label: m.decks_page_sort_name() }
 	];
 
-	function navigate(next: { name?: string; sort?: string; page?: number }) {
+	function navigate(next: { name?: string; sort?: string; kind?: string; page?: number }) {
 		const sp = new URLSearchParams(page.url.searchParams.toString());
 		if (next.name !== undefined) {
 			if (next.name) sp.set('name', next.name);
 			else sp.delete('name');
 		}
 		if (next.sort !== undefined) sp.set('sort', next.sort);
+		if (next.kind !== undefined) {
+			if (next.kind) sp.set('kind', next.kind);
+			else sp.delete('kind');
+		}
 		sp.set('page', String(next.page ?? 1));
-		gotoKeepingFocus(`${basePath}?${sp.toString()}`);
+		void gotoKeepingFocus(`${basePath}?${sp.toString()}`).then(() => {
+			// A new page lands on the page buttons above the list, showing its number.
+			if (next.page !== undefined) listTop?.scrollIntoView({ block: 'start' });
+		});
 	}
+
+	/** The page buttons above the list. */
+	let listTop = $state<HTMLElement | undefined>();
 
 	// The search box is the source of truth while typing; the URL only re-seeds it on back/forward.
 	let nameInput = $state(untrack(() => params.name));
@@ -182,20 +195,33 @@ and page through every deck they played. Search, sort, page and filters live in 
 
 <div class="mb-6 flex flex-wrap justify-center gap-3">
 	<Button
-		label={m.archive_import_decks()}
+		label={m.decks_page_import_urls()}
 		icon={FaIconType.Import}
-		highlighted
 		onClick={() => (importOpen = true)}
+	/>
+	<Button
+		label={m.decks_ab_button()}
+		icon={FaIconType.Import}
+		onClick={`/decks/${player.uid}/arkham-build`}
 	/>
 	<Button
 		label={m.archive_add_investigator()}
 		icon={FaIconType.Investigator}
 		onClick={() => (addOpen = true)}
 	/>
-	<Button
-		label={m.decks_ab_button()}
-		icon={FaIconType.Import}
-		onClick={`/decks/${player.uid}/arkham-build`}
+</div>
+
+<div class="mb-4">
+	<RadioButtons
+		label={m.decks_page_kind()}
+		selectedValue={params.kind ?? 'all'}
+		onChange={(v) => navigate({ kind: v === 'all' ? '' : v })}
+		choices={[
+			{ value: 'all', label: m.decks_page_kind_all() },
+			{ value: 'archive', label: m.decks_page_kind_archive() },
+			{ value: 'detached', label: m.decks_page_kind_detached() },
+			{ value: 'investigator', label: m.decks_page_kind_investigator() }
+		]}
 	/>
 </div>
 
@@ -237,6 +263,11 @@ and page through every deck they played. Search, sort, page and filters live in 
 		{data.allCount ? m.decks_page_no_match() : m.decks_page_empty()}
 	</p>
 {:else}
+	{#if pageCount > 1}
+		<div bind:this={listTop} class="mb-4 flex scroll-mt-16 justify-center">
+			<Pagination page={params.page} {pageCount} onChange={(p) => navigate({ page: p })} />
+		</div>
+	{/if}
 	<div class="grid grid-cols-1 gap-3 xl:grid-cols-2">
 		{#each data.items as deck (deck.id)}
 			<!-- Wrapped: DeckBanner renders a helper svg sibling that would take its own cell. -->
@@ -246,11 +277,7 @@ and page through every deck they played. Search, sort, page and filters live in 
 		{/each}
 	</div>
 	<div class="mt-6 flex justify-center">
-		<Pagination
-			page={params.page}
-			pageCount={Math.max(1, Math.ceil(data.totalCount / PAGE_SIZE))}
-			onChange={(p) => navigate({ page: p })}
-		/>
+		<Pagination page={params.page} {pageCount} onChange={(p) => navigate({ page: p })} />
 	</div>
 {/if}
 

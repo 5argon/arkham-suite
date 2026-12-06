@@ -1,11 +1,11 @@
 <!--
 @component
 Decks page filters: searchable pickers for investigators, cards used and campaigns, and checkbox
-facets for class, where the deck was recorded and whether it has a decklist. Selections stay drafts
-until Apply.
+facets for class and whether the deck is in a campaign or a standalone. Which kind of deck to show
+is chosen on the page, not here. Selections stay drafts until Apply.
 -->
 <script module lang="ts">
-	export const DECK_FACETS = ['inv', 'card', 'cls', 'src', 'camp', 'list'] as const;
+	export const DECK_FACETS = ['inv', 'card', 'cls', 'src', 'camp'] as const;
 	export type DeckFacet = (typeof DECK_FACETS)[number];
 </script>
 
@@ -38,11 +38,12 @@ until Apply.
 	}
 	let { isOpen, options, drafts, onToggle, onSet, onClear, onApply, onClose }: Props = $props();
 
-	const SOURCE_LABEL: Record<DeckSource, () => string> = {
+	const SOURCE_LABEL: Partial<Record<DeckSource, () => string>> = {
 		campaign: m.decks_page_source_campaign,
-		standalone: m.decks_page_source_standalone,
-		free: m.decks_page_source_free
+		standalone: m.decks_page_source_standalone
 	};
+	/** Where in the Gameplay Archive; a detached deck is chosen with the kind on the page. */
+	const archiveSources = $derived(options.sources.filter((src) => src !== 'free'));
 
 	const toCards = (codes: string[]) => codes.flatMap((code) => cardByCode(code) ?? []) as Card[];
 	const investigatorCards = $derived(toCards(options.investigators));
@@ -146,23 +147,14 @@ until Apply.
 				onToggle={(v) => onToggle('cls', v)}
 			/>
 		{/if}
-		{#if options.sources.length > 1}
+		{#if archiveSources.length > 1}
 			<FacetCheckboxes
 				title={m.decks_page_filter_source()}
-				options={options.sources.map((src) => ({ value: src, label: SOURCE_LABEL[src]() }))}
+				options={archiveSources.map((src) => ({ value: src, label: SOURCE_LABEL[src]!() }))}
 				selected={drafts.src}
 				onToggle={(v) => onToggle('src', v)}
 			/>
 		{/if}
-		<FacetCheckboxes
-			title={m.decks_page_filter_decklist()}
-			options={[
-				{ value: 'with', label: m.decks_page_with_decklist() },
-				{ value: 'without', label: m.decks_page_no_decklist() }
-			]}
-			selected={drafts.list}
-			onToggle={(v) => onToggle('list', v)}
-		/>
 	</div>
 
 	{#snippet footer()}

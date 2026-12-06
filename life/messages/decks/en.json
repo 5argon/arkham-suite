@@ -2,7 +2,7 @@
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"decks_page_title": "Decks",
 	"decks_page_page_title": "Decks – arkham.life",
-	"decks_page_description": "Every deck each player has played. Import decks without a campaign and they count toward that player's stats too.",
+	"decks_page_description": "Every deck each player has played. Decks imported here are detached decks, tied to no campaign or standalone.",
 	"decks_page_pick_player": "Pick a player.",
 	"decks_page_count": [
 		{
@@ -89,9 +89,8 @@
 	"decks_page_no_match": "No deck matches.",
 	"decks_page_source_campaign": "Campaign",
 	"decks_page_source_standalone": "Standalone",
-	"decks_page_source_free": "No campaign",
+	"decks_page_source_free": "Detached deck",
 	"decks_page_no_decklist": "No decklist",
-	"decks_page_with_decklist": "With decklist",
 	"decks_page_upgrades": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
@@ -111,22 +110,21 @@
 	"decks_page_filter_cards": "Cards used",
 	"decks_page_filter_classes": "Class",
 	"decks_page_filter_source": "Recorded in",
-	"decks_page_filter_decklist": "Decklist",
-	"decks_page_edit_title": "Deck without a campaign",
+	"decks_page_edit_title": "Detached deck",
 	"decks_page_owner": "Player",
 	"decks_page_remove": "Remove",
 	"decks_page_done": "Done",
-	"decks_replace_title": "Recorded without a campaign",
-	"decks_replace_same": "These decks were imported without a campaign. This campaign's deck replaces them.",
-	"decks_replace_maybe": "These are plays of the same investigator without a decklist. Tick the ones this campaign is.",
-	"decks_replace_tick": "Replace this one",
+	"decks_replace_title": "Attach detached decks",
+	"decks_replace_same": "These detached decks are this campaign's deck. They are attached to it.",
+	"decks_replace_maybe": "These investigator-only detached decks have the same investigator. Tick the ones that are this campaign's to attach them.",
+	"decks_replace_tick": "Attach this one",
 	"decks_page_unknown_player": "No player with this UID is on your roster.",
 	"decks_replace_import_campaign": "Import Campaign",
 	"decks_page_filter_title": "Filter Decks",
 	"decks_ab_button": "Import from arkham.build",
 	"decks_ab_page_title": "Import from arkham.build – arkham.life",
 	"decks_ab_title": "Import from arkham.build",
-	"decks_ab_description": "Bring in decks from an arkham.build data export as decks without a campaign. Nothing changes until you press Import.",
+	"decks_ab_description": "Bring in decks from an arkham.build data export as detached decks. Nothing changes until you press Import.",
 	"decks_ab_choose_file": "Choose file",
 	"decks_ab_other_file": "Choose another file",
 	"decks_ab_help": "How to import",
@@ -171,13 +169,13 @@
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
 			"match": {
-				"countPlural=one": "Without a campaign. The file has {count} more version.",
-				"countPlural=other": "Without a campaign. The file has {count} more versions."
+				"countPlural=one": "Detached deck. The file has {count} more version.",
+				"countPlural=other": "Detached deck. The file has {count} more versions."
 			}
 		}
 	],
-	"decks_ab_free_same": "Without a campaign, already up to date.",
-	"decks_ab_free_missing": "Without a campaign. It has versions this file doesn't, so it is left alone.",
+	"decks_ab_free_same": "Detached deck, already up to date.",
+	"decks_ab_free_missing": "Detached deck. It has versions this file doesn't, so it is left alone.",
 	"decks_ab_unassigned": "No player",
 	"decks_ab_guest": "guest",
 	"decks_ab_problem": "arkham.build: {problem}",
@@ -283,5 +281,11 @@
 	"decks_ab_replace_confirm": "Read it",
 	"decks_ab_leave_title": "Leave without importing?",
 	"decks_ab_leave_confirm": "Leave",
-	"decks_ab_lose_choices": "The ticks and players you chose here will be lost."
+	"decks_ab_lose_choices": "The ticks and players you chose here will be lost.",
+	"decks_page_import_urls": "Import from URLs",
+	"decks_page_kind": "Show",
+	"decks_page_kind_all": "All",
+	"decks_page_kind_archive": "Archive-tied decks",
+	"decks_page_kind_detached": "Detached decks",
+	"decks_page_kind_investigator": "Investigator-only decks"
 }

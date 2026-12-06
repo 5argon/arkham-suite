@@ -28,7 +28,7 @@ players asks first.
 	import ErrorNotice from '$lib/components/ErrorNotice.svelte';
 	import FilePickerButton from '$lib/components/FilePickerButton.svelte';
 	import { buildDeckFromVersions } from '$lib/components/archive/edit/deck-records';
-	import { PAGE_SIZE } from '$lib/components/archive/list-url';
+	import { DECK_PAGE_SIZE } from '$lib/components/archive/list-url';
 	import {
 		ArkhamBuildFileError,
 		activeFacetCount,
@@ -177,8 +177,8 @@ players asks first.
 			rows.some((r) => r.chain.storage === k)
 		)
 	);
-	const pageCount = $derived(Math.max(1, Math.ceil(shown.length / PAGE_SIZE)));
-	const pageRows = $derived(shown.slice((pageNo - 1) * PAGE_SIZE, pageNo * PAGE_SIZE));
+	const pageCount = $derived(Math.max(1, Math.ceil(shown.length / DECK_PAGE_SIZE)));
+	const pageRows = $derived(shown.slice((pageNo - 1) * DECK_PAGE_SIZE, pageNo * DECK_PAGE_SIZE));
 
 	/** Change a filter and go back to the first page. */
 	function filter(apply: () => void) {
@@ -425,6 +425,11 @@ players asks first.
 			{m.decks_ab_none_shown()}
 		</p>
 	{:else}
+		{#if pageCount > 1}
+			<div class="mb-4 flex justify-center">
+				<Pagination page={pageNo} {pageCount} onChange={goToPage} />
+			</div>
+		{/if}
 		<div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
 			{#each pageRows as r (r.chain.id)}
 				<ImportDeckItem

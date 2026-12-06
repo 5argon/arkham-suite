@@ -1,4 +1,4 @@
-<!-- @component Exports one subject's compiled profile, as `.ahlifepro` or plain JSON. -->
+<!-- @component Compiles one subject's profile into a `.ahlifepro` file. -->
 <script lang="ts">
 	import { Button, FaIconType } from '@5argon/arkham-life-ui';
 	import { databaseStore } from '$lib/database/database.svelte';
@@ -8,12 +8,7 @@
 </script>
 
 <Button
-	label={m.framework_page_export_profile_compiled()}
+	label={m.framework_page_compile_button()}
 	icon={FaIconType.Export}
 	onClick={() => databaseStore.exportCompiledProfileFor(uid, 'gzip')}
-/>
-<Button
-	label={m.framework_page_export_profile_json()}
-	icon={FaIconType.Export}
-	onClick={() => databaseStore.exportCompiledProfileFor(uid, 'json')}
 />

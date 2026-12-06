@@ -1,8 +1,9 @@
 <!--
 @component
 One scenario's Extra fields, in ArkhamCards' order: choices asked before the resolution, TSK tiers,
-resolution, choices after it, victory display / experience, then choices after that. The name dims
-while nothing is recorded (an empty form is not a form of zeros).
+resolution, choices after it, victory display / experience, then choices after that. Among a
+campaign's scenarios the name dims while nothing is recorded (an empty form is not a form of zeros);
+a standalone's only scenario never dims.
 -->
 <script lang="ts">
 	import type { CampaignLog } from '@5argon/arkham-campaign-data';
@@ -37,9 +38,19 @@ while nothing is recorded (an empty form is not a form of zeros).
 		investigators: InvestigatorRef[];
 		/** Standalone archive: also ask for experience earned on top of a victory display. */
 		showEarnedXp: boolean;
+		/** The only scenario, a standalone's: its name doesn't dim. */
+		alone?: boolean;
 		onLogsChange: (next: LocalLog[]) => void;
 	}
-	let { log, scenario, logs, investigators, showEarnedXp, onLogsChange }: Props = $props();
+	let {
+		log,
+		scenario,
+		logs,
+		investigators,
+		showEarnedXp,
+		alone = false,
+		onLogsChange
+	}: Props = $props();
 
 	const meta = $derived(log.db.scenarioMeta?.find((sm) => sm.id === scenario));
 	const victoryDisplay = $derived(meta?.victoryDisplay ?? true);
@@ -89,11 +100,13 @@ while nothing is recorded (an empty form is not a form of zeros).
 	</div>
 {/snippet}
 
-<div class="border-primary-100 dark:border-primary-800 rounded border p-3">
+<div
+	class="border-primary-300 dark:border-primary-600 min-w-0 rounded border bg-white/50 p-3 shadow-sm dark:bg-black/30"
+>
 	<div class="mb-2 flex items-center justify-between gap-2">
 		<p
 			class="flex items-center gap-2 font-medium text-black dark:text-white"
-			class:opacity-40={!touched}
+			class:opacity-40={!touched && !alone}
 		>
 			<span class="text-primary-700 dark:text-primary-300 text-xl leading-none">
 				<ScenarioSetIcon scenarioId={scenario} />

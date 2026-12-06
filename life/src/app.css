@@ -207,6 +207,18 @@
 .doc-body strong {
 	@apply font-semibold text-black dark:text-white;
 }
+/* Guide headings carry an id (remark-doc-headings): clear the sticky bar when jumped to, and show
+   their `#` self-link on hover. */
+.doc-body h2[id],
+.doc-body h3[id] {
+	@apply scroll-mt-[calc(var(--header-height)+1rem)];
+}
+.doc-body .doc-anchor {
+	@apply text-secondary-500 dark:text-secondary-400 ml-2 no-underline opacity-0;
+}
+.doc-body :is(h2, h3):hover .doc-anchor {
+	@apply opacity-100;
+}
 .doc-body img {
 	@apply border-primary-200 dark:border-primary-700 mx-auto my-4 block max-w-full rounded-lg border;
 }

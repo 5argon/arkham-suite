@@ -6,8 +6,7 @@
 		FaIconType,
 		HelpParagraph,
 		MarginFull,
-		PageLead,
-		TextParagraph
+		PageLead
 	} from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { databaseStore } from '$lib/database/database.svelte';
@@ -40,39 +39,28 @@
 	<PageLead title={m.database_title()} description={m.database_description()} />
 
 	<DatabaseGate>
-		<SectionCard title={m.database_save_action()}>
-			<SaveDatabase />
-		</SectionCard>
+		<div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+			<SectionCard title={m.database_save_action()}>
+				<SaveDatabase />
+			</SectionCard>
 
-		<div class="mt-6">
 			<SectionCard title={m.database_load_section_title()}>
 				<LoadDatabase onOpened={() => goto('/archive')} />
 			</SectionCard>
-		</div>
 
-		<div class="mt-6">
 			<SectionCard title={m.database_advanced_title()}>
 				<HelpParagraph
 					>{m.database_advanced_body_lead()}
 					<strong>{m.database_advanced_body_strong()}</strong
 					>{m.database_advanced_body_tail()}</HelpParagraph
 				>
-
-				<div class="mt-4">
-					<h3 class="text-primary-800 dark:text-primary-200 mb-1 font-medium">
-						{m.database_json_title()}
-					</h3>
-					<TextParagraph>{m.database_json_body()}</TextParagraph>
-					<Button
-						label={m.database_json_button()}
-						icon={FaIconType.Export}
-						onClick={() => databaseStore.exportJson()}
-					/>
-				</div>
+				<Button
+					label={m.database_json_button()}
+					icon={FaIconType.Export}
+					onClick={() => databaseStore.exportJson()}
+				/>
 			</SectionCard>
-		</div>
 
-		<div class="mt-6">
 			<SectionCard title={m.database_delete_title()} danger>
 				<HelpParagraph>{m.database_delete_body()}</HelpParagraph>
 				<Button

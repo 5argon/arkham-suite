@@ -13,8 +13,10 @@ A record's autosave history, newest first; picking one asks the page to restore 
 		snapshots: SnapshotMeta[];
 		onRestore: (id: string) => void;
 		onClose: () => void;
+		/** The record is a standalone, not a campaign. */
+		standalone?: boolean;
 	}
-	let { isOpen, snapshots, onRestore, onClose }: Props = $props();
+	let { isOpen, snapshots, onRestore, onClose, standalone = false }: Props = $props();
 
 	const fmt = (ms: number) =>
 		new Date(ms).toLocaleString(undefined, {
@@ -28,7 +30,9 @@ A record's autosave history, newest first; picking one asks the page to restore 
 
 <Modal {isOpen} {onClose} title={m.archive_history_title()} maxWidth="sm">
 	<div class="py-2">
-		<p class="text-primary-500 dark:text-primary-400 mb-3 text-xs">{m.archive_history_help()}</p>
+		<p class="text-primary-500 dark:text-primary-400 mb-3 text-xs">
+			{standalone ? m.archive_history_help_standalone() : m.archive_history_help()}
+		</p>
 		{#if snapshots.length === 0}
 			<p class="text-primary-500 dark:text-primary-400 text-sm">{m.archive_history_empty()}</p>
 		{:else}

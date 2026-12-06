@@ -4,7 +4,7 @@ import { availableCampaignLogCodes, getCampaignLog } from '@5argon/arkham-campai
 import { ENDING_PRECEDENCE, endingKinds } from '$lib/campaign/outcomes/clear-status';
 import { RT_PAIRS } from '$lib/campaign/records/campaign-family';
 
-/** The Campaign Quirks guide (/guides#campaign-quirks): one `## <campaign name>` section per campaign
+/** The Campaign Quirks guide (/guides/campaign-quirks): one `## <campaign name>` section per campaign
  *  whose log can't settle everything on its own. Return-to boxes are covered by their original's
  *  section. */
 const guide = readFileSync(new URL('./guide/campaign-quirks/en.md', import.meta.url), 'utf8');

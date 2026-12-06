@@ -8,8 +8,21 @@
 <ProfilesPage
 	title={m.framework_page_view_title()}
 	description={m.framework_page_view_description()}
+	guide="/guides/profiles/view"
 >
 	{#snippet children(doc)}
+		<div class="mb-6 flex flex-wrap justify-center gap-3">
+			<Button
+				label={m.framework_page_compile_title()}
+				icon={FaIconType.Export}
+				onClick="/p/compile"
+			/>
+			<Button
+				label={m.framework_page_tab_external_profiles()}
+				icon={FaIconType.Import}
+				onClick="/p/external"
+			/>
+		</div>
 		<ProfileList {doc}>
 			{#snippet actions(uid)}
 				<Button

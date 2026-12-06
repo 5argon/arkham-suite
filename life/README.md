@@ -67,6 +67,7 @@ A per-subject precompute **cache** (`src/lib/database/profile-cache.ts`) keeps p
 | `/database`                                                           | Save, load, or delete the Database                                                           |
 | `/settings`                                                           | Account-wide profile settings (owned products, tracked tiers, defaults)                      |
 | `/guides`                                                             | How arkham.life works                                                                        |
+| `/guides/[...path]`                                                   | A guide page, one per folder in `src/lib/docs/guide/` (title and order in its frontmatter)   |
 | `/about`                                                              | What arkham.life is                                                                          |
 
 The File menu of the title bar saves and loads the Database in dialogs over any page (`src/lib/components/database/DatabaseDialogs.svelte`).

@@ -5,7 +5,6 @@
 	"common_home_page_title": "arkham.life",
 	"common_clear": "Clear",
 	"common_play_group": "Play Group",
-	"common_learn_more": "Learn more",
 	"home_overview_open": "Open in this browser",
 	"home_overview_unnamed": "{name}'s database",
 	"home_overview_size": "File size",
@@ -29,5 +28,10 @@
 	"common_cancel": "Cancel",
 	"common_save": "Save",
 	"common_page_title": "arkham.life | {title}",
-	"common_unknown_profile": "Unknown profile"
+	"common_unknown_profile": "Unknown profile",
+	"home_group_record": "Record",
+	"home_group_setup": "Set Up",
+	"home_group_profiles": "Profiles",
+	"home_group_more": "More",
+	"common_read_guide": "Read the guide"
 }

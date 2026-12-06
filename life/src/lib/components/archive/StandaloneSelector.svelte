@@ -16,7 +16,7 @@ which. From Campaign: the campaign grid, then which of its scenarios was played 
 </script>
 
 <script lang="ts">
-	import { GraphicButton, Modal, SectionSeparator, Tabs } from '@5argon/arkham-life-ui';
+	import { Button, GraphicButton, Modal, SectionSeparator, Tabs } from '@5argon/arkham-life-ui';
 	import {
 		type Campaign,
 		type Product,
@@ -130,16 +130,13 @@ which. From Campaign: the campaign grid, then which of its scenarios was played 
 	<p class="text-primary-500 mb-3 text-sm">{m.archive_standalone_pick_scenario()}</p>
 	<div class="flex flex-col gap-2">
 		{#each modalChoices as choice (choice.scenario)}
-			<button
-				type="button"
-				class="border-primary-200 dark:border-primary-700 hover:bg-primary-100 dark:hover:bg-primary-800 flex items-center gap-2 rounded border px-3 py-2 text-left text-black dark:text-white"
-				onclick={() => pick(choice.scenario, choice.name)}
-			>
-				<span class="text-primary-600 dark:text-primary-300 text-lg leading-none">
-					<ScenarioSetIcon scenarioId={choice.scenario} />
-				</span>
-				{choice.name}
-			</button>
+			<Button label={choice.name} fullWidth onClick={() => pick(choice.scenario, choice.name)}>
+				{#snippet mark()}
+					<span class="text-primary-600 dark:text-primary-300 text-lg leading-none">
+						<ScenarioSetIcon scenarioId={choice.scenario} />
+					</span>
+				{/snippet}
+			</Button>
 		{/each}
 	</div>
 </Modal>
