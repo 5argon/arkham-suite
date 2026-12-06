@@ -67,7 +67,7 @@
 	let { value = $bindable(), options, label, onchange, name, disabled, hideLabel }: Prop = $props();
 
 	const firstOption = $derived(
-		options.length === 0 ? null : isGroup(options[0]) ? options[0].options[0] : options[0],
+		options.length === 0 ? null : isGroup(options[0]) ? options[0].options[0] : options[0]
 	);
 	const isNumeric = $derived(firstOption != null && typeof firstOption.value === 'number');
 
@@ -95,16 +95,16 @@
 			aria-label={hideLabel ? label : undefined}
 			onchange={handleChange}
 			class="
-				w-full rounded-lg border px-3 py-1 pr-10 shadow-lg
-				appearance-none
-				backdrop-blur-xl
-				bg-white/30 dark:bg-black/20
-				border-white/40 dark:border-white/20
-				text-primary-900 dark:text-white
-				hover:bg-white/40 dark:hover:bg-black/30
-				focus:outline-none focus:ring-2 focus:ring-primary-500/50
-				disabled:cursor-not-allowed disabled:opacity-50
+				text-primary-900 focus:ring-primary-500/50 w-full appearance-none rounded-lg border border-white/40
+				bg-white/30
+				px-3
+				py-1 pr-10
+				shadow-lg backdrop-blur-xl
 				transition-all duration-200
+				hover:bg-white/40 focus:ring-2
+				focus:outline-none disabled:cursor-not-allowed disabled:opacity-50
+				dark:border-white/20 dark:bg-black/20
+				dark:text-white dark:hover:bg-black/30
 			"
 		>
 			{#each options as item (isGroup(item) ? `group:${item.groupLabel}` : item.value)}
@@ -119,7 +119,9 @@
 				{/if}
 			{/each}
 		</select>
-		<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-primary-600 dark:text-primary-400">
+		<div
+			class="text-primary-600 dark:text-primary-400 pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3"
+		>
 			<FaIcon duotone icon={FaIconType.Dropdown} />
 		</div>
 	</div>

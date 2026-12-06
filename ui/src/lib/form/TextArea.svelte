@@ -101,10 +101,9 @@
 			{oninput}
 			{onblur}
 			class="border-primary-600 disabled:bg-primary-400 dark:disabled:bg-primary-600 bg-primary-200 disabled:text-primary-500 w-full rounded border-2 p-2 font-mono text-sm"
-			bind:this={textareaElement}
-		></textarea>
+			bind:this={textareaElement}></textarea>
 		{#if loading}
-			<div class="absolute right-2 top-8">
+			<div class="absolute top-8 right-2">
 				<div class="spinner border-primary-200 border-l-primary-800 border-4"></div>
 			</div>
 		{/if}

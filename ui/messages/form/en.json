@@ -65,5 +65,12 @@
 	"form_no_url_available": "No URL available",
 	"form_read_investigator_card": "Read {investigator}'s card",
 	"form_tag_filter_active": "Filtered :",
-	"form_tag_remove": "Remove {tag}"
+	"form_tag_remove": "Remove {tag}",
+	"form_help_learn_more": "Learn more about {label}",
+	"form_deck_files_label": "Deck JSON files",
+	"form_deck_files_help": "A deck JSON file, such as arkham.build's Export JSON, holds one version of a deck. Each one comes in alone, without its earlier versions or upgrades. To bring those too, use the deck's link instead.",
+	"form_deck_files_choose": "Choose deck JSON files",
+	"form_deck_files_remove": "Remove {name}",
+	"form_deck_file_not_json": "This file isn't JSON.",
+	"form_deck_file_not_deck": "This file isn't a deck in ArkhamDB's JSON format."
 }

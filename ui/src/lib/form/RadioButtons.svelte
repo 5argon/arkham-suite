@@ -29,6 +29,8 @@ radios in a column instead, since a joined bar only reads as one when it fits on
 		helpMd?: string;
 		/** Rich modal help as a snippet (e.g. an mdsvex doc); see FormLabelWithHelp. */
 		helpContent?: Snippet;
+		/** Where the help is written, opened in a new tab by the help button. */
+		helpHref?: string;
 
 		/**
 		 * Bindable.
@@ -55,12 +57,13 @@ radios in a column instead, since a joined bar only reads as one when it fits on
 		help,
 		helpMd,
 		helpContent,
+		helpHref,
 		selectedValue = $bindable(),
 		choices,
 		size,
 		onChange,
 		renderLabel,
-		vertical = false,
+		vertical = false
 	}: Prop<T> = $props();
 	// The same width for each only matters in the bar.
 	const sizeClass = $derived(size === 'text' ? 'sm:w-16' : '');
@@ -91,7 +94,12 @@ radios in a column instead, since a joined bar only reads as one when it fits on
 							'flex items-center py-1 text-left dark:text-white',
 							'sm:border-primary-800 sm:dark:border-primary-300 sm:border sm:px-3',
 							vertical
-								? clsx('w-full', first && 'sm:rounded-t-md', last && 'sm:rounded-b-md', !first && 'sm:-mt-px')
+								? clsx(
+										'w-full',
+										first && 'sm:rounded-t-md',
+										last && 'sm:rounded-b-md',
+										!first && 'sm:-mt-px'
+									)
 								: clsx(first && 'sm:rounded-l-md', last && 'sm:rounded-r-md'),
 							selected
 								? 'sm:bg-primary-600 sm:dark:bg-primary-200 sm:text-white sm:dark:text-black'
@@ -133,7 +141,7 @@ radios in a column instead, since a joined bar only reads as one when it fits on
 	</FormHelp>
 {/snippet}
 
-<FormLabelWithHelp disableClick {label} {help} {helpMd} {helpContent}>
+<FormLabelWithHelp disableClick {label} {help} {helpMd} {helpContent} {helpHref}>
 	<div
 		role="radiogroup"
 		aria-label={label}
