@@ -81,7 +81,7 @@ already here, upgrades, whether arkham.build finds it legal and where it kept it
 		{#if investigatorCards.length > 1}
 			<section>
 				<CardFormMultiple
-					label={m.archive_filter_investigators()}
+					label={m.common_filter_investigators()}
 					cards={investigatorCards}
 					selectedEntries={entries}
 					onEntriesChange={(picked) =>
@@ -99,38 +99,38 @@ already here, upgrades, whether arkham.build finds it legal and where it kept it
 			/>
 		{/if}
 		<FacetCheckboxes
-			title={m.decks_ab_filter_ticked()}
+			title={m.decks_arkham_build_filter_ticked()}
 			options={[
-				{ value: 'yes', label: m.decks_ab_show_ticked() },
-				{ value: 'no', label: m.decks_ab_show_unticked() }
+				{ value: 'yes', label: m.decks_arkham_build_show_ticked() },
+				{ value: 'no', label: m.decks_arkham_build_show_unticked() }
 			]}
 			selected={drafts.ticked}
 			onToggle={(v) => toggle('ticked', v)}
 		/>
 		<FacetCheckboxes
-			title={m.decks_ab_filter_status()}
+			title={m.decks_arkham_build_filter_status()}
 			options={[
-				{ value: 'new', label: m.decks_ab_new() },
-				{ value: 'here', label: m.decks_ab_show_recorded() }
+				{ value: 'new', label: m.decks_arkham_build_new() },
+				{ value: 'here', label: m.decks_arkham_build_show_recorded() }
 			]}
 			selected={drafts.here}
 			onToggle={(v) => toggle('here', v)}
 		/>
 		<FacetCheckboxes
-			title={m.decks_ab_filter_upgrades()}
+			title={m.decks_arkham_build_filter_upgrades()}
 			options={[
-				{ value: 'yes', label: m.decks_ab_upgrades_yes() },
-				{ value: 'no', label: m.decks_ab_upgrades_no() }
+				{ value: 'yes', label: m.decks_arkham_build_upgrades_yes() },
+				{ value: 'no', label: m.decks_arkham_build_upgrades_no() }
 			]}
 			selected={drafts.upgraded}
 			onToggle={(v) => toggle('upgraded', v)}
 		/>
 		{#if hasProblems}
 			<FacetCheckboxes
-				title={m.decks_ab_filter_legal()}
+				title={m.decks_arkham_build_filter_legal()}
 				options={[
-					{ value: 'legal', label: m.decks_ab_legal() },
-					{ value: 'problem', label: m.decks_ab_not_legal() }
+					{ value: 'legal', label: m.decks_arkham_build_legal() },
+					{ value: 'problem', label: m.decks_arkham_build_not_legal() }
 				]}
 				selected={drafts.legal}
 				onToggle={(v) => toggle('legal', v)}
@@ -138,7 +138,7 @@ already here, upgrades, whether arkham.build finds it legal and where it kept it
 		{/if}
 		{#if kept.length > 1}
 			<FacetCheckboxes
-				title={m.decks_ab_kept()}
+				title={m.decks_arkham_build_kept()}
 				options={kept.map((k) => ({ value: k, label: keptLabel[k] }))}
 				selected={drafts.kept}
 				onToggle={(v) => toggle('kept', v)}
@@ -149,11 +149,11 @@ already here, upgrades, whether arkham.build finds it legal and where it kept it
 	{#snippet footer()}
 		<div class="flex justify-between gap-2">
 			<Button
-				label={m.archive_filter_clear()}
+				label={m.common_filter_clear()}
 				icon={FaIconType.Clear}
 				onClick={() => onApply(emptyFacets())}
 			/>
-			<Button label={m.archive_filter_apply()} highlighted onClick={() => onApply(drafts)} />
+			<Button label={m.common_filter_apply()} highlighted onClick={() => onApply(drafts)} />
 		</div>
 	{/snippet}
 </Modal>

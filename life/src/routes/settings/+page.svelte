@@ -25,7 +25,7 @@
 		{ key: 'profile', label: m.settings_tab_profile() },
 		{ key: 'campaigns', label: m.settings_tab_campaigns() },
 		{ key: 'cards', label: m.settings_tab_player_cards() },
-		{ key: 'products', label: m.framework_globals_owned_title() }
+		{ key: 'products', label: m.settings_owned_title() }
 	];
 	let tab = $state<SettingsTab>('profile');
 	const tabIndex = $derived(TABS.findIndex((t) => t.key === tab));

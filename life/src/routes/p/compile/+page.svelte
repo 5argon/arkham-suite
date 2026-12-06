@@ -7,13 +7,13 @@
 </script>
 
 <ProfilesPage
-	title={m.framework_page_compile_title()}
-	description={m.framework_page_compile_description()}
+	title={m.profiles_compile_title()}
+	description={m.profiles_compile_description()}
 	guide="/guides/profiles/compile"
 >
 	{#snippet children(doc)}
 		<div class="mb-6 flex justify-center">
-			<Button label={m.framework_page_view_title()} icon={FaIconType.Magnify} onClick="/p" />
+			<Button label={m.profiles_view_title()} icon={FaIconType.Magnify} onClick="/p" />
 		</div>
 		<ProfileList {doc}>
 			{#snippet actions(uid)}

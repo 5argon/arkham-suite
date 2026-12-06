@@ -56,7 +56,6 @@
 	"database_open_replace_confirm": "Loading replaces the ENTIRE database currently in this browser (archived campaigns, decks, players, play groups) Continue?",
 	"database_load_error_title": "The database could not be opened",
 	"database_load_error_body": "The database stored in this browser can't be opened by this version of arkham.life.",
-	"database_load_error_save": "Download what's stored, in case it can be recovered later",
 	"database_load_error_start_over": "Start a new database",
 	"database_load_error_start_over_confirm": "Starting a new database replaces the one stored in this browser, and it hasn't been downloaded. Start a new one anyway?",
 	"database_load_error_reload": "Reload",
@@ -64,9 +63,6 @@
 	"database_saved": "Database saved.",
 	"database_loaded": "Database loaded.",
 	"database_save_section_body": "Save your entire campaign database — every campaign and every player — as one compressed .ahlifedb file. This is your work's only copy outside this browser, so keep it somewhere safe (cloud drive, USB stick…). Bring it back anytime by loading it — on this device or a new one.",
-	"database_storage_usage": "≈ {megabytes} MB of browser storage used by this site",
-	"database_storage_persisted": "protected from automatic cleanup",
-	"database_storage_note": "An origin-wide estimate that includes internal working copies and reclaimable space — not the size of your data. Your .ahlifedb save file is far smaller.",
 	"database_load_section_title": "Load database (replace)",
 	"database_load_section_body_lead": "Loading an .ahlifedb file",
 	"database_load_section_body_strong": "replaces the entire database",
@@ -103,5 +99,6 @@
 	"database_error_storage_version": "This browser's storage was made by a different version of arkham.life.",
 	"database_open_replace_unreadable": "Loading this file replaces the database stored in this browser, and it hasn't been downloaded. Load it anyway?",
 	"database_load_error_next": "Load a database file or start a new one. Either replaces it in this browser.",
-	"database_load_error_downloaded": "Downloaded."
+	"database_load_error_downloaded": "Downloaded.",
+	"database_load_error_download": "Download what's stored, in case it can be recovered later"
 }

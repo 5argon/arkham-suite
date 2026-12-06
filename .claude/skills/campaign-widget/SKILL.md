@@ -30,6 +30,7 @@ aggregate** (never raw logs) and draws it with **shared primitives**.
 | Widget components | `life/src/lib/components/profile/campaigns/campaign/<slug>/*.svelte` |
 | Widget id → component | `life/src/lib/components/profile/campaigns/campaign/<slug>/index.ts` (`campaignRenderers(family, {...})`), spread into `_framework/widget-renderers.ts` |
 | Strings | `life/messages/profile/campaigns/campaign/<slug>/en.json`, keys `campaign_<slug>_…` (the folder must be in `life/project.inlang/settings.json`) |
+| A widget's title (its catalogue `label`) | `life/messages/profile/widgets/en.json`, keys `widget_<id>` |
 
 `slug` is the kohaku `Campaign` value used in URLs (`tsk`, `eote`); `family` is the campaign-data
 code (`tskc`, `eoe`). They differ only for those two.

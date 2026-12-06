@@ -76,7 +76,7 @@
 	{:else if isReadOnly}
 		<BorderedContainer>
 			<div class="p-8">
-				<HelpParagraph>{m.framework_customize_loaded_forbidden()}</HelpParagraph>
+				<HelpParagraph>{m.framework_customize_imported_forbidden()}</HelpParagraph>
 			</div>
 		</BorderedContainer>
 	{:else}

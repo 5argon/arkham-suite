@@ -146,21 +146,30 @@ Setup: `@inlang/paraglide-js` v2, `project.inlang/`, the Vite plugin compiles
 `messages/**` → `src/lib/paraglide/` (gitignored, regenerated on dev/build; `yarn paraglide-compile`
 to force). Locale: `en`.
 
-**Message namespaces mirror the same nav tree** — `messages/profile/{shared, framework, home,
-campaigns, campaigns/campaign, campaigns/campaign/<family>, cards, cards/class, investigators,
-investigators/class}/{lang}.json` — each declared in `project.inlang/settings.json` `pathPattern`.
+**Message files follow where the words appear**, each declared in `project.inlang/settings.json`
+`pathPattern`, one key prefix per file:
 
-- **Key naming:** path-mirrored, greppable prefix + component + thing, e.g. `home_calendar_undated`,
-  `campaign_tsk_routes_recent`, `campaign_eote_member_killed`, `framework_label_tsk_routes`.
-  Keys are globally unique; repeating English across components is fine and preferred over sharing.
+- App pages: `front` (the front page, `front_`), `archive`, `decks`, `players`, `database`,
+  `settings` (also the Compile Settings options), `profiles` (View and Compile Profile), `viewer`,
+  `guides`, `about`, `menu`, and `common` (`common_`: words any page uses, such as the list filter
+  and sort controls and the error page).
+- `shared` (`shared_`): game words the whole site uses — difficulty, plurals, resolutions, class
+  names — exactly the output of the cross-cutting helper _functions_: `difficulty.ts`
+  (`difficultyLabel`/`difficultyAbbr`), `plural.ts` (`times`), `resolutions.ts`
+  (`resolutionLabel`/`resolutionShort`). Call those helpers rather than re-authoring these strings.
+- The profile mirrors its nav tree: `messages/profile/{framework, home, campaigns,
+campaigns/campaign, campaigns/campaign/<family>, cards, cards/<page>, investigators,
+investigators/class, standalones, standalones/standalone/<id>}` — each page's own text beside it.
+- `profile/widgets` (`widget_`): every widget's title, the `label` of its catalogue entry.
+
+- **Key naming:** the file's prefix + component + thing, e.g. `home_calendar_undated`,
+  `campaign_tsk_routes_recent`, `campaign_eote_member_killed`, `widget_tsk_routes`.
+  Keys are globally unique: two files must never define the same key, or one silently wins.
+  Repeating English across components is fine and preferred over sharing.
 - **Usage:** `import * as m from '$lib/paraglide/messages.js'` then `m.key()` / `m.key({ count, tier })`.
 - **Plurals / enums** use inlang **variants** (one phrase = one message), e.g.
   `m.campaign_eote_member_killed({ count })` with a `countPlural` selector, or `shared_difficulty`
-  selecting on `tier`. See `messages/profile/shared/en.json` for the canonical patterns.
-- **`shared` is the only cross-cutting namespace** — exactly the output of the cross-cutting helper
-  _functions_: `difficulty.ts` (`difficultyLabel`/`difficultyAbbr`), `plural.ts` (`times`),
-  `resolutions.ts` (`resolutionLabel`/`resolutionShort`), and class names. Call those helpers rather
-  than re-authoring difficulty/plural/resolution/class strings.
+  selecting on `tier`. See `messages/shared/en.json` for the canonical patterns.
 - **Package-sourced strings are NOT localized here** (marked `// i18n: package-sourced` at call
   sites): anything resolved at render time from `@5argon/arkham-campaign-data`
   (`getCampaignLog(...).en.*`: scenario/resolution/ending/achievement/choice/collection names &

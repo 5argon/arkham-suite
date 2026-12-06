@@ -288,7 +288,7 @@
 	{#if removeTarget && databaseStore.doc}
 		{@const freeDecks = freeDecksOf(databaseStore.doc, removeTarget.uid).length}
 		{#if freeDecks}
-			<p class="mt-2">{m.players_remove_free_decks({ count: freeDecks })}</p>
+			<p class="mt-2">{m.players_remove_detached_decks({ count: freeDecks })}</p>
 		{/if}
 	{/if}
 </ConfirmModal>

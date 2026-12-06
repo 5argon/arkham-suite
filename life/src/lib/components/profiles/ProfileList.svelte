@@ -19,7 +19,7 @@
 {#snippet profileRow(uid: string)}
 	{@const [subject, ...subProfiles] = databaseStore.profileSubjects(uid)}
 	{#if subject}
-		<SubjectRow {subject} {subProfiles} uidHint={m.framework_page_uid_hint()}>
+		<SubjectRow {subject} {subProfiles} uidHint={m.profiles_uid_hint()}>
 			{#snippet actions()}{@render buttons(uid)}{/snippet}
 		</SubjectRow>
 	{/if}
@@ -27,13 +27,13 @@
 
 {#snippet buttons(uid: string)}{@render actions(uid)}{/snippet}
 
-<SectionSeparator title={m.framework_page_you()} />
+<SectionSeparator title={m.profiles_you()} />
 <div class="mb-2">
 	{@render profileRow(doc.owner.uid)}
 </div>
 
 {#if doc.players.length}
-	<SectionSeparator title={m.framework_page_other_players()} />
+	<SectionSeparator title={m.profiles_other_players()} />
 	<div class="mb-2 flex flex-col gap-2">
 		<StarredPlayerList players={otherPlayers(doc)}>
 			{#snippet row(p: LocalPlayer)}{@render profileRow(p.uid)}{/snippet}
@@ -42,7 +42,7 @@
 {/if}
 
 {#if doc.playGroups.length}
-	<SectionSeparator title={m.framework_page_play_groups()} />
+	<SectionSeparator title={m.profiles_play_groups()} />
 	<div class="mb-2 flex flex-col gap-2">
 		{#each doc.playGroups as g (g.uid)}
 			{@render profileRow(g.uid)}

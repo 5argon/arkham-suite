@@ -16,11 +16,11 @@
 	{#each tiers as t (t.tier)}
 		<li>
 			<span class="text-secondary-600 dark:text-secondary-400 font-semibold"
-				>{m.rewards_tier({ difficulty: difficultyLabel(t.tier), plays: t.plays })}</span
+				>{m.shared_rewards_tier({ difficulty: difficultyLabel(t.tier), plays: t.plays })}</span
 			>
 			{#if dates.shown && t.firstDate != null}
 				<span class="text-primary-500">
-					· {m.rewards_tier_first({ date: dates.text(t.firstDate) })}</span
+					· {m.shared_rewards_tier_first({ date: dates.text(t.firstDate) })}</span
 				>
 			{/if}
 		</li>

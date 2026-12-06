@@ -38,11 +38,11 @@ buttons to view it and to edit where it lives.
 						<span class="min-w-0 truncate">{m.decks_page_source_standalone()} · {record.title}</span
 						>
 					{:else}
-						<span>{m.decks_page_source_free()}</span>
+						<span>{m.decks_page_source_detached()}</span>
 					{/if}
 					{#if record?.draft}
 						<Chip class="bg-yellow-200 text-yellow-900 dark:bg-yellow-700 dark:text-yellow-100">
-							{m.archive_draft_badge()}
+							{m.common_draft_badge()}
 						</Chip>
 					{/if}
 				</p>

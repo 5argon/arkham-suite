@@ -7,19 +7,19 @@ export default campaignWidgets(
 		{
 			id: 'ptcDoubtConviction',
 			slug: 'doubt-conviction',
-			label: m.framework_label_ptc_doubt_conviction
+			label: m.widget_ptc_doubt_conviction
 		},
-		{ id: 'ptcVips', slug: 'vips', label: m.framework_label_ptc_vips },
+		{ id: 'ptcVips', slug: 'vips', label: m.widget_ptc_vips },
 		{
 			id: 'ptcStranger',
 			slug: 'the-stranger',
-			label: m.framework_label_ptc_stranger,
+			label: m.widget_ptc_stranger,
 			nonLog: 'partial'
 		},
 		{
 			id: 'ptcChaosTokens',
 			slug: 'chaos-tokens',
-			label: m.framework_label_ptc_chaos_tokens,
+			label: m.widget_ptc_chaos_tokens,
 			nonLog: 'full'
 		},
 		{ id: 'ptcCurtainCall', slug: 'curtain-call', scenario: 'curtain_call', nonLog: 'partial' },
@@ -39,7 +39,7 @@ export default campaignWidgets(
 		{
 			id: 'ptcLostSoul',
 			slug: 'lost-soul',
-			label: m.framework_label_ptc_lost_soul,
+			label: m.widget_ptc_lost_soul,
 			nonLog: 'partial'
 		},
 		{

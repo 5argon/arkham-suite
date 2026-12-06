@@ -90,7 +90,7 @@
 {/snippet}
 
 {#if withPlays.length}
-	<CappedList items={withPlays} limit={8} modalTitle={m.framework_label_win_loss()} list={rowsOf} />
+	<CappedList items={withPlays} limit={8} modalTitle={m.widget_win_loss()} list={rowsOf} />
 {/if}
 
 <HoverTip {tip} />

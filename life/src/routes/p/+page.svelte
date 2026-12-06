@@ -36,23 +36,19 @@ to someone's hosted profile: it downloads afresh and moves to that profile's pag
 	</MarginFull>
 {:else}
 	<ProfilesPage
-		title={m.framework_page_view_title()}
-		description={m.framework_page_view_description()}
+		title={m.profiles_view_title()}
+		description={m.profiles_view_description()}
 		guide="/guides/profiles/view"
 	>
 		{#snippet children(doc)}
 			<div class="mb-6 flex flex-wrap justify-center gap-3">
-				<Button
-					label={m.framework_page_compile_title()}
-					icon={FaIconType.Export}
-					onClick="/p/compile"
-				/>
+				<Button label={m.profiles_compile_title()} icon={FaIconType.Export} onClick="/p/compile" />
 				<Button label={m.viewer_page_title()} icon={FaIconType.Import} onClick="/p/view" />
 			</div>
 			<ProfileList {doc}>
 				{#snippet actions(uid)}
 					<Button
-						label={m.framework_page_view()}
+						label={m.profiles_view()}
 						icon={FaIconType.ExternalLink}
 						onClick={`/p/private/${uid}`}
 					/>

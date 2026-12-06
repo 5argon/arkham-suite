@@ -7,7 +7,7 @@
 
 	const back = $derived(
 		databaseStore.hasDatabase
-			? { label: m.framework_page_view_title(), href: '/p' }
+			? { label: m.profiles_view_title(), href: '/p' }
 			: { label: m.common_home(), href: '/' }
 	);
 </script>

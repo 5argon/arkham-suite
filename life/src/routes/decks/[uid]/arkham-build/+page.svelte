@@ -10,14 +10,14 @@
 </script>
 
 <svelte:head>
-	<title>{m.decks_ab_page_title()}</title>
+	<title>{m.decks_arkham_build_page_title()}</title>
 </svelte:head>
 
 <MarginFull>
 	<div class="mb-4">
 		<BackButton label={m.decks_page_title()} onClick={`/decks/${uid}`} />
 	</div>
-	<PageLead title={m.decks_ab_title()} description={m.decks_ab_description()} />
+	<PageLead title={m.decks_arkham_build_title()} description={m.decks_arkham_build_description()} />
 
 	<DatabaseGate>
 		{#snippet children(doc)}

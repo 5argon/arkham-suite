@@ -1,11 +1,9 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-
 	"campaign_tde_mode_interconnected": "Interconnected (8-part)",
 	"campaign_tde_mode_half": "Half campaign (4-part)",
 	"campaign_tde_mode_unspecified": "Unspecified",
 	"campaign_tde_mode_empty": "Record a Dream-Eaters play to see how you played it.",
-
 	"campaign_tde_cat_with_dream_quest": "At your side · Dream-Quest",
 	"campaign_tde_cat_with_web_of_dreams": "At your side · Web of Dreams",
 	"campaign_tde_cat_abandoned": "Abandoned you",
@@ -16,11 +14,9 @@
 	"campaign_tde_cat_unresolved": "Fate unresolved",
 	"campaign_tde_cat_trail_heading": "The cat's messages",
 	"campaign_tde_cat_empty": "Play through the Black Cat interludes to follow the companion.",
-
 	"campaign_tde_key_obtained": "Obtained",
 	"campaign_tde_key_passed": "Passed to the Dream-Quest",
 	"campaign_tde_key_empty": "The Silver Key has not turned up yet.",
-
 	"campaign_tde_randolph_saved": "Saved you (Gates)",
 	"campaign_tde_randolph_eluded": "Eluded capture",
 	"campaign_tde_randolph_captured": "Was captured",
@@ -33,7 +29,6 @@
 	"campaign_tde_randolph_empty": "Randolph Carter's fate is not yet recorded.",
 	"campaign_tde_randolph_quest": "The Dream-Quest",
 	"campaign_tde_randolph_web": "The Web of Dreams",
-
 	"campaign_tde_matrix_row_invasion": "Invasion began",
 	"campaign_tde_matrix_row_awoke": "Awoke",
 	"campaign_tde_matrix_row_stayed": "Stayed forever",
@@ -49,7 +44,6 @@
 	"campaign_tde_matrix_awaiting": "Awaiting the other campaign's outcome",
 	"campaign_tde_matrix_cats": "Killed by cats",
 	"campaign_tde_matrix_empty": "Finish both finales of an interconnected campaign to reach an epilogue.",
-
 	"campaign_tde_link_interconnected_label": "Played as an interconnected eight-part campaign",
 	"campaign_tde_link_interconnected_help": "Tick this if you played The Dream-Quest and The Web of Dreams interwoven, then record the other campaign's results below.",
 	"campaign_tde_link_heading": "Linked Campaign Log — from {campaign}",

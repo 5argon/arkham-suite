@@ -77,7 +77,7 @@ is chosen on the page, not here. Selections stay drafts until Apply.
 		{#if investigatorCards.length}
 			<section>
 				<CardFormMultiple
-					label={m.archive_filter_investigators()}
+					label={m.common_filter_investigators()}
 					cards={investigatorCards}
 					selectedEntries={entries('inv')}
 					onEntriesChange={(picked) => setEntries('inv', picked)}
@@ -159,8 +159,8 @@ is chosen on the page, not here. Selections stay drafts until Apply.
 
 	{#snippet footer()}
 		<div class="flex justify-between gap-2">
-			<Button label={m.archive_filter_clear()} icon={FaIconType.Clear} onClick={onClear} />
-			<Button label={m.archive_filter_apply()} highlighted onClick={onApply} />
+			<Button label={m.common_filter_clear()} icon={FaIconType.Clear} onClick={onClear} />
+			<Button label={m.common_filter_apply()} highlighted onClick={onApply} />
 		</div>
 	{/snippet}
 </Modal>

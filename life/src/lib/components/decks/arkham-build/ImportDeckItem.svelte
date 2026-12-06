@@ -103,8 +103,8 @@ ticked, the player it goes to.
 					>
 						<Checkbox
 							label={row.standing.kind === 'free'
-								? m.decks_ab_tick_update()
-								: m.decks_ab_tick_add()}
+								? m.decks_arkham_build_tick_update()
+								: m.decks_arkham_build_tick_add()}
 							checked={ticked}
 							onChange={onToggle}
 							small
@@ -112,7 +112,7 @@ ticked, the player it goes to.
 						{#if ticked && row.standing.kind === 'new' && playerOptions.length}
 							<div class="w-44">
 								<Dropdown
-									label={m.decks_ab_col_player()}
+									label={m.decks_arkham_build_col_player()}
 									hideLabel
 									value={owner}
 									options={playerOptions}

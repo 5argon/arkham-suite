@@ -21,7 +21,7 @@
 			dateStyle: 'medium',
 			timeStyle: 'short'
 		});
-		return m.home_overview_saved_at({ time, ago: saveStatus.lastSavedAgo ?? '' });
+		return m.front_overview_saved_at({ time, ago: saveStatus.lastSavedAgo ?? '' });
 	});
 
 	const dates = $derived.by(() => {
@@ -32,33 +32,33 @@
 	});
 
 	const facts = $derived([
-		{ label: m.home_overview_size(), value: file ? fileSize(file.bytes) : '—' },
-		{ label: m.home_overview_last_saved(), value: lastSaved },
-		{ label: m.home_overview_unsaved(), value: String(saveStatus.changes) },
-		{ label: m.home_overview_dates(), value: dates }
+		{ label: m.front_overview_size(), value: file ? fileSize(file.bytes) : '—' },
+		{ label: m.front_overview_last_saved(), value: lastSaved },
+		{ label: m.front_overview_unsaved(), value: String(saveStatus.changes) },
+		{ label: m.front_overview_dates(), value: dates }
 	]);
 
 	const stats = $derived.by(() => {
 		const out: Stat[] = [
-			{ label: m.home_overview_campaigns(), value: overview.campaigns },
-			{ label: m.home_overview_standalones(), value: overview.standalones },
-			{ label: m.home_overview_decks(), value: overview.decks },
-			{ label: m.home_overview_players(), value: overview.players }
+			{ label: m.front_overview_campaigns(), value: overview.campaigns },
+			{ label: m.front_overview_standalones(), value: overview.standalones },
+			{ label: m.front_overview_decks(), value: overview.decks },
+			{ label: m.front_overview_players(), value: overview.players }
 		];
-		out.push({ label: m.home_overview_play_groups(), value: overview.playGroups });
+		out.push({ label: m.front_overview_play_groups(), value: overview.playGroups });
 		if (overview.bookmarks)
-			out.push({ label: m.home_overview_bookmarks(), value: overview.bookmarks });
+			out.push({ label: m.front_overview_bookmarks(), value: overview.bookmarks });
 		return out;
 	});
 </script>
 
 <BorderedContainer>
 	<div class="p-1 sm:p-2">
-		<p class="text-primary-500 dark:text-primary-400 text-xs">{m.home_overview_open()}</p>
+		<p class="text-primary-500 dark:text-primary-400 text-xs">{m.front_overview_open()}</p>
 		<h1
 			class="text-secondary-900 dark:text-secondary-100 mb-3 text-base leading-tight font-bold wrap-anywhere sm:text-lg"
 		>
-			{file?.name ?? m.home_overview_unnamed({ name: doc.owner.name })}
+			{file?.name ?? m.front_overview_unnamed({ name: doc.owner.name })}
 		</h1>
 
 		<dl class="mb-5 flex flex-wrap gap-x-10 gap-y-2">

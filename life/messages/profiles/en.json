@@ -1,0 +1,14 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"profiles_view_title": "View Profile",
+	"profiles_view_description": "See the profile of any player or play group in this database.",
+	"profiles_view": "View",
+	"profiles_compile_title": "Compile Profile",
+	"profiles_compile_description": "Export the profile of any player or play group in this database as a file.",
+	"profiles_no_database_create_profile": "No campaign database in this browser yet — create one to start a profile.",
+	"profiles_uid_hint": "This UID appears in the profile's shareable URL.",
+	"profiles_you": "You",
+	"profiles_other_players": "Other Players",
+	"profiles_play_groups": "Play Groups",
+	"profiles_compile_button": "Compile .ahlifepro"
+}

@@ -7,23 +7,23 @@ export default campaignWidgets(
 		{
 			id: 'tfaVengeance',
 			slug: 'yigs-fury',
-			label: m.framework_label_tfa_vengeance,
+			label: m.widget_tfa_vengeance,
 			fullWidth: true
 		},
 		{
 			id: 'tfaSupplies',
 			slug: 'provisions',
-			label: m.framework_label_tfa_supplies,
+			label: m.widget_tfa_supplies,
 			fullWidth: true
 		},
-		{ id: 'tfaCompanions', slug: 'ichtaca-alejandro', label: m.framework_label_tfa_companions },
+		{ id: 'tfaCompanions', slug: 'ichtaca-alejandro', label: m.widget_tfa_companions },
 		{
 			id: 'tfaHarbinger',
 			slug: 'the-harbinger-of-valusia',
-			label: m.framework_label_tfa_harbinger,
+			label: m.widget_tfa_harbinger,
 			nonLog: 'partial'
 		},
-		{ id: 'tfaPoison', slug: 'venom-of-yig', label: m.framework_label_tfa_poison, nonLog: 'full' },
+		{ id: 'tfaPoison', slug: 'venom-of-yig', label: m.widget_tfa_poison, nonLog: 'full' },
 		{ id: 'tfaWilds', slug: 'the-untamed-wilds', scenario: 'the_untamed_wilds', nonLog: 'partial' },
 		{ id: 'tfaEztli', slug: 'the-doom-of-eztli', scenario: 'the_doom_of_eztli', nonLog: 'partial' },
 		{
@@ -37,7 +37,7 @@ export default campaignWidgets(
 		{
 			id: 'tfaHote',
 			slug: 'heart-of-the-elders',
-			label: m.framework_label_tfa_hote,
+			label: m.widget_tfa_hote,
 			scenario: 'heart_of_the_elders_part_1',
 			nonLog: 'partial'
 		},

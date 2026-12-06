@@ -49,20 +49,20 @@ worth a second look, with a way to show them in the list.
 			.sort((a, b) => rosterTier(doc, a.uid) - rosterTier(doc, b.uid))
 	);
 	const columns = [
-		{ label: m.decks_ab_col_player() },
-		{ label: m.decks_ab_confirm_col_now(), align: 'right' as const },
-		{ label: m.decks_ab_confirm_col_added(), align: 'right' as const },
-		{ label: m.decks_ab_confirm_col_updated(), align: 'right' as const },
-		{ label: m.decks_ab_confirm_col_after(), align: 'right' as const }
+		{ label: m.decks_arkham_build_col_player() },
+		{ label: m.decks_arkham_build_confirm_col_now(), align: 'right' as const },
+		{ label: m.decks_arkham_build_confirm_col_added(), align: 'right' as const },
+		{ label: m.decks_arkham_build_confirm_col_updated(), align: 'right' as const },
+		{ label: m.decks_arkham_build_confirm_col_after(), align: 'right' as const }
 	];
 	const count = $derived(plan.add.length + plan.update.length);
 </script>
 
-<Modal {isOpen} onClose={onCancel} title={m.decks_ab_confirm_title()} maxWidth="md">
+<Modal {isOpen} onClose={onCancel} title={m.decks_arkham_build_confirm_title()} maxWidth="md">
 	<div class="flex flex-col gap-4 py-2 text-sm text-black dark:text-white">
 		<section>
 			<h3 class="text-primary-800 dark:text-primary-200 mb-1 font-semibold">
-				{m.decks_ab_confirm_players()}
+				{m.decks_arkham_build_confirm_players()}
 			</h3>
 			<WidgetTable {columns} rows={changes} key={(c) => c.uid}>
 				{#snippet row(c)}
@@ -79,12 +79,12 @@ worth a second look, with a way to show them in the list.
 		{#if plan.add.length}
 			<section>
 				<RadioButtons
-					label={m.decks_ab_date()}
+					label={m.decks_arkham_build_date()}
 					selectedValue={date}
 					onChange={(v) => onDate(v as ImportDate)}
 					choices={[
-						{ value: 'updated', label: m.decks_ab_date_updated() },
-						{ value: 'today', label: m.decks_ab_date_today() }
+						{ value: 'updated', label: m.decks_arkham_build_date_updated() },
+						{ value: 'today', label: m.decks_arkham_build_date_today() }
 					]}
 				/>
 			</section>
@@ -93,9 +93,9 @@ worth a second look, with a way to show them in the list.
 			<ul class="text-primary-700 dark:text-primary-300 flex flex-col gap-2">
 				{#if single}
 					<li class="flex flex-wrap items-center justify-between gap-2">
-						<span>{m.decks_ab_confirm_single({ count: single })}</span>
+						<span>{m.decks_arkham_build_confirm_single({ count: single })}</span>
 						<Button
-							label={m.decks_ab_show_them()}
+							label={m.decks_arkham_build_show_them()}
 							icon={FaIconType.Magnify}
 							onClick={onShowSingle}
 						/>
@@ -103,9 +103,9 @@ worth a second look, with a way to show them in the list.
 				{/if}
 				{#if problems}
 					<li class="flex flex-wrap items-center justify-between gap-2">
-						<span>{m.decks_ab_confirm_problem({ count: problems })}</span>
+						<span>{m.decks_arkham_build_confirm_problem({ count: problems })}</span>
 						<Button
-							label={m.decks_ab_show_them()}
+							label={m.decks_arkham_build_show_them()}
 							icon={FaIconType.Magnify}
 							onClick={onShowProblems}
 						/>
@@ -118,7 +118,7 @@ worth a second look, with a way to show them in the list.
 		<div class="flex justify-end gap-2">
 			<Button label={m.common_cancel()} onClick={onCancel} />
 			<Button
-				label={m.decks_ab_confirm_button({ count })}
+				label={m.decks_arkham_build_confirm_button({ count })}
 				icon={FaIconType.Import}
 				highlighted
 				onClick={onConfirm}

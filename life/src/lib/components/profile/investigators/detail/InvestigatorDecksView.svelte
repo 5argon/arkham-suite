@@ -28,7 +28,7 @@
 	<CappedList
 		items={listing.listed}
 		limit={LATEST}
-		modalTitle={m.framework_label_investigator_decks()}
+		modalTitle={m.widget_investigator_decks()}
 		modalWidth="lg"
 	>
 		{#snippet list(decks)}

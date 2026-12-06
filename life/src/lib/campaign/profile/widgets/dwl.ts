@@ -13,7 +13,7 @@ export default campaignWidgets(
 		{
 			id: 'dwlMissingPersons',
 			slug: 'the-missing-persons',
-			label: m.framework_label_dwl_missing_persons
+			label: m.widget_dwl_missing_persons
 		},
 		{
 			id: 'dwlMiskatonic',

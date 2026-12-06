@@ -68,7 +68,7 @@
 >
 	<div class="space-y-5">
 		{@render choice(profiles[0])}
-		{@render section(m.framework_page_play_groups(), groups)}
+		{@render section(m.profiles_play_groups(), groups)}
 		{@render section(m.players_sub_profiles_players(), players)}
 	</div>
 </Modal>

@@ -8,12 +8,12 @@ export default campaignWidgets(
 		{
 			id: 'tdcGlyphWall',
 			slug: 'alien-glyph-wall',
-			label: m.framework_label_tdc_glyph_wall,
+			label: m.widget_tdc_glyph_wall,
 			fullWidth: true
 		},
-		{ id: 'tdcFold', slug: 'the-fold', label: m.framework_label_tdc_fold },
-		{ id: 'tdcArtifacts', slug: 'eldritch-artifacts', label: m.framework_label_tdc_artifacts },
-		{ id: 'tdcTasks', slug: 'side-tasks', label: m.framework_label_tdc_tasks, nonLog: 'partial' },
+		{ id: 'tdcFold', slug: 'the-fold', label: m.widget_tdc_fold },
+		{ id: 'tdcArtifacts', slug: 'eldritch-artifacts', label: m.widget_tdc_artifacts },
+		{ id: 'tdcTasks', slug: 'side-tasks', label: m.widget_tdc_tasks, nonLog: 'partial' },
 		{ id: 'tdcOneLastJob', slug: 'one-last-job', scenario: 'one_last_job' },
 		{ id: 'tdcWesternWall', slug: 'the-western-wall', scenario: 'the_western_wall' },
 		{ id: 'tdcDrownedQuarter', slug: 'the-drowned-quarter', scenario: 'the_drowned_quarter' },

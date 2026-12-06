@@ -4,22 +4,22 @@ import { campaignWidgets, full, split } from '../widget-def';
 export default campaignWidgets(
 	'fhv',
 	[
-		{ id: 'fhvVale', slug: 'the-vale', label: m.framework_label_fhv_vale, fullWidth: true },
+		{ id: 'fhvVale', slug: 'the-vale', label: m.widget_fhv_vale, fullWidth: true },
 		{
 			id: 'fhvSchedule',
 			slug: 'day-night-schedule',
-			label: m.framework_label_fhv_schedule,
+			label: m.widget_fhv_schedule,
 			fullWidth: true,
 			nonLog: 'partial'
 		},
-		{ id: 'fhvRachel', slug: 'mother-rachel', label: m.framework_label_fhv_rachel },
-		{ id: 'fhvLeah', slug: 'leah-atwood', label: m.framework_label_fhv_leah },
-		{ id: 'fhvSimeon', slug: 'simeon-atwood', label: m.framework_label_fhv_simeon },
-		{ id: 'fhvWilliam', slug: 'william-hemlock', label: m.framework_label_fhv_william },
-		{ id: 'fhvRiver', slug: 'river-hawthorne', label: m.framework_label_fhv_river },
-		{ id: 'fhvGideon', slug: 'gideon-mizrah', label: m.framework_label_fhv_gideon },
-		{ id: 'fhvJudith', slug: 'judith-park', label: m.framework_label_fhv_judith },
-		{ id: 'fhvTheo', slug: 'theo-peters', label: m.framework_label_fhv_theo },
+		{ id: 'fhvRachel', slug: 'mother-rachel', label: m.widget_fhv_rachel },
+		{ id: 'fhvLeah', slug: 'leah-atwood', label: m.widget_fhv_leah },
+		{ id: 'fhvSimeon', slug: 'simeon-atwood', label: m.widget_fhv_simeon },
+		{ id: 'fhvWilliam', slug: 'william-hemlock', label: m.widget_fhv_william },
+		{ id: 'fhvRiver', slug: 'river-hawthorne', label: m.widget_fhv_river },
+		{ id: 'fhvGideon', slug: 'gideon-mizrah', label: m.widget_fhv_gideon },
+		{ id: 'fhvJudith', slug: 'judith-park', label: m.widget_fhv_judith },
+		{ id: 'fhvTheo', slug: 'theo-peters', label: m.widget_fhv_theo },
 		{
 			id: 'fhvScWrittenInRock',
 			slug: 'written-in-rock',
@@ -54,7 +54,7 @@ export default campaignWidgets(
 		{
 			id: 'fhvDance',
 			slug: 'the-second-evening',
-			label: m.framework_label_fhv_dance,
+			label: m.widget_fhv_dance,
 			fullWidth: true
 		},
 		{
@@ -67,7 +67,7 @@ export default campaignWidgets(
 		{
 			id: 'fhvFinalEvening',
 			slug: 'the-final-evening',
-			label: m.framework_label_fhv_final_evening,
+			label: m.widget_fhv_final_evening,
 			fullWidth: true
 		},
 		{
@@ -76,7 +76,7 @@ export default campaignWidgets(
 			scenario: 'fate_of_the_vale',
 			fullWidth: true
 		},
-		{ id: 'fhvCurse', slug: 'the-hemlock-curse', label: m.framework_label_fhv_curse }
+		{ id: 'fhvCurse', slug: 'the-hemlock-curse', label: m.widget_fhv_curse }
 	],
 	() => [
 		split('overview', 'fhvCurse'),

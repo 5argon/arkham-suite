@@ -103,7 +103,7 @@
 {/snippet}
 
 {#if sorted.length}
-	<CappedList items={sorted} modalTitle={m.framework_label_calendar()} list={timeline} />
+	<CappedList items={sorted} modalTitle={m.widget_calendar()} list={timeline} />
 {:else}
 	<WidgetEmpty>{m.home_calendar_empty()}</WidgetEmpty>
 {/if}

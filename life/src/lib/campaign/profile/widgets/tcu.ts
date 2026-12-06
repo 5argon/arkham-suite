@@ -4,15 +4,15 @@ import { campaignWidgets, full, split } from '../widget-def';
 export default campaignWidgets(
 	'tcu',
 	[
-		{ id: 'tcuAllegiance', slug: 'lodge-vs-coven', label: m.framework_label_tcu_allegiance },
+		{ id: 'tcuAllegiance', slug: 'lodge-vs-coven', label: m.widget_tcu_allegiance },
 		{
 			id: 'tcuMissingPersons',
 			slug: 'the-missing-persons',
-			label: m.framework_label_tcu_missing_persons,
+			label: m.widget_tcu_missing_persons,
 			scenario: 'disappearance_at_the_twilight_estate',
 			fullWidth: true
 		},
-		{ id: 'tcuMementos', slug: 'mementos', label: m.framework_label_tcu_mementos, fullWidth: true },
+		{ id: 'tcuMementos', slug: 'mementos', label: m.widget_tcu_mementos, fullWidth: true },
 		{ id: 'tcuWitchingHour', slug: 'the-witching-hour', scenario: 'the_witching_hour' },
 		{ id: 'tcuDoorstep', slug: 'at-deaths-doorstep', scenario: 'at_deaths_doorstep' },
 		{ id: 'tcuSecretName', slug: 'the-secret-name', scenario: 'the_secret_name' },

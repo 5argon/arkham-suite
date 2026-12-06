@@ -70,11 +70,11 @@
 		<SubjectRow
 			subject={opened.subject}
 			subProfiles={(opened.subProfiles ?? []).map((s) => s.subject)}
-			uidHint={m.framework_page_uid_hint()}
+			uidHint={m.profiles_uid_hint()}
 		>
 			{#snippet actions()}
 				<Button
-					label={m.framework_page_view()}
+					label={m.profiles_view()}
 					icon={FaIconType.ExternalLink}
 					highlighted
 					onClick={`/p/external/${opened.subject.uid}`}
@@ -96,13 +96,13 @@
 	{:else}
 		<div class="mb-6 flex flex-col gap-2">
 			{#each bookmarks as bookmark (`${bookmark.service}/${bookmark.id}`)}
-				<SubjectRow subject={bookmark.subject} uidHint={m.framework_page_uid_hint()}>
+				<SubjectRow subject={bookmark.subject} uidHint={m.profiles_uid_hint()}>
 					{#snippet note()}
 						<span class="text-primary-400 text-xs">{SERVICE_NAME[bookmark.service]}</span>
 					{/snippet}
 					{#snippet actions()}
 						<Button
-							label={m.framework_page_view()}
+							label={m.profiles_view()}
 							icon={FaIconType.ExternalLink}
 							onClick={`/p/${bookmark.service}/${bookmark.id}`}
 						/>

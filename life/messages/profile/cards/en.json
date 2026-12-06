@@ -145,11 +145,11 @@
 	"cards_cost": "Cost {cost}",
 	"cards_cost_range": "Cost {from}–{to}",
 	"cards_cost_over": "Cost {cost}+",
-	"decks_no_lists": "No decklists recorded yet.",
 	"cards_keywords_level": "L{level}",
 	"cards_none_owned": "No owned player cards of this kind.",
 	"cards_weaknesses_none_owned": "No basic weaknesses owned.",
-	"decks_type": [
+	"cards_decks_no_lists": "No decklists recorded yet.",
+	"cards_decks_type": [
 		{
 			"declarations": ["input type"],
 			"selectors": ["type"],
@@ -161,7 +161,7 @@
 			}
 		}
 	],
-	"decks_icon": [
+	"cards_decks_icon": [
 		{
 			"declarations": ["input icon"],
 			"selectors": ["icon"],
@@ -175,7 +175,7 @@
 			}
 		}
 	],
-	"decks_icons_note": [
+	"cards_decks_icons_note": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],

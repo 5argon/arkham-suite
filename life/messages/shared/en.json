@@ -81,5 +81,7 @@
 	"shared_resolution_none_tail": "No resolution — {tail}",
 	"shared_resolution_short_none": "No",
 	"shared_resolution_short_none_tail": "No·{tail}",
-	"shared_deck_no_campaign": "Detached deck"
+	"shared_deck_no_campaign": "Detached deck",
+	"shared_rewards_tier": "{difficulty} ×{plays}",
+	"shared_rewards_tier_first": "first {date}"
 }

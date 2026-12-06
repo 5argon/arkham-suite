@@ -36,7 +36,7 @@
 
 	<DatabaseGate {children}>
 		{#snippet empty()}
-			<NoDatabaseNotice message={m.framework_page_no_database_create_profile()} />
+			<NoDatabaseNotice message={m.profiles_no_database_create_profile()} />
 		{/snippet}
 	</DatabaseGate>
 </MarginFull>

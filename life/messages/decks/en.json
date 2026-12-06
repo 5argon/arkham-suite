@@ -39,16 +39,6 @@
 			}
 		}
 	],
-	"decks_page_skipped_free": [
-		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "{count} is already here.",
-				"countPlural=other": "{count} are already here."
-			}
-		}
-	],
 	"decks_page_skipped_repeated": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
@@ -89,7 +79,6 @@
 	"decks_page_no_match": "No deck matches.",
 	"decks_page_source_campaign": "Campaign",
 	"decks_page_source_standalone": "Standalone",
-	"decks_page_source_free": "Detached deck",
 	"decks_page_no_decklist": "No decklist",
 	"decks_page_upgrades": [
 		{
@@ -121,18 +110,35 @@
 	"decks_page_unknown_player": "No player with this UID is on your roster.",
 	"decks_replace_import_campaign": "Import Campaign",
 	"decks_page_filter_title": "Filter Decks",
-	"decks_ab_button": "Import from arkham.build",
-	"decks_ab_page_title": "Import from arkham.build – arkham.life",
-	"decks_ab_title": "Import from arkham.build",
-	"decks_ab_description": "Bring in decks from an arkham.build data export as detached decks. Nothing changes until you press Import.",
-	"decks_ab_choose_file": "Choose file",
-	"decks_ab_other_file": "Choose another file",
-	"decks_ab_help": "How to import",
-	"decks_ab_reading": "Reading the file…",
-	"decks_ab_not_export": "This is not an arkham.build data export.",
-	"decks_ab_unreadable_file": "The file could not be read: {error}",
-	"decks_ab_file_summary": "{decks} decks with {versions} versions in {file}.",
-	"decks_ab_file_unreadable": [
+	"decks_page_import_urls": "Import from URLs",
+	"decks_page_kind": "Show",
+	"decks_page_kind_all": "All",
+	"decks_page_kind_archive": "Archive-tied decks",
+	"decks_page_kind_detached": "Detached decks",
+	"decks_page_kind_investigator": "Investigator-only decks",
+	"decks_page_source_detached": "Detached deck",
+	"decks_page_skipped_detached": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} is already here.",
+				"countPlural=other": "{count} are already here."
+			}
+		}
+	],
+	"decks_arkham_build_button": "Import from arkham.build",
+	"decks_arkham_build_page_title": "Import from arkham.build – arkham.life",
+	"decks_arkham_build_title": "Import from arkham.build",
+	"decks_arkham_build_description": "Bring in decks from an arkham.build data export as detached decks. Nothing changes until you press Import.",
+	"decks_arkham_build_choose_file": "Choose file",
+	"decks_arkham_build_other_file": "Choose another file",
+	"decks_arkham_build_help": "How to import",
+	"decks_arkham_build_reading": "Reading the file…",
+	"decks_arkham_build_not_export": "This is not an arkham.build data export.",
+	"decks_arkham_build_unreadable_file": "The file could not be read: {error}",
+	"decks_arkham_build_file_summary": "{decks} decks with {versions} versions in {file}.",
+	"decks_arkham_build_file_unreadable": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
@@ -142,29 +148,29 @@
 			}
 		}
 	],
-	"decks_ab_player": "New decks go to",
-	"decks_ab_date": "Played on",
-	"decks_ab_date_updated": "Last update of the deck",
-	"decks_ab_date_today": "Today",
-	"decks_ab_show_ticked": "Ticked",
-	"decks_ab_show_unticked": "Not ticked",
-	"decks_ab_show_recorded": "Already here",
-	"decks_ab_upgrades_yes": "Upgraded",
-	"decks_ab_upgrades_no": "Not upgraded",
-	"decks_ab_kept": "Kept in",
-	"decks_ab_kept_arkhamdb": "ArkhamDB",
-	"decks_ab_kept_account": "arkham.build account",
-	"decks_ab_kept_browser": "arkham.build in a browser",
-	"decks_ab_search": "Search",
-	"decks_ab_search_placeholder": "Deck, investigator or tag",
-	"decks_ab_sort_updated": "Last update",
-	"decks_ab_tick_shown": "Tick all matching ({count})",
-	"decks_ab_untick_shown": "Untick all matching ({count})",
-	"decks_ab_col_player": "Player",
-	"decks_ab_new": "Not here yet",
-	"decks_ab_in_standalone": "Standalone",
-	"decks_ab_partial": "{recorded} of {total} versions recorded there",
-	"decks_ab_free_extra": [
+	"decks_arkham_build_player": "New decks go to",
+	"decks_arkham_build_date": "Played on",
+	"decks_arkham_build_date_updated": "Last update of the deck",
+	"decks_arkham_build_date_today": "Today",
+	"decks_arkham_build_show_ticked": "Ticked",
+	"decks_arkham_build_show_unticked": "Not ticked",
+	"decks_arkham_build_show_recorded": "Already here",
+	"decks_arkham_build_upgrades_yes": "Upgraded",
+	"decks_arkham_build_upgrades_no": "Not upgraded",
+	"decks_arkham_build_kept": "Kept in",
+	"decks_arkham_build_kept_arkhamdb": "ArkhamDB",
+	"decks_arkham_build_kept_account": "arkham.build account",
+	"decks_arkham_build_kept_browser": "arkham.build in a browser",
+	"decks_arkham_build_search": "Search",
+	"decks_arkham_build_search_placeholder": "Deck, investigator or tag",
+	"decks_arkham_build_sort_updated": "Last update",
+	"decks_arkham_build_tick_shown": "Tick all matching ({count})",
+	"decks_arkham_build_untick_shown": "Untick all matching ({count})",
+	"decks_arkham_build_col_player": "Player",
+	"decks_arkham_build_new": "Not here yet",
+	"decks_arkham_build_in_standalone": "Standalone",
+	"decks_arkham_build_partial": "{recorded} of {total} versions recorded there",
+	"decks_arkham_build_detached_extra": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
@@ -174,25 +180,25 @@
 			}
 		}
 	],
-	"decks_ab_free_same": "Detached deck, already up to date.",
-	"decks_ab_free_missing": "Detached deck. It has versions this file doesn't, so it is left alone.",
-	"decks_ab_unassigned": "No player",
-	"decks_ab_guest": "guest",
-	"decks_ab_problem": "arkham.build: {problem}",
-	"decks_ab_problem_too_few_cards": "too few cards",
-	"decks_ab_problem_too_many_cards": "too many cards",
-	"decks_ab_problem_too_many_copies": "too many copies",
-	"decks_ab_problem_investigator": "investigator rules broken",
-	"decks_ab_problem_other": "not legal",
-	"decks_ab_none_shown": "No deck matches.",
-	"decks_ab_review": "Review import",
-	"decks_ab_confirm_title": "Import these decks?",
-	"decks_ab_confirm_players": "Decks of each player",
-	"decks_ab_confirm_col_now": "Now",
-	"decks_ab_confirm_col_added": "Added",
-	"decks_ab_confirm_col_updated": "Updated",
-	"decks_ab_confirm_col_after": "After",
-	"decks_ab_confirm_single": [
+	"decks_arkham_build_detached_same": "Detached deck, already up to date.",
+	"decks_arkham_build_detached_missing": "Detached deck. It has versions this file doesn't, so it is left alone.",
+	"decks_arkham_build_unassigned": "No player",
+	"decks_arkham_build_guest": "guest",
+	"decks_arkham_build_problem": "arkham.build: {problem}",
+	"decks_arkham_build_problem_too_few_cards": "too few cards",
+	"decks_arkham_build_problem_too_many_cards": "too many cards",
+	"decks_arkham_build_problem_too_many_copies": "too many copies",
+	"decks_arkham_build_problem_investigator": "investigator rules broken",
+	"decks_arkham_build_problem_other": "not legal",
+	"decks_arkham_build_none_shown": "No deck matches.",
+	"decks_arkham_build_review": "Review import",
+	"decks_arkham_build_confirm_title": "Import these decks?",
+	"decks_arkham_build_confirm_players": "Decks of each player",
+	"decks_arkham_build_confirm_col_now": "Now",
+	"decks_arkham_build_confirm_col_added": "Added",
+	"decks_arkham_build_confirm_col_updated": "Updated",
+	"decks_arkham_build_confirm_col_after": "After",
+	"decks_arkham_build_confirm_single": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
@@ -202,7 +208,7 @@
 			}
 		}
 	],
-	"decks_ab_confirm_problem": [
+	"decks_arkham_build_confirm_problem": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
@@ -212,7 +218,7 @@
 			}
 		}
 	],
-	"decks_ab_confirm_button": [
+	"decks_arkham_build_confirm_button": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
@@ -222,8 +228,8 @@
 			}
 		}
 	],
-	"decks_ab_done": "Imported.",
-	"decks_ab_done_added": [
+	"decks_arkham_build_done": "Imported.",
+	"decks_arkham_build_done_added": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
@@ -233,7 +239,7 @@
 			}
 		}
 	],
-	"decks_ab_done_updated": [
+	"decks_arkham_build_done_updated": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
@@ -243,20 +249,20 @@
 			}
 		}
 	],
-	"decks_ab_open_decks": "Open {player}'s decks",
-	"decks_ab_undo": "Undo this import",
-	"decks_ab_undo_help": "Undo works until you leave this page. After that, remove decks one by one on the Decks page.",
-	"decks_ab_undone": "The import was undone.",
-	"decks_ab_filter_status": "In arkham.life",
-	"decks_ab_filter_upgrades": "Upgrades",
-	"decks_ab_tick_add": "Import",
-	"decks_ab_tick_update": "Update",
-	"decks_ab_filter_ticked": "Import",
-	"decks_ab_filter_legal": "On arkham.build",
-	"decks_ab_legal": "Legal",
-	"decks_ab_not_legal": "Not legal",
-	"decks_ab_show_them": "Show them",
-	"decks_ab_bar_add": [
+	"decks_arkham_build_open_decks": "Open {player}'s decks",
+	"decks_arkham_build_undo": "Undo this import",
+	"decks_arkham_build_undo_help": "Undo works until you leave this page. After that, remove decks one by one on the Decks page.",
+	"decks_arkham_build_undone": "The import was undone.",
+	"decks_arkham_build_filter_status": "In arkham.life",
+	"decks_arkham_build_filter_upgrades": "Upgrades",
+	"decks_arkham_build_tick_add": "Import",
+	"decks_arkham_build_tick_update": "Update",
+	"decks_arkham_build_filter_ticked": "Import",
+	"decks_arkham_build_filter_legal": "On arkham.build",
+	"decks_arkham_build_legal": "Legal",
+	"decks_arkham_build_not_legal": "Not legal",
+	"decks_arkham_build_show_them": "Show them",
+	"decks_arkham_build_bar_add": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
@@ -266,7 +272,7 @@
 			}
 		}
 	],
-	"decks_ab_bar_update": [
+	"decks_arkham_build_bar_update": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
@@ -276,16 +282,10 @@
 			}
 		}
 	],
-	"decks_ab_bar_none": "Nothing ticked",
-	"decks_ab_replace_title": "Read another file?",
-	"decks_ab_replace_confirm": "Read it",
-	"decks_ab_leave_title": "Leave without importing?",
-	"decks_ab_leave_confirm": "Leave",
-	"decks_ab_lose_choices": "The ticks and players you chose here will be lost.",
-	"decks_page_import_urls": "Import from URLs",
-	"decks_page_kind": "Show",
-	"decks_page_kind_all": "All",
-	"decks_page_kind_archive": "Archive-tied decks",
-	"decks_page_kind_detached": "Detached decks",
-	"decks_page_kind_investigator": "Investigator-only decks"
+	"decks_arkham_build_bar_none": "Nothing ticked",
+	"decks_arkham_build_replace_title": "Read another file?",
+	"decks_arkham_build_replace_confirm": "Read it",
+	"decks_arkham_build_leave_title": "Leave without importing?",
+	"decks_arkham_build_leave_confirm": "Leave",
+	"decks_arkham_build_lose_choices": "The ticks and players you chose here will be lost."
 }

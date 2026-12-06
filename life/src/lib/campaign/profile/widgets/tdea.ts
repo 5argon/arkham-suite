@@ -4,11 +4,11 @@ import { campaignWidgets, full, split } from '../widget-def';
 export default campaignWidgets(
 	'tdea',
 	[
-		{ id: 'tdeaPlayMode', slug: 'how-you-played-it', label: m.framework_label_tdea_play_mode },
+		{ id: 'tdeaPlayMode', slug: 'how-you-played-it', label: m.widget_tdea_play_mode },
 		{
 			id: 'tdeaEvidence',
 			slug: 'evidence-of-kadath',
-			label: m.framework_label_tdea_evidence,
+			label: m.widget_tdea_evidence,
 			noteDoc: 'widget/tdea/evidence-of-kadath'
 		},
 		{
@@ -27,16 +27,16 @@ export default campaignWidgets(
 		{
 			id: 'tdeaBlackCat',
 			slug: 'the-black-cat',
-			label: m.framework_label_tdea_black_cat,
+			label: m.widget_tdea_black_cat,
 			fullWidth: true,
 			noteDoc: 'widget/tde/black-cat'
 		},
-		{ id: 'tdeaSilverKey', slug: 'the-silver-key', label: m.framework_label_tdea_silver_key },
-		{ id: 'tdeaRandolph', slug: 'randolph-carter', label: m.framework_label_tdea_randolph },
+		{ id: 'tdeaSilverKey', slug: 'the-silver-key', label: m.widget_tdea_silver_key },
+		{ id: 'tdeaRandolph', slug: 'randolph-carter', label: m.widget_tdea_randolph },
 		{
 			id: 'tdeaMatrix',
 			slug: 'the-epilogue',
-			label: m.framework_label_tdea_matrix,
+			label: m.widget_tdea_matrix,
 			fullWidth: true,
 			noteDoc: 'widget/tde/epilogue'
 		}

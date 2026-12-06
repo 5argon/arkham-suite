@@ -30,7 +30,7 @@ and name), player count and the solo style.
 
 {#if draft}
 	<Chip class="bg-yellow-200 text-yellow-900 dark:bg-yellow-700 dark:text-yellow-100">
-		{m.archive_draft_badge()}
+		{m.common_draft_badge()}
 	</Chip>
 {/if}
 <Chip>

@@ -18,7 +18,7 @@
 </script>
 
 {#if recent.length === 0}
-	<WidgetEmpty>{m.profile_campaigns_played_empty()}</WidgetEmpty>
+	<WidgetEmpty>{m.home_campaigns_played_empty()}</WidgetEmpty>
 {:else}
 	<div
 		class="border-primary-200 dark:border-primary-700 divide-primary-200 dark:divide-primary-700 divide-y rounded border"
@@ -72,7 +72,7 @@
 								<span
 									class="bg-primary-200 dark:bg-primary-700 text-primary-700 dark:text-primary-200 ml-1 rounded px-1 py-0.5 text-xs"
 								>
-									{m.profile_campaigns_played_draft_badge()}
+									{m.home_campaigns_played_draft_badge()}
 								</span>
 							{/if}
 						</p>

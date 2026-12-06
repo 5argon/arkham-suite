@@ -64,12 +64,12 @@
 								class="inline-flex items-center gap-1.5 hover:underline"
 							>
 								<CardTypeIcon cardType={CARD_TYPE[col.type]} />
-								{m.framework_link_to({ label: m.decks_type({ type: col.type }) })}
+								{m.framework_link_to({ label: m.cards_decks_type({ type: col.type }) })}
 							</a>
 						{:else}
 							<span class="inline-flex items-center gap-1.5">
 								<CardTypeIcon cardType={CARD_TYPE[col.type]} />
-								{m.decks_type({ type: col.type })}
+								{m.cards_decks_type({ type: col.type })}
 							</span>
 						{/if}
 					</SectionLabel>
@@ -87,5 +87,5 @@
 	</div>
 	<DecksModal {modal} />
 {:else}
-	<WidgetEmpty>{m.decks_no_lists()}</WidgetEmpty>
+	<WidgetEmpty>{m.cards_decks_no_lists()}</WidgetEmpty>
 {/if}

@@ -164,7 +164,7 @@ and page through every deck they played. Search, sort, page and filters live in 
 				? m.decks_page_imported({ count: added.length })
 				: m.decks_page_nothing_imported(),
 			sorted.inCampaign ? m.decks_page_skipped_in_campaign({ count: sorted.inCampaign }) : '',
-			sorted.alreadyFree ? m.decks_page_skipped_free({ count: sorted.alreadyFree }) : '',
+			sorted.alreadyFree ? m.decks_page_skipped_detached({ count: sorted.alreadyFree }) : '',
 			sorted.repeated ? m.decks_page_skipped_repeated({ count: sorted.repeated }) : '',
 			failed.length ? m.decks_page_failed({ count: failed.length }) : ''
 		].filter(Boolean);
@@ -200,7 +200,7 @@ and page through every deck they played. Search, sort, page and filters live in 
 		onClick={() => (importOpen = true)}
 	/>
 	<Button
-		label={m.decks_ab_button()}
+		label={m.decks_arkham_build_button()}
 		icon={FaIconType.Import}
 		onClick={`/decks/${player.uid}/arkham-build`}
 	/>
@@ -228,7 +228,7 @@ and page through every deck they played. Search, sort, page and filters live in 
 <div class="mb-4 flex flex-wrap items-end gap-4">
 	<div class="flex items-end gap-2">
 		<TextInput
-			label={m.archive_filter_name_label()}
+			label={m.common_search_label()}
 			value={nameInput}
 			oninput={handleNameInput}
 			placeholder={m.decks_page_search_placeholder()}
@@ -241,17 +241,17 @@ and page through every deck they played. Search, sort, page and filters live in 
 	</div>
 	<div class="mb-2">
 		<RadioButtons
-			label={m.archive_sort_label()}
+			label={m.common_sort_label()}
 			selectedValue={params.sort}
 			onChange={(v) => navigate({ sort: v })}
 			choices={sortOptions}
 		/>
 	</div>
 	<div class="mb-2 flex items-end gap-2">
-		<Button label={m.archive_filter_button()} onClick={filters.show} />
+		<Button label={m.common_filter_button()} onClick={filters.show} />
 		{#if filters.activeCount > 0}
 			<span class="text-secondary-600 dark:text-secondary-400 text-sm font-semibold">
-				{m.archive_filter_active_count({ count: filters.activeCount })}
+				{m.common_filter_active_count({ count: filters.activeCount })}
 			</span>
 			<Button label={m.common_clear()} icon={FaIconType.Clear} hideLabel onClick={filters.clear} />
 		{/if}

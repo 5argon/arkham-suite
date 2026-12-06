@@ -11,7 +11,7 @@
 	const rows = $derived(
 		commitIcons(totals).map(({ icon, count }) => ({
 			id: icon,
-			label: m.decks_icon({ icon }),
+			label: m.cards_decks_icon({ icon }),
 			value: count,
 			text: count.toFixed(1)
 		}))
@@ -24,7 +24,7 @@
 			<span class="text-primary-600 dark:text-primary-300">{@html safeMarkup(`[${r.id}]`)}</span>
 		{/snippet}
 	</BarList>
-	<WidgetNote>{m.decks_icons_note({ count: totals.lists })}</WidgetNote>
+	<WidgetNote>{m.cards_decks_icons_note({ count: totals.lists })}</WidgetNote>
 {:else}
-	<WidgetEmpty>{m.decks_no_lists()}</WidgetEmpty>
+	<WidgetEmpty>{m.cards_decks_no_lists()}</WidgetEmpty>
 {/if}

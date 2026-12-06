@@ -19,9 +19,7 @@
 </script>
 
 <div>
-	<SectionLabel variant="heading" align="center"
-		>{m.framework_label_standalone_reward()}</SectionLabel
-	>
+	<SectionLabel variant="heading" align="center">{m.widget_standalone_reward()}</SectionLabel>
 	<div class="flex items-center justify-center gap-3 {unlocked ? '' : 'opacity-45'}">
 		<CardThumb {code} size="h-12 w-12" />
 		<div class="min-w-0">

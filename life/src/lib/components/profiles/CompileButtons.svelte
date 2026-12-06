@@ -8,7 +8,7 @@
 </script>
 
 <Button
-	label={m.framework_page_compile_button()}
+	label={m.profiles_compile_button()}
 	icon={FaIconType.Export}
 	onClick={() => databaseStore.exportCompiledProfileFor(uid)}
 />

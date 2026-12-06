@@ -15,21 +15,21 @@ export default campaignWidgets(
 		{
 			id: 'tskKeysObtained',
 			slug: 'scarlet-keys-obtained',
-			label: m.framework_label_tsk_keys_obtained,
+			label: m.widget_tsk_keys_obtained,
 			nonLog: 'full',
 			config: hideWellspring
 		},
 		{
 			id: 'tskKeysBearer',
 			slug: 'scarlet-keys-bearer',
-			label: m.framework_label_tsk_keys_bearer,
+			label: m.widget_tsk_keys_bearer,
 			nonLog: 'full',
 			config: hideWellspring
 		},
 		{
 			id: 'tskRoutes',
 			slug: 'successful-routes',
-			label: m.framework_label_tsk_routes,
+			label: m.widget_tsk_routes,
 			nonLog: 'full',
 			config: [
 				{ kind: 'toggle', key: 'hideAchievements', label: m.framework_hide_achievement_routes }
@@ -133,20 +133,20 @@ export default campaignWidgets(
 		{
 			id: 'tskTrustDeception',
 			slug: 'foundation-trust-cell-deception',
-			label: m.framework_label_tsk_trust_deception,
+			label: m.widget_tsk_trust_deception,
 			noteDoc: 'widget/tsk/foundation-cell'
 		},
 		{
 			id: 'tskTokenBalance',
 			slug: 'trust-vs-deception',
-			label: m.framework_label_tsk_token_balance,
+			label: m.widget_tsk_token_balance,
 			fullWidth: true,
 			noteDoc: 'widget/tsk/token-balance'
 		},
 		{
 			id: 'tskTrial',
 			slug: 'the-trial',
-			label: m.framework_label_tsk_trial,
+			label: m.widget_tsk_trial,
 			fullWidth: true,
 			nonLog: 'partial',
 			noteDoc: 'widget/tsk/the-trial'
@@ -154,25 +154,25 @@ export default campaignWidgets(
 		{
 			id: 'tskErased',
 			slug: 'erased-from-existence',
-			label: m.framework_label_tsk_erased,
+			label: m.widget_tsk_erased,
 			nonLog: 'full'
 		},
 		{
 			id: 'tskBaleEngine',
 			slug: 'the-bale-engine',
-			label: m.framework_label_tsk_bale_engine,
+			label: m.widget_tsk_bale_engine,
 			noteDoc: 'widget/tsk/bale-engine'
 		},
 		{
 			id: 'tskRuinousChime',
 			slug: 'the-ruinous-chime',
-			label: m.framework_label_tsk_ruinous_chime,
+			label: m.widget_tsk_ruinous_chime,
 			noteDoc: 'widget/tsk/ruinous-chime'
 		},
 		{
 			id: 'tskSideQuests',
 			slug: 'side-quests',
-			label: m.framework_label_tsk_side_quests,
+			label: m.widget_tsk_side_quests,
 			noteDoc: 'widget/tsk/side-quests'
 		}
 	],

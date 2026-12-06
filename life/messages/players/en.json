@@ -30,16 +30,6 @@
 	"players_icon_search_placeholder": "Search with a player card's name",
 	"players_preview": "Preview",
 	"players_remove_title": "Remove player",
-	"players_remove_free_decks": [
-		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "Their {count} detached deck is removed with them.",
-				"countPlural=other": "Their {count} detached decks are removed with them."
-			}
-		}
-	],
 	"players_remove_confirm": "Stop managing {name}? Their past campaigns are kept — they simply become a frozen guest there. This can't be undone from here.",
 	"players_group_create": "Create play group",
 	"players_group_create_submit": "Create",
@@ -57,5 +47,15 @@
 	"players_sub_profiles_empty": "No play groups or other players to pick from yet.",
 	"players_icon_label": "Player Icon",
 	"players_icon_randomize": "Randomize",
-	"players_icon_random": "Random icon"
+	"players_icon_random": "Random icon",
+	"players_remove_detached_decks": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Their {count} detached deck is removed with them.",
+				"countPlural=other": "Their {count} detached decks are removed with them."
+			}
+		}
+	]
 }

@@ -75,5 +75,5 @@
 	</div>
 	<DecksModal {modal} />
 {:else}
-	<WidgetEmpty>{m.decks_no_lists()}</WidgetEmpty>
+	<WidgetEmpty>{m.cards_decks_no_lists()}</WidgetEmpty>
 {/if}

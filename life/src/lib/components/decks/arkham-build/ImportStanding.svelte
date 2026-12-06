@@ -21,13 +21,13 @@ standalones (with whose deck it is there), or recorded without a campaign.
 </script>
 
 {#if standing.kind === 'new'}
-	<span class="text-primary-500 dark:text-primary-400">{m.decks_ab_new()}</span>
+	<span class="text-primary-500 dark:text-primary-400">{m.decks_arkham_build_new()}</span>
 {:else if standing.kind === 'recorded'}
 	<ul class="flex flex-col gap-1">
 		{#each standing.places as place (place.recordId + (place.ownerUid ?? ''))}
 			<li class="flex min-w-0 items-start gap-1.5">
 				{#if place.standalone}
-					<Chip>{m.decks_ab_in_standalone()}</Chip>
+					<Chip>{m.decks_arkham_build_in_standalone()}</Chip>
 				{:else}
 					<CampaignBadge campaignCode={place.campaignCode} size="sm" />
 				{/if}
@@ -37,17 +37,17 @@ standalones (with whose deck it is there), or recorded without a campaign.
 					>
 					{#if place.draft}
 						<Chip class="bg-yellow-200 text-yellow-900 dark:bg-yellow-700 dark:text-yellow-100">
-							{m.archive_draft_badge()}
+							{m.common_draft_badge()}
 						</Chip>
 					{/if}
 					<span class="block text-xs">
 						{place.owner
 							? place.owner.isGuest
-								? `${place.owner.name} (${m.decks_ab_guest()})`
+								? `${place.owner.name} (${m.decks_arkham_build_guest()})`
 								: place.owner.name
-							: m.decks_ab_unassigned()}
+							: m.decks_arkham_build_unassigned()}
 						{#if place.versions !== total}
-							· {m.decks_ab_partial({ recorded: place.versions, total })}
+							· {m.decks_arkham_build_partial({ recorded: place.versions, total })}
 						{/if}
 					</span>
 				</span>
@@ -59,11 +59,11 @@ standalones (with whose deck it is there), or recorded without a campaign.
 		<span class="block text-black dark:text-white">{playerName(standing.deck.ownerUid)}</span>
 		<span class="block text-xs">
 			{#if standing.missing > 0}
-				{m.decks_ab_free_missing()}
+				{m.decks_arkham_build_detached_missing()}
 			{:else if standing.extra > 0}
-				{m.decks_ab_free_extra({ count: standing.extra })}
+				{m.decks_arkham_build_detached_extra({ count: standing.extra })}
 			{:else}
-				{m.decks_ab_free_same()}
+				{m.decks_arkham_build_detached_same()}
 			{/if}
 		</span>
 	</span>

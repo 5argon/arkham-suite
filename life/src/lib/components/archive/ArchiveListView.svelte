@@ -121,7 +121,7 @@ paging, all kept in the URL. The page supplies the rows, the row card and its fi
 <div class="mb-4 flex flex-wrap items-end gap-4">
 	<div class="flex items-end gap-2">
 		<TextInput
-			label={m.archive_filter_name_label()}
+			label={m.common_search_label()}
 			value={nameInput}
 			oninput={handleNameInput}
 			placeholder={namePlaceholder}
@@ -135,7 +135,7 @@ paging, all kept in the URL. The page supplies the rows, the row card and its fi
 
 	<div class="mb-2">
 		<RadioButtons
-			label={m.archive_sort_label()}
+			label={m.common_sort_label()}
 			selectedValue={sort}
 			onChange={(v) => navigate({ sort: v })}
 			choices={sortOptions}
@@ -144,10 +144,10 @@ paging, all kept in the URL. The page supplies the rows, the row card and its fi
 
 	{#if onOpenFilters}
 		<div class="mb-2 flex items-end gap-2">
-			<Button label={m.archive_filter_button()} onClick={onOpenFilters} />
+			<Button label={m.common_filter_button()} onClick={onOpenFilters} />
 			{#if activeFilters > 0}
 				<span class="text-secondary-600 dark:text-secondary-400 text-sm font-semibold">
-					{m.archive_filter_active_count({ count: activeFilters })}
+					{m.common_filter_active_count({ count: activeFilters })}
 				</span>
 				<Button
 					label={m.common_clear()}

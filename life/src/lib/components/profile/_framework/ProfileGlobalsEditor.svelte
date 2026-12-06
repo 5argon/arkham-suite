@@ -234,24 +234,24 @@
 <div class="flex flex-col gap-6">
 	{#if tab === 'profile'}
 		<section>
-			<SectionSeparator title={m.framework_globals_shows_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_shows_description()}</p>
+			<SectionSeparator title={m.settings_shows_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_shows_description()}</p>
 			<div class="flex flex-col items-start gap-2">
 				<Checkbox
 					small
-					label={m.framework_globals_shows_campaigns()}
+					label={m.settings_shows_campaigns()}
 					bind:checked={showCampaigns}
 					onChange={changed}
 				/>
 				<Checkbox
 					small
-					label={m.framework_globals_shows_player_cards()}
+					label={m.settings_shows_player_cards()}
 					bind:checked={showPlayerCards}
 					onChange={changed}
 				/>
 				<Checkbox
 					small
-					label={m.framework_globals_shows_counted_decks()}
+					label={m.settings_shows_counted_decks()}
 					bind:checked={showCountedDecks}
 					onChange={changed}
 				/>
@@ -259,42 +259,42 @@
 		</section>
 
 		<section>
-			<SectionSeparator title={m.framework_globals_log_only_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_log_only_description()}</p>
+			<SectionSeparator title={m.settings_log_only_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_log_only_description()}</p>
 			<Checkbox
 				small
-				label={m.framework_globals_log_only_toggle()}
+				label={m.settings_log_only_toggle()}
 				bind:checked={logOnly}
 				onChange={changed}
 			/>
 		</section>
 
 		<section>
-			<SectionSeparator title={m.framework_globals_names_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_names_description()}</p>
+			<SectionSeparator title={m.settings_names_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_names_description()}</p>
 			<div class="flex flex-col items-start gap-2">
 				<Checkbox
 					small
-					label={m.framework_globals_strip_campaign_names()}
+					label={m.settings_strip_campaign_names()}
 					bind:checked={stripCampaignNames}
 					onChange={changed}
 				/>
 				<Checkbox
 					small
-					label={m.framework_globals_strip_deck_names()}
+					label={m.settings_strip_deck_names()}
 					bind:checked={stripDeckNames}
 					onChange={changed}
 				/>
 				<Checkbox
 					small
-					label={m.framework_globals_strip_dates()}
+					label={m.settings_strip_dates()}
 					bind:checked={stripDates}
 					onChange={changed}
 				/>
 				{#if stripCampaignNames || stripDeckNames || stripDates}
 					<Checkbox
 						small
-						label={m.framework_globals_strip_private_too()}
+						label={m.settings_strip_private_too()}
 						bind:checked={stripPrivateToo}
 						onChange={changed}
 					/>
@@ -303,19 +303,19 @@
 		</section>
 
 		<section>
-			<SectionSeparator title={m.framework_globals_layouts_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_layouts_description()}</p>
+			<SectionSeparator title={m.settings_layouts_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_layouts_description()}</p>
 			<Checkbox
 				small
-				label={m.framework_globals_always_default_layouts()}
+				label={m.settings_always_default_layouts()}
 				bind:checked={alwaysDefaultLayouts}
 				onChange={changed}
 			/>
 		</section>
 	{:else if tab === 'campaigns'}
 		<section>
-			<SectionSeparator title={m.framework_globals_tiers_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_tiers_description()}</p>
+			<SectionSeparator title={m.settings_tiers_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_tiers_description()}</p>
 			<div class="flex flex-wrap gap-x-4 gap-y-2">
 				{#each ALL_TIERS as t (t)}
 					<Checkbox
@@ -329,7 +329,7 @@
 			<div class="mt-3">
 				<Checkbox
 					small
-					label={m.framework_globals_hide_untracked_difficulty()}
+					label={m.settings_hide_untracked_difficulty()}
 					bind:checked={hideExpert}
 					onChange={changed}
 				/>
@@ -337,9 +337,9 @@
 		</section>
 
 		<section>
-			<SectionSeparator title={m.framework_globals_campaign_groups_title()} />
+			<SectionSeparator title={m.settings_campaign_groups_title()} />
 			<p class="text-primary-500 mb-2 text-sm">
-				{m.framework_globals_campaign_groups_description()}
+				{m.settings_campaign_groups_description()}
 			</p>
 			<div class="flex flex-col items-start gap-2">
 				{#each ALL_CAMPAIGN_GROUPS as g (g)}
@@ -354,57 +354,52 @@
 		</section>
 
 		<section>
-			<SectionSeparator title={m.framework_globals_return_to_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_return_to_description()}</p>
+			<SectionSeparator title={m.settings_return_to_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_return_to_description()}</p>
 			<Checkbox
 				small
-				label={m.framework_globals_combine_return_to_toggle()}
+				label={m.settings_combine_return_to_toggle()}
 				bind:checked={combineReturnTo}
 				onChange={changed}
 			/>
 		</section>
 
 		<section>
-			<SectionSeparator title={m.framework_globals_archive_title()} />
+			<SectionSeparator title={m.settings_archive_title()} />
 			<p class="text-primary-500 mb-2 text-sm">
-				{m.framework_globals_archive_description_1()}
-				<strong>{m.framework_globals_archive_display_in_profile()}</strong>
-				{m.framework_globals_archive_description_2()}
-				<em>{m.framework_globals_archive_default()}</em>
-				{m.framework_globals_archive_description_3()}
+				{m.settings_archive_description_1()}
+				<strong>{m.settings_archive_display_in_profile()}</strong>
+				{m.settings_archive_description_2()}
+				<em>{m.settings_archive_default()}</em>
+				{m.settings_archive_description_3()}
 			</p>
 			<Checkbox
 				small
-				label={m.framework_globals_archive_hide_default()}
+				label={m.settings_archive_hide_default()}
 				bind:checked={hideArchivesByDefault}
 				onChange={changed}
 			/>
 		</section>
 	{:else if tab === 'cards'}
 		<section>
-			<SectionSeparator title={m.framework_globals_taboo_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_taboo_description()}</p>
-			<Checkbox
-				small
-				label={m.framework_globals_taboo_toggle()}
-				bind:checked={taboo}
-				onChange={changed}
-			/>
+			<SectionSeparator title={m.settings_taboo_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_taboo_description()}</p>
+			<Checkbox small label={m.settings_taboo_toggle()} bind:checked={taboo} onChange={changed} />
 		</section>
 
 		<section>
-			<SectionSeparator title={m.framework_globals_chapters_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_chapters_description()}</p>
+			<SectionSeparator title={m.settings_chapters_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_chapters_description()}</p>
 			<div class="flex flex-col items-start gap-2">
 				<Checkbox
 					small
-					label={m.framework_globals_chapter_one_cards_only()}
+					label={m.settings_chapter_one_cards_only()}
 					bind:checked={chapterOneCardsOnly}
 					onChange={changed}
 				/>
 				<Checkbox
 					small
-					label={m.framework_globals_chapter_two_cards_only()}
+					label={m.settings_chapter_two_cards_only()}
 					bind:checked={chapterTwoCardsOnly}
 					onChange={changed}
 				/>
@@ -412,8 +407,8 @@
 		</section>
 
 		<section>
-			<SectionSeparator title={m.framework_globals_checkboxes_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_checkboxes_description()}</p>
+			<SectionSeparator title={m.settings_checkboxes_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_checkboxes_description()}</p>
 			<div class="flex flex-col items-start gap-2">
 				<Checkbox
 					small
@@ -433,48 +428,48 @@
 		</section>
 
 		<section>
-			<SectionSeparator title={m.framework_globals_awards_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_awards_description()}</p>
+			<SectionSeparator title={m.settings_awards_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_awards_description()}</p>
 			<div class="flex flex-wrap gap-x-4 gap-y-2">
 				{#each COVERAGE_AWARDS as a (a)}
 					<Checkbox
 						small
-						label={m.framework_globals_award({ percent: a, stars: awardStars(a) })}
+						label={m.settings_award({ percent: a, stars: awardStars(a) })}
 						checked={coverageAwards.has(a)}
 						onChange={() => toggleAward(a)}
 					/>
 				{/each}
 			</div>
-			<p class="text-primary-500 mt-3 mb-2 text-sm">{m.framework_globals_awards_show()}</p>
+			<p class="text-primary-500 mt-3 mb-2 text-sm">{m.settings_awards_show()}</p>
 			<div class="flex flex-wrap gap-x-4 gap-y-2">
 				<Checkbox
 					small
-					label={m.framework_globals_awards_stars()}
+					label={m.settings_awards_stars()}
 					bind:checked={indicators.stars}
 					onChange={changed}
 				/>
 				<Checkbox
 					small
-					label={m.framework_globals_awards_bar()}
+					label={m.settings_awards_bar()}
 					bind:checked={indicators.bar}
 					onChange={changed}
 				/>
 				<Checkbox
 					small
-					label={m.framework_globals_awards_border()}
+					label={m.settings_awards_border()}
 					bind:checked={indicators.border}
 					onChange={changed}
 				/>
 				<Checkbox
 					small
-					label={m.framework_globals_awards_text()}
+					label={m.settings_awards_text()}
 					bind:checked={indicators.text}
 					onChange={changed}
 				/>
 			</div>
 		</section>
 	{:else}
-		<p class="text-primary-500 text-sm">{m.framework_globals_owned_description()}</p>
+		<p class="text-primary-500 text-sm">{m.settings_owned_description()}</p>
 		{#each PRODUCT_CHAPTERS as chapter (chapter.title)}
 			{@const chapterProducts = chapter.groups.flatMap((g) => g.products)}
 			{@const chapterOwned = chapterProducts.filter((p) => owned.has(p)).length}

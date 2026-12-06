@@ -87,7 +87,7 @@
 					type="button"
 					class="cursor-pointer underline disabled:cursor-default"
 					disabled={busy}
-					onclick={download}>{m.database_load_error_save()}</button
+					onclick={download}>{m.database_load_error_download()}</button
 				>{#if downloaded}
 					· {m.database_load_error_downloaded()}{/if}
 			</p>

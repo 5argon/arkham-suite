@@ -21,14 +21,3 @@ export async function requestPersistentStorage(): Promise<boolean> {
 	if (await navigator.storage.persisted?.()) return true;
 	return navigator.storage.persist();
 }
-
-export async function storageEstimate(): Promise<{
-	usage: number;
-	quota: number;
-	persisted: boolean;
-} | null> {
-	if (!browser || !navigator.storage?.estimate) return null;
-	const e = await navigator.storage.estimate();
-	const persisted = (await navigator.storage.persisted?.()) ?? false;
-	return { usage: e.usage ?? 0, quota: e.quota ?? 0, persisted };
-}

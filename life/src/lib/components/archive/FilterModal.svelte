@@ -183,7 +183,7 @@ until Apply.
 		{#if options.investigators.length}
 			<section>
 				<CardFormMultiple
-					label={m.archive_filter_investigators()}
+					label={m.common_filter_investigators()}
 					cards={investigatorCards}
 					selectedEntries={[...drafts.inv].map((code): SelectedCardEntry => ({ code }))}
 					onEntriesChange={(entries) =>
@@ -225,8 +225,8 @@ until Apply.
 
 	{#snippet footer()}
 		<div class="flex justify-between gap-2">
-			<Button label={m.archive_filter_clear()} icon={FaIconType.Clear} onClick={onClear} />
-			<Button label={m.archive_filter_apply()} highlighted onClick={onApply} />
+			<Button label={m.common_filter_clear()} icon={FaIconType.Clear} onClick={onClear} />
+			<Button label={m.common_filter_apply()} highlighted onClick={onApply} />
 		</div>
 	{/snippet}
 </Modal>

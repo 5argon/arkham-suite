@@ -25,13 +25,13 @@
 	{#snippet children(doc)}
 		<div class="mb-6"><DatabaseOverview {doc} /></div>
 		<!-- In the order the site is used: record plays, set up who and how, see the profiles. -->
-		<SectionSeparator title={m.home_group_record()} />
+		<SectionSeparator title={m.front_group_record()} />
 		<div class="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
 			<ThumbnailCardButton
-				description={m.archive_home_description()}
+				description={m.front_archive_description()}
 				imageUrl="/image/thumbnail/home-campaign-archive.webp"
 				onClick="/archive"
-				title={m.archive_home_title()}
+				title={m.front_archive_title()}
 			/>
 			<ThumbnailCardButton
 				description={m.decks_page_description()}
@@ -40,7 +40,7 @@
 				title={m.decks_page_title()}
 			/>
 		</div>
-		<SectionSeparator title={m.home_group_setup()} />
+		<SectionSeparator title={m.front_group_setup()} />
 		<div class="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
 			<ThumbnailCardButton
 				description={m.players_description()}
@@ -55,22 +55,22 @@
 				title={m.settings_title()}
 			/>
 		</div>
-		<SectionSeparator title={m.home_group_profiles()} />
+		<SectionSeparator title={m.front_group_profiles()} />
 		<div class="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
 			<ThumbnailCardButton
-				description={m.framework_page_view_description()}
+				description={m.profiles_view_description()}
 				imageUrl="/image/thumbnail/home-profiles.webp"
 				onClick="/p"
-				title={m.framework_page_view_title()}
+				title={m.profiles_view_title()}
 			/>
 			<ThumbnailCardButton
-				description={m.framework_page_compile_description()}
+				description={m.profiles_compile_description()}
 				imageUrl="/image/thumbnail/home-profiles.webp"
 				onClick="/p/compile"
-				title={m.framework_page_compile_title()}
+				title={m.profiles_compile_title()}
 			/>
 		</div>
-		<SectionSeparator title={m.home_group_more()} />
+		<SectionSeparator title={m.front_group_more()} />
 		<div class="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
 			<ThumbnailCardButton
 				description={m.database_description()}
@@ -89,20 +89,20 @@
 
 	{#snippet empty()}
 		<p class="text-primary-700 dark:text-primary-300 mx-auto mb-6 max-w-2xl text-center">
-			{m.home_empty_intro()}
+			{m.front_empty_intro()}
 		</p>
 		<div class="grid gap-4 lg:grid-cols-3">
 			<BorderedContainer>
 				<div class="flex h-full flex-col items-center gap-3 p-6 text-center">
 					<h2 class="text-primary-900 dark:text-primary-100 text-lg font-semibold">
-						{m.home_start_fresh_title()}
+						{m.front_start_fresh_title()}
 					</h2>
 					<p class="text-primary-500 dark:text-primary-400 text-sm">
-						{m.home_start_fresh_description()}
+						{m.front_start_fresh_description()}
 					</p>
 					<Button
 						highlighted
-						label={m.home_create_database()}
+						label={m.front_create_database()}
 						icon={FaIconType.Add}
 						onClick="/new"
 					/>
@@ -112,7 +112,7 @@
 			<BorderedContainer>
 				<div class="flex h-full flex-col items-center gap-3 p-6 text-center">
 					<h2 class="text-primary-900 dark:text-primary-100 text-lg font-semibold">
-						{m.home_open_title()}
+						{m.front_open_title()}
 					</h2>
 					<OpenDatabaseFile onOpened={() => goto('/archive')} />
 				</div>
@@ -121,12 +121,16 @@
 			<BorderedContainer>
 				<div class="flex h-full flex-col items-center gap-3 p-6 text-center">
 					<h2 class="text-primary-900 dark:text-primary-100 text-lg font-semibold">
-						{m.home_view_someone_title()}
+						{m.front_view_someone_title()}
 					</h2>
 					<p class="text-primary-500 dark:text-primary-400 text-sm">
-						{m.home_view_someone_description()}
+						{m.front_view_someone_description()}
 					</p>
-					<Button label={m.home_view_someone_button()} icon={FaIconType.Import} onClick="/p/view" />
+					<Button
+						label={m.front_view_someone_button()}
+						icon={FaIconType.Import}
+						onClick="/p/view"
+					/>
 				</div>
 			</BorderedContainer>
 		</div>

@@ -110,8 +110,10 @@ players asks first.
 		} catch (e) {
 			fileError =
 				e instanceof ArkhamBuildFileError || e instanceof SyntaxError
-					? m.decks_ab_not_export()
-					: m.decks_ab_unreadable_file({ error: e instanceof Error ? e.message : String(e) });
+					? m.decks_arkham_build_not_export()
+					: m.decks_arkham_build_unreadable_file({
+							error: e instanceof Error ? e.message : String(e)
+						});
 		} finally {
 			reading = false;
 		}
@@ -212,21 +214,21 @@ players asks first.
 	}
 
 	const keptLabel: Record<ArkhamBuildStorage, string> = {
-		arkhamdb: m.decks_ab_kept_arkhamdb(),
-		account: m.decks_ab_kept_account(),
-		browser: m.decks_ab_kept_browser()
+		arkhamdb: m.decks_arkham_build_kept_arkhamdb(),
+		account: m.decks_arkham_build_kept_account(),
+		browser: m.decks_arkham_build_kept_browser()
 	};
 
 	function problemLabel(problem: string | null): string | null {
 		if (!problem) return null;
 		const label =
 			{
-				too_few_cards: m.decks_ab_problem_too_few_cards(),
-				too_many_cards: m.decks_ab_problem_too_many_cards(),
-				too_many_copies: m.decks_ab_problem_too_many_copies(),
-				investigator: m.decks_ab_problem_investigator()
-			}[problem] ?? m.decks_ab_problem_other();
-		return m.decks_ab_problem({ problem: label });
+				too_few_cards: m.decks_arkham_build_problem_too_few_cards(),
+				too_many_cards: m.decks_arkham_build_problem_too_many_cards(),
+				too_many_copies: m.decks_arkham_build_problem_too_many_copies(),
+				investigator: m.decks_arkham_build_problem_investigator()
+			}[problem] ?? m.decks_arkham_build_problem_other();
+		return m.decks_arkham_build_problem({ problem: label });
 	}
 
 	// ─── One deck ───────────────────────────────────────────────────────────────
@@ -240,11 +242,11 @@ players asks first.
 	const tickedRows = $derived(rows.filter((r) => ticked.has(r.chain.id) && canImport(r.standing)));
 	const barText = $derived(
 		[
-			plan.add.length ? m.decks_ab_bar_add({ count: plan.add.length }) : null,
-			plan.update.length ? m.decks_ab_bar_update({ count: plan.update.length }) : null
+			plan.add.length ? m.decks_arkham_build_bar_add({ count: plan.add.length }) : null,
+			plan.update.length ? m.decks_arkham_build_bar_update({ count: plan.update.length }) : null
 		]
 			.filter(Boolean)
-			.join(', ') || m.decks_ab_bar_none()
+			.join(', ') || m.decks_arkham_build_bar_none()
 	);
 	let confirming = $state(false);
 
@@ -301,7 +303,7 @@ players asks first.
 		for (const [id, uid] of done.owners) owners.set(id, uid);
 		edited = true;
 		ticksAtFilter = new Set(ticked);
-		toast.success(m.decks_ab_undone());
+		toast.success(m.decks_arkham_build_undone());
 	}
 </script>
 
@@ -309,56 +311,62 @@ players asks first.
 	<section
 		class="border-primary-300 dark:border-primary-600 mx-auto mb-6 flex max-w-2xl flex-col gap-3 rounded border bg-white/50 p-4 text-sm text-black dark:bg-black/30 dark:text-white"
 	>
-		<p class="font-semibold">{m.decks_ab_done()}</p>
+		<p class="font-semibold">{m.decks_arkham_build_done()}</p>
 		<ul class="flex list-disc flex-col gap-1 pl-5">
 			{#each result.added as a (a.uid)}
-				<li>{m.decks_ab_done_added({ count: a.count, player: playerName(a.uid) })}</li>
+				<li>{m.decks_arkham_build_done_added({ count: a.count, player: playerName(a.uid) })}</li>
 			{/each}
-			{#if result.updated}<li>{m.decks_ab_done_updated({ count: result.updated })}</li>{/if}
+			{#if result.updated}<li>
+					{m.decks_arkham_build_done_updated({ count: result.updated })}
+				</li>{/if}
 		</ul>
 		<div class="flex flex-wrap gap-2">
 			{#each result.added as a (a.uid)}
 				<Button
-					label={m.decks_ab_open_decks({ player: playerName(a.uid) })}
+					label={m.decks_arkham_build_open_decks({ player: playerName(a.uid) })}
 					highlighted
 					onClick={`/decks/${a.uid}`}
 				/>
 			{/each}
-			<Button label={m.decks_ab_undo()} icon={FaIconType.Reset} danger onClick={undo} />
+			<Button label={m.decks_arkham_build_undo()} icon={FaIconType.Reset} danger onClick={undo} />
 		</div>
-		<p class="text-primary-600 dark:text-primary-300 text-xs">{m.decks_ab_undo_help()}</p>
+		<p class="text-primary-600 dark:text-primary-300 text-xs">{m.decks_arkham_build_undo_help()}</p>
 	</section>
 {/if}
 
 <section class="mx-auto mb-6 flex max-w-2xl flex-col items-center gap-3 text-center text-sm">
 	<div class="flex flex-wrap justify-center gap-2">
 		<FilePickerButton
-			label={chains ? m.decks_ab_other_file() : m.decks_ab_choose_file()}
+			label={chains ? m.decks_arkham_build_other_file() : m.decks_arkham_build_choose_file()}
 			accept=".json,application/json"
 			highlighted={!chains}
 			disabled={reading}
 			onFile={pickFile}
 		/>
 		<Button
-			label={m.decks_ab_help()}
+			label={m.decks_arkham_build_help()}
 			icon={FaIconType.NoticeInfo}
 			onClick={() => (helpOpen = true)}
 		/>
 	</div>
-	{#if reading}<p class="text-primary-500">{m.decks_ab_reading()}</p>{/if}
+	{#if reading}<p class="text-primary-500">{m.decks_arkham_build_reading()}</p>{/if}
 	{#if fileError}<ErrorNotice>{fileError}</ErrorNotice>{/if}
 </section>
 
 {#if chains}
 	<p class="mx-auto mb-4 max-w-3xl text-sm text-black dark:text-white">
-		{m.decks_ab_file_summary({ decks: chains.length, versions: versionCount, file: fileName })}
-		{#if unreadable}{m.decks_ab_file_unreadable({ count: unreadable })}{/if}
+		{m.decks_arkham_build_file_summary({
+			decks: chains.length,
+			versions: versionCount,
+			file: fileName
+		})}
+		{#if unreadable}{m.decks_arkham_build_file_unreadable({ count: unreadable })}{/if}
 	</p>
 
 	{#if players.length > 1}
 		<div class="mb-4 w-64">
 			<Dropdown
-				label={m.decks_ab_player()}
+				label={m.decks_arkham_build_player()}
 				value={defaultOwner}
 				options={playerOptions}
 				onchange={(v) => {
@@ -371,18 +379,18 @@ players asks first.
 
 	<div class="mb-4 flex flex-wrap items-end gap-4">
 		<TextInput
-			label={m.decks_ab_search()}
+			label={m.decks_arkham_build_search()}
 			value={search}
 			oninput={(v) => filter(() => (search = v))}
-			placeholder={m.decks_ab_search_placeholder()}
+			placeholder={m.decks_arkham_build_search_placeholder()}
 		/>
 		<div class="mb-2">
 			<RadioButtons
-				label={m.archive_sort_label()}
+				label={m.common_sort_label()}
 				selectedValue={sort}
 				onChange={(v) => filter(() => (sort = v as RowSort))}
 				choices={[
-					{ value: 'updated', label: m.decks_ab_sort_updated() },
+					{ value: 'updated', label: m.decks_arkham_build_sort_updated() },
 					{ value: 'investigator', label: m.decks_page_sort_investigator() },
 					{ value: 'upgrades', label: m.decks_page_sort_upgrades() },
 					{ value: 'name', label: m.decks_page_sort_name() }
@@ -390,10 +398,10 @@ players asks first.
 			/>
 		</div>
 		<div class="mb-2 flex items-end gap-2">
-			<Button label={m.archive_filter_button()} onClick={() => (filtersOpen = true)} />
+			<Button label={m.common_filter_button()} onClick={() => (filtersOpen = true)} />
 			{#if activeFacetCount(facets)}
 				<span class="text-secondary-600 dark:text-secondary-400 text-sm font-semibold">
-					{m.archive_filter_active_count({ count: activeFacetCount(facets) })}
+					{m.common_filter_active_count({ count: activeFacetCount(facets) })}
 				</span>
 				<Button
 					label={m.common_clear()}
@@ -407,13 +415,13 @@ players asks first.
 
 	<div bind:this={listTop} class="mb-3 flex scroll-mt-16 flex-wrap gap-2">
 		<Button
-			label={m.decks_ab_tick_shown({ count: shownImportable.length })}
+			label={m.decks_arkham_build_tick_shown({ count: shownImportable.length })}
 			icon={FaIconType.CheckBoxChecked}
 			disabled={shownImportable.length === 0}
 			onClick={() => tickAll(true)}
 		/>
 		<Button
-			label={m.decks_ab_untick_shown({ count: shownTicked.length })}
+			label={m.decks_arkham_build_untick_shown({ count: shownTicked.length })}
 			icon={FaIconType.CheckBox}
 			disabled={shownTicked.length === 0}
 			onClick={() => tickAll(false)}
@@ -422,7 +430,7 @@ players asks first.
 
 	{#if shown.length === 0}
 		<p class="text-primary-500 dark:text-primary-400 py-8 text-center">
-			{m.decks_ab_none_shown()}
+			{m.decks_arkham_build_none_shown()}
 		</p>
 	{:else}
 		{#if pageCount > 1}
@@ -458,7 +466,7 @@ players asks first.
 	>
 		<span class="text-black dark:text-white">{barText}</span>
 		<Button
-			label={m.decks_ab_review()}
+			label={m.decks_arkham_build_review()}
 			icon={FaIconType.Import}
 			highlighted
 			disabled={plan.add.length + plan.update.length === 0}
@@ -501,8 +509,8 @@ players asks first.
 
 <ConfirmModal
 	isOpen={pendingFile !== null}
-	title={m.decks_ab_replace_title()}
-	confirmLabel={m.decks_ab_replace_confirm()}
+	title={m.decks_arkham_build_replace_title()}
+	confirmLabel={m.decks_arkham_build_replace_confirm()}
 	onConfirm={() => {
 		const file = pendingFile;
 		pendingFile = null;
@@ -510,20 +518,25 @@ players asks first.
 	}}
 	onCancel={() => (pendingFile = null)}
 >
-	{m.decks_ab_lose_choices()}
+	{m.decks_arkham_build_lose_choices()}
 </ConfirmModal>
 
 <ConfirmModal
 	isOpen={leaveTo !== null}
-	title={m.decks_ab_leave_title()}
-	confirmLabel={m.decks_ab_leave_confirm()}
+	title={m.decks_arkham_build_leave_title()}
+	confirmLabel={m.decks_arkham_build_leave_confirm()}
 	onConfirm={leave}
 	onCancel={() => (leaveTo = null)}
 >
-	{m.decks_ab_lose_choices()}
+	{m.decks_arkham_build_lose_choices()}
 </ConfirmModal>
 
-<Modal isOpen={helpOpen} onClose={() => (helpOpen = false)} title={m.decks_ab_help()} maxWidth="lg">
+<Modal
+	isOpen={helpOpen}
+	onClose={() => (helpOpen = false)}
+	title={m.decks_arkham_build_help()}
+	maxWidth="lg"
+>
 	<Doc path="decks/arkham-build" />
 </Modal>
 
