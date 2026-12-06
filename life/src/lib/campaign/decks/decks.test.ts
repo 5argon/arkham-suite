@@ -184,9 +184,10 @@ describe('card identity', () => {
 			const own = cardUtils.isSignificantModifiedReprint(card);
 			expect(canonCardCode(code) === canonCardCode(original.code), code).toBe(!own);
 		}
-		// Guts is the Revised Core Set's, the 2026 Machete is not.
-		expect(canonCardCode('12090')).toBe('01589');
+		// Ward of Protection is the Revised Core Set's; the 2026 Machete and Guts are not.
+		expect(canonCardCode('12065')).toBe('01565');
 		expect(canonCardCode('12020')).toBe('12020');
+		expect(canonCardCode('12090')).toBe('12090');
 		expect(canonCardCode('01020')).toBe('01520');
 		expect(hasCorePrinting('12020')).toBe(true);
 		expect(
@@ -323,11 +324,11 @@ describe('deck career', () => {
 
 	it('counts any version of another modified reprint as the same card', () => {
 		const acc = deckCareerAccumulator();
-		acc.add(deck('a', '01001', [{ slots: { '12091': 2 } }])); // the 2026 Manual Dexterity
-		acc.add(deck('b', '01001', [{ slots: { '01092': 2 } }])); // the Core Set one
+		acc.add(deck('a', '01001', [{ slots: { '12065': 2 } }])); // the 2026 Ward of Protection
+		acc.add(deck('b', '01001', [{ slots: { '01065': 2 } }])); // the Core Set one
 		const { cardStats } = acc.result();
-		expect(cardStats[canonCardCode('12091')]).toEqual({ decks: 2, bought: 0 });
-		expect(canonCardCode('12091')).toBe(canonCardCode('01092'));
+		expect(cardStats[canonCardCode('12065')]).toEqual({ decks: 2, bought: 0 });
+		expect(canonCardCode('12065')).toBe(canonCardCode('01065'));
 	});
 
 	it('counts each deck that ran a card once', () => {

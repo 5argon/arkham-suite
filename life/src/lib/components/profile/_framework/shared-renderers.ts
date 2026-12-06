@@ -26,8 +26,8 @@ import {
 	isSkillCard,
 	levelBetween,
 	isMultiClass,
-	hasAction,
 	spellAssetWithAction,
+	spellAssetAction,
 	gainsResources,
 	givesPassiveBoost,
 	ofCardType,
@@ -891,17 +891,17 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 				{
 					value: 'fight',
 					label: m.cards_asset_actions_fight(),
-					has: hasAction(BasicAction.Fight)
+					has: spellAssetAction(BasicAction.Fight)
 				},
 				{
 					value: 'investigate',
 					label: m.cards_asset_actions_investigate(),
-					has: hasAction(BasicAction.Investigate)
+					has: spellAssetAction(BasicAction.Investigate)
 				},
 				{
 					value: 'evade',
 					label: m.cards_asset_actions_evade(),
-					has: hasAction(BasicAction.Evade)
+					has: spellAssetAction(BasicAction.Evade)
 				}
 			]
 		})

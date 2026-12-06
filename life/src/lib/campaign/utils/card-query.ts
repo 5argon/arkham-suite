@@ -65,10 +65,11 @@ export function allQueries(...queries: (string | undefined | null)[]): string | 
 		.join(' & ');
 }
 
-/** A widget's search as one query: the cards of its scope (`ia = "01001"`) that the query finds. */
+/** A widget's search as one query: the cards of its scope (`ia = "01001"`) that the query finds, among the
+ *  cards a deck chooses. `lvl >= 0` leaves out signatures, bonded cards and weaknesses, which have no
+ *  level, as the widgets do (a missing level fails a comparison, on arkham.build too). */
 export function searchQueryOf({ scope, query }: { scope: string | null; query: string }): string {
-	if (!scope) return query;
-	return query ? `${scope} & ${joinable(query)}` : scope;
+	return [scope, 'lvl >= 0', query ? joinable(query) : ''].filter(Boolean).join(' & ');
 }
 
 /** A filter's query among tags: its tag form, when it has one. */

@@ -20,7 +20,7 @@ import {
 	cardPrintings
 } from '$lib/campaign/decks/card-identity';
 import { countedDecks, type CountedDecks, type DeckSource } from '$lib/campaign/decks/deck-views';
-import { hasTag, hasTagWhere, lacksTag, lacksTagWhere } from './card-tags';
+import { hasTag, hasTagIn, hasTagWhere, lacksTag, lacksTagWhere } from './card-tags';
 import { allOf, anyOf, noneOf, oneOf, queried, type CardFilter } from './card-query';
 import { isCardOwned } from './ownership';
 import type { UsageShare } from '$lib/campaign/decks/card-views';
@@ -118,12 +118,22 @@ export const hasSanity = (min: number): CardFilter =>
 	queried((c) => (c.sanity ?? 0) >= min, `sa >= ${min}`);
 
 /** With an ability that is any of these actions. Its BuildQL looks for the bold word in the text, the
- *  way arkham-starter.com's searches do ("<b>Evade", "Fight/Evade", "<b>Engage. Fight.</b>"): close to the tags, which are read
- *  off the same words, but it also finds a weakness or a card that only names the action, and misses
- *  an action an upgrade adds (Summoned Servitor) or one without the bold word (Doppelgänger, Hold Up,
- *  Beguile). In a query that asks the tags anyway it says the tag, which finds exactly its cards. */
-export const hasAction = (...actions: TestingBasicAction[]): CardFilter => {
-	const tags = hasTag(...actions.map((action) => `action-bold-${action}`));
+ *  way arkham-starter.com's searches do ("<b>Evade", "Fight/Evade", "<b>Engage. Fight.</b>"): close to
+ *  the tags, which are read off the same words, but it also finds a card that only names
+ *  the action ("a <b>Fight</b> action", "the <b>Fight</b> ability": Telescopic Sight, "Eat lead!",
+ *  Marksmanship), and misses an action an upgrade adds (Summoned Servitor), one without the bold word
+ *  (Doppelgänger, Hold Up, Beguile) or one its bonded card brings (Miss Doyle). In a query that asks the
+ *  tags anyway it says the tag, which finds exactly its cards. */
+export const hasAction = (...actions: TestingBasicAction[]): CardFilter =>
+	hasActionIn(() => true, ...actions);
+
+/** The same, where a bonded card's action counts only when `scope` takes the bonded card too: an asset
+ *  list takes a bonded asset's Fight, not a bonded event's (Ravenous Myconid). */
+export const hasActionIn = (
+	scope: (c: Card) => boolean,
+	...actions: TestingBasicAction[]
+): CardFilter => {
+	const tags = hasTagIn(scope, ...actions.map((action) => `action-bold-${action}`));
 	return queried(
 		tags,
 		`text ?? [${actions.flatMap((action) => [`"<b>${action}"`, `"/${action}"`, `" ${action}.</b>"`]).join(', ')}]`,
@@ -135,8 +145,9 @@ export const hasAction = (...actions: TestingBasicAction[]): CardFilter => {
 const ofType = (type: CardType, pred: CardFilter): CardFilter => allOf(ofCardType(type), pred);
 
 /** With the Fast keyword. Its BuildQL is the keyword's own word, which the tag is read off too, and
- *  leaves out a card that only gives fast ("That event gains fast."). In a query that asks the tags
- *  anyway it says the tag. */
+ *  leaves out a card that only gives fast ("That event gains fast."); it misses fast that only an
+ *  upgrade gives (Custom Modifications, Makeshift Trap). In a query that asks the tags anyway it says the
+ *  tag. */
 export const isFast: CardFilter = queried(
 	hasTag('keyword-fast'),
 	'text == "fast." & text !== "gains fast."',
@@ -152,9 +163,9 @@ export const isNotFast: CardFilter = queried(
 
 /** With an [action] ability. Its BuildQL is the icon itself, which the tag is read off at the start of
  *  an ability, and leaves out a card that only names it ("an [action] ability", "its [action] cost":
- *  Quickdraw Holster, Sign Magick); it still finds a weakness. The tag says only that an [action]
- *  ability exists, so with a Fight on another ability (Luger P08's [fast] Fight, Robert Castaigne) a
- *  card meets both. In a query that asks the tags anyway it says the tag. */
+ *  Quickdraw Holster, Sign Magick). The tag says only that an [action]
+ *  ability exists: for the icon a bold action is on, ask its `on` (Luger P08's Fight is on [fast]). In a
+ *  query that asks the tags anyway it says the tag. */
 export const hasActionAbility: CardFilter = queried(
 	hasTag('ability-action'),
 	'text == "[action]" & text !?? ["an [action]", "its [action]"]',
@@ -183,13 +194,31 @@ export const hasTwoEffectiveIcons: CardFilter = queried(
 /** An asset with an [action] ability. */
 export const assetWithActionAbility = ofType(CardType.Asset, hasActionAbility);
 
-/** An event with an ability that is this action. */
-export const eventWithAction = (action: TestingBasicAction): CardFilter =>
-	ofType(CardType.Event, hasAction(action));
+/** An asset whose [action] ability costs more than the action and its own uses: exhausting or discarding
+ *  itself, or resources (Scrying, Knife). Not one that only spends its uses (Shrivelling). */
+export const actionAssetWithOtherCost = allOf(
+	assetWithActionAbility,
+	hasTag('cost-action-exhaust-self', 'cost-action-discard-self', 'cost-action-spend-resource')
+);
 
-/** A Spell asset with an ability that is any of these actions. */
+/** An event with an ability that is this action, its own or a bonded event's. */
+export const eventWithAction = (action: TestingBasicAction): CardFilter =>
+	ofType(CardType.Event, hasActionIn(ofCardType(CardType.Event), action));
+
+/** An asset with an ability that is any of these actions, its own or a bonded asset's. */
+export const assetWithAction = (...actions: TestingBasicAction[]): CardFilter =>
+	ofType(CardType.Asset, hasActionIn(ofCardType(CardType.Asset), ...actions));
+
+const isSpellAsset = (c: Card) => c.cardType === CardType.Asset && traitsOf(c).includes('spell');
+
+/** A Spell asset with an ability that is any of these actions, its own or a bonded Spell asset's (not
+ *  Eyes of Valusia's Blade of Yoth). */
 export const spellAssetWithAction = (...actions: TestingBasicAction[]): CardFilter =>
-	ofType(CardType.Asset, allOf(hasTrait('spell'), hasAction(...actions)));
+	ofType(CardType.Asset, allOf(hasTrait('spell'), hasActionIn(isSpellAsset, ...actions)));
+
+/** One of these actions among Spell assets, for a list already of them. */
+export const spellAssetAction = (...actions: TestingBasicAction[]): CardFilter =>
+	hasActionIn(isSpellAsset, ...actions);
 
 /** Whether the printed resource cost is from `min` to `max`; a card with no cost, or X, never is. */
 export const costsBetween = (min: number, max: number): CardFilter =>
@@ -209,6 +238,16 @@ export const healsHorror = hasTag(
 
 /** Heals damage or horror. */
 export const healsAny = anyOf(healsDamage, healsHorror);
+
+/** Heals damage from an investigator or an [[Ally]] asset, what Vincent Lee's ability answers. A card
+ *  healing only itself counts when it is an Ally (Guard Dog's own), not otherwise (Spiritual Resolve). */
+export const healsDamageFromInvestigatorOrAlly = anyOf(
+	hasTag('heal-damage-you', 'heal-damage-investigator', 'heal-damage-ally'),
+	allOf(hasTag('heal-damage-self'), hasTrait('ally'))
+);
+
+/** Heals damage from an investigator: you or another one, not an asset taking it for them. */
+export const healsInvestigatorDamage = hasTag('heal-damage-you', 'heal-damage-investigator');
 
 /** Heals horror from an investigator or an [[Ally]] asset, what Carolyn Fern's abilities answer. A card
  *  healing only itself counts when it is an Ally (Peter Sylvestre), not otherwise (Precious Memento). */
@@ -232,11 +271,15 @@ export const isAnyEvadePayoff = hasTag('timing-after-evade-enemy');
 export const isSuccessfulEvadePayoff = hasTag('timing-after-successfully-evade-enemy');
 
 /** A Fight that costs an action, which an extra action only for fighting can be spent on: an asset's
- *  [action] Fight. Not a [fast] or reaction Fight (Garrote Wire, Service Revolver, Obscure). */
+ *  [action] Fight, or a Fight on no icon of its own (an upgrade's form, Hyperphysical Shotcaster) on a card
+ *  with an [action] ability. Not a [fast] or reaction Fight (Luger P08, Garrote Wire, Service Revolver,
+ *  Obscure). */
 export const fightAssetForAction = allOf(
 	ofCardType(CardType.Asset),
-	hasAction(BasicAction.Fight),
-	hasActionAbility
+	anyOf(
+		hasTagWhere('action-bold-fight', { on: 'action' }),
+		allOf(hasTagWhere('action-bold-fight', { on: '' }), hasActionAbility)
+	)
 );
 
 /** The same for an event: a Fight event played with an action, not a Fast one (Counterpunch). */
@@ -359,12 +402,16 @@ export const discoversCluesWhileEngaged = allOf(
 );
 
 /** Wants an enemy around: better with one at your location (Scene of the Crime) or an exhausted one
- *  (Clean Sneak, Kymani Jones's elder sign), keeps one engaged (String Along) or exhausted (Handcuffs). */
-export const wantsEnemyAround = hasTag(
-	'location-enemy-exist',
-	'enemy-engage-stay',
-	'enemy-does-not-ready',
-	'enemy-target-exhausted'
+ *  (Clean Sneak, Kymani Jones's elder sign), keeps one engaged (String Along) or exhausted (Handcuffs),
+ *  or brings one engaged with you from the encounter deck (Kicking the Hornet's Nest). */
+export const wantsEnemyAround = anyOf(
+	hasTag(
+		'location-enemy-exist',
+		'enemy-engage-stay',
+		'enemy-does-not-ready',
+		'enemy-target-exhausted'
+	),
+	allOf(hasTag('deck-search-encounter'), hasTag('enemy-engage-with-you'))
 );
 
 /** A skill that acts when committed or on the reveal (ST.2, ST.3): Unrelenting, Eldritch Whispers. Not
@@ -375,10 +422,12 @@ export const skillActsOnCommitOrReveal = allOf(
 	lacksTag('chaos-predict')
 );
 
-/** A skill with something more if the test succeeds or fails, or by how much (Deduction, Take Heart). */
+/** A skill with something more if the test succeeds or fails, or by how much (Deduction, Take Heart), or
+ *  that ignores a token's effect on it (Defiance). */
 export const skillWithResultBonus = allOf(
 	ofCardType(CardType.Skill),
 	hasTag(
+		'chaos-ignore-effect',
 		'skill-test-condition-successful',
 		'skill-test-condition-fail',
 		'skill-test-condition-successful-during-an-attack',
@@ -406,13 +455,8 @@ const playedFromHand = anyOf(
 export const isUnconditionalEvent = allOf(
 	ofCardType(CardType.Event),
 	playedFromHand,
-	lacksTag(
-		'timing-play-window',
-		'discard-treachery-in-play',
-		'c-needs-enemy',
-		'c-needs-clue',
-		'c-needs-asset'
-	),
+	lacksTag('timing-play-window', 'c-needs-enemy', 'c-needs-clue', 'c-needs-asset'),
+	lacksTagWhere('discard-treachery-in-play', { choice: '' }),
 	lacksTagWhere('play-area-play-from-other-zone', { only: true })
 );
 
@@ -439,12 +483,18 @@ export const playsItselfFromDiscard = anyOf(
 	hasTagWhere('commit-from-non-hand', { source: 'discard', self: true })
 );
 
-/** Brings cards back out of the discard pile, to hand, deck or play (Scrounge for Supplies, Resourceful). */
-export const returnsFromDiscard = hasTag(
-	'discard-pile-to-hand',
-	'discard-pile-to-deck',
-	'recursion-asset',
-	'recursion-event'
+/** Brings cards back out of the discard pile, to hand, deck or play, or plays them from there (Scrounge
+ *  for Supplies, Resourceful, A Chance Encounter). Not one that brings back only the cards it names (Miss
+ *  Doyle's Hope, Zeal and Augur). */
+export const returnsFromDiscard = anyOf(
+	hasTag(
+		'discard-pile-to-hand',
+		'discard-pile-to-deck',
+		'recursion-asset',
+		'recursion-event',
+		'recursion-play-from-discard'
+	),
+	hasTagWhere('play-area-into-play-from-discard', { named: '' })
 );
 
 /** Rewarded for discarding from hand: after you discard (Lawrence Carlisle, Moonstone), or using itself
@@ -595,15 +645,15 @@ export const isEvasionSucceedBy = allOf(
 const SEALABLE = ['auto-fail', 'skull', 'cultist', 'tablet', 'elder-thing'] as const;
 
 /** Changes which chaos token is revealed, so a sought one turns up more often: reveals more or another
- *  instead, resolves a chosen or a sealed one, predicts it, or seals other tokens away (not the sought
- *  one). Not one that only cancels or ignores a token. */
+ *  instead, resolves a chosen one, or seals symbol tokens away (not the sought one). For an elder sign,
+ *  also one resolving a sealed token instead (Favor of the Sun), which can't be a skull. Not one that
+ *  only cancels or ignores a token, nor one that only knows it ahead (Crystal Pendulum). */
 const manipulatesTokens = (sought: 'skull' | 'elder-sign'): CardFilter =>
 	hasTag(
 		'chaos-reveal-more',
 		'chaos-reveal-another-instead',
-		'chaos-reveal-sealed-instead',
+		...(sought === 'elder-sign' ? ['chaos-reveal-sealed-instead'] : []),
 		'chaos-resolve-choose',
-		'chaos-predict',
 		'chaos-seal-revealed',
 		'chaos-seal-token-any',
 		...SEALABLE.filter((token) => token !== sought).map((token) => `chaos-seal-token-${token}`)
@@ -638,14 +688,41 @@ export const isSelfExhaustingAsset = allOf(
 	lacksTag('rfg-self', 'control-transfer-asset')
 );
 
+/** The kinds of printed uses, "Uses (X …)". */
+const USES_STARTING = [
+	'ammo',
+	'charge',
+	'supply',
+	'secret',
+	'evidence',
+	'offering',
+	'resource',
+	'inspiration',
+	'try',
+	'key',
+	'lock',
+	'leyline',
+	'durability',
+	'renown',
+	'rumor',
+	'aether',
+	'shell',
+	'arrow',
+	'time',
+	'lead'
+].map((kind) => `uses-starting-${kind}`);
+
+/** Enters play with uses on it: not one that starts with none (Decorated Skull, Old Shotgun). */
+export const startsWithUses = allOf(hasTag('c-uses'), lacksTagWhere(USES_STARTING, { value: 0 }));
+
 /** An asset worth playing again: one that can be defeated, with health or sanity (not an ally), or one
  *  whose uses playing it again renews (Canteen, and an ally like Venturer); not one that replenishes
- *  them itself each round (Prophetic). */
+ *  them itself each round (Prophetic), nor one that starts with none (Old Shotgun). */
 export const isExpendableAsset = allOf(
 	ofCardType(CardType.Asset),
 	anyOf(
 		allOf(lacksTrait('ally'), anyOf(hasHealth(1), hasSanity(1))),
-		allOf(hasTag('c-uses'), lacksTagWhere('uses-replenish', { conditional: false }))
+		allOf(startsWithUses, lacksTagWhere('uses-replenish', { conditional: false }))
 	)
 );
 
@@ -731,12 +808,22 @@ export const soaksFourOrMore = allOf(
 );
 
 /** Does something of its own when a card is defeated (Rookie Cop, Bodyguard, Decorated Skull after an
- *  Ally asset). Not one that exiles itself on defeat (Leather Coat), nor one that only shuffles itself
- *  back (Improvised Shield). */
-export const paysOffDefeat = allOf(
-	hasTag('timing-when-defeated'),
-	lacksTag('exile-self'),
-	lacksTagWhere('play-area-to-deck', { self: true })
+ *  Ally asset), or for each asset its effect defeats (Wrong Place, Right Time). Not one that exiles itself
+ *  on defeat (Leather Coat), nor one that only shuffles itself back (Improvised Shield). */
+export const paysOffDefeat = anyOf(
+	allOf(
+		hasTag('timing-when-defeated'),
+		lacksTag('exile-self'),
+		lacksTagWhere('play-area-to-deck', { self: true })
+	),
+	hasTag('condition-assets-defeated')
+);
+
+/** Wants a big resource pool (\`c-big-money\`), or is exiled unless the pool ends big (Unscrupulous
+ *  Loan). */
+export const isBigMoney = anyOf(
+	hasTag('c-big-money'),
+	allOf(hasTagWhere('condition-resource', { comparison: 'max' }), hasTag('exile-self'))
 );
 
 /** Gains resources, for you or an investigator you choose (`c-gain-resource`). Not a refund of what the
@@ -773,26 +860,25 @@ const keepsHurt = lacksTag(
 	'c-heal-horror'
 );
 
-/** Pays you back for being hurt: damage dealt when it is defeated (Brother Xavier), or a trigger on taking
+/** Pays you back for being hurt: a soaking asset that does something when it is defeated taking the hits
+ *  (Brother Xavier's damage, Rookie Cop's clue; not one that exiles or only shuffles itself back, Leather
+ *  Coat, Improvised Shield), something for each point you took (Blood Will Have Blood), or a trigger on taking
  *  damage or horror that doesn't stop or heal it, nor works against you (Detective Sherman, Lesson Learned),
  *  unlike "I've had worse…", Bandages or Enchanted Armor. Hitting the attacker back when hurt is `c-thorns`
  *  too (Guard Dog, Survival Knife): leaving those out would leave out Hunter's Armor with Hexdrinker in a
  *  search, which reads it with Armor of Thorns. */
 export const isHurtPayoff = anyOf(
 	allOf(
+		isSoakAsset,
 		hasTag('timing-when-defeated'),
-		hasTag(
-			'damage-to-enemy-your-location',
-			'damage-to-each-enemy',
-			'damage-to-enemy-connecting-location',
-			'damage-to-attacking-enemy',
-			'damage-to-engaged-enemy'
-		)
+		lacksTag('exile-self'),
+		lacksTagWhere('play-area-to-deck', { self: true })
 	),
 	allOf(
 		hasTagWhere(['timing-when-take-damage', 'timing-when-take-horror'], { penalty: '' }),
 		keepsHurt
-	)
+	),
+	allOf(hasTag('condition-damage-horror-taken'), keepsHurt)
 );
 
 /** Pays you back for taking horror, and direct horror sets it off (Jim Culver, Sparrow Mask): horror

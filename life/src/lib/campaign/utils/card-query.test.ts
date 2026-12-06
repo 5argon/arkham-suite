@@ -68,7 +68,7 @@ describe('card queries', () => {
 		expect(noneOf('cls', ['guardian', 'neutral'])).toBe('cls !?? ["guardian", "neutral"]');
 		expect(allQueries('a = 1 | b = 2', 'c = 3')).toBe('(a = 1 | b = 2) & c = 3');
 		expect(searchQueryOf({ scope: 'ia = "02002"', query: 'ct == "a" | ct == "b"' })).toBe(
-			'ia = "02002" & (ct == "a" | ct == "b")'
+			'ia = "02002" & lvl >= 0 & (ct == "a" | ct == "b")'
 		);
 		expect(allQueries('a = 1', undefined)).toBeUndefined();
 		expect(typeWithTrait(CardType.Event, 'tactic').buildQl).toBe('t == "event" & tr == "tactic"');

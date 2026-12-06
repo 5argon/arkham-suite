@@ -32,7 +32,7 @@ const WHY: Record<string, string> = {
 	thornsCards:
 		"Cards that hurt the enemy that attacked: damage to the attacker (Guard Dog, Hunter's Armor) or an attack aimed at it (Counterpunch, Survival Knife). One that hits back because you were hurt is Hurt Payoff too (Guard Dog).",
 	hurtPayoffCards:
-		'Cards that pay you back for being hurt: something gained when you take damage or horror (Detective Sherman, Lesson Learned (2)), damage dealt when it is defeated (Brother Xavier), or hitting the attacker back, which is Thorns too (Guard Dog). Not stopping or healing the hit ("I\'ve had worse…", Bandages).',
+		"Cards that pay you back for being hurt: something gained when you take damage or horror (Detective Sherman, Lesson Learned (2)) or for each point taken (Blood Will Have Blood), something a soaking asset does when it is defeated (Brother Xavier's damage, Rookie Cop's clue), or hitting the attacker back, which is Thorns too (Guard Dog). Not stopping or healing the hit (\"I've had worse…\", Bandages).",
 	forbiddenCards:
 		'The cards the latest taboo list forbids, lit by every deck that ran one, also before it was forbidden. Shown only while the taboo list is counted.',
 	extraActionCards:
@@ -59,7 +59,7 @@ const WHY: Record<string, string> = {
 	phaseCards:
 		'Cards that skip or repeat a phase or a step of one: an extra investigation phase (Ultimate Sacrifice), skipping or repeating any phase (The Gold Pocket Watch), or skipping the mythos "draw encounter cards" step (A Watchful Peace, Deliverance).',
 	treacheryHandlingCards:
-		'Cards that answer a treachery or another encounter card: cancel its revelation (Ward of Protection, Protective Gear, "Fool me once..."), discard or blank it, take it from another investigator ("Let me handle this!") or hand yours over ("You handle this one!"), deal the draws out (First Watch), skip drawing them (A Watchful Peace), ignore what it would make you do (Deny Existence), or get through its test (Tooth of Eztli, Pnakotic Manuscripts). Not a reward for having passed it (Holy Rosary), nor discarding every card in your threat area to escape defeat (Cheat Death).',
+		'Cards that answer a treachery or another encounter card: cancel its revelation (Ward of Protection, Protective Gear, "Fool me once..."), discard or blank it, take it from another investigator ("Let me handle this!") or hand yours over ("You handle this one!"), deal the draws out (First Watch), skip drawing them (A Watchful Peace) or take an enemy you chose instead (On the Hunt), discard one before it is drawn (Scroll of the Pharaohs), ignore what it would make you do (Deny Existence), or get through its test (Tooth of Eztli, Pnakotic Manuscripts). Not a reward for having passed it (Holy Rosary), nor discarding every card in your threat area to escape defeat (Cheat Death).',
 	parleyCards: 'Cards that parley or reward it.',
 	sealCards: "Cards that seal chaos tokens, or only work with sealed ones (ArkhamDB's seal list).",
 	deckSearchCards:
@@ -83,12 +83,13 @@ const WHY: Record<string, string> = {
 	firearmSupportCards: 'Cards that support Firearm assets: ammo, slots, playing or refilling them.',
 	resourceTalents:
 		'Talents that turn your resources into skill value (Physical Training), not the Edge of the Earth ones that bring their own.',
-	tarotCards: 'Tarot cards, and cards that work with them.',
+	tarotCards:
+		'Tarot cards, cards that work with them, and cards that use the tarot deck (Observed).',
 	dilemmaEvents:
 		'Dilemma events of The Scarlet Keys: drawn from your deck, their Revelation makes you choose (Predator or Prey, Fickle Fortune).',
 	fastEvents: 'Events with the Fast keyword.',
-	fightEvents: 'Events with a bold Fight.',
-	evadeEvents: 'Events with a bold Evade.',
+	fightEvents: 'Events that make an attack (Backstab), bold or not (Hold Up).',
+	evadeEvents: 'Events that make an evasion attempt, bold or not (Doppelgänger).',
 	investigateEvents: 'Events with a bold Investigate.',
 	parleyEvents: 'Events with a bold Parley.',
 	spellActionAssets: 'Spell assets with a Fight, Investigate or Evade ability.'

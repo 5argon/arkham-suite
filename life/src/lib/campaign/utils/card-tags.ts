@@ -4,6 +4,7 @@
  *  ids, never the card text. A card has the tags of the cards bonded to it too. */
 import type { Card } from '@5argon/arkham-kohaku';
 import { queried, type CardFilter } from './card-query';
+import { cardByCode } from '$lib/card-data';
 import cardTags from '$lib/data/card-tags.json';
 import cardTagDetails from '$lib/data/card-tag-details.json';
 import cardTagTabooDetails from '$lib/data/card-tag-taboo-details.json';
@@ -105,6 +106,25 @@ const hasAny = (ids: string[]) => (c: Card) => {
 export function hasTag(...ids: string[]): CardFilter {
 	for (const id of ids) askedTags.add(id);
 	return queried(hasAny(ids), tagQuery(ids));
+}
+
+/** Has any of these tags or compounds, its own or a bonded card's that `scope` takes too: an asset list
+ *  takes a bonded asset's, not a bonded event's (Ravenous Myconid's Uncanny Growth). */
+export function hasTagIn(scope: (c: Card) => boolean, ...ids: string[]): CardFilter {
+	for (const id of ids) askedTags.add(id);
+	const own = (c: Card) => {
+		const tags = FORM_TAGS.get(c) ?? TAGS.get(c.code) ?? NO_TAGS;
+		return ids.some((id) => tags.has(id));
+	};
+	return queried(
+		(c) =>
+			own(c) ||
+			bondedCodes(c).some((code) => {
+				const bonded = cardByCode(code);
+				return !!bonded && scope(bonded) && ids.some((id) => TAGS.get(code)?.has(id));
+			}),
+		tagQuery(ids)
+	);
 }
 
 /** Has none of these tags or compounds. */

@@ -8,6 +8,7 @@ import { DEFAULT_PROFILE_SETTINGS } from '$lib/campaign/profile/profile-settings
 import { WIDGET_CATALOGUE } from '$lib/campaign/profile/profile-widgets';
 import type { WidgetDef } from '$lib/campaign/profile/widget-def';
 import { searchQueryOf } from '$lib/campaign/utils/card-query';
+import { countTaboo } from '$lib/campaign/utils/card-forms';
 import { parallelPrinting } from '$lib/campaign/decks/card-identity';
 import { createEmptyDatabase } from '$lib/database/document';
 import { ACCOUNT_SUBJECT } from '$lib/database/profile-cache';
@@ -19,7 +20,8 @@ import { WIDGET_RENDERERS } from './widget-renderers';
  * Every card list a widget can show, as reviewed on arkham.life, so a change to the tags or a filter
  * shows here as cards moving in or out instead of only on the site. The lists are each investigator's,
  * whatever the profile owns. Each one says what it is for: its title, why it shows these cards, the
- * investigator's ability (and the parallel's, when there is one), and its rule as a query. When lists change, widget-cards-review.md beside
+ * investigator's ability (and the parallel's, when there is one), and its rule as a query. A list that
+ * counting the latest taboo list changes follows as its taboo twin. When lists change, widget-cards-review.md beside
  * life's package.json has each card that moved with its text and tags, to judge it against the why.
  * Keep a change that is meant with `yarn widget-cards:accept`.
  */
@@ -46,7 +48,11 @@ for (const c of getAllCards()) {
 }
 /** A card's text, or a reprint's when the export has only that. */
 const textOf = (code: string): string | undefined =>
-	texts.get(code) || reprints.get(code)?.map((r) => texts.get(r)).find(Boolean);
+	texts.get(code) ||
+	reprints
+		.get(code)
+		?.map((r) => texts.get(r))
+		.find(Boolean);
 const TAGS = (cardTags as { cards: Record<string, string[]> }).cards;
 
 const payload = buildSubjectPayload(createEmptyDatabase({ name: 'x' }), ACCOUNT_SUBJECT);
@@ -176,9 +182,25 @@ function review(sections: Section[], kept: Map<string, Set<string>>): string | n
 	].join('\n');
 }
 
+/** Every list as printed, and after it, where counting the latest taboo list (the site's default) gives
+ *  other cards or another rule, the list with it as `<heading> · taboo`. */
+function allSections(): Section[] {
+	countTaboo(false);
+	const printed = currentSections();
+	countTaboo(true);
+	const withTaboo = new Map(currentSections().map((s) => [s.heading, s]));
+	countTaboo(false);
+	const same = (a: Section, b: Section) =>
+		a.codes.join() === b.codes.join() && a.about.join('\n') === b.about.join('\n');
+	return printed.flatMap((s) => {
+		const t = withTaboo.get(s.heading);
+		return t && !same(s, t) ? [s, { ...t, heading: `${s.heading} · taboo` }] : [s];
+	});
+}
+
 describe('widget cards', () => {
 	it('are what was reviewed', async () => {
-		const sections = currentSections();
+		const sections = allSections();
 		expect(sections.length).toBeGreaterThan(50);
 		const report = review(sections, keptLists());
 		if (report) {

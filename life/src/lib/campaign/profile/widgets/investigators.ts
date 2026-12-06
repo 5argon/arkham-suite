@@ -341,7 +341,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'zoeyEngage',
 				slug: 'engage-card-usage',
 				label: m.framework_label_engage_cards,
-				why: 'Her ability answers enemies engaging her: cards that make an enemy engage you or engage one, bold Engage or not (Dakota Garofalo).',
+				why: 'Her ability answers enemies engaging her: cards that make an enemy engage you or engage one, bold Engage or not (Dakota Garofalo), or give an action only to engage (Riot Whistle).',
 				fullWidth: true
 			}
 		]
@@ -394,14 +394,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'bigMoneyUsage',
 				slug: 'big-money-card-usage',
 				label: m.framework_label_big_money_cards,
-				why: "Jenny's elder sign counts her resources, and Preston's gains go to Family Inheritance: cards that want a big resource pool or grow stronger with it (Well Connected, Easy Street, The Black Fan), or spend from it and get it back (High Roller).",
+				why: "Jenny's elder sign counts her resources, and Preston's gains go to Family Inheritance: cards that want a big resource pool or grow stronger with it (Well Connected, Easy Street, The Black Fan), or spend from it and get it back (High Roller), or are exiled unless it ends big (Unscrupulous Loan).",
 				fullWidth: true
 			},
 			{
 				id: 'bigSpendingUsage',
 				slug: 'big-spending-card-usage',
 				label: m.framework_label_big_spending_cards,
-				why: 'Their money is for spending: an ability or a commit spending 3 or more resources at once or as many as you choose (Lola Santiago\'s X, Dalkura\'s 1-5, "Watch this!"), a stat pumped with them (Streetwise), or an event costing 5 or more, one that can discount itself too, as a deck without its engine pays it in full (Extensive Research costs 8 with a hand of 5). Left out only where the text makes a big spend impossible, not where it offers a cheaper way: not 2 at a time (Luke Robinson, Lucky Dice), nor an expensive asset, nor evidence spent from a card, nor a spend that comes back (High Roller gains its 3 back: Big Money).',
+				why: 'Their money is for spending: an ability or a commit spending 3 or more resources at once or as many as you choose (Lola Santiago\'s X, Dalkura\'s 1-5, "Watch this!"), a stat pumped with them (Streetwise), or an event costing 5 or more, one that can discount itself too, as a deck without its engine pays it in full (Extensive Research costs 8 with a hand of 5). Left out only where the text makes a big spend impossible, not where it offers a cheaper way: not 2 at a time (Luke Robinson, Lucky Dice), nor an expensive asset, nor an X-cost event, nor evidence spent from a card, nor a spend that comes back (High Roller gains its 3 back: Big Money).',
 				fullWidth: true
 			}
 		]
@@ -422,7 +422,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'statFreeSupport',
 				slug: 'support-card-usage',
 				label: m.framework_label_support_cards,
-				why: 'Helping the others is what they can do best: support cards, which draw, heal, give resources, commit to their tests, move them, give them actions or take hits for them.',
+				why: 'Helping the others is what they can do best: support cards, which draw, heal, give resources, commit to their tests, move them, give them actions or take hits for them. Not handing them resources or assets (Teamwork), a free play (Motivational Speech), nor uses placed on their assets (Extra Ammunition, Venturer).',
 				fullWidth: true
 			}
 		]
@@ -435,7 +435,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'jimFindsSkull',
 				slug: 'token-manipulation-card-usage',
 				label: m.framework_label_token_manipulation_cards,
-				why: 'A skull is 0 for him and his elder sign can be one, so cards that make a skull turn up more often: reveal more or another, choose, predict, seal other tokens away (Olive McBride, Premonition, Nkosi Mabati), or treat a token as a skull (Curse of Aeons). Not ones that only cancel or ignore a token.',
+				why: 'A skull is 0 for him and his elder sign can be one, so cards that make a skull turn up more often: reveal more or another, choose, seal symbol tokens away (Olive McBride, Premonition, Nkosi Mabati), or treat a token as a skull (Curse of Aeons). Not ones that only cancel, ignore or predict a token.',
 				fullWidth: true
 			},
 			{
@@ -499,9 +499,9 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
-	// Wendy Adams, for her amulet, Sefina Rousseau, Luke Robinson and Marion Tavares
+	// Wendy Adams, for her amulet, Sefina Rousseau, Luke Robinson, Marion Tavares and Miguel de la Cruz
 	investigatorWidgets(
-		['01005', '03003', '06004', '11001'],
+		['01005', '03003', '06004', '11001', '60551'],
 		[
 			{
 				id: 'eventUsage',
@@ -524,9 +524,9 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
-	// William Yorick, Dexter Drake
+	// William Yorick, Dexter Drake (both chapters)
 	investigatorWidgets(
-		['03005', '07004'],
+		['03005', '07004', '12010'],
 		[
 			{
 				id: 'assetUsage',
@@ -544,7 +544,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'yorickExpendableAssets',
 				slug: 'expendable-asset-usage',
 				label: m.framework_label_expendable_assets,
-				why: 'He plays an asset from his discard pile after defeating an enemy, so assets worth losing and playing again: a non-ally with health or sanity that can be defeated, or any asset, ally too, whose uses playing it again renews (Canteen, Venturer). Not uses that refill themselves each round (Prophetic).',
+				why: 'He plays an asset from his discard pile after defeating an enemy, so assets worth losing and playing again: a non-ally with health or sanity that can be defeated, or any asset, ally too, whose uses playing it again renews (Canteen, Venturer). Not uses that refill themselves each round (Prophetic), nor an asset that starts with none (Old Shotgun).',
 				fullWidth: true
 			},
 			{
@@ -617,7 +617,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'mateoTokenManipulation',
 				slug: 'regular-front-token-manipulation-card-usage',
 				label: m.framework_label_token_manipulation_regular_front,
-				why: 'Beside the forcing ones, cards that make an elder sign turn up more often: reveal more or another, choose, predict, or seal other tokens away (Olive McBride, Grotesque Statue).',
+				why: 'Beside the forcing ones, cards that make an elder sign turn up more often: reveal more or another, choose, or seal symbol tokens away (Olive McBride, Grotesque Statue).',
 				fullWidth: true
 			}
 		]
@@ -682,8 +682,8 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
-	// Calvin Wright, Daniela Reyes: taking the others' attacks and damage hurts Calvin sooner, and brings
-	// Daniela the attacks her abilities answer
+	// Calvin Wright, Daniela Reyes: taking the others' attacks, damage and encounter cards hurts Calvin
+	// sooner, and keeps the others up while Daniela answers
 	investigatorWidgets(
 		['04005', '08001', '12001'],
 		[
@@ -691,7 +691,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'tankingCards',
 				slug: 'tanking-card-usage',
 				label: m.framework_label_tanking_cards,
-				why: "Taking the others' attacks and damage: it hurts Calvin sooner, and brings Daniela the attacks her abilities answer.",
+				why: "Taking the others' attacks, damage and encounter cards: it hurts Calvin sooner, and keeps the others up while Daniela answers.",
 				fullWidth: true
 			}
 		]
@@ -811,7 +811,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'tonyFightAssets',
 				slug: 'fight-action-asset-usage',
 				label: m.framework_label_fight_action_assets,
-				why: 'His extra action can only engage or fight an enemy with bounties: assets with an [action] Fight to spend it on. Not a [fast] or reaction Fight (Garrote Wire, Service Revolver), which takes no action.',
+				why: "His extra action can only engage or fight an enemy with bounties: assets with an [action] Fight to spend it on. Not a [fast] or reaction Fight (Luger P08, Garrote Wire, Service Revolver), which takes no action, nor one that resolves another card's Fight (Robert Castaigne).",
 				fullWidth: true
 			},
 			{
@@ -874,7 +874,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'lukeAttachEvents',
 				slug: 'location-attachment-event-usage',
 				label: m.framework_label_location_attachment_events,
-				why: 'Events that attach to your location (Barricade, Shortcut (2)), which he can attach to a connecting location instead.',
+				why: 'Events that attach to your location (Barricade, Shortcut (2)), which he can attach to a connecting location instead. Hiding Spot, which can attach anywhere already, stays.',
 				fullWidth: true
 			}
 		]
@@ -888,7 +888,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'covenantUsage',
 				slug: 'covenant-usage',
 				label: m.framework_label_covenant_cards,
-				why: 'A deck holds only one Covenant: the ones either back can take, lit by the decks that ran each, so a valid one not yet played stands out.',
+				why: 'A deck holds only one Covenant: the ones the investigator can take (either back, where there is a parallel), lit by the decks that ran each, so a valid one not yet played stands out.',
 				fullWidth: true
 			}
 		]
@@ -908,7 +908,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'silasResultSkills',
 				slug: 'success-or-failure-bonus-skill-usage',
 				label: m.framework_label_result_bonus_skills,
-				why: "Skills that give something more if the test succeeds or fails, or by how much (Guts, Take Heart): seeing the token first, he can take one back when the result won't be the one it needs.",
+				why: "Skills that give something more if the test succeeds or fails, or by how much, or ignore a token's effect (Guts, Take Heart, Defiance): seeing the token first, he can take one back when the result won't be the one it needs.",
 				fullWidth: true
 			}
 		]
@@ -961,7 +961,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'normanDrawTrigger',
 				slug: 'draw-trigger-card-usage',
 				label: m.framework_label_draw_trigger_cards,
-				why: "His top card is always revealed, so he draws one of these on his turn when it is on top, to play it without an action. One drawn at the wrong time, as in the upkeep, goes back on top with Livre d'Eibon (or his Elder Sign) to be drawn again: cards that react to being drawn (Cryptic Writings, Winds of Power).",
+				why: "His top card is revealed, so he can draw one of these on his turn to play it free. Livre d'Eibon or his elder sign puts one back on top: cards that react to being drawn (Cryptic Writings, Winds of Power).",
 				fullWidth: true
 			}
 		]
@@ -1016,7 +1016,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'trishEnemyPresence',
 				slug: 'enemy-presence-card-usage',
 				label: m.framework_label_enemy_presence_cards,
-				why: 'Her ability needs an enemy where she finds clues: cards better with an enemy at her location or an exhausted one (Fame, Clean Sneak), or that keep one engaged (String Along) or exhausted (Disguise) instead of getting rid of it.',
+				why: "Her ability needs an enemy where she finds clues: cards better with an enemy at her location or an exhausted one (Fame, Clean Sneak), or that keep one engaged (String Along) or exhausted (Disguise) instead of getting rid of it, or bring one engaged with her (Kicking the Hornet's Nest).",
 				fullWidth: true
 			}
 		]
@@ -1050,7 +1050,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'patriceRecursion',
 				slug: 'discard-pile-recursion-card-usage',
 				label: m.framework_label_discard_recursion_cards,
-				why: 'What she discards can come back: cards that return cards from the discard pile to hand, deck or play (Scrounge for Supplies, Resourceful).',
+				why: 'What she discards can come back: cards that return cards from the discard pile to hand, deck or play, or play them from there (Scrounge for Supplies, Resourceful).',
 				fullWidth: true
 			},
 			{
@@ -1106,7 +1106,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'georgeHandDiscard',
 				slug: 'hand-discarding-card-usage',
 				label: m.framework_label_hand_discard_cards,
-				why: 'A card discarded from his hand goes beneath him, where he keeps it, and draws him a card: cards that cost discarding from your hand (Cornered, Act of Desperation).',
+				why: 'A card discarded from his hand goes beneath him, where he keeps it, and draws him a card: cards that cost discarding from your hand (Cornered, Act of Desperation). Not one that exiles instead (Burn After Reading), which never sets him off.',
 				fullWidth: true
 			},
 			{
@@ -1120,7 +1120,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'georgeRecursion',
 				slug: 'discard-pile-recursion-card-usage',
 				label: m.framework_label_discard_recursion_cards,
-				why: 'What he discards past the one he keeps can come back: cards that return cards from the discard pile to hand, deck or play (Scrounge for Supplies, Resourceful).',
+				why: 'What he discards past the one he keeps can come back: cards that return cards from the discard pile to hand, deck or play, or play them from there (Scrounge for Supplies, Resourceful).',
 				fullWidth: true
 			},
 			{
@@ -1174,7 +1174,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'tommyDefeatPayoff',
 				slug: 'defeat-payoff-card-usage',
 				label: m.framework_label_defeat_payoff,
-				why: "When an asset of his is defeated he gains a resource for each damage and horror on it and shuffles it back: cards that do something of their own when an asset is defeated (Rookie Cop's clue, Bodyguard's damage, Brother Xavier, Tetsuo Mori), so a defeat pays twice. Not one that exiles itself on defeat (Leather Coat, Cherished Keepsake), which leaves the game instead of coming back, nor one that only shuffles itself back, as he does (Improvised Shield, Profane Idol).",
+				why: "When an asset of his is defeated he gains a resource for each damage and horror on it and shuffles it back: cards that do something of their own when an asset is defeated (Rookie Cop's clue, Bodyguard's damage, Brother Xavier, Tetsuo Mori), or reward defeating them (Wrong Place, Right Time), so a defeat pays twice. Not one that exiles itself on defeat (Leather Coat, Cherished Keepsake), which leaves the game instead of coming back, nor one that only shuffles itself back, as he does (Improvised Shield, Profane Idol).",
 				fullWidth: true
 			}
 		]
@@ -1323,7 +1323,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'kymaniExtraActions',
 				slug: 'extra-action-card-usage',
 				label: m.framework_label_extra_action_cards,
-				why: 'More actions for Grappling Hook to turn into more, and for the Many Actions Payoff cards to count: cards that give an additional action.',
+				why: 'More actions for Grappling Hook to turn into more, and for the Many Actions Payoff cards to count: cards that give an additional action. Not a free action on another card (Quickdraw Holster, False Surrender, .25 Automatic).',
 				fullWidth: true
 			}
 		]
@@ -1349,14 +1349,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'daniela2Healing',
 				slug: 'healing-card-usage',
 				label: m.framework_label_healing_cards,
-				why: 'She wants enemies attacking at her location, to fight them back: cards that heal damage or horror, for her or the others there.',
+				why: 'She wants enemies attacking at her location, to fight them back: cards that heal damage or horror, for her or the others there, or on an asset that takes it for them.',
 				fullWidth: true
 			},
 			{
 				id: 'daniela2FightEvents',
 				slug: 'fight-event-usage',
 				label: m.framework_label_fight_events,
-				why: 'Her reaction fights the enemy that attacked, with a Fight ability on a card too: events with a bold Fight.',
+				why: 'Her reaction fights the enemy that attacked, with a Fight ability on a card too: events that make an attack, bold or not (Hold Up).',
 				fullWidth: true
 			},
 			{
@@ -1372,13 +1372,6 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 	investigatorWidgets(
 		['12010'],
 		[
-			{
-				id: 'dexter2Assets',
-				slug: 'asset-usage',
-				label: m.framework_label_assets,
-				why: 'His ability works on assets alone: after he plays one, he plays a different one or returns another to his hand. Every asset.',
-				fullWidth: true
-			},
 			{
 				id: 'dexter2FastAssets',
 				slug: 'fast-asset-usage',
@@ -1417,7 +1410,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'isabelleHealsHorror',
 				slug: 'heals-horror-card-usage',
 				label: m.framework_label_heals_horror,
-				why: 'Each skill her ability brings back costs 1 direct horror: cards that heal horror.',
+				why: 'Each skill her ability brings back costs 1 direct horror: cards that heal horror, from her or from an asset that takes it for her.',
 				fullWidth: true
 			},
 			{
@@ -1444,7 +1437,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'tommy2FirearmSupport',
 				slug: 'firearm-support-card-usage',
 				label: m.framework_label_firearm_support_cards,
-				why: 'Cards that support his Firearms without being one, with more ammo, attachments or payoffs (Extra Ammunition, Custom Grip).',
+				why: 'Cards that support his Firearms without being one, with more ammo, attachments or payoffs (Extra Ammunition, Custom Grip), and ammo for any asset (Cleaning Kit).',
 				fullWidth: true
 			}
 		]
@@ -1457,7 +1450,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'carolyn2HorrorTaking',
 				slug: 'horror-taking-card-usage',
 				label: m.framework_label_horror_taking_cards,
-				why: 'Her ability discovers a clue after she heals horror from an investigator, herself too: cards that make you take horror, as a cost or on a chaos token, so she has horror of her own to heal.',
+				why: 'Her ability discovers a clue after she heals horror from an investigator, herself too: cards that make you take horror, as a cost or on a chaos token, or deal horror to an investigator (Scroll of the Pharaohs), so she has horror of her own to heal.',
 				fullWidth: true
 			}
 		]
@@ -1504,7 +1497,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'marie2DamageTaking',
 				slug: 'damage-taking-card-usage',
 				label: m.framework_label_damage_taking_cards,
-				why: 'Her ability draws 2 cards and discards 1 after damage is placed on her, once a phase: cards that make you take damage, as a cost or on a chaos token (Sacrificial Doll, Azure Flame).',
+				why: 'Her ability draws 2 cards and discards 1 after damage is placed on her, once a phase: cards that make you take damage, as a cost, on a chaos token or as their effect (Sacrificial Doll, Azure Flame, Blood Curse).',
 				fullWidth: true
 			},
 			{
@@ -1518,7 +1511,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'marie2HealsDamage',
 				slug: 'heals-damage-card-usage',
 				label: m.framework_label_heals_damage,
-				why: 'She wants damage placed on her again and again, and her elder sign heals 1: cards that heal damage, which make room for more.',
+				why: 'She wants damage placed on her again and again, and her elder sign heals 1: cards that heal damage from an investigator, which makes room for more. Not a heal only on an asset.',
 				fullWidth: true
 			},
 			{
@@ -1534,13 +1527,6 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 	investigatorWidgets(
 		['60551'],
 		[
-			{
-				id: 'miguelEvents',
-				slug: 'event-usage',
-				label: m.framework_label_event_usage,
-				why: "His additional action plays events only, and Miguel's Knapsack answers any event he plays: every event.",
-				fullWidth: true
-			},
 			{
 				id: 'miguelNonFastEvents',
 				slug: 'non-fast-event-usage',
@@ -1580,7 +1566,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'miguelAttachEvents',
 				slug: 'location-attachment-event-usage',
 				label: m.framework_label_location_attachment_events,
-				why: "Events that attach to your location (Snare Trap, Lie in Wait), which Miguel's Knapsack can attach to a connecting location instead.",
+				why: "Events that attach to your location (Snare Trap, Lie in Wait), which Miguel's Knapsack can attach to a connecting location instead. Hiding Spot, which can attach anywhere already, stays.",
 				fullWidth: true
 			}
 		]
@@ -1600,7 +1586,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'zoeyTokenManipulation',
 				slug: 'regular-front-token-manipulation-card-usage',
 				label: m.framework_label_token_manipulation_regular_front,
-				why: 'Beside the forcing ones, cards that make an elder sign turn up more often: reveal more or another, choose, predict, or seal other tokens away (Olive McBride, Premonition).',
+				why: 'Beside the forcing ones, cards that make an elder sign turn up more often: reveal more or another, choose, or seal symbol tokens away (Olive McBride, Premonition).',
 				fullWidth: true
 			}
 		]
@@ -1613,7 +1599,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'bobResourceGain',
 				slug: 'resource-gaining-card-usage',
 				label: m.framework_label_resource_gain_cards,
-				why: 'He can pay for the others: his extra action plays Items from the hands of investigators at his location, under their control, with his resources too. So: cards that gain resources, for him or an investigator he chooses. Not a refund of what the card spent (High Roller), nor a discount or a play at no cost (Economy).',
+				why: 'His extra action plays Items from the hands of others at his location, with his resources too: cards that gain resources, for him or an investigator he chooses. Not a refund (High Roller), nor a discount.',
 				fullWidth: true
 			}
 		]
@@ -1653,14 +1639,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'hankThorns',
 				slug: 'thorns-card-usage',
 				label: m.framework_label_thorns_cards,
-				why: 'He takes the damage and horror meant for others at his location, and draws attacks himself: cards that hurt the enemy that attacked (Heroic Rescue, Counterpunch).',
+				why: 'He takes the damage and horror meant for others at his location, and draws attacks himself: cards that hurt the enemy that attacked (Heroic Rescue, Counterpunch), or an enemy at his location as it attacks.',
 				fullWidth: true
 			},
 			{
 				id: 'hankHurtPayoff',
 				slug: 'hurt-payoff-card-usage',
 				label: m.framework_label_hurt_payoff_cards,
-				why: 'He is the one who gets hurt: cards that pay off taking damage or horror.',
+				why: 'He is the one who gets hurt: cards that pay off taking damage or horror, or count each point taken.',
 				fullWidth: true
 			}
 		]
@@ -1673,7 +1659,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'marionZeroCostEvents',
 				slug: 'zero-cost-event-usage',
 				label: m.framework_label_zero_cost_events,
-				why: 'Her ability chains a second event after the first: events that cost nothing keep the chain going.',
+				why: 'Her ability plays a second event once a round, still paying its cost: events that cost nothing.',
 				fullWidth: true
 			},
 			{
@@ -1693,7 +1679,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'michaelFirearmSupport',
 				slug: 'firearm-support-card-usage',
 				label: m.framework_label_firearm_support_cards,
-				why: 'His ability pays for spending ammo from his Firearms: cards that support Firearms without being one, with more ammo, attachments or payoffs (Extra Ammunition, Custom Grip).',
+				why: 'His ability pays for spending ammo from his Firearms: cards that support Firearms without being one, with more ammo, attachments or payoffs (Extra Ammunition, Custom Grip), and ammo for any asset (Cleaning Kit).',
 				fullWidth: true
 			}
 		]
@@ -1774,6 +1760,13 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				label: m.framework_label_action_ability_assets,
 				why: 'Word of Woe places 1 doom on an asset to resolve its [action] ability without the action: assets with an [action] ability.',
 				fullWidth: true
+			},
+			{
+				id: 'aminaActionCostAssets',
+				slug: 'action-ability-other-cost-asset-usage',
+				label: m.framework_label_action_cost_assets,
+				why: 'Word of Woe resolves an [action] ability ignoring all its costs: assets whose [action] ability costs more than the action and its own uses, exhausting or discarding itself or resources (Scrying, Knife). Not one that only spends its uses (Shrivelling).',
+				fullWidth: true
 			}
 		]
 	),
@@ -1852,7 +1845,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'gloriaEncounterDeckLook',
 				slug: 'encounter-deck-look-card-usage',
 				label: m.framework_label_encounter_deck_look_cards,
-				why: 'Her ability looks at the encounter deck: cards that look at it.',
+				why: 'Her ability looks at the encounter deck: cards that look at it or search it. Not one that only reveals from it (Antediluvian Hymn).',
 				fullWidth: true
 			}
 		]
@@ -1865,7 +1858,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'nathanielFightEvents',
 				slug: 'fight-event-usage',
 				label: m.framework_label_fight_events,
-				why: 'His ability answers events: events with a bold Fight.',
+				why: 'His ability answers events: events that make an attack, bold or not (Hold Up).',
 				fullWidth: true
 			},
 			{
@@ -1959,7 +1952,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'jacquelineTokenReveal',
 				slug: 'token-revealing-card-usage',
 				label: m.framework_label_token_reveal_cards,
-				why: 'Her ability reveals more chaos tokens: cards that reveal tokens or choose among them.',
+				why: 'Her ability reveals more chaos tokens: cards that reveal tokens or choose among them, or pay off each extra one (Confidence).',
 				fullWidth: true
 			}
 		]
@@ -1972,7 +1965,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'stellaFailBenefit',
 				slug: 'fail-benefit-card-usage',
 				label: m.framework_label_fail_benefit_cards,
-				why: 'Her ability answers failing: cards that reward failing a test.',
+				why: 'Her ability answers failing: cards that reward failing a test, or set how much it fails by (Granny Orne).',
 				fullWidth: true
 			}
 		]
@@ -1985,7 +1978,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'marieSpellEvents',
 				slug: 'extra-action-spell-event-usage',
 				label: m.framework_label_marie_spell_events,
-				why: "With doom among her cards she gets an extra action, only to play a Spell card or activate a Spell [action] ability: the Spell events it can play, the ones without Fast, or activate once in play (Power Word's [action] Parley). Not a Fast Spell event with nothing to activate, which takes no action (Ward of Protection, Deny Existence). The interesting choices, beside the Spell assets.",
+				why: "With doom among her cards she gets an extra action, only to play a Spell card or activate a Spell [action] ability: the Spell events it can play, the ones without Fast, or activate once in play (Power Word's [action] Parley). Not a Fast Spell event with nothing to activate, which takes no action (Ward of Protection, Deny Existence). The interesting choices, beside the Spell assets. Not one a bonded card brings (Occult Lexicon, Hallowed Mirror).",
 				fullWidth: true
 			},
 			{
@@ -2022,15 +2015,28 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
-	// Mark Harrigan, whose ability answers taking damage; Vincent Lee
+	// Mark Harrigan, whose ability answers damage placed on a card he controls
 	investigatorWidgets(
-		['03001', '09004'],
+		['03001'],
 		[
 			{
 				id: 'healsDamage',
 				slug: 'heals-damage-card-usage',
 				label: m.framework_label_heals_damage,
-				why: "Healing damage feeds Vincent's ability and gives Mark more damage to take: cards that heal damage.",
+				why: 'Healing damage gives him more damage to take, on himself or a card he controls: cards that heal damage.',
+				fullWidth: true
+			}
+		]
+	),
+	// Vincent Lee: his ability answers healing damage from an investigator or an Ally
+	investigatorWidgets(
+		['09004'],
+		[
+			{
+				id: 'vincentHealsDamage',
+				slug: 'heals-damage-card-usage',
+				label: m.framework_label_heals_damage,
+				why: "His ability answers healing damage from an investigator or an investigator's Ally: cards that do, an Ally healing itself too. Not a heal only on another asset (Spiritual Resolve), which never sets it off.",
 				fullWidth: true
 			}
 		]
@@ -2063,7 +2069,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'agathaSeal',
 				slug: 'token-sealing-card-usage',
 				label: m.framework_label_seal_cards,
-				why: 'Cards that seal chaos tokens.',
+				why: 'Cards that seal chaos tokens, use sealed ones (Hallow) or pay off sealing (Oculus Mortuum).',
 				fullWidth: true
 			},
 			{
@@ -2168,14 +2174,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'rexClueDropping',
 				slug: 'parallel-front-clue-dropping-card-usage',
 				label: m.framework_label_rex_clue_dropping,
-				why: 'His parallel front swaps placing 1 of his clues and adding 2 curse tokens: the clue dropping archetype, cards that place 1 of your clues (Forewarned) or pay off placing them (Research Notes, Press Pass).',
+				why: "His parallel front swaps placing 1 of his clues and adding 2 curse tokens: the clue dropping archetype, cards that place 1 of your clues (Forewarned) or pay off placing them (Research Notes, Press Pass). Not one that places several at once (Captivating Discovery), which the swap can't replace.",
 				fullWidth: true
 			},
 			{
 				id: 'rexTwoCurses',
 				slug: 'parallel-front-two-curse-token-card-usage',
 				label: m.framework_label_rex_two_curses,
-				why: "The other side of the swap: cards that can add exactly 2 curse tokens, as many as you choose too (Ríastrad, Accursed, Scrimshaw Charm's 1-3).",
+				why: "The other side of the swap: cards that can add exactly 2 curse tokens, as many as you choose too (Ríastrad, Accursed, Scrimshaw Charm's 1-3). Not a number the game sets (Stirring Up Trouble, Justify the Means, Esoteric Method).",
 				fullWidth: true
 			}
 		]
@@ -2188,7 +2194,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'jimCurses',
 				slug: 'parallel-front-curse-token-card-usage',
 				label: m.framework_label_jim_curses,
-				why: 'His parallel front replenishes a charge after a skull or curse token: cards that add curse tokens, or reward resolving them (Favor of the Moon).',
+				why: 'His parallel front replenishes a charge after a skull or curse token: cards that add, remove, seal or pay off curse tokens (Favor of the Moon).',
 				fullWidth: true
 			}
 		]
