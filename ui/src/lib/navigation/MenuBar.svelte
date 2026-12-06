@@ -7,7 +7,7 @@ others open on hover. The arrow keys move between menus and items. As tall as it
 	import { tick } from 'svelte';
 	import { resolveLinkTarget } from '../button/link-target.js';
 	import * as m from '../paraglide/messages.js';
-	import type { Menu, MenuItem } from './menu.js';
+	import { menuDisabled, type Menu, type MenuItem } from './menu.js';
 
 	interface Prop {
 		menus: Menu[];
@@ -25,8 +25,14 @@ others open on hover. The arrow keys move between menus and items. As tall as it
 	const items = () => all('[data-menu-item]:not(:disabled)');
 
 	async function show(index: number, focus?: 'first' | 'last') {
-		open = index;
 		tabStop = index;
+		// A menu with nothing to pick stays shut; its title keeps the focus.
+		if (menuDisabled(menus[index])) {
+			open = null;
+			if (focus) titles()[index]?.focus({ preventScroll: true });
+			return;
+		}
+		open = index;
 		if (!focus) return;
 		await tick();
 		items()
@@ -128,7 +134,8 @@ others open on hover. The arrow keys move between menus and items. As tall as it
 			role="none"
 			class="relative flex"
 			onpointerenter={(e) => {
-				if (e.pointerType === 'mouse' && open !== null && open !== i) void show(i);
+				if (e.pointerType === 'mouse' && open !== null && open !== i && !menuDisabled(menu))
+					void show(i);
 			}}
 		>
 			<button
@@ -137,6 +144,7 @@ others open on hover. The arrow keys move between menus and items. As tall as it
 				data-menu-title
 				aria-haspopup="menu"
 				aria-expanded={open === i}
+				aria-disabled={menuDisabled(menu) || undefined}
 				tabindex={tabStop === i ? 0 : -1}
 				onfocus={() => (tabStop = i)}
 				onclick={(e) => {
@@ -147,10 +155,12 @@ others open on hover. The arrow keys move between menus and items. As tall as it
 					else void show(i, e.detail === 0 ? 'first' : undefined);
 				}}
 				class={[
-					'focus-visible:outline-secondary-500 cursor-pointer px-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2',
-					open === i
-						? 'bg-secondary-200 dark:bg-secondary-800'
-						: 'hover:bg-primary-400/30 dark:hover:bg-primary-700/50'
+					'focus-visible:outline-secondary-500 px-2.5 focus-visible:outline-2 focus-visible:-outline-offset-2',
+					menuDisabled(menu)
+						? 'cursor-default opacity-40'
+						: open === i
+							? 'bg-secondary-200 dark:bg-secondary-800 cursor-pointer'
+							: 'hover:bg-primary-400/30 dark:hover:bg-primary-700/50 cursor-pointer'
 				]}
 			>
 				{menu.label}
