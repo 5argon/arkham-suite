@@ -21,7 +21,10 @@
 
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { profileAwards } from '$lib/components/profile/_framework/profile-awards';
+	import {
+		profileAwards,
+		profileCoverageIndicators
+	} from '$lib/components/profile/_framework/profile-awards';
 	import { classTone } from './class-tone';
 	import CoverageStars from './CoverageStars.svelte';
 	import HoverTip from './HoverTip.svelte';
@@ -40,6 +43,7 @@
 	const scale = $derived(Math.max(1, ...rows.map((r) => r.value)));
 	const width = (r: BarRow) => Math.min(100, (r.value / (r.max ?? scale)) * 100);
 	const awardOf = profileAwards();
+	const indicators = profileCoverageIndicators();
 	const tip = new HoverTipState();
 </script>
 
@@ -69,12 +73,15 @@
 			onmouseenter={(e) => tip.show(r.label, r.detail ?? '', e)}
 			onmouseleave={tip.hide}
 		>
+			<!-- Its color is its own (a class, or the list's), so an award doesn't change it. -->
 			<div class="{classTone(r.tone).fill} h-full rounded" style="width: {width(r)}%"></div>
 		</div>
 		<span class="flex items-center justify-end gap-1.5 text-right tabular-nums">
 			{#if award}<CoverageStars {award} />{/if}
-			<span class={award === 100 ? `${COUNT_ACCENT} font-semibold` : 'text-primary-500'}
-				>{r.text ?? r.value}</span
+			<span
+				class={award === 100 && indicators().text
+					? `${COUNT_ACCENT} font-semibold`
+					: 'text-primary-500'}>{r.text ?? r.value}</span
 			>
 		</span>
 	{/each}

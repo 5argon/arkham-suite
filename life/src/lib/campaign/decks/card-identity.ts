@@ -126,7 +126,7 @@ const isParallelCode = (code: CardCode): boolean => code.startsWith('90');
 /** Printed in a Chapter 2 product: the 2026 Core Set or an Investigator Deck. Such an investigator
  *  is new even where a Chapter 1 one has the same name, while a novella or promo printing (or a
  *  reprint, a parallel) repeats its investigator. */
-const isChapterTwo = (c: Card): boolean => productChapterTwo.includes(c.product);
+export const isChapterTwo = (c: Card): boolean => productChapterTwo.includes(c.product);
 
 let _canonInvestigator: Map<CardCode, CardCode> | null = null;
 function canonInvestigatorMap(): Map<CardCode, CardCode> {
@@ -205,16 +205,6 @@ export function deckBackAsksForChoice(
 	return !!back && asksForChoice(back);
 }
 
-/** A Chapter 2 investigator sharing a name with a Chapter 1 one. */
-export function isChapterTwoNamesake(canon: CardCode): boolean {
-	const card = cardByCode(canon);
-	return (
-		!!card &&
-		isChapterTwo(card) &&
-		investigatorIdentities().some((c) => c.name === card.name && !isChapterTwo(c))
-	);
-}
-
 /** An investigator sharing a name with one of another class in the same chapter. */
 function isClassNamesake(canon: CardCode): boolean {
 	const card = cardByCode(canon);
@@ -226,8 +216,8 @@ function isClassNamesake(canon: CardCode): boolean {
 	);
 }
 
-/** An investigator's name, marked "(Chapter 2)" for a Chapter 2 namesake, and with the class for one
- *  of two classes ("Agatha Crane (Mystic)"). */
+/** An investigator's name, with the class for one of two classes ("Agatha Crane (Mystic)"). A Chapter 2
+ *  namesake has the plain name: its card art tells it apart. */
 export function investigatorName(code: CardCode): string {
 	const card = cardByCode(code);
 	if (!card) return code;
@@ -237,9 +227,7 @@ export function investigatorName(code: CardCode): string {
 			name: card.name,
 			cls: m.shared_class({ class: investigatorClass(canon) })
 		});
-	return isChapterTwoNamesake(canon)
-		? m.investigators_name_chapter_two({ name: card.name })
-		: card.name;
+	return card.name;
 }
 
 /** The printing a deck played as its investigator: the front picked for it, unless that is a

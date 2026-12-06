@@ -23,11 +23,11 @@
 	import type { CountedDecks } from '$lib/campaign/decks/deck-views';
 	import { cardByCode } from '$lib/card-data';
 	import {
+		CoverageBox,
 		DecksModal,
 		DecksModalState,
 		HoverTip,
 		HoverTipState,
-		PANEL,
 		SectionLabel,
 		UsedShare,
 		WidgetEmpty,
@@ -218,7 +218,7 @@
 		</div>
 		{#if cells.length}
 			<div class="flex flex-wrap items-center gap-x-6 gap-y-1">
-				<UsedShare {...share(cells)} />
+				<UsedShare {...share(cells)} frames />
 				{#each bandShares as b (b.band)}
 					<UsedShare label={BAND_LABEL[b.band]()} played={b.played} total={b.total} small />
 				{/each}
@@ -292,9 +292,9 @@
 						     side. Dense flow lets the products after it fill the row before. -->
 						<div class="grid grid-flow-row-dense gap-3 @xl:grid-cols-2 @3xl:grid-cols-3">
 							{#each ch.blocks as b (b.key)}
-								<div class="{PANEL} p-2.5 {isDeckGroup(b.key) ? 'col-span-full' : ''}">
+								<CoverageBox class="p-2.5 {isDeckGroup(b.key) ? 'col-span-full' : ''}">
 									<div class="mb-2">
-										<UsedShare played={b.played} total={b.total} small brief under>
+										<UsedShare played={b.played} total={b.total} small brief under frames>
 											{#snippet lead()}
 												<span
 													class="text-primary-800 dark:text-primary-100 flex items-center gap-1.5 font-semibold"
@@ -325,7 +325,7 @@
 											</div>
 										{/each}
 									</div>
-								</div>
+								</CoverageBox>
 							{/each}
 						</div>
 					{/if}

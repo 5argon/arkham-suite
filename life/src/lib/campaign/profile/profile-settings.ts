@@ -26,6 +26,32 @@ export const ALL_TIERS: readonly DifficultyTier[] = ['easy', 'standard', 'hard',
 export type CoverageAward = 75 | 90 | 100;
 export const COVERAGE_AWARDS: readonly CoverageAward[] = [75, 90, 100];
 
+/** How a coverage award shows: its stars, the tone of its gauge, the tone of the border around it, and
+ *  a full figure in yellow at 100%. */
+export interface CoverageIndicators {
+	stars: boolean;
+	bar: boolean;
+	border: boolean;
+	text: boolean;
+}
+export const DEFAULT_COVERAGE_INDICATORS: CoverageIndicators = {
+	stars: true,
+	bar: false,
+	border: false,
+	text: false
+};
+
+/** The indicators stored, each missing one at its default. */
+export function readCoverageIndicators(stored: unknown): CoverageIndicators {
+	const s = (stored && typeof stored === 'object' ? stored : {}) as Partial<CoverageIndicators>;
+	return {
+		stars: s.stars !== false,
+		bar: s.bar === true,
+		border: s.border === true,
+		text: s.text === true
+	};
+}
+
 export type CampaignGroup = 'chapterOne' | 'chapterOneReturnTo' | 'chapterTwo';
 
 /** What a widget or page is read from, for the settings that hide either: `campaigns` (campaign
@@ -157,6 +183,8 @@ export interface ProfileSettings {
 	taboo?: boolean;
 	/** The coverage awards given; `[]` gives none. */
 	coverageAwards: CoverageAward[];
+	/** How they show; stars only when absent. */
+	coverageIndicators?: CoverageIndicators;
 	/** Take the players' own campaign names out of the `.ahlifepro` file. */
 	stripCampaignNames?: boolean;
 	/** Take their deck names out of it. */
@@ -322,6 +350,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('phaseCards'),
 			full('extraActionCards'),
 			full('actionCountPayoffCards'),
+			full('drawTriggerCards'),
 			full('treacheryHandlingCards'),
 			full('tankCards'),
 			full('chargeSupportCards'),
@@ -392,6 +421,7 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	chapterTwoCardsOnly: false,
 	taboo: true,
 	coverageAwards: [...COVERAGE_AWARDS],
+	coverageIndicators: { ...DEFAULT_COVERAGE_INDICATORS },
 	stripCampaignNames: false,
 	stripDeckNames: false,
 	stripDates: false,
@@ -571,6 +601,7 @@ export function resolveProfileSettings(
 		chapterTwoCardsOnly: p.chapterTwoCardsOnly === true,
 		taboo: (p as { v?: number }).v === 6 ? p.taboo !== false : true,
 		coverageAwards: pickValid(p.coverageAwards, COVERAGE_AWARDS, [...COVERAGE_AWARDS]),
+		coverageIndicators: readCoverageIndicators(p.coverageIndicators),
 		stripCampaignNames: p.stripCampaignNames === true,
 		stripDeckNames: p.stripDeckNames === true,
 		stripDates: p.stripDates === true,

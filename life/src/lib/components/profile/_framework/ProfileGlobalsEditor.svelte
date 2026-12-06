@@ -5,7 +5,13 @@
 
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
-	import { Checkbox, GraphicButton, SectionSeparator, TextButton } from '@5argon/arkham-life-ui';
+	import {
+		Checkbox,
+		GraphicButton,
+		InnerHeading,
+		SectionSeparator,
+		TextButton
+	} from '@5argon/arkham-life-ui';
 	import { ProductIcon } from '@5argon/arkham-icon';
 	import { awardStars } from '$lib/campaign/decks/card-views';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
@@ -15,13 +21,16 @@
 		productChapterOneCampaignExpansions,
 		productChapterOneInvestigatorExpansions,
 		productChapterTwoCampaignExpansions,
-		productCoreSets,
+		productChapterTwoInvestigatorExpansions,
+		productCoreSetsChapterOne,
+		productCoreSetsChapterTwo,
 		productDeckbuildingExpansions,
 		productInvestigatorDeck,
 		productInvestigatorStarterDeck,
 		productOther,
 		productReturnTo,
-		productStandalone,
+		productStandaloneChapterOne,
+		productChapterTwoScenarioPacks,
 		color,
 		Product
 	} from '@5argon/arkham-kohaku';
@@ -29,6 +38,7 @@
 		ALL_TIERS,
 		ALL_CAMPAIGN_GROUPS,
 		COVERAGE_AWARDS,
+		readCoverageIndicators,
 		type CampaignGroup,
 		type CoverageAward,
 		type DifficultyTier,
@@ -48,28 +58,56 @@
 		onChange: (json: string) => void;
 	} = $props();
 
-	const PRODUCT_GROUPS: { label: string; products: Product[] }[] = [
-		{ label: m.framework_product_group_core(), products: productCoreSets },
+	interface ProductGroup {
+		label: string;
+		products: Product[];
+	}
+	/** Products by chapter, then by kind; a kind with nothing out yet is left out. Parallel investigators
+	 *  and promos are Chapter One's. */
+	const PRODUCT_CHAPTERS: { title: string; groups: ProductGroup[] }[] = [
 		{
-			label: m.framework_product_group_campaign(),
-			products: [...productChapterOneCampaignExpansions, ...productChapterTwoCampaignExpansions]
+			title: m.framework_product_chapter_one(),
+			groups: [
+				{ label: m.framework_product_group_core(), products: productCoreSetsChapterOne },
+				{
+					label: m.framework_product_group_campaign(),
+					products: productChapterOneCampaignExpansions
+				},
+				{
+					label: m.framework_product_group_investigator(),
+					products: productChapterOneInvestigatorExpansions
+				},
+				{ label: m.framework_product_group_return_to(), products: productReturnTo },
+				{
+					label: m.framework_product_group_starter_decks(),
+					products: productInvestigatorStarterDeck
+				},
+				{ label: m.framework_product_group_standalone(), products: productStandaloneChapterOne },
+				{ label: m.framework_product_group_other(), products: productOther }
+			]
 		},
 		{
-			label: m.framework_product_group_investigator(),
-			products: productChapterOneInvestigatorExpansions
-		},
-		{
-			label: m.framework_product_group_deckbuilding(),
-			products: productDeckbuildingExpansions
-		},
-		{ label: m.framework_product_group_return_to(), products: productReturnTo },
-		{
-			label: m.framework_product_group_decks(),
-			products: [...productInvestigatorStarterDeck, ...productInvestigatorDeck]
-		},
-		{ label: m.framework_product_group_standalone(), products: productStandalone },
-		{ label: m.framework_product_group_other(), products: productOther }
-	];
+			title: m.framework_product_chapter_two(),
+			groups: [
+				{ label: m.framework_product_group_core_one(), products: productCoreSetsChapterTwo },
+				{
+					label: m.framework_product_group_campaign(),
+					products: productChapterTwoCampaignExpansions
+				},
+				{
+					label: m.framework_product_group_investigator(),
+					products: productChapterTwoInvestigatorExpansions
+				},
+				{
+					label: m.framework_product_group_deckbuilding(),
+					products: productDeckbuildingExpansions
+				},
+				{ label: m.framework_product_group_decks(), products: productInvestigatorDeck },
+				{ label: m.framework_product_group_standalone(), products: productChapterTwoScenarioPacks }
+			]
+		}
+	].map((chapter) => ({ ...chapter, groups: chapter.groups.filter((g) => g.products.length) }));
+	const PRODUCT_GROUPS: ProductGroup[] = PRODUCT_CHAPTERS.flatMap((c) => c.groups);
 	const ALL_PRODUCTS: Product[] = PRODUCT_GROUPS.flatMap((g) => g.products);
 
 	const CAMPAIGN_GROUP_LABELS: Record<CampaignGroup, string> = {
@@ -104,6 +142,9 @@
 	let stripPrivateToo = $state(untrack(() => initialSettings.stripPrivateToo ?? false));
 	let coverageAwards = $state<Set<CoverageAward>>(
 		untrack(() => new Set(initialSettings.coverageAwards))
+	);
+	let indicators = $state(
+		untrack(() => readCoverageIndicators(initialSettings.coverageIndicators))
 	);
 	let splitLevels = $state(untrack(() => initialSettings.splitLevels ?? false));
 	let parallelApart = $state(untrack(() => initialSettings.parallelApart ?? false));
@@ -185,6 +226,7 @@
 			stripDates,
 			stripPrivateToo,
 			coverageAwards: COVERAGE_AWARDS.filter((a) => coverageAwards.has(a)),
+			coverageIndicators: { ...indicators },
 			combineReturnTo,
 			alwaysDefaultLayouts
 		};
@@ -299,7 +341,9 @@
 
 		<section>
 			<SectionSeparator title={m.framework_globals_campaign_groups_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.framework_globals_campaign_groups_description()}</p>
+			<p class="text-primary-500 mb-2 text-sm">
+				{m.framework_globals_campaign_groups_description()}
+			</p>
 			<div class="flex flex-col items-start gap-2">
 				{#each ALL_CAMPAIGN_GROUPS as g (g)}
 					<Checkbox
@@ -404,39 +448,81 @@
 					/>
 				{/each}
 			</div>
+			<p class="text-primary-500 mt-3 mb-2 text-sm">{m.framework_globals_awards_show()}</p>
+			<div class="flex flex-wrap gap-x-4 gap-y-2">
+				<Checkbox
+					small
+					label={m.framework_globals_awards_stars()}
+					bind:checked={indicators.stars}
+					onChange={changed}
+				/>
+				<Checkbox
+					small
+					label={m.framework_globals_awards_bar()}
+					bind:checked={indicators.bar}
+					onChange={changed}
+				/>
+				<Checkbox
+					small
+					label={m.framework_globals_awards_border()}
+					bind:checked={indicators.border}
+					onChange={changed}
+				/>
+				<Checkbox
+					small
+					label={m.framework_globals_awards_text()}
+					bind:checked={indicators.text}
+					onChange={changed}
+				/>
+			</div>
 		</section>
 	{:else}
 		<p class="text-primary-500 text-sm">{m.framework_globals_owned_description()}</p>
-		{#each PRODUCT_GROUPS as group (group.label)}
-			{@const ownedCount = group.products.filter((p) => owned.has(p)).length}
-			{@const allOn = ownedCount === group.products.length}
-			<section>
-				<SectionSeparator title={group.label}>
-					<span class="text-primary-500 ml-1 text-sm">{ownedCount} / {group.products.length}</span>
-					<span class="ml-2 align-middle">
-						<TextButton
-							size="xs"
-							label={allOn ? m.framework_clear_all() : m.framework_select_all()}
-							onClick={() => setGroup(group.products, !allOn)}
-						/>
-					</span>
-				</SectionSeparator>
-				<div class="product-tiles mt-2">
-					{#each group.products as p (p)}
-						<GraphicButton
-							small
-							fill
-							text={productLabel(p)}
-							graphic={`/image/product/${p}.webp`}
-							accentColor={productAccent(p)}
-							active={owned.has(p)}
-							onClick={() => toggleOwned(p)}
+		{#each PRODUCT_CHAPTERS as chapter (chapter.title)}
+			{@const chapterProducts = chapter.groups.flatMap((g) => g.products)}
+			{@const chapterOwned = chapterProducts.filter((p) => owned.has(p)).length}
+			{@const chapterAllOn = chapterOwned === chapterProducts.length}
+			<div class="flex flex-wrap items-baseline gap-x-2">
+				<InnerHeading title={chapter.title} />
+				<span class="text-primary-500 text-sm">{chapterOwned} / {chapterProducts.length}</span>
+				<TextButton
+					size="xs"
+					label={chapterAllOn ? m.framework_clear_all() : m.framework_select_all()}
+					onClick={() => setGroup(chapterProducts, !chapterAllOn)}
+				/>
+			</div>
+			{#each chapter.groups as group (group.label)}
+				{@const ownedCount = group.products.filter((p) => owned.has(p)).length}
+				{@const allOn = ownedCount === group.products.length}
+				<section>
+					<SectionSeparator title={group.label}>
+						<span class="text-primary-500 ml-1 text-sm">{ownedCount} / {group.products.length}</span
 						>
-							<ProductIcon product={p} />
-						</GraphicButton>
-					{/each}
-				</div>
-			</section>
+						<span class="ml-2 align-middle">
+							<TextButton
+								size="xs"
+								label={allOn ? m.framework_clear_all() : m.framework_select_all()}
+								onClick={() => setGroup(group.products, !allOn)}
+							/>
+						</span>
+					</SectionSeparator>
+					<div class="product-tiles mt-2">
+						{#each group.products as p (p)}
+							<GraphicButton
+								small
+								fill
+								text={productLabel(p)}
+								graphic={`/image/product/${p}.webp`}
+								accentColor={productAccent(p)}
+								active={owned.has(p)}
+								onClick={() => toggleOwned(p)}
+							>
+								<ProductIcon product={p} />
+							</GraphicButton>
+						{/each}
+					</div>
+				</section>
+			{/each}
 		{/each}
 	{/if}
 </div>

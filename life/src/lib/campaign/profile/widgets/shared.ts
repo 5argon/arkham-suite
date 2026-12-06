@@ -11,7 +11,8 @@ const WHY: Record<string, string> = {
 	xpCards:
 		'Deck progression: cards that earn experience or victory points, or make upgrading and buying cards cheaper.',
 	healingCards: 'Cards that heal damage or horror, any target.',
-	blessCurseCards: 'Cards that add, remove, seal or reward bless or curse tokens.',
+	blessCurseCards:
+		'Cards that add, remove, seal or reward bless or curse tokens. Also cards for any symbol token or a token by its modifier, which bless and curse tokens are too (Butterfly Effect).',
 	doomPlayCards: 'Cards that place doom on purpose or play with it.',
 	passiveBoostAssets:
 		'Assets with a skill bonus that is always on, conditions or not (Dario El-Amin), not one only during an action (Magnifying Glass).',
@@ -22,7 +23,7 @@ const WHY: Record<string, string> = {
 	tankCards:
 		'Cards that take hits for the team: another investigator\'s attack, damage or horror, or encounter card ("Let me handle this!"), or a teammate\'s damage moved onto your cards.',
 	chargeSupportCards:
-		'Cards that place, move or pool charges for other assets (Recharge, Akachi Onyele).',
+		'Cards that place, move or pool charges for other assets (Recharge, Twila Katherine Price).',
 	secretSupportCards:
 		'Cards that place, move or pool secrets for other assets (Truth from Fiction).',
 	ammoSupportCards:
@@ -31,23 +32,25 @@ const WHY: Record<string, string> = {
 	thornsCards:
 		"Cards that hurt the enemy that attacked: damage to the attacker (Guard Dog, Hunter's Armor) or an attack aimed at it (Counterpunch, Survival Knife). One that hits back because you were hurt is Hurt Payoff too (Guard Dog).",
 	hurtPayoffCards:
-		'Cards that pay you back for being hurt: something gained when you take damage or horror (Detective Sherman, Lesson Learned), damage dealt when it is defeated (Brother Xavier), or hitting the attacker back, which is Thorns too (Guard Dog). Not stopping or healing the hit ("I\'ve had worse…", Bandages).',
+		'Cards that pay you back for being hurt: something gained when you take damage or horror (Detective Sherman, Lesson Learned (2)), damage dealt when it is defeated (Brother Xavier), or hitting the attacker back, which is Thorns too (Guard Dog). Not stopping or healing the hit ("I\'ve had worse…", Bandages).',
 	forbiddenCards:
 		'The cards the latest taboo list forbids, lit by every deck that ran one, also before it was forbidden. Shown only while the taboo list is counted.',
 	extraActionCards:
-		'Cards that give you more actions: additional actions this turn (Leo De Luca, Ace in the Hole), or an action taken at once as if it were your turn (Quick Thinking, Grappling Hook).',
+		'Cards that give you more actions: additional actions this turn (Leo De Luca, Ace in the Hole), or an action taken at once as if it were your turn (Quick Thinking, Swift Reflexes).',
 	actionCountPayoffCards:
-		"Cards that get better for each action you took or spend on them: this turn (Pay Day, Calculated Risk), this round (Center Stage), or on the ability (Chicago Typewriter). What extra actions feed. Not Take the Initiative, which gets worse.",
+		'Cards that get better for each action you took or spend on them: this turn (Pay Day, Calculated Risk), this round (Center Stage), or on the ability (Chicago Typewriter). What extra actions feed. Not Take the Initiative, which gets worse.',
+	drawTriggerCards:
+		'Cards that react to being drawn themselves, mostly to be played on the spot without an action (Cryptic Writings, Winds of Power).',
 	bigHandCards:
-		"Cards that want a big hand: scaling with the cards in it, or raising your hand size (Harvey Walters's cards).",
+		"Cards that want a big hand: scaling with the cards in it, raising your hand size, or starting with more (Harvey Walters's cards, Studious).",
 	handDiscardCards:
 		'Cards that cost discarding cards from your hand (Occult Invocation, Idol of Xanatos): what a big hand pays with.',
 	economyCards:
 		"Cards that gain or give resources, make cards cheaper, pay from a card's stored resources, or play cards at no cost. Not a refund of what the card spent (High Roller).",
 	resourceGainCards:
-		'Cards that gain resources, for you or an investigator you choose: the part of Economy without discounts or plays at no cost. Not a refund of what the card spent (High Roller).',
+		'Cards that gain resources, for you or an investigator you choose: the part of Economy that is income. Not a refund of what the card spent (High Roller), nor moving resources between investigators (Teamwork).',
 	discountCards:
-		"Cards that make cards cheaper: a discount (Charles Ross, Esq.), a play at no cost (Uncage the Soul), or paying from a card's stored resources (Ceremonial Robes). Not a card playing only itself or its copy at no cost (Tristan Botley, Easy Mark), nor moving resources between investigators (Teamwork).",
+		"Cards that make cards cheaper: a discount (Charles Ross, Esq.), a play at no cost (Memories of Another Life), or paying from a card's stored resources (Schoffner's Catalogue). Not a card making only itself cheaper (Extensive Research, Quick Shot) or playing only itself or its copy at no cost (Tristan Botley, Easy Mark), nor moving resources between investigators (Teamwork).",
 	improvisedCards: 'Cards with the Improvised trait.',
 	gambitCards: 'Cards with the Gambit trait, events and skills.',
 	fortuneCards: 'Cards with the Fortune trait, events and skills.',
@@ -59,7 +62,8 @@ const WHY: Record<string, string> = {
 		'Cards that answer a treachery or another encounter card: cancel its revelation (Ward of Protection, Protective Gear, "Fool me once..."), discard or blank it, take it from another investigator ("Let me handle this!") or hand yours over ("You handle this one!"), deal the draws out (First Watch), skip drawing them (A Watchful Peace), ignore what it would make you do (Deny Existence), or get through its test (Tooth of Eztli, Pnakotic Manuscripts). Not a reward for having passed it (Holy Rosary), nor discarding every card in your threat area to escape defeat (Cheat Death).',
 	parleyCards: 'Cards that parley or reward it.',
 	sealCards: "Cards that seal chaos tokens, or only work with sealed ones (ArkhamDB's seal list).",
-	deckSearchCards: 'Cards that search your deck or the encounter deck.',
+	deckSearchCards:
+		'Cards that search your deck or the encounter deck, or pay off being found by a search (Astounding Revelation).',
 	encounterDeckLookCards: 'Cards that look at the encounter deck.',
 	deckDrawCards: 'Cards that draw from your deck.',
 	effectCancelCards: 'Cards that cancel or ignore an effect or a chaos token.',
@@ -67,7 +71,8 @@ const WHY: Record<string, string> = {
 	tokenRevealCards: 'Cards that reveal chaos tokens, more of them, or choose among them.',
 	difficultyReductionCards:
 		"Cards that lower a test's difficulty, a shroud, or an enemy's fight or evade value.",
-	succeedByCards: 'Cards that reward succeeding a test by an amount.',
+	succeedByCards:
+		'Cards that reward succeeding a test by an amount, or change the amount (Daring Maneuver, Lab Coat).',
 	precisionCards:
 		'Cards that reward succeeding by an exact amount, or adjust the amount to reach it.',
 	evadePayoffCards: 'Cards that reward evading an enemy (Pickpocketing).',
@@ -778,6 +783,15 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'extraActionCards',
 		'extra-action-card-usage',
 		m.framework_label_extra_action_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'drawTriggerCards',
+		'draw-trigger-card-usage',
+		m.framework_label_draw_trigger_cards,
 		'playerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',

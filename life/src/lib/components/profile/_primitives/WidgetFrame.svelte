@@ -23,6 +23,8 @@ empty, as a visible blank to fill in.
 	import * as m from '$lib/paraglide/messages.js';
 	import Doc from '$lib/docs/Doc.svelte';
 	import { scenarioIconSet } from './ScenarioSetIcon.svelte';
+	import { profileCoverageIndicators } from '$lib/components/profile/_framework/profile-awards';
+	import { coverageRing, provideCoverageFrame } from './coverage-frame.svelte';
 
 	let {
 		title = null,
@@ -69,6 +71,11 @@ empty, as a visible blank to fill in.
 	);
 	let searchLink = $state<HTMLElement | null>(null);
 	let searchShown = $state(false);
+
+	/** The widget's own coverage, which its border can show. */
+	const coverage = provideCoverageFrame();
+	const indicators = profileCoverageIndicators();
+	const ring = $derived(coverageRing(coverage.award, indicators().border));
 </script>
 
 {#snippet heading()}
@@ -90,7 +97,7 @@ empty, as a visible blank to fill in.
 <section
 	id={slug}
 	data-widget-title={title ?? undefined}
-	class="widget-frame border-primary-200 dark:border-primary-700 bg-primary-50/40 dark:bg-primary-900/20 relative scroll-mt-[calc(var(--header-height)+var(--band-height,4rem)+0.75rem)] overflow-hidden rounded-lg border"
+	class="widget-frame border-primary-200 dark:border-primary-700 bg-primary-50/40 dark:bg-primary-900/20 relative scroll-mt-[calc(var(--header-height)+var(--band-height,4rem)+0.75rem)] overflow-hidden rounded-lg border {ring}"
 >
 	{#if title}
 		<div

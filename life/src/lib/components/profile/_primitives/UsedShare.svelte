@@ -1,8 +1,12 @@
-<!-- @component How much of a set of cards was used, "52% used (23 / 44)", with a gauge of the share. One star from 75%, two from 90%, three when every one was used, each only where the profile's settings give it; the stars hover to what they stand for. `small`, `brief` and `under` fit it to tighter places, and `lead` puts a heading on its line. -->
+<!-- @component How much of a set of cards was used, "52% used (23 / 44)", with a gauge of the share. One star from 75%, two from 90%, three when every one was used, each only where the profile's settings give it; the stars hover to what they stand for. `small`, `brief` and `under` fit it to tighter places, and `lead` puts a heading on its line. The profile can show the award on the gauge's tone too, and with `frames`, on the border of the box or widget it is the coverage of. -->
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+	import { untrack, type Snippet } from 'svelte';
 	import { sharePercent } from '$lib/campaign/decks/card-views';
-	import { profileAwards } from '$lib/components/profile/_framework/profile-awards';
+	import {
+		profileAwards,
+		profileCoverageIndicators
+	} from '$lib/components/profile/_framework/profile-awards';
+	import { claimCoverageFrame, coverageFill } from './coverage-frame.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 	import CoverageStars from './CoverageStars.svelte';
 	import HoverTip from './HoverTip.svelte';
@@ -17,7 +21,8 @@
 		text: wording,
 		small = false,
 		brief = false,
-		under = false
+		under = false,
+		frames = false
 	}: {
 		played: number;
 		total: number;
@@ -33,14 +38,24 @@
 		brief?: boolean;
 		/** A thin gauge under the line, as wide as the box, in place of one beside the text. */
 		under?: boolean;
+		/** It is the coverage of the whole box or widget around it, whose border can show its award. */
+		frames?: boolean;
 	} = $props();
 
 	const awardOf = profileAwards();
 	const percent = $derived(sharePercent({ played, total }));
 	const award = $derived(awardOf({ played, total }));
+	const indicators = profileCoverageIndicators();
+	const fill = $derived(
+		coverageFill(award, indicators().bar) ?? 'bg-primary-400 dark:bg-primary-500'
+	);
+	// Whether it frames is fixed for its life: a line claims its frame once.
+	if (untrack(() => frames)) claimCoverageFrame(() => award);
 	const text = $derived(wording ?? m.cards_utilization_used({ played, total, percent }));
 	const tone = $derived(
-		award === 100 ? `${COUNT_ACCENT} font-semibold` : 'text-primary-600 dark:text-primary-400'
+		award === 100 && indicators().text
+			? `${COUNT_ACCENT} font-semibold`
+			: 'text-primary-600 dark:text-primary-400'
 	);
 
 	const tip = new HoverTipState();
@@ -52,10 +67,7 @@
 		aria-hidden="true"
 		class="bg-primary-100 dark:bg-primary-800 block overflow-hidden rounded-full {size}"
 	>
-		<span
-			class="bg-primary-400 dark:bg-primary-500 block h-full rounded-full"
-			style="width: {percent}%"
-		></span>
+		<span class="{fill} block h-full rounded-full" style="width: {percent}%"></span>
 	</span>
 {/snippet}
 

@@ -210,3 +210,52 @@
 .doc-body img {
 	@apply border-primary-200 dark:border-primary-700 mx-auto my-4 block max-w-full rounded-lg border;
 }
+
+/* Coverage awards on a gauge and on the border around them (profile settings). A plain gauge turns
+   gold only at 100% (a colored one keeps its color); a border fades to gold at 75%, is gold at 90% and
+   glows softly at 100%, never thicker. Unlayered, so they win over the utilities. */
+.coverage-fill-100 {
+	background-color: color-mix(in oklab, var(--color-secondary-500) 90%, var(--color-primary-400));
+}
+.coverage-ring-90,
+.coverage-ring-100 {
+	border-color: color-mix(in oklab, var(--color-secondary-500) 90%, var(--color-primary-200));
+}
+.dark .coverage-ring-90,
+.dark .coverage-ring-100 {
+	border-color: color-mix(in oklab, var(--color-secondary-500) 85%, var(--color-primary-700));
+}
+/* 75%: halfway there, a diagonal from the plain border to the gold one. A gradient can't be a border
+   color, so it is a ring over the border, masked to its width; the border under it goes clear. */
+.coverage-ring-75 {
+	--ring-from: var(--color-primary-200);
+	--ring-to: color-mix(in oklab, var(--color-secondary-500) 90%, var(--color-primary-200));
+	position: relative;
+	border-color: transparent;
+}
+.dark .coverage-ring-75 {
+	--ring-from: var(--color-primary-700);
+	--ring-to: color-mix(in oklab, var(--color-secondary-500) 85%, var(--color-primary-700));
+}
+.coverage-ring-75::after {
+	content: '';
+	position: absolute;
+	inset: -1px;
+	z-index: 1;
+	padding: 1px;
+	border-radius: inherit;
+	background: linear-gradient(to bottom right, var(--ring-from), var(--ring-to));
+	-webkit-mask:
+		linear-gradient(#000 0 0) content-box,
+		linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	pointer-events: none;
+}
+/* A widget frame clips what goes past its padding, so its ring sits just inside. */
+.widget-frame.coverage-ring-75::after {
+	inset: 0;
+}
+.coverage-ring-100 {
+	box-shadow: 0 0 12px -5px color-mix(in oklab, var(--color-secondary-400) 80%, transparent);
+}

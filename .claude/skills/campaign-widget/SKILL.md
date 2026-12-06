@@ -127,6 +127,7 @@ Use them instead of writing the colour classes again.
 | A wall of square tiles lit by count | `LitTileGrid` (`wideRows` for a second row layout when wide) | A tile takes a card `code` (art + default label) or an `image`; hover `detail` via `tallyDetail` from `utils/difficulty.ts`. A tile with no image shows its name inside instead of below. It is a size container, so in a shrink-wrapped flex parent give its wrapper a width. |
 | A single card or portrait thumbnail | `CardThumb` | `code` or `src`; alt/title default to the card name; `dim` greys an unreached one. |
 | A thumb beside or above its numbers | `ThumbStats` | `position` beside \| above, snippets `thumb` and `children`. |
+| A bordered box whose border shows the award of its coverage line | `CoverageBox` | A `PANEL` with a coverage frame; the `UsedShare` inside that is its whole coverage takes `frames`. `class` adds to it. |
 | A `×n` count, dash at zero | `TimesCount` | `value` or `tally` (difficulty hover); tone `COUNT_ACCENT` by default. |
 | An achievement's trophy and `×count` | `AchievementMark` | `earned`, `count`; the title is its children, the count follows it. |
 | A campaign as a square of its art with its icon on a coloured bar | `CampaignSquare` (`$lib/components/campaign`) | `campaignCode`, `dimmed`, `compact`; the parent sets size, corners and border. Never the `campaign-background` images: they are pale reference-card art for white paper. |
@@ -243,8 +244,11 @@ These pages read decks, not logs. Their data is the deck career:
   `small` with a `label` for a part of the set; `brief` shows only "23/44", `under` puts a thin gauge
   under the line, `lead` puts a heading on it). Shares round down, so 100% means every one. A
   `share` on a `BarList` row or a `StatNumbers` stat earns the same stars (`CoverageStars`). Which of the
-  three awards are given is a setting (`coverageAwards`), read through `profileAwards()`; only with the
-  100% one does a full share turn yellow.
+  three awards are given is a setting (`coverageAwards`), read through `profileAwards()`. How they show
+  is another (`coverageIndicators`: `stars`, `bar`, `border`, `text`), read through
+  `profileCoverageIndicators()`. A full share turns yellow only with the 100% award and `text` on.
+  `frames` marks the `UsedShare` that is the whole coverage of its box or widget, so the border can show
+  its award. A box that should is a `CoverageBox` in place of a `{PANEL}` div.
 - A decklist is optional: a deck recorded with only its investigator still counts as a deck. Widgets
   that read lists say how many lists they read and show `decks_no_lists` when there are none.
 

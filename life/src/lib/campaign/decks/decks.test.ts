@@ -61,6 +61,7 @@ import {
 	deckFrontCode,
 	hasCorePrinting,
 	investigatorIdentities,
+	isChapterTwo,
 	investigatorName
 } from './card-identity';
 import {
@@ -150,7 +151,7 @@ describe('card identity', () => {
 		// The 2026 Core Set's and the Investigator Decks' versions only share a name.
 		for (const code of ['12001', '12004', '12007', '12010', '60151', '60251', '60451'])
 			expect(canonInvestigator(code)).toBe(code);
-		expect(investigatorName('12001')).toBe('Daniela Reyes (Chapter 2)');
+		expect(investigatorName('12001')).toBe('Daniela Reyes');
 		expect(investigatorName('08001')).toBe('Daniela Reyes');
 		expect(investigatorSlug('12001')).toBe('12001');
 		expect(investigatorSlug('98010')).toBe('05001');
@@ -205,10 +206,15 @@ describe('card identity', () => {
 		expect(getAllCards().filter((c) => c.duplicateOf)).toHaveLength(linked.length);
 	});
 
-	it('lists each investigator once', () => {
-		const names = investigatorIdentities().map((c) => investigatorName(c.code));
-		expect(new Set(names).size).toBe(names.length);
-		expect(names).toContain('Roland Banks');
+	it('lists each investigator once, with a name once per chapter', () => {
+		const ids = investigatorIdentities();
+		expect(new Set(ids.map((c) => c.code)).size).toBe(ids.length);
+		// A Chapter 2 namesake shares its Chapter 1 name; two of a class within a chapter never do.
+		for (const two of [false, true]) {
+			const names = ids.filter((c) => isChapterTwo(c) === two).map((c) => investigatorName(c.code));
+			expect(new Set(names).size).toBe(names.length);
+		}
+		expect(ids.map((c) => investigatorName(c.code))).toContain('Roland Banks');
 	});
 });
 

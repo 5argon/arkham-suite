@@ -2,7 +2,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import type { CardCode } from '@5argon/arkham-kohaku';
-import { cardByCode } from '$lib/card-data';
+import { cardByCode, getAllCards } from '$lib/card-data';
 import cardTags from '$lib/data/card-tags.json';
 import { DEFAULT_PROFILE_SETTINGS } from '$lib/campaign/profile/profile-settings';
 import { WIDGET_CATALOGUE } from '$lib/campaign/profile/profile-widgets';
@@ -38,6 +38,15 @@ const texts = new Map<string, string>(
 			)
 		: []
 );
+/** Reprints by the card they reprint. The export has some cards only under a reprint's code (the
+ *  Core Set investigators under the Revised Core Set's). */
+const reprints = new Map<string, string[]>();
+for (const c of getAllCards()) {
+	if (c.duplicateOf) reprints.set(c.duplicateOf, [...(reprints.get(c.duplicateOf) ?? []), c.code]);
+}
+/** A card's text, or a reprint's when the export has only that. */
+const textOf = (code: string): string | undefined =>
+	texts.get(code) || reprints.get(code)?.map((r) => texts.get(r)).find(Boolean);
 const TAGS = (cardTags as { cards: Record<string, string[]> }).cards;
 
 const payload = buildSubjectPayload(createEmptyDatabase({ name: 'x' }), ACCOUNT_SUBJECT);
@@ -81,8 +90,8 @@ function currentSections(): Section[] {
 			const about = [
 				`title: ${title}`,
 				...(def.why ? [`why: ${def.why}`] : []),
-				...(investigator && texts.get(investigator) ? [`ability: ${texts.get(investigator)}`] : []),
-				...(parallel && texts.get(parallel) ? [`parallel ability: ${texts.get(parallel)}`] : []),
+				...(investigator && textOf(investigator) ? [`ability: ${textOf(investigator)}`] : []),
+				...(parallel && textOf(parallel) ? [`parallel ability: ${textOf(parallel)}`] : []),
 				...(search ? [`rule: ${searchQueryOf(search)}`] : [])
 			];
 			sections.push({
@@ -127,10 +136,10 @@ function cardForReview(code: string): string {
 	const bonded = card?.bondedCardsCardCodes ?? [];
 	return [
 		`- ${code} ${nameOf(code)} (${facts.join(', ')})`,
-		`  text: ${texts.get(code) || '(not in the tags export)'}`,
+		`  text: ${textOf(code) || '(not in the tags export)'}`,
 		`  tags: ${(TAGS[code] ?? []).join(' ') || '(none)'}`,
 		...bonded.map(
-			(b) => `  bonded ${b} ${nameOf(b)}: ${texts.get(b) ?? ''} [${(TAGS[b] ?? []).join(' ')}]`
+			(b) => `  bonded ${b} ${nameOf(b)}: ${textOf(b) ?? ''} [${(TAGS[b] ?? []).join(' ')}]`
 		)
 	].join('\n');
 }

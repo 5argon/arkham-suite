@@ -254,6 +254,29 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		expect(awards([100, 50, '75'])).toEqual([100]);
 	});
 
+	it('shows awards with stars only unless told otherwise, each missing indicator at its default', () => {
+		const indicators = (raw: unknown) =>
+			resolveProfileSettings(JSON.stringify({ v: 6, coverageIndicators: raw })).coverageIndicators;
+		expect(resolveProfileSettings(JSON.stringify({ v: 6 })).coverageIndicators).toEqual({
+			stars: true,
+			bar: false,
+			border: false,
+			text: false
+		});
+		expect(indicators({ border: true })).toEqual({
+			stars: true,
+			bar: false,
+			border: true,
+			text: false
+		});
+		expect(indicators({ stars: false, text: true })).toEqual({
+			stars: false,
+			bar: false,
+			border: false,
+			text: true
+		});
+	});
+
 	it('checkboxes start unticked unless told otherwise', () => {
 		expect(resolveProfileSettings(null)).toMatchObject({
 			splitLevels: false,

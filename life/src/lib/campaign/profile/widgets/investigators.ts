@@ -105,8 +105,8 @@ export interface TraitAccess {
 	eitherBack?: CardCode[];
 }
 
-/** The traits the regular backs let cards in by. The abilities of Marie Lambeau, Wilson Richards
- *  and Michael McGlen name one. */
+/** The traits the regular backs let cards in by. The abilities of Wilson Richards and Michael McGlen
+ *  name theirs, so their own class counts too. */
 export const REGULAR_BACK_TRAITS: TraitAccess[] = [
 	// Kōhaku Narukami; Father Mateo
 	{
@@ -150,7 +150,6 @@ export const REGULAR_BACK_TRAITS: TraitAccess[] = [
 	{ id: 'regularPracticed', trait: 'practiced', investigators: ['07002'] },
 	// Ursula Downs
 	{ id: 'regularRelic', trait: 'relic', investigators: ['04002'], accessOnly: ['04002'] },
-	// Marie Lambeau
 	// Akachi Onyele, Marie Lambeau, Kōhaku Narukami
 	{
 		id: 'regularOccult',
@@ -272,12 +271,18 @@ function traitWidgets(
 	label: (a: { cards: string }) => string
 ): InvestigatorWidgetModule {
 	const cards = () => m.framework_trait({ trait });
+	const what = trait === 'seal' ? 'Cards that seal chaos tokens' : `Cards with the ${trait} trait`;
+	const scope = !accessOnly?.length
+		? ''
+		: accessOnly.length === investigators.length
+			? ' (from other classes, where only those count)'
+			: ' (from other classes only, for an investigator whose ability does not name it)';
 	return investigatorWidgets(investigators, [
 		{
 			id,
 			slug,
 			label: () => label({ cards: cards() }),
-			why: `Cards with the ${trait} trait, which the investigator's deckbuilding singles out (from other classes, where only those count).`,
+			why: `${what}, which the investigator's deckbuilding singles out${scope}.`,
 			investigatorLabel: ({ investigator, cls }) => {
 				const shown = accessOnly?.includes(investigator)
 					? m.framework_trait_other_classes({ cls, cards: cards() })
@@ -349,7 +354,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'rexSucceedBy',
 				slug: 'investigation-succeed-by-card-usage',
 				label: m.framework_label_investigation_succeed_by_cards,
-				why: 'His ability rewards succeeding an investigation by 2 or more: Succeed By cards an investigation can use, on an investigation or general. Not ones only on a Fight, Evade or Parley (Switchblade), nor skills without an intellect or wild icon (Overpower).',
+				why: 'His ability rewards succeeding an investigation by 2 or more: Succeed By cards an investigation can use, on an investigation or general. Not ones only on a Fight, Evade or Parley (Switchblade), nor skills without an intellect or wild icon (Nimble).',
 				fullWidth: true
 			}
 		]
@@ -376,7 +381,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'skidsResourceGain',
 				slug: 'resource-gaining-card-usage',
 				label: m.framework_label_resource_gain_cards,
-				why: 'His regular front buys an extra action for 2 resources every turn and brings no money in, and his parallel front gambles resources to double them, a big-money build: cards that gain resources, for him or an investigator he chooses, counted on every deck of his. Not a refund of what the card spent (High Roller), nor a discount or a play at no cost (Economy).',
+				why: 'His regular front buys an extra action for 2 resources every turn, and his parallel front gambles resources to double them, a big-money build: cards that gain resources, for him or an investigator he chooses, counted on every deck of his. Not a refund of what the card spent (High Roller), nor a discount or a play at no cost (Economy).',
 				fullWidth: true
 			}
 		]
@@ -389,7 +394,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'bigMoneyUsage',
 				slug: 'big-money-card-usage',
 				label: m.framework_label_big_money_cards,
-				why: "Jenny's elder sign counts her resources, and Preston's gains go to Family Inheritance: cards that want a big resource pool or grow it (Well Connected, Easy Street, The Black Fan), or spend from it and get it back (High Roller).",
+				why: "Jenny's elder sign counts her resources, and Preston's gains go to Family Inheritance: cards that want a big resource pool or grow stronger with it (Well Connected, Easy Street, The Black Fan), or spend from it and get it back (High Roller).",
 				fullWidth: true
 			},
 			{
@@ -417,7 +422,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'statFreeSupport',
 				slug: 'support-card-usage',
 				label: m.framework_label_support_cards,
-				why: 'Helping the others is what they can do best: support cards, which draw, heal, give resources, commit to their tests or move them.',
+				why: 'Helping the others is what they can do best: support cards, which draw, heal, give resources, commit to their tests, move them, give them actions or take hits for them.',
 				fullWidth: true
 			}
 		]
@@ -450,7 +455,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'peteExhaustingAssets',
 				slug: 'self-exhausting-asset-usage',
 				label: m.framework_label_self_exhausting_assets,
-				why: 'His ability readies an asset: assets with an ability that exhausts them, so readying gives another use. Duke is his signature and stays out like every signature.',
+				why: "His ability readies an asset: assets with an ability that exhausts them, so readying gives another use. Duke is his signature and stays out like every signature. Not one played under another investigator's control (Solemn Vow) or removed as it exhausts (Bianca).",
 				fullWidth: true
 			}
 		]
@@ -514,7 +519,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'akachiCharges',
 				slug: 'charges-card-usage',
 				label: m.framework_label_charges_cards,
-				why: 'Her ability adds a charge to an asset entering play with charges: assets that start with charges.',
+				why: 'Her ability adds a charge to each asset with Uses (charges) as it enters play: those assets, Uses (0 charges) ones too.',
 				fullWidth: true
 			}
 		]
@@ -579,7 +584,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'leoAllySupport',
 				slug: 'ally-support-card-usage',
 				label: m.framework_label_ally_support_cards,
-				why: 'Cards that support allies: more ally slots, or putting and swapping allies into play (Hit and Run, Calling in Favors, Charisma).',
+				why: 'Cards that support allies: more ally slots, putting, trading and readying allies, or toughening them (Hit and Run, Calling in Favors, Charisma, Trusted).',
 				fullWidth: true
 			}
 		]
@@ -604,14 +609,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			{
 				id: 'mateoElderSign',
 				slug: 'elder-sign-forcing-card-usage',
-				label: m.framework_label_mateo_elder_sign,
+				label: m.framework_label_elder_sign_forcing_regular_front,
 				why: 'His regular front turns an auto-fail into an elder sign, and his elder sign succeeds: cards that make an elder sign, treating a token as one or resolving its effect (Seal of the Elder Sign, Eucatastrophe, Miracle Wish through its bonded Evanescent Ascension). Not ones that seal it away (Crystalline Elder Sign).',
 				fullWidth: true
 			},
 			{
 				id: 'mateoTokenManipulation',
 				slug: 'regular-front-token-manipulation-card-usage',
-				label: m.framework_label_mateo_token_manipulation,
+				label: m.framework_label_token_manipulation_regular_front,
 				why: 'Beside the forcing ones, cards that make an elder sign turn up more often: reveal more or another, choose, predict, or seal other tokens away (Olive McBride, Grotesque Statue).',
 				fullWidth: true
 			}
@@ -625,7 +630,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'mateoBless',
 				slug: 'parallel-front-bless-token-card-usage',
 				label: m.framework_label_mateo_bless,
-				why: 'His parallel front seals and resolves bless tokens: bless token cards either back can take.',
+				why: 'His parallel front seals and resolves bless tokens: bless token cards either back can take, and cards that want any symbol token.',
 				fullWidth: true
 			}
 		]
@@ -659,7 +664,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'calvinNearDeath',
 				slug: 'near-death-payoff-card-usage',
 				label: m.framework_label_near_death,
-				why: 'Cards better the more hurt you are: little health or sanity left (Desperate Search, Sacrificial Doll), or scaling with the damage or horror on you (Fight or Flight).',
+				why: 'Cards better the more hurt you are: little health or sanity left (Desperate Search, Meat Cleaver), or scaling with the damage or horror on you (Fight or Flight).',
 				fullWidth: true
 			}
 		]
@@ -758,7 +763,42 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'successfulInvestigationPayoffUsage',
 				slug: 'successful-investigation-payoff-card-usage',
 				label: m.framework_label_successful_investigation_payoff_cards,
-				why: 'His ability draws a card after he successfully investigates, at ST.6: cards that also trigger then (Dr. Milan Christopher, Scavenging), so one investigation sets off both.',
+				why: 'His ability draws a card after he successfully investigates, at ST.6: cards that also trigger then (Dr. Milan Christopher, Dorothy Simmons), so one investigation sets off both.',
+				fullWidth: true
+			},
+			{
+				id: 'joe2InvestigateAssets',
+				slug: 'investigate-asset-usage',
+				label: m.framework_label_investigate_assets,
+				why: 'After a successful investigation he draws a card, once a round: assets with a bold Investigate (Flashlight, Fingerprint Kit).',
+				fullWidth: true
+			},
+			{
+				id: 'joe2InvestigateEvents',
+				slug: 'investigate-event-usage',
+				label: m.framework_label_investigate_events,
+				why: 'The same draw from an event: events with a bold Investigate (Seeking Answers, Unearth the Ancients).',
+				fullWidth: true
+			},
+			{
+				id: 'joe2DrawTrigger',
+				slug: 'draw-trigger-card-usage',
+				label: m.framework_label_draw_trigger_cards,
+				why: 'His draws come on his turn, as he investigates: cards that react to being drawn, played on the spot without an action (Cryptic Writings).',
+				fullWidth: true
+			},
+			{
+				id: 'joe2HandDiscard',
+				slug: 'hand-discarding-card-usage',
+				label: m.framework_label_hand_discard_cards,
+				why: 'He draws more than he can play: cards that cost discarding cards from your hand, which his draws pay for.',
+				fullWidth: true
+			},
+			{
+				id: 'joe2BigHand',
+				slug: 'big-hand-card-usage',
+				label: m.framework_label_big_hand_cards,
+				why: 'His hand grows as he investigates: cards that want a big hand, scaling with the cards in it, raising your hand size or starting with more (Studious).',
 				fullWidth: true
 			}
 		]
@@ -868,7 +908,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'silasResultSkills',
 				slug: 'success-or-failure-bonus-skill-usage',
 				label: m.framework_label_result_bonus_skills,
-				why: "Skills that give something more if the test succeeds or fails, or by how much (Deduction, Daring): seeing the token first, he can take one back when the result won't be the one it needs.",
+				why: "Skills that give something more if the test succeeds or fails, or by how much (Guts, Take Heart): seeing the token first, he can take one back when the result won't be the one it needs.",
 				fullWidth: true
 			}
 		]
@@ -888,7 +928,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'danielaAttackCancel',
 				slug: 'attack-canceling-card-usage',
 				label: m.framework_label_attack_cancel_cards,
-				why: 'Her ability answers an attack even if it was canceled: cards that cancel an attack (Dodge, Hypnotic Gaze), so she is attacked without being hurt.',
+				why: 'Her ability answers an attack even if it was canceled: cards that cancel an attack (Dodge, Hand of Fate), so she is attacked without being hurt.',
 				fullWidth: true
 			}
 		]
@@ -915,6 +955,13 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				slug: 'unconditional-event-usage',
 				label: m.framework_label_unconditional_events,
 				why: 'He can play the top card of his deck: events with nothing to wait for, which can just be played as a bonus (Emergency Cache, Deep Knowledge). One with a window to play in, or an enemy, clue or asset in play to act on, is left out.',
+				fullWidth: true
+			},
+			{
+				id: 'normanDrawTrigger',
+				slug: 'draw-trigger-card-usage',
+				label: m.framework_label_draw_trigger_cards,
+				why: "His top card is always revealed, so he draws one of these on his turn when it is on top, to play it without an action. One drawn at the wrong time, as in the upkeep, goes back on top with Livre d'Eibon (or his Elder Sign) to be drawn again: cards that react to being drawn (Cryptic Writings, Winds of Power).",
 				fullWidth: true
 			}
 		]
@@ -948,14 +995,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'trishClueConsequence',
 				slug: 'clue-consequence-card-usage',
 				label: m.framework_label_clue_consequence_cards,
-				why: "Clues discovered as a skill test's result, in ST.7 (Interrogate, Deduction), which her reaction follows.",
+				why: "Clues discovered as a skill test's result, in ST.7 (Eavesdrop, Deduction), which her reaction follows.",
 				fullWidth: true
 			},
 			{
 				id: 'trishCluesWhileEngaged',
 				slug: 'clue-discovering-while-engaged-card-usage',
 				label: m.framework_label_clues_while_engaged_cards,
-				why: 'Clues discovered without an action that provokes attacks of opportunity, so while an enemy is engaged with her: a Fast event (Working a Hunch), an action that says so (Scene of the Crime), or a Fight, Evade or Parley.',
+				why: 'Clues discovered without an action that provokes attacks of opportunity, so while an enemy is engaged with her: a Fast event (Working a Hunch), an action that says so (Ghastly Revelation), or a Fight, Evade or Parley.',
 				fullWidth: true
 			},
 			{
@@ -969,7 +1016,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'trishEnemyPresence',
 				slug: 'enemy-presence-card-usage',
 				label: m.framework_label_enemy_presence_cards,
-				why: 'Her ability needs an enemy where she finds clues: cards better with an enemy at her location or an exhausted one (Scene of the Crime, Clean Sneak), or that keep one engaged (String Along) or exhausted (Handcuffs) instead of getting rid of it.',
+				why: 'Her ability needs an enemy where she finds clues: cards better with an enemy at her location or an exhausted one (Fame, Clean Sneak), or that keep one engaged (String Along) or exhausted (Disguise) instead of getting rid of it.',
 				fullWidth: true
 			}
 		]
@@ -1017,7 +1064,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'patriceHandDiscard',
 				slug: 'hand-discarding-card-usage',
 				label: m.framework_label_hand_discard_cards,
-				why: 'Her hand refills every upkeep, so cards that cost discarding from it are cheap for her (Cornered, Occult Invocation).',
+				why: 'Her hand refills every upkeep, so cards that cost discarding from it are cheap for her (Cornered, Idol of Xanatos).',
 				fullWidth: true
 			},
 			{
@@ -1093,7 +1140,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'mandyDeckSearch',
 				slug: 'deck-search-card-usage',
 				label: m.framework_label_deck_search_cards,
-				why: 'Her ability rewards searching your deck: cards that search it.',
+				why: 'Her ability rewards searching your deck: cards that search it, or that pay off when a search finds them (Astounding Revelation).',
 				fullWidth: true
 			},
 			{
@@ -1127,7 +1174,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'tommyDefeatPayoff',
 				slug: 'defeat-payoff-card-usage',
 				label: m.framework_label_defeat_payoff,
-				why: "When an asset of his is defeated he gains a resource for each damage and horror on it and shuffles it back: cards that do something of their own when an asset is defeated (Rookie Cop's clue, Bodyguard's damage, Brother Xavier, Decorated Skull), so a defeat pays twice. Not one that exiles itself on defeat (Leather Coat, Cherished Keepsake), which leaves the game instead of coming back.",
+				why: "When an asset of his is defeated he gains a resource for each damage and horror on it and shuffles it back: cards that do something of their own when an asset is defeated (Rookie Cop's clue, Bodyguard's damage, Brother Xavier, Tetsuo Mori), so a defeat pays twice. Not one that exiles itself on defeat (Leather Coat, Cherished Keepsake), which leaves the game instead of coming back, nor one that only shuffles itself back, as he does (Improvised Shield, Profane Idol).",
 				fullWidth: true
 			}
 		]
@@ -1142,6 +1189,27 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				label: m.framework_label_science_assets,
 				why: 'Science assets, which her ability rewards.',
 				fullWidth: true
+			},
+			{
+				id: 'kateLeavingAssets',
+				slug: 'self-removing-science-tool-asset-usage',
+				label: m.framework_label_self_removing_science_tools,
+				why: 'A clue she moved onto an asset is placed on her location when the asset leaves play: Science and Tool assets that leave play by their own text, discarded by an effect (Chemistry Set), as a cost (Ice Pick) or once out of uses (First Aid), or returned to hand (Magnifying Glass).',
+				fullWidth: true
+			},
+			{
+				id: 'kateClueDropPayoff',
+				slug: 'clue-dropping-payoff-card-usage',
+				label: m.framework_label_clue_drop_payoff_cards,
+				why: 'Her assets drop their clues on her location as they leave play: cards rewarded after you place clues (Research Notes, Press Pass).',
+				fullWidth: true
+			},
+			{
+				id: 'kateClueDropping',
+				slug: 'clue-dropping-card-usage',
+				label: m.framework_label_clue_dropping_cards,
+				why: 'More clues to drop for the same payoffs: cards that place 1 of your clues on your location, as an effect or a cost (Forewarned, Quick Study).',
+				fullWidth: true
 			}
 		]
 	),
@@ -1153,7 +1221,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'toolAssetUsage',
 				slug: 'tool-asset-usage',
 				label: m.framework_label_tool_assets,
-				why: 'Tool assets, which their deckbuilding and abilities lean on.',
+				why: "Tool assets, which Joe Diamond's Detective's Colt 1911s frees hands for and Kate Winthrop's ability puts clues on.",
 				fullWidth: true
 			}
 		]
@@ -1181,6 +1249,13 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				label: m.framework_label_creature_allies,
 				why: 'Rod of Animalism adds 2 more ally slots, only for Creatures, and makes them cheaper: Creature Ally assets, which his deck takes of any class.',
 				fullWidth: true
+			},
+			{
+				id: 'charlieExhaustAllies',
+				slug: 'exhausting-ally-usage',
+				label: m.framework_label_exhausting_allies,
+				why: 'Bonnie Walsh readies another Ally after she exhausts: Ally assets with an ability that exhausts them, to use twice a round.',
+				fullWidth: true
 			}
 		]
 	),
@@ -1193,7 +1268,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'evadeActionUsage',
 				slug: 'evade-action-card-usage',
 				label: m.framework_label_evade_cards,
-				why: "They evade a lot: Finn's and Trish's extra action is only for evading, and Rita's ability answers any evade. Cards with a bold Evade, or that take an evade action without one (Grappling Hook, Discipline).",
+				why: "They evade a lot: Finn's and Trish's extra action is only for evading, and Rita's ability answers any evade. Cards with a bold Evade, or that take an evade action without one (Eon Chart).",
 				fullWidth: true
 			},
 			{
@@ -1207,7 +1282,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'successfulEvadePayoffUsage',
 				slug: 'successful-evade-payoff-card-usage',
 				label: m.framework_label_successful_evade_payoff_cards,
-				why: 'Cards rewarding a successful evasion attempt, at ST.6 (Sticky Fingers, Belly of the Beast, Right Under Their Noses). An automatic evade is no successful one, so only their evade actions set these off.',
+				why: 'Cards rewarding a successful evasion attempt, at ST.6 (Sticky Fingers, Belly of the Beast, Right Under Their Noses). An automatic evade is no successful one, so only their evasion attempts set these off.',
 				fullWidth: true
 			},
 			{
@@ -1227,7 +1302,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'kymaniEvasion',
 				slug: 'evasion-card-usage',
 				label: m.framework_label_evasion_cards,
-				why: 'Their ability discards an exhausted enemy they evade, so an enemy left exhausted takes one evade instead of two: cards that evade, automatically too, with or without a test (Cheap Shot after an attack, Breaking and Entering after an investigation, Stray Cat), or exhaust an enemy.',
+				why: 'Their ability discards an exhausted enemy they evade, so an enemy left exhausted takes one evade instead of two: cards that evade, automatically too, with or without a test (Cheap Shot after an attack, Breaking and Entering after an investigation, Under Surveillance), or exhaust an enemy.',
 				fullWidth: true
 			},
 			{
@@ -1241,7 +1316,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'kymaniActionPayoff',
 				slug: 'many-actions-payoff-card-usage',
 				label: m.framework_label_action_count_payoff_cards,
-				why: 'Grappling Hook takes up to 3 actions for the 2 it costs: cards that get better for each action performed this turn or round (Pay Day, Center Stage). Not one that counts actions spent on it (Chicago Typewriter).',
+				why: "Grappling Hook takes up to 3 actions for the 2 it costs: cards that get better for each action performed this turn (Pay Day, Calculated Risk), which Hook's 3 count for, or spent this round (Center Stage). Not one that counts actions spent on it (Chicago Typewriter).",
 				fullWidth: true
 			},
 			{
@@ -1266,6 +1341,389 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			}
 		]
 	),
+	// Daniela Reyes (Chapter 2): fights an enemy after it attacks an investigator at her location
+	investigatorWidgets(
+		['12001'],
+		[
+			{
+				id: 'daniela2Healing',
+				slug: 'healing-card-usage',
+				label: m.framework_label_healing_cards,
+				why: 'She wants enemies attacking at her location, to fight them back: cards that heal damage or horror, for her or the others there.',
+				fullWidth: true
+			},
+			{
+				id: 'daniela2FightEvents',
+				slug: 'fight-event-usage',
+				label: m.framework_label_fight_events,
+				why: 'Her reaction fights the enemy that attacked, with a Fight ability on a card too: events with a bold Fight.',
+				fullWidth: true
+			},
+			{
+				id: 'daniela2FightAssets',
+				slug: 'fight-asset-usage',
+				label: m.framework_label_fight_assets,
+				why: "The same reaction can use an asset's Fight ability, whatever it costs as an action: assets with a bold Fight, such as weapons.",
+				fullWidth: true
+			}
+		]
+	),
+	// Dexter Drake (Chapter 2): after playing an asset, returns another to his hand or plays a different one
+	investigatorWidgets(
+		['12010'],
+		[
+			{
+				id: 'dexter2Assets',
+				slug: 'asset-usage',
+				label: m.framework_label_assets,
+				why: 'His ability works on assets alone: after he plays one, he plays a different one or returns another to his hand. Every asset.',
+				fullWidth: true
+			},
+			{
+				id: 'dexter2FastAssets',
+				slug: 'fast-asset-usage',
+				label: m.framework_label_fast_assets,
+				why: 'A Fast asset is played without an action, so it starts his chain on any turn: Fast assets.',
+				fullWidth: true
+			},
+			{
+				id: 'dexter2CheapAssets',
+				slug: 'cost-0-2-asset-usage',
+				label: m.framework_label_cheap_assets,
+				why: 'The second asset he plays still costs its resources: assets costing 0 to 2, cheap enough to chain.',
+				fullWidth: true
+			},
+			{
+				id: 'dexter2UsesAssets',
+				slug: 'uses-asset-usage',
+				label: m.framework_label_uses_assets,
+				why: 'An asset he returns to his hand comes back full when he plays it again: assets with uses of any kind (ammo, charges, supplies, secrets). Not one that starts empty (Decorated Skull).',
+				fullWidth: true
+			}
+		]
+	),
+	// Isabelle Barnes: 1 direct horror commits a skill from her discard pile, which then goes back into her deck
+	investigatorWidgets(
+		['12013'],
+		[
+			{
+				id: 'isabelleSkills',
+				slug: 'skill-usage',
+				label: m.framework_label_skill_cards,
+				why: 'Her ability commits a skill from her discard pile to her test, then shuffles it back into her deck: skills she can take.',
+				fullWidth: true
+			},
+			{
+				id: 'isabelleHealsHorror',
+				slug: 'heals-horror-card-usage',
+				label: m.framework_label_heals_horror,
+				why: 'Each skill her ability brings back costs 1 direct horror: cards that heal horror.',
+				fullWidth: true
+			},
+			{
+				id: 'isabelleHorrorPayoff',
+				slug: 'horror-taking-payoff-card-usage',
+				label: m.framework_label_horror_taking_payoff,
+				why: "Each skill her ability brings back costs 1 direct horror, so it can pay twice: cards that pay back for taking horror on you (Jim Culver, Sparrow Mask). Not one that wants the horror on itself (Cloak of Resonance), which direct horror can't be, nor only from an enemy attack, nor one that cancels or heals it.",
+				fullWidth: true
+			}
+		]
+	),
+	// Tommy Muldoon (Chapter 2): plays a Firearm asset from his hand with 2 more ammo
+	investigatorWidgets(
+		['60151'],
+		[
+			{
+				id: 'tommy2FirearmAssets',
+				slug: 'firearm-asset-usage',
+				label: m.framework_label_firearm_assets,
+				why: 'His ability plays a Firearm asset from his hand with 2 more ammo, for 1 resource or by discarding a Firearm he controls: Firearm assets.',
+				fullWidth: true
+			},
+			{
+				id: 'tommy2FirearmSupport',
+				slug: 'firearm-support-card-usage',
+				label: m.framework_label_firearm_support_cards,
+				why: 'Cards that support his Firearms without being one, with more ammo, attachments or payoffs (Extra Ammunition, Custom Grip).',
+				fullWidth: true
+			}
+		]
+	),
+	// Carolyn Fern (Chapter 2): discovers a clue after she heals horror from an investigator
+	investigatorWidgets(
+		['60251'],
+		[
+			{
+				id: 'carolyn2HorrorTaking',
+				slug: 'horror-taking-card-usage',
+				label: m.framework_label_horror_taking_cards,
+				why: 'Her ability discovers a clue after she heals horror from an investigator, herself too: cards that make you take horror, as a cost or on a chaos token, so she has horror of her own to heal.',
+				fullWidth: true
+			}
+		]
+	),
+	// André Patel: an additional action after he succeeds at a test by 2 or more during his turn
+	investigatorWidgets(
+		['60351'],
+		[
+			{
+				id: 'andreExtraActions',
+				slug: 'extra-action-card-usage',
+				label: m.framework_label_extra_action_cards,
+				why: 'His ability gives an additional action, and cards that give more stack on it, for the Many Actions Payoff cards to count: cards that give an additional action.',
+				fullWidth: true
+			},
+			{
+				id: 'andreActionPayoff',
+				slug: 'many-actions-payoff-card-usage',
+				label: m.framework_label_action_count_payoff_cards,
+				why: 'His ability gives an additional action once a round: cards that get better for each action taken this turn or round, or spent on them (Pay Day, Chicago Typewriter).',
+				fullWidth: true
+			},
+			{
+				id: 'andreSucceedBy',
+				slug: 'succeed-by-card-usage',
+				label: m.framework_label_succeed_by_cards,
+				why: 'His ability rewards succeeding by 2 or more during his turn, so one test can pay twice: cards that reward succeeding by an amount.',
+				fullWidth: true
+			},
+			{
+				id: 'andreSucceedBySupport',
+				slug: 'succeed-by-support-card-usage',
+				label: m.framework_label_succeed_by_support_cards,
+				why: 'Cards that raise how much a test succeeds by, to reach his 2 (Daring Maneuver, Extravagant Ring, Knight of Swords). Not one that sets it to 0 (Lab Coat, Scrape By), nor one only on a failure.',
+				fullWidth: true
+			}
+		]
+	),
+	// Marie Lambeau (Chapter 2): draws 2 and discards 1 after damage is placed on her
+	investigatorWidgets(
+		['60451'],
+		[
+			{
+				id: 'marie2DamageTaking',
+				slug: 'damage-taking-card-usage',
+				label: m.framework_label_damage_taking_cards,
+				why: 'Her ability draws 2 cards and discards 1 after damage is placed on her, once a phase: cards that make you take damage, as a cost or on a chaos token (Sacrificial Doll, Azure Flame).',
+				fullWidth: true
+			},
+			{
+				id: 'marie2DamagePayoff',
+				slug: 'damage-taking-payoff-card-usage',
+				label: m.framework_label_damage_taking_payoff,
+				why: 'Damage placed on her pays twice with these: cards that pay back for damage on you (Jim Culver). Not one that wants the damage on itself (Guard Dog, Detective Sherman), which her ability never sees, nor one that cancels or heals it.',
+				fullWidth: true
+			},
+			{
+				id: 'marie2HealsDamage',
+				slug: 'heals-damage-card-usage',
+				label: m.framework_label_heals_damage,
+				why: 'She wants damage placed on her again and again, and her elder sign heals 1: cards that heal damage, which make room for more.',
+				fullWidth: true
+			},
+			{
+				id: 'marie2Charges',
+				slug: 'charges-card-usage',
+				label: m.framework_label_charges_cards,
+				why: "Grand-Mère's Charm replenishes a charge for 1 direct damage, which her ability answers: assets that start with charges.",
+				fullWidth: true
+			}
+		]
+	),
+	// Miguel de la Cruz: an additional action each turn only to play an event; his Knapsack plays one at a connecting location
+	investigatorWidgets(
+		['60551'],
+		[
+			{
+				id: 'miguelEvents',
+				slug: 'event-usage',
+				label: m.framework_label_event_usage,
+				why: "His additional action plays events only, and Miguel's Knapsack answers any event he plays: every event.",
+				fullWidth: true
+			},
+			{
+				id: 'miguelNonFastEvents',
+				slug: 'non-fast-event-usage',
+				label: m.framework_label_non_fast_events,
+				why: 'Events played with an action, which his additional action pays for. Not a Fast event, which takes no action, nor a Dilemma, which is never played.',
+				fullWidth: true
+			},
+			{
+				id: 'miguelFightEvents',
+				slug: 'fight-event-usage',
+				label: m.framework_label_fight_events,
+				why: "Fight events, which Miguel's Knapsack can play at a connecting location against an enemy there. Not Evade events: the Knapsack plays an event as if he were there, not engaged with its enemies.",
+				fullWidth: true
+			},
+			{
+				id: 'miguelInvestigateEvents',
+				slug: 'investigate-event-usage',
+				label: m.framework_label_investigate_events,
+				why: "Investigate events, which Miguel's Knapsack can aim at a connecting location, its shroud and its clues.",
+				fullWidth: true
+			},
+			{
+				id: 'miguelClueEvents',
+				slug: 'clue-discovering-event-usage',
+				label: m.framework_label_clue_discovering_events,
+				why: 'Events that discover clues at your location ("Look what I found!", Burn After Reading), which Miguel\'s Knapsack can take from a connecting location.',
+				fullWidth: true
+			},
+			{
+				id: 'miguelRangeEvents',
+				slug: 'ranged-event-usage',
+				label: m.framework_label_ranged_events,
+				why: "Events that already reach a connecting location (Guerrilla Tactics, Stalk Prey): played from one by Miguel's Knapsack, they reach a location further. Not an Evade alone (Bait and Switch), nor one that reaches any location anyway.",
+				fullWidth: true
+			},
+			{
+				id: 'miguelAttachEvents',
+				slug: 'location-attachment-event-usage',
+				label: m.framework_label_location_attachment_events,
+				why: "Events that attach to your location (Snare Trap, Lie in Wait), which Miguel's Knapsack can attach to a connecting location instead.",
+				fullWidth: true
+			}
+		]
+	),
+	// Zoey Samaras: her regular front's elder sign adds damage to an attack
+	investigatorWidgets(
+		['02001'],
+		[
+			{
+				id: 'zoeyElderSign',
+				slug: 'elder-sign-forcing-card-usage',
+				label: m.framework_label_elder_sign_forcing_regular_front,
+				why: "Her regular front's elder sign adds 1 damage only when it comes up on a successful attack, which rarely happens by chance: cards that make an elder sign on purpose, treating a token as one or resolving its effect (Eucatastrophe, Blessing of Isis), from either back, counted on decks with her regular front.",
+				fullWidth: true
+			},
+			{
+				id: 'zoeyTokenManipulation',
+				slug: 'regular-front-token-manipulation-card-usage',
+				label: m.framework_label_token_manipulation_regular_front,
+				why: 'Beside the forcing ones, cards that make an elder sign turn up more often: reveal more or another, choose, predict, or seal other tokens away (Olive McBride, Premonition).',
+				fullWidth: true
+			}
+		]
+	),
+	// Bob Jenkins: an extra action to play Items from the hands of investigators at his location
+	investigatorWidgets(
+		['08016'],
+		[
+			{
+				id: 'bobResourceGain',
+				slug: 'resource-gaining-card-usage',
+				label: m.framework_label_resource_gain_cards,
+				why: 'He can pay for the others: his extra action plays Items from the hands of investigators at his location, under their control, with his resources too. So: cards that gain resources, for him or an investigator he chooses. Not a refund of what the card spent (High Roller), nor a discount or a play at no cost (Economy).',
+				fullWidth: true
+			}
+		]
+	),
+	// Kōhaku Narukami: adds whichever of bless or curse there is less of, and spends 2 of each for an action
+	investigatorWidgets(
+		['10012'],
+		[
+			{
+				id: 'kohakuBless',
+				slug: 'bless-token-card-usage',
+				label: m.framework_label_bless_cards,
+				why: 'The ability keeps bless and curse level, adding whichever there is less of: bless token cards, and cards that want any symbol token.',
+				fullWidth: true
+			},
+			{
+				id: 'kohakuCurse',
+				slug: 'curse-token-card-usage',
+				label: m.framework_label_curse_cards,
+				why: 'The other side of the balance: curse token cards, and cards that want any symbol token.',
+				fullWidth: true
+			},
+			{
+				id: 'kohakuBlessAndCurse',
+				slug: 'bless-and-curse-token-card-usage',
+				label: m.framework_label_bless_and_curse_cards,
+				why: 'Removing 2 bless and 2 curse buys an action, so both kinds are wanted at once: cards that name both tokens (Tempt Fate, Rite of Equilibrium).',
+				fullWidth: true
+			}
+		]
+	),
+	// Hank Samson: may take damage and horror dealt to allies and investigators at his location
+	investigatorWidgets(
+		['10015'],
+		[
+			{
+				id: 'hankThorns',
+				slug: 'thorns-card-usage',
+				label: m.framework_label_thorns_cards,
+				why: 'He takes the damage and horror meant for others at his location, and draws attacks himself: cards that hurt the enemy that attacked (Heroic Rescue, Counterpunch).',
+				fullWidth: true
+			},
+			{
+				id: 'hankHurtPayoff',
+				slug: 'hurt-payoff-card-usage',
+				label: m.framework_label_hurt_payoff_cards,
+				why: 'He is the one who gets hurt: cards that pay off taking damage or horror.',
+				fullWidth: true
+			}
+		]
+	),
+	// Marion Tavares: after she plays an event in her turn, draws 1 and may play a different event
+	investigatorWidgets(
+		['11001'],
+		[
+			{
+				id: 'marionZeroCostEvents',
+				slug: 'zero-cost-event-usage',
+				label: m.framework_label_zero_cost_events,
+				why: 'Her ability chains a second event after the first: events that cost nothing keep the chain going.',
+				fullWidth: true
+			},
+			{
+				id: 'marionFastEvents',
+				slug: 'fast-event-usage',
+				label: m.framework_label_fast_events,
+				why: 'Fast events, which take no action, in or out of the chain.',
+				fullWidth: true
+			}
+		]
+	),
+	// Michael McGlen: gains a resource after spending ammo from a Firearm
+	investigatorWidgets(
+		['11011'],
+		[
+			{
+				id: 'michaelFirearmSupport',
+				slug: 'firearm-support-card-usage',
+				label: m.framework_label_firearm_support_cards,
+				why: 'His ability pays for spending ammo from his Firearms: cards that support Firearms without being one, with more ammo, attachments or payoffs (Extra Ammunition, Custom Grip).',
+				fullWidth: true
+			}
+		]
+	),
+	// Agatha Crane (Seeker): Insight events of any class to level 3
+	investigatorWidgets(
+		['11007'],
+		[
+			{
+				id: 'agathaOffClassInsights',
+				slug: 'off-class-insight-event-usage',
+				label: m.framework_label_off_class_insight_events,
+				why: 'Her Seeker side takes Insight events of any class up to level 3: those not Seeker nor Neutral.',
+				fullWidth: true
+			}
+		]
+	),
+	// Agatha Crane (Mystic): Spell events of any class to level 3
+	investigatorWidgets(
+		['11008'],
+		[
+			{
+				id: 'agathaOffClassSpells',
+				slug: 'off-class-spell-event-usage',
+				label: m.framework_label_off_class_spell_events,
+				why: 'Her Mystic side takes Spell events of any class up to level 3: those not Mystic nor Neutral.',
+				fullWidth: true
+			}
+		]
+	),
 	// Preston Fairmont
 	investigatorWidgets(
 		['05003'],
@@ -1274,7 +1732,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'prestonServices',
 				slug: 'service-card-usage',
 				label: m.framework_label_service_cards,
-				why: 'Service assets, which his money pays for.',
+				why: 'Service events, which his money pays for.',
 				fullWidth: true
 			}
 		]
@@ -1347,7 +1805,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'darrellShroudReduction',
 				slug: 'shroud-reduction-card-usage',
 				label: m.framework_label_shroud_reduction_cards,
-				why: "Cards that reduce a location's shroud, as his evidence does.",
+				why: "Cards that reduce a location's shroud, which eases an investigation the way his evidence eases a test.",
 				fullWidth: true
 			},
 			{
@@ -1381,7 +1839,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'dianaSkills',
 				slug: 'cancel-ignore-skill-usage',
 				label: m.framework_label_diana_skills,
-				why: 'Her ability puts a card that cancels or ignores an effect beneath her, and her Twilight Blade commits skills from there: skills that cancel or ignore an effect or a chaos token (Defiance, Mesmeric Influence), which come back again and again.',
+				why: 'Her ability puts a card that cancels or ignores an effect beneath her, and her Twilight Blade commits skills from there: skills that cancel or ignore an effect or a chaos token (Defiance, Mesmeric Influence), so one copy can be committed twice.',
 				fullWidth: true
 			}
 		]
@@ -1434,14 +1892,14 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'harveyBigHand',
 				slug: 'big-hand-card-usage',
 				label: m.framework_label_big_hand_cards,
-				why: 'He draws a lot: cards that want a big hand, scaling with the cards in it or raising your hand size.',
+				why: 'He draws a lot: cards that want a big hand, scaling with the cards in it, raising your hand size or starting with more (Studious).',
 				fullWidth: true
 			},
 			{
 				id: 'harveyHandDiscard',
 				slug: 'hand-discarding-card-usage',
 				label: m.framework_label_hand_discard_cards,
-				why: 'What a big hand pays with: cards that cost discarding cards from your hand (Occult Invocation, Idol of Xanatos).',
+				why: 'What a big hand pays with: cards that cost discarding cards from your hand (Occult Invocation, Insidious Truths).',
 				fullWidth: true
 			}
 		]
@@ -1456,6 +1914,27 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				label: m.framework_label_precision_cards,
 				why: 'Cards that reward succeeding by an exact amount, or adjust the amount to reach it.',
 				fullWidth: true
+			},
+			{
+				id: 'luciusSucceedBy',
+				slug: 'evasion-succeed-by-card-usage',
+				label: m.framework_label_evasion_succeed_by_cards,
+				why: 'His ability discovers a clue after he successfully evades by 2 or more: Succeed By cards an evasion attempt can use, on an evade or general. Not ones only on a Fight, Investigate or Parley, nor skills without an agility or wild icon.',
+				fullWidth: true
+			},
+			{
+				id: 'luciusEvadeActions',
+				slug: 'evade-action-card-usage',
+				label: m.framework_label_evade_cards,
+				why: 'He wants to evade, and by a margin: cards with a bold Evade, or that take an evade action without one (Slip Away, Eon Chart).',
+				fullWidth: true
+			},
+			{
+				id: 'luciusEvadePayoff',
+				slug: 'evade-payoff-card-usage',
+				label: m.framework_label_evade_payoff_cards,
+				why: 'More from each evade he takes for his clue: cards rewarding an evade, or a successful one (Pickpocketing, Sticky Fingers, Right Under Their Noses).',
+				fullWidth: true
 			}
 		]
 	),
@@ -1467,7 +1946,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'winifredSucceedBy',
 				slug: 'succeed-by-card-usage',
 				label: m.framework_label_succeed_by_cards,
-				why: 'Cards that reward succeeding by an amount.',
+				why: 'Her [elder_sign] returns a committed card for every 2 points she succeeds by: cards that reward succeeding by an amount, or raise it (Daring Maneuver, Extravagant Ring, Knight of Swords).',
 				fullWidth: true
 			}
 		]
@@ -1526,7 +2005,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'maryBless',
 				slug: 'bless-token-card-usage',
 				label: m.framework_label_bless_cards,
-				why: 'Her ability adds bless tokens: bless token cards.',
+				why: 'Her ability adds bless tokens: bless token cards, and cards that want any symbol token.',
 				fullWidth: true
 			}
 		]
@@ -1696,7 +2175,7 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				id: 'rexTwoCurses',
 				slug: 'parallel-front-two-curse-token-card-usage',
 				label: m.framework_label_rex_two_curses,
-				why: "The other side of the swap: cards that can add exactly 2 curse tokens, as many as you choose too (Ríastrad, Accursed, Rite of Equilibrium's X).",
+				why: "The other side of the swap: cards that can add exactly 2 curse tokens, as many as you choose too (Ríastrad, Accursed, Scrimshaw Charm's 1-3).",
 				fullWidth: true
 			}
 		]

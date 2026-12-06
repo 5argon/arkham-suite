@@ -25,7 +25,9 @@ import {
 import { careerOf, countedDecks, type CountedDecks } from '$lib/campaign/decks/deck-views';
 import {
 	costsBetween,
+	isFast,
 	eventWithAction,
+	healsAny,
 	hasAction,
 	hasHealth,
 	hasTrait,
@@ -53,6 +55,8 @@ import {
 	givesPassiveBoost,
 	isBigSpending,
 	isAnyEvadePayoff,
+	isEvadePayoff,
+	healsHorrorFromInvestigatorOrAlly,
 	isSuccessfulEvadePayoff,
 	isSuccessfulInvestigationPayoff,
 	discoversClueEvent,
@@ -91,14 +95,27 @@ import {
 	levelBetween,
 	typeWithTrait,
 	healsDamage,
-	healsHorror
+	healsHorror,
+	leavesPlayItself,
+	isClueDropPayoff,
+	placesOwnClue,
+	isHurtPayoff,
+	isDirectHorrorPayoff,
+	isDamageOnYouPayoff,
+	isSucceedByPayoff,
+	raisesSuccessMargin,
+	isPlayedEvent,
+	isZeroCostEvent,
+	isFastEvent,
+	lacksClass
 } from '$lib/campaign/utils/card-filters';
-import { hasTag } from '$lib/campaign/utils/card-tags';
+import { hasTag, lacksTag, lacksTagWhere } from '$lib/campaign/utils/card-tags';
 import { upgradesOfForms, type Upgrades } from '$lib/campaign/utils/card-forms';
 import {
 	accessOf,
 	allOf,
 	allQueries,
+	anyOf,
 	noneOf,
 	oneOf,
 	queried,
@@ -210,7 +227,6 @@ const ofBack = (back: CardBack, renderer: WidgetRenderer): WidgetRenderer =>
 const backAccess = (c: RenderContext, back: CardBack): string =>
 	accessOf(back === 'parallel' ? (parallelPrinting(inv(c))?.code ?? inv(c)) : inv(c));
 
-/** A search of the cards a back takes that `query` says, when it says them. */
 /** A back's search for a query read when the widget renders: whether a query says its cards exactly can
  *  depend on the profile's taboo setting. */
 const backSearch =
@@ -320,9 +336,10 @@ const traitGrid = (
 			(!accessOnly?.includes(investigator) || ofOtherClass(card, investigator)) &&
 			!(parallelOnly?.includes(investigator) && usableCards(investigator).has(card.code)),
 		eitherBack,
-		// BuildQL can't say "with seal" nor what only the parallel back takes.
+		// BuildQL can't say "with seal", what only the parallel back takes, nor a trait an upgrade gives
+		// (Runic Axe's Relic).
 		(c) =>
-			trait === 'seal' || parallelOnly?.includes(inv(c))
+			trait === 'seal' || parallelOnly?.includes(inv(c)) || hasTrait(trait).buildQl === undefined
 				? null
 				: {
 						scope: backAccess(c, back),
@@ -503,6 +520,87 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	healHorrorPayoff: backGrid('regular', hasTag('timing-after-heal-horror')),
 	healDamagePayoff: backGrid('regular', hasTag('timing-after-heal-damage')),
 	mateoElderSign: frontCards('regular', forcesElderSign),
+	joe2InvestigateAssets: backGrid(
+		'regular',
+		allOf(ofCardType(CardType.Asset), hasAction(BasicAction.Investigate))
+	),
+	joe2InvestigateEvents: backGrid('regular', eventWithAction(BasicAction.Investigate)),
+	joe2DrawTrigger: backGrid('regular', hasTag('timing-after-draw-self')),
+	joe2HandDiscard: backGrid('regular', discardsFromHand),
+	joe2BigHand: backGrid('regular', hasTag('c-big-hand')),
+	dexter2Assets: backGrid('regular', ofCardType(CardType.Asset)),
+	dexter2FastAssets: backGrid('regular', allOf(ofCardType(CardType.Asset), isFast)),
+	dexter2CheapAssets: backGrid('regular', allOf(ofCardType(CardType.Asset), costsBetween(0, 2))),
+	dexter2UsesAssets: backGrid(
+		'regular',
+		allOf(
+			ofCardType(CardType.Asset),
+			hasTag('c-uses'),
+			lacksTagWhere(
+				[
+					'uses-starting-ammo',
+					'uses-starting-charge',
+					'uses-starting-supply',
+					'uses-starting-secret',
+					'uses-starting-evidence',
+					'uses-starting-offering',
+					'uses-starting-resource',
+					'uses-starting-inspiration',
+					'uses-starting-try',
+					'uses-starting-key',
+					'uses-starting-lock',
+					'uses-starting-leyline',
+					'uses-starting-durability',
+					'uses-starting-renown',
+					'uses-starting-rumor',
+					'uses-starting-aether',
+					'uses-starting-shell',
+					'uses-starting-arrow',
+					'uses-starting-time',
+					'uses-starting-lead'
+				],
+				{ value: 0 }
+			)
+		)
+	),
+	isabelleSkills: backGrid('regular', ofCardType(CardType.Skill)),
+	isabelleHealsHorror: backGrid('regular', healsHorror),
+	isabelleHorrorPayoff: backGrid('regular', isDirectHorrorPayoff),
+	tommy2FirearmAssets: backGrid('regular', typeWithTrait(CardType.Asset, 'firearm')),
+	tommy2FirearmSupport: backGrid(
+		'regular',
+		allOf(hasTag('trait-support-firearm'), lacksTrait('firearm'))
+	),
+	carolyn2HorrorTaking: backGrid('regular', hasTag('c-self-harm-horror')),
+	andreExtraActions: backGrid('regular', hasTag('c-extra-actions')),
+	andreActionPayoff: backGrid('regular', isActionCountPayoff),
+	andreSucceedBy: backGrid('regular', isSucceedByPayoff),
+	andreSucceedBySupport: backGrid('regular', raisesSuccessMargin),
+	marie2DamageTaking: backGrid('regular', hasTag('c-self-harm-damage')),
+	marie2DamagePayoff: backGrid('regular', isDamageOnYouPayoff),
+	marie2HealsDamage: backGrid('regular', healsDamage),
+	marie2Charges: backGrid('regular', hasTag('uses-starting-charge')),
+	miguelEvents: backGrid('regular', ofCardType(CardType.Event)),
+	miguelNonFastEvents: backGrid('regular', allOf(isPlayedEvent, isNotFast)),
+	miguelFightEvents: backGrid('regular', eventWithAction(BasicAction.Fight)),
+	miguelInvestigateEvents: backGrid('regular', eventWithAction(BasicAction.Investigate)),
+	miguelClueEvents: backGrid('regular', discoversClueEvent),
+	miguelRangeEvents: backGrid(
+		'regular',
+		allOf(
+			reachesConnectingEvent,
+			anyOf(lacksTag('action-bold-evade'), hasAction(BasicAction.Fight))
+		)
+	),
+	miguelAttachEvents: backGrid('regular', attachesToLocationEvent),
+	daniela2Healing: backGrid('regular', healsAny),
+	daniela2FightEvents: backGrid('regular', eventWithAction(BasicAction.Fight)),
+	daniela2FightAssets: backGrid(
+		'regular',
+		allOf(ofCardType(CardType.Asset), hasAction(BasicAction.Fight))
+	),
+	zoeyElderSign: frontCards('regular', forcesElderSign),
+	zoeyTokenManipulation: frontCards('regular', findsElderSign),
 	mateoTokenManipulation: frontCards('regular', findsElderSign),
 	mateoBless: frontCards('parallel', worksWithBless),
 	allyUsage: backGrid('regular', typeWithTrait(CardType.Asset, 'ally')),
@@ -529,6 +627,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	danielaThorns: backGrid('regular', hasTag('c-thorns')),
 	danielaAttackCancel: backGrid('regular', hasTag('cancel-attack')),
 	unconditionalEvents: backGrid('regular', isUnconditionalEvent),
+	normanDrawTrigger: backGrid('regular', hasTag('timing-after-draw-self')),
 	joeUnconditionalInsights: backGrid('regular', allOf(isUnconditionalEvent, hasTrait('insight'))),
 	patriceUnconditionalEvents: backGrid('regular', isUnconditionalEvent),
 	normanSkills: backGrid('regular', ofCardType(CardType.Skill)),
@@ -554,11 +653,36 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	skidsActionPayoff: backGrid('regular', isActionCountPayoff),
 	skidsExtraActions: backGrid('regular', hasTag('c-extra-actions')),
 	ursulaInvestigate: backGrid('regular', hasAction(BasicAction.Investigate)),
-	healsHorror: backGrid('regular', healsHorror),
+	healsHorror: backGrid('regular', healsHorrorFromInvestigatorOrAlly),
 	healsDamage: backGrid('regular', healsDamage),
 	parleyUsage: backGrid('regular', hasTag('c-parley')),
 	joeInsightEvents: backGrid('regular', typeWithTrait(CardType.Event, 'insight')),
 	kateScienceAssets: backGrid('regular', typeWithTrait(CardType.Asset, 'science')),
+	kateLeavingAssets: backGrid(
+		'regular',
+		allOf(typeWithTrait(CardType.Asset, 'science', 'tool'), leavesPlayItself)
+	),
+	kateClueDropPayoff: backGrid('regular', isClueDropPayoff),
+	kateClueDropping: backGrid('regular', placesOwnClue),
+	kohakuBless: backGrid('regular', worksWithBless),
+	kohakuCurse: backGrid('regular', worksWithCurse),
+	kohakuBlessAndCurse: backGrid('regular', allOf(hasTag('c-bless'), hasTag('c-curse'))),
+	hankThorns: backGrid('regular', hasTag('c-thorns')),
+	hankHurtPayoff: backGrid('regular', isHurtPayoff),
+	marionZeroCostEvents: backGrid('regular', isZeroCostEvent),
+	marionFastEvents: backGrid('regular', isFastEvent),
+	michaelFirearmSupport: backGrid(
+		'regular',
+		allOf(hasTag('trait-support-firearm', 'uses-support-ammo'), lacksTrait('firearm'))
+	),
+	agathaOffClassInsights: backGrid(
+		'regular',
+		allOf(typeWithTrait(CardType.Event, 'insight'), lacksClass('seeker', 'neutral'))
+	),
+	agathaOffClassSpells: backGrid(
+		'regular',
+		allOf(typeWithTrait(CardType.Event, 'spell'), lacksClass('mystic', 'neutral'))
+	),
 	toolAssetUsage: backGrid('regular', typeWithTrait(CardType.Asset, 'tool')),
 	bobItems: backGrid('regular', typeWithTrait(CardType.Asset, 'item')),
 	aminaAssets: backGrid('regular', allOf(isAsset, costsBetween(3, Infinity))),
@@ -580,7 +704,10 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	gloriaEncounterDeckLook: backGrid('regular', hasTag('deck-look-encounter')),
 	nathanielFightEvents: backGrid('regular', eventWithAction(BasicAction.Fight)),
 	nathanielDamageEvents: backGrid('regular', allOf(isEvent, hasTag('c-automatic-damage'))),
-	harveyDraws: backGrid('regular', hasTag('c-draw')),
+	harveyDraws: backGrid(
+		'regular',
+		allOf(hasTag('c-draw'), lacksTag('timing-phase-upkeep-draw-resource'))
+	),
 	harveyBigHand: backGrid('regular', hasTag('c-big-hand')),
 	harveyHandDiscard: backGrid('regular', discardsFromHand),
 	georgeHandDiscard: backGrid('regular', discardsFromHand),
@@ -592,6 +719,9 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	danielaAttackRedirect: backGrid('regular', hasTag('tank-redirect-attack')),
 	jacquelineTokenReveal: backGrid('regular', hasTag('c-token-reveal')),
 	luciusPrecision: backGrid('regular', hasTag('c-precision')),
+	luciusSucceedBy: backGrid('regular', isEvasionSucceedBy),
+	luciusEvadeActions: backGrid('regular', performsEvade),
+	luciusEvadePayoff: backGrid('regular', isEvadePayoff),
 	winifredSucceedBy: backGrid('regular', hasTag('c-succeed-by')),
 	stellaFailBenefit: backGrid('regular', hasTag('c-fail-forward')),
 	prestonServices: backGrid('regular', hasTrait('service')),
@@ -612,6 +742,10 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 		'regular',
 		allOf(typeWithTrait(CardType.Asset, 'ally'), hasTrait('creature'))
 	),
+	charlieExhaustAllies: backGrid(
+		'regular',
+		allOf(typeWithTrait(CardType.Asset, 'ally'), hasTag('c-exhausts'))
+	),
 	charlieTwoIconAllies: backGrid(
 		'regular',
 		allOf(typeWithTrait(CardType.Asset, 'ally'), hasTwoEffectiveIcons)
@@ -629,6 +763,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	rexSucceedBy: backGrid('regular', isInvestigationSucceedBy),
 	bigMoneyUsage: backGrid('regular', hasTag('c-big-money')),
 	skidsResourceGain: everyDeckCards(gainsResources),
+	bobResourceGain: backGrid('regular', gainsResources),
 	bigSpendingUsage: backGrid('regular', isBigSpending),
 	testlessCards: backGrid('regular', isTestless),
 	statFreeSupport: backGrid('regular', hasTag('c-support')),
@@ -646,8 +781,8 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	jimCurses: parallelFrontCards(worksWithCurse),
 	peteExhaustingAssets: backGrid('regular', isSelfExhaustingAsset),
 	// His Red Tape makes one fast.
-	rolandInsightEvents: parallelFrontEvents('insight', isNotFast),
-	rolandTacticEvents: parallelFrontEvents('tactic', isNotFast),
+	rolandInsightEvents: parallelFrontEvents('insight', allOf(isPlayedEvent, isNotFast)),
+	rolandTacticEvents: parallelFrontEvents('tactic', allOf(isPlayedEvent, isNotFast)),
 	daisyTomes,
 	secondaryClassUsage: {
 		// A card of the secondary class that the investigator's own class takes too (a multi-class

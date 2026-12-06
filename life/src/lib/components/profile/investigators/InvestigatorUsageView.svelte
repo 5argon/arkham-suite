@@ -22,9 +22,9 @@
 	import { profileStarts } from '$lib/components/profile/_framework/profile-starts';
 	import {
 		HoverTip,
+		CoverageBox,
 		HoverTipState,
 		InvestigatorSquare,
-		PANEL,
 		SectionLabel,
 		UsedShare,
 		WidgetEmpty,
@@ -146,7 +146,7 @@
 				</Checkbox>
 			</span>{/if}
 		{#if all.total && !chooser}
-			<span class="sm:ml-auto"><UsedShare {...share(all)} /></span>
+			<span class="sm:ml-auto"><UsedShare {...share(all)} frames /></span>
 		{/if}
 	</div>
 
@@ -187,10 +187,8 @@
 					<div class="grid grid-cols-1 gap-3 @2xl:grid-cols-2 @5xl:grid-cols-3">
 						{#each ch.groups as g (g.key)}
 							<!-- Every parallel investigator is one product, too many for a narrow box. -->
-							<div
-								class="{PANEL} p-2.5 {g.key === Product.ParallelInvestigators
-									? 'col-span-full'
-									: ''}"
+							<CoverageBox
+								class="p-2.5 {g.key === Product.ParallelInvestigators ? 'col-span-full' : ''}"
 							>
 								<div class="mb-2">
 									{#snippet productLead()}
@@ -214,11 +212,12 @@
 											brief
 											under
 											lead={productLead}
+											frames
 										/>
 									{/if}
 								</div>
 								{@render squares(g.entries)}
-							</div>
+							</CoverageBox>
 						{/each}
 					</div>
 				{/if}

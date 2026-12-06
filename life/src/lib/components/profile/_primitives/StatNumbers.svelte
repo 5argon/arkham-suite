@@ -37,7 +37,10 @@ left.
 
 <script lang="ts">
 	import { difficultyBreakdown } from '$lib/campaign/utils/difficulty';
-	import { profileAwards } from '$lib/components/profile/_framework/profile-awards';
+	import {
+		profileAwards,
+		profileCoverageIndicators
+	} from '$lib/components/profile/_framework/profile-awards';
 	import CoverageStars from './CoverageStars.svelte';
 	import DecksButton from './DecksButton.svelte';
 	import type { DecksModalState } from './decks-modal.svelte';
@@ -83,6 +86,7 @@ left.
 	);
 
 	const awardOf = profileAwards();
+	const indicators = profileCoverageIndicators();
 	const number = BIG_NUMBER.lg;
 	const tip = new HoverTipState();
 </script>
@@ -127,7 +131,11 @@ left.
 									{@render shown(
 										s,
 										value,
-										fadeZero && value === 0 ? COUNT_ZERO : award === 100 ? COUNT_ACCENT : ''
+										fadeZero && value === 0
+											? COUNT_ZERO
+											: award === 100 && indicators().text
+												? COUNT_ACCENT
+												: ''
 									)}{@render outOf(s)}
 								</div>
 							{/if}

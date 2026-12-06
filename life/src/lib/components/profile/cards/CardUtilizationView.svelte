@@ -41,6 +41,11 @@
 		cardDecksContent
 	} from '$lib/components/profile/_primitives';
 	import { profileStarts } from '$lib/components/profile/_framework/profile-starts';
+	import {
+		profileAwards,
+		profileCoverageIndicators
+	} from '$lib/components/profile/_framework/profile-awards';
+	import { coverageRing } from '$lib/components/profile/_primitives/coverage-frame.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let {
@@ -102,6 +107,12 @@
 		!scans && shown.some((i) => !i.card.xp) && shown.some((i) => (i.card.xp ?? 0) > 0)
 	);
 	const lit = (list: CardItem[]) => list.filter((i) => (i.iconCount ?? 0) > 0).length;
+
+	const awardOf = profileAwards();
+	const indicators = profileCoverageIndicators();
+	/** A set-apart level's box takes the award of that level's line above it. */
+	const sectionRing = (list: CardItem[]) =>
+		coverageRing(awardOf({ played: lit(list), total: list.length }), indicators().border);
 	// The first section stays through a change of levels, so the cards that stay in it are kept.
 	const levelSections = $derived(
 		canSplit && splitLevels
@@ -197,6 +208,7 @@
 			><UsedShare
 				played={(kinds ? lit(shown) : played) + lit(cardsApart)}
 				total={shown.length + cardsApart.length}
+				frames
 			/></span
 		>
 	</div>
@@ -226,6 +238,7 @@
 						groupBars
 						showIconCount
 						cardAction={openDecks}
+						boxClass={sec.label ? sectionRing(sec.list) : ''}
 					/>
 				</div>
 			{/each}

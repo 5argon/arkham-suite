@@ -123,6 +123,7 @@ import {
 	PLAYER_CLASSES,
 	canonCardCode,
 	canonInvestigator,
+	canonPlayerCards,
 	hasCorePrinting,
 	investigatorName,
 	type PlayerCardType
@@ -243,7 +244,7 @@ const cardUtilization = (
 ): WidgetRenderer => ({
 	cards: () =>
 		new Set(
-			ownedCanonCards(null, null)
+			canonPlayerCards()
 				.filter(anyForm(predicate))
 				.map((c) => c.code)
 		),
@@ -326,11 +327,7 @@ const classEligibility = (cls: string, ids: EligibilityCardId[]): WidgetRenderer
 /** A few cards as scans, each with the decks that ran it. */
 const cardScans = (spotlights: () => SpotlightCard[], cols = 5) =>
 	widget(CardSpotlightView, (c) => ({
-		spotlights: ownedSpotlights(
-			spotlights(),
-			c.payload.cardStats,
-			trackedProducts(c)
-		),
+		spotlights: ownedSpotlights(spotlights(), c.payload.cardStats, trackedProducts(c)),
 		cols: Math.min(cols, spotlights().length),
 		cardStats: c.payload.cardStats,
 		decksRunning: decksRunning(c)
@@ -339,11 +336,7 @@ const cardScans = (spotlights: () => SpotlightCard[], cols = 5) =>
 /** What an illustrator painted: investigators and player cards, lit by use. */
 const illustratorUsage = (illustrator: Illustrator) =>
 	widget(CardUtilizationView, (c) => {
-		const { cards, investigators } = illustratorItems(
-			illustrator,
-			c.payload,
-			trackedProducts(c)
-		);
+		const { cards, investigators } = illustratorItems(illustrator, c.payload, trackedProducts(c));
 		const cardDecks = decksRunning(c);
 		const investigatorDecks = decksPlaying(c);
 		return {
@@ -396,11 +389,7 @@ const investigatorFilter = (c: RenderContext): InvestigatorFilter | null =>
 
 /** The investigator roster of the widget's page: owned or played, of the page's class or stat. */
 const rosterOf = (c: RenderContext) =>
-	ownedInvestigatorRoster(
-		trackedProducts(c),
-		investigatorFilter(c),
-		c.payload.investigatorCareers
-	);
+	ownedInvestigatorRoster(trackedProducts(c), investigatorFilter(c), c.payload.investigatorCareers);
 
 /** The basic weaknesses there are to draw: owned or drawn. */
 const weaknessPool = (c: RenderContext) =>
@@ -586,9 +575,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	})),
 	rewardsUnlocked: widget(RewardCards, (c) => ({
 		rewards: (c.payload.rewards ?? []).filter(
-			(r) =>
-				r.earned.total > 0 ||
-				isCardOwned(cardByCode(r.code)?.product, trackedProducts(c))
+			(r) => r.earned.total > 0 || isCardOwned(cardByCode(r.code)?.product, trackedProducts(c))
 		)
 	})),
 	standaloneSources: widget(StandaloneSources, (c) => ({ stat: c.ctx.standalone })),
@@ -729,6 +716,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		skip: (c) => !c.payload.settings.taboo
 	},
 	actionCountPayoffCards: cardScanUtilization(isActionCountPayoff),
+	drawTriggerCards: cardScanUtilization(hasTag('timing-after-draw-self')),
 	treacheryHandlingCards: cardUtilization(hasTag('c-treachery-handling')),
 	parleyCards: cardUtilization(hasTag('c-parley')),
 	sealCards: cardUtilization(hasTag('c-seal')),
@@ -958,11 +946,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	basicWeaknesses: widget(
 		BasicWeaknessesView,
 		(c) => ({
-			chapters: weaknessChapters(
-				weaknessPool(c),
-				c.payload.weaknessDraws,
-				trackedProducts(c)
-			),
+			chapters: weaknessChapters(weaknessPool(c), c.payload.weaknessDraws, trackedProducts(c)),
 			decksDrawing: decksDrawing(c)
 		}),
 		(c) =>

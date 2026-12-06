@@ -186,6 +186,7 @@ const SORTS: Record<DeckSort, (a: ListDeck, b: ListDeck) => number> = {
 	date: (a, b) => byDateDesc(a, b) || deckDisplayName(a).localeCompare(deckDisplayName(b)),
 	investigator: (a, b) =>
 		investigatorName(a.investigatorCode).localeCompare(investigatorName(b.investigatorCode)) ||
+		a.investigatorCode.localeCompare(b.investigatorCode) ||
 		byDateDesc(a, b),
 	xp: (a, b) => b.xp - a.xp || byDateDesc(a, b),
 	upgrades: (a, b) => b.upgrades - a.upgrades || byDateDesc(a, b),
