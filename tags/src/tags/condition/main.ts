@@ -12,6 +12,9 @@ export enum TagTypeCondition {
   ConditionCopies = "condition-copies",
   ConditionFailedTests = "condition-failed-tests",
   ConditionActions = "condition-actions",
+  ConditionDamageHorrorTaken = "condition-damage-horror-taken",
+  ConditionAssetsDefeated = "condition-assets-defeated",
+  ConditionAdditionalTokensRevealed = "condition-additional-tokens-revealed",
 }
 
 interface TagConditionBase extends TagBase {
@@ -112,4 +115,22 @@ export interface TagConditionActions extends TagBase {
   span: "turn" | "round" | "phase" | "ability";
   /** More actions work against you (Take the Initiative loses a [wild] for each). */
   penalty?: true;
+}
+
+/** Scales with the damage and/or horror you just took, "for each point of damage and/or horror you took"
+ *  (Blood Will Have Blood, Retribution). */
+export interface TagConditionDamageHorrorTaken extends TagBase {
+  type: TagTypeCondition.ConditionDamageHorrorTaken;
+}
+
+/** Scales with the assets its effect defeated, "for each asset defeated by this effect" (Wrong Place,
+ *  Right Time). */
+export interface TagConditionAssetsDefeated extends TagBase {
+  type: TagTypeCondition.ConditionAssetsDefeated;
+}
+
+/** Scales with the chaos tokens revealed beyond the first, "for each additional chaos token revealed
+ *  during this skill test" (Confidence). */
+export interface TagConditionAdditionalTokensRevealed extends TagBase {
+  type: TagTypeCondition.ConditionAdditionalTokensRevealed;
 }

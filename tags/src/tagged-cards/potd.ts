@@ -426,7 +426,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "agility"],
     tags: [
-      { type: TagTypeDiscardFromPlay.DiscardTreacheryInPlay },
+      { type: TagTypeDiscardFromPlay.DiscardTreacheryInPlay, choice: true },
       { type: TagTypeHeal.HealDamageYou, value: 1 },
       { type: TagTypeHeal.HealHorrorYou, value: 1 },
     ],

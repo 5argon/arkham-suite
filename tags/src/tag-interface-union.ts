@@ -155,8 +155,11 @@ import type {
 
 import type {
   TagConditionActions,
+  TagConditionAdditionalTokensRevealed,
+  TagConditionAssetsDefeated,
   TagConditionClueHeld,
   TagConditionCopies,
+  TagConditionDamageHorrorTaken,
   TagConditionDamageOnYou,
   TagConditionEngagedAlone,
   TagConditionFailedTests,
@@ -200,7 +203,9 @@ import type {
   TagCostFreeSpendSecret,
   TagCostFreeSpendSupply,
   TagCostHorrorSelf,
+  TagCostPlayExhaustSelf,
   TagCostPlaySpendAction,
+  TagCostPlaySpendSecret,
   TagCostReactionDamageSelf,
   TagCostReactionDiscardSelf,
   TagCostReactionExhaustSelf,
@@ -231,6 +236,7 @@ import type {
   TagDamageToEngagedEnemy,
   TagDamageToEvadedEnemy,
   TagDamageToInvestigator,
+  TagHorrorToInvestigator,
 } from "./tags/damage/index.js";
 
 import type {
@@ -810,8 +816,11 @@ export type Tag =
   | TagCommitOtherInvestigator
   // Condition tags
   | TagConditionActions
+  | TagConditionAdditionalTokensRevealed
+  | TagConditionAssetsDefeated
   | TagConditionClueHeld
   | TagConditionCopies
+  | TagConditionDamageHorrorTaken
   | TagConditionDamageOnYou
   | TagConditionEngagedAlone
   | TagConditionFailedTests
@@ -851,7 +860,9 @@ export type Tag =
   | TagCostFreeSpendSecret
   | TagCostFreeSpendSupply
   | TagCostHorrorSelf
+  | TagCostPlayExhaustSelf
   | TagCostPlaySpendAction
+  | TagCostPlaySpendSecret
   | TagCostReactionDamageSelf
   | TagCostReactionDiscardSelf
   | TagCostReactionExhaustSelf
@@ -878,6 +889,7 @@ export type Tag =
   | TagDamageToEngagedEnemy
   | TagDamageToEvadedEnemy
   | TagDamageToInvestigator
+  | TagHorrorToInvestigator
   // Deck tags
   | TagDeckDiscardCardChoose
   | TagDeckDiscardCardRandom

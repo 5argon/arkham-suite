@@ -167,6 +167,12 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosReveal.ChaosRevealMore },
       { type: TagTypeChaosReveal.ChaosRevealAnotherInstead },
       { type: TagTypeChaosEffect.ChaosEffectIgnoreEffect },
+      { type: TagTypeChaosReveal.ChaosRevealTokenSkull },
+      { type: TagTypeChaosReveal.ChaosRevealTokenCultist },
+      { type: TagTypeChaosReveal.ChaosRevealTokenTablet },
+      { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },
+      { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },
+      { type: TagTypeChaosReveal.ChaosRevealTokenElderSign },
     ],
   },
   {
@@ -322,6 +328,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeDamage.DamageToInvestigator, value: 1 },
+      { type: TagTypeCostOther.CostDamageSelf },
     ],
   },
   {
@@ -410,6 +417,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDamage.DamageToEnemyYourLocation, value: "dynamic" },
       { type: TagTypeLocationYour.LocationYourEnemy },
       { type: TagTypeTank.TankRedirectDamageHorror },
+      { type: TagTypeCondition.ConditionDamageHorrorTaken },
     ],
   },
   {
@@ -474,6 +482,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1 },
+      { type: TagTypeDamage.DamageToInvestigator, value: 1 },
     ],
   },
   {

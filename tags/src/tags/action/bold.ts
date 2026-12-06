@@ -17,7 +17,11 @@ export enum TagTypeActionBold {
  * card (Grounded's [free] can't help a Doppelgänger evasion). A card that has you TAKE the action is
  * action-take-immediate.
  */
-interface TagActionBoldBase extends TagBase {}
+interface TagActionBoldBase extends TagBase {
+  /** The icon of the ability the bold action is on, read off the text: "[fast] … <b>Fight.</b>" (Luger
+   *  P08) is fast. Without it the action is on no such ability (an event's, a skill's). */
+  on?: "action" | "fast" | "reaction" | "free";
+}
 
 export interface TagActionBoldFight extends TagActionBoldBase {
   type: TagTypeActionBold.ActionBoldFight;

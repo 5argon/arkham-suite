@@ -51,7 +51,12 @@ const cards = allTaggedCards.map((c) => ({
 await writeFile(join(outDir, "cards.json"), JSON.stringify(cards, null, 2));
 
 // 2. Compound definitions (reference / tooling; consumers don't need these to read memberships).
-const compounds = compoundTags.map((c) => ({ type: c.type, tags: c.tags }));
+const compounds = compoundTags.map((c) => ({
+  type: c.type,
+  tags: c.tags,
+  notWith: c.notWith,
+  onlyWith: c.onlyWith,
+}));
 await writeFile(join(outDir, "compound-tags.json"), JSON.stringify(compounds, null, 2));
 
 // 3. Sorted vocabulary of every distinct base tag type used on a card.

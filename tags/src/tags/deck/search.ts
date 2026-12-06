@@ -40,6 +40,9 @@ export interface TagDeckSearchYou extends TagDeckSearchBase {
  */
 export interface TagDeckSearchInvestigator extends TagDeckSearchBase {
   type: TagTypeDeckSearch.DeckSearchInvestigator;
+  /** What it finds is yours, "put it into play under your control" (Flare): no help to the
+   *  investigator whose deck it is. */
+  yours?: true;
 }
 
 /**

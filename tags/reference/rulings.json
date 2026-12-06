@@ -145,7 +145,8 @@
   "skill-value-*": {
     "rulings": [
       "Margin-only riders ('succeed by N or more', 'fail by N or less') get skill-value-* ONLY — never skill-test-condition-successful/fail alongside. The margin already implies the result.",
-      "A margin tag marks a margin the card REWARDS. A PENALTY keyed to a margin is untagged: Chemistry Set's \"fail by exactly 2, discard\" and the \"if you succeed by 0, lose / take …\" riders on Brand of Cthugha, Divination, Blur and Earthly Serenity (removed 2026-09-26). Cards that SHIFT the margin (Steady-Handed, Inquisitive, Granny Orne 60508, Lab Coat) are skill-value-margin-adjust."
+      "A margin tag marks a margin the card REWARDS. A PENALTY keyed to a margin is untagged: Chemistry Set's \"fail by exactly 2, discard\" and the \"if you succeed by 0, lose / take …\" riders on Brand of Cthugha, Divination, Blur and Earthly Serenity (removed 2026-09-26). Cards that SHIFT the margin (Steady-Handed, Inquisitive, Granny Orne 60508, Lab Coat) are skill-value-margin-adjust.",
+      "Esoteric Method's \"1 curse for each point succeeded or failed by\" is a reward a curse deck wants, so both skill-value-*-dynamic tags stay (owner 2026-12-06)."
     ]
   },
   "skill-test-condition-*": {
@@ -321,7 +322,8 @@
   },
   "action-activate-ignoring-cost": {
     "rulings": [
-      "Also covers RE-resolving an ability without paying its [action] cost (Abigail Foreman 06324 replaying a Tome ability — retagged off recursion-replay, whose members replay event CARDS, not abilities)."
+      "Also covers RE-resolving an ability without paying its [action] cost (Abigail Foreman 06324 replaying a Tome ability — retagged off recursion-replay, whose members replay event CARDS, not abilities).",
+      "zone: \"discard\" when the asset is in your discard pile (Pushed to the Limit) (owner 2026-12-06): it needs no asset in play."
     ]
   },
   "bonded-card": {
@@ -588,7 +590,8 @@
     "rulings": [
       "A gain handed over first and taken back if the test fails (Out the Door) is Economy, a gamble on the test, and never spending: the money comes first, the inverse of spending (ruled 2026-12-05). No refund, no loan detail; its skill-test-condition-fail{penalty} says the loss.",
       "refund: true on gain-resource-you when the card gains back exactly what it made you spend (High Roller: spend 3, gain 3 if you succeed; ruled 2026-12-04). No income, so not Economy; Big Money, since it needs the pool and keeps it. Gaining MORE than spent is an investment, not a refund (\"Watch this!\" and parallel Skids gain twice).",
-      "Variable amounts use value:\"dynamic\" (the old dynamic?:boolean flag is retired). Conditional-upgrade gains tag both values (Cryptic Writings 3 AND 4)."
+      "Variable amounts use value:\"dynamic\" (the old dynamic?:boolean flag is retired). Conditional-upgrade gains tag both values (Cryptic Writings 3 AND 4).",
+      "Embezzled Treasure turns 2 of your resources now into 1 for an investigator next scenario: a 2:1 loss, not income, and untagged (owner 2026-12-06)."
     ]
   },
   "cost-action-multiple": {
@@ -774,13 +777,8 @@
     ]
   },
   "cost-damage-self": {
-    "rulings": [],
-    "notMembers": [
-      {
-        "card": "Blood Curse (60467)",
-        "reason": "\"If this skill test is successful, take 1 direct damage\" is a conditional drawback, not a price you choose to pay",
-        "instead": "damage-to-investigator"
-      }
+    "rulings": [
+      "Damage taken as the price of a card's effect counts, not only a cost before the colon, the same as cost-horror-self (owner 2026-12-06): Blood Curse's \"take 1 direct damage\", Fickle Fortune's direct damage. Blood Curse (3)'s \"a card with health at your location\" can be you: damage-to-investigator."
     ]
   },
   "cost-horror-self": {
@@ -931,7 +929,8 @@
   },
   "cost-discard-card": {
     "rulings": [
-      "from is where the discarded cards come from (ruled 2026-12-05): hand for \"from your hand\" (Cornered, Idol of Xanatos, Patrice's Violin; Burn After Reading's exile from hand too), play for \"an asset you control\" (Sacrifice, Summoned Servitor, Uncage the Soul, Jenny Barnes, Dexter Drake, Explosive Ward's arcane slots), either for \"from your hand or play area\" (Act of Desperation, Unconventional Method). A hand-discarding widget asks hand or either."
+      "from is where the discarded cards come from (ruled 2026-12-05): hand for \"from your hand\" (Cornered, Idol of Xanatos, Patrice's Violin; Burn After Reading's exile from hand too), play for \"an asset you control\" (Sacrifice, Summoned Servitor, Uncage the Soul, Jenny Barnes, Dexter Drake, Explosive Ward's arcane slots), either for \"from your hand or play area\" (Act of Desperation, Unconventional Method). A hand-discarding widget asks hand or either.",
+      "Discarding cards from your hand to pay for an effect counts too (owner 2026-12-06): Blood-Rite's \"Discard up to 2 cards from your hand. For each card thusly discarded…\". optional: true when the discard is up to you (Uncage the Soul's \"You may discard\"). exile: true when the card is exiled instead (Burn After Reading): George Barnaby's discard reaction never sees it."
     ]
   },
   "cancel-attack": {
@@ -1002,7 +1001,8 @@
   },
   "discard-treachery-in-play": {
     "rulings": [
-      "Needs the card to name a treachery, a treachery trait (Terror, Hex) or a chosen encounter card (ruled 2026-12-05). Cheat Death's \"discard all cards in your threat area\" is part of escaping defeat and names none, so it has no such tag and is not Treachery Handling."
+      "Needs the card to name a treachery, a treachery trait (Terror, Hex) or a chosen encounter card (ruled 2026-12-05). Cheat Death's \"discard all cards in your threat area\" is part of escaping defeat and names none, so it has no such tag and is not Treachery Handling.",
+      "choice: true when it is one side of an either/or whose other side needs no treachery (Dreams of Peace) (owner 2026-12-06): an event to play whenever it turns up can still have it."
     ]
   },
   "test-on-treachery": {
@@ -1033,6 +1033,51 @@
   "clue-discover-*": {
     "rulings": [
       "noTest: true when the clue comes from an ability of its own, not a skill test's result, on a card that also has a test (ruled 2026-12-05): Alton O'Connell's evidence, Control Variable, Transmogrify's enemy reaction, Empirical Hypothesis's Irrefutable Proof. Clue Consequence leaves it out."
+    ]
+  },
+  "action-bold-*": {
+    "rulings": [
+      "on: the icon of the ability the bold action is on, read off the text with the action ((owner 2026-12-06)): \"[fast] … <b>Fight.</b>\" is fast (Luger P08), \"[action] … <b>Fight.</b>\" is action. An event's or skill's bold action has none. A Fight that an extra action for fighting can pay for is on: action."
+    ]
+  },
+  "remote-move": {
+    "rulings": [
+      "Ethereal Slip (08108) moves to a location up to 2 connections away: a limited reach, not remote-move (owner 2026-12-06). Ethereal Slip (2), any revealed location, keeps it."
+    ]
+  },
+  "deck-search-investigator": {
+    "rulings": [
+      "yours: true when what it finds becomes yours (Flare: \"put it into play under your control\") (owner 2026-12-06). Support leaves it out: it takes from the teammate instead of helping."
+    ]
+  },
+  "condition-damage-horror-taken": {
+    "rulings": [
+      "\"For each point of damage and/or horror you took\" (Blood Will Have Blood, Retribution) (owner 2026-12-06). Hurt Payoff counts it."
+    ]
+  },
+  "condition-assets-defeated": {
+    "rulings": [
+      "\"For each asset defeated by this effect\" (Wrong Place, Right Time) (owner 2026-12-06). Defeat Payoff counts it."
+    ]
+  },
+  "condition-additional-tokens-revealed": {
+    "rulings": [
+      "\"For each additional chaos token revealed during this skill test\" (Confidence) (owner 2026-12-06)."
+    ]
+  },
+  "horror-to-investigator": {
+    "rulings": [
+      "The horror twin of damage-to-investigator: \"Deal 1 horror to an investigator … at your location\" (Scroll of the Pharaohs) (owner 2026-12-06). Taking horror as a price you choose is cost-horror-self instead."
+    ]
+  },
+  "cost-play-exhaust-self": {
+    "rulings": [
+      "An additional cost to play a card, paid by this card (Dayana Esperence exhausting for her attached event) (owner 2026-12-06). Exhausts (c-exhausts) stays for abilities."
+    ]
+  },
+  "timing-phase-*": {
+    "rulings": [
+      "A card that changes the upkeep draw, \"During each upkeep phase, instead of drawing 1 card\" or \"draw 1 additional card\" (Forced Learning, Patrice Hathaway, Subject 5U-21), carries timing-phase-upkeep-draw-resource {timing: when} (owner 2026-12-06)."
     ]
   }
 }

@@ -18,10 +18,11 @@ describe('modified reprints', () => {
     }
   });
 
-  it('tells Machete apart from Guts, and either from an original', () => {
+  it('tells Machete and Guts apart from Ward of Protection, and either from an original', () => {
     expect(isSignificantModifiedReprint({ code: '12020' })).toBe(true);
-    expect(isModifiedReprint({ code: '12090' })).toBe(true);
-    expect(isSignificantModifiedReprint({ code: '12090' })).toBe(false);
+    expect(isSignificantModifiedReprint({ code: '12090' })).toBe(true);
+    expect(isModifiedReprint({ code: '12065' })).toBe(true);
+    expect(isSignificantModifiedReprint({ code: '12065' })).toBe(false);
     expect(isModifiedReprint({ code: '01020' })).toBe(false);
   });
 });

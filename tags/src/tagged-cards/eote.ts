@@ -1173,7 +1173,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeClueDiscover.ClueDiscoverYourLocation, value: 2 },
       { type: TagTypeDoom.DoomRemove, from: "agenda" },
       { type: TagTypeExile.ExileSelf },
-      { type: TagTypeCostOther.CostDiscardCard, from: "hand" },
+      { type: TagTypeCostOther.CostDiscardCard, from: "hand", exile: true },
     ],
     taboo: { change: "Forbidden.", same: true },
   },
@@ -1210,6 +1210,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingAfter.TimingAfterEnemyAttacks },
       { type: TagTypeDeckDraw.DeckDrawYou, value: "dynamic" },
+      { type: TagTypeCondition.ConditionDamageHorrorTaken },
     ],
   },
   {
@@ -1690,7 +1691,6 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "agility"],
     tags: [
       { type: TagTypeEnemyElite.EnemyEliteNonEliteOnly },
-      { type: TagTypeRemote.RemoteMove },
       { type: TagTypeLocationMove.LocationMoveInvestigatorSelf },
       { type: TagTypeLocationMove.LocationMoveEnemyDisplace },
       { type: TagTypeLocationConnecting.LocationConnectingEnemy },

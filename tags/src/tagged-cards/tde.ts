@@ -148,6 +148,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingSkill.TimingSkillSt8TestEnds, timing: TimingQualifier.After },
       { type: TagTypeDiscardPile.DiscardPileToDeck },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
+      { type: TagTypeTimingPhaseSequence.PhaseUpkeepDrawResource, timing: TimingQualifier.When },
     ],
   },
   {

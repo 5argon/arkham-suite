@@ -75,6 +75,7 @@ import {
   TagTypeUsesStarting,
   TagTypeUsesSupport,
   TagTypeVictory,
+  TagTypeHandSize,
 } from "../tags/index.js";
 import { BasicAction, SkillType } from "../kohaku.js";
 import { TaggedCard, TimingQualifier } from "../type.js";
@@ -174,6 +175,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingGame.TimingGameDrawOpeningHands },
       { type: TagTypeAoo.AooNoProvoke },
+      { type: TagTypeHandSize.HandSizeOpeningIncrease, value: 3 },
     ],
   },
   {
