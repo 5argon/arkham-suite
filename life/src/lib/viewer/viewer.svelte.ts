@@ -1,8 +1,8 @@
 /**
  * Viewing someone's profile, with or without a database of one's own.
  *
- * - An opened file (`/p/external/<uid>/…`): kept in this browser (`viewer-storage.ts`) until it is
- *   unloaded, one at a time. Opening another replaces it.
+ * - An opened file (`/p/external/<uid>/…`): kept in memory only, one at a time. Opening another
+ *   replaces it, and a reload means opening it again.
  * - A hosted file (`/p/gd/<id>/…`, `/p/dr/<id>/…`): downloaded once per page load and kept in
  *   memory only, so every visit shows what its owner hosts now.
  *
@@ -18,7 +18,6 @@ import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types'
 import type { ProfileScope } from '$lib/profile/profile-scope';
 import { downloadHostedProfile } from './download';
 import type { HostedSource } from './hosted-source';
-import { clearOpenedFile, readOpenedFile, writeOpenedFile } from './viewer-storage';
 
 export type HostedState =
 	| { status: 'downloading' }
@@ -28,33 +27,17 @@ export type HostedState =
 const hostedKey = (s: HostedSource): string => `${s.service}/${s.id}`;
 
 class Viewer {
-	/** The opened file, once storage has been read. */
+	/** The opened file of this page load. */
 	file = $state.raw<CompiledProfileFile | null>(null);
-	/** Whether storage has been read. */
-	restored = $state(false);
 	/** Hosted files of this page load, by `<service>/<id>`. */
 	hosted = $state.raw<Record<string, HostedState>>({});
 
-	#restoring: Promise<void> | null = null;
 	#downloads = new Map<string, Promise<CompiledProfileFile>>();
 	/** Hydrated payloads of each file, by sub-profile uid (`''` for the file's own). */
 	#hydrated = new WeakMap<CompiledProfileFile, Map<string, ProfilePayload | null>>();
 
-	/** Read the opened file from storage, once. */
-	restore(): Promise<void> {
-		this.#restoring ??= (async () => {
-			try {
-				this.file = await readOpenedFile();
-			} catch (e) {
-				console.error('The opened profile could not be read from this browser', e);
-			}
-			this.restored = true;
-		})();
-		return this.#restoring;
-	}
-
-	/** Open a picked `.ahlifepro` and keep it, replacing the one kept before. Throws a message for
-	 *  the visitor. */
+	/** Open a picked `.ahlifepro`, replacing the one opened before. Throws a message for the
+	 *  visitor. */
 	async openFile(picked: File): Promise<CompiledProfileFile> {
 		let file: CompiledProfileFile;
 		try {
@@ -62,21 +45,8 @@ class Viewer {
 		} catch (e) {
 			throw new Error(errorMessage(e), { cause: e });
 		}
-		await this.restore();
 		this.file = file;
-		try {
-			await writeOpenedFile(file);
-		} catch (e) {
-			// It still shows until the page is reloaded.
-			console.error('The opened profile could not be kept in this browser', e);
-		}
 		return file;
-	}
-
-	/** Forget the opened file. */
-	async unload(): Promise<void> {
-		this.file = null;
-		await clearOpenedFile();
 	}
 
 	hostedState(source: HostedSource): HostedState | undefined {

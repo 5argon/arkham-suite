@@ -5,9 +5,9 @@ order: 5
 
 The Decks page lists every deck a player has played. A deck is one of three kinds, and the row above the search picks which to show:
 
-- **Archive-tied decks** (coming soon) are in a campaign or a standalone of the Gameplay Archive.
+- **Archive-tied decks** (coming soon) are in a campaign or a standalone of the Campaign Archive.
 - **Detached decks** belong to no campaign or standalone.
-- **Investigator-only decks** record an investigator without the cards, in the Gameplay Archive (coming soon) or detached.
+- **Investigator-only decks** record an investigator without the cards, in the Campaign Archive (coming soon) or detached.
 
 To record detached decks, open a player on the Decks page and press **Import from URLs**. Paste one deck link or ID per line. Each line brings in the deck's whole upgrade chain, so any version of the deck will do. Decks already recorded somewhere are skipped.
 
@@ -16,6 +16,12 @@ The same window also takes **deck JSON files**, such as arkham.build's Export JS
 **Import from arkham.build** reads the data export of arkham.build, with every deck you keep there. [Import from arkham.build](/guides/decks/arkham-build) shows how to get the file and how the list works.
 
 **Add Investigator-only deck** records a play of an investigator without its deck. Use it for campaigns you remember playing but whose deck you no longer have. Set how many plays it stands for. The date is optional, and a play without a date still counts.
+
+## Exporting decks
+
+**Export All** saves every deck the list shows, after search and filters, as one JSON file. To pick decks yourself, tick **Enable selection**, tick the decks, then press **Export selected decks**. The file is in the same format as arkham.build's data export, with each deck's whole upgrade chain. **Import from arkham.build** on any player's Decks page reads it back.
+
+Investigator-only decks have no cards, so they are not exported. The file doesn't say who played a deck or the date you gave it. On import the decks go to the player you pick, dated by their last update.
 
 ## What they count toward
 

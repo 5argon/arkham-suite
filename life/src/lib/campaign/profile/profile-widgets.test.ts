@@ -34,7 +34,7 @@ const EXPECTED_NONLOG: Record<string, 'full' | 'partial' | 'none'> = {
 	// ── Edge of the Earth ──
 	eoeCity: 'full', // City of the Elder Things — version/plays/resolutions/VP, all Extra
 	eoeFatalMirage: 'full', // resolution-scoped, Extra
-	eoeMementos: 'full', // deck: cardUsage-derived ("the log-only build leaves it 0")
+	eoeMementos: 'none', // deck: cardUsage-derived, and Log-only hides only the Extra tab
 	eoeIceDeath: 'partial', // skips (scenarioSkipped) + shelter (manual Extra) hide; defeated/fled/escaped are log
 	eoeCrash: 'none',
 	eoeDemons: 'none',

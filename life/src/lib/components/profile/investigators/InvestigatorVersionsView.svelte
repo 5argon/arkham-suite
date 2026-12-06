@@ -8,11 +8,7 @@
 	import type { Card } from '@5argon/arkham-kohaku';
 	import { choiceCounts, tookOption, type ChoiceSet } from '$lib/campaign/decks/deck-choices';
 	import { hasParallelBack, hasParallelFront } from '$lib/campaign/decks/card-identity';
-	import {
-		countedDecks,
-		deckOptionsLabel,
-		type DeckSource
-	} from '$lib/campaign/decks/deck-views';
+	import { countedDecks, deckOptionsLabel, type DeckSource } from '$lib/campaign/decks/deck-views';
 	import type { DeckHistoryEntry, InvestigatorCareer } from '$lib/profile/profile-types';
 	import {
 		BIG_NUMBER,

@@ -47,17 +47,14 @@ still setting up, or one you don't want counted yet.
 
 ## Display in profile
 
-**Display in Profile** controls whether this archive's **existence** is shown on your profile — some
-widgets (the calendar and the "campaigns played" list) name individual campaigns and when you played
-them. It also decides whether this campaign appears in a compiled profile you deploy or export.
+**Display in Profile** decides whether this campaign is listed on your profile, in the calendar and the campaigns played.
 
-This affects the campaign's _existence_ only. Your **aggregate statistics** (cards played,
-investigators, clears, achievements, …) always count this campaign regardless of the setting.
+- **Visible**: listed, under its name.
+- **Hidden**: left off those lists. Its decks still show, under the official campaign name without yours, as if you stripped campaign names.
 
-- **Default** — follows your account-level **Default Archive Display in Profile** setting (on
-  **Compile Settings**). Changing that setting instantly affects every archive left on _Default_.
-- **Visible** — its existence is always shown, regardless of your default.
-- **Hidden** — its existence is never shown, regardless of your default.
+Your statistics count it either way: cards played, investigators, clears and achievements. To leave a campaign out of everything, make it a draft.
+
+To hide every campaign's name or dates instead, use **Names and Dates** in [Compile Settings](/settings).
 
 ## Player count
 

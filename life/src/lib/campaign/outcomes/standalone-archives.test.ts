@@ -12,7 +12,7 @@ function archive(scenario: string, resolution: string, finishDate: number): Stan
 		difficulty: 'standard',
 		draft: false,
 		playerCount: 'auto',
-		displayInProfile: 'default',
+		displayInProfile: 'visible',
 		startDate: null,
 		finishDate,
 		createdAt: 0,

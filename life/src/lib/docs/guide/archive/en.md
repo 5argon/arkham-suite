@@ -1,11 +1,10 @@
 ---
-title: 'Gameplay Archive'
+title: 'Campaign Archive'
 order: 4
 ---
 
-The Gameplay Archive is everything you record: each campaign in the **Campaign Archive** and each
-standalone in the **Standalone Archive**, with who played and their decks. Your profiles are
-compiled from it.
+The Campaign Archive is everything you record: each campaign, and each standalone as a
+**Standalone Archive**, with who played and their decks. Your profiles are compiled from it.
 
 - **[Editing a Campaign](/guides/archive/editing)** — the fields of a campaign or standalone and what
   each one changes.

@@ -36,8 +36,7 @@
 		const { scope, handle } = page.params as { scope: ProfileScope; handle: string };
 		const { main } = parseProfileHandle(handle);
 		const warm = () => preloader.warmProfile(main, `/p/${scope}/${handle}`, scope);
-		if (scope === 'external') void viewer.restore().then(warm);
-		else if (isHostedService(scope))
+		if (isHostedService(scope))
 			viewer.downloadHosted({ service: scope, id: main }).then(warm, () => {});
 		else warm();
 	});
@@ -57,11 +56,7 @@
 		isHostedService(scope) ? viewer.hostedState({ service: scope, id: main }) : undefined
 	);
 	/** Someone else's file is still on its way. */
-	const waiting = $derived(
-		scope === 'external'
-			? !viewer.restored
-			: isHostedService(scope) && (!hosted || hosted.status === 'downloading')
-	);
+	const waiting = $derived(isHostedService(scope) && (!hosted || hosted.status === 'downloading'));
 	/** The profile's own subject, then its sub-profiles'. */
 	const subjects = $derived(
 		isReadOnly ? viewer.subjects(viewed) : databaseStore.profileSubjects(main)

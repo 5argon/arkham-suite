@@ -40,22 +40,17 @@
 		...(playerCardsOnly ? [] : [{ label: m.front_overview_dates(), value: dates }])
 	]);
 
-	const stats = $derived.by(() => {
-		const out: Stat[] = [
-			...(playerCardsOnly
-				? []
-				: [
-						{ label: m.front_overview_campaigns(), value: overview.campaigns },
-						{ label: m.front_overview_standalones(), value: overview.standalones }
-					]),
-			{ label: m.front_overview_decks(), value: overview.decks },
-			{ label: m.front_overview_players(), value: overview.players }
-		];
-		out.push({ label: m.front_overview_play_groups(), value: overview.playGroups });
-		if (overview.bookmarks)
-			out.push({ label: m.front_overview_bookmarks(), value: overview.bookmarks });
-		return out;
-	});
+	const stats: Stat[] = $derived([
+		...(playerCardsOnly
+			? []
+			: [
+					{ label: m.front_overview_campaigns(), value: overview.campaigns },
+					{ label: m.front_overview_standalones(), value: overview.standalones }
+				]),
+		{ label: m.front_overview_decks(), value: overview.decks },
+		{ label: m.front_overview_players(), value: overview.players },
+		{ label: m.front_overview_play_groups(), value: overview.playGroups }
+	]);
 </script>
 
 <BorderedContainer>

@@ -15,7 +15,6 @@ describe('databaseOverview', () => {
 			decks: 0,
 			players: 1,
 			playGroups: 0,
-			bookmarks: 0,
 			campaignDates: null
 		});
 	});

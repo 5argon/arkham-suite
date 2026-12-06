@@ -1,4 +1,4 @@
-<!-- @component Opens someone else's profile, with or without a database: an `.ahlifepro` from a file, kept in this browser until unloaded, or a link to one hosted on Google Drive or Dropbox, downloaded on every visit. -->
+<!-- @component Opens someone else's profile, with or without a database: a link to an `.ahlifepro` hosted on Google Drive or Dropbox, a bookmark of one, or a file. Each is downloaded or read again on every visit. -->
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import {
@@ -18,7 +18,6 @@
 	import { viewer } from '$lib/viewer/viewer.svelte';
 	import SubjectRow from './SubjectRow.svelte';
 
-	const opened = $derived(viewer.file);
 	const bookmarks = $derived(databaseStore.bookmarks());
 	const SERVICE_NAME = { gd: 'Google Drive', dr: 'Dropbox' } as const;
 
@@ -64,30 +63,25 @@
 	}
 </script>
 
-{#if opened}
-	<SectionSeparator title={m.viewer_opened_title()} />
-	<div class="mb-6">
-		<SubjectRow
-			subject={opened.subject}
-			subProfiles={(opened.subProfiles ?? []).map((s) => s.subject)}
-			uidHint={m.profiles_uid_hint()}
-		>
-			{#snippet actions()}
-				<Button
-					label={m.profiles_view()}
-					icon={FaIconType.ExternalLink}
-					highlighted
-					onClick={`/p/external/${opened.subject.uid}`}
-				/>
-				<Button
-					label={m.viewer_unload()}
-					icon={FaIconType.Delete}
-					onClick={() => viewer.unload()}
-				/>
-			{/snippet}
-		</SubjectRow>
-	</div>
-{/if}
+<SectionSeparator title={m.viewer_link_title()} />
+<HelpParagraph>{m.viewer_link_description()}</HelpParagraph>
+<!-- The form makes Enter open the link too. -->
+<form
+	class="mt-3 mb-6"
+	onsubmit={(e) => {
+		e.preventDefault();
+		if (!downloading) openLink();
+	}}
+>
+	<TextInput
+		bind:value={link}
+		label={m.viewer_link_label()}
+		placeholder="https://drive.google.com/file/d/…"
+		submittable={{ submitText: m.viewer_link_open(), onSubmit: openLink }}
+		loading={downloading}
+		feedback={{ type: 'error', message: linkError }}
+	/>
+</form>
 
 {#if databaseStore.hasDatabase}
 	<SectionSeparator title={m.viewer_bookmarks_title()} />
@@ -125,33 +119,12 @@
 	<FilePickerButton
 		label={m.viewer_file_button()}
 		accept=".ahlifepro,application/gzip"
-		highlighted={!opened}
 		onFile={openFile}
 	/>
 	{#if fileError}
 		<ErrorNotice class="mt-2">{fileError}</ErrorNotice>
 	{/if}
 </div>
-
-<SectionSeparator title={m.viewer_link_title()} />
-<HelpParagraph>{m.viewer_link_description()}</HelpParagraph>
-<!-- The form makes Enter open the link too. -->
-<form
-	class="mt-3 mb-2"
-	onsubmit={(e) => {
-		e.preventDefault();
-		if (!downloading) openLink();
-	}}
->
-	<TextInput
-		bind:value={link}
-		label={m.viewer_link_label()}
-		placeholder="https://drive.google.com/file/d/…"
-		submittable={{ submitText: m.viewer_link_open(), onSubmit: openLink }}
-		loading={downloading}
-		feedback={{ type: 'error', message: linkError }}
-	/>
-</form>
 
 <ConfirmModal
 	isOpen={removing !== null}

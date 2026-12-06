@@ -1,5 +1,5 @@
 ---
-title: "Shared Profiles"
+title: 'View Shared Profile'
 order: 3
 ---
 
@@ -8,13 +8,9 @@ order: 3
 	import DocButton from '$lib/docs/_components/DocButton.svelte';
 </script>
 
-<DocButton href="/p/view" label="Open Shared Profiles" icon={FaIconType.RightSingle} />
+<DocButton href="/p/view" label="Go to View Shared Profile" icon={FaIconType.RightSingle} />
 
 This page opens a profile someone else compiled. You don't need a database of your own. It never adds anything to your database.
-
-## Open a file
-
-Press **Open .ahlifepro…** and pick the file someone gave you. It stays in this browser until you unload it, with **Unload** on this page or in the **Profile** menu. Opening another file replaces it.
 
 ## Open a link
 
@@ -24,11 +20,15 @@ A linked profile is never kept. It downloads again every time you visit, so you 
 
 The address of the profile's pages works as a link too. Copy it from any page to send someone straight there.
 
-## Bookmarks
+## Link bookmarks
 
-With a database of your own, you can keep a link to open again. Open the link, then choose **Bookmark This Profile** in the **Profile** menu. Your bookmarks are listed at the top of this page.
+With a database of your own, you can keep a link to open again. Open the link, then choose **Bookmark This Profile** in the **Profile** menu. Your bookmarks are listed under **Link Bookmarks** on this page.
 
 A bookmark keeps only the link, labelled with the name and portrait the profile showed the last time it downloaded. Opening it downloads the profile again. Bookmarks are part of your database and its `.ahlifedb` save. A visit that finds the same name and portrait changes nothing that needs saving.
+
+## Open a file
+
+Press **Open .ahlifepro…** and pick the file someone gave you. It isn't kept, so after a reload or in a new tab, open the file again.
 
 ## Sharing your own profile
 

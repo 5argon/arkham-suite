@@ -30,10 +30,14 @@ describe('groupTracked', () => {
 		expect(groupTracked(ungrouped, ['chapterTwo'])).toBe(true);
 	});
 	it('grouped campaigns pass only when their group is tracked', () => {
-		const g2 = campaignGroupOf(ch2);
-		expect(g2).not.toBeNull();
-		expect(groupTracked(ch2, [g2!])).toBe(true);
-		expect(groupTracked(ch2, ['chapterOne', 'chapterOneReturnTo'])).toBe(false);
+		expect(campaignGroupOf(ch2)).toBe('chapterTwo');
+		expect(groupTracked(ch2, ['chapterTwo'])).toBe(true);
+		expect(groupTracked(ch2, ['chapterOne'])).toBe(false);
+	});
+	it('a Return-to box goes with Chapter One', () => {
+		expect(campaignGroupOf('rtdwl')).toBe('chapterOneReturnTo');
+		expect(groupTracked('rtdwl', ['chapterOne'])).toBe(true);
+		expect(groupTracked('rtdwl', ['chapterTwo'])).toBe(false);
 	});
 });
 
@@ -54,11 +58,7 @@ describe('filterTrackedRecords', () => {
 
 	it('empty trackedTiers + all groups keeps everything', () => {
 		const records = [rec(ch2, 'expert'), rec(ch1, 'easy')];
-		const kept = filterTrackedRecords(
-			records,
-			[],
-			['chapterOne', 'chapterOneReturnTo', 'chapterTwo']
-		);
+		const kept = filterTrackedRecords(records, [], ['chapterOne', 'chapterTwo']);
 		expect(kept).toHaveLength(2);
 	});
 });

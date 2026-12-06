@@ -31,9 +31,6 @@
 	const id = $derived(page.url.searchParams.get('id') ?? '');
 	const record = $derived(databaseStore.doc ? findRecord(databaseStore.doc, id) : undefined);
 	const isStandalone = $derived(!!record && isStandaloneRecord(record));
-	const exportLabel = $derived(
-		isStandalone ? m.archive_export_standalone() : m.archive_export_campaign()
-	);
 	const deleteLabel = $derived(isStandalone ? m.archive_delete_standalone() : m.archive_delete());
 	/** Bumped when the record is replaced, to re-seed the editor. */
 	let seed = $state(0);
@@ -143,7 +140,7 @@
 
 	async function exportRecord() {
 		if (!databaseStore.doc) return;
-		const saved = await downloadCampaignShare(databaseStore.doc, id);
+		const saved = await downloadCampaignShare(databaseStore.doc, [id]);
 		if (saved)
 			toast.success(isStandalone ? m.archive_export_done_standalone() : m.archive_export_done());
 	}
@@ -163,7 +160,12 @@
 	<DatabaseGate>
 		{#if record}
 			{#snippet actions()}
-				<Button label={exportLabel} icon={FaIconType.Export} hideLabel onClick={exportRecord} />
+				<Button
+					label={m.archive_export_campaign()}
+					icon={FaIconType.Export}
+					hideLabel
+					onClick={exportRecord}
+				/>
 				<Button
 					label={m.archive_history_button()}
 					icon={FaIconType.Reset}

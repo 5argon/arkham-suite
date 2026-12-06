@@ -143,9 +143,14 @@ export interface ManualAchievement {
 	itemId: string | null;
 }
 
-/** Whether the record's existence shows on the profile; `'default'` follows the account setting.
- *  Its stats aggregate either way. */
-export type DisplayInProfile = 'default' | 'visible' | 'hidden';
+/** Whether the record is listed on the profile (calendar, campaigns played). Hidden, its decks name
+ *  it without its title, as a stripped name does; its stats aggregate either way. */
+export type DisplayInProfile = 'visible' | 'hidden';
+
+/** Records that still say `'default'` from before show as visible. */
+function normalizeDisplay(records: CampaignRecord[]): void {
+	for (const r of records) if (r.displayInProfile !== 'hidden') r.displayInProfile = 'visible';
+}
 
 export interface CampaignRecord {
 	id: string;
@@ -419,6 +424,63 @@ export function removePlayer(doc: DatabaseDocument, uid: string): void {
 	doc.updatedAt = ts;
 }
 
+// ─── Guests ──────────────────────────────────────────────────────────────────
+
+/** Someone who played in a record without being a player of this database. */
+export interface PastGuest extends CampaignParticipant {
+	/** Campaigns and standalones they played in. */
+	plays: number;
+	/** The latest of those plays' dates, ms since epoch; null when none is dated. */
+	lastPlayed: number | null;
+}
+
+/**
+ * Every guest of the database's records, once per uid: anyone recorded as a participant who is not a
+ * player here. Each shows as in their latest record. Most recently played first.
+ */
+export function pastGuests(doc: DatabaseDocument): PastGuest[] {
+	const roster = rosterUids(doc);
+	const groups = new Set(doc.playGroups.map((g) => g.uid));
+	const byUid = new Map<string, PastGuest & { at: number }>();
+	for (const r of allRecords(doc)) {
+		const at = r.finishDate ?? r.startDate ?? r.createdAt;
+		for (const p of r.participants) {
+			if (roster.has(p.uid) || groups.has(p.uid)) continue;
+			const seen = byUid.get(p.uid);
+			const dated = r.finishDate ?? r.startDate;
+			if (!seen) {
+				byUid.set(p.uid, { ...snapshot(p), plays: 1, lastPlayed: dated, at });
+				continue;
+			}
+			seen.plays++;
+			if (dated != null && (seen.lastPlayed == null || dated > seen.lastPlayed))
+				seen.lastPlayed = dated;
+			if (at > seen.at) Object.assign(seen, snapshot(p), { at });
+		}
+	}
+	return [...byUid.values()]
+		.sort(
+			(a, b) =>
+				(b.lastPlayed ?? -Infinity) - (a.lastPlayed ?? -Infinity) || a.name.localeCompare(b.name)
+		)
+		.map(({ at: _at, ...g }) => g);
+}
+
+/**
+ * Make a guest a player of this database, keeping their uid, so every record they played in is
+ * theirs. They take the name and icon of their latest record, which is written through to the rest.
+ */
+export function promoteGuest(doc: DatabaseDocument, uid: string): LocalPlayer | undefined {
+	const guest = pastGuests(doc).find((g) => g.uid === uid);
+	if (!guest) return undefined;
+	const player: LocalPlayer = { uid, name: guest.name, iconCardCode: guest.iconCardCode };
+	doc.players.push(player);
+	const ts = now();
+	for (const c of bakeFromRoster(allRecords(doc), new Map([[uid, player]]))) c.updatedAt = ts;
+	doc.updatedAt = ts;
+	return player;
+}
+
 // ─── Play groups ─────────────────────────────────────────────────────────────
 
 export function findPlayGroup(doc: DatabaseDocument, uid: string): LocalPlayGroup | undefined {
@@ -563,7 +625,7 @@ function newRecord(
 		difficulty: input.difficulty ?? 'standard',
 		playerCount: 'auto',
 		draft: false,
-		displayInProfile: 'default',
+		displayInProfile: 'visible',
 		startDate: null,
 		finishDate: ts,
 		createdAt: ts,
@@ -1001,5 +1063,10 @@ export function parseDatabaseDocument(value: unknown): DatabaseDocument {
 			expected: DATABASE_FORMAT_VERSION
 		});
 	}
+	normalizeDisplay(value.campaigns);
+	normalizeDisplay(value.standalones);
 	return value;
 }
+
+/** The same normalizing for records arriving from a file. */
+export const normalizeRecordDisplay = normalizeDisplay;

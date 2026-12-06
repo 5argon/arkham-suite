@@ -8,7 +8,9 @@ let latest: Taboo | undefined;
 
 /** The taboo list most recently in force. */
 export function latestTaboo(): Taboo {
-	latest ??= [...loadAllTabooLists()].sort((a, b) => a.date_start.localeCompare(b.date_start)).at(-1)!;
+	latest ??= [...loadAllTabooLists()]
+		.sort((a, b) => a.date_start.localeCompare(b.date_start))
+		.at(-1)!;
 	return latest;
 }
 

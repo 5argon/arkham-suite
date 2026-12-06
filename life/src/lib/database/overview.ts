@@ -9,7 +9,6 @@ export interface DatabaseOverview {
 	/** The owner included. */
 	players: number;
 	playGroups: number;
-	bookmarks: number;
 	/** The earliest and latest date on a campaign (ms since epoch); null when none has one. */
 	campaignDates: { first: number; last: number } | null;
 }
@@ -27,7 +26,6 @@ export function databaseOverview(doc: DatabaseDocument): DatabaseOverview {
 			.length,
 		players: roster.size,
 		playGroups: doc.playGroups.length,
-		bookmarks: doc.bookmarks.length,
 		campaignDates: dates.length ? { first: Math.min(...dates), last: Math.max(...dates) } : null
 	};
 }

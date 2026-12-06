@@ -372,6 +372,9 @@ export interface ProfileSummary {
 /** Campaign list + calendar: cheap, rebuilt on any metadata edit. */
 export interface MetaSegment {
 	campaigns: ProfileCampaign[];
+	/** The campaigns their Display in Profile setting keeps off the lists, without their titles:
+	 *  their decks still name them as stripped names do. Not part of the payload. */
+	unlisted: ProfileCampaign[];
 	calendar: CalendarEntry[];
 	/** Play id → its finish date, else its start date, for every campaign and standalone of the
 	 *  subject, listed or not. */
@@ -434,7 +437,7 @@ export interface CardsSegment {
 /** Everything a profile page renders. */
 export interface ProfilePayload
 	extends
-		Omit<MetaSegment, 'playDates'>,
+		Omit<MetaSegment, 'playDates' | 'unlisted'>,
 		Omit<LogsSegment, 'specialInteractions' | 'playOutcomes'>,
 		Omit<
 			CardsSegment,

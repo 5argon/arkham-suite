@@ -18,7 +18,7 @@ paging, all kept in the URL. The page supplies the rows, the row card and its fi
 	} from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import { downloadSharesZip } from '$lib/database/archive-share-export';
+	import { downloadCampaignShare } from '$lib/database/campaign-share';
 	import { PAGE_SIZE } from './list-url';
 
 	let {
@@ -35,7 +35,6 @@ paging, all kept in the URL. The page supplies the rows, the row card and its fi
 		onOpenFilters,
 		onClearFilters,
 		exportSuffix,
-		exportDescription,
 		exportSelectedLabel,
 		emptyText,
 		item
@@ -58,9 +57,8 @@ paging, all kept in the URL. The page supplies the rows, the row card and its fi
 		activeFilters?: number;
 		onOpenFilters?: () => void;
 		onClearFilters?: () => void;
-		/** Export zip filename suffix and save-dialog description. */
+		/** Names the file of several records, e.g. `-campaigns`. */
 		exportSuffix: string;
-		exportDescription: string;
 		exportSelectedLabel: string;
 		emptyText: string;
 		item: Snippet<
@@ -112,8 +110,7 @@ paging, all kept in the URL. The page supplies the rows, the row card and its fi
 		selected = next;
 	}
 	async function exportIds(ids: Iterable<string>) {
-		if (databaseStore.doc)
-			await downloadSharesZip(databaseStore.doc, ids, exportSuffix, exportDescription);
+		if (databaseStore.doc) await downloadCampaignShare(databaseStore.doc, ids, exportSuffix);
 	}
 </script>
 

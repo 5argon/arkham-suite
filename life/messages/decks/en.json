@@ -14,6 +14,32 @@
 			}
 		}
 	],
+	"decks_page_count_archive": "{count} Archive-tied",
+	"decks_page_count_detached": "{count} Detached",
+	"decks_page_count_investigator": "{count} Investigator-only",
+	"decks_page_select_deck": "Select",
+	"decks_page_export_selected": "Export selected decks",
+	"decks_page_export_file": "arkham.build data export (JSON)",
+	"decks_page_exported": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Exported {count} deck.",
+				"countPlural=other": "Exported {count} decks."
+			}
+		}
+	],
+	"decks_page_export_repeated": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck was left out because it shares versions with another.",
+				"countPlural=other": "{count} decks were left out because they share versions with others."
+			}
+		}
+	],
 	"decks_page_add_investigator_help": "Each one counts as a play of that investigator. Use it for plays you remember without the deck.",
 	"decks_page_add_times": "Plays",
 	"decks_page_add_date": "Played on",
@@ -108,7 +134,7 @@
 	"decks_replace_maybe": "These investigator-only detached decks have the same investigator. Tick the ones that are this campaign's to attach them.",
 	"decks_replace_tick": "Attach this one",
 	"decks_page_unknown_player": "No player with this UID is on your roster.",
-	"decks_replace_import_campaign": "Import Campaign",
+	"decks_replace_import_campaign": "Import",
 	"decks_page_filter_title": "Filter Decks",
 	"decks_page_import_urls": "Import from URLs",
 	"decks_page_kind": "Show",
@@ -116,6 +142,7 @@
 	"decks_page_kind_archive": "Archive-tied decks",
 	"decks_page_kind_detached": "Detached decks",
 	"decks_page_kind_investigator": "Investigator-only decks",
+	"decks_page_investigator_only": "Investigator-only deck",
 	"decks_page_source_detached": "Detached deck",
 	"decks_page_skipped_detached": [
 		{

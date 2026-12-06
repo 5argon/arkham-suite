@@ -64,7 +64,6 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 			ownedProducts: ['dwlc', 'rtnotz'],
 			trackedTiers: ['hard'],
 			hideUntrackedDifficultyAchievements: false,
-			defaultArchiveDisplayInProfile: 'hidden',
 			panes: { home: [{ kind: 'full', slot: { id: 'calendar' } }] }
 		});
 		const s = resolveProfileSettings(unknown);
@@ -72,7 +71,6 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		expect(s.ownedProducts).toEqual(['dwlc', 'rtnotz']);
 		expect(s.trackedTiers).toEqual(['hard']);
 		expect(s.hideUntrackedDifficultyAchievements).toBe(false);
-		expect(s.defaultArchiveDisplayInProfile).toBe('hidden');
 		// An unreadable format resets every layout to the defaults.
 		expect(s.panes).toEqual(freshDefaultPanes());
 		expect(s.campaigns).toEqual({});
@@ -277,15 +275,11 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 			expect(classOffered).not.toContain(id);
 	});
 
-	it('every widget of a deck page needs decks, so Log-only mode replaces it', () => {
+	it('no widget of a deck page needs the Extra tab, so Log-only mode leaves decks alone', () => {
 		for (const pane of DECK_PANES)
 			for (const w of sharedWidgetsForPane(pane))
 				if (DECK_PANES.some((p) => p === w.primaryPane))
-					expect(w.nonLog, `${w.id} on ${pane}`).toBe('full');
-		// A campaign widget offered on the home page is not one of them.
-		expect(
-			sharedWidgetsForPane('home').find((w) => w.id === 'campaignOverview')?.nonLog
-		).toBeUndefined();
+					expect(w.nonLog, `${w.id} on ${pane}`).toBeUndefined();
 	});
 
 	it('an investigator page offers the investigator widgets, the home page does not', () => {

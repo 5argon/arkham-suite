@@ -1,7 +1,8 @@
 <!--
 @component
 One player's decks: import decks or add investigators without a campaign, then search, sort, filter
-and page through every deck they played. Search, sort, page and filters live in the URL.
+and page through every deck they played, and export them as an arkham.build data export. Search,
+sort, page and filters live in the URL.
 -->
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
@@ -9,6 +10,7 @@ and page through every deck they played. Search, sort, page and filters live in 
 	import { untrack } from 'svelte';
 	import {
 		Button,
+		Checkbox,
 		DeckDisplay,
 		FaIconType,
 		getToastContext,
@@ -35,9 +37,13 @@ and page through every deck they played. Search, sort, page and filters live in 
 	import { DECK_PAGE_SIZE, listParam, pageOf } from '$lib/components/archive/list-url';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { sortFreeImport } from '$lib/database/deck-identity';
+	import { arkhamBuildExport } from '$lib/database/arkham-build-export';
+	import { fileStem } from '$lib/database/file-format';
+	import { saveBinaryFile } from '$lib/save-file';
 	import {
 		DECK_SORTS,
 		deckListData,
+		decksOf,
 		type DeckListParams,
 		type DeckSort,
 		DECK_KINDS,
@@ -85,6 +91,7 @@ and page through every deck they played. Search, sort, page and filters live in 
 		};
 	});
 	const data = $derived(deckListData(doc, player.uid, params));
+	const filtered = $derived(params.name || filters.activeCount > 0 || params.kind);
 	const pageCount = $derived(Math.max(1, Math.ceil(data.totalCount / DECK_PAGE_SIZE)));
 
 	const sortOptions = [
@@ -185,6 +192,47 @@ and page through every deck they played. Search, sort, page and filters live in 
 		if (added.length) toast.success(m.decks_page_added({ count: added.length }));
 	}
 
+	// ─── Select and export, as arkham.build's data export (by id; survives sort, filter and paging) ──
+	let selectionMode = $state(false);
+	let selected = $state(new Set<string>());
+	const visibleIds = $derived(data.items.filter((d) => d.versions.length).map((d) => d.id));
+	const allVisibleSelected = $derived(
+		visibleIds.length > 0 && visibleIds.every((id) => selected.has(id))
+	);
+	function setSelected(ids: string[], on: boolean) {
+		const next = new Set(selected);
+		for (const id of ids) {
+			if (on) next.add(id);
+			else next.delete(id);
+		}
+		selected = next;
+	}
+	/** While selecting, a click anywhere on a deck but its title (which opens it) or its tick flips it. */
+	function toggleFromCard(e: MouseEvent, d: ListDeck) {
+		if (!selectionMode || !d.versions.length) return;
+		if ((e.target as Element).closest('[role=button], a, button, label, input')) return;
+		setSelected([d.id], !selected.has(d.id));
+	}
+	async function exportDecks(ids: Iterable<string>) {
+		const wanted = new Set(ids);
+		const decks = decksOf(doc, player.uid).filter((d) => wanted.has(d.id));
+		const out = arkhamBuildExport(decks.map((d) => d.versions));
+		if (!out.written) return;
+		const saved = await saveBinaryFile({
+			suggestedName: `${fileStem('arkham-life', player.name, '-decks')}.json`,
+			data: new Blob([out.json], { type: 'application/json' }),
+			mime: 'application/json',
+			extension: '.json',
+			description: m.decks_page_export_file()
+		});
+		if (!saved) return;
+		const parts = [
+			m.decks_page_exported({ count: out.written }),
+			out.repeated ? m.decks_page_export_repeated({ count: out.repeated }) : ''
+		];
+		toast.success(parts.filter(Boolean).join(' '));
+	}
+
 	// ─── One deck ───────────────────────────────────────────────────────────────
 	let viewing = $state.raw<Deck | null>(null);
 	function view(d: ListDeck) {
@@ -265,6 +313,55 @@ and page through every deck they played. Search, sort, page and filters live in 
 		{data.allCount ? m.decks_page_no_match() : m.decks_page_empty()}
 	</p>
 {:else}
+	<!-- Selection / export bar -->
+	<div class="mb-4 flex flex-wrap items-center gap-3">
+		<Checkbox
+			label={m.archive_enable_selection()}
+			checked={selectionMode}
+			onChange={() => {
+				selectionMode = !selectionMode;
+				if (!selectionMode) selected = new Set();
+			}}
+		/>
+		{#if !selectionMode}
+			<div class="ml-auto">
+				<Button
+					label={filtered
+						? m.archive_export_all_filtered({ count: data.exportableIds.length })
+						: m.archive_export_all({ count: data.exportableIds.length })}
+					icon={FaIconType.Export}
+					disabled={data.exportableIds.length === 0}
+					onClick={() => exportDecks(data.exportableIds)}
+				/>
+			</div>
+		{:else}
+			<Checkbox
+				label={m.archive_select_all_visible()}
+				checked={allVisibleSelected}
+				onChange={() => setSelected(visibleIds, !allVisibleSelected)}
+			/>
+			{#if selected.size > 0}
+				<span class="text-primary-500 dark:text-primary-400 text-sm">
+					{m.archive_selected_count({ count: selected.size })}
+				</span>
+				<Button
+					label={m.common_clear()}
+					icon={FaIconType.Clear}
+					onClick={() => (selected = new Set())}
+				/>
+			{/if}
+			<div class="ml-auto">
+				<Button
+					label={m.decks_page_export_selected()}
+					icon={FaIconType.Export}
+					highlighted
+					disabled={selected.size === 0}
+					onClick={() => exportDecks(selected)}
+				/>
+			</div>
+		{/if}
+	</div>
+
 	{#if pageCount > 1}
 		<div bind:this={listTop} class="mb-4 flex scroll-mt-16 justify-center">
 			<Pagination page={params.page} {pageCount} onChange={(p) => navigate({ page: p })} />
@@ -273,8 +370,26 @@ and page through every deck they played. Search, sort, page and filters live in 
 	<div class="grid grid-cols-1 gap-3 xl:grid-cols-2">
 		{#each data.items as deck (deck.id)}
 			<!-- Wrapped: DeckBanner renders a helper svg sibling that would take its own cell. -->
-			<div class="flex min-w-0 flex-col">
-				<DeckListItem {deck} onView={() => view(deck)} onEdit={() => (editingId = deck.id)} />
+			<!-- The tick inside is the keyboard's way to select; this only widens where a pointer can. -->
+			<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+			<div
+				class={[
+					'flex min-w-0 flex-col',
+					selectionMode && deck.versions.length && 'cursor-pointer',
+					selectionMode &&
+						selected.has(deck.id) &&
+						'outline-secondary-500 dark:outline-secondary-400 outline-2 outline-offset-2'
+				]}
+				onclick={(e) => toggleFromCard(e, deck)}
+			>
+				<DeckListItem
+					{deck}
+					onView={() => view(deck)}
+					onEdit={() => (editingId = deck.id)}
+					selectable={selectionMode}
+					selected={selected.has(deck.id)}
+					onToggle={(on) => setSelected([deck.id], on)}
+				/>
 			</div>
 		{/each}
 	</div>

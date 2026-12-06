@@ -102,11 +102,11 @@ describe('decksOf', () => {
 		expect(decksOf(doc, b)).toHaveLength(1);
 	});
 
-	it('counts each roster member’s decks', () => {
+	it('counts each roster member’s decks, in all and of each kind', () => {
 		const { doc, a, b } = build();
 		expect(deckCounts(doc)).toEqual([
-			{ uid: a, decks: 5 },
-			{ uid: b, decks: 1 }
+			{ uid: a, decks: 5, archive: 3, detached: 1, investigator: 1 },
+			{ uid: b, decks: 1, archive: 0, detached: 0, investigator: 1 }
 		]);
 	});
 });

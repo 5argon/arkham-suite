@@ -90,7 +90,6 @@
 				onOpenFilters={filters.show}
 				onClearFilters={filters.clear}
 				exportSuffix="-campaigns"
-				exportDescription={m.archive_export_zip_campaigns()}
 				exportSelectedLabel={m.archive_export_selected()}
 				emptyText={m.archive_no_campaigns()}
 			>

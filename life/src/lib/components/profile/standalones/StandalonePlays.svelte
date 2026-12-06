@@ -16,13 +16,13 @@
 	import ResolutionChips from '$lib/components/profile/campaigns/campaign/ResolutionChips.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 
-	let { stat, logOnly }: { stat: StandaloneArchiveStat | null; logOnly: boolean } = $props();
+	let { stat }: { stat: StandaloneArchiveStat | null } = $props();
 
 	const dates = profileDates();
 	const campaignName = (family: string) => getCampaignLog(family)?.db.name ?? family;
 
 	const history = $derived(stat?.history ?? []);
-	const showTeam = $derived(!logOnly && history.some((h) => h.investigators.length > 0));
+	const showTeam = $derived(history.some((h) => h.investigators.length > 0));
 	const columns = $derived<WidgetTableColumn[]>([
 		{ label: dates.shown ? m.standalones_col_date() : m.investigators_col_difficulty() },
 		{ label: m.standalones_col_ending() },

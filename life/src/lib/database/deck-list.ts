@@ -131,21 +131,31 @@ export function decksOf(doc: DatabaseDocument, ownerUid: string): ListDeck[] {
 	return out;
 }
 
-/** How many decks each roster member owns, the owner first. */
-export function deckCounts(doc: DatabaseDocument): { uid: string; decks: number }[] {
-	const counts = new Map(allPlayers(doc).map((p) => [p.uid, 0]));
-	const bump = (uid: string | null) => {
-		if (uid != null && counts.has(uid)) counts.set(uid, counts.get(uid)! + 1);
+/** How many decks each roster member owns, in all and of each kind, the owner first. */
+export function deckCounts(
+	doc: DatabaseDocument
+): ({ uid: string; decks: number } & Record<DeckKind, number>)[] {
+	const counts = new Map(
+		allPlayers(doc).map((p) => [p.uid, { decks: 0, archive: 0, detached: 0, investigator: 0 }])
+	);
+	const bump = (uid: string | null, kind: DeckKind) => {
+		const c = uid != null ? counts.get(uid) : undefined;
+		if (!c) return;
+		c.decks++;
+		c[kind]++;
 	};
-	for (const r of [...doc.campaigns, ...doc.standalones]) for (const d of r.decks) bump(d.ownerUid);
-	for (const d of doc.freeDecks) bump(d.ownerUid);
-	return [...counts].map(([uid, decks]) => ({ uid, decks }));
+	for (const r of [...doc.campaigns, ...doc.standalones])
+		for (const d of r.decks)
+			bump(d.ownerUid, deckKind({ source: 'campaign', versions: d.versions }));
+	for (const d of doc.freeDecks)
+		bump(d.ownerUid, deckKind({ source: 'free', versions: d.versions }));
+	return [...counts].map(([uid, c]) => ({ uid, ...c }));
 }
 
 export type DeckSort = 'date' | 'investigator' | 'xp' | 'upgrades' | 'name';
 export const DECK_SORTS: readonly DeckSort[] = ['date', 'investigator', 'xp', 'upgrades', 'name'];
 
-/** What a deck is: in the Gameplay Archive (a campaign or standalone) with its decklist, `detached`
+/** What a deck is: in the Campaign Archive (a campaign or standalone) with its decklist, `detached`
  *  from it with its decklist, or an investigator recorded without one, wherever it is. */
 export type DeckKind = 'archive' | 'detached' | 'investigator';
 export const DECK_KINDS: readonly DeckKind[] = ['archive', 'detached', 'investigator'];
@@ -234,7 +244,14 @@ export function deckListData(
 	doc: DatabaseDocument,
 	ownerUid: string,
 	params: DeckListParams
-): { items: ListDeck[]; totalCount: number; allCount: number; options: DeckFilterOptions } {
+): {
+	items: ListDeck[];
+	totalCount: number;
+	allCount: number;
+	/** Every matching deck with a decklist, across pages, for exporting them all. */
+	exportableIds: string[];
+	options: DeckFilterOptions;
+} {
 	const all = decksOf(doc, ownerUid);
 	let decks = all;
 	const needle = params.name.trim().toLowerCase();
@@ -256,6 +273,7 @@ export function deckListData(
 		items: paginate(sorted, params.page, params.pageSize),
 		totalCount: sorted.length,
 		allCount: all.length,
+		exportableIds: sorted.filter((d) => d.versions.length > 0).map((d) => d.id),
 		options: filterOptions(all)
 	};
 }

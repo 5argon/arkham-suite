@@ -18,8 +18,10 @@ title opens it, unless it was recorded without a decklist.
 		/** The packs and interesting cards of the latest version. */
 		showHighlights?: boolean;
 		footer: Snippet;
+		/** Where the packs and interesting cards go, for a deck recorded without its cards. */
+		aside?: Snippet;
 	}
-	let { deck, onOpen, showHighlights = false, footer }: Props = $props();
+	let { deck, onOpen, showHighlights = false, footer, aside }: Props = $props();
 
 	const cardResolver = createCardResolver();
 	const preview = $derived(deckPreview(deck, cardResolver, loadAllTabooLists()));
@@ -33,6 +35,7 @@ title opens it, unless it was recorded without a decklist.
 		small
 		fluid
 		{showHighlights}
+		{aside}
 		onClick={deck.versions.length ? onOpen : undefined}
 		{footer}
 	/>

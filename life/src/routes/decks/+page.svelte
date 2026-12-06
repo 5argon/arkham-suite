@@ -8,9 +8,20 @@
 	import ListRow from '$lib/components/ListRow.svelte';
 	import { ensureDatabaseLoaded } from '$lib/database/bootstrap';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import { deckCounts } from '$lib/database/deck-list';
+	import { playerCardsOnly } from '$lib/features';
+	import { deckCounts, type DeckKind } from '$lib/database/deck-list';
 	import { otherPlayers, type LocalPlayer } from '$lib/database/document';
 	import StarredPlayerList from '$lib/components/StarredPlayerList.svelte';
+
+	const kindCount: Record<DeckKind, (p: { count: number }) => string> = {
+		archive: m.decks_page_count_archive,
+		detached: m.decks_page_count_detached,
+		investigator: m.decks_page_count_investigator
+	};
+	// A player-cards-only build records no campaigns, so no deck is tied to one.
+	const kinds: DeckKind[] = playerCardsOnly
+		? ['detached', 'investigator']
+		: ['archive', 'detached', 'investigator'];
 
 	// With only the owner on the roster there is no one to pick.
 	onMount(async () => {
@@ -32,7 +43,7 @@
 
 	<DatabaseGate>
 		{#snippet children(doc)}
-			{@const counts = new Map(deckCounts(doc).map((c) => [c.uid, c.decks]))}
+			{@const counts = new Map(deckCounts(doc).map((c) => [c.uid, c]))}
 			<p class="text-primary-700 dark:text-primary-300 mb-3 text-sm">
 				{m.decks_page_pick_player()}
 			</p>
@@ -44,9 +55,19 @@
 							card={cardByCode(player.iconCardCode) ?? null}
 							size="sm"
 						/>
-						<span class="text-primary-500 dark:text-primary-400 ml-auto text-sm tabular-nums">
-							{m.decks_page_count({ count: counts.get(player.uid) ?? 0 })}
-						</span>
+						{@const count = counts.get(player.uid)}
+						<div
+							class="text-primary-500 dark:text-primary-400 ml-auto flex min-w-0 flex-col items-end text-right tabular-nums"
+						>
+							<span class="text-sm">{m.decks_page_count({ count: count?.decks ?? 0 })}</span>
+							{#if count?.decks}
+								<span class="flex flex-wrap justify-end gap-x-3 text-xs">
+									{#each kinds.filter((k) => count[k] > 0) as kind (kind)}
+										<span class="whitespace-nowrap">{kindCount[kind]({ count: count[kind] })}</span>
+									{/each}
+								</span>
+							{/if}
+						</div>
 					</ListRow>
 				</a>
 			{/snippet}

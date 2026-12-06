@@ -58,7 +58,6 @@ field saves as it changes.
 		)
 	);
 	const displayChoices: { value: DisplayInProfile; label: string }[] = [
-		{ value: 'default', label: m.archive_display_default() },
 		{ value: 'visible', label: m.archive_display_visible() },
 		{ value: 'hidden', label: m.archive_display_hidden() }
 	];

@@ -13,7 +13,7 @@ import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types'
 import type { HostedSource } from '$lib/viewer/hosted-source';
 
 import type { FreeDeckImportResult, ImportPlan } from './arkham-build-import';
-import { importCampaignShare } from './campaign-share';
+import { insertSharedRecords } from './campaign-share';
 import { makeCompiledProfileFile, type CompiledProfileFile } from './compiled-profile';
 import * as ops from './document';
 import type {
@@ -184,16 +184,15 @@ export class DatabaseStore {
 		saveStatus.clear();
 	}
 
-	/** Append a shared record as a new copy, replacing the free decks it supersedes. Throws a
-	 *  `DatabaseError` on a malformed file. */
-	importSharedCampaign(
-		value: unknown,
+	/** Append shared records as new copies, replacing the free decks they supersede. */
+	importSharedRecords(
+		records: readonly CampaignRecord[],
 		replaceFreeDeckIds: readonly string[] = []
-	): CampaignRecord | undefined {
+	): { campaigns: number; standalones: number } | undefined {
 		return this.#mutate((d) => {
-			const rec = importCampaignShare(d, value);
+			const counts = insertSharedRecords(d, records);
 			ops.removeFreeDecks(d, replaceFreeDeckIds);
-			return rec;
+			return counts;
 		});
 	}
 
@@ -293,6 +292,9 @@ export class DatabaseStore {
 	}
 	removePlayer(uid: string): void {
 		this.#mutate((d) => ops.removePlayer(d, uid));
+	}
+	promoteGuest(uid: string): LocalPlayer | undefined {
+		return this.#mutate((d) => ops.promoteGuest(d, uid));
 	}
 
 	createPlayGroup(fields: { name: string; memberUids?: string[] }): LocalPlayGroup | undefined {

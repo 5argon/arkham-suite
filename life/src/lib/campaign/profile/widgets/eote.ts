@@ -41,7 +41,6 @@ export default campaignWidgets(
 			slug: 'memories-of-the-lost',
 			label: m.widget_eoe_mementos,
 			fullWidth: true,
-			nonLog: 'full',
 			image: '/image/widget/campaign/eote/memories-of-the-lost.webp'
 		},
 		{

@@ -58,7 +58,7 @@
 			icon={FaIconType.Add}
 			highlighted
 		/>
-		<Button label={m.archive_import_button()} onClick="/archive/import" icon={FaIconType.Import} />
+		<Button label={m.archive_import_button()} onClick="/archive/import?from=standalone" icon={FaIconType.Import} />
 	</div>
 
 	<DatabaseGate>
@@ -78,7 +78,6 @@
 				onOpenFilters={filters.show}
 				onClearFilters={filters.clear}
 				exportSuffix="-standalones"
-				exportDescription={m.archive_export_zip_standalones()}
 				exportSelectedLabel={m.archive_export_selected_standalone()}
 				emptyText={m.archive_no_standalones()}
 			>

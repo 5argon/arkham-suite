@@ -40,8 +40,8 @@ export interface WidgetDef {
 	why?: string;
 	/** The guide section explaining the widget (`/guides/...#section`), opened from its frame. */
 	guide?: string;
-	/** Needs data beyond the campaign log: `full` shows a placeholder in log-only mode, `partial`
-	 *  hides some sections and gains an "Ignore non-log data" toggle. */
+	/** Needs the Extra tab: `full` shows a placeholder in log-only mode, `partial` hides some
+	 *  sections and gains an "Ignore non-log data" toggle. What decks give is never hidden by it. */
 	nonLog?: 'full' | 'partial';
 	/** What it is read from; the profile's settings hide it when that is hidden. A widget of the
 	 *  deck pages that also shows a few things from campaign records (wins, endings) needs
@@ -166,9 +166,8 @@ export function investigatorWidgets(
 			panes: ['investigatorDetail'],
 			primaryPane: 'investigatorDetail',
 			investigators,
-			// An investigator's page is its decks, which Log-only mode hides.
-			needs: 'playerCards' as const,
-			nonLog: 'full' as const
+			// An investigator's page is its decks.
+			needs: 'playerCards' as const
 		}))
 	};
 }

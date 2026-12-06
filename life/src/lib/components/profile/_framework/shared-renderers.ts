@@ -497,7 +497,12 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		logOnly: c.ctx.logOnly
 	})),
 	resolutionCoverage: widget(ResolutionCoverage, (c) => ({ scenarios: c.ctx.scenarios })),
-	campaignsPlayed: widget(CampaignsPlayedView, (c) => ({ campaigns: c.payload.campaigns })),
+	// The widgets listing campaigns one by one are left out when Archived Campaign Visibility hides
+	// every campaign they would list.
+	campaignsPlayed: {
+		...widget(CampaignsPlayedView, (c) => ({ campaigns: c.payload.campaigns })),
+		skip: (c) => !c.payload.campaigns.length
+	},
 	campaignOverview: widget(
 		CampaignOverview,
 		(c) => ({
@@ -528,7 +533,10 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	clearGridChapterTwo: clearGrid((p) => p.clearGrid, m.framework_title_clear_grid_chapter_two, 2),
 	soloClearGrid: clearGrid((p) => p.soloClearGrid, m.framework_title_solo_clear_grid),
 	trueSoloClearGrid: clearGrid((p) => p.trueSoloClearGrid, m.framework_title_true_solo_clear_grid),
-	calendar: widget(CalendarTimeline, (c) => ({ calendar: c.slice(c.payload.calendar) })),
+	calendar: {
+		...widget(CalendarTimeline, (c) => ({ calendar: c.slice(c.payload.calendar) })),
+		skip: (c) => !c.slice(c.payload.calendar).length
+	},
 	traumaTally: widget(TraumaTallyView, (c) => ({ tally: c.payload.traumaTally, family: c.family })),
 	winLossRecord: widget(
 		WinLossRecordView,
@@ -606,10 +614,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	),
 	standaloneOverview: widget(StandaloneOverview, (c) => ({ stat: c.ctx.standalone })),
 	standaloneReward: widget(StandaloneReward, (c) => ({ reward: pageReward(c) })),
-	standalonePlays: widget(StandalonePlays, (c) => ({
-		stat: c.ctx.standalone,
-		logOnly: c.ctx.logOnly
-	})),
+	standalonePlays: widget(StandalonePlays, (c) => ({ stat: c.ctx.standalone })),
 	standaloneDeckXp: widget(StandaloneDeckXp, (c) => ({ stat: c.ctx.standalone })),
 
 	cardInsights: widget(CardInsightsView, (c) => ({

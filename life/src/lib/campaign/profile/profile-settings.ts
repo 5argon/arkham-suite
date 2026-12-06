@@ -53,6 +53,13 @@ export function readCoverageIndicators(stored: unknown): CoverageIndicators {
 }
 
 export type CampaignGroup = 'chapterOne' | 'chapterOneReturnTo' | 'chapterTwo';
+/** The groups Tracked Campaign Groups picks from. A Return-to box counts with Chapter One; whether
+ *  its plays stand apart is the Return-to Campaigns setting's to say. */
+export type TrackedCampaignGroup = Exclude<CampaignGroup, 'chapterOneReturnTo'>;
+export const TRACKABLE_CAMPAIGN_GROUPS: readonly TrackedCampaignGroup[] = [
+	'chapterOne',
+	'chapterTwo'
+];
 
 /** What a widget or page is read from, for the settings that hide either: `campaigns` (campaign
  *  records), `playerCards` (decks), or `both`, hidden when either is. A page can also need
@@ -83,8 +90,6 @@ export const ALL_CAMPAIGN_GROUPS: readonly CampaignGroup[] = [
 	'chapterOneReturnTo',
 	'chapterTwo'
 ];
-
-type ArchiveVisibility = 'visible' | 'hidden';
 
 export type PaneId =
 	| 'home'
@@ -147,11 +152,9 @@ export interface ProfileSettings {
 	ownedProducts: Product[] | null;
 	/** Tiers whose plays count; `[]` = all tiers. */
 	trackedTiers: DifficultyTier[];
-	trackedCampaignGroups: CampaignGroup[];
+	trackedCampaignGroups: TrackedCampaignGroup[];
 	/** Hide unearned achievements that need an untracked difficulty. */
 	hideUntrackedDifficultyAchievements: boolean;
-	/** What an archive's `displayInProfile: 'default'` resolves to. */
-	defaultArchiveDisplayInProfile: ArchiveVisibility;
 	panes: Record<SharedPaneId, ProfileRow[]>;
 	/** Campaign detail layouts by campaign slug; a missing slug uses its default layout. */
 	campaigns: Record<string, ProfileRow[]>;
@@ -402,9 +405,8 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	v: 1,
 	ownedProducts: null,
 	trackedTiers: ['standard', 'hard'],
-	trackedCampaignGroups: [...ALL_CAMPAIGN_GROUPS],
+	trackedCampaignGroups: [...TRACKABLE_CAMPAIGN_GROUPS],
 	hideUntrackedDifficultyAchievements: true,
-	defaultArchiveDisplayInProfile: 'visible',
 	panes: freshDefaultPanes(),
 	campaigns: {},
 	standalones: {},
@@ -536,12 +538,10 @@ export function resolveProfileSettings(
 	const globals: Globals = {
 		ownedProducts: normalizeOwned(p.ownedProducts),
 		trackedTiers: pickValid(p.trackedTiers, ALL_TIERS, DEFAULT_PROFILE_SETTINGS.trackedTiers),
-		trackedCampaignGroups: pickValid(p.trackedCampaignGroups, ALL_CAMPAIGN_GROUPS, [
-			...ALL_CAMPAIGN_GROUPS
+		trackedCampaignGroups: pickValid(p.trackedCampaignGroups, TRACKABLE_CAMPAIGN_GROUPS, [
+			...TRACKABLE_CAMPAIGN_GROUPS
 		]),
 		hideUntrackedDifficultyAchievements: p.hideUntrackedDifficultyAchievements !== false,
-		defaultArchiveDisplayInProfile:
-			p.defaultArchiveDisplayInProfile === 'hidden' ? 'hidden' : 'visible',
 		logOnly: p.logOnly === true,
 		campaignLogOnly: normalizeCampaignLogOnly(p.campaignLogOnly),
 		hideCampaigns: p.hideCampaigns === true,

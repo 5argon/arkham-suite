@@ -12,7 +12,6 @@
 	"front_overview_decks": "Decks",
 	"front_overview_players": "Players",
 	"front_overview_play_groups": "Play Groups",
-	"front_overview_bookmarks": "Bookmarks",
 	"front_empty_intro": "This browser is currently not loaded with any database. Please either initialize a new database or open an existing .ahlifedb to continue working. You can open a shared profile without one.",
 	"front_start_fresh_title": "Start fresh",
 	"front_start_fresh_description": "Initialize a new database in this browser.",
@@ -25,6 +24,6 @@
 	"front_group_setup": "Set Up",
 	"front_group_profiles": "Profiles",
 	"front_group_more": "More",
-	"front_archive_title": "Gameplay Archive",
+	"front_archive_title": "Campaign Archive",
 	"front_archive_description": "Record finished campaigns and standalones with their decks. They are compiled into profiles."
 }

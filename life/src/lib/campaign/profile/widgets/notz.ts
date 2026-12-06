@@ -11,8 +11,7 @@ export default campaignWidgets(
 		{
 			id: 'notzCoreOnly',
 			slug: 'core-set-only',
-			label: m.widget_notz_core_only,
-			nonLog: 'full'
+			label: m.widget_notz_core_only
 		}
 	],
 	() => [

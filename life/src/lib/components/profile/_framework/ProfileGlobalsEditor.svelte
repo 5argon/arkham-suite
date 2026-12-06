@@ -37,14 +37,18 @@
 	} from '@5argon/arkham-kohaku';
 	import {
 		ALL_TIERS,
-		ALL_CAMPAIGN_GROUPS,
+		TRACKABLE_CAMPAIGN_GROUPS,
 		COVERAGE_AWARDS,
-		type CampaignGroup,
+		type TrackedCampaignGroup,
 		type CoverageAward,
+		type CoverageIndicators,
 		type DifficultyTier,
 		type ProfileSettings
 	} from '$lib/campaign/profile/profile-settings';
 	import { untrack } from 'svelte';
+	import { cardByCode } from '$lib/card-data';
+	import SettingPreview from '$lib/components/settings/SettingPreview.svelte';
+	import SettingPreviews from '$lib/components/settings/SettingPreviews.svelte';
 
 	let {
 		initialSettings,
@@ -110,22 +114,18 @@
 	const PRODUCT_GROUPS: ProductGroup[] = PRODUCT_CHAPTERS.flatMap((c) => c.groups);
 	const ALL_PRODUCTS: Product[] = PRODUCT_GROUPS.flatMap((g) => g.products);
 
-	const CAMPAIGN_GROUP_LABELS: Record<CampaignGroup, string> = {
+	const CAMPAIGN_GROUP_LABELS: Record<TrackedCampaignGroup, string> = {
 		chapterOne: m.framework_campaign_group_chapter_one(),
-		chapterOneReturnTo: m.framework_campaign_group_chapter_one_return_to(),
 		chapterTwo: m.framework_campaign_group_chapter_two()
 	};
 
 	let trackedTiers = $state<Set<DifficultyTier>>(
 		untrack(() => new Set(initialSettings.trackedTiers))
 	);
-	let trackedCampaignGroups = $state<Set<CampaignGroup>>(
+	let trackedCampaignGroups = $state<Set<TrackedCampaignGroup>>(
 		untrack(() => new Set(initialSettings.trackedCampaignGroups))
 	);
 	let hideExpert = $state(untrack(() => initialSettings.hideUntrackedDifficultyAchievements));
-	let hideArchivesByDefault = $state(
-		untrack(() => initialSettings.defaultArchiveDisplayInProfile === 'hidden')
-	);
 	let owned = $state<Set<Product>>(
 		untrack(
 			() =>
@@ -152,6 +152,71 @@
 	let combineReturnTo = $state(untrack(() => initialSettings.combineReturnTo));
 	let alwaysDefaultLayouts = $state(untrack(() => initialSettings.alwaysDefaultLayouts));
 
+	/* Screenshots of a sample profile (static/image/settings), one per combination of a section's
+	 * options. */
+	const shot = (name: string) => `/image/settings/${name}.webp`;
+	const bit = (on: boolean) => (on ? 1 : 0);
+	const onOff = (on: boolean) => (on ? 'on' : 'off');
+	const BOTH = [false, true];
+
+	const SHOWS_SHOTS = BOTH.flatMap((c) => BOTH.map((p) => shot(`shows-c${bit(c)}p${bit(p)}`)));
+	const COUNTED_SHOTS = BOTH.map((on) => shot(`counted-${onOff(on)}`));
+	const LOG_ONLY_SHOTS = BOTH.map((on) => shot(`logonly-${onOff(on)}`));
+	const namesShot = (where: 'cal' | 'deck', names: boolean, dates: boolean) =>
+		shot(`names-${where}-n${bit(names)}d${bit(dates)}`);
+	const NAMES_SHOTS = (where: 'cal' | 'deck') =>
+		BOTH.flatMap((n) => BOTH.map((d) => namesShot(where, n, d)));
+	/** No tier ticked counts every tier, as all four do. */
+	const tiersShot = (tiers: readonly DifficultyTier[]) =>
+		shot(`tiers-${(tiers.length ? tiers : ALL_TIERS).join('-')}`);
+	const TIER_SHOTS = Array.from({ length: 15 }, (_, i) =>
+		tiersShot(ALL_TIERS.filter((_, t) => (i + 1) & (1 << t)))
+	);
+	/** The screenshots were taken with Return-to as a group of its own, following Chapter One here. */
+	const groupsShot = (groups: ReadonlySet<TrackedCampaignGroup>, combine: boolean) =>
+		shot(
+			`groups-${(groups.has('chapterOne') ? 3 : 0) | (groups.has('chapterTwo') ? 4 : 0)}-${combine ? 'combined' : 'apart'}`
+		);
+	const ALL_GROUPS = new Set(TRACKABLE_CAMPAIGN_GROUPS);
+	/** Tracked Campaign Groups shows Return-to combined; Return-to Campaigns shows every group, so
+	 *  neither preview follows the other section. */
+	const GROUP_SHOTS = [[], ['chapterOne'], ['chapterTwo'], ['chapterOne', 'chapterTwo']].map((g) =>
+		groupsShot(new Set(g as TrackedCampaignGroup[]), true)
+	);
+	const RETURN_TO_SHOTS = BOTH.map((combine) => groupsShot(ALL_GROUPS, combine));
+	/** The taboo list adds bless and curse to some cards (Winchester, Wither). */
+	const TABOO_SHOTS = BOTH.map((on) => shot(`taboo-bc-${onOff(on)}`));
+	const CHAPTER_SHOTS = (chapter: 1 | 2) => BOTH.map((on) => shot(`ch${chapter}-${onOff(on)}`));
+	const SPLIT_SHOTS = BOTH.map((on) => shot(`split-${onOff(on)}`));
+	const PARALLEL_SHOTS = BOTH.map((on) => shot(`parallel-${onOff(on)}`));
+	/** Coverage awards on the Player Cards page (levels split) and the Investigators page: the awards
+	 *  given shown with stars only, then how every award shows. */
+	const STARS_ONLY: CoverageIndicators = { stars: true, bar: false, border: false, text: false };
+	const coverageShot = (
+		where: 'cards' | 'inv',
+		awards: ReadonlySet<CoverageAward>,
+		i: CoverageIndicators
+	) =>
+		shot(
+			`coverage-${where}-a${COVERAGE_AWARDS.reduce((mask, a, b) => (awards.has(a) ? mask | (1 << b) : mask), 0)}-s${bit(i.stars)}b${bit(i.bar)}r${bit(i.border)}t${bit(i.text)}`
+		);
+	const ALL_AWARDS = new Set(COVERAGE_AWARDS);
+	const AWARD_SHOTS = (where: 'cards' | 'inv') =>
+		Array.from({ length: 8 }, (_, a) =>
+			coverageShot(where, new Set(COVERAGE_AWARDS.filter((_, b) => a & (1 << b))), STARS_ONLY)
+		);
+	const INDICATOR_SHOTS = (where: 'cards' | 'inv') =>
+		Array.from({ length: 16 }, (_, i) =>
+			coverageShot(where, ALL_AWARDS, {
+				stars: !!(i & 1),
+				bar: !!(i & 2),
+				border: !!(i & 4),
+				text: !!(i & 8)
+			})
+		);
+	/** The investigators whose pages the chapter screenshots are of. */
+	const pageOf = (code: string) => m.settings_preview_page({ name: cardByCode(code)?.name ?? '' });
+
 	function toggleTier(t: DifficultyTier) {
 		const next = new Set(trackedTiers);
 		if (next.has(t)) next.delete(t);
@@ -159,7 +224,7 @@
 		trackedTiers = next;
 		changed();
 	}
-	function toggleCampaignGroup(g: CampaignGroup) {
+	function toggleCampaignGroup(g: TrackedCampaignGroup) {
 		const next = new Set(trackedCampaignGroups);
 		if (next.has(g)) next.delete(g);
 		else next.add(g);
@@ -207,9 +272,8 @@
 			...initialSettings,
 			ownedProducts: ownAll ? null : [...owned],
 			trackedTiers: ALL_TIERS.filter((t) => trackedTiers.has(t)),
-			trackedCampaignGroups: ALL_CAMPAIGN_GROUPS.filter((g) => trackedCampaignGroups.has(g)),
+			trackedCampaignGroups: TRACKABLE_CAMPAIGN_GROUPS.filter((g) => trackedCampaignGroups.has(g)),
 			hideUntrackedDifficultyAchievements: hideExpert,
-			defaultArchiveDisplayInProfile: hideArchivesByDefault ? 'hidden' : 'visible',
 			logOnly,
 			hideCampaigns: !showCampaigns,
 			hidePlayerCards: !showPlayerCards,
@@ -243,6 +307,19 @@
 					? m.settings_shows_description_player_cards()
 					: m.settings_shows_description()}
 			</p>
+			<SettingPreviews>
+				{#if !playerCardsOnly}
+					<SettingPreview
+						src={shot(`shows-c${bit(showCampaigns)}p${bit(showPlayerCards)}`)}
+						variants={SHOWS_SHOTS}
+					/>
+				{/if}
+				<SettingPreview
+					src={shot(`counted-${onOff(showCountedDecks)}`)}
+					variants={COUNTED_SHOTS}
+					caption={m.settings_shows_counted_decks()}
+				/>
+			</SettingPreviews>
 			<div class="flex flex-col items-start gap-2">
 				{#if !playerCardsOnly}
 					<Checkbox
@@ -271,6 +348,9 @@
 			<section>
 				<SectionSeparator title={m.settings_log_only_title()} />
 				<p class="text-primary-500 mb-2 text-sm">{m.settings_log_only_description()}</p>
+				<SettingPreviews>
+					<SettingPreview src={shot(`logonly-${onOff(logOnly)}`)} variants={LOG_ONLY_SHOTS} />
+				</SettingPreviews>
 				<Checkbox
 					small
 					label={m.settings_log_only_toggle()}
@@ -287,6 +367,18 @@
 					? m.settings_names_description_player_cards()
 					: m.settings_names_description()}
 			</p>
+			<SettingPreviews>
+				{#if !playerCardsOnly}
+					<SettingPreview
+						src={namesShot('cal', stripCampaignNames, stripDates)}
+						variants={NAMES_SHOTS('cal')}
+					/>
+				{/if}
+				<SettingPreview
+					src={namesShot('deck', stripDeckNames, stripDates)}
+					variants={NAMES_SHOTS('deck')}
+				/>
+			</SettingPreviews>
 			<div class="flex flex-col items-start gap-2">
 				{#if !playerCardsOnly}
 					<Checkbox
@@ -335,6 +427,12 @@
 		<section>
 			<SectionSeparator title={m.settings_tiers_title()} />
 			<p class="text-primary-500 mb-2 text-sm">{m.settings_tiers_description()}</p>
+			<SettingPreviews>
+				<SettingPreview
+					src={tiersShot(ALL_TIERS.filter((t) => trackedTiers.has(t)))}
+					variants={TIER_SHOTS}
+				/>
+			</SettingPreviews>
 			<div class="flex flex-wrap gap-x-4 gap-y-2">
 				{#each ALL_TIERS as t (t)}
 					<Checkbox
@@ -360,8 +458,11 @@
 			<p class="text-primary-500 mb-2 text-sm">
 				{m.settings_campaign_groups_description()}
 			</p>
+			<SettingPreviews>
+				<SettingPreview src={groupsShot(trackedCampaignGroups, true)} variants={GROUP_SHOTS} />
+			</SettingPreviews>
 			<div class="flex flex-col items-start gap-2">
-				{#each ALL_CAMPAIGN_GROUPS as g (g)}
+				{#each TRACKABLE_CAMPAIGN_GROUPS as g (g)}
 					<Checkbox
 						small
 						label={CAMPAIGN_GROUP_LABELS[g]}
@@ -375,6 +476,9 @@
 		<section>
 			<SectionSeparator title={m.settings_return_to_title()} />
 			<p class="text-primary-500 mb-2 text-sm">{m.settings_return_to_description()}</p>
+			<SettingPreviews>
+				<SettingPreview src={groupsShot(ALL_GROUPS, combineReturnTo)} variants={RETURN_TO_SHOTS} />
+			</SettingPreviews>
 			<Checkbox
 				small
 				label={m.settings_combine_return_to_toggle()}
@@ -382,33 +486,31 @@
 				onChange={changed}
 			/>
 		</section>
-
-		<section>
-			<SectionSeparator title={m.settings_archive_title()} />
-			<p class="text-primary-500 mb-2 text-sm">
-				{m.settings_archive_description_1()}
-				<strong>{m.settings_archive_display_in_profile()}</strong>
-				{m.settings_archive_description_2()}
-				<em>{m.settings_archive_default()}</em>
-				{m.settings_archive_description_3()}
-			</p>
-			<Checkbox
-				small
-				label={m.settings_archive_hide_default()}
-				bind:checked={hideArchivesByDefault}
-				onChange={changed}
-			/>
-		</section>
 	{:else if tab === 'cards'}
 		<section>
 			<SectionSeparator title={m.settings_taboo_title()} />
 			<p class="text-primary-500 mb-2 text-sm">{m.settings_taboo_description()}</p>
+			<SettingPreviews>
+				<SettingPreview src={shot(`taboo-bc-${onOff(taboo)}`)} variants={TABOO_SHOTS} />
+			</SettingPreviews>
 			<Checkbox small label={m.settings_taboo_toggle()} bind:checked={taboo} onChange={changed} />
 		</section>
 
 		<section>
 			<SectionSeparator title={m.settings_chapters_title()} />
 			<p class="text-primary-500 mb-2 text-sm">{m.settings_chapters_description()}</p>
+			<SettingPreviews>
+				<SettingPreview
+					src={shot(`ch1-${onOff(chapterOneCardsOnly)}`)}
+					variants={CHAPTER_SHOTS(1)}
+					caption={pageOf('04005')}
+				/>
+				<SettingPreview
+					src={shot(`ch2-${onOff(chapterTwoCardsOnly)}`)}
+					variants={CHAPTER_SHOTS(2)}
+					caption={pageOf('12001')}
+				/>
+			</SettingPreviews>
 			<div class="flex flex-col items-start gap-2">
 				<Checkbox
 					small
@@ -428,6 +530,15 @@
 		<section>
 			<SectionSeparator title={m.settings_checkboxes_title()} />
 			<p class="text-primary-500 mb-2 text-sm">{m.settings_checkboxes_description()}</p>
+			<SettingPreviews>
+				<SettingPreview src={shot(`split-${onOff(splitLevels)}`)} variants={SPLIT_SHOTS} />
+				{#if owned.has(Product.ParallelInvestigators)}
+					<SettingPreview
+						src={shot(`parallel-${onOff(parallelApart)}`)}
+						variants={PARALLEL_SHOTS}
+					/>
+				{/if}
+			</SettingPreviews>
 			<div class="flex flex-col items-start gap-2">
 				<Checkbox
 					small
@@ -449,6 +560,16 @@
 		<section>
 			<SectionSeparator title={m.settings_awards_title()} />
 			<p class="text-primary-500 mb-2 text-sm">{m.settings_awards_description()}</p>
+			<SettingPreviews>
+				<SettingPreview
+					src={coverageShot('cards', coverageAwards, STARS_ONLY)}
+					variants={AWARD_SHOTS('cards')}
+				/>
+				<SettingPreview
+					src={coverageShot('inv', coverageAwards, STARS_ONLY)}
+					variants={AWARD_SHOTS('inv')}
+				/>
+			</SettingPreviews>
 			<div class="flex flex-wrap gap-x-4 gap-y-2">
 				{#each COVERAGE_AWARDS as a (a)}
 					<Checkbox
@@ -460,6 +581,16 @@
 				{/each}
 			</div>
 			<p class="text-primary-500 mt-3 mb-2 text-sm">{m.settings_awards_show()}</p>
+			<SettingPreviews>
+				<SettingPreview
+					src={coverageShot('cards', ALL_AWARDS, indicators)}
+					variants={INDICATOR_SHOTS('cards')}
+				/>
+				<SettingPreview
+					src={coverageShot('inv', ALL_AWARDS, indicators)}
+					variants={INDICATOR_SHOTS('inv')}
+				/>
+			</SettingPreviews>
 			<div class="flex flex-wrap gap-x-4 gap-y-2">
 				<Checkbox
 					small

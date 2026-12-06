@@ -27,6 +27,7 @@ import {
 } from '$lib/campaign/records/recorded-state';
 import {
 	aggregateOfficialTiered,
+	needsUntrackedTier,
 	type ProfileFamily
 } from '$lib/campaign/achievements/achievement-aggregate';
 import type { CampaignRecord } from '$lib/campaign/records/campaign-record';
@@ -77,7 +78,7 @@ import { cleanGlyphText } from '$lib/campaign/utils/entry-text';
 import {
 	pageLayouts,
 	resolveProfileSettings,
-	type CampaignGroup,
+	type TrackedCampaignGroup,
 	type DifficultyTier,
 	type ProfileSettings
 } from '$lib/campaign/profile/profile-settings';
@@ -128,12 +129,13 @@ interface ProfileScope {
 	uids: Set<string> | null;
 	ownedProducts: Product[] | null;
 	trackedTiers: DifficultyTier[];
-	trackedGroups: CampaignGroup[];
-	defaultViz: 'visible' | 'hidden';
+	trackedGroups: TrackedCampaignGroup[];
 	/** Return-to plays also count toward their original campaign. */
 	mergeReturnTo: boolean;
 	/** Return-to boxes have no rows or pages of their own. */
 	hideReturnTo: boolean;
+	/** Leave out the unearned achievements that need an untracked difficulty. */
+	hideUntrackedAchievements: boolean;
 }
 
 function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
@@ -144,9 +146,9 @@ function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
 		ownedProducts: settings.ownedProducts,
 		trackedTiers: settings.trackedTiers,
 		trackedGroups: settings.trackedCampaignGroups,
-		defaultViz: settings.defaultArchiveDisplayInProfile,
 		mergeReturnTo: combine,
-		hideReturnTo: combine
+		hideReturnTo: combine,
+		hideUntrackedAchievements: settings.hideUntrackedDifficultyAchievements
 	};
 }
 
@@ -280,10 +282,22 @@ function insertedSideStories(
 	});
 }
 
-/** Build achievements data (families / custom / coverage). */
-function buildAchievementsData(records: CampaignRecord[]): ProfileAchievementsData {
+/** Build achievements data (families / custom / coverage). With `hideTiers`, an unearned achievement
+ *  that needs a difficulty outside them is left out, from the totals too. */
+function buildAchievementsData(
+	records: CampaignRecord[],
+	hideTiers: DifficultyTier[] | null
+): ProfileAchievementsData {
 	const byFamily = aggregateOfficialTiered(records);
 	const families: ProfileFamily[] = [...byFamily.entries()]
+		.map(
+			([family, all]) =>
+				[
+					family,
+					hideTiers ? all.filter((e) => e.earned || !needsUntrackedTier(e.def, hideTiers)) : all
+				] as const
+		)
+		.filter(([, list]) => list.length > 0)
 		.map(([family, list]) => ({
 			family,
 			name: familyName(family),
@@ -316,38 +330,39 @@ function buildAchievementsData(records: CampaignRecord[]): ProfileAchievementsDa
 // ─── Segment builders ────────────────────────────────────────────────────────
 
 /** Whether the campaign itself is listed (calendar, campaigns played); its stats count either way. */
-function archiveVisible(c: DocCampaign, defaultViz: 'visible' | 'hidden'): boolean {
-	const v = c.displayInProfile;
-	return v === 'default' ? defaultViz === 'visible' : v === 'visible';
+function archiveVisible(c: DocCampaign): boolean {
+	return c.displayInProfile !== 'hidden';
 }
 
 /** The listed campaigns (drafts included) and the chronological calendar. */
 function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegment {
-	const { uids, defaultViz, trackedTiers, trackedGroups } = scope;
-	const campaigns: ProfileCampaign[] = doc.campaigns
-		.filter(
-			(c) =>
-				c.campaignCode &&
-				getCampaignLog(c.campaignCode) &&
-				campaignInSubject(c, uids) &&
-				archiveVisible(c, defaultViz) &&
-				tierTracked(c.difficulty, trackedTiers) &&
-				groupTracked(c.campaignCode, trackedGroups)
-		)
-		.map((c) => {
-			const playerCount = resolvePlayerCount(c.playerCount, c.participants.length);
-			return {
-				id: c.id,
-				title: c.title,
-				campaignCode: c.campaignCode,
-				difficulty: c.difficulty,
-				playerCount,
-				...(playerCount === 1 && c.multiHanded ? { multiHanded: true as const } : {}),
-				finishDate: c.finishDate,
-				startDate: c.startDate,
-				draft: c.draft
-			};
-		});
+	const { uids, trackedTiers, trackedGroups } = scope;
+	const toProfile = (c: DocCampaign): ProfileCampaign => {
+		const playerCount = resolvePlayerCount(c.playerCount, c.participants.length);
+		return {
+			id: c.id,
+			title: c.title,
+			campaignCode: c.campaignCode,
+			difficulty: c.difficulty,
+			playerCount,
+			...(playerCount === 1 && c.multiHanded ? { multiHanded: true as const } : {}),
+			finishDate: c.finishDate,
+			startDate: c.startDate,
+			draft: c.draft
+		};
+	};
+	const counted = doc.campaigns.filter(
+		(c) =>
+			c.campaignCode &&
+			getCampaignLog(c.campaignCode) &&
+			campaignInSubject(c, uids) &&
+			tierTracked(c.difficulty, trackedTiers) &&
+			groupTracked(c.campaignCode, trackedGroups)
+	);
+	const campaigns = counted.filter((c) => archiveVisible(c)).map(toProfile);
+	const unlisted = counted
+		.filter((c) => !archiveVisible(c))
+		.map((c) => ({ ...toProfile(c), title: null }));
 
 	const calendar: CalendarEntry[] = [];
 	for (const c of doc.campaigns) {
@@ -356,7 +371,7 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 			!log ||
 			c.draft ||
 			!campaignInSubject(c, uids) ||
-			!archiveVisible(c, defaultViz) ||
+			!archiveVisible(c) ||
 			!tierTracked(c.difficulty, trackedTiers) ||
 			!groupTracked(c.campaignCode, trackedGroups)
 		)
@@ -382,7 +397,7 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 		playDates[c.id] = c.finishDate ?? c.startDate ?? null;
 	}
 
-	return { campaigns, calendar, playDates };
+	return { campaigns, unlisted, calendar, playDates };
 }
 
 function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegment {
@@ -411,7 +426,9 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 		...inserted.map((i) => ({ key: standaloneKey('side', i.play.scenario), rec: i.rec }))
 	];
 	return {
-		achievements: records.length ? buildAchievementsData(records) : { families: [] },
+		achievements: records.length
+			? buildAchievementsData(records, scope.hideUntrackedAchievements ? scope.trackedTiers : null)
+			: { families: [] },
 		clearGrid: grid,
 		soloClearGrid: clearGrid(soloRecords),
 		trueSoloClearGrid: clearGrid(trueSoloRecords),
@@ -570,12 +587,8 @@ function logsToken(c: DocCampaign): string {
 }
 
 function metaSig(doc: DatabaseDocument, scope: ProfileScope): string {
-	const { uids, defaultViz, trackedTiers, trackedGroups } = scope;
-	const parts: string[] = [
-		defaultViz,
-		[...trackedTiers].sort().join(','),
-		[...trackedGroups].sort().join(',')
-	];
+	const { uids, trackedTiers, trackedGroups } = scope;
+	const parts: string[] = [[...trackedTiers].sort().join(','), [...trackedGroups].sort().join(',')];
 	for (const c of doc.campaigns) {
 		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, uids)) continue;
 		const pids = c.participants
@@ -654,7 +667,8 @@ function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 		ownedProducts === null ? 'ALL' : [...ownedProducts].sort().join(','),
 		[...trackedGroups].sort().join(','),
 		[...trackedTiers].sort().join(','),
-		`merge:${mergeReturnTo ? 1 : 0}:${hideReturnTo ? 1 : 0}`
+		`merge:${mergeReturnTo ? 1 : 0}:${hideReturnTo ? 1 : 0}`,
+		`hideUntracked:${scope.hideUntrackedAchievements ? 1 : 0}`
 	];
 	for (const c of doc.campaigns) {
 		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, uids)) continue;
@@ -832,14 +846,16 @@ export function assemblePayload(
 		investigatorDecks,
 		...cards
 	} = seg.cards;
-	const { playDates: campaignDates, ...meta } = seg.meta;
+	const { playDates: campaignDates, unlisted, ...meta } = seg.meta;
+	// A campaign kept off the lists still names its decks, as a stripped name does.
+	const named = [...seg.meta.campaigns, ...unlisted];
 	// Campaign and free deck ids are both random UUIDs, so one map holds every play's date.
 	const playDates = { ...campaignDates, ...freeDeckDates };
 	const { playOutcomes, ...logs } = seg.logs;
 	const history = buildDeckHistory({
 		decks,
 		investigatorDecks,
-		campaigns: seg.meta.campaigns,
+		campaigns: named,
 		playDates,
 		playOutcomes,
 		traumaEvents: seg.logs.traumaTally.events,
@@ -865,7 +881,7 @@ export function assemblePayload(
 			investigatorsByCampaign,
 			cardClassTraitLookup()
 		),
-		usedOnce: resolveUsedOnce(usedOnceRaw, seg.meta.campaigns, memberUids),
+		usedOnce: resolveUsedOnce(usedOnceRaw, named, memberUids),
 		customizableUsage: customizableUsage(seg.cards.customizableUsage, playDates),
 		settings
 	};

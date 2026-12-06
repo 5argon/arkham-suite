@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { importCampaignShare, serializeCampaignShare } from './campaign-share';
 import {
 	addBookmark,
 	addDeck,
@@ -418,75 +417,6 @@ describe('import validation', () => {
 				code: 'database-version',
 				detail: { found: DATABASE_FORMAT_VERSION - 1, expected: DATABASE_FORMAT_VERSION }
 			})
-		);
-	});
-});
-
-describe('campaign share round-trip', () => {
-	/** Build A's database: owner A, sub-player B, campaign with A, B, and guest C. */
-	function databaseA(guestCUid: string) {
-		const doc = seed();
-		updatePlayer(doc, doc.owner.uid, { name: 'Anna' });
-		const b = addPlayer(doc, { name: 'Bryn', iconCardCode: '02002' });
-		const c = createCampaign(doc, { campaignCode: 'the_dunwich_legacy', title: 'Our Game' });
-		addParticipant(doc, c.id, { uid: b.uid, name: 'Bryn', iconCardCode: '02002' });
-		addParticipant(doc, c.id, { uid: guestCUid, name: 'Cass', iconCardCode: '05005' });
-		return { doc, campaignId: c.id, bUid: b.uid, aUid: doc.owner.uid };
-	}
-
-	it('a stranger (D) importing gets everyone as guests', () => {
-		const guestC = 'CCC-2DE-FGH';
-		const a = databaseA(guestC);
-		const json = serializeCampaignShare(a.doc, a.campaignId)!;
-
-		const docD = createEmptyDatabase({ name: 'Dana' });
-		const imported = importCampaignShare(docD, JSON.parse(json));
-		expect(docD.campaigns).toHaveLength(1);
-		expect(imported.id).not.toBe(a.campaignId); // fresh id
-		// Anna, Bryn, Cass are all guests in D's file.
-		for (const p of imported.participants) expect(resolveParticipant(docD, p).isGuest).toBe(true);
-		expect(imported.participants.map((p) => p.name).sort()).toEqual(['Anna', 'Bryn', 'Cass']);
-	});
-
-	it('the matching player (C) importing resolves their own entry live', () => {
-		const a = databaseA('CCC-2DE-FGH');
-		const json = serializeCampaignShare(a.doc, a.campaignId)!;
-
-		// C's own database; force C's owner uid to match the guest uid A used.
-		const docC = createEmptyDatabase({ name: 'Cassidy', iconCardCode: '06006' });
-		docC.owner.uid = 'CCC-2DE-FGH';
-		const imported = importCampaignShare(docC, JSON.parse(json));
-
-		const cEntry = imported.participants.find((p) => p.uid === 'CCC-2DE-FGH')!;
-		const resolved = resolveParticipant(docC, cEntry);
-		expect(resolved.isGuest).toBe(false);
-		expect(resolved.name).toBe('Cassidy'); // C's current name, not A's "Cass"
-		expect(resolved.iconCardCode).toBe('06006');
-		// Anna and Bryn remain guests for C.
-		const others = imported.participants.filter((p) => p.uid !== 'CCC-2DE-FGH');
-		for (const p of others) expect(resolveParticipant(docC, p).isGuest).toBe(true);
-	});
-
-	it('refuses a shared record missing its logs or achievements', () => {
-		const docD = createEmptyDatabase({ name: 'Dana' });
-		expect(() =>
-			importCampaignShare(docD, {
-				shareVersion: 1,
-				campaign: { title: 'Old', campaignCode: 'notz', participants: [], decks: [] }
-			})
-		).toThrow(DatabaseError);
-	});
-
-	it('rejects a malformed / newer share file', () => {
-		const docD = createEmptyDatabase({ name: 'Dana' });
-		expect(() => importCampaignShare(docD, { nope: true })).toThrow(
-			expect.objectContaining({ code: 'share-unrecognized' })
-		);
-		expect(() => importCampaignShare(docD, { shareVersion: 99, campaign: {} })).toThrow(
-			expect.objectContaining({ code: 'share-newer', detail: { found: 99 } })
-		);
-		expect(() => importCampaignShare(docD, { shareVersion: 1, campaign: {} })).toThrow(
-			expect.objectContaining({ code: 'share-incomplete' })
 		);
 	});
 });

@@ -12,7 +12,8 @@ import {
 import { campaignToProductMap, type Product } from '@5argon/arkham-kohaku';
 import * as m from '$lib/paraglide/messages.js';
 import type { CampaignRecord } from '../records/campaign-record';
-import type { CampaignGroup } from '../profile/profile-settings';
+import type { TrackedCampaignGroup } from '../profile/profile-settings';
+import { groupTracked } from '../records/tracking';
 import {
 	baseFamilyOf,
 	byOriginalScenario,
@@ -21,7 +22,7 @@ import {
 	recordsByFamily,
 	returnToCodeFor
 } from '../records/campaign-family';
-import { campaignGroupOf, GROUPED_CAMPAIGNS } from '../utils/campaign-group';
+import { GROUPED_CAMPAIGNS } from '../utils/campaign-group';
 import { noteKey, tierOf } from '../records/play';
 import { cleanEntryText } from '../utils/entry-text';
 import { bumpTally, emptyTally, type Tally } from '../utils/tally';
@@ -216,17 +217,15 @@ export interface ClearGridRow extends CampaignClear {
 export function buildFullClearGrid(
 	records: CampaignRecord[],
 	ownedProducts: Product[] | null,
-	trackedGroups: CampaignGroup[],
+	trackedGroups: TrackedCampaignGroup[],
 	mergeReturnTo = true,
 	hideReturnTo = false
 ): ClearGridRow[] {
-	const tracked = new Set(trackedGroups);
 	const played = new Map(buildClearGrid(records, mergeReturnTo).map((c) => [c.family, c]));
 	const seen = new Set<string>();
 	const rows: ClearGridRow[] = [];
 	for (const campaign of GROUPED_CAMPAIGNS) {
-		const group = campaignGroupOf(campaign);
-		if (!group || !tracked.has(group)) continue;
+		if (!groupTracked(campaign, trackedGroups)) continue;
 		const log = getCampaignLog(campaign);
 		if (!log) continue;
 		const family = familyOf(log);

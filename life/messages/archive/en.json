@@ -11,7 +11,7 @@
 	"archive_campaign_name": "Campaign Name",
 	"archive_campaign_name_placeholder": "e.g. Night of the Zealot 2024",
 	"archive_change_campaign": "Change Campaign",
-	"archive_export_campaign": "Export campaign",
+	"archive_export_campaign": "Export .ahlifecam",
 	"archive_chaos_reinit_confirm": "Replace the chaos bag with this difficulty's starting tokens?",
 	"archive_history_button": "Autosave history",
 	"archive_history_title": "Autosave history",
@@ -97,7 +97,6 @@
 	"archive_tab_extra": "Extra",
 	"archive_standalone_title": "Title",
 	"archive_standalone_title_placeholder": "e.g. Carnevale solo run",
-	"archive_display_default": "Default",
 	"archive_display_visible": "Visible",
 	"archive_display_hidden": "Hidden",
 	"archive_chaos_reinit": "Replace",
@@ -130,16 +129,17 @@
 	"archive_guest": "Guest",
 	"archive_guest_help": "A guest keeps their own arkham.life. Their name and portrait here are frozen labels you chose.",
 	"archive_edit_guest": "Edit guest",
-	"archive_add_participant": "Add player or guest",
+	"archive_add_participant": "Add player",
 	"archive_add_play_group": "Add from Play Group",
 	"archive_add_participant_title": "Add a player",
-	"archive_add_participant_roster": "Players you manage",
 	"archive_add_participant_no_roster": "No other players yet — players you create show up here to add.",
 	"archive_add_participant_manage_players": "Manage players",
 	"archive_add_guest": "Add guest",
-	"archive_add_guest_help": "If they use arkham.life too, enter their UID from their Manage Players page so their results match across files. Leave it blank for a one-off guest.",
+	"archive_add_guest_help": "If they use arkham.life too, enter their UID from their Players & Play Groups page so their results match across files. Leave it blank to give them a new UID.",
+	"archive_guest_earlier": "Guests from before",
+	"archive_guest_new": "New guest",
 	"archive_guest_uid": "Their UID (optional)",
-	"archive_guest_uid_placeholder": "ABC-2DE-FGH — or leave blank",
+	"archive_guest_uid_placeholder": "ABC-2DE-FGH, or leave blank for a new one",
 	"archive_guest_uid_invalid": "A UID looks like ABC-2DE-FGH (no O, 0, I, or 1).",
 	"archive_guest_name": "Name (your label for them)",
 	"archive_guest_name_placeholder": "e.g. Cassidy",
@@ -210,25 +210,125 @@
 	"archive_side_story_add": "Add standalone",
 	"archive_player_count_chip": "{count}P",
 	"archive_counter_min": "min {min}",
-	"archive_export_zip_campaigns": "arkham.life campaigns (zip)",
-	"archive_export_zip_standalones": "arkham.life standalones (zip)",
 	"archive_standalone_tab_packs": "Scenario Packs",
 	"archive_standalone_pick_campaign_help": "Pick a campaign, then choose which of its scenarios you played in Standalone Mode.",
 	"archive_standalone_pick_scenario": "Which scenario did you play?",
 	"archive_new_standalone_description": "Record a single scenario played as a one-off — a dedicated Scenario Pack, or a campaign scenario played in Standalone Mode.",
-	"archive_import_title": "Import a Campaign",
-	"archive_import_description": "Bring in a single campaign — an .ahlifecam file another player shared with you. To export one of your own, open it and press “Export .ahlifecam”.",
-	"archive_import_shared_title": "Import a shared campaign",
-	"archive_import_shared_help": "Got an .ahlifecam file another player exported for you? This adds it to your database as a new campaign — it doesn't replace anything. You can edit it (including who played) before keeping it. Players you manage resolve to your records; everyone else is a guest.",
-	"archive_import_choose_file": "Choose campaign file…",
-	"archive_import_whole_database": "Saving, loading, or deleting your whole database (all campaigns at once) is on another page:",
+	"archive_import_title": "Import .ahlifecam",
+	"archive_import_description": "Bring in campaigns and standalones from an .ahlifecam file another player shared with you. One file can hold several.",
+	"archive_import_shared_title": "Choose a file",
+	"archive_import_shared_help": "Nothing changes until you press Import. You see every campaign and standalone in the file first, and who each player becomes in your database.",
+	"archive_import_choose_file": "Choose .ahlifecam file…",
+	"archive_import_whole_database": "Saving, loading, or deleting your whole database is on another page:",
 	"archive_edit_missing": "This Archived Campaign is not in the database.",
 	"archive_campaign_unspecified_title": "Unspecified Campaign",
 	"archive_edit_page_title_standalone": "arkham.life | Edit Standalone Archive",
-	"archive_export_standalone": "Export standalone",
 	"archive_export_done_standalone": "Standalone exported — give the file to another player to import.",
 	"archive_history_help_standalone": "Snapshots of this standalone, taken when you leave the editor and before restoring it (the 10 most recent). Restoring replaces this standalone with the chosen snapshot; the version it replaces is kept here too.",
 	"archive_history_restore_confirm_standalone": "Replace this standalone with the selected autosave? Your current version will be overwritten.",
 	"archive_delete_standalone": "Delete Standalone",
-	"archive_created_standalone": "New Standalone Archive created — you're now editing it."
+	"archive_created_standalone": "New Standalone Archive created — you're now editing it.",
+	"archive_import_found": "{file} holds {what}.",
+	"archive_import_another_file": "Choose another file",
+	"archive_import_players_help": "Each player goes to the one with the same UID in your database, or becomes a guest when there is none. Press who they become to pick someone else for every campaign and standalone below. Several players can go to the same one, and their decks go with them.",
+	"archive_import_kind_campaign": "Campaign",
+	"archive_import_kind_standalone": "Standalone",
+	"archive_import_take": "Import",
+	"archive_import_goes_to": "Who {name} becomes",
+	"archive_import_group_players": "Your players",
+	"archive_import_group_guests": "Your guests",
+	"archive_import_confirm": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Import {count}",
+				"countPlural=other": "Import {count}"
+			}
+		}
+	],
+	"archive_imported_campaigns": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Imported {count} campaign.",
+				"countPlural=other": "Imported {count} campaigns."
+			}
+		}
+	],
+	"archive_imported_standalones": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Imported {count} standalone.",
+				"countPlural=other": "Imported {count} standalones."
+			}
+		}
+	],
+	"archive_import_player_decks": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck",
+				"countPlural=other": "{count} decks"
+			}
+		}
+	],
+	"archive_import_found_campaigns": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} campaign",
+				"countPlural=other": "{count} campaigns"
+			}
+		}
+	],
+	"archive_import_found_standalones": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} standalone",
+				"countPlural=other": "{count} standalones"
+			}
+		}
+	],
+	"archive_import_found_and": "{a} and {b}",
+	"archive_import_overview": "Players in this file",
+	"archive_import_records": "Campaigns and standalones",
+	"archive_import_player_plays": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} play",
+				"countPlural=other": "{count} plays"
+			}
+		}
+	],
+	"archive_import_changed_in": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Different in 1 of them",
+				"countPlural=other": "Different in {count} of them"
+			}
+		}
+	],
+	"archive_import_kind_player": "Your player",
+	"archive_import_kind_guest": "Your guest",
+	"archive_import_kind_new": "New guest",
+	"archive_import_same_uid": "same UID",
+	"archive_import_keep_player": "Your player with the same UID",
+	"archive_import_keep_guest": "Your guest with the same UID",
+	"archive_import_keep_new": "A new guest, as in the file",
+	"archive_import_changed_here": "Changed here",
+	"archive_import_change_here": "Change for this one",
+	"archive_import_change_done": "Done",
+	"archive_import_follow_overview": "Follow the players above"
 }

@@ -39,7 +39,6 @@
 
 	onMount(async () => {
 		theme = themeStorage.get();
-		void viewer.restore();
 		// Without a database, a page that needs one shows the welcome in its place (below).
 		await ensureDatabaseLoaded();
 		if (databaseStore.hasDatabase) void requestPersistentStorage();
@@ -110,11 +109,6 @@
 			].some((r) => page.url.pathname === r || page.url.pathname.startsWith(`${r}/`))
 	);
 
-	async function unloadOpenedProfile() {
-		await viewer.unload();
-		if ((page.params as { scope?: string }).scope === 'external') goto('/p/view');
-	}
-
 	/** The hosted profile this page shows, once it has downloaded. */
 	const hostedHere = $derived.by(() => {
 		const { scope, handle } = page.params as { scope?: string; handle?: string };
@@ -144,14 +138,6 @@
 									toast?.success(m.viewer_bookmark_added({ name: hostedHere.subject.name }));
 								}
 							}
-				]
-			: []),
-		...(viewer.file
-			? [
-					{
-						label: m.menu_profile_unload({ name: viewer.file.subject.name }),
-						onClick: unloadOpenedProfile
-					}
 				]
 			: [])
 	]);

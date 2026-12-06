@@ -1,7 +1,7 @@
 <!--
 @component
 A record's participants: roster members resolve live, guests are frozen labels (editable here). Add
-one at a time or a whole play group.
+players you manage, guests, or a whole play group.
 -->
 <script lang="ts">
 	import { Button, FaIconType, Modal, SectionSeparator, UserDisplay } from '@5argon/arkham-life-ui';
@@ -14,11 +14,12 @@ one at a time or a whole play group.
 	import PickButton from '$lib/components/PickButton.svelte';
 	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import { allPlayers, findPlayer } from '$lib/database/document';
+	import { allPlayers, findPlayer, pastGuests } from '$lib/database/document';
 	import type { ResolvedPlayer } from '$lib/database/repository';
 	import GuestChip from '../GuestChip.svelte';
 	import PlayerIdentityForm from '$lib/components/PlayerIdentityForm.svelte';
-	import AddParticipantModal from './AddParticipantModal.svelte';
+	import AddGuestModal from './AddGuestModal.svelte';
+	import AddPlayerModal from './AddPlayerModal.svelte';
 
 	interface Props {
 		recordId: string;
@@ -34,7 +35,13 @@ one at a time or a whole play group.
 		return doc ? allPlayers(doc).filter((r) => !present.has(r.uid)) : [];
 	});
 
-	let addParticipantOpen = $state(false);
+	const earlierGuests = $derived.by(() => {
+		const present = new Set(players.map((p) => p.uid));
+		return doc ? pastGuests(doc).filter((g) => !present.has(g.uid)) : [];
+	});
+
+	let addPlayerOpen = $state(false);
+	let addGuestOpen = $state(false);
 	let addPlayGroupOpen = $state(false);
 	let editGuest = $state<{ uid: string; name: string; card: Card | null } | null>(null);
 
@@ -113,7 +120,7 @@ one at a time or a whole play group.
 	<Button
 		label={m.archive_add_participant()}
 		icon={FaIconType.Add}
-		onClick={() => (addParticipantOpen = true)}
+		onClick={() => (addPlayerOpen = true)}
 	/>
 	{#if playGroups.length > 0}
 		<Button
@@ -122,6 +129,11 @@ one at a time or a whole play group.
 			onClick={() => (addPlayGroupOpen = true)}
 		/>
 	{/if}
+	<Button
+		label={m.archive_add_guest()}
+		icon={FaIconType.Add}
+		onClick={() => (addGuestOpen = true)}
+	/>
 </div>
 
 <Modal
@@ -147,12 +159,18 @@ one at a time or a whole play group.
 	</div>
 </Modal>
 
-<AddParticipantModal
-	isOpen={addParticipantOpen}
-	onClose={() => (addParticipantOpen = false)}
-	{rosterCandidates}
-	onAddRoster={(uid) => databaseStore.addParticipant(recordId, { uid, name: '', iconCardCode: '' })}
-	onAddGuest={addGuest}
+<AddPlayerModal
+	isOpen={addPlayerOpen}
+	onClose={() => (addPlayerOpen = false)}
+	candidates={rosterCandidates}
+	onAdd={(uid) => databaseStore.addParticipant(recordId, { uid, name: '', iconCardCode: '' })}
+/>
+
+<AddGuestModal
+	isOpen={addGuestOpen}
+	onClose={() => (addGuestOpen = false)}
+	earlier={earlierGuests}
+	onAdd={addGuest}
 />
 
 <Modal

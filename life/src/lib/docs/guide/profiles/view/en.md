@@ -33,4 +33,4 @@ A player can carry the profiles of play groups and other players. Pick them with
 
 ## Other people's profiles
 
-The **Shared Profiles** button at the top of the page opens a profile other people compiled. See [Shared Profiles](/guides/profiles/external).
+The **View Shared Profile** button at the top of the page opens a profile other people compiled. See [View Shared Profile](/guides/profiles/external).

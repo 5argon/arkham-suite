@@ -20,10 +20,13 @@
 		allPlayers,
 		freeDecksOf,
 		otherPlayers,
+		pastGuests,
 		subProfileUids,
 		type LocalPlayer
 	} from '$lib/database/document';
+	import { playerCardsOnly } from '$lib/features';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
+	import ListRow from '$lib/components/ListRow.svelte';
 	import StarredPlayerList from '$lib/components/StarredPlayerList.svelte';
 	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import PlayerIdentityForm from '$lib/components/PlayerIdentityForm.svelte';
@@ -39,13 +42,13 @@
 	const roster = $derived(databaseStore.doc ? allPlayers(databaseStore.doc) : []);
 	const playGroups = $derived(databaseStore.doc?.playGroups ?? []);
 
-	async function copyUid(uid: string) {
-		try {
-			await navigator.clipboard.writeText(uid);
-			toast.success(m.players_uid_copied());
-		} catch {
-			toast.error(m.players_uid_copy_failed());
-		}
+	const guests = $derived(databaseStore.doc ? pastGuests(databaseStore.doc) : []);
+	function promote(uid: string) {
+		const player = databaseStore.promoteGuest(uid);
+		if (!player) return;
+		// A new player is not starred, so the starred-only view would hide them.
+		showAllPlayers = true;
+		toast.success(m.players_guest_promoted({ name: player.name }));
 	}
 
 	/** The roster member being edited, or a new player (uid null). */
@@ -107,18 +110,6 @@
 				onClick={() => databaseStore.setPlayerStarred(uid, !starred)}
 			/>
 		{/if}
-		<Button
-			label={m.players_view_profile()}
-			icon={FaIconType.ExternalLink}
-			hideLabel
-			onClick={`/p/private/${uid}`}
-		/>
-		<Button
-			label={m.players_copy_uid()}
-			icon={FaIconType.Export}
-			hideLabel
-			onClick={() => copyUid(uid)}
-		/>
 		{#if onSubProfiles}
 			<Button
 				label={m.players_sub_profiles()}
@@ -160,16 +151,6 @@
 						<span class="font-mono text-lg text-black dark:text-white">{owner.uid}</span>
 					</div>
 					<div class="ml-auto flex flex-wrap gap-2">
-						<Button
-							label={m.players_view_profile()}
-							icon={FaIconType.ExternalLink}
-							onClick={`/p/private/${owner.uid}`}
-						/>
-						<Button
-							label={m.players_copy_uid()}
-							icon={FaIconType.Export}
-							onClick={() => copyUid(owner.uid)}
-						/>
 						<Button
 							label={m.players_sub_profiles()}
 							icon={FaIconType.Swap}
@@ -250,6 +231,38 @@
 				icon={FaIconType.Add}
 				onClick={() => (groupDraft = { uid: null, name: '', memberUids: [] })}
 			/>
+
+			<!-- Guests come only from campaigns and standalones, which a player-cards-only build has none of. -->
+			{#if !playerCardsOnly}
+				<SectionSeparator title={m.players_guests()} />
+				<HelpParagraph>{m.players_guests_help()}</HelpParagraph>
+				{#if guests.length}
+					<div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+						{#each guests as g (g.uid)}
+							<ListRow dense>
+								<div class="flex min-w-0 flex-1 flex-col gap-0.5">
+									<UserDisplay
+										username={g.name}
+										card={cardByCode(g.iconCardCode) ?? null}
+										size="sm"
+									/>
+									<span class="text-primary-600 dark:text-primary-300 pl-9.5 font-mono text-xs"
+										>{g.uid}</span
+									>
+								</div>
+								<Button
+									label={m.players_guest_promote()}
+									icon={FaIconType.ArrowUpAdd}
+									hideLabel
+									onClick={() => promote(g.uid)}
+								/>
+							</ListRow>
+						{/each}
+					</div>
+				{:else}
+					<p class="text-primary-500 dark:text-primary-400 text-sm">{m.players_guests_empty()}</p>
+				{/if}
+			{/if}
 		{/if}
 	</DatabaseGate>
 </MarginFull>
@@ -285,6 +298,9 @@
 	onCancel={() => (removeTarget = null)}
 >
 	{m.players_remove_confirm({ name: removeTarget?.name ?? '' })}
+	{#if !playerCardsOnly}
+		<p class="mt-2">{m.players_remove_to_guests()}</p>
+	{/if}
 	{#if removeTarget && databaseStore.doc}
 		{@const freeDecks = freeDecksOf(databaseStore.doc, removeTarget.uid).length}
 		{#if freeDecks}

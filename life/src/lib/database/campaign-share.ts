@@ -1,18 +1,24 @@
 /**
- * One record as a file to hand to another player. Participants travel as baked snapshots, so in
- * the recipient's database their own roster members resolve live and everyone else is a guest.
- * Import always appends a new copy under a fresh id.
+ * Campaigns and standalones as a file to hand to another player: one `.ahlifecam` holds any number
+ * of records. Participants travel as baked snapshots with their uids. On import each participant
+ * goes to whoever the importer picks; by default the one with the same uid, so their own players
+ * resolve live and everyone else is a guest. Import always appends new copies under fresh ids.
  */
 import {
 	bakeFromRoster,
+	findPlayer,
 	findRecord,
 	insertRecord,
+	isStandaloneRecord,
+	normalizeRecordDisplay,
+	pastGuests,
 	rosterByUid,
+	type CampaignParticipant,
 	type CampaignRecord,
 	type DatabaseDocument
 } from './document';
 import { DatabaseError } from './errors';
-import { FILE_EXTENSION, fileStem, safeFileName, saveArtifact } from './file-format';
+import { fileStem, saveArtifact } from './file-format';
 
 /** Bumped only on a breaking change to the share file's shape. */
 const CAMPAIGN_SHARE_VERSION = 1;
@@ -21,78 +27,128 @@ interface CampaignShareFile {
 	shareVersion: number;
 	/** ISO-8601. */
 	exportedAt: string;
-	/** A campaign or a standalone record, verbatim. */
-	campaign: CampaignRecord;
+	/** Campaign and standalone records, verbatim. */
+	records: CampaignRecord[];
 }
 
-export function serializeCampaignShare(doc: DatabaseDocument, campaignId: string): string | null {
-	const c = findRecord(doc, campaignId);
-	if (!c) return null;
-	const campaign = JSON.parse(JSON.stringify(c)) as CampaignRecord;
-	bakeFromRoster([campaign], rosterByUid(doc));
+/** The given records as a share file's JSON; null when none of them exists. */
+export function serializeCampaignShare(
+	doc: DatabaseDocument,
+	ids: Iterable<string>
+): string | null {
+	const records: CampaignRecord[] = [];
+	for (const id of ids) {
+		const r = findRecord(doc, id);
+		if (r) records.push(JSON.parse(JSON.stringify(r)) as CampaignRecord);
+	}
+	if (!records.length) return null;
+	bakeFromRoster(records, rosterByUid(doc));
 	const file: CampaignShareFile = {
 		shareVersion: CAMPAIGN_SHARE_VERSION,
 		exportedAt: new Date().toISOString(),
-		campaign
+		records
 	};
 	return JSON.stringify(file, null, 2);
 }
 
-/** `<Title>.ahlifecam`, the entry name inside a multi-record zip. */
-export function campaignShareEntryName(doc: DatabaseDocument, campaignId: string): string {
-	return safeFileName(findRecord(doc, campaignId)?.title ?? '') + FILE_EXTENSION.campaign;
-}
-
-/** False when the record is missing or the user cancelled the dialog. */
+/**
+ * Save the records as one `.ahlifecam`. One record is named after its title, several after the
+ * database owner and `suffix` (e.g. `-campaigns`). False when none exists or the user cancelled.
+ */
 export async function downloadCampaignShare(
 	doc: DatabaseDocument,
-	campaignId: string
+	ids: Iterable<string>,
+	suffix = ''
 ): Promise<boolean> {
-	const json = serializeCampaignShare(doc, campaignId);
+	const list = [...ids];
+	const json = serializeCampaignShare(doc, list);
 	if (!json) return false;
-	const stem = fileStem('arkham-campaign', findRecord(doc, campaignId)?.title ?? '');
+	const stem =
+		list.length === 1
+			? fileStem('arkham-campaign', findRecord(doc, list[0])?.title ?? '')
+			: fileStem('arkham-life', doc.owner.name, suffix);
 	return (await saveArtifact('campaign', stem, json)) !== null;
 }
 
 function isShareFile(value: unknown): value is CampaignShareFile {
 	if (typeof value !== 'object' || value === null) return false;
 	const v = value as Record<string, unknown>;
-	return (
-		typeof v.shareVersion === 'number' && typeof v.campaign === 'object' && v.campaign !== null
+	return typeof v.shareVersion === 'number' && Array.isArray(v.records);
+}
+
+function isRecord(src: unknown): src is CampaignRecord {
+	if (typeof src !== 'object' || src === null) return false;
+	const r = src as Partial<CampaignRecord>;
+	return [r.participants, r.decks, r.logs, r.manualAchievements].every((list) =>
+		Array.isArray(list)
 	);
 }
 
-/** The record a share file carries, validated and copied. Throws a `DatabaseError` on a
- *  malformed/newer file. */
-export function readCampaignShare(value: unknown): CampaignRecord {
-	if (!isShareFile(value)) {
-		throw new DatabaseError('share-unrecognized');
-	}
+/** The records a share file carries, validated and copied under fresh ids. Throws a
+ *  `DatabaseError` on a malformed or newer file. */
+export function readCampaignShare(value: unknown): CampaignRecord[] {
+	if (!isShareFile(value)) throw new DatabaseError('share-unrecognized');
 	if (value.shareVersion > CAMPAIGN_SHARE_VERSION) {
 		throw new DatabaseError('share-newer', { found: value.shareVersion });
 	}
-	const src = value.campaign;
-	if (
-		![src.participants, src.decks, src.logs, src.manualAchievements].every((list) =>
-			Array.isArray(list)
-		)
-	) {
+	if (!value.records.length || !value.records.every(isRecord)) {
 		throw new DatabaseError('share-incomplete');
 	}
 	const ts = Date.now();
-	const copy = JSON.parse(JSON.stringify(src)) as CampaignRecord;
-	return {
-		...copy,
+	const records = value.records.map((src) => ({
+		...(JSON.parse(JSON.stringify(src)) as CampaignRecord),
 		id: crypto.randomUUID(),
 		createdAt: ts,
 		updatedAt: ts
+	}));
+	normalizeRecordDisplay(records);
+	return records;
+}
+
+/** Where each participant of a record goes: their uid in the file → a uid in this database. A uid
+ *  left out goes to itself. */
+export type ParticipantMapping = Record<string, string>;
+
+/**
+ * The record with its participants and their decks sent where the mapping says. A uid of a player
+ * here takes that player; one of an earlier guest here takes how that guest shows; any other stays
+ * as the file has them. Several participants sent to one person become one.
+ */
+export function remapRecord(
+	doc: DatabaseDocument,
+	record: CampaignRecord,
+	mapping: ParticipantMapping
+): CampaignRecord {
+	const to = (uid: string) => mapping[uid] ?? uid;
+	const guests = new Map(pastGuests(doc).map((g) => [g.uid, g]));
+	const participants: CampaignParticipant[] = [];
+	for (const p of record.participants) {
+		const uid = to(p.uid);
+		if (participants.some((x) => x.uid === uid)) continue;
+		const shown = findPlayer(doc, uid) ?? (uid !== p.uid ? guests.get(uid) : undefined) ?? p;
+		participants.push({ uid, name: shown.name, iconCardCode: shown.iconCardCode });
+	}
+	return {
+		...record,
+		participants,
+		decks: record.decks.map((d) => ({ ...d, ownerUid: d.ownerUid == null ? null : to(d.ownerUid) }))
 	};
 }
 
-/** Append a shared record as a new copy. Throws a `DatabaseError` on a malformed/newer file. */
-export function importCampaignShare(doc: DatabaseDocument, value: unknown): CampaignRecord {
-	const imported = readCampaignShare(value);
-	bakeFromRoster([imported], rosterByUid(doc));
-	insertRecord(doc, imported);
-	return imported;
+/** Append records as new copies, each participant of this database's players shown as they are
+ *  here. Counts what went where. */
+export function insertSharedRecords(
+	doc: DatabaseDocument,
+	records: readonly CampaignRecord[]
+): { campaigns: number; standalones: number } {
+	let campaigns = 0;
+	let standalones = 0;
+	const roster = rosterByUid(doc);
+	for (const r of records) {
+		bakeFromRoster([r], roster);
+		insertRecord(doc, r);
+		if (isStandaloneRecord(r)) standalones++;
+		else campaigns++;
+	}
+	return { campaigns, standalones };
 }

@@ -10,6 +10,7 @@ import {
 	getCampaignLog,
 	isCleared,
 	type AchievementDef,
+	type AchievementInference,
 	type CampaignLog,
 	type EnAchievement
 } from '@5argon/arkham-campaign-data';
@@ -18,6 +19,8 @@ import { tierOf } from '../records/play';
 import { manualTickKey } from '../records/recorded-state';
 import { tskTrustAchievements } from '../campaigns/tsk/rules';
 import { achievementFamilyOf } from '../records/campaign-family';
+import { tierTracked } from '../records/tracking';
+import type { DifficultyTier } from '../profile/profile-settings';
 
 /** One sub-item of a `list` achievement (e.g. each survivor in "There and Back Again"). */
 export interface ProfileAchievementItem {
@@ -43,6 +46,39 @@ export interface ProfileFamily {
 	earned: number;
 	total: number;
 	achievements: ProfileFamilyAchievement[];
+}
+
+/** The difficulties a rule can only be met at, or null when any will do. */
+function ruleTiers(rule: AchievementInference | undefined): Set<string> | null {
+	if (!rule) return null;
+	switch (rule.type) {
+		case 'difficulty':
+			return new Set(typeof rule.is === 'string' ? [rule.is] : rule.is);
+		case 'allOf':
+			return rule.of
+				.map(ruleTiers)
+				.reduce<Set<string> | null>(
+					(tiers, t) => (!t ? tiers : tiers ? new Set([...tiers].filter((x) => t.has(x))) : t),
+					null
+				);
+		case 'anyOf': {
+			const parts = rule.of.map(ruleTiers);
+			return parts.every((t) => t !== null) ? new Set(parts.flatMap((t) => [...t!])) : null;
+		}
+		default:
+			return null;
+	}
+}
+
+/** Whether earning it needs a play at a difficulty none of the tracked ones is: Expertise (Expert
+ *  only), or a list whose items need a play at each difficulty (Waterfront Wet Work). Nothing does
+ *  when every tier is tracked. */
+export function needsUntrackedTier(def: AchievementDef, trackedTiers: DifficultyTier[]): boolean {
+	const rules = [def.infer, ...Object.values(def.itemInfer ?? {})];
+	return rules.some((rule) => {
+		const tiers = ruleTiers(rule);
+		return tiers !== null && ![...tiers].some((t) => tierTracked(t, trackedTiers));
+	});
 }
 
 function isInferred(def: AchievementDef): boolean {

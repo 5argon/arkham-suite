@@ -6,7 +6,11 @@
 import type { CampaignRecord } from './campaign-record';
 import { tierOf } from './play';
 import { campaignGroupOf } from '../utils/campaign-group';
-import { ALL_TIERS, type CampaignGroup, type DifficultyTier } from '../profile/profile-settings';
+import {
+	ALL_TIERS,
+	type DifficultyTier,
+	type TrackedCampaignGroup
+} from '../profile/profile-settings';
 
 /** The tiers that count: every tier when none is ticked. */
 export function trackedTierList(trackedTiers: DifficultyTier[]): DifficultyTier[] {
@@ -18,16 +22,17 @@ export function tierTracked(difficulty: string, trackedTiers: DifficultyTier[]):
 	return trackedTiers.length === 0 || (trackedTiers as readonly string[]).includes(difficulty);
 }
 
-/** Ungrouped campaigns (standalones, anything outside the three chapters) always pass. */
-export function groupTracked(campaignCode: string, trackedGroups: CampaignGroup[]): boolean {
+/** Ungrouped campaigns (standalones, anything outside the three chapters) always pass; a Return-to
+ *  box goes with Chapter One. */
+export function groupTracked(campaignCode: string, trackedGroups: TrackedCampaignGroup[]): boolean {
 	const g = campaignGroupOf(campaignCode);
-	return g === null || trackedGroups.includes(g);
+	return g === null || trackedGroups.includes(g === 'chapterOneReturnTo' ? 'chapterOne' : g);
 }
 
 export function filterTrackedRecords(
 	records: CampaignRecord[],
 	trackedTiers: DifficultyTier[],
-	trackedGroups: CampaignGroup[]
+	trackedGroups: TrackedCampaignGroup[]
 ): CampaignRecord[] {
 	return records.filter(
 		(r) => tierTracked(tierOf(r), trackedTiers) && groupTracked(r.campaignCode, trackedGroups)

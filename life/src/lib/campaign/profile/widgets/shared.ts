@@ -3,7 +3,7 @@
 import { ILLUSTRATORS } from '$lib/campaign/utils/illustrators';
 import * as m from '$lib/paraglide/messages.js';
 import type { Needs, PaneId } from '../profile-settings';
-import { DECK_PANES, type WidgetDef } from '../widget-def';
+import type { WidgetDef } from '../widget-def';
 
 /** Why a card widget shows the cards it does, for whoever reviews a change to its card list. */
 const WHY: Record<string, string> = {
@@ -111,7 +111,6 @@ const def = (
 	needs,
 	panes,
 	primaryPane,
-	...((DECK_PANES as readonly PaneId[]).includes(primaryPane) ? { nonLog: 'full' as const } : {}),
 	...(WHY[id] ? { why: WHY[id] } : {}),
 	...rest
 });
@@ -364,10 +363,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		m.widget_standalone_plays,
 		'campaigns',
 		['standaloneDetail'],
-		'standaloneDetail',
-		{
-			nonLog: 'partial'
-		}
+		'standaloneDetail'
 	),
 	def(
 		'standaloneDeckXp',
@@ -375,10 +371,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		m.widget_standalone_deck_xp,
 		'campaigns',
 		['standaloneDetail'],
-		'standaloneDetail',
-		{
-			nonLog: 'full'
-		}
+		'standaloneDetail'
 	),
 
 	def(

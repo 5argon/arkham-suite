@@ -12,6 +12,7 @@ import {
 	createCampaign,
 	createEmptyDatabase,
 	createPlayGroup,
+	parseDatabaseDocument,
 	setRecordLogs,
 	updateFreeDeck,
 	updateRecordGeneral
@@ -124,16 +125,26 @@ describe('displayInProfile gates campaign existence, never statistics', () => {
 		expect(after.cardUsage['01021']).toBe(1); // …but stats still count it
 	});
 
-	it('the account default hides Default archives; explicit Visible overrides', () => {
-		const { doc, c2 } = build(); // both campaigns are created on 'default'
-		doc.profileSettings = JSON.stringify({ defaultArchiveDisplayInProfile: 'hidden' });
-		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).campaigns).toHaveLength(0);
+	it("a Hidden campaign's decks still name it, without its title, as a stripped name does", () => {
+		const { doc, c1 } = build();
+		const deckOf = (p: ProfilePayload) => p.deckHistory.find((d) => d.investigator === '01001');
+		expect(deckOf(buildSubjectPayload(doc, ACCOUNT_SUBJECT))?.campaign?.title).toBe('C1');
 
-		updateRecordGeneral(doc, c2.id, { displayInProfile: 'visible' });
-		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).campaigns.map((c) => c.id)).toEqual([c2.id]);
+		updateRecordGeneral(doc, c1.id, { displayInProfile: 'hidden' });
+		const deck = deckOf(buildSubjectPayload(doc, ACCOUNT_SUBJECT));
+		expect(deck?.campaign).toMatchObject({ title: null, code: 'notz' });
+		expect(deck?.cards.length).toBeGreaterThan(0);
 	});
 
-	it('a visibility edit or default change invalidates ONLY the meta signature', () => {
+	it('a record still saying Default from before reads as Visible', () => {
+		const { doc, c1 } = build();
+		(doc.campaigns.find((c) => c.id === c1.id) as { displayInProfile: string }).displayInProfile =
+			'default';
+		const parsed = parseDatabaseDocument(JSON.parse(JSON.stringify(doc)));
+		expect(parsed.campaigns.find((c) => c.id === c1.id)?.displayInProfile).toBe('visible');
+	});
+
+	it('a visibility edit invalidates ONLY the meta signature', () => {
 		const { doc, c1 } = build();
 		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
 		updateRecordGeneral(doc, c1.id, { displayInProfile: 'hidden' });
@@ -141,10 +152,6 @@ describe('displayInProfile gates campaign existence, never statistics', () => {
 		expect(s1.meta).not.toBe(s0.meta);
 		expect(s1.cards).toBe(s0.cards);
 		expect(s1.logs).toBe(s0.logs);
-
-		doc.profileSettings = JSON.stringify({ defaultArchiveDisplayInProfile: 'hidden' });
-		const s2 = segmentSignatures(doc, ACCOUNT_SUBJECT);
-		expect(s2.meta).not.toBe(s1.meta);
 	});
 });
 

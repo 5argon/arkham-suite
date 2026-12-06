@@ -43,7 +43,7 @@ is chosen on the page, not here. Selections stay drafts until Apply.
 		campaign: m.decks_page_source_campaign,
 		standalone: m.decks_page_source_standalone
 	};
-	/** Where in the Gameplay Archive; a detached deck is chosen with the kind on the page. */
+	/** Where in the Campaign Archive; a detached deck is chosen with the kind on the page. */
 	const archiveSources = $derived(options.sources.filter((src) => src !== 'free'));
 
 	const toCards = (codes: string[]) => codes.flatMap((code) => cardByCode(code) ?? []) as Card[];

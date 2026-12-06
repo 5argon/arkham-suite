@@ -18,6 +18,12 @@ For example, say you (A and B, maintained in the same `.ahlifedb`) just played w
 
 Both of you (A and B) would be "guests" (coming soon) in their `.ahlifedb`. But this guest can be freely assigned any arbitrary UID. If you tell them the correct UIDs of A and B, however, magic occurs when importing. The campaign loads on your side with A and B (who were guests there) turned into real players without any fix-ups, and C instead becomes a guest from your viewpoint. (It is still possible to change the mapping to anything you want when importing. It's just more convenient with matching UIDs.)
 
+## Guests (coming soon)
+
+A **guest** is someone who played in one of your campaigns or standalones without being a player in your `.ahlifedb`. You add them while editing a campaign, with **Add guest**. If they use arkham.life too, type in their UID. Otherwise leave it blank and they get a new UID of their own. Next time, **Add guest** lists the guests you had before, so the same person keeps one UID across all your campaigns.
+
+Guests have no profile, and you can't create one on the Players & Play Groups page. They are listed at the bottom of it instead. When you remove a player who played in a campaign, they move to the guests. They also leave every play group and sub-profile they were in. **Make them a player** turns a guest into a player again with the same UID, so every campaign they played in counts for them. Play groups and sub-profiles have to be set up again.
+
 ## Play Groups
 
 Once you have a few players in your `.ahlifedb`, you can bundle some of them into a **play group**. A play group is just a name (like "Thursday Night Crew") and a list of members picked from your players. A player can be in as many groups as you want.
