@@ -109,6 +109,11 @@ Block element with fixed height that display some overall information about the 
 		 */
 		footer?: Snippet;
 		/**
+		 * On a `small` banner, what goes where the packs and interesting cards would be when the deck
+		 * has no cards to show them.
+		 */
+		aside?: Snippet;
+		/**
 		 * The point in time the deck is based on. Only shown on the full banner.
 		 */
 		environment?: EnvironmentDisplay;
@@ -131,6 +136,7 @@ Block element with fixed height that display some overall information about the 
 		fluid = false,
 		showHighlights = false,
 		footer,
+		aside,
 		environment
 	}: Prop = $props();
 	const fullBanner = $derived(!headerOnly && !small);
@@ -174,6 +180,10 @@ Block element with fixed height that display some overall information about the 
 
 	const allowSideDeck = $derived(mode === 'decklist' ? true : false);
 	const highlights = $derived(showHighlights && deckLatestForwarded.mainDeck.length > 0);
+	/** The small banner's second column: the highlights, or the page's aside in their place. */
+	const secondColumn = $derived(
+		highlights || (!!aside && deckLatestForwarded.mainDeck.length === 0)
+	);
 
 	// The markdown sanitizer needs a DOM, so the excerpt renders after hydration.
 	let mounted = $state(false);
@@ -393,7 +403,7 @@ Block element with fixed height that display some overall information about the 
 		<div
 			class={clsx(
 				'px-3 py-1',
-				highlights && [
+				secondColumn && [
 					'flex flex-col items-center gap-1',
 					fluidSmall && '@min-[440px]:flex-row @min-[440px]:gap-3'
 				]
@@ -405,7 +415,7 @@ Block element with fixed height that display some overall information about the 
 					fluidSmall
 						? [
 								'min-w-0 flex-1 flex-col items-center @min-[440px]:items-start',
-								!highlights &&
+								!secondColumn &&
 									'@min-[720px]:flex-row @min-[720px]:items-center @min-[720px]:justify-between'
 							]
 						: ['items-center', smallSingleLine ? 'flex-row' : 'flex-col']
@@ -454,6 +464,8 @@ Block element with fixed height that display some overall information about the 
 					onCardHover={tooltip.show}
 					onCardLeave={tooltip.hide}
 				/>
+			{:else if secondColumn && aside}
+				{@render aside()}
 			{/if}
 		</div>
 	{/if}
