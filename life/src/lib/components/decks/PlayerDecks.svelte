@@ -192,6 +192,11 @@ and page through every deck they played. Search, sort, page and filters live in 
 		icon={FaIconType.Investigator}
 		onClick={() => (addOpen = true)}
 	/>
+	<Button
+		label={m.decks_ab_button()}
+		icon={FaIconType.Import}
+		onClick={`/decks/${player.uid}/arkham-build`}
+	/>
 </div>
 
 <div class="mb-4 flex flex-wrap items-end gap-4">

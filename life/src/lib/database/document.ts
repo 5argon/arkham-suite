@@ -905,6 +905,18 @@ export function updateFreeDeck(
 	touch(doc);
 }
 
+/** Replace a free deck's decklist versions; its owner and date stay. */
+export function setFreeDeckVersions(
+	doc: DatabaseDocument,
+	id: string,
+	versions: DeckVersion[]
+): void {
+	const deck = findFreeDeck(doc, id);
+	if (!deck) return;
+	deck.versions = [...versions].sort((a, b) => a.sequenceIndex - b.sequenceIndex);
+	touch(doc);
+}
+
 export function removeFreeDecks(doc: DatabaseDocument, ids: readonly string[]): void {
 	const drop = new Set(ids);
 	const before = doc.freeDecks.length;

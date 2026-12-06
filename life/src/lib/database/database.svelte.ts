@@ -12,6 +12,7 @@ import {
 import { parseProfileHandle, profileHandle } from '$lib/profile/profile-handle';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
 
+import type { FreeDeckImportResult, ImportPlan } from './arkham-build-import';
 import { importCampaignShare } from './campaign-share';
 import { makeCompiledProfileFile, type CompiledProfileFile } from './compiled-profile';
 import * as ops from './document';
@@ -437,6 +438,36 @@ export class DatabaseStore {
 	}
 	removeFreeDecks(ids: readonly string[]): void {
 		if (ids.length) this.#mutate((d) => ops.removeFreeDecks(d, ids));
+	}
+	/** Apply an arkham.build import as one change. Returns what `undoFreeDeckImport` needs. */
+	importFreeDecks(plan: ImportPlan): FreeDeckImportResult | undefined {
+		return this.#mutate((d) => {
+			const added: FreeDeckRecord[] = [];
+			const owners = [...new Set(plan.add.map((a) => a.ownerUid))];
+			for (const uid of owners)
+				added.push(
+					...ops.addFreeDecks(
+						d,
+						uid,
+						plan.add.filter((a) => a.ownerUid === uid)
+					)
+				);
+			const replaced: { id: string; versions: DeckVersion[] }[] = [];
+			for (const u of plan.update) {
+				const deck = ops.findFreeDeck(d, u.id);
+				if (!deck) continue;
+				replaced.push({ id: u.id, versions: deck.versions });
+				ops.setFreeDeckVersions(d, u.id, u.versions);
+			}
+			return { addedIds: added.map((a) => a.id), replaced };
+		});
+	}
+	/** Take an import back: remove the decks it added, give updated decks their old versions. */
+	undoFreeDeckImport(result: FreeDeckImportResult): void {
+		this.#mutate((d) => {
+			ops.removeFreeDecks(d, result.addedIds);
+			for (const r of result.replaced) ops.setFreeDeckVersions(d, r.id, r.versions);
+		});
 	}
 
 	// ─── Persistence ─────────────────────────────────────────────────────────

@@ -122,5 +122,166 @@
 	"decks_replace_tick": "Replace this one",
 	"decks_page_unknown_player": "No player with this UID is on your roster.",
 	"decks_replace_import_campaign": "Import Campaign",
-	"decks_page_filter_title": "Filter Decks"
+	"decks_page_filter_title": "Filter Decks",
+	"decks_ab_button": "Import from arkham.build",
+	"decks_ab_page_title": "Import from arkham.build – arkham.life",
+	"decks_ab_title": "Import from arkham.build",
+	"decks_ab_description": "Bring in decks from an arkham.build data export as decks without a campaign. Nothing changes until you press Import.",
+	"decks_ab_choose_file": "Choose file",
+	"decks_ab_other_file": "Choose another file",
+	"decks_ab_help": "How to import",
+	"decks_ab_reading": "Reading the file…",
+	"decks_ab_not_export": "This is not an arkham.build data export.",
+	"decks_ab_unreadable_file": "The file could not be read: {error}",
+	"decks_ab_file_summary": "{decks} decks with {versions} versions in {file}.",
+	"decks_ab_file_unreadable": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} entry is not a deck and was left out.",
+				"countPlural=other": "{count} entries are not decks and were left out."
+			}
+		}
+	],
+	"decks_ab_player": "New decks go to",
+	"decks_ab_date": "Played on",
+	"decks_ab_date_updated": "Last update of the deck",
+	"decks_ab_date_today": "Today",
+	"decks_ab_show_ticked": "Ticked",
+	"decks_ab_show_unticked": "Not ticked",
+	"decks_ab_show_recorded": "Already here",
+	"decks_ab_upgrades_yes": "Upgraded",
+	"decks_ab_upgrades_no": "Not upgraded",
+	"decks_ab_kept": "Kept in",
+	"decks_ab_kept_arkhamdb": "ArkhamDB",
+	"decks_ab_kept_account": "arkham.build account",
+	"decks_ab_kept_browser": "arkham.build in a browser",
+	"decks_ab_search": "Search",
+	"decks_ab_search_placeholder": "Deck, investigator or tag",
+	"decks_ab_sort_updated": "Last update",
+	"decks_ab_tick_shown": "Tick all matching ({count})",
+	"decks_ab_untick_shown": "Untick all matching ({count})",
+	"decks_ab_col_player": "Player",
+	"decks_ab_new": "Not here yet",
+	"decks_ab_in_standalone": "Standalone",
+	"decks_ab_partial": "{recorded} of {total} versions recorded there",
+	"decks_ab_free_extra": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Without a campaign. The file has {count} more version.",
+				"countPlural=other": "Without a campaign. The file has {count} more versions."
+			}
+		}
+	],
+	"decks_ab_free_same": "Without a campaign, already up to date.",
+	"decks_ab_free_missing": "Without a campaign. It has versions this file doesn't, so it is left alone.",
+	"decks_ab_unassigned": "No player",
+	"decks_ab_guest": "guest",
+	"decks_ab_problem": "arkham.build: {problem}",
+	"decks_ab_problem_too_few_cards": "too few cards",
+	"decks_ab_problem_too_many_cards": "too many cards",
+	"decks_ab_problem_too_many_copies": "too many copies",
+	"decks_ab_problem_investigator": "investigator rules broken",
+	"decks_ab_problem_other": "not legal",
+	"decks_ab_none_shown": "No deck matches.",
+	"decks_ab_review": "Review import",
+	"decks_ab_confirm_title": "Import these decks?",
+	"decks_ab_confirm_players": "Decks of each player",
+	"decks_ab_confirm_col_now": "Now",
+	"decks_ab_confirm_col_added": "Added",
+	"decks_ab_confirm_col_updated": "Updated",
+	"decks_ab_confirm_col_after": "After",
+	"decks_ab_confirm_single": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} ticked deck has no upgrades.",
+				"countPlural=other": "{count} ticked decks have no upgrades."
+			}
+		}
+	],
+	"decks_ab_confirm_problem": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} ticked deck is not legal on arkham.build.",
+				"countPlural=other": "{count} ticked decks are not legal on arkham.build."
+			}
+		}
+	],
+	"decks_ab_confirm_button": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Import {count} deck",
+				"countPlural=other": "Import {count} decks"
+			}
+		}
+	],
+	"decks_ab_done": "Imported.",
+	"decks_ab_done_added": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck added for {player}.",
+				"countPlural=other": "{count} decks added for {player}."
+			}
+		}
+	],
+	"decks_ab_done_updated": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck updated.",
+				"countPlural=other": "{count} decks updated."
+			}
+		}
+	],
+	"decks_ab_open_decks": "Open {player}'s decks",
+	"decks_ab_undo": "Undo this import",
+	"decks_ab_undo_help": "Undo works until you leave this page. After that, remove decks one by one on the Decks page.",
+	"decks_ab_undone": "The import was undone.",
+	"decks_ab_filter_status": "In arkham.life",
+	"decks_ab_filter_upgrades": "Upgrades",
+	"decks_ab_tick_add": "Import",
+	"decks_ab_tick_update": "Update",
+	"decks_ab_filter_ticked": "Import",
+	"decks_ab_filter_legal": "On arkham.build",
+	"decks_ab_legal": "Legal",
+	"decks_ab_not_legal": "Not legal",
+	"decks_ab_show_them": "Show them",
+	"decks_ab_bar_add": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck to add",
+				"countPlural=other": "{count} decks to add"
+			}
+		}
+	],
+	"decks_ab_bar_update": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck to update",
+				"countPlural=other": "{count} decks to update"
+			}
+		}
+	],
+	"decks_ab_bar_none": "Nothing ticked",
+	"decks_ab_replace_title": "Read another file?",
+	"decks_ab_replace_confirm": "Read it",
+	"decks_ab_leave_title": "Leave without importing?",
+	"decks_ab_leave_confirm": "Leave",
+	"decks_ab_lose_choices": "The ticks and players you chose here will be lost."
 }

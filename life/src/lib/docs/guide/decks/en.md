@@ -4,6 +4,8 @@ The Decks page lists every deck a player has played. That covers decks in campai
 
 To record decks without a campaign, open a player on the Decks page and press **Import Decks**. Paste one deck link or ID per line. Each line brings in the deck's whole upgrade chain, so any version of the deck will do. Decks already recorded somewhere are skipped.
 
+**Import from arkham.build** reads the data export of arkham.build, with every deck you keep there. Press **How to import** on that page to see how to get the file and how the list works.
+
 **Add Investigator** records a play of an investigator without its deck. Use it for campaigns you remember playing but whose deck you no longer have. Set how many plays it stands for. The date is optional, and a play without a date still counts.
 
 ## What they count toward
