@@ -9,7 +9,7 @@ the screen.
 	import { resolveLinkTarget } from '../button/link-target.js';
 	import * as m from '../paraglide/messages.js';
 	import { lockPageScroll } from '../utility/scroll-lock.js';
-	import type { Menu, MenuItem } from './menu.js';
+	import { menuDisabled, type Menu, type MenuItem } from './menu.js';
 
 	interface Prop {
 		menus: Menu[];
@@ -91,7 +91,10 @@ the screen.
 			{#each menus as menu (menu.label)}
 				<section>
 					<h2
-						class="text-secondary-700 dark:text-secondary-400 border-primary-300/60 dark:border-primary-700/60 px-3 pt-2 pb-0.5 text-xs font-semibold [section+section>&]:mt-1 [section+section>&]:border-t"
+						class={[
+							'text-secondary-700 dark:text-secondary-400 border-primary-300/60 dark:border-primary-700/60 px-3 pt-2 pb-0.5 text-xs font-semibold [section+section>&]:mt-1 [section+section>&]:border-t',
+							menuDisabled(menu) && 'opacity-40'
+						]}
 					>
 						{menu.label}
 					</h2>

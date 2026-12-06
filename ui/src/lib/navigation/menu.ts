@@ -13,3 +13,8 @@ export interface Menu {
 	label: string;
 	items: MenuItem[];
 }
+
+/** A menu with nothing to pick: every item is disabled, so its title is too. */
+export function menuDisabled(menu: Menu): boolean {
+	return menu.items.length > 0 && menu.items.every((item) => item.disabled);
+}

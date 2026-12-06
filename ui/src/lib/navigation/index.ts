@@ -3,4 +3,4 @@ export { default as SmallTabs } from './SmallTabs.svelte';
 export { default as Pagination } from './Pagination.svelte';
 export { default as MenuBar } from './MenuBar.svelte';
 export { default as MenuSheet } from './MenuSheet.svelte';
-export type { Menu, MenuItem } from './menu.js';
+export { menuDisabled, type Menu, type MenuItem } from './menu.js';
