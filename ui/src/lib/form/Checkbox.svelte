@@ -59,7 +59,7 @@
 		aria-label={label}
 		class={clsx(
 			'cursor-pointer transition duration-100 ease-in-out',
-			small ? 'accent-primary-600 h-3.5 w-3.5 rounded' : 'form-checkbox text-secondary-700 dark:text-secondary-400 h-4 w-4'
+			small ? 'accent-primary-600 h-3.5 w-3.5 rounded dark:accent-primary-300 dark:scheme-dark' : 'form-checkbox text-secondary-700 dark:text-secondary-400 h-4 w-4'
 		)}
 	/>
 	{#if icon}
