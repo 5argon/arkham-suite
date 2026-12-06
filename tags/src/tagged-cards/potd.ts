@@ -360,6 +360,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDream.DreamPlace, value: 1 },
       { type: TagTypeChaosDownside.ChaosDownsideHorror, value: 1 },
       { type: TagTypeChaosDownside.ChaosDownsideDiscard },
+      { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
     ],
   },
   {
@@ -381,6 +382,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDream.DreamPlace, value: 1 },
       { type: TagTypeChaosDownside.ChaosDownsideDamage, value: 1 },
       { type: TagTypeChaosDownside.ChaosDownsideDiscard },
+      { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
     ],
   },
   {

@@ -378,7 +378,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeDeckSearch.DeckSearchReaction },
       { type: TagTypeGainResource.GainResourceYou, value: 2 },
-      { type: TagTypeUsesSupport.UsesSupportSecret, supportType: "place" },
+      { type: TagTypeUsesSupport.UsesSupportSecret, supportType: "place", choice: true },
     ],
   },
   {
@@ -1244,7 +1244,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
       { type: TagTypeDiscardPile.DiscardPileToHand },
       { type: TagTypeRecursion.RecursionSelfToHand },
-      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", self: true },
+      { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", self: true, only: true },
       { type: TagTypeCondition.ConditionCopies, zone: "discard" },
     ],
   },
@@ -1477,7 +1477,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCostFree.CostFreeSpendResource, value: 1 },
       { type: TagTypeTraitSupport.TraitSupportItem },
-      { type: TagTypeCostOther.CostDiscardCard, from: "hand" },
+      { type: TagTypeCostOther.CostDiscardCard, from: "play" },
       { type: TagTypeGainResource.GainResourceYou, value: 2 },
       { type: TagTypeGainKeyword.GainKeywordFastOther },
     ],

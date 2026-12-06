@@ -338,7 +338,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostFree.CostFreeSpendSupply },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeHeal.HealDamageYou, value: 1 },
-      { type: TagTypeHeal.HealDamageAlly, value: 1 },
+      { type: TagTypeHeal.HealDamageAlly, value: 1, yours: true },
     ],
   },
   {
@@ -433,7 +433,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeDamage.DamageToEnemyYourLocation, value: 1, ownFight: true },
       { type: TagTypeDamage.DamageToEnemyConnectingLocation, value: 1, ownFight: true },
-      { type: TagTypeDamage.DamageToEvadedEnemy, value: 1, ownFight: true },
+      { type: TagTypeDamage.DamageToEvadedEnemy, value: 1 },
     ],
   },
   {
@@ -467,6 +467,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosReveal.ChaosRevealTokenSkull },
       { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },
       { type: TagTypeChaosDownside.ChaosDownsideDiscard },
+      { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
     ],
   },
   {
@@ -491,6 +492,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["combat", "agility", "wild"],
     tags: [
+      { type: TagTypeUsesStarting.UsesStartingArrow, value: 1 },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAgility, value: 2, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 2 },

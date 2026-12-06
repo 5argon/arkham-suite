@@ -1068,7 +1068,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosSeal.ChaosSealTokenTablet },
       { type: TagTypeChaosSeal.ChaosSealTokenElderThing },
       { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },
-      { type: TagTypePlayArea.PlayAreaToHand },
+      { type: TagTypePlayArea.PlayAreaToHand, self: true },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
     ],
   },
@@ -1455,6 +1455,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "skill",
     icons: [],
     tags: [
+      { type: TagTypeCommit.CommitAnyTest },
       { type: TagTypeCommit.CommitBenefitsPerformer },
       { type: TagTypeCommit.CommitMax, value: 1 },
       { type: TagTypeSkillTestCondition.SkillTestConditionFail },

@@ -499,6 +499,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeDeckDraw.DeckDrawYou, value: 2 },
       { type: TagTypeDeckDiscard.DeckDiscardCardChoose },
+      { type: TagTypeTimingPhaseSequence.PhaseUpkeepDrawResource, timing: TimingQualifier.When },
     ],
   },
   {
@@ -529,7 +530,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingAfter.TimingAfterSuccessfullyInvestigate },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },
-      { type: TagTypeGainResource.GainResourceYou, value: 4 },
+      { type: TagTypeGainResource.GainResourceYou, value: 4, refund: true },
     ],
   },
   {
@@ -1995,6 +1996,12 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
       { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },
+      { type: TagTypeChaosReveal.ChaosRevealTokenSymbol, except: "auto-fail" },
+      { type: TagTypeChaosReveal.ChaosRevealTokenSkull },
+      { type: TagTypeChaosReveal.ChaosRevealTokenCultist },
+      { type: TagTypeChaosReveal.ChaosRevealTokenTablet },
+      { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },
+      { type: TagTypeChaosReveal.ChaosRevealTokenElderSign },
       { type: TagTypeTestMisc.TestYouPerform },
       { type: TagTypeCancel.CancelChaos },
       { type: TagTypeChaosReveal.ChaosRevealAnotherInstead },

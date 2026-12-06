@@ -1492,6 +1492,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: [],
     tags: [
+      { type: TagTypeHandSize.HandSizeOpeningIncrease, value: 1 },
       { type: TagTypeTimingGame.TimingGameDrawOpeningHands },
     ],
   },
@@ -1790,7 +1791,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["agility", "agility"],
     tags: [
       { type: TagTypeDuration.DurationEnemyPhase },
-      { type: TagTypeAttach.AttachLocation },
+      { type: TagTypeAttach.AttachLocation, connecting: true },
       { type: TagTypeLocationMove.LocationMoveEnemyControl },
       { type: TagTypeTimingPhaseSequence.PhaseUpkeepEnds, timing: TimingQualifier.AtIf },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelf },

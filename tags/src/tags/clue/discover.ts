@@ -9,6 +9,10 @@ export enum TagTypeClueDiscover {
 
 interface TagClueDiscoverBase extends TagBase {
   value: DynamicValue;
+  /** Discovered by an ability of its own, not as a skill test's result, on a card that also has a test
+   *  (Alton O'Connell spends evidence, Control Variable answers a revealed token): Clue Consequence
+   *  leaves it out. */
+  noTest?: true;
 }
 
 export interface TagClueDiscoverAnyLocation extends TagClueDiscoverBase {

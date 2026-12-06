@@ -115,7 +115,7 @@ export function doesCardQualifiedDeckOption(
     } else {
       throw new Error('Unknown faction select');
     }
-    if (!cardClass.classSlotsContains({ class1: selectedClass }, card.cardClass)) {
+    if (!cardClass.classSlotsContains(card.cardClass, { class1: selectedClass })) {
       return 'next';
     }
   }

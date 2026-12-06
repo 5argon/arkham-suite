@@ -26,6 +26,9 @@ export interface TagHealDamageInvestigator extends TagHealBase {
 
 export interface TagHealDamageAlly extends TagHealBase {
   type: TagTypeHeal.HealDamageAlly;
+  /** Only an Ally you control, "an [[Ally]] asset you control" (Extra Rations): no help to another
+   *  investigator. */
+  yours?: true;
 }
 
 /**
@@ -47,6 +50,9 @@ export interface TagHealHorrorInvestigator extends TagHealBase {
 
 export interface TagHealHorrorAlly extends TagHealBase {
   type: TagTypeHeal.HealHorrorAlly;
+  /** Only cards you control, "from among cards you control" (Unflappable): no help to another
+   *  investigator. */
+  yours?: true;
 }
 
 /**

@@ -66,7 +66,7 @@
   "uses-starting-*": {
     "rulings": [
       "Printed starting pool ('Uses (X …)') only. Investigators have no printed use pool — never tag one from an ability that merely interacts with charges.",
-      "Newer kinds exist: try / key / lock; optional perInvestigator flag for 'X per investigator' pools."
+      "Newer kinds exist: try / key / lock, and renown / rumor / aether / shell / arrow / time / lead (added 2026-12-05); optional perInvestigator flag for 'X per investigator' pools."
     ],
     "notMembers": [
       {
@@ -135,10 +135,11 @@
       "trait is OPTIONAL; optional cardType (\"event\"|\"asset\"|\"skill\") covers 'after you play an event' (Wendy's Amulet 01514 {cardType:\"event\"}, Double Double 05320). Renamed from timing-after-play-card-of-trait (2026-12-05) since it takes a card type too."
     ]
   },
-  "timing-when-take-damage": {
+  "timing-when-take-*": {
     "rulings": [
       "A timing WINDOW is neutral — never bake 'forced' into it just because one member responds with a Forced ability (Sophie). How the card responds (Fast event / [reaction] / Forced) is a separate axis.",
-      "penalty: true when the trigger is bad for you, a Forced test or limit (ruled 2026-12-05, for the Thorns widget): Enchanted Armor's willpower test, Miskatonic Archaeology Funding's limit on Miskatonic assets. Not a payoff for being hurt (Detective Sherman, Lesson Learned)."
+      "penalty: true when the trigger is bad for you, a Forced test or limit (ruled 2026-12-05, for the Thorns widget): Enchanted Armor's willpower test, Miskatonic Archaeology Funding's limit on Miskatonic assets. Not a payoff for being hurt (Detective Sherman, Lesson Learned).",
+      "self: true when only damage/horror on this card itself counts, \"placed on / assigned to / dealt to [this card]\" (ruled 2026-12-05, for Isabelle Barnes's direct horror and Marie Lambeau's damage placed on her): Cloak of Resonance, Guard Dog, Detective Sherman, Guardian Angel, Armor of Ardennes, Enchanted Armor, Hunter's Armor's Hexdrinker and Armor of Thorns. Direct damage/horror goes on you, so it never triggers these. Not \"you\" or \"a card you control\" (Jim Culver, Mark Harrigan), nor an attached card that may be you (Spectral Shield). The same detail on timing-when-take-horror."
     ]
   },
   "skill-value-*": {
@@ -448,6 +449,11 @@
       "The card ATTACHES to something. HOSTING attachments is not attaching — Dayana Esperence receives Spells but attaches nothing (removed; no 'receives-attachment' tag exists, deliberately)."
     ]
   },
+  "play-area-to-*": {
+    "rulings": [
+      "self: true (and on play-area-to-deck) when the card itself goes back, by name or as \"it\" for the card (ruled 2026-12-05): Magnifying Glass, .32 Colt, The Chthonian Stone, Improvised Shield, Profane Idol. Without it another card goes back (Calling in Favors, Sleight of Hand, Survival Technique)."
+    ]
+  },
   "recursion-*": {
     "rulings": [
       "Recursion = playing/retrieving from a non-hand zone (discard, deck, exile). A card played normally from HAND — even on a special trigger like 'when you draw it' (Cryptic Writings) — is not recursion."
@@ -493,7 +499,7 @@
   },
   "timing-after-draw-card": {
     "rulings": [
-      "Generic 'after you draw a card' reaction windows (Dream-Enhancing Serum's duplicate trigger). NOT for drawing ITSELF (Cryptic Writings = play-from-hand trigger) and NOT encounter draws ('You handle this one!' = encounter-offload)."
+      "Generic 'after you draw a card' reaction windows (Dream-Enhancing Serum's duplicate trigger). NOT for drawing ITSELF: that is timing-after-draw-self, read off the text (Cryptic Writings) and NOT encounter draws ('You handle this one!' = encounter-offload)."
     ]
   },
   "location-ignore-effects": {
@@ -570,7 +576,7 @@
   },
   "campaign-deck-swap-between-games": {
     "rulings": [
-      "Between-scenario deckbuilding swaps (Adaptable). Covers every between-scenarios deckbuilding benefit: swaps (Adaptable), cheaper upgrades / purchases (Arcane Research, Down the Rabbit Hole, Déjà Vu, Shrewd Analysis, Pelt Shipment, Green Man Medallion) and upgrade-sheet checkboxes (The Raven Quill, Refine). Earning XP or removing trauma is not a deckbuilding benefit and is untagged."
+      "Between-scenario deckbuilding swaps (Adaptable). Cheaper upgrades and purchases are campaign-purchase-discount (Arcane Research, Down the Rabbit Hole, Déjà Vu, Shrewd Analysis, Pelt Shipment, Green Man Medallion: split 2026-12-05). Earning XP or removing trauma is not a deckbuilding benefit and is untagged."
     ]
   },
   "enemy-value-health-reduction": {
@@ -634,7 +640,8 @@
   },
   "play-area-play-from-other-zone": {
     "rulings": [
-      "zone 'deck' (added 2026-09-05) = search your deck (any depth) and PLAY the found card paying/discounting its cost: 'For my next trick…' 12011, Prepared for the Worst 09036, Dirty Deeds 10080, Eldritch Brand 11080, Calling in Favors 03158, parallel Monterey Jack 90062. 'top-deck' stays for Norman Withers / Joe Diamond (the literal top card)."
+      "zone 'deck' (added 2026-09-05) = search your deck (any depth) and PLAY the found card paying/discounting its cost: 'For my next trick…' 12011, Prepared for the Worst 09036, Dirty Deeds 10080, Eldritch Brand 11080, Calling in Favors 03158, parallel Monterey Jack 90062. 'top-deck' stays for Norman Withers / Joe Diamond (the literal top card).",
+      "only: true when the card can only be played from that zone, \"can only be played from your discard pile\" (ruled 2026-12-05): A Glimmer of Hope, Improvised Shield, Profane Idol. It is never played from hand, so a widget of events to just play from hand leaves it out."
     ]
   },
   "doom-add": {
@@ -777,12 +784,8 @@
     ]
   },
   "cost-horror-self": {
-    "rulings": [],
-    "notMembers": [
-      {
-        "card": "Scrying (01690/03236)",
-        "reason": "\"If a Terror or Omen card is among the looked-at cards, take 1 horror\" is a conditional drawback, not a cost (removed 2026-09-26; also Feed the Mind's excess-hand horror)"
-      }
+    "rulings": [
+      "Horror taken as the price of a card's effect counts, not only a cost before the colon (2026-12-04): Scrying's Terror/Omen horror, Feed the Mind's excess-hand horror, Promise of Power, Fickle Fortune."
     ]
   },
   "enemy-exhaust": {
@@ -836,7 +839,8 @@
   },
   "skill-value-margin-adjust": {
     "rulings": [
-      "on: the RESULT it works on. Granny Orne = fail; Steady-Handed, Inquisitive, every \"when you would succeed: you get +N\" (Extravagant Ring, Daring Maneuver, Knight of Swords) and Lab Coat (it leaves a success by 0) = success; Artistic Inspiration = any. Precision and Succeed By leave out 'fail', Fail By leaves out 'success', Fail Forward takes 'fail' only."
+      "on: the RESULT it works on. Granny Orne = fail; Steady-Handed, Inquisitive, every \"when you would succeed: you get +N\" (Extravagant Ring, Daring Maneuver, Knight of Swords) and Lab Coat (it leaves a success by 0) = success; Artistic Inspiration = any. Precision and Succeed By leave out 'fail', Fail By leaves out 'success', Fail Forward takes 'fail' only.",
+      "set: true when it sets the margin instead of moving it, \"you succeed by 0, instead\" (ruled 2026-12-05, for André Patel's succeed by 2 or more): Lab Coat, Scrape By. It never raises a success."
     ]
   },
   "doom-remove": {
@@ -1009,6 +1013,26 @@
   "play-area-play-*": {
     "rulings": [
       "What a play may be, in the card's words (ruled 2026-12-05, for Old Shotgun, which enters play with 2 ammo while playing an event): trait (one tag per trait named: Favor of Baalshandor's Spell or Ritual is two), cls (Unearth the Ancients' [seeker]), cardType (asset/event/skill when named), level (Oneiric Insight's level 0), keyword (\"a card with dreaming X\"), self (plays only itself or a copy: Short Rest, the Tarot cards' \"Put it into play\", Improvised Weapon), named (only the cards it names or records: Hope/Zeal/Augur, Eldritch Brand), later (played after this card resolves: Custom Grip's ability once attached, Black Market's set-aside cards). \"Play it\" on drawing (Winds of Power, Cryptic Writings, Quick Shot) is play-area-play-from-hand with self, a play, not put into play."
+    ]
+  },
+  "attach-location": {
+    "rulings": [
+      "connecting: true when it may attach to a connecting location too, \"Attach to your location or to a connecting location\" (ruled 2026-12-05): Lure (2). It already reaches a connecting location."
+    ]
+  },
+  "commit-any-test": {
+    "rulings": [
+      "\"You may commit <this card> to any type of test\" (ruled 2026-12-05): Take Heart, Predestined, Justify the Means, Helping Hand, Gumption, Purified. A skill with no icons that still commits to any test, so a filter asking for a skill's icons takes it too."
+    ]
+  },
+  "heal-damage-ally": {
+    "rulings": [
+      "yours: true when it heals only cards you control, \"an [[Ally]] asset you control\" (ruled 2026-12-05): Extra Rations. Support leaves it out: it helps no other investigator. The same on heal-horror-ally (Unflappable's \"from among cards you control\")."
+    ]
+  },
+  "clue-discover-*": {
+    "rulings": [
+      "noTest: true when the clue comes from an ability of its own, not a skill test's result, on a card that also has a test (ruled 2026-12-05): Alton O'Connell's evidence, Control Variable, Transmogrify's enemy reaction, Empirical Hypothesis's Irrefutable Proof. Clue Consequence leaves it out."
     ]
   }
 }

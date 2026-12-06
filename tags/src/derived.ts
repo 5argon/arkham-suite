@@ -1,11 +1,18 @@
 import type { Tag } from "./tag-interface-union.js";
-import { TagTypeAbility, TagTypeActionBold, TagTypeKeyword, TagTypeTimingDuring } from "./tags/index.js";
+import {
+  TagTypeAbility,
+  TagTypeActionBold,
+  TagTypeKeyword,
+  TagTypeTimingAfter,
+  TagTypeTimingDuring,
+} from "./tags/index.js";
 import type { TaggedCard } from "./type.js";
 
 /**
  * Tags nobody writes by hand, because the text box always tells: the kinds of ability a card has
- * (`ability-*`), the actions its abilities perform in bold (`action-bold-*`) and its keywords
- * (`keyword-*`). They are added when the JSON is compiled, so a consumer never needs the text itself.
+ * (`ability-*`), the actions its abilities perform in bold (`action-bold-*`), its keywords
+ * (`keyword-*`), its play window (`timing-play-window`) and a reaction to drawing itself
+ * (`timing-after-draw-self`). They are added when the JSON is compiled, so a consumer never needs the text itself.
  * A bold action can still be written by hand for an ability that performs one without the bold word
  * (Doppelgänger's "perform an evasion attempt").
  */
@@ -39,6 +46,12 @@ const KEYWORDS: [RegExp, Exclude<TagTypeKeyword, TagTypeKeyword.KeywordDreaming>
  *  Road); not "Play only during your turn" nor "Play during any [fast] window". */
 const PLAY_WINDOW =
   /(?:^|\n|[.)] )Play (?:this card )?(?:only |immediately )?(?:when|after|if|as|before|at|during(?! your turn)(?! any)|during your turn only if)\b/;
+
+/** A trigger on drawing the card itself: "After you draw Cryptic Writings during your turn". */
+function drawsItself(name: string, text: string): boolean {
+  const own = name.replace(/ \(.*\)$/, "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp(`(?:After|When) you draw ${own}(?!\\w)`).test(text);
+}
 
 /** What an upgrade gives besides the abilities and keywords it spells out: "gains fast and "play during…"",
  *  "is now a [reaction] ability". */
@@ -75,7 +88,7 @@ export function boldActions(text: string): TagTypeActionBold[] {
 
 /** The tags a card's text gives it by itself, and those its upgrades' texts add. Weaknesses get none, like
  *  they get no tags. */
-export function deriveTags({ text, cardType, subtype, upgrades = [] }: TaggedCard): Tag[] {
+export function deriveTags({ name, text, cardType, subtype, upgrades = [] }: TaggedCard): Tag[] {
   if (subtype) return [];
   const tags: Tag[] = [];
   // An investigator's abilities are not something a deck can include.
@@ -85,6 +98,7 @@ export function deriveTags({ text, cardType, subtype, upgrades = [] }: TaggedCar
   }
   for (const [pattern, type] of KEYWORDS) if (pattern.test(text)) tags.push({ type } as Tag);
   if (cardType !== "investigator" && PLAY_WINDOW.test(text)) tags.push({ type: TagTypeTimingDuring.TimingPlayWindow } as Tag);
+  if (cardType !== "investigator" && drawsItself(name, text)) tags.push({ type: TagTypeTimingAfter.TimingAfterDrawSelf } as Tag);
   const dreaming = /(?:^|\n)Dreaming (\d+)\./.exec(text);
   if (dreaming) tags.push({ type: TagTypeKeyword.KeywordDreaming, value: Number(dreaming[1]) });
   const printed = new Set<string>(tags.map((t) => t.type));

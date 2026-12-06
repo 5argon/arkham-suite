@@ -43,7 +43,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeUsesAccumulate.UsesAccumulate, tokenName: "offering" },
       { type: TagTypeTimingGame.TimingGameEnds },
-      { type: TagTypeCampaign.DeckSwapBetweenGames },
+      { type: TagTypeCampaign.CampaignPurchaseDiscount },
     ],
   },
   {

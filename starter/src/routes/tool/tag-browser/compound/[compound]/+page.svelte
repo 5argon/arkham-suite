@@ -47,7 +47,7 @@
 				args={memberArgPairs(member)}
 				count={member.count}
 				icon={FaIconType.Tag}
-				onClick={tagHref(member.type, member.where)}
+				onClick={tagHref(member.type, member.where, member.unless)}
 			/>
 		{/each}
 	</div>

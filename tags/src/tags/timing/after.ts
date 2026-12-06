@@ -17,6 +17,7 @@ export enum TagTypeTimingAfter {
   TimingAfterDiscardFromHand = "timing-after-discard-from-hand",
   TimingAfterPlaceClue = "timing-after-place-clue",
   TimingAfterDrawCard = "timing-after-draw-card",
+  TimingAfterDrawSelf = "timing-after-draw-self",
   TimingAfterSealCancelIgnoreToken = "timing-after-seal-cancel-ignore-token",
 }
 
@@ -142,6 +143,14 @@ export interface TagTimingAfterPlaceClue extends TagTimingAfterBase {
  */
 export interface TagTimingAfterDrawCard extends TagTimingAfterBase {
   type: TagTypeTimingAfter.TimingAfterDrawCard;
+}
+
+/**
+ * The card reacts to being drawn itself: "[reaction] After you draw Cryptic Writings during your turn:
+ * Play it" (Winds of Power, Quick Shot). Read off the text, never written.
+ */
+export interface TagTimingAfterDrawSelf extends TagTimingAfterBase {
+  type: TagTypeTimingAfter.TimingAfterDrawSelf;
 }
 
 /**

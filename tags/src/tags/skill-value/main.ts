@@ -63,4 +63,7 @@ export interface TagSkillValueFailByExactly extends TagSkillValueBase {
 export interface TagSkillValueMarginAdjust extends TagSkillValueBase {
   type: TagTypeSkillValue.SkillValueMarginAdjust;
   on: "success" | "fail" | "any";
+  /** It sets the margin instead of moving it, "you succeed by 0, instead" (Lab Coat, Scrape By): it never
+   *  raises a success. */
+  set?: true;
 }

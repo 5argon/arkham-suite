@@ -3,15 +3,14 @@ import { CompoundTagType } from '@5argon/arkham-tags';
 import { cardByCode, tagRepo } from './tag-browser';
 import {
 	askedTags,
+	cardTagValue,
+	printingIdentity as identity,
 	readCardTag,
 	searchCards,
 	searchedCards,
 	withoutTag,
 	withTag
 } from './tag-search';
-
-/** A card by its first printing, which its reprints are duplicates of. */
-const identity = (code: string): string => cardByCode(code)?.duplicateOf ?? code;
 
 const codes = (query: string): string[] => {
 	const found = searchCards(query);
@@ -27,6 +26,20 @@ describe('tag search', () => {
 			.filter((c) => c.tags.length > 0 && !searched.includes(identity(c.code)))
 			.map((c) => c.code);
 		expect(missing).toEqual([]);
+	});
+
+	it('picks the printing arkham.life counts a card under', () => {
+		const searched = searchedCards().map((c) => c.code);
+		// Premonition from The Circle Undone, not the 2026 Core Set's.
+		expect(searched).toContain('04199');
+		expect(searched).not.toContain('12064');
+		// The 2026 Core Set's Machete is a card of its own.
+		expect(searched).toContain('12020');
+		expect(searched).toContain('01520');
+		// Vicious Blow from a starter deck is a reprint of a reprint.
+		expect(searched).toContain('01525');
+		expect(searched).not.toContain('60169');
+		expect(codes('ct == "c-token-reveal"')).toContain('04199');
 	});
 
 	it('finds the cards of a tag or compound, by either name of the field', () => {
@@ -82,6 +95,28 @@ describe('tag search', () => {
 			'07023',
 			'07028'
 		]);
+	});
+
+	it('lets an investigator take what their deckbuilding allows', () => {
+		// Akachi Onyele takes any card with charges: Archaic Glyphs and Runic Axe.
+		const akachi = codes('ia = "03004" & ct == "uses-starting-charge"');
+		expect(akachi).toContain('03192');
+		expect(akachi).toContain('09022');
+		// Power Word with Mercy heals damage, which Vincent Lee takes.
+		expect(codes('ia = "09004" & ct == "c-heal-damage"')).toContain('09081');
+		// Runic Axe with Heirloom is a Relic, which Ursula Downs takes.
+		expect(codes('ia = "04002"')).toContain('09022');
+		// Ethereal Slip is Rogue and Mystic, a secondary class Carson Sinclair may pick.
+		expect(codes('ia = "09001"')).toContain('08108');
+	});
+
+	it('asks a tag without some details', () => {
+		expect(cardTagValue('skill-value-margin-adjust', {}, { on: 'fail' })).toBe(
+			'skill-value-margin-adjust{on:!fail}'
+		);
+		expect(cardTagValue('chaos-bag-add-curse', { value: 2 }, { comparison: 'max' })).toBe(
+			'chaos-bag-add-curse{value:2,comparison:!max}'
+		);
 	});
 
 	it('works numbers out the way arkham.build does', () => {

@@ -11,6 +11,7 @@ export enum TagTypeCommit {
   CommitDuringAttack = "commit-during-attack",
   CommitDuringEvade = "commit-during-evade",
   CommitCountCondition = "commit-count-condition",
+  CommitAnyTest = "commit-any-test",
 }
 
 interface TagCommitBase extends TagBase {}
@@ -93,4 +94,12 @@ export interface TagCommitDuringEvade extends TagCommitBase {
  */
 export interface TagCommitCountCondition extends TagCommitBase {
   type: TagTypeCommit.CommitCountCondition;
+}
+
+/**
+ * "You may commit <this card> to any type of test" (Take Heart, Purified, Gumption): a skill with no
+ * icons that the icons a test asks for don't keep out.
+ */
+export interface TagCommitAnyTest extends TagCommitBase {
+  type: TagTypeCommit.CommitAnyTest;
 }
