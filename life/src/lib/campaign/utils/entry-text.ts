@@ -18,7 +18,8 @@ export function unwrapLinks(t: string): string {
 const collapse = (t: string) => t.replace(/\s+/g, ' ').trim();
 
 /** Text for `parseArkhamMarkup` to draw: drops HTML emphasis and unwraps `[[card]]` links, but keeps
- *  the `[token]` glyph markers. An unfilled `#name#` pick reads as a pronoun. */
+ *  the `[token]` glyph markers. An unfilled `#name#` pick reads as "an investigator", lowercase like
+ *  the entries, so it fits at the start of a line (capitalized there) and inside one. */
 export function cleanGlyphText(t: string): string {
 	return collapse(
 		unwrapLinks(t.replace(/<\/?[ib]>/g, '')).replace(/#name#/g, m.shared_entry_name_placeholder())

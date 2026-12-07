@@ -23,7 +23,6 @@ export function generatePlayerCode(): string {
 /** Every player code in use in this database: players, play groups and guests share one namespace. */
 export function collectPlayerCodes(doc: DatabaseDocument): Set<string> {
 	return new Set([
-		doc.owner.playerCode,
 		...doc.players.map((p) => p.playerCode),
 		...doc.playGroups.map((g) => g.playerCode),
 		...[...doc.campaigns, ...doc.standalones].flatMap((r) =>

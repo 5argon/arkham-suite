@@ -6,11 +6,11 @@ import {
 	addFreeDecks,
 	addPlayer,
 	createCampaign,
-	createEmptyDatabase,
 	createStandalone,
 	updateRecordGeneral,
 	type DeckVersion
 } from './document';
+import { databaseWithPlayer } from './test-database';
 
 /** Deck versions, oldest first, each `[name, slots, xp_spent]`. */
 function chain(...versions: [string, Record<string, number>, number?][]): DeckVersion[] {
@@ -34,9 +34,9 @@ const params = (p: Partial<DeckListParams> = {}): DeckListParams => ({
  * Bob owns one deck in the campaign.
  */
 function build() {
-	const doc = createEmptyDatabase({ name: 'Anna' });
+	const doc = databaseWithPlayer({ name: 'Anna' });
 	const bob = addPlayer(doc, { name: 'Bob' });
-	const a = doc.owner.playerCode;
+	const a = doc.players[0].playerCode;
 	const c = createCampaign(doc, { campaignCode: 'notz', title: 'Zealot run' });
 	updateRecordGeneral(doc, c.id, { finishDate: Date.UTC(2024, 0, 1) });
 	addDeck(doc, c.id, {

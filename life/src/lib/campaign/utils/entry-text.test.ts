@@ -14,7 +14,9 @@ describe('entry text helpers', () => {
 	});
 
 	it('keeps glyph markers for the markup renderer', () => {
-		expect(cleanGlyphText('<b>Bold</b>  [[Lead]] [skull] #name#')).toBe('Bold Lead [skull] them');
+		expect(cleanGlyphText('<b>Bold</b>  [[Lead]] [skull] #name#')).toBe(
+			'Bold Lead [skull] an investigator'
+		);
 	});
 
 	it('drops glyph markers from plain entry text', () => {

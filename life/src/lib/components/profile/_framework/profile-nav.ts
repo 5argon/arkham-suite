@@ -156,7 +156,7 @@ export function homeNav(
 			}
 		},
 		{
-			needs: 'campaigns',
+			needs: 'standalones',
 			when: data.standalones.length > 0,
 			link: {
 				label: m.home_nav_standalones_label(),
@@ -165,7 +165,11 @@ export function homeNav(
 		}
 	];
 	const links = sections.flatMap((s): NavLink[] => {
-		if (s.needs === 'campaigns' && teaseCampaigns) return [{ ...s.link, comingSoon: true }];
+		// The teaser leaves out the standalones a profile doesn't track.
+		if (teaseCampaigns && (s.needs === 'campaigns' || s.needs === 'standalones'))
+			return s.needs === 'standalones' && !data.settings.trackStandalones
+				? []
+				: [{ ...s.link, comingSoon: true }];
 		return s.when !== false && shows(s.needs, data.settings) ? [s.link] : [];
 	});
 	return [{ links, large: true }];

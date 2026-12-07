@@ -7,7 +7,7 @@ import {
 	DEFAULT_PROFILE_SETTINGS,
 	pageLayouts,
 	resolveProfileSettings,
-	type DifficultyTier
+	type ProfileSettings
 } from '$lib/campaign/profile/profile-settings';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
 import type { HostedSource } from '$lib/viewer/hosted-source';
@@ -121,18 +121,13 @@ export class DatabaseStore {
 		}
 	}
 
-	async createNew(
-		owner: { name: string; iconCardCode?: string; playerCode?: string },
-		init?: { trackedTiers?: DifficultyTier[] }
-	): Promise<void> {
+	/** A new database with nobody in it, starting from `settings` (the questions asked before it is
+	 *  created); the players are added on the Players page. */
+	async createNew(settings?: Partial<ProfileSettings>): Promise<void> {
 		this.#assertReplaceable();
-		const doc = ops.createEmptyDatabase(owner);
-		if (init?.trackedTiers) {
-			ops.setProfileSettings(
-				doc,
-				JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, trackedTiers: init.trackedTiers })
-			);
-		}
+		const doc = ops.createEmptyDatabase();
+		if (settings)
+			ops.setProfileSettings(doc, JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, ...settings }));
 		this.#replace(doc);
 		saveStatus.clear();
 		await databaseFile.clear();
@@ -369,6 +364,9 @@ export class DatabaseStore {
 	setRecordLogs(id: string, entries: CampaignLogEntry[]): void {
 		this.#mutate((d) => ops.setRecordLogs(d, id, entries));
 	}
+	setRecordEndingOnly(id: string, on: boolean): void {
+		this.#mutate((d) => ops.setRecordEndingOnly(d, id, on));
+	}
 	setRecordLinkedLogs(id: string, entries: CampaignLogEntry[]): void {
 		this.#mutate((d) => ops.setRecordLinkedLogs(d, id, entries));
 	}
@@ -517,7 +515,6 @@ export class DatabaseStore {
 	#subjectKeys(doc: DatabaseDocument): string[] {
 		return [
 			ACCOUNT_SUBJECT,
-			doc.owner.playerCode,
 			...doc.players.map((p) => p.playerCode),
 			...doc.playGroups.map((g) => g.playerCode)
 		];

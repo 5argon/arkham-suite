@@ -2,13 +2,7 @@
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"players_title": "Players & Play Groups",
 	"players_page_title": "arkham.life | Players & Play Groups",
-	"players_description": "One database includes you and other players you frequently play with. Form play groups for combined profiles.",
-	"players_you": "You",
-	"players_your_code": "Your player code",
-	"players_you_help": "Give your player code to people who record you in their own database. Campaigns they share with you then come in as yours without picking.",
-	"players_others": "Other Players",
-	"players_others_help": "Other players are people you record for, like family at your table. Each has a player code and their own campaigns here. Starred players are listed first everywhere, and only they show here until you ask for everyone.",
-	"players_others_empty": "No other players yet.",
+	"players_description": "Everyone you record is a player of this database. Form play groups for combined profiles.",
 	"players_star": "Star as frequent",
 	"players_unstar": "Unstar",
 	"players_show_all": "Show all players ({count})",
@@ -52,8 +46,13 @@
 	"players_icon_random": "Random icon",
 	"players_remove_detached_decks": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
 			"match": {
 				"countPlural=one": "Their {count} detached deck is removed with them.",
 				"countPlural=other": "Their {count} detached decks are removed with them."
@@ -69,5 +68,8 @@
 	"players_code_taken_guest": "Your guest {name} already has this player code.",
 	"players_code_change_note": "Links to the shared profile with the old code stop working. Compile and share it again.",
 	"players_code_changed": "{name}'s player code is now {code}.",
-	"players_guest_change_code": "Change player code"
+	"players_guest_change_code": "Change player code",
+	"players_players": "Players",
+	"players_players_help": "The people you record. Each has a player code, which joins them up when campaigns move between databases. Starred players are listed first everywhere, and only they show here until you ask for everyone.",
+	"players_empty": "No players yet."
 }

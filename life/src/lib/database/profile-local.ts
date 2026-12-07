@@ -3,6 +3,7 @@
  * member, or a play group. Built in three cacheable segments (see profile-cache.ts) that
  * `assemblePayload` recombines.
  */
+import * as m from '$lib/paraglide/messages.js';
 import {
 	achievementInferScope,
 	getCampaignLog,
@@ -62,6 +63,7 @@ import {
 } from '$lib/campaign/decks/insight-scan';
 import { buildPlayOutcomes } from '$lib/campaign/outcomes/play-outcomes';
 import { buildRewards } from '$lib/campaign/rewards/rewards';
+import { STANDALONE_CATALOGUE } from '$lib/campaign/rewards/reward-defs';
 import { standaloneKey } from '$lib/campaign/standalones/define';
 import { buildStandaloneBespoke } from '$lib/campaign/standalones/registry';
 import { isCoreOnlyCampaign } from '$lib/campaign/utils/deck-purity';
@@ -118,8 +120,7 @@ import { familyName } from './record-names';
 /** The player codes a subject key covers: `null` for the whole account, empty for an unknown key. */
 export function subjectCodes(doc: DatabaseDocument, key: string): Set<string> | null {
 	if (key === ACCOUNT_SUBJECT) return null;
-	if (doc.owner.playerCode === key || doc.players.some((p) => p.playerCode === key))
-		return new Set([key]);
+	if (doc.players.some((p) => p.playerCode === key)) return new Set([key]);
 	const group = findPlayGroup(doc, key);
 	if (group) return new Set(group.memberCodes);
 	return new Set();
@@ -131,6 +132,10 @@ interface ProfileScope {
 	ownedProducts: Product[] | null;
 	trackedTiers: DifficultyTier[];
 	trackedGroups: TrackedCampaignGroup[];
+	/** Standalone Mode plays count, and side stories show as standalones too. */
+	trackStandalones: boolean;
+	/** A campaign's scenarios played in Standalone Mode count among them. */
+	trackCampaignStandalones: boolean;
 	/** Return-to plays also count toward their original campaign. */
 	mergeReturnTo: boolean;
 	/** Return-to boxes have no rows or pages of their own. */
@@ -147,6 +152,8 @@ function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
 		ownedProducts: settings.ownedProducts,
 		trackedTiers: settings.trackedTiers,
 		trackedGroups: settings.trackedCampaignGroups,
+		trackStandalones: settings.trackStandalones,
+		trackCampaignStandalones: settings.trackCampaignStandalones,
 		mergeReturnTo: combine,
 		hideReturnTo: combine,
 		hideUntrackedAchievements: settings.hideUntrackedDifficultyAchievements
@@ -413,11 +420,17 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 	const trueSoloRecords = soloRecords.filter((r) => !r.multiHanded);
 	const clearGrid = (recs: CampaignRecord[]) =>
 		buildFullClearGrid(recs, ownedProducts, trackedGroups, mergeReturnTo, hideReturnTo);
-	const subjectStandalones = doc.standalones.filter(
-		(s) => !s.draft && campaignInSubject(s, scope.playerCodes)
-	);
+	// Untracked standalones leave their own plays out, and side stories count only with their campaign.
+	const subjectStandalones = scope.trackStandalones
+		? doc.standalones.filter(
+				(s) =>
+					!s.draft &&
+					campaignInSubject(s, scope.playerCodes) &&
+					(s.source === 'pack' || scope.trackCampaignStandalones)
+			)
+		: [];
 	const grid = clearGrid(records);
-	const inserted = insertedSideStories(doc, records);
+	const inserted = scope.trackStandalones ? insertedSideStories(doc, records) : [];
 	const standalonePlays = [
 		...subjectStandalones.flatMap((s) => {
 			const log = getCampaignLog(s.campaignCode);
@@ -446,7 +459,7 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 			grid.filter((r) => r.owned).map((r) => r.family)
 		),
 		scenarios: buildScenarioStats(records, mergeReturnTo),
-		standaloneUsage: buildStandaloneUsage(records, mergeReturnTo),
+		standaloneUsage: scope.trackStandalones ? buildStandaloneUsage(records, mergeReturnTo) : [],
 		// Standalone Archives are not tier/group filtered; side stories follow their campaign's.
 		standalones: buildStandaloneArchives(
 			subjectStandalones,
@@ -454,7 +467,9 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 			inserted.map((i) => i.play)
 		),
 		standaloneBespoke: buildStandaloneBespoke(standalonePlays),
-		rewards: buildRewards([...records, ...standalonePlays.map((p) => p.rec)]),
+		rewards: buildRewards([...records, ...standalonePlays.map((p) => p.rec)]).filter(
+			(r) => scope.trackStandalones || r.catalogue !== STANDALONE_CATALOGUE
+		),
 		traumaTally: buildTraumaTally(records, mergeReturnTo),
 		bespoke: buildBespoke(records, { mergeReturnTo }),
 		specialInteractions: buildSpecialInteractions(records, mergeReturnTo),
@@ -677,7 +692,8 @@ function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 		[...trackedGroups].sort().join(','),
 		[...trackedTiers].sort().join(','),
 		`merge:${mergeReturnTo ? 1 : 0}:${hideReturnTo ? 1 : 0}`,
-		`hideUntracked:${scope.hideUntrackedAchievements ? 1 : 0}`
+		`hideUntracked:${scope.hideUntrackedAchievements ? 1 : 0}`,
+		`standalones:${scope.trackStandalones ? 1 : 0}:${scope.trackCampaignStandalones ? 1 : 0}`
 	];
 	for (const c of doc.campaigns) {
 		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, playerCodes))
@@ -757,8 +773,8 @@ export function buildSubjectIdentity(doc: DatabaseDocument, key: string): Profil
 		return {
 			kind: 'account',
 			playerCode: ACCOUNT_SUBJECT,
-			name: doc.owner.name,
-			iconCardCode: doc.owner.iconCardCode,
+			name: m.profiles_account_name(),
+			iconCardCode: '',
 			members: []
 		};
 	}

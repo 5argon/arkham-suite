@@ -125,6 +125,8 @@
 	let trackedCampaignGroups = $state<Set<TrackedCampaignGroup>>(
 		untrack(() => new Set(initialSettings.trackedCampaignGroups))
 	);
+	let trackStandalones = $state(untrack(() => initialSettings.trackStandalones));
+	let trackCampaignStandalones = $state(untrack(() => initialSettings.trackCampaignStandalones));
 	let hideExpert = $state(untrack(() => initialSettings.hideUntrackedDifficultyAchievements));
 	let owned = $state<Set<Product>>(
 		untrack(
@@ -184,6 +186,9 @@
 		groupsShot(new Set(g as TrackedCampaignGroup[]), true)
 	);
 	const RETURN_TO_SHOTS = BOTH.map((combine) => groupsShot(ALL_GROUPS, combine));
+	/** The Standalones link on the profile's home page, and the reward a standalone earns. */
+	const STANDALONE_SHOTS = BOTH.map((on) => shot(`standalones-${onOff(on)}`));
+	const STANDALONE_REWARD_SHOTS = BOTH.map((on) => shot(`standalones-rewards-${onOff(on)}`));
 	/** The taboo list adds bless and curse to some cards (Winchester, Wither). */
 	const TABOO_SHOTS = BOTH.map((on) => shot(`taboo-bc-${onOff(on)}`));
 	const CHAPTER_SHOTS = (chapter: 1 | 2) => BOTH.map((on) => shot(`ch${chapter}-${onOff(on)}`));
@@ -273,6 +278,8 @@
 			ownedProducts: ownAll ? null : [...owned],
 			trackedTiers: ALL_TIERS.filter((t) => trackedTiers.has(t)),
 			trackedCampaignGroups: TRACKABLE_CAMPAIGN_GROUPS.filter((g) => trackedCampaignGroups.has(g)),
+			trackStandalones,
+			trackCampaignStandalones,
 			hideUntrackedDifficultyAchievements: hideExpert,
 			logOnly,
 			hideCampaigns: !showCampaigns,
@@ -485,6 +492,37 @@
 				bind:checked={combineReturnTo}
 				onChange={changed}
 			/>
+		</section>
+
+		<section>
+			<SectionSeparator title={m.settings_standalones_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_standalones_description()}</p>
+			<SettingPreviews>
+				<SettingPreview
+					src={shot(`standalones-${onOff(trackStandalones)}`)}
+					variants={STANDALONE_SHOTS}
+				/>
+				<SettingPreview
+					src={shot(`standalones-rewards-${onOff(trackStandalones)}`)}
+					variants={STANDALONE_REWARD_SHOTS}
+				/>
+			</SettingPreviews>
+			<Checkbox
+				small
+				label={m.settings_track_standalones()}
+				bind:checked={trackStandalones}
+				onChange={changed}
+			/>
+			{#if trackStandalones}
+				<div class="mt-2">
+					<Checkbox
+						small
+						label={m.settings_track_campaign_standalones()}
+						bind:checked={trackCampaignStandalones}
+						onChange={changed}
+					/>
+				</div>
+			{/if}
 		</section>
 	{:else if tab === 'cards'}
 		<section>

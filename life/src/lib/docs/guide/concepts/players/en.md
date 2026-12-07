@@ -10,7 +10,7 @@ order: 3
 
 ## Players and player codes
 
-Inside `.ahlifedb` is a list of **players**: yourself (the owner) plus anyone else you record on behalf of (family at your table, say). Each player has a **player code**, a short code like `ABC-2DE-FGH` that is easy to read aloud.
+Inside `.ahlifedb` is a list of **players**: everyone you record, such as the people at your table. Each player has a **player code**, a short code like `ABC-2DE-FGH` that is easy to read aloud.
 
 A player code is how two databases recognise the same person. A new one is made up when a player is added, and you can type in one instead, or change it later. Within one database no two players, guests or play groups can have the same code.
 
@@ -29,13 +29,13 @@ Guests have no profile, and you can't create one on the Players & Play Groups pa
 People often meet before they know each other's codes. A guest might start their own `.ahlifedb` long after you recorded them, and get a new code there. Change their code on your side to the one in their database:
 
 - For a guest, press **Change player code** on their row on the Players & Play Groups page.
-- For yourself or a player, press **Edit** and change **Player code**.
+- For a player, press **Edit** and change **Player code**.
 
 Every campaign, deck, play group and sub-profile follows the new code. Export the campaigns they played in as `.ahlifecam`, and they come in as that person on their side without picking.
 
-A code someone else in your database already has is refused. When you start a new database and already had a code, type it in **Your player code** so files that recorded you still match.
+A code someone else in your database already has is refused. When you add a player who already has a code in another database, type it in **Player code** so files that recorded them still match.
 
-Changing the code of yourself or a player breaks links to a profile you shared with the old code. Compile and share the profile again.
+Changing a player's code breaks links to a profile you shared with the old code. Compile and share the profile again.
 
 ## Play Groups
 

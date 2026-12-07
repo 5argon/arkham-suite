@@ -1,7 +1,6 @@
 <script lang="ts">
 	import {
 		BackButton,
-		BorderedContainer,
 		Button,
 		FaIconType,
 		HelpParagraph,
@@ -20,7 +19,6 @@
 		allPlayers,
 		checkPlayerCode,
 		freeDecksOf,
-		otherPlayers,
 		pastGuests,
 		subProfileCodes,
 		type LocalPlayer,
@@ -33,15 +31,12 @@
 	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import PlayerCodeField from '$lib/components/PlayerCodeField.svelte';
 	import PlayerIdentityForm from '$lib/components/PlayerIdentityForm.svelte';
-	import SubProfiles from '$lib/components/profiles/SubProfiles.svelte';
 	import SubjectRow from '$lib/components/profiles/SubjectRow.svelte';
 	import PlayGroupModal, { type PlayGroupDraft } from './PlayGroupModal.svelte';
 	import SubProfilesModal, { type SubProfilesDraft } from './SubProfilesModal.svelte';
 
 	const toast = getToastContext();
 
-	const owner = $derived(databaseStore.doc?.owner ?? null);
-	const subPlayers = $derived(databaseStore.doc ? otherPlayers(databaseStore.doc) : []);
 	const roster = $derived(databaseStore.doc ? allPlayers(databaseStore.doc) : []);
 	const playGroups = $derived(databaseStore.doc?.playGroups ?? []);
 
@@ -116,9 +111,6 @@
 	let subProfilesDraft = $state<SubProfilesDraft | null>(null);
 	let removeGroupTarget = $state<{ playerCode: string; name: string } | null>(null);
 
-	const ownerSubProfiles = $derived(
-		owner ? databaseStore.profileSubjects(owner.playerCode).slice(1) : []
-	);
 	const editSubProfiles = ({ playerCode, name }: LocalPlayer) => {
 		if (databaseStore.doc)
 			subProfilesDraft = {
@@ -185,43 +177,14 @@
 	<PageLead title={m.players_title()} description={m.players_description()} />
 
 	<DatabaseGate>
-		{#if owner}
-			<SectionSeparator title={m.players_you()} />
-			<BorderedContainer>
-				<div class="flex flex-wrap items-center gap-4 p-4">
-					<UserDisplay username={owner.name} card={cardByCode(owner.iconCardCode) ?? null} />
-					<div class="flex flex-col">
-						<span class="text-primary-500 dark:text-primary-400 text-xs"
-							>{m.players_your_code()}</span
-						>
-						<span class="font-mono text-lg text-black dark:text-white">{owner.playerCode}</span>
-					</div>
-					<div class="ml-auto flex flex-wrap gap-2">
-						<Button
-							label={m.players_sub_profiles()}
-							icon={FaIconType.Swap}
-							onClick={() => editSubProfiles(owner)}
-						/>
-						<Button
-							label={m.players_edit()}
-							icon={FaIconType.Edit}
-							onClick={() => editPlayer(owner)}
-						/>
-					</div>
-					{#if ownerSubProfiles.length}
-						<div class="w-full"><SubProfiles subjects={ownerSubProfiles} /></div>
-					{/if}
-				</div>
-			</BorderedContainer>
-			<HelpParagraph>{m.players_you_help()}</HelpParagraph>
+		{#if databaseStore.doc}
+			<SectionSeparator title={m.players_players()} />
+			<HelpParagraph>{m.players_players_help()}</HelpParagraph>
 			<HelpParagraph>{m.players_sub_profiles_help()}</HelpParagraph>
 
-			<SectionSeparator title={m.players_others()} />
-			<HelpParagraph>{m.players_others_help()}</HelpParagraph>
-
 			<div class="mb-4 flex flex-col gap-2">
-				{#if subPlayers.length}
-					<StarredPlayerList players={subPlayers} bind:showAll={showAllPlayers}>
+				{#if roster.length}
+					<StarredPlayerList players={roster} bind:showAll={showAllPlayers}>
 						{#snippet row(p)}
 							{@const [subject, ...subProfiles] = databaseStore.profileSubjects(p.playerCode)}
 							{#if subject}
@@ -240,7 +203,7 @@
 						{/snippet}
 					</StarredPlayerList>
 				{:else}
-					<p class="text-primary-500 dark:text-primary-400 text-sm">{m.players_others_empty()}</p>
+					<p class="text-primary-500 dark:text-primary-400 text-sm">{m.players_empty()}</p>
 				{/if}
 			</div>
 

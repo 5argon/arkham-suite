@@ -72,13 +72,18 @@
 		{ key: 'decks', label: m.archive_tab_players_and_decks() },
 		...(unspecified
 			? []
-			: [
-					{ key: 'logs' as const, label: m.archive_tab_logs() },
-					...(isStandalone
-						? []
-						: [{ key: 'achievements' as const, label: m.archive_tab_achievements() }]),
-					{ key: 'extra' as const, label: m.archive_tab_extra() }
-				])
+			: !isStandalone && record?.endingOnly
+				? [
+						{ key: 'ending' as const, label: m.archive_tab_ending() },
+						{ key: 'achievements' as const, label: m.archive_tab_achievements() }
+					]
+				: [
+						{ key: 'logs' as const, label: m.archive_tab_logs() },
+						...(isStandalone
+							? []
+							: [{ key: 'achievements' as const, label: m.archive_tab_achievements() }]),
+						{ key: 'extra' as const, label: m.archive_tab_extra() }
+					])
 	]);
 	let activeTab = $state<EditorTab>('general');
 	const activeIndex = $derived(

@@ -27,6 +27,9 @@ const TTN_ENDINGS: string[] = [
 	TTN_ENDING_NOTES.stillAtLarge
 ];
 
+/** The catalogue of the Scenario Packs, whose rewards are earned in standalones and side stories. */
+export const STANDALONE_CATALOGUE = 'side';
+
 export const COLLECTOR_CODE = '12181';
 export const CHOSEN_OF_ZBURAMOARTE_CODE = '13093a';
 export const AZIZA_STEER_REWARD_CODE = '73059';
@@ -54,7 +57,7 @@ export const REWARDS: readonly RewardDef[] = [
 		// Traces to Nowhere: Resolution 5, read after each of Resolutions 1–4, asks whether Aziza Steer
 		// was under an investigator's control.
 		code: AZIZA_STEER_REWARD_CODE,
-		catalogue: 'side',
+		catalogue: STANDALONE_CATALOGUE,
 		scenario: 'ttn',
 		earned: (p) =>
 			p.choice('ttn', 'ask_control_aziza') === 'yes' &&

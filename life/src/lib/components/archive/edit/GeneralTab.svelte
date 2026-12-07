@@ -37,6 +37,8 @@ field saves as it changes.
 		onChaosBagChange: (next: LocalLog[]) => void;
 		/** The difficulty changed (the page may re-seed the chaos bag). */
 		onDifficultyChange: (next: Difficulty, previous: Difficulty) => void;
+		/** Ending only was ticked or unticked; absent where it doesn't apply (standalones, no log). */
+		onEndingOnlyChange?: (on: boolean) => void;
 	}
 	let {
 		record,
@@ -46,7 +48,8 @@ field saves as it changes.
 		startingBags,
 		chaosBagEntries,
 		onChaosBagChange,
-		onDifficultyChange
+		onDifficultyChange,
+		onEndingOnlyChange
 	}: Props = $props();
 
 	const update = (fields: RecordGeneralFields) =>
@@ -119,6 +122,15 @@ field saves as it changes.
 		onChange={() => update({ draft: !record.draft })}
 		helpHref="/guides/archive/editing#draft-mode"
 	/>
+
+	{#if onEndingOnlyChange}
+		<Checkbox
+			label={m.archive_ending_only()}
+			checked={record.endingOnly === true}
+			onChange={() => onEndingOnlyChange(record.endingOnly !== true)}
+			helpHref="/guides/archive/editing#ending-only"
+		/>
+	{/if}
 
 	<RadioButtons
 		label={m.archive_display_in_profile()}

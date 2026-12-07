@@ -16,7 +16,6 @@
 	import { playerCardsOnly } from '$lib/features';
 	import * as m from '$lib/paraglide/messages.js';
 	import { themeStorage } from '$lib/storage';
-	import { cardByCode } from '$lib/card-data';
 	import { fileAccess } from '$lib/database/database-file.svelte';
 	import DatabaseDialogs from '$lib/components/database/DatabaseDialogs.svelte';
 	import DatabaseLoadError from '$lib/components/DatabaseLoadError.svelte';
@@ -50,12 +49,6 @@
 		theme = newTheme;
 		themeStorage.set(newTheme);
 	}
-
-	const userInfo = $derived.by(() => {
-		const owner = databaseStore.doc?.owner;
-		const iconCard = owner && cardByCode(owner.iconCardCode);
-		return owner && iconCard ? { name: owner.name, iconCard } : undefined;
-	});
 
 	let savingFile = $state(false);
 
@@ -253,7 +246,6 @@
 			menus={publicView ? [{ label: m.menu_profile(), items: viewingItems }] : menus}
 			sticky
 			{theme}
-			user={publicView ? undefined : userInfo}
 			save={publicView ? undefined : save}
 			toolbar={publicView ? undefined : (pageToolbar.snippet ?? undefined)}
 		/>

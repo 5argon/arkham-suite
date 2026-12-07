@@ -66,7 +66,7 @@ export async function downloadCampaignShare(
 	const stem =
 		list.length === 1
 			? fileStem('arkham-campaign', findRecord(doc, list[0])?.title ?? '')
-			: fileStem('arkham-life', doc.owner.name, suffix);
+			: fileStem('arkham-life', 'archive', suffix);
 	return (await saveArtifact('campaign', stem, json)) !== null;
 }
 

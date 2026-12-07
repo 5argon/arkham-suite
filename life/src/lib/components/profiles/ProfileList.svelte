@@ -1,10 +1,11 @@
-<!-- @component Everyone the database compiles a profile of: the owner, the other players and the play groups, each with what can be done with their profile. -->
+<!-- @component Everyone the database compiles a profile of: the players and the play groups, each with what can be done with their profile. With no players, where to add them. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { SectionSeparator } from '@5argon/arkham-life-ui';
+	import NoPlayersNotice from '$lib/components/NoPlayersNotice.svelte';
 	import StarredPlayerList from '$lib/components/StarredPlayerList.svelte';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import { otherPlayers, type DatabaseDocument, type LocalPlayer } from '$lib/database/document';
+	import { allPlayers, type DatabaseDocument, type LocalPlayer } from '$lib/database/document';
 	import * as m from '$lib/paraglide/messages.js';
 	import SubjectRow from './SubjectRow.svelte';
 
@@ -27,18 +28,15 @@
 
 {#snippet buttons(playerCode: string)}{@render actions(playerCode)}{/snippet}
 
-<SectionSeparator title={m.profiles_you()} />
-<div class="mb-2">
-	{@render profileRow(doc.owner.playerCode)}
-</div>
-
 {#if doc.players.length}
-	<SectionSeparator title={m.profiles_other_players()} />
+	<SectionSeparator title={m.profiles_players()} />
 	<div class="mb-2 flex flex-col gap-2">
-		<StarredPlayerList players={otherPlayers(doc)}>
+		<StarredPlayerList players={allPlayers(doc)}>
 			{#snippet row(p: LocalPlayer)}{@render profileRow(p.playerCode)}{/snippet}
 		</StarredPlayerList>
 	</div>
+{:else}
+	<NoPlayersNotice />
 {/if}
 
 {#if doc.playGroups.length}

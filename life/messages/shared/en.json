@@ -52,7 +52,7 @@
 		}
 	],
 	"shared_ending_dwl_won_lost_forever": "the investigators win the campaign, but are never seen again.",
-	"shared_entry_name_placeholder": "them",
+	"shared_entry_name_placeholder": "an investigator",
 	"shared_players": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],

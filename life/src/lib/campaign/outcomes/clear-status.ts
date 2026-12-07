@@ -53,7 +53,7 @@ export function dwlWonLostForever(
 	);
 }
 
-const COB_FAILED_TO_STOP = noteKey('failed_to_stop_the_children_of_blood');
+export const COB_FAILED_TO_STOP = noteKey('failed_to_stop_the_children_of_blood');
 
 /** Children of Blood's Blood Money R2 records "failed to stop the children of blood" and still wins
  *  the campaign, while no resolution and every investigator killed record the same note and lose.

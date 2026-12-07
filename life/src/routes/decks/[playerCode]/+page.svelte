@@ -9,9 +9,9 @@
 	import { findPlayer } from '$lib/database/document';
 
 	const playerCode = $derived(page.params.playerCode ?? '');
-	/** With only the owner on the roster, the player picker is skipped on the way in and out. */
+	/** With one player, the player picker is skipped on the way in and out. */
 	const back = $derived(
-		databaseStore.doc && databaseStore.doc.players.length === 0
+		databaseStore.doc && databaseStore.doc.players.length === 1
 			? { label: m.common_home(), href: '/' }
 			: { label: m.decks_page_title(), href: '/decks' }
 	);

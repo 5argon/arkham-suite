@@ -50,9 +50,10 @@ import {
 	normalizePlayerCode,
 	PLAYER_CODE_PATTERN
 } from './player-code';
+import { databaseWithPlayer } from './test-database';
 
 function seed(): DatabaseDocument {
-	return createEmptyDatabase({ name: 'Keeper', iconCardCode: '01001' });
+	return databaseWithPlayer({ name: 'Keeper', iconCardCode: '01001' });
 }
 
 describe('playerCode', () => {
@@ -65,12 +66,11 @@ describe('playerCode', () => {
 });
 
 describe('createEmptyDatabase', () => {
-	it('stamps the current format and an owner with a playerCode', () => {
-		const doc = seed();
+	it('stamps the current format and starts with nobody in it', () => {
+		const doc = createEmptyDatabase();
 		expect(doc.formatVersion).toBe(DATABASE_FORMAT_VERSION);
-		expect(DATABASE_FORMAT_VERSION).toBe(2);
-		expect(doc.owner.name).toBe('Keeper');
-		expect(doc.owner.playerCode).toMatch(PLAYER_CODE_PATTERN);
+		expect(DATABASE_FORMAT_VERSION).toBe(3);
+		expect(doc).not.toHaveProperty('owner');
 		expect(doc.players).toEqual([]);
 		expect(doc.playGroups).toEqual([]);
 		expect(doc.campaigns).toEqual([]);
@@ -79,17 +79,18 @@ describe('createEmptyDatabase', () => {
 	});
 
 	it('defaults a missing icon to 01001', () => {
-		expect(createEmptyDatabase({ name: 'Nameless' }).owner.iconCardCode).toBe('01001');
+		expect(databaseWithPlayer({ name: 'Nameless' }).players[0].iconCardCode).toBe('01001');
 	});
 });
 
 describe('player roster', () => {
-	it('adds sub-players with their own playerCode', () => {
+	it('adds players with their own playerCode', () => {
 		const doc = seed();
 		const p = addPlayer(doc, { name: 'Ally' });
-		expect(doc.players).toHaveLength(1);
+		expect(doc.players).toHaveLength(2);
+		expect(doc.players[0].playerCode).toMatch(PLAYER_CODE_PATTERN);
 		expect(p.playerCode).toMatch(PLAYER_CODE_PATTERN);
-		expect(p.playerCode).not.toBe(doc.owner.playerCode);
+		expect(p.playerCode).not.toBe(doc.players[0].playerCode);
 	});
 
 	it('updatePlayer writes through to participant snapshots (live propagation)', () => {
@@ -117,7 +118,7 @@ describe('player roster', () => {
 
 		removePlayer(doc, ally.playerCode);
 
-		expect(doc.players).toHaveLength(0);
+		expect(doc.players).toHaveLength(1);
 		const cc = findCampaign(doc, c.id)!;
 		// Still a participant — now a frozen guest.
 		const part = cc.participants.find((p) => p.playerCode === ally.playerCode)!;
@@ -127,10 +128,10 @@ describe('player roster', () => {
 		expect(cc.decks.find((d) => d.id === deck.id)!.ownerCode).toBe(ally.playerCode);
 	});
 
-	it('refuses to remove the owner', () => {
+	it('removes any player, down to nobody', () => {
 		const doc = seed();
-		removePlayer(doc, doc.owner.playerCode);
-		expect(doc.owner).toBeDefined();
+		removePlayer(doc, doc.players[0].playerCode);
+		expect(doc.players).toEqual([]);
 	});
 });
 
@@ -144,23 +145,25 @@ describe('starred players', () => {
 	}
 	const names = (players: { name: string }[]) => players.map((p) => p.name);
 
-	it('lists the owner, then starred sub-players, then the rest, each in roster order', () => {
+	it('lists starred players, then the rest, each in roster order', () => {
 		const { doc, ben, dan } = roster();
 		setPlayerStarred(doc, dan.playerCode, true);
 		setPlayerStarred(doc, ben.playerCode, true);
-		expect(names(allPlayers(doc))).toEqual(['Keeper', 'Ben', 'Dan', 'Ann', 'Cat']);
+		expect(names(allPlayers(doc))).toEqual(['Ben', 'Dan', 'Keeper', 'Ann', 'Cat']);
 		// The stored roster order is untouched.
-		expect(names(doc.players)).toEqual(['Ann', 'Ben', 'Cat', 'Dan']);
+		expect(names(doc.players)).toEqual(['Keeper', 'Ann', 'Ben', 'Cat', 'Dan']);
 	});
 
-	it('unstarring drops the flag and never stars the owner', () => {
+	it('unstarring drops the flag; any player can be starred', () => {
 		const { doc, ann } = roster();
 		setPlayerStarred(doc, ann.playerCode, true);
 		setPlayerStarred(doc, ann.playerCode, false);
-		expect('starred' in doc.players[0]).toBe(false);
-		setPlayerStarred(doc, doc.owner.playerCode, true);
-		expect(doc.owner.starred).toBeUndefined();
-		expect(rosterTier(doc, doc.owner.playerCode)).toBe(0);
+		expect('starred' in ann).toBe(false);
+		setPlayerStarred(doc, doc.players[0].playerCode, true);
+		expect(doc.players[0].starred).toBe(true);
+		expect(rosterTier(doc, doc.players[0].playerCode)).toBe(1);
+		expect(rosterTier(doc, ann.playerCode)).toBe(2);
+		expect(rosterTier(doc, 'nobody')).toBe(3);
 	});
 
 	it('stamps the document only on a change', () => {
@@ -177,27 +180,27 @@ describe('starred players', () => {
 		setPlayerStarred(doc, cat.playerCode, true);
 		const c = createCampaign(doc, { campaignCode: 'x', title: 'T' });
 		addOneOffGuest(doc, c.id, { name: 'Guest' });
-		for (const p of [ann, cat, doc.owner]) {
+		for (const p of [ann, cat, doc.players[0]]) {
 			addParticipant(doc, c.id, { playerCode: p.playerCode, name: p.name });
 			addDeck(doc, c.id, { ownerCode: p.playerCode, investigator: '01001', versions: [] });
 		}
 		const { players, decks } = resolvedParticipants(doc, findCampaign(doc, c.id)!);
-		expect(names(players)).toEqual(['Keeper', 'Cat', 'Ann', 'Guest']);
-		expect(decks.map((d) => d.owner?.name)).toEqual(['Keeper', 'Cat', 'Ann']);
+		expect(names(players)).toEqual(['Cat', 'Keeper', 'Ann', 'Guest']);
+		expect(decks.map((d) => d.owner?.name)).toEqual(['Cat', 'Keeper', 'Ann']);
 	});
 
 	it('puts starred players first in the archive filter, the rest by name', () => {
 		const { doc, ann, ben, dan } = roster();
 		setPlayerStarred(doc, dan.playerCode, true);
 		const c = createCampaign(doc, { campaignCode: 'x', title: 'T' });
-		for (const p of [ben, ann, dan, doc.owner]) addParticipant(doc, c.id, p);
+		for (const p of [ben, ann, dan, doc.players[0]]) addParticipant(doc, c.id, p);
 		const { filterOptions } = listData(doc, { page: 1, pageSize: 10, name: '', sort: 'date' });
-		expect(names(filterOptions.players)).toEqual(['Keeper', 'Dan', 'Ann', 'Ben']);
+		expect(names(filterOptions.players)).toEqual(['Dan', 'Ann', 'Ben', 'Keeper']);
 	});
 });
 
 describe('campaigns', () => {
-	it('creates a campaign with the owner as the sole participant', () => {
+	it('creates a campaign with nobody in it yet', () => {
 		const doc = seed();
 		const c = createCampaign(doc, {
 			campaignCode: 'the_dunwich_legacy',
@@ -205,9 +208,7 @@ describe('campaigns', () => {
 			difficulty: 'hard'
 		});
 		expect(c.difficulty).toBe('hard');
-		expect(c.participants).toEqual([
-			{ playerCode: doc.owner.playerCode, name: 'Keeper', iconCardCode: '01001' }
-		]);
+		expect(c.participants).toEqual([]);
 		expect(doc.campaigns).toHaveLength(1);
 	});
 
@@ -395,8 +396,8 @@ describe('decks', () => {
 		})!;
 		expect(deck.versions.map((v) => v.sequenceIndex)).toEqual([0, 1]);
 		expect(deck.investigator.investigatorCode).toBe('01001');
-		assignDeckOwner(doc, c.id, deck.id, doc.owner.playerCode);
-		expect(findCampaign(doc, c.id)!.decks[0].ownerCode).toBe(doc.owner.playerCode);
+		assignDeckOwner(doc, c.id, deck.id, doc.players[0].playerCode);
+		expect(findCampaign(doc, c.id)!.decks[0].ownerCode).toBe(doc.players[0].playerCode);
 		removeDeck(doc, c.id, deck.id);
 		expect(findCampaign(doc, c.id)!.decks).toHaveLength(0);
 	});
@@ -454,11 +455,11 @@ describe('play groups', () => {
 		const bob = addPlayer(doc, { name: 'Bob' });
 		const g = createPlayGroup(doc, {
 			name: 'Crew',
-			memberCodes: [bob.playerCode, bob.playerCode, 'ZZZ-2DE-FGH', doc.owner.playerCode]
+			memberCodes: [bob.playerCode, bob.playerCode, 'ZZZ-2DE-FGH', doc.players[0].playerCode]
 		});
 		expect(g.playerCode).toMatch(PLAYER_CODE_PATTERN);
 		// duplicate dropped, non-roster player code dropped, original order preserved
-		expect(g.memberCodes).toEqual([bob.playerCode, doc.owner.playerCode]);
+		expect(g.memberCodes).toEqual([bob.playerCode, doc.players[0].playerCode]);
 		expect(findPlayGroup(doc, g.playerCode)).toBe(g);
 	});
 
@@ -480,10 +481,10 @@ describe('play groups', () => {
 		const bob = addPlayer(doc, { name: 'Bob' });
 		const g = createPlayGroup(doc, {
 			name: 'Crew',
-			memberCodes: [doc.owner.playerCode, bob.playerCode]
+			memberCodes: [doc.players[0].playerCode, bob.playerCode]
 		});
 		removePlayer(doc, bob.playerCode);
-		expect(findPlayGroup(doc, g.playerCode)!.memberCodes).toEqual([doc.owner.playerCode]);
+		expect(findPlayGroup(doc, g.playerCode)!.memberCodes).toEqual([doc.players[0].playerCode]);
 	});
 
 	it('shares one playerCode namespace: generateUniquePlayerCode avoids owner, players AND groups', () => {
@@ -491,7 +492,7 @@ describe('play groups', () => {
 		const bob = addPlayer(doc, { name: 'Bob' });
 		const g = createPlayGroup(doc, { name: 'Crew' });
 		const taken = collectPlayerCodes(doc);
-		expect(taken.has(doc.owner.playerCode)).toBe(true);
+		expect(taken.has(doc.players[0].playerCode)).toBe(true);
 		expect(taken.has(bob.playerCode)).toBe(true);
 		expect(taken.has(g.playerCode)).toBe(true);
 		const fresh = generateUniquePlayerCode(doc);
@@ -501,13 +502,13 @@ describe('play groups', () => {
 
 describe('sub-profiles', () => {
 	const setup = () => {
-		const doc = createEmptyDatabase({ name: 'Owner' });
+		const doc = databaseWithPlayer({ name: 'Owner' });
 		const bob = addPlayer(doc, { name: 'Bob' });
 		const crew = createPlayGroup(doc, {
 			name: 'Crew',
-			memberCodes: [doc.owner.playerCode, bob.playerCode]
+			memberCodes: [doc.players[0].playerCode, bob.playerCode]
 		});
-		return { doc, owner: doc.owner.playerCode, bob: bob.playerCode, crew: crew.playerCode };
+		return { doc, owner: doc.players[0].playerCode, bob: bob.playerCode, crew: crew.playerCode };
 	};
 
 	it('offers a player the play groups, then everyone else', () => {
@@ -521,7 +522,7 @@ describe('sub-profiles', () => {
 		setSubProfiles(doc, owner, [bob, owner, 'nobody', crew]);
 		expect(subProfileCodes(doc, owner)).toEqual([crew, bob]);
 		setSubProfiles(doc, owner, []);
-		expect(doc.owner).not.toHaveProperty('subProfiles');
+		expect(doc.players[0]).not.toHaveProperty('subProfiles');
 	});
 
 	it('a play group has none', () => {
@@ -534,9 +535,9 @@ describe('sub-profiles', () => {
 		const { doc, owner, bob, crew } = setup();
 		setSubProfiles(doc, owner, [crew, bob]);
 		removePlayGroup(doc, crew);
-		expect(doc.owner.subProfiles).toEqual([bob]);
+		expect(doc.players[0].subProfiles).toEqual([bob]);
 		removePlayer(doc, bob);
-		expect(doc.owner).not.toHaveProperty('subProfiles');
+		expect(doc.players[0]).not.toHaveProperty('subProfiles');
 	});
 });
 

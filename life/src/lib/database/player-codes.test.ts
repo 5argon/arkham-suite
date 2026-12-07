@@ -9,23 +9,23 @@ import {
 	changePlayerCode,
 	checkPlayerCode,
 	createCampaign,
-	createEmptyDatabase,
 	createPlayGroup,
 	findRecord,
 	pastGuests,
 	setSubProfiles
 } from './document';
 import { collectPlayerCodes } from './player-code';
+import { databaseWithPlayer } from './test-database';
 
 const GUEST = 'ABC-2DE-FGH';
 const THEIRS = 'XYZ-234-567';
 
 function build() {
-	const doc = createEmptyDatabase({ name: 'Anna' });
+	const doc = databaseWithPlayer({ name: 'Anna' });
 	const bob = addPlayer(doc, { name: 'Bob' });
 	const group = createPlayGroup(doc, {
 		name: 'Table',
-		memberCodes: [doc.owner.playerCode, bob.playerCode]
+		memberCodes: [doc.players[0].playerCode, bob.playerCode]
 	})!;
 	const c = createCampaign(doc, { campaignCode: 'notz', title: 'Night' });
 	addParticipant(doc, c.id, { playerCode: bob.playerCode, name: '' });
@@ -33,7 +33,7 @@ function build() {
 	addDeck(doc, c.id, { ownerCode: bob.playerCode, investigator: '01002', versions: [] });
 	addDeck(doc, c.id, { ownerCode: GUEST, investigator: '01001', versions: [] });
 	addFreeDecks(doc, bob.playerCode, [{ investigator: '01003', versions: [] }]);
-	setSubProfiles(doc, doc.owner.playerCode, [bob.playerCode, group.playerCode]);
+	setSubProfiles(doc, doc.players[0].playerCode, [bob.playerCode, group.playerCode]);
 	return { doc, bob, group, c };
 }
 
@@ -67,9 +67,9 @@ describe('checking a typed player code', () => {
 });
 
 describe('adding with a player code', () => {
-	it('gives a new owner or player the code they bring', () => {
-		const doc = createEmptyDatabase({ name: 'Anna', playerCode: 'xyz-234-567' });
-		expect(doc.owner.playerCode).toBe(THEIRS);
+	it('gives a new player the code they bring', () => {
+		const doc = databaseWithPlayer({ name: 'Anna', playerCode: 'xyz-234-567' });
+		expect(doc.players[0].playerCode).toBe(THEIRS);
 		expect(addPlayer(doc, { name: 'Bob', playerCode: GUEST }).playerCode).toBe(GUEST);
 	});
 
@@ -77,7 +77,7 @@ describe('adding with a player code', () => {
 		const { doc, bob } = build();
 		expect(() => addPlayer(doc, { name: 'Bobby', playerCode: bob.playerCode })).toThrow();
 		expect(() => addPlayer(doc, { name: 'Cass', playerCode: GUEST })).toThrow();
-		expect(doc.players).toHaveLength(1);
+		expect(doc.players).toHaveLength(2);
 	});
 });
 
@@ -88,15 +88,11 @@ describe('changing a player code', () => {
 		expect(changePlayerCode(doc, old, 'xyz-234-567')).toBe(true);
 		const record = findRecord(doc, c.id)!;
 		expect(bob.playerCode).toBe(THEIRS);
-		expect(record.participants.map((p) => p.playerCode)).toEqual([
-			doc.owner.playerCode,
-			THEIRS,
-			GUEST
-		]);
+		expect(record.participants.map((p) => p.playerCode)).toEqual([THEIRS, GUEST]);
 		expect(record.decks.map((d) => d.ownerCode)).toEqual([THEIRS, GUEST]);
 		expect(doc.freeDecks.map((d) => d.ownerCode)).toEqual([THEIRS]);
-		expect(group.memberCodes).toEqual([doc.owner.playerCode, THEIRS]);
-		expect(doc.owner.subProfiles).toEqual([group.playerCode, THEIRS]);
+		expect(group.memberCodes).toEqual([doc.players[0].playerCode, THEIRS]);
+		expect(doc.players[0].subProfiles).toEqual([group.playerCode, THEIRS]);
 		expect(collectPlayerCodes(doc).has(old)).toBe(false);
 	});
 
@@ -111,8 +107,8 @@ describe('changing a player code', () => {
 
 	it('changes the owner too', () => {
 		const { doc } = build();
-		expect(changePlayerCode(doc, doc.owner.playerCode, THEIRS)).toBe(true);
-		expect(doc.owner.playerCode).toBe(THEIRS);
+		expect(changePlayerCode(doc, doc.players[0].playerCode, THEIRS)).toBe(true);
+		expect(doc.players[0].playerCode).toBe(THEIRS);
 		expect(doc.playGroups[0].memberCodes[0]).toBe(THEIRS);
 	});
 
@@ -122,7 +118,7 @@ describe('changing a player code', () => {
 		const before = JSON.stringify(doc);
 		expect(changePlayerCode(doc, bob.playerCode, GUEST)).toBe(false);
 		expect(changePlayerCode(doc, once.playerCode, bob.playerCode)).toBe(false);
-		expect(changePlayerCode(doc, GUEST, doc.owner.playerCode)).toBe(false);
+		expect(changePlayerCode(doc, GUEST, doc.players[0].playerCode)).toBe(false);
 		expect(changePlayerCode(doc, bob.playerCode, 'nope')).toBe(false);
 		expect(changePlayerCode(doc, group.playerCode, THEIRS)).toBe(false);
 		expect(changePlayerCode(doc, 'QQQ-QQQ-QQQ', THEIRS)).toBe(false);

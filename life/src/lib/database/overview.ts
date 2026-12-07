@@ -6,7 +6,6 @@ export interface DatabaseOverview {
 	standalones: number;
 	/** Deck chains with a decklist, wherever they were recorded. */
 	decks: number;
-	/** The owner included. */
 	players: number;
 	playGroups: number;
 	/** The earliest and latest date on a campaign (ms since epoch); null when none has one. */

@@ -45,6 +45,14 @@ While this is checked, nothing in this archive contributes to anyone's profile â
 profile statistics and from any compiled profile you deploy or export. Use it for a campaign you're
 still setting up, or one you don't want counted yet.
 
+## Ending only
+
+For a campaign you remember only the ending of. Tick **Ending only** and the **Logs** and **Extra** tabs give way to an **Ending** tab. Pick how the campaign ended there: a best ending, a win, a special ending or a loss, or **Not finished**.
+
+The ending counts toward clears, endings and wins like a full campaign log. Widgets that read the rest of the log have nothing from this campaign.
+
+Turning it on removes what the **Logs** and **Extra** tabs held, after asking. The chaos bag stays. Turning it off keeps the ending as a log entry, so you can fill in the rest of the log from there.
+
 ## Display in profile
 
 **Display in Profile** decides whether this campaign is listed on your profile, in the calendar and the campaigns played.

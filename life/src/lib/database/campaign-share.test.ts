@@ -11,22 +11,22 @@ import {
 	addParticipant,
 	addPlayer,
 	createCampaign,
-	createEmptyDatabase,
 	createStandalone,
 	resolveParticipant,
 	updatePlayer
 } from './document';
 import { DatabaseError } from './errors';
+import { databaseWithPlayer } from './test-database';
 
 const CASS = 'CCC-2DE-FGH';
 
 /** A's database: owner Anna, player Bryn, a campaign with both and guest Cass, and a standalone. */
 function databaseA() {
-	const doc = createEmptyDatabase({ name: 'Anna' });
-	updatePlayer(doc, doc.owner.playerCode, { name: 'Anna' });
+	const doc = databaseWithPlayer({ name: 'Anna' });
+	updatePlayer(doc, doc.players[0].playerCode, { name: 'Anna' });
 	const b = addPlayer(doc, { name: 'Bryn', iconCardCode: '02002' });
 	const c = createCampaign(doc, { campaignCode: 'the_dunwich_legacy', title: 'Our Game' });
-	addParticipant(doc, c.id, { playerCode: doc.owner.playerCode, name: '' });
+	addParticipant(doc, c.id, { playerCode: doc.players[0].playerCode, name: '' });
 	addParticipant(doc, c.id, { playerCode: b.playerCode, name: '' });
 	addParticipant(doc, c.id, { playerCode: CASS, name: 'Cass', iconCardCode: '05005' });
 	addDeck(doc, c.id, { ownerCode: b.playerCode, investigator: '01001', versions: [] });
@@ -42,7 +42,7 @@ function databaseA() {
 		doc,
 		campaignId: c.id,
 		standaloneId: s.id,
-		aCode: doc.owner.playerCode,
+		aCode: doc.players[0].playerCode,
 		bCode: b.playerCode
 	};
 }
@@ -82,7 +82,7 @@ describe('importing', () => {
 	it('a stranger keeping everyone gets them all as guests', () => {
 		const a = databaseA();
 		const [rec] = read(serializeCampaignShare(a.doc, [a.campaignId])!);
-		const docD = createEmptyDatabase({ name: 'Dana' });
+		const docD = databaseWithPlayer({ name: 'Dana' });
 		expect(insertSharedRecords(docD, [remapRecord(docD, rec, {})])).toEqual({
 			campaigns: 1,
 			standalones: 0
@@ -94,8 +94,8 @@ describe('importing', () => {
 	it('a player with the same playerCode is matched and shown as they are here', () => {
 		const a = databaseA();
 		const [rec] = read(serializeCampaignShare(a.doc, [a.campaignId])!);
-		const docC = createEmptyDatabase({ name: 'Cassidy', iconCardCode: '06006' });
-		docC.owner.playerCode = CASS;
+		const docC = databaseWithPlayer({ name: 'Cassidy', iconCardCode: '06006' });
+		docC.players[0].playerCode = CASS;
 		insertSharedRecords(docC, [remapRecord(docC, rec, {})]);
 		const c = docC.campaigns[0].participants.find((p) => p.playerCode === CASS)!;
 		expect(resolveParticipant(docC, c)).toMatchObject({
@@ -108,8 +108,8 @@ describe('importing', () => {
 	it('sends players and their decks where the mapping says, merging those sent to one', () => {
 		const a = databaseA();
 		const [rec] = read(serializeCampaignShare(a.doc, [a.campaignId])!);
-		const docD = createEmptyDatabase({ name: 'Dana' });
-		const dana = docD.owner.playerCode;
+		const docD = databaseWithPlayer({ name: 'Dana' });
+		const dana = docD.players[0].playerCode;
 		const out = remapRecord(docD, rec, { [a.bCode]: dana, [CASS]: dana });
 		expect(out.participants.map((p) => [p.playerCode, p.name])).toEqual([
 			[a.aCode, 'Anna'],
@@ -121,7 +121,7 @@ describe('importing', () => {
 	it('a player sent to an earlier guest here takes how that guest shows', () => {
 		const a = databaseA();
 		const [camp, solo] = read(serializeCampaignShare(a.doc, [a.campaignId, a.standaloneId])!);
-		const docD = createEmptyDatabase({ name: 'Dana' });
+		const docD = databaseWithPlayer({ name: 'Dana' });
 		insertSharedRecords(docD, [remapRecord(docD, solo, {})]);
 		const out = remapRecord(docD, camp, { [a.bCode]: CASS });
 		expect(out.participants.find((p) => p.playerCode === CASS)).toMatchObject({ name: 'Cass' });

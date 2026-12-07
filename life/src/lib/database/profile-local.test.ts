@@ -10,8 +10,8 @@ import {
 	addParticipant,
 	addPlayer,
 	createCampaign,
-	createEmptyDatabase,
 	createPlayGroup,
+	createStandalone,
 	parseDatabaseDocument,
 	setRecordLogs,
 	updateFreeDeck,
@@ -21,6 +21,7 @@ import { makeCompiledProfileFile } from './compiled-profile';
 import { ACCOUNT_SUBJECT } from './profile-cache';
 import { buildSubjectPayload, segmentSignatures } from './profile-local';
 import type { ProfilePayload } from '$lib/profile/profile-types';
+import { databaseWithPlayer } from './test-database';
 
 /** One AhdbDeck version JSON with the given in-play slots. */
 function version(slots: Record<string, number>) {
@@ -28,26 +29,29 @@ function version(slots: Record<string, number>) {
 }
 
 /**
- * Owner Anna (A) + sub-player Bob (B). Campaign C1: only A, with A's deck
+ * Players Anna (A) and Bob (B). Campaign C1: only A, with A's deck
  * (card 01021). Campaign C2: A + B, with B's deck (card 01088).
  */
 function build() {
-	const doc = createEmptyDatabase({ name: 'Anna' });
+	const doc = databaseWithPlayer({ name: 'Anna' });
+	const anna = doc.players[0];
 	const bob = addPlayer(doc, { name: 'Bob' });
 	const c1 = createCampaign(doc, { campaignCode: 'notz', title: 'C1' });
+	addParticipant(doc, c1.id, anna);
 	addDeck(doc, c1.id, {
-		ownerCode: doc.owner.playerCode,
+		ownerCode: doc.players[0].playerCode,
 		investigator: '01001',
 		versions: version({ '01021': 2 })
 	});
 	const c2 = createCampaign(doc, { campaignCode: 'notz', title: 'C2' });
+	addParticipant(doc, c2.id, anna);
 	addParticipant(doc, c2.id, { playerCode: bob.playerCode, name: 'Bob', iconCardCode: '01001' });
 	addDeck(doc, c2.id, {
 		ownerCode: bob.playerCode,
 		investigator: '01002',
 		versions: version({ '01088': 1 })
 	});
-	return { doc, aCode: doc.owner.playerCode, bCode: bob.playerCode, c1, c2 };
+	return { doc, aCode: doc.players[0].playerCode, bCode: bob.playerCode, c1, c2 };
 }
 
 describe('subject-scoped payloads', () => {
@@ -95,7 +99,11 @@ describe('baked subject identity (renders the header without the live doc)', () 
 		const group = createPlayGroup(doc, { name: 'Crew', memberCodes: [aCode, bCode] });
 
 		const account = buildSubjectPayload(doc, ACCOUNT_SUBJECT).subject;
-		expect(account).toMatchObject({ kind: 'account', playerCode: ACCOUNT_SUBJECT, name: 'Anna' });
+		expect(account).toMatchObject({
+			kind: 'account',
+			playerCode: ACCOUNT_SUBJECT,
+			name: 'Everyone'
+		});
 
 		const player = buildSubjectPayload(doc, bCode).subject;
 		expect(player).toMatchObject({ kind: 'player', playerCode: bCode, name: 'Bob' });
@@ -190,16 +198,16 @@ describe('customizable upgrades follow the play dates', () => {
 	];
 
 	it('a date edit reorders the most recent investigators without touching the cards signature', () => {
-		const doc = createEmptyDatabase({ name: 'Anna' });
+		const doc = databaseWithPlayer({ name: 'Anna' });
 		const c1 = createCampaign(doc, { campaignCode: 'notz', title: 'C1' });
 		addDeck(doc, c1.id, {
-			ownerCode: doc.owner.playerCode,
+			ownerCode: doc.players[0].playerCode,
 			investigator: '01001',
 			versions: armored()
 		});
 		const c2 = createCampaign(doc, { campaignCode: 'notz', title: 'C2' });
 		addDeck(doc, c2.id, {
-			ownerCode: doc.owner.playerCode,
+			ownerCode: doc.players[0].playerCode,
 			investigator: '01002',
 			versions: armored()
 		});
@@ -219,11 +227,11 @@ describe('customizable upgrades follow the play dates', () => {
 
 describe('whose deck it is', () => {
 	it('names the member in a group profile only', () => {
-		const doc = createEmptyDatabase({ name: 'Anna' });
+		const doc = databaseWithPlayer({ name: 'Anna' });
 		const bea = addPlayer(doc, { name: 'Bea' });
 		const group = createPlayGroup(doc, {
 			name: 'Pair',
-			memberCodes: [doc.owner.playerCode, bea.playerCode]
+			memberCodes: [doc.players[0].playerCode, bea.playerCode]
 		});
 		const c = createCampaign(doc, { campaignCode: 'notz', title: 'C1' });
 		addDeck(doc, c.id, { ownerCode: bea.playerCode, investigator: '01001', versions: [] });
@@ -240,7 +248,7 @@ describe('whose deck it is', () => {
 describe('stripping names and dates', () => {
 	/** A listed campaign and a free deck whose names appear nowhere else, under these settings. */
 	const profile = (settings: Partial<ProfileSettings>) => {
-		const doc = createEmptyDatabase({ name: 'Anna' });
+		const doc = databaseWithPlayer({ name: 'Anna' });
 		const named = (name: string) => [
 			{
 				sequenceIndex: 0,
@@ -249,13 +257,13 @@ describe('stripping names and dates', () => {
 		];
 		const c = createCampaign(doc, { campaignCode: 'notz', title: 'Zebra Campaign' });
 		addDeck(doc, c.id, {
-			ownerCode: doc.owner.playerCode,
+			ownerCode: doc.players[0].playerCode,
 			investigator: '01001',
 			versions: named('Zebra Deck')
 		});
 		updateRecordGeneral(doc, c.id, { finishDate: 1_000 });
 		doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, ...settings });
-		const payload = buildSubjectPayload(doc, doc.owner.playerCode);
+		const payload = buildSubjectPayload(doc, doc.players[0].playerCode);
 		const file = makeCompiledProfileFile(payload.subject, payload, '');
 		return { screen: JSON.stringify(payload), file: JSON.stringify(file) };
 	};
@@ -431,12 +439,12 @@ describe('free decks (recorded without a campaign)', () => {
 	});
 
 	it('an investigator played without a deck adds a play and no card figure', () => {
-		const doc = createEmptyDatabase({ name: 'Anna' });
-		addFreeDecks(doc, doc.owner.playerCode, [
+		const doc = databaseWithPlayer({ name: 'Anna' });
+		addFreeDecks(doc, doc.players[0].playerCode, [
 			{ investigator: '01001', versions: [] },
 			{ investigator: '01001', versions: [] }
 		]);
-		const p = buildSubjectPayload(doc, doc.owner.playerCode);
+		const p = buildSubjectPayload(doc, doc.players[0].playerCode);
 		expect(p.investigatorCareers.find((c) => c.code === '01001')?.decks).toBe(2);
 		expect(p.cardUsage).toEqual({});
 		expect(p.summary.investigatorsPlayed).toBe(1);
@@ -453,5 +461,62 @@ describe('free decks (recorded without a campaign)', () => {
 		expect(s1.cards).not.toBe(s0.cards);
 		expect(s1.meta).toBe(s0.meta);
 		expect(s1.logs).toBe(s0.logs);
+	});
+});
+
+describe('untracked standalones', () => {
+	it('leave out the standalones and their rewards, but not their decks', () => {
+		const { doc, aCode } = build();
+		const sa = createStandalone(doc, {
+			source: 'pack',
+			campaignCode: 'side',
+			scenario: 'curse_of_the_rougarou',
+			title: 'Rougarou'
+		});
+		addParticipant(doc, sa.id, doc.players[0]);
+		addDeck(doc, sa.id, {
+			ownerCode: aCode,
+			investigator: '01001',
+			versions: version({ '01039': 1 })
+		});
+		const tracked = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		expect(tracked.standalones.map((s) => s.scenario)).toEqual(['curse_of_the_rougarou']);
+		expect(tracked.rewards.some((r) => r.catalogue === 'side')).toBe(true);
+
+		doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, trackStandalones: false });
+		const untracked = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		expect(untracked.standalones).toEqual([]);
+		expect(untracked.standaloneUsage).toEqual([]);
+		expect(untracked.rewards.some((r) => r.catalogue === 'side')).toBe(false);
+		expect(untracked.cardUsage['01039']).toBe(1);
+	});
+});
+
+describe("a campaign's scenarios played in Standalone Mode", () => {
+	it('count only when asked, as few play that way', () => {
+		const { doc } = build();
+		const sa = createStandalone(doc, {
+			source: 'campaign',
+			campaignCode: 'notz',
+			scenario: 'the_gathering',
+			title: 'Gathering'
+		});
+		addParticipant(doc, sa.id, doc.players[0]);
+		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).standalones).toEqual([]);
+
+		doc.profileSettings = JSON.stringify({
+			...DEFAULT_PROFILE_SETTINGS,
+			trackCampaignStandalones: true
+		});
+		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).standalones.map((s) => s.scenario)).toEqual([
+			'the_gathering'
+		]);
+
+		doc.profileSettings = JSON.stringify({
+			...DEFAULT_PROFILE_SETTINGS,
+			trackStandalones: false,
+			trackCampaignStandalones: true
+		});
+		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).standalones).toEqual([]);
 	});
 });

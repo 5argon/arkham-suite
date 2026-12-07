@@ -9,10 +9,10 @@ import type { HostedService } from '$lib/viewer/hosted-source';
 import { DatabaseError } from './errors';
 import type { ProfileCache } from './profile-cache';
 import { campaignName } from './record-names';
-import { generatePlayerCode, generateUniquePlayerCode, normalizePlayerCode } from './player-code';
+import { generateUniquePlayerCode, normalizePlayerCode } from './player-code';
 
 /** Bumped only on a breaking change to this document's shape. */
-export const DATABASE_FORMAT_VERSION = 2;
+export const DATABASE_FORMAT_VERSION = 3;
 
 /** Portrait card for a person created without one. */
 const DEFAULT_ICON = '01001';
@@ -52,14 +52,14 @@ export function distinctHands(decks: DeckRecord[]): number {
 
 // ─── Entities ────────────────────────────────────────────────────────────────
 
-/** The owner or a sub-player. `playerCode` (`XXX-XXX-XXX`) is the cross-file join key. */
+/** A player of the database. `playerCode` (`XXX-XXX-XXX`) is the cross-file join key. */
 export interface LocalPlayer {
 	playerCode: string;
 	name: string;
 	/** Card code used as the portrait. */
 	iconCardCode: string;
-	/** A sub-player marked as frequent: listed before the others everywhere, and the only ones
-	 *  shown in Other Players until the rest are asked for. Never set on the owner. */
+	/** Marked as frequent: listed before the others everywhere, and the only ones shown in the
+	 *  players list until the rest are asked for. */
 	starred?: true;
 	/** The players and play groups whose profiles go along in this one's; read it through
 	 *  `subProfileCodes`. A play group has none. */
@@ -161,6 +161,9 @@ export interface CampaignRecord {
 	playerCount: PlayerCount;
 	/** One person piloted several decks; only meaningful when the resolved count is 1. */
 	multiHanded?: boolean;
+	/** Remembered only by how it ended: the editor offers its ending in place of the log and the
+	 *  Extra tab. Campaigns only. */
+	endingOnly?: true;
 	draft: boolean;
 	displayInProfile: DisplayInProfile;
 	/** ms since epoch. */
@@ -169,7 +172,6 @@ export interface CampaignRecord {
 	finishDate: number | null;
 	createdAt: number;
 	updatedAt: number;
-	/** Includes the owner. */
 	participants: CampaignParticipant[];
 	decks: DeckRecord[];
 	logs: CampaignLogEntry[];
@@ -192,7 +194,6 @@ export interface DatabaseDocument {
 	formatVersion: number;
 	createdAt: number;
 	updatedAt: number;
-	owner: LocalPlayer;
 	players: LocalPlayer[];
 	playGroups: LocalPlayGroup[];
 	campaigns: CampaignRecord[];
@@ -255,20 +256,13 @@ export function defaultCampaignTitle(campaignCode: string): string {
 	return campaignCode ? campaignName(campaignCode) : m.archive_campaign_unspecified_title();
 }
 
-/** A new database. The owner keeps a `playerCode` they had elsewhere, or gets a new one. */
-export function createEmptyDatabase(owner: {
-	name: string;
-	iconCardCode?: string;
-	playerCode?: string;
-}): DatabaseDocument {
+/** A new database, with nobody in it yet. */
+export function createEmptyDatabase(): DatabaseDocument {
 	const ts = now();
-	const playerCode =
-		(owner.playerCode && normalizePlayerCode(owner.playerCode)) || generatePlayerCode();
 	return {
 		formatVersion: DATABASE_FORMAT_VERSION,
 		createdAt: ts,
 		updatedAt: ts,
-		owner: snapshot({ ...owner, playerCode }),
 		players: [],
 		playGroups: [],
 		campaigns: [],
@@ -280,19 +274,14 @@ export function createEmptyDatabase(owner: {
 
 // ─── Roster ──────────────────────────────────────────────────────────────────
 
-/** Owner first, then {@link otherPlayers}. Every list of players follows this order. */
+/** The players, starred first, each part in roster order. Every list of players follows this
+ *  order. */
 export function allPlayers(doc: DatabaseDocument): LocalPlayer[] {
-	return [doc.owner, ...otherPlayers(doc)];
-}
-
-/** Sub-players, starred first, each part in roster order. */
-export function otherPlayers(doc: DatabaseDocument): LocalPlayer[] {
 	return [...doc.players.filter((p) => p.starred), ...doc.players.filter((p) => !p.starred)];
 }
 
-/** 0 the owner, 1 a starred sub-player, 2 another sub-player, 3 anyone off the roster. */
+/** 1 a starred player, 2 another player, 3 anyone off the roster. */
 export function rosterTier(doc: DatabaseDocument, playerCode: string): number {
-	if (playerCode === doc.owner.playerCode) return 0;
 	const player = doc.players.find((p) => p.playerCode === playerCode);
 	if (!player) return 3;
 	return player.starred ? 1 : 2;
@@ -403,7 +392,7 @@ export function addPlayer(
 	return player;
 }
 
-/** Edit a roster member (owner included) and write through to their snapshots. */
+/** Edit a player and write through to their snapshots. */
 export function updatePlayer(
 	doc: DatabaseDocument,
 	playerCode: string,
@@ -419,7 +408,7 @@ export function updatePlayer(
 	doc.updatedAt = ts;
 }
 
-/** Star or unstar a sub-player as frequent. The owner always comes first and is never starred. */
+/** Star or unstar a player as frequent. */
 export function setPlayerStarred(
 	doc: DatabaseDocument,
 	playerCode: string,
@@ -433,12 +422,11 @@ export function setPlayerStarred(
 }
 
 /**
- * Remove a sub-player. Their snapshots are refreshed first so they freeze as a guest with current
- * values; their campaign decks keep the owner player code. Their free decks go with them, since no page
- * could reach them any more. The owner cannot be removed.
+ * Remove a player. Their snapshots are refreshed first so they freeze as a guest with current values;
+ * their campaign decks keep the player code. Their free decks go with them, since no page could
+ * reach them any more.
  */
 export function removePlayer(doc: DatabaseDocument, playerCode: string): void {
-	if (playerCode === doc.owner.playerCode) return;
 	const member = findPlayer(doc, playerCode);
 	if (!member) return;
 	const ts = now();
@@ -549,7 +537,7 @@ export function checkPlayerCode(
 }
 
 /**
- * Give a player (the owner included) or a guest another player code. Every record, deck, play group
+ * Give a player or a guest another player code. Every record, deck, play group
  * and sub-profile follows. Changes nothing and returns false when the code is not valid, someone
  * else here holds it, or `from` is no player or guest.
  */
@@ -719,7 +707,7 @@ function editRecord<T>(
 	return result;
 }
 
-/** A record played by the owner. Players usually archive at the end, so it finishes today. */
+/** A record nobody is in yet. Players usually archive at the end, so it finishes today. */
 function newRecord(
 	doc: DatabaseDocument,
 	input: { campaignCode: string; title: string; difficulty?: Difficulty }
@@ -737,7 +725,7 @@ function newRecord(
 		finishDate: ts,
 		createdAt: ts,
 		updatedAt: ts,
-		participants: [snapshot(doc.owner)],
+		participants: [],
 		decks: [],
 		logs: [],
 		manualAchievements: []
@@ -845,6 +833,15 @@ export function setRecordLogs(
 ): void {
 	editRecord(doc, id, (c) => {
 		c.logs = cloneEntries(entries);
+	});
+}
+
+/** Turn Ending only on or off. The editor empties the log and the Extra answers before turning it
+ *  on, and keeps the picked ending as a log entry when it is turned off. */
+export function setRecordEndingOnly(doc: DatabaseDocument, id: string, on: boolean): void {
+	editRecord(doc, id, (c) => {
+		if (on) c.endingOnly = true;
+		else delete c.endingOnly;
 	});
 }
 
@@ -1154,8 +1151,6 @@ function isDatabaseDocument(value: unknown): value is DatabaseDocument {
 	const v = value as Record<string, unknown>;
 	return (
 		typeof v.formatVersion === 'number' &&
-		typeof v.owner === 'object' &&
-		v.owner !== null &&
 		['players', 'playGroups', 'campaigns', 'standalones', 'freeDecks', 'bookmarks'].every((list) =>
 			Array.isArray(v[list])
 		)

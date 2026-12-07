@@ -1,7 +1,7 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"front_overview_open": "Open in this browser",
-	"front_overview_unnamed": "{name}'s database",
+	"front_overview_unnamed": "Unsaved database",
 	"front_overview_size": "File size",
 	"front_overview_last_saved": "Last saved",
 	"front_overview_saved_at": "{time} ({ago})",

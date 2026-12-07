@@ -2,13 +2,14 @@ import { describe, expect, it } from 'vitest';
 
 import * as ops from './document';
 import { databaseOverview } from './overview';
+import { databaseWithPlayer } from './test-database';
 
 const investigator = '01001';
 const versions = [{ sequenceIndex: 0, ahdbJson: '{}' }];
 
 describe('databaseOverview', () => {
 	it('counts a new database', () => {
-		const doc = ops.createEmptyDatabase({ name: 'Owner' });
+		const doc = databaseWithPlayer({ name: 'Owner' });
 		expect(databaseOverview(doc)).toEqual({
 			campaigns: 0,
 			standalones: 0,
@@ -20,11 +21,11 @@ describe('databaseOverview', () => {
 	});
 
 	it('counts decks with a decklist, people and the span of campaign dates', () => {
-		const doc = ops.createEmptyDatabase({ name: 'Owner' });
+		const doc = databaseWithPlayer({ name: 'Owner' });
 		const player = ops.addPlayer(doc, { name: 'Player' });
 		ops.createPlayGroup(doc, {
 			name: 'Group',
-			memberCodes: [doc.owner.playerCode, player.playerCode]
+			memberCodes: [doc.players[0].playerCode, player.playerCode]
 		});
 
 		const a = ops.createCampaign(doc, { campaignCode: 'notz', title: 'A' });

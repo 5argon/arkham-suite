@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 
 import {
 	addPlayer,
-	createEmptyDatabase,
 	type CampaignRecord,
 	type PastGuest
 } from '$lib/database/document';
@@ -14,6 +13,7 @@ import {
 	pickForOne,
 	recordMapping
 } from './share-import';
+import { databaseWithPlayer } from '$lib/database/test-database';
 
 const rec = (participants: [string, string][], owners: string[]): CampaignRecord =>
 	({
@@ -45,7 +45,7 @@ describe('people in the file', () => {
 });
 
 describe('who they become', () => {
-	const doc = createEmptyDatabase({ name: 'Dana' });
+	const doc = databaseWithPlayer({ name: 'Dana' });
 	const eve = addPlayer(doc, { name: 'Eve' });
 	const guests = [{ playerCode: 'GGG-GGG-GGG', name: 'Gil', iconCardCode: '01002' }] as PastGuest[];
 	const from = { playerCode: 'XXX-XXX-XXX', name: 'Xan', iconCardCode: '01003' };

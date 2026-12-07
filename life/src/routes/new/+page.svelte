@@ -1,73 +1,108 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import {
+		Button,
 		Checkbox,
+		FaIconType,
 		HelpParagraph,
 		MarginFull,
 		PageLead,
+		RadioButtons,
 		TextParagraph
 	} from '@5argon/arkham-life-ui';
-	import type { Card } from '@5argon/arkham-kohaku';
 	import * as m from '$lib/paraglide/messages.js';
 	import { playerCardsOnly } from '$lib/features';
 	import { ALL_TIERS, type DifficultyTier } from '$lib/campaign/profile/profile-settings';
+	import {
+		DEFAULT_NEW_DATABASE_ANSWERS,
+		chapterQuestions,
+		newDatabaseSettings,
+		newDatabaseSteps,
+		type NewDatabaseAnswers,
+		type NewDatabaseStep,
+		type OwnedChapters,
+		type ProfileShows
+	} from '$lib/campaign/profile/new-database-settings';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
-	import PlayerCodeField from '$lib/components/PlayerCodeField.svelte';
-	import PlayerIdentityForm from '$lib/components/PlayerIdentityForm.svelte';
 	import OpenDatabaseFile from '$lib/components/database/OpenDatabaseFile.svelte';
 	import SectionCard from '$lib/components/SectionCard.svelte';
-	import { randomPlayerCard } from '$lib/card-data';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import { checkPlayerCode } from '$lib/database/document';
 
-	let name = $state('');
-	let selectedCard = $state<Card | null>(randomPlayerCard());
-	/** A player code kept from another database; blank makes a new one. Only its shape is checked:
-	 *  the open database, if any, is the one being replaced. */
-	let playerCode = $state('');
-	const codeCheck = $derived(playerCode.trim() ? checkPlayerCode(null, playerCode) : null);
 	let busy = $state(false);
-	// Seeds ProfileSettings.trackedTiers: only plays on these difficulties count toward stats.
-	let trackedTiers = $state<Set<DifficultyTier>>(new Set<DifficultyTier>(['standard', 'hard']));
+
+	/** The answers that start the new database's Compile Settings. */
+	let answers = $state<NewDatabaseAnswers>(structuredClone(DEFAULT_NEW_DATABASE_ANSWERS));
+	const steps = $derived(newDatabaseSteps(answers, playerCardsOnly));
+	/** An answer only drops steps after its own, so the current one is always among them. */
+	let step = $state<NewDatabaseStep>(
+		newDatabaseSteps(DEFAULT_NEW_DATABASE_ANSWERS, playerCardsOnly)[0]
+	);
+	const index = $derived(steps.indexOf(step));
+	const last = $derived(index === steps.length - 1);
+
+	const STEP_TITLES: Record<NewDatabaseStep, () => string> = {
+		shows: m.database_new_step_shows,
+		privacy: m.database_new_step_privacy,
+		products: m.database_new_step_products,
+		chapterOne: () => m.database_new_step_chapter({ chapter: 1 }),
+		chapterTwo: () => m.database_new_step_chapter({ chapter: 2 }),
+		standalones: m.database_new_step_standalones,
+		difficulty: m.database_new_step_difficulty
+	};
+
+	const SHOWS: { value: ProfileShows; label: string }[] = [
+		{ value: 'cards', label: m.database_new_shows_cards() },
+		{ value: 'campaigns', label: m.database_new_shows_campaigns() },
+		{ value: 'both', label: m.database_new_shows_both() }
+	];
+	const OWNED: { value: OwnedChapters; label: string }[] = [
+		{ value: 'one', label: m.database_new_products_one() },
+		{ value: 'two', label: m.database_new_products_two() },
+		{ value: 'both', label: m.database_new_products_both() }
+	];
+	const TRACK = [
+		{ value: true, label: m.database_new_track() },
+		{ value: false, label: m.database_new_ignore() }
+	];
+	const RETURN_TO = [
+		{ value: false, label: m.database_new_return_to_apart() },
+		{ value: true, label: m.database_new_return_to_combine() }
+	];
+	/** The answer is whether the cards are left out. */
+	const OTHER_CARDS = [
+		{ value: false, label: m.database_new_count_them() },
+		{ value: true, label: m.database_new_leave_out() }
+	];
+
 	function toggleTier(t: DifficultyTier) {
-		const next = new Set(trackedTiers);
-		if (next.has(t)) next.delete(t);
-		else next.add(t);
-		trackedTiers = next;
+		answers.tiers = answers.tiers.includes(t)
+			? answers.tiers.filter((x) => x !== t)
+			: ALL_TIERS.filter((x) => x === t || answers.tiers.includes(x));
 	}
 
-	const canCreate = $derived(
-		!busy && selectedCard !== null && trackedTiers.size > 0 && (codeCheck === null || codeCheck.ok)
-	);
+	const canCreate = $derived(!busy && (!steps.includes('difficulty') || answers.tiers.length > 0));
 
-	/** The new owner, while replacing an open database waits for a yes. */
-	let pending = $state<{ name: string; card: Card | null } | null>(null);
+	/** Replacing an open database waits for a yes. */
+	let pending = $state(false);
 
-	function handleCreate(fields: { name: string; card: Card | null }) {
+	function handleCreate() {
 		if (!canCreate) return;
-		if (databaseStore.hasDatabase) pending = fields;
-		else void create(fields);
+		if (databaseStore.hasDatabase) pending = true;
+		else void create();
 	}
 
 	function confirmPending() {
-		const fields = pending;
-		pending = null;
-		if (fields) void create(fields);
+		pending = false;
+		void create();
 	}
 
-	async function create(fields: { name: string; card: Card | null }) {
+	/** A new database has nobody in it: the players come next. */
+	async function create() {
 		busy = true;
-		await databaseStore.createNew(
-			{
-				name: fields.name,
-				iconCardCode: fields.card?.code,
-				playerCode: codeCheck?.ok ? codeCheck.playerCode : undefined
-			},
-			{ trackedTiers: ALL_TIERS.filter((t) => trackedTiers.has(t)) }
-		);
-		goto('/');
+		await databaseStore.createNew(newDatabaseSettings(answers, playerCardsOnly));
+		goto('/players');
 	}
 </script>
 
@@ -75,50 +110,185 @@
 	<title>{m.common_page_title({ title: m.database_new_title() })}</title>
 </svelte:head>
 
+{#snippet chapter(n: 1 | 2)}
+	{@const q = chapterQuestions(answers, n, playerCardsOnly)}
+	{@const other = n === 1 ? 2 : 1}
+	{#if q.campaigns}
+		{#if n === 1}
+			<RadioButtons
+				vertical
+				label={m.database_new_chapter_campaigns({ chapter: n })}
+				choices={TRACK}
+				bind:selectedValue={answers.trackChapterOne}
+			/>
+		{:else}
+			<RadioButtons
+				vertical
+				label={m.database_new_chapter_campaigns({ chapter: n })}
+				choices={TRACK}
+				bind:selectedValue={answers.trackChapterTwo}
+			/>
+		{/if}
+	{/if}
+	{#if q.returnTo}
+		<div>
+			<RadioButtons
+				vertical
+				label={m.database_new_return_to()}
+				choices={RETURN_TO}
+				bind:selectedValue={answers.combineReturnTo}
+			/>
+			<p class="text-primary-500 dark:text-primary-400 mt-1 text-xs">
+				{m.database_new_return_to_help()}
+			</p>
+		</div>
+	{/if}
+	{#if q.otherChapterCards}
+		{#if n === 1}
+			<RadioButtons
+				vertical
+				label={m.database_new_other_cards({ other, chapter: n })}
+				choices={OTHER_CARDS}
+				bind:selectedValue={answers.chapterOneCardsOnly}
+			/>
+		{:else}
+			<RadioButtons
+				vertical
+				label={m.database_new_other_cards({ other, chapter: n })}
+				choices={OTHER_CARDS}
+				bind:selectedValue={answers.chapterTwoCardsOnly}
+			/>
+		{/if}
+	{/if}
+{/snippet}
+
 {#snippet forms()}
 	<SectionCard title={m.database_new_create_title()}>
-		<PlayerIdentityForm
-			bind:name
-			bind:card={selectedCard}
-			nameLabel={m.database_new_your_name()}
-			namePlaceholder={m.database_new_your_name_placeholder()}
-			previewFallback={m.database_new_your_name()}
-			submitLabel={m.database_new_create_button()}
-			canSubmit={canCreate}
-			onSubmit={handleCreate}
-		>
-			<div>
-				<PlayerCodeField
-					label={m.database_new_code()}
-					bind:value={playerCode}
-					placeholder={m.players_code_blank_new()}
-					check={codeCheck}
-				/>
-				<p class="text-primary-500 dark:text-primary-400 mt-1 text-xs">
-					{m.database_new_code_help()}
-				</p>
-			</div>
-			<!-- Difficulties only filter campaigns; a player-cards-only build keeps the default. -->
-			{#if !playerCardsOnly}
-				<div>
-					<p class="text-primary-900 dark:text-primary-100 mb-1 text-sm font-semibold">
-						{m.database_new_tiers_title()}
-					</p>
-					<p class="text-primary-500 dark:text-primary-400 mb-2 text-xs">
-						{m.database_new_tiers_help()}
-					</p>
-					<div class="flex flex-wrap gap-4">
-						{#each ALL_TIERS as t (t)}
+		<div class="flex flex-col gap-4">
+			<TextParagraph>{m.database_new_questions_intro()}</TextParagraph>
+
+			<!-- The steps so far, each one a way back to it. -->
+			<ol class="flex flex-wrap gap-2 text-sm">
+				{#each steps as s, i (s)}
+					<li>
+						<Button
+							label={m.database_new_step({ n: i + 1, title: STEP_TITLES[s]() })}
+							highlighted={s === step}
+							disabled={i > index || busy}
+							onClick={() => (step = s)}
+						/>
+					</li>
+				{/each}
+			</ol>
+
+			<div class="flex flex-col gap-4">
+				{#if step === 'shows'}
+					<RadioButtons
+						vertical
+						label={m.database_new_shows_question()}
+						choices={SHOWS}
+						bind:selectedValue={answers.shows}
+					/>
+					<HelpParagraph>{m.database_new_shows_help()}</HelpParagraph>
+				{:else if step === 'privacy'}
+					<div>
+						<p class="text-primary-900 dark:text-primary-100 mb-2 text-sm font-semibold">
+							{m.database_new_privacy_question()}
+						</p>
+						<div class="flex flex-col items-start gap-2">
+							{#if !playerCardsOnly}
+								<Checkbox
+									label={m.database_new_privacy_campaign_names()}
+									bind:checked={answers.campaignNames}
+								/>
+							{/if}
 							<Checkbox
-								label={difficultyLabel(t)}
-								checked={trackedTiers.has(t)}
-								onChange={() => toggleTier(t)}
+								label={m.database_new_privacy_deck_names()}
+								bind:checked={answers.deckNames}
 							/>
-						{/each}
+							<Checkbox label={m.database_new_privacy_dates()} bind:checked={answers.dates} />
+						</div>
 					</div>
-				</div>
-			{/if}
-		</PlayerIdentityForm>
+					<HelpParagraph>{m.database_new_privacy_help()}</HelpParagraph>
+				{:else if step === 'products'}
+					<RadioButtons
+						vertical
+						label={m.database_new_products_question()}
+						choices={OWNED}
+						bind:selectedValue={answers.owned}
+					/>
+					<HelpParagraph>{m.database_new_products_help()}</HelpParagraph>
+				{:else if step === 'chapterOne'}
+					{@render chapter(1)}
+				{:else if step === 'chapterTwo'}
+					{@render chapter(2)}
+				{:else if step === 'standalones'}
+					<RadioButtons
+						vertical
+						label={m.database_new_standalones_question()}
+						choices={TRACK}
+						bind:selectedValue={answers.trackStandalones}
+					/>
+					<HelpParagraph>{m.database_new_standalones_help()}</HelpParagraph>
+					{#if answers.trackStandalones}
+						<RadioButtons
+							vertical
+							label={m.database_new_campaign_standalones_question()}
+							choices={TRACK}
+							bind:selectedValue={answers.trackCampaignStandalones}
+						/>
+						<HelpParagraph>{m.database_new_campaign_standalones_help()}</HelpParagraph>
+					{/if}
+				{:else if step === 'difficulty'}
+					<div>
+						<p class="text-primary-900 dark:text-primary-100 mb-1 text-sm font-semibold">
+							{m.database_new_tiers_title()}
+						</p>
+						<p class="text-primary-500 dark:text-primary-400 mb-2 text-xs">
+							{m.database_new_tiers_help()}
+						</p>
+						<div class="flex flex-wrap gap-4">
+							{#each ALL_TIERS as t (t)}
+								<Checkbox
+									label={difficultyLabel(t)}
+									checked={answers.tiers.includes(t)}
+									onChange={() => toggleTier(t)}
+								/>
+							{/each}
+						</div>
+					</div>
+				{/if}
+			</div>
+
+			{#if last}<TextParagraph>{m.database_new_create_body()}</TextParagraph>{/if}
+
+			<div class="flex flex-wrap gap-2">
+				{#if index > 0}
+					<Button
+						label={m.database_new_back()}
+						icon={FaIconType.ArrowLeftBordered}
+						disabled={busy}
+						onClick={() => (step = steps[index - 1])}
+					/>
+				{/if}
+				{#if last}
+					<Button
+						label={m.database_new_create_button()}
+						icon={FaIconType.Add}
+						highlighted
+						disabled={!canCreate}
+						onClick={handleCreate}
+					/>
+				{:else}
+					<Button
+						label={m.database_new_next()}
+						icon={FaIconType.ArrowRightBordered}
+						highlighted
+						onClick={() => (step = steps[index + 1])}
+					/>
+				{/if}
+			</div>
+		</div>
 	</SectionCard>
 
 	<div class="mt-6">
@@ -148,12 +318,12 @@
 </MarginFull>
 
 <ConfirmModal
-	isOpen={pending !== null}
+	isOpen={pending}
 	title={m.database_replace_title()}
 	confirmLabel={m.database_new_create_button()}
 	danger
 	onConfirm={confirmPending}
-	onCancel={() => (pending = null)}
+	onCancel={() => (pending = false)}
 >
 	{m.database_new_create_replace_confirm()}
 </ConfirmModal>

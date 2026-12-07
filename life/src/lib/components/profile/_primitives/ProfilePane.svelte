@@ -38,7 +38,9 @@
 		const settings = ctx.payload?.settings;
 		if (!settings || shows(needs, settings)) return null;
 		if (needs === 'either') return m.framework_everything_hidden();
-		return settings.hidePlayerCards && needs !== 'campaigns'
+		if (needs === 'standalones' && !settings.hideCampaigns)
+			return m.framework_standalones_untracked();
+		return settings.hidePlayerCards && (needs === 'playerCards' || needs === 'both')
 			? m.framework_player_cards_hidden()
 			: m.framework_campaigns_hidden();
 	});

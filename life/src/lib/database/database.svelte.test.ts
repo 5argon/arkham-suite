@@ -2,10 +2,11 @@ import { describe, expect, it } from 'vitest';
 
 import { parseCompiledProfileFile } from './compiled-profile';
 import { DatabaseStore } from './database.svelte';
-import { DATABASE_FORMAT_VERSION, createEmptyDatabase, type DatabaseDocument } from './document';
+import { DATABASE_FORMAT_VERSION, type DatabaseDocument } from './document';
 import type { PersistenceAdapter } from './persistence';
 import { saveStatus } from './save-status.svelte';
 import { viewer } from '$lib/viewer/viewer.svelte';
+import { databaseWithPlayer } from './test-database';
 
 /** Hands back `stored` and records the last written document. */
 function fakeAdapter(stored: unknown): PersistenceAdapter & { saved: DatabaseDocument | null } {
@@ -35,7 +36,7 @@ async function cacheBuilt(store: DatabaseStore): Promise<void> {
 
 describe('DatabaseStore.init', () => {
 	it('loads and validates a current-format database, warming its cache', async () => {
-		const doc = createEmptyDatabase({ name: 'Owner', iconCardCode: '01001' });
+		const doc = databaseWithPlayer({ name: 'Owner', iconCardCode: '01001' });
 		const store = new DatabaseStore();
 		await store.init(fakeAdapter(JSON.parse(JSON.stringify(doc))));
 
@@ -56,7 +57,7 @@ describe('DatabaseStore.init', () => {
 
 	it('keeps an unreadable stored document and refuses to replace it until it is dealt with', async () => {
 		const stale = {
-			...createEmptyDatabase({ name: 'Owner' }),
+			...databaseWithPlayer({ name: 'Owner' }),
 			formatVersion: DATABASE_FORMAT_VERSION - 1
 		};
 		const adapter = fakeAdapter(JSON.parse(JSON.stringify(stale)));
@@ -67,13 +68,13 @@ describe('DatabaseStore.init', () => {
 		expect(store.doc).toBeNull();
 		expect(store.lastError).toMatch(/unsupported format/);
 		expect(store.hasUnreadableCopy).toBe(true);
-		await expect(store.createNew({ name: 'New' })).rejects.toThrow();
+		await expect(store.createNew()).rejects.toThrow();
 		expect(adapter.saved).toBeNull();
 
 		await store.discardUnreadable();
 		expect(store.status).toBe('empty');
-		await store.createNew({ name: 'New' });
-		expect(adapter.saved?.owner.name).toBe('New');
+		await store.createNew();
+		expect(adapter.saved?.players).toEqual([]);
 	});
 });
 
@@ -82,7 +83,7 @@ describe('change counting', () => {
 		saveStatus.clear();
 		const store = new DatabaseStore();
 		await store.init(fakeAdapter(null));
-		await store.createNew({ name: 'Owner' });
+		await store.createNew();
 		expect(saveStatus.changes).toBe(0);
 
 		const c = store.createCampaign({ campaignCode: 'x', title: 'T' })!;
@@ -100,8 +101,8 @@ describe('sub-profiles', () => {
 	it('go along in a compiled profile and are read back beside it', async () => {
 		const store = new DatabaseStore();
 		await store.init(fakeAdapter(null));
-		await store.createNew({ name: 'Owner' });
-		const owner = store.doc!.owner.playerCode;
+		await store.createNew();
+		const owner = store.addPlayer({ name: 'Owner' })!.playerCode;
 		const bob = store.addPlayer({ name: 'Bob' })!;
 		const crew = store.createPlayGroup({ name: 'Crew', memberCodes: [owner, bob.playerCode] })!;
 		store.setSubProfiles(owner, [crew.playerCode]);
@@ -127,8 +128,8 @@ describe('bookmarks', () => {
 		saveStatus.clear();
 		const store = new DatabaseStore();
 		await store.init(fakeAdapter(null));
-		await store.createNew({ name: 'Owner' });
-		const subject = store.profileSubjects(store.doc!.owner.playerCode)[0];
+		await store.createNew();
+		const subject = store.profileSubjects(store.addPlayer({ name: 'Owner' })!.playerCode)[0];
 		const source = { service: 'dr', id: 'a.b' } as const;
 		store.addBookmark(source, subject);
 		await store.persistNow();

@@ -329,5 +329,20 @@
 	"archive_import_changed_here": "Changed here",
 	"archive_import_change_here": "Change for this one",
 	"archive_import_change_done": "Done",
-	"archive_import_follow_overview": "Follow the players above"
+	"archive_import_follow_overview": "Follow the players above",
+	"archive_tab_ending": "Ending",
+	"archive_ending_only": "Ending only",
+	"archive_ending_only_confirm": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Turning on Ending only removes the {count} log entry or Extra answer recorded for this campaign.",
+				"countPlural=other": "Turning on Ending only removes the {count} log entries and Extra answers recorded for this campaign."
+			}
+		}
+	],
+	"archive_ending_only_confirm_action": "Remove and turn on",
+	"archive_ending_intro": "Pick how this campaign ended. It counts toward clears, endings and wins like a full campaign log.",
+	"archive_ending_not_finished": "Not finished"
 }

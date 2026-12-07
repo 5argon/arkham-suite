@@ -1,6 +1,6 @@
 <!--
 @component
-Sub-players, starred first. Once anyone is starred, only the starred show until the rest are asked
+The players, starred first. Once anyone is starred, only the starred show until the rest are asked
 for.
 -->
 <script lang="ts">
@@ -10,7 +10,7 @@ for.
 	import type { LocalPlayer } from '$lib/database/document';
 
 	interface Props {
-		/** Starred first, as `otherPlayers` gives them. */
+		/** Starred first, as `allPlayers` gives them. */
 		players: LocalPlayer[];
 		row: Snippet<[LocalPlayer]>;
 		/** Everyone shows, starred or not. */

@@ -286,7 +286,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'standaloneUsage',
 		'standalone-usage',
 		m.widget_standalone_usage,
-		'campaigns',
+		'standalones',
 		['home'],
 		'home',
 		{
@@ -305,7 +305,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'standaloneOverview',
 		'overview',
 		m.widget_standalone_overview,
-		'campaigns',
+		'standalones',
 		['standaloneDetail'],
 		'standaloneDetail'
 	),
@@ -313,7 +313,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'standaloneReward',
 		'campaign-reward',
 		m.widget_standalone_reward,
-		'campaigns',
+		'standalones',
 		['standaloneDetail'],
 		'standaloneDetail'
 	),
@@ -321,7 +321,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'standaloneEndings',
 		'endings',
 		m.widget_standalone_endings,
-		'campaigns',
+		'standalones',
 		['standaloneDetail'],
 		'standaloneDetail'
 	),
@@ -329,7 +329,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'standaloneCards',
 		'cards-earned',
 		m.widget_standalone_cards,
-		'campaigns',
+		'standalones',
 		['standaloneDetail'],
 		'standaloneDetail'
 	),
@@ -337,7 +337,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'challengeAdvanced',
 		'advanced-cards',
 		m.widget_challenge_advanced,
-		'campaigns',
+		'standalones',
 		['standaloneDetail'],
 		'standaloneDetail'
 	),
@@ -345,7 +345,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'challengeScore',
 		'score',
 		m.widget_challenge_score,
-		'campaigns',
+		'standalones',
 		['standaloneDetail'],
 		'standaloneDetail'
 	),
@@ -353,7 +353,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'standaloneSources',
 		'how-it-was-played',
 		m.widget_standalone_sources,
-		'campaigns',
+		'standalones',
 		['standaloneDetail'],
 		'standaloneDetail'
 	),
@@ -361,7 +361,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'standalonePlays',
 		'plays',
 		m.widget_standalone_plays,
-		'campaigns',
+		'standalones',
 		['standaloneDetail'],
 		'standaloneDetail'
 	),
@@ -369,7 +369,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'standaloneDeckXp',
 		'deck-experience',
 		m.widget_standalone_deck_xp,
-		'campaigns',
+		'standalones',
 		['standaloneDetail'],
 		'standaloneDetail'
 	),

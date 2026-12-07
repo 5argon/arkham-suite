@@ -311,17 +311,22 @@ describe('what the profile shows', () => {
 	});
 
 	it('shows a page or widget only while what it needs shows', () => {
-		const set = (hideCampaigns: boolean, hidePlayerCards: boolean) => ({
+		const set = (hideCampaigns: boolean, hidePlayerCards: boolean, trackStandalones = true) => ({
 			hideCampaigns,
-			hidePlayerCards
+			hidePlayerCards,
+			trackStandalones
 		});
-		const needs = ['campaigns', 'playerCards', 'both', 'either'] as const;
-		const row = (hc: boolean, hp: boolean) => needs.map((n) => shows(n, set(hc, hp)));
-		expect(row(false, false)).toEqual([true, true, true, true]);
-		expect(row(true, false)).toEqual([false, true, false, true]);
-		expect(row(false, true)).toEqual([true, false, false, true]);
-		expect(row(true, true)).toEqual([false, false, false, false]);
+		const needs = ['campaigns', 'standalones', 'playerCards', 'both', 'either'] as const;
+		const row = (hc: boolean, hp: boolean, ts = true) =>
+			needs.map((n) => shows(n, set(hc, hp, ts)));
+		expect(row(false, false)).toEqual([true, true, true, true, true]);
+		expect(row(true, false)).toEqual([false, false, true, false, true]);
+		expect(row(false, true)).toEqual([true, true, false, false, true]);
+		expect(row(true, true)).toEqual([false, false, false, false, false]);
+		expect(row(false, false, false)).toEqual([true, false, true, true, true]);
 		expect(isHiddenWidget('rewardsUnlocked', set(true, false))).toBe(true);
+		expect(isHiddenWidget('rewardsUnlocked', set(false, false, false))).toBe(false);
+		expect(isHiddenWidget('standaloneUsage', set(false, false, false))).toBe(true);
 		expect(isHiddenWidget('investigatorUsage', set(true, false))).toBe(false);
 		expect(isHiddenWidget('investigatorUsage', set(false, true))).toBe(true);
 	});
@@ -329,8 +334,20 @@ describe('what the profile shows', () => {
 	it("each widget's needs match its page: campaigns off the deck pages, player cards on them", () => {
 		for (const w of WIDGET_CATALOGUE) {
 			const deck = DECK_PANES.some((p) => p === w.primaryPane);
-			expect(deck ? ['playerCards', 'both'] : ['campaigns'], w.id).toContain(w.needs);
+			const standalone = w.primaryPane === 'standaloneDetail' || w.id === 'standaloneUsage';
+			expect(
+				deck ? ['playerCards', 'both'] : standalone ? ['standalones'] : ['campaigns'],
+				w.id
+			).toContain(w.needs);
 		}
+	});
+
+	it("tracks standalones unless turned off, and a campaign's scenarios played as one only when on", () => {
+		expect(resolveProfileSettings(null).trackStandalones).toBe(true);
+		expect(resolveProfileSettings(null).trackCampaignStandalones).toBe(false);
+		expect(resolveProfileSettings({ trackStandalones: false } as never).trackStandalones).toBe(
+			false
+		);
 	});
 });
 

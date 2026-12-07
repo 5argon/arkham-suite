@@ -59,7 +59,7 @@
 		<h1
 			class="text-secondary-900 dark:text-secondary-100 mb-3 text-base leading-tight font-bold wrap-anywhere sm:text-lg"
 		>
-			{file?.name ?? m.front_overview_unnamed({ name: doc.owner.name })}
+			{file?.name ?? m.front_overview_unnamed()}
 		</h1>
 
 		<dl class="mb-5 flex flex-wrap gap-x-10 gap-y-2">

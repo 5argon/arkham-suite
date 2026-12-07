@@ -12,7 +12,6 @@ import {
 	addFreeDecks,
 	addPlayer,
 	createCampaign,
-	createEmptyDatabase,
 	findFreeDeck,
 	freeDecksOf,
 	removeFreeDecks,
@@ -20,6 +19,7 @@ import {
 	updateFreeDeck,
 	type DeckVersion
 } from './document';
+import { databaseWithPlayer } from './test-database';
 
 /** A chain of ArkhamDB deck versions with these ids. */
 function chain(investigator: string, ...ids: (number | string)[]): DeckVersion[] {
@@ -44,9 +44,9 @@ const asChain = (investigator: string, versions: DeckVersion[]) => ({
 });
 
 function seed() {
-	const doc = createEmptyDatabase({ name: 'Anna' });
+	const doc = databaseWithPlayer({ name: 'Anna' });
 	const bob = addPlayer(doc, { name: 'Bob' });
-	return { doc, aCode: doc.owner.playerCode, bCode: bob.playerCode };
+	return { doc, aCode: doc.players[0].playerCode, bCode: bob.playerCode };
 }
 
 describe('free decks in the document', () => {

@@ -32,7 +32,7 @@ export async function saveDatabase(
 			return true;
 		}
 	}
-	const stem = fileStem('arkham-life', doc.owner.name);
+	const stem = fileStem('arkham-life', 'database');
 	const saved = await saveArtifact('db', stem, text, {
 		name: current?.name,
 		startIn: current ?? undefined

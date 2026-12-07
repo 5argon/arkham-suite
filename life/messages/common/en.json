@@ -22,5 +22,7 @@
 	"common_search_label": "Search",
 	"common_filter_investigators": "Investigators",
 	"common_draft_badge": "Draft",
-	"common_coming_soon": "Coming soon"
+	"common_coming_soon": "Coming soon",
+	"common_no_players": "No players yet. Add the people you play with on the Players page.",
+	"common_go_to_players": "Go to Players"
 }

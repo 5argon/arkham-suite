@@ -139,7 +139,7 @@ export function standaloneWidgets(
 			primaryPane: 'standaloneDetail',
 			standalone: key,
 			// A standalone's page is its records.
-			needs: 'campaigns' as const
+			needs: 'standalones' as const
 		}))
 	};
 }

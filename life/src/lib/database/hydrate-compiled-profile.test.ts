@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { addDeck, createCampaign, createEmptyDatabase } from './document';
+import { addDeck, createCampaign } from './document';
 import { ACCOUNT_SUBJECT } from './profile-cache';
 import { buildSubjectPayload } from './profile-local';
 import { makeCompiledProfileFile, parseCompiledProfileFile } from './compiled-profile';
 import { hydrateCompiledProfile } from './hydrate-compiled-profile';
+import { databaseWithPlayer } from './test-database';
 
 /** One AhdbDeck version JSON with the given in-play slots. */
 function version(slots: Record<string, number>) {
@@ -13,16 +14,16 @@ function version(slots: Record<string, number>) {
 /** A small account with two campaign families + decks, so the built payload carries
  *  real (campaign-data-resolved) English in the structures the stripper drops. */
 function build() {
-	const doc = createEmptyDatabase({ name: 'Anna' });
+	const doc = databaseWithPlayer({ name: 'Anna' });
 	const c1 = createCampaign(doc, { campaignCode: 'notz', title: 'Zealot Run' });
 	addDeck(doc, c1.id, {
-		ownerCode: doc.owner.playerCode,
+		ownerCode: doc.players[0].playerCode,
 		investigator: '01001',
 		versions: version({ '01021': 2 })
 	});
 	const c2 = createCampaign(doc, { campaignCode: 'eote', title: 'Edge Run' });
 	addDeck(doc, c2.id, {
-		ownerCode: doc.owner.playerCode,
+		ownerCode: doc.players[0].playerCode,
 		investigator: '09004',
 		versions: version({ '01087': 1 })
 	});

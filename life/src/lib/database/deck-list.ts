@@ -131,7 +131,7 @@ export function decksOf(doc: DatabaseDocument, ownerCode: string): ListDeck[] {
 	return out;
 }
 
-/** How many decks each roster member owns, in all and of each kind, the owner first. */
+/** How many decks each player owns, in all and of each kind, in roster order. */
 export function deckCounts(
 	doc: DatabaseDocument
 ): ({ playerCode: string; decks: number } & Record<DeckKind, number>)[] {

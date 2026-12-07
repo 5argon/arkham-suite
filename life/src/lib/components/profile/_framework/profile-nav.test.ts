@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ProfilePayload } from '$lib/profile/profile-types';
-import { campaignsNav, cardsNav, investigatorsNav, profileCrumbs } from './profile-nav';
+import { DEFAULT_PROFILE_SETTINGS } from '$lib/campaign/profile/profile-settings';
+import { campaignsNav, cardsNav, homeNav, investigatorsNav, profileCrumbs } from './profile-nav';
 
 const base = '/p/private/ABC-DEF-GHJ';
 const payload = {
@@ -83,5 +84,25 @@ describe('campaignsNav', () => {
 
 	it('has no Return-to chapter while Return-to boxes are combined', () => {
 		expect(campaignsNav(data(true), base).map((g) => g.links.length)).toEqual([2, 1]);
+	});
+});
+
+describe('homeNav', () => {
+	const labels = (trackStandalones: boolean, tease: boolean) =>
+		homeNav(
+			{
+				...payload,
+				settings: { ...DEFAULT_PROFILE_SETTINGS, trackStandalones }
+			} as ProfilePayload,
+			base,
+			tease
+		)[0].links.map((l) => l.href.slice(base.length));
+
+	it('links the Standalones page only while standalones are tracked, teaser or not', () => {
+		expect(labels(true, false)).toContain('/standalones');
+		expect(labels(false, false)).not.toContain('/standalones');
+		expect(labels(true, true)).toContain('/standalones');
+		expect(labels(false, true)).not.toContain('/standalones');
+		expect(labels(false, true)).toContain('/campaigns');
 	});
 });

@@ -908,6 +908,17 @@ describe('player card usage', () => {
 		expect(neutral.sections[0].runs.at(-1)?.key).toBe(REWARD_CARDS_GROUP);
 	});
 
+	it("lists a standalone's reward card while its product is owned, played or not", () => {
+		// Aziza Steer, earned in Traces to Nowhere: bought for the card alone, it still counts.
+		const rewards = (owned: Product[] | null) =>
+			playerCardUsage({}, owned, null)
+				.filter((c) => c.group === REWARD_CARDS_GROUP)
+				.map((c) => c.code);
+		const all = Object.values(Product).filter((p) => isReleased(p));
+		expect(rewards(null)).toContain('73059');
+		expect(rewards(all.filter((p) => p !== Product.TracesToNowhere))).not.toContain('73059');
+	});
+
 	it('groups by product with class runs inside, or by class with products inside', () => {
 		const cells = playerCardUsage({}, null, null);
 		const [one] = cardUsageChapters(cells, 'product');

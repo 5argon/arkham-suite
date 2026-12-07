@@ -37,7 +37,7 @@
 	{/if}
 {/snippet}
 
-<ProfilePane title={m.standalones_index_title()} needs="campaigns">
+<ProfilePane title={m.standalones_index_title()} needs="standalones">
 	{#snippet children(data, base)}
 		{@const all = data.standalones}
 		{#if all.length === 0}

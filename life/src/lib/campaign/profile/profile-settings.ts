@@ -62,21 +62,24 @@ export const TRACKABLE_CAMPAIGN_GROUPS: readonly TrackedCampaignGroup[] = [
 ];
 
 /** What a widget or page is read from, for the settings that hide either: `campaigns` (campaign
- *  records), `playerCards` (decks), or `both`, hidden when either is. A page can also need
- *  `either`, hidden only when both are. */
-export type Needs = 'campaigns' | 'playerCards' | 'both';
+ *  records), `standalones` (Standalone Mode plays, hidden with the campaigns or on their own),
+ *  `playerCards` (decks), or `both`, hidden when either is. A page can also need `either`, hidden
+ *  only when both are. */
+export type Needs = 'campaigns' | 'standalones' | 'playerCards' | 'both';
 export type PageNeeds = Needs | 'either';
 
 /** Whether the profile's settings show what a widget or page needs. */
 export function shows(
 	needs: PageNeeds,
-	settings: Pick<ProfileSettings, 'hideCampaigns' | 'hidePlayerCards'>
+	settings: Pick<ProfileSettings, 'hideCampaigns' | 'hidePlayerCards' | 'trackStandalones'>
 ): boolean {
 	const campaigns = !settings.hideCampaigns;
 	const playerCards = !settings.hidePlayerCards;
 	switch (needs) {
 		case 'campaigns':
 			return campaigns;
+		case 'standalones':
+			return campaigns && settings.trackStandalones;
 		case 'playerCards':
 			return playerCards;
 		case 'both':
@@ -153,6 +156,12 @@ export interface ProfileSettings {
 	/** Tiers whose plays count; `[]` = all tiers. */
 	trackedTiers: DifficultyTier[];
 	trackedCampaignGroups: TrackedCampaignGroup[];
+	/** Standalone Mode plays count, with a Standalones page and standalone widgets. Off leaves them
+	 *  out of every campaign stat; side stories played inside a campaign still count with it. */
+	trackStandalones: boolean;
+	/** With them, a campaign's own scenarios played in Standalone Mode count too, not only the
+	 *  Scenario Packs'. Few play that way, so it starts off. */
+	trackCampaignStandalones: boolean;
 	/** Hide unearned achievements that need an untracked difficulty. */
 	hideUntrackedDifficultyAchievements: boolean;
 	panes: Record<SharedPaneId, ProfileRow[]>;
@@ -406,6 +415,8 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	ownedProducts: null,
 	trackedTiers: ['standard', 'hard'],
 	trackedCampaignGroups: [...TRACKABLE_CAMPAIGN_GROUPS],
+	trackStandalones: true,
+	trackCampaignStandalones: false,
 	hideUntrackedDifficultyAchievements: true,
 	panes: freshDefaultPanes(),
 	campaigns: {},
@@ -541,6 +552,8 @@ export function resolveProfileSettings(
 		trackedCampaignGroups: pickValid(p.trackedCampaignGroups, TRACKABLE_CAMPAIGN_GROUPS, [
 			...TRACKABLE_CAMPAIGN_GROUPS
 		]),
+		trackStandalones: p.trackStandalones !== false,
+		trackCampaignStandalones: p.trackCampaignStandalones === true,
 		hideUntrackedDifficultyAchievements: p.hideUntrackedDifficultyAchievements !== false,
 		logOnly: p.logOnly === true,
 		campaignLogOnly: normalizeCampaignLogOnly(p.campaignLogOnly),

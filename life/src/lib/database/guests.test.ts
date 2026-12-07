@@ -6,7 +6,6 @@ import {
 	addParticipant,
 	addPlayer,
 	createCampaign,
-	createEmptyDatabase,
 	createPlayGroup,
 	createStandalone,
 	findRecord,
@@ -17,9 +16,10 @@ import {
 	setSubProfiles,
 	updateRecordGeneral
 } from './document';
+import { databaseWithPlayer } from './test-database';
 
 function build() {
-	const doc = createEmptyDatabase({ name: 'Anna' });
+	const doc = databaseWithPlayer({ name: 'Anna' });
 	const bob = addPlayer(doc, { name: 'Bob' });
 	const early = createCampaign(doc, { campaignCode: 'notz', title: 'Early' });
 	updateRecordGeneral(doc, early.id, { finishDate: Date.UTC(2023, 0, 1) });
@@ -76,7 +76,7 @@ describe('past guests', () => {
 	it('never lists a player or a play group', () => {
 		const { doc, bob, early } = build();
 		const group = createPlayGroup(doc, { name: 'Table', memberCodes: [bob.playerCode] });
-		addParticipant(doc, early.id, { playerCode: doc.owner.playerCode, name: '' });
+		addParticipant(doc, early.id, { playerCode: doc.players[0].playerCode, name: '' });
 		findRecord(doc, early.id)!.participants.push({
 			playerCode: group.playerCode,
 			name: 'Table',
@@ -120,13 +120,13 @@ describe('promoting a guest', () => {
 			name: 'Table',
 			memberCodes: [bob.playerCode, cara.playerCode]
 		});
-		setSubProfiles(doc, doc.owner.playerCode, [bob.playerCode, group.playerCode]);
+		setSubProfiles(doc, doc.players[0].playerCode, [bob.playerCode, group.playerCode]);
 		setSubProfiles(doc, cara.playerCode, [bob.playerCode]);
 		setSubProfiles(doc, bob.playerCode, [cara.playerCode]);
 		addParticipant(doc, early.id, { playerCode: bob.playerCode, name: '' });
 
 		removePlayer(doc, bob.playerCode);
-		expect(doc.owner.subProfiles).toEqual([group.playerCode]);
+		expect(doc.players[0].subProfiles).toEqual([group.playerCode]);
 		expect(doc.players.find((p) => p.playerCode === cara.playerCode)).not.toHaveProperty(
 			'subProfiles'
 		);
@@ -134,7 +134,7 @@ describe('promoting a guest', () => {
 
 		const back = promoteGuest(doc, bob.playerCode)!;
 		expect(back).not.toHaveProperty('subProfiles');
-		expect(doc.owner.subProfiles).toEqual([group.playerCode]);
+		expect(doc.players[0].subProfiles).toEqual([group.playerCode]);
 		expect(doc.playGroups[0].memberCodes).toEqual([cara.playerCode]);
 	});
 
@@ -142,6 +142,6 @@ describe('promoting a guest', () => {
 		const { doc, bob } = build();
 		expect(promoteGuest(doc, bob.playerCode)).toBeUndefined();
 		expect(promoteGuest(doc, 'ZZZ-ZZZ-ZZZ')).toBeUndefined();
-		expect(doc.players).toHaveLength(1);
+		expect(doc.players).toHaveLength(2);
 	});
 });

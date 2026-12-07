@@ -30,7 +30,7 @@
 	title={stat
 		? m.standalones_detail_title({ name: stat.name })
 		: m.standalones_detail_title_fallback()}
-	needs="campaigns"
+	needs="standalones"
 	unknown={stat ? null : m.standalones_detail_unknown()}
 >
 	{#snippet children(data)}

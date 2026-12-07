@@ -20,10 +20,10 @@ import {
 	addFreeDecks,
 	addPlayer,
 	createCampaign,
-	createEmptyDatabase,
 	setFreeDeckVersions,
 	type DeckVersion
 } from './document';
+import { databaseWithPlayer } from './test-database';
 
 interface Raw {
 	id: number | string;
@@ -133,9 +133,9 @@ describe('reading an arkham.build export', () => {
 
 describe('standing against the Database', () => {
 	function seed() {
-		const doc = createEmptyDatabase({ name: 'Anna' });
+		const doc = databaseWithPlayer({ name: 'Anna' });
 		const bob = addPlayer(doc, { name: 'Bob' });
-		return { doc, aCode: doc.owner.playerCode, bCode: bob.playerCode };
+		return { doc, aCode: doc.players[0].playerCode, bCode: bob.playerCode };
 	}
 
 	it('sorts each chain into new, recorded in a campaign, or already free', () => {
@@ -219,8 +219,8 @@ describe('standing against the Database', () => {
 
 describe('the import plan', () => {
 	it('adds the new decks for the player, updates free decks, skips the removed and the rest', () => {
-		const doc = createEmptyDatabase({ name: 'Anna' });
-		const aCode = doc.owner.playerCode;
+		const doc = databaseWithPlayer({ name: 'Anna' });
+		const aCode = doc.players[0].playerCode;
 		const bob = addPlayer(doc, { name: 'Bob' });
 		const [free] = addFreeDecks(doc, aCode, [
 			{ investigator: '01002', versions: versions('01002', 21) }
@@ -258,20 +258,20 @@ describe('the import plan', () => {
 	});
 
 	it('a free deck keeps its owner and date when its versions are replaced', () => {
-		const doc = createEmptyDatabase({ name: 'Anna' });
-		const [free] = addFreeDecks(doc, doc.owner.playerCode, [
+		const doc = databaseWithPlayer({ name: 'Anna' });
+		const [free] = addFreeDecks(doc, doc.players[0].playerCode, [
 			{ investigator: '01001', versions: versions('01001', 1), date: 5 }
 		]);
 		setFreeDeckVersions(doc, free.id, versions('01001', 1, 2));
-		expect(doc.freeDecks[0]).toMatchObject({ ownerCode: doc.owner.playerCode, date: 5 });
+		expect(doc.freeDecks[0]).toMatchObject({ ownerCode: doc.players[0].playerCode, date: 5 });
 		expect(doc.freeDecks[0].versions).toHaveLength(2);
 	});
 });
 
 describe('the review list', () => {
 	it('filters by what is here, legality, upgrades, where it was kept and words', () => {
-		const doc = createEmptyDatabase({ name: 'Anna' });
-		addFreeDecks(doc, doc.owner.playerCode, [
+		const doc = databaseWithPlayer({ name: 'Anna' });
+		addFreeDecks(doc, doc.players[0].playerCode, [
 			{ investigator: '01001', versions: versions('01001', 9) }
 		]);
 		const { chains } = readArkhamBuildExport(

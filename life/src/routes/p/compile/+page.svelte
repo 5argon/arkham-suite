@@ -9,7 +9,7 @@
 	/** Back goes to View Profile when that is where the visitor came from, else home. */
 	let fromViewProfile = $state(false);
 	afterNavigate(({ from }) => {
-		fromViewProfile = from?.url.pathname === '/p' && !from.url.search;
+		fromViewProfile = from?.url?.pathname === '/p' && !from.url.search;
 	});
 </script>
 

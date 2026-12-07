@@ -10,7 +10,8 @@
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { playerCardsOnly } from '$lib/features';
 	import { deckCounts, type DeckKind } from '$lib/database/deck-list';
-	import { otherPlayers, type LocalPlayer } from '$lib/database/document';
+	import { allPlayers, type LocalPlayer } from '$lib/database/document';
+	import NoPlayersNotice from '$lib/components/NoPlayersNotice.svelte';
 	import StarredPlayerList from '$lib/components/StarredPlayerList.svelte';
 
 	const kindCount: Record<DeckKind, (p: { count: number }) => string> = {
@@ -23,12 +24,12 @@
 		? ['detached', 'investigator']
 		: ['archive', 'detached', 'investigator'];
 
-	// With only the owner on the roster there is no one to pick.
+	// With one player there is no one else to pick.
 	onMount(async () => {
 		await ensureDatabaseLoaded();
 		const doc = databaseStore.doc;
-		if (doc && doc.players.length === 0)
-			goto(`/decks/${doc.owner.playerCode}`, { replaceState: true });
+		if (doc && doc.players.length === 1)
+			goto(`/decks/${doc.players[0].playerCode}`, { replaceState: true });
 	});
 </script>
 
@@ -45,9 +46,13 @@
 	<DatabaseGate>
 		{#snippet children(doc)}
 			{@const counts = new Map(deckCounts(doc).map((c) => [c.playerCode, c]))}
-			<p class="text-primary-700 dark:text-primary-300 mb-3 text-sm">
-				{m.decks_page_pick_player()}
-			</p>
+			{#if doc.players.length === 0}
+				<NoPlayersNotice />
+			{:else}
+				<p class="text-primary-700 dark:text-primary-300 mb-3 text-sm">
+					{m.decks_page_pick_player()}
+				</p>
+			{/if}
 			{#snippet pick(player: LocalPlayer)}
 				<a href="/decks/{player.playerCode}" class="no-underline">
 					<ListRow class="hover:bg-primary-200 dark:hover:bg-primary-700">
@@ -72,10 +77,11 @@
 					</ListRow>
 				</a>
 			{/snippet}
-			<div class="flex flex-col gap-2">
-				{@render pick(doc.owner)}
-				<StarredPlayerList players={otherPlayers(doc)} row={pick} />
-			</div>
+			{#if doc.players.length}
+				<div class="flex flex-col gap-2">
+					<StarredPlayerList players={allPlayers(doc)} row={pick} />
+				</div>
+			{/if}
 		{/snippet}
 	</DatabaseGate>
 </MarginFull>

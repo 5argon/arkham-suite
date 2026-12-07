@@ -4,7 +4,7 @@ The body of one tab of the Campaign Archive editor. The logs are seeded once fro
 page re-keys this component when the record is replaced (campaign change, restored autosave).
 -->
 <script module lang="ts">
-	export type EditorTab = 'general' | 'decks' | 'logs' | 'achievements' | 'extra';
+	export type EditorTab = 'general' | 'decks' | 'logs' | 'achievements' | 'extra' | 'ending';
 </script>
 
 <script lang="ts">
@@ -36,7 +36,9 @@ page re-keys this component when the record is replaced (campaign change, restor
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { isStandaloneRecord, type CampaignRecord, type Difficulty } from '$lib/database/document';
 	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
+	import { endingEntries } from '$lib/campaign/outcomes/ending-only';
 	import AchievementsTab from './achievements/AchievementsTab.svelte';
+	import EndingTab from './EndingTab.svelte';
 	import ExtraTab from './ExtraTab.svelte';
 	import GeneralTab from './GeneralTab.svelte';
 	import LogsTab from './LogsTab.svelte';
@@ -98,6 +100,31 @@ page re-keys this component when the record is replaced (campaign change, restor
 
 	const tdeFamily = $derived(campaignLog ? baseFamilyOf(campaignLog) : '');
 
+	// ─── Ending only ─────────────────────────────────────────────────────────────
+	/** What turning Ending only on would remove: everything but the chaos bag, and the linked log. */
+	const endingOnlyLoses = $derived(
+		localLogs.filter((l) => l.section !== RESERVED.chaosBag).length + linkedLogs.length
+	);
+	let endingOnlyAsk = $state(false);
+	function onEndingOnlyChange(on: boolean) {
+		if (!on) databaseStore.setRecordEndingOnly(record.id, false);
+		else if (endingOnlyLoses) endingOnlyAsk = true;
+		else turnOnEndingOnly();
+	}
+	function turnOnEndingOnly() {
+		endingOnlyAsk = false;
+		setLogs(entriesInSection(localLogs, RESERVED.chaosBag));
+		if (linkedLogs.length) setLinkedLogs([]);
+		databaseStore.setRecordEndingOnly(record.id, true);
+	}
+	function pickEnding(key: string | null) {
+		if (!campaignLog) return;
+		setLogs([
+			...entriesInSection(localLogs, RESERVED.chaosBag),
+			...hydrate(key ? endingEntries(campaignLog, key) : [])
+		]);
+	}
+
 	// ─── Chaos bag ───────────────────────────────────────────────────────────────
 	const startingBags = $derived(
 		(standalone ? setup?.chaosBag : campaignLog?.db.startingChaosBag) ?? null
@@ -134,6 +161,7 @@ page re-keys this component when the record is replaced (campaign change, restor
 		chaosBagEntries={entriesInSection(localLogs, RESERVED.chaosBag)}
 		onChaosBagChange={setChaosBag}
 		{onDifficultyChange}
+		onEndingOnlyChange={!standalone && campaignLog ? onEndingOnlyChange : undefined}
 	/>
 {:else if tab === 'decks'}
 	<PlayersAndDecksTab {record} isStandalone={!!standalone} />
@@ -169,6 +197,8 @@ page re-keys this component when the record is replaced (campaign change, restor
 			onLinkedChange={setLinkedLogs}
 		/>
 	{/if}
+{:else if tab === 'ending'}
+	<EndingTab log={campaignLog} {localLogs} onPick={pickEnding} />
 {:else if tab === 'achievements' && recorded}
 	<AchievementsTab log={campaignLog} {recorded} {manual} onToggle={toggleAchievement} />
 {:else if tab === 'extra'}
@@ -180,6 +210,17 @@ page re-keys this component when the record is replaced (campaign change, restor
 		onLogsChange={setLogs}
 	/>
 {/if}
+
+<ConfirmModal
+	isOpen={endingOnlyAsk}
+	title={m.archive_ending_only()}
+	confirmLabel={m.archive_ending_only_confirm_action()}
+	danger
+	onConfirm={turnOnEndingOnly}
+	onCancel={() => (endingOnlyAsk = false)}
+>
+	{m.archive_ending_only_confirm({ count: endingOnlyLoses })}
+</ConfirmModal>
 
 <ConfirmModal
 	isOpen={reseedAsk !== null}

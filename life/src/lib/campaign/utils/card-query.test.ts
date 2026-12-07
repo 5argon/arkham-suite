@@ -14,7 +14,6 @@ import cardTags from '$lib/data/card-tags.json';
 import cardTagDetails from '$lib/data/card-tag-details.json';
 import { DEFAULT_PROFILE_SETTINGS } from '$lib/campaign/profile/profile-settings';
 import { WIDGET_CATALOGUE } from '$lib/campaign/profile/profile-widgets';
-import { createEmptyDatabase } from '$lib/database/document';
 import { buildSubjectPayload } from '$lib/database/profile-local';
 import { ACCOUNT_SUBJECT } from '$lib/database/profile-cache';
 import { WIDGET_RENDERERS } from '$lib/components/profile/_framework/widget-renderers';
@@ -30,6 +29,7 @@ import {
 } from './card-query';
 import * as filters from './card-filters';
 import { hasTag, hasTagWhere, lacksTag, lacksTagWhere } from './card-tags';
+import { databaseWithPlayer } from '$lib/database/test-database';
 
 const { hasTrait, levelBetween, typeWithTrait } = filters;
 
@@ -124,7 +124,7 @@ describe('card queries', () => {
 	});
 
 	it('of every widget use fields BuildQL has', () => {
-		const doc = createEmptyDatabase({ name: 'x' });
+		const doc = databaseWithPlayer({ name: 'x' });
 		const payload = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
 		const searched: string[] = [];
 		const tagSearched: string[] = [];

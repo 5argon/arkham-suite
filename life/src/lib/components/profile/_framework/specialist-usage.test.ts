@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { WIDGET_BY_ID } from '$lib/campaign/profile/profile-widgets';
-import { addDeck, createCampaign, createEmptyDatabase } from '$lib/database/document';
+import { addDeck, createCampaign } from '$lib/database/document';
 import { ACCOUNT_SUBJECT } from '$lib/database/profile-cache';
 import { buildSubjectPayload } from '$lib/database/profile-local';
 import { WIDGET_RENDERERS } from './widget-renderers';
 import type { RenderContext } from './widget-renderer';
+import { databaseWithPlayer } from '$lib/database/test-database';
 
 /** Rex Murphy's parallel front is Reporter and Cursed, so it takes more Specialists than his own. */
 const REX = '02002';
@@ -34,10 +35,10 @@ function litOn(widgetId: string, payload: ReturnType<typeof buildSubjectPayload>
 
 describe('Specialist usage', () => {
 	it("counts a parallel front deck on the regular front's Specialists it can take too", () => {
-		const doc = createEmptyDatabase({ name: 'Anna' });
+		const doc = databaseWithPlayer({ name: 'Anna' });
 		const campaign = createCampaign(doc, { campaignCode: 'notz', title: 'C' })!;
 		addDeck(doc, campaign.id, {
-			ownerCode: doc.owner.playerCode,
+			ownerCode: doc.players[0].playerCode,
 			investigator: {
 				investigatorCode: REX,
 				alternateFrontCode: PARALLEL_FRONT,

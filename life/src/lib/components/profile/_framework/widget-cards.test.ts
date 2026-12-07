@@ -10,11 +10,11 @@ import type { WidgetDef } from '$lib/campaign/profile/widget-def';
 import { searchQueryOf } from '$lib/campaign/utils/card-query';
 import { countTaboo } from '$lib/campaign/utils/card-forms';
 import { parallelPrinting } from '$lib/campaign/decks/card-identity';
-import { createEmptyDatabase } from '$lib/database/document';
 import { ACCOUNT_SUBJECT } from '$lib/database/profile-cache';
 import { buildSubjectPayload } from '$lib/database/profile-local';
 import type { RenderContext } from './widget-renderer';
 import { WIDGET_RENDERERS } from './widget-renderers';
+import { databaseWithPlayer } from '$lib/database/test-database';
 
 /**
  * Every card list a widget can show, as reviewed on arkham.life, so a change to the tags or a filter
@@ -55,7 +55,7 @@ const textOf = (code: string): string | undefined =>
 		.find(Boolean);
 const TAGS = (cardTags as { cards: Record<string, string[]> }).cards;
 
-const payload = buildSubjectPayload(createEmptyDatabase({ name: 'x' }), ACCOUNT_SUBJECT);
+const payload = buildSubjectPayload(databaseWithPlayer({ name: 'x' }), ACCOUNT_SUBJECT);
 const context = (def: WidgetDef, investigator: CardCode | null) =>
 	({
 		payload,
