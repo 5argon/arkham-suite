@@ -20,7 +20,7 @@ export interface DeckChain {
 	/** Every version, including any a standalone keeps out of the record. */
 	versions: readonly DeckVersion[];
 	/** Who played it, when known: only their entries can be the same play. */
-	ownerUid?: string | null;
+	ownerCode?: string | null;
 }
 
 /** One key per version with a readable id. */
@@ -79,7 +79,7 @@ export function freeDeckMatches(
 					(f) =>
 						f.deck.versions.length === 0 &&
 						f.investigator === investigator &&
-						(!chain.ownerUid || f.deck.ownerUid === chain.ownerUid)
+						(!chain.ownerCode || f.deck.ownerCode === chain.ownerCode)
 				)
 				.map((f) => f.deck)
 		};
@@ -101,7 +101,7 @@ export function inheritedOwners(
 			m.sameInvestigator.find((d) => replaced.has(d.id) && !lent.has(d.id));
 		if (!from) return null;
 		lent.add(from.id);
-		return from.ownerUid;
+		return from.ownerCode;
 	});
 }
 

@@ -8,21 +8,34 @@ order: 3
 	import DocButton from '$lib/docs/_components/DocButton.svelte';
 </script>
 
-## Players and UIDs
+## Players and player codes
 
-Inside `.ahlifedb` is a list of **players**: yourself (the owner) plus anyone else you record on behalf of (family at your table, say). Each player has a **UID**, which is a short code like `ABC-2DE-FGH`. This generation is offline and actually has no guarantee of conflict avoidance. But in typical use there should be no problem.
+Inside `.ahlifedb` is a list of **players**: yourself (the owner) plus anyone else you record on behalf of (family at your table, say). Each player has a **player code**, a short code like `ABC-2DE-FGH` that is easy to read aloud.
 
-Not only are the UIDs used within the same `.ahlifedb` to identify the same player, they also allow the import / export feature of `.ahlifecam` (coming soon) to reconcile and integrate automatically.
+A player code is how two databases recognise the same person. A new one is made up when a player is added, and you can type in one instead, or change it later. Within one database no two players, guests or play groups can have the same code.
 
-For example, say you (A and B, maintained in the same `.ahlifedb`) just played with someone (C) you met for the first time, who is also maintaining their own `.ahlifedb` that only contains C themself. After the campaign ended, they say they would like to archive the campaign (coming soon) into their own `.ahlifedb` to get the card usage into the player. You want to do so too, but both sides want to avoid duplicating the data input work if possible. With `.ahlifecam` exporting, only one side has to do the work, and the other side just imports.
+For example, say you (A and B, maintained in the same `.ahlifedb`) just played with someone (C) you met for the first time, who keeps their own `.ahlifedb` that only contains C themself. After the campaign ended, both sides would like it in their database, without both doing the data input. With `.ahlifecam` exporting, only one side has to do the work, and the other side just imports.
 
-Both of you (A and B) would be "guests" (coming soon) in their `.ahlifedb`. But this guest can be freely assigned any arbitrary UID. If you tell them the correct UIDs of A and B, however, magic occurs when importing. The campaign loads on your side with A and B (who were guests there) turned into real players without any fix-ups, and C instead becomes a guest from your viewpoint. (It is still possible to change the mapping to anything you want when importing. It's just more convenient with matching UIDs.)
+A and B would be guests in C's `.ahlifedb`. If you tell C the player codes of A and B, C adds them as guests with those codes. When you import the campaign C shared, A and B come in as your players without any fix-ups, and C becomes a guest from your viewpoint. (You can still pick who each person becomes when importing. Matching codes just do it for you.)
 
-## Guests (coming soon)
+## Guests
 
-A **guest** is someone who played in one of your campaigns or standalones without being a player in your `.ahlifedb`. You add them while editing a campaign, with **Add guest**. If they use arkham.life too, type in their UID. Otherwise leave it blank and they get a new UID of their own. Next time, **Add guest** lists the guests you had before, so the same person keeps one UID across all your campaigns.
+A **guest** is someone who played in one of your campaigns or standalones without being a player in your `.ahlifedb`. You add them while editing a campaign, with **Add guest**. If they use arkham.life too, type in their player code. Otherwise leave it blank and they get a new code of their own. Next time, **Add guest** lists the guests you had before, so the same person keeps one code across all your campaigns.
 
-Guests have no profile, and you can't create one on the Players & Play Groups page. They are listed at the bottom of it instead. When you remove a player who played in a campaign, they move to the guests. They also leave every play group and sub-profile they were in. **Make them a player** turns a guest into a player again with the same UID, so every campaign they played in counts for them. Play groups and sub-profiles have to be set up again.
+Guests have no profile, and you can't create one on the Players & Play Groups page. They are listed at the bottom of it instead. When you remove a player who played in a campaign, they move to the guests. They also leave every play group and sub-profile they were in. **Make them a player** turns a guest into a player again with the same code, so every campaign they played in counts for them. Play groups and sub-profiles have to be set up again.
+
+## Changing a player code
+
+People often meet before they know each other's codes. A guest might start their own `.ahlifedb` long after you recorded them, and get a new code there. Change their code on your side to the one in their database:
+
+- For a guest, press **Change player code** on their row on the Players & Play Groups page.
+- For yourself or a player, press **Edit** and change **Player code**.
+
+Every campaign, deck, play group and sub-profile follows the new code. Export the campaigns they played in as `.ahlifecam`, and they come in as that person on their side without picking.
+
+A code someone else in your database already has is refused. When you start a new database and already had a code, type it in **Your player code** so files that recorded you still match.
+
+Changing the code of yourself or a player breaks links to a profile you shared with the old code. Compile and share the profile again.
 
 ## Play Groups
 

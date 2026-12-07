@@ -574,7 +574,7 @@ describe('deck history', () => {
 			'c-c': { state: null, tier: 'standard', family: 'notz' }
 		},
 		traumaEvents: [],
-		memberUids: ['u-x', 'u-a']
+		memberCodes: ['u-x', 'u-a']
 	});
 
 	it('joins each deck with its campaign, newest first', () => {
@@ -589,7 +589,7 @@ describe('deck history', () => {
 		const b = history.deckHistory.find((d) => d.id === 'b')!;
 		expect(b.cards).toEqual([]);
 		for (const told of ['checks', 'customized', 'member'] as const) expect(b[told]).toBeUndefined();
-		// Whose deck it is, is told by the group's member, never by uid.
+		// Whose deck it is, is told by the group's member, never by player code.
 		expect(a.member).toBe(1);
 		for (const d of history.deckHistory) expect(d).not.toHaveProperty('owner');
 		// No recorded ending: no outcome and no tier.

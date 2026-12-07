@@ -55,7 +55,11 @@ export async function saveUnreadableDatabase(value: unknown): Promise<boolean> {
 }
 
 export async function saveCompiledProfile(file: CompiledProfileFile): Promise<boolean> {
-	// Names repeat and change; the uid identifies the subject.
-	const stem = fileStem('arkham-life', file.subject.name, `-${file.subject.uid}-compiled-profile`);
+	// Names repeat and change; the player code identifies the subject.
+	const stem = fileStem(
+		'arkham-life',
+		file.subject.name,
+		`-${file.subject.playerCode}-compiled-profile`
+	);
 	return (await saveArtifact('profile', stem, JSON.stringify(file, null, 2))) !== null;
 }

@@ -18,7 +18,7 @@ function payload(): ProfilePayload {
 	return {
 		subject: {
 			kind: 'account',
-			uid: '__account__',
+			playerCode: '__account__',
 			name: '5argon',
 			iconCardCode: '07005',
 			members: []
@@ -313,7 +313,7 @@ describe('stripCompiledProfile', () => {
 describe('compiled profile file (envelope)', () => {
 	const subject: ProfileSubject = {
 		kind: 'group',
-		uid: 'g1',
+		playerCode: 'g1',
 		name: 'Table A',
 		iconCardCode: null,
 		members: [
@@ -345,12 +345,12 @@ describe('compiled profile file (envelope)', () => {
 	});
 
 	it('carries sub-profiles as whole files, one level deep and one per subject', () => {
-		const sub = (uid: string): ProfilePayload => ({
+		const sub = (playerCode: string): ProfilePayload => ({
 			...payload(),
-			subject: { kind: 'player', uid, name: uid, iconCardCode: null, members: [] }
+			subject: { kind: 'player', playerCode, name: playerCode, iconCardCode: null, members: [] }
 		});
 		const file = makeCompiledProfileFile(subject, payload(), exportedAt, [sub('a'), sub('b')]);
-		expect(file.subProfiles?.map((f) => f.subject.uid)).toEqual(['a', 'b']);
+		expect(file.subProfiles?.map((f) => f.subject.playerCode)).toEqual(['a', 'b']);
 		expect(parseCompiledProfileFile(JSON.parse(JSON.stringify(file)))).toEqual(file);
 		expect(makeCompiledProfileFile(subject, payload(), exportedAt)).not.toHaveProperty(
 			'subProfiles'

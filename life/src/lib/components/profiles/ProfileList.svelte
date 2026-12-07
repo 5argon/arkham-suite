@@ -10,33 +10,33 @@
 
 	interface Props {
 		doc: DatabaseDocument;
-		/** The buttons of a profile's row, given its uid. */
+		/** The buttons of a profile's row, given its player code. */
 		actions: Snippet<[string]>;
 	}
 	let { doc, actions }: Props = $props();
 </script>
 
-{#snippet profileRow(uid: string)}
-	{@const [subject, ...subProfiles] = databaseStore.profileSubjects(uid)}
+{#snippet profileRow(playerCode: string)}
+	{@const [subject, ...subProfiles] = databaseStore.profileSubjects(playerCode)}
 	{#if subject}
-		<SubjectRow {subject} {subProfiles} uidHint={m.profiles_uid_hint()}>
-			{#snippet actions()}{@render buttons(uid)}{/snippet}
+		<SubjectRow {subject} {subProfiles} codeHint={m.profiles_player_code_hint()}>
+			{#snippet actions()}{@render buttons(playerCode)}{/snippet}
 		</SubjectRow>
 	{/if}
 {/snippet}
 
-{#snippet buttons(uid: string)}{@render actions(uid)}{/snippet}
+{#snippet buttons(playerCode: string)}{@render actions(playerCode)}{/snippet}
 
 <SectionSeparator title={m.profiles_you()} />
 <div class="mb-2">
-	{@render profileRow(doc.owner.uid)}
+	{@render profileRow(doc.owner.playerCode)}
 </div>
 
 {#if doc.players.length}
 	<SectionSeparator title={m.profiles_other_players()} />
 	<div class="mb-2 flex flex-col gap-2">
 		<StarredPlayerList players={otherPlayers(doc)}>
-			{#snippet row(p: LocalPlayer)}{@render profileRow(p.uid)}{/snippet}
+			{#snippet row(p: LocalPlayer)}{@render profileRow(p.playerCode)}{/snippet}
 		</StarredPlayerList>
 	</div>
 {/if}
@@ -44,8 +44,8 @@
 {#if doc.playGroups.length}
 	<SectionSeparator title={m.profiles_play_groups()} />
 	<div class="mb-2 flex flex-col gap-2">
-		{#each doc.playGroups as g (g.uid)}
-			{@render profileRow(g.uid)}
+		{#each doc.playGroups as g (g.playerCode)}
+			{@render profileRow(g.playerCode)}
 		{/each}
 	</div>
 {/if}

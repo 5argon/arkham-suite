@@ -125,7 +125,7 @@ dates; players, cut to one line), and on the right the outcome above the investi
 				class="flex min-w-0 flex-nowrap items-center gap-x-3 overflow-hidden"
 				use:fitRow={(hidden) => (hiddenPlayers = hidden)}
 			>
-				{#each campaign.players as p (p.uid)}
+				{#each campaign.players as p (p.playerCode)}
 					<span data-fit-item class="shrink-0">
 						<UserDisplay
 							username={p.name}

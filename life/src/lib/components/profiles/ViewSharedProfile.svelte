@@ -34,7 +34,7 @@
 		fileError = null;
 		try {
 			const opened = await viewer.openFile(file);
-			goto(`/p/external/${opened.subject.uid}`);
+			goto(`/p/external/${opened.subject.playerCode}`);
 		} catch (e) {
 			fileError = errorMessage(e);
 		}
@@ -90,7 +90,7 @@
 	{:else}
 		<div class="mb-6 flex flex-col gap-2">
 			{#each bookmarks as bookmark (`${bookmark.service}/${bookmark.id}`)}
-				<SubjectRow subject={bookmark.subject} uidHint={m.profiles_uid_hint()}>
+				<SubjectRow subject={bookmark.subject} codeHint={m.profiles_player_code_hint()}>
 					{#snippet note()}
 						<span class="text-primary-400 text-xs">{SERVICE_NAME[bookmark.service]}</span>
 					{/snippet}

@@ -4,11 +4,11 @@
 	import { databaseStore } from '$lib/database/database.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 
-	let { uid }: { uid: string } = $props();
+	let { playerCode }: { playerCode: string } = $props();
 </script>
 
 <Button
 	label={m.profiles_compile_button()}
 	icon={FaIconType.Export}
-	onClick={() => databaseStore.exportCompiledProfileFor(uid)}
+	onClick={() => databaseStore.exportCompiledProfileFor(playerCode)}
 />

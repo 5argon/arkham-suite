@@ -115,18 +115,19 @@ import { familyName } from './record-names';
 
 // ─── Subject resolution + filtering ──────────────────────────────────────────
 
-/** The uids a subject key covers: `null` for the whole account, empty for an unknown key. */
-export function subjectUids(doc: DatabaseDocument, key: string): Set<string> | null {
+/** The player codes a subject key covers: `null` for the whole account, empty for an unknown key. */
+export function subjectCodes(doc: DatabaseDocument, key: string): Set<string> | null {
 	if (key === ACCOUNT_SUBJECT) return null;
-	if (doc.owner.uid === key || doc.players.some((p) => p.uid === key)) return new Set([key]);
+	if (doc.owner.playerCode === key || doc.players.some((p) => p.playerCode === key))
+		return new Set([key]);
 	const group = findPlayGroup(doc, key);
-	if (group) return new Set(group.memberUids);
+	if (group) return new Set(group.memberCodes);
 	return new Set();
 }
 
 /** Who a payload is about plus the settings that decide which plays count. */
 interface ProfileScope {
-	uids: Set<string> | null;
+	playerCodes: Set<string> | null;
 	ownedProducts: Product[] | null;
 	trackedTiers: DifficultyTier[];
 	trackedGroups: TrackedCampaignGroup[];
@@ -142,7 +143,7 @@ function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
 	const settings = resolveProfileSettings(doc.profileSettings);
 	const combine = settings.combineReturnTo === true;
 	return {
-		uids: subjectUids(doc, key),
+		playerCodes: subjectCodes(doc, key),
 		ownedProducts: settings.ownedProducts,
 		trackedTiers: settings.trackedTiers,
 		trackedGroups: settings.trackedCampaignGroups,
@@ -152,12 +153,12 @@ function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
 	};
 }
 
-function campaignInSubject(c: DocCampaign, uids: Set<string> | null): boolean {
-	return uids === null || c.participants.some((p) => uids.has(p.uid));
+function campaignInSubject(c: DocCampaign, playerCodes: Set<string> | null): boolean {
+	return playerCodes === null || c.participants.some((p) => playerCodes.has(p.playerCode));
 }
 
-function deckInSubject(ownerUid: string | null, uids: Set<string> | null): boolean {
-	return uids === null || (ownerUid !== null && uids.has(ownerUid));
+function deckInSubject(ownerCode: string | null, playerCodes: Set<string> | null): boolean {
+	return playerCodes === null || (ownerCode !== null && playerCodes.has(ownerCode));
 }
 
 // ─── Record hydration ────────────────────────────────────────────────────────
@@ -172,10 +173,11 @@ function toLocalLogs(c: DocCampaign): LocalLog[] {
 }
 
 /** Distinct investigator codes the subject ran in a campaign (its in-subject decks). */
-function subjectInvestigators(c: DocCampaign, uids: Set<string> | null): CardCode[] {
+function subjectInvestigators(c: DocCampaign, playerCodes: Set<string> | null): CardCode[] {
 	const codes = new Set<CardCode>();
 	for (const deck of c.decks) {
-		if (deckInSubject(deck.ownerUid, uids)) codes.add(deckFrontCode(deck.investigator) as CardCode);
+		if (deckInSubject(deck.ownerCode, playerCodes))
+			codes.add(deckFrontCode(deck.investigator) as CardCode);
 	}
 	return [...codes];
 }
@@ -183,7 +185,7 @@ function subjectInvestigators(c: DocCampaign, uids: Set<string> | null): CardCod
 function recordFor(
 	c: DocCampaign,
 	log: NonNullable<ReturnType<typeof getCampaignLog>>,
-	uids: Set<string> | null
+	playerCodes: Set<string> | null
 ): CampaignRecord {
 	const localLogs = toLocalLogs(c);
 	// Cross-fill TSK tier ⇄ resolution implications (Dead Heat's 25+ time tier ⇔ R5).
@@ -208,8 +210,8 @@ function recordFor(
 		scarletKeyBearers: scarletKeyBearersFromLogs(log, localLogs),
 		erasedCards: erasedFromExistenceFromLogs(localLogs),
 		possessedInvestigators: possessedInvestigatorsFromLogs(localLogs),
-		subjectInvestigators: subjectInvestigators(c, uids),
-		coreOnly: isCoreOnlyCampaign(c.decks.filter((d) => deckInSubject(d.ownerUid, uids))),
+		subjectInvestigators: subjectInvestigators(c, playerCodes),
+		coreOnly: isCoreOnlyCampaign(c.decks.filter((d) => deckInSubject(d.ownerCode, playerCodes))),
 		finishDate: c.finishDate ?? null,
 		playerCount: resolvePlayerCount(c.playerCount, c.participants.length),
 		multiHanded: c.multiHanded,
@@ -218,13 +220,13 @@ function recordFor(
 }
 
 /** The subject's finished campaigns with a known campaign-data log; a draft feeds no statistic. */
-function subjectRecords(doc: DatabaseDocument, uids: Set<string> | null): CampaignRecord[] {
+function subjectRecords(doc: DatabaseDocument, playerCodes: Set<string> | null): CampaignRecord[] {
 	const records: CampaignRecord[] = [];
 	for (const c of doc.campaigns) {
-		if (c.draft || !campaignInSubject(c, uids)) continue;
+		if (c.draft || !campaignInSubject(c, playerCodes)) continue;
 		const log = getCampaignLog(c.campaignCode);
 		if (!log) continue;
-		records.push(recordFor(c, log, uids));
+		records.push(recordFor(c, log, playerCodes));
 	}
 	return records;
 }
@@ -336,7 +338,7 @@ function archiveVisible(c: DocCampaign): boolean {
 
 /** The listed campaigns (drafts included) and the chronological calendar. */
 function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegment {
-	const { uids, trackedTiers, trackedGroups } = scope;
+	const { playerCodes, trackedTiers, trackedGroups } = scope;
 	const toProfile = (c: DocCampaign): ProfileCampaign => {
 		const playerCount = resolvePlayerCount(c.playerCount, c.participants.length);
 		return {
@@ -355,7 +357,7 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 		(c) =>
 			c.campaignCode &&
 			getCampaignLog(c.campaignCode) &&
-			campaignInSubject(c, uids) &&
+			campaignInSubject(c, playerCodes) &&
 			tierTracked(c.difficulty, trackedTiers) &&
 			groupTracked(c.campaignCode, trackedGroups)
 	);
@@ -370,7 +372,7 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 		if (
 			!log ||
 			c.draft ||
-			!campaignInSubject(c, uids) ||
+			!campaignInSubject(c, playerCodes) ||
 			!archiveVisible(c) ||
 			!tierTracked(c.difficulty, trackedTiers) ||
 			!groupTracked(c.campaignCode, trackedGroups)
@@ -393,7 +395,7 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 
 	const playDates: Record<string, number | null> = {};
 	for (const c of allRecords(doc)) {
-		if (c.draft || !campaignInSubject(c, uids)) continue;
+		if (c.draft || !campaignInSubject(c, playerCodes)) continue;
 		playDates[c.id] = c.finishDate ?? c.startDate ?? null;
 	}
 
@@ -403,7 +405,7 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegment {
 	const { ownedProducts, trackedGroups, mergeReturnTo, hideReturnTo } = scope;
 	const records = filterTrackedRecords(
-		subjectRecords(doc, scope.uids),
+		subjectRecords(doc, scope.playerCodes),
 		scope.trackedTiers,
 		trackedGroups
 	);
@@ -412,7 +414,7 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 	const clearGrid = (recs: CampaignRecord[]) =>
 		buildFullClearGrid(recs, ownedProducts, trackedGroups, mergeReturnTo, hideReturnTo);
 	const subjectStandalones = doc.standalones.filter(
-		(s) => !s.draft && campaignInSubject(s, scope.uids)
+		(s) => !s.draft && campaignInSubject(s, scope.playerCodes)
 	);
 	const grid = clearGrid(records);
 	const inserted = insertedSideStories(doc, records);
@@ -420,7 +422,12 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 		...subjectStandalones.flatMap((s) => {
 			const log = getCampaignLog(s.campaignCode);
 			return log
-				? [{ key: standaloneKey(s.campaignCode, s.scenario), rec: recordFor(s, log, scope.uids) }]
+				? [
+						{
+							key: standaloneKey(s.campaignCode, s.scenario),
+							rec: recordFor(s, log, scope.playerCodes)
+						}
+					]
 				: [];
 		}),
 		...inserted.map((i) => ({ key: standaloneKey('side', i.play.scenario), rec: i.rec }))
@@ -468,7 +475,7 @@ function cardClassTraitLookup(): CardLookup {
 }
 
 /** Everything read from the subject's non-draft decks. */
-function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): CardsScan {
+function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | null): CardsScan {
 	const cardUsage: Record<CardCode, number> = {};
 	const investigatorsByCampaign: Record<string, CardCode[]> = {};
 	const specialistCodes = specialistCodeSet();
@@ -484,7 +491,7 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 
 	/** One deck chain. `playId` is its campaign, or for a free deck the deck itself. */
 	function scanDeck(
-		deck: Pick<DeckRecord, 'id' | 'ownerUid' | 'investigator' | 'versions'>,
+		deck: Pick<DeckRecord, 'id' | 'ownerCode' | 'investigator' | 'versions'>,
 		play: Pick<DeckInput, 'campaignId' | 'standalone' | 'free'> & { playId: string }
 	): void {
 		const inv = deckFrontCode(deck.investigator);
@@ -513,7 +520,7 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 		const access = multiClassAccess.add(deck.investigator, chain);
 		career.add({
 			id: deck.id,
-			owner: deck.ownerUid,
+			owner: deck.ownerCode,
 			campaignId: play.campaignId,
 			standalone: play.standalone,
 			free: play.free,
@@ -529,11 +536,11 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 	// A card played is a card played: standalone decks count too. A used-once context that
 	// lands on a standalone is dropped at assembly.
 	for (const c of allRecords(doc)) {
-		if (c.draft || !campaignInSubject(c, uids)) continue;
-		const campaignInvs = subjectInvestigators(c, uids);
+		if (c.draft || !campaignInSubject(c, playerCodes)) continue;
+		const campaignInvs = subjectInvestigators(c, playerCodes);
 		if (campaignInvs.length) investigatorsByCampaign[c.id] = campaignInvs;
 		for (const deck of c.decks) {
-			if (!deckInSubject(deck.ownerUid, uids)) continue;
+			if (!deckInSubject(deck.ownerCode, playerCodes)) continue;
 			scanDeck(deck, {
 				playId: c.id,
 				campaignId: c.id,
@@ -543,7 +550,7 @@ function buildCardsSegment(doc: DatabaseDocument, uids: Set<string> | null): Car
 	}
 	const freeDeckDates: Record<string, number | null> = {};
 	for (const deck of doc.freeDecks) {
-		if (!deckInSubject(deck.ownerUid, uids)) continue;
+		if (!deckInSubject(deck.ownerCode, playerCodes)) continue;
 		freeDeckDates[deck.id] = deck.date;
 		scanDeck(deck, {
 			playId: deck.id,
@@ -587,12 +594,13 @@ function logsToken(c: DocCampaign): string {
 }
 
 function metaSig(doc: DatabaseDocument, scope: ProfileScope): string {
-	const { uids, trackedTiers, trackedGroups } = scope;
+	const { playerCodes, trackedTiers, trackedGroups } = scope;
 	const parts: string[] = [[...trackedTiers].sort().join(','), [...trackedGroups].sort().join(',')];
 	for (const c of doc.campaigns) {
-		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, uids)) continue;
+		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, playerCodes))
+			continue;
 		const pids = c.participants
-			.map((p) => p.uid)
+			.map((p) => p.playerCode)
 			.sort()
 			.join(',');
 		parts.push(
@@ -613,7 +621,7 @@ function metaSig(doc: DatabaseDocument, scope: ProfileScope): string {
 	}
 	// The standalone plays' dates feed `playDates`.
 	for (const s of doc.standalones) {
-		if (!campaignInSubject(s, uids)) continue;
+		if (!campaignInSubject(s, playerCodes)) continue;
 		parts.push(['SA', s.id, s.startDate, s.finishDate, s.draft].join('§'));
 	}
 	return hashString(parts.join('¶'));
@@ -630,14 +638,14 @@ function recordToken(c: DocCampaign): string {
 		.sort()
 		.join(',');
 	const participants = c.participants
-		.map((p) => p.uid)
+		.map((p) => p.playerCode)
 		.sort()
 		.join(',');
 	// The Core-Set purist feat reads every version of every deck.
 	const decks = c.decks
 		.map((d) =>
 			[
-				d.ownerUid ?? '',
+				d.ownerCode ?? '',
 				d.investigator.investigatorCode,
 				d.investigator.alternateFrontCode ?? '',
 				d.investigator.alternateBackCode ?? '',
@@ -662,7 +670,8 @@ function recordToken(c: DocCampaign): string {
 }
 
 function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
-	const { uids, ownedProducts, trackedGroups, trackedTiers, mergeReturnTo, hideReturnTo } = scope;
+	const { playerCodes, ownedProducts, trackedGroups, trackedTiers, mergeReturnTo, hideReturnTo } =
+		scope;
 	const parts: string[] = [
 		ownedProducts === null ? 'ALL' : [...ownedProducts].sort().join(','),
 		[...trackedGroups].sort().join(','),
@@ -671,22 +680,23 @@ function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 		`hideUntracked:${scope.hideUntrackedAchievements ? 1 : 0}`
 	];
 	for (const c of doc.campaigns) {
-		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, uids)) continue;
+		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, playerCodes))
+			continue;
 		parts.push(recordToken(c));
 	}
 	for (const s of doc.standalones) {
-		if (!campaignInSubject(s, uids)) continue;
+		if (!campaignInSubject(s, playerCodes)) continue;
 		parts.push(['SA', s.scenario, s.source, recordToken(s)].join('§'));
 	}
 	return hashString(parts.join('¶'));
 }
 
 /** A deck's owner, investigator choices and every version. */
-function deckToken(d: Pick<DeckRecord, 'id' | 'ownerUid' | 'investigator' | 'versions'>): string {
+function deckToken(d: Pick<DeckRecord, 'id' | 'ownerCode' | 'investigator' | 'versions'>): string {
 	const inv = d.investigator;
 	return [
 		d.id,
-		d.ownerUid ?? '',
+		d.ownerCode ?? '',
 		inv.investigatorCode,
 		inv.alternateFrontCode ?? '',
 		inv.alternateBackCode ?? '',
@@ -699,16 +709,16 @@ function deckToken(d: Pick<DeckRecord, 'id' | 'ownerUid' | 'investigator' | 'ver
 	].join('§');
 }
 
-function cardsSig(doc: DatabaseDocument, uids: Set<string> | null): string {
+function cardsSig(doc: DatabaseDocument, playerCodes: Set<string> | null): string {
 	const parts: string[] = [];
 	for (const c of allRecords(doc)) {
-		if (c.draft || !campaignInSubject(c, uids)) continue;
+		if (c.draft || !campaignInSubject(c, playerCodes)) continue;
 		for (const d of c.decks) {
-			if (deckInSubject(d.ownerUid, uids)) parts.push([c.id, deckToken(d)].join('§'));
+			if (deckInSubject(d.ownerCode, playerCodes)) parts.push([c.id, deckToken(d)].join('§'));
 		}
 	}
 	for (const d of doc.freeDecks) {
-		if (!deckInSubject(d.ownerUid, uids)) continue;
+		if (!deckInSubject(d.ownerCode, playerCodes)) continue;
 		parts.push(['F', d.id, d.date ?? '', deckToken(d)].join('§'));
 	}
 	return hashString(parts.join('¶'));
@@ -720,7 +730,11 @@ export function segmentSignatures(
 	key: string
 ): { meta: string; logs: string; cards: string } {
 	const scope = profileScope(doc, key);
-	return { meta: metaSig(doc, scope), logs: logsSig(doc, scope), cards: cardsSig(doc, scope.uids) };
+	return {
+		meta: metaSig(doc, scope),
+		logs: logsSig(doc, scope),
+		cards: cardsSig(doc, scope.playerCodes)
+	};
 }
 
 export function buildMetaSegmentFor(doc: DatabaseDocument, key: string): MetaSegment {
@@ -732,7 +746,7 @@ export function buildLogsSegmentFor(doc: DatabaseDocument, key: string): LogsSeg
 }
 
 export function buildCardsSegmentFor(doc: DatabaseDocument, key: string): CardsScan {
-	return buildCardsSegment(doc, subjectUids(doc, key));
+	return buildCardsSegment(doc, subjectCodes(doc, key));
 }
 
 // ─── Assembly ────────────────────────────────────────────────────────────────
@@ -742,7 +756,7 @@ export function buildSubjectIdentity(doc: DatabaseDocument, key: string): Profil
 	if (key === ACCOUNT_SUBJECT) {
 		return {
 			kind: 'account',
-			uid: ACCOUNT_SUBJECT,
+			playerCode: ACCOUNT_SUBJECT,
 			name: doc.owner.name,
 			iconCardCode: doc.owner.iconCardCode,
 			members: []
@@ -752,7 +766,7 @@ export function buildSubjectIdentity(doc: DatabaseDocument, key: string): Profil
 	if (player) {
 		return {
 			kind: 'player',
-			uid: key,
+			playerCode: key,
 			name: player.name,
 			iconCardCode: player.iconCardCode,
 			members: []
@@ -760,19 +774,19 @@ export function buildSubjectIdentity(doc: DatabaseDocument, key: string): Profil
 	}
 	const group = findPlayGroup(doc, key);
 	if (group) {
-		const members = group.memberUids.map((u) => {
+		const members = group.memberCodes.map((u) => {
 			const m = findPlayer(doc, u);
 			return { name: m?.name ?? '?', iconCardCode: m?.iconCardCode ?? null };
 		});
-		return { kind: 'group', uid: key, name: group.name, iconCardCode: null, members };
+		return { kind: 'group', playerCode: key, name: group.name, iconCardCode: null, members };
 	}
-	return { kind: 'unknown', uid: key, name: '', iconCardCode: null, members: [] };
+	return { kind: 'unknown', playerCode: key, name: '', iconCardCode: null, members: [] };
 }
 
-/** The uids of a group subject's `members`, in their order; empty for any other subject. */
-export function subjectMemberUids(doc: DatabaseDocument, key: string): string[] {
+/** The player codes of a group subject's `members`, in their order; empty for any other subject. */
+export function subjectMemberCodes(doc: DatabaseDocument, key: string): string[] {
 	if (key === ACCOUNT_SUBJECT || findPlayer(doc, key)) return [];
-	return findPlayGroup(doc, key)?.memberUids ?? [];
+	return findPlayGroup(doc, key)?.memberCodes ?? [];
 }
 
 /** Joins each card used once with the campaign of its one deck; a deck of a campaign that is not
@@ -780,14 +794,14 @@ export function subjectMemberUids(doc: DatabaseDocument, key: string): string[] 
 function resolveUsedOnce(
 	raw: Record<CardCode, UsedOnceContext>,
 	campaigns: ProfileCampaign[],
-	memberUids: string[]
+	memberCodes: string[]
 ): UsedOnceMap {
 	const byId = new Map(campaigns.map((c) => [c.id, c]));
 	const out: UsedOnceMap = {};
 	for (const [code, ctx] of Object.entries(raw)) {
 		const camp = ctx.campaignId ? byId.get(ctx.campaignId) : undefined;
 		if (!camp || !ctx.campaignId) continue;
-		const member = ctx.owner ? memberUids.indexOf(ctx.owner) : -1;
+		const member = ctx.owner ? memberCodes.indexOf(ctx.owner) : -1;
 		out[code] = {
 			investigator: ctx.investigator,
 			...(member < 0 ? {} : { member }),
@@ -835,8 +849,8 @@ export function assemblePayload(
 	seg: { meta: MetaSegment; logs: LogsSegment; cards: CardsScan },
 	settings: ProfileSettings,
 	subject: ProfileSubject,
-	/** The uids of the subject's `members`, in their order. */
-	memberUids: string[]
+	/** The player codes of the subject's `members`, in their order. */
+	memberCodes: string[]
 ): ProfilePayload {
 	const {
 		investigatorsByCampaign,
@@ -859,7 +873,7 @@ export function assemblePayload(
 		playDates,
 		playOutcomes,
 		traumaEvents: seg.logs.traumaTally.events,
-		memberUids
+		memberCodes
 	});
 	const payload: ProfilePayload = {
 		...meta,
@@ -881,7 +895,7 @@ export function assemblePayload(
 			investigatorsByCampaign,
 			cardClassTraitLookup()
 		),
-		usedOnce: resolveUsedOnce(usedOnceRaw, named, memberUids),
+		usedOnce: resolveUsedOnce(usedOnceRaw, named, memberCodes),
 		customizableUsage: customizableUsage(seg.cards.customizableUsage, playDates),
 		settings
 	};
@@ -898,6 +912,6 @@ export function buildSubjectPayload(doc: DatabaseDocument, key: string): Profile
 		},
 		pageLayouts(resolveProfileSettings(doc.profileSettings)),
 		buildSubjectIdentity(doc, key),
-		subjectMemberUids(doc, key)
+		subjectMemberCodes(doc, key)
 	);
 }

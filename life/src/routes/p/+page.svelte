@@ -46,11 +46,11 @@ to someone's hosted profile: it downloads afresh and moves to that profile's pag
 				<Button label={m.viewer_page_title()} icon={FaIconType.Import} onClick="/p/view" />
 			</div>
 			<ProfileList {doc}>
-				{#snippet actions(uid)}
+				{#snippet actions(playerCode)}
 					<Button
 						label={m.profiles_view()}
 						icon={FaIconType.ExternalLink}
-						onClick={`/p/private/${uid}`}
+						onClick={`/p/private/${playerCode}`}
 					/>
 				{/snippet}
 			</ProfileList>

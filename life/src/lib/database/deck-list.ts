@@ -109,7 +109,7 @@ function listDeck(
 }
 
 /** Every deck a roster member owns: campaign and standalone decks (drafts too), then free decks. */
-export function decksOf(doc: DatabaseDocument, ownerUid: string): ListDeck[] {
+export function decksOf(doc: DatabaseDocument, ownerCode: string): ListDeck[] {
 	const out: ListDeck[] = [];
 	for (const r of [...doc.campaigns, ...doc.standalones]) {
 		const source: DeckSource = isStandaloneRecord(r) ? 'standalone' : 'campaign';
@@ -121,12 +121,12 @@ export function decksOf(doc: DatabaseDocument, ownerUid: string): ListDeck[] {
 			draft: r.draft
 		};
 		for (const d of r.decks) {
-			if (d.ownerUid === ownerUid)
+			if (d.ownerCode === ownerCode)
 				out.push(listDeck(d, source, record, r.finishDate ?? r.startDate ?? null));
 		}
 	}
 	for (const d of doc.freeDecks) {
-		if (d.ownerUid === ownerUid) out.push(listDeck(d, 'free', null, d.date));
+		if (d.ownerCode === ownerCode) out.push(listDeck(d, 'free', null, d.date));
 	}
 	return out;
 }
@@ -134,22 +134,25 @@ export function decksOf(doc: DatabaseDocument, ownerUid: string): ListDeck[] {
 /** How many decks each roster member owns, in all and of each kind, the owner first. */
 export function deckCounts(
 	doc: DatabaseDocument
-): ({ uid: string; decks: number } & Record<DeckKind, number>)[] {
+): ({ playerCode: string; decks: number } & Record<DeckKind, number>)[] {
 	const counts = new Map(
-		allPlayers(doc).map((p) => [p.uid, { decks: 0, archive: 0, detached: 0, investigator: 0 }])
+		allPlayers(doc).map((p) => [
+			p.playerCode,
+			{ decks: 0, archive: 0, detached: 0, investigator: 0 }
+		])
 	);
-	const bump = (uid: string | null, kind: DeckKind) => {
-		const c = uid != null ? counts.get(uid) : undefined;
+	const bump = (playerCode: string | null, kind: DeckKind) => {
+		const c = playerCode != null ? counts.get(playerCode) : undefined;
 		if (!c) return;
 		c.decks++;
 		c[kind]++;
 	};
 	for (const r of [...doc.campaigns, ...doc.standalones])
 		for (const d of r.decks)
-			bump(d.ownerUid, deckKind({ source: 'campaign', versions: d.versions }));
+			bump(d.ownerCode, deckKind({ source: 'campaign', versions: d.versions }));
 	for (const d of doc.freeDecks)
-		bump(d.ownerUid, deckKind({ source: 'free', versions: d.versions }));
-	return [...counts].map(([uid, c]) => ({ uid, ...c }));
+		bump(d.ownerCode, deckKind({ source: 'free', versions: d.versions }));
+	return [...counts].map(([playerCode, c]) => ({ playerCode, ...c }));
 }
 
 export type DeckSort = 'date' | 'investigator' | 'xp' | 'upgrades' | 'name';
@@ -242,7 +245,7 @@ function filterOptions(decks: ListDeck[]): DeckFilterOptions {
 
 export function deckListData(
 	doc: DatabaseDocument,
-	ownerUid: string,
+	ownerCode: string,
 	params: DeckListParams
 ): {
 	items: ListDeck[];
@@ -252,7 +255,7 @@ export function deckListData(
 	exportableIds: string[];
 	options: DeckFilterOptions;
 } {
-	const all = decksOf(doc, ownerUid);
+	const all = decksOf(doc, ownerCode);
 	let decks = all;
 	const needle = params.name.trim().toLowerCase();
 	if (needle) decks = decks.filter((d) => matchesName(d, needle));

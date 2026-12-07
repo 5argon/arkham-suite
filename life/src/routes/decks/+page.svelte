@@ -27,7 +27,8 @@
 	onMount(async () => {
 		await ensureDatabaseLoaded();
 		const doc = databaseStore.doc;
-		if (doc && doc.players.length === 0) goto(`/decks/${doc.owner.uid}`, { replaceState: true });
+		if (doc && doc.players.length === 0)
+			goto(`/decks/${doc.owner.playerCode}`, { replaceState: true });
 	});
 </script>
 
@@ -43,19 +44,19 @@
 
 	<DatabaseGate>
 		{#snippet children(doc)}
-			{@const counts = new Map(deckCounts(doc).map((c) => [c.uid, c]))}
+			{@const counts = new Map(deckCounts(doc).map((c) => [c.playerCode, c]))}
 			<p class="text-primary-700 dark:text-primary-300 mb-3 text-sm">
 				{m.decks_page_pick_player()}
 			</p>
 			{#snippet pick(player: LocalPlayer)}
-				<a href="/decks/{player.uid}" class="no-underline">
+				<a href="/decks/{player.playerCode}" class="no-underline">
 					<ListRow class="hover:bg-primary-200 dark:hover:bg-primary-700">
 						<UserDisplay
 							username={player.name}
 							card={cardByCode(player.iconCardCode) ?? null}
 							size="sm"
 						/>
-						{@const count = counts.get(player.uid)}
+						{@const count = counts.get(player.playerCode)}
 						<div
 							class="text-primary-500 dark:text-primary-400 ml-auto flex min-w-0 flex-col items-end text-right tabular-nums"
 						>

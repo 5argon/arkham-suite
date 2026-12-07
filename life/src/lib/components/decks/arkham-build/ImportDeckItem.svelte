@@ -19,7 +19,7 @@ press on the card does, and the buttons in its last row.
 		kept: string;
 		/** arkham.build's problem with the deck, said for people. */
 		problem: string | null;
-		playerName: (uid: string) => string;
+		playerName: (playerCode: string) => string;
 		onView: () => void;
 		outlined?: boolean;
 		dimmed?: boolean;

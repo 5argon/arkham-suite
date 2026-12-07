@@ -36,19 +36,19 @@ const params = (p: Partial<DeckListParams> = {}): DeckListParams => ({
 function build() {
 	const doc = createEmptyDatabase({ name: 'Anna' });
 	const bob = addPlayer(doc, { name: 'Bob' });
-	const a = doc.owner.uid;
+	const a = doc.owner.playerCode;
 	const c = createCampaign(doc, { campaignCode: 'notz', title: 'Zealot run' });
 	updateRecordGeneral(doc, c.id, { finishDate: Date.UTC(2024, 0, 1) });
 	addDeck(doc, c.id, {
-		ownerUid: a,
+		ownerCode: a,
 		investigator: '01001',
 		versions: chain(['Roland', { '01021': 2 }], ['Roland', { '01021': 2, '01022': 1 }, 3])
 	});
-	addDeck(doc, c.id, { ownerUid: bob.uid, investigator: '01002', versions: [] });
+	addDeck(doc, c.id, { ownerCode: bob.playerCode, investigator: '01002', versions: [] });
 	const draft = createCampaign(doc, { campaignCode: 'dwl', title: 'Draft' });
 	updateRecordGeneral(doc, draft.id, { draft: true, finishDate: Date.UTC(2022, 0, 1) });
 	addDeck(doc, draft.id, {
-		ownerUid: a,
+		ownerCode: a,
 		investigator: '01002',
 		versions: chain(['Daisy', { '01030': 1 }])
 	});
@@ -60,7 +60,7 @@ function build() {
 	});
 	updateRecordGeneral(doc, sa.id, { finishDate: Date.UTC(2021, 0, 1) });
 	addDeck(doc, sa.id, {
-		ownerUid: a,
+		ownerCode: a,
 		investigator: '01004',
 		versions: chain(['Agnes', { '01060': 2 }])
 	});
@@ -72,7 +72,7 @@ function build() {
 		},
 		{ investigator: '01005', versions: [] }
 	]);
-	return { doc, a, b: bob.uid };
+	return { doc, a, b: bob.playerCode };
 }
 
 const names = (items: { name: string }[]) => items.map((d) => d.name);
@@ -105,8 +105,8 @@ describe('decksOf', () => {
 	it('counts each roster member’s decks, in all and of each kind', () => {
 		const { doc, a, b } = build();
 		expect(deckCounts(doc)).toEqual([
-			{ uid: a, decks: 5, archive: 3, detached: 1, investigator: 1 },
-			{ uid: b, decks: 1, archive: 0, detached: 0, investigator: 1 }
+			{ playerCode: a, decks: 5, archive: 3, detached: 1, investigator: 1 },
+			{ playerCode: b, decks: 1, archive: 0, detached: 0, investigator: 1 }
 		]);
 	});
 });

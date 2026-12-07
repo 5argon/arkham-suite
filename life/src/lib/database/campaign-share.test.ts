@@ -23,22 +23,28 @@ const CASS = 'CCC-2DE-FGH';
 /** A's database: owner Anna, player Bryn, a campaign with both and guest Cass, and a standalone. */
 function databaseA() {
 	const doc = createEmptyDatabase({ name: 'Anna' });
-	updatePlayer(doc, doc.owner.uid, { name: 'Anna' });
+	updatePlayer(doc, doc.owner.playerCode, { name: 'Anna' });
 	const b = addPlayer(doc, { name: 'Bryn', iconCardCode: '02002' });
 	const c = createCampaign(doc, { campaignCode: 'the_dunwich_legacy', title: 'Our Game' });
-	addParticipant(doc, c.id, { uid: doc.owner.uid, name: '' });
-	addParticipant(doc, c.id, { uid: b.uid, name: '' });
-	addParticipant(doc, c.id, { uid: CASS, name: 'Cass', iconCardCode: '05005' });
-	addDeck(doc, c.id, { ownerUid: b.uid, investigator: '01001', versions: [] });
-	addDeck(doc, c.id, { ownerUid: CASS, investigator: '01002', versions: [] });
+	addParticipant(doc, c.id, { playerCode: doc.owner.playerCode, name: '' });
+	addParticipant(doc, c.id, { playerCode: b.playerCode, name: '' });
+	addParticipant(doc, c.id, { playerCode: CASS, name: 'Cass', iconCardCode: '05005' });
+	addDeck(doc, c.id, { ownerCode: b.playerCode, investigator: '01001', versions: [] });
+	addDeck(doc, c.id, { ownerCode: CASS, investigator: '01002', versions: [] });
 	const s = createStandalone(doc, {
 		source: 'pack',
 		campaignCode: 'side',
 		scenario: 'curse_of_the_rougarou',
 		title: 'Bayou'
 	});
-	addParticipant(doc, s.id, { uid: CASS, name: 'Cass', iconCardCode: '05005' });
-	return { doc, campaignId: c.id, standaloneId: s.id, aUid: doc.owner.uid, bUid: b.uid };
+	addParticipant(doc, s.id, { playerCode: CASS, name: 'Cass', iconCardCode: '05005' });
+	return {
+		doc,
+		campaignId: c.id,
+		standaloneId: s.id,
+		aCode: doc.owner.playerCode,
+		bCode: b.playerCode
+	};
 }
 
 const read = (json: string) => readCampaignShare(JSON.parse(json));
@@ -85,13 +91,13 @@ describe('importing', () => {
 			expect(resolveParticipant(docD, p).isGuest).toBe(true);
 	});
 
-	it('a player with the same uid is matched and shown as they are here', () => {
+	it('a player with the same playerCode is matched and shown as they are here', () => {
 		const a = databaseA();
 		const [rec] = read(serializeCampaignShare(a.doc, [a.campaignId])!);
 		const docC = createEmptyDatabase({ name: 'Cassidy', iconCardCode: '06006' });
-		docC.owner.uid = CASS;
+		docC.owner.playerCode = CASS;
 		insertSharedRecords(docC, [remapRecord(docC, rec, {})]);
-		const c = docC.campaigns[0].participants.find((p) => p.uid === CASS)!;
+		const c = docC.campaigns[0].participants.find((p) => p.playerCode === CASS)!;
 		expect(resolveParticipant(docC, c)).toMatchObject({
 			name: 'Cassidy',
 			iconCardCode: '06006',
@@ -103,13 +109,13 @@ describe('importing', () => {
 		const a = databaseA();
 		const [rec] = read(serializeCampaignShare(a.doc, [a.campaignId])!);
 		const docD = createEmptyDatabase({ name: 'Dana' });
-		const dana = docD.owner.uid;
-		const out = remapRecord(docD, rec, { [a.bUid]: dana, [CASS]: dana });
-		expect(out.participants.map((p) => [p.uid, p.name])).toEqual([
-			[a.aUid, 'Anna'],
+		const dana = docD.owner.playerCode;
+		const out = remapRecord(docD, rec, { [a.bCode]: dana, [CASS]: dana });
+		expect(out.participants.map((p) => [p.playerCode, p.name])).toEqual([
+			[a.aCode, 'Anna'],
 			[dana, 'Dana']
 		]);
-		expect(out.decks.map((d) => d.ownerUid)).toEqual([dana, dana]);
+		expect(out.decks.map((d) => d.ownerCode)).toEqual([dana, dana]);
 	});
 
 	it('a player sent to an earlier guest here takes how that guest shows', () => {
@@ -117,8 +123,8 @@ describe('importing', () => {
 		const [camp, solo] = read(serializeCampaignShare(a.doc, [a.campaignId, a.standaloneId])!);
 		const docD = createEmptyDatabase({ name: 'Dana' });
 		insertSharedRecords(docD, [remapRecord(docD, solo, {})]);
-		const out = remapRecord(docD, camp, { [a.bUid]: CASS });
-		expect(out.participants.find((p) => p.uid === CASS)).toMatchObject({ name: 'Cass' });
-		expect(out.decks.map((d) => d.ownerUid)).toEqual([CASS, CASS]);
+		const out = remapRecord(docD, camp, { [a.bCode]: CASS });
+		expect(out.participants.find((p) => p.playerCode === CASS)).toMatchObject({ name: 'Cass' });
+		expect(out.decks.map((d) => d.ownerCode)).toEqual([CASS, CASS]);
 	});
 });

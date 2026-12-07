@@ -36,20 +36,28 @@ function build() {
 describe('past guests', () => {
 	it('lists each guest once, as in their latest record, most recently played first', () => {
 		const { doc, bob, early, late } = build();
-		addParticipant(doc, early.id, { uid: bob.uid, name: '' });
-		addParticipant(doc, early.id, { uid: 'ABC-2DE-FGH', name: 'Cass', iconCardCode: '01001' });
-		addParticipant(doc, late.id, { uid: 'ABC-2DE-FGH', name: 'Cassidy', iconCardCode: '01002' });
+		addParticipant(doc, early.id, { playerCode: bob.playerCode, name: '' });
+		addParticipant(doc, early.id, {
+			playerCode: 'ABC-2DE-FGH',
+			name: 'Cass',
+			iconCardCode: '01001'
+		});
+		addParticipant(doc, late.id, {
+			playerCode: 'ABC-2DE-FGH',
+			name: 'Cassidy',
+			iconCardCode: '01002'
+		});
 		const once = addOneOffGuest(doc, early.id, { name: 'Dee', iconCardCode: '01003' })!;
 		expect(pastGuests(doc)).toEqual([
 			{
-				uid: 'ABC-2DE-FGH',
+				playerCode: 'ABC-2DE-FGH',
 				name: 'Cassidy',
 				iconCardCode: '01002',
 				plays: 2,
 				lastPlayed: Date.UTC(2024, 0, 1)
 			},
 			{
-				uid: once.uid,
+				playerCode: once.playerCode,
 				name: 'Dee',
 				iconCardCode: '01003',
 				plays: 1,
@@ -60,17 +68,17 @@ describe('past guests', () => {
 
 	it('a removed player who played becomes a guest', () => {
 		const { doc, bob, early } = build();
-		addParticipant(doc, early.id, { uid: bob.uid, name: '' });
-		removePlayer(doc, bob.uid);
-		expect(pastGuests(doc).map((g) => [g.uid, g.name])).toEqual([[bob.uid, 'Bob']]);
+		addParticipant(doc, early.id, { playerCode: bob.playerCode, name: '' });
+		removePlayer(doc, bob.playerCode);
+		expect(pastGuests(doc).map((g) => [g.playerCode, g.name])).toEqual([[bob.playerCode, 'Bob']]);
 	});
 
 	it('never lists a player or a play group', () => {
 		const { doc, bob, early } = build();
-		const group = createPlayGroup(doc, { name: 'Table', memberUids: [bob.uid] });
-		addParticipant(doc, early.id, { uid: doc.owner.uid, name: '' });
+		const group = createPlayGroup(doc, { name: 'Table', memberCodes: [bob.playerCode] });
+		addParticipant(doc, early.id, { playerCode: doc.owner.playerCode, name: '' });
 		findRecord(doc, early.id)!.participants.push({
-			uid: group.uid,
+			playerCode: group.playerCode,
 			name: 'Table',
 			iconCardCode: '01001'
 		});
@@ -79,47 +87,60 @@ describe('past guests', () => {
 });
 
 describe('promoting a guest', () => {
-	it('makes them a player with their uid, written through to every record and deck', () => {
+	it('makes them a player with their playerCode, written through to every record and deck', () => {
 		const { doc, early, late } = build();
-		addParticipant(doc, early.id, { uid: 'ABC-2DE-FGH', name: 'Cass', iconCardCode: '01001' });
-		addParticipant(doc, late.id, { uid: 'ABC-2DE-FGH', name: 'Cassidy', iconCardCode: '01002' });
-		addDeck(doc, early.id, { ownerUid: 'ABC-2DE-FGH', investigator: '01001', versions: [] });
+		addParticipant(doc, early.id, {
+			playerCode: 'ABC-2DE-FGH',
+			name: 'Cass',
+			iconCardCode: '01001'
+		});
+		addParticipant(doc, late.id, {
+			playerCode: 'ABC-2DE-FGH',
+			name: 'Cassidy',
+			iconCardCode: '01002'
+		});
+		addDeck(doc, early.id, { ownerCode: 'ABC-2DE-FGH', investigator: '01001', versions: [] });
 
 		const player = promoteGuest(doc, 'ABC-2DE-FGH');
-		expect(player).toEqual({ uid: 'ABC-2DE-FGH', name: 'Cassidy', iconCardCode: '01002' });
-		expect(doc.players.map((p) => p.uid)).toContain('ABC-2DE-FGH');
+		expect(player).toEqual({ playerCode: 'ABC-2DE-FGH', name: 'Cassidy', iconCardCode: '01002' });
+		expect(doc.players.map((p) => p.playerCode)).toContain('ABC-2DE-FGH');
 		for (const r of [early, late]) {
-			const p = findRecord(doc, r.id)!.participants.find((x) => x.uid === 'ABC-2DE-FGH')!;
+			const p = findRecord(doc, r.id)!.participants.find((x) => x.playerCode === 'ABC-2DE-FGH')!;
 			expect(p).toMatchObject({ name: 'Cassidy', iconCardCode: '01002' });
 			expect(resolveParticipant(doc, p).isGuest).toBe(false);
 		}
-		expect(findRecord(doc, early.id)!.decks[0].ownerUid).toBe('ABC-2DE-FGH');
+		expect(findRecord(doc, early.id)!.decks[0].ownerCode).toBe('ABC-2DE-FGH');
 		expect(pastGuests(doc)).toEqual([]);
 	});
 
 	it('a player made a guest leaves every sub-profile and play group, and comes back to none', () => {
 		const { doc, bob, early } = build();
 		const cara = addPlayer(doc, { name: 'Cara' });
-		const group = createPlayGroup(doc, { name: 'Table', memberUids: [bob.uid, cara.uid] });
-		setSubProfiles(doc, doc.owner.uid, [bob.uid, group.uid]);
-		setSubProfiles(doc, cara.uid, [bob.uid]);
-		setSubProfiles(doc, bob.uid, [cara.uid]);
-		addParticipant(doc, early.id, { uid: bob.uid, name: '' });
+		const group = createPlayGroup(doc, {
+			name: 'Table',
+			memberCodes: [bob.playerCode, cara.playerCode]
+		});
+		setSubProfiles(doc, doc.owner.playerCode, [bob.playerCode, group.playerCode]);
+		setSubProfiles(doc, cara.playerCode, [bob.playerCode]);
+		setSubProfiles(doc, bob.playerCode, [cara.playerCode]);
+		addParticipant(doc, early.id, { playerCode: bob.playerCode, name: '' });
 
-		removePlayer(doc, bob.uid);
-		expect(doc.owner.subProfiles).toEqual([group.uid]);
-		expect(doc.players.find((p) => p.uid === cara.uid)).not.toHaveProperty('subProfiles');
-		expect(doc.playGroups[0].memberUids).toEqual([cara.uid]);
+		removePlayer(doc, bob.playerCode);
+		expect(doc.owner.subProfiles).toEqual([group.playerCode]);
+		expect(doc.players.find((p) => p.playerCode === cara.playerCode)).not.toHaveProperty(
+			'subProfiles'
+		);
+		expect(doc.playGroups[0].memberCodes).toEqual([cara.playerCode]);
 
-		const back = promoteGuest(doc, bob.uid)!;
+		const back = promoteGuest(doc, bob.playerCode)!;
 		expect(back).not.toHaveProperty('subProfiles');
-		expect(doc.owner.subProfiles).toEqual([group.uid]);
-		expect(doc.playGroups[0].memberUids).toEqual([cara.uid]);
+		expect(doc.owner.subProfiles).toEqual([group.playerCode]);
+		expect(doc.playGroups[0].memberCodes).toEqual([cara.playerCode]);
 	});
 
-	it('does nothing for a uid that is not a guest', () => {
+	it('does nothing for a playerCode that is not a guest', () => {
 		const { doc, bob } = build();
-		expect(promoteGuest(doc, bob.uid)).toBeUndefined();
+		expect(promoteGuest(doc, bob.playerCode)).toBeUndefined();
 		expect(promoteGuest(doc, 'ZZZ-ZZZ-ZZZ')).toBeUndefined();
 		expect(doc.players).toHaveLength(1);
 	});

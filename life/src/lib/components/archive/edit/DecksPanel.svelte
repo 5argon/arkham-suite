@@ -91,7 +91,7 @@ Standalone Mode XP tier; a multi-handed solo numbers each deck's hand.
 		const owners = inheritedOwners(matches, replaced);
 		decks.forEach((d, i) =>
 			databaseStore.addDeck(recordId, {
-				ownerUid: owners[i],
+				ownerCode: owners[i],
 				investigator: d.investigator,
 				versions: d.versions
 			})
@@ -126,8 +126,8 @@ Standalone Mode XP tier; a multi-handed solo numbers each deck's hand.
 	}
 
 	let assignOwnerDeck = $state<ResolvedDeck | null>(null);
-	function assignOwner(ownerUid: string | null) {
-		if (assignOwnerDeck) databaseStore.assignDeckOwner(recordId, assignOwnerDeck.id, ownerUid);
+	function assignOwner(ownerCode: string | null) {
+		if (assignOwnerDeck) databaseStore.assignDeckOwner(recordId, assignOwnerDeck.id, ownerCode);
 		assignOwnerDeck = null;
 	}
 	const assignLabel = (deck: ResolvedDeck) =>
@@ -284,8 +284,8 @@ Standalone Mode XP tier; a multi-handed solo numbers each deck's hand.
 		<PickButton class="text-sm text-black dark:text-white" onclick={() => assignOwner(null)}>
 			{m.archive_deck_no_owner()}
 		</PickButton>
-		{#each players as player (player.uid)}
-			<PickButton onclick={() => assignOwner(player.uid)}>
+		{#each players as player (player.playerCode)}
+			<PickButton onclick={() => assignOwner(player.playerCode)}>
 				<UserDisplay
 					username={player.name}
 					card={cardByCode(player.iconCardCode) ?? null}

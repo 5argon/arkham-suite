@@ -15,7 +15,7 @@ standalones (with whose deck it is there), or recorded without a campaign.
 		/** Versions in the file. */
 		total: number;
 		/** The name of a roster member. */
-		playerName: (uid: string) => string;
+		playerName: (playerCode: string) => string;
 	}
 	let { standing, total, playerName }: Props = $props();
 </script>
@@ -24,7 +24,7 @@ standalones (with whose deck it is there), or recorded without a campaign.
 	<span class="text-primary-500 dark:text-primary-400">{m.decks_arkham_build_new()}</span>
 {:else if standing.kind === 'recorded'}
 	<ul class="flex flex-col gap-1">
-		{#each standing.places as place (place.recordId + (place.ownerUid ?? ''))}
+		{#each standing.places as place (place.recordId + (place.ownerCode ?? ''))}
 			<li class="flex min-w-0 items-start gap-1.5">
 				{#if place.standalone}
 					<Chip>{m.decks_arkham_build_in_standalone()}</Chip>
@@ -56,7 +56,7 @@ standalones (with whose deck it is there), or recorded without a campaign.
 	</ul>
 {:else}
 	<span>
-		<span class="block text-black dark:text-white">{playerName(standing.deck.ownerUid)}</span>
+		<span class="block text-black dark:text-white">{playerName(standing.deck.ownerCode)}</span>
 		<span class="block text-xs">
 			{#if standing.missing > 0}
 				{m.decks_arkham_build_detached_missing()}

@@ -14,14 +14,20 @@
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
+	import PlayerCodeField from '$lib/components/PlayerCodeField.svelte';
 	import PlayerIdentityForm from '$lib/components/PlayerIdentityForm.svelte';
 	import OpenDatabaseFile from '$lib/components/database/OpenDatabaseFile.svelte';
 	import SectionCard from '$lib/components/SectionCard.svelte';
 	import { randomPlayerCard } from '$lib/card-data';
 	import { databaseStore } from '$lib/database/database.svelte';
+	import { checkPlayerCode } from '$lib/database/document';
 
 	let name = $state('');
 	let selectedCard = $state<Card | null>(randomPlayerCard());
+	/** A player code kept from another database; blank makes a new one. Only its shape is checked:
+	 *  the open database, if any, is the one being replaced. */
+	let playerCode = $state('');
+	const codeCheck = $derived(playerCode.trim() ? checkPlayerCode(null, playerCode) : null);
 	let busy = $state(false);
 	// Seeds ProfileSettings.trackedTiers: only plays on these difficulties count toward stats.
 	let trackedTiers = $state<Set<DifficultyTier>>(new Set<DifficultyTier>(['standard', 'hard']));
@@ -32,7 +38,9 @@
 		trackedTiers = next;
 	}
 
-	const canCreate = $derived(!busy && selectedCard !== null && trackedTiers.size > 0);
+	const canCreate = $derived(
+		!busy && selectedCard !== null && trackedTiers.size > 0 && (codeCheck === null || codeCheck.ok)
+	);
 
 	/** The new owner, while replacing an open database waits for a yes. */
 	let pending = $state<{ name: string; card: Card | null } | null>(null);
@@ -52,7 +60,11 @@
 	async function create(fields: { name: string; card: Card | null }) {
 		busy = true;
 		await databaseStore.createNew(
-			{ name: fields.name, iconCardCode: fields.card?.code },
+			{
+				name: fields.name,
+				iconCardCode: fields.card?.code,
+				playerCode: codeCheck?.ok ? codeCheck.playerCode : undefined
+			},
 			{ trackedTiers: ALL_TIERS.filter((t) => trackedTiers.has(t)) }
 		);
 		goto('/');
@@ -75,6 +87,17 @@
 			canSubmit={canCreate}
 			onSubmit={handleCreate}
 		>
+			<div>
+				<PlayerCodeField
+					label={m.database_new_code()}
+					bind:value={playerCode}
+					placeholder={m.players_code_blank_new()}
+					check={codeCheck}
+				/>
+				<p class="text-primary-500 dark:text-primary-400 mt-1 text-xs">
+					{m.database_new_code_help()}
+				</p>
+			</div>
 			<!-- Difficulties only filter campaigns; a player-cards-only build keeps the default. -->
 			{#if !playerCardsOnly}
 				<div>

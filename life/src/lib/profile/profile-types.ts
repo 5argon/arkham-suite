@@ -25,8 +25,8 @@ import type {
 /** Who a profile is about, baked in so a compiled profile renders its own header. */
 export interface ProfileSubject {
 	kind: 'account' | 'player' | 'group' | 'unknown';
-	/** `'__account__'`, a roster member uid or a play-group uid. */
-	uid: string;
+	/** `'__account__'`, a roster member player code or a play group code. */
+	playerCode: string;
 	name: string;
 	/** The avatar's investigator code; null for groups. */
 	iconCardCode: string | null;
@@ -52,7 +52,7 @@ export interface ProfileCampaign {
 
 /** The one deck behind a card used exactly once. */
 export interface UsedOnceContext {
-	/** The player's uid; null when no one owns the deck. */
+	/** The player's player code; null when no one owns the deck. */
 	owner: string | null;
 	investigator: CardCode;
 	/** Null for a free deck. */
@@ -180,7 +180,7 @@ export interface DeckChoice {
 /** One deck chain the subject played, from its investigator and its versions. */
 export interface DeckEntry {
 	id: string;
-	/** The player's uid; null when no one owns it. */
+	/** The player's player code; null when no one owns it. */
 	owner: string | null;
 	/** The campaign or standalone it was played in; null for a free deck. */
 	campaignId: string | null;

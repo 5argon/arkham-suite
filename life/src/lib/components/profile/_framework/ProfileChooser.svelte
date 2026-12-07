@@ -52,7 +52,7 @@
 		<section>
 			<SectionLabel variant="heading">{title}</SectionLabel>
 			<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-				{#each list as p (p.subject.uid)}
+				{#each list as p (p.subject.playerCode)}
 					{@render choice(p)}
 				{/each}
 			</div>

@@ -1,5 +1,5 @@
 /** What the open database holds, in numbers. */
-import { allRecords, rosterUids, type DatabaseDocument } from './document';
+import { allRecords, rosterCodes, type DatabaseDocument } from './document';
 
 export interface DatabaseOverview {
 	campaigns: number;
@@ -15,7 +15,7 @@ export interface DatabaseOverview {
 
 export function databaseOverview(doc: DatabaseDocument): DatabaseOverview {
 	const records = allRecords(doc);
-	const roster = rosterUids(doc);
+	const roster = rosterCodes(doc);
 	const dates = doc.campaigns
 		.flatMap((c) => [c.startDate, c.finishDate])
 		.filter((date) => date != null);

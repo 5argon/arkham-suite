@@ -8,7 +8,7 @@
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { findPlayer } from '$lib/database/document';
 
-	const uid = $derived(page.params.uid ?? '');
+	const playerCode = $derived(page.params.playerCode ?? '');
 	/** With only the owner on the roster, the player picker is skipped on the way in and out. */
 	const back = $derived(
 		databaseStore.doc && databaseStore.doc.players.length === 0
@@ -29,12 +29,12 @@
 
 	<DatabaseGate>
 		{#snippet children(doc)}
-			{@const player = findPlayer(doc, uid)}
+			{@const player = findPlayer(doc, playerCode)}
 			{#if player}
 				<div class="mb-4 flex justify-center">
 					<UserDisplay username={player.name} card={cardByCode(player.iconCardCode) ?? null} />
 				</div>
-				{#key player.uid}
+				{#key player.playerCode}
 					<PlayerDecks {doc} {player} />
 				{/key}
 			{:else}

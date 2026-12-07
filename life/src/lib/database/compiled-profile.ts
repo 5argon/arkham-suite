@@ -9,10 +9,10 @@ import { DatabaseError } from './errors';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
 
 /** Bumped on every breaking change to the file's shape; see compiled-profile-versions.md. */
-export const COMPILED_PROFILE_VERSION = 1;
+export const COMPILED_PROFILE_VERSION = 2;
 
 /** The oldest format whose blob shapes the current widgets read. */
-const MIN_COMPILED_PROFILE_VERSION = 1;
+const MIN_COMPILED_PROFILE_VERSION = 2;
 
 function omit<T extends object, K extends keyof T>(obj: T, keys: readonly K[]): Omit<T, K> {
 	const out = { ...obj };
@@ -92,11 +92,11 @@ export function makeCompiledProfileFile(
  *  sub-profile loses any of its own, and only the first of a subject stays. */
 export function parseCompiledProfileFile(value: unknown): CompiledProfileFile {
 	const { subProfiles, ...file } = parseEnvelope(value);
-	const seen = new Set([file.subject.uid]);
+	const seen = new Set([file.subject.playerCode]);
 	const subs = (Array.isArray(subProfiles) ? subProfiles : []).flatMap((nested) => {
 		const { subProfiles: _, ...sub } = parseEnvelope(nested);
-		if (seen.has(sub.subject.uid)) return [];
-		seen.add(sub.subject.uid);
+		if (seen.has(sub.subject.playerCode)) return [];
+		seen.add(sub.subject.playerCode);
 		return [sub];
 	});
 	return subs.length ? { ...file, subProfiles: subs } : file;
@@ -120,7 +120,7 @@ function parseEnvelope(value: unknown): CompiledProfileFile {
 	if (v.v < MIN_COMPILED_PROFILE_VERSION) {
 		throw new DatabaseError('profile-too-old', { found: v.v });
 	}
-	if (typeof (v.subject as Partial<ProfileSubject> | undefined)?.uid !== 'string') {
+	if (typeof (v.subject as Partial<ProfileSubject> | undefined)?.playerCode !== 'string') {
 		throw new DatabaseError('profile-unrecognized');
 	}
 	return value as CompiledProfileFile;

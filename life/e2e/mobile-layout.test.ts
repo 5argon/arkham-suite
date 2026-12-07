@@ -61,7 +61,7 @@ test('profile pages fit an iPhone screen', async ({ page }) => {
 	test.skip(!DB, 'Set LIFE_E2E_DB to an .ahlifedb file to run this test.');
 	test.setTimeout(15 * 60_000);
 	const doc = JSON.parse(gunzipSync(readFileSync(DB!)).toString('utf8'));
-	const profile = `/p/private/${doc.owner.uid}`;
+	const profile = `/p/private/${doc.owner.playerCode}`;
 
 	page.on('dialog', (d) => d.accept());
 	await page.goto('/', { waitUntil: 'networkidle' });

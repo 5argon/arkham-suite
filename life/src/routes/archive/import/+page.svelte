@@ -100,15 +100,15 @@
 	const pickingCurrent = $derived(
 		picking
 			? ((picking.recordId ? recordMapping(overview, own[picking.recordId]) : overview)[
-					picking.from.uid
-				] ?? picking.from.uid)
+					picking.from.playerCode
+				] ?? picking.from.playerCode)
 			: null
 	);
-	function picked(toUid: string) {
+	function picked(toCode: string) {
 		if (!picking) return;
 		if (picking.recordId)
-			own = pickForOne(overview, own, picking.recordId, picking.from.uid, toUid);
-		else ({ overview, own } = pickForAll(overview, own, picking.from.uid, toUid));
+			own = pickForOne(overview, own, picking.recordId, picking.from.playerCode, toCode);
+		else ({ overview, own } = pickForAll(overview, own, picking.from.playerCode, toCode));
 		picking = null;
 	}
 
@@ -136,7 +136,7 @@
 				r.decks.map((d) => ({
 					investigator: d.investigator,
 					versions: d.versions,
-					ownerUid: d.ownerUid
+					ownerCode: d.ownerCode
 				}))
 			)
 		);
@@ -217,8 +217,8 @@
 				<SectionSeparator title={m.archive_import_overview()} />
 				<HelpParagraph>{m.archive_import_players_help()}</HelpParagraph>
 				<div class="mb-6 flex flex-col gap-2">
-					{#each players as p (p.uid)}
-						{@const changed = changedIn(own, p.uid)}
+					{#each players as p (p.playerCode)}
+						{@const changed = changedIn(own, p.playerCode)}
 						<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
 							<div class="flex min-w-0 flex-1 basis-56 flex-col">
 								<UserDisplay
@@ -227,7 +227,7 @@
 									size="sm"
 								/>
 								<span class="text-primary-500 dark:text-primary-400 pl-9.5 text-xs">
-									<span class="font-mono">{p.uid}</span> · {m.archive_import_player_plays({
+									<span class="font-mono">{p.playerCode}</span> · {m.archive_import_player_plays({
 										count: p.plays
 									})} · {m.archive_import_player_decks({ count: p.decks })}
 								</span>
@@ -248,7 +248,7 @@
 								<FaIcon icon={FaIconType.RightSingle} />
 							</span>
 							<ImportTargetButton
-								target={importTarget(doc, guests, p, overview[p.uid] ?? p.uid)}
+								target={importTarget(doc, guests, p, overview[p.playerCode] ?? p.playerCode)}
 								label={m.archive_import_goes_to({ name: p.name })}
 								onclick={() => (picking = { from: p, recordId: null })}
 							/>

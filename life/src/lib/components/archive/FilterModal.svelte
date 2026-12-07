@@ -52,7 +52,7 @@ until Apply.
 
 	const campaignName = $derived(new Map(options.campaigns.map((c) => [c.code, c.name])));
 	const campaignProduct = (code: string) => campaignToProductMap[code as Campaign] ?? null;
-	const player = $derived(new Map(options.players.map((p) => [p.uid, p])));
+	const player = $derived(new Map(options.players.map((p) => [p.playerCode, p])));
 	const investigatorCards = $derived(
 		options.investigators.flatMap((o) => cardByCode(o.code) ?? []) as Card[]
 	);
@@ -65,8 +65,8 @@ until Apply.
 		);
 
 	/** Adds the group's members, or removes them when all are already selected. */
-	function toggleGroup(memberUids: string[]) {
-		const members = memberUids.filter((u) => player.has(u));
+	function toggleGroup(memberCodes: string[]) {
+		const members = memberCodes.filter((u) => player.has(u));
 		const selected = drafts.who;
 		const allOn = members.length > 0 && members.every((u) => selected.has(u));
 		const next = new Set(selected);
@@ -136,11 +136,11 @@ until Apply.
 						<span class="text-primary-500 dark:text-primary-400 text-xs"
 							>{m.archive_filter_play_group_shortcut()}</span
 						>
-						{#each playGroups as g (g.uid)}
+						{#each playGroups as g (g.playerCode)}
 							<Button
 								label={g.name}
 								icon={FaIconType.PlayGroup}
-								onClick={() => toggleGroup(g.memberUids)}
+								onClick={() => toggleGroup(g.memberCodes)}
 							/>
 						{/each}
 					</div>
@@ -149,8 +149,8 @@ until Apply.
 					label={m.archive_filter_players()}
 					items={options.players}
 					searchKeys={['name']}
-					filter={(p) => !drafts.who.has(p.uid)}
-					onSelect={(p) => add('who', p.uid)}
+					filter={(p) => !drafts.who.has(p.playerCode)}
+					onSelect={(p) => add('who', p.playerCode)}
 					fuzzyThreshold={0.3}
 				>
 					{#snippet renderItem(item)}
@@ -162,14 +162,14 @@ until Apply.
 					{/snippet}
 					{#snippet selectedItems()}
 						<div class="mt-2 space-y-1" class:hidden={drafts.who.size === 0}>
-							{#each [...drafts.who] as uid (uid)}
+							{#each [...drafts.who] as playerCode (playerCode)}
 								<div
 									class="hover:bg-primary-100 dark:hover:bg-primary-800 flex items-center gap-2 rounded p-1.5"
 								>
-									{@render removeButton('who', uid)}
+									{@render removeButton('who', playerCode)}
 									<UserDisplay
-										username={player.get(uid)?.name ?? uid}
-										card={cardByCode(player.get(uid)?.iconCardCode ?? '') ?? null}
+										username={player.get(playerCode)?.name ?? playerCode}
+										card={cardByCode(player.get(playerCode)?.iconCardCode ?? '') ?? null}
 										size="sm"
 									/>
 								</div>

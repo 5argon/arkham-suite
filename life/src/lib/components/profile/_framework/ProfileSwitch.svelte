@@ -41,7 +41,7 @@
 		aria-label={m.framework_page_switch_profile()}
 		class="border-primary-300 dark:border-primary-600 dark:bg-primary-950/40 flex max-w-full overflow-hidden rounded-xl border bg-white/70"
 	>
-		{#each profiles as p (p.subject.uid)}
+		{#each profiles as p (p.subject.playerCode)}
 			{@const card = p.subject.iconCardCode ? cardByCode(p.subject.iconCardCode) : undefined}
 			{@const current = p.base === base}
 			<a

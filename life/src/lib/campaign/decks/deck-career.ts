@@ -157,7 +157,7 @@ function deckOptions(
 
 export interface DeckInput {
 	id: string;
-	/** The player's uid; null when no one owns it. */
+	/** The player's player code; null when no one owns it. */
 	owner: string | null;
 	/** Null for a free deck. */
 	campaignId: string | null;

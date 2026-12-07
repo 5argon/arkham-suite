@@ -1,6 +1,6 @@
 <!--
 @component
-Pick who an imported player becomes: whoever has their UID here (or a new guest as the file has
+Pick who an imported player becomes: whoever has their player code here (or a new guest as the file has
 them), one of this database's players, or one of its guests.
 -->
 <script lang="ts">
@@ -23,12 +23,12 @@ them), one of this database's players, or one of its guests.
 		from: CampaignParticipant | null;
 		/** Who they go to now. */
 		current: string | null;
-		onPick: (toUid: string) => void;
+		onPick: (toCode: string) => void;
 		onClose: () => void;
 	}
 	let { doc, guests, from, current, onPick, onClose }: Props = $props();
 
-	const keep = $derived(from ? importTarget(doc, guests, from, from.uid) : null);
+	const keep = $derived(from ? importTarget(doc, guests, from, from.playerCode) : null);
 	const keepNote = $derived(
 		keep?.kind === 'player'
 			? m.archive_import_keep_player()
@@ -36,11 +36,11 @@ them), one of this database's players, or one of its guests.
 				? m.archive_import_keep_guest()
 				: m.archive_import_keep_new()
 	);
-	const players = $derived(allPlayers(doc).filter((p) => p.uid !== from?.uid));
-	const otherGuests = $derived(guests.filter((g) => g.uid !== from?.uid));
+	const players = $derived(allPlayers(doc).filter((p) => p.playerCode !== from?.playerCode));
+	const otherGuests = $derived(guests.filter((g) => g.playerCode !== from?.playerCode));
 
-	const chosen = (uid: string) =>
-		uid === current ? 'bg-secondary-500/15 ring-secondary-500 ring-1' : '';
+	const chosen = (playerCode: string) =>
+		playerCode === current ? 'bg-secondary-500/15 ring-secondary-500 ring-1' : '';
 </script>
 
 {#snippet person(p: CampaignParticipant, note: string)}
@@ -57,8 +57,8 @@ them), one of this database's players, or one of its guests.
 	{#if from && keep}
 		<div class="flex flex-col gap-4 py-2">
 			<PickButton
-				class="flex items-center gap-2 {chosen(from.uid)}"
-				onclick={() => onPick(from.uid)}
+				class="flex items-center gap-2 {chosen(from.playerCode)}"
+				onclick={() => onPick(from.playerCode)}
 			>
 				{@render person(keep, keepNote)}
 			</PickButton>
@@ -69,10 +69,10 @@ them), one of this database's players, or one of its guests.
 						{m.archive_import_group_players()}
 					</p>
 					<div class="grid grid-cols-1 gap-1 sm:grid-cols-2">
-						{#each players as p (p.uid)}
+						{#each players as p (p.playerCode)}
 							<PickButton
-								class="flex items-center gap-2 {chosen(p.uid)}"
-								onclick={() => onPick(p.uid)}
+								class="flex items-center gap-2 {chosen(p.playerCode)}"
+								onclick={() => onPick(p.playerCode)}
 							>
 								{@render person(p, '')}
 							</PickButton>
@@ -87,12 +87,12 @@ them), one of this database's players, or one of its guests.
 						{m.archive_import_group_guests()}
 					</p>
 					<div class="grid grid-cols-1 gap-1 sm:grid-cols-2">
-						{#each otherGuests as g (g.uid)}
+						{#each otherGuests as g (g.playerCode)}
 							<PickButton
-								class="flex items-center gap-2 {chosen(g.uid)}"
-								onclick={() => onPick(g.uid)}
+								class="flex items-center gap-2 {chosen(g.playerCode)}"
+								onclick={() => onPick(g.playerCode)}
 							>
-								{@render person(g, g.uid)}
+								{@render person(g, g.playerCode)}
 							</PickButton>
 						{/each}
 					</div>

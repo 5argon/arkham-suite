@@ -12,7 +12,8 @@ order: 1
 
 Everything you record goes in one database in this browser. Press **Create new database** on the
 home page. Type your name and pick a player card as your icon, then press **Create database**. You
-are the first player in it.
+are the first player in it. If you had a player code in another database, type it in **Your player
+code**. Otherwise you get a new one.
 
 <DocButton href="/new" label="Create a database" icon={FaIconType.RightSingle} />
 
@@ -23,7 +24,8 @@ why.
 ## Add the people you play with
 
 Open **Players & Play Groups** and press **Add player** for each person you record decks for, such
-as family at your table. Each player gets a profile of their own.
+as family at your table. Each player gets a profile of their own, and a player code. When they keep
+their own database too, type in their code from it.
 
 <DocButton href="/players" label="Open Players & Play Groups" icon={FaIconType.RightSingle} />
 

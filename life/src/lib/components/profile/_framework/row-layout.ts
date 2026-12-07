@@ -1,18 +1,18 @@
 /**
- * Pure helpers for the layout editor. Editor rows carry a transient `_uid` for `{#each}` keys;
+ * Pure helpers for the layout editor. Editor rows carry a transient `_playerCode` for `{#each}` keys;
  * `toStoredRows` strips it and drops empty rows.
  */
 import type { ProfileRow, SplitSide, WidgetSlot } from '$lib/campaign/profile/profile-settings';
 
 export type SlotSide = 'full' | SplitSide;
 
-export type EditorRow = ProfileRow & { _uid: string };
+export type EditorRow = ProfileRow & { _playerCode: string };
 
 let seq = 0;
-const newUid = (): string => `row${seq++}`;
+const newCode = (): string => `row${seq++}`;
 
 export function toEditorRows(rows: ProfileRow[]): EditorRow[] {
-	return rows.map((r) => ({ ...r, _uid: newUid() }) as EditorRow);
+	return rows.map((r) => ({ ...r, _playerCode: newCode() }) as EditorRow);
 }
 
 export function toStoredRows(rows: EditorRow[]): ProfileRow[] {
@@ -35,8 +35,8 @@ export function toStoredRows(rows: EditorRow[]): ProfileRow[] {
 export function insertRowAt(rows: EditorRow[], gap: number, kind: 'full' | 'split'): EditorRow[] {
 	const row: EditorRow =
 		kind === 'full'
-			? { _uid: newUid(), kind: 'full', slot: null }
-			: { _uid: newUid(), kind: 'split', left: null, right: null };
+			? { _playerCode: newCode(), kind: 'full', slot: null }
+			: { _playerCode: newCode(), kind: 'split', left: null, right: null };
 	const clamped = Math.max(0, Math.min(gap, rows.length));
 	const next = [...rows];
 	next.splice(clamped, 0, row);

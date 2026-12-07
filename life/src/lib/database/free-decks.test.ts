@@ -46,7 +46,7 @@ const asChain = (investigator: string, versions: DeckVersion[]) => ({
 function seed() {
 	const doc = createEmptyDatabase({ name: 'Anna' });
 	const bob = addPlayer(doc, { name: 'Bob' });
-	return { doc, aUid: doc.owner.uid, bUid: bob.uid };
+	return { doc, aCode: doc.owner.playerCode, bCode: bob.playerCode };
 }
 
 describe('free decks in the document', () => {
@@ -56,8 +56,8 @@ describe('free decks in the document', () => {
 	});
 
 	it('adds decks and investigator-only plays for a roster member only', () => {
-		const { doc, aUid } = seed();
-		const added = addFreeDecks(doc, aUid, [
+		const { doc, aCode } = seed();
+		const added = addFreeDecks(doc, aCode, [
 			{ investigator: '01001', versions: chain('01001', 2, 1).reverse() },
 			{ investigator: '01002', versions: [], date: 1_700_000_000_000 }
 		]);
@@ -73,19 +73,19 @@ describe('free decks in the document', () => {
 	});
 
 	it('moves a deck only to a roster member, and changes its date', () => {
-		const { doc, aUid, bUid } = seed();
-		const [deck] = addFreeDecks(doc, aUid, [{ investigator: '01001', versions: [] }]);
-		updateFreeDeck(doc, deck.id, { ownerUid: 'ZZZ-2DE-FGH' });
-		expect(findFreeDeck(doc, deck.id)?.ownerUid).toBe(aUid);
-		updateFreeDeck(doc, deck.id, { ownerUid: bUid, date: 5 });
-		expect(findFreeDeck(doc, deck.id)).toMatchObject({ ownerUid: bUid, date: 5 });
+		const { doc, aCode, bCode } = seed();
+		const [deck] = addFreeDecks(doc, aCode, [{ investigator: '01001', versions: [] }]);
+		updateFreeDeck(doc, deck.id, { ownerCode: 'ZZZ-2DE-FGH' });
+		expect(findFreeDeck(doc, deck.id)?.ownerCode).toBe(aCode);
+		updateFreeDeck(doc, deck.id, { ownerCode: bCode, date: 5 });
+		expect(findFreeDeck(doc, deck.id)).toMatchObject({ ownerCode: bCode, date: 5 });
 		updateFreeDeck(doc, deck.id, { date: null });
 		expect(findFreeDeck(doc, deck.id)?.date).toBeNull();
 	});
 
 	it('removes decks by id', () => {
-		const { doc, aUid } = seed();
-		const added = addFreeDecks(doc, aUid, [
+		const { doc, aCode } = seed();
+		const added = addFreeDecks(doc, aCode, [
 			{ investigator: '01001', versions: [] },
 			{ investigator: '01002', versions: [] }
 		]);
@@ -94,12 +94,12 @@ describe('free decks in the document', () => {
 	});
 
 	it('removing a player takes their free decks with them', () => {
-		const { doc, aUid, bUid } = seed();
-		addFreeDecks(doc, aUid, [{ investigator: '01001', versions: [] }]);
-		addFreeDecks(doc, bUid, [{ investigator: '01002', versions: [] }]);
-		removePlayer(doc, bUid);
-		expect(freeDecksOf(doc, bUid)).toEqual([]);
-		expect(freeDecksOf(doc, aUid)).toHaveLength(1);
+		const { doc, aCode, bCode } = seed();
+		addFreeDecks(doc, aCode, [{ investigator: '01001', versions: [] }]);
+		addFreeDecks(doc, bCode, [{ investigator: '01002', versions: [] }]);
+		removePlayer(doc, bCode);
+		expect(freeDecksOf(doc, bCode)).toEqual([]);
+		expect(freeDecksOf(doc, aCode)).toHaveLength(1);
 	});
 });
 
@@ -114,11 +114,11 @@ describe('deck identity', () => {
 	});
 
 	it('a campaign deck replaces the free deck it shares any version with', () => {
-		const { doc, aUid } = seed();
-		const [early] = addFreeDecks(doc, aUid, [
+		const { doc, aCode } = seed();
+		const [early] = addFreeDecks(doc, aCode, [
 			{ investigator: '01001', versions: chain('01001', 1, 2) }
 		]);
-		addFreeDecks(doc, aUid, [{ investigator: '01001', versions: chain('01001', 7) }]);
+		addFreeDecks(doc, aCode, [{ investigator: '01001', versions: chain('01001', 7) }]);
 		// The campaign's chain is the same deck, upgraded further.
 		const [m] = freeDeckMatches(doc, [asChain('01001', chain('01001', 1, 2, 3))]);
 		expect(m.same.map((d) => d.id)).toEqual([early.id]);
@@ -126,33 +126,33 @@ describe('deck identity', () => {
 	});
 
 	it('the same id under another investigator is another deck', () => {
-		const { doc, aUid } = seed();
-		addFreeDecks(doc, aUid, [{ investigator: '01001', versions: chain('01001', 1) }]);
+		const { doc, aCode } = seed();
+		addFreeDecks(doc, aCode, [{ investigator: '01001', versions: chain('01001', 1) }]);
 		const matches = freeDeckMatches(doc, [asChain('01002', chain('01002', 1))]);
 		expect(hasFreeDeckMatch(matches)).toBe(false);
 	});
 
 	it('offers deck-less entries of the same investigator, never decklists', () => {
-		const { doc, aUid, bUid } = seed();
-		const [placeholder] = addFreeDecks(doc, aUid, [{ investigator: '01001', versions: [] }]);
-		const [other] = addFreeDecks(doc, bUid, [{ investigator: '01001', versions: [] }]);
-		addFreeDecks(doc, aUid, [{ investigator: '01002', versions: [] }]);
-		addFreeDecks(doc, aUid, [{ investigator: '01001', versions: chain('01001', 9) }]);
+		const { doc, aCode, bCode } = seed();
+		const [placeholder] = addFreeDecks(doc, aCode, [{ investigator: '01001', versions: [] }]);
+		const [other] = addFreeDecks(doc, bCode, [{ investigator: '01001', versions: [] }]);
+		addFreeDecks(doc, aCode, [{ investigator: '01002', versions: [] }]);
+		addFreeDecks(doc, aCode, [{ investigator: '01001', versions: chain('01001', 9) }]);
 		// An investigator added to a campaign without a deck has no versions.
 		const [m] = freeDeckMatches(doc, [asChain('01001', [])]);
 		expect(m.same).toEqual([]);
 		expect(m.sameInvestigator.map((d) => d.id)).toEqual([placeholder.id, other.id]);
 		// A deck whose player is known offers only that player's entries.
-		const [owned] = freeDeckMatches(doc, [{ ...asChain('01001', []), ownerUid: bUid }]);
+		const [owned] = freeDeckMatches(doc, [{ ...asChain('01001', []), ownerCode: bCode }]);
 		expect(owned.sameInvestigator.map((d) => d.id)).toEqual([other.id]);
 	});
 
 	it('each replaced free deck lends its owner to one campaign deck', () => {
-		const { doc, aUid, bUid } = seed();
-		const [same] = addFreeDecks(doc, bUid, [
+		const { doc, aCode, bCode } = seed();
+		const [same] = addFreeDecks(doc, bCode, [
 			{ investigator: '01001', versions: chain('01001', 1) }
 		]);
-		const [maybe] = addFreeDecks(doc, aUid, [{ investigator: '01002', versions: [] }]);
+		const [maybe] = addFreeDecks(doc, aCode, [{ investigator: '01002', versions: [] }]);
 		const matches = freeDeckMatches(doc, [
 			asChain('01001', chain('01001', 1, 2)),
 			asChain('01002', []),
@@ -160,20 +160,20 @@ describe('deck identity', () => {
 			asChain('01003', [])
 		]);
 		expect(inheritedOwners(matches, new Set([same.id, maybe.id]))).toEqual([
-			bUid,
-			aUid,
+			bCode,
+			aCode,
 			null,
 			null
 		]);
 		// An entry left in place lends nothing.
-		expect(inheritedOwners(matches, new Set([same.id]))).toEqual([bUid, null, null, null]);
+		expect(inheritedOwners(matches, new Set([same.id]))).toEqual([bCode, null, null, null]);
 	});
 
 	it('a free import leaves out recorded decks and repeats', () => {
-		const { doc, aUid } = seed();
+		const { doc, aCode } = seed();
 		const c = createCampaign(doc, { campaignCode: 'notz', title: 'C' });
-		addDeck(doc, c.id, { ownerUid: aUid, investigator: '01001', versions: chain('01001', 1, 2) });
-		addFreeDecks(doc, aUid, [{ investigator: '01002', versions: chain('01002', 5) }]);
+		addDeck(doc, c.id, { ownerCode: aCode, investigator: '01001', versions: chain('01001', 1, 2) });
+		addFreeDecks(doc, aCode, [{ investigator: '01002', versions: chain('01002', 5) }]);
 
 		const sorted = sortFreeImport(doc, [
 			asChain('01001', chain('01001', 2)), // in the campaign

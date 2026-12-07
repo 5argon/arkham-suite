@@ -101,5 +101,7 @@
 	"database_open_replace_unreadable": "Loading this file replaces the database stored in this browser, and it hasn't been downloaded. Load it anyway?",
 	"database_load_error_next": "Load a database file or start a new one. Either replaces it in this browser.",
 	"database_load_error_downloaded": "Downloaded.",
-	"database_load_error_download": "Download what's stored, in case it can be recovered later"
+	"database_load_error_download": "Download what's stored, in case it can be recovered later",
+	"database_new_code": "Your player code (optional)",
+	"database_new_code_help": "Type the player code you had in another database, so files that recorded you still match."
 }

@@ -6,7 +6,7 @@
 	"profiles_compile_title": "Compile Profile",
 	"profiles_compile_description": "Export the profile of any player or play group in this database as a file.",
 	"profiles_no_database_create_profile": "No database in this browser yet — create one to start a profile.",
-	"profiles_uid_hint": "This player's or play group's UID. It identifies them wherever their compiled profile is opened.",
+	"profiles_player_code_hint": "This player's or play group's code. It identifies them wherever their compiled profile is opened.",
 	"profiles_you": "You",
 	"profiles_other_players": "Other Players",
 	"profiles_play_groups": "Play Groups",

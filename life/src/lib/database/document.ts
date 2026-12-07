@@ -9,10 +9,10 @@ import type { HostedService } from '$lib/viewer/hosted-source';
 import { DatabaseError } from './errors';
 import type { ProfileCache } from './profile-cache';
 import { campaignName } from './record-names';
-import { generateUid, generateUniqueUid, normalizeUid } from './uid';
+import { generatePlayerCode, generateUniquePlayerCode, normalizePlayerCode } from './player-code';
 
 /** Bumped only on a breaking change to this document's shape. */
-export const DATABASE_FORMAT_VERSION = 1;
+export const DATABASE_FORMAT_VERSION = 2;
 
 /** Portrait card for a person created without one. */
 const DEFAULT_ICON = '01001';
@@ -52,9 +52,9 @@ export function distinctHands(decks: DeckRecord[]): number {
 
 // ─── Entities ────────────────────────────────────────────────────────────────
 
-/** The owner or a sub-player. `uid` (`XXX-XXX-XXX`) is the cross-file join key. */
+/** The owner or a sub-player. `playerCode` (`XXX-XXX-XXX`) is the cross-file join key. */
 export interface LocalPlayer {
-	uid: string;
+	playerCode: string;
 	name: string;
 	/** Card code used as the portrait. */
 	iconCardCode: string;
@@ -62,20 +62,20 @@ export interface LocalPlayer {
 	 *  shown in Other Players until the rest are asked for. Never set on the owner. */
 	starred?: true;
 	/** The players and play groups whose profiles go along in this one's; read it through
-	 *  `subProfileUids`. A play group has none. */
+	 *  `subProfileCodes`. A play group has none. */
 	subProfiles?: string[];
 }
 
 /** A named group of roster members with its own combined profile; never recorded onto a campaign. */
 export interface LocalPlayGroup {
-	uid: string;
+	playerCode: string;
 	name: string;
-	memberUids: string[];
+	memberCodes: string[];
 }
 
-/** A baked snapshot of who played. A uid outside the file's roster is a frozen guest. */
+/** A baked snapshot of who played. A player code outside the file's roster is a frozen guest. */
 export interface CampaignParticipant {
-	uid: string;
+	playerCode: string;
 	name: string;
 	iconCardCode: string;
 }
@@ -101,8 +101,8 @@ export interface DeckVersion {
 /** A deck chain played in a campaign. */
 export interface DeckRecord {
 	id: string;
-	/** Participant uid, or null when unassigned. */
-	ownerUid: string | null;
+	/** Participant player code, or null when unassigned. */
+	ownerCode: string | null;
 	investigator: DeckInvestigator;
 	/** Ascending `sequenceIndex`. */
 	versions: DeckVersion[];
@@ -118,7 +118,7 @@ export interface DeckRecord {
 export interface FreeDeckRecord {
 	id: string;
 	/** A roster member. */
-	ownerUid: string;
+	ownerCode: string;
 	investigator: DeckInvestigator;
 	/** Ascending `sequenceIndex`; empty for an investigator played without a recorded deck. */
 	versions: DeckVersion[];
@@ -232,11 +232,15 @@ function touch(doc: DatabaseDocument, record?: CampaignRecord): void {
 }
 
 function snapshot(person: {
-	uid: string;
+	playerCode: string;
 	name: string;
 	iconCardCode?: string;
 }): CampaignParticipant {
-	return { uid: person.uid, name: person.name, iconCardCode: person.iconCardCode || DEFAULT_ICON };
+	return {
+		playerCode: person.playerCode,
+		name: person.name,
+		iconCardCode: person.iconCardCode || DEFAULT_ICON
+	};
 }
 
 /** A JSON-pure copy (a `$state` proxy cannot be structured-cloned) without the derived cache. */
@@ -251,16 +255,20 @@ export function defaultCampaignTitle(campaignCode: string): string {
 	return campaignCode ? campaignName(campaignCode) : m.archive_campaign_unspecified_title();
 }
 
+/** A new database. The owner keeps a `playerCode` they had elsewhere, or gets a new one. */
 export function createEmptyDatabase(owner: {
 	name: string;
 	iconCardCode?: string;
+	playerCode?: string;
 }): DatabaseDocument {
 	const ts = now();
+	const playerCode =
+		(owner.playerCode && normalizePlayerCode(owner.playerCode)) || generatePlayerCode();
 	return {
 		formatVersion: DATABASE_FORMAT_VERSION,
 		createdAt: ts,
 		updatedAt: ts,
-		owner: snapshot({ ...owner, uid: generateUid() }),
+		owner: snapshot({ ...owner, playerCode }),
 		players: [],
 		playGroups: [],
 		campaigns: [],
@@ -283,19 +291,19 @@ export function otherPlayers(doc: DatabaseDocument): LocalPlayer[] {
 }
 
 /** 0 the owner, 1 a starred sub-player, 2 another sub-player, 3 anyone off the roster. */
-export function rosterTier(doc: DatabaseDocument, uid: string): number {
-	if (uid === doc.owner.uid) return 0;
-	const player = doc.players.find((p) => p.uid === uid);
+export function rosterTier(doc: DatabaseDocument, playerCode: string): number {
+	if (playerCode === doc.owner.playerCode) return 0;
+	const player = doc.players.find((p) => p.playerCode === playerCode);
 	if (!player) return 3;
 	return player.starred ? 1 : 2;
 }
 
-export function rosterUids(doc: DatabaseDocument): Set<string> {
-	return new Set(allPlayers(doc).map((p) => p.uid));
+export function rosterCodes(doc: DatabaseDocument): Set<string> {
+	return new Set(allPlayers(doc).map((p) => p.playerCode));
 }
 
-export function rosterByUid(doc: DatabaseDocument): Map<string, LocalPlayer> {
-	return new Map(allPlayers(doc).map((p) => [p.uid, p]));
+export function rosterByCode(doc: DatabaseDocument): Map<string, LocalPlayer> {
+	return new Map(allPlayers(doc).map((p) => [p.playerCode, p]));
 }
 
 /** Campaigns and standalone plays. */
@@ -303,8 +311,8 @@ export function allRecords(doc: DatabaseDocument): CampaignRecord[] {
 	return [...doc.campaigns, ...doc.standalones];
 }
 
-export function findPlayer(doc: DatabaseDocument, uid: string): LocalPlayer | undefined {
-	return allPlayers(doc).find((p) => p.uid === uid);
+export function findPlayer(doc: DatabaseDocument, playerCode: string): LocalPlayer | undefined {
+	return allPlayers(doc).find((p) => p.playerCode === playerCode);
 }
 
 /** A roster member resolves live; anyone else shows their frozen snapshot as a guest. */
@@ -312,9 +320,14 @@ export function resolveParticipant(
 	doc: DatabaseDocument,
 	p: CampaignParticipant
 ): CampaignParticipant & { isGuest: boolean } {
-	const member = findPlayer(doc, p.uid);
+	const member = findPlayer(doc, p.playerCode);
 	const shown = member ?? p;
-	return { uid: shown.uid, name: shown.name, iconCardCode: shown.iconCardCode, isGuest: !member };
+	return {
+		playerCode: shown.playerCode,
+		name: shown.name,
+		iconCardCode: shown.iconCardCode,
+		isGuest: !member
+	};
 }
 
 /**
@@ -329,7 +342,7 @@ export function bakeFromRoster(
 	for (const c of records) {
 		let hit = false;
 		for (const p of c.participants) {
-			const member = roster.get(p.uid);
+			const member = roster.get(p.playerCode);
 			if (!member) continue;
 			p.name = member.name;
 			p.iconCardCode = member.iconCardCode;
@@ -342,7 +355,7 @@ export function bakeFromRoster(
 
 /** Refresh every managed participant snapshot before serializing. Mutates — pass a copy. */
 export function rebakeManaged(doc: DatabaseDocument): void {
-	bakeFromRoster(allRecords(doc), rosterByUid(doc));
+	bakeFromRoster(allRecords(doc), rosterByCode(doc));
 }
 
 /** Roster members in {@link allPlayers} order, then guests (stable). */
@@ -350,11 +363,11 @@ export function sortParticipants(
 	doc: DatabaseDocument,
 	participants: CampaignParticipant[]
 ): CampaignParticipant[] {
-	const order = new Map(allPlayers(doc).map((p, i) => [p.uid, i]));
-	const rank = (uid: string) => order.get(uid) ?? Number.MAX_SAFE_INTEGER;
+	const order = new Map(allPlayers(doc).map((p, i) => [p.playerCode, i]));
+	const rank = (playerCode: string) => order.get(playerCode) ?? Number.MAX_SAFE_INTEGER;
 	return participants
 		.map((p, i) => ({ p, i }))
-		.sort((a, b) => rank(a.p.uid) - rank(b.p.uid) || a.i - b.i)
+		.sort((a, b) => rank(a.p.playerCode) - rank(b.p.playerCode) || a.i - b.i)
 		.map((x) => x.p);
 }
 
@@ -363,20 +376,28 @@ export function sortDecksByParticipants(
 	sortedParticipants: CampaignParticipant[],
 	decks: DeckRecord[]
 ): DeckRecord[] {
-	const pos = new Map(sortedParticipants.map((p, i) => [p.uid, i]));
-	const rank = (uid: string | null) =>
-		(uid != null ? pos.get(uid) : undefined) ?? Number.MAX_SAFE_INTEGER;
+	const pos = new Map(sortedParticipants.map((p, i) => [p.playerCode, i]));
+	const rank = (playerCode: string | null) =>
+		(playerCode != null ? pos.get(playerCode) : undefined) ?? Number.MAX_SAFE_INTEGER;
 	return decks
 		.map((d, i) => ({ d, i }))
-		.sort((a, b) => rank(a.d.ownerUid) - rank(b.d.ownerUid) || a.i - b.i)
+		.sort((a, b) => rank(a.d.ownerCode) - rank(b.d.ownerCode) || a.i - b.i)
 		.map((x) => x.d);
 }
 
+/** Add a player with a new player code, or with `playerCode` when they have one. Throws when that
+ *  code is not valid or someone here holds it: check it first with {@link checkPlayerCode}. */
 export function addPlayer(
 	doc: DatabaseDocument,
-	fields: { name: string; iconCardCode?: string }
+	fields: { name: string; iconCardCode?: string; playerCode?: string }
 ): LocalPlayer {
-	const player = snapshot({ ...fields, uid: generateUniqueUid(doc) });
+	let playerCode = generateUniquePlayerCode(doc);
+	if (fields.playerCode) {
+		const check = checkPlayerCode(doc, fields.playerCode);
+		if (!check.ok) throw new Error(`Player code ${fields.playerCode} is ${check.reason}`);
+		playerCode = check.playerCode;
+	}
+	const player = snapshot({ ...fields, playerCode });
 	doc.players.push(player);
 	touch(doc);
 	return player;
@@ -385,21 +406,26 @@ export function addPlayer(
 /** Edit a roster member (owner included) and write through to their snapshots. */
 export function updatePlayer(
 	doc: DatabaseDocument,
-	uid: string,
+	playerCode: string,
 	fields: Partial<Pick<LocalPlayer, 'name' | 'iconCardCode'>>
 ): void {
-	const player = findPlayer(doc, uid);
+	const player = findPlayer(doc, playerCode);
 	if (!player) return;
 	if (fields.name !== undefined) player.name = fields.name;
 	if (fields.iconCardCode !== undefined) player.iconCardCode = fields.iconCardCode;
 	const ts = now();
-	for (const c of bakeFromRoster(allRecords(doc), new Map([[uid, player]]))) c.updatedAt = ts;
+	for (const c of bakeFromRoster(allRecords(doc), new Map([[playerCode, player]])))
+		c.updatedAt = ts;
 	doc.updatedAt = ts;
 }
 
 /** Star or unstar a sub-player as frequent. The owner always comes first and is never starred. */
-export function setPlayerStarred(doc: DatabaseDocument, uid: string, starred: boolean): void {
-	const player = doc.players.find((p) => p.uid === uid);
+export function setPlayerStarred(
+	doc: DatabaseDocument,
+	playerCode: string,
+	starred: boolean
+): void {
+	const player = doc.players.find((p) => p.playerCode === playerCode);
 	if (!player || !!player.starred === starred) return;
 	if (starred) player.starred = true;
 	else delete player.starred;
@@ -408,19 +434,20 @@ export function setPlayerStarred(doc: DatabaseDocument, uid: string, starred: bo
 
 /**
  * Remove a sub-player. Their snapshots are refreshed first so they freeze as a guest with current
- * values; their campaign decks keep the owner uid. Their free decks go with them, since no page
+ * values; their campaign decks keep the owner player code. Their free decks go with them, since no page
  * could reach them any more. The owner cannot be removed.
  */
-export function removePlayer(doc: DatabaseDocument, uid: string): void {
-	if (uid === doc.owner.uid) return;
-	const member = findPlayer(doc, uid);
+export function removePlayer(doc: DatabaseDocument, playerCode: string): void {
+	if (playerCode === doc.owner.playerCode) return;
+	const member = findPlayer(doc, playerCode);
 	if (!member) return;
 	const ts = now();
-	for (const c of bakeFromRoster(allRecords(doc), new Map([[uid, member]]))) c.updatedAt = ts;
-	doc.players = doc.players.filter((p) => p.uid !== uid);
-	for (const g of doc.playGroups) g.memberUids = g.memberUids.filter((m) => m !== uid);
-	dropSubProfile(doc, uid);
-	doc.freeDecks = doc.freeDecks.filter((d) => d.ownerUid !== uid);
+	for (const c of bakeFromRoster(allRecords(doc), new Map([[playerCode, member]])))
+		c.updatedAt = ts;
+	doc.players = doc.players.filter((p) => p.playerCode !== playerCode);
+	for (const g of doc.playGroups) g.memberCodes = g.memberCodes.filter((m) => m !== playerCode);
+	dropSubProfile(doc, playerCode);
+	doc.freeDecks = doc.freeDecks.filter((d) => d.ownerCode !== playerCode);
 	doc.updatedAt = ts;
 }
 
@@ -435,21 +462,21 @@ export interface PastGuest extends CampaignParticipant {
 }
 
 /**
- * Every guest of the database's records, once per uid: anyone recorded as a participant who is not a
+ * Every guest of the database's records, once per player code: anyone recorded as a participant who is not a
  * player here. Each shows as in their latest record. Most recently played first.
  */
 export function pastGuests(doc: DatabaseDocument): PastGuest[] {
-	const roster = rosterUids(doc);
-	const groups = new Set(doc.playGroups.map((g) => g.uid));
-	const byUid = new Map<string, PastGuest & { at: number }>();
+	const roster = rosterCodes(doc);
+	const groups = new Set(doc.playGroups.map((g) => g.playerCode));
+	const byPlayerCode = new Map<string, PastGuest & { at: number }>();
 	for (const r of allRecords(doc)) {
 		const at = r.finishDate ?? r.startDate ?? r.createdAt;
 		for (const p of r.participants) {
-			if (roster.has(p.uid) || groups.has(p.uid)) continue;
-			const seen = byUid.get(p.uid);
+			if (roster.has(p.playerCode) || groups.has(p.playerCode)) continue;
+			const seen = byPlayerCode.get(p.playerCode);
 			const dated = r.finishDate ?? r.startDate;
 			if (!seen) {
-				byUid.set(p.uid, { ...snapshot(p), plays: 1, lastPlayed: dated, at });
+				byPlayerCode.set(p.playerCode, { ...snapshot(p), plays: 1, lastPlayed: dated, at });
 				continue;
 			}
 			seen.plays++;
@@ -458,7 +485,7 @@ export function pastGuests(doc: DatabaseDocument): PastGuest[] {
 			if (at > seen.at) Object.assign(seen, snapshot(p), { at });
 		}
 	}
-	return [...byUid.values()]
+	return [...byPlayerCode.values()]
 		.sort(
 			(a, b) =>
 				(b.lastPlayed ?? -Infinity) - (a.lastPlayed ?? -Infinity) || a.name.localeCompare(b.name)
@@ -467,40 +494,120 @@ export function pastGuests(doc: DatabaseDocument): PastGuest[] {
 }
 
 /**
- * Make a guest a player of this database, keeping their uid, so every record they played in is
+ * Make a guest a player of this database, keeping their player code, so every record they played in is
  * theirs. They take the name and icon of their latest record, which is written through to the rest.
  */
-export function promoteGuest(doc: DatabaseDocument, uid: string): LocalPlayer | undefined {
-	const guest = pastGuests(doc).find((g) => g.uid === uid);
+export function promoteGuest(doc: DatabaseDocument, playerCode: string): LocalPlayer | undefined {
+	const guest = pastGuests(doc).find((g) => g.playerCode === playerCode);
 	if (!guest) return undefined;
-	const player: LocalPlayer = { uid, name: guest.name, iconCardCode: guest.iconCardCode };
+	const player: LocalPlayer = { playerCode, name: guest.name, iconCardCode: guest.iconCardCode };
 	doc.players.push(player);
 	const ts = now();
-	for (const c of bakeFromRoster(allRecords(doc), new Map([[uid, player]]))) c.updatedAt = ts;
+	for (const c of bakeFromRoster(allRecords(doc), new Map([[playerCode, player]])))
+		c.updatedAt = ts;
 	doc.updatedAt = ts;
 	return player;
 }
 
-// ─── Play groups ─────────────────────────────────────────────────────────────
+// ─── Player codes ────────────────────────────────────────────────────────────
 
-export function findPlayGroup(doc: DatabaseDocument, uid: string): LocalPlayGroup | undefined {
-	return doc.playGroups.find((g) => g.uid === uid);
+/** Who holds a player code in this database. */
+export interface PlayerCodeHolder {
+	kind: 'player' | 'group' | 'guest';
+	name: string;
 }
 
-/** Roster uids only, de-duplicated, order kept. */
-function sanitizeMembers(doc: DatabaseDocument, memberUids: string[]): string[] {
-	const roster = rosterUids(doc);
-	return [...new Set(memberUids)].filter((uid) => roster.has(uid));
+export function playerCodeHolder(
+	doc: DatabaseDocument,
+	playerCode: string
+): PlayerCodeHolder | null {
+	const player = findPlayer(doc, playerCode);
+	if (player) return { kind: 'player', name: player.name };
+	const group = findPlayGroup(doc, playerCode);
+	if (group) return { kind: 'group', name: group.name };
+	const guest = pastGuests(doc).find((g) => g.playerCode === playerCode);
+	if (guest) return { kind: 'guest', name: guest.name };
+	return null;
+}
+
+export type PlayerCodeCheck =
+	| { ok: true; playerCode: string }
+	| { ok: false; reason: 'invalid' }
+	| { ok: false; reason: 'taken'; holder: PlayerCodeHolder };
+
+/** Typed input as a code `self` can take: valid, and held by no one else in `doc`. Without a
+ *  database only the shape is checked. */
+export function checkPlayerCode(
+	doc: DatabaseDocument | null,
+	raw: string,
+	self?: string
+): PlayerCodeCheck {
+	const playerCode = normalizePlayerCode(raw);
+	if (!playerCode) return { ok: false, reason: 'invalid' };
+	const holder = doc && playerCode !== self ? playerCodeHolder(doc, playerCode) : null;
+	return holder ? { ok: false, reason: 'taken', holder } : { ok: true, playerCode };
+}
+
+/**
+ * Give a player (the owner included) or a guest another player code. Every record, deck, play group
+ * and sub-profile follows. Changes nothing and returns false when the code is not valid, someone
+ * else here holds it, or `from` is no player or guest.
+ */
+export function changePlayerCode(doc: DatabaseDocument, from: string, raw: string): boolean {
+	const kind = playerCodeHolder(doc, from)?.kind;
+	if (kind !== 'player' && kind !== 'guest') return false;
+	const check = checkPlayerCode(doc, raw, from);
+	if (!check.ok) return false;
+	const to = check.playerCode;
+	if (to === from) return true;
+	const swap = (code: string) => (code === from ? to : code);
+	const ts = now();
+	const player = findPlayer(doc, from);
+	if (player) player.playerCode = to;
+	for (const p of allPlayers(doc)) if (p.subProfiles) p.subProfiles = p.subProfiles.map(swap);
+	for (const g of doc.playGroups) g.memberCodes = g.memberCodes.map(swap);
+	for (const r of allRecords(doc)) {
+		let hit = false;
+		for (const p of r.participants) {
+			if (p.playerCode !== from) continue;
+			p.playerCode = to;
+			hit = true;
+		}
+		for (const d of r.decks) {
+			if (d.ownerCode !== from) continue;
+			d.ownerCode = to;
+			hit = true;
+		}
+		if (hit) r.updatedAt = ts;
+	}
+	for (const d of doc.freeDecks) d.ownerCode = swap(d.ownerCode);
+	doc.updatedAt = ts;
+	return true;
+}
+
+// ─── Play groups ─────────────────────────────────────────────────────────────
+
+export function findPlayGroup(
+	doc: DatabaseDocument,
+	playerCode: string
+): LocalPlayGroup | undefined {
+	return doc.playGroups.find((g) => g.playerCode === playerCode);
+}
+
+/** Roster player codes only, de-duplicated, order kept. */
+function sanitizeMembers(doc: DatabaseDocument, memberCodes: string[]): string[] {
+	const roster = rosterCodes(doc);
+	return [...new Set(memberCodes)].filter((playerCode) => roster.has(playerCode));
 }
 
 export function createPlayGroup(
 	doc: DatabaseDocument,
-	fields: { name: string; memberUids?: string[] }
+	fields: { name: string; memberCodes?: string[] }
 ): LocalPlayGroup {
 	const group: LocalPlayGroup = {
-		uid: generateUniqueUid(doc),
+		playerCode: generateUniquePlayerCode(doc),
 		name: fields.name,
-		memberUids: sanitizeMembers(doc, fields.memberUids ?? [])
+		memberCodes: sanitizeMembers(doc, fields.memberCodes ?? [])
 	};
 	doc.playGroups.push(group);
 	touch(doc);
@@ -509,59 +616,59 @@ export function createPlayGroup(
 
 export function updatePlayGroup(
 	doc: DatabaseDocument,
-	uid: string,
-	fields: Partial<Pick<LocalPlayGroup, 'name' | 'memberUids'>>
+	playerCode: string,
+	fields: Partial<Pick<LocalPlayGroup, 'name' | 'memberCodes'>>
 ): void {
-	const g = findPlayGroup(doc, uid);
+	const g = findPlayGroup(doc, playerCode);
 	if (!g) return;
 	if (fields.name !== undefined) g.name = fields.name;
-	if (fields.memberUids !== undefined) g.memberUids = sanitizeMembers(doc, fields.memberUids);
+	if (fields.memberCodes !== undefined) g.memberCodes = sanitizeMembers(doc, fields.memberCodes);
 	touch(doc);
 }
 
-export function removePlayGroup(doc: DatabaseDocument, uid: string): void {
+export function removePlayGroup(doc: DatabaseDocument, playerCode: string): void {
 	const before = doc.playGroups.length;
-	doc.playGroups = doc.playGroups.filter((g) => g.uid !== uid);
+	doc.playGroups = doc.playGroups.filter((g) => g.playerCode !== playerCode);
 	if (doc.playGroups.length === before) return;
-	dropSubProfile(doc, uid);
+	dropSubProfile(doc, playerCode);
 	touch(doc);
 }
 
 // ─── Sub-profiles ────────────────────────────────────────────────────────────
 
-/** The uids of everyone whose profile can go along in a player's: the play groups, then the other
+/** The player codes of everyone whose profile can go along in a player's: the play groups, then the other
  *  players. */
-export function subProfileChoices(doc: DatabaseDocument, uid: string): string[] {
+export function subProfileChoices(doc: DatabaseDocument, playerCode: string): string[] {
 	return [
-		...doc.playGroups.map((g) => g.uid),
-		...allPlayers(doc).flatMap((p) => (p.uid === uid ? [] : [p.uid]))
+		...doc.playGroups.map((g) => g.playerCode),
+		...allPlayers(doc).flatMap((p) => (p.playerCode === playerCode ? [] : [p.playerCode]))
 	];
 }
 
 /** The sub-profiles of a player, in the order they were offered; a play group has none. */
-export function subProfileUids(doc: DatabaseDocument, uid: string): string[] {
-	const picked = findPlayer(doc, uid)?.subProfiles ?? [];
-	return subProfileChoices(doc, uid).filter((u) => picked.includes(u));
+export function subProfileCodes(doc: DatabaseDocument, playerCode: string): string[] {
+	const picked = findPlayer(doc, playerCode)?.subProfiles ?? [];
+	return subProfileChoices(doc, playerCode).filter((u) => picked.includes(u));
 }
 
 export function setSubProfiles(
 	doc: DatabaseDocument,
-	uid: string,
+	playerCode: string,
 	subProfiles: readonly string[]
 ): void {
-	const player = findPlayer(doc, uid);
+	const player = findPlayer(doc, playerCode);
 	if (!player) return;
-	const picked = subProfileChoices(doc, uid).filter((u) => subProfiles.includes(u));
+	const picked = subProfileChoices(doc, playerCode).filter((u) => subProfiles.includes(u));
 	if (picked.length) player.subProfiles = picked;
 	else delete player.subProfiles;
 	touch(doc);
 }
 
 /** Someone removed is nobody's sub-profile any more. */
-function dropSubProfile(doc: DatabaseDocument, uid: string): void {
+function dropSubProfile(doc: DatabaseDocument, playerCode: string): void {
 	for (const p of allPlayers(doc)) {
-		if (!p.subProfiles?.includes(uid)) continue;
-		p.subProfiles = p.subProfiles.filter((u) => u !== uid);
+		if (!p.subProfiles?.includes(playerCode)) continue;
+		p.subProfiles = p.subProfiles.filter((u) => u !== playerCode);
 		if (!p.subProfiles.length) delete p.subProfiles;
 	}
 }
@@ -777,33 +884,33 @@ export function setManualAchievement(
 // ─── Participants ────────────────────────────────────────────────────────────
 
 /**
- * Add a participant by uid: a roster member bakes from the roster, anyone else is a guest with the
- * given name/icon. Returns undefined for an invalid uid; re-adding returns the existing entry.
+ * Add a participant by player code: a roster member bakes from the roster, anyone else is a guest with the
+ * given name/icon. Returns undefined for an invalid player code; re-adding returns the existing entry.
  */
 export function addParticipant(
 	doc: DatabaseDocument,
 	recordId: string,
-	fields: { uid: string; name: string; iconCardCode?: string }
+	fields: { playerCode: string; name: string; iconCardCode?: string }
 ): CampaignParticipant | undefined {
-	const uid = normalizeUid(fields.uid);
-	if (!uid) return undefined;
-	const existing = findRecord(doc, recordId)?.participants.find((p) => p.uid === uid);
+	const playerCode = normalizePlayerCode(fields.playerCode);
+	if (!playerCode) return undefined;
+	const existing = findRecord(doc, recordId)?.participants.find((p) => p.playerCode === playerCode);
 	if (existing) return existing;
 	return editRecord(doc, recordId, (c) => {
-		const entry = snapshot(findPlayer(doc, uid) ?? { ...fields, uid });
+		const entry = snapshot(findPlayer(doc, playerCode) ?? { ...fields, playerCode });
 		c.participants.push(entry);
 		return entry;
 	});
 }
 
-/** A guest with no uid of their own gets a fresh one, so they never match anyone across files. */
+/** A guest with no player code of their own gets a fresh one, so they never match anyone across files. */
 export function addOneOffGuest(
 	doc: DatabaseDocument,
 	recordId: string,
 	fields: { name: string; iconCardCode?: string }
 ): CampaignParticipant | undefined {
 	return editRecord(doc, recordId, (c) => {
-		const entry = snapshot({ ...fields, uid: generateUniqueUid(doc) });
+		const entry = snapshot({ ...fields, playerCode: generateUniquePlayerCode(doc) });
 		c.participants.push(entry);
 		return entry;
 	});
@@ -813,11 +920,11 @@ export function addOneOffGuest(
 export function updateParticipant(
 	doc: DatabaseDocument,
 	recordId: string,
-	uid: string,
+	playerCode: string,
 	fields: Partial<Pick<CampaignParticipant, 'name' | 'iconCardCode'>>
 ): void {
 	editRecord(doc, recordId, (c) => {
-		const p = c.participants.find((x) => x.uid === uid);
+		const p = c.participants.find((x) => x.playerCode === playerCode);
 		if (!p) return false;
 		if (fields.name !== undefined) p.name = fields.name;
 		if (fields.iconCardCode !== undefined) p.iconCardCode = fields.iconCardCode;
@@ -825,19 +932,23 @@ export function updateParticipant(
 }
 
 /** Remove a participant from one record; their decks there become unassigned. */
-export function removeParticipant(doc: DatabaseDocument, recordId: string, uid: string): void {
+export function removeParticipant(
+	doc: DatabaseDocument,
+	recordId: string,
+	playerCode: string
+): void {
 	editRecord(doc, recordId, (c) => {
 		const before = c.participants.length;
-		c.participants = c.participants.filter((p) => p.uid !== uid);
+		c.participants = c.participants.filter((p) => p.playerCode !== playerCode);
 		if (c.participants.length === before) return false;
-		for (const d of c.decks) if (d.ownerUid === uid) d.ownerUid = null;
+		for (const d of c.decks) if (d.ownerCode === playerCode) d.ownerCode = null;
 	});
 }
 
 /** Owning a deck implies playing: a roster member who is not yet a participant joins. */
-function ensureParticipant(doc: DatabaseDocument, c: CampaignRecord, uid: string): void {
-	if (c.participants.some((p) => p.uid === uid)) return;
-	const member = findPlayer(doc, uid);
+function ensureParticipant(doc: DatabaseDocument, c: CampaignRecord, playerCode: string): void {
+	if (c.participants.some((p) => p.playerCode === playerCode)) return;
+	const member = findPlayer(doc, playerCode);
 	if (member) c.participants.push(snapshot(member));
 }
 
@@ -861,17 +972,17 @@ export function addDeck(
 	doc: DatabaseDocument,
 	recordId: string,
 	deck: {
-		ownerUid?: string | null;
+		ownerCode?: string | null;
 		investigator: DeckInvestigator | string;
 		versions: DeckVersion[];
 	}
 ): DeckRecord | undefined {
 	return editRecord(doc, recordId, (c) => {
-		const ownerUid = deck.ownerUid ?? null;
-		if (ownerUid) ensureParticipant(doc, c, ownerUid);
+		const ownerCode = deck.ownerCode ?? null;
+		if (ownerCode) ensureParticipant(doc, c, ownerCode);
 		const entry: DeckRecord = {
 			id: crypto.randomUUID(),
-			ownerUid,
+			ownerCode,
 			investigator:
 				typeof deck.investigator === 'string'
 					? emptyInvestigator(deck.investigator)
@@ -895,13 +1006,13 @@ export function assignDeckOwner(
 	doc: DatabaseDocument,
 	recordId: string,
 	deckId: string,
-	ownerUid: string | null
+	ownerCode: string | null
 ): void {
 	editRecord(doc, recordId, (c) => {
 		const d = c.decks.find((x) => x.id === deckId);
 		if (!d) return false;
-		if (ownerUid) ensureParticipant(doc, c, ownerUid);
-		d.ownerUid = ownerUid;
+		if (ownerCode) ensureParticipant(doc, c, ownerCode);
+		d.ownerCode = ownerCode;
 	});
 }
 
@@ -927,25 +1038,25 @@ export function findFreeDeck(doc: DatabaseDocument, id: string): FreeDeckRecord 
 }
 
 /** A roster member's free decks, in the order they were added. */
-export function freeDecksOf(doc: DatabaseDocument, ownerUid: string): FreeDeckRecord[] {
-	return doc.freeDecks.filter((d) => d.ownerUid === ownerUid);
+export function freeDecksOf(doc: DatabaseDocument, ownerCode: string): FreeDeckRecord[] {
+	return doc.freeDecks.filter((d) => d.ownerCode === ownerCode);
 }
 
 /** Add free decks for a roster member; nothing is added for anyone else. */
 export function addFreeDecks(
 	doc: DatabaseDocument,
-	ownerUid: string,
+	ownerCode: string,
 	decks: {
 		investigator: DeckInvestigator | string;
 		versions: DeckVersion[];
 		date?: number | null;
 	}[]
 ): FreeDeckRecord[] {
-	if (!findPlayer(doc, ownerUid) || decks.length === 0) return [];
+	if (!findPlayer(doc, ownerCode) || decks.length === 0) return [];
 	const ts = now();
 	const added = decks.map((deck): FreeDeckRecord => ({
 		id: crypto.randomUUID(),
-		ownerUid,
+		ownerCode,
 		investigator:
 			typeof deck.investigator === 'string'
 				? emptyInvestigator(deck.investigator)
@@ -963,13 +1074,13 @@ export function addFreeDecks(
 export function updateFreeDeck(
 	doc: DatabaseDocument,
 	id: string,
-	fields: { ownerUid?: string; date?: number | null }
+	fields: { ownerCode?: string; date?: number | null }
 ): void {
 	const deck = findFreeDeck(doc, id);
 	if (!deck) return;
-	if (fields.ownerUid !== undefined) {
-		if (!findPlayer(doc, fields.ownerUid)) return;
-		deck.ownerUid = fields.ownerUid;
+	if (fields.ownerCode !== undefined) {
+		if (!findPlayer(doc, fields.ownerCode)) return;
+		deck.ownerCode = fields.ownerCode;
 	}
 	if (fields.date !== undefined) deck.date = fields.date;
 	touch(doc);

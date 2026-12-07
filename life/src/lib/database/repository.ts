@@ -9,7 +9,7 @@ import {
 } from './document';
 
 export interface ResolvedPlayer {
-	uid: string;
+	playerCode: string;
 	name: string;
 	iconCardCode: string;
 	/** Not in this file's roster: a frozen label. */
@@ -28,10 +28,10 @@ export function resolvedParticipants(
 ): { players: ResolvedPlayer[]; decks: ResolvedDeck[] } {
 	const sorted = sortParticipants(doc, record.participants);
 	const players = sorted.map((p) => resolveParticipant(doc, p));
-	const byUid = new Map(players.map((p) => [p.uid, p]));
+	const byPlayerCode = new Map(players.map((p) => [p.playerCode, p]));
 	const decks = sortDecksByParticipants(sorted, record.decks).map((d) => ({
 		...d,
-		owner: (d.ownerUid && byUid.get(d.ownerUid)) || null
+		owner: (d.ownerCode && byPlayerCode.get(d.ownerCode)) || null
 	}));
 	return { players, decks };
 }

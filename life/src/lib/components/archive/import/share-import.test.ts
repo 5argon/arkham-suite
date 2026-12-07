@@ -17,8 +17,12 @@ import {
 
 const rec = (participants: [string, string][], owners: string[]): CampaignRecord =>
 	({
-		participants: participants.map(([uid, name]) => ({ uid, name, iconCardCode: '01001' })),
-		decks: owners.map((ownerUid) => ({ ownerUid }))
+		participants: participants.map(([playerCode, name]) => ({
+			playerCode,
+			name,
+			iconCardCode: '01001'
+		})),
+		decks: owners.map((ownerCode) => ({ ownerCode }))
 	}) as unknown as CampaignRecord;
 
 describe('people in the file', () => {
@@ -33,7 +37,7 @@ describe('people in the file', () => {
 			),
 			rec([['AAA-AAA-AAA', 'Anna']], ['AAA-AAA-AAA'])
 		]);
-		expect(players.map((p) => [p.uid, p.name, p.plays, p.decks])).toEqual([
+		expect(players.map((p) => [p.playerCode, p.name, p.plays, p.decks])).toEqual([
 			['AAA-AAA-AAA', 'Anna', 2, 2],
 			['BBB-BBB-BBB', 'Bo', 1, 1]
 		]);
@@ -43,28 +47,30 @@ describe('people in the file', () => {
 describe('who they become', () => {
 	const doc = createEmptyDatabase({ name: 'Dana' });
 	const eve = addPlayer(doc, { name: 'Eve' });
-	const guests = [{ uid: 'GGG-GGG-GGG', name: 'Gil', iconCardCode: '01002' }] as PastGuest[];
-	const from = { uid: 'XXX-XXX-XXX', name: 'Xan', iconCardCode: '01003' };
+	const guests = [{ playerCode: 'GGG-GGG-GGG', name: 'Gil', iconCardCode: '01002' }] as PastGuest[];
+	const from = { playerCode: 'XXX-XXX-XXX', name: 'Xan', iconCardCode: '01003' };
 
 	it('a player here, a guest here, or a new guest as the file has them', () => {
-		expect(importTarget(doc, guests, from, eve.uid)).toMatchObject({
+		expect(importTarget(doc, guests, from, eve.playerCode)).toMatchObject({
 			name: 'Eve',
 			kind: 'player',
-			sameUid: false
+			sameCode: false
 		});
 		expect(importTarget(doc, guests, from, 'GGG-GGG-GGG')).toMatchObject({
 			name: 'Gil',
 			kind: 'guest'
 		});
-		expect(importTarget(doc, guests, from, from.uid)).toMatchObject({
+		expect(importTarget(doc, guests, from, from.playerCode)).toMatchObject({
 			name: 'Xan',
 			kind: 'new',
-			sameUid: true
+			sameCode: true
 		});
-		expect(importTarget(doc, guests, { ...from, uid: eve.uid }, eve.uid)).toMatchObject({
+		expect(
+			importTarget(doc, guests, { ...from, playerCode: eve.playerCode }, eve.playerCode)
+		).toMatchObject({
 			name: 'Eve',
 			kind: 'player',
-			sameUid: true
+			sameCode: true
 		});
 	});
 });

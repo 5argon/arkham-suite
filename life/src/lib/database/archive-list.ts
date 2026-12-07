@@ -7,9 +7,9 @@ import {
 	distinctHands,
 	resolvePlayerCount,
 	resolveSoloType,
-	rosterByUid,
+	rosterByCode,
 	rosterTier,
-	rosterUids,
+	rosterCodes,
 	type CampaignRecord,
 	type DatabaseDocument,
 	type Difficulty,
@@ -57,7 +57,7 @@ export interface ListParams {
 	name: string;
 	sort: ListSort;
 	campaigns?: string[];
-	/** Roster uids; matches when any participant is selected. */
+	/** Roster player codes; matches when any participant is selected. */
 	players?: string[];
 	/** Investigator codes; matches when any deck used one (either front). */
 	investigators?: string[];
@@ -69,7 +69,7 @@ export interface ListParams {
 /** Filter choices, from the whole archive so they don't change with the page. */
 export interface FilterOptions {
 	campaigns: { code: string; name: string }[];
-	players: { uid: string; name: string; iconCardCode: string }[];
+	players: { playerCode: string; name: string; iconCardCode: string }[];
 	investigators: { code: string; name: string }[];
 	playerCounts: number[];
 	soloTypes: SoloType[];
@@ -89,16 +89,16 @@ const soloTypeOf = (c: CampaignRecord) =>
 	resolveSoloType(c.playerCount, c.participants.length, c.multiHanded);
 
 function buildFilterOptions(doc: DatabaseDocument): FilterOptions {
-	const roster = rosterUids(doc);
-	const byUid = rosterByUid(doc);
+	const roster = rosterCodes(doc);
+	const byPlayerCode = rosterByCode(doc);
 	const campaignCodes = new Set<string>();
-	const playerUids = new Set<string>();
+	const playerCodeList = new Set<string>();
 	const invCodes = new Set<string>();
 	const counts = new Set<number>();
 	const soloTypes = new Set<SoloType>();
 	for (const c of doc.campaigns) {
 		if (c.campaignCode) campaignCodes.add(c.campaignCode);
-		for (const p of c.participants) if (roster.has(p.uid)) playerUids.add(p.uid);
+		for (const p of c.participants) if (roster.has(p.playerCode)) playerCodeList.add(p.playerCode);
 		for (const d of c.decks) invCodes.add(d.investigator.investigatorCode);
 		const pc = playerCountOf(c);
 		if (pc != null) counts.add(pc);
@@ -108,12 +108,14 @@ function buildFilterOptions(doc: DatabaseDocument): FilterOptions {
 	const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
 	return {
 		campaigns: [...campaignCodes].map((code) => ({ code, name: campaignName(code) })).sort(byName),
-		players: [...playerUids]
-			.map((uid) => {
-				const r = byUid.get(uid);
-				return { uid, name: r?.name ?? uid, iconCardCode: r?.iconCardCode ?? '' };
+		players: [...playerCodeList]
+			.map((playerCode) => {
+				const r = byPlayerCode.get(playerCode);
+				return { playerCode, name: r?.name ?? playerCode, iconCardCode: r?.iconCardCode ?? '' };
 			})
-			.sort((a, b) => rosterTier(doc, a.uid) - rosterTier(doc, b.uid) || byName(a, b)),
+			.sort(
+				(a, b) => rosterTier(doc, a.playerCode) - rosterTier(doc, b.playerCode) || byName(a, b)
+			),
 		investigators: [...invCodes]
 			.map((code) => ({ code, name: cardByCode(code)?.name ?? code }))
 			.sort(byName),
@@ -138,7 +140,7 @@ export function listData(doc: DatabaseDocument, params: ListParams): ListResult 
 		items = items.filter((c) => c.title.toLowerCase().includes(needle));
 	}
 	items = filterIn(items, params.campaigns, (c) => c.campaignCode);
-	items = filterIn(items, params.players, (c) => c.participants.map((p) => p.uid));
+	items = filterIn(items, params.players, (c) => c.participants.map((p) => p.playerCode));
 	items = filterIn(items, params.investigators, (c) =>
 		c.decks.flatMap(({ investigator: { investigatorCode, alternateFrontCode } }) =>
 			alternateFrontCode ? [investigatorCode, alternateFrontCode] : [investigatorCode]

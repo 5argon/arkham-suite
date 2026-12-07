@@ -101,24 +101,24 @@ describe('sub-profiles', () => {
 		const store = new DatabaseStore();
 		await store.init(fakeAdapter(null));
 		await store.createNew({ name: 'Owner' });
-		const owner = store.doc!.owner.uid;
+		const owner = store.doc!.owner.playerCode;
 		const bob = store.addPlayer({ name: 'Bob' })!;
-		const crew = store.createPlayGroup({ name: 'Crew', memberUids: [owner, bob.uid] })!;
-		store.setSubProfiles(owner, [crew.uid]);
+		const crew = store.createPlayGroup({ name: 'Crew', memberCodes: [owner, bob.playerCode] })!;
+		store.setSubProfiles(owner, [crew.playerCode]);
 		expect(store.profileSubjects(owner).map((s) => s.name)).toEqual(['Owner', 'Crew']);
-		expect(store.profileSubjects(crew.uid).map((s) => s.name)).toEqual(['Crew']);
+		expect(store.profileSubjects(crew.playerCode).map((s) => s.name)).toEqual(['Crew']);
 		expect(store.profileSubjects('nobody')).toEqual([]);
 
 		const file = parseCompiledProfileFile(JSON.parse(JSON.stringify(store.compileProfile(owner))));
 		expect(viewer.subjects(file).map((s) => s.name)).toEqual(['Owner', 'Crew']);
 		expect(viewer.payload(file, null)?.subject.name).toBe('Owner');
-		expect(viewer.payload(file, crew.uid)?.subject.members).toHaveLength(2);
-		expect(viewer.payload(file, bob.uid)).toBeNull();
+		expect(viewer.payload(file, crew.playerCode)?.subject.members).toHaveLength(2);
+		expect(viewer.payload(file, bob.playerCode)).toBeNull();
 
 		// A newer file without it has no such sub-profile.
 		store.setSubProfiles(owner, []);
 		const newer = parseCompiledProfileFile(store.compileProfile(owner));
-		expect(viewer.payload(newer, crew.uid)).toBeNull();
+		expect(viewer.payload(newer, crew.playerCode)).toBeNull();
 	});
 });
 
@@ -128,7 +128,7 @@ describe('bookmarks', () => {
 		const store = new DatabaseStore();
 		await store.init(fakeAdapter(null));
 		await store.createNew({ name: 'Owner' });
-		const subject = store.profileSubjects(store.doc!.owner.uid)[0];
+		const subject = store.profileSubjects(store.doc!.owner.playerCode)[0];
 		const source = { service: 'dr', id: 'a.b' } as const;
 		store.addBookmark(source, subject);
 		await store.persistNow();

@@ -1,8 +1,8 @@
 /**
  * Profiles live under a scope followed by a handle, and all scopes mount the same subtree:
  *
- * - `/p/private/<uid>/…`: a roster member or play group, rebuilt live from this browser's database.
- * - `/p/external/<uid>/…`: an `.ahlifepro` opened from a file, kept in this browser until unloaded.
+ * - `/p/private/<player code>/…`: a roster member or play group, rebuilt live from this browser's database.
+ * - `/p/external/<player code>/…`: an `.ahlifepro` opened from a file, kept in this browser until unloaded.
  * - `/p/gd/<id>/…`, `/p/dr/<id>/…`: an `.ahlifepro` hosted on Google Drive or Dropbox, downloaded
  *   on every visit (`$lib/viewer/hosted-source.ts`).
  */

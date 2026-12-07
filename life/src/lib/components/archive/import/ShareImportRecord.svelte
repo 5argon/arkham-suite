@@ -67,13 +67,14 @@ alone.
 	const targets = $derived(
 		record.participants.map((p) => ({
 			from: p,
-			to: importTarget(doc, guests, p, mapping[p.uid] ?? p.uid)
+			to: importTarget(doc, guests, p, mapping[p.playerCode] ?? p.playerCode)
 		}))
 	);
 	/** Who the record ends up with, once each. */
-	const result = $derived([...new Map(targets.map((t) => [t.to.uid, t.to])).values()]);
+	const result = $derived([...new Map(targets.map((t) => [t.to.playerCode, t.to])).values()]);
 	const hasOwn = $derived(Object.keys(own).length > 0);
-	const deckCount = (uid: string) => record.decks.filter((d) => d.ownerUid === uid).length;
+	const deckCount = (playerCode: string) =>
+		record.decks.filter((d) => d.ownerCode === playerCode).length;
 </script>
 
 <div
@@ -109,7 +110,7 @@ alone.
 	{#if ticked && record.participants.length}
 		<div class="border-primary-200 dark:border-primary-700 flex flex-col gap-2 border-t pt-2">
 			<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-				{#each result as p (p.uid)}
+				{#each result as p (p.playerCode)}
 					<span class="flex items-center gap-1.5">
 						<UserDisplay username={p.name} card={cardByCode(p.iconCardCode) ?? null} size="sm" />
 						{#if p.kind !== 'player'}<GuestChip />{/if}
@@ -131,7 +132,7 @@ alone.
 
 			{#if open}
 				<div class="flex flex-col gap-1">
-					{#each targets as { from, to } (from.uid)}
+					{#each targets as { from, to } (from.playerCode)}
 						<div class="flex flex-wrap items-center gap-x-2 gap-y-1">
 							<div class="flex min-w-0 flex-1 basis-48 items-center gap-2">
 								<UserDisplay
@@ -139,7 +140,7 @@ alone.
 									card={cardByCode(from.iconCardCode) ?? null}
 									size="sm"
 								/>
-								{#if from.uid in own}
+								{#if from.playerCode in own}
 									<Chip
 										class="shrink-0 bg-yellow-200 text-yellow-900 dark:bg-yellow-700 dark:text-yellow-100"
 									>
@@ -147,9 +148,11 @@ alone.
 									</Chip>
 								{/if}
 								<span class="text-primary-500 dark:text-primary-400 truncate text-xs">
-									<span class="font-mono">{from.uid}</span> · {m.archive_import_player_decks({
-										count: deckCount(from.uid)
-									})}
+									<span class="font-mono">{from.playerCode}</span> · {m.archive_import_player_decks(
+										{
+											count: deckCount(from.playerCode)
+										}
+									)}
 								</span>
 							</div>
 							<span

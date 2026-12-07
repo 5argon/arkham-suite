@@ -24,8 +24,8 @@
 			<Button label={m.profiles_view_title()} icon={FaIconType.Magnify} onClick="/p" />
 		</div>
 		<ProfileList {doc}>
-			{#snippet actions(uid)}
-				<CompileButtons {uid} />
+			{#snippet actions(playerCode)}
+				<CompileButtons {playerCode} />
 			{/snippet}
 		</ProfileList>
 	{/snippet}

@@ -4,10 +4,10 @@
 	"players_page_title": "arkham.life | Players & Play Groups",
 	"players_description": "One database includes you and other players you frequently play with. Form play groups for combined profiles.",
 	"players_you": "You",
-	"players_your_uid": "Your UID",
-	"players_you_help": "Read your UID aloud to a friend so they can add you as a guest in a campaign they record (coming soon). When they share that campaign back to you, your entry resolves to your current name and portrait automatically.",
+	"players_your_code": "Your player code",
+	"players_you_help": "Give your player code to people who record you in their own database. Campaigns they share with you then come in as yours without picking.",
 	"players_others": "Other Players",
-	"players_others_help": "Other players are people you record on behalf of (e.g. family at your table). They get their own UID and their own campaign history (coming soon) inside your database. Starred players are listed first everywhere, and only they show here until you ask for everyone.",
+	"players_others_help": "Other players are people you record for, like family at your table. Each has a player code and their own campaigns here. Starred players are listed first everywhere, and only they show here until you ask for everyone.",
 	"players_others_empty": "No other players yet.",
 	"players_star": "Star as frequent",
 	"players_unstar": "Unstar",
@@ -17,7 +17,7 @@
 	"players_groups_help": "Play groups bundle several players together so you can view a shared profile across everyone's campaigns (coming soon). A player can belong to any number of groups.",
 	"players_groups_empty": "No play groups yet.",
 	"players_guests": "Guests",
-	"players_guests_help": "Guests are people who played in your campaigns and standalones without being a player here. They are added while editing a campaign, each with a UID of their own. A removed player who played moves here.",
+	"players_guests_help": "Guests are people who played in your campaigns and standalones without being a player here. They are added while editing a campaign. A removed player who played moves here. When a guest starts their own database, change their player code to the one there so shared files match them.",
 	"players_guests_empty": "No guests yet.",
 	"players_guest_promote": "Make them a player",
 	"players_guest_promoted": "{name} is now a player.",
@@ -59,5 +59,15 @@
 				"countPlural=other": "Their {count} detached decks are removed with them."
 			}
 		}
-	]
+	],
+	"players_code": "Player code",
+	"players_code_optional": "Player code (optional)",
+	"players_code_blank_new": "Leave blank for a new one",
+	"players_code_invalid": "A player code looks like ABC-2DE-FGH, without O, 0, I or 1.",
+	"players_code_taken_player": "{name} already has this player code.",
+	"players_code_taken_group": "The play group {name} already has this code.",
+	"players_code_taken_guest": "Your guest {name} already has this player code.",
+	"players_code_change_note": "Links to the shared profile with the old code stop working. Compile and share it again.",
+	"players_code_changed": "{name}'s player code is now {code}.",
+	"players_guest_change_code": "Change player code"
 }

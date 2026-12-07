@@ -64,7 +64,7 @@
 	const profiles = $derived(
 		subjects.map((subject, i) => ({
 			subject,
-			base: `/p/${scope}/${profileHandle(main, i ? subject.uid : null)}`
+			base: `/p/${scope}/${profileHandle(main, i ? subject.playerCode : null)}`
 		}))
 	);
 	/** The list this profile is in. */

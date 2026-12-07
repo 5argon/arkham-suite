@@ -6,9 +6,9 @@ there is one.
 <script module lang="ts">
 	export interface PlayGroupDraft {
 		/** null when creating. */
-		uid: string | null;
+		playerCode: string | null;
 		name: string;
-		memberUids: string[];
+		memberCodes: string[];
 	}
 </script>
 
@@ -27,17 +27,19 @@ there is one.
 	}
 	let { draft = $bindable(), roster, onClose, onSubmit }: Props = $props();
 
-	function toggle(uid: string) {
+	function toggle(playerCode: string) {
 		if (!draft) return;
-		const members = draft.memberUids;
-		draft.memberUids = members.includes(uid) ? members.filter((u) => u !== uid) : [...members, uid];
+		const members = draft.memberCodes;
+		draft.memberCodes = members.includes(playerCode)
+			? members.filter((u) => u !== playerCode)
+			: [...members, playerCode];
 	}
 </script>
 
 <Modal
 	isOpen={draft !== null}
 	{onClose}
-	title={draft?.uid ? m.players_group_edit() : m.players_group_create()}
+	title={draft?.playerCode ? m.players_group_edit() : m.players_group_create()}
 	maxWidth="md"
 >
 	{#if draft}
@@ -52,13 +54,13 @@ there is one.
 					{m.players_group_members()}
 				</p>
 				<div class="flex flex-col gap-1">
-					{#each roster as member (member.uid)}
+					{#each roster as member (member.playerCode)}
 						<ListRow dense>
 							<Checkbox
 								label={member.name}
 								hideLabel
-								checked={draft.memberUids.includes(member.uid)}
-								onChange={() => toggle(member.uid)}
+								checked={draft.memberCodes.includes(member.playerCode)}
+								onChange={() => toggle(member.playerCode)}
 							/>
 							<UserDisplay
 								username={member.name}
@@ -81,7 +83,7 @@ there is one.
 			<div class="flex justify-end">
 				<Button
 					highlighted
-					label={draft.uid ? m.common_save() : m.players_group_create_submit()}
+					label={draft.playerCode ? m.common_save() : m.players_group_create_submit()}
 					disabled={draft.name.trim().length === 0}
 					onClick={() => draft && onSubmit({ ...draft, name: draft.name.trim() })}
 				/>

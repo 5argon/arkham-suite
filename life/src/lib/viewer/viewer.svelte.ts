@@ -1,7 +1,7 @@
 /**
  * Viewing someone's profile, with or without a database of one's own.
  *
- * - An opened file (`/p/external/<uid>/…`): kept in memory only, one at a time. Opening another
+ * - An opened file (`/p/external/<player code>/…`): kept in memory only, one at a time. Opening another
  *   replaces it, and a reload means opening it again.
  * - A hosted file (`/p/gd/<id>/…`, `/p/dr/<id>/…`): downloaded once per page load and kept in
  *   memory only, so every visit shows what its owner hosts now.
@@ -33,7 +33,7 @@ class Viewer {
 	hosted = $state.raw<Record<string, HostedState>>({});
 
 	#downloads = new Map<string, Promise<CompiledProfileFile>>();
-	/** Hydrated payloads of each file, by sub-profile uid (`''` for the file's own). */
+	/** Hydrated payloads of each file, by sub-profile player code (`''` for the file's own). */
 	#hydrated = new WeakMap<CompiledProfileFile, Map<string, ProfilePayload | null>>();
 
 	/** Open a picked `.ahlifepro`, replacing the one opened before. Throws a message for the
@@ -83,7 +83,7 @@ class Viewer {
 
 	/** The file shown under `/p/<scope>/<main>`, if it is open. */
 	fileOf(scope: ProfileScope, main: string): CompiledProfileFile | null {
-		if (scope === 'external') return this.file?.subject.uid === main ? this.file : null;
+		if (scope === 'external') return this.file?.subject.playerCode === main ? this.file : null;
 		if (scope === 'private') return null;
 		const state = this.hosted[hostedKey({ service: scope, id: main })];
 		return state?.status === 'ready' ? state.file : null;
@@ -100,9 +100,9 @@ class Viewer {
 	 */
 	payload(file: CompiledProfileFile, sub: string | null): ProfilePayload | null {
 		const part =
-			sub === null || sub === file.subject.uid
+			sub === null || sub === file.subject.playerCode
 				? file
-				: file.subProfiles?.find((s) => s.subject.uid === sub);
+				: file.subProfiles?.find((s) => s.subject.playerCode === sub);
 		if (!part) return null;
 		let cache = this.#hydrated.get(file);
 		if (!cache) this.#hydrated.set(file, (cache = new Map()));
@@ -112,7 +112,7 @@ class Viewer {
 			try {
 				payload = hydrateCompiledProfile(part);
 			} catch (e) {
-				console.error(`Profile ${part.subject.uid} could not be hydrated`, e);
+				console.error(`Profile ${part.subject.playerCode} could not be hydrated`, e);
 			}
 			cache.set(key, payload);
 		}

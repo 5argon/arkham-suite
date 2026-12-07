@@ -190,7 +190,7 @@ export interface RecordedPlace {
 	difficulty: Difficulty;
 	standalone: boolean;
 	draft: boolean;
-	ownerUid: string | null;
+	ownerCode: string | null;
 	/** Who plays it there: a roster member as they are now, anyone else as the record remembers
 	 *  them. */
 	owner: { name: string; iconCardCode: string; isGuest: boolean } | null;
@@ -215,10 +215,14 @@ export interface ReviewRow {
 function ownerOf(
 	doc: DatabaseDocument,
 	participants: readonly CampaignParticipant[],
-	uid: string | null
+	playerCode: string | null
 ): RecordedPlace['owner'] {
-	if (!uid) return null;
-	const p = participants.find((x) => x.uid === uid) ?? { uid, name: uid, iconCardCode: '' };
+	if (!playerCode) return null;
+	const p = participants.find((x) => x.playerCode === playerCode) ?? {
+		playerCode,
+		name: playerCode,
+		iconCardCode: ''
+	};
 	const { name, iconCardCode, isGuest } = resolveParticipant(doc, p);
 	return { name, iconCardCode, isGuest };
 }
@@ -247,8 +251,8 @@ export function reviewArkhamBuildChains(
 				difficulty: r.difficulty,
 				standalone: isStandaloneRecord(r),
 				draft: r.draft,
-				ownerUid: d.ownerUid,
-				owner: ownerOf(doc, r.participants, d.ownerUid),
+				ownerCode: d.ownerCode,
+				owner: ownerOf(doc, r.participants, d.ownerCode),
 				versions: d.versions.length
 			};
 			for (const k of chainKeys(d.versions)) {
@@ -289,7 +293,7 @@ export type ImportDate = 'updated' | 'today';
 
 export interface ImportPlan {
 	add: {
-		ownerUid: string;
+		ownerCode: string;
 		investigator: DeckInvestigator;
 		versions: DeckVersion[];
 		date: number | null;
@@ -298,13 +302,13 @@ export interface ImportPlan {
 	update: { id: string; versions: DeckVersion[] }[];
 }
 
-/** What the rows that can come in do, but the `removed` ones: new decks go to `ownerUid`, detached
+/** What the rows that can come in do, but the `removed` ones: new decks go to `ownerCode`, detached
  *  decks take the file's longer chain. Decks already in a campaign or standalone come in too when
- *  in `addAnyway`, as new detached decks of `ownerUid`. */
+ *  in `addAnyway`, as new detached decks of `ownerCode`. */
 export function planArkhamBuildImport(
 	rows: readonly ReviewRow[],
 	removed: ReadonlySet<string>,
-	ownerUid: string,
+	ownerCode: string,
 	date: ImportDate,
 	now: number,
 	addAnyway: ReadonlySet<string> = new Set()
@@ -317,7 +321,7 @@ export function planArkhamBuildImport(
 			plan.update.push({ id: standing.deck.id, versions: chain.versions });
 		else
 			plan.add.push({
-				ownerUid,
+				ownerCode,
 				investigator: chain.investigator,
 				versions: chain.versions,
 				date: date === 'today' ? now : chain.updatedAt
@@ -328,7 +332,7 @@ export function planArkhamBuildImport(
 
 /** One player's deck count before and after the import. */
 export interface PlayerChange {
-	uid: string;
+	playerCode: string;
 	before: number;
 	added: number;
 	updated: number;
@@ -337,18 +341,19 @@ export interface PlayerChange {
 /** Each player's decks (campaign, standalone and free) before the plan, and what it changes. */
 export function planChanges(doc: DatabaseDocument, plan: ImportPlan): Map<string, PlayerChange> {
 	const out = new Map<string, PlayerChange>();
-	const at = (uid: string) => {
-		let c = out.get(uid);
+	const at = (playerCode: string) => {
+		let c = out.get(playerCode);
 		if (!c) {
-			c = { uid, before: 0, added: 0, updated: 0 };
-			out.set(uid, c);
+			c = { playerCode, before: 0, added: 0, updated: 0 };
+			out.set(playerCode, c);
 		}
 		return c;
 	};
-	for (const r of allRecords(doc)) for (const d of r.decks) if (d.ownerUid) at(d.ownerUid).before++;
-	for (const d of doc.freeDecks) at(d.ownerUid).before++;
-	for (const a of plan.add) at(a.ownerUid).added++;
-	const freeOwner = new Map(doc.freeDecks.map((d) => [d.id, d.ownerUid]));
+	for (const r of allRecords(doc))
+		for (const d of r.decks) if (d.ownerCode) at(d.ownerCode).before++;
+	for (const d of doc.freeDecks) at(d.ownerCode).before++;
+	for (const a of plan.add) at(a.ownerCode).added++;
+	const freeOwner = new Map(doc.freeDecks.map((d) => [d.id, d.ownerCode]));
 	for (const u of plan.update) {
 		const owner = freeOwner.get(u.id);
 		if (owner) at(owner).updated++;
@@ -377,14 +382,14 @@ export interface ImportSteps {
 
 /** A deck in the Campaign Archive can come in anyway as someone's detached deck, unless it already is
  *  theirs there: then it would count twice for them. */
-export function canAddAnyway(standing: ChainStanding, ownerUid: string): boolean {
-	return standing.kind === 'recorded' && !standing.places.some((p) => p.ownerUid === ownerUid);
+export function canAddAnyway(standing: ChainStanding, ownerCode: string): boolean {
+	return standing.kind === 'recorded' && !standing.places.some((p) => p.ownerCode === ownerCode);
 }
 
 /** Whose the decks already in the archive are there: each person once per deck, most decks first.
- *  `uid` null is a deck nobody was given. */
+ *  `playerCode` null is a deck nobody was given. */
 export interface ArchiveOwner {
-	uid: string | null;
+	playerCode: string | null;
 	name: string;
 	iconCardCode: string;
 	isGuest: boolean;
@@ -397,17 +402,17 @@ export function archiveOwners(rows: readonly ReviewRow[]): ArchiveOwner[] {
 		if (standing.kind !== 'recorded') continue;
 		const seen = new Set<string | null>();
 		for (const p of standing.places) {
-			if (seen.has(p.ownerUid)) continue;
-			seen.add(p.ownerUid);
-			const o = by.get(p.ownerUid) ?? {
-				uid: p.ownerUid,
+			if (seen.has(p.ownerCode)) continue;
+			seen.add(p.ownerCode);
+			const o = by.get(p.ownerCode) ?? {
+				playerCode: p.ownerCode,
 				name: p.owner?.name ?? '',
 				iconCardCode: p.owner?.iconCardCode ?? '',
 				isGuest: p.owner?.isGuest ?? false,
 				decks: 0
 			};
 			o.decks++;
-			by.set(p.ownerUid, o);
+			by.set(p.ownerCode, o);
 		}
 	}
 	return [...by.values()].sort((a, b) => b.decks - a.decks || a.name.localeCompare(b.name));

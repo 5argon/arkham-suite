@@ -16,44 +16,44 @@ export interface FilePlayer extends CampaignParticipant {
 	decks: number;
 }
 
-/** Everyone in the records, once per uid, in the order they first appear. */
+/** Everyone in the records, once per player code, in the order they first appear. */
 export function filePlayers(records: readonly CampaignRecord[]): FilePlayer[] {
-	const byUid = new Map<string, FilePlayer>();
+	const byPlayerCode = new Map<string, FilePlayer>();
 	for (const r of records) {
 		for (const p of r.participants) {
-			const decks = r.decks.filter((d) => d.ownerUid === p.uid).length;
-			const seen = byUid.get(p.uid);
+			const decks = r.decks.filter((d) => d.ownerCode === p.playerCode).length;
+			const seen = byPlayerCode.get(p.playerCode);
 			if (seen) Object.assign(seen, p, { plays: seen.plays + 1, decks: seen.decks + decks });
-			else byUid.set(p.uid, { ...p, plays: 1, decks });
+			else byPlayerCode.set(p.playerCode, { ...p, plays: 1, decks });
 		}
 	}
-	return [...byUid.values()];
+	return [...byPlayerCode.values()];
 }
 
 /** Who a player becomes: a player here, a guest here, or a new guest as the file has them. */
 export interface ImportTarget extends CampaignParticipant {
 	kind: 'player' | 'guest' | 'new';
-	/** Matched by having the same uid. */
-	sameUid: boolean;
+	/** Matched by having the same player code. */
+	sameCode: boolean;
 }
 
 export function importTarget(
 	doc: DatabaseDocument,
 	guests: readonly PastGuest[],
 	from: CampaignParticipant,
-	toUid: string
+	toCode: string
 ): ImportTarget {
-	const sameUid = toUid === from.uid;
-	const player = findPlayer(doc, toUid);
-	if (player) return { ...pick(player), kind: 'player', sameUid };
-	const guest = guests.find((g) => g.uid === toUid);
-	if (guest && !sameUid) return { ...pick(guest), kind: 'guest', sameUid };
-	if (guest) return { ...pick(from), kind: 'guest', sameUid };
-	return { ...pick(from), uid: toUid, kind: 'new', sameUid };
+	const sameCode = toCode === from.playerCode;
+	const player = findPlayer(doc, toCode);
+	if (player) return { ...pick(player), kind: 'player', sameCode };
+	const guest = guests.find((g) => g.playerCode === toCode);
+	if (guest && !sameCode) return { ...pick(guest), kind: 'guest', sameCode };
+	if (guest) return { ...pick(from), kind: 'guest', sameCode };
+	return { ...pick(from), playerCode: toCode, kind: 'new', sameCode };
 }
 
 const pick = (p: CampaignParticipant): CampaignParticipant => ({
-	uid: p.uid,
+	playerCode: p.playerCode,
 	name: p.name,
 	iconCardCode: p.iconCardCode
 });
@@ -73,15 +73,17 @@ export type OwnPicks = Record<string, ParticipantMapping>;
 export function pickForAll(
 	overview: ParticipantMapping,
 	own: OwnPicks,
-	fromUid: string,
-	toUid: string
+	fromCode: string,
+	toCode: string
 ): { overview: ParticipantMapping; own: OwnPicks } {
 	const next: OwnPicks = {};
 	for (const [id, picks] of Object.entries(own)) {
-		const rest = Object.fromEntries(Object.entries(picks).filter(([uid]) => uid !== fromUid));
+		const rest = Object.fromEntries(
+			Object.entries(picks).filter(([playerCode]) => playerCode !== fromCode)
+		);
 		if (Object.keys(rest).length) next[id] = rest;
 	}
-	return { overview: { ...overview, [fromUid]: toUid }, own: next };
+	return { overview: { ...overview, [fromCode]: toCode }, own: next };
 }
 
 /** Pick for one record. Picking what the overview says is no longer a pick of its own. */
@@ -89,13 +91,14 @@ export function pickForOne(
 	overview: ParticipantMapping,
 	own: OwnPicks,
 	recordId: string,
-	fromUid: string,
-	toUid: string
+	fromCode: string,
+	toCode: string
 ): OwnPicks {
 	const rest = Object.fromEntries(
-		Object.entries(own[recordId] ?? {}).filter(([uid]) => uid !== fromUid)
+		Object.entries(own[recordId] ?? {}).filter(([playerCode]) => playerCode !== fromCode)
 	);
-	const picks = (overview[fromUid] ?? fromUid) === toUid ? rest : { ...rest, [fromUid]: toUid };
+	const picks =
+		(overview[fromCode] ?? fromCode) === toCode ? rest : { ...rest, [fromCode]: toCode };
 	const next = { ...own };
 	if (Object.keys(picks).length) next[recordId] = picks;
 	else delete next[recordId];
@@ -103,6 +106,6 @@ export function pickForOne(
 }
 
 /** Records picking differently from the overview for this player. */
-export function changedIn(own: OwnPicks, fromUid: string): number {
-	return Object.values(own).filter((picks) => fromUid in picks).length;
+export function changedIn(own: OwnPicks, fromCode: string): number {
+	return Object.values(own).filter((picks) => fromCode in picks).length;
 }

@@ -8,7 +8,7 @@ import type { CustomizableScan } from '$lib/campaign/decks/insight-scan';
 import type { CardsSegment, LogsSegment, MetaSegment } from '$lib/profile/profile-types';
 
 /** Bump when a builder's output changes, so a running session drops segments built by older code. */
-export const CACHE_VERSION = 2;
+export const CACHE_VERSION = 3;
 
 /** The cache key for the account-wide profile. */
 export const ACCOUNT_SUBJECT = '__account__';
@@ -32,6 +32,6 @@ export interface SubjectCache {
 
 export interface ProfileCache {
 	version: number;
-	/** Keyed by {@link ACCOUNT_SUBJECT}, a roster member uid or a play-group uid. */
+	/** Keyed by {@link ACCOUNT_SUBJECT}, a roster member player code or a play group code. */
 	subjects: Record<string, SubjectCache>;
 }

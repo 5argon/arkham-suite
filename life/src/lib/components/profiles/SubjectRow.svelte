@@ -1,4 +1,4 @@
-<!-- @component A player or a play group in a list: their name and uid in columns that line up from row to row, under them a group's members or a player's sub-profiles, and what can be done with them. -->
+<!-- @component A player or a play group in a list: their name and player code in columns that line up from row to row, under them a group's members or a player's sub-profiles, and what can be done with them. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import ListRow from '$lib/components/ListRow.svelte';
@@ -12,15 +12,15 @@
 	let {
 		subject,
 		subProfiles = [],
-		uidHint = null,
+		codeHint = null,
 		note,
 		actions
 	}: {
 		subject: ProfileSubject;
 		subProfiles?: ProfileSubject[];
-		/** What hovering the uid says. */
-		uidHint?: string | null;
-		/** After the uid. */
+		/** What hovering the player code says. */
+		codeHint?: string | null;
+		/** After the player code. */
 		note?: Snippet;
 		actions: Snippet;
 	} = $props();
@@ -36,8 +36,8 @@
 			<span
 				class="text-primary-600 dark:text-primary-300 font-mono text-sm"
 				role="note"
-				onmouseenter={(e) => uidHint && tip.showText(uidHint, e)}
-				onmouseleave={tip.hide}>{subject.uid}</span
+				onmouseenter={(e) => codeHint && tip.showText(codeHint, e)}
+				onmouseleave={tip.hide}>{subject.playerCode}</span
 			>
 			{@render note?.()}
 		</div>

@@ -10,7 +10,7 @@
 
 	let { deck }: { deck: FreeDeckRecord } = $props();
 
-	const owner = $derived(databaseStore.doc ? findPlayer(databaseStore.doc, deck.ownerUid) : null);
+	const owner = $derived(databaseStore.doc ? findPlayer(databaseStore.doc, deck.ownerCode) : null);
 </script>
 
 <RecordedDeckBanner {deck}>

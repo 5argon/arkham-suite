@@ -16,13 +16,13 @@ function build() {
 	const doc = createEmptyDatabase({ name: 'Anna' });
 	const c1 = createCampaign(doc, { campaignCode: 'notz', title: 'Zealot Run' });
 	addDeck(doc, c1.id, {
-		ownerUid: doc.owner.uid,
+		ownerCode: doc.owner.playerCode,
 		investigator: '01001',
 		versions: version({ '01021': 2 })
 	});
 	const c2 = createCampaign(doc, { campaignCode: 'eote', title: 'Edge Run' });
 	addDeck(doc, c2.id, {
-		ownerUid: doc.owner.uid,
+		ownerCode: doc.owner.playerCode,
 		investigator: '09004',
 		versions: version({ '01087': 1 })
 	});

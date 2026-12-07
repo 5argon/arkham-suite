@@ -133,7 +133,7 @@
 	"decks_replace_same": "These detached decks are this campaign's deck. They are attached to it.",
 	"decks_replace_maybe": "These investigator-only detached decks have the same investigator. Tick the ones that are this campaign's to attach them.",
 	"decks_replace_tick": "Attach this one",
-	"decks_page_unknown_player": "No player with this UID is on your roster.",
+	"decks_page_unknown_player": "No player here has this player code.",
 	"decks_replace_import_campaign": "Import",
 	"decks_page_filter_title": "Filter Decks",
 	"decks_page_import_urls": "Import from URLs",

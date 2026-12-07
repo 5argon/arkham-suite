@@ -71,7 +71,7 @@ sort, page and filters live in the URL.
 	const cardResolver = createCardResolver();
 	const tabooLists = loadAllTabooLists();
 
-	const basePath = untrack(() => `/decks/${player.uid}`);
+	const basePath = untrack(() => `/decks/${player.playerCode}`);
 	const filters = new ListFilters<DeckFacet>(basePath, DECK_FACETS);
 
 	const params = $derived.by((): DeckListParams => {
@@ -90,7 +90,7 @@ sort, page and filters live in the URL.
 			kind: kind && DECK_KINDS.includes(kind) ? kind : null
 		};
 	});
-	const data = $derived(deckListData(doc, player.uid, params));
+	const data = $derived(deckListData(doc, player.playerCode, params));
 	const filtered = $derived(params.name || filters.activeCount > 0 || params.kind);
 	const pageCount = $derived(Math.max(1, Math.ceil(data.totalCount / DECK_PAGE_SIZE)));
 
@@ -160,7 +160,7 @@ sort, page and filters live in the URL.
 			})
 		);
 		const added = databaseStore.addFreeDecks(
-			player.uid,
+			player.playerCode,
 			sorted.keep.map((c) => ({
 				investigator: c.investigator,
 				versions: c.versions,
@@ -188,7 +188,7 @@ sort, page and filters live in the URL.
 		const plays = picked.flatMap((p) =>
 			Array.from({ length: p.times }, () => ({ investigator: p.investigator, versions: [], date }))
 		);
-		const added = databaseStore.addFreeDecks(player.uid, plays);
+		const added = databaseStore.addFreeDecks(player.playerCode, plays);
 		if (added.length) toast.success(m.decks_page_added({ count: added.length }));
 	}
 
@@ -215,7 +215,7 @@ sort, page and filters live in the URL.
 	}
 	async function exportDecks(ids: Iterable<string>) {
 		const wanted = new Set(ids);
-		const decks = decksOf(doc, player.uid).filter((d) => wanted.has(d.id));
+		const decks = decksOf(doc, player.playerCode).filter((d) => wanted.has(d.id));
 		const out = arkhamBuildExport(decks.map((d) => d.versions));
 		if (!out.written) return;
 		const saved = await saveBinaryFile({
@@ -251,7 +251,7 @@ sort, page and filters live in the URL.
 	<Button
 		label={m.decks_arkham_build_button()}
 		icon={FaIconType.Import}
-		onClick={`/decks/${player.uid}/arkham-build`}
+		onClick={`/decks/${player.playerCode}/arkham-build`}
 	/>
 	<Button
 		label={m.archive_add_investigator()}

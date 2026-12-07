@@ -53,7 +53,7 @@ function joinDecks(
 	playDates: Record<string, number | null>,
 	outcomes: Record<string, PlayOutcome>,
 	traumaEvents: TraumaEvent[],
-	memberUids: string[]
+	memberCodes: string[]
 ): DeckHistoryEntry[] {
 	const listed = new Map(campaigns.map((c) => [c.id, c]));
 	const fates = new Map<string, 'killed' | 'insane'>();
@@ -68,7 +68,7 @@ function joinDecks(
 		.sort((a, b) => (b.date ?? 0) - (a.date ?? 0));
 	return newestFirst.map(({ d, date }): DeckHistoryEntry => {
 		const { owner, ...deck } = d;
-		const member = owner ? memberUids.indexOf(owner) : -1;
+		const member = owner ? memberCodes.indexOf(owner) : -1;
 		const c = d.campaignId ? listed.get(d.campaignId) : undefined;
 		const outcome = d.campaignId ? outcomes[d.campaignId] : undefined;
 		return {
@@ -204,8 +204,8 @@ export function buildDeckHistory(input: {
 	playDates: Record<string, number | null>;
 	playOutcomes: Record<string, PlayOutcome>;
 	traumaEvents: TraumaEvent[];
-	/** The uids of a group subject's `members`, in their order. */
-	memberUids: string[];
+	/** The player codes of a group subject's `members`, in their order. */
+	memberCodes: string[];
 }): DeckHistory {
 	const deckHistory = joinDecks(
 		input.decks,
@@ -213,7 +213,7 @@ export function buildDeckHistory(input: {
 		input.playDates,
 		input.playOutcomes,
 		input.traumaEvents,
-		input.memberUids
+		input.memberCodes
 	);
 	return {
 		deckHistory,

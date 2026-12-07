@@ -23,7 +23,7 @@ for.
 	const shown = $derived(folds && !showAll ? starred : players);
 </script>
 
-{#each shown as player (player.uid)}
+{#each shown as player (player.playerCode)}
 	{@render row(player)}
 {/each}
 {#if folds}

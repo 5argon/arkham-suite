@@ -24,7 +24,7 @@ import worth a second look, with a way to show them in the list.
 		onShowSingle: () => void;
 		/** Close and show the decks in the import that are not legal. */
 		onShowProblems: () => void;
-		playerName: (uid: string) => string;
+		playerName: (playerCode: string) => string;
 		onConfirm: () => void;
 		onCancel: () => void;
 	}
@@ -46,7 +46,7 @@ import worth a second look, with a way to show them in the list.
 	const changes = $derived(
 		[...planChanges(doc, plan).values()]
 			.filter((c) => c.added > 0 || c.updated > 0)
-			.sort((a, b) => rosterTier(doc, a.uid) - rosterTier(doc, b.uid))
+			.sort((a, b) => rosterTier(doc, a.playerCode) - rosterTier(doc, b.playerCode))
 	);
 	const columns = [
 		{ label: m.decks_arkham_build_col_player() },
@@ -64,9 +64,9 @@ import worth a second look, with a way to show them in the list.
 			<h3 class="text-primary-800 dark:text-primary-200 mb-1 font-semibold">
 				{m.decks_arkham_build_confirm_players()}
 			</h3>
-			<WidgetTable {columns} rows={changes} key={(c) => c.uid}>
+			<WidgetTable {columns} rows={changes} key={(c) => c.playerCode}>
 				{#snippet row(c)}
-					<td class={widgetTableCell}>{playerName(c.uid)}</td>
+					<td class={widgetTableCell}>{playerName(c.playerCode)}</td>
 					<td class="{widgetTableCell} text-right tabular-nums">{c.before}</td>
 					<td class="{widgetTableCell} text-right tabular-nums">{c.added ? `+${c.added}` : '–'}</td>
 					<td class="{widgetTableCell} text-right tabular-nums">{c.updated || '–'}</td>

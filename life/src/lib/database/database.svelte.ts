@@ -46,7 +46,7 @@ import {
 	buildSubjectIdentity,
 	buildSubjectPayload,
 	segmentSignatures,
-	subjectMemberUids
+	subjectMemberCodes
 } from './profile-local';
 import { saveStatus, type DatabaseFile } from './save-status.svelte';
 import { databaseFile, type WritableFileHandle } from './database-file.svelte';
@@ -122,7 +122,7 @@ export class DatabaseStore {
 	}
 
 	async createNew(
-		owner: { name: string; iconCardCode?: string },
+		owner: { name: string; iconCardCode?: string; playerCode?: string },
 		init?: { trackedTiers?: DifficultyTier[] }
 	): Promise<void> {
 		this.#assertReplaceable();
@@ -236,19 +236,19 @@ export class DatabaseStore {
 	}
 
 	/** One person's or group's compiled profile. The account aggregate is never exported. */
-	async exportCompiledProfileFor(subjectUid: string): Promise<void> {
-		const file = this.compileProfile(subjectUid);
+	async exportCompiledProfileFor(subjectCode: string): Promise<void> {
+		const file = this.compileProfile(subjectCode);
 		if (file) await saveCompiledProfile(file);
 	}
 
 	/** The compiled profile of one person or group with their sub-profiles; null for the account. */
-	compileProfile(subjectUid: string): CompiledProfileFile | null {
-		if (subjectUid === ACCOUNT_SUBJECT) return null;
-		const payload = this.getProfilePayload(subjectUid);
+	compileProfile(subjectCode: string): CompiledProfileFile | null {
+		if (subjectCode === ACCOUNT_SUBJECT) return null;
+		const payload = this.getProfilePayload(subjectCode);
 		if (!payload) return null;
-		const subProfiles = this.profileSubjects(subjectUid)
+		const subProfiles = this.profileSubjects(subjectCode)
 			.slice(1)
-			.flatMap((s) => this.getProfilePayload(s.uid) ?? []);
+			.flatMap((s) => this.getProfilePayload(s.playerCode) ?? []);
 		return makeCompiledProfileFile(payload.subject, payload, new Date().toISOString(), subProfiles);
 	}
 
@@ -294,33 +294,47 @@ export class DatabaseStore {
 
 	// ─── Mutations ───────────────────────────────────────────────────────────
 
-	addPlayer(fields: { name: string; iconCardCode?: string }): LocalPlayer | undefined {
+	addPlayer(fields: {
+		name: string;
+		iconCardCode?: string;
+		playerCode?: string;
+	}): LocalPlayer | undefined {
 		return this.#mutate((d) => ops.addPlayer(d, fields));
 	}
-	updatePlayer(uid: string, fields: Partial<Pick<LocalPlayer, 'name' | 'iconCardCode'>>): void {
-		this.#mutate((d) => ops.updatePlayer(d, uid, fields));
+	/** False, changing nothing, when the code is not valid or someone else here holds it. */
+	changePlayerCode(from: string, to: string): boolean {
+		return this.#mutate((d) => ops.changePlayerCode(d, from, to)) ?? false;
 	}
-	setPlayerStarred(uid: string, starred: boolean): void {
-		this.#mutate((d) => ops.setPlayerStarred(d, uid, starred));
+	updatePlayer(
+		playerCode: string,
+		fields: Partial<Pick<LocalPlayer, 'name' | 'iconCardCode'>>
+	): void {
+		this.#mutate((d) => ops.updatePlayer(d, playerCode, fields));
 	}
-	setSubProfiles(uid: string, subProfiles: readonly string[]): void {
-		this.#mutate((d) => ops.setSubProfiles(d, uid, subProfiles));
+	setPlayerStarred(playerCode: string, starred: boolean): void {
+		this.#mutate((d) => ops.setPlayerStarred(d, playerCode, starred));
 	}
-	removePlayer(uid: string): void {
-		this.#mutate((d) => ops.removePlayer(d, uid));
+	setSubProfiles(playerCode: string, subProfiles: readonly string[]): void {
+		this.#mutate((d) => ops.setSubProfiles(d, playerCode, subProfiles));
 	}
-	promoteGuest(uid: string): LocalPlayer | undefined {
-		return this.#mutate((d) => ops.promoteGuest(d, uid));
+	removePlayer(playerCode: string): void {
+		this.#mutate((d) => ops.removePlayer(d, playerCode));
+	}
+	promoteGuest(playerCode: string): LocalPlayer | undefined {
+		return this.#mutate((d) => ops.promoteGuest(d, playerCode));
 	}
 
-	createPlayGroup(fields: { name: string; memberUids?: string[] }): LocalPlayGroup | undefined {
+	createPlayGroup(fields: { name: string; memberCodes?: string[] }): LocalPlayGroup | undefined {
 		return this.#mutate((d) => ops.createPlayGroup(d, fields));
 	}
-	updatePlayGroup(uid: string, fields: Partial<Pick<LocalPlayGroup, 'name' | 'memberUids'>>): void {
-		this.#mutate((d) => ops.updatePlayGroup(d, uid, fields));
+	updatePlayGroup(
+		playerCode: string,
+		fields: Partial<Pick<LocalPlayGroup, 'name' | 'memberCodes'>>
+	): void {
+		this.#mutate((d) => ops.updatePlayGroup(d, playerCode, fields));
 	}
-	removePlayGroup(uid: string): void {
-		this.#mutate((d) => ops.removePlayGroup(d, uid));
+	removePlayGroup(playerCode: string): void {
+		this.#mutate((d) => ops.removePlayGroup(d, playerCode));
 	}
 
 	createCampaign(input: {
@@ -368,7 +382,7 @@ export class DatabaseStore {
 
 	addParticipant(
 		recordId: string,
-		fields: { uid: string; name: string; iconCardCode?: string }
+		fields: { playerCode: string; name: string; iconCardCode?: string }
 	): CampaignParticipant | undefined {
 		return this.#mutate((d) => ops.addParticipant(d, recordId, fields));
 	}
@@ -380,19 +394,19 @@ export class DatabaseStore {
 	}
 	updateParticipant(
 		recordId: string,
-		uid: string,
+		playerCode: string,
 		fields: Partial<Pick<CampaignParticipant, 'name' | 'iconCardCode'>>
 	): void {
-		this.#mutate((d) => ops.updateParticipant(d, recordId, uid, fields));
+		this.#mutate((d) => ops.updateParticipant(d, recordId, playerCode, fields));
 	}
-	removeParticipant(recordId: string, uid: string): void {
-		this.#mutate((d) => ops.removeParticipant(d, recordId, uid));
+	removeParticipant(recordId: string, playerCode: string): void {
+		this.#mutate((d) => ops.removeParticipant(d, recordId, playerCode));
 	}
 
 	addDeck(
 		recordId: string,
 		deck: {
-			ownerUid?: string | null;
+			ownerCode?: string | null;
 			investigator: DeckInvestigator | string;
 			versions: DeckVersion[];
 		}
@@ -402,24 +416,24 @@ export class DatabaseStore {
 	removeDeck(recordId: string, deckId: string): void {
 		this.#mutate((d) => ops.removeDeck(d, recordId, deckId));
 	}
-	assignDeckOwner(recordId: string, deckId: string, ownerUid: string | null): void {
-		this.#mutate((d) => ops.assignDeckOwner(d, recordId, deckId, ownerUid));
+	assignDeckOwner(recordId: string, deckId: string, ownerCode: string | null): void {
+		this.#mutate((d) => ops.assignDeckOwner(d, recordId, deckId, ownerCode));
 	}
 	assignDeckHand(recordId: string, deckId: string, hand: number | null): void {
 		this.#mutate((d) => ops.assignDeckHand(d, recordId, deckId, hand));
 	}
 
 	addFreeDecks(
-		ownerUid: string,
+		ownerCode: string,
 		decks: {
 			investigator: DeckInvestigator | string;
 			versions: DeckVersion[];
 			date?: number | null;
 		}[]
 	): FreeDeckRecord[] {
-		return this.#mutate((d) => ops.addFreeDecks(d, ownerUid, decks)) ?? [];
+		return this.#mutate((d) => ops.addFreeDecks(d, ownerCode, decks)) ?? [];
 	}
-	updateFreeDeck(id: string, fields: { ownerUid?: string; date?: number | null }): void {
+	updateFreeDeck(id: string, fields: { ownerCode?: string; date?: number | null }): void {
 		this.#mutate((d) => ops.updateFreeDeck(d, id, fields));
 	}
 	removeFreeDecks(ids: readonly string[]): void {
@@ -429,13 +443,13 @@ export class DatabaseStore {
 	importFreeDecks(plan: ImportPlan): FreeDeckImportResult | undefined {
 		return this.#mutate((d) => {
 			const added: FreeDeckRecord[] = [];
-			const owners = [...new Set(plan.add.map((a) => a.ownerUid))];
-			for (const uid of owners)
+			const owners = [...new Set(plan.add.map((a) => a.ownerCode))];
+			for (const playerCode of owners)
 				added.push(
 					...ops.addFreeDecks(
 						d,
-						uid,
-						plan.add.filter((a) => a.ownerUid === uid)
+						playerCode,
+						plan.add.filter((a) => a.ownerCode === playerCode)
 					)
 				);
 			const replaced: { id: string; versions: DeckVersion[] }[] = [];
@@ -503,9 +517,9 @@ export class DatabaseStore {
 	#subjectKeys(doc: DatabaseDocument): string[] {
 		return [
 			ACCOUNT_SUBJECT,
-			doc.owner.uid,
-			...doc.players.map((p) => p.uid),
-			...doc.playGroups.map((g) => g.uid)
+			doc.owner.playerCode,
+			...doc.players.map((p) => p.playerCode),
+			...doc.playGroups.map((g) => g.playerCode)
 		];
 	}
 
@@ -560,18 +574,18 @@ export class DatabaseStore {
 		}
 	}
 
-	/** Who a profile of this database is about, then its sub-profiles; empty for a uid that is no
+	/** Who a profile of this database is about, then its sub-profiles; empty for a player code that is no
 	 *  one's. */
-	profileSubjects(uid: string): ProfileSubject[] {
+	profileSubjects(playerCode: string): ProfileSubject[] {
 		const doc = this.doc;
 		if (!doc) return [];
-		return [uid, ...ops.subProfileUids(doc, uid)]
+		return [playerCode, ...ops.subProfileCodes(doc, playerCode)]
 			.map((u) => buildSubjectIdentity(doc, u))
 			.filter((s) => s.kind !== 'unknown');
 	}
 
 	/**
-	 * The payload for `'__account__'`, a roster uid or a play-group uid: the cached segments when
+	 * The payload for `'__account__'`, a roster player code or a play group code: the cached segments when
 	 * current, else built fresh. Never writes, so it is safe from a `$derived`.
 	 */
 	getProfilePayload(key: string = ACCOUNT_SUBJECT): ProfilePayload | null {
@@ -590,7 +604,7 @@ export class DatabaseStore {
 					{ meta: sub.meta.data, logs: sub.logs.data, cards: sub.cards.data },
 					pageLayouts(resolveProfileSettings(doc.profileSettings)),
 					buildSubjectIdentity(doc, key),
-					subjectMemberUids(doc, key)
+					subjectMemberCodes(doc, key)
 				);
 			}
 		}

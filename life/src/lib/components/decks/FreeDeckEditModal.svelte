@@ -44,12 +44,13 @@ it is made.
 					<h3 class="text-primary-800 dark:text-primary-200 text-sm font-semibold">
 						{m.decks_page_owner()}
 					</h3>
-					{#each players as player (player.uid)}
+					{#each players as player (player.playerCode)}
 						<PickButton
-							class="flex items-center gap-2 {player.uid === deck.ownerUid
+							class="flex items-center gap-2 {player.playerCode === deck.ownerCode
 								? 'ring-secondary-500 ring-2'
 								: ''}"
-							onclick={() => databaseStore.updateFreeDeck(deck.id, { ownerUid: player.uid })}
+							onclick={() =>
+								databaseStore.updateFreeDeck(deck.id, { ownerCode: player.playerCode })}
 						>
 							<UserDisplay
 								username={player.name}

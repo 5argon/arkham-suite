@@ -85,7 +85,7 @@ class Preloader {
 						if (!file) return;
 						const [, ...subs] = viewer.subjects(file);
 						viewer.payload(file, null);
-						for (const sub of subs) viewer.payload(file, sub.uid);
+						for (const sub of subs) viewer.payload(file, sub.playerCode);
 					};
 		this.#warm(`profile:${scope}:${main}`, hrefs, hydrate);
 	}

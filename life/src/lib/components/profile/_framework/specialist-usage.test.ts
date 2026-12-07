@@ -37,7 +37,7 @@ describe('Specialist usage', () => {
 		const doc = createEmptyDatabase({ name: 'Anna' });
 		const campaign = createCampaign(doc, { campaignCode: 'notz', title: 'C' })!;
 		addDeck(doc, campaign.id, {
-			ownerUid: doc.owner.uid,
+			ownerCode: doc.owner.playerCode,
 			investigator: {
 				investigatorCode: REX,
 				alternateFrontCode: PARALLEL_FRONT,

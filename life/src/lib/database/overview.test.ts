@@ -22,7 +22,10 @@ describe('databaseOverview', () => {
 	it('counts decks with a decklist, people and the span of campaign dates', () => {
 		const doc = ops.createEmptyDatabase({ name: 'Owner' });
 		const player = ops.addPlayer(doc, { name: 'Player' });
-		ops.createPlayGroup(doc, { name: 'Group', memberUids: [doc.owner.uid, player.uid] });
+		ops.createPlayGroup(doc, {
+			name: 'Group',
+			memberCodes: [doc.owner.playerCode, player.playerCode]
+		});
 
 		const a = ops.createCampaign(doc, { campaignCode: 'notz', title: 'A' });
 		ops.updateRecordGeneral(doc, a.id, { startDate: 100, finishDate: 200 });
@@ -34,7 +37,7 @@ describe('databaseOverview', () => {
 		ops.updateRecordGeneral(doc, b.id, { startDate: 50, finishDate: null });
 		ops.addParticipant(doc, b.id, guest);
 
-		ops.addFreeDecks(doc, player.uid, [{ investigator, versions }]);
+		ops.addFreeDecks(doc, player.playerCode, [{ investigator, versions }]);
 
 		expect(databaseOverview(doc)).toMatchObject({
 			campaigns: 2,

@@ -36,18 +36,18 @@ function build() {
 	const bob = addPlayer(doc, { name: 'Bob' });
 	const c1 = createCampaign(doc, { campaignCode: 'notz', title: 'C1' });
 	addDeck(doc, c1.id, {
-		ownerUid: doc.owner.uid,
+		ownerCode: doc.owner.playerCode,
 		investigator: '01001',
 		versions: version({ '01021': 2 })
 	});
 	const c2 = createCampaign(doc, { campaignCode: 'notz', title: 'C2' });
-	addParticipant(doc, c2.id, { uid: bob.uid, name: 'Bob', iconCardCode: '01001' });
+	addParticipant(doc, c2.id, { playerCode: bob.playerCode, name: 'Bob', iconCardCode: '01001' });
 	addDeck(doc, c2.id, {
-		ownerUid: bob.uid,
+		ownerCode: bob.playerCode,
 		investigator: '01002',
 		versions: version({ '01088': 1 })
 	});
-	return { doc, aUid: doc.owner.uid, bUid: bob.uid, c1, c2 };
+	return { doc, aCode: doc.owner.playerCode, bCode: bob.playerCode, c1, c2 };
 }
 
 describe('subject-scoped payloads', () => {
@@ -60,25 +60,25 @@ describe('subject-scoped payloads', () => {
 	});
 
 	it('a player sees only campaigns they were in, and only their own decks', () => {
-		const { doc, aUid, bUid } = build();
+		const { doc, aCode, bCode } = build();
 
-		const a = buildSubjectPayload(doc, aUid);
+		const a = buildSubjectPayload(doc, aCode);
 		expect(a.campaigns).toHaveLength(2); // A is in C1 and C2
 		expect(a.cardUsage['01021']).toBe(1); // A's deck
 		expect(a.cardUsage['01088']).toBeUndefined(); // B's deck excluded
 		expect(a.summary).toMatchObject({ investigatorsPlayed: 1, cardsPlayed: 1 });
 
-		const b = buildSubjectPayload(doc, bUid);
+		const b = buildSubjectPayload(doc, bCode);
 		expect(b.campaigns).toHaveLength(1); // B is only in C2
 		expect(b.cardUsage['01088']).toBe(1);
 		expect(b.cardUsage['01021']).toBeUndefined();
 	});
 
 	it('a play group unions its members; an unknown subject is empty', () => {
-		const { doc, aUid, bUid } = build();
-		const group = createPlayGroup(doc, { name: 'Crew', memberUids: [aUid, bUid] });
+		const { doc, aCode, bCode } = build();
+		const group = createPlayGroup(doc, { name: 'Crew', memberCodes: [aCode, bCode] });
 
-		const g = buildSubjectPayload(doc, group.uid);
+		const g = buildSubjectPayload(doc, group.playerCode);
 		expect(g.campaigns).toHaveLength(2);
 		expect(g.cardUsage['01021']).toBe(1);
 		expect(g.cardUsage['01088']).toBe(1);
@@ -91,17 +91,17 @@ describe('subject-scoped payloads', () => {
 
 describe('baked subject identity (renders the header without the live doc)', () => {
 	it('bakes account / player / group / unknown identity into the payload', () => {
-		const { doc, aUid, bUid } = build();
-		const group = createPlayGroup(doc, { name: 'Crew', memberUids: [aUid, bUid] });
+		const { doc, aCode, bCode } = build();
+		const group = createPlayGroup(doc, { name: 'Crew', memberCodes: [aCode, bCode] });
 
 		const account = buildSubjectPayload(doc, ACCOUNT_SUBJECT).subject;
-		expect(account).toMatchObject({ kind: 'account', uid: ACCOUNT_SUBJECT, name: 'Anna' });
+		expect(account).toMatchObject({ kind: 'account', playerCode: ACCOUNT_SUBJECT, name: 'Anna' });
 
-		const player = buildSubjectPayload(doc, bUid).subject;
-		expect(player).toMatchObject({ kind: 'player', uid: bUid, name: 'Bob' });
+		const player = buildSubjectPayload(doc, bCode).subject;
+		expect(player).toMatchObject({ kind: 'player', playerCode: bCode, name: 'Bob' });
 
-		const g = buildSubjectPayload(doc, group.uid).subject;
-		expect(g).toMatchObject({ kind: 'group', uid: group.uid, name: 'Crew' });
+		const g = buildSubjectPayload(doc, group.playerCode).subject;
+		expect(g).toMatchObject({ kind: 'group', playerCode: group.playerCode, name: 'Crew' });
 		expect(g.members.map((mem) => mem.name)).toEqual(['Anna', 'Bob']);
 		expect(g.iconCardCode).toBeNull();
 
@@ -192,9 +192,17 @@ describe('customizable upgrades follow the play dates', () => {
 	it('a date edit reorders the most recent investigators without touching the cards signature', () => {
 		const doc = createEmptyDatabase({ name: 'Anna' });
 		const c1 = createCampaign(doc, { campaignCode: 'notz', title: 'C1' });
-		addDeck(doc, c1.id, { ownerUid: doc.owner.uid, investigator: '01001', versions: armored() });
+		addDeck(doc, c1.id, {
+			ownerCode: doc.owner.playerCode,
+			investigator: '01001',
+			versions: armored()
+		});
 		const c2 = createCampaign(doc, { campaignCode: 'notz', title: 'C2' });
-		addDeck(doc, c2.id, { ownerUid: doc.owner.uid, investigator: '01002', versions: armored() });
+		addDeck(doc, c2.id, {
+			ownerCode: doc.owner.playerCode,
+			investigator: '01002',
+			versions: armored()
+		});
 		updateRecordGeneral(doc, c1.id, { finishDate: 2_000 });
 		updateRecordGeneral(doc, c2.id, { finishDate: 1_000 });
 
@@ -213,15 +221,18 @@ describe('whose deck it is', () => {
 	it('names the member in a group profile only', () => {
 		const doc = createEmptyDatabase({ name: 'Anna' });
 		const bea = addPlayer(doc, { name: 'Bea' });
-		const group = createPlayGroup(doc, { name: 'Pair', memberUids: [doc.owner.uid, bea.uid] });
+		const group = createPlayGroup(doc, {
+			name: 'Pair',
+			memberCodes: [doc.owner.playerCode, bea.playerCode]
+		});
 		const c = createCampaign(doc, { campaignCode: 'notz', title: 'C1' });
-		addDeck(doc, c.id, { ownerUid: bea.uid, investigator: '01001', versions: [] });
+		addDeck(doc, c.id, { ownerCode: bea.playerCode, investigator: '01001', versions: [] });
 		updateRecordGeneral(doc, c.id, { finishDate: 1_000 });
 
-		const payload = buildSubjectPayload(doc, group.uid);
+		const payload = buildSubjectPayload(doc, group.playerCode);
 		const { member } = payload.deckHistory[0];
 		expect(payload.subject.members[member!].name).toBe('Bea');
-		for (const key of [ACCOUNT_SUBJECT, bea.uid])
+		for (const key of [ACCOUNT_SUBJECT, bea.playerCode])
 			expect(buildSubjectPayload(doc, key).deckHistory[0].member).toBeUndefined();
 	});
 });
@@ -238,13 +249,13 @@ describe('stripping names and dates', () => {
 		];
 		const c = createCampaign(doc, { campaignCode: 'notz', title: 'Zebra Campaign' });
 		addDeck(doc, c.id, {
-			ownerUid: doc.owner.uid,
+			ownerCode: doc.owner.playerCode,
 			investigator: '01001',
 			versions: named('Zebra Deck')
 		});
 		updateRecordGeneral(doc, c.id, { finishDate: 1_000 });
 		doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, ...settings });
-		const payload = buildSubjectPayload(doc, doc.owner.uid);
+		const payload = buildSubjectPayload(doc, doc.owner.playerCode);
 		const file = makeCompiledProfileFile(payload.subject, payload, '');
 		return { screen: JSON.stringify(payload), file: JSON.stringify(file) };
 	};
@@ -281,11 +292,11 @@ describe('stripping names and dates', () => {
 	});
 
 	it('takes the decks behind a count out of the file', () => {
-		const { doc, c1, aUid } = build();
+		const { doc, c1, aCode } = build();
 		updateRecordGeneral(doc, c1.id, { finishDate: 1_000 });
 		const payloadWith = (settings: Partial<ProfileSettings>) => {
 			doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, ...settings });
-			return buildSubjectPayload(doc, aUid);
+			return buildSubjectPayload(doc, aCode);
 		};
 		const fileOf = (p: ProfilePayload) =>
 			makeCompiledProfileFile(p.subject, p, '').profile as ProfilePayload;
@@ -304,13 +315,13 @@ describe('stripping names and dates', () => {
 	});
 
 	it('keeps only the order of the dates', () => {
-		const { doc, c1, c2, aUid } = build();
+		const { doc, c1, c2, aCode } = build();
 		const [early, late] = [1_500_000_000_000, 1_700_000_000_000];
 		updateRecordGeneral(doc, c1.id, { finishDate: late });
 		updateRecordGeneral(doc, c2.id, { startDate: early, finishDate: late + 1 });
 		const payloadWith = (settings: Partial<ProfileSettings>) => {
 			doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, ...settings });
-			return buildSubjectPayload(doc, aUid);
+			return buildSubjectPayload(doc, aCode);
 		};
 
 		const real = payloadWith({ stripDates: true });
@@ -353,10 +364,10 @@ describe('segment signatures (partial-recompute change detection)', () => {
 	});
 
 	it('a deck edit changes cards + logs (decks scope the subject) but NOT meta', () => {
-		const { doc, c2, aUid } = build();
+		const { doc, c2, aCode } = build();
 		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
 		addDeck(doc, c2.id, {
-			ownerUid: aUid,
+			ownerCode: aCode,
 			investigator: '01001',
 			versions: version({ '01030': 1 })
 		});
@@ -367,9 +378,9 @@ describe('segment signatures (partial-recompute change detection)', () => {
 	});
 
 	it('a participant or a decklist edit changes logs: both scope what the logs segment reads', () => {
-		const { doc, c1, bUid } = build();
+		const { doc, c1, bCode } = build();
 		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
-		addParticipant(doc, c1.id, { uid: bUid, name: 'Bob', iconCardCode: '01001' });
+		addParticipant(doc, c1.id, { playerCode: bCode, name: 'Bob', iconCardCode: '01001' });
 		const s1 = segmentSignatures(doc, ACCOUNT_SUBJECT);
 		expect(s1.logs).not.toBe(s0.logs);
 
@@ -391,20 +402,20 @@ describe('segment signatures (partial-recompute change detection)', () => {
 
 describe('free decks (recorded without a campaign)', () => {
 	it('count toward their owner and the account, never toward another player', () => {
-		const { doc, aUid, bUid } = build();
-		addFreeDecks(doc, aUid, [{ investigator: '01003', versions: version({ '01039': 1 }) }]);
+		const { doc, aCode, bCode } = build();
+		addFreeDecks(doc, aCode, [{ investigator: '01003', versions: version({ '01039': 1 }) }]);
 
-		expect(buildSubjectPayload(doc, aUid).cardUsage['01039']).toBe(1);
+		expect(buildSubjectPayload(doc, aCode).cardUsage['01039']).toBe(1);
 		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).cardUsage['01039']).toBe(1);
-		expect(buildSubjectPayload(doc, bUid).cardUsage['01039']).toBeUndefined();
+		expect(buildSubjectPayload(doc, bCode).cardUsage['01039']).toBeUndefined();
 	});
 
 	it('join the deck history with their own date and no campaign or outcome', () => {
-		const { doc, aUid } = build();
-		const [free] = addFreeDecks(doc, aUid, [
+		const { doc, aCode } = build();
+		const [free] = addFreeDecks(doc, aCode, [
 			{ investigator: '01003', versions: version({ '01039': 1 }), date: 1_600_000_000_000 }
 		]);
-		const p = buildSubjectPayload(doc, aUid);
+		const p = buildSubjectPayload(doc, aCode);
 		const entry = p.deckHistory.find((d) => d.id === free.id);
 		expect(entry).toMatchObject({
 			free: true,
@@ -421,11 +432,11 @@ describe('free decks (recorded without a campaign)', () => {
 
 	it('an investigator played without a deck adds a play and no card figure', () => {
 		const doc = createEmptyDatabase({ name: 'Anna' });
-		addFreeDecks(doc, doc.owner.uid, [
+		addFreeDecks(doc, doc.owner.playerCode, [
 			{ investigator: '01001', versions: [] },
 			{ investigator: '01001', versions: [] }
 		]);
-		const p = buildSubjectPayload(doc, doc.owner.uid);
+		const p = buildSubjectPayload(doc, doc.owner.playerCode);
 		expect(p.investigatorCareers.find((c) => c.code === '01001')?.decks).toBe(2);
 		expect(p.cardUsage).toEqual({});
 		expect(p.summary.investigatorsPlayed).toBe(1);
@@ -434,8 +445,8 @@ describe('free decks (recorded without a campaign)', () => {
 	});
 
 	it('a free deck edit changes only the cards signature', () => {
-		const { doc, aUid } = build();
-		const [free] = addFreeDecks(doc, aUid, [{ investigator: '01003', versions: [] }]);
+		const { doc, aCode } = build();
+		const [free] = addFreeDecks(doc, aCode, [{ investigator: '01003', versions: [] }]);
 		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
 		updateFreeDeck(doc, free.id, { date: 1_700_000_000_000 });
 		const s1 = segmentSignatures(doc, ACCOUNT_SUBJECT);

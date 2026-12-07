@@ -8,7 +8,7 @@ function fileFrom(data: Uint8Array<ArrayBuffer> | string, name: string): File {
 
 const sample = {
 	formatVersion: 2,
-	owner: { uid: 'P7J-KHY-QMP', name: '5argon' },
+	owner: { playerCode: 'P7J-KHY-QMP', name: '5argon' },
 	campaigns: [{ id: 'abc', title: 'Edge hard 3', decks: [] as unknown[] }]
 };
 

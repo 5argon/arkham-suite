@@ -133,7 +133,7 @@
 
 <div>
 	{@render gap(0)}
-	{#each rows as row, i (row._uid)}
+	{#each rows as row, i (row._playerCode)}
 		<div class={i === moveFrom ? 'ring-secondary-500 rounded-lg ring-2' : ''}>
 			<BorderedContainer>
 				<div class="p-3">

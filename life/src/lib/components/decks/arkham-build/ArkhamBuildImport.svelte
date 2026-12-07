@@ -147,7 +147,7 @@ after removing decks asks first.
 		tags: m.decks_arkham_build_step_tags,
 		review: m.decks_arkham_build_step_review
 	};
-	const playerName = (uid: string) => findPlayer(doc, uid)?.name ?? uid;
+	const playerName = (playerCode: string) => findPlayer(doc, playerCode)?.name ?? playerCode;
 
 	/** Into the never-upgraded step: the first time, every one of them comes out. */
 	let upgradesVisited = false;
@@ -182,7 +182,7 @@ after removing decks asks first.
 			const r = byId.get(id);
 			if (r?.standing.kind === 'recorded') {
 				if (out) addAnyway.delete(id);
-				else if (canAddAnyway(r.standing, player.uid)) addAnyway.add(id);
+				else if (canAddAnyway(r.standing, player.playerCode)) addAnyway.add(id);
 			} else if (out) removed.add(id);
 			else removed.delete(id);
 		}
@@ -236,7 +236,7 @@ after removing decks asks first.
 			: groups.inArchive.filter(
 					(r) =>
 						r.standing.kind === 'recorded' &&
-						r.standing.places.some((p) => (p.ownerUid ?? '') === archiveOwner)
+						r.standing.places.some((p) => (p.ownerCode ?? '') === archiveOwner)
 				)
 	);
 	const archiveOut = $derived(groups.inArchive.length - addAnyway.size + groups.nothingNew.length);
@@ -364,7 +364,7 @@ after removing decks asks first.
 
 	// ─── The import ──────────────────────────────────────────────────────────────
 	const plan = $derived(
-		planArkhamBuildImport(rows, removed, player.uid, date, Date.now(), addAnyway)
+		planArkhamBuildImport(rows, removed, player.playerCode, date, Date.now(), addAnyway)
 	);
 	const barText = $derived(
 		[
@@ -400,7 +400,14 @@ after removing decks asks first.
 
 	async function apply() {
 		confirming = false;
-		const final = planArkhamBuildImport(rows, removed, player.uid, date, Date.now(), addAnyway);
+		const final = planArkhamBuildImport(
+			rows,
+			removed,
+			player.playerCode,
+			date,
+			Date.now(),
+			addAnyway
+		);
 		const res = databaseStore.importFreeDecks(final);
 		if (!res) return;
 		result = {
@@ -474,7 +481,7 @@ after removing decks asks first.
 			<Button
 				label={m.decks_arkham_build_open_decks({ player: player.name })}
 				highlighted
-				onClick={`/decks/${player.uid}`}
+				onClick={`/decks/${player.playerCode}`}
 			/>
 			<Button label={m.decks_arkham_build_undo()} icon={FaIconType.Reset} danger onClick={undo} />
 		</div>
@@ -555,12 +562,12 @@ after removing decks asks first.
 							pageNo = 1;
 						}}
 					/>
-					{#each owners as o (o.uid ?? '')}
+					{#each owners as o (o.playerCode ?? '')}
 						<Button
-							label={`${o.uid ? o.name : m.decks_arkham_build_archive_owner_none()} (${o.decks})`}
-							highlighted={archiveOwner === (o.uid ?? '')}
+							label={`${o.playerCode ? o.name : m.decks_arkham_build_archive_owner_none()} (${o.decks})`}
+							highlighted={archiveOwner === (o.playerCode ?? '')}
 							onClick={() => {
-								archiveOwner = o.uid ?? '';
+								archiveOwner = o.playerCode ?? '';
 								pageNo = 1;
 							}}
 						/>
@@ -571,7 +578,7 @@ after removing decks asks first.
 		{@render pager(archiveShown, 'top')}
 		<div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
 			{#each pageOf(archiveShown) as r (r.chain.id)}
-				{@const can = canAddAnyway(r.standing, player.uid)}
+				{@const can = canAddAnyway(r.standing, player.playerCode)}
 				{@const on = addAnyway.has(r.chain.id)}
 				{#snippet anywayButton()}
 					{#if can}

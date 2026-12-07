@@ -31,36 +31,37 @@ players you manage, guests, or a whole play group.
 	const doc = $derived(databaseStore.doc);
 	const playGroups = $derived(doc?.playGroups ?? []);
 	const rosterCandidates = $derived.by(() => {
-		const present = new Set(players.map((p) => p.uid));
-		return doc ? allPlayers(doc).filter((r) => !present.has(r.uid)) : [];
+		const present = new Set(players.map((p) => p.playerCode));
+		return doc ? allPlayers(doc).filter((r) => !present.has(r.playerCode)) : [];
 	});
 
 	const earlierGuests = $derived.by(() => {
-		const present = new Set(players.map((p) => p.uid));
-		return doc ? pastGuests(doc).filter((g) => !present.has(g.uid)) : [];
+		const present = new Set(players.map((p) => p.playerCode));
+		return doc ? pastGuests(doc).filter((g) => !present.has(g.playerCode)) : [];
 	});
 
 	let addPlayerOpen = $state(false);
 	let addGuestOpen = $state(false);
 	let addPlayGroupOpen = $state(false);
-	let editGuest = $state<{ uid: string; name: string; card: Card | null } | null>(null);
+	let editGuest = $state<{ playerCode: string; name: string; card: Card | null } | null>(null);
 
-	function addPlayGroup(memberUids: string[]) {
-		for (const uid of memberUids) {
-			const member = doc && findPlayer(doc, uid);
+	function addPlayGroup(memberCodes: string[]) {
+		for (const playerCode of memberCodes) {
+			const member = doc && findPlayer(doc, playerCode);
 			if (member) databaseStore.addParticipant(recordId, member);
 		}
 		addPlayGroupOpen = false;
 	}
 
-	function addGuest(fields: { uid: string | null; name: string; iconCardCode: string }) {
-		if (fields.uid) databaseStore.addParticipant(recordId, { ...fields, uid: fields.uid });
+	function addGuest(fields: { playerCode: string | null; name: string; iconCardCode: string }) {
+		if (fields.playerCode)
+			databaseStore.addParticipant(recordId, { ...fields, playerCode: fields.playerCode });
 		else databaseStore.addOneOffGuest(recordId, fields);
 	}
 
 	function saveGuest({ name, card }: { name: string; card: Card | null }) {
 		if (!editGuest) return;
-		databaseStore.updateParticipant(recordId, editGuest.uid, {
+		databaseStore.updateParticipant(recordId, editGuest.playerCode, {
 			name,
 			...(card ? { iconCardCode: card.code } : {})
 		});
@@ -73,7 +74,7 @@ players you manage, guests, or a whole play group.
 <SectionSeparator title={isStandalone ? m.archive_players_standalone() : m.archive_players()} />
 
 <div class="mb-4 flex flex-col gap-2">
-	{#each players as player (player.uid)}
+	{#each players as player (player.playerCode)}
 		<ListRow>
 			<UserDisplay
 				username={player.name}
@@ -98,7 +99,7 @@ players you manage, guests, or a whole play group.
 						hideLabel
 						onClick={() =>
 							(editGuest = {
-								uid: player.uid,
+								playerCode: player.playerCode,
 								name: player.name,
 								card: cardByCode(player.iconCardCode) ?? null
 							})}
@@ -109,7 +110,7 @@ players you manage, guests, or a whole play group.
 					icon={FaIconType.Delete}
 					danger
 					hideLabel
-					onClick={() => databaseStore.removeParticipant(recordId, player.uid)}
+					onClick={() => databaseStore.removeParticipant(recordId, player.playerCode)}
 				/>
 			</div>
 		</ListRow>
@@ -143,13 +144,13 @@ players you manage, guests, or a whole play group.
 	maxWidth="sm"
 >
 	<div class="flex flex-col gap-2 py-2">
-		{#each playGroups as group (group.uid)}
-			<PickButton class="flex flex-col gap-2" onclick={() => addPlayGroup(group.memberUids)}>
+		{#each playGroups as group (group.playerCode)}
+			<PickButton class="flex flex-col gap-2" onclick={() => addPlayGroup(group.memberCodes)}>
 				<SubjectName subject={{ kind: 'group', name: group.name, iconCardCode: null }} />
 				<div class="pl-9.5">
 					<SubjectNames
-						subjects={group.memberUids.flatMap((uid) => {
-							const member = doc && findPlayer(doc, uid);
+						subjects={group.memberCodes.flatMap((playerCode) => {
+							const member = doc && findPlayer(doc, playerCode);
 							return member ? [{ ...member, kind: 'player' as const }] : [];
 						})}
 					/>
@@ -163,7 +164,8 @@ players you manage, guests, or a whole play group.
 	isOpen={addPlayerOpen}
 	onClose={() => (addPlayerOpen = false)}
 	candidates={rosterCandidates}
-	onAdd={(uid) => databaseStore.addParticipant(recordId, { uid, name: '', iconCardCode: '' })}
+	onAdd={(playerCode) =>
+		databaseStore.addParticipant(recordId, { playerCode, name: '', iconCardCode: '' })}
 />
 
 <AddGuestModal

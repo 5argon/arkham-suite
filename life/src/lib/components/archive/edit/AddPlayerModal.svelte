@@ -11,7 +11,7 @@
 		onClose: () => void;
 		/** Roster members not in this record yet. */
 		candidates: LocalPlayer[];
-		onAdd: (uid: string) => void;
+		onAdd: (playerCode: string) => void;
 	}
 	let { isOpen, onClose, candidates, onAdd }: Props = $props();
 </script>
@@ -20,10 +20,10 @@
 	<div class="py-2">
 		{#if candidates.length > 0}
 			<div class="flex flex-col gap-1">
-				{#each candidates as r (r.uid)}
+				{#each candidates as r (r.playerCode)}
 					<PickButton
 						onclick={() => {
-							onAdd(r.uid);
+							onAdd(r.playerCode);
 							onClose();
 						}}
 					>

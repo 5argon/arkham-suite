@@ -7,7 +7,7 @@
 	import ArkhamBuildImport from '$lib/components/decks/arkham-build/ArkhamBuildImport.svelte';
 	import { findPlayer } from '$lib/database/document';
 
-	const uid = $derived(page.params.uid ?? '');
+	const playerCode = $derived(page.params.playerCode ?? '');
 </script>
 
 <svelte:head>
@@ -16,13 +16,13 @@
 
 <MarginFull>
 	<div class="mb-4">
-		<BackButton label={m.decks_page_title()} onClick={`/decks/${uid}`} />
+		<BackButton label={m.decks_page_title()} onClick={`/decks/${playerCode}`} />
 	</div>
 	<PageLead title={m.decks_arkham_build_title()} description={m.decks_arkham_build_description()} />
 
 	<DatabaseGate>
 		{#snippet children(doc)}
-			{@const player = findPlayer(doc, uid)}
+			{@const player = findPlayer(doc, playerCode)}
 			{#if player}
 				<!-- Whose decks these become, as on their Decks page. -->
 				<div class="mb-4 flex justify-center">

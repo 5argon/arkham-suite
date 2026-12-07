@@ -45,9 +45,9 @@
 		>
 			{kindLabel}
 		</Chip>
-		{#if !compact && target.sameUid && target.kind !== 'new'}
+		{#if !compact && target.sameCode && target.kind !== 'new'}
 			<span class="text-primary-500 dark:text-primary-400 text-[0.65rem]"
-				>{m.archive_import_same_uid()}</span
+				>{m.archive_import_same_code()}</span
 			>
 		{/if}
 	</span>

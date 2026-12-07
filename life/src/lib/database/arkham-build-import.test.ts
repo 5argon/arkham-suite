@@ -135,18 +135,18 @@ describe('standing against the Database', () => {
 	function seed() {
 		const doc = createEmptyDatabase({ name: 'Anna' });
 		const bob = addPlayer(doc, { name: 'Bob' });
-		return { doc, aUid: doc.owner.uid, bUid: bob.uid };
+		return { doc, aCode: doc.owner.playerCode, bCode: bob.playerCode };
 	}
 
 	it('sorts each chain into new, recorded in a campaign, or already free', () => {
-		const { doc, aUid, bUid } = seed();
+		const { doc, aCode, bCode } = seed();
 		const camp = createCampaign(doc, { campaignCode: 'notz', title: 'Night' });
 		addDeck(doc, camp.id, {
-			ownerUid: aUid,
+			ownerCode: aCode,
 			investigator: '01001',
 			versions: versions('01001', 11, 12)
 		});
-		const [free] = addFreeDecks(doc, bUid, [
+		const [free] = addFreeDecks(doc, bCode, [
 			{ investigator: '01002', versions: versions('01002', 21) }
 		]);
 
@@ -170,7 +170,7 @@ describe('standing against the Database', () => {
 		if (rows['13'].standing.kind === 'recorded')
 			expect(rows['13'].standing.places[0]).toMatchObject({
 				recordId: camp.id,
-				ownerUid: aUid,
+				ownerCode: aCode,
 				versions: 2
 			});
 		expect(canImport(rows['13'].standing)).toBe(false);
@@ -182,8 +182,8 @@ describe('standing against the Database', () => {
 		expect(rows['42']).toMatchObject({ standing: { kind: 'new' } });
 
 		// Whose they are in the archive, and who may still add one anyway.
-		expect(archiveOwners(Object.values(rows))).toMatchObject([{ uid: aUid, decks: 1 }]);
-		expect(canAddAnyway(rows['13'].standing, aUid)).toBe(false);
+		expect(archiveOwners(Object.values(rows))).toMatchObject([{ playerCode: aCode, decks: 1 }]);
+		expect(canAddAnyway(rows['13'].standing, aCode)).toBe(false);
 		expect(canAddAnyway(rows['13'].standing, 'someone-else')).toBe(true);
 		expect(canAddAnyway(rows['31'].standing, 'someone-else')).toBe(false);
 		const anyway = planArkhamBuildImport(
@@ -194,7 +194,7 @@ describe('standing against the Database', () => {
 			0,
 			new Set(['13'])
 		);
-		expect(anyway.add.map((a) => a.ownerUid)).toEqual(['someone-else']);
+		expect(anyway.add.map((a) => a.ownerCode)).toEqual(['someone-else']);
 		expect(anyway.update).toEqual([]);
 
 		// The steps: in the archive, then the ones that can come in, then those never upgraded.
@@ -207,8 +207,8 @@ describe('standing against the Database', () => {
 	});
 
 	it('leaves a free deck alone when the file has nothing new or would lose versions', () => {
-		const { doc, aUid } = seed();
-		addFreeDecks(doc, aUid, [{ investigator: '01001', versions: versions('01001', 1, 2, 3) }]);
+		const { doc, aCode } = seed();
+		addFreeDecks(doc, aCode, [{ investigator: '01001', versions: versions('01001', 1, 2, 3) }]);
 		const { chains } = readArkhamBuildExport(file({ id: 1, next: 2 }, { id: 2, prev: 1 }));
 		const [row] = reviewArkhamBuildChains(doc, chains);
 		expect(row.standing).toMatchObject({ kind: 'free', extra: 0, missing: 1 });
@@ -220,9 +220,9 @@ describe('standing against the Database', () => {
 describe('the import plan', () => {
 	it('adds the new decks for the player, updates free decks, skips the removed and the rest', () => {
 		const doc = createEmptyDatabase({ name: 'Anna' });
-		const aUid = doc.owner.uid;
+		const aCode = doc.owner.playerCode;
 		const bob = addPlayer(doc, { name: 'Bob' });
-		const [free] = addFreeDecks(doc, aUid, [
+		const [free] = addFreeDecks(doc, aCode, [
 			{ investigator: '01002', versions: versions('01002', 21) }
 		]);
 		const { chains } = readArkhamBuildExport(
@@ -235,30 +235,35 @@ describe('the import plan', () => {
 		);
 		const rows = reviewArkhamBuildChains(doc, chains);
 		const removed = new Set(['41']);
-		const plan = planArkhamBuildImport(rows, removed, bob.uid, 'updated', 999);
+		const plan = planArkhamBuildImport(rows, removed, bob.playerCode, 'updated', 999);
 		expect(plan.add).toHaveLength(1);
 		expect(plan.add[0]).toMatchObject({
-			ownerUid: bob.uid,
+			ownerCode: bob.playerCode,
 			date: Date.parse('2024-03-01T00:00:00+00:00')
 		});
 		expect(plan.update).toEqual([
 			{ id: free.id, versions: chains.find((c) => c.id === '22')!.versions }
 		]);
 
-		expect(planArkhamBuildImport(rows, removed, aUid, 'today', 999).add[0].date).toBe(999);
+		expect(planArkhamBuildImport(rows, removed, aCode, 'today', 999).add[0].date).toBe(999);
 
 		const changes = planChanges(doc, plan);
-		expect(changes.get(aUid)).toEqual({ uid: aUid, before: 1, added: 0, updated: 1 });
-		expect(changes.get(bob.uid)).toEqual({ uid: bob.uid, before: 0, added: 1, updated: 0 });
+		expect(changes.get(aCode)).toEqual({ playerCode: aCode, before: 1, added: 0, updated: 1 });
+		expect(changes.get(bob.playerCode)).toEqual({
+			playerCode: bob.playerCode,
+			before: 0,
+			added: 1,
+			updated: 0
+		});
 	});
 
 	it('a free deck keeps its owner and date when its versions are replaced', () => {
 		const doc = createEmptyDatabase({ name: 'Anna' });
-		const [free] = addFreeDecks(doc, doc.owner.uid, [
+		const [free] = addFreeDecks(doc, doc.owner.playerCode, [
 			{ investigator: '01001', versions: versions('01001', 1), date: 5 }
 		]);
 		setFreeDeckVersions(doc, free.id, versions('01001', 1, 2));
-		expect(doc.freeDecks[0]).toMatchObject({ ownerUid: doc.owner.uid, date: 5 });
+		expect(doc.freeDecks[0]).toMatchObject({ ownerCode: doc.owner.playerCode, date: 5 });
 		expect(doc.freeDecks[0].versions).toHaveLength(2);
 	});
 });
@@ -266,7 +271,9 @@ describe('the import plan', () => {
 describe('the review list', () => {
 	it('filters by what is here, legality, upgrades, where it was kept and words', () => {
 		const doc = createEmptyDatabase({ name: 'Anna' });
-		addFreeDecks(doc, doc.owner.uid, [{ investigator: '01001', versions: versions('01001', 9) }]);
+		addFreeDecks(doc, doc.owner.playerCode, [
+			{ investigator: '01001', versions: versions('01001', 9) }
+		]);
 		const { chains } = readArkhamBuildExport(
 			file(
 				{ id: 1, next: 2, updated: '2024-01-01T00:00:00+00:00' },
