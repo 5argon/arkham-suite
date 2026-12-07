@@ -37,7 +37,7 @@ class Preloader {
 					'/settings',
 					'/database',
 					'/guides',
-					'/guides/database',
+					'/guides/concepts/database',
 					'/about'
 				]);
 			} else {

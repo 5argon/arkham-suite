@@ -26,4 +26,4 @@ The profile is compiled with the settings on **Compile Settings** and the sub-pr
 
 ## Who can open it
 
-Anyone can open a `.ahlifepro` on [View Shared Profile](/guides/profiles/external) and view it, on any browser, without a database. Host it on Google Drive or Dropbox to share it as a link. See [Exporting File Types](/guides/file-types) for how it differs from the other files.
+Anyone can open a `.ahlifepro` on [View Shared Profile](/guides/profiles/external) and view it, on any browser, without a database. Host it on Google Drive or Dropbox to share it as a link. See [Exporting File Types](/guides/concepts/file-types) for how it differs from the other files.

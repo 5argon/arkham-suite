@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import {
 	ArkhamBuildFileError,
+	archiveOwners,
+	canAddAnyway,
 	canImport,
+	importSteps,
 	planArkhamBuildImport,
 	planChanges,
 	queryRows,
@@ -171,14 +174,36 @@ describe('standing against the Database', () => {
 				versions: 2
 			});
 		expect(canImport(rows['13'].standing)).toBe(false);
-		expect(rows['13'].suggested).toBe(false);
 
 		expect(rows['22'].standing).toMatchObject({ kind: 'free', extra: 1, missing: 0 });
 		if (rows['22'].standing.kind === 'free') expect(rows['22'].standing.deck.id).toBe(free.id);
-		expect(rows['22'].suggested).toBe(true);
 
-		expect(rows['31']).toMatchObject({ standing: { kind: 'new' }, suggested: false });
-		expect(rows['42']).toMatchObject({ standing: { kind: 'new' }, suggested: true });
+		expect(rows['31']).toMatchObject({ standing: { kind: 'new' } });
+		expect(rows['42']).toMatchObject({ standing: { kind: 'new' } });
+
+		// Whose they are in the archive, and who may still add one anyway.
+		expect(archiveOwners(Object.values(rows))).toMatchObject([{ uid: aUid, decks: 1 }]);
+		expect(canAddAnyway(rows['13'].standing, aUid)).toBe(false);
+		expect(canAddAnyway(rows['13'].standing, 'someone-else')).toBe(true);
+		expect(canAddAnyway(rows['31'].standing, 'someone-else')).toBe(false);
+		const anyway = planArkhamBuildImport(
+			Object.values(rows),
+			new Set(['22', '31', '42']),
+			'someone-else',
+			'updated',
+			0,
+			new Set(['13'])
+		);
+		expect(anyway.add.map((a) => a.ownerUid)).toEqual(['someone-else']);
+		expect(anyway.update).toEqual([]);
+
+		// The steps: in the archive, then the ones that can come in, then those never upgraded.
+		const steps = importSteps(Object.values(rows));
+		const ids = (r: { chain: { id: string } }[]) => r.map((x) => x.chain.id).sort();
+		expect(ids(steps.inArchive)).toEqual(['13']);
+		expect(ids(steps.importable)).toEqual(['22', '31', '42']);
+		expect(ids(steps.neverUpgraded)).toEqual(['31']);
+		expect(steps.nothingNew).toEqual([]);
 	});
 
 	it('leaves a free deck alone when the file has nothing new or would lose versions', () => {
@@ -188,12 +213,12 @@ describe('standing against the Database', () => {
 		const [row] = reviewArkhamBuildChains(doc, chains);
 		expect(row.standing).toMatchObject({ kind: 'free', extra: 0, missing: 1 });
 		expect(canImport(row.standing)).toBe(false);
-		expect(row.suggested).toBe(false);
+		expect(importSteps([row]).nothingNew).toEqual([row]);
 	});
 });
 
 describe('the import plan', () => {
-	it('adds ticked new decks for their player, updates ticked free decks, skips the rest', () => {
+	it('adds the new decks for the player, updates free decks, skips the removed and the rest', () => {
 		const doc = createEmptyDatabase({ name: 'Anna' });
 		const aUid = doc.owner.uid;
 		const bob = addPlayer(doc, { name: 'Bob' });
@@ -209,8 +234,8 @@ describe('the import plan', () => {
 			)
 		);
 		const rows = reviewArkhamBuildChains(doc, chains);
-		const ticked = new Set(['22', '31']);
-		const plan = planArkhamBuildImport(rows, ticked, () => bob.uid, 'updated', 999);
+		const removed = new Set(['41']);
+		const plan = planArkhamBuildImport(rows, removed, bob.uid, 'updated', 999);
 		expect(plan.add).toHaveLength(1);
 		expect(plan.add[0]).toMatchObject({
 			ownerUid: bob.uid,
@@ -220,7 +245,7 @@ describe('the import plan', () => {
 			{ id: free.id, versions: chains.find((c) => c.id === '22')!.versions }
 		]);
 
-		expect(planArkhamBuildImport(rows, ticked, () => aUid, 'today', 999).add[0].date).toBe(999);
+		expect(planArkhamBuildImport(rows, removed, aUid, 'today', 999).add[0].date).toBe(999);
 
 		const changes = planChanges(doc, plan);
 		expect(changes.get(aUid)).toEqual({ uid: aUid, before: 1, added: 0, updated: 1 });
@@ -239,7 +264,7 @@ describe('the import plan', () => {
 });
 
 describe('the review list', () => {
-	it('filters by what is ticked, what is here, legality, upgrades, where it was kept and words', () => {
+	it('filters by what is here, legality, upgrades, where it was kept and words', () => {
 		const doc = createEmptyDatabase({ name: 'Anna' });
 		addFreeDecks(doc, doc.owner.uid, [{ investigator: '01001', versions: versions('01001', 9) }]);
 		const { chains } = readArkhamBuildExport(
@@ -260,24 +285,18 @@ describe('the review list', () => {
 		const q = { search: '', sort: 'updated' as const, facets: emptyFacets() };
 		const f = (patch: Partial<RowFacets>) => ({ ...q, facets: { ...emptyFacets(), ...patch } });
 		const ids = (r: { chain: { id: string } }[]) => r.map((x) => x.chain.id);
-		const ticked = new Set(['2']);
-		expect(ids(queryRows(rows, ticked, q))).toEqual(['x', '2', '9']);
-		expect(ids(queryRows(rows, ticked, f({ ticked: new Set(['yes']) })))).toEqual(['2']);
-		expect(ids(queryRows(rows, ticked, f({ ticked: new Set(['no']) })))).toEqual(['x']);
-		expect(ids(queryRows(rows, ticked, f({ here: new Set(['here']) })))).toEqual(['9']);
-		expect(ids(queryRows(rows, ticked, f({ here: new Set(['new']) })))).toEqual(['x', '2']);
-		expect(
-			ids(queryRows(rows, ticked, f({ ticked: new Set(['yes']), here: new Set(['here']) })))
-		).toEqual([]);
-		expect(ids(queryRows(rows, ticked, f({ legal: new Set(['problem']) })))).toEqual(['x']);
-		expect(ids(queryRows(rows, ticked, f({ legal: new Set(['legal']) })))).toEqual(['2', '9']);
-		expect(ids(queryRows(rows, ticked, f({ upgraded: new Set(['yes']) })))).toEqual(['2']);
-		expect(ids(queryRows(rows, ticked, f({ upgraded: new Set(['no']) })))).toEqual(['x', '9']);
-		expect(ids(queryRows(rows, ticked, f({ kept: new Set(['account']) })))).toEqual(['x']);
-		expect(ids(queryRows(rows, ticked, f({ investigators: new Set(['01002']) })))).toEqual(['x']);
-		expect(ids(queryRows(rows, ticked, f({ classes: new Set(['guardian']) })))).toEqual(['2', '9']);
-		expect(ids(queryRows(rows, ticked, { ...q, search: 'BEGIN' }))).toEqual(['2']);
-		expect(ids(queryRows(rows, ticked, { ...q, sort: 'upgrades' }))).toEqual(['2', 'x', '9']);
+		expect(ids(queryRows(rows, q))).toEqual(['x', '2', '9']);
+		expect(ids(queryRows(rows, f({ here: new Set(['detached']) })))).toEqual(['9']);
+		expect(ids(queryRows(rows, f({ here: new Set(['new']) })))).toEqual(['x', '2']);
+		expect(ids(queryRows(rows, f({ legal: new Set(['problem']) })))).toEqual(['x']);
+		expect(ids(queryRows(rows, f({ legal: new Set(['legal']) })))).toEqual(['2', '9']);
+		expect(ids(queryRows(rows, f({ upgraded: new Set(['yes']) })))).toEqual(['2']);
+		expect(ids(queryRows(rows, f({ upgraded: new Set(['no']) })))).toEqual(['x', '9']);
+		expect(ids(queryRows(rows, f({ kept: new Set(['account']) })))).toEqual(['x']);
+		expect(ids(queryRows(rows, f({ investigators: new Set(['01002']) })))).toEqual(['x']);
+		expect(ids(queryRows(rows, f({ classes: new Set(['guardian']) })))).toEqual(['2', '9']);
+		expect(ids(queryRows(rows, { ...q, search: 'BEGIN' }))).toEqual(['2']);
+		expect(ids(queryRows(rows, { ...q, sort: 'upgrades' }))).toEqual(['2', 'x', '9']);
 		expect(
 			activeFacetCount(f({ kept: new Set(['account']), classes: new Set(['seeker']) }).facets)
 		).toBe(2);

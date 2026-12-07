@@ -12,7 +12,7 @@
 
 <PageLead title={m.guides_title()} description={m.guides_description()} />
 
-<!-- Each page's id is its path, so the old tab links (/guides#file-types) still land on it. -->
+<!-- Each page's id is its path, so /guides#<path> lands on it. -->
 <div class="doc-body mt-6">
 	{#each pages as p (p.path)}
 		<section id={p.path} class={guideParentPath(p.path) ? 'ml-4' : ''}>

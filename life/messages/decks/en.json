@@ -175,24 +175,19 @@
 			}
 		}
 	],
-	"decks_arkham_build_player": "New decks go to",
 	"decks_arkham_build_date": "Played on",
 	"decks_arkham_build_date_updated": "Last update of the deck",
 	"decks_arkham_build_date_today": "Today",
-	"decks_arkham_build_show_ticked": "Ticked",
-	"decks_arkham_build_show_unticked": "Not ticked",
-	"decks_arkham_build_show_recorded": "Already here",
+	"decks_arkham_build_show_detached": "Detached here",
 	"decks_arkham_build_upgrades_yes": "Upgraded",
 	"decks_arkham_build_upgrades_no": "Not upgraded",
-	"decks_arkham_build_kept": "Kept in",
+	"decks_arkham_build_kept": "Kept",
 	"decks_arkham_build_kept_arkhamdb": "ArkhamDB",
 	"decks_arkham_build_kept_account": "arkham.build account",
 	"decks_arkham_build_kept_browser": "arkham.build in a browser",
 	"decks_arkham_build_search": "Search",
 	"decks_arkham_build_search_placeholder": "Deck, investigator or tag",
 	"decks_arkham_build_sort_updated": "Last update",
-	"decks_arkham_build_tick_shown": "Tick all matching ({count})",
-	"decks_arkham_build_untick_shown": "Untick all matching ({count})",
 	"decks_arkham_build_col_player": "Player",
 	"decks_arkham_build_new": "Not here yet",
 	"decks_arkham_build_in_standalone": "Standalone",
@@ -230,8 +225,8 @@
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
 			"match": {
-				"countPlural=one": "{count} ticked deck has no upgrades.",
-				"countPlural=other": "{count} ticked decks have no upgrades."
+				"countPlural=one": "{count} deck in the import has no upgrades.",
+				"countPlural=other": "{count} decks in the import have no upgrades."
 			}
 		}
 	],
@@ -240,8 +235,8 @@
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
 			"match": {
-				"countPlural=one": "{count} ticked deck is not legal on arkham.build.",
-				"countPlural=other": "{count} ticked decks are not legal on arkham.build."
+				"countPlural=one": "{count} deck in the import is not legal on arkham.build.",
+				"countPlural=other": "{count} decks in the import are not legal on arkham.build."
 			}
 		}
 	],
@@ -282,9 +277,6 @@
 	"decks_arkham_build_undone": "The import was undone.",
 	"decks_arkham_build_filter_status": "In arkham.life",
 	"decks_arkham_build_filter_upgrades": "Upgrades",
-	"decks_arkham_build_tick_add": "Import",
-	"decks_arkham_build_tick_update": "Update",
-	"decks_arkham_build_filter_ticked": "Import",
 	"decks_arkham_build_filter_legal": "On arkham.build",
 	"decks_arkham_build_legal": "Legal",
 	"decks_arkham_build_not_legal": "Not legal",
@@ -309,10 +301,141 @@
 			}
 		}
 	],
-	"decks_arkham_build_bar_none": "Nothing ticked",
+	"decks_arkham_build_bar_none": "Nothing to import",
 	"decks_arkham_build_replace_title": "Read another file?",
 	"decks_arkham_build_replace_confirm": "Read it",
 	"decks_arkham_build_leave_title": "Leave without importing?",
 	"decks_arkham_build_leave_confirm": "Leave",
-	"decks_arkham_build_lose_choices": "The ticks and players you chose here will be lost."
+	"decks_arkham_build_lose_choices": "The decks you removed here will come back.",
+	"decks_arkham_build_step": "{n}. {title}",
+	"decks_arkham_build_step_archive": "Already here",
+	"decks_arkham_build_step_upgrades": "Never upgraded",
+	"decks_arkham_build_step_review": "Review",
+	"decks_arkham_build_archive_body": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck in this file is already in your Campaign Archive. It stays out, so it isn't counted twice. Add it anyway when it is someone else's there and should be this player's too.",
+				"countPlural=other": "{count} decks in this file are already in your Campaign Archive. They stay out, so they aren't counted twice. Add one anyway when it is someone else's there and should be this player's too."
+			}
+		}
+	],
+	"decks_arkham_build_nothing_new_body": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} detached deck already has every version in this file and stays as it is.",
+				"countPlural=other": "{count} detached decks already have every version in this file and stay as they are."
+			}
+		}
+	],
+	"decks_arkham_build_continue": "Continue",
+	"decks_arkham_build_upgrades_body": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck was never upgraded, so it most likely never went through a campaign. It comes out of the import unless you keep it.",
+				"countPlural=other": "{count} decks were never upgraded, so they most likely never went through a campaign. They come out of the import. Press the ones you want to keep."
+			}
+		}
+	],
+	"decks_arkham_build_remove_and_continue": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Remove {count} and continue",
+				"countPlural=other": "Remove {count} and continue"
+			}
+		}
+	],
+	"decks_arkham_build_keep_all": "Keep them all",
+	"decks_arkham_build_keep": "Keep",
+	"decks_arkham_build_listing": "Show",
+	"decks_arkham_build_listing_in": "In the import ({count})",
+	"decks_arkham_build_listing_removed": "Removed ({count})",
+	"decks_arkham_build_remove": "Remove from import",
+	"decks_arkham_build_put_back": "Put back",
+	"decks_arkham_build_remove_selected": "Remove selected ({count})",
+	"decks_arkham_build_put_back_selected": "Put back selected ({count})",
+	"decks_arkham_build_remove_outside": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Remove the {count} deck outside this filter",
+				"countPlural=other": "Remove the {count} decks outside this filter"
+			}
+		}
+	],
+	"decks_arkham_build_remove_shown": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Remove the {count} deck shown",
+				"countPlural=other": "Remove all {count} decks shown"
+			}
+		}
+	],
+	"decks_arkham_build_put_back_shown": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Put back the {count} deck shown",
+				"countPlural=other": "Put back all {count} decks shown"
+			}
+		}
+	],
+	"decks_arkham_build_none_removed": "Nothing removed from the import.",
+	"decks_arkham_build_archive_owners": "Whose they are there",
+	"decks_arkham_build_archive_owner_all": "All ({count})",
+	"decks_arkham_build_archive_owner_none": "No one",
+	"decks_arkham_build_add_anyway": "Add anyway",
+	"decks_arkham_build_adding_anyway": "Adding anyway",
+	"decks_arkham_build_already_theirs": "Already {player}'s there",
+	"decks_arkham_build_bar_stay_out": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck stays out",
+				"countPlural=other": "{count} decks stay out"
+			}
+		}
+	],
+	"decks_arkham_build_bar_anyway": "{count} added anyway",
+	"decks_arkham_build_bar_never_upgraded": "{out} removed, {kept} kept",
+	"decks_arkham_build_step_tags": "Tags",
+	"decks_arkham_build_tags_body": "Keep only the decks with some tags, or remove the decks with others. A deck with a tag you remove comes out even when it also has one you keep.",
+	"decks_arkham_build_tag_keep": "Keep only",
+	"decks_arkham_build_tag_remove": "Remove",
+	"decks_arkham_build_tag_none": "No tags",
+	"decks_arkham_build_tags_out": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck comes out",
+				"countPlural=other": "{count} decks come out"
+			}
+		}
+	],
+	"decks_arkham_build_bar_tags": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} deck comes out by tags",
+				"countPlural=other": "{count} decks come out by tags"
+			}
+		}
+	],
+	"decks_arkham_build_intro_title": "Taking out the decks you didn't play",
+	"decks_arkham_build_intro_body": "arkham.build exports every deck it keeps for you, also the ones you only tried out, and it can't pick which. These steps take out the decks unlikely to be from your plays. You can keep any deck at each step and look over everything before importing.",
+	"decks_arkham_build_intro_start": "Start"
 }

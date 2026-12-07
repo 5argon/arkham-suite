@@ -210,9 +210,6 @@ export type ChainStanding =
 export interface ReviewRow {
 	chain: ArkhamBuildChain;
 	standing: ChainStanding;
-	/** Ticked when the page opens: a new deck that was upgraded, which most likely was played, or a
-	 *  free deck the file has later versions of. */
-	suggested: boolean;
 }
 
 function ownerOf(
@@ -226,7 +223,8 @@ function ownerOf(
 	return { name, iconCardCode, isGuest };
 }
 
-/** Whether a row can be ticked at all. */
+/** Whether a row can come in at all: a deck not here yet, or a detached deck the file has later
+ *  versions of without losing any. */
 export function canImport(standing: ChainStanding): boolean {
 	return (
 		standing.kind === 'new' ||
@@ -280,8 +278,7 @@ export function reviewArkhamBuildChains(
 				};
 			} else standing = { kind: 'new' };
 		}
-		const suggested = canImport(standing) && (standing.kind === 'free' || chain.upgrades > 0);
-		return { chain, standing, suggested };
+		return { chain, standing };
 	});
 }
 
@@ -301,22 +298,26 @@ export interface ImportPlan {
 	update: { id: string; versions: DeckVersion[] }[];
 }
 
-/** What the ticked rows do. `ownerOf` gives the player a new deck goes to. */
+/** What the rows that can come in do, but the `removed` ones: new decks go to `ownerUid`, detached
+ *  decks take the file's longer chain. Decks already in a campaign or standalone come in too when
+ *  in `addAnyway`, as new detached decks of `ownerUid`. */
 export function planArkhamBuildImport(
 	rows: readonly ReviewRow[],
-	ticked: ReadonlySet<string>,
-	ownerOf: (chainId: string) => string,
+	removed: ReadonlySet<string>,
+	ownerUid: string,
 	date: ImportDate,
-	now: number
+	now: number,
+	addAnyway: ReadonlySet<string> = new Set()
 ): ImportPlan {
 	const plan: ImportPlan = { add: [], update: [] };
 	for (const { chain, standing } of rows) {
-		if (!ticked.has(chain.id) || !canImport(standing)) continue;
+		const anyway = standing.kind === 'recorded' && addAnyway.has(chain.id);
+		if (!anyway && (removed.has(chain.id) || !canImport(standing))) continue;
 		if (standing.kind === 'free')
 			plan.update.push({ id: standing.deck.id, versions: chain.versions });
 		else
 			plan.add.push({
-				ownerUid: ownerOf(chain.id),
+				ownerUid,
 				investigator: chain.investigator,
 				versions: chain.versions,
 				date: date === 'today' ? now : chain.updatedAt
@@ -362,11 +363,70 @@ export interface FreeDeckImportResult {
 	replaced: { id: string; versions: DeckVersion[] }[];
 }
 
+// ─── The import's steps ──────────────────────────────────────────────────────
+
+/** What the import's first steps show: the decks already in the Campaign Archive, which stay out;
+ *  the detached decks the file adds nothing to; and, of the decks that can come in, the ones never
+ *  upgraded, which most likely never went through a campaign. */
+export interface ImportSteps {
+	inArchive: ReviewRow[];
+	nothingNew: ReviewRow[];
+	importable: ReviewRow[];
+	neverUpgraded: ReviewRow[];
+}
+
+/** A deck in the Campaign Archive can come in anyway as someone's detached deck, unless it already is
+ *  theirs there: then it would count twice for them. */
+export function canAddAnyway(standing: ChainStanding, ownerUid: string): boolean {
+	return standing.kind === 'recorded' && !standing.places.some((p) => p.ownerUid === ownerUid);
+}
+
+/** Whose the decks already in the archive are there: each person once per deck, most decks first.
+ *  `uid` null is a deck nobody was given. */
+export interface ArchiveOwner {
+	uid: string | null;
+	name: string;
+	iconCardCode: string;
+	isGuest: boolean;
+	decks: number;
+}
+
+export function archiveOwners(rows: readonly ReviewRow[]): ArchiveOwner[] {
+	const by = new Map<string | null, ArchiveOwner>();
+	for (const { standing } of rows) {
+		if (standing.kind !== 'recorded') continue;
+		const seen = new Set<string | null>();
+		for (const p of standing.places) {
+			if (seen.has(p.ownerUid)) continue;
+			seen.add(p.ownerUid);
+			const o = by.get(p.ownerUid) ?? {
+				uid: p.ownerUid,
+				name: p.owner?.name ?? '',
+				iconCardCode: p.owner?.iconCardCode ?? '',
+				isGuest: p.owner?.isGuest ?? false,
+				decks: 0
+			};
+			o.decks++;
+			by.set(p.ownerUid, o);
+		}
+	}
+	return [...by.values()].sort((a, b) => b.decks - a.decks || a.name.localeCompare(b.name));
+}
+
+export function importSteps(rows: readonly ReviewRow[]): ImportSteps {
+	const importable = rows.filter((r) => canImport(r.standing));
+	return {
+		inArchive: rows.filter((r) => r.standing.kind === 'recorded'),
+		nothingNew: rows.filter((r) => r.standing.kind === 'free' && !canImport(r.standing)),
+		importable,
+		neverUpgraded: importable.filter((r) => r.chain.upgrades === 0)
+	};
+}
+
 // ─── The review list ─────────────────────────────────────────────────────────
 
-export type RowTicked = 'yes' | 'no';
-/** `here`: already in arkham.life, whether it can take versions from the file or not. */
-export type RowHere = 'new' | 'here';
+/** Where a deck that can come in already is: nowhere, or a detached deck it adds versions to. */
+export type RowHere = 'new' | 'detached';
 export type RowUpgraded = 'yes' | 'no';
 /** Whether arkham.build finds the latest version legal. */
 export type RowLegal = 'legal' | 'problem';
@@ -375,8 +435,6 @@ export type RowSort = 'updated' | 'investigator' | 'upgrades' | 'name';
 /** The review list's facets. An empty facet lets every row through; a row passes a facet when it
  *  matches any of its values, and the list when it passes them all. */
 export interface RowFacets {
-	/** Only rows that can be ticked have an answer. */
-	ticked: Set<RowTicked>;
 	here: Set<RowHere>;
 	upgraded: Set<RowUpgraded>;
 	legal: Set<RowLegal>;
@@ -388,7 +446,6 @@ export interface RowFacets {
 
 export function emptyFacets(): RowFacets {
 	return {
-		ticked: new Set(),
 		here: new Set(),
 		upgraded: new Set(),
 		legal: new Set(),
@@ -424,13 +481,8 @@ const ROW_SORTS: Record<RowSort, (a: ReviewRow, b: ReviewRow) => number> = {
 
 const passes = <T>(facet: ReadonlySet<T>, value: T) => facet.size === 0 || facet.has(value);
 
-/** The rows a query shows, in its order. `ticked` is what the ticked facet reads: pass the ticks as
- *  they were when the query was made, so a row doesn't leave the list the moment it is unticked. */
-export function queryRows(
-	rows: readonly ReviewRow[],
-	ticked: ReadonlySet<string>,
-	q: RowQuery
-): ReviewRow[] {
+/** The rows a query shows, in its order. */
+export function queryRows(rows: readonly ReviewRow[], q: RowQuery): ReviewRow[] {
 	const needle = q.search.trim().toLowerCase();
 	const f = q.facets;
 	const out = rows.filter((row) => {
@@ -439,12 +491,8 @@ export function queryRows(
 		if (!passes(f.upgraded, chain.upgrades > 0 ? 'yes' : 'no')) return false;
 		if (!passes(f.classes, chain.cls)) return false;
 		if (!passes(f.investigators, chain.investigatorCode)) return false;
-		if (!passes(f.here, standing.kind === 'new' ? 'new' : 'here')) return false;
+		if (!passes(f.here, standing.kind === 'new' ? 'new' : 'detached')) return false;
 		if (!passes(f.legal, chain.problem ? 'problem' : 'legal')) return false;
-		if (f.ticked.size) {
-			if (!canImport(standing)) return false;
-			if (!f.ticked.has(ticked.has(chain.id) ? 'yes' : 'no')) return false;
-		}
 		if (
 			needle &&
 			![chain.name, investigatorName(chain.investigatorCode), ...chain.tags].some((s) =>

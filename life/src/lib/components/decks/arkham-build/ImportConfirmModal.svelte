@@ -1,7 +1,7 @@
 <!--
 @component
-The last look before an arkham.build import: each player's decks now and after, and the ticked decks
-worth a second look, with a way to show them in the list.
+The last look before an arkham.build import: the player's decks now and after, and the decks in the
+import worth a second look, with a way to show them in the list.
 -->
 <script lang="ts">
 	import { Button, FaIconType, Modal, RadioButtons } from '@5argon/arkham-life-ui';
@@ -16,13 +16,13 @@ worth a second look, with a way to show them in the list.
 		plan: ImportPlan;
 		date: ImportDate;
 		onDate: (date: ImportDate) => void;
-		/** Ticked decks without upgrades. */
+		/** Decks in the import without upgrades. */
 		single: number;
-		/** Ticked decks arkham.build finds not legal. */
+		/** Decks in the import arkham.build finds not legal. */
 		problems: number;
-		/** Close and show the ticked decks without upgrades in the list. */
+		/** Close and show the decks in the import without upgrades. */
 		onShowSingle: () => void;
-		/** Close and show the ticked decks that are not legal in the list. */
+		/** Close and show the decks in the import that are not legal. */
 		onShowProblems: () => void;
 		playerName: (uid: string) => string;
 		onConfirm: () => void;

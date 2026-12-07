@@ -1,7 +1,7 @@
 <!--
 @component
-Filters for the arkham.build import list: investigators, class, ticked or not, whether the deck is
-already here, upgrades, whether arkham.build finds it legal and where it kept it. Selections stay drafts until Apply. Mount it only while it is open.
+Filters for the arkham.build import list: investigators, class, whether the deck is new or adds to a
+detached deck, upgrades, whether arkham.build finds it legal and where it kept it. Selections stay drafts until Apply. Mount it only while it is open.
 -->
 <script lang="ts">
 	import { untrack } from 'svelte';
@@ -53,7 +53,6 @@ already here, upgrades, whether arkham.build finds it legal and where it kept it
 
 	function copy(f: RowFacets): RowFacets {
 		return {
-			ticked: new Set(f.ticked),
 			here: new Set(f.here),
 			upgraded: new Set(f.upgraded),
 			legal: new Set(f.legal),
@@ -99,19 +98,10 @@ already here, upgrades, whether arkham.build finds it legal and where it kept it
 			/>
 		{/if}
 		<FacetCheckboxes
-			title={m.decks_arkham_build_filter_ticked()}
-			options={[
-				{ value: 'yes', label: m.decks_arkham_build_show_ticked() },
-				{ value: 'no', label: m.decks_arkham_build_show_unticked() }
-			]}
-			selected={drafts.ticked}
-			onToggle={(v) => toggle('ticked', v)}
-		/>
-		<FacetCheckboxes
 			title={m.decks_arkham_build_filter_status()}
 			options={[
 				{ value: 'new', label: m.decks_arkham_build_new() },
-				{ value: 'here', label: m.decks_arkham_build_show_recorded() }
+				{ value: 'detached', label: m.decks_arkham_build_show_detached() }
 			]}
 			selected={drafts.here}
 			onToggle={(v) => toggle('here', v)}

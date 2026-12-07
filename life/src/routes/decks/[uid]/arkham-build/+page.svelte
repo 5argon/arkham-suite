@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { BackButton, MarginFull, PageLead } from '@5argon/arkham-life-ui';
+	import { BackButton, MarginFull, PageLead, UserDisplay } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
+	import { cardByCode } from '$lib/card-data';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 	import ArkhamBuildImport from '$lib/components/decks/arkham-build/ArkhamBuildImport.svelte';
 	import { findPlayer } from '$lib/database/document';
@@ -23,6 +24,10 @@
 		{#snippet children(doc)}
 			{@const player = findPlayer(doc, uid)}
 			{#if player}
+				<!-- Whose decks these become, as on their Decks page. -->
+				<div class="mb-4 flex justify-center">
+					<UserDisplay username={player.name} card={cardByCode(player.iconCardCode) ?? null} />
+				</div>
 				<ArkhamBuildImport {doc} {player} />
 			{:else}
 				<p class="text-primary-500 dark:text-primary-400 py-8 text-center">
