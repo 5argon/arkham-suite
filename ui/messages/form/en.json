@@ -72,5 +72,7 @@
 	"form_deck_files_choose": "Choose deck JSON files",
 	"form_deck_files_remove": "Remove {name}",
 	"form_deck_file_not_json": "This file isn't JSON.",
-	"form_deck_file_not_deck": "This file isn't a deck in ArkhamDB's JSON format."
+	"form_deck_file_not_deck": "This file isn't a deck in ArkhamDB's JSON format.",
+	"form_date_not_set": "Not set",
+	"form_date_clear": "Clear date"
 }

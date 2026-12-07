@@ -141,7 +141,7 @@ radios in a column instead, since a joined bar only reads as one when it fits on
 	</FormHelp>
 {/snippet}
 
-<FormLabelWithHelp disableClick {label} {help} {helpMd} {helpContent} {helpHref}>
+<FormLabelWithHelp disableClick wide {label} {help} {helpMd} {helpContent} {helpHref}>
 	<div
 		role="radiogroup"
 		aria-label={label}
