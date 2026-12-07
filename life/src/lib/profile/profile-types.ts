@@ -12,7 +12,7 @@ import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
 import type { CampaignStandaloneUsage } from '$lib/campaign/outcomes/standalone-usage';
 import type { StandaloneArchiveStat } from '$lib/campaign/outcomes/standalone-archives';
 import type { TraumaTally } from '$lib/campaign/outcomes/trauma';
-import type { DeckFate } from '$lib/campaign/decks/deck-fate';
+import type { DeckTrauma } from '$lib/campaign/decks/deck-trauma';
 import type { BespokeBlobs } from '$lib/campaign/campaigns/registry';
 import type { RewardUnlock } from '$lib/campaign/rewards/rewards';
 import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
@@ -214,7 +214,7 @@ export interface DeckEntry {
 	 *  spirit deck). */
 	extraDeck?: CardCode[];
 	/** What its campaign did to the investigator, when recorded; never on a free or standalone deck. */
-	fate?: DeckFate;
+	trauma?: DeckTrauma;
 	/** The investigators of the other decks of its campaign or standalone, whoever played them, by
 	 *  canonical printing; unset for a free deck or one played alone. */
 	teammates?: CardCode[];

@@ -174,7 +174,7 @@ import DeckIconsView from '../decks/DeckIconsView.svelte';
 import InvestigatorCareerView from '../investigators/InvestigatorCareerView.svelte';
 import InvestigatorUsageView from '../investigators/InvestigatorUsageView.svelte';
 import InvestigatorVersionsView from '../investigators/InvestigatorVersionsView.svelte';
-import InvestigatorFatesView from '../investigators/InvestigatorFatesView.svelte';
+import InvestigatorDeathInsanityView from '../investigators/InvestigatorDeathInsanityView.svelte';
 import InvestigatorTraumaView from '../investigators/InvestigatorTraumaView.svelte';
 import InvestigatorDecksView from '../investigators/detail/InvestigatorDecksView.svelte';
 import InvestigatorHeaderView from '../investigators/detail/InvestigatorHeaderView.svelte';
@@ -389,9 +389,9 @@ const scopeOf = (c: RenderContext): DeckScope => ({
 const investigatorFilter = (c: RenderContext): InvestigatorFilter | null =>
 	c.classFilter ? ofClass(c.classFilter) : c.stat ? ofStat(c.stat) : null;
 
-/** The decks the trauma and fate widgets count: the page's class's or stat's, or its investigator's,
+/** The decks the Trauma and Death and Insanity widgets count: the page's class's or stat's, or its investigator's,
  *  with where their counts find them. */
-const fateDecks = (c: RenderContext) => {
+const traumaDecks = (c: RenderContext) => {
 	const filter = investigatorFilter(c);
 	const source = deckSource(c);
 	return {
@@ -1006,16 +1006,16 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		careers: c.payload.investigatorCareers
 	})),
 	investigatorTrauma: {
-		...widget(InvestigatorTraumaView, (c) => ({ decks: fateDecks(c).decks })),
+		...widget(InvestigatorTraumaView, (c) => ({ decks: traumaDecks(c).decks })),
 		// Compile Settings can keep them off the profile.
-		skip: (c) => !c.payload.settings.showFates
+		skip: (c) => !c.payload.settings.showTrauma
 	},
-	investigatorFates: {
-		...widget(InvestigatorFatesView, (c) => ({
-			...fateDecks(c),
+	investigatorDeathInsanity: {
+		...widget(InvestigatorDeathInsanityView, (c) => ({
+			...traumaDecks(c),
 			portrait: c.investigator ?? null
 		})),
-		skip: (c) => !c.payload.settings.showFates
+		skip: (c) => !c.payload.settings.showTrauma
 	},
 	investigatorVersions: {
 		...widget(

@@ -106,7 +106,8 @@ describe('decksOf', () => {
 		const { doc, a, b } = build();
 		expect(deckCounts(doc)).toEqual([
 			{ playerCode: a, decks: 5, archive: 3, detached: 1, investigator: 1 },
-			{ playerCode: b, decks: 1, archive: 0, detached: 0, investigator: 1 }
+			// B's one deck is a campaign's, recorded without its list: tied to the campaign.
+			{ playerCode: b, decks: 1, archive: 1, detached: 0, investigator: 0 }
 		]);
 	});
 });

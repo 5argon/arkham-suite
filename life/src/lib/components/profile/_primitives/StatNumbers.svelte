@@ -23,6 +23,10 @@ left.
 		share?: UsageShare;
 		/** The decks its value counts, opened in `modal` when pressed. */
 		decks?: () => DecksModalContent;
+		/** A kind of trauma, whose mark leads the label. */
+		trauma?: 'physical' | 'mental';
+		/** Where pressing the value goes. */
+		href?: string;
 	}
 
 	export interface StatGroup {
@@ -47,6 +51,7 @@ left.
 	import HoverTip from './HoverTip.svelte';
 	import { HoverTipState } from './hover-tip.svelte';
 	import SectionLabel from './SectionLabel.svelte';
+	import TraumaMark from '$lib/components/campaign/TraumaMark.svelte';
 	import { BIG_NUMBER, COUNT_ACCENT, COUNT_ZERO } from './tones';
 	import WidgetEmpty from './WidgetEmpty.svelte';
 
@@ -94,6 +99,13 @@ left.
 {#snippet shown(s: Stat, value: number | string, klass: string)}
 	{#if modal && s.decks && typeof value === 'number' && value > 0}
 		<DecksButton label={s.label} {modal} content={s.decks} class={klass}>{value}</DecksButton>
+	{:else if s.href}
+		<a
+			href={s.href}
+			aria-label="{s.label}: {value}"
+			class="{klass} tabular-nums underline decoration-dotted decoration-1 underline-offset-4 hover:opacity-70"
+			>{value}</a
+		>
 	{:else}
 		<span class={klass}>{value}</span>
 	{/if}
@@ -139,7 +151,9 @@ left.
 									)}{@render outOf(s)}
 								</div>
 							{/if}
-							<div class="text-primary-500 mt-1.5 text-sm">{s.label}</div>
+							<div class="text-primary-500 mt-1.5 flex items-center justify-center gap-1 text-sm">
+								{#if s.trauma}<TraumaMark kind={s.trauma} />{/if}{s.label}
+							</div>
 							{#if award}
 								<div class="mt-1 flex justify-center"><CoverageStars {award} /></div>
 							{/if}

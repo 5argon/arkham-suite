@@ -1,4 +1,4 @@
-/** Joins the deck ledger with each deck's campaign (date, listing, outcome, fate) and sums it per
+/** Joins the deck ledger with each deck's campaign (date, listing, outcome, trauma) and sums it per
  *  investigator, per class, per stat and over the whole career. Runs at payload assembly, since it spans all
  *  three segments. */
 import { cardByCode } from '$lib/card-data';
@@ -51,7 +51,7 @@ function joinDecks(
 	campaigns: ProfileCampaign[],
 	playDates: Record<string, number | null>,
 	outcomes: Record<string, PlayOutcome>,
-	showFates: boolean,
+	showTrauma: boolean,
 	memberCodes: string[]
 ): DeckHistoryEntry[] {
 	const listed = new Map(campaigns.map((c) => [c.id, c]));
@@ -60,14 +60,14 @@ function joinDecks(
 		.map((d) => ({ d, date: playDates[d.campaignId ?? d.id] ?? null }))
 		.sort((a, b) => (b.date ?? 0) - (a.date ?? 0));
 	return newestFirst.map(({ d, date }): DeckHistoryEntry => {
-		const { owner, fate, ...deck } = d;
+		const { owner, trauma, ...deck } = d;
 		const member = owner ? memberCodes.indexOf(owner) : -1;
 		const c = d.campaignId ? listed.get(d.campaignId) : undefined;
 		const outcome = d.campaignId ? outcomes[d.campaignId] : undefined;
 		return {
 			...deck,
-			// Only a tracked campaign's fate counts, like its outcome, and only while the profile shows them.
-			...(showFates && fate && outcome ? { fate } : {}),
+			// Only a tracked campaign's trauma counts, like its outcome, and only while the profile shows it.
+			...(showTrauma && trauma && outcome ? { trauma } : {}),
 			// What a deck ran, and whose it is, is told only for a deck that is named.
 			...(c || d.free
 				? { member: member < 0 ? undefined : member }
@@ -197,8 +197,8 @@ export function buildDeckHistory(input: {
 	/** Campaign id, or a free deck's own id → when it was played. */
 	playDates: Record<string, number | null>;
 	playOutcomes: Record<string, PlayOutcome>;
-	/** Keep each deck's recorded fate (Compile Settings). */
-	showFates: boolean;
+	/** Keep each deck's recorded trauma, death and insanity (Compile Settings). */
+	showTrauma: boolean;
 	/** The player codes of a group subject's `members`, in their order. */
 	memberCodes: string[];
 }): DeckHistory {
@@ -207,7 +207,7 @@ export function buildDeckHistory(input: {
 		input.campaigns,
 		input.playDates,
 		input.playOutcomes,
-		input.showFates,
+		input.showTrauma,
 		input.memberCodes
 	);
 	return {

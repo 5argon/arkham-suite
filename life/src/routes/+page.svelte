@@ -31,7 +31,7 @@
 			</ComingSoon>
 			<ThumbnailCardButton
 				description={m.decks_page_description()}
-				imageUrl="/image/thumbnail/home-campaign-archive.webp"
+				imageUrl="/image/thumbnail/home-decks.webp"
 				onClick="/decks"
 				title={m.decks_page_title()}
 			/>
@@ -61,7 +61,7 @@
 			/>
 			<ThumbnailCardButton
 				description={m.profiles_compile_description()}
-				imageUrl="/image/thumbnail/home-profiles.webp"
+				imageUrl="/image/thumbnail/home-compile.webp"
 				onClick="/p/compile"
 				title={m.profiles_compile_title()}
 			/>

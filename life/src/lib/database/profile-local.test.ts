@@ -12,8 +12,7 @@ import {
 	createCampaign,
 	createPlayGroup,
 	createStandalone,
-	parseDatabaseDocument,
-	setDeckFate,
+	setDeckTrauma,
 	setRecordLogs,
 	updateFreeDeck,
 	updateRecordGeneral
@@ -143,14 +142,6 @@ describe('displayInProfile gates campaign existence, never statistics', () => {
 		const deck = deckOf(buildSubjectPayload(doc, ACCOUNT_SUBJECT));
 		expect(deck?.campaign).toMatchObject({ title: null, code: 'notz' });
 		expect(deck?.cards.length).toBeGreaterThan(0);
-	});
-
-	it('a record still saying Default from before reads as Visible', () => {
-		const { doc, c1 } = build();
-		(doc.campaigns.find((c) => c.id === c1.id) as { displayInProfile: string }).displayInProfile =
-			'default';
-		const parsed = parseDatabaseDocument(JSON.parse(JSON.stringify(doc)));
-		expect(parsed.campaigns.find((c) => c.id === c1.id)?.displayInProfile).toBe('visible');
 	});
 
 	it('a visibility edit invalidates ONLY the meta signature', () => {
@@ -484,7 +475,7 @@ describe('free decks (recorded without a campaign)', () => {
 			campaign: null,
 			outcome: null
 		});
-		expect(entry).not.toHaveProperty('fate');
+		expect(entry).not.toHaveProperty('trauma');
 		const career = p.investigatorCareers.find((c) => c.code === '01003');
 		expect(career).toMatchObject({ decks: 1 });
 		expect(p.usedOnce['01039']).toBeUndefined();
@@ -573,21 +564,21 @@ describe("a campaign's scenarios played in Standalone Mode", () => {
 	});
 });
 
-describe('trauma and fates', () => {
+describe('trauma, death and insanity', () => {
 	it('join each tracked campaign deck, and leave when Compile Settings hides them', () => {
 		const { doc, c1, aCode } = build();
 		const deckId = doc.campaigns.find((c) => c.id === c1.id)!.decks[0].id;
-		setDeckFate(doc, c1.id, deckId, { physical: 1, mental: 3, end: 'insane' });
+		setDeckTrauma(doc, c1.id, deckId, { physical: 1, mental: 3, end: 'insane' });
 		const deckOf = () => buildSubjectPayload(doc, aCode).deckHistory.find((d) => d.id === deckId);
-		expect(deckOf()?.fate).toEqual({ physical: 1, mental: 3, end: 'insane' });
+		expect(deckOf()?.trauma).toEqual({ physical: 1, mental: 3, end: 'insane' });
 
-		doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, showFates: false });
-		expect(deckOf()).not.toHaveProperty('fate');
+		doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, showTrauma: false });
+		expect(deckOf()).not.toHaveProperty('trauma');
 
 		// A play on a difficulty the profile doesn't track counts nothing from its campaign.
 		doc.profileSettings = JSON.stringify(DEFAULT_PROFILE_SETTINGS);
 		updateRecordGeneral(doc, c1.id, { difficulty: 'expert' });
-		expect(deckOf()).not.toHaveProperty('fate');
+		expect(deckOf()).not.toHaveProperty('trauma');
 	});
 });
 
@@ -595,13 +586,13 @@ describe('trauma reaching their health or sanity', () => {
 	it('shows them killed until it is lowered, without recording it', () => {
 		const { doc, c1, aCode } = build();
 		const deck = doc.campaigns.find((c) => c.id === c1.id)!.decks[0]; // Roland Banks: health 9
-		const fateOf = () =>
-			buildSubjectPayload(doc, aCode).deckHistory.find((d) => d.id === deck.id)?.fate;
-		setDeckFate(doc, c1.id, deck.id, { physical: 9 });
-		expect(deck.fate).toEqual({ physical: 9 });
-		expect(fateOf()).toEqual({ physical: 9, end: 'killed' });
-		setDeckFate(doc, c1.id, deck.id, { physical: 8 });
-		expect(fateOf()).toEqual({ physical: 8 });
+		const traumaOf = () =>
+			buildSubjectPayload(doc, aCode).deckHistory.find((d) => d.id === deck.id)?.trauma;
+		setDeckTrauma(doc, c1.id, deck.id, { physical: 9 });
+		expect(deck.trauma).toEqual({ physical: 9 });
+		expect(traumaOf()).toEqual({ physical: 9, end: 'killed' });
+		setDeckTrauma(doc, c1.id, deck.id, { physical: 8 });
+		expect(traumaOf()).toEqual({ physical: 8 });
 	});
 });
 

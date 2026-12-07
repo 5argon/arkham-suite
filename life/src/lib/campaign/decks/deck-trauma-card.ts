@@ -1,15 +1,15 @@
-/** A deck's fate measured against its investigator's card. */
+/** A deck's trauma measured against its investigator's card. */
 import { cardByCode } from '$lib/card-data';
-import { readDeckFate, withImpliedEnd, type DeckFate } from './deck-fate';
+import { readDeckTrauma, withImpliedEnd, type DeckTrauma } from './deck-trauma';
 
 /** What a deck's investigator is: their code, and the front they were played with when another. */
-interface FateInvestigator {
+interface TraumaInvestigator {
 	investigatorCode: string;
 	alternateFrontCode?: string | null;
 }
 
 /** The front the investigator was played with, whose health and sanity their trauma meets. */
-export function investigatorLimits(investigator: FateInvestigator): {
+export function investigatorLimits(investigator: TraumaInvestigator): {
 	health: number | null;
 	sanity: number | null;
 } {
@@ -17,10 +17,10 @@ export function investigatorLimits(investigator: FateInvestigator): {
 	return { health: card?.health ?? null, sanity: card?.sanity ?? null };
 }
 
-/** A recorded fate with the end its trauma implies when none is recorded; null when there is none. */
-export function effectiveFate(raw: unknown, investigator: FateInvestigator): DeckFate | null {
-	const fate = readDeckFate(raw);
-	if (!fate) return null;
+/** Recorded trauma with the end it implies when none is recorded; null when there is none. */
+export function effectiveTrauma(raw: unknown, investigator: TraumaInvestigator): DeckTrauma | null {
+	const trauma = readDeckTrauma(raw);
+	if (!trauma) return null;
 	const { health, sanity } = investigatorLimits(investigator);
-	return withImpliedEnd(fate, health, sanity);
+	return withImpliedEnd(trauma, health, sanity);
 }

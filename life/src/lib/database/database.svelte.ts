@@ -9,7 +9,7 @@ import {
 	resolveProfileSettings,
 	type ProfileSettings
 } from '$lib/campaign/profile/profile-settings';
-import type { DeckFate } from '$lib/campaign/decks/deck-fate';
+import type { DeckTrauma } from '$lib/campaign/decks/deck-trauma';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
 import type { HostedSource } from '$lib/viewer/hosted-source';
 
@@ -422,8 +422,8 @@ export class DatabaseStore {
 		this.#mutate((d) => ops.assignDeckHand(d, recordId, deckId, hand));
 	}
 
-	setDeckFate(recordId: string, deckId: string, fate: DeckFate | null): void {
-		this.#mutate((d) => ops.setDeckFate(d, recordId, deckId, fate));
+	setDeckTrauma(recordId: string, deckId: string, trauma: DeckTrauma | null): void {
+		this.#mutate((d) => ops.setDeckTrauma(d, recordId, deckId, trauma));
 	}
 
 	addFreeDecks(

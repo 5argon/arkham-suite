@@ -164,7 +164,7 @@
 					label: m.menu_file_save(),
 					onClick: () => saveToFile(),
 					disabled: !databaseStore.hasDatabase,
-					hint: shortcut(false)
+					shortcut: shortcut(false)
 				},
 				// Where the browser can't write a file again, Save already asks where (or downloads).
 				...(fileAccess
@@ -173,7 +173,7 @@
 								label: m.menu_file_save_as(),
 								onClick: () => saveToFile(true),
 								disabled: !databaseStore.hasDatabase,
-								hint: shortcut(true)
+								shortcut: shortcut(true)
 							}
 						]
 					: []),

@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import {
-	addPlayer,
-	type CampaignRecord,
-	type PastGuest
-} from '$lib/database/document';
+import { addPlayer, type CampaignRecord, type PastGuest } from '$lib/database/document';
 import {
 	changedIn,
 	filePlayers,

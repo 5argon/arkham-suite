@@ -3,7 +3,7 @@
 A record's decks: imported upgrade chains, or an investigator without a deck, added with the face
 (original or parallel) each side was played with. Each shows its owner and, for a standalone, its
 Standalone Mode XP tier; a multi-handed solo numbers each deck's hand. A campaign's deck records the
-trauma and fate its investigator ended the campaign with.
+trauma its investigator ended the campaign with, and whether they were killed, driven insane or devoured.
 -->
 <script lang="ts">
 	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
@@ -35,9 +35,9 @@ trauma and fate its investigator ended the campaign with.
 	import type { ResolvedDeck, ResolvedPlayer } from '$lib/database/repository';
 	import GuestChip from '../GuestChip.svelte';
 	import AddInvestigatorModal, { type AddedInvestigator } from './AddInvestigatorModal.svelte';
-	import DeckFateModal from './DeckFateModal.svelte';
-	import { fateLabel } from '$lib/campaign/decks/deck-fate-label';
-	import { effectiveFate, investigatorLimits } from '$lib/campaign/decks/deck-fate-card';
+	import DeckTraumaModal from './DeckTraumaModal.svelte';
+	import TraumaLine from '$lib/components/campaign/TraumaLine.svelte';
+	import { effectiveTrauma, investigatorLimits } from '$lib/campaign/decks/deck-trauma-card';
 	import { deckPreview, importedVersions, standaloneDeckXp } from './deck-records';
 
 	interface Props {
@@ -146,9 +146,9 @@ trauma and fate its investigator ended the campaign with.
 		);
 	}
 
-	/** The deck whose trauma and fate are being recorded. */
-	let fateDeckId = $state<string | null>(null);
-	const fateDeck = $derived(decks.find((d) => d.id === fateDeckId) ?? null);
+	/** The deck whose trauma, death and insanity are being recorded. */
+	let traumaDeckId = $state<string | null>(null);
+	const traumaDeck = $derived(decks.find((d) => d.id === traumaDeckId) ?? null);
 	const investigatorName = (deck: ResolvedDeck) =>
 		cardByCode(deck.investigator.investigatorCode)?.name ?? deck.investigator.investigatorCode;
 
@@ -158,6 +158,18 @@ trauma and fate its investigator ended the campaign with.
 	const tip = new HoverTipState();
 </script>
 
+{#snippet removeDeck(deckId: string)}
+	<div class="flex justify-end">
+		<Button
+			label={m.archive_remove_deck()}
+			icon={FaIconType.Delete}
+			danger
+			hideLabel
+			onClick={() => databaseStore.removeDeck(recordId, deckId)}
+		/>
+	</div>
+{/snippet}
+
 <SectionSeparator title={m.archive_tab_decks()} />
 
 <div class="mt-4">
@@ -165,21 +177,31 @@ trauma and fate its investigator ended the campaign with.
 		{#each decks as deckRow (deckRow.id)}
 			{@const deck = previews.get(deckRow.id)}
 			{@const deckLess = deckRow.versions.length === 0}
-			{@const fate = singleDeck ? null : effectiveFate(deckRow.fate, deckRow.investigator)}
+			{@const trauma = singleDeck ? null : effectiveTrauma(deckRow.trauma, deckRow.investigator)}
 			<div class="flex flex-col items-center gap-2">
+				<!-- Removing the deck sits on the deck itself, apart from the player's buttons below. -->
 				{#if deck}
 					<DeckBanner
 						{deck}
 						{cardResolver}
 						mode="campaign"
 						onClick={deckLess ? undefined : () => (openDeck = deck)}
-					/>
+					>
+						{#snippet footer()}
+							{@render removeDeck(deckRow.id)}
+						{/snippet}
+					</DeckBanner>
 				{:else}
 					<div
-						class="border-primary-300 dark:border-primary-600 flex h-20 w-32 items-center justify-center rounded border p-2 text-center text-xs font-semibold text-black dark:text-white"
+						class="border-primary-300 dark:border-primary-600 flex w-32 flex-col rounded border text-center text-xs font-semibold text-black dark:text-white"
 					>
-						{cardByCode(deckRow.investigator.investigatorCode)?.name ??
-							deckRow.investigator.investigatorCode}
+						<div class="flex h-20 items-center justify-center p-2">
+							{cardByCode(deckRow.investigator.investigatorCode)?.name ??
+								deckRow.investigator.investigatorCode}
+						</div>
+						<div class="border-t-primary-400/20 border-t bg-white/20 px-2 py-1 dark:bg-black/20">
+							{@render removeDeck(deckRow.id)}
+						</div>
 					</div>
 				{/if}
 
@@ -236,9 +258,9 @@ trauma and fate its investigator ended the campaign with.
 					</label>
 				{/if}
 
-				{#if fate}
+				{#if trauma}
 					<span class="text-primary-700 dark:text-primary-300 text-xs font-semibold">
-						{fateLabel(fate)}
+						<TraumaLine {trauma} />
 					</span>
 				{/if}
 
@@ -250,19 +272,20 @@ trauma and fate its investigator ended the campaign with.
 					/>
 					{#if !singleDeck}
 						<Button
-							label={m.archive_deck_fate()}
+							label={m.archive_deck_trauma()}
 							icon={FaIconType.Health}
 							hideLabel
-							onClick={() => (fateDeckId = deckRow.id)}
+							onClick={() => (traumaDeckId = deckRow.id)}
 						/>
 					{/if}
-					<Button
-						label={m.archive_logs_remove()}
-						icon={FaIconType.Delete}
-						danger
-						hideLabel
-						onClick={() => databaseStore.removeDeck(recordId, deckRow.id)}
-					/>
+					{#if deckRow.owner}
+						<Button
+							label={m.archive_remove_player()}
+							icon={FaIconType.Clear}
+							hideLabel
+							onClick={() => databaseStore.assignDeckOwner(recordId, deckRow.id, null)}
+						/>
+					{/if}
 				</div>
 			</div>
 		{/each}
@@ -322,13 +345,13 @@ trauma and fate its investigator ended the campaign with.
 	</div>
 </Modal>
 
-<DeckFateModal
-	isOpen={fateDeck !== null}
-	name={fateDeck ? investigatorName(fateDeck) : ''}
-	fate={fateDeck?.fate}
-	limits={fateDeck ? investigatorLimits(fateDeck.investigator) : { health: null, sanity: null }}
-	onChange={(fate) => fateDeck && databaseStore.setDeckFate(recordId, fateDeck.id, fate)}
-	onClose={() => (fateDeckId = null)}
+<DeckTraumaModal
+	isOpen={traumaDeck !== null}
+	name={traumaDeck ? investigatorName(traumaDeck) : ''}
+	trauma={traumaDeck?.trauma}
+	limits={traumaDeck ? investigatorLimits(traumaDeck.investigator) : { health: null, sanity: null }}
+	onChange={(trauma) => traumaDeck && databaseStore.setDeckTrauma(recordId, traumaDeck.id, trauma)}
+	onClose={() => (traumaDeckId = null)}
 />
 
 <AddInvestigatorModal

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { impliedEnd, withImpliedEnd } from './deck-fate';
+import { impliedEnd, withImpliedEnd } from './deck-trauma';
 
 describe('the end trauma implies', () => {
 	it('kills at their health, else maddens at their sanity, as ArkhamCards does', () => {

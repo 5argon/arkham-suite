@@ -1,8 +1,8 @@
 <!--
 @component
 One player's decks: import decks or add investigators without a campaign, then search, sort, filter
-and page through every deck they played, and export them as an arkham.build data export. Search,
-sort, page and filters live in the URL.
+and page through every deck they played. Selected decks export as an arkham.build data export, and
+the detached ones among them can be removed. Search, sort, page and filters live in the URL.
 -->
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
@@ -38,6 +38,7 @@ sort, page and filters live in the URL.
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { sortFreeImport } from '$lib/database/deck-identity';
 	import { arkhamBuildExport } from '$lib/database/arkham-build-export';
+	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import { fileStem } from '$lib/database/file-format';
 	import { saveBinaryFile } from '$lib/save-file';
 	import {
@@ -59,6 +60,7 @@ sort, page and filters live in the URL.
 	} from '$lib/database/document';
 	import DeckFilterModal, { DECK_FACETS, type DeckFacet } from './DeckFilterModal.svelte';
 	import DeckListItem from './DeckListItem.svelte';
+	import DeckTable from './DeckTable.svelte';
 	import FreeDeckEditModal from './FreeDeckEditModal.svelte';
 
 	interface Props {
@@ -91,6 +93,8 @@ sort, page and filters live in the URL.
 		};
 	});
 	const data = $derived(deckListData(doc, player.playerCode, params));
+	/** The table, one line per deck, unless tiles of each deck's banner are asked for. */
+	const layout = $derived(page.url.searchParams.get('view') === 'tiles' ? 'tiles' : 'table');
 	const filtered = $derived(params.name || filters.activeCount > 0 || params.kind);
 	const pageCount = $derived(Math.max(1, Math.ceil(data.totalCount / DECK_PAGE_SIZE)));
 
@@ -102,7 +106,13 @@ sort, page and filters live in the URL.
 		{ value: 'name', label: m.decks_page_sort_name() }
 	];
 
-	function navigate(next: { name?: string; sort?: string; kind?: string; page?: number }) {
+	function navigate(next: {
+		name?: string;
+		sort?: string;
+		kind?: string;
+		view?: string;
+		page?: number;
+	}) {
 		const sp = new URLSearchParams(page.url.searchParams.toString());
 		if (next.name !== undefined) {
 			if (next.name) sp.set('name', next.name);
@@ -112,6 +122,10 @@ sort, page and filters live in the URL.
 		if (next.kind !== undefined) {
 			if (next.kind) sp.set('kind', next.kind);
 			else sp.delete('kind');
+		}
+		if (next.view !== undefined) {
+			if (next.view === 'tiles') sp.set('view', 'tiles');
+			else sp.delete('view');
 		}
 		sp.set('page', String(next.page ?? 1));
 		void gotoKeepingFocus(`${basePath}?${sp.toString()}`).then(() => {
@@ -195,7 +209,12 @@ sort, page and filters live in the URL.
 	// ─── Select and export, as arkham.build's data export (by id; survives sort, filter and paging) ──
 	let selectionMode = $state(false);
 	let selected = $state(new Set<string>());
-	const visibleIds = $derived(data.items.filter((d) => d.versions.length).map((d) => d.id));
+	const visibleIds = $derived(data.items.map((d) => d.id));
+	const selectedDecks = $derived(decksOf(doc, player.playerCode).filter((d) => selected.has(d.id)));
+	/** Only a deck with a decklist exports. */
+	const exportableSelected = $derived(selectedDecks.filter((d) => d.versions.length));
+	/** Only a detached deck is removed here; a campaign's or standalone's deck is part of it. */
+	const removableSelected = $derived(selectedDecks.filter((d) => d.source === 'free'));
 	const allVisibleSelected = $derived(
 		visibleIds.length > 0 && visibleIds.every((id) => selected.has(id))
 	);
@@ -209,7 +228,7 @@ sort, page and filters live in the URL.
 	}
 	/** While selecting, a click anywhere on a deck but its title (which opens it) or its tick flips it. */
 	function toggleFromCard(e: MouseEvent, d: ListDeck) {
-		if (!selectionMode || !d.versions.length) return;
+		if (!selectionMode) return;
 		if ((e.target as Element).closest('[role=button], a, button, label, input')) return;
 		setSelected([d.id], !selected.has(d.id));
 	}
@@ -238,6 +257,15 @@ sort, page and filters live in the URL.
 	function view(d: ListDeck) {
 		viewing = buildDeckFromVersions(d.versions, cardResolver, tabooLists);
 	}
+	let removeAsk = $state(false);
+	function removeSelected() {
+		removeAsk = false;
+		const ids = removableSelected.map((d) => d.id);
+		databaseStore.removeFreeDecks(ids);
+		setSelected(ids, false);
+		toast.success(m.decks_page_removed({ count: ids.length }));
+	}
+
 	let editingId = $state<string | null>(null);
 	const editing = $derived(editingId ? (findFreeDeck(doc, editingId) ?? null) : null);
 </script>
@@ -297,6 +325,25 @@ sort, page and filters live in the URL.
 			choices={sortOptions}
 		/>
 	</div>
+	<div class="mb-2">
+		<RadioButtons
+			label={m.decks_page_layout()}
+			selectedValue={layout}
+			onChange={(v) => navigate({ view: v })}
+			choices={[
+				{
+					value: 'table',
+					label: m.decks_page_layout_table(),
+					icon: FaIconType.CardViewModeList
+				},
+				{
+					value: 'tiles',
+					label: m.decks_page_layout_tiles(),
+					icon: FaIconType.CardViewModeIcons
+				}
+			]}
+		/>
+	</div>
 	<div class="mb-2 flex items-end gap-2">
 		<Button label={m.common_filter_button()} onClick={filters.show} />
 		{#if filters.activeCount > 0}
@@ -350,13 +397,20 @@ sort, page and filters live in the URL.
 					onClick={() => (selected = new Set())}
 				/>
 			{/if}
-			<div class="ml-auto">
+			<div class="ml-auto flex flex-wrap gap-2">
+				<Button
+					label={m.decks_page_remove_selected({ count: removableSelected.length })}
+					icon={FaIconType.Delete}
+					danger
+					disabled={removableSelected.length === 0}
+					onClick={() => (removeAsk = true)}
+				/>
 				<Button
 					label={m.decks_page_export_selected()}
 					icon={FaIconType.Export}
 					highlighted
-					disabled={selected.size === 0}
-					onClick={() => exportDecks(selected)}
+					disabled={exportableSelected.length === 0}
+					onClick={() => exportDecks(exportableSelected.map((d) => d.id))}
 				/>
 			</div>
 		{/if}
@@ -367,32 +421,43 @@ sort, page and filters live in the URL.
 			<Pagination page={params.page} {pageCount} onChange={(p) => navigate({ page: p })} />
 		</div>
 	{/if}
-	<div class="grid grid-cols-1 gap-3 xl:grid-cols-2">
-		{#each data.items as deck (deck.id)}
-			<!-- Wrapped: DeckBanner renders a helper svg sibling that would take its own cell. -->
-			<!-- The tick inside is the keyboard's way to select; this only widens where a pointer can. -->
-			<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-			<div
-				class={[
-					'flex min-w-0 flex-col',
-					selectionMode && deck.versions.length && 'cursor-pointer',
-					selectionMode &&
-						selected.has(deck.id) &&
-						'outline-secondary-500 dark:outline-secondary-400 outline-2 outline-offset-2'
-				]}
-				onclick={(e) => toggleFromCard(e, deck)}
-			>
-				<DeckListItem
-					{deck}
-					onView={() => view(deck)}
-					onEdit={() => (editingId = deck.id)}
-					selectable={selectionMode}
-					selected={selected.has(deck.id)}
-					onToggle={(on) => setSelected([deck.id], on)}
-				/>
-			</div>
-		{/each}
-	</div>
+	{#if layout === 'table'}
+		<DeckTable
+			decks={data.items}
+			onView={view}
+			onEdit={(d) => (editingId = d.id)}
+			selectable={selectionMode}
+			{selected}
+			onToggle={(id, on) => setSelected([id], on)}
+		/>
+	{:else}
+		<div class="grid grid-cols-1 gap-3 xl:grid-cols-2">
+			{#each data.items as deck (deck.id)}
+				<!-- Wrapped: DeckBanner renders a helper svg sibling that would take its own cell. -->
+				<!-- The tick inside is the keyboard's way to select; this only widens where a pointer can. -->
+				<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+				<div
+					class={[
+						'flex min-w-0 flex-col',
+						selectionMode && 'cursor-pointer',
+						selectionMode &&
+							selected.has(deck.id) &&
+							'outline-secondary-500 dark:outline-secondary-400 outline-2 outline-offset-2'
+					]}
+					onclick={(e) => toggleFromCard(e, deck)}
+				>
+					<DeckListItem
+						{deck}
+						onView={() => view(deck)}
+						onEdit={() => (editingId = deck.id)}
+						selectable={selectionMode}
+						selected={selected.has(deck.id)}
+						onToggle={(on) => setSelected([deck.id], on)}
+					/>
+				</div>
+			{/each}
+		</div>
+	{/if}
 	<div class="mt-6 flex justify-center">
 		<Pagination page={params.page} {pageCount} onChange={(p) => navigate({ page: p })} />
 	</div>
@@ -432,6 +497,20 @@ sort, page and filters live in the URL.
 />
 
 <FreeDeckEditModal deck={editing} players={allPlayers(doc)} onClose={() => (editingId = null)} />
+
+<ConfirmModal
+	isOpen={removeAsk}
+	title={m.decks_page_remove_selected({ count: removableSelected.length })}
+	confirmLabel={m.decks_page_remove()}
+	danger
+	onConfirm={removeSelected}
+	onCancel={() => (removeAsk = false)}
+>
+	{m.decks_page_remove_confirm({ count: removableSelected.length })}
+	{#if removableSelected.length < selectedDecks.length}
+		{m.decks_page_remove_keeps_archive()}
+	{/if}
+</ConfirmModal>
 
 <Modal
 	isOpen={viewing !== null}

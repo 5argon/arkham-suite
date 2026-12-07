@@ -10,7 +10,6 @@ import {
 	findRecord,
 	insertRecord,
 	isStandaloneRecord,
-	normalizeRecordDisplay,
 	pastGuests,
 	rosterByCode,
 	type CampaignParticipant,
@@ -101,7 +100,6 @@ export function readCampaignShare(value: unknown): CampaignRecord[] {
 		createdAt: ts,
 		updatedAt: ts
 	}));
-	normalizeRecordDisplay(records);
 	return records;
 }
 

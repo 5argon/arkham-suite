@@ -40,16 +40,29 @@
 		...(playerCardsOnly ? [] : [{ label: m.front_overview_dates(), value: dates }])
 	]);
 
+	/** Each count goes to the page that lists what it counts. Standalones show once there is one. */
 	const stats: Stat[] = $derived([
 		...(playerCardsOnly
 			? []
 			: [
-					{ label: m.front_overview_campaigns(), value: overview.campaigns },
-					{ label: m.front_overview_standalones(), value: overview.standalones }
+					{ label: m.front_overview_campaigns(), value: overview.campaigns, href: '/archive' },
+					...(overview.standalones
+						? [
+								{
+									label: m.front_overview_standalones(),
+									value: overview.standalones,
+									href: '/archive/standalone'
+								}
+							]
+						: [])
 				]),
-		{ label: m.front_overview_decks(), value: overview.decks },
-		{ label: m.front_overview_players(), value: overview.players },
-		{ label: m.front_overview_play_groups(), value: overview.playGroups }
+		{ label: m.front_overview_decks(), value: overview.decks, href: '/decks' },
+		{ label: m.front_overview_players(), value: overview.players, href: '/players' },
+		{
+			label: m.front_overview_play_groups(),
+			value: overview.playGroups,
+			href: '/players#play-groups'
+		}
 	]);
 </script>
 

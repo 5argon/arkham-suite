@@ -20,6 +20,7 @@
 			decks={decks.listed}
 			campaigns={decks.campaigns}
 			figure={decks.figure}
+			traumaLine={decks.traumaLine}
 			onpick={modal.close}
 		/>
 		{#if decks.hidden > 0}

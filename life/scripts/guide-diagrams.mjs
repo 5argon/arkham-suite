@@ -1091,7 +1091,7 @@ ${miniProfile(cx, 396)}`
 // ─── Section pages ────────────────────────────────────────────────────────────
 
 /** What one campaign holds, a part for each tab of its editor: each player with their deck's upgrades
- *  and the trauma and fate it ended with. */
+ *  and the trauma, death or insanity it ended with. */
 function campaignStructure() {
 	const rows = [
 		['A', 3, false],
@@ -1128,7 +1128,7 @@ const archiveDiagrams = {
 	'campaign-structure': svg(
 		640,
 		632,
-		'A campaign holds its General settings, its Players & Decks, where each player is paired with their deck, its upgrades and the trauma and fate it ended with, its Logs, its Extra facts and its Achievements.',
+		'A campaign holds its General settings, its Players & Decks, where each player is paired with their deck, its upgrades and the trauma, death or insanity it ended with, its Logs, its Extra facts and its Achievements.',
 		campaignStructure()
 	)
 };

@@ -32,7 +32,7 @@ import {
 	setSubProfiles,
 	subProfileChoices,
 	subProfileCodes,
-	setDeckFate,
+	setDeckTrauma,
 	setRecordLinkedLogs,
 	setRecordLogs,
 	setManualAchievement,
@@ -70,7 +70,7 @@ describe('createEmptyDatabase', () => {
 	it('stamps the current format and starts with nobody in it', () => {
 		const doc = createEmptyDatabase();
 		expect(doc.formatVersion).toBe(DATABASE_FORMAT_VERSION);
-		expect(DATABASE_FORMAT_VERSION).toBe(3);
+		expect(DATABASE_FORMAT_VERSION).toBe(1);
 		expect(doc).not.toHaveProperty('owner');
 		expect(doc.players).toEqual([]);
 		expect(doc.playGroups).toEqual([]);
@@ -573,18 +573,18 @@ describe('bookmarks', () => {
 	});
 });
 
-describe("a deck's trauma and fate", () => {
+describe("a deck's trauma, death and insanity", () => {
 	it('keeps only what it holds, and clears when nothing is left', () => {
 		const doc = createEmptyDatabase();
 		const c = createCampaign(doc, { campaignCode: 'notz', title: 'Night' });
 		const deck = addDeck(doc, c.id, { ownerCode: null, investigator: '01001', versions: [] })!;
-		setDeckFate(doc, c.id, deck.id, { physical: 2, mental: 0, end: 'killed' });
-		expect(findCampaign(doc, c.id)!.decks[0].fate).toEqual({ physical: 2, end: 'killed' });
+		setDeckTrauma(doc, c.id, deck.id, { physical: 2, mental: 0, end: 'killed' });
+		expect(findCampaign(doc, c.id)!.decks[0].trauma).toEqual({ physical: 2, end: 'killed' });
 
-		setDeckFate(doc, c.id, deck.id, { physical: -1, mental: 1.7, end: 'lost' as never });
-		expect(findCampaign(doc, c.id)!.decks[0].fate).toEqual({ mental: 1 });
+		setDeckTrauma(doc, c.id, deck.id, { physical: -1, mental: 1.7, end: 'lost' as never });
+		expect(findCampaign(doc, c.id)!.decks[0].trauma).toEqual({ mental: 1 });
 
-		setDeckFate(doc, c.id, deck.id, { physical: 0, mental: 0 });
-		expect(findCampaign(doc, c.id)!.decks[0]).not.toHaveProperty('fate');
+		setDeckTrauma(doc, c.id, deck.id, { physical: 0, mental: 0 });
+		expect(findCampaign(doc, c.id)!.decks[0]).not.toHaveProperty('trauma');
 	});
 });

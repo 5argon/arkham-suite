@@ -158,14 +158,15 @@ export function deckCounts(
 export type DeckSort = 'date' | 'investigator' | 'xp' | 'upgrades' | 'name';
 export const DECK_SORTS: readonly DeckSort[] = ['date', 'investigator', 'xp', 'upgrades', 'name'];
 
-/** What a deck is: in the Campaign Archive (a campaign or standalone) with its decklist, `detached`
- *  from it with its decklist, or an investigator recorded without one, wherever it is. */
+/** What a deck is: tied to a campaign or standalone of the Campaign Archive (`archive`), with or
+ *  without its decklist, `detached` from it with its decklist, or a detached `investigator` recorded
+ *  without one. */
 export type DeckKind = 'archive' | 'detached' | 'investigator';
 export const DECK_KINDS: readonly DeckKind[] = ['archive', 'detached', 'investigator'];
 
 export function deckKind(d: Pick<ListDeck, 'source' | 'versions'>): DeckKind {
-	if (!d.versions.length) return 'investigator';
-	return d.source === 'free' ? 'detached' : 'archive';
+	if (d.source !== 'free') return 'archive';
+	return d.versions.length ? 'detached' : 'investigator';
 }
 
 export interface DeckListParams {

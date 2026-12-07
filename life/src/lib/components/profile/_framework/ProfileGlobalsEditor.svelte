@@ -131,7 +131,7 @@
 	let trackStandalones = $state(untrack(() => initialSettings.trackStandalones));
 	let trackCampaignStandalones = $state(untrack(() => initialSettings.trackCampaignStandalones));
 	let hideExpert = $state(untrack(() => initialSettings.hideUntrackedDifficultyAchievements));
-	let showFates = $state(untrack(() => initialSettings.showFates));
+	let showTrauma = $state(untrack(() => initialSettings.showTrauma));
 	let owned = $state<Set<Product>>(
 		untrack(
 			() =>
@@ -201,8 +201,8 @@
 	/** The Standalones link on the profile's home page, and the reward a standalone earns. */
 	const STANDALONE_SHOTS = BOTH.map((on) => shot(`standalones-${onOff(on)}`));
 	const STANDALONE_REWARD_SHOTS = BOTH.map((on) => shot(`standalones-rewards-${onOff(on)}`));
-	/** The foot of the Investigators page, with and without Trauma and Fates. */
-	const FATE_SHOTS = BOTH.map((on) => shot(`fates-${onOff(on)}`));
+	/** The foot of the Investigators page, with and without Trauma and Death and Insanity. */
+	const TRAUMA_SHOTS = BOTH.map((on) => shot(`trauma-${onOff(on)}`));
 	/** The taboo list adds bless and curse to some cards (Winchester, Wither). */
 	const TABOO_SHOTS = BOTH.map((on) => shot(`taboo-bc-${onOff(on)}`));
 	const CHAPTER_SHOTS = (chapter: 1 | 2) => BOTH.map((on) => shot(`ch${chapter}-${onOff(on)}`));
@@ -295,7 +295,7 @@
 			trackStandalones,
 			trackCampaignStandalones,
 			hideUntrackedDifficultyAchievements: hideExpert,
-			showFates,
+			showTrauma,
 			logOnly,
 			hideCampaigns: !showCampaigns,
 			hidePlayerCards: !showPlayerCards,
@@ -542,15 +542,15 @@
 			{/if}
 		</section>
 		<section>
-			<SectionSeparator title={m.settings_fates_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_fates_description()}</p>
+			<SectionSeparator title={m.settings_trauma_death_insanity_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_trauma_death_insanity_description()}</p>
 			<SettingPreviews>
-				<SettingPreview src={shot(`fates-${onOff(showFates)}`)} variants={FATE_SHOTS} />
+				<SettingPreview src={shot(`trauma-${onOff(showTrauma)}`)} variants={TRAUMA_SHOTS} />
 			</SettingPreviews>
 			<Checkbox
 				small
-				label={m.settings_fates_toggle()}
-				bind:checked={showFates}
+				label={m.settings_trauma_death_insanity_toggle()}
+				bind:checked={showTrauma}
 				onChange={changed}
 			/>
 		</section>

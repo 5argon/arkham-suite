@@ -1,7 +1,7 @@
 /** The deck scan behind the Player Cards and Investigators pages: one ledger entry per deck chain,
  *  per-card usage, and what each investigator's decks ran. Reads decks only, so it lives in the
  *  cards segment; campaign outcomes and dates join at assembly (deck-history.ts). */
-import type { DeckFate } from './deck-fate';
+import type { DeckTrauma } from './deck-trauma';
 import { card as cardUtils, type Card, type CardCode } from '@5argon/arkham-kohaku';
 import { cardByCode } from '$lib/card-data';
 import type {
@@ -183,7 +183,7 @@ export interface DeckInput {
 	/** Which classes its multi-class cards got in by. */
 	access?: Record<CardCode, string[]>;
 	/** What its campaign did to the investigator, when recorded. */
-	fate?: DeckFate;
+	trauma?: DeckTrauma;
 	/** The investigators of the other decks of its play, by canonical printing. */
 	teammates?: CardCode[];
 }
@@ -329,7 +329,7 @@ export function deckCareerAccumulator() {
 				...(extraDeck.length ? { extraDeck } : {}),
 				...(chosen.all.length ? { chosenCards: chosen.all } : {}),
 				...(chosen.later.length ? { chosenLater: chosen.later } : {}),
-				...(d.fate ? { fate: d.fate } : {}),
+				...(d.trauma ? { trauma: d.trauma } : {}),
 				...(d.teammates?.length ? { teammates: d.teammates } : {}),
 				...filled('checks', d.checks),
 				...filled('customized', d.customized),

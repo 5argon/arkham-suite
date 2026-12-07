@@ -34,7 +34,7 @@
 </script>
 
 <svelte:head>
-	<title>{m.decks_page_page_title()}</title>
+	<title>{m.common_page_title({ title: m.decks_page_title() })}</title>
 </svelte:head>
 
 <MarginFull>

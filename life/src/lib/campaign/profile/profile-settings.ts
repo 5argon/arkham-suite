@@ -169,8 +169,8 @@ export interface ProfileSettings {
 	trackCampaignStandalones: boolean;
 	/** Hide unearned achievements that need an untracked difficulty. */
 	hideUntrackedDifficultyAchievements: boolean;
-	/** Show the trauma and fates recorded on campaign decks, on the Investigators pages. */
-	showFates: boolean;
+	/** Show the trauma, death and insanity recorded on campaign decks, on the Investigators pages. */
+	showTrauma: boolean;
 	panes: Record<SharedPaneId, ProfileRow[]>;
 	/** Campaign detail layouts by campaign slug; a missing slug uses its default layout. */
 	campaigns: Record<string, ProfileRow[]>;
@@ -406,18 +406,18 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 		investigatorsHome: [
 			full('investigatorCareer'),
 			full('investigatorUsage'),
-			split('investigatorFates', 'investigatorTrauma')
+			split('investigatorDeathInsanity', 'investigatorTrauma')
 		],
 		investigatorClassDetail: [
 			full('investigatorCareer'),
 			full('investigatorUsage'),
-			split('investigatorFates', 'investigatorTrauma')
+			split('investigatorDeathInsanity', 'investigatorTrauma')
 		],
 		investigatorDetail: [
 			full('investigatorHeader'),
 			full('investigatorVersions'),
 			full('investigatorDecks'),
-			split('investigatorFates', 'investigatorTrauma'),
+			split('investigatorDeathInsanity', 'investigatorTrauma'),
 			full('playerCardUsage'),
 			full('investigatorFavoriteCards'),
 			full('investigatorUpgradedCards'),
@@ -434,7 +434,7 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	trackStandalones: true,
 	trackCampaignStandalones: false,
 	hideUntrackedDifficultyAchievements: true,
-	showFates: true,
+	showTrauma: true,
 	panes: freshDefaultPanes(),
 	campaigns: {},
 	standalones: {},
@@ -572,7 +572,7 @@ export function resolveProfileSettings(
 		trackStandalones: p.trackStandalones !== false,
 		trackCampaignStandalones: p.trackCampaignStandalones === true,
 		hideUntrackedDifficultyAchievements: p.hideUntrackedDifficultyAchievements !== false,
-		showFates: p.showFates !== false,
+		showTrauma: p.showTrauma !== false,
 		logOnly: p.logOnly === true,
 		campaignLogOnly: normalizeCampaignLogOnly(p.campaignLogOnly),
 		hideCampaigns: p.hideCampaigns === true,

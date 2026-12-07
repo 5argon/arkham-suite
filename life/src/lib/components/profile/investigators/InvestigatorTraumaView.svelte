@@ -13,12 +13,12 @@
 
 	const rows = $derived.by((): StatGroup[] => {
 		const sum = (kind: 'physical' | 'mental') =>
-			decks.reduce((n, d) => n + (d.fate?.[kind] ?? 0), 0);
+			decks.reduce((n, d) => n + (d.trauma?.[kind] ?? 0), 0);
 		return [
 			{
 				stats: [
-					{ label: m.investigators_fates_physical(), value: sum('physical') },
-					{ label: m.investigators_fates_mental(), value: sum('mental') }
+					{ label: m.investigators_trauma_physical(), value: sum('physical'), trauma: 'physical' },
+					{ label: m.investigators_trauma_mental(), value: sum('mental'), trauma: 'mental' }
 				]
 			}
 		];

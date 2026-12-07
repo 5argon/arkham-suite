@@ -214,7 +214,7 @@
 					(identity = { playerCode: null, code: '', name: '', card: randomPlayerCard() })}
 			/>
 
-			<SectionSeparator title={m.players_groups()} />
+			<SectionSeparator id="play-groups" title={m.players_groups()} />
 			<HelpParagraph>{m.players_groups_help()}</HelpParagraph>
 
 			<div class="mb-4 flex flex-col gap-2">

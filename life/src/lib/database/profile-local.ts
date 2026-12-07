@@ -61,7 +61,7 @@ import {
 	eligibilityAccumulator,
 	spotlightAccumulator
 } from '$lib/campaign/decks/insight-scan';
-import { effectiveFate } from '$lib/campaign/decks/deck-fate-card';
+import { effectiveTrauma } from '$lib/campaign/decks/deck-trauma-card';
 import { buildPlayOutcomes } from '$lib/campaign/outcomes/play-outcomes';
 import { buildRewards } from '$lib/campaign/rewards/rewards';
 import { STANDALONE_CATALOGUE } from '$lib/campaign/rewards/reward-defs';
@@ -512,7 +512,7 @@ function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | nul
 
 	/** One deck chain. `playId` is its campaign, or for a free deck the deck itself. */
 	function scanDeck(
-		deck: Pick<DeckRecord, 'id' | 'ownerCode' | 'investigator' | 'versions' | 'fate'>,
+		deck: Pick<DeckRecord, 'id' | 'ownerCode' | 'investigator' | 'versions' | 'trauma'>,
 		play: Pick<DeckInput, 'campaignId' | 'standalone' | 'free' | 'teammates'> & { playId: string }
 	): void {
 		const inv = deckFrontCode(deck.investigator);
@@ -551,9 +551,9 @@ function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | nul
 			customized,
 			access,
 			teammates: play.teammates,
-			// A fate is a campaign's: a standalone or a free deck has none.
+			// Trauma is a campaign's: a standalone or a free deck has none.
 			...(play.campaignId && !play.standalone
-				? { fate: effectiveFate(deck.fate, deck.investigator) ?? undefined }
+				? { trauma: effectiveTrauma(deck.trauma, deck.investigator) ?? undefined }
 				: {})
 		});
 	}
@@ -723,7 +723,7 @@ function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 
 /** A deck's owner, investigator choices and every version. */
 function deckToken(
-	d: Pick<DeckRecord, 'id' | 'ownerCode' | 'investigator' | 'versions' | 'fate'>
+	d: Pick<DeckRecord, 'id' | 'ownerCode' | 'investigator' | 'versions' | 'trauma'>
 ): string {
 	const inv = d.investigator;
 	return [
@@ -738,7 +738,7 @@ function deckToken(
 		inv.optionSelected ?? '',
 		inv.deckSizeSelected ?? '',
 		d.versions.map((v) => `${v.sequenceIndex}:${v.ahdbJson}`).join('~'),
-		d.fate ? JSON.stringify(d.fate) : ''
+		d.trauma ? JSON.stringify(d.trauma) : ''
 	].join('§');
 }
 
@@ -910,7 +910,7 @@ export function assemblePayload(
 		campaigns: named,
 		playDates,
 		playOutcomes,
-		showFates: settings.showFates,
+		showTrauma: settings.showTrauma,
 		memberCodes
 	});
 	const payload: ProfilePayload = {

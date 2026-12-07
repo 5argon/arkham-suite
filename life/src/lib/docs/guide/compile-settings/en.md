@@ -75,11 +75,11 @@ Only campaigns of the groups you tick count, whatever products you own: **Chapte
 
 **Also track campaign scenarios played in Standalone Mode** counts the scenarios of a campaign you played on their own. Few play that way, so it is off to start.
 
-### Trauma and Fates
+### Trauma, Death, and Insanity
 
-**Show trauma and fates** shows the trauma and fate recorded on each campaign deck on the Investigators pages and each investigator's page. [Editing a Campaign](/guides/archive/editing#trauma-and-fate) shows how to record them. It is on to start.
+**Show trauma, death, and insanity** shows the trauma recorded on each campaign deck, and whether the campaign killed, drove insane or devoured its investigator, on the Investigators pages and each investigator's page. [Editing a Campaign](/guides/archive/editing#trauma-death-and-insanity) shows how to record them. It is on to start.
 
-![Roland Banks's Fates and Trauma: 3 decks driven insane, and the physical and mental trauma of all his decks](./fates.webp)
+![Roland Banks's Death and Insanity and Trauma: 3 decks driven insane, and the physical and mental trauma of all his decks](./death-insanity.webp)
 
 ## Player Cards tab
 

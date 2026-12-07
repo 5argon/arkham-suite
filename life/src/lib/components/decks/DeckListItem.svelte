@@ -1,8 +1,7 @@
 <!--
 @component
 One deck on the Decks page: its banner, with where it was recorded and when, its upgrades and XP, and
-buttons to view it and to edit where it lives. While selecting, the buttons give way to a tick on a
-deck with a decklist.
+buttons to view it and to edit where it lives. While selecting, the buttons give way to a tick.
 -->
 <script lang="ts">
 	import { Button, Checkbox, FaIconType } from '@5argon/arkham-life-ui';
@@ -21,7 +20,7 @@ deck with a decklist.
 		onView: () => void;
 		/** A free deck's owner and date. */
 		onEdit: () => void;
-		/** Show the tick; only a deck with a decklist gets one. */
+		/** Show the tick. */
 		selectable?: boolean;
 		selected?: boolean;
 		onToggle?: (on: boolean) => void;
@@ -116,7 +115,7 @@ deck with a decklist.
 					</div>
 				{/if}
 			</div>
-			{#if selectable && hasList}
+			{#if selectable}
 				<div
 					class="border-primary-200 dark:border-primary-700 flex min-h-8 items-center border-t pt-1.5"
 				>

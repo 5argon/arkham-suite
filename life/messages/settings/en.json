@@ -69,7 +69,7 @@
 	"settings_return_to_title": "Return-to Campaigns",
 	"settings_return_to_description": "Combining treats a Return-to play as a play of its original campaign: one campaign page with the Return-to scenarios and endings added, and no separate Return-to pages.",
 	"settings_combine_return_to_toggle": "Combine recorded Return-to campaigns with their original campaign",
-	"settings_fates_title": "Trauma and Fates",
-	"settings_fates_description": "The trauma and fate recorded on each campaign deck: killed, insane or devoured. They show on the Investigators pages and each investigator's page.",
-	"settings_fates_toggle": "Show trauma and fates"
+	"settings_trauma_death_insanity_title": "Trauma, Death, and Insanity",
+	"settings_trauma_death_insanity_description": "The trauma recorded on each campaign deck, and whether the campaign killed its investigator, drove them insane or devoured them. They show on the Investigators pages and each investigator's page.",
+	"settings_trauma_death_insanity_toggle": "Show trauma, death, and insanity"
 }

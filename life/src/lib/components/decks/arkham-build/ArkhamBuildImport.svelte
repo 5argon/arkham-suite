@@ -54,7 +54,8 @@ after removing decks asks first.
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { findPlayer, type DatabaseDocument, type LocalPlayer } from '$lib/database/document';
 	import ImportConfirmModal from './ImportConfirmModal.svelte';
-	import ImportDeckItem from './ImportDeckItem.svelte';
+	import ImportDeckRow from './ImportDeckRow.svelte';
+	import ImportDeckTable from './ImportDeckTable.svelte';
 	import ImportFilterModal from './ImportFilterModal.svelte';
 
 	interface Props {
@@ -443,7 +444,7 @@ after removing decks asks first.
 	r: ReviewRow,
 	opts: { outlined?: boolean; dimmed?: boolean; onPress?: () => void; action?: Snippet }
 )}
-	<ImportDeckItem
+	<ImportDeckRow
 		row={r}
 		kept={keptLabel[r.chain.storage]}
 		problem={problemLabel(r.chain.problem)}
@@ -576,7 +577,7 @@ after removing decks asks first.
 			</div>
 		{/if}
 		{@render pager(archiveShown, 'top')}
-		<div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
+		<ImportDeckTable>
 			{#each pageOf(archiveShown) as r (r.chain.id)}
 				{@const can = canAddAnyway(r.standing, player.playerCode)}
 				{@const on = addAnyway.has(r.chain.id)}
@@ -599,14 +600,14 @@ after removing decks asks first.
 					action: r.standing.kind === 'recorded' ? anywayButton : undefined
 				})}
 			{/each}
-		</div>
+		</ImportDeckTable>
 		{@render pager(archiveShown, 'bottom')}
 	{:else if step === 'upgrades'}
 		<div class="mb-4 flex max-w-3xl flex-col gap-2 text-sm text-black dark:text-white">
 			<p>{m.decks_arkham_build_upgrades_body({ count: groups.neverUpgraded.length })}</p>
 		</div>
 		{@render pager(groups.neverUpgraded, 'top')}
-		<div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
+		<ImportDeckTable>
 			{#each pageOf(groups.neverUpgraded) as r (r.chain.id)}
 				{@const keep = !removed.has(r.chain.id)}
 				{#snippet keepButton()}
@@ -624,7 +625,7 @@ after removing decks asks first.
 					action: keepButton
 				})}
 			{/each}
-		</div>
+		</ImportDeckTable>
 		{@render pager(groups.neverUpgraded, 'bottom')}
 	{:else if step === 'tags'}
 		<div class="mb-4 flex max-w-3xl flex-col gap-2 text-sm text-black dark:text-white">
@@ -661,11 +662,11 @@ after removing decks asks first.
 				{m.decks_arkham_build_tags_out({ count: tagOut.length })}
 			</p>
 			{@render pager(tagOut, 'top')}
-			<div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
+			<ImportDeckTable>
 				{#each pageOf(tagOut) as r (r.chain.id)}
 					{@render item(r, { dimmed: true })}
 				{/each}
-			</div>
+			</ImportDeckTable>
 			{@render pager(tagOut, 'bottom')}
 		{/if}
 	{:else}
@@ -804,7 +805,7 @@ after removing decks asks first.
 			</p>
 		{:else}
 			{@render pager(shown, 'top')}
-			<div class="grid grid-cols-1 gap-4 xl:grid-cols-2">
+			<ImportDeckTable>
 				{#each pageRows as r (r.chain.id)}
 					{@const isOut = removed.has(r.chain.id)}
 					{#snippet moveButton()}
@@ -821,7 +822,7 @@ after removing decks asks first.
 						action: selecting ? undefined : moveButton
 					})}
 				{/each}
-			</div>
+			</ImportDeckTable>
 			{@render pager(shown, 'bottom')}
 		{/if}
 	{/if}

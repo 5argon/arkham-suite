@@ -92,6 +92,8 @@ export interface CountedDecks {
 	campaigns: boolean;
 	/** What each deck counts for, beside its investigator. */
 	figure?: (deck: DeckHistoryEntry) => string;
+	/** Each deck's recorded trauma, death or insanity, beside its investigator. */
+	traumaLine?: boolean;
 }
 
 /** Where a count finds its decks. */

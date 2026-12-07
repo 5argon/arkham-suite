@@ -5,9 +5,11 @@
 	import { cardByCode } from '$lib/card-data';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 	import ArkhamBuildImport from '$lib/components/decks/arkham-build/ArkhamBuildImport.svelte';
+	import { databaseStore } from '$lib/database/database.svelte';
 	import { findPlayer } from '$lib/database/document';
 
 	const playerCode = $derived(page.params.playerCode ?? '');
+	const owner = $derived(databaseStore.doc ? findPlayer(databaseStore.doc, playerCode) : undefined);
 </script>
 
 <svelte:head>
@@ -16,7 +18,10 @@
 
 <MarginFull>
 	<div class="mb-4">
-		<BackButton label={m.decks_page_title()} onClick={`/decks/${playerCode}`} />
+		<BackButton
+			label={owner ? m.decks_player_title({ name: owner.name }) : m.decks_page_title()}
+			onClick={`/decks/${playerCode}`}
+		/>
 	</div>
 	<PageLead title={m.decks_arkham_build_title()} description={m.decks_arkham_build_description()} />
 

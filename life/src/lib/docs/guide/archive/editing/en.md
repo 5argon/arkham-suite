@@ -79,17 +79,18 @@ The players and decks you add **imply** a count, but don't fix it — so you con
 "Auto" is resolved to a concrete number when your profile is compiled, so a later change to the
 participants is reflected the next time it rebuilds.
 
-## Trauma and fate
+## Trauma, death, and insanity
 
 Each deck in a campaign can record what the campaign left its investigator with at the end: their
 physical and mental trauma, and whether it killed them, drove them insane or devoured them. Press the
 heart button under a deck in **Decks** to set them.
 
-As in ArkhamCards, physical trauma that reaches the investigator's health kills them, and mental
-trauma that reaches their sanity drives them insane, without picking a fate. Lower the trauma and they
-are back. A fate you pick yourself stays, whatever their trauma.
+As in the rules and ArkhamCards, physical trauma that reaches the investigator's health kills them,
+and mental trauma that reaches their sanity drives them insane, without picking it. Lower the trauma
+and they are back. Killed, driven insane or devoured picked by hand stays, whatever their trauma.
 
-A profile shows them on its Investigators pages, in **Fates** and **Trauma** side by side, and on each
-investigator's page, where their portrait in **Fates** fades to sepia once a campaign killed them,
-drove them insane or devoured them. Each count of **Fates** opens its decks. A play on a difficulty
-or campaign group the profile doesn't track counts nothing there. **Trauma and Fates** in Compile Settings can keep them off the profile.
+A profile shows them on its Investigators pages, in **Death and Insanity** and **Trauma** side by
+side, and on each investigator's page, where their portrait in **Death and Insanity** fades to sepia
+once a campaign killed them, drove them insane or devoured them. Each count of **Death and Insanity**
+opens its decks. A play on a difficulty or campaign group the profile doesn't track counts nothing
+there. **Trauma, Death, and Insanity** in Compile Settings can keep them off the profile.

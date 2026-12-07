@@ -4,7 +4,7 @@
  */
 import * as m from '$lib/paraglide/messages.js';
 
-import { readDeckFate, type DeckFate } from '$lib/campaign/decks/deck-fate';
+import { readDeckTrauma, type DeckTrauma } from '$lib/campaign/decks/deck-trauma';
 import type { ProfileSubject } from '$lib/profile/profile-types';
 import type { HostedService } from '$lib/viewer/hosted-source';
 import { DatabaseError } from './errors';
@@ -13,7 +13,7 @@ import { campaignName } from './record-names';
 import { generateUniquePlayerCode, normalizePlayerCode } from './player-code';
 
 /** Bumped only on a breaking change to this document's shape. */
-export const DATABASE_FORMAT_VERSION = 3;
+export const DATABASE_FORMAT_VERSION = 1;
 
 /** Portrait card for a person created without one. */
 const DEFAULT_ICON = '01001';
@@ -110,7 +110,7 @@ export interface DeckRecord {
 	/** Hand number (1–4) in a multi-handed solo play. */
 	hand?: number;
 	/** What the campaign did to the investigator, when recorded: trauma and how it took them out. */
-	fate?: DeckFate;
+	trauma?: DeckTrauma;
 }
 
 /**
@@ -149,11 +149,6 @@ export interface ManualAchievement {
 /** Whether the record is listed on the profile (calendar, campaigns played). Hidden, its decks name
  *  it without its title, as a stripped name does; its stats aggregate either way. */
 export type DisplayInProfile = 'visible' | 'hidden';
-
-/** Records that still say `'default'` from before show as visible. */
-function normalizeDisplay(records: CampaignRecord[]): void {
-	for (const r of records) if (r.displayInProfile !== 'hidden') r.displayInProfile = 'visible';
-}
 
 export interface CampaignRecord {
 	id: string;
@@ -1031,19 +1026,19 @@ export function assignDeckHand(
 	});
 }
 
-/** Records a deck's trauma and end; a fate that holds nothing clears it. */
-export function setDeckFate(
+/** Records a deck's trauma and end; trauma that holds nothing clears it. */
+export function setDeckTrauma(
 	doc: DatabaseDocument,
 	recordId: string,
 	deckId: string,
-	fate: DeckFate | null
+	trauma: DeckTrauma | null
 ): void {
 	editRecord(doc, recordId, (c) => {
 		const d = c.decks.find((x) => x.id === deckId);
 		if (!d) return false;
-		const read = readDeckFate(fate);
-		if (read) d.fate = read;
-		else delete d.fate;
+		const read = readDeckTrauma(trauma);
+		if (read) d.trauma = read;
+		else delete d.trauma;
 	});
 }
 
@@ -1188,10 +1183,5 @@ export function parseDatabaseDocument(value: unknown): DatabaseDocument {
 			expected: DATABASE_FORMAT_VERSION
 		});
 	}
-	normalizeDisplay(value.campaigns);
-	normalizeDisplay(value.standalones);
 	return value;
 }
-
-/** The same normalizing for records arriving from a file. */
-export const normalizeRecordDisplay = normalizeDisplay;

@@ -11,11 +11,13 @@
 	import HoverTip from './HoverTip.svelte';
 	import { HoverTipState } from './hover-tip.svelte';
 	import PlayedIn from './PlayedIn.svelte';
+	import TraumaLine from '$lib/components/campaign/TraumaLine.svelte';
 
 	let {
 		decks,
 		campaigns,
 		figure,
+		traumaLine = false,
 		options = false,
 		sameInvestigator = false,
 		onpick
@@ -25,6 +27,8 @@
 		campaigns: boolean;
 		/** What each deck counts for, beside its investigator. */
 		figure?: (deck: DeckHistoryEntry) => string;
+		/** Whether to show the trauma, death or insanity recorded on each deck. */
+		traumaLine?: boolean;
 		/** Whether to tell how each deck was built. */
 		options?: boolean;
 		/** They are all of the page's investigator, so a deck with a name doesn't repeat them. */
@@ -81,6 +85,9 @@
 							front={hasParallelFront(d.parallel)}
 							back={hasParallelBack(d.parallel)}
 						/>
+						{#if traumaLine && d.trauma}
+							<TraumaLine trauma={d.trauma} />
+						{/if}
 						{#if notes(d).length}
 							<span>{notes(d).join(' · ')}</span>
 						{/if}

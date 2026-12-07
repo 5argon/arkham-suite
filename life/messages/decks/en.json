@@ -1,7 +1,6 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"decks_page_title": "Decks",
-	"decks_page_page_title": "Decks – arkham.life",
 	"decks_page_description": "Every deck each player has played. Decks imported here are detached decks, tied to no campaign or standalone.",
 	"decks_page_pick_player": "Pick a player.",
 	"decks_page_count": [
@@ -14,7 +13,7 @@
 			}
 		}
 	],
-	"decks_page_count_archive": "{count} Archive-tied",
+	"decks_page_count_archive": "{count} Campaign-tied",
 	"decks_page_count_detached": "{count} Detached",
 	"decks_page_count_investigator": "{count} Investigator-only",
 	"decks_page_select_deck": "Select",
@@ -139,9 +138,9 @@
 	"decks_page_import_urls": "Import from URLs",
 	"decks_page_kind": "Show",
 	"decks_page_kind_all": "All",
-	"decks_page_kind_archive": "Archive-tied decks",
+	"decks_page_kind_archive": "Campaign-tied decks",
 	"decks_page_kind_detached": "Detached decks",
-	"decks_page_kind_investigator": "Investigator-only decks",
+	"decks_page_kind_investigator": "Detached investigator-only decks",
 	"decks_page_investigator_only": "Investigator-only deck",
 	"decks_page_source_detached": "Detached deck",
 	"decks_page_skipped_detached": [
@@ -437,5 +436,52 @@
 	],
 	"decks_arkham_build_intro_title": "Taking out the decks you didn't play",
 	"decks_arkham_build_intro_body": "arkham.build exports every deck it keeps for you, also the ones you only tried out, and it can't pick which. These steps take out the decks unlikely to be from your plays. You can keep any deck at each step and look over everything before importing.",
-	"decks_arkham_build_intro_start": "Start"
+	"decks_arkham_build_intro_start": "Start",
+	"decks_player_title": "{name}'s Decks",
+	"decks_player_description": "Every deck {name} has played. Decks imported here are detached decks, tied to no campaign or standalone.",
+	"decks_page_remove_selected": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Remove 1 detached deck",
+				"countPlural=other": "Remove {count} detached decks"
+			}
+		}
+	],
+	"decks_page_remove_confirm": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Remove the selected detached deck? This can't be undone.",
+				"countPlural=other": "Remove the {count} selected detached decks? This can't be undone."
+			}
+		}
+	],
+	"decks_page_remove_keeps_archive": "Selected decks in a campaign or standalone stay. Remove those in the Campaign Archive.",
+	"decks_page_removed": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Removed 1 deck.",
+				"countPlural=other": "Removed {count} decks."
+			}
+		}
+	],
+	"decks_page_layout": "Layout",
+	"decks_page_layout_tiles": "Tiles",
+	"decks_page_layout_table": "Table",
+	"decks_table_deck": "Deck",
+	"decks_table_investigator": "Investigator",
+	"decks_table_played_in": "Played in",
+	"decks_table_date": "Date",
+	"decks_table_upgrades": "Upgrades",
+	"decks_table_xp": "XP",
+	"decks_table_actions": "Actions",
+	"decks_arkham_build_table_here": "In arkham.life",
+	"decks_arkham_build_table_updated": "Last update",
+	"decks_arkham_build_table_kept": "Kept in",
+	"decks_arkham_build_table_tags": "Tags"
 }
