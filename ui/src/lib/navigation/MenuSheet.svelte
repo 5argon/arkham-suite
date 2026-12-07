@@ -37,8 +37,15 @@ the screen.
 	}
 
 	const itemClass =
-		'block w-full cursor-pointer px-6 py-2 text-left text-sm active:bg-secondary-200 dark:active:bg-secondary-800 disabled:cursor-default disabled:opacity-40';
+		'flex w-full cursor-pointer items-baseline px-6 py-2 text-left text-sm active:bg-secondary-200 dark:active:bg-secondary-800 disabled:cursor-default disabled:opacity-40';
 </script>
+
+{#snippet itemText(item: MenuItem)}
+	{item.label}{#if item.hint}<span class="ml-3 text-xs italic">{item.hint}</span
+		>{/if}{#if item.shortcut}<kbd class="ml-auto pl-6 font-sans text-xs opacity-60"
+			>{item.shortcut}</kbd
+		>{/if}
+{/snippet}
 
 <svelte:window onkeydown={handleKeydown} />
 
@@ -104,17 +111,14 @@ the screen.
 							<li>
 								{#if href !== undefined && !item.disabled}
 									<a {href} {target} {rel} onclick={() => pick(item)} class={itemClass}
-										>{item.label}{#if item.hint}<span class="ml-3 text-xs italic">{item.hint}</span
-											>{/if}</a
+										>{@render itemText(item)}</a
 									>
 								{:else}
 									<button
 										type="button"
 										disabled={item.disabled}
 										onclick={() => pick(item)}
-										class={itemClass}
-										>{item.label}{#if item.hint}<span class="ml-3 text-xs italic">{item.hint}</span
-											>{/if}</button
+										class={itemClass}>{@render itemText(item)}</button
 									>
 								{/if}
 							</li>

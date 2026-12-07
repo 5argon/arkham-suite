@@ -115,8 +115,15 @@ others open on hover. The arrow keys move between menus and items. As tall as it
 	}
 
 	const itemClass =
-		'block w-full cursor-pointer px-3 py-1 text-left whitespace-nowrap outline-none hover:bg-secondary-200 focus:bg-secondary-200 dark:hover:bg-secondary-800 dark:focus:bg-secondary-800 disabled:cursor-default disabled:bg-transparent disabled:opacity-40';
+		'flex w-full cursor-pointer items-baseline px-3 py-1 text-left whitespace-nowrap outline-none hover:bg-secondary-200 focus:bg-secondary-200 dark:hover:bg-secondary-800 dark:focus:bg-secondary-800 disabled:cursor-default disabled:bg-transparent disabled:opacity-40';
 </script>
+
+{#snippet itemText(item: MenuItem)}
+	{item.label}{#if item.hint}<span class="ml-3 text-xs italic">{item.hint}</span
+		>{/if}{#if item.shortcut}<kbd class="ml-auto pl-6 font-sans text-xs opacity-60"
+			>{item.shortcut}</kbd
+		>{/if}
+{/snippet}
 
 <svelte:window onpointerdown={handleWindowPointerDown} />
 
@@ -188,9 +195,7 @@ others open on hover. The arrow keys move between menus and items. As tall as it
 								{target}
 								{rel}
 								onclick={() => pick(item)}
-								class={itemClass}
-								>{item.label}{#if item.hint}<span class="ml-3 text-xs italic">{item.hint}</span
-									>{/if}</a
+								class={itemClass}>{@render itemText(item)}</a
 							>
 						{:else}
 							<button
@@ -200,9 +205,7 @@ others open on hover. The arrow keys move between menus and items. As tall as it
 								tabindex="-1"
 								disabled={item.disabled}
 								onclick={() => pick(item)}
-								class={itemClass}
-								>{item.label}{#if item.hint}<span class="ml-3 text-xs italic">{item.hint}</span
-									>{/if}</button
+								class={itemClass}>{@render itemText(item)}</button
 							>
 						{/if}
 					{/each}

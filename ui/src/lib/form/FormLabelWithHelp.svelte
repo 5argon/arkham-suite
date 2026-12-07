@@ -24,8 +24,19 @@
 		 * label radio buttons where you don't want the click to transfer.
 		 */
 		disableClick?: boolean;
+		/** Takes the whole width it is given, as a row of buttons does, instead of a text field's. */
+		wide?: boolean;
 	}
-	const { label, help, helpMd, helpContent, helpHref, children, disableClick }: Prop = $props();
+	const {
+		label,
+		help,
+		helpMd,
+		helpContent,
+		helpHref,
+		children,
+		disableClick,
+		wide = false
+	}: Prop = $props();
 </script>
 
 {#snippet inside()}
@@ -40,7 +51,7 @@
 			<HelpButton {label} {helpMd} {helpContent} {helpHref} class="ml-2" />
 		{/if}
 	</div>
-	<div class="relative flex w-full max-w-xl items-center">
+	<div class="relative flex w-full items-center {wide ? '' : 'max-w-xl'}">
 		{@render children()}
 	</div>
 {/snippet}

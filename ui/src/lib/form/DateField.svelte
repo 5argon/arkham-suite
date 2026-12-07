@@ -1,11 +1,15 @@
 <!--
 @component
 A styled date input field using the same FormLabelWithHelp layout as other
-form fields (TextInput, RadioButtons, etc.).
+form fields (TextInput, RadioButtons, etc.). A `clearable` one without a date reads "Not set", and
+pressing it opens the calendar right away.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import FormLabelWithHelp from './FormLabelWithHelp.svelte';
+	import FaIcon from '../icon/FaIcon.svelte';
+	import { FaIconType } from '../icon/fa-icon-type.js';
+	import * as m from '../paraglide/messages.js';
 
 	interface Prop {
 		/** Label displayed above the input. */
@@ -59,14 +63,30 @@ form fields (TextInput, RadioButtons, etc.).
 	});
 
 	let inputEl = $state<HTMLInputElement>();
+	/** An unseen date input over "Not set", whose calendar opens in the same press. */
+	let pickerEl = $state<HTMLInputElement>();
 
-	// Auto-focus the date picker when switching from placeholder to input.
+	// A browser that can't open the calendar this way gets the date input, focused.
 	$effect(() => {
-		if (showInput && inputEl && !value) {
-			inputEl.focus();
-			inputEl.showPicker?.();
-		}
+		if (showInput && inputEl && !value) inputEl.focus();
 	});
+
+	function openPicker() {
+		try {
+			if (!pickerEl?.showPicker) throw new Error('no picker');
+			pickerEl.showPicker();
+		} catch {
+			showInput = true;
+		}
+	}
+
+	function handlePicked(e: Event) {
+		const picked = (e.target as HTMLInputElement).value;
+		if (!picked) return;
+		value = picked;
+		showInput = true;
+		onchange?.(picked);
+	}
 
 	function handleChange(e: Event) {
 		const target = e.target as HTMLInputElement;
@@ -84,7 +104,7 @@ form fields (TextInput, RadioButtons, etc.).
 </script>
 
 <FormLabelWithHelp {label} {help} {helpMd} {helpContent} {helpHref} disableClick={true}>
-	<div class="flex w-full items-center">
+	<div class="relative flex w-full items-center">
 		<!-- Hidden input always present so form submission sends the empty value -->
 		{#if name && !showInput}
 			<input type="hidden" {name} value="" />
@@ -110,22 +130,33 @@ form fields (TextInput, RadioButtons, etc.).
 					type="button"
 					onclick={handleClear}
 					{disabled}
-					aria-label="Clear date"
-					class="bg-primary-50 dark:bg-primary-950 text-primary-400 hover:text-primary-700 dark:hover:text-primary-200 rounded-r border-0 px-2 py-1.5 text-sm transition-colors"
+					aria-label={m.form_date_clear()}
+					title={m.form_date_clear()}
+					class="bg-primary-50 dark:bg-primary-950 text-primary-700 dark:text-primary-200 hover:bg-primary-200 hover:text-primary-950 dark:hover:bg-primary-800 dark:hover:text-primary-50 active:bg-primary-300 dark:active:bg-primary-700 border-primary-200 dark:border-primary-800 flex cursor-pointer items-center self-stretch rounded-r border-0 border-l px-3 text-base transition-colors"
 				>
-					✕
+					<FaIcon icon={FaIconType.Clear} />
 				</button>
 			{/if}
 		{:else}
 			<!-- Placeholder shown when clearable and no date is set -->
 			<button
 				type="button"
-				onclick={() => (showInput = true)}
+				onclick={openPicker}
 				{disabled}
 				class="bg-primary-50 dark:bg-primary-950 text-primary-400 hover:text-primary-300 dark:hover:text-primary-500 w-full rounded border-0 py-1.5 pr-2 pl-2 text-left text-sm transition-colors"
 			>
-				Not set
+				{m.form_date_not_set()}
 			</button>
+			<!-- Under the placeholder, so the calendar opens where the field is. -->
+			<input
+				bind:this={pickerEl}
+				type="date"
+				tabindex="-1"
+				aria-hidden="true"
+				{disabled}
+				onchange={handlePicked}
+				class="pointer-events-none absolute inset-0 h-full w-full opacity-0"
+			/>
 		{/if}
 	</div>
 </FormLabelWithHelp>
