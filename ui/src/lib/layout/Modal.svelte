@@ -1,7 +1,7 @@
 <!--
 @component
-Generic modal with dark overlay that can be closed with Escape or clicking the overlay. Its frame holds
-the title, the close button and the footer; the content sits inset on the page's own background and
+Generic modal with dark overlay that can be closed with Escape or clicking the overlay, unless `locked`.
+Its frame holds the title, the close button and the footer; the content sits inset on the page's own background and
 pattern, so whatever is made for the page looks the same in it.
 -->
 <script lang="ts">
@@ -18,6 +18,9 @@ pattern, so whatever is made for the page looks the same in it.
 		children: Snippet;
 		footer?: Snippet;
 		disableOverlayClose?: boolean;
+		/** The user can't close it: no close button, and Escape or a click outside does nothing. Its
+		 *  parent closes it when the work it waits on is done. */
+		locked?: boolean;
 		maxWidth?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
 		title?: string;
 	}
@@ -28,6 +31,7 @@ pattern, so whatever is made for the page looks the same in it.
 		children,
 		footer,
 		disableOverlayClose = false,
+		locked = false,
 		maxWidth = 'md',
 		title
 	}: Prop = $props();
@@ -53,7 +57,7 @@ pattern, so whatever is made for the page looks the same in it.
 	});
 
 	function handleKeydown(e: KeyboardEvent) {
-		if (!disableOverlayClose && e.key === 'Escape') {
+		if (!disableOverlayClose && !locked && e.key === 'Escape') {
 			// A modal opened from inside another closes on its own.
 			e.stopPropagation();
 			onClose();
@@ -69,7 +73,7 @@ pattern, so whatever is made for the page looks the same in it.
 	}
 
 	function handleOverlayClick(e: MouseEvent) {
-		if (!disableOverlayClose && pressedOverlay && e.target === e.currentTarget) {
+		if (!disableOverlayClose && !locked && pressedOverlay && e.target === e.currentTarget) {
 			onClose();
 		}
 		pressedOverlay = false;
@@ -103,7 +107,9 @@ pattern, so whatever is made for the page looks the same in it.
 				{:else}
 					<div class="flex-1"></div>
 				{/if}
-				<Button label={m.button_close()} hideLabel onClick={onClose} icon={FaIconType.Clear} />
+				{#if !locked}
+					<Button label={m.button_close()} hideLabel onClick={onClose} icon={FaIconType.Clear} />
+				{/if}
 			</div>
 
 			<div
