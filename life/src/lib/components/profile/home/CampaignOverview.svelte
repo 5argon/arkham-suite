@@ -115,13 +115,12 @@
 	}
 
 	const dates = profileDates();
-	const span = $derived(
-		!dates.shown || summary.first === null
-			? ''
-			: summary.first === summary.latest
-				? dates.text(summary.first)
-				: `${dates.text(summary.first)} – ${dates.text(summary.latest)}`
-	);
+	/** One date when both ends read the same, as they can with only months or years kept. */
+	const span = $derived.by(() => {
+		if (!dates.shown || summary.first === null) return '';
+		const [first, latest] = [dates.text(summary.first), dates.text(summary.latest)];
+		return first === latest ? first : `${first} – ${latest}`;
+	});
 </script>
 
 {#if tiles.length}

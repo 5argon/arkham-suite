@@ -15,7 +15,7 @@ import type { TraumaTally } from '$lib/campaign/outcomes/trauma';
 import type { BespokeBlobs } from '$lib/campaign/campaigns/registry';
 import type { RewardUnlock } from '$lib/campaign/rewards/rewards';
 import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
-import type { ProfileSettings } from '$lib/campaign/profile/profile-settings';
+import type { DateDetail, ProfileSettings } from '$lib/campaign/profile/profile-settings';
 import type { Difficulty } from '$lib/database/document';
 import type {
 	CampaignSpecialInteractions,
@@ -452,8 +452,9 @@ export interface ProfilePayload
 	deckCareer: DeckCareer;
 	specialInteractions: CampaignSpecialInteractions[];
 	usedOnce: UsedOnceMap;
-	/** Set when the dates are stripped (`stripPayload`): every date field then holds its place in the
-	 *  order of them all, 1 for the earliest. */
-	datesStripped?: true;
+	/** Set when the dates are cut down (`stripPayload`). With `month` or `year` a date field holds
+	 *  the start of its month or year, to show only that much of; with `none` it holds its place in
+	 *  the order of them all, 1 for the earliest, to sort by and never to show. */
+	dateDetail?: Exclude<DateDetail, 'day'>;
 	settings: ProfileSettings;
 }

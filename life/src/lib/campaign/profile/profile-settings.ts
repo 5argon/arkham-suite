@@ -52,6 +52,11 @@ export function readCoverageIndicators(stored: unknown): CoverageIndicators {
 	};
 }
 
+/** How much of each play date a profile keeps: all of it, its month and year, its year, or none of
+ *  it, keeping only the order of the plays. */
+export type DateDetail = 'day' | 'month' | 'year' | 'none';
+export const DATE_DETAILS: readonly DateDetail[] = ['day', 'month', 'year', 'none'];
+
 export type CampaignGroup = 'chapterOne' | 'chapterOneReturnTo' | 'chapterTwo';
 /** The groups Tracked Campaign Groups picks from. A Return-to box counts with Chapter One; whether
  *  its plays stand apart is the Return-to Campaigns setting's to say. */
@@ -199,8 +204,8 @@ export interface ProfileSettings {
 	stripCampaignNames: boolean;
 	/** Take their deck names out of it. */
 	stripDeckNames: boolean;
-	/** Take the dates out of it, keeping their order. */
-	stripDates: boolean;
+	/** How much of the dates it keeps. */
+	dateDetail: DateDetail;
 	/** Take those out of the private profiles too. */
 	stripPrivateToo: boolean;
 	/** Treat each Return-to box's plays as plays of its original campaign: one campaign everywhere,
@@ -435,7 +440,7 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	coverageIndicators: { ...DEFAULT_COVERAGE_INDICATORS },
 	stripCampaignNames: false,
 	stripDeckNames: false,
-	stripDates: false,
+	dateDetail: 'day',
 	stripPrivateToo: false,
 	combineReturnTo: false,
 	alwaysDefaultLayouts: false
@@ -569,7 +574,9 @@ export function resolveProfileSettings(
 		coverageIndicators: readCoverageIndicators(p.coverageIndicators),
 		stripCampaignNames: p.stripCampaignNames === true,
 		stripDeckNames: p.stripDeckNames === true,
-		stripDates: p.stripDates === true,
+		dateDetail: DATE_DETAILS.includes(p.dateDetail as DateDetail)
+			? (p.dateDetail as DateDetail)
+			: 'day',
 		stripPrivateToo: p.stripPrivateToo === true,
 		combineReturnTo: p.combineReturnTo === true,
 		alwaysDefaultLayouts: p.alwaysDefaultLayouts === true

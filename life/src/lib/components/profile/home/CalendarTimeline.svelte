@@ -1,4 +1,4 @@
-<!-- @component Campaign plays by year from their finish (or start) dates, newest first, with each play's outcome; only in that order when dates are stripped. A play without a title is named by its campaign alone. -->
+<!-- @component Campaign plays by year from their finish (or start) dates, newest first, with each play's outcome; only in that order when dates are stripped. Each play shows its day, or its month when the profile keeps only months, and nothing beside its year heading when it keeps only years. A play without a title is named by its campaign alone. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { campaignName, playTitle } from '$lib/database/record-names';
@@ -12,9 +12,13 @@
 
 	const dates = profileDates();
 
+	/** What a play's date adds to its year heading. */
 	const monthDay = (e: CalendarEntry): string =>
 		e.date
-			? new Date(e.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+			? new Date(e.date).toLocaleDateString(
+					undefined,
+					dates.detail === 'day' ? { month: 'short', day: 'numeric' } : { month: 'short' }
+				)
 			: '';
 
 	/** Newest first; undated plays last. */
@@ -71,7 +75,7 @@
 										>{playTitle(e.title, e.campaignCode)}</span
 									>
 								</div>
-								{#if dates.shown}
+								{#if dates.shown && dates.detail !== 'year'}
 									<span
 										class="text-primary-400 shrink-0 pl-8.5 tabular-nums @md:order-1 @md:w-12 @md:pl-0"
 										>{monthDay(e)}</span

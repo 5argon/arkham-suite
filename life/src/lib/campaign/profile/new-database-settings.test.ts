@@ -58,7 +58,7 @@ describe('the new database questions', () => {
 		const s = newDatabaseSettings(
 			with_({
 				shows: 'cards',
-				dates: false,
+				dates: 'year',
 				owned: 'two',
 				trackChapterOne: false,
 				combineReturnTo: true,
@@ -73,7 +73,7 @@ describe('the new database questions', () => {
 			hidePlayerCards: false,
 			stripCampaignNames: false,
 			stripDeckNames: false,
-			stripDates: true,
+			dateDetail: 'year',
 			trackedCampaignGroups: ['chapterTwo'],
 			combineReturnTo: true,
 			chapterOneCardsOnly: false,

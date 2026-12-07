@@ -1,11 +1,11 @@
 /** Taking private things out of a profile: the names the player gave their campaigns and decks, when
- *  they played, and which decks are behind a count. */
-import type { ProfileSettings } from '$lib/campaign/profile/profile-settings';
+ *  they played, or some of it, and which decks are behind a count. */
+import type { DateDetail, ProfileSettings } from '$lib/campaign/profile/profile-settings';
 import type { ProfilePayload } from './profile-types';
 
 type StripOptions = Pick<
 	ProfileSettings,
-	'stripCampaignNames' | 'stripDeckNames' | 'stripDates' | 'hideCountedDecks'
+	'stripCampaignNames' | 'stripDeckNames' | 'dateDetail' | 'hideCountedDecks'
 >;
 
 /** The fields that hold a date, wherever they are in a payload. */
@@ -37,21 +37,40 @@ function mapDates<T>(value: T, place: (date: number) => number): T {
 	) as T;
 }
 
-/** Every date becomes its place among them all, 1 for the earliest, so whatever sorts by date still
- *  does. The years go, since they are dates. So do the decks' ids: ArkhamDB numbers its decks in the
- *  order they were made. */
-function stripDates(payload: ProfilePayload): ProfilePayload {
+/** The start of a date's month or year, as the player's clock reads it, at noon UTC: the same month
+ *  and year on any clock that opens the file. */
+function periodStart(ms: number, detail: 'month' | 'year'): number {
+	const d = new Date(ms);
+	return Date.UTC(d.getFullYear(), detail === 'month' ? d.getMonth() : 0, 1, 12);
+}
+
+/** Every date loses what `detail` leaves out, and whatever sorts by date still does. With `none`
+ *  each date becomes its place among them all, 1 for the earliest; with `month` or `year` it moves
+ *  to the start of its month or year, a millisecond later for each earlier date in it. The decks'
+ *  ids go too: ArkhamDB numbers its decks in the order they were made, and a deck on its site shows
+ *  its day. */
+function coarsenDates(payload: ProfilePayload, detail: Exclude<DateDetail, 'day'>): ProfilePayload {
 	const { settings, ...rest } = payload;
 	const dates = new Set<number>();
 	collectDates(rest, dates);
-	const places = new Map([...dates].sort((a, b) => a - b).map((date, i) => [date, i + 1]));
+	const places = new Map<number, number>();
+	const seen = new Map<number, number>();
+	for (const date of [...dates].sort((a, b) => a - b)) {
+		if (detail === 'none') places.set(date, places.size + 1);
+		else {
+			const start = periodStart(date, detail);
+			const n = seen.get(start) ?? 0;
+			seen.set(start, n + 1);
+			places.set(date, start + n);
+		}
+	}
 	const out = mapDates(rest, (date) => places.get(date)!);
 	const ids = new Map(out.deckHistory.map((d, i) => [d.id, `deck-${i + 1}`]));
 	return {
 		...out,
 		deckHistory: out.deckHistory.map((d) => ({ ...d, id: ids.get(d.id)! })),
 		insightDecks: out.insightDecks.map((d) => (d.id ? { ...d, id: ids.get(d.id) } : d)),
-		datesStripped: true,
+		dateDetail: detail,
 		settings
 	};
 }
@@ -100,6 +119,6 @@ export function stripPayload(payload: ProfilePayload, options: StripOptions): Pr
 	if (options.stripDeckNames)
 		out = { ...out, deckHistory: out.deckHistory.map((d) => ({ ...d, name: null })) };
 	if (options.hideCountedDecks) out = stripCountedDecks(out);
-	if (options.stripDates) out = stripDates(out);
+	if (options.dateDetail !== 'day') out = coarsenDates(out, options.dateDetail);
 	return out;
 }

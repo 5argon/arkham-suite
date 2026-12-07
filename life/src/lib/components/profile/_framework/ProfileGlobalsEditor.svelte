@@ -10,6 +10,7 @@
 		Checkbox,
 		GraphicButton,
 		InnerHeading,
+		RadioButtons,
 		SectionSeparator,
 		TextButton
 	} from '@5argon/arkham-life-ui';
@@ -37,11 +38,13 @@
 	} from '@5argon/arkham-kohaku';
 	import {
 		ALL_TIERS,
+		DATE_DETAILS,
 		TRACKABLE_CAMPAIGN_GROUPS,
 		COVERAGE_AWARDS,
 		type TrackedCampaignGroup,
 		type CoverageAward,
 		type CoverageIndicators,
+		type DateDetail,
 		type DifficultyTier,
 		type ProfileSettings
 	} from '$lib/campaign/profile/profile-settings';
@@ -140,7 +143,13 @@
 	let showCountedDecks = $state(untrack(() => !initialSettings.hideCountedDecks));
 	let stripCampaignNames = $state(untrack(() => initialSettings.stripCampaignNames));
 	let stripDeckNames = $state(untrack(() => initialSettings.stripDeckNames));
-	let stripDates = $state(untrack(() => initialSettings.stripDates));
+	let dateDetail = $state<DateDetail>(untrack(() => initialSettings.dateDetail));
+	const DATE_CHOICES: { value: DateDetail; label: string }[] = [
+		{ value: 'day', label: m.settings_dates_day() },
+		{ value: 'month', label: m.settings_dates_month() },
+		{ value: 'year', label: m.settings_dates_year() },
+		{ value: 'none', label: m.settings_dates_none() }
+	];
 	let stripPrivateToo = $state(untrack(() => initialSettings.stripPrivateToo));
 	let coverageAwards = $state<Set<CoverageAward>>(
 		untrack(() => new Set(initialSettings.coverageAwards))
@@ -164,10 +173,12 @@
 	const SHOWS_SHOTS = BOTH.flatMap((c) => BOTH.map((p) => shot(`shows-c${bit(c)}p${bit(p)}`)));
 	const COUNTED_SHOTS = BOTH.map((on) => shot(`counted-${onOff(on)}`));
 	const LOG_ONLY_SHOTS = BOTH.map((on) => shot(`logonly-${onOff(on)}`));
-	const namesShot = (where: 'cal' | 'deck', names: boolean, dates: boolean) =>
-		shot(`names-${where}-n${bit(names)}d${bit(dates)}`);
+	/** `d0` keeps the whole date and `d1` none of it, `dm` its month and `dy` its year. */
+	const DATE_SHOT: Record<DateDetail, string> = { day: '0', none: '1', month: 'm', year: 'y' };
+	const namesShot = (where: 'cal' | 'deck', names: boolean, dates: DateDetail) =>
+		shot(`names-${where}-n${bit(names)}d${DATE_SHOT[dates]}`);
 	const NAMES_SHOTS = (where: 'cal' | 'deck') =>
-		BOTH.flatMap((n) => BOTH.map((d) => namesShot(where, n, d)));
+		BOTH.flatMap((n) => DATE_DETAILS.map((d) => namesShot(where, n, d)));
 	/** No tier ticked counts every tier, as all four do. */
 	const tiersShot = (tiers: readonly DifficultyTier[]) =>
 		shot(`tiers-${(tiers.length ? tiers : ALL_TIERS).join('-')}`);
@@ -292,7 +303,7 @@
 			taboo,
 			stripCampaignNames,
 			stripDeckNames,
-			stripDates,
+			dateDetail,
 			stripPrivateToo,
 			coverageAwards: COVERAGE_AWARDS.filter((a) => coverageAwards.has(a)),
 			coverageIndicators: { ...indicators },
@@ -377,12 +388,12 @@
 			<SettingPreviews>
 				{#if !playerCardsOnly}
 					<SettingPreview
-						src={namesShot('cal', stripCampaignNames, stripDates)}
+						src={namesShot('cal', stripCampaignNames, dateDetail)}
 						variants={NAMES_SHOTS('cal')}
 					/>
 				{/if}
 				<SettingPreview
-					src={namesShot('deck', stripDeckNames, stripDates)}
+					src={namesShot('deck', stripDeckNames, dateDetail)}
 					variants={NAMES_SHOTS('deck')}
 				/>
 			</SettingPreviews>
@@ -401,13 +412,15 @@
 					bind:checked={stripDeckNames}
 					onChange={changed}
 				/>
-				<Checkbox
-					small
-					label={m.settings_strip_dates()}
-					bind:checked={stripDates}
-					onChange={changed}
-				/>
-				{#if stripCampaignNames || stripDeckNames || stripDates}
+				<div class="mt-1">
+					<RadioButtons
+						label={m.settings_dates_label()}
+						choices={DATE_CHOICES}
+						bind:selectedValue={dateDetail}
+						onChange={changed}
+					/>
+				</div>
+				{#if stripCampaignNames || stripDeckNames || dateDetail !== 'day'}
 					<Checkbox
 						small
 						label={m.settings_strip_private_too()}

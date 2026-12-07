@@ -91,8 +91,11 @@
 						/>
 						{#if dates.shown && career.firstPlayed != null}
 							<WidgetNote>
-								{career.firstPlayed === career.lastPlayed
-									? m.investigators_header_played_on({ date: dates.text(career.firstPlayed) })
+								<!-- One date when both read the same, as they can with only months or years kept. -->
+								{dates.text(career.firstPlayed) === dates.text(career.lastPlayed)
+									? (dates.detail === 'day'
+											? m.investigators_header_played_on
+											: m.investigators_header_played_in)({ date: dates.text(career.firstPlayed) })
 									: m.investigators_header_played_between({
 											first: dates.text(career.firstPlayed),
 											last: dates.text(career.lastPlayed)

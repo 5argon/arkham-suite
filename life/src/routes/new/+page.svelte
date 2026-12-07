@@ -8,11 +8,16 @@
 		MarginFull,
 		PageLead,
 		RadioButtons,
+		StepProgress,
 		TextParagraph
 	} from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { playerCardsOnly } from '$lib/features';
-	import { ALL_TIERS, type DifficultyTier } from '$lib/campaign/profile/profile-settings';
+	import {
+		ALL_TIERS,
+		type DateDetail,
+		type DifficultyTier
+	} from '$lib/campaign/profile/profile-settings';
 	import {
 		DEFAULT_NEW_DATABASE_ANSWERS,
 		chapterQuestions,
@@ -61,6 +66,12 @@
 		{ value: 'one', label: m.database_new_products_one() },
 		{ value: 'two', label: m.database_new_products_two() },
 		{ value: 'both', label: m.database_new_products_both() }
+	];
+	const DATES: { value: DateDetail; label: string }[] = [
+		{ value: 'day', label: m.settings_dates_day() },
+		{ value: 'month', label: m.settings_dates_month() },
+		{ value: 'year', label: m.settings_dates_year() },
+		{ value: 'none', label: m.settings_dates_none() }
 	];
 	const TRACK = [
 		{ value: true, label: m.database_new_track() },
@@ -167,19 +178,7 @@
 		<div class="flex flex-col gap-4">
 			<TextParagraph>{m.database_new_questions_intro()}</TextParagraph>
 
-			<!-- The steps so far, each one a way back to it. -->
-			<ol class="flex flex-wrap gap-2 text-sm">
-				{#each steps as s, i (s)}
-					<li>
-						<Button
-							label={m.database_new_step({ n: i + 1, title: STEP_TITLES[s]() })}
-							highlighted={s === step}
-							disabled={i > index || busy}
-							onClick={() => (step = s)}
-						/>
-					</li>
-				{/each}
-			</ol>
+			<StepProgress steps={steps.map((s) => STEP_TITLES[s]())} current={index} />
 
 			<div class="flex flex-col gap-4">
 				{#if step === 'shows'}
@@ -191,9 +190,10 @@
 					/>
 					<HelpParagraph>{m.database_new_shows_help()}</HelpParagraph>
 				{:else if step === 'privacy'}
+					<HelpParagraph>{m.database_new_privacy_question()}</HelpParagraph>
 					<div>
-						<p class="text-primary-900 dark:text-primary-100 mb-2 text-sm font-semibold">
-							{m.database_new_privacy_question()}
+						<p class="text-primary-900 dark:text-primary-100 mb-1 text-xs">
+							{m.database_new_privacy_keep()}
 						</p>
 						<div class="flex flex-col items-start gap-2">
 							{#if !playerCardsOnly}
@@ -206,9 +206,14 @@
 								label={m.database_new_privacy_deck_names()}
 								bind:checked={answers.deckNames}
 							/>
-							<Checkbox label={m.database_new_privacy_dates()} bind:checked={answers.dates} />
 						</div>
 					</div>
+					<RadioButtons
+						vertical
+						label={m.database_new_privacy_dates()}
+						choices={DATES}
+						bind:selectedValue={answers.dates}
+					/>
 					<HelpParagraph>{m.database_new_privacy_help()}</HelpParagraph>
 				{:else if step === 'products'}
 					<RadioButtons

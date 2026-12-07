@@ -332,16 +332,16 @@ describe('stripping names and dates', () => {
 			return buildSubjectPayload(doc, aCode);
 		};
 
-		const real = payloadWith({ stripDates: true });
-		expect(real.datesStripped).toBeUndefined();
+		const real = payloadWith({ dateDetail: 'none' });
+		expect(real.dateDetail).toBeUndefined();
 		expect(JSON.stringify(real)).toContain(String(late));
 
 		const places = (p: ProfilePayload) =>
 			p.campaigns.map((c) => [c.id, c.startDate, c.finishDate]).sort();
 		const file = makeCompiledProfileFile(real.subject, real, '').profile as ProfilePayload;
-		const screen = payloadWith({ stripDates: true, stripPrivateToo: true });
+		const screen = payloadWith({ dateDetail: 'none', stripPrivateToo: true });
 		for (const p of [file, screen]) {
-			expect(p.datesStripped).toBe(true);
+			expect(p.dateDetail).toBe('none');
 			expect(places(p)).toEqual(
 				[
 					[c1.id, null, 2],
@@ -357,6 +357,57 @@ describe('stripping names and dates', () => {
 			...file,
 			settings: screen.settings
 		});
+	});
+});
+
+describe('keeping only the month or the year of the dates', () => {
+	/** Three plays: two in March 2024, a day apart and listed out of order, and one in July 2025. */
+	const payloadWith = (settings: Partial<ProfileSettings>) => {
+		const { doc, c1, c2, aCode } = build();
+		const c3 = createCampaign(doc, { campaignCode: 'dwl', title: 'C3' });
+		addParticipant(doc, c3.id, doc.players[0]);
+		updateRecordGeneral(doc, c1.id, { finishDate: new Date(2024, 2, 15).getTime() });
+		updateRecordGeneral(doc, c2.id, { finishDate: new Date(2024, 2, 14).getTime() });
+		updateRecordGeneral(doc, c3.id, { finishDate: new Date(2025, 6, 9).getTime() });
+		doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, ...settings });
+		const p = buildSubjectPayload(doc, aCode);
+		const file = makeCompiledProfileFile(p.subject, p, '').profile as ProfilePayload;
+		const finish = (id: string) => file.campaigns.find((c) => c.id === id)!.finishDate!;
+		return { file, c1: finish(c1.id), c2: finish(c2.id), c3: finish(c3.id) };
+	};
+	/** A date as year and month (0-based), read in UTC as any clock reads them. */
+	const ym = (ms: number) => [new Date(ms).getUTCFullYear(), new Date(ms).getUTCMonth()];
+
+	it('moves each date to the start of its month, keeping the order', () => {
+		const { file, c1, c2, c3 } = payloadWith({ dateDetail: 'month' });
+		expect(file.dateDetail).toBe('month');
+		expect([ym(c2), ym(c1), ym(c3)]).toEqual([
+			[2024, 2],
+			[2024, 2],
+			[2025, 6]
+		]);
+		expect(c2).toBeLessThan(c1);
+		expect(c1 - c2).toBeLessThan(1000);
+		expect(new Date(c3).getUTCDate()).toBe(1);
+	});
+
+	it('moves each date to the start of its year, keeping the order', () => {
+		const { file, c1, c2, c3 } = payloadWith({ dateDetail: 'year' });
+		expect(file.dateDetail).toBe('year');
+		expect([ym(c2), ym(c1), ym(c3)]).toEqual([
+			[2024, 0],
+			[2024, 0],
+			[2025, 0]
+		]);
+		expect(c2).toBeLessThan(c1);
+		// The decks lose the numbers their site gave them, which would tell the day.
+		expect(file.deckHistory.every((d) => /^deck-\d+$/.test(d.id))).toBe(true);
+	});
+
+	it('keeps the whole date by default', () => {
+		const { file, c1 } = payloadWith({});
+		expect(file.dateDetail).toBeUndefined();
+		expect(c1).toBe(new Date(2024, 2, 15).getTime());
 	});
 });
 

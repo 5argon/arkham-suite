@@ -5,7 +5,12 @@
 import { Product } from '@5argon/arkham-kohaku';
 import { chapterOf } from '$lib/campaign/decks/product-groups';
 import { isReleased } from '$lib/campaign/utils/ownership';
-import type { DifficultyTier, ProfileSettings, TrackedCampaignGroup } from './profile-settings';
+import type {
+	DateDetail,
+	DifficultyTier,
+	ProfileSettings,
+	TrackedCampaignGroup
+} from './profile-settings';
 
 export type ProfileShows = 'cards' | 'campaigns' | 'both';
 export type OwnedChapters = 'one' | 'two' | 'both';
@@ -15,7 +20,8 @@ export interface NewDatabaseAnswers {
 	/** Shown in the compiled profile (not stripped). */
 	campaignNames: boolean;
 	deckNames: boolean;
-	dates: boolean;
+	/** How much of the play dates it keeps. */
+	dates: DateDetail;
 	owned: OwnedChapters;
 	trackChapterOne: boolean;
 	trackChapterTwo: boolean;
@@ -34,7 +40,7 @@ export const DEFAULT_NEW_DATABASE_ANSWERS: NewDatabaseAnswers = {
 	shows: 'both',
 	campaignNames: true,
 	deckNames: true,
-	dates: true,
+	dates: 'day',
 	owned: 'both',
 	trackChapterOne: true,
 	trackChapterTwo: true,
@@ -108,7 +114,7 @@ export function newDatabaseSettings(
 			: { hideCampaigns: a.shows === 'cards', hidePlayerCards: a.shows === 'campaigns' }),
 		stripCampaignNames: !a.campaignNames,
 		stripDeckNames: !a.deckNames,
-		stripDates: !a.dates,
+		dateDetail: a.dates,
 		ownedProducts: a.owned === 'both' ? null : chapterProducts(a.owned === 'one' ? 1 : 2),
 		trackedCampaignGroups: groups,
 		combineReturnTo: a.combineReturnTo,

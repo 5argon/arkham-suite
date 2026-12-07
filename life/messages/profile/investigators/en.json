@@ -77,6 +77,7 @@
 	"investigators_versions_parallel_back": "Parallel back",
 	"investigators_versions_choices_heading": "Deckbuilding choices",
 	"investigators_header_played_on": "Played on {date}",
+	"investigators_header_played_in": "Played in {date}",
 	"investigators_header_played_between": "First played {first} · last played {last}",
 	"investigators_header_unplayed": "Not played yet.",
 	"investigators_decks_hidden": [
