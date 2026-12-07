@@ -123,7 +123,7 @@ export function investigatorUsage(
 			decks: r.decks
 		};
 		const parallel = parallelApart ? parallelPrinting(r.card.code) : undefined;
-		const parallelDecks = career?.parallel ?? 0;
+		const parallelDecks = career?.parallelDecks ?? 0;
 		if (!parallel || (!parallelDecks && !isCardOwned(parallel.product, ownedProducts)))
 			return [own];
 		return [
@@ -135,7 +135,7 @@ export function investigatorUsage(
 				group: parallel.product,
 				chapter: chapterOf(parallel.product),
 				decks: parallelDecks,
-				sides: { front: career?.parallelFront ?? 0, back: career?.parallelBack ?? 0 }
+				sides: { front: career?.parallelFrontDecks ?? 0, back: career?.parallelBackDecks ?? 0 }
 			}
 		];
 	});

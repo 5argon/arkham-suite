@@ -44,7 +44,7 @@ is chosen on the page, not here. Selections stay drafts until Apply.
 		standalone: m.decks_page_source_standalone
 	};
 	/** Where in the Campaign Archive; a detached deck is chosen with the kind on the page. */
-	const archiveSources = $derived(options.sources.filter((src) => src !== 'free'));
+	const archiveSources = $derived(options.sources.filter((src) => src !== 'detached'));
 
 	const toCards = (codes: string[]) => codes.flatMap((code) => cardByCode(code) ?? []) as Card[];
 	const investigatorCards = $derived(toCards(options.investigators));

@@ -4,7 +4,7 @@
 	import { CardSquareCount } from '@5argon/arkham-life-ui';
 	import { investigatorName } from '$lib/campaign/decks/card-identity';
 	import { sharePercent } from '$lib/campaign/decks/card-views';
-	import { countedDecks, type DeckSource } from '$lib/campaign/decks/deck-views';
+	import { countedDecks, type CountSource } from '$lib/campaign/decks/deck-views';
 	import {
 		DecksModal,
 		DecksModalState,
@@ -26,7 +26,7 @@
 		/** The others there are to play: owned, played or played alongside. */
 		roster: Card[];
 		/** The page's investigator's decks. */
-		source: DeckSource;
+		source: CountSource;
 	} = $props();
 
 	/** How many of the decks each teammate played alongside. */

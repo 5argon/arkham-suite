@@ -64,7 +64,7 @@
 						cellLabel(c.value),
 						[
 							m.campaigns_plays({ count: plays }),
-							c.tally ? difficultyBreakdown(c.tally.byTier) : '',
+							c.tally ? difficultyBreakdown(c.tally.byDifficulty) : '',
 							c.mark?.label ?? ''
 						],
 						e

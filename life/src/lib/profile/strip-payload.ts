@@ -5,7 +5,7 @@ import type { ProfilePayload } from './profile-types';
 
 type StripOptions = Pick<
 	ProfileSettings,
-	'stripCampaignNames' | 'stripDeckNames' | 'dateDetail' | 'hideCountedDecks'
+	'stripCampaignNames' | 'stripDeckNames' | 'dateDetail' | 'showCountedDecks'
 >;
 
 /** The fields that hold a date, wherever they are in a payload. */
@@ -118,7 +118,7 @@ export function stripPayload(payload: ProfilePayload, options: StripOptions): Pr
 		};
 	if (options.stripDeckNames)
 		out = { ...out, deckHistory: out.deckHistory.map((d) => ({ ...d, name: null })) };
-	if (options.hideCountedDecks) out = stripCountedDecks(out);
+	if (!options.showCountedDecks) out = stripCountedDecks(out);
 	if (options.dateDetail !== 'day') out = coarsenDates(out, options.dateDetail);
 	return out;
 }

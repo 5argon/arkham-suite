@@ -5,15 +5,18 @@
 	import { cardByCode } from '$lib/card-data';
 	import * as m from '$lib/paraglide/messages.js';
 	import CardThumb from './CardThumb.svelte';
-	import RewardTiers from './RewardTiers.svelte';
+	import RewardDifficulties from './RewardDifficulties.svelte';
 	import SectionLabel from './SectionLabel.svelte';
 
 	let { code, tally }: { code: string; tally: Tally | null | undefined } = $props();
 
 	const unlocked = $derived((tally?.total ?? 0) > 0);
-	const tiers = $derived(
+	const difficulties = $derived(
 		tally
-			? orderedDifficulties(tally.byTier).map((tier) => ({ tier, plays: tally.byTier[tier] }))
+			? orderedDifficulties(tally.byDifficulty).map((difficulty) => ({
+					difficulty,
+					plays: tally.byDifficulty[difficulty]
+				}))
 			: []
 	);
 </script>
@@ -25,7 +28,7 @@
 		<div class="min-w-0">
 			<p class="text-sm font-medium text-black dark:text-white">{cardByCode(code)?.name ?? code}</p>
 			{#if unlocked}
-				<RewardTiers {tiers} align="left" />
+				<RewardDifficulties {difficulties} align="left" />
 			{:else}
 				<p class="text-primary-400 text-xs">{m.standalones_reward_locked()}</p>
 			{/if}

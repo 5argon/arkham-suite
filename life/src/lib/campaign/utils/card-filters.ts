@@ -19,7 +19,7 @@ import {
 	PLAYER_CLASSES,
 	cardPrintings
 } from '$lib/campaign/decks/card-identity';
-import { countedDecks, type CountedDecks, type DeckSource } from '$lib/campaign/decks/deck-views';
+import { countedDecks, type CountedDecks, type CountSource } from '$lib/campaign/decks/deck-views';
 import { hasTag, hasTagIn, hasTagWhere, lacksTag, lacksTagWhere } from './card-tags';
 import { allOf, anyOf, noneOf, oneOf, queried, type CardFilter } from './card-query';
 import { isCardOwned } from './ownership';
@@ -1411,7 +1411,7 @@ export function insightRows(
 	defs: InsightRowDef[],
 	decks: InsightDeck[],
 	total: number,
-	source: DeckSource
+	source: CountSource
 ): InsightRow[] {
 	return defs.map((d) => {
 		const met = qualifyingInvestigators(decks, d.pred);
@@ -1436,7 +1436,7 @@ export function insightRows(
 			investigators,
 			decks: () => {
 				const ids = meeting();
-				return countedDecks(source, count, (deck) => deck.totals.lists > 0 && !ids.has(deck.id));
+				return countedDecks(source, count, (deck) => deck.totals.withList > 0 && !ids.has(deck.id));
 			}
 		};
 	});
@@ -1634,7 +1634,7 @@ function qualifyingInvestigators(
 	for (const d of decks) {
 		if (!predicate(d)) continue;
 		count++;
-		const inv = canonInvestigator(d.inv);
+		const inv = canonInvestigator(d.investigator);
 		if (!seen.has(inv) && investigators.length < cap) {
 			seen.add(inv);
 			investigators.push(inv);

@@ -61,7 +61,7 @@
 					heading: m.campaign_notz_most_interrogated_heading(),
 					stats: (mm?.bestHaul ?? []).map((b) => ({
 						value: b.caught,
-						label: difficultyLabel(b.tier)
+						label: difficultyLabel(b.difficulty)
 					}))
 				},
 				[

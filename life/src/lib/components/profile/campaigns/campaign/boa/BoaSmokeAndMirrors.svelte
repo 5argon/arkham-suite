@@ -78,7 +78,7 @@
 					heading: m.campaign_boa_most_interrogated_heading(),
 					stats: (sm?.bestInterrogated ?? []).map((b) => ({
 						value: b.interrogated,
-						label: difficultyLabel(b.tier)
+						label: difficultyLabel(b.difficulty)
 					}))
 				},
 				[

@@ -17,7 +17,7 @@
 >
 	{#snippet children(data)}
 		<ProfileWidgets
-			rows={data.settings.panes.investigatorClassDetail}
+			rows={data.settings.pageLayouts.investigatorClassDetail}
 			payload={data}
 			classFilter={cardClass}
 		/>

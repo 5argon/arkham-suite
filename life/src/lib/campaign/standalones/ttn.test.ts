@@ -48,7 +48,7 @@ describe('buildTtn', () => {
 	it('unmasks a culprit by their resolution or the interlude', () => {
 		expect(b.culprits.lina.total).toBe(1);
 		expect(b.culprits.eugene.total).toBe(0);
-		expect(b.culprits.albrecht.byTier).toEqual({ hard: 1, expert: 1 });
+		expect(b.culprits.albrecht.byDifficulty).toEqual({ hard: 1, expert: 1 });
 	});
 
 	it('tallies each ending by its note or its resolution', () => {
@@ -59,6 +59,6 @@ describe('buildTtn', () => {
 			at_large: 1,
 			failed: 0
 		});
-		expect(b.endings.stopped_albrecht.byTier).toEqual({ expert: 1 });
+		expect(b.endings.stopped_albrecht.byDifficulty).toEqual({ expert: 1 });
 	});
 });

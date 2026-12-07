@@ -37,7 +37,7 @@
 		Product
 	} from '@5argon/arkham-kohaku';
 	import {
-		ALL_TIERS,
+		ALL_DIFFICULTIES,
 		DATE_DETAILS,
 		TRACKABLE_CAMPAIGN_GROUPS,
 		COVERAGE_AWARDS,
@@ -45,7 +45,7 @@
 		type CoverageAward,
 		type CoverageIndicators,
 		type DateDetail,
-		type DifficultyTier,
+		type Difficulty,
 		type ProfileSettings
 	} from '$lib/campaign/profile/profile-settings';
 	import { untrack } from 'svelte';
@@ -122,8 +122,8 @@
 		chapterTwo: m.framework_campaign_group_chapter_two()
 	};
 
-	let trackedTiers = $state<Set<DifficultyTier>>(
-		untrack(() => new Set(initialSettings.trackedTiers))
+	let trackedDifficulties = $state<Set<Difficulty>>(
+		untrack(() => new Set(initialSettings.trackedDifficulties))
 	);
 	let trackedCampaignGroups = $state<Set<TrackedCampaignGroup>>(
 		untrack(() => new Set(initialSettings.trackedCampaignGroups))
@@ -139,9 +139,9 @@
 		)
 	);
 	let logOnly = $state(untrack(() => initialSettings.logOnly));
-	let showCampaigns = $state(untrack(() => !initialSettings.hideCampaigns));
-	let showPlayerCards = $state(untrack(() => !initialSettings.hidePlayerCards));
-	let showCountedDecks = $state(untrack(() => !initialSettings.hideCountedDecks));
+	let showCampaigns = $state(untrack(() => initialSettings.showCampaigns));
+	let showPlayerCards = $state(untrack(() => initialSettings.showPlayerCards));
+	let showCountedDecks = $state(untrack(() => initialSettings.showCountedDecks));
 	let stripCampaignNames = $state(untrack(() => initialSettings.stripCampaignNames));
 	let stripDeckNames = $state(untrack(() => initialSettings.stripDeckNames));
 	let dateDetail = $state<DateDetail>(untrack(() => initialSettings.dateDetail));
@@ -151,16 +151,16 @@
 		{ value: 'year', label: m.settings_dates_year() },
 		{ value: 'none', label: m.settings_dates_none() }
 	];
-	let stripPrivateToo = $state(untrack(() => initialSettings.stripPrivateToo));
+	let stripInPrivate = $state(untrack(() => initialSettings.stripInPrivate));
 	let coverageAwards = $state<Set<CoverageAward>>(
 		untrack(() => new Set(initialSettings.coverageAwards))
 	);
 	let indicators = $state(untrack(() => ({ ...initialSettings.coverageIndicators })));
-	let splitLevels = $state(untrack(() => initialSettings.splitLevels));
-	let parallelApart = $state(untrack(() => initialSettings.parallelApart));
+	let splitLevels = $state(untrack(() => initialSettings.checkboxes.splitLevels));
+	let parallelApart = $state(untrack(() => initialSettings.checkboxes.parallelApart));
 	let chapterOneCardsOnly = $state(untrack(() => initialSettings.chapterOneCardsOnly));
 	let chapterTwoCardsOnly = $state(untrack(() => initialSettings.chapterTwoCardsOnly));
-	let taboo = $state(untrack(() => initialSettings.taboo));
+	let countLatestTaboo = $state(untrack(() => initialSettings.countLatestTaboo));
 	let combineReturnTo = $state(untrack(() => initialSettings.combineReturnTo));
 	let alwaysDefaultLayouts = $state(untrack(() => initialSettings.alwaysDefaultLayouts));
 
@@ -181,10 +181,10 @@
 	const NAMES_SHOTS = (where: 'cal' | 'deck') =>
 		BOTH.flatMap((n) => DATE_DETAILS.map((d) => namesShot(where, n, d)));
 	/** No tier ticked counts every tier, as all four do. */
-	const tiersShot = (tiers: readonly DifficultyTier[]) =>
-		shot(`tiers-${(tiers.length ? tiers : ALL_TIERS).join('-')}`);
+	const tiersShot = (tiers: readonly Difficulty[]) =>
+		shot(`tiers-${(tiers.length ? tiers : ALL_DIFFICULTIES).join('-')}`);
 	const TIER_SHOTS = Array.from({ length: 15 }, (_, i) =>
-		tiersShot(ALL_TIERS.filter((_, t) => (i + 1) & (1 << t)))
+		tiersShot(ALL_DIFFICULTIES.filter((_, t) => (i + 1) & (1 << t)))
 	);
 	/** The screenshots were taken with Return-to as a group of its own, following Chapter One here. */
 	const groupsShot = (groups: ReadonlySet<TrackedCampaignGroup>, combine: boolean) =>
@@ -236,11 +236,11 @@
 	/** The investigators whose pages the chapter screenshots are of. */
 	const pageOf = (code: string) => m.settings_preview_page({ name: cardByCode(code)?.name ?? '' });
 
-	function toggleTier(t: DifficultyTier) {
-		const next = new Set(trackedTiers);
+	function toggleTier(t: Difficulty) {
+		const next = new Set(trackedDifficulties);
 		if (next.has(t)) next.delete(t);
 		else next.add(t);
-		trackedTiers = next;
+		trackedDifficulties = next;
 		changed();
 	}
 	function toggleCampaignGroup(g: TrackedCampaignGroup) {
@@ -290,25 +290,24 @@
 		const next: ProfileSettings = {
 			...initialSettings,
 			ownedProducts: ownAll ? null : [...owned],
-			trackedTiers: ALL_TIERS.filter((t) => trackedTiers.has(t)),
+			trackedDifficulties: ALL_DIFFICULTIES.filter((t) => trackedDifficulties.has(t)),
 			trackedCampaignGroups: TRACKABLE_CAMPAIGN_GROUPS.filter((g) => trackedCampaignGroups.has(g)),
 			trackStandalones,
 			trackCampaignStandalones,
 			hideUntrackedDifficultyAchievements: hideExpert,
 			showTrauma,
 			logOnly,
-			hideCampaigns: !showCampaigns,
-			hidePlayerCards: !showPlayerCards,
-			hideCountedDecks: !showCountedDecks,
-			splitLevels,
-			parallelApart,
+			showCampaigns,
+			showPlayerCards,
+			showCountedDecks,
+			checkboxes: { splitLevels, parallelApart },
 			chapterOneCardsOnly,
 			chapterTwoCardsOnly,
-			taboo,
+			countLatestTaboo,
 			stripCampaignNames,
 			stripDeckNames,
 			dateDetail,
-			stripPrivateToo,
+			stripInPrivate,
 			coverageAwards: COVERAGE_AWARDS.filter((a) => coverageAwards.has(a)),
 			coverageIndicators: { ...indicators },
 			combineReturnTo,
@@ -428,7 +427,7 @@
 					<Checkbox
 						small
 						label={m.settings_strip_private_too()}
-						bind:checked={stripPrivateToo}
+						bind:checked={stripInPrivate}
 						onChange={changed}
 					/>
 				{/if}
@@ -453,16 +452,16 @@
 			<p class="text-primary-500 mb-2 text-sm">{m.settings_tiers_description()}</p>
 			<SettingPreviews>
 				<SettingPreview
-					src={tiersShot(ALL_TIERS.filter((t) => trackedTiers.has(t)))}
+					src={tiersShot(ALL_DIFFICULTIES.filter((t) => trackedDifficulties.has(t)))}
 					variants={TIER_SHOTS}
 				/>
 			</SettingPreviews>
 			<div class="flex flex-wrap gap-x-4 gap-y-2">
-				{#each ALL_TIERS as t (t)}
+				{#each ALL_DIFFICULTIES as t (t)}
 					<Checkbox
 						small
 						label={difficultyLabel(t)}
-						checked={trackedTiers.has(t)}
+						checked={trackedDifficulties.has(t)}
 						onChange={() => toggleTier(t)}
 					/>
 				{/each}
@@ -559,9 +558,14 @@
 			<SectionSeparator title={m.settings_taboo_title()} />
 			<p class="text-primary-500 mb-2 text-sm">{m.settings_taboo_description()}</p>
 			<SettingPreviews>
-				<SettingPreview src={shot(`taboo-bc-${onOff(taboo)}`)} variants={TABOO_SHOTS} />
+				<SettingPreview src={shot(`taboo-bc-${onOff(countLatestTaboo)}`)} variants={TABOO_SHOTS} />
 			</SettingPreviews>
-			<Checkbox small label={m.settings_taboo_toggle()} bind:checked={taboo} onChange={changed} />
+			<Checkbox
+				small
+				label={m.settings_taboo_toggle()}
+				bind:checked={countLatestTaboo}
+				onChange={changed}
+			/>
 		</section>
 
 		<section>

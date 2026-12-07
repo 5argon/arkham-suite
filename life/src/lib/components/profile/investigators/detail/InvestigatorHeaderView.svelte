@@ -11,7 +11,7 @@
 	import type { ArkhamInlineIcon, Card } from '@5argon/arkham-kohaku';
 	import { investigatorClass, investigatorName } from '$lib/campaign/decks/card-identity';
 	import { DOMINANT_SKILL, WEAK_SKILL } from '$lib/campaign/decks/investigator-views';
-	import { countedDecks, type DeckSource } from '$lib/campaign/decks/deck-views';
+	import { countedDecks, type CountSource } from '$lib/campaign/decks/deck-views';
 	import { profileDates } from '$lib/components/profile/_framework/profile-dates';
 	import type { InvestigatorCareer } from '$lib/profile/profile-types';
 	import {
@@ -33,7 +33,7 @@
 		card: Card | null;
 		career: InvestigatorCareer | null;
 		/** The investigator's decks, which the count of decks opens. */
-		source: DeckSource;
+		source: CountSource;
 	} = $props();
 
 	const modal = new DecksModalState();

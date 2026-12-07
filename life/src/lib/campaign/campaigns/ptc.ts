@@ -244,7 +244,7 @@ function tokenMixes(runs: { play: Play; run: DcRun }[]): TokenScenarioTally[] {
 		for (const { play, run } of runs) {
 			if (!run.outcome) continue;
 			const step = run.tokenRoute.find((s) => s.scenario === scenario);
-			if (step?.mix.length) bumpTally(ensureTally(played, step.mix.join(',')), play.tier);
+			if (step?.mix.length) bumpTally(ensureTally(played, step.mix.join(',')), play.difficulty);
 		}
 		const possible = possibleMixes(scenario).map((mix) => mix.join(','));
 		const keys = [...possible, ...Object.keys(played).filter((k) => !possible.includes(k))];
@@ -381,7 +381,7 @@ export interface CampaignPtc extends CampaignBlobBase {
 	/** Final Chasing-the-Stranger marks, ascending. */
 	stranger: { marks: number; plays: Tally }[];
 	/** Every story scenario's most Stranger defeats in one play (Extra, except Curtain Call). */
-	strangerHighscores: { scenario: string; max: number; byTier: Record<string, number> }[];
+	strangerHighscores: { scenario: string; max: number; byDifficulty: Record<string, number> }[];
 	/** Keyed by the guest (interview) card. */
 	vipsInterviewed: Record<string, Tally>;
 	vipsSlain: Record<string, Tally>;
@@ -475,11 +475,11 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays, log) =
 	let mostSlainDate = -Infinity;
 	for (const p of plays) {
 		for (const code of p.items('vips_interviewed'))
-			bumpTally(ensureTally(vipsInterviewed, code), p.tier);
+			bumpTally(ensureTally(vipsInterviewed, code), p.difficulty);
 		for (const code of p.items('vips_slain'))
-			bumpTally(ensureTally(vipsSlain, vipByEnemy.get(code) ?? code), p.tier);
+			bumpTally(ensureTally(vipsSlain, vipByEnemy.get(code) ?? code), p.difficulty);
 		const slain = pickedCards(p, 'the_last_king', 'slain_vips');
-		for (const code of slain) bumpTally(ensureTally(slainVips, code), p.tier);
+		for (const code of slain) bumpTally(ensureTally(slainVips, code), p.difficulty);
 		const when = p.rec.finishDate ?? -Infinity;
 		if (
 			slain.length > mostSlainInRun.count ||
@@ -527,11 +527,11 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays, log) =
 			plays: tally
 		})),
 		strangerHighscores: STORY_SCENARIOS.map((scenario) => {
-			const byTier = bestPerTier(plays, (p) => {
+			const byDifficulty = bestPerTier(plays, (p) => {
 				const n = strangerDefeats(p, scenario);
 				return n > 0 ? n : null;
 			});
-			return { scenario, max: Math.max(0, ...Object.values(byTier)), byTier };
+			return { scenario, max: Math.max(0, ...Object.values(byDifficulty)), byDifficulty };
 		}),
 		vipsInterviewed,
 		vipsSlain,

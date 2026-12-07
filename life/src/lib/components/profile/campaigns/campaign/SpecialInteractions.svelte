@@ -5,7 +5,7 @@
 	import { getCampaignLog, type SpecialInteractionMatch } from '@5argon/arkham-campaign-data';
 	import { resolveCards } from '$lib/campaign/utils/card-filters';
 	import { capitalizeFirst } from '$lib/campaign/utils/entry-text';
-	import { countedDecks, type DeckSource } from '$lib/campaign/decks/deck-views';
+	import { countedDecks, type CountSource } from '$lib/campaign/decks/deck-views';
 	import type {
 		CampaignSpecialInteractions,
 		SpecialInteractionPlay
@@ -26,7 +26,7 @@
 	}: {
 		special: CampaignSpecialInteractions | null;
 		/** The decks a triggered moment opens, of the plays that triggered it. */
-		source: DeckSource;
+		source: CountSource;
 	} = $props();
 
 	const modal = new DecksModalState();

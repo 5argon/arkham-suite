@@ -25,7 +25,7 @@ describe('aggregateOfficialTiered', () => {
 		expect(earned.length).toBeGreaterThan(0); // at least dont_trust_her (infer log lita_finds_others)
 		for (const a of earned) {
 			expect(a.earnCount).toBe(2);
-			expect(a.earnedTiers).toEqual(['standard', 'hard']); // easiest first, deduped
+			expect(a.earnedDifficulties).toEqual(['standard', 'hard']); // easiest first, deduped
 		}
 	});
 
@@ -45,6 +45,6 @@ describe('aggregateOfficialTiered', () => {
 		const a = map.get('notz')!.find((x) => x.def.id === id)!;
 		expect(a.earned).toBe(true);
 		expect(a.earnCount).toBe(1);
-		expect(a.earnedTiers).toEqual(['expert']);
+		expect(a.earnedDifficulties).toEqual(['expert']);
 	});
 });

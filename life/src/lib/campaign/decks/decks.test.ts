@@ -241,7 +241,7 @@ function deck(
 		id,
 		owner: null,
 		campaignId: `c-${id}`,
-		standalone: false,
+		source: 'campaign',
 		investigator: investigator(inv),
 		versions: parseDeckVersions({
 			versions: versions.map((v, i) => ({
@@ -269,7 +269,12 @@ describe('deck career', () => {
 		expect(cardStats[canonCardCode('01018')]).toEqual({ decks: 1, bought: 0 });
 		expect(cardStats[canonCardCode('01028')]).toEqual({ decks: 1, bought: 1 });
 		expect(cardStats[canonCardCode('01020')]).toEqual({ decks: 1, bought: 0 });
-		expect(decks[0]).toMatchObject({ investigator: '01001', cls: 'guardian', upgrades: 1, xp: 4 });
+		expect(decks[0]).toMatchObject({
+			investigator: '01001',
+			class: 'guardian',
+			upgrades: 1,
+			xp: 4
+		});
 		expect(decks[0].totals.size).toBe(5);
 	});
 
@@ -514,7 +519,7 @@ describe('the deck scan beyond one deck', () => {
 			...deck('a', '06003', []),
 			investigator: { ...investigator('06003'), factionSelected: 'seeker', deckSizeSelected: 30 }
 		});
-		expect(acc.result().decks[0].options).toEqual({ faction: 'seeker', deckSize: 30 });
+		expect(acc.result().decks[0].options).toEqual({ class: 'seeker', deckSize: 30 });
 	});
 });
 
@@ -523,8 +528,9 @@ describe('deck history', () => {
 		id,
 		owner: `u-${id}`,
 		campaignId: `c-${id}`,
+		source: 'campaign',
 		investigator: inv,
-		cls,
+		class: cls,
 		name: id,
 		upgrades: 0,
 		xp,
@@ -569,9 +575,9 @@ describe('deck history', () => {
 			'c-c': Date.UTC(2023, 6, 1)
 		},
 		playOutcomes: {
-			'c-a': { state: 'cleared', tier: 'standard', family: 'notz' },
-			'c-b': { state: 'attempted', tier: 'hard', family: 'notz' },
-			'c-c': { state: null, tier: 'standard', family: 'notz' }
+			'c-a': { outcome: 'cleared', difficulty: 'standard', family: 'notz' },
+			'c-b': { outcome: 'attempted', difficulty: 'hard', family: 'notz' },
+			'c-c': { outcome: null, difficulty: 'standard', family: 'notz' }
 		},
 		showTrauma: true,
 		memberCodes: ['u-x', 'u-a']
@@ -592,16 +598,16 @@ describe('deck history', () => {
 		// Whose deck it is, is told by the group's member, never by player code.
 		expect(a.member).toBe(1);
 		for (const d of history.deckHistory) expect(d).not.toHaveProperty('owner');
-		// No recorded ending: no outcome and no tier.
+		// No recorded ending: no outcome and no difficulty.
 		expect(history.deckHistory.find((d) => d.id === 'c')).toMatchObject({
 			outcome: null,
-			tier: null
+			difficulty: null
 		});
 	});
 
 	it('sums an investigator across its decks', () => {
 		const roland = history.investigatorCareers[0];
-		expect(roland).toMatchObject({ code: '01001', decks: 2, xp: 15, cls: 'guardian' });
+		expect(roland).toMatchObject({ code: '01001', decks: 2, xp: 15, class: 'guardian' });
 		expect(roland.cards).toEqual([{ code: '02302', decks: 2 }]);
 		expect(new Date(roland.firstPlayed!).getUTCFullYear()).toBe(2022);
 	});
@@ -610,7 +616,7 @@ describe('deck history', () => {
 		const c = history.deckCareer;
 		expect(c).toMatchObject({ decks: 3, xp: 15 });
 		expect(history.investigatorCareers).toHaveLength(2);
-		expect(c.classes.map((k) => [k.cls, k.decks])).toEqual([
+		expect(c.classes.map((k) => [k.class, k.decks])).toEqual([
 			['guardian', 2],
 			['seeker', 1]
 		]);
@@ -741,11 +747,11 @@ describe('deckbuilding choices', () => {
 
 		const [charlie] = choiceSets('09018', false);
 		const counts = choiceCounts(charlie, [
-			{ options: { factions: ['survivor', 'guardian'] }, decks: 2 }
+			{ options: { classes: ['survivor', 'guardian'] }, decks: 2 }
 		]);
 		expect(counts).toHaveLength(10);
 		expect(counts.filter((c) => c.decks)).toEqual([
-			{ options: { factions: ['guardian', 'survivor'] }, decks: 2 }
+			{ options: { classes: ['guardian', 'survivor'] }, decks: 2 }
 		]);
 	});
 
@@ -781,15 +787,19 @@ describe('investigator usage', () => {
 	) =>
 		({
 			code,
-			cls,
+			class: cls,
 			decks,
-			parallel: 0,
-			parallelFront: 0,
-			parallelBack: 0,
+			parallelDecks: 0,
+			parallelFrontDecks: 0,
+			parallelBackDecks: 0,
 			...more
 		}) as InvestigatorCareer;
 	// Roland: 5 decks, 3 with a parallel side (front only, back only, both).
-	const roland = career('01001', 'guardian', 5, { parallel: 3, parallelFront: 2, parallelBack: 2 });
+	const roland = career('01001', 'guardian', 5, {
+		parallelDecks: 3,
+		parallelFrontDecks: 2,
+		parallelBackDecks: 2
+	});
 
 	it('counts promo, novella and reprint printings as the investigator', () => {
 		const codes = investigatorUsage(null, null, [], false).map((e) => e.code);
@@ -970,7 +980,8 @@ describe('player card usage', () => {
 
 describe('owned products never leave a blank to fill', () => {
 	const owned = [Product.RevisedCoreSet];
-	const career = (code: string, cls: string) => ({ code, cls, decks: 1 }) as InvestigatorCareer;
+	const career = (code: string, cls: string) =>
+		({ code, class: cls, decks: 1 }) as InvestigatorCareer;
 	const names = (entries: { card: { name: string } }[]) => entries.map((e) => e.card.name);
 
 	it('the roster holds the owned investigators, plus any played from elsewhere', () => {
@@ -1127,8 +1138,8 @@ describe('card views', () => {
 
 describe('insight rows', () => {
 	const decks: InsightDeck[] = [
-		{ inv: '01001', slots: { '01586': 1 }, cantripMax: 0 },
-		{ inv: '01002', slots: { '01587': 2 }, cantripMax: 0 }
+		{ investigator: '01001', slots: { '01586': 1 }, cantripMax: 0 },
+		{ investigator: '01002', slots: { '01587': 2 }, cantripMax: 0 }
 	];
 	const hasKnife = { label: () => 'Knife', pred: (d: InsightDeck) => !!d.slots['01586'] };
 
@@ -1143,8 +1154,8 @@ describe('insight rows', () => {
 	});
 
 	it('opens the decks it counts, those the profile does not name as a number', () => {
-		const deck = (id: string, lists = 1, campaign: object | null = {}) =>
-			({ id, campaign, totals: { ...emptyDeckTotals(), lists } }) as DeckHistoryEntry;
+		const deck = (id: string, withList = 1, campaign: object | null = {}) =>
+			({ id, campaign, totals: { ...emptyDeckTotals(), withList } }) as DeckHistoryEntry;
 		// 'c' ran no tracked card, 'd' has no list, 'h' is of a campaign that isn't listed.
 		const history = [deck('a'), deck('b'), deck('c'), deck('d', 0), deck('h', 1, null)];
 		const scanned = namedInsightDecks(
@@ -1173,16 +1184,16 @@ describe('deck views', () => {
 			id,
 			xp,
 			upgrades: 0,
-			campaign: { title: id, code: 'notz', difficulty: 'standard', playerCount: 1 },
-			totals: { ...emptyDeckTotals(), lists: size ? 1 : 0, size }
+			campaign: { title: id, campaignCode: 'notz', difficulty: 'standard', playerCount: 1 },
+			totals: { ...emptyDeckTotals(), withList: size ? 1 : 0, size }
 		}) as DeckHistoryEntry;
 
 	it('averages the commit icons over the lists', () => {
 		const totals = {
 			...emptyDeckTotals(),
-			lists: 2,
+			withList: 2,
 			size: 60,
-			icons: [10, 20, 30, 40, 5] as [number, number, number, number, number]
+			commitIcons: [10, 20, 30, 40, 5] as [number, number, number, number, number]
 		};
 		expect(commitIcons(totals)[3]).toEqual({ icon: 'agility', count: 20 });
 		expect(perList(5, emptyDeckTotals())).toBeNull();
@@ -1200,7 +1211,7 @@ describe('deck views', () => {
 
 	it('lists the decks of listed campaigns and counts the rest', () => {
 		const hidden = { ...listed('h', 30), campaign: null };
-		const standalone = { ...listed('s', 30), campaign: null, standalone: true as const };
+		const standalone = { ...listed('s', 30), campaign: null, source: 'standalone' as const };
 		expect(deckListing([listed('a', 30), hidden, standalone])).toMatchObject({
 			hidden: 1,
 			standalone: 1,

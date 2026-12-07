@@ -26,7 +26,7 @@
 		icon?: Snippet;
 	} = $props();
 
-	const breakdown = $derived(difficultyBreakdown(tally.byTier));
+	const breakdown = $derived(difficultyBreakdown(tally.byDifficulty));
 	const tip = new HoverTipState();
 </script>
 

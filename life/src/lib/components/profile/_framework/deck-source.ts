@@ -13,7 +13,7 @@ import {
 	countedDecks,
 	decksOf,
 	type CountedDecks,
-	type DeckSource
+	type CountSource
 } from '$lib/campaign/decks/deck-views';
 import { shows } from '$lib/campaign/profile/profile-settings';
 import { isCardOwned } from '$lib/campaign/utils/ownership';
@@ -36,7 +36,7 @@ import type { RenderContext } from './widget-renderer';
 export const campaignsShown = (c: RenderContext): boolean => shows('campaigns', c.payload.settings);
 
 /** Where a count finds its decks; an investigator's page counts theirs. */
-export const deckSource = (c: RenderContext): DeckSource => ({
+export const deckSource = (c: RenderContext): CountSource => ({
 	decks: c.investigator ? decksOf(c.payload, c.investigator) : c.payload.deckHistory,
 	campaigns: campaignsShown(c)
 });

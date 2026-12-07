@@ -7,7 +7,11 @@
 		type EligibilityTarget,
 		type InsightRow
 	} from '$lib/campaign/utils/card-filters';
-	import { countedDecks, type CountedDecks, type DeckSource } from '$lib/campaign/decks/deck-views';
+	import {
+		countedDecks,
+		type CountedDecks,
+		type CountSource
+	} from '$lib/campaign/decks/deck-views';
 	import type { CardStat, DeckCheck, EligibilityInsight } from '$lib/profile/profile-types';
 	import * as m from '$lib/paraglide/messages.js';
 	import { WidgetNote } from '$lib/components/profile/_primitives';
@@ -28,7 +32,7 @@
 		cardStats: Record<CardCode, CardStat>;
 		eligibilityInsights: Record<string, EligibilityInsight>;
 		/** Where the rows find their decks. */
-		source: DeckSource;
+		source: CountSource;
 		/** The decks behind a card's count. */
 		decksRunning: (code: CardCode) => CountedDecks;
 	} = $props();

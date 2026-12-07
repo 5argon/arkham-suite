@@ -11,7 +11,7 @@ import {
 	recordsByFamily,
 	type FamilyRecords
 } from '../records/campaign-family';
-import { tierOf } from '../records/play';
+import { difficultyOf } from '../records/play';
 import { buildScenarioXp, scenarioDisplayName, type ScenarioXpStat } from './scenario-xp';
 import { buildResolutionCoverage } from '../outcomes/resolution-coverage';
 import { bumpTally, emptyTally, type Tally } from '../utils/tally';
@@ -24,7 +24,7 @@ export interface ScenarioStat {
 	/** Extra: highest reward (VP or XP, see `isVictoryDisplay`) and the lifetime sum. */
 	best: number;
 	total: number;
-	bestByTier: Record<string, number>;
+	bestByDifficulty: Record<string, number>;
 	/** Plays that recorded the scenario's reward, a resolution or a TSK tier. */
 	plays: Tally;
 	/** Every first-choice resolution id in book order. */
@@ -64,7 +64,7 @@ function playsByFamilyScenario(
 			for (const scenario of touched) {
 				let p = fam.get(scenario);
 				if (!p) fam.set(scenario, (p = emptyTally()));
-				bumpTally(p, tierOf(rec));
+				bumpTally(p, difficultyOf(rec));
 			}
 		}
 		out.set(family, fam);
@@ -106,7 +106,7 @@ export function buildScenarioStats(
 				name: s.name,
 				best: s.best,
 				total: s.total,
-				bestByTier: s.bestByTier,
+				bestByDifficulty: s.bestByDifficulty,
 				plays: p ?? emptyTally(),
 				resolutions: sc?.all ?? [],
 				visited: sc?.visited ?? [],
@@ -139,7 +139,7 @@ export function buildScenarioStats(
 					name: scenarioDisplayName(scenario, names, orderIndex),
 					best: 0,
 					total: 0,
-					bestByTier: {}
+					bestByDifficulty: {}
 				})
 			);
 			name = cov?.name ?? log?.db.name ?? family;

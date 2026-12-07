@@ -1,18 +1,18 @@
 /** Accumulators shared by the per-campaign builders and the stats layer. */
 
-/** A count with its per-difficulty breakdown, e.g. `{ total: 5, byTier: { standard: 4, hard: 1 } }`. */
+/** A count with its per-difficulty breakdown, e.g. `{ total: 5, byDifficulty: { standard: 4, hard: 1 } }`. */
 export interface Tally {
 	total: number;
-	byTier: Record<string, number>;
+	byDifficulty: Record<string, number>;
 }
 
 export function emptyTally(): Tally {
-	return { total: 0, byTier: {} };
+	return { total: 0, byDifficulty: {} };
 }
 
 export function bumpTally(t: Tally, tier: string, by = 1): void {
 	t.total += by;
-	t.byTier[tier] = (t.byTier[tier] ?? 0) + by;
+	t.byDifficulty[tier] = (t.byDifficulty[tier] ?? 0) + by;
 }
 
 /** The tally at `key`, created empty when missing. */
@@ -21,8 +21,9 @@ export function ensureTally(map: Record<string, Tally>, key: string): Tally {
 }
 
 export function mergeTally(a: Tally, b: Tally): Tally {
-	const out: Tally = { total: a.total + b.total, byTier: { ...a.byTier } };
-	for (const [tier, n] of Object.entries(b.byTier)) out.byTier[tier] = (out.byTier[tier] ?? 0) + n;
+	const out: Tally = { total: a.total + b.total, byDifficulty: { ...a.byDifficulty } };
+	for (const [tier, n] of Object.entries(b.byDifficulty))
+		out.byDifficulty[tier] = (out.byDifficulty[tier] ?? 0) + n;
 	return out;
 }
 

@@ -8,7 +8,7 @@
 	import type { Card } from '@5argon/arkham-kohaku';
 	import { choiceCounts, tookOption, type ChoiceSet } from '$lib/campaign/decks/deck-choices';
 	import { hasParallelBack, hasParallelFront } from '$lib/campaign/decks/card-identity';
-	import { countedDecks, deckOptionsLabel, type DeckSource } from '$lib/campaign/decks/deck-views';
+	import { countedDecks, deckOptionsLabel, type CountSource } from '$lib/campaign/decks/deck-views';
 	import type { DeckHistoryEntry, InvestigatorCareer } from '$lib/profile/profile-types';
 	import {
 		BIG_NUMBER,
@@ -39,7 +39,7 @@
 		/** The investigator's name, over the decks a count opens. */
 		name: string;
 		/** Their decks, which a count opens. */
-		source: DeckSource;
+		source: CountSource;
 	} = $props();
 
 	interface Side {
@@ -62,13 +62,13 @@
 		return [
 			{
 				label: m.investigators_versions_parallel_front(),
-				decks: career?.parallelFront ?? 0,
+				decks: career?.parallelFrontDecks ?? 0,
 				src: getCardImagePath(parallel.code, 'full'),
 				took: (d) => hasParallelFront(d.parallel)
 			},
 			{
 				label: m.investigators_versions_parallel_back(),
-				decks: career?.parallelBack ?? 0,
+				decks: career?.parallelBackDecks ?? 0,
 				src: getCardBackImagePath(parallel, 'full'),
 				took: (d) => hasParallelBack(d.parallel)
 			}

@@ -8,7 +8,7 @@
 	import { slugForFamily } from '$lib/campaign/profile/profile-slugs';
 	import { playTitle } from '$lib/database/record-names';
 	import { familyOf } from '$lib/campaign/records/campaign-family';
-	import type { DifficultyTier } from '$lib/campaign/profile/profile-settings';
+	import type { Difficulty } from '$lib/campaign/profile/profile-settings';
 	import DifficultyCoin from './DifficultyCoin.svelte';
 	import FinishDate from './FinishDate.svelte';
 	import type { HoverTipState } from './hover-tip.svelte';
@@ -22,7 +22,7 @@
 		tip
 	}: {
 		investigator?: CardCode | null;
-		campaign?: { code: string; title: string | null; difficulty: string } | null;
+		campaign?: { campaignCode: string; title: string | null; difficulty: string } | null;
 		date: number | null;
 		/** Whose deck it was: an index into the profile subject's `members`. */
 		member?: number;
@@ -40,8 +40,8 @@
 	}
 
 	const inv = $derived(investigator ? cardByCode(investigator) : undefined);
-	const title = $derived(campaign ? playTitle(campaign.title, campaign.code) : '');
-	const product = $derived(campaign ? campaignProduct(campaign.code) : null);
+	const title = $derived(campaign ? playTitle(campaign.title, campaign.campaignCode) : '');
+	const product = $derived(campaign ? campaignProduct(campaign.campaignCode) : null);
 </script>
 
 <div class="flex w-max items-center gap-2">
@@ -59,7 +59,7 @@
 		</span>
 	{/if}
 	{#if campaign}
-		<DifficultyCoin tier={campaign.difficulty as DifficultyTier} size="size-6" {tip} />
+		<DifficultyCoin difficulty={campaign.difficulty as Difficulty} size="size-6" {tip} />
 	{/if}
 	{#if date != null}<FinishDate ms={date} />{/if}
 </div>

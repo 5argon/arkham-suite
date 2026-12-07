@@ -56,14 +56,14 @@ describe('buildBoa', () => {
 		expect(b.plays).toBe(3);
 		expect(b.suspects.margaret.harbinger.total).toBe(1);
 		expect(b.suspects.margaret.unmaskedInFinale.total).toBe(1);
-		expect(b.suspects.david.harbinger.byTier).toEqual({ hard: 1 });
+		expect(b.suspects.david.harbinger.byDifficulty).toEqual({ hard: 1 });
 		expect(b.suspects.david.unmaskedInFinale.total).toBe(0); // killed in Smoke and Mirrors
 		expect(b.suspects.cornelia.interrogated.total).toBe(2);
 		expect(b.suspects.david.interrogated.total).toBe(0);
 		expect(b.smokeAndMirrors.totalInterrogated).toBe(8);
 		expect(b.smokeAndMirrors.bestInterrogated).toEqual([
-			{ tier: 'standard', interrogated: 3 },
-			{ tier: 'hard', interrogated: 5 }
+			{ difficulty: 'standard', interrogated: 3 },
+			{ difficulty: 'hard', interrogated: 5 }
 		]);
 	});
 
@@ -82,8 +82,8 @@ describe('buildBoa', () => {
 			flooded: 1,
 			reborn: 0
 		});
-		expect(b.queenOfAsh.headStart.byTier).toEqual({ hard: 1 });
-		expect(b.queenOfAsh.extraDoom.byTier).toEqual({ standard: 1 });
+		expect(b.queenOfAsh.headStart.byDifficulty).toEqual({ hard: 1 });
+		expect(b.queenOfAsh.extraDoom.byDifficulty).toEqual({ standard: 1 });
 		expect(b.queenOfAsh.ambushed.total).toBe(0);
 		expect(b.spreadingFlames.burned.total).toBe(2);
 		expect(b.spreadingFlames.pursuerGotAway.total).toBe(2); // B and C burned without R1

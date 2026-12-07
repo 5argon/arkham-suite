@@ -36,7 +36,7 @@ export interface VersionStat {
 	tallies: Record<string, Tally>;
 	/** Highest reward recorded; null when none was. */
 	best: number | null;
-	bestByTier: Record<string, number>;
+	bestByDifficulty: Record<string, number>;
 }
 
 /** A `VersionBreakdown` row. */
@@ -57,7 +57,7 @@ export interface VersionRow {
 	tallies?: Record<string, Tally> | null;
 	verdicts?: Record<string, ResolutionVerdict> | null;
 	vpBest?: number | null;
-	vpByTier?: Record<string, number>;
+	vpByDifficulty?: Record<string, number>;
 }
 
 export interface ScenarioVersions {
@@ -96,7 +96,7 @@ export function toVersionRow(
 		tallies: vs.tallies,
 		verdicts: opts.verdicts ?? null,
 		vpBest: vs.best,
-		vpByTier: vs.bestByTier
+		vpByDifficulty: vs.bestByDifficulty
 	};
 }
 
@@ -237,7 +237,7 @@ export function buildVersionStats(
 		failed: null,
 		tallies: {},
 		best: null,
-		bestByTier: {}
+		bestByDifficulty: {}
 	});
 	const byValue = new Map<string, VersionStat>(order.map((value) => [value, blank(value)]));
 	for (const rec of records) {
@@ -247,7 +247,7 @@ export function buildVersionStats(
 		if (!s && axis.open) byValue.set(v, (s = blank(v)));
 		if (!s) continue;
 		const play = readPlay(rec);
-		const tier = play.tier;
+		const tier = play.difficulty;
 		bumpTally(s.plays, tier);
 		const resolution = play.resolution(scenarioId);
 		if (resolution) {
@@ -259,7 +259,7 @@ export function buildVersionStats(
 		const xp = play.xp(scenarioId);
 		if (typeof xp === 'number') {
 			s.best = s.best === null ? xp : Math.max(s.best, xp);
-			s.bestByTier[tier] = Math.max(s.bestByTier[tier] ?? xp, xp);
+			s.bestByDifficulty[tier] = Math.max(s.bestByDifficulty[tier] ?? xp, xp);
 		}
 	}
 	const extra = [...byValue.keys()]

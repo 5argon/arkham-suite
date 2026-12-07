@@ -16,8 +16,8 @@ function stored(): ProfileSettings {
 		...resolveProfileSettings(structuredClone(DEFAULT_PROFILE_SETTINGS)),
 		logOnly: true,
 		campaignLogOnly: { tsk: true },
-		hidePlayerCards: true,
-		panes: { ...freshDefaultPanes(), home: [full('playerCardUsage')] }
+		showPlayerCards: false,
+		pageLayouts: { ...freshDefaultPanes(), home: [full('playerCardUsage')] }
 	};
 }
 
@@ -32,15 +32,15 @@ describe('shownSettings', () => {
 
 	it('hides campaigns and their log-only modes in a player-cards-only build', () => {
 		const shown = shownSettings(stored(), { playerCardsOnly: true, widgetEditing: true });
-		expect(shown.hideCampaigns).toBe(true);
-		expect(shown.hidePlayerCards).toBe(false);
+		expect(shown.showCampaigns).toBe(false);
+		expect(shown.showPlayerCards).toBe(true);
 		expect(shown.logOnly).toBe(false);
 		expect(shown.campaignLogOnly).toEqual({});
 	});
 
 	it('holds every page to its default layout without widget editing', () => {
 		const shown = shownSettings(stored(), { playerCardsOnly: false, widgetEditing: false });
-		expect(shown.panes.home).toEqual(freshDefaultPanes().home);
+		expect(shown.pageLayouts.home).toEqual(freshDefaultPanes().home);
 		expect(shown.campaignLogOnly).toEqual({});
 		expect(shown.logOnly).toBe(true);
 	});
@@ -69,7 +69,7 @@ describe('profile sections in a player-cards-only build', () => {
 	});
 
 	it('shows a full build the sections its settings allow', () => {
-		const settings = { ...stored(), hidePlayerCards: false };
+		const settings = { ...stored(), showPlayerCards: true };
 		const [group] = homeNav(payload(settings), '/p/private/X', false);
 		expect(group.links.map((l) => l.href)).toEqual([
 			'/p/private/X/cards',

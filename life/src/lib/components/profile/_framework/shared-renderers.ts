@@ -66,7 +66,7 @@ import type { ClearGridRow } from '$lib/campaign/outcomes/clear-status';
 import { playedFamiliesFrom } from '$lib/campaign/profile/profile-slugs';
 import { campaignGroupOf } from '$lib/campaign/utils/campaign-group';
 import { campaignCodeForFamily } from '$lib/components/campaign/campaign-identity';
-import type { DifficultyTier } from '$lib/campaign/profile/profile-settings';
+import type { Difficulty } from '$lib/campaign/profile/profile-settings';
 import type { ProfilePayload } from '$lib/profile/profile-types';
 import * as m from '$lib/paraglide/messages.js';
 import {
@@ -209,24 +209,26 @@ function clearGrid(
 		CampaignClearGrid,
 		(c) => ({
 			grid: c.slice(rows(c.payload)).filter(inChapterRow),
-			trackedTiers: c.payload.settings.trackedTiers,
+			trackedDifficulties: c.payload.settings.trackedDifficulties,
 			endings: c.slice(c.payload.endings),
 			playedFamilies: playedFamiliesFrom(c.payload.winLossRecord)
 		}),
 		(c) => {
-			const tiers: DifficultyTier[] = trackedTierList(c.payload.settings.trackedTiers);
+			const tiers: Difficulty[] = trackedTierList(c.payload.settings.trackedDifficulties);
 			const owned = c
 				.slice(rows(c.payload))
 				.filter(inChapterRow)
 				.filter((r) => r.owned);
-			const cleared = owned.filter((r) => tiers.some((t) => r.byTier[t] === 'cleared')).length;
+			const cleared = owned.filter((r) =>
+				tiers.some((t) => r.byDifficulty[t] === 'cleared')
+			).length;
 			return title({ cleared, total: owned.length });
 		}
 	);
 }
 
 /** The decklists every share of the page is out of. */
-const lists = (c: RenderContext): number => c.payload.deckCareer.totals.lists;
+const lists = (c: RenderContext): number => c.payload.deckCareer.totals.withList;
 
 export const utilization = (c: RenderContext, predicate: (card: Card) => boolean) => ({
 	...utilizationItems(predicate, cardStatsOf(c), trackedProducts(c), c.classFilter),
@@ -512,7 +514,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		record: c.pick(c.payload.winLossRecord),
 		clear: c.pick(c.payload.clearGrid),
 		endings: c.pick(c.payload.endings),
-		trackedTiers: c.payload.settings.trackedTiers,
+		trackedDifficulties: c.payload.settings.trackedDifficulties,
 		logOnly: c.ctx.logOnly
 	})),
 	resolutionCoverage: widget(ResolutionCoverage, (c) => ({ scenarios: c.ctx.scenarios })),
@@ -529,7 +531,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 			winLoss: c.slice(c.payload.winLossRecord),
 			endings: c.slice(c.payload.endings),
 			campaigns: c.payload.campaigns,
-			trackedTiers: c.payload.settings.trackedTiers,
+			trackedDifficulties: c.payload.settings.trackedDifficulties,
 			playedFamilies: playedFamiliesFrom(c.payload.winLossRecord),
 			logOnly: c.ctx.logOnly
 		}),
@@ -562,8 +564,8 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		(c) => ({ records: c.slice(c.payload.winLossRecord), showFamilyName: !c.family }),
 		(c) =>
 			m.framework_title_win_loss({
-				wins: c.payload.summary.totalWins,
-				plays: c.payload.summary.totalPlays
+				wins: c.payload.summary.campaignWins,
+				plays: c.payload.summary.campaignPlays
 			})
 	),
 	achievements: widget(
@@ -737,7 +739,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	forbiddenCards: {
 		...cardScanUtilization(isForbidden),
 		// No card is forbidden without the taboo list.
-		skip: (c) => !c.payload.settings.taboo
+		skip: (c) => !c.payload.settings.countLatestTaboo
 	},
 	actionCountPayoffCards: cardScanUtilization(isActionCountPayoff),
 	drawTriggerCards: cardScanUtilization(hasTag('timing-after-draw-self')),

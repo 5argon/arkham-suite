@@ -49,12 +49,12 @@ describe('buildClearGrid', () => {
 		expect(grid).toHaveLength(2);
 		const tcu = grid.find((g) => g.family === 'tcu')!;
 		expect(tcu.plays).toBe(4); // 3 tcu + the folded rttcu play
-		expect(tcu.byTier.standard).toBe('cleared'); // cleared beats special at the same tier
-		expect(tcu.byTier.hard).toBe('attempted');
-		expect(tcu.byTier.expert).toBeUndefined();
+		expect(tcu.byDifficulty.standard).toBe('cleared'); // cleared beats special at the same tier
+		expect(tcu.byDifficulty.hard).toBe('attempted');
+		expect(tcu.byDifficulty.expert).toBeUndefined();
 		const rttcu = grid.find((g) => g.family === 'rttcu')!;
 		expect(rttcu.plays).toBe(1); // still first-class as its own family
-		expect(rttcu.byTier.standard).toBe('special');
+		expect(rttcu.byDifficulty.standard).toBe('special');
 	});
 
 	it('mergeReturnTo=false keeps Return-to fully separate from the base', () => {
@@ -73,8 +73,8 @@ describe('buildClearGrid', () => {
 			})
 		]);
 		const byFamily = Object.fromEntries(grid.map((g) => [g.family, g]));
-		expect(byFamily.notz.byTier.standard).toBe('cleared');
-		expect(byFamily.tfa.byTier.expert).toBe('cleared');
+		expect(byFamily.notz.byDifficulty.standard).toBe('cleared');
+		expect(byFamily.tfa.byDifficulty.expert).toBe('cleared');
 	});
 });
 
@@ -104,7 +104,7 @@ describe('DWL Lost in Time and Space R2', () => {
 				.endings.find((x) => x.key === DWL_WIN_LOST_FOREVER_KEY)!;
 			expect(e).toMatchObject({
 				kind: 'win',
-				tally: { total: 1, byTier: { hard: 1 } },
+				tally: { total: 1, byDifficulty: { hard: 1 } },
 				nonLog: true
 			});
 		}
@@ -134,9 +134,13 @@ describe('combining Return to The Dunwich Legacy', () => {
 		expect(dwl.plays).toBe(3);
 		expect(dwl.wins).toBe(3);
 		expect(dwl.best).toBe(2); // the Return-to tear and the original's flight
-		expect(dwl.byTier.standard.best).toBe(1);
-		expect(dwl.byTier.hard.best).toBe(1);
-		expect(dwl.returnTo).toEqual({ plays: 1, wins: 1, byTier: { hard: { plays: 1, wins: 1 } } });
+		expect(dwl.byDifficulty.standard.best).toBe(1);
+		expect(dwl.byDifficulty.hard.best).toBe(1);
+		expect(dwl.returnTo).toEqual({
+			plays: 1,
+			wins: 1,
+			byDifficulty: { hard: { plays: 1, wins: 1 } }
+		});
 	});
 
 	it('kept apart, each version has its own record and no Return-to share', () => {

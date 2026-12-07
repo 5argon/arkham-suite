@@ -60,9 +60,9 @@ export type CompiledProfile = ReturnType<typeof stripCompiledProfile>;
  *  parsing the whole profile. */
 export interface CompiledProfileFile {
 	kind: 'arkham-life-compiled-profile';
-	v: number;
+	version: number;
 	/** ISO-8601. */
-	exportedAt: string;
+	compiledAt: string;
 	subject: ProfileSubject;
 	profile: CompiledProfile;
 	/** The profiles that go along with a player's, each a whole file of its own that has none. Only a
@@ -73,17 +73,17 @@ export interface CompiledProfileFile {
 export function makeCompiledProfileFile(
 	subject: ProfileSubject,
 	payload: ProfilePayload,
-	exportedAt: string,
+	compiledAt: string,
 	subProfiles: ProfilePayload[] = []
 ): CompiledProfileFile {
 	return {
 		kind: 'arkham-life-compiled-profile',
-		v: COMPILED_PROFILE_VERSION,
-		exportedAt,
+		version: COMPILED_PROFILE_VERSION,
+		compiledAt,
 		subject,
 		profile: stripCompiledProfile(stripPayload(payload, payload.settings)),
 		...(subProfiles.length
-			? { subProfiles: subProfiles.map((p) => makeCompiledProfileFile(p.subject, p, exportedAt)) }
+			? { subProfiles: subProfiles.map((p) => makeCompiledProfileFile(p.subject, p, compiledAt)) }
 			: {})
 	};
 }
@@ -103,24 +103,24 @@ export function parseCompiledProfileFile(value: unknown): CompiledProfileFile {
 }
 
 function parseEnvelope(value: unknown): CompiledProfileFile {
-	const v = value as Record<string, unknown> | null;
+	const file = value as Record<string, unknown> | null;
 	if (
-		typeof v !== 'object' ||
-		v === null ||
-		v.kind !== 'arkham-life-compiled-profile' ||
-		typeof v.v !== 'number' ||
-		typeof v.profile !== 'object' ||
-		v.profile === null
+		typeof file !== 'object' ||
+		file === null ||
+		file.kind !== 'arkham-life-compiled-profile' ||
+		typeof file.version !== 'number' ||
+		typeof file.profile !== 'object' ||
+		file.profile === null
 	) {
 		throw new DatabaseError('profile-unrecognized');
 	}
-	if (v.v > COMPILED_PROFILE_VERSION) {
-		throw new DatabaseError('profile-newer', { found: v.v });
+	if (file.version > COMPILED_PROFILE_VERSION) {
+		throw new DatabaseError('profile-newer', { found: file.version });
 	}
-	if (v.v < MIN_COMPILED_PROFILE_VERSION) {
-		throw new DatabaseError('profile-too-old', { found: v.v });
+	if (file.version < MIN_COMPILED_PROFILE_VERSION) {
+		throw new DatabaseError('profile-too-old', { found: file.version });
 	}
-	if (typeof (v.subject as Partial<ProfileSubject> | undefined)?.playerCode !== 'string') {
+	if (typeof (file.subject as Partial<ProfileSubject> | undefined)?.playerCode !== 'string') {
 		throw new DatabaseError('profile-unrecognized');
 	}
 	return value as CompiledProfileFile;

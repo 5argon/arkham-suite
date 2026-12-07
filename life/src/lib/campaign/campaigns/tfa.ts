@@ -208,7 +208,7 @@ export const buildTfa = defineCampaignBuilder<CampaignTfa>('tfa', (plays, log) =
 	for (const p of plays) {
 		const fury = p.count('yigs_fury');
 		if (fury !== undefined)
-			bumpTally(ensureTally(agendaPlays, String(depthsAgendaFor(fury))), p.tier);
+			bumpTally(ensureTally(agendaPlays, String(depthsAgendaFor(fury))), p.difficulty);
 	}
 
 	const supplies: Record<string, number> = {};

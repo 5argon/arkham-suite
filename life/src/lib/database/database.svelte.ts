@@ -5,7 +5,7 @@
  */
 import {
 	DEFAULT_PROFILE_SETTINGS,
-	pageLayouts,
+	layoutsShown,
 	resolveProfileSettings,
 	type ProfileSettings
 } from '$lib/campaign/profile/profile-settings';
@@ -604,7 +604,7 @@ export class DatabaseStore {
 			) {
 				return assemblePayload(
 					{ meta: sub.meta.data, logs: sub.logs.data, cards: sub.cards.data },
-					pageLayouts(resolveProfileSettings(doc.profileSettings)),
+					layoutsShown(resolveProfileSettings(doc.profileSettings)),
 					buildSubjectIdentity(doc, key),
 					subjectMemberCodes(doc, key)
 				);

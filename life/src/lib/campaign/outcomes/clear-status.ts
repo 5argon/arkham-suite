@@ -23,7 +23,7 @@ import {
 	returnToCodeFor
 } from '../records/campaign-family';
 import { GROUPED_CAMPAIGNS } from '../utils/campaign-group';
-import { noteKey, tierOf } from '../records/play';
+import { noteKey, difficultyOf } from '../records/play';
 import { cleanEntryText } from '../utils/entry-text';
 import { bumpTally, emptyTally, type Tally } from '../utils/tally';
 
@@ -186,21 +186,21 @@ export interface CampaignClear {
 	family: string;
 	name: string;
 	/** Strongest state per difficulty tier; a tier without a finished play is absent. */
-	byTier: Partial<Record<string, ClearState>>;
+	byDifficulty: Partial<Record<string, ClearState>>;
 	plays: number;
 }
 
 export function buildClearGrid(records: CampaignRecord[], mergeReturnTo = true): CampaignClear[] {
 	return [...recordsByFamily(records, mergeReturnTo)].map(([family, { log, recs }]) => {
-		const byTier: CampaignClear['byTier'] = {};
+		const byDifficulty: CampaignClear['byDifficulty'] = {};
 		for (const rec of recs) {
 			const state = recordClearState(rec);
 			if (!state) continue;
-			const tier = tierOf(rec);
-			const prev = byTier[tier];
-			if (!prev || RANK[state] > RANK[prev]) byTier[tier] = state;
+			const tier = difficultyOf(rec);
+			const prev = byDifficulty[tier];
+			if (!prev || RANK[state] > RANK[prev]) byDifficulty[tier] = state;
 		}
-		return { family, name: log.db.name, byTier, plays: recs.length };
+		return { family, name: log.db.name, byDifficulty, plays: recs.length };
 	});
 }
 
@@ -234,13 +234,13 @@ export function buildFullClearGrid(
 		seen.add(family);
 		const product = campaignToProductMap[campaign];
 		const owned = ownedProducts === null || ownedProducts.includes(product);
-		const base = played.get(family) ?? { family, name: log.db.name, byTier: {}, plays: 0 };
+		const base = played.get(family) ?? { family, name: log.db.name, byDifficulty: {}, plays: 0 };
 		rows.push({ ...base, product, owned });
 	}
 	return rows;
 }
 
-export interface WinLossTierRecord {
+export interface WinLossDifficultyRecord {
 	plays: number;
 	wins: number;
 	losses: number;
@@ -252,14 +252,14 @@ export interface WinLossTierRecord {
 export interface ReturnToShare {
 	plays: number;
 	wins: number;
-	byTier: Record<string, { plays: number; wins: number }>;
+	byDifficulty: Record<string, { plays: number; wins: number }>;
 }
-export interface WinLossRecord extends WinLossTierRecord {
+export interface WinLossRecord extends WinLossDifficultyRecord {
 	family: string;
 	name: string;
 	/** Plays with no ending recorded yet. */
 	inProgress: number;
-	byTier: Record<string, WinLossTierRecord>;
+	byDifficulty: Record<string, WinLossDifficultyRecord>;
 	/** Present when Return-to plays are combined into this campaign and some were recorded. */
 	returnTo?: ReturnToShare;
 }
@@ -294,13 +294,13 @@ export function buildWinLossRecord(
 			special: 0,
 			best: 0,
 			inProgress: 0,
-			byTier: {}
+			byDifficulty: {}
 		};
 		for (const rec of recs) {
 			const own = getCampaignLog(rec.campaignCode);
 			if (!own) continue;
-			const tier = tierOf(rec);
-			const t = (row.byTier[tier] ??= { plays: 0, wins: 0, losses: 0, special: 0, best: 0 });
+			const tier = difficultyOf(rec);
+			const t = (row.byDifficulty[tier] ??= { plays: 0, wins: 0, losses: 0, special: 0, best: 0 });
 			row.plays += 1;
 			t.plays += 1;
 			const state = playClearState(own, rec.recorded, rec);
@@ -313,8 +313,8 @@ export function buildWinLossRecord(
 				t.best += 1;
 			}
 			if (familyOf(own) !== family) {
-				const rt = (row.returnTo ??= { plays: 0, wins: 0, byTier: {} });
-				const rtTier = (rt.byTier[tier] ??= { plays: 0, wins: 0 });
+				const rt = (row.returnTo ??= { plays: 0, wins: 0, byDifficulty: {} });
+				const rtTier = (rt.byDifficulty[tier] ??= { plays: 0, wins: 0 });
 				rt.plays += 1;
 				rtTier.plays += 1;
 				if (state === 'cleared') {
@@ -405,7 +405,7 @@ export function buildEndings(
 			const own = getCampaignLog(rec.campaignCode);
 			const reached = own ? playEnding(own, rec.recorded, rec) : null;
 			const target = reached ? byKey.get(reached.key) : undefined;
-			if (target) bumpTally(target.tally, tierOf(rec));
+			if (target) bumpTally(target.tally, difficultyOf(rec));
 		}
 		const endings = [...byKey.values()];
 		if (!endings.length) continue;

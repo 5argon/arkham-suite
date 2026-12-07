@@ -85,8 +85,8 @@ describe('decksOf', () => {
 			'campaign',
 			'campaign',
 			'standalone',
-			'free',
-			'free'
+			'detached',
+			'detached'
 		]);
 		expect(decks[0]).toMatchObject({
 			name: 'Roland',
@@ -149,7 +149,7 @@ describe('deckListData', () => {
 	it('filters by source, kind, investigator and campaign', () => {
 		const { doc, a } = build();
 		const only = (p: Partial<DeckListParams>) => names(deckListData(doc, a, params(p)).items);
-		expect(only({ sources: ['free'] })).toEqual(['Skids', '']);
+		expect(only({ sources: ['detached'] })).toEqual(['Skids', '']);
 		expect(only({ kind: 'investigator' })).toEqual(['']);
 		expect(only({ kind: 'detached' })).toEqual(['Skids']);
 		expect(only({ kind: 'archive' })).not.toContain('Skids');
@@ -169,9 +169,9 @@ describe('deckListData', () => {
 
 	it('offers only the values some deck has, and counts before and after filtering', () => {
 		const { doc, a } = build();
-		const data = deckListData(doc, a, params({ sources: ['free'] }));
+		const data = deckListData(doc, a, params({ sources: ['detached'] }));
 		expect(data).toMatchObject({ totalCount: 2, allCount: 5 });
-		expect(data.options.sources).toEqual(['campaign', 'standalone', 'free']);
+		expect(data.options.sources).toEqual(['campaign', 'standalone', 'detached']);
 		expect(data.options.campaigns.map((c) => c.code).sort()).toEqual(['dwl', 'notz']);
 		expect(data.options.investigators).toHaveLength(5);
 	});

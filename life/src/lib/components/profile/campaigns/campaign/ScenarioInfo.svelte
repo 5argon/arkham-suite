@@ -106,7 +106,7 @@ and icon are on the widget frame.
 	const vpBest = $derived(stat?.best ?? 0);
 	const showVp = $derived(!logOnly && !hideVp && vpBest > 0 && scenarioMax !== 0);
 	const vpBreakdown = $derived.by(() => {
-		const b = stat?.bestByTier ?? {};
+		const b = stat?.bestByDifficulty ?? {};
 		return orderedDifficulties(b)
 			.filter((t) => b[t] != null)
 			.map((t) => rewardBreakdownEntry(vd, difficultyLabel(t), b[t]))
@@ -114,7 +114,7 @@ and icon are on the widget frame.
 	});
 
 	const playsStat = $derived<Tally | null>(
-		plays ?? (showPlays ? (stat?.plays ?? { total: 0, byTier: {} }) : null)
+		plays ?? (showPlays ? (stat?.plays ?? { total: 0, byDifficulty: {} }) : null)
 	);
 	const succeed = $derived(stat?.succeed ?? null);
 	const failed = $derived(stat?.failed ?? null);
@@ -250,7 +250,7 @@ and icon are on the widget frame.
 								a.text ?? '',
 								a.earned
 									? m.campaign_achievements_earned_on({
-											tiers: a.earnedTiers.map(difficultyLabel).join(', ')
+											tiers: a.earnedDifficulties.map(difficultyLabel).join(', ')
 										})
 									: '',
 								e

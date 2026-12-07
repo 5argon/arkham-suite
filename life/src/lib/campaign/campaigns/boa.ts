@@ -77,7 +77,7 @@ export interface CampaignBoa extends CampaignBlobBase {
 		/** Suspects interrogated across every play. */
 		totalInterrogated: number;
 		/** The most suspects interrogated in one play, per difficulty in difficulty order. */
-		bestInterrogated: { tier: string; interrogated: number }[];
+		bestInterrogated: { difficulty: string; interrogated: number }[];
 	};
 	queenOfAsh: {
 		/** Best first. */
@@ -127,14 +127,14 @@ export const buildBoa = defineCampaignBuilder<CampaignBoa>('boa', (plays, log) =
 	for (const p of plays) {
 		for (const s of BOA_SUSPECTS) {
 			const t = suspects[s.id];
-			if (p.has(codexNote(s.codex))) bumpTally(t.interrogated, p.tier);
+			if (p.has(codexNote(s.codex))) bumpTally(t.interrogated, p.difficulty);
 			if (p.has(harbingerNote(s.id))) {
-				bumpTally(t.harbinger, p.tier);
-				if (p.has(SERVANT_UNMASKED_IN_FINALE)) bumpTally(t.unmaskedInFinale, p.tier);
+				bumpTally(t.harbinger, p.difficulty);
+				if (p.has(SERVANT_UNMASKED_IN_FINALE)) bumpTally(t.unmaskedInFinale, p.difficulty);
 			}
 		}
 	}
-	const bestByTier = bestPerTier(plays, (p) => (reachedSmoke(p) ? interrogatedIn(p) : null));
+	const bestByDifficulty = bestPerTier(plays, (p) => (reachedSmoke(p) ? interrogatedIn(p) : null));
 
 	return {
 		suspects,
@@ -163,9 +163,9 @@ export const buildBoa = defineCampaignBuilder<CampaignBoa>('boa', (plays, log) =
 				stirredUpTrouble: 'stirred_up_trouble'
 			}),
 			totalInterrogated: plays.reduce((n, p) => n + interrogatedIn(p), 0),
-			bestInterrogated: orderedDifficulties(bestByTier).map((tier) => ({
-				tier,
-				interrogated: bestByTier[tier]
+			bestInterrogated: orderedDifficulties(bestByDifficulty).map((difficulty) => ({
+				difficulty,
+				interrogated: bestByDifficulty[difficulty]
 			}))
 		},
 		queenOfAsh: {

@@ -1,6 +1,6 @@
 <!-- @component How campaigns took the investigators out: decks killed, driven insane or devoured, each count opening its decks. On an investigator's page their portrait is the background, fading out to the right, in colour while no campaign took them and faded to sepia once one did. -->
 <script lang="ts">
-	import type { DeckSource } from '$lib/campaign/decks/deck-views';
+	import type { CountSource } from '$lib/campaign/decks/deck-views';
 	import type { DeckEnd } from '$lib/campaign/decks/deck-trauma';
 	import type { DeckHistoryEntry } from '$lib/profile/profile-types';
 	import { getCardImagePath } from '@5argon/arkham-life-ui';
@@ -22,7 +22,7 @@
 		/** The decks counted: every one, a class's or stat's, or one investigator's. */
 		decks: DeckHistoryEntry[];
 		/** Where a count finds the decks it opens. */
-		source: DeckSource;
+		source: CountSource;
 		/** The investigator's name over what a count opens, on their page. */
 		name?: string | null;
 		/** The investigator whose page it is. */

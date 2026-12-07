@@ -59,9 +59,9 @@ export interface CampaignNotz extends CampaignBlobBase {
 		perCultist: Record<string, NotzCultist>;
 		totalInterrogated: number;
 		totalEscaped: number;
-		/** The most cultists interrogated in one play, per difficulty in difficulty order; tiers
-		 *  with no catch are left out. */
-		bestHaul: { tier: string; caught: number }[];
+		/** The most cultists interrogated in one play, per difficulty in difficulty order;
+		 *  difficulties with no catch are left out. */
+		bestHaul: { difficulty: string; caught: number }[];
 	};
 	devourerBelow: {
 		/** Best first. */
@@ -91,7 +91,7 @@ export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays, log
 		perCultist[code] = { caught: emptyTally(), escaped: emptyTally() };
 	const cultist = (code: string) =>
 		(perCultist[code] ??= { caught: emptyTally(), escaped: emptyTally() });
-	const bestByTier = bestPerTier(plays, (p) => p.items('cultists_interrogated').size);
+	const bestByDifficulty = bestPerTier(plays, (p) => p.items('cultists_interrogated').size);
 	let totalInterrogated = 0;
 	let totalEscaped = 0;
 	const devourerCultists: number[] = [];
@@ -103,8 +103,8 @@ export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays, log
 	for (const p of plays) {
 		const caught = p.items('cultists_interrogated');
 		const gotAway = p.items('cultists_escaped');
-		for (const code of caught) bumpTally(cultist(code).caught, p.tier);
-		for (const code of gotAway) bumpTally(cultist(code).escaped, p.tier);
+		for (const code of caught) bumpTally(cultist(code).caught, p.difficulty);
+		for (const code of gotAway) bumpTally(cultist(code).escaped, p.difficulty);
 		totalInterrogated += caught.size;
 		totalEscaped += gotAway.size;
 		if (reachedDevourer(p)) devourerCultists.push(gotAway.size);
@@ -114,9 +114,9 @@ export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays, log
 			continue;
 		wins += 1;
 		if (!p.rec.coreOnly) continue;
-		bumpTally(coreOnlyClears, p.tier);
+		bumpTally(coreOnlyClears, p.difficulty);
 		for (const code of p.rec.subjectInvestigators ?? [])
-			bumpTally(ensureTally(investigators, code), p.tier);
+			bumpTally(ensureTally(investigators, code), p.difficulty);
 	}
 
 	return {
@@ -145,9 +145,9 @@ export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays, log
 			perCultist,
 			totalInterrogated,
 			totalEscaped,
-			bestHaul: orderedDifficulties(bestByTier)
-				.filter((tier) => bestByTier[tier] > 0)
-				.map((tier) => ({ tier, caught: bestByTier[tier] }))
+			bestHaul: orderedDifficulties(bestByDifficulty)
+				.filter((difficulty) => bestByDifficulty[difficulty] > 0)
+				.map((difficulty) => ({ difficulty, caught: bestByDifficulty[difficulty] }))
 		},
 		devourerBelow: {
 			endings: tallyFinaleEndings(plays, log, DEVOURER_ENDINGS),

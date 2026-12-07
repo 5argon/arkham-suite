@@ -13,11 +13,11 @@ const rec = (campaignCode: string, difficulty: string): CampaignRecord =>
 	({ campaignCode, recorded: { difficulty } }) as unknown as CampaignRecord;
 
 describe('tierTracked', () => {
-	it('empty trackedTiers tracks every tier', () => {
+	it('empty trackedDifficulties tracks every tier', () => {
 		expect(tierTracked('expert', [])).toBe(true);
 		expect(tierTracked('easy', [])).toBe(true);
 	});
-	it('non-empty trackedTiers is membership', () => {
+	it('non-empty trackedDifficulties is membership', () => {
 		expect(tierTracked('hard', ['standard', 'hard'])).toBe(true);
 		expect(tierTracked('expert', ['standard', 'hard'])).toBe(false);
 	});
@@ -56,7 +56,7 @@ describe('filterTrackedRecords', () => {
 		expect(codes).toContain(ungrouped);
 	});
 
-	it('empty trackedTiers + all groups keeps everything', () => {
+	it('empty trackedDifficulties + all groups keeps everything', () => {
 		const records = [rec(ch2, 'expert'), rec(ch1, 'easy')];
 		const kept = filterTrackedRecords(records, [], ['chapterOne', 'chapterTwo']);
 		expect(kept).toHaveLength(2);

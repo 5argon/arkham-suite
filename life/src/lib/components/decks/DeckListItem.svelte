@@ -5,7 +5,7 @@ buttons to view it and to edit where it lives. While selecting, the buttons give
 -->
 <script lang="ts">
 	import { Button, Checkbox, FaIconType } from '@5argon/arkham-life-ui';
-	import type { DifficultyTier } from '$lib/campaign/profile/profile-settings';
+	import type { Difficulty } from '$lib/campaign/profile/profile-settings';
 	import CampaignBadge from '$lib/components/campaign/CampaignBadge.svelte';
 	import { Chip, DifficultyCoin, FinishDate } from '$lib/components/profile/_primitives';
 	import type { ListDeck } from '$lib/database/deck-list';
@@ -69,7 +69,7 @@ buttons to view it and to edit where it lives. While selecting, the buttons give
 					</p>
 					<p class="flex flex-wrap items-center gap-x-1.5 tabular-nums">
 						{#if record}
-							<DifficultyCoin tier={record.difficulty as DifficultyTier} size="size-3.5" />
+							<DifficultyCoin difficulty={record.difficulty as Difficulty} size="size-3.5" />
 						{/if}
 						{#if deck.date != null}<FinishDate ms={deck.date} />{:else}<span
 								>{m.decks_page_undated()}</span

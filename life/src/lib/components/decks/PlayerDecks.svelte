@@ -214,7 +214,7 @@ the detached ones among them can be removed. Search, sort, page and filters live
 	/** Only a deck with a decklist exports. */
 	const exportableSelected = $derived(selectedDecks.filter((d) => d.versions.length));
 	/** Only a detached deck is removed here; a campaign's or standalone's deck is part of it. */
-	const removableSelected = $derived(selectedDecks.filter((d) => d.source === 'free'));
+	const removableSelected = $derived(selectedDecks.filter((d) => d.source === 'detached'));
 	const allVisibleSelected = $derived(
 		visibleIds.length > 0 && visibleIds.every((id) => selected.has(id))
 	);

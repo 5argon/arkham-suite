@@ -11,18 +11,17 @@ import { noteKey } from './log-keys';
 
 export { noteKey };
 
-/** The tier of a play recorded without one. */
-const DEFAULT_TIER = 'standard';
+/** The difficulty of a play recorded without one. */
+const DEFAULT_DIFFICULTY = 'standard';
 
-/** A play's difficulty tier. */
-export function tierOf(rec: Pick<CampaignRecord, 'recorded'>): string {
-	return rec.recorded.difficulty ?? DEFAULT_TIER;
+/** A play's difficulty. */
+export function difficultyOf(rec: Pick<CampaignRecord, 'recorded'>): string {
+	return rec.recorded.difficulty ?? DEFAULT_DIFFICULTY;
 }
 
 export interface Play {
 	readonly rec: CampaignRecord;
-	/** The play's difficulty tier. */
-	readonly tier: string;
+	readonly difficulty: string;
 	/** A full `"section.id"` log key (or a bare note id) was recorded. */
 	has(key: string): boolean;
 	/** The key was recorded and then crossed off. */
@@ -52,7 +51,7 @@ export function readPlay(rec: CampaignRecord): Play {
 	const xp = folded.scenarioXp ?? {};
 	return {
 		rec,
-		tier: tierOf(rec),
+		difficulty: difficultyOf(rec),
 		has: (key) => logs.has(noteKey(key)),
 		crossed: (key) => rec.recorded.crossedLogs?.has(noteKey(key)) ?? false,
 		count: (key) => counts[noteKey(key)] ?? counts[key],
@@ -82,7 +81,7 @@ export function tallyNotes<K extends string>(
 	const out = {} as Record<K, Tally>;
 	for (const field of Object.keys(spec) as K[]) {
 		const t = (out[field] = emptyTally());
-		for (const p of plays) if (p.has(spec[field])) bumpTally(t, p.tier);
+		for (const p of plays) if (p.has(spec[field])) bumpTally(t, p.difficulty);
 	}
 	return out;
 }
@@ -90,7 +89,7 @@ export function tallyNotes<K extends string>(
 /** Plays matching `pred`, as a per-difficulty tally. */
 export function tallyPlays(plays: readonly Play[], pred: (p: Play) => boolean): Tally {
 	const t = emptyTally();
-	for (const p of plays) if (pred(p)) bumpTally(t, p.tier);
+	for (const p of plays) if (pred(p)) bumpTally(t, p.difficulty);
 	return t;
 }
 
@@ -115,7 +114,7 @@ export function tallyValues(
 	for (const p of plays) {
 		const v = value(p);
 		if (v == null) continue;
-		bumpTally(ensureTally(out, String(v)), p.tier);
+		bumpTally(ensureTally(out, String(v)), p.difficulty);
 	}
 	return out;
 }
@@ -139,7 +138,7 @@ export function bestPerTier(
 	for (const p of plays) {
 		const v = value(p);
 		if (v == null) continue;
-		out[p.tier] = Math.max(out[p.tier] ?? 0, v);
+		out[p.difficulty] = Math.max(out[p.difficulty] ?? 0, v);
 	}
 	return out;
 }

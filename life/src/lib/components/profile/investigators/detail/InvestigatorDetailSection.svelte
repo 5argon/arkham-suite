@@ -21,7 +21,7 @@
 	{#snippet children(data)}
 		<ProfileWidgets
 			rows={[
-				...data.settings.panes.investigatorDetail,
+				...data.settings.pageLayouts.investigatorDetail,
 				...(card ? investigatorRows(card.code) : [])
 			]}
 			payload={data}

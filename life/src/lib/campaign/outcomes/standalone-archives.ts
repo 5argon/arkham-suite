@@ -53,7 +53,7 @@ export interface StandaloneArchiveStat {
 export interface StandalonePlay {
 	/** ms since epoch. */
 	date: number | null;
-	tier: string;
+	difficulty: string;
 	resolution: string | null;
 	/** Null when no resolution was recorded, or the scenario cannot be won. */
 	verdict: StandaloneVerdict | null;
@@ -66,7 +66,7 @@ export interface StandalonePlay {
 /** A side story played inside a campaign, from that campaign's Extra tab. */
 export interface InsertedStandalonePlay {
 	scenario: string;
-	tier: string;
+	difficulty: string;
 	date: number | null;
 	resolution: string | null;
 	victoryDisplay: number | null;
@@ -111,13 +111,13 @@ function addPlay(
 	acc: Acc,
 	play: Omit<StandalonePlay, 'verdict'> & { victoryDisplay: number | null }
 ): StandaloneVerdict | null {
-	const { tier, resolution } = play;
-	bumpTally(acc.plays, tier);
+	const { difficulty, resolution } = play;
+	bumpTally(acc.plays, difficulty);
 	const verdict = standaloneVerdict(resolution, acc.outcomes);
 	if (resolution) {
 		let t = acc.tallies.get(resolution);
 		if (!t) acc.tallies.set(resolution, (t = emptyTally()));
-		bumpTally(t, tier);
+		bumpTally(t, difficulty);
 	}
 	if (play.victoryDisplay != null)
 		acc.bestVictoryDisplay = Math.max(acc.bestVictoryDisplay ?? 0, play.victoryDisplay);
@@ -125,7 +125,7 @@ function addPlay(
 	else if (verdict === 'lost') acc.lost += 1;
 	acc.history.push({
 		date: play.date,
-		tier,
+		difficulty,
 		resolution,
 		verdict,
 		investigators: play.investigators,
@@ -176,7 +176,7 @@ export function buildStandaloneArchives(
 		const extras = readExtras(rec.logs, scenario);
 		const verdict = addPlay(acc, {
 			date: rec.finishDate ?? null,
-			tier: rec.difficulty,
+			difficulty: rec.difficulty,
 			resolution: extras.resolution ?? null,
 			victoryDisplay: numberOf(extras.xp),
 			investigators: rec.decks.map((d) => d.investigator.investigatorCode),

@@ -7,7 +7,7 @@ import type { CampaignEndings, ClearGridRow, WinLossRecord } from './clear-statu
 const row = (family: string, owned: boolean, plays: number): ClearGridRow => ({
 	family,
 	name: family.toUpperCase(),
-	byTier: {},
+	byDifficulty: {},
 	plays,
 	product: family as Product,
 	owned
@@ -16,7 +16,7 @@ const row = (family: string, owned: boolean, plays: number): ClearGridRow => ({
 type Tier = { plays: number; wins: number; best?: number };
 const record = (
 	family: string,
-	byTier: Record<string, Tier>,
+	byDifficulty: Record<string, Tier>,
 	returnTo?: Record<string, { plays: number; wins: number }>
 ): WinLossRecord => ({
 	family,
@@ -27,13 +27,13 @@ const record = (
 	special: 0,
 	best: 0,
 	inProgress: 0,
-	byTier: Object.fromEntries(
-		Object.entries(byTier).map(([t, v]) => [
+	byDifficulty: Object.fromEntries(
+		Object.entries(byDifficulty).map(([t, v]) => [
 			t,
 			{ plays: v.plays, wins: v.wins, losses: v.plays - v.wins, special: 0, best: v.best ?? 0 }
 		])
 	),
-	...(returnTo ? { returnTo: { plays: 0, wins: 0, byTier: returnTo } } : {})
+	...(returnTo ? { returnTo: { plays: 0, wins: 0, byDifficulty: returnTo } } : {})
 });
 
 const endings: CampaignEndings[] = [
@@ -41,10 +41,15 @@ const endings: CampaignEndings[] = [
 		family: 'dwl',
 		name: 'dwl',
 		endings: [
-			{ key: 'loss', text: 'lost', kind: 'loss', tally: { total: 1, byTier: { standard: 1 } } },
-			{ key: 'win', text: 'won', kind: 'win', tally: { total: 1, byTier: { standard: 1 } } },
-			{ key: 'best', text: 'best', kind: 'best', tally: { total: 1, byTier: { hard: 1 } } },
-			{ key: 'never', text: 'never', kind: 'win', tally: { total: 0, byTier: {} } }
+			{
+				key: 'loss',
+				text: 'lost',
+				kind: 'loss',
+				tally: { total: 1, byDifficulty: { standard: 1 } }
+			},
+			{ key: 'win', text: 'won', kind: 'win', tally: { total: 1, byDifficulty: { standard: 1 } } },
+			{ key: 'best', text: 'best', kind: 'best', tally: { total: 1, byDifficulty: { hard: 1 } } },
+			{ key: 'never', text: 'never', kind: 'win', tally: { total: 0, byDifficulty: {} } }
 		]
 	}
 ];
@@ -128,7 +133,7 @@ describe('overviewSummary', () => {
 	it('counts started campaigns, their span, difficulties, ending levels and player counts', () => {
 		const s = overviewSummary(campaigns, winLoss, [...tiers]);
 		expect(s).toMatchObject({ started: 3, first: 50, latest: 300 });
-		expect(s.byTier).toEqual({ standard: 2, hard: 1 });
+		expect(s.byDifficulty).toEqual({ standard: 2, hard: 1 });
 		// dwl: standard 2 plays 1 win; hard 1 play 1 win (best). ptc: standard 1 win (best).
 		expect(s.levels).toEqual({ best: 2, win: 1, special: 0, loss: 1 });
 		expect(s.byPlayers).toEqual([
@@ -140,7 +145,7 @@ describe('overviewSummary', () => {
 	it('follows the difficulty in view, except the per-difficulty counts', () => {
 		const s = overviewSummary(campaigns, winLoss, [...tiers], 'hard');
 		expect(s).toMatchObject({ started: 1, first: 50, latest: 50 });
-		expect(s.byTier).toEqual({ standard: 2, hard: 1 });
+		expect(s.byDifficulty).toEqual({ standard: 2, hard: 1 });
 		expect(s.levels).toEqual({ best: 1, win: 0, special: 0, loss: 0 });
 	});
 });

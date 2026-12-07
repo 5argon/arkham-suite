@@ -23,7 +23,7 @@
 		nav={(_, base) => cardsNav(base)}
 	>
 		{#snippet children(data)}
-			{@const rows = data.settings.panes[sub.pane]}
+			{@const rows = data.settings.pageLayouts[sub.pane]}
 			{#if rows.length === 0 && sharedWidgetsForPane(sub.pane).length === 0}
 				<BorderedContainer>
 					<div class="p-8"><HelpParagraph>{m.cards_subpage_empty()}</HelpParagraph></div>

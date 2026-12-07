@@ -69,7 +69,7 @@ import { standaloneKey } from '$lib/campaign/standalones/define';
 import { buildStandaloneBespoke } from '$lib/campaign/standalones/registry';
 import { isCoreOnlyCampaign } from '$lib/campaign/utils/deck-purity';
 import { familyOf } from '$lib/campaign/records/campaign-family';
-import { tierOf } from '$lib/campaign/records/play';
+import { difficultyOf } from '$lib/campaign/records/play';
 import { applyTskTierResolutionInference } from '$lib/campaign/campaigns/tsk/rules';
 import {
 	buildSpecialInteractions,
@@ -79,10 +79,10 @@ import {
 import { cardXpByCode, getAllCards } from '$lib/card-data';
 import { cleanGlyphText } from '$lib/campaign/utils/entry-text';
 import {
-	pageLayouts,
+	layoutsShown,
 	resolveProfileSettings,
 	type TrackedCampaignGroup,
-	type DifficultyTier,
+	type Difficulty,
 	type ProfileSettings
 } from '$lib/campaign/profile/profile-settings';
 import {
@@ -131,7 +131,7 @@ export function subjectCodes(doc: DatabaseDocument, key: string): Set<string> | 
 interface ProfileScope {
 	playerCodes: Set<string> | null;
 	ownedProducts: Product[] | null;
-	trackedTiers: DifficultyTier[];
+	trackedDifficulties: Difficulty[];
 	trackedGroups: TrackedCampaignGroup[];
 	/** Standalone Mode plays count, and side stories show as standalones too. */
 	trackStandalones: boolean;
@@ -151,7 +151,7 @@ function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
 	return {
 		playerCodes: subjectCodes(doc, key),
 		ownedProducts: settings.ownedProducts,
-		trackedTiers: settings.trackedTiers,
+		trackedDifficulties: settings.trackedDifficulties,
 		trackedGroups: settings.trackedCampaignGroups,
 		trackStandalones: settings.trackStandalones,
 		trackCampaignStandalones: settings.trackCampaignStandalones,
@@ -285,7 +285,7 @@ function insertedSideStories(
 			.map((s) => ({
 				play: {
 					scenario: s.standalone,
-					tier: tierOf(host),
+					difficulty: difficultyOf(host),
 					date: host.finishDate ?? null,
 					resolution: s.resolution ?? null,
 					victoryDisplay: s.victoryDisplay ?? null,
@@ -301,7 +301,7 @@ function insertedSideStories(
  *  that needs a difficulty outside them is left out, from the totals too. */
 function buildAchievementsData(
 	records: CampaignRecord[],
-	hideTiers: DifficultyTier[] | null
+	hideTiers: Difficulty[] | null
 ): ProfileAchievementsData {
 	const byFamily = aggregateOfficialTiered(records);
 	const families: ProfileFamily[] = [...byFamily.entries()]
@@ -325,7 +325,7 @@ function buildAchievementsData(
 				earned: e.earned,
 				inferred: achievementInferScope(e.def) !== 'manual',
 				earnCount: e.earnCount,
-				earnedTiers: e.earnedTiers,
+				earnedDifficulties: e.earnedDifficulties,
 				// List achievements ("There and Back Again"): each item's lifetime state.
 				...(e.items && e.def.items
 					? {
@@ -351,7 +351,7 @@ function archiveVisible(c: DocCampaign): boolean {
 
 /** The listed campaigns (drafts included) and the chronological calendar. */
 function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegment {
-	const { playerCodes, trackedTiers, trackedGroups } = scope;
+	const { playerCodes, trackedDifficulties, trackedGroups } = scope;
 	const toProfile = (c: DocCampaign): ProfileCampaign => {
 		const playerCount = resolvePlayerCount(c.playerCount, c.participants.length);
 		return {
@@ -371,7 +371,7 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 			c.campaignCode &&
 			getCampaignLog(c.campaignCode) &&
 			campaignInSubject(c, playerCodes) &&
-			tierTracked(c.difficulty, trackedTiers) &&
+			tierTracked(c.difficulty, trackedDifficulties) &&
 			groupTracked(c.campaignCode, trackedGroups)
 	);
 	const campaigns = counted.filter((c) => archiveVisible(c)).map(toProfile);
@@ -387,7 +387,7 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 			c.draft ||
 			!campaignInSubject(c, playerCodes) ||
 			!archiveVisible(c) ||
-			!tierTracked(c.difficulty, trackedTiers) ||
+			!tierTracked(c.difficulty, trackedDifficulties) ||
 			!groupTracked(c.campaignCode, trackedGroups)
 		)
 			continue;
@@ -401,7 +401,7 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 			difficulty: c.difficulty,
 			date: finish ?? start,
 			dateKind: finish !== null ? 'finish' : start !== null ? 'start' : null,
-			state: recordClearState(c).state
+			outcome: recordClearState(c).state
 		});
 	}
 	calendar.sort((a, b) => (a.date ?? Infinity) - (b.date ?? Infinity));
@@ -419,7 +419,7 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 	const { ownedProducts, trackedGroups, mergeReturnTo, hideReturnTo } = scope;
 	const records = filterTrackedRecords(
 		subjectRecords(doc, scope.playerCodes),
-		scope.trackedTiers,
+		scope.trackedDifficulties,
 		trackedGroups
 	);
 	const soloRecords = records.filter((r) => r.playerCount === 1);
@@ -453,7 +453,10 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 	];
 	return {
 		achievements: records.length
-			? buildAchievementsData(records, scope.hideUntrackedAchievements ? scope.trackedTiers : null)
+			? buildAchievementsData(
+					records,
+					scope.hideUntrackedAchievements ? scope.trackedDifficulties : null
+				)
 			: { families: [] },
 		clearGrid: grid,
 		soloClearGrid: clearGrid(soloRecords),
@@ -477,7 +480,7 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 			(r) => scope.trackStandalones || r.catalogue !== STANDALONE_CATALOGUE
 		),
 		traumaTally: buildTraumaTally(records, mergeReturnTo),
-		bespoke: buildBespoke(records, { mergeReturnTo }),
+		campaignBespoke: buildBespoke(records, { mergeReturnTo }),
 		specialInteractions: buildSpecialInteractions(records, mergeReturnTo),
 		playOutcomes: buildPlayOutcomes(records, mergeReturnTo)
 	};
@@ -497,7 +500,7 @@ function cardClassTraitLookup(): CardLookup {
 
 /** Everything read from the subject's non-draft decks. */
 function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | null): CardsScan {
-	const cardUsage: Record<CardCode, number> = {};
+	const cardsInPlay: Record<CardCode, number> = {};
 	const investigatorsByCampaign: Record<string, CardCode[]> = {};
 	const specialistCodes = specialistCodeSet();
 	const specialistUsage: Record<CardCode, Record<CardCode, number>> = {};
@@ -513,7 +516,7 @@ function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | nul
 	/** One deck chain. `playId` is its campaign, or for a free deck the deck itself. */
 	function scanDeck(
 		deck: Pick<DeckRecord, 'id' | 'ownerCode' | 'investigator' | 'versions' | 'trauma'>,
-		play: Pick<DeckInput, 'campaignId' | 'standalone' | 'free' | 'teammates'> & { playId: string }
+		play: Pick<DeckInput, 'campaignId' | 'source' | 'teammates'> & { playId: string }
 	): void {
 		const inv = deckFrontCode(deck.investigator);
 		const versions = parseDeckVersions(deck);
@@ -521,13 +524,13 @@ function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | nul
 		if (Object.keys(chain.insightSlots).length) {
 			insightDecks.push({
 				id: deck.id,
-				inv,
+				investigator: inv,
 				slots: chain.insightSlots,
 				cantripMax: chain.cantripMax
 			});
 		}
 		for (const code of chain.inPlay) {
-			cardUsage[code] = (cardUsage[code] ?? 0) + 1;
+			cardsInPlay[code] = (cardsInPlay[code] ?? 0) + 1;
 			if (specialistCodes.has(code)) {
 				const users = (specialistUsage[code] ??= {});
 				const canon = canonInvestigator(inv);
@@ -543,16 +546,15 @@ function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | nul
 			id: deck.id,
 			owner: deck.ownerCode,
 			campaignId: play.campaignId,
-			standalone: play.standalone,
-			free: play.free,
+			source: play.source,
 			investigator: deck.investigator,
 			versions,
 			checks,
 			customized,
 			access,
 			teammates: play.teammates,
-			// Trauma is a campaign's: a standalone or a free deck has none.
-			...(play.campaignId && !play.standalone
+			// Trauma is a campaign's: a standalone or a detached deck has none.
+			...(play.source === 'campaign'
 				? { trauma: effectiveTrauma(deck.trauma, deck.investigator) ?? undefined }
 				: {})
 		});
@@ -572,7 +574,7 @@ function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | nul
 			scanDeck(deck, {
 				playId: c.id,
 				campaignId: c.id,
-				standalone: standaloneIds.has(c.id),
+				source: standaloneIds.has(c.id) ? 'standalone' : 'campaign',
 				teammates: team.filter((code) => code !== own)
 			});
 		}
@@ -584,13 +586,12 @@ function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | nul
 		scanDeck(deck, {
 			playId: deck.id,
 			campaignId: null,
-			standalone: false,
-			free: true
+			source: 'detached'
 		});
 	}
 
 	return {
-		cardUsage,
+		cardsInPlay,
 		investigatorsByCampaign,
 		specialistUsage,
 		insightDecks,
@@ -623,8 +624,11 @@ function logsToken(c: DocCampaign): string {
 }
 
 function metaSig(doc: DatabaseDocument, scope: ProfileScope): string {
-	const { playerCodes, trackedTiers, trackedGroups } = scope;
-	const parts: string[] = [[...trackedTiers].sort().join(','), [...trackedGroups].sort().join(',')];
+	const { playerCodes, trackedDifficulties, trackedGroups } = scope;
+	const parts: string[] = [
+		[...trackedDifficulties].sort().join(','),
+		[...trackedGroups].sort().join(',')
+	];
 	for (const c of doc.campaigns) {
 		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, playerCodes))
 			continue;
@@ -699,12 +703,18 @@ function recordToken(c: DocCampaign): string {
 }
 
 function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
-	const { playerCodes, ownedProducts, trackedGroups, trackedTiers, mergeReturnTo, hideReturnTo } =
-		scope;
+	const {
+		playerCodes,
+		ownedProducts,
+		trackedGroups,
+		trackedDifficulties,
+		mergeReturnTo,
+		hideReturnTo
+	} = scope;
 	const parts: string[] = [
 		ownedProducts === null ? 'ALL' : [...ownedProducts].sort().join(','),
 		[...trackedGroups].sort().join(','),
-		[...trackedTiers].sort().join(','),
+		[...trackedDifficulties].sort().join(','),
 		`merge:${mergeReturnTo ? 1 : 0}:${hideReturnTo ? 1 : 0}`,
 		`hideUntracked:${scope.hideUntrackedAchievements ? 1 : 0}`,
 		`standalones:${scope.trackStandalones ? 1 : 0}:${scope.trackCampaignStandalones ? 1 : 0}`
@@ -861,18 +871,20 @@ function buildProfileSummary(
 ): ProfileSummary {
 	const wl = logs.winLossRecord;
 	const owned = logs.clearGrid.filter((r) => r.owned);
-	const clearedByTier: Record<string, number> = {};
+	const clearedByDifficulty: Record<string, number> = {};
 	for (const r of owned)
-		for (const [tier, state] of Object.entries(r.byTier))
-			if (state === 'cleared') clearedByTier[tier] = (clearedByTier[tier] ?? 0) + 1;
+		for (const [difficulty, outcome] of Object.entries(r.byDifficulty))
+			if (outcome === 'cleared')
+				clearedByDifficulty[difficulty] = (clearedByDifficulty[difficulty] ?? 0) + 1;
 	return {
-		totalPlays: wl.reduce((n, r) => n + r.plays, 0),
-		totalWins: wl.reduce((n, r) => n + r.wins, 0),
+		campaignPlays: wl.reduce((n, r) => n + r.plays, 0),
+		campaignWins: wl.reduce((n, r) => n + r.wins, 0),
 		campaignsPlayed: wl.filter((r) => r.plays > 0).length,
-		ownedCampaigns: owned.length,
-		campaignsClearedAny: owned.filter((r) => Object.values(r.byTier).some((s) => s === 'cleared'))
-			.length,
-		campaignsClearedByTier: clearedByTier,
+		campaignsOwned: owned.length,
+		campaignsCleared: owned.filter((r) =>
+			Object.values(r.byDifficulty).some((s) => s === 'cleared')
+		).length,
+		campaignsClearedByDifficulty: clearedByDifficulty,
 		achievementsEarned: logs.achievements.families.reduce((n, f) => n + f.earned, 0),
 		achievementsTotal: logs.achievements.families.reduce((n, f) => n + f.total, 0),
 		investigatorsPlayed,
@@ -937,7 +949,7 @@ export function assemblePayload(
 		customizableUsage: customizableUsage(seg.cards.customizableUsage, playDates),
 		settings
 	};
-	return settings.stripPrivateToo ? stripPayload(payload, settings) : payload;
+	return settings.stripInPrivate ? stripPayload(payload, settings) : payload;
 }
 
 /** Build a subject's payload fresh, bypassing the cache. */
@@ -948,7 +960,7 @@ export function buildSubjectPayload(doc: DatabaseDocument, key: string): Profile
 			logs: buildLogsSegmentFor(doc, key),
 			cards: buildCardsSegmentFor(doc, key)
 		},
-		pageLayouts(resolveProfileSettings(doc.profileSettings)),
+		layoutsShown(resolveProfileSettings(doc.profileSettings)),
 		buildSubjectIdentity(doc, key),
 		subjectMemberCodes(doc, key)
 	);

@@ -72,8 +72,8 @@ export function tallySources<S extends string>(
 		};
 		for (const { play, beads } of runs) {
 			const bead = beads.find((b) => b.scenario === scenario);
-			if (bead) bumpTally(t.sides[bead.side], play.tier);
-			else if (t.neutral && passedIt?.(play)) bumpTally(t.neutral, play.tier);
+			if (bead) bumpTally(t.sides[bead.side], play.difficulty);
+			else if (t.neutral && passedIt?.(play)) bumpTally(t.neutral, play.difficulty);
 		}
 		return t;
 	});

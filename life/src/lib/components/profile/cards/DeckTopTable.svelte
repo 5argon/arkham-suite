@@ -27,7 +27,9 @@
 	} = $props();
 
 	const copies = (cards: DeckTopEntry['cards']) =>
-		resolveCards(cards.flatMap(({ code, qty }) => Array<string>(Math.max(0, qty)).fill(code)));
+		resolveCards(
+			cards.flatMap(({ code, copies }) => Array<string>(Math.max(0, copies)).fill(code))
+		);
 
 	const tip = new HoverTipState();
 </script>
@@ -49,7 +51,10 @@
 					>{m.cards_top_rank({ n: i + 1 })}</td
 				>
 				<td class={widgetTableCell}>
-					{#each resolveCards([r.inv]) as inv (inv.code)}<TipCardSquare card={inv} {tip} />{/each}
+					{#each resolveCards([r.investigator]) as inv (inv.code)}<TipCardSquare
+							card={inv}
+							{tip}
+						/>{/each}
 				</td>
 				<td class="{widgetTableCell} tabular-nums"><TimesCount value={r.count} /></td>
 				<td class={widgetTableCell}>

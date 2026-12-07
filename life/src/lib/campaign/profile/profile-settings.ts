@@ -15,11 +15,12 @@ import {
 } from './profile-widgets';
 import { ILLUSTRATORS } from '$lib/campaign/utils/illustrators';
 import { full, split } from './widget-def';
+import type { Difficulty } from '$lib/database/document';
 
 const PRODUCT_VALUES = new Set<string>(Object.values(Product));
 
-export type DifficultyTier = 'easy' | 'standard' | 'hard' | 'expert';
-export const ALL_TIERS: readonly DifficultyTier[] = ['easy', 'standard', 'hard', 'expert'];
+export type { Difficulty };
+export const ALL_DIFFICULTIES: readonly Difficulty[] = ['easy', 'standard', 'hard', 'expert'];
 
 /** Shares of a set of cards that earn stars beside them: one, two and three. At 100 the share turns
  *  yellow as well. */
@@ -76,10 +77,10 @@ export type PageNeeds = Needs | 'either';
 /** Whether the profile's settings show what a widget or page needs. */
 export function shows(
 	needs: PageNeeds,
-	settings: Pick<ProfileSettings, 'hideCampaigns' | 'hidePlayerCards' | 'trackStandalones'>
+	settings: Pick<ProfileSettings, 'showCampaigns' | 'showPlayerCards' | 'trackStandalones'>
 ): boolean {
-	const campaigns = !settings.hideCampaigns;
-	const playerCards = !settings.hidePlayerCards;
+	const campaigns = settings.showCampaigns;
+	const playerCards = settings.showPlayerCards;
 	switch (needs) {
 		case 'campaigns':
 			return campaigns;
@@ -154,12 +155,20 @@ export type ProfileRow =
 	| { kind: 'full'; slot: WidgetSlot | null }
 	| { kind: 'split'; left: WidgetSlot | null; right: WidgetSlot | null };
 
+/** The widgets' own checkboxes that start ticked on every page. */
+export interface ProfileCheckboxes {
+	/** "Lv. 0 / Lv. 1~5". */
+	splitLevels: boolean;
+	/** Counting parallel investigators apart. */
+	parallelApart: boolean;
+}
+
 export interface ProfileSettings {
-	v: 1;
+	version: 1;
 	/** `null` = owns everything that is out. */
 	ownedProducts: Product[] | null;
-	/** Tiers whose plays count; `[]` = all tiers. */
-	trackedTiers: DifficultyTier[];
+	/** Difficulties whose plays count; `[]` = every difficulty. */
+	trackedDifficulties: Difficulty[];
 	trackedCampaignGroups: TrackedCampaignGroup[];
 	/** Standalone Mode plays count, with a Standalones page and standalone widgets. Off leaves them
 	 *  out of every campaign stat; side stories played inside a campaign still count with it. */
@@ -171,33 +180,32 @@ export interface ProfileSettings {
 	hideUntrackedDifficultyAchievements: boolean;
 	/** Show the trauma, death and insanity recorded on campaign decks, on the Investigators pages. */
 	showTrauma: boolean;
-	panes: Record<SharedPaneId, ProfileRow[]>;
+	/** The shared pages' layouts, by page. */
+	pageLayouts: Record<SharedPaneId, ProfileRow[]>;
 	/** Campaign detail layouts by campaign slug; a missing slug uses its default layout. */
-	campaigns: Record<string, ProfileRow[]>;
+	campaignLayouts: Record<string, ProfileRow[]>;
 	/** Standalone detail layouts by page key (`side.ttn`); a missing key uses its default layout. */
-	standalones: Record<string, ProfileRow[]>;
+	standaloneLayouts: Record<string, ProfileRow[]>;
 	/** Hide everything that needs data beyond the campaign log. */
 	logOnly: boolean;
 	/** Log-only mode for one campaign, by slug. */
 	campaignLogOnly: Record<string, boolean>;
-	/** Hide the campaigns: the Campaigns and Standalones pages, every widget read from campaign
+	/** Show the campaigns: the Campaigns and Standalones pages, every widget read from campaign
 	 *  records, and the records on the Player Cards and Investigators pages. */
-	hideCampaigns: boolean;
-	/** Hide the Player Cards and Investigators pages and their widgets, which are read from decks. */
-	hidePlayerCards: boolean;
-	/** Keep the decks behind a count to themselves: no count can be clicked to list them. */
-	hideCountedDecks: boolean;
-	/** Widgets' "Lv. 0 / Lv. 1~5" checkboxes start ticked. */
-	splitLevels: boolean;
-	/** The checkbox counting parallel investigators apart starts ticked. */
-	parallelApart: boolean;
+	showCampaigns: boolean;
+	/** Show the Player Cards and Investigators pages and their widgets, which are read from decks. */
+	showPlayerCards: boolean;
+	/** Let a count be clicked to list the decks behind it. */
+	showCountedDecks: boolean;
+	/** Which of the widgets' own checkboxes start ticked on every page. */
+	checkboxes: ProfileCheckboxes;
 	/** A Chapter 1 investigator's player card widgets count only Chapter 1 cards. */
 	chapterOneCardsOnly: boolean;
 	/** A Chapter 2 investigator's player card widgets count only Chapter 2 cards. */
 	chapterTwoCardsOnly: boolean;
 	/** Each card counts as both its printed text and the latest taboo list's, for every deck, and the
 	 *  Extra page shows the cards that list forbids. On unless turned off. */
-	taboo: boolean;
+	countLatestTaboo: boolean;
 	/** The coverage awards given; `[]` gives none. */
 	coverageAwards: CoverageAward[];
 	/** How they show. */
@@ -209,7 +217,7 @@ export interface ProfileSettings {
 	/** How much of the dates it keeps. */
 	dateDetail: DateDetail;
 	/** Take those out of the private profiles too. */
-	stripPrivateToo: boolean;
+	stripInPrivate: boolean;
 	/** Treat each Return-to box's plays as plays of its original campaign: one campaign everywhere,
 	 *  with the Return-to box's extra scenarios and endings joined in, and no Return-to pages. */
 	combineReturnTo: boolean;
@@ -427,46 +435,48 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 }
 
 export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
-	v: 1,
+	version: 1,
 	ownedProducts: null,
-	trackedTiers: ['standard', 'hard'],
+	trackedDifficulties: ['standard', 'hard'],
 	trackedCampaignGroups: [...TRACKABLE_CAMPAIGN_GROUPS],
 	trackStandalones: true,
 	trackCampaignStandalones: false,
 	hideUntrackedDifficultyAchievements: true,
 	showTrauma: true,
-	panes: freshDefaultPanes(),
-	campaigns: {},
-	standalones: {},
+	pageLayouts: freshDefaultPanes(),
+	campaignLayouts: {},
+	standaloneLayouts: {},
 	logOnly: false,
 	campaignLogOnly: {},
-	hideCampaigns: false,
-	hidePlayerCards: false,
-	hideCountedDecks: false,
-	splitLevels: false,
-	parallelApart: false,
+	showCampaigns: true,
+	showPlayerCards: true,
+	showCountedDecks: true,
+	checkboxes: { splitLevels: false, parallelApart: false },
 	chapterOneCardsOnly: false,
 	chapterTwoCardsOnly: false,
-	taboo: true,
+	countLatestTaboo: true,
 	coverageAwards: [...COVERAGE_AWARDS],
 	coverageIndicators: { ...DEFAULT_COVERAGE_INDICATORS },
 	stripCampaignNames: false,
 	stripDeckNames: false,
 	dateDetail: 'day',
-	stripPrivateToo: false,
+	stripInPrivate: false,
 	combineReturnTo: false,
 	alwaysDefaultLayouts: false
 };
 
-type Globals = Omit<ProfileSettings, 'v' | 'panes' | 'campaigns' | 'standalones'>;
+type Globals = Omit<
+	ProfileSettings,
+	'version' | 'pageLayouts' | 'campaignLayouts' | 'standaloneLayouts'
+>;
 
 function fresh(globals: Partial<Globals> = {}): ProfileSettings {
 	return {
 		...structuredClone(DEFAULT_PROFILE_SETTINGS),
 		...globals,
-		panes: freshDefaultPanes(),
-		campaigns: {},
-		standalones: {}
+		pageLayouts: freshDefaultPanes(),
+		campaignLayouts: {},
+		standaloneLayouts: {}
 	};
 }
 
@@ -565,7 +575,11 @@ export function resolveProfileSettings(
 
 	const globals: Globals = {
 		ownedProducts: normalizeOwned(p.ownedProducts),
-		trackedTiers: pickValid(p.trackedTiers, ALL_TIERS, DEFAULT_PROFILE_SETTINGS.trackedTiers),
+		trackedDifficulties: pickValid(
+			p.trackedDifficulties,
+			ALL_DIFFICULTIES,
+			DEFAULT_PROFILE_SETTINGS.trackedDifficulties
+		),
 		trackedCampaignGroups: pickValid(p.trackedCampaignGroups, TRACKABLE_CAMPAIGN_GROUPS, [
 			...TRACKABLE_CAMPAIGN_GROUPS
 		]),
@@ -575,14 +589,16 @@ export function resolveProfileSettings(
 		showTrauma: p.showTrauma !== false,
 		logOnly: p.logOnly === true,
 		campaignLogOnly: normalizeCampaignLogOnly(p.campaignLogOnly),
-		hideCampaigns: p.hideCampaigns === true,
-		hidePlayerCards: p.hidePlayerCards === true,
-		hideCountedDecks: p.hideCountedDecks === true,
-		splitLevels: p.splitLevels === true,
-		parallelApart: p.parallelApart === true,
+		showCampaigns: p.showCampaigns !== false,
+		showPlayerCards: p.showPlayerCards !== false,
+		showCountedDecks: p.showCountedDecks !== false,
+		checkboxes: {
+			splitLevels: p.checkboxes?.splitLevels === true,
+			parallelApart: p.checkboxes?.parallelApart === true
+		},
 		chapterOneCardsOnly: p.chapterOneCardsOnly === true,
 		chapterTwoCardsOnly: p.chapterTwoCardsOnly === true,
-		taboo: p.taboo !== false,
+		countLatestTaboo: p.countLatestTaboo !== false,
 		coverageAwards: pickValid(p.coverageAwards, COVERAGE_AWARDS, [...COVERAGE_AWARDS]),
 		coverageIndicators: readCoverageIndicators(p.coverageIndicators),
 		stripCampaignNames: p.stripCampaignNames === true,
@@ -590,17 +606,17 @@ export function resolveProfileSettings(
 		dateDetail: DATE_DETAILS.includes(p.dateDetail as DateDetail)
 			? (p.dateDetail as DateDetail)
 			: 'day',
-		stripPrivateToo: p.stripPrivateToo === true,
+		stripInPrivate: p.stripInPrivate === true,
 		combineReturnTo: p.combineReturnTo === true,
 		alwaysDefaultLayouts: p.alwaysDefaultLayouts === true
 	};
 	// Layouts of an unknown format can't be read: the defaults take their place.
-	if (p.v !== 1) return fresh(globals);
+	if (p.version !== 1) return fresh(globals);
 	const defaults = freshDefaultPanes();
 
-	const panes = Object.fromEntries(
+	const pageLayouts = Object.fromEntries(
 		SHARED_PANES.map((pane) => {
-			const stored = p.panes?.[pane];
+			const stored = p.pageLayouts?.[pane];
 			if (stored === undefined) return [pane, defaults[pane]];
 			return [
 				pane,
@@ -613,19 +629,24 @@ export function resolveProfileSettings(
 	) as Record<SharedPaneId, ProfileRow[]>;
 
 	return {
-		v: 1,
+		version: 1,
 		...globals,
-		panes,
-		campaigns: normalizeCampaigns(p.campaigns),
-		standalones: normalizeStandalones(p.standalones)
+		pageLayouts,
+		campaignLayouts: normalizeCampaigns(p.campaignLayouts),
+		standaloneLayouts: normalizeStandalones(p.standaloneLayouts)
 	};
 }
 
 /** The layouts a page shows: the stored ones, or the defaults while `alwaysDefaultLayouts` is on.
  *  Editors read the stored settings instead, so saving never overwrites the stored layouts. */
-export function pageLayouts(settings: ProfileSettings): ProfileSettings {
+export function layoutsShown(settings: ProfileSettings): ProfileSettings {
 	if (!settings.alwaysDefaultLayouts) return settings;
-	return { ...settings, panes: freshDefaultPanes(), campaigns: {}, standalones: {} };
+	return {
+		...settings,
+		pageLayouts: freshDefaultPanes(),
+		campaignLayouts: {},
+		standaloneLayouts: {}
+	};
 }
 
 /** The switches a build is made with (src/lib/features.ts). */
@@ -649,12 +670,12 @@ export function shownSettings(settings: ProfileSettings, build: BuildFeatures): 
 	if (build.playerCardsOnly)
 		shown = {
 			...shown,
-			hideCampaigns: true,
-			hidePlayerCards: false,
+			showCampaigns: false,
+			showPlayerCards: true,
 			logOnly: false,
 			campaignLogOnly: {}
 		};
 	if (!build.widgetEditing)
-		shown = pageLayouts({ ...shown, alwaysDefaultLayouts: true, campaignLogOnly: {} });
+		shown = layoutsShown({ ...shown, alwaysDefaultLayouts: true, campaignLogOnly: {} });
 	return shown;
 }

@@ -7,7 +7,7 @@
 		type ClearGridRow,
 		type EndingKind
 	} from '$lib/campaign/outcomes/clear-status';
-	import type { DifficultyTier } from '$lib/campaign/profile/profile-settings';
+	import type { Difficulty } from '$lib/campaign/profile/profile-settings';
 	import { trackedTierList } from '$lib/campaign/records/tracking';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import { capitalizeFirst } from '$lib/campaign/utils/entry-text';
@@ -27,12 +27,12 @@
 
 	let {
 		grid,
-		trackedTiers,
+		trackedDifficulties,
 		endings = [],
 		playedFamilies = new Set()
 	}: {
 		grid: ClearGridRow[];
-		trackedTiers: DifficultyTier[];
+		trackedDifficulties: Difficulty[];
 		endings?: CampaignEndings[];
 		/** Families with a campaign page to link to. */
 		playedFamilies?: ReadonlySet<string>;
@@ -40,7 +40,7 @@
 
 	const profile = getProfileContext();
 
-	const tiers = $derived(trackedTierList(trackedTiers));
+	const tiers = $derived(trackedTierList(trackedDifficulties));
 	const rows = $derived(grid.filter((r) => r.owned));
 	const endingsByFamily = $derived(
 		Object.fromEntries(
@@ -96,14 +96,14 @@
 				</span>
 			</td>
 			{#each tiers as t (t)}
-				{@const state = row.byTier[t]}
+				{@const state = row.byDifficulty[t]}
 				<td class={widgetTableCell}>
 					<div class="flex flex-wrap justify-center gap-1.5">
 						{#if !state}
 							<span class="text-primary-300 dark:text-primary-600">—</span>
 						{:else if familyEndings.length}
 							{#each familyEndings as e (e.key)}
-								{@const n = e.tally.byTier[t] ?? 0}
+								{@const n = e.tally.byDifficulty[t] ?? 0}
 								<OutcomeFace
 									kind={e.kind}
 									reached={n > 0}

@@ -15,7 +15,7 @@
 	const byLevel = $derived(purchasesByLevel(ranks));
 </script>
 
-{#if sums.totals.lists}
+{#if sums.totals.withList}
 	<div class="space-y-4">
 		<StatNumbers rows={[[{ value: sums.xp, label: m.investigators_career_xp() }]]} />
 		<div>

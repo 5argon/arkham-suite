@@ -3,17 +3,17 @@ import type { DeckTotals } from '$lib/profile/profile-types';
 
 export function emptyDeckTotals(): DeckTotals {
 	return {
-		lists: 0,
+		withList: 0,
 		size: 0,
-		icons: [0, 0, 0, 0, 0]
+		commitIcons: [0, 0, 0, 0, 0]
 	};
 }
 
 /** Adds `b` into `a`. */
 function addDeckTotals(a: DeckTotals, b: DeckTotals): DeckTotals {
-	a.lists += b.lists;
+	a.withList += b.withList;
 	a.size += b.size;
-	b.icons.forEach((n, i) => (a.icons[i] += n));
+	b.commitIcons.forEach((n, i) => (a.commitIcons[i] += n));
 	return a;
 }
 

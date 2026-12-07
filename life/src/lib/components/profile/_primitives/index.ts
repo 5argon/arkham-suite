@@ -33,7 +33,7 @@ export { default as PlayedIn } from './PlayedIn.svelte';
 export { default as ProfilePane } from './ProfilePane.svelte';
 export { default as RadarChart } from './RadarChart.svelte';
 export { default as RewardLine } from './RewardLine.svelte';
-export { default as RewardTiers } from './RewardTiers.svelte';
+export { default as RewardDifficulties } from './RewardDifficulties.svelte';
 export { default as ScoreTrack } from './ScoreTrack.svelte';
 export { default as CappedList } from './CappedList.svelte';
 export { default as ScenarioSetIcon } from './ScenarioSetIcon.svelte';

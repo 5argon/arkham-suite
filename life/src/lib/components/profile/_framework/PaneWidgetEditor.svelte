@@ -52,10 +52,10 @@
 		untrack(() =>
 			toEditorRows(
 				campaign != null
-					? (initialSettings.campaigns[campaign] ?? defaultRows())
+					? (initialSettings.campaignLayouts[campaign] ?? defaultRows())
 					: standalone != null
-						? (initialSettings.standalones?.[standalone] ?? defaultRows())
-						: (initialSettings.panes[pane as SharedPaneId] ?? defaultRows())
+						? (initialSettings.standaloneLayouts?.[standalone] ?? defaultRows())
+						: (initialSettings.pageLayouts[pane as SharedPaneId] ?? defaultRows())
 			)
 		)
 	);
@@ -81,20 +81,26 @@
 			campaign != null
 				? {
 						...initialSettings,
-						v: 1,
-						campaigns: { ...initialSettings.campaigns, [campaign]: toStoredRows(rows) },
+						version: 1,
+						campaignLayouts: { ...initialSettings.campaignLayouts, [campaign]: toStoredRows(rows) },
 						campaignLogOnly: { ...initialSettings.campaignLogOnly, [campaign]: campaignLogOnly }
 					}
 				: standalone != null
 					? {
 							...initialSettings,
-							v: 1,
-							standalones: { ...initialSettings.standalones, [standalone]: toStoredRows(rows) }
+							version: 1,
+							standaloneLayouts: {
+								...initialSettings.standaloneLayouts,
+								[standalone]: toStoredRows(rows)
+							}
 						}
 					: {
 							...initialSettings,
-							v: 1,
-							panes: { ...initialSettings.panes, [pane as SharedPaneId]: toStoredRows(rows) }
+							version: 1,
+							pageLayouts: {
+								...initialSettings.pageLayouts,
+								[pane as SharedPaneId]: toStoredRows(rows)
+							}
 						};
 		return JSON.stringify(next);
 	});

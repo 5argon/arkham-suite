@@ -11,7 +11,7 @@ import {
 	recordsByFamily,
 	returnToCodeFor
 } from '../records/campaign-family';
-import { tierOf } from '../records/play';
+import { difficultyOf } from '../records/play';
 
 export interface ScenarioXpStat {
 	scenario: string;
@@ -20,7 +20,7 @@ export interface ScenarioXpStat {
 	best: number;
 	total: number;
 	/** Best reward recorded per difficulty tier, e.g. `{ standard: 12, hard: 8 }`. */
-	bestByTier: Record<string, number>;
+	bestByDifficulty: Record<string, number>;
 }
 export interface CampaignScenarioXp {
 	family: string;
@@ -31,7 +31,7 @@ export interface CampaignScenarioXp {
 interface XpAgg {
 	best: number;
 	total: number;
-	byTier: Record<string, number>;
+	byDifficulty: Record<string, number>;
 }
 
 /** A scenario id as a title, for a scenario campaign-data has no name for. */
@@ -87,13 +87,13 @@ export function buildScenarioXp(
 		// A scenario with only an Extra choice answered is listed too.
 		const withChoice = new Set<string>();
 		for (const rec of recs) {
-			const tier = tierOf(rec);
+			const tier = difficultyOf(rec);
 			for (const [scenario, val] of Object.entries(rec.scenarioXp ?? {})) {
 				let s = xp.get(scenario);
-				if (!s) xp.set(scenario, (s = { best: 0, total: 0, byTier: {} }));
+				if (!s) xp.set(scenario, (s = { best: 0, total: 0, byDifficulty: {} }));
 				s.best = Math.max(s.best, val);
 				s.total += val;
-				s.byTier[tier] = Math.max(s.byTier[tier] ?? 0, val);
+				s.byDifficulty[tier] = Math.max(s.byDifficulty[tier] ?? 0, val);
 			}
 			for (const key of Object.keys(rec.scenarioChoices ?? {})) {
 				const dot = key.indexOf('.');
@@ -121,7 +121,7 @@ export function buildScenarioXp(
 					name: scenarioDisplayName(scenario, names, orderIndex),
 					best: x?.best ?? 0,
 					total: x?.total ?? 0,
-					bestByTier: x?.byTier ?? {}
+					bestByDifficulty: x?.byDifficulty ?? {}
 				};
 			});
 		out.push({ family, name: log.db.name, scenarios });

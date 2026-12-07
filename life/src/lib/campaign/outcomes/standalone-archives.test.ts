@@ -36,7 +36,7 @@ const inserted = (
 	date: number
 ): InsertedStandalonePlay => ({
 	scenario: 'curse_of_the_rougarou',
-	tier: 'hard',
+	difficulty: 'hard',
 	date,
 	resolution,
 	victoryDisplay: 7,
@@ -62,7 +62,7 @@ describe('buildStandaloneArchives', () => {
 		expect(stat.won).toBe(1);
 		expect(stat.lost).toBe(3);
 		expect(stat.bestVictoryDisplay).toBe(7);
-		expect(stat.plays).toEqual({ total: 4, byTier: { standard: 1, hard: 3 } });
+		expect(stat.plays).toEqual({ total: 4, byDifficulty: { standard: 1, hard: 3 } });
 		expect(stat.insertedPlays).toBe(3);
 		expect(stat.insertedLost).toBe(2);
 	});

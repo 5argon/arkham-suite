@@ -8,6 +8,6 @@
 
 <ProfilePane title={m.cards_index_title()} needs="playerCards" nav={(_, base) => cardsNav(base)}>
 	{#snippet children(data)}
-		<ProfileWidgets rows={data.settings.panes.cardsHome} payload={data} />
+		<ProfileWidgets rows={data.settings.pageLayouts.cardsHome} payload={data} />
 	{/snippet}
 </ProfilePane>

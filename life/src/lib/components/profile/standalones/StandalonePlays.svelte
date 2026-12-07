@@ -36,7 +36,7 @@
 			<td class={widgetTableCell}>
 				<div class="flex flex-col">
 					<FinishDate ms={h.date} />
-					<span class="text-primary-500 text-xs">{difficultyLabel(h.tier)}</span>
+					<span class="text-primary-500 text-xs">{difficultyLabel(h.difficulty)}</span>
 					{#if h.hostFamily}
 						<span class="text-primary-400 text-xs"
 							>{m.standalones_plays_inside({ campaign: campaignName(h.hostFamily) })}</span

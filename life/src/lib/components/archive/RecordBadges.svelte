@@ -5,7 +5,7 @@ and name), player count and the solo style.
 -->
 <script lang="ts">
 	import PlayerCount from '$lib/components/campaign/PlayerCount.svelte';
-	import type { DifficultyTier } from '$lib/campaign/profile/profile-settings';
+	import type { Difficulty } from '$lib/campaign/profile/profile-settings';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import {
 		Chip,
@@ -35,7 +35,7 @@ and name), player count and the solo style.
 {/if}
 <Chip>
 	<span class="inline-flex items-center gap-1">
-		<DifficultyCoin tier={difficulty as DifficultyTier} size="size-4" />
+		<DifficultyCoin difficulty={difficulty as Difficulty} size="size-4" />
 		{difficultyLabel(difficulty)}
 	</span>
 </Chip>

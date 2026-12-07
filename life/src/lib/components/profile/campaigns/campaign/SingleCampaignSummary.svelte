@@ -9,7 +9,7 @@
 		type ClearGridRow,
 		type CampaignEndings
 	} from '$lib/campaign/outcomes/clear-status';
-	import type { DifficultyTier } from '$lib/campaign/profile/profile-settings';
+	import type { Difficulty } from '$lib/campaign/profile/profile-settings';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import { trackedTierList } from '$lib/campaign/records/tracking';
 	import { capitalizeFirst } from '$lib/campaign/utils/entry-text';
@@ -27,17 +27,17 @@
 		record,
 		clear,
 		endings,
-		trackedTiers,
+		trackedDifficulties,
 		logOnly = false
 	}: {
 		record: WinLossRecord | null;
 		clear: ClearGridRow | null;
 		endings: CampaignEndings | null;
-		trackedTiers: DifficultyTier[];
+		trackedDifficulties: Difficulty[];
 		logOnly?: boolean;
 	} = $props();
 
-	const tiers = $derived(trackedTierList(trackedTiers));
+	const tiers = $derived(trackedTierList(trackedDifficulties));
 	const stateMeta: Record<string, { label: string; cls: string }> = {
 		cleared: {
 			label: m.campaign_summary_state_cleared(),
@@ -70,7 +70,7 @@
 
 	// The clear-state badge wears the best ending face reached at that tier.
 	const reachedBestAtTier = (t: string): boolean =>
-		sortedEndings.some((e) => e.kind === 'best' && (e.tally.byTier[t] ?? 0) > 0);
+		sortedEndings.some((e) => e.kind === 'best' && (e.tally.byDifficulty[t] ?? 0) > 0);
 	function clearIcon(st: string, t: string): FaIconType | null {
 		if (st === 'cleared')
 			return reachedBestAtTier(t) ? FaIconType.EndingBetterWin : FaIconType.EndingWin;
@@ -89,8 +89,8 @@
 
 		<div class="space-y-2">
 			{#each tiers as t (t)}
-				{@const tr = record?.byTier?.[t]}
-				{@const st = clear?.byTier?.[t] ?? 'blank'}
+				{@const tr = record?.byDifficulty?.[t]}
+				{@const st = clear?.byDifficulty?.[t] ?? 'blank'}
 				{@const icon = clearIcon(st, t)}
 				<div class="border-primary-200 dark:border-primary-700 rounded border p-2.5">
 					<div class="flex items-center gap-2 text-sm">
@@ -128,7 +128,7 @@
 					{#if sortedEndings.length}
 						<div class="mt-2 flex flex-wrap gap-2.5">
 							{#each sortedEndings as e (e.key)}
-								{@const n = e.tally.byTier[t] ?? 0}
+								{@const n = e.tally.byDifficulty[t] ?? 0}
 								<OutcomeFace
 									kind={e.kind}
 									reached={n > 0}

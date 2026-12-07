@@ -55,7 +55,7 @@ export function tallyEndings(
 	for (const r of rules.endings ?? []) out[r.id] = emptyTally();
 	for (const p of plays) {
 		const hit = (rules.endings ?? []).find((r) => reachedEnding(p, rules.scenario, r));
-		if (hit) bumpTally(out[hit.id], p.tier);
+		if (hit) bumpTally(out[hit.id], p.difficulty);
 	}
 	return out;
 }

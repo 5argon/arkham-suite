@@ -68,7 +68,7 @@ describe('buildNotz', () => {
 
 	it('tallies The Gathering per difficulty, with Lita recruited derived from the absence of lita_finds_others', () => {
 		expect(n.gathering.houseStanding.total).toBe(2); // A + C
-		expect(n.gathering.houseStanding.byTier).toEqual({ standard: 2 });
+		expect(n.gathering.houseStanding.byDifficulty).toEqual({ standard: 2 });
 		expect(n.gathering.houseBurned.total).toBe(1); // B (hard)
 		expect(n.gathering.litaRecruited.total).toBe(2); // A + C reached the Gathering without finding others
 		expect(n.gathering.litaFindsOthers.total).toBe(1); // B
@@ -76,11 +76,11 @@ describe('buildNotz', () => {
 
 	it("splits the Ghoul Priest's fate by where he was defeated, if at all", () => {
 		expect(n.ghoulPriest.defeatedInGathering.total).toBe(1); // C — the Gathering without the note
-		expect(n.ghoulPriest.defeatedInGathering.byTier).toEqual({ standard: 1 });
+		expect(n.ghoulPriest.defeatedInGathering.byDifficulty).toEqual({ standard: 1 });
 		expect(n.ghoulPriest.defeatedInMidnightMasks.total).toBe(1); // B — recorded and crossed
-		expect(n.ghoulPriest.defeatedInMidnightMasks.byTier).toEqual({ hard: 1 });
+		expect(n.ghoulPriest.defeatedInMidnightMasks.byDifficulty).toEqual({ hard: 1 });
 		expect(n.ghoulPriest.aliveInDevourerBelow.total).toBe(1); // A — recorded, not crossed
-		expect(n.ghoulPriest.aliveInDevourerBelow.byTier).toEqual({ standard: 1 });
+		expect(n.ghoulPriest.aliveInDevourerBelow.byDifficulty).toEqual({ standard: 1 });
 	});
 
 	it('tracks the per-cultist manhunt, lifetime totals, and the best single-play haul', () => {
@@ -91,8 +91,8 @@ describe('buildNotz', () => {
 		expect(n.midnightMasks.totalInterrogated).toBe(6); // 2 + 4
 		expect(n.midnightMasks.totalEscaped).toBe(1);
 		expect(n.midnightMasks.bestHaul).toEqual([
-			{ tier: 'standard', caught: 2 },
-			{ tier: 'hard', caught: 4 }
+			{ difficulty: 'standard', caught: 2 },
+			{ difficulty: 'hard', caught: 4 }
 		]);
 		expect(n.midnightMasks.pastMidnight.total).toBe(1);
 	});
@@ -118,7 +118,7 @@ describe('buildNotz', () => {
 	it('counts only WON, core-only clears in the purist feat (and their investigators)', () => {
 		// A: won + core-only ✓. B: won but not core-only ✗. C: core-only but lost ✗.
 		expect(n.purist.coreOnlyClears.total).toBe(1);
-		expect(n.purist.coreOnlyClears.byTier).toEqual({ standard: 1 });
+		expect(n.purist.coreOnlyClears.byDifficulty).toEqual({ standard: 1 });
 		expect(n.purist.investigators.map((i) => [i.code, i.clears.total])).toEqual([['01001', 1]]);
 	});
 });

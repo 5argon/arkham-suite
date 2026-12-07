@@ -42,7 +42,9 @@ export function namedInsightDecks(
 	decks: InsightDeck[],
 	history: DeckHistoryEntry[]
 ): InsightDeck[] {
-	const named = new Set(history.flatMap((d) => (d.campaign || d.free ? [d.id] : [])));
+	const named = new Set(
+		history.flatMap((d) => (d.campaign || d.source === 'detached' ? [d.id] : []))
+	);
 	return decks.map(({ id, ...deck }) => (id && named.has(id) ? { id, ...deck } : deck));
 }
 
@@ -63,13 +65,13 @@ function joinDecks(
 		const { owner, trauma, ...deck } = d;
 		const member = owner ? memberCodes.indexOf(owner) : -1;
 		const c = d.campaignId ? listed.get(d.campaignId) : undefined;
-		const outcome = d.campaignId ? outcomes[d.campaignId] : undefined;
+		const play = d.campaignId ? outcomes[d.campaignId] : undefined;
 		return {
 			...deck,
 			// Only a tracked campaign's trauma counts, like its outcome, and only while the profile shows it.
-			...(showTrauma && trauma && outcome ? { trauma } : {}),
+			...(showTrauma && trauma && play ? { trauma } : {}),
 			// What a deck ran, and whose it is, is told only for a deck that is named.
-			...(c || d.free
+			...(c || d.source === 'detached'
 				? { member: member < 0 ? undefined : member }
 				: {
 						cards: [],
@@ -86,14 +88,14 @@ function joinDecks(
 			campaign: c
 				? {
 						title: c.title,
-						code: c.campaignCode,
+						campaignCode: c.campaignCode,
 						difficulty: c.difficulty,
 						playerCount: c.playerCount,
 						...(c.multiHanded ? { multiHanded: true as const } : {})
 					}
 				: null,
-			outcome: outcome?.state ?? null,
-			tier: outcome?.state ? outcome.tier : null
+			outcome: play?.outcome ?? null,
+			difficulty: play?.outcome ? play.difficulty : null
 		};
 	});
 }
@@ -113,8 +115,8 @@ function deckChoices(decks: DeckHistoryEntry[]): DeckChoice[] {
 	for (const d of decks) {
 		if (!d.options) continue;
 		const key = [
-			d.options.faction,
-			d.options.factions?.join('/'),
+			d.options.class,
+			d.options.classes?.join('/'),
 			d.options.option,
 			d.options.deckSize
 		]
@@ -145,16 +147,16 @@ function investigatorCareers(
 				...ran.get(code),
 				code,
 				...deckSums(decks),
-				cls: decks[0].cls,
+				class: decks[0].class,
 				firstPlayed: dates.length ? Math.min(...dates) : null,
 				lastPlayed: dates.length ? Math.max(...dates) : null,
 				choices: deckChoices(decks),
 				unrecordedChoices: decks.filter(
 					(d) => !d.options && deckBackAsksForChoice(code, d.parallel)
 				).length,
-				parallel: decks.filter((d) => d.parallel).length,
-				parallelFront: decks.filter((d) => hasParallelFront(d.parallel)).length,
-				parallelBack: decks.filter((d) => hasParallelBack(d.parallel)).length
+				parallelDecks: decks.filter((d) => d.parallel).length,
+				parallelFrontDecks: decks.filter((d) => hasParallelFront(d.parallel)).length,
+				parallelBackDecks: decks.filter((d) => hasParallelBack(d.parallel)).length
 			};
 		})
 		.sort(
@@ -166,10 +168,10 @@ function investigatorCareers(
 }
 
 function classCareers(history: DeckHistoryEntry[]): ClassCareer[] {
-	const by = groupBy(history, (d) => d.cls);
+	const by = groupBy(history, (d) => d.class);
 	return PLAYER_CLASSES.flatMap((cls): ClassCareer[] => {
 		const decks = by.get(cls);
-		return decks ? [{ cls, ...deckSums(decks) }] : [];
+		return decks ? [{ class: cls, ...deckSums(decks) }] : [];
 	});
 }
 

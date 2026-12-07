@@ -12,8 +12,8 @@ export function tallyReward(reward: RewardDef, plays: readonly Play[]): Tally {
 }
 
 /** A reward earned on one difficulty. Some players only use a reward on the difficulty they earned it. */
-export interface RewardTier {
-	tier: string;
+export interface RewardDifficulty {
+	difficulty: string;
 	plays: number;
 	/** The earliest finish date among those plays; null when none is dated. */
 	firstDate: number | null;
@@ -26,7 +26,7 @@ export interface RewardUnlock {
 	/** Plays that earned it, per difficulty. */
 	earned: Tally;
 	/** Each difficulty it was earned on, in difficulty order. */
-	tiers: RewardTier[];
+	difficulties: RewardDifficulty[];
 	/** The earliest finish date among those plays; null when none is dated. */
 	firstDate: number | null;
 }
@@ -47,18 +47,28 @@ export function buildRewards(records: readonly CampaignRecord[]): RewardUnlock[]
 	}
 	return REWARDS.map((r) => {
 		const earned = emptyTally();
-		const firstByTier: Record<string, number | null> = {};
+		const firstByDifficulty: Record<string, number | null> = {};
 		for (const p of byCatalogue.get(r.catalogue) ?? []) {
 			if (!r.earned(p)) continue;
-			bumpTally(earned, p.tier);
-			firstByTier[p.tier] = earlier(firstByTier[p.tier] ?? null, p.rec.finishDate ?? null);
+			bumpTally(earned, p.difficulty);
+			firstByDifficulty[p.difficulty] = earlier(
+				firstByDifficulty[p.difficulty] ?? null,
+				p.rec.finishDate ?? null
+			);
 		}
-		const tiers = orderedDifficulties(earned.byTier).map((tier) => ({
-			tier,
-			plays: earned.byTier[tier],
-			firstDate: firstByTier[tier] ?? null
+		const difficulties = orderedDifficulties(earned.byDifficulty).map((difficulty) => ({
+			difficulty,
+			plays: earned.byDifficulty[difficulty],
+			firstDate: firstByDifficulty[difficulty] ?? null
 		}));
-		const firstDate = tiers.reduce<number | null>((d, t) => earlier(d, t.firstDate), null);
-		return { code: r.code, catalogue: r.catalogue, scenario: r.scenario, earned, tiers, firstDate };
+		const firstDate = difficulties.reduce<number | null>((d, t) => earlier(d, t.firstDate), null);
+		return {
+			code: r.code,
+			catalogue: r.catalogue,
+			scenario: r.scenario,
+			earned,
+			difficulties,
+			firstDate
+		};
 	});
 }

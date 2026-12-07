@@ -3,7 +3,7 @@
  * campaign-data injects into the base campaign under the same family and id, counts toward the
  * base family.
  */
-import { byDifficulty } from '../utils/difficulty';
+import { inDifficultyOrder } from '../utils/difficulty';
 import {
 	achievementsFor,
 	evaluateAchievement,
@@ -15,12 +15,12 @@ import {
 	type EnAchievement
 } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
-import { tierOf } from '../records/play';
+import { difficultyOf } from '../records/play';
 import { manualTickKey } from '../records/recorded-state';
 import { tskTrustAchievements } from '../campaigns/tsk/rules';
 import { achievementFamilyOf } from '../records/campaign-family';
 import { tierTracked } from '../records/tracking';
-import type { DifficultyTier } from '../profile/profile-settings';
+import type { Difficulty } from '../profile/profile-settings';
 
 /** One sub-item of a `list` achievement (e.g. each survivor in "There and Back Again"). */
 export interface ProfileAchievementItem {
@@ -36,7 +36,7 @@ export interface ProfileFamilyAchievement {
 	inferred: boolean;
 	/** Plays that earned it. */
 	earnCount: number;
-	earnedTiers: string[];
+	earnedDifficulties: string[];
 	/** `list` achievements only. */
 	items?: ProfileAchievementItem[];
 }
@@ -73,11 +73,14 @@ function ruleTiers(rule: AchievementInference | undefined): Set<string> | null {
 /** Whether earning it needs a play at a difficulty none of the tracked ones is: Expertise (Expert
  *  only), or a list whose items need a play at each difficulty (Waterfront Wet Work). Nothing does
  *  when every tier is tracked. */
-export function needsUntrackedTier(def: AchievementDef, trackedTiers: DifficultyTier[]): boolean {
+export function needsUntrackedTier(
+	def: AchievementDef,
+	trackedDifficulties: Difficulty[]
+): boolean {
 	const rules = [def.infer, ...Object.values(def.itemInfer ?? {})];
 	return rules.some((rule) => {
 		const tiers = ruleTiers(rule);
-		return tiers !== null && ![...tiers].some((t) => tierTracked(t, trackedTiers));
+		return tiers !== null && ![...tiers].some((t) => tierTracked(t, trackedDifficulties));
 	});
 }
 
@@ -116,7 +119,7 @@ export interface AchievementTierStats {
 	earned: boolean;
 	/** Plays that earned it. */
 	earnCount: number;
-	earnedTiers: string[];
+	earnedDifficulties: string[];
 	/** `list` achievements only: each item, earned in any play (inferred or ticked). */
 	items?: Record<string, boolean>;
 }
@@ -129,7 +132,7 @@ export function aggregateOfficialTiered(
 	for (const rec of records) {
 		const log = getCampaignLog(rec.campaignCode);
 		if (!log) continue;
-		const tier = tierOf(rec);
+		const tier = difficultyOf(rec);
 		for (const a of achievementsFor(log)) {
 			const family = achievementFamilyOf(log, a.def.family);
 			const isList = a.def.type === 'list' && Array.isArray(a.def.items);
@@ -145,7 +148,7 @@ export function aggregateOfficialTiered(
 					family,
 					earned: false,
 					earnCount: 0,
-					earnedTiers: [],
+					earnedDifficulties: [],
 					_tiers: new Set()
 				};
 				if (isList) e.items = {};
@@ -168,7 +171,7 @@ export function aggregateOfficialTiered(
 	const byFamily = new Map<string, AchievementTierStats[]>();
 	for (const e of byKey.values()) {
 		const { _tiers, ...stats } = e;
-		stats.earnedTiers = byDifficulty([..._tiers]);
+		stats.earnedDifficulties = inDifficultyOrder([..._tiers]);
 		const arr = byFamily.get(stats.family);
 		if (arr) arr.push(stats);
 		else byFamily.set(stats.family, [stats]);

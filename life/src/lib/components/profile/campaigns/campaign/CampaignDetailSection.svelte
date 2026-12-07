@@ -31,7 +31,7 @@
 		{#if resolved}
 			<CampaignBanner slug={resolved.slug} name={resolved.name} />
 			<ProfileWidgets
-				rows={data.settings.campaigns[resolved.slug] ?? defaultCampaignLayout(resolved.slug)}
+				rows={data.settings.campaignLayouts[resolved.slug] ?? defaultCampaignLayout(resolved.slug)}
 				payload={data}
 				campaign={resolved}
 			/>

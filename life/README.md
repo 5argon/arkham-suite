@@ -42,7 +42,7 @@ A **single campaign** can be handed to another player with "Export this campaign
 A **Profile** is the rendered, computed view of a _subject_ — the whole account, one player, or one play group — at `/p/private/[uid]`. It is built from the Database, never edited directly.
 
 - **Pane** — a page within a profile. The hierarchy is `home → { campaigns → campaign detail, cards → card-class detail, investigators → investigator-class detail }` (`PaneId`).
-- **Widget** — one customizable unit placed on a pane (e.g. Campaign Clear Grid, Calendar, Achievements, Player Cards Usage, Most Used Investigators, **Win/Loss Record**). The full catalogue is in `src/lib/campaign/profile/profile-widgets.ts`; each user's per-pane layout is the `ProfileSettings` document in `src/lib/campaign/profile/profile-settings.ts`. Widgets are reordered/hidden per pane; the global `ownedProducts` + `trackedTiers` scope decides what counts (unearned slots are "blanks"), and a widget may override that scope.
+- **Widget** — one customizable unit placed on a pane (e.g. Campaign Clear Grid, Calendar, Achievements, Player Cards Usage, Most Used Investigators, **Win/Loss Record**). The full catalogue is in `src/lib/campaign/profile/profile-widgets.ts`; each user's per-pane layout is the `ProfileSettings` document in `src/lib/campaign/profile/profile-settings.ts`. Widgets are reordered/hidden per pane; the global `ownedProducts` + `trackedDifficulties` scope decides what counts (unearned slots are "blanks"), and a widget may override that scope.
 - **Win/Loss Record** — the widget showing a lifetime win / loss / special / in-progress tally per campaign family.
 
 ### Compiled Profile

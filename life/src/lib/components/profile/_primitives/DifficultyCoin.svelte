@@ -1,9 +1,9 @@
 <!-- @component A difficulty's symbol on a dark coin, each harder difficulty a little more intense; hovers to the difficulty's name when given a `tip`. -->
 <script lang="ts" module>
-	import type { DifficultyTier } from '$lib/campaign/profile/profile-settings';
+	import type { Difficulty } from '$lib/campaign/profile/profile-settings';
 
 	/** Each harder difficulty's mark a little more intense. */
-	const MARK_TONE: Record<DifficultyTier, string> = {
+	const MARK_TONE: Record<Difficulty, string> = {
 		easy: 'text-amber-100',
 		standard: 'text-amber-200',
 		hard: 'text-amber-400',
@@ -17,11 +17,11 @@
 	import type { HoverTipState } from './hover-tip.svelte';
 
 	let {
-		tier,
+		difficulty,
 		size = 'size-5',
 		tip
 	}: {
-		tier: DifficultyTier;
+		difficulty: Difficulty;
 		/** Tailwind size classes. */
 		size?: string;
 		/** Shows the difficulty's name on hover. */
@@ -31,12 +31,12 @@
 
 <span
 	role="img"
-	aria-label={difficultyLabel(tier)}
+	aria-label={difficultyLabel(difficulty)}
 	class="flex shrink-0 items-center justify-center rounded-full bg-black/65 {size} {MARK_TONE[
-		tier
+		difficulty
 	]} {tip ? 'cursor-default' : ''}"
-	onmouseenter={tip ? (e) => tip.showText(difficultyLabel(tier), e) : undefined}
+	onmouseenter={tip ? (e) => tip.showText(difficultyLabel(difficulty), e) : undefined}
 	onmouseleave={tip?.hide}
 >
-	<DifficultyMark {tier} class="size-[70%]" />
+	<DifficultyMark {difficulty} class="size-[70%]" />
 </span>

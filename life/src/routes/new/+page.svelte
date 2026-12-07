@@ -14,9 +14,9 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import { playerCardsOnly } from '$lib/features';
 	import {
-		ALL_TIERS,
+		ALL_DIFFICULTIES,
 		type DateDetail,
-		type DifficultyTier
+		type Difficulty
 	} from '$lib/campaign/profile/profile-settings';
 	import {
 		DEFAULT_NEW_DATABASE_ANSWERS,
@@ -87,10 +87,10 @@
 		{ value: true, label: m.database_new_leave_out() }
 	];
 
-	function toggleTier(t: DifficultyTier) {
+	function toggleTier(t: Difficulty) {
 		answers.tiers = answers.tiers.includes(t)
 			? answers.tiers.filter((x) => x !== t)
-			: ALL_TIERS.filter((x) => x === t || answers.tiers.includes(x));
+			: ALL_DIFFICULTIES.filter((x) => x === t || answers.tiers.includes(x));
 	}
 
 	const canCreate = $derived(!busy && (!steps.includes('difficulty') || answers.tiers.length > 0));
@@ -253,7 +253,7 @@
 							{m.database_new_tiers_help()}
 						</p>
 						<div class="flex flex-wrap gap-4">
-							{#each ALL_TIERS as t (t)}
+							{#each ALL_DIFFICULTIES as t (t)}
 								<Checkbox
 									label={difficultyLabel(t)}
 									checked={answers.tiers.includes(t)}

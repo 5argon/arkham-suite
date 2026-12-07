@@ -49,7 +49,7 @@
 				</div>
 			</div>
 			<ProfileWidgets
-				rows={data.settings.standalones?.[key] ?? defaultStandaloneLayout(key)}
+				rows={data.settings.standaloneLayouts?.[key] ?? defaultStandaloneLayout(key)}
 				payload={data}
 				standalone={key}
 			/>

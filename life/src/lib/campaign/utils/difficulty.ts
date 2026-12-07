@@ -1,10 +1,10 @@
 /** Labels and ordering for the four difficulty tiers, shared by every per-difficulty breakdown. */
 import * as m from '$lib/paraglide/messages.js';
-import { ALL_TIERS, type DifficultyTier } from '../profile/profile-settings';
+import { ALL_DIFFICULTIES, type Difficulty } from '../profile/profile-settings';
 import type { Tally } from './tally';
 
 /** Easiest to hardest. */
-export const DIFFICULTY_ORDER: readonly DifficultyTier[] = ALL_TIERS;
+export const DIFFICULTY_ORDER: readonly Difficulty[] = ALL_DIFFICULTIES;
 
 /** Unknown tier ids pass through. */
 export function difficultyLabel(tier: string): string {
@@ -22,28 +22,28 @@ export function nTimes(n: number): string {
 }
 
 /** The tiers present in a per-tier map: known tiers in order, then unknown ones as they appear. */
-export function orderedDifficulties(byTier: Record<string, number>): string[] {
-	const known: string[] = DIFFICULTY_ORDER.filter((t) => t in byTier);
-	const extra = Object.keys(byTier).filter(
+export function orderedDifficulties(byDifficulty: Record<string, number>): string[] {
+	const known: string[] = DIFFICULTY_ORDER.filter((t) => t in byDifficulty);
+	const extra = Object.keys(byDifficulty).filter(
 		(t) => !(DIFFICULTY_ORDER as readonly string[]).includes(t)
 	);
 	return [...known, ...extra];
 }
 
 /** Tier ids easiest to hardest, unknown ones last in their original order. */
-export function byDifficulty(tiers: string[]): string[] {
+export function inDifficultyOrder(tiers: string[]): string[] {
 	return orderedDifficulties(Object.fromEntries(tiers.map((t) => [t, 1])));
 }
 
 /** e.g. "Standard 4 times, Hard 1 time" — positive tiers only, each value rendered by `fmt`. */
 export function difficultyBreakdown(
-	byTier: Record<string, number>,
+	byDifficulty: Record<string, number>,
 	fmt: (n: number) => string = nTimes,
 	sep = ', '
 ): string {
-	return orderedDifficulties(byTier)
-		.filter((t) => (byTier[t] ?? 0) > 0)
-		.map((t) => `${difficultyLabel(t)} ${fmt(byTier[t])}`)
+	return orderedDifficulties(byDifficulty)
+		.filter((t) => (byDifficulty[t] ?? 0) > 0)
+		.map((t) => `${difficultyLabel(t)} ${fmt(byDifficulty[t])}`)
 		.join(sep);
 }
 
@@ -58,8 +58,8 @@ export function tallyDetail(
 	if (c === 0) return zero();
 	const base = some(nTimes(c));
 	const bd =
-		t && Object.keys(t.byTier).length > 1
-			? difficultyBreakdown(t.byTier, (n) => `×${n}`, ' · ')
+		t && Object.keys(t.byDifficulty).length > 1
+			? difficultyBreakdown(t.byDifficulty, (n) => `×${n}`, ' · ')
 			: '';
 	return bd ? `${base} · ${bd}` : base;
 }

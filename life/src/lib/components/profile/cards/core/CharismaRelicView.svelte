@@ -7,7 +7,7 @@
 		spotlightCopies,
 		type InsightRowDef
 	} from '$lib/campaign/utils/card-filters';
-	import type { CountedDecks, DeckSource } from '$lib/campaign/decks/deck-views';
+	import type { CountedDecks, CountSource } from '$lib/campaign/decks/deck-views';
 	import type { CardStat, DeckTopEntry, InsightDeck } from '$lib/profile/profile-types';
 	import * as m from '$lib/paraglide/messages.js';
 	import CardSpotlightView from '../CardSpotlightView.svelte';
@@ -27,7 +27,7 @@
 		/** Decklists the rows are a share of. */
 		lists: number;
 		/** Where the rows find their decks. */
-		source: DeckSource;
+		source: CountSource;
 		/** The decks behind a card's count. */
 		decksRunning: (code: CardCode) => CountedDecks;
 		/** The decks with the most allies, most first. */

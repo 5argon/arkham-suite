@@ -7,5 +7,5 @@ export function countDetail(
 	zero: () => string,
 	some: (times: string) => string
 ): string {
-	return tallyDetail({ total: count, byTier: {} }, zero, some);
+	return tallyDetail({ total: count, byDifficulty: {} }, zero, some);
 }

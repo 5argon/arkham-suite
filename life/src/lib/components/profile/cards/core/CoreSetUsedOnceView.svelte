@@ -38,7 +38,7 @@
 						<PlayedIn
 							investigator={it.use.investigator}
 							campaign={{
-								code: it.use.campaignCode,
+								campaignCode: it.use.campaignCode,
 								title: it.use.campaignTitle,
 								difficulty: it.use.difficulty
 							}}

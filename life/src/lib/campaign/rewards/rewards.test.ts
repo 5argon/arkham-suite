@@ -44,10 +44,10 @@ describe('buildRewards', () => {
 			],
 			COLLECTOR_CODE
 		);
-		expect(r.earned).toEqual({ total: 2, byTier: { standard: 1, hard: 1 } });
-		expect(r.tiers).toEqual([
-			{ tier: 'standard', plays: 1, firstDate: 200 },
-			{ tier: 'hard', plays: 1, firstDate: 100 }
+		expect(r.earned).toEqual({ total: 2, byDifficulty: { standard: 1, hard: 1 } });
+		expect(r.difficulties).toEqual([
+			{ difficulty: 'standard', plays: 1, firstDate: 200 },
+			{ difficulty: 'hard', plays: 1, firstDate: 100 }
 		]);
 		expect(r.firstDate).toBe(100);
 	});
@@ -89,8 +89,8 @@ describe('buildRewards', () => {
 			scenarioResolutions: { ttn: 'R2' },
 			scenarioChoices: { 'ttn.ask_control_aziza': 'yes' }
 		});
-		expect(unlocked([inserted], AZIZA_STEER_REWARD_CODE).tiers).toEqual([
-			{ tier: 'hard', plays: 1, firstDate: null }
+		expect(unlocked([inserted], AZIZA_STEER_REWARD_CODE).difficulties).toEqual([
+			{ difficulty: 'hard', plays: 1, firstDate: null }
 		]);
 	});
 });

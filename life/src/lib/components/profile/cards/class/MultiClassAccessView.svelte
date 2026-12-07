@@ -4,7 +4,7 @@
 	import { CardLine } from '@5argon/arkham-life-ui';
 	import type { ArkhamInlineIcon, Card } from '@5argon/arkham-kohaku';
 	import { cardLabel } from '$lib/campaign/decks/card-views';
-	import { countedDecks, type DeckSource } from '$lib/campaign/decks/deck-views';
+	import { countedDecks, type CountSource } from '$lib/campaign/decks/deck-views';
 	import { multiClassGroups } from '$lib/campaign/utils/card-filters';
 	import {
 		classTone,
@@ -24,7 +24,7 @@
 		/** The multi-class cards there are to run. */
 		cards: Card[];
 		access: MultiClassAccess;
-		source: DeckSource;
+		source: CountSource;
 	} = $props();
 
 	const groups = $derived(multiClassGroups(cards));

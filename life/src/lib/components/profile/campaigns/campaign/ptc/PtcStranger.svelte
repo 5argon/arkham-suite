@@ -58,7 +58,7 @@
 							{#if s.max}
 								<CountWithBreakdown
 									value={s.max}
-									byTier={s.byTier}
+									byDifficulty={s.byDifficulty}
 									format={String}
 									class="{COUNT_ACCENT} font-semibold"
 								/>

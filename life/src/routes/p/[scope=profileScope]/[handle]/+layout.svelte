@@ -85,7 +85,7 @@
 						: null;
 		// The card forms follow the shown profile's taboo setting; they are kept apart for each, so a
 		// switch between profiles never mixes them.
-		countTaboo(built?.settings.taboo === true);
+		countTaboo(built?.settings.countLatestTaboo === true);
 		return built && { ...built, settings: shownSettings(built.settings, features) };
 	});
 	setProfileContext({

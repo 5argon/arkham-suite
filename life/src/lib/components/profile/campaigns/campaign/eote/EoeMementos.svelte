@@ -5,12 +5,12 @@
 	import { EOE_MEMENTO_CODES } from '$lib/campaign/campaigns/eoe';
 	import { CardScanWall } from '$lib/components/profile/_primitives';
 
-	let { cardUsage }: { cardUsage: Record<CardCode, number> } = $props();
+	let { cardsInPlay }: { cardsInPlay: Record<CardCode, number> } = $props();
 
 	const items = $derived(
 		EOE_MEMENTO_CODES.flatMap((code) => {
 			const card = cardByCode(code);
-			return card ? [{ card, count: cardUsage[code] ?? 0 }] : [];
+			return card ? [{ card, count: cardsInPlay[code] ?? 0 }] : [];
 		})
 	);
 </script>

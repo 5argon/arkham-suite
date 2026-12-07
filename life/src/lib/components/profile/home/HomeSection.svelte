@@ -8,6 +8,6 @@
 
 <ProfilePane title={m.home_page_title()} needs="either" nav={homeNav}>
 	{#snippet children(data)}
-		<ProfileWidgets rows={data.settings.panes.home} payload={data} />
+		<ProfileWidgets rows={data.settings.pageLayouts.home} payload={data} />
 	{/snippet}
 </ProfilePane>

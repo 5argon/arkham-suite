@@ -7,7 +7,7 @@ import { chapterOf } from '$lib/campaign/decks/product-groups';
 import { isReleased } from '$lib/campaign/utils/ownership';
 import type {
 	DateDetail,
-	DifficultyTier,
+	Difficulty,
 	ProfileSettings,
 	TrackedCampaignGroup
 } from './profile-settings';
@@ -33,7 +33,7 @@ export interface NewDatabaseAnswers {
 	trackStandalones: boolean;
 	/** A campaign's own scenarios played in Standalone Mode. */
 	trackCampaignStandalones: boolean;
-	tiers: DifficultyTier[];
+	tiers: Difficulty[];
 }
 
 export const DEFAULT_NEW_DATABASE_ANSWERS: NewDatabaseAnswers = {
@@ -111,7 +111,7 @@ export function newDatabaseSettings(
 	return {
 		...(playerCardsOnly
 			? {}
-			: { hideCampaigns: a.shows === 'cards', hidePlayerCards: a.shows === 'campaigns' }),
+			: { showCampaigns: a.shows !== 'cards', showPlayerCards: a.shows !== 'campaigns' }),
 		stripCampaignNames: !a.campaignNames,
 		stripDeckNames: !a.deckNames,
 		dateDetail: a.dates,
@@ -122,6 +122,6 @@ export function newDatabaseSettings(
 		chapterTwoCardsOnly: a.chapterTwoCardsOnly,
 		trackStandalones: a.trackStandalones,
 		trackCampaignStandalones: a.trackStandalones && a.trackCampaignStandalones,
-		trackedTiers: [...a.tiers]
+		trackedDifficulties: [...a.tiers]
 	};
 }

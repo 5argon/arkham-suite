@@ -25,8 +25,8 @@
 
 	const withData = $derived(scenarios.filter((c) => c.scenarios.length > 0));
 
-	function tierBreakdown(vd: boolean, byTier: Record<string, number> | undefined): string {
-		const b = byTier ?? {};
+	function tierBreakdown(vd: boolean, byDifficulty: Record<string, number> | undefined): string {
+		const b = byDifficulty ?? {};
 		return orderedDifficulties(b)
 			.filter((t) => b[t] != null)
 			.map((t) => rewardBreakdownEntry(vd, difficultyLabel(t), b[t]))
@@ -66,10 +66,10 @@
 							{:else}
 								<span
 									role="img"
-									aria-label="{s.name} — {tierBreakdown(vd, s.bestByTier) ||
+									aria-label="{s.name} — {tierBreakdown(vd, s.bestByDifficulty) ||
 										rewardUnit(vd, s.best)}"
 									class="{COUNT_ACCENT} cursor-default font-semibold"
-									onmouseenter={(e) => tip.show(s.name, tierBreakdown(vd, s.bestByTier), e)}
+									onmouseenter={(e) => tip.show(s.name, tierBreakdown(vd, s.bestByDifficulty), e)}
 									onmouseleave={tip.hide}>{rewardUnit(vd, s.best)}</span
 								>
 							{/if}

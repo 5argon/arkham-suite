@@ -14,9 +14,9 @@
 	} from '$lib/campaign/outcomes/clear-status';
 	import {
 		ALL_CAMPAIGN_GROUPS,
-		ALL_TIERS,
+		ALL_DIFFICULTIES,
 		type CampaignGroup,
-		type DifficultyTier
+		type Difficulty
 	} from '$lib/campaign/profile/profile-settings';
 	import { slugForFamily } from '$lib/campaign/profile/profile-slugs';
 	import { trackedTierList } from '$lib/campaign/records/tracking';
@@ -44,7 +44,7 @@
 		winLoss,
 		endings,
 		campaigns,
-		trackedTiers,
+		trackedDifficulties,
 		playedFamilies,
 		logOnly = false
 	}: {
@@ -53,7 +53,7 @@
 		endings: CampaignEndings[];
 		/** Every listed campaign, for the summary. */
 		campaigns: ProfileCampaign[];
-		trackedTiers: DifficultyTier[];
+		trackedDifficulties: Difficulty[];
 		/** Families with a campaign page to link to. */
 		playedFamilies: ReadonlySet<string>;
 		/** Hides endings known only from the Extra tab. */
@@ -61,9 +61,11 @@
 	} = $props();
 
 	const profile = getProfileContext();
-	const tiers = $derived(ALL_TIERS.filter((t) => trackedTierList(trackedTiers).includes(t)));
+	const tiers = $derived(
+		ALL_DIFFICULTIES.filter((t) => trackedTierList(trackedDifficulties).includes(t))
+	);
 
-	let focus = $state<DifficultyTier | 'all'>('all');
+	let focus = $state<Difficulty | 'all'>('all');
 	const focusTier = $derived(focus === 'all' ? null : focus);
 	const tiles = $derived(campaignOverview(grid, winLoss, endings, tiers, focusTier));
 	const summary = $derived(overviewSummary(campaigns, winLoss, tiers, focusTier));
@@ -90,9 +92,9 @@
 		hovered ? tiles.find((t) => t.family === hovered?.family) : undefined
 	);
 
-	const tally = (total: number, byTier: Partial<Record<string, number>>) => ({
+	const tally = (total: number, byDifficulty: Partial<Record<string, number>>) => ({
 		total,
-		byTier: byTier as Record<string, number>
+		byDifficulty: byDifficulty as Record<string, number>
 	});
 	/** Splits a count between the original and its combined Return-to box, once any Return-to play is
 	 *  recorded and there is something to split. */
@@ -102,11 +104,11 @@
 			: '';
 	function lines(tile: OverviewTile): string[] {
 		return [
-			tallyDetail(tally(tile.plays, tile.playsByTier), m.home_overview_not_played, (times) =>
+			tallyDetail(tally(tile.plays, tile.playsByDifficulty), m.home_overview_not_played, (times) =>
 				m.home_overview_played({ times })
 			),
 			share(tile, tile.plays, tile.returnTo?.plays ?? 0),
-			tallyDetail(tally(tile.wins, tile.winsByTier), m.home_overview_not_cleared, (times) =>
+			tallyDetail(tally(tile.wins, tile.winsByDifficulty), m.home_overview_not_cleared, (times) =>
 				m.home_overview_cleared({ times })
 			),
 			share(tile, tile.wins, tile.returnTo?.wins ?? 0),
@@ -148,8 +150,8 @@
 							onmouseenter={(e) => tip.showText(difficultyLabel(t), e)}
 							onmouseleave={tip.hide}
 						>
-							<DifficultyCoin tier={t} />
-							<span class="tabular-nums">×{summary.byTier[t] ?? 0}</span>
+							<DifficultyCoin difficulty={t} />
+							<span class="tabular-nums">×{summary.byDifficulty[t] ?? 0}</span>
 						</span>
 					{/each}
 				</dd>
@@ -218,7 +220,7 @@
 								<CampaignSquare campaignCode={code} dimmed={!tile.lit}>
 									{#if tile.topTier}
 										<span class="absolute top-1 right-1">
-											<DifficultyCoin tier={tile.topTier} size="size-7" />
+											<DifficultyCoin difficulty={tile.topTier} size="size-7" />
 										</span>
 									{/if}
 								</CampaignSquare>
@@ -237,7 +239,7 @@
 				<p class="flex items-center gap-1.5 font-semibold">
 					<span class="min-w-0 truncate">{hoveredTile.name}</span>
 					{#if focusTier}
-						<DifficultyCoin tier={focusTier} size="size-4" />
+						<DifficultyCoin difficulty={focusTier} size="size-4" />
 						<span class="text-primary-500 dark:text-primary-400 shrink-0 font-normal"
 							>{difficultyLabel(focusTier)}</span
 						>

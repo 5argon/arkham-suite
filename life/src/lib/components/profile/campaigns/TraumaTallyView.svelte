@@ -143,7 +143,7 @@
 						{:else if !e.result}
 							<Chip>{m.campaigns_trauma_badge_casualty()}</Chip>
 						{/if}
-						<span class="text-primary-400 text-xs">{difficultyLabel(e.tier)}</span>
+						<span class="text-primary-400 text-xs">{difficultyLabel(e.difficulty)}</span>
 					</div>
 				</div>
 			{/each}

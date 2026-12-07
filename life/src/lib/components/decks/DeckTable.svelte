@@ -9,7 +9,7 @@ edit where it lives. While selecting, a click anywhere on a line but its buttons
 	import { Button, CardStrip, Checkbox, FaIconType } from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
 	import { deckFrontCode, investigatorName } from '$lib/campaign/decks/card-identity';
-	import type { DifficultyTier } from '$lib/campaign/profile/profile-settings';
+	import type { Difficulty } from '$lib/campaign/profile/profile-settings';
 	import CampaignBadge from '$lib/components/campaign/CampaignBadge.svelte';
 	import ComingSoon from '$lib/components/ComingSoon.svelte';
 	import { Chip, DifficultyCoin, FinishDate } from '$lib/components/profile/_primitives';
@@ -111,7 +111,7 @@ edit where it lives. While selecting, a click anywhere on a line but its buttons
 								>
 							{/if}
 							{#if d.record}
-								<DifficultyCoin tier={d.record.difficulty as DifficultyTier} size="size-3.5" />
+								<DifficultyCoin difficulty={d.record.difficulty as Difficulty} size="size-3.5" />
 							{/if}
 							{#if d.record?.draft}
 								<Chip class="bg-yellow-200 text-yellow-900 dark:bg-yellow-700 dark:text-yellow-100">

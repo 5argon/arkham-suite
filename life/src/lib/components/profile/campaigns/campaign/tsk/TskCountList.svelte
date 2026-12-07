@@ -21,7 +21,7 @@
 				label: r.label,
 				value: count,
 				text: count > 0 ? `×${count}` : '—',
-				detail: r.tally ? difficultyBreakdown(r.tally.byTier) : ''
+				detail: r.tally ? difficultyBreakdown(r.tally.byDifficulty) : ''
 			};
 		})
 	);

@@ -2,7 +2,7 @@
 <script lang="ts">
 	import { CardLine, CardStrip } from '@5argon/arkham-life-ui';
 	import { customizableRows } from '$lib/campaign/utils/card-filters';
-	import { countedDecks, type DeckSource } from '$lib/campaign/decks/deck-views';
+	import { countedDecks, type CountSource } from '$lib/campaign/decks/deck-views';
 	import { cardLabel } from '$lib/campaign/decks/card-views';
 	import type { Card } from '@5argon/arkham-kohaku';
 	import type { CustomizableUsage, DeckCustomization } from '$lib/profile/profile-types';
@@ -24,7 +24,7 @@
 	}: {
 		customizableUsage: CustomizableUsage;
 		/** Where the counts find their decks. */
-		source: DeckSource;
+		source: CountSource;
 	} = $props();
 
 	const rows = $derived(customizableRows(customizableUsage));

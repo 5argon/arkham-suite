@@ -18,13 +18,13 @@
 	);
 </script>
 
-{#if totals.lists}
+{#if totals.withList}
 	<BarList {rows}>
 		{#snippet icon(r)}
 			<span class="text-primary-600 dark:text-primary-300">{@html safeMarkup(`[${r.id}]`)}</span>
 		{/snippet}
 	</BarList>
-	<WidgetNote>{m.cards_decks_icons_note({ count: totals.lists })}</WidgetNote>
+	<WidgetNote>{m.cards_decks_icons_note({ count: totals.withList })}</WidgetNote>
 {:else}
 	<WidgetEmpty>{m.cards_decks_no_lists()}</WidgetEmpty>
 {/if}

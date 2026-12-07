@@ -6,7 +6,7 @@ import { getCampaignLog, resolutionTraumaEffects } from '@5argon/arkham-campaign
 import type { CardCode } from '@5argon/arkham-kohaku';
 import type { CampaignRecord } from '../records/campaign-record';
 import { familyOf, contributingFamilies } from '../records/campaign-family';
-import { tierOf } from '../records/play';
+import { difficultyOf } from '../records/play';
 
 /** One recorded resolution that kills and/or maddens. */
 export interface TraumaEvent {
@@ -32,7 +32,7 @@ export interface TraumaEvent {
 	result?: 'win' | 'lose' | 'mixed';
 	/** A win that still killed or maddened. */
 	pyrrhic: boolean;
-	tier: string;
+	difficulty: string;
 }
 
 export interface InvestigatorTrauma {
@@ -63,7 +63,7 @@ export function buildTraumaTally(records: CampaignRecord[], mergeReturnTo = true
 		if (!log) continue;
 		const family = familyOf(log);
 		const families = contributingFamilies(log, mergeReturnTo);
-		const tier = tierOf(rec);
+		const difficulty = difficultyOf(rec);
 		const byKey = new Map(
 			resolutionTraumaEffects(log).map((e) => [`${e.scenario}.${e.resolution}`, e.effect])
 		);
@@ -112,7 +112,7 @@ export function buildTraumaTally(records: CampaignRecord[], mergeReturnTo = true
 				allInsane,
 				result: effect.result,
 				pyrrhic: effect.result === 'win' && (killedG || insaneG),
-				tier
+				difficulty
 			});
 		}
 	}

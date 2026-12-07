@@ -29,5 +29,5 @@ export default {
 		eoeIceDeath: EoeIceAndDeath
 	}),
 	// The mementos are earned into decks, so they come from the subject's card usage, not the blob.
-	eoeMementos: widget(EoeMementos, (c) => ({ cardUsage: c.payload.cardUsage }))
+	eoeMementos: widget(EoeMementos, (c) => ({ cardsInPlay: c.payload.cardsInPlay }))
 };

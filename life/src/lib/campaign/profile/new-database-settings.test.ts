@@ -69,8 +69,8 @@ describe('the new database questions', () => {
 			false
 		);
 		expect(s).toMatchObject({
-			hideCampaigns: true,
-			hidePlayerCards: false,
+			showCampaigns: false,
+			showPlayerCards: true,
 			stripCampaignNames: false,
 			stripDeckNames: false,
 			dateDetail: 'year',
@@ -79,12 +79,12 @@ describe('the new database questions', () => {
 			chapterOneCardsOnly: false,
 			chapterTwoCardsOnly: true,
 			trackStandalones: false,
-			trackedTiers: ['hard']
+			trackedDifficulties: ['hard']
 		});
 		expect(s.ownedProducts).toContain(Product.CoreSet2026);
 		expect(s.ownedProducts).not.toContain(Product.RevisedCoreSet);
 		expect(newDatabaseSettings(DEFAULTS, false).ownedProducts).toBeNull();
-		expect(newDatabaseSettings(DEFAULTS, true)).not.toHaveProperty('hideCampaigns');
+		expect(newDatabaseSettings(DEFAULTS, true)).not.toHaveProperty('showCampaigns');
 		expect(newDatabaseSettings(DEFAULTS, false).trackCampaignStandalones).toBe(false);
 		expect(
 			newDatabaseSettings(with_({ trackCampaignStandalones: true }), false).trackCampaignStandalones

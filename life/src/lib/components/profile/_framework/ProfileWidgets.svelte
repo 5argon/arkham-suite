@@ -52,7 +52,7 @@
 		standalone
 			? ((payload.standaloneBespoke as Record<string, unknown> | undefined)?.[standalone] ?? null)
 			: family
-				? ((payload.bespoke as Record<string, unknown>)[family] ?? null)
+				? ((payload.campaignBespoke as Record<string, unknown>)[family] ?? null)
 				: null
 	);
 	const standaloneStat = $derived(

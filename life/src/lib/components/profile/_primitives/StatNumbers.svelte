@@ -16,7 +16,7 @@ left.
 		value?: number | string | null;
 		tally?: Tally;
 		/** A breakdown for a value that is not a tally total. */
-		byTier?: Record<string, number>;
+		byDifficulty?: Record<string, number>;
 		/** What the value is out of, drawn small after it ("3 / 10"). */
 		of?: number | string;
 		/** A share of cards used, which can earn coverage stars beside its value. */
@@ -78,8 +78,8 @@ left.
 		return typeof v === 'number' ? v !== 0 : !!v;
 	};
 	const breakdownOf = (s: Stat) => {
-		const byTier = s.byTier ?? s.tally?.byTier;
-		return byTier ? difficultyBreakdown(byTier) : '';
+		const byDifficulty = s.byDifficulty ?? s.tally?.byDifficulty;
+		return byDifficulty ? difficultyBreakdown(byDifficulty) : '';
 	};
 
 	const groups = $derived(

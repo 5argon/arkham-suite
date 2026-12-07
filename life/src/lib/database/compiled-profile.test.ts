@@ -12,7 +12,7 @@ import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types'
 
 /** A payload with one of every English-bearing structure populated. */
 /** A tally of `n` Standard plays. */
-const t = (n: number): Tally => ({ total: n, byTier: n ? { standard: n } : {} });
+const t = (n: number): Tally => ({ total: n, byDifficulty: n ? { standard: n } : {} });
 
 function payload(): ProfilePayload {
 	return {
@@ -24,12 +24,12 @@ function payload(): ProfilePayload {
 			members: []
 		},
 		summary: {
-			totalPlays: 2,
-			totalWins: 0,
+			campaignPlays: 2,
+			campaignWins: 0,
 			campaignsPlayed: 1,
-			ownedCampaigns: 1,
-			campaignsClearedAny: 0,
-			campaignsClearedByTier: {},
+			campaignsOwned: 1,
+			campaignsCleared: 0,
+			campaignsClearedByDifficulty: {},
 			achievementsEarned: 0,
 			achievementsTotal: 1,
 			investigatorsPlayed: 1,
@@ -57,7 +57,7 @@ function payload(): ProfilePayload {
 				difficulty: 'hard',
 				date: 1,
 				dateKind: 'finish',
-				state: 'attempted'
+				outcome: 'attempted'
 			}
 		],
 		achievements: {
@@ -75,7 +75,7 @@ function payload(): ProfilePayload {
 							earned: false,
 							inferred: false,
 							earnCount: 0,
-							earnedTiers: []
+							earnedDifficulties: []
 						}
 					]
 				}
@@ -85,7 +85,7 @@ function payload(): ProfilePayload {
 			{
 				family: 'eoe',
 				name: 'Edge of the Earth',
-				byTier: { hard: 'attempted' },
+				byDifficulty: { hard: 'attempted' },
 				plays: 2,
 				product: 'eoec',
 				owned: true
@@ -102,7 +102,7 @@ function payload(): ProfilePayload {
 				losses: 1,
 				special: 0,
 				inProgress: 1,
-				byTier: {}
+				byDifficulty: {}
 			} as never
 		],
 		endings: [
@@ -114,7 +114,7 @@ function payload(): ProfilePayload {
 						key: 'campaign_notes.nameless_madness_escaped',
 						text: 'the nameless madness escaped.',
 						kind: 'loss',
-						tally: { total: 1, byTier: { hard: 1 } }
+						tally: { total: 1, byDifficulty: { hard: 1 } }
 					}
 				]
 			}
@@ -129,11 +129,11 @@ function payload(): ProfilePayload {
 						name: 'Ice and Death, Part I',
 						best: 0,
 						total: 0,
-						bestByTier: {},
-						plays: { total: 3, byTier: { standard: 2, hard: 1 } },
+						bestByDifficulty: {},
+						plays: { total: 3, byDifficulty: { standard: 2, hard: 1 } },
 						resolutions: ['no_resolution', 'R1'],
 						visited: ['R1'],
-						tallies: { R1: { total: 3, byTier: { standard: 2, hard: 1 } } },
+						tallies: { R1: { total: 3, byDifficulty: { standard: 2, hard: 1 } } },
 						verdicts: {},
 						succeed: null,
 						failed: null
@@ -181,11 +181,11 @@ function payload(): ProfilePayload {
 					allInsane: true,
 					result: 'lose',
 					pyrrhic: false,
-					tier: 'hard'
+					difficulty: 'hard'
 				}
 			]
 		},
-		bespoke: {
+		campaignBespoke: {
 			eoe: {
 				family: 'eoe',
 				plays: 3,
@@ -214,7 +214,7 @@ function payload(): ProfilePayload {
 			}
 		},
 		specialInteractions: [],
-		cardUsage: { '01087': 1 },
+		cardsInPlay: { '01087': 1 },
 		usedOnce: {},
 		specialistUsage: {},
 		multiClassAccess: {},
@@ -234,17 +234,17 @@ function payload(): ProfilePayload {
 			classes: [],
 			stats: [],
 			totals: {
-				lists: 0,
+				withList: 0,
 				size: 0,
-				icons: [0, 0, 0, 0, 0]
+				commitIcons: [0, 0, 0, 0, 0]
 			}
 		},
 		settings: {
 			...DEFAULT_PROFILE_SETTINGS,
-			trackedTiers: [],
+			trackedDifficulties: [],
 			trackedCampaignGroups: [],
 			coverageAwards: [],
-			panes: {} as never
+			pageLayouts: {} as never
 		}
 	};
 }
@@ -291,22 +291,22 @@ describe('stripCompiledProfile', () => {
 		});
 		// The cross-family summary block + precomputed blob aggregates are carried whole
 		// (the public-contract headline fields).
-		expect(out.summary.totalPlays).toBe(2);
+		expect(out.summary.campaignPlays).toBe(2);
 		expect(out.summary.achievementsTotal).toBe(1);
-		expect(out.bespoke.eoe!.memoriesBanishedLocationsCount).toBe(1);
-		expect(out.bespoke.eoe!.fatalMiragePlayCounts).toEqual({
+		expect(out.campaignBespoke.eoe!.memoriesBanishedLocationsCount).toBe(1);
+		expect(out.campaignBespoke.eoe!.fatalMiragePlayCounts).toEqual({
 			once: t(1),
 			twice: t(0),
 			thrice: t(1)
 		});
 		expect(out.scenarios[0].scenarios[0].tallies.R1).toEqual({
 			total: 3,
-			byTier: { standard: 2, hard: 1 }
+			byDifficulty: { standard: 2, hard: 1 }
 		});
 		// EotE bespoke tallies are included verbatim (member/item ids + counts, no English).
-		expect(out.bespoke.eoe!.killed.dyer).toEqual(t(2));
-		expect(out.bespoke.eoe!.survived.kensler).toEqual(t(3));
-		expect(out.bespoke.eoe!.camped.camp_icy_wastes).toEqual(t(1));
+		expect(out.campaignBespoke.eoe!.killed.dyer).toEqual(t(2));
+		expect(out.campaignBespoke.eoe!.survived.kensler).toEqual(t(3));
+		expect(out.campaignBespoke.eoe!.camped.camp_icy_wastes).toEqual(t(1));
 	});
 });
 
@@ -321,16 +321,16 @@ describe('compiled profile file (envelope)', () => {
 			{ name: 'Bob', iconCardCode: '02001' }
 		]
 	};
-	const exportedAt = '2026-06-24T00:00:00.000Z';
+	const compiledAt = '2026-06-24T00:00:00.000Z';
 
 	it('wraps the stripped profile in a versioned, sniffable envelope', () => {
 		// In real use the envelope subject IS the payload's subject (downloadCompiledProfile
 		// passes payload.subject), so model that here.
 		const groupPayload: ProfilePayload = { ...payload(), subject };
-		const file = makeCompiledProfileFile(subject, groupPayload, exportedAt);
+		const file = makeCompiledProfileFile(subject, groupPayload, compiledAt);
 		expect(file.kind).toBe('arkham-life-compiled-profile');
-		expect(file.v).toBe(COMPILED_PROFILE_VERSION);
-		expect(file.exportedAt).toBe(exportedAt);
+		expect(file.version).toBe(COMPILED_PROFILE_VERSION);
+		expect(file.compiledAt).toBe(compiledAt);
 		expect(file.subject).toEqual(subject);
 		expect(file.profile).toEqual(stripCompiledProfile(groupPayload));
 		// Group member names + avatars survive (no anonymization).
@@ -339,7 +339,7 @@ describe('compiled profile file (envelope)', () => {
 	});
 
 	it('round-trips through JSON and validates', () => {
-		const file = makeCompiledProfileFile(subject, payload(), exportedAt);
+		const file = makeCompiledProfileFile(subject, payload(), compiledAt);
 		const parsed = parseCompiledProfileFile(JSON.parse(JSON.stringify(file)));
 		expect(parsed).toEqual(file);
 	});
@@ -349,10 +349,10 @@ describe('compiled profile file (envelope)', () => {
 			...payload(),
 			subject: { kind: 'player', playerCode, name: playerCode, iconCardCode: null, members: [] }
 		});
-		const file = makeCompiledProfileFile(subject, payload(), exportedAt, [sub('a'), sub('b')]);
+		const file = makeCompiledProfileFile(subject, payload(), compiledAt, [sub('a'), sub('b')]);
 		expect(file.subProfiles?.map((f) => f.subject.playerCode)).toEqual(['a', 'b']);
 		expect(parseCompiledProfileFile(JSON.parse(JSON.stringify(file)))).toEqual(file);
-		expect(makeCompiledProfileFile(subject, payload(), exportedAt)).not.toHaveProperty(
+		expect(makeCompiledProfileFile(subject, payload(), compiledAt)).not.toHaveProperty(
 			'subProfiles'
 		);
 
@@ -362,7 +362,7 @@ describe('compiled profile file (envelope)', () => {
 		expect(() =>
 			parseCompiledProfileFile({
 				...file,
-				subProfiles: [{ ...a, v: COMPILED_PROFILE_VERSION + 1 }]
+				subProfiles: [{ ...a, version: COMPILED_PROFILE_VERSION + 1 }]
 			})
 		).toThrow(DatabaseError);
 		expect(() =>
@@ -380,9 +380,13 @@ describe('compiled profile file (envelope)', () => {
 			return 'none';
 		};
 		expect(codeOf({})).toBe('profile-unrecognized');
-		expect(codeOf({ kind: 'something-else', v: 1, profile: {} })).toBe('profile-unrecognized');
+		expect(codeOf({ kind: 'something-else', version: 1, profile: {} })).toBe(
+			'profile-unrecognized'
+		);
 		const kind = 'arkham-life-compiled-profile';
-		expect(codeOf({ kind, v: COMPILED_PROFILE_VERSION + 1, profile: {} })).toBe('profile-newer');
-		expect(codeOf({ kind, v: 0, profile: {} })).toBe('profile-too-old');
+		expect(codeOf({ kind, version: COMPILED_PROFILE_VERSION + 1, profile: {} })).toBe(
+			'profile-newer'
+		);
+		expect(codeOf({ kind, version: 0, profile: {} })).toBe('profile-too-old');
 	});
 });

@@ -59,8 +59,8 @@ describe('subject-scoped payloads', () => {
 		const { doc } = build();
 		const p = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
 		expect(p.campaigns).toHaveLength(2);
-		expect(p.cardUsage['01021']).toBe(1);
-		expect(p.cardUsage['01088']).toBe(1);
+		expect(p.cardsInPlay['01021']).toBe(1);
+		expect(p.cardsInPlay['01088']).toBe(1);
 	});
 
 	it('a player sees only campaigns they were in, and only their own decks', () => {
@@ -68,14 +68,14 @@ describe('subject-scoped payloads', () => {
 
 		const a = buildSubjectPayload(doc, aCode);
 		expect(a.campaigns).toHaveLength(2); // A is in C1 and C2
-		expect(a.cardUsage['01021']).toBe(1); // A's deck
-		expect(a.cardUsage['01088']).toBeUndefined(); // B's deck excluded
+		expect(a.cardsInPlay['01021']).toBe(1); // A's deck
+		expect(a.cardsInPlay['01088']).toBeUndefined(); // B's deck excluded
 		expect(a.summary).toMatchObject({ investigatorsPlayed: 1, cardsPlayed: 1 });
 
 		const b = buildSubjectPayload(doc, bCode);
 		expect(b.campaigns).toHaveLength(1); // B is only in C2
-		expect(b.cardUsage['01088']).toBe(1);
-		expect(b.cardUsage['01021']).toBeUndefined();
+		expect(b.cardsInPlay['01088']).toBe(1);
+		expect(b.cardsInPlay['01021']).toBeUndefined();
 	});
 
 	it('a play group unions its members; an unknown subject is empty', () => {
@@ -84,12 +84,12 @@ describe('subject-scoped payloads', () => {
 
 		const g = buildSubjectPayload(doc, group.playerCode);
 		expect(g.campaigns).toHaveLength(2);
-		expect(g.cardUsage['01021']).toBe(1);
-		expect(g.cardUsage['01088']).toBe(1);
+		expect(g.cardsInPlay['01021']).toBe(1);
+		expect(g.cardsInPlay['01088']).toBe(1);
 
 		const empty = buildSubjectPayload(doc, 'ZZZ-2DE-FGH');
 		expect(empty.campaigns).toHaveLength(0);
-		expect(empty.cardUsage).toEqual({});
+		expect(empty.cardsInPlay).toEqual({});
 	});
 });
 
@@ -124,13 +124,13 @@ describe('displayInProfile gates campaign existence, never statistics', () => {
 		const before = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
 		expect(before.campaigns).toHaveLength(2);
 		expect(before.calendar).toHaveLength(2);
-		expect(before.cardUsage['01021']).toBe(1); // c1's deck card
+		expect(before.cardsInPlay['01021']).toBe(1); // c1's deck card
 
 		updateRecordGeneral(doc, c1.id, { displayInProfile: 'hidden' });
 		const after = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
 		expect(after.campaigns.map((c) => c.id)).not.toContain(c1.id); // existence hidden
 		expect(after.calendar.find((e) => e.campaignId === c1.id)).toBeUndefined();
-		expect(after.cardUsage['01021']).toBe(1); // …but stats still count it
+		expect(after.cardsInPlay['01021']).toBe(1); // …but stats still count it
 	});
 
 	it("a Hidden campaign's decks still name it, without its title, as a stripped name does", () => {
@@ -140,7 +140,7 @@ describe('displayInProfile gates campaign existence, never statistics', () => {
 
 		updateRecordGeneral(doc, c1.id, { displayInProfile: 'hidden' });
 		const deck = deckOf(buildSubjectPayload(doc, ACCOUNT_SUBJECT));
-		expect(deck?.campaign).toMatchObject({ title: null, code: 'notz' });
+		expect(deck?.campaign).toMatchObject({ title: null, campaignCode: 'notz' });
 		expect(deck?.cards.length).toBeGreaterThan(0);
 	});
 
@@ -160,7 +160,7 @@ describe('a draft feeds no statistic', () => {
 		const { doc, c1 } = build();
 		setRecordLogs(doc, c1.id, [{ key: 'k', section: 's', args: [{ type: 'number', value: '1' }] }]);
 		const before = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
-		expect(before.summary.totalPlays).toBe(2);
+		expect(before.summary.campaignPlays).toBe(2);
 		expect(before.deckHistory).toHaveLength(2);
 
 		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
@@ -170,10 +170,10 @@ describe('a draft feeds no statistic', () => {
 
 		const after = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
 		expect(after.campaigns.find((c) => c.id === c1.id)?.draft).toBe(true);
-		expect(after.summary.totalPlays).toBe(1);
+		expect(after.summary.campaignPlays).toBe(1);
 		expect(after.winLossRecord.reduce((n, r) => n + r.plays, 0)).toBe(1);
 		expect(after.deckHistory).toHaveLength(1);
-		expect(after.cardUsage['01021']).toBeUndefined();
+		expect(after.cardsInPlay['01021']).toBeUndefined();
 	});
 });
 
@@ -283,12 +283,12 @@ describe('stripping names and dates', () => {
 		const both = profile({
 			stripCampaignNames: true,
 			stripDeckNames: true,
-			stripPrivateToo: true
+			stripInPrivate: true
 		});
 		expect(both.screen).not.toContain('Zebra');
 		expect(both.file).not.toContain('Zebra');
 		// On its own it strips nothing.
-		expect(profile({ stripPrivateToo: true }).screen).toContain('Zebra Deck');
+		expect(profile({ stripInPrivate: true }).screen).toContain('Zebra Deck');
 	});
 
 	it('takes the decks behind a count out of the file', () => {
@@ -302,7 +302,7 @@ describe('stripping names and dates', () => {
 			makeCompiledProfileFile(p.subject, p, '').profile as ProfilePayload;
 		expect(fileOf(payloadWith({})).deckHistory.some((d) => d.cards.length)).toBe(true);
 
-		const hidden = payloadWith({ hideCountedDecks: true });
+		const hidden = payloadWith({ showCountedDecks: false });
 		const file = fileOf(hidden);
 		expect(
 			file.deckHistory.every(
@@ -331,7 +331,7 @@ describe('stripping names and dates', () => {
 		const places = (p: ProfilePayload) =>
 			p.campaigns.map((c) => [c.id, c.startDate, c.finishDate]).sort();
 		const file = makeCompiledProfileFile(real.subject, real, '').profile as ProfilePayload;
-		const screen = payloadWith({ dateDetail: 'none', stripPrivateToo: true });
+		const screen = payloadWith({ dateDetail: 'none', stripInPrivate: true });
 		for (const p of [file, screen]) {
 			expect(p.dateDetail).toBe('none');
 			expect(places(p)).toEqual(
@@ -456,9 +456,9 @@ describe('free decks (recorded without a campaign)', () => {
 		const { doc, aCode, bCode } = build();
 		addFreeDecks(doc, aCode, [{ investigator: '01003', versions: version({ '01039': 1 }) }]);
 
-		expect(buildSubjectPayload(doc, aCode).cardUsage['01039']).toBe(1);
-		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).cardUsage['01039']).toBe(1);
-		expect(buildSubjectPayload(doc, bCode).cardUsage['01039']).toBeUndefined();
+		expect(buildSubjectPayload(doc, aCode).cardsInPlay['01039']).toBe(1);
+		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).cardsInPlay['01039']).toBe(1);
+		expect(buildSubjectPayload(doc, bCode).cardsInPlay['01039']).toBeUndefined();
 	});
 
 	it('join the deck history with their own date and no campaign or outcome', () => {
@@ -469,7 +469,7 @@ describe('free decks (recorded without a campaign)', () => {
 		const p = buildSubjectPayload(doc, aCode);
 		const entry = p.deckHistory.find((d) => d.id === free.id);
 		expect(entry).toMatchObject({
-			free: true,
+			source: 'detached',
 			campaignId: null,
 			date: 1_600_000_000_000,
 			campaign: null,
@@ -489,7 +489,7 @@ describe('free decks (recorded without a campaign)', () => {
 		]);
 		const p = buildSubjectPayload(doc, doc.players[0].playerCode);
 		expect(p.investigatorCareers.find((c) => c.code === '01001')?.decks).toBe(2);
-		expect(p.cardUsage).toEqual({});
+		expect(p.cardsInPlay).toEqual({});
 		expect(p.summary.investigatorsPlayed).toBe(1);
 		// No decklist says nothing about which cards it could have used.
 		for (const insight of Object.values(p.eligibilityInsights)) expect(insight.canUse).toBe(0);
@@ -531,7 +531,7 @@ describe('untracked standalones', () => {
 		expect(untracked.standalones).toEqual([]);
 		expect(untracked.standaloneUsage).toEqual([]);
 		expect(untracked.rewards.some((r) => r.catalogue === 'side')).toBe(false);
-		expect(untracked.cardUsage['01039']).toBe(1);
+		expect(untracked.cardsInPlay['01039']).toBe(1);
 	});
 });
 

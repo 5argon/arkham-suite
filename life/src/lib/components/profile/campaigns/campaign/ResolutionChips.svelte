@@ -22,7 +22,7 @@
 	} = $props();
 
 	function tallyText(t: Tally): string {
-		const breakdown = difficultyBreakdown(t.byTier, nTimes);
+		const breakdown = difficultyBreakdown(t.byDifficulty, nTimes);
 		return breakdown
 			? m.campaign_chips_total_breakdown({ count: nTimes(t.total), breakdown })
 			: m.campaign_chips_total({ count: nTimes(t.total) });

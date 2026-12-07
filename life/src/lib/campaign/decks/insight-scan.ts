@@ -194,10 +194,10 @@ export function spotlightAccumulator() {
 				}
 				if (best) {
 					cat.top.push({
-						inv: investigatorCode,
+						investigator: investigatorCode,
 						count: best.count,
 						total: best.total,
-						cards: Object.entries(best.cards).map(([code, qty]) => ({ code, qty }))
+						cards: Object.entries(best.cards).map(([code, copies]) => ({ code, copies }))
 					});
 				}
 			}

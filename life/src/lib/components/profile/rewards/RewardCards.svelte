@@ -5,7 +5,7 @@
 	import type { Card } from '@5argon/arkham-kohaku';
 	import type { RewardUnlock } from '$lib/campaign/rewards/rewards';
 	import { slugForFamily } from '$lib/campaign/profile/profile-slugs';
-	import type { DifficultyTier } from '$lib/campaign/profile/profile-settings';
+	import type { Difficulty } from '$lib/campaign/profile/profile-settings';
 	import { profileDates } from '$lib/components/profile/_framework/profile-dates';
 	import { cardByCode } from '$lib/card-data';
 	import { campaignProduct } from '$lib/components/campaign/campaign-identity';
@@ -58,8 +58,8 @@
 					<ScenarioSetIcon scenarioId={t.reward.scenario} />
 				{/if}
 			</span>
-			{#each t.reward.tiers as tier (tier.tier)}
-				<DifficultyCoin tier={tier.tier as DifficultyTier} {tip} />
+			{#each t.reward.difficulties as d (d.difficulty)}
+				<DifficultyCoin difficulty={d.difficulty as Difficulty} {tip} />
 			{/each}
 			{#if dates.shown && t.reward.firstDate != null}
 				<span class="text-primary-500 tabular-nums">{dates.text(t.reward.firstDate)}</span>

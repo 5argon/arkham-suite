@@ -27,7 +27,7 @@
 	const withPlays = $derived(records.filter((r) => r.plays > 0).sort((a, b) => b.plays - a.plays));
 
 	function tierPlays(r: WinLossRecord): string {
-		const plays = Object.fromEntries(Object.entries(r.byTier).map(([t, v]) => [t, v.plays]));
+		const plays = Object.fromEntries(Object.entries(r.byDifficulty).map(([t, v]) => [t, v.plays]));
 		return orderedDifficulties(plays)
 			.map((t) => `${difficultyAbbr(t)} ×${plays[t]}`)
 			.join(', ');

@@ -265,7 +265,7 @@ export const buildFhv = defineCampaignBuilder<CampaignFhv>('fhv', (plays, log) =
 	const areas: Record<string, Tally> = {};
 	for (const p of plays)
 		for (const a of FHV_AREAS)
-			if (p.has(`areas_surveyed.${a}`)) bumpTally(ensureTally(areas, a), p.tier);
+			if (p.has(`areas_surveyed.${a}`)) bumpTally(ensureTally(areas, a), p.difficulty);
 
 	const villagers: Record<string, FhvVillagerTally> = {};
 	for (const v of FHV_VILLAGERS) {

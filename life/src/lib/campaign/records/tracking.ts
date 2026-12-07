@@ -4,22 +4,25 @@
  * segment is not filtered: difficulty doesn't change which cards were played.
  */
 import type { CampaignRecord } from './campaign-record';
-import { tierOf } from './play';
+import { difficultyOf } from './play';
 import { campaignGroupOf } from '../utils/campaign-group';
 import {
-	ALL_TIERS,
-	type DifficultyTier,
+	ALL_DIFFICULTIES,
+	type Difficulty,
 	type TrackedCampaignGroup
 } from '../profile/profile-settings';
 
 /** The tiers that count: every tier when none is ticked. */
-export function trackedTierList(trackedTiers: DifficultyTier[]): DifficultyTier[] {
-	return trackedTiers.length ? trackedTiers : [...ALL_TIERS];
+export function trackedTierList(trackedDifficulties: Difficulty[]): Difficulty[] {
+	return trackedDifficulties.length ? trackedDifficulties : [...ALL_DIFFICULTIES];
 }
 
-/** Empty `trackedTiers` tracks every tier. */
-export function tierTracked(difficulty: string, trackedTiers: DifficultyTier[]): boolean {
-	return trackedTiers.length === 0 || (trackedTiers as readonly string[]).includes(difficulty);
+/** Empty `trackedDifficulties` tracks every tier. */
+export function tierTracked(difficulty: string, trackedDifficulties: Difficulty[]): boolean {
+	return (
+		trackedDifficulties.length === 0 ||
+		(trackedDifficulties as readonly string[]).includes(difficulty)
+	);
 }
 
 /** Ungrouped campaigns (standalones, anything outside the three chapters) always pass; a Return-to
@@ -31,10 +34,12 @@ export function groupTracked(campaignCode: string, trackedGroups: TrackedCampaig
 
 export function filterTrackedRecords(
 	records: CampaignRecord[],
-	trackedTiers: DifficultyTier[],
+	trackedDifficulties: Difficulty[],
 	trackedGroups: TrackedCampaignGroup[]
 ): CampaignRecord[] {
 	return records.filter(
-		(r) => tierTracked(tierOf(r), trackedTiers) && groupTracked(r.campaignCode, trackedGroups)
+		(r) =>
+			tierTracked(difficultyOf(r), trackedDifficulties) &&
+			groupTracked(r.campaignCode, trackedGroups)
 	);
 }

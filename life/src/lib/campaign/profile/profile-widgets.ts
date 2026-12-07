@@ -76,7 +76,7 @@ export function isFullWidth(id: string): boolean {
 /** Whether the profile's settings hide a widget wherever it is placed: what it needs is hidden. */
 export function isHiddenWidget(
 	id: string,
-	settings: Pick<ProfileSettings, 'hideCampaigns' | 'hidePlayerCards' | 'trackStandalones'>
+	settings: Pick<ProfileSettings, 'showCampaigns' | 'showPlayerCards' | 'trackStandalones'>
 ): boolean {
 	const def = WIDGET_BY_ID[id];
 	return !!def && !shows(def.needs, settings);

@@ -33,7 +33,7 @@ export class DecksModalState {
 
 	/** Whether the profile lets a count open its decks. A count that opens nothing isn't a button. */
 	get available(): boolean {
-		return !this.#profile?.payload?.settings.hideCountedDecks;
+		return this.#profile?.payload?.settings.showCountedDecks !== false;
 	}
 
 	open = (content: DecksModalContent) => {

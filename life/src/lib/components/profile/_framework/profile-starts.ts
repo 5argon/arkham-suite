@@ -6,10 +6,10 @@ export function profileStarts() {
 	const ctx = getProfileContext();
 	return {
 		get splitLevels(): boolean {
-			return ctx?.payload?.settings.splitLevels ?? false;
+			return ctx?.payload?.settings.checkboxes.splitLevels ?? false;
 		},
 		get parallelApart(): boolean {
-			return ctx?.payload?.settings.parallelApart ?? false;
+			return ctx?.payload?.settings.checkboxes.parallelApart ?? false;
 		}
 	};
 }

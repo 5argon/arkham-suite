@@ -4,7 +4,7 @@
 	import { CardLine, CardSquare, CardSquareCount, HoverTooltip } from '@5argon/arkham-life-ui';
 	import { canonCardCode } from '$lib/campaign/decks/card-identity';
 	import { sharePercent } from '$lib/campaign/decks/card-views';
-	import { countedDecks, type DeckSource } from '$lib/campaign/decks/deck-views';
+	import { countedDecks, type CountSource } from '$lib/campaign/decks/deck-views';
 	import {
 		investigatorHasTrait,
 		specialistMatrix,
@@ -34,7 +34,7 @@
 		/** Every investigator there is to play. */
 		roster: Card[];
 		ownedProducts: Product[] | null;
-		source: DeckSource;
+		source: CountSource;
 	} = $props();
 
 	const matrix = $derived(specialistMatrix(specialistUsage, roster, ownedProducts));

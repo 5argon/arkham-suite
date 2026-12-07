@@ -40,7 +40,7 @@
 								role="note"
 								aria-label={a.earned
 									? m.campaign_achievements_earned_on({
-											tiers: a.earnedTiers.map(difficultyLabel).join(', ')
+											tiers: a.earnedDifficulties.map(difficultyLabel).join(', ')
 										})
 									: undefined}
 								class="flex w-fit cursor-default items-center gap-2"
@@ -48,7 +48,7 @@
 									a.earned &&
 									tip.showText(
 										m.campaign_achievements_earned_on({
-											tiers: a.earnedTiers.map(difficultyLabel).join(', ')
+											tiers: a.earnedDifficulties.map(difficultyLabel).join(', ')
 										}),
 										e
 									)}

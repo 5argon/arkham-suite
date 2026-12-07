@@ -56,7 +56,7 @@
 					class="border-primary-200 dark:border-primary-700 divide-primary-100 dark:divide-primary-800 divide-y rounded border"
 				>
 					{#each plays as e (e.campaignId)}
-						{@const meta = e.state ? stateMeta[e.state] : null}
+						{@const meta = e.outcome ? stateMeta[e.outcome] : null}
 						{@const style = campaignPaletteStyle(e.campaignCode)}
 						<!-- One line when wide; when narrow the title takes the first line and the date,
 						     campaign and result share the second. -->

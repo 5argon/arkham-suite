@@ -166,7 +166,7 @@ export function buildTdeShared(plays: readonly Play[], family: string): Campaign
 		const a = family === TDEA_FAMILY ? own : linked;
 		const b = family === TDEA_FAMILY ? linked : own;
 		const inEither = (k: string) => a.has(k) || b.has(k);
-		const bump = (t: Tally) => bumpTally(t, p.tier);
+		const bump = (t: Tally) => bumpTally(t, p.difficulty);
 
 		const interconnected = own.has(INTERCONNECTED_KEY);
 		if (interconnected) bump(playMode.interconnected);

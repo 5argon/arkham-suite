@@ -18,7 +18,7 @@ const pairOf = (a: string, b: string): [string, string] =>
 
 /** An option as text, to compare by. */
 function optionKey(o: DeckOptions, key: keyof DeckOptions): string {
-	const value = key === 'factions' && o.factions ? pairOf(...o.factions) : o[key];
+	const value = key === 'classes' && o.classes ? pairOf(...o.classes) : o[key];
 	return value === undefined ? '' : String(value);
 }
 
@@ -29,12 +29,12 @@ function offeredBy(printing: Card): ChoiceSet[] {
 	const sizes = options.flatMap((o) => o.deckSizeSelect ?? []);
 	const sets: ChoiceSet[] = [];
 	if (classes.length === 1)
-		sets.push({ key: 'faction', options: classes[0].map((faction) => ({ faction })) });
+		sets.push({ key: 'class', options: classes[0].map((c) => ({ class: c })) });
 	if (classes.length === 2)
 		sets.push({
-			key: 'factions',
+			key: 'classes',
 			options: classes[0].flatMap((a, i) =>
-				classes[1].slice(i + 1).map((b) => ({ factions: pairOf(a, b) }))
+				classes[1].slice(i + 1).map((b) => ({ classes: pairOf(a, b) }))
 			)
 		});
 	if (named.length) sets.push({ key: 'option', options: named.map((option) => ({ option })) });

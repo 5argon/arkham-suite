@@ -11,6 +11,7 @@ import type {
 	DeckCustomization,
 	DeckEntry,
 	DeckOptions,
+	DeckSource,
 	DeckTotals,
 	InvestigatorDecks,
 	UsedOnceContext
@@ -115,16 +116,16 @@ function splashesOf(
 
 function listTotals(slots: Map<CardCode, number>): DeckTotals {
 	const t = emptyDeckTotals();
-	t.lists = 1;
+	t.withList = 1;
 	for (const [code, qty] of slots) {
 		const c = cardByCode(code);
 		if (!c || !isDeckCard(c) || c.permanent) continue;
 		t.size += qty;
-		t.icons[0] += (c.skillWillpower ?? 0) * qty;
-		t.icons[1] += (c.skillIntellect ?? 0) * qty;
-		t.icons[2] += (c.skillCombat ?? 0) * qty;
-		t.icons[3] += (c.skillAgility ?? 0) * qty;
-		t.icons[4] += (c.skillWild ?? 0) * qty;
+		t.commitIcons[0] += (c.skillWillpower ?? 0) * qty;
+		t.commitIcons[1] += (c.skillIntellect ?? 0) * qty;
+		t.commitIcons[2] += (c.skillCombat ?? 0) * qty;
+		t.commitIcons[3] += (c.skillAgility ?? 0) * qty;
+		t.commitIcons[4] += (c.skillWild ?? 0) * qty;
 	}
 	return t;
 }
@@ -146,9 +147,9 @@ function deckOptions(
 ): DeckOptions | null {
 	const deckSize = inv.deckSizeSelected ?? metaDeckSize(versions.at(-1)?.meta);
 	const options: DeckOptions = {
-		...(inv.factionSelected ? { faction: inv.factionSelected } : {}),
+		...(inv.factionSelected ? { class: inv.factionSelected } : {}),
 		...(inv.faction1 && inv.faction2
-			? { factions: [inv.faction1, inv.faction2] as [string, string] }
+			? { classes: [inv.faction1, inv.faction2] as [string, string] }
 			: {}),
 		...(inv.optionSelected ? { option: inv.optionSelected } : {}),
 		...(deckSize ? { deckSize } : {})
@@ -160,11 +161,9 @@ export interface DeckInput {
 	id: string;
 	/** The player's player code; null when no one owns it. */
 	owner: string | null;
-	/** Null for a free deck. */
+	/** Null for a detached deck. */
 	campaignId: string | null;
-	standalone: boolean;
-	/** Recorded without a campaign. */
-	free?: boolean;
+	source: DeckSource;
 	investigator: {
 		investigatorCode: string;
 		alternateFrontCode: string | null;
@@ -313,10 +312,9 @@ export function deckCareerAccumulator() {
 				id: d.id,
 				owner: d.owner,
 				campaignId: d.campaignId,
-				...(d.standalone ? { standalone: true as const } : {}),
-				...(d.free ? { free: true as const } : {}),
+				source: d.source,
 				investigator,
-				cls: investigatorClass(raw),
+				class: investigatorClass(raw),
 				...(parallel ? { parallel } : {}),
 				...(options ? { options } : {}),
 				name: (final?.name ?? '').trim(),

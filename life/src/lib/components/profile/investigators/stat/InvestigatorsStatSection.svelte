@@ -16,6 +16,10 @@
 	unknown={stat ? null : m.investigators_stat_unknown()}
 >
 	{#snippet children(data)}
-		<ProfileWidgets rows={data.settings.panes.investigatorClassDetail} payload={data} {stat} />
+		<ProfileWidgets
+			rows={data.settings.pageLayouts.investigatorClassDetail}
+			payload={data}
+			{stat}
+		/>
 	{/snippet}
 </InvestigatorsPane>

@@ -54,7 +54,7 @@ describe('buildCob', () => {
 	it('tallies each scenario', () => {
 		expect(c.plays).toBe(4);
 		expect(c.riverOfBlood.spared.total).toBe(2);
-		expect(c.riverOfBlood.killed.byTier).toEqual({ hard: 1 });
+		expect(c.riverOfBlood.killed.byDifficulty).toEqual({ hard: 1 });
 		expect(c.newHorizons.leftToTheCultsMercy.total).toBe(1);
 		expect(c.bloodMoney.priscillaWalkedAway.total).toBe(1);
 	});
@@ -62,7 +62,7 @@ describe('buildCob', () => {
 	it('reads the epilogue', () => {
 		expect(c.epilogue.arkhamRecovers.total).toBe(1);
 		expect(c.epilogue.juliaSeenAgain.total).toBe(1);
-		expect(c.epilogue.rumorsReturn.byTier).toEqual({ hard: 1 });
+		expect(c.epilogue.rumorsReturn.byDifficulty).toEqual({ hard: 1 });
 		expect(c.epilogue.bloodbath.total).toBe(1);
 	});
 

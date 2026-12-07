@@ -56,7 +56,7 @@ export interface UsedOnceContext {
 	/** The player's player code; null when no one owns the deck. */
 	owner: string | null;
 	investigator: CardCode;
-	/** Null for a free deck. */
+	/** Null for a detached deck. */
 	campaignId: string | null;
 }
 
@@ -78,7 +78,7 @@ export type UsedOnceMap = Record<CardCode, UsedOnceEntry>;
 export interface InsightDeck {
 	/** The deck's id in `deckHistory`; unset for a deck the profile doesn't list. */
 	id?: string;
-	inv: CardCode;
+	investigator: CardCode;
 	/** Card code → most copies in any version: answers "ever used", not "had N at once". */
 	slots: Record<CardCode, number>;
 	/** Most distinct core neutral cantrips (Guts, Perception, Overpower, Manual Dexterity) in one version. */
@@ -107,12 +107,12 @@ export interface EligibilityInsight {
 
 /** A deck's best version for the Charisma (allies) or Relic Hunter (accessories) tables. */
 export interface DeckTopEntry {
-	inv: CardCode;
+	investigator: CardCode;
 	/** Charisma / Relic Hunter copies in that version. */
 	count: number;
 	/** Allies / accessories in that version, the ranking metric. */
 	total: number;
-	cards: { code: CardCode; qty: number }[];
+	cards: { code: CardCode; copies: number }[];
 }
 
 /** A customizable card across decks, from each deck's furthest upgrade. */
@@ -138,7 +138,7 @@ export interface CalendarEntry {
 	/** The finish date, else the start date. */
 	date: number | null;
 	dateKind: 'finish' | 'start' | null;
-	state: ClearState | null;
+	outcome: ClearState | null;
 }
 
 /** A card with how many deck chains count toward it. */
@@ -153,19 +153,19 @@ export interface CardCount {
 /** Sums over deck lists: what the decks hold, by role, type, cost, level and commit icon. */
 export interface DeckTotals {
 	/** Decks with a decklist. */
-	lists: number;
+	withList: number;
 	/** Player-card copies in the final lists (no permanents, weaknesses or signatures). */
 	size: number;
 	/** Willpower, intellect, combat, agility and wild commit icons. */
-	icons: [number, number, number, number, number];
+	commitIcons: [number, number, number, number, number];
 }
 
 /** The deckbuilding choices an investigator was built under; each field is set when chosen. */
 export interface DeckOptions {
 	/** The class picked from a choice (Tony Morgan's second class). */
-	faction?: string;
+	class?: string;
 	/** Both classes picked (Lola Hayes, Charlie Kane). */
-	factions?: [string, string];
+	classes?: [string, string];
 	/** A named option (Wendy Adams' `blessed`, Marion Tavares' `gambit`). */
 	option?: string;
 	/** A chosen deck size (Mandy Thompson). */
@@ -178,21 +178,22 @@ export interface DeckChoice {
 	decks: number;
 }
 
+export type DeckSource = 'campaign' | 'standalone' | 'detached';
+
 /** One deck chain the subject played, from its investigator and its versions. */
 export interface DeckEntry {
 	id: string;
 	/** The player's player code; null when no one owns it. */
 	owner: string | null;
-	/** The campaign or standalone it was played in; null for a free deck. */
+	/** The campaign or standalone it was played in; null for a detached deck. */
 	campaignId: string | null;
-	/** A Standalone Archive's deck. */
-	standalone?: true;
-	/** Recorded without a campaign, on the Decks page. */
-	free?: true;
+	/** Played in a campaign, in a Standalone Archive, or detached: recorded on the Decks page
+	 *  without either. */
+	source: DeckSource;
 	/** The investigator's canonical printing: every reprint and parallel shares it. */
 	investigator: CardCode;
 	/** The investigator's class. */
-	cls: string;
+	class: string;
 	/** Which side was the parallel printing. */
 	parallel?: 'front' | 'back' | 'both';
 	options?: DeckOptions;
@@ -202,7 +203,7 @@ export interface DeckEntry {
 	upgrades: number;
 	/** XP spent over every upgrade. */
 	xp: number;
-	/** Its final list's sums; `lists` is 0 for a deck recorded without a decklist. */
+	/** Its final list's sums; `withList` is 0 for a deck recorded without a decklist. */
 	totals: DeckTotals;
 	/** Canonical codes of the player cards it counts for, over every version. */
 	cards: CardCode[];
@@ -213,10 +214,10 @@ export interface DeckEntry {
 	/** Canonical codes of the player cards of its extra deck, in any version (parallel Jim Culver's
 	 *  spirit deck). */
 	extraDeck?: CardCode[];
-	/** What its campaign did to the investigator, when recorded; never on a free or standalone deck. */
+	/** What its campaign did to the investigator, when recorded; never on a detached or standalone deck. */
 	trauma?: DeckTrauma;
 	/** The investigators of the other decks of its campaign or standalone, whoever played them, by
-	 *  canonical printing; unset for a free deck or one played alone. */
+	 *  canonical printing; unset for a detached deck or one played alone. */
 	teammates?: CardCode[];
 	/** Codes of the cards it chose of those its investigator offers (Roland Banks's Directives, Lily
 	 *  Chen's Disciplines). */
@@ -275,8 +276,8 @@ export interface InvestigatorDecks {
 
 /** The outcome of a tracked campaign play. */
 export interface PlayOutcome {
-	state: ClearState | null;
-	tier: string;
+	outcome: ClearState | null;
+	difficulty: string;
 	family: string;
 }
 
@@ -284,7 +285,7 @@ export interface PlayOutcome {
 export interface DeckHistoryEntry extends Omit<DeckEntry, 'owner' | 'name'> {
 	/** The deck's own name; null when stripped. */
 	name: string | null;
-	/** Empty for a deck the profile doesn't list (neither free nor of a listed campaign), whose
+	/** Empty for a deck the profile doesn't list (neither detached nor of a listed campaign), whose
 	 *  `weaknesses`, `splashes`, `extraDeck`, `chosenCards`, `chosenLater`, `checks`,
 	 *  `customized`, `access` and `member` are unset
 	 *  too. */
@@ -297,7 +298,7 @@ export interface DeckHistoryEntry extends Omit<DeckEntry, 'owner' | 'name'> {
 	campaign: {
 		/** Null when stripped. */
 		title: string | null;
-		code: string;
+		campaignCode: string;
 		difficulty: string;
 		playerCount: number | null;
 		/** A one-player play where one person piloted several decks. */
@@ -306,12 +307,12 @@ export interface DeckHistoryEntry extends Omit<DeckEntry, 'owner' | 'name'> {
 	/** How the campaign ended; null when no ending is recorded or the play is not tracked. */
 	outcome: ClearState | null;
 	/** The difficulty of a play with an outcome. */
-	tier: string | null;
+	difficulty: string | null;
 }
 
 /** Everything the subject did with one investigator. */
 export interface InvestigatorCareer extends InvestigatorDecks, DeckSums {
-	cls: string;
+	class: string;
 	firstPlayed: number | null;
 	lastPlayed: number | null;
 	/** Each distinct set of deckbuilding choices played, with its decks. */
@@ -319,10 +320,10 @@ export interface InvestigatorCareer extends InvestigatorDecks, DeckSums {
 	/** Decks built on a back that asks for a choice, with none recorded. */
 	unrecordedChoices: number;
 	/** Decks that used a parallel side. */
-	parallel: number;
+	parallelDecks: number;
 	/** Decks with the parallel front, and with the parallel back; a deck with both counts in each. */
-	parallelFront: number;
-	parallelBack: number;
+	parallelFrontDecks: number;
+	parallelBackDecks: number;
 }
 
 /** What a set of decks adds up to: the whole career, one class or one investigator. */
@@ -335,7 +336,7 @@ export interface DeckSums {
 
 /** The subject's decks of one investigator class. */
 export interface ClassCareer extends DeckSums {
-	cls: string;
+	class: string;
 }
 
 /** The subject's decks of the investigators of one by-stat page (`dominantStats`): each skill they
@@ -355,14 +356,14 @@ export interface DeckCareer extends DeckSums {
 /** Lifetime headline numbers across every campaign, assembled from the logs and cards segments. */
 export interface ProfileSummary {
 	/** Won, lost and unfinished. */
-	totalPlays: number;
-	totalWins: number;
+	campaignPlays: number;
+	campaignWins: number;
 	campaignsPlayed: number;
 	/** The clear grid's denominator. */
-	ownedCampaigns: number;
-	campaignsClearedAny: number;
+	campaignsOwned: number;
+	campaignsCleared: number;
 	/** A campaign cleared on two tiers counts in both. */
-	campaignsClearedByTier: Record<string, number>;
+	campaignsClearedByDifficulty: Record<string, number>;
 	achievementsEarned: number;
 	achievementsTotal: number;
 	/** Distinct investigators with a deck, reprints and parallels folded. */
@@ -403,7 +404,8 @@ export interface LogsSegment {
 	/** Every campaign reward card, unlocked or not. */
 	rewards: RewardUnlock[];
 	traumaTally: TraumaTally;
-	bespoke: BespokeBlobs;
+	/** Bespoke campaign pages' aggregates, by campaign family. */
+	campaignBespoke: BespokeBlobs;
 	/** Joined with each campaign's roster at assembly. */
 	specialInteractions: SpecialInteractionsPartial[];
 	/** Campaign id → how the play ended; joined with the decks at assembly. */
@@ -413,7 +415,7 @@ export interface LogsSegment {
 /** Everything read from the subject's decks — the expensive scan. */
 export interface CardsSegment {
 	/** Card code → number of deck chains that put it in play. */
-	cardUsage: Record<CardCode, number>;
+	cardsInPlay: Record<CardCode, number>;
 	/** Campaign id → investigator codes, for per-investigator joins at assembly. */
 	investigatorsByCampaign: Record<string, CardCode[]>;
 	/** Canonical card code → the one deck that used it; joined with its campaign at assembly. */
@@ -428,7 +430,7 @@ export interface CardsSegment {
 	multiClassAccess: MultiClassAccess;
 	/** Every deck chain of the subject; joined with its campaign at assembly. */
 	decks: DeckEntry[];
-	/** Free deck id → when it was played. A free deck is its own play, so these join with the
+	/** Detached deck id → when it was played. A detached deck is its own play, so these join with the
 	 *  campaigns' play dates at assembly. */
 	freeDeckDates: Record<string, number | null>;
 	/** Canonical card code → how the decks used it. */

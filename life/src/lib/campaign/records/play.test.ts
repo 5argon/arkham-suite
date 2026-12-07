@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { RecordedCampaignState } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from './campaign-record';
-import { bestPerTier, pickedCards, readPlay, tallyValueRows, tierOf } from './play';
+import { bestPerTier, pickedCards, readPlay, tallyValueRows, difficultyOf } from './play';
 import { subjectAmong, subjectPicks, subjectSet } from './subject';
 
 function rec(difficulty: string | undefined, extra: Partial<CampaignRecord> = {}): CampaignRecord {
@@ -17,8 +17,8 @@ function rec(difficulty: string | undefined, extra: Partial<CampaignRecord> = {}
 
 describe('readPlay', () => {
 	it('defaults a play without a difficulty to Standard', () => {
-		expect(tierOf(rec(undefined))).toBe('standard');
-		expect(readPlay(rec('hard')).tier).toBe('hard');
+		expect(difficultyOf(rec(undefined))).toBe('standard');
+		expect(readPlay(rec('hard')).difficulty).toBe('hard');
 	});
 
 	it('tells a crossed-off note from a recorded one', () => {
@@ -70,8 +70,8 @@ describe('per-play number helpers', () => {
 
 	it('tallies plays per value, lowest first, skipping plays without one', () => {
 		expect(tallyValueRows(plays, players)).toEqual([
-			{ value: 1, tally: { total: 2, byTier: { hard: 1, standard: 1 } } },
-			{ value: 3, tally: { total: 1, byTier: { standard: 1 } } }
+			{ value: 1, tally: { total: 2, byDifficulty: { hard: 1, standard: 1 } } },
+			{ value: 3, tally: { total: 1, byDifficulty: { standard: 1 } } }
 		]);
 	});
 

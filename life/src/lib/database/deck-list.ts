@@ -21,16 +21,17 @@ import {
 	type Difficulty
 } from './document';
 import { campaignName } from './record-names';
+import type { DeckSource } from '$lib/profile/profile-types';
 import { filterIn, paginate } from './repository';
 
 /** Where a deck was recorded. */
-export type DeckSource = 'campaign' | 'standalone' | 'free';
-export const DECK_SOURCES: readonly DeckSource[] = ['campaign', 'standalone', 'free'];
+export type { DeckSource };
+export const DECK_SOURCES: readonly DeckSource[] = ['campaign', 'standalone', 'detached'];
 
 export interface ListDeck {
 	id: string;
 	source: DeckSource;
-	/** The campaign or standalone it was played in; null for a free deck. */
+	/** The campaign or standalone it was played in; null for a detached deck. */
 	record: {
 		id: string;
 		title: string;
@@ -38,7 +39,7 @@ export interface ListDeck {
 		difficulty: Difficulty;
 		draft: boolean;
 	} | null;
-	/** The record's finish date, else its start date; a free deck's own date. */
+	/** The record's finish date, else its start date; a detached deck's own date. */
 	date: number | null;
 	investigator: DeckInvestigator;
 	/** Every printing and parallel of the investigator folded together. */
@@ -108,7 +109,7 @@ function listDeck(
 	};
 }
 
-/** Every deck a roster member owns: campaign and standalone decks (drafts too), then free decks. */
+/** Every deck a roster member owns: campaign and standalone decks (drafts too), then detached decks. */
 export function decksOf(doc: DatabaseDocument, ownerCode: string): ListDeck[] {
 	const out: ListDeck[] = [];
 	for (const r of [...doc.campaigns, ...doc.standalones]) {
@@ -126,7 +127,7 @@ export function decksOf(doc: DatabaseDocument, ownerCode: string): ListDeck[] {
 		}
 	}
 	for (const d of doc.freeDecks) {
-		if (d.ownerCode === ownerCode) out.push(listDeck(d, 'free', null, d.date));
+		if (d.ownerCode === ownerCode) out.push(listDeck(d, 'detached', null, d.date));
 	}
 	return out;
 }
@@ -151,7 +152,7 @@ export function deckCounts(
 		for (const d of r.decks)
 			bump(d.ownerCode, deckKind({ source: 'campaign', versions: d.versions }));
 	for (const d of doc.freeDecks)
-		bump(d.ownerCode, deckKind({ source: 'free', versions: d.versions }));
+		bump(d.ownerCode, deckKind({ source: 'detached', versions: d.versions }));
 	return [...counts].map(([playerCode, c]) => ({ playerCode, ...c }));
 }
 
@@ -165,7 +166,7 @@ export type DeckKind = 'archive' | 'detached' | 'investigator';
 export const DECK_KINDS: readonly DeckKind[] = ['archive', 'detached', 'investigator'];
 
 export function deckKind(d: Pick<ListDeck, 'source' | 'versions'>): DeckKind {
-	if (d.source !== 'free') return 'archive';
+	if (d.source !== 'detached') return 'archive';
 	return d.versions.length ? 'detached' : 'investigator';
 }
 

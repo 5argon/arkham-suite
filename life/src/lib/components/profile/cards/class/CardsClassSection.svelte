@@ -20,7 +20,7 @@
 >
 	{#snippet children(data)}
 		<ProfileWidgets
-			rows={data.settings.panes.cardClassDetail}
+			rows={data.settings.pageLayouts.cardClassDetail}
 			payload={data}
 			classFilter={cardClass}
 		/>

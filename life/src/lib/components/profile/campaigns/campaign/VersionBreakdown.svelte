@@ -114,7 +114,7 @@ itself needs Extra data (`versionFromLog` false).
 						{#if r.vpBest != null}
 							<CountWithBreakdown
 								value={rewardUnit(victoryDisplay, r.vpBest)}
-								byTier={r.vpByTier ?? null}
+								byDifficulty={r.vpByDifficulty ?? null}
 								format={(n) => rewardUnit(victoryDisplay, n)}
 								class="{COUNT_ACCENT} font-semibold"
 							/>
