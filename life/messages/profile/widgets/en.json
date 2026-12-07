@@ -304,6 +304,9 @@
 	"widget_evasion_cards": "Evasion Card Usage",
 	"widget_skill_test_assets": "Skill Test Asset Usage",
 	"widget_skill_test_tools": "Skill Test Tool Usage",
+	"widget_action_tools_weapons": "Action Tool and Weapon Usage",
+	"widget_hand_free_action_tools_weapons": "Hand-Free Action Tool and Weapon Usage",
+	"widget_unlimited_action_tools_weapons": "Unlimited Action Tool and Weapon Usage",
 	"widget_two_icon_allies": "Two-Icon Ally Usage",
 	"widget_self_removing_science_tools": "Self-Removing Science & Tool Asset Usage",
 	"widget_clue_drop_payoff_cards": "Clue Dropping Payoff Card Usage",
@@ -384,7 +387,10 @@
 	"widget_player_card_usage_class": "{cls} Card Usage",
 	"widget_investigator_versions": "Other Versions Played",
 	"widget_investigator_header": "Investigator",
+	"widget_investigator_trauma": "Trauma",
+	"widget_investigator_fates": "Fates",
 	"widget_investigator_decks": "Decks Played",
 	"widget_investigator_favorite_cards": "Most Used Level 0 Cards (Non-Core)",
-	"widget_investigator_upgraded_cards": "Most Used Level 1–5 Cards"
+	"widget_investigator_upgraded_cards": "Most Used Level 1–5 Cards",
+	"widget_teammates": "Teammates"
 }

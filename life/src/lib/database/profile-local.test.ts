@@ -13,6 +13,7 @@ import {
 	createPlayGroup,
 	createStandalone,
 	parseDatabaseDocument,
+	setDeckFate,
 	setRecordLogs,
 	updateFreeDeck,
 	updateRecordGeneral
@@ -481,9 +482,9 @@ describe('free decks (recorded without a campaign)', () => {
 			campaignId: null,
 			date: 1_600_000_000_000,
 			campaign: null,
-			outcome: null,
-			fate: null
+			outcome: null
 		});
+		expect(entry).not.toHaveProperty('fate');
 		const career = p.investigatorCareers.find((c) => c.code === '01003');
 		expect(career).toMatchObject({ decks: 1 });
 		expect(p.usedOnce['01039']).toBeUndefined();
@@ -569,5 +570,59 @@ describe("a campaign's scenarios played in Standalone Mode", () => {
 			trackCampaignStandalones: true
 		});
 		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).standalones).toEqual([]);
+	});
+});
+
+describe('trauma and fates', () => {
+	it('join each tracked campaign deck, and leave when Compile Settings hides them', () => {
+		const { doc, c1, aCode } = build();
+		const deckId = doc.campaigns.find((c) => c.id === c1.id)!.decks[0].id;
+		setDeckFate(doc, c1.id, deckId, { physical: 1, mental: 3, end: 'insane' });
+		const deckOf = () => buildSubjectPayload(doc, aCode).deckHistory.find((d) => d.id === deckId);
+		expect(deckOf()?.fate).toEqual({ physical: 1, mental: 3, end: 'insane' });
+
+		doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, showFates: false });
+		expect(deckOf()).not.toHaveProperty('fate');
+
+		// A play on a difficulty the profile doesn't track counts nothing from its campaign.
+		doc.profileSettings = JSON.stringify(DEFAULT_PROFILE_SETTINGS);
+		updateRecordGeneral(doc, c1.id, { difficulty: 'expert' });
+		expect(deckOf()).not.toHaveProperty('fate');
+	});
+});
+
+describe('trauma reaching their health or sanity', () => {
+	it('shows them killed until it is lowered, without recording it', () => {
+		const { doc, c1, aCode } = build();
+		const deck = doc.campaigns.find((c) => c.id === c1.id)!.decks[0]; // Roland Banks: health 9
+		const fateOf = () =>
+			buildSubjectPayload(doc, aCode).deckHistory.find((d) => d.id === deck.id)?.fate;
+		setDeckFate(doc, c1.id, deck.id, { physical: 9 });
+		expect(deck.fate).toEqual({ physical: 9 });
+		expect(fateOf()).toEqual({ physical: 9, end: 'killed' });
+		setDeckFate(doc, c1.id, deck.id, { physical: 8 });
+		expect(fateOf()).toEqual({ physical: 8 });
+	});
+});
+
+describe('teammates', () => {
+	it("are the investigators of a play's other decks, whoever played them", () => {
+		const { doc, aCode, bCode, c1, c2 } = build();
+		addDeck(doc, c2.id, { ownerCode: aCode, investigator: '01004', versions: version({}) });
+		const deckIn = (subject: string, campaignId: string) =>
+			buildSubjectPayload(doc, subject).deckHistory.find((d) => d.campaignId === campaignId);
+
+		expect(deckIn(aCode, c2.id)?.teammates).toEqual(['01002']);
+		expect(deckIn(bCode, c2.id)?.teammates).toEqual(['01004']);
+		// Played alone.
+		expect(deckIn(aCode, c1.id)).not.toHaveProperty('teammates');
+	});
+
+	it("rebuild a player's decks when another player's deck changes", () => {
+		const { doc, aCode, c2 } = build();
+		addDeck(doc, c2.id, { ownerCode: aCode, investigator: '01004', versions: version({}) });
+		const before = segmentSignatures(doc, aCode).cards;
+		addDeck(doc, c2.id, { ownerCode: null, investigator: '01005', versions: version({}) });
+		expect(segmentSignatures(doc, aCode).cards).not.toBe(before);
 	});
 });

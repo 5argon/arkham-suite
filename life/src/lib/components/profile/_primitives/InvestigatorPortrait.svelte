@@ -1,4 +1,4 @@
-<!-- @component An investigator's square portrait in their class colour, a parallel one marked with the Parallel Investigators icon; links to their page when given `href`. -->
+<!-- @component An investigator's square portrait in their class colour, a parallel one marked with the Parallel Investigators icon; links to their page when given `href`. A faded one is sepia and nearly colourless. -->
 <script lang="ts">
 	import { ProductIcon } from '@5argon/arkham-icon';
 	import { Product } from '@5argon/arkham-kohaku';
@@ -12,6 +12,7 @@
 		href = null,
 		size = 'h-12 w-12',
 		badge = null,
+		faded = false,
 		title
 	}: {
 		code: string;
@@ -20,6 +21,8 @@
 		size?: string;
 		/** A count in the corner. */
 		badge?: number | string | null;
+		/** Sepia and desaturated, like an old photograph. */
+		faded?: boolean;
 		/** Native tooltip; defaults to the investigator's name. */
 		title?: string;
 	} = $props();
@@ -38,7 +41,7 @@
 			alt={name}
 			title={title ?? name}
 			loading="lazy"
-			class="h-full w-full object-cover"
+			class="h-full w-full object-cover {faded ? 'saturate-[.35] sepia' : ''}"
 		/>
 		{#if parallel}
 			<span

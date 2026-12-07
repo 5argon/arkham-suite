@@ -2,7 +2,8 @@
 @component
 A record's decks: imported upgrade chains, or an investigator without a deck, added with the face
 (original or parallel) each side was played with. Each shows its owner and, for a standalone, its
-Standalone Mode XP tier; a multi-handed solo numbers each deck's hand.
+Standalone Mode XP tier; a multi-handed solo numbers each deck's hand. A campaign's deck records the
+trauma and fate its investigator ended the campaign with.
 -->
 <script lang="ts">
 	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
@@ -34,6 +35,9 @@ Standalone Mode XP tier; a multi-handed solo numbers each deck's hand.
 	import type { ResolvedDeck, ResolvedPlayer } from '$lib/database/repository';
 	import GuestChip from '../GuestChip.svelte';
 	import AddInvestigatorModal, { type AddedInvestigator } from './AddInvestigatorModal.svelte';
+	import DeckFateModal from './DeckFateModal.svelte';
+	import { fateLabel } from '$lib/campaign/decks/deck-fate-label';
+	import { effectiveFate, investigatorLimits } from '$lib/campaign/decks/deck-fate-card';
 	import { deckPreview, importedVersions, standaloneDeckXp } from './deck-records';
 
 	interface Props {
@@ -142,6 +146,12 @@ Standalone Mode XP tier; a multi-handed solo numbers each deck's hand.
 		);
 	}
 
+	/** The deck whose trauma and fate are being recorded. */
+	let fateDeckId = $state<string | null>(null);
+	const fateDeck = $derived(decks.find((d) => d.id === fateDeckId) ?? null);
+	const investigatorName = (deck: ResolvedDeck) =>
+		cardByCode(deck.investigator.investigatorCode)?.name ?? deck.investigator.investigatorCode;
+
 	/** The deck whose contents are shown in the deck modal. */
 	let openDeck = $state<Deck | null>(null);
 
@@ -155,6 +165,7 @@ Standalone Mode XP tier; a multi-handed solo numbers each deck's hand.
 		{#each decks as deckRow (deckRow.id)}
 			{@const deck = previews.get(deckRow.id)}
 			{@const deckLess = deckRow.versions.length === 0}
+			{@const fate = singleDeck ? null : effectiveFate(deckRow.fate, deckRow.investigator)}
 			<div class="flex flex-col items-center gap-2">
 				{#if deck}
 					<DeckBanner
@@ -225,12 +236,26 @@ Standalone Mode XP tier; a multi-handed solo numbers each deck's hand.
 					</label>
 				{/if}
 
+				{#if fate}
+					<span class="text-primary-700 dark:text-primary-300 text-xs font-semibold">
+						{fateLabel(fate)}
+					</span>
+				{/if}
+
 				<div class="flex gap-1">
 					<Button
 						label={assignLabel(deckRow)}
 						icon={FaIconType.Investigator}
 						onClick={() => (assignOwnerDeck = deckRow)}
 					/>
+					{#if !singleDeck}
+						<Button
+							label={m.archive_deck_fate()}
+							icon={FaIconType.Health}
+							hideLabel
+							onClick={() => (fateDeckId = deckRow.id)}
+						/>
+					{/if}
 					<Button
 						label={m.archive_logs_remove()}
 						icon={FaIconType.Delete}
@@ -296,6 +321,15 @@ Standalone Mode XP tier; a multi-handed solo numbers each deck's hand.
 		{/each}
 	</div>
 </Modal>
+
+<DeckFateModal
+	isOpen={fateDeck !== null}
+	name={fateDeck ? investigatorName(fateDeck) : ''}
+	fate={fateDeck?.fate}
+	limits={fateDeck ? investigatorLimits(fateDeck.investigator) : { health: null, sanity: null }}
+	onChange={(fate) => fateDeck && databaseStore.setDeckFate(recordId, fateDeck.id, fate)}
+	onClose={() => (fateDeckId = null)}
+/>
 
 <AddInvestigatorModal
 	isOpen={addInvestigatorOpen}

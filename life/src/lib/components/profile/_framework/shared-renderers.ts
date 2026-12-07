@@ -174,6 +174,8 @@ import DeckIconsView from '../decks/DeckIconsView.svelte';
 import InvestigatorCareerView from '../investigators/InvestigatorCareerView.svelte';
 import InvestigatorUsageView from '../investigators/InvestigatorUsageView.svelte';
 import InvestigatorVersionsView from '../investigators/InvestigatorVersionsView.svelte';
+import InvestigatorFatesView from '../investigators/InvestigatorFatesView.svelte';
+import InvestigatorTraumaView from '../investigators/InvestigatorTraumaView.svelte';
 import InvestigatorDecksView from '../investigators/detail/InvestigatorDecksView.svelte';
 import InvestigatorHeaderView from '../investigators/detail/InvestigatorHeaderView.svelte';
 
@@ -386,6 +388,23 @@ const scopeOf = (c: RenderContext): DeckScope => ({
 /** The investigators of a class or by-stat page; null for them all. */
 const investigatorFilter = (c: RenderContext): InvestigatorFilter | null =>
 	c.classFilter ? ofClass(c.classFilter) : c.stat ? ofStat(c.stat) : null;
+
+/** The decks the trauma and fate widgets count: the page's class's or stat's, or its investigator's,
+ *  with where their counts find them. */
+const fateDecks = (c: RenderContext) => {
+	const filter = investigatorFilter(c);
+	const source = deckSource(c);
+	return {
+		decks: filter
+			? source.decks.filter((d) => {
+					const card = cardByCode(d.investigator);
+					return !!card && filter(card);
+				})
+			: source.decks,
+		source,
+		name: c.investigator ? investigatorName(c.investigator) : null
+	};
+};
 
 /** The investigator roster of the widget's page: owned or played, of the page's class or stat. */
 const rosterOf = (c: RenderContext) =>
@@ -986,6 +1005,18 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		filter: investigatorFilter(c),
 		careers: c.payload.investigatorCareers
 	})),
+	investigatorTrauma: {
+		...widget(InvestigatorTraumaView, (c) => ({ decks: fateDecks(c).decks })),
+		// Compile Settings can keep them off the profile.
+		skip: (c) => !c.payload.settings.showFates
+	},
+	investigatorFates: {
+		...widget(InvestigatorFatesView, (c) => ({
+			...fateDecks(c),
+			portrait: c.investigator ?? null
+		})),
+		skip: (c) => !c.payload.settings.showFates
+	},
 	investigatorVersions: {
 		...widget(
 			InvestigatorVersionsView,
@@ -1009,7 +1040,8 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		InvestigatorHeaderView,
 		(c) => ({
 			card: cardByCode(c.investigator ?? '') ?? null,
-			career: careerOf(c.payload, c.investigator) ?? null
+			career: careerOf(c.payload, c.investigator) ?? null,
+			source: deckSource(c)
 		}),
 		(c) => (c.investigator ? investigatorName(c.investigator) : c.def.label())
 	),

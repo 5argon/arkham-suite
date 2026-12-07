@@ -20,8 +20,9 @@ const IMAGE_EXT = new Set(['.webp', '.png', '.jpg', '.jpeg', '.gif', '.svg', '.a
 
 /** Copy every co-located doc image into static/docs (mirrored structure). Returns the count. */
 export function syncDocImages() {
-	// Exact mirror: drop stale copies first so a renamed/deleted source image doesn't linger.
-	rmSync(OUT, { recursive: true, force: true });
+	// Exact mirror: drop stale copies first so a renamed/deleted source image doesn't linger. macOS can
+	// put a file back in the folder while it is being removed (ENOTEMPTY); retrying gets past that.
+	rmSync(OUT, { recursive: true, force: true, maxRetries: 5 });
 	if (!existsSync(DOCS)) return 0;
 	let copied = 0;
 	const walk = (dir) => {

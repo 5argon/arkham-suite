@@ -3,12 +3,15 @@
 	"profiles_view_title": "View Profile",
 	"profiles_view_description": "See the profile of any player or play group in this database.",
 	"profiles_view": "View",
-	"profiles_compile_title": "Compile Profile",
+	"profiles_compile_title": "Compile to File",
 	"profiles_compile_description": "Export the profile of any player or play group in this database as a file.",
 	"profiles_no_database_create_profile": "No database in this browser yet — create one to start a profile.",
 	"profiles_player_code_hint": "This player's or play group's code. It identifies them wherever their compiled profile is opened.",
 	"profiles_play_groups": "Play Groups",
-	"profiles_compile_button": "Compile .ahlifepro",
+	"profiles_compile_button": "Compile and Download .ahlifepro",
 	"profiles_account_name": "Everyone",
-	"profiles_players": "Players"
+	"profiles_players": "Players",
+	"profiles_compile_and_view": "Compile and View",
+	"profiles_compiling": "Compiling {name}'s profile…",
+	"profiles_compiled": "Compiled {name}'s profile. Viewing it now."
 }

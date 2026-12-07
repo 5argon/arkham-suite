@@ -15,7 +15,7 @@ order: 1
 
 3. Come back here, press **Choose file** and pick that file.
 
-The file has every deck arkham.build keeps for you, with all their upgrades. That is the decks in your arkham.build account, the decks kept only in that browser, and your ArkhamDB decks when arkham.build is connected to ArkhamDB.
+The file has every deck arkham.build keeps for you, with all their upgrades. That is the decks in your arkham.build account, the decks kept only in that browser, and your ArkhamDB decks when arkham.build is connected to ArkhamDB in its **Connections** settings.
 
 ## Everything comes in unless removed
 

@@ -74,6 +74,15 @@
 	"investigators_versions_empty": "No deckbuilding options or parallel sides played yet.",
 	"investigators_versions_sides_heading": "Sides played",
 	"investigators_versions_parallel_front": "Parallel front",
+	"investigators_fates_killed": "Killed",
+	"investigators_fates_insane": "Insane",
+	"investigators_fates_devoured": "Devoured",
+	"investigators_fates_physical": "Physical trauma",
+	"investigators_fates_mental": "Mental trauma",
+	"investigators_fates_physical_count": "{count} physical",
+	"investigators_fates_mental_count": "{count} mental",
+	"investigators_fates_empty": "No fates recorded in campaigns yet.",
+	"investigators_trauma_empty": "No trauma recorded in campaigns yet.",
 	"investigators_versions_parallel_back": "Parallel back",
 	"investigators_versions_choices_heading": "Deckbuilding choices",
 	"investigators_header_played_on": "Played on {date}",
@@ -103,5 +112,20 @@
 				"countPlural=other": "{count} more decks were played in Standalone Archives."
 			}
 		}
-	]
+	],
+	"investigators_teammates_share": "Played alongside",
+	"investigators_teammates_share_text": "{percent}% ({played} / {total})",
+	"investigators_teammates_together": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Played together once",
+				"countPlural=other": "Played together {count} times"
+			}
+		}
+	],
+	"investigators_teammates_never": "Never played together",
+	"investigators_teammates_title": "{name} with {teammate}",
+	"investigators_teammates_empty": "No plays with a teammate yet."
 }

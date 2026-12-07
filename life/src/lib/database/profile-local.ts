@@ -61,6 +61,7 @@ import {
 	eligibilityAccumulator,
 	spotlightAccumulator
 } from '$lib/campaign/decks/insight-scan';
+import { effectiveFate } from '$lib/campaign/decks/deck-fate-card';
 import { buildPlayOutcomes } from '$lib/campaign/outcomes/play-outcomes';
 import { buildRewards } from '$lib/campaign/rewards/rewards';
 import { STANDALONE_CATALOGUE } from '$lib/campaign/rewards/reward-defs';
@@ -187,6 +188,11 @@ function subjectInvestigators(c: DocCampaign, playerCodes: Set<string> | null): 
 			codes.add(deckFrontCode(deck.investigator) as CardCode);
 	}
 	return [...codes];
+}
+
+/** The investigators of every deck of a play, whoever played them, by canonical printing. */
+function playInvestigators(c: DocCampaign): CardCode[] {
+	return [...new Set(c.decks.map((d) => canonInvestigator(deckFrontCode(d.investigator))))];
 }
 
 function recordFor(
@@ -506,8 +512,8 @@ function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | nul
 
 	/** One deck chain. `playId` is its campaign, or for a free deck the deck itself. */
 	function scanDeck(
-		deck: Pick<DeckRecord, 'id' | 'ownerCode' | 'investigator' | 'versions'>,
-		play: Pick<DeckInput, 'campaignId' | 'standalone' | 'free'> & { playId: string }
+		deck: Pick<DeckRecord, 'id' | 'ownerCode' | 'investigator' | 'versions' | 'fate'>,
+		play: Pick<DeckInput, 'campaignId' | 'standalone' | 'free' | 'teammates'> & { playId: string }
 	): void {
 		const inv = deckFrontCode(deck.investigator);
 		const versions = parseDeckVersions(deck);
@@ -543,7 +549,12 @@ function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | nul
 			versions,
 			checks,
 			customized,
-			access
+			access,
+			teammates: play.teammates,
+			// A fate is a campaign's: a standalone or a free deck has none.
+			...(play.campaignId && !play.standalone
+				? { fate: effectiveFate(deck.fate, deck.investigator) ?? undefined }
+				: {})
 		});
 	}
 
@@ -554,12 +565,15 @@ function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | nul
 		if (c.draft || !campaignInSubject(c, playerCodes)) continue;
 		const campaignInvs = subjectInvestigators(c, playerCodes);
 		if (campaignInvs.length) investigatorsByCampaign[c.id] = campaignInvs;
+		const team = playInvestigators(c);
 		for (const deck of c.decks) {
 			if (!deckInSubject(deck.ownerCode, playerCodes)) continue;
+			const own = canonInvestigator(deckFrontCode(deck.investigator));
 			scanDeck(deck, {
 				playId: c.id,
 				campaignId: c.id,
-				standalone: standaloneIds.has(c.id)
+				standalone: standaloneIds.has(c.id),
+				teammates: team.filter((code) => code !== own)
 			});
 		}
 	}
@@ -708,7 +722,9 @@ function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 }
 
 /** A deck's owner, investigator choices and every version. */
-function deckToken(d: Pick<DeckRecord, 'id' | 'ownerCode' | 'investigator' | 'versions'>): string {
+function deckToken(
+	d: Pick<DeckRecord, 'id' | 'ownerCode' | 'investigator' | 'versions' | 'fate'>
+): string {
 	const inv = d.investigator;
 	return [
 		d.id,
@@ -721,7 +737,8 @@ function deckToken(d: Pick<DeckRecord, 'id' | 'ownerCode' | 'investigator' | 've
 		inv.faction2 ?? '',
 		inv.optionSelected ?? '',
 		inv.deckSizeSelected ?? '',
-		d.versions.map((v) => `${v.sequenceIndex}:${v.ahdbJson}`).join('~')
+		d.versions.map((v) => `${v.sequenceIndex}:${v.ahdbJson}`).join('~'),
+		d.fate ? JSON.stringify(d.fate) : ''
 	].join('§');
 }
 
@@ -729,9 +746,14 @@ function cardsSig(doc: DatabaseDocument, playerCodes: Set<string> | null): strin
 	const parts: string[] = [];
 	for (const c of allRecords(doc)) {
 		if (c.draft || !campaignInSubject(c, playerCodes)) continue;
+		let own = false;
 		for (const d of c.decks) {
-			if (deckInSubject(d.ownerCode, playerCodes)) parts.push([c.id, deckToken(d)].join('§'));
+			if (!deckInSubject(d.ownerCode, playerCodes)) continue;
+			own = true;
+			parts.push([c.id, deckToken(d)].join('§'));
 		}
+		// Its decks' teammates are anyone's.
+		if (own) parts.push(['T', c.id, playInvestigators(c).join(',')].join('§'));
 	}
 	for (const d of doc.freeDecks) {
 		if (!deckInSubject(d.ownerCode, playerCodes)) continue;
@@ -888,7 +910,7 @@ export function assemblePayload(
 		campaigns: named,
 		playDates,
 		playOutcomes,
-		traumaEvents: seg.logs.traumaTally.events,
+		showFates: settings.showFates,
 		memberCodes
 	});
 	const payload: ProfilePayload = {

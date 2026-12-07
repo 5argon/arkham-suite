@@ -4,5 +4,6 @@
 	"guides_page_title": "arkham.life | Guides",
 	"guides_description": "How it works in details. It is weird, I recommend checking this out when you have time.",
 	"guides_page_title_of": "arkham.life | {page} | Guides",
-	"guides_contents": "Contents"
+	"guides_contents": "Contents",
+	"guides_campaigns_not_open": "Campaign features aren't open for use yet. This guide is written for when they are, so parts of it describe what you can't use yet."
 }

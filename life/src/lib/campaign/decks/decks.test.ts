@@ -573,7 +573,7 @@ describe('deck history', () => {
 			'c-b': { state: 'attempted', tier: 'hard', family: 'notz' },
 			'c-c': { state: null, tier: 'standard', family: 'notz' }
 		},
-		traumaEvents: [],
+		showFates: true,
 		memberCodes: ['u-x', 'u-a']
 	});
 

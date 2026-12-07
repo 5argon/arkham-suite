@@ -24,10 +24,10 @@
 	"settings_awards_border": "Border",
 	"settings_awards_text": "Text",
 	"settings_tiers_title": "Default Tracked Difficulty Tiers",
-	"settings_tiers_description": "Only these tiers count toward \"not yet cleared\" blanks. Cleared badges on other tiers still show.",
+	"settings_tiers_description": "Plays on other difficulties count toward nothing their campaign log decides, such as clears and achievements. Their decks still count toward cards and investigators. With none ticked, every difficulty counts.",
 	"settings_hide_untracked_difficulty": "Hide achievements that require a difficulty I don't track",
 	"settings_campaign_groups_title": "Tracked Campaign Groups",
-	"settings_campaign_groups_description": "Controls which campaigns appear in the Campaign Clears grid and similar aggregate widgets, regardless of ownership.",
+	"settings_campaign_groups_description": "Campaigns of other groups count toward nothing their campaign log decides, whatever products you own. Their decks still count toward cards and investigators.",
 	"settings_standalones_title": "Standalones",
 	"settings_standalones_description": "Standalone Mode plays get a Standalones page, standalone widgets and the rewards they earn. Turn this off if you don't play standalones. Side stories played inside a campaign still count toward it. Player cards are not affected, reward cards included.",
 	"settings_track_standalones": "Track standalones",
@@ -68,5 +68,8 @@
 	"settings_strip_private_too": "Strip them in private profiles too, not only in the .ahlifepro",
 	"settings_return_to_title": "Return-to Campaigns",
 	"settings_return_to_description": "Combining treats a Return-to play as a play of its original campaign: one campaign page with the Return-to scenarios and endings added, and no separate Return-to pages.",
-	"settings_combine_return_to_toggle": "Combine recorded Return-to campaigns with their original campaign"
+	"settings_combine_return_to_toggle": "Combine recorded Return-to campaigns with their original campaign",
+	"settings_fates_title": "Trauma and Fates",
+	"settings_fates_description": "The trauma and fate recorded on each campaign deck: killed, insane or devoured. They show on the Investigators pages and each investigator's page.",
+	"settings_fates_toggle": "Show trauma and fates"
 }

@@ -195,8 +195,7 @@
 .doc-body li {
 	@apply text-primary-800 dark:text-primary-200 leading-relaxed;
 }
-/* Underline genuine inline links only (in prose/lists) — NOT <a>-rendered components like
-   DocButton, which Button renders as a bare <a> when given a URL onClick. */
+/* Underline the links in prose and lists. */
 .doc-body p a,
 .doc-body li a {
 	@apply text-secondary-700 dark:text-secondary-300 underline;

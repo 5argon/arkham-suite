@@ -12,6 +12,7 @@ import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
 import type { CampaignStandaloneUsage } from '$lib/campaign/outcomes/standalone-usage';
 import type { StandaloneArchiveStat } from '$lib/campaign/outcomes/standalone-archives';
 import type { TraumaTally } from '$lib/campaign/outcomes/trauma';
+import type { DeckFate } from '$lib/campaign/decks/deck-fate';
 import type { BespokeBlobs } from '$lib/campaign/campaigns/registry';
 import type { RewardUnlock } from '$lib/campaign/rewards/rewards';
 import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
@@ -212,6 +213,11 @@ export interface DeckEntry {
 	/** Canonical codes of the player cards of its extra deck, in any version (parallel Jim Culver's
 	 *  spirit deck). */
 	extraDeck?: CardCode[];
+	/** What its campaign did to the investigator, when recorded; never on a free or standalone deck. */
+	fate?: DeckFate;
+	/** The investigators of the other decks of its campaign or standalone, whoever played them, by
+	 *  canonical printing; unset for a free deck or one played alone. */
+	teammates?: CardCode[];
 	/** Codes of the cards it chose of those its investigator offers (Roland Banks's Directives, Lily
 	 *  Chen's Disciplines). */
 	chosenCards?: CardCode[];
@@ -301,8 +307,6 @@ export interface DeckHistoryEntry extends Omit<DeckEntry, 'owner' | 'name'> {
 	outcome: ClearState | null;
 	/** The difficulty of a play with an outcome. */
 	tier: string | null;
-	/** The resolution killed or drove insane every investigator of the play. */
-	fate: 'killed' | 'insane' | null;
 }
 
 /** Everything the subject did with one investigator. */

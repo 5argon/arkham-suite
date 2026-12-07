@@ -28,10 +28,21 @@ function docImages(): Plugin {
 		configureServer(server) {
 			syncDocImages();
 			server.watcher.add(DOCS_DIR);
+			// Writing many images at once fires an event per file, some while a file is still being
+			// written: copy once they settle, and a copy that still fails waits for the next change
+			// rather than stopping the server.
+			let timer: ReturnType<typeof setTimeout> | undefined;
 			const onChange = (file: string) => {
 				if (!isDocImage(file)) return;
-				syncDocImages();
-				server.ws.send({ type: 'full-reload' });
+				clearTimeout(timer);
+				timer = setTimeout(() => {
+					try {
+						syncDocImages();
+						server.ws.send({ type: 'full-reload' });
+					} catch (e) {
+						server.config.logger.warn(`[doc-images] ${(e as Error).message}`);
+					}
+				}, 300);
 			};
 			server.watcher.on('add', onChange);
 			server.watcher.on('change', onChange);

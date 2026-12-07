@@ -1,6 +1,7 @@
 import {
 	BasicAction,
 	CardType,
+	Slot,
 	type Card,
 	type CardClass,
 	type CardCode
@@ -10,8 +11,10 @@ import {
 	canonCardCode,
 	cardClasses,
 	investigatorClass,
+	investigatorIdentities,
 	parallelPrinting
 } from '$lib/campaign/decks/card-identity';
+import { ownedInvestigatorRoster } from '$lib/campaign/decks/investigator-views';
 import { choosableCards, choosesLater } from '$lib/campaign/decks/chosen-cards';
 import { countStats, utilizationItems } from '$lib/campaign/decks/card-views';
 import {
@@ -113,7 +116,8 @@ import {
 	isPlayedEvent,
 	isZeroCostEvent,
 	isFastEvent,
-	lacksClass
+	lacksClass,
+	lacksSlot
 } from '$lib/campaign/utils/card-filters';
 import { hasTag, hasTagWhere, lacksTag, lacksTagWhere } from '$lib/campaign/utils/card-tags';
 import { upgradesOfForms, type Upgrades } from '$lib/campaign/utils/card-forms';
@@ -141,6 +145,7 @@ import type { CardFront } from '$lib/campaign/decks/specialists';
 import CardUtilizationView from '../cards/CardUtilizationView.svelte';
 import PlayerCardUsageView from '../cards/PlayerCardUsageView.svelte';
 import ChosenCardsView from '../investigators/detail/ChosenCardsView.svelte';
+import TeammatesView from '../investigators/detail/TeammatesView.svelte';
 import {
 	decksOnBack,
 	decksOnFront,
@@ -184,6 +189,25 @@ const decksSplashing =
 		const total = splashesOf(c).find((x) => x.code === code)?.decks;
 		return countedDecks(deckSource(c), total ?? 0, (d) => !!d.splashes?.includes(code));
 	};
+
+/** The investigators played alongside the page's, among every other one owned, played or played
+ *  alongside. */
+const teammates: WidgetRenderer = widget(TeammatesView, (c) => {
+	const source = deckSource(c);
+	const teamed = new Set(source.decks.flatMap((d) => d.teammates ?? []));
+	const listed = new Set(
+		ownedInvestigatorRoster(trackedProducts(c), null, c.payload.investigatorCareers).map(
+			(r) => r.card.code
+		)
+	);
+	return {
+		investigator: inv(c),
+		roster: investigatorIdentities().filter(
+			(card) => card.code !== inv(c) && (listed.has(card.code) || teamed.has(card.code))
+		),
+		source
+	};
+});
 
 /** The cards an investigator chooses among as scans, each with the decks that chose it. */
 const chosenCardScans: WidgetRenderer = widget(ChosenCardsView, (c) => {
@@ -505,6 +529,7 @@ const eventUsage: WidgetRenderer = {
 
 /** The renderers of the investigators' own widgets, by widget id. */
 export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
+	supportTeammates: teammates,
 	...Object.fromEntries(
 		REGULAR_BACK_TRAITS.map((access) => [access.id, traitGrid('regular', access)])
 	),
@@ -725,6 +750,18 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	agathaIgnore: backGrid('regular', hasTag('c-ignore-token')),
 	charlieLevel1To2: backTilesOf('regular', allOf(classLevels(1, 2), lacksTrait('ally'))),
 	wilsonToolTests: backGrid('regular', allOf(assetWithSkillTest, hasTrait('tool'))),
+	wilsonActionToolsWeapons: backGrid(
+		'regular',
+		allOf(assetWithActionAbility, hasTrait('tool', 'weapon'))
+	),
+	wilsonUnlimitedActionToolsWeapons: backGrid(
+		'regular',
+		allOf(assetWithActionAbility, hasTrait('tool', 'weapon'), lacksTag('c-uses'))
+	),
+	wilsonHandFreeActionToolsWeapons: backGrid(
+		'regular',
+		allOf(assetWithActionAbility, hasTrait('tool', 'weapon'), lacksSlot(Slot.Hand, Slot.HandX2))
+	),
 	charlieCreatureAllies: backGrid(
 		'regular',
 		allOf(typeWithTrait(CardType.Asset, 'ally'), hasTrait('creature'))

@@ -1,0 +1,135 @@
+---
+title: 'Compile Settings'
+order: 7
+---
+
+Compile Settings is one set of choices kept in your database. Every profile compiles with it, each player's and each play group's alike, so a change shows on all of them at once. Changes apply as you make them. The questions of a new database give the first answers.
+
+![A database holds players and play groups, one Compile Settings, the Campaign Archive and detached decks. Profiles are compiled from it. This page is about Compile Settings](./diagrams/database-map-settings.svg)
+
+![One Compile Settings in the database is used for every profile: each player and each play group compiles with it into their own .ahlifepro](./diagrams/settings-for-all.svg)
+
+The settings are saved with the database in its `.ahlifedb`. A compiled `.ahlifepro` keeps what they made, so whoever opens it sees the profile as you set it.
+
+## Profile tab
+
+### What the Profile Shows
+
+**Campaigns** and **Player Cards and Investigators** turn whole parts of the profile on or off. Turn off Campaigns for a profile of imported decks only. Turn off Player Cards and Investigators for a profile without decks. Both are on to start.
+
+![A play group's profile with Campaigns on shows the Player Cards, Investigators, Campaigns and Standalones pages. With Campaigns off it shows only Player Cards and Investigators](./shows.webp)
+
+**Decks behind a count** lets a count open the decks it counts. Turn it off and counts are plain numbers. It is on to start.
+
+![A count of 32 decks opened: In the Thick of It lists the decks that ran it](./counted.webp)
+
+### Log-only Mode
+
+For pen-and-paper players who skip the Extra tab. **Hide widgets and sections that need the Extra tab** leaves the campaign pages with what the campaign log holds. Decks still show, in a campaign or detached. It is off to start.
+
+![The Dead Heat widget of The Scarlet Keys. Off, it shows the Extra tab's tiers and resolutions. On, only what the campaign log holds](./log-only.webp)
+
+### Names and Dates
+
+These take things out of the compiled `.ahlifepro`.
+
+- **Strip campaign names**: a campaign goes by its official name.
+- **Strip deck names**: a deck goes by its investigator.
+- **Dates**: keep the full date, the month and year, the year only, or no dates. Without dates, plays keep their order.
+
+They leave your own profiles alone while you view them here. Once one is on, **Strip them in private profiles too** takes them out there as well. Every name and the full date are kept to start.
+
+![The decks behind a count, with their names and full dates, then with names stripped and only month and year](./names-decks.webp)
+
+![The Calendar, with campaign names and full dates, then with names stripped and the year only](./names-calendar.webp)
+
+## Campaigns tab
+
+### Default Tracked Difficulty Tiers
+
+Tick the difficulties you play: Easy, Standard, Hard and Expert. Standard and Hard are ticked to start. With none ticked, every difficulty counts.
+
+A campaign played on a difficulty you don't track counts toward nothing its campaign log decides, such as clears, endings and achievements. Its decks still count toward the cards and investigators.
+
+![Campaign clears tracking Standard and Hard, then all four difficulties](./tiers.webp)
+
+**Hide achievements that require a difficulty I don't track** leaves out the achievements only such a difficulty can earn. It is on to start.
+
+### Tracked Campaign Groups
+
+Only campaigns of the groups you tick count, whatever products you own: **Chapter One Campaigns** and **Chapter Two Campaigns**. A campaign of a group you don't track is left out like an untracked difficulty. Both are ticked to start.
+
+![Campaign Overview with both groups tracked, then only Chapter Two Campaigns](./groups.webp)
+
+### Return-to Campaigns
+
+**Combine recorded Return-to campaigns with their original campaign** treats a Return-to play as a play of its original campaign. There is one campaign page with the Return-to scenarios and endings added, and no separate Return-to pages. It is off to start.
+
+![Campaign Overview with Return-to plays apart in their own row, then combined with their original campaigns](./return-to.webp)
+
+### Standalones
+
+**Track standalones** gives Standalone Mode plays a Standalones page, standalone widgets and the rewards they earn. Turn it off if you don't play standalones. Side stories played inside a campaign still count toward it. Player cards are not affected, reward cards included. It is on to start.
+
+![The profile's pages with standalones untracked, then tracked with a Standalones page](./standalones.webp)
+
+**Also track campaign scenarios played in Standalone Mode** counts the scenarios of a campaign you played on their own. Few play that way, so it is off to start.
+
+### Trauma and Fates
+
+**Show trauma and fates** shows the trauma and fate recorded on each campaign deck on the Investigators pages and each investigator's page. [Editing a Campaign](/guides/archive/editing#trauma-and-fate) shows how to record them. It is on to start.
+
+![Roland Banks's Fates and Trauma: 3 decks driven insane, and the physical and mental trauma of all his decks](./fates.webp)
+
+## Player Cards tab
+
+### Taboo
+
+**Count the latest taboo list too** counts every card as both its printed text and the latest taboo list's, for every deck, whatever list it was built with. The Extra page then also shows the cards that list forbids. It is on to start.
+
+![Bless and Curse Token Card Usage without the taboo list, then counting it too: 101 cards become 112](./taboo.webp)
+
+### Chapters
+
+Which player cards an investigator's pages count.
+
+- **Chapter 1 investigators count only Chapter 1 player cards**
+- **Chapter 2 investigators count only Chapter 2 player cards**
+
+Both are off to start.
+
+![Daniela Reyes (Chapter 2) counting every player card, then only Chapter 2 player cards](./chapters.webp)
+
+### Checkboxes
+
+Some widgets have checkboxes of their own. These pick the ones that start ticked on every page.
+
+- **Lv. 0 / Lv. 1~5** splits the cards by level.
+- **Count parallel investigators apart** counts a parallel investigator as their own investigator. It is there when you own Parallel Investigators.
+
+Both start unticked.
+
+![Player Card Usage without and with the level split](./split-levels.webp)
+
+![Investigator Usage counting parallel investigators together, then apart](./parallel.webp)
+
+### Coverage Awards
+
+A share of cards used or investigators played earns stars: one from 75%, two from 90% and three at 100%. Untick an award to drop it.
+
+How they show:
+
+- **Stars** beside the percentage. On to start.
+- **Bar**: the bar turns gold at 100%.
+- **Border**: the border turns gold around the box it covers.
+- **Text**: the text turns yellow at 100%.
+
+![Share of Cards Played without awards, then with every award and indicator on](./awards.webp)
+
+## Owned Products
+
+Tick the products you own. A product you don't own never shows as a blank to fill, such as a card you haven't played yet. Every released product is ticked to start.
+
+## Reset
+
+**Reset everything to default** puts every setting and page layout back to how a new database starts. It can't be undone.

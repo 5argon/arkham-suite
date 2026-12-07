@@ -1336,6 +1336,22 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		}
 	),
 	def(
+		'investigatorFates',
+		'fates',
+		m.widget_investigator_fates,
+		'both',
+		[...INVESTIGATOR_PAGES, 'investigatorDetail'],
+		'investigatorsHome'
+	),
+	def(
+		'investigatorTrauma',
+		'trauma',
+		m.widget_investigator_trauma,
+		'both',
+		[...INVESTIGATOR_PAGES, 'investigatorDetail'],
+		'investigatorsHome'
+	),
+	def(
 		'investigatorVersions',
 		'versions-played',
 		m.widget_investigator_versions,

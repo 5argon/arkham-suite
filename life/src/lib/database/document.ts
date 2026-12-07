@@ -4,6 +4,7 @@
  */
 import * as m from '$lib/paraglide/messages.js';
 
+import { readDeckFate, type DeckFate } from '$lib/campaign/decks/deck-fate';
 import type { ProfileSubject } from '$lib/profile/profile-types';
 import type { HostedService } from '$lib/viewer/hosted-source';
 import { DatabaseError } from './errors';
@@ -108,6 +109,8 @@ export interface DeckRecord {
 	versions: DeckVersion[];
 	/** Hand number (1–4) in a multi-handed solo play. */
 	hand?: number;
+	/** What the campaign did to the investigator, when recorded: trauma and how it took them out. */
+	fate?: DeckFate;
 }
 
 /**
@@ -1025,6 +1028,22 @@ export function assignDeckHand(
 		if (!d) return false;
 		if (hand == null) delete d.hand;
 		else d.hand = hand;
+	});
+}
+
+/** Records a deck's trauma and end; a fate that holds nothing clears it. */
+export function setDeckFate(
+	doc: DatabaseDocument,
+	recordId: string,
+	deckId: string,
+	fate: DeckFate | null
+): void {
+	editRecord(doc, recordId, (c) => {
+		const d = c.decks.find((x) => x.id === deckId);
+		if (!d) return false;
+		const read = readDeckFate(fate);
+		if (read) d.fate = read;
+		else delete d.fate;
 	});
 }
 

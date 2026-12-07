@@ -1338,6 +1338,27 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 				label: m.widget_skill_test_tools,
 				why: 'He gets +1 skill value during skill tests on Tool assets: Tool assets whose own ability makes a test (a Fight, Investigate or Evade on it, or a test it initiates). A basic action taken through a Tool is no test on it.',
 				fullWidth: true
+			},
+			{
+				id: 'wilsonActionToolsWeapons',
+				slug: 'action-tool-and-weapon-usage',
+				label: m.widget_action_tools_weapons,
+				why: 'Ad Hoc, his signature, resolves an [action] ability on the Tool or Weapon asset it is attached to, then one on a Tool or Weapon asset discarded from his hand: Tool or Weapon assets with an [action] ability. Not one that only names an [action] ability without having one.',
+				fullWidth: true
+			},
+			{
+				id: 'wilsonHandFreeActionToolsWeapons',
+				slug: 'hand-free-action-tool-and-weapon-usage',
+				label: m.widget_hand_free_action_tools_weapons,
+				why: 'The Ad Hoc assets that take no hand slot, so they fit beside the Tools and Weapons in his hands: Tool or Weapon assets with an [action] ability and a slot other than Hand or Hand x2, or none.',
+				fullWidth: true
+			},
+			{
+				id: 'wilsonUnlimitedActionToolsWeapons',
+				slug: 'unlimited-action-tool-and-weapon-usage',
+				label: m.widget_unlimited_action_tools_weapons,
+				why: 'The Ad Hoc assets that never run dry: Tool or Weapon assets with an [action] ability and no uses of their own ("Uses (4 ammo)"), so the one Ad Hoc is attached to can trigger it every turn.',
+				fullWidth: true
 			}
 		]
 	),
@@ -2267,5 +2288,18 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 	}),
 	...PARALLEL_BACK_TRAITS.map((access) =>
 		traitWidgets(access, `parallel-back-${access.trait}-card-usage`, m.widget_parallel_trait)
+	),
+	// Bob Jenkins, Carson Sinclair, Vincent Lee, Carolyn Fern (both chapters): they play for the
+	// others, handing out actions, Items or healing, so their career is the investigators they helped
+	investigatorWidgets(
+		['08016', '09001', '09004', '05001', '60251'],
+		[
+			{
+				id: 'supportTeammates',
+				slug: 'teammates',
+				label: m.widget_teammates,
+				fullWidth: true
+			}
+		]
 	)
 ];

@@ -1,6 +1,6 @@
 ---
 title: 'Campaign Quirks'
-order: 7
+order: 8
 ---
 
 <!-- Maintained alongside the campaign pages: when a change handles a campaign's quirk, it adds it to

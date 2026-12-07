@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { PageLead } from '@5argon/arkham-life-ui';
+	import { BorderedContainer, PageLead } from '@5argon/arkham-life-ui';
 	import { guideParentPath, guidePages } from '$lib/docs/guide-tree';
+	import { playerCardsOnly } from '$lib/features';
 	import * as m from '$lib/paraglide/messages.js';
 
 	const pages = guidePages();
@@ -11,6 +12,14 @@
 </svelte:head>
 
 <PageLead title={m.guides_title()} description={m.guides_description()} />
+
+{#if playerCardsOnly}
+	<div class="mt-6">
+		<BorderedContainer>
+			<p class="text-primary-800 dark:text-primary-200 text-sm">{m.guides_campaigns_not_open()}</p>
+		</BorderedContainer>
+	</div>
+{/if}
 
 <!-- Each page's id is its path, so /guides#<path> lands on it. -->
 <div class="doc-body mt-6">

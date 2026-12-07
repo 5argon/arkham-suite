@@ -1,7 +1,7 @@
 /**
  * Viewing someone's profile, with or without a database of one's own.
  *
- * - An opened file (`/p/external/<player code>/…`): kept in memory only, one at a time. Opening another
+ * - An opened file (`/p/opened/<player code>/…`): kept in memory only, one at a time. Opening another
  *   replaces it, and a reload means opening it again.
  * - A hosted file (`/p/gd/<id>/…`, `/p/dr/<id>/…`): downloaded once per page load and kept in
  *   memory only, so every visit shows what its owner hosts now.
@@ -83,7 +83,7 @@ class Viewer {
 
 	/** The file shown under `/p/<scope>/<main>`, if it is open. */
 	fileOf(scope: ProfileScope, main: string): CompiledProfileFile | null {
-		if (scope === 'external') return this.file?.subject.playerCode === main ? this.file : null;
+		if (scope === 'opened') return this.file?.subject.playerCode === main ? this.file : null;
 		if (scope === 'private') return null;
 		const state = this.hosted[hostedKey({ service: scope, id: main })];
 		return state?.status === 'ready' ? state.file : null;

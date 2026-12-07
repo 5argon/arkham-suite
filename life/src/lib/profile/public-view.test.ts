@@ -4,12 +4,12 @@ import { isPublicView } from './public-view';
 describe('public view', () => {
 	it("is someone else's profile, not your own nor the app", () => {
 		const route = (id: string | null, scope?: string) => ({ id, params: { scope } });
-		expect(isPublicView(route('/p/[scope=profileScope]/[handle]', 'external'))).toBe(true);
+		expect(isPublicView(route('/p/[scope=profileScope]/[handle]', 'opened'))).toBe(true);
 		expect(
 			isPublicView(
 				route(
 					'/p/[scope=profileScope]/[handle]/investigators/[investigator=investigatorSlug]',
-					'external'
+					'opened'
 				)
 			)
 		).toBe(true);

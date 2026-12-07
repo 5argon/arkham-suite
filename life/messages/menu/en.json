@@ -10,7 +10,7 @@
 	"menu_archive_deck": "Deck…",
 	"menu_profile": "Profile",
 	"menu_profile_view": "View",
-	"menu_profile_compile": "Compile",
+	"menu_profile_compile": "Compile to File",
 	"menu_profile_external": "View Shared Profile",
 	"menu_profile_bookmark": "Bookmark This Profile",
 	"menu_profile_unbookmark": "Remove Bookmark",

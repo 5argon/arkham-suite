@@ -1,4 +1,4 @@
-<!-- @component An investigator's introduction: both sides of their card, name, stat line, and the subject's decks, XP and first and last play with them. A side opens them large. -->
+<!-- @component An investigator's introduction: both sides of their card, name, stat line, and the subject's decks, XP and first and last play with them. A side opens them large, and the count of decks opens the decks. -->
 <script lang="ts">
 	import {
 		CardMagnifiedModal,
@@ -11,9 +11,12 @@
 	import type { ArkhamInlineIcon, Card } from '@5argon/arkham-kohaku';
 	import { investigatorClass, investigatorName } from '$lib/campaign/decks/card-identity';
 	import { DOMINANT_SKILL, WEAK_SKILL } from '$lib/campaign/decks/investigator-views';
+	import { countedDecks, type DeckSource } from '$lib/campaign/decks/deck-views';
 	import { profileDates } from '$lib/components/profile/_framework/profile-dates';
 	import type { InvestigatorCareer } from '$lib/profile/profile-types';
 	import {
+		DecksModal,
+		DecksModalState,
 		StatNumbers,
 		WidgetEmpty,
 		WidgetNote,
@@ -24,11 +27,16 @@
 
 	let {
 		card,
-		career
+		career,
+		source
 	}: {
 		card: Card | null;
 		career: InvestigatorCareer | null;
+		/** The investigator's decks, which the count of decks opens. */
+		source: DeckSource;
 	} = $props();
+
+	const modal = new DecksModalState();
 
 	const dates = profileDates();
 	const cls = $derived(card ? investigatorClass(card.code) : 'neutral');
@@ -82,12 +90,18 @@
 								[
 									{
 										value: career.decks,
-										label: m.investigators_decks_unit({ count: career.decks })
+										label: m.investigators_decks_unit({ count: career.decks }),
+										decks: () => ({
+											title: investigatorName(card.code),
+											summary: m.cards_decks({ count: career.decks }),
+											decks: countedDecks(source, career.decks, () => true)
+										})
 									},
 									{ value: career.xp, label: m.investigators_career_xp() },
 									{ value: career.upgrades, label: m.investigators_career_upgrades() }
 								]
 							]}
+							{modal}
 						/>
 						{#if dates.shown && career.firstPlayed != null}
 							<WidgetNote>
@@ -110,4 +124,5 @@
 		</div>
 	</div>
 	<CardMagnifiedModal {card} isShowing={magnified} onClose={() => (magnified = false)} />
+	<DecksModal {modal} />
 {/if}

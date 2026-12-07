@@ -7,8 +7,7 @@
  * - Dropbox (`dr`): `<id>.<rlkey>` of a `/scl/fi/` share link. `dl.dropboxusercontent.com` lets a
  *   page read the file; the file name in its path can be anything.
  *
- * Share links: `/p?gd=<id>` and `/p?dr=<id>.<rlkey>`. The profile's pages are `/p/gd/<id>/…` and
- * `/p/dr/<id>.<rlkey>/…`.
+ * The profile's pages are `/p/gd/<id>/…` and `/p/dr/<id>.<rlkey>/…`, and the first is its share link.
  */
 
 export type HostedService = 'gd' | 'dr';
@@ -30,15 +29,6 @@ export function isHostedService(s: string): s is HostedService {
 /** Whether `id` is a well-formed id of `service`. */
 export function isHostedId(service: HostedService, id: string): boolean {
 	return (service === 'gd' ? DRIVE_ID : DROPBOX_ID).test(id);
-}
-
-/** The source of a `?gd=` or `?dr=` query; null when there is none or it is malformed. */
-export function hostedSourceFromQuery(params: Pick<URLSearchParams, 'get'>): HostedSource | null {
-	for (const service of HOSTED_SERVICES) {
-		const id = params.get(service)?.trim();
-		if (id && isHostedId(service, id)) return { service, id };
-	}
-	return null;
 }
 
 /**
@@ -69,9 +59,7 @@ export function parseHostedLink(text: string): HostedSource | null {
 		return DROPBOX_ID.test(id) ? { service: 'dr', id } : null;
 	}
 
-	// An arkham.life link: `/p?gd=<id>` or a page of the profile, `/p/gd/<id>/…`.
-	const fromQuery = hostedSourceFromQuery(url.searchParams);
-	if (fromQuery) return fromQuery;
+	// An arkham.life link to a page of the profile, `/p/gd/<id>/…`.
 	if (path[0] === 'p' && path[1] && isHostedService(path[1]) && path[2]) {
 		const id = path[2].split('~')[0];
 		if (isHostedId(path[1], id)) return { service: path[1], id };
@@ -79,8 +67,9 @@ export function parseHostedLink(text: string): HostedSource | null {
 	return null;
 }
 
-/** The short link that opens a hosted profile. */
-export const hostedShareHref = (s: HostedSource): string => `/p?${s.service}=${s.id}`;
+/** The share link of a hosted profile: its first page on the site at `origin`. */
+export const hostedShareLink = (s: HostedSource, origin: string): string =>
+	`${origin}/p/${s.service}/${s.id}`;
 
 /** Where Drive answers what a file is, without its contents: still answered while Drive refuses
  *  downloads from the visitor's network. Null for Dropbox, or Drive without an API key. */

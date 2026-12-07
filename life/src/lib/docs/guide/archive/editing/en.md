@@ -78,3 +78,18 @@ The players and decks you add **imply** a count, but don't fix it — so you con
 
 "Auto" is resolved to a concrete number when your profile is compiled, so a later change to the
 participants is reflected the next time it rebuilds.
+
+## Trauma and fate
+
+Each deck in a campaign can record what the campaign left its investigator with at the end: their
+physical and mental trauma, and whether it killed them, drove them insane or devoured them. Press the
+heart button under a deck in **Decks** to set them.
+
+As in ArkhamCards, physical trauma that reaches the investigator's health kills them, and mental
+trauma that reaches their sanity drives them insane, without picking a fate. Lower the trauma and they
+are back. A fate you pick yourself stays, whatever their trauma.
+
+A profile shows them on its Investigators pages, in **Fates** and **Trauma** side by side, and on each
+investigator's page, where their portrait in **Fates** fades to sepia once a campaign killed them,
+drove them insane or devoured them. Each count of **Fates** opens its decks. A play on a difficulty
+or campaign group the profile doesn't track counts nothing there. **Trauma and Fates** in Compile Settings can keep them off the profile.

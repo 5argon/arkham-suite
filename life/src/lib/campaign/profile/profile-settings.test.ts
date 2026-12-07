@@ -345,6 +345,8 @@ describe('what the profile shows', () => {
 	it("tracks standalones unless turned off, and a campaign's scenarios played as one only when on", () => {
 		expect(resolveProfileSettings(null).trackStandalones).toBe(true);
 		expect(resolveProfileSettings(null).trackCampaignStandalones).toBe(false);
+		expect(resolveProfileSettings(null).showFates).toBe(true);
+		expect(resolveProfileSettings({ showFates: false } as never).showFates).toBe(false);
 		expect(resolveProfileSettings({ trackStandalones: false } as never).trackStandalones).toBe(
 			false
 		);

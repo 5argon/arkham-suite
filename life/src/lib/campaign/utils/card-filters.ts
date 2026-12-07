@@ -87,6 +87,13 @@ export const hasSlot = (...slots: Slot[]): CardFilter =>
 	);
 export const isAlly = hasSlot(Slot.Ally);
 
+/** An asset taking none of these slots, or no slot at all. */
+export const lacksSlot = (...slots: Slot[]): CardFilter =>
+	queried(
+		(c) => c.cardType === CardType.Asset && !(c.slots ?? []).some((s) => slots.includes(s)),
+		`t == "asset" & ${noneOf('sl', slots)}`
+	);
+
 /** With any of these traits (lowercase). */
 export const hasTrait = (...traits: string[]): CardFilter =>
 	queried((c) => traitsOf(c).some((t) => traits.includes(t)), oneOf('tr', traits));

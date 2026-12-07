@@ -344,5 +344,12 @@
 	],
 	"archive_ending_only_confirm_action": "Remove and turn on",
 	"archive_ending_intro": "Pick how this campaign ended. It counts toward clears, endings and wins like a full campaign log.",
-	"archive_ending_not_finished": "Not finished"
+	"archive_ending_not_finished": "Not finished",
+	"archive_deck_fate": "Trauma and fate",
+	"archive_deck_fate_title": "{name}: trauma and fate",
+	"archive_deck_fate_help": "What the campaign left this investigator with at its end.",
+	"archive_deck_fate_end": "Fate",
+	"archive_deck_fate_none": "None",
+	"archive_deck_fate_implied_killed": "Physical trauma reached their health of {health}, so they are killed. Lower it to bring them back.",
+	"archive_deck_fate_implied_insane": "Mental trauma reached their sanity of {sanity}, so they are insane. Lower it to bring them back."
 }

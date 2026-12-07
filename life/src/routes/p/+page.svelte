@@ -1,59 +1,66 @@
-<!-- @component Your own profiles. With `?gd=<id>` or `?dr=<id>.<rlkey>` it is instead the short link
-to someone's hosted profile: it downloads afresh and moves to that profile's page. -->
+<!-- @component Your own profiles. Each compiles when you choose to view it, which a short wait shows, then opens. -->
 <script lang="ts">
-	import { afterNavigate, goto } from '$app/navigation';
-	import { page } from '$app/state';
-	import { Button, FaIconType, MarginFull } from '@5argon/arkham-life-ui';
+	import { goto } from '$app/navigation';
+	import { Button, FaIconType, getToastContext, Modal } from '@5argon/arkham-life-ui';
 	import ProfileList from '$lib/components/profiles/ProfileList.svelte';
 	import ProfilesPage from '$lib/components/profiles/ProfilesPage.svelte';
 	import Spinner from '$lib/components/Spinner.svelte';
+	import { databaseStore } from '$lib/database/database.svelte';
 	import * as m from '$lib/paraglide/messages.js';
-	import { HOSTED_SERVICES, hostedSourceFromQuery } from '$lib/viewer/hosted-source';
-	import { viewer } from '$lib/viewer/viewer.svelte';
 
-	/** The query names a hosted profile, well-formed or not. */
-	const isShortLink = $derived(HOSTED_SERVICES.some((s) => page.url.searchParams.has(s)));
+	/** However fast it compiles, the wait shows this long, so it reads as a step. */
+	const MIN_COMPILE_MS = 600;
 
-	afterNavigate(() => {
-		if (!isShortLink) return;
-		const source = hostedSourceFromQuery(page.url.searchParams);
-		if (!source) {
-			goto('/p/view', { replaceState: true });
-			return;
-		}
-		// The profile's page shows how the download went.
-		viewer.downloadHosted(source, true).catch(() => {});
-		goto(`/p/${source.service}/${source.id}`, { replaceState: true });
-	});
+	const toast = getToastContext();
+	/** The name of the profile compiling. */
+	let compiling = $state<string | null>(null);
+
+	async function compileAndView(playerCode: string) {
+		const name = databaseStore.profileSubjects(playerCode)[0]?.name ?? playerCode;
+		compiling = name;
+		const started = performance.now();
+		// The wait paints before compiling holds the page.
+		await new Promise((painted) => requestAnimationFrame(() => setTimeout(painted)));
+		databaseStore.compileProfileNow(playerCode);
+		const left = MIN_COMPILE_MS - (performance.now() - started);
+		if (left > 0) await new Promise((done) => setTimeout(done, left));
+		await goto(`/p/private/${playerCode}`);
+		compiling = null;
+		toast.success(m.profiles_compiled({ name }));
+	}
 </script>
 
-{#if isShortLink}
-	<MarginFull>
-		<div class="text-primary-400 flex items-center justify-center gap-2 py-16 text-sm">
-			<Spinner />
-			{m.viewer_downloading()}
+<ProfilesPage
+	title={m.profiles_view_title()}
+	description={m.profiles_view_description()}
+	guide="/guides/profiles/view"
+>
+	{#snippet children(doc)}
+		<div class="mb-6 flex flex-wrap justify-center gap-3">
+			<Button label={m.profiles_compile_title()} icon={FaIconType.Export} onClick="/p/compile" />
+			<Button label={m.viewer_page_title()} icon={FaIconType.Import} onClick="/p/view" />
 		</div>
-	</MarginFull>
-{:else}
-	<ProfilesPage
-		title={m.profiles_view_title()}
-		description={m.profiles_view_description()}
-		guide="/guides/profiles/view"
-	>
-		{#snippet children(doc)}
-			<div class="mb-6 flex flex-wrap justify-center gap-3">
-				<Button label={m.profiles_compile_title()} icon={FaIconType.Export} onClick="/p/compile" />
-				<Button label={m.viewer_page_title()} icon={FaIconType.Import} onClick="/p/view" />
-			</div>
-			<ProfileList {doc}>
-				{#snippet actions(playerCode)}
-					<Button
-						label={m.profiles_view()}
-						icon={FaIconType.ExternalLink}
-						onClick={`/p/private/${playerCode}`}
-					/>
-				{/snippet}
-			</ProfileList>
-		{/snippet}
-	</ProfilesPage>
-{/if}
+		<ProfileList {doc}>
+			{#snippet actions(playerCode)}
+				<Button
+					label={m.profiles_compile_and_view()}
+					icon={FaIconType.ExternalLink}
+					onClick={() => compileAndView(playerCode)}
+				/>
+			{/snippet}
+		</ProfileList>
+	{/snippet}
+</ProfilesPage>
+
+<Modal
+	isOpen={compiling !== null}
+	onClose={() => {}}
+	locked
+	title={m.profiles_compile_and_view()}
+	maxWidth="sm"
+>
+	<p class="flex items-center gap-3 py-2 text-black dark:text-white">
+		<Spinner />
+		{m.profiles_compiling({ name: compiling ?? '' })}
+	</p>
+</Modal>

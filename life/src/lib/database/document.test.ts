@@ -32,6 +32,7 @@ import {
 	setSubProfiles,
 	subProfileChoices,
 	subProfileCodes,
+	setDeckFate,
 	setRecordLinkedLogs,
 	setRecordLogs,
 	setManualAchievement,
@@ -569,5 +570,21 @@ describe('bookmarks', () => {
 		relabelBookmark(doc, 'dr', 'a.b', { ...pawley, name: 'Pawley M.' });
 		expect(doc.bookmarks[0].subject.name).toBe('Pawley M.');
 		expect(doc.updatedAt).toBeGreaterThan(0);
+	});
+});
+
+describe("a deck's trauma and fate", () => {
+	it('keeps only what it holds, and clears when nothing is left', () => {
+		const doc = createEmptyDatabase();
+		const c = createCampaign(doc, { campaignCode: 'notz', title: 'Night' });
+		const deck = addDeck(doc, c.id, { ownerCode: null, investigator: '01001', versions: [] })!;
+		setDeckFate(doc, c.id, deck.id, { physical: 2, mental: 0, end: 'killed' });
+		expect(findCampaign(doc, c.id)!.decks[0].fate).toEqual({ physical: 2, end: 'killed' });
+
+		setDeckFate(doc, c.id, deck.id, { physical: -1, mental: 1.7, end: 'lost' as never });
+		expect(findCampaign(doc, c.id)!.decks[0].fate).toEqual({ mental: 1 });
+
+		setDeckFate(doc, c.id, deck.id, { physical: 0, mental: 0 });
+		expect(findCampaign(doc, c.id)!.decks[0]).not.toHaveProperty('fate');
 	});
 });

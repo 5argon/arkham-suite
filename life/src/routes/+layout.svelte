@@ -109,7 +109,7 @@
 	 *  one can't be opened, Manage Database. Every other page shows why it can't (an error), or the
 	 *  welcome when there is none. */
 	const needsDatabase = $derived(
-		!isViewerPath(page.url.pathname, page.url.searchParams) &&
+		!isViewerPath(page.url.pathname) &&
 			![
 				'/guides',
 				'/about',

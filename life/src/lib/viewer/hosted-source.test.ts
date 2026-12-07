@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-	hostedDownloadUrl,
-	hostedShareHref,
-	hostedSourceFromQuery,
-	parseHostedLink
-} from './hosted-source';
+import { hostedDownloadUrl, hostedShareLink, parseHostedLink } from './hosted-source';
 
 const DRIVE = '1AbCdEfGhIjKlMnOpQrStUvWxYz012345';
 const DROPBOX = 'rvolkovnt20iwc5raih2t.qawjh904lo4v4g5w73fveog0h';
@@ -36,8 +31,8 @@ describe('parseHostedLink', () => {
 		).toEqual(dr);
 	});
 
-	it('reads arkham.life links to a hosted profile', () => {
-		expect(parseHostedLink(`https://arkham.life/p?gd=${DRIVE}`)).toEqual({
+	it('reads arkham.life links to a page of a hosted profile', () => {
+		expect(parseHostedLink(`https://arkham.life/p/gd/${DRIVE}`)).toEqual({
 			service: 'gd',
 			id: DRIVE
 		});
@@ -52,24 +47,14 @@ describe('parseHostedLink', () => {
 		expect(parseHostedLink('https://www.dropbox.com/scl/fi/abc/x.ahlifepro')).toBeNull();
 		expect(parseHostedLink('https://drive.google.com/drive/folders')).toBeNull();
 		expect(parseHostedLink('https://example.com/file.ahlifepro')).toBeNull();
-	});
-});
-
-describe('hostedSourceFromQuery', () => {
-	it('takes a well-formed id only', () => {
-		expect(hostedSourceFromQuery(new URLSearchParams(`gd=${DRIVE}`))).toEqual({
-			service: 'gd',
-			id: DRIVE
-		});
-		expect(hostedSourceFromQuery(new URLSearchParams('dr=no-dot'))).toBeNull();
-		expect(hostedSourceFromQuery(new URLSearchParams(''))).toBeNull();
+		expect(parseHostedLink(`https://arkham.life/p?gd=${DRIVE}`)).toBeNull();
 	});
 });
 
 describe('links out', () => {
 	it('shares and downloads', () => {
 		const dr = { service: 'dr' as const, id: DROPBOX };
-		expect(hostedShareHref(dr)).toBe(`/p?dr=${DROPBOX}`);
+		expect(hostedShareLink(dr, 'https://arkham.life')).toBe(`https://arkham.life/p/dr/${DROPBOX}`);
 		expect(hostedDownloadUrl(dr, undefined)).toBe(
 			'https://dl.dropboxusercontent.com/scl/fi/rvolkovnt20iwc5raih2t/profile.ahlifepro?rlkey=qawjh904lo4v4g5w73fveog0h'
 		);

@@ -3,22 +3,17 @@ title: 'View Profile'
 order: 1
 ---
 
-<script>
-	import { FaIconType } from '@5argon/arkham-life-ui';
-	import DocButton from '$lib/docs/_components/DocButton.svelte';
-</script>
-
-<DocButton href="/p" label="Open View Profile" icon={FaIconType.RightSingle} />
-
 ## What it lists
 
-You first, then the other players, then the play groups. Each has a **View** button that opens its profile.
+Your players, starred ones first, then the play groups. Each has a **Compile and View** button that compiles its profile, then opens it.
 
 ## Fresh from your database
 
-A profile you view here is made in this browser from the database you have open. Change a campaign (coming soon), a deck or a player and the profile shows it the next time you open it. Nothing is uploaded anywhere.
+A profile you view here is made in this browser from the database you have open. Change a campaign, a deck or a player and the profile shows it the next time you open it. Nothing is uploaded anywhere.
 
-The settings on **Compile Settings** apply to every profile, such as the products you own and the difficulties you track.
+![Viewing a profile compiles it in the browser and shows it at once. It compiles again only when the database changed since the last time](./diagrams/viewing-is-compiling.svg)
+
+The settings on [Compile Settings](/guides/compile-settings) apply to every profile, such as the products you own and the difficulties you track.
 
 <!-- Widget editing is off in every build for now (PUBLIC_WIDGET_EDITING). Bring this back with it.
 
@@ -30,6 +25,8 @@ Each page of a profile can be customized: which widgets it shows and in what ord
 ## Sub-profiles
 
 A player can carry the profiles of play groups and other players. Pick them with **Sub-profiles** on **Players & Play Groups**. A profile with sub-profiles can switch between them at the top right of its pages.
+
+![Sub-profiles are a setting on each player. A's are the play group Home and player B, and B's are The Usual Group and player C. Each player's .ahlifepro holds their own profile and their sub-profiles, and whoever views it switches between them](./diagrams/sub-profiles.svg)
 
 ## Other people's profiles
 

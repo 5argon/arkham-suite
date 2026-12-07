@@ -36,6 +36,14 @@ functions.
   give (not shared, or deleted) are listed. The new file is written next to the one given, and
   answers are kept in `arkhamdb-decks.json` next to the export, so running again on a newer save asks
   only for what is missing.
+- `node fates.mjs <saved.ahlifedb>` brings each investigator's trauma and fate (killed or insane)
+  onto their deck. ArkhamCards keeps them on the investigator, worked out by replaying the guide, so
+  they are read from the replay's end (an unguided campaign stores them). A deck matches by the
+  investigator's code, else by name when one deck of the campaign has it. arkham.life works out
+  killed and insane from trauma the same way, so a fate is recorded only where it wouldn't (a
+  resolution's flag, Body of a Yithian, another printing's health or sanity). Partners are left out,
+  and a deck that already has a fate keeps it. The new file is written next to the one given, with
+  `-fates` added.
 - `node engine/build.mjs --life-only` rebuilds only life's bundles, keeping the engine bundle.
 - `node replay.mjs [--campaign <code>]` writes each computed ArkhamCards log to `out/replay/` for
   inspection.

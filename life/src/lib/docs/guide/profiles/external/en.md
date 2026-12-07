@@ -3,26 +3,25 @@ title: 'View Shared Profile'
 order: 3
 ---
 
-<script>
-	import { FaIconType } from '@5argon/arkham-life-ui';
-	import DocButton from '$lib/docs/_components/DocButton.svelte';
-</script>
-
-<DocButton href="/p/view" label="Go to View Shared Profile" icon={FaIconType.RightSingle} />
-
 This page opens a profile someone else compiled. You don't need a database of your own. It never adds anything to your database.
 
-## Open a link
+## Create a share link
 
-Paste a Google Drive or Dropbox share link to an `.ahlifepro` and press **Open**. The file must be shared with anyone who has the link.
+Hosting an `.ahlifepro` on Google Drive or Dropbox is what gives its profile a share link. Anyone who opens the share link sees the profile on arkham.life at once, without getting the file or having a database.
 
-A linked profile is never kept. It downloads again every time you visit, so you always see what its owner shares now. When they replace the file with a newer one, the same link shows the newer profile.
+Paste the Google Drive or Dropbox link of an `.ahlifepro` and press **Create**. The file must be shared with anyone who has the link. arkham.life downloads it once to check that it opens, then shows the share link and whose profile it opens. Press **Open** to see the profile, or **Copy Link** to send the share link to someone.
 
-The address of the profile's pages works as a link too. Copy it from any page to send someone straight there.
+The share link opens the profile at `/p/gd/…` for Google Drive or `/p/dr/…` for Dropbox. A linked profile is never kept. It downloads again every time someone visits, so they always see what its owner shares now. When the owner replaces the file with a newer one, the same share link shows the newer profile.
+
+![Upload the .ahlifepro to Google Drive or Dropbox, then create its share link on arkham.life. The share link opens the profile at /p/gd/… or /p/dr/…, which downloads the file again on every visit](./diagrams/hosted-profile.svg)
+
+The address of any page of the profile works as a share link too. Copy it from the address bar to send someone straight to that page.
 
 ## Link bookmarks
 
-With a database of your own, you can keep a link to open again. Open the link, then choose **Bookmark This Profile** in the **Profile** menu. Your bookmarks are listed under **Link Bookmarks** on this page.
+With a database of your own, you can keep a share link to open again. Open the share link, then choose **Bookmark This Profile** in the **Profile** menu. Your bookmarks are listed under **Link Bookmarks** on this page.
+
+![A link bookmark keeps only the link, in your database. Opening it downloads the profile from Google Drive or Dropbox again](./diagrams/link-bookmarks.svg)
 
 A bookmark keeps only the link, labelled with the name and portrait the profile showed the last time it downloaded. Opening it downloads the profile again. Bookmarks are part of your database and its `.ahlifedb` save. A visit that finds the same name and portrait changes nothing that needs saving.
 
@@ -30,14 +29,16 @@ A bookmark keeps only the link, labelled with the name and portrait the profile 
 
 Press **Open .ahlifepro…** and pick the file someone gave you. It isn't kept, so after a reload or in a new tab, open the file again.
 
+![Your own profiles open at /p/private/…, compiled from the database in this browser. An .ahlifepro you open shows at /p/opened/…, read-only, and never joins your database](./diagrams/private-and-opened.svg)
+
 ## Sharing your own profile
 
-1. Compile your profile on [Compile Profile](/guides/profiles/compile).
-2. Upload the `.ahlifepro` to Google Drive or Dropbox and get its share link. On Google Drive, set it to **Anyone with the link**.
-3. Paste the share link here and press **Open**.
-4. Copy the address of the page that opens and share it.
+1. Compile your profile on [Compile to File](/guides/profiles/compile).
+2. Upload the `.ahlifepro` to Google Drive or Dropbox and get its link. On Google Drive, set it to **Anyone with the link**.
+3. Paste that link here and press **Create**.
+4. Press **Copy Link** and send the share link.
 
-To update your profile later, replace the file behind the same share link. Uploading it as a new file gives it a new link. On Google Drive, upload the new file with **Manage versions**.
+To update your profile later, replace the file behind the same Google Drive or Dropbox link, and the share link stays the same. Uploading it as a new file gives it a new link, and so a new share link. On Google Drive, upload the new file with **Manage versions**.
 
 ## Read-only
 

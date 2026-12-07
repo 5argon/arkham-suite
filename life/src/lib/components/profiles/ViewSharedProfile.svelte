@@ -1,9 +1,11 @@
-<!-- @component Opens someone else's profile, with or without a database: a link to an `.ahlifepro` hosted on Google Drive or Dropbox, a bookmark of one, or a file. Each is downloaded or read again on every visit. -->
+<!-- @component Opens someone else's profile, with or without a database: an `.ahlifepro` hosted on Google Drive or Dropbox, from the share link made from its link here or a bookmark, or a file. Each is downloaded or read again on every visit. -->
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import {
 		Button,
 		FaIconType,
+		getToastContext,
 		HelpParagraph,
 		SectionSeparator,
 		TextInput
@@ -14,7 +16,8 @@
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { errorMessage } from '$lib/database/error-message';
 	import * as m from '$lib/paraglide/messages.js';
-	import { parseHostedLink, type HostedSource } from '$lib/viewer/hosted-source';
+	import type { ProfileSubject } from '$lib/profile/profile-types';
+	import { hostedShareLink, parseHostedLink, type HostedSource } from '$lib/viewer/hosted-source';
 	import { viewer } from '$lib/viewer/viewer.svelte';
 	import SubjectRow from './SubjectRow.svelte';
 
@@ -34,54 +37,86 @@
 		fileError = null;
 		try {
 			const opened = await viewer.openFile(file);
-			goto(`/p/external/${opened.subject.playerCode}`);
+			goto(`/p/opened/${opened.subject.playerCode}`);
 		} catch (e) {
 			fileError = errorMessage(e);
 		}
 	}
 
+	const toast = getToastContext();
+
 	let link = $state('');
 	let linkError = $state<string | undefined>();
-	let downloading = $state(false);
+	let creating = $state(false);
+	/** The share link made from the pasted one, with whose profile it opens. */
+	let created = $state.raw<{ source: HostedSource; subject: ProfileSubject } | null>(null);
+	const shareLink = $derived(created ? hostedShareLink(created.source, page.url.origin) : '');
 
-	async function openLink() {
+	async function createLink() {
 		linkError = undefined;
+		created = null;
 		const source = parseHostedLink(link);
 		if (!source) {
 			linkError = m.viewer_link_unrecognized();
 			return;
 		}
-		downloading = true;
+		creating = true;
 		try {
-			await viewer.downloadHosted(source, true);
-			goto(`/p/${source.service}/${source.id}`);
+			// Downloading it once tells now whether the link works for whoever opens it.
+			const file = await viewer.downloadHosted(source, true);
+			created = { source, subject: file.subject };
 		} catch (e) {
 			linkError = errorMessage(e);
 		} finally {
-			downloading = false;
+			creating = false;
+		}
+	}
+
+	async function copyLink() {
+		try {
+			await navigator.clipboard.writeText(shareLink);
+			toast.success(m.viewer_link_copied());
+		} catch {
+			toast.error(m.viewer_link_copy_failed());
 		}
 	}
 </script>
 
 <SectionSeparator title={m.viewer_link_title()} />
 <HelpParagraph>{m.viewer_link_description()}</HelpParagraph>
-<!-- The form makes Enter open the link too. -->
+<!-- The form makes Enter create the link too. -->
 <form
 	class="mt-3 mb-6"
 	onsubmit={(e) => {
 		e.preventDefault();
-		if (!downloading) openLink();
+		if (!creating) createLink();
 	}}
 >
 	<TextInput
 		bind:value={link}
 		label={m.viewer_link_label()}
 		placeholder="https://drive.google.com/file/d/…"
-		submittable={{ submitText: m.viewer_link_open(), onSubmit: openLink }}
-		loading={downloading}
+		submittable={{ submitText: m.viewer_link_create(), onSubmit: createLink }}
+		loading={creating}
 		feedback={{ type: 'error', message: linkError }}
 	/>
 </form>
+{#if created}
+	<div class="-mt-3 mb-6 flex flex-col gap-2">
+		<p class="text-primary-500 text-sm">{m.viewer_share_link()}</p>
+		<p class="text-primary-800 dark:text-primary-100 font-mono text-sm break-all">{shareLink}</p>
+		<SubjectRow subject={created.subject} codeHint={m.profiles_player_code_hint()}>
+			{#snippet actions()}
+				<Button
+					label={m.viewer_link_open()}
+					icon={FaIconType.ExternalLink}
+					onClick={`/p/${created!.source.service}/${created!.source.id}`}
+				/>
+				<Button label={m.viewer_link_copy()} onClick={copyLink} />
+			{/snippet}
+		</SubjectRow>
+	</div>
+{/if}
 
 {#if databaseStore.hasDatabase}
 	<SectionSeparator title={m.viewer_bookmarks_title()} />

@@ -13141,6 +13141,149 @@ rule: ia = "10001" & lvl >= 0 & t == "asset" & ct ?? ["c-test-action", "c-test-i
 60558 Old Compass
 60559 Pocketknife
 
+## wilsonActionToolsWeapons · 10001 Wilson Richards (78)
+title: Action Tool and Weapon Usage
+why: Ad Hoc, his signature, resolves an [action] ability on the Tool or Weapon asset it is attached to, then one on a Tool or Weapon asset discarded from his hand: Tool or Weapon assets with an [action] ability. Not one that only names an [action] ability without having one.
+ability: Reduce the resource cost of the first [[Tool]] asset you play each round by 1. / You get +1 skill value during skill tests on [[Tool]] assets. / [elder_sign] effect: +0. You may swap a [[Tool]] asset in your play area with a [[Tool]] asset in your hand with equal or lower printed cost.
+rule: ia = "10001" & lvl >= 0 & t == "asset" & text == "[action]" & text !?? ["an [action]", "its [action]"] & tr ?? ["tool", "weapon"]
+01516 .45 Automatic
+01520 Machete
+01529 Shotgun
+01586 Knife
+01587 Flashlight
+01687 Lockpicks
+02016 Blackjack
+02036 Kukri
+02114 Fire Extinguisher
+02226 Springfield M1903
+03020 .32 Colt
+03036 Lantern
+03037 Gravedigger's Shovel
+03147 Trench Knife
+03190 .45 Automatic
+04017 Survival Knife
+04204 Ornate Bow
+04229 M1918 BAR
+04276 Timeworn Brand
+05024 Fingerprint Kit
+05115 .45 Thompson
+05118 Enchanted Blade
+05186 .45 Thompson
+05192 Enchanted Blade
+05273 Mk 1 Grenades
+06018 The Hungering Blade
+06195 .35 Winchester
+07018 Blessed Blade
+07021 Cryptographic Cipher
+07121 Mariner's Compass
+08025 Butterfly Swords
+08080 Fire Extinguisher
+08088 Old Shotgun
+08094 Sledgehammer
+08096 Sledgehammer
+08097 Pocket Telescope
+09022 Runic Axe
+09056 Surgical Kit
+09057 Fingerprint Kit
+09064 Thieves' Kit
+09075 Thieves' Kit
+09117 Old Keyring
+09119 Hyperphysical Shotcaster
+10021 Katana
+10034 Blessed Blade
+10040 Chemistry Set
+10042 Microscope
+10058 Microscope
+10110 Pitchfork
+10117 Hatchet
+10122 Mariner's Compass
+11021 Crowbar
+11022 Remington Model 1858
+11032 Remington Model 1858
+11036 Forensic Kit
+11081 Anchor Chain
+11082 Hand Hook
+11084 Nautical Charts
+12019 M1911
+12020 Machete
+12028 Sledgehammer
+12083 Old Compass
+12086 Broken Bottle
+12088 Hand-Crank Flashlight
+14003 Knight's Longsword
+14013 Somnium Shotcaster
+14057 Explorer's Sextant
+51002 Blackjack
+52001 .32 Colt
+52009 Lantern
+52010 Gravedigger's Shovel
+53002 Survival Knife
+60171 M1911
+60305 Lockpicks
+60507 Old Keyring
+60529 Chainsaw
+60558 Old Compass
+60559 Pocketknife
+
+## wilsonHandFreeActionToolsWeapons · 10001 Wilson Richards (3)
+title: Hand-Free Action Tool and Weapon Usage
+why: The Ad Hoc assets that take no hand slot, so they fit beside the Tools and Weapons in his hands: Tool or Weapon assets with an [action] ability and a slot other than Hand or Hand x2, or none.
+ability: Reduce the resource cost of the first [[Tool]] asset you play each round by 1. / You get +1 skill value during skill tests on [[Tool]] assets. / [elder_sign] effect: +0. You may swap a [[Tool]] asset in your play area with a [[Tool]] asset in your hand with equal or lower printed cost.
+rule: ia = "10001" & lvl >= 0 & t == "asset" & text == "[action]" & text !?? ["an [action]", "its [action]"] & tr ?? ["tool", "weapon"] & t == "asset" & sl !?? ["hand", "hand x2"]
+05273 Mk 1 Grenades
+09056 Surgical Kit
+10040 Chemistry Set
+
+## wilsonUnlimitedActionToolsWeapons · 10001 Wilson Richards (44)
+title: Unlimited Action Tool and Weapon Usage
+why: The Ad Hoc assets that never run dry: Tool or Weapon assets with an [action] ability and no uses of their own ("Uses (4 ammo)"), so the one Ad Hoc is attached to can trigger it every turn.
+ability: Reduce the resource cost of the first [[Tool]] asset you play each round by 1. / You get +1 skill value during skill tests on [[Tool]] assets. / [elder_sign] effect: +0. You may swap a [[Tool]] asset in your play area with a [[Tool]] asset in your hand with equal or lower printed cost.
+rule: ia = "10001" & lvl >= 0 & t == "asset" & ct == "ability-action" & tr ?? ["tool", "weapon"] & ct !== "c-uses"
+01520 Machete
+01586 Knife
+02016 Blackjack
+02036 Kukri
+02114 Fire Extinguisher
+03036 Lantern
+03037 Gravedigger's Shovel
+03147 Trench Knife
+04017 Survival Knife
+04276 Timeworn Brand
+06018 The Hungering Blade
+07018 Blessed Blade
+07121 Mariner's Compass
+08025 Butterfly Swords
+08080 Fire Extinguisher
+08094 Sledgehammer
+08096 Sledgehammer
+08097 Pocket Telescope
+10021 Katana
+10034 Blessed Blade
+10040 Chemistry Set
+10042 Microscope
+10058 Microscope
+10110 Pitchfork
+10117 Hatchet
+10122 Mariner's Compass
+11021 Crowbar
+11081 Anchor Chain
+11082 Hand Hook
+11084 Nautical Charts
+12020 Machete
+12028 Sledgehammer
+12083 Old Compass
+12086 Broken Bottle
+12088 Hand-Crank Flashlight
+14003 Knight's Longsword
+14057 Explorer's Sextant
+51002 Blackjack
+52009 Lantern
+52010 Gravedigger's Shovel
+53002 Survival Knife
+60305 Lockpicks
+60558 Old Compass
+60559 Pocketknife
+
 ## daniela2Healing · 12001 Daniela Reyes (49)
 title: Healing Card Usage
 why: She wants enemies attacking at her location, to fight them back: cards that heal damage or horror, for her or the others there, or on an asset that takes it for them.

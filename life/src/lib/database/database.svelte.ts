@@ -9,6 +9,7 @@ import {
 	resolveProfileSettings,
 	type ProfileSettings
 } from '$lib/campaign/profile/profile-settings';
+import type { DeckFate } from '$lib/campaign/decks/deck-fate';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
 import type { HostedSource } from '$lib/viewer/hosted-source';
 
@@ -421,6 +422,10 @@ export class DatabaseStore {
 		this.#mutate((d) => ops.assignDeckHand(d, recordId, deckId, hand));
 	}
 
+	setDeckFate(recordId: string, deckId: string, fate: DeckFate | null): void {
+		this.#mutate((d) => ops.setDeckFate(d, recordId, deckId, fate));
+	}
+
 	addFreeDecks(
 		ownerCode: string,
 		decks: {
@@ -546,22 +551,9 @@ export class DatabaseStore {
 				// A task boundary, so the 'updating' indicator paints and input stays responsive.
 				await new Promise((resume) => setTimeout(resume));
 				if (this.doc !== doc) return;
-				const sigs = segmentSignatures(doc, key);
 				const old = prev[key];
-				const meta =
-					old?.meta.sig === sigs.meta
-						? old.meta
-						: { sig: sigs.meta, data: buildMetaSegmentFor(doc, key) };
-				const logs =
-					old?.logs.sig === sigs.logs
-						? old.logs
-						: { sig: sigs.logs, data: buildLogsSegmentFor(doc, key) };
-				const cards =
-					old?.cards.sig === sigs.cards
-						? old.cards
-						: { sig: sigs.cards, data: buildCardsSegmentFor(doc, key) };
-				if (meta !== old?.meta || logs !== old?.logs || cards !== old?.cards) changed = true;
-				next[key] = { meta, logs, cards };
+				next[key] = freshSegments(doc, key, old);
+				if (next[key] !== old) changed = true;
 			}
 			const prevKeys = Object.keys(prev);
 			if (prevKeys.length !== keys.length || prevKeys.some((k) => !next[k])) changed = true;
@@ -579,6 +571,19 @@ export class DatabaseStore {
 		return [playerCode, ...ops.subProfileCodes(doc, playerCode)]
 			.map((u) => buildSubjectIdentity(doc, u))
 			.filter((s) => s.kind !== 'unknown');
+	}
+
+	/**
+	 * Compile one profile now, into the cache its pages read: only the segments whose signature
+	 * changed are built. The background rebuild of every profile goes on as it would.
+	 */
+	compileProfileNow(key: string): void {
+		const doc = this.doc;
+		if (!doc) return;
+		const subjects = doc.profileCache?.version === CACHE_VERSION ? doc.profileCache.subjects : {};
+		const fresh = freshSegments(doc, key, subjects[key]);
+		if (fresh !== subjects[key])
+			doc.profileCache = { version: CACHE_VERSION, subjects: { ...subjects, [key]: fresh } };
 	}
 
 	/**
@@ -607,6 +612,31 @@ export class DatabaseStore {
 		}
 		return buildSubjectPayload(doc, key);
 	}
+}
+
+/** A subject's segments, `old` itself when every one is current, else with those whose signature
+ *  changed built again. */
+function freshSegments(
+	doc: DatabaseDocument,
+	key: string,
+	old: SubjectCache | undefined
+): SubjectCache {
+	const sigs = segmentSignatures(doc, key);
+	const meta =
+		old?.meta.sig === sigs.meta
+			? old.meta
+			: { sig: sigs.meta, data: buildMetaSegmentFor(doc, key) };
+	const logs =
+		old?.logs.sig === sigs.logs
+			? old.logs
+			: { sig: sigs.logs, data: buildLogsSegmentFor(doc, key) };
+	const cards =
+		old?.cards.sig === sigs.cards
+			? old.cards
+			: { sig: sigs.cards, data: buildCardsSegmentFor(doc, key) };
+	return old && meta === old.meta && logs === old.logs && cards === old.cards
+		? old
+		: { meta, logs, cards };
 }
 
 /** App-wide singleton; `bootstrap.ts` initializes it on the client. */

@@ -2,7 +2,6 @@
  *  investigator, per class, per stat and over the whole career. Runs at payload assembly, since it spans all
  *  three segments. */
 import { cardByCode } from '$lib/card-data';
-import type { TraumaEvent } from '$lib/campaign/outcomes/trauma';
 import type {
 	ClassCareer,
 	DeckCareer,
@@ -52,27 +51,23 @@ function joinDecks(
 	campaigns: ProfileCampaign[],
 	playDates: Record<string, number | null>,
 	outcomes: Record<string, PlayOutcome>,
-	traumaEvents: TraumaEvent[],
+	showFates: boolean,
 	memberCodes: string[]
 ): DeckHistoryEntry[] {
 	const listed = new Map(campaigns.map((c) => [c.id, c]));
-	const fates = new Map<string, 'killed' | 'insane'>();
-	for (const e of traumaEvents) {
-		if (!e.campaignId) continue;
-		if (e.allKilled) fates.set(e.campaignId, 'killed');
-		else if (e.allInsane && !fates.has(e.campaignId)) fates.set(e.campaignId, 'insane');
-	}
 	// A free deck is its own play: its date is keyed by its own id.
 	const newestFirst = decks
 		.map((d) => ({ d, date: playDates[d.campaignId ?? d.id] ?? null }))
 		.sort((a, b) => (b.date ?? 0) - (a.date ?? 0));
 	return newestFirst.map(({ d, date }): DeckHistoryEntry => {
-		const { owner, ...deck } = d;
+		const { owner, fate, ...deck } = d;
 		const member = owner ? memberCodes.indexOf(owner) : -1;
 		const c = d.campaignId ? listed.get(d.campaignId) : undefined;
 		const outcome = d.campaignId ? outcomes[d.campaignId] : undefined;
 		return {
 			...deck,
+			// Only a tracked campaign's fate counts, like its outcome, and only while the profile shows them.
+			...(showFates && fate && outcome ? { fate } : {}),
 			// What a deck ran, and whose it is, is told only for a deck that is named.
 			...(c || d.free
 				? { member: member < 0 ? undefined : member }
@@ -98,8 +93,7 @@ function joinDecks(
 					}
 				: null,
 			outcome: outcome?.state ?? null,
-			tier: outcome?.state ? outcome.tier : null,
-			fate: (d.campaignId && fates.get(d.campaignId)) || null
+			tier: outcome?.state ? outcome.tier : null
 		};
 	});
 }
@@ -203,7 +197,8 @@ export function buildDeckHistory(input: {
 	/** Campaign id, or a free deck's own id → when it was played. */
 	playDates: Record<string, number | null>;
 	playOutcomes: Record<string, PlayOutcome>;
-	traumaEvents: TraumaEvent[];
+	/** Keep each deck's recorded fate (Compile Settings). */
+	showFates: boolean;
 	/** The player codes of a group subject's `members`, in their order. */
 	memberCodes: string[];
 }): DeckHistory {
@@ -212,7 +207,7 @@ export function buildDeckHistory(input: {
 		input.campaigns,
 		input.playDates,
 		input.playOutcomes,
-		input.traumaEvents,
+		input.showFates,
 		input.memberCodes
 	);
 	return {
