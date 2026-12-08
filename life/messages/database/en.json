@@ -144,7 +144,7 @@
 	"database_new_step_difficulty": "Difficulty",
 	"database_new_campaign_standalones_question": "Campaign scenarios played in Standalone Mode",
 	"database_new_campaign_standalones_help": "Any campaign scenario can be played on its own in Standalone Mode. Few play this way.",
-	"database_new_separate_question": "Scenario Packs played in Standalone Mode",
-	"database_new_separate_together": "Count them with the side-stories",
-	"database_new_separate_apart": "Also count them apart"
+	"database_new_separate_question": "Standalone Mode and side-stories",
+	"database_new_separate_together": "Track them together",
+	"database_new_separate_apart": "Track them separately too"
 }

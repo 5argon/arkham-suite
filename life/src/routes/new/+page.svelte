@@ -229,13 +229,6 @@
 						bind:selectedValue={answers.showStandalones}
 					/>
 					<HelpParagraph>{m.database_new_standalones_help()}</HelpParagraph>
-					<RadioButtons
-						vertical
-						label={m.database_new_campaign_standalones_question()}
-						choices={TRACK}
-						bind:selectedValue={answers.trackCampaignStandalones}
-					/>
-					<HelpParagraph>{m.database_new_campaign_standalones_help()}</HelpParagraph>
 					{#if answers.showStandalones}
 						<RadioButtons
 							vertical
@@ -244,6 +237,13 @@
 							bind:selectedValue={answers.separateStandaloneMode}
 						/>
 						<HelpParagraph>{m.settings_separate_standalone_mode_description()}</HelpParagraph>
+						<RadioButtons
+							vertical
+							label={m.database_new_campaign_standalones_question()}
+							choices={TRACK}
+							bind:selectedValue={answers.trackCampaignStandalones}
+						/>
+						<HelpParagraph>{m.database_new_campaign_standalones_help()}</HelpParagraph>
 					{/if}
 				{:else if step === 'difficulty'}
 					<div>

@@ -8,7 +8,7 @@
 		StandalonePlay
 	} from '$lib/campaign/outcomes/standalone-archives';
 	import type { Difficulty } from '$lib/campaign/profile/profile-settings';
-	import { resolutionLabel } from '$lib/campaign/utils/resolutions';
+	import { resolutionText } from '$lib/campaign/standalones/resolution-text';
 	import CampaignBadge from '$lib/components/campaign/CampaignBadge.svelte';
 	import StandaloneBadge from '$lib/components/campaign/StandaloneBadge.svelte';
 	import {
@@ -81,8 +81,11 @@
 		return [...groups.entries()];
 	}
 
-	const resolutionText = (p: StandalonePlay): string =>
-		p.resolution ? resolutionLabel(p.resolution) : m.shared_outcome_none();
+	/** What the play's resolution wrote in the Campaign Log. */
+	const playText = (s: StandaloneArchiveStat, p: StandalonePlay): string =>
+		p.resolution
+			? resolutionText(s.catalogueCode, s.scenario, p.resolution)
+			: m.shared_outcome_none();
 </script>
 
 {#snippet timeline(entries: Entry[])}
@@ -146,7 +149,7 @@
 									<StandaloneResolutionMark
 										resolution={e.play.resolution}
 										kind={verdictKind(e.play.verdict)}
-										label={resolutionText(e.play)}
+										label={playText(e.stat, e.play)}
 									/>
 								</div>
 							</div>

@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import { defaultStandaloneLayout } from '$lib/campaign/profile/profile-widgets';
 	import { splitStandalonePage, standaloneKey } from '$lib/campaign/standalones/define';
+	import { standaloneGroup } from '$lib/campaign/standalones/standalone-product';
 	import {
 		unplayedStandaloneStat,
 		type StandaloneArchiveStat
@@ -16,6 +17,9 @@
 	import * as m from '$lib/paraglide/messages.js';
 
 	const ctx = getProfileContext();
+
+	const isChallenge = (s: StandaloneArchiveStat): boolean =>
+		standaloneGroup(s.catalogueCode, s.scenario).startsWith('challenge');
 
 	// /standalones/pack/[scenario][-standalone] or /standalones/campaign/[campaign]/[scenario]
 	const params = $derived(page.params as { scenario?: string; campaign?: string });
@@ -62,9 +66,11 @@
 					<p class="text-primary-500 dark:text-primary-400 text-sm">
 						{modeOnly
 							? m.standalones_source_mode_only()
-							: stat.source === 'pack'
-								? m.standalones_source_pack()
-								: m.standalones_source_campaign()}
+							: stat.source !== 'pack'
+								? m.standalones_source_campaign()
+								: isChallenge(stat)
+									? m.standalones_source_challenge()
+									: m.standalones_source_pack()}
 					</p>
 				</div>
 			</div>

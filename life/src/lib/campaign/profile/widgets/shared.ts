@@ -367,9 +367,36 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		wide
 	),
 	def(
-		'standalonesOutcomes',
-		'standalone-outcomes',
-		m.widget_standalones_outcomes,
+		'standalonesOutcomesChapterOne',
+		'standalone-outcomes-chapter-one',
+		m.widget_standalones_outcomes_chapter_one,
+		'standalones',
+		['standalonesHome'],
+		'standalonesHome',
+		wide
+	),
+	def(
+		'standalonesOutcomesChapterTwo',
+		'standalone-outcomes-chapter-two',
+		m.widget_standalones_outcomes_chapter_two,
+		'standalones',
+		['standalonesHome'],
+		'standalonesHome',
+		wide
+	),
+	def(
+		'standalonesOutcomesChallengesChapterOne',
+		'standalone-outcomes-challenges-chapter-one',
+		m.widget_standalones_outcomes_challenges_chapter_one,
+		'standalones',
+		['standalonesHome'],
+		'standalonesHome',
+		wide
+	),
+	def(
+		'standalonesOutcomesChallengesChapterTwo',
+		'standalone-outcomes-challenges-chapter-two',
+		m.widget_standalones_outcomes_challenges_chapter_two,
 		'standalones',
 		['standalonesHome'],
 		'standalonesHome',
@@ -385,9 +412,36 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		wide
 	),
 	def(
-		'standaloneModeOutcomes',
-		'standalone-mode-outcomes',
-		m.widget_standalone_mode_outcomes,
+		'standaloneModeOutcomesChapterOne',
+		'standalone-mode-outcomes-chapter-one',
+		m.widget_standalone_mode_outcomes_chapter_one,
+		'standaloneMode',
+		['standalonesHome'],
+		'standalonesHome',
+		wide
+	),
+	def(
+		'standaloneModeOutcomesChapterTwo',
+		'standalone-mode-outcomes-chapter-two',
+		m.widget_standalone_mode_outcomes_chapter_two,
+		'standaloneMode',
+		['standalonesHome'],
+		'standalonesHome',
+		wide
+	),
+	def(
+		'standaloneModeOutcomesChallengesChapterOne',
+		'standalone-mode-outcomes-challenges-chapter-one',
+		m.widget_standalone_mode_outcomes_challenges_chapter_one,
+		'standaloneMode',
+		['standalonesHome'],
+		'standalonesHome',
+		wide
+	),
+	def(
+		'standaloneModeOutcomesChallengesChapterTwo',
+		'standalone-mode-outcomes-challenges-chapter-two',
+		m.widget_standalone_mode_outcomes_challenges_chapter_two,
 		'standaloneMode',
 		['standalonesHome'],
 		'standalonesHome',

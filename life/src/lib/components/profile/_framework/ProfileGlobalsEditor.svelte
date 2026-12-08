@@ -490,14 +490,6 @@
 				bind:checked={showStandalones}
 				onChange={changed}
 			/>
-			<div class="mt-2">
-				<Checkbox
-					small
-					label={m.settings_track_campaign_standalones()}
-					bind:checked={trackCampaignStandalones}
-					onChange={changed}
-				/>
-			</div>
 			{#if showStandalones}
 				<div class="mt-2">
 					<Checkbox
@@ -509,6 +501,14 @@
 					<p class="text-primary-500 mt-1 text-xs">
 						{m.settings_separate_standalone_mode_description()}
 					</p>
+				</div>
+				<div class="mt-2">
+					<Checkbox
+						small
+						label={m.settings_track_campaign_standalones()}
+						bind:checked={trackCampaignStandalones}
+						onChange={changed}
+					/>
 				</div>
 			{/if}
 		</section>

@@ -257,9 +257,15 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 		],
 		standalonesHome: [
 			full('standalonesOverview'),
-			full('standalonesOutcomes'),
 			full('standaloneModeOverview'),
-			full('standaloneModeOutcomes'),
+			full('standalonesOutcomesChapterOne'),
+			full('standalonesOutcomesChapterTwo'),
+			full('standalonesOutcomesChallengesChapterOne'),
+			full('standalonesOutcomesChallengesChapterTwo'),
+			full('standaloneModeOutcomesChapterOne'),
+			full('standaloneModeOutcomesChapterTwo'),
+			full('standaloneModeOutcomesChallengesChapterOne'),
+			full('standaloneModeOutcomesChallengesChapterTwo'),
 			full('standaloneCalendar')
 		],
 		cardsHome: [

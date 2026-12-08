@@ -63,6 +63,7 @@ import { ILLUSTRATORS, type Illustrator } from '$lib/campaign/utils/illustrators
 import { isCardTracked } from '$lib/campaign/utils/ownership';
 import type { ClearGridRow } from '$lib/campaign/outcomes/clear-status';
 import { standaloneTiles, type StandaloneTile } from '$lib/campaign/outcomes/standalone-overview';
+import type { StandaloneGroup } from '$lib/campaign/standalones/standalone-product';
 import { trackedProductList } from '$lib/campaign/utils/ownership';
 import StandaloneCalendar from '../standalones/StandaloneCalendar.svelte';
 import StandalonesOutcomes from '../standalones/StandalonesOutcomes.svelte';
@@ -231,46 +232,60 @@ const tilesOf = (c: RenderContext, modeOnly: boolean): StandaloneTile[] =>
 		trackedProductList(c.payload.settings.untrackedProducts)
 	);
 
-/** The standalone tiles under their summary; titled with the scenarios won out of those listed,
- *  unless the profile hides scenario outcomes. */
-/** The Standalone Mode widgets are left out until there is a Standalone Mode play. */
-const noModePlays = (c: RenderContext, modeOnly: boolean): boolean =>
-	modeOnly && !c.payload.standaloneModeOnly.length;
+/** What a standalone widget counts, said in its title while the profile counts Standalone Mode plays
+ *  apart: those alone, or those and the side-stories together; nothing to say otherwise. */
+function standaloneScope(c: RenderContext, modeOnly: boolean): string | null {
+	if (modeOnly) return m.standalones_scope_mode();
+	return c.payload.settings.separateStandaloneMode ? m.standalones_scope_both() : null;
+}
 
-function standalonesOverview(
+/** The standalone tiles under their summary; titled with the scenarios won out of those listed,
+ *  unless the profile hides campaign outcomes. The Standalone Mode one shows before its first play
+ *  too, every square unlit, as Campaign Overview shows a campaign not played yet. */
+function standalonesOverview(modeOnly: boolean): WidgetRenderer {
+	return widget(
+		StandalonesOverview,
+		(c) => ({
+			tiles: tilesOf(c, modeOnly),
+			trackedDifficulties: c.payload.settings.trackedDifficulties,
+			modeOnly
+		}),
+		(c) => {
+			const scope = standaloneScope(c, modeOnly);
+			if (!c.payload.settings.showCampaignOutcomes)
+				return scope
+					? m.framework_title_scoped({ title: m.widget_standalones_overview(), scope })
+					: m.widget_standalones_overview();
+			const tiles = tilesOf(c, modeOnly);
+			const won = tiles.filter((t) => (t.stat?.won ?? 0) > 0).length;
+			return scope
+				? m.framework_title_standalones_overview_scoped({ scope, won, total: tiles.length })
+				: m.framework_title_standalones_overview({ won, total: tiles.length });
+		}
+	);
+}
+
+/** One group's resolutions reached per difficulty; left out when nothing of the group is tracked. */
+function standalonesOutcomes(
 	modeOnly: boolean,
-	title: () => string,
-	counted: (a: { won: number; total: number }) => string
+	group: StandaloneGroup,
+	title: () => string
 ): WidgetRenderer {
+	const tiles = (c: RenderContext) => tilesOf(c, modeOnly).filter((t) => t.group === group);
 	return {
-		skip: (c) => noModePlays(c, modeOnly),
 		...widget(
-			StandalonesOverview,
+			StandalonesOutcomes,
 			(c) => ({
-				tiles: tilesOf(c, modeOnly),
+				tiles: tiles(c),
 				trackedDifficulties: c.payload.settings.trackedDifficulties,
 				modeOnly
 			}),
 			(c) => {
-				if (!c.payload.settings.showCampaignOutcomes) return title();
-				const tiles = tilesOf(c, modeOnly);
-				return counted({
-					won: tiles.filter((t) => (t.stat?.won ?? 0) > 0).length,
-					total: tiles.length
-				});
+				const scope = standaloneScope(c, modeOnly);
+				return scope ? m.framework_title_scoped({ title: title(), scope }) : title();
 			}
-		)
-	};
-}
-
-function standalonesOutcomes(modeOnly: boolean): WidgetRenderer {
-	return {
-		...widget(StandalonesOutcomes, (c) => ({
-			tiles: tilesOf(c, modeOnly),
-			trackedDifficulties: c.payload.settings.trackedDifficulties,
-			modeOnly
-		})),
-		skip: (c) => !c.payload.settings.showCampaignOutcomes || noModePlays(c, modeOnly)
+		),
+		skip: (c) => !c.payload.settings.showCampaignOutcomes || !tiles(c).length
 	};
 }
 
@@ -602,18 +617,48 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	clearGridChapterTwo: clearGrid((p) => p.clearGrid, 2),
 	soloClearGrid: clearGrid((p) => p.soloClearGrid),
 	trueSoloClearGrid: clearGrid((p) => p.trueSoloClearGrid),
-	standalonesOverview: standalonesOverview(
+	standalonesOverview: standalonesOverview(false),
+	standaloneModeOverview: standalonesOverview(true),
+	standalonesOutcomesChapterOne: standalonesOutcomes(
 		false,
-		m.widget_standalones_overview,
-		m.framework_title_standalones_overview
+		'packOne',
+		m.widget_standalones_outcomes_chapter_one
 	),
-	standalonesOutcomes: standalonesOutcomes(false),
-	standaloneModeOverview: standalonesOverview(
+	standalonesOutcomesChapterTwo: standalonesOutcomes(
+		false,
+		'packTwo',
+		m.widget_standalones_outcomes_chapter_two
+	),
+	standalonesOutcomesChallengesChapterOne: standalonesOutcomes(
+		false,
+		'challengeOne',
+		m.widget_standalones_outcomes_challenges_chapter_one
+	),
+	standalonesOutcomesChallengesChapterTwo: standalonesOutcomes(
+		false,
+		'challengeTwo',
+		m.widget_standalones_outcomes_challenges_chapter_two
+	),
+	standaloneModeOutcomesChapterOne: standalonesOutcomes(
 		true,
-		m.widget_standalone_mode_overview,
-		m.framework_title_standalone_mode_overview
+		'packOne',
+		m.widget_standalones_outcomes_chapter_one
 	),
-	standaloneModeOutcomes: standalonesOutcomes(true),
+	standaloneModeOutcomesChapterTwo: standalonesOutcomes(
+		true,
+		'packTwo',
+		m.widget_standalones_outcomes_chapter_two
+	),
+	standaloneModeOutcomesChallengesChapterOne: standalonesOutcomes(
+		true,
+		'challengeOne',
+		m.widget_standalones_outcomes_challenges_chapter_one
+	),
+	standaloneModeOutcomesChallengesChapterTwo: standalonesOutcomes(
+		true,
+		'challengeTwo',
+		m.widget_standalones_outcomes_challenges_chapter_two
+	),
 	standaloneCalendar: widget(StandaloneCalendar, (c) => ({ stats: c.payload.standalones })),
 	calendar: {
 		...widget(CalendarTimeline, (c) => ({
@@ -700,7 +745,10 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 			return prefix ? standaloneText(`standalone_${prefix}_score_title`) : c.def.label();
 		}
 	),
-	standaloneOverview: widget(StandaloneOverview, (c) => ({ stat: c.ctx.standalone })),
+	standaloneOverview: widget(StandaloneOverview, (c) => ({
+		stat: c.ctx.standalone,
+		trackedDifficulties: c.payload.settings.trackedDifficulties
+	})),
 	standaloneReward: widget(StandaloneReward, (c) => ({ reward: pageReward(c) })),
 	standalonePlays: widget(StandalonePlays, (c) => ({ stat: c.ctx.standalone })),
 	standaloneDeckXp: widget(StandaloneDeckXp, (c) => ({ stat: c.ctx.standalone })),

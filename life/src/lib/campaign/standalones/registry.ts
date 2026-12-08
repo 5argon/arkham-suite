@@ -15,6 +15,7 @@ import { buildFilmFatale } from './side/film-fatale';
 import { buildFortuneAndFolly } from './side/fortune-and-folly';
 import { buildEternalSlumber, buildNightsUsurper } from './side/guardians-of-the-abyss';
 import { buildMidwinterGala } from './side/midwinter-gala';
+import { buildWhereTheresSmoke } from './side/where-theres-smoke';
 import { buildTtn } from './ttn';
 
 const challenge = Object.fromEntries(
@@ -38,6 +39,7 @@ const BUILDERS = {
 	'side.meddling_of_meowlathotep': buildMeowlathotep,
 	'side.machinations_through_time': buildMachinations,
 	'side.enthralling_encore': buildEncore,
+	'side.where_theres_smoke_theres_fire': buildWhereTheresSmoke,
 	...challenge
 } as const;
 

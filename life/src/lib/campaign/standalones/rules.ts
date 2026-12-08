@@ -11,7 +11,8 @@ export interface EndingRule {
 	kind: EndingKind;
 	/** The resolutions that are this ending; the first is the chip shown beside it. */
 	resolutions: string[];
-	/** Campaign Notes that mean this ending, for a play logged without its resolution. */
+	/** Campaign Notes that mean this ending, for a play logged without its resolution; they also word
+	 *  it, as the log does. */
 	notes?: string[];
 	/** Anything else that means this ending, e.g. an Extra answer read after no resolution. */
 	when?: (p: Play) => boolean;
@@ -30,7 +31,7 @@ export type EarnedCardRule = {
 export interface StandaloneRules {
 	/** The scenario id within its catalogue. */
 	scenario: string;
-	/** Prefix of the page's strings: `standalone_<prefix>_ending_<id>`. */
+	/** Prefix of the page's own strings (`standalone_<prefix>_…`). Endings are worded by the log. */
 	prefix: string;
 	endings?: EndingRule[];
 	cards?: EarnedCardRule[];

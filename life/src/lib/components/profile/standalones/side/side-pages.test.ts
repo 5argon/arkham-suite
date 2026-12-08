@@ -29,13 +29,14 @@ describe('standalone page rules', () => {
 		}
 	});
 
-	it('have a label for every ending', () => {
+	it("word every ending by the log: each note it names is one of the catalogue's", () => {
+		const notes = new Set(
+			(side.db.entries ?? []).filter((e) => e.section === 'campaign_notes').map((e) => e.id)
+		);
 		for (const r of all)
 			for (const e of r.endings ?? [])
-				expect(
-					hasStandaloneText(`standalone_${r.prefix}_ending_${e.id}`),
-					`${r.prefix} ${e.id}`
-				).toBe(true);
+				for (const n of e.notes ?? [])
+					expect(notes.has(n), `${r.scenario} ${e.id} ${n}`).toBe(true);
 	});
 
 	it('show only cards the card data knows', () => {

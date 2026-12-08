@@ -2,10 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { standaloneTiles } from '../outcomes/standalone-overview';
 
 describe('challenge scenarios', () => {
-	it('are listed in the Parallel numbering', () => {
-		const challenges = standaloneTiles([], null)
-			.filter((t) => t.group === 'challenge')
-			.map((t) => t.scenario);
+	it("are listed in the Parallel numbering, Chapter 2's apart", () => {
+		const of = (group: string) =>
+			standaloneTiles([], null)
+				.filter((t) => t.group === group)
+				.map((t) => t.scenario);
+		expect(of('challengeTwo')).toEqual(['where_theres_smoke_theres_fire']);
+		const challenges = of('challengeOne');
 		expect(challenges).toEqual([
 			'read_or_die',
 			'all_or_nothing',

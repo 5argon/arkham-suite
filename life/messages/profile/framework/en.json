@@ -136,5 +136,6 @@
 	"framework_title_investigator_choices": "Deckbuilding Choices",
 	"framework_customize_imported_forbidden": "This profile is read-only. Only your own profiles can be customized.",
 	"framework_title_standalones_overview": "Standalone Overview ({won}/{total})",
-	"framework_title_standalone_mode_overview": "Standalone Mode Overview ({won}/{total})"
+	"framework_title_standalones_overview_scoped": "Standalone Overview ({scope}, {won}/{total})",
+	"framework_title_scoped": "{title} ({scope})"
 }

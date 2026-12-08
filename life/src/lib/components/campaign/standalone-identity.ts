@@ -19,7 +19,8 @@ const OWN_ART: ReadonlySet<string> = new Set([
 	'by_the_book',
 	'bad_blood',
 	'read_or_die',
-	'all_or_nothing'
+	'all_or_nothing',
+	'where_theres_smoke_theres_fire'
 ]);
 
 export function standaloneArtUrl(catalogue: string, scenario: string): string {

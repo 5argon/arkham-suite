@@ -272,15 +272,10 @@
 										<StandaloneSquare
 											catalogue={link.standalone.catalogue}
 											scenario={link.standalone.scenario}
-											dimmed={link.unplayed}
 											compact
 										/>
 									{:else}
-										<CampaignSquare
-											campaignCode={link.campaignCode ?? ''}
-											dimmed={link.unplayed}
-											compact
-										/>
+										<CampaignSquare campaignCode={link.campaignCode ?? ''} compact />
 									{/if}
 								</a>
 							</li>

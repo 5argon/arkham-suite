@@ -72,14 +72,13 @@ describe('campaignsNav', () => {
 			]
 		}) as unknown as ProfilePayload;
 
-	it('links every tracked campaign, by chapter, in campaign order, dimming those not played', () => {
+	it('links every tracked campaign, by chapter, in campaign order, played or not', () => {
 		const groups = campaignsNav(data(false), base);
 		expect(groups.map((g) => g.links.map((l) => l.campaignCode))).toEqual([
 			['notz', 'dwl', 'tsk'],
 			['rtdwl'],
 			['boa']
 		]);
-		expect(groups[0].links.map((l) => !!l.unplayed)).toEqual([true, false, false]);
 		expect(groups[0].links[0].href).toBe(`${base}/campaigns/notz`);
 	});
 

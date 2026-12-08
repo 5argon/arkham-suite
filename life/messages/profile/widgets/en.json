@@ -394,8 +394,14 @@
 	"widget_investigator_upgraded_cards": "Most Used Level 1–5 Cards",
 	"widget_teammates": "Teammates",
 	"widget_standalones_overview": "Standalone Overview",
-	"widget_standalones_outcomes": "Standalone Outcomes",
-	"widget_standalone_mode_overview": "Standalone Mode Overview",
-	"widget_standalone_mode_outcomes": "Standalone Mode Outcomes",
+	"widget_standalones_outcomes_chapter_one": "Chapter 1 Scenario Pack Outcomes",
+	"widget_standalones_outcomes_chapter_two": "Chapter 2 Scenario Pack Outcomes",
+	"widget_standalones_outcomes_challenges_chapter_one": "Chapter 1 Challenge Scenario Outcomes",
+	"widget_standalones_outcomes_challenges_chapter_two": "Chapter 2 Challenge Scenario Outcomes",
+	"widget_standalone_mode_overview": "Standalone Overview (Standalone Mode)",
+	"widget_standalone_mode_outcomes_chapter_one": "Chapter 1 Scenario Pack Outcomes (Standalone Mode)",
+	"widget_standalone_mode_outcomes_chapter_two": "Chapter 2 Scenario Pack Outcomes (Standalone Mode)",
+	"widget_standalone_mode_outcomes_challenges_chapter_one": "Chapter 1 Challenge Scenario Outcomes (Standalone Mode)",
+	"widget_standalone_mode_outcomes_challenges_chapter_two": "Chapter 2 Challenge Scenario Outcomes (Standalone Mode)",
 	"widget_standalone_calendar": "Calendar"
 }

@@ -1,4 +1,4 @@
-/** A standalone page's strings by key, for labels named after rule ids (`standalone_<prefix>_ending_<id>`). */
+/** A standalone page's strings by key, for labels named after rule ids (`standalone_<prefix>_<id>`). */
 import * as m from '$lib/paraglide/messages.js';
 
 const table = m as unknown as Record<

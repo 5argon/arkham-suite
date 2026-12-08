@@ -33,8 +33,9 @@ export interface StandaloneArchiveStat {
 	insertions: { family: string; plays: number; lost: number }[];
 	won: number;
 	lost: number;
-	/** The won plays by difficulty. */
+	/** The won and the lost plays by difficulty. */
 	wins: Tally;
+	losses: Tally;
 	/** Every first-choice resolution, in book order. */
 	resolutions: string[];
 	/** The resolutions reached, including any outside `resolutions`. */
@@ -85,6 +86,7 @@ interface Acc {
 	won: number;
 	lost: number;
 	wins: Tally;
+	losses: Tally;
 	tallies: Map<string, Tally>;
 	bestVictoryDisplay: number | null;
 	bestEarnedXp: number | null;
@@ -129,7 +131,10 @@ function addPlay(
 	if (verdict === 'won') {
 		acc.won += 1;
 		bumpTally(acc.wins, difficulty);
-	} else if (verdict === 'lost') acc.lost += 1;
+	} else if (verdict === 'lost') {
+		acc.lost += 1;
+		bumpTally(acc.losses, difficulty);
+	}
 	acc.history.push({
 		date: play.date,
 		difficulty,
@@ -164,6 +169,7 @@ export function unplayedStandaloneStat(
 		won: 0,
 		lost: 0,
 		wins: emptyTally(),
+		losses: emptyTally(),
 		resolutions,
 		visited: [],
 		tallies: {},
@@ -201,6 +207,7 @@ export function buildStandaloneArchives(
 				won: 0,
 				lost: 0,
 				wins: emptyTally(),
+				losses: emptyTally(),
 				tallies: new Map(),
 				bestVictoryDisplay: null,
 				bestEarnedXp: null,
@@ -275,6 +282,7 @@ export function buildStandaloneArchives(
 			won: unwinnable ? 0 : acc.won,
 			lost: unwinnable ? 0 : acc.lost,
 			wins: unwinnable ? emptyTally() : acc.wins,
+			losses: unwinnable ? emptyTally() : acc.losses,
 			resolutions: all,
 			visited,
 			tallies,

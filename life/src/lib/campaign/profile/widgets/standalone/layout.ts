@@ -53,14 +53,9 @@ export function standaloneWidgetFits(id: string, pageKey: string): boolean {
 	}
 }
 
-const SHARED_HALVES = [
-	'standaloneOverview',
-	'standaloneEndings',
-	'standaloneReward',
-	'challengeAdvanced',
-	'challengeScore',
-	'standaloneCards'
-];
+/** What a play can win, on a row of its own under the overview: a Chapter 1 scenario's cards (a
+ *  challenge's advanced ones), a Chapter 2 one's reward card. */
+const PRIZES = ['standaloneCards', 'challengeAdvanced', 'standaloneReward'];
 
 /** Half-width widgets two to a row; an odd one out gets the row to itself. */
 function pairRows(ids: string[]): ProfileRow[] {
@@ -70,18 +65,28 @@ function pairRows(ids: string[]): ProfileRow[] {
 	return rows;
 }
 
-/** A standalone page's default rows: its full-width widgets, then the shared and its own half-width ones in pairs, then every play. */
+/** A standalone page's default rows: its full-width widgets, the overview beside the endings, what a
+ *  play can win across the page, then the shared and its own half-width ones in pairs, then every
+ *  play. */
 export function standaloneLayout(
 	key: string,
 	own: { lead?: string[]; halves?: string[] } = {}
 ): ProfileRow[] {
+	const fits = (id: string) => standaloneWidgetFits(id, key);
+	const head = ['standaloneOverview', 'standaloneEndings'].filter(fits);
 	const halves = [
-		...SHARED_HALVES.filter((id) => standaloneWidgetFits(id, key)),
+		...['challengeScore'].filter(fits),
 		...(own.halves ?? []),
 		'standaloneSources',
 		'standaloneDeckXp'
 	];
-	return [...(own.lead ?? []).map(full), ...pairRows(halves), full('standalonePlays')];
+	return [
+		...(own.lead ?? []).map(full),
+		...pairRows(head),
+		...PRIZES.filter(fits).map(full),
+		...pairRows(halves),
+		full('standalonePlays')
+	];
 }
 
 /** A page's default rows without some widgets; a split row that loses one half becomes full. */

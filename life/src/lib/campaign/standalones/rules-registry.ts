@@ -10,6 +10,7 @@ import { FILM_RULES } from './side/film-fatale';
 import { FOF_RULES } from './side/fortune-and-folly';
 import { TES_RULES, TNU_RULES } from './side/guardians-of-the-abyss';
 import { MWG_RULES } from './side/midwinter-gala';
+import { WSF_RULES } from './side/where-theres-smoke';
 import { TTN_RULES } from './ttn';
 
 const ALL: StandaloneRules[] = [
@@ -29,6 +30,7 @@ const ALL: StandaloneRules[] = [
 	MOM_RULES,
 	MTT_RULES,
 	ENCORE_RULES,
+	WSF_RULES,
 	...CHALLENGES.map(challengeRules)
 ];
 

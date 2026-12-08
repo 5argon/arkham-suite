@@ -4,7 +4,6 @@ import { investigatorName } from '$lib/campaign/decks/card-identity';
 import { CARD_SUBPAGES, type CardSubpage } from '$lib/campaign/profile/profile-card-subpages';
 import {
 	classDisplayName,
-	playedFamiliesFrom,
 	resolveInvestigatorSlug,
 	resolveStatSlug,
 	slugForFamily,
@@ -72,8 +71,6 @@ export interface NavLink {
 	campaignCode?: string;
 	/** Drawn as the standalone scenario's square, the same way. */
 	standalone?: { catalogue: string; scenario: string };
-	/** A square of something not played yet, dimmed; its page shows nothing played. */
-	unplayed?: boolean;
 	/** Drawn with a shorter text in place of the label. */
 	icon?: LabelIcon;
 	/** Not in this build yet: drawn greyed out as a teaser, leading nowhere. */
@@ -261,10 +258,9 @@ const CHAPTER_TITLE: Record<CampaignGroup, () => string> = {
 	chapterTwo: m.home_overview_group_chapter_two
 };
 
-/** Every tracked campaign's page by chapter, those not played yet dimmed. Return-to boxes combined
+/** Every tracked campaign's page by chapter, played or not, all lit: the band is a way to them. Return-to boxes combined
  *  into their original have no page, so none shows. */
 export function campaignsNav(data: ProfilePayload, base: string): NavGroup[] {
-	const played = playedFamiliesFrom(data.winLossRecord);
 	return ALL_CAMPAIGN_GROUPS.map((group): NavGroup => ({
 		title: CHAPTER_TITLE[group](),
 		links: data.clearGrid
@@ -272,8 +268,7 @@ export function campaignsNav(data: ProfilePayload, base: string): NavGroup[] {
 			.map((r) => ({
 				label: r.name,
 				href: `${base}/campaigns/${slugForFamily(r.family)}`,
-				campaignCode: slugForFamily(r.family),
-				unplayed: !played.has(r.family)
+				campaignCode: slugForFamily(r.family)
 			}))
 	})).filter((g) => g.links.length);
 }
@@ -289,8 +284,8 @@ export function standaloneHref(
 		: `${base}/standalones/campaign/${s.catalogueCode}/${s.scenario}`;
 }
 
-/** Every tracked standalone scenario's page by kind, as the Standalone Overview groups them, those
- *  not played yet dimmed; then the pages of the Scenario Packs' Standalone Mode plays alone, when the
+/** Every tracked standalone scenario's page by kind, as the Standalone Overview groups them, played
+ *  or not, all lit; then the pages of the Scenario Packs' Standalone Mode plays alone, when the
  *  profile keeps them apart. */
 export function standalonesNav(data: ProfilePayload, base: string): NavGroup[] {
 	const tiles = standaloneTiles(
@@ -300,8 +295,7 @@ export function standalonesNav(data: ProfilePayload, base: string): NavGroup[] {
 	const link = (t: StandaloneTile, modeOnly = false): NavLink => ({
 		label: modeOnly ? m.standalones_mode_page_title({ name: t.name }) : t.name,
 		href: standaloneHref(base, { catalogueCode: t.catalogue, scenario: t.scenario }, modeOnly),
-		standalone: { catalogue: t.catalogue, scenario: t.scenario },
-		unplayed: !t.stat
+		standalone: { catalogue: t.catalogue, scenario: t.scenario }
 	});
 	const groups = STANDALONE_GROUPS.map((group): NavGroup => ({
 		title: STANDALONE_GROUP_LABEL[group](),

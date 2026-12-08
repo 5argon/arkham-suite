@@ -67,9 +67,9 @@ A campaign played on a difficulty you don't track counts toward nothing its camp
 
 ![The profile's pages without the Standalones section, then with it](./standalones.webp)
 
-**Count campaign scenarios played in Standalone Mode** counts the scenarios of a campaign you played on their own. Few play that way, so it is off to start.
+A Scenario Pack can be played on its own in Standalone Mode or as a side-story in a campaign, where the decks bring the campaign's experience and chaos bag. A scenario's page counts both. **Track Standalone Mode / Side-story separately** gives each Scenario Pack played in Standalone Mode a second page that counts those plays alone. The Standalones page then has a second Standalone Overview and outcome tables of those plays alone, each titled (Standalone Mode), while the first ones say (Standalone Mode + Side-story). It is off to start.
 
-A Scenario Pack can be played on its own in Standalone Mode or as a side-story in a campaign, where the decks bring the campaign's experience and chaos bag. A scenario's page counts both. **Count Standalone Mode plays apart too** gives each Scenario Pack played in Standalone Mode a second page that counts those plays alone. The Standalones page then also has a Standalone Mode Overview and Standalone Mode Outcomes. It is off to start.
+**Also track campaign scenarios played in Standalone Mode** counts the scenarios of a campaign you played on their own. Few play that way, so it is off to start. Both options show only with the Standalones section.
 
 ### Trauma, Death, and Insanity
 
@@ -95,7 +95,7 @@ Which resolutions of a scenario count as a success or a failure is our own readi
 
 ### Wins and Losses
 
-Which ending of a campaign is a win, a loss or special is our own reading too. **Show wins, losses and special endings** shows it. Untick it and every ending face becomes the ending's number in book order, with the same name when you hover. Everything counted from wins goes: Campaign Outcomes, the Win/Loss Record, the clear marks on Campaign Overview and the Core Set only clears of The Night of the Zealot. A standalone's resolution is its ending too: its face becomes the resolution's chip (R1, R2, No), Standalone Outcomes goes, and the Standalone Overview lights a scenario once played. It is on to start.
+Which ending of a campaign is a win, a loss or special is our own reading too. **Show wins, losses and special endings** shows it. Untick it and every ending face becomes the ending's number in book order, with the same name when you hover. Everything counted from wins goes: Campaign Outcomes, the Win/Loss Record, the clear marks on Campaign Overview and the Core Set only clears of The Night of the Zealot. A standalone's resolution is its ending too: its face becomes the resolution's chip (R1, R2, No), the standalone outcome tables go, and the Standalone Overview lights a scenario once played. It is on to start.
 
 ![Campaign Overview and the Calendar with ending faces and clear marks, then with numbered endings and every played campaign lit](./campaign-outcomes.webp)
 

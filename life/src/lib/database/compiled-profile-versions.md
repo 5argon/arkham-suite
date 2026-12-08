@@ -4,3 +4,4 @@
 
 - 1: the first format.
 - 2: standalones gain `wins` and `verdicts`; `standaloneModeOnly` and `standaloneModeOnlyBespoke` (Standalone Mode plays alone); `showStandalones` replaces `trackStandalones`, with `separateStandaloneMode`; `logSheets` (each Calendar campaign's log sheet values, with `showLogSheets`).
+- 3: standalones gain `losses` (lost plays by difficulty).

@@ -728,3 +728,33 @@ describe('campaign log sheets', () => {
 		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).logSheets).toEqual({});
 	});
 });
+
+describe('cards a standalone can win', () => {
+	it('are earned by a Standalone Mode win as well as by a side-story', () => {
+		const { doc, c1 } = build();
+		const sa = createStandalone(doc, {
+			source: 'pack',
+			campaignCode: 'side',
+			scenario: 'the_eternal_slumber',
+			title: 'Slumber'
+		});
+		addParticipant(doc, sa.id, doc.players[0]);
+		sa.logs.push({
+			key: 'the_eternal_slumber',
+			section: '__resolution',
+			args: [{ type: 'string', value: 'R1' }]
+		});
+		const archiveOnly = buildSubjectPayload(doc, ACCOUNT_SUBJECT).standaloneBespoke[
+			'side.the_eternal_slumber'
+		];
+		expect(archiveOnly?.cards['83055'].total).toBe(1);
+
+		c1.logs.push(
+			...standalonesToEntries([{ standalone: 'the_eternal_slumber', resolution: 'R1' }])
+		);
+		const both = buildSubjectPayload(doc, ACCOUNT_SUBJECT).standaloneBespoke[
+			'side.the_eternal_slumber'
+		];
+		expect(both?.cards['83055'].total).toBe(2);
+	});
+});
