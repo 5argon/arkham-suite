@@ -1,10 +1,10 @@
 <!--
 @component
-Standalone Archive filters: source, difficulty and Standalone Mode result, each shown when the
-archive holds more than one value. Selections stay drafts until Apply.
+Standalone Archive filters: source, difficulty, Standalone Mode result and Draft Mode, each shown
+when the archive holds more than one value. Selections stay drafts until Apply.
 -->
 <script module lang="ts">
-	export const STANDALONE_FACETS = ['src', 'diff', 'verdict'] as const;
+	export const STANDALONE_FACETS = ['src', 'diff', 'verdict', 'draft'] as const;
 	export type StandaloneFacet = (typeof STANDALONE_FACETS)[number];
 </script>
 
@@ -15,7 +15,11 @@ archive holds more than one value. Selections stay drafts until Apply.
 	import type { StandaloneFilterOptions } from '$lib/database/standalone-list';
 	import FacetCheckboxes from './FacetCheckboxes.svelte';
 	import type { FilterDrafts } from './list-url';
-	import { standaloneSourceLabel, standaloneVerdictLabel } from './standalone-labels';
+	import {
+		draftFilterOptions,
+		standaloneSourceLabel,
+		standaloneVerdictLabel
+	} from './standalone-labels';
 
 	interface Props {
 		isOpen: boolean;
@@ -44,6 +48,11 @@ archive holds more than one value. Selections stay drafts until Apply.
 				key: 'verdict' as const,
 				title: m.archive_filter_result(),
 				options: options.verdicts.map((v) => ({ value: v, label: standaloneVerdictLabel(v) }))
+			},
+			{
+				key: 'draft' as const,
+				title: m.archive_draft(),
+				options: draftFilterOptions(options.draftModes)
 			}
 		].filter((f) => f.options.length > 1)
 	);

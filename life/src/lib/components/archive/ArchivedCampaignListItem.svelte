@@ -6,16 +6,18 @@ dates; players, cut to one line), and on the right the outcome above the investi
 <script lang="ts">
 	import CampaignArt from '$lib/components/campaign/CampaignArt.svelte';
 	import CampaignBadge from '$lib/components/campaign/CampaignBadge.svelte';
-	import { CardSquare, FaIcon, FaIconType, UserDisplay } from '@5argon/arkham-life-ui';
+	import { CardSquare, UserDisplay } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { cardByCode } from '$lib/card-data';
 	import type { ListCampaign } from '$lib/database/archive-list';
 	import { campaignName } from '$lib/database/record-names';
 	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
 	import ArchiveListCard from './ArchiveListCard.svelte';
+	import ArchiveOutcome from './ArchiveOutcome.svelte';
 	import { campaignPaletteStyle, dateRangeLabel } from '$lib/components/campaign/campaign-identity';
 	import { fitRow } from './fit-row';
 	import RecordBadges from './RecordBadges.svelte';
+	import { campaignOutcome } from './record-outcome';
 	import { soloLabel } from './solo-label';
 
 	interface Props {
@@ -38,36 +40,7 @@ dates; players, cut to one line), and on the right the outcome above the investi
 	/** Players that don't fit on the players line. */
 	let hiddenPlayers = $state<number[]>([]);
 	const hiddenNames = $derived(hiddenPlayers.map((i) => campaign.players[i]?.name).filter(Boolean));
-	const outcome = $derived.by(() => {
-		switch (campaign.outcome) {
-			case 'cleared':
-				return campaign.reachedBestWin
-					? {
-							icon: FaIconType.EndingBetterWin,
-							label: m.archive_outcome_best_win(),
-							cls: 'text-rogue-500 dark:text-rogue-400'
-						}
-					: {
-							icon: FaIconType.EndingWin,
-							label: m.archive_outcome_win(),
-							cls: 'text-rogue-500 dark:text-rogue-400'
-						};
-			case 'special':
-				return {
-					icon: FaIconType.EndingSpecial,
-					label: m.archive_outcome_special(),
-					cls: 'text-violet-500 dark:text-violet-400'
-				};
-			case 'attempted':
-				return {
-					icon: FaIconType.EndingLoss,
-					label: m.archive_outcome_attempted(),
-					cls: 'text-survivor-500 dark:text-survivor-400'
-				};
-			default:
-				return null;
-		}
-	});
+	const outcome = $derived(campaignOutcome(campaign.outcome, campaign.reachedBestWin));
 </script>
 
 <ArchiveListCard
@@ -149,19 +122,7 @@ dates; players, cut to one line), and on the right the outcome above the investi
 	</div>
 
 	<div class="flex flex-shrink-0 flex-col items-end justify-between gap-1 py-2 pr-3">
-		<span
-			role="img"
-			aria-label={outcome?.label ?? m.archive_outcome_none()}
-			onmouseenter={(e) => tip.showText(outcome?.label ?? m.archive_outcome_none(), e)}
-			onmouseleave={tip.hide}
-			class={outcome?.cls ?? 'text-primary-400 dark:text-primary-500 text-xs font-semibold'}
-		>
-			{#if outcome}
-				<FaIcon icon={outcome.icon} duotone />
-			{:else}
-				?
-			{/if}
-		</span>
+		<ArchiveOutcome look={outcome} noneLabel={m.archive_outcome_none()} {tip} />
 		{#if campaign.decks.length > 0}
 			<div class="flex max-w-12 flex-wrap justify-end gap-1 sm:max-w-none">
 				{#each campaign.decks as deck (deck.id)}

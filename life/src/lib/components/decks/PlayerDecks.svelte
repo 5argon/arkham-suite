@@ -327,18 +327,18 @@ the detached ones among them can be removed. Search, sort, page and filters live
 	</div>
 	<div class="mb-2">
 		<RadioButtons
-			label={m.decks_page_layout()}
+			label={m.common_layout()}
 			selectedValue={layout}
 			onChange={(v) => navigate({ view: v })}
 			choices={[
 				{
 					value: 'table',
-					label: m.decks_page_layout_table(),
+					label: m.common_layout_table(),
 					icon: FaIconType.CardViewModeList
 				},
 				{
 					value: 'tiles',
-					label: m.decks_page_layout_tiles(),
+					label: m.common_layout_tiles(),
 					icon: FaIconType.CardViewModeIcons
 				}
 			]}

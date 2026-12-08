@@ -13,7 +13,13 @@ buttons at its end.
 	import { Chip, FinishDate } from '$lib/components/profile/_primitives';
 	import type { ReviewRow } from '$lib/database/arkham-build-import';
 	import * as m from '$lib/paraglide/messages.js';
-	import { TABLE_CELL, TABLE_STAY } from '../deck-table';
+	import {
+		TABLE_CELL,
+		TABLE_ROW,
+		TABLE_ROW_TICKED,
+		TABLE_STAY_CELL,
+		TABLE_STAY_TICKED
+	} from '$lib/components/list-table';
 	import ImportStanding from './ImportStanding.svelte';
 
 	interface Props {
@@ -58,14 +64,14 @@ buttons at its end.
 <!-- A press on the line is a shortcut for its own button, which keyboards use. -->
 <tr
 	class={[
-		'border-primary-100 dark:border-primary-800 hover:bg-primary-100/60 dark:hover:bg-primary-800/40 border-b last:border-0',
-		outlined && 'bg-secondary-100/60 dark:bg-secondary-900/30',
+		TABLE_ROW,
+		outlined && TABLE_ROW_TICKED,
 		dimmed && 'opacity-50',
 		onPress && 'cursor-pointer'
 	]}
 	onclick={press}
 >
-	<td class="{TABLE_CELL} {TABLE_STAY} max-w-52 sm:max-w-72">
+	<td class={[TABLE_CELL, TABLE_STAY_CELL, 'max-w-52 sm:max-w-72', outlined && TABLE_STAY_TICKED]}>
 		<div class="flex min-w-0 items-center gap-2">
 			{#if outlined}<span
 					aria-hidden="true"

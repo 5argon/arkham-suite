@@ -15,7 +15,14 @@ import {
 	type StandaloneRecord
 } from './document';
 import { scenarioTitle } from './record-names';
-import { effectiveDate, filterIn, paginate } from './repository';
+import {
+	draftFilterOf,
+	draftFilters,
+	effectiveDate,
+	filterIn,
+	paginate,
+	type DraftFilter
+} from './repository';
 
 export interface ListStandalone {
 	id: string;
@@ -49,12 +56,14 @@ export interface StandaloneListParams {
 	sources?: string[];
 	difficulties?: string[];
 	verdicts?: string[];
+	draftModes?: DraftFilter[];
 }
 
 export interface StandaloneFilterOptions {
 	sources: StandaloneRecord['source'][];
 	difficulties: Difficulty[];
 	verdicts: StandaloneVerdictFilter[];
+	draftModes: DraftFilter[];
 }
 
 export interface StandaloneListResult {
@@ -96,7 +105,8 @@ function buildFilterOptions(all: ListStandalone[]): StandaloneFilterOptions {
 	return {
 		sources: [...sources].sort(),
 		difficulties: DIFFICULTY_ORDER.filter((d) => difficulties.has(d)),
-		verdicts: (['won', 'lost', 'unknown'] as const).filter((v) => verdicts.has(v))
+		verdicts: (['won', 'lost', 'unknown'] as const).filter((v) => verdicts.has(v)),
+		draftModes: draftFilters(all)
 	};
 }
 
@@ -118,6 +128,7 @@ export function standaloneListData(
 	items = filterIn(items, params.sources, (s) => s.source);
 	items = filterIn(items, params.difficulties, (s) => s.difficulty);
 	items = filterIn(items, params.verdicts, (s) => s.verdict ?? 'unknown');
+	items = filterIn(items, params.draftModes, draftFilterOf);
 	if (params.sort === 'name') items = [...items].sort((a, b) => a.title.localeCompare(b.title));
 	else if (params.sort === 'difficulty')
 		items = [...items].sort(

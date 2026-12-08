@@ -470,9 +470,6 @@
 			}
 		}
 	],
-	"decks_page_layout": "Layout",
-	"decks_page_layout_tiles": "Tiles",
-	"decks_page_layout_table": "Table",
 	"decks_table_deck": "Deck",
 	"decks_table_investigator": "Investigator",
 	"decks_table_played_in": "Played in",

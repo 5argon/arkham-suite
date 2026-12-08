@@ -1,8 +1,18 @@
 <!--
 @component
-The Campaign Archive and Standalone Archive list: search, sort, filters, selection and export, and
-paging, all kept in the URL. The page supplies the rows, the row card and its filter modal.
+The Campaign Archive and Standalone Archive list: search, sort, layout, filters, selection and
+export, and paging, all kept in the URL. A table, one line per record, unless tiles are asked for.
+The page supplies the rows, the table, the tile and its filter modal.
 -->
+<script lang="ts" module>
+	/** Selection as a table sees it, every line at once. */
+	export interface TableSelection {
+		selectionMode: boolean;
+		selected: Set<string>;
+		toggle: (id: string, on: boolean) => void;
+	}
+</script>
+
 <script lang="ts" generics="T extends { id: string }">
 	import { afterNavigate } from '$app/navigation';
 	import { gotoKeepingFocus } from './list-navigation';
@@ -37,6 +47,7 @@ paging, all kept in the URL. The page supplies the rows, the row card and its fi
 		exportSuffix,
 		exportSelectedLabel,
 		emptyText,
+		table,
 		item
 	}: {
 		/** e.g. `/archive` or `/archive/standalone`. */
@@ -61,18 +72,28 @@ paging, all kept in the URL. The page supplies the rows, the row card and its fi
 		exportSuffix: string;
 		exportSelectedLabel: string;
 		emptyText: string;
+		/** This page's items as a table. */
+		table: Snippet<[T[], TableSelection]>;
+		/** One item as a tile. */
 		item: Snippet<
 			[T, { selectionMode: boolean; selected: boolean; toggle: (on: boolean) => void }]
 		>;
 	} = $props();
 
-	function navigate(params: { name?: string; sort?: string; page?: number }) {
+	/** The table, one line per record, unless tiles are asked for. */
+	const layout = $derived(page.url.searchParams.get('view') === 'tiles' ? 'tiles' : 'table');
+
+	function navigate(params: { name?: string; sort?: string; view?: string; page?: number }) {
 		const sp = new URLSearchParams(page.url.searchParams.toString());
 		if (params.name !== undefined) {
 			if (params.name) sp.set('name', params.name);
 			else sp.delete('name');
 		}
 		if (params.sort !== undefined) sp.set('sort', params.sort);
+		if (params.view !== undefined) {
+			if (params.view === 'tiles') sp.set('view', 'tiles');
+			else sp.delete('view');
+		}
 		sp.set('page', String(params.page ?? 1));
 		gotoKeepingFocus(`${basePath}?${sp.toString()}`);
 	}
@@ -136,6 +157,18 @@ paging, all kept in the URL. The page supplies the rows, the row card and its fi
 			selectedValue={sort}
 			onChange={(v) => navigate({ sort: v })}
 			choices={sortOptions}
+		/>
+	</div>
+
+	<div class="mb-2">
+		<RadioButtons
+			label={m.common_layout()}
+			selectedValue={layout}
+			onChange={(v) => navigate({ view: v })}
+			choices={[
+				{ value: 'table', label: m.common_layout_table(), icon: FaIconType.CardViewModeList },
+				{ value: 'tiles', label: m.common_layout_tiles(), icon: FaIconType.CardViewModeIcons }
+			]}
 		/>
 	</div>
 
@@ -209,15 +242,23 @@ paging, all kept in the URL. The page supplies the rows, the row card and its fi
 		{/if}
 	</div>
 
-	<div class="flex flex-col gap-3">
-		{#each items as it (it.id)}
-			{@render item(it, {
-				selectionMode,
-				selected: selected.has(it.id),
-				toggle: (on: boolean) => setSelected([it.id], on)
-			})}
-		{/each}
-	</div>
+	{#if layout === 'table'}
+		{@render table(items, {
+			selectionMode,
+			selected,
+			toggle: (id: string, on: boolean) => setSelected([id], on)
+		})}
+	{:else}
+		<div class="flex flex-col gap-3">
+			{#each items as it (it.id)}
+				{@render item(it, {
+					selectionMode,
+					selected: selected.has(it.id),
+					toggle: (on: boolean) => setSelected([it.id], on)
+				})}
+			{/each}
+		</div>
+	{/if}
 
 	<div class="mt-6 flex justify-center">
 		<Pagination

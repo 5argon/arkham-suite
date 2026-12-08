@@ -10,9 +10,11 @@
 		type OutcomeFilter
 	} from '$lib/database/archive-list';
 	import type { SoloType } from '$lib/database/document';
+	import type { DraftFilter } from '$lib/database/repository';
 	import { preloader } from '$lib/preload/preloader.svelte';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 	import ArchivedCampaignListItem from '$lib/components/archive/ArchivedCampaignListItem.svelte';
+	import ArchivedCampaignTable from '$lib/components/archive/ArchivedCampaignTable.svelte';
 	import ArchiveListView from '$lib/components/archive/ArchiveListView.svelte';
 	import FilterModal, {
 		CAMPAIGN_FACETS,
@@ -34,7 +36,8 @@
 		playerCounts: listParam(page.url, 'pc')
 			.map(Number)
 			.filter((n) => !Number.isNaN(n)),
-		solo: listParam(page.url, 'solo') as SoloType[]
+		solo: listParam(page.url, 'solo') as SoloType[],
+		draftModes: listParam(page.url, 'draft') as DraftFilter[]
 	});
 
 	onMount(() => preloader.warmSection('archive'));
@@ -93,6 +96,9 @@
 				exportSelectedLabel={m.archive_export_selected()}
 				emptyText={m.archive_no_campaigns()}
 			>
+				{#snippet table(campaigns, sel)}
+					<ArchivedCampaignTable {campaigns} {sel} />
+				{/snippet}
 				{#snippet item(campaign, sel)}
 					<ArchivedCampaignListItem
 						{campaign}

@@ -353,5 +353,21 @@
 	"archive_deck_trauma_implied_killed": "Physical trauma reached their health of {health}, so they are killed. Lower it to bring them back.",
 	"archive_deck_trauma_implied_insane": "Mental trauma reached their sanity of {sanity}, so they are driven insane. Lower it to bring them back.",
 	"archive_remove_player": "Remove Player",
-	"archive_remove_deck": "Remove Deck"
+	"archive_remove_deck": "Remove Deck",
+	"archive_table_name": "Name",
+	"archive_table_campaign": "Campaign",
+	"archive_table_scenario": "Scenario",
+	"archive_table_source": "Source",
+	"archive_table_ending": "Ending",
+	"archive_table_result": "Result",
+	"archive_table_difficulty": "Difficulty",
+	"archive_table_started": "Started",
+	"archive_table_finished": "Finished",
+	"archive_table_date": "Date",
+	"archive_table_investigators": "Investigators",
+	"archive_table_player_count": "Player Count",
+	"archive_table_players": "Players",
+	"archive_table_select": "Select",
+	"archive_filter_draft_on": "On",
+	"archive_filter_draft_off": "Off"
 }

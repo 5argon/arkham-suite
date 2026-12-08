@@ -7,9 +7,11 @@
 		type StandaloneListParams,
 		type StandaloneSort
 	} from '$lib/database/standalone-list';
+	import type { DraftFilter } from '$lib/database/repository';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 	import ArchiveListView from '$lib/components/archive/ArchiveListView.svelte';
 	import StandaloneArchiveListItem from '$lib/components/archive/StandaloneArchiveListItem.svelte';
+	import StandaloneArchiveTable from '$lib/components/archive/StandaloneArchiveTable.svelte';
 	import StandaloneFilterModal, {
 		STANDALONE_FACETS,
 		type StandaloneFacet
@@ -25,7 +27,8 @@
 		sort: (page.url.searchParams.get('sort') ?? 'date') as StandaloneSort,
 		sources: listParam(page.url, 'src'),
 		difficulties: listParam(page.url, 'diff'),
-		verdicts: listParam(page.url, 'verdict')
+		verdicts: listParam(page.url, 'verdict'),
+		draftModes: listParam(page.url, 'draft') as DraftFilter[]
 	});
 
 	const sortOptions = [
@@ -58,7 +61,11 @@
 			icon={FaIconType.Add}
 			highlighted
 		/>
-		<Button label={m.archive_import_button()} onClick="/archive/import?from=standalone" icon={FaIconType.Import} />
+		<Button
+			label={m.archive_import_button()}
+			onClick="/archive/import?from=standalone"
+			icon={FaIconType.Import}
+		/>
 	</div>
 
 	<DatabaseGate>
@@ -81,6 +88,9 @@
 				exportSelectedLabel={m.archive_export_selected_standalone()}
 				emptyText={m.archive_no_standalones()}
 			>
+				{#snippet table(standalones, sel)}
+					<StandaloneArchiveTable {standalones} {sel} />
+				{/snippet}
 				{#snippet item(s, sel)}
 					<StandaloneArchiveListItem
 						standalone={s}

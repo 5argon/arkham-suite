@@ -40,6 +40,16 @@ export function resolvedParticipants(
 export const effectiveDate = (record: CampaignRecord): number =>
 	record.finishDate ?? record.startDate ?? record.createdAt;
 
+/** A record's Draft Mode, as the archive lists filter by it. */
+export type DraftFilter = 'on' | 'off';
+export const draftFilterOf = (record: { draft: boolean }): DraftFilter =>
+	record.draft ? 'on' : 'off';
+/** The Draft Mode values these records hold, On first. */
+export function draftFilters(records: readonly { draft: boolean }[]): DraftFilter[] {
+	const held = new Set(records.map(draftFilterOf));
+	return (['on', 'off'] as const).filter((v) => held.has(v));
+}
+
 /** Keep the items having any selected value; an empty selection keeps everything. */
 export function filterIn<T, V>(
 	items: T[],

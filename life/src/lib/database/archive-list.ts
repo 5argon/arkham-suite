@@ -18,10 +18,13 @@ import {
 import { recordClearState } from './record-clear-state';
 import { campaignName } from './record-names';
 import {
+	draftFilterOf,
+	draftFilters,
 	effectiveDate,
 	filterIn,
 	paginate,
 	resolvedParticipants,
+	type DraftFilter,
 	type ResolvedPlayer
 } from './repository';
 
@@ -64,6 +67,7 @@ export interface ListParams {
 	outcomes?: OutcomeFilter[];
 	playerCounts?: number[];
 	solo?: SoloType[];
+	draftModes?: DraftFilter[];
 }
 
 /** Filter choices, from the whole archive so they don't change with the page. */
@@ -73,6 +77,7 @@ export interface FilterOptions {
 	investigators: { code: string; name: string }[];
 	playerCounts: number[];
 	soloTypes: SoloType[];
+	draftModes: DraftFilter[];
 }
 
 export interface ListResult {
@@ -120,7 +125,8 @@ function buildFilterOptions(doc: DatabaseDocument): FilterOptions {
 			.map((code) => ({ code, name: cardByCode(code)?.name ?? code }))
 			.sort(byName),
 		playerCounts: [...counts].sort((a, b) => a - b),
-		soloTypes: (['true-solo', 'multi-handed'] as SoloType[]).filter((t) => soloTypes.has(t))
+		soloTypes: (['true-solo', 'multi-handed'] as SoloType[]).filter((t) => soloTypes.has(t)),
+		draftModes: draftFilters(doc.campaigns)
 	};
 }
 
@@ -149,6 +155,7 @@ export function listData(doc: DatabaseDocument, params: ListParams): ListResult 
 	items = filterIn(items, params.outcomes, (c) => recordClearState(c).state ?? 'unknown');
 	items = filterIn(items, params.playerCounts, playerCountOf);
 	items = filterIn(items, params.solo, soloTypeOf);
+	items = filterIn(items, params.draftModes, draftFilterOf);
 	items.sort(SORTS[params.sort] ?? SORTS.date);
 
 	const campaigns = paginate(items, params.page, params.pageSize).map((c): ListCampaign => {

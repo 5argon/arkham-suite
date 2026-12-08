@@ -1,11 +1,11 @@
 <!--
 @component
 Campaign Archive filters: searchable pickers for campaigns, players (a play group adds its members)
-and investigators, and checkbox facets for outcome, player count and solo. Selections stay drafts
-until Apply.
+and investigators, and checkbox facets for outcome, player count, solo and Draft Mode (shown when
+the archive holds both). Selections stay drafts until Apply.
 -->
 <script module lang="ts">
-	export const CAMPAIGN_FACETS = ['camp', 'who', 'inv', 'outcome', 'pc', 'solo'] as const;
+	export const CAMPAIGN_FACETS = ['camp', 'who', 'inv', 'outcome', 'pc', 'solo', 'draft'] as const;
 	export type CampaignFacet = (typeof CAMPAIGN_FACETS)[number];
 </script>
 
@@ -28,6 +28,7 @@ until Apply.
 	import FacetCheckboxes from './FacetCheckboxes.svelte';
 	import type { FilterDrafts } from './list-url';
 	import { soloLabel } from './solo-label';
+	import { draftFilterOptions } from './standalone-labels';
 
 	interface Props {
 		isOpen: boolean;
@@ -219,6 +220,14 @@ until Apply.
 				options={options.soloTypes.map((st) => ({ value: st, label: soloLabel(st, 0) ?? st }))}
 				selected={drafts.solo}
 				onToggle={(v) => onToggle('solo', v)}
+			/>
+		{/if}
+		{#if options.draftModes.length > 1}
+			<FacetCheckboxes
+				title={m.archive_draft()}
+				options={draftFilterOptions(options.draftModes)}
+				selected={drafts.draft}
+				onToggle={(v) => onToggle('draft', v)}
 			/>
 		{/if}
 	</div>

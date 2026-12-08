@@ -4,14 +4,16 @@ One Standalone Archive in the list: scenario, source, difficulty, date, investig
 Standalone Mode verdict.
 -->
 <script lang="ts">
-	import { CardSquare, FaIcon, FaIconType } from '@5argon/arkham-life-ui';
+	import { CardSquare } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { cardByCode } from '$lib/card-data';
 	import { formatFinishDate } from '$lib/campaign/utils/format-date';
 	import type { ListStandalone } from '$lib/database/standalone-list';
 	import { HoverTip, HoverTipState, ScenarioSetIcon } from '$lib/components/profile/_primitives';
 	import ArchiveListCard from './ArchiveListCard.svelte';
+	import ArchiveOutcome from './ArchiveOutcome.svelte';
 	import RecordBadges from './RecordBadges.svelte';
+	import { standaloneOutcome } from './record-outcome';
 	import { soloLabel } from './solo-label';
 	import { standaloneSourceLabel } from './standalone-labels';
 
@@ -24,6 +26,7 @@ Standalone Mode verdict.
 	const { standalone, selectable = false, selected = false, onToggle }: Props = $props();
 
 	const solo = $derived(soloLabel(standalone.soloType, standalone.soloHands));
+	const outcome = $derived(standaloneOutcome(standalone.verdict));
 
 	const tip = new HoverTipState();
 </script>
@@ -63,26 +66,8 @@ Standalone Mode verdict.
 		{/if}
 	</div>
 	<div class="flex shrink-0 flex-col items-end justify-center gap-1 py-3 pr-3">
-		{#if standalone.verdict === 'won'}
-			<span
-				role="img"
-				aria-label={m.archive_verdict_won()}
-				onmouseenter={(e) => tip.showText(m.archive_verdict_won(), e)}
-				onmouseleave={tip.hide}
-				class="text-rogue-500 dark:text-rogue-400"
-			>
-				<FaIcon icon={FaIconType.EndingWin} duotone />
-			</span>
-		{:else if standalone.verdict === 'lost'}
-			<span
-				role="img"
-				aria-label={m.archive_verdict_lost()}
-				onmouseenter={(e) => tip.showText(m.archive_verdict_lost(), e)}
-				onmouseleave={tip.hide}
-				class="text-survivor-500 dark:text-survivor-400"
-			>
-				<FaIcon icon={FaIconType.EndingLoss} duotone />
-			</span>
+		{#if outcome}
+			<ArchiveOutcome look={outcome} noneLabel={m.archive_verdict_unknown()} {tip} />
 		{/if}
 	</div>
 </ArchiveListCard>
