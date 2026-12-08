@@ -22,10 +22,46 @@
     ]
   },
   "scenarioResolutionOutcomes": {
-    "_notes": "Per-scenario per-resolution Succeed/Failed (curation judgement, not always a mechanical campaign-level result). City of the Elder Things: R1 = you found the hidden tunnel yourself (win); R2 and no resolution = loss.",
+    "_notes": "Per-scenario per-resolution Succeed/Failed (curation judgement, not always a mechanical campaign-level result; owner-reviewed 2026-12-08). City of the Elder Things: R1 = you found the hidden tunnel yourself (win); R2 and no resolution = loss. Ice and Death I/II: R1 = made camp / found the wanderers (win), no resolution = defeated (loss). Ice and Death III: R1 = defeated the hunting creatures (win); R2 = fled to the mountains is neutral, since skipping Part III records the same note; no resolution = loss. To the Forbidden Peaks: R1 = reached the summit (win); R2 = the tunnel, losing all supplies (loss); no resolution = loss. The Heart of Madness I is left out: it is push-your-luck, counted by seals placed in its widget, and only the improper seal (R3) is a real failure. The Heart of Madness II follows ArkhamCards' result flags: R1-R3 win, no resolution loss. Fatal Mirage (all three): R1 = stepped back through the door (win), no resolution = defeated (loss).",
     "city_of_the_elder_things": {
       "R1": "win",
       "R2": "loss",
+      "no_resolution": "loss"
+    },
+    "ice_and_death_part_1": {
+      "R1": "win",
+      "no_resolution": "loss"
+    },
+    "ice_and_death_part_2": {
+      "R1": "win",
+      "no_resolution": "loss"
+    },
+    "ice_and_death_part_3": {
+      "R1": "win",
+      "R2": "neutral",
+      "no_resolution": "loss"
+    },
+    "to_the_forbidden_peaks": {
+      "R1": "win",
+      "R2": "loss",
+      "no_resolution": "loss"
+    },
+    "the_heart_of_madness_part_2": {
+      "R1": "win",
+      "R2": "win",
+      "R3": "win",
+      "no_resolution": "loss"
+    },
+    "fatal_mirage": {
+      "R1": "win",
+      "no_resolution": "loss"
+    },
+    "fatal_mirage_2": {
+      "R1": "win",
+      "no_resolution": "loss"
+    },
+    "fatal_mirage_3": {
+      "R1": "win",
       "no_resolution": "loss"
     }
   },

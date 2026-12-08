@@ -15,7 +15,32 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "hidden.fof_play_part_1",
+            "hidden.fof_skip_part_1"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "hidden.fof_play_part_1",
+            "hidden.fof_skip_part_1"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "hidden.fof_play_part_1",
+            "hidden.fof_skip_part_1"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "loss",
+        "R2": "win",
+        "no_resolution": "loss"
+      }
     }
   ],
   "startingChaosBag": {

@@ -39,6 +39,48 @@
         "no_resolution",
         "R1"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.camp_barrier_camp",
+            "campaign_notes.camp_broad_snowdrifts",
+            "campaign_notes.camp_crash_site",
+            "campaign_notes.camp_crystalline_cavern",
+            "campaign_notes.camp_frigid_cave",
+            "campaign_notes.camp_frozen_shores",
+            "campaign_notes.camp_icebreaker_landing",
+            "campaign_notes.camp_icy_wastes",
+            "campaign_notes.camp_precarious_ice_sheet",
+            "campaign_notes.camp_remnants_of_lakes_camp",
+            "campaign_notes.camp_rocky_crags",
+            "campaign_notes.camp_snow_graves",
+            "campaign_notes.camp_treacherous_path",
+            "campaign_notes.killed_in_plane_crash"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.camp_barrier_camp",
+            "campaign_notes.camp_broad_snowdrifts",
+            "campaign_notes.camp_crash_site",
+            "campaign_notes.camp_crystalline_cavern",
+            "campaign_notes.camp_frigid_cave",
+            "campaign_notes.camp_frozen_shores",
+            "campaign_notes.camp_icebreaker_landing",
+            "campaign_notes.camp_icy_wastes",
+            "campaign_notes.camp_precarious_ice_sheet",
+            "campaign_notes.camp_remnants_of_lakes_camp",
+            "campaign_notes.camp_rocky_crags",
+            "campaign_notes.camp_snow_graves",
+            "campaign_notes.camp_treacherous_path",
+            "campaign_notes.killed_in_plane_crash"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "no_resolution": "loss"
+      },
       "maxXp": 1
     },
     {
@@ -53,6 +95,10 @@
         "no_resolution",
         "R1"
       ],
+      "resolutionOutcomes": {
+        "R1": "win",
+        "no_resolution": "loss"
+      },
       "maxXp": 8
     },
     {
@@ -68,6 +114,31 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.team_barely_escaped_the_ice_shelf"
+          ],
+          "possible": [
+            "hidden.killed_seeping_nightmare"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.team_defeated_the_hunting_creatures"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "hidden.killed_seeping_nightmare"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "neutral",
+        "no_resolution": "loss"
+      },
       "maxXp": 0
     },
     {
@@ -83,6 +154,44 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.team_found_another_way_through_the_mountains"
+          ],
+          "possible": [
+            "hidden.tragedy_strikes"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.team_climbed_to_the_summit"
+          ],
+          "possible": [
+            "hidden.dynamite_recovered",
+            "hidden.green_soapstone_recovered",
+            "hidden.miasmic_crystal_recovered",
+            "hidden.mineral_specimen_recovered",
+            "hidden.small_radio_recovered",
+            "hidden.spare_parts_recovered",
+            "hidden.tragedy_strikes",
+            "hidden.wooden_sledge_recovered"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.team_found_another_way_through_the_mountains"
+          ],
+          "possible": [
+            "hidden.tragedy_strikes"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "no_resolution": "loss"
+      },
       "maxXp": 7
     },
     {
@@ -99,6 +208,53 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.team_was_guided_to_the_hidden_tunnel"
+          ],
+          "possible": [
+            "campaign_notes.discovered_an_ancient_vault",
+            "campaign_notes.photographed_the_astronomical_charts",
+            "campaign_notes.read_the_map",
+            "campaign_notes.studied_the_mural_carvings",
+            "hidden.city_of_the_elder_things_v1",
+            "hidden.city_of_the_elder_things_v2",
+            "hidden.city_of_the_elder_things_v3",
+            "hidden.gaze_into_madness"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.team_found_the_hidden_tunnel"
+          ],
+          "possible": [
+            "campaign_notes.discovered_an_ancient_vault",
+            "campaign_notes.photographed_the_astronomical_charts",
+            "campaign_notes.read_the_map",
+            "campaign_notes.studied_the_mural_carvings",
+            "hidden.city_of_the_elder_things_v1",
+            "hidden.city_of_the_elder_things_v2",
+            "hidden.city_of_the_elder_things_v3",
+            "hidden.gaze_into_madness"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.team_was_guided_to_the_hidden_tunnel"
+          ],
+          "possible": [
+            "campaign_notes.discovered_an_ancient_vault",
+            "campaign_notes.photographed_the_astronomical_charts",
+            "campaign_notes.read_the_map",
+            "campaign_notes.studied_the_mural_carvings",
+            "hidden.city_of_the_elder_things_v1",
+            "hidden.city_of_the_elder_things_v2",
+            "hidden.city_of_the_elder_things_v3",
+            "hidden.gaze_into_madness"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "loss",
@@ -145,6 +301,32 @@
           "result": "lose"
         }
       },
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "hidden.final_straw_victim",
+            "hidden.played_the_heart_of_madness_part_1",
+            "hidden.the_final_straw"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "hidden.final_straw_victim",
+            "hidden.played_the_heart_of_madness_part_1",
+            "hidden.the_final_straw"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.the_seal_was_used_improperly"
+          ],
+          "possible": [
+            "hidden.final_straw_victim",
+            "hidden.played_the_heart_of_madness_part_1",
+            "hidden.the_final_straw"
+          ]
+        }
+      },
       "maxXp": 6
     },
     {
@@ -172,6 +354,62 @@
           "result": "lose"
         }
       },
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.nameless_madness_escaped"
+          ],
+          "possible": [
+            "campaign_notes.dr_kensler_has_a_plan",
+            "campaign_notes.truth_of_the_mirage_eludes_you"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.nameless_madness_is_contained_safely_within_its_host_for_now",
+            "campaign_notes.surviving_members_header"
+          ],
+          "possible": [
+            "campaign_notes.dr_kensler_has_a_plan",
+            "campaign_notes.surviving_investigators",
+            "campaign_notes.surviving_partners",
+            "campaign_notes.truth_of_the_mirage_eludes_you",
+            "hidden.investigator_survived"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.facility_was_destroyed",
+            "campaign_notes.surviving_members_header"
+          ],
+          "possible": [
+            "campaign_notes.dr_kensler_has_a_plan",
+            "campaign_notes.surviving_investigators",
+            "campaign_notes.surviving_partners",
+            "campaign_notes.truth_of_the_mirage_eludes_you",
+            "hidden.investigator_survived"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.surviving_members_header",
+            "campaign_notes.team_escaped_the_facility"
+          ],
+          "possible": [
+            "campaign_notes.dr_kensler_has_a_plan",
+            "campaign_notes.surviving_investigators",
+            "campaign_notes.surviving_partners",
+            "campaign_notes.truth_of_the_mirage_eludes_you",
+            "hidden.investigator_survived"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "R3": "win",
+        "no_resolution": "loss"
+      },
       "maxXp": 2
     },
     {
@@ -186,6 +424,10 @@
         "no_resolution",
         "R1"
       ],
+      "resolutionOutcomes": {
+        "R1": "win",
+        "no_resolution": "loss"
+      },
       "maxXp": 0
     },
     {
@@ -195,7 +437,11 @@
       "resolutions": [
         "no_resolution",
         "R1"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "R1": "win",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "fatal_mirage_3",
@@ -204,7 +450,11 @@
       "resolutions": [
         "no_resolution",
         "R1"
-      ]
+      ],
+      "resolutionOutcomes": {
+        "R1": "win",
+        "no_resolution": "loss"
+      }
     }
   ],
   "startingChaosBag": {

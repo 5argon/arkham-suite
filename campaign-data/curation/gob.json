@@ -1,4 +1,18 @@
 {
   "code": "gob",
-  "_notes": "Verified all 4 spans are exact substrings of their entry texts (Xzharah x2, \"the curse of slumber\", \"the Day of Reckoning\"). No sibling collisions: all entries share section campaign_notes but each remains distinguishable after blurring; the two identical \"#name# was taken by the abyss.\" placeholder entries are left unblurred so no new collision is introduced. No over-blur of the campaign name \"Abyss\"/\"abyss\" or the front-loaded \"Brotherhood\" faction. Twist boss Xzharah, endgame prophecy \"Day of Reckoning\", and central mystery \"curse of slumber\" are all correctly blurred. No exotic sections present; section types (notes) match db. Curation accepted unchanged."
+  "_notes": "Verified all 4 spans are exact substrings of their entry texts (Xzharah x2, \"the curse of slumber\", \"the Day of Reckoning\"). No sibling collisions: all entries share section campaign_notes but each remains distinguishable after blurring; the two identical \"#name# was taken by the abyss.\" placeholder entries are left unblurred so no new collision is introduced. No over-blur of the campaign name \"Abyss\"/\"abyss\" or the front-loaded \"Brotherhood\" faction. Twist boss Xzharah, endgame prophecy \"Day of Reckoning\", and central mystery \"curse of slumber\" are all correctly blurred. No exotic sections present; section types (notes) match db. Curation accepted unchanged.",
+  "scenarioResolutionOutcomes": {
+    "_notes": "Per-scenario Succeed/Failed (owner-reviewed 2026-12-08). The Eternal Slumber: R1 curse lifted and R2 Neith drained are wins, no resolution (Cairo sleeps) is a loss. The Night's Usurper: R2 the Abyss saved and R3 joining Xzharah (hard to reach, an early win when the Abyss can't be saved) are wins; R1 (the Day of Reckoning is coming) and no resolution are losses.",
+    "the_eternal_slumber": {
+      "R1": "win",
+      "R2": "win",
+      "no_resolution": "loss"
+    },
+    "the_nights_usurper": {
+      "R1": "loss",
+      "R2": "win",
+      "R3": "win",
+      "no_resolution": "loss"
+    }
+  }
 }

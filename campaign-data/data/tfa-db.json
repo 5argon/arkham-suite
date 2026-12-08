@@ -35,6 +35,41 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.wait_for_additional_supplies"
+          ],
+          "possible": [
+            "campaign_notes.alejandro_followed_to_ruins",
+            "campaign_notes.alejandro_remained_at_camp",
+            "campaign_notes.earned_ichtacas_trust",
+            "campaign_notes.ichtaca_is_wary",
+            "campaign_notes.ichtaca_observed_progress",
+            "hidden.wilds_add_chaos_token"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.alejandro_remained_at_camp",
+            "campaign_notes.cleared_path_to_temple",
+            "campaign_notes.earned_ichtacas_trust"
+          ],
+          "possible": [
+            "hidden.wilds_add_chaos_token"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.alejandro_followed_to_ruins",
+            "campaign_notes.cleared_path_to_temple",
+            "campaign_notes.ichtaca_is_wary"
+          ],
+          "possible": [
+            "hidden.wilds_add_chaos_token"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win",
@@ -69,6 +104,33 @@
         "R1",
         "R3"
       ],
+      "resolutionNotes": {
+        "no_resolution_defeated": {
+          "possible": [
+            "campaign_notes.alejandro_recovered_relic"
+          ]
+        },
+        "no_resolution_resigned": {
+          "possible": [
+            "campaign_notes.alejandro_recovered_relic",
+            "campaign_notes.investigators_recovered_relic"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.investigators_recovered_relic"
+          ],
+          "possible": [
+            "campaign_notes.alejandro_recovered_relic"
+          ]
+        },
+        "R3": {
+          "possible": [
+            "campaign_notes.alejandro_recovered_relic",
+            "campaign_notes.investigators_recovered_relic"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution_defeated": "loss",
         "no_resolution_resigned": "neutral",
@@ -117,6 +179,32 @@
         "no_resolution",
         "R1"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.alejandro_is_missing",
+            "campaign_notes.forged_bond_with_ichtaca",
+            "campaign_notes.forging_own_path",
+            "campaign_notes.found_missing_relic",
+            "campaign_notes.ichtaca_in_the_dark",
+            "campaign_notes.rescued_alejandro",
+            "hidden.ichtaca_left_without_you",
+            "hidden.listened_to_ichtaca"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.alejandro_is_missing",
+            "campaign_notes.forged_bond_with_ichtaca",
+            "campaign_notes.forging_own_path",
+            "campaign_notes.found_missing_relic",
+            "campaign_notes.ichtaca_in_the_dark",
+            "campaign_notes.rescued_alejandro",
+            "hidden.ichtaca_left_without_you",
+            "hidden.listened_to_ichtaca"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard"
@@ -163,6 +251,13 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "R1": {
+          "possible": [
+            "campaign_notes.ichtaca_has_confidence"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win",
@@ -182,6 +277,25 @@
         "no_resolution",
         "R1"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "hidden.hote_consult_alejandro",
+            "hidden.hote_consult_ichtaca",
+            "hidden.hote_consult_journal",
+            "hidden.jungle_beckons_reminder"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.jungle_watches",
+            "hidden.hote_consult_alejandro",
+            "hidden.hote_consult_ichtaca",
+            "hidden.hote_consult_journal",
+            "hidden.jungle_beckons_reminder"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win"
@@ -267,6 +381,27 @@
           "result": "lose"
         }
       },
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.had_memories_expunged"
+          ],
+          "possible": [
+            "campaign_notes.cooperated_with_yithians",
+            "campaign_notes.resisted_captivity"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.cooperated_with_yithians",
+            "campaign_notes.process_backfired",
+            "campaign_notes.process_backfired_spectacularly",
+            "campaign_notes.process_was_perfected",
+            "campaign_notes.process_was_successful",
+            "campaign_notes.resisted_captivity"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win"
@@ -299,6 +434,44 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.fell_into_depths"
+          ],
+          "possible": [
+            "campaign_notes.ichtaca_set_against",
+            "hidden.agenda_5",
+            "hidden.agenda_6",
+            "hidden.doy_cross_off_rope",
+            "hidden.thc_reminder"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.fell_into_depths"
+          ],
+          "possible": [
+            "campaign_notes.ichtaca_set_against",
+            "hidden.agenda_5",
+            "hidden.agenda_6",
+            "hidden.doy_cross_off_rope",
+            "hidden.thc_reminder"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.nexus_is_near"
+          ],
+          "possible": [
+            "campaign_notes.ichtaca_set_against",
+            "hidden.agenda_5",
+            "hidden.agenda_6",
+            "hidden.doy_cross_off_rope",
+            "hidden.thc_reminder"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "hard"
@@ -374,6 +547,28 @@
           "result": "lose"
         }
       },
+      "resolutionNotes": {
+        "R1": {
+          "always": [
+            "campaign_notes.mended_tear_in_time"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.investigators_saved_serpents"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.investigators_saved_yithians"
+          ]
+        },
+        "R5": {
+          "always": [
+            "campaign_notes.turned_back_time"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win",
@@ -405,6 +600,13 @@
             }
           ],
           "result": "lose"
+        }
+      },
+      "resolutionNotes": {
+        "R1": {
+          "always": [
+            "campaign_notes.sealed_relic_of_ages_forever"
+          ]
         }
       },
       "resolutionOutcomes": {

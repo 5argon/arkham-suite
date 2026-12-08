@@ -112,7 +112,9 @@ Render Font Awesome icons using webfont with Tailwind styling support.
 		[FaIconType.DrawCards]: 'fa-cards',
 		[FaIconType.RuleReference]: 'fa-book',
 		[FaIconType.Search]: 'fa-magnifying-glass',
-		[FaIconType.Star]: 'fa-star'
+		[FaIconType.Star]: 'fa-star',
+		[FaIconType.Strikethrough]: 'fa-strikethrough',
+		[FaIconType.Check]: 'fa-check'
 	};
 </script>
 

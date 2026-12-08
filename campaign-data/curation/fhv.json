@@ -1,6 +1,6 @@
 {
   "scenarioResolutionOutcomes": {
-    "_notes": "Only the finale Fate of the Vale carries win/loss meaning, so it is the sole classified scenario; the 6 vale-day scenarios (written_in_rock, the_silent_heath, the_lost_sister, the_thing_in_the_depths, the_twisted_hollow, the_longest_night) are exploration forks with no clean win/loss and are omitted (wrapped as chips-only passports). For Fate of the Vale the authoritative db resolutionEffects flags only R2=win and no_resolution=lose; no_resolution is the all-killed wipe / ran-out-of-time loss. The finale spans 4 versions (v1-v4) that reuse R1-R5 with different narratives and no fixed id->ending map, so the remaining reached endings (R1, R3, R4, R5) are classed win: surviving to any resolution is the good outcome, while the only failure path is the no_resolution wipe (R2's win flag confirms even the heroic-sacrifice ending counts as a win despite all-killed). Conservative judgement, leaning on the data's win/lose flags.",
+    "_notes": "Owner-reviewed 2026-12-08: Hemlock House (R1 cleared the house / no resolution fled), The Lost Sister (Elizabeth saved), The Twisted Hollow (Bertie rescued), The Longest Night (captives saved; many or all lost fail), Dawn of the Final Day (R1 and R2 win, defeat loses) and The Final Evening (R1 wins; R2, R3 and no resolution carry ArkhamCards' lose flag) are classified. Written in Rock, The Silent Heath, The Thing in the Depths and Dawn of the Second Day stay omitted: their endings are different fates or a story beat, not better or worse. For Fate of the Vale the authoritative db resolutionEffects flags only R2=win and no_resolution=lose; no_resolution is the all-killed wipe / ran-out-of-time loss. The finale spans 4 versions (v1-v4) that reuse R1-R5 with different narratives and no fixed id->ending map, so the remaining reached endings (R1, R3, R4, R5) are classed win: surviving to any resolution is the good outcome, while the only failure path is the no_resolution wipe (R2's win flag confirms even the heroic-sacrifice ending counts as a win despite all-killed). Conservative judgement, leaning on the data's win/lose flags.",
     "fate_of_the_vale": {
       "no_resolution": "loss",
       "R1": "win",
@@ -8,7 +8,13 @@
       "R3": "win",
       "R4": "win",
       "R5": "win"
-    }
+    },
+    "hemlock_house": { "R1": "win", "no_resolution": "loss" },
+    "the_lost_sister": { "R1": "win", "no_resolution": "loss" },
+    "the_twisted_hollow": { "R1": "win", "R2": "loss", "no_resolution": "loss" },
+    "the_longest_night": { "R1": "win", "R2": "loss", "R3": "loss", "no_resolution": "loss" },
+    "dawn_of_the_final_day": { "R1": "win", "R2": "win", "no_resolution": "loss" },
+    "the_final_evening": { "R1": "win", "R2": "loss", "R3": "loss", "no_resolution": "loss" }
   },
   "code": "fhv",
   "_scenarioResolutions_note": "TEMPORARY PATCH — remove once arkham-cards-data sets the missing upstream `hidden` flags (cross-campaign hidden-flag audit). extract trusts ArkhamCards' `hidden` flag, but these leave sub-resolutions non-hidden so they leak into the first-choice list. the_silent_heath: drop R3 (read only from inside R1/R2; its sibling R4 IS already hidden). the_lost_sister: drop R2/R3 (read only from inside R1; sibling R4 hidden). NOTE: the_final_evening is NOT patched — it is a day_of_the_feast scenario whose R3 IS card-reachable (agenda 'Lambs to the Slaughter' → R3; R1 = 'Around the Table', R2 = 'All is Full of Love'), so R1/R2/R3 are all legit first choices.",

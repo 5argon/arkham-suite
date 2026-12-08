@@ -31,6 +31,68 @@
         "R3",
         "R4"
       ],
+      "resolutionNotes": {
+        "no_resolution_resigned": {
+          "always": [
+            "campaign_notes.doctors_fate_unknown",
+            "campaign_notes.randolph_escaped_hospital_alone"
+          ],
+          "possible": [
+            "campaign_notes.doctor_joined_investigation",
+            "campaign_notes.doctor_stayed_with_patients"
+          ]
+        },
+        "no_resolution_defeated": {
+          "always": [
+            "campaign_notes.doctor_is_missing",
+            "campaign_notes.randolph_escaped_hospital_alone"
+          ],
+          "possible": [
+            "campaign_notes.doctor_joined_investigation",
+            "campaign_notes.doctor_stayed_with_patients"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.doctor_is_alive",
+            "campaign_notes.randolph_escaped_hospital_with_investigators"
+          ],
+          "possible": [
+            "campaign_notes.doctor_joined_investigation",
+            "campaign_notes.doctor_stayed_with_patients"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.doctor_is_missing",
+            "campaign_notes.randolph_escaped_hospital_with_investigators"
+          ],
+          "possible": [
+            "campaign_notes.doctor_joined_investigation",
+            "campaign_notes.doctor_stayed_with_patients"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.doctor_is_alive",
+            "campaign_notes.randolph_escaped_hospital_with_investigators"
+          ],
+          "possible": [
+            "campaign_notes.doctor_joined_investigation",
+            "campaign_notes.doctor_stayed_with_patients"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.doctor_is_missing",
+            "campaign_notes.randolph_escaped_hospital_alone"
+          ],
+          "possible": [
+            "campaign_notes.doctor_joined_investigation",
+            "campaign_notes.doctor_stayed_with_patients"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -54,6 +116,26 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution_defeated": {
+          "possible": [
+            "campaign_notes.randolph_did_not_survive_descent",
+            "campaign_notes.randolph_survived_descent"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.possess_silver_key",
+            "campaign_notes.randolph_survived_descent"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "campaign_notes.randolph_did_not_survive_descent",
+            "campaign_notes.randolph_survived_descent"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -74,6 +156,23 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution_defeated": {
+          "possible": [
+            "campaign_notes.found_a_way_out_of_the_underworld"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.found_a_way_out_of_the_underworld"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "campaign_notes.found_a_way_out_of_the_underworld"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -109,6 +208,38 @@
               "insane": true,
               "target": "all"
             }
+          ]
+        }
+      },
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.bridge_was_completed"
+          ],
+          "possible": [
+            "campaign_notes.trapped_in_atlach_nachas_realm",
+            "hidden.spider_queen"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.bridge_was_destroyed"
+          ],
+          "possible": [
+            "campaign_notes.never_escaped",
+            "campaign_notes.returned_to_reality",
+            "campaign_notes.still_in_the_dreamlands",
+            "campaign_notes.trapped_in_atlach_nachas_realm",
+            "hidden.spider_queen"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.bridge_was_completed"
+          ],
+          "possible": [
+            "campaign_notes.trapped_in_atlach_nachas_realm",
+            "hidden.spider_queen"
           ]
         }
       },

@@ -74,5 +74,7 @@
 	"form_deck_file_not_json": "This file isn't JSON.",
 	"form_deck_file_not_deck": "This file isn't a deck in ArkhamDB's JSON format.",
 	"form_date_not_set": "Not set",
-	"form_date_clear": "Clear date"
+	"form_date_clear": "Clear date",
+	"form_stepper_decrease": "Decrease",
+	"form_stepper_increase": "Increase"
 }

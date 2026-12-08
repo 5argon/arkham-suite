@@ -19,6 +19,53 @@
         "R3",
         "R4"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.have_not_seen_the_last_of_the_red_gloved_man"
+          ],
+          "possible": [
+            "hidden.always_true",
+            "hidden.rar_mark_time"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.have_not_seen_the_last_of_the_red_gloved_man"
+          ],
+          "possible": [
+            "hidden.always_true",
+            "hidden.rar_mark_time"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.have_not_seen_the_last_of_the_red_gloved_man"
+          ],
+          "possible": [
+            "hidden.always_true",
+            "hidden.rar_mark_time"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.have_not_seen_the_last_of_the_red_gloved_man"
+          ],
+          "possible": [
+            "hidden.always_true",
+            "hidden.rar_mark_time"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.have_not_seen_the_last_of_the_red_gloved_man"
+          ],
+          "possible": [
+            "hidden.always_true",
+            "hidden.rar_mark_time"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -54,6 +101,47 @@
         "R4",
         "R5"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.have_not_seen_the_last_of_amaranth",
+            "campaign_notes.lovers_are_reunited",
+            "hidden.dead_heat_skipped"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.lovers_are_reunited"
+          ],
+          "possible": [
+            "hidden.dead_heat_skipped"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.have_not_seen_the_last_of_amaranth"
+          ],
+          "possible": [
+            "hidden.dead_heat_skipped"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.amaranth_has_left_the_coterie"
+          ],
+          "possible": [
+            "hidden.dead_heat_skipped"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.have_not_seen_the_last_of_amaranth"
+          ],
+          "possible": [
+            "hidden.dead_heat_skipped"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "loss",
         "R2": "loss",
@@ -106,6 +194,57 @@
         "R2",
         "R3"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.chica_roja_is_on_your_side",
+            "campaign_notes.have_not_seen_the_last_of_la_chica_roja",
+            "campaign_notes.sanguine_watchers_torment_continues",
+            "hidden.bolivar_does_not_trust_you",
+            "hidden.bolivar_trusts_you",
+            "hidden.cast_a_light",
+            "hidden.chica_roja_has_no_targets",
+            "hidden.seeing_red"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.have_not_seen_the_last_of_la_chica_roja"
+          ],
+          "possible": [
+            "hidden.bolivar_does_not_trust_you",
+            "hidden.bolivar_trusts_you",
+            "hidden.cast_a_light",
+            "hidden.chica_roja_has_no_targets",
+            "hidden.seeing_red"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.chica_roja_is_on_your_side",
+            "campaign_notes.have_not_seen_the_last_of_the_sanguine_watcher"
+          ],
+          "possible": [
+            "hidden.bolivar_does_not_trust_you",
+            "hidden.bolivar_trusts_you",
+            "hidden.cast_a_light",
+            "hidden.chica_roja_has_no_targets",
+            "hidden.seeing_red"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.have_not_seen_the_last_of_la_chica_roja"
+          ],
+          "possible": [
+            "hidden.bolivar_does_not_trust_you",
+            "hidden.bolivar_trusts_you",
+            "hidden.cast_a_light",
+            "hidden.chica_roja_has_no_targets",
+            "hidden.seeing_red"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -145,6 +284,34 @@
         "R1",
         "R6"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.cell_is_deceiving_ece",
+            "campaign_notes.cell_is_working_with_ece",
+            "campaign_notes.cell_refused_eces_offer",
+            "hidden.ditd_act_2_setup"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.cell_is_deceiving_ece",
+            "campaign_notes.cell_is_working_with_ece",
+            "campaign_notes.cell_refused_eces_offer",
+            "campaign_notes.ece_does_not_trust_the_cell",
+            "campaign_notes.ece_trusts_the_cell",
+            "hidden.ditd_act_2_setup"
+          ]
+        },
+        "R6": {
+          "possible": [
+            "campaign_notes.cell_is_deceiving_ece",
+            "campaign_notes.cell_is_working_with_ece",
+            "campaign_notes.cell_refused_eces_offer",
+            "hidden.ditd_act_2_setup"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R6": "loss",
@@ -186,6 +353,39 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.cell_did_not_discover_the_truth_in_havana",
+            "campaign_notes.have_not_seen_the_last_of_desi"
+          ],
+          "possible": [
+            "campaign_notes.cell_has_been_ambushed",
+            "campaign_notes.cell_made_a_deal_with_desi"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.desi_is_in_your_debt",
+            "campaign_notes.know_the_passphrase"
+          ],
+          "possible": [
+            "campaign_notes.cell_has_been_ambushed",
+            "campaign_notes.cell_made_a_deal_with_desi"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.cell_did_not_discover_the_truth_in_havana",
+            "campaign_notes.have_not_seen_the_last_of_desi"
+          ],
+          "possible": [
+            "campaign_notes.cell_has_been_ambushed",
+            "campaign_notes.cell_made_a_deal_with_desi",
+            "campaign_notes.erased_from_existence_dm"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "loss",
@@ -208,6 +408,59 @@
         "R3",
         "R4"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.void_chimera_escaped"
+          ],
+          "possible": [
+            "campaign_notes.cell_made_a_deal_with_thorne",
+            "campaign_notes.have_not_seen_the_last_of_thorne",
+            "hidden.investigator_has_sable_glass",
+            "hidden.oti_swap_xp",
+            "hidden.raw_deal"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.cell_made_a_deal_with_thorne",
+            "hidden.oti_swap_xp",
+            "hidden.raw_deal"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.have_not_seen_the_last_of_thorne"
+          ],
+          "possible": [
+            "campaign_notes.cell_made_a_deal_with_thorne",
+            "hidden.oti_swap_xp",
+            "hidden.raw_deal"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.thorne_disappeared"
+          ],
+          "possible": [
+            "campaign_notes.cell_made_a_deal_with_thorne",
+            "hidden.investigator_has_sable_glass",
+            "hidden.oti_swap_xp",
+            "hidden.raw_deal"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.nothing_of_note_in_anchorage"
+          ],
+          "possible": [
+            "campaign_notes.cell_made_a_deal_with_thorne",
+            "campaign_notes.erased_from_existence_oti",
+            "hidden.oti_swap_xp",
+            "hidden.raw_deal"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -255,6 +508,67 @@
         "R5",
         "R6"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.cell_failed_to_fend_off_the_beast",
+            "campaign_notes.cell_is_assisting_agent_sirry",
+            "campaign_notes.cell_made_a_deal_with_the_claret_knight",
+            "campaign_notes.dogs_are_at_war",
+            "campaign_notes.have_not_seen_the_last_of_the_beast",
+            "campaign_notes.have_not_seen_the_last_of_the_claret_knight"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.cell_aided_the_knight",
+            "campaign_notes.have_not_seen_the_last_of_the_beast"
+          ],
+          "possible": [
+            "campaign_notes.cell_is_assisting_agent_sirry",
+            "campaign_notes.cell_made_a_deal_with_the_claret_knight"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.have_not_seen_the_last_of_the_claret_knight"
+          ],
+          "possible": [
+            "campaign_notes.cell_is_assisting_agent_sirry",
+            "campaign_notes.cell_made_a_deal_with_the_claret_knight"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.cell_failed_to_fend_off_the_beast",
+            "campaign_notes.have_not_seen_the_last_of_the_beast"
+          ],
+          "possible": [
+            "campaign_notes.cell_is_assisting_agent_sirry",
+            "campaign_notes.cell_made_a_deal_with_the_claret_knight"
+          ]
+        },
+        "R5": {
+          "always": [
+            "campaign_notes.cell_aided_the_knight",
+            "campaign_notes.have_not_seen_the_last_of_the_beast"
+          ],
+          "possible": [
+            "campaign_notes.cell_is_assisting_agent_sirry",
+            "campaign_notes.cell_made_a_deal_with_the_claret_knight"
+          ]
+        },
+        "R6": {
+          "always": [
+            "campaign_notes.have_not_seen_the_last_of_the_beast",
+            "campaign_notes.have_not_seen_the_last_of_the_claret_knight"
+          ],
+          "possible": [
+            "campaign_notes.cell_is_assisting_agent_sirry",
+            "campaign_notes.cell_made_a_deal_with_the_claret_knight"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -283,6 +597,48 @@
         "R2",
         "R3"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.have_not_seen_the_last_of_tzu_san_niang"
+          ],
+          "possible": [
+            "campaign_notes.agent_flint_is_dead",
+            "campaign_notes.flint_rejoined_the_cell",
+            "hidden.the_bomoh"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.tzu_san_niang_is_under_your_sway"
+          ],
+          "possible": [
+            "campaign_notes.agent_flint_is_dead",
+            "campaign_notes.flint_rejoined_the_cell",
+            "hidden.the_bomoh"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.have_not_seen_the_last_of_tzu_san_niang"
+          ],
+          "possible": [
+            "campaign_notes.agent_flint_is_dead",
+            "campaign_notes.flint_rejoined_the_cell",
+            "hidden.the_bomoh"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.tzu_san_niang_has_you_under_her_sway"
+          ],
+          "possible": [
+            "campaign_notes.agent_flint_is_dead",
+            "campaign_notes.flint_rejoined_the_cell",
+            "hidden.the_bomoh"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -330,6 +686,57 @@
         "R3",
         "R4"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.agent_quinn_has_your_back",
+            "campaign_notes.cell_blew_the_whistle",
+            "campaign_notes.cell_threw_away_the_whistle"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.aliki_is_on_your_side",
+            "campaign_notes.cell_knows_the_true_nature_of_the_coterie"
+          ],
+          "possible": [
+            "campaign_notes.agent_quinn_has_your_back",
+            "campaign_notes.cell_blew_the_whistle",
+            "campaign_notes.cell_threw_away_the_whistle"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.cell_knows_the_true_nature_of_the_coterie",
+            "campaign_notes.have_not_seen_the_last_of_aliki_zoni_uperetria"
+          ],
+          "possible": [
+            "campaign_notes.agent_quinn_has_your_back",
+            "campaign_notes.cell_blew_the_whistle",
+            "campaign_notes.cell_threw_away_the_whistle"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.aliki_is_on_your_side"
+          ],
+          "possible": [
+            "campaign_notes.agent_quinn_has_your_back",
+            "campaign_notes.cell_blew_the_whistle",
+            "campaign_notes.cell_threw_away_the_whistle"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.have_not_seen_the_last_of_aliki_zoni_uperetria"
+          ],
+          "possible": [
+            "campaign_notes.agent_quinn_has_your_back",
+            "campaign_notes.cell_blew_the_whistle",
+            "campaign_notes.cell_threw_away_the_whistle"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -347,6 +754,67 @@
         "no_resolution",
         "R1"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.cell_escaped_the_red_coterie",
+            "campaign_notes.cell_joined_the_red_coterie",
+            "campaign_notes.cell_overthrew_the_red_coterie",
+            "campaign_notes.red_coterie_spared_the_cell",
+            "campaign_notes.red_coterie_was_destroyed_from_within",
+            "hidden.aliki_eerily_silent",
+            "hidden.aliki_nay",
+            "hidden.aliki_yay",
+            "hidden.amaranth_yay",
+            "hidden.beast_yay",
+            "hidden.chica_nay",
+            "hidden.desi_eerily_silent",
+            "hidden.desi_nay",
+            "hidden.desi_yay",
+            "hidden.ece_nay",
+            "hidden.join_coterie",
+            "hidden.knight_nay",
+            "hidden.knight_yay",
+            "hidden.niang_yay",
+            "hidden.overthrow_coterie",
+            "hidden.sanguine_yay",
+            "hidden.thorne_eerily_silent",
+            "hidden.thorne_nay",
+            "hidden.thorne_yay"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.outsiders_were_stopped"
+          ],
+          "possible": [
+            "campaign_notes.cell_escaped_the_red_coterie",
+            "campaign_notes.cell_joined_the_red_coterie",
+            "campaign_notes.cell_overthrew_the_red_coterie",
+            "campaign_notes.red_coterie_spared_the_cell",
+            "campaign_notes.red_coterie_was_destroyed_from_within",
+            "hidden.aliki_eerily_silent",
+            "hidden.aliki_nay",
+            "hidden.aliki_yay",
+            "hidden.amaranth_yay",
+            "hidden.beast_yay",
+            "hidden.chica_nay",
+            "hidden.desi_eerily_silent",
+            "hidden.desi_nay",
+            "hidden.desi_yay",
+            "hidden.ece_nay",
+            "hidden.join_coterie",
+            "hidden.knight_nay",
+            "hidden.knight_yay",
+            "hidden.niang_yay",
+            "hidden.overthrow_coterie",
+            "hidden.sanguine_yay",
+            "hidden.thorne_eerily_silent",
+            "hidden.thorne_nay",
+            "hidden.thorne_yay"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "no_resolution": "loss"

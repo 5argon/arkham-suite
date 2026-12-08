@@ -28,6 +28,30 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.strayed_from_the_path",
+            "hidden.drifter_dream"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.cats_collected_their_tribute"
+          ],
+          "possible": [
+            "hidden.drifter_dream"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.parleyed_with_zoogs"
+          ],
+          "possible": [
+            "hidden.drifter_dream"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -48,6 +72,56 @@
         "no_resolution_defeated",
         "R1"
       ],
+      "resolutionNotes": {
+        "no_resolution_resigned": {
+          "always": [
+            "campaign_notes.randolph_eluded_capture",
+            "campaign_notes.virgil_was_captured",
+            "hidden.someone_escaped"
+          ],
+          "possible": [
+            "campaign_notes.broken_the_law_of_ulthar",
+            "campaign_notes.captured",
+            "campaign_notes.forced_way_into_temple",
+            "hidden.forbidden_lands",
+            "hidden.minar",
+            "hidden.oriab",
+            "hidden.timeless_realm"
+          ]
+        },
+        "no_resolution_defeated": {
+          "always": [
+            "campaign_notes.randolph_was_captured",
+            "campaign_notes.virgil_was_captured",
+            "hidden.everyone_captured"
+          ],
+          "possible": [
+            "campaign_notes.broken_the_law_of_ulthar",
+            "campaign_notes.captured",
+            "campaign_notes.forced_way_into_temple",
+            "hidden.forbidden_lands",
+            "hidden.minar",
+            "hidden.oriab",
+            "hidden.timeless_realm"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.randolph_eluded_capture",
+            "campaign_notes.virgil_was_captured",
+            "hidden.someone_escaped"
+          ],
+          "possible": [
+            "campaign_notes.broken_the_law_of_ulthar",
+            "campaign_notes.captured",
+            "campaign_notes.forced_way_into_temple",
+            "hidden.forbidden_lands",
+            "hidden.minar",
+            "hidden.oriab",
+            "hidden.timeless_realm"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard"
@@ -87,6 +161,20 @@
         "no_resolution_defeated",
         "R1"
       ],
+      "resolutionNotes": {
+        "no_resolution_defeated": {
+          "always": [
+            "campaign_notes.carried_to_the_cold_wastes",
+            "campaign_notes.randolph_did_not_survive_the_voyage"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.randolph_survived_the_voyage",
+            "campaign_notes.travelled_to_the_cold_wastes"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "no_resolution_defeated": "loss"
@@ -106,6 +194,38 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution_defeated": {
+          "always": [
+            "campaign_notes.nyarlathoteps_invasion_has_begun"
+          ],
+          "possible": [
+            "hidden.grand_design"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.dreamers_escaped_nyarlathoteps_grasp"
+          ],
+          "possible": [
+            "campaign_notes.dreamers_awoke",
+            "campaign_notes.dreamers_stayed_in_dreamlands_forever",
+            "campaign_notes.dreamers_traveled_beneath_the_monastery",
+            "hidden.grand_design"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.dreamers_banished_nyarlathotep"
+          ],
+          "possible": [
+            "campaign_notes.dreamers_awoke",
+            "campaign_notes.dreamers_stayed_in_dreamlands_forever",
+            "campaign_notes.dreamers_traveled_beneath_the_monastery",
+            "hidden.grand_design"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",

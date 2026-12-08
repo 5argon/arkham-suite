@@ -192,6 +192,15 @@ export interface ScenarioMeta {
    */
   resolutionEffects?: Record<string, ResolutionEffect>;
   /**
+   * Per first-choice resolution, the campaign log notes (`"section.id"`) it writes, so a recorded
+   * log can tell which resolution a play reached ({@link resolutionsFromLog}). `always`: written on
+   * every path of the resolution. `possible`: written only behind an in-resolution choice, a branch
+   * on campaign state or a card pick that may record nothing, or before the scenario's resolutions.
+   * Only notes no other scenario of the campaign writes. Derived by `extract.mjs` from the
+   * ArkhamCards resolution→step graph (no curation); absent when no resolution writes any.
+   */
+  resolutionNotes?: Record<string, ResolutionNotes>;
+  /**
    * Per-resolution scenario outcome — whether reaching this resolution counts as a SUCCEED
    * (`win`), FAILED (`loss`), or neither (`neutral`) for this scenario. Keyed by resolution
    * id (a subset of {@link resolutions}; resolutions with no entry are unknown and count
@@ -238,6 +247,14 @@ export interface StandaloneSetup {
    * should have a bag; absent difficulties fall back to manual entry.
    */
   chaosBag: Record<string, Record<string, number>>;
+}
+
+/** The campaign log notes one resolution writes; see {@link ScenarioMeta.resolutionNotes}. */
+export interface ResolutionNotes {
+  /** Written on every path of the resolution. */
+  always?: string[];
+  /** Written on some paths only, or before the scenario's resolutions. */
+  possible?: string[];
 }
 
 /**

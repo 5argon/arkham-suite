@@ -46,5 +46,7 @@
 	"form_group_label_4_plus_icons": "4+ ไอคอน",
 	"form_read_investigator_card": "อ่านการ์ดของ {investigator}",
 	"form_tag_filter_active": "กรองอยู่ :",
-	"form_tag_remove": "ลบ {tag}"
+	"form_tag_remove": "ลบ {tag}",
+	"form_stepper_decrease": "ลด",
+	"form_stepper_increase": "เพิ่ม"
 }

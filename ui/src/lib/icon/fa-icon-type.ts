@@ -141,6 +141,10 @@ export enum FaIconType {
 	Search,
 	/** Marked as a favourite or frequent choice. */
 	Star,
+	/** Crossing a written line out. */
+	Strikethrough,
+	/** A tick in a box. */
+	Check,
 
 	// Card tags
 	Tag,
