@@ -1,6 +1,8 @@
 <!-- @component Campaign plays by year from their finish (or start) dates, newest first, each with its investigators, difficulty and the face of the ending it counts under (hovering names it); only in that order when dates are stripped. Each play shows its day, or its month when the profile keeps only months, and nothing beside its year heading when it keeps only years. A play without a title is named by its campaign alone. -->
 <script lang="ts">
 	import { getCampaignLog } from '@5argon/arkham-campaign-data';
+	import { CardSquare } from '@5argon/arkham-life-ui';
+	import { cardByCode } from '$lib/card-data';
 	import * as m from '$lib/paraglide/messages.js';
 	import { endingText, syntheticEndingText } from '$lib/campaign/outcomes/clear-status';
 	import type { Difficulty } from '$lib/campaign/profile/profile-settings';
@@ -13,7 +15,6 @@
 		DifficultyCoin,
 		HoverTip,
 		HoverTipState,
-		InvestigatorPortrait,
 		OutcomeFace,
 		SectionLabel,
 		WidgetEmpty
@@ -108,9 +109,10 @@
 								{/if}
 								<div class="ml-auto flex shrink-0 items-center gap-2 @md:order-4">
 									{#if e.investigators.length}
-										<div class="flex gap-0.5">
+										<div class="flex gap-1">
 											{#each e.investigators as code (code)}
-												<InvestigatorPortrait {code} size="h-6 w-6" />
+												{@const card = cardByCode(code)}
+												{#if card}<CardSquare {card} small />{/if}
 											{/each}
 										</div>
 									{/if}

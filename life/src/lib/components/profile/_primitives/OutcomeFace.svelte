@@ -1,4 +1,4 @@
-<!-- @component An ending-kind icon (better win / win / special / loss) with its name on hover; null shows a dash. -->
+<!-- @component An ending-kind icon (better win / win / special / loss) with its name on hover; null shows a dash as wide as a face. -->
 <script lang="ts">
 	import { FaIcon, FaIconType } from '@5argon/arkham-life-ui';
 	import type { EndingKind } from '$lib/campaign/outcomes/clear-status';
@@ -42,7 +42,10 @@
 				: 'text-primary-300 dark:text-primary-700'}"
 		/>
 	{:else}
-		<span class="{size} text-primary-300 dark:text-primary-600 leading-none">—</span>
+		<!-- As wide as a face, so faces and dashes line up in a column. -->
+		<span class="{size} text-primary-300 dark:text-primary-600 w-[1.25em] text-center leading-none"
+			>—</span
+		>
 	{/if}
 </span>
 
