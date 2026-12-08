@@ -1,5 +1,5 @@
 ---
-title: 'Decks from arkham.build'
+title: 'Importing Decks from arkham.build'
 order: 2
 ---
 

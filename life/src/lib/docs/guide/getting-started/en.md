@@ -7,19 +7,19 @@ Welcome! I'll cover the workings of this application in detail later in [Concept
 
 ![Photoshop saves a canvas as .psd and exports a .png. arkham.life saves its in-browser database as .ahlifedb and compiles an .ahlifepro](./diagrams/photoshop-analogy.svg)
 
-- arkham.life is like Photoshop, but there's no need to install it and it's ready to use in your browser. This is a tool and **not a service**. It has no username sign-in and no hosting of your data.
+arkham.life is like Photoshop, but there's no need to install it and it's ready to use in your browser. This is a tool and **not a service**. It has no username sign-in and no hosting of your data.
 
   ![arkham.life runs in the browser on your device, with nothing to install](./diagrams/tool-not-service.svg)
 
-- You can "new" a file, which is called a "database" here, and mess around like you could on the white canvas and layers in Photoshop, even before creating any file on your device. All of this lives in one browser. If you suddenly switch browsers and visit this site again, you won't see what you did anymore.
+You can "new" a file, which is called a "database" here, and mess around like you could on the white canvas and layers in Photoshop, even before creating any file on your device. All of this lives in one browser. If you suddenly switch browsers and visit this site again, you won't see what you did anymore.
 
   ![The database lives in the browser you made it in, here Chrome, and Firefox on the same device has nothing](./diagrams/one-browser.svg)
 
-- Unlike Photoshop, if you close the browser and open it later, your work is somehow still there and it won't ask whether you want to save before you quit. But this is only a safety measure. Like in Photoshop, you are supposed to save your work to your machine before closing. Here, the saved file is called `.ahlifedb` and is analogous to a `.psd` that you can open again to edit and add more to at any time.
+Unlike Photoshop, if you close the browser and open it later, your work is somehow still there and it won't ask whether you want to save before you quit. But this is only a safety measure. Like in Photoshop, you are supposed to save your work to your machine before closing. Here, the saved file is called `.ahlifedb` and is analogous to a `.psd` that you can open again to edit and add more to at any time.
 
   ![Save writes the in-browser database to an .ahlifedb file on your device, and Open reads it back](./diagrams/save-and-open.svg)
 
-- When you are finished with your work in Photoshop, you render or export it into a `.png` and share the image for viewing. Here, we record campaigns and decks into the database (`.ahlifedb`) and hope to create a good-looking profile page with computed numbers and fun stats. I call this "compiling" the profile, and what you get is an `.ahlifepro` file. Inside this file, the individual campaigns and decks that made up the profile might no longer be there. Instead it is filled with interesting numbers computed from them. Unlike a `.png`, you can't just double-click it to view the compiled profile. It needs this arkham.life site to view it as well. (An offline viewer might be developed later.)
+When you are finished with your work in Photoshop, you render or export it into a `.png` and share the image for viewing. Here, we record campaigns and decks into the database (`.ahlifedb`) and hope to create a good-looking profile page with computed numbers and fun stats. I call this "compiling" the profile, and what you get is an `.ahlifepro` file. Inside this file, the individual campaigns and decks that made up the profile might no longer be there. Instead it is filled with interesting numbers computed from them. Unlike a `.png`, you can't just double-click it to view the compiled profile. It needs this arkham.life site to view it as well. (An offline viewer might be developed later.)
 
   ![Compile turns the database into an .ahlifepro file, Share sends it, and Open shows the profile page on arkham.life](./diagrams/compile-and-share.svg)
 

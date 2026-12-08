@@ -1,5 +1,5 @@
 ---
-title: 'Database, Players & Play Groups'
+title: 'Setup'
 order: 1
 ---
 
