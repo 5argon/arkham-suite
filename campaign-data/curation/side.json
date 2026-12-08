@@ -1,5 +1,9 @@
 {
   "code": "side",
+  "scenarios": {
+    "in_the_labyrinths_of_lunacy": "the_labyrinths_of_lunacy",
+    "ttn": "traces_to_nowhere"
+  },
   "scenarioNames": {
     "fortune_and_folly_part_1": "Fortune and Folly"
   },
@@ -89,7 +93,7 @@
         "_note": "ArkhamCards Part II, asked only with 5 or more completed tasks (2 more if the stakeout was skipped). Yes earns Isamara Ordoñez (88044); 6 or more earns the Deck of Possibilities (88043) without a question."
       }
     ],
-    "ttn": [
+    "traces_to_nowhere": [
       {
         "id": "ask_control_aziza",
         "label": "Was the Aziza Steer story asset was under an investigator’s control when the scenario ended?",
@@ -729,7 +733,7 @@
         "_note": "No resolution (reads the hidden Resolution 2), ArkhamCards choose_punishment, choice 'card': the investigators whose signature weakness became advanced. 'siganture' is ArkhamCards' spelling."
       }
     ],
-    "in_the_labyrinths_of_lunacy": [
+    "the_labyrinths_of_lunacy": [
       {
         "id": "ask_epic_multiplayer",
         "label": "Select how you would like to play this scenario:",
@@ -893,7 +897,7 @@
       "R4": "win",
       "no_resolution": "loss"
     },
-    "ttn": {
+    "traces_to_nowhere": {
       "R1": "win",
       "R2": "win",
       "R3": "win",
@@ -911,7 +915,7 @@
     "laid_to_rest": {"R1": "win", "R2": "loss", "no_resolution_defeated": "loss"},
     "relics_of_the_past": {"R1": "win", "no_resolution_defeated": "loss"},
     "enthralling_encore": {"R1": "win", "no_resolution_defeated": "loss"},
-    "in_the_labyrinths_of_lunacy": {"no_resolution": "loss", "R1": "loss", "R2": "win", "R3": "win", "R4": "win"},
+    "the_labyrinths_of_lunacy": {"no_resolution": "loss", "R1": "loss", "R2": "win", "R3": "win", "R4": "win"},
     "war_of_the_outer_gods": {"no_resolution": "loss", "R1": "win", "R2": "win", "R3": "win", "R4": "win", "R5": "loss", "R6": "loss", "R7": "loss"},
     "meddling_of_meowlathotep": {"no_resolution": "loss", "R1": "win", "R2": "loss"},
     "machinations_through_time": {"no_resolution": "loss", "R1": "win", "R2": "loss", "R3": "loss", "R4": "loss"}

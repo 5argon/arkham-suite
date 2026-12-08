@@ -985,6 +985,16 @@ export const standaloneEncounterSetsMap: Record<StandaloneScenario, EncounterSet
   [StandaloneScenario.TheMidwinterGala]: productEncounterSetsMap[Product.TheMidwinterGala] || [],
   [StandaloneScenario.FilmFatale]: productEncounterSetsMap[Product.FilmFatale] || [],
   [StandaloneScenario.TracesToNowhere]: productEncounterSetsMap[Product.TracesToNowhere] || [],
+  [StandaloneScenario.ReadOrDie]: [EncounterSet.ReadOrDie],
+  [StandaloneScenario.AllOrNothing]: [EncounterSet.AllOrNothing],
+  [StandaloneScenario.BadBlood]: [EncounterSet.BadBlood],
+  [StandaloneScenario.ByTheBook]: [EncounterSet.ByTheBook],
+  [StandaloneScenario.RedTideRising]: [EncounterSet.RedTideRising],
+  [StandaloneScenario.LaidToRest]: [EncounterSet.LaidToRest],
+  [StandaloneScenario.RelicsOfThePast]: [EncounterSet.RelicsOfThePast],
+  [StandaloneScenario.EnthrallingEncore]: [EncounterSet.EnthrallingEncore],
+  // A print-and-play remix of Smoke and Mirrors with no set of its own.
+  [StandaloneScenario.WhereTheresSmokeTheresFire]: [],
 };
 
 /**
@@ -1006,6 +1016,16 @@ export const standaloneScenarioRepresentativeSet: Record<StandaloneScenario, Enc
   [StandaloneScenario.TheMidwinterGala]: EncounterSet.TheMidwinterGala,
   [StandaloneScenario.FilmFatale]: EncounterSet.FilmFatale,
   [StandaloneScenario.TracesToNowhere]: EncounterSet.TracesToNowhere,
+  [StandaloneScenario.ReadOrDie]: EncounterSet.ReadOrDie,
+  [StandaloneScenario.AllOrNothing]: EncounterSet.AllOrNothing,
+  [StandaloneScenario.BadBlood]: EncounterSet.BadBlood,
+  [StandaloneScenario.ByTheBook]: EncounterSet.ByTheBook,
+  [StandaloneScenario.RedTideRising]: EncounterSet.RedTideRising,
+  [StandaloneScenario.LaidToRest]: EncounterSet.LaidToRest,
+  [StandaloneScenario.RelicsOfThePast]: EncounterSet.RelicsOfThePast,
+  [StandaloneScenario.EnthrallingEncore]: EncounterSet.EnthrallingEncore,
+  // Its icon is the scenario it remixes.
+  [StandaloneScenario.WhereTheresSmokeTheresFire]: EncounterSet.SmokeAndMirrors,
 };
 
 /**

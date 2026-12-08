@@ -22,7 +22,7 @@
     "laid_to_rest": "Laid to Rest",
     "relics_of_the_past": "Relics of the Past",
     "enthralling_encore": "Enthralling Encore",
-    "in_the_labyrinths_of_lunacy": "The Labyrinths of Lunacy",
+    "the_labyrinths_of_lunacy": "The Labyrinths of Lunacy",
     "war_of_the_outer_gods": "War of the Outer Gods",
     "meddling_of_meowlathotep": "The Meddling of Meowlathotep",
     "machinations_through_time": "Machinations Through Time",
@@ -43,7 +43,7 @@
     "when_the_world_screamed": "When the World Screamed",
     "film_fatale": "Film Fatale",
     "the_turning_gear": "The Turning Gear",
-    "ttn": "Traces to Nowhere",
+    "traces_to_nowhere": "Traces to Nowhere",
     "where_theres_smoke_theres_fire": "Where There's Smoke, There's Fire"
   },
   "items": {
@@ -392,7 +392,7 @@
         "no": "No"
       }
     },
-    "ttn.ask_control_aziza": {
+    "traces_to_nowhere.ask_control_aziza": {
       "label": "Was the Aziza Steer story asset was under an investigator’s control when the scenario ended?",
       "options": {
         "yes": "Yes",
@@ -624,14 +624,14 @@
     "enthralling_encore.choose_punishment_card": {
       "label": "Upgrade siganture weakness"
     },
-    "in_the_labyrinths_of_lunacy.ask_epic_multiplayer": {
+    "the_labyrinths_of_lunacy.ask_epic_multiplayer": {
       "label": "Select how you would like to play this scenario:",
       "options": {
         "epic_multiplayer": "Epic Multiplayer",
         "single_group": "Single Group"
       }
     },
-    "in_the_labyrinths_of_lunacy.ask_group": {
+    "the_labyrinths_of_lunacy.ask_group": {
       "label": "Which group's setup instruction do you want to read:",
       "options": {
         "group_a": "Group A",
