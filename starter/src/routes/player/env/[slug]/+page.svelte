@@ -54,13 +54,13 @@
 </script>
 
 <OpenGraph
-	description={m.explore_env_point_description()}
+	description={m.player_env_point_description()}
 	image="image/resource/player.webp"
 	{title}
 	url={environmentPointPath(point.id)}
 />
 
-<PageLead description={m.explore_env_point_description()} {title} />
+<PageLead description={m.player_env_point_description()} {title} />
 
 <ProductTiles
 	products={point.products}

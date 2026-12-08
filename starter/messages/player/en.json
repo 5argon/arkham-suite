@@ -1,0 +1,10 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"player_view_all_cards": "View All Cards in This Environment",
+	"player_view_by_environment": "View by Environment",
+	"player_env_title": "Player Cards by Environment",
+	"player_env_description": "View every player card usable together in each environment. Evergreen Products stay in print and never rotate out, while each newer Current Environment changes with the rotating products released.",
+	"player_env_point_description": "Every player card usable in this environment, all pooled together.",
+	"player_env_since": "Since {date}",
+	"player_reward_description": "Every Reward card from every product, in the order they came out."
+}

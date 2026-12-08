@@ -7,8 +7,6 @@
 	"card_type_skill": "ทักษะ",
 	"card_type_event": "เหตุการณ์",
 	"card_type_asset": "สินทรัพย์",
-	"card_slot": "ช่อง {slot}",
-	"card_no_slot": "ไม่มีช่อง",
 	"card_deck_experience": "ประสบการณ์สำรับ",
 	"card_xp_available": "ที่มี",
 	"card_xp_spent": "ใช้ไป",

@@ -18,7 +18,7 @@
 />
 
 <MarginFull>
-	<PageLead title={m.common_errata_title()} />
+	<PageLead title={m.errata_title()} />
 </MarginFull>
 
 <MarginText>

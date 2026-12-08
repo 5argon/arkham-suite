@@ -30,22 +30,22 @@
 </script>
 
 <OpenGraph
-	description={m.explore_env_description()}
+	description={m.player_env_description()}
 	image="image/resource/player.webp"
-	title={m.explore_env_title()}
+	title={m.player_env_title()}
 	url="/player/env"
 />
 
-<PageLead description={m.explore_env_description()} title={m.explore_env_title()} />
+<PageLead description={m.player_env_description()} title={m.player_env_title()} />
 
 {#each listed as point (point.id)}
 	{@const path = environmentPointPath(point.id)}
 	<SectionSeparator title={environmentPointTitle(point)} />
 	<div class="mb-2 flex flex-wrap items-center justify-center gap-3">
-		<Button label={m.explore_view_all_cards()} onClick={path} />
+		<Button label={m.player_view_all_cards()} onClick={path} />
 		{#if !isEvergreen(point.id)}
 			<span class="text-primary-700 dark:text-primary-300 text-sm">
-				{m.explore_env_since({ date: formatDate(point.date) })}
+				{m.player_env_since({ date: formatDate(point.date) })}
 			</span>
 		{/if}
 	</div>

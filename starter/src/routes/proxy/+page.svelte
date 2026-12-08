@@ -19,7 +19,7 @@
 />
 
 <MarginFull>
-	<PageLead title={m.common_proxy_title()} />
+	<PageLead title={m.proxy_title()} />
 </MarginFull>
 
 <MarginText>

@@ -231,7 +231,7 @@
 
 <OpenGraph
 	description={product === undefined
-		? m.explore_reward_description()
+		? m.player_reward_description()
 		: `Explore player cards from ${title}.`}
 	{image}
 	{title}
@@ -239,7 +239,7 @@
 />
 
 <PageLead
-	description={product === undefined ? m.explore_reward_description() : undefined}
+	description={product === undefined ? m.player_reward_description() : undefined}
 	{image}
 	{title}
 />

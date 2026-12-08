@@ -1,5 +1,3 @@
 {
-	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"deck_title": "Deck Viewer",
-	"deck_page_title": "arkham-starter.com | Deck Viewer"
+	"$schema": "https://inlang.com/schema/inlang-message-format"
 }
