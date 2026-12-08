@@ -180,9 +180,6 @@ export interface ProfileSettings {
 	/** Challenge scenarios (Chapter 1's and Chapter 2's) count among the standalones, whichever
 	 *  products are tracked. */
 	trackChallenges: boolean;
-	/** With them, a campaign's own scenarios played in Standalone Mode count too, not only the
-	 *  Scenario Packs'. Few play that way, so it starts off. */
-	trackCampaignStandalones: boolean;
 	/** Hide unearned achievements that need an untracked difficulty. */
 	hideUntrackedDifficultyAchievements: boolean;
 	/** Show the trauma, death and insanity recorded on campaign decks, on the Investigators pages. */
@@ -203,7 +200,7 @@ export interface ProfileSettings {
 	pageLayouts: Record<SharedPaneId, ProfileRow[]>;
 	/** Campaign detail layouts by campaign slug; a missing slug uses its default layout. */
 	campaignLayouts: Record<string, ProfileRow[]>;
-	/** Standalone detail layouts by page key (`side.ttn`); a missing key uses its default layout. */
+	/** Standalone detail layouts by page key (`side.the_eternal_slumber`); a missing key uses its default layout. */
 	standaloneLayouts: Record<string, ProfileRow[]>;
 	/** Hide everything that needs data beyond the campaign log. */
 	logOnly: boolean;
@@ -470,7 +467,6 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	showStandalones: true,
 	separateStandaloneMode: false,
 	trackChallenges: true,
-	trackCampaignStandalones: false,
 	hideUntrackedDifficultyAchievements: true,
 	showTrauma: true,
 	showLogSheets: true,
@@ -617,7 +613,6 @@ export function resolveProfileSettings(
 		showStandalones: p.showStandalones !== false,
 		separateStandaloneMode: p.separateStandaloneMode === true,
 		trackChallenges: p.trackChallenges !== false,
-		trackCampaignStandalones: p.trackCampaignStandalones === true,
 		hideUntrackedDifficultyAchievements: p.hideUntrackedDifficultyAchievements !== false,
 		showTrauma: p.showTrauma !== false,
 		showLogSheets: p.showLogSheets !== false,

@@ -30,17 +30,9 @@ describe('profileCrumbs', () => {
 		expect(profileCrumbs(`${base}/investigators/other`, base, payload)[1].label).toBe('Other');
 	});
 
-	it('names a standalone page after its scenario, from a pack or a campaign', () => {
-		const pack = profileCrumbs(
-			`${base}/standalones/pack/the_blob_that_ate_everything`,
-			base,
-			payload
-		);
-		expect(pack.map((c) => c.label)[1]).toBe('The Blob That Ate Everything');
-		expect(hrefs('/standalones/campaign/tsk/some_scenario')).toEqual([
-			`${base}/standalones`,
-			`${base}/standalones/campaign/tsk/some_scenario`
-		]);
+	it('names a standalone page after its scenario', () => {
+		const crumbs = profileCrumbs(`${base}/standalones/the-blob-that-ate-everything`, base, payload);
+		expect(crumbs.map((c) => c.label)[1]).toBe('The Blob That Ate Everything');
 		expect(hrefs('/standalones')).toEqual([`${base}/standalones`]);
 	});
 });

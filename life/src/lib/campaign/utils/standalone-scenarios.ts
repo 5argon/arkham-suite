@@ -16,15 +16,6 @@ import { getCampaignLog, playableScenarios } from '@5argon/arkham-campaign-data'
 const KOHAKU_SCENARIOS = new Set<string>(Object.values(Scenario));
 const STANDALONE_SCENARIOS = new Set<string>(Object.values(StandaloneScenario));
 const ENCOUNTER_SETS = new Set<string>(Object.values(EncounterSet));
-/** Challenge scenarios without a set of their own: the scenario they remix. */
-const CHALLENGE_SETS: Record<string, EncounterSet> = {
-	where_theres_smoke_theres_fire: EncounterSet.SmokeAndMirrors
-};
-/** campaign-data side-story ids that kohaku names differently. */
-const KOHAKU_STANDALONE_ALIAS: Record<string, StandaloneScenario> = {
-	ttn: StandaloneScenario.TracesToNowhere
-};
-
 /** The encounter set whose icon stands for a campaign scenario; null for any other id. */
 export function campaignScenarioSet(id: string): EncounterSet | null {
 	if (!KOHAKU_SCENARIOS.has(id)) return null;
@@ -38,12 +29,9 @@ export function campaignScenarioSet(id: string): EncounterSet | null {
 /** The encounter set whose icon stands for a campaign or standalone scenario. */
 export function scenarioRepresentativeSet(id: string): EncounterSet | null {
 	if (KOHAKU_SCENARIOS.has(id)) return campaignScenarioSet(id);
-	const standalone = KOHAKU_STANDALONE_ALIAS[id] ?? id;
-	if (STANDALONE_SCENARIOS.has(standalone)) {
-		return standaloneScenarioRepresentativeSet[standalone as StandaloneScenario] ?? null;
-	}
-	// A challenge scenario is one encounter set of the same id, or remixes one.
-	if (CHALLENGE_SETS[id]) return CHALLENGE_SETS[id];
+	if (STANDALONE_SCENARIOS.has(id))
+		return standaloneScenarioRepresentativeSet[id as StandaloneScenario] ?? null;
+	// A side story kohaku doesn't list (a joke release) may still be an encounter set of the same id.
 	return ENCOUNTER_SETS.has(id) ? (id as EncounterSet) : null;
 }
 

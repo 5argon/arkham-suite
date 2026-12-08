@@ -22,12 +22,11 @@
 	const ctx = getProfileContext();
 
 	const isChallenge = (s: StandaloneArchiveStat): boolean =>
-		standaloneGroup(s.catalogueCode, s.scenario).startsWith('challenge');
+		standaloneGroup(s.scenario).startsWith('challenge');
 
-	// /standalones/pack/[scenario] or /standalones/campaign/[campaign]/[scenario]
-	const params = $derived(page.params as { scenario?: string; campaign?: string });
-	const catalogue = $derived(params.campaign ?? 'side');
-	const scenario = $derived(scenarioFromSlug(params.scenario ?? ''));
+	// /standalones/[scenario]
+	const catalogue = 'side';
+	const scenario = $derived(scenarioFromSlug((page.params as { scenario?: string }).scenario ?? ''));
 	/** A scenario not played yet has its page too, with nothing played. */
 	const stat = $derived<StandaloneArchiveStat | null>(
 		(ctx.payload?.standalones ?? []).find(
@@ -59,11 +58,7 @@
 				<div>
 					<h1 class="text-xl font-bold text-black dark:text-white">{stat.name}</h1>
 					<p class="text-primary-500 dark:text-primary-400 text-sm">
-						{stat.source !== 'pack'
-							? m.standalones_source_campaign()
-							: isChallenge(stat)
-								? m.standalones_source_challenge()
-								: m.standalones_source_pack()}
+						{isChallenge(stat) ? m.standalones_source_challenge() : m.standalones_source_pack()}
 					</p>
 				</div>
 			</div>

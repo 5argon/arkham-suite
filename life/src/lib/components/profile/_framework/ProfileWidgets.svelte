@@ -33,7 +33,7 @@
 		payload: ProfilePayload;
 		/** Set on a campaign detail page. */
 		campaign?: { slug: string; family: string } | null;
-		/** Set on a standalone page: its page key (`side.ttn`). */
+		/** Set on a standalone page: its page key (`side.the_eternal_slumber`). */
 		standalone?: string | null;
 		/** Set on a class detail page. */
 		classFilter?: string | null;

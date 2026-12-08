@@ -12,8 +12,7 @@ export const STANDALONE_GROUP_LABEL: Record<StandaloneGroup, () => string> = {
 	packTwo: m.standalones_group_packs_two,
 	challengeOne: m.standalones_group_challenges_one,
 	challengeTwo: m.standalones_group_challenges_two,
-	promo: m.standalones_group_promo,
-	campaign: m.standalones_group_campaign
+	promo: m.standalones_group_promo
 };
 
 /** A win smiles, a loss frowns, and a resolution that is neither is the special face. */

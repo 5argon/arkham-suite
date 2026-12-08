@@ -1,11 +1,9 @@
 /** Which product a standalone scenario comes in, and the group it is listed under. */
 import {
 	Product,
-	convert,
 	productChapterTwoScenarioPacks,
 	productStandalone,
-	productToStandaloneScenarios,
-	type Campaign
+	productToStandaloneScenarios
 } from '@5argon/arkham-kohaku';
 import { CHALLENGES } from './side/challenges';
 
@@ -31,41 +29,31 @@ export const isChallengeScenario = (catalogue: string, scenario: string): boolea
 /** A joke release: never listed among the standalones a profile could play. */
 export const JOKE_SCENARIOS: ReadonlySet<string> = new Set(['meddling_of_meowlathotep']);
 
-/** The product a standalone scenario comes in: its Scenario Pack, Parallel Investigators for a
- *  Parallel Investigators challenge, Core Set 2026 for a Chapter 2 challenge (it remixes that box's
- *  cards), a promotional release for the rest of the `side` catalogue (Enthralling Encore included), or
- *  the campaign of a campaign scenario played standalone (null when kohaku has none). */
+/** The product a standalone scenario of the `side` catalogue comes in: its Scenario Pack, Parallel
+ *  Investigators for a Parallel Investigators challenge, Core Set 2026 for a Chapter 2 challenge (it
+ *  remixes that box's cards), or a promotional release for the rest (Enthralling Encore included).
+ *  Null for any other catalogue. */
 export function standaloneProduct(catalogue: string, scenario: string): Product | null {
-	if (catalogue !== 'side') {
-		try {
-			return convert.campaignToProduct(catalogue as Campaign);
-		} catch {
-			return null;
-		}
-	}
-	if (scenario === 'ttn') return Product.TracesToNowhere;
+	if (catalogue !== 'side') return null;
 	if (scenario === 'enthralling_encore') return Product.Promotional;
 	if (CHALLENGES_CHAPTER_TWO.has(scenario)) return Product.CoreSet2026;
 	if (CHALLENGE_SCENARIOS.has(scenario)) return Product.ParallelInvestigators;
 	return PACK_OF.get(scenario) ?? Product.Promotional;
 }
 
-export type StandaloneGroup =
-	'packOne' | 'packTwo' | 'challengeOne' | 'challengeTwo' | 'promo' | 'campaign';
+export type StandaloneGroup = 'packOne' | 'packTwo' | 'challengeOne' | 'challengeTwo' | 'promo';
 export const STANDALONE_GROUPS: readonly StandaloneGroup[] = [
 	'packOne',
 	'packTwo',
 	'challengeOne',
 	'challengeTwo',
-	'promo',
-	'campaign'
+	'promo'
 ];
 
-export function standaloneGroup(catalogue: string, scenario: string): StandaloneGroup {
-	if (catalogue !== 'side') return 'campaign';
+export function standaloneGroup(scenario: string): StandaloneGroup {
 	if (CHALLENGE_SCENARIOS.has(scenario))
 		return CHALLENGES_CHAPTER_TWO.has(scenario) ? 'challengeTwo' : 'challengeOne';
-	const product = standaloneProduct(catalogue, scenario);
+	const product = standaloneProduct('side', scenario);
 	if (!product || !productStandalone.includes(product)) return 'promo';
 	return productChapterTwoScenarioPacks.includes(product) ? 'packTwo' : 'packOne';
 }
@@ -87,9 +75,9 @@ const CHALLENGE_ORDER = [
 const PRODUCT_ORDER = Object.values(Product);
 /** A sort key: challenge scenarios in the Parallel numbering, the rest in the release order of their
  *  products. */
-export function standaloneRank(catalogue: string, scenario: string): number {
+export function standaloneRank(scenario: string): number {
 	const challenge = CHALLENGE_ORDER.indexOf(scenario);
-	if (catalogue === 'side' && challenge >= 0) return challenge;
-	const p = standaloneProduct(catalogue, scenario);
+	if (challenge >= 0) return challenge;
+	const p = standaloneProduct('side', scenario);
 	return p ? PRODUCT_ORDER.indexOf(p) : PRODUCT_ORDER.length;
 }

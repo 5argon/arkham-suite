@@ -123,18 +123,14 @@ export function profileCrumbs(pathname: string, base: string, payload: ProfilePa
 		}
 	} else if (section === 'standalones') {
 		out.push({ label: m.framework_page_crumb_standalones(), href: `${base}/standalones` });
-		// standalones / (pack | campaign) / [campaign] / scenario
-		const segment = tail.length > 2 ? tail[tail.length - 1] : undefined;
-		if (segment) {
+		// standalones / scenario
+		const segment = tail[1];
+		if (segment && segment !== 'customize') {
 			const scenario = scenarioFromSlug(segment);
-			const catalogue = tail[1] === 'campaign' ? tail[2] : 'side';
 			const name =
 				payload.standalones.find((s) => s.scenario === scenario)?.name ??
-				scenarioName(catalogue, scenario);
-			out.push({
-				label: name,
-				href: `${base}/${tail.join('/')}`
-			});
+				scenarioName('side', scenario);
+			out.push({ label: name, href: `${base}/standalones/${segment}` });
 		}
 	}
 	return out;
@@ -273,14 +269,9 @@ export function campaignsNav(data: ProfilePayload, base: string): NavGroup[] {
 	})).filter((g) => g.links.length);
 }
 
-/** A standalone scenario's page: its Scenario Pack's, or its campaign's. */
-export function standaloneHref(
-	base: string,
-	s: Pick<StandaloneArchiveStat, 'catalogueCode' | 'scenario'>
-): string {
-	return s.catalogueCode === 'side'
-		? `${base}/standalones/pack/${scenarioSlug(s.scenario)}`
-		: `${base}/standalones/campaign/${s.catalogueCode}/${scenarioSlug(s.scenario)}`;
+/** A standalone scenario's page. */
+export function standaloneHref(base: string, s: Pick<StandaloneArchiveStat, 'scenario'>): string {
+	return `${base}/standalones/${scenarioSlug(s.scenario)}`;
 }
 
 /** Every tracked standalone scenario's page by kind, as the Standalone Overview groups them, played
@@ -293,7 +284,7 @@ export function standalonesNav(data: ProfilePayload, base: string): NavGroup[] {
 	);
 	const link = (t: StandaloneTile): NavLink => ({
 		label: t.name,
-		href: standaloneHref(base, { catalogueCode: t.catalogue, scenario: t.scenario }),
+		href: standaloneHref(base, { scenario: t.scenario }),
 		standalone: { catalogue: t.catalogue, scenario: t.scenario }
 	});
 	return STANDALONE_GROUPS.map((group): NavGroup => ({

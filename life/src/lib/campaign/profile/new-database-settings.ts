@@ -24,8 +24,6 @@ export interface NewDatabaseAnswers {
 	/** A Chapter 2 investigator counts only Chapter 2 player cards. */
 	chapterTwoCardsOnly: boolean;
 	showStandalones: boolean;
-	/** A campaign's own scenarios played in Standalone Mode. */
-	trackCampaignStandalones: boolean;
 	/** Standalone Mode plays counted apart from side stories too. */
 	separateStandaloneMode: boolean;
 	tiers: Difficulty[];
@@ -41,7 +39,6 @@ export const DEFAULT_NEW_DATABASE_ANSWERS: NewDatabaseAnswers = {
 	chapterOneCardsOnly: false,
 	chapterTwoCardsOnly: false,
 	showStandalones: true,
-	trackCampaignStandalones: false,
 	separateStandaloneMode: false,
 	tiers: ['standard', 'hard']
 };
@@ -119,7 +116,6 @@ export function newDatabaseSettings(
 		chapterOneCardsOnly: a.chapterOneCardsOnly,
 		chapterTwoCardsOnly: a.chapterTwoCardsOnly,
 		showStandalones: a.showStandalones,
-		trackCampaignStandalones: a.trackCampaignStandalones,
 		separateStandaloneMode: a.showStandalones && a.separateStandaloneMode,
 		trackedDifficulties: [...a.tiers]
 	};

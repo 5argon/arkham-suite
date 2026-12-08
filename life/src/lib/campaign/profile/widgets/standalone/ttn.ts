@@ -4,7 +4,7 @@ import { standaloneKey } from '../../../standalones/define';
 import { standaloneWidgets } from '../../widget-def';
 import { standaloneLayout } from './layout';
 
-const KEY = standaloneKey('side', 'ttn');
+const KEY = standaloneKey('side', 'traces_to_nowhere');
 
 export default standaloneWidgets(
 	KEY,
@@ -13,7 +13,7 @@ export default standaloneWidgets(
 			id: 'ttnCulprit',
 			slug: 'the-culprit',
 			label: m.standalone_ttn_culprit_title,
-			scenario: 'ttn'
+			scenario: 'traces_to_nowhere'
 		}
 	],
 	() => standaloneLayout(KEY, { halves: ['ttnCulprit'] })

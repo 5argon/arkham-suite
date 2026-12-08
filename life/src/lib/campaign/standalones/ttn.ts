@@ -49,7 +49,7 @@ export const TTN_AZIZA_STORY_CODE = '73049';
 /** A side story played inside a campaign records only its resolution, so each ending reads its note
  *  or its resolution. */
 export const TTN_RULES: StandaloneRules = {
-	scenario: 'ttn',
+	scenario: 'traces_to_nowhere',
 	prefix: 'ttn',
 	endings: [
 		{
@@ -97,7 +97,7 @@ export const buildTtn = defineStandalonePage<StandaloneTtn>(TTN_RULES, (plays) =
 	for (const c of TTN_CULPRITS)
 		culprits[c.id] = tallyPlays(
 			plays,
-			(p) => p.has(c.ending) || p.resolution('ttn') === c.resolution || p.has(c.unmasked)
+			(p) => p.has(c.ending) || p.resolution('traces_to_nowhere') === c.resolution || p.has(c.unmasked)
 		);
 	return { culprits };
 });

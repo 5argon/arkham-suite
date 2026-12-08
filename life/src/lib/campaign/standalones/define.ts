@@ -11,8 +11,9 @@ export function standaloneKey(catalogue: string, scenario: string): string {
 
 /** A scenario id as it reads in a URL: hyphens for underscores (`the-eternal-slumber`). */
 export const scenarioSlug = (scenario: string): string => scenario.replaceAll('_', '-');
-/** The scenario id a URL segment names, written with hyphens or underscores. */
-export const scenarioFromSlug = (slug: string): string => slug.replaceAll('-', '_');
+/** The scenario id a URL segment names; empty (no scenario) unless it is written with hyphens. */
+export const scenarioFromSlug = (slug: string): string =>
+	slug.includes('_') ? '' : slug.replaceAll('-', '_');
 
 /** One standalone play handed to the builders: its page key and its record. */
 export interface StandalonePlayRecord {

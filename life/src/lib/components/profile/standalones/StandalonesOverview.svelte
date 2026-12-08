@@ -45,7 +45,7 @@
 	/** Every scenario listed has a page, played or not. */
 	const href = (t: StandaloneTile): string | undefined =>
 		profile
-			? standaloneHref(profile.base, { catalogueCode: t.catalogue, scenario: t.scenario })
+			? standaloneHref(profile.base, { scenario: t.scenario })
 			: undefined;
 
 	const outcomes = profileOutcomes();

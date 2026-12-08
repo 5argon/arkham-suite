@@ -368,7 +368,6 @@ describe('what the profile shows', () => {
 
 	it("tracks standalones unless turned off, and a campaign's scenarios played as one only when on", () => {
 		expect(resolveProfileSettings(null).showStandalones).toBe(true);
-		expect(resolveProfileSettings(null).trackCampaignStandalones).toBe(false);
 		expect(resolveProfileSettings(null).showTrauma).toBe(true);
 		expect(resolveProfileSettings({ showTrauma: false } as never).showTrauma).toBe(false);
 		for (const key of ['showScenarioOutcomes', 'showCampaignOutcomes'] as const) {

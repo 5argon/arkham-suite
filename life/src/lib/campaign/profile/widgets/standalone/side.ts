@@ -79,7 +79,7 @@ export default [
 		{ halves: ['blobElseDevoured'] }
 	),
 	page(
-		'in_the_labyrinths_of_lunacy',
+		'the_labyrinths_of_lunacy',
 		[{ id: 'lolGroups', slug: 'groups', label: m.standalone_lol_groups_title }],
 		{
 			halves: ['lolGroups']

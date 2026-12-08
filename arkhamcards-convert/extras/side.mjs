@@ -78,7 +78,7 @@ export const choices = {
 		(hidden(replay, 'fof_skip_part_1') ? 'skip' : hidden(replay, 'fof_play_part_1') ? 'no' : undefined),
 	'fortune_and_folly_part_1.ask_isamara_in_play': ({ inputs }) => decision(inputs, 'ask_isamara_in_play'),
 
-	'ttn.ask_control_aziza': ({ inputs }) => decision(inputs, 'ask_control_aziza'),
+	'traces_to_nowhere.ask_control_aziza': ({ inputs }) => decision(inputs, 'ask_control_aziza'),
 
 	/** Told the truth: believed when all three checks hold. Lied: when both hold. */
 	'murder_at_the_excelsior_hotel.check_police_on_your_side': ({ inputs, steps, pickedChoiceId, replay }) => {

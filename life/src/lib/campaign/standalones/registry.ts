@@ -23,7 +23,7 @@ const challenge = Object.fromEntries(
 ) as { [K in `side.${ChallengeScenario}`]: ReturnType<typeof buildChallenge> };
 
 const BUILDERS = {
-	'side.ttn': buildTtn,
+	'side.traces_to_nowhere': buildTtn,
 	'side.the_midwinter_gala': buildMidwinterGala,
 	'side.curse_of_the_rougarou': buildRougarou,
 	'side.carnevale_of_horrors': buildCarnevale,
@@ -34,7 +34,7 @@ const BUILDERS = {
 	'side.blob_that_ate_everything_else': buildBlobElse,
 	'side.film_fatale': buildFilmFatale,
 	'side.fortune_and_folly_part_1': buildFortuneAndFolly,
-	'side.in_the_labyrinths_of_lunacy': buildLabyrinths,
+	'side.the_labyrinths_of_lunacy': buildLabyrinths,
 	'side.war_of_the_outer_gods': buildOuterGods,
 	'side.meddling_of_meowlathotep': buildMeowlathotep,
 	'side.machinations_through_time': buildMachinations,

@@ -17,7 +17,7 @@ import { isCardTracked } from '../utils/ownership';
 import type { StandaloneArchiveStat } from './standalone-archives';
 
 export interface StandaloneTile {
-	/** Its page key (`side.ttn`). */
+	/** Its page key (`side.the_eternal_slumber`). */
 	key: string;
 	catalogue: string;
 	scenario: string;
@@ -41,7 +41,7 @@ export function standaloneTiles(
 			catalogue: s.catalogueCode,
 			scenario: s.scenario,
 			name: s.name,
-			group: standaloneGroup(s.catalogueCode, s.scenario),
+			group: standaloneGroup(s.scenario),
 			stat: s
 		});
 	}
@@ -59,14 +59,14 @@ export function standaloneTiles(
 			catalogue: s.code,
 			scenario: s.scenario,
 			name: s.name,
-			group: standaloneGroup(s.code, s.scenario),
+			group: standaloneGroup(s.scenario),
 			stat: null
 		});
 	}
 	return [...tiles.values()].sort(
 		(a, b) =>
 			STANDALONE_GROUPS.indexOf(a.group) - STANDALONE_GROUPS.indexOf(b.group) ||
-			standaloneRank(a.catalogue, a.scenario) - standaloneRank(b.catalogue, b.scenario) ||
+			standaloneRank(a.scenario) - standaloneRank(b.scenario) ||
 			a.name.localeCompare(b.name)
 	);
 }

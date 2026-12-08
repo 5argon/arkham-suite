@@ -58,10 +58,10 @@ export const REWARDS: readonly RewardDef[] = [
 		// was under an investigator's control.
 		code: AZIZA_STEER_REWARD_CODE,
 		catalogue: STANDALONE_CATALOGUE,
-		scenario: 'ttn',
+		scenario: 'traces_to_nowhere',
 		earned: (p) =>
-			p.choice('ttn', 'ask_control_aziza') === 'yes' &&
-			(TTN_ENDINGS.some((note) => p.has(note)) || /^R[1-4]$/.test(p.resolution('ttn') ?? ''))
+			p.choice('traces_to_nowhere', 'ask_control_aziza') === 'yes' &&
+			(TTN_ENDINGS.some((note) => p.has(note)) || /^R[1-4]$/.test(p.resolution('traces_to_nowhere') ?? ''))
 	}
 ];
 

@@ -74,10 +74,6 @@
 		{ value: 'year', label: m.settings_dates_year() },
 		{ value: 'none', label: m.settings_dates_none() }
 	];
-	const TRACK = [
-		{ value: true, label: m.database_new_track() },
-		{ value: false, label: m.database_new_ignore() }
-	];
 	const SHOW = [
 		{ value: true, label: m.database_new_show() },
 		{ value: false, label: m.database_new_hide() }
@@ -237,13 +233,6 @@
 							bind:selectedValue={answers.separateStandaloneMode}
 						/>
 						<HelpParagraph>{m.settings_separate_standalone_mode_description()}</HelpParagraph>
-						<RadioButtons
-							vertical
-							label={m.database_new_campaign_standalones_question()}
-							choices={TRACK}
-							bind:selectedValue={answers.trackCampaignStandalones}
-						/>
-						<HelpParagraph>{m.database_new_campaign_standalones_help()}</HelpParagraph>
 					{/if}
 				{:else if step === 'difficulty'}
 					<div>

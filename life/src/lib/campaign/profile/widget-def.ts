@@ -23,7 +23,7 @@ export interface WidgetDef {
 	primaryPane: PaneId;
 	/** Campaign slug of a campaign-specific widget. */
 	campaign?: string;
-	/** Page key (`side.ttn`) of a standalone-specific widget. */
+	/** Page key (`side.the_eternal_slumber`) of a standalone-specific widget. */
 	standalone?: string;
 	/** Canonical codes of the investigators an investigator-specific widget is for. */
 	investigators?: readonly CardCode[];

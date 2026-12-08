@@ -1,6 +1,6 @@
 /** A standalone scenario's art and palette, for drawing it like a campaign. */
 import { standaloneProduct } from '$lib/campaign/standalones/standalone-product';
-import { campaignArtUrl, campaignPaletteStyle, paletteStyle } from './campaign-identity';
+import { paletteStyle } from './campaign-identity';
 
 /** Scenarios with their own art in `static/image/expansion/standalone/<scenario>.webp`, where the
  *  product image doesn't stand for them: a pack's box art, the art of one of a pack's two scenarios,
@@ -24,14 +24,12 @@ const OWN_ART: ReadonlySet<string> = new Set([
 ]);
 
 export function standaloneArtUrl(catalogue: string, scenario: string): string {
-	if (catalogue !== 'side') return campaignArtUrl(catalogue);
 	if (OWN_ART.has(scenario)) return `/image/expansion/standalone/${scenario}.webp`;
 	return `/image/product/${standaloneProduct(catalogue, scenario)}.webp`;
 }
 
 /** The palette variables of `campaignPaletteStyle`, from the scenario's product. */
 export function standalonePaletteStyle(catalogue: string, scenario: string): string | undefined {
-	if (catalogue !== 'side') return campaignPaletteStyle(catalogue);
 	const product = standaloneProduct(catalogue, scenario);
 	return product ? paletteStyle(product) : undefined;
 }

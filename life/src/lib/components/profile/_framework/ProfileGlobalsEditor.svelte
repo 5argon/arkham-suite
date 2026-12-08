@@ -119,7 +119,6 @@
 	);
 	let showStandalones = $state(untrack(() => initialSettings.showStandalones));
 	let separateStandaloneMode = $state(untrack(() => initialSettings.separateStandaloneMode));
-	let trackCampaignStandalones = $state(untrack(() => initialSettings.trackCampaignStandalones));
 	let trackChallenges = $state(untrack(() => initialSettings.trackChallenges));
 	let hideExpert = $state(untrack(() => initialSettings.hideUntrackedDifficultyAchievements));
 	let showTrauma = $state(untrack(() => initialSettings.showTrauma));
@@ -170,6 +169,7 @@
 	const SHOWS_SHOTS = BOTH.flatMap((c) => BOTH.map((p) => shot(`shows-c${bit(c)}p${bit(p)}`)));
 	const COUNTED_SHOTS = BOTH.map((on) => shot(`counted-${onOff(on)}`));
 	const LOG_ONLY_SHOTS = BOTH.map((on) => shot(`logonly-${onOff(on)}`));
+	const LOG_SHEET_SHOTS = BOTH.map((on) => shot(`log-sheets-${onOff(on)}`));
 	const KILLED_SHOTS = BOTH.map((on) => shot(`killed-insane-${onOff(on)}`));
 	/** `d0` keeps the whole date and `d1` none of it, `dm` its month and `dy` its year. */
 	const DATE_SHOT: Record<DateDetail, string> = { day: '0', none: '1', month: 'm', year: 'y' };
@@ -188,8 +188,13 @@
 	const RETURN_TO_SHOTS = BOTH.map(returnToShot);
 	/** The Standalones link on the profile's home page, and the reward a standalone earns. */
 	const STANDALONE_SHOTS = BOTH.map((on) => shot(`standalones-${onOff(on)}`));
+	const standalonesPageShot = (separate: boolean, challenges: boolean) =>
+		shot(`standalones-page-s${bit(separate)}c${bit(challenges)}`);
+	const STANDALONES_PAGE_SHOTS = BOTH.flatMap((s) => BOTH.map((c) => standalonesPageShot(s, c)));
 	/** The foot of the Investigators page, with and without Trauma and Death and Insanity. */
 	const TRAUMA_SHOTS = BOTH.map((on) => shot(`trauma-${onOff(on)}`));
+	/** One investigator's page (Calvin Wright), with and without the same two widgets. */
+	const TRAUMA_INVESTIGATOR_SHOTS = BOTH.map((on) => shot(`trauma-inv-${onOff(on)}`));
 	/** A scenario widget with Succeed and Failed, then with plays in their place. */
 	const SCENARIO_OUTCOME_SHOTS = BOTH.map((on) => shot(`scenario-outcomes-${onOff(on)}`));
 	/** Campaign Overview and the Calendar with ending faces, then with ending numbers. */
@@ -275,7 +280,6 @@
 			trackedDifficulties: ALL_DIFFICULTIES.filter((t) => trackedDifficulties.has(t)),
 			showStandalones,
 			separateStandaloneMode,
-			trackCampaignStandalones,
 			trackChallenges,
 			hideUntrackedDifficultyAchievements: hideExpert,
 			showTrauma,
@@ -485,6 +489,13 @@
 					src={shot(`standalones-${onOff(showStandalones)}`)}
 					variants={STANDALONE_SHOTS}
 				/>
+				{#if showStandalones}
+					<SettingPreview
+						src={standalonesPageShot(separateStandaloneMode, trackChallenges)}
+						variants={STANDALONES_PAGE_SHOTS}
+						caption={m.settings_standalones_page_preview()}
+					/>
+				{/if}
 			</SettingPreviews>
 			<Checkbox
 				small
@@ -507,14 +518,6 @@
 				<div class="mt-2">
 					<Checkbox
 						small
-						label={m.settings_track_campaign_standalones()}
-						bind:checked={trackCampaignStandalones}
-						onChange={changed}
-					/>
-				</div>
-				<div class="mt-2">
-					<Checkbox
-						small
 						label={m.settings_track_challenges()}
 						bind:checked={trackChallenges}
 						onChange={changed}
@@ -527,6 +530,11 @@
 			<p class="text-primary-500 mb-2 text-sm">{m.settings_trauma_death_insanity_description()}</p>
 			<SettingPreviews>
 				<SettingPreview src={shot(`trauma-${onOff(showTrauma)}`)} variants={TRAUMA_SHOTS} />
+				<SettingPreview
+					src={shot(`trauma-inv-${onOff(showTrauma)}`)}
+					variants={TRAUMA_INVESTIGATOR_SHOTS}
+					caption={m.settings_trauma_investigator_preview()}
+				/>
 			</SettingPreviews>
 			<Checkbox
 				small
@@ -538,6 +546,12 @@
 		<section>
 			<SectionSeparator title={m.settings_log_sheets_title()} />
 			<p class="text-primary-500 mb-2 text-sm">{m.settings_log_sheets_description()}</p>
+			<SettingPreviews>
+				<SettingPreview
+					src={shot(`log-sheets-${onOff(showLogSheets)}`)}
+					variants={LOG_SHEET_SHOTS}
+				/>
+			</SettingPreviews>
 			<Checkbox
 				small
 				label={m.settings_log_sheets_toggle()}

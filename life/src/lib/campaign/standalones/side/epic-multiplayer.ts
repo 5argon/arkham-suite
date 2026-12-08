@@ -4,7 +4,7 @@ import type { Tally } from '../../utils/tally';
 import { defineStandalonePage, type StandalonePageBlob } from '../define';
 import type { StandaloneRules } from '../rules';
 
-const LOL = 'in_the_labyrinths_of_lunacy';
+const LOL = 'the_labyrinths_of_lunacy';
 const WOG = 'war_of_the_outer_gods';
 const MTT = 'machinations_through_time';
 

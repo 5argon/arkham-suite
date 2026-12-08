@@ -89,19 +89,11 @@ describe('the new database questions', () => {
 		expect(s.untrackedProducts).not.toContain(Product.CoreSet2026);
 		expect(newDatabaseSettings(DEFAULTS, false).untrackedProducts).toEqual([]);
 		expect(newDatabaseSettings(DEFAULTS, true)).not.toHaveProperty('showCampaigns');
-		expect(newDatabaseSettings(DEFAULTS, false).trackCampaignStandalones).toBe(false);
-		expect(
-			newDatabaseSettings(with_({ trackCampaignStandalones: true }), false).trackCampaignStandalones
-		).toBe(true);
 		// Hiding the section still counts them, for their reward cards; there are no pages to split.
 		const hidden = newDatabaseSettings(
-			with_({
-				showStandalones: false,
-				trackCampaignStandalones: true,
-				separateStandaloneMode: true
-			}),
+			with_({ showStandalones: false, separateStandaloneMode: true }),
 			false
 		);
-		expect([hidden.trackCampaignStandalones, hidden.separateStandaloneMode]).toEqual([true, false]);
+		expect(hidden.separateStandaloneMode).toBe(false);
 	});
 });

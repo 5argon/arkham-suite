@@ -32,7 +32,7 @@ export default {
 	...standaloneRenderers('side.film_fatale', { filmFilms: FilmFilms }),
 	...standaloneRenderers('side.blob_that_ate_everything', { blobDevoured: BlobDevoured }),
 	...standaloneRenderers('side.blob_that_ate_everything_else', { blobElseDevoured: BlobDevoured }),
-	...standaloneRenderers('side.in_the_labyrinths_of_lunacy', { lolGroups: LolGroups }),
+	...standaloneRenderers('side.the_labyrinths_of_lunacy', { lolGroups: LolGroups }),
 	...standaloneRenderers('side.meddling_of_meowlathotep', { momDistricts: MomDistricts }),
 	...standaloneRenderers('side.machinations_through_time', { mttVariants: MttVariants }),
 	...standaloneRenderers('side.enthralling_encore', { encUpgrades: EncoreUpgrades })

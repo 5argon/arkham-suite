@@ -154,8 +154,6 @@ interface ProfileScope {
 	showStandalones: boolean;
 	/** Standalone Mode plays are also counted apart from the side stories. */
 	separateStandaloneMode: boolean;
-	/** A campaign's scenarios played in Standalone Mode count among them. */
-	trackCampaignStandalones: boolean;
 	/** Challenge scenarios count among them. */
 	trackChallenges: boolean;
 	/** Return-to plays also count toward their original campaign. */
@@ -179,7 +177,6 @@ function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
 		trackedDifficulties: settings.trackedDifficulties,
 		showStandalones: settings.showStandalones,
 		separateStandaloneMode: settings.showStandalones && settings.separateStandaloneMode,
-		trackCampaignStandalones: settings.trackCampaignStandalones,
 		trackChallenges: settings.trackChallenges,
 		mergeReturnTo: combine,
 		hideReturnTo: combine,
@@ -504,7 +501,7 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 		(s) =>
 			!s.draft &&
 			campaignInSubject(s, scope.playerCodes) &&
-			(s.source === 'pack' || scope.trackCampaignStandalones) &&
+			s.source === 'pack' &&
 			(scope.trackChallenges || !isChallengeScenario(s.campaignCode, s.scenario))
 	);
 	const grid = clearGrid(records);
@@ -816,7 +813,7 @@ function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 		[...trackedDifficulties].sort().join(','),
 		`merge:${mergeReturnTo ? 1 : 0}:${hideReturnTo ? 1 : 0}`,
 		`hideUntracked:${scope.hideUntrackedAchievements ? 1 : 0}`,
-		`standalones:${scope.showStandalones ? 1 : 0}:${scope.separateStandaloneMode ? 1 : 0}:${scope.trackCampaignStandalones ? 1 : 0}:${scope.trackChallenges ? 1 : 0}`,
+		`standalones:${scope.showStandalones ? 1 : 0}:${scope.separateStandaloneMode ? 1 : 0}:${scope.trackChallenges ? 1 : 0}`,
 		`logSheets:${scope.showLogSheets ? 1 : 0}:${scope.killedAndInsanePhotos ? 1 : 0}`
 	];
 	for (const c of doc.campaigns) {

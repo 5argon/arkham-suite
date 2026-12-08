@@ -71,11 +71,11 @@ describe('buildRewards', () => {
 	});
 
 	it('earns Aziza Steer only with her under control after Resolutions 1–4', () => {
-		const yes = { scenarioChoices: { 'ttn.ask_control_aziza': 'yes' } };
+		const yes = { scenarioChoices: { 'traces_to_nowhere.ask_control_aziza': 'yes' } };
 		const r = unlocked(
 			[
 				rec('side', 'standard', ['saved_lina_husserl'], yes),
-				rec('side', 'standard', [], { ...yes, scenarioResolutions: { ttn: 'R4' } }),
+				rec('side', 'standard', [], { ...yes, scenarioResolutions: { traces_to_nowhere: 'R4' } }),
 				rec('side', 'standard', ['failed_to_solve_the_case'], yes),
 				rec('side', 'standard', ['stopped_eugene_peel'])
 			],
@@ -86,8 +86,8 @@ describe('buildRewards', () => {
 
 	it('earns Aziza Steer from a side story played inside a campaign, which has no log notes', () => {
 		const inserted = rec('side', 'hard', [], {
-			scenarioResolutions: { ttn: 'R2' },
-			scenarioChoices: { 'ttn.ask_control_aziza': 'yes' }
+			scenarioResolutions: { traces_to_nowhere: 'R2' },
+			scenarioChoices: { 'traces_to_nowhere.ask_control_aziza': 'yes' }
 		});
 		expect(unlocked([inserted], AZIZA_STEER_REWARD_CODE).difficulties).toEqual([
 			{ difficulty: 'hard', plays: 1, firstDate: null }

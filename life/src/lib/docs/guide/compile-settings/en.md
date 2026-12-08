@@ -69,8 +69,6 @@ A campaign played on a difficulty you don't track counts toward nothing its camp
 
 A Scenario Pack can be played on its own in Standalone Mode or as a side-story in a campaign, where the decks bring the campaign's experience and chaos bag. A scenario's page counts both. **Track Standalone Mode / Side-story separately** puts a switch on every standalone widget between Standalone Mode + Side-story and Standalone Mode Only. One switch moves them all, on every Standalones page. The Standalones page also gets Investigator Usage and Player Card Usage of the decks played in Standalone Mode. It is off to start.
 
-**Also track campaign scenarios played in Standalone Mode** counts the scenarios of a campaign you played on their own. Few play that way, so it is off to start.
-
 **Track challenge scenarios** counts the challenge scenarios of Chapter 1 and Chapter 2, whichever products you track. Off, their plays leave the standalones and they leave the lists. It is on to start. These options show only with the Standalones section.
 
 ### Trauma, Death, and Insanity

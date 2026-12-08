@@ -604,8 +604,8 @@ describe('untracked standalones', () => {
 });
 
 describe("a campaign's scenarios played in Standalone Mode", () => {
-	it('count only when asked, as few play that way', () => {
-		const { doc } = build();
+	it('are archived but only their decks count', () => {
+		const { doc, aCode } = build();
 		const sa = createStandalone(doc, {
 			source: 'campaign',
 			campaignCode: 'notz',
@@ -613,22 +613,14 @@ describe("a campaign's scenarios played in Standalone Mode", () => {
 			title: 'Gathering'
 		});
 		addParticipant(doc, sa.id, doc.players[0]);
-		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).standalones).toEqual([]);
-
-		doc.profileSettings = JSON.stringify({
-			...DEFAULT_PROFILE_SETTINGS,
-			trackCampaignStandalones: true
+		addDeck(doc, sa.id, {
+			ownerCode: aCode,
+			investigator: '01003',
+			versions: version({ '01039': 1 })
 		});
-		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).standalones.map((s) => s.scenario)).toEqual([
-			'the_gathering'
-		]);
-
-		doc.profileSettings = JSON.stringify({
-			...DEFAULT_PROFILE_SETTINGS,
-			showStandalones: false,
-			trackCampaignStandalones: true
-		});
-		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).standalones).toEqual([]);
+		const p = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		expect(p.standalones).toEqual([]);
+		expect(p.cardsInPlay['01039']).toBe(1);
 	});
 });
 

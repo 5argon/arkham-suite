@@ -10,8 +10,13 @@
 	"database_save_ago_now": "just now",
 	"database_save_ago_minutes": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
 			"match": {
 				"countPlural=one": "{count} minute ago",
 				"countPlural=other": "{count} minutes ago"
@@ -20,8 +25,13 @@
 	],
 	"database_save_ago_hours": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
 			"match": {
 				"countPlural=one": "{count} hour ago",
 				"countPlural=other": "{count} hours ago"
@@ -30,8 +40,13 @@
 	],
 	"database_save_ago_days": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
 			"match": {
 				"countPlural=one": "{count} day ago",
 				"countPlural=other": "{count} days ago"
@@ -42,8 +57,13 @@
 	"database_save_never": "Never saved",
 	"database_save_changes_since": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
 			"match": {
 				"countPlural=one": "{count} change since",
 				"countPlural=other": "{count} changes since"
@@ -127,8 +147,6 @@
 	"database_new_products_both": "All products of both chapters",
 	"database_new_products_help": "Untracked products never show as blanks to fill, and their campaigns count toward nothing. Each product can be set on its own in Compile Settings later.",
 	"database_new_step_chapter": "Chapter {chapter}",
-	"database_new_track": "Track them",
-	"database_new_ignore": "Ignore them",
 	"database_new_show": "Show it",
 	"database_new_hide": "Hide it",
 	"database_new_return_to": "Return-to campaigns",
@@ -142,8 +160,6 @@
 	"database_new_standalones_question": "The Standalones section",
 	"database_new_standalones_help": "It gives each standalone scenario a page, as the campaigns have. Hidden, their reward cards still unlock.",
 	"database_new_step_difficulty": "Difficulty",
-	"database_new_campaign_standalones_question": "Campaign scenarios played in Standalone Mode",
-	"database_new_campaign_standalones_help": "Any campaign scenario can be played on its own in Standalone Mode. Few play this way.",
 	"database_new_separate_question": "Standalone Mode and side-stories",
 	"database_new_separate_together": "Track them together",
 	"database_new_separate_apart": "Track them separately too"

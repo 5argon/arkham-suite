@@ -23,13 +23,13 @@ function rec(
 describe('buildTtn', () => {
 	const plays = [
 		{
-			key: 'side.ttn',
+			key: 'side.traces_to_nowhere',
 			rec: rec('side', 'standard', ['saved_lina_husserl'], {
-				scenarioChoices: { 'ttn.ask_control_aziza': 'yes' }
+				scenarioChoices: { 'traces_to_nowhere.ask_control_aziza': 'yes' }
 			})
 		},
 		{
-			key: 'side.ttn',
+			key: 'side.traces_to_nowhere',
 			rec: rec('side', 'hard', [
 				'hidden.traces_to_nowhere_albrecht_is_the_culprit',
 				'the_culprit_is_still_at_large'
@@ -37,7 +37,7 @@ describe('buildTtn', () => {
 		},
 		{ key: 'side.the_midwinter_gala', rec: rec('side', 'standard', ['saved_lina_husserl']) },
 		// Played inside a campaign: only its resolution.
-		{ key: 'side.ttn', rec: rec('side', 'expert', [], { scenarioResolutions: { ttn: 'R3' } }) }
+		{ key: 'side.traces_to_nowhere', rec: rec('side', 'expert', [], { scenarioResolutions: { traces_to_nowhere: 'R3' } }) }
 	];
 	const b = buildTtn(plays)!;
 
