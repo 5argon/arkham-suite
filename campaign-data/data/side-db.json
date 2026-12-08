@@ -41,7 +41,8 @@
     "when_the_world_screamed",
     "film_fatale",
     "the_turning_gear",
-    "ttn"
+    "ttn",
+    "where_theres_smoke_theres_fire"
   ],
   "scenarioMeta": [
     {
@@ -3892,6 +3893,90 @@
           "after": "victory"
         }
       ]
+    },
+    {
+      "id": "where_theres_smoke_theres_fire",
+      "type": "story",
+      "victoryDisplay": true,
+      "resolutions": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "standaloneSetup": {
+        "difficulties": [
+          "standard",
+          "expert"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          },
+          "expert": {
+            "0": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 2,
+            "-4": 2,
+            "-5": 1,
+            "-6": 1,
+            "-8": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
+      "resolutionNotes": {
+        "R1": {
+          "always": [
+            "campaign_notes.investigators_severed_elokoss_connection"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.investigators_severed_elokoss_connection"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.arkham_burned_to_ash"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.most_of_arkham_burned"
+          ]
+        },
+        "R5": {
+          "always": [
+            "campaign_notes.half_of_arkham_burned"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "R3": "loss",
+        "R4": "loss",
+        "R5": "win"
+      }
     }
   ],
   "sections": [
@@ -5115,6 +5200,30 @@
       "section": "campaign_notes",
       "kind": "note",
       "scenario": "fortune_and_folly_part_2"
+    },
+    {
+      "id": "investigators_severed_elokoss_connection",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "where_theres_smoke_theres_fire"
+    },
+    {
+      "id": "arkham_burned_to_ash",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "where_theres_smoke_theres_fire"
+    },
+    {
+      "id": "most_of_arkham_burned",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "where_theres_smoke_theres_fire"
+    },
+    {
+      "id": "half_of_arkham_burned",
+      "section": "campaign_notes",
+      "kind": "note",
+      "scenario": "where_theres_smoke_theres_fire"
     }
   ],
   "achievements": []

@@ -43,7 +43,8 @@
     "when_the_world_screamed": "When the World Screamed",
     "film_fatale": "Film Fatale",
     "the_turning_gear": "The Turning Gear",
-    "ttn": "Traces to Nowhere"
+    "ttn": "Traces to Nowhere",
+    "where_theres_smoke_theres_fire": "Where There's Smoke, There's Fire"
   },
   "items": {
     "84028": "Alien Device",
@@ -358,6 +359,18 @@
     },
     "campaign_notes.cell_meddled_in_abarrans_affairs": {
       "text": "the cell meddled in Abarran’s affairs."
+    },
+    "campaign_notes.investigators_severed_elokoss_connection": {
+      "text": "the investigators severed Elokoss' connection to our dimension forever."
+    },
+    "campaign_notes.arkham_burned_to_ash": {
+      "text": "Arkham burned to ash."
+    },
+    "campaign_notes.most_of_arkham_burned": {
+      "text": "most of Arkham burned."
+    },
+    "campaign_notes.half_of_arkham_burned": {
+      "text": "half of Arkham burned."
     }
   },
   "achievements": {},
