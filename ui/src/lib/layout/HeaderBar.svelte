@@ -33,6 +33,9 @@
 		user?: UserInfo;
 		/** Optional save indicator + Save button (used by arkham.life). */
 		save?: SaveInfo;
+		/** The app's own indicator at the right of the bar, before the save indicator, such as a mode
+		 *  that is on and the button that turns it off. */
+		status?: Snippet;
 		/** A page's own tools, drawn as a second row under the bar so they read as part of the app, not
 		 *  the page. They scroll away with the page. */
 		toolbar?: Snippet;
@@ -58,6 +61,7 @@
 		onThemeChange,
 		user,
 		save,
+		status,
 		toolbar
 	}: Props = $props();
 
@@ -120,6 +124,9 @@
 		{/if}
 
 		<div class="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
+			{#if status}
+				{@render status()}
+			{/if}
 			{#if save}
 				{#if save.state === 'saving'}
 					<span

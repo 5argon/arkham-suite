@@ -4,6 +4,7 @@ export { default as TextBox } from './TextBox.svelte';
 export { default as TextArea } from './TextArea.svelte';
 export { default as InlineTextBox } from './InlineTextBox.svelte';
 export { default as Checkbox } from './Checkbox.svelte';
+export { default as Stepper } from './Stepper.svelte';
 export { default as CheckboxLong } from './CheckboxLong.svelte';
 export { default as Dropdown } from './Dropdown.svelte';
 export type { Option, OptionGroup, OptionOrGroup } from './Dropdown.svelte';
