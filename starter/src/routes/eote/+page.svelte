@@ -18,7 +18,7 @@
 />
 
 <MarginFull>
-	<PageLead title={m.common_eote_title()} />
+	<PageLead title={m.eote_title()} />
 </MarginFull>
 
 <MarginText>

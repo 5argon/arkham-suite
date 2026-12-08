@@ -82,13 +82,13 @@ it, and a smaller button opens the previous ones. Shared by whatever narrows dow
 			<Button
 				disabled
 				icon={FaIconType.ExternalLink}
-				label={m.explore_view_all_cards()}
+				label={m.player_view_all_cards()}
 				onClick={() => {}}
 			/>
 		{:else}
 			<Button
 				icon={FaIconType.ExternalLink}
-				label={m.explore_view_all_cards()}
+				label={m.player_view_all_cards()}
 				newTab
 				onClick={environmentChoicePath(selected)}
 			/>

@@ -1,5 +1,3 @@
 {
-	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"decklist_title": "Decklist",
-	"decklist_page_title": "arkham-starter.com | Decklist"
+	"$schema": "https://inlang.com/schema/inlang-message-format"
 }

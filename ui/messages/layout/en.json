@@ -1,6 +1,5 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"layout_not_signed_in": "Not Signed In",
 	"layout_unsaved_changes": "Unsaved changes",
 	"layout_saved": "Saved",
 	"layout_saving": "Saving…",

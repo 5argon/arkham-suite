@@ -1,8 +1,5 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"form_type_grouped": "จัดกลุ่มตามประเภท",
-	"form_spread_copies": "กระจายสำเนา",
-	"form_show_card_names": "แสดงชื่อการ์ด",
 	"form_view_mode": "โหมดการแสดงผล",
 	"form_view_mode_scans": "สแกน",
 	"form_view_mode_list": "รายการ",
@@ -10,7 +7,6 @@
 	"form_checklist_mode": "โหมดเช็คลิสต์",
 	"form_grouping": "การจัดกลุ่ม",
 	"form_grouping_placeholder": "ไม่มีการจัดกลุ่ม",
-	"form_grouping_none": "ไม่จัดกลุ่ม",
 	"form_grouping_default": "ประเภท",
 	"form_grouping_set": "ชุด",
 	"form_grouping_cost": "ค่าใช้จ่าย",

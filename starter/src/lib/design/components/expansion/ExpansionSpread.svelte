@@ -56,7 +56,7 @@
 />
 
 <div class="flex justify-center">
-	<Button label={siteMessages.explore_view_by_environment()} onClick="/player/env" />
+	<Button label={siteMessages.player_view_by_environment()} onClick="/player/env" />
 </div>
 
 <SectionSeparator title="Chapter Two" />

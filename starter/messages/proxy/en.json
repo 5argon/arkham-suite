@@ -1,5 +1,4 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"proxy_title": "Proxy Generator",
-	"proxy_page_title": "arkham-starter.com | Proxy"
+	"proxy_title": "Proxy Template"
 }

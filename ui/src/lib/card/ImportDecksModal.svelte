@@ -358,6 +358,7 @@ Modal for importing multiple decks from URLs or IDs, and with `deckFiles` from d
 	{#if phase === 'input'}
 		{#if batchImport}
 			<div class="space-y-3">
+				<p class="text-primary-600 dark:text-primary-400 text-sm">{m.form_batch_import_chain()}</p>
 				<TextArea
 					bind:value={batchTextArea}
 					label={m.form_batch_import_label()}

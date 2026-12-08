@@ -18,7 +18,7 @@
 />
 
 <MarginFull>
-	<PageLead title={m.common_supply_title()} />
+	<PageLead title={m.supply_title()} />
 </MarginFull>
 
 <MarginText>

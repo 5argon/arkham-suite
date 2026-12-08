@@ -8,8 +8,6 @@
 	"card_type_skill": "Skill",
 	"card_type_event": "Event",
 	"card_type_asset": "Asset",
-	"card_slot": "{slot} Slot",
-	"card_no_slot": "No Slot",
 	"card_deck_experience": "Deck Experience",
 	"card_xp_available": "Available",
 	"card_xp_spent": "Spent",

@@ -1,10 +1,5 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"button_square_grid": "Square Grid",
-	"button_scan_grid": "Scan Grid",
-	"button_line_list": "Line List",
-	"button_enter_checklist_mode": "Enter Checklist Mode",
-	"button_exit_checklist_mode": "Exit Checklist Mode",
 	"button_grouping_sorting": "Grouping and Sorting",
 	"button_reset": "Reset",
 	"button_close": "Close",
@@ -18,6 +13,5 @@
 	"button_copy": "Copy",
 	"button_copied": "Copied!",
 	"button_export_deck": "Export Deck",
-	"button_download_full_json": "Download JSON",
-	"button_download_compressed_truncated_json": "Download Compressed & Truncated JSON"
+	"button_download_full_json": "Download JSON"
 }
