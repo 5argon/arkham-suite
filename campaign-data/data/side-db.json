@@ -20,7 +20,7 @@
     "laid_to_rest",
     "relics_of_the_past",
     "enthralling_encore",
-    "in_the_labyrinths_of_lunacy",
+    "the_labyrinths_of_lunacy",
     "war_of_the_outer_gods",
     "meddling_of_meowlathotep",
     "machinations_through_time",
@@ -41,7 +41,7 @@
     "when_the_world_screamed",
     "film_fatale",
     "the_turning_gear",
-    "ttn",
+    "traces_to_nowhere",
     "where_theres_smoke_theres_fire"
   ],
   "scenarioMeta": [
@@ -1740,7 +1740,7 @@
       ]
     },
     {
-      "id": "in_the_labyrinths_of_lunacy",
+      "id": "the_labyrinths_of_lunacy",
       "type": "story",
       "victoryDisplay": false,
       "resolutions": [
@@ -3687,7 +3687,7 @@
       }
     },
     {
-      "id": "ttn",
+      "id": "traces_to_nowhere",
       "type": "story",
       "victoryDisplay": true,
       "resolutions": [
@@ -4268,42 +4268,42 @@
       "id": "epic_multiplayer",
       "section": "hidden",
       "kind": "note",
-      "scenario": "in_the_labyrinths_of_lunacy",
+      "scenario": "the_labyrinths_of_lunacy",
       "hidden": true
     },
     {
       "id": "group_a",
       "section": "hidden",
       "kind": "note",
-      "scenario": "in_the_labyrinths_of_lunacy",
+      "scenario": "the_labyrinths_of_lunacy",
       "hidden": true
     },
     {
       "id": "group_b",
       "section": "hidden",
       "kind": "note",
-      "scenario": "in_the_labyrinths_of_lunacy",
+      "scenario": "the_labyrinths_of_lunacy",
       "hidden": true
     },
     {
       "id": "group_c",
       "section": "hidden",
       "kind": "note",
-      "scenario": "in_the_labyrinths_of_lunacy",
+      "scenario": "the_labyrinths_of_lunacy",
       "hidden": true
     },
     {
       "id": "act_2_setup",
       "section": "hidden",
       "kind": "note",
-      "scenario": "in_the_labyrinths_of_lunacy",
+      "scenario": "the_labyrinths_of_lunacy",
       "hidden": true
     },
     {
       "id": "act_3_setup",
       "section": "hidden",
       "kind": "note",
-      "scenario": "in_the_labyrinths_of_lunacy",
+      "scenario": "the_labyrinths_of_lunacy",
       "hidden": true
     },
     {
@@ -4815,136 +4815,136 @@
       "id": "traces_to_nowhere_a",
       "section": "hidden",
       "kind": "note",
-      "scenario": "ttn",
+      "scenario": "traces_to_nowhere",
       "hidden": true
     },
     {
       "id": "traces_to_nowhere_b",
       "section": "hidden",
       "kind": "note",
-      "scenario": "ttn",
+      "scenario": "traces_to_nowhere",
       "hidden": true
     },
     {
       "id": "traces_to_nowhere_c",
       "section": "hidden",
       "kind": "note",
-      "scenario": "ttn",
+      "scenario": "traces_to_nowhere",
       "hidden": true
     },
     {
       "id": "traces_to_nowhere_f",
       "section": "hidden",
       "kind": "note",
-      "scenario": "ttn",
+      "scenario": "traces_to_nowhere",
       "hidden": true
     },
     {
       "id": "traces_to_nowhere_i",
       "section": "hidden",
       "kind": "note",
-      "scenario": "ttn",
+      "scenario": "traces_to_nowhere",
       "hidden": true
     },
     {
       "id": "traces_to_nowhere_j",
       "section": "hidden",
       "kind": "note",
-      "scenario": "ttn",
+      "scenario": "traces_to_nowhere",
       "hidden": true
     },
     {
       "id": "traces_to_nowhere_d_first",
       "section": "hidden",
       "kind": "note",
-      "scenario": "ttn",
+      "scenario": "traces_to_nowhere",
       "hidden": true
     },
     {
       "id": "traces_to_nowhere_d",
       "section": "hidden",
       "kind": "note",
-      "scenario": "ttn",
+      "scenario": "traces_to_nowhere",
       "hidden": true
     },
     {
       "id": "traces_to_nowhere_e",
       "section": "hidden",
       "kind": "note",
-      "scenario": "ttn",
+      "scenario": "traces_to_nowhere",
       "hidden": true
     },
     {
       "id": "traces_to_nowhere_albrecht_is_the_culprit",
       "section": "hidden",
       "kind": "note",
-      "scenario": "ttn",
+      "scenario": "traces_to_nowhere",
       "hidden": true
     },
     {
       "id": "traces_to_nowhere_g_first",
       "section": "hidden",
       "kind": "note",
-      "scenario": "ttn",
+      "scenario": "traces_to_nowhere",
       "hidden": true
     },
     {
       "id": "traces_to_nowhere_g",
       "section": "hidden",
       "kind": "note",
-      "scenario": "ttn",
+      "scenario": "traces_to_nowhere",
       "hidden": true
     },
     {
       "id": "traces_to_nowhere_h",
       "section": "hidden",
       "kind": "note",
-      "scenario": "ttn",
+      "scenario": "traces_to_nowhere",
       "hidden": true
     },
     {
       "id": "traces_to_nowhere_lina_opened_the_door",
       "section": "hidden",
       "kind": "note",
-      "scenario": "ttn",
+      "scenario": "traces_to_nowhere",
       "hidden": true
     },
     {
       "id": "traces_to_nowhere_eurgene_is_not_what_he_seems",
       "section": "hidden",
       "kind": "note",
-      "scenario": "ttn",
+      "scenario": "traces_to_nowhere",
       "hidden": true
     },
     {
       "id": "failed_to_solve_the_case",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "ttn"
+      "scenario": "traces_to_nowhere"
     },
     {
       "id": "saved_lina_husserl",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "ttn"
+      "scenario": "traces_to_nowhere"
     },
     {
       "id": "stopped_eugene_peel",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "ttn"
+      "scenario": "traces_to_nowhere"
     },
     {
       "id": "stopped_albrecht_husserl",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "ttn"
+      "scenario": "traces_to_nowhere"
     },
     {
       "id": "the_culprit_is_still_at_large",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "ttn"
+      "scenario": "traces_to_nowhere"
     },
     {
       "id": "continue_fortune_and_folly_part_2",

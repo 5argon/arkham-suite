@@ -75,7 +75,7 @@ export const chapterTwoSmallCampaigns: Campaign[] = [
 export enum StandaloneScenario {
   CurseOfTheRougarou = 'curse_of_the_rougarou',
   CarnevaleOfHorrors = 'carnevale_of_horrors',
-  TheLabyrinthsOfLunacy = 'in_the_labyrinths_of_lunacy',
+  TheLabyrinthsOfLunacy = 'the_labyrinths_of_lunacy',
   // Guardians of the Abyss — two scenarios in one product.
   GuardiansEternalSlumber = 'the_eternal_slumber',
   GuardiansNightsUsurper = 'the_nights_usurper',
@@ -88,7 +88,19 @@ export enum StandaloneScenario {
   FortuneAndFolly = 'fortune_and_folly_part_1',
   TheMidwinterGala = 'the_midwinter_gala',
   FilmFatale = 'film_fatale',
-  TracesToNowhere = 'traces_to_nowhere_pack',
+  TracesToNowhere = 'traces_to_nowhere',
+
+  // Challenge scenarios: remixes of a scenario. Chapter 1's came with the Parallel Investigators
+  // (and Enthralling Encore as a promotional release), Chapter 2's as print-and-play.
+  ReadOrDie = 'read_or_die',
+  AllOrNothing = 'all_or_nothing',
+  BadBlood = 'bad_blood',
+  ByTheBook = 'by_the_book',
+  RedTideRising = 'red_tide_rising',
+  LaidToRest = 'laid_to_rest',
+  RelicsOfThePast = 'relics_of_the_past',
+  EnthrallingEncore = 'enthralling_encore',
+  WhereTheresSmokeTheresFire = 'where_theres_smoke_theres_fire',
 }
 
 /**
@@ -111,6 +123,7 @@ export const productToStandaloneScenarios: Partial<Record<Product, StandaloneSce
   [Product.FortuneAndFolly]: [StandaloneScenario.FortuneAndFolly],
   [Product.TheMidwinterGala]: [StandaloneScenario.TheMidwinterGala],
   [Product.FilmFatale]: [StandaloneScenario.FilmFatale],
+  [Product.TracesToNowhere]: [StandaloneScenario.TracesToNowhere],
 };
 
 /** Standalone scenarios a {@link Product} provides (empty for non-standalone products). */
