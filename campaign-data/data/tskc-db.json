@@ -1972,6 +1972,46 @@
       "kind": "note",
       "scenario": "core",
       "hidden": true
+    },
+    {
+      "id": "sr_theta_time",
+      "section": "hidden",
+      "kind": "count",
+      "scenario": "dancing_mad",
+      "param": {
+        "type": "count"
+      },
+      "hidden": true
+    },
+    {
+      "id": "sr_psi_time",
+      "section": "hidden",
+      "kind": "count",
+      "scenario": "11_the_coiled_serpent",
+      "param": {
+        "type": "count"
+      },
+      "hidden": true
+    },
+    {
+      "id": "delta_time",
+      "section": "hidden",
+      "kind": "count",
+      "scenario": "16_theory_of_annihilation",
+      "param": {
+        "type": "count"
+      },
+      "hidden": true
+    },
+    {
+      "id": "delta_time_cutoff",
+      "section": "hidden",
+      "kind": "count",
+      "scenario": "16_theory_of_annihilation",
+      "param": {
+        "type": "count"
+      },
+      "hidden": true
     }
   ],
   "achievements": [

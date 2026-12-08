@@ -767,15 +767,13 @@
       "id": "expedition_helped_pilgrim",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "the_western_wall",
-      "hidden": true
+      "scenario": "the_western_wall"
     },
     {
       "id": "expedition_abandoned_pilgrim",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "the_western_wall",
-      "hidden": true
+      "scenario": "the_western_wall"
     },
     {
       "id": "barrier_node",
@@ -906,8 +904,7 @@
       "id": "did_not_confront_the_nightmare",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "sepulchre_of_the_sleeper",
-      "hidden": true
+      "scenario": "sepulchre_of_the_sleeper"
     },
     {
       "id": "halted_cthulhus_awakening",

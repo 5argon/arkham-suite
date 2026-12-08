@@ -1500,8 +1500,7 @@
         "cards": {
           "mode": "choice"
         }
-      },
-      "hidden": true
+      }
     },
     {
       "id": "surviving_investigators",
@@ -1513,8 +1512,7 @@
         "cards": {
           "mode": "choice"
         }
-      },
-      "hidden": true
+      }
     },
     {
       "id": "investigator_survived",
