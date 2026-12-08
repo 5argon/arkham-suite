@@ -9,6 +9,17 @@ export function standaloneKey(catalogue: string, scenario: string): string {
 	return `${catalogue}.${scenario}`;
 }
 
+/** Ends the page key and URL of a Scenario Pack's page counting its Standalone Mode plays alone,
+ *  without its side-story plays inside campaigns. */
+export const STANDALONE_MODE_SUFFIX = '-standalone';
+
+/** A page key's standalone key, and whether it is the page of Standalone Mode plays alone. */
+export function splitStandalonePage(pageKey: string): { key: string; modeOnly: boolean } {
+	return pageKey.endsWith(STANDALONE_MODE_SUFFIX)
+		? { key: pageKey.slice(0, -STANDALONE_MODE_SUFFIX.length), modeOnly: true }
+		: { key: pageKey, modeOnly: false };
+}
+
 /** One standalone play handed to the builders: its page key and its record. */
 export interface StandalonePlayRecord {
 	key: string;

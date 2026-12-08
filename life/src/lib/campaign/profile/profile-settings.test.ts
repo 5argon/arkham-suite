@@ -318,10 +318,16 @@ describe('what the profile shows', () => {
 	});
 
 	it('shows a page or widget only while what it needs shows', () => {
-		const set = (hideCampaigns: boolean, hidePlayerCards: boolean, trackStandalones = true) => ({
+		const set = (
+			hideCampaigns: boolean,
+			hidePlayerCards: boolean,
+			showStandalones = true,
+			separateStandaloneMode = false
+		) => ({
 			showCampaigns: !hideCampaigns,
 			showPlayerCards: !hidePlayerCards,
-			trackStandalones
+			showStandalones,
+			separateStandaloneMode
 		});
 		const needs = ['campaigns', 'standalones', 'playerCards', 'both', 'either'] as const;
 		const row = (hc: boolean, hp: boolean, ts = true) =>
@@ -336,21 +342,32 @@ describe('what the profile shows', () => {
 		expect(isHiddenWidget('standaloneUsage', set(false, false, false))).toBe(true);
 		expect(isHiddenWidget('investigatorUsage', set(true, false))).toBe(false);
 		expect(isHiddenWidget('investigatorUsage', set(false, true))).toBe(true);
+		// Standalone Mode plays apart show only when asked for, and only with the section.
+		expect(shows('standaloneMode', set(false, false))).toBe(false);
+		expect(shows('standaloneMode', set(false, false, true, true))).toBe(true);
+		expect(shows('standaloneMode', set(false, false, false, true))).toBe(false);
 	});
 
 	it("each widget's needs match its page: campaigns off the deck pages, player cards on them", () => {
 		for (const w of WIDGET_CATALOGUE) {
 			const deck = DECK_PANES.some((p) => p === w.primaryPane);
-			const standalone = w.primaryPane === 'standaloneDetail' || w.id === 'standaloneUsage';
+			const standalone =
+				w.primaryPane === 'standaloneDetail' ||
+				w.primaryPane === 'standalonesHome' ||
+				w.id === 'standaloneUsage';
 			expect(
-				deck ? ['playerCards', 'both'] : standalone ? ['standalones'] : ['campaigns'],
+				deck
+					? ['playerCards', 'both']
+					: standalone
+						? ['standalones', 'standaloneMode']
+						: ['campaigns'],
 				w.id
 			).toContain(w.needs);
 		}
 	});
 
 	it("tracks standalones unless turned off, and a campaign's scenarios played as one only when on", () => {
-		expect(resolveProfileSettings(null).trackStandalones).toBe(true);
+		expect(resolveProfileSettings(null).showStandalones).toBe(true);
 		expect(resolveProfileSettings(null).trackCampaignStandalones).toBe(false);
 		expect(resolveProfileSettings(null).showTrauma).toBe(true);
 		expect(resolveProfileSettings({ showTrauma: false } as never).showTrauma).toBe(false);
@@ -358,9 +375,7 @@ describe('what the profile shows', () => {
 			expect(resolveProfileSettings(null)[key], key).toBe(true);
 			expect(resolveProfileSettings({ [key]: false } as never)[key], key).toBe(false);
 		}
-		expect(resolveProfileSettings({ trackStandalones: false } as never).trackStandalones).toBe(
-			false
-		);
+		expect(resolveProfileSettings({ showStandalones: false } as never).showStandalones).toBe(false);
 	});
 });
 

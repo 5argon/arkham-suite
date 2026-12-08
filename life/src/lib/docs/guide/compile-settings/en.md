@@ -51,7 +51,7 @@ Tick the difficulties you play: Easy, Standard, Hard and Expert. Standard and Ha
 
 A campaign played on a difficulty you don't track counts toward nothing its campaign log decides, such as clears, endings and achievements. Its decks still count toward the cards and investigators.
 
-![Campaign clears tracking Standard and Hard, then all four difficulties](./tiers.webp)
+![Campaign Outcomes tracking Standard and Hard, then all four difficulties](./tiers.webp)
 
 **Hide achievements that require a difficulty I don't track** leaves out the achievements only such a difficulty can earn. It is on to start.
 
@@ -63,11 +63,13 @@ A campaign played on a difficulty you don't track counts toward nothing its camp
 
 ### Standalones
 
-**Track standalones** gives Standalone Mode plays a Standalones page, standalone widgets and the rewards they earn. Turn it off if you don't play standalones. Side stories played inside a campaign still count toward it. Player cards are not affected, reward cards included. It is on to start.
+**Show the Standalones section** gives each standalone scenario a page, with a Standalones page listing them, as the campaigns have. Turn it off if you'd rather not show your standalones. Their reward cards still unlock, and their decks still count toward the cards and investigators. It is on to start.
 
-![The profile's pages with standalones untracked, then tracked with a Standalones page](./standalones.webp)
+![The profile's pages without the Standalones section, then with it](./standalones.webp)
 
-**Also track campaign scenarios played in Standalone Mode** counts the scenarios of a campaign you played on their own. Few play that way, so it is off to start.
+**Count campaign scenarios played in Standalone Mode** counts the scenarios of a campaign you played on their own. Few play that way, so it is off to start.
+
+A Scenario Pack can be played on its own in Standalone Mode or as a side-story in a campaign, where the decks bring the campaign's experience and chaos bag. A scenario's page counts both. **Count Standalone Mode plays apart too** gives each Scenario Pack played in Standalone Mode a second page that counts those plays alone. The Standalones page then also has a Standalone Mode Overview and Standalone Mode Outcomes. It is off to start.
 
 ### Trauma, Death, and Insanity
 
@@ -75,21 +77,25 @@ A campaign played on a difficulty you don't track counts toward nothing its camp
 
 ![Roland Banks's Death and Insanity and Trauma: 3 decks driven insane, and the physical and mental trauma of all his decks](./death-insanity.webp)
 
+### Campaign Log Sheets
+
+**Show the campaign log sheets** puts a log sheet button on each campaign of the Calendar. It opens the campaign written on its official campaign log, as **Simulate Physical Log** does in the Logs tab. Off, the sheets are left out of the profile file, which keeps it a little smaller. It is on to start.
+
 ### Killed and Insane on the Campaign Log
 
-**Paste photos instead of names** changes how the campaign log sheet shows the investigators a campaign killed or drove insane: a sepia photo of each is pasted in, in place of their names written in. Killed and insane look the same. Open the sheet with **View Campaign Log** in the Logs tab or the Campaign Archive table. It is off to start.
+**Paste photos instead of names** changes how the campaign log sheet shows the investigators a campaign killed or drove insane: a sepia photo of each is pasted in, in place of their names written in. Killed and insane look the same. Open the sheet with **Simulate Physical Log** in the Logs tab or the Campaign Archive table, or from the Calendar. It is off to start.
 
 ![The Killed and Insane Investigators of a The Dunwich Legacy log: four names written in, then four sepia photos pasted in](./killed-insane.webp)
 
 ### Succeed and Failed
 
-Which resolutions of a scenario count as a success or a failure is our own reading of each scenario. **Show Succeed and Failed** shows them in the scenario widgets, the version tables and the Standalones pages. Untick it if you read them differently: plays take their place, and the resolutions you reached still show. It is on to start.
+Which resolutions of a scenario count as a success or a failure is our own reading of each scenario. **Show Succeed and Failed** shows them in the scenario widgets and the version tables. Untick it if you read them differently: plays take their place, and the resolutions you reached still show. It is on to start.
 
 ![The Dancing Mad widget with Succeed and Failed counts, then with only how often it was played](./scenario-outcomes.webp)
 
 ### Wins and Losses
 
-Which ending of a campaign is a win, a loss or special is our own reading too. **Show wins, losses and special endings** shows it. Untick it and every ending face becomes the ending's number in book order, with the same name when you hover. Everything counted from wins goes: Campaign Clears, the Win/Loss Record, the clear marks on Campaign Overview and the Core Set only clears of The Night of the Zealot. It is on to start.
+Which ending of a campaign is a win, a loss or special is our own reading too. **Show wins, losses and special endings** shows it. Untick it and every ending face becomes the ending's number in book order, with the same name when you hover. Everything counted from wins goes: Campaign Outcomes, the Win/Loss Record, the clear marks on Campaign Overview and the Core Set only clears of The Night of the Zealot. A standalone's resolution is its ending too: its face becomes the resolution's chip (R1, R2, No), Standalone Outcomes goes, and the Standalone Overview lights a scenario once played. It is on to start.
 
 ![Campaign Overview and the Calendar with ending faces and clear marks, then with numbered endings and every played campaign lit](./campaign-outcomes.webp)
 

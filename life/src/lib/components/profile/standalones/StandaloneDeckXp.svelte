@@ -37,7 +37,7 @@
 		{#snippet row(r)}
 			<td class="{widgetTableCell} text-black dark:text-white">
 				{r.label}
-				{#if outcomes.scenario && stat?.bestWinTier === r.tier}
+				{#if outcomes.campaign && stat?.bestWinTier === r.tier}
 					<span class="{COUNT_ACCENT} text-xs">· {m.standalones_best_win()}</span>
 				{/if}
 			</td>

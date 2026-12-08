@@ -1,11 +1,6 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"framework_title_campaign_overview": "Campaign Overview ({cleared}/{total})",
-	"framework_title_clear_grid": "Campaign clears ({cleared}/{total})",
-	"framework_title_clear_grid_chapter_one": "Chapter One campaign clears ({cleared}/{total})",
-	"framework_title_clear_grid_chapter_two": "Chapter Two campaign clears ({cleared}/{total})",
-	"framework_title_solo_clear_grid": "Solo campaign clears ({cleared}/{total})",
-	"framework_title_true_solo_clear_grid": "True solo campaign clears ({cleared}/{total})",
 	"framework_title_win_loss": "Win/Loss record ({wins}W / {plays} plays)",
 	"framework_title_achievements": "Achievements ({earned}/{total})",
 	"framework_title_all_achievements": "All Achievements ({earned}/{total})",
@@ -80,11 +75,11 @@
 	"framework_spoiler_body": "This profile shows campaign logs and endings. They can spoil campaigns you haven't played.",
 	"framework_spoiler_leave": "Leave",
 	"framework_spoiler_hide": "Hide Campaigns",
-	"framework_standalones_untracked": "Standalones are not tracked on this profile. Turn on Track standalones on the Campaigns tab of Compile Settings.",
+	"framework_standalones_untracked": "The Standalones section is hidden on this profile. Turn on Show the Standalones section on the Campaigns tab of Compile Settings.",
 	"framework_everything_hidden": "This profile shows nothing. Turn on Campaigns or Player Cards and Investigators under What the Profile Shows in Compile Settings.",
 	"framework_player_cards_hidden_visitor": "This profile was compiled without Player Cards and Investigators.",
 	"framework_campaigns_hidden_visitor": "This profile was compiled without Campaigns.",
-	"framework_standalones_untracked_visitor": "This profile was compiled without standalones.",
+	"framework_standalones_untracked_visitor": "This profile was compiled without its Standalones section.",
 	"framework_everything_hidden_visitor": "This profile was compiled with nothing to show.",
 	"framework_campaigns_coming_soon": "Campaigns and standalones are coming soon.",
 	"framework_customize_defaults_forced": "Default layouts are forced on in Settings. Changes saved here will not take effect until that is turned off.",
@@ -139,5 +134,7 @@
 	"framework_title_class_usage": "{classes} Card Usage",
 	"framework_title_basic_weaknesses": "Basic Weaknesses Drawn ({drawn}/{total})",
 	"framework_title_investigator_choices": "Deckbuilding Choices",
-	"framework_customize_imported_forbidden": "This profile is read-only. Only your own profiles can be customized."
+	"framework_customize_imported_forbidden": "This profile is read-only. Only your own profiles can be customized.",
+	"framework_title_standalones_overview": "Standalone Overview ({won}/{total})",
+	"framework_title_standalone_mode_overview": "Standalone Mode Overview ({won}/{total})"
 }

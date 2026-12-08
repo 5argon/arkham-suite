@@ -18,7 +18,7 @@
 
 	function stats(s: StandaloneArchiveStat): Stat[] {
 		const out: Stat[] = [{ tally: s.plays, label: m.standalones_stat_plays() }];
-		if (!s.unwinnable && outcomes.scenario)
+		if (!s.unwinnable && outcomes.campaign)
 			out.push(
 				{ value: s.won, label: m.standalones_stat_won() },
 				{ value: s.lost, label: m.standalones_stat_lost() }

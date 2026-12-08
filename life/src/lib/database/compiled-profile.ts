@@ -10,10 +10,10 @@ import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types'
 import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
 
 /** Bumped on every breaking change to the file's shape; see compiled-profile-versions.md. */
-export const COMPILED_PROFILE_VERSION = 1;
+export const COMPILED_PROFILE_VERSION = 2;
 
 /** The oldest format whose blob shapes the current widgets read. */
-const MIN_COMPILED_PROFILE_VERSION = 1;
+const MIN_COMPILED_PROFILE_VERSION = 2;
 
 function omit<T extends object, K extends keyof T>(obj: T, keys: readonly K[]): Omit<T, K> {
 	const out = { ...obj };
@@ -54,7 +54,8 @@ export function stripCompiledProfile(p: ProfilePayload) {
 			...omit(s, ['name']),
 			standalones: s.standalones.map(withoutName)
 		})),
-		standalones: p.standalones.map(withoutName)
+		standalones: p.standalones.map(withoutName),
+		standaloneModeOnly: p.standaloneModeOnly.map(withoutName)
 	};
 }
 

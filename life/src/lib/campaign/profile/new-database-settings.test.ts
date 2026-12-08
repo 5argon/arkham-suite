@@ -66,7 +66,7 @@ describe('the new database questions', () => {
 				tracked: 'two',
 				combineReturnTo: true,
 				chapterTwoCardsOnly: true,
-				trackStandalones: false,
+				showStandalones: false,
 				tiers: ['hard']
 			}),
 			false
@@ -80,7 +80,7 @@ describe('the new database questions', () => {
 			combineReturnTo: true,
 			chapterOneCardsOnly: false,
 			chapterTwoCardsOnly: true,
-			trackStandalones: false,
+			showStandalones: false,
 			trackedDifficulties: ['hard']
 		});
 		expect(s.untrackedProducts).toContain(Product.RevisedCoreSet);
@@ -93,10 +93,15 @@ describe('the new database questions', () => {
 		expect(
 			newDatabaseSettings(with_({ trackCampaignStandalones: true }), false).trackCampaignStandalones
 		).toBe(true);
-		// Ignoring standalones ignores these too.
-		expect(
-			newDatabaseSettings(with_({ trackStandalones: false, trackCampaignStandalones: true }), false)
-				.trackCampaignStandalones
-		).toBe(false);
+		// Hiding the section still counts them, for their reward cards; there are no pages to split.
+		const hidden = newDatabaseSettings(
+			with_({
+				showStandalones: false,
+				trackCampaignStandalones: true,
+				separateStandaloneMode: true
+			}),
+			false
+		);
+		expect([hidden.trackCampaignStandalones, hidden.separateStandaloneMode]).toEqual([true, false]);
 	});
 });

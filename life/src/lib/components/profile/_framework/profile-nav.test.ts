@@ -72,27 +72,28 @@ describe('campaignsNav', () => {
 			]
 		}) as unknown as ProfilePayload;
 
-	it('links every played campaign, by chapter, in campaign order', () => {
+	it('links every tracked campaign, by chapter, in campaign order, dimming those not played', () => {
 		const groups = campaignsNav(data(false), base);
 		expect(groups.map((g) => g.links.map((l) => l.campaignCode))).toEqual([
-			['dwl', 'tsk'],
+			['notz', 'dwl', 'tsk'],
 			['rtdwl'],
 			['boa']
 		]);
-		expect(groups[0].links[1].href).toBe(`${base}/campaigns/tsk`);
+		expect(groups[0].links.map((l) => !!l.unplayed)).toEqual([true, false, false]);
+		expect(groups[0].links[0].href).toBe(`${base}/campaigns/notz`);
 	});
 
 	it('has no Return-to chapter while Return-to boxes are combined', () => {
-		expect(campaignsNav(data(true), base).map((g) => g.links.length)).toEqual([2, 1]);
+		expect(campaignsNav(data(true), base).map((g) => g.links.length)).toEqual([3, 1]);
 	});
 });
 
 describe('homeNav', () => {
-	const labels = (trackStandalones: boolean, tease: boolean) =>
+	const labels = (showStandalones: boolean, tease: boolean) =>
 		homeNav(
 			{
 				...payload,
-				settings: { ...DEFAULT_PROFILE_SETTINGS, trackStandalones }
+				settings: { ...DEFAULT_PROFILE_SETTINGS, showStandalones }
 			} as ProfilePayload,
 			base,
 			tease

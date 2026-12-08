@@ -8,7 +8,6 @@ import type { StandaloneRules } from '$lib/campaign/standalones/rules';
 import { STANDALONE_RULES } from '$lib/campaign/standalones/rules-registry';
 import type { Challenge, ChallengeBlob } from '$lib/campaign/standalones/side/challenges';
 import { cardByCode } from '$lib/card-data';
-import { trackedTierList } from '$lib/campaign/records/tracking';
 import {
 	isCoreAllyL0,
 	costsBetween,
@@ -63,10 +62,13 @@ import { isForbidden } from '$lib/campaign/utils/taboo';
 import { ILLUSTRATORS, type Illustrator } from '$lib/campaign/utils/illustrators';
 import { isCardTracked } from '$lib/campaign/utils/ownership';
 import type { ClearGridRow } from '$lib/campaign/outcomes/clear-status';
-import { playedFamiliesFrom } from '$lib/campaign/profile/profile-slugs';
+import { standaloneTiles, type StandaloneTile } from '$lib/campaign/outcomes/standalone-overview';
+import { trackedProductList } from '$lib/campaign/utils/ownership';
+import StandaloneCalendar from '../standalones/StandaloneCalendar.svelte';
+import StandalonesOutcomes from '../standalones/StandalonesOutcomes.svelte';
+import StandalonesOverview from '../standalones/StandalonesOverview.svelte';
 import { campaignGroupOf } from '$lib/campaign/utils/campaign-group';
 import { campaignCodeForFamily } from '$lib/components/campaign/campaign-identity';
-import type { Difficulty } from '$lib/campaign/profile/profile-settings';
 import type { ProfilePayload } from '$lib/profile/profile-types';
 import * as m from '$lib/paraglide/messages.js';
 import {
@@ -203,31 +205,72 @@ function inChapter(family: string, chapter?: 1 | 2): boolean {
  *  out without it. */
 const campaignOutcomesShown = (c: RenderContext) => c.payload.settings.showCampaignOutcomes;
 
-function clearGrid(
-	rows: (p: ProfilePayload) => ClearGridRow[],
-	title: (a: { cleared: number; total: number }) => string,
-	chapter?: 1 | 2
-): WidgetRenderer {
+/** Every tracked campaign has a page, played or not. */
+const campaignPages = (c: RenderContext): Set<string> =>
+	new Set(c.payload.clearGrid.map((r) => r.family));
+
+/** Which endings each campaign reached. Campaign Overview counts the clears, so the title doesn't. */
+function clearGrid(rows: (p: ProfilePayload) => ClearGridRow[], chapter?: 1 | 2): WidgetRenderer {
 	const inChapterRow = (r: ClearGridRow) => inChapter(r.family, chapter);
 	return {
+		...widget(CampaignClearGrid, (c) => ({
+			grid: c.slice(rows(c.payload)).filter(inChapterRow),
+			trackedDifficulties: c.payload.settings.trackedDifficulties,
+			endings: c.slice(c.payload.endings),
+			pageFamilies: campaignPages(c)
+		})),
+		skip: (c) => !campaignOutcomesShown(c)
+	};
+}
+
+/** The scenarios the Standalones home page lists: those played, in Standalone Mode alone or not,
+ *  and the tracked ones not played yet. */
+const tilesOf = (c: RenderContext, modeOnly: boolean): StandaloneTile[] =>
+	standaloneTiles(
+		modeOnly ? c.payload.standaloneModeOnly : c.payload.standalones,
+		trackedProductList(c.payload.settings.untrackedProducts)
+	);
+
+/** The standalone tiles under their summary; titled with the scenarios won out of those listed,
+ *  unless the profile hides scenario outcomes. */
+/** The Standalone Mode widgets are left out until there is a Standalone Mode play. */
+const noModePlays = (c: RenderContext, modeOnly: boolean): boolean =>
+	modeOnly && !c.payload.standaloneModeOnly.length;
+
+function standalonesOverview(
+	modeOnly: boolean,
+	title: () => string,
+	counted: (a: { won: number; total: number }) => string
+): WidgetRenderer {
+	return {
+		skip: (c) => noModePlays(c, modeOnly),
 		...widget(
-			CampaignClearGrid,
+			StandalonesOverview,
 			(c) => ({
-				grid: c.slice(rows(c.payload)).filter(inChapterRow),
+				tiles: tilesOf(c, modeOnly),
 				trackedDifficulties: c.payload.settings.trackedDifficulties,
-				endings: c.slice(c.payload.endings),
-				playedFamilies: playedFamiliesFrom(c.payload.winLossRecord)
+				modeOnly
 			}),
 			(c) => {
-				const tiers: Difficulty[] = trackedTierList(c.payload.settings.trackedDifficulties);
-				const shown = c.slice(rows(c.payload)).filter(inChapterRow);
-				const cleared = shown.filter((r) =>
-					tiers.some((t) => r.byDifficulty[t] === 'cleared')
-				).length;
-				return title({ cleared, total: shown.length });
+				if (!c.payload.settings.showCampaignOutcomes) return title();
+				const tiles = tilesOf(c, modeOnly);
+				return counted({
+					won: tiles.filter((t) => (t.stat?.won ?? 0) > 0).length,
+					total: tiles.length
+				});
 			}
-		),
-		skip: (c) => !campaignOutcomesShown(c)
+		)
+	};
+}
+
+function standalonesOutcomes(modeOnly: boolean): WidgetRenderer {
+	return {
+		...widget(StandalonesOutcomes, (c) => ({
+			tiles: tilesOf(c, modeOnly),
+			trackedDifficulties: c.payload.settings.trackedDifficulties,
+			modeOnly
+		})),
+		skip: (c) => !c.payload.settings.showCampaignOutcomes || noModePlays(c, modeOnly)
 	};
 }
 
@@ -536,7 +579,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 			endings: c.slice(c.payload.endings),
 			campaigns: c.payload.campaigns,
 			trackedDifficulties: c.payload.settings.trackedDifficulties,
-			playedFamilies: playedFamiliesFrom(c.payload.winLossRecord),
+			pageFamilies: campaignPages(c),
 			logOnly: c.ctx.logOnly
 		}),
 		(c) => {
@@ -554,13 +597,29 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 			});
 		}
 	),
-	clearGrid: clearGrid((p) => p.clearGrid, m.framework_title_clear_grid),
-	clearGridChapterOne: clearGrid((p) => p.clearGrid, m.framework_title_clear_grid_chapter_one, 1),
-	clearGridChapterTwo: clearGrid((p) => p.clearGrid, m.framework_title_clear_grid_chapter_two, 2),
-	soloClearGrid: clearGrid((p) => p.soloClearGrid, m.framework_title_solo_clear_grid),
-	trueSoloClearGrid: clearGrid((p) => p.trueSoloClearGrid, m.framework_title_true_solo_clear_grid),
+	clearGrid: clearGrid((p) => p.clearGrid),
+	clearGridChapterOne: clearGrid((p) => p.clearGrid, 1),
+	clearGridChapterTwo: clearGrid((p) => p.clearGrid, 2),
+	soloClearGrid: clearGrid((p) => p.soloClearGrid),
+	trueSoloClearGrid: clearGrid((p) => p.trueSoloClearGrid),
+	standalonesOverview: standalonesOverview(
+		false,
+		m.widget_standalones_overview,
+		m.framework_title_standalones_overview
+	),
+	standalonesOutcomes: standalonesOutcomes(false),
+	standaloneModeOverview: standalonesOverview(
+		true,
+		m.widget_standalone_mode_overview,
+		m.framework_title_standalone_mode_overview
+	),
+	standaloneModeOutcomes: standalonesOutcomes(true),
+	standaloneCalendar: widget(StandaloneCalendar, (c) => ({ stats: c.payload.standalones })),
 	calendar: {
-		...widget(CalendarTimeline, (c) => ({ calendar: c.slice(c.payload.calendar) })),
+		...widget(CalendarTimeline, (c) => ({
+			calendar: c.slice(c.payload.calendar),
+			logSheets: c.payload.settings.showLogSheets ? c.payload.logSheets : {}
+		})),
 		skip: (c) => !c.slice(c.payload.calendar).length
 	},
 	traumaTally: widget(TraumaTallyView, (c) => ({ tally: c.payload.traumaTally, family: c.family })),

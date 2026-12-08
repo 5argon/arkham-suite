@@ -129,6 +129,8 @@
 	"database_new_step_chapter": "Chapter {chapter}",
 	"database_new_track": "Track them",
 	"database_new_ignore": "Ignore them",
+	"database_new_show": "Show it",
+	"database_new_hide": "Hide it",
 	"database_new_return_to": "Return-to campaigns",
 	"database_new_return_to_apart": "Keep them apart from the original campaign",
 	"database_new_return_to_combine": "Combine them with the original campaign",
@@ -137,9 +139,12 @@
 	"database_new_count_them": "Count them",
 	"database_new_leave_out": "Leave them out",
 	"database_new_step_standalones": "Standalones",
-	"database_new_standalones_question": "Standalones",
-	"database_new_standalones_help": "Ignoring them leaves out the Standalones page, standalone widgets and the rewards standalones earn. Side stories played inside a campaign still count toward it.",
+	"database_new_standalones_question": "The Standalones section",
+	"database_new_standalones_help": "It gives each standalone scenario a page, as the campaigns have. Hidden, their reward cards still unlock.",
 	"database_new_step_difficulty": "Difficulty",
 	"database_new_campaign_standalones_question": "Campaign scenarios played in Standalone Mode",
-	"database_new_campaign_standalones_help": "Any campaign scenario can be played on its own in Standalone Mode. Few play this way."
+	"database_new_campaign_standalones_help": "Any campaign scenario can be played on its own in Standalone Mode. Few play this way.",
+	"database_new_separate_question": "Scenario Packs played in Standalone Mode",
+	"database_new_separate_together": "Count them with the side-stories",
+	"database_new_separate_apart": "Also count them apart"
 }

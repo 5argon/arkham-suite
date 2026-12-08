@@ -19,6 +19,7 @@ import {
 } from './document';
 import { makeCompiledProfileFile } from './compiled-profile';
 import { ACCOUNT_SUBJECT } from './profile-cache';
+import { standalonesToEntries } from '$lib/campaign/records/recorded-state';
 import { buildSubjectPayload, segmentSignatures } from './profile-local';
 import type { ProfilePayload } from '$lib/profile/profile-types';
 import { databaseWithPlayer } from './test-database';
@@ -144,14 +145,21 @@ describe('displayInProfile gates campaign existence, never statistics', () => {
 		expect(deck?.cards.length).toBeGreaterThan(0);
 	});
 
-	it('a visibility edit invalidates ONLY the meta signature', () => {
+	it('a visibility edit invalidates ONLY the meta signature, and the log sheets while shown', () => {
 		const { doc, c1 } = build();
+		doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, showLogSheets: false });
 		const s0 = segmentSignatures(doc, ACCOUNT_SUBJECT);
 		updateRecordGeneral(doc, c1.id, { displayInProfile: 'hidden' });
 		const s1 = segmentSignatures(doc, ACCOUNT_SUBJECT);
 		expect(s1.meta).not.toBe(s0.meta);
 		expect(s1.cards).toBe(s0.cards);
 		expect(s1.logs).toBe(s0.logs);
+
+		// A hidden campaign's log sheet leaves the logs segment.
+		doc.profileSettings = JSON.stringify(DEFAULT_PROFILE_SETTINGS);
+		const s2 = segmentSignatures(doc, ACCOUNT_SUBJECT);
+		updateRecordGeneral(doc, c1.id, { displayInProfile: 'visible' });
+		expect(segmentSignatures(doc, ACCOUNT_SUBJECT).logs).not.toBe(s2.logs);
 	});
 });
 
@@ -508,7 +516,7 @@ describe('free decks (recorded without a campaign)', () => {
 });
 
 describe('untracked standalones', () => {
-	it('leave out the standalones and their rewards, but not their decks', () => {
+	it('hide the Standalones section, but not their rewards or their decks', () => {
 		const { doc, aCode } = build();
 		const sa = createStandalone(doc, {
 			source: 'pack',
@@ -522,16 +530,45 @@ describe('untracked standalones', () => {
 			investigator: '01001',
 			versions: version({ '01039': 1 })
 		});
-		const tracked = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
-		expect(tracked.standalones.map((s) => s.scenario)).toEqual(['curse_of_the_rougarou']);
-		expect(tracked.rewards.some((r) => r.catalogue === 'side')).toBe(true);
+		const shown = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		expect(shown.standalones.map((s) => s.scenario)).toEqual(['curse_of_the_rougarou']);
+		expect(shown.rewards.some((r) => r.catalogue === 'side')).toBe(true);
 
-		doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, trackStandalones: false });
-		const untracked = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
-		expect(untracked.standalones).toEqual([]);
-		expect(untracked.standaloneUsage).toEqual([]);
-		expect(untracked.rewards.some((r) => r.catalogue === 'side')).toBe(false);
-		expect(untracked.cardsInPlay['01039']).toBe(1);
+		doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, showStandalones: false });
+		const hidden = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		expect(hidden.standalones).toEqual([]);
+		expect(hidden.standaloneUsage).toEqual([]);
+		expect(hidden.rewards.some((r) => r.catalogue === 'side')).toBe(true);
+		expect(hidden.cardsInPlay['01039']).toBe(1);
+	});
+
+	it('count Standalone Mode plays apart from the side stories only when asked', () => {
+		const { doc, c1 } = build();
+		const sa = createStandalone(doc, {
+			source: 'pack',
+			campaignCode: 'side',
+			scenario: 'curse_of_the_rougarou',
+			title: 'Rougarou'
+		});
+		addParticipant(doc, sa.id, doc.players[0]);
+		c1.logs.push(
+			...standalonesToEntries([{ standalone: 'curse_of_the_rougarou', resolution: 'R2' }])
+		);
+		const together = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		const both = together.standalones.find((s) => s.scenario === 'curse_of_the_rougarou');
+		expect([both?.archivePlays, both?.insertedPlays]).toEqual([1, 1]);
+		expect(together.standaloneModeOnly).toEqual([]);
+
+		doc.profileSettings = JSON.stringify({
+			...DEFAULT_PROFILE_SETTINGS,
+			separateStandaloneMode: true
+		});
+		const apart = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		const alone = apart.standaloneModeOnly.find((s) => s.scenario === 'curse_of_the_rougarou');
+		expect([alone?.archivePlays, alone?.insertedPlays, alone?.plays.total]).toEqual([1, 0, 1]);
+		expect(apart.standalones.find((s) => s.scenario === 'curse_of_the_rougarou')?.plays.total).toBe(
+			2
+		);
 	});
 });
 
@@ -557,7 +594,7 @@ describe("a campaign's scenarios played in Standalone Mode", () => {
 
 		doc.profileSettings = JSON.stringify({
 			...DEFAULT_PROFILE_SETTINGS,
-			trackStandalones: false,
+			showStandalones: false,
 			trackCampaignStandalones: true
 		});
 		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).standalones).toEqual([]);
@@ -676,5 +713,18 @@ describe('resolutions read from the campaign log', () => {
 		expect(dancingMad(p, false)?.visited).toEqual(['R1', 'R2']);
 		expect(dancingMad(p, true)?.visited).toEqual(['R1']);
 		expect(dancingMad(p, true)?.failed?.total).toBe(1);
+	});
+});
+
+describe('campaign log sheets', () => {
+	it('are compiled for the Calendar campaigns only while the profile shows them', () => {
+		const { doc, c1, c2 } = build();
+		c2.displayInProfile = 'hidden';
+		const shown = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		expect(Object.keys(shown.logSheets)).toEqual([c1.id]);
+		expect(shown.logSheets[c1.id]['inv.0.investigator']).toBeDefined();
+
+		doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, showLogSheets: false });
+		expect(buildSubjectPayload(doc, ACCOUNT_SUBJECT).logSheets).toEqual({});
 	});
 });

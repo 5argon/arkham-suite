@@ -62,15 +62,19 @@ export type CampaignGroup = 'chapterOne' | 'chapterOneReturnTo' | 'chapterTwo';
 
 /** What a widget or page is read from, for the settings that hide either: `campaigns` (campaign
  *  records), `standalones` (Standalone Mode plays, hidden with the campaigns or on their own),
+ *  `standaloneMode` (Standalone Mode plays counted apart from side stories, only when asked for),
  *  `playerCards` (decks), or `both`, hidden when either is. A page can also need `either`, hidden
  *  only when both are. */
-export type Needs = 'campaigns' | 'standalones' | 'playerCards' | 'both';
+export type Needs = 'campaigns' | 'standalones' | 'standaloneMode' | 'playerCards' | 'both';
 export type PageNeeds = Needs | 'either';
 
 /** Whether the profile's settings show what a widget or page needs. */
 export function shows(
 	needs: PageNeeds,
-	settings: Pick<ProfileSettings, 'showCampaigns' | 'showPlayerCards' | 'trackStandalones'>
+	settings: Pick<
+		ProfileSettings,
+		'showCampaigns' | 'showPlayerCards' | 'showStandalones' | 'separateStandaloneMode'
+	>
 ): boolean {
 	const campaigns = settings.showCampaigns;
 	const playerCards = settings.showPlayerCards;
@@ -78,7 +82,9 @@ export function shows(
 		case 'campaigns':
 			return campaigns;
 		case 'standalones':
-			return campaigns && settings.trackStandalones;
+			return campaigns && settings.showStandalones;
+		case 'standaloneMode':
+			return campaigns && settings.showStandalones && settings.separateStandaloneMode;
 		case 'playerCards':
 			return playerCards;
 		case 'both':
@@ -97,6 +103,7 @@ export type PaneId =
 	| 'home'
 	| 'campaignsHome'
 	| 'campaignDetail'
+	| 'standalonesHome'
 	| 'standaloneDetail'
 	| 'cardsHome'
 	| 'cardClassDetail'
@@ -119,6 +126,7 @@ export type SharedPaneId = Exclude<PaneId, 'campaignDetail' | 'standaloneDetail'
 export const SHARED_PANES: readonly SharedPaneId[] = [
 	'home',
 	'campaignsHome',
+	'standalonesHome',
 	'cardsHome',
 	'cardClassDetail',
 	'cardsCore',
@@ -163,9 +171,12 @@ export interface ProfileSettings {
 	untrackedProducts: Product[];
 	/** Difficulties whose plays count; `[]` = every difficulty. */
 	trackedDifficulties: Difficulty[];
-	/** Standalone Mode plays count, with a Standalones page and standalone widgets. Off leaves them
-	 *  out of every campaign stat; side stories played inside a campaign still count with it. */
-	trackStandalones: boolean;
+	/** Show the Standalones section: its pages and every standalone widget. Off, the plays still
+	 *  unlock their reward cards. */
+	showStandalones: boolean;
+	/** Give each Scenario Pack played in Standalone Mode a second page (`<scenario>-standalone`)
+	 *  counting those plays alone, without its side-story plays inside campaigns. */
+	separateStandaloneMode: boolean;
 	/** With them, a campaign's own scenarios played in Standalone Mode count too, not only the
 	 *  Scenario Packs'. Few play that way, so it starts off. */
 	trackCampaignStandalones: boolean;
@@ -173,6 +184,9 @@ export interface ProfileSettings {
 	hideUntrackedDifficultyAchievements: boolean;
 	/** Show the trauma, death and insanity recorded on campaign decks, on the Investigators pages. */
 	showTrauma: boolean;
+	/** Let each campaign on the Calendar open on its official campaign log sheet. Off, the sheets
+	 *  are not compiled into the profile at all. */
+	showLogSheets: boolean;
 	/** On the campaign log sheet, paste a sepia photo of each killed or insane investigator in place of
 	 *  writing their name. */
 	killedAndInsanePhotos: boolean;
@@ -238,9 +252,15 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 		campaignsHome: [
 			full('campaignOverview'),
 			full('clearGrid'),
-			split('campaignsPlayed', 'winLossRecord'),
 			full('allAchievements'),
 			full('calendar')
+		],
+		standalonesHome: [
+			full('standalonesOverview'),
+			full('standalonesOutcomes'),
+			full('standaloneModeOverview'),
+			full('standaloneModeOutcomes'),
+			full('standaloneCalendar')
 		],
 		cardsHome: [
 			full('cardInsights'),
@@ -440,10 +460,12 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	version: 1,
 	untrackedProducts: [],
 	trackedDifficulties: ['standard', 'hard'],
-	trackStandalones: true,
+	showStandalones: true,
+	separateStandaloneMode: false,
 	trackCampaignStandalones: false,
 	hideUntrackedDifficultyAchievements: true,
 	showTrauma: true,
+	showLogSheets: true,
 	killedAndInsanePhotos: false,
 	showScenarioOutcomes: true,
 	showCampaignOutcomes: true,
@@ -584,10 +606,12 @@ export function resolveProfileSettings(
 			ALL_DIFFICULTIES,
 			DEFAULT_PROFILE_SETTINGS.trackedDifficulties
 		),
-		trackStandalones: p.trackStandalones !== false,
+		showStandalones: p.showStandalones !== false,
+		separateStandaloneMode: p.separateStandaloneMode === true,
 		trackCampaignStandalones: p.trackCampaignStandalones === true,
 		hideUntrackedDifficultyAchievements: p.hideUntrackedDifficultyAchievements !== false,
 		showTrauma: p.showTrauma !== false,
+		showLogSheets: p.showLogSheets !== false,
 		killedAndInsanePhotos: p.killedAndInsanePhotos === true,
 		showScenarioOutcomes: p.showScenarioOutcomes !== false,
 		showCampaignOutcomes: p.showCampaignOutcomes !== false,

@@ -23,6 +23,13 @@ import {
 import { campaignGroupOf } from '$lib/campaign/utils/campaign-group';
 import { resolveCardSubpageSlug } from '$lib/campaign/profile/profile-card-subpages';
 import { campaignName } from '$lib/database/record-names';
+import { scenarioName } from '$lib/campaign/records/campaign-log-source';
+import type { StandaloneArchiveStat } from '$lib/campaign/outcomes/standalone-archives';
+import { STANDALONE_MODE_SUFFIX, splitStandalonePage } from '$lib/campaign/standalones/define';
+import { STANDALONE_GROUPS } from '$lib/campaign/standalones/standalone-product';
+import { standaloneTiles, type StandaloneTile } from '$lib/campaign/outcomes/standalone-overview';
+import { trackedProductList } from '$lib/campaign/utils/ownership';
+import { STANDALONE_GROUP_LABEL } from '../standalones/standalone-faces';
 import * as m from '$lib/paraglide/messages.js';
 import type { ProfilePayload } from '$lib/profile/profile-types';
 import { classTone } from '../_primitives/class-tone';
@@ -63,6 +70,10 @@ export interface NavLink {
 	tone?: string;
 	/** Drawn as the campaign's square instead of a text button; the label shows on hover. */
 	campaignCode?: string;
+	/** Drawn as the standalone scenario's square, the same way. */
+	standalone?: { catalogue: string; scenario: string };
+	/** A square of something not played yet, dimmed; its page shows nothing played. */
+	unplayed?: boolean;
 	/** Drawn with a shorter text in place of the label. */
 	icon?: LabelIcon;
 	/** Not in this build yet: drawn greyed out as a teaser, leading nowhere. */
@@ -115,13 +126,19 @@ export function profileCrumbs(pathname: string, base: string, payload: ProfilePa
 		}
 	} else if (section === 'standalones') {
 		out.push({ label: m.framework_page_crumb_standalones(), href: `${base}/standalones` });
-		// standalones / (pack | campaign) / [campaign] / scenario
-		const scenario = tail.length > 2 ? tail[tail.length - 1] : undefined;
-		if (scenario)
+		// standalones / (pack | campaign) / [campaign] / scenario[-standalone]
+		const segment = tail.length > 2 ? tail[tail.length - 1] : undefined;
+		if (segment) {
+			const { key: scenario, modeOnly } = splitStandalonePage(segment);
+			const catalogue = tail[1] === 'campaign' ? tail[2] : 'side';
+			const name =
+				payload.standalones.find((s) => s.scenario === scenario)?.name ??
+				scenarioName(catalogue, scenario);
 			out.push({
-				label: payload.standalones.find((s) => s.scenario === scenario)?.name ?? scenario,
+				label: modeOnly ? m.standalones_mode_page_title({ name }) : name,
 				href: `${base}/${tail.join('/')}`
 			});
+		}
 	}
 	return out;
 }
@@ -167,7 +184,7 @@ export function homeNav(
 	const links = sections.flatMap((s): NavLink[] => {
 		// The teaser leaves out the standalones a profile doesn't track.
 		if (teaseCampaigns && (s.needs === 'campaigns' || s.needs === 'standalones'))
-			return s.needs === 'standalones' && !data.settings.trackStandalones
+			return s.needs === 'standalones' && !data.settings.showStandalones
 				? []
 				: [{ ...s.link, comingSoon: true }];
 		return s.when !== false && shows(s.needs, data.settings) ? [s.link] : [];
@@ -244,19 +261,58 @@ const CHAPTER_TITLE: Record<CampaignGroup, () => string> = {
 	chapterTwo: m.home_overview_group_chapter_two
 };
 
-/** Every played campaign's page, by chapter. Return-to boxes combined into their original have no
- *  page, so none shows. */
+/** Every tracked campaign's page by chapter, those not played yet dimmed. Return-to boxes combined
+ *  into their original have no page, so none shows. */
 export function campaignsNav(data: ProfilePayload, base: string): NavGroup[] {
 	const played = playedFamiliesFrom(data.winLossRecord);
-	const rows = data.clearGrid.filter((r) => played.has(r.family));
 	return ALL_CAMPAIGN_GROUPS.map((group): NavGroup => ({
 		title: CHAPTER_TITLE[group](),
-		links: rows
+		links: data.clearGrid
 			.filter((r) => campaignGroupOf(slugForFamily(r.family)) === group)
 			.map((r) => ({
 				label: r.name,
 				href: `${base}/campaigns/${slugForFamily(r.family)}`,
-				campaignCode: slugForFamily(r.family)
+				campaignCode: slugForFamily(r.family),
+				unplayed: !played.has(r.family)
 			}))
 	})).filter((g) => g.links.length);
+}
+
+/** A standalone scenario's page: its Scenario Pack's, or its campaign's. */
+export function standaloneHref(
+	base: string,
+	s: Pick<StandaloneArchiveStat, 'catalogueCode' | 'scenario'>,
+	modeOnly = false
+): string {
+	return s.catalogueCode === 'side'
+		? `${base}/standalones/pack/${s.scenario}${modeOnly ? STANDALONE_MODE_SUFFIX : ''}`
+		: `${base}/standalones/campaign/${s.catalogueCode}/${s.scenario}`;
+}
+
+/** Every tracked standalone scenario's page by kind, as the Standalone Overview groups them, those
+ *  not played yet dimmed; then the pages of the Scenario Packs' Standalone Mode plays alone, when the
+ *  profile keeps them apart. */
+export function standalonesNav(data: ProfilePayload, base: string): NavGroup[] {
+	const tiles = standaloneTiles(
+		data.standalones,
+		trackedProductList(data.settings.untrackedProducts)
+	);
+	const link = (t: StandaloneTile, modeOnly = false): NavLink => ({
+		label: modeOnly ? m.standalones_mode_page_title({ name: t.name }) : t.name,
+		href: standaloneHref(base, { catalogueCode: t.catalogue, scenario: t.scenario }, modeOnly),
+		standalone: { catalogue: t.catalogue, scenario: t.scenario },
+		unplayed: !t.stat
+	});
+	const groups = STANDALONE_GROUPS.map((group): NavGroup => ({
+		title: STANDALONE_GROUP_LABEL[group](),
+		links: tiles.filter((t) => t.group === group).map((t) => link(t))
+	}));
+	const modeTiles = standaloneTiles(data.standaloneModeOnly, []).filter(
+		(t) => t.stat && t.catalogue === 'side'
+	);
+	groups.splice(STANDALONE_GROUPS.indexOf('campaign'), 0, {
+		title: m.standalones_nav_mode(),
+		links: modeTiles.map((t) => link(t, true))
+	});
+	return groups.filter((g) => g.links.length);
 }

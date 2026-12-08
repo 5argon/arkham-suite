@@ -49,7 +49,7 @@
 			</td>
 			<td class={widgetTableCell}>
 				<div class="flex items-center gap-2">
-					{#if h.verdict && outcomes.scenario}
+					{#if h.verdict && outcomes.campaign}
 						<OutcomeFace
 							kind={h.verdict === 'won' ? 'win' : 'loss'}
 							label={outcomeLabel(h.verdict === 'won' ? 'win' : 'loss')}
@@ -57,7 +57,7 @@
 					{/if}
 					{#if h.resolution}
 						<ResolutionChips ids={[h.resolution]} visited={new Set([h.resolution])} />
-					{:else if !h.verdict || !outcomes.scenario}
+					{:else if !h.verdict || !outcomes.campaign}
 						<span class="text-primary-400 text-xs">{m.shared_outcome_none()}</span>
 					{/if}
 				</div>

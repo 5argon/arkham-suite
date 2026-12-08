@@ -48,7 +48,7 @@
 		endings,
 		campaigns,
 		trackedDifficulties,
-		playedFamilies,
+		pageFamilies,
 		logOnly = false
 	}: {
 		grid: ClearGridRow[];
@@ -58,7 +58,7 @@
 		campaigns: ProfileCampaign[];
 		trackedDifficulties: Difficulty[];
 		/** Families with a campaign page to link to. */
-		playedFamilies: ReadonlySet<string>;
+		pageFamilies: ReadonlySet<string>;
 		/** Hides endings known only from the Extra tab. */
 		logOnly?: boolean;
 	} = $props();
@@ -219,7 +219,7 @@
 					{#each groupTiles as tile (tile.family)}
 						{@const code = campaignCodeForFamily(tile.family)}
 						{@const href =
-							profile && playedFamilies.has(tile.family)
+							profile && pageFamilies.has(tile.family)
 								? `${profile.base}/campaigns/${slugForFamily(tile.family)}`
 								: undefined}
 						<li>

@@ -5,15 +5,20 @@ import { STANDALONE_RULES } from '../../../standalones/rules-registry';
 import { CHALLENGES } from '../../../standalones/side/challenges';
 import type { ProfileRow } from '../../profile-settings';
 import { full, split } from '../../widget-def';
+import { splitStandalonePage } from '../../../standalones/define';
 
-/** A standalone page key's catalogue and scenario, when campaign-data knows both. */
-export function parseStandaloneKey(key: string): { catalogue: string; scenario: string } | null {
+/** A standalone page key's catalogue and scenario, when campaign-data knows both. Only a Scenario
+ *  Pack has a page of its Standalone Mode plays alone. */
+export function parseStandaloneKey(
+	pageKey: string
+): { catalogue: string; scenario: string; modeOnly: boolean } | null {
+	const { key, modeOnly } = splitStandalonePage(pageKey);
 	const dot = key.indexOf('.');
 	if (dot < 1) return null;
 	const catalogue = key.slice(0, dot);
 	const scenario = key.slice(dot + 1);
 	const known = getCampaignLog(catalogue)?.db.scenarioMeta?.some((m) => m.id === scenario);
-	return known ? { catalogue, scenario } : null;
+	return known && (!modeOnly || catalogue === 'side') ? { catalogue, scenario, modeOnly } : null;
 }
 
 export function challengeFor(key: string) {
@@ -24,8 +29,12 @@ export function challengeFor(key: string) {
 }
 
 /** Whether a shared standalone widget has anything to show on this page. */
-export function standaloneWidgetFits(id: string, key: string): boolean {
+export function standaloneWidgetFits(id: string, pageKey: string): boolean {
+	const key = splitStandalonePage(pageKey).key;
 	switch (id) {
+		// Every play of the page of Standalone Mode plays alone is one.
+		case 'standaloneSources':
+			return !splitStandalonePage(pageKey).modeOnly;
 		case 'standaloneReward': {
 			const parsed = parseStandaloneKey(key);
 			const code = parsed && getCampaignLog(parsed.catalogue)?.db.code;
@@ -73,4 +82,17 @@ export function standaloneLayout(
 		'standaloneDeckXp'
 	];
 	return [...(own.lead ?? []).map(full), ...pairRows(halves), full('standalonePlays')];
+}
+
+/** A page's default rows without some widgets; a split row that loses one half becomes full. */
+export function withoutWidgets(rows: ProfileRow[], ids: readonly string[]): ProfileRow[] {
+	const kept = (id: string | undefined) => id !== undefined && !ids.includes(id);
+	return rows.flatMap((row): ProfileRow[] => {
+		if (row.kind === 'full') return row.slot && !kept(row.slot.id) ? [] : [row];
+		const left = row.left && kept(row.left.id) ? row.left : null;
+		const right = row.right && kept(row.right.id) ? row.right : null;
+		if (left && right) return [row];
+		const one = left ?? right;
+		return one ? [{ kind: 'full', slot: one }] : [];
+	});
 }

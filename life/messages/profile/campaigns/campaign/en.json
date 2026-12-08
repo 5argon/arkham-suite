@@ -1,7 +1,7 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"campaign_detail_head_fallback": "Campaign",
-	"campaign_detail_not_played": "You haven't played that campaign, or it isn't recognized.",
+	"campaign_detail_not_played": "That campaign isn't tracked on this profile, or it isn't recognized.",
 	"campaign_achievements_earned_on": "Earned on {tiers}",
 	"campaign_chips_total": "Total {count}",
 	"campaign_chips_total_breakdown": "Total {count} ({breakdown})",

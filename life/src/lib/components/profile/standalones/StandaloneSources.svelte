@@ -1,4 +1,4 @@
-<!-- @component How a standalone scenario was played: as its own archive or as a side story inside a campaign, and which campaigns it was played inside most. -->
+<!-- @component How a standalone scenario was played: as its own archive or as a side story inside a campaign, both together, and which campaigns it was played inside most. -->
 <script lang="ts">
 	import { getCampaignLog } from '@5argon/arkham-campaign-data';
 	import { ProductIcon } from '@5argon/arkham-icon';
@@ -36,8 +36,9 @@
 				{
 					keepEmpty: true,
 					stats: [
-						{ value: stat.archivePlays ?? 0, label: m.standalones_sources_archive() },
-						{ value: stat.insertedPlays, label: m.standalones_sources_inserted() }
+						{ value: stat.archivePlays, label: m.standalones_sources_archive() },
+						{ value: stat.insertedPlays, label: m.standalones_sources_inserted() },
+						{ tally: stat.plays, label: m.standalones_sources_total() }
 					]
 				}
 			]}

@@ -8,7 +8,9 @@
 	import { WIDGET_BY_ID, isHiddenWidget } from '$lib/campaign/profile/profile-widgets';
 	import type { WidgetDef } from '$lib/campaign/profile/widget-def';
 	import type { ProfilePayload } from '$lib/profile/profile-types';
-	import { standaloneKey } from '$lib/campaign/standalones/define';
+	import { splitStandalonePage, standaloneKey } from '$lib/campaign/standalones/define';
+	import { unplayedStandaloneStat } from '$lib/campaign/outcomes/standalone-archives';
+	import { parseStandaloneKey } from '$lib/campaign/profile/widgets/standalone/layout';
 	import NonLogPlaceholder from '../_primitives/NonLogPlaceholder.svelte';
 	import WidgetFrame from '../_primitives/WidgetFrame.svelte';
 	import { jumpToHash } from './widget-anchor';
@@ -29,7 +31,8 @@
 		payload: ProfilePayload;
 		/** Set on a campaign detail page. */
 		campaign?: { slug: string; family: string } | null;
-		/** Set on a standalone page: its page key (`side.ttn`). */
+		/** Set on a standalone page: its page key (`side.ttn`, or `side.ttn-standalone` for its Standalone
+		 *  Mode plays alone). */
 		standalone?: string | null;
 		/** Set on a class detail page. */
 		classFilter?: string | null;
@@ -51,20 +54,27 @@
 	const scenariosFromLog = $derived(
 		payload.scenariosFromLog.find((s) => s.family === family) ?? null
 	);
+	const standalonePage = $derived(standalone ? splitStandalonePage(standalone) : null);
 	const blob = $derived(
-		standalone
-			? ((payload.standaloneBespoke as Record<string, unknown> | undefined)?.[standalone] ?? null)
+		standalonePage
+			? ((
+					(standalonePage.modeOnly
+						? payload.standaloneModeOnlyBespoke
+						: payload.standaloneBespoke) as Record<string, unknown>
+				)[standalonePage.key] ?? null)
 			: family
 				? ((payload.campaignBespoke as Record<string, unknown>)[family] ?? null)
 				: null
 	);
-	const standaloneStat = $derived(
-		standalone
-			? (payload.standalones.find(
-					(s) => standaloneKey(s.catalogueCode, s.scenario) === standalone
-				) ?? null)
-			: null
-	);
+	/** A scenario not played yet has its page too, with nothing played. */
+	const standaloneStat = $derived.by(() => {
+		if (!standalonePage) return null;
+		const played = (
+			standalonePage.modeOnly ? payload.standaloneModeOnly : payload.standalones
+		).find((s) => standaloneKey(s.catalogueCode, s.scenario) === standalonePage.key);
+		const parsed = parseStandaloneKey(standalonePage.key);
+		return played ?? (parsed ? unplayedStandaloneStat(parsed.catalogue, parsed.scenario) : null);
+	});
 
 	/** Leaves out a widget whose renderer skips this page and one the profile's settings hide; a
 	 *  split row that loses one half becomes full, an empty one goes. */

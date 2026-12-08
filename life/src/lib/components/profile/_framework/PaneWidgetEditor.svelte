@@ -44,7 +44,8 @@
 
 	function defaultRows() {
 		if (campaign != null) return defaultCampaignLayout(campaign);
-		if (standalone != null) return defaultStandaloneLayout(standalone);
+		if (standalone != null)
+			return defaultStandaloneLayout(standalone, initialSettings.separateStandaloneMode);
 		return freshDefaultPanes()[pane as SharedPaneId];
 	}
 

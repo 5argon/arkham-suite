@@ -24,8 +24,7 @@ export function resolutionLabel(id: string): string {
 /** Compact label for a resolution chip, e.g. `R1` → "R1", `no_resolution` → "No". */
 export function resolutionShort(id: string): string {
 	if (/^R\d+$/.test(id)) return id;
-	if (id === 'no_resolution') return m.shared_resolution_short_none();
-	if (id.startsWith('no_resolution_'))
-		return m.shared_resolution_short_none_tail({ tail: id.slice('no_resolution_'.length) });
+	// Every way of ending without a resolution is "No"; hovering names which.
+	if (id.startsWith('no_resolution')) return m.shared_resolution_short_none();
 	return id;
 }

@@ -55,7 +55,8 @@
 			onmouseenter={(e) => tip.show(labelWithVerdict(id), tally ? tallyText(tally) : '', e)}
 			onmouseleave={tip.hide}
 			class={[
-				'cursor-default rounded px-1.5 py-0.5 text-xs font-semibold tabular-nums',
+				// One width for every chip, so a column of them lines up.
+				'min-w-[2.5em] cursor-default rounded px-1.5 py-0.5 text-center text-xs font-semibold tabular-nums',
 				visited.has(id)
 					? 'bg-secondary-500 text-white'
 					: 'bg-primary-100 dark:bg-primary-800 text-primary-400 dark:text-primary-600'

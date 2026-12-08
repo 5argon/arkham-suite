@@ -7,6 +7,7 @@
 	import SubjectName from '$lib/components/SubjectName.svelte';
 	import SubjectNames from '$lib/components/SubjectNames.svelte';
 	import CampaignSquare from '$lib/components/campaign/CampaignSquare.svelte';
+	import StandaloneSquare from '$lib/components/campaign/StandaloneSquare.svelte';
 	import ComingSoon from '$lib/components/ComingSoon.svelte';
 	import HoverTip from '../_primitives/HoverTip.svelte';
 	import { HoverTipState } from '../_primitives/hover-tip.svelte';
@@ -253,9 +254,9 @@
 						<FaIcon icon={FaIconType.Magnify} />
 						{@render linkLabel(group.choose.label, undefined, group.choose.card)}
 					</button>
-				{:else if group.links.every((l) => l.campaignCode)}
+				{:else if group.links.every((l) => l.campaignCode || l.standalone)}
 					<ul class="flex flex-wrap gap-2">
-						{#each group.links as link (link.href)}
+						{#each group.links as link (link.href + link.label)}
 							<li>
 								<a
 									href={link.href}
@@ -267,7 +268,20 @@
 									onmouseenter={(e) => tip.showText(link.label, e)}
 									onmouseleave={tip.hide}
 								>
-									<CampaignSquare campaignCode={link.campaignCode ?? ''} compact />
+									{#if link.standalone}
+										<StandaloneSquare
+											catalogue={link.standalone.catalogue}
+											scenario={link.standalone.scenario}
+											dimmed={link.unplayed}
+											compact
+										/>
+									{:else}
+										<CampaignSquare
+											campaignCode={link.campaignCode ?? ''}
+											dimmed={link.unplayed}
+											compact
+										/>
+									{/if}
 								</a>
 							</li>
 						{/each}

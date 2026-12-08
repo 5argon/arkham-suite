@@ -29,7 +29,11 @@ export function campaignProduct(campaignCode: string | null | undefined): Produc
  */
 export function campaignPaletteStyle(campaignCode: string | null | undefined): string | undefined {
 	const product = campaignProduct(campaignCode);
-	if (product == null) return undefined;
+	return product == null ? undefined : paletteStyle(product);
+}
+
+/** A product's palette as the variables of `campaignPaletteStyle`. */
+export function paletteStyle(product: Product): string | undefined {
 	try {
 		const palette = color.productToColors(product);
 		const shade = (n: 200 | 300 | 500 | 700 | 800 | 900) => color.getColor(palette, n);

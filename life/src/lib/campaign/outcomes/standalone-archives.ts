@@ -33,11 +33,15 @@ export interface StandaloneArchiveStat {
 	insertions: { family: string; plays: number; lost: number }[];
 	won: number;
 	lost: number;
+	/** The won plays by difficulty. */
+	wins: Tally;
 	/** Every first-choice resolution, in book order. */
 	resolutions: string[];
 	/** The resolutions reached, including any outside `resolutions`. */
 	visited: string[];
 	tallies: Record<string, Tally>;
+	/** What each resolution of `resolutions` and `visited` counts as: won, lost or neither. */
+	verdicts: Record<string, StandaloneVerdict | null>;
 	/** Also holds the reward of an Experience scenario. Null when none was recorded. */
 	bestVictoryDisplay: number | null;
 	bestEarnedXp: number | null;
@@ -80,6 +84,7 @@ interface Acc {
 	insertions: Map<string, { plays: number; lost: number }>;
 	won: number;
 	lost: number;
+	wins: Tally;
 	tallies: Map<string, Tally>;
 	bestVictoryDisplay: number | null;
 	bestEarnedXp: number | null;
@@ -121,8 +126,10 @@ function addPlay(
 	}
 	if (play.victoryDisplay != null)
 		acc.bestVictoryDisplay = Math.max(acc.bestVictoryDisplay ?? 0, play.victoryDisplay);
-	if (verdict === 'won') acc.won += 1;
-	else if (verdict === 'lost') acc.lost += 1;
+	if (verdict === 'won') {
+		acc.won += 1;
+		bumpTally(acc.wins, difficulty);
+	} else if (verdict === 'lost') acc.lost += 1;
 	acc.history.push({
 		date: play.date,
 		difficulty,
@@ -132,6 +139,46 @@ function addPlay(
 		hostFamily: play.hostFamily
 	});
 	return verdict;
+}
+
+/** A scenario's aggregate before its first play: every count zero, nothing reached. */
+export function unplayedStandaloneStat(
+	catalogueCode: string,
+	scenario: string
+): StandaloneArchiveStat {
+	const meta = scenarioMeta(catalogueCode, scenario);
+	const unwinnable = meta?.standaloneUnwinnable ?? false;
+	const resolutions = meta?.resolutions ?? [];
+	return {
+		scenario,
+		source: catalogueCode === 'side' ? 'pack' : 'campaign',
+		catalogueCode,
+		name: scenarioName(catalogueCode, scenario),
+		victoryDisplay: isVictoryDisplay(catalogueCode, scenario),
+		unwinnable,
+		plays: emptyTally(),
+		archivePlays: 0,
+		insertedPlays: 0,
+		insertedLost: 0,
+		insertions: [],
+		won: 0,
+		lost: 0,
+		wins: emptyTally(),
+		resolutions,
+		visited: [],
+		tallies: {},
+		verdicts: Object.fromEntries(
+			resolutions.map((r) => [
+				r,
+				unwinnable ? null : standaloneVerdict(r, meta?.resolutionOutcomes)
+			])
+		),
+		bestVictoryDisplay: null,
+		bestEarnedXp: null,
+		xpTierPlays: {},
+		bestWinTier: null,
+		history: []
+	};
 }
 
 /**
@@ -153,6 +200,7 @@ export function buildStandaloneArchives(
 				insertions: new Map(),
 				won: 0,
 				lost: 0,
+				wins: emptyTally(),
 				tallies: new Map(),
 				bestVictoryDisplay: null,
 				bestEarnedXp: null,
@@ -226,9 +274,16 @@ export function buildStandaloneArchives(
 			insertions: unwinnable ? insertions.map((i) => ({ ...i, lost: 0 })) : insertions,
 			won: unwinnable ? 0 : acc.won,
 			lost: unwinnable ? 0 : acc.lost,
+			wins: unwinnable ? emptyTally() : acc.wins,
 			resolutions: all,
 			visited,
 			tallies,
+			verdicts: Object.fromEntries(
+				[...new Set([...all, ...visited])].map((r) => [
+					r,
+					unwinnable ? null : standaloneVerdict(r, acc.outcomes)
+				])
+			),
 			bestVictoryDisplay: acc.bestVictoryDisplay,
 			bestEarnedXp: acc.bestEarnedXp,
 			xpTierPlays: acc.xpTierPlays,

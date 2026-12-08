@@ -163,6 +163,9 @@ function payload(): ProfilePayload {
 		],
 		standalones: [],
 		standaloneBespoke: {},
+		standaloneModeOnly: [],
+		standaloneModeOnlyBespoke: {},
+		logSheets: {},
 		rewards: [],
 		traumaTally: {
 			killed: 0,

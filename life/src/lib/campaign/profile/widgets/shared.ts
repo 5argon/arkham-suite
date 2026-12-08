@@ -154,7 +154,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		m.home_campaigns_played_title,
 		'campaigns',
 		['campaignsHome', 'home'],
-		'campaignsHome'
+		'campaignsHome',
+		{ defaultHidden: true }
 	),
 	def(
 		'campaignOverview',
@@ -241,7 +242,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		m.widget_win_loss,
 		'campaigns',
 		['campaignsHome'],
-		'campaignsHome'
+		'campaignsHome',
+		{ defaultHidden: true }
 	),
 	def(
 		'achievements',
@@ -354,6 +356,50 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'standalones',
 		['standaloneDetail'],
 		'standaloneDetail'
+	),
+	def(
+		'standalonesOverview',
+		'standalone-overview',
+		m.widget_standalones_overview,
+		'standalones',
+		['standalonesHome'],
+		'standalonesHome',
+		wide
+	),
+	def(
+		'standalonesOutcomes',
+		'standalone-outcomes',
+		m.widget_standalones_outcomes,
+		'standalones',
+		['standalonesHome'],
+		'standalonesHome',
+		wide
+	),
+	def(
+		'standaloneModeOverview',
+		'standalone-mode-overview',
+		m.widget_standalone_mode_overview,
+		'standaloneMode',
+		['standalonesHome'],
+		'standalonesHome',
+		wide
+	),
+	def(
+		'standaloneModeOutcomes',
+		'standalone-mode-outcomes',
+		m.widget_standalone_mode_outcomes,
+		'standaloneMode',
+		['standalonesHome'],
+		'standalonesHome',
+		wide
+	),
+	def(
+		'standaloneCalendar',
+		'standalone-calendar',
+		m.widget_standalone_calendar,
+		'standalones',
+		['standalonesHome'],
+		'standalonesHome'
 	),
 	def(
 		'standalonePlays',

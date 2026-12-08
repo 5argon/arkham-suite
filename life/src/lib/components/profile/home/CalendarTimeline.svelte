@@ -1,7 +1,11 @@
-<!-- @component Campaign plays by year from their finish (or start) dates, newest first, each with its investigators, difficulty and the face of the ending it counts under (hovering names it); only in that order when dates are stripped. Each play shows its day, or its month when the profile keeps only months, and nothing beside its year heading when it keeps only years. A play without a title is named by its campaign alone. -->
+<!-- @component Campaign plays by year from their finish (or start) dates, newest first, each with its investigators, difficulty and the face of the ending it counts under (hovering names it), and a button that opens it on its campaign log sheet when the profile compiled one; only in that order when dates are stripped. Each play shows its day, or its month when the profile keeps only months, and nothing beside its year heading when it keeps only years. A play without a title is named by its campaign alone. -->
 <script lang="ts">
 	import { getCampaignLog } from '@5argon/arkham-campaign-data';
-	import { CardSquare } from '@5argon/arkham-life-ui';
+	import { CardSquare, FaIcon, FaIconType } from '@5argon/arkham-life-ui';
+	import type { LogSheet, SlotValue } from '$lib/campaign/log-sheet/types';
+	import { loadCampaignLog } from '$lib/campaign/records/campaign-log-source';
+	import CampaignLogModal from '$lib/components/campaign/log-sheet/CampaignLogModal.svelte';
+	import { openLogSheets } from '$lib/components/campaign/log-sheet/open-sheets';
 	import { cardByCode } from '$lib/card-data';
 	import * as m from '$lib/paraglide/messages.js';
 	import { endingText, syntheticEndingText } from '$lib/campaign/outcomes/clear-status';
@@ -22,7 +26,29 @@
 	import CampaignBadge from '$lib/components/campaign/CampaignBadge.svelte';
 	import { campaignPaletteStyle } from '$lib/components/campaign/campaign-identity';
 
-	let { calendar }: { calendar: CalendarEntry[] } = $props();
+	let {
+		calendar,
+		logSheets = {}
+	}: {
+		calendar: CalendarEntry[];
+		/** Each campaign written on its log sheet, by campaign id; empty when the profile shows none. */
+		logSheets?: Record<string, Record<string, SlotValue>>;
+	} = $props();
+
+	/** The play whose log sheet is open, and its pages once loaded. */
+	let viewing = $state<{ title: string; values: Map<string, SlotValue> } | null>(null);
+	let sheets = $state<LogSheet[] | null>(null);
+	async function openLog(e: CalendarEntry) {
+		const log = loadCampaignLog(e.campaignCode);
+		const values = logSheets[e.campaignId];
+		if (!log || !values) return;
+		sheets = null;
+		viewing = {
+			title: m.archive_log_sheet_title({ campaign: playTitle(e.title, e.campaignCode) }),
+			values: new Map(Object.entries(values))
+		};
+		sheets = await openLogSheets(log);
+	}
 
 	const dates = profileDates();
 	const tip = new HoverTipState();
@@ -122,6 +148,18 @@
 										label={endingLabel(e)}
 										ending={e.ending ? { campaignCode: e.campaignCode, key: e.ending.key } : null}
 									/>
+									{#if logSheets[e.campaignId]}
+										<button
+											type="button"
+											aria-label={m.archive_log_sheet_open()}
+											onclick={() => openLog(e)}
+											onmouseenter={(ev) => tip.showText(m.archive_log_sheet_open(), ev)}
+											onmouseleave={tip.hide}
+											class="text-primary-500 dark:text-primary-400 hover:text-secondary-600 dark:hover:text-secondary-300 flex cursor-pointer items-center"
+										>
+											<FaIcon icon={FaIconType.Article} />
+										</button>
+									{/if}
 								</div>
 							</div>
 						</div>
@@ -139,3 +177,10 @@
 {/if}
 
 <HoverTip {tip} />
+<CampaignLogModal
+	isOpen={viewing !== null}
+	onClose={() => (viewing = null)}
+	title={viewing?.title ?? ''}
+	{sheets}
+	values={viewing?.values ?? new Map()}
+/>

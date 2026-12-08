@@ -6,18 +6,18 @@ printed to join, or one under the other when the window is narrow. Shown only fo
 have a log sheet (a Return To uses its base campaign's).
 -->
 <script lang="ts">
-	import { Button, FaIconType, Modal } from '@5argon/arkham-life-ui';
+	import { Button, FaIconType } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { loadCampaignLog } from '$lib/campaign/records/campaign-log-source';
 	import { fillSheet } from '$lib/campaign/log-sheet/fill';
-	import { SHEET_FONT } from '$lib/campaign/log-sheet/layout';
-	import { hasLogSheet, loadLogSheets, logSheetThumbs } from '$lib/campaign/log-sheet/sheets';
+	import { hasLogSheet, logSheetThumbs } from '$lib/campaign/log-sheet/sheets';
 	import type { LogSheet } from '$lib/campaign/log-sheet/types';
 	import type { CampaignRecord } from '$lib/database/document';
 	import { campaignName } from '$lib/database/record-names';
 	import { resolveProfileSettings } from '$lib/campaign/profile/profile-settings';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import CampaignLogPage from './CampaignLogPage.svelte';
+	import CampaignLogModal from './CampaignLogModal.svelte';
+	import { openLogSheets } from './open-sheets';
 
 	interface Props {
 		record: CampaignRecord;
@@ -50,12 +50,7 @@ have a log sheet (a Return To uses its base campaign's).
 	async function show() {
 		if (!log) return;
 		open = true;
-		// The writing is measured in the site font, so it has to be loaded first.
-		const [loaded] = await Promise.all([
-			loadLogSheets(log),
-			document.fonts.load(`16px ${SHEET_FONT}`)
-		]);
-		sheets = loaded;
+		sheets = await openLogSheets(log);
 	}
 </script>
 
@@ -78,23 +73,5 @@ have a log sheet (a Return To uses its base campaign's).
 			</button>
 		</div>
 	{/if}
-	<Modal isOpen={open} onClose={() => (open = false)} {title} maxWidth="full">
-		{#if sheets}
-			<!-- Wide, each page is as wide as the height allows, up to its share of the row, so the
-			     pages meet in the middle as the printed spread does. -->
-			<div
-				class="flex flex-col items-center gap-4 lg:flex-row lg:items-start lg:justify-center lg:gap-0"
-			>
-				{#each sheets as sheet (sheet.sheet)}
-					<div
-						class="w-full lg:w-(--page-width) lg:flex-none"
-						style="--page-width: min(calc(100% / {sheets.length}), calc((100dvh - 11rem) * {sheet
-							.size[0]} / {sheet.size[1]}))"
-					>
-						<CampaignLogPage {sheet} {values} alt={title} />
-					</div>
-				{/each}
-			</div>
-		{/if}
-	</Modal>
+	<CampaignLogModal isOpen={open} onClose={() => (open = false)} {title} {sheets} {values} />
 {/if}

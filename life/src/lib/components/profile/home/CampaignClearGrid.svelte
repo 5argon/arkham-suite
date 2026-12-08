@@ -30,13 +30,13 @@
 		grid,
 		trackedDifficulties,
 		endings = [],
-		playedFamilies = new Set()
+		pageFamilies = new Set()
 	}: {
 		grid: ClearGridRow[];
 		trackedDifficulties: Difficulty[];
 		endings?: CampaignEndings[];
 		/** Families with a campaign page to link to. */
-		playedFamilies?: ReadonlySet<string>;
+		pageFamilies?: ReadonlySet<string>;
 	} = $props();
 
 	const profile = getProfileContext();
@@ -83,7 +83,7 @@
 			<td class={widgetTableCell} {style}>
 				<span class="flex items-center gap-2">
 					<CampaignBadge campaignCode={code} size="sm" />
-					{#if profile && playedFamilies.has(row.family)}
+					{#if profile && pageFamilies.has(row.family)}
 						<a
 							href="{profile.base}/campaigns/{slugForFamily(row.family)}"
 							class="{nameClass} hover:underline"

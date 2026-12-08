@@ -43,17 +43,17 @@ export interface ResolvedCampaign {
 	name: string;
 }
 
-/** Resolve a campaign URL slug to its family, gated on the player having played
- *  it. Returns null (→ 404) for unknown or unplayed campaigns. */
+/** Resolve a campaign URL slug to its family, among the families that have a page. Returns null
+ *  (→ 404) for an unknown campaign or one without a page. */
 export function resolveCampaignSlug(
 	slug: string,
-	playedFamilies: ReadonlySet<string>
+	families: ReadonlySet<string>
 ): ResolvedCampaign | null {
 	const log = getCampaignLog(slug);
 	if (!log) return null;
 	// Each campaign is its own family (Return-to included).
 	const family = log.db.code;
-	if (!playedFamilies.has(family)) return null;
+	if (!families.has(family)) return null;
 	return { slug, family, name: log.db.name };
 }
 

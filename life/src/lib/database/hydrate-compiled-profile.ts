@@ -99,6 +99,11 @@ export function hydrateCompiledProfile(file: CompiledProfileFile): ProfilePayloa
 		standalones: p.standalones.map((s) => ({
 			...s,
 			name: scenarioName(s.catalogueCode, s.scenario)
-		}))
+		})),
+		standaloneModeOnly: p.standaloneModeOnly.map((s) => ({
+			...s,
+			name: scenarioName(s.catalogueCode, s.scenario)
+		})),
+		standaloneModeOnlyBespoke: p.standaloneModeOnlyBespoke
 	};
 }

@@ -117,10 +117,12 @@
 	let trackedDifficulties = $state<Set<Difficulty>>(
 		untrack(() => new Set(initialSettings.trackedDifficulties))
 	);
-	let trackStandalones = $state(untrack(() => initialSettings.trackStandalones));
+	let showStandalones = $state(untrack(() => initialSettings.showStandalones));
+	let separateStandaloneMode = $state(untrack(() => initialSettings.separateStandaloneMode));
 	let trackCampaignStandalones = $state(untrack(() => initialSettings.trackCampaignStandalones));
 	let hideExpert = $state(untrack(() => initialSettings.hideUntrackedDifficultyAchievements));
 	let showTrauma = $state(untrack(() => initialSettings.showTrauma));
+	let showLogSheets = $state(untrack(() => initialSettings.showLogSheets));
 	let killedAndInsanePhotos = $state(untrack(() => initialSettings.killedAndInsanePhotos));
 	let showScenarioOutcomes = $state(untrack(() => initialSettings.showScenarioOutcomes));
 	let showCampaignOutcomes = $state(untrack(() => initialSettings.showCampaignOutcomes));
@@ -185,7 +187,6 @@
 	const RETURN_TO_SHOTS = BOTH.map(returnToShot);
 	/** The Standalones link on the profile's home page, and the reward a standalone earns. */
 	const STANDALONE_SHOTS = BOTH.map((on) => shot(`standalones-${onOff(on)}`));
-	const STANDALONE_REWARD_SHOTS = BOTH.map((on) => shot(`standalones-rewards-${onOff(on)}`));
 	/** The foot of the Investigators page, with and without Trauma and Death and Insanity. */
 	const TRAUMA_SHOTS = BOTH.map((on) => shot(`trauma-${onOff(on)}`));
 	/** A scenario widget with Succeed and Failed, then with plays in their place. */
@@ -271,10 +272,12 @@
 			...initialSettings,
 			untrackedProducts: ALL_PRODUCTS.filter((p) => !tracked.has(p)),
 			trackedDifficulties: ALL_DIFFICULTIES.filter((t) => trackedDifficulties.has(t)),
-			trackStandalones,
+			showStandalones,
+			separateStandaloneMode,
 			trackCampaignStandalones,
 			hideUntrackedDifficultyAchievements: hideExpert,
 			showTrauma,
+			showLogSheets,
 			killedAndInsanePhotos,
 			showScenarioOutcomes,
 			showCampaignOutcomes,
@@ -477,28 +480,35 @@
 			<p class="text-primary-500 mb-2 text-sm">{m.settings_standalones_description()}</p>
 			<SettingPreviews>
 				<SettingPreview
-					src={shot(`standalones-${onOff(trackStandalones)}`)}
+					src={shot(`standalones-${onOff(showStandalones)}`)}
 					variants={STANDALONE_SHOTS}
-				/>
-				<SettingPreview
-					src={shot(`standalones-rewards-${onOff(trackStandalones)}`)}
-					variants={STANDALONE_REWARD_SHOTS}
 				/>
 			</SettingPreviews>
 			<Checkbox
 				small
 				label={m.settings_track_standalones()}
-				bind:checked={trackStandalones}
+				bind:checked={showStandalones}
 				onChange={changed}
 			/>
-			{#if trackStandalones}
+			<div class="mt-2">
+				<Checkbox
+					small
+					label={m.settings_track_campaign_standalones()}
+					bind:checked={trackCampaignStandalones}
+					onChange={changed}
+				/>
+			</div>
+			{#if showStandalones}
 				<div class="mt-2">
 					<Checkbox
 						small
-						label={m.settings_track_campaign_standalones()}
-						bind:checked={trackCampaignStandalones}
+						label={m.settings_separate_standalone_mode()}
+						bind:checked={separateStandaloneMode}
 						onChange={changed}
 					/>
+					<p class="text-primary-500 mt-1 text-xs">
+						{m.settings_separate_standalone_mode_description()}
+					</p>
 				</div>
 			{/if}
 		</section>
@@ -512,6 +522,16 @@
 				small
 				label={m.settings_trauma_death_insanity_toggle()}
 				bind:checked={showTrauma}
+				onChange={changed}
+			/>
+		</section>
+		<section>
+			<SectionSeparator title={m.settings_log_sheets_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_log_sheets_description()}</p>
+			<Checkbox
+				small
+				label={m.settings_log_sheets_toggle()}
+				bind:checked={showLogSheets}
 				onChange={changed}
 			/>
 		</section>

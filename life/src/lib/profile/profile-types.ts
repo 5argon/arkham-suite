@@ -17,6 +17,7 @@ import type { DeckTrauma } from '$lib/campaign/decks/deck-trauma';
 import type { BespokeBlobs } from '$lib/campaign/campaigns/registry';
 import type { RewardUnlock } from '$lib/campaign/rewards/rewards';
 import type { StandaloneBlobs } from '$lib/campaign/standalones/registry';
+import type { SlotValue } from '$lib/campaign/log-sheet/types';
 import type { DateDetail, ProfileSettings } from '$lib/campaign/profile/profile-settings';
 import type { Difficulty } from '$lib/database/document';
 import type {
@@ -409,6 +410,13 @@ export interface LogsSegment {
 	standalones: StandaloneArchiveStat[];
 	/** Bespoke standalone pages' aggregates, by page key. */
 	standaloneBespoke: StandaloneBlobs;
+	/** The same two over Standalone Mode plays alone, for the `-standalone` pages; empty unless
+	 *  `separateStandaloneMode` asks for them. */
+	standaloneModeOnly: StandaloneArchiveStat[];
+	standaloneModeOnlyBespoke: StandaloneBlobs;
+	/** Each campaign on the Calendar written on its campaign log sheet, by campaign id: slot id →
+	 *  what is written there. Empty unless `showLogSheets`. */
+	logSheets: Record<string, Record<string, SlotValue>>;
 	/** Every campaign reward card, unlocked or not. */
 	rewards: RewardUnlock[];
 	traumaTally: TraumaTally;

@@ -68,7 +68,8 @@
 		const missing =
 			needs === 'either'
 				? 'everything'
-				: needs === 'standalones' && (settings.showCampaigns || ctx.campaignsHiddenByViewer)
+				: (needs === 'standalones' || needs === 'standaloneMode') &&
+					  (settings.showCampaigns || ctx.campaignsHiddenByViewer)
 					? 'standalones'
 					: !settings.showPlayerCards && (needs === 'playerCards' || needs === 'both')
 						? 'playerCards'

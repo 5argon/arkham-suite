@@ -71,7 +71,6 @@ import {
 import { effectiveTrauma } from '$lib/campaign/decks/deck-trauma-card';
 import { buildPlayOutcomes } from '$lib/campaign/outcomes/play-outcomes';
 import { buildRewards } from '$lib/campaign/rewards/rewards';
-import { STANDALONE_CATALOGUE } from '$lib/campaign/rewards/reward-defs';
 import { standaloneKey } from '$lib/campaign/standalones/define';
 import { buildStandaloneBespoke } from '$lib/campaign/standalones/registry';
 import { isCoreOnlyCampaign } from '$lib/campaign/utils/deck-purity';
@@ -122,6 +121,10 @@ import { ACCOUNT_SUBJECT, type CardsScan } from './profile-cache';
 import { recordClearState } from './record-clear-state';
 import { logOnlyRecord, logResolutionsOf, namedByLog } from '$lib/campaign/records/log-resolutions';
 import { familyName } from './record-names';
+import { fillSheet } from '$lib/campaign/log-sheet/fill';
+import { hasLogSheet } from '$lib/campaign/log-sheet/sheets';
+import type { SlotValue } from '$lib/campaign/log-sheet/types';
+import { loadCampaignLog } from '$lib/campaign/records/campaign-log-source';
 
 // ─── Subject resolution + filtering ──────────────────────────────────────────
 
@@ -140,8 +143,10 @@ interface ProfileScope {
 	/** `null` tracks every product. */
 	trackedProducts: Product[] | null;
 	trackedDifficulties: Difficulty[];
-	/** Standalone Mode plays count, and side stories show as standalones too. */
-	trackStandalones: boolean;
+	/** The Standalones section shows; off, the plays only unlock their reward cards. */
+	showStandalones: boolean;
+	/** Standalone Mode plays are also counted apart from the side stories. */
+	separateStandaloneMode: boolean;
 	/** A campaign's scenarios played in Standalone Mode count among them. */
 	trackCampaignStandalones: boolean;
 	/** Return-to plays also count toward their original campaign. */
@@ -150,6 +155,10 @@ interface ProfileScope {
 	hideReturnTo: boolean;
 	/** Leave out the unearned achievements that need an untracked difficulty. */
 	hideUntrackedAchievements: boolean;
+	/** Compile each Calendar campaign's log sheet. */
+	showLogSheets: boolean;
+	/** Killed and insane investigators as photos on the log sheet. */
+	killedAndInsanePhotos: boolean;
 }
 
 function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
@@ -159,11 +168,14 @@ function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
 		playerCodes: subjectCodes(doc, key),
 		trackedProducts: trackedProductList(settings.untrackedProducts),
 		trackedDifficulties: settings.trackedDifficulties,
-		trackStandalones: settings.trackStandalones,
+		showStandalones: settings.showStandalones,
+		separateStandaloneMode: settings.showStandalones && settings.separateStandaloneMode,
 		trackCampaignStandalones: settings.trackCampaignStandalones,
 		mergeReturnTo: combine,
 		hideReturnTo: combine,
-		hideUntrackedAchievements: settings.hideUntrackedDifficultyAchievements
+		hideUntrackedAchievements: settings.hideUntrackedDifficultyAchievements,
+		showLogSheets: settings.showLogSheets,
+		killedAndInsanePhotos: settings.killedAndInsanePhotos
 	};
 }
 
@@ -375,6 +387,34 @@ function archiveVisible(c: DocCampaign): boolean {
 	return c.displayInProfile !== 'hidden';
 }
 
+/** A campaign the Calendar lists: finished or not, shown in the profile and counted. */
+function onCalendar(c: DocCampaign, scope: ProfileScope): boolean {
+	return (
+		!c.draft &&
+		campaignInSubject(c, scope.playerCodes) &&
+		archiveVisible(c) &&
+		tierTracked(c.difficulty, scope.trackedDifficulties) &&
+		campaignTracked(c.campaignCode, scope.trackedProducts)
+	);
+}
+
+/** Each Calendar campaign written on its log sheet, when the profile shows them. */
+function buildLogSheets(
+	doc: DatabaseDocument,
+	scope: ProfileScope
+): Record<string, Record<string, SlotValue>> {
+	const out: Record<string, Record<string, SlotValue>> = {};
+	if (!scope.showLogSheets) return out;
+	for (const c of doc.campaigns) {
+		const log = loadCampaignLog(c.campaignCode);
+		if (!log || !hasLogSheet(log) || !onCalendar(c, scope)) continue;
+		out[c.id] = Object.fromEntries(
+			fillSheet(c, log, c.logs, { killedAndInsanePhotos: scope.killedAndInsanePhotos })
+		);
+	}
+	return out;
+}
+
 /** The listed campaigns (drafts included) and the chronological calendar. */
 function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegment {
 	const { playerCodes, trackedDifficulties, trackedProducts } = scope;
@@ -408,15 +448,7 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 	const calendar: CalendarEntry[] = [];
 	for (const c of doc.campaigns) {
 		const log = getCampaignLog(c.campaignCode);
-		if (
-			!log ||
-			c.draft ||
-			!campaignInSubject(c, playerCodes) ||
-			!archiveVisible(c) ||
-			!tierTracked(c.difficulty, trackedDifficulties) ||
-			!campaignTracked(c.campaignCode, trackedProducts)
-		)
-			continue;
+		if (!log || !onCalendar(c, scope)) continue;
 		const finish = c.finishDate ?? null;
 		const start = c.startDate ?? null;
 		const { state, ending } = recordClearState(c);
@@ -455,17 +487,16 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 	const trueSoloRecords = soloRecords.filter((r) => !r.multiHanded);
 	const clearGrid = (recs: CampaignRecord[]) =>
 		buildFullClearGrid(recs, trackedProducts, mergeReturnTo, hideReturnTo);
-	// Untracked standalones leave their own plays out, and side stories count only with their campaign.
-	const subjectStandalones = scope.trackStandalones
-		? doc.standalones.filter(
-				(s) =>
-					!s.draft &&
-					campaignInSubject(s, scope.playerCodes) &&
-					(s.source === 'pack' || scope.trackCampaignStandalones)
-			)
-		: [];
+	// Side stories count only with their campaign. Without the Standalones section the plays still
+	// unlock their reward cards.
+	const subjectStandalones = doc.standalones.filter(
+		(s) =>
+			!s.draft &&
+			campaignInSubject(s, scope.playerCodes) &&
+			(s.source === 'pack' || scope.trackCampaignStandalones)
+	);
 	const grid = clearGrid(records);
-	const inserted = scope.trackStandalones ? insertedSideStories(doc, records) : [];
+	const inserted = insertedSideStories(doc, records);
 	const standalonePlays = [
 		...subjectStandalones.flatMap((s) => {
 			const log = getCampaignLog(s.campaignCode);
@@ -480,6 +511,10 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 		}),
 		...inserted.map((i) => ({ key: standaloneKey('side', i.play.scenario), rec: i.rec }))
 	];
+	/** Standalone Mode plays alone: the plays before the side stories. */
+	const standaloneModePlays = standalonePlays.slice(0, standalonePlays.length - inserted.length);
+	const shown = scope.showStandalones;
+	const apart = scope.separateStandaloneMode;
 	return {
 		achievements: records.length
 			? buildAchievementsData(
@@ -498,17 +533,20 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 		),
 		scenarios: buildScenarioStats(records, mergeReturnTo),
 		scenariosFromLog: buildScenarioStats(records.map(logOnlyRecord), mergeReturnTo),
-		standaloneUsage: scope.trackStandalones ? buildStandaloneUsage(records, mergeReturnTo) : [],
+		standaloneUsage: shown ? buildStandaloneUsage(records, mergeReturnTo) : [],
 		// Standalone Archives are not tier/group filtered; side stories follow their campaign's.
-		standalones: buildStandaloneArchives(
-			subjectStandalones,
-			cardXpByCode(),
-			inserted.map((i) => i.play)
-		),
-		standaloneBespoke: buildStandaloneBespoke(standalonePlays),
-		rewards: buildRewards([...records, ...standalonePlays.map((p) => p.rec)]).filter(
-			(r) => scope.trackStandalones || r.catalogue !== STANDALONE_CATALOGUE
-		),
+		standalones: shown
+			? buildStandaloneArchives(
+					subjectStandalones,
+					cardXpByCode(),
+					inserted.map((i) => i.play)
+				)
+			: [],
+		standaloneBespoke: shown ? buildStandaloneBespoke(standalonePlays) : {},
+		standaloneModeOnly: apart ? buildStandaloneArchives(subjectStandalones, cardXpByCode()) : [],
+		standaloneModeOnlyBespoke: apart ? buildStandaloneBespoke(standaloneModePlays) : {},
+		rewards: buildRewards([...records, ...standalonePlays.map((p) => p.rec)]),
+		logSheets: buildLogSheets(doc, scope),
 		traumaTally: buildTraumaTally(records, mergeReturnTo),
 		campaignBespoke: buildBespoke(records, { mergeReturnTo }),
 		specialInteractions: buildSpecialInteractions(records, mergeReturnTo),
@@ -732,6 +770,18 @@ function recordToken(c: DocCampaign): string {
 	].join('§');
 }
 
+/** What only the log sheet reads beyond `recordToken`: whether the campaign is shown, each deck's
+ *  trauma and each player's name. */
+function sheetToken(c: DocCampaign): string {
+	return [
+		'LS',
+		c.id,
+		c.displayInProfile,
+		c.participants.map((p) => `${p.playerCode}=${p.name}`).join(','),
+		c.decks.map((d) => JSON.stringify(d.trauma ?? null)).join('|')
+	].join('§');
+}
+
 function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 	const { playerCodes, trackedProducts, trackedDifficulties, mergeReturnTo, hideReturnTo } = scope;
 	const parts: string[] = [
@@ -739,12 +789,14 @@ function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 		[...trackedDifficulties].sort().join(','),
 		`merge:${mergeReturnTo ? 1 : 0}:${hideReturnTo ? 1 : 0}`,
 		`hideUntracked:${scope.hideUntrackedAchievements ? 1 : 0}`,
-		`standalones:${scope.trackStandalones ? 1 : 0}:${scope.trackCampaignStandalones ? 1 : 0}`
+		`standalones:${scope.showStandalones ? 1 : 0}:${scope.separateStandaloneMode ? 1 : 0}:${scope.trackCampaignStandalones ? 1 : 0}`,
+		`logSheets:${scope.showLogSheets ? 1 : 0}:${scope.killedAndInsanePhotos ? 1 : 0}`
 	];
 	for (const c of doc.campaigns) {
 		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, playerCodes))
 			continue;
 		parts.push(recordToken(c));
+		if (scope.showLogSheets) parts.push(sheetToken(c));
 	}
 	for (const s of doc.standalones) {
 		if (!campaignInSubject(s, playerCodes)) continue;

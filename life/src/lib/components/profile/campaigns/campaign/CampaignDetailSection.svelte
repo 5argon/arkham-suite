@@ -1,8 +1,8 @@
-<!-- @component One campaign's page: its banner, then its widget rows. -->
+<!-- @component One campaign's page: its banner, then its widget rows. Every tracked campaign has one, showing nothing played until it is. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { page } from '$app/state';
-	import { playedFamiliesFrom, resolveCampaignSlug } from '$lib/campaign/profile/profile-slugs';
+	import { resolveCampaignSlug } from '$lib/campaign/profile/profile-slugs';
 	import { defaultCampaignLayout } from '$lib/campaign/profile/profile-widgets';
 	import ProfileWidgets from '$lib/components/profile/_framework/ProfileWidgets.svelte';
 	import { campaignsNav } from '$lib/components/profile/_framework/profile-nav';
@@ -15,7 +15,7 @@
 		ctx.payload
 			? resolveCampaignSlug(
 					page.params.campaign ?? '',
-					playedFamiliesFrom(ctx.payload.winLossRecord)
+					new Set(ctx.payload.clearGrid.map((r) => r.family))
 				)
 			: null
 	);

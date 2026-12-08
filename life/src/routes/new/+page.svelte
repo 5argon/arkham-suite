@@ -78,6 +78,14 @@
 		{ value: true, label: m.database_new_track() },
 		{ value: false, label: m.database_new_ignore() }
 	];
+	const SHOW = [
+		{ value: true, label: m.database_new_show() },
+		{ value: false, label: m.database_new_hide() }
+	];
+	const APART = [
+		{ value: false, label: m.database_new_separate_together() },
+		{ value: true, label: m.database_new_separate_apart() }
+	];
 	const RETURN_TO = [
 		{ value: false, label: m.database_new_return_to_apart() },
 		{ value: true, label: m.database_new_return_to_combine() }
@@ -217,18 +225,25 @@
 					<RadioButtons
 						vertical
 						label={m.database_new_standalones_question()}
-						choices={TRACK}
-						bind:selectedValue={answers.trackStandalones}
+						choices={SHOW}
+						bind:selectedValue={answers.showStandalones}
 					/>
 					<HelpParagraph>{m.database_new_standalones_help()}</HelpParagraph>
-					{#if answers.trackStandalones}
+					<RadioButtons
+						vertical
+						label={m.database_new_campaign_standalones_question()}
+						choices={TRACK}
+						bind:selectedValue={answers.trackCampaignStandalones}
+					/>
+					<HelpParagraph>{m.database_new_campaign_standalones_help()}</HelpParagraph>
+					{#if answers.showStandalones}
 						<RadioButtons
 							vertical
-							label={m.database_new_campaign_standalones_question()}
-							choices={TRACK}
-							bind:selectedValue={answers.trackCampaignStandalones}
+							label={m.database_new_separate_question()}
+							choices={APART}
+							bind:selectedValue={answers.separateStandaloneMode}
 						/>
-						<HelpParagraph>{m.database_new_campaign_standalones_help()}</HelpParagraph>
+						<HelpParagraph>{m.settings_separate_standalone_mode_description()}</HelpParagraph>
 					{/if}
 				{:else if step === 'difficulty'}
 					<div>

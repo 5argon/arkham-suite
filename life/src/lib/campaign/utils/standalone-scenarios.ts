@@ -9,12 +9,13 @@ import {
 	StandaloneScenario,
 	getScenarioData,
 	standaloneScenarioRepresentativeSet,
-	type EncounterSet
+	EncounterSet
 } from '@5argon/arkham-kohaku';
 import { getCampaignLog, playableScenarios } from '@5argon/arkham-campaign-data';
 
 const KOHAKU_SCENARIOS = new Set<string>(Object.values(Scenario));
 const STANDALONE_SCENARIOS = new Set<string>(Object.values(StandaloneScenario));
+const ENCOUNTER_SETS = new Set<string>(Object.values(EncounterSet));
 /** campaign-data side-story ids that kohaku names differently. */
 const KOHAKU_STANDALONE_ALIAS: Record<string, StandaloneScenario> = {
 	ttn: StandaloneScenario.TracesToNowhere
@@ -37,7 +38,8 @@ export function scenarioRepresentativeSet(id: string): EncounterSet | null {
 	if (STANDALONE_SCENARIOS.has(standalone)) {
 		return standaloneScenarioRepresentativeSet[standalone as StandaloneScenario] ?? null;
 	}
-	return null;
+	// A challenge scenario is one encounter set of the same id.
+	return ENCOUNTER_SETS.has(id) ? (id as EncounterSet) : null;
 }
 
 export interface PlayableScenarioOption {

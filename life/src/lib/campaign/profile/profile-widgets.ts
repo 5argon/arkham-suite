@@ -28,8 +28,10 @@ import tsk from './widgets/tsk';
 import {
 	parseStandaloneKey,
 	standaloneLayout,
-	standaloneWidgetFits
+	standaloneWidgetFits,
+	withoutWidgets
 } from './widgets/standalone/layout';
+import { splitStandalonePage } from '../standalones/define';
 import side from './widgets/standalone/side';
 import ttn from './widgets/standalone/ttn';
 
@@ -76,7 +78,10 @@ export function isFullWidth(id: string): boolean {
 /** Whether the profile's settings hide a widget wherever it is placed: what it needs is hidden. */
 export function isHiddenWidget(
 	id: string,
-	settings: Pick<ProfileSettings, 'showCampaigns' | 'showPlayerCards' | 'trackStandalones'>
+	settings: Pick<
+		ProfileSettings,
+		'showCampaigns' | 'showPlayerCards' | 'showStandalones' | 'separateStandaloneMode'
+	>
 ): boolean {
 	const def = WIDGET_BY_ID[id];
 	return !!def && !shows(def.needs, settings);
@@ -122,15 +127,27 @@ function bespokeWidgetsForStandalone(key: string): WidgetDef[] {
 }
 
 /** Every widget a standalone page may hold: the applicable shared ones and its own. */
-export function standaloneDetailWidgetIds(key: string): string[] {
+export function standaloneDetailWidgetIds(pageKey: string): string[] {
 	const shared = sharedWidgetsForPane('standaloneDetail').filter((w) =>
-		standaloneWidgetFits(w.id, key)
+		standaloneWidgetFits(w.id, pageKey)
 	);
-	return [...shared, ...bespokeWidgetsForStandalone(key)].map((w) => w.id);
+	return [...shared, ...bespokeWidgetsForStandalone(splitStandalonePage(pageKey).key)].map(
+		(w) => w.id
+	);
 }
 
-export function defaultStandaloneLayout(key: string): ProfileRow[] {
-	return STANDALONE_MODULES.find((s) => s.key === key)?.layout() ?? standaloneLayout(key);
+/** A standalone page's default rows. With the Standalone Mode plays on a page of their own, the
+ *  page of every play leaves the decks' experience to it, and it leaves out how each was played. */
+export function defaultStandaloneLayout(
+	pageKey: string,
+	separateStandaloneMode = false
+): ProfileRow[] {
+	const { key, modeOnly } = splitStandalonePage(pageKey);
+	const rows = STANDALONE_MODULES.find((s) => s.key === key)?.layout() ?? standaloneLayout(key);
+	if (modeOnly) return withoutWidgets(rows, ['standaloneSources']);
+	return separateStandaloneMode && parseStandaloneKey(key)?.catalogue === 'side'
+		? withoutWidgets(rows, ['standaloneDeckXp'])
+		: rows;
 }
 
 /** An investigator's own widgets, one full row each. Their page shows them below its shared layout. */
