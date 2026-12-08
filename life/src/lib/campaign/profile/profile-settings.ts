@@ -180,6 +180,9 @@ export interface ProfileSettings {
 	hideUntrackedDifficultyAchievements: boolean;
 	/** Show the trauma, death and insanity recorded on campaign decks, on the Investigators pages. */
 	showTrauma: boolean;
+	/** On the campaign log sheet, paste a sepia photo of each killed or insane investigator in place of
+	 *  writing their name. */
+	killedAndInsanePhotos: boolean;
 	/** Show Succeed and Failed: which of a scenario's resolutions campaign-data counts as a success or
 	 *  a failure. The resolutions reached always show. */
 	showScenarioOutcomes: boolean;
@@ -449,6 +452,7 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	trackCampaignStandalones: false,
 	hideUntrackedDifficultyAchievements: true,
 	showTrauma: true,
+	killedAndInsanePhotos: false,
 	showScenarioOutcomes: true,
 	showCampaignOutcomes: true,
 	pageLayouts: freshDefaultPanes(),
@@ -595,6 +599,7 @@ export function resolveProfileSettings(
 		trackCampaignStandalones: p.trackCampaignStandalones === true,
 		hideUntrackedDifficultyAchievements: p.hideUntrackedDifficultyAchievements !== false,
 		showTrauma: p.showTrauma !== false,
+		killedAndInsanePhotos: p.killedAndInsanePhotos === true,
 		showScenarioOutcomes: p.showScenarioOutcomes !== false,
 		showCampaignOutcomes: p.showCampaignOutcomes !== false,
 		logOnly: p.logOnly === true,

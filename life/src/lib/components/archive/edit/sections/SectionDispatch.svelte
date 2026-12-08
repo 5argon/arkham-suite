@@ -7,6 +7,7 @@ One campaign-data log section under its sheet title, recorded by the component f
 	import type { Card } from '@5argon/arkham-kohaku';
 	import { SectionSeparator } from '@5argon/arkham-life-ui';
 	import { sectionTitle } from '$lib/campaign/records/campaign-log-source';
+	import { baseFamilyOf } from '$lib/campaign/records/campaign-family';
 	import NotesSection from './NotesSection.svelte';
 	import CounterSection from './CounterSection.svelte';
 	import InvestigatorCounterSection from './InvestigatorCounterSection.svelte';
@@ -18,6 +19,9 @@ One campaign-data log section under its sheet title, recorded by the component f
 	import PartnerSection from './PartnerSection.svelte';
 	import GlyphsSection from './GlyphsSection.svelte';
 	import SealsSection from './SealsSection.svelte';
+	import DayTimeSection from './DayTimeSection.svelte';
+	import type { ResolvedTask } from '$lib/campaign/campaigns/tdc-task';
+	import type { TimeLetter } from '$lib/campaign/campaigns/tsk/time-track';
 	import type { RosterSectionProps } from './types';
 
 	interface Props extends RosterSectionProps {
@@ -27,10 +31,13 @@ One campaign-data log section under its sheet title, recorded by the component f
 		extraSource?: Map<string, string>;
 		/** A standalone archive drops the "Campaign " prefix from section titles. */
 		standalone?: boolean;
-		/** The record's Extra answers, for sections that show one (TDC's tasks). */
-		choices?: Readonly<Record<string, string>>;
+		/** TDC's tasks, picked or worked out, by canonical investigator. */
+		tasks?: ReadonlyMap<string, ResolvedTask>;
 		/** Sets an investigator's TDC task. */
 		onTaskChange?: (investigator: string, task: string | null) => void;
+		/** The Scarlet Keys' Time Passed letters, and writing one under a spot. */
+		timeLetters?: TimeLetter[];
+		onTimeLetterChange?: (letter: string, spot: number) => void;
 		/** The header this section sits under (Missing Persons): its heading is an inner one, without
 		 *  the header's name repeated in front ("Missing Persons - Gavriella Mizrah" reads "Gavriella
 		 *  Mizrah"). */
@@ -41,8 +48,10 @@ One campaign-data log section under its sheet title, recorded by the component f
 		extraEntries = [],
 		extraSource,
 		standalone = false,
-		choices,
+		tasks,
 		onTaskChange,
+		timeLetters,
+		onTimeLetterChange,
 		group,
 		...props
 	}: Props = $props();
@@ -58,9 +67,9 @@ One campaign-data log section under its sheet title, recorded by the component f
 	<SectionSeparator {title} inner={!!group} />
 
 	{#if props.section.type === 'count'}
-		<CounterSection {...props} />
+		<CounterSection {...props} {timeLetters} {onTimeLetterChange} />
 	{:else if props.section.type === 'investigatorCount'}
-		<InvestigatorCounterSection {...props} {choices} {onTaskChange} />
+		<InvestigatorCounterSection {...props} {tasks} {onTaskChange} />
 	{:else if props.section.type === 'cards'}
 		<CardsSection {...props} {cards} />
 	{:else if props.section.type === 'checklist' || props.section.type === 'investigatorChecklist'}
@@ -77,6 +86,8 @@ One campaign-data log section under its sheet title, recorded by the component f
 		<GlyphsSection {...props} />
 	{:else if props.section.type === 'seals'}
 		<SealsSection {...props} />
+	{:else if baseFamilyOf(props.log) === 'fhv' && props.section.id === 'current_day'}
+		<DayTimeSection {...props} />
 	{:else}
 		<!-- notes, and any other type as notes -->
 		<NotesSection {...props} {extraEntries} {extraSource} />

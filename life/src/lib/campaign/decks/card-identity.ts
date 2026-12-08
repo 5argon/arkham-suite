@@ -264,3 +264,20 @@ export const hasParallelBack = (sides: ParallelSides): boolean =>
 export function investigatorClass(code: CardCode): string {
 	return String(cardByCode(code)?.cardClass?.class1 ?? 'neutral');
 }
+
+/**
+ * The campaign deck an investigator named in the log stands for: the deck with the same investigator,
+ * else the one with the same name, since a campaign never holds two investigators of one name. The
+ * log can name another printing than the deck: an ArkhamCards import writes Tommy Muldoon's original
+ * card (06001) where the deck is his Chapter 2 one (60151). Null when no deck matches.
+ */
+export function campaignInvestigatorOf(
+	code: CardCode,
+	deckCodes: readonly CardCode[]
+): CardCode | null {
+	const canon = canonInvestigator(code);
+	const same = deckCodes.find((d) => canonInvestigator(d) === canon);
+	if (same) return same;
+	const name = investigatorName(code);
+	return deckCodes.find((d) => investigatorName(d) === name) ?? null;
+}

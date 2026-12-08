@@ -10,14 +10,19 @@ log's TASK/TASK PROGRESS does, and shows the log's row of progress boxes.
 	import { firstNumber, makeEntry, type LocalLog } from '$lib/campaign/records/recorded-state';
 	import { CardSquare, Dropdown, Stepper } from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
-	import { TASK_PROGRESS_BOXES, taskCards, taskOf } from '$lib/campaign/campaigns/tdc-task';
+	import {
+		TASK_PROGRESS_BOXES,
+		taskCards,
+		type ResolvedTask
+	} from '$lib/campaign/campaigns/tdc-task';
+	import { canonInvestigator } from '$lib/campaign/decks/card-identity';
 	import { baseFamilyOf } from '$lib/campaign/records/campaign-family';
 	import CountBoxes from './CountBoxes.svelte';
 	import type { RosterSectionProps } from './types';
 
 	interface Props extends RosterSectionProps {
-		/** The record's Extra answers (`"scenario.choiceId"` → value), for TDC's tasks. */
-		choices?: Readonly<Record<string, string>>;
+		/** TDC's tasks, picked or worked out, by canonical investigator. */
+		tasks?: ReadonlyMap<string, ResolvedTask>;
 		/** Sets an investigator's TDC task (null clears it). */
 		onTaskChange?: (investigator: string, task: string | null) => void;
 	}
@@ -26,14 +31,14 @@ log's TASK/TASK PROGRESS does, and shows the log's row of progress boxes.
 		section,
 		entries,
 		investigators,
-		choices = {},
+		tasks = new Map(),
 		onChange,
 		onTaskChange
 	}: Props = $props();
 
 	const min = $derived(section.min ?? 0);
 	const max = $derived(section.max);
-	const tasks = $derived(baseFamilyOf(log) === 'tdc' && section.id === 'task_progress');
+	const asksTask = $derived(baseFamilyOf(log) === 'tdc' && section.id === 'task_progress');
 	const taskOptions = $derived([
 		{ value: '', label: `— ${m.archive_task_label()} —` },
 		...taskCards(log).map((code) => ({ value: code, label: cardByCode(code)?.name ?? code }))
@@ -63,21 +68,29 @@ log's TASK/TASK PROGRESS does, and shows the log's row of progress boxes.
 	<div class="flex flex-col gap-3">
 		{#each investigators as inv (inv.code)}
 			{@const card = cardByCode(inv.code)}
-			{@const task = tasks ? taskOf(choices, inv.code) : null}
+			{@const resolved = asksTask ? tasks.get(canonInvestigator(inv.code)) : undefined}
 			<div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
 				<span class="flex w-48 shrink-0 items-center gap-2">
 					{#if card}<CardSquare {card} small />{/if}
 					<span class="min-w-0 truncate text-sm text-black dark:text-white">{inv.name}</span>
 				</span>
-				{#if tasks}
+				{#if asksTask}
 					<div class="w-56">
 						<Dropdown
 							label={m.archive_task_label()}
 							hideLabel
 							options={taskOptions}
-							value={task ?? ''}
+							value={resolved?.from === 'picked' ? resolved.task : ''}
 							onchange={(v) => onTaskChange?.(inv.code, v || null)}
 						/>
+						{#if resolved && resolved.from !== 'picked'}
+							{@const name = cardByCode(resolved.task)?.name ?? resolved.task}
+							<p class="text-primary-500 mt-0.5 text-xs">
+								{resolved.from === 'deck'
+									? m.archive_task_from_deck({ task: name })
+									: m.archive_task_leftover({ task: name })}
+							</p>
+						{/if}
 					</div>
 				{/if}
 				<Stepper
@@ -88,7 +101,7 @@ log's TASK/TASK PROGRESS does, and shows the log's row of progress boxes.
 					hideMax
 					onChange={(v) => set(inv.code, v)}
 				/>
-				{#if tasks}
+				{#if asksTask}
 					<CountBoxes
 						value={count(inv.code)}
 						boxes={TASK_PROGRESS_BOXES}

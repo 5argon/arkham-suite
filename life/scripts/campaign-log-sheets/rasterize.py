@@ -8,7 +8,8 @@ Needs Python 3 with PyMuPDF and Pillow:
     /tmp/pdfenv/bin/python life/scripts/campaign-log-sheets/rasterize.py --pdfs /tmp/campaign-log-pdfs
 
 PDFs missing from --pdfs are downloaded there from sources.json. Writes
-life/static/image/campaign-log/<sheet>.webp and anchors/<sheet>.json beside this script.
+life/static/image/campaign-log/<sheet>.webp, a small copy for the button that opens the log in
+life/static/image/campaign-log/thumb/<sheet>.webp, and anchors/<sheet>.json beside this script.
 
 Every coordinate is in PDF points from the page's top-left, so a sheet's SVG viewBox is its page
 size in points and the printed labels' font sizes carry over.
@@ -26,7 +27,9 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIFE = os.path.normpath(os.path.join(HERE, '..', '..'))
 OUT_IMAGES = os.path.join(LIFE, 'static', 'image', 'campaign-log')
+OUT_THUMBS = os.path.join(OUT_IMAGES, 'thumb')
 OUT_ANCHORS = os.path.join(HERE, 'anchors')
+THUMB_HEIGHT = 360
 
 
 def anchors_of(page):
@@ -61,6 +64,7 @@ def main():
 
     os.makedirs(args.pdfs, exist_ok=True)
     os.makedirs(OUT_IMAGES, exist_ok=True)
+    os.makedirs(OUT_THUMBS, exist_ok=True)
     os.makedirs(OUT_ANCHORS, exist_ok=True)
     sources = json.load(open(os.path.join(HERE, 'sources.json')))
 
@@ -77,6 +81,8 @@ def main():
             img = Image.frombytes('RGB', (pix.width, pix.height), pix.samples)
             webp = os.path.join(OUT_IMAGES, sheet + '.webp')
             img.save(webp, 'WEBP', quality=args.quality, method=6)
+            thumb = img.resize((round(img.width * THUMB_HEIGHT / img.height), THUMB_HEIGHT), Image.LANCZOS)
+            thumb.save(os.path.join(OUT_THUMBS, sheet + '.webp'), 'WEBP', quality=70, method=6)
             anchors = {
                 'sheet': sheet,
                 'size': [page.rect.width, page.rect.height],

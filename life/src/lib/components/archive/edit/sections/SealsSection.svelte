@@ -19,7 +19,6 @@ are glyph-only text, unsearchable in a dropdown).
 	const sealLetter = (key: string) => key.slice(key.lastIndexOf('_') + 1);
 	/** Seal art is numbered 1–5 for a–e. */
 	const sealImg = (key: string) => `/campaign/eote/seal${sealLetter(key).charCodeAt(0) - 96}.png`;
-	const sealLabel = (key: string) => m.archive_seal({ letter: sealLetter(key).toUpperCase() });
 
 	const tip = new HoverTipState();
 </script>
@@ -30,10 +29,10 @@ are glyph-only text, unsearchable in a dropdown).
 		<button
 			type="button"
 			onclick={() => onChange(toggleEntry(entries, section.id, s.key))}
-			onmouseenter={(e) => tip.showText(sealLabel(s.key), e)}
+			onmouseenter={(e) => tip.showText(m.archive_seal(), e)}
 			onmouseleave={tip.hide}
 			aria-pressed={on}
-			aria-label={sealLabel(s.key)}
+			aria-label={m.archive_seal()}
 			class={[
 				'flex h-24 w-20 cursor-pointer items-center justify-center rounded-lg border p-1',
 				on
@@ -41,15 +40,15 @@ are glyph-only text, unsearchable in a dropdown).
 					: 'border-primary-300 dark:border-primary-700 hover:border-secondary-400'
 			]}
 		>
-			<!-- A seal without art shows its letter. -->
+			<!-- The seals have no official names, so each is just "Seal"; one without art says so. -->
 			<FallbackImage
 				src={sealImg(s.key)}
-				alt={sealLabel(s.key)}
+				alt={m.archive_seal()}
 				class="h-20 w-16 object-contain {on ? '' : 'opacity-30 grayscale'}"
 			>
 				{#snippet fallback()}
-					<span class={['text-2xl font-bold', on ? 'text-secondary-500' : 'text-primary-400']}
-						>{sealLetter(s.key).toUpperCase()}</span
+					<span class={['text-sm font-bold', on ? 'text-secondary-500' : 'text-primary-400']}
+						>{m.archive_seal()}</span
 					>
 				{/snippet}
 			</FallbackImage>

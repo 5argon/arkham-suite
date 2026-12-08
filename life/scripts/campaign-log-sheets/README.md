@@ -40,7 +40,12 @@ anchors, so a slot on a slanted card copies the angle of the label beside it.
 | `grid`   | as `boxes` plus `cols`; `dx` steps along a row, `dy` down a row                      | cells ticked in reading order (TSK Time Passed)                                                                                                                                                                                                        |
 | `strike` | `x, y` start of the line through the words, `w`                                      | a line crossing the words out                                                                                                                                                                                                                          |
 
-Rotation pivots on the slot's `x, y`.
+An `area` with `columns: 2` keeps a list in one column while it fits at full size, then splits into
+two columns before shrinking (Killed and Insane Investigators). Rotation pivots on the slot's `x, y`
+(a second column turns around its area's corner). Any slot may carry `ink`, a colour of its own matching what is
+printed around it (brown ticks on TIC's suspects and on the PtC, TFA and Dream-Eaters A scenario
+lists), and `glow`, a soft halo of a colour behind its writing so it reads on a dark print (TDC's
+glyph words on the rubbing).
 
 ### Ids
 
@@ -80,14 +85,27 @@ Campaign-specific logic, beyond the generic ids:
 
 - DWL: which of the two opener rows gets the ticks follows `openerPositionFromRecord`.
 - TCU: At Death's Doorstep ticks both its rows; "A Record of Those Lost" goes with it.
+- TSK map tags: London, Kuala Lumpur, Hong Kong and Manokwari from the guide sections or notes that
+  write them; Tunguska "59–Z" once Time Passed reaches β; Kabul, Quito, San Juan and Reykjavik
+  "14–C" once it reaches ζ (never crossed off: the log doesn't say where Ruses and Reclamation was
+  played); "56–Y" in the Bermuda Triangle once Without a Trace is played (Romulus and Remus writes
+  it without a note).
+- TSK Time Passed letters: Θ, ψ and δ under the spot kept in `hidden.sr_theta_time`,
+  `hidden.sr_psi_time` and `hidden.delta_time` (or `delta_time_cutoff` − 10), one `tskc.time.<spot>`
+  slot per spot; the editor sets them under the calendar once their note is recorded.
+- EotE: seals as their art (they have no names); "MIA" under a missing member's name, struck once
+  found; a check by a Resolute one.
 - TSK: city tags get their travel code ("50–S" at Hong Kong, "14–C" at Kabul, Quito, San Juan and
   Reykjavik, crossed off again later) from the log entries that unlock them; letters written under the
   Time Passed track (Θ, ψ, δ) also come from entries.
 - EotE: a partner who died or went missing is struck through; damage/horror from the partner section.
 - FHV: relationship levels fill the boxes; each resident's notes are that section's entries.
 
-Not done yet: TDC's alien glyphs (the decoded letter under each glyph could be written from the
-glyphs section; the crayon rubbing over the outlines needs hand-made art).
+- FHV: the Day / Time card is ticked up to the time the log is at, and all through once Fate of the
+  Vale is played.
+- TDC: a decoded glyph gets its word under it on the rubbing (`tdc.glyph.<rune>`).
+
+Not done yet: TDC's crayon rubbing over the glyph outlines (needs hand-made art).
 
 ## Marking a sheet
 

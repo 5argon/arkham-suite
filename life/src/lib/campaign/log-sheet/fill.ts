@@ -5,10 +5,15 @@
 import { getCampaignLog, type CampaignLog } from '@5argon/arkham-campaign-data';
 import { cardByCode } from '$lib/card-data';
 import { chaosTokenCode, chaosTokenOrder } from '@5argon/arkham-kohaku';
-import * as m from '$lib/paraglide/messages.js';
-import { canonInvestigator, investigatorName } from '$lib/campaign/decks/card-identity';
+import {
+	campaignInvestigatorOf,
+	canonInvestigator,
+	deckFrontCode,
+	investigatorName
+} from '$lib/campaign/decks/card-identity';
 import { SCARLET_KEY_NPC_BEARERS } from '$lib/campaign/campaigns/tsk/bearers';
-import { taskOf } from '$lib/campaign/campaigns/tdc-task';
+import { TIME_TRACK_MARKS, timeLettersBySpot } from '$lib/campaign/campaigns/tsk/time-track';
+import { resolveTasks } from '$lib/campaign/campaigns/tdc-task';
 import { DECK_END_LABEL } from '$lib/campaign/decks/deck-end-label';
 import { effectiveTrauma } from '$lib/campaign/decks/deck-trauma-card';
 import { parseDeckVersions } from '$lib/campaign/decks/deck-versions';
@@ -22,7 +27,6 @@ import {
 	firstString,
 	readPartner,
 	hasCrossedMark,
-	scenarioChoicesFromLogs,
 	scenarioResolutionsFromLogs,
 	scenarioSequence,
 	scenarioSkippedFromLogs,
@@ -30,14 +34,15 @@ import {
 } from '$lib/campaign/records/recorded-state';
 import { capitalizeFirst, cleanEntryText } from '$lib/campaign/utils/entry-text';
 import type { CampaignLogEntry, CampaignRecord, DeckRecord } from '$lib/database/document';
-import type { SheetLine, SlotValue } from './types';
+import type { SheetLine, SheetPhoto, SlotValue } from './types';
 
 /** Investigator columns on every sheet. */
 const COLUMNS = 4;
 /** The campaign-data catalogue of side stories, whose notes a campaign can record. */
 const SIDE_STORIES = 'side';
 
-/** The experience a deck had left after its last upgrade, as its ArkhamDB versions recorded it. */
+/** The experience a deck had left after its last upgrade, as its ArkhamDB versions recorded it. A deck
+ *  that spent more than it earned (a hand adjustment ArkhamDB didn't see) has none left, not less. */
 export function unspentXp(deck: DeckRecord): number | null {
 	const last = deck.versions.at(-1);
 	if (!last) return null;
@@ -48,7 +53,7 @@ export function unspentXp(deck: DeckRecord): number | null {
 			xp_spent?: number | null;
 		};
 		if (json.xp == null) return null;
-		return json.xp + (json.xp_adjustment ?? 0) - (json.xp_spent ?? 0);
+		return Math.max(0, json.xp + (json.xp_adjustment ?? 0) - (json.xp_spent ?? 0));
 	} catch {
 		return null;
 	}
@@ -84,17 +89,29 @@ function entryLine(log: CampaignLog, entry: CampaignLogEntry): SheetLine | null 
 	}
 	let out = text;
 	const n = firstNumber(entry.args);
+	if (TALLY_NOTES.has(entry.key)) {
+		const words = capitalizeFirst(cleanEntryText(out.replace(/:?\s*#X#/, '')));
+		return n ? { text: words, crossed, tally: n } : { text: words, crossed };
+	}
 	if (n !== undefined) out = out.replace(/#X#/g, String(n));
 	const name = entry.args.find((a) => a.type === 'string' && a.value !== CROSSED_MARK)?.value;
 	if (name) {
-		const partners = log.db.sections.some((s) => s.type === 'partner');
+		// A partner by their roster id (EotE), else a card (an investigator among EotE's survivors).
+		const partner = log.db.sections.some(
+			(s) => s.type === 'partner' && s.items?.some((it) => it.id === name)
+		);
 		out = out.replace(
 			/#name#/gi,
-			partners ? itemLabel(log, name) : (cardByCode(name)?.name ?? name)
+			partner ? itemLabel(log, name) : (cardByCode(name)?.name ?? name)
 		);
 	}
 	return { text: capitalizeFirst(cleanEntryText(out)), crossed };
 }
+
+/** Notes whose count the guide marks as tallies beside the words, not as a number. */
+const TALLY_NOTES: ReadonlySet<string> = new Set(['simeon.plan_is_underway_count']);
+
+const RETURN_TO = 'return_to_';
 
 /** Campaigns whose scenarios aren't all played in one order: The Scarlet Keys' route, Hemlock Vale's
  *  surveys, The Drowned City's way through R'lyeh. */
@@ -116,24 +133,33 @@ export function playedScenarios(
 	const played = new Set(
 		[...sequence, ...Object.keys(scenarioResolutionsFromLogs(logs))].filter((s) => !skipped.has(s))
 	);
+	// A Return To plays its own `return_to_…` scenarios; the sheet is the base campaign's, so each also
+	// counts as the base scenario it replays.
+	for (const s of [...played])
+		if (s.startsWith(RETURN_TO)) {
+			const base = s.slice(RETURN_TO.length);
+			played.add(base);
+			played.add(`the_${base}`);
+		}
 	const meta = log.db.scenarioMeta ?? [];
 	const epilogueAt = meta.findIndex((m) => m.type === 'epilogue');
 	const main = epilogueAt >= 0 ? meta.slice(0, epilogueAt) : meta;
+	// In a Return To's list the base scenarios hold their places as `other`.
+	const isStory = (m: { type: string }) => m.type === 'story' || m.type === 'other';
 	let furthest = -1;
 	main.forEach((m, i) => {
-		if (m.type === 'story' && played.has(m.id)) furthest = i;
+		if (isStory(m) && played.has(m.id)) furthest = i;
 	});
 	// A linear campaign plays every scenario on the way; a branching one only its interludes.
 	const linear = !BRANCHING.has(baseFamilyOf(log));
 	for (const m of main.slice(0, Math.max(0, furthest)))
-		if ((m.type === 'interlude' || (linear && m.type === 'story')) && !skipped.has(m.id))
-			played.add(m.id);
+		if ((m.type === 'interlude' || (linear && isStory(m))) && !skipped.has(m.id)) played.add(m.id);
 
 	const epilogue = meta[epilogueAt];
 	if (epilogue) {
 		const scenarioOf = new Map(log.db.entries.map((e) => [`${e.section}.${e.id}`, e]));
 		const recorded = logs.map((l) => scenarioOf.get(l.key)).filter((e) => e !== undefined);
-		const finale = [...main].reverse().find((m) => m.type === 'story');
+		const finale = [...main].reverse().find(isStory);
 		const won = recorded.some((e) => e.outcome === 'win' || e.outcome === 'special');
 		if (
 			recorded.some((e) => e.scenario === epilogue.id) ||
@@ -148,7 +174,11 @@ export function playedScenarios(
 export function fillSheet(
 	record: CampaignRecord,
 	log: CampaignLog,
-	logs: readonly CampaignLogEntry[]
+	logs: readonly CampaignLogEntry[],
+	options: {
+		/** Paste a photo of each killed or insane investigator instead of writing their name. */
+		killedAndInsanePhotos?: boolean;
+	} = {}
 ): Map<string, SlotValue> {
 	const out = new Map<string, SlotValue>();
 	const text = (id: string, t: string | number | null | undefined) => {
@@ -160,10 +190,14 @@ export function fillSheet(
 
 	// ─── Investigators ─────────────────────────────────────────────────────────
 	const killed: SheetLine[] = [];
+	const fallen: SheetPhoto[] = [];
 	record.decks.forEach((deck, i) => {
 		const name = investigatorName(deck.investigator.investigatorCode);
 		const trauma = effectiveTrauma(deck.trauma, deck.investigator);
-		if (trauma?.end) killed.push({ text: `${name} (${DECK_END_LABEL[trauma.end]()})` });
+		if (trauma?.end) {
+			killed.push({ text: `${name} (${DECK_END_LABEL[trauma.end]()})` });
+			fallen.push({ code: deckFrontCode(deck.investigator), seed: `${record.id}:${deck.id}` });
+		}
 		if (i >= COLUMNS) return;
 		const owner = record.participants.find((p) => p.playerCode === deck.ownerCode);
 		text(`inv.${i}.player`, owner?.name);
@@ -176,7 +210,9 @@ export function fillSheet(
 			earnedStoryCards(deck).map((t) => ({ text: t }))
 		);
 	});
-	lines('killed', killed);
+	if (options.killedAndInsanePhotos) {
+		if (fallen.length) out.set('killed', { kind: 'photos', photos: fallen });
+	} else lines('killed', killed);
 
 	// ─── Scenarios ─────────────────────────────────────────────────────────────
 	const sequence = scenarioSequence(log, logs);
@@ -186,9 +222,19 @@ export function fillSheet(
 	}
 	const family = baseFamilyOf(log);
 	if (family === 'dwl') {
-		// The sheet prints both orders of the two openers; the play order picks the row.
-		const ea = sequence.indexOf('extracurricular_activity');
-		const hw = sequence.indexOf('the_house_always_wins');
+		// The sheet prints both orders of the two openers; the order they were played picks the row.
+		// A Return To's notes name the base scenarios, which its list doesn't count as played, and its
+		// resolutions the `return_to_…` ones, so the order is read from both, as base scenarios.
+		const scenarioOf = new Map(log.db.entries.map((e) => [`${e.section}.${e.id}`, e.scenario]));
+		const order: string[] = [];
+		for (const l of logs) {
+			const sc =
+				scenarioOf.get(l.key) ?? (l.section === RESERVED.scenarioResolution ? l.key : undefined);
+			const base = sc?.startsWith(RETURN_TO) ? sc.slice(RETURN_TO.length) : sc;
+			if (base && !order.includes(base)) order.push(base);
+		}
+		const ea = order.indexOf('extracurricular_activity');
+		const hw = order.indexOf('the_house_always_wins');
 		const eaFirst = ea >= 0 && (hw < 0 || ea < hw);
 		const hwFirst = hw >= 0 && (ea < 0 || hw < ea);
 		if (eaFirst) out.set('dwl.extracurricular_activity.first', { kind: 'tick' });
@@ -243,10 +289,11 @@ function fillCampaignParts(
 ) {
 	const family = baseFamilyOf(log);
 	const decks = record.decks.slice(0, COLUMNS);
-	const column = (investigator: string) =>
-		decks.findIndex(
-			(d) => canonInvestigator(d.investigator.investigatorCode) === canonInvestigator(investigator)
-		);
+	const deckCodes = decks.map((d) => d.investigator.investigatorCode);
+	const column = (investigator: string) => {
+		const code = campaignInvestigatorOf(investigator, deckCodes);
+		return code === null ? -1 : deckCodes.indexOf(code);
+	};
 	const recorded = new Set(logs.map((l) => l.key));
 
 	for (const section of log.db.sections) {
@@ -280,9 +327,9 @@ function fillCampaignParts(
 			for (const [i, ls] of byColumn) out.set(`inv.${i}.supplies`, { kind: 'lines', lines: ls });
 		} else if (section.type === 'investigatorCount') {
 			// TDC's task progress fills the boxes under each investigator, its task named above them.
-			const choices = scenarioChoicesFromLogs(logs);
+			const tasks = resolveTasks(log, record.decks, logs);
 			decks.forEach((d, i) => {
-				const task = taskOf(choices, d.investigator.investigatorCode);
+				const task = tasks.get(canonInvestigator(d.investigator.investigatorCode))?.task;
 				if (task)
 					out.set(`inv.${i}.taskName`, { kind: 'text', text: cardByCode(task)?.name ?? task });
 			});
@@ -295,17 +342,36 @@ function fillCampaignParts(
 			for (const e of entries) {
 				const pid = e.key.slice(section.id.length + 1);
 				const marks = readPartner(e.args);
-				if (marks.nameCrossed) out.set(`eoe.partner.${pid}.name`, { kind: 'strike' });
+				if (marks.nameCrossed) {
+					// A name printed on two lines (James "Cookie" Fredericks) is struck on both.
+					out.set(`eoe.partner.${pid}.name`, { kind: 'strike' });
+					out.set(`eoe.partner.${pid}.name.2`, { kind: 'strike' });
+				}
+				// As the guide marks them: "MIA" by a missing character's name, crossed off once they
+				// are found, and a checkmark by a Resolute one.
+				if (marks.mia || marks.miaCrossed)
+					out.set(`eoe.partner.${pid}.mia`, { kind: 'text', text: 'MIA' });
+				if (marks.miaCrossed) out.set(`eoe.partner.${pid}.mia.strike`, { kind: 'strike' });
+				if (marks.resolute) out.set(`eoe.partner.${pid}.resolute`, { kind: 'tick' });
 				if (marks.damage > 0)
 					out.set(`eoe.partner.${pid}.damage`, { kind: 'text', text: String(marks.damage) });
 				if (marks.horror > 0)
 					out.set(`eoe.partner.${pid}.horror`, { kind: 'text', text: String(marks.horror) });
 			}
+		} else if (section.type === 'glyphs') {
+			// A decoded glyph gets its word written under it. The crayon rubbing isn't drawn.
+			for (const e of entries) {
+				const rune = e.key.slice(section.id.length + 1);
+				out.set(`tdc.glyph.${rune}`, { kind: 'text', text: itemLabel(log, rune) });
+			}
 		} else if (section.type === 'seals') {
-			const seals = entries.map((e) => ({
-				text: m.archive_seal({ letter: e.key.slice(e.key.lastIndexOf('_') + 1).toUpperCase() })
+			// The seals have no names, so the sheet shows their art, as the editor does (seal1–5 for
+			// a–e).
+			const images = entries.map((e) => ({
+				href: `/campaign/eote/seal${e.key.charCodeAt(e.key.length - 1) - 96}.png`,
+				aspect: 101 / 185
 			}));
-			if (seals.length) out.set(`section.${section.id}`, { kind: 'lines', lines: seals });
+			if (images.length) out.set(`section.${section.id}`, { kind: 'images', images });
 		}
 	}
 
@@ -314,9 +380,30 @@ function fillCampaignParts(
 		const reached = new Set(
 			log.db.entries.filter((e) => recorded.has(`${e.section}.${e.id}`)).map((e) => e.scenario)
 		);
-		for (const [city, { code, by, note }] of Object.entries(TSK_CITY_CODES))
-			if (by.some((s) => reached.has(s)) || (note && recorded.has(note)))
+		const time = firstNumber(entriesInSection(logs, 'time')[0]?.args ?? []) ?? 0;
+		const reportRead = (letter: string) =>
+			Object.entries(TIME_TRACK_MARKS).some(([spot, l]) => l === letter && time >= Number(spot));
+		for (const [city, { code, by = [], note, report, played }] of Object.entries(TSK_CITY_CODES))
+			if (
+				by.some((s) => reached.has(s)) ||
+				(note && recorded.has(note)) ||
+				(report && reportRead(report)) ||
+				(played && out.has(`scenario.${played}`))
+			)
 				out.set(`tskc.city.${city}`, { kind: 'text', text: code });
+
+		// Θ, ψ and δ under the spot of Time Passed the guide named.
+		for (const [spot, ls] of timeLettersBySpot(logs))
+			out.set(`tskc.time.${spot}`, { kind: 'text', text: ls.join(' ') });
+	}
+
+	if (family === 'fhv') {
+		// The Day / Time card is ticked up to the time it is now, and all through once the finale is
+		// played. The log keeps only the time it is now.
+		const times = log.db.entries.filter((e) => e.section === 'current_day');
+		const now = times.findIndex((e) => recorded.has(`current_day.${e.id}`));
+		const upTo = out.has('scenario.fate_of_the_vale') ? times.length - 1 : now;
+		for (const e of times.slice(0, upTo + 1)) out.set(`item.current_day.${e.id}`, { kind: 'tick' });
 	}
 
 	// ─── Chaos bag ─────────────────────────────────────────────────────────────
@@ -329,11 +416,23 @@ function fillCampaignParts(
 	if (tokens.length) out.set('chaosBag', { kind: 'tokens', tokens });
 }
 
-/** The Scarlet Keys' city tags the log can tell were written: the code, the guide sections (by
- *  their file) that write it, or a note recorded with it. */
-const TSK_CITY_CODES: Readonly<Record<string, { code: string; by: string[]; note?: string }>> = {
+/** The Scarlet Keys' map tags the log can tell were written, and what tells: the guide sections (by
+ *  their file) that write the code or are read there, a note recorded with it, the status report
+ *  that writes it (read once Time Passed reaches its letter), or a scenario only the code leads to.
+ *  Romulus and Remus writes 56–Y in the Bermuda Triangle without a note, so only sailing there shows
+ *  it. "14–C" is crossed off again after Ruses and Reclamation, but the log doesn't say where that
+ *  was played, so it stays. */
+const TSK_CITY_CODES: Readonly<
+	Record<string, { code: string; by?: string[]; note?: string; report?: string; played?: string }>
+> = {
 	london: { code: '27–H', by: ['19_ringing_hollow'] },
 	kuala_lumpur: { code: '46–Q', by: ['20_blood_sweat_and_tea'] },
 	hong_kong: { code: '50–S', by: ['20_blood_sweat_and_tea'] },
-	manokwari: { code: '45–P', by: [], note: 'campaign_notes.dr_irawan_traveled_to_new_guinea' }
+	manokwari: { code: '45–P', note: 'campaign_notes.dr_irawan_traveled_to_new_guinea' },
+	tunguska: { code: '59–Z', report: 'β' },
+	kabul: { code: '14–C', report: 'ζ', by: ['04a_ruses_and_reclamations_kabul'] },
+	quito: { code: '14–C', report: 'ζ', by: ['04b_ruses_and_reclamations_quito'] },
+	san_juan: { code: '14–C', report: 'ζ', by: ['04c_ruses_and_reclamations_san_juan'] },
+	reykjavik: { code: '14–C', report: 'ζ', by: ['04d_ruses_and_reclamations_reykjavik'] },
+	bermuda_triangle: { code: '56–Y', played: 'without_a_trace' }
 };

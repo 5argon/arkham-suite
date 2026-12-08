@@ -41,8 +41,8 @@
 		{
 			"id": "inv.0.physical",
 			"kind": "text",
-			"x": 89.1,
-			"y": 167.9,
+			"x": 74.5,
+			"y": 164.8,
 			"w": 30,
 			"size": 11,
 			"angle": 0.3,
@@ -51,8 +51,8 @@
 		{
 			"id": "inv.0.mental",
 			"kind": "text",
-			"x": 129.6,
-			"y": 167.9,
+			"x": 135.2,
+			"y": 164.8,
 			"w": 30,
 			"size": 11,
 			"angle": 0.3,
@@ -98,8 +98,8 @@
 		{
 			"id": "inv.1.physical",
 			"kind": "text",
-			"x": 209.4,
-			"y": 168.2,
+			"x": 194.8,
+			"y": 165.5,
 			"w": 30,
 			"size": 11,
 			"angle": -0.2,
@@ -108,8 +108,8 @@
 		{
 			"id": "inv.1.mental",
 			"kind": "text",
-			"x": 249.2,
-			"y": 168.2,
+			"x": 253.8,
+			"y": 165.5,
 			"w": 30,
 			"size": 11,
 			"angle": -0.2,
@@ -155,8 +155,8 @@
 		{
 			"id": "inv.2.physical",
 			"kind": "text",
-			"x": 327.3,
-			"y": 168.6,
+			"x": 312.8,
+			"y": 166.1,
 			"w": 30,
 			"size": 11,
 			"angle": 0.8,
@@ -165,8 +165,8 @@
 		{
 			"id": "inv.2.mental",
 			"kind": "text",
-			"x": 367.1,
-			"y": 168.6,
+			"x": 372.4,
+			"y": 166.1,
 			"w": 30,
 			"size": 11,
 			"angle": 0.8,
@@ -212,8 +212,8 @@
 		{
 			"id": "inv.3.physical",
 			"kind": "text",
-			"x": 446.8,
-			"y": 169.4,
+			"x": 431.5,
+			"y": 167.3,
 			"w": 30,
 			"size": 11,
 			"angle": 0.3,
@@ -222,8 +222,8 @@
 		{
 			"id": "inv.3.mental",
 			"kind": "text",
-			"x": 486.7,
-			"y": 169.4,
+			"x": 490.1,
+			"y": 167.3,
 			"w": 30,
 			"size": 11,
 			"angle": 0.3,
@@ -270,14 +270,15 @@
 			"y": 414,
 			"w": 215,
 			"h": 80,
-			"size": 9
+			"size": 9,
+			"columns": 2
 		},
 		{
 			"id": "section.campaign_notes",
 			"kind": "area",
-			"x": 303,
+			"x": 311,
 			"y": 263,
-			"w": 210,
+			"w": 202,
 			"h": 94,
 			"size": 8,
 			"angle": 2
@@ -285,19 +286,19 @@
 		{
 			"id": "section.cultists_interrogated",
 			"kind": "area",
-			"x": 302,
+			"x": 309,
 			"y": 385,
-			"w": 210,
-			"h": 47,
+			"w": 203,
+			"h": 44,
 			"size": 8,
 			"angle": 2
 		},
 		{
 			"id": "section.cultists_escaped",
 			"kind": "area",
-			"x": 300,
+			"x": 308,
 			"y": 457,
-			"w": 210,
+			"w": 203,
 			"h": 48,
 			"size": 8,
 			"angle": 2

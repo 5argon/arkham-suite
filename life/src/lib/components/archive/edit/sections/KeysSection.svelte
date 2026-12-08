@@ -14,6 +14,7 @@ box in front, ticked when an investigator bears it; it follows the bearer and is
 		SCARLET_KEY_NPC_BEARERS,
 		SCARLET_KEY_NPC_CODES
 	} from '$lib/campaign/campaigns/tsk/bearers';
+	import { campaignInvestigatorOf } from '$lib/campaign/decks/card-identity';
 	import ListTable from '$lib/components/ListTable.svelte';
 	import { TABLE_ROW } from '$lib/components/list-table';
 	import type { RosterSectionProps } from './types';
@@ -65,6 +66,16 @@ box in front, ticked when an investigator bears it; it follows the bearer and is
 		return groups;
 	});
 
+	/** A stored bearer as one of the campaign's decks when it names that investigator by another
+	 *  printing (an ArkhamCards import's Tommy Muldoon 06001 for the Chapter 2 deck 60151). */
+	const shown = (code: string) =>
+		!code || SCARLET_KEY_NPC_CODES.has(code)
+			? code
+			: (campaignInvestigatorOf(
+					code,
+					investigators.map((i) => i.code)
+				) ?? code);
+
 	const isInvestigatorBearer = (code: string) =>
 		!!code && !SCARLET_KEY_NPC_CODES.has(code) && investigators.some((i) => i.code === code);
 
@@ -73,7 +84,7 @@ box in front, ticked when an investigator bears it; it follows the bearer and is
 
 <ListTable>
 	{#each keys as k (k.id)}
-		{@const borne = isInvestigatorBearer(bearers[k.id])}
+		{@const borne = isInvestigatorBearer(shown(bearers[k.id]))}
 		<tr class={TABLE_ROW}>
 			<td class="w-0 py-1 pl-3 align-middle">
 				{#if borne}
@@ -102,7 +113,7 @@ box in front, ticked when an investigator bears it; it follows the bearer and is
 					label={m.archive_keys_bearer()}
 					hideLabel
 					options={bearerOptions}
-					value={bearers[k.id]}
+					value={shown(bearers[k.id])}
 					onchange={(v) => setBearer(k.id, v)}
 				/>
 			</td>

@@ -3,6 +3,7 @@
  * member, or a play group. Built in three cacheable segments (see profile-cache.ts) that
  * `assemblePayload` recombines.
  */
+import { resolveTasks, withResolvedTasks } from '$lib/campaign/campaigns/tdc-task';
 import * as m from '$lib/paraglide/messages.js';
 import {
 	achievementInferScope,
@@ -48,7 +49,12 @@ import type { StandaloneEntry } from '$lib/campaign/records/recorded-state';
 import { standaloneResolvedEntries } from '$lib/campaign/outcomes/standalone-logs';
 import { buildTraumaTally, attributeTraumaInvestigators } from '$lib/campaign/outcomes/trauma';
 import { buildBespoke } from '$lib/campaign/campaigns/registry';
-import { canonInvestigator, cardClasses, deckFrontCode } from '$lib/campaign/decks/card-identity';
+import {
+	campaignInvestigatorOf,
+	canonInvestigator,
+	cardClasses,
+	deckFrontCode
+} from '$lib/campaign/decks/card-identity';
 import { deckCareerAccumulator, type DeckInput } from '$lib/campaign/decks/deck-career';
 import { buildDeckHistory, namedInsightDecks } from '$lib/campaign/decks/deck-history';
 import { stripPayload } from '$lib/profile/strip-payload';
@@ -217,7 +223,11 @@ function recordFor(
 		recorded,
 		manual: new Set(c.manualAchievements.map((a) => manualTickKey(a.achievementId, a.itemId))),
 		scenarioXp: scenarioXpFromLogs(localLogs),
-		scenarioChoices: scenarioChoicesFromLogs(localLogs),
+		// TDC's tasks as worked out from the decks too (never stored).
+		scenarioChoices: withResolvedTasks(
+			scenarioChoicesFromLogs(localLogs),
+			resolveTasks(log, c.decks, localLogs)
+		),
 		scenarioResolutions,
 		logResolutions,
 		scenarioSkipped: scenarioSkippedFromLogs(localLogs),
@@ -225,7 +235,19 @@ function recordFor(
 		standalones: standalonesFromLogs(localLogs),
 		route: scenarioSequence(log, localLogs),
 		scenarioTiers,
-		scarletKeyBearers: scarletKeyBearersFromLogs(log, localLogs),
+		// A bearer the log names by another printing than the deck counts as that deck's investigator.
+		scarletKeyBearers: Object.fromEntries(
+			Object.entries(scarletKeyBearersFromLogs(log, localLogs)).map(([key, bearers]) => [
+				key,
+				bearers.map(
+					(b) =>
+						campaignInvestigatorOf(
+							b,
+							c.decks.map((d) => d.investigator.investigatorCode)
+						) ?? b
+				)
+			])
+		),
 		erasedCards: erasedFromExistenceFromLogs(localLogs),
 		possessedInvestigators: possessedInvestigatorsFromLogs(localLogs),
 		subjectInvestigators: subjectInvestigators(c, playerCodes),

@@ -2,15 +2,16 @@
 @component
 An FHV `relationship` section (one per villager): a 0..max relationship level, stored under the
 bare section id, plus that villager's own notes. The level is set by the stepper or by the card's
-printed boxes beside it.
+printed boxes beside it. A note the guide keeps a tally on ("the plan is underway") has a stepper
+under it once ticked.
 -->
 <script lang="ts">
 	import { Checkbox, Stepper } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { itemLabel, portraitUrl } from '$lib/campaign/records/campaign-log-source';
 	import { firstNumber, makeEntry, type LocalLog } from '$lib/campaign/records/recorded-state';
+	import { capitalizeFirst } from '$lib/campaign/utils/entry-text';
 	import { toggleEntry, visibleEntries } from '../entry-helpers';
-	import EntryText from '../EntryText.svelte';
 	import FallbackImage from '../FallbackImage.svelte';
 	import { relationshipBoxes } from '$lib/campaign/campaigns/fhv-relationship';
 	import CountBoxes from './CountBoxes.svelte';
@@ -34,6 +35,46 @@ printed boxes beside it.
 				? [makeEntry(section.id, section.id, [{ type: 'number', value: String(clamped) }])]
 				: [];
 		onChange([...levelSlice, ...nextNotes]);
+	}
+
+	/** A note `<key>_count` is the tally the guide marks beside note `<key>` ("the plan is underway"):
+	 *  it sits under that note, not in the list. */
+	const tallyFor = $derived(
+		new Map(
+			notes
+				.filter((n) => n.def.param?.type === 'count')
+				.map((n) => [n.key.replace(/_count$/, ''), n.key] as const)
+				.filter(([key, tally]) => key !== tally && notes.some((n) => n.key === key))
+		)
+	);
+	const tallies = $derived(new Set(tallyFor.values()));
+	const rows = $derived(notes.filter((n) => !tallies.has(n.key)));
+	const countOf = (key: string) =>
+		firstNumber(noteEntries.find((e) => e.key === key)?.args ?? []) ?? 0;
+
+	/** The notes with `entry` where the first of `keys` was, so they keep their order, and without
+	 *  the rest of `keys`. */
+	function replace(keys: string[], entry: LocalLog | null): LocalLog[] {
+		const at = noteEntries.findIndex((e) => keys.includes(e.key));
+		const rest = noteEntries.filter((e) => !keys.includes(e.key));
+		if (!entry) return rest;
+		const i = at < 0 ? rest.length : at;
+		return [...rest.slice(0, i), entry, ...rest.slice(i)];
+	}
+
+	function toggle(key: string, tally: string | undefined, on: boolean) {
+		if (!tally) commit(level, toggleEntry(noteEntries, section.id, key));
+		else commit(level, replace([key, tally], on ? null : makeEntry(section.id, key)));
+	}
+
+	/** As in the guide, the first tally takes the place of the bare note; back at 0 the bare note
+	 *  returns. */
+	function setTally(key: string, tally: string, n: number) {
+		const entry =
+			n > 0
+				? makeEntry(section.id, tally, [{ type: 'number', value: String(n) }])
+				: makeEntry(section.id, key);
+		commit(level, replace([key, tally], entry));
 	}
 </script>
 
@@ -68,14 +109,27 @@ printed boxes beside it.
 
 		{#if notes.length}
 			<div class="flex flex-col gap-1.5">
-				{#each notes as note (note.key)}
+				{#each rows as note (note.key)}
+					{@const tally = tallyFor.get(note.key)}
+					{@const on = recorded.has(note.key) || (tally !== undefined && recorded.has(tally))}
 					<Checkbox
-						label={note.en.text}
-						checked={recorded.has(note.key)}
-						onChange={() => commit(level, toggleEntry(noteEntries, section.id, note.key))}
+						label={capitalizeFirst(note.en.text)}
+						checked={on}
+						onChange={() => toggle(note.key, tally, on)}
 					/>
-					{#if recorded.has(note.key)}
-						<EntryText class="text-primary-500 ml-6 text-xs" en={note.en} />
+					{#if tally && on}
+						<div class="ml-9 flex items-center gap-3">
+							<span class="text-primary-600 dark:text-primary-300 text-xs tracking-wide uppercase"
+								>{m.archive_tally_marks()}</span
+							>
+							<Stepper
+								small
+								hideMax
+								label={m.archive_tally_marks()}
+								value={countOf(tally)}
+								onChange={(n) => setTally(note.key, tally, n)}
+							/>
+						</div>
 					{/if}
 				{/each}
 			</div>

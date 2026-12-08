@@ -118,7 +118,8 @@
 			"x": 60.8,
 			"y": 472.7,
 			"s": 6.5,
-			"angle": -6.5
+			"angle": -6.5,
+			"ink": "#3e2c22"
 		},
 		{
 			"id": "item.possible_suspects.gilman",
@@ -126,7 +127,8 @@
 			"x": 61.6,
 			"y": 490.2,
 			"s": 6.5,
-			"angle": -6.5
+			"angle": -6.5,
+			"ink": "#3e2c22"
 		},
 		{
 			"id": "item.possible_suspects.little",
@@ -134,7 +136,8 @@
 			"x": 62.8,
 			"y": 508.7,
 			"s": 6.5,
-			"angle": -6.5
+			"angle": -6.5,
+			"ink": "#3e2c22"
 		},
 		{
 			"id": "item.possible_suspects.marsh",
@@ -142,7 +145,8 @@
 			"x": 141.7,
 			"y": 462.1,
 			"s": 6.5,
-			"angle": -6.5
+			"angle": -6.5,
+			"ink": "#3e2c22"
 		},
 		{
 			"id": "item.possible_suspects.allen",
@@ -150,7 +154,8 @@
 			"x": 142.7,
 			"y": 481,
 			"s": 6.5,
-			"angle": -6.5
+			"angle": -6.5,
+			"ink": "#3e2c22"
 		},
 		{
 			"id": "item.possible_suspects.friendly",
@@ -158,7 +163,8 @@
 			"x": 143.3,
 			"y": 500,
 			"s": 6.5,
-			"angle": -6.5
+			"angle": -6.5,
+			"ink": "#3e2c22"
 		},
 		{
 			"id": "item.possible_hideouts.innsmouth_jail",
@@ -166,7 +172,8 @@
 			"x": 228.6,
 			"y": 452.2,
 			"s": 6.5,
-			"angle": -6.5
+			"angle": -6.5,
+			"ink": "#3e2c22"
 		},
 		{
 			"id": "item.possible_hideouts.shoreward_slums",
@@ -174,7 +181,8 @@
 			"x": 230.4,
 			"y": 472.9,
 			"s": 6.5,
-			"angle": -6.5
+			"angle": -6.5,
+			"ink": "#3e2c22"
 		},
 		{
 			"id": "item.possible_hideouts.sawbone_alley",
@@ -182,7 +190,8 @@
 			"x": 233.8,
 			"y": 492.3,
 			"s": 6.5,
-			"angle": -6.5
+			"angle": -6.5,
+			"ink": "#3e2c22"
 		},
 		{
 			"id": "item.possible_hideouts.house_on_water_street",
@@ -190,7 +199,8 @@
 			"x": 309.2,
 			"y": 444,
 			"s": 6.5,
-			"angle": -6.5
+			"angle": -6.5,
+			"ink": "#3e2c22"
 		},
 		{
 			"id": "item.possible_hideouts.order_of_dagon",
@@ -198,7 +208,8 @@
 			"x": 310.8,
 			"y": 463.4,
 			"s": 6.5,
-			"angle": -6.5
+			"angle": -6.5,
+			"ink": "#3e2c22"
 		},
 		{
 			"id": "item.possible_hideouts.new_church_green",
@@ -206,7 +217,8 @@
 			"x": 312.5,
 			"y": 484.2,
 			"s": 6.5,
-			"angle": -6.5
+			"angle": -6.5,
+			"ink": "#3e2c22"
 		},
 		{
 			"id": "chaosBag",

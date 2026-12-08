@@ -132,6 +132,7 @@
 	let trackCampaignStandalones = $state(untrack(() => initialSettings.trackCampaignStandalones));
 	let hideExpert = $state(untrack(() => initialSettings.hideUntrackedDifficultyAchievements));
 	let showTrauma = $state(untrack(() => initialSettings.showTrauma));
+	let killedAndInsanePhotos = $state(untrack(() => initialSettings.killedAndInsanePhotos));
 	let showScenarioOutcomes = $state(untrack(() => initialSettings.showScenarioOutcomes));
 	let showCampaignOutcomes = $state(untrack(() => initialSettings.showCampaignOutcomes));
 	let owned = $state<Set<Product>>(
@@ -176,6 +177,7 @@
 	const SHOWS_SHOTS = BOTH.flatMap((c) => BOTH.map((p) => shot(`shows-c${bit(c)}p${bit(p)}`)));
 	const COUNTED_SHOTS = BOTH.map((on) => shot(`counted-${onOff(on)}`));
 	const LOG_ONLY_SHOTS = BOTH.map((on) => shot(`logonly-${onOff(on)}`));
+	const KILLED_SHOTS = BOTH.map((on) => shot(`killed-insane-${onOff(on)}`));
 	/** `d0` keeps the whole date and `d1` none of it, `dm` its month and `dy` its year. */
 	const DATE_SHOT: Record<DateDetail, string> = { day: '0', none: '1', month: 'm', year: 'y' };
 	const namesShot = (where: 'cal' | 'deck', names: boolean, dates: DateDetail) =>
@@ -302,6 +304,7 @@
 			trackCampaignStandalones,
 			hideUntrackedDifficultyAchievements: hideExpert,
 			showTrauma,
+			killedAndInsanePhotos,
 			showScenarioOutcomes,
 			showCampaignOutcomes,
 			logOnly,
@@ -558,6 +561,22 @@
 				small
 				label={m.settings_trauma_death_insanity_toggle()}
 				bind:checked={showTrauma}
+				onChange={changed}
+			/>
+		</section>
+		<section>
+			<SectionSeparator title={m.settings_killed_insane_photos_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_killed_insane_photos_description()}</p>
+			<SettingPreviews>
+				<SettingPreview
+					src={shot(`killed-insane-${onOff(killedAndInsanePhotos)}`)}
+					variants={KILLED_SHOTS}
+				/>
+			</SettingPreviews>
+			<Checkbox
+				small
+				label={m.settings_killed_insane_photos_toggle()}
+				bind:checked={killedAndInsanePhotos}
 				onChange={changed}
 			/>
 		</section>

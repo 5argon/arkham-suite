@@ -7,14 +7,7 @@ independently.
 -->
 <script lang="ts">
 	import type { SectionItem } from '@5argon/arkham-campaign-data';
-	import {
-		Button,
-		CardScanFullSmall,
-		Checkbox,
-		FaIconType,
-		getCardImagePath,
-		Stepper
-	} from '@5argon/arkham-life-ui';
+	import { Button, CardScanFullSmall, Checkbox, FaIconType, Stepper } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { cardByCode } from '$lib/card-data';
 	import { itemLabel, portraitUrl } from '$lib/campaign/records/campaign-log-source';
@@ -74,11 +67,11 @@ independently.
 		{@const ms = maxSanity(p, st)}
 		<div class="border-primary-200 dark:border-primary-700 flex gap-3 rounded-lg border p-3">
 			<div class="shrink-0">
-				<!-- A member without a photo shows their card, else their name. -->
+				<!-- The member's photo from the campaign log; without one, their card, else their name. -->
 				<FallbackImage
-					src={p.code ? getCardImagePath(p.code, 'square') : portraitUrl(log.db.code, p.id)}
+					src={portraitUrl(log.db.code, p.id)}
 					alt={itemLabel(log, p.id)}
-					class="border-primary-200 dark:border-primary-700 h-30 w-30 rounded border object-cover"
+					class="border-primary-200 dark:border-primary-700 aspect-5/6 w-25 rounded border object-cover"
 				>
 					{#snippet fallback()}
 						{#if card}

@@ -81,6 +81,12 @@ Only campaigns of the groups you tick count, whatever products you own: **Chapte
 
 ![Roland Banks's Death and Insanity and Trauma: 3 decks driven insane, and the physical and mental trauma of all his decks](./death-insanity.webp)
 
+### Killed and Insane on the Campaign Log
+
+**Paste photos instead of names** changes how the campaign log sheet shows the investigators a campaign killed or drove insane: a sepia photo of each is pasted in, in place of their names written in. Killed and insane look the same. Open the sheet with **View Campaign Log** in the Logs tab or the Campaign Archive table. It is off to start.
+
+![The Killed and Insane Investigators of a The Dunwich Legacy log: four names written in, then four sepia photos pasted in](./killed-insane.webp)
+
 ### Succeed and Failed
 
 Which resolutions of a scenario count as a success or a failure is our own reading of each scenario. **Show Succeed and Failed** shows them in the scenario widgets, the version tables and the Standalones pages. Untick it if you read them differently: plays take their place, and the resolutions you reached still show. It is on to start.

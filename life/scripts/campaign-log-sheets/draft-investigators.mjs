@@ -7,10 +7,43 @@
 //   node life/scripts/campaign-log-sheets/draft-investigators.mjs [sheet ...]
 
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
+const sharp = createRequire(import.meta.url)('sharp');
+
+/** The sheet's image as grey pixels, with a reader of the darkest line in a box (in points): a column
+ *  (`'x'`) or a row (`'y'`). Used to find the printed rules the labels sit between. */
+async function inkReader(sheet, size) {
+	const { data, info } = await sharp(
+		join(here, '..', '..', 'static', 'image', 'campaign-log', `${sheet}.webp`)
+	)
+		.greyscale()
+		.raw()
+		.toBuffer({ resolveWithObject: true });
+	const k = info.width / size[0];
+	return (axis, x0, x1, y0, y1) => {
+		const [a0, a1, b0, b1] = axis === 'x' ? [x0, x1, y0, y1] : [y0, y1, x0, x1];
+		let best = a0;
+		let darkest = Infinity;
+		for (let a = Math.round(a0 * k); a <= Math.round(a1 * k); a++) {
+			let sum = 0;
+			let n = 0;
+			for (let b = Math.round(b0 * k); b <= Math.round(b1 * k); b++) {
+				const [px, py] = axis === 'x' ? [a, b] : [b, a];
+				sum += data[py * info.width + px];
+				n++;
+			}
+			if (n && sum / n < darkest) {
+				darkest = sum / n;
+				best = a / k;
+			}
+		}
+		return best;
+	};
+}
 const r1 = (v) => Math.round(v * 10) / 10;
 
 const LABELS = {
@@ -29,8 +62,18 @@ function columns(spans, test) {
 	return spans.filter((s) => test(s.text)).sort((a, b) => a.bbox[0] - b.bbox[0]);
 }
 
-function draft(sheet) {
-	const sheetPath = join(here, '..', '..', 'src', 'lib', 'campaign', 'log-sheet', 'sheets', `${sheet}.json`);
+async function draft(sheet) {
+	const sheetPath = join(
+		here,
+		'..',
+		'..',
+		'src',
+		'lib',
+		'campaign',
+		'log-sheet',
+		'sheets',
+		`${sheet}.json`
+	);
 	const doc = JSON.parse(readFileSync(sheetPath, 'utf8'));
 	const block = doc.investigatorBlock;
 	if (!block) return null;
@@ -39,6 +82,7 @@ function draft(sheet) {
 	if (cols.player.length !== 4)
 		throw new Error(`${sheet}: ${cols.player.length} PLAYER NAME labels`);
 
+	const darkest = await inkReader(sheet, doc.size);
 	const slots = [];
 	for (let i = 0; i < 4; i++) {
 		const P = cols.player[i];
@@ -78,13 +122,26 @@ function draft(sheet) {
 			angle
 		});
 		slots.push({ id: `inv.${i}.xp`, kind: 'text', x: r1(left + 2), y: above(T), w, size, angle });
-		// Trauma counts sit centered under their (Physical) / (Mental) label, above the assets label.
-		const traumaY = r1(A.bbox[1] - (block.traumaLift ?? 5));
-		const cx = (s) => r1((s.bbox[0] + s.bbox[2]) / 2);
+		// Trauma counts sit in the middle of their cells: between the column's edge, the line dividing
+		// physical from mental and the column's other edge, and between the labels and the rule below.
+		const top = Math.max(T.bbox[3], Ph.bbox[3], Me.bbox[3]) + 1;
+		const rule = darkest('y', Ph.bbox[0], Me.bbox[2], top + 4, A.bbox[1] - 0.5);
+		const divider = darkest('x', Ph.bbox[2] + 1, Me.bbox[0] - 1, top, rule - 2);
+		const nextLeft =
+			i < 3 ? cols.player[i + 1].bbox[0] : left + (cols.player[1].bbox[0] - cols.player[0].bbox[0]);
+		const leftEdge = darkest('x', left - 9, left - 0.5, top, rule - 2);
+		const rightEdge = darkest(
+			'x',
+			Math.max(Me.bbox[2] + 1, nextLeft - 14),
+			nextLeft - 0.5,
+			top,
+			rule - 2
+		);
+		const traumaY = r1((top + rule) / 2 + (size + 2) * 0.36);
 		slots.push({
 			id: `inv.${i}.physical`,
 			kind: 'text',
-			x: cx(Ph),
+			x: r1((leftEdge + divider) / 2),
 			y: traumaY,
 			w: 30,
 			size: size + 2,
@@ -94,7 +151,7 @@ function draft(sheet) {
 		slots.push({
 			id: `inv.${i}.mental`,
 			kind: 'text',
-			x: cx(Me),
+			x: r1((divider + rightEdge) / 2),
 			y: traumaY,
 			w: 30,
 			size: size + 2,
@@ -158,6 +215,6 @@ const sheets = only.length
 			.filter((f) => f.endsWith('.json'))
 			.map((f) => f.slice(0, -5));
 for (const sheet of sheets) {
-	const n = draft(sheet);
+	const n = await draft(sheet);
 	console.log(sheet, n === null ? '(no investigator block)' : `${n} investigator slots`);
 }

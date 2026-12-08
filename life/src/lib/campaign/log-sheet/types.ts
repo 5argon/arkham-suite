@@ -28,11 +28,29 @@ interface SlotBase {
 	angle?: number;
 	/** Set when the slot has no place on the sheet. */
 	skip?: string;
+	/** Written in this colour instead of the sheet's ink, to match what is printed around it (The
+	 *  Innsmouth Conspiracy's brown suspect boxes). */
+	ink?: string;
+	/** A soft halo of this colour behind the writing, so it reads on a dark print (TDC's glyph words
+	 *  on the rubbing). */
+	glow?: string;
 }
 
 export type LogSheetSlot =
 	| (SlotBase & { kind: 'text'; w: number; size?: number; align?: 'center' })
-	| (SlotBase & { kind: 'area'; w: number; h: number; size?: number; line?: number })
+	| (SlotBase & {
+			kind: 'area';
+			w: number;
+			h: number;
+			size?: number;
+			line?: number;
+			/** Boxes (`x, y, w, h`) to fill in order instead of the whole area, to step around what's
+			 *  printed on it (Children of Blood's blood splatter). They turn with the area. */
+			parts?: [number, number, number, number][];
+			/** A list that doesn't fit one column at full size goes into two side by side before it
+			 *  shrinks (Killed and Insane Investigators). */
+			columns?: 2;
+	  })
 	| (SlotBase & { kind: 'check'; s: number })
 	| (SlotBase & { kind: 'boxes'; s: number; n: number; dx?: number; dy?: number })
 	| (SlotBase & { kind: 'grid'; s: number; n: number; dx: number; dy: number; cols: number })
@@ -42,6 +60,8 @@ export type LogSheetSlot =
 export interface SheetLine {
 	text: string;
 	crossed?: boolean;
+	/** Tally marks after the words ("the plan is underway" and a mark per firework hidden). */
+	tally?: number;
 }
 
 /** What a record writes into a slot. */
@@ -55,4 +75,15 @@ export type SlotValue =
 	| { kind: 'tally'; n: number }
 	| { kind: 'strike' }
 	/** Chaos tokens drawn as coins, one per token. */
-	| { kind: 'tokens'; tokens: ChaosToken[] };
+	| { kind: 'tokens'; tokens: ChaosToken[] }
+	/** Photos pasted in, one per investigator. */
+	| { kind: 'photos'; photos: SheetPhoto[] }
+	/** Pictures set side by side along an area (EotE's seals), each `aspect` wide for its height. */
+	| { kind: 'images'; images: { href: string; aspect: number }[] };
+
+/** An investigator's photo: their card's square art, and what keeps its tilt and torn edge the same
+ *  every time it's drawn. */
+export interface SheetPhoto {
+	code: string;
+	seed: string;
+}

@@ -8,7 +8,8 @@ import type { LogSheet, LogSheetSlot, SheetLine, SlotValue } from './types';
 
 export const SHEET_FONT = 'Main';
 
-export type Drawn =
+/** What a slot draws; `ink` and `glow` when the slot has its own (see `LogSheetSlot`). */
+export type Drawn = (
 	| {
 			kind: 'text';
 			key: string;
@@ -31,16 +32,28 @@ export type Drawn =
 			width: number;
 			rotate?: string;
 	  }
-	| { kind: 'tick'; key: string; x: number; y: number; s: number; rotate?: string };
+	| { kind: 'tick'; key: string; x: number; y: number; s: number; rotate?: string }
+	| {
+			kind: 'image';
+			key: string;
+			href: string;
+			x: number;
+			y: number;
+			w: number;
+			h: number;
+			rotate?: string;
+	  }
+) & { ink?: string; glow?: string };
 
-/** Chaos token coins in a box, drawn over the sheet as HTML: `x, y` its top-left, rotated by
- *  `angle` degrees around it. */
+/** Chaos token coins in a box, drawn over the sheet as HTML: `x, y` its top-left, turned by `angle`
+ *  degrees around `origin` (the slot's corner, from the box's top-left). */
 export interface DrawnTokens {
 	key: string;
 	x: number;
 	y: number;
 	w: number;
 	angle: number;
+	origin: [number, number];
 	/** Each coin's size and the gap between them, in points. */
 	size: number;
 	gap: number;
@@ -69,15 +82,38 @@ function wrap(line: SheetLine, width: number, size: number): SheetLine[] {
 		} else row = next;
 	}
 	if (row) rows.push({ text: row, crossed: line.crossed });
+	// The tally follows the words on their last row.
+	if (line.tally && rows.length) rows[rows.length - 1].tally = line.tally;
 	return rows;
 }
 
-type Area = Extract<LogSheetSlot, { kind: 'area' }>;
+/** An area, or one column of it turning around the whole area's corner. */
+type Area = Extract<LogSheetSlot, { kind: 'area' }> & { pivot?: [number, number] };
 
-const rotate = (s: LogSheetSlot) => (s.angle ? `rotate(${s.angle} ${s.x} ${s.y})` : undefined);
+const rotate = (s: LogSheetSlot & { pivot?: [number, number] }) =>
+	s.angle ? `rotate(${s.angle} ${s.pivot?.[0] ?? s.x} ${s.pivot?.[1] ?? s.y})` : undefined;
 
-/** A list laid out over its areas at one size, or null when it doesn't fit. */
-function flow(lines: SheetLine[], areas: Area[], scale: number, last: boolean): Drawn[] | null {
+/** Gap between the two columns of an area, in points. */
+const COLUMN_GAP = 8;
+
+/** An area as two columns side by side. */
+function halves(area: Area): Area[] {
+	const w = (area.w - COLUMN_GAP) / 2;
+	return [
+		{ ...area, w },
+		{ ...area, id: `${area.id}:c2`, x: area.x + w + COLUMN_GAP, w, pivot: [area.x, area.y] }
+	];
+}
+
+/** A list laid out over its areas at one size, or null when it doesn't fit (or, `strict`, when a
+ *  line has to break). */
+function flow(
+	lines: SheetLine[],
+	areas: Area[],
+	scale: number,
+	last: boolean,
+	strict = false
+): Drawn[] | null {
 	const placed: Drawn[] = [];
 	const queue = [...lines];
 	let rowsLeft: SheetLine[] = [];
@@ -87,7 +123,11 @@ function flow(lines: SheetLine[], areas: Area[], scale: number, last: boolean): 
 		const pitch = (area.line ?? base * 1.35) * scale;
 		const capacity = Math.max(1, Math.floor(area.h / pitch));
 		const rows: SheetLine[] = [...rowsLeft];
-		while (rows.length < capacity && queue.length) rows.push(...wrap(queue.shift()!, area.w, size));
+		while (rows.length < capacity && queue.length) {
+			const wrapped = wrap(queue.shift()!, area.w, size);
+			if (strict && wrapped.length > 1) return null;
+			rows.push(...wrapped);
+		}
 		rowsLeft = rows.splice(capacity);
 		const finalArea = ai === areas.length - 1;
 		if (finalArea && (rowsLeft.length || queue.length)) {
@@ -123,6 +163,13 @@ function flow(lines: SheetLine[], areas: Area[], scale: number, last: boolean): 
 					rotate: rotate(area)
 				});
 			}
+			if (row.tally) {
+				const start = x + measure(row.text, size) + size * 0.5;
+				const room = area.x + area.w - start;
+				placed.push(
+					...tally(row.tally, area, size, room, [y], { x: start, key: `${area.id}:${k}` })
+				);
+			}
 		});
 	}
 	return placed;
@@ -138,7 +185,9 @@ function tally(
 	slot: LogSheetSlot,
 	size: number,
 	width: number,
-	baselines: number[]
+	baselines: number[],
+	/** Where the marks start and their keys' prefix, when they follow words in the slot. */
+	after: { x: number; key: string } = { x: slot.x + 1, key: slot.id }
 ): Drawn[] {
 	const drawn: Drawn[] = [];
 	const groupWidth = (gap: number, space: number) => 3 * gap + space;
@@ -159,13 +208,13 @@ function tally(
 	const rotateBy = rotate(slot);
 	for (let g = 0; g < groups; g++) {
 		const base = baselines[Math.min(rows - 1, Math.floor(g / inRow))];
-		const x0 = slot.x + 1 + (g % inRow) * groupWidth(gap, space);
+		const x0 = after.x + (g % inRow) * groupWidth(gap, space);
 		const marks = Math.min(5, n - g * 5);
 		for (let k = 0; k < Math.min(4, marks); k++) {
 			const x = x0 + k * gap;
 			drawn.push({
 				kind: 'line',
-				key: `${slot.id}:t${g}:${k}`,
+				key: `${after.key}:t${g}:${k}`,
 				x1: x,
 				y1: base,
 				x2: x + height * 0.06,
@@ -177,7 +226,7 @@ function tally(
 		if (marks === 5)
 			drawn.push({
 				kind: 'line',
-				key: `${slot.id}:t${g}:x`,
+				key: `${after.key}:t${g}:x`,
 				x1: x0 - gap * 0.45,
 				y1: base - height * 0.18,
 				x2: x0 + 3 * gap + gap * 0.55,
@@ -199,6 +248,7 @@ export function layoutSheet(sheet: LogSheet, values: ReadonlyMap<string, SlotVal
 	for (const slot of slots) {
 		const value = values.get(slot.id);
 		if (!value) continue;
+		const first = drawn.length;
 		switch (slot.kind) {
 			case 'text': {
 				if (value.kind === 'tally') {
@@ -230,15 +280,47 @@ export function layoutSheet(sheet: LogSheet, values: ReadonlyMap<string, SlotVal
 					drawn.push(...tally(value.n, slot, size, slot.w, baselines));
 					break;
 				}
-				if (value.kind !== 'lines' || slot.id.endsWith('.2')) break;
-				const areas = areasOf(slot.id);
-				for (const [i, scale] of SCALES.entries()) {
-					const placed = flow(value.lines, areas, scale, i === SCALES.length - 1);
-					if (placed) {
-						drawn.push(...placed);
-						break;
-					}
+				if (value.kind === 'images') {
+					// A row along the area, as tall as it allows (up to 40 pt), centred in its height.
+					const h = Math.min(slot.h - 2, 40);
+					let x = slot.x + 2;
+					value.images.forEach(({ href, aspect }, i) => {
+						const w = h * aspect;
+						drawn.push({
+							kind: 'image',
+							key: `${slot.id}:${i}`,
+							href,
+							x,
+							y: slot.y + (slot.h - h) / 2,
+							w,
+							h,
+							rotate: rotate(slot)
+						});
+						x += w + 4;
+					});
+					break;
 				}
+				if (value.kind !== 'lines' || slot.id.endsWith('.2')) break;
+				// One column at the largest size that fits; an area with two columns tries them at each
+				// size before shrinking, as long as no line has to break, then with lines breaking.
+				const one = areasOf(slot.id);
+				const two = slot.columns === 2 ? one.flatMap(halves) : undefined;
+				const tries: [Area[], number, boolean][] = SCALES.flatMap((scale) =>
+					two
+						? [
+								[one, scale, false],
+								[two, scale, true]
+							]
+						: [[one, scale, false]]
+				);
+				if (two)
+					tries.push(...SCALES.map((scale): [Area[], number, boolean] => [two, scale, false]));
+				let placed: Drawn[] | null = null;
+				for (const [areas, scale, strict] of tries) {
+					placed = flow(value.lines, areas, scale, false, strict);
+					if (placed) break;
+				}
+				drawn.push(...(placed ?? flow(value.lines, two ?? one, SCALES.at(-1)!, true) ?? []));
 				break;
 			}
 			case 'check':
@@ -286,41 +368,148 @@ export function layoutSheet(sheet: LogSheet, values: ReadonlyMap<string, SlotVal
 					});
 				break;
 		}
+		for (const d of drawn.slice(first)) {
+			if (slot.ink) d.ink = slot.ink;
+			if (slot.glow) d.glow = slot.glow;
+		}
 	}
 	return drawn;
 }
 
-/** The largest coins that fit the box, from 16 pt down. */
-function coinSize(n: number, w: number, h: number): { size: number; gap: number } {
-	for (let size = 16; size > 5; size -= 0.5) {
-		const gap = size * 0.12;
-		const perRow = Math.max(1, Math.floor((w + gap) / (size + gap)));
-		if (Math.ceil(n / perRow) * (size + gap) - gap <= h) return { size, gap };
-	}
-	return { size: 5, gap: 0.6 };
+/** Coins that fit in a box, side by side and row under row. */
+function coinsIn(w: number, h: number, size: number, gap: number): number {
+	return Math.floor((w + gap) / (size + gap)) * Math.floor((h + gap) / (size + gap));
 }
 
-/** The chaos bags a sheet draws as coins. */
+/** The chaos bags a sheet draws as coins: the largest coins that all fit, from 16 pt down, filling the
+ *  slot's parts in order (or the whole slot). */
 export function layoutTokens(
 	sheet: LogSheet,
 	values: ReadonlyMap<string, SlotValue>
 ): DrawnTokens[] {
 	const out: DrawnTokens[] = [];
+	const pad = 1.5;
 	for (const slot of sheet.slots) {
 		const value = values.get(slot.id);
 		if (slot.kind !== 'area' || value?.kind !== 'tokens' || typeof slot.x !== 'number') continue;
-		const pad = 1.5;
-		const { size, gap } = coinSize(value.tokens.length, slot.w - pad * 2, slot.h - pad * 2);
-		out.push({
-			key: slot.id,
-			x: slot.x + pad,
-			y: slot.y + pad,
-			w: slot.w - pad * 2,
-			angle: slot.angle ?? 0,
-			size,
-			gap,
-			tokens: value.tokens
+		const parts = (slot.parts ?? [[slot.x, slot.y, slot.w, slot.h]]).map(
+			([x, y, w, h]) => [x + pad, y + pad, w - pad * 2, h - pad * 2] as const
+		);
+		const n = value.tokens.length;
+		let size = 5;
+		for (let s = 16; s > 5; s -= 0.5) {
+			if (parts.reduce((sum, [, , w, h]) => sum + coinsIn(w, h, s, s * 0.12), 0) >= n) {
+				size = s;
+				break;
+			}
+		}
+		const gap = size * 0.12;
+		let next = 0;
+		parts.forEach(([x, y, w, h], i) => {
+			const take = value.tokens.slice(next, next + coinsIn(w, h, size, gap));
+			next += take.length;
+			if (take.length)
+				out.push({
+					key: `${slot.id}:${i}`,
+					x,
+					y,
+					w,
+					angle: slot.angle ?? 0,
+					origin: [slot.x - x, slot.y - y],
+					size,
+					gap,
+					tokens: take
+				});
 		});
+	}
+	return out;
+}
+/** A small random sequence that comes out the same for the same seed. */
+function seeded(seed: string): () => number {
+	let h = 2166136261;
+	for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
+	return () => {
+		h = (h + 0x6d2b79f5) | 0;
+		let t = Math.imul(h ^ (h >>> 15), h | 1);
+		t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+	};
+}
+
+/** One pasted photo, centred on `cx, cy` and turned by `angle`; `edge` is its torn outline around
+ *  that centre. */
+export interface DrawnPhoto {
+	key: string;
+	code: string;
+	cx: number;
+	cy: number;
+	size: number;
+	/** The paper border around the picture. */
+	border: number;
+	angle: number;
+	edge: string;
+}
+
+/** A slot's photos, in its own turned frame. */
+export interface DrawnPhotos {
+	key: string;
+	rotate?: string;
+	photos: DrawnPhoto[];
+}
+
+/** A square's outline with every edge torn a little, around its centre. */
+function tornEdge(size: number, random: () => number): string {
+	const half = size / 2;
+	const steps = 9;
+	const points: string[] = [];
+	const corners: [number, number, number, number][] = [
+		[-half, -half, 1, 0],
+		[half, -half, 0, 1],
+		[half, half, -1, 0],
+		[-half, half, 0, -1]
+	];
+	for (const [x0, y0, dx, dy] of corners)
+		for (let k = 0; k < steps; k++) {
+			const along = (k / steps) * size;
+			const bite = random() * size * 0.035;
+			// Inward is a quarter turn from the direction of travel.
+			const x = x0 + dx * along - dy * bite;
+			const y = y0 + dy * along + dx * bite;
+			points.push(`${x.toFixed(2)},${y.toFixed(2)}`);
+		}
+	return points.join(' ');
+}
+
+/** Killed and insane investigators as photos fanned across their area, each with its own tilt and
+ *  torn edge; side by side when they fit, overlapping more the more there are. */
+export function layoutPhotos(
+	sheet: LogSheet,
+	values: ReadonlyMap<string, SlotValue>
+): DrawnPhotos[] {
+	const out: DrawnPhotos[] = [];
+	for (const slot of sheet.slots) {
+		const value = values.get(slot.id);
+		if (slot.kind !== 'area' || value?.kind !== 'photos' || typeof slot.x !== 'number') continue;
+		const n = value.photos.length;
+		const size = Math.min(slot.h * 0.78, slot.w * 0.42, 48);
+		const room = slot.w - size * 1.15;
+		const step = n > 1 ? Math.min(size * 1.08, room / (n - 1)) : 0;
+		const span = step * (n - 1);
+		const startX = slot.x + (slot.w - span) / 2;
+		const photos = value.photos.map((p, i): DrawnPhoto => {
+			const random = seeded(p.seed);
+			return {
+				key: `${slot.id}:${i}`,
+				code: p.code,
+				cx: startX + i * step,
+				cy: slot.y + slot.h / 2 + (random() - 0.5) * slot.h * 0.12,
+				size,
+				border: size * 0.07,
+				angle: (random() - 0.5) * 16,
+				edge: tornEdge(size, random)
+			};
+		});
+		out.push({ key: slot.id, rotate: rotate(slot), photos });
 	}
 	return out;
 }

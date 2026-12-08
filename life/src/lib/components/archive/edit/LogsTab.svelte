@@ -13,14 +13,16 @@ bag is in the General tab.
 	import {
 		entriesInSection,
 		replaceSection,
-		scenarioChoicesFromLogs,
 		standalonesFromLogs,
 		type LocalLog
 	} from '$lib/campaign/records/recorded-state';
 	import { standaloneResolvedEntries } from '$lib/campaign/outcomes/standalone-logs';
 	import type { InvestigatorRef } from '$lib/campaign/utils/investigators';
 	import { SectionSeparator } from '@5argon/arkham-life-ui';
-	import { withTask } from '$lib/campaign/campaigns/tdc-task';
+	import { resolveTasks, withTask } from '$lib/campaign/campaigns/tdc-task';
+	import { timeLetters, withTimeLetter } from '$lib/campaign/campaigns/tsk/time-track';
+	import { baseFamilyOf } from '$lib/campaign/records/campaign-family';
+	import type { DeckRecord } from '$lib/database/document';
 	import SectionDispatch from './sections/SectionDispatch.svelte';
 	import CampaignEditNote from './CampaignEditNote.svelte';
 
@@ -31,10 +33,20 @@ bag is in the General tab.
 		localLogs: LocalLog[];
 		/** Standalone archive: only the sections holding this scenario's entries. */
 		onlyScenario?: string;
+		/** The record's decks, for what they tell (TDC's tasks). */
+		decks?: DeckRecord[];
 		onLogsChange: (next: LocalLog[]) => void;
 	}
 
-	let { log, cards, investigators, localLogs, onlyScenario, onLogsChange }: Props = $props();
+	let {
+		log,
+		cards,
+		investigators,
+		localLogs,
+		onlyScenario,
+		decks = [],
+		onLogsChange
+	}: Props = $props();
 
 	const allSections = $derived(visibleSections(log));
 	const scenarioSectionIds = $derived.by(() => {
@@ -75,7 +87,8 @@ bag is in the General tab.
 		return out.filter((g) => g.sections.length > 0);
 	});
 
-	const choices = $derived(scenarioChoicesFromLogs(localLogs));
+	const tasks = $derived(resolveTasks(log, decks, localLogs));
+	const letters = $derived(baseFamilyOf(log) === 'tskc' ? timeLetters(localLogs) : []);
 
 	function handleSectionChange(sectionId: string, next: LocalLog[]) {
 		onLogsChange(replaceSection(localLogs, sectionId, next));
@@ -120,8 +133,11 @@ bag is in the General tab.
 						{cards}
 						{investigators}
 						standalone={!!onlyScenario}
-						{choices}
+						{tasks}
 						onTaskChange={(inv, task) => onLogsChange(withTask(localLogs, inv, task))}
+						timeLetters={letters}
+						onTimeLetterChange={(letter, spot) =>
+							onLogsChange(withTimeLetter(localLogs, letter, spot))}
 						group={group.header ? sectionTitle(log, group.header.id) : undefined}
 						entries={entriesInSection(localLogs, section.id)}
 						extraEntries={standaloneExtra.entriesBySection.get(section.id) ?? []}

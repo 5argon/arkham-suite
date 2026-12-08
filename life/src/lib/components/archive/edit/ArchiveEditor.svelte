@@ -173,33 +173,43 @@ page re-keys this component when the record is replaced (campaign change, restor
 			: m.archive_logs_no_campaign()}
 	</p>
 {:else if tab === 'logs'}
-	{#if conflicts.length}
-		<div class="mt-3 max-w-xl">
-			<ValidationBanner log={campaignLog} {conflicts} />
+	<!-- Wide, the log button floats beside the log in the space on the right, staying in view. -->
+	<div class="lg:flex lg:items-start lg:gap-8">
+		{#if !standalone}
+			<CampaignLogButton
+				{record}
+				class="mt-3 lg:sticky lg:top-[calc(var(--header-height)+1rem)] lg:order-last"
+			/>
+		{/if}
+		<div class="min-w-0 lg:flex-1">
+			{#if conflicts.length}
+				<div class="mt-3 max-w-xl">
+					<ValidationBanner log={campaignLog} {conflicts} />
+				</div>
+			{/if}
+			{#if standalone}
+				<p class="text-primary-500 mt-3 mb-1 text-sm">{m.archive_standalone_logs_hint()}</p>
+			{/if}
+			<LogsTab
+				log={campaignLog}
+				cards={allCards}
+				{investigators}
+				{localLogs}
+				onlyScenario={standalone?.scenario}
+				decks={record.decks}
+				onLogsChange={setLogs}
+			/>
+			{#if (tdeFamily === 'tdea' || tdeFamily === 'tdeb') && !standalone}
+				<TdeLinkedLog
+					family={tdeFamily}
+					interconnected={isInterconnected(localLogs)}
+					{linkedLogs}
+					onInterconnectedChange={(on) => setLogs(withInterconnected(localLogs, on))}
+					onLinkedChange={setLinkedLogs}
+				/>
+			{/if}
 		</div>
-	{/if}
-	{#if standalone}
-		<p class="text-primary-500 mt-3 mb-1 text-sm">{m.archive_standalone_logs_hint()}</p>
-	{:else}
-		<div class="mt-2"><CampaignLogButton {record} /></div>
-	{/if}
-	<LogsTab
-		log={campaignLog}
-		cards={allCards}
-		{investigators}
-		{localLogs}
-		onlyScenario={standalone?.scenario}
-		onLogsChange={setLogs}
-	/>
-	{#if (tdeFamily === 'tdea' || tdeFamily === 'tdeb') && !standalone}
-		<TdeLinkedLog
-			family={tdeFamily}
-			interconnected={isInterconnected(localLogs)}
-			{linkedLogs}
-			onInterconnectedChange={(on) => setLogs(withInterconnected(localLogs, on))}
-			onLinkedChange={setLinkedLogs}
-		/>
-	{/if}
+	</div>
 {:else if tab === 'ending'}
 	<EndingTab log={campaignLog} {localLogs} onPick={pickEnding} />
 {:else if tab === 'achievements' && recorded}

@@ -27,6 +27,11 @@ export async function loadLogSheets(log: CampaignLog): Promise<LogSheet[]> {
 	return Promise.all(sheetNames(baseFamilyOf(log)).map((s) => bySheet.get(s)!()));
 }
 
+/** Small pictures of the campaign's blank log pages, in order. */
+export function logSheetThumbs(log: CampaignLog | undefined): string[] {
+	return log ? sheetNames(baseFamilyOf(log)).map((s) => `/image/campaign-log/thumb/${s}.webp`) : [];
+}
+
 /** The rasterized page a sheet draws over. */
 export function sheetImage(sheet: LogSheet): string {
 	return `/image/campaign-log/${sheet.sheet}.webp`;
