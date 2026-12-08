@@ -29,7 +29,7 @@
 	);
 </script>
 
-{#if score && best >= 0}
+{#if score}
 	<ScoreTrack {max} scores={scores ?? {}} {cellLabel} />
 	<WidgetNote>{standaloneText(`standalone_${challenge?.prefix}_score_note`)}</WidgetNote>
 {:else}

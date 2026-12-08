@@ -8,12 +8,7 @@
 
 	import type { Tally } from '$lib/campaign/utils/tally';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import {
-		LitTileGrid,
-		SectionLabel,
-		WidgetEmpty,
-		type LitTile
-	} from '$lib/components/profile/_primitives';
+	import { LitTileGrid, SectionLabel, type LitTile } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let { blob }: CampaignWidgetProps<StandaloneMtt> = $props();
@@ -32,17 +27,13 @@
 	const plots = $derived(toTiles(MTT_PLOTS, blob?.plots));
 </script>
 
-{#if [...machinations, ...plots].some((t) => t.count > 0)}
-	<div class="space-y-4">
-		<div>
-			<SectionLabel variant="heading" align="center">{m.standalone_mtt_machination()}</SectionLabel>
-			<LitTileGrid tiles={machinations} colsClass="grid-cols-3" />
-		</div>
-		<div>
-			<SectionLabel variant="heading" align="center">{m.standalone_mtt_plot()}</SectionLabel>
-			<LitTileGrid tiles={plots} colsClass="grid-cols-3" />
-		</div>
+<div class="space-y-4">
+	<div>
+		<SectionLabel variant="heading" align="center">{m.standalone_mtt_machination()}</SectionLabel>
+		<LitTileGrid tiles={machinations} colsClass="grid-cols-3" />
 	</div>
-{:else}
-	<WidgetEmpty>{m.standalone_mtt_variants_empty()}</WidgetEmpty>
-{/if}
+	<div>
+		<SectionLabel variant="heading" align="center">{m.standalone_mtt_plot()}</SectionLabel>
+		<LitTileGrid tiles={plots} colsClass="grid-cols-3" />
+	</div>
+</div>

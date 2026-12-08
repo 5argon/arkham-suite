@@ -80,7 +80,7 @@
 					<CountWithBreakdown
 						value="×{e.tally.total}"
 						tally={e.tally}
-						class="{COUNT_ACCENT} shrink-0 font-semibold tabular-nums"
+						class="{COUNT_ACCENT} min-w-[2.5em] shrink-0 text-right font-semibold tabular-nums"
 					/>
 				</div>
 			{/each}

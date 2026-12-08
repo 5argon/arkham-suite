@@ -19,20 +19,17 @@
 
 	let {
 		tiles,
-		trackedDifficulties,
-		modeOnly = false
+		trackedDifficulties
 	}: {
 		tiles: StandaloneTile[];
 		trackedDifficulties: Difficulty[];
-		/** Of Standalone Mode plays alone: a Scenario Pack links to the page of those. */
-		modeOnly?: boolean;
 	} = $props();
 
 	const profile = getProfileContext();
 	/** Every scenario listed has a page, played or not. */
 	const href = (t: StandaloneTile): string | undefined =>
 		profile
-			? standaloneHref(profile.base, { catalogueCode: t.catalogue, scenario: t.scenario }, modeOnly)
+			? standaloneHref(profile.base, { catalogueCode: t.catalogue, scenario: t.scenario })
 			: undefined;
 
 	const tiers = $derived(trackedTierList(trackedDifficulties));

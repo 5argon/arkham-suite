@@ -6,7 +6,7 @@
 	} from '$lib/campaign/standalones/side/challenges';
 
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { LitTileGrid, WidgetEmpty, type LitTile } from '$lib/components/profile/_primitives';
+	import { LitTileGrid, type LitTile } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let { blob }: CampaignWidgetProps<StandaloneEncore> = $props();
@@ -27,8 +27,4 @@
 	);
 </script>
 
-{#if ENCORE_INVESTIGATORS.some((inv) => (blob?.upgrades[inv.base]?.signature.total ?? 0) + (blob?.upgrades[inv.base]?.weakness.total ?? 0) > 0)}
-	<LitTileGrid {tiles} colsClass="grid-cols-4 @lg:grid-cols-7" />
-{:else}
-	<WidgetEmpty>{m.standalone_enc_empty()}</WidgetEmpty>
-{/if}
+<LitTileGrid {tiles} colsClass="grid-cols-4 @lg:grid-cols-7" />

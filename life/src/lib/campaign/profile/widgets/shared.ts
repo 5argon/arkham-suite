@@ -118,6 +118,8 @@ const def = (
 const CARD_PAGES: PaneId[] = ['cardsHome', 'cardClassDetail'];
 const INVESTIGATOR_PAGES: PaneId[] = ['investigatorsHome', 'investigatorClassDetail'];
 const wide = { fullWidth: true };
+/** Carries the switch between every play and Standalone Mode plays alone. */
+const scoped = { standaloneScoped: true };
 
 /** A most-used ranking of a card type's page, in columns. */
 const ranking = (id: string, slug: string, label: () => string, page: PaneId): WidgetDef =>
@@ -334,14 +336,6 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'standaloneDetail'
 	),
 	def(
-		'challengeAdvanced',
-		'advanced-cards',
-		m.widget_challenge_advanced,
-		'standalones',
-		['standaloneDetail'],
-		'standaloneDetail'
-	),
-	def(
 		'challengeScore',
 		'score',
 		m.widget_challenge_score,
@@ -362,9 +356,9 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'standalone-overview',
 		m.widget_standalones_overview,
 		'standalones',
-		['standalonesHome'],
+		['standalonesHome', 'home'],
 		'standalonesHome',
-		wide
+		{ ...wide, ...scoped }
 	),
 	def(
 		'standalonesOutcomesChapterOne',
@@ -373,7 +367,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'standalones',
 		['standalonesHome'],
 		'standalonesHome',
-		wide
+		{ ...wide, ...scoped }
 	),
 	def(
 		'standalonesOutcomesChapterTwo',
@@ -382,7 +376,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'standalones',
 		['standalonesHome'],
 		'standalonesHome',
-		wide
+		{ ...wide, ...scoped }
 	),
 	def(
 		'standalonesOutcomesChallengesChapterOne',
@@ -391,7 +385,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'standalones',
 		['standalonesHome'],
 		'standalonesHome',
-		wide
+		{ ...wide, ...scoped }
 	),
 	def(
 		'standalonesOutcomesChallengesChapterTwo',
@@ -400,52 +394,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'standalones',
 		['standalonesHome'],
 		'standalonesHome',
-		wide
-	),
-	def(
-		'standaloneModeOverview',
-		'standalone-mode-overview',
-		m.widget_standalone_mode_overview,
-		'standaloneMode',
-		['standalonesHome'],
-		'standalonesHome',
-		wide
-	),
-	def(
-		'standaloneModeOutcomesChapterOne',
-		'standalone-mode-outcomes-chapter-one',
-		m.widget_standalone_mode_outcomes_chapter_one,
-		'standaloneMode',
-		['standalonesHome'],
-		'standalonesHome',
-		wide
-	),
-	def(
-		'standaloneModeOutcomesChapterTwo',
-		'standalone-mode-outcomes-chapter-two',
-		m.widget_standalone_mode_outcomes_chapter_two,
-		'standaloneMode',
-		['standalonesHome'],
-		'standalonesHome',
-		wide
-	),
-	def(
-		'standaloneModeOutcomesChallengesChapterOne',
-		'standalone-mode-outcomes-challenges-chapter-one',
-		m.widget_standalone_mode_outcomes_challenges_chapter_one,
-		'standaloneMode',
-		['standalonesHome'],
-		'standalonesHome',
-		wide
-	),
-	def(
-		'standaloneModeOutcomesChallengesChapterTwo',
-		'standalone-mode-outcomes-challenges-chapter-two',
-		m.widget_standalone_mode_outcomes_challenges_chapter_two,
-		'standaloneMode',
-		['standalonesHome'],
-		'standalonesHome',
-		wide
+		{ ...wide, ...scoped }
 	),
 	def(
 		'standaloneCalendar',
@@ -453,7 +402,26 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		m.widget_standalone_calendar,
 		'standalones',
 		['standalonesHome'],
-		'standalonesHome'
+		'standalonesHome',
+		scoped
+	),
+	def(
+		'standaloneModeInvestigatorUsage',
+		'standalone-mode-investigator-usage',
+		m.widget_standalone_mode_investigator_usage,
+		'standaloneMode',
+		['standalonesHome'],
+		'standalonesHome',
+		wide
+	),
+	def(
+		'standaloneModePlayerCardUsage',
+		'standalone-mode-player-card-usage',
+		m.widget_standalone_mode_player_card_usage,
+		'standaloneMode',
+		['standalonesHome'],
+		'standalonesHome',
+		wide
 	),
 	def(
 		'standalonePlays',

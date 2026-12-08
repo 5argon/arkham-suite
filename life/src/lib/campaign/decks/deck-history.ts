@@ -167,6 +167,17 @@ function investigatorCareers(
 		);
 }
 
+/** The careers of the investigators played in Standalone Archives, from those decks alone. */
+export function standaloneModeCareers(
+	history: DeckHistoryEntry[],
+	investigatorDecks: InvestigatorDecks[]
+): InvestigatorCareer[] {
+	return investigatorCareers(
+		history.filter((d) => d.source === 'standalone'),
+		investigatorDecks
+	);
+}
+
 function classCareers(history: DeckHistoryEntry[]): ClassCareer[] {
 	const by = groupBy(history, (d) => d.class);
 	return PLAYER_CLASSES.flatMap((cls): ClassCareer[] => {

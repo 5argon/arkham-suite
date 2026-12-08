@@ -120,6 +120,7 @@
 	let showStandalones = $state(untrack(() => initialSettings.showStandalones));
 	let separateStandaloneMode = $state(untrack(() => initialSettings.separateStandaloneMode));
 	let trackCampaignStandalones = $state(untrack(() => initialSettings.trackCampaignStandalones));
+	let trackChallenges = $state(untrack(() => initialSettings.trackChallenges));
 	let hideExpert = $state(untrack(() => initialSettings.hideUntrackedDifficultyAchievements));
 	let showTrauma = $state(untrack(() => initialSettings.showTrauma));
 	let showLogSheets = $state(untrack(() => initialSettings.showLogSheets));
@@ -275,6 +276,7 @@
 			showStandalones,
 			separateStandaloneMode,
 			trackCampaignStandalones,
+			trackChallenges,
 			hideUntrackedDifficultyAchievements: hideExpert,
 			showTrauma,
 			showLogSheets,
@@ -507,6 +509,14 @@
 						small
 						label={m.settings_track_campaign_standalones()}
 						bind:checked={trackCampaignStandalones}
+						onChange={changed}
+					/>
+				</div>
+				<div class="mt-2">
+					<Checkbox
+						small
+						label={m.settings_track_challenges()}
+						bind:checked={trackChallenges}
 						onChange={changed}
 					/>
 				</div>

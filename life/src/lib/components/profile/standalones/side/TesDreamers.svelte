@@ -11,14 +11,14 @@
 </script>
 
 <StatNumbers
-	empty={m.standalone_tes_dreamers_empty()}
-	rows={extent?.min != null
-		? [
-				[
-					{ value: extent.min, label: m.standalone_tes_dreamers_lowest() },
-					{ value: extent.max, label: m.standalone_tes_dreamers_highest() }
-				]
+	rows={[
+		{
+			keepEmpty: true,
+			stats: [
+				{ value: extent?.min ?? '—', label: m.standalone_tes_dreamers_lowest() },
+				{ value: extent?.max ?? '—', label: m.standalone_tes_dreamers_highest() }
 			]
-		: []}
+		}
+	]}
 />
-{#if extent?.min != null}<WidgetNote>{m.standalone_tes_dreamers_note()}</WidgetNote>{/if}
+<WidgetNote>{m.standalone_tes_dreamers_note()}</WidgetNote>

@@ -174,9 +174,12 @@ export interface ProfileSettings {
 	/** Show the Standalones section: its pages and every standalone widget. Off, the plays still
 	 *  unlock their reward cards. */
 	showStandalones: boolean;
-	/** Give each Scenario Pack played in Standalone Mode a second page (`<scenario>-standalone`)
-	 *  counting those plays alone, without its side-story plays inside campaigns. */
+	/** Count Standalone Mode plays apart from side-stories played inside campaigns: every standalone
+	 *  widget gets a switch to count them alone, and the Standalones page their decks' usage. */
 	separateStandaloneMode: boolean;
+	/** Challenge scenarios (Chapter 1's and Chapter 2's) count among the standalones, whichever
+	 *  products are tracked. */
+	trackChallenges: boolean;
 	/** With them, a campaign's own scenarios played in Standalone Mode count too, not only the
 	 *  Scenario Packs'. Few play that way, so it starts off. */
 	trackCampaignStandalones: boolean;
@@ -247,6 +250,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('campaignOverview'),
 			full('investigatorUsage'),
 			full('playerCardUsage'),
+			full('standalonesOverview'),
 			full('rewardsUnlocked')
 		],
 		campaignsHome: [
@@ -257,15 +261,12 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 		],
 		standalonesHome: [
 			full('standalonesOverview'),
-			full('standaloneModeOverview'),
 			full('standalonesOutcomesChapterOne'),
 			full('standalonesOutcomesChapterTwo'),
 			full('standalonesOutcomesChallengesChapterOne'),
 			full('standalonesOutcomesChallengesChapterTwo'),
-			full('standaloneModeOutcomesChapterOne'),
-			full('standaloneModeOutcomesChapterTwo'),
-			full('standaloneModeOutcomesChallengesChapterOne'),
-			full('standaloneModeOutcomesChallengesChapterTwo'),
+			full('standaloneModeInvestigatorUsage'),
+			full('standaloneModePlayerCardUsage'),
 			full('standaloneCalendar')
 		],
 		cardsHome: [
@@ -468,6 +469,7 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	trackedDifficulties: ['standard', 'hard'],
 	showStandalones: true,
 	separateStandaloneMode: false,
+	trackChallenges: true,
 	trackCampaignStandalones: false,
 	hideUntrackedDifficultyAchievements: true,
 	showTrauma: true,
@@ -614,6 +616,7 @@ export function resolveProfileSettings(
 		),
 		showStandalones: p.showStandalones !== false,
 		separateStandaloneMode: p.separateStandaloneMode === true,
+		trackChallenges: p.trackChallenges !== false,
 		trackCampaignStandalones: p.trackCampaignStandalones === true,
 		hideUntrackedDifficultyAchievements: p.hideUntrackedDifficultyAchievements !== false,
 		showTrauma: p.showTrauma !== false,

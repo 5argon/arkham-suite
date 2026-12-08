@@ -1,4 +1,4 @@
-<!-- @component Every standalone play by year from its date, newest first, each with its investigators, difficulty and the face of its resolution (hovering names it); a side story says which campaign it was played inside. Only in that order when dates are stripped. -->
+<!-- @component Every standalone play by year from its date, newest first, each with its investigators, difficulty and the face of its resolution (hovering names it); a side story says which campaign it was played inside. Only in that order when dates are stripped. On one scenario's page (`scenarioShown` off) the rows leave out its name and say Standalone Mode where no campaign hosted the play. -->
 <script lang="ts">
 	import { CardSquare } from '@5argon/arkham-life-ui';
 	import { getCampaignLog } from '@5argon/arkham-campaign-data';
@@ -31,7 +31,16 @@
 	import { standaloneHref } from '$lib/components/profile/_framework/profile-nav';
 	import { verdictKind } from './standalone-faces';
 
-	let { stats }: { stats: StandaloneArchiveStat[] } = $props();
+	let {
+		stats,
+		scenarioShown = true,
+		modalTitle = m.widget_standalone_calendar()
+	}: {
+		stats: StandaloneArchiveStat[];
+		/** Each row names its scenario; off on the scenario's own page. */
+		scenarioShown?: boolean;
+		modalTitle?: string;
+	} = $props();
 
 	const profile = getProfileContext();
 	const href = (s: StandaloneArchiveStat): string | undefined =>
@@ -103,27 +112,31 @@
 							<div
 								class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 px-3 py-2 text-sm @md:flex-nowrap"
 							>
-								<div
-									class="flex min-w-0 basis-full items-center gap-2.5 @md:order-2 @md:basis-auto"
-								>
-									<StandaloneBadge catalogue={e.stat.catalogueCode} scenario={e.stat.scenario} />
-									<a
-										href={href(e.stat)}
-										class="min-w-0 font-semibold hover:underline @md:truncate {style
-											? 'text-(--campaign-text-light) dark:text-(--campaign-text-dark)'
-											: 'text-black dark:text-white'}">{e.stat.name}</a
+								{#if scenarioShown}
+									<div
+										class="flex min-w-0 basis-full items-center gap-2.5 @md:order-2 @md:basis-auto"
 									>
-								</div>
+										<StandaloneBadge catalogue={e.stat.catalogueCode} scenario={e.stat.scenario} />
+										<a
+											href={href(e.stat)}
+											class="min-w-0 font-semibold hover:underline @md:truncate {style
+												? 'text-(--campaign-text-light) dark:text-(--campaign-text-dark)'
+												: 'text-black dark:text-white'}">{e.stat.name}</a
+										>
+									</div>
+								{/if}
 								{#if dates.shown && dates.detail !== 'year'}
 									<span
-										class="text-primary-400 shrink-0 pl-8.5 tabular-nums @md:order-1 @md:w-12 @md:pl-0"
-										>{monthDay(e)}</span
+										class="text-primary-400 shrink-0 tabular-nums @md:order-1 @md:w-12 {scenarioShown
+											? 'pl-8.5 @md:pl-0'
+											: ''}">{monthDay(e)}</span
 									>
 								{/if}
 								{#if host}
 									<span
 										style={campaignPaletteStyle(host)}
-										class="flex max-w-full min-w-0 items-center gap-1.5 text-xs @md:order-3 {dates.shown
+										class="flex max-w-full min-w-0 items-center gap-1.5 text-xs @md:order-3 {dates.shown ||
+										!scenarioShown
 											? ''
 											: 'pl-8.5 @md:pl-0'}"
 									>
@@ -135,6 +148,10 @@
 											})}</span
 										>
 									</span>
+								{:else if !scenarioShown}
+									<span class="text-primary-500 text-xs @md:order-3"
+										>{m.standalones_scope_mode()}</span
+									>
 								{/if}
 								<div class="ml-auto flex shrink-0 items-center gap-2 @md:order-4">
 									{#if e.play.investigators.length}
@@ -162,9 +179,11 @@
 {/snippet}
 
 {#if sorted.length}
-	<CappedList items={sorted} modalTitle={m.widget_standalone_calendar()} list={timeline} />
+	<CappedList items={sorted} {modalTitle} list={timeline} />
 {:else}
-	<WidgetEmpty>{m.standalones_index_empty()}</WidgetEmpty>
+	<WidgetEmpty
+		>{scenarioShown ? m.standalones_index_empty() : m.standalones_plays_empty()}</WidgetEmpty
+	>
 {/if}
 
 <HoverTip {tip} />

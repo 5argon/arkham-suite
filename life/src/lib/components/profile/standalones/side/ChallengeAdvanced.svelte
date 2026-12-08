@@ -3,7 +3,6 @@
 	import type { Challenge, ChallengeBlob } from '$lib/campaign/standalones/side/challenges';
 	import { cardByCode } from '$lib/card-data';
 	import {
-		CardThumb,
 		COUNT_ACCENT,
 		CountWithBreakdown,
 		StatNumbers
@@ -39,13 +38,8 @@
 
 <div class="space-y-4">
 	{#each rows as r (r.key)}
-		<div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-			<div class="flex items-center gap-2">
-				<CardThumb code={r.codes[0]} size="h-12 w-12" />
-				<span class="text-primary-400">→</span>
-				<CardThumb code={r.codes[1]} size="h-12 w-12" />
-			</div>
-			<div class="min-w-0">
+		<div class="text-center">
+			<div>
 				<p class="text-sm font-medium text-black dark:text-white">{cardByCode(r.codes[1])?.name}</p>
 				<p class="text-primary-500 text-xs">
 					{r.upLabel}

@@ -570,6 +570,37 @@ describe('untracked standalones', () => {
 			2
 		);
 	});
+	it("count the Standalone Archives' decks alone, only while Standalone Mode is counted apart", () => {
+		const { doc, aCode } = build();
+		const sa = createStandalone(doc, {
+			source: 'pack',
+			campaignCode: 'side',
+			scenario: 'curse_of_the_rougarou',
+			title: 'Rougarou'
+		});
+		addParticipant(doc, sa.id, doc.players[0]);
+		addDeck(doc, sa.id, {
+			ownerCode: aCode,
+			investigator: '01003',
+			versions: version({ '01039': 1 })
+		});
+		const together = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		expect(together.standaloneModeCardStats).toEqual({});
+		expect(together.standaloneModeInvestigatorCareers).toEqual([]);
+
+		doc.profileSettings = JSON.stringify({
+			...DEFAULT_PROFILE_SETTINGS,
+			separateStandaloneMode: true
+		});
+		const apart = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		// The campaigns' decks (01021, 01088 run by 01001, 01002) are left out; 01039 counts as its
+		// Revised Core printing.
+		expect(Object.keys(apart.standaloneModeCardStats)).toEqual(['01539']);
+		expect(apart.standaloneModeInvestigatorCareers.map((i) => [i.code, i.decks])).toEqual([
+			['01003', 1]
+		]);
+		expect(apart.cardStats['01521']).toBeDefined();
+	});
 });
 
 describe("a campaign's scenarios played in Standalone Mode", () => {

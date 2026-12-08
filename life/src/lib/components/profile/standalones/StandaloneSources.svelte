@@ -1,14 +1,13 @@
-<!-- @component How a standalone scenario was played: as its own archive or as a side story inside a campaign, both together, and which campaigns it was played inside most. -->
+<!-- @component How a standalone scenario was played: in Standalone Mode or as a side-story inside a campaign, both together, and the campaigns it was a side-story in as their circles with how many times (hovering names the campaign). -->
 <script lang="ts">
 	import { getCampaignLog } from '@5argon/arkham-campaign-data';
-	import { ProductIcon } from '@5argon/arkham-icon';
 	import type { StandaloneArchiveStat } from '$lib/campaign/outcomes/standalone-archives';
+	import CampaignBadge from '$lib/components/campaign/CampaignBadge.svelte';
+	import { campaignCodeForFamily } from '$lib/components/campaign/campaign-identity';
 	import {
-		campaignCodeForFamily,
-		campaignProduct
-	} from '$lib/components/campaign/campaign-identity';
-	import {
-		BarList,
+		COUNT_ACCENT,
+		HoverTip,
+		HoverTipState,
 		SectionLabel,
 		StatNumbers,
 		WidgetEmpty
@@ -17,16 +16,15 @@
 
 	let { stat }: { stat: StandaloneArchiveStat | null } = $props();
 
-	const insertions = $derived(stat?.insertions ?? []);
-	const rows = $derived(
-		insertions.map((i) => ({
-			id: i.family,
-			label: getCampaignLog(i.family)?.db.name ?? i.family,
-			value: i.plays,
-			text: `×${i.plays}`
+	const tip = new HoverTipState();
+	const hosts = $derived(
+		(stat?.insertions ?? []).map((i) => ({
+			family: i.family,
+			code: campaignCodeForFamily(i.family),
+			name: getCampaignLog(i.family)?.db.name ?? i.family,
+			plays: i.plays
 		}))
 	);
-	const productOf = (family: string) => campaignProduct(campaignCodeForFamily(family));
 </script>
 
 {#if stat}
@@ -43,21 +41,24 @@
 				}
 			]}
 		/>
-		{#if rows.length}
+		{#if hosts.length}
 			<div>
 				<SectionLabel variant="heading" align="center"
 					>{m.standalones_sources_campaigns_heading()}</SectionLabel
 				>
-				<div class="mx-auto max-w-sm">
-					<BarList {rows}>
-						{#snippet icon(r)}
-							{@const product = productOf(r.id)}
-							{#if product}
-								<span class="text-primary-600 dark:text-primary-300"><ProductIcon {product} /></span
-								>
-							{/if}
-						{/snippet}
-					</BarList>
+				<div class="flex flex-wrap justify-center gap-3">
+					{#each hosts as h (h.family)}
+						<div
+							role="img"
+							aria-label="{h.name} ×{h.plays}"
+							class="flex cursor-default flex-col items-center gap-0.5"
+							onmouseenter={(e) => tip.showText(h.name, e)}
+							onmouseleave={tip.hide}
+						>
+							<CampaignBadge campaignCode={h.code} size="md" />
+							<span class="{COUNT_ACCENT} text-xs font-semibold tabular-nums">×{h.plays}</span>
+						</div>
+					{/each}
 				</div>
 			</div>
 		{/if}
@@ -65,3 +66,4 @@
 {:else}
 	<WidgetEmpty>{m.standalones_detail_unknown()}</WidgetEmpty>
 {/if}
+<HoverTip {tip} />

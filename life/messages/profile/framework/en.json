@@ -101,8 +101,12 @@
 	"framework_trait_other_classes": "Non-{cls} {cards}",
 	"framework_trait": [
 		{
-			"declarations": ["input trait"],
-			"selectors": ["trait"],
+			"declarations": [
+				"input trait"
+			],
+			"selectors": [
+				"trait"
+			],
 			"match": {
 				"trait=blessed": "Blessed",
 				"trait=charm": "Charm",
@@ -135,7 +139,5 @@
 	"framework_title_basic_weaknesses": "Basic Weaknesses Drawn ({drawn}/{total})",
 	"framework_title_investigator_choices": "Deckbuilding Choices",
 	"framework_customize_imported_forbidden": "This profile is read-only. Only your own profiles can be customized.",
-	"framework_title_standalones_overview": "Standalone Overview ({won}/{total})",
-	"framework_title_standalones_overview_scoped": "Standalone Overview ({scope}, {won}/{total})",
-	"framework_title_scoped": "{title} ({scope})"
+	"framework_title_standalones_overview": "Standalone Overview ({won}/{total})"
 }

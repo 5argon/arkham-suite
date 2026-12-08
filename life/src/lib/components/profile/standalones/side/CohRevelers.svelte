@@ -11,9 +11,9 @@
 </script>
 
 <StatNumbers
-	empty={m.standalone_coh_revelers_empty()}
 	rows={[
 		{
+			keepEmpty: true,
 			heading: m.standalone_coh_revelers_saved_heading(),
 			stats: [
 				{ tally: r?.three, label: m.standalone_coh_revelers_three() },
@@ -21,6 +21,7 @@
 			]
 		},
 		{
+			keepEmpty: true,
 			heading: m.standalone_coh_revelers_none_heading(),
 			stats: [
 				{ tally: r?.noneLost, label: m.standalone_coh_revelers_none_lost() },

@@ -24,6 +24,10 @@ const CHALLENGE_SCENARIOS = new Set([
 	...CHALLENGES_CHAPTER_TWO
 ]);
 
+/** A remix of a scenario: Chapter 1's and Chapter 2's challenge scenarios. */
+export const isChallengeScenario = (catalogue: string, scenario: string): boolean =>
+	catalogue === 'side' && CHALLENGE_SCENARIOS.has(scenario);
+
 /** A joke release: never listed among the standalones a profile could play. */
 export const JOKE_SCENARIOS: ReadonlySet<string> = new Set(['meddling_of_meowlathotep']);
 

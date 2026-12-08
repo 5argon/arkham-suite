@@ -42,8 +42,10 @@ import { campaignTracked, filterTrackedRecords, tierTracked } from '$lib/campaig
 import { trackedProductList } from '$lib/campaign/utils/ownership';
 import { buildScenarioStats } from '$lib/campaign/stats/scenario-stats';
 import { buildStandaloneUsage } from '$lib/campaign/outcomes/standalone-usage';
+import { isChallengeScenario } from '$lib/campaign/standalones/standalone-product';
 import {
 	buildStandaloneArchives,
+	playersOf,
 	type InsertedStandalonePlay
 } from '$lib/campaign/outcomes/standalone-archives';
 import type { StandaloneEntry } from '$lib/campaign/records/recorded-state';
@@ -57,7 +59,11 @@ import {
 	deckFrontCode
 } from '$lib/campaign/decks/card-identity';
 import { deckCareerAccumulator, type DeckInput } from '$lib/campaign/decks/deck-career';
-import { buildDeckHistory, namedInsightDecks } from '$lib/campaign/decks/deck-history';
+import {
+	buildDeckHistory,
+	namedInsightDecks,
+	standaloneModeCareers
+} from '$lib/campaign/decks/deck-history';
 import { stripPayload } from '$lib/profile/strip-payload';
 import { parseDeckVersions } from '$lib/campaign/decks/deck-versions';
 import {
@@ -87,6 +93,7 @@ import { cleanGlyphText } from '$lib/campaign/utils/entry-text';
 import {
 	layoutsShown,
 	resolveProfileSettings,
+	shows,
 	type Difficulty,
 	type ProfileSettings
 } from '$lib/campaign/profile/profile-settings';
@@ -149,6 +156,8 @@ interface ProfileScope {
 	separateStandaloneMode: boolean;
 	/** A campaign's scenarios played in Standalone Mode count among them. */
 	trackCampaignStandalones: boolean;
+	/** Challenge scenarios count among them. */
+	trackChallenges: boolean;
 	/** Return-to plays also count toward their original campaign. */
 	mergeReturnTo: boolean;
 	/** Return-to boxes have no rows or pages of their own. */
@@ -171,6 +180,7 @@ function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
 		showStandalones: settings.showStandalones,
 		separateStandaloneMode: settings.showStandalones && settings.separateStandaloneMode,
 		trackCampaignStandalones: settings.trackCampaignStandalones,
+		trackChallenges: settings.trackChallenges,
 		mergeReturnTo: combine,
 		hideReturnTo: combine,
 		hideUntrackedAchievements: settings.hideUntrackedDifficultyAchievements,
@@ -328,7 +338,8 @@ function insertedSideStories(
 					resolution: s.resolution ?? null,
 					victoryDisplay: s.victoryDisplay ?? null,
 					investigators: investigators ?? [],
-					hostFamily: familyOf(log)
+					hostFamily: familyOf(log),
+					...playersOf(host.playerCount, host.multiHanded)
 				},
 				rec: sideStoryRecord(s, host)
 			}));
@@ -493,10 +504,13 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 		(s) =>
 			!s.draft &&
 			campaignInSubject(s, scope.playerCodes) &&
-			(s.source === 'pack' || scope.trackCampaignStandalones)
+			(s.source === 'pack' || scope.trackCampaignStandalones) &&
+			(scope.trackChallenges || !isChallengeScenario(s.campaignCode, s.scenario))
 	);
 	const grid = clearGrid(records);
-	const inserted = insertedSideStories(doc, records);
+	const inserted = insertedSideStories(doc, records).filter(
+		(i) => scope.trackChallenges || !isChallengeScenario('side', i.play.scenario)
+	);
 	const standalonePlays = [
 		...subjectStandalones.flatMap((s) => {
 			const log = getCampaignLog(s.campaignCode);
@@ -580,6 +594,8 @@ function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | nul
 	const customizable = customizableAccumulator();
 	const multiClassAccess = multiClassAccessAccumulator();
 	const career = deckCareerAccumulator();
+	/** The Standalone Archives' decks alone, for the widgets counting Standalone Mode apart. */
+	const modeCareer = deckCareerAccumulator();
 
 	/** One deck chain. `playId` is its campaign, or for a free deck the deck itself. */
 	function scanDeck(
@@ -610,7 +626,7 @@ function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | nul
 		spotlight.add(inv, versions);
 		const customized = customizable.add(inv, versions, chain.inPlay, play.playId);
 		const access = multiClassAccess.add(deck.investigator, chain);
-		career.add({
+		const input: DeckInput = {
 			id: deck.id,
 			owner: deck.ownerCode,
 			campaignId: play.campaignId,
@@ -625,7 +641,9 @@ function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | nul
 			...(play.source === 'campaign'
 				? { trauma: effectiveTrauma(deck.trauma, deck.investigator) ?? undefined }
 				: {})
-		});
+		};
+		career.add(input);
+		if (play.source === 'standalone') modeCareer.add(input);
 	}
 
 	const standaloneIds = new Set(doc.standalones.map((s) => s.id));
@@ -669,8 +687,17 @@ function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | nul
 		customizableUsage: customizable.result(),
 		multiClassAccess: multiClassAccess.result(),
 		freeDeckDates,
-		...career.result()
+		...career.result(),
+		...standaloneModeCards(modeCareer.result())
 	};
+}
+
+/** What the Standalone Archives' decks alone ran. */
+function standaloneModeCards({
+	cardStats,
+	investigatorDecks
+}: ReturnType<ReturnType<typeof deckCareerAccumulator>['result']>) {
+	return { standaloneModeCardStats: cardStats, standaloneModeInvestigatorDecks: investigatorDecks };
 }
 
 // ─── Signatures (cheap change-detection for the cache) ────────────────────────
@@ -789,7 +816,7 @@ function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 		[...trackedDifficulties].sort().join(','),
 		`merge:${mergeReturnTo ? 1 : 0}:${hideReturnTo ? 1 : 0}`,
 		`hideUntracked:${scope.hideUntrackedAchievements ? 1 : 0}`,
-		`standalones:${scope.showStandalones ? 1 : 0}:${scope.separateStandaloneMode ? 1 : 0}:${scope.trackCampaignStandalones ? 1 : 0}`,
+		`standalones:${scope.showStandalones ? 1 : 0}:${scope.separateStandaloneMode ? 1 : 0}:${scope.trackCampaignStandalones ? 1 : 0}:${scope.trackChallenges ? 1 : 0}`,
 		`logSheets:${scope.showLogSheets ? 1 : 0}:${scope.killedAndInsanePhotos ? 1 : 0}`
 	];
 	for (const c of doc.campaigns) {
@@ -981,6 +1008,8 @@ export function assemblePayload(
 		decks,
 		freeDeckDates,
 		investigatorDecks,
+		standaloneModeInvestigatorDecks,
+		standaloneModeCardStats,
 		...cards
 	} = seg.cards;
 	const { playDates: campaignDates, unlisted, ...meta } = seg.meta;
@@ -998,11 +1027,16 @@ export function assemblePayload(
 		showTrauma: settings.showTrauma,
 		memberCodes
 	});
+	const modeApart = shows('standaloneMode', settings);
 	const payload: ProfilePayload = {
 		...meta,
 		...logs,
 		...cards,
 		...history,
+		standaloneModeCardStats: modeApart ? standaloneModeCardStats : {},
+		standaloneModeInvestigatorCareers: modeApart
+			? standaloneModeCareers(history.deckHistory, standaloneModeInvestigatorDecks)
+			: [],
 		insightDecks: namedInsightDecks(seg.cards.insightDecks, history.deckHistory),
 		subject,
 		summary: buildProfileSummary(seg.logs, seg.cards, history.investigatorCareers.length),

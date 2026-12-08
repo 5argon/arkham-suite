@@ -9,16 +9,10 @@ export function standaloneKey(catalogue: string, scenario: string): string {
 	return `${catalogue}.${scenario}`;
 }
 
-/** Ends the page key and URL of a Scenario Pack's page counting its Standalone Mode plays alone,
- *  without its side-story plays inside campaigns. */
-export const STANDALONE_MODE_SUFFIX = '-standalone';
-
-/** A page key's standalone key, and whether it is the page of Standalone Mode plays alone. */
-export function splitStandalonePage(pageKey: string): { key: string; modeOnly: boolean } {
-	return pageKey.endsWith(STANDALONE_MODE_SUFFIX)
-		? { key: pageKey.slice(0, -STANDALONE_MODE_SUFFIX.length), modeOnly: true }
-		: { key: pageKey, modeOnly: false };
-}
+/** A scenario id as it reads in a URL: hyphens for underscores (`the-eternal-slumber`). */
+export const scenarioSlug = (scenario: string): string => scenario.replaceAll('_', '-');
+/** The scenario id a URL segment names, written with hyphens or underscores. */
+export const scenarioFromSlug = (slug: string): string => slug.replaceAll('-', '_');
 
 /** One standalone play handed to the builders: its page key and its record. */
 export interface StandalonePlayRecord {
@@ -53,8 +47,6 @@ export function defineStandaloneBuilder<T extends StandaloneBlobBase>(
 export interface StandalonePageBlob extends StandaloneBlobBase {
 	endings: Record<string, Tally>;
 	cards: Record<string, Tally>;
-	/** Earnable cards earned in at least one play. */
-	cardsEarned: number;
 }
 
 /** A page built from its rules, plus the numbers of its own that `B` declares. */
@@ -63,11 +55,9 @@ export function defineStandalonePage<B extends StandalonePageBlob = StandalonePa
 	own?: (plays: Play[]) => Omit<B, keyof StandalonePageBlob>
 ): StandaloneBuilder<B> {
 	return defineStandaloneBuilder<B>('side', rules.scenario, (plays) => {
-		const cards = tallyCards(plays, rules);
 		return {
 			endings: tallyEndings(plays, rules),
-			cards,
-			cardsEarned: Object.values(cards).filter((t) => t.total > 0).length,
+			cards: tallyCards(plays, rules),
 			...own?.(plays)
 		} as Omit<B, keyof StandaloneBlobBase>;
 	});

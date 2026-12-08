@@ -41,7 +41,8 @@ const inserted = (
 	resolution,
 	victoryDisplay: 7,
 	investigators: ['01001'],
-	hostFamily
+	hostFamily,
+	players: 1
 });
 
 describe('buildStandaloneArchives', () => {

@@ -4,12 +4,7 @@
 
 	import { cardByCode } from '$lib/card-data';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import {
-		LitTileGrid,
-		StatNumbers,
-		WidgetEmpty,
-		type LitTile
-	} from '$lib/components/profile/_primitives';
+	import { LitTileGrid, StatNumbers, type LitTile } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let { blob }: CampaignWidgetProps<StandaloneMeh> = $props();
@@ -35,18 +30,17 @@
 	const solved = $derived(blob?.solved ?? 0);
 </script>
 
-{#if uncovered}
-	<div class="space-y-4">
-		<StatNumbers
-			rows={[
-				[
+<div class="space-y-4">
+	<StatNumbers
+		rows={[
+			{
+				keepEmpty: true,
+				stats: [
 					{ value: uncovered, of: MEH_CULPRITS.length, label: m.standalone_meh_uncovered() },
 					{ value: solved, of: MEH_CULPRITS.length, label: m.standalone_meh_solved() }
 				]
-			]}
-		/>
-		<LitTileGrid {tiles} colsClass="grid-cols-5" />
-	</div>
-{:else}
-	<WidgetEmpty>{m.standalone_meh_culprit_empty()}</WidgetEmpty>
-{/if}
+			}
+		]}
+	/>
+	<LitTileGrid {tiles} colsClass="grid-cols-5" />
+</div>

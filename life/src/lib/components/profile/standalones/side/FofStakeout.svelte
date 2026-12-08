@@ -7,12 +7,7 @@
 
 	import { tallyDetail } from '$lib/campaign/utils/difficulty';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import {
-		LitTileGrid,
-		StatNumbers,
-		WidgetEmpty,
-		type LitTile
-	} from '$lib/components/profile/_primitives';
+	import { LitTileGrid, StatNumbers, type LitTile } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import { standaloneText } from './text';
 
@@ -33,11 +28,7 @@
 	);
 </script>
 
-{#if tiles.some((t) => t.count > 0)}
-	<div class="space-y-4">
-		<LitTileGrid {tiles} colsClass="grid-cols-3" />
-		<StatNumbers rows={[[{ tally: blob?.needTimeToRest, label: m.standalone_fof_rest() }]]} />
-	</div>
-{:else}
-	<WidgetEmpty>{m.standalone_fof_stakeout_empty()}</WidgetEmpty>
-{/if}
+<div class="space-y-4">
+	<LitTileGrid {tiles} colsClass="grid-cols-3" />
+	<StatNumbers rows={[[{ tally: blob?.needTimeToRest, label: m.standalone_fof_rest() }]]} />
+</div>

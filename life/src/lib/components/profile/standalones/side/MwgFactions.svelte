@@ -3,7 +3,7 @@
 	import { MWG_FACTIONS, type StandaloneMwg } from '$lib/campaign/standalones/side/midwinter-gala';
 
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { LitTileGrid, WidgetEmpty, type LitTile } from '$lib/components/profile/_primitives';
+	import { LitTileGrid, type LitTile } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import { standaloneText } from './text';
 
@@ -26,8 +26,4 @@
 	);
 </script>
 
-{#if tiles.some((t) => t.count > 0)}
-	<LitTileGrid {tiles} colsClass="grid-cols-3 @lg:grid-cols-5" />
-{:else}
-	<WidgetEmpty>{m.standalone_mwg_factions_empty()}</WidgetEmpty>
-{/if}
+<LitTileGrid {tiles} colsClass="grid-cols-3 @lg:grid-cols-5" />

@@ -232,7 +232,9 @@ function payload(): ProfilePayload {
 		customizableUsage: {},
 		deckHistory: [],
 		investigatorCareers: [],
+		standaloneModeInvestigatorCareers: [],
 		cardStats: {},
+		standaloneModeCardStats: {},
 		weaknessDraws: [],
 		deckCareer: {
 			decks: 0,

@@ -1,4 +1,4 @@
-<!-- @component The cards a standalone scenario can add to a deck, as full scans the way the reward widget shows its reward card: earned ones lit and unearned ones dimmed, each with the difficulties it was earned on and how many times (hovering adds the card it comes from), under how many of them were ever earned. -->
+<!-- @component The cards a standalone scenario can add to a deck, as full scans the way the reward widget shows its reward card: earned ones lit and unearned ones dimmed, each with the difficulties it was earned on and how many times (hovering adds the card it comes from),. -->
 <script lang="ts">
 	import type { Card } from '@5argon/arkham-kohaku';
 	import type { Difficulty } from '$lib/campaign/profile/profile-settings';
@@ -11,20 +11,16 @@
 		CardScanWall,
 		DifficultyCoin,
 		HoverTip,
-		HoverTipState,
-		StatNumbers
+		HoverTipState
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let {
 		rules,
-		tallies,
-		earned
+		tallies
 	}: {
 		rules: StandaloneRules | null;
 		tallies: Record<string, Tally> | null;
-		/** How many of the cards any play earned. */
-		earned: number;
 	} = $props();
 
 	type Item = { card: Card; count: number; tally: Tally | null; from: string | null };
@@ -50,34 +46,24 @@
 	const tip = new HoverTipState();
 </script>
 
-<div class="space-y-4">
-	<StatNumbers
-		rows={[
-			{
-				keepEmpty: true,
-				stats: [{ value: earned, of: items.length, label: m.standalones_cards_earned() }]
-			}
-		]}
-	/>
-	<CardScanWall {items} dimUnused width={150}>
-		{#snippet badge(i)}
-			<div
-				role="img"
-				aria-label={detail(i)}
-				class="mt-1.5 flex min-h-6 cursor-default flex-wrap items-center justify-center gap-1.5 text-xs"
-				onmouseenter={(e) => tip.showText(detail(i), e)}
-				onmouseleave={tip.hide}
-			>
-				{#each earnedOn(i) as d (d)}
-					<DifficultyCoin difficulty={d} {tip} />
-				{/each}
-				{#if i.count}
-					<span class="text-primary-600 dark:text-primary-300 tabular-nums">×{i.count}</span>
-				{:else}
-					<span class="text-primary-400 dark:text-primary-500">{m.standalones_cards_never()}</span>
-				{/if}
-			</div>
-		{/snippet}
-	</CardScanWall>
-</div>
+<CardScanWall {items} dimUnused width={150}>
+	{#snippet badge(i)}
+		<div
+			role="img"
+			aria-label={detail(i)}
+			class="mt-1.5 flex min-h-6 cursor-default flex-wrap items-center justify-center gap-1.5 text-xs"
+			onmouseenter={(e) => tip.showText(detail(i), e)}
+			onmouseleave={tip.hide}
+		>
+			{#each earnedOn(i) as d (d)}
+				<DifficultyCoin difficulty={d} {tip} />
+			{/each}
+			{#if i.count}
+				<span class="text-primary-600 dark:text-primary-300 tabular-nums">×{i.count}</span>
+			{:else}
+				<span class="text-primary-400 dark:text-primary-500">{m.standalones_cards_never()}</span>
+			{/if}
+		</div>
+	{/snippet}
+</CardScanWall>
 <HoverTip {tip} />

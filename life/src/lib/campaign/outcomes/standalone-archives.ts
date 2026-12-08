@@ -1,14 +1,14 @@
 /** The `/standalones` profile section: every standalone scenario the subject played, folded per
  *  scenario: its Standalone Archives (`doc.standalones`) and the side stories played inside their
  *  campaigns, with scenario metadata from the catalogue in campaign-data. */
-import type { StandaloneRecord } from '$lib/database/document';
+import { resolvePlayerCount, type StandaloneRecord } from '$lib/database/document';
 import { scenarioName } from '../records/campaign-log-source';
 import { readExtras } from '../records/extra-fields';
 import { deckExperience, xpRangeTier } from '../utils/deck-experience';
 import { orderResolutions } from '../utils/resolutions';
 import { scenarioMeta, type ResolutionVerdict } from '../utils/scenario-meta';
 import { isVictoryDisplay } from '../utils/scenario-reward';
-import { bumpCount, bumpTally, emptyTally, type Tally } from '../utils/tally';
+import { bumpTally, emptyTally, type Tally } from '../utils/tally';
 import { standaloneVerdict, type StandaloneVerdict } from './standalone-clear';
 
 export interface StandaloneArchiveStat {
@@ -46,12 +46,21 @@ export interface StandaloneArchiveStat {
 	/** Also holds the reward of an Experience scenario. Null when none was recorded. */
 	bestVictoryDisplay: number | null;
 	bestEarnedXp: number | null;
-	/** Deck XP tier (1–5) → Standalone Archives whose highest-tier deck was in it. */
-	xpTierPlays: Record<number, number>;
+	/** Every deck of its Standalone Archives (side-stories bring their campaign's), newest first. */
+	decks: StandaloneDeck[];
 	/** The lowest deck XP tier that won. */
 	bestWinTier: number | null;
 	/** Every play, newest first; undated plays last. */
 	history: StandalonePlay[];
+}
+
+/** A deck played in Standalone Mode: its experience and XP tier (null at or over the 50 XP cap). */
+export interface StandaloneDeck {
+	/** Joins the deck history. */
+	id: string;
+	xp: number;
+	tier: number | null;
+	won: boolean;
 }
 
 /** One standalone play. */
@@ -66,6 +75,10 @@ export interface StandalonePlay {
 	investigators: string[];
 	/** The campaign family it was played inside as a side story; null for a Standalone Archive. */
 	hostFamily: string | null;
+	/** How many players (a side-story's campaign's); null when not said. */
+	players: number | null;
+	/** A 1-player play where one person piloted several decks. */
+	multiHanded?: true;
 }
 
 /** A side story played inside a campaign, from that campaign's Extra tab. */
@@ -77,6 +90,8 @@ export interface InsertedStandalonePlay {
 	victoryDisplay: number | null;
 	investigators: string[];
 	hostFamily: string;
+	players: number | null;
+	multiHanded?: true;
 }
 
 interface Acc {
@@ -90,7 +105,7 @@ interface Acc {
 	tallies: Map<string, Tally>;
 	bestVictoryDisplay: number | null;
 	bestEarnedXp: number | null;
-	xpTierPlays: Record<number, number>;
+	decks: (StandaloneDeck & { date: number | null })[];
 	bestWinTier: number | null;
 	source: 'pack' | 'campaign';
 	catalogueCode: string;
@@ -101,16 +116,17 @@ interface Acc {
 
 const numberOf = (v: string | undefined): number | null => (v === undefined ? null : Number(v));
 
-/** The highest XP tier among a record's decks (latest version each); decks over the cap are skipped. */
-function recordDeckTier(record: StandaloneRecord, xpByCode: Map<string, number>): number | null {
-	let best: number | null = null;
-	for (const deck of record.decks) {
+/** Each deck's experience and tier, from its latest version. */
+function recordDecks(
+	record: StandaloneRecord,
+	xpByCode: Map<string, number>
+): { id: string; xp: number; tier: number | null }[] {
+	return record.decks.flatMap((deck) => {
 		const latest = [...deck.versions].sort((a, b) => a.sequenceIndex - b.sequenceIndex).at(-1);
-		if (!latest) continue;
-		const tier = xpRangeTier(deckExperience(latest.ahdbJson, xpByCode))?.tier ?? null;
-		if (tier != null) best = best == null ? tier : Math.max(best, tier);
-	}
-	return best;
+		if (!latest) return [];
+		const xp = deckExperience(latest.ahdbJson, xpByCode);
+		return [{ id: deck.id, xp, tier: xpRangeTier(xp)?.tier ?? null }];
+	});
 }
 
 /** Folds one play into its scenario's accumulator; returns its verdict. */
@@ -141,7 +157,9 @@ function addPlay(
 		resolution,
 		verdict,
 		investigators: play.investigators,
-		hostFamily: play.hostFamily
+		hostFamily: play.hostFamily,
+		players: play.players,
+		...(play.multiHanded ? { multiHanded: true as const } : {})
 	});
 	return verdict;
 }
@@ -181,11 +199,20 @@ export function unplayedStandaloneStat(
 		),
 		bestVictoryDisplay: null,
 		bestEarnedXp: null,
-		xpTierPlays: {},
+		decks: [],
 		bestWinTier: null,
 		history: []
 	};
 }
+
+/** A play's player count, multi-handed only when one player. */
+export const playersOf = (
+	players: number | null | undefined,
+	multiHanded: boolean | undefined
+): { players: number | null; multiHanded?: true } => ({
+	players: players ?? null,
+	...(players === 1 && multiHanded ? { multiHanded: true as const } : {})
+});
 
 /**
  * One aggregate per scenario played, most played first. `xpByCode` is each card's printed level.
@@ -211,7 +238,7 @@ export function buildStandaloneArchives(
 				tallies: new Map(),
 				bestVictoryDisplay: null,
 				bestEarnedXp: null,
-				xpTierPlays: {},
+				decks: [],
 				bestWinTier: null,
 				source,
 				catalogueCode,
@@ -235,16 +262,20 @@ export function buildStandaloneArchives(
 			resolution: extras.resolution ?? null,
 			victoryDisplay: numberOf(extras.xp),
 			investigators: rec.decks.map((d) => d.investigator.investigatorCode),
-			hostFamily: null
+			hostFamily: null,
+			...playersOf(resolvePlayerCount(rec.playerCount, rec.participants.length), rec.multiHanded)
 		});
 		const earned = numberOf(extras.earnedXp);
 		if (earned != null) acc.bestEarnedXp = Math.max(acc.bestEarnedXp ?? 0, earned);
 
-		const deckTier = recordDeckTier(rec, xpByCode);
-		if (deckTier != null) {
-			bumpCount(acc.xpTierPlays, deckTier);
-			if (verdict === 'won')
-				acc.bestWinTier = acc.bestWinTier == null ? deckTier : Math.min(acc.bestWinTier, deckTier);
+		const decks = recordDecks(rec, xpByCode);
+		for (const d of decks)
+			acc.decks.push({ ...d, won: verdict === 'won', date: rec.finishDate ?? null });
+		// A play's tier is its highest deck's.
+		const tiers = decks.flatMap((d) => (d.tier == null ? [] : [d.tier]));
+		if (verdict === 'won' && tiers.length) {
+			const tier = Math.max(...tiers);
+			acc.bestWinTier = acc.bestWinTier == null ? tier : Math.min(acc.bestWinTier, tier);
 		}
 	}
 
@@ -294,7 +325,9 @@ export function buildStandaloneArchives(
 			),
 			bestVictoryDisplay: acc.bestVictoryDisplay,
 			bestEarnedXp: acc.bestEarnedXp,
-			xpTierPlays: acc.xpTierPlays,
+			decks: acc.decks
+				.sort((a, b) => (b.date ?? -Infinity) - (a.date ?? -Infinity))
+				.map((d) => ({ id: d.id, xp: d.xp, tier: d.tier, won: !unwinnable && d.won })),
 			bestWinTier: unwinnable ? null : acc.bestWinTier,
 			history: acc.history
 				.map((h) => (unwinnable ? { ...h, verdict: null } : h))

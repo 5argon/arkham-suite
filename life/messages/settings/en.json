@@ -30,7 +30,7 @@
 	"settings_standalones_description": "The Standalones section gives each standalone scenario a page, as the campaigns have. Hide it if you'd rather not show your standalones. Their reward cards still unlock.",
 	"settings_track_standalones": "Show the Standalones section",
 	"settings_separate_standalone_mode": "Track Standalone Mode / Side-story separately",
-	"settings_separate_standalone_mode_description": "A Scenario Pack played as a side-story brings its campaign's experience and chaos bag. With this on, each Scenario Pack played in Standalone Mode also gets a page of those plays alone, and the Standalones page gets their overview.",
+	"settings_separate_standalone_mode_description": "A Scenario Pack played as a side-story brings its campaign's experience and chaos bag. With this on, every standalone widget can count Standalone Mode plays only, and the Standalones page shows the investigators and cards used in Standalone Mode.",
 	"settings_track_campaign_standalones": "Also track campaign scenarios played in Standalone Mode",
 	"settings_tracked_products_title": "Tracked Products",
 	"settings_tracked_products_description": "Player cards and investigators of untracked products don't show, even ones you played. Their campaigns count toward nothing their campaign log decides. Decks still count toward the tracked cards they ran. Every released product is tracked to start.",
@@ -83,5 +83,6 @@
 	"settings_scenario_outcomes_toggle": "Show Succeed and Failed",
 	"settings_campaign_outcomes_title": "Wins and Losses",
 	"settings_campaign_outcomes_description": "Which ending of a campaign is a win, a loss or special is our reading too. Untick it and each ending shows as a number in book order, and the counts of wins and clears are left out.",
-	"settings_campaign_outcomes_toggle": "Show wins, losses and special endings"
+	"settings_campaign_outcomes_toggle": "Show wins, losses and special endings",
+	"settings_track_challenges": "Track challenge scenarios"
 }

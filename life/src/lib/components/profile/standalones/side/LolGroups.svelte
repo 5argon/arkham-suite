@@ -47,6 +47,6 @@
 			}
 		]}
 	/>
-	{#if tiles.some((t) => t.count > 0)}<LitTileGrid {tiles} colsClass="grid-cols-3" />{/if}
+	<LitTileGrid {tiles} colsClass="grid-cols-3" />
 	<WidgetNote>{m.standalone_lol_note()}</WidgetNote>
 </div>

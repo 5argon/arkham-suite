@@ -167,7 +167,7 @@
 	"widget_standalone_overview": "Overview",
 	"widget_standalone_reward": "Campaign Reward",
 	"widget_standalone_plays": "Plays",
-	"widget_standalone_deck_xp": "Deck Experience",
+	"widget_standalone_deck_xp": "Standalone Mode Decks",
 	"widget_standalone_sources": "How It Was Played",
 	"widget_standalone_endings": "Endings",
 	"widget_standalone_cards": "Cards Earned",
@@ -398,10 +398,7 @@
 	"widget_standalones_outcomes_chapter_two": "Chapter 2 Scenario Pack Outcomes",
 	"widget_standalones_outcomes_challenges_chapter_one": "Chapter 1 Challenge Scenario Outcomes",
 	"widget_standalones_outcomes_challenges_chapter_two": "Chapter 2 Challenge Scenario Outcomes",
-	"widget_standalone_mode_overview": "Standalone Overview (Standalone Mode)",
-	"widget_standalone_mode_outcomes_chapter_one": "Chapter 1 Scenario Pack Outcomes (Standalone Mode)",
-	"widget_standalone_mode_outcomes_chapter_two": "Chapter 2 Scenario Pack Outcomes (Standalone Mode)",
-	"widget_standalone_mode_outcomes_challenges_chapter_one": "Chapter 1 Challenge Scenario Outcomes (Standalone Mode)",
-	"widget_standalone_mode_outcomes_challenges_chapter_two": "Chapter 2 Challenge Scenario Outcomes (Standalone Mode)",
-	"widget_standalone_calendar": "Calendar"
+	"widget_standalone_calendar": "Calendar",
+	"widget_standalone_mode_investigator_usage": "Investigator Usage in Standalone Mode",
+	"widget_standalone_mode_player_card_usage": "Player Card Usage in Standalone Mode"
 }

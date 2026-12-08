@@ -24,6 +24,8 @@ export interface RenderContext {
 	ctx: WidgetContext;
 	/** The page campaign's aggregate. */
 	blob: unknown;
+	/** A standalone widget counts Standalone Mode plays alone (the switch the Standalones pages share). */
+	modeOnly: boolean;
 	/** Rows of the page's campaign, or every row on an aggregate page. */
 	slice<T extends { family: string }>(rows: T[]): T[];
 	/** The page campaign's row. */

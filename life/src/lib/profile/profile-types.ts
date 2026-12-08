@@ -452,6 +452,10 @@ export interface CardsSegment {
 	/** Canonical card code → how the decks used it. */
 	cardStats: Record<CardCode, CardStat>;
 	investigatorDecks: InvestigatorDecks[];
+	/** The same of the Standalone Archives' decks alone; empty on a profile that does not count
+	 *  Standalone Mode apart. */
+	standaloneModeCardStats: Record<CardCode, CardStat>;
+	standaloneModeInvestigatorDecks: InvestigatorDecks[];
 	/** Basic weaknesses drawn, most first. */
 	weaknessDraws: (CardCount & { investigators: CardCode[] })[];
 }
@@ -463,7 +467,12 @@ export interface ProfilePayload
 		Omit<LogsSegment, 'specialInteractions' | 'playOutcomes'>,
 		Omit<
 			CardsSegment,
-			'investigatorsByCampaign' | 'usedOnceRaw' | 'decks' | 'freeDeckDates' | 'investigatorDecks'
+			| 'investigatorsByCampaign'
+			| 'usedOnceRaw'
+			| 'decks'
+			| 'freeDeckDates'
+			| 'investigatorDecks'
+			| 'standaloneModeInvestigatorDecks'
 		> {
 	subject: ProfileSubject;
 	summary: ProfileSummary;
@@ -471,6 +480,9 @@ export interface ProfilePayload
 	deckHistory: DeckHistoryEntry[];
 	/** One entry per investigator played, most decks first. */
 	investigatorCareers: InvestigatorCareer[];
+	/** The same from the Standalone Archives' decks alone; empty on a profile that does not count
+	 *  Standalone Mode apart. */
+	standaloneModeInvestigatorCareers: InvestigatorCareer[];
 	deckCareer: DeckCareer;
 	specialInteractions: CampaignSpecialInteractions[];
 	usedOnce: UsedOnceMap;

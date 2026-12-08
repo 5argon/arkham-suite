@@ -11,9 +11,9 @@
 </script>
 
 <StatNumbers
-	empty={m.standalone_meh_monroe_empty()}
 	rows={[
 		{
+			keepEmpty: true,
 			heading: m.standalone_meh_told_truth(),
 			stats: [
 				{ tally: mo?.truthBelieved, label: m.standalone_meh_on_your_side() },
@@ -21,6 +21,7 @@
 			]
 		},
 		{
+			keepEmpty: true,
 			heading: m.standalone_meh_lied(),
 			stats: [
 				{ tally: mo?.lieBelieved, label: m.standalone_meh_on_your_side() },

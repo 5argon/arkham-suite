@@ -3,12 +3,7 @@
 	import { TTN_CULPRITS, type StandaloneTtn } from '$lib/campaign/standalones/ttn';
 	import { tallyDetail } from '$lib/campaign/utils/difficulty';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import {
-		LitTileGrid,
-		WidgetEmpty,
-		WidgetNote,
-		type LitTile
-	} from '$lib/components/profile/_primitives';
+	import { LitTileGrid, WidgetNote, type LitTile } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let { blob: ttn }: CampaignWidgetProps<StandaloneTtn> = $props();
@@ -28,9 +23,5 @@
 	);
 </script>
 
-{#if tiles.some((t) => t.count > 0)}
-	<LitTileGrid {tiles} />
-	<WidgetNote>{m.standalone_ttn_note()}</WidgetNote>
-{:else}
-	<WidgetEmpty>{m.standalone_ttn_empty()}</WidgetEmpty>
-{/if}
+<LitTileGrid {tiles} />
+<WidgetNote>{m.standalone_ttn_note()}</WidgetNote>

@@ -69,7 +69,7 @@
 		n > 0 ? m.campaign_summary_reached_times({ count: n }) : m.campaign_summary_not_reached();
 </script>
 
-{#if stat && stat.plays.total > 0}
+{#if stat}
 	<div class="space-y-4">
 		<StatNumbers rows={[{ stats: stats(stat), keepEmpty: true }]} />
 

@@ -2,7 +2,7 @@
 <script lang="ts">
 	import { getCampaignLog } from '@5argon/arkham-campaign-data';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { StatNumbers, WidgetEmpty, WidgetNote } from '$lib/components/profile/_primitives';
+	import { StatNumbers, WidgetNote } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let { ctx }: CampaignWidgetProps<unknown> = $props();
@@ -15,18 +15,17 @@
 	);
 </script>
 
-{#if stat?.insertedPlays}
-	<StatNumbers
-		rows={[
-			[
-				{ value: stat.insertedPlays, label: m.standalone_blob_inside() },
-				{ value: stat.insertedLost, label: m.standalone_blob_devoured_campaigns() }
+<StatNumbers
+	rows={[
+		{
+			keepEmpty: true,
+			stats: [
+				{ value: stat?.insertedPlays ?? 0, label: m.standalone_blob_inside() },
+				{ value: stat?.insertedLost ?? 0, label: m.standalone_blob_devoured_campaigns() }
 			]
-		]}
-	/>
-	{#if names.length}
-		<WidgetNote>{names.join(' · ')}</WidgetNote>
-	{/if}
-{:else}
-	<WidgetEmpty>{m.standalone_blob_inside_empty()}</WidgetEmpty>
+		}
+	]}
+/>
+{#if names.length}
+	<WidgetNote>{names.join(' · ')}</WidgetNote>
 {/if}

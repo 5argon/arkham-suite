@@ -28,10 +28,8 @@ import tsk from './widgets/tsk';
 import {
 	parseStandaloneKey,
 	standaloneLayout,
-	standaloneWidgetFits,
-	withoutWidgets
+	standaloneWidgetFits
 } from './widgets/standalone/layout';
-import { splitStandalonePage } from '../standalones/define';
 import side from './widgets/standalone/side';
 import ttn from './widgets/standalone/ttn';
 
@@ -127,27 +125,16 @@ function bespokeWidgetsForStandalone(key: string): WidgetDef[] {
 }
 
 /** Every widget a standalone page may hold: the applicable shared ones and its own. */
-export function standaloneDetailWidgetIds(pageKey: string): string[] {
+export function standaloneDetailWidgetIds(key: string): string[] {
 	const shared = sharedWidgetsForPane('standaloneDetail').filter((w) =>
-		standaloneWidgetFits(w.id, pageKey)
+		standaloneWidgetFits(w.id, key)
 	);
-	return [...shared, ...bespokeWidgetsForStandalone(splitStandalonePage(pageKey).key)].map(
-		(w) => w.id
-	);
+	return [...shared, ...bespokeWidgetsForStandalone(key)].map((w) => w.id);
 }
 
-/** A standalone page's default rows. With the Standalone Mode plays on a page of their own, the
- *  page of every play leaves the decks' experience to it, and it leaves out how each was played. */
-export function defaultStandaloneLayout(
-	pageKey: string,
-	separateStandaloneMode = false
-): ProfileRow[] {
-	const { key, modeOnly } = splitStandalonePage(pageKey);
-	const rows = STANDALONE_MODULES.find((s) => s.key === key)?.layout() ?? standaloneLayout(key);
-	if (modeOnly) return withoutWidgets(rows, ['standaloneSources']);
-	return separateStandaloneMode && parseStandaloneKey(key)?.catalogue === 'side'
-		? withoutWidgets(rows, ['standaloneDeckXp'])
-		: rows;
+/** A standalone page's default rows. */
+export function defaultStandaloneLayout(key: string): ProfileRow[] {
+	return STANDALONE_MODULES.find((s) => s.key === key)?.layout() ?? standaloneLayout(key);
 }
 
 /** An investigator's own widgets, one full row each. Their page shows them below its shared layout. */
