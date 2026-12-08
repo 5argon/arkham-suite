@@ -22,9 +22,8 @@ console.log(
 
 const subjects = [
 	['account', ACCOUNT_SUBJECT],
-	[doc.owner.name, doc.owner.uid],
-	...doc.players.map((p) => [p.name, p.uid]),
-	...doc.playGroups.map((g) => [`group ${g.name}`, g.uid])
+	...doc.players.map((p) => [p.name, p.playerCode]),
+	...doc.playGroups.map((g) => [`group ${g.name}`, g.playerCode])
 ];
 let failed = 0;
 for (const [label, key] of subjects) {

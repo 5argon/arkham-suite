@@ -7,7 +7,7 @@
  *   crossed-out entry adds `'__crossed__'`.
  * - cards: `section.<card code>` per card. checklist, glyphs, seals: `section.id`.
  * - count: the bare section id with `[number]`. relationship: the level the same way, its notes as
- *   `section.id`.
+ *   notes (Simeon's "the plan is underway: #X#" keeps its count).
  * - investigatorCount: `section.<investigator>` with `[number]`. supplies:
  *   `section.<investigator>.<supply>`, `[number]` for a repeatable supply.
  * - scarletKeys: `section.<key>` with `[bearer]`, from the TSK map state.
@@ -106,10 +106,6 @@ export function convertLogs({ record, replay, records, log, dataCode, life, repo
 			}
 			if (type === 'relationship' && entry.id === '$relationship') {
 				if ((entry.count ?? 0) > 0) push(section, section, [num(entry.count)], { orderKey: key });
-				continue;
-			}
-			if (type === 'relationship') {
-				push(section, key);
 				continue;
 			}
 			if (entry.type === 'freeform') {
