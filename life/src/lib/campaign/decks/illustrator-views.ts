@@ -5,8 +5,8 @@ import type { CardItem } from '@5argon/arkham-life-ui';
 import { printingBy, type Illustrator } from '$lib/campaign/utils/illustrators';
 import type { ProfilePayload } from '$lib/profile/profile-types';
 import { canonCardCode, cardPrintings, investigatorPrintings } from './card-identity';
-import { litItem, ownedCanonCards } from './card-views';
-import { ownedInvestigatorRoster } from './investigator-views';
+import { litItem, trackedCanonCards } from './card-views';
+import { trackedInvestigatorRoster } from './investigator-views';
 
 export interface IllustratorItems {
 	/** Assets, events and skills. */
@@ -29,18 +29,18 @@ function printingsOf(code: CardCode): Card[] {
 export function illustratorItems(
 	illustrator: Illustrator,
 	payload: Pick<ProfilePayload, 'cardStats' | 'investigatorCareers'>,
-	ownedProducts: Product[] | null
+	trackedProducts: Product[] | null
 ): IllustratorItems {
 	const lit = (printings: Card[], decks: number): CardItem[] => {
 		const printing = printingBy(illustrator, printings);
 		return printing ? [litItem(printing, decks)] : [];
 	};
 	return {
-		cards: ownedCanonCards(ownedProducts, null).flatMap((c) =>
+		cards: trackedCanonCards(trackedProducts, null).flatMap((c) =>
 			lit(printingsOf(c.code), payload.cardStats[c.code]?.decks ?? 0)
 		),
-		investigators: ownedInvestigatorRoster(
-			ownedProducts,
+		investigators: trackedInvestigatorRoster(
+			trackedProducts,
 			null,
 			payload.investigatorCareers
 		).flatMap((r) => lit(investigatorPrintings(r.card.code), r.decks))

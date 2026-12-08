@@ -4,16 +4,10 @@
  */
 import { Product } from '@5argon/arkham-kohaku';
 import { chapterOf } from '$lib/campaign/decks/product-groups';
-import { isReleased } from '$lib/campaign/utils/ownership';
-import type {
-	DateDetail,
-	Difficulty,
-	ProfileSettings,
-	TrackedCampaignGroup
-} from './profile-settings';
+import type { DateDetail, Difficulty, ProfileSettings } from './profile-settings';
 
 export type ProfileShows = 'cards' | 'campaigns' | 'both';
-export type OwnedChapters = 'one' | 'two' | 'both';
+export type TrackedChapters = 'one' | 'two' | 'both';
 
 export interface NewDatabaseAnswers {
 	shows: ProfileShows;
@@ -22,9 +16,8 @@ export interface NewDatabaseAnswers {
 	deckNames: boolean;
 	/** How much of the play dates it keeps. */
 	dates: DateDetail;
-	owned: OwnedChapters;
-	trackChapterOne: boolean;
-	trackChapterTwo: boolean;
+	/** The chapters whose products are tracked. */
+	tracked: TrackedChapters;
 	combineReturnTo: boolean;
 	/** A Chapter 1 investigator counts only Chapter 1 player cards. */
 	chapterOneCardsOnly: boolean;
@@ -41,9 +34,7 @@ export const DEFAULT_NEW_DATABASE_ANSWERS: NewDatabaseAnswers = {
 	campaignNames: true,
 	deckNames: true,
 	dates: 'day',
-	owned: 'both',
-	trackChapterOne: true,
-	trackChapterTwo: true,
+	tracked: 'both',
 	combineReturnTo: false,
 	chapterOneCardsOnly: false,
 	chapterTwoCardsOnly: false,
@@ -62,22 +53,20 @@ export type NewDatabaseStep =
 	| 'standalones'
 	| 'difficulty';
 
-const ownsChapter = (owned: OwnedChapters, chapter: 1 | 2) =>
-	owned === 'both' || owned === (chapter === 1 ? 'one' : 'two');
+const tracksChapter = (tracked: TrackedChapters, chapter: 1 | 2) =>
+	tracked === 'both' || tracked === (chapter === 1 ? 'one' : 'two');
 
 /** What each chapter step asks, given the answers so far; a step that asks nothing is skipped. */
 export function chapterQuestions(
 	a: NewDatabaseAnswers,
 	chapter: 1 | 2,
 	playerCardsOnly: boolean
-): { campaigns: boolean; returnTo: boolean; otherChapterCards: boolean } {
+): { returnTo: boolean; otherChapterCards: boolean } {
 	const campaigns = !playerCardsOnly && a.shows !== 'cards';
 	const cards = a.shows !== 'campaigns';
-	const tracked = chapter === 1 ? a.trackChapterOne : a.trackChapterTwo;
 	return {
-		campaigns,
-		returnTo: campaigns && chapter === 1 && tracked,
-		otherChapterCards: cards && ownsChapter(a.owned, chapter === 1 ? 2 : 1)
+		returnTo: campaigns && chapter === 1,
+		otherChapterCards: cards && tracksChapter(a.tracked, chapter === 1 ? 2 : 1)
 	};
 }
 
@@ -91,7 +80,7 @@ export function newDatabaseSteps(
 	const campaigns = !playerCardsOnly && a.shows !== 'cards';
 	const asks = (chapter: 1 | 2) => {
 		const q = chapterQuestions(a, chapter, playerCardsOnly);
-		return ownsChapter(a.owned, chapter) && (q.campaigns || q.otherChapterCards);
+		return tracksChapter(a.tracked, chapter) && (q.returnTo || q.otherChapterCards);
 	};
 	return [
 		...(playerCardsOnly ? [] : (['spoilers', 'shows'] as const)),
@@ -103,9 +92,9 @@ export function newDatabaseSteps(
 	];
 }
 
-/** Every released product of a chapter. */
+/** Every product of a chapter with a box of its own in Tracked Products, out or not. */
 function chapterProducts(chapter: 1 | 2): Product[] {
-	return Object.values(Product).filter((p) => isReleased(p) && chapterOf(p) === chapter);
+	return Object.values(Product).filter((p) => chapterOf(p) === chapter && p !== Product.CoreSet);
 }
 
 /** The profile settings a new database starts with. A player-cards-only build has no campaigns to
@@ -114,9 +103,6 @@ export function newDatabaseSettings(
 	a: NewDatabaseAnswers,
 	playerCardsOnly: boolean
 ): Partial<ProfileSettings> {
-	const groups: TrackedCampaignGroup[] = [];
-	if (a.trackChapterOne) groups.push('chapterOne');
-	if (a.trackChapterTwo) groups.push('chapterTwo');
 	return {
 		...(playerCardsOnly
 			? {}
@@ -124,8 +110,8 @@ export function newDatabaseSettings(
 		stripCampaignNames: !a.campaignNames,
 		stripDeckNames: !a.deckNames,
 		dateDetail: a.dates,
-		ownedProducts: a.owned === 'both' ? null : chapterProducts(a.owned === 'one' ? 1 : 2),
-		trackedCampaignGroups: groups,
+		// Tracking one chapter unticks the other's products, those announced included.
+		untrackedProducts: a.tracked === 'both' ? [] : chapterProducts(a.tracked === 'one' ? 2 : 1),
 		combineReturnTo: a.combineReturnTo,
 		chapterOneCardsOnly: a.chapterOneCardsOnly,
 		chapterTwoCardsOnly: a.chapterTwoCardsOnly,

@@ -6,7 +6,7 @@ import {
 	type CardClass,
 	type CardCode
 } from '@5argon/arkham-kohaku';
-import { trackedProducts } from './tracked-chapter';
+import { pageProducts } from './tracked-chapter';
 import {
 	canonCardCode,
 	cardClasses,
@@ -14,7 +14,7 @@ import {
 	investigatorIdentities,
 	parallelPrinting
 } from '$lib/campaign/decks/card-identity';
-import { ownedInvestigatorRoster } from '$lib/campaign/decks/investigator-views';
+import { trackedInvestigatorRoster } from '$lib/campaign/decks/investigator-views';
 import { choosableCards, choosesLater } from '$lib/campaign/decks/chosen-cards';
 import { countStats, utilizationItems } from '$lib/campaign/decks/card-views';
 import {
@@ -196,7 +196,7 @@ const teammates: WidgetRenderer = widget(TeammatesView, (c) => {
 	const source = deckSource(c);
 	const teamed = new Set(source.decks.flatMap((d) => d.teammates ?? []));
 	const listed = new Set(
-		ownedInvestigatorRoster(trackedProducts(c), null, c.payload.investigatorCareers).map(
+		trackedInvestigatorRoster(pageProducts(c), null, c.payload.investigatorCareers).map(
 			(r) => r.card.code
 		)
 	);
@@ -277,7 +277,7 @@ const backTiles = (
 	ofBack(back, {
 		...widget(PlayerCardUsageView, (c) => ({
 			...cardsOfBack(c, back, cards(inv(c))),
-			ownedProducts: trackedProducts(c),
+			trackedProducts: pageProducts(c),
 			cls
 		})),
 		search: backSearch(back, query)
@@ -331,7 +331,7 @@ const backGrid = (
 				...utilizationItems(
 					(card) => usable.has(card.code),
 					either ? cardStatsOf(c) : countStats(ranOnBack(c, back)),
-					trackedProducts(c),
+					pageProducts(c),
 					null,
 					upgradesOf
 				),
@@ -437,7 +437,7 @@ const frontCards = (front: CardFront, filter: CardFilter): WidgetRenderer => {
 				...utilizationItems(
 					owned.has,
 					countStats(ranOnFront(c, front)),
-					trackedProducts(c),
+					pageProducts(c),
 					null,
 					owned.upgradesOf
 				),
@@ -455,7 +455,7 @@ const everyDeckCards = (filter: CardFilter): WidgetRenderer => ({
 	...widget(CardSetView, (c) => {
 		const owned = onOwnedBacks(c, filter);
 		return {
-			...utilizationItems(owned.has, cardStatsOf(c), trackedProducts(c), null, owned.upgradesOf),
+			...utilizationItems(owned.has, cardStatsOf(c), pageProducts(c), null, owned.upgradesOf),
 			decksRunning: decksRunning(c, owned.upgradesOf)
 		};
 	})
@@ -479,7 +479,7 @@ const jimSpiritDeck = ofParallel({
 	search: () => (spiritDeckAlly.buildQl ? { scope: null, query: spiritDeckAlly.buildQl } : null),
 	...widget(CardSetView, (c) => {
 		return {
-			...utilizationItems(spiritDeckAlly, countStats(inExtraDeck(c)), trackedProducts(c), null),
+			...utilizationItems(spiritDeckAlly, countStats(inExtraDeck(c)), pageProducts(c), null),
 			decksRunning: (printing: CardCode) => {
 				const code = canonCardCode(printing);
 				const total = inExtraDeck(c).find((x) => x.code === code)?.decks;
@@ -519,7 +519,7 @@ const eventUsage: WidgetRenderer = {
 		const backs: CardBack[] = ownedParallel(c) ? ['regular', 'parallel'] : ['regular'];
 		return {
 			cardStats: cardStatsOf(c),
-			ownedProducts: trackedProducts(c),
+			trackedProducts: pageProducts(c),
 			cls: null,
 			usable: new Set(backs.flatMap((back) => [...usableOf(back, isEvent)(inv(c))])),
 			decksRunning: decksRunning(c)
@@ -827,7 +827,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 				const classes = secondaryClasses(inv(c));
 				return {
 					...cardsOfBack(c, 'regular', secondaryClassCards(inv(c))),
-					ownedProducts: trackedProducts(c),
+					trackedProducts: pageProducts(c),
 					cls: classes.length === 1 ? classes[0] : null
 				};
 			},
@@ -843,7 +843,7 @@ export const INVESTIGATOR_RENDERERS: Record<string, WidgetRenderer> = {
 	},
 	splashUsage: widget(PlayerCardUsageView, (c) => ({
 		cardStats: countStats(splashesOf(c)),
-		ownedProducts: trackedProducts(c),
+		trackedProducts: pageProducts(c),
 		cls: null,
 		usable: splashableCards(inv(c)),
 		decksRunning: decksSplashing(c)

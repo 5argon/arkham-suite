@@ -22,7 +22,7 @@ import {
 import { countedDecks, type CountedDecks, type CountSource } from '$lib/campaign/decks/deck-views';
 import { hasTag, hasTagIn, hasTagWhere, lacksTag, lacksTagWhere } from './card-tags';
 import { allOf, anyOf, noneOf, oneOf, queried, type CardFilter } from './card-query';
-import { isCardOwned } from './ownership';
+import { isCardTracked } from './ownership';
 import type { UsageShare } from '$lib/campaign/decks/card-views';
 import type {
 	ProfilePayload,
@@ -1369,14 +1369,14 @@ export function spotlightTiles(
 }
 
 /** The spotlights with a printing that is owned, or that a deck ran. */
-export function ownedSpotlights(
+export function trackedSpotlights(
 	spotlights: SpotlightCard[],
 	cardStats: Record<CardCode, CardStat>,
-	ownedProducts: Product[] | null
+	trackedProducts: Product[] | null
 ): SpotlightCard[] {
 	return spotlights.filter(
 		(s) =>
-			s.codes.some((code) => isCardOwned(cardByCode(code)?.product, ownedProducts)) ||
+			s.codes.some((code) => isCardTracked(cardByCode(code)?.product, trackedProducts)) ||
 			(cardStats[canonCardCode(s.displayCode)]?.decks ?? 0) > 0
 	);
 }
@@ -1543,18 +1543,20 @@ export function investigatorHasTrait(code: CardCode, trait: string): boolean {
 /** The specialist cards that are owned, or that a deck ran. */
 const shownSpecialists = (
 	specialistUsage: ProfilePayload['specialistUsage'],
-	ownedProducts: Product[] | null
+	trackedProducts: Product[] | null
 ): Card[] =>
-	specialistCards().filter((c) => specialistUsage[c.code] || isCardOwned(c.product, ownedProducts));
+	specialistCards().filter(
+		(c) => specialistUsage[c.code] || isCardTracked(c.product, trackedProducts)
+	);
 
 /** The specialist cards an investigator can include, or included as their parallel, each with how
  *  many of their decks ran it. */
 export function specialistsFor(
 	investigator: Card,
 	specialistUsage: ProfilePayload['specialistUsage'],
-	ownedProducts: Product[] | null
+	trackedProducts: Product[] | null
 ): { card: Card; decks: number }[] {
-	return shownSpecialists(specialistUsage, ownedProducts)
+	return shownSpecialists(specialistUsage, trackedProducts)
 		.map((card) => ({ card, decks: specialistUsage[card.code]?.[investigator.code] ?? 0 }))
 		.filter(({ card, decks }) => decks > 0 || cardUtils.canUse(investigator, {}, card));
 }
@@ -1564,11 +1566,11 @@ export function specialistsFor(
 export function specialistMatrix(
 	specialistUsage: ProfilePayload['specialistUsage'],
 	roster: readonly Card[],
-	ownedProducts: Product[] | null
+	trackedProducts: Product[] | null
 ): SpecialistMatrix {
 	const users = new Set(Object.values(specialistUsage).flatMap((decks) => Object.keys(decks)));
 	const investigators = roster.map((card) => ({ card, lit: users.has(card.code) }));
-	const shown = shownSpecialists(specialistUsage, ownedProducts);
+	const shown = shownSpecialists(specialistUsage, trackedProducts);
 	const decksOf = (card: Card, trait: string) =>
 		Object.entries(specialistUsage[card.code] ?? {}).reduce(
 			(sum, [inv, decks]) => (investigatorHasTrait(inv, trait) ? sum + decks : sum),

@@ -34,7 +34,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 	it('falls back to a fresh layout on null / garbage', () => {
 		expect(resolveProfileSettings(null).version).toBe(1);
 		expect(resolveProfileSettings(null).trackedDifficulties).toEqual(['standard', 'hard']);
-		expect(resolveProfileSettings(undefined).ownedProducts).toBeNull();
+		expect(resolveProfileSettings(undefined).untrackedProducts).toEqual([]);
 		expect(resolveProfileSettings('not json').pageLayouts).toEqual(freshDefaultPanes());
 		expect(resolveProfileSettings('not json').campaignLayouts).toEqual({});
 	});
@@ -61,14 +61,14 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 	it('an unknown format keeps the globals but resets every layout', () => {
 		const unknown = JSON.stringify({
 			version: 2,
-			ownedProducts: ['dwlc', 'rtnotz'],
+			untrackedProducts: ['dwlc', 'rtnotz'],
 			trackedDifficulties: ['hard'],
 			hideUntrackedDifficultyAchievements: false,
 			pageLayouts: { home: [{ kind: 'full', slot: { id: 'calendar' } }] }
 		});
 		const s = resolveProfileSettings(unknown);
 		expect(s.version).toBe(1);
-		expect(s.ownedProducts).toEqual(['dwlc', 'rtnotz']);
+		expect(s.untrackedProducts).toEqual(['dwlc', 'rtnotz']);
 		expect(s.trackedDifficulties).toEqual(['hard']);
 		expect(s.hideUntrackedDifficultyAchievements).toBe(false);
 		// An unreadable format resets every layout to the defaults.
@@ -159,17 +159,17 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		expect(campaignDetailWidgetIds('ptc')).toContain('specialInteractions');
 	});
 
-	it('filters tracked tiers and normalizes ownedProducts', () => {
+	it('filters tracked tiers and normalizes untrackedProducts', () => {
 		const s = resolveProfileSettings(
 			JSON.stringify({
 				version: 1,
 				pageLayouts: {},
 				trackedDifficulties: ['hard', 'bogus'],
-				ownedProducts: ['dwlc', 7, 'rtnotz']
+				untrackedProducts: ['dwlc', 7, 'rtnotz']
 			})
 		);
 		expect(s.trackedDifficulties).toEqual(['hard']);
-		expect(s.ownedProducts).toEqual(['dwlc', 'rtnotz']);
+		expect(s.untrackedProducts).toEqual(['dwlc', 'rtnotz']);
 	});
 
 	it('a pane it never stored takes the default', () => {

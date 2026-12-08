@@ -1,11 +1,11 @@
 <!--
 @component
 The top of a campaign's edit page, made to look like its Archived Campaign card so the player sees
-they opened the right one: the campaign's box art, icon and colors, the title with the same
-badges, the campaign name and the dates. `actions` renders on the right.
+they opened the right one: the campaign's icon and colors, the title with the same badges, the
+campaign name and the dates. No box art: it is too small to stretch this wide. `actions` renders
+on the right.
 -->
 <script lang="ts">
-	import CampaignArt from '$lib/components/campaign/CampaignArt.svelte';
 	import CampaignBadge from '$lib/components/campaign/CampaignBadge.svelte';
 	import type { Snippet } from 'svelte';
 	import {
@@ -38,21 +38,11 @@ badges, the campaign name and the dates. `actions` renders on the right.
 </script>
 
 <div
-	class="border-primary-200 dark:border-primary-700 bg-primary-50 dark:bg-primary-900 relative mb-4 overflow-hidden rounded-lg border shadow-sm"
+	class="border-primary-200 dark:border-primary-700 bg-primary-50 dark:bg-primary-900 mb-4 overflow-hidden rounded-lg border shadow-sm"
 	style={campaignStyle}
 >
-	{#if record.campaignCode}
-		<div class="absolute inset-0">
-			<CampaignArt campaignCode={record.campaignCode} />
-		</div>
-		<!-- Keeps the text readable over the art. -->
-		<div
-			class="from-primary-50 via-primary-50/85 to-primary-50/30 dark:from-primary-900 dark:via-primary-900/85 dark:to-primary-900/30 absolute inset-0 bg-linear-to-r"
-		></div>
-	{/if}
-
 	<div
-		class="relative flex flex-wrap items-center gap-3 p-3 sm:gap-4 sm:p-4 {campaignStyle
+		class="flex flex-wrap items-center gap-3 p-3 sm:gap-4 sm:p-4 {campaignStyle
 			? 'border-b-4 border-(--campaign-stripe)'
 			: ''}"
 	>

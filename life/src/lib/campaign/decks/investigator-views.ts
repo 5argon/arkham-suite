@@ -4,7 +4,7 @@ import {
 	INVESTIGATOR_STAT_SLUGS,
 	type InvestigatorStatSlug
 } from '$lib/campaign/profile/investigator-stat-slugs';
-import { isCardOwned } from '$lib/campaign/utils/ownership';
+import { isCardTracked } from '$lib/campaign/utils/ownership';
 import type { InvestigatorCareer } from '$lib/profile/profile-types';
 import {
 	PLAYER_CLASSES,
@@ -45,10 +45,10 @@ export const ofStat =
 		dominantStats(card).includes(stat);
 
 /** The investigator roster: one per investigator, those of the filter when there is one. An
- *  investigator is on it when a printing is owned, so one from a product the subject doesn't own is
- *  never a blank to fill, or when the subject played them anyway (a borrowed deck). */
-export function ownedInvestigatorRoster(
-	ownedProducts: Product[] | null,
+ *  investigator is on it when a printing's product is tracked; one from an untracked product is left
+ *  out even when played, though their decks still count toward the cards they ran. */
+export function trackedInvestigatorRoster(
+	trackedProducts: Product[] | null,
 	filter: InvestigatorFilter | null,
 	careers: InvestigatorCareer[]
 ): RosterEntry[] {
@@ -56,10 +56,10 @@ export function ownedInvestigatorRoster(
 	return investigatorIdentities().flatMap((card): RosterEntry[] => {
 		if (filter && !filter(card)) return [];
 		const career = played.get(card.code);
-		const owned = (printings().get(card.code) ?? []).some((p) =>
-			isCardOwned(p.product, ownedProducts)
+		const tracked = (printings().get(card.code) ?? []).some((p) =>
+			isCardTracked(p.product, trackedProducts)
 		);
-		if (!career && !owned) return [];
+		if (!tracked) return [];
 		return [{ card, cls: investigatorClass(card.code), decks: career?.decks ?? 0 }];
 	});
 }
@@ -103,15 +103,16 @@ export interface UsageEntry {
 /** The roster as the Investigator Usage widget shows it. With `parallelApart`, an investigator with
  *  a parallel printing gets a second portrait, right after their own and in the Parallel
  *  Investigators product, for the decks that used a parallel side (front, back or both); their own
- *  portrait keeps the rest. The parallel portrait shows when the parallel is owned or was played. */
+ *  portrait keeps the rest. The parallel portrait shows when Parallel Investigators is tracked;
+ *  without it, decks that used a parallel side count on the investigator's own portrait. */
 export function investigatorUsage(
-	ownedProducts: Product[] | null,
+	trackedProducts: Product[] | null,
 	filter: InvestigatorFilter | null,
 	careers: InvestigatorCareer[],
 	parallelApart: boolean
 ): UsageEntry[] {
 	const byCode = new Map(careers.map((c) => [c.code, c]));
-	return ownedInvestigatorRoster(ownedProducts, filter, careers).flatMap((r): UsageEntry[] => {
+	return trackedInvestigatorRoster(trackedProducts, filter, careers).flatMap((r): UsageEntry[] => {
 		const career = byCode.get(r.card.code);
 		const own: UsageEntry = {
 			code: r.card.code,
@@ -124,8 +125,7 @@ export function investigatorUsage(
 		};
 		const parallel = parallelApart ? parallelPrinting(r.card.code) : undefined;
 		const parallelDecks = career?.parallelDecks ?? 0;
-		if (!parallel || (!parallelDecks && !isCardOwned(parallel.product, ownedProducts)))
-			return [own];
+		if (!parallel || !isCardTracked(parallel.product, trackedProducts)) return [own];
 		return [
 			{ ...own, decks: r.decks - parallelDecks },
 			{

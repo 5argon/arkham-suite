@@ -69,7 +69,7 @@ import {
 	cardInsights,
 	cardUsageChapters,
 	MULTICLASS,
-	ownedCanonCards,
+	trackedCanonCards,
 	playerCardUsage,
 	productItems,
 	purchasesByLevel,
@@ -112,7 +112,7 @@ import {
 	dominantStats,
 	ofClass,
 	ofStat,
-	ownedInvestigatorRoster,
+	trackedInvestigatorRoster,
 	playedByClass,
 	playedOf,
 	usageByClass,
@@ -823,12 +823,16 @@ describe('investigator usage', () => {
 		).toMatchObject({ decks: 5 });
 	});
 
-	it('leaves out an unowned parallel nobody played', () => {
-		const owned = [Product.RevisedCoreSet];
-		expect(investigatorUsage(owned, null, [], true).some((e) => e.code === '90024')).toBe(false);
-		expect(investigatorUsage(owned, null, [roland], true).some((e) => e.code === '90024')).toBe(
-			true
+	it('leaves out an untracked parallel, even one played', () => {
+		const tracked = [Product.RevisedCoreSet];
+		expect(investigatorUsage(tracked, null, [roland], true).some((e) => e.code === '90024')).toBe(
+			false
 		);
+		expect(
+			investigatorUsage([...tracked, Product.ParallelInvestigators], null, [], true).some(
+				(e) => e.code === '90024'
+			)
+		).toBe(true);
 	});
 
 	it('groups by chapter, then by class or by product, the starter decks as one', () => {
@@ -978,27 +982,25 @@ describe('player card usage', () => {
 	});
 });
 
-describe('owned products never leave a blank to fill', () => {
+describe('untracked products never leave a blank to fill', () => {
 	const owned = [Product.RevisedCoreSet];
 	const career = (code: string, cls: string) =>
 		({ code, class: cls, decks: 1 }) as InvestigatorCareer;
 	const names = (entries: { card: { name: string } }[]) => entries.map((e) => e.card.name);
 
-	it('the roster holds the owned investigators, plus any played from elsewhere', () => {
-		const none = ownedInvestigatorRoster(owned, null, []);
+	it('the roster holds the tracked investigators only, even when others were played', () => {
+		const none = trackedInvestigatorRoster(owned, null, []);
 		expect(names(none)).toContain('Roland Banks');
 		expect(names(none)).not.toContain('Zoey Samaras');
 
-		// Zoey (Dunwich) was played with a borrowed deck: she is on the roster, as played.
-		const played = [career('02001', 'guardian')];
-		const roster = ownedInvestigatorRoster(owned, null, played);
-		expect(roster).toHaveLength(none.length + 1);
+		// Roland (tracked) and Zoey (Dunwich, untracked) were both played: only Roland is on it.
+		const played = [career('01001', 'guardian'), career('02001', 'guardian')];
+		const roster = trackedInvestigatorRoster(owned, null, played);
+		expect(roster).toHaveLength(none.length);
+		expect(names(roster)).not.toContain('Zoey Samaras');
 		expect(playedOf(roster)).toBe(1);
-		const guardians = ownedInvestigatorRoster(owned, ofClass('guardian'), played).length;
+		const guardians = trackedInvestigatorRoster(owned, ofClass('guardian'), played).length;
 		expect(playedByClass(roster)[0]).toEqual({ cls: 'guardian', played: 1, total: guardians });
-		expect(names(ownedInvestigatorRoster(owned, ofClass('guardian'), played))).toEqual(
-			expect.arrayContaining(['Roland Banks', 'Zoey Samaras'])
-		);
 		const [chapterOne] = usageByClass(investigatorUsage(owned, null, played, false));
 		expect(chapterOne.groups.find((g) => g.key === 'guardian')).toMatchObject({ played: 1 });
 	});
@@ -1009,7 +1011,7 @@ describe('owned products never leave a blank to fill', () => {
 		expect(stats('11008')).toEqual(['willpower', 'intellect']); // Agatha Crane: 4 4 1 3
 		expect(stats('03006')).toEqual(['other']); // Lola Hayes: 3 3 3 3
 		for (const c of investigatorIdentities()) expect(stats(c.code).length).toBeGreaterThan(0);
-		const willpower = ownedInvestigatorRoster(null, ofStat('willpower'), [
+		const willpower = trackedInvestigatorRoster(null, ofStat('willpower'), [
 			career('11008', 'mystic')
 		]);
 		expect(willpower.every((r) => (r.card.skillWillpower ?? 0) >= 4)).toBe(true);
@@ -1018,10 +1020,10 @@ describe('owned products never leave a blank to fill', () => {
 
 	it('owning everything lists every investigator', () => {
 		expect(investigatorUsage(null, null, [], false)).toHaveLength(investigatorIdentities().length);
-		expect(ownedInvestigatorRoster(null, null, []).length).toBeGreaterThan(
-			ownedInvestigatorRoster(owned, null, []).length
+		expect(trackedInvestigatorRoster(null, null, []).length).toBeGreaterThan(
+			trackedInvestigatorRoster(owned, null, []).length
 		);
-		expect(ownedInvestigatorRoster(null, null, [])).toHaveLength(investigatorIdentities().length);
+		expect(trackedInvestigatorRoster(null, null, [])).toHaveLength(investigatorIdentities().length);
 	});
 
 	it('the weakness pool holds the owned basic weaknesses, plus any drawn from elsewhere', () => {
@@ -1048,12 +1050,12 @@ describe('owned products never leave a blank to fill', () => {
 	});
 
 	it('a card is owned when any printing is, and counted once', () => {
-		const oldCore = ownedCanonCards([Product.CoreSet], null);
+		const oldCore = trackedCanonCards([Product.CoreSet], null);
 		// Emergency Cache, owned through the old Core Set, is its Revised Core Set printing.
 		expect(oldCore.map((c) => c.code)).toContain('01588');
-		const both = ownedCanonCards([Product.CoreSet, Product.RevisedCoreSet], null);
+		const both = trackedCanonCards([Product.CoreSet, Product.RevisedCoreSet], null);
 		expect(both.filter((c) => c.name === 'Emergency Cache' && !c.xp)).toHaveLength(1);
-		expect(ownedCanonCards(owned, 'guardian').every((c) => c.cardClass?.class1)).toBe(true);
+		expect(trackedCanonCards(owned, 'guardian').every((c) => c.cardClass?.class1)).toBe(true);
 	});
 });
 

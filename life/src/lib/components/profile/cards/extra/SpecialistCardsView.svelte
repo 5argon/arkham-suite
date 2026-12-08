@@ -27,17 +27,17 @@
 	let {
 		specialistUsage,
 		roster,
-		ownedProducts,
+		trackedProducts,
 		source
 	}: {
 		specialistUsage: ProfilePayload['specialistUsage'];
 		/** Every investigator there is to play. */
 		roster: Card[];
-		ownedProducts: Product[] | null;
+		trackedProducts: Product[] | null;
 		source: CountSource;
 	} = $props();
 
-	const matrix = $derived(specialistMatrix(specialistUsage, roster, ownedProducts));
+	const matrix = $derived(specialistMatrix(specialistUsage, roster, trackedProducts));
 	const titleCase = (t: string): string => t.replace(/(^|\s)\S/g, (s) => s.toUpperCase());
 
 	const tip = new HoverTipState();
@@ -46,7 +46,7 @@
 	/** The investigator under the pointer. */
 	let hovered = $state.raw<{ card: Card; el: HTMLElement } | null>(null);
 	const hoveredCards = $derived(
-		hovered ? specialistsFor(hovered.card, specialistUsage, ownedProducts) : []
+		hovered ? specialistsFor(hovered.card, specialistUsage, trackedProducts) : []
 	);
 
 	function openDecks(code: CardCode, trait: string, decks: number) {

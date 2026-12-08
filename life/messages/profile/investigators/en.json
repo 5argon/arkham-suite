@@ -37,7 +37,7 @@
 			}
 		}
 	],
-	"investigators_roster_empty": "No investigators owned.",
+	"investigators_roster_empty": "No tracked investigators.",
 	"investigators_career_played": "Investigators played",
 	"investigators_career_decks": "Decks",
 	"investigators_career_xp": "XP spent",

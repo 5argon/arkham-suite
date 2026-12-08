@@ -55,12 +55,6 @@ A campaign played on a difficulty you don't track counts toward nothing its camp
 
 **Hide achievements that require a difficulty I don't track** leaves out the achievements only such a difficulty can earn. It is on to start.
 
-### Tracked Campaign Groups
-
-Only campaigns of the groups you tick count, whatever products you own: **Chapter One Campaigns** and **Chapter Two Campaigns**. A campaign of a group you don't track is left out like an untracked difficulty. Both are ticked to start.
-
-![Campaign Overview with both groups tracked, then only Chapter Two Campaigns](./groups.webp)
-
 ### Return-to Campaigns
 
 **Combine recorded Return-to campaigns with their original campaign** treats a Return-to play as a play of its original campaign. There is one campaign page with the Return-to scenarios and endings added, and no separate Return-to pages. It is off to start.
@@ -123,7 +117,7 @@ Both are off to start.
 Some widgets have checkboxes of their own. These pick the ones that start ticked on every page.
 
 - **Lv. 0 / Lv. 1~5** splits the cards by level.
-- **Count parallel investigators apart** counts a parallel investigator as their own investigator. It is there when you own Parallel Investigators.
+- **Count parallel investigators apart** counts a parallel investigator as their own investigator. It is there when you track Parallel Investigators.
 
 Both start unticked.
 
@@ -144,9 +138,15 @@ How they show:
 
 ![The first boxes of Player Card Usage with levels split, showing awards in no way, then by stars, bar, border and text one at a time](./awards.webp)
 
-## Owned Products
+## Tracked Products
 
-Tick the products you own. A product you don't own never shows as a blank to fill, such as a card you haven't played yet. Every released product is ticked to start.
+Tick the products you care about. Every released product is ticked to start, and each chapter and kind can be ticked or unticked at once.
+
+- An untracked product's player cards and investigators don't show, even ones you played. They are never blanks to fill.
+- A campaign of an untracked product is left out like an untracked difficulty: it counts toward nothing its campaign log decides.
+- Decks still count toward the tracked cards they ran, whatever product their investigator or campaign is from.
+
+A product holds everything in its box. Untracking a core set or a Return-to box takes out both its campaign and its player cards, and untracking a campaign expansion takes out its reward cards too.
 
 ## Reset
 

@@ -1,16 +1,12 @@
 /**
- * The Tracked Difficulty Tiers / Tracked Campaign Groups settings as one record filter, applied
- * once before the meta and logs precompute so every aggregate sees only tracked plays. The cards
- * segment is not filtered: difficulty doesn't change which cards were played.
+ * The Tracked Difficulty Level / Tracked Products settings as one record filter, applied once
+ * before the meta and logs precompute so every aggregate sees only tracked plays. The cards segment
+ * is not filtered: a play left out still played its decks.
  */
+import { campaignToProductMap, type Campaign, type Product } from '@5argon/arkham-kohaku';
 import type { CampaignRecord } from './campaign-record';
 import { difficultyOf } from './play';
-import { campaignGroupOf } from '../utils/campaign-group';
-import {
-	ALL_DIFFICULTIES,
-	type Difficulty,
-	type TrackedCampaignGroup
-} from '../profile/profile-settings';
+import { ALL_DIFFICULTIES, type Difficulty } from '../profile/profile-settings';
 
 /** The tiers that count: every tier when none is ticked. */
 export function trackedTierList(trackedDifficulties: Difficulty[]): Difficulty[] {
@@ -25,21 +21,22 @@ export function tierTracked(difficulty: string, trackedDifficulties: Difficulty[
 	);
 }
 
-/** Ungrouped campaigns (standalones, anything outside the three chapters) always pass; a Return-to
- *  box goes with Chapter One. */
-export function groupTracked(campaignCode: string, trackedGroups: TrackedCampaignGroup[]): boolean {
-	const g = campaignGroupOf(campaignCode);
-	return g === null || trackedGroups.includes(g === 'chapterOneReturnTo' ? 'chapterOne' : g);
+/** A campaign counts when the product it comes in is tracked; `null` tracks every product. One no
+ *  product holds (a standalone) always counts. */
+export function campaignTracked(campaignCode: string, trackedProducts: Product[] | null): boolean {
+	if (trackedProducts === null) return true;
+	const product = campaignToProductMap[campaignCode as Campaign] as Product | undefined;
+	return product === undefined || trackedProducts.includes(product);
 }
 
 export function filterTrackedRecords(
 	records: CampaignRecord[],
 	trackedDifficulties: Difficulty[],
-	trackedGroups: TrackedCampaignGroup[]
+	trackedProducts: Product[] | null
 ): CampaignRecord[] {
 	return records.filter(
 		(r) =>
 			tierTracked(difficultyOf(r), trackedDifficulties) &&
-			groupTracked(r.campaignCode, trackedGroups)
+			campaignTracked(r.campaignCode, trackedProducts)
 	);
 }

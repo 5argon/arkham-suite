@@ -12,8 +12,7 @@ import {
 import { campaignToProductMap, type Product } from '@5argon/arkham-kohaku';
 import * as m from '$lib/paraglide/messages.js';
 import type { CampaignRecord } from '../records/campaign-record';
-import type { TrackedCampaignGroup } from '../profile/profile-settings';
-import { groupTracked } from '../records/tracking';
+import { campaignTracked } from '../records/tracking';
 import {
 	baseFamilyOf,
 	byOriginalScenario,
@@ -209,18 +208,16 @@ export function buildClearGrid(records: CampaignRecord[], mergeReturnTo = true):
 
 export interface ClearGridRow extends CampaignClear {
 	product: Product;
-	owned: boolean;
 }
 
 /**
- * Every official campaign box of the tracked chapter groups as a row, played or not.
- * `ownedProducts === null` owns everything. `hideReturnTo` drops the Return-to rows (their plays
- * already fold into the base row when merging).
+ * Every official campaign box of the tracked products as a row, played or not. `trackedProducts ===
+ * null` tracks everything. `hideReturnTo` drops the Return-to rows (their plays already fold into
+ * the base row when merging).
  */
 export function buildFullClearGrid(
 	records: CampaignRecord[],
-	ownedProducts: Product[] | null,
-	trackedGroups: TrackedCampaignGroup[],
+	trackedProducts: Product[] | null,
 	mergeReturnTo = true,
 	hideReturnTo = false
 ): ClearGridRow[] {
@@ -228,7 +225,7 @@ export function buildFullClearGrid(
 	const seen = new Set<string>();
 	const rows: ClearGridRow[] = [];
 	for (const campaign of GROUPED_CAMPAIGNS) {
-		if (!groupTracked(campaign, trackedGroups)) continue;
+		if (!campaignTracked(campaign, trackedProducts)) continue;
 		const log = getCampaignLog(campaign);
 		if (!log) continue;
 		const family = familyOf(log);
@@ -236,9 +233,8 @@ export function buildFullClearGrid(
 		if (seen.has(family)) continue;
 		seen.add(family);
 		const product = campaignToProductMap[campaign];
-		const owned = ownedProducts === null || ownedProducts.includes(product);
 		const base = played.get(family) ?? { family, name: log.db.name, byDifficulty: {}, plays: 0 };
-		rows.push({ ...base, product, owned });
+		rows.push({ ...base, product });
 	}
 	return rows;
 }

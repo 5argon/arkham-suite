@@ -33,8 +33,8 @@ describe('the new database questions', () => {
 			'chapterOne',
 			'chapterTwo'
 		]);
-		// Owning only Chapter 1: no Chapter 2 step, and with campaigns hidden nothing left to ask in it.
-		expect(newDatabaseSteps(with_({ owned: 'one' }), false)).toEqual([
+		// Tracking only Chapter 1: no Chapter 2 step, and with campaigns hidden nothing left to ask in it.
+		expect(newDatabaseSteps(with_({ tracked: 'one' }), false)).toEqual([
 			'spoilers',
 			'shows',
 			'privacy',
@@ -43,7 +43,7 @@ describe('the new database questions', () => {
 			'standalones',
 			'difficulty'
 		]);
-		expect(newDatabaseSteps(with_({ owned: 'one', shows: 'cards' }), false)).toEqual([
+		expect(newDatabaseSteps(with_({ tracked: 'one', shows: 'cards' }), false)).toEqual([
 			'spoilers',
 			'shows',
 			'privacy',
@@ -63,8 +63,7 @@ describe('the new database questions', () => {
 			with_({
 				shows: 'cards',
 				dates: 'year',
-				owned: 'two',
-				trackChapterOne: false,
+				tracked: 'two',
 				combineReturnTo: true,
 				chapterTwoCardsOnly: true,
 				trackStandalones: false,
@@ -78,16 +77,17 @@ describe('the new database questions', () => {
 			stripCampaignNames: false,
 			stripDeckNames: false,
 			dateDetail: 'year',
-			trackedCampaignGroups: ['chapterTwo'],
 			combineReturnTo: true,
 			chapterOneCardsOnly: false,
 			chapterTwoCardsOnly: true,
 			trackStandalones: false,
 			trackedDifficulties: ['hard']
 		});
-		expect(s.ownedProducts).toContain(Product.CoreSet2026);
-		expect(s.ownedProducts).not.toContain(Product.RevisedCoreSet);
-		expect(newDatabaseSettings(DEFAULTS, false).ownedProducts).toBeNull();
+		expect(s.untrackedProducts).toContain(Product.RevisedCoreSet);
+		// The old Core Set has no box of its own: it goes with the Revised one.
+		expect(s.untrackedProducts).not.toContain(Product.CoreSet);
+		expect(s.untrackedProducts).not.toContain(Product.CoreSet2026);
+		expect(newDatabaseSettings(DEFAULTS, false).untrackedProducts).toEqual([]);
 		expect(newDatabaseSettings(DEFAULTS, true)).not.toHaveProperty('showCampaigns');
 		expect(newDatabaseSettings(DEFAULTS, false).trackCampaignStandalones).toBe(false);
 		expect(

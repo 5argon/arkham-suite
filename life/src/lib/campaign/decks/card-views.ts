@@ -12,7 +12,7 @@ import type { CardItem } from '@5argon/arkham-life-ui';
 import { cardByCode, getAllCards } from '$lib/card-data';
 import { COVERAGE_AWARDS, type CoverageAward } from '$lib/campaign/profile/profile-settings';
 import { anyForm, upgradesWhere, type Upgrades } from '$lib/campaign/utils/card-forms';
-import { isCardOwned } from '$lib/campaign/utils/ownership';
+import { isCardTracked } from '$lib/campaign/utils/ownership';
 import type {
 	CardCount,
 	CardStat,
@@ -108,11 +108,11 @@ export function ranksByType(counts: CardCount[]): Record<PlayerCardType, CardRan
 }
 
 /** Every player card with an owned printing, one per card, optionally of one class. */
-export function ownedCanonCards(ownedProducts: Product[] | null, cls: string | null): Card[] {
+export function trackedCanonCards(trackedProducts: Product[] | null, cls: string | null): Card[] {
 	return canonPlayerCards().filter(
 		(c) =>
 			(!cls || cardClasses(c).includes(cls)) &&
-			cardPrintings(c.code).some((p) => isCardOwned(p.product, ownedProducts))
+			cardPrintings(c.code).some((p) => isCardTracked(p.product, trackedProducts))
 	);
 }
 
@@ -146,12 +146,12 @@ function litItems(
 export function utilizationItems(
 	predicate: (c: Card) => boolean,
 	cardStats: CardStats,
-	ownedProducts: Product[] | null,
+	trackedProducts: Product[] | null,
 	cls: string | null,
 	upgradesOf: (card: Card) => Upgrades = upgradesWhere(predicate)
 ): { items: CardItem[]; played: number } {
 	return litItems(
-		ownedCanonCards(ownedProducts, cls).filter(anyForm(predicate)),
+		trackedCanonCards(trackedProducts, cls).filter(anyForm(predicate)),
 		cardStats,
 		upgradesOf
 	);
@@ -202,7 +202,7 @@ export function coverageAward(
  *  multiclass card counts under each of its classes, matching the class pages. */
 export function cardInsights(
 	cardStats: CardStats,
-	ownedProducts: Product[] | null,
+	trackedProducts: Product[] | null,
 	cls: string | null
 ): CardInsights {
 	const all: UsageShare = { played: 0, total: 0 };
@@ -217,7 +217,7 @@ export function cardInsights(
 		if (!e) map.set(key, (e = { played: 0, total: 0 }));
 		return e;
 	};
-	for (const c of ownedCanonCards(ownedProducts, cls)) {
+	for (const c of trackedCanonCards(trackedProducts, cls)) {
 		const used = !!cardStats[c.code];
 		count(all, used);
 		for (const own of cls ? [cls] : cardClasses(c)) count(entry(byClass, own), used);
@@ -316,11 +316,11 @@ export interface CardUsageCell {
 
 /** The printing a card is shown under: its own when owned, else the first owned one in release
  *  order; its own when no printing is owned (a card played from someone else's collection). */
-function shownPrinting(card: Card, ownedProducts: Product[] | null): Card {
-	if (isCardOwned(card.product, ownedProducts)) return card;
+function shownPrinting(card: Card, trackedProducts: Product[] | null): Card {
+	if (isCardTracked(card.product, trackedProducts)) return card;
 	return (
 		cardPrintings(card.code)
-			.filter((p) => isCardOwned(p.product, ownedProducts))
+			.filter((p) => isCardTracked(p.product, trackedProducts))
 			.sort((a, b) => productRank(a.product) - productRank(b.product))[0] ?? card
 	);
 }
@@ -332,15 +332,15 @@ function shownPrinting(card: Card, ownedProducts: Product[] | null): Card {
  *  Earth in the class order of the later ones. With `usable`, only those cards. */
 export function playerCardUsage(
 	cardStats: CardStats,
-	ownedProducts: Product[] | null,
+	trackedProducts: Product[] | null,
 	cls: string | null,
 	usable: ReadonlySet<CardCode> | null = null
 ): CardUsageCell[] {
-	const cards = ownedCanonCards(ownedProducts, cls).filter(
+	const cards = trackedCanonCards(trackedProducts, cls).filter(
 		(card) => !usable || usable.has(card.code)
 	);
 	const cells = cards.map((card) => {
-		const shown = shownPrinting(card, ownedProducts);
+		const shown = shownPrinting(card, trackedProducts);
 		const classes = cardClasses(card);
 		return {
 			cell: {
@@ -468,11 +468,14 @@ export function cardUsageChapters(
 
 /** Every basic weakness there is to draw, one per card, by card number: those of the owned products,
  *  so an unowned one is never a blank to fill, plus any the decks drew anyway. */
-export function basicWeaknessPool(ownedProducts: Product[] | null, drawn: CardCode[] = []): Card[] {
+export function basicWeaknessPool(
+	trackedProducts: Product[] | null,
+	drawn: CardCode[] = []
+): Card[] {
 	const codes = new Set<CardCode>(drawn);
 	for (const c of getAllCards()) {
 		if (c.subtypeCode !== 'basicweakness' || c.quantity > 10) continue;
-		if (isCardOwned(c.product, ownedProducts)) codes.add(canonCardCode(c.code));
+		if (isCardTracked(c.product, trackedProducts)) codes.add(canonCardCode(c.code));
 	}
 	return [...codes]
 		.map((code) => cardByCode(code))
@@ -492,11 +495,11 @@ export interface WeaknessGroup {
 export function weaknessChapters(
 	pool: Card[],
 	draws: ProfilePayload['weaknessDraws'],
-	ownedProducts: Product[] | null
+	trackedProducts: Product[] | null
 ): { chapter: Chapter; groups: WeaknessGroup[] }[] {
 	const drawn = new Map(draws.map((d) => [d.code, d]));
 	const placed = pool.map((card) => {
-		const shown = shownPrinting(card, ownedProducts);
+		const shown = shownPrinting(card, trackedProducts);
 		const d = drawn.get(card.code);
 		const names = (d?.investigators ?? []).map((c) => cardByCode(c)?.name ?? c).join(', ');
 		return {

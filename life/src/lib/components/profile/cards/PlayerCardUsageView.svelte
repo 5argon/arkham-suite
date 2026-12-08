@@ -40,13 +40,13 @@
 
 	let {
 		cardStats,
-		ownedProducts,
+		trackedProducts,
 		cls,
 		usable = null,
 		decksRunning
 	}: {
 		cardStats: Record<CardCode, CardStat>;
-		ownedProducts: Product[] | null;
+		trackedProducts: Product[] | null;
 		/** The page's class, or null for every card. */
 		cls: string | null;
 		/** On an investigator's page, the cards they can build with. */
@@ -67,7 +67,7 @@
 		{ value: 'class' as const, label: m.shared_usage_by_class() }
 	];
 
-	const cells = $derived(playerCardUsage(cardStats, ownedProducts, cls, usable));
+	const cells = $derived(playerCardUsage(cardStats, trackedProducts, cls, usable));
 	// A class page has one class to show, so it always goes by product.
 	const outer = $derived(cls ? 'product' : groupBy);
 	const canSplit = $derived(cells.some((c) => !c.level) && cells.some((c) => c.level > 0));

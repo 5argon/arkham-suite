@@ -27,7 +27,7 @@
 		// Every setting on it is about campaigns, which a player-cards-only build doesn't have.
 		...(playerCardsOnly ? [] : [{ key: 'campaigns' as const, label: m.settings_tab_campaigns() }]),
 		{ key: 'cards', label: m.settings_tab_player_cards() },
-		{ key: 'products', label: m.settings_owned_title() }
+		{ key: 'products', label: m.settings_tracked_products_title() }
 	];
 	let tab = $state<SettingsTab>('profile');
 	const tabIndex = $derived(TABS.findIndex((t) => t.key === tab));

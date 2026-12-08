@@ -1,12 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { chapterOneCampaigns, chapterTwoSmallCampaigns } from '@5argon/arkham-kohaku';
+import {
+	campaignToProductMap,
+	chapterOneCampaigns,
+	chapterTwoSmallCampaigns,
+	Product
+} from '@5argon/arkham-kohaku';
 import type { CampaignRecord } from './campaign-record';
-import { campaignGroupOf } from '../utils/campaign-group';
-import { filterTrackedRecords, groupTracked, tierTracked } from './tracking';
+import { campaignTracked, filterTrackedRecords, tierTracked } from './tracking';
 
-// Real campaign codes from kohaku so the group lookup is exercised end-to-end.
-const ch1 = chapterOneCampaigns[0] as string;
-const ch2 = chapterTwoSmallCampaigns[0] as string;
+// Real campaign codes from kohaku so the product lookup is exercised end-to-end.
+const ch1 = chapterOneCampaigns[0];
+const ch2 = chapterTwoSmallCampaigns[0];
 const ungrouped = 'standalone_not_a_chapter';
 
 const rec = (campaignCode: string, difficulty: string): CampaignRecord =>
@@ -23,42 +27,40 @@ describe('tierTracked', () => {
 	});
 });
 
-describe('groupTracked', () => {
-	it('ungrouped campaigns (standalones) always pass', () => {
-		expect(campaignGroupOf(ungrouped)).toBeNull();
-		expect(groupTracked(ungrouped, [])).toBe(true);
-		expect(groupTracked(ungrouped, ['chapterTwo'])).toBe(true);
+describe('campaignTracked', () => {
+	it('every campaign counts when every product is tracked', () => {
+		expect(campaignTracked(ch1, null)).toBe(true);
 	});
-	it('grouped campaigns pass only when their group is tracked', () => {
-		expect(campaignGroupOf(ch2)).toBe('chapterTwo');
-		expect(groupTracked(ch2, ['chapterTwo'])).toBe(true);
-		expect(groupTracked(ch2, ['chapterOne'])).toBe(false);
+	it('a campaign counts only when its product is tracked', () => {
+		expect(campaignTracked(ch2, [campaignToProductMap[ch2]])).toBe(true);
+		expect(campaignTracked(ch2, [campaignToProductMap[ch1]])).toBe(false);
 	});
-	it('a Return-to box goes with Chapter One', () => {
-		expect(campaignGroupOf('rtdwl')).toBe('chapterOneReturnTo');
-		expect(groupTracked('rtdwl', ['chapterOne'])).toBe(true);
-		expect(groupTracked('rtdwl', ['chapterTwo'])).toBe(false);
+	it('a Return-to box goes with its own product, not its original', () => {
+		expect(campaignTracked('rtdwl', [Product.TheDunwichLegacyCampaignExpansion])).toBe(false);
+		expect(campaignTracked('rtdwl', [Product.ReturnToTheDunwichLegacy])).toBe(true);
+	});
+	it('a campaign no product holds (a standalone) always counts', () => {
+		expect(campaignTracked(ungrouped, [])).toBe(true);
 	});
 });
 
 describe('filterTrackedRecords', () => {
-	it('drops untracked-tier and non-tracked-group records, keeps ungrouped', () => {
+	it('drops untracked-difficulty and untracked-product records, keeps standalones', () => {
 		const records = [
-			rec(ch2, 'standard'), // tracked tier + tracked group → kept
-			rec(ch2, 'expert'), // untracked tier → dropped
-			rec(ch1, 'standard'), // untracked group → dropped
-			rec(ungrouped, 'standard') // ungrouped → kept regardless of group
+			rec(ch2, 'standard'), // tracked difficulty + tracked product → kept
+			rec(ch2, 'expert'), // untracked difficulty → dropped
+			rec(ch1, 'standard'), // untracked product → dropped
+			rec(ungrouped, 'standard') // no product → kept
 		];
-		const kept = filterTrackedRecords(records, ['standard', 'hard'], ['chapterTwo']);
+		const kept = filterTrackedRecords(records, ['standard', 'hard'], [campaignToProductMap[ch2]]);
 		const codes = kept.map((r) => r.campaignCode);
 		expect(kept.filter((r) => r.campaignCode === ch2)).toHaveLength(1);
 		expect(codes).not.toContain(ch1);
 		expect(codes).toContain(ungrouped);
 	});
 
-	it('empty trackedDifficulties + all groups keeps everything', () => {
+	it('every difficulty and every product keeps everything', () => {
 		const records = [rec(ch2, 'expert'), rec(ch1, 'easy')];
-		const kept = filterTrackedRecords(records, [], ['chapterOne', 'chapterTwo']);
-		expect(kept).toHaveLength(2);
+		expect(filterTrackedRecords(records, [], null)).toHaveLength(2);
 	});
 });

@@ -16,7 +16,7 @@
 		isSingleProduct,
 		productGroupLabel
 	} from '$lib/campaign/decks/product-groups';
-	import { isCardOwned } from '$lib/campaign/utils/ownership';
+	import { isCardTracked } from '$lib/campaign/utils/ownership';
 	import { investigatorSlug } from '$lib/campaign/profile/profile-slugs';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import { profileStarts } from '$lib/components/profile/_framework/profile-starts';
@@ -34,13 +34,13 @@
 	import * as m from '$lib/paraglide/messages.js';
 
 	let {
-		ownedProducts,
+		trackedProducts,
 		filter,
 		careers,
 		onpick,
 		chooser = false
 	}: {
-		ownedProducts: Product[] | null;
+		trackedProducts: Product[] | null;
 		/** Those of the page's class or stat, which are always by class; null for every investigator. */
 		filter: InvestigatorFilter | null;
 		careers: InvestigatorCareer[];
@@ -64,9 +64,9 @@
 		{ value: 'class' as const, label: m.shared_usage_by_class() }
 	];
 
-	const ownsParallels = $derived(isCardOwned(Product.ParallelInvestigators, ownedProducts));
+	const ownsParallels = $derived(isCardTracked(Product.ParallelInvestigators, trackedProducts));
 	const entries = $derived(
-		investigatorUsage(ownedProducts, filter, careers, ownsParallels && parallelApart)
+		investigatorUsage(trackedProducts, filter, careers, ownsParallels && parallelApart)
 	);
 	const chapters = $derived(groupBy === 'class' ? usageByClass(entries) : usageByProduct(entries));
 

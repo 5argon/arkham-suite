@@ -1,4 +1,4 @@
-<!-- @component Every owned or played campaign as a square of its art, grouped by chapter, under a summary of the plays: lit once won, marked with the hardest difficulty won, ringed in gold once its best ending was reached. A difficulty picker narrows it all to one tracked difficulty. When the profile hides campaign outcomes, a square lights once played and its endings go by number. -->
+<!-- @component Every tracked campaign as a square of its art, grouped by chapter, under a summary of the plays: lit once won, marked with the hardest difficulty won, ringed in gold once its best ending was reached. A difficulty picker narrows it all to one tracked difficulty. When the profile hides campaign outcomes, a square lights once played and its endings go by number. -->
 <script lang="ts">
 	import { Dropdown, HoverTooltip } from '@5argon/arkham-life-ui';
 	import {

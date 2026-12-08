@@ -13,7 +13,7 @@ A profile you view here is made in this browser from the database you have open.
 
 ![Viewing a profile compiles it in the browser and shows it at once. It compiles again only when the database changed since the last time](./diagrams/viewing-is-compiling.svg)
 
-The settings on [Compile Settings](/guides/compile-settings) apply to every profile, such as the products you own and the difficulties you track.
+The settings on [Compile Settings](/guides/compile-settings) apply to every profile, such as the products and difficulties you track.
 
 <!-- Widget editing is off in every build for now (PUBLIC_WIDGET_EDITING). Bring this back with it.
 

@@ -59,13 +59,6 @@ export type DateDetail = 'day' | 'month' | 'year' | 'none';
 export const DATE_DETAILS: readonly DateDetail[] = ['day', 'month', 'year', 'none'];
 
 export type CampaignGroup = 'chapterOne' | 'chapterOneReturnTo' | 'chapterTwo';
-/** The groups Tracked Campaign Groups picks from. A Return-to box counts with Chapter One; whether
- *  its plays stand apart is the Return-to Campaigns setting's to say. */
-export type TrackedCampaignGroup = Exclude<CampaignGroup, 'chapterOneReturnTo'>;
-export const TRACKABLE_CAMPAIGN_GROUPS: readonly TrackedCampaignGroup[] = [
-	'chapterOne',
-	'chapterTwo'
-];
 
 /** What a widget or page is read from, for the settings that hide either: `campaigns` (campaign
  *  records), `standalones` (Standalone Mode plays, hidden with the campaigns or on their own),
@@ -165,11 +158,11 @@ export interface ProfileCheckboxes {
 
 export interface ProfileSettings {
 	version: 1;
-	/** `null` = owns everything that is out. */
-	ownedProducts: Product[] | null;
+	/** The products unticked in Tracked Products; every other product counts once it is out, so a new
+	 *  release starts tracked. Read it through `trackedProductList`. */
+	untrackedProducts: Product[];
 	/** Difficulties whose plays count; `[]` = every difficulty. */
 	trackedDifficulties: Difficulty[];
-	trackedCampaignGroups: TrackedCampaignGroup[];
 	/** Standalone Mode plays count, with a Standalones page and standalone widgets. Off leaves them
 	 *  out of every campaign stat; side stories played inside a campaign still count with it. */
 	trackStandalones: boolean;
@@ -445,9 +438,8 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 
 export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	version: 1,
-	ownedProducts: null,
+	untrackedProducts: [],
 	trackedDifficulties: ['standard', 'hard'],
-	trackedCampaignGroups: [...TRACKABLE_CAMPAIGN_GROUPS],
 	trackStandalones: true,
 	trackCampaignStandalones: false,
 	hideUntrackedDifficultyAchievements: true,
@@ -500,8 +492,8 @@ function pickValid<T extends string | number>(
 	return Array.isArray(raw) ? raw.filter((x): x is T => allowed.includes(x)) : [...fallback];
 }
 
-function normalizeOwned(raw: unknown): Product[] | null {
-	if (!Array.isArray(raw)) return null;
+function normalizeProducts(raw: unknown): Product[] {
+	if (!Array.isArray(raw)) return [];
 	return raw.filter((x): x is Product => typeof x === 'string' && PRODUCT_VALUES.has(x));
 }
 
@@ -586,15 +578,12 @@ export function resolveProfileSettings(
 	const p = parsed as Partial<ProfileSettings>;
 
 	const globals: Globals = {
-		ownedProducts: normalizeOwned(p.ownedProducts),
+		untrackedProducts: normalizeProducts(p.untrackedProducts),
 		trackedDifficulties: pickValid(
 			p.trackedDifficulties,
 			ALL_DIFFICULTIES,
 			DEFAULT_PROFILE_SETTINGS.trackedDifficulties
 		),
-		trackedCampaignGroups: pickValid(p.trackedCampaignGroups, TRACKABLE_CAMPAIGN_GROUPS, [
-			...TRACKABLE_CAMPAIGN_GROUPS
-		]),
 		trackStandalones: p.trackStandalones !== false,
 		trackCampaignStandalones: p.trackCampaignStandalones === true,
 		hideUntrackedDifficultyAchievements: p.hideUntrackedDifficultyAchievements !== false,

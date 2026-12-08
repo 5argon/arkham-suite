@@ -4,6 +4,7 @@
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import { investigatorsNav } from '$lib/components/profile/_framework/profile-nav';
 	import { ProfilePane } from '$lib/components/profile/_primitives';
+	import { trackedProductList } from '$lib/campaign/utils/ownership';
 	import type { ProfilePayload } from '$lib/profile/profile-types';
 	import InvestigatorUsageView from './InvestigatorUsageView.svelte';
 
@@ -34,7 +35,7 @@
 	{#snippet chooser(close)}
 		{#if ctx.payload}
 			<InvestigatorUsageView
-				ownedProducts={ctx.payload.settings.ownedProducts}
+				trackedProducts={trackedProductList(ctx.payload.settings.untrackedProducts)}
 				filter={null}
 				careers={ctx.payload.investigatorCareers}
 				onpick={close}

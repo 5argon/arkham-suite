@@ -16,7 +16,7 @@ import {
 	type CountSource
 } from '$lib/campaign/decks/deck-views';
 import { shows } from '$lib/campaign/profile/profile-settings';
-import { isCardOwned } from '$lib/campaign/utils/ownership';
+import { isCardTracked, trackedProductList } from '$lib/campaign/utils/ownership';
 import type { CardCount, DeckHistoryEntry } from '$lib/profile/profile-types';
 import { cardByCode } from '$lib/card-data';
 import { decksWith } from '$lib/campaign/decks/card-views';
@@ -41,13 +41,14 @@ export const deckSource = (c: RenderContext): CountSource => ({
 	campaigns: campaignsShown(c)
 });
 
-/** The page's investigator's parallel printing, when owned: a profile without the product shows nothing
- *  about parallels, even where a deck used one. */
+/** The page's investigator's parallel printing, when tracked: a profile without the product shows
+ *  nothing about parallels, even where a deck used one. */
 export function ownedParallel(
 	c: Pick<RenderContext, 'payload' | 'investigator'>
 ): Card | undefined {
 	const parallel = c.investigator ? parallelPrinting(c.investigator) : undefined;
-	return parallel && isCardOwned(parallel.product, c.payload.settings.ownedProducts)
+	return parallel &&
+		isCardTracked(parallel.product, trackedProductList(c.payload.settings.untrackedProducts))
 		? parallel
 		: undefined;
 }

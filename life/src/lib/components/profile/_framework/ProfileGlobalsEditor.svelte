@@ -1,4 +1,4 @@
-<!-- @component The account-wide profile settings on /settings, one tab at a time: what the profile shows, campaigns, player cards and owned products. Each change goes to `onChange` as the full settings JSON. -->
+<!-- @component The account-wide profile settings on /settings, one tab at a time: what the profile shows, campaigns, player cards and tracked products. Each change goes to `onChange` as the full settings JSON. -->
 <script lang="ts" module>
 	export type SettingsTab = 'profile' | 'campaigns' | 'cards' | 'products';
 </script>
@@ -17,14 +17,12 @@
 	import { ProductIcon } from '@5argon/arkham-icon';
 	import { awardStars } from '$lib/campaign/decks/card-views';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
-	import { isReleased } from '$lib/campaign/utils/ownership';
 	import { u as stringUtils } from '@5argon/arkham-string';
 	import {
 		productChapterOneCampaignExpansions,
 		productChapterOneInvestigatorExpansions,
 		productChapterTwoCampaignExpansions,
 		productChapterTwoInvestigatorExpansions,
-		productCoreSetsChapterOne,
 		productCoreSetsChapterTwo,
 		productDeckbuildingExpansions,
 		productInvestigatorDeck,
@@ -39,9 +37,7 @@
 	import {
 		ALL_DIFFICULTIES,
 		DATE_DETAILS,
-		TRACKABLE_CAMPAIGN_GROUPS,
 		COVERAGE_AWARDS,
-		type TrackedCampaignGroup,
 		type CoverageAward,
 		type CoverageIndicators,
 		type DateDetail,
@@ -75,7 +71,8 @@
 		{
 			title: m.framework_product_chapter_one(),
 			groups: [
-				{ label: m.framework_product_group_core(), products: productCoreSetsChapterOne },
+				// The old Core Set has no box of its own: it goes with the Revised one.
+				{ label: m.framework_product_group_core_one(), products: [Product.RevisedCoreSet] },
 				{
 					label: m.framework_product_group_campaign(),
 					products: productChapterOneCampaignExpansions
@@ -117,16 +114,8 @@
 	const PRODUCT_GROUPS: ProductGroup[] = PRODUCT_CHAPTERS.flatMap((c) => c.groups);
 	const ALL_PRODUCTS: Product[] = PRODUCT_GROUPS.flatMap((g) => g.products);
 
-	const CAMPAIGN_GROUP_LABELS: Record<TrackedCampaignGroup, string> = {
-		chapterOne: m.framework_campaign_group_chapter_one(),
-		chapterTwo: m.framework_campaign_group_chapter_two()
-	};
-
 	let trackedDifficulties = $state<Set<Difficulty>>(
 		untrack(() => new Set(initialSettings.trackedDifficulties))
-	);
-	let trackedCampaignGroups = $state<Set<TrackedCampaignGroup>>(
-		untrack(() => new Set(initialSettings.trackedCampaignGroups))
 	);
 	let trackStandalones = $state(untrack(() => initialSettings.trackStandalones));
 	let trackCampaignStandalones = $state(untrack(() => initialSettings.trackCampaignStandalones));
@@ -135,10 +124,11 @@
 	let killedAndInsanePhotos = $state(untrack(() => initialSettings.killedAndInsanePhotos));
 	let showScenarioOutcomes = $state(untrack(() => initialSettings.showScenarioOutcomes));
 	let showCampaignOutcomes = $state(untrack(() => initialSettings.showCampaignOutcomes));
-	let owned = $state<Set<Product>>(
+	/** A product not out yet shows ticked: it is tracked from its release unless unticked. */
+	let tracked = $state<Set<Product>>(
 		untrack(
 			() =>
-				new Set<Product>(initialSettings.ownedProducts ?? ALL_PRODUCTS.filter((p) => isReleased(p)))
+				new Set<Product>(ALL_PRODUCTS.filter((p) => !initialSettings.untrackedProducts.includes(p)))
 		)
 	);
 	let logOnly = $state(untrack(() => initialSettings.logOnly));
@@ -190,18 +180,9 @@
 	const TIER_SHOTS = Array.from({ length: 15 }, (_, i) =>
 		tiersShot(ALL_DIFFICULTIES.filter((_, t) => (i + 1) & (1 << t)))
 	);
-	/** The screenshots were taken with Return-to as a group of its own, following Chapter One here. */
-	const groupsShot = (groups: ReadonlySet<TrackedCampaignGroup>, combine: boolean) =>
-		shot(
-			`groups-${(groups.has('chapterOne') ? 3 : 0) | (groups.has('chapterTwo') ? 4 : 0)}-${combine ? 'combined' : 'apart'}`
-		);
-	const ALL_GROUPS = new Set(TRACKABLE_CAMPAIGN_GROUPS);
-	/** Tracked Campaign Groups shows Return-to combined; Return-to Campaigns shows every group, so
-	 *  neither preview follows the other section. */
-	const GROUP_SHOTS = [[], ['chapterOne'], ['chapterTwo'], ['chapterOne', 'chapterTwo']].map((g) =>
-		groupsShot(new Set(g as TrackedCampaignGroup[]), true)
-	);
-	const RETURN_TO_SHOTS = BOTH.map((combine) => groupsShot(ALL_GROUPS, combine));
+	/** Campaign Overview with Return-to plays apart, then combined. */
+	const returnToShot = (combine: boolean) => shot(`return-to-${combine ? 'combined' : 'apart'}`);
+	const RETURN_TO_SHOTS = BOTH.map(returnToShot);
 	/** The Standalones link on the profile's home page, and the reward a standalone earns. */
 	const STANDALONE_SHOTS = BOTH.map((on) => shot(`standalones-${onOff(on)}`));
 	const STANDALONE_REWARD_SHOTS = BOTH.map((on) => shot(`standalones-rewards-${onOff(on)}`));
@@ -251,13 +232,6 @@
 		trackedDifficulties = next;
 		changed();
 	}
-	function toggleCampaignGroup(g: TrackedCampaignGroup) {
-		const next = new Set(trackedCampaignGroups);
-		if (next.has(g)) next.delete(g);
-		else next.add(g);
-		trackedCampaignGroups = next;
-		changed();
-	}
 	function toggleAward(a: CoverageAward) {
 		const next = new Set(coverageAwards);
 		if (next.has(a)) next.delete(a);
@@ -265,20 +239,20 @@
 		coverageAwards = next;
 		changed();
 	}
-	function toggleOwned(p: Product) {
-		const next = new Set(owned);
+	function toggleTracked(p: Product) {
+		const next = new Set(tracked);
 		if (next.has(p)) next.delete(p);
 		else next.add(p);
-		owned = next;
+		tracked = next;
 		changed();
 	}
 	function setGroup(products: Product[], on: boolean) {
-		const next = new Set(owned);
+		const next = new Set(tracked);
 		for (const p of products) {
 			if (on) next.add(p);
 			else next.delete(p);
 		}
-		owned = next;
+		tracked = next;
 		changed();
 	}
 	function productLabel(p: Product): string {
@@ -293,13 +267,10 @@
 	}
 
 	function payload(): string {
-		// Owning everything doesn't take in what isn't out yet.
-		const ownAll = ALL_PRODUCTS.every((p) => owned.has(p) === isReleased(p));
 		const next: ProfileSettings = {
 			...initialSettings,
-			ownedProducts: ownAll ? null : [...owned],
+			untrackedProducts: ALL_PRODUCTS.filter((p) => !tracked.has(p)),
 			trackedDifficulties: ALL_DIFFICULTIES.filter((t) => trackedDifficulties.has(t)),
-			trackedCampaignGroups: TRACKABLE_CAMPAIGN_GROUPS.filter((g) => trackedCampaignGroups.has(g)),
 			trackStandalones,
 			trackCampaignStandalones,
 			hideUntrackedDifficultyAchievements: hideExpert,
@@ -488,30 +459,10 @@
 		</section>
 
 		<section>
-			<SectionSeparator title={m.settings_campaign_groups_title()} />
-			<p class="text-primary-500 mb-2 text-sm">
-				{m.settings_campaign_groups_description()}
-			</p>
-			<SettingPreviews>
-				<SettingPreview src={groupsShot(trackedCampaignGroups, true)} variants={GROUP_SHOTS} />
-			</SettingPreviews>
-			<div class="flex flex-col items-start gap-2">
-				{#each TRACKABLE_CAMPAIGN_GROUPS as g (g)}
-					<Checkbox
-						small
-						label={CAMPAIGN_GROUP_LABELS[g]}
-						checked={trackedCampaignGroups.has(g)}
-						onChange={() => toggleCampaignGroup(g)}
-					/>
-				{/each}
-			</div>
-		</section>
-
-		<section>
 			<SectionSeparator title={m.settings_return_to_title()} />
 			<p class="text-primary-500 mb-2 text-sm">{m.settings_return_to_description()}</p>
 			<SettingPreviews>
-				<SettingPreview src={groupsShot(ALL_GROUPS, combineReturnTo)} variants={RETURN_TO_SHOTS} />
+				<SettingPreview src={returnToShot(combineReturnTo)} variants={RETURN_TO_SHOTS} />
 			</SettingPreviews>
 			<Checkbox
 				small
@@ -663,7 +614,7 @@
 			<p class="text-primary-500 mb-2 text-sm">{m.settings_checkboxes_description()}</p>
 			<SettingPreviews>
 				<SettingPreview src={shot(`split-${onOff(splitLevels)}`)} variants={SPLIT_SHOTS} />
-				{#if owned.has(Product.ParallelInvestigators)}
+				{#if tracked.has(Product.ParallelInvestigators)}
 					<SettingPreview
 						src={shot(`parallel-${onOff(parallelApart)}`)}
 						variants={PARALLEL_SHOTS}
@@ -677,7 +628,7 @@
 					bind:checked={splitLevels}
 					onChange={changed}
 				/>
-				{#if owned.has(Product.ParallelInvestigators)}
+				{#if tracked.has(Product.ParallelInvestigators)}
 					<Checkbox
 						small
 						label={m.investigators_usage_parallel_apart()}
@@ -750,14 +701,14 @@
 			</div>
 		</section>
 	{:else}
-		<p class="text-primary-500 text-sm">{m.settings_owned_description()}</p>
+		<p class="text-primary-500 text-sm">{m.settings_tracked_products_description()}</p>
 		{#each PRODUCT_CHAPTERS as chapter (chapter.title)}
 			{@const chapterProducts = chapter.groups.flatMap((g) => g.products)}
-			{@const chapterOwned = chapterProducts.filter((p) => owned.has(p)).length}
-			{@const chapterAllOn = chapterOwned === chapterProducts.length}
+			{@const chapterTracked = chapterProducts.filter((p) => tracked.has(p)).length}
+			{@const chapterAllOn = chapterTracked === chapterProducts.length}
 			<div class="flex flex-wrap items-baseline gap-x-2">
 				<InnerHeading title={chapter.title} />
-				<span class="text-primary-500 text-sm">{chapterOwned} / {chapterProducts.length}</span>
+				<span class="text-primary-500 text-sm">{chapterTracked} / {chapterProducts.length}</span>
 				<TextButton
 					size="xs"
 					label={chapterAllOn ? m.framework_clear_all() : m.framework_select_all()}
@@ -765,11 +716,12 @@
 				/>
 			</div>
 			{#each chapter.groups as group (group.label)}
-				{@const ownedCount = group.products.filter((p) => owned.has(p)).length}
-				{@const allOn = ownedCount === group.products.length}
+				{@const trackedCount = group.products.filter((p) => tracked.has(p)).length}
+				{@const allOn = trackedCount === group.products.length}
 				<section>
 					<SectionSeparator title={group.label}>
-						<span class="text-primary-500 ml-1 text-sm">{ownedCount} / {group.products.length}</span
+						<span class="text-primary-500 ml-1 text-sm"
+							>{trackedCount} / {group.products.length}</span
 						>
 						<span class="ml-2 align-middle">
 							<TextButton
@@ -787,8 +739,8 @@
 								text={productLabel(p)}
 								graphic={`/image/product/${p}.webp`}
 								accentColor={productAccent(p)}
-								active={owned.has(p)}
-								onClick={() => toggleOwned(p)}
+								active={tracked.has(p)}
+								onClick={() => toggleTracked(p)}
 							>
 								<ProductIcon product={p} />
 							</GraphicButton>

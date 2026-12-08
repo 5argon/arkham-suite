@@ -364,8 +364,8 @@ export interface ProfileSummary {
 	campaignPlays: number;
 	campaignWins: number;
 	campaignsPlayed: number;
-	/** The clear grid's denominator. */
-	campaignsOwned: number;
+	/** The clear grid's denominator: every campaign of a tracked product. */
+	campaignsTracked: number;
 	campaignsCleared: number;
 	/** A campaign cleared on two tiers counts in both. */
 	campaignsClearedByDifficulty: Record<string, number>;

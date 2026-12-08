@@ -27,7 +27,7 @@ function payload(): ProfilePayload {
 			campaignPlays: 2,
 			campaignWins: 0,
 			campaignsPlayed: 1,
-			campaignsOwned: 1,
+			campaignsTracked: 1,
 			campaignsCleared: 0,
 			campaignsClearedByDifficulty: {},
 			achievementsEarned: 0,
@@ -246,7 +246,6 @@ function payload(): ProfilePayload {
 		settings: {
 			...DEFAULT_PROFILE_SETTINGS,
 			trackedDifficulties: [],
-			trackedCampaignGroups: [],
 			coverageAwards: [],
 			pageLayouts: {} as never
 		}

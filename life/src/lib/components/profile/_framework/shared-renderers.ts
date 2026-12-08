@@ -39,7 +39,7 @@ import {
 	givesDiscount,
 	hasTrait,
 	covenantCards,
-	ownedSpotlights,
+	trackedSpotlights,
 	maskCards,
 	eoteLevelOneSkills,
 	multiClassTalents,
@@ -61,7 +61,7 @@ import { anyForm, upgradesWhere } from '$lib/campaign/utils/card-forms';
 import { accessOf, allOf, anyOf, oneOf, type CardFilter } from '$lib/campaign/utils/card-query';
 import { isForbidden } from '$lib/campaign/utils/taboo';
 import { ILLUSTRATORS, type Illustrator } from '$lib/campaign/utils/illustrators';
-import { isCardOwned } from '$lib/campaign/utils/ownership';
+import { isCardTracked } from '$lib/campaign/utils/ownership';
 import type { ClearGridRow } from '$lib/campaign/outcomes/clear-status';
 import { playedFamiliesFrom } from '$lib/campaign/profile/profile-slugs';
 import { campaignGroupOf } from '$lib/campaign/utils/campaign-group';
@@ -81,7 +81,7 @@ import {
 	upgradesOfCode,
 	type UpgradesOf
 } from './deck-source';
-import { trackedProducts } from './tracked-chapter';
+import { pageProducts } from './tracked-chapter';
 import { widget, type RenderContext, type WidgetRenderer } from './widget-renderer';
 import AllAchievements from '../campaigns/AllAchievements.svelte';
 import TraumaTallyView from '../campaigns/TraumaTallyView.svelte';
@@ -133,7 +133,7 @@ import {
 	cardInsights,
 	countStats,
 	decksWith,
-	ownedCanonCards,
+	trackedCanonCards,
 	topBySlot,
 	productItems,
 	rankedCards,
@@ -161,7 +161,7 @@ import {
 import {
 	ofClass,
 	ofStat,
-	ownedInvestigatorRoster,
+	trackedInvestigatorRoster,
 	type InvestigatorFilter
 } from '$lib/campaign/decks/investigator-views';
 import CardSlotsView from '../cards/CardSlotsView.svelte';
@@ -220,14 +220,11 @@ function clearGrid(
 			}),
 			(c) => {
 				const tiers: Difficulty[] = trackedTierList(c.payload.settings.trackedDifficulties);
-				const owned = c
-					.slice(rows(c.payload))
-					.filter(inChapterRow)
-					.filter((r) => r.owned);
-				const cleared = owned.filter((r) =>
+				const shown = c.slice(rows(c.payload)).filter(inChapterRow);
+				const cleared = shown.filter((r) =>
 					tiers.some((t) => r.byDifficulty[t] === 'cleared')
 				).length;
-				return title({ cleared, total: owned.length });
+				return title({ cleared, total: shown.length });
 			}
 		),
 		skip: (c) => !campaignOutcomesShown(c)
@@ -238,7 +235,7 @@ function clearGrid(
 const lists = (c: RenderContext): number => c.payload.deckCareer.totals.withList;
 
 export const utilization = (c: RenderContext, predicate: (card: Card) => boolean) => ({
-	...utilizationItems(predicate, cardStatsOf(c), trackedProducts(c), c.classFilter),
+	...utilizationItems(predicate, cardStatsOf(c), pageProducts(c), c.classFilter),
 	decksRunning: decksRunning(c, upgradesWhere(predicate))
 });
 
@@ -338,7 +335,7 @@ const classEligibility = (cls: string, ids: EligibilityCardId[]): WidgetRenderer
 /** A few cards as scans, each with the decks that ran it. */
 const cardScans = (spotlights: () => SpotlightCard[], cols = 5) =>
 	widget(CardSpotlightView, (c) => ({
-		spotlights: ownedSpotlights(spotlights(), c.payload.cardStats, trackedProducts(c)),
+		spotlights: trackedSpotlights(spotlights(), c.payload.cardStats, pageProducts(c)),
 		cols: Math.min(cols, spotlights().length),
 		cardStats: c.payload.cardStats,
 		decksRunning: decksRunning(c)
@@ -347,7 +344,7 @@ const cardScans = (spotlights: () => SpotlightCard[], cols = 5) =>
 /** What an illustrator painted: investigators and player cards, lit by use. */
 const illustratorUsage = (illustrator: Illustrator) =>
 	widget(CardUtilizationView, (c) => {
-		const { cards, investigators } = illustratorItems(illustrator, c.payload, trackedProducts(c));
+		const { cards, investigators } = illustratorItems(illustrator, c.payload, pageProducts(c));
 		const cardDecks = decksRunning(c);
 		const investigatorDecks = decksPlaying(c);
 		return {
@@ -417,12 +414,12 @@ const traumaDecks = (c: RenderContext) => {
 
 /** The investigator roster of the widget's page: owned or played, of the page's class or stat. */
 const rosterOf = (c: RenderContext) =>
-	ownedInvestigatorRoster(trackedProducts(c), investigatorFilter(c), c.payload.investigatorCareers);
+	trackedInvestigatorRoster(pageProducts(c), investigatorFilter(c), c.payload.investigatorCareers);
 
 /** The basic weaknesses there are to draw: owned or drawn. */
 const weaknessPool = (c: RenderContext) =>
 	basicWeaknessPool(
-		trackedProducts(c),
+		pageProducts(c),
 		c.payload.weaknessDraws.map((w) => w.code)
 	);
 
@@ -503,7 +500,7 @@ const specialistSet = (c: RenderContext, front: CardFront) => {
 		...utilizationItems(
 			(card) => codes.has(card.code),
 			apart ? countStats(ranOnFront(c, front)) : cardStatsOf(c),
-			trackedProducts(c),
+			pageProducts(c),
 			null
 		),
 		decksRunning: apart ? decksOnFront(c, front) : decksRunning(c)
@@ -544,7 +541,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		}),
 		(c) => {
 			if (!campaignOutcomesShown(c)) return m.widget_campaign_overview();
-			const shown = c.slice(c.payload.clearGrid).filter((r) => r.owned || r.plays > 0);
+			const shown = c.slice(c.payload.clearGrid);
 			const won = new Set(
 				c
 					.slice(c.payload.winLossRecord)
@@ -615,7 +612,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	})),
 	rewardsUnlocked: widget(RewardCards, (c) => ({
 		rewards: c.payload.rewards.filter(
-			(r) => r.earned.total > 0 || isCardOwned(cardByCode(r.code)?.product, trackedProducts(c))
+			(r) => r.earned.total > 0 || isCardTracked(cardByCode(r.code)?.product, pageProducts(c))
 		)
 	})),
 	standaloneSources: widget(StandaloneSources, (c) => ({ stat: c.ctx.standalone })),
@@ -650,7 +647,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	standaloneDeckXp: widget(StandaloneDeckXp, (c) => ({ stat: c.ctx.standalone })),
 
 	cardInsights: widget(CardInsightsView, (c) => ({
-		insights: cardInsights(c.payload.cardStats, trackedProducts(c), c.classFilter),
+		insights: cardInsights(c.payload.cardStats, pageProducts(c), c.classFilter),
 		classFilter: c.classFilter
 	})),
 	cardHistory: coreSetHistory(Product.RevisedCoreSet),
@@ -678,7 +675,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	multiClassCards: cardUtilization(isMultiClass),
 	circleUndoneMultiClass: seriesUtilization(isCircleUndoneMultiClass),
 	multiClassAccess: widget(MultiClassAccessView, (c) => ({
-		cards: ownedCanonCards(trackedProducts(c), null).filter(isMultiClass),
+		cards: trackedCanonCards(pageProducts(c), null).filter(isMultiClass),
 		access: c.payload.multiClassAccess,
 		source: deckSource(c)
 	})),
@@ -870,7 +867,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	specialistCards: widget(SpecialistCardsView, (c) => ({
 		specialistUsage: c.payload.specialistUsage,
 		roster: rosterOf(c).map((r) => r.card),
-		ownedProducts: trackedProducts(c),
+		trackedProducts: pageProducts(c),
 		source: deckSource(c)
 	})),
 	charismaRelic: widget(CharismaRelicView, (c) => ({
@@ -983,7 +980,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	basicWeaknesses: widget(
 		BasicWeaknessesView,
 		(c) => ({
-			chapters: weaknessChapters(weaknessPool(c), c.payload.weaknessDraws, trackedProducts(c)),
+			chapters: weaknessChapters(weaknessPool(c), c.payload.weaknessDraws, pageProducts(c)),
 			decksDrawing: decksDrawing(c)
 		}),
 		(c) =>
@@ -994,7 +991,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	),
 	playerCardUsage: {
 		...widget(PlayerCardUsageView, (c) => ({
-			ownedProducts: trackedProducts(c),
+			trackedProducts: pageProducts(c),
 			cls: scopeOf(c).cls,
 			...(c.investigator
 				? cardsOfBack(c, 'regular', usableCards(c.investigator))
@@ -1014,7 +1011,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		byClass: !c.classFilter
 	})),
 	investigatorUsage: widget(InvestigatorUsageView, (c) => ({
-		ownedProducts: trackedProducts(c),
+		trackedProducts: pageProducts(c),
 		filter: investigatorFilter(c),
 		careers: c.payload.investigatorCareers
 	})),

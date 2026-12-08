@@ -42,7 +42,7 @@ A **single campaign** can be handed to another player with "Export this campaign
 A **Profile** is the rendered, computed view of a _subject_ — the whole account, one player, or one play group — at `/p/private/[uid]`. It is built from the Database, never edited directly.
 
 - **Pane** — a page within a profile. The hierarchy is `home → { campaigns → campaign detail, cards → card-class detail, investigators → investigator-class detail }` (`PaneId`).
-- **Widget** — one customizable unit placed on a pane (e.g. Campaign Clear Grid, Calendar, Achievements, Player Cards Usage, Most Used Investigators, **Win/Loss Record**). The full catalogue is in `src/lib/campaign/profile/profile-widgets.ts`; each user's per-pane layout is the `ProfileSettings` document in `src/lib/campaign/profile/profile-settings.ts`. Widgets are reordered/hidden per pane; the global `ownedProducts` + `trackedDifficulties` scope decides what counts (unearned slots are "blanks"), and a widget may override that scope.
+- **Widget** — one customizable unit placed on a pane (e.g. Campaign Clear Grid, Calendar, Achievements, Player Cards Usage, Most Used Investigators, **Win/Loss Record**). The full catalogue is in `src/lib/campaign/profile/profile-widgets.ts`; each user's per-pane layout is the `ProfileSettings` document in `src/lib/campaign/profile/profile-settings.ts`. Widgets are reordered/hidden per pane; the global `trackedProducts` + `trackedDifficulties` scope decides what counts (unearned slots are "blanks"), and a widget may override that scope.
 - **Win/Loss Record** — the widget showing a lifetime win / loss / special / in-progress tally per campaign family.
 
 ### Compiled Profile
@@ -68,7 +68,7 @@ A per-subject precompute **cache** (`src/lib/database/profile-cache.ts`) keeps p
 | `/p/external/[uid]`                                            | An opened `.ahlifepro`, kept in this browser until unloaded                                  |
 | `/p/gd/[id]`, `/p/dr/[id].[rlkey]`                             | A hosted profile, downloaded on every visit                                                  |
 | `/database`                                                    | Save, load, or delete the Database                                                           |
-| `/settings`                                                    | Account-wide profile settings (owned products, tracked tiers, defaults)                      |
+| `/settings`                                                    | Account-wide profile settings (tracked products, tracked tiers, defaults)                    |
 | `/guides`                                                      | How arkham.life works                                                                        |
 | `/guides/[...path]`                                            | A guide page, one per folder in `src/lib/docs/guide/` (title and order in its frontmatter)   |
 | `/about`                                                       | What arkham.life is                                                                          |

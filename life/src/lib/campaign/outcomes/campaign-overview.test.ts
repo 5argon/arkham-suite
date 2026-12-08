@@ -4,13 +4,12 @@ import { campaignOverview, overviewSummary } from './campaign-overview';
 import type { ProfileCampaign } from '$lib/profile/profile-types';
 import type { CampaignEndings, ClearGridRow, WinLossRecord } from './clear-status';
 
-const row = (family: string, owned: boolean, plays: number): ClearGridRow => ({
+const row = (family: string, plays: number): ClearGridRow => ({
 	family,
 	name: family.toUpperCase(),
 	byDifficulty: {},
 	plays,
-	product: family as Product,
-	owned
+	product: family as Product
 });
 
 type Tier = { plays: number; wins: number; best?: number };
@@ -54,7 +53,7 @@ const endings: CampaignEndings[] = [
 	}
 ];
 
-const rows = [row('dwl', true, 3), row('ptc', false, 1), row('tfa', true, 0), row('tcu', false, 0)];
+const rows = [row('dwl', 3), row('ptc', 1), row('tfa', 0)];
 const winLoss = [
 	record(
 		'dwl',
@@ -66,7 +65,7 @@ const winLoss = [
 const tiers = ['standard', 'hard'] as const;
 
 describe('campaignOverview', () => {
-	it('shows owned or played campaigns only, each with its chapter', () => {
+	it('shows every tracked campaign, each with its chapter', () => {
 		const tiles = campaignOverview(rows, winLoss, endings, [...tiers]);
 		expect(tiles.map((t) => t.family)).toEqual(['dwl', 'ptc', 'tfa']);
 		expect(tiles[0].group).toBe('chapterOne');

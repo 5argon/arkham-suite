@@ -61,48 +61,46 @@ export function campaignOverview(
 	const endingsOf = new Map(endings.map((e) => [e.family, e.endings]));
 	const sum = (by: Partial<Record<Difficulty, number>>) =>
 		Object.values(by).reduce((a, b) => a + (b ?? 0), 0);
-	return rows
-		.filter((r) => r.owned || r.plays > 0)
-		.map((row): OverviewTile => {
-			const record = records.get(row.family);
-			const playsByDifficulty: OverviewTile['playsByDifficulty'] = {};
-			const winsByDifficulty: OverviewTile['winsByDifficulty'] = {};
-			let best = 0;
-			let rtPlays = 0;
-			let rtWins = 0;
-			for (const t of inView) {
-				const r = record?.byDifficulty[t];
-				if (r?.plays) playsByDifficulty[t] = r.plays;
-				if (r?.wins) winsByDifficulty[t] = r.wins;
-				best += r?.best ?? 0;
-				rtPlays += record?.returnTo?.byDifficulty[t]?.plays ?? 0;
-				rtWins += record?.returnTo?.byDifficulty[t]?.wins ?? 0;
-			}
-			const wins = sum(winsByDifficulty);
-			const all = (endingsOf.get(row.family) ?? [])
-				.map((e) => ({
-					key: e.key,
-					text: e.text,
-					kind: e.kind,
-					count: inView.reduce((n, t) => n + (e.tally.byDifficulty[t] ?? 0), 0),
-					...(e.nonLog ? { nonLog: true } : {})
-				}))
-				.sort((a, b) => ENDING_KIND_ORDER.indexOf(a.kind) - ENDING_KIND_ORDER.indexOf(b.kind));
-			return {
-				family: row.family,
-				name: row.name,
-				group: campaignGroupOf(slugForFamily(row.family)),
-				plays: sum(playsByDifficulty),
-				playsByDifficulty,
-				wins,
-				winsByDifficulty,
-				returnTo: record?.returnTo ? { plays: rtPlays, wins: rtWins } : null,
-				lit: wins > 0,
-				topTier: [...inView].reverse().find((t) => winsByDifficulty[t]) ?? null,
-				bestReached: best > 0,
-				endings: all
-			};
-		});
+	return rows.map((row): OverviewTile => {
+		const record = records.get(row.family);
+		const playsByDifficulty: OverviewTile['playsByDifficulty'] = {};
+		const winsByDifficulty: OverviewTile['winsByDifficulty'] = {};
+		let best = 0;
+		let rtPlays = 0;
+		let rtWins = 0;
+		for (const t of inView) {
+			const r = record?.byDifficulty[t];
+			if (r?.plays) playsByDifficulty[t] = r.plays;
+			if (r?.wins) winsByDifficulty[t] = r.wins;
+			best += r?.best ?? 0;
+			rtPlays += record?.returnTo?.byDifficulty[t]?.plays ?? 0;
+			rtWins += record?.returnTo?.byDifficulty[t]?.wins ?? 0;
+		}
+		const wins = sum(winsByDifficulty);
+		const all = (endingsOf.get(row.family) ?? [])
+			.map((e) => ({
+				key: e.key,
+				text: e.text,
+				kind: e.kind,
+				count: inView.reduce((n, t) => n + (e.tally.byDifficulty[t] ?? 0), 0),
+				...(e.nonLog ? { nonLog: true } : {})
+			}))
+			.sort((a, b) => ENDING_KIND_ORDER.indexOf(a.kind) - ENDING_KIND_ORDER.indexOf(b.kind));
+		return {
+			family: row.family,
+			name: row.name,
+			group: campaignGroupOf(slugForFamily(row.family)),
+			plays: sum(playsByDifficulty),
+			playsByDifficulty,
+			wins,
+			winsByDifficulty,
+			returnTo: record?.returnTo ? { plays: rtPlays, wins: rtWins } : null,
+			lit: wins > 0,
+			topTier: [...inView].reverse().find((t) => winsByDifficulty[t]) ?? null,
+			bestReached: best > 0,
+			endings: all
+		};
+	});
 }
 
 export interface OverviewSummary {

@@ -38,7 +38,8 @@ import {
 	buildWinLossRecord,
 	buildEndings
 } from '$lib/campaign/outcomes/clear-status';
-import { filterTrackedRecords, groupTracked, tierTracked } from '$lib/campaign/records/tracking';
+import { campaignTracked, filterTrackedRecords, tierTracked } from '$lib/campaign/records/tracking';
+import { trackedProductList } from '$lib/campaign/utils/ownership';
 import { buildScenarioStats } from '$lib/campaign/stats/scenario-stats';
 import { buildStandaloneUsage } from '$lib/campaign/outcomes/standalone-usage';
 import {
@@ -87,7 +88,6 @@ import { cleanGlyphText } from '$lib/campaign/utils/entry-text';
 import {
 	layoutsShown,
 	resolveProfileSettings,
-	type TrackedCampaignGroup,
 	type Difficulty,
 	type ProfileSettings
 } from '$lib/campaign/profile/profile-settings';
@@ -137,9 +137,9 @@ export function subjectCodes(doc: DatabaseDocument, key: string): Set<string> | 
 /** Who a payload is about plus the settings that decide which plays count. */
 interface ProfileScope {
 	playerCodes: Set<string> | null;
-	ownedProducts: Product[] | null;
+	/** `null` tracks every product. */
+	trackedProducts: Product[] | null;
 	trackedDifficulties: Difficulty[];
-	trackedGroups: TrackedCampaignGroup[];
 	/** Standalone Mode plays count, and side stories show as standalones too. */
 	trackStandalones: boolean;
 	/** A campaign's scenarios played in Standalone Mode count among them. */
@@ -157,9 +157,8 @@ function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
 	const combine = settings.combineReturnTo === true;
 	return {
 		playerCodes: subjectCodes(doc, key),
-		ownedProducts: settings.ownedProducts,
+		trackedProducts: trackedProductList(settings.untrackedProducts),
 		trackedDifficulties: settings.trackedDifficulties,
-		trackedGroups: settings.trackedCampaignGroups,
 		trackStandalones: settings.trackStandalones,
 		trackCampaignStandalones: settings.trackCampaignStandalones,
 		mergeReturnTo: combine,
@@ -378,7 +377,7 @@ function archiveVisible(c: DocCampaign): boolean {
 
 /** The listed campaigns (drafts included) and the chronological calendar. */
 function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegment {
-	const { playerCodes, trackedDifficulties, trackedGroups } = scope;
+	const { playerCodes, trackedDifficulties, trackedProducts } = scope;
 	const toProfile = (c: DocCampaign): ProfileCampaign => {
 		const playerCount = resolvePlayerCount(c.playerCount, c.participants.length);
 		return {
@@ -399,7 +398,7 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 			getCampaignLog(c.campaignCode) &&
 			campaignInSubject(c, playerCodes) &&
 			tierTracked(c.difficulty, trackedDifficulties) &&
-			groupTracked(c.campaignCode, trackedGroups)
+			campaignTracked(c.campaignCode, trackedProducts)
 	);
 	const campaigns = counted.filter((c) => archiveVisible(c)).map(toProfile);
 	const unlisted = counted
@@ -415,7 +414,7 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 			!campaignInSubject(c, playerCodes) ||
 			!archiveVisible(c) ||
 			!tierTracked(c.difficulty, trackedDifficulties) ||
-			!groupTracked(c.campaignCode, trackedGroups)
+			!campaignTracked(c.campaignCode, trackedProducts)
 		)
 			continue;
 		const finish = c.finishDate ?? null;
@@ -446,16 +445,16 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 }
 
 function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegment {
-	const { ownedProducts, trackedGroups, mergeReturnTo, hideReturnTo } = scope;
+	const { trackedProducts, mergeReturnTo, hideReturnTo } = scope;
 	const records = filterTrackedRecords(
 		subjectRecords(doc, scope.playerCodes),
 		scope.trackedDifficulties,
-		trackedGroups
+		trackedProducts
 	);
 	const soloRecords = records.filter((r) => r.playerCount === 1);
 	const trueSoloRecords = soloRecords.filter((r) => !r.multiHanded);
 	const clearGrid = (recs: CampaignRecord[]) =>
-		buildFullClearGrid(recs, ownedProducts, trackedGroups, mergeReturnTo, hideReturnTo);
+		buildFullClearGrid(recs, trackedProducts, mergeReturnTo, hideReturnTo);
 	// Untracked standalones leave their own plays out, and side stories count only with their campaign.
 	const subjectStandalones = scope.trackStandalones
 		? doc.standalones.filter(
@@ -495,7 +494,7 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 		endings: buildEndings(
 			records,
 			mergeReturnTo,
-			grid.filter((r) => r.owned).map((r) => r.family)
+			grid.map((r) => r.family)
 		),
 		scenarios: buildScenarioStats(records, mergeReturnTo),
 		scenariosFromLog: buildScenarioStats(records.map(logOnlyRecord), mergeReturnTo),
@@ -655,10 +654,10 @@ function logsToken(c: DocCampaign): string {
 }
 
 function metaSig(doc: DatabaseDocument, scope: ProfileScope): string {
-	const { playerCodes, trackedDifficulties, trackedGroups } = scope;
+	const { playerCodes, trackedDifficulties, trackedProducts } = scope;
 	const parts: string[] = [
 		[...trackedDifficulties].sort().join(','),
-		[...trackedGroups].sort().join(',')
+		trackedProducts === null ? 'ALL' : [...trackedProducts].sort().join(',')
 	];
 	for (const c of doc.campaigns) {
 		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, playerCodes))
@@ -734,17 +733,9 @@ function recordToken(c: DocCampaign): string {
 }
 
 function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
-	const {
-		playerCodes,
-		ownedProducts,
-		trackedGroups,
-		trackedDifficulties,
-		mergeReturnTo,
-		hideReturnTo
-	} = scope;
+	const { playerCodes, trackedProducts, trackedDifficulties, mergeReturnTo, hideReturnTo } = scope;
 	const parts: string[] = [
-		ownedProducts === null ? 'ALL' : [...ownedProducts].sort().join(','),
-		[...trackedGroups].sort().join(','),
+		trackedProducts === null ? 'ALL' : [...trackedProducts].sort().join(','),
 		[...trackedDifficulties].sort().join(','),
 		`merge:${mergeReturnTo ? 1 : 0}:${hideReturnTo ? 1 : 0}`,
 		`hideUntracked:${scope.hideUntrackedAchievements ? 1 : 0}`,
@@ -901,9 +892,8 @@ function buildProfileSummary(
 	investigatorsPlayed: number
 ): ProfileSummary {
 	const wl = logs.winLossRecord;
-	const owned = logs.clearGrid.filter((r) => r.owned);
 	const clearedByDifficulty: Record<string, number> = {};
-	for (const r of owned)
+	for (const r of logs.clearGrid)
 		for (const [difficulty, outcome] of Object.entries(r.byDifficulty))
 			if (outcome === 'cleared')
 				clearedByDifficulty[difficulty] = (clearedByDifficulty[difficulty] ?? 0) + 1;
@@ -911,8 +901,8 @@ function buildProfileSummary(
 		campaignPlays: wl.reduce((n, r) => n + r.plays, 0),
 		campaignWins: wl.reduce((n, r) => n + r.wins, 0),
 		campaignsPlayed: wl.filter((r) => r.plays > 0).length,
-		campaignsOwned: owned.length,
-		campaignsCleared: owned.filter((r) =>
+		campaignsTracked: logs.clearGrid.length,
+		campaignsCleared: logs.clearGrid.filter((r) =>
 			Object.values(r.byDifficulty).some((s) => s === 'cleared')
 		).length,
 		campaignsClearedByDifficulty: clearedByDifficulty,

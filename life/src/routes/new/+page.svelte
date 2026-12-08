@@ -25,7 +25,7 @@
 		newDatabaseSteps,
 		type NewDatabaseAnswers,
 		type NewDatabaseStep,
-		type OwnedChapters,
+		type TrackedChapters,
 		type ProfileShows
 	} from '$lib/campaign/profile/new-database-settings';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
@@ -63,7 +63,7 @@
 		{ value: 'campaigns', label: m.database_new_shows_campaigns() },
 		{ value: 'both', label: m.database_new_shows_both() }
 	];
-	const OWNED: { value: OwnedChapters; label: string }[] = [
+	const TRACKED: { value: TrackedChapters; label: string }[] = [
 		{ value: 'one', label: m.database_new_products_one() },
 		{ value: 'two', label: m.database_new_products_two() },
 		{ value: 'both', label: m.database_new_products_both() }
@@ -125,23 +125,6 @@
 {#snippet chapter(n: 1 | 2)}
 	{@const q = chapterQuestions(answers, n, playerCardsOnly)}
 	{@const other = n === 1 ? 2 : 1}
-	{#if q.campaigns}
-		{#if n === 1}
-			<RadioButtons
-				vertical
-				label={m.database_new_chapter_campaigns({ chapter: n })}
-				choices={TRACK}
-				bind:selectedValue={answers.trackChapterOne}
-			/>
-		{:else}
-			<RadioButtons
-				vertical
-				label={m.database_new_chapter_campaigns({ chapter: n })}
-				choices={TRACK}
-				bind:selectedValue={answers.trackChapterTwo}
-			/>
-		{/if}
-	{/if}
 	{#if q.returnTo}
 		<div>
 			<RadioButtons
@@ -222,8 +205,8 @@
 					<RadioButtons
 						vertical
 						label={m.database_new_products_question()}
-						choices={OWNED}
-						bind:selectedValue={answers.owned}
+						choices={TRACKED}
+						bind:selectedValue={answers.tracked}
 					/>
 					<HelpParagraph>{m.database_new_products_help()}</HelpParagraph>
 				{:else if step === 'chapterOne'}

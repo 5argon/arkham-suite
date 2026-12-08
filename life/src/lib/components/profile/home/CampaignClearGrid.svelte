@@ -1,4 +1,4 @@
-<!-- @component Every owned campaign × the tracked difficulties, each cell the campaign's endings lit when reached there; a played campaign links to its page. -->
+<!-- @component Every tracked campaign × the tracked difficulties, each cell the campaign's endings lit when reached there; a played campaign links to its page. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { outcomeLabel } from '$lib/campaign/outcomes/outcome-label';
@@ -42,7 +42,6 @@
 	const profile = getProfileContext();
 
 	const tiers = $derived(trackedTierList(trackedDifficulties));
-	const rows = $derived(grid.filter((r) => r.owned));
 	const endingsByFamily = $derived(
 		Object.fromEntries(
 			endings.map((e) => [
@@ -65,13 +64,13 @@
 	};
 </script>
 
-{#if rows.length}
+{#if grid.length}
 	<WidgetTable
 		columns={[
 			{ label: m.home_cleargrid_col_campaign() },
 			...tiers.map((t) => ({ label: difficultyLabel(t), align: 'center' as const }))
 		]}
-		{rows}
+		rows={grid}
 		key={(r) => r.family}
 	>
 		{#snippet row(row)}
