@@ -6,6 +6,7 @@ first and losses last, or not finished yet.
 <script lang="ts">
 	import type { CampaignLog } from '@5argon/arkham-campaign-data';
 	import * as m from '$lib/paraglide/messages.js';
+	import { outcomeLabel } from '$lib/campaign/outcomes/outcome-label';
 	import {
 		endingOfEntries,
 		endingOptions,
@@ -35,13 +36,11 @@ first and losses last, or not finished yet.
 		class="flex items-start gap-3 {chosen(current === o.key)}"
 		onclick={() => onPick(o.key)}
 	>
-		<span class="pt-0.5"
-			><OutcomeFace kind={o.kind} label={m.home_overview_ending_level({ kind: o.kind })} /></span
-		>
+		<span class="pt-0.5"><OutcomeFace kind={o.kind} label={outcomeLabel(o.kind)} /></span>
 		<span class="flex min-w-0 flex-col">
 			<span class="text-sm text-black dark:text-white">{capitalizeFirst(o.text)}</span>
 			<span class="text-primary-500 dark:text-primary-400 text-xs">
-				{m.home_overview_ending_level({ kind: o.kind })}
+				{outcomeLabel(o.kind)}
 			</span>
 		</span>
 	</PickButton>

@@ -1,0 +1,15 @@
+[
+	{ "pdf": "notz", "url": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/ahc01_campaign-guide.pdf", "sheets": ["notz-1"] },
+	{ "pdf": "dwl", "url": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/ahc02_campaign_log.pdf", "sheets": ["dwl-1", "dwl-2"] },
+	{ "pdf": "ptc", "url": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/ahc11_campaign-guide_web.pdf", "sheets": ["ptc-1", "ptc-2"] },
+	{ "pdf": "tfa", "url": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/ahc19_campaign_log.pdf", "sheets": ["tfa-1", "tfa-2"] },
+	{ "pdf": "tcu", "url": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/ahc29_campaign_log.pdf", "sheets": ["tcu-1", "tcu-2"] },
+	{ "pdf": "tde", "url": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/the_dream-eaters_campaign_log.pdf", "sheets": ["tdea-1", "tdeb-1"] },
+	{ "pdf": "tic", "url": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/innsmouth_campaign_log.pdf", "sheets": ["tic-1", "tic-2"] },
+	{ "pdf": "eoe", "url": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/edge_of_the_earth_campaign_log-compressed.pdf", "sheets": ["eoe-1", "eoe-2"] },
+	{ "pdf": "tskc", "url": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/ahc70_the_scarlet_keys_campaign_log.pdf", "sheets": ["tskc-1", "tskc-2"] },
+	{ "pdf": "fhv", "url": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/ahc77_campaign_log.pdf", "sheets": ["fhv-1", "fhv-2"] },
+	{ "pdf": "tdc", "url": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/ahc84_campaign_log-web.pdf", "sheets": ["tdc-1", "tdc-2"] },
+	{ "pdf": "boa", "url": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/ahc100_campaign_log.pdf", "sheets": ["boa-1"] },
+	{ "pdf": "cob", "url": "https://cdn.svc.asmodee.net/production-fantasyflightgames/uploads/2026/09/ahc106_campaign_log_1.pdf", "sheets": ["cob-1"] }
+]

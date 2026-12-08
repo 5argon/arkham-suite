@@ -5,6 +5,7 @@
  * reserved `__choice` section.
  */
 import { getCampaignLog, type CampaignLog } from '@5argon/arkham-campaign-data';
+import { LOG_TAB_CHOICES } from '$lib/campaign/records/extra-fields';
 import { scenarioMetaOf } from '../utils/scenario-meta';
 
 export interface ScenarioChoiceOption {
@@ -46,6 +47,13 @@ export function choicesForScenario(log: CampaignLog, scenario: string): Scenario
 			after: c.after
 		};
 	});
+}
+
+/** The questions the Extra tab asks for a scenario: its choices but those the Log tab asks. */
+export function extraChoices(log: CampaignLog, scenario: string): ScenarioChoiceDef[] {
+	return choicesForScenario(log, scenario).filter(
+		(c) => !LOG_TAB_CHOICES.has(`${scenario}.${c.id}`)
+	);
 }
 
 /** The choices a standalone scenario declares in the `side` catalogue. A side story's answers are

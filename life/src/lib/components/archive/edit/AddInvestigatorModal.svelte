@@ -12,7 +12,8 @@ date for all of them.
 		DateField,
 		FaIconType,
 		Modal,
-		RadioButtons
+		RadioButtons,
+		Stepper
 	} from '@5argon/arkham-life-ui';
 	import { card, type Card } from '@5argon/arkham-kohaku';
 	import * as m from '$lib/paraglide/messages.js';
@@ -25,7 +26,6 @@ date for all of them.
 		type InvestigatorPick,
 		type InvestigatorSide
 	} from './investigator-pick';
-	import Stepper from './Stepper.svelte';
 
 	export interface AddedInvestigator {
 		investigator: DeckInvestigator;

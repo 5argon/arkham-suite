@@ -1,0 +1,306 @@
+{
+	"sheet": "notz-1",
+	"campaign": "notz",
+	"page": 1,
+	"size": [
+		540,
+		540
+	],
+	"ink": "#006a97",
+	"investigatorBlock": {
+		"bottom": 210
+	},
+	"slots": [
+		{
+			"id": "inv.0.player",
+			"kind": "text",
+			"x": 43.2,
+			"y": 96.4,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.investigator",
+			"kind": "text",
+			"x": 43.2,
+			"y": 118.2,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.xp",
+			"kind": "text",
+			"x": 43.2,
+			"y": 139.5,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.physical",
+			"kind": "text",
+			"x": 89.1,
+			"y": 167.9,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.0.mental",
+			"kind": "text",
+			"x": 129.6,
+			"y": 167.9,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.0.assets",
+			"kind": "area",
+			"x": 43.2,
+			"y": 182.4,
+			"w": 109.3,
+			"h": 27.6,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.1.player",
+			"kind": "text",
+			"x": 163.5,
+			"y": 96.9,
+			"w": 106.9,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.investigator",
+			"kind": "text",
+			"x": 163.5,
+			"y": 118.5,
+			"w": 106.9,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.xp",
+			"kind": "text",
+			"x": 163.5,
+			"y": 139.7,
+			"w": 106.9,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.physical",
+			"kind": "text",
+			"x": 209.4,
+			"y": 168.2,
+			"w": 30,
+			"size": 11,
+			"angle": -0.2,
+			"align": "center"
+		},
+		{
+			"id": "inv.1.mental",
+			"kind": "text",
+			"x": 249.2,
+			"y": 168.2,
+			"w": 30,
+			"size": 11,
+			"angle": -0.2,
+			"align": "center"
+		},
+		{
+			"id": "inv.1.assets",
+			"kind": "area",
+			"x": 163.5,
+			"y": 183.1,
+			"w": 106.9,
+			"h": 26.9,
+			"size": 8,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.2.player",
+			"kind": "text",
+			"x": 281.4,
+			"y": 98.2,
+			"w": 108.4,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.investigator",
+			"kind": "text",
+			"x": 281.4,
+			"y": 119.6,
+			"w": 108.4,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.xp",
+			"kind": "text",
+			"x": 281.4,
+			"y": 140,
+			"w": 108.4,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.physical",
+			"kind": "text",
+			"x": 327.3,
+			"y": 168.6,
+			"w": 30,
+			"size": 11,
+			"angle": 0.8,
+			"align": "center"
+		},
+		{
+			"id": "inv.2.mental",
+			"kind": "text",
+			"x": 367.1,
+			"y": 168.6,
+			"w": 30,
+			"size": 11,
+			"angle": 0.8,
+			"align": "center"
+		},
+		{
+			"id": "inv.2.assets",
+			"kind": "area",
+			"x": 281.4,
+			"y": 183.5,
+			"w": 108.4,
+			"h": 26.5,
+			"size": 8,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.3.player",
+			"kind": "text",
+			"x": 400.8,
+			"y": 98.3,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.investigator",
+			"kind": "text",
+			"x": 400.8,
+			"y": 120.7,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.xp",
+			"kind": "text",
+			"x": 400.8,
+			"y": 141.6,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.physical",
+			"kind": "text",
+			"x": 446.8,
+			"y": 169.4,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.3.mental",
+			"kind": "text",
+			"x": 486.7,
+			"y": 169.4,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.3.assets",
+			"kind": "area",
+			"x": 400.8,
+			"y": 184.3,
+			"w": 109.3,
+			"h": 25.7,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "scenario.the_gathering",
+			"kind": "check",
+			"x": 106,
+			"y": 287.5,
+			"s": 10,
+			"angle": -4
+		},
+		{
+			"id": "scenario.the_midnight_masks",
+			"kind": "check",
+			"x": 101.7,
+			"y": 325,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "scenario.the_devourer_below",
+			"kind": "check",
+			"x": 110,
+			"y": 366,
+			"s": 10,
+			"angle": -4
+		},
+		{
+			"id": "killed",
+			"kind": "area",
+			"x": 50,
+			"y": 414,
+			"w": 215,
+			"h": 80,
+			"size": 9
+		},
+		{
+			"id": "section.campaign_notes",
+			"kind": "area",
+			"x": 303,
+			"y": 263,
+			"w": 210,
+			"h": 94,
+			"size": 8,
+			"angle": 2
+		},
+		{
+			"id": "section.cultists_interrogated",
+			"kind": "area",
+			"x": 302,
+			"y": 385,
+			"w": 210,
+			"h": 47,
+			"size": 8,
+			"angle": 2
+		},
+		{
+			"id": "section.cultists_escaped",
+			"kind": "area",
+			"x": 300,
+			"y": 457,
+			"w": 210,
+			"h": 48,
+			"size": 8,
+			"angle": 2
+		}
+	]
+}

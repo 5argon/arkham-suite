@@ -1,0 +1,369 @@
+{
+	"sheet": "eoe-1",
+	"campaign": "eoe",
+	"page": 1,
+	"size": [
+		612,
+		792
+	],
+	"ink": "#016a97",
+	"investigatorBlock": {
+		"bottom": 320
+	},
+	"slots": [
+		{
+			"id": "inv.0.player",
+			"kind": "text",
+			"x": 49.1,
+			"y": 142.2,
+			"w": 119.7,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.investigator",
+			"kind": "text",
+			"x": 49.1,
+			"y": 171.8,
+			"w": 119.7,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.xp",
+			"kind": "text",
+			"x": 49.1,
+			"y": 200,
+			"w": 119.7,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.physical",
+			"kind": "text",
+			"x": 104.4,
+			"y": 230.2,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.0.mental",
+			"kind": "text",
+			"x": 150.6,
+			"y": 230.2,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.0.assets",
+			"kind": "area",
+			"x": 49.1,
+			"y": 244.7,
+			"w": 119.7,
+			"h": 75.3,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.1.player",
+			"kind": "text",
+			"x": 179.8,
+			"y": 143.5,
+			"w": 119.9,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.investigator",
+			"kind": "text",
+			"x": 179.8,
+			"y": 172.1,
+			"w": 119.9,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.xp",
+			"kind": "text",
+			"x": 179.8,
+			"y": 200.3,
+			"w": 119.9,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.physical",
+			"kind": "text",
+			"x": 233.7,
+			"y": 230.5,
+			"w": 30,
+			"size": 11,
+			"angle": -0.2,
+			"align": "center"
+		},
+		{
+			"id": "inv.1.mental",
+			"kind": "text",
+			"x": 280.5,
+			"y": 230.5,
+			"w": 30,
+			"size": 11,
+			"angle": -0.2,
+			"align": "center"
+		},
+		{
+			"id": "inv.1.assets",
+			"kind": "area",
+			"x": 179.8,
+			"y": 245.4,
+			"w": 119.9,
+			"h": 74.6,
+			"size": 8,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.2.player",
+			"kind": "text",
+			"x": 310.7,
+			"y": 143.8,
+			"w": 119.7,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.investigator",
+			"kind": "text",
+			"x": 310.7,
+			"y": 173.2,
+			"w": 119.7,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.xp",
+			"kind": "text",
+			"x": 310.7,
+			"y": 202.1,
+			"w": 119.7,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.physical",
+			"kind": "text",
+			"x": 365.5,
+			"y": 231.5,
+			"w": 30,
+			"size": 11,
+			"angle": 0.8,
+			"align": "center"
+		},
+		{
+			"id": "inv.2.mental",
+			"kind": "text",
+			"x": 410.3,
+			"y": 231.5,
+			"w": 30,
+			"size": 11,
+			"angle": 0.8,
+			"align": "center"
+		},
+		{
+			"id": "inv.2.assets",
+			"kind": "area",
+			"x": 310.7,
+			"y": 247.3,
+			"w": 119.7,
+			"h": 72.7,
+			"size": 8,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.3.player",
+			"kind": "text",
+			"x": 441.4,
+			"y": 146.1,
+			"w": 119.7,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.investigator",
+			"kind": "text",
+			"x": 441.4,
+			"y": 174.4,
+			"w": 119.7,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.xp",
+			"kind": "text",
+			"x": 441.4,
+			"y": 203,
+			"w": 119.7,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.physical",
+			"kind": "text",
+			"x": 496,
+			"y": 233,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.3.mental",
+			"kind": "text",
+			"x": 539.8,
+			"y": 233,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.3.assets",
+			"kind": "area",
+			"x": 441.4,
+			"y": 247.5,
+			"w": 119.7,
+			"h": 72.5,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "scenario.ice_and_death",
+			"kind": "check",
+			"x": 98.1,
+			"y": 448.4,
+			"s": 12,
+			"angle": -8.5
+		},
+		{
+			"id": "scenario.ice_and_death_part_1",
+			"kind": "check",
+			"x": 122.5,
+			"y": 472,
+			"s": 8,
+			"angle": -6
+		},
+		{
+			"id": "scenario.ice_and_death_part_2",
+			"kind": "check",
+			"x": 173,
+			"y": 465.2,
+			"s": 8,
+			"angle": -8
+		},
+		{
+			"id": "scenario.ice_and_death_part_3",
+			"kind": "check",
+			"x": 225.5,
+			"y": 459.2,
+			"s": 8,
+			"angle": -8
+		},
+		{
+			"id": "scenario.to_the_forbidden_peaks",
+			"kind": "check",
+			"x": 103.3,
+			"y": 505.3,
+			"s": 12,
+			"angle": -8.5
+		},
+		{
+			"id": "scenario.city_of_the_elder_things",
+			"kind": "check",
+			"x": 109.8,
+			"y": 555.3,
+			"s": 12,
+			"angle": -6
+		},
+		{
+			"id": "scenario.the_heart_of_madness",
+			"kind": "check",
+			"x": 116.9,
+			"y": 611.8,
+			"s": 12,
+			"angle": -6
+		},
+		{
+			"id": "scenario.the_heart_of_madness_part_1",
+			"kind": "check",
+			"x": 142.4,
+			"y": 636.8,
+			"s": 8,
+			"angle": -6
+		},
+		{
+			"id": "scenario.the_heart_of_madness_part_2",
+			"kind": "check",
+			"x": 201.7,
+			"y": 628.4,
+			"s": 8,
+			"angle": -8
+		},
+		{
+			"id": "scenario.fatal_mirage",
+			"kind": "check",
+			"x": 93,
+			"y": 671.4,
+			"s": 11,
+			"angle": -6
+		},
+		{
+			"id": "scenario.fatal_mirage_2",
+			"kind": "check",
+			"x": 108.8,
+			"y": 669.4,
+			"s": 11,
+			"angle": -6
+		},
+		{
+			"id": "scenario.fatal_mirage_3",
+			"kind": "check",
+			"x": 125.9,
+			"y": 668,
+			"s": 11,
+			"angle": -6
+		},
+		{
+			"id": "section.campaign_notes",
+			"kind": "area",
+			"x": 368,
+			"y": 394,
+			"w": 224,
+			"h": 200,
+			"size": 8,
+			"angle": 2.5
+		},
+		{
+			"id": "killed",
+			"kind": "area",
+			"x": 335,
+			"y": 697,
+			"w": 120,
+			"h": 54,
+			"size": 9,
+			"angle": 3
+		},
+		{
+			"id": "chaosBag",
+			"kind": "area",
+			"x": 471,
+			"y": 644,
+			"w": 110,
+			"h": 102,
+			"size": 8,
+			"angle": 0.5
+		}
+	]
+}

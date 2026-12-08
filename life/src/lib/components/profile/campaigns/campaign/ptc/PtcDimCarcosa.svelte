@@ -46,7 +46,7 @@
 
 <ScenarioInfo {ctx} empty={hasData ? null : m.campaign_ptc_dim_empty()}>
 	{#snippet stats()}
-		<EndingsGrid {endings} heading={m.campaign_endings_heading()} />
+		<EndingsGrid {endings} campaignCode={ctx.family} heading={m.campaign_endings_heading()} />
 		<StatNumbers rows={[[{ tally: d?.possessed, label: m.campaign_ptc_dim_possessed() }]]} />
 		{#if hasturs.length}
 			<VersionBreakdown

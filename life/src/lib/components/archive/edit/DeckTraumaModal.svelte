@@ -6,7 +6,7 @@ Trauma reaching their health or sanity shows them killed or insane without recor
 ArkhamCards does, so lowering it brings them back; an end picked here stays.
 -->
 <script lang="ts">
-	import { Modal, RadioButtons } from '@5argon/arkham-life-ui';
+	import { Modal, RadioButtons, Stepper } from '@5argon/arkham-life-ui';
 	import {
 		DECK_ENDS,
 		impliedEnd,
@@ -16,7 +16,6 @@ ArkhamCards does, so lowering it brings them back; an end picked here stays.
 	import { DECK_END_LABEL } from '$lib/campaign/decks/deck-end-label';
 	import * as m from '$lib/paraglide/messages.js';
 	import TraumaMark from '$lib/components/campaign/TraumaMark.svelte';
-	import Stepper from './Stepper.svelte';
 
 	interface Props {
 		isOpen: boolean;

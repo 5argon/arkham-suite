@@ -15,7 +15,8 @@ import { familyScenarioMeta, familyScenarioNames } from '$lib/campaign/records/c
 import { scenarioName } from '$lib/campaign/records/campaign-log-source';
 import { scenarioDisplayName } from '$lib/campaign/stats/scenario-xp';
 import type { ProfilePayload } from '$lib/profile/profile-types';
-import type { CompiledProfileFile } from './compiled-profile';
+import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
+import type { CompiledProfile, CompiledProfileFile } from './compiled-profile';
 import { familyName } from './record-names';
 
 function entryText(code: string, key: string): string {
@@ -31,6 +32,24 @@ function achievementEn(family: string): Map<string, EnAchievement> {
 
 function withFamilyName<T extends { family: string }>(rows: T[]): (T & { name: string })[] {
 	return rows.map((r) => ({ ...r, name: familyName(r.family) }));
+}
+
+/** Names and order span the merged Return-to catalogue, as the builder resolved them. */
+function withScenarioNames(c: CompiledProfile['scenarios'][number]): CampaignScenarios {
+	const names = familyScenarioNames(c.family, true);
+	const orderIndex = new Map(
+		familyScenarioMeta(c.family, true)
+			.filter((m) => m.type === 'story')
+			.map((m, i) => [m.id, i] as const)
+	);
+	return {
+		...c,
+		name: familyName(c.family),
+		scenarios: c.scenarios.map((sc) => ({
+			...sc,
+			name: scenarioDisplayName(sc.scenario, names, orderIndex)
+		}))
+	};
 }
 
 export function hydrateCompiledProfile(file: CompiledProfileFile): ProfilePayload {
@@ -67,23 +86,8 @@ export function hydrateCompiledProfile(file: CompiledProfileFile): ProfilePayloa
 			name: familyName(e.family),
 			endings: e.endings.map((x) => ({ ...x, text: entryText(e.family, x.key) }))
 		})),
-		scenarios: p.scenarios.map((c) => {
-			// Names and order span the merged Return-to catalogue, as the builder resolved them.
-			const names = familyScenarioNames(c.family, true);
-			const orderIndex = new Map(
-				familyScenarioMeta(c.family, true)
-					.filter((m) => m.type === 'story')
-					.map((m, i) => [m.id, i] as const)
-			);
-			return {
-				...c,
-				name: familyName(c.family),
-				scenarios: c.scenarios.map((sc) => ({
-					...sc,
-					name: scenarioDisplayName(sc.scenario, names, orderIndex)
-				}))
-			};
-		}),
+		scenarios: p.scenarios.map(withScenarioNames),
+		scenariosFromLog: p.scenariosFromLog.map(withScenarioNames),
 		standaloneUsage: p.standaloneUsage.map((s) => ({
 			...s,
 			name: familyName(s.family),

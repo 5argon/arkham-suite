@@ -11,6 +11,8 @@ As mentioned before, while you can then add campaigns and decks to the in-browse
 
 You will be greeted with a questionnaire asking **what you care about** in this game. Your answers become the initial [Compile Settings](/guides/compile-settings), which you can later change in detail. This is important, as the profile's task is not only to look back at the past but also to encourage filling in the blanks with your next plays.
 
+Its first step is a spoiler warning to agree to. Archiving a campaign shows every campaign log entry and every ending it can have, not only the ones you reached.
+
 ![A new database asks a few questions. The answers set up one Compile Settings, which every player compiles with into their own .ahlifepro](./diagrams/questions-to-settings.svg)
 
 Take my profile for example. I don't care about clearing Easy and Expert difficulty, and I also don't play standalones enough. It'd be really annoying if my profile showed holes in those areas begging me to play what I don't want to play. Someone out there might not care about Chapter 1 content at all, or only care about it when using Chapter 1 investigators, or any other weird combination. I would like you to be able to customize how much missing stuff appears in your profile as you see fit.

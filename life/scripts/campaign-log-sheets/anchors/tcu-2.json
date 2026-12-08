@@ -1,0 +1,365 @@
+{
+	"sheet": "tcu-2",
+	"size": [
+		540.0,
+		540.0
+	],
+	"image": [
+		1500,
+		1500
+	],
+	"spans": [
+		{
+			"text": "Missing Persons",
+			"bbox": [
+				325.8,
+				257.0,
+				433.4,
+				290.9
+			],
+			"origin": [
+				326.3,
+				274.4
+			],
+			"angle": 2.1,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Prologue",
+			"bbox": [
+				55.3,
+				27.7,
+				108.0,
+				58.6
+			],
+			"origin": [
+				55.6,
+				46.0
+			],
+			"angle": -1.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "The Witching Hour",
+			"bbox": [
+				55.4,
+				47.2,
+				165.7,
+				79.0
+			],
+			"origin": [
+				55.7,
+				66.4
+			],
+			"angle": -1.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "At Death’s Doorstep (Act 1)",
+			"bbox": [
+				55.5,
+				75.8,
+				228.3,
+				108.7
+			],
+			"origin": [
+				55.8,
+				96.1
+			],
+			"angle": -1.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "The Secret Name",
+			"bbox": [
+				57.1,
+				185.2,
+				158.7,
+				216.9
+			],
+			"origin": [
+				57.4,
+				204.4
+			],
+			"angle": -1.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "The Wages of Sin",
+			"bbox": [
+				57.3,
+				212.3,
+				156.1,
+				244.0
+			],
+			"origin": [
+				57.6,
+				231.4
+			],
+			"angle": -1.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "For the Greater Good",
+			"bbox": [
+				57.5,
+				236.3,
+				183.8,
+				268.4
+			],
+			"origin": [
+				57.8,
+				255.8
+			],
+			"angle": -1.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Union and Disillusion",
+			"bbox": [
+				57.5,
+				286.9,
+				187.2,
+				319.1
+			],
+			"origin": [
+				57.8,
+				306.5
+			],
+			"angle": -1.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "In the Clutches of Chaos",
+			"bbox": [
+				57.5,
+				308.7,
+				199.4,
+				341.1
+			],
+			"origin": [
+				57.8,
+				328.5
+			],
+			"angle": -1.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Before the Black Throne",
+			"bbox": [
+				56.5,
+				356.3,
+				205.4,
+				388.8
+			],
+			"origin": [
+				56.8,
+				376.2
+			],
+			"angle": -1.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "The Inner Circle",
+			"bbox": [
+				69.3,
+				261.7,
+				169.6,
+				293.4
+			],
+			"origin": [
+				69.6,
+				280.8
+			],
+			"angle": -1.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "A Record of Those Lost",
+			"bbox": [
+				69.5,
+				101.0,
+				221.0,
+				133.6
+			],
+			"origin": [
+				69.8,
+				121.0
+			],
+			"angle": -1.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "The Price of Progress",
+			"bbox": [
+				67.1,
+				162.5,
+				203.8,
+				194.8
+			],
+			"origin": [
+				67.4,
+				182.2
+			],
+			"angle": -1.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "At Death’s Doorstep",
+			"bbox": [
+				56.9,
+				124.7,
+				190.2,
+				156.9
+			],
+			"origin": [
+				57.2,
+				144.3
+			],
+			"angle": -1.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "(Acts 2–3)",
+			"bbox": [
+				57.2,
+				141.9,
+				120.8,
+				172.9
+			],
+			"origin": [
+				57.5,
+				160.3
+			],
+			"angle": -1.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Epilogue",
+			"bbox": [
+				66.8,
+				378.4,
+				116.2,
+				409.2
+			],
+			"origin": [
+				67.2,
+				396.6
+			],
+			"angle": -1.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Twist of Fate",
+			"bbox": [
+				66.9,
+				332.3,
+				145.4,
+				363.6
+			],
+			"origin": [
+				67.2,
+				351.0
+			],
+			"angle": -1.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Valentino Rivas",
+			"bbox": [
+				369.5,
+				466.3,
+				443.2,
+				493.7
+			],
+			"origin": [
+				370.1,
+				479.9
+			],
+			"angle": 3.1,
+			"size": 11.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Penny White",
+			"bbox": [
+				302.6,
+				399.6,
+				359.7,
+				426.1
+			],
+			"origin": [
+				303.2,
+				413.2
+			],
+			"angle": 3.1,
+			"size": 11.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Jerome Davids",
+			"bbox": [
+				370.0,
+				343.1,
+				444.1,
+				370.5
+			],
+			"origin": [
+				370.6,
+				356.7
+			],
+			"angle": 3.1,
+			"size": 11.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Gavriella Mizrah",
+			"bbox": [
+				312.6,
+				275.3,
+				397.9,
+				303.3
+			],
+			"origin": [
+				313.2,
+				288.9
+			],
+			"angle": 3.1,
+			"size": 11.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "KILLED AND INSANE INVESTIGATORS",
+			"bbox": [
+				18.0,
+				428.0,
+				231.4,
+				449.7
+			],
+			"origin": [
+				18.1,
+				443.1
+			],
+			"angle": 0.6,
+			"size": 15.8,
+			"font": "Teutonic"
+		}
+	]
+}

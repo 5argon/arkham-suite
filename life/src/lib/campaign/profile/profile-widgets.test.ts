@@ -34,6 +34,7 @@ const EXPECTED_NONLOG: Record<string, 'full' | 'partial' | 'none'> = {
 	// ── Edge of the Earth ──
 	eoeCity: 'full', // City of the Elder Things — version/plays/resolutions/VP, all Extra
 	eoeFatalMirage: 'full', // resolution-scoped, Extra
+	eoeHeartOfMadness: 'partial', // seals and the improper seal are log; the passport's VP hides
 	eoeMementos: 'none', // deck: cardsInPlay-derived, and Log-only hides only the Extra tab
 	eoeIceDeath: 'partial', // skips (scenarioSkipped) + shelter (manual Extra) hide; defeated/fled/escaped are log
 	eoeCrash: 'none',
@@ -56,7 +57,9 @@ const EXPECTED_NONLOG: Record<string, 'full' | 'partial' | 'none'> = {
 	tskBaleEngine: 'none',
 	tskRuinousChime: 'none',
 	tskSideQuests: 'none',
-	tskScenario_riddles_and_rain: 'partial', // passport: outcome/Key/variant table/chips are Extra
+	// passports: plays, results, chips and variant rows come from the log's copy under log-only;
+	// the VP highscore, the routes and the scenario's own Extra stats hide
+	tskScenario_riddles_and_rain: 'partial',
 	tskScenario_dead_heat: 'partial',
 	tskScenario_sanguine_shadows: 'partial',
 	tskScenario_dealings_in_the_dark: 'partial',

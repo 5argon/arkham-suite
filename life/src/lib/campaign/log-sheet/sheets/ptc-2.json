@@ -1,0 +1,118 @@
+{
+	"sheet": "ptc-2",
+	"campaign": "ptc",
+	"page": 2,
+	"size": [
+		540,
+		540
+	],
+	"ink": "#006590",
+	"slots": [
+		{
+			"id": "scenario.curtain_call",
+			"kind": "check",
+			"x": 88,
+			"y": 230.9,
+			"s": 9,
+			"angle": -8
+		},
+		{
+			"id": "scenario.the_last_king",
+			"kind": "check",
+			"x": 92.9,
+			"y": 257.6,
+			"s": 9,
+			"angle": -8
+		},
+		{
+			"id": "scenario.echoes_of_the_past",
+			"kind": "check",
+			"x": 100.2,
+			"y": 309.5,
+			"s": 9,
+			"angle": -8
+		},
+		{
+			"id": "scenario.the_unspeakable_oath",
+			"kind": "check",
+			"x": 104,
+			"y": 335.6,
+			"s": 9,
+			"angle": -8
+		},
+		{
+			"id": "scenario.a_phantom_of_truth",
+			"kind": "check",
+			"x": 111.5,
+			"y": 387.6,
+			"s": 9,
+			"angle": -8
+		},
+		{
+			"id": "scenario.the_pallid_mask",
+			"kind": "check",
+			"x": 114.9,
+			"y": 413.7,
+			"s": 9,
+			"angle": -8
+		},
+		{
+			"id": "scenario.black_stars_rise",
+			"kind": "check",
+			"x": 118.5,
+			"y": 439.9,
+			"s": 9,
+			"angle": -8
+		},
+		{
+			"id": "scenario.dim_carcosa",
+			"kind": "check",
+			"x": 122.2,
+			"y": 466.1,
+			"s": 9,
+			"angle": -8
+		},
+		{
+			"id": "scenario.ptc_prologue",
+			"kind": "check",
+			"x": 78,
+			"y": 207.5,
+			"s": 10,
+			"angle": -8
+		},
+		{
+			"id": "scenario.ptc_interlude1",
+			"kind": "check",
+			"x": 88.9,
+			"y": 285.2,
+			"s": 10,
+			"angle": -8
+		},
+		{
+			"id": "scenario.ptc_interlude2",
+			"kind": "check",
+			"x": 99.9,
+			"y": 363.5,
+			"s": 10,
+			"angle": -8
+		},
+		{
+			"id": "scenario.ptc_epilogue",
+			"kind": "check",
+			"x": 118,
+			"y": 493.3,
+			"s": 10,
+			"angle": -8
+		},
+		{
+			"id": "killed",
+			"kind": "area",
+			"x": 296,
+			"y": 66,
+			"w": 232,
+			"h": 64,
+			"size": 9,
+			"angle": 0.5
+		}
+	]
+}

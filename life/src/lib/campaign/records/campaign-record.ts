@@ -12,8 +12,12 @@ export interface CampaignRecord {
 	scenarioXp?: Record<string, number>;
 	/** Extra: `"scenario.choiceId"` → chosen value. */
 	scenarioChoices?: Record<string, string>;
-	/** Extra: scenario id → resolution reached. */
+	/** Scenario id → resolution reached: the Extra tab's, else the one the log names
+	 *  ({@link logResolutions}). */
 	scenarioResolutions?: Record<string, string>;
+	/** From the campaign log alone: each scenario its notes show was played → the first-choice
+	 *  resolutions they allow (one when the log names it, empty when they fit none). */
+	logResolutions?: Record<string, string[]>;
 	/** Extra: scenario ids marked skipped. */
 	scenarioSkipped?: string[];
 	/** `#name#` card-choice picks from the raw log args: composite entry key → chosen item id. */

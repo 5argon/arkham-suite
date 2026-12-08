@@ -13,6 +13,10 @@ Whether you win the campaign or not is automatically determined from the campaig
 possible that you bail out and stop playing mid-way, in which case it could still record that you've
 played the campaign at this difficulty before, but the result is unknown.
 
+Which ending counts as a win is our own reading of each campaign. If you read it differently,
+[Wins and Losses](/guides/compile-settings#wins-and-losses) in Compile Settings shows the endings as
+numbers instead.
+
 ## Start date
 
 Optional. Each archival has a built-in timestamp of create date. But players often archive campaigns in retrospect after finishing — or long after finishing — rather than immediately.

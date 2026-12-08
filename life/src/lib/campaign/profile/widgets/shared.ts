@@ -139,16 +139,14 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		['campaignDetail'],
 		'campaignDetail'
 	),
+	// Under log-only it reads the log's copy of the scenario records.
 	def(
 		'resolutionCoverage',
 		'resolution-coverage',
 		m.widget_resolution_coverage,
 		'campaigns',
 		['campaignDetail'],
-		'campaignDetail',
-		{
-			nonLog: 'full'
-		}
+		'campaignDetail'
 	),
 	def(
 		'campaignsPlayed',

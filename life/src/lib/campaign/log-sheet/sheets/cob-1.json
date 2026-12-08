@@ -1,0 +1,328 @@
+{
+	"sheet": "cob-1",
+	"campaign": "cob",
+	"page": 1,
+	"size": [
+		396,
+		612
+	],
+	"ink": "#016a97",
+	"investigatorBlock": {
+		"bottom": 251,
+		"columnBottom": {
+			"2": 240
+		}
+	},
+	"slots": [
+		{
+			"id": "inv.0.player",
+			"kind": "text",
+			"x": 46.1,
+			"y": 113.1,
+			"w": 67.9,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.investigator",
+			"kind": "text",
+			"x": 46.1,
+			"y": 137.2,
+			"w": 67.9,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.xp",
+			"kind": "text",
+			"x": 46.1,
+			"y": 156.6,
+			"w": 67.9,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.physical",
+			"kind": "text",
+			"x": 63.2,
+			"y": 197.1,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.0.mental",
+			"kind": "text",
+			"x": 98.5,
+			"y": 197.1,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.0.assets",
+			"kind": "area",
+			"x": 46.1,
+			"y": 218.2,
+			"w": 67.9,
+			"h": 32.8,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.1.player",
+			"kind": "text",
+			"x": 125,
+			"y": 113.1,
+			"w": 66,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.1.investigator",
+			"kind": "text",
+			"x": 125,
+			"y": 137.2,
+			"w": 66,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.1.xp",
+			"kind": "text",
+			"x": 125,
+			"y": 157.6,
+			"w": 66,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.1.physical",
+			"kind": "text",
+			"x": 138.7,
+			"y": 198.1,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.1.mental",
+			"kind": "text",
+			"x": 176.2,
+			"y": 198.1,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.1.assets",
+			"kind": "area",
+			"x": 125,
+			"y": 219.2,
+			"w": 66,
+			"h": 31.8,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.2.player",
+			"kind": "text",
+			"x": 202,
+			"y": 114.3,
+			"w": 67.1,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.2.investigator",
+			"kind": "text",
+			"x": 202,
+			"y": 138.4,
+			"w": 67.1,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.2.xp",
+			"kind": "text",
+			"x": 202,
+			"y": 157.6,
+			"w": 67.1,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.2.physical",
+			"kind": "text",
+			"x": 216.5,
+			"y": 198.1,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.2.mental",
+			"kind": "text",
+			"x": 254.1,
+			"y": 198.1,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.2.assets",
+			"kind": "area",
+			"x": 202,
+			"y": 219.2,
+			"w": 67.1,
+			"h": 20.8,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.player",
+			"kind": "text",
+			"x": 280.1,
+			"y": 114.3,
+			"w": 67.9,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.investigator",
+			"kind": "text",
+			"x": 280.1,
+			"y": 138.4,
+			"w": 67.9,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.xp",
+			"kind": "text",
+			"x": 280.1,
+			"y": 158.6,
+			"w": 67.9,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.physical",
+			"kind": "text",
+			"x": 294.6,
+			"y": 198.1,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.3.mental",
+			"kind": "text",
+			"x": 332.1,
+			"y": 198.1,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.3.assets",
+			"kind": "area",
+			"x": 280.1,
+			"y": 219.2,
+			"w": 67.9,
+			"h": 31.8,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "scenario.river_of_blood",
+			"kind": "check",
+			"x": 50.9,
+			"y": 337.2,
+			"s": 15,
+			"angle": -2.5
+		},
+		{
+			"id": "scenario.river_of_blood.xp",
+			"kind": "text",
+			"x": 146.1,
+			"y": 357.4,
+			"w": 31,
+			"size": 9,
+			"angle": -2.5
+		},
+		{
+			"id": "scenario.new_horizons",
+			"kind": "check",
+			"x": 53.4,
+			"y": 390,
+			"s": 15,
+			"angle": -2.5
+		},
+		{
+			"id": "scenario.new_horizons.xp",
+			"kind": "text",
+			"x": 148.1,
+			"y": 409.6,
+			"w": 32,
+			"size": 9,
+			"angle": -2.5
+		},
+		{
+			"id": "scenario.blood_money",
+			"kind": "check",
+			"x": 55.2,
+			"y": 441.9,
+			"s": 15,
+			"angle": -2.5
+		},
+		{
+			"id": "scenario.blood_money.xp",
+			"kind": "text",
+			"x": 150.1,
+			"y": 462.3,
+			"w": 32,
+			"size": 9,
+			"angle": -2.5
+		},
+		{
+			"id": "section.campaign_notes",
+			"kind": "area",
+			"x": 215,
+			"y": 307.7,
+			"w": 143,
+			"h": 135.5,
+			"size": 7,
+			"line": 9,
+			"angle": 5
+		},
+		{
+			"id": "killed",
+			"kind": "area",
+			"x": 62,
+			"y": 506,
+			"w": 185,
+			"h": 60,
+			"size": 9,
+			"angle": 0.5
+		},
+		{
+			"id": "chaosBag",
+			"kind": "area",
+			"x": 275,
+			"y": 499,
+			"w": 79,
+			"h": 70,
+			"size": 8,
+			"angle": 3
+		}
+	]
+}

@@ -55,5 +55,9 @@
 	"campaign_eote_memory_enemies": "Enemies ({seen}/{total})",
 	"campaign_eote_miasma_plan": "Dr. Kensler has a plan",
 	"campaign_eote_miasma_eludes": "The truth of the mirage eludes you",
-	"campaign_eote_miasma_empty": "No campaign has reached The Miasma's closing note yet."
+	"campaign_eote_miasma_empty": "No campaign has reached The Miasma's closing note yet.",
+	"campaign_eote_seals_heading": "Seals placed",
+	"campaign_eote_seals_improper": "Seal used improperly",
+	"campaign_eote_seals_note": "How many seals were active on The Gate of Y'quaa when each play ended. Using a seal improperly ends the campaign.",
+	"campaign_eote_seals_empty": "No campaign has reached The Heart of Madness yet."
 }

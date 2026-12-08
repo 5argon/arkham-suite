@@ -2,11 +2,19 @@
 @component
 EotE "Expedition Team" (`partner`): each member's portrait with the guide's own marks: name crossed
 off, the Resolute checkmark, MIA and its cross-off (rescued), and damage / horror up to health /
-sanity (resolute values once resolute). The marks stack independently.
+sanity (resolute values once resolute), marked with the health and sanity icons. The marks stack
+independently.
 -->
 <script lang="ts">
 	import type { SectionItem } from '@5argon/arkham-campaign-data';
-	import { Button, CardScanFullSmall, Checkbox, getCardImagePath } from '@5argon/arkham-life-ui';
+	import {
+		Button,
+		CardScanFullSmall,
+		Checkbox,
+		FaIconType,
+		getCardImagePath,
+		Stepper
+	} from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { cardByCode } from '$lib/card-data';
 	import { itemLabel, portraitUrl } from '$lib/campaign/records/campaign-log-source';
@@ -17,8 +25,8 @@ sanity (resolute values once resolute). The marks stack independently.
 		type LocalLog,
 		type PartnerMarks
 	} from '$lib/campaign/records/recorded-state';
+	import TraumaMark from '$lib/components/campaign/TraumaMark.svelte';
 	import FallbackImage from '../FallbackImage.svelte';
-	import Stepper from '../Stepper.svelte';
 	import type { SectionProps } from './types';
 
 	let { log, section, entries, onChange }: SectionProps = $props();
@@ -86,29 +94,31 @@ sanity (resolute values once resolute). The marks stack independently.
 				</FallbackImage>
 			</div>
 			<div class="flex min-w-0 flex-1 flex-col gap-2">
-				<div class="flex items-center justify-between gap-2">
-					<div class="flex min-w-0 items-center gap-2">
-						<p
-							class="text-sm font-semibold text-black dark:text-white"
-							class:line-through={st.nameCrossed}
-							class:opacity-60={st.nameCrossed}
-						>
-							{itemLabel(log, p.id)}
-						</p>
-						{#if st.mia}
-							<span
-								class="bg-secondary-500/15 text-secondary-700 dark:text-secondary-300 shrink-0 rounded px-1.5 py-0.5 text-[0.7rem] font-bold tracking-wide uppercase"
-								class:line-through={st.miaCrossed}
-								class:opacity-60={st.miaCrossed}>{m.archive_partner_mia()}</span
-							>
-						{/if}
-					</div>
+				<!-- Crossing off is a strikethrough button before what it crosses, as in the log lists. -->
+				<div class="flex min-w-0 items-center gap-2">
 					<Button
 						label={st.nameCrossed
 							? m.archive_partner_restore_name()
 							: m.archive_partner_cross_name()}
+						icon={FaIconType.Strikethrough}
+						hideLabel
+						highlighted={st.nameCrossed}
 						onClick={() => update(p.id, { nameCrossed: !st.nameCrossed })}
 					/>
+					<p
+						class="text-sm font-semibold text-black dark:text-white"
+						class:line-through={st.nameCrossed}
+						class:opacity-60={st.nameCrossed}
+					>
+						{itemLabel(log, p.id)}
+					</p>
+					{#if st.mia}
+						<span
+							class="bg-secondary-500/15 text-secondary-700 dark:text-secondary-300 shrink-0 rounded px-1.5 py-0.5 text-[0.7rem] font-bold tracking-wide uppercase"
+							class:line-through={st.miaCrossed}
+							class:opacity-60={st.miaCrossed}>{m.archive_partner_mia()}</span
+						>
+					{/if}
 				</div>
 
 				<div class="flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -117,7 +127,7 @@ sanity (resolute values once resolute). The marks stack independently.
 						checked={st.resolute}
 						onChange={() => update(p.id, { resolute: !st.resolute })}
 					/>
-					<div class="inline-flex items-center gap-2">
+					<div class="inline-flex items-center gap-1.5">
 						<Checkbox
 							label={m.archive_partner_mia()}
 							checked={st.mia}
@@ -129,28 +139,29 @@ sanity (resolute values once resolute). The marks stack independently.
 								label={st.miaCrossed
 									? m.archive_partner_restore_mia()
 									: m.archive_partner_cross_mia()}
+								icon={FaIconType.Strikethrough}
+								hideLabel
+								highlighted={st.miaCrossed}
 								onClick={() => update(p.id, { miaCrossed: !st.miaCrossed })}
 							/>
 						{/if}
 					</div>
 				</div>
 
-				<div class="flex gap-4">
+				<div class="flex flex-wrap gap-x-4 gap-y-2">
 					<div class="flex items-center gap-1.5">
-						<span class="text-primary-600 dark:text-primary-300 text-xs"
-							>{m.archive_partner_damage()}</span
-						>
+						<TraumaMark kind="physical" />
 						<Stepper
+							label={m.archive_partner_damage()}
 							value={st.damage}
 							max={mh || undefined}
 							onChange={(v) => update(p.id, { damage: v })}
 						/>
 					</div>
 					<div class="flex items-center gap-1.5">
-						<span class="text-primary-600 dark:text-primary-300 text-xs"
-							>{m.archive_partner_horror()}</span
-						>
+						<TraumaMark kind="mental" />
 						<Stepper
+							label={m.archive_partner_horror()}
 							value={st.horror}
 							max={ms || undefined}
 							onChange={(v) => update(p.id, { horror: v })}

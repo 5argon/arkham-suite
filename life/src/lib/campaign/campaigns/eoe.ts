@@ -1,6 +1,6 @@
-/** Edge of the Earth: the expedition team's fates, supplies, camps, Fatal Mirage memories and endings. */
+/** Edge of the Earth: the expedition team's fates, supplies, camps, Fatal Mirage memories, the seals of The Heart of Madness and endings. */
 import { getCampaignLog, isCleared, type CampaignLog } from '@5argon/arkham-campaign-data';
-import { noteKey, tallyNotes, tallyPlays, type Play } from '../records/play';
+import { noteKey, tallyNotes, tallyPlays, tallyValues, type Play } from '../records/play';
 import { bumpTally, ensureTally, extentOf, type Extent, type Tally } from '../utils/tally';
 import { defineCampaignBuilder, type CampaignBlobBase } from './define';
 
@@ -10,13 +10,21 @@ const MEMORIES_SECTION = 'memories_banished';
 const CRASH_KEY = noteKey('killed_in_plane_crash');
 const FROST_TOKEN = 'frost';
 const FATAL_MIRAGE_RUNS = ['fatal_mirage', 'fatal_mirage_2', 'fatal_mirage_3'];
+const HEART_OF_MADNESS_1 = 'the_heart_of_madness_part_1';
+/** The five seals of The Heart of Madness, Part I; The Other Side records under Seals Placed each
+ *  one that was activated on The Gate of Y'quaa when the game ended. */
+const SEALS = ['seal_a', 'seal_b', 'seal_c', 'seal_d', 'seal_e'];
+export const EOE_SEAL_COUNT = SEALS.length;
+/** The Gate of Y'quaa, where the seals are placed. */
+export const EOE_GATE_CODE = '08649';
 
 const NOTE = {
 	miasmaPlan: 'dr_kensler_has_a_plan',
 	miasmaEludes: 'truth_of_the_mirage_eludes_you',
 	iceFled: 'team_fled_to_the_mountains',
 	iceEscaped: 'team_barely_escaped_the_ice_shelf',
-	iceDefeated: 'team_defeated_the_hunting_creatures'
+	iceDefeated: 'team_defeated_the_hunting_creatures',
+	sealImproper: 'the_seal_was_used_improperly'
 } as const;
 
 /** "Confronted their demons" entries name a few members differently from the roster. */
@@ -63,6 +71,13 @@ export interface CampaignEoe extends CampaignBlobBase {
 		fled: Tally;
 		escaped: Tally;
 		defeated: Tally;
+	};
+	/** The Heart of Madness, Part I has no win or loss: it is a matter of how many seals you place. */
+	heartOfMadness: {
+		/** Seals placed (0 to 5) → plays that got through the scenario with that many. */
+		sealsPlaced: Record<string, Tally>;
+		/** Plays where a seal was used improperly (R3), which ends the campaign. */
+		improper: Tally;
 	};
 }
 
@@ -159,6 +174,21 @@ function demonEntries(log: CampaignLog): { key: string; member: string }[] {
 
 const banished = (p: Play, id: string) => p.has(`${MEMORIES_SECTION}.${id}`);
 
+/** Seals placed in a play that got through The Heart of Madness, Part I; null for one that never
+ *  reached it or used a seal improperly. No seal recorded is 0 once the play was there: its hidden
+ *  note, a seal recovered, its resolution or the log's route past it says so. */
+function sealsPlaced(p: Play): number | null {
+	if (p.has(NOTE.sealImproper)) return null;
+	const placed = SEALS.filter((s) => p.has(`seals_placed.${s}`)).length;
+	const reached =
+		placed > 0 ||
+		SEALS.some((s) => p.has(`seals_recovered.${s}`)) ||
+		p.has(`hidden.played_${HEART_OF_MADNESS_1}`) ||
+		!!p.resolution(HEART_OF_MADNESS_1) ||
+		!!p.rec.route?.some((id) => id === HEART_OF_MADNESS_1 || id === 'the_other_side');
+	return reached ? placed : null;
+}
+
 function banishedIn(p: Play): number | null {
 	const n = [...EOE_MEMORY_LOCATIONS, ...EOE_MEMORY_ENEMIES].filter((m) =>
 		banished(p, m.id)
@@ -246,6 +276,10 @@ export const buildEoe = defineCampaignBuilder<CampaignEoe>('eoe', (plays, log) =
 				escaped: NOTE.iceEscaped,
 				defeated: NOTE.iceDefeated
 			})
+		},
+		heartOfMadness: {
+			sealsPlaced: tallyValues(plays, sealsPlaced),
+			improper: tallyPlays(plays, (p) => p.has(NOTE.sealImproper))
 		}
 	};
 });

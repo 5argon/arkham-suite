@@ -402,6 +402,9 @@ export interface LogsSegment {
 	winLossRecord: WinLossRecord[];
 	endings: CampaignEndings[];
 	scenarios: CampaignScenarios[];
+	/** The same from the campaign log alone, for Log-only mode: resolutions where the log names
+	 *  them, no victory display. */
+	scenariosFromLog: CampaignScenarios[];
 	standaloneUsage: CampaignStandaloneUsage[];
 	standalones: StandaloneArchiveStat[];
 	/** Bespoke standalone pages' aggregates, by page key. */

@@ -44,6 +44,8 @@ export function defineCampaignBuilder<T extends CampaignBlobBase>(
 /** One ending of a campaign's finale and the plays that reached it. */
 export interface FinaleEnding {
 	id: string;
+	/** The ending's log key. */
+	ending: string;
 	kind: EndingKind;
 	/** The finale resolutions that are this ending. */
 	resolutions: string[];
@@ -87,6 +89,7 @@ export function tallyFinaleEndings(
 		if (!kind) throw new Error(`${log.db.code} has no ending ${ending}`);
 		return {
 			id,
+			ending: key,
 			kind,
 			resolutions,
 			tally: tallyPlays(plays, (p) => ended.get(p) === key && (only?.(p) ?? true)),

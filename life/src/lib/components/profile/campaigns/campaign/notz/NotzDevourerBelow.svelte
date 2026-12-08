@@ -29,7 +29,7 @@
 	empty={reached ? null : m.campaign_notz_devourer_empty()}
 >
 	{#snippet stats()}
-		<EndingsGrid {endings} heading={m.campaign_notz_devourer_heading()} />
+		<EndingsGrid {endings} campaignCode={ctx.family} heading={m.campaign_notz_devourer_heading()} />
 		<StatNumbers
 			rows={[
 				{

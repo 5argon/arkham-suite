@@ -28,6 +28,6 @@
 	empty={reached ? null : m.campaign_tfa_aeons_empty()}
 >
 	{#snippet stats()}
-		<EndingsGrid {endings} heading={m.campaign_tfa_aeons_heading()} />
+		<EndingsGrid {endings} campaignCode={ctx.family} heading={m.campaign_tfa_aeons_heading()} />
 	{/snippet}
 </ScenarioInfo>

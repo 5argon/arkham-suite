@@ -1,0 +1,68 @@
+{
+	"sheet": "tdc-2",
+	"campaign": "tdc",
+	"page": 2,
+	"size": [
+		612,
+		792
+	],
+	"ink": "#0c6b99",
+	"slots": [
+		{
+			"id": "item.locations.the_western_wall",
+			"kind": "check",
+			"x": 90,
+			"y": 657,
+			"s": 8,
+			"angle": -18.5
+		},
+		{
+			"id": "item.locations.the_drowned_quarter",
+			"kind": "check",
+			"x": 82.6,
+			"y": 724.4,
+			"s": 8,
+			"angle": -15.5
+		},
+		{
+			"id": "item.locations.the_apiary",
+			"kind": "check",
+			"x": 316,
+			"y": 624.9,
+			"s": 8,
+			"angle": -8
+		},
+		{
+			"id": "item.locations.the_grand_vault",
+			"kind": "check",
+			"x": 512.4,
+			"y": 592.8,
+			"s": 8,
+			"angle": -13
+		},
+		{
+			"id": "item.locations.court_of_the_ancients",
+			"kind": "check",
+			"x": 488.2,
+			"y": 469.2,
+			"s": 8,
+			"angle": -9
+		},
+		{
+			"id": "item.locations.obsidian_canyons",
+			"kind": "check",
+			"x": 320.7,
+			"y": 476.5,
+			"s": 8,
+			"angle": -12
+		},
+		{
+			"id": "item.locations.sepulchre_of_the_sleeper",
+			"kind": "check",
+			"x": 215.8,
+			"y": 597.2,
+			"s": 8,
+			"angle": -12.5
+		}
+	]
+}

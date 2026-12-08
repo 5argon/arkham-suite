@@ -78,8 +78,22 @@ export function readExtras(
 	return out;
 }
 
+/**
+ * Choices the Log tab asks because the campaign log prints them (TDC's task under each
+ * investigator's TASK/TASK PROGRESS), by `"scenario.choiceId"`. They are kept where Extra choices are
+ * but are log data: the Extra tab doesn't ask them and Log-only keeps them.
+ */
+export const LOG_TAB_CHOICES: ReadonlySet<string> = new Set([
+	'one_last_job.task_assignment',
+	'one_last_job.task_assignment_investigator'
+]);
+
+const isLogTabChoice = (l: CampaignLogEntry) =>
+	l.section === RESERVED.scenarioChoice && LOG_TAB_CHOICES.has(l.key);
+
+/** Whether the scenario has Extra answers; a Log-tab choice isn't one. */
 export function hasExtras(logs: LocalLog[], scenario: string): boolean {
-	return logs.some((l) => fieldOf(l, scenario) !== null);
+	return logs.some((l) => fieldOf(l, scenario) !== null && !isLogTabChoice(l));
 }
 
 /** Set one field; `null` or a blank value clears it. Numbers are stored as typed (non-numeric → 0). */
@@ -102,9 +116,10 @@ export function setExtra(
 	return replaceSection(logs, section, [...others, makeEntry(section, key, args)]);
 }
 
-/** Remove every Extra field of a scenario (an empty form, which is not the same as zeros). */
+/** Remove every Extra field of a scenario (an empty form, which is not the same as zeros). Log-tab
+ *  choices stay. */
 export function clearExtras(logs: LocalLog[], scenario: string): LocalLog[] {
-	return logs.filter((l) => fieldOf(l, scenario) === null);
+	return logs.filter((l) => fieldOf(l, scenario) === null || isLogTabChoice(l));
 }
 
 // ─── Choices with a bearer list ──────────────────────────────────────────────

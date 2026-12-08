@@ -68,6 +68,8 @@ type CampaignEntry<B> =
 			component: Component<CampaignWidgetProps<B>>;
 			props?: object;
 			title?: (c: RenderContext, blob: B | null) => string;
+			/** Leaves the widget out of the page. */
+			skip?: (c: RenderContext) => boolean;
 	  };
 
 /** A campaign widget whose component also takes fixed props, e.g. which villager it shows. */
@@ -86,14 +88,15 @@ export function campaignRenderers<F extends BespokeFamily>(
 	type B = NonNullable<BespokeBlobs[F]>;
 	return Object.fromEntries(
 		Object.entries(entries).map(([id, entry]) => {
-			const { component, props, title } =
+			const { component, props, title, skip } =
 				typeof entry === 'function'
-					? { component: entry, props: undefined, title: undefined }
+					? { component: entry, props: undefined, title: undefined, skip: undefined }
 					: entry;
 			const renderer: WidgetRenderer = {
 				component: component as Component<object>,
 				props: (c) => ({ ...props, blob: c.blob as B | null, ctx: c.ctx }),
-				title: title && ((c) => title(c, c.blob as B | null))
+				title: title && ((c) => title(c, c.blob as B | null)),
+				...(skip ? { skip } : {})
 			};
 			return [id, renderer];
 		})

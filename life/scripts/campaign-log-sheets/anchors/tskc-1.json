@@ -1,0 +1,909 @@
+{
+	"sheet": "tskc-1",
+	"size": [
+		612.0,
+		792.0
+	],
+	"image": [
+		1700,
+		2200
+	],
+	"spans": [
+		{
+			"text": "Campaign Notes",
+			"bbox": [
+				71.9,
+				297.4,
+				168.4,
+				338.1
+			],
+			"origin": [
+				74.0,
+				325.6
+			],
+			"angle": -6.7,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Keys",
+			"bbox": [
+				374.1,
+				274.4,
+				409.9,
+				306.8
+			],
+			"origin": [
+				375.4,
+				294.2
+			],
+			"angle": -4.2,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Permission granted to photocopy for personal use only. © 2022 FFG.",
+			"bbox": [
+				312.0,
+				764.8,
+				455.2,
+				778.5
+			],
+			"origin": [
+				312.1,
+				769.6
+			],
+			"angle": 2.8,
+			"size": 5.5,
+			"font": "ArnoPro-Regular"
+		},
+		{
+			"text": "Campaign Log also available for download at www.FantasyFlightGames.com",
+			"bbox": [
+				311.7,
+				770.8,
+				468.4,
+				785.2
+			],
+			"origin": [
+				311.8,
+				775.6
+			],
+			"angle": 2.8,
+			"size": 5.5,
+			"font": "ArnoPro-Regular"
+		},
+		{
+			"text": "TIME PASSED",
+			"bbox": [
+				367.6,
+				570.0,
+				511.3,
+				603.7
+			],
+			"origin": [
+				367.9,
+				591.1
+			],
+			"angle": 2.9,
+			"size": 21.0,
+			"font": "Albertus-ExtraBold"
+		},
+		{
+			"text": "Name of Paradimensional Artifact",
+			"bbox": [
+				284.0,
+				299.2,
+				416.3,
+				325.4
+			],
+			"origin": [
+				284.9,
+				321.9
+			],
+			"angle": -5.5,
+			"size": 11.0,
+			"font": "Mistral"
+		},
+		{
+			"text": "Bearer",
+			"bbox": [
+				451.5,
+				295.6,
+				477.6,
+				311.9
+			],
+			"origin": [
+				452.2,
+				308.1
+			],
+			"angle": -3.2,
+			"size": 12.0,
+			"font": "Mistral"
+		},
+		{
+			"text": "The Scarlet Keys",
+			"bbox": [
+				126.3,
+				20.2,
+				275.9,
+				64.3
+			],
+			"origin": [
+				126.4,
+				45.0
+			],
+			"angle": 0.5,
+			"size": 20.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Campaign Log:",
+			"bbox": [
+				40.3,
+				31.8,
+				106.7,
+				47.4
+			],
+			"origin": [
+				40.3,
+				43.5
+			],
+			"angle": 0.5,
+			"size": 13.6,
+			"font": "Teutonic"
+		},
+		{
+			"text": "INVESTIGATORS",
+			"bbox": [
+				258.9,
+				54.9,
+				342.1,
+				71.9
+			],
+			"origin": [
+				258.9,
+				67.5
+			],
+			"angle": 0.5,
+			"size": 14.7,
+			"font": "Teutonic"
+		},
+		{
+			"text": "PLAYER NAME",
+			"bbox": [
+				42.5,
+				70.6,
+				83.1,
+				78.1
+			],
+			"origin": [
+				42.5,
+				75.7
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "PLAYER NAME",
+			"bbox": [
+				173.3,
+				72.0,
+				213.8,
+				79.4
+			],
+			"origin": [
+				173.3,
+				77.2
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "PLAYER NAME",
+			"bbox": [
+				304.1,
+				73.0,
+				344.7,
+				80.8
+			],
+			"origin": [
+				304.1,
+				78.0
+			],
+			"angle": 0.8,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "PLAYER NAME",
+			"bbox": [
+				434.9,
+				74.2,
+				475.4,
+				81.6
+			],
+			"origin": [
+				434.9,
+				79.2
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "INVESTIGATOR",
+			"bbox": [
+				42.5,
+				94.0,
+				86.4,
+				101.5
+			],
+			"origin": [
+				42.5,
+				99.0
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "INVESTIGATOR",
+			"bbox": [
+				173.3,
+				95.3,
+				217.2,
+				102.8
+			],
+			"origin": [
+				173.3,
+				100.3
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "INVESTIGATOR",
+			"bbox": [
+				304.1,
+				95.6,
+				348.0,
+				103.1
+			],
+			"origin": [
+				304.1,
+				100.7
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "INVESTIGATOR",
+			"bbox": [
+				434.9,
+				97.8,
+				478.8,
+				105.3
+			],
+			"origin": [
+				434.9,
+				102.9
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "UNSPENT EXPERIENCE",
+			"bbox": [
+				42.5,
+				118.6,
+				109.3,
+				126.0
+			],
+			"origin": [
+				42.5,
+				123.8
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "UNSPENT EXPERIENCE",
+			"bbox": [
+				173.3,
+				118.9,
+				240.1,
+				126.6
+			],
+			"origin": [
+				173.3,
+				124.0
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "UNSPENT EXPERIENCE",
+			"bbox": [
+				304.1,
+				120.0,
+				370.9,
+				127.6
+			],
+			"origin": [
+				304.1,
+				125.0
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "UNSPENT EXPERIENCE",
+			"bbox": [
+				434.9,
+				121.2,
+				501.7,
+				128.6
+			],
+			"origin": [
+				434.9,
+				126.4
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "TRAUMA",
+			"bbox": [
+				42.5,
+				141.2,
+				68.3,
+				148.5
+			],
+			"origin": [
+				42.5,
+				146.2
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "TRAUMA",
+			"bbox": [
+				173.3,
+				141.5,
+				199.1,
+				148.8
+			],
+			"origin": [
+				173.3,
+				146.5
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "TRAUMA",
+			"bbox": [
+				304.1,
+				143.2,
+				329.9,
+				150.6
+			],
+			"origin": [
+				304.1,
+				148.3
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "TRAUMA",
+			"bbox": [
+				434.8,
+				144.1,
+				460.7,
+				151.6
+			],
+			"origin": [
+				434.9,
+				149.4
+			],
+			"angle": -0.6,
+			"size": 5.7,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Physical)",
+			"bbox": [
+				85.7,
+				141.8,
+				111.0,
+				149.1
+			],
+			"origin": [
+				85.7,
+				146.8
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Physical)",
+			"bbox": [
+				216.5,
+				143.2,
+				241.8,
+				150.5
+			],
+			"origin": [
+				216.5,
+				148.2
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Physical)",
+			"bbox": [
+				348.3,
+				143.9,
+				373.6,
+				151.3
+			],
+			"origin": [
+				348.3,
+				149.0
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Physical)",
+			"bbox": [
+				478.1,
+				144.8,
+				503.4,
+				152.2
+			],
+			"origin": [
+				478.1,
+				149.9
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Mental)",
+			"bbox": [
+				132.9,
+				141.8,
+				156.2,
+				149.1
+			],
+			"origin": [
+				132.9,
+				146.8
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Mental)",
+			"bbox": [
+				264.9,
+				143.2,
+				286.9,
+				150.5
+			],
+			"origin": [
+				264.9,
+				148.2
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Mental)",
+			"bbox": [
+				394.7,
+				143.9,
+				416.7,
+				151.3
+			],
+			"origin": [
+				394.7,
+				149.0
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Mental)",
+			"bbox": [
+				523.5,
+				144.1,
+				545.6,
+				151.5
+			],
+			"origin": [
+				523.5,
+				149.2
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "EARNED STORY ASSETS/WEAKNESSES",
+			"bbox": [
+				42.5,
+				174.3,
+				149.5,
+				181.8
+			],
+			"origin": [
+				42.5,
+				179.6
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "EARNED STORY ASSETS/WEAKNESSES",
+			"bbox": [
+				173.3,
+				174.6,
+				280.3,
+				182.5
+			],
+			"origin": [
+				173.3,
+				179.6
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "EARNED STORY ASSETS/WEAKNESSES",
+			"bbox": [
+				304.0,
+				175.5,
+				412.4,
+				184.3
+			],
+			"origin": [
+				304.1,
+				180.6
+			],
+			"angle": 0.8,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "EARNED STORY ASSETS/WEAKNESSES",
+			"bbox": [
+				434.9,
+				177.1,
+				541.9,
+				184.6
+			],
+			"origin": [
+				434.9,
+				182.4
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "CHAOS BAG",
+			"bbox": [
+				188.0,
+				598.6,
+				257.5,
+				639.2
+			],
+			"origin": [
+				192.9,
+				634.1
+			],
+			"angle": -18.5,
+			"size": 14.2,
+			"font": "MinionPro-BoldCnIt"
+		},
+		{
+			"text": "The Eye of Ravens",
+			"bbox": [
+				310.1,
+				319.5,
+				375.2,
+				338.5
+			],
+			"origin": [
+				310.9,
+				334.8
+			],
+			"angle": -4.2,
+			"size": 11.5,
+			"font": "Mistral"
+		},
+		{
+			"text": "The Last Blossom",
+			"bbox": [
+				311.4,
+				337.2,
+				376.9,
+				356.2
+			],
+			"origin": [
+				312.2,
+				352.6
+			],
+			"angle": -4.2,
+			"size": 11.5,
+			"font": "Mistral"
+		},
+		{
+			"text": "The Light of Pharos",
+			"bbox": [
+				312.7,
+				354.8,
+				381.4,
+				374.0
+			],
+			"origin": [
+				313.5,
+				370.3
+			],
+			"angle": -4.2,
+			"size": 11.5,
+			"font": "Mistral"
+		},
+		{
+			"text": "The Sable Glass",
+			"bbox": [
+				314.1,
+				373.3,
+				372.1,
+				391.7
+			],
+			"origin": [
+				314.8,
+				388.1
+			],
+			"angle": -4.2,
+			"size": 11.5,
+			"font": "Mistral"
+		},
+		{
+			"text": "The Weeping Lady",
+			"bbox": [
+				315.4,
+				390.5,
+				380.9,
+				409.5
+			],
+			"origin": [
+				316.2,
+				405.8
+			],
+			"angle": -4.2,
+			"size": 11.5,
+			"font": "Mistral"
+		},
+		{
+			"text": "The Twisted Antiprism",
+			"bbox": [
+				316.7,
+				407.1,
+				397.6,
+				427.2
+			],
+			"origin": [
+				317.5,
+				423.6
+			],
+			"angle": -4.2,
+			"size": 11.5,
+			"font": "Mistral"
+		},
+		{
+			"text": "The Shade Reaper",
+			"bbox": [
+				318.0,
+				426.0,
+				383.6,
+				445.0
+			],
+			"origin": [
+				318.8,
+				441.3
+			],
+			"angle": -4.2,
+			"size": 11.5,
+			"font": "Mistral"
+		},
+		{
+			"text": "The Mirroring Blade",
+			"bbox": [
+				319.3,
+				442.9,
+				396.3,
+				462.7
+			],
+			"origin": [
+				320.1,
+				459.1
+			],
+			"angle": -4.2,
+			"size": 11.5,
+			"font": "Mistral"
+		},
+		{
+			"text": "The Bale Engine",
+			"bbox": [
+				320.6,
+				462.1,
+				378.0,
+				480.5
+			],
+			"origin": [
+				321.4,
+				476.8
+			],
+			"angle": -4.2,
+			"size": 11.5,
+			"font": "Mistral"
+		},
+		{
+			"text": "The Ruinous Chime",
+			"bbox": [
+				322.0,
+				478.7,
+				395.2,
+				498.2
+			],
+			"origin": [
+				322.8,
+				494.6
+			],
+			"angle": -4.2,
+			"size": 11.5,
+			"font": "Mistral"
+		},
+		{
+			"text": "The Wellspring of Fortune",
+			"bbox": [
+				323.3,
+				494.4,
+				423.3,
+				516.0
+			],
+			"origin": [
+				324.1,
+				512.3
+			],
+			"angle": -4.2,
+			"size": 11.5,
+			"font": "Mistral"
+		},
+		{
+			"text": "α",
+			"bbox": [
+				527.7,
+				613.9,
+				538.7,
+				639.6
+			],
+			"origin": [
+				528.0,
+				631.5
+			],
+			"angle": 3.0,
+			"size": 20.0,
+			"font": "ArnoPro-Bold"
+		},
+		{
+			"text": "β",
+			"bbox": [
+				333.6,
+				667.9,
+				345.1,
+				693.6
+			],
+			"origin": [
+				334.0,
+				685.5
+			],
+			"angle": 3.0,
+			"size": 20.0,
+			"font": "ArnoPro-Bold"
+		},
+		{
+			"text": "γ",
+			"bbox": [
+				395.5,
+				702.8,
+				407.1,
+				728.5
+			],
+			"origin": [
+				395.9,
+				720.4
+			],
+			"angle": 3.0,
+			"size": 20.0,
+			"font": "ArnoPro-Bold"
+		},
+		{
+			"text": "ω",
+			"bbox": [
+				519.2,
+				740.5,
+				533.2,
+				766.3
+			],
+			"origin": [
+				519.6,
+				758.1
+			],
+			"angle": 3.0,
+			"size": 20.0,
+			"font": "ArnoPro-Bold"
+		},
+		{
+			"text": "ε",
+			"bbox": [
+				400.2,
+				639.2,
+				409.4,
+				664.7
+			],
+			"origin": [
+				400.6,
+				656.7
+			],
+			"angle": 3.0,
+			"size": 20.0,
+			"font": "ArnoPro-Bold"
+		},
+		{
+			"text": "ζ",
+			"bbox": [
+				494.1,
+				676.2,
+				502.8,
+				701.8
+			],
+			"origin": [
+				494.5,
+				693.8
+			],
+			"angle": 3.0,
+			"size": 20.0,
+			"font": "ArnoPro-Bold"
+		}
+	]
+}

@@ -25,9 +25,9 @@ The settings are saved with the database in its `.ahlifedb`. A compiled `.ahlife
 
 ### Log-only Mode
 
-For pen-and-paper players who skip the Extra tab. **Hide widgets and sections that need the Extra tab** leaves the campaign pages with what the campaign log holds. Decks still show, in a campaign or detached. It is off to start.
+For pen-and-paper players who skip the Extra tab. **Hide widgets and sections that need the Extra tab** leaves the campaign pages with what the campaign log holds. A resolution still counts where the log's notes name it. Decks still show, in a campaign or detached. It is off to start. [Log-only Mode](/guides/log-only-mode) lists what each campaign's log tells.
 
-![The Dancing Mad widget of The Scarlet Keys. Off, it shows the Extra tab's variants, resolutions and victory points. On, only what the campaign log holds](./log-only.webp)
+![The Dancing Mad widget of The Scarlet Keys. Off, with the Extra tab's R2, the victory points and the routes. On, only what the log tells: the same plays, results and variants, and R1 but not R2](./log-only.webp)
 
 ### Names and Dates
 
@@ -80,6 +80,18 @@ Only campaigns of the groups you tick count, whatever products you own: **Chapte
 **Show trauma, death, and insanity** shows the trauma recorded on each campaign deck, and whether the campaign killed, drove insane or devoured its investigator, on the Investigators pages and each investigator's page. [Editing a Campaign](/guides/archive/editing#trauma-death-and-insanity) shows how to record them. It is on to start.
 
 ![Roland Banks's Death and Insanity and Trauma: 3 decks driven insane, and the physical and mental trauma of all his decks](./death-insanity.webp)
+
+### Succeed and Failed
+
+Which resolutions of a scenario count as a success or a failure is our own reading of each scenario. **Show Succeed and Failed** shows them in the scenario widgets, the version tables and the Standalones pages. Untick it if you read them differently: plays take their place, and the resolutions you reached still show. It is on to start.
+
+![The Dancing Mad widget with Succeed and Failed counts, then with only how often it was played](./scenario-outcomes.webp)
+
+### Wins and Losses
+
+Which ending of a campaign is a win, a loss or special is our own reading too. **Show wins, losses and special endings** shows it. Untick it and every ending face becomes the ending's number in book order, with the same name when you hover. Everything counted from wins goes: Campaign Clears, the Win/Loss Record, the clear marks on Campaign Overview and the Core Set only clears of The Night of the Zealot. It is on to start.
+
+![Campaign Overview and the Calendar with ending faces and clear marks, then with numbered endings and every played campaign lit](./campaign-outcomes.webp)
 
 ## Player Cards tab
 

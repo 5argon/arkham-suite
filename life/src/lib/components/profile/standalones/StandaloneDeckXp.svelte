@@ -1,4 +1,4 @@
-<!-- @component How much experience the decks brought to a standalone scenario, and the leanest tier that won. -->
+<!-- @component How much experience the decks brought to a standalone scenario, and the leanest tier that won (unless the profile hides scenario outcomes). -->
 <script lang="ts">
 	import type { StandaloneArchiveStat } from '$lib/campaign/outcomes/standalone-archives';
 	import { XP_TIERS } from '$lib/campaign/utils/deck-experience';
@@ -11,8 +11,11 @@
 		type WidgetTableColumn
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import { profileOutcomes } from '$lib/components/profile/_framework/profile-outcomes';
 
 	let { stat }: { stat: StandaloneArchiveStat | null } = $props();
+
+	const outcomes = profileOutcomes();
 
 	const rows = $derived(
 		stat
@@ -34,7 +37,7 @@
 		{#snippet row(r)}
 			<td class="{widgetTableCell} text-black dark:text-white">
 				{r.label}
-				{#if stat?.bestWinTier === r.tier}
+				{#if outcomes.scenario && stat?.bestWinTier === r.tier}
 					<span class="{COUNT_ACCENT} text-xs">· {m.standalones_best_win()}</span>
 				{/if}
 			</td>

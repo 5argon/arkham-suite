@@ -1,0 +1,142 @@
+{
+	"sheet": "tfa-2",
+	"campaign": "tfa",
+	"page": 2,
+	"size": [
+		540,
+		540
+	],
+	"ink": "#016590",
+	"slots": [
+		{
+			"id": "scenario.tfa_prologue",
+			"kind": "check",
+			"x": 287.9,
+			"y": 39.7,
+			"s": 8.5,
+			"angle": 6.5
+		},
+		{
+			"id": "scenario.the_untamed_wilds",
+			"kind": "check",
+			"x": 298.2,
+			"y": 65.8,
+			"s": 8.5,
+			"angle": 6.5
+		},
+		{
+			"id": "scenario.tfa_interlude1",
+			"kind": "check",
+			"x": 306,
+			"y": 91.9,
+			"s": 8.5,
+			"angle": 6.5
+		},
+		{
+			"id": "scenario.the_doom_of_eztli",
+			"kind": "check",
+			"x": 303.6,
+			"y": 118.1,
+			"s": 8.5,
+			"angle": 6.5
+		},
+		{
+			"id": "scenario.tfa_interlude2",
+			"kind": "check",
+			"x": 306.2,
+			"y": 142,
+			"s": 8.5,
+			"angle": 6.5
+		},
+		{
+			"id": "scenario.threads_of_fate",
+			"kind": "check",
+			"x": 308.4,
+			"y": 167.8,
+			"s": 8.5,
+			"angle": 6.5
+		},
+		{
+			"id": "scenario.the_boundary_beyond",
+			"kind": "check",
+			"x": 295.9,
+			"y": 191,
+			"s": 8.5,
+			"angle": 6.5
+		},
+		{
+			"id": "scenario.tfa_interlude3",
+			"kind": "check",
+			"x": 302.2,
+			"y": 217.9,
+			"s": 8.5,
+			"angle": 6.5
+		},
+		{
+			"id": "scenario.heart_of_the_elders_part_1",
+			"kind": "check",
+			"x": 328.8,
+			"y": 245.2,
+			"s": 8.5,
+			"angle": 6.5
+		},
+		{
+			"id": "scenario.the_city_of_archives",
+			"kind": "check",
+			"x": 325.5,
+			"y": 269.9,
+			"s": 8.5,
+			"angle": 6.5
+		},
+		{
+			"id": "scenario.tfa_interlude4",
+			"kind": "check",
+			"x": 310.7,
+			"y": 293.2,
+			"s": 8.5,
+			"angle": 6.5
+		},
+		{
+			"id": "scenario.the_depths_of_yoth",
+			"kind": "check",
+			"x": 307.6,
+			"y": 318.2,
+			"s": 8.5,
+			"angle": 6.5
+		},
+		{
+			"id": "scenario.tfa_interlude5",
+			"kind": "check",
+			"x": 300.6,
+			"y": 342,
+			"s": 8.5,
+			"angle": 6.5
+		},
+		{
+			"id": "scenario.shattered_aeons",
+			"kind": "check",
+			"x": 296.3,
+			"y": 366.6,
+			"s": 8.5,
+			"angle": 6.5
+		},
+		{
+			"id": "scenario.tfa_epilogue",
+			"kind": "check",
+			"x": 287.1,
+			"y": 390.8,
+			"s": 8.5,
+			"angle": 6.5
+		},
+		{
+			"id": "killed",
+			"kind": "area",
+			"x": 165,
+			"y": 463,
+			"w": 225,
+			"h": 56,
+			"size": 9,
+			"angle": 3
+		}
+	]
+}

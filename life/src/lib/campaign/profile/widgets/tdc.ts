@@ -13,7 +13,7 @@ export default campaignWidgets(
 		},
 		{ id: 'tdcFold', slug: 'the-fold', label: m.widget_tdc_fold },
 		{ id: 'tdcArtifacts', slug: 'eldritch-artifacts', label: m.widget_tdc_artifacts },
-		{ id: 'tdcTasks', slug: 'side-tasks', label: m.widget_tdc_tasks, nonLog: 'partial' },
+		{ id: 'tdcTasks', slug: 'side-tasks', label: m.widget_tdc_tasks },
 		{ id: 'tdcOneLastJob', slug: 'one-last-job', scenario: 'one_last_job' },
 		{ id: 'tdcWesternWall', slug: 'the-western-wall', scenario: 'the_western_wall' },
 		{ id: 'tdcDrownedQuarter', slug: 'the-drowned-quarter', scenario: 'the_drowned_quarter' },

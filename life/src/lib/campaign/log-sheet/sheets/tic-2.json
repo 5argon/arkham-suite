@@ -1,0 +1,221 @@
+{
+	"sheet": "tic-2",
+	"campaign": "tic",
+	"page": 2,
+	"size": [
+		540,
+		540
+	],
+	"ink": "#016590",
+	"slots": [
+		{
+			"id": "scenario.the_pit_of_despair",
+			"kind": "check",
+			"x": 72.4,
+			"y": 62.5,
+			"s": 6.5,
+			"angle": -2.5
+		},
+		{
+			"id": "scenario.the_vanishing_of_elina_harper",
+			"kind": "check",
+			"x": 90.6,
+			"y": 111.6,
+			"s": 7,
+			"angle": 1.5
+		},
+		{
+			"id": "scenario.in_too_deep",
+			"kind": "check",
+			"x": 67.9,
+			"y": 169.2,
+			"s": 6.5,
+			"angle": -2.5
+		},
+		{
+			"id": "scenario.devil_reef",
+			"kind": "check",
+			"x": 92.8,
+			"y": 189.3,
+			"s": 6.5,
+			"angle": 1
+		},
+		{
+			"id": "scenario.horror_in_high_gear",
+			"kind": "check",
+			"x": 63.1,
+			"y": 245.3,
+			"s": 7,
+			"angle": -3.5
+		},
+		{
+			"id": "scenario.a_light_in_the_fog",
+			"kind": "check",
+			"x": 65.6,
+			"y": 270.9,
+			"s": 6.5,
+			"angle": -2.5
+		},
+		{
+			"id": "scenario.the_lair_of_dagon",
+			"kind": "check",
+			"x": 76.1,
+			"y": 310.4,
+			"s": 7.5,
+			"angle": -7.5
+		},
+		{
+			"id": "scenario.into_the_maelstrom",
+			"kind": "check",
+			"x": 71.1,
+			"y": 350.5,
+			"s": 6,
+			"angle": 1.5
+		},
+		{
+			"id": "scenario.puzzle_pieces",
+			"kind": "check",
+			"x": 91.5,
+			"y": 80.5,
+			"s": 7,
+			"angle": -4
+		},
+		{
+			"id": "scenario.the_syzygy",
+			"kind": "check",
+			"x": 95.5,
+			"y": 147.8,
+			"s": 7,
+			"angle": 0
+		},
+		{
+			"id": "scenario.beneath_the_waves",
+			"kind": "check",
+			"x": 95.4,
+			"y": 217.6,
+			"s": 7,
+			"angle": 0
+		},
+		{
+			"id": "scenario.hidden_truths",
+			"kind": "check",
+			"x": 95.3,
+			"y": 333.8,
+			"s": 7,
+			"angle": 0
+		},
+		{
+			"id": "scenario.tic_epilogue",
+			"kind": "check",
+			"x": 85.4,
+			"y": 374.7,
+			"s": 7,
+			"angle": -2.5
+		},
+		{
+			"id": "item.possible_suspects.burnham",
+			"kind": "check",
+			"x": 60.8,
+			"y": 472.7,
+			"s": 6.5,
+			"angle": -6.5
+		},
+		{
+			"id": "item.possible_suspects.gilman",
+			"kind": "check",
+			"x": 61.6,
+			"y": 490.2,
+			"s": 6.5,
+			"angle": -6.5
+		},
+		{
+			"id": "item.possible_suspects.little",
+			"kind": "check",
+			"x": 62.8,
+			"y": 508.7,
+			"s": 6.5,
+			"angle": -6.5
+		},
+		{
+			"id": "item.possible_suspects.marsh",
+			"kind": "check",
+			"x": 141.7,
+			"y": 462.1,
+			"s": 6.5,
+			"angle": -6.5
+		},
+		{
+			"id": "item.possible_suspects.allen",
+			"kind": "check",
+			"x": 142.7,
+			"y": 481,
+			"s": 6.5,
+			"angle": -6.5
+		},
+		{
+			"id": "item.possible_suspects.friendly",
+			"kind": "check",
+			"x": 143.3,
+			"y": 500,
+			"s": 6.5,
+			"angle": -6.5
+		},
+		{
+			"id": "item.possible_hideouts.innsmouth_jail",
+			"kind": "check",
+			"x": 228.6,
+			"y": 452.2,
+			"s": 6.5,
+			"angle": -6.5
+		},
+		{
+			"id": "item.possible_hideouts.shoreward_slums",
+			"kind": "check",
+			"x": 230.4,
+			"y": 472.9,
+			"s": 6.5,
+			"angle": -6.5
+		},
+		{
+			"id": "item.possible_hideouts.sawbone_alley",
+			"kind": "check",
+			"x": 233.8,
+			"y": 492.3,
+			"s": 6.5,
+			"angle": -6.5
+		},
+		{
+			"id": "item.possible_hideouts.house_on_water_street",
+			"kind": "check",
+			"x": 309.2,
+			"y": 444,
+			"s": 6.5,
+			"angle": -6.5
+		},
+		{
+			"id": "item.possible_hideouts.order_of_dagon",
+			"kind": "check",
+			"x": 310.8,
+			"y": 463.4,
+			"s": 6.5,
+			"angle": -6.5
+		},
+		{
+			"id": "item.possible_hideouts.new_church_green",
+			"kind": "check",
+			"x": 312.5,
+			"y": 484.2,
+			"s": 6.5,
+			"angle": -6.5
+		},
+		{
+			"id": "chaosBag",
+			"kind": "area",
+			"x": 433,
+			"y": 292,
+			"w": 88,
+			"h": 96,
+			"size": 9
+		}
+	]
+}

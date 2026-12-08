@@ -45,6 +45,18 @@ describe('shownSettings', () => {
 		expect(shown.logOnly).toBe(true);
 	});
 
+	it('hides campaigns for a viewer who hides them, keeping the player cards as compiled', () => {
+		const shown = shownSettings(stored(), FULL, { hideCampaigns: true });
+		expect(shown.showCampaigns).toBe(false);
+		expect(shown.showPlayerCards).toBe(false);
+		expect(shown.logOnly).toBe(false);
+		expect(shown.campaignLogOnly).toEqual({});
+		const cards = shownSettings({ ...stored(), showPlayerCards: true }, FULL, {
+			hideCampaigns: true
+		});
+		expect(cards.showPlayerCards).toBe(true);
+	});
+
 	it('never changes the stored settings', () => {
 		const s = stored();
 		const before = structuredClone(s);

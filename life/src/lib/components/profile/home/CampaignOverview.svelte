@@ -1,4 +1,4 @@
-<!-- @component Every owned or played campaign as a square of its art, grouped by chapter, under a summary of the plays: lit once won, marked with the hardest difficulty won, ringed in gold once its best ending was reached. A difficulty picker narrows it all to one tracked difficulty. -->
+<!-- @component Every owned or played campaign as a square of its art, grouped by chapter, under a summary of the plays: lit once won, marked with the hardest difficulty won, ringed in gold once its best ending was reached. A difficulty picker narrows it all to one tracked difficulty. When the profile hides campaign outcomes, a square lights once played and its endings go by number. -->
 <script lang="ts">
 	import { Dropdown, HoverTooltip } from '@5argon/arkham-life-ui';
 	import {
@@ -38,6 +38,9 @@
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import type { ProfileCampaign } from '$lib/profile/profile-types';
 	import * as m from '$lib/paraglide/messages.js';
+	import { outcomeLabel } from '$lib/campaign/outcomes/outcome-label';
+	import { endingNumber } from '$lib/campaign/outcomes/ending-numbers';
+	import { profileOutcomes } from '$lib/components/profile/_framework/profile-outcomes';
 
 	let {
 		grid,
@@ -61,6 +64,8 @@
 	} = $props();
 
 	const profile = getProfileContext();
+	/** Off, nothing says which ending is a win: tiles light by plays, endings go by number. */
+	const outcomes = profileOutcomes();
 	const tiers = $derived(
 		ALL_DIFFICULTIES.filter((t) => trackedTierList(trackedDifficulties).includes(t))
 	);
@@ -103,17 +108,28 @@
 			? m.home_overview_return_to_share({ original: all - returnTo, returnTo })
 			: '';
 	function lines(tile: OverviewTile): string[] {
-		return [
+		const played = [
 			tallyDetail(tally(tile.plays, tile.playsByDifficulty), m.home_overview_not_played, (times) =>
 				m.home_overview_played({ times })
 			),
-			share(tile, tile.plays, tile.returnTo?.plays ?? 0),
+			share(tile, tile.plays, tile.returnTo?.plays ?? 0)
+		];
+		if (!outcomes.campaign) return played.filter(Boolean);
+		return [
+			...played,
 			tallyDetail(tally(tile.wins, tile.winsByDifficulty), m.home_overview_not_cleared, (times) =>
 				m.home_overview_cleared({ times })
 			),
 			share(tile, tile.wins, tile.returnTo?.wins ?? 0),
 			tile.bestReached ? m.home_overview_best_reached() : ''
 		].filter(Boolean);
+	}
+	/** A tile's endings to list: best kind first, or in book order when outcomes are hidden. */
+	function tileEndings(tile: OverviewTile) {
+		const shown = tile.endings.filter((x) => !(logOnly && x.nonLog));
+		if (outcomes.campaign) return shown;
+		const n = (key: string) => endingNumber(tile.family, key) ?? Number.MAX_SAFE_INTEGER;
+		return [...shown].sort((a, b) => n(a.key) - n(b.key));
 	}
 
 	const dates = profileDates();
@@ -156,20 +172,22 @@
 					{/each}
 				</dd>
 			{/if}
-			<dt class="text-primary-500 dark:text-primary-400 text-xs">{m.home_overview_endings()}</dt>
-			<dd class="flex flex-wrap items-center gap-x-3 gap-y-1">
-				{#each ENDING_KIND_ORDER as kind (kind)}
-					<span class="flex items-center gap-1 {summary.levels[kind] ? '' : UNREACHED}">
-						<OutcomeFace
-							{kind}
-							label={m.home_overview_ending_level({ kind })}
-							reached={summary.levels[kind] > 0}
-							size="text-base"
-						/>
-						<span class="tabular-nums">×{summary.levels[kind]}</span>
-					</span>
-				{/each}
-			</dd>
+			{#if outcomes.campaign}
+				<dt class="text-primary-500 dark:text-primary-400 text-xs">{m.shared_outcomes()}</dt>
+				<dd class="flex flex-wrap items-center gap-x-3 gap-y-1">
+					{#each ENDING_KIND_ORDER as kind (kind)}
+						<span class="flex items-center gap-1 {summary.levels[kind] ? '' : UNREACHED}">
+							<OutcomeFace
+								{kind}
+								label={outcomeLabel(kind)}
+								reached={summary.levels[kind] > 0}
+								size="text-base"
+							/>
+							<span class="tabular-nums">×{summary.levels[kind]}</span>
+						</span>
+					{/each}
+				</dd>
+			{/if}
 			{#if summary.byPlayers.length}
 				<dt class="text-primary-500 dark:text-primary-400 text-xs">{m.home_overview_players()}</dt>
 				<dd class="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -210,15 +228,18 @@
 								{href}
 								role={href ? undefined : 'img'}
 								aria-label={tile.name}
-								class="block overflow-hidden rounded {tile.bestReached
+								class="block overflow-hidden rounded {outcomes.campaign && tile.bestReached
 									? 'ring-offset-primary-50 dark:ring-offset-primary-900 shadow-[0_0_10px] ring-2 shadow-amber-400/60 ring-amber-400 ring-offset-2'
 									: 'ring-primary-500/70 dark:ring-primary-600 ring-1'}"
 								onmouseenter={(e: MouseEvent) =>
 									(hovered = { family: tile.family, el: e.currentTarget as HTMLElement })}
 								onmouseleave={() => (hovered = null)}
 							>
-								<CampaignSquare campaignCode={code} dimmed={!tile.lit}>
-									{#if tile.topTier}
+								<CampaignSquare
+									campaignCode={code}
+									dimmed={outcomes.campaign ? !tile.lit : !tile.plays}
+								>
+									{#if outcomes.campaign && tile.topTier}
 										<span class="absolute top-1 right-1">
 											<DifficultyCoin difficulty={tile.topTier} size="size-7" />
 										</span>
@@ -250,9 +271,15 @@
 				{/each}
 				{#if hoveredTile.endings.length}
 					<ul class="border-primary-200 dark:border-primary-700 mt-1.5 space-y-0.5 border-t pt-1.5">
-						{#each hoveredTile.endings.filter((x) => !(logOnly && x.nonLog)) as e, i (i)}
+						{#each tileEndings(hoveredTile) as e, i (i)}
 							<li class="flex items-center gap-1.5 {e.count ? '' : UNREACHED}">
-								<OutcomeFace kind={e.kind} label={e.text} reached={e.count > 0} size="text-sm" />
+								<OutcomeFace
+									kind={e.kind}
+									label={e.text}
+									reached={e.count > 0}
+									size="text-sm"
+									ending={{ campaignCode: hoveredTile.family, key: e.key }}
+								/>
 								<span class="min-w-0 flex-1 truncate">{capitalizeFirst(e.text)}</span>
 								{#if e.count}<span class="tabular-nums">×{e.count}</span>{/if}
 							</li>

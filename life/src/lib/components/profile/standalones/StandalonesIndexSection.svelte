@@ -5,17 +5,19 @@
 	import type { StandaloneArchiveStat } from '$lib/campaign/outcomes/standalone-archives';
 	import { NavTile, ProfilePane, WidgetEmpty } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import { profileOutcomes } from '$lib/components/profile/_framework/profile-outcomes';
 
 	const href = (base: string, s: StandaloneArchiveStat): string =>
 		s.source === 'pack'
 			? `${base}/standalones/pack/${s.scenario}`
 			: `${base}/standalones/campaign/${s.catalogueCode}/${s.scenario}`;
 
+	const outcomes = profileOutcomes();
 	const detail = (s: StandaloneArchiveStat): string =>
 		[
 			m.campaigns_plays({ count: s.plays.total }),
-			s.unwinnable ? '' : m.standalones_record({ won: s.won, lost: s.lost }),
-			s.bestWinTier ? m.standalones_best_win_tier({ tier: s.bestWinTier }) : ''
+			s.unwinnable || !outcomes.scenario ? '' : m.standalones_record({ won: s.won, lost: s.lost }),
+			s.bestWinTier && outcomes.scenario ? m.standalones_best_win_tier({ tier: s.bestWinTier }) : ''
 		]
 			.filter(Boolean)
 			.join(' · ');

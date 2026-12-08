@@ -2,7 +2,9 @@
 @component
 A scenario passport: plays and Succeed/Failed in the corner, resolutions reached and the reward
 highscore, the caller's `stats`, the scenario's achievements, then `children`. The scenario's name
-and icon are on the widget frame.
+and icon are on the widget frame. Under log-only the plays, results and resolutions are what the
+campaign log alone tells, and the highscore hides. When the profile hides scenario outcomes, the
+corner shows plays in place of Succeed and Failed.
 -->
 <script lang="ts" module>
 	export interface HeaderCard {
@@ -18,6 +20,7 @@ and icon are on the widget frame.
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { getCampaignLog } from '@5argon/arkham-campaign-data';
+	import { profileOutcomes } from '$lib/components/profile/_framework/profile-outcomes';
 	import { difficultyLabel, nTimes, orderedDifficulties } from '$lib/campaign/utils/difficulty';
 	import { resolutionShort } from '$lib/campaign/utils/resolutions';
 	import { scenarioMeta } from '$lib/campaign/utils/scenario-meta';
@@ -93,7 +96,8 @@ and icon are on the widget frame.
 
 	const resolutionIds = $derived(stat?.resolutions ?? []);
 	const verdicts = $derived(stat?.verdicts ?? {});
-	const showResolutions = $derived(!logOnly && !hideResolutions && resolutionIds.length > 0);
+	// Under log-only, `ctx.scenarios` holds what the campaign log alone tells.
+	const showResolutions = $derived(!hideResolutions && resolutionIds.length > 0);
 	const resolutionsWith = (verdict: string) =>
 		Object.keys(verdicts)
 			.filter((r) => verdicts[r] === verdict)
@@ -113,17 +117,19 @@ and icon are on the widget frame.
 			.join(' · ');
 	});
 
+	/** Off, Succeed and Failed are left out and the plays count stands in for them. */
+	const outcomes = profileOutcomes();
 	const playsStat = $derived<Tally | null>(
-		plays ?? (showPlays ? (stat?.plays ?? { total: 0, byDifficulty: {} }) : null)
+		plays ??
+			(showPlays || !outcomes.scenario ? (stat?.plays ?? { total: 0, byDifficulty: {} }) : null)
 	);
-	const succeed = $derived(stat?.succeed ?? null);
-	const failed = $derived(stat?.failed ?? null);
+	const succeed = $derived(outcomes.scenario ? (stat?.succeed ?? null) : null);
+	const failed = $derived(outcomes.scenario ? (stat?.failed ?? null) : null);
 	const neverPlayed = $derived(
 		!!playsStat && !playsStat.total && !succeed?.total && !failed?.total
 	);
 	const showCorner = $derived(
-		!logOnly &&
-			(!!playsStat?.total || !!succeed?.total || !!failed?.total || neverPlayed || !!cornerExtra)
+		!!playsStat?.total || !!succeed?.total || !!failed?.total || neverPlayed || !!cornerExtra
 	);
 	const hasHeaderLead = $derived(!!headerMeta || !!location || headerCards.length > 0);
 

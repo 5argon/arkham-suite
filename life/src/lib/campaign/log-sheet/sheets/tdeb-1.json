@@ -1,0 +1,355 @@
+{
+	"sheet": "tdeb-1",
+	"campaign": "tdeb",
+	"page": 1,
+	"size": [
+		540,
+		540
+	],
+	"ink": "#016590",
+	"investigatorBlock": {
+		"bottom": 235
+	},
+	"slots": [
+		{
+			"id": "inv.0.player",
+			"kind": "text",
+			"x": 36.3,
+			"y": 85.4,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.investigator",
+			"kind": "text",
+			"x": 36.3,
+			"y": 107.2,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.xp",
+			"kind": "text",
+			"x": 36.3,
+			"y": 128.5,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.physical",
+			"kind": "text",
+			"x": 82.2,
+			"y": 156.9,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.0.mental",
+			"kind": "text",
+			"x": 122.6,
+			"y": 156.9,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.0.assets",
+			"kind": "area",
+			"x": 36.3,
+			"y": 171.4,
+			"w": 109.3,
+			"h": 63.6,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.1.player",
+			"kind": "text",
+			"x": 156.6,
+			"y": 85.9,
+			"w": 106.9,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.investigator",
+			"kind": "text",
+			"x": 156.6,
+			"y": 107.5,
+			"w": 106.9,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.xp",
+			"kind": "text",
+			"x": 156.6,
+			"y": 128.7,
+			"w": 106.9,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.physical",
+			"kind": "text",
+			"x": 202.5,
+			"y": 157.2,
+			"w": 30,
+			"size": 11,
+			"angle": -0.2,
+			"align": "center"
+		},
+		{
+			"id": "inv.1.mental",
+			"kind": "text",
+			"x": 242.3,
+			"y": 157.2,
+			"w": 30,
+			"size": 11,
+			"angle": -0.2,
+			"align": "center"
+		},
+		{
+			"id": "inv.1.assets",
+			"kind": "area",
+			"x": 156.6,
+			"y": 172.1,
+			"w": 106.9,
+			"h": 62.9,
+			"size": 8,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.2.player",
+			"kind": "text",
+			"x": 274.5,
+			"y": 87.2,
+			"w": 108.3,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.investigator",
+			"kind": "text",
+			"x": 274.5,
+			"y": 108.6,
+			"w": 108.3,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.xp",
+			"kind": "text",
+			"x": 274.5,
+			"y": 129,
+			"w": 108.3,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.physical",
+			"kind": "text",
+			"x": 320.3,
+			"y": 157.6,
+			"w": 30,
+			"size": 11,
+			"angle": 0.8,
+			"align": "center"
+		},
+		{
+			"id": "inv.2.mental",
+			"kind": "text",
+			"x": 360.1,
+			"y": 157.6,
+			"w": 30,
+			"size": 11,
+			"angle": 0.8,
+			"align": "center"
+		},
+		{
+			"id": "inv.2.assets",
+			"kind": "area",
+			"x": 274.5,
+			"y": 172.5,
+			"w": 108.3,
+			"h": 62.5,
+			"size": 8,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.3.player",
+			"kind": "text",
+			"x": 393.8,
+			"y": 87.3,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.investigator",
+			"kind": "text",
+			"x": 393.8,
+			"y": 109.7,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.xp",
+			"kind": "text",
+			"x": 393.8,
+			"y": 130.6,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.physical",
+			"kind": "text",
+			"x": 439.9,
+			"y": 158.4,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.3.mental",
+			"kind": "text",
+			"x": 479.8,
+			"y": 158.4,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.3.assets",
+			"kind": "area",
+			"x": 393.8,
+			"y": 173.3,
+			"w": 109.3,
+			"h": 61.7,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "scenario.tde_prologue",
+			"kind": "check",
+			"x": 35.5,
+			"y": 268,
+			"s": 8,
+			"angle": 1
+		},
+		{
+			"id": "scenario.waking_nightmare",
+			"kind": "check",
+			"x": 39.4,
+			"y": 290,
+			"s": 8,
+			"angle": 1
+		},
+		{
+			"id": "scenario.the_black_cat",
+			"kind": "check",
+			"x": 34,
+			"y": 310.5,
+			"s": 8,
+			"angle": 1.5
+		},
+		{
+			"id": "scenario.a_thousand_shapes_of_horror",
+			"kind": "check",
+			"x": 36.7,
+			"y": 332.5,
+			"s": 8,
+			"angle": 1.5
+		},
+		{
+			"id": "scenario.the_oneironauts",
+			"kind": "check",
+			"x": 34.5,
+			"y": 353.5,
+			"s": 8,
+			"angle": 1.5
+		},
+		{
+			"id": "scenario.point_of_no_return",
+			"kind": "check",
+			"x": 36.7,
+			"y": 375,
+			"s": 8,
+			"angle": 1.5
+		},
+		{
+			"id": "scenario.the_great_ones",
+			"kind": "check",
+			"x": 32.8,
+			"y": 396.5,
+			"s": 8,
+			"angle": 1.5
+		},
+		{
+			"id": "scenario.weaver_of_the_cosmos",
+			"kind": "check",
+			"x": 32,
+			"y": 418,
+			"s": 8,
+			"angle": 1.5
+		},
+		{
+			"id": "scenario.tde_epilogue",
+			"kind": "check",
+			"x": 33.8,
+			"y": 438,
+			"s": 8,
+			"angle": 1.5
+		},
+		{
+			"id": "section.campaign_notes",
+			"kind": "area",
+			"x": 286,
+			"y": 302,
+			"w": 137,
+			"h": 165,
+			"size": 8,
+			"angle": 3.5
+		},
+		{
+			"id": "count.steps_of_the_bridge",
+			"kind": "area",
+			"x": 284,
+			"y": 507,
+			"w": 186,
+			"h": 29,
+			"size": 9,
+			"angle": 3
+		},
+		{
+			"id": "killed",
+			"kind": "area",
+			"x": 20,
+			"y": 487,
+			"w": 225,
+			"h": 35,
+			"size": 9,
+			"angle": -1.5
+		},
+		{
+			"id": "chaosBag",
+			"kind": "area",
+			"x": 437,
+			"y": 294,
+			"w": 94,
+			"h": 96,
+			"size": 9,
+			"angle": 3
+		}
+	]
+}

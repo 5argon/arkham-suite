@@ -56,7 +56,11 @@
 				showXp
 			/>
 		{/if}
-		<EndingsGrid {endings} heading={m.campaign_fhv_fate_ending_heading()} />
+		<EndingsGrid
+			{endings}
+			campaignCode={ctx.family}
+			heading={m.campaign_fhv_fate_ending_heading()}
+		/>
 	{/snippet}
 	{#if anySaved}
 		<div>

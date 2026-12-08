@@ -145,6 +145,7 @@ function payload(): ProfilePayload {
 				resolutionsTotal: 2
 			}
 		],
+		scenariosFromLog: [],
 		standaloneUsage: [
 			{
 				family: 'eoe',
@@ -212,7 +213,8 @@ function payload(): ProfilePayload {
 					fled: t(1),
 					escaped: t(2),
 					defeated: t(1)
-				}
+				},
+				heartOfMadness: { sealsPlaced: { '3': t(1), '5': t(1) }, improper: t(0) }
 			}
 		},
 		specialInteractions: [],

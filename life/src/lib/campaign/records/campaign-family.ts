@@ -107,8 +107,8 @@ export function byOriginalScenario<V>(
 
 const foldedRecords = new WeakMap<CampaignRecord, CampaignRecord>();
 
-/** A Return-to play as its original campaign counts it: the Extra inputs keyed by the original's
- *  scenario ids. Any other play is returned as it is. */
+/** A Return-to play as its original campaign counts it: the Extra inputs and the log's resolutions
+ *  keyed by the original's scenario ids. Any other play is returned as it is. */
 export function foldIntoOriginal(rec: CampaignRecord): CampaignRecord {
 	const ids = originalScenarioIds(rec.campaignCode);
 	if (!ids.size) return rec;
@@ -120,6 +120,7 @@ export function foldIntoOriginal(rec: CampaignRecord): CampaignRecord {
 			...rec,
 			scenarioXp: byOriginalScenario(code, rec.scenarioXp),
 			scenarioResolutions: byOriginalScenario(code, rec.scenarioResolutions),
+			logResolutions: byOriginalScenario(code, rec.logResolutions),
 			scenarioChoices: byOriginalScenario(code, rec.scenarioChoices, true),
 			scenarioTiers: byOriginalScenario(code, rec.scenarioTiers, true),
 			scenarioSkipped: rec.scenarioSkipped?.map(id),

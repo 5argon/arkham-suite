@@ -23,6 +23,7 @@ the archive holds both). Selections stay drafts until Apply.
 	import { ProductIcon } from '@5argon/arkham-icon';
 	import * as m from '$lib/paraglide/messages.js';
 	import { cardByCode } from '$lib/card-data';
+	import { outcomeLabel } from '$lib/campaign/outcomes/outcome-label';
 	import type { FilterOptions } from '$lib/database/archive-list';
 	import type { LocalPlayGroup } from '$lib/database/document';
 	import FacetCheckboxes from './FacetCheckboxes.svelte';
@@ -45,10 +46,10 @@ the archive holds both). Selections stay drafts until Apply.
 		$props();
 
 	const outcomes = [
-		{ value: 'cleared', label: m.archive_filter_outcome_win() },
-		{ value: 'special', label: m.archive_filter_outcome_special() },
-		{ value: 'attempted', label: m.archive_filter_outcome_lose() },
-		{ value: 'unknown', label: m.archive_filter_outcome_unknown() }
+		{ value: 'cleared', label: outcomeLabel('win') },
+		{ value: 'special', label: outcomeLabel('special') },
+		{ value: 'attempted', label: outcomeLabel('loss') },
+		{ value: 'unknown', label: outcomeLabel(null) }
 	];
 
 	const campaignName = $derived(new Map(options.campaigns.map((c) => [c.code, c.name])));
@@ -198,7 +199,7 @@ the archive holds both). Selections stay drafts until Apply.
 		{/if}
 
 		<FacetCheckboxes
-			title={m.archive_filter_outcome()}
+			title={m.shared_outcome()}
 			options={outcomes}
 			selected={drafts.outcome}
 			onToggle={(v) => onToggle('outcome', v)}

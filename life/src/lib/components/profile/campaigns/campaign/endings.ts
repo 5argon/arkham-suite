@@ -11,6 +11,7 @@ export function labelledEndings(
 	return (endings ?? [])
 		.filter((e) => !(logOnly && e.nonLog))
 		.map((e) => ({
+			key: e.ending,
 			kind: e.kind,
 			label: labels[e.id]?.() ?? e.id,
 			resolutions: e.resolutions,

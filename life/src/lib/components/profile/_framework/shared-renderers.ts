@@ -199,32 +199,39 @@ function inChapter(family: string, chapter?: 1 | 2): boolean {
 		: group === 'chapterOne' || group === 'chapterOneReturnTo';
 }
 
+/** Whether the profile shows which ending of a campaign is a win; the widgets made of wins are left
+ *  out without it. */
+const campaignOutcomesShown = (c: RenderContext) => c.payload.settings.showCampaignOutcomes;
+
 function clearGrid(
 	rows: (p: ProfilePayload) => ClearGridRow[],
 	title: (a: { cleared: number; total: number }) => string,
 	chapter?: 1 | 2
 ): WidgetRenderer {
 	const inChapterRow = (r: ClearGridRow) => inChapter(r.family, chapter);
-	return widget(
-		CampaignClearGrid,
-		(c) => ({
-			grid: c.slice(rows(c.payload)).filter(inChapterRow),
-			trackedDifficulties: c.payload.settings.trackedDifficulties,
-			endings: c.slice(c.payload.endings),
-			playedFamilies: playedFamiliesFrom(c.payload.winLossRecord)
-		}),
-		(c) => {
-			const tiers: Difficulty[] = trackedTierList(c.payload.settings.trackedDifficulties);
-			const owned = c
-				.slice(rows(c.payload))
-				.filter(inChapterRow)
-				.filter((r) => r.owned);
-			const cleared = owned.filter((r) =>
-				tiers.some((t) => r.byDifficulty[t] === 'cleared')
-			).length;
-			return title({ cleared, total: owned.length });
-		}
-	);
+	return {
+		...widget(
+			CampaignClearGrid,
+			(c) => ({
+				grid: c.slice(rows(c.payload)).filter(inChapterRow),
+				trackedDifficulties: c.payload.settings.trackedDifficulties,
+				endings: c.slice(c.payload.endings),
+				playedFamilies: playedFamiliesFrom(c.payload.winLossRecord)
+			}),
+			(c) => {
+				const tiers: Difficulty[] = trackedTierList(c.payload.settings.trackedDifficulties);
+				const owned = c
+					.slice(rows(c.payload))
+					.filter(inChapterRow)
+					.filter((r) => r.owned);
+				const cleared = owned.filter((r) =>
+					tiers.some((t) => r.byDifficulty[t] === 'cleared')
+				).length;
+				return title({ cleared, total: owned.length });
+			}
+		),
+		skip: (c) => !campaignOutcomesShown(c)
+	};
 }
 
 /** The decklists every share of the page is out of. */
@@ -536,6 +543,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 			logOnly: c.ctx.logOnly
 		}),
 		(c) => {
+			if (!campaignOutcomesShown(c)) return m.widget_campaign_overview();
 			const shown = c.slice(c.payload.clearGrid).filter((r) => r.owned || r.plays > 0);
 			const won = new Set(
 				c
@@ -559,15 +567,18 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		skip: (c) => !c.slice(c.payload.calendar).length
 	},
 	traumaTally: widget(TraumaTallyView, (c) => ({ tally: c.payload.traumaTally, family: c.family })),
-	winLossRecord: widget(
-		WinLossRecordView,
-		(c) => ({ records: c.slice(c.payload.winLossRecord), showFamilyName: !c.family }),
-		(c) =>
-			m.framework_title_win_loss({
-				wins: c.payload.summary.campaignWins,
-				plays: c.payload.summary.campaignPlays
-			})
-	),
+	winLossRecord: {
+		...widget(
+			WinLossRecordView,
+			(c) => ({ records: c.slice(c.payload.winLossRecord), showFamilyName: !c.family }),
+			(c) =>
+				m.framework_title_win_loss({
+					wins: c.payload.summary.campaignWins,
+					plays: c.payload.summary.campaignPlays
+				})
+		),
+		skip: (c) => !campaignOutcomesShown(c)
+	},
 	achievements: widget(
 		ProfileAchievements,
 		(c) => ({ families: c.slice(c.payload.achievements.families), showFamilyName: !c.family }),

@@ -27,22 +27,40 @@ One campaign-data log section under its sheet title, recorded by the component f
 		extraSource?: Map<string, string>;
 		/** A standalone archive drops the "Campaign " prefix from section titles. */
 		standalone?: boolean;
+		/** The record's Extra answers, for sections that show one (TDC's tasks). */
+		choices?: Readonly<Record<string, string>>;
+		/** Sets an investigator's TDC task. */
+		onTaskChange?: (investigator: string, task: string | null) => void;
+		/** The header this section sits under (Missing Persons): its heading is an inner one, without
+		 *  the header's name repeated in front ("Missing Persons - Gavriella Mizrah" reads "Gavriella
+		 *  Mizrah"). */
+		group?: string;
 	}
-	let { cards, extraEntries = [], extraSource, standalone = false, ...props }: Props = $props();
+	let {
+		cards,
+		extraEntries = [],
+		extraSource,
+		standalone = false,
+		choices,
+		onTaskChange,
+		group,
+		...props
+	}: Props = $props();
 
 	const title = $derived.by(() => {
 		const t = sectionTitle(props.log, props.section.id);
+		if (group && t.startsWith(`${group} - `)) return t.slice(group.length + 3);
 		return standalone ? t.replace(/^Campaign /, '') : t;
 	});
 </script>
 
 <div class="space-y-3">
-	<SectionSeparator {title} />
+	<SectionSeparator {title} inner={!!group} />
 
 	{#if props.section.type === 'count'}
 		<CounterSection {...props} />
 	{:else if props.section.type === 'investigatorCount'}
-		<InvestigatorCounterSection {...props} />
+		<InvestigatorCounterSection {...props} {choices} {onTaskChange} />
 	{:else if props.section.type === 'cards'}
 		<CardsSection {...props} {cards} />
 	{:else if props.section.type === 'checklist' || props.section.type === 'investigatorChecklist'}

@@ -46,7 +46,11 @@
 			</td>
 			<td class="{widgetTableCell} text-right whitespace-nowrap tabular-nums">
 				<span class="inline-flex items-center justify-end gap-2">
-					<OutcomeFace kind={r.run.outcome} label={outcomeText(spec, r.run)} />
+					<OutcomeFace
+						kind={r.run.outcome}
+						label={outcomeText(spec, r.run)}
+						ending={r.run.outcomeKey ? { campaignCode: spec.family, key: r.run.outcomeKey } : null}
+					/>
 					<span>
 						{#each spec.sides as side, i (side.key)}
 							{#if i}<span class="text-primary-400"> · </span>{/if}<span

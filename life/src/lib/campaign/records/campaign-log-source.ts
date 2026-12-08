@@ -3,6 +3,7 @@
 import { getCampaignLog, playableScenarios } from '@5argon/arkham-campaign-data';
 import type { CampaignLog, LogSectionDef } from '@5argon/arkham-campaign-data';
 import { capitalizeFirst } from '../utils/entry-text';
+import { baseFamilyOfCode } from './campaign-family';
 import { noteKey } from './log-keys';
 
 export type { CampaignLog, LogSectionDef };
@@ -37,9 +38,9 @@ export function campaignScenarios(log: CampaignLog): string[] {
 	return playableScenarios(log);
 }
 
-/** A roster member's portrait cropped from the campaign log sheet; not every campaign has them. */
+/** A campaign log portrait (a resident, a missing person, a partner), shared by its Return To. */
 export function portraitUrl(campaignCode: string, id: string): string {
-	return `/image/campaign/portrait/${campaignCode}/${id}.png`;
+	return `/image/campaign/portrait/${baseFamilyOfCode(campaignCode)}/${id}.png`;
 }
 
 /** A scenario's display name from campaign-data; unknown ids pass through. */

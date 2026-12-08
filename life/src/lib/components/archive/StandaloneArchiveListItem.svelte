@@ -67,7 +67,7 @@ Standalone Mode verdict.
 	</div>
 	<div class="flex shrink-0 flex-col items-end justify-center gap-1 py-3 pr-3">
 		{#if outcome}
-			<ArchiveOutcome look={outcome} noneLabel={m.archive_verdict_unknown()} {tip} />
+			<ArchiveOutcome look={outcome} noneLabel={m.shared_outcome_none()} {tip} />
 		{/if}
 	</div>
 </ArchiveListCard>

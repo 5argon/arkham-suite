@@ -14,13 +14,16 @@ export const TABLE_STAY =
 /** A line, tinted under the pointer. */
 export const TABLE_ROW =
 	'group border-primary-100 dark:border-primary-800 hover:bg-primary-100/60 dark:hover:bg-primary-800/40 border-b last:border-0';
-/** A ticked line, while selecting. */
-export const TABLE_ROW_TICKED = 'bg-secondary-100/60 dark:bg-secondary-900/30';
+/** A ticked line, while selecting: its own tint over the plain one, brighter under the pointer.
+ *  Important, since the plain hover tint comes later in the stylesheet. */
+export const TABLE_ROW_TICKED =
+	'bg-secondary-100/60! hover:bg-secondary-200/70! dark:bg-secondary-900/30! dark:hover:bg-secondary-800/50!';
 /** A line's cell in the first column. Its own ground hides the line's tint, so it lays the same
  *  tint over that ground. */
 export const TABLE_STAY_CELL = `${TABLE_STAY} before:pointer-events-none before:absolute before:inset-0 before:-z-10 group-hover:before:bg-primary-100/60 dark:group-hover:before:bg-primary-800/40`;
-/** The first cell of a ticked line. */
-export const TABLE_STAY_TICKED = 'before:bg-secondary-100/60 dark:before:bg-secondary-900/30';
+/** The first cell of a ticked line, with the same tints as `TABLE_ROW_TICKED`. */
+export const TABLE_STAY_TICKED =
+	'before:bg-secondary-100/60! group-hover:before:bg-secondary-200/70! dark:before:bg-secondary-900/30! dark:group-hover:before:bg-secondary-800/50!';
 
 /** While selecting, a click anywhere on a line flips its tick, except on its links and controls. */
 export function clickFlipsTick(e: MouseEvent): boolean {

@@ -17,7 +17,8 @@ add them; an entry with a count, text or `#name#` asks for it first.
 	} from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { cardByCode, getAllCards, playerCards } from '$lib/card-data';
-	import ListRow from '$lib/components/ListRow.svelte';
+	import ListTable from '$lib/components/ListTable.svelte';
+	import { TABLE_ROW } from '$lib/components/list-table';
 	import { itemLabel, portraitUrl } from '$lib/campaign/records/campaign-log-source';
 	import {
 		CROSSED_MARK,
@@ -64,6 +65,9 @@ add them; an entry with a count, text or `#name#` asks for it first.
 	);
 	const rosterCodes = $derived(new Set(investigators.map((i) => i.code)));
 	const uniquePlayerCards = playerCards().filter((c) => c.unique === true);
+
+	/** Sections where some entry can be crossed off keep a first column for the cross-off button. */
+	const crossable = $derived(available.some((e) => e.def.crossOut));
 
 	/** Card-code-keyed sections (TCU Missing Persons) show the sheet portrait when there is one. */
 	const hasPortrait = $derived(/^\d{5}$/.test(section.id));
@@ -147,133 +151,147 @@ add them; an entry with a count, text or `#name#` asks for it first.
 	const tip = new HoverTipState();
 </script>
 
-<div class="space-y-2">
+<!-- A person's section (TCU Missing Persons) keeps their photo to the left of the log. -->
+<div class="flex gap-3">
 	{#if hasPortrait}
 		<FallbackImage
 			src={portraitUrl(log.db.code, section.id)}
-			class="border-primary-200 dark:border-primary-700 h-28 w-24 rounded border object-cover"
+			class="border-primary-200 dark:border-primary-700 aspect-7/10 w-24 shrink-0 self-start rounded border object-cover"
 		/>
 	{/if}
-	<SearchableDropdown
-		label={m.archive_logs_search_label()}
-		placeholder={m.archive_logs_search_placeholder()}
-		items={selectable}
-		fuzzyThreshold={0.4}
-		searchKeys={['en.text']}
-		onSelect={handleSelect}
-	>
-		{#snippet renderItem(item)}
-			<EntryText class="text-sm text-black dark:text-white" en={item.en} />
-		{/snippet}
-	</SearchableDropdown>
+	<div class="min-w-0 flex-1 space-y-2">
+		<SearchableDropdown
+			label={m.archive_logs_search_label()}
+			placeholder={m.archive_logs_search_placeholder()}
+			items={selectable}
+			fuzzyThreshold={0.4}
+			searchKeys={['en.text']}
+			onSelect={handleSelect}
+		>
+			{#snippet renderItem(item)}
+				<EntryText class="text-sm text-black dark:text-white" en={item.en} />
+			{/snippet}
+		</SearchableDropdown>
 
-	{#if pending}
-		<div class="bg-primary-50 dark:bg-primary-900 space-y-2 rounded border p-3">
-			<EntryText class="text-sm font-semibold text-black dark:text-white" en={pending.en} />
-			{#if pendingType === 'name' && !partnerSection}
-				<CardFormSingle
-					label={m.archive_logs_search_card()}
-					placeholder={m.archive_logs_search_card_placeholder()}
-					cards={pendingCardPool}
-					selectedCard={pendingValue ? (cardByCode(pendingValue) ?? null) : null}
-					onSelect={(c) => (pendingValue = c.code)}
-				/>
-			{:else if pendingType === 'name'}
-				<Dropdown
-					label={m.archive_logs_choose_name()}
-					value={pendingValue}
-					options={[BLANK_OPTION, ...nameChoices]}
-					onchange={(v) => (pendingValue = v)}
-				/>
-			{:else}
-				<TextInput
-					label={pendingType === 'count'
-						? m.archive_logs_count_label()
-						: m.archive_logs_text_label()}
-					bind:value={pendingValue}
-				/>
-			{/if}
-			{#if pendingNeedsCount}
-				<div class="w-28">
-					<TextInput label={m.archive_logs_count_label()} bind:value={pendingCount} />
+		{#if pending}
+			<div class="bg-primary-50 dark:bg-primary-900 space-y-2 rounded border p-3">
+				<EntryText class="text-sm font-semibold text-black dark:text-white" en={pending.en} />
+				{#if pendingType === 'name' && !partnerSection}
+					<CardFormSingle
+						label={m.archive_logs_search_card()}
+						placeholder={m.archive_logs_search_card_placeholder()}
+						cards={pendingCardPool}
+						selectedCard={pendingValue ? (cardByCode(pendingValue) ?? null) : null}
+						onSelect={(c) => (pendingValue = c.code)}
+					/>
+				{:else if pendingType === 'name'}
+					<Dropdown
+						label={m.archive_logs_choose_name()}
+						value={pendingValue}
+						options={[BLANK_OPTION, ...nameChoices]}
+						onchange={(v) => (pendingValue = v)}
+					/>
+				{:else}
+					<TextInput
+						label={pendingType === 'count'
+							? m.archive_logs_count_label()
+							: m.archive_logs_text_label()}
+						bind:value={pendingValue}
+					/>
+				{/if}
+				{#if pendingNeedsCount}
+					<div class="w-28">
+						<TextInput label={m.archive_logs_count_label()} bind:value={pendingCount} />
+					</div>
+				{/if}
+				<div class="flex gap-2 pt-1">
+					<Button label={m.archive_logs_add()} icon={FaIconType.Add} onClick={confirmPending} />
+					<Button label={m.common_back()} onClick={() => (pending = null)} />
 				</div>
-			{/if}
-			<div class="flex gap-2 pt-1">
-				<Button label={m.archive_logs_add()} icon={FaIconType.Add} onClick={confirmPending} />
-				<Button label={m.common_back()} onClick={() => (pending = null)} />
 			</div>
-		</div>
-	{/if}
+		{/if}
 
-	{#if entries.length === 0}
-		<p class="text-primary-400 dark:text-primary-500 text-sm">{m.archive_logs_empty()}</p>
-	{:else}
-		<div class="flex flex-col gap-2">
-			{#each entries as entry, i (entry.clientId)}
-				{@const resolved = byKey.get(entry.key)}
-				{@const crossed = hasCrossedMark(entry.args)}
-				{@const source = extraSource?.get(entry.key)}
-				<ListRow>
-					<div class="flex min-w-0 flex-1 items-center gap-2">
-						{#if source}
-							<span
-								class="text-secondary-600 dark:text-secondary-400 shrink-0"
-								role="img"
-								aria-label={m.archive_logs_from_side_story({ name: source })}
-								onmouseenter={(e) =>
-									tip.showText(m.archive_logs_from_side_story({ name: source }), e)}
-								onmouseleave={tip.hide}
-							>
-								<FaIcon icon={FaIconType.StandaloneSource} />
+		{#if entries.length === 0}
+			<p class="text-primary-400 dark:text-primary-500 text-sm">{m.archive_logs_empty()}</p>
+		{:else}
+			<ListTable>
+				{#each entries as entry, i (entry.clientId)}
+					{@const resolved = byKey.get(entry.key)}
+					{@const crossed = hasCrossedMark(entry.args)}
+					{@const source = extraSource?.get(entry.key)}
+					<tr class={TABLE_ROW}>
+						{#if crossable}
+							<td class="w-0 py-1 pl-2 align-middle">
+								{#if resolved?.def.crossOut}
+									<Button
+										label={crossed ? m.archive_logs_restore() : m.archive_logs_cross_off()}
+										icon={FaIconType.Strikethrough}
+										hideLabel
+										highlighted={crossed}
+										onClick={() => toggleCrossed(entry)}
+									/>
+								{/if}
+							</td>
+						{/if}
+						<td class="px-2 py-1.5 align-middle">
+							<div class="flex min-w-0 items-center gap-2">
+								{#if source}
+									<span
+										class="text-secondary-600 dark:text-secondary-400 shrink-0"
+										role="img"
+										aria-label={m.archive_logs_from_side_story({ name: source })}
+										onmouseenter={(e) =>
+											tip.showText(m.archive_logs_from_side_story({ name: source }), e)}
+										onmouseleave={tip.hide}
+									>
+										<FaIcon icon={FaIconType.StandaloneSource} />
+									</span>
+								{/if}
+								{#if resolved}
+									<EntryText
+										class={`text-sm font-semibold text-black dark:text-white${crossed ? ' line-through opacity-60' : ''}`}
+										en={resolved.en}
+										text={displayText(entry)}
+									/>
+								{:else}
+									<span
+										class="text-sm font-semibold text-black dark:text-white"
+										class:line-through={crossed}
+										class:opacity-60={crossed}>{entry.key}</span
+									>
+								{/if}
+							</div>
+						</td>
+						<td class="w-0 py-1 pr-2 align-middle">
+							<span class="flex gap-1">
+								<Button
+									label={m.archive_logs_move_up()}
+									icon={FaIconType.ArrowUp}
+									hideLabel
+									disabled={i === 0}
+									onClick={() => move(i, -1)}
+								/>
+								<Button
+									label={m.archive_logs_move_down()}
+									icon={FaIconType.ArrowDown}
+									hideLabel
+									disabled={i === entries.length - 1}
+									onClick={() => move(i, 1)}
+								/>
+								<Button
+									label={m.archive_logs_remove()}
+									icon={FaIconType.Delete}
+									danger
+									hideLabel
+									onClick={() => onChange(entries.filter((e) => e !== entry))}
+								/>
 							</span>
-						{/if}
-						{#if resolved}
-							<EntryText
-								class={`text-sm font-semibold text-black dark:text-white${crossed ? ' line-through opacity-60' : ''}`}
-								en={resolved.en}
-								text={displayText(entry)}
-							/>
-						{:else}
-							<span
-								class="text-sm font-semibold text-black dark:text-white"
-								class:line-through={crossed}
-								class:opacity-60={crossed}>{entry.key}</span
-							>
-						{/if}
-					</div>
-					<div class="flex shrink-0 items-center gap-1">
-						<Button
-							label={m.archive_logs_move_up()}
-							icon={FaIconType.ArrowUp}
-							hideLabel
-							disabled={i === 0}
-							onClick={() => move(i, -1)}
-						/>
-						<Button
-							label={m.archive_logs_move_down()}
-							icon={FaIconType.ArrowDown}
-							hideLabel
-							disabled={i === entries.length - 1}
-							onClick={() => move(i, 1)}
-						/>
-						{#if resolved?.def.crossOut}
-							<Button
-								label={crossed ? m.archive_logs_restore() : m.archive_logs_cross_off()}
-								onClick={() => toggleCrossed(entry)}
-							/>
-						{/if}
-						<Button
-							label={m.archive_logs_remove()}
-							icon={FaIconType.Delete}
-							danger
-							hideLabel
-							onClick={() => onChange(entries.filter((e) => e !== entry))}
-						/>
-					</div>
-				</ListRow>
-			{/each}
-		</div>
-	{/if}
+						</td>
+					</tr>
+				{/each}
+			</ListTable>
+		{/if}
+	</div>
 </div>
 
 <HoverTip {tip} />

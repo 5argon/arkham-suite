@@ -14,6 +14,8 @@ import {
 } from './clear-status';
 
 export interface OverviewEnding {
+	/** The ending's log key. */
+	key: string;
 	text: string;
 	kind: EndingKind;
 	/** Plays that reached it, on the difficulties in view; 0 for one never reached. */
@@ -79,6 +81,7 @@ export function campaignOverview(
 			const wins = sum(winsByDifficulty);
 			const all = (endingsOf.get(row.family) ?? [])
 				.map((e) => ({
+					key: e.key,
 					text: e.text,
 					kind: e.kind,
 					count: inView.reduce((n, t) => n + (e.tally.byDifficulty[t] ?? 0), 0),

@@ -1,0 +1,182 @@
+{
+	"sheet": "tcu-2",
+	"campaign": "tcu",
+	"page": 2,
+	"size": [
+		540,
+		540
+	],
+	"ink": "#016590",
+	"slots": [
+		{
+			"id": "scenario.disappearance_at_the_twilight_estate",
+			"kind": "check",
+			"x": 47.2,
+			"y": 41.8,
+			"s": 8.5,
+			"angle": -1
+		},
+		{
+			"id": "scenario.the_witching_hour",
+			"kind": "check",
+			"x": 47.9,
+			"y": 61.9,
+			"s": 8,
+			"angle": -1
+		},
+		{
+			"id": "scenario.at_deaths_doorstep",
+			"kind": "check",
+			"x": 48.4,
+			"y": 92,
+			"s": 8,
+			"angle": -1
+		},
+		{
+			"id": "tcu.a_record_of_those_lost",
+			"kind": "check",
+			"x": 49.7,
+			"y": 117.2,
+			"s": 7.5,
+			"angle": -1
+		},
+		{
+			"id": "scenario.at_deaths_doorstep.2",
+			"kind": "check",
+			"x": 49.5,
+			"y": 139.9,
+			"s": 8,
+			"angle": -1
+		},
+		{
+			"id": "scenario.the_price_of_progress",
+			"kind": "check",
+			"x": 48.8,
+			"y": 176.4,
+			"s": 8,
+			"angle": -1
+		},
+		{
+			"id": "scenario.the_secret_name",
+			"kind": "check",
+			"x": 49.7,
+			"y": 200.3,
+			"s": 8,
+			"angle": -1
+		},
+		{
+			"id": "scenario.the_wages_of_sin",
+			"kind": "check",
+			"x": 50.2,
+			"y": 225.4,
+			"s": 8,
+			"angle": -1
+		},
+		{
+			"id": "scenario.for_the_greater_good",
+			"kind": "check",
+			"x": 50.6,
+			"y": 250.6,
+			"s": 7.5,
+			"angle": -1
+		},
+		{
+			"id": "scenario.the_inner_circle",
+			"kind": "check",
+			"x": 49.9,
+			"y": 275.9,
+			"s": 7.5,
+			"angle": -1
+		},
+		{
+			"id": "scenario.union_and_disillusion",
+			"kind": "check",
+			"x": 50,
+			"y": 302,
+			"s": 8,
+			"angle": -1
+		},
+		{
+			"id": "scenario.in_the_clutches_of_chaos",
+			"kind": "check",
+			"x": 48.8,
+			"y": 322.2,
+			"s": 8,
+			"angle": -1
+		},
+		{
+			"id": "scenario.twist_of_fate",
+			"kind": "check",
+			"x": 49.7,
+			"y": 345.8,
+			"s": 7.5,
+			"angle": -1
+		},
+		{
+			"id": "scenario.before_the_black_throne",
+			"kind": "check",
+			"x": 49.1,
+			"y": 370.6,
+			"s": 8,
+			"angle": -1
+		},
+		{
+			"id": "scenario.tcu_epilogue",
+			"kind": "check",
+			"x": 49.9,
+			"y": 391.7,
+			"s": 8,
+			"angle": -1
+		},
+		{
+			"id": "section.05046",
+			"kind": "area",
+			"x": 314,
+			"y": 304,
+			"w": 166,
+			"h": 36,
+			"size": 8,
+			"angle": 1
+		},
+		{
+			"id": "section.05047",
+			"kind": "area",
+			"x": 264,
+			"y": 371,
+			"w": 180,
+			"h": 25,
+			"size": 8,
+			"angle": 1
+		},
+		{
+			"id": "section.05049",
+			"kind": "area",
+			"x": 300,
+			"y": 427,
+			"w": 180,
+			"h": 38,
+			"size": 8,
+			"angle": 1
+		},
+		{
+			"id": "section.05048",
+			"kind": "area",
+			"x": 262,
+			"y": 495,
+			"w": 176,
+			"h": 33,
+			"size": 8,
+			"angle": 1
+		},
+		{
+			"id": "killed",
+			"kind": "area",
+			"x": 20,
+			"y": 453,
+			"w": 222,
+			"h": 80,
+			"size": 9,
+			"angle": 0.5
+		}
+	]
+}

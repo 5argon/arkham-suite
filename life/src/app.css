@@ -195,6 +195,15 @@
 .doc-body li {
 	@apply text-primary-800 dark:text-primary-200 leading-relaxed;
 }
+.doc-body table {
+	@apply my-4 w-full border-collapse text-sm;
+}
+.doc-body th {
+	@apply border-primary-300 dark:border-primary-600 text-primary-600 dark:text-primary-300 border-b px-2 py-1.5 text-left font-semibold;
+}
+.doc-body td {
+	@apply border-primary-200 dark:border-primary-700 text-primary-800 dark:text-primary-200 border-b px-2 py-1.5 align-top;
+}
 /* Underline the links in prose and lists. */
 .doc-body p a,
 .doc-body li a {

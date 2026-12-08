@@ -1,7 +1,8 @@
 <!--
 @component
 TSK `scarletKeys`: each Key's bearer, one of the campaign's investigators or a Red Coterie NPC,
-stored as the entry's string arg. An unassigned Key records nothing.
+stored as the entry's string arg. An unassigned Key records nothing. As on the sheet, each Key has a
+box in front, ticked when an investigator bears it; it follows the bearer and isn't set by hand.
 -->
 <script lang="ts">
 	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
@@ -13,6 +14,8 @@ stored as the entry's string arg. An unassigned Key records nothing.
 		SCARLET_KEY_NPC_BEARERS,
 		SCARLET_KEY_NPC_CODES
 	} from '$lib/campaign/campaigns/tsk/bearers';
+	import ListTable from '$lib/components/ListTable.svelte';
+	import { TABLE_ROW } from '$lib/components/list-table';
 	import type { RosterSectionProps } from './types';
 
 	let { log, section, entries, investigators, onChange }: RosterSectionProps = $props();
@@ -68,36 +71,43 @@ stored as the entry's string arg. An unassigned Key records nothing.
 	const tip = new HoverTipState();
 </script>
 
-<div class="flex flex-col gap-2">
+<ListTable>
 	{#each keys as k (k.id)}
-		<div class="flex items-center gap-3">
-			<span class="w-40 shrink-0 text-sm font-medium text-black dark:text-white"
-				>{itemLabel(log, k.id)}</span
-			>
-			<div class="flex flex-1 items-center gap-2">
-				<div class="flex-1">
-					<Dropdown
-						label={m.archive_keys_bearer()}
-						hideLabel
-						options={bearerOptions}
-						value={bearers[k.id]}
-						onchange={(v) => setBearer(k.id, v)}
-					/>
-				</div>
-				{#if isInvestigatorBearer(bearers[k.id])}
+		{@const borne = isInvestigatorBearer(bearers[k.id])}
+		<tr class={TABLE_ROW}>
+			<td class="w-0 py-1 pl-3 align-middle">
+				{#if borne}
 					<span
-						class="text-secondary-600 dark:text-secondary-400 shrink-0"
+						class="text-secondary-600 dark:text-secondary-400 flex"
 						role="img"
 						aria-label={m.archive_keys_borne_by_investigator()}
 						onmouseenter={(e) => tip.showText(m.archive_keys_borne_by_investigator(), e)}
 						onmouseleave={tip.hide}
 					>
-						<FaIcon icon={FaIconType.Investigator} />
+						<FaIcon icon={FaIconType.CheckBoxChecked} />
+					</span>
+				{:else}
+					<span class="text-primary-300 dark:text-primary-600 flex" aria-hidden="true">
+						<FaIcon icon={FaIconType.CheckBox} />
 					</span>
 				{/if}
-			</div>
-		</div>
+			</td>
+			<td
+				class="min-w-32 px-2 py-1 align-middle text-sm font-medium text-black sm:whitespace-nowrap dark:text-white"
+			>
+				{itemLabel(log, k.id)}
+			</td>
+			<td class="w-full min-w-36 py-1 pr-2 align-middle">
+				<Dropdown
+					label={m.archive_keys_bearer()}
+					hideLabel
+					options={bearerOptions}
+					value={bearers[k.id]}
+					onchange={(v) => setBearer(k.id, v)}
+				/>
+			</td>
+		</tr>
 	{/each}
-</div>
+</ListTable>
 
 <HoverTip {tip} />

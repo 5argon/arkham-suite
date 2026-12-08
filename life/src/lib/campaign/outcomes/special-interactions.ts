@@ -65,6 +65,7 @@ function reachedScenarios(rec: CampaignRecord, log: CampaignLog): Set<string> {
 	const idx = new Map(order.map((id, i) => [id, i]));
 	const reached = new Set<string>(rec.route ?? []);
 	for (const s of Object.keys(rec.scenarioResolutions ?? {})) reached.add(s);
+	for (const s of Object.keys(rec.logResolutions ?? {})) reached.add(s);
 	let maxIdx = -1;
 	for (const s of reached) {
 		const i = idx.get(s);

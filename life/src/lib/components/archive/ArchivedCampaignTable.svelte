@@ -33,6 +33,9 @@ difficulty, start and finish, the investigators, the player count and who played
 	import type { ListCampaign } from '$lib/database/archive-list';
 	import { campaignName } from '$lib/database/record-names';
 	import * as m from '$lib/paraglide/messages.js';
+	import CampaignLogButton from '$lib/components/campaign/log-sheet/CampaignLogButton.svelte';
+	import { databaseStore } from '$lib/database/database.svelte';
+	import { findRecord } from '$lib/database/document';
 	import ArchiveOutcome from './ArchiveOutcome.svelte';
 	import type { TableSelection } from './ArchiveListView.svelte';
 	import { campaignOutcome } from './record-outcome';
@@ -55,19 +58,21 @@ difficulty, start and finish, the investigators, the player count and who played
 	{#snippet head()}
 		<th class="{th} {stay}">{m.archive_table_name()}</th>
 		<th class={th}>{m.archive_table_campaign()}</th>
-		<th class="{th} text-center">{m.archive_table_ending()}</th>
+		<th class="{th} text-center">{m.shared_outcome()}</th>
 		<th class={th}>{m.archive_table_difficulty()}</th>
 		<th class={th}>{m.archive_table_started()}</th>
 		<th class={th}>{m.archive_table_finished()}</th>
 		<th class={th}>{m.archive_table_investigators()}</th>
 		<th class={th}>{m.archive_table_player_count()}</th>
 		<th class={th}>{m.archive_table_players()}</th>
+		<th class={th}>{m.archive_table_log()}</th>
 	{/snippet}
 	{#each campaigns as c (c.id)}
 		{@const ticked = sel.selected.has(c.id)}
 		{@const name = campaignName(c.campaignCode) || m.archive_campaign_unspecified()}
 		{@const style = campaignPaletteStyle(c.campaignCode)}
 		{@const solo = soloLabel(c.soloType, c.soloHands)}
+		{@const full = databaseStore.doc ? findRecord(databaseStore.doc, c.id) : undefined}
 		<!-- The tick is the keyboard's way to select; this only widens where a pointer can. -->
 		<tr
 			class={[
@@ -123,7 +128,7 @@ difficulty, start and finish, the investigators, the player count and who played
 			<td class="{cell} text-center">
 				<ArchiveOutcome
 					look={campaignOutcome(c.outcome, c.reachedBestWin)}
-					noneLabel={m.archive_outcome_none()}
+					noneLabel={m.shared_outcome_none()}
 					{tip}
 				/>
 			</td>
@@ -162,6 +167,9 @@ difficulty, start and finish, the investigators, the player count and who played
 						/>
 					{/each}
 				</span>
+			</td>
+			<td class={cell}>
+				{#if full}<CampaignLogButton record={full} iconOnly />{/if}
 			</td>
 		</tr>
 	{/each}

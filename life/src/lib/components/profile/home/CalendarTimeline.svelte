@@ -54,7 +54,7 @@
 
 	/** The ending as the campaign log words it. */
 	function endingLabel(e: CalendarEntry): string {
-		if (!e.ending) return m.home_calendar_no_ending();
+		if (!e.ending) return m.shared_outcome_none();
 		const log = getCampaignLog(e.campaignCode);
 		return capitalizeFirst(
 			syntheticEndingText(e.ending.key) ?? (log ? endingText(log, e.ending.key) : e.ending.key)
@@ -117,7 +117,11 @@
 										</div>
 									{/if}
 									<DifficultyCoin difficulty={e.difficulty as Difficulty} {tip} />
-									<OutcomeFace kind={e.ending?.kind ?? null} label={endingLabel(e)} />
+									<OutcomeFace
+										kind={e.ending?.kind ?? null}
+										label={endingLabel(e)}
+										ending={e.ending ? { campaignCode: e.campaignCode, key: e.ending.key } : null}
+									/>
 								</div>
 							</div>
 						</div>

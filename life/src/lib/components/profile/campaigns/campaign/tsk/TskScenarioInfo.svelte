@@ -1,4 +1,4 @@
-<!-- @component A TSK scenario passport: the Key at stake and the Coterie cast, Keys won, and a per-variant table with each variant's most recent route. -->
+<!-- @component A TSK scenario passport: the Key at stake and the Coterie cast, Keys won, and a per-variant table with each variant's most recent route (no route under log-only, since its time tiers come from the Extra tab). -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { FaIcon, FaIconType } from '@5argon/arkham-life-ui';
@@ -8,6 +8,7 @@
 		resolutionsReachableInLevel
 	} from '$lib/campaign/campaigns/tsk/rules';
 	import {
+		isVersionLogInferable,
 		resolutionsReachableIn,
 		scenarioCoterie,
 		scenarioReference,
@@ -53,7 +54,9 @@
 		const resolutionIds = stat?.resolutions.length
 			? stat.resolutions
 			: (scenarioMeta(ctx.family, scenarioId)?.resolutions ?? []);
-		return (stat?.versions ?? []).map((vs) => {
+		// Under log-only only versions can come from the log; time tiers are Extra.
+		const versions = (stat?.versions ?? []).filter((vs) => !ctx.logOnly || vs.kind === 'version');
+		return versions.map((vs) => {
 			const isVersion = vs.kind === 'version';
 			return {
 				...toVersionRow(vs, {
@@ -69,8 +72,11 @@
 			};
 		});
 	});
+	/** Whether the log tells this scenario's version (Dancing Mad's), so its table shows under
+	 *  log-only. */
+	const versionInLog = $derived(isVersionLogInferable(scenarioId));
 	const showVariants = $derived(
-		variantRows.length > 0 && ctx.config.hideVariants !== true && !ctx.logOnly
+		variantRows.length > 0 && ctx.config.hideVariants !== true && (!ctx.logOnly || versionInLog)
 	);
 </script>
 
@@ -115,12 +121,14 @@
 		{#if showVariants}
 			<VersionBreakdown
 				rows={variantRows}
+				logOnly={ctx.logOnly}
+				versionFromLog={versionInLog}
 				showSucceedFailed={hasOutcome}
 				showPlays={!hasOutcome}
 				versionLabel={m.campaign_tsk_info_col_variant()}
 				playsLabel={m.campaign_tsk_info_col_runs()}
-				extraLabel={m.campaign_tsk_info_col_recent_route()}
-				extra={routeCell}
+				extraLabel={ctx.logOnly ? undefined : m.campaign_tsk_info_col_recent_route()}
+				extra={ctx.logOnly ? undefined : routeCell}
 			/>
 		{/if}
 		{@render below?.()}

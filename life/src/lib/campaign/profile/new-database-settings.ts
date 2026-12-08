@@ -53,7 +53,14 @@ export const DEFAULT_NEW_DATABASE_ANSWERS: NewDatabaseAnswers = {
 };
 
 export type NewDatabaseStep =
-	'shows' | 'privacy' | 'products' | 'chapterOne' | 'chapterTwo' | 'standalones' | 'difficulty';
+	| 'spoilers'
+	| 'shows'
+	| 'privacy'
+	| 'products'
+	| 'chapterOne'
+	| 'chapterTwo'
+	| 'standalones'
+	| 'difficulty';
 
 const ownsChapter = (owned: OwnedChapters, chapter: 1 | 2) =>
 	owned === 'both' || owned === (chapter === 1 ? 'one' : 'two');
@@ -74,7 +81,9 @@ export function chapterQuestions(
 	};
 }
 
-/** The steps the answers so far lead through, in order. */
+/** The steps the answers so far lead through, in order. The spoiler warning comes first whatever
+ *  the profile shows: the campaign archive shows every log entry and ending a campaign can have. A
+ *  player-cards-only build has no campaign archive, so it skips both. */
 export function newDatabaseSteps(
 	a: NewDatabaseAnswers,
 	playerCardsOnly: boolean
@@ -85,7 +94,7 @@ export function newDatabaseSteps(
 		return ownsChapter(a.owned, chapter) && (q.campaigns || q.otherChapterCards);
 	};
 	return [
-		...(playerCardsOnly ? [] : (['shows'] as const)),
+		...(playerCardsOnly ? [] : (['spoilers', 'shows'] as const)),
 		'privacy',
 		'products',
 		...(asks(1) ? (['chapterOne'] as const) : []),

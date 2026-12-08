@@ -1,0 +1,285 @@
+{
+	"sheet": "dwl-2",
+	"size": [
+		540.0,
+		540.0
+	],
+	"image": [
+		1500,
+		1500
+	],
+	"spans": [
+		{
+			"text": "KILLED AND INSANE INVESTIGATORS",
+			"bbox": [
+				54.1,
+				381.3,
+				269.0,
+				403.8
+			],
+			"origin": [
+				54.1,
+				396.6
+			],
+			"angle": 0.5,
+			"size": 14.2,
+			"font": "MinionPro-BoldCnIt"
+		},
+		{
+			"text": "Permission granted to photocopy for personal use only. © 2016 FFG.  Campaign Log also available for download at www.fantasyflightgames.com",
+			"bbox": [
+				113.9,
+				505.0,
+				463.3,
+				513.1
+			],
+			"origin": [
+				113.9,
+				510.6
+			],
+			"angle": 0.0,
+			"size": 6.5,
+			"font": "ArnoPro-Regular"
+		},
+		{
+			"text": "Prologue",
+			"bbox": [
+				52.0,
+				79.6,
+				104.5,
+				110.1
+			],
+			"origin": [
+				52.1,
+				96.9
+			],
+			"angle": 0.6,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Campaign",
+			"bbox": [
+				43.1,
+				18.7,
+				136.1,
+				77.8
+			],
+			"origin": [
+				46.5,
+				57.4
+			],
+			"angle": -7.0,
+			"size": 22.8,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Extracurricular Activity",
+			"bbox": [
+				140.6,
+				62.0,
+				288.4,
+				93.6
+			],
+			"origin": [
+				140.7,
+				79.4
+			],
+			"angle": 0.6,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Extracurricular Activity",
+			"bbox": [
+				331.1,
+				102.1,
+				478.8,
+				135.2
+			],
+			"origin": [
+				331.4,
+				119.4
+			],
+			"angle": 1.2,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Armitage’s Fate",
+			"bbox": [
+				277.8,
+				144.1,
+				375.5,
+				175.7
+			],
+			"origin": [
+				277.8,
+				162.2
+			],
+			"angle": 0.3,
+			"size": 14.6,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "The Miskatonic Museum",
+			"bbox": [
+				64.1,
+				157.6,
+				215.9,
+				189.2
+			],
+			"origin": [
+				64.3,
+				176.6
+			],
+			"angle": -0.6,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "The Essex County Express",
+			"bbox": [
+				189.0,
+				193.7,
+				354.5,
+				225.8
+			],
+			"origin": [
+				189.1,
+				211.1
+			],
+			"angle": 0.8,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Blood on the Altar",
+			"bbox": [
+				375.2,
+				234.8,
+				486.1,
+				265.4
+			],
+			"origin": [
+				375.2,
+				252.2
+			],
+			"angle": 0.3,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "The Survivors",
+			"bbox": [
+				263.3,
+				261.6,
+				359.8,
+				297.6
+			],
+			"origin": [
+				263.6,
+				281.6
+			],
+			"angle": 0.9,
+			"size": 16.2,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Undimensioned and Unseen",
+			"bbox": [
+				77.1,
+				288.8,
+				266.1,
+				332.9
+			],
+			"origin": [
+				77.8,
+				309.1
+			],
+			"angle": 2.7,
+			"size": 16.4,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Where Doom Awaits",
+			"bbox": [
+				223.1,
+				329.7,
+				346.5,
+				367.5
+			],
+			"origin": [
+				224.2,
+				354.9
+			],
+			"angle": -3.7,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Lost in Time and Space",
+			"bbox": [
+				335.3,
+				379.2,
+				483.9,
+				425.2
+			],
+			"origin": [
+				336.6,
+				397.3
+			],
+			"angle": 5.7,
+			"size": 14.7,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Epilogue",
+			"bbox": [
+				369.7,
+				444.7,
+				422.9,
+				478.4
+			],
+			"origin": [
+				370.3,
+				464.9
+			],
+			"angle": -1.8,
+			"size": 15.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "The House Always Wins",
+			"bbox": [
+				151.0,
+				94.0,
+				286.9,
+				128.3
+			],
+			"origin": [
+				151.6,
+				110.1
+			],
+			"angle": 2.8,
+			"size": 13.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "The House Always Wins",
+			"bbox": [
+				330.6,
+				65.7,
+				486.4,
+				99.4
+			],
+			"origin": [
+				330.8,
+				84.3
+			],
+			"angle": 0.6,
+			"size": 15.0,
+			"font": "WolgastScript"
+		}
+	]
+}

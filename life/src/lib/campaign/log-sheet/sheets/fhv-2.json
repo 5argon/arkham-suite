@@ -1,0 +1,199 @@
+{
+	"sheet": "fhv-2",
+	"campaign": "fhv",
+	"page": 2,
+	"size": [
+		612,
+		792
+	],
+	"ink": "#016a97",
+	"slots": [
+		{
+			"id": "section.rachel",
+			"kind": "area",
+			"x": 94,
+			"y": 57.6,
+			"w": 172,
+			"h": 96,
+			"size": 8,
+			"line": 13.7,
+			"angle": -2
+		},
+		{
+			"id": "boxes.rachel",
+			"kind": "boxes",
+			"x": 187.5,
+			"y": 167.4,
+			"dx": 12.8,
+			"dy": 0,
+			"n": 6,
+			"s": 12,
+			"angle": -2
+		},
+		{
+			"id": "section.leah",
+			"kind": "area",
+			"x": 370,
+			"y": 57.6,
+			"w": 135,
+			"h": 41.5,
+			"size": 8,
+			"line": 13.7,
+			"angle": 2
+		},
+		{
+			"id": "section.leah.2",
+			"kind": "area",
+			"x": 287,
+			"y": 108.8,
+			"w": 133,
+			"h": 41.5,
+			"size": 8,
+			"line": 13.7,
+			"angle": 2
+		},
+		{
+			"id": "boxes.leah",
+			"kind": "boxes",
+			"x": 456.6,
+			"y": 174.3,
+			"dx": 12.85,
+			"dy": 0,
+			"n": 6,
+			"s": 12,
+			"angle": 2
+		},
+		{
+			"id": "section.simeon",
+			"kind": "area",
+			"x": 94,
+			"y": 224.1,
+			"w": 168,
+			"h": 96,
+			"size": 8,
+			"line": 13.7,
+			"angle": -0.5
+		},
+		{
+			"id": "boxes.simeon",
+			"kind": "boxes",
+			"x": 191.6,
+			"y": 336.3,
+			"dx": 12.4,
+			"dy": 0,
+			"n": 6,
+			"s": 12,
+			"angle": -0.5
+		},
+		{
+			"id": "section.william",
+			"kind": "area",
+			"x": 376,
+			"y": 237.5,
+			"w": 164,
+			"h": 96,
+			"size": 8,
+			"line": 13.7,
+			"angle": -2
+		},
+		{
+			"id": "boxes.william",
+			"kind": "boxes",
+			"x": 482.2,
+			"y": 346.5,
+			"dx": 12.55,
+			"dy": 0,
+			"n": 6,
+			"s": 12,
+			"angle": -2
+		},
+		{
+			"id": "section.river",
+			"kind": "area",
+			"x": 112,
+			"y": 429.6,
+			"w": 160,
+			"h": 96,
+			"size": 8,
+			"line": 13.7,
+			"angle": 1
+		},
+		{
+			"id": "boxes.river",
+			"kind": "boxes",
+			"x": 182.3,
+			"y": 544,
+			"dx": 11.9,
+			"dy": 0,
+			"n": 6,
+			"s": 12,
+			"angle": 1
+		},
+		{
+			"id": "section.gideon",
+			"kind": "area",
+			"x": 380,
+			"y": 414.1,
+			"w": 155,
+			"h": 96,
+			"size": 8,
+			"line": 13.7,
+			"angle": -1.5
+		},
+		{
+			"id": "boxes.gideon",
+			"kind": "boxes",
+			"x": 470.9,
+			"y": 525.4,
+			"dx": 12.05,
+			"dy": 0,
+			"n": 6,
+			"s": 12,
+			"angle": -1.5
+		},
+		{
+			"id": "section.judith",
+			"kind": "area",
+			"x": 82,
+			"y": 633.6,
+			"w": 170,
+			"h": 96,
+			"size": 8,
+			"line": 13.7,
+			"angle": -2
+		},
+		{
+			"id": "boxes.judith",
+			"kind": "boxes",
+			"x": 163.8,
+			"y": 744.2,
+			"dx": 12.45,
+			"dy": 0,
+			"n": 7,
+			"s": 12,
+			"angle": -2
+		},
+		{
+			"id": "section.theo",
+			"kind": "area",
+			"x": 340,
+			"y": 568.6,
+			"w": 92,
+			"h": 96,
+			"size": 8,
+			"line": 13.7,
+			"angle": 2.5
+		},
+		{
+			"id": "boxes.theo",
+			"kind": "boxes",
+			"x": 395.7,
+			"y": 684.4,
+			"dx": 11.7,
+			"dy": 0,
+			"n": 7,
+			"s": 11,
+			"angle": 3
+		}
+	]
+}

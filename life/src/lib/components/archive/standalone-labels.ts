@@ -1,4 +1,5 @@
 import * as m from '$lib/paraglide/messages.js';
+import { outcomeLabel } from '$lib/campaign/outcomes/outcome-label';
 import type { StandaloneRecord } from '$lib/database/document';
 import type { DraftFilter } from '$lib/database/repository';
 import type { StandaloneVerdictFilter } from '$lib/database/standalone-list';
@@ -8,9 +9,9 @@ export function standaloneSourceLabel(source: StandaloneRecord['source']): strin
 }
 
 export function standaloneVerdictLabel(verdict: StandaloneVerdictFilter): string {
-	if (verdict === 'won') return m.archive_verdict_won();
-	if (verdict === 'lost') return m.archive_verdict_lost();
-	return m.archive_verdict_unknown();
+	if (verdict === 'won') return outcomeLabel('win');
+	if (verdict === 'lost') return outcomeLabel('loss');
+	return outcomeLabel(null);
 }
 
 /** The Draft Mode facet's choices, among those the archive holds. */

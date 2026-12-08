@@ -114,6 +114,7 @@ import {
 } from './document';
 import { ACCOUNT_SUBJECT, type CardsScan } from './profile-cache';
 import { recordClearState } from './record-clear-state';
+import { logOnlyRecord, logResolutionsOf, namedByLog } from '$lib/campaign/records/log-resolutions';
 import { familyName } from './record-names';
 
 // ─── Subject resolution + filtering ──────────────────────────────────────────
@@ -201,20 +202,24 @@ function recordFor(
 	playerCodes: Set<string> | null
 ): CampaignRecord {
 	const localLogs = toLocalLogs(c);
-	// Cross-fill TSK tier ⇄ resolution implications (Dead Heat's 25+ time tier ⇔ R5).
+	const recorded = toRecordedState(log, localLogs, { difficulty: c.difficulty });
+	const logResolutions = logResolutionsOf(log, recorded.recordedLogs);
+	// The Extra tab's resolution, else the log's; then cross-fill TSK tier ⇄ resolution implications
+	// (Dead Heat's 25+ time tier ⇔ R5).
 	const { resolutions: scenarioResolutions, tiers: scenarioTiers } =
 		applyTskTierResolutionInference(
-			scenarioResolutionsFromLogs(localLogs),
+			{ ...namedByLog(logResolutions), ...scenarioResolutionsFromLogs(localLogs) },
 			scenarioTiersFromLogs(localLogs)
 		);
 	return {
 		campaignCode: c.campaignCode,
 		campaignId: c.id,
-		recorded: toRecordedState(log, localLogs, { difficulty: c.difficulty }),
+		recorded,
 		manual: new Set(c.manualAchievements.map((a) => manualTickKey(a.achievementId, a.itemId))),
 		scenarioXp: scenarioXpFromLogs(localLogs),
 		scenarioChoices: scenarioChoicesFromLogs(localLogs),
 		scenarioResolutions,
+		logResolutions,
 		scenarioSkipped: scenarioSkippedFromLogs(localLogs),
 		nameChoices: nameChoicesFromLogs(log, localLogs),
 		standalones: standalonesFromLogs(localLogs),
@@ -471,6 +476,7 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 			grid.filter((r) => r.owned).map((r) => r.family)
 		),
 		scenarios: buildScenarioStats(records, mergeReturnTo),
+		scenariosFromLog: buildScenarioStats(records.map(logOnlyRecord), mergeReturnTo),
 		standaloneUsage: scope.trackStandalones ? buildStandaloneUsage(records, mergeReturnTo) : [],
 		// Standalone Archives are not tier/group filtered; side stories follow their campaign's.
 		standalones: buildStandaloneArchives(

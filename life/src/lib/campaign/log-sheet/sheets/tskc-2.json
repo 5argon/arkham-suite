@@ -1,0 +1,122 @@
+{
+	"sheet": "tskc-2",
+	"campaign": "tskc",
+	"page": 2,
+	"size": [
+		612,
+		792
+	],
+	"ink": "#ab1c1a",
+	"slots": [
+		{
+			"id": "tskc.city.san_juan",
+			"kind": "text",
+			"x": 171,
+			"y": 139.8,
+			"w": 49,
+			"size": 12,
+			"angle": -5.5,
+			"align": "center"
+		},
+		{
+			"id": "tskc.city.quito",
+			"kind": "text",
+			"x": 147.1,
+			"y": 232.9,
+			"w": 56,
+			"size": 12,
+			"angle": -19,
+			"align": "center"
+		},
+		{
+			"id": "tskc.city.reykjavik",
+			"kind": "text",
+			"x": 347.5,
+			"y": 183.1,
+			"w": 48,
+			"size": 12,
+			"angle": -5,
+			"align": "center"
+		},
+		{
+			"id": "tskc.city.london",
+			"kind": "text",
+			"x": 406.4,
+			"y": 236.2,
+			"w": 42,
+			"size": 12,
+			"angle": 4.5,
+			"align": "center"
+		},
+		{
+			"id": "tskc.city.hong_kong",
+			"kind": "text",
+			"x": 211.8,
+			"y": 381.2,
+			"w": 42,
+			"size": 12,
+			"angle": -2.5,
+			"align": "center"
+		},
+		{
+			"id": "tskc.city.kuala_lumpur",
+			"kind": "text",
+			"x": 135.5,
+			"y": 459.8,
+			"w": 55,
+			"size": 12,
+			"angle": 8,
+			"align": "center"
+		},
+		{
+			"id": "tskc.city.manokwari",
+			"kind": "text",
+			"x": 279.8,
+			"y": 508.1,
+			"w": 46,
+			"size": 12,
+			"angle": 10,
+			"align": "center"
+		},
+		{
+			"id": "tskc.city.tunguska",
+			"kind": "text",
+			"x": 472.2,
+			"y": 402.4,
+			"w": 48,
+			"size": 12,
+			"angle": -16,
+			"align": "center"
+		},
+		{
+			"id": "tskc.city.kabul",
+			"kind": "text",
+			"x": 399.9,
+			"y": 521.8,
+			"w": 46,
+			"size": 12,
+			"angle": -3,
+			"align": "center"
+		},
+		{
+			"id": "tskc.city.bermuda_triangle",
+			"kind": "text",
+			"x": 133.6,
+			"y": 92.7,
+			"w": 40,
+			"size": 12,
+			"angle": -13.5,
+			"align": "center"
+		},
+		{
+			"id": "killed",
+			"kind": "area",
+			"x": 50,
+			"y": 666,
+			"w": 245,
+			"h": 80,
+			"size": 9,
+			"angle": 4
+		}
+	]
+}

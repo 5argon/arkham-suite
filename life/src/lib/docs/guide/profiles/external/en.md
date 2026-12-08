@@ -43,3 +43,11 @@ To update your profile later, replace the file behind the same Google Drive or D
 ## Read-only
 
 Someone else's profile shows what its owner compiled. It can't be customized or recompiled here.
+
+## Spoilers
+
+A profile's campaign pages show campaign logs and endings. They can spoil campaigns you haven't played. A profile with campaigns asks before showing them, until you agree once in this browser. The profiles of your own players ask too.
+
+Press **Hide Campaigns** to see every profile as if it was compiled without campaigns. The Player Cards and Investigators pages still show. **Campaigns hidden** stays in the title bar on those profiles, and **Show** beside it brings the campaigns back. To hide them again later, choose **Hide All Campaign Profiles** in the **Profile** menu.
+
+A profile compiled without campaigns never asks.

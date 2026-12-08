@@ -1,0 +1,749 @@
+{
+	"sheet": "tdeb-1",
+	"size": [
+		540.0,
+		540.0
+	],
+	"image": [
+		1500,
+		1500
+	],
+	"spans": [
+		{
+			"text": "The Web of Dreams",
+			"bbox": [
+				105.6,
+				20.1,
+				276.0,
+				63.4
+			],
+			"origin": [
+				105.7,
+				45.4
+			],
+			"angle": -0.2,
+			"size": 20.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Campaign Log:",
+			"bbox": [
+				32.1,
+				32.1,
+				98.4,
+				45.7
+			],
+			"origin": [
+				32.1,
+				41.8
+			],
+			"angle": 0.5,
+			"size": 13.6,
+			"font": "Teutonic"
+		},
+		{
+			"text": "INVESTIGATORS",
+			"bbox": [
+				226.9,
+				51.8,
+				310.1,
+				66.1
+			],
+			"origin": [
+				227.0,
+				62.6
+			],
+			"angle": -0.1,
+			"size": 14.7,
+			"font": "Teutonic"
+		},
+		{
+			"text": "PLAYER NAME",
+			"bbox": [
+				34.3,
+				66.3,
+				74.9,
+				73.8
+			],
+			"origin": [
+				34.3,
+				71.3
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "PLAYER NAME",
+			"bbox": [
+				154.6,
+				67.6,
+				195.1,
+				74.9
+			],
+			"origin": [
+				154.6,
+				72.7
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "PLAYER NAME",
+			"bbox": [
+				272.5,
+				68.5,
+				313.1,
+				76.3
+			],
+			"origin": [
+				272.5,
+				73.5
+			],
+			"angle": 0.8,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "PLAYER NAME",
+			"bbox": [
+				391.8,
+				68.3,
+				432.4,
+				75.8
+			],
+			"origin": [
+				391.9,
+				73.3
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "INVESTIGATOR",
+			"bbox": [
+				34.3,
+				88.9,
+				78.2,
+				96.4
+			],
+			"origin": [
+				34.3,
+				94.0
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "INVESTIGATOR",
+			"bbox": [
+				154.6,
+				89.4,
+				198.5,
+				96.9
+			],
+			"origin": [
+				154.6,
+				94.4
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "INVESTIGATOR",
+			"bbox": [
+				272.4,
+				90.7,
+				316.3,
+				98.1
+			],
+			"origin": [
+				272.4,
+				95.9
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "INVESTIGATOR",
+			"bbox": [
+				391.8,
+				90.8,
+				435.8,
+				98.7
+			],
+			"origin": [
+				391.9,
+				95.9
+			],
+			"angle": 0.8,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "UNSPENT EXPERIENCE",
+			"bbox": [
+				34.3,
+				110.7,
+				101.1,
+				118.1
+			],
+			"origin": [
+				34.3,
+				116.0
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "UNSPENT EXPERIENCE",
+			"bbox": [
+				154.6,
+				111.0,
+				221.4,
+				118.6
+			],
+			"origin": [
+				154.6,
+				116.1
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "UNSPENT EXPERIENCE",
+			"bbox": [
+				272.4,
+				112.1,
+				339.3,
+				119.7
+			],
+			"origin": [
+				272.5,
+				117.1
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "UNSPENT EXPERIENCE",
+			"bbox": [
+				391.8,
+				113.2,
+				458.6,
+				120.6
+			],
+			"origin": [
+				391.8,
+				118.4
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "TRAUMA",
+			"bbox": [
+				34.3,
+				132.0,
+				60.1,
+				139.4
+			],
+			"origin": [
+				34.3,
+				137.0
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "TRAUMA",
+			"bbox": [
+				154.6,
+				132.2,
+				180.4,
+				139.5
+			],
+			"origin": [
+				154.6,
+				137.2
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "TRAUMA",
+			"bbox": [
+				272.4,
+				132.5,
+				298.3,
+				139.9
+			],
+			"origin": [
+				272.5,
+				137.6
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "TRAUMA",
+			"bbox": [
+				391.8,
+				134.1,
+				417.7,
+				141.6
+			],
+			"origin": [
+				391.9,
+				139.4
+			],
+			"angle": -0.6,
+			"size": 5.7,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Physical)",
+			"bbox": [
+				69.5,
+				132.0,
+				94.8,
+				139.4
+			],
+			"origin": [
+				69.5,
+				137.0
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Physical)",
+			"bbox": [
+				189.8,
+				132.5,
+				215.1,
+				139.8
+			],
+			"origin": [
+				189.8,
+				137.5
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Physical)",
+			"bbox": [
+				307.7,
+				132.5,
+				332.9,
+				139.9
+			],
+			"origin": [
+				307.7,
+				137.6
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Physical)",
+			"bbox": [
+				427.2,
+				134.1,
+				452.5,
+				141.5
+			],
+			"origin": [
+				427.3,
+				139.2
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Mental)",
+			"bbox": [
+				110.9,
+				131.0,
+				134.3,
+				138.3
+			],
+			"origin": [
+				110.9,
+				136.0
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Mental)",
+			"bbox": [
+				231.2,
+				132.5,
+				253.3,
+				139.8
+			],
+			"origin": [
+				231.2,
+				137.5
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Mental)",
+			"bbox": [
+				349.1,
+				132.5,
+				371.1,
+				139.9
+			],
+			"origin": [
+				349.1,
+				137.6
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Mental)",
+			"bbox": [
+				468.7,
+				134.1,
+				490.8,
+				141.5
+			],
+			"origin": [
+				468.7,
+				139.2
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "EARNED STORY ASSETS/WEAKNESSES",
+			"bbox": [
+				34.3,
+				161.9,
+				141.3,
+				169.4
+			],
+			"origin": [
+				34.3,
+				167.2
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "EARNED STORY ASSETS/WEAKNESSES",
+			"bbox": [
+				154.6,
+				162.2,
+				261.6,
+				170.1
+			],
+			"origin": [
+				154.6,
+				167.2
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "EARNED STORY ASSETS/WEAKNESSES",
+			"bbox": [
+				272.4,
+				162.6,
+				380.7,
+				170.5
+			],
+			"origin": [
+				272.5,
+				167.6
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "EARNED STORY ASSETS/WEAKNESSES",
+			"bbox": [
+				391.8,
+				163.4,
+				498.9,
+				171.3
+			],
+			"origin": [
+				391.9,
+				168.5
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "Campaign Notes",
+			"bbox": [
+				317.2,
+				269.4,
+				412.3,
+				304.2
+			],
+			"origin": [
+				317.9,
+				286.8
+			],
+			"angle": 3.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Waking Nightmare",
+			"bbox": [
+				43.2,
+				278.3,
+				155.1,
+				308.1
+			],
+			"origin": [
+				45.5,
+				294.4
+			],
+			"angle": 1.2,
+			"size": 14.8,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Point of No Return",
+			"bbox": [
+				41.2,
+				364.4,
+				167.1,
+				395.2
+			],
+			"origin": [
+				43.6,
+				380.4
+			],
+			"angle": 1.5,
+			"size": 14.8,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Weaver of the Cosmos",
+			"bbox": [
+				40.2,
+				407.8,
+				172.7,
+				438.8
+			],
+			"origin": [
+				42.6,
+				423.8
+			],
+			"angle": 1.5,
+			"size": 14.8,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "The Black Cat",
+			"bbox": [
+				36.2,
+				299.4,
+				133.2,
+				329.4
+			],
+			"origin": [
+				38.6,
+				315.4
+			],
+			"angle": 1.5,
+			"size": 14.8,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "A Thousand Shapes of Horror",
+			"bbox": [
+				42.2,
+				321.1,
+				219.6,
+				353.2
+			],
+			"origin": [
+				44.6,
+				337.2
+			],
+			"angle": 1.4,
+			"size": 14.8,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Epilogue",
+			"bbox": [
+				35.5,
+				429.5,
+				91.2,
+				458.4
+			],
+			"origin": [
+				37.8,
+				445.5
+			],
+			"angle": 1.5,
+			"size": 14.8,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "KILLED AND INSANE INVESTIGATORS",
+			"bbox": [
+				20.8,
+				461.5,
+				234.3,
+				483.8
+			],
+			"origin": [
+				21.1,
+				479.6
+			],
+			"angle": -1.5,
+			"size": 15.8,
+			"font": "Teutonic"
+		},
+		{
+			"text": "Prologue",
+			"bbox": [
+				37.4,
+				256.6,
+				97.0,
+				285.4
+			],
+			"origin": [
+				39.7,
+				272.7
+			],
+			"angle": 1.2,
+			"size": 14.8,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Permission granted to photocopy for personal use only. © 2019 FFG.",
+			"bbox": [
+				88.0,
+				524.4,
+				231.1,
+				531.3
+			],
+			"origin": [
+				88.0,
+				529.2
+			],
+			"angle": 0.0,
+			"size": 5.5,
+			"font": "ArnoPro-Regular"
+		},
+		{
+			"text": "Campaign Log also available for download at www.fantasyﬂightgames.com",
+			"bbox": [
+				82.2,
+				530.4,
+				234.8,
+				537.3
+			],
+			"origin": [
+				82.2,
+				535.2
+			],
+			"angle": 0.0,
+			"size": 5.5,
+			"font": "ArnoPro-Regular"
+		},
+		{
+			"text": "The Oneironauts",
+			"bbox": [
+				35.4,
+				342.7,
+				139.8,
+				373.0
+			],
+			"origin": [
+				37.8,
+				358.8
+			],
+			"angle": 1.5,
+			"size": 14.8,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "CHAOS BAG",
+			"bbox": [
+				460.9,
+				269.7,
+				526.7,
+				289.8
+			],
+			"origin": [
+				461.2,
+				282.2
+			],
+			"angle": 3.0,
+			"size": 15.8,
+			"font": "Teutonic"
+		},
+		{
+			"text": "Steps of the Bridge",
+			"bbox": [
+				277.4,
+				472.2,
+				388.5,
+				511.5
+			],
+			"origin": [
+				278.5,
+				489.5
+			],
+			"angle": 5.0,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "The Great Ones",
+			"bbox": [
+				32.9,
+				386.1,
+				134.4,
+				416.3
+			],
+			"origin": [
+				35.3,
+				402.1
+			],
+			"angle": 1.5,
+			"size": 14.8,
+			"font": "WolgastScript"
+		}
+	]
+}

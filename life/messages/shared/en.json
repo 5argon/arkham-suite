@@ -83,5 +83,12 @@
 	"shared_resolution_short_none_tail": "No·{tail}",
 	"shared_deck_no_campaign": "Detached deck",
 	"shared_rewards_tier": "{difficulty} ×{plays}",
-	"shared_rewards_tier_first": "first {date}"
+	"shared_rewards_tier_first": "first {date}",
+	"shared_outcome": "Outcome",
+	"shared_outcomes": "Outcomes",
+	"shared_outcome_best": "Best win",
+	"shared_outcome_win": "Win",
+	"shared_outcome_special": "Special",
+	"shared_outcome_loss": "Loss",
+	"shared_outcome_none": "No outcome recorded"
 }

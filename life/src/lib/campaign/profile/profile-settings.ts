@@ -180,6 +180,12 @@ export interface ProfileSettings {
 	hideUntrackedDifficultyAchievements: boolean;
 	/** Show the trauma, death and insanity recorded on campaign decks, on the Investigators pages. */
 	showTrauma: boolean;
+	/** Show Succeed and Failed: which of a scenario's resolutions campaign-data counts as a success or
+	 *  a failure. The resolutions reached always show. */
+	showScenarioOutcomes: boolean;
+	/** Show which ending of a campaign is a win, a loss or special: the ending faces and every count
+	 *  of wins and clears. Off, endings are numbered in book order instead. */
+	showCampaignOutcomes: boolean;
 	/** The shared pages' layouts, by page. */
 	pageLayouts: Record<SharedPaneId, ProfileRow[]>;
 	/** Campaign detail layouts by campaign slug; a missing slug uses its default layout. */
@@ -443,6 +449,8 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	trackCampaignStandalones: false,
 	hideUntrackedDifficultyAchievements: true,
 	showTrauma: true,
+	showScenarioOutcomes: true,
+	showCampaignOutcomes: true,
 	pageLayouts: freshDefaultPanes(),
 	campaignLayouts: {},
 	standaloneLayouts: {},
@@ -587,6 +595,8 @@ export function resolveProfileSettings(
 		trackCampaignStandalones: p.trackCampaignStandalones === true,
 		hideUntrackedDifficultyAchievements: p.hideUntrackedDifficultyAchievements !== false,
 		showTrauma: p.showTrauma !== false,
+		showScenarioOutcomes: p.showScenarioOutcomes !== false,
+		showCampaignOutcomes: p.showCampaignOutcomes !== false,
 		logOnly: p.logOnly === true,
 		campaignLogOnly: normalizeCampaignLogOnly(p.campaignLogOnly),
 		showCampaigns: p.showCampaigns !== false,
@@ -662,11 +672,20 @@ export interface BuildFeatures {
  * without widget editing holds every page to its default layout, dropping what the layout editor
  * sets (per-campaign log-only, widget options).
  *
+ * A viewer who hides campaigns (`spoiler-mode`) sees the profile as if it was compiled without them:
+ * the player cards show only if the profile shows them.
+ *
  * For showing only: the stored settings stay as they are, so a build's choice is never saved, and a
  * compiled `.ahlifepro` carries the owner's own settings for the build that opens it.
  */
-export function shownSettings(settings: ProfileSettings, build: BuildFeatures): ProfileSettings {
+export function shownSettings(
+	settings: ProfileSettings,
+	build: BuildFeatures,
+	viewer: { hideCampaigns: boolean } = { hideCampaigns: false }
+): ProfileSettings {
 	let shown = settings;
+	if (viewer.hideCampaigns && !build.playerCardsOnly)
+		shown = { ...shown, showCampaigns: false, logOnly: false, campaignLogOnly: {} };
 	if (build.playerCardsOnly)
 		shown = {
 			...shown,

@@ -13,11 +13,14 @@ bag is in the General tab.
 	import {
 		entriesInSection,
 		replaceSection,
+		scenarioChoicesFromLogs,
 		standalonesFromLogs,
 		type LocalLog
 	} from '$lib/campaign/records/recorded-state';
 	import { standaloneResolvedEntries } from '$lib/campaign/outcomes/standalone-logs';
 	import type { InvestigatorRef } from '$lib/campaign/utils/investigators';
+	import { SectionSeparator } from '@5argon/arkham-life-ui';
+	import { withTask } from '$lib/campaign/campaigns/tdc-task';
 	import SectionDispatch from './sections/SectionDispatch.svelte';
 	import CampaignEditNote from './CampaignEditNote.svelte';
 
@@ -72,6 +75,8 @@ bag is in the General tab.
 		return out.filter((g) => g.sections.length > 0);
 	});
 
+	const choices = $derived(scenarioChoicesFromLogs(localLogs));
+
 	function handleSectionChange(sectionId: string, next: LocalLog[]) {
 		onLogsChange(replaceSection(localLogs, sectionId, next));
 	}
@@ -102,18 +107,12 @@ bag is in the General tab.
 		<p class="text-primary-400 dark:text-primary-500 text-sm">{m.archive_logs_no_data()}</p>
 	{:else}
 		{#each groups as group (group.key)}
+			<!-- A header (Missing Persons, Ice and Death) heads its sections, which sit under it as inner
+			     headings. -->
 			{#if group.header}
-				<h3
-					class="text-primary-900 dark:text-primary-100 border-primary-300 dark:border-primary-600 mt-2 border-b pb-1 text-lg font-bold"
-				>
-					{sectionTitle(log, group.header.id)}
-				</h3>
+				<SectionSeparator title={sectionTitle(log, group.header.id)} />
 			{/if}
-			<div
-				class={group.header
-					? 'border-primary-200 dark:border-primary-700 space-y-4 border-l-2 pl-3'
-					: 'space-y-4'}
-			>
+			<div class="space-y-4">
 				{#each group.sections as section (section.id)}
 					<SectionDispatch
 						{log}
@@ -121,6 +120,9 @@ bag is in the General tab.
 						{cards}
 						{investigators}
 						standalone={!!onlyScenario}
+						{choices}
+						onTaskChange={(inv, task) => onLogsChange(withTask(localLogs, inv, task))}
+						group={group.header ? sectionTitle(log, group.header.id) : undefined}
 						entries={entriesInSection(localLogs, section.id)}
 						extraEntries={standaloneExtra.entriesBySection.get(section.id) ?? []}
 						extraSource={standaloneExtra.sourceByKey}

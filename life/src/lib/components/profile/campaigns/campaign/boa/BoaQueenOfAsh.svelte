@@ -29,7 +29,7 @@
 	empty={reached ? null : m.campaign_boa_queen_empty()}
 >
 	{#snippet stats()}
-		<EndingsGrid {endings} heading={m.campaign_boa_queen_heading()} />
+		<EndingsGrid {endings} campaignCode={ctx.family} heading={m.campaign_boa_queen_heading()} />
 		<StatNumbers
 			rows={[
 				{

@@ -1,17 +1,19 @@
 <!--
 @component
 An FHV `relationship` section (one per villager): a 0..max relationship level, stored under the
-bare section id, plus that villager's own notes.
+bare section id, plus that villager's own notes. The level is set by the stepper or by the card's
+printed boxes beside it.
 -->
 <script lang="ts">
-	import { Checkbox } from '@5argon/arkham-life-ui';
+	import { Checkbox, Stepper } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { itemLabel, portraitUrl } from '$lib/campaign/records/campaign-log-source';
 	import { firstNumber, makeEntry, type LocalLog } from '$lib/campaign/records/recorded-state';
 	import { toggleEntry, visibleEntries } from '../entry-helpers';
 	import EntryText from '../EntryText.svelte';
 	import FallbackImage from '../FallbackImage.svelte';
-	import Stepper from '../Stepper.svelte';
+	import { relationshipBoxes } from '$lib/campaign/campaigns/fhv-relationship';
+	import CountBoxes from './CountBoxes.svelte';
 	import type { SectionProps } from './types';
 
 	let { log, section, entries, onChange }: SectionProps = $props();
@@ -39,17 +41,27 @@ bare section id, plus that villager's own notes.
 	<FallbackImage
 		src={portraitUrl(log.db.code, section.id)}
 		alt={itemLabel(log, section.id)}
-		class="border-primary-200 dark:border-primary-700 h-28 w-24 shrink-0 rounded border object-cover"
+		class="border-primary-200 dark:border-primary-700 aspect-7/10 w-24 shrink-0 self-start rounded border object-cover"
 	/>
 	<div class="flex-1 space-y-3">
-		<div class="flex items-center gap-3">
+		<div class="flex flex-wrap items-center gap-x-3 gap-y-2">
 			<span class="text-primary-600 dark:text-primary-300 text-xs tracking-wide uppercase"
 				>{m.archive_relationship_level()}</span
 			>
 			<Stepper
+				label={m.archive_relationship_level()}
 				value={level}
 				{min}
 				max={max || undefined}
+				hideMax
+				onChange={(v) => commit(v, noteEntries)}
+			/>
+			<CountBoxes
+				value={level}
+				boxes={relationshipBoxes(section.id)}
+				{max}
+				mark="heart"
+				label={(n) => m.archive_relationship_set({ n })}
 				onChange={(v) => commit(v, noteEntries)}
 			/>
 		</div>

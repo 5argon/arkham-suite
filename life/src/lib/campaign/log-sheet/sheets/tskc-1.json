@@ -1,0 +1,462 @@
+{
+	"sheet": "tskc-1",
+	"campaign": "tskc",
+	"page": 1,
+	"size": [
+		612,
+		792
+	],
+	"ink": "#ab1c1a",
+	"investigatorBlock": {
+		"bottom": 258
+	},
+	"slots": [
+		{
+			"id": "inv.0.player",
+			"kind": "text",
+			"x": 44.5,
+			"y": 90.5,
+			"w": 119.8,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.investigator",
+			"kind": "text",
+			"x": 44.5,
+			"y": 115.1,
+			"w": 119.8,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.xp",
+			"kind": "text",
+			"x": 44.5,
+			"y": 137.7,
+			"w": 119.8,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.physical",
+			"kind": "text",
+			"x": 98.4,
+			"y": 169.3,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.0.mental",
+			"kind": "text",
+			"x": 144.6,
+			"y": 169.3,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.0.assets",
+			"kind": "area",
+			"x": 44.5,
+			"y": 183.8,
+			"w": 119.8,
+			"h": 74.2,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.1.player",
+			"kind": "text",
+			"x": 175.3,
+			"y": 91.8,
+			"w": 119.8,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.investigator",
+			"kind": "text",
+			"x": 175.3,
+			"y": 115.4,
+			"w": 119.8,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.xp",
+			"kind": "text",
+			"x": 175.3,
+			"y": 138,
+			"w": 119.8,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.physical",
+			"kind": "text",
+			"x": 229.2,
+			"y": 169.6,
+			"w": 30,
+			"size": 11,
+			"angle": -0.2,
+			"align": "center"
+		},
+		{
+			"id": "inv.1.mental",
+			"kind": "text",
+			"x": 275.9,
+			"y": 169.6,
+			"w": 30,
+			"size": 11,
+			"angle": -0.2,
+			"align": "center"
+		},
+		{
+			"id": "inv.1.assets",
+			"kind": "area",
+			"x": 175.3,
+			"y": 184.5,
+			"w": 119.8,
+			"h": 73.5,
+			"size": 8,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.2.player",
+			"kind": "text",
+			"x": 306.1,
+			"y": 92.1,
+			"w": 119.8,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.investigator",
+			"kind": "text",
+			"x": 306.1,
+			"y": 116.5,
+			"w": 119.8,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.xp",
+			"kind": "text",
+			"x": 306.1,
+			"y": 139.7,
+			"w": 119.8,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.physical",
+			"kind": "text",
+			"x": 361,
+			"y": 170.5,
+			"w": 30,
+			"size": 11,
+			"angle": 0.8,
+			"align": "center"
+		},
+		{
+			"id": "inv.2.mental",
+			"kind": "text",
+			"x": 405.7,
+			"y": 170.5,
+			"w": 30,
+			"size": 11,
+			"angle": 0.8,
+			"align": "center"
+		},
+		{
+			"id": "inv.2.assets",
+			"kind": "area",
+			"x": 306.1,
+			"y": 186.3,
+			"w": 119.8,
+			"h": 71.7,
+			"size": 8,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.3.player",
+			"kind": "text",
+			"x": 436.9,
+			"y": 94.3,
+			"w": 119.8,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.investigator",
+			"kind": "text",
+			"x": 436.9,
+			"y": 117.7,
+			"w": 119.8,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.xp",
+			"kind": "text",
+			"x": 436.9,
+			"y": 140.6,
+			"w": 119.8,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.physical",
+			"kind": "text",
+			"x": 490.8,
+			"y": 172.1,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.3.mental",
+			"kind": "text",
+			"x": 534.6,
+			"y": 172.1,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.3.assets",
+			"kind": "area",
+			"x": 436.9,
+			"y": 186.6,
+			"w": 119.8,
+			"h": 71.4,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "section.campaign_notes",
+			"kind": "area",
+			"x": 36,
+			"y": 348,
+			"w": 186,
+			"h": 262,
+			"size": 8,
+			"angle": -6.5
+		},
+		{
+			"id": "item.keys.eye_of_ravens",
+			"kind": "check",
+			"x": 300.1,
+			"y": 332.7,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.eye_of_ravens.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 328.4,
+			"w": 59,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.last_blossom",
+			"kind": "check",
+			"x": 303,
+			"y": 349.9,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.last_blossom.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 346.8,
+			"w": 60,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.light_of_pharos",
+			"kind": "check",
+			"x": 304.1,
+			"y": 366.8,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.light_of_pharos.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 364,
+			"w": 61,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.sable_glass",
+			"kind": "check",
+			"x": 306.7,
+			"y": 384.6,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.sable_glass.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 382,
+			"w": 62,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.weeping_lady",
+			"kind": "check",
+			"x": 307.5,
+			"y": 402.3,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.weeping_lady.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 399.8,
+			"w": 63,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.twisted_antiprism",
+			"kind": "check",
+			"x": 309,
+			"y": 420.7,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.twisted_antiprism.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 417.8,
+			"w": 64,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.shade_reaper",
+			"kind": "check",
+			"x": 310.1,
+			"y": 438.6,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.shade_reaper.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 435.3,
+			"w": 65,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.mirroring_blade",
+			"kind": "check",
+			"x": 310.5,
+			"y": 456.2,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.mirroring_blade.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 453.3,
+			"w": 66,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.bale_engine",
+			"kind": "check",
+			"x": 312.9,
+			"y": 473.9,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.bale_engine.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 470.6,
+			"w": 67,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.ruinous_chime",
+			"kind": "check",
+			"x": 316.4,
+			"y": 491,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.ruinous_chime.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 489.3,
+			"w": 67,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.wellspring_of_fortune",
+			"kind": "check",
+			"x": 320,
+			"y": 509,
+			"s": 9,
+			"angle": -4
+		},
+		{
+			"id": "item.keys.wellspring_of_fortune.bearer",
+			"kind": "text",
+			"x": 438,
+			"y": 507,
+			"w": 68,
+			"size": 9,
+			"angle": -4
+		},
+		{
+			"id": "grid.time",
+			"kind": "grid",
+			"x": 332.1,
+			"y": 602.35,
+			"dx": 31.78,
+			"dy": 31.77,
+			"n": 35,
+			"cols": 7,
+			"s": 9.5,
+			"angle": 2.9
+		},
+		{
+			"id": "chaosBag",
+			"kind": "area",
+			"x": 177.2,
+			"y": 645.7,
+			"w": 88,
+			"h": 100,
+			"size": 8,
+			"angle": -18.5
+		}
+	]
+}

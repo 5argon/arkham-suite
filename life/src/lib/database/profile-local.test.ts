@@ -617,3 +617,64 @@ describe('teammates', () => {
 		expect(segmentSignatures(doc, aCode).cards).not.toBe(before);
 	});
 });
+
+describe('resolutions read from the campaign log', () => {
+	const note = (id: string) => ({
+		key: `campaign_notes.${id}`,
+		section: 'campaign_notes',
+		args: []
+	});
+	function tskPlays() {
+		const doc = databaseWithPlayer({ name: 'Anna' });
+		const anna = doc.players[0];
+		const won = createCampaign(doc, { campaignCode: 'tskc', title: 'Won' });
+		const lost = createCampaign(doc, { campaignCode: 'tskc', title: 'Lost' });
+		for (const c of [won, lost]) addParticipant(doc, c.id, anna);
+		setRecordLogs(doc, won.id, [
+			note('cell_made_a_deal_with_desi'),
+			note('desi_is_in_your_debt'),
+			note('know_the_passphrase')
+		]);
+		const lostNotes = [
+			note('cell_has_been_ambushed'),
+			note('cell_did_not_discover_the_truth_in_havana'),
+			note('have_not_seen_the_last_of_desi')
+		];
+		setRecordLogs(doc, lost.id, lostNotes);
+		return { doc, lost, lostNotes };
+	}
+	const dancingMad = (p: ProfilePayload, fromLog: boolean) =>
+		(fromLog ? p.scenariosFromLog : p.scenarios)
+			.find((f) => f.family === 'tskc')
+			?.scenarios.find((s) => s.scenario === 'dancing_mad');
+
+	it('count plays and results, and light only the resolution the log names', () => {
+		const { doc } = tskPlays();
+		for (const fromLog of [false, true]) {
+			const s = dancingMad(buildSubjectPayload(doc, ACCOUNT_SUBJECT), fromLog);
+			expect(s?.plays.total).toBe(2);
+			expect(s?.succeed?.total).toBe(1);
+			expect(s?.failed?.total).toBe(1);
+			expect(s?.visited).toEqual(['R1']);
+			// Version I is the deal with Desi, Version II the ambush.
+			expect(
+				s?.versions?.map((v) => [v.plays.total, v.succeed?.total ?? 0, v.failed?.total ?? 0])
+			).toEqual([
+				[1, 1, 0],
+				[1, 0, 1]
+			]);
+		}
+	});
+
+	it("give way to the Extra tab's resolution, which Log-only mode leaves out", () => {
+		const { doc, lost, lostNotes } = tskPlays();
+		setRecordLogs(doc, lost.id, [
+			...lostNotes,
+			{ key: 'dancing_mad', section: '__resolution', args: [{ type: 'string', value: 'R2' }] }
+		]);
+		const p = buildSubjectPayload(doc, ACCOUNT_SUBJECT);
+		expect(dancingMad(p, false)?.visited).toEqual(['R1', 'R2']);
+		expect(dancingMad(p, true)?.visited).toEqual(['R1']);
+		expect(dancingMad(p, true)?.failed?.total).toBe(1);
+	});
+});

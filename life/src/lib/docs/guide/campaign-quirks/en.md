@@ -16,10 +16,14 @@ those cases per campaign, how the profile decides, and what an answer in the **E
 - **One ending per play.** A play's result is the one ending its log reaches. When a finale records
   two endings in a row, the later one counts. The endings lists and the finale widgets count the
   same way.
+- **Wins, losses and Succeed / Failed** are our own reading of each ending and resolution. Compile
+  Settings can hide them: see [Succeed and Failed](/guides/compile-settings#succeed-and-failed) and
+  [Wins and Losses](/guides/compile-settings#wins-and-losses).
 - **Drafts count for nothing.** A campaign marked as a draft is in no statistic until you untick it.
 - **Resolutions and Victory Display** are Extra inputs. A blank box means "not recorded", which is
-  not the same as 0.
+  not the same as 0. A blank resolution is read from the log where its notes name one.
 - **Log-only mode** (in Compile Settings) hides everything that needs an Extra answer.
+  [Log-only Mode](/guides/log-only-mode) lists what each campaign's log tells.
 - **Return to.** With "Combine Return-to" on, a Return-to play counts as a play of its original
   campaign, in the original's scenarios. A resolution only the Return-to version has joins the
   original's list. With it off, the Return-to box keeps its own pages.
@@ -103,6 +107,9 @@ Many widgets here rebuild a play from pieces. The more you answer, the fewer gap
 
 - **City of the Elder Things** comes in versions the log doesn't name. Answer _City version_ in Extra.
 - The City, Mementos and Fatal Mirage widgets use Extra data.
+- **The Heart of Madness, Part I** has no Succeed or Failed. What counts is how many seals were
+  active on The Gate of Y'quaa when it ended, which you draw under _Seals Placed_ at The Other Side.
+  Its widget counts plays by seals placed, and how often a seal was used improperly.
 
 ## The Scarlet Keys
 
@@ -133,7 +140,7 @@ expect gaps without Extra answers.
 
 - **The best ending** is halting Cthulhu's awakening at Sepulchre of the Sleeper, which ends the
   campaign early. The Doom of Arkham's endings are plain wins.
-- **One Last Job**'s side tasks and who held each are Extra pickers.
+- **Side tasks** are picked in the Logs tab, beside each investigator's task progress.
 
 ## Children of Blood
 

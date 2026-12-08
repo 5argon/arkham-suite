@@ -35,7 +35,11 @@
 <ScenarioInfo {ctx} empty={hasData ? null : m.campaign_tcu_end_empty()}>
 	{#snippet stats()}
 		<StatNumbers rows={[{ heading: m.campaign_tcu_end_ritual_heading(), stats: ritual }]} />
-		<EndingsGrid {endings} heading={m.campaign_tcu_end_finale_heading()} />
+		<EndingsGrid
+			{endings}
+			campaignCode={ctx.family}
+			heading={m.campaign_tcu_end_finale_heading()}
+		/>
 		<ScenarioVersionTable
 			{ctx}
 			title={m.campaign_tcu_pathwinds_heading()}

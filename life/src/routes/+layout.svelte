@@ -31,6 +31,7 @@
 	import { isHostedService, type HostedSource } from '$lib/viewer/hosted-source';
 	import { isViewerPath } from '$lib/viewer/viewer-paths';
 	import { viewer } from '$lib/viewer/viewer.svelte';
+	import { hideCampaignsAt, openProfile, spoilerMode } from '$lib/viewer/spoiler-mode.svelte';
 
 	import type { LayoutProps } from './$types';
 
@@ -130,7 +131,10 @@
 
 	/** Viewing someone's profile: the one menu a visitor of a public profile gets too. */
 	const viewingItems = $derived<Menu['items']>([
-		{ label: m.menu_profile_external(), onClick: '/p/view' },
+		{
+			label: publicView ? m.menu_profile_external_other() : m.menu_profile_external(),
+			onClick: '/p/view'
+		},
 		...(hostedHere && databaseStore.hasDatabase
 			? [
 					databaseStore.isBookmarked(hostedHere.source)
@@ -151,6 +155,20 @@
 				]
 			: [])
 	]);
+
+	/** On a profile page that shows campaigns: hide them on every profile, from its front page. */
+	const hideItems = $derived.by<Menu['items']>(() => {
+		const open = openProfile.current;
+		return open?.campaignsShown
+			? [
+					{
+						label: m.menu_profile_hide_campaigns(),
+						onClick: () => hideCampaignsAt(open.base),
+						separated: true
+					}
+				]
+			: [];
+	});
 
 	/** The stored database can't be opened, or there is none: only what works without one stays in
 	 *  the menus. */
@@ -213,7 +231,8 @@
 			items: [
 				{ label: m.menu_profile_view(), onClick: '/p', disabled: stuck },
 				{ label: m.menu_profile_compile(), onClick: '/p/compile', disabled: stuck },
-				...viewingItems.map((item, i) => (i ? item : { ...item, separated: true }))
+				...viewingItems.map((item, i) => (i ? item : { ...item, separated: true })),
+				...hideItems
 			]
 		},
 		{
@@ -235,6 +254,23 @@
 
 <svelte:window onkeydown={saveShortcut} />
 
+<!-- The profile on the page has campaigns, hidden by the viewer's own mode. -->
+{#snippet campaignsHidden()}
+	<!-- A phone has room for the button only, which then says what it shows. -->
+	<span
+		class="text-secondary-700 dark:text-secondary-300 hidden text-xs font-medium whitespace-nowrap sm:inline"
+	>
+		{m.menu_campaigns_hidden()}
+	</span>
+	<button
+		onclick={() => spoilerMode.showCampaigns()}
+		class="bg-secondary-200 text-secondary-900 hover:bg-secondary-300 dark:bg-secondary-900/50 dark:text-secondary-100 dark:hover:bg-secondary-900/70 cursor-pointer rounded px-2 py-0.5 text-xs font-semibold whitespace-nowrap"
+	>
+		<span class="sm:hidden">{m.framework_show_campaigns()}</span>
+		<span class="hidden sm:inline">{m.menu_campaigns_show()}</span>
+	</button>
+{/snippet}
+
 <Body {theme}>
 	<ToastHost>
 		<ToastBridge onReady={(t) => (toast = t)} />
@@ -243,10 +279,13 @@
 			iconUrl="/image/icon/stat/agility.png"
 			onThemeChange={handleThemeChange}
 			siteName="arkham.life"
-			menus={publicView ? [{ label: m.menu_profile(), items: viewingItems }] : menus}
+			menus={publicView
+				? [{ label: m.menu_profile(), items: [...viewingItems, ...hideItems] }]
+				: menus}
 			sticky
 			{theme}
 			save={publicView ? undefined : save}
+			status={openProfile.current?.campaignsHidden ? campaignsHidden : undefined}
 			toolbar={publicView ? undefined : (pageToolbar.snippet ?? undefined)}
 		/>
 

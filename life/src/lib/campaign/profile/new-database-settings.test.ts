@@ -12,6 +12,7 @@ const with_ = (patch: Partial<NewDatabaseAnswers>) => ({ ...DEFAULTS, ...patch }
 describe('the new database questions', () => {
 	it('walk every step by default', () => {
 		expect(newDatabaseSteps(DEFAULTS, false)).toEqual([
+			'spoilers',
 			'shows',
 			'privacy',
 			'products',
@@ -25,6 +26,7 @@ describe('the new database questions', () => {
 	it('skip what no longer matters', () => {
 		// A profile of player cards only: no campaign questions; the chapter steps ask about cards.
 		expect(newDatabaseSteps(with_({ shows: 'cards' }), false)).toEqual([
+			'spoilers',
 			'shows',
 			'privacy',
 			'products',
@@ -33,6 +35,7 @@ describe('the new database questions', () => {
 		]);
 		// Owning only Chapter 1: no Chapter 2 step, and with campaigns hidden nothing left to ask in it.
 		expect(newDatabaseSteps(with_({ owned: 'one' }), false)).toEqual([
+			'spoilers',
 			'shows',
 			'privacy',
 			'products',
@@ -41,6 +44,7 @@ describe('the new database questions', () => {
 			'difficulty'
 		]);
 		expect(newDatabaseSteps(with_({ owned: 'one', shows: 'cards' }), false)).toEqual([
+			'spoilers',
 			'shows',
 			'privacy',
 			'products'

@@ -1,12 +1,15 @@
 <!--
 @component
 A per-version table: Succeed / Failed / Plays / Resolutions / reward highscore columns plus an
-optional `extra` column. In log-only mode it keeps Version + Plays, or hides when the version
-itself needs Extra data (`versionFromLog` false).
+optional `extra` column. In log-only mode its rows are the campaign log's copy of the scenario
+records (`ctx.scenarios`), so only the reward column hides, and the whole table hides when the
+version itself needs Extra data (`versionFromLog` false). When the profile hides scenario outcomes,
+plays stand in for Succeed / Failed and the resolution chips say nothing of success.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import * as m from '$lib/paraglide/messages.js';
+	import { profileOutcomes } from '$lib/components/profile/_framework/profile-outcomes';
 	import type { VersionRow } from '$lib/campaign/stats/version-stats';
 	import { rewardUnit, rewardVersionColumn } from '$lib/campaign/utils/scenario-reward';
 	import {
@@ -50,10 +53,11 @@ itself needs Extra data (`versionFromLog` false).
 		versionFromLog?: boolean;
 	} = $props();
 
-	const sf = $derived(showSucceedFailed && !logOnly);
-	const res = $derived(!logOnly);
+	const outcomes = profileOutcomes();
+	/** Off, the Succeed / Failed columns give way to plays. */
+	const sf = $derived(showSucceedFailed && outcomes.scenario);
 	const xp = $derived(showXp && !logOnly);
-	const plays = $derived(logOnly ? true : showPlays);
+	const plays = $derived(showPlays || (showSucceedFailed && !outcomes.scenario));
 
 	const columns = $derived.by((): WidgetTableColumn[] => {
 		const cols: WidgetTableColumn[] = [{ label: versionLabel ?? m.campaign_version_version() }];
@@ -61,7 +65,7 @@ itself needs Extra data (`versionFromLog` false).
 			cols.push({ label: m.campaign_scenario_succeed() }, { label: m.campaign_scenario_failed() });
 		if (plays) cols.push({ label: playsLabel ?? m.campaign_version_plays() });
 		if (extra) cols.push({ label: extraLabel ?? '' });
-		if (res) cols.push({ label: m.campaign_scenario_resolutions() });
+		cols.push({ label: m.campaign_scenario_resolutions() });
 		if (xp) cols.push({ label: rewardVersionColumn(victoryDisplay) });
 		return cols;
 	});
@@ -96,19 +100,17 @@ itself needs Extra data (`versionFromLog` false).
 				{#if extra}
 					<td class={widgetTableCell}>{@render extra(r)}</td>
 				{/if}
-				{#if res}
-					<td class={widgetTableCell}>
-						{#if r.resolutionIds?.length}
-							<ResolutionChips
-								ids={r.resolutionIds}
-								visited={r.reached ?? new Set()}
-								tallies={r.tallies ?? null}
-								verdicts={r.verdicts ?? null}
-								nowrap
-							/>
-						{:else}<span class="text-primary-400">—</span>{/if}
-					</td>
-				{/if}
+				<td class={widgetTableCell}>
+					{#if r.resolutionIds?.length}
+						<ResolutionChips
+							ids={r.resolutionIds}
+							visited={r.reached ?? new Set()}
+							tallies={r.tallies ?? null}
+							verdicts={r.verdicts ?? null}
+							nowrap
+						/>
+					{:else}<span class="text-primary-400">—</span>{/if}
+				</td>
 				{#if xp}
 					<td class="{widgetTableCell} tabular-nums">
 						{#if r.vpBest != null}

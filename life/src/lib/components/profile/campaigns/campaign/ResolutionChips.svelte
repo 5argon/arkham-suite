@@ -5,6 +5,7 @@
 	import { difficultyBreakdown, nTimes } from '$lib/campaign/utils/difficulty';
 	import { resolutionLabel, resolutionShort } from '$lib/campaign/utils/resolutions';
 	import type { Tally } from '$lib/campaign/utils/tally';
+	import { profileOutcomes } from '$lib/components/profile/_framework/profile-outcomes';
 
 	let {
 		ids,
@@ -16,7 +17,8 @@
 		ids: string[];
 		visited: ReadonlySet<string>;
 		tallies?: Record<string, Tally> | null;
-		/** Adds "(Success)" / "(Failure)" to the hover name (campaign-data `resolutionOutcomes`). */
+		/** Adds "(Success)" / "(Failure)" to the hover name (campaign-data `resolutionOutcomes`), unless
+		 *  the profile hides scenario outcomes. */
 		verdicts?: Record<string, 'win' | 'loss' | 'neutral'> | null;
 		nowrap?: boolean;
 	} = $props();
@@ -28,8 +30,10 @@
 			: m.campaign_chips_total({ count: nTimes(t.total) });
 	}
 
+	const outcomes = profileOutcomes();
+
 	function labelWithVerdict(id: string): string {
-		const v = verdicts?.[id];
+		const v = outcomes.scenario ? verdicts?.[id] : undefined;
 		const suffix =
 			v === 'win'
 				? ` (${m.campaign_scenario_verdict_success()})`

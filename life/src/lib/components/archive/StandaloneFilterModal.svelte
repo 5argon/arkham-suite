@@ -46,7 +46,7 @@ when the archive holds more than one value. Selections stay drafts until Apply.
 			},
 			{
 				key: 'verdict' as const,
-				title: m.archive_filter_result(),
+				title: m.shared_outcome(),
 				options: options.verdicts.map((v) => ({ value: v, label: standaloneVerdictLabel(v) }))
 			},
 			{

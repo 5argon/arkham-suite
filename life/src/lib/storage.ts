@@ -2,7 +2,7 @@ import { browser } from '$app/env';
 
 const THEME_KEY = 'arkham-life-theme';
 
-function getFromStorage<T = string>(key: string, defaultValue: T): T {
+export function getFromStorage<T = string>(key: string, defaultValue: T): T {
 	if (!browser) return defaultValue;
 	try {
 		const item = localStorage.getItem(key);
@@ -18,7 +18,7 @@ function getFromStorage<T = string>(key: string, defaultValue: T): T {
 	}
 }
 
-function saveToStorage<T>(key: string, value: T): void {
+export function saveToStorage<T>(key: string, value: T): void {
 	if (!browser) return;
 	try {
 		localStorage.setItem(key, typeof value === 'string' ? value : JSON.stringify(value));

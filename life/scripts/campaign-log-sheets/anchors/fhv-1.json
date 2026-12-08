@@ -1,0 +1,1021 @@
+{
+	"sheet": "fhv-1",
+	"size": [
+		612.0,
+		792.0
+	],
+	"image": [
+		1700,
+		2200
+	],
+	"spans": [
+		{
+			"text": "Campaign Notes",
+			"bbox": [
+				71.9,
+				300.2,
+				168.4,
+				341.0
+			],
+			"origin": [
+				74.0,
+				328.5
+			],
+			"angle": -6.7,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Permission granted to photocopy for personal use only. © 2024 FFG.",
+			"bbox": [
+				39.0,
+				746.5,
+				182.3,
+				762.7
+			],
+			"origin": [
+				39.2,
+				751.2
+			],
+			"angle": 3.7,
+			"size": 5.5,
+			"font": "ArnoPro-Regular"
+		},
+		{
+			"text": "Campaign Log also available for download at www.fantasyflightgames.com",
+			"bbox": [
+				38.7,
+				752.4,
+				191.3,
+				769.3
+			],
+			"origin": [
+				38.8,
+				757.2
+			],
+			"angle": 3.7,
+			"size": 5.5,
+			"font": "ArnoPro-Regular"
+		},
+		{
+			"text": "Feast of Hemlock Vale",
+			"bbox": [
+				140.2,
+				25.1,
+				273.0,
+				56.2
+			],
+			"origin": [
+				140.3,
+				42.5
+			],
+			"angle": 0.5,
+			"size": 14.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Campaign Log:",
+			"bbox": [
+				40.3,
+				31.8,
+				106.7,
+				47.4
+			],
+			"origin": [
+				40.3,
+				43.5
+			],
+			"angle": 0.5,
+			"size": 13.6,
+			"font": "Teutonic"
+		},
+		{
+			"text": "INVESTIGATORS",
+			"bbox": [
+				258.9,
+				54.9,
+				342.1,
+				71.9
+			],
+			"origin": [
+				258.9,
+				67.5
+			],
+			"angle": 0.5,
+			"size": 14.7,
+			"font": "Teutonic"
+		},
+		{
+			"text": "PLAYER NAME",
+			"bbox": [
+				42.5,
+				70.6,
+				83.1,
+				78.1
+			],
+			"origin": [
+				42.5,
+				75.7
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "PLAYER NAME",
+			"bbox": [
+				173.3,
+				72.0,
+				213.8,
+				79.4
+			],
+			"origin": [
+				173.3,
+				77.2
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "PLAYER NAME",
+			"bbox": [
+				304.1,
+				73.0,
+				344.7,
+				80.8
+			],
+			"origin": [
+				304.1,
+				78.0
+			],
+			"angle": 0.8,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "PLAYER NAME",
+			"bbox": [
+				434.9,
+				74.2,
+				475.4,
+				81.6
+			],
+			"origin": [
+				434.9,
+				79.2
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "INVESTIGATOR",
+			"bbox": [
+				42.5,
+				94.0,
+				86.4,
+				101.5
+			],
+			"origin": [
+				42.5,
+				99.0
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "INVESTIGATOR",
+			"bbox": [
+				173.3,
+				95.3,
+				217.2,
+				102.8
+			],
+			"origin": [
+				173.3,
+				100.3
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "INVESTIGATOR",
+			"bbox": [
+				304.1,
+				95.6,
+				348.0,
+				103.1
+			],
+			"origin": [
+				304.1,
+				100.7
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "INVESTIGATOR",
+			"bbox": [
+				434.9,
+				97.8,
+				478.8,
+				105.3
+			],
+			"origin": [
+				434.9,
+				102.9
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "UNSPENT EXPERIENCE",
+			"bbox": [
+				42.5,
+				118.6,
+				109.3,
+				126.0
+			],
+			"origin": [
+				42.5,
+				123.8
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "UNSPENT EXPERIENCE",
+			"bbox": [
+				173.3,
+				118.9,
+				240.1,
+				126.6
+			],
+			"origin": [
+				173.3,
+				124.0
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "UNSPENT EXPERIENCE",
+			"bbox": [
+				304.1,
+				120.0,
+				370.9,
+				127.6
+			],
+			"origin": [
+				304.1,
+				125.0
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "UNSPENT EXPERIENCE",
+			"bbox": [
+				434.9,
+				121.2,
+				501.7,
+				128.6
+			],
+			"origin": [
+				434.9,
+				126.4
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "TRAUMA",
+			"bbox": [
+				42.5,
+				141.2,
+				68.3,
+				148.5
+			],
+			"origin": [
+				42.5,
+				146.2
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "TRAUMA",
+			"bbox": [
+				173.3,
+				141.5,
+				199.1,
+				148.8
+			],
+			"origin": [
+				173.3,
+				146.5
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "TRAUMA",
+			"bbox": [
+				304.1,
+				143.2,
+				329.9,
+				150.6
+			],
+			"origin": [
+				304.1,
+				148.3
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "TRAUMA",
+			"bbox": [
+				434.8,
+				144.1,
+				460.7,
+				151.6
+			],
+			"origin": [
+				434.9,
+				149.4
+			],
+			"angle": -0.6,
+			"size": 5.7,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Physical)",
+			"bbox": [
+				85.7,
+				141.8,
+				111.0,
+				149.1
+			],
+			"origin": [
+				85.7,
+				146.8
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Physical)",
+			"bbox": [
+				216.5,
+				143.2,
+				241.8,
+				150.5
+			],
+			"origin": [
+				216.5,
+				148.2
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Physical)",
+			"bbox": [
+				348.3,
+				143.9,
+				373.6,
+				151.3
+			],
+			"origin": [
+				348.3,
+				149.0
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Physical)",
+			"bbox": [
+				478.1,
+				144.8,
+				503.4,
+				152.2
+			],
+			"origin": [
+				478.1,
+				149.9
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Mental)",
+			"bbox": [
+				132.9,
+				141.8,
+				156.2,
+				149.1
+			],
+			"origin": [
+				132.9,
+				146.8
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Mental)",
+			"bbox": [
+				264.9,
+				143.2,
+				286.9,
+				150.5
+			],
+			"origin": [
+				264.9,
+				148.2
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Mental)",
+			"bbox": [
+				394.7,
+				143.9,
+				416.7,
+				151.3
+			],
+			"origin": [
+				394.7,
+				149.0
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "(Mental)",
+			"bbox": [
+				523.5,
+				144.1,
+				545.6,
+				151.5
+			],
+			"origin": [
+				523.5,
+				149.2
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "EARNED STORY ASSETS/WEAKNESSES",
+			"bbox": [
+				42.5,
+				174.3,
+				149.5,
+				181.8
+			],
+			"origin": [
+				42.5,
+				179.6
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "EARNED STORY ASSETS/WEAKNESSES",
+			"bbox": [
+				173.3,
+				174.6,
+				280.3,
+				182.5
+			],
+			"origin": [
+				173.3,
+				179.6
+			],
+			"angle": 0.3,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "EARNED STORY ASSETS/WEAKNESSES",
+			"bbox": [
+				304.0,
+				175.5,
+				411.2,
+				184.3
+			],
+			"origin": [
+				304.1,
+				180.6
+			],
+			"angle": 0.8,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "EARNED STORY ASSETS/WEAKNESSES",
+			"bbox": [
+				434.9,
+				177.1,
+				541.9,
+				184.6
+			],
+			"origin": [
+				434.9,
+				182.4
+			],
+			"angle": -0.2,
+			"size": 5.8,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "CHAOS BAG",
+			"bbox": [
+				331.7,
+				627.1,
+				398.5,
+				649.2
+			],
+			"origin": [
+				332.0,
+				643.8
+			],
+			"angle": -1.2,
+			"size": 14.2,
+			"font": "MinionPro-BoldCnIt"
+		},
+		{
+			"text": "KILLED AND INSANE INVESTIGATORS",
+			"bbox": [
+				61.2,
+				644.0,
+				276.9,
+				678.6
+			],
+			"origin": [
+				61.5,
+				659.2
+			],
+			"angle": 3.7,
+			"size": 14.2,
+			"font": "MinionPro-BoldCnIt"
+		},
+		{
+			"text": "N O RT H P O I N T M I N E",
+			"bbox": [
+				370.1,
+				388.9,
+				476.5,
+				412.9
+			],
+			"origin": [
+				370.5,
+				396.7
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "F",
+			"bbox": [
+				385.8,
+				402.5,
+				395.8,
+				412.6
+			],
+			"origin": [
+				386.0,
+				409.7
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "Webdings"
+		},
+		{
+			"text": "Wr i tten i n R o c k ............ . . . . . . p 1 0 . .",
+			"bbox": [
+				392.9,
+				403.4,
+				564.6,
+				434.1
+			],
+			"origin": [
+				394.9,
+				410.8
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "H E M L O C K H A R B O R",
+			"bbox": [
+				366.6,
+				417.7,
+				467.4,
+				441.0
+			],
+			"origin": [
+				367.0,
+				425.5
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "F",
+			"bbox": [
+				382.3,
+				431.3,
+				392.3,
+				441.3
+			],
+			"origin": [
+				382.5,
+				438.5
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "Webdings"
+		},
+		{
+			"text": "Hem l o c k Hou se.............. . . .  p 1 4 . . .",
+			"bbox": [
+				389.4,
+				432.2,
+				561.9,
+				463.0
+			],
+			"origin": [
+				391.4,
+				439.6
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "P E A R L R I D G E",
+			"bbox": [
+				363.0,
+				446.4,
+				434.1,
+				466.2
+			],
+			"origin": [
+				363.5,
+				454.3
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "F",
+			"bbox": [
+				378.7,
+				460.1,
+				388.8,
+				470.1
+			],
+			"origin": [
+				379.0,
+				467.3
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "Webdings"
+		},
+		{
+			"text": "The Si l ent Heat h ............. . . . p 1 9",
+			"bbox": [
+				385.9,
+				461.0,
+				548.7,
+				490.6
+			],
+			"origin": [
+				387.9,
+				468.3
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "A KWA N S H O R E L I N E",
+			"bbox": [
+				359.5,
+				475.2,
+				461.7,
+				498.7
+			],
+			"origin": [
+				360.0,
+				483.1
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "F",
+			"bbox": [
+				375.2,
+				488.9,
+				385.3,
+				498.9
+			],
+			"origin": [
+				375.5,
+				496.0
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "Webdings"
+		},
+		{
+			"text": "The L o st Si ster................ . . . p 2 3 . .",
+			"bbox": [
+				382.4,
+				489.7,
+				554.0,
+				520.4
+			],
+			"origin": [
+				384.4,
+				497.1
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "E A ST W I C K B O G",
+			"bbox": [
+				356.0,
+				504.0,
+				437.7,
+				525.0
+			],
+			"origin": [
+				356.4,
+				511.9
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "F",
+			"bbox": [
+				371.7,
+				517.7,
+				381.7,
+				527.7
+			],
+			"origin": [
+				371.9,
+				524.8
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "Webdings"
+		},
+		{
+			"text": "The Th i ng i n t he Dep t h s .... . . p 2 7 . . . . . . . .",
+			"bbox": [
+				378.9,
+				518.5,
+				571.0,
+				551.7
+			],
+			"origin": [
+				380.9,
+				525.9
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "W E ST E R N W O O D S",
+			"bbox": [
+				352.5,
+				532.8,
+				445.2,
+				555.2
+			],
+			"origin": [
+				352.9,
+				540.6
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "F",
+			"bbox": [
+				368.2,
+				546.5,
+				378.2,
+				556.5
+			],
+			"origin": [
+				368.4,
+				553.6
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "Webdings"
+		},
+		{
+			"text": "The Tw i sted Hol l ow............ p 3 4 . . . . . . .",
+			"bbox": [
+				375.4,
+				547.3,
+				562.6,
+				579.9
+			],
+			"origin": [
+				377.4,
+				554.7
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "S O U T H E R N F I E L D S",
+			"bbox": [
+				349.0,
+				561.6,
+				448.5,
+				584.8
+			],
+			"origin": [
+				349.4,
+				569.4
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "F",
+			"bbox": [
+				364.7,
+				575.3,
+				374.7,
+				585.3
+			],
+			"origin": [
+				364.9,
+				582.4
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "Webdings"
+		},
+		{
+			"text": "The L o ngest Night.............. p 4 6 . . . . . . . . . . . . .",
+			"bbox": [
+				371.9,
+				576.1,
+				579.8,
+				611.2
+			],
+			"origin": [
+				373.9,
+				583.5
+			],
+			"angle": 6.9,
+			"size": 9.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "A R E A S S U RV E Y E D",
+			"bbox": [
+				414.0,
+				377.7,
+				489.7,
+				394.6
+			],
+			"origin": [
+				415.6,
+				383.5
+			],
+			"angle": 6.9,
+			"size": 7.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "DAY / T I M E",
+			"bbox": [
+				488.1,
+				611.4,
+				534.5,
+				629.8
+			],
+			"origin": [
+				488.7,
+				617.4
+			],
+			"angle": 12.4,
+			"size": 7.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "1)",
+			"bbox": [
+				467.6,
+				661.4,
+				473.3,
+				668.5
+			],
+			"origin": [
+				468.0,
+				665.7
+			],
+			"angle": 12.4,
+			"size": 5.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "2 )",
+			"bbox": [
+				462.5,
+				687.1,
+				468.9,
+				694.3
+			],
+			"origin": [
+				462.9,
+				691.3
+			],
+			"angle": 12.4,
+			"size": 5.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "3 )",
+			"bbox": [
+				456.3,
+				712.7,
+				462.8,
+				720.0
+			],
+			"origin": [
+				456.8,
+				717.0
+			],
+			"angle": 12.4,
+			"size": 5.0,
+			"font": "ArnoPro-Smbd"
+		},
+		{
+			"text": "R E F #",
+			"bbox": [
+				538.1,
+				391.8,
+				564.4,
+				402.6
+			],
+			"origin": [
+				539.7,
+				397.5
+			],
+			"angle": 6.9,
+			"size": 7.0,
+			"font": "ArnoPro-Smbd"
+		}
+	]
+}

@@ -1,7 +1,7 @@
 import { FaIconType } from '@5argon/arkham-life-ui';
 import type { ClearState } from '$lib/campaign/outcomes/clear-status';
+import { outcomeLabel } from '$lib/campaign/outcomes/outcome-label';
 import type { StandaloneVerdict } from '$lib/campaign/outcomes/standalone-clear';
-import * as m from '$lib/paraglide/messages.js';
 
 /** How a record's ending shows in the archive lists: its icon, its name and its colour. */
 export interface OutcomeLook {
@@ -21,16 +21,16 @@ export function campaignOutcome(
 	switch (outcome) {
 		case 'cleared':
 			return reachedBestWin
-				? { icon: FaIconType.EndingBetterWin, label: m.archive_outcome_best_win(), cls: WIN }
-				: { icon: FaIconType.EndingWin, label: m.archive_outcome_win(), cls: WIN };
+				? { icon: FaIconType.EndingBetterWin, label: outcomeLabel('best'), cls: WIN }
+				: { icon: FaIconType.EndingWin, label: outcomeLabel('win'), cls: WIN };
 		case 'special':
 			return {
 				icon: FaIconType.EndingSpecial,
-				label: m.archive_outcome_special(),
+				label: outcomeLabel('special'),
 				cls: 'text-violet-500 dark:text-violet-400'
 			};
 		case 'attempted':
-			return { icon: FaIconType.EndingLoss, label: m.archive_outcome_attempted(), cls: LOSS };
+			return { icon: FaIconType.EndingLoss, label: outcomeLabel('loss'), cls: LOSS };
 		default:
 			return null;
 	}
@@ -39,8 +39,8 @@ export function campaignOutcome(
 /** A standalone's Standalone Mode verdict, or null when no resolution is recorded. */
 export function standaloneOutcome(verdict: StandaloneVerdict | null): OutcomeLook | null {
 	if (verdict === 'won')
-		return { icon: FaIconType.EndingWin, label: m.archive_verdict_won(), cls: WIN };
+		return { icon: FaIconType.EndingWin, label: outcomeLabel('win'), cls: WIN };
 	if (verdict === 'lost')
-		return { icon: FaIconType.EndingLoss, label: m.archive_verdict_lost(), cls: LOSS };
+		return { icon: FaIconType.EndingLoss, label: outcomeLabel('loss'), cls: LOSS };
 	return null;
 }

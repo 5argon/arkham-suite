@@ -61,9 +61,12 @@ test('profile pages fit an iPhone screen', async ({ page }) => {
 	test.skip(!DB, 'Set LIFE_E2E_DB to an .ahlifedb file to run this test.');
 	test.setTimeout(15 * 60_000);
 	const doc = JSON.parse(gunzipSync(readFileSync(DB!)).toString('utf8'));
-	const profile = `/p/private/${doc.owner.playerCode}`;
+	// The database's first player.
+	const profile = `/p/private/${doc.players[0].playerCode}`;
 
 	page.on('dialog', (d) => d.accept());
+	// Past the spoiler warning, which holds every page back.
+	await page.addInitScript(() => localStorage.setItem('arkham-life-spoilers-agreed', 'true'));
 	await page.goto('/', { waitUntil: 'networkidle' });
 	await page.locator('input[type=file]').first().setInputFiles(DB!);
 	await page.waitForURL(/\/archive/, { timeout: 60_000 });

@@ -48,6 +48,9 @@
 		payload.achievements.families.find((f) => f.family === family)?.achievements ?? []
 	);
 	const scenarios = $derived(payload.scenarios.find((s) => s.family === family) ?? null);
+	const scenariosFromLog = $derived(
+		payload.scenariosFromLog.find((s) => s.family === family) ?? null
+	);
 	const blob = $derived(
 		standalone
 			? ((payload.standaloneBespoke as Record<string, unknown> | undefined)?.[standalone] ?? null)
@@ -119,7 +122,7 @@
 			ctx: {
 				family,
 				scenario: def.scenario ?? null,
-				scenarios,
+				scenarios: logOnly ? scenariosFromLog : scenarios,
 				achievements,
 				logOnly,
 				config: slot.config ?? {},

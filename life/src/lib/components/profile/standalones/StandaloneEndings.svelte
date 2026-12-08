@@ -23,7 +23,7 @@
 </script>
 
 {#if endings.some((e) => e.tally.total > 0)}
-	<EndingsGrid {endings} />
+	<EndingsGrid {endings} scenarioVerdicts />
 {:else}
 	<WidgetEmpty>{m.standalones_endings_empty()}</WidgetEmpty>
 {/if}

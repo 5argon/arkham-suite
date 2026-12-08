@@ -15,17 +15,20 @@
 	import { profileDates } from '$lib/components/profile/_framework/profile-dates';
 	import ResolutionChips from '$lib/components/profile/campaigns/campaign/ResolutionChips.svelte';
 	import * as m from '$lib/paraglide/messages.js';
+	import { profileOutcomes } from '$lib/components/profile/_framework/profile-outcomes';
+	import { outcomeLabel } from '$lib/campaign/outcomes/outcome-label';
 
 	let { stat }: { stat: StandaloneArchiveStat | null } = $props();
 
 	const dates = profileDates();
+	const outcomes = profileOutcomes();
 	const campaignName = (family: string) => getCampaignLog(family)?.db.name ?? family;
 
 	const history = $derived(stat?.history ?? []);
 	const showTeam = $derived(history.some((h) => h.investigators.length > 0));
 	const columns = $derived<WidgetTableColumn[]>([
 		{ label: dates.shown ? m.standalones_col_date() : m.investigators_col_difficulty() },
-		{ label: m.standalones_col_ending() },
+		{ label: m.shared_outcome() },
 		...(showTeam ? [{ label: m.standalones_col_team() }] : [])
 	]);
 </script>
@@ -46,18 +49,16 @@
 			</td>
 			<td class={widgetTableCell}>
 				<div class="flex items-center gap-2">
-					{#if h.verdict}
+					{#if h.verdict && outcomes.scenario}
 						<OutcomeFace
 							kind={h.verdict === 'won' ? 'win' : 'loss'}
-							label={h.verdict === 'won'
-								? m.standalones_verdict_won()
-								: m.standalones_verdict_lost()}
+							label={outcomeLabel(h.verdict === 'won' ? 'win' : 'loss')}
 						/>
 					{/if}
 					{#if h.resolution}
 						<ResolutionChips ids={[h.resolution]} visited={new Set([h.resolution])} />
-					{:else}
-						<span class="text-primary-400 text-xs">{m.standalones_no_resolution()}</span>
+					{:else if !h.verdict || !outcomes.scenario}
+						<span class="text-primary-400 text-xs">{m.shared_outcome_none()}</span>
 					{/if}
 				</div>
 			</td>

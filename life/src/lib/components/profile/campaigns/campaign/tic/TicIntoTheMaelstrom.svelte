@@ -23,6 +23,6 @@
 
 <ScenarioInfo {ctx} empty={reached ? null : m.campaign_tic_itm_empty()}>
 	{#snippet stats()}
-		<EndingsGrid {endings} heading={m.campaign_endings_heading()} />
+		<EndingsGrid {endings} campaignCode={ctx.family} heading={m.campaign_endings_heading()} />
 	{/snippet}
 </ScenarioInfo>

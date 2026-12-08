@@ -122,7 +122,7 @@ dates; players, cut to one line), and on the right the outcome above the investi
 	</div>
 
 	<div class="flex flex-shrink-0 flex-col items-end justify-between gap-1 py-2 pr-3">
-		<ArchiveOutcome look={outcome} noneLabel={m.archive_outcome_none()} {tip} />
+		<ArchiveOutcome look={outcome} noneLabel={m.shared_outcome_none()} {tip} />
 		{#if campaign.decks.length > 0}
 			<div class="flex max-w-12 flex-wrap justify-end gap-1 sm:max-w-none">
 				{#each campaign.decks as deck (deck.id)}

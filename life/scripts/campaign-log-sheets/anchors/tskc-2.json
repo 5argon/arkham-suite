@@ -1,0 +1,461 @@
+{
+	"sheet": "tskc-2",
+	"size": [
+		612.0,
+		792.0
+	],
+	"image": [
+		1700,
+		2200
+	],
+	"spans": [
+		{
+			"text": "Americas",
+			"bbox": [
+				190.3,
+				240.2,
+				261.0,
+				289.3
+			],
+			"origin": [
+				195.3,
+				275.4
+			],
+			"angle": -14.4,
+			"size": 16.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "North Atlantic",
+			"bbox": [
+				365.7,
+				301.0,
+				467.4,
+				343.1
+			],
+			"origin": [
+				366.8,
+				320.7
+			],
+			"angle": 4.6,
+			"size": 16.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Southeast Asia",
+			"bbox": [
+				191.2,
+				525.5,
+				289.5,
+				562.5
+			],
+			"origin": [
+				191.6,
+				545.4
+			],
+			"angle": 1.6,
+			"size": 16.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "Central Asia",
+			"bbox": [
+				482.3,
+				535.5,
+				574.1,
+				584.9
+			],
+			"origin": [
+				485.9,
+				570.7
+			],
+			"angle": -10.4,
+			"size": 16.0,
+			"font": "WolgastScript"
+		},
+		{
+			"text": "KILLED AND INSANE INVESTIGATORS",
+			"bbox": [
+				70.9,
+				645.9,
+				286.7,
+				681.5
+			],
+			"origin": [
+				71.3,
+				661.1
+			],
+			"angle": 4.0,
+			"size": 14.2,
+			"font": "MinionPro-BoldCnIt"
+		},
+		{
+			"text": "Havana",
+			"bbox": [
+				48.9,
+				109.2,
+				83.9,
+				127.1
+			],
+			"origin": [
+				50.8,
+				125.1
+			],
+			"angle": -13.4,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "Bermuda",
+			"bbox": [
+				164.8,
+				34.9,
+				205.2,
+				54.2
+			],
+			"origin": [
+				166.8,
+				52.2
+			],
+			"angle": -13.4,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "San Juan",
+			"bbox": [
+				157.2,
+				103.6,
+				201.9,
+				123.8
+			],
+			"origin": [
+				159.2,
+				121.9
+			],
+			"angle": -13.4,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "Quito",
+			"bbox": [
+				124.3,
+				203.6,
+				153.9,
+				220.3
+			],
+			"origin": [
+				126.2,
+				218.3
+			],
+			"angle": -13.4,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "Monte Carlo",
+			"bbox": [
+				372.5,
+				245.1,
+				415.3,
+				254.3
+			],
+			"origin": [
+				372.6,
+				252.6
+			],
+			"angle": -0.9,
+			"size": 8.5,
+			"font": "Splendid66-Bold"
+		},
+		{
+			"text": "Venice",
+			"bbox": [
+				445.0,
+				236.7,
+				468.4,
+				245.5
+			],
+			"origin": [
+				445.1,
+				243.9
+			],
+			"angle": -0.9,
+			"size": 8.5,
+			"font": "Splendid66-Bold"
+		},
+		{
+			"text": "Reykjavik",
+			"bbox": [
+				336.9,
+				154.7,
+				386.9,
+				166.0
+			],
+			"origin": [
+				337.0,
+				163.9
+			],
+			"angle": -1.0,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "London",
+			"bbox": [
+				403.2,
+				208.7,
+				436.8,
+				219.8
+			],
+			"origin": [
+				403.3,
+				217.7
+			],
+			"angle": -1.0,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "Rome",
+			"bbox": [
+				448.1,
+				254.2,
+				470.7,
+				265.1
+			],
+			"origin": [
+				448.2,
+				263.0
+			],
+			"angle": -1.0,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "Hong Kong",
+			"bbox": [
+				164.5,
+				345.1,
+				214.5,
+				364.5
+			],
+			"origin": [
+				164.9,
+				353.4
+			],
+			"angle": 10.7,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "Manokwari",
+			"bbox": [
+				230.8,
+				468.0,
+				281.8,
+				487.6
+			],
+			"origin": [
+				231.2,
+				476.3
+			],
+			"angle": 10.7,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "Kathmandu",
+			"bbox": [
+				122.3,
+				318.4,
+				173.4,
+				337.9
+			],
+			"origin": [
+				122.7,
+				326.7
+			],
+			"angle": 10.7,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "Shanghai",
+			"bbox": [
+				195.4,
+				309.5,
+				240.9,
+				328.0
+			],
+			"origin": [
+				195.8,
+				317.8
+			],
+			"angle": 10.7,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "Kabul",
+			"bbox": [
+				390.1,
+				491.8,
+				419.4,
+				506.6
+			],
+			"origin": [
+				391.4,
+				504.6
+			],
+			"angle": -9.1,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "Tunguska",
+			"bbox": [
+				466.8,
+				365.1,
+				512.4,
+				382.5
+			],
+			"origin": [
+				468.2,
+				380.4
+			],
+			"angle": -9.1,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "Kathmandu",
+			"bbox": [
+				467.7,
+				519.1,
+				518.7,
+				537.4
+			],
+			"origin": [
+				469.0,
+				535.4
+			],
+			"angle": -9.1,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "eans",
+			"bbox": [
+				33.1,
+				85.4,
+				50.4,
+				97.3
+			],
+			"origin": [
+				34.7,
+				95.7
+			],
+			"angle": -13.4,
+			"size": 8.5,
+			"font": "Splendid66-Bold"
+		},
+		{
+			"text": "ay",
+			"bbox": [
+				87.9,
+				347.7,
+				101.1,
+				360.1
+			],
+			"origin": [
+				88.3,
+				356.0
+			],
+			"angle": 10.7,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "Kuala Lumpur",
+			"bbox": [
+				88.3,
+				423.2,
+				154.6,
+				445.6
+			],
+			"origin": [
+				88.7,
+				431.5
+			],
+			"angle": 10.7,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "Shangh",
+			"bbox": [
+				533.4,
+				488.6,
+				568.0,
+				504.3
+			],
+			"origin": [
+				534.8,
+				502.3
+			],
+			"angle": -9.1,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "Stockholm",
+			"bbox": [
+				398.8,
+				174.3,
+				448.9,
+				185.6
+			],
+			"origin": [
+				399.0,
+				183.6
+			],
+			"angle": -1.0,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "Ybor City",
+			"bbox": [
+				29.1,
+				87.2,
+				79.1,
+				108.7
+			],
+			"origin": [
+				31.0,
+				106.8
+			],
+			"angle": -13.4,
+			"size": 10.0,
+			"font": "TypicalWriter"
+		},
+		{
+			"text": "71",
+			"bbox": [
+				298.6,
+				757.8,
+				314.1,
+				775.9
+			],
+			"origin": [
+				298.6,
+				772.5
+			],
+			"angle": 0.0,
+			"size": 16.0,
+			"font": "Bolton"
+		}
+	]
+}

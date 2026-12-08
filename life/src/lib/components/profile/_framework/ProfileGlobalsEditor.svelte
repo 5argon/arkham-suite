@@ -132,6 +132,8 @@
 	let trackCampaignStandalones = $state(untrack(() => initialSettings.trackCampaignStandalones));
 	let hideExpert = $state(untrack(() => initialSettings.hideUntrackedDifficultyAchievements));
 	let showTrauma = $state(untrack(() => initialSettings.showTrauma));
+	let showScenarioOutcomes = $state(untrack(() => initialSettings.showScenarioOutcomes));
+	let showCampaignOutcomes = $state(untrack(() => initialSettings.showCampaignOutcomes));
 	let owned = $state<Set<Product>>(
 		untrack(
 			() =>
@@ -203,6 +205,10 @@
 	const STANDALONE_REWARD_SHOTS = BOTH.map((on) => shot(`standalones-rewards-${onOff(on)}`));
 	/** The foot of the Investigators page, with and without Trauma and Death and Insanity. */
 	const TRAUMA_SHOTS = BOTH.map((on) => shot(`trauma-${onOff(on)}`));
+	/** A scenario widget with Succeed and Failed, then with plays in their place. */
+	const SCENARIO_OUTCOME_SHOTS = BOTH.map((on) => shot(`scenario-outcomes-${onOff(on)}`));
+	/** Campaign Overview and the Calendar with ending faces, then with ending numbers. */
+	const CAMPAIGN_OUTCOME_SHOTS = BOTH.map((on) => shot(`campaign-outcomes-${onOff(on)}`));
 	/** The taboo list adds bless and curse to some cards (Winchester, Wither). */
 	const TABOO_SHOTS = BOTH.map((on) => shot(`taboo-bc-${onOff(on)}`));
 	const CHAPTER_SHOTS = (chapter: 1 | 2) => BOTH.map((on) => shot(`ch${chapter}-${onOff(on)}`));
@@ -296,6 +302,8 @@
 			trackCampaignStandalones,
 			hideUntrackedDifficultyAchievements: hideExpert,
 			showTrauma,
+			showScenarioOutcomes,
+			showCampaignOutcomes,
 			logOnly,
 			showCampaigns,
 			showPlayerCards,
@@ -550,6 +558,38 @@
 				small
 				label={m.settings_trauma_death_insanity_toggle()}
 				bind:checked={showTrauma}
+				onChange={changed}
+			/>
+		</section>
+		<section>
+			<SectionSeparator title={m.settings_scenario_outcomes_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_scenario_outcomes_description()}</p>
+			<SettingPreviews>
+				<SettingPreview
+					src={shot(`scenario-outcomes-${onOff(showScenarioOutcomes)}`)}
+					variants={SCENARIO_OUTCOME_SHOTS}
+				/>
+			</SettingPreviews>
+			<Checkbox
+				small
+				label={m.settings_scenario_outcomes_toggle()}
+				bind:checked={showScenarioOutcomes}
+				onChange={changed}
+			/>
+		</section>
+		<section>
+			<SectionSeparator title={m.settings_campaign_outcomes_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_campaign_outcomes_description()}</p>
+			<SettingPreviews>
+				<SettingPreview
+					src={shot(`campaign-outcomes-${onOff(showCampaignOutcomes)}`)}
+					variants={CAMPAIGN_OUTCOME_SHOTS}
+				/>
+			</SettingPreviews>
+			<Checkbox
+				small
+				label={m.settings_campaign_outcomes_toggle()}
+				bind:checked={showCampaignOutcomes}
 				onChange={changed}
 			/>
 		</section>

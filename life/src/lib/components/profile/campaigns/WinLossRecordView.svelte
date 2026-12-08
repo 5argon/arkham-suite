@@ -1,6 +1,7 @@
 <!-- @component Per campaign, most played first: plays, wins / losses / special endings / unfinished, and plays per difficulty. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
+	import { outcomeLabel } from '$lib/campaign/outcomes/outcome-label';
 	import { FaIcon, FaIconType } from '@5argon/arkham-life-ui';
 	import {
 		CappedList,
@@ -69,8 +70,8 @@
 						{#if r.special}
 							<span
 								role="img"
-								aria-label={m.archive_outcome_special()}
-								onmouseenter={(e) => tip.showText(m.archive_outcome_special(), e)}
+								aria-label={outcomeLabel('special')}
+								onmouseenter={(e) => tip.showText(outcomeLabel('special'), e)}
 								onmouseleave={tip.hide}
 								class="inline-flex items-center gap-0.5 text-purple-500"
 								>{r.special}<FaIcon icon={FaIconType.EndingSpecial} /></span

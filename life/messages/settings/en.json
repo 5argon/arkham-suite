@@ -71,5 +71,11 @@
 	"settings_combine_return_to_toggle": "Combine recorded Return-to campaigns with their original campaign",
 	"settings_trauma_death_insanity_title": "Trauma, Death, and Insanity",
 	"settings_trauma_death_insanity_description": "The trauma recorded on each campaign deck, and whether the campaign killed its investigator, drove them insane or devoured them. They show on the Investigators pages and each investigator's page.",
-	"settings_trauma_death_insanity_toggle": "Show trauma, death, and insanity"
+	"settings_trauma_death_insanity_toggle": "Show trauma, death, and insanity",
+	"settings_scenario_outcomes_title": "Succeed and Failed",
+	"settings_scenario_outcomes_description": "Which resolutions of a scenario count as a success or a failure is our reading of each scenario. Untick it if you read them differently. The resolutions you reached still show.",
+	"settings_scenario_outcomes_toggle": "Show Succeed and Failed",
+	"settings_campaign_outcomes_title": "Wins and Losses",
+	"settings_campaign_outcomes_description": "Which ending of a campaign is a win, a loss or special is our reading too. Untick it and each ending shows as a number in book order, and the counts of wins and clears are left out.",
+	"settings_campaign_outcomes_toggle": "Show wins, losses and special endings"
 }

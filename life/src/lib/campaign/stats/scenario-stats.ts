@@ -25,14 +25,15 @@ export interface ScenarioStat {
 	best: number;
 	total: number;
 	bestByDifficulty: Record<string, number>;
-	/** Plays that recorded the scenario's reward, a resolution or a TSK tier. */
+	/** Plays that recorded the scenario's reward, a resolution or a TSK tier, or whose log shows it. */
 	plays: Tally;
 	/** Every first-choice resolution id in book order. */
 	resolutions: string[];
 	visited: string[];
 	tallies: Record<string, Tally>;
 	verdicts: Record<string, ResolutionVerdict>;
-	/** Null when no reached resolution has a win / loss verdict. */
+	/** Plays that reached a win / loss resolution, or whose log narrows to ones that all win / all
+	 *  lose; null when none did. */
 	succeed: Tally | null;
 	failed: Tally | null;
 	/** Only for scenarios with a `VERSION_AXES` entry. */
@@ -47,7 +48,7 @@ export interface CampaignScenarios {
 }
 
 /** Per (family → scenario) play count, per difficulty: records that recorded the scenario's XP, a
- *  resolution or a tier (TSK's time level / version). */
+ *  resolution or a tier (TSK's time level / version), or whose log shows they played it. */
 function playsByFamilyScenario(
 	groups: ReadonlyMap<string, FamilyRecords>
 ): Map<string, Map<string, Tally>> {
@@ -58,6 +59,7 @@ function playsByFamilyScenario(
 			const touched = new Set([
 				...Object.keys(rec.scenarioXp ?? {}),
 				...Object.keys(rec.scenarioResolutions ?? {}),
+				...Object.keys(rec.logResolutions ?? {}),
 				// Tier keys are `<scenario>.<level | version>`.
 				...Object.keys(rec.scenarioTiers ?? {}).map((k) => k.slice(0, k.lastIndexOf('.')))
 			]);

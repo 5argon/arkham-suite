@@ -41,7 +41,7 @@ const PREFIX = '/src/lib/docs/guide/';
 
 /** Guide pages about campaigns and standalones, with the pages under them. A player-cards-only
  *  build leaves them out, as it has nothing they explain. */
-const CAMPAIGN_PAGES = ['archive', 'campaign-quirks', 'profiles/widgets'];
+const CAMPAIGN_PAGES = ['archive', 'campaign-quirks', 'log-only-mode', 'profiles/widgets'];
 
 const isCampaignPage = (path: string) =>
 	CAMPAIGN_PAGES.some((p) => path === p || path.startsWith(`${p}/`));

@@ -55,7 +55,7 @@ it comes from, the Standalone Mode result, difficulty, date, the investigators a
 		<th class="{th} {stay}">{m.archive_table_name()}</th>
 		<th class={th}>{m.archive_table_scenario()}</th>
 		<th class={th}>{m.archive_table_source()}</th>
-		<th class="{th} text-center">{m.archive_table_result()}</th>
+		<th class="{th} text-center">{m.shared_outcome()}</th>
 		<th class={th}>{m.archive_table_difficulty()}</th>
 		<th class={th}>{m.archive_table_date()}</th>
 		<th class={th}>{m.archive_table_investigators()}</th>
@@ -119,7 +119,7 @@ it comes from, the Standalone Mode result, difficulty, date, the investigators a
 			<td class="{cell} text-center">
 				<ArchiveOutcome
 					look={standaloneOutcome(s.verdict)}
-					noneLabel={m.archive_verdict_unknown()}
+					noneLabel={m.shared_outcome_none()}
 					{tip}
 				/>
 			</td>

@@ -1,0 +1,276 @@
+{
+	"sheet": "dwl-1",
+	"campaign": "dwl",
+	"page": 1,
+	"size": [
+		540,
+		540
+	],
+	"ink": "#006590",
+	"investigatorBlock": {
+		"bottom": 235
+	},
+	"slots": [
+		{
+			"id": "inv.0.player",
+			"kind": "text",
+			"x": 43.2,
+			"y": 85.4,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.investigator",
+			"kind": "text",
+			"x": 43.2,
+			"y": 107.2,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.xp",
+			"kind": "text",
+			"x": 43.2,
+			"y": 128.5,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.0.physical",
+			"kind": "text",
+			"x": 89.1,
+			"y": 156.9,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.0.mental",
+			"kind": "text",
+			"x": 129.6,
+			"y": 156.9,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.0.assets",
+			"kind": "area",
+			"x": 43.2,
+			"y": 171.4,
+			"w": 109.3,
+			"h": 63.6,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.1.player",
+			"kind": "text",
+			"x": 163.5,
+			"y": 85.9,
+			"w": 106.9,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.investigator",
+			"kind": "text",
+			"x": 163.5,
+			"y": 107.5,
+			"w": 106.9,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.xp",
+			"kind": "text",
+			"x": 163.5,
+			"y": 128.7,
+			"w": 106.9,
+			"size": 9,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.1.physical",
+			"kind": "text",
+			"x": 209.4,
+			"y": 157.2,
+			"w": 30,
+			"size": 11,
+			"angle": -0.2,
+			"align": "center"
+		},
+		{
+			"id": "inv.1.mental",
+			"kind": "text",
+			"x": 249.2,
+			"y": 157.2,
+			"w": 30,
+			"size": 11,
+			"angle": -0.2,
+			"align": "center"
+		},
+		{
+			"id": "inv.1.assets",
+			"kind": "area",
+			"x": 163.5,
+			"y": 172.1,
+			"w": 106.9,
+			"h": 62.9,
+			"size": 8,
+			"angle": -0.2
+		},
+		{
+			"id": "inv.2.player",
+			"kind": "text",
+			"x": 281.4,
+			"y": 87.2,
+			"w": 108.4,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.investigator",
+			"kind": "text",
+			"x": 281.4,
+			"y": 108.6,
+			"w": 108.4,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.xp",
+			"kind": "text",
+			"x": 281.4,
+			"y": 129,
+			"w": 108.4,
+			"size": 9,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.2.physical",
+			"kind": "text",
+			"x": 327.3,
+			"y": 157.6,
+			"w": 30,
+			"size": 11,
+			"angle": 0.8,
+			"align": "center"
+		},
+		{
+			"id": "inv.2.mental",
+			"kind": "text",
+			"x": 367.1,
+			"y": 157.6,
+			"w": 30,
+			"size": 11,
+			"angle": 0.8,
+			"align": "center"
+		},
+		{
+			"id": "inv.2.assets",
+			"kind": "area",
+			"x": 281.4,
+			"y": 172.5,
+			"w": 108.4,
+			"h": 62.5,
+			"size": 8,
+			"angle": 0.8
+		},
+		{
+			"id": "inv.3.player",
+			"kind": "text",
+			"x": 400.8,
+			"y": 87.3,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.investigator",
+			"kind": "text",
+			"x": 400.8,
+			"y": 109.7,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.xp",
+			"kind": "text",
+			"x": 400.8,
+			"y": 130.6,
+			"w": 109.3,
+			"size": 9,
+			"angle": 0.3
+		},
+		{
+			"id": "inv.3.physical",
+			"kind": "text",
+			"x": 446.8,
+			"y": 158.4,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.3.mental",
+			"kind": "text",
+			"x": 486.7,
+			"y": 158.4,
+			"w": 30,
+			"size": 11,
+			"angle": 0.3,
+			"align": "center"
+		},
+		{
+			"id": "inv.3.assets",
+			"kind": "area",
+			"x": 400.8,
+			"y": 173.3,
+			"w": 109.3,
+			"h": 61.7,
+			"size": 8,
+			"angle": 0.3
+		},
+		{
+			"id": "section.campaign_notes",
+			"kind": "area",
+			"x": 52,
+			"y": 311.7,
+			"w": 180,
+			"h": 210.5,
+			"size": 8,
+			"line": 10,
+			"angle": -5
+		},
+		{
+			"id": "section.campaign_notes.2",
+			"kind": "area",
+			"x": 268,
+			"y": 269.6,
+			"w": 206,
+			"h": 108,
+			"size": 8,
+			"line": 9.8,
+			"angle": -0.5
+		},
+		{
+			"id": "section.sacrificed",
+			"kind": "area",
+			"x": 270,
+			"y": 418.2,
+			"w": 204,
+			"h": 101,
+			"size": 8,
+			"line": 10.1,
+			"angle": -0.5
+		}
+	]
+}

@@ -1,0 +1,134 @@
+{
+	"sheet": "dwl-2",
+	"campaign": "dwl",
+	"page": 2,
+	"size": [
+		540,
+		540
+	],
+	"ink": "#006590",
+	"slots": [
+		{
+			"id": "scenario.dwl_prologue",
+			"kind": "check",
+			"x": 42.2,
+			"y": 95.6,
+			"s": 8,
+			"angle": 0.5
+		},
+		{
+			"id": "dwl.extracurricular_activity.first",
+			"kind": "check",
+			"x": 131.3,
+			"y": 72.7,
+			"s": 8,
+			"angle": 0.5
+		},
+		{
+			"id": "dwl.the_house_always_wins.second",
+			"kind": "check",
+			"x": 317,
+			"y": 79.7,
+			"s": 8,
+			"angle": 0.5
+		},
+		{
+			"id": "dwl.the_house_always_wins.first",
+			"kind": "check",
+			"x": 133.3,
+			"y": 106.7,
+			"s": 8,
+			"angle": 3
+		},
+		{
+			"id": "dwl.extracurricular_activity.second",
+			"kind": "check",
+			"x": 317.4,
+			"y": 116.4,
+			"s": 8,
+			"angle": 1
+		},
+		{
+			"id": "scenario.armitages_fate",
+			"kind": "check",
+			"x": 260.3,
+			"y": 160,
+			"s": 10.5,
+			"angle": 0.5
+		},
+		{
+			"id": "scenario.the_miskatonic_museum",
+			"kind": "check",
+			"x": 48.6,
+			"y": 170.6,
+			"s": 9,
+			"angle": -0.5
+		},
+		{
+			"id": "scenario.the_essex_county_express",
+			"kind": "check",
+			"x": 173.1,
+			"y": 206.9,
+			"s": 9,
+			"angle": 1
+		},
+		{
+			"id": "scenario.blood_on_the_altar",
+			"kind": "check",
+			"x": 357.3,
+			"y": 245.1,
+			"s": 8.5,
+			"angle": 0.5
+		},
+		{
+			"id": "scenario.dwl_interlude2",
+			"kind": "check",
+			"x": 243.5,
+			"y": 276.9,
+			"s": 11,
+			"angle": 1
+		},
+		{
+			"id": "scenario.undimensioned_and_unseen",
+			"kind": "check",
+			"x": 60.4,
+			"y": 303.4,
+			"s": 9,
+			"angle": 2.5
+		},
+		{
+			"id": "scenario.where_doom_awaits",
+			"kind": "check",
+			"x": 200.3,
+			"y": 350.4,
+			"s": 9,
+			"angle": -3.5
+		},
+		{
+			"id": "scenario.lost_in_time_and_space",
+			"kind": "check",
+			"x": 319.1,
+			"y": 394.9,
+			"s": 9,
+			"angle": 5.5
+		},
+		{
+			"id": "scenario.dwl_epilogue",
+			"kind": "check",
+			"x": 347.3,
+			"y": 464.8,
+			"s": 11,
+			"angle": -2
+		},
+		{
+			"id": "killed",
+			"kind": "area",
+			"x": 50,
+			"y": 406,
+			"w": 228,
+			"h": 82,
+			"size": 9,
+			"angle": 0.5
+		}
+	]
+}

@@ -70,7 +70,11 @@
 				}
 			]}
 		/>
-		<EndingsGrid {endings} heading={m.campaign_tdc_doom_endings_heading()} />
+		<EndingsGrid
+			{endings}
+			campaignCode={ctx.family}
+			heading={m.campaign_tdc_doom_endings_heading()}
+		/>
 		{#if flooded}
 			<div>
 				<SectionLabel variant="heading" align="center"

@@ -10,5 +10,9 @@ export default campaignRenderers('notz', {
 	notzGathering: NotzGathering,
 	notzMidnightMasks: NotzMidnightMasks,
 	notzDevourerBelow: NotzDevourerBelow,
-	notzCoreOnly: NotzCoreOnly
+	// Made of clears: left out when the profile hides campaign outcomes.
+	notzCoreOnly: {
+		component: NotzCoreOnly,
+		skip: (c) => !c.payload.settings.showCampaignOutcomes
+	}
 });

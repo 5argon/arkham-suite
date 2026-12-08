@@ -1,4 +1,4 @@
-<!-- @component A standalone scenario's record: plays, wins and losses, best score and the resolutions reached. -->
+<!-- @component A standalone scenario's record: plays, wins and losses (unless the profile hides scenario outcomes), best score and the resolutions reached. -->
 <script lang="ts">
 	import type { StandaloneArchiveStat } from '$lib/campaign/outcomes/standalone-archives';
 	import {
@@ -10,12 +10,15 @@
 	} from '$lib/components/profile/_primitives';
 	import ResolutionChips from '$lib/components/profile/campaigns/campaign/ResolutionChips.svelte';
 	import * as m from '$lib/paraglide/messages.js';
+	import { profileOutcomes } from '$lib/components/profile/_framework/profile-outcomes';
 
 	let { stat }: { stat: StandaloneArchiveStat | null } = $props();
 
+	const outcomes = profileOutcomes();
+
 	function stats(s: StandaloneArchiveStat): Stat[] {
 		const out: Stat[] = [{ tally: s.plays, label: m.standalones_stat_plays() }];
-		if (!s.unwinnable)
+		if (!s.unwinnable && outcomes.scenario)
 			out.push(
 				{ value: s.won, label: m.standalones_stat_won() },
 				{ value: s.lost, label: m.standalones_stat_lost() }

@@ -9,7 +9,8 @@
 		FaIcon,
 		FaIconType,
 		HelpParagraph,
-		MarginFull
+		MarginFull,
+		Modal
 	} from '@5argon/arkham-life-ui';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 	import ErrorNotice from '$lib/components/ErrorNotice.svelte';
@@ -26,6 +27,7 @@
 	import { usePageToolbar } from '$lib/components/page-toolbar.svelte';
 	import { isHostedService } from '$lib/viewer/hosted-source';
 	import { viewer } from '$lib/viewer/viewer.svelte';
+	import { hideCampaignsAt, spoilerMode, useOpenProfile } from '$lib/viewer/spoiler-mode.svelte';
 
 	const { children }: { children: Snippet } = $props();
 
@@ -74,8 +76,9 @@
 			: { href: '/p', label: m.framework_page_all_profiles() }
 	);
 
-	const payload = $derived.by(() => {
-		const built =
+	/** The profile's payload with its own settings, before what this build and the viewer show. */
+	const built = $derived.by(() => {
+		const found =
 			sub !== null && !profiles.some((p) => p.base === base)
 				? null
 				: isReadOnly
@@ -85,8 +88,33 @@
 						: null;
 		// The card forms follow the shown profile's taboo setting; they are kept apart for each, so a
 		// switch between profiles never mixes them.
-		countTaboo(built?.settings.countLatestTaboo === true);
-		return built && { ...built, settings: shownSettings(built.settings, features) };
+		countTaboo(found?.settings.countLatestTaboo === true);
+		return found;
+	});
+	/** The profile shows campaigns in this build, before the viewer's spoiler mode. */
+	const hasCampaigns = $derived(!!built && shownSettings(built.settings, features).showCampaigns);
+	const payload = $derived(
+		built && {
+			...built,
+			settings: shownSettings(built.settings, features, {
+				hideCampaigns: spoilerMode.hideCampaigns
+			})
+		}
+	);
+	const campaignsHiddenByViewer = $derived(hasCampaigns && spoilerMode.hideCampaigns);
+	/** The profile waits behind the spoiler warning: its campaigns show, and the warning was never
+	 *  agreed to in this browser. */
+	const warn = $derived(!!payload?.settings.showCampaigns && !spoilerMode.agreed);
+	useOpenProfile({
+		get base() {
+			return base;
+		},
+		get campaignsShown() {
+			return !!payload?.settings.showCampaigns;
+		},
+		get campaignsHidden() {
+			return campaignsHiddenByViewer;
+		}
 	});
 	setProfileContext({
 		get payload() {
@@ -100,6 +128,9 @@
 		},
 		get host() {
 			return sub === null ? null : (profiles[0] ?? null);
+		},
+		get campaignsHiddenByViewer() {
+			return campaignsHiddenByViewer;
 		}
 	});
 
@@ -162,9 +193,27 @@
 				<Button highlighted label={list.label} onClick={list.href} />
 			</div>
 		</BorderedContainer>
-	{:else}
+	{:else if !warn}
 		{@render children()}
 	{/if}
+	<!-- The page waits until the warning is answered: its overlay would let the widgets show
+	     through. -->
+	<Modal isOpen={warn} locked onClose={() => {}} title={m.framework_spoiler_title()} maxWidth="sm">
+		<div class="text-sm text-black dark:text-white">{m.framework_spoiler_body()}</div>
+		{#snippet footer()}
+			<div class="flex flex-wrap justify-end gap-2">
+				<Button label={m.framework_spoiler_leave()} onClick={list.href} />
+				{#if payload?.settings.showPlayerCards}
+					<Button label={m.framework_spoiler_hide()} onClick={() => hideCampaignsAt(base)} />
+				{/if}
+				<Button
+					label={m.framework_show_campaigns()}
+					highlighted
+					onClick={() => spoilerMode.agree()}
+				/>
+			</div>
+		{/snippet}
+	</Modal>
 {/snippet}
 
 <MarginFull>

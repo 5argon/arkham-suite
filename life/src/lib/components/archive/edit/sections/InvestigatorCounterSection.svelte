@@ -1,21 +1,43 @@
 <!--
 @component
 An `investigatorCount` section (TDC Task Progress, FHV curse count): one counter per investigator,
-keyed `"<section>.<investigatorCode>"`, or one shared counter without a roster.
+keyed `"<section>.<investigatorCode>"`. The counters belong to investigators, so without decks it
+points to Players & Decks instead. TDC's task progress also asks each investigator's task, as the
+log's TASK/TASK PROGRESS does, and shows the log's row of progress boxes.
 -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { firstNumber, makeEntry, type LocalLog } from '$lib/campaign/records/recorded-state';
-	import Stepper from '../Stepper.svelte';
+	import { CardSquare, Dropdown, Stepper } from '@5argon/arkham-life-ui';
+	import { cardByCode } from '$lib/card-data';
+	import { TASK_PROGRESS_BOXES, taskCards, taskOf } from '$lib/campaign/campaigns/tdc-task';
+	import { baseFamilyOf } from '$lib/campaign/records/campaign-family';
+	import CountBoxes from './CountBoxes.svelte';
 	import type { RosterSectionProps } from './types';
 
-	let { section, entries, investigators, onChange }: RosterSectionProps = $props();
+	interface Props extends RosterSectionProps {
+		/** The record's Extra answers (`"scenario.choiceId"` → value), for TDC's tasks. */
+		choices?: Readonly<Record<string, string>>;
+		/** Sets an investigator's TDC task (null clears it). */
+		onTaskChange?: (investigator: string, task: string | null) => void;
+	}
+	let {
+		log,
+		section,
+		entries,
+		investigators,
+		choices = {},
+		onChange,
+		onTaskChange
+	}: Props = $props();
 
 	const min = $derived(section.min ?? 0);
 	const max = $derived(section.max);
-	const slots = $derived(
-		investigators.length ? investigators : [{ code: 'all', name: m.archive_all_investigators() }]
-	);
+	const tasks = $derived(baseFamilyOf(log) === 'tdc' && section.id === 'task_progress');
+	const taskOptions = $derived([
+		{ value: '', label: `— ${m.archive_task_label()} —` },
+		...taskCards(log).map((code) => ({ value: code, label: cardByCode(code)?.name ?? code }))
+	]);
 
 	const key = (code: string) => `${section.id}.${code}`;
 	function count(code: string): number {
@@ -24,7 +46,7 @@ keyed `"<section>.<investigatorCode>"`, or one shared counter without a roster.
 	}
 	function set(code: string, v: number) {
 		const next: LocalLog[] = [];
-		for (const s of slots) {
+		for (const s of investigators) {
 			const n = s.code === code ? Math.max(min, Math.min(max ?? Infinity, v)) : count(s.code);
 			if (n > 0)
 				next.push(makeEntry(section.id, key(s.code), [{ type: 'number', value: String(n) }]));
@@ -33,11 +55,49 @@ keyed `"<section>.<investigatorCode>"`, or one shared counter without a roster.
 	}
 </script>
 
-<div class="flex flex-col gap-2">
-	{#each slots as inv (inv.code)}
-		<div class="flex items-center gap-3">
-			<span class="w-40 shrink-0 truncate text-sm text-black dark:text-white">{inv.name}</span>
-			<Stepper value={count(inv.code)} {min} {max} onChange={(v) => set(inv.code, v)} />
-		</div>
-	{/each}
-</div>
+{#if investigators.length === 0}
+	<p class="text-primary-400 dark:text-primary-500 text-sm">
+		{m.archive_counter_no_investigators({ tab: m.archive_tab_players_and_decks() })}
+	</p>
+{:else}
+	<div class="flex flex-col gap-3">
+		{#each investigators as inv (inv.code)}
+			{@const card = cardByCode(inv.code)}
+			{@const task = tasks ? taskOf(choices, inv.code) : null}
+			<div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+				<span class="flex w-48 shrink-0 items-center gap-2">
+					{#if card}<CardSquare {card} small />{/if}
+					<span class="min-w-0 truncate text-sm text-black dark:text-white">{inv.name}</span>
+				</span>
+				{#if tasks}
+					<div class="w-56">
+						<Dropdown
+							label={m.archive_task_label()}
+							hideLabel
+							options={taskOptions}
+							value={task ?? ''}
+							onchange={(v) => onTaskChange?.(inv.code, v || null)}
+						/>
+					</div>
+				{/if}
+				<Stepper
+					label={inv.name}
+					value={count(inv.code)}
+					{min}
+					{max}
+					hideMax
+					onChange={(v) => set(inv.code, v)}
+				/>
+				{#if tasks}
+					<CountBoxes
+						value={count(inv.code)}
+						boxes={TASK_PROGRESS_BOXES}
+						mark="tick"
+						label={(n) => m.archive_task_progress_set({ name: inv.name, n })}
+						onChange={(v) => set(inv.code, v)}
+					/>
+				{/if}
+			</div>
+		{/each}
+	</div>
+{/if}

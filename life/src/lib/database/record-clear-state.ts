@@ -11,6 +11,7 @@ import {
 	scenarioResolutionsFromLogs,
 	toRecordedState
 } from '$lib/campaign/records/recorded-state';
+import { logResolutionsOf, namedByLog } from '$lib/campaign/records/log-resolutions';
 
 import type { CampaignRecord } from './document';
 
@@ -23,14 +24,19 @@ export interface RecordClearState {
 	reachedBestWin: boolean;
 }
 
-/** How a record's play ended, from its logs and the Extra choices some endings hinge on. */
+/** How a record's play ended, from its logs and the Extra inputs some endings hinge on (a resolution
+ *  the Extra tab lacks comes from the log). */
 export function recordClearState(record: CampaignRecord): RecordClearState {
 	const log = getCampaignLog(record.campaignCode);
 	if (!log) return { state: null, ending: null, reachedBestWin: false };
 	const recorded = toRecordedState(log, record.logs, { difficulty: record.difficulty });
 	const ending = playEnding(log, recorded, {
 		scenarioChoices: scenarioChoicesFromLogs(record.logs),
-		scenarioResolutions: scenarioResolutionsFromLogs(record.logs)
+		// The Extra tab's resolution, else the one the log names.
+		scenarioResolutions: {
+			...namedByLog(logResolutionsOf(log, recorded.recordedLogs)),
+			...scenarioResolutionsFromLogs(record.logs)
+		}
 	});
 	const state = endingClearState(ending);
 	const reachedBestWin =

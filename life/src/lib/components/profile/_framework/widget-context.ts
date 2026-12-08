@@ -8,7 +8,7 @@ export interface WidgetContext {
 	family: string | null;
 	/** The catalogue's scenario for a passport widget. */
 	scenario: string | null;
-	/** The family's per-scenario records. */
+	/** The family's per-scenario records; from the campaign log alone under {@link logOnly}. */
 	scenarios: CampaignScenarios | null;
 	/** The family's achievements with their earned state. */
 	achievements: ProfileFamilyAchievement[];

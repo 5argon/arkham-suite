@@ -7,6 +7,7 @@
 import { stripPayload } from '$lib/profile/strip-payload';
 import { DatabaseError } from './errors';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
+import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
 
 /** Bumped on every breaking change to the file's shape; see compiled-profile-versions.md. */
 export const COMPILED_PROFILE_VERSION = 1;
@@ -21,6 +22,11 @@ function omit<T extends object, K extends keyof T>(obj: T, keys: readonly K[]): 
 }
 
 const withoutName = <T extends { name: string }>(r: T) => omit(r, ['name']);
+
+const withoutScenarioNames = (c: CampaignScenarios) => ({
+	...omit(c, ['name']),
+	scenarios: c.scenarios.map((sc) => omit(sc, ['name']))
+});
 
 export function stripCompiledProfile(p: ProfilePayload) {
 	return {
@@ -42,10 +48,8 @@ export function stripCompiledProfile(p: ProfilePayload) {
 			...omit(e, ['name']),
 			endings: e.endings.map((x) => omit(x, ['text']))
 		})),
-		scenarios: p.scenarios.map((c) => ({
-			...omit(c, ['name']),
-			scenarios: c.scenarios.map((sc) => omit(sc, ['name']))
-		})),
+		scenarios: p.scenarios.map(withoutScenarioNames),
+		scenariosFromLog: p.scenariosFromLog.map(withoutScenarioNames),
 		standaloneUsage: p.standaloneUsage.map((s) => ({
 			...omit(s, ['name']),
 			standalones: s.standalones.map(withoutName)

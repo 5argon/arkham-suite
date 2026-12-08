@@ -1,8 +1,10 @@
 /**
- * Which of each scenario's first-choice resolutions the player reached across all plays, from the
- * Extra-tab resolution input.
+ * Which of each scenario's first-choice resolutions the player reached across all plays: the Extra
+ * tab's resolution, else the one the log names. A play whose log only narrows the resolution down
+ * lights none, but counts as succeeded or failed when every candidate agrees.
  */
 import type { CampaignRecord } from '../records/campaign-record';
+import { narrowedVerdict } from '../records/log-resolutions';
 import { familyScenarioMeta, recordsByFamily } from '../records/campaign-family';
 import { difficultyOf } from '../records/play';
 import { scenarioVerdicts } from '../utils/scenario-meta';
@@ -15,8 +17,9 @@ export interface ScenarioResolutionCoverage {
 	visited: string[];
 	/** Reached resolutions only. */
 	tallies: Record<string, Tally>;
-	/** Plays that reached a resolution campaign-data classifies as a win / loss; absent when none
-	 *  did. Neutral and unclassified resolutions count toward neither. */
+	/** Plays that reached a resolution campaign-data classifies as a win / loss, or whose log narrows
+	 *  to ones that all win / all lose; absent when none did. Neutral and unclassified resolutions
+	 *  count toward neither. */
 	succeed: Tally | null;
 	failed: Tally | null;
 }
@@ -58,6 +61,11 @@ export function buildResolutionCoverage(
 			for (const r of visited) {
 				if (verdicts[r] === 'win') succeed = mergeTally(succeed ?? emptyTally(), reached[r]);
 				else if (verdicts[r] === 'loss') failed = mergeTally(failed ?? emptyTally(), reached[r]);
+			}
+			for (const rec of recs) {
+				const verdict = narrowedVerdict(rec, sm.id, verdicts);
+				if (verdict === 'win') bumpTally((succeed ??= emptyTally()), difficultyOf(rec));
+				else if (verdict === 'loss') bumpTally((failed ??= emptyTally()), difficultyOf(rec));
 			}
 			scenarios.push({
 				scenario: sm.id,

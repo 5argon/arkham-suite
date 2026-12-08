@@ -17,6 +17,9 @@ export interface ProfileContext {
 	readonly profiles: SwitchableProfile[];
 	/** The profile this one is a sub-profile of; null when it is not one. */
 	readonly host: SwitchableProfile | null;
+	/** The viewer hides campaigns this profile shows (`spoiler-mode`): `payload.settings` has them
+	 *  off. */
+	readonly campaignsHiddenByViewer: boolean;
 }
 
 const KEY = Symbol('profile');

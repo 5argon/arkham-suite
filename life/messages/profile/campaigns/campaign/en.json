@@ -51,6 +51,16 @@
 			}
 		}
 	],
+	"campaign_summary_tier_plays": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} play",
+				"countPlural=other": "{count} plays"
+			}
+		}
+	],
 	"campaign_summary_reached_times": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],

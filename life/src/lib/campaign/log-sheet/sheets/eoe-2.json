@@ -1,0 +1,322 @@
+{
+	"sheet": "eoe-2",
+	"campaign": "eoe",
+	"page": 2,
+	"size": [
+		612,
+		792
+	],
+	"ink": "#016a97",
+	"slots": [
+		{
+			"id": "section.memories_discovered",
+			"kind": "area",
+			"x": 61,
+			"y": 146,
+			"w": 212,
+			"h": 43,
+			"size": 8,
+			"angle": 0.5
+		},
+		{
+			"id": "section.memories_banished",
+			"kind": "area",
+			"x": 61,
+			"y": 219,
+			"w": 192,
+			"h": 77,
+			"size": 8,
+			"angle": 0.5
+		},
+		{
+			"id": "section.locations_revealed",
+			"kind": "area",
+			"x": 56,
+			"y": 380,
+			"w": 200,
+			"h": 43,
+			"size": 8
+		},
+		{
+			"id": "section.supplies_recovered",
+			"kind": "area",
+			"x": 54,
+			"y": 453,
+			"w": 202,
+			"h": 61,
+			"size": 8
+		},
+		{
+			"id": "section.seals_placed",
+			"kind": "area",
+			"x": 58,
+			"y": 605,
+			"w": 235,
+			"h": 40,
+			"size": 8,
+			"angle": -2.5
+		},
+		{
+			"id": "section.seals_recovered",
+			"kind": "area",
+			"x": 62,
+			"y": 680,
+			"w": 232,
+			"h": 54,
+			"size": 8,
+			"angle": -2.5
+		},
+		{
+			"id": "eoe.partner.kensler.name",
+			"kind": "strike",
+			"x": 315.4,
+			"y": 303.1,
+			"w": 96.3,
+			"angle": -1
+		},
+		{
+			"id": "eoe.partner.kensler.damage",
+			"kind": "text",
+			"x": 509.1,
+			"y": 300.8,
+			"w": 40,
+			"size": 11,
+			"angle": -1,
+			"align": "center"
+		},
+		{
+			"id": "eoe.partner.kensler.horror",
+			"kind": "text",
+			"x": 563.4,
+			"y": 299.7,
+			"w": 40,
+			"size": 11,
+			"angle": -1,
+			"align": "center"
+		},
+		{
+			"id": "eoe.partner.dyer.name",
+			"kind": "strike",
+			"x": 315.5,
+			"y": 352.2,
+			"w": 114.8,
+			"angle": -1
+		},
+		{
+			"id": "eoe.partner.dyer.damage",
+			"kind": "text",
+			"x": 510.3,
+			"y": 350.5,
+			"w": 40,
+			"size": 11,
+			"angle": -1,
+			"align": "center"
+		},
+		{
+			"id": "eoe.partner.dyer.horror",
+			"kind": "text",
+			"x": 564.6,
+			"y": 349.4,
+			"w": 40,
+			"size": 11,
+			"angle": -1,
+			"align": "center"
+		},
+		{
+			"id": "eoe.partner.danforth.name",
+			"kind": "strike",
+			"x": 315.4,
+			"y": 402,
+			"w": 52.9,
+			"angle": -1
+		},
+		{
+			"id": "eoe.partner.danforth.damage",
+			"kind": "text",
+			"x": 511.5,
+			"y": 399.7,
+			"w": 40,
+			"size": 11,
+			"angle": -1,
+			"align": "center"
+		},
+		{
+			"id": "eoe.partner.danforth.horror",
+			"kind": "text",
+			"x": 565.8,
+			"y": 398.6,
+			"w": 40,
+			"size": 11,
+			"angle": -1,
+			"align": "center"
+		},
+		{
+			"id": "eoe.partner.ellsworth.name",
+			"kind": "strike",
+			"x": 317.6,
+			"y": 449,
+			"w": 96.3,
+			"angle": -1
+		},
+		{
+			"id": "eoe.partner.ellsworth.damage",
+			"kind": "text",
+			"x": 512.6,
+			"y": 448.8,
+			"w": 40,
+			"size": 11,
+			"angle": -1,
+			"align": "center"
+		},
+		{
+			"id": "eoe.partner.ellsworth.horror",
+			"kind": "text",
+			"x": 566.9,
+			"y": 447.7,
+			"w": 40,
+			"size": 11,
+			"angle": -1,
+			"align": "center"
+		},
+		{
+			"id": "eoe.partner.hiroko.name",
+			"kind": "strike",
+			"x": 320.6,
+			"y": 500,
+			"w": 83.8,
+			"angle": -1
+		},
+		{
+			"id": "eoe.partner.hiroko.damage",
+			"kind": "text",
+			"x": 513.8,
+			"y": 498.2,
+			"w": 40,
+			"size": 11,
+			"angle": -1,
+			"align": "center"
+		},
+		{
+			"id": "eoe.partner.hiroko.horror",
+			"kind": "text",
+			"x": 568.1,
+			"y": 497.1,
+			"w": 40,
+			"size": 11,
+			"angle": -1,
+			"align": "center"
+		},
+		{
+			"id": "eoe.partner.claypool.name",
+			"kind": "strike",
+			"x": 320.6,
+			"y": 548.3,
+			"w": 90,
+			"angle": -1
+		},
+		{
+			"id": "eoe.partner.claypool.damage",
+			"kind": "text",
+			"x": 515,
+			"y": 547.5,
+			"w": 40,
+			"size": 11,
+			"angle": -1,
+			"align": "center"
+		},
+		{
+			"id": "eoe.partner.claypool.horror",
+			"kind": "text",
+			"x": 569.3,
+			"y": 546.4,
+			"w": 40,
+			"size": 11,
+			"angle": -1,
+			"align": "center"
+		},
+		{
+			"id": "eoe.partner.sinha.name",
+			"kind": "strike",
+			"x": 321,
+			"y": 597.8,
+			"w": 90.1,
+			"angle": -1
+		},
+		{
+			"id": "eoe.partner.sinha.damage",
+			"kind": "text",
+			"x": 516.1,
+			"y": 596.8,
+			"w": 40,
+			"size": 11,
+			"angle": -1,
+			"align": "center"
+		},
+		{
+			"id": "eoe.partner.sinha.horror",
+			"kind": "text",
+			"x": 570.4,
+			"y": 595.6,
+			"w": 40,
+			"size": 11,
+			"angle": -1,
+			"align": "center"
+		},
+		{
+			"id": "eoe.partner.cookie.name",
+			"kind": "strike",
+			"x": 322.6,
+			"y": 638.3,
+			"w": 96.3,
+			"angle": -1
+		},
+		{
+			"id": "eoe.partner.cookie.damage",
+			"kind": "text",
+			"x": 517.3,
+			"y": 646,
+			"w": 40,
+			"size": 11,
+			"angle": -1,
+			"align": "center"
+		},
+		{
+			"id": "eoe.partner.cookie.horror",
+			"kind": "text",
+			"x": 571.6,
+			"y": 644.9,
+			"w": 40,
+			"size": 11,
+			"angle": -1,
+			"align": "center"
+		},
+		{
+			"id": "eoe.partner.ashevak.name",
+			"kind": "strike",
+			"x": 322.9,
+			"y": 694.5,
+			"w": 90,
+			"angle": -1
+		},
+		{
+			"id": "eoe.partner.ashevak.damage",
+			"kind": "text",
+			"x": 518.5,
+			"y": 695.5,
+			"w": 40,
+			"size": 11,
+			"angle": -1,
+			"align": "center"
+		},
+		{
+			"id": "eoe.partner.ashevak.horror",
+			"kind": "text",
+			"x": 572.8,
+			"y": 694.4,
+			"w": 40,
+			"size": 11,
+			"angle": -1,
+			"align": "center"
+		}
+	]
+}

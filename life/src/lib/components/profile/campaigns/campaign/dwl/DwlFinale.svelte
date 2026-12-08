@@ -24,7 +24,7 @@
 
 <ScenarioInfo {ctx} empty={reached ? null : m.campaign_dwl_finale_empty()}>
 	{#snippet stats()}
-		<EndingsGrid {endings} heading={m.campaign_endings_heading()} />
+		<EndingsGrid {endings} campaignCode={ctx.family} heading={m.campaign_endings_heading()} />
 		<StatNumbers
 			logOnly={ctx.logOnly}
 			rows={[

@@ -21,7 +21,7 @@ a standalone's only scenario never dims.
 		type ExtraField
 	} from '$lib/campaign/records/extra-fields';
 	import type { LocalLog } from '$lib/campaign/records/recorded-state';
-	import { choicesForScenario, type ScenarioChoiceDef } from '$lib/campaign/stats/scenario-extras';
+	import { extraChoices, type ScenarioChoiceDef } from '$lib/campaign/stats/scenario-extras';
 	import type { InvestigatorRef } from '$lib/campaign/utils/investigators';
 	import { resolutionLabel } from '$lib/campaign/utils/resolutions';
 	import { rewardKindLabel } from '$lib/campaign/utils/scenario-reward';
@@ -57,7 +57,7 @@ a standalone's only scenario never dims.
 	const extras = $derived(readExtras(logs, scenario));
 	const touched = $derived(hasExtras(logs, scenario));
 	const tiers = $derived(scenarioReference(scenario));
-	const choices = $derived(withBearerLists(choicesForScenario(log, scenario)));
+	const choices = $derived(withBearerLists(extraChoices(log, scenario)));
 	const placed = (after: ScenarioChoiceDef['after']) =>
 		choices.filter((c) => c.choice.after === after);
 

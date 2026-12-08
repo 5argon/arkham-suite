@@ -5,13 +5,12 @@ untouched bag previews the difficulty's starting bag; the first edit records it.
 -->
 <script lang="ts">
 	import { ChaosToken, chaosTokenCode, chaosTokenOrder } from '@5argon/arkham-kohaku';
-	import { ChaosTokenDisplay } from '@5argon/arkham-life-ui';
+	import { ChaosTokenDisplay, Stepper } from '@5argon/arkham-life-ui';
 	import {
 		chaosBagEntries,
 		firstNumber,
 		type LocalLog
 	} from '$lib/campaign/records/recorded-state';
-	import Stepper from '../Stepper.svelte';
 
 	interface Props {
 		/** Starting bags per difficulty (token code → count); null = no starting bag. */

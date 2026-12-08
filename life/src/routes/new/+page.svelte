@@ -48,6 +48,7 @@
 	const last = $derived(index === steps.length - 1);
 
 	const STEP_TITLES: Record<NewDatabaseStep, () => string> = {
+		spoilers: m.database_new_step_spoilers,
 		shows: m.database_new_step_shows,
 		privacy: m.database_new_step_privacy,
 		products: m.database_new_step_products,
@@ -181,7 +182,9 @@
 			<StepProgress steps={steps.map((s) => STEP_TITLES[s]())} current={index} />
 
 			<div class="flex flex-col gap-4">
-				{#if step === 'shows'}
+				{#if step === 'spoilers'}
+					<TextParagraph>{m.database_new_spoilers_body()}</TextParagraph>
+				{:else if step === 'shows'}
 					<RadioButtons
 						vertical
 						label={m.database_new_shows_question()}
@@ -286,7 +289,7 @@
 					/>
 				{:else}
 					<Button
-						label={m.database_new_next()}
+						label={step === 'spoilers' ? m.database_new_agree() : m.database_new_next()}
 						icon={FaIconType.ArrowRightBordered}
 						highlighted
 						onClick={() => (step = steps[index + 1])}

@@ -75,6 +75,12 @@ export default campaignWidgets(
 			image: '/image/widget/campaign/eote/fatal-mirage.webp'
 		},
 		{
+			id: 'eoeHeartOfMadness',
+			slug: 'the-heart-of-madness-part-1',
+			scenario: 'the_heart_of_madness_part_1',
+			nonLog: 'partial'
+		},
+		{
 			id: 'eoeIceDeath',
 			slug: 'ice-and-death',
 			label: m.widget_eoe_ice_death,
@@ -99,6 +105,7 @@ export default campaignWidgets(
 		full('eoeMementos'),
 		full('eoeMemories'),
 		full('eoeCity'),
+		full('eoeHeartOfMadness'),
 		split('eoeFatalMirage', 'eoeMiasma'),
 		full('eoeSurvivors'),
 		full('specialInteractions'),

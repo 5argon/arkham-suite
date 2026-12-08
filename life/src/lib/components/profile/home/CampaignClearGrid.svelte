@@ -1,6 +1,7 @@
 <!-- @component Every owned campaign × the tracked difficulties, each cell the campaign's endings lit when reached there; a played campaign links to its page. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
+	import { outcomeLabel } from '$lib/campaign/outcomes/outcome-label';
 	import {
 		ENDING_KIND_ORDER,
 		type CampaignEndings,
@@ -58,9 +59,9 @@
 
 	// A campaign without curated endings shows its clear state as one face.
 	const stateFace: Record<string, { kind: EndingKind; label: () => string }> = {
-		cleared: { kind: 'win', label: m.home_cleargrid_cleared },
-		special: { kind: 'special', label: m.home_cleargrid_special_ending },
-		attempted: { kind: 'loss', label: m.home_cleargrid_attempted_lost }
+		cleared: { kind: 'win', label: () => outcomeLabel('win') },
+		special: { kind: 'special', label: () => outcomeLabel('special') },
+		attempted: { kind: 'loss', label: () => outcomeLabel('loss') }
 	};
 </script>
 

@@ -42,6 +42,7 @@ page re-keys this component when the record is replaced (campaign change, restor
 	import ExtraTab from './ExtraTab.svelte';
 	import GeneralTab from './GeneralTab.svelte';
 	import LogsTab from './LogsTab.svelte';
+	import CampaignLogButton from '$lib/components/campaign/log-sheet/CampaignLogButton.svelte';
 	import PlayersAndDecksTab from './PlayersAndDecksTab.svelte';
 	import TdeLinkedLog from './TdeLinkedLog.svelte';
 	import ValidationBanner from './ValidationBanner.svelte';
@@ -179,6 +180,8 @@ page re-keys this component when the record is replaced (campaign change, restor
 	{/if}
 	{#if standalone}
 		<p class="text-primary-500 mt-3 mb-1 text-sm">{m.archive_standalone_logs_hint()}</p>
+	{:else}
+		<div class="mt-2"><CampaignLogButton {record} /></div>
 	{/if}
 	<LogsTab
 		log={campaignLog}

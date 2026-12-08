@@ -4,6 +4,7 @@
  */
 import type { CampaignLog } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
+import { narrowedVerdict } from '../records/log-resolutions';
 import { familyScenarioMeta } from '../records/campaign-family';
 import { readPlay } from '../records/play';
 import type { CampaignScenarios } from './scenario-stats';
@@ -250,12 +251,10 @@ export function buildVersionStats(
 		const tier = play.difficulty;
 		bumpTally(s.plays, tier);
 		const resolution = play.resolution(scenarioId);
-		if (resolution) {
-			bumpTally(ensureTally(s.tallies, resolution), tier);
-			const verdict = outcomes[resolution];
-			if (verdict === 'win') bumpTally((s.succeed ??= emptyTally()), tier);
-			else if (verdict === 'loss') bumpTally((s.failed ??= emptyTally()), tier);
-		}
+		if (resolution) bumpTally(ensureTally(s.tallies, resolution), tier);
+		const verdict = resolution ? outcomes[resolution] : narrowedVerdict(rec, scenarioId, outcomes);
+		if (verdict === 'win') bumpTally((s.succeed ??= emptyTally()), tier);
+		else if (verdict === 'loss') bumpTally((s.failed ??= emptyTally()), tier);
 		const xp = play.xp(scenarioId);
 		if (typeof xp === 'number') {
 			s.best = s.best === null ? xp : Math.max(s.best, xp);

@@ -1,0 +1,1069 @@
+{
+	"sheet": "ptc-2",
+	"size": [
+		540.0,
+		540.0
+	],
+	"image": [
+		1500,
+		1500
+	],
+	"spans": [
+		{
+			"text": "C",
+			"bbox": [
+				67.2,
+				195.8,
+				89.0,
+				223.6
+			],
+			"origin": [
+				69.3,
+				213.2
+			],
+			"angle": -8.0,
+			"size": 16.8,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "P",
+			"bbox": [
+				103.0,
+				192.6,
+				120.5,
+				211.9
+			],
+			"origin": [
+				104.9,
+				208.2
+			],
+			"angle": -8.0,
+			"size": 15.7,
+			"font": "Watson"
+		},
+		{
+			"text": "rologue",
+			"bbox": [
+				117.3,
+				185.0,
+				172.3,
+				215.9
+			],
+			"origin": [
+				119.3,
+				206.2
+			],
+			"angle": -8.0,
+			"size": 15.7,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "[ ]",
+			"bbox": [
+				71.0,
+				221.9,
+				99.1,
+				249.0
+			],
+			"origin": [
+				72.9,
+				239.3
+			],
+			"angle": -8.0,
+			"size": 14.0,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "C",
+			"bbox": [
+				106.7,
+				219.3,
+				119.0,
+				238.0
+			],
+			"origin": [
+				108.6,
+				234.2
+			],
+			"angle": -8.0,
+			"size": 14.0,
+			"font": "Watson"
+		},
+		{
+			"text": "urtain",
+			"bbox": [
+				113.5,
+				214.6,
+				150.9,
+				243.0
+			],
+			"origin": [
+				115.5,
+				233.3
+			],
+			"angle": -8.0,
+			"size": 14.0,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "C",
+			"bbox": [
+				147.6,
+				212.8,
+				165.3,
+				232.2
+			],
+			"origin": [
+				149.5,
+				228.5
+			],
+			"angle": -8.0,
+			"size": 14.0,
+			"font": "Watson"
+		},
+		{
+			"text": "all",
+			"bbox": [
+				159.9,
+				210.9,
+				176.9,
+				236.5
+			],
+			"origin": [
+				161.8,
+				226.8
+			],
+			"angle": -8.0,
+			"size": 14.0,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "[ ]",
+			"bbox": [
+				74.9,
+				249.6,
+				104.3,
+				273.6
+			],
+			"origin": [
+				76.6,
+				265.3
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "T",
+			"bbox": [
+				101.5,
+				246.8,
+				126.2,
+				264.7
+			],
+			"origin": [
+				103.2,
+				261.6
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "Watson"
+		},
+		{
+			"text": "he",
+			"bbox": [
+				121.9,
+				244.8,
+				138.9,
+				267.0
+			],
+			"origin": [
+				123.6,
+				258.7
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "L",
+			"bbox": [
+				136.1,
+				243.4,
+				150.1,
+				259.9
+			],
+			"origin": [
+				137.8,
+				256.7
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "Watson"
+		},
+		{
+			"text": "ast",
+			"bbox": [
+				146.8,
+				241.0,
+				166.1,
+				263.5
+			],
+			"origin": [
+				148.5,
+				255.2
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "K",
+			"bbox": [
+				163.3,
+				239.0,
+				181.4,
+				256.1
+			],
+			"origin": [
+				164.9,
+				252.9
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "Watson"
+		},
+		{
+			"text": "ing",
+			"bbox": [
+				178.4,
+				236.2,
+				200.3,
+				259.1
+			],
+			"origin": [
+				180.0,
+				250.7
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "C",
+			"bbox": [
+				78.2,
+				273.9,
+				100.0,
+				301.7
+			],
+			"origin": [
+				80.3,
+				291.3
+			],
+			"angle": -8.0,
+			"size": 16.8,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "L",
+			"bbox": [
+				114.0,
+				271.8,
+				123.7,
+				290.0
+			],
+			"origin": [
+				115.9,
+				286.3
+			],
+			"angle": -8.0,
+			"size": 15.7,
+			"font": "Watson"
+		},
+		{
+			"text": "unacy’s",
+			"bbox": [
+				119.8,
+				264.7,
+				172.5,
+				295.2
+			],
+			"origin": [
+				121.7,
+				285.5
+			],
+			"angle": -8.0,
+			"size": 15.7,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "R",
+			"bbox": [
+				169.2,
+				262.0,
+				193.4,
+				282.3
+			],
+			"origin": [
+				171.1,
+				278.5
+			],
+			"angle": -8.0,
+			"size": 15.7,
+			"font": "Watson"
+		},
+		{
+			"text": "eward",
+			"bbox": [
+				189.7,
+				255.9,
+				235.0,
+				285.4
+			],
+			"origin": [
+				191.6,
+				275.7
+			],
+			"angle": -8.0,
+			"size": 15.7,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "[ ]",
+			"bbox": [
+				82.2,
+				301.7,
+				111.6,
+				325.7
+			],
+			"origin": [
+				83.9,
+				317.3
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "E",
+			"bbox": [
+				108.8,
+				299.6,
+				128.0,
+				316.8
+			],
+			"origin": [
+				110.5,
+				313.6
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "Watson"
+		},
+		{
+			"text": "choes of the",
+			"bbox": [
+				124.6,
+				289.4,
+				199.0,
+				319.7
+			],
+			"origin": [
+				126.3,
+				311.4
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "P",
+			"bbox": [
+				196.2,
+				287.1,
+				216.9,
+				304.5
+			],
+			"origin": [
+				197.9,
+				301.3
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "Watson"
+		},
+		{
+			"text": "ast",
+			"bbox": [
+				213.9,
+				284.6,
+				233.2,
+				307.2
+			],
+			"origin": [
+				215.6,
+				298.8
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "[ ]",
+			"bbox": [
+				85.9,
+				327.7,
+				115.3,
+				351.7
+			],
+			"origin": [
+				87.6,
+				343.4
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "T",
+			"bbox": [
+				112.5,
+				324.9,
+				137.2,
+				342.8
+			],
+			"origin": [
+				114.1,
+				339.7
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "Watson"
+		},
+		{
+			"text": "he",
+			"bbox": [
+				132.9,
+				322.9,
+				149.9,
+				345.1
+			],
+			"origin": [
+				134.6,
+				336.8
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "U",
+			"bbox": [
+				147.1,
+				320.7,
+				166.7,
+				338.0
+			],
+			"origin": [
+				148.7,
+				334.8
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "Watson"
+		},
+		{
+			"text": "nspeakable",
+			"bbox": [
+				164.3,
+				311.3,
+				232.2,
+				340.7
+			],
+			"origin": [
+				166.0,
+				332.4
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "O",
+			"bbox": [
+				229.4,
+				308.9,
+				251.2,
+				326.4
+			],
+			"origin": [
+				231.1,
+				323.2
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "Watson"
+		},
+		{
+			"text": "ath",
+			"bbox": [
+				249.0,
+				305.9,
+				271.0,
+				328.8
+			],
+			"origin": [
+				250.7,
+				320.5
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "C",
+			"bbox": [
+				89.1,
+				352.0,
+				111.0,
+				379.8
+			],
+			"origin": [
+				91.2,
+				369.4
+			],
+			"angle": -8.0,
+			"size": 16.8,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "L",
+			"bbox": [
+				125.0,
+				349.9,
+				134.6,
+				368.1
+			],
+			"origin": [
+				126.9,
+				364.4
+			],
+			"angle": -8.0,
+			"size": 15.7,
+			"font": "Watson"
+		},
+		{
+			"text": "ost Soul",
+			"bbox": [
+				130.7,
+				341.8,
+				190.3,
+				373.3
+			],
+			"origin": [
+				132.7,
+				363.6
+			],
+			"angle": -8.0,
+			"size": 15.7,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "[ ]",
+			"bbox": [
+				93.2,
+				379.8,
+				122.6,
+				403.8
+			],
+			"origin": [
+				94.9,
+				395.4
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "A P",
+			"bbox": [
+				119.8,
+				374.6,
+				161.0,
+				394.9
+			],
+			"origin": [
+				121.4,
+				391.7
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "Watson"
+		},
+		{
+			"text": "hantom of",
+			"bbox": [
+				158.8,
+				365.2,
+				226.8,
+				394.5
+			],
+			"origin": [
+				160.5,
+				386.2
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "T",
+			"bbox": [
+				224.0,
+				363.6,
+				239.5,
+				380.3
+			],
+			"origin": [
+				225.6,
+				377.1
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "Watson"
+		},
+		{
+			"text": "ruth",
+			"bbox": [
+				235.4,
+				359.9,
+				263.9,
+				383.8
+			],
+			"origin": [
+				237.0,
+				375.5
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "[ ]",
+			"bbox": [
+				96.9,
+				405.8,
+				126.3,
+				429.8
+			],
+			"origin": [
+				98.6,
+				421.5
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "T",
+			"bbox": [
+				123.5,
+				403.0,
+				148.1,
+				420.9
+			],
+			"origin": [
+				125.1,
+				417.7
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "Watson"
+		},
+		{
+			"text": "he",
+			"bbox": [
+				143.9,
+				401.0,
+				160.9,
+				423.2
+			],
+			"origin": [
+				145.5,
+				414.9
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "P",
+			"bbox": [
+				158.1,
+				398.7,
+				178.8,
+				416.1
+			],
+			"origin": [
+				159.7,
+				412.9
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "Watson"
+		},
+		{
+			"text": "allid",
+			"bbox": [
+				175.8,
+				394.8,
+				205.1,
+				418.7
+			],
+			"origin": [
+				177.5,
+				410.4
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "M",
+			"bbox": [
+				202.3,
+				392.5,
+				222.7,
+				409.9
+			],
+			"origin": [
+				204.0,
+				406.7
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "Watson"
+		},
+		{
+			"text": "ask",
+			"bbox": [
+				220.3,
+				389.6,
+				242.1,
+				412.4
+			],
+			"origin": [
+				222.0,
+				404.1
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "[ ]",
+			"bbox": [
+				100.5,
+				431.9,
+				129.9,
+				455.8
+			],
+			"origin": [
+				102.2,
+				447.5
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "B",
+			"bbox": [
+				127.1,
+				428.9,
+				152.9,
+				447.0
+			],
+			"origin": [
+				128.8,
+				443.8
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "Watson"
+		},
+		{
+			"text": "lack",
+			"bbox": [
+				150.8,
+				425.2,
+				177.4,
+				448.8
+			],
+			"origin": [
+				152.5,
+				440.5
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "S",
+			"bbox": [
+				174.6,
+				423.0,
+				194.5,
+				440.3
+			],
+			"origin": [
+				176.2,
+				437.1
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "Watson"
+		},
+		{
+			"text": "tars",
+			"bbox": [
+				192.1,
+				419.7,
+				216.7,
+				443.0
+			],
+			"origin": [
+				193.7,
+				434.7
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "R",
+			"bbox": [
+				213.9,
+				417.4,
+				234.6,
+				434.8
+			],
+			"origin": [
+				215.6,
+				431.6
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "Watson"
+		},
+		{
+			"text": "ise",
+			"bbox": [
+				232.3,
+				414.9,
+				250.6,
+				437.3
+			],
+			"origin": [
+				233.9,
+				429.0
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "[ ]",
+			"bbox": [
+				104.2,
+				457.9,
+				133.6,
+				481.9
+			],
+			"origin": [
+				105.9,
+				473.6
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "D",
+			"bbox": [
+				130.8,
+				455.3,
+				153.8,
+				473.0
+			],
+			"origin": [
+				132.4,
+				469.8
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "Watson"
+		},
+		{
+			"text": "im",
+			"bbox": [
+				151.6,
+				452.7,
+				170.5,
+				475.2
+			],
+			"origin": [
+				153.3,
+				466.9
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "C",
+			"bbox": [
+				167.7,
+				450.8,
+				186.1,
+				467.8
+			],
+			"origin": [
+				169.3,
+				464.6
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "Watson"
+		},
+		{
+			"text": "arcosa",
+			"bbox": [
+				180.8,
+				445.7,
+				220.2,
+				471.1
+			],
+			"origin": [
+				182.5,
+				462.8
+			],
+			"angle": -8.0,
+			"size": 13.4,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "C",
+			"bbox": [
+				107.4,
+				482.1,
+				129.3,
+				510.0
+			],
+			"origin": [
+				109.5,
+				499.6
+			],
+			"angle": -8.0,
+			"size": 16.8,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "E",
+			"bbox": [
+				143.3,
+				479.7,
+				155.1,
+				498.3
+			],
+			"origin": [
+				145.2,
+				494.6
+			],
+			"angle": -8.0,
+			"size": 15.7,
+			"font": "Watson"
+		},
+		{
+			"text": "pilogue",
+			"bbox": [
+				151.7,
+				472.3,
+				206.3,
+				503.1
+			],
+			"origin": [
+				153.7,
+				493.4
+			],
+			"angle": -8.0,
+			"size": 15.7,
+			"font": "ACaslonPro-Regular"
+		},
+		{
+			"text": "KILLED AND INSANE INVESTIGATORS",
+			"bbox": [
+				302.4,
+				38.3,
+				517.4,
+				60.8
+			],
+			"origin": [
+				302.5,
+				53.5
+			],
+			"angle": 0.5,
+			"size": 14.2,
+			"font": "MinionPro-BoldCnIt"
+		},
+		{
+			"text": "Permission granted to photocopy for personal use only. © 2017 FFG.",
+			"bbox": [
+				124.7,
+				501.5,
+				268.7,
+				524.6
+			],
+			"origin": [
+				125.3,
+				522.5
+			],
+			"angle": -6.5,
+			"size": 5.5,
+			"font": "ArnoPro-Regular"
+		},
+		{
+			"text": "Campaign Log also available for download at www.fantasyflightgames.com",
+			"bbox": [
+				119.7,
+				507.1,
+				272.0,
+				531.2
+			],
+			"origin": [
+				120.2,
+				529.1
+			],
+			"angle": -6.5,
+			"size": 5.5,
+			"font": "ArnoPro-Regular"
+		},
+		{
+			"text": "[  The King in Yellow  ]",
+			"bbox": [
+				149.8,
+				136.3,
+				261.8,
+				167.1
+			],
+			"origin": [
+				151.1,
+				160.9
+			],
+			"angle": -8.0,
+			"size": 10.1,
+			"font": "ACaslonPro-Semibold"
+		}
+	]
+}

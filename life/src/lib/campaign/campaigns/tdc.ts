@@ -140,7 +140,7 @@ const DOOM_ENDINGS: FinaleEndingRule[] = [
 	}
 ];
 
-/** One side task taken, from the Extra `task_assignment` pickers; newest play first. */
+/** One side task taken, as the Log tab records it beside the task's progress; newest play first. */
 export interface TdcTaskAssignment {
 	code: string;
 	/** Null when the pick names no investigator. */
