@@ -69,6 +69,7 @@ export default campaignWidgets(
 		full('tfaArchives'),
 		split('tfaYoth', 'tfaAeons'),
 		full('tfaTurnBackTime'),
+		full('specialInteractions'),
 		full('achievements')
 	]
 );

@@ -6,7 +6,8 @@ import type {
 	CampaignEndings,
 	WinLossRecord,
 	ClearGridRow,
-	ClearState
+	ClearState,
+	PlayEnding
 } from '$lib/campaign/outcomes/clear-status';
 import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
 import type { CampaignStandaloneUsage } from '$lib/campaign/outcomes/standalone-usage';
@@ -139,6 +140,10 @@ export interface CalendarEntry {
 	date: number | null;
 	dateKind: 'finish' | 'start' | null;
 	outcome: ClearState | null;
+	/** The ending the play counts under: its campaign log key and kind. Null while none is recorded. */
+	ending: PlayEnding | null;
+	/** The investigator of every deck in the play, whoever played it, as printed on its front. */
+	investigators: CardCode[];
 }
 
 /** A card with how many deck chains count toward it. */

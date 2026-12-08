@@ -50,6 +50,7 @@ export default campaignWidgets(
 		full('tdeaBlackCat'),
 		split('tdeaSilverKey', 'tdeaRandolph'),
 		full('tdeaMatrix'),
+		full('specialInteractions'),
 		full('achievements')
 	]
 );

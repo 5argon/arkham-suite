@@ -46,6 +46,7 @@ export default campaignWidgets(
 		split('tdcGrandVault', 'tdcCourtOfAncients'),
 		split('tdcObsidianCanyons', 'tdcSepulchre'),
 		full('tdcDoom'),
+		full('specialInteractions'),
 		full('achievements')
 	]
 );

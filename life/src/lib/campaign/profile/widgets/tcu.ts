@@ -43,6 +43,7 @@ export default campaignWidgets(
 		split('tcuGreaterGood', 'tcuClutches'),
 		full('tcuUnion'),
 		full('tcuEndings'),
+		full('specialInteractions'),
 		full('achievements')
 	]
 );

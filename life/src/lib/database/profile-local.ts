@@ -393,6 +393,7 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 			continue;
 		const finish = c.finishDate ?? null;
 		const start = c.startDate ?? null;
+		const { state, ending } = recordClearState(c);
 		calendar.push({
 			campaignId: c.id,
 			title: c.title,
@@ -401,7 +402,9 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 			difficulty: c.difficulty,
 			date: finish ?? start,
 			dateKind: finish !== null ? 'finish' : start !== null ? 'start' : null,
-			outcome: recordClearState(c).state
+			outcome: state,
+			ending,
+			investigators: [...new Set(c.decks.map((d) => deckFrontCode(d.investigator) as CardCode))]
 		});
 	}
 	calendar.sort((a, b) => (a.date ?? Infinity) - (b.date ?? Infinity));

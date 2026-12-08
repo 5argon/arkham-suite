@@ -167,14 +167,17 @@ const STATE_OF: Record<EndingKind, ClearState> = {
 	loss: 'attempted'
 };
 
+/** How a play that counts under `ending` ended; null without one. */
+export const endingClearState = (ending: PlayEnding | null): ClearState | null =>
+	ending ? STATE_OF[ending.kind] : null;
+
 /** How a play ended, from {@link playEnding}; null while no ending is recorded. */
 export function playClearState(
 	log: CampaignLog,
 	recorded: RecordedCampaignState,
 	extras: PlayExtras = {}
 ): ClearState | null {
-	const ending = playEnding(log, recorded, extras);
-	return ending ? STATE_OF[ending.kind] : null;
+	return endingClearState(playEnding(log, recorded, extras));
 }
 
 function recordClearState(rec: CampaignRecord): ClearState | null {

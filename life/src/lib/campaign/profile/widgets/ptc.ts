@@ -79,6 +79,7 @@ export default campaignWidgets(
 		split('ptcPhantom', 'ptcPallidMask'),
 		full('ptcBlackStarsRise'),
 		full('ptcDimCarcosa'),
+		full('specialInteractions'),
 		full('achievements')
 	]
 );

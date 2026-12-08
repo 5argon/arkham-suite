@@ -33,9 +33,7 @@
 	"home_overview_group_chapter_one": "Chapter 1",
 	"home_overview_group_chapter_one_return_to": "Chapter 1: Return To",
 	"home_overview_group_chapter_two": "Chapter 2",
-	"home_calendar_state_win": "Win",
-	"home_calendar_state_loss": "Loss",
-	"home_calendar_state_special": "Special",
+	"home_calendar_no_ending": "No ending recorded",
 	"home_cleargrid_col_campaign": "Campaign",
 	"home_cleargrid_reached": [
 		{

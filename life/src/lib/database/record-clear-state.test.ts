@@ -10,8 +10,8 @@ describe('recordClearState', () => {
 		const doc = databaseWithPlayer({ name: 'Keeper' });
 		const unknown = createCampaign(doc, { campaignCode: 'x', title: 'X' });
 		const empty = createCampaign(doc, { campaignCode: 'notz', title: 'N' });
-		expect(recordClearState(unknown)).toEqual({ state: null, reachedBestWin: false });
-		expect(recordClearState(empty)).toEqual({ state: null, reachedBestWin: false });
+		expect(recordClearState(unknown)).toEqual({ state: null, ending: null, reachedBestWin: false });
+		expect(recordClearState(empty)).toEqual({ state: null, ending: null, reachedBestWin: false });
 	});
 
 	it('reads a recorded loss ending as attempted', () => {
@@ -20,5 +20,6 @@ describe('recordClearState', () => {
 		const c = createCampaign(doc, { campaignCode: 'notz', title: 'N' });
 		setRecordLogs(doc, c.id, [{ key: loss, section: loss.slice(0, loss.indexOf('.')), args: [] }]);
 		expect(recordClearState(c).state).toBe('attempted');
+		expect(recordClearState(c).ending?.kind).toBe('loss');
 	});
 });

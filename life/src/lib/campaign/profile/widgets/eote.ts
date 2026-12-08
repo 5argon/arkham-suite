@@ -101,6 +101,7 @@ export default campaignWidgets(
 		full('eoeCity'),
 		split('eoeFatalMirage', 'eoeMiasma'),
 		full('eoeSurvivors'),
+		full('specialInteractions'),
 		full('achievements')
 	]
 );

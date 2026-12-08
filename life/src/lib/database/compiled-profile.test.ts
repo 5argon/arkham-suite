@@ -57,7 +57,9 @@ function payload(): ProfilePayload {
 				difficulty: 'hard',
 				date: 1,
 				dateKind: 'finish',
-				outcome: 'attempted'
+				outcome: 'attempted',
+				ending: { key: 'the_investigators_were_defeated', kind: 'loss' },
+				investigators: ['01001', '01002']
 			}
 		],
 		achievements: {

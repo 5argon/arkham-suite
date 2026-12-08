@@ -27,7 +27,7 @@ The settings are saved with the database in its `.ahlifedb`. A compiled `.ahlife
 
 For pen-and-paper players who skip the Extra tab. **Hide widgets and sections that need the Extra tab** leaves the campaign pages with what the campaign log holds. Decks still show, in a campaign or detached. It is off to start.
 
-![The Dead Heat widget of The Scarlet Keys. Off, it shows the Extra tab's tiers and resolutions. On, only what the campaign log holds](./log-only.webp)
+![The Dancing Mad widget of The Scarlet Keys. Off, it shows the Extra tab's variants, resolutions and victory points. On, only what the campaign log holds](./log-only.webp)
 
 ### Names and Dates
 
@@ -111,7 +111,7 @@ Both start unticked.
 
 ![Player Card Usage without and with the level split](./split-levels.webp)
 
-![Investigator Usage counting parallel investigators together, then apart](./parallel.webp)
+![Investigator Usage grouped by class, counting parallel investigators together, then apart](./parallel.webp)
 
 ### Coverage Awards
 
@@ -121,10 +121,10 @@ How they show:
 
 - **Stars** beside the percentage. On to start.
 - **Bar**: the bar turns gold at 100%.
-- **Border**: the border turns gold around the box it covers.
+- **Border**: the border turns gold around the box it covers, half of it from 75%.
 - **Text**: the text turns yellow at 100%.
 
-![Share of Cards Played without awards, then with every award and indicator on](./awards.webp)
+![The first boxes of Player Card Usage with levels split, showing awards in no way, then by stars, bar, border and text one at a time](./awards.webp)
 
 ## Owned Products
 
