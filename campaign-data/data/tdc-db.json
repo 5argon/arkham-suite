@@ -21,6 +21,26 @@
         "no_resolution",
         "R1"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.ruby_won_the_bet"
+          ],
+          "possible": [
+            "campaign_notes.discovered_an_alien_language",
+            "glyphs.tdc_rune_a"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.ruby_lost_the_bet"
+          ],
+          "possible": [
+            "campaign_notes.discovered_an_alien_language",
+            "glyphs.tdc_rune_a"
+          ]
+        }
+      },
       "choices": [
         {
           "id": "task_assignment",
@@ -67,7 +87,27 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.expedition_abandoned_pilgrim",
+            "campaign_notes.expedition_helped_pilgrim"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.expedition_abandoned_pilgrim",
+            "campaign_notes.expedition_helped_pilgrim"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "campaign_notes.expedition_abandoned_pilgrim",
+            "campaign_notes.expedition_helped_pilgrim"
+          ]
+        }
+      }
     },
     {
       "id": "the_drowned_quarter",
@@ -77,7 +117,19 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionNotes": {
+        "R1": {
+          "always": [
+            "artifacts_earned.barrier_node"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.the_power_was_diverted"
+          ]
+        }
+      }
     },
     {
       "id": "the_apiary",
@@ -88,7 +140,56 @@
         "R1",
         "R2",
         "R3"
-      ]
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "artifacts_earned.grisly_mask",
+            "glyphs.tdc_rune_s",
+            "hidden.tdc_hive_mind",
+            "hidden.tdc_lost_pilgrims"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.pilgrims_were_saved"
+          ],
+          "possible": [
+            "artifacts_earned.grisly_mask",
+            "glyphs.tdc_rune_s",
+            "hidden.tdc_hive_mind",
+            "hidden.tdc_lost_pilgrims"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.pilgrims_were_devoured"
+          ],
+          "possible": [
+            "artifacts_earned.grisly_mask",
+            "glyphs.tdc_rune_s",
+            "hidden.tdc_hive_mind",
+            "hidden.tdc_lost_pilgrims"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.exterminated_the_alien_parasites"
+          ],
+          "possible": [
+            "artifacts_earned.grisly_mask",
+            "glyphs.tdc_rune_s",
+            "hidden.tdc_hive_mind",
+            "hidden.tdc_lost_pilgrims"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "loss",
+        "R3": "win",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "the_grand_vault",
@@ -98,7 +199,36 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "artifacts_earned.tidal_tablet",
+            "campaign_notes.the_inner_sanctum_was_unsealed",
+            "hidden.tdc_good_money_extra_resources",
+            "hidden.tdc_good_money_no_upkeep",
+            "hidden.tdc_vault_core"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "artifacts_earned.tidal_tablet",
+            "campaign_notes.the_inner_sanctum_was_unsealed",
+            "hidden.tdc_good_money_extra_resources",
+            "hidden.tdc_good_money_no_upkeep",
+            "hidden.tdc_vault_core"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "artifacts_earned.tidal_tablet",
+            "campaign_notes.the_inner_sanctum_was_unsealed",
+            "hidden.tdc_good_money_extra_resources",
+            "hidden.tdc_good_money_no_upkeep",
+            "hidden.tdc_vault_core"
+          ]
+        }
+      }
     },
     {
       "id": "court_of_the_ancients",
@@ -108,7 +238,24 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "artifacts_earned.shard"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "artifacts_earned.shard"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "artifacts_earned.shard"
+          ]
+        }
+      }
     },
     {
       "id": "obsidian_canyons",
@@ -118,7 +265,26 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "hidden.tdc_helped_with_the_ropes"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "artifacts_earned.obsidian_claw",
+            "hidden.tdc_helped_with_the_ropes"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "artifacts_earned.obsidian_claw",
+            "hidden.tdc_helped_with_the_ropes"
+          ]
+        }
+      }
     },
     {
       "id": "sepulchre_of_the_sleeper",
@@ -128,6 +294,21 @@
         "no_resolution",
         "R1"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.did_not_confront_the_nightmare"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.halted_cthulhus_awakening"
+          ],
+          "possible": [
+            "campaign_notes.did_not_confront_the_nightmare"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "no_resolution": "neutral"
@@ -153,7 +334,43 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "artifacts_earned.clah_horror",
+            "flooded_neighborhoods.downtown",
+            "flooded_neighborhoods.easttown",
+            "flooded_neighborhoods.miskatonic_university",
+            "flooded_neighborhoods.northside",
+            "flooded_neighborhoods.rivertown",
+            "flooded_neighborhoods.southside",
+            "flooded_neighborhoods.st_marys_hospital",
+            "hidden.kept_barrier_node",
+            "hidden.kept_grisly_mask",
+            "hidden.kept_obsidian_claw",
+            "hidden.kept_shard",
+            "hidden.kept_tidal_tablet"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "artifacts_earned.clah_horror",
+            "flooded_neighborhoods.downtown",
+            "flooded_neighborhoods.easttown",
+            "flooded_neighborhoods.miskatonic_university",
+            "flooded_neighborhoods.northside",
+            "flooded_neighborhoods.rivertown",
+            "flooded_neighborhoods.southside",
+            "flooded_neighborhoods.st_marys_hospital",
+            "hidden.kept_barrier_node",
+            "hidden.kept_grisly_mask",
+            "hidden.kept_obsidian_claw",
+            "hidden.kept_shard",
+            "hidden.kept_tidal_tablet"
+          ]
+        }
+      }
     },
     {
       "id": "the_doom_of_arkham_part_2",
@@ -174,6 +391,44 @@
             }
           ],
           "result": "lose"
+        }
+      },
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+          ],
+          "possible": [
+            "campaign_notes.stood_together",
+            "campaign_notes.your_allies_have_a_plan"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.cthulhu_was_driven_away"
+          ],
+          "possible": [
+            "campaign_notes.stood_together",
+            "campaign_notes.your_allies_have_a_plan"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.cthulhu_was_banished"
+          ],
+          "possible": [
+            "campaign_notes.stood_together",
+            "campaign_notes.your_allies_have_a_plan"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+          ],
+          "possible": [
+            "campaign_notes.stood_together",
+            "campaign_notes.your_allies_have_a_plan"
+          ]
         }
       },
       "resolutionOutcomes": {
@@ -338,7 +593,7 @@
     },
     {
       "id": "artifacts_earned",
-      "type": "notes"
+      "type": "checklist"
     },
     {
       "id": "locations",

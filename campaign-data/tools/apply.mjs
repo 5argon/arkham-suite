@@ -391,6 +391,7 @@ function apply(code) {
       // picker / Succeed-Failed judgement instead of going blank.
       if (!ret.resolutions && base.resolutions) ret.resolutions = base.resolutions;
       if (!ret.resolutionEffects && base.resolutionEffects) ret.resolutionEffects = base.resolutionEffects;
+      if (!ret.resolutionNotes && base.resolutionNotes) ret.resolutionNotes = base.resolutionNotes;
       if (!ret.resolutionOutcomes && base.resolutionOutcomes)
         ret.resolutionOutcomes = base.resolutionOutcomes;
     }
@@ -548,6 +549,26 @@ function apply(code) {
             if (!keep.has(resId)) delete sm.resolutionEffects[resId];
           }
           if (!Object.keys(sm.resolutionEffects).length) delete sm.resolutionEffects;
+        }
+        // A dropped resolution is reached from inside a kept one, so its notes may follow any kept
+        // resolution: they become `possible` for each, and tell none apart.
+        if (sm.resolutionNotes) {
+          const keep = new Set(resolutions);
+          const orphaned = new Set();
+          for (const [resId, notes] of Object.entries(sm.resolutionNotes)) {
+            if (keep.has(resId)) continue;
+            for (const k of [...(notes.always ?? []), ...(notes.possible ?? [])]) orphaned.add(k);
+            delete sm.resolutionNotes[resId];
+          }
+          if (orphaned.size) {
+            for (const resId of resolutions) {
+              const notes = (sm.resolutionNotes[resId] ??= {});
+              const always = new Set(notes.always ?? []);
+              const possible = new Set([...(notes.possible ?? []), ...orphaned].filter((k) => !always.has(k)));
+              if (possible.size) notes.possible = [...possible].sort();
+            }
+          }
+          if (!Object.keys(sm.resolutionNotes).length) delete sm.resolutionNotes;
         }
       }
     }

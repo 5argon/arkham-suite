@@ -22,6 +22,35 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.stranger_is_on_to_you"
+          ],
+          "possible": [
+            "hidden.cca_add_chaos_token"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.stranger_is_on_to_you",
+            "campaign_notes.tried_to_warn_police"
+          ],
+          "possible": [
+            "campaign_notes.police_are_suspicious",
+            "hidden.cca_add_chaos_token"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.chose_not_to_warn_police",
+            "campaign_notes.stranger_is_on_to_you"
+          ],
+          "possible": [
+            "hidden.cca_add_chaos_token"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -116,6 +145,33 @@
         "R3",
         "R4"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.followers_of_sign_found_way"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.took_onyx_clasp"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.left_onyx_clasp"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.destroyed_the_oathspeaker"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.followers_of_sign_found_way"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -150,6 +206,23 @@
         "R2",
         "R3"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.king_claimed_victims"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.attacked_as_you_escaped_arkham"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.escaped_the_asylum"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard"
@@ -226,6 +299,23 @@
         "R2",
         "R3"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.did_not_escape_gaze"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.found_nigel_engram"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.unable_to_find_nigel"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -267,6 +357,39 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.know_site_of_gate"
+          ],
+          "possible": [
+            "campaign_notes.awoke_inside_catacombs",
+            "campaign_notes.entered_catacombs",
+            "campaign_notes.read_act_2",
+            "hidden.tpm_conviction_or_doubt"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.know_site_of_gate"
+          ],
+          "possible": [
+            "campaign_notes.awoke_inside_catacombs",
+            "campaign_notes.entered_catacombs",
+            "hidden.tpm_conviction_or_doubt"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.know_site_of_gate"
+          ],
+          "possible": [
+            "campaign_notes.awoke_inside_catacombs",
+            "campaign_notes.entered_catacombs",
+            "hidden.tpm_conviction_or_doubt"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard"
@@ -371,6 +494,34 @@
           "result": "lose"
         }
       },
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "hidden.bsr_conviction_or_doubt"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.opened_path_below"
+          ],
+          "possible": [
+            "hidden.bsr_conviction_or_doubt"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.opened_path_above"
+          ],
+          "possible": [
+            "hidden.bsr_conviction_or_doubt"
+          ]
+        },
+        "R3": {
+          "possible": [
+            "hidden.bsr_conviction_or_doubt"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -459,6 +610,45 @@
             }
           ],
           "result": "lose"
+        }
+      },
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.hastur_has_you"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.prevented_hasturs_escape"
+          ],
+          "possible": [
+            "campaign_notes.possessed",
+            "hidden.possessed"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.prevented_hasturs_escape"
+          ],
+          "possible": [
+            "campaign_notes.possessed",
+            "hidden.possessed"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.prevented_hasturs_escape"
+          ],
+          "possible": [
+            "campaign_notes.possessed",
+            "hidden.possessed"
+          ]
+        },
+        "R5": {
+          "always": [
+            "campaign_notes.hastur_has_you"
+          ]
         }
       },
       "resolutionOutcomes": {

@@ -15,6 +15,7 @@ import type {
   LogValidator,
   ValidatorConflict,
   ResolutionEffect,
+  ResolutionNotes,
   SpecialInteractionDef,
   EnSpecialInteraction,
   StandaloneSetup,
@@ -568,6 +569,131 @@ export function resolutionTraumaEffects(log: CampaignLog): ScenarioResolutionEff
     }
   }
   return out;
+}
+
+/** What a recorded log tells about one scenario of a play; see {@link resolutionsFromLog}. */
+export interface LogResolution {
+  /** A note only this scenario writes is recorded, so the play reached it. */
+  played: boolean;
+  /**
+   * The first-choice resolutions the recorded notes allow, in book order: one when the log names
+   * the resolution, several when it narrows it down. Empty when the notes fit none (a log that
+   * mixes endings), or when the scenario was not played.
+   */
+  candidates: string[];
+}
+
+/**
+ * Which resolution of `scenarioId` a play reached, read from its recorded campaign log alone: a
+ * resolution is ruled out when a note it always writes is missing, or when a recorded note of this
+ * scenario is one it never writes. Only notes a player sees count. Null when the scenario's
+ * resolutions write no telling notes ({@link ScenarioMeta.resolutionNotes} absent).
+ */
+export function resolutionsFromLog(
+  log: CampaignLog,
+  scenarioId: string,
+  recordedLogs: ReadonlySet<string>
+): LogResolution | null {
+  const sm = log.db.scenarioMeta?.find((m) => m.id === scenarioId);
+  if (!sm?.resolutionNotes || !sm.resolutions?.length) return null;
+  const visible = visibleEntryKeys(log);
+  const notesOf = (r: string): ResolutionNotes => sm.resolutionNotes![r] ?? {};
+  const always = (r: string) => (notesOf(r).always ?? []).filter((k) => visible.has(k));
+  const writable = (r: string) =>
+    new Set([...(notesOf(r).always ?? []), ...(notesOf(r).possible ?? [])]);
+  const scenarioNotes = new Set(sm.resolutions.flatMap((r) => [...writable(r)]));
+  const present = [...scenarioNotes].filter((k) => visible.has(k) && recordedLogs.has(k));
+  if (!present.length) return { played: false, candidates: [] };
+  const candidates = sm.resolutions.filter((r) => {
+    const w = writable(r);
+    return always(r).every((k) => recordedLogs.has(k)) && present.every((k) => w.has(k));
+  });
+  return { played: true, candidates };
+}
+
+/** How much of a scenario's resolutions the log alone can tell; see {@link scenarioLogReach}. */
+export interface ScenarioLogReach {
+  /**
+   * `every`: the log names each resolution. `result`: it tells succeed from failed, not always which
+   * resolution. `some`: it names some resolutions or tells some results. `none`: nothing.
+   */
+  reach: 'every' | 'result' | 'some' | 'none';
+  /** Resolutions the log names when a play reaches them, in book order. */
+  named: string[];
+  /** Resolutions whose result (succeed or failed) the log tells when a play reaches them, named or
+   *  not, in book order. */
+  results: string[];
+  /** The resolutions it doesn't name, grouped with those whose notes can look the same, in book
+   *  order (a group of one looks like no other, but writes no note of its own). */
+  alike: string[][];
+  /** Resolutions that write no note of their own, so a play reaching them may not show at all. */
+  silent: string[];
+}
+
+/**
+ * What {@link resolutionsFromLog} can tell about any play of `scenarioId`: a resolution is named
+ * when it always writes a note a player sees and its notes always differ from every other
+ * resolution's. Null for a scenario with fewer than two resolutions.
+ */
+export function scenarioLogReach(log: CampaignLog, scenarioId: string): ScenarioLogReach | null {
+  const sm = log.db.scenarioMeta?.find((m) => m.id === scenarioId);
+  const all = sm?.resolutions ?? [];
+  if (all.length < 2) return null;
+  const visible = visibleEntryKeys(log);
+  const notesOf = (r: string): ResolutionNotes => sm?.resolutionNotes?.[r] ?? {};
+  const always = (r: string) => (notesOf(r).always ?? []).filter((k) => visible.has(k));
+  const writable = (r: string) => new Set([...(notesOf(r).always ?? []), ...(notesOf(r).possible ?? [])]);
+  const apart = (a: string, b: string) =>
+    always(a).some((k) => !writable(b).has(k)) || always(b).some((k) => !writable(a).has(k));
+  const silent = all.filter((r) => !always(r).length);
+  const seen = all.filter((r) => always(r).length);
+  const named = seen.filter((r) => all.every((x) => x === r || apart(r, x)));
+  const outcome = (r: string) => sm?.resolutionOutcomes?.[r];
+  const resultKnown = (r: string) => {
+    const o = outcome(r);
+    if (!always(r).length || (o !== 'win' && o !== 'loss')) return false;
+    return all.every((x) => x === r || outcome(x) === o || apart(r, x));
+  };
+  // The resolutions the log doesn't name, joined with those it can't always tell them from.
+  const alike: string[][] = [];
+  const placed = new Set<string>(named);
+  for (const r of all) {
+    if (placed.has(r)) continue;
+    const group = [r];
+    placed.add(r);
+    for (let i = 0; i < group.length; i++)
+      for (const x of all)
+        if (!placed.has(x) && !apart(group[i], x)) {
+          group.push(x);
+          placed.add(x);
+        }
+    alike.push(all.filter((x) => group.includes(x)));
+  }
+  const reach =
+    named.length === all.length
+      ? 'every'
+      : all.every(resultKnown)
+        ? 'result'
+        : named.length || all.some(resultKnown)
+          ? 'some'
+          : 'none';
+  return { reach, named, results: all.filter(resultKnown), alike, silent };
+}
+
+const visibleKeysByLog = new WeakMap<CampaignLog, ReadonlySet<string>>();
+/** The `"section.id"` keys of entries a player sees in the log, not hidden ones. */
+function visibleEntryKeys(log: CampaignLog): ReadonlySet<string> {
+  let keys = visibleKeysByLog.get(log);
+  if (!keys) {
+    const hiddenSections = new Set((log.db.sections ?? []).filter((s) => s.hidden).map((s) => s.id));
+    keys = new Set(
+      log.db.entries
+        .filter((e) => !e.hidden && !hiddenSections.has(e.section))
+        .map((e) => `${e.section}.${e.id}`)
+    );
+    visibleKeysByLog.set(log, keys);
+  }
+  return keys;
 }
 
 /**

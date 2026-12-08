@@ -1,13 +1,15 @@
 {
   "code": "dwl",
   "scenarioResolutionOutcomes": {
-    "_notes": "Per-scenario Succeed/Failed (curation judgement). Success = objective met / threat defeated / you escaped; loss = defeated, too late, or the threat prevailed. The two setup scenarios (Extracurricular Activity, The House Always Wins) are state-setting branches rather than win/loss, so they're omitted.",
+    "_notes": "Per-scenario Succeed/Failed (curation judgement). Success = objective met / threat defeated / you escaped; loss = defeated, too late, or the threat prevailed. Extracurricular Activity and The House Always Wins count who you saved (owner-reviewed 2026-12-08): rescuing someone or beating the threat wins; being knocked out or saving no one loses.",
     "the_miskatonic_museum": { "R1": "win", "R2": "win", "no_resolution": "loss" },
     "the_essex_county_express": { "R1": "win", "R2": "loss", "no_resolution": "loss" },
     "blood_on_the_altar": { "R1": "win", "R2": "loss", "R3": "loss", "no_resolution": "loss" },
     "undimensioned_and_unseen": { "R1": "loss", "R2": "win", "no_resolution": "loss" },
     "where_doom_awaits": { "R1": "win", "R2": "loss", "no_resolution": "loss" },
-    "lost_in_time_and_space": { "R1": "win", "R3": "loss", "no_resolution": "loss" }
+    "lost_in_time_and_space": { "R1": "win", "R3": "loss", "no_resolution": "loss" },
+    "extracurricular_activity": { "R1": "win", "R2": "win", "R3": "win", "R4": "loss", "no_resolution": "loss" },
+    "the_house_always_wins": { "R1": "loss", "R2": "win", "R3": "win", "R4": "loss", "no_resolution": "loss" }
   },
   "scenarioMaxXp": {
     "_notes": "Maximum Victory Points awardable per scenario (the reference 'Max' column for the Scenario XP Highscore), in the scenario's victory-display unit. Hand-curated from each scenario's victory points; 0 = nothing awarded, shown as a dash.",

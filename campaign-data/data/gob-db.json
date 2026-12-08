@@ -16,7 +16,41 @@
         "no_resolution",
         "R1",
         "R2"
-      ]
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.tes_brotherhood_schemes_continue"
+          ],
+          "possible": [
+            "campaign_notes.tes_escaped_brotherhood",
+            "campaign_notes.tes_taken_by_the_abyss"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.tes_curse_of_slumber_lifted"
+          ],
+          "possible": [
+            "campaign_notes.tes_escaped_brotherhood",
+            "campaign_notes.tes_taken_by_the_abyss"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.tes_aware_of_xzharahs_plan"
+          ],
+          "possible": [
+            "campaign_notes.tes_escaped_brotherhood",
+            "campaign_notes.tes_taken_by_the_abyss"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "the_nights_usurper",
@@ -27,7 +61,47 @@
         "R1",
         "R2",
         "R3"
-      ]
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.tnu_day_of_reckoning_is_coming"
+          ],
+          "possible": [
+            "campaign_notes.tnu_taken_by_the_abyss"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.tnu_day_of_reckoning_is_coming"
+          ],
+          "possible": [
+            "campaign_notes.tnu_taken_by_the_abyss"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.tnu_the_abyss_was_saved"
+          ],
+          "possible": [
+            "campaign_notes.tnu_taken_by_the_abyss"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.tnu_joined_xzharah"
+          ],
+          "possible": [
+            "campaign_notes.tnu_taken_by_the_abyss"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "loss",
+        "R2": "win",
+        "R3": "win",
+        "no_resolution": "loss"
+      }
     }
   ],
   "startingChaosBag": {

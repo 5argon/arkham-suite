@@ -11,7 +11,7 @@
     "into_the_maelstrom": 7
   },
   "scenarioResolutionOutcomes": {
-    "_notes": "Per-scenario Succeed/Failed (curation judgement). Success = you escaped / obtained the objective / the threat was thwarted; loss = defeated, consumed by the tide, or the Deep Ones prevailed. Single R1-vs-no_resolution scenarios are the obvious escape-vs-defeat fork (in_too_deep R1 = reached the vehicles ahead of the flood; devil_reef R1 = explored the reef and returned; horror_in_high_gear R1 = reached Falcon Point; the_lair_of_dagon R1 = disrupted the Order's ritual and escaped). a_light_in_the_fog: R1/R2 = obtained the key / the map to Y'ha-nthlei (both successes), while R3 and no_resolution_defeated are authoritative losses (result:lose, all killed). into_the_maelstrom (finale): R1 = win (the plot-thwarted/escaped branch; matches curation outcomes where R1-R7 are wins), R8 and no_resolution are authoritative losses. the_vanishing_of_elina_harper is OMITTED: its R1-R7 only record which lead/suspect you locked in (pure investigation branch); the actual success/failure is carried by the separate mission_succeeded/failed campaign note, not these resolutions — so it stays a passport with no verdicts.",
+    "_notes": "Per-scenario Succeed/Failed (curation judgement). Success = you escaped / obtained the objective / the threat was thwarted; loss = defeated, consumed by the tide, or the Deep Ones prevailed. Single R1-vs-no_resolution scenarios are the obvious escape-vs-defeat fork (in_too_deep R1 = reached the vehicles ahead of the flood; devil_reef R1 = explored the reef and returned; horror_in_high_gear R1 = reached Falcon Point; the_lair_of_dagon R1 = disrupted the Order's ritual and escaped). a_light_in_the_fog: R1/R2 = obtained the key / the map to Y'ha-nthlei (both successes), while R3 and no_resolution_defeated are authoritative losses (result:lose, all killed). into_the_maelstrom (finale): R1 = win (the plot-thwarted/escaped branch; matches curation outcomes where R1-R7 are wins), R8 and no_resolution are authoritative losses. the_vanishing_of_elina_harper is OMITTED: its R1-R7 only record which lead/suspect you locked in (pure investigation branch); the actual success/failure is carried by the separate mission_succeeded/failed campaign note, not these resolutions — so it stays a passport with no verdicts. the_pit_of_despair (owner-reviewed 2026-12-08): R1 = you got out of the flooding pit (win), no_resolution_defeated = washed up on the shore (loss).",
     "in_too_deep": {
       "R1": "win",
       "no_resolution_defeated": "loss"
@@ -38,9 +38,17 @@
       "R1": "win",
       "R8": "loss",
       "no_resolution": "loss"
+    },
+    "the_pit_of_despair": {
+      "R1": "win",
+      "no_resolution_defeated": "loss"
     }
   },
   "code": "tic",
+  "sections": {
+    "possible_suspects": { "type": "checklist" },
+    "possible_hideouts": { "type": "checklist" }
+  },
   "_scenarioResolutions_note": "TEMPORARY PATCH — remove once arkham-cards-data sets the missing upstream `hidden` flags (cross-campaign hidden-flag audit). a_light_in_the_fog: drop R4 (read only from inside the no_resolution_defeated outcome; not a standalone first-choice ending).",
   "scenarioResolutions": {
     "a_light_in_the_fog": [

@@ -26,6 +26,28 @@
         "R2",
         "R3"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.failed_to_stop_julia_stern"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.spared_julia_stern"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.killed_julia_stern"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.failed_to_stop_julia_stern"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win",
@@ -44,6 +66,31 @@
         "R3",
         "R4"
       ],
+      "resolutionNotes": {
+        "R1": {
+          "always": [
+            "campaign_notes.did_not_complete_their_search",
+            "campaign_notes.left_zburamoarte_alive"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.completed_their_search",
+            "campaign_notes.left_zburamoarte_alive"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.completed_their_search",
+            "campaign_notes.defeated_zburamoarte"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.left_to_the_cults_mercy"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "neutral",
@@ -65,6 +112,35 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.failed_to_stop_the_children_of_blood"
+          ],
+          "possible": [
+            "hidden.codex_b_started",
+            "hidden.priscilla_done"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.stopped_the_children_of_blood"
+          ],
+          "possible": [
+            "hidden.codex_b_started",
+            "hidden.priscilla_done"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.failed_to_stop_the_children_of_blood"
+          ],
+          "possible": [
+            "hidden.codex_b_started",
+            "hidden.priscilla_done"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win",

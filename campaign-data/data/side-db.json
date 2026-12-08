@@ -52,6 +52,24 @@
         "no_resolution",
         "R1"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "hidden.tmg_calculate_score",
+            "hidden.tmg_fabeled_jewel",
+            "hidden.tmg_score_tally_spellbound",
+            "hidden.tmg_side_story_mode"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "hidden.tmg_calculate_score",
+            "hidden.tmg_fabeled_jewel",
+            "hidden.tmg_score_tally_spellbound",
+            "hidden.tmg_side_story_mode"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -162,6 +180,28 @@
         "R2",
         "R3"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.rougarou_continues_to_haunt_the_bayou"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.rougarou_continues_to_haunt_the_bayou"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.rougarou_destroyed_and_curse_is_lifted"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.rougarou_escaped_and_embrace_curse"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -219,6 +259,23 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.coh_many_were_sacrificed_to_cnidathqua"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.coh_sun_banished_cnidathqua"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.coh_cnidathqua_retreated"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -303,6 +360,35 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.tes_brotherhood_schemes_continue"
+          ],
+          "possible": [
+            "campaign_notes.tes_escaped_brotherhood",
+            "campaign_notes.tes_taken_by_the_abyss"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.tes_curse_of_slumber_lifted"
+          ],
+          "possible": [
+            "campaign_notes.tes_escaped_brotherhood",
+            "campaign_notes.tes_taken_by_the_abyss"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.tes_aware_of_xzharahs_plan"
+          ],
+          "possible": [
+            "campaign_notes.tes_escaped_brotherhood",
+            "campaign_notes.tes_taken_by_the_abyss"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -353,6 +439,40 @@
         "R2",
         "R3"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.tnu_day_of_reckoning_is_coming"
+          ],
+          "possible": [
+            "campaign_notes.tnu_taken_by_the_abyss"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.tnu_day_of_reckoning_is_coming"
+          ],
+          "possible": [
+            "campaign_notes.tnu_taken_by_the_abyss"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.tnu_the_abyss_was_saved"
+          ],
+          "possible": [
+            "campaign_notes.tnu_taken_by_the_abyss"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.tnu_joined_xzharah"
+          ],
+          "possible": [
+            "campaign_notes.tnu_taken_by_the_abyss"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -410,6 +530,76 @@
         "R2",
         "R3"
       ],
+      "resolutionNotes": {
+        "no_resolution_defeated": {
+          "always": [
+            "campaign_notes.meh_excelsior_claims_another_victim"
+          ],
+          "possible": [
+            "campaign_notes.meh_murders_continue_unsolved",
+            "hidden.meh_did_cover_up",
+            "hidden.meh_did_not_cover_up",
+            "hidden.meh_have_clues",
+            "hidden.meh_no_innocents_killed",
+            "hidden.meh_police_are_on_your_side",
+            "hidden.meh_police_dont_believe_you",
+            "hidden.meh_the_truth"
+          ]
+        },
+        "no_resolution": {
+          "always": [
+            "campaign_notes.meh_fled_scene_of_the_crime"
+          ],
+          "possible": [
+            "campaign_notes.meh_murders_continue_unsolved",
+            "hidden.meh_did_cover_up",
+            "hidden.meh_did_not_cover_up",
+            "hidden.meh_have_clues",
+            "hidden.meh_no_innocents_killed",
+            "hidden.meh_police_are_on_your_side",
+            "hidden.meh_police_dont_believe_you",
+            "hidden.meh_the_truth"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.meh_excelsior_is_quiet_for_now"
+          ],
+          "possible": [
+            "hidden.meh_did_cover_up",
+            "hidden.meh_did_not_cover_up",
+            "hidden.meh_have_clues",
+            "hidden.meh_no_innocents_killed",
+            "hidden.meh_police_are_on_your_side",
+            "hidden.meh_police_dont_believe_you",
+            "hidden.meh_the_truth"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "campaign_notes.meh_murders_continue_unsolved",
+            "hidden.meh_did_cover_up",
+            "hidden.meh_did_not_cover_up",
+            "hidden.meh_have_clues",
+            "hidden.meh_no_innocents_killed",
+            "hidden.meh_police_are_on_your_side",
+            "hidden.meh_police_dont_believe_you",
+            "hidden.meh_the_truth"
+          ]
+        },
+        "R3": {
+          "possible": [
+            "campaign_notes.meh_murders_continue_unsolved",
+            "hidden.meh_did_cover_up",
+            "hidden.meh_did_not_cover_up",
+            "hidden.meh_have_clues",
+            "hidden.meh_no_innocents_killed",
+            "hidden.meh_police_are_on_your_side",
+            "hidden.meh_police_dont_believe_you",
+            "hidden.meh_the_truth"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -1559,6 +1749,53 @@
         "R3",
         "R4"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "hidden.act_2_setup",
+            "hidden.act_3_setup",
+            "hidden.group_a",
+            "hidden.group_b",
+            "hidden.group_c"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "hidden.act_2_setup",
+            "hidden.act_3_setup",
+            "hidden.group_a",
+            "hidden.group_b",
+            "hidden.group_c"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "hidden.act_2_setup",
+            "hidden.act_3_setup",
+            "hidden.group_a",
+            "hidden.group_b",
+            "hidden.group_c"
+          ]
+        },
+        "R3": {
+          "possible": [
+            "hidden.act_2_setup",
+            "hidden.act_3_setup",
+            "hidden.group_a",
+            "hidden.group_b",
+            "hidden.group_c"
+          ]
+        },
+        "R4": {
+          "possible": [
+            "hidden.act_2_setup",
+            "hidden.act_3_setup",
+            "hidden.group_a",
+            "hidden.group_b",
+            "hidden.group_c"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -1983,6 +2220,64 @@
         "R3"
       ],
       "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.constellation_was_lost_to_the_depths",
+            "campaign_notes.ritual_at_sea_was_completed"
+          ],
+          "possible": [
+            "hidden.coc_bridge",
+            "hidden.coc_engine_room",
+            "hidden.coc_galley",
+            "hidden.coc_library",
+            "hidden.coc_passenger_cabins",
+            "hidden.coc_swap_chaos_bag"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.constellation_was_saved",
+            "campaign_notes.ritual_at_sea_was_halted"
+          ],
+          "possible": [
+            "hidden.coc_bridge",
+            "hidden.coc_engine_room",
+            "hidden.coc_galley",
+            "hidden.coc_library",
+            "hidden.coc_passenger_cabins",
+            "hidden.coc_swap_chaos_bag"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.constellation_was_saved",
+            "campaign_notes.ritual_at_sea_was_halted"
+          ],
+          "possible": [
+            "hidden.coc_bridge",
+            "hidden.coc_engine_room",
+            "hidden.coc_galley",
+            "hidden.coc_library",
+            "hidden.coc_passenger_cabins",
+            "hidden.coc_swap_chaos_bag"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.constellation_was_lost_to_the_depths",
+            "campaign_notes.ritual_at_sea_was_halted"
+          ],
+          "possible": [
+            "hidden.coc_bridge",
+            "hidden.coc_engine_room",
+            "hidden.coc_galley",
+            "hidden.coc_library",
+            "hidden.coc_passenger_cabins",
+            "hidden.coc_swap_chaos_bag"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -2028,6 +2323,18 @@
         "R1"
       ],
       "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.zez_all_is_quiet"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.zez_all_is_quiet"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "easy",
@@ -2107,6 +2414,23 @@
         "R2"
       ],
       "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.zcos_abandoned_the_people_of_eastwick"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.zcos_fended_off_an_alien_entity"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.zcos_slaughtered_the_people_of_eastwick"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -2160,6 +2484,13 @@
         "R5"
       ],
       "fanMade": true,
+      "resolutionNotes": {
+        "R4": {
+          "possible": [
+            "hidden.zjc_killed_jenny"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "easy",
@@ -2207,6 +2538,23 @@
         "R2"
       ],
       "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.zhu_house_of_usher_has_fallen"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.zhu_house_of_usher_has_fallen"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.zhu_avenged_the_house_of_usher"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -2261,6 +2609,101 @@
         "R4"
       ],
       "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.atw_bernards_fate",
+            "campaign_notes.atw_custodian_of_knowledge",
+            "campaign_notes.atw_discovered_the_fate_of_the_students",
+            "campaign_notes.atw_found_the_gold",
+            "campaign_notes.atw_have_enough_evidence",
+            "campaign_notes.atw_norman_alive",
+            "campaign_notes.atw_norman_dead",
+            "campaign_notes.atw_normans_fate",
+            "campaign_notes.atw_sarcee_are_hunting",
+            "campaign_notes.atw_saved_charlie",
+            "campaign_notes.atw_saved_the_gold_prospector",
+            "campaign_notes.atw_sylvias_fate",
+            "campaign_notes.atw_wendigo_still_roams",
+            "hidden.atw_added_tablet"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.atw_defeated_the_wendigo"
+          ],
+          "possible": [
+            "campaign_notes.atw_bernards_fate",
+            "campaign_notes.atw_custodian_of_knowledge",
+            "campaign_notes.atw_discovered_the_fate_of_the_students",
+            "campaign_notes.atw_found_the_gold",
+            "campaign_notes.atw_have_enough_evidence",
+            "campaign_notes.atw_norman_alive",
+            "campaign_notes.atw_norman_dead",
+            "campaign_notes.atw_normans_fate",
+            "campaign_notes.atw_sarcee_are_hunting",
+            "campaign_notes.atw_saved_charlie",
+            "campaign_notes.atw_saved_the_gold_prospector",
+            "campaign_notes.atw_sylvias_fate",
+            "campaign_notes.atw_wendigo_still_roams",
+            "hidden.atw_added_tablet"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "campaign_notes.atw_bernards_fate",
+            "campaign_notes.atw_custodian_of_knowledge",
+            "campaign_notes.atw_discovered_the_fate_of_the_students",
+            "campaign_notes.atw_found_the_gold",
+            "campaign_notes.atw_have_enough_evidence",
+            "campaign_notes.atw_norman_alive",
+            "campaign_notes.atw_norman_dead",
+            "campaign_notes.atw_normans_fate",
+            "campaign_notes.atw_sarcee_are_hunting",
+            "campaign_notes.atw_saved_charlie",
+            "campaign_notes.atw_saved_the_gold_prospector",
+            "campaign_notes.atw_sylvias_fate",
+            "campaign_notes.atw_wendigo_still_roams",
+            "hidden.atw_added_tablet"
+          ]
+        },
+        "R3": {
+          "possible": [
+            "campaign_notes.atw_bernards_fate",
+            "campaign_notes.atw_custodian_of_knowledge",
+            "campaign_notes.atw_discovered_the_fate_of_the_students",
+            "campaign_notes.atw_found_the_gold",
+            "campaign_notes.atw_have_enough_evidence",
+            "campaign_notes.atw_norman_alive",
+            "campaign_notes.atw_norman_dead",
+            "campaign_notes.atw_normans_fate",
+            "campaign_notes.atw_sarcee_are_hunting",
+            "campaign_notes.atw_saved_charlie",
+            "campaign_notes.atw_saved_the_gold_prospector",
+            "campaign_notes.atw_sylvias_fate",
+            "campaign_notes.atw_wendigo_still_roams",
+            "hidden.atw_added_tablet"
+          ]
+        },
+        "R4": {
+          "possible": [
+            "campaign_notes.atw_bernards_fate",
+            "campaign_notes.atw_custodian_of_knowledge",
+            "campaign_notes.atw_discovered_the_fate_of_the_students",
+            "campaign_notes.atw_found_the_gold",
+            "campaign_notes.atw_have_enough_evidence",
+            "campaign_notes.atw_norman_alive",
+            "campaign_notes.atw_norman_dead",
+            "campaign_notes.atw_normans_fate",
+            "campaign_notes.atw_sarcee_are_hunting",
+            "campaign_notes.atw_saved_charlie",
+            "campaign_notes.atw_saved_the_gold_prospector",
+            "campaign_notes.atw_sylvias_fate",
+            "campaign_notes.atw_wendigo_still_roams",
+            "hidden.atw_added_tablet"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "easy",
@@ -2339,6 +2782,26 @@
         "R2",
         "R3"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "hidden.fof_play_part_1",
+            "hidden.fof_skip_part_1"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "hidden.fof_play_part_1",
+            "hidden.fof_skip_part_1"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "hidden.fof_play_part_1",
+            "hidden.fof_skip_part_1"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "loss",
@@ -2383,6 +2846,23 @@
         "R2"
       ],
       "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.zbs_the_monolith_broods_in_silence"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.zbs_have_seen_and_understood"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.zbs_the_monolith_broods_in_silence"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -2434,6 +2914,34 @@
         "R4"
       ],
       "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.testsuo_made_a_noble_sacrifice",
+            "campaign_notes.tetsuos_investigation_has_failed"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.tetsuos_investigation_has_failed"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.testsuo_made_a_noble_sacrifice"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.purged_the_police_station"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.saved_the_mutated_officer"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -2483,6 +2991,34 @@
         "R4"
       ],
       "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.dr_maleson_was_lost_between_dimensions",
+            "campaign_notes.dr_malesons_experiment_was_a_failure"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.dr_malesons_experiment_was_a_failure"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.dr_maleson_was_lost_between_dimensions"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.gathered_samples_from_another_earth"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.observed_the_aftereffects_of_the_shift"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -2532,6 +3068,34 @@
         "R4"
       ],
       "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.dario_was_turned_into_solid_gold",
+            "campaign_notes.darios_investment_didnt_pay_off"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.darios_investment_didnt_pay_off"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.dario_was_turned_into_solid_gold"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.banished_the_gilded_spirit"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.repaired_the_golden_artifact"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -2581,6 +3145,34 @@
         "R4"
       ],
       "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.olive_has_sworn_off_blood_magic",
+            "campaign_notes.olive_paid_the_price_for_her_curiosity"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.olive_has_sworn_off_blood_magic"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.olive_paid_the_price_for_her_curiosity"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.halted_the_blood_ceremony"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.used_the_sorcrerers_magic_against_them"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -2630,6 +3222,34 @@
         "R4"
       ],
       "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.madame_labranche_has_lost_her_fortune",
+            "campaign_notes.madame_labranche_has_settled_accounts"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.madame_labranche_has_lost_her_fortune"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.madame_labranche_has_settled_accounts"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.banished_shax"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.renewed_the_labranches_pact"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -2679,6 +3299,54 @@
         "R4"
       ],
       "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.zlf_ignis_destroy_humanity",
+            "campaign_notes.zlf_italy_has_ceased_to_exist",
+            "hidden.zlf_at_vatican_location",
+            "hidden.zlf_explosion"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.zlf_ignis_destroy_humanity",
+            "campaign_notes.zlf_italy_has_ceased_to_exist"
+          ],
+          "possible": [
+            "hidden.zlf_at_vatican_location",
+            "hidden.zlf_explosion"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.zlf_ignis_destroy_humanity",
+            "campaign_notes.zlf_italy_has_ceased_to_exist"
+          ],
+          "possible": [
+            "hidden.zlf_at_vatican_location",
+            "hidden.zlf_explosion"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.zlf_ignis_spirit_has_been_crushed"
+          ],
+          "possible": [
+            "hidden.zlf_at_vatican_location",
+            "hidden.zlf_explosion"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.zlf_slain_the_eldrich_god"
+          ],
+          "possible": [
+            "hidden.zlf_at_vatican_location",
+            "hidden.zlf_explosion"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -2728,6 +3396,32 @@
         "R2"
       ],
       "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.drill_broke_down"
+          ],
+          "possible": [
+            "hidden.wtws_epic_multiplayer"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.drill_broke_down"
+          ],
+          "possible": [
+            "hidden.wtws_epic_multiplayer"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.world_screamed"
+          ],
+          "possible": [
+            "hidden.wtws_epic_multiplayer"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -2778,6 +3472,71 @@
         "R3",
         "R4"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "hidden.film_fatale_act_2_cape",
+            "hidden.film_fatale_act_2_staff",
+            "hidden.film_fatale_act_2_telescope",
+            "hidden.film_fatale_cape",
+            "hidden.film_fatale_staff",
+            "hidden.film_fatale_swap_chaos_bag",
+            "hidden.film_fatale_take_two",
+            "hidden.film_fatale_telescope"
+          ]
+        },
+        "R1": {
+          "always": [
+            "hidden.film_fatale_no_andre"
+          ],
+          "possible": [
+            "hidden.film_fatale_act_2_cape",
+            "hidden.film_fatale_act_2_staff",
+            "hidden.film_fatale_act_2_telescope",
+            "hidden.film_fatale_cape",
+            "hidden.film_fatale_staff",
+            "hidden.film_fatale_swap_chaos_bag",
+            "hidden.film_fatale_take_two",
+            "hidden.film_fatale_telescope"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "hidden.film_fatale_act_2_cape",
+            "hidden.film_fatale_act_2_staff",
+            "hidden.film_fatale_act_2_telescope",
+            "hidden.film_fatale_cape",
+            "hidden.film_fatale_staff",
+            "hidden.film_fatale_swap_chaos_bag",
+            "hidden.film_fatale_take_two",
+            "hidden.film_fatale_telescope"
+          ]
+        },
+        "R3": {
+          "possible": [
+            "hidden.film_fatale_act_2_cape",
+            "hidden.film_fatale_act_2_staff",
+            "hidden.film_fatale_act_2_telescope",
+            "hidden.film_fatale_cape",
+            "hidden.film_fatale_staff",
+            "hidden.film_fatale_swap_chaos_bag",
+            "hidden.film_fatale_take_two",
+            "hidden.film_fatale_telescope"
+          ]
+        },
+        "R4": {
+          "possible": [
+            "hidden.film_fatale_act_2_cape",
+            "hidden.film_fatale_act_2_staff",
+            "hidden.film_fatale_act_2_telescope",
+            "hidden.film_fatale_cape",
+            "hidden.film_fatale_staff",
+            "hidden.film_fatale_swap_chaos_bag",
+            "hidden.film_fatale_take_two",
+            "hidden.film_fatale_telescope"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -2860,6 +3619,35 @@
         "R4"
       ],
       "fanMade": true,
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.coterie_turning_gear",
+            "campaign_notes.other_turning_gear",
+            "hidden.gear_emp_mixed_success"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.cell_slowed_gear"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.investigators_slowed_gear"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.other_turning_gear"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.coterie_turning_gear"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "standard",
@@ -2908,6 +3696,118 @@
         "R3",
         "R4"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.failed_to_solve_the_case"
+          ],
+          "possible": [
+            "hidden.traces_to_nowhere_a",
+            "hidden.traces_to_nowhere_albrecht_is_the_culprit",
+            "hidden.traces_to_nowhere_b",
+            "hidden.traces_to_nowhere_c",
+            "hidden.traces_to_nowhere_d",
+            "hidden.traces_to_nowhere_d_first",
+            "hidden.traces_to_nowhere_e",
+            "hidden.traces_to_nowhere_eurgene_is_not_what_he_seems",
+            "hidden.traces_to_nowhere_f",
+            "hidden.traces_to_nowhere_g",
+            "hidden.traces_to_nowhere_g_first",
+            "hidden.traces_to_nowhere_h",
+            "hidden.traces_to_nowhere_i",
+            "hidden.traces_to_nowhere_j",
+            "hidden.traces_to_nowhere_lina_opened_the_door"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.saved_lina_husserl"
+          ],
+          "possible": [
+            "hidden.traces_to_nowhere_a",
+            "hidden.traces_to_nowhere_albrecht_is_the_culprit",
+            "hidden.traces_to_nowhere_b",
+            "hidden.traces_to_nowhere_c",
+            "hidden.traces_to_nowhere_d",
+            "hidden.traces_to_nowhere_d_first",
+            "hidden.traces_to_nowhere_e",
+            "hidden.traces_to_nowhere_eurgene_is_not_what_he_seems",
+            "hidden.traces_to_nowhere_f",
+            "hidden.traces_to_nowhere_g",
+            "hidden.traces_to_nowhere_g_first",
+            "hidden.traces_to_nowhere_h",
+            "hidden.traces_to_nowhere_i",
+            "hidden.traces_to_nowhere_j",
+            "hidden.traces_to_nowhere_lina_opened_the_door"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.stopped_eugene_peel"
+          ],
+          "possible": [
+            "hidden.traces_to_nowhere_a",
+            "hidden.traces_to_nowhere_albrecht_is_the_culprit",
+            "hidden.traces_to_nowhere_b",
+            "hidden.traces_to_nowhere_c",
+            "hidden.traces_to_nowhere_d",
+            "hidden.traces_to_nowhere_d_first",
+            "hidden.traces_to_nowhere_e",
+            "hidden.traces_to_nowhere_eurgene_is_not_what_he_seems",
+            "hidden.traces_to_nowhere_f",
+            "hidden.traces_to_nowhere_g",
+            "hidden.traces_to_nowhere_g_first",
+            "hidden.traces_to_nowhere_h",
+            "hidden.traces_to_nowhere_i",
+            "hidden.traces_to_nowhere_j",
+            "hidden.traces_to_nowhere_lina_opened_the_door"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.stopped_albrecht_husserl"
+          ],
+          "possible": [
+            "hidden.traces_to_nowhere_a",
+            "hidden.traces_to_nowhere_albrecht_is_the_culprit",
+            "hidden.traces_to_nowhere_b",
+            "hidden.traces_to_nowhere_c",
+            "hidden.traces_to_nowhere_d",
+            "hidden.traces_to_nowhere_d_first",
+            "hidden.traces_to_nowhere_e",
+            "hidden.traces_to_nowhere_eurgene_is_not_what_he_seems",
+            "hidden.traces_to_nowhere_f",
+            "hidden.traces_to_nowhere_g",
+            "hidden.traces_to_nowhere_g_first",
+            "hidden.traces_to_nowhere_h",
+            "hidden.traces_to_nowhere_i",
+            "hidden.traces_to_nowhere_j",
+            "hidden.traces_to_nowhere_lina_opened_the_door"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.the_culprit_is_still_at_large"
+          ],
+          "possible": [
+            "hidden.traces_to_nowhere_a",
+            "hidden.traces_to_nowhere_albrecht_is_the_culprit",
+            "hidden.traces_to_nowhere_b",
+            "hidden.traces_to_nowhere_c",
+            "hidden.traces_to_nowhere_d",
+            "hidden.traces_to_nowhere_d_first",
+            "hidden.traces_to_nowhere_e",
+            "hidden.traces_to_nowhere_eurgene_is_not_what_he_seems",
+            "hidden.traces_to_nowhere_f",
+            "hidden.traces_to_nowhere_g",
+            "hidden.traces_to_nowhere_g_first",
+            "hidden.traces_to_nowhere_h",
+            "hidden.traces_to_nowhere_i",
+            "hidden.traces_to_nowhere_j",
+            "hidden.traces_to_nowhere_lina_opened_the_door"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "easy",

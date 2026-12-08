@@ -183,6 +183,116 @@ function firstChoiceResolutions(json) {
   return ids.length ? ids : undefined;
 }
 
+// Writes whose presence in a recorded log proves they happened: a note or a card list. A count, a
+// task or free text adds to or overwrites a value, so its presence proves nothing about one ending.
+const PROOF_EFFECT_TYPES = new Set(['campaign_log', 'campaign_log_cards', 'campaign_log_cards_switch']);
+
+function proofKey(e) {
+  if (!e || typeof e !== 'object' || !PROOF_EFFECT_TYPES.has(e.type) || e.cross_out || e.remove) return null;
+  if (!e.section || e.id == null) return null;
+  if (String(e.id).startsWith('$') || String(e.section).startsWith('$')) return null;
+  return `${e.section}.${e.id}`;
+}
+
+// Every proof key a scenario file writes anywhere, outside condition checks (see collectEffects).
+function proofKeysIn(node, out = new Set(), inCondition = false) {
+  if (Array.isArray(node)) {
+    for (const v of node) proofKeysIn(v, out, inCondition);
+    return out;
+  }
+  if (node && typeof node === 'object') {
+    if (!inCondition) {
+      const k = proofKey(node);
+      if (k) out.add(k);
+    }
+    for (const k of Object.keys(node))
+      proofKeysIn(node[k], out, k === 'effects' ? false : inCondition || k === 'condition');
+  }
+  return out;
+}
+
+// Who writes a scenario file's notes: a return-to file is its original's lineage (it ships only new
+// steps of the same scenario), and the campaign-level files are one writer of their own.
+const writerOf = (json, base) =>
+  base === 'campaign' || base === 'core' ? '$campaign' : json?.original_id ?? json?.id ?? base;
+
+// Per first-choice resolution, the campaign log notes it writes, for telling from a recorded log
+// which resolution a play reached. `always`: on every path of the resolution. `possible`: only
+// behind an in-resolution choice, a branch on campaign state or an input that may record nothing,
+// or anywhere in the scenario before its resolutions (written whatever the ending). Only notes no
+// other scenario of the campaign writes (`writers`: key -> set of writer lineages), since another
+// scenario's copy would prove nothing about this one. Returns undefined when no resolution has any.
+function resolutionNotesFor(json, base, writers) {
+  const ids = firstChoiceResolutions(json);
+  if (!ids || ids.length < 2) return undefined;
+  const lineage = writerOf(json, base);
+  const own = (k) => {
+    const w = writers.get(k);
+    return !!w && w.size === 1 && w.has(lineage);
+  };
+  const steps = new Map();
+  for (const s of json.steps || []) if (s && s.id) steps.set(s.id, s);
+  const resById = new Map();
+  for (const r of json.resolutions) if (r && r.id) resById.set(r.id, r);
+
+  const reach = (startIds) => {
+    const sure = new Set();
+    const maybe = new Set();
+    const seen = new Set();
+    const add = (e, cond) => {
+      const k = proofKey(e);
+      if (k) (cond ? maybe : sure).add(k);
+    };
+    const stack = (startIds || []).map((id) => [id, false]);
+    while (stack.length) {
+      const [id, cond] = stack.pop();
+      if (id == null || seen.has(`${id}|${cond}`)) continue;
+      seen.add(`${id}|${cond}`);
+      const step = steps.get(id);
+      if (!step) continue;
+      // A branch on campaign state runs one of its options, so everything under it is conditional;
+      // so are a gated step's own effects.
+      const gated = cond || (!!step.condition && typeof step.condition === 'object');
+      for (const e of step.effects || []) add(e, gated);
+      if (step.input) {
+        // An input's card list takes what the player picked, which may be nothing.
+        for (const e of step.input.effects || []) add(e, gated || e.type !== 'campaign_log');
+        for (const c of step.input.choices || []) {
+          for (const e of c.effects || []) add(e, true);
+          for (const sid of c.steps || []) stack.push([sid, true]);
+        }
+      }
+      if (step.condition && typeof step.condition === 'object') {
+        const options = [
+          ...(Array.isArray(step.condition.options) ? step.condition.options : []),
+          ...(step.condition.defaultOption ? [step.condition.defaultOption] : []),
+        ];
+        for (const o of options) {
+          for (const e of o.effects || []) add(e, true);
+          for (const sid of o.steps || []) stack.push([sid, true]);
+        }
+      }
+      if (step.type === 'resolution' && step.resolution && resById.has(step.resolution))
+        for (const sid of resById.get(step.resolution).steps || []) stack.push([sid, cond]);
+    }
+    for (const k of sure) maybe.delete(k);
+    return { sure, maybe };
+  };
+
+  const byRes = new Map(ids.map((id) => [id, reach(resById.get(id)?.steps)]));
+  const reached = new Set([...byRes.values()].flatMap((r) => [...r.sure, ...r.maybe]));
+  const before = [...proofKeysIn(json)].filter((k) => !reached.has(k));
+  const out = {};
+  for (const id of ids) {
+    const { sure, maybe } = byRes.get(id);
+    const always = [...sure].filter(own).sort();
+    const possible = [...new Set([...maybe, ...before])].filter((k) => own(k) && !sure.has(k)).sort();
+    if (always.length || possible.length)
+      out[id] = { ...(always.length ? { always } : {}), ...(possible.length ? { possible } : {}) };
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
 // Per first-choice resolution, the death/madness trauma it inflicts (killed /
 // driven insane) plus the win/lose `result` it sets — read from the same
 // resolution→step→choice→sub-resolution graph the win/lose tagging walks
@@ -601,6 +711,26 @@ function extract(code) {
   const scenarioStandaloneSetupByFile = new Map();
   const scenarioStandaloneUnwinnableByFile = new Set();
   const specialRaw = [];
+  // Which scenario lineages write each proof note, across every file of the campaign (and its base
+  // for a return-to), so a resolution's notes keep only those no other scenario writes.
+  const proofWriters = new Map();
+  for (const d of dirs) {
+    for (const file of listJsonFiles(d)) {
+      let json;
+      try {
+        json = readJson(file);
+      } catch {
+        continue;
+      }
+      const writer = writerOf(json, scenarioName(file));
+      for (const k of proofKeysIn(json)) {
+        const set = proofWriters.get(k) ?? new Set();
+        set.add(writer);
+        proofWriters.set(k, set);
+      }
+    }
+  }
+  const scenarioResolutionNotesByFile = new Map();
   for (const d of dirs) {
     for (const file of inFlowOrder(listJsonFiles(d))) {
       let json;
@@ -640,6 +770,11 @@ function extract(code) {
         if (resEffects) {
           scenarioResolutionEffectsByFile.set(base, resEffects);
           if (sid !== base) scenarioResolutionEffectsByFile.set(sid, resEffects);
+        }
+        const resNotes = resolutionNotesFor(json, base, proofWriters);
+        if (resNotes) {
+          scenarioResolutionNotesByFile.set(base, resNotes);
+          if (sid !== base) scenarioResolutionNotesByFile.set(sid, resNotes);
         }
         // Real scenario title (for the UI to label a scenario by its name rather
         // than a de-slugged id — e.g. the standalone picker).
@@ -851,6 +986,8 @@ function extract(code) {
     if (scenarioFanMade.has(s)) meta.fanMade = true;
     const resEffects = scenarioResolutionEffectsByFile.get(s);
     if (resEffects) meta.resolutionEffects = resEffects;
+    const resNotes = scenarioResolutionNotesByFile.get(s);
+    if (resNotes) meta.resolutionNotes = resNotes;
     const standaloneSetup = scenarioStandaloneSetupByFile.get(s);
     if (standaloneSetup) meta.standaloneSetup = standaloneSetup;
     if (scenarioStandaloneUnwinnableByFile.has(s)) meta.standaloneUnwinnable = true;
@@ -935,6 +1072,13 @@ function extract(code) {
   // section + its items, not by these synthetic/textless rows.
   const isRow = (e) =>
     !isDynamic(e) && !isCardItem(e) && e.id != null && !!e.text && !e.section.startsWith('$');
+
+  // A `#name#` naming a fixed card (TCU's missing persons) has nothing to pick, so its text says
+  // the name. A `#name#` the player picks stays for the app to fill.
+  const textWithFixedNames = (e) =>
+    e.kind === 'cards' && e.codes?.length
+      ? e.text.replace(/#name#/gi, e.codes.map((c) => cardName(c) ?? c).join(' and '))
+      : e.text;
 
   // Translate an entry's raw kind into the UI input parameter.
   function paramFor(e) {
@@ -1026,7 +1170,7 @@ function extract(code) {
         .map((e) => [
           `${e.section}.${e.id}`,
           {
-            text: e.text,
+            text: textWithFixedNames(e),
             // surface alternate phrasings so the agent can see cross-out wording etc.
             _altTexts: e._texts.size > 1 ? [...e._texts].filter((t) => t !== e.text) : undefined,
           },

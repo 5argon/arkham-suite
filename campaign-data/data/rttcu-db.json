@@ -35,6 +35,38 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.accepted_fate",
+            "campaign_notes.rejected_fate",
+            "campaign_notes.witches_spell_cast",
+            "mementos.mesmerizing_flute"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.witches_spell_broken",
+            "mementos.mesmerizing_flute",
+            "mementos.ritual_components"
+          ],
+          "possible": [
+            "campaign_notes.accepted_fate",
+            "campaign_notes.rejected_fate"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.witches_spell_broken",
+            "mementos.mesmerizing_flute",
+            "mementos.scrap_of_torn_shadow"
+          ],
+          "possible": [
+            "campaign_notes.accepted_fate",
+            "campaign_notes.rejected_fate"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win",
@@ -69,6 +101,44 @@
           ]
         }
       },
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "05046.on_gavriellas_trail",
+            "05047.on_jeromes_trail",
+            "05048.on_valentinos_trail",
+            "05049.on_pennys_trail",
+            "campaign_notes.investigators_escaped_the_spectral_realm",
+            "campaign_notes.learned_nothing_of_the_lodges_schemes",
+            "campaign_notes.never_seen_again",
+            "hidden.a_record_of_those_lost"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.investigators_escaped_the_spectral_realm"
+          ],
+          "possible": [
+            "05046.on_gavriellas_trail",
+            "05047.on_jeromes_trail",
+            "05048.on_valentinos_trail",
+            "05049.on_pennys_trail",
+            "hidden.a_record_of_those_lost"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.never_seen_again"
+          ],
+          "possible": [
+            "05046.on_gavriellas_trail",
+            "05047.on_jeromes_trail",
+            "05048.on_valentinos_trail",
+            "05049.on_pennys_trail",
+            "hidden.a_record_of_those_lost"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win",
@@ -88,6 +158,35 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.hid_knowledge_of_coven",
+            "campaign_notes.told_lodge_about_coven",
+            "mementos.gilmans_journal",
+            "mementos.keziahs_formulae"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.hid_knowledge_of_coven",
+            "campaign_notes.told_lodge_about_coven",
+            "mementos.gilmans_journal",
+            "mementos.keziahs_formulae"
+          ]
+        },
+        "R2": {
+          "always": [
+            "mementos.gilmans_journal",
+            "mementos.keziahs_formulae",
+            "mementos.worn_crucific"
+          ],
+          "possible": [
+            "campaign_notes.hid_knowledge_of_coven",
+            "campaign_notes.told_lodge_about_coven"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win",
@@ -104,6 +203,36 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution_defeated": {
+          "always": [
+            "campaign_notes.survived_the_watchers_embrace"
+          ],
+          "possible": [
+            "mementos.wisp_of_spectral_mist"
+          ]
+        },
+        "no_resolution_resigned": {
+          "possible": [
+            "mementos.corn_husk_doll",
+            "mementos.wisp_of_spectral_mist"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "mementos.corn_husk_doll",
+            "mementos.wisp_of_spectral_mist"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.survived_the_watchers_embrace"
+          ],
+          "possible": [
+            "mementos.wisp_of_spectral_mist"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution_defeated": "loss",
         "no_resolution_resigned": "neutral",
@@ -120,7 +249,35 @@
         "R1",
         "R2",
         "R3"
-      ]
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.guardian_of_the_trap_emerged"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.discovered_how_to_open_the_puzzle_box"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.discovered_how_to_open_the_puzzle_box"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.guardian_of_the_trap_defeated"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "R3": "win",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "the_inner_circle",
@@ -136,6 +293,87 @@
         "R4",
         "R5"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "05046.alive",
+            "05046.dead",
+            "05047.alive",
+            "05047.dead",
+            "05048.alive",
+            "05048.dead",
+            "05049.alive",
+            "05049.dead",
+            "campaign_notes.anette_mason_is_possessed_by_evil",
+            "campaign_notes.carl_sanford_possesses_the_secrets_of_the_universe",
+            "campaign_notes.sided_with_the_coven",
+            "campaign_notes.sided_with_the_lodge",
+            "hidden.act_3_v2",
+            "hidden.left_column",
+            "hidden.right_column",
+            "hidden.uad_add_chaos_token",
+            "hidden.uad_no_investigators_alive"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "05046.alive",
+            "05046.dead",
+            "05047.alive",
+            "05047.dead",
+            "05048.alive",
+            "05048.dead",
+            "05049.alive",
+            "05049.dead",
+            "campaign_notes.carl_sanford_possesses_the_secrets_of_the_universe",
+            "campaign_notes.sided_with_the_coven",
+            "campaign_notes.sided_with_the_lodge",
+            "campaign_notes.true_work_of_silver_twilight_lodge_has_begun",
+            "hidden.act_3_v2",
+            "hidden.uad_add_chaos_token"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.anette_mason_is_possessed_by_evil"
+          ],
+          "possible": [
+            "05046.alive",
+            "05046.dead",
+            "05047.alive",
+            "05047.dead",
+            "05048.alive",
+            "05048.dead",
+            "05049.alive",
+            "05049.dead",
+            "campaign_notes.sided_with_the_coven",
+            "campaign_notes.sided_with_the_lodge",
+            "hidden.act_3_v2",
+            "hidden.uad_add_chaos_token"
+          ]
+        },
+        "R5": {
+          "possible": [
+            "05046.alive",
+            "05046.dead",
+            "05047.alive",
+            "05047.dead",
+            "05048.alive",
+            "05048.dead",
+            "05049.alive",
+            "05049.dead",
+            "campaign_notes.anette_mason_is_possessed_by_evil",
+            "campaign_notes.carl_sanford_possesses_the_secrets_of_the_universe",
+            "campaign_notes.sided_with_the_coven",
+            "campaign_notes.sided_with_the_lodge",
+            "hidden.act_3_v2",
+            "hidden.left_column",
+            "hidden.right_column",
+            "hidden.uad_add_chaos_token",
+            "hidden.uad_no_investigators_alive"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win",
@@ -154,6 +392,39 @@
         "R3",
         "R4"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.doom_draws_ever_closer"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.anette_taught_you_the_spells_of_old",
+            "campaign_notes.arrested_anette",
+            "campaign_notes.asked_anette_for_assistance",
+            "campaign_notes.continued_alone"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "campaign_notes.arrested_sanford",
+            "campaign_notes.asked_sanford_for_assistance",
+            "campaign_notes.assumed_control_of_the_silver_twilight_lodge",
+            "campaign_notes.continued_alone"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.doom_draws_ever_closer"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.doom_draws_ever_closer"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win",
@@ -216,6 +487,36 @@
           "result": "mixed"
         }
       },
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.azathoth_devoured_the_universe"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.azathoth_devoured_the_universe"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.azathoth_slumbers",
+            "campaign_notes.lead_investigator_joins_pipers"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.azathoth_slumbers"
+          ]
+        },
+        "R4": {
+          "possible": [
+            "campaign_notes.azathoth_devoured_the_universe",
+            "campaign_notes.azathoth_slumbers",
+            "campaign_notes.signed_the_black_book"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "loss",
@@ -240,6 +541,91 @@
         "R4",
         "R5"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "hidden.campaign_reading",
+            "hidden.campaign_reading_chariot_reversed",
+            "hidden.campaign_reading_hanged_man_reversed",
+            "hidden.campaign_reading_hermit_reversed",
+            "hidden.campaign_reading_hierophant_reversed",
+            "hidden.campaign_reading_justice_reversed",
+            "hidden.campaign_reading_lovers_reversed",
+            "hidden.campaign_reading_temperance_reversed",
+            "hidden.campaign_reading_wheel_of_fortune_reversed"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "hidden.campaign_reading",
+            "hidden.campaign_reading_chariot_reversed",
+            "hidden.campaign_reading_hanged_man_reversed",
+            "hidden.campaign_reading_hermit_reversed",
+            "hidden.campaign_reading_hierophant_reversed",
+            "hidden.campaign_reading_justice_reversed",
+            "hidden.campaign_reading_lovers_reversed",
+            "hidden.campaign_reading_temperance_reversed",
+            "hidden.campaign_reading_wheel_of_fortune_reversed"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "hidden.campaign_reading",
+            "hidden.campaign_reading_chariot_reversed",
+            "hidden.campaign_reading_hanged_man_reversed",
+            "hidden.campaign_reading_hermit_reversed",
+            "hidden.campaign_reading_hierophant_reversed",
+            "hidden.campaign_reading_justice_reversed",
+            "hidden.campaign_reading_lovers_reversed",
+            "hidden.campaign_reading_temperance_reversed",
+            "hidden.campaign_reading_wheel_of_fortune_reversed"
+          ]
+        },
+        "R3": {
+          "possible": [
+            "hidden.campaign_reading",
+            "hidden.campaign_reading_chariot_reversed",
+            "hidden.campaign_reading_hanged_man_reversed",
+            "hidden.campaign_reading_hermit_reversed",
+            "hidden.campaign_reading_hierophant_reversed",
+            "hidden.campaign_reading_justice_reversed",
+            "hidden.campaign_reading_lovers_reversed",
+            "hidden.campaign_reading_temperance_reversed",
+            "hidden.campaign_reading_wheel_of_fortune_reversed"
+          ]
+        },
+        "R4": {
+          "possible": [
+            "hidden.campaign_reading",
+            "hidden.campaign_reading_chariot_reversed",
+            "hidden.campaign_reading_hanged_man_reversed",
+            "hidden.campaign_reading_hermit_reversed",
+            "hidden.campaign_reading_hierophant_reversed",
+            "hidden.campaign_reading_justice_reversed",
+            "hidden.campaign_reading_lovers_reversed",
+            "hidden.campaign_reading_temperance_reversed",
+            "hidden.campaign_reading_wheel_of_fortune_reversed"
+          ]
+        },
+        "R5": {
+          "always": [
+            "campaign_notes.erynn_wants_to_meet",
+            "mementos.mesmerizing_flute",
+            "mementos.strange_incantation"
+          ],
+          "possible": [
+            "hidden.campaign_reading",
+            "hidden.campaign_reading_chariot_reversed",
+            "hidden.campaign_reading_hanged_man_reversed",
+            "hidden.campaign_reading_hermit_reversed",
+            "hidden.campaign_reading_hierophant_reversed",
+            "hidden.campaign_reading_justice_reversed",
+            "hidden.campaign_reading_lovers_reversed",
+            "hidden.campaign_reading_temperance_reversed",
+            "hidden.campaign_reading_wheel_of_fortune_reversed"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win",
@@ -277,6 +663,44 @@
           ]
         }
       },
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "05046.on_gavriellas_trail",
+            "05047.on_jeromes_trail",
+            "05048.on_valentinos_trail",
+            "05049.on_pennys_trail",
+            "campaign_notes.investigators_escaped_the_spectral_realm",
+            "campaign_notes.learned_nothing_of_the_lodges_schemes",
+            "campaign_notes.never_seen_again",
+            "hidden.a_record_of_those_lost"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.investigators_escaped_the_spectral_realm"
+          ],
+          "possible": [
+            "05046.on_gavriellas_trail",
+            "05047.on_jeromes_trail",
+            "05048.on_valentinos_trail",
+            "05049.on_pennys_trail",
+            "hidden.a_record_of_those_lost"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.never_seen_again"
+          ],
+          "possible": [
+            "05046.on_gavriellas_trail",
+            "05047.on_jeromes_trail",
+            "05048.on_valentinos_trail",
+            "05049.on_pennys_trail",
+            "hidden.a_record_of_those_lost"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win",
@@ -292,6 +716,35 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.hid_knowledge_of_coven",
+            "campaign_notes.told_lodge_about_coven",
+            "mementos.gilmans_journal",
+            "mementos.keziahs_formulae"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.hid_knowledge_of_coven",
+            "campaign_notes.told_lodge_about_coven",
+            "mementos.gilmans_journal",
+            "mementos.keziahs_formulae"
+          ]
+        },
+        "R2": {
+          "always": [
+            "mementos.gilmans_journal",
+            "mementos.keziahs_formulae",
+            "mementos.worn_crucific"
+          ],
+          "possible": [
+            "campaign_notes.hid_knowledge_of_coven",
+            "campaign_notes.told_lodge_about_coven"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win",
@@ -309,6 +762,14 @@
         "R2",
         "R3"
       ],
+      "resolutionNotes": {
+        "R3": {
+          "always": [
+            "campaign_notes.erynn_joined_investigators",
+            "mementos.bloody_tree_carvings"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution_defeated": "loss",
         "no_resolution_resigned": "neutral",
@@ -326,7 +787,35 @@
         "R1",
         "R2",
         "R3"
-      ]
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.guardian_of_the_trap_emerged"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.discovered_how_to_open_the_puzzle_box"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.discovered_how_to_open_the_puzzle_box"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.guardian_of_the_trap_defeated"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "R3": "win",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "return_to_union_and_disillusion",
@@ -338,6 +827,13 @@
         "R4",
         "R5"
       ],
+      "resolutionNotes": {
+        "R4": {
+          "possible": [
+            "campaign_notes.coven_of_keziah_holds_the_world_in_its_grasp"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win",
@@ -356,6 +852,39 @@
         "R3",
         "R4"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.doom_draws_ever_closer"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.anette_taught_you_the_spells_of_old",
+            "campaign_notes.arrested_anette",
+            "campaign_notes.asked_anette_for_assistance",
+            "campaign_notes.continued_alone"
+          ]
+        },
+        "R2": {
+          "possible": [
+            "campaign_notes.arrested_sanford",
+            "campaign_notes.asked_sanford_for_assistance",
+            "campaign_notes.assumed_control_of_the_silver_twilight_lodge",
+            "campaign_notes.continued_alone"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.doom_draws_ever_closer"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.doom_draws_ever_closer"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win",
@@ -413,6 +942,36 @@
             }
           ],
           "result": "mixed"
+        }
+      },
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.azathoth_devoured_the_universe"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.azathoth_devoured_the_universe"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.azathoth_slumbers",
+            "campaign_notes.lead_investigator_joins_pipers"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.azathoth_slumbers"
+          ]
+        },
+        "R4": {
+          "possible": [
+            "campaign_notes.azathoth_devoured_the_universe",
+            "campaign_notes.azathoth_slumbers",
+            "campaign_notes.signed_the_black_book"
+          ]
         }
       },
       "resolutionOutcomes": {

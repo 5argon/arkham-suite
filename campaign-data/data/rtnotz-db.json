@@ -29,6 +29,26 @@
           ]
         }
       },
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.ghoul_priest_alive",
+            "campaign_notes.house_standing"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.house_standing"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.ghoul_priest_alive",
+            "campaign_notes.house_standing",
+            "campaign_notes.lita_finds_others"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "win",
         "R1": "win",
@@ -45,6 +65,13 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "R2": {
+          "always": [
+            "campaign_notes.past_midnight"
+          ]
+        }
+      },
       "standaloneSetup": {
         "difficulties": [
           "easy",
@@ -132,6 +159,28 @@
             }
           ],
           "result": "lose"
+        }
+      },
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.arkham_succumbed"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.ritual_broken"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.umordhoth_repelled"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.lita_sacrificed"
+          ]
         }
       },
       "resolutionOutcomes": {

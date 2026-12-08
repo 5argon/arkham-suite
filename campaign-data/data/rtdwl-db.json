@@ -32,7 +32,42 @@
         "R2",
         "R3",
         "R4"
-      ]
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.failed_to_save_students"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.failed_to_save_students",
+            "campaign_notes.warren_rice_rescued"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.students_rescued"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.experiment_defeated"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.failed_to_save_students"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "R3": "win",
+        "R4": "loss",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "the_house_always_wins",
@@ -44,7 +79,42 @@
         "R2",
         "R3",
         "R4"
-      ]
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.bone_to_pick"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.bone_to_pick"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.bone_to_pick",
+            "campaign_notes.francis_morgan_rescued"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.naomi_has_back"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.bone_to_pick"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "loss",
+        "R2": "win",
+        "R3": "win",
+        "R4": "loss",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "armitages_fate",
@@ -59,6 +129,32 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.failed_to_recover_necronomicon"
+          ],
+          "possible": [
+            "hidden.tmm_add_chaos_token"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.destroyed_necronomicon"
+          ],
+          "possible": [
+            "hidden.tmm_add_chaos_token"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.took_necronomicon"
+          ],
+          "possible": [
+            "hidden.tmm_add_chaos_token"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -84,6 +180,18 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.investigators_delayed"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.investigators_delayed"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "loss",
@@ -100,6 +208,28 @@
         "R2",
         "R3"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.ritual_completed"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.killed_silas_bishop"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.restored_silas_bishop"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.banished_silas_bishop"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "loss",
@@ -120,6 +250,29 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.calmed_townsfolk",
+            "campaign_notes.warned_townsfolk"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.calmed_townsfolk",
+            "campaign_notes.warned_townsfolk"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.no_brood_escaped"
+          ],
+          "possible": [
+            "campaign_notes.calmed_townsfolk",
+            "campaign_notes.warned_townsfolk"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "loss",
         "R2": "win",
@@ -153,6 +306,23 @@
             }
           ],
           "result": "lose"
+        }
+      },
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.yog_sothoth_escaped"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.entered_the_gate"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.yog_sothoth_escaped"
+          ]
         }
       },
       "resolutionOutcomes": {
@@ -191,6 +361,23 @@
           "result": "win"
         }
       },
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.yog_sothoth_became_one_with_reality"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.closed_tear"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.yog_sothoth_fled"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R3": "loss",
@@ -223,7 +410,42 @@
         "R2",
         "R3",
         "R4"
-      ]
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.failed_to_save_students"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.failed_to_save_students",
+            "campaign_notes.warren_rice_rescued"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.students_rescued"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.experiment_defeated"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.failed_to_save_students"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "win",
+        "R2": "win",
+        "R3": "win",
+        "R4": "loss",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "return_to_the_house_always_wins",
@@ -235,7 +457,42 @@
         "R2",
         "R3",
         "R4"
-      ]
+      ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.bone_to_pick"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.bone_to_pick"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.bone_to_pick",
+            "campaign_notes.francis_morgan_rescued"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.naomi_has_back"
+          ]
+        },
+        "R4": {
+          "always": [
+            "campaign_notes.bone_to_pick"
+          ]
+        }
+      },
+      "resolutionOutcomes": {
+        "R1": "loss",
+        "R2": "win",
+        "R3": "win",
+        "R4": "loss",
+        "no_resolution": "loss"
+      }
     },
     {
       "id": "return_to_the_miskatonic_museum",
@@ -246,6 +503,32 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.failed_to_recover_necronomicon"
+          ],
+          "possible": [
+            "hidden.tmm_add_chaos_token"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.destroyed_necronomicon"
+          ],
+          "possible": [
+            "hidden.tmm_add_chaos_token"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.took_necronomicon"
+          ],
+          "possible": [
+            "hidden.tmm_add_chaos_token"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -261,6 +544,18 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.investigators_delayed"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.investigators_delayed"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "loss",
@@ -277,6 +572,28 @@
         "R2",
         "R3"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.ritual_completed"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.killed_silas_bishop"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.restored_silas_bishop"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.banished_silas_bishop"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "loss",
@@ -293,6 +610,29 @@
         "R1",
         "R2"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.calmed_townsfolk",
+            "campaign_notes.warned_townsfolk"
+          ]
+        },
+        "R1": {
+          "possible": [
+            "campaign_notes.calmed_townsfolk",
+            "campaign_notes.warned_townsfolk"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.no_brood_escaped"
+          ],
+          "possible": [
+            "campaign_notes.calmed_townsfolk",
+            "campaign_notes.warned_townsfolk"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "R1": "loss",
         "R2": "win",
@@ -326,6 +666,23 @@
             }
           ],
           "result": "lose"
+        }
+      },
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.yog_sothoth_escaped"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.entered_the_gate"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.yog_sothoth_escaped"
+          ]
         }
       },
       "resolutionOutcomes": {
@@ -362,6 +719,23 @@
             }
           ],
           "result": "win"
+        }
+      },
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.yog_sothoth_became_one_with_reality"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.closed_tear"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.yog_sothoth_fled"
+          ]
         }
       },
       "resolutionOutcomes": {

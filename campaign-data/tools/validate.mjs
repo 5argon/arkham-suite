@@ -143,6 +143,16 @@ function validate(code) {
     }
   }
 
+  // resolutionNotes: keys must be first-choice resolutions of the same scenario.
+  for (const sm of db.scenarioMeta ?? []) {
+    if (!sm.resolutionNotes) continue;
+    const resSet = new Set(sm.resolutions ?? []);
+    for (const [resId, notes] of Object.entries(sm.resolutionNotes)) {
+      if (!resSet.has(resId)) errs.push(`resolutionNotes ${sm.id}.${resId} not in resolutions[]`);
+      if (!notes.always?.length && !notes.possible?.length)
+        errs.push(`resolutionNotes ${sm.id}.${resId} is empty`);
+    }
+  }
   // resolutionEffects: keys must be first-choice resolutions of the same
   // scenario; each trauma entry must mark killed and/or insane plus a target.
   for (const sm of db.scenarioMeta || []) {

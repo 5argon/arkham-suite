@@ -17,6 +17,22 @@
         "no_resolution",
         "R1"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.miskatonic_university_burned"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.defeated_their_masked_pursuer"
+          ],
+          "possible": [
+            "campaign_notes.miskatonic_university_burned",
+            "campaign_notes.saved_miskatonic_university"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win"
@@ -30,6 +46,58 @@
         "no_resolution",
         "R1"
       ],
+      "resolutionNotes": {
+        "no_resolution": {
+          "possible": [
+            "campaign_notes.abigail_harbinger",
+            "campaign_notes.cornelia_harbinger",
+            "campaign_notes.david_harbinger",
+            "campaign_notes.discovered_the_cults_whereabouts",
+            "campaign_notes.earl_harbinger",
+            "campaign_notes.failed_in_their_search",
+            "campaign_notes.killed_the_servant_of_flame",
+            "campaign_notes.margaret_harbinger",
+            "campaign_notes.naomi_harbinger",
+            "campaign_notes.the_servant_of_flame_escaped",
+            "hidden.enemy_is_harbinger",
+            "hidden.killed_servant_of_flame",
+            "hidden.servant_of_flame_beaneath_act",
+            "hidden.smoke_and_mirrors_1",
+            "hidden.smoke_and_mirrors_2",
+            "hidden.smoke_and_mirrors_3",
+            "hidden.smoke_and_mirrors_4",
+            "hidden.smoke_and_mirrors_5",
+            "hidden.smoke_and_mirrors_6",
+            "hidden.smoke_and_mirrors_phi"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.discovered_the_cults_whereabouts"
+          ],
+          "possible": [
+            "campaign_notes.abigail_harbinger",
+            "campaign_notes.cornelia_harbinger",
+            "campaign_notes.david_harbinger",
+            "campaign_notes.earl_harbinger",
+            "campaign_notes.killed_the_servant_of_flame",
+            "campaign_notes.margaret_harbinger",
+            "campaign_notes.naomi_harbinger",
+            "campaign_notes.scoured_arkham_for_answers",
+            "campaign_notes.stirred_up_trouble",
+            "campaign_notes.the_servant_of_flame_escaped",
+            "hidden.killed_servant_of_flame",
+            "hidden.servant_of_flame_beaneath_act",
+            "hidden.smoke_and_mirrors_1",
+            "hidden.smoke_and_mirrors_2",
+            "hidden.smoke_and_mirrors_3",
+            "hidden.smoke_and_mirrors_4",
+            "hidden.smoke_and_mirrors_5",
+            "hidden.smoke_and_mirrors_6",
+            "hidden.smoke_and_mirrors_phi"
+          ]
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win"
@@ -63,6 +131,40 @@
             }
           ],
           "result": "win"
+        }
+      },
+      "resolutionNotes": {
+        "no_resolution": {
+          "always": [
+            "campaign_notes.elokoss_was_reborn"
+          ],
+          "possible": [
+            "hidden.queen_of_ash_phi"
+          ]
+        },
+        "R1": {
+          "always": [
+            "campaign_notes.defeated_elokoss_and_the_brethren_of_ash"
+          ],
+          "possible": [
+            "hidden.queen_of_ash_phi"
+          ]
+        },
+        "R2": {
+          "always": [
+            "campaign_notes.stopped_elokoss_glorious_rebirth"
+          ],
+          "possible": [
+            "hidden.queen_of_ash_phi"
+          ]
+        },
+        "R3": {
+          "always": [
+            "campaign_notes.flooded_the_ritual"
+          ],
+          "possible": [
+            "hidden.queen_of_ash_phi"
+          ]
         }
       },
       "resolutionOutcomes": {
