@@ -3037,8 +3037,7 @@
       "section": "campaign_notes",
       "kind": "note",
       "scenario": "13_the_final_evening",
-      "crossOut": true,
-      "hidden": true
+      "crossOut": true
     },
     {
       "id": "lied_to_mother_rachel",
@@ -3448,8 +3447,7 @@
       "section": "current_day",
       "kind": "note",
       "scenario": "campaign",
-      "crossOut": true,
-      "hidden": true
+      "crossOut": true
     },
     {
       "id": "always_true",
@@ -3463,39 +3461,34 @@
       "section": "current_day",
       "kind": "note",
       "scenario": "core",
-      "crossOut": true,
-      "hidden": true
+      "crossOut": true
     },
     {
       "id": "day_2_day",
       "section": "current_day",
       "kind": "note",
       "scenario": "core",
-      "crossOut": true,
-      "hidden": true
+      "crossOut": true
     },
     {
       "id": "day_2_night",
       "section": "current_day",
       "kind": "note",
       "scenario": "core",
-      "crossOut": true,
-      "hidden": true
+      "crossOut": true
     },
     {
       "id": "day_3_day",
       "section": "current_day",
       "kind": "note",
       "scenario": "core",
-      "crossOut": true,
-      "hidden": true
+      "crossOut": true
     },
     {
       "id": "day_3_night",
       "section": "current_day",
       "kind": "note",
-      "scenario": "core",
-      "hidden": true
+      "scenario": "core"
     }
   ],
   "achievements": [

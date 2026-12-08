@@ -4341,86 +4341,74 @@
       "id": "atw_discovered_the_fate_of_the_students",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "against_the_wendigo",
-      "hidden": true
+      "scenario": "against_the_wendigo"
     },
     {
       "id": "atw_have_enough_evidence",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "against_the_wendigo",
-      "hidden": true
+      "scenario": "against_the_wendigo"
     },
     {
       "id": "atw_sarcee_are_hunting",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "against_the_wendigo",
-      "hidden": true
+      "scenario": "against_the_wendigo"
     },
     {
       "id": "atw_saved_charlie",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "against_the_wendigo",
-      "hidden": true
+      "scenario": "against_the_wendigo"
     },
     {
       "id": "atw_saved_the_gold_prospector",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "against_the_wendigo",
-      "hidden": true
+      "scenario": "against_the_wendigo"
     },
     {
       "id": "atw_found_the_gold",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "against_the_wendigo",
-      "hidden": true
+      "scenario": "against_the_wendigo"
     },
     {
       "id": "atw_bernards_fate",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "against_the_wendigo",
-      "hidden": true
+      "scenario": "against_the_wendigo"
     },
     {
       "id": "atw_norman_alive",
       "section": "campaign_notes",
       "kind": "note",
       "scenario": "against_the_wendigo",
-      "crossOut": true,
-      "hidden": true
+      "crossOut": true
     },
     {
       "id": "atw_norman_dead",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "against_the_wendigo",
-      "hidden": true
+      "scenario": "against_the_wendigo"
     },
     {
       "id": "atw_normans_fate",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "against_the_wendigo",
-      "hidden": true
+      "scenario": "against_the_wendigo"
     },
     {
       "id": "atw_sylvias_fate",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "against_the_wendigo",
-      "hidden": true
+      "scenario": "against_the_wendigo"
     },
     {
       "id": "atw_custodian_of_knowledge",
       "section": "campaign_notes",
       "kind": "note",
-      "scenario": "against_the_wendigo",
-      "hidden": true
+      "scenario": "against_the_wendigo"
     },
     {
       "id": "atw_defeated_the_wendigo",
