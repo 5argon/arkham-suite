@@ -34,10 +34,10 @@ It is log data, so it counts in Log-only mode.
 	const topics = $derived(linkedTopicsFor(family));
 
 	const TOPIC_LABEL: Record<string, () => string> = {
-		matrix: m.campaign_tde_link_topic_matrix,
-		blackCat: m.campaign_tde_link_topic_black_cat,
-		silverKey: m.campaign_tde_link_topic_silver_key,
-		randolph: m.campaign_tde_link_topic_randolph
+		matrix: m.archive_tde_link_topic_matrix,
+		blackCat: m.archive_tde_link_topic_black_cat,
+		silverKey: m.archive_tde_link_topic_silver_key,
+		randolph: m.archive_tde_link_topic_randolph
 	};
 
 	const has = (key: string) => linkedLogs.some((l) => l.key === key);
@@ -51,16 +51,16 @@ It is log data, so it counts in Log-only mode.
 
 <div class="border-primary-200 dark:border-primary-700 mt-6 rounded-lg border p-4">
 	<Checkbox
-		label={m.campaign_tde_link_interconnected_label()}
+		label={m.archive_tde_link_interconnected_label()}
 		checked={interconnected}
 		onChange={() => onInterconnectedChange(!interconnected)}
 	/>
-	<p class="text-primary-500 mt-1 text-xs">{m.campaign_tde_link_interconnected_help()}</p>
+	<p class="text-primary-500 mt-1 text-xs">{m.archive_tde_link_interconnected_help()}</p>
 
 	{#if interconnected}
 		<div class="mt-4 space-y-4">
 			<p class="text-primary-600 dark:text-primary-300 text-sm font-medium">
-				{m.campaign_tde_link_heading({ campaign: siblingName })}
+				{m.archive_tde_link_heading({ campaign: siblingName })}
 			</p>
 			{#each topics as topic (topic.id)}
 				<div>

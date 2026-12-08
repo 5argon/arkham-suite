@@ -442,7 +442,12 @@ after removing decks asks first.
 
 {#snippet item(
 	r: ReviewRow,
-	opts: { outlined?: boolean; dimmed?: boolean; onPress?: () => void; action?: Snippet }
+	opts: {
+		tick?: { checked: boolean; label: string; onChange: () => void } | null;
+		dimmed?: boolean;
+		onPress?: () => void;
+		action?: Snippet;
+	}
 )}
 	<ImportDeckRow
 		row={r}
@@ -450,7 +455,7 @@ after removing decks asks first.
 		problem={problemLabel(r.chain.problem)}
 		{playerName}
 		onView={() => view(r.chain)}
-		outlined={opts.outlined}
+		tick={opts.tick}
 		dimmed={opts.dimmed}
 		onPress={opts.onPress}
 		action={opts.action}
@@ -581,23 +586,20 @@ after removing decks asks first.
 			{#each pageOf(archiveShown) as r (r.chain.id)}
 				{@const can = canAddAnyway(r.standing, player.playerCode)}
 				{@const on = addAnyway.has(r.chain.id)}
-				{#snippet anywayButton()}
-					{#if can}
-						<Button
-							label={on ? m.decks_arkham_build_adding_anyway() : m.decks_arkham_build_add_anyway()}
-							icon={on ? FaIconType.CheckBoxChecked : FaIconType.CheckBox}
-							highlighted={on}
-							onClick={() => setRemoved([r.chain.id], on)}
-						/>
-					{:else}
-						<span>{m.decks_arkham_build_already_theirs({ player: player.name })}</span>
-					{/if}
+				{#snippet alreadyTheirs()}
+					<span>{m.decks_arkham_build_already_theirs({ player: player.name })}</span>
 				{/snippet}
 				{@render item(r, {
-					outlined: on,
+					tick: can
+						? {
+								checked: on,
+								label: m.decks_arkham_build_add_anyway(),
+								onChange: () => setRemoved([r.chain.id], on)
+							}
+						: null,
 					dimmed: !on,
 					onPress: can ? () => setRemoved([r.chain.id], on) : undefined,
-					action: r.standing.kind === 'recorded' ? anywayButton : undefined
+					action: r.standing.kind === 'recorded' && !can ? alreadyTheirs : undefined
 				})}
 			{/each}
 		</ImportDeckTable>
@@ -610,19 +612,14 @@ after removing decks asks first.
 		<ImportDeckTable>
 			{#each pageOf(groups.neverUpgraded) as r (r.chain.id)}
 				{@const keep = !removed.has(r.chain.id)}
-				{#snippet keepButton()}
-					<Button
-						label={keep ? m.decks_arkham_build_kept() : m.decks_arkham_build_keep()}
-						icon={keep ? FaIconType.CheckBoxChecked : FaIconType.CheckBox}
-						highlighted={keep}
-						onClick={() => setRemoved([r.chain.id], keep)}
-					/>
-				{/snippet}
 				{@render item(r, {
-					outlined: keep,
+					tick: {
+						checked: keep,
+						label: m.decks_arkham_build_keep(),
+						onChange: () => setRemoved([r.chain.id], keep)
+					},
 					dimmed: !keep,
-					onPress: () => setRemoved([r.chain.id], keep),
-					action: keepButton
+					onPress: () => setRemoved([r.chain.id], keep)
 				})}
 			{/each}
 		</ImportDeckTable>
@@ -816,7 +813,13 @@ after removing decks asks first.
 						/>
 					{/snippet}
 					{@render item(r, {
-						outlined: selecting && selected.has(r.chain.id),
+						tick: selecting
+							? {
+									checked: selected.has(r.chain.id),
+									label: m.decks_page_select_deck(),
+									onChange: () => toggleSelected(r.chain.id)
+								}
+							: undefined,
 						dimmed: isOut,
 						onPress: selecting ? () => toggleSelected(r.chain.id) : undefined,
 						action: selecting ? undefined : moveButton

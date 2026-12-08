@@ -1,8 +1,8 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"decks_page_title": "Decks",
-	"decks_page_description": "Every deck each player has played. Decks imported here are detached decks, tied to no campaign or standalone.",
-	"decks_page_pick_player": "Pick a player.",
+	"decks_page_description": "Every deck each player has played, both from those within Campaign Archive, and also those manually imported here as detached decks.",
+	"decks_page_pick_player": "Select a player to view the decks.",
 	"decks_page_count": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
@@ -39,10 +39,10 @@
 			}
 		}
 	],
-	"decks_page_add_investigator_help": "Each one counts as a play of that investigator. Use it for plays you remember without the deck.",
+	"decks_page_add_investigator_help": "This feature is used to add +1 count to the investigator's usage without any other player cards involved. It is useful when you remembered you definitely played someone already but no longer have the deck and can't remember the campaign they were in. If you remembered the campaign as well, this same feature is available within the campaign archival page.",
 	"decks_page_add_times": "Plays",
 	"decks_page_add_date": "Played on",
-	"decks_page_add_date_help": "Leave it empty when you don't remember. A play without a date still counts.",
+	"decks_page_add_date_help": "Optional. An investigator recorded within a campaign can normally use the campaign's date. Now that you are adding them outside of campaign, you don't have a date for sorting and other useful features so I'm letting you specify it here.",
 	"decks_page_imported": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
@@ -128,12 +128,7 @@
 	"decks_page_owner": "Player",
 	"decks_page_remove": "Remove",
 	"decks_page_done": "Done",
-	"decks_replace_title": "Attach detached decks",
-	"decks_replace_same": "These detached decks are this campaign's deck. They are attached to it.",
-	"decks_replace_maybe": "These investigator-only detached decks have the same investigator. Tick the ones that are this campaign's to attach them.",
-	"decks_replace_tick": "Attach this one",
 	"decks_page_unknown_player": "No player here has this player code.",
-	"decks_replace_import_campaign": "Import",
 	"decks_page_filter_title": "Filter Decks",
 	"decks_page_import_urls": "Import from URLs",
 	"decks_page_kind": "Show",
@@ -337,7 +332,7 @@
 			"selectors": ["countPlural"],
 			"match": {
 				"countPlural=one": "{count} deck was never upgraded, so it most likely never went through a campaign. It comes out of the import unless you keep it.",
-				"countPlural=other": "{count} decks were never upgraded, so they most likely never went through a campaign. They come out of the import. Press the ones you want to keep."
+				"countPlural=other": "{count} decks were never upgraded, so they most likely never went through a campaign. They come out of the import. Tick the ones you want to keep."
 			}
 		}
 	],
@@ -395,7 +390,6 @@
 	"decks_arkham_build_archive_owner_all": "All ({count})",
 	"decks_arkham_build_archive_owner_none": "No one",
 	"decks_arkham_build_add_anyway": "Add anyway",
-	"decks_arkham_build_adding_anyway": "Adding anyway",
 	"decks_arkham_build_already_theirs": "Already {player}'s there",
 	"decks_arkham_build_bar_stay_out": [
 		{

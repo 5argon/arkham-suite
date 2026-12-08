@@ -44,7 +44,7 @@
 		if (!log || !values) return;
 		sheets = null;
 		viewing = {
-			title: m.archive_log_sheet_title({ campaign: playTitle(e.title, e.campaignCode) }),
+			title: m.shared_log_sheet_title({ campaign: playTitle(e.title, e.campaignCode) }),
 			values: new Map(Object.entries(values))
 		};
 		sheets = await openLogSheets(log);
@@ -151,9 +151,9 @@
 									{#if logSheets[e.campaignId]}
 										<button
 											type="button"
-											aria-label={m.archive_log_sheet_open()}
+											aria-label={m.shared_log_sheet_open()}
 											onclick={() => openLog(e)}
-											onmouseenter={(ev) => tip.showText(m.archive_log_sheet_open(), ev)}
+											onmouseenter={(ev) => tip.showText(m.shared_log_sheet_open(), ev)}
 											onmouseleave={tip.hide}
 											class="text-primary-500 dark:text-primary-400 hover:text-secondary-600 dark:hover:text-secondary-300 flex cursor-pointer items-center"
 										>

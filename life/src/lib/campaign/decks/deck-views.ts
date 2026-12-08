@@ -121,8 +121,8 @@ export function deckOptionsLabel(o: DeckOptions): string {
 	return [
 		o.class ? cls(o.class) : null,
 		o.classes ? o.classes.map(cls).join(' / ') : null,
-		o.option ? m.investigators_option({ id: o.option }) : null,
-		o.deckSize ? m.investigators_option_deck_size({ count: o.deckSize }) : null
+		o.option ? m.shared_deck_option({ id: o.option }) : null,
+		o.deckSize ? m.shared_deck_option_deck_size({ count: o.deckSize }) : null
 	]
 		.filter((part) => part)
 		.join(' · ');

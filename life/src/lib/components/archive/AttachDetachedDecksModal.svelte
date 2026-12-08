@@ -10,7 +10,7 @@ needed; it starts with nothing ticked.
 	import type { FreeDeckMatches } from '$lib/database/deck-identity';
 	import type { FreeDeckRecord } from '$lib/database/document';
 	import * as m from '$lib/paraglide/messages.js';
-	import FreeDeckLine from './FreeDeckLine.svelte';
+	import FreeDeckLine from '$lib/components/decks/FreeDeckLine.svelte';
 
 	interface Props {
 		matches: readonly FreeDeckMatches[];
@@ -41,7 +41,7 @@ needed; it starts with nothing ticked.
 
 <ConfirmModal
 	isOpen
-	title={m.decks_replace_title()}
+	title={m.archive_attach_title()}
 	{confirmLabel}
 	onConfirm={() => onConfirm(new Set([...same.map((d) => d.id), ...ticked]))}
 	{onCancel}
@@ -49,7 +49,7 @@ needed; it starts with nothing ticked.
 	<div class="flex flex-col gap-4">
 		{#if same.length}
 			<section class="flex flex-col gap-2">
-				<p>{m.decks_replace_same()}</p>
+				<p>{m.archive_attach_same()}</p>
 				<ul class="flex flex-col gap-2">
 					{#each same as deck (deck.id)}
 						<li><FreeDeckLine {deck} /></li>
@@ -59,12 +59,12 @@ needed; it starts with nothing ticked.
 		{/if}
 		{#if maybe.length}
 			<section class="flex flex-col gap-2">
-				<p>{m.decks_replace_maybe()}</p>
+				<p>{m.archive_attach_maybe()}</p>
 				<ul class="flex flex-col gap-2">
 					{#each maybe as deck (deck.id)}
 						<li class="flex items-center gap-2">
 							<Checkbox
-								label={m.decks_replace_tick()}
+								label={m.archive_attach_tick()}
 								hideLabel
 								checked={ticked.has(deck.id)}
 								onChange={() => toggle(deck.id)}

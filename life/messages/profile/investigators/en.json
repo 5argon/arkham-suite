@@ -21,22 +21,6 @@
 			}
 		}
 	],
-	"investigators_option_deck_size": "{count} cards",
-	"investigators_option": [
-		{
-			"declarations": ["input id"],
-			"selectors": ["id"],
-			"match": {
-				"id=blessed": "Blessed",
-				"id=cursed": "Cursed",
-				"id=both": "Blessed and Cursed",
-				"id=improvised": "Improvised",
-				"id=gambit": "Gambit",
-				"id=fortune": "Fortune",
-				"id=*": "{id}"
-			}
-		}
-	],
 	"investigators_roster_empty": "No tracked investigators.",
 	"investigators_career_played": "Investigators played",
 	"investigators_career_decks": "Decks",
@@ -45,7 +29,6 @@
 	"investigators_career_played_by_class": "Investigators played by class",
 	"investigators_career_share": "{percent}% played",
 	"investigators_career_decks_by_class": "Decks played by investigator class",
-	"investigators_col_difficulty": "Difficulty",
 	"investigators_stat": [
 		{
 			"declarations": ["input stat"],
@@ -79,8 +62,6 @@
 	"investigators_death_insanity_devoured": "Devoured",
 	"investigators_trauma_physical": "Physical trauma",
 	"investigators_trauma_mental": "Mental trauma",
-	"investigators_trauma_physical_count": "{count} physical",
-	"investigators_trauma_mental_count": "{count} mental",
 	"investigators_death_insanity_empty": "No one killed, driven insane or devoured in campaigns yet.",
 	"investigators_trauma_empty": "No trauma recorded in campaigns yet.",
 	"investigators_versions_parallel_back": "Parallel back",

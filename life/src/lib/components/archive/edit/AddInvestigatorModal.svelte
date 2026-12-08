@@ -1,7 +1,7 @@
 <!--
 @component
 Pick investigators played without a recorded deck, each with the face (original or parallel) each
-side was played with. With `plays`, each also takes how many plays it stands for and one optional
+side was played with, and the deckbuilding choices its back asks for (a class, an option, a deck size). With `plays`, each also takes how many plays it stands for and one optional
 date for all of them.
 -->
 <script lang="ts">
@@ -10,6 +10,7 @@ date for all of them.
 		CardForm,
 		CardLine,
 		DateField,
+		Dropdown,
 		FaIconType,
 		Modal,
 		RadioButtons,
@@ -21,8 +22,11 @@ date for all of them.
 	import type { DeckInvestigator } from '$lib/database/document';
 	import { fromDateInput, toDateInput } from './date-input';
 	import {
+		NO_CHOICES,
+		choicesAsked,
 		pickInvestigator,
 		pickedInvestigator,
+		type DeckChoices,
 		type InvestigatorPick,
 		type InvestigatorSide
 	} from './investigator-pick';
@@ -59,9 +63,21 @@ date for all of them.
 		const next = pickInvestigator(picked);
 		if (!picks.some((p) => p.code === next.code)) picks = [...picks, { ...next, times: 1 }];
 	}
+	/** Another back asks for other choices, so changing it clears them. */
 	function setFace(i: number, face: 'front' | 'back', side: InvestigatorSide) {
-		picks = picks.map((p, j) => (j === i ? { ...p, [face]: side } : p));
+		picks = picks.map((p, j) =>
+			j === i ? { ...p, [face]: side, ...(face === 'back' ? { choices: NO_CHOICES } : {}) } : p
+		);
 	}
+	function setChoice<K extends keyof DeckChoices>(i: number, key: K, value: DeckChoices[K]) {
+		picks = picks.map((p, j) => (j === i ? { ...p, choices: { ...p.choices, [key]: value } } : p));
+	}
+	/** A choice's options, led by leaving it unrecorded ('' in the dropdown). */
+	const unset = { value: '', label: m.archive_add_investigator_choice_unset() };
+	const classOptions = (classes: string[]) => [
+		unset,
+		...classes.map((c) => ({ value: c, label: m.shared_class({ class: c }) }))
+	];
 	function setTimes(i: number, times: number) {
 		picks = picks.map((p, j) => (j === i ? { ...p, times } : p));
 	}
@@ -94,6 +110,7 @@ date for all of them.
 					{@const shown = cardByCode(
 						pick.parallel && pick.front === 'parallel' ? pick.parallel : pick.code
 					)}
+					{@const ask = choicesAsked(pick)}
 					<li
 						class="border-primary-200 dark:border-primary-700 flex flex-wrap items-end gap-x-4 gap-y-2 rounded border p-2"
 					>
@@ -113,6 +130,50 @@ date for all of them.
 								selectedValue={pick.back}
 								onChange={(side) => setFace(i, 'back', side)}
 							/>
+						{/if}
+						{#each ask.factions as classes, n (n)}
+							<div class="w-40">
+								<Dropdown
+									label={ask.factions.length > 1
+										? m.archive_add_investigator_class_n({ n: n + 1 })
+										: m.archive_add_investigator_class()}
+									options={classOptions(classes)}
+									value={(n === 0 ? pick.choices.faction : pick.choices.faction2) ?? ''}
+									onchange={(v) => setChoice(i, n === 0 ? 'faction' : 'faction2', v || null)}
+								/>
+							</div>
+						{/each}
+						{#if ask.options.length}
+							<div class="w-48">
+								<Dropdown
+									label={m.archive_add_investigator_option()}
+									options={[
+										unset,
+										...ask.options.map((id) => ({
+											value: id,
+											label: m.shared_deck_option({ id })
+										}))
+									]}
+									value={pick.choices.option ?? ''}
+									onchange={(v) => setChoice(i, 'option', v || null)}
+								/>
+							</div>
+						{/if}
+						{#if ask.deckSizes.length}
+							<div class="w-40">
+								<Dropdown
+									label={m.archive_add_investigator_deck_size()}
+									options={[
+										unset,
+										...ask.deckSizes.map((n) => ({
+											value: String(n),
+											label: m.shared_deck_option_deck_size({ count: n })
+										}))
+									]}
+									value={pick.choices.deckSize == null ? '' : String(pick.choices.deckSize)}
+									onchange={(v) => setChoice(i, 'deckSize', v ? Number(v) : null)}
+								/>
+							</div>
 						{/if}
 						{#if plays}
 							<div class="flex flex-col gap-1">

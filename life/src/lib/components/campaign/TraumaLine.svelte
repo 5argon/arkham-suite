@@ -15,8 +15,8 @@
 			if (!count) return [];
 			const label =
 				kind === 'physical'
-					? m.investigators_trauma_physical_count({ count })
-					: m.investigators_trauma_mental_count({ count });
+					? m.shared_trauma_physical_count({ count })
+					: m.shared_trauma_mental_count({ count });
 			const name =
 				kind === 'physical' ? m.investigators_trauma_physical() : m.investigators_trauma_mental();
 			return [{ kind, count, label, name }];

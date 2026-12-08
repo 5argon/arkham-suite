@@ -31,7 +31,7 @@ have a log sheet (a Return To uses its base campaign's).
 
 	const log = $derived(loadCampaignLog(record.campaignCode));
 	const title = $derived(
-		m.archive_log_sheet_title({ campaign: campaignName(record.campaignCode) || record.title })
+		m.shared_log_sheet_title({ campaign: campaignName(record.campaignCode) || record.title })
 	);
 
 	const thumbs = $derived(logSheetThumbs(log));
@@ -56,7 +56,7 @@ have a log sheet (a Return To uses its base campaign's).
 
 {#if hasLogSheet(log)}
 	{#if iconOnly}
-		<Button label={m.archive_log_sheet_open()} icon={FaIconType.Article} hideLabel onClick={show} />
+		<Button label={m.shared_log_sheet_open()} icon={FaIconType.Article} hideLabel onClick={show} />
 	{:else}
 		<div class={boxClass}>
 			<button
@@ -69,7 +69,7 @@ have a log sheet (a Return To uses its base campaign's).
 						<img {src} alt="" class="h-14 w-auto lg:h-32 xl:h-44" draggable="false" />
 					{/each}
 				</span>
-				<span class="text-sm font-medium">{m.archive_log_sheet_open()}</span>
+				<span class="text-sm font-medium">{m.shared_log_sheet_open()}</span>
 			</button>
 		</div>
 	{/if}

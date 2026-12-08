@@ -52,7 +52,7 @@
 		recordMapping,
 		type OwnPicks
 	} from '$lib/components/archive/import/share-import';
-	import FreeDeckReplaceModal from '$lib/components/decks/FreeDeckReplaceModal.svelte';
+	import AttachDetachedDecksModal from '$lib/components/archive/AttachDetachedDecksModal.svelte';
 
 	const toast = getToastContext();
 
@@ -302,9 +302,9 @@
 	{/if}
 
 	{#if pending}
-		<FreeDeckReplaceModal
+		<AttachDetachedDecksModal
 			matches={pending.matches}
-			confirmLabel={m.decks_replace_import_campaign()}
+			confirmLabel={m.archive_attach_import()}
 			onConfirm={(replaced) => pending && finish(pending.records, replaced)}
 			onCancel={() => (pending = null)}
 		/>

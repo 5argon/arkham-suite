@@ -89,5 +89,25 @@
 	"shared_outcome_win": "Win",
 	"shared_outcome_special": "Special",
 	"shared_outcome_loss": "Loss",
-	"shared_outcome_none": "No outcome recorded"
+	"shared_outcome_none": "No outcome recorded",
+	"shared_log_sheet_open": "Simulate Physical Log",
+	"shared_log_sheet_title": "{campaign} Campaign Log",
+	"shared_deck_option": [
+		{
+			"declarations": ["input id"],
+			"selectors": ["id"],
+			"match": {
+				"id=blessed": "Blessed",
+				"id=cursed": "Cursed",
+				"id=both": "Blessed and Cursed",
+				"id=improvised": "Improvised",
+				"id=gambit": "Gambit",
+				"id=fortune": "Fortune",
+				"id=*": "{id}"
+			}
+		}
+	],
+	"shared_deck_option_deck_size": "{count} cards",
+	"shared_trauma_mental_count": "{count} mental",
+	"shared_trauma_physical_count": "{count} physical"
 }

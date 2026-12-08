@@ -23,7 +23,7 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 	import * as m from '$lib/paraglide/messages.js';
 	import { cardByCode, createCardResolver, loadAllTabooLists } from '$lib/card-data';
 	import PickButton from '$lib/components/PickButton.svelte';
-	import FreeDeckReplaceModal from '$lib/components/decks/FreeDeckReplaceModal.svelte';
+	import AttachDetachedDecksModal from '$lib/components/archive/AttachDetachedDecksModal.svelte';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import {
 		freeDeckMatches,
@@ -362,7 +362,7 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 />
 
 {#if pending}
-	<FreeDeckReplaceModal
+	<AttachDetachedDecksModal
 		matches={pending.matches}
 		confirmLabel={pending.confirmLabel}
 		onConfirm={confirmPending}

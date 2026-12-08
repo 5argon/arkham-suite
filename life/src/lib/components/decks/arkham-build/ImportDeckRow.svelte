@@ -1,13 +1,13 @@
 <!--
 @component
-One deck of the arkham.build import as a line of `ImportDeckTable`: its investigator's card strip and
-name, where it already is in arkham.life, its last update, upgrades, XP, where arkham.build kept it
-and its tags. The page decides the rest: a highlight, dimming, what a press on the line does, and the
-buttons at its end.
+One deck of the arkham.build import as a line of `ImportDeckTable`: its tick when the step has one,
+its investigator's card strip and name, where it already is in arkham.life, its last update, upgrades,
+XP, where arkham.build kept it and its tags. The page decides the rest: the tick, dimming, what a press
+on the line does, and the buttons at its end.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { Button, CardStrip, FaIconType } from '@5argon/arkham-life-ui';
+	import { Button, CardStrip, Checkbox, FaIconType } from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
 	import { deckFrontCode } from '$lib/campaign/decks/card-identity';
 	import { Chip, FinishDate } from '$lib/components/profile/_primitives';
@@ -30,8 +30,9 @@ buttons at its end.
 		problem: string | null;
 		playerName: (playerCode: string) => string;
 		onView: () => void;
-		/** Marked as picked: kept, added anyway or selected. */
-		outlined?: boolean;
+		/** The step's tick in front of the deck: kept, added anyway or selected. `null` leaves its place
+		 *  empty, for a deck that can't be ticked among those that can. */
+		tick?: { checked: boolean; label: string; onChange: () => void } | null;
 		dimmed?: boolean;
 		/** A press anywhere on the line but its buttons. */
 		onPress?: () => void;
@@ -44,7 +45,7 @@ buttons at its end.
 		problem,
 		playerName,
 		onView,
-		outlined = false,
+		tick,
 		dimmed = false,
 		onPress,
 		action
@@ -53,6 +54,7 @@ buttons at its end.
 	const chain = $derived(row.chain);
 	const card = $derived(cardByCode(deckFrontCode(chain.investigator)));
 	const name = $derived(chain.name);
+	const ticked = $derived(tick?.checked === true);
 
 	function press(e: MouseEvent) {
 		if (!onPress) return;
@@ -65,18 +67,26 @@ buttons at its end.
 <tr
 	class={[
 		TABLE_ROW,
-		outlined && TABLE_ROW_TICKED,
+		ticked && TABLE_ROW_TICKED,
 		dimmed && 'opacity-50',
 		onPress && 'cursor-pointer'
 	]}
 	onclick={press}
 >
-	<td class={[TABLE_CELL, TABLE_STAY_CELL, 'max-w-52 sm:max-w-72', outlined && TABLE_STAY_TICKED]}>
+	<td class={[TABLE_CELL, TABLE_STAY_CELL, 'max-w-52 sm:max-w-72', ticked && TABLE_STAY_TICKED]}>
 		<div class="flex min-w-0 items-center gap-2">
-			{#if outlined}<span
-					aria-hidden="true"
-					class="bg-secondary-500 dark:bg-secondary-400 h-5 w-1 shrink-0 rounded"
-				></span>{/if}
+			{#if tick}
+				<Checkbox
+					small
+					hideLabel
+					label={tick.label}
+					checked={tick.checked}
+					onChange={tick.onChange}
+				/>
+			{:else if tick === null}
+				<!-- A small Checkbox's width, so the names line up. -->
+				<span aria-hidden="true" class="w-[1.625rem] shrink-0"></span>
+			{/if}
 			{#if card}<span class="shrink-0 text-2xl leading-none"><CardStrip {card} /></span>{/if}
 			<button
 				type="button"
