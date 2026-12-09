@@ -1,7 +1,6 @@
 /** The Path to Carcosa per-campaign tallies. */
 import type { CampaignRecord } from '../records/campaign-record';
 import {
-	bestPerTier,
 	choiceNumber,
 	pickedCards,
 	readPlay,
@@ -36,6 +35,7 @@ import {
 	type SourceTally
 } from './two-sided';
 import { playersInPlay } from '$lib/database/document';
+import { foldIntoOriginal } from '../records/campaign-family';
 import { rankPlays, type RankedPlays } from '../records/play-ref';
 
 /** The story scenarios in play order. */
@@ -302,9 +302,36 @@ export function echoesPlayerCountFromRecord(rec: CampaignRecord): string | null 
  *  minus the defeats within Dim Carcosa): ≤2 → 3, 3–5 → 2, 6–8 → 1, 9+ → 0. */
 export function arrivalDoomFromRecord(rec: CampaignRecord): string | null {
 	const p = readPlay(rec);
-	if (!p.resolution('dim_carcosa')) return null;
+	if (!p.resolution('dim_carcosa') && !foldIntoOriginal(rec).logResolutions?.dim_carcosa)
+		return null;
 	const marks = Math.max(0, (p.count(STRANGER) ?? 0) - strangerDefeats(p, 'dim_carcosa'));
 	return String(marks <= 2 ? 3 : marks <= 5 ? 2 : marks <= 8 ? 1 : 0);
+}
+
+/** The Act 2 (Search For the Stranger) version a play's Dim Carcosa used: the Extra answer, else
+ *  the version its win names, else Dim Carcosa's setup rule on the log's Doubt and Conviction (5 or
+ *  less in all → I; more Doubt → II; more Conviction → III). Null when neither the Extra tab nor
+ *  the log shows it reached Dim Carcosa, the log has neither count, or the two were equal at 6 or
+ *  more (the players chose). */
+export function hasturVersionFromRecord(rec: CampaignRecord): string | null {
+	const p = readPlay(rec);
+	const resolution = p.resolution('dim_carcosa');
+	const fromLog = foldIntoOriginal(rec).logResolutions?.dim_carcosa;
+	if (!resolution && !fromLog) return null;
+	const answered = p.choice('dim_carcosa', 'hastur_version');
+	if (answered) return answered;
+	const named = new Set(
+		(resolution ? [resolution] : (fromLog ?? [])).map((r) => VERSION_RESOLUTIONS.dim_carcosa[r])
+	);
+	const [won] = named;
+	if (named.size === 1 && won) return won;
+	const doubt = p.count('doubt');
+	const conviction = p.count('conviction');
+	if (doubt === undefined && conviction === undefined) return null;
+	const d = doubt ?? 0;
+	const c = conviction ?? 0;
+	if (d + c <= 5) return 'I';
+	return d > c ? 'II' : c > d ? 'III' : null;
 }
 
 /** The resolutions only one version can reach, as resolution → version; the rest are shared. */
@@ -386,8 +413,6 @@ export interface CampaignPtc extends CampaignBlobBase {
 	tokenMixes: TokenScenarioTally[];
 	/** The 3 plays with the most final Chasing-the-Stranger marks, per difficulty. */
 	mostStrangerMarks: RankedPlays;
-	/** Every story scenario's most Stranger defeats in one play (Extra, except Curtain Call). */
-	strangerHighscores: { scenario: string; max: number; byDifficulty: Record<string, number> }[];
 	/** Keyed by the guest (interview) card. */
 	vipsInterviewed: Record<string, Tally>;
 	vipsSlain: Record<string, Tally>;
@@ -401,10 +426,6 @@ export interface CampaignPtc extends CampaignBlobBase {
 		act2b: { id: string; plays: Tally }[];
 	};
 	lastKing: {
-		/** Extra resolutions. */
-		resigned: Tally;
-		defeated: Tally;
-		survived: Tally;
 		/** Reality's Shadow, played only after resigning. */
 		fledParty: Tally;
 		intrudedMeeting: Tally;
@@ -497,8 +518,6 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays, log) =
 	}
 
 	const act2b = (id: string) => tallyPlays(plays, (p) => p.choice('curtain_call', 'act_2b') === id);
-	const lastKing = (resolution: string) =>
-		tallyPlays(plays, (p) => p.resolution('the_last_king') === resolution);
 	const danielFate = (fate: string) =>
 		tallyPlays(plays, (p) => p.choice('the_unspeakable_oath', 'daniel_fate') === fate);
 	const weaknesses = (scenario: string) =>
@@ -529,13 +548,6 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays, log) =
 		),
 		tokenMixes: tokenMixes(runs),
 		mostStrangerMarks: rankPlays(plays, (p) => p.count(STRANGER) ?? null, { order: 'most' }),
-		strangerHighscores: STORY_SCENARIOS.map((scenario) => {
-			const byDifficulty = bestPerTier(plays, (p) => {
-				const n = strangerDefeats(p, scenario);
-				return n > 0 ? n : null;
-			});
-			return { scenario, max: Math.max(0, ...Object.values(byDifficulty)), byDifficulty };
-		}),
 		vipsInterviewed,
 		vipsSlain,
 		vipHelp: Object.fromEntries(
@@ -562,9 +574,6 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays, log) =
 			)
 		},
 		lastKing: {
-			resigned: lastKing('no_resolution_resigned'),
-			defeated: lastKing('no_resolution_defeated'),
-			survived: lastKing('R3'),
 			...tallyNotes(plays, {
 				fledParty: 'fled_dinner_party',
 				intrudedMeeting: 'intruded_on_secret_meeting',

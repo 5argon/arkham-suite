@@ -45,7 +45,8 @@ function payload(): ProfilePayload {
 				playerCount: 2,
 				finishDate: 1,
 				startDate: null,
-				draft: false
+				draft: false,
+				players: []
 			}
 		],
 		calendar: [
@@ -96,6 +97,7 @@ function payload(): ProfilePayload {
 		],
 		soloView: false,
 		playIds: [],
+		playDifficulties: [],
 		winLossRecord: [
 			{
 				family: 'eoe',

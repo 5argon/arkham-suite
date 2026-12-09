@@ -53,6 +53,8 @@ export interface ProfileCampaign {
 	finishDate: number | null;
 	startDate: number | null;
 	draft: boolean;
+	/** Who played it, with their avatar's investigator. Player names are public. */
+	players: { name: string; iconCardCode: string }[];
 }
 
 /** The one deck behind a card used exactly once. */
@@ -407,6 +409,8 @@ export interface MetaSegment {
 export interface LogsSegment {
 	/** The campaign (or standalone) id of each play a count can be behind; `Tally.plays` indexes it. */
 	playIds: string[];
+	/** Each play's difficulty, by the same index. */
+	playDifficulties: string[];
 	achievements: ProfileAchievementsData;
 	clearGrid: ClearGridRow[];
 	winLossRecord: WinLossRecord[];

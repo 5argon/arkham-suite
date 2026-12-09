@@ -120,7 +120,8 @@ describe('overviewSummary', () => {
 		playerCount,
 		startDate,
 		finishDate,
-		draft
+		draft,
+		players: []
 	});
 	const campaigns = [
 		campaign('standard', 4, 100, 200),

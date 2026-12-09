@@ -1,20 +1,24 @@
-<!-- @component The plays behind a count, newest first: a campaign by its icon and name (pressing it opens its log sheet), a Standalone Archive by its scenario, each with its difficulty, date and investigators, then how many more the profile doesn't list. Opened by PlaysButton. -->
+<!-- @component The plays behind a count, newest first: a campaign by its icon and name (pressing it opens its log sheet), a Standalone Archive by its scenario, as table rows: difficulty, date, players (avatars hovering to their names) with the player count, and investigators (more than its players when some were replaced), then how many more the profile doesn't list. Opened by PlaysButton. -->
 <script lang="ts">
-	import { Modal } from '@5argon/arkham-life-ui';
+	import { Modal, PersonAvatar } from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
 	import type { Difficulty } from '$lib/campaign/profile/profile-settings';
+	import PlayerCount from '$lib/components/campaign/PlayerCount.svelte';
 	import StandaloneBadge from '$lib/components/campaign/StandaloneBadge.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 	import {
+		Chip,
 		DifficultyCoin,
 		FinishDate,
 		HoverTip,
 		HoverTipState,
 		PlayedIn,
 		TipCardSquare,
-		WidgetNote
+		WidgetNote,
+		WidgetTable,
+		widgetTableCell
 	} from '../_primitives';
-	import { ROW_DIVIDER } from '../_primitives/tones';
+	import { profileDates } from './profile-dates';
 	import type { CountedPlays } from './counted-plays.svelte';
 	import { getProfileContext } from './profile-context';
 
@@ -22,7 +26,15 @@
 
 	const profile = getProfileContext();
 	const tip = new HoverTipState();
+	const dates = profileDates();
+	const columns = $derived([
+		{ label: m.framework_counted_plays_col_campaign() },
+		...(dates.shown ? [{ label: m.framework_counted_plays_col_date() }] : []),
+		{ label: m.framework_counted_plays_col_players() },
+		{ label: m.framework_counted_plays_col_investigators() }
+	]);
 
+	type Players = { players: number; multiHanded?: boolean; hands?: number } | null;
 	type Row =
 		| {
 				kind: 'campaign';
@@ -30,6 +42,8 @@
 				campaign: { id: string; campaignCode: string; title: string | null; difficulty: string };
 				date: number | null;
 				investigators: string[];
+				players: Players;
+				people: { name: string; iconCardCode: string }[];
 		  }
 		| {
 				kind: 'standalone';
@@ -40,6 +54,7 @@
 				difficulty: string;
 				date: number | null;
 				investigators: string[];
+				players: Players;
 		  };
 
 	/** The last count opened, kept while the modal fades out after closing. */
@@ -69,7 +84,11 @@
 					difficulty: c.difficulty
 				},
 				date: c.finishDate ?? c.startDate,
-				investigators: teams.get(c.id) ?? []
+				investigators: teams.get(c.id) ?? [],
+				people: c.players ?? [],
+				players: c.playerCount
+					? { players: c.playerCount, multiHanded: c.multiHanded, hands: c.hands }
+					: null
 			});
 		}
 		for (const stat of payload.standalones)
@@ -83,7 +102,10 @@
 					name: stat.name,
 					difficulty: play.difficulty,
 					date: play.date,
-					investigators: play.investigators
+					investigators: play.investigators,
+					players: play.players
+						? { players: play.players, multiHanded: play.multiHanded, hands: play.hands }
+						: null
 				});
 			}
 		return out;
@@ -97,30 +119,59 @@
 	});
 </script>
 
-<Modal isOpen={viewer.viewing !== null} onClose={viewer.close} maxWidth="lg" title={shown?.title ?? ''}>
+<Modal
+	isOpen={viewer.viewing !== null}
+	onClose={viewer.close}
+	maxWidth="lg"
+	title={shown?.title ?? ''}
+>
 	{#if shown}
-		<ul class={ROW_DIVIDER}>
-			{#each listed.rows as r (r.id)}
-				<li class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2">
+		<WidgetTable {columns} rows={listed.rows} key={(r) => r.id}>
+			{#snippet row(r)}
+				<td class="{widgetTableCell} align-middle">
 					{#if r.kind === 'campaign'}
-						<PlayedIn campaign={r.campaign} date={r.date} named {tip} />
+						<PlayedIn campaign={r.campaign} date={null} named {tip} />
 					{:else}
 						<span class="flex min-w-0 items-center gap-2">
 							<StandaloneBadge catalogue={r.catalogue} scenario={r.scenario} />
-							<span class="max-w-28 truncate text-sm sm:max-w-48">{r.name}</span>
+							<span class="max-w-28 truncate sm:max-w-48">{r.name}</span>
 							<DifficultyCoin difficulty={r.difficulty as Difficulty} size="size-6" {tip} />
-							{#if r.date != null}<FinishDate ms={r.date} />{/if}
 						</span>
 					{/if}
+				</td>
+				{#if dates.shown}
+					<td class="{widgetTableCell} align-middle"><FinishDate ms={r.date} /></td>
+				{/if}
+				<td class="{widgetTableCell} align-middle">
+					<span class="flex flex-wrap items-center gap-1">
+						{#if r.kind === 'campaign'}
+							{#each r.people as person, i (i)}
+								{@const card = cardByCode(person.iconCardCode)}
+								<span
+									role="img"
+									aria-label={person.name}
+									class="flex shrink-0 cursor-default"
+									onmouseenter={(e) => tip.showText(person.name, e)}
+									onmouseleave={tip.hide}
+									><PersonAvatar person={{ name: person.name, avatarCard: card }} size="xs" /></span
+								>
+							{/each}
+						{/if}
+						{#if r.players}
+							<Chip><PlayerCount {...r.players} {tip} /></Chip>
+						{/if}
+					</span>
+				</td>
+				<td class="{widgetTableCell} align-middle">
 					<span class="flex flex-wrap gap-1">
 						{#each r.investigators as code, i (i)}
 							{@const card = cardByCode(code)}
 							{#if card}<TipCardSquare {card} {tip} small />{/if}
 						{/each}
 					</span>
-				</li>
-			{/each}
-		</ul>
+				</td>
+			{/snippet}
+		</WidgetTable>
 		{#if listed.more > 0}
 			<WidgetNote>{m.framework_counted_plays_more({ count: listed.more })}</WidgetNote>
 		{/if}

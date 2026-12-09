@@ -1,4 +1,4 @@
-<!-- @component Where a deck was played, on one line: in a play group's profile the player's avatar, then the investigator's strip when given one, the campaign's icon (hovering to the play's title, or the campaign's name when titles are stripped; pressing it opens the campaign's log sheet when the profile has one) and with `named` the play's title beside it, its difficulty's symbol and its date. -->
+<!-- @component Where a deck was played, on one line: in a play group's profile the player's avatar, then the investigator's strip when given one, the campaign's icon (hovering to the play's title, or the campaign's name when titles are stripped; pressing it opens the campaign's log sheet when the profile has one) and with `named` the play's title beside it, its difficulty's symbol (unless `showDifficulty` is off) and its date. -->
 <script lang="ts">
 	import { CardStrip } from '@5argon/arkham-life-ui';
 	import { ProductIcon } from '@5argon/arkham-icon';
@@ -22,6 +22,7 @@
 		member,
 		reserve = false,
 		named = false,
+		showDifficulty = true,
 		tip
 	}: {
 		investigator?: CardCode | null;
@@ -41,6 +42,8 @@
 		/** The play's name after its campaign's icon, cut short when long; none when names are
 		 *  stripped. */
 		named?: boolean;
+		/** Off where the row already says its difficulty (a scoreboard's rank). */
+		showDifficulty?: boolean;
 		/** The widget's shared tooltip; render it once with `<HoverTip {tip} />`. */
 		tip: HoverTipState;
 	} = $props();
@@ -98,7 +101,9 @@
 		</span>
 	{/if}
 	{#if campaign}
-		<DifficultyCoin difficulty={campaign.difficulty as Difficulty} size="size-6" {tip} />
+		{#if showDifficulty}
+			<DifficultyCoin difficulty={campaign.difficulty as Difficulty} size="size-6" {tip} />
+		{/if}
 	{:else if reserve}
 		<span class="w-8 shrink-0" aria-hidden="true"></span>
 		<span class="size-6 shrink-0" aria-hidden="true"></span>

@@ -1,4 +1,4 @@
-<!-- @component A campaign's plays and, per tracked difficulty, its clear state, win / loss tally and every ending lit when reached. When the profile hides campaign outcomes, each difficulty shows its plays instead, and the endings go by number in book order. -->
+<!-- @component A campaign's plays and, per tracked difficulty, its clear state, win / loss tally and every ending lit when reached; each count and lit ending lists the campaigns behind it when pressed. When the profile hides campaign outcomes, each difficulty shows its plays instead, and the endings go by number in book order. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { outcomeLabel } from '$lib/campaign/outcomes/outcome-label';
@@ -16,12 +16,16 @@
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import { trackedTierList } from '$lib/campaign/records/tracking';
 	import { capitalizeFirst } from '$lib/campaign/utils/entry-text';
+	import type { Tally } from '$lib/campaign/utils/tally';
+	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import {
 		COUNT_ACCENT,
 		COUNT_MUTED,
+		DifficultyCoin,
 		HoverTip,
 		HoverTipState,
 		OutcomeFace,
+		PlaysButton,
 		StatNumbers,
 		WidgetEmpty
 	} from '$lib/components/profile/_primitives';
@@ -61,6 +65,24 @@
 	};
 
 	const plays = $derived(record?.plays ?? clear?.plays ?? 0);
+	const profile = getProfileContext();
+	/** A count as a tally of the plays behind it, for PlaysButton. */
+	const behind = (count: number, refs: number[] | undefined, tier?: string): Tally => ({
+		total: count,
+		byDifficulty: tier ? { [tier]: count } : {},
+		plays: refs ?? []
+	});
+	/** Every play, with its per-difficulty hover and the plays behind it. */
+	const allPlays = $derived.by((): Tally => {
+		const byDifficulty: Record<string, number> = {};
+		const refs: number[] = [];
+		for (const [tier, r] of Object.entries(record?.byDifficulty ?? {})) {
+			byDifficulty[tier] = r.plays;
+			refs.push(...(r.playRefs?.plays ?? []));
+		}
+		return { total: plays, byDifficulty, plays: refs.sort((a, b) => a - b) };
+	});
+	const atTier = (label: string, t: string) => `${difficultyLabel(t)} — ${label}`;
 
 	const outcomes = profileOutcomes();
 	const numberOf = (key: string) =>
@@ -95,7 +117,19 @@
 	{#if plays === 0}
 		<WidgetEmpty>{m.campaign_summary_not_played_yet()}</WidgetEmpty>
 	{:else}
-		<StatNumbers rows={[[{ value: plays, label: m.campaign_summary_play({ count: plays }) }]]} />
+		<StatNumbers
+			rows={[
+				[
+					record
+						? {
+								tally: allPlays,
+								label: m.campaign_summary_play({ count: plays }),
+								playsTitle: record.name
+							}
+						: { value: plays, label: m.campaign_summary_play({ count: plays }) }
+				]
+			]}
+		/>
 
 		<div class="space-y-2">
 			{#each tiers as t (t)}
@@ -104,12 +138,18 @@
 				{@const icon = clearIcon(st, t)}
 				<div class="border-primary-200 dark:border-primary-700 rounded border p-2.5">
 					<div class="flex items-center gap-2 text-sm">
-						<span class="w-16 shrink-0 font-semibold text-black dark:text-white"
-							>{difficultyLabel(t)}</span
+						<span
+							class="flex w-24 shrink-0 items-center gap-1.5 font-semibold text-black dark:text-white"
+							><DifficultyCoin difficulty={t as Difficulty} size="size-5" {tip} />{difficultyLabel(
+								t
+							)}</span
 						>
 						{#if !outcomes.campaign}
-							<span class="{tr?.plays ? COUNT_ACCENT : COUNT_MUTED} tabular-nums"
-								>{m.campaign_summary_tier_plays({ count: tr?.plays ?? 0 })}</span
+							<PlaysButton
+								tally={behind(tr?.plays ?? 0, tr?.playRefs?.plays, t)}
+								label={difficultyLabel(t)}
+								class="{tr?.plays ? COUNT_ACCENT : COUNT_MUTED} tabular-nums"
+								>{m.campaign_summary_tier_plays({ count: tr?.plays ?? 0 })}</PlaysButton
 							>
 						{:else}
 							<span
@@ -125,10 +165,17 @@
 							<span
 								class="text-primary-600 dark:text-primary-300 flex items-center gap-2 tabular-nums"
 							>
-								<span class={tr.wins ? COUNT_ACCENT : COUNT_MUTED}
-									>{m.campaigns_record_wins({ count: tr.wins })}</span
+								<PlaysButton
+									tally={behind(tr.wins, tr.playRefs?.wins, t)}
+									label={atTier(outcomeLabel('win'), t)}
+									class={tr.wins ? COUNT_ACCENT : COUNT_MUTED}
+									>{m.campaigns_record_wins({ count: tr.wins })}</PlaysButton
 								>
-								<span class={COUNT_MUTED}>{m.campaigns_record_losses({ count: tr.losses })}</span>
+								<PlaysButton
+									tally={behind(tr.losses, tr.playRefs?.losses, t)}
+									label={atTier(outcomeLabel('loss'), t)}
+									class={COUNT_MUTED}>{m.campaigns_record_losses({ count: tr.losses })}</PlaysButton
+								>
 								{#if tr.special > 0}
 									<span
 										role="img"
@@ -146,13 +193,32 @@
 						<div class="mt-2 flex flex-wrap gap-2.5">
 							{#each sortedEndings as e (e.key)}
 								{@const n = e.tally.byDifficulty[t] ?? 0}
-								<OutcomeFace
-									kind={e.kind}
-									reached={n > 0}
-									size="text-xl"
-									label="{capitalizeFirst(e.text)} — {reachDetail(n)}"
-									ending={endings ? { campaignCode: endings.family, key: e.key } : null}
-								/>
+								{@const refs = n && profile ? profile.countedPlays.at(e.tally.plays ?? [], t) : []}
+								{#if refs.length && profile?.countedPlays.available}
+									<button
+										type="button"
+										aria-haspopup="dialog"
+										class="cursor-pointer hover:opacity-70"
+										onclick={() =>
+											profile.countedPlays.open(atTier(capitalizeFirst(e.text), t), refs)}
+									>
+										<OutcomeFace
+											kind={e.kind}
+											reached
+											size="text-xl"
+											label="{capitalizeFirst(e.text)} — {reachDetail(n)}"
+											ending={endings ? { campaignCode: endings.family, key: e.key } : null}
+										/>
+									</button>
+								{:else}
+									<OutcomeFace
+										kind={e.kind}
+										reached={n > 0}
+										size="text-xl"
+										label="{capitalizeFirst(e.text)} — {reachDetail(n)}"
+										ending={endings ? { campaignCode: endings.family, key: e.key } : null}
+									/>
+								{/if}
 							{/each}
 						</div>
 					{/if}

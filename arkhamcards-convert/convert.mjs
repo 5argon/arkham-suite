@@ -124,7 +124,7 @@ if (values.into) {
 	writePeopleConfig(configPath, config);
 }
 
-const roster = new Map([doc.owner, ...doc.players].map((p) => [p.uid, p]));
+const roster = new Map([doc.owner, ...doc.players].filter(Boolean).map((p) => [p.uid ?? p.playerCode, p]));
 /** A player without the app stands in for an ArkhamCards account as `without-app:<name>`. */
 const withoutTheApp = new Map((config.withoutTheApp ?? []).map((p) => [`without-app:${p.name}`, p]));
 function uidOfAccount(account) {

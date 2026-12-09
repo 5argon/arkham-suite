@@ -52,6 +52,8 @@ These take things out of the compiled `.ahlifepro`.
 
 They leave your own profiles alone while you view them here. Once one is on, **Strip them in private profiles too** takes them out there as well. Every name and the full date are kept to start.
 
+Player names are never stripped. A player's name is public in every profile, the names of everyone they played with included: a campaign log sheet writes each player beside their investigator.
+
 ![The decks behind a count, with their names and full dates, then with names stripped and only month and year](./names-decks.webp)
 
 ![The Calendar, with campaign names and full dates, then with names stripped and the year only](./names-calendar.webp)
@@ -92,7 +94,7 @@ A Scenario Pack can be played on its own in Standalone Mode or as a side-story i
 
 ### Campaign Log Sheets
 
-**Show the campaign log sheets** puts a log sheet button on each campaign of the Calendar. It opens the campaign written on its official campaign log, as **Simulate Physical Log** does in the Logs tab. Off, the sheets are left out of the profile file, which keeps it a little smaller. It is on to start.
+**Show the campaign log sheets** puts a log sheet button on each campaign of the Calendar. It opens the campaign written on its official campaign log, as **Simulate Physical Log** does in the Logs tab. Each sheet names every player of its campaign. Off, the sheets are left out of the profile file, which keeps it a little smaller. It is on to start.
 
 ### Killed and Insane on the Campaign Log
 

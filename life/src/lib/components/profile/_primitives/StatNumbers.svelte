@@ -15,6 +15,8 @@ left.
 		/** Defaults to the tally's total; null or undefined shows a dash. */
 		value?: number | string | null;
 		tally?: Tally;
+		/** The title of the plays the tally lists when pressed; `label` by default. */
+		playsTitle?: string;
 		/** A breakdown for a value that is not a tally total. */
 		byDifficulty?: Record<string, number>;
 		/** What the value is out of, drawn small after it ("3 / 10"). */
@@ -139,7 +141,7 @@ left.
 								>
 									{#if s.tally && value === s.tally.total}<PlaysButton
 											tally={s.tally}
-											label={s.label}>{value}</PlaysButton
+											label={s.playsTitle ?? s.label}>{value}</PlaysButton
 										>{:else}{value}{/if}{@render outOf(s)}
 								</div>
 							{:else}

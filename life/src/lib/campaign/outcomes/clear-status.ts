@@ -246,6 +246,9 @@ export interface WinLossDifficultyRecord {
 	special: number;
 	/** Plays that reached the best ending of the version they were played in. */
 	best: number;
+	/** The plays behind `plays`, `wins`, `losses` and `special`, as indices into the logs segment's
+	 *  `playIds`. */
+	playRefs?: { plays: number[]; wins: number[]; losses: number[]; special: number[] };
 }
 /** The Return-to box's share of a combined campaign's plays. */
 export interface ReturnToShare {
@@ -302,10 +305,14 @@ export function buildWinLossRecord(
 			const t = (row.byDifficulty[tier] ??= { plays: 0, wins: 0, losses: 0, special: 0, best: 0 });
 			row.plays += 1;
 			t.plays += 1;
+			const refs = (t.playRefs ??= { plays: [], wins: [], losses: [], special: [] });
+			const index = rec.playIndex;
+			if (index !== undefined) refs.plays.push(index);
 			const state = playClearState(own, rec.recorded, rec);
 			if (state) {
 				row[WIN_LOSS_FIELD[state]] += 1;
 				t[WIN_LOSS_FIELD[state]] += 1;
+				if (index !== undefined) refs[WIN_LOSS_FIELD[state]].push(index);
 			} else row.inProgress += 1;
 			if (playReachedBest(own, rec.recorded, rec)) {
 				row.best += 1;

@@ -14,7 +14,7 @@ export default campaignWidgets(
 			id: 'ptcStranger',
 			slug: 'the-stranger',
 			label: m.widget_ptc_stranger,
-			nonLog: 'partial'
+			fullWidth: true
 		},
 		{
 			id: 'ptcChaosTokens',
@@ -73,7 +73,8 @@ export default campaignWidgets(
 		split('scenarioXp', 'resolutionCoverage'),
 		full('ptcDoubtConviction'),
 		full('ptcVips'),
-		split('ptcStranger', 'ptcChaosTokens'),
+		full('ptcStranger'),
+		full('ptcChaosTokens'),
 		full('ptcCurtainCall'),
 		split('ptcLastKing', 'ptcEchoes'),
 		split('ptcUnspeakableOath', 'ptcLostSoul'),

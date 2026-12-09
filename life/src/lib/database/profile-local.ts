@@ -509,7 +509,8 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 				: {}),
 			finishDate: c.finishDate,
 			startDate: c.startDate,
-			draft: c.draft
+			draft: c.draft,
+			players: c.participants.map((p) => ({ name: p.name, iconCardCode: p.iconCardCode }))
 		};
 	};
 	const counted = doc.campaigns.filter(
@@ -566,14 +567,20 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 	// Every play a count can be behind, by its campaign (a side story is its campaign's). Numbered
 	// before anything reads the records: a Return To record is folded once and the fold reused.
 	const playIds: string[] = [];
+	const playDifficulties: string[] = [];
 	const indices = new Map<string, number>();
-	const playIndexOf = (id: string | undefined): number | undefined => {
+	const playIndexOf = (id: string | undefined, difficulty: string): number | undefined => {
 		if (!id) return undefined;
 		let index = indices.get(id);
-		if (index === undefined) indices.set(id, (index = playIds.push(id) - 1));
+		if (index === undefined) {
+			indices.set(id, (index = playIds.push(id) - 1));
+			playDifficulties.push(difficulty);
+		}
 		return index;
 	};
-	for (const rec of records) rec.playIndex = playIndexOf(rec.campaignId);
+	for (const rec of records) rec.playIndex = playIndexOf(rec.campaignId, difficultyOf(rec));
+	/** A play already numbered. */
+	const numbered = (id: string | undefined) => (id === undefined ? undefined : indices.get(id));
 	const clearGrid = (recs: CampaignRecord[]) =>
 		buildFullClearGrid(recs, trackedProducts, mergeReturnTo, hideReturnTo);
 	// Side stories count only with their campaign. Without the Standalones section the plays still
@@ -589,7 +596,7 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 	const inserted = insertedSideStories(doc, records).filter(
 		(i) => scope.trackChallenges || !isChallengeScenario('side', i.play.scenario)
 	);
-	for (const i of inserted) i.rec.playIndex = playIndexOf(i.rec.campaignId);
+	for (const i of inserted) i.rec.playIndex = playIndexOf(i.rec.campaignId, difficultyOf(i.rec));
 	const standalonePlays = [
 		...subjectStandalones.flatMap((s) => {
 			const log = getCampaignLog(s.campaignCode);
@@ -597,7 +604,7 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 				? [
 						{
 							key: standaloneKey(s.campaignCode, s.scenario),
-							rec: { ...recordFor(s, log, scope.playerCodes), playIndex: playIndexOf(s.id) }
+							rec: { ...recordFor(s, log, scope.playerCodes), playIndex: playIndexOf(s.id, s.difficulty) }
 						}
 					]
 				: [];
@@ -610,6 +617,7 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 	const apart = scope.separateStandaloneMode;
 	return {
 		playIds,
+		playDifficulties,
 		achievements: buildAchievementsData(
 			records,
 			scope.hideUntrackedAchievements ? scope.trackedDifficulties : null,
@@ -631,12 +639,12 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 					subjectStandalones,
 					cardXpByCode(),
 					inserted.map((i) => i.play),
-					playIndexOf
+					numbered
 				)
 			: [],
 		standaloneBespoke: shown ? buildStandaloneBespoke(standalonePlays) : {},
 		standaloneModeOnly: apart
-			? buildStandaloneArchives(subjectStandalones, cardXpByCode(), [], playIndexOf)
+			? buildStandaloneArchives(subjectStandalones, cardXpByCode(), [], numbered)
 			: [],
 		standaloneModeOnlyBespoke: apart ? buildStandaloneBespoke(standaloneModePlays) : {},
 		rewards: buildRewards([...records, ...standalonePlays.map((p) => p.rec)]),
@@ -811,8 +819,7 @@ function metaSig(doc: DatabaseDocument, scope: ProfileScope): string {
 		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, scope))
 			continue;
 		const pids = c.participants
-			.map((p) => p.playerCode)
-			.sort()
+			.map((p) => `${p.playerCode}:${p.name}:${p.iconCardCode}`)
 			.join(',');
 		parts.push(
 			[

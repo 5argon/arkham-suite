@@ -27,8 +27,25 @@ export function campaignCodes(cycleCode, getCampaignLog) {
 const remaps = new Map();
 
 /**
+ * Renames curation doesn't hold. Return to the Path to Carcosa's data keeps its own ids only for
+ * the two scenarios it reprints in full; the rest go by the original's ids, where ArkhamCards names
+ * every one `return_to_…`.
+ */
+const CONVERTER_RENAMES = {
+	rtptc: {
+		return_to_echoes_of_the_past: 'echoes_of_the_past',
+		return_to_the_unspeakable_oath: 'the_unspeakable_oath',
+		return_to_a_phantom_of_truth: 'a_phantom_of_truth',
+		return_to_the_pallid_mask: 'the_pallid_mask',
+		return_to_black_stars_rise: 'black_stars_rise',
+		return_to_dim_carcosa: 'dim_carcosa'
+	}
+};
+
+/**
  * campaign-data's id for an ArkhamCards scenario id: curation renames a few (`torch` →
- * `the_gathering`) in its `scenarios` map; the rest are the same.
+ * `the_gathering`) in its `scenarios` map, {@link CONVERTER_RENAMES} a few more; the rest are the
+ * same.
  */
 export function dataScenarioId(dataCode, acScenarioId) {
 	if (!remaps.has(dataCode)) {
@@ -38,7 +55,7 @@ export function dataScenarioId(dataCode, acScenarioId) {
 		} catch {
 			// A campaign without a curation file renames nothing.
 		}
-		remaps.set(dataCode, map);
+		remaps.set(dataCode, { ...map, ...CONVERTER_RENAMES[dataCode] });
 	}
 	return remaps.get(dataCode)[acScenarioId] ?? acScenarioId;
 }

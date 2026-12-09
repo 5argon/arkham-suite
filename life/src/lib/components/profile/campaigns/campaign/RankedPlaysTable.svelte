@@ -108,7 +108,13 @@
 					<td class={widgetTableCell}>{@render squares(r.play.cards ?? [])}</td>
 				{/if}
 				<td class="{widgetTableCell} {WIDE_ONLY}">
-					<PlayedIn campaign={campaignOf(r.play)} date={r.play.date} named {tip} />
+					<PlayedIn
+						campaign={campaignOf(r.play)}
+						date={r.play.date}
+						named
+						showDifficulty={false}
+						{tip}
+					/>
 				</td>
 				<td class={widgetTableCell}>{@render squares(r.play.investigators)}</td>
 			{:else}

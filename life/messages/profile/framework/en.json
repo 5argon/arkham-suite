@@ -57,6 +57,10 @@
 	"framework_page_select_sub_profile": "Select a sub-profile of {name}",
 	"framework_page_sub_profile_of": "Sub-profile of",
 	"framework_page_sub_profile_not_found": "This is not among the sub-profiles of this profile.",
+	"framework_counted_plays_col_campaign": "Campaign",
+	"framework_counted_plays_col_date": "Date",
+	"framework_counted_plays_col_players": "Players",
+	"framework_counted_plays_col_investigators": "Investigators",
 	"framework_counted_plays_more": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],

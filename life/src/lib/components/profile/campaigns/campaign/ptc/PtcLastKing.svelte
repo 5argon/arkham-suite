@@ -1,4 +1,4 @@
-<!-- @component The Last King: how the dinner party ended, the Reality's Shadow fork, and the guests interviewed and slain there. -->
+<!-- @component The Last King: the Reality's Shadow fork, and the guests interviewed and slain there. -->
 <script lang="ts">
 	import type { CampaignPtc } from '$lib/campaign/campaigns/ptc';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
@@ -10,15 +10,6 @@
 	let { blob: ptc, ctx }: CampaignWidgetProps<CampaignPtc> = $props();
 	const lk = $derived(ptc?.lastKing);
 	const groups = $derived([
-		{
-			heading: m.campaign_ptc_lastking_resolution(),
-			nonLog: true,
-			stats: [
-				{ tally: lk?.survived, label: m.campaign_ptc_lastking_survived() },
-				{ tally: lk?.resigned, label: m.campaign_ptc_lastking_resigned() },
-				{ tally: lk?.defeated, label: m.campaign_ptc_lastking_defeated() }
-			]
-		},
 		{
 			heading: m.campaign_ptc_lastking_interlude(),
 			stats: [
@@ -32,9 +23,7 @@
 	const hasVips = $derived(
 		!!ptc && Object.keys(ptc.vipsInterviewed).length + Object.keys(slain ?? {}).length > 0
 	);
-	const hasData = $derived(
-		hasVips || groups.some((g) => !(g.nonLog && ctx.logOnly) && g.stats.some((s) => s.tally?.total))
-	);
+	const hasData = $derived(hasVips || groups.some((g) => g.stats.some((s) => s.tally?.total)));
 </script>
 
 <ScenarioInfo {ctx} empty={hasData ? null : m.campaign_ptc_lastking_empty()}>

@@ -99,14 +99,15 @@ function stripCountedDecks(payload: ProfilePayload): ProfilePayload {
 	};
 }
 
-/** A tally's plays (`Tally.plays`) and a standalone play's `playIndex`, wherever they are. */
+/** A tally's plays (`Tally.plays`), a win / loss record's `playRefs` and a standalone play's
+ *  `playIndex`, wherever they are. */
 function dropPlayRefs<T>(value: T): T {
 	if (Array.isArray(value)) return value.map(dropPlayRefs) as T;
 	if (!value || typeof value !== 'object') return value;
 	const tally = 'byDifficulty' in value && 'total' in value;
 	return Object.fromEntries(
 		Object.entries(value).flatMap(([key, v]) =>
-			key === 'playIndex' || (tally && key === 'plays' && Array.isArray(v))
+			key === 'playIndex' || key === 'playRefs' || (tally && key === 'plays' && Array.isArray(v))
 				? []
 				: [[key, dropPlayRefs(v)]]
 		)
@@ -114,7 +115,7 @@ function dropPlayRefs<T>(value: T): T {
 }
 
 function stripCountedPlays(payload: ProfilePayload): ProfilePayload {
-	return { ...dropPlayRefs(payload), playIds: [] };
+	return { ...dropPlayRefs(payload), playIds: [], playDifficulties: [] };
 }
 
 /** What each option takes out. A widget shows a campaign without a title by its campaign's name, and

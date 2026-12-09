@@ -13,6 +13,7 @@ import { scenarioMetaOf, scenarioVerdicts, type ResolutionVerdict } from '../uti
 import { bumpTally, emptyTally, ensureTally, type Tally } from '../utils/tally';
 import {
 	arrivalDoomFromRecord,
+	hasturVersionFromRecord,
 	echoesPlayerCountFromRecord,
 	oathVersionFromRecord,
 	pallidVersionFromRecord,
@@ -155,9 +156,10 @@ export function versionFromLog(scenarioId: string): boolean {
 /** Scenario id → how a play's version is identified. */
 export const VERSION_AXES: Record<string, VersionAxis | VersionAxis[]> = {
 	city_of_the_elder_things: choiceAxis('city_of_the_elder_things', 'city_version'),
-	// PtC: the Hastur faced (Extra) and the setup doom from the Stranger marks on arrival.
+	// PtC: the Act 2 version (Extra, else worked out from the log) and the setup doom from the
+	// Stranger marks on arrival.
 	dim_carcosa: [
-		choiceAxis('dim_carcosa', 'hastur_version'),
+		{ ...choiceAxis('dim_carcosa', 'hastur_version'), classify: hasturVersionFromRecord },
 		{ order: ['3', '2', '1', '0'], classify: arrivalDoomFromRecord, versionFromLog: false }
 	],
 	// PtC scenarios reached are known from their (Extra) resolutions, so none is log-only-safe.

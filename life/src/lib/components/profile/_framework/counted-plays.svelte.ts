@@ -21,6 +21,12 @@ export class CountedPlays {
 		if (plays.length) this.viewing = { title, plays };
 	};
 
+	/** The plays among `plays` at `difficulty`. */
+	at(plays: readonly number[], difficulty: string): number[] {
+		const p = this.#payload();
+		return p ? plays.filter((i) => p.playDifficulties[i] === difficulty) : [];
+	}
+
 	close = (): void => {
 		this.viewing = null;
 	};
