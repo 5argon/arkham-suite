@@ -26,6 +26,9 @@
 	import { preloader } from '$lib/preload/preloader.svelte';
 	import { parseProfileHandle, profileHandle } from '$lib/profile/profile-handle';
 	import type { ProfileScope } from '$lib/profile/profile-scope';
+	import type { ProfileSubject } from '$lib/profile/profile-types';
+	import { soloSubjectKey } from '$lib/profile/play-mode';
+	import { resolveProfileSettings } from '$lib/campaign/profile/profile-settings';
 	import { usePageToolbar } from '$lib/components/page-toolbar.svelte';
 	import { isHostedService } from '$lib/viewer/hosted-source';
 	import { viewer } from '$lib/viewer/viewer.svelte';
@@ -54,6 +57,7 @@
 	const base = $derived(`/p/${scope}/${handle}`);
 	const main = $derived(parseProfileHandle(handle).main);
 	const sub = $derived(parseProfileHandle(handle).sub);
+	const solo = $derived(parseProfileHandle(handle).solo);
 	/** Someone else's file this profile shows, once it is here. */
 	const viewed = $derived(isReadOnly ? viewer.fileOf(scope, main) : null);
 	const hosted = $derived(
@@ -65,11 +69,30 @@
 	const subjects = $derived(
 		isReadOnly ? viewer.subjects(viewed) : databaseStore.profileSubjects(main)
 	);
+	/** Whether a player of this profile has a solo play view: in the database, when it keeps them; in someone
+	 *  else's file, when it carries theirs. */
+	const hasSolo = (subject: ProfileSubject): boolean =>
+		subject.kind === 'player' &&
+		(isReadOnly
+			? !!viewed && viewer.hasSolo(viewed, subject.playerCode)
+			: !!databaseStore.doc &&
+				resolveProfileSettings(databaseStore.doc.profileSettings).separateSolo);
+	/** Each profile's pages, in its solo play view while this one is in its own and it has one. */
 	const profiles = $derived(
 		subjects.map((subject, i) => ({
 			subject,
-			base: `/p/${scope}/${profileHandle(main, i ? subject.playerCode : null)}`
+			base: `/p/${scope}/${profileHandle(main, i ? subject.playerCode : null, solo && hasSolo(subject))}`
 		}))
+	);
+	/** The subject whose pages show. */
+	const shownSubject = $derived(
+		subjects.find((s) => s.playerCode === (sub ?? main)) ?? subjects[0] ?? null
+	);
+	/** The switch between the subject's own view and its solo play view, when it has one. */
+	const soloSwitch = $derived(
+		shownSubject && hasSolo(shownSubject)
+			? { on: solo, other: `/p/${scope}/${profileHandle(main, sub, !solo)}` }
+			: null
 	);
 	/** The list this profile is in. */
 	const list = $derived(
@@ -81,12 +104,12 @@
 	/** The profile's payload with its own settings, before what this build and the viewer show. */
 	const built = $derived.by(() => {
 		const found =
-			sub !== null && !profiles.some((p) => p.base === base)
+			(sub !== null && !profiles.some((p) => p.base === base)) || (solo && !soloSwitch)
 				? null
 				: isReadOnly
-					? viewed && viewer.payload(viewed, sub)
+					? viewed && viewer.payload(viewed, sub, solo)
 					: databaseStore.doc
-						? databaseStore.getProfilePayload(sub ?? main)
+						? databaseStore.getProfilePayload(solo ? soloSubjectKey(sub ?? main) : (sub ?? main))
 						: null;
 		// The card forms follow the shown profile's taboo setting; they are kept apart for each, so a
 		// switch between profiles never mixes them.
@@ -132,6 +155,9 @@
 		get host() {
 			return sub === null ? null : (profiles[0] ?? null);
 		},
+		get solo() {
+			return soloSwitch;
+		},
 		get campaignsHiddenByViewer() {
 			return campaignsHiddenByViewer;
 		},
@@ -175,7 +201,18 @@
 {/snippet}
 
 {#snippet body()}
-	{#if !payload && sub !== null && profiles.length}
+	{#if !payload && solo && profiles.length}
+		<BorderedContainer>
+			<div class="flex flex-col items-center gap-3 p-8 text-center">
+				<HelpParagraph>{m.framework_page_solo_not_found()}</HelpParagraph>
+				<Button
+					highlighted
+					label={shownSubject?.name || m.common_unknown_profile()}
+					onClick={`/p/${scope}/${profileHandle(main, sub)}`}
+				/>
+			</div>
+		</BorderedContainer>
+	{:else if !payload && sub !== null && profiles.length}
 		<BorderedContainer>
 			<div class="flex flex-col items-center gap-3 p-8 text-center">
 				<HelpParagraph>{m.framework_page_sub_profile_not_found()}</HelpParagraph>

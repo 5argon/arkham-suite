@@ -210,11 +210,14 @@ const campaignPages = (c: RenderContext): Set<string> =>
 	new Set(c.payload.clearGrid.map((r) => r.family));
 
 /** Which endings each campaign reached. Campaign Overview counts the clears, so the title doesn't. */
-function clearGrid(rows: (p: ProfilePayload) => ClearGridRow[], chapter?: 1 | 2): WidgetRenderer {
+/** The campaign clear grid; in a solo play view switched to true solo, over true solo plays alone. */
+function clearGrid(chapter?: 1 | 2): WidgetRenderer {
 	const inChapterRow = (r: ClearGridRow) => inChapter(r.family, chapter);
 	return {
 		...widget(CampaignClearGrid, (c) => ({
-			grid: c.slice(rows(c.payload)).filter(inChapterRow),
+			grid: c
+				.slice(c.trueSoloOnly ? c.payload.trueSoloClearGrid : c.payload.clearGrid)
+				.filter(inChapterRow),
 			trackedDifficulties: c.payload.settings.trackedDifficulties,
 			endings: c.slice(c.payload.endings),
 			pageFamilies: campaignPages(c)
@@ -594,11 +597,9 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 			});
 		}
 	),
-	clearGrid: clearGrid((p) => p.clearGrid),
-	clearGridChapterOne: clearGrid((p) => p.clearGrid, 1),
-	clearGridChapterTwo: clearGrid((p) => p.clearGrid, 2),
-	soloClearGrid: clearGrid((p) => p.soloClearGrid),
-	trueSoloClearGrid: clearGrid((p) => p.trueSoloClearGrid),
+	clearGrid: clearGrid(),
+	clearGridChapterOne: clearGrid(1),
+	clearGridChapterTwo: clearGrid(2),
 	standalonesOverview,
 	standalonesOutcomesChapterOne: standalonesOutcomes('packOne'),
 	standalonesOutcomesChapterTwo: standalonesOutcomes('packTwo'),

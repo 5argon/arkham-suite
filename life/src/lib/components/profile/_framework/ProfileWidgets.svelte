@@ -19,6 +19,8 @@
 	import { WIDGET_RENDERERS, defaultWidgetTitle } from './widget-renderers';
 	import StandaloneScopeSwitch from './StandaloneScopeSwitch.svelte';
 	import { standaloneScope } from './standalone-scope.svelte';
+	import SoloScopeSwitch from './SoloScopeSwitch.svelte';
+	import { soloScope } from './solo-scope.svelte';
 
 	let {
 		rows,
@@ -68,6 +70,9 @@
 		settings.separateStandaloneMode &&
 		(def.standaloneScoped === true ||
 			(standaloneParsed?.catalogue === 'side' && !UNSCOPED.includes(def.id)));
+	/** A solo play view that counts true solo apart: the widgets that can carry the switch. */
+	const soloScopable = (def: WidgetDef): boolean =>
+		payload.soloView && settings.separateTrueSolo && def.soloScoped === true;
 	const blobs = $derived(
 		standalone
 			? {
@@ -131,6 +136,7 @@
 
 	function context(slot: WidgetSlot, def: WidgetDef): RenderContext {
 		const modeOnly = scopable(def) && standaloneScope.modeOnly;
+		const trueSoloOnly = soloScopable(def) && soloScope.trueSoloOnly;
 		const logOnly =
 			settings.logOnly === true || campaignLogOnly || slot.config?.ignoreNonLog === true;
 		return {
@@ -144,6 +150,7 @@
 			card,
 			blob: blobs ? (modeOnly ? blobs.mode : blobs.all) : campaignBlob,
 			modeOnly,
+			trueSoloOnly,
 			ctx: {
 				family,
 				scenario: def.scenario ?? null,
@@ -174,6 +181,7 @@
 			search={chapterSearch(renderer.search?.(c) ?? null, c)}
 		>
 			{#if scopable(def)}<StandaloneScopeSwitch />{/if}
+			{#if soloScopable(def)}<SoloScopeSwitch />{/if}
 			{#if def.nonLog === 'full' && c.ctx.logOnly}
 				<NonLogPlaceholder />
 			{:else}

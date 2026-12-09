@@ -175,7 +175,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'campaigns',
 		['campaignsHome'],
 		'campaignsHome',
-		wide
+		{ ...wide, soloScoped: true }
 	),
 	def(
 		'clearGridChapterOne',
@@ -186,6 +186,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'campaignsHome',
 		{
 			...wide,
+			soloScoped: true,
 			defaultHidden: true
 		}
 	),
@@ -198,30 +199,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'campaignsHome',
 		{
 			...wide,
-			defaultHidden: true
-		}
-	),
-	def(
-		'soloClearGrid',
-		'solo-campaign-clears',
-		m.widget_solo_clear_grid,
-		'campaigns',
-		['campaignsHome'],
-		'campaignsHome',
-		{
-			...wide,
-			defaultHidden: true
-		}
-	),
-	def(
-		'trueSoloClearGrid',
-		'true-solo-campaign-clears',
-		m.widget_true_solo_clear_grid,
-		'campaigns',
-		['campaignsHome'],
-		'campaignsHome',
-		{
-			...wide,
+			soloScoped: true,
 			defaultHidden: true
 		}
 	),

@@ -44,7 +44,7 @@ describe('hydrateCompiledProfile', () => {
 		expect(built.endings[0].endings[0].text).toBeTruthy();
 		expect(built.clearGrid[0].name).toBeTruthy();
 
-		const file = makeCompiledProfileFile(built.subject, built, '2026-01-01T00:00:00.000Z');
+		const file = makeCompiledProfileFile({ payload: built }, '2026-01-01T00:00:00.000Z');
 		// The artifact has the English stripped...
 		expect(JSON.stringify(file.profile)).not.toContain(built.achievements.families[0].name);
 		// ...and hydrating the (JSON-round-tripped) file restores the exact built payload.

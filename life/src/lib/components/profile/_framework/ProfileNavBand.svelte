@@ -29,6 +29,7 @@
 		base,
 		profiles = [],
 		host = null,
+		solo = null,
 		crumbs,
 		groups = [],
 		chooser,
@@ -40,6 +41,8 @@
 		profiles?: SwitchableProfile[];
 		/** The profile this one is a sub-profile of. */
 		host?: SwitchableProfile | null;
+		/** The switch to and from the player's solo play view, when they have one. */
+		solo?: { on: boolean; other: string } | null;
 		crumbs: Crumb[];
 		groups?: NavGroup[];
 		/** What a group's button opens in a modal; gets what closes it. */
@@ -86,6 +89,10 @@
 	const switching = new ProfileSwitching(() => bar);
 	/** The switch is a button per profile, which needs a line of its own on a phone. */
 	const wideSwitch = $derived(profiles.length > 0 && profiles.length <= PROFILE_BUTTONS);
+	/** Something sits beside the crumbs to switch with: the profiles, or the solo play view. */
+	const switches = $derived(profiles.length > 0 || !!solo);
+	/** The same page in the other view. */
+	const soloHref = $derived(solo ? solo.other + current.slice(base.length) : '');
 
 	/** The sticky row's height, for the page's anchors to stop below it. */
 	function tellHeight(node: HTMLElement) {
@@ -193,7 +200,7 @@
 			</li>
 		{/each}
 	</ol>
-	{#if profiles.length || scrolled}
+	{#if switches || scrolled}
 		<div
 			class="flex max-w-full items-stretch gap-2 {wideSwitch
 				? 'basis-full justify-between sm:basis-auto'
@@ -202,6 +209,28 @@
 			{#if profiles.length}
 				<ProfileSwitch {profiles} {base} {switching} compact={stuck} />
 			{/if}
+			{#if solo}
+				<a
+					href={soloHref}
+					data-sveltekit-reset="false"
+					data-sveltekit-replacestate
+					aria-current={solo.on ? 'true' : undefined}
+					onclick={(e) => {
+						tip.hide();
+						switching.start();
+						(e.currentTarget as HTMLElement).blur();
+					}}
+					onmouseenter={(e) =>
+						tip.showText(solo.on ? m.framework_page_solo_on() : m.framework_page_solo_off(), e)}
+					onmouseleave={tip.hide}
+					class="flex shrink-0 items-center justify-center border px-3 font-medium {stuck
+						? 'min-h-7 rounded-lg text-xs'
+						: 'min-h-9 rounded-xl text-sm'} {solo.on
+						? 'border-secondary-500 bg-secondary-500 dark:bg-secondary-600 text-white'
+						: 'border-primary-300 dark:border-primary-600 dark:bg-primary-950/40 hover:border-secondary-500 dark:hover:border-secondary-400 bg-white/70 text-black dark:text-white'}"
+					>{m.framework_page_solo()}</a
+				>
+			{/if}
 			{#if scrolled}
 				<!-- The icon alone on a phone and beside a switch, so the crumbs keep their line. -->
 				<button
@@ -209,7 +238,7 @@
 					aria-haspopup="dialog"
 					aria-label={m.framework_page_contents()}
 					onclick={openContents}
-					class="{profiles.length
+					class="{switches
 						? stuck
 							? SWITCH_SQUARE_COMPACT
 							: SWITCH_SQUARE
@@ -218,9 +247,7 @@
 							: pill} text-primary-700 dark:text-primary-200 flex shrink-0 cursor-pointer items-center justify-center gap-1.5"
 				>
 					<FaIcon icon={FaIconType.Contents} />
-					<span class="hidden {profiles.length ? '' : 'sm:inline'}"
-						>{m.framework_page_contents()}</span
-					>
+					<span class="hidden {switches ? '' : 'sm:inline'}">{m.framework_page_contents()}</span>
 				</button>
 			{/if}
 		</div>

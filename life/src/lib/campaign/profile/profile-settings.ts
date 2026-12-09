@@ -183,6 +183,14 @@ export interface ProfileSettings {
 	/** Challenge scenarios (Chapter 1's and Chapter 2's) count among the standalones, whichever
 	 *  products are tracked. */
 	trackChallenges: boolean;
+	/** A player's profile has a solo play view beside it: the same pages counting only their solo plays
+	 *  (true solo and multi-handed solo). */
+	separateSolo: boolean;
+	/** With `separateSolo`: solo plays count only in the solo play view, not in any other profile. */
+	excludeSoloFromMain: boolean;
+	/** With `separateSolo`: the solo play view's widgets that can count true solo plays alone get a switch
+	 *  to do so. */
+	separateTrueSolo: boolean;
 	/** Hide unearned achievements that need an untracked difficulty. */
 	hideUntrackedDifficultyAchievements: boolean;
 	/** Show the trauma, death and insanity recorded on campaign decks, on the Investigators pages. */
@@ -478,6 +486,9 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	showStandalones: true,
 	separateStandaloneMode: false,
 	trackChallenges: true,
+	separateSolo: false,
+	excludeSoloFromMain: false,
+	separateTrueSolo: false,
 	hideUntrackedDifficultyAchievements: true,
 	showTrauma: true,
 	showLogSheets: true,
@@ -624,6 +635,9 @@ export function resolveProfileSettings(
 		showStandalones: p.showStandalones !== false,
 		separateStandaloneMode: p.separateStandaloneMode === true,
 		trackChallenges: p.trackChallenges !== false,
+		separateSolo: p.separateSolo === true,
+		excludeSoloFromMain: p.excludeSoloFromMain === true,
+		separateTrueSolo: p.separateTrueSolo === true,
 		hideUntrackedDifficultyAchievements: p.hideUntrackedDifficultyAchievements !== false,
 		showTrauma: p.showTrauma !== false,
 		showLogSheets: p.showLogSheets !== false,

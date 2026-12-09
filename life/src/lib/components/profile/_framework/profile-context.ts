@@ -18,6 +18,9 @@ export interface ProfileContext {
 	readonly profiles: SwitchableProfile[];
 	/** The profile this one is a sub-profile of; null when it is not one. */
 	readonly host: SwitchableProfile | null;
+	/** The switch to and from the shown player's solo play view: whether it shows, and the URL prefix of the
+	 *  other view. Null when the player has none, and for a play group. */
+	readonly solo: { on: boolean; other: string } | null;
 	/** The viewer hides campaigns this profile shows (`spoiler-mode`): `payload.settings` has them
 	 *  off. */
 	readonly campaignsHiddenByViewer: boolean;

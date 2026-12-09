@@ -28,6 +28,8 @@ export interface RenderContext {
 	blob: unknown;
 	/** A standalone widget counts Standalone Mode plays alone (the switch the Standalones pages share). */
 	modeOnly: boolean;
+	/** A solo play view's widget counts true solo plays alone (the switch the solo play view's widgets share). */
+	trueSoloOnly: boolean;
 	/** Rows of the page's campaign, or every row on an aggregate page. */
 	slice<T extends { family: string }>(rows: T[]): T[];
 	/** The page campaign's row. */

@@ -407,9 +407,7 @@ export interface MetaSegment {
 export interface LogsSegment {
 	achievements: ProfileAchievementsData;
 	clearGrid: ClearGridRow[];
-	/** Over 1-player plays only (true solo + multi-handed solo). */
-	soloClearGrid: ClearGridRow[];
-	/** Over 1-player plays by a single deck. */
+	/** In a solo play view that counts true solo apart: `clearGrid` over true solo plays alone; else empty. */
 	trueSoloClearGrid: ClearGridRow[];
 	winLossRecord: WinLossRecord[];
 	endings: CampaignEndings[];
@@ -486,6 +484,8 @@ export interface ProfilePayload
 			| 'standaloneModeInvestigatorDecks'
 		> {
 	subject: ProfileSubject;
+	/** A player's solo play view: only their solo plays count. */
+	soloView: boolean;
 	summary: ProfileSummary;
 	/** Every deck with its campaign and outcome, newest first. */
 	deckHistory: DeckHistoryEntry[];

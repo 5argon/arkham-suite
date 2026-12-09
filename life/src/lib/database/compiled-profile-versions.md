@@ -10,3 +10,4 @@
 - 6: a multi-handed solo campaign, deck history campaign and standalone play gain `hands` (its numbered hands), shown as "2-Handed Solo". Optional, so older formats still read.
 - 7: a side-story play gains `hostId` (its campaign's id) so the Plays widget can open that campaign's log sheet. Optional.
 - 8: each deck's `xpPath` (XP spent by each version) becomes `earnedXp` (XP earned by each version), which the single card pages band removals and purchases by. Optional: an older file still reads, with all its removals and purchases at 0 XP.
+- 9: a player's file (and each player sub-profile's) can carry `solo`, their solo play view: the same profile counting only their solo plays, with `soloView: true`. `soloClearGrid` is gone (the solo play view's own `clearGrid` is it), and `trueSoloClearGrid` is filled only in a solo play view that counts true solo apart. An older file still reads, without a solo play view.

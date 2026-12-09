@@ -1,0 +1,43 @@
+---
+title: 'Solo Play'
+order: 7.5
+---
+
+Some players keep their solo campaigns apart from the ones they play with friends. A player's profile can have a **solo play view** for that: the same pages, counting only their solo plays. Turn it on with **Enable entering solo play view** in [Compile Settings](/guides/compile-settings#solo-play).
+
+## What is solo
+
+A campaign or standalone is solo when its player count is 1. The player count is on its **Players & Decks** tab, see [Player count](/guides/archive/editing#player-count).
+
+- **True solo** is one player with one deck.
+- **Multi-handed solo** is one player with more decks. Tick **Multi-Handed** and give each deck a hand number, and the play shows as 2-Handed Solo, 3-Handed Solo and so on.
+
+Both are solo. A multi-handed solo still counts each of its decks, as a play of that many players does.
+
+A detached deck has no player count, so it is never solo. It counts only outside the solo play view.
+
+## The solo play view
+
+The **Solo** button sits beside the player's profile, next to the switch between their profiles and sub-profiles. Press it on any page to see that page in the solo play view. Press it again to go back. It stays on as you move between pages, and between the player sub-profiles that have one.
+
+Everything in the solo play view counts solo plays only: Campaigns, Standalones, Player Cards and Investigators. A campaign, card or investigator lights up only when a solo play reached it.
+
+![Campaign Overview of 5argon, with every play, then in the solo play view: 6 campaigns, 4 true solo and 2 two-handed](./solo-view.webp)
+
+Play groups have no solo play view. A solo play has one player, so a group never played it together.
+
+A compiled `.ahlifepro` carries each player's solo play view, so whoever opens it can press the button too.
+
+## Solo plays everywhere else
+
+At first, solo plays also count in the player's own profile and in their play groups', as any play does. The solo play view only adds a way to see them alone.
+
+**Separate solo play stats from multiplayer play** takes them out of everywhere else. A campaign played solo no longer lights up the profile, and the decks of solo plays no longer count toward the cards and investigators. They count in the solo play view only.
+
+## True Solo Only
+
+**Track True Solo / Multi-Handed Solo separately** puts a switch on the solo play view's widgets that can count true solo plays alone. One switch moves them all, on every page of the solo play view.
+
+So far this is Campaign Outcomes and its Chapter 1 and Chapter 2 versions.
+
+![Campaign Outcomes in the solo play view. With True Solo + Multi-Handed Solo, The Path to Carcosa has a two-handed play. With True Solo Only it is gone](./true-solo.webp)

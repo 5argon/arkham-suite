@@ -34,6 +34,8 @@ export interface WidgetDef {
 	/** A Standalones home widget that, when the profile tracks Standalone Mode apart, can count
 	 *  Standalone Mode plays alone (the switch every widget of a standalone page has). */
 	standaloneScoped?: boolean;
+	/** In the solo play view, when the profile counts true solo apart, can count true solo plays alone. */
+	soloScoped?: boolean;
 	/** In the picker but placed by no default layout; a test holds every shared widget to it. */
 	defaultHidden?: boolean;
 	/** Tab art, a static path. */

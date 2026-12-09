@@ -58,6 +58,8 @@ export function hydrateCompiledProfile(file: CompiledProfileFile): ProfilePayloa
 
 	return {
 		...p,
+		// A file from before solo play views has none.
+		soloView: p.soloView === true,
 		settings: resolveProfileSettings(p.settings),
 		achievements: {
 			families: p.achievements.families.map((f) => {
@@ -78,7 +80,6 @@ export function hydrateCompiledProfile(file: CompiledProfileFile): ProfilePayloa
 			})
 		},
 		clearGrid: withFamilyName(p.clearGrid),
-		soloClearGrid: withFamilyName(p.soloClearGrid),
 		trueSoloClearGrid: withFamilyName(p.trueSoloClearGrid),
 		winLossRecord: withFamilyName(p.winLossRecord),
 		endings: p.endings.map((e) => ({

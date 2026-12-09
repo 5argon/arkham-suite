@@ -120,6 +120,9 @@
 	let showStandalones = $state(untrack(() => initialSettings.showStandalones));
 	let separateStandaloneMode = $state(untrack(() => initialSettings.separateStandaloneMode));
 	let trackChallenges = $state(untrack(() => initialSettings.trackChallenges));
+	let separateSolo = $state(untrack(() => initialSettings.separateSolo));
+	let excludeSoloFromMain = $state(untrack(() => initialSettings.excludeSoloFromMain));
+	let separateTrueSolo = $state(untrack(() => initialSettings.separateTrueSolo));
 	let hideExpert = $state(untrack(() => initialSettings.hideUntrackedDifficultyAchievements));
 	let showTrauma = $state(untrack(() => initialSettings.showTrauma));
 	let showLogSheets = $state(untrack(() => initialSettings.showLogSheets));
@@ -188,6 +191,8 @@
 	const RETURN_TO_SHOTS = BOTH.map(returnToShot);
 	/** The Standalones link on the profile's home page, and the reward a standalone earns. */
 	const STANDALONE_SHOTS = BOTH.map((on) => shot(`standalones-${onOff(on)}`));
+	const SOLO_SHOTS = BOTH.map((on) => shot(`solo-${onOff(on)}`));
+	const TRUE_SOLO_SHOTS = BOTH.map((on) => shot(`true-solo-${onOff(on)}`));
 	const standalonesPageShot = (separate: boolean, challenges: boolean) =>
 		shot(`standalones-page-s${bit(separate)}c${bit(challenges)}`);
 	const STANDALONES_PAGE_SHOTS = BOTH.flatMap((s) => BOTH.map((c) => standalonesPageShot(s, c)));
@@ -281,6 +286,9 @@
 			showStandalones,
 			separateStandaloneMode,
 			trackChallenges,
+			separateSolo,
+			excludeSoloFromMain,
+			separateTrueSolo,
 			hideUntrackedDifficultyAchievements: hideExpert,
 			showTrauma,
 			showLogSheets,
@@ -371,6 +379,51 @@
 				/>
 			</section>
 		{/if}
+
+		<section>
+			<SectionSeparator title={m.settings_solo_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_solo_description()}</p>
+			<SettingPreviews>
+				<SettingPreview src={shot(`solo-${onOff(separateSolo)}`)} variants={SOLO_SHOTS} />
+				{#if separateSolo && !playerCardsOnly}
+					<SettingPreview
+						src={shot(`true-solo-${onOff(separateTrueSolo)}`)}
+						variants={TRUE_SOLO_SHOTS}
+						caption={m.settings_solo_view_preview()}
+					/>
+				{/if}
+			</SettingPreviews>
+			<Checkbox
+				small
+				label={m.settings_separate_solo()}
+				bind:checked={separateSolo}
+				onChange={changed}
+			/>
+			{#if separateSolo}
+				<div class="mt-2">
+					<Checkbox
+						small
+						label={m.settings_exclude_solo()}
+						bind:checked={excludeSoloFromMain}
+						onChange={changed}
+					/>
+					<p class="text-primary-500 mt-1 text-xs">{m.settings_exclude_solo_description()}</p>
+				</div>
+				{#if !playerCardsOnly}
+					<div class="mt-2">
+						<Checkbox
+							small
+							label={m.settings_separate_true_solo()}
+							bind:checked={separateTrueSolo}
+							onChange={changed}
+						/>
+						<p class="text-primary-500 mt-1 text-xs">
+							{m.settings_separate_true_solo_description()}
+						</p>
+					</div>
+				{/if}
+			{/if}
+		</section>
 
 		<section>
 			<SectionSeparator title={m.settings_names_title()} />

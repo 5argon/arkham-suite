@@ -94,23 +94,25 @@ class Viewer {
 		return file ? [file.subject, ...(file.subProfiles ?? []).map((s) => s.subject)] : [];
 	}
 
+	/** Whether a file carries the solo play view of its subject or of one of its sub-profiles. */
+	hasSolo(file: CompiledProfileFile, playerCode: string): boolean {
+		return !!partOf(file, playerCode)?.solo;
+	}
+
 	/**
-	 * The payload of a file or one of its sub-profiles, hydrated once. Null when that sub-profile is
+	 * The payload of a file or one of its sub-profiles (or the solo play view of either), hydrated once. Null when that sub-profile is
 	 * not in it or it fails to hydrate. Writes no reactive state, so it is safe from a `$derived`.
 	 */
-	payload(file: CompiledProfileFile, sub: string | null): ProfilePayload | null {
-		const part =
-			sub === null || sub === file.subject.playerCode
-				? file
-				: file.subProfiles?.find((s) => s.subject.playerCode === sub);
-		if (!part) return null;
+	payload(file: CompiledProfileFile, sub: string | null, solo = false): ProfilePayload | null {
+		const part = partOf(file, sub);
+		if (!part || (solo && !part.solo)) return null;
 		let cache = this.#hydrated.get(file);
 		if (!cache) this.#hydrated.set(file, (cache = new Map()));
-		const key = sub ?? '';
+		const key = `${sub ?? ''}${solo ? '-solo' : ''}`;
 		if (!cache.has(key)) {
 			let payload: ProfilePayload | null = null;
 			try {
-				payload = hydrateCompiledProfile(part);
+				payload = hydrateCompiledProfile(solo ? { ...part, profile: part.solo! } : part);
 			} catch (e) {
 				console.error(`Profile ${part.subject.playerCode} could not be hydrated`, e);
 			}
@@ -118,6 +120,13 @@ class Viewer {
 		}
 		return cache.get(key) ?? null;
 	}
+}
+
+/** A file itself (`sub` null or its own subject) or one of its sub-profiles. */
+function partOf(file: CompiledProfileFile, sub: string | null): CompiledProfileFile | undefined {
+	return sub === null || sub === file.subject.playerCode
+		? file
+		: file.subProfiles?.find((s) => s.subject.playerCode === sub);
 }
 
 export const viewer = new Viewer();

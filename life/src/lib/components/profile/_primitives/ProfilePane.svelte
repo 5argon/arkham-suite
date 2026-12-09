@@ -90,6 +90,7 @@
 		base={ctx.base}
 		profiles={ctx.profiles}
 		host={ctx.host}
+		solo={ctx.solo}
 		crumbs={profileCrumbs(page.url.pathname, ctx.base, ctx.payload)}
 		groups={hidden || unknown ? [] : (nav?.(ctx.payload, ctx.base) ?? [])}
 		{chooser}

@@ -133,6 +133,7 @@ import { fillSheet } from '$lib/campaign/log-sheet/fill';
 import { hasLogSheet } from '$lib/campaign/log-sheet/sheets';
 import type { SlotValue } from '$lib/campaign/log-sheet/types';
 import { loadCampaignLog } from '$lib/campaign/records/campaign-log-source';
+import { parseSubjectKey, playModeCounts, type PlayMode } from '$lib/profile/play-mode';
 
 // ─── Subject resolution + filtering ──────────────────────────────────────────
 
@@ -145,9 +146,14 @@ export function subjectCodes(doc: DatabaseDocument, key: string): Set<string> | 
 	return new Set();
 }
 
-/** Who a payload is about plus the settings that decide which plays count. */
-interface ProfileScope {
+/** Whose plays count, and which of them by how many played. */
+interface Who {
 	playerCodes: Set<string> | null;
+	playMode: PlayMode;
+}
+
+/** Who a payload is about plus the settings that decide which plays count. */
+interface ProfileScope extends Who {
 	/** `null` tracks every product. */
 	trackedProducts: Product[] | null;
 	trackedDifficulties: Difficulty[];
@@ -167,13 +173,22 @@ interface ProfileScope {
 	showLogSheets: boolean;
 	/** Killed and insane investigators as photos on the log sheet. */
 	killedAndInsanePhotos: boolean;
+	/** The solo play view also counts true solo plays alone, for the widgets with a switch. */
+	trueSoloApart: boolean;
 }
 
 function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
 	const settings = resolveProfileSettings(doc.profileSettings);
 	const combine = settings.combineReturnTo === true;
+	const { code, solo } = parseSubjectKey(key);
 	return {
-		playerCodes: subjectCodes(doc, key),
+		playerCodes: subjectCodes(doc, code),
+		playMode: solo
+			? 'solo'
+			: settings.separateSolo && settings.excludeSoloFromMain
+				? 'multiplayer'
+				: 'all',
+		trueSoloApart: solo && settings.separateTrueSolo,
 		trackedProducts: trackedProductList(settings.untrackedProducts),
 		trackedDifficulties: settings.trackedDifficulties,
 		showStandalones: settings.showStandalones,
@@ -187,8 +202,13 @@ function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
 	};
 }
 
-function campaignInSubject(c: DocCampaign, playerCodes: Set<string> | null): boolean {
-	return playerCodes === null || c.participants.some((p) => playerCodes.has(p.playerCode));
+/** A play that counts for `who`: one they took part in, of the player count their profile counts. */
+function campaignInSubject(c: DocCampaign, who: Who): boolean {
+	const { playerCodes } = who;
+	return (
+		(playerCodes === null || c.participants.some((p) => playerCodes.has(p.playerCode))) &&
+		playModeCounts(who.playMode, resolvePlayerCount(c.playerCount, c.participants.length))
+	);
 }
 
 function deckInSubject(ownerCode: string | null, playerCodes: Set<string> | null): boolean {
@@ -280,13 +300,13 @@ function recordFor(
 }
 
 /** The subject's finished campaigns with a known campaign-data log; a draft feeds no statistic. */
-function subjectRecords(doc: DatabaseDocument, playerCodes: Set<string> | null): CampaignRecord[] {
+function subjectRecords(doc: DatabaseDocument, who: Who): CampaignRecord[] {
 	const records: CampaignRecord[] = [];
 	for (const c of doc.campaigns) {
-		if (c.draft || !campaignInSubject(c, playerCodes)) continue;
+		if (c.draft || !campaignInSubject(c, who)) continue;
 		const log = getCampaignLog(c.campaignCode);
 		if (!log) continue;
-		records.push(recordFor(c, log, playerCodes));
+		records.push(recordFor(c, log, who.playerCodes));
 	}
 	return records;
 }
@@ -402,7 +422,7 @@ function archiveVisible(c: DocCampaign): boolean {
 function onCalendar(c: DocCampaign, scope: ProfileScope): boolean {
 	return (
 		!c.draft &&
-		campaignInSubject(c, scope.playerCodes) &&
+		campaignInSubject(c, scope) &&
 		archiveVisible(c) &&
 		tierTracked(c.difficulty, scope.trackedDifficulties) &&
 		campaignTracked(c.campaignCode, scope.trackedProducts)
@@ -428,7 +448,7 @@ function buildLogSheets(
 
 /** The listed campaigns (drafts included) and the chronological calendar. */
 function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegment {
-	const { playerCodes, trackedDifficulties, trackedProducts } = scope;
+	const { trackedDifficulties, trackedProducts } = scope;
 	const toProfile = (c: DocCampaign): ProfileCampaign => {
 		const playerCount = resolvePlayerCount(c.playerCount, c.participants.length);
 		return {
@@ -450,7 +470,7 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 		(c) =>
 			c.campaignCode &&
 			getCampaignLog(c.campaignCode) &&
-			campaignInSubject(c, playerCodes) &&
+			campaignInSubject(c, scope) &&
 			tierTracked(c.difficulty, trackedDifficulties) &&
 			campaignTracked(c.campaignCode, trackedProducts)
 	);
@@ -483,7 +503,7 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 
 	const playDates: Record<string, number | null> = {};
 	for (const c of allRecords(doc)) {
-		if (c.draft || !campaignInSubject(c, playerCodes)) continue;
+		if (c.draft || !campaignInSubject(c, scope)) continue;
 		playDates[c.id] = c.finishDate ?? c.startDate ?? null;
 	}
 
@@ -493,12 +513,10 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegment {
 	const { trackedProducts, mergeReturnTo, hideReturnTo } = scope;
 	const records = filterTrackedRecords(
-		subjectRecords(doc, scope.playerCodes),
+		subjectRecords(doc, scope),
 		scope.trackedDifficulties,
 		trackedProducts
 	);
-	const soloRecords = records.filter((r) => r.playerCount === 1);
-	const trueSoloRecords = soloRecords.filter((r) => !r.multiHanded);
 	const clearGrid = (recs: CampaignRecord[]) =>
 		buildFullClearGrid(recs, trackedProducts, mergeReturnTo, hideReturnTo);
 	// Side stories count only with their campaign. Without the Standalones section the plays still
@@ -506,7 +524,7 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 	const subjectStandalones = doc.standalones.filter(
 		(s) =>
 			!s.draft &&
-			campaignInSubject(s, scope.playerCodes) &&
+			campaignInSubject(s, scope) &&
 			s.source === 'pack' &&
 			(scope.trackChallenges || !isChallengeScenario(s.campaignCode, s.scenario))
 	);
@@ -540,8 +558,7 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 				)
 			: { families: [] },
 		clearGrid: grid,
-		soloClearGrid: clearGrid(soloRecords),
-		trueSoloClearGrid: clearGrid(trueSoloRecords),
+		trueSoloClearGrid: scope.trueSoloApart ? clearGrid(records.filter((r) => !r.multiHanded)) : [],
 		winLossRecord: buildWinLossRecord(records, mergeReturnTo, hideReturnTo),
 		endings: buildEndings(
 			records,
@@ -584,7 +601,8 @@ function cardClassTraitLookup(): CardLookup {
 }
 
 /** Everything read from the subject's non-draft decks. */
-function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | null): CardsScan {
+function buildCardsSegment(doc: DatabaseDocument, who: Who): CardsScan {
+	const { playerCodes } = who;
 	const cardsInPlay: Record<CardCode, number> = {};
 	const investigatorsByCampaign: Record<string, CardCode[]> = {};
 	const specialistCodes = specialistCodeSet();
@@ -653,7 +671,7 @@ function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | nul
 	// A card played is a card played: standalone decks count too. A used-once context that
 	// lands on a standalone is dropped at assembly.
 	for (const c of allRecords(doc)) {
-		if (c.draft || !campaignInSubject(c, playerCodes)) continue;
+		if (c.draft || !campaignInSubject(c, who)) continue;
 		const campaignInvs = subjectInvestigators(c, playerCodes);
 		if (campaignInvs.length) investigatorsByCampaign[c.id] = campaignInvs;
 		const team = playInvestigators(c);
@@ -669,7 +687,8 @@ function buildCardsSegment(doc: DatabaseDocument, playerCodes: Set<string> | nul
 		}
 	}
 	const freeDeckDates: Record<string, number | null> = {};
-	for (const deck of doc.freeDecks) {
+	// A free deck was played by no count of players the profile knows: never solo.
+	for (const deck of who.playMode === 'solo' ? [] : doc.freeDecks) {
 		if (!deckInSubject(deck.ownerCode, playerCodes)) continue;
 		freeDeckDates[deck.id] = deck.date;
 		scanDeck(deck, {
@@ -722,13 +741,14 @@ function logsToken(c: DocCampaign): string {
 }
 
 function metaSig(doc: DatabaseDocument, scope: ProfileScope): string {
-	const { playerCodes, trackedDifficulties, trackedProducts } = scope;
+	const { trackedDifficulties, trackedProducts } = scope;
 	const parts: string[] = [
+		scope.playMode,
 		[...trackedDifficulties].sort().join(','),
 		trackedProducts === null ? 'ALL' : [...trackedProducts].sort().join(',')
 	];
 	for (const c of doc.campaigns) {
-		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, playerCodes))
+		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, scope))
 			continue;
 		const pids = c.participants
 			.map((p) => p.playerCode)
@@ -745,6 +765,7 @@ function metaSig(doc: DatabaseDocument, scope: ProfileScope): string {
 				c.draft,
 				c.displayInProfile,
 				c.playerCount,
+				c.multiHanded ?? false,
 				pids,
 				logsToken(c)
 			].join('§')
@@ -752,7 +773,7 @@ function metaSig(doc: DatabaseDocument, scope: ProfileScope): string {
 	}
 	// The standalone plays' dates feed `playDates`.
 	for (const s of doc.standalones) {
-		if (!campaignInSubject(s, playerCodes)) continue;
+		if (!campaignInSubject(s, scope)) continue;
 		parts.push(['SA', s.id, s.startDate, s.finishDate, s.draft].join('§'));
 	}
 	return hashString(parts.join('¶'));
@@ -814,8 +835,9 @@ function sheetToken(c: DocCampaign): string {
 }
 
 function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
-	const { playerCodes, trackedProducts, trackedDifficulties, mergeReturnTo, hideReturnTo } = scope;
+	const { trackedProducts, trackedDifficulties, mergeReturnTo, hideReturnTo } = scope;
 	const parts: string[] = [
+		`mode:${scope.playMode}:${scope.trueSoloApart ? 1 : 0}`,
 		trackedProducts === null ? 'ALL' : [...trackedProducts].sort().join(','),
 		[...trackedDifficulties].sort().join(','),
 		`merge:${mergeReturnTo ? 1 : 0}:${hideReturnTo ? 1 : 0}`,
@@ -824,13 +846,13 @@ function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 		`logSheets:${scope.showLogSheets ? 1 : 0}:${scope.killedAndInsanePhotos ? 1 : 0}`
 	];
 	for (const c of doc.campaigns) {
-		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, playerCodes))
+		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, scope))
 			continue;
 		parts.push(recordToken(c));
 		if (scope.showLogSheets) parts.push(sheetToken(c));
 	}
 	for (const s of doc.standalones) {
-		if (!campaignInSubject(s, playerCodes)) continue;
+		if (!campaignInSubject(s, scope)) continue;
 		parts.push(['SA', s.scenario, s.source, recordToken(s)].join('§'));
 	}
 	return hashString(parts.join('¶'));
@@ -857,10 +879,11 @@ function deckToken(
 	].join('§');
 }
 
-function cardsSig(doc: DatabaseDocument, playerCodes: Set<string> | null): string {
-	const parts: string[] = [];
+function cardsSig(doc: DatabaseDocument, who: Who): string {
+	const { playerCodes } = who;
+	const parts: string[] = [who.playMode];
 	for (const c of allRecords(doc)) {
-		if (c.draft || !campaignInSubject(c, playerCodes)) continue;
+		if (c.draft || !campaignInSubject(c, who)) continue;
 		let own = false;
 		for (const d of c.decks) {
 			if (!deckInSubject(d.ownerCode, playerCodes)) continue;
@@ -870,7 +893,7 @@ function cardsSig(doc: DatabaseDocument, playerCodes: Set<string> | null): strin
 		// Its decks' teammates are anyone's.
 		if (own) parts.push(['T', c.id, playInvestigators(c).join(',')].join('§'));
 	}
-	for (const d of doc.freeDecks) {
+	for (const d of who.playMode === 'solo' ? [] : doc.freeDecks) {
 		if (!deckInSubject(d.ownerCode, playerCodes)) continue;
 		parts.push(['F', d.id, d.date ?? '', deckToken(d)].join('§'));
 	}
@@ -886,7 +909,7 @@ export function segmentSignatures(
 	return {
 		meta: metaSig(doc, scope),
 		logs: logsSig(doc, scope),
-		cards: cardsSig(doc, scope.playerCodes)
+		cards: cardsSig(doc, scope)
 	};
 }
 
@@ -899,13 +922,15 @@ export function buildLogsSegmentFor(doc: DatabaseDocument, key: string): LogsSeg
 }
 
 export function buildCardsSegmentFor(doc: DatabaseDocument, key: string): CardsScan {
-	return buildCardsSegment(doc, subjectCodes(doc, key));
+	return buildCardsSegment(doc, profileScope(doc, key));
 }
 
 // ─── Assembly ────────────────────────────────────────────────────────────────
 
 /** A subject's display identity; cheap, so assembled fresh rather than cached. */
-export function buildSubjectIdentity(doc: DatabaseDocument, key: string): ProfileSubject {
+export function buildSubjectIdentity(doc: DatabaseDocument, subjectKey: string): ProfileSubject {
+	// A solo play view is its player's.
+	const key = parseSubjectKey(subjectKey).code;
 	if (key === ACCOUNT_SUBJECT) {
 		return {
 			kind: 'account',
@@ -937,7 +962,8 @@ export function buildSubjectIdentity(doc: DatabaseDocument, key: string): Profil
 }
 
 /** The player codes of a group subject's `members`, in their order; empty for any other subject. */
-export function subjectMemberCodes(doc: DatabaseDocument, key: string): string[] {
+export function subjectMemberCodes(doc: DatabaseDocument, subjectKey: string): string[] {
+	const key = parseSubjectKey(subjectKey).code;
 	if (key === ACCOUNT_SUBJECT || findPlayer(doc, key)) return [];
 	return findPlayGroup(doc, key)?.memberCodes ?? [];
 }
@@ -1004,7 +1030,9 @@ export function assemblePayload(
 	settings: ProfileSettings,
 	subject: ProfileSubject,
 	/** The player codes of the subject's `members`, in their order. */
-	memberCodes: string[]
+	memberCodes: string[],
+	/** The payload is a player's solo play view. */
+	soloView = false
 ): ProfilePayload {
 	const {
 		investigatorsByCampaign,
@@ -1043,6 +1071,7 @@ export function assemblePayload(
 			: [],
 		insightDecks: namedInsightDecks(seg.cards.insightDecks, history.deckHistory),
 		subject,
+		soloView,
 		summary: buildProfileSummary(seg.logs, seg.cards, history.investigatorCareers.length),
 		traumaTally: {
 			...seg.logs.traumaTally,
@@ -1073,6 +1102,7 @@ export function buildSubjectPayload(doc: DatabaseDocument, key: string): Profile
 		},
 		layoutsShown(resolveProfileSettings(doc.profileSettings)),
 		buildSubjectIdentity(doc, key),
-		subjectMemberCodes(doc, key)
+		subjectMemberCodes(doc, key),
+		parseSubjectKey(key).solo
 	);
 }

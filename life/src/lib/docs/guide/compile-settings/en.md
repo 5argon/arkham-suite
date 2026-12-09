@@ -29,6 +29,17 @@ For pen-and-paper players who skip the Extra tab. **Hide widgets and sections th
 
 ![The Dancing Mad widget of The Scarlet Keys. Off, with the Extra tab's R2, the victory points and the routes. On, only what the log tells: the same plays, results and variants, and R1 but not R2](./log-only.webp)
 
+### Solo Play
+
+**Enable entering solo play view** puts a **Solo** button beside each player's profile. It shows the same pages counting only that player's solo plays. A play with a player count of 1 is solo, played with one deck (true solo) or with more (multi-handed solo). Play groups have no solo play view. It is off to start. [Solo Play](/guides/solo-play) tells more.
+
+![A player's profile without the Solo button, then with it beside the switch between profiles](./solo.webp)
+
+These show once it is on. Both are off to start.
+
+- **Separate solo play stats from multiplayer play** takes solo plays out of every other profile, the player's own and their play groups', decks included. Off, solo plays count there too, as any play does.
+- **Track True Solo / Multi-Handed Solo separately** puts a switch on Campaign Outcomes in the solo play view, between True Solo + Multi-Handed Solo and True Solo Only.
+
 ### Names and Dates
 
 These take things out of the compiled `.ahlifepro`.

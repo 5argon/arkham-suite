@@ -21,6 +21,7 @@ import { makeCompiledProfileFile } from './compiled-profile';
 import { ACCOUNT_SUBJECT } from './profile-cache';
 import { standalonesToEntries } from '$lib/campaign/records/recorded-state';
 import { buildSubjectPayload, segmentSignatures } from './profile-local';
+import { soloSubjectKey } from '$lib/profile/play-mode';
 import type { ProfilePayload } from '$lib/profile/profile-types';
 import { databaseWithPlayer } from './test-database';
 
@@ -264,7 +265,7 @@ describe('stripping names and dates', () => {
 		updateRecordGeneral(doc, c.id, { finishDate: 1_000 });
 		doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, ...settings });
 		const payload = buildSubjectPayload(doc, doc.players[0].playerCode);
-		const file = makeCompiledProfileFile(payload.subject, payload, '');
+		const file = makeCompiledProfileFile({ payload: payload }, '');
 		return { screen: JSON.stringify(payload), file: JSON.stringify(file) };
 	};
 
@@ -307,7 +308,7 @@ describe('stripping names and dates', () => {
 			return buildSubjectPayload(doc, aCode);
 		};
 		const fileOf = (p: ProfilePayload) =>
-			makeCompiledProfileFile(p.subject, p, '').profile as ProfilePayload;
+			makeCompiledProfileFile({ payload: p }, '').profile as ProfilePayload;
 		expect(fileOf(payloadWith({})).deckHistory.some((d) => d.cards.length)).toBe(true);
 
 		const hidden = payloadWith({ showCountedDecks: false });
@@ -338,7 +339,7 @@ describe('stripping names and dates', () => {
 
 		const places = (p: ProfilePayload) =>
 			p.campaigns.map((c) => [c.id, c.startDate, c.finishDate]).sort();
-		const file = makeCompiledProfileFile(real.subject, real, '').profile as ProfilePayload;
+		const file = makeCompiledProfileFile({ payload: real }, '').profile as ProfilePayload;
 		const screen = payloadWith({ dateDetail: 'none', stripInPrivate: true });
 		for (const p of [file, screen]) {
 			expect(p.dateDetail).toBe('none');
@@ -353,7 +354,7 @@ describe('stripping names and dates', () => {
 			expect(p.deckHistory.every((d) => /^deck-\d+$/.test(d.id))).toBe(true);
 		}
 		// Stripping what is already stripped changes nothing.
-		expect(makeCompiledProfileFile(screen.subject, screen, '').profile).toEqual({
+		expect(makeCompiledProfileFile({ payload: screen }, '').profile).toEqual({
 			...file,
 			settings: screen.settings
 		});
@@ -371,7 +372,7 @@ describe('keeping only the month or the year of the dates', () => {
 		updateRecordGeneral(doc, c3.id, { finishDate: new Date(2025, 6, 9).getTime() });
 		doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, ...settings });
 		const p = buildSubjectPayload(doc, aCode);
-		const file = makeCompiledProfileFile(p.subject, p, '').profile as ProfilePayload;
+		const file = makeCompiledProfileFile({ payload: p }, '').profile as ProfilePayload;
 		const finish = (id: string) => file.campaigns.find((c) => c.id === id)!.finishDate!;
 		return { file, c1: finish(c1.id), c2: finish(c2.id), c3: finish(c3.id) };
 	};
@@ -512,6 +513,71 @@ describe('free decks (recorded without a campaign)', () => {
 		expect(s1.cards).not.toBe(s0.cards);
 		expect(s1.meta).toBe(s0.meta);
 		expect(s1.logs).toBe(s0.logs);
+	});
+});
+
+describe('solo plays', () => {
+	// C1 has Anna alone: a solo play. C2 has Anna and Bob.
+	const solo = (over: Partial<ProfileSettings> = {}) =>
+		JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, separateSolo: true, ...over });
+
+	it("a player's solo play view counts only their solo plays and the decks of those", () => {
+		const { doc, aCode, c1 } = build();
+		addFreeDecks(doc, aCode, [{ investigator: '01003', versions: version({ '01039': 1 }) }]);
+		doc.profileSettings = solo();
+		const view = buildSubjectPayload(doc, soloSubjectKey(aCode));
+		expect(view.soloView).toBe(true);
+		expect(view.subject).toMatchObject({ kind: 'player', playerCode: aCode });
+		expect(view.campaigns.map((c) => c.id)).toEqual([c1.id]);
+		expect(view.cardsInPlay['01021']).toBe(1);
+		// A free deck was played by no known count of players.
+		expect(view.cardsInPlay['01039']).toBeUndefined();
+	});
+
+	it('solo plays still count everywhere else, until they are kept to the solo play view', () => {
+		const { doc, aCode, c2 } = build();
+		doc.profileSettings = solo();
+		const main = buildSubjectPayload(doc, aCode);
+		expect(main.soloView).toBe(false);
+		expect(main.campaigns).toHaveLength(2);
+		expect(main.cardsInPlay['01021']).toBe(1);
+
+		doc.profileSettings = solo({ excludeSoloFromMain: true });
+		for (const key of [aCode, ACCOUNT_SUBJECT]) {
+			const p = buildSubjectPayload(doc, key);
+			expect(p.campaigns.map((c) => c.id)).toEqual([c2.id]);
+			expect(p.cardsInPlay['01021']).toBeUndefined();
+		}
+		expect(buildSubjectPayload(doc, soloSubjectKey(aCode)).cardsInPlay['01021']).toBe(1);
+	});
+
+	it('a multi-handed solo is solo, and true solo alone is counted only when asked', () => {
+		const { doc, aCode, c1 } = build();
+		doc.profileSettings = solo();
+		const key = soloSubjectKey(aCode);
+		expect(buildSubjectPayload(doc, key).trueSoloClearGrid).toEqual([]);
+
+		doc.profileSettings = solo({ separateTrueSolo: true });
+		const trueSolo = buildSubjectPayload(doc, key);
+		expect(trueSolo.trueSoloClearGrid).toEqual(trueSolo.clearGrid);
+
+		updateRecordGeneral(doc, c1.id, { multiHanded: true });
+		const handed = buildSubjectPayload(doc, key);
+		expect(handed.campaigns.map((c) => c.id)).toEqual([c1.id]);
+		const plays = (rows: typeof handed.clearGrid) => rows.find((r) => r.family === 'notz')?.plays;
+		expect([plays(handed.clearGrid), plays(handed.trueSoloClearGrid)]).toEqual([1, 0]);
+		// Only the solo play view counts it apart.
+		expect(buildSubjectPayload(doc, aCode).trueSoloClearGrid).toEqual([]);
+	});
+
+	it('the play mode is part of every signature', () => {
+		const { doc, aCode } = build();
+		doc.profileSettings = solo();
+		const main = segmentSignatures(doc, aCode);
+		const view = segmentSignatures(doc, soloSubjectKey(aCode));
+		expect(view.meta).not.toBe(main.meta);
+		expect(view.logs).not.toBe(main.logs);
+		expect(view.cards).not.toBe(main.cards);
 	});
 });
 

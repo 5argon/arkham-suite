@@ -15,7 +15,12 @@ import type { HostedSource } from '$lib/viewer/hosted-source';
 
 import type { ImportPlan } from './arkham-build-import';
 import { insertSharedRecords } from './campaign-share';
-import { makeCompiledProfileFile, type CompiledProfileFile } from './compiled-profile';
+import {
+	makeCompiledProfileFile,
+	type CompiledPayloads,
+	type CompiledProfileFile
+} from './compiled-profile';
+import { parseSubjectKey, soloSubjectKey } from '$lib/profile/play-mode';
 import * as ops from './document';
 import type {
 	CampaignLogEntry,
@@ -240,12 +245,23 @@ export class DatabaseStore {
 	/** The compiled profile of one person or group with their sub-profiles; null for the account. */
 	compileProfile(subjectCode: string): CompiledProfileFile | null {
 		if (subjectCode === ACCOUNT_SUBJECT) return null;
-		const payload = this.getProfilePayload(subjectCode);
-		if (!payload) return null;
+		const compiled = this.#withSolo(subjectCode);
+		if (!compiled) return null;
 		const subProfiles = this.profileSubjects(subjectCode)
 			.slice(1)
-			.flatMap((s) => this.getProfilePayload(s.playerCode) ?? []);
-		return makeCompiledProfileFile(payload.subject, payload, new Date().toISOString(), subProfiles);
+			.flatMap((s) => this.#withSolo(s.playerCode) ?? []);
+		return makeCompiledProfileFile(compiled, new Date().toISOString(), subProfiles);
+	}
+
+	/** A subject's payload, and a player's solo play view too when the profile keeps one. */
+	#withSolo(code: string): CompiledPayloads | null {
+		const payload = this.getProfilePayload(code);
+		if (!payload) return null;
+		const solo =
+			payload.subject.kind === 'player' && payload.settings.separateSolo
+				? this.getProfilePayload(soloSubjectKey(code))
+				: null;
+		return solo ? { payload, solo } : { payload };
 	}
 
 	// ─── Bookmarks ───────────────────────────────────────────────────────────
@@ -531,10 +547,12 @@ export class DatabaseStore {
 	// ─── Profile precompute cache ────────────────────────────────────────────
 
 	#subjectKeys(doc: DatabaseDocument): string[] {
+		const solo = resolveProfileSettings(doc.profileSettings).separateSolo;
 		return [
 			ACCOUNT_SUBJECT,
 			...doc.players.map((p) => p.playerCode),
-			...doc.playGroups.map((g) => g.playerCode)
+			...doc.playGroups.map((g) => g.playerCode),
+			...(solo ? doc.players.map((p) => soloSubjectKey(p.playerCode)) : [])
 		];
 	}
 
@@ -600,8 +618,9 @@ export class DatabaseStore {
 	}
 
 	/**
-	 * The payload for `'__account__'`, a roster player code or a play group code: the cached segments when
-	 * current, else built fresh. Never writes, so it is safe from a `$derived`.
+	 * The payload for `'__account__'`, a roster player code, a play group code or a player's solo play view
+	 * (`soloSubjectKey`): the cached segments when current, else built fresh. Never writes, so it is
+	 * safe from a `$derived`.
 	 */
 	getProfilePayload(key: string = ACCOUNT_SUBJECT): ProfilePayload | null {
 		const doc = this.doc;
@@ -619,7 +638,8 @@ export class DatabaseStore {
 					{ meta: sub.meta.data, logs: sub.logs.data, cards: sub.cards.data },
 					layoutsShown(resolveProfileSettings(doc.profileSettings)),
 					buildSubjectIdentity(doc, key),
-					subjectMemberCodes(doc, key)
+					subjectMemberCodes(doc, key),
+					parseSubjectKey(key).solo
 				);
 			}
 		}

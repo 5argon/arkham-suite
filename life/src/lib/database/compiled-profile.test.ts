@@ -93,7 +93,7 @@ function payload(): ProfilePayload {
 				owned: true
 			} as never
 		],
-		soloClearGrid: [],
+		soloView: false,
 		trueSoloClearGrid: [],
 		winLossRecord: [
 			{
@@ -335,7 +335,7 @@ describe('compiled profile file (envelope)', () => {
 		// In real use the envelope subject IS the payload's subject (downloadCompiledProfile
 		// passes payload.subject), so model that here.
 		const groupPayload: ProfilePayload = { ...payload(), subject };
-		const file = makeCompiledProfileFile(subject, groupPayload, compiledAt);
+		const file = makeCompiledProfileFile({ payload: groupPayload }, compiledAt);
 		expect(file.kind).toBe('arkham-life-compiled-profile');
 		expect(file.version).toBe(COMPILED_PROFILE_VERSION);
 		expect(file.compiledAt).toBe(compiledAt);
@@ -346,8 +346,10 @@ describe('compiled profile file (envelope)', () => {
 		expect(file.profile.subject.members).toEqual(subject.members);
 	});
 
+	const main = (): ProfilePayload => ({ ...payload(), subject });
+
 	it('round-trips through JSON and validates', () => {
-		const file = makeCompiledProfileFile(subject, payload(), compiledAt);
+		const file = makeCompiledProfileFile({ payload: main() }, compiledAt);
 		const parsed = parseCompiledProfileFile(JSON.parse(JSON.stringify(file)));
 		expect(parsed).toEqual(file);
 	});
@@ -357,10 +359,13 @@ describe('compiled profile file (envelope)', () => {
 			...payload(),
 			subject: { kind: 'player', playerCode, name: playerCode, iconCardCode: null, members: [] }
 		});
-		const file = makeCompiledProfileFile(subject, payload(), compiledAt, [sub('a'), sub('b')]);
+		const file = makeCompiledProfileFile({ payload: main() }, compiledAt, [
+			{ payload: sub('a') },
+			{ payload: sub('b') }
+		]);
 		expect(file.subProfiles?.map((f) => f.subject.playerCode)).toEqual(['a', 'b']);
 		expect(parseCompiledProfileFile(JSON.parse(JSON.stringify(file)))).toEqual(file);
-		expect(makeCompiledProfileFile(subject, payload(), compiledAt)).not.toHaveProperty(
+		expect(makeCompiledProfileFile({ payload: main() }, compiledAt)).not.toHaveProperty(
 			'subProfiles'
 		);
 
@@ -376,6 +381,16 @@ describe('compiled profile file (envelope)', () => {
 		expect(() =>
 			parseCompiledProfileFile({ ...file, subProfiles: [{ ...a, subject: undefined }] })
 		).toThrow(DatabaseError);
+	});
+
+	it("carries a player's solo play view beside their profile, and a sub-profile's beside its own", () => {
+		const solo: ProfilePayload = { ...main(), soloView: true };
+		const file = makeCompiledProfileFile({ payload: main(), solo }, compiledAt, [
+			{ payload: main(), solo }
+		]);
+		expect(file.solo).toEqual(stripCompiledProfile(solo));
+		expect(file.subProfiles?.[0].solo).toEqual(stripCompiledProfile(solo));
+		expect(makeCompiledProfileFile({ payload: main() }, compiledAt)).not.toHaveProperty('solo');
 	});
 
 	it('rejects unrecognizable, newer and too-old files with a code', () => {

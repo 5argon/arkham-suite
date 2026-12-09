@@ -10,7 +10,7 @@ import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types'
 import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
 
 /** Bumped on every breaking change to the file's shape; see compiled-profile-versions.md. */
-export const COMPILED_PROFILE_VERSION = 8;
+export const COMPILED_PROFILE_VERSION = 9;
 
 /** The oldest format whose blob shapes the current widgets read. */
 const MIN_COMPILED_PROFILE_VERSION = 4;
@@ -41,7 +41,6 @@ export function stripCompiledProfile(p: ProfilePayload) {
 			}))
 		},
 		clearGrid: p.clearGrid.map(withoutName),
-		soloClearGrid: p.soloClearGrid.map(withoutName),
 		trueSoloClearGrid: p.trueSoloClearGrid.map(withoutName),
 		winLossRecord: p.winLossRecord.map(withoutName),
 		endings: p.endings.map((e) => ({
@@ -70,25 +69,37 @@ export interface CompiledProfileFile {
 	compiledAt: string;
 	subject: ProfileSubject;
 	profile: CompiledProfile;
+	/** A player's solo play view, when the profile keeps one: the same profile counting only their solo
+	 *  plays. */
+	solo?: CompiledProfile;
 	/** The profiles that go along with a player's, each a whole file of its own that has none. Only a
 	 *  player's file has any, and never one of the same subject. */
 	subProfiles?: CompiledProfileFile[];
 }
 
+/** A subject's payload and, for a player who keeps one, their solo play view's. */
+export interface CompiledPayloads {
+	payload: ProfilePayload;
+	solo?: ProfilePayload;
+}
+
+const compiledBody = (p: ProfilePayload): CompiledProfile =>
+	stripCompiledProfile(stripPayload(p, p.settings));
+
 export function makeCompiledProfileFile(
-	subject: ProfileSubject,
-	payload: ProfilePayload,
+	{ payload, solo }: CompiledPayloads,
 	compiledAt: string,
-	subProfiles: ProfilePayload[] = []
+	subProfiles: CompiledPayloads[] = []
 ): CompiledProfileFile {
 	return {
 		kind: 'arkham-life-compiled-profile',
 		version: COMPILED_PROFILE_VERSION,
 		compiledAt,
-		subject,
-		profile: stripCompiledProfile(stripPayload(payload, payload.settings)),
+		subject: payload.subject,
+		profile: compiledBody(payload),
+		...(solo ? { solo: compiledBody(solo) } : {}),
 		...(subProfiles.length
-			? { subProfiles: subProfiles.map((p) => makeCompiledProfileFile(p.subject, p, compiledAt)) }
+			? { subProfiles: subProfiles.map((p) => makeCompiledProfileFile(p, compiledAt)) }
 			: {})
 	};
 }

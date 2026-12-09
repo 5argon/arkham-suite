@@ -291,6 +291,15 @@ inputs or decks): `'full'` makes the framework render a placeholder in log-only 
 means the widget hides its non-log parts when `ctx.logOnly` (e.g. `nonLog` stat groups). Audited
 campaigns are listed in `profile-widgets.test.ts`.
 
+## solo play view
+
+A player's solo play view (`separateSolo`, URL handle `…-solo`, cache key `soloSubjectKey`) is the same
+payload built over their solo plays only (`playMode` in `profile-local.ts`), so a widget needs nothing
+to work there. A widget that can also count true solo plays alone sets `soloScoped: true` on its
+definition, reads `c.trueSoloOnly` in its renderer, and takes its true-solo numbers from a payload
+field filled only when `scope.trueSoloApart` (as `trueSoloClearGrid`). The framework draws the shared
+switch.
+
 ## Campaigns and player cards settings
 
 A profile can hide its campaigns, its player cards (Player Cards and Investigators), or both
