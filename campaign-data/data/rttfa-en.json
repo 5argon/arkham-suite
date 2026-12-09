@@ -149,7 +149,7 @@
       "text": "the fabric of time is unwoven."
     },
     "campaign_notes.turned_back_time": {
-      "text": "the investigarors turned back time."
+      "text": "the investigators turned back time."
     },
     "campaign_notes.earned_alejandros_trust": {
       "text": "the investigators have earned Alejandro’s trust."
@@ -263,5 +263,58 @@
     "sticky_goop": "Sticky Goop",
     "key_of_eztli": "Key of Eztli",
     "mysterious_scepter": "Mysterious Scepter"
+  },
+  "scenarioChoices": {
+    "return_to_the_untamed_wilds.supplies_bought_start": {
+      "label": "Supplies purchased at the start of the campaign"
+    },
+    "return_to_threads_of_fate.supplies_bought": {
+      "label": "Supplies purchased"
+    },
+    "return_to_the_doom_of_eztli.retries": {
+      "label": "Times you replayed The Doom of Eztli"
+    },
+    "return_to_heart_of_the_elders_part_1.retries": {
+      "label": "Times you replayed Heart of the Elders, Part 1"
+    },
+    "return_to_threads_of_fate.act_ab": {
+      "label": "Which stage of the act “a/b” deck was in play?",
+      "options": {
+        "act_1": "Act 1a",
+        "act_2": "Act 2a",
+        "act_3": "Act 3a",
+        "completed": "Act 3b was completed."
+      }
+    },
+    "return_to_threads_of_fate.act_cd": {
+      "label": "Which stage of the act “c/d” deck was in play?",
+      "options": {
+        "act_1": "Act 1c",
+        "act_2": "Act 2c",
+        "act_3": "Act 3c",
+        "completed": "Act 3d was completed."
+      }
+    },
+    "return_to_threads_of_fate.act_ef": {
+      "label": "Which stage of the act “e/f” deck was in play?",
+      "options": {
+        "act_1": "Act 1e",
+        "act_2": "Act 2e",
+        "act_3": "Act 3e",
+        "completed": "Act 3f was completed."
+      }
+    },
+    "return_to_threads_of_fate.act_gh": {
+      "label": "Which stage of the act “g/h” deck was in play?",
+      "options": {
+        "act_1": "Act 1g",
+        "act_2": "Act 2g",
+        "act_3": "Act 3g",
+        "completed": "Act 3h was completed."
+      }
+    },
+    "return_to_the_city_of_archives.yithian_aftermath": {
+      "label": "Investigators who must use the Body of a Yithian for the remainder of the campaign"
+    }
   }
 }

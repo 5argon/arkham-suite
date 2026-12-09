@@ -136,7 +136,7 @@
       "text": "the fabric of time is unwoven."
     },
     "campaign_notes.turned_back_time": {
-      "text": "the investigarors turned back time."
+      "text": "the investigators turned back time."
     },
     "campaign_notes.earned_alejandros_trust": {
       "text": "the investigators have earned Alejandro’s trust."
@@ -279,10 +279,46 @@
       "label": "Investigators who gained the Poisoned weakness"
     },
     "the_city_of_archives.yithian_aftermath": {
-      "label": "Investigators who suffered the Yithian aftermath"
+      "label": "Investigators who must use the Body of a Yithian for the remainder of the campaign"
     },
     "the_depths_of_yoth.final_depth": {
       "label": "Final depth reached"
+    },
+    "the_untamed_wilds.supplies_bought_start": {
+      "label": "Supplies purchased at the start of the campaign"
+    },
+    "threads_of_fate.supplies_bought": {
+      "label": "Supplies purchased"
+    },
+    "heart_of_the_elders_part_1.retries": {
+      "label": "Times you replayed Heart of the Elders, Part 1"
+    },
+    "threads_of_fate.act_ab": {
+      "label": "Which stage of the act “a/b” deck was in play?",
+      "options": {
+        "act_1": "Act 1a",
+        "act_2": "Act 2a",
+        "act_3": "Act 3a",
+        "completed": "Act 3b was completed."
+      }
+    },
+    "threads_of_fate.act_cd": {
+      "label": "Which stage of the act “c/d” deck was in play?",
+      "options": {
+        "act_1": "Act 1c",
+        "act_2": "Act 2c",
+        "act_3": "Act 3c",
+        "completed": "Act 3d was completed."
+      }
+    },
+    "threads_of_fate.act_ef": {
+      "label": "Which stage of the act “e/f” deck was in play?",
+      "options": {
+        "act_1": "Act 1e",
+        "act_2": "Act 2e",
+        "act_3": "Act 3e",
+        "completed": "Act 3f was completed."
+      }
     }
   },
   "specialInteractions": {

@@ -316,7 +316,7 @@ export interface ScenarioChoice {
    * "Targets" tally) — `options` is empty and the value is bounded by
    * {@link min}/{@link max}.
    */
-  control?: 'dropdown' | 'radio' | 'counter' | 'cards';
+  control?: 'dropdown' | 'radio' | 'counter' | 'cards' | 'supplies';
   /** For `counter` control: inclusive lower bound (default 0). */
   min?: number;
   /** For `counter` control: inclusive upper bound. */
@@ -330,6 +330,12 @@ export interface ScenarioChoice {
    * code(s); multiple selections are joined with commas in the recorded value.
    */
   cardFilter?: { types?: string[]; subtypes?: string[]; traits?: string[]; codes?: string[] };
+  /**
+   * For the `supplies` control: the `supplies` log section whose items (and costs) each investigator
+   * buys, e.g. The Forgotten Age's purchases. The recorded value is every purchase as
+   * `<investigator>.<item>=<count>`, comma-joined.
+   */
+  section?: string;
   /**
    * Where this choice sits in the editor's end-of-scenario flow, relative to the two universal
    * fields (the resolution reached + the victory-display / experience total) — mirroring the order

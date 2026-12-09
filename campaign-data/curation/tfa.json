@@ -327,7 +327,7 @@
     "the_city_of_archives": [
       {
         "id": "yithian_aftermath",
-        "label": "Investigators who suffered the Yithian aftermath",
+        "label": "Investigators who must use the Body of a Yithian for the remainder of the campaign",
         "after": "resolution",
         "control": "cards",
         "options": [],
