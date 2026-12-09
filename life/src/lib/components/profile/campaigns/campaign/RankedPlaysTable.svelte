@@ -87,7 +87,11 @@
 		{#snippet row(r)}
 			<td class="{widgetTableCell} {TEXT} tabular-nums">
 				<span class="flex items-center gap-1.5 whitespace-nowrap">
-					<DifficultyCoin difficulty={r.difficulty as Difficulty} size="size-5" {tip} />{r.rank}
+					<DifficultyCoin
+						difficulty={r.difficulty as Difficulty}
+						size="size-5"
+						{tip}
+					/>{m.campaign_ranked_rank({ n: r.rank })}
 					<!-- On a phone the score joins this line, and opens the log in place of the campaign. -->
 					<span class="{STACKED_ONLY} ml-2 items-baseline gap-1.5">
 						{#if r.play}{@render score(r.play)}<span class="text-primary-500 text-xs"

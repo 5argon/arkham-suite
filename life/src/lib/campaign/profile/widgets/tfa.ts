@@ -58,8 +58,9 @@ export default campaignWidgets(
 		{ id: 'tfaTurnBackTime', slug: 'turn-back-time', scenario: 'turn_back_time', fullWidth: true }
 	],
 	() => [
-		split('overview', 'tfaCompanions'),
+		split('overview', 'specialInteractions'),
 		split('scenarioXp', 'resolutionCoverage'),
+		full('tfaCompanions'),
 		full('tfaVengeance'),
 		split('tfaHarbinger', 'tfaPoison'),
 		full('tfaSupplies'),
@@ -69,7 +70,6 @@ export default campaignWidgets(
 		full('tfaArchives'),
 		split('tfaYoth', 'tfaAeons'),
 		full('tfaTurnBackTime'),
-		full('specialInteractions'),
 		full('achievements')
 	]
 );

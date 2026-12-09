@@ -80,8 +80,8 @@ export const buildExcelsior = defineStandalonePage<StandaloneMeh>(MEH_RULES, (pl
 	for (const p of plays) {
 		const id = culpritOf(p);
 		if (!id) continue;
-		bumpTally(culprits[id].plays, p.difficulty);
-		if (solved(p)) bumpTally(culprits[id].solved, p.difficulty);
+		bumpTally(culprits[id].plays, p);
+		if (solved(p)) bumpTally(culprits[id].solved, p);
 	}
 	const told = (p: Play) => p.choice(S, 'choose_inspector_monroe') === 'tell_truth';
 	const lied = (p: Play) => p.choice(S, 'choose_inspector_monroe') === 'lie';

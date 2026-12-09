@@ -404,7 +404,7 @@ export function buildEndings(
 			const own = getCampaignLog(rec.campaignCode);
 			const reached = own ? playEnding(own, rec.recorded, rec) : null;
 			const target = reached ? byKey.get(reached.key) : undefined;
-			if (target) bumpTally(target.tally, difficultyOf(rec));
+			if (target) bumpTally(target.tally, { difficulty: difficultyOf(rec), rec });
 		}
 		const endings = [...byKey.values()];
 		if (!endings.length) continue;

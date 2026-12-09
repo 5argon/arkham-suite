@@ -57,6 +57,16 @@
 	"framework_page_select_sub_profile": "Select a sub-profile of {name}",
 	"framework_page_sub_profile_of": "Sub-profile of",
 	"framework_page_sub_profile_not_found": "This is not among the sub-profiles of this profile.",
+	"framework_counted_plays_more": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "{count} more play the profile doesn't list.",
+				"countPlural=other": "{count} more plays the profile doesn't list."
+			}
+		}
+	],
 	"framework_page_solo": "Solo",
 	"framework_page_solo_on": "Exit solo play view",
 	"framework_page_solo_off": "Enter solo play view",

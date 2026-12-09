@@ -19,6 +19,8 @@
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { setProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import { LogSheetViewer } from '$lib/components/profile/_framework/log-sheet-viewer.svelte';
+	import { CountedPlays } from '$lib/components/profile/_framework/counted-plays.svelte';
+	import CountedPlaysModal from '$lib/components/profile/_framework/CountedPlaysModal.svelte';
 	import CampaignLogModal from '$lib/components/campaign/log-sheet/CampaignLogModal.svelte';
 	import { countTaboo } from '$lib/campaign/utils/card-forms';
 	import { shownSettings } from '$lib/campaign/profile/profile-settings';
@@ -153,6 +155,7 @@
 		}
 	});
 	const logSheet = new LogSheetViewer(() => payload?.logSheets ?? {});
+	const countedPlays = new CountedPlays(() => payload);
 	setProfileContext({
 		get payload() {
 			return payload;
@@ -175,7 +178,8 @@
 		get campaignsHiddenByViewer() {
 			return campaignsHiddenByViewer;
 		},
-		logSheet
+		logSheet,
+		countedPlays
 	});
 
 	const tail = $derived(page.url.pathname.slice(base.length).split('/').filter(Boolean));
@@ -295,6 +299,8 @@
 		{@render body()}
 	{/if}
 </MarginFull>
+
+<CountedPlaysModal viewer={countedPlays} />
 
 <CampaignLogModal
 	isOpen={logSheet.viewing !== null}

@@ -49,6 +49,8 @@ export interface CampaignRecord {
 	standalones?: StandaloneEntry[];
 	/** The database campaign id; joins deck-derived data at payload assembly. */
 	campaignId?: string;
+	/** Its campaign's index in the profile's `playIds`, which a count records it by (`Tally.plays`). */
+	playIndex?: number;
 	/** TDE interconnected play: composite keys transcribed from the sibling campaign's log. */
 	linked?: ReadonlySet<string>;
 }

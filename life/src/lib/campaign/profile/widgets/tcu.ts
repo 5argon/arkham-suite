@@ -34,8 +34,9 @@ export default campaignWidgets(
 		}
 	],
 	() => [
-		split('overview', 'tcuAllegiance'),
+		split('overview', 'specialInteractions'),
 		split('scenarioXp', 'resolutionCoverage'),
+		full('tcuAllegiance'),
 		full('tcuMissingPersons'),
 		full('tcuMementos'),
 		split('tcuWitchingHour', 'tcuDoorstep'),
@@ -43,7 +44,6 @@ export default campaignWidgets(
 		split('tcuGreaterGood', 'tcuClutches'),
 		full('tcuUnion'),
 		full('tcuEndings'),
-		full('specialInteractions'),
 		full('achievements')
 	]
 );

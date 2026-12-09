@@ -217,28 +217,28 @@ export const buildEoe = defineCampaignBuilder<CampaignEoe>('eoe', (plays, log) =
 
 	for (const p of plays) {
 		const victim = p.rec.nameChoices?.[CRASH_KEY];
-		if (victim) bumpTally(ensureTally(killed, victim), p.difficulty);
+		if (victim) bumpTally(ensureTally(killed, victim), p);
 		for (const d of demonKeys)
-			if (p.has(d.key)) bumpTally(ensureTally(demons, d.member), p.difficulty);
+			if (p.has(d.key)) bumpTally(ensureTally(demons, d.member), p);
 
 		const statuses = p.rec.recorded.partnerStatuses?.[TEAM_SECTION];
 		if (statuses)
 			for (const id of team) {
 				const st = statuses[id];
-				if (!st?.has('name_crossed')) bumpTally(ensureTally(survived, id), p.difficulty);
+				if (!st?.has('name_crossed')) bumpTally(ensureTally(survived, id), p);
 				if (st?.has('mia') && st.has('mia_crossed'))
-					bumpTally(ensureTally(rescued, id), p.difficulty);
+					bumpTally(ensureTally(rescued, id), p);
 			}
 
 		for (const { id } of EOE_SUPPLIES) {
 			const key = `${SUPPLIES_SECTION}.${id}`;
-			if (p.has(key) && !p.crossed(key)) bumpTally(ensureTally(supplies, id), p.difficulty);
+			if (p.has(key) && !p.crossed(key)) bumpTally(ensureTally(supplies, id), p);
 		}
-		for (const { id } of EOE_CAMPS) if (p.has(id)) bumpTally(ensureTally(camped, id), p.difficulty);
+		for (const { id } of EOE_CAMPS) if (p.has(id)) bumpTally(ensureTally(camped, id), p);
 		for (const { id } of EOE_MEMORY_LOCATIONS)
-			if (banished(p, id)) bumpTally(ensureTally(locations, id), p.difficulty);
+			if (banished(p, id)) bumpTally(ensureTally(locations, id), p);
 		for (const { id } of EOE_MEMORY_ENEMIES)
-			if (banished(p, id)) bumpTally(ensureTally(enemies, id), p.difficulty);
+			if (banished(p, id)) bumpTally(ensureTally(enemies, id), p);
 	}
 
 	const campaignsWithRuns = (n: number) =>

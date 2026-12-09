@@ -43,10 +43,17 @@
 				{#snippet row(r)}
 					<td class="{widgetTableCell} align-middle"><CardLine card={r.card} hideQuantity /></td>
 					<td class="{widgetTableCell} text-right align-middle tabular-nums">
-						<TimesCount tally={r.survived} class={COUNT_MUTED} />
+						<TimesCount
+							tally={r.survived}
+							class={COUNT_MUTED}
+							label="{r.card.name} — {m.campaign_dwl_sacrifices_survived()}"
+						/>
 					</td>
 					<td class="{widgetTableCell} text-right align-middle tabular-nums">
-						<TimesCount tally={r.sacrificed} />
+						<TimesCount
+							tally={r.sacrificed}
+							label="{r.card.name} — {m.campaign_dwl_sacrifices_sacrificed()}"
+						/>
 					</td>
 				{/snippet}
 			</WidgetTable>

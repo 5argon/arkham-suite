@@ -20,6 +20,7 @@ export { default as CountWithBreakdown } from './CountWithBreakdown.svelte';
 export { default as FinishDate } from './FinishDate.svelte';
 export { default as Highscore } from './Highscore.svelte';
 export { default as HoverTip } from './HoverTip.svelte';
+export { default as PlaysButton } from './PlaysButton.svelte';
 export { default as TipCardSquare } from './TipCardSquare.svelte';
 export { default as UsedShare } from './UsedShare.svelte';
 export { default as IconTrack } from './IconTrack.svelte';

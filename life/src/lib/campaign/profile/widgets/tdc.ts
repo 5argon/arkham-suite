@@ -37,8 +37,9 @@ export default campaignWidgets(
 		}
 	],
 	() => [
-		split('overview', 'tdcFold'),
+		split('overview', 'specialInteractions'),
 		split('scenarioXp', 'resolutionCoverage'),
+		full('tdcFold'),
 		full('tdcGlyphWall'),
 		split('tdcArtifacts', 'tdcTasks'),
 		split('tdcOneLastJob', 'tdcWesternWall'),
@@ -46,7 +47,6 @@ export default campaignWidgets(
 		split('tdcGrandVault', 'tdcCourtOfAncients'),
 		split('tdcObsidianCanyons', 'tdcSepulchre'),
 		full('tdcDoom'),
-		full('specialInteractions'),
 		full('achievements')
 	]
 );

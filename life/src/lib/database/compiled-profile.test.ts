@@ -95,6 +95,7 @@ function payload(): ProfilePayload {
 			} as never
 		],
 		soloView: false,
+		playIds: [],
 		winLossRecord: [
 			{
 				family: 'eoe',

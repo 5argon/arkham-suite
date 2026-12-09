@@ -89,7 +89,7 @@
 			<td class="{widgetTableCell} text-primary-500 whitespace-nowrap">
 				{m.campaign_tsk_version_short({ version: r.version })}
 			</td>
-			<td class="{widgetTableCell} text-right tabular-nums"><TimesCount tally={r.reached} /></td>
+			<td class="{widgetTableCell} text-right tabular-nums"><TimesCount tally={r.reached} label={r.label} /></td>
 		{/snippet}
 	</WidgetTable>
 	{#each boards as b (b.id)}

@@ -127,10 +127,10 @@ export const buildBoa = defineCampaignBuilder<CampaignBoa>('boa', (plays, log) =
 	for (const p of plays) {
 		for (const s of BOA_SUSPECTS) {
 			const t = suspects[s.id];
-			if (p.has(codexNote(s.codex))) bumpTally(t.interrogated, p.difficulty);
+			if (p.has(codexNote(s.codex))) bumpTally(t.interrogated, p);
 			if (p.has(harbingerNote(s.id))) {
-				bumpTally(t.harbinger, p.difficulty);
-				if (p.has(SERVANT_UNMASKED_IN_FINALE)) bumpTally(t.unmaskedInFinale, p.difficulty);
+				bumpTally(t.harbinger, p);
+				if (p.has(SERVANT_UNMASKED_IN_FINALE)) bumpTally(t.unmaskedInFinale, p);
 			}
 		}
 	}

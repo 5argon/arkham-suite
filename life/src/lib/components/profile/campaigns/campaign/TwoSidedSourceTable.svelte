@@ -32,12 +32,20 @@
 			/>
 			{#each spec.sides as side (side.key)}
 				<td class="{widgetTableCell} text-right tabular-nums">
-					<TimesCount tally={s.sides[side.key]} class={side.tint} />
+					<TimesCount
+						tally={s.sides[side.key]}
+						class={side.tint}
+						label="{spec.sourceName(s.scenario)} — {side.label}"
+					/>
 				</td>
 			{/each}
 			{#if s.neutral}
 				<td class="{widgetTableCell} text-right tabular-nums">
-					<TimesCount tally={s.neutral} class="text-primary-500" />
+					<TimesCount
+						tally={s.neutral}
+						class="text-primary-500"
+						label="{spec.sourceName(s.scenario)} — {spec.neutralColumn}"
+					/>
 				</td>
 			{:else}
 				<td class="{widgetTableCell} text-primary-400 text-right">

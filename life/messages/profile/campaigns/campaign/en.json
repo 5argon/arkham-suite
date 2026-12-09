@@ -1,5 +1,17 @@
 {
 	"campaign_ranked_col_rank": "#",
+	"campaign_ranked_rank": [
+		{
+			"declarations": ["input n"],
+			"selectors": ["n"],
+			"match": {
+				"n=1": "1st",
+				"n=2": "2nd",
+				"n=3": "3rd",
+				"n=*": "{n}th"
+			}
+		}
+	],
 	"campaign_ranked_col_campaign": "Campaign",
 	"campaign_ranked_col_investigators": "Investigators",
 	"$schema": "https://inlang.com/schema/inlang-message-format",

@@ -282,8 +282,8 @@ function epilogueTally(plays: Play[]) {
 	for (const p of plays) {
 		const ft = TSK_FOUNDATION_TRUST.filter((e) => tallyEntryPresent(p, e));
 		const cd = TSK_CELL_DECEPTION.filter((e) => tallyEntryPresent(p, e));
-		for (const e of ft) bumpTally(ensureTally(foundationTrustTally, e.id), p.difficulty);
-		for (const e of cd) bumpTally(ensureTally(cellDeceptionTally, e.id), p.difficulty);
+		for (const e of ft) bumpTally(ensureTally(foundationTrustTally, e.id), p);
+		for (const e of cd) bumpTally(ensureTally(cellDeceptionTally, e.id), p);
 		if (!p.has('cell_was_given_a_permanent_position') && !p.has('cell_was_dismantled')) continue;
 		foundationTrustMax = Math.max(foundationTrustMax ?? 0, ft.length);
 		cellDeceptionMax = Math.max(cellDeceptionMax ?? 0, cd.length);
@@ -324,7 +324,7 @@ function chaosBag(runs: Run[]) {
 				scenarioChoices
 			)
 		);
-		for (const a of acts) bumpTally(ensureTally(bagActCounts, a.id), p.difficulty);
+		for (const a of acts) bumpTally(ensureTally(bagActCounts, a.id), p);
 		const bag = recorded.finalChaosBag;
 		if (!bag || (bag['tablet'] === undefined && bag['elder_thing'] === undefined)) continue;
 		const run: TskBagRun = {
@@ -392,7 +392,7 @@ function coterieVote(runs: Run[]) {
 
 	for (const { p, route, date, judgment } of runs) {
 		if (!judgment) continue;
-		bumpTally(ensureTally(judgments, judgment), p.difficulty);
+		bumpTally(ensureTally(judgments, judgment), p);
 		const votes = { yea: 0, nay: 0, silent: 0 };
 		for (const [member, info] of members) {
 			const vote =
@@ -402,17 +402,17 @@ function coterieVote(runs: Run[]) {
 						info.defaultVote);
 			// Razin Farhi's `absent` default: he votes only when a transition fires.
 			if (!vote || vote === 'absent') continue;
-			bumpTally(ensureTally((voteTransitions[member] ??= {}), vote), p.difficulty);
+			bumpTally(ensureTally((voteTransitions[member] ??= {}), vote), p);
 			if (vote === 'yea') votes.yea += 1;
 			if (vote === 'nay') votes.nay += 1;
 			if (vote === 'silent') votes.silent += 1;
 			if (vote === 'yea' && enemyIds.has(member))
-				bumpTally(ensureTally(finaleEnemies, member), p.difficulty);
+				bumpTally(ensureTally(finaleEnemies, member), p);
 			if (vote === 'nay' && allyIds.has(member))
-				bumpTally(ensureTally(finaleAllies, member), p.difficulty);
+				bumpTally(ensureTally(finaleAllies, member), p);
 		}
 		if (enemyIds.has('redGlovedMan'))
-			bumpTally(ensureTally(finaleEnemies, 'redGlovedMan'), p.difficulty);
+			bumpTally(ensureTally(finaleEnemies, 'redGlovedMan'), p);
 		// Abstain counts for neither side, lowering both leads.
 		consider('yeaOverNay', votes.yea - votes.nay, route, date);
 		consider('nayOverYea', votes.nay - votes.yea, route, date);
@@ -450,14 +450,14 @@ function scarletKeys(plays: Play[], keyIds: string[]) {
 		for (const [keyId, bearers] of Object.entries(p.rec.scarletKeyBearers ?? {})) {
 			const k = byId.get(keyId);
 			if (!k) continue;
-			bumpTally(k.obtained, p.difficulty);
+			bumpTally(k.obtained, p);
 			if (date >= (obtainedDate[keyId] ?? -Infinity)) {
 				obtainedDate[keyId] = date;
 				k.obtainedBearer = bearers[bearers.length - 1] ?? null;
 			}
 			const mine = bearers.find((c) => own.has(canonInvestigator(c)));
 			if (!mine) continue;
-			bumpTally(k.borne, p.difficulty);
+			bumpTally(k.borne, p);
 			if (date >= (borneDate[keyId] ?? -Infinity)) {
 				borneDate[keyId] = date;
 				k.borneBearer = mine;
@@ -471,7 +471,7 @@ function scarletKeys(plays: Play[], keyIds: string[]) {
 			const got = keyObtainedFromScenario(p, scenarioId);
 			if (got === null) continue;
 			const k = (keyObtained[scenarioId] ??= { obtained: emptyTally() });
-			if (got) bumpTally(k.obtained, p.difficulty);
+			if (got) bumpTally(k.obtained, p);
 		}
 	}
 	return { keys, keyObtained };
@@ -487,7 +487,7 @@ function sanguineTargets(runs: Run[]) {
 			: choiceNumber(p, 'sanguine_shadows', 'targets');
 		if (count === undefined || !Number.isInteger(count)) continue;
 		const e = (out[count] ??= { runs: emptyTally(), route: null });
-		bumpTally(e.runs, p.difficulty);
+		bumpTally(e.runs, p);
 		if (date >= (latest[count] ?? -Infinity)) {
 			latest[count] = date;
 			e.route = route;
@@ -554,7 +554,7 @@ function act2Setup(plays: Play[]): Record<string, Tally> {
 	const out: Record<string, Tally> = {};
 	for (const p of plays) {
 		const layout = p.choice('dealings_in_the_dark', 'act_2_setup');
-		if (layout) bumpTally(ensureTally(out, layout), p.difficulty);
+		if (layout) bumpTally(ensureTally(out, layout), p);
 	}
 	return out;
 }

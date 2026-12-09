@@ -77,6 +77,8 @@ export interface StandalonePlay {
 	hostFamily: string | null;
 	/** That campaign's id, to open its log sheet. */
 	hostId?: string;
+	/** Its place in the logs segment's `playIds`, which counts behind a count list. */
+	playIndex?: number;
 	/** How many players (a side-story's campaign's); null when not said. */
 	players: number | null;
 	/** A 1-player play where one person piloted several decks. */
@@ -138,33 +140,36 @@ function recordDecks(
 /** Folds one play into its scenario's accumulator; returns its verdict. */
 function addPlay(
 	acc: Acc,
-	play: Omit<StandalonePlay, 'verdict'> & { victoryDisplay: number | null }
+	play: Omit<StandalonePlay, 'verdict'> & { victoryDisplay: number | null },
+	playIndex?: number
 ): StandaloneVerdict | null {
-	const { difficulty, resolution } = play;
-	bumpTally(acc.plays, difficulty);
+	const { resolution } = play;
+	const who = { difficulty: play.difficulty, rec: { playIndex } };
+	bumpTally(acc.plays, who);
 	const verdict = standaloneVerdict(resolution, acc.outcomes);
 	if (resolution) {
 		let t = acc.tallies.get(resolution);
 		if (!t) acc.tallies.set(resolution, (t = emptyTally()));
-		bumpTally(t, difficulty);
+		bumpTally(t, who);
 	}
 	if (play.victoryDisplay != null)
 		acc.bestVictoryDisplay = Math.max(acc.bestVictoryDisplay ?? 0, play.victoryDisplay);
 	if (verdict === 'won') {
 		acc.won += 1;
-		bumpTally(acc.wins, difficulty);
+		bumpTally(acc.wins, who);
 	} else if (verdict === 'lost') {
 		acc.lost += 1;
-		bumpTally(acc.losses, difficulty);
+		bumpTally(acc.losses, who);
 	}
 	acc.history.push({
 		date: play.date,
-		difficulty,
+		difficulty: play.difficulty,
 		resolution,
 		verdict,
 		investigators: play.investigators,
 		hostFamily: play.hostFamily,
 		...(play.hostId ? { hostId: play.hostId } : {}),
+		...(playIndex !== undefined ? { playIndex } : {}),
 		players: play.players,
 		...(play.multiHanded ? { multiHanded: true as const } : {}),
 		...(play.hands ? { hands: play.hands } : {})
@@ -231,7 +236,9 @@ export const playersOf = (
 export function buildStandaloneArchives(
 	records: StandaloneRecord[],
 	xpByCode: Map<string, number>,
-	inserted: readonly InsertedStandalonePlay[] = []
+	inserted: readonly InsertedStandalonePlay[] = [],
+	/** A play's index in the profile's `playIds`, by its campaign's (or its own) id. */
+	playIndexOf: (id: string | undefined) => number | undefined = () => undefined
 ): StandaloneArchiveStat[] {
 	const byScenario = new Map<string, Acc>();
 	const accFor = (scenario: string, source: Acc['source'], catalogueCode: string): Acc => {
@@ -266,19 +273,23 @@ export function buildStandaloneArchives(
 		const acc = accFor(scenario, rec.source, rec.campaignCode);
 		acc.archivePlays += 1;
 		const extras = readExtras(rec.logs, scenario);
-		const verdict = addPlay(acc, {
-			date: rec.finishDate ?? null,
-			difficulty: rec.difficulty,
-			resolution: extras.resolution ?? null,
-			victoryDisplay: numberOf(extras.xp),
-			investigators: rec.decks.map((d) => d.investigator.investigatorCode),
-			hostFamily: null,
-			...playersOf(
-				resolvePlayerCount(rec.playerCount, rec.participants.length),
-				rec.multiHanded,
-				numberedHands(rec.multiHanded, rec.decks)
-			)
-		});
+		const verdict = addPlay(
+			acc,
+			{
+				date: rec.finishDate ?? null,
+				difficulty: rec.difficulty,
+				resolution: extras.resolution ?? null,
+				victoryDisplay: numberOf(extras.xp),
+				investigators: rec.decks.map((d) => d.investigator.investigatorCode),
+				hostFamily: null,
+				...playersOf(
+					resolvePlayerCount(rec.playerCount, rec.participants.length),
+					rec.multiHanded,
+					numberedHands(rec.multiHanded, rec.decks)
+				)
+			},
+			playIndexOf(rec.id)
+		);
 		const earned = numberOf(extras.earnedXp);
 		if (earned != null) acc.bestEarnedXp = Math.max(acc.bestEarnedXp ?? 0, earned);
 
@@ -298,7 +309,7 @@ export function buildStandaloneArchives(
 		let host = acc.insertions.get(play.hostFamily);
 		if (!host) acc.insertions.set(play.hostFamily, (host = { plays: 0, lost: 0 }));
 		host.plays += 1;
-		if (addPlay(acc, play) === 'lost') host.lost += 1;
+		if (addPlay(acc, play, playIndexOf(play.hostId)) === 'lost') host.lost += 1;
 	}
 
 	const out: StandaloneArchiveStat[] = [];

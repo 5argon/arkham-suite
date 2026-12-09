@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { getCampaignLog, outcomeSignals } from '@5argon/arkham-campaign-data';
 
 import {
 	DEFAULT_PROFILE_SETTINGS,
@@ -321,6 +322,73 @@ describe('stripping names and dates', () => {
 		expect(file.insightDecks.every((d) => !d.id)).toBe(true);
 		// The counts stay.
 		expect(file.cardStats).toEqual(hidden.cardStats);
+	});
+
+	it('lists the campaigns behind a count, and takes them out of the file when asked', () => {
+		const { doc, c1, c2, aCode } = build();
+		const loss = outcomeSignals(getCampaignLog('notz')!).loss[0];
+		for (const c of [c1, c2])
+			setRecordLogs(doc, c.id, [
+				{ key: loss, section: loss.slice(0, loss.indexOf('.')), args: [] }
+			]);
+		const payloadWith = (settings: Partial<ProfileSettings>) => {
+			doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, ...settings });
+			return buildSubjectPayload(doc, aCode);
+		};
+		/** Every tally's plays, wherever it is. */
+		const playLists = (value: unknown, into: number[][] = []): number[][] => {
+			if (!value || typeof value !== 'object') return into;
+			if ('byDifficulty' in value && 'plays' in value && Array.isArray(value.plays))
+				into.push(value.plays as number[]);
+			for (const v of Object.values(value)) playLists(v, into);
+			return into;
+		};
+		const shown = payloadWith({});
+		expect([...shown.playIds].sort()).toEqual([c1.id, c2.id].sort());
+		const lists = playLists(shown);
+		expect(lists.length).toBeGreaterThan(0);
+		expect(lists.flat().every((i) => i < shown.playIds.length)).toBe(true);
+		expect(lists.some((l) => l.length === 2)).toBe(true);
+
+		const fileOf = (p: ProfilePayload) =>
+			makeCompiledProfileFile({ payload: p }, '').profile as ProfilePayload;
+		const hidden = fileOf(payloadWith({ showCountedPlays: false }));
+		expect(hidden.playIds).toEqual([]);
+		expect(playLists(hidden)).toEqual([]);
+		// The counts stay.
+		const noPlays = (p: ProfilePayload) =>
+			JSON.parse(
+				JSON.stringify(p.scenarios, (k, v) =>
+					k === 'playIndex' || (k === 'plays' && Array.isArray(v)) ? undefined : v
+				)
+			);
+		expect(hidden.scenarios).toEqual(noPlays(fileOf(shown)));
+	});
+
+	it('lists a Return To play behind the counts it joins', () => {
+		const { doc, c1, aCode } = build();
+		const rt = createCampaign(doc, { campaignCode: 'rtnotz', title: 'RT' });
+		addParticipant(doc, rt.id, doc.players[0]);
+		for (const [c, code] of [
+			[c1, 'notz'],
+			[rt, 'rtnotz']
+		] as const) {
+			const loss = outcomeSignals(getCampaignLog(code)!).loss[0];
+			setRecordLogs(doc, c.id, [
+				{ key: loss, section: loss.slice(0, loss.indexOf('.')), args: [] }
+			]);
+		}
+		doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, combineReturnTo: true });
+		const p = buildSubjectPayload(doc, aCode);
+		const rtIndex = p.playIds.indexOf(rt.id);
+		expect(rtIndex).toBeGreaterThanOrEqual(0);
+		const listed = (value: unknown): boolean => {
+			if (!value || typeof value !== 'object') return false;
+			const plays = (value as { plays?: unknown }).plays;
+			if ('byDifficulty' in value && Array.isArray(plays) && plays.includes(rtIndex)) return true;
+			return Object.values(value).some(listed);
+		};
+		expect(listed(p.campaignBespoke)).toBe(true);
 	});
 
 	it('keeps only the order of the dates', () => {

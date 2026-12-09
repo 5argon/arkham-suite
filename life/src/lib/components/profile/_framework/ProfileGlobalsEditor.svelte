@@ -140,6 +140,7 @@
 	let showCampaigns = $state(untrack(() => initialSettings.showCampaigns));
 	let showPlayerCards = $state(untrack(() => initialSettings.showPlayerCards));
 	let showCountedDecks = $state(untrack(() => initialSettings.showCountedDecks));
+	let showCountedPlays = $state(untrack(() => initialSettings.showCountedPlays));
 	let stripCampaignNames = $state(untrack(() => initialSettings.stripCampaignNames));
 	let stripDeckNames = $state(untrack(() => initialSettings.stripDeckNames));
 	let dateDetail = $state<DateDetail>(untrack(() => initialSettings.dateDetail));
@@ -299,6 +300,7 @@
 			showCampaigns,
 			showPlayerCards,
 			showCountedDecks,
+			showCountedPlays,
 			checkboxes: { splitLevels, parallelApart },
 			chapterOneCardsOnly,
 			chapterTwoCardsOnly,
@@ -361,6 +363,14 @@
 					bind:checked={showCountedDecks}
 					onChange={changed}
 				/>
+				{#if !playerCardsOnly}
+					<Checkbox
+						small
+						label={m.settings_shows_counted_plays()}
+						bind:checked={showCountedPlays}
+						onChange={changed}
+					/>
+				{/if}
 			</div>
 		</section>
 

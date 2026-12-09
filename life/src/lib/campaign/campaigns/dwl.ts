@@ -122,8 +122,8 @@ export const buildDwl = defineCampaignBuilder<CampaignDwl>('dwl', (plays, log) =
 	for (const { id, code } of DWL_SACRIFICE_ALLIES) {
 		const t = (sacrifices[id] = { survived: emptyTally(), sacrificed: emptyTally() });
 		for (const p of plays) {
-			if (p.has(`${id}_survived`)) bumpTally(t.survived, p.difficulty);
-			if (p.items('sacrificed').has(code)) bumpTally(t.sacrificed, p.difficulty);
+			if (p.has(`${id}_survived`)) bumpTally(t.survived, p);
+			if (p.items('sacrificed').has(code)) bumpTally(t.sacrificed, p);
 		}
 	}
 

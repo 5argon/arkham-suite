@@ -42,15 +42,15 @@ export default campaignWidgets(
 		}
 	],
 	() => [
-		split('overview', 'tdeaPlayMode'),
+		split('overview', 'specialInteractions'),
 		split('scenarioXp', 'resolutionCoverage'),
+		full('tdeaPlayMode'),
 		split('tdeaEvidence', 'tdeaBeyondGates'),
 		split('tdeaSearchForKadath', 'tdeaDarkSide'),
 		full('tdeaGodsDwell'),
 		full('tdeaBlackCat'),
 		split('tdeaSilverKey', 'tdeaRandolph'),
 		full('tdeaMatrix'),
-		full('specialInteractions'),
 		full('achievements')
 	]
 );

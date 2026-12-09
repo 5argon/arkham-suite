@@ -1,8 +1,8 @@
 <!--
 @component
 Big numbers with captions, in fixed rows. A group with a `heading` gets a centred title; a stat
-with a tally hovers to its per-difficulty breakdown, and one with `decks` and no breakdown opens them
-in `modal`. Groups whose values are all zero or empty are left out, and `empty` shows when nothing is
+with a tally hovers to its per-difficulty breakdown and lists the plays behind it when pressed, and one
+with `decks` and no breakdown opens them in `modal`. Groups whose values are all zero or empty are left out, and `empty` shows when nothing is
 left.
 -->
 <script lang="ts" module>
@@ -49,6 +49,7 @@ left.
 	import DecksButton from './DecksButton.svelte';
 	import type { DecksModalState } from './decks-modal.svelte';
 	import HoverTip from './HoverTip.svelte';
+	import PlaysButton from './PlaysButton.svelte';
 	import { HoverTipState } from './hover-tip.svelte';
 	import SectionLabel from './SectionLabel.svelte';
 	import TraumaMark from '$lib/components/campaign/TraumaMark.svelte';
@@ -130,13 +131,16 @@ left.
 						<div class="max-w-32 text-center">
 							{#if breakdown}
 								<div
-									role="img"
+									role="group"
 									aria-label="{s.label}: {value} — {breakdown}"
 									class="{number} cursor-default"
 									onmouseenter={(e) => tip.show(s.label, breakdown, e)}
 									onmouseleave={tip.hide}
 								>
-									{value}{@render outOf(s)}
+									{#if s.tally && value === s.tally.total}<PlaysButton
+											tally={s.tally}
+											label={s.label}>{value}</PlaysButton
+										>{:else}{value}{/if}{@render outOf(s)}
 								</div>
 							{:else}
 								<div class={number}>

@@ -563,6 +563,17 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 		scope.trackedDifficulties,
 		trackedProducts
 	);
+	// Every play a count can be behind, by its campaign (a side story is its campaign's). Numbered
+	// before anything reads the records: a Return To record is folded once and the fold reused.
+	const playIds: string[] = [];
+	const indices = new Map<string, number>();
+	const playIndexOf = (id: string | undefined): number | undefined => {
+		if (!id) return undefined;
+		let index = indices.get(id);
+		if (index === undefined) indices.set(id, (index = playIds.push(id) - 1));
+		return index;
+	};
+	for (const rec of records) rec.playIndex = playIndexOf(rec.campaignId);
 	const clearGrid = (recs: CampaignRecord[]) =>
 		buildFullClearGrid(recs, trackedProducts, mergeReturnTo, hideReturnTo);
 	// Side stories count only with their campaign. Without the Standalones section the plays still
@@ -578,6 +589,7 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 	const inserted = insertedSideStories(doc, records).filter(
 		(i) => scope.trackChallenges || !isChallengeScenario('side', i.play.scenario)
 	);
+	for (const i of inserted) i.rec.playIndex = playIndexOf(i.rec.campaignId);
 	const standalonePlays = [
 		...subjectStandalones.flatMap((s) => {
 			const log = getCampaignLog(s.campaignCode);
@@ -585,7 +597,7 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 				? [
 						{
 							key: standaloneKey(s.campaignCode, s.scenario),
-							rec: recordFor(s, log, scope.playerCodes)
+							rec: { ...recordFor(s, log, scope.playerCodes), playIndex: playIndexOf(s.id) }
 						}
 					]
 				: [];
@@ -597,6 +609,7 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 	const shown = scope.showStandalones;
 	const apart = scope.separateStandaloneMode;
 	return {
+		playIds,
 		achievements: buildAchievementsData(
 			records,
 			scope.hideUntrackedAchievements ? scope.trackedDifficulties : null,
@@ -617,11 +630,14 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 			? buildStandaloneArchives(
 					subjectStandalones,
 					cardXpByCode(),
-					inserted.map((i) => i.play)
+					inserted.map((i) => i.play),
+					playIndexOf
 				)
 			: [],
 		standaloneBespoke: shown ? buildStandaloneBespoke(standalonePlays) : {},
-		standaloneModeOnly: apart ? buildStandaloneArchives(subjectStandalones, cardXpByCode()) : [],
+		standaloneModeOnly: apart
+			? buildStandaloneArchives(subjectStandalones, cardXpByCode(), [], playIndexOf)
+			: [],
 		standaloneModeOnlyBespoke: apart ? buildStandaloneBespoke(standaloneModePlays) : {},
 		rewards: buildRewards([...records, ...standalonePlays.map((p) => p.rec)]),
 		logSheets: buildLogSheets(doc, scope),

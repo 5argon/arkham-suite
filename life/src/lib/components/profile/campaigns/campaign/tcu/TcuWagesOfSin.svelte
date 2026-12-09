@@ -41,7 +41,10 @@
 					{#snippet row(d)}
 						<td class="{widgetTableCell} text-black tabular-nums dark:text-white">{d.released}</td>
 						<td class="{widgetTableCell} text-right tabular-nums">
-							<TimesCount tally={d.plays} />
+							<TimesCount
+								tally={d.plays}
+								label="{m.campaign_tcu_wages_heretics()}: {d.released}"
+							/>
 						</td>
 					{/snippet}
 				</WidgetTable>

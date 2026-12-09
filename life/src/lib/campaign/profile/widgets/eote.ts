@@ -96,9 +96,9 @@ export default campaignWidgets(
 		}
 	],
 	() => [
-		split('overview', 'eoeFrost'),
+		split('overview', 'specialInteractions'),
 		split('scenarioXp', 'resolutionCoverage'),
-		full('eoeCrash'),
+		split('eoeFrost', 'eoeCrash'),
 		split('eoeIceDeath', 'eoeCamped'),
 		split('eoeRescued', 'eoeDemons'),
 		full('eoeSupplies'),
@@ -108,7 +108,6 @@ export default campaignWidgets(
 		full('eoeHeartOfMadness'),
 		split('eoeFatalMirage', 'eoeMiasma'),
 		full('eoeSurvivors'),
-		full('specialInteractions'),
 		full('achievements')
 	]
 );

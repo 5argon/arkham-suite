@@ -23,6 +23,8 @@ The settings are saved with the database in its `.ahlifedb`. A compiled `.ahlife
 
 ![A count of 32 decks opened: In the Thick of It lists the decks that ran it](./counted.webp)
 
+**Campaigns behind a count** does the same for the counts on the Campaigns and Standalones pages. A count opens the campaigns and Standalone Archives it counts, and each campaign opens its log sheet. A campaign that Display in Profile keeps off the lists is counted but not named. It is on to start.
+
 ### Log-only Mode
 
 For pen-and-paper players who skip the Extra tab. **Hide widgets and sections that need the Extra tab** leaves the campaign pages with what the campaign log holds. A resolution still counts where the log's notes name it. Decks still show, in a campaign or detached. It is off to start. [Log-only Mode](/guides/log-only-mode) lists what each campaign's log tells.

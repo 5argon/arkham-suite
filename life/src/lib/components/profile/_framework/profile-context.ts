@@ -1,5 +1,6 @@
 import { getContext, setContext } from 'svelte';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
+import type { CountedPlays } from './counted-plays.svelte';
 import type { LogSheetViewer } from './log-sheet-viewer.svelte';
 
 /** One of the profiles a profile can be switched between. */
@@ -29,6 +30,8 @@ export interface ProfileContext {
 	readonly campaignsHiddenByViewer: boolean;
 	/** Opens a campaign's log sheet, when the profile compiled one. */
 	readonly logSheet: LogSheetViewer;
+	/** Lists the plays behind a count. */
+	readonly countedPlays: CountedPlays;
 }
 
 const KEY = Symbol('profile');

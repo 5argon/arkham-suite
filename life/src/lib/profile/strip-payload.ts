@@ -5,7 +5,7 @@ import type { ProfilePayload } from './profile-types';
 
 type StripOptions = Pick<
 	ProfileSettings,
-	'stripCampaignNames' | 'stripDeckNames' | 'dateDetail' | 'showCountedDecks'
+	'stripCampaignNames' | 'stripDeckNames' | 'dateDetail' | 'showCountedDecks' | 'showCountedPlays'
 >;
 
 /** The fields that hold a date, wherever they are in a payload. */
@@ -99,6 +99,24 @@ function stripCountedDecks(payload: ProfilePayload): ProfilePayload {
 	};
 }
 
+/** A tally's plays (`Tally.plays`) and a standalone play's `playIndex`, wherever they are. */
+function dropPlayRefs<T>(value: T): T {
+	if (Array.isArray(value)) return value.map(dropPlayRefs) as T;
+	if (!value || typeof value !== 'object') return value;
+	const tally = 'byDifficulty' in value && 'total' in value;
+	return Object.fromEntries(
+		Object.entries(value).flatMap(([key, v]) =>
+			key === 'playIndex' || (tally && key === 'plays' && Array.isArray(v))
+				? []
+				: [[key, dropPlayRefs(v)]]
+		)
+	) as T;
+}
+
+function stripCountedPlays(payload: ProfilePayload): ProfilePayload {
+	return { ...dropPlayRefs(payload), playIds: [] };
+}
+
 /** What each option takes out. A widget shows a campaign without a title by its campaign's name, and
  *  a deck without a name by its investigator. */
 export function stripPayload(payload: ProfilePayload, options: StripOptions): ProfilePayload {
@@ -119,6 +137,7 @@ export function stripPayload(payload: ProfilePayload, options: StripOptions): Pr
 	if (options.stripDeckNames)
 		out = { ...out, deckHistory: out.deckHistory.map((d) => ({ ...d, name: null })) };
 	if (!options.showCountedDecks) out = stripCountedDecks(out);
+	if (options.showCountedPlays === false) out = stripCountedPlays(out);
 	if (options.dateDetail !== 'day') out = coarsenDates(out, options.dateDetail);
 	return out;
 }

@@ -68,7 +68,7 @@ function playsByFamilyScenario(
 			for (const scenario of touched) {
 				let p = fam.get(scenario);
 				if (!p) fam.set(scenario, (p = emptyTally()));
-				bumpTally(p, difficultyOf(rec));
+				bumpTally(p, { difficulty: difficultyOf(rec), rec });
 			}
 		}
 		out.set(family, fam);

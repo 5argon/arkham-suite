@@ -224,6 +224,8 @@ export interface ProfileSettings {
 	showPlayerCards: boolean;
 	/** Let a count be clicked to list the decks behind it. */
 	showCountedDecks: boolean;
+	/** Let a count on a campaign or standalone widget be clicked to list the campaigns behind it. */
+	showCountedPlays: boolean;
 	/** Which of the widgets' own checkboxes start ticked on every page. */
 	checkboxes: ProfileCheckboxes;
 	/** A Chapter 1 investigator's player card widgets count only Chapter 1 cards. */
@@ -505,6 +507,7 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	showCampaigns: true,
 	showPlayerCards: true,
 	showCountedDecks: true,
+	showCountedPlays: true,
 	checkboxes: { splitLevels: false, parallelApart: false },
 	chapterOneCardsOnly: false,
 	chapterTwoCardsOnly: false,
@@ -651,6 +654,7 @@ export function resolveProfileSettings(
 		showCampaigns: p.showCampaigns !== false,
 		showPlayerCards: p.showPlayerCards !== false,
 		showCountedDecks: p.showCountedDecks !== false,
+		showCountedPlays: p.showCountedPlays !== false,
 		checkboxes: {
 			splitLevels: p.checkboxes?.splitLevels === true,
 			parallelApart: p.checkboxes?.parallelApart === true

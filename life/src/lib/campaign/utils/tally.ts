@@ -4,15 +4,33 @@
 export interface Tally {
 	total: number;
 	byDifficulty: Record<string, number>;
+	/** The plays behind it, as indices into the profile's `playIds`, each once and ascending; absent
+	 *  when none was told (a count bumped by difficulty alone). */
+	plays?: number[];
 }
+
+/** What a count is bumped for: a difficulty alone, or a play (its difficulty and record), which
+ *  also records which play it was. */
+export type TallyPlay = string | { difficulty: string; rec?: { playIndex?: number } };
 
 export function emptyTally(): Tally {
 	return { total: 0, byDifficulty: {} };
 }
 
-export function bumpTally(t: Tally, tier: string, by = 1): void {
+export function bumpTally(t: Tally, who: TallyPlay, by = 1): void {
+	const tier = typeof who === 'string' ? who : who.difficulty;
 	t.total += by;
 	t.byDifficulty[tier] = (t.byDifficulty[tier] ?? 0) + by;
+	const index = typeof who === 'string' ? undefined : who.rec?.playIndex;
+	if (index !== undefined) addPlay(t, index);
+}
+
+/** Records `index` among the tally's plays, keeping them ascending and unique. */
+function addPlay(t: Tally, index: number): void {
+	const plays = (t.plays ??= []);
+	let i = plays.length;
+	while (i > 0 && plays[i - 1] > index) i--;
+	if (plays[i - 1] !== index) plays.splice(i, 0, index);
 }
 
 /** The tally at `key`, created empty when missing. */
@@ -24,6 +42,10 @@ export function mergeTally(a: Tally, b: Tally): Tally {
 	const out: Tally = { total: a.total + b.total, byDifficulty: { ...a.byDifficulty } };
 	for (const [tier, n] of Object.entries(b.byDifficulty))
 		out.byDifficulty[tier] = (out.byDifficulty[tier] ?? 0) + n;
+	if (a.plays || b.plays) {
+		out.plays = [...(a.plays ?? [])];
+		for (const index of b.plays ?? []) addPlay(out, index);
+	}
 	return out;
 }
 
@@ -57,6 +79,8 @@ export function extentOf(values: Iterable<number | null | undefined>): Extent {
 export interface DatedCard {
 	code: string;
 	finishDate: number | null;
+	/** The play's campaign, to open its log sheet. */
+	campaignId?: string | null;
 }
 
 /** Newest first by finish date (undated last), keeping at most `cap`. */

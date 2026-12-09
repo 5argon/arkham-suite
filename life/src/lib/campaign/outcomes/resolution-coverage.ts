@@ -43,7 +43,7 @@ export function buildResolutionCoverage(
 			for (const [scenario, resolution] of Object.entries(rec.scenarioResolutions ?? {})) {
 				let reached = byScenario.get(scenario);
 				if (!reached) byScenario.set(scenario, (reached = {}));
-				bumpTally(ensureTally(reached, resolution), tier);
+				bumpTally(ensureTally(reached, resolution), { difficulty: tier, rec });
 			}
 		}
 
@@ -64,8 +64,8 @@ export function buildResolutionCoverage(
 			}
 			for (const rec of recs) {
 				const verdict = narrowedVerdict(rec, sm.id, verdicts);
-				if (verdict === 'win') bumpTally((succeed ??= emptyTally()), difficultyOf(rec));
-				else if (verdict === 'loss') bumpTally((failed ??= emptyTally()), difficultyOf(rec));
+				if (verdict === 'win') bumpTally((succeed ??= emptyTally()), { difficulty: difficultyOf(rec), rec });
+				else if (verdict === 'loss') bumpTally((failed ??= emptyTally()), { difficulty: difficultyOf(rec), rec });
 			}
 			scenarios.push({
 				scenario: sm.id,

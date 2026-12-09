@@ -69,8 +69,9 @@ export default campaignWidgets(
 		}
 	],
 	() => [
-		split('overview', 'ptcDoubtConviction'),
+		split('overview', 'specialInteractions'),
 		split('scenarioXp', 'resolutionCoverage'),
+		full('ptcDoubtConviction'),
 		full('ptcVips'),
 		split('ptcStranger', 'ptcChaosTokens'),
 		full('ptcCurtainCall'),
@@ -79,7 +80,6 @@ export default campaignWidgets(
 		split('ptcPhantom', 'ptcPallidMask'),
 		full('ptcBlackStarsRise'),
 		full('ptcDimCarcosa'),
-		full('specialInteractions'),
 		full('achievements')
 	]
 );

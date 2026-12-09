@@ -40,7 +40,12 @@
 			onmouseenter={(e) => tip.showText(hint, e)}
 			onmouseleave={tip.hide}>{label}</span
 		>
-		<CountWithBreakdown value="×{t.total}" tally={t} class="{tone} font-semibold tabular-nums" />
+		<CountWithBreakdown
+			value="×{t.total}"
+			tally={t}
+			{label}
+			class="{tone} font-semibold tabular-nums"
+		/>
 	</span>
 {/snippet}
 

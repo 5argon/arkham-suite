@@ -405,6 +405,8 @@ export interface MetaSegment {
 
 /** Everything aggregated from the recorded logs and Extra inputs. */
 export interface LogsSegment {
+	/** The campaign (or standalone) id of each play a count can be behind; `Tally.plays` indexes it. */
+	playIds: string[];
 	achievements: ProfileAchievementsData;
 	clearGrid: ClearGridRow[];
 	winLossRecord: WinLossRecord[];

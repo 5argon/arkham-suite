@@ -262,12 +262,13 @@ export function buildVersionStats(
 		if (!s) continue;
 		const play = readPlay(rec);
 		const tier = play.difficulty;
-		bumpTally(s.plays, tier);
+		const who = { difficulty: tier, rec };
+		bumpTally(s.plays, who);
 		const resolution = play.resolution(scenarioId);
-		if (resolution) bumpTally(ensureTally(s.tallies, resolution), tier);
+		if (resolution) bumpTally(ensureTally(s.tallies, resolution), who);
 		const verdict = resolution ? outcomes[resolution] : narrowedVerdict(rec, scenarioId, outcomes);
-		if (verdict === 'win') bumpTally((s.succeed ??= emptyTally()), tier);
-		else if (verdict === 'loss') bumpTally((s.failed ??= emptyTally()), tier);
+		if (verdict === 'win') bumpTally((s.succeed ??= emptyTally()), who);
+		else if (verdict === 'loss') bumpTally((s.failed ??= emptyTally()), who);
 		const xp = play.xp(scenarioId);
 		if (typeof xp === 'number') {
 			const date = rec.finishDate ?? null;

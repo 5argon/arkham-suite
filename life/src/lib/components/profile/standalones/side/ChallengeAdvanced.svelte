@@ -46,10 +46,16 @@
 					<CountWithBreakdown
 						value="×{r.up?.total ?? 0}"
 						tally={r.up}
+						label="{cardByCode(r.codes[1])?.name} — {r.upLabel}"
 						class="{COUNT_ACCENT} font-semibold"
 					/>
 					· {r.downLabel}
-					<CountWithBreakdown value="×{r.down?.total ?? 0}" tally={r.down} class="font-semibold" />
+					<CountWithBreakdown
+						value="×{r.down?.total ?? 0}"
+						tally={r.down}
+						label="{cardByCode(r.codes[1])?.name} — {r.downLabel}"
+						class="font-semibold"
+					/>
 				</p>
 			</div>
 		</div>

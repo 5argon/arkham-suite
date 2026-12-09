@@ -82,6 +82,7 @@
 					<CountWithBreakdown
 						value="×{e.tally.total}"
 						tally={e.tally}
+						label={e.label}
 						class="{COUNT_ACCENT} min-w-[2.5em] shrink-0 text-right font-semibold tabular-nums"
 					/>
 				</div>

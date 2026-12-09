@@ -6,7 +6,6 @@ import {
 	pickedCards,
 	readPlay,
 	tallyPlays,
-	tallyValueRows,
 	tallyNotes,
 	type Play
 } from '../records/play';
@@ -37,6 +36,7 @@ import {
 	type SourceTally
 } from './two-sided';
 import { playersInPlay } from '$lib/database/document';
+import { rankPlays, type RankedPlays } from '../records/play-ref';
 
 /** The story scenarios in play order. */
 const STORY_SCENARIOS = [
@@ -245,7 +245,7 @@ function tokenMixes(runs: { play: Play; run: DcRun }[]): TokenScenarioTally[] {
 		for (const { play, run } of runs) {
 			if (!run.outcome) continue;
 			const step = run.tokenRoute.find((s) => s.scenario === scenario);
-			if (step?.mix.length) bumpTally(ensureTally(played, step.mix.join(',')), play.difficulty);
+			if (step?.mix.length) bumpTally(ensureTally(played, step.mix.join(',')), play);
 		}
 		const possible = possibleMixes(scenario).map((mix) => mix.join(','));
 		const keys = [...possible, ...Object.keys(played).filter((k) => !possible.includes(k))];
@@ -357,7 +357,11 @@ export interface WeaknessDraw extends DatedCard {
 
 /** The subject's own investigators among `codes`, dated by the play. */
 function subjectCards(p: Play, codes: Iterable<string>): DatedCard[] {
-	return subjectAmong(p, codes).map((code) => ({ code, finishDate: p.rec.finishDate ?? null }));
+	return subjectAmong(p, codes).map((code) => ({
+		code,
+		finishDate: p.rec.finishDate ?? null,
+		campaignId: p.rec.campaignId ?? null
+	}));
 }
 
 /** The Extra weakness picker paired by index with its bearer picker; a teammate's draw is left out,
@@ -366,7 +370,8 @@ function weaknessDraws(p: Play, scenario: string): WeaknessDraw[] {
 	return subjectPicks(p, scenario, 'randomized_weakness').map(({ code, investigator }) => ({
 		code,
 		bearer: investigator,
-		finishDate: p.rec.finishDate ?? null
+		finishDate: p.rec.finishDate ?? null,
+		campaignId: p.rec.campaignId ?? null
 	}));
 }
 
@@ -379,8 +384,8 @@ export interface CampaignPtc extends CampaignBlobBase {
 	/** The same picks over finished plays, drawn as token routes. */
 	tokenRuns: SignatureRuns<DcRun>;
 	tokenMixes: TokenScenarioTally[];
-	/** Final Chasing-the-Stranger marks, ascending. */
-	stranger: { marks: number; plays: Tally }[];
+	/** The 3 plays with the most final Chasing-the-Stranger marks, per difficulty. */
+	mostStrangerMarks: RankedPlays;
 	/** Every story scenario's most Stranger defeats in one play (Extra, except Curtain Call). */
 	strangerHighscores: { scenario: string; max: number; byDifficulty: Record<string, number> }[];
 	/** Keyed by the guest (interview) card. */
@@ -476,11 +481,11 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays, log) =
 	let mostSlainDate = -Infinity;
 	for (const p of plays) {
 		for (const code of p.items('vips_interviewed'))
-			bumpTally(ensureTally(vipsInterviewed, code), p.difficulty);
+			bumpTally(ensureTally(vipsInterviewed, code), p);
 		for (const code of p.items('vips_slain'))
-			bumpTally(ensureTally(vipsSlain, vipByEnemy.get(code) ?? code), p.difficulty);
+			bumpTally(ensureTally(vipsSlain, vipByEnemy.get(code) ?? code), p);
 		const slain = pickedCards(p, 'the_last_king', 'slain_vips');
-		for (const code of slain) bumpTally(ensureTally(slainVips, code), p.difficulty);
+		for (const code of slain) bumpTally(ensureTally(slainVips, code), p);
 		const when = p.rec.finishDate ?? -Infinity;
 		if (
 			slain.length > mostSlainInRun.count ||
@@ -523,10 +528,7 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays, log) =
 			DC_SIDES
 		),
 		tokenMixes: tokenMixes(runs),
-		stranger: tallyValueRows(plays, (p) => p.count(STRANGER)).map(({ value, tally }) => ({
-			marks: value,
-			plays: tally
-		})),
+		mostStrangerMarks: rankPlays(plays, (p) => p.count(STRANGER) ?? null, { order: 'most' }),
 		strangerHighscores: STORY_SCENARIOS.map((scenario) => {
 			const byDifficulty = bestPerTier(plays, (p) => {
 				const n = strangerDefeats(p, scenario);

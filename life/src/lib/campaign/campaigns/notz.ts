@@ -108,8 +108,8 @@ export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays, log
 	for (const p of plays) {
 		const caught = p.items('cultists_interrogated');
 		const gotAway = p.items('cultists_escaped');
-		for (const code of caught) bumpTally(cultist(code).caught, p.difficulty);
-		for (const code of gotAway) bumpTally(cultist(code).escaped, p.difficulty);
+		for (const code of caught) bumpTally(cultist(code).caught, p);
+		for (const code of gotAway) bumpTally(cultist(code).escaped, p);
 		totalInterrogated += caught.size;
 		totalEscaped += gotAway.size;
 		if (reachedDevourer(p)) devourerCultists.push(gotAway.size);
@@ -119,7 +119,7 @@ export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays, log
 			continue;
 		wins += 1;
 		if (!p.rec.coreOnly) continue;
-		bumpTally(coreOnlyClears, p.difficulty);
+		bumpTally(coreOnlyClears, p);
 		coreOnlyPlays.push(playRef(p, 'subject'));
 	}
 

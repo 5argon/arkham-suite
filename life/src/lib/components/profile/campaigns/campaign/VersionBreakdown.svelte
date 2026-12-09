@@ -87,15 +87,22 @@ plays stand in for Succeed / Failed and the resolution chips say nothing of succ
 				</td>
 				{#if sf}
 					<td class="{widgetTableCell} tabular-nums">
-						{#if !r.noOutcome}<TimesCount tally={r.succeed} />{/if}
+						{#if !r.noOutcome}<TimesCount
+								tally={r.succeed}
+								label="{r.label} — {m.campaign_scenario_succeed()}"
+							/>{/if}
 					</td>
 					<td class="{widgetTableCell} tabular-nums">
-						{#if !r.noOutcome}<TimesCount tally={r.failed} class={COUNT_MUTED} />{/if}
+						{#if !r.noOutcome}<TimesCount
+								tally={r.failed}
+								class={COUNT_MUTED}
+								label="{r.label} — {m.campaign_scenario_failed()}"
+							/>{/if}
 					</td>
 				{/if}
 				{#if plays}
 					<td class="{widgetTableCell} tabular-nums">
-						<TimesCount tally={r.plays} />
+						<TimesCount tally={r.plays} label={r.label} />
 					</td>
 				{/if}
 				{#if extra}

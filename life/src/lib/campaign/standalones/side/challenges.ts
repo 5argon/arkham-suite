@@ -248,9 +248,9 @@ export const buildEncore = defineStandalonePage<StandaloneEncore>(ENCORE_RULES, 
 		upgrades[inv.base] = { signature: emptyTally(), weakness: emptyTally() };
 	for (const p of plays) {
 		for (const code of pickedCards(p, ENC, 'choose_reward_card'))
-			if (upgrades[code]) bumpTally(upgrades[code].signature, p.difficulty);
+			if (upgrades[code]) bumpTally(upgrades[code].signature, p);
 		for (const code of pickedCards(p, ENC, 'choose_punishment_card'))
-			if (upgrades[code]) bumpTally(upgrades[code].weakness, p.difficulty);
+			if (upgrades[code]) bumpTally(upgrades[code].weakness, p);
 	}
 	return { upgrades };
 });

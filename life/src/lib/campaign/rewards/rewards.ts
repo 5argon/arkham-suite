@@ -50,7 +50,7 @@ export function buildRewards(records: readonly CampaignRecord[]): RewardUnlock[]
 		const firstByDifficulty: Record<string, number | null> = {};
 		for (const p of byCatalogue.get(r.catalogue) ?? []) {
 			if (!r.earned(p)) continue;
-			bumpTally(earned, p.difficulty);
+			bumpTally(earned, p);
 			firstByDifficulty[p.difficulty] = earlier(
 				firstByDifficulty[p.difficulty] ?? null,
 				p.rec.finishDate ?? null
