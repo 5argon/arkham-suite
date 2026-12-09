@@ -6,14 +6,14 @@ import type { Tally } from './tally';
 /** Easiest to hardest. */
 export const DIFFICULTY_ORDER: readonly Difficulty[] = ALL_DIFFICULTIES;
 
-/** Which of two plays tied on a highscore holds it: the harder difficulty, then the earlier one
- *  (an undated play last). Negative when `a` does. */
+/** Which of two plays tied on a highscore holds it: the harder difficulty, then the newer one, so
+ *  matching a maxed-out score moves the record (an undated play last). Negative when `a` does. */
 export function highscoreTieOrder(
 	a: { difficulty: string; date: number | null },
 	b: { difficulty: string; date: number | null }
 ): number {
 	const rank = (d: string) => (DIFFICULTY_ORDER as readonly string[]).indexOf(d);
-	return rank(b.difficulty) - rank(a.difficulty) || (a.date ?? Infinity) - (b.date ?? Infinity);
+	return rank(b.difficulty) - rank(a.difficulty) || (b.date ?? -Infinity) - (a.date ?? -Infinity);
 }
 
 /** Unknown tier ids pass through. */

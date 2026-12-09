@@ -2,6 +2,7 @@ import { campaignRenderers } from '$lib/components/profile/_framework/widget-ren
 import TcuAllegiance from './TcuAllegiance.svelte';
 import TcuAtDeathsDoorstep from './TcuAtDeathsDoorstep.svelte';
 import TcuClutchesOfChaos from './TcuClutchesOfChaos.svelte';
+import TcuDisappearance from './TcuDisappearance.svelte';
 import TcuEndings from './TcuEndings.svelte';
 import TcuForTheGreaterGood from './TcuForTheGreaterGood.svelte';
 import TcuMementos from './TcuMementos.svelte';
@@ -13,6 +14,7 @@ import TcuWitchingHour from './TcuWitchingHour.svelte';
 
 export default campaignRenderers('tcu', {
 	tcuAllegiance: TcuAllegiance,
+	tcuDisappearance: TcuDisappearance,
 	tcuMissingPersons: TcuMissingPersons,
 	tcuMementos: TcuMementos,
 	tcuWitchingHour: TcuWitchingHour,

@@ -1,4 +1,4 @@
-<!-- @component Before the Black Throne: the threat that rose at Union, how the finale ended, and the finale by Twist of Fate tally. -->
+<!-- @component Before the Black Throne: the threat that rose at Union, how the finale ended with the achievements each ending earns, the finale by Twist of Fate tally, and the plays that arrived with the most tally marks per difficulty. -->
 <script lang="ts">
 	import type { CampaignTcu } from '$lib/campaign/campaigns/tcu';
 
@@ -7,11 +7,20 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import EndingsGrid from '../EndingsGrid.svelte';
 	import { labelledEndings } from '../endings';
+	import RankedPlaysTable from '../RankedPlaysTable.svelte';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
+	import WidgetAchievements, { achievementsOf } from '../WidgetAchievements.svelte';
 	import ScenarioVersionTable from '../ScenarioVersionTable.svelte';
 	import { hasVersionTable } from '../version-table';
 
 	let { blob: tcu, ctx }: CampaignWidgetProps<CampaignTcu> = $props();
+	/** The achievements each ending earns, by the endings (Return To's incantation too). */
+	const ENDING_ACHIEVEMENTS = [
+		'weaver_of_shadow_and_mist',
+		'speak_the_words_aloud',
+		'fine_print',
+		'music_of_the_outer_gods'
+	];
 	const u = $derived(tcu?.union);
 	/** The one ending the log words with the investigator's name. */
 	const LABEL: Record<string, () => string> = { pipers: m.campaign_tcu_end_pipers };
@@ -36,6 +45,7 @@
 			campaignCode={ctx.family}
 			heading={m.campaign_tcu_end_finale_heading()}
 		/>
+		<WidgetAchievements achievements={achievementsOf(ctx, ENDING_ACHIEVEMENTS)} />
 		<ScenarioVersionTable
 			{ctx}
 			title={m.campaign_tcu_pathwinds_heading()}
@@ -43,4 +53,10 @@
 			showSucceedFailed
 		/>
 	{/snippet}
+	<!-- Every tracked difficulty's 3 ranks, empty ones included, even before the first play. -->
+	<RankedPlaysTable
+		top={tcu?.mostPathWinds ?? []}
+		heading={m.campaign_tcu_pathwinds_most()}
+		scoreLabel={m.campaign_tcu_pathwinds_col()}
+	/>
 </ScenarioInfo>

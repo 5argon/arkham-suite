@@ -22,10 +22,6 @@
 						{ tally: d?.learnedNothing, label: m.campaign_tcu_doorstep_learned_nothing() },
 						{ tally: d?.neverSeenAgain, label: m.campaign_tcu_doorstep_never_seen() }
 					]
-				},
-				{
-					keepEmpty: tcu?.evidenceMax != null,
-					stats: [{ value: tcu?.evidenceMax, label: m.campaign_tcu_doorstep_evidence() }]
 				}
 			]}
 		/>

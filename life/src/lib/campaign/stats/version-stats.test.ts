@@ -67,14 +67,14 @@ describe('the campaign that holds a highscore', () => {
 			.find((c) => c.family === 'tcu')
 			?.scenarios.find((s) => s.scenario === 'union_and_disillusion');
 
-	it('is the one with the most, and on a tie the harder difficulty, then the earlier play', () => {
+	it('is the one with the most, and on a tie the harder difficulty, then the newer play', () => {
 		const s = union([
 			play('early-standard', 'standard', 5, 10),
 			play('late-hard', 'hard', 5, 30),
 			play('early-hard', 'hard', 5, 20),
 			play('low', 'expert', 3, 5)
 		])!;
-		expect([s.best, s.bestCampaignId]).toEqual([5, 'early-hard']);
-		expect(s.versions?.find((v) => v.value === 'I')?.bestCampaignId).toBe('early-hard');
+		expect([s.best, s.bestCampaignId]).toEqual([5, 'late-hard']);
+		expect(s.versions?.find((v) => v.value === 'I')?.bestCampaignId).toBe('late-hard');
 	});
 });

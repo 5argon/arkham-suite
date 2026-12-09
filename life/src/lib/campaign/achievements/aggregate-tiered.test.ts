@@ -47,4 +47,23 @@ describe('aggregateOfficialTiered', () => {
 		expect(a.earnCount).toBe(1);
 		expect(a.earnedDifficulties).toEqual(['expert']);
 	});
+
+	it('counts a Return-to play toward its base campaign when merging', () => {
+		const rt = rec('rttcu', {
+			difficulty: 'standard',
+			recordedLogs: new Set(['mementos.worn_crucific', 'campaign_notes.sided_with_the_coven'])
+		});
+		const apart = aggregateOfficialTiered([rt]);
+		expect(apart.get('tcu')?.find((a) => a.def.id === 'member_these')?.items?.worn_crucifix).toBe(
+			undefined
+		);
+		const merged = aggregateOfficialTiered([rt], [], true);
+		const tcu = merged.get('tcu')!;
+		expect(merged.has('rttcu')).toBe(false);
+		const memberThese = tcu.find((a) => a.def.id === 'member_these')!;
+		expect(memberThese.items?.worn_crucifix).toBe(true);
+		// The Return-to list is the longer one, and its own achievements join the base's.
+		expect(memberThese.def.items).toContain('bloody_tree_carvings');
+		expect(tcu.find((a) => a.def.id === 'immortality_sounds_nice')?.earned).toBe(true);
+	});
 });

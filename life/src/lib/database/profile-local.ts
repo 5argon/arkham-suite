@@ -443,9 +443,10 @@ function trackedCampaignLogs(scope: ProfileScope): CampaignLog[] {
 function buildAchievementsData(
 	records: CampaignRecord[],
 	hideTiers: Difficulty[] | null,
-	listed: readonly CampaignLog[]
+	listed: readonly CampaignLog[],
+	mergeReturnTo: boolean
 ): ProfileAchievementsData {
-	const byFamily = aggregateOfficialTiered(records, listed);
+	const byFamily = aggregateOfficialTiered(records, listed, mergeReturnTo);
 	const families: ProfileFamily[] = [...byFamily.entries()]
 		.map(
 			([family, all]) =>
@@ -636,7 +637,10 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 				? [
 						{
 							key: standaloneKey(s.campaignCode, s.scenario),
-							rec: { ...recordFor(s, log, scope.playerCodes), playIndex: playIndexOf(s.id, s.difficulty) }
+							rec: {
+								...recordFor(s, log, scope.playerCodes),
+								playIndex: playIndexOf(s.id, s.difficulty)
+							}
 						}
 					]
 				: [];
@@ -653,7 +657,8 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 		achievements: buildAchievementsData(
 			records,
 			scope.hideUntrackedAchievements ? scope.trackedDifficulties : null,
-			trackedCampaignLogs(scope)
+			trackedCampaignLogs(scope),
+			mergeReturnTo
 		),
 		clearGrid: grid,
 		winLossRecord: buildWinLossRecord(records, mergeReturnTo, hideReturnTo),
@@ -850,9 +855,7 @@ function metaSig(doc: DatabaseDocument, scope: ProfileScope): string {
 	for (const c of doc.campaigns) {
 		if (!c.campaignCode || !getCampaignLog(c.campaignCode) || !campaignInSubject(c, scope))
 			continue;
-		const pids = c.participants
-			.map((p) => `${p.playerCode}:${p.name}:${p.iconCardCode}`)
-			.join(',');
+		const pids = c.participants.map((p) => `${p.playerCode}:${p.name}:${p.iconCardCode}`).join(',');
 		parts.push(
 			[
 				c.id,

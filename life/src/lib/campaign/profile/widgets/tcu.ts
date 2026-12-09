@@ -6,10 +6,15 @@ export default campaignWidgets(
 	[
 		{ id: 'tcuAllegiance', slug: 'lodge-vs-coven', label: m.widget_tcu_allegiance },
 		{
+			id: 'tcuDisappearance',
+			slug: 'disappearance-at-the-twilight-estate',
+			scenario: 'disappearance_at_the_twilight_estate',
+			fullWidth: true
+		},
+		{
 			id: 'tcuMissingPersons',
 			slug: 'the-missing-persons',
 			label: m.widget_tcu_missing_persons,
-			scenario: 'disappearance_at_the_twilight_estate',
 			fullWidth: true
 		},
 		{ id: 'tcuMementos', slug: 'mementos', label: m.widget_tcu_mementos, fullWidth: true },
@@ -37,12 +42,14 @@ export default campaignWidgets(
 		split('overview', 'specialInteractions'),
 		split('scenarioXp', 'resolutionCoverage'),
 		full('tcuAllegiance'),
+		full('tcuDisappearance'),
 		full('tcuMissingPersons'),
 		full('tcuMementos'),
 		split('tcuWitchingHour', 'tcuDoorstep'),
 		split('tcuSecretName', 'tcuWagesOfSin'),
-		split('tcuGreaterGood', 'tcuClutches'),
+		full('tcuGreaterGood'),
 		full('tcuUnion'),
+		full('tcuClutches'),
 		full('tcuEndings'),
 		full('achievements')
 	]

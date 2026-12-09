@@ -21,14 +21,14 @@ describe('ranking plays', () => {
 	];
 	const score = (p: Play) => (p as Play & { value: number | null }).value;
 
-	it('keeps the 3 fewest per difficulty, the earlier first on a tie, leaving out plays without a score', () => {
+	it('keeps the 3 fewest per difficulty, the newer first on a tie, leaving out plays without a score', () => {
 		const top = rankPlays(plays, score, { order: 'fewest' });
 		expect(top.map((d) => [d.difficulty, d.plays.map((p) => [p.campaignId, p.score])])).toEqual([
 			[
 				'standard',
 				[
-					['c', 0],
 					['b', 0],
+					['c', 0],
 					['g', 1]
 				]
 			],

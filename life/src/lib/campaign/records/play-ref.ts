@@ -38,7 +38,7 @@ export interface RankedPlay extends PlayRef {
 export type RankedPlays = { difficulty: string; plays: RankedPlay[] }[];
 
 /** Per difficulty, the `limit` plays with the most (or fewest) of `score`; a play without a score is
- *  left out. On a tie the earlier play goes first. */
+ *  left out. On a tie the newer play goes first; undated plays last. */
 export function rankPlays(
 	plays: readonly Play[],
 	score: (p: Play) => number | null,
@@ -61,7 +61,7 @@ export function rankPlays(
 		difficulty,
 		plays: byDifficulty
 			.get(difficulty)!
-			.sort((a, b) => sign * (a.score - b.score) || (a.date ?? Infinity) - (b.date ?? Infinity))
+			.sort((a, b) => sign * (a.score - b.score) || (b.date ?? -Infinity) - (a.date ?? -Infinity))
 			.slice(0, limit)
 	}));
 }

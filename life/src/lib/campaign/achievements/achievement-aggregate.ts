@@ -18,7 +18,7 @@ import type { CampaignRecord } from '../records/campaign-record';
 import { difficultyOf } from '../records/play';
 import { manualTickKey } from '../records/recorded-state';
 import { tskTrustAchievements } from '../campaigns/tsk/rules';
-import { achievementFamilyOf } from '../records/campaign-family';
+import { achievementFamilyOf, baseFamilyOf } from '../records/campaign-family';
 import { tierTracked } from '../records/tracking';
 import type { CampaignGroup, Difficulty } from '../profile/profile-settings';
 
@@ -127,17 +127,33 @@ export interface AchievementTierStats {
 }
 
 /** Lifetime state per (family, achievement), grouped by family. The achievements of `listed`
- *  campaigns are there even when none of `records` played them, none earned. */
+ *  campaigns are there even when none of `records` played them, none earned. With `mergeReturnTo`
+ *  a Return-to box's achievements count toward its base campaign: a shared one with the base's,
+ *  its own beside them, and a list takes the longer of the two item lists. */
 export function aggregateOfficialTiered(
 	records: CampaignRecord[],
-	listed: readonly CampaignLog[] = []
+	listed: readonly CampaignLog[] = [],
+	mergeReturnTo = false
 ): Map<string, AchievementTierStats[]> {
+	const familyFor = (log: CampaignLog, defFamily: string | undefined) =>
+		mergeReturnTo ? baseFamilyOf(log) : achievementFamilyOf(log, defFamily);
 	const byKey = new Map<string, AchievementTierStats & { _tiers: Set<string> }>();
+	/** The longer item list wins when a base and a Return-to list achievement merge. */
+	const widen = (e: AchievementTierStats, def: AchievementDef, en: EnAchievement) => {
+		if ((def.items?.length ?? 0) > (e.def.items?.length ?? 0)) {
+			e.def = def;
+			e.en = en;
+		}
+	};
 	for (const log of listed)
 		for (const a of achievementsFor(log)) {
-			const family = achievementFamilyOf(log, a.def.family);
+			const family = familyFor(log, a.def.family);
 			const key = `${family}::${a.def.id}`;
-			if (byKey.has(key)) continue;
+			const seen = byKey.get(key);
+			if (seen) {
+				widen(seen, a.def, a.en);
+				continue;
+			}
 			const isList = a.def.type === 'list' && Array.isArray(a.def.items);
 			byKey.set(key, {
 				def: a.def,
@@ -155,7 +171,7 @@ export function aggregateOfficialTiered(
 		if (!log) continue;
 		const tier = difficultyOf(rec);
 		for (const a of achievementsFor(log)) {
-			const family = achievementFamilyOf(log, a.def.family);
+			const family = familyFor(log, a.def.family);
 			const isList = a.def.type === 'list' && Array.isArray(a.def.items);
 			const progress =
 				isInferred(a.def) || isList ? evaluateAchievement(a.def, rec.recorded) : undefined;
@@ -174,7 +190,7 @@ export function aggregateOfficialTiered(
 				};
 				if (isList) e.items = {};
 				byKey.set(key, e);
-			}
+			} else widen(e, a.def, a.en);
 			if (e.items && a.def.items) {
 				for (const itemId of a.def.items) {
 					const auto = progress?.items?.[itemId] === true;

@@ -2,9 +2,10 @@
  *  Before the Black Throne version come from the Extra resolutions. */
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
-import { readPlay, tallyNotes, tallyPlays, tallyValueRows, type Play } from '../records/play';
+import { readPlay, tallyNotes, tallyPlays, type Play } from '../records/play';
+import { rankPlays, type RankedPlays } from '../records/play-ref';
 import type { SignatureRuns } from '../utils/signature-runs';
-import { extentOf, type Tally } from '../utils/tally';
+import type { Tally } from '../utils/tally';
 import {
 	defineCampaignBuilder,
 	endingOf,
@@ -130,7 +131,7 @@ function allegianceRun(p: Play): AllegianceRun {
 
 // ── Version axes (see VERSION_AXES) ──
 
-/** Union and Disillusion's Beyond-the-Mist Cosmos (Act 3), chosen from the log: v. I sided with the
+/** Union and Disillusion's Act 3 (Beyond the Mist) version, chosen from the log: v. I sided with the
  *  Lodge; with the coven, v. II when deceiving the Lodge and inducted, v. III on two of {deceiving,
  *  hid the coven, kept mementos hidden}, else v. IV. */
 export function unionCosmosVersionFromRecord(
@@ -199,13 +200,20 @@ export interface CampaignTcu extends CampaignBlobBase {
 	};
 	/** `neverSeenAgain`: the party was lost and a fresh one carries on. */
 	atDeathsDoorstep: { escaped: Tally; learnedNothing: Tally; neverSeenAgain: Tally };
-	/** Most pieces of evidence left behind in one play (the prologue count). */
-	evidenceMax: number | null;
+	/** Disappearance at the Twilight Estate: the missing persons who disappeared into the mist (only
+	 *  they can be found alive later), over every play and the plays with any, and the 3 plays that
+	 *  left the most pieces of evidence behind per difficulty. */
+	disappearance: {
+		/** Plays whose log shows the prologue (no resolution is recorded for it). */
+		played: Tally;
+		intoTheMist: number;
+		anyIntoTheMist: Tally;
+		mostEvidence: RankedPlays;
+	};
 	secretName: { toldLodge: Tally; hidCoven: Tally };
 	wagesOfSin: {
-		/** Heretics released in one play, ascending. */
-		hereticsReleased: { released: number; plays: Tally }[];
-		hereticsReleasedMax: number | null;
+		/** The 3 plays that released the fewest heretics per difficulty (none is the best outcome). */
+		fewestReleased: RankedPlays;
 		survivedWatcher: Tally;
 	};
 	forTheGreaterGood: { openedPuzzleBox: Tally; guardianEmerged: Tally; guardianDefeated: Tally };
@@ -216,8 +224,6 @@ export interface CampaignTcu extends CampaignBlobBase {
 		lodgeTrueWork: Tally;
 		sanfordPossesses: Tally;
 		anettePossessed: Tally;
-		/** The four missing persons' standing, summed across plays. */
-		survivors: { alive: number; dead: number };
 	};
 	clutchesOfChaos: {
 		askedAnette: Tally;
@@ -230,6 +236,8 @@ export interface CampaignTcu extends CampaignBlobBase {
 	};
 	/** Before the Black Throne's endings, best first. */
 	endings: FinaleEnding[];
+	/** The 3 plays with the most tally marks under "The path winds before you" per difficulty. */
+	mostPathWinds: RankedPlays;
 }
 
 function mementoIds(code: string): string[] {
@@ -264,6 +272,10 @@ export const buildTcu = defineCampaignBuilder<CampaignTcu>('tcu', (plays, log) =
 			any: !!(trailed.total || fates.length || union.alive.total || union.dead.total)
 		};
 	});
+
+	/** The missing persons a play left disappeared into the mist. */
+	const intoTheMist = (p: Play) =>
+		MISSING_PERSONS.filter(({ code }) => p.has(`${code}.disappeared_into_the_mist`)).length;
 
 	const base = mementoIds('tcu');
 	const mementos = [...base, ...mementoIds('rttcu').filter((id) => !base.includes(id))]
@@ -305,16 +317,27 @@ export const buildTcu = defineCampaignBuilder<CampaignTcu>('tcu', (plays, log) =
 			learnedNothing: 'learned_nothing_of_the_lodges_schemes',
 			neverSeenAgain: 'never_seen_again'
 		}),
-		evidenceMax: extentOf(plays.map((p) => p.count('pieces_of_evidence'))).max,
+		disappearance: {
+			played: tallyPlays(
+				plays,
+				(p) =>
+					p.count('pieces_of_evidence') !== undefined ||
+					MISSING_PERSONS.some(({ code }) => TCU_FATES.some((f) => p.has(`${code}.${f}`)))
+			),
+			intoTheMist: plays.reduce((n, p) => n + intoTheMist(p), 0),
+			anyIntoTheMist: tallyPlays(plays, (p) => intoTheMist(p) > 0),
+			mostEvidence: rankPlays(plays, (p) => p.count('pieces_of_evidence') ?? null, {
+				order: 'most'
+			})
+		},
 		secretName: tallyNotes(plays, {
 			toldLodge: 'told_lodge_about_coven',
 			hidCoven: 'hid_knowledge_of_coven'
 		}),
 		wagesOfSin: {
-			hereticsReleased: tallyValueRows(plays, (p) => p.count('heretics_released')).map(
-				({ value, tally }) => ({ released: value, plays: tally })
-			),
-			hereticsReleasedMax: extentOf(plays.map((p) => p.count('heretics_released'))).max,
+			fewestReleased: rankPlays(plays, (p) => p.count('heretics_released') ?? null, {
+				order: 'fewest'
+			}),
 			survivedWatcher: tallyPlays(plays, (p) => p.has('survived_the_watchers_embrace'))
 		},
 		forTheGreaterGood: tallyNotes(plays, {
@@ -333,11 +356,7 @@ export const buildTcu = defineCampaignBuilder<CampaignTcu>('tcu', (plays, log) =
 				lodgeTrueWork: 'true_work_of_silver_twilight_lodge_has_begun',
 				sanfordPossesses: 'carl_sanford_possesses_the_secrets_of_the_universe',
 				anettePossessed: 'anette_mason_is_possessed_by_evil'
-			}),
-			survivors: {
-				alive: missingPersons.reduce((n, m) => n + m.union.alive.total, 0),
-				dead: missingPersons.reduce((n, m) => n + m.union.dead.total, 0)
-			}
+			})
 		},
 		clutchesOfChaos: tallyNotes(plays, {
 			askedAnette: 'asked_anette_for_assistance',
@@ -348,6 +367,9 @@ export const buildTcu = defineCampaignBuilder<CampaignTcu>('tcu', (plays, log) =
 			assumedControl: 'assumed_control_of_the_silver_twilight_lodge',
 			continuedAlone: 'continued_alone'
 		}),
-		endings
+		endings,
+		mostPathWinds: rankPlays(plays, (p) => p.count('path_winds_before_you') ?? null, {
+			order: 'most'
+		})
 	};
 });

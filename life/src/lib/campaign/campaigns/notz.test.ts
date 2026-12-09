@@ -99,7 +99,7 @@ describe('buildNotz', () => {
 		expect(n.midnightMasks.pastMidnight.total).toBe(1);
 	});
 
-	it('keeps the 3 plays with the most cultists interrogated per difficulty, the earlier first on a tie', () => {
+	it('keeps the 3 plays with the most cultists interrogated per difficulty, the newer first on a tie', () => {
 		const play = (id: string, caught: number, date: number) => ({
 			...rec({ interrogated: ['01137', '01138', '01139', '01140', '01141'].slice(0, caught) }),
 			campaignId: id,
@@ -115,11 +115,11 @@ describe('buildNotz', () => {
 		])!.midnightMasks.topInterrogations;
 		expect(top).toHaveLength(1);
 		expect(top[0].plays.map((x) => [x.campaignId, x.score])).toEqual([
-			['c', 3],
 			['b', 3],
+			['c', 3],
 			['d', 2]
 		]);
-		expect(top[0].plays[0]).toMatchObject({ investigators: ['01001', '01002'], date: 20 });
+		expect(top[0].plays[0]).toMatchObject({ investigators: ['01001', '01002'], date: 40 });
 	});
 
 	it('tallies the finale endings', () => {
