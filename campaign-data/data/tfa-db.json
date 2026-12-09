@@ -78,6 +78,12 @@
       "maxXp": 10,
       "choices": [
         {
+          "id": "supplies_bought_start",
+          "options": [],
+          "control": "supplies",
+          "section": "supplies"
+        },
+        {
           "id": "poisoned",
           "options": [],
           "control": "cards",
@@ -233,12 +239,51 @@
       "maxXp": 10,
       "choices": [
         {
+          "id": "supplies_bought",
+          "options": [],
+          "control": "supplies",
+          "section": "supplies"
+        },
+        {
           "id": "ichtaca_conversation",
           "options": [
             "stop_her",
             "let_her_leave"
           ],
           "control": "radio"
+        },
+        {
+          "id": "act_ab",
+          "options": [
+            "act_1",
+            "act_2",
+            "act_3",
+            "completed"
+          ],
+          "control": "radio",
+          "after": "resolution"
+        },
+        {
+          "id": "act_cd",
+          "options": [
+            "act_1",
+            "act_2",
+            "act_3",
+            "completed"
+          ],
+          "control": "radio",
+          "after": "resolution"
+        },
+        {
+          "id": "act_ef",
+          "options": [
+            "act_1",
+            "act_2",
+            "act_3",
+            "completed"
+          ],
+          "control": "radio",
+          "after": "resolution"
         }
       ]
     },
@@ -302,6 +347,13 @@
       },
       "maxXp": 7,
       "choices": [
+        {
+          "id": "retries",
+          "options": [],
+          "control": "counter",
+          "min": 0,
+          "max": 12
+        },
         {
           "id": "consult",
           "options": [

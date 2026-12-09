@@ -637,7 +637,34 @@
         "R1": "loss",
         "R2": "win",
         "no_resolution": "loss"
-      }
+      },
+      "choices": [
+        {
+          "id": "randomized_weakness",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "subtypes": [
+              "basicweakness"
+            ],
+            "traits": [
+              "Madness",
+              "Injury",
+              "Pact"
+            ]
+          }
+        },
+        {
+          "id": "randomized_weakness_investigator",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "types": [
+              "investigator"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "return_to_where_doom_awaits",

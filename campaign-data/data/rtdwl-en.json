@@ -220,6 +220,12 @@
         "act_3": "Act 3",
         "act_4": "Act 4"
       }
+    },
+    "return_to_undimensioned_and_unseen.randomized_weakness": {
+      "label": "Random basic weakness added"
+    },
+    "return_to_undimensioned_and_unseen.randomized_weakness_investigator": {
+      "label": "Investigator who drew each (same order as above)"
     }
   }
 }

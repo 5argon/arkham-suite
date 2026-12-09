@@ -504,7 +504,15 @@
         "no_resolution": "loss",
         "R1": "win",
         "R2": "win"
-      }
+      },
+      "choices": [
+        {
+          "id": "supplies_bought_start",
+          "options": [],
+          "control": "supplies",
+          "section": "supplies"
+        }
+      ]
     },
     {
       "id": "return_to_the_doom_of_eztli",
@@ -548,7 +556,16 @@
         "no_resolution_resigned": "neutral",
         "R1": "win",
         "R3": "win"
-      }
+      },
+      "choices": [
+        {
+          "id": "retries",
+          "options": [],
+          "control": "counter",
+          "min": 0,
+          "max": 12
+        }
+      ]
     },
     {
       "id": "return_to_threads_of_fate",
@@ -568,7 +585,59 @@
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win"
-      }
+      },
+      "choices": [
+        {
+          "id": "supplies_bought",
+          "options": [],
+          "control": "supplies",
+          "section": "supplies"
+        },
+        {
+          "id": "act_ab",
+          "options": [
+            "act_1",
+            "act_2",
+            "act_3",
+            "completed"
+          ],
+          "control": "radio",
+          "after": "resolution"
+        },
+        {
+          "id": "act_cd",
+          "options": [
+            "act_1",
+            "act_2",
+            "act_3",
+            "completed"
+          ],
+          "control": "radio",
+          "after": "resolution"
+        },
+        {
+          "id": "act_ef",
+          "options": [
+            "act_1",
+            "act_2",
+            "act_3",
+            "completed"
+          ],
+          "control": "radio",
+          "after": "resolution"
+        },
+        {
+          "id": "act_gh",
+          "options": [
+            "act_1",
+            "act_2",
+            "act_3",
+            "completed"
+          ],
+          "control": "radio",
+          "after": "resolution"
+        }
+      ]
     },
     {
       "id": "return_to_the_boundary_beyond",
@@ -624,7 +693,16 @@
         "no_resolution": "loss",
         "R1": "win",
         "R2": "win"
-      }
+      },
+      "choices": [
+        {
+          "id": "retries",
+          "options": [],
+          "control": "counter",
+          "min": 0,
+          "max": 12
+        }
+      ]
     },
     {
       "id": "return_to_heart_of_the_elders_part_2",
@@ -684,7 +762,20 @@
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win"
-      }
+      },
+      "choices": [
+        {
+          "id": "yithian_aftermath",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "types": [
+              "investigator"
+            ]
+          },
+          "after": "resolution"
+        }
+      ]
     },
     {
       "id": "return_to_the_depths_of_yoth",
