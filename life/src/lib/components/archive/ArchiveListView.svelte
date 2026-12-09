@@ -1,8 +1,8 @@
 <!--
 @component
-The Campaign Archive and Standalone Archive list: search, sort, layout, filters, selection and
-export, and paging, all kept in the URL. A table, one line per record, unless tiles are asked for.
-The page supplies the rows, the table, the tile and its filter modal.
+The Campaign Archive and Standalone Archive list: search, sort, filters, selection and
+export, and paging, all kept in the URL. A table, one line per record.
+The page supplies the rows, the table and its filter modal.
 -->
 <script lang="ts" module>
 	/** Selection as a table sees it, every line at once. */
@@ -47,8 +47,7 @@ The page supplies the rows, the table, the tile and its filter modal.
 		exportSuffix,
 		exportSelectedLabel,
 		emptyText,
-		table,
-		item
+		table
 	}: {
 		/** e.g. `/archive` or `/archive/standalone`. */
 		basePath: string;
@@ -74,26 +73,15 @@ The page supplies the rows, the table, the tile and its filter modal.
 		emptyText: string;
 		/** This page's items as a table. */
 		table: Snippet<[T[], TableSelection]>;
-		/** One item as a tile. */
-		item: Snippet<
-			[T, { selectionMode: boolean; selected: boolean; toggle: (on: boolean) => void }]
-		>;
 	} = $props();
 
-	/** The table, one line per record, unless tiles are asked for. */
-	const layout = $derived(page.url.searchParams.get('view') === 'tiles' ? 'tiles' : 'table');
-
-	function navigate(params: { name?: string; sort?: string; view?: string; page?: number }) {
+	function navigate(params: { name?: string; sort?: string; page?: number }) {
 		const sp = new URLSearchParams(page.url.searchParams.toString());
 		if (params.name !== undefined) {
 			if (params.name) sp.set('name', params.name);
 			else sp.delete('name');
 		}
 		if (params.sort !== undefined) sp.set('sort', params.sort);
-		if (params.view !== undefined) {
-			if (params.view === 'tiles') sp.set('view', 'tiles');
-			else sp.delete('view');
-		}
 		sp.set('page', String(params.page ?? 1));
 		gotoKeepingFocus(`${basePath}?${sp.toString()}`);
 	}
@@ -157,18 +145,6 @@ The page supplies the rows, the table, the tile and its filter modal.
 			selectedValue={sort}
 			onChange={(v) => navigate({ sort: v })}
 			choices={sortOptions}
-		/>
-	</div>
-
-	<div class="mb-2">
-		<RadioButtons
-			label={m.common_layout()}
-			selectedValue={layout}
-			onChange={(v) => navigate({ view: v })}
-			choices={[
-				{ value: 'table', label: m.common_layout_table(), icon: FaIconType.CardViewModeList },
-				{ value: 'tiles', label: m.common_layout_tiles(), icon: FaIconType.CardViewModeIcons }
-			]}
 		/>
 	</div>
 
@@ -242,23 +218,11 @@ The page supplies the rows, the table, the tile and its filter modal.
 		{/if}
 	</div>
 
-	{#if layout === 'table'}
-		{@render table(items, {
-			selectionMode,
-			selected,
-			toggle: (id: string, on: boolean) => setSelected([id], on)
-		})}
-	{:else}
-		<div class="flex flex-col gap-3">
-			{#each items as it (it.id)}
-				{@render item(it, {
-					selectionMode,
-					selected: selected.has(it.id),
-					toggle: (on: boolean) => setSelected([it.id], on)
-				})}
-			{/each}
-		</div>
-	{/if}
+	{@render table(items, {
+		selectionMode,
+		selected,
+		toggle: (id: string, on: boolean) => setSelected([id], on)
+	})}
 
 	<div class="mt-6 flex justify-center">
 		<Pagination

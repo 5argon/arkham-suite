@@ -61,7 +61,6 @@ Player or deleted, No Player's deleted). Search, sort, page and filters live in 
 	} from '$lib/database/document';
 	import { DECK_FACETS, type DeckFacet } from './DeckFilterModal.svelte';
 	import DeckListControls from './DeckListControls.svelte';
-	import DeckListItem from './DeckListItem.svelte';
 	import DeckTable from './DeckTable.svelte';
 	import FreeDeckEditModal from './FreeDeckEditModal.svelte';
 	import MoveDecksModal from './MoveDecksModal.svelte';
@@ -106,18 +105,10 @@ Player or deleted, No Player's deleted). Search, sort, page and filters live in 
 		};
 	});
 	const data = $derived(deckListData(doc, scope, params));
-	/** The table, one line per deck, unless tiles of each deck's banner are asked for. */
-	const layout = $derived(page.url.searchParams.get('view') === 'tiles' ? 'tiles' : 'table');
 	const filtered = $derived(params.name || filters.activeCount > 0 || params.kind);
 	const pageCount = $derived(Math.max(1, Math.ceil(data.totalCount / DECK_PAGE_SIZE)));
 
-	function navigate(next: {
-		name?: string;
-		sort?: string;
-		kind?: string;
-		view?: string;
-		page?: number;
-	}) {
+	function navigate(next: { name?: string; sort?: string; kind?: string; page?: number }) {
 		const sp = new URLSearchParams(page.url.searchParams.toString());
 		if (next.name !== undefined) {
 			if (next.name) sp.set('name', next.name);
@@ -127,10 +118,6 @@ Player or deleted, No Player's deleted). Search, sort, page and filters live in 
 		if (next.kind !== undefined) {
 			if (next.kind) sp.set('kind', next.kind);
 			else sp.delete('kind');
-		}
-		if (next.view !== undefined) {
-			if (next.view === 'tiles') sp.set('view', 'tiles');
-			else sp.delete('view');
 		}
 		sp.set('page', String(next.page ?? 1));
 		void gotoKeepingFocus(`${basePath}?${sp.toString()}`).then(() => {
@@ -232,11 +219,6 @@ Player or deleted, No Player's deleted). Search, sort, page and filters live in 
 		selected = next;
 	}
 	/** While selecting, a click anywhere on a deck but its title (which opens it) or its tick flips it. */
-	function toggleFromCard(e: MouseEvent, d: ListDeck) {
-		if (!selectionMode) return;
-		if ((e.target as Element).closest('[role=button], a, button, label, input')) return;
-		setSelected([d.id], !selected.has(d.id));
-	}
 	async function exportDecks(ids: Iterable<string>) {
 		const wanted = new Set(ids);
 		const decks = decksOf(doc, scope).filter((d) => wanted.has(d.id));
@@ -319,8 +301,6 @@ Player or deleted, No Player's deleted). Search, sort, page and filters live in 
 	onSort={(sort) => navigate({ sort })}
 	{filters}
 	options={data.options}
-	{layout}
-	onLayout={(view) => navigate({ view })}
 />
 
 {#if data.items.length === 0}
@@ -401,44 +381,15 @@ Player or deleted, No Player's deleted). Search, sort, page and filters live in 
 			<Pagination page={params.page} {pageCount} onChange={(p) => navigate({ page: p })} />
 		</div>
 	{/if}
-	{#if layout === 'table'}
-		<DeckTable
-			decks={data.items}
-			showOwner={guests}
-			onView={view}
-			onEdit={(d) => (editingId = d.id)}
-			selectable={selectionMode}
-			{selected}
-			onToggle={(id, on) => setSelected([id], on)}
-		/>
-	{:else}
-		<div class="grid grid-cols-1 gap-3 xl:grid-cols-2">
-			{#each data.items as deck (deck.id)}
-				<!-- Wrapped: DeckBanner renders a helper svg sibling that would take its own cell. -->
-				<!-- The tick inside is the keyboard's way to select; this only widens where a pointer can. -->
-				<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-				<div
-					class={[
-						'flex min-w-0 flex-col',
-						selectionMode && 'cursor-pointer',
-						selectionMode &&
-							selected.has(deck.id) &&
-							'outline-secondary-500 dark:outline-secondary-400 outline-2 outline-offset-2'
-					]}
-					onclick={(e) => toggleFromCard(e, deck)}
-				>
-					<DeckListItem
-						{deck}
-						onView={() => view(deck)}
-						onEdit={() => (editingId = deck.id)}
-						selectable={selectionMode}
-						selected={selected.has(deck.id)}
-						onToggle={(on) => setSelected([deck.id], on)}
-					/>
-				</div>
-			{/each}
-		</div>
-	{/if}
+	<DeckTable
+		decks={data.items}
+		showOwner={guests}
+		onView={view}
+		onEdit={(d) => (editingId = d.id)}
+		selectable={selectionMode}
+		{selected}
+		onToggle={(id, on) => setSelected([id], on)}
+	/>
 	<div class="mt-6 flex justify-center">
 		<Pagination page={params.page} {pageCount} onChange={(p) => navigate({ page: p })} />
 	</div>

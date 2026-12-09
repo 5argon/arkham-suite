@@ -30,6 +30,6 @@ No Player and Guests count toward no profile. With one player and no decks on No
 
 ## Finding a deck
 
-Search matches the deck's name, its investigator or its campaign. Sort by date, investigator, XP, upgrades or name. **Filters** narrows the list by investigator, cards used, class, where the deck was recorded and campaign. **Tiles** shows each deck's banner in place of the table.
+Search matches the deck's name, its investigator or its campaign. Sort by date, investigator, XP, upgrades or name. **Filters** narrows the list by investigator, cards used, class, where the deck was recorded and campaign.
 
 A deck's name opens the deck. A campaign's name opens the campaign in the Campaign Archive.

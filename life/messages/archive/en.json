@@ -100,7 +100,6 @@
 	"archive_chaos_reinit": "Replace",
 	"archive_standalone_logs_hint": "In Standalone Mode the guide says to \"remember\" these instead of recording them — but you can still record this scenario's entries here if you like.",
 	"archive_export_done": "Campaign exported — give the file to another player to import.",
-	"archive_players_more": "Also: {names}",
 	"archive_solo_x_handed": "{hands}-Handed Solo",
 	"archive_standalone_page_title": "arkham.life | Standalone Archives",
 	"archive_standalone_list_title": "Standalone Archives",

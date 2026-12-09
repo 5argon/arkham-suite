@@ -10,7 +10,6 @@
 	import type { DraftFilter } from '$lib/database/repository';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 	import ArchiveListView from '$lib/components/archive/ArchiveListView.svelte';
-	import StandaloneArchiveListItem from '$lib/components/archive/StandaloneArchiveListItem.svelte';
 	import StandaloneArchiveTable from '$lib/components/archive/StandaloneArchiveTable.svelte';
 	import StandaloneFilterModal, {
 		STANDALONE_FACETS,
@@ -90,14 +89,6 @@
 			>
 				{#snippet table(standalones, sel)}
 					<StandaloneArchiveTable {standalones} {sel} />
-				{/snippet}
-				{#snippet item(s, sel)}
-					<StandaloneArchiveListItem
-						standalone={s}
-						selectable={sel.selectionMode}
-						selected={sel.selected}
-						onToggle={sel.toggle}
-					/>
 				{/snippet}
 			</ArchiveListView>
 

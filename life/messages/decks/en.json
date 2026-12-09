@@ -105,17 +105,6 @@
 	"decks_page_source_campaign": "Campaign",
 	"decks_page_source_standalone": "Standalone",
 	"decks_page_no_decklist": "No decklist",
-	"decks_page_upgrades": [
-		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "{count} upgrade",
-				"countPlural=other": "{count} upgrades"
-			}
-		}
-	],
-	"decks_page_xp": "{xp} XP",
 	"decks_page_undated": "No date",
 	"decks_page_view": "View Deck",
 	"decks_page_edit_campaign": "Edit Campaign",

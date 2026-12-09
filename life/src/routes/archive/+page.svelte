@@ -13,7 +13,6 @@
 	import type { DraftFilter } from '$lib/database/repository';
 	import { preloader } from '$lib/preload/preloader.svelte';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
-	import ArchivedCampaignListItem from '$lib/components/archive/ArchivedCampaignListItem.svelte';
 	import ArchivedCampaignTable from '$lib/components/archive/ArchivedCampaignTable.svelte';
 	import ArchiveListView from '$lib/components/archive/ArchiveListView.svelte';
 	import FilterModal, {
@@ -98,14 +97,6 @@
 			>
 				{#snippet table(campaigns, sel)}
 					<ArchivedCampaignTable {campaigns} {sel} />
-				{/snippet}
-				{#snippet item(campaign, sel)}
-					<ArchivedCampaignListItem
-						{campaign}
-						selectable={sel.selectionMode}
-						selected={sel.selected}
-						onToggle={sel.toggle}
-					/>
 				{/snippet}
 			</ArchiveListView>
 

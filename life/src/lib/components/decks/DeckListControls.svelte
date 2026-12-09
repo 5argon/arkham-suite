@@ -1,7 +1,6 @@
 <!--
 @component
-The bar above a list of decks: search, sort, the table or tiles layout when the list offers it, and
-the filters with their modal. The parent keeps the state, in the URL or in memory.
+The bar above a list of decks: search, sort, and the filters with their modal. The parent keeps the state, in the URL or in memory.
 -->
 <script lang="ts">
 	import { Button, FaIconType, RadioButtons, TextInput } from '@5argon/arkham-life-ui';
@@ -19,21 +18,8 @@ the filters with their modal. The parent keeps the state, in the URL or in memor
 		onSort: (sort: DeckSort) => void;
 		filters: FilterState<DeckFacet>;
 		options: DeckFilterOptions;
-		/** Table or tiles; no layout choice without `onLayout`. */
-		layout?: 'table' | 'tiles';
-		onLayout?: (layout: 'table' | 'tiles') => void;
 	}
-	let {
-		name,
-		onName,
-		onClearName,
-		sort,
-		onSort,
-		filters,
-		options,
-		layout = 'table',
-		onLayout
-	}: Props = $props();
+	let { name, onName, onClearName, sort, onSort, filters, options }: Props = $props();
 
 	const sortOptions = [
 		{ value: 'date', label: m.decks_page_sort_date() },
@@ -66,27 +52,6 @@ the filters with their modal. The parent keeps the state, in the URL or in memor
 			choices={sortOptions}
 		/>
 	</div>
-	{#if onLayout}
-		<div class="mb-2">
-			<RadioButtons
-				label={m.common_layout()}
-				selectedValue={layout}
-				onChange={(v) => onLayout(v === 'tiles' ? 'tiles' : 'table')}
-				choices={[
-					{
-						value: 'table',
-						label: m.common_layout_table(),
-						icon: FaIconType.CardViewModeList
-					},
-					{
-						value: 'tiles',
-						label: m.common_layout_tiles(),
-						icon: FaIconType.CardViewModeIcons
-					}
-				]}
-			/>
-		</div>
-	{/if}
 	<div class="mb-2 flex items-end gap-2">
 		<Button label={m.common_filter_button()} onClick={filters.show} />
 		{#if filters.activeCount > 0}
