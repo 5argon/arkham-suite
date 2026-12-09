@@ -33,7 +33,6 @@ corner shows plays in place of Succeed and Failed.
 	import type { Tally } from '$lib/campaign/utils/tally';
 	import type { WidgetContext } from '$lib/components/profile/_framework/widget-context';
 	import {
-		AchievementMark,
 		CardThumb,
 		COUNT_ACCENT,
 		COUNT_MUTED,
@@ -41,11 +40,11 @@ corner shows plays in place of Succeed and Failed.
 		HoverTip,
 		HoverTipState,
 		SectionLabel,
-		UNREACHED,
 		WidgetEmpty
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import CornerStat from './CornerStat.svelte';
+	import WidgetAchievements from './WidgetAchievements.svelte';
 	import ResolutionChips from './ResolutionChips.svelte';
 
 	let {
@@ -243,35 +242,7 @@ corner shows plays in place of Succeed and Failed.
 		{@render stats?.()}
 	{/if}
 
-	{#if scenarioAch.length}
-		<div>
-			<SectionLabel>{m.campaign_scenario_achievements()}</SectionLabel>
-			<ul class="flex flex-wrap gap-x-4 gap-y-1">
-				{#each scenarioAch as a (a.id)}
-					<li
-						role="note"
-						aria-label="{a.title}{a.text ? ` — ${a.text}` : ''}"
-						class="flex cursor-default items-center gap-1.5 text-xs {a.earned ? '' : UNREACHED}"
-						onmouseenter={(e) =>
-							tip.show(
-								a.text ?? '',
-								a.earned
-									? m.campaign_achievements_earned_on({
-											tiers: a.earnedDifficulties.map(difficultyLabel).join(', ')
-										})
-									: '',
-								e
-							)}
-						onmouseleave={tip.hide}
-					>
-						<AchievementMark earned={a.earned} count={a.earnCount}>
-							<span class="font-medium text-black dark:text-white">{a.title}</span>
-						</AchievementMark>
-					</li>
-				{/each}
-			</ul>
-		</div>
-	{/if}
+	<WidgetAchievements achievements={scenarioAch} />
 
 	{@render children?.()}
 </div>

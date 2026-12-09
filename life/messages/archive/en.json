@@ -190,6 +190,7 @@
 	"archive_extra_intro": "Extra per-scenario data that will enrich certain widgets in the profile. These can't be known from the campaign log, but if you use ArkhamCards guided campaign, you can go into each scenario and see them.",
 	"archive_extra_clear_scenario": "Clear this scenario's Extra fields",
 	"archive_extra_skipped": "Skipped",
+	"archive_extra_supplies_spent": "{points} supply points",
 	"archive_extra_tier_level": "Level (time tier)",
 	"archive_extra_tier_version": "Version",
 	"archive_extra_resolution": "Resolution",

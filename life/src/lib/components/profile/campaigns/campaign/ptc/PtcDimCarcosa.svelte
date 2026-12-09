@@ -10,7 +10,7 @@
 	import ScenarioInfo from '../ScenarioInfo.svelte';
 	import VersionBreakdown from '../VersionBreakdown.svelte';
 	import { hasVersionTable, versionRows } from '../version-table';
-	import PtcCardDateList from './PtcCardDateList.svelte';
+	import PlayCardList from '../PlayCardList.svelte';
 	import { versionResolutions } from './ptc-spine';
 
 	let { blob: ptc, ctx }: CampaignWidgetProps<CampaignPtc> = $props();
@@ -67,7 +67,7 @@
 				<SectionLabel variant="heading" align="center"
 					>{m.campaign_ptc_dim_possessed_heading()}</SectionLabel
 				>
-				<PtcCardDateList items={possessed} />
+				<PlayCardList title={m.campaign_ptc_dim_possessed_heading()} items={possessed} />
 			</div>
 		{/if}
 	{/snippet}

@@ -84,6 +84,7 @@ import { buildStandaloneBespoke } from '$lib/campaign/standalones/registry';
 import { isCoreOnlyCampaign } from '$lib/campaign/utils/deck-purity';
 import {
 	achievementFamilyOf,
+	baseFamilyOf,
 	familyOf,
 	isReturnToCode
 } from '$lib/campaign/records/campaign-family';
@@ -299,6 +300,7 @@ function recordFor(
 		erasedCards: erasedFromExistenceFromLogs(localLogs),
 		possessedInvestigators: possessedInvestigatorsFromLogs(localLogs),
 		subjectInvestigators: subjectInvestigators(c, playerCodes),
+		cardTrails: cardTrails(c, log, playerCodes),
 		investigators: playInvestigators(c),
 		coreOnly: isCoreOnlyCampaign(c.decks.filter((d) => deckInSubject(d.ownerCode, playerCodes))),
 		finishDate: c.finishDate ?? null,
@@ -307,6 +309,36 @@ function recordFor(
 		hands: numberedHands(c.multiHanded, c.decks),
 		linked: new Set((c.linkedLog ?? []).map((e) => e.key))
 	};
+}
+
+/** The cards a family reads across deck versions, by base family: The Forgotten Age's Poisoned. */
+const TRAIL_CARDS: Record<string, readonly string[]> = { tfa: ['04102'] };
+
+/** Each subject deck's copies of its family's trail cards in every version, oldest first. */
+function cardTrails(
+	c: DocCampaign,
+	log: NonNullable<ReturnType<typeof getCampaignLog>>,
+	playerCodes: Set<string> | null
+): CampaignRecord['cardTrails'] {
+	const codes = TRAIL_CARDS[baseFamilyOf(log)];
+	if (!codes) return undefined;
+	return c.decks
+		.filter((d) => d.versions.length && deckInSubject(d.ownerCode, playerCodes))
+		.flatMap((d) => {
+			const slots = d.versions.map((v) => {
+				try {
+					return (JSON.parse(v.ahdbJson) as { slots?: Record<string, number> }).slots ?? {};
+				} catch {
+					return {};
+				}
+			});
+			return codes.map((code) => ({
+				deckId: d.id,
+				investigator: deckFrontCode(d.investigator),
+				code,
+				counts: slots.map((s) => s[code] ?? 0)
+			}));
+		});
 }
 
 /** The subject's finished campaigns with a known campaign-data log; a draft feeds no statistic. */

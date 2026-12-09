@@ -14,16 +14,18 @@ export default campaignWidgets(
 			id: 'tfaSupplies',
 			slug: 'provisions',
 			label: m.widget_tfa_supplies,
-			fullWidth: true
+			fullWidth: true,
+			nonLog: 'partial'
 		},
 		{ id: 'tfaCompanions', slug: 'ichtaca-alejandro', label: m.widget_tfa_companions },
 		{
 			id: 'tfaHarbinger',
 			slug: 'the-harbinger-of-valusia',
 			label: m.widget_tfa_harbinger,
+			fullWidth: true,
 			nonLog: 'partial'
 		},
-		{ id: 'tfaPoison', slug: 'venom-of-yig', label: m.widget_tfa_poison, nonLog: 'full' },
+		{ id: 'tfaPoison', slug: 'venom-of-yig', label: m.widget_tfa_poison, fullWidth: true },
 		{ id: 'tfaWilds', slug: 'the-untamed-wilds', scenario: 'the_untamed_wilds', nonLog: 'partial' },
 		{ id: 'tfaEztli', slug: 'the-doom-of-eztli', scenario: 'the_doom_of_eztli', nonLog: 'partial' },
 		{
@@ -62,7 +64,8 @@ export default campaignWidgets(
 		split('scenarioXp', 'resolutionCoverage'),
 		full('tfaCompanions'),
 		full('tfaVengeance'),
-		split('tfaHarbinger', 'tfaPoison'),
+		full('tfaHarbinger'),
+		full('tfaPoison'),
 		full('tfaSupplies'),
 		split('tfaWilds', 'tfaEztli'),
 		full('tfaThreads'),

@@ -1,7 +1,8 @@
 <!--
 @component
 The input for one campaign-data Extra choice: dropdown, radio (labels may carry `[skull]` glyphs),
-counter, or a filtered card picker. A `cards` choice with a bearer list gets one box per investigator.
+counter, a filtered card picker, or each investigator's supply purchases. A `cards` choice with a
+bearer list gets one box per investigator.
 -->
 <script lang="ts">
 	import { safeMarkup } from '$lib/profile/markup';
@@ -16,6 +17,7 @@ counter, or a filtered card picker. A `cards` choice with a bearer list gets one
 	import { BLANK_OPTION } from './entry-helpers';
 	import InvestigatorCardPicker from './InvestigatorCardPicker.svelte';
 	import NumberField from './NumberField.svelte';
+	import SupplyPurchasePicker from './SupplyPurchasePicker.svelte';
 
 	interface Props {
 		choice: ScenarioChoiceDef;
@@ -38,7 +40,15 @@ counter, or a filtered card picker. A `cards` choice with a bearer list gets one
 
 {#snippet glyphLabel(text: string)}{@html safeMarkup(text)}{/snippet}
 
-{#if choice.control === 'cards' && bearerValue !== undefined}
+{#if choice.control === 'supplies'}
+	<SupplyPurchasePicker
+		{label}
+		items={choice.items ?? []}
+		{value}
+		{investigators}
+		onChange={(v) => onChange(v)}
+	/>
+{:else if choice.control === 'cards' && bearerValue !== undefined}
 	<div class="max-w-md">
 		<p class="text-primary-600 dark:text-primary-300 mb-1 text-xs font-medium">{label}</p>
 		<InvestigatorCardPicker

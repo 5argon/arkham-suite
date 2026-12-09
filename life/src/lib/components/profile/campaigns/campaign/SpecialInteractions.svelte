@@ -41,8 +41,6 @@
 					(!p.investigators || p.investigators.includes(d.investigator))
 			);
 
-	const ROLE: Record<string, () => string> = { lead: m.campaign_special_role_lead };
-
 	const cardsFor = (codes: readonly string[]) =>
 		resolveCards(codes, { dedupeByName: true, cap: 5 });
 
@@ -84,7 +82,6 @@
 					id: it.id,
 					triggered: it.triggered,
 					condition,
-					role: def.role ? (ROLE[def.role]?.() ?? def.role) : '',
 					why: en[it.id]?.text ?? '',
 					scenarioName,
 					squares,
@@ -130,12 +127,6 @@
 				: m.campaign_special_not_triggered()}>{it.triggered ? '✓' : '—'}</span
 		>
 	</span>
-	{#if it.role}
-		<span
-			class="bg-primary-100 dark:bg-primary-800 text-primary-500 w-fit rounded px-1 py-0.5 text-[0.65rem] font-medium uppercase"
-			>{it.role}</span
-		>
-	{/if}
 	{#if it.squares.length}
 		<span class="mt-0.5 flex flex-wrap gap-1">
 			{#each it.squares as card (card.code)}

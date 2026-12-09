@@ -31,7 +31,15 @@ export default campaignWidgets(
 		{
 			id: 'dwlUndimensioned',
 			slug: 'undimensioned-and-unseen',
-			scenario: 'undimensioned_and_unseen'
+			scenario: 'undimensioned_and_unseen',
+			nonLog: 'partial'
+		},
+		{
+			id: 'dwlRandomWeaknesses',
+			slug: 'random-basic-weaknesses',
+			label: m.widget_dwl_random_weaknesses,
+			fullWidth: true,
+			nonLog: 'full'
 		},
 		{ id: 'dwlAscendingHill', slug: 'where-doom-awaits', scenario: 'where_doom_awaits' },
 		{
@@ -48,6 +56,7 @@ export default campaignWidgets(
 		split('dwlMiskatonic', 'dwlEssex'),
 		full('dwlSacrifices'),
 		full('dwlUndimensioned'),
+		full('dwlRandomWeaknesses'),
 		full('dwlAscendingHill'),
 		full('dwlFinale'),
 		full('achievements')

@@ -8,7 +8,7 @@ import {
 	tallyNotes,
 	type Play
 } from '../records/play';
-import { subjectAmong, subjectPicks } from '../records/subject';
+import { subjectAmong } from '../records/subject';
 import type { SignatureRuns } from '../utils/signature-runs';
 import {
 	bumpTally,
@@ -37,6 +37,11 @@ import {
 import { playersInPlay } from '$lib/database/document';
 import { foldIntoOriginal } from '../records/campaign-family';
 import { rankPlays, type RankedPlays } from '../records/play-ref';
+import {
+	recentWeaknessDraws,
+	tallyWeaknessDraws,
+	type WeaknessDraw
+} from '../records/random-weaknesses';
 
 /** The story scenarios in play order. */
 const STORY_SCENARIOS = [
@@ -377,11 +382,6 @@ export const VIP_ROSTER: { asset: string; enemy: string; home: string }[] = [
 ];
 const vipByEnemy = new Map(VIP_ROSTER.map((v) => [v.enemy, v.asset]));
 
-/** A random basic weakness drawn, with its bearer (null when not recorded). */
-export interface WeaknessDraw extends DatedCard {
-	bearer: string | null;
-}
-
 /** The subject's own investigators among `codes`, dated by the play. */
 function subjectCards(p: Play, codes: Iterable<string>): DatedCard[] {
 	return subjectAmong(p, codes).map((code) => ({
@@ -391,20 +391,13 @@ function subjectCards(p: Play, codes: Iterable<string>): DatedCard[] {
 	}));
 }
 
-/** The Extra weakness picker paired by index with its bearer picker; a teammate's draw is left out,
- *  an unattributed one kept. */
-function weaknessDraws(p: Play, scenario: string): WeaknessDraw[] {
-	return subjectPicks(p, scenario, 'randomized_weakness').map(({ code, investigator }) => ({
-		code,
-		bearer: investigator,
-		finishDate: p.rec.finishDate ?? null,
-		campaignId: p.rec.campaignId ?? null
-	}));
-}
-
-const RECENT_CAP = 7;
+/** The scenarios whose Extra tab records random basic weaknesses drawn. */
+export const RANDOM_WEAKNESS_SCENARIOS = ['the_pallid_mask', 'black_stars_rise'] as const;
 
 export interface CampaignPtc extends CampaignBlobBase {
+	/** Extra: the subject's random basic weaknesses from The Pallid Mask and Black Stars Rise
+	 *  together, by card (reprints folded), each with the plays that drew it. */
+	randomWeaknesses: Record<string, Tally>;
 	/** Over plays with at least one Doubt/Conviction mark. */
 	dcRuns: SignatureRuns<DcRun>;
 	dcSources: SourceTally<DcSide>[];
@@ -520,13 +513,10 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays, log) =
 	const act2b = (id: string) => tallyPlays(plays, (p) => p.choice('curtain_call', 'act_2b') === id);
 	const danielFate = (fate: string) =>
 		tallyPlays(plays, (p) => p.choice('the_unspeakable_oath', 'daniel_fate') === fate);
-	const weaknesses = (scenario: string) =>
-		recentFirst(
-			plays.flatMap((p) => weaknessDraws(p, scenario)),
-			RECENT_CAP
-		);
+	const weaknesses = (scenario: string) => recentWeaknessDraws(plays, scenario);
 
 	return {
+		randomWeaknesses: tallyWeaknessDraws(plays, RANDOM_WEAKNESS_SCENARIOS),
 		dcRuns: signatureSideRuns(
 			allRuns.filter((r) => r.beads.length),
 			DC_SIDES
@@ -601,8 +591,7 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays, log) =
 			insaneInvestigators: recentFirst(
 				plays.flatMap((p) =>
 					subjectCards(p, pickedCards(p, 'the_unspeakable_oath', 'insane_investigators'))
-				),
-				RECENT_CAP
+				)
 			)
 		},
 		phantom: tallyNotes(plays, {
@@ -650,8 +639,7 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays, log) =
 			]),
 			possessed: tallyPlays(plays, (p) => p.has('possessed')),
 			possessedInvestigators: recentFirst(
-				plays.flatMap((p) => subjectCards(p, p.rec.possessedInvestigators ?? [])),
-				RECENT_CAP
+				plays.flatMap((p) => subjectCards(p, p.rec.possessedInvestigators ?? []))
 			)
 		}
 	};

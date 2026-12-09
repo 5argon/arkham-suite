@@ -4,7 +4,7 @@
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { SectionLabel, StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
-	import PtcCardDateList from './PtcCardDateList.svelte';
+	import PlayCardList from '../PlayCardList.svelte';
 	import PtcScenarioInfo from './PtcScenarioInfo.svelte';
 
 	let { blob: ptc, ctx }: CampaignWidgetProps<CampaignPtc> = $props();
@@ -26,7 +26,12 @@
 				<SectionLabel variant="heading" align="center"
 					>{m.campaign_ptc_bsr_weakness_heading()}</SectionLabel
 				>
-				<PtcCardDateList items={weaknesses} weaknessPool="black_stars_rise" />
+				<PlayCardList
+					title={m.campaign_ptc_bsr_weakness_heading()}
+					items={weaknesses}
+					family="ptc"
+					weaknessPool="black_stars_rise"
+				/>
 			</div>
 		{/if}
 	{/snippet}

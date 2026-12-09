@@ -5,14 +5,14 @@
 	import { StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
-	import { depthsAgendaStats, TFA_CARD } from './tfa-shared';
+	import { depthsAgendaStats } from './tfa-shared';
 
 	let { blob: tfa, ctx }: CampaignWidgetProps<CampaignTfa> = $props();
 
 	const depth = $derived(tfa?.depthsOfYoth.finalDepth);
 </script>
 
-<ScenarioInfo {ctx} showPlays headerCards={[TFA_CARD.yig]}>
+<ScenarioInfo {ctx} showPlays>
 	{#snippet stats()}
 		<StatNumbers
 			logOnly={ctx.logOnly}

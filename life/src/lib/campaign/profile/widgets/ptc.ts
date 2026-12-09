@@ -61,6 +61,13 @@ export default campaignWidgets(
 			nonLog: 'partial'
 		},
 		{
+			id: 'ptcRandomWeaknesses',
+			slug: 'random-basic-weaknesses',
+			label: m.widget_ptc_random_weaknesses,
+			fullWidth: true,
+			nonLog: 'full'
+		},
+		{
 			id: 'ptcDimCarcosa',
 			slug: 'dim-carcosa',
 			scenario: 'dim_carcosa',
@@ -80,6 +87,7 @@ export default campaignWidgets(
 		split('ptcUnspeakableOath', 'ptcLostSoul'),
 		split('ptcPhantom', 'ptcPallidMask'),
 		full('ptcBlackStarsRise'),
+		full('ptcRandomWeaknesses'),
 		full('ptcDimCarcosa'),
 		full('achievements')
 	]

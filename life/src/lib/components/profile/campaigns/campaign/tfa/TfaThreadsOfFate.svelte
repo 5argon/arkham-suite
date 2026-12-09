@@ -1,133 +1,86 @@
-<!-- @component Threads of Fate: each decision node in book order, lit to the side chosen most; forging your own path opens Turn Back Time. -->
+<!-- @component Threads of Fate: each decision's two sides in book order, the plays forging their own path toward Turn Back Time, each act deck by the stage it reached, and the plays that completed the most act decks per difficulty. -->
 <script lang="ts">
-	import type { CampaignTfa, TfaFork } from '$lib/campaign/campaigns/tfa';
+	import {
+		TFA_ACT_STAGES,
+		type CampaignTfa,
+		type TfaActStage,
+		type TfaFork
+	} from '$lib/campaign/campaigns/tfa';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
-		ACCENT,
-		IconTrack,
 		SectionLabel,
-		type IconTrackItem
+		StatNumbers,
+		TimesCount,
+		WidgetTable,
+		widgetTableCell,
+		type StatGroup
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import RankedPlaysTable from '../RankedPlaysTable.svelte';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
-	import { TFA_CARD } from './tfa-shared';
 
 	let { blob: tfa, ctx }: CampaignWidgetProps<CampaignTfa> = $props();
 
-	interface BranchCell extends IconTrackItem {
-		glyph: string;
-		sub: string;
-	}
-
-	const NEUTRAL = 'text-primary-300 dark:text-primary-600';
-	const GOLD = ACCENT.caution;
-	const BLUE = ACCENT.sky;
-	const GREEN = ACCENT.good;
-	const VIOLET = ACCENT.violet;
-	const FORGE = 'text-fuchsia-600 dark:text-fuchsia-400';
-
-	/** Each fork's node name, its two sides and their tints. */
-	const FORK: Record<
-		TfaFork['id'],
-		{ node: () => string; a: () => string; aTint: string; b: () => string; bTint: string }
-	> = {
-		relic: {
-			node: m.campaign_tfa_branch_relic_node,
-			a: m.campaign_tfa_branch_relic_a,
-			aTint: GOLD,
-			b: m.campaign_tfa_branch_relic_b,
-			bTint: BLUE
-		},
-		ichtaca: {
-			node: m.campaign_tfa_branch_ichtaca_node,
-			a: m.campaign_tfa_branch_ichtaca_a,
-			aTint: GREEN,
-			b: m.campaign_tfa_branch_ichtaca_b,
-			bTint: VIOLET
-		},
-		bond: {
-			node: m.campaign_tfa_branch_bond_node,
-			a: m.campaign_tfa_branch_bond_a,
-			aTint: GREEN,
-			b: m.campaign_tfa_branch_bond_b,
-			bTint: VIOLET
-		},
-		alejandro: {
-			node: m.campaign_tfa_branch_alejandro_node,
-			a: m.campaign_tfa_branch_alejandro_a,
-			aTint: GREEN,
-			b: m.campaign_tfa_branch_alejandro_b,
-			bTint: VIOLET
-		}
+	/** Each fork's two sides, as the log (or the Extra question) words them. */
+	const SIDES: Record<TfaFork['id'], [() => string, () => string]> = {
+		relic: [m.campaign_tfa_branch_relic_a, m.campaign_tfa_branch_relic_b],
+		ichtaca: [m.campaign_tfa_branch_ichtaca_a, m.campaign_tfa_branch_ichtaca_b],
+		bond: [m.campaign_tfa_branch_bond_a, m.campaign_tfa_branch_bond_b],
+		alejandro: [m.campaign_tfa_branch_alejandro_a, m.campaign_tfa_branch_alejandro_b]
 	};
 
-	/** A fork lit to the side more plays took; the hover shows both counts. A fork known only from
-	 *  Extra stays neutral in log-only mode so the map keeps its shape. */
-	function cell(f: TfaFork): BranchCell {
-		const def = FORK[f.id];
-		const lead = ctx.logOnly && f.nonLog ? null : f.lead;
-		if (!lead)
-			return {
-				glyph: '○',
-				sub: '—',
-				dim: true,
-				tint: NEUTRAL,
-				tooltip: `${def.node()} — ${m.campaign_tfa_branch_none()}`
-			};
-		return {
-			glyph: '●',
-			sub: lead === 'a' ? def.a() : def.b(),
-			tint: lead === 'a' ? def.aTint : def.bTint,
-			tooltip: m.campaign_tfa_branch_tip({
-				node: def.node(),
-				a: def.a(),
-				ac: f.a.total,
-				b: def.b(),
-				bc: f.b.total
-			})
-		};
-	}
-
 	const t = $derived(tfa?.threadsOfFate);
-	const nodes = $derived<BranchCell[]>([
-		...(t?.forks ?? []).map(cell),
-		t?.forgingOwnPath.total
-			? {
-					glyph: '★',
-					sub: m.campaign_tfa_branch_path_forge(),
-					tint: FORGE,
-					tooltip: m.campaign_tfa_branch_forge_tip({ n: t.forgingOwnPath.total })
-				}
-			: {
-					glyph: '○',
-					sub: m.campaign_tfa_branch_path_stay(),
-					dim: true,
-					tint: NEUTRAL,
-					tooltip: m.campaign_tfa_branch_path_stay_tip()
-				}
+	const STAGE: Record<TfaActStage, () => string> = {
+		act_1: m.campaign_tfa_act_stage_1,
+		act_2: m.campaign_tfa_act_stage_2,
+		act_3: m.campaign_tfa_act_stage_3,
+		completed: m.campaign_tfa_act_stage_completed
+	};
+	const deckLabel = (deck: string) => `${deck[0]}/${deck[1]}`;
+	const actColumns = [
+		{ label: m.campaign_tfa_act_col_deck() },
+		...TFA_ACT_STAGES.map((s) => ({ label: STAGE[s](), align: 'right' as const }))
+	];
+	const rows = $derived<StatGroup[]>([
+		...(t?.forks ?? []).map((f) => ({
+			...(f.nonLog ? { nonLog: true } : {}),
+			stats: [
+				{ tally: f.a, label: SIDES[f.id][0]() },
+				{ tally: f.b, label: SIDES[f.id][1]() }
+			]
+		})),
+		{ stats: [{ tally: t?.forgingOwnPath, label: m.campaign_tfa_branch_path_forge() }] }
 	]);
-	const decided = $derived(nodes.some((n) => !n.dim));
 </script>
 
-<ScenarioInfo
-	{ctx}
-	showPlays
-	headerCards={[TFA_CARD.relic, TFA_CARD.ichtaca, TFA_CARD.alejandro]}
-	empty={decided ? null : m.campaign_tfa_threads_empty()}
->
+<ScenarioInfo {ctx} showPlays>
 	{#snippet stats()}
-		<div>
-			<SectionLabel variant="heading" align="center">{m.campaign_tfa_branch_label()}</SectionLabel>
-			<div class="flex justify-center">
-				<IconTrack items={nodes} size="1.2rem" cellWidth="5.5em">
-					{#snippet icon(it)}
-						<span class="text-lg leading-none">{it.glyph}</span>
+		<StatNumbers logOnly={ctx.logOnly} empty={m.campaign_tfa_threads_empty()} {rows} />
+		{#if t?.actDecks.some((d) => Object.values(d.stages).some((s) => s.total > 0))}
+			<div>
+				<SectionLabel variant="heading" align="center">{m.campaign_tfa_act_heading()}</SectionLabel>
+				<WidgetTable columns={actColumns} rows={t.actDecks} key={(d) => d.deck}>
+					{#snippet row(d)}
+						<td class="{widgetTableCell} font-semibold text-black dark:text-white"
+							>{deckLabel(d.deck)}</td
+						>
+						{#each TFA_ACT_STAGES as stage (stage)}
+							<td class="{widgetTableCell} text-right tabular-nums">
+								<TimesCount
+									tally={d.stages[stage]}
+									label="{deckLabel(d.deck)} — {STAGE[stage]()}"
+								/>
+							</td>
+						{/each}
 					{/snippet}
-					{#snippet sub(it)}
-						<span class="text-[0.7rem]">{it.sub}</span>
-					{/snippet}
-				</IconTrack>
+				</WidgetTable>
 			</div>
-		</div>
+		{/if}
 	{/snippet}
+	<!-- Every tracked difficulty's 3 ranks, empty ones included, even before the first play. -->
+	<RankedPlaysTable
+		top={t?.mostCompleted ?? []}
+		heading={m.campaign_tfa_act_most_heading()}
+		scoreLabel={m.campaign_tfa_act_col_completed()}
+	/>
 </ScenarioInfo>

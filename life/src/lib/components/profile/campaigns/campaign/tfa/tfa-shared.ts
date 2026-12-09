@@ -1,5 +1,5 @@
-import type { CampaignTfa } from '$lib/campaign/campaigns/tfa';
-import type { Stat } from '$lib/components/profile/_primitives';
+import type { CampaignTfa, TfaReplays } from '$lib/campaign/campaigns/tfa';
+import type { Stat, StatGroup } from '$lib/components/profile/_primitives';
 import * as m from '$lib/paraglide/messages.js';
 import type { HeaderCard } from '../ScenarioInfo.svelte';
 
@@ -7,9 +7,7 @@ import type { HeaderCard } from '../ScenarioInfo.svelte';
 export const TFA_CARD = {
 	ichtaca: { code: '04147', objectTop: true },
 	alejandro: { code: '04051', objectTop: true },
-	harbinger: { code: '04062', tone: 'danger', objectTop: true },
-	yig: { code: '04296', tone: 'danger', objectTop: true },
-	relic: { code: '04061', objectTop: true }
+	harbinger: { code: '04062', tone: 'danger', objectTop: true }
 } satisfies Record<string, HeaderCard>;
 
 export const TFA_POISONED_CODE = '04102';
@@ -36,3 +34,13 @@ export const depthsAgendaStats = (tfa: CampaignTfa | null): Stat[] =>
 		tally: a.plays,
 		label: depthsAgendaLabel(a.agenda)
 	}));
+
+/** A scenario's replays (Extra): every replay, the campaigns that replayed it, the most in one. */
+export const replayGroup = (r: TfaReplays | undefined): StatGroup => ({
+	nonLog: true,
+	stats: [
+		{ value: r?.total, label: m.campaign_tfa_replays_total() },
+		{ tally: r?.replayed, label: m.campaign_tfa_replays_campaigns() },
+		{ value: r?.most, label: m.campaign_tfa_replays_most() }
+	]
+});

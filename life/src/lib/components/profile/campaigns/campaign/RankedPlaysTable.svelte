@@ -1,5 +1,6 @@
 <!-- @component A scoreboard: the 3 best plays at each tracked difficulty in one table, each with its score (opening the play's log), the cards that make it up when given, where it was played and its investigators; a rank not reached yet is an empty row. On a phone the score joins the rank's line and the campaign is left out. -->
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { cardByCode } from '$lib/card-data';
 	import type { Difficulty } from '$lib/campaign/profile/profile-settings';
 	import type { RankedPlay, RankedPlays } from '$lib/campaign/records/play-ref';
@@ -25,6 +26,8 @@
 		heading,
 		scoreLabel,
 		cardsLabel = null,
+		extraLabel = null,
+		extra,
 		ranks = 3
 	}: {
 		top: RankedPlays;
@@ -32,6 +35,9 @@
 		scoreLabel: string;
 		/** The column of each play's cards; none without a label. */
 		cardsLabel?: string | null;
+		/** A column of something each play's score tells, after the score; none without a label. */
+		extraLabel?: string | null;
+		extra?: Snippet<[RankedPlay]>;
 		ranks?: number;
 	} = $props();
 
@@ -51,6 +57,7 @@
 	const columns = $derived([
 		{ label: m.campaign_ranked_col_rank() },
 		{ label: scoreLabel, align: 'right' as const },
+		...(extraLabel ? [{ label: extraLabel }] : []),
 		...(cardsLabel ? [{ label: cardsLabel }] : []),
 		{ label: m.campaign_ranked_col_campaign() },
 		{ label: m.campaign_ranked_col_investigators() }
@@ -104,6 +111,9 @@
 				<td class="{widgetTableCell} {WIDE_ONLY} text-right tabular-nums"
 					>{@render score(r.play)}</td
 				>
+				{#if extraLabel}
+					<td class={widgetTableCell}>{@render extra?.(r.play)}</td>
+				{/if}
 				{#if cardsLabel}
 					<td class={widgetTableCell}>{@render squares(r.play.cards ?? [])}</td>
 				{/if}
@@ -120,7 +130,7 @@
 			{:else}
 				<!-- Wide only: on a phone the rank's line already says "—". -->
 				<td
-					colspan={cardsLabel ? 4 : 3}
+					colspan={3 + (cardsLabel ? 1 : 0) + (extraLabel ? 1 : 0)}
 					class="{widgetTableCell} {WIDE_ONLY} text-primary-400 dark:text-primary-500">—</td
 				>
 			{/if}

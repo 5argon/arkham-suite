@@ -32,6 +32,9 @@ export interface CampaignRecord {
 	erasedCards?: string[];
 	/** Investigator codes possessed at the end of Dim Carcosa. */
 	possessedInvestigators?: string[];
+	/** For a family that reads a card across deck versions (TFA's Poisoned): each subject deck's
+	 *  copies of that card in every version, oldest first. */
+	cardTrails?: { deckId: string; investigator: string; code: string; counts: number[] }[];
 	/** Investigator codes the profile subject played in this campaign (from its decks). */
 	subjectInvestigators?: string[];
 	/** Every investigator of the play, the subject's and their teammates', by canonical code. */

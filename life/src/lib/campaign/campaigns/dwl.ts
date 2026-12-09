@@ -11,8 +11,16 @@ import {
 	type FinaleEnding
 } from './define';
 import { rankPlays, type RankedPlays } from '../records/play-ref';
+import {
+	recentWeaknessDraws,
+	tallyWeaknessDraws,
+	type WeaknessDraw
+} from '../records/random-weaknesses';
 
 const EXTRACURRICULAR = 'extracurricular_activity';
+const UNDIMENSIONED = 'undimensioned_and_unseen';
+/** The scenarios whose Extra tab records random basic weaknesses drawn. */
+export const DWL_RANDOM_WEAKNESS_SCENARIOS = [UNDIMENSIONED] as const;
 const HOUSE_ALWAYS_WINS = 'the_house_always_wins';
 
 /** The three kidnapped scholars; `code` is their Ally story card. */
@@ -67,6 +75,11 @@ export interface CampaignDwl extends CampaignBlobBase {
 	/** The 3 plays with the fewest broods escaped, per difficulty. */
 	fewestBroodsEscaped: RankedPlays;
 	townsfolk: { calmed: Tally; warned: Tally };
+	/** Extra: the subject's random basic weaknesses drawn at Undimensioned and Unseen's setup,
+	 *  newest first. */
+	randomizedWeaknesses: WeaknessDraw[];
+	/** The same by card (reprints folded), each with the plays that drew it. */
+	randomWeaknesses: Record<string, Tally>;
 	wda: { enteredGate: Tally; yogEscaped: Tally };
 	/** Lost in Time and Space's endings by the note each records, best first. */
 	finaleEndings: FinaleEnding[];
@@ -149,6 +162,8 @@ export const buildDwl = defineCampaignBuilder<CampaignDwl>('dwl', (plays, log) =
 		miskatonicApproach: { brokeIn: approach('broke_in'), spokeToAdam: approach('spoke_to_adam') },
 		fewestBroodsEscaped: rankPlays(plays, broodsEscaped, { order: 'fewest' }),
 		townsfolk: tallyNotes(plays, { calmed: NOTE.calmed, warned: NOTE.warned }),
+		randomizedWeaknesses: recentWeaknessDraws(plays, UNDIMENSIONED),
+		randomWeaknesses: tallyWeaknessDraws(plays, DWL_RANDOM_WEAKNESS_SCENARIOS),
 		wda: tallyNotes(plays, { enteredGate: NOTE.enteredGate, yogEscaped: NOTE.yogEscaped }),
 		finaleEndings: tallyFinaleEndings(plays, log, [
 			{ id: 'fled', resolutions: ['R3'], ending: NOTE.yogFled },

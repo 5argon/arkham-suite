@@ -491,11 +491,14 @@ export interface WeaknessGroup {
 }
 
 /** The basic weakness pool by chapter, then by product group in release order, each weakness
- *  under the printing it is shown under (see `shownPrinting`), by card number. */
+ *  under the printing it is shown under (see `shownPrinting`), by card number. A draw's `decks` is
+ *  its count; `detail` words a square's hover (by default the decks that drew it). */
 export function weaknessChapters(
 	pool: Card[],
-	draws: ProfilePayload['weaknessDraws'],
-	trackedProducts: Product[] | null
+	draws: Pick<ProfilePayload['weaknessDraws'][number], 'code' | 'decks'>[],
+	trackedProducts: Product[] | null,
+	detail: (code: CardCode, count: number) => string = (_, count) =>
+		count ? m.cards_weakness_drawn_by({ count }) : m.cards_weakness_never()
 ): { chapter: Chapter; groups: WeaknessGroup[] }[] {
 	const drawn = new Map(draws.map((d) => [d.code, d]));
 	const placed = pool.map((card) => {
@@ -509,7 +512,7 @@ export function weaknessChapters(
 			item: {
 				code: card.code,
 				count: d?.decks ?? 0,
-				detail: d ? m.cards_weakness_drawn_by({ count: d.decks }) : m.cards_weakness_never()
+				detail: detail(card.code, d?.decks ?? 0)
 			}
 		};
 	});

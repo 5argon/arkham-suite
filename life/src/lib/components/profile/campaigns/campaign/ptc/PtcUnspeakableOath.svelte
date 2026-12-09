@@ -6,7 +6,7 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioVersionTable from '../ScenarioVersionTable.svelte';
 	import { hasVersionTable } from '../version-table';
-	import PtcCardDateList from './PtcCardDateList.svelte';
+	import PlayCardList from '../PlayCardList.svelte';
 	import PtcScenarioInfo from './PtcScenarioInfo.svelte';
 	import { DC_TINT } from './ptc-spine';
 
@@ -43,7 +43,7 @@
 				<SectionLabel variant="heading" align="center"
 					>{m.campaign_ptc_oath_insane_heading()}</SectionLabel
 				>
-				<PtcCardDateList items={insane} />
+				<PlayCardList title={m.campaign_ptc_oath_insane_heading()} items={insane} />
 			</div>
 		{/if}
 	{/snippet}

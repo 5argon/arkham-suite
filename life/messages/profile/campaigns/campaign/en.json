@@ -1,5 +1,7 @@
 {
 	"campaign_ranked_col_rank": "#",
+	"campaign_random_weakness_drawn": "Drawn {times}",
+	"campaign_random_weakness_never": "Never drawn",
 	"campaign_ranked_rank": [
 		{
 			"declarations": ["input n"],
@@ -88,7 +90,6 @@
 	],
 	"campaign_summary_not_reached": "Not reached yet",
 	"campaign_special_trait": "{trait} trait",
-	"campaign_special_role_lead": "Lead",
 	"campaign_special_class": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],

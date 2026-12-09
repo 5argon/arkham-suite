@@ -5,7 +5,7 @@
 	import { StatNumbers, type StatGroup } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
-	import { poisonedStat, TFA_CARD } from './tfa-shared';
+	import { poisonedStat } from './tfa-shared';
 
 	let { blob: tfa, ctx }: CampaignWidgetProps<CampaignTfa> = $props();
 
@@ -30,7 +30,7 @@
 	]);
 </script>
 
-<ScenarioInfo {ctx} showPlays headerCards={[TFA_CARD.ichtaca]}>
+<ScenarioInfo {ctx} showPlays>
 	{#snippet stats()}
 		<StatNumbers logOnly={ctx.logOnly} empty={m.campaign_tfa_wilds_empty()} {rows} />
 	{/snippet}

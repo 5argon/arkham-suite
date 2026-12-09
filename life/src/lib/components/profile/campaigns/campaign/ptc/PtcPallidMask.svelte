@@ -8,7 +8,7 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioVersionTable from '../ScenarioVersionTable.svelte';
 	import { hasVersionTable } from '../version-table';
-	import PtcCardDateList from './PtcCardDateList.svelte';
+	import PlayCardList from '../PlayCardList.svelte';
 	import PtcScenarioInfo from './PtcScenarioInfo.svelte';
 	import { DC_TINT, versionResolutions } from './ptc-spine';
 
@@ -47,7 +47,12 @@
 				<SectionLabel variant="heading" align="center"
 					>{m.campaign_ptc_pallid_weakness_heading()}</SectionLabel
 				>
-				<PtcCardDateList items={weaknesses} weaknessPool="the_pallid_mask" />
+				<PlayCardList
+					title={m.campaign_ptc_pallid_weakness_heading()}
+					items={weaknesses}
+					family="ptc"
+					weaknessPool="the_pallid_mask"
+				/>
 			</div>
 		{/if}
 	{/snippet}

@@ -18,16 +18,32 @@ export interface ScenarioChoiceDef {
 	label: string;
 	/** Options with resolved labels (empty for a `counter` control). */
 	options: ScenarioChoiceOption[];
-	/** Editor control: dropdown (default), radio, a numeric counter, or a filtered card picker. */
-	control: 'dropdown' | 'radio' | 'counter' | 'cards';
+	/** Editor control: dropdown (default), radio, a numeric counter, a filtered card picker, or each
+	 *  investigator's purchases from a supplies section. */
+	control: 'dropdown' | 'radio' | 'counter' | 'cards' | 'supplies';
 	/** `counter` bounds. */
 	min?: number;
 	max?: number;
 	/** For the `cards` control: restricts the searchable pool (type / subtype / trait / code). */
 	cardFilter?: { types?: string[]; subtypes?: string[]; traits?: string[]; codes?: string[] };
+	/** For the `supplies` control: the items of its log section, in sheet order. */
+	items?: { id: string; label: string; cost: number; repeatable: boolean }[];
 	/** Editor flow position relative to the universal Resolution + Victory-display fields (ArkhamCards
 	 *  order): absent → before both; `'resolution'` → between them; `'victory'` → after the victory field. */
 	after?: 'resolution' | 'victory';
+}
+
+/** A supplies section's items with their labels and costs. */
+function sectionItems(log: CampaignLog, section: string | undefined): ScenarioChoiceDef['items'] {
+	const def = log.db.sections.find((s) => s.id === section) as
+		| { items?: { id: string; cost?: number; repeatable?: boolean }[] }
+		| undefined;
+	return (def?.items ?? []).map((it) => ({
+		id: it.id,
+		label: log.en.items?.[it.id] ?? it.id,
+		cost: it.cost ?? 0,
+		repeatable: it.repeatable ?? false
+	}));
 }
 
 /** The manual choices campaign-data declares for a scenario, resolved with labels. */
@@ -44,6 +60,7 @@ export function choicesForScenario(log: CampaignLog, scenario: string): Scenario
 			min: c.min,
 			max: c.max,
 			cardFilter: c.cardFilter,
+			...(c.control === 'supplies' ? { items: sectionItems(log, c.section) } : {}),
 			after: c.after
 		};
 	});

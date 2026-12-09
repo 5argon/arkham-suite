@@ -1,4 +1,4 @@
-<!-- @component Every basic weakness there is to draw as a card square, lit with the times it was drawn: the share drawn of them all, then by chapter and product, each product with the share of its weaknesses drawn. Each square hovers to its card line, and clicking a lit one opens the decks. -->
+<!-- @component Every basic weakness there is to draw as a card square, lit with the times it was drawn: the share drawn of them all, then by chapter and product, each product with the share of its weaknesses drawn. Each square hovers to its card line, and clicking a lit one opens the decks, or does `action`. -->
 <script lang="ts">
 	import { ProductIcon } from '@5argon/arkham-icon';
 	import type { CardCode, Product } from '@5argon/arkham-kohaku';
@@ -24,11 +24,14 @@
 
 	let {
 		chapters,
-		decksDrawing
+		decksDrawing,
+		action
 	}: {
 		chapters: ReturnType<typeof weaknessChapters>;
 		/** The decks behind a weakness's count. */
-		decksDrawing: (code: CardCode) => CountedDecks;
+		decksDrawing?: (code: CardCode) => CountedDecks;
+		/** What pressing a square does, in place of opening the decks. */
+		action?: (item: CardSquareItem) => (() => void) | undefined;
 	} = $props();
 
 	/** "40% drawn (2 / 5)" in place of the cards' "used". */
@@ -40,7 +43,7 @@
 
 	const modal = new DecksModalState();
 	const openDecks = ({ code, count }: CardSquareItem) =>
-		count && modal.available
+		count && modal.available && decksDrawing
 			? () => modal.open(cardDecksContent(code, decksDrawing(code), m.cards_weakness_drawn_by))
 			: undefined;
 </script>
@@ -78,7 +81,7 @@
 									{/snippet}
 								</UsedShare>
 							</div>
-							<CardSquares items={g.items} action={openDecks} />
+							<CardSquares items={g.items} action={action ?? openDecks} />
 						</CoverageBox>
 					{/each}
 				</div>
