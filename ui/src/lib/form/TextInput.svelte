@@ -3,6 +3,7 @@
  Block level text input field.
  -->
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import Button from '../button/Button.svelte';
 	import FormLabelWithHelp from './FormLabelWithHelp.svelte';
 	import TextBox from './TextBox.svelte';
@@ -27,6 +28,8 @@
 		 * Define to capture Enter key press and call custom code.
 		 * Also display a button to the right of the input that calls the submit code.
 		 */
+		/** Beside the box, on its line: a button that acts on this input (Remove). */
+		trailing?: Snippet;
 		submittable?: {
 			submitText: string;
 			onSubmit: () => void;
@@ -76,6 +79,7 @@
 		value = $bindable(),
 		placeholder,
 		submittable,
+		trailing,
 		loading,
 		feedback,
 		help,
@@ -122,6 +126,7 @@
 				/>
 			</span>
 		{/if}
+		{#if trailing}<span class="ml-2 shrink-0">{@render trailing()}</span>{/if}
 	</FormLabelWithHelp>
 	{#if feedback}
 		<div

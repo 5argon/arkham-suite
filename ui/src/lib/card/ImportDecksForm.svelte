@@ -48,22 +48,18 @@ Shows predicted deck source and allows removal.
 	});
 </script>
 
-<div class="flex gap-2">
-	<div class="flex-1">
-		<TextInput
-			bind:value
-			label={`${m.form_deck()} ${deckNumber}: ${m.form_deck_url_or_id()}`}
-			placeholder={m.form_deck_url_or_id()}
-			oninput={() => onChange(value)}
-			feedback={{
-				type: feedbackType,
-				message: feedbackMessage
-			}}
-		/>
-	</div>
-	{#if showRemove}
-		<div class="flex items-center">
-			<Button label={m.button_remove()} onClick={onRemove} danger />
-		</div>
-	{/if}
-</div>
+<TextInput
+	bind:value
+	label={`${m.form_deck()} ${deckNumber}: ${m.form_deck_url_or_id()}`}
+	placeholder={m.form_deck_url_or_id()}
+	oninput={() => onChange(value)}
+	feedback={{
+		type: feedbackType,
+		message: feedbackMessage
+	}}
+	trailing={showRemove ? remove : undefined}
+/>
+
+{#snippet remove()}
+	<Button label={m.button_remove()} onClick={onRemove} danger />
+{/snippet}
