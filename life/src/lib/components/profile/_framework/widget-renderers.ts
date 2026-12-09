@@ -6,6 +6,7 @@ import { WIDGET_CATALOGUE, type WidgetDef } from '$lib/campaign/profile/profile-
 import * as m from '$lib/paraglide/messages.js';
 import { INVESTIGATOR_RENDERERS } from './investigator-renderers';
 import { SHARED_RENDERERS } from './shared-renderers';
+import { SINGLE_CARD_RENDERERS } from './single-card-renderers';
 import type { WidgetRenderer } from './widget-renderer';
 import boa from '../campaigns/campaign/boa';
 import cob from '../campaigns/campaign/cob';
@@ -27,6 +28,7 @@ import ttn from '../standalones/standalone/ttn';
 /** Every catalogue widget's renderer, by widget id. */
 export const WIDGET_RENDERERS: Record<string, WidgetRenderer> = {
 	...SHARED_RENDERERS,
+	...SINGLE_CARD_RENDERERS,
 	...notz,
 	...dwl,
 	...ptc,

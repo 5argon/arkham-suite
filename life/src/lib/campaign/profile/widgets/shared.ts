@@ -1418,6 +1418,45 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'investigatorsHome'
 	),
 	def(
+		'cardInvestigators',
+		'investigators',
+		m.widget_card_investigators,
+		'playerCards',
+		['cardDetail'],
+		'cardDetail',
+		{ ...wide, guide: '/guides/profiles/player-cards#investigators-who-played-it' }
+	),
+	def('cardDecks', 'decks', m.widget_card_decks, 'playerCards', ['cardDetail'], 'cardDetail', {
+		guide: '/guides/profiles/player-cards#decks-with-it'
+	}),
+	def(
+		'cardDifficulty',
+		'by-difficulty',
+		m.widget_card_difficulty,
+		'playerCards',
+		['cardDetail'],
+		'cardDetail',
+		{ guide: '/guides/profiles/player-cards#by-difficulty' }
+	),
+	def(
+		'cardRemoval',
+		'kept-or-removed',
+		m.widget_card_removal,
+		'playerCards',
+		['cardDetail'],
+		'cardDetail',
+		{ guide: '/guides/profiles/player-cards#kept-or-removed' }
+	),
+	def(
+		'cardPurchase',
+		'when-bought',
+		m.widget_card_purchase,
+		'playerCards',
+		['cardDetail'],
+		'cardDetail',
+		{ guide: '/guides/profiles/player-cards#when-it-was-bought' }
+	),
+	def(
 		'investigatorVersions',
 		'versions-played',
 		m.widget_investigator_versions,

@@ -67,16 +67,43 @@ function listXp(slots: Map<CardCode, number>, version: DeckVersionSlots): number
 	return xp;
 }
 
-/** XP spent over a chain: what ArkhamDB recorded per upgrade, else the growth of the list's worth. */
-function chainXp(versions: DeckVersionSlots[], slots: Map<CardCode, number>[]): number {
-	let xp = 0;
+/** The XP a chain had spent by each version, 0 at the first: what ArkhamDB recorded per upgrade, else
+ *  the growth of the list's worth. */
+function xpByVersion(versions: DeckVersionSlots[], slots: Map<CardCode, number>[]): number[] {
+	const path = [0];
 	for (let i = 1; i < versions.length; i++) {
 		const recorded = versions[i].xpSpent;
-		xp +=
-			recorded ??
-			Math.max(0, listXp(slots[i], versions[i]) - listXp(slots[i - 1], versions[i - 1]));
+		path.push(
+			path[i - 1] +
+				(recorded ??
+					Math.max(0, listXp(slots[i], versions[i]) - listXp(slots[i - 1], versions[i - 1])))
+		);
 	}
-	return xp;
+	return path;
+}
+
+/** XP spent over a chain. */
+function chainXp(versions: DeckVersionSlots[], slots: Map<CardCode, number>[]): number {
+	return versions.length ? (xpByVersion(versions, slots).at(-1) ?? 0) : 0;
+}
+
+/** For each card of `cards` that came in after the first version, the version it came in at; for each
+ *  that went missing before the last, the first version without it. */
+function cardTimings(
+	slots: Map<CardCode, number>[],
+	cards: CardCode[]
+): { cardsIn: Record<CardCode, number>; cardsOut: Record<CardCode, number> } {
+	const present = slots.map((s) => new Set([...s.keys()].flatMap(countsFor)));
+	const cardsIn: Record<CardCode, number> = {};
+	const cardsOut: Record<CardCode, number> = {};
+	for (const code of cards) {
+		const first = present.findIndex((p) => p.has(code));
+		if (first < 0) continue;
+		if (first > 0) cardsIn[code] = first;
+		const gone = present.findIndex((p, i) => i > first && !p.has(code));
+		if (gone > 0) cardsOut[code] = gone;
+	}
+	return { cardsIn, cardsOut };
 }
 
 /** The XP a deck chain spent over its upgrades, as the profile counts it. */
@@ -315,6 +342,7 @@ export function deckCareerAccumulator() {
 			for (const code of splashes) bumpIn(splashed, investigator, code);
 
 			const options = deckOptions(d.investigator, versions);
+			const timings = cardTimings(slots, cards);
 			decks.push({
 				id: d.id,
 				owner: d.owner,
@@ -327,6 +355,9 @@ export function deckCareerAccumulator() {
 				name: (final?.name ?? '').trim(),
 				upgrades: Math.max(0, versions.length - 1),
 				xp: chainXp(versions, slots),
+				...(versions.length > 1 ? { xpPath: xpByVersion(versions, slots) } : {}),
+				...filled('cardsIn', timings.cardsIn),
+				...filled('cardsOut', timings.cardsOut),
 				totals: last ? listTotals(last) : emptyDeckTotals(),
 				cards: cards.sort(),
 				...(weaknesses.length ? { weaknesses: weaknesses.sort() } : {}),

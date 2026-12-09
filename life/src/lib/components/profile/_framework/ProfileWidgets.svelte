@@ -27,7 +27,8 @@
 		standalone = null,
 		classFilter = null,
 		stat = null,
-		investigator = null
+		investigator = null,
+		card = null
 	}: {
 		rows: ProfileRow[];
 		payload: ProfilePayload;
@@ -41,6 +42,8 @@
 		stat?: InvestigatorStatSlug | null;
 		/** Set on an investigator's page: their canonical printing. */
 		investigator?: string | null;
+		/** Set on a player card's page: its canonical code. */
+		card?: string | null;
 	} = $props();
 
 	const family = $derived(campaign?.family ?? null);
@@ -138,6 +141,7 @@
 			classFilter,
 			stat,
 			investigator,
+			card,
 			blob: blobs ? (modeOnly ? blobs.mode : blobs.all) : campaignBlob,
 			modeOnly,
 			ctx: {

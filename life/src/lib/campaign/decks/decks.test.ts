@@ -278,6 +278,35 @@ describe('deck career', () => {
 		expect(decks[0].totals.size).toBe(5);
 	});
 
+	it('records the XP spent by each version and when each card came in or went out', () => {
+		const acc = deckCareerAccumulator();
+		acc.add(
+			deck('a', '01001', [
+				{ slots: { '01020': 1, '01088': 2, '01018': 2 } },
+				// Emergency Cache cut; Beat Cop upgraded to Beat Cop (2).
+				{ slots: { '01020': 1, '01028': 2 }, xp_spent: 4 },
+				{ slots: { '01020': 1, '01028': 2, '01088': 1 }, xp_spent: 3 }
+			])
+		);
+		const [d] = acc.result().decks;
+		expect(d.xpPath).toEqual([0, 4, 7]);
+		expect(d.cardsIn).toEqual({ [canonCardCode('01028')]: 1 });
+		// Emergency Cache came back at the last version, but it went out at the second.
+		expect(d.cardsOut).toEqual({
+			[canonCardCode('01088')]: 1,
+			[canonCardCode('01018')]: 1
+		});
+	});
+
+	it('a deck never upgraded has no XP path or timings', () => {
+		const acc = deckCareerAccumulator();
+		acc.add(deck('a', '01001', [{ slots: { '01020': 1 } }]));
+		const [d] = acc.result().decks;
+		expect(d.xpPath).toBeUndefined();
+		expect(d.cardsIn).toBeUndefined();
+		expect(d.cardsOut).toBeUndefined();
+	});
+
 	it('falls back to the growth of the list when ArkhamDB recorded no XP', () => {
 		const acc = deckCareerAccumulator();
 		acc.add(

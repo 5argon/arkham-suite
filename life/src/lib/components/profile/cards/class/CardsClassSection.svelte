@@ -3,20 +3,17 @@
 	import { page } from '$app/state';
 	import { classDisplayName, resolveClassSlug } from '$lib/campaign/profile/profile-slugs';
 	import ProfileWidgets from '$lib/components/profile/_framework/ProfileWidgets.svelte';
-	import { cardsNav } from '$lib/components/profile/_framework/profile-nav';
-	import { ProfilePane } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import CardsPane from '../CardsPane.svelte';
 
 	const cardClass = $derived(resolveClassSlug(page.params.section ?? ''));
 </script>
 
-<ProfilePane
+<CardsPane
 	title={cardClass
 		? m.cards_class_title({ cardClass: classDisplayName(cardClass) })
 		: m.cards_class_title_fallback()}
-	needs="playerCards"
 	unknown={cardClass ? null : m.cards_class_unknown()}
-	nav={(_, base) => cardsNav(base)}
 >
 	{#snippet children(data)}
 		<ProfileWidgets
@@ -25,4 +22,4 @@
 			classFilter={cardClass}
 		/>
 	{/snippet}
-</ProfilePane>
+</CardsPane>

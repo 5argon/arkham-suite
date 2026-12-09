@@ -21,6 +21,8 @@ export interface RenderContext {
 	stat: InvestigatorStatSlug | null;
 	/** Set on an investigator's page: their canonical printing. */
 	investigator: string | null;
+	/** Set on a player card's page: its canonical code. */
+	card: string | null;
 	ctx: WidgetContext;
 	/** The page campaign's aggregate. */
 	blob: unknown;

@@ -19,6 +19,7 @@ empty, as a visible blank to fill in.
 	} from '@5argon/arkham-life-ui';
 	import type { CardSearch } from '$lib/components/profile/_framework/widget-renderer';
 	import { searchQueryOf } from '$lib/campaign/utils/card-query';
+	import { cardTagSearch } from '$lib/features';
 	import * as m from '$lib/paraglide/messages.js';
 	import { scenarioIconSet } from './ScenarioSetIcon.svelte';
 	import { profileCoverageIndicators } from '$lib/components/profile/_framework/profile-awards';
@@ -42,8 +43,8 @@ empty, as a visible blank to fill in.
 		/** The guide section explaining the widget, `/guides/...#section`. */
 		guide?: string | null;
 		scenario?: string | null;
-		/** Its cards as a search: on arkham-starter.com's tag search when it asks the tags, on
-		 *  arkham.build otherwise. */
+		/** Its cards as a search: on arkham-starter.com's tag search when it asks the tags (only with
+		 *  `cardTagSearch`), on arkham.build otherwise. */
 		search?: CardSearch | null;
 		children: Snippet;
 	} = $props();
@@ -59,7 +60,11 @@ empty, as a visible blank to fill in.
 	const searchRest = $derived(
 		search && searchQuery !== null ? searchQuery.slice(searchPrefix.length).trim() : ''
 	);
-	const searchUrl = $derived(searchQuery === null ? null : cardSearchUrl(searchQuery));
+	const searchUrl = $derived(
+		searchQuery === null || (!cardTagSearch && asksCardTags(searchQuery))
+			? null
+			: cardSearchUrl(searchQuery)
+	);
 	const searchLabel = $derived(
 		searchQuery !== null && asksCardTags(searchQuery)
 			? m.framework_widget_tag_search_label()

@@ -2,7 +2,12 @@
  *  code (`tskc`); a class slug is its `CardClass` value. */
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import { Campaign, CardClass, type Card, type CardCode } from '@5argon/arkham-kohaku';
-import { canonInvestigator, investigatorIdentities } from '$lib/campaign/decks/card-identity';
+import {
+	canonCardCode,
+	canonInvestigator,
+	canonPlayerCards,
+	investigatorIdentities
+} from '$lib/campaign/decks/card-identity';
 import * as m from '$lib/paraglide/messages.js';
 import { u as stringUtils } from '@5argon/arkham-string';
 import { INVESTIGATOR_STAT_SLUGS, type InvestigatorStatSlug } from './investigator-stat-slugs';
@@ -72,6 +77,15 @@ let _investigatorByCode: Map<CardCode, Card> | null = null;
 /** An investigator's URL slug: their canonical printing's card code (`01001`, `12001`). */
 export function investigatorSlug(code: CardCode): string {
 	return canonInvestigator(code);
+}
+
+/** A player card's page under Player Cards: its canonical code. */
+export const cardSlug = (code: CardCode): string => canonCardCode(code);
+
+/** The player card behind a URL slug: a card a deck can be built with, other than a signature or a
+ *  weakness, by its canonical code; null for anything else. */
+export function resolveCardSlug(slug: string): Card | null {
+	return canonPlayerCards().find((c) => c.code === slug) ?? null;
 }
 
 /** The investigator behind a URL slug; null for any code that is not one investigator's canonical

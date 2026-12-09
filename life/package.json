@@ -5,7 +5,7 @@
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
-		"deploy": "PUBLIC_PLAYER_CARDS_ONLY=true PUBLIC_WIDGET_EDITING=false vite build && yarn wrangler deploy",
+		"deploy": "PUBLIC_PLAYER_CARDS_ONLY=true PUBLIC_WIDGET_EDITING=false PUBLIC_CARD_TAG_SEARCH=false vite build && yarn wrangler deploy",
 		"preview": "vite preview",
 		"check": "svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-check --tsconfig ./tsconfig.json --watch",

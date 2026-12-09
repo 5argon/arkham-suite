@@ -7,9 +7,8 @@
 	} from '$lib/campaign/profile/profile-card-subpages';
 	import { sharedWidgetsForPane } from '$lib/campaign/profile/profile-widgets';
 	import ProfileWidgets from '$lib/components/profile/_framework/ProfileWidgets.svelte';
-	import { cardsNav } from '$lib/components/profile/_framework/profile-nav';
-	import { ProfilePane } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import CardsPane from './CardsPane.svelte';
 
 	let { slug }: { slug: CardSubpageSlug } = $props();
 
@@ -17,11 +16,7 @@
 </script>
 
 {#if sub}
-	<ProfilePane
-		title={m.cards_subpage_title({ name: sub.name() })}
-		needs="playerCards"
-		nav={(_, base) => cardsNav(base)}
-	>
+	<CardsPane title={m.cards_subpage_title({ name: sub.name() })}>
 		{#snippet children(data)}
 			{@const rows = data.settings.pageLayouts[sub.pane]}
 			{#if rows.length === 0 && sharedWidgetsForPane(sub.pane).length === 0}
@@ -32,5 +27,5 @@
 				<ProfileWidgets {rows} payload={data} />
 			{/if}
 		{/snippet}
-	</ProfilePane>
+	</CardsPane>
 {/if}

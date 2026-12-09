@@ -1,9 +1,11 @@
 import { playerCardsOnly } from '$lib/features';
 import { CardClass, type ArkhamInlineIcon } from '@5argon/arkham-kohaku';
 import { investigatorName } from '$lib/campaign/decks/card-identity';
+import { cardLabel } from '$lib/campaign/decks/card-views';
 import { CARD_SUBPAGES, type CardSubpage } from '$lib/campaign/profile/profile-card-subpages';
 import {
 	classDisplayName,
+	resolveCardSlug,
 	resolveInvestigatorSlug,
 	resolveStatSlug,
 	slugForFamily,
@@ -105,11 +107,16 @@ export function profileCrumbs(pathname: string, base: string, payload: ProfilePa
 		if (slug) out.push({ label: campaignName(slug), href: `${base}/campaigns/${slug}` });
 	} else if (section === 'cards') {
 		out.push({ label: m.framework_page_crumb_player_cards(), href: `${base}/cards` });
-		if (slug)
+		if (slug) {
+			const card = resolveCardSlug(slug);
 			out.push({
-				label: resolveCardSubpageSlug(slug)?.name() ?? classDisplayName(slug),
+				label: card
+					? cardLabel(card)
+					: (resolveCardSubpageSlug(slug)?.name() ?? classDisplayName(slug)),
+				card: card?.code,
 				href: `${base}/cards/${slug}`
 			});
+		}
 	} else if (section === 'investigators') {
 		out.push({ label: m.framework_page_crumb_investigators(), href: `${base}/investigators` });
 		if (slug) {
@@ -200,8 +207,19 @@ const subpageLinks = (base: string, subpages: CardSubpage[]): NavLink[] =>
 	}));
 
 /** The Player Cards sub-pages: each category, then each class and the multi-class cards. */
-export function cardsNav(base: string): NavGroup[] {
+export function cardsNav(base: string, card: string | null = null): NavGroup[] {
+	const picked = card ? resolveCardSlug(card) : null;
 	return [
+		{
+			title: m.cards_index_by_card(),
+			links: [],
+			choose: {
+				label: picked ? cardLabel(picked) : m.cards_choose(),
+				title: m.cards_choose(),
+				current: picked !== null,
+				card: picked?.code
+			}
+		},
 		{
 			title: m.cards_index_by_category(),
 			links: subpageLinks(

@@ -116,6 +116,8 @@ export type PaneId =
 	| 'cardsExtra'
 	| 'cardsIllustrator'
 	| 'cardsMultiClass'
+	/** One player card's page. */
+	| 'cardDetail'
 	| 'investigatorsHome'
 	/** The class pages and the by-stat pages. */
 	| 'investigatorClassDetail'
@@ -138,6 +140,7 @@ export const SHARED_PANES: readonly SharedPaneId[] = [
 	'cardsExtra',
 	'cardsIllustrator',
 	'cardsMultiClass',
+	'cardDetail',
 	'investigatorsHome',
 	'investigatorClassDetail',
 	'investigatorDetail'
@@ -436,6 +439,13 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('multiClassCards'),
 			full('circleUndoneMultiClass'),
 			full('multiClassAccess')
+		],
+		cardDetail: [
+			full('cardInvestigators'),
+			full('cardDecks'),
+			full('cardDifficulty'),
+			full('cardRemoval'),
+			full('cardPurchase')
 		],
 		investigatorsHome: [
 			full('investigatorCareer'),

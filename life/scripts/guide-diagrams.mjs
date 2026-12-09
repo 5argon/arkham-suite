@@ -1250,6 +1250,46 @@ ${section(330, 320, 270, 150, 'No Player')}
 ${ownedDeck(465, 396, null, { detached: true })}`;
 }
 
+/** One card in a deck version: a solid card, or a faint dashed outline where it went missing. */
+function cardSlot(cx, cy, present) {
+	return present
+		? `<rect x="${cx - 14}" y="${cy - 20}" width="28" height="40" rx="4" fill="${DETACHED}"/>`
+		: `<rect x="${cx - 14}" y="${cy - 20}" width="28" height="40" rx="4" ${stroke(C.faint, 1.5)} stroke-dasharray="4 4"/>`;
+}
+
+/** A deck's versions left to right, each with the XP spent by then; the card is in the first two and
+ *  gone from the third, so it was removed at the third's XP. */
+function cardTiming() {
+	const xs = [100, 240, 380, 520];
+	const spent = [0, 4, 12, 25];
+	const present = [true, true, false, false];
+	return `${xs
+		.map(
+			(
+				x,
+				i
+			) => `<rect x="${x - 50}" y="60" width="100" height="110" rx="10" ${stroke(C.line, 1.5)}/>
+${centred(x, 40, `${spent[i]} XP`, { size: 16 })}
+${deck(x - 18, 115, 26)}${cardSlot(x + 18, 115, present[i])}`
+		)
+		.join('')}
+${xs
+	.slice(0, -1)
+	.map((x) => thinArrow(x + 54, 115, x + 86, 115))
+	.join('')}
+<path d="M380 178 V204" ${stroke(C.line, 1.5)}/>
+${centred(380, 230, 'Removed at 12 XP spent', { size: 16 })}`;
+}
+
+const playerCardDiagrams = {
+	'card-timing': svg(
+		640,
+		250,
+		"A deck's versions, each with the XP spent by then: 0, 4, 12 and 25. The card is in the first two and missing from the third, so it was removed at 12 XP spent and counts in the 10 to 19 XP column.",
+		cardTiming()
+	)
+};
+
 const deckDiagrams = {
 	'decks-pages': svg(
 		640,
@@ -1439,6 +1479,7 @@ const OUT = {
 	'decks/managing/diagrams': manageDeckDiagrams,
 	'decks/no-player/diagrams': noPlayerDiagrams,
 	'profiles/diagrams': profileSectionDiagrams,
+	'profiles/player-cards/diagrams': playerCardDiagrams,
 	'profiles/view/diagrams': viewDiagrams,
 	'profiles/compile/diagrams': compileDiagrams,
 	'profiles/external/diagrams': externalDiagrams,

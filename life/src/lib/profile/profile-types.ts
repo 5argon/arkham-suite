@@ -209,6 +209,12 @@ export interface DeckEntry {
 	upgrades: number;
 	/** XP spent over every upgrade. */
 	xp: number;
+	/** The XP it had spent by each version, from 0 at the first; unset for a deck never upgraded. */
+	xpPath?: number[];
+	/** Cards of `cards` that came in after the first version, by the version they came in at. */
+	cardsIn?: Record<CardCode, number>;
+	/** Cards of `cards` that went missing before the last version, by the first version without them. */
+	cardsOut?: Record<CardCode, number>;
 	/** Its final list's sums; `withList` is 0 for a deck recorded without a decklist. */
 	totals: DeckTotals;
 	/** Canonical codes of the player cards it counts for, over every version. */
@@ -293,7 +299,7 @@ export interface DeckHistoryEntry extends Omit<DeckEntry, 'owner' | 'name'> {
 	name: string | null;
 	/** Empty for a deck the profile doesn't list (neither detached nor of a listed campaign), whose
 	 *  `weaknesses`, `splashes`, `extraDeck`, `chosenCards`, `chosenLater`, `checks`,
-	 *  `customized`, `access` and `member` are unset
+	 *  `customized`, `access`, `cardsIn`, `cardsOut` and `member` are unset
 	 *  too. */
 	cards: CardCode[];
 	/** In a group's profile, whose deck it is: an index into the subject's `members`. */

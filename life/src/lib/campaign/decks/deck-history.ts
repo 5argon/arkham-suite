@@ -82,7 +82,9 @@ function joinDecks(
 						chosenLater: undefined,
 						checks: undefined,
 						customized: undefined,
-						access: undefined
+						access: undefined,
+						cardsIn: undefined,
+						cardsOut: undefined
 					}),
 			date,
 			campaign: c

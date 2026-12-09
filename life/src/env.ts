@@ -28,6 +28,13 @@ export const variables = defineEnvVars({
 		description:
 			'"true" (the default) builds the player-cards-only release: campaigns and standalones are hidden or shown greyed out as coming soon. "false" turns them on. The deploy script sets it.'
 	},
+	PUBLIC_CARD_TAG_SEARCH: {
+		public: true,
+		static: true,
+		schema: flag(false),
+		description:
+			'"true" gives a widget whose cards a card-tag query finds a search on arkham-starter.com. "false" (the default) leaves those searches out while the tags are not public; searches without tags stay. The deploy script sets it.'
+	},
 	PUBLIC_WIDGET_EDITING: {
 		public: true,
 		static: true,
