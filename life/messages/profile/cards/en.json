@@ -121,16 +121,6 @@
 			}
 		}
 	],
-	"cards_weakness_drawn": [
-		{
-			"declarations": ["input count", "input names", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "Drawn by {count} deck: {names}",
-				"countPlural=other": "Drawn by {count} decks: {names}"
-			}
-		}
-	],
 	"cards_weakness_drawn_by": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
@@ -142,6 +132,7 @@
 		}
 	],
 	"cards_weakness_never": "Never drawn",
+	"cards_weakness_coverage": "{percent}% drawn ({played} / {total})",
 	"cards_cost": "Cost {cost}",
 	"cards_cost_range": "Cost {from}–{to}",
 	"cards_cost_over": "Cost {cost}+",

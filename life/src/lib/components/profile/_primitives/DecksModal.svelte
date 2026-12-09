@@ -3,28 +3,38 @@
 	import { Modal } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import DeckRows from './DeckRows.svelte';
-	import type { DecksModalState } from './decks-modal.svelte';
+	import type { DecksModalContent, DecksModalState } from './decks-modal.svelte';
 	import WidgetNote from './WidgetNote.svelte';
 
 	let { modal }: { modal: DecksModalState } = $props();
 
-	const decks = $derived(modal.content?.decks ?? null);
+	/** The last content opened, kept while the modal fades out after closing. */
+	let last: DecksModalContent | null = null;
+	const shown = $derived.by(() => {
+		if (modal.content) last = modal.content;
+		return last;
+	});
 </script>
 
-{#if modal.content && decks}
-	<Modal isOpen onClose={modal.close} maxWidth="lg" title={modal.content.title}>
+<Modal
+	isOpen={modal.content !== null}
+	onClose={modal.close}
+	maxWidth="lg"
+	title={shown?.title ?? ''}
+>
+	{#if shown}
 		<p class="text-primary-600 dark:text-primary-300 mb-1 text-sm">
-			{modal.content.summary}
+			{shown.summary}
 		</p>
 		<DeckRows
-			decks={decks.listed}
-			campaigns={decks.campaigns}
-			figure={decks.figure}
-			traumaLine={decks.traumaLine}
+			decks={shown.decks.listed}
+			campaigns={shown.decks.campaigns}
+			figure={shown.decks.figure}
+			traumaLine={shown.decks.traumaLine}
 			onpick={modal.close}
 		/>
-		{#if decks.hidden > 0}
-			<WidgetNote>{m.cards_decks_hidden({ count: decks.hidden })}</WidgetNote>
+		{#if shown.decks.hidden > 0}
+			<WidgetNote>{m.cards_decks_hidden({ count: shown.decks.hidden })}</WidgetNote>
 		{/if}
-	</Modal>
-{/if}
+	{/if}
+</Modal>

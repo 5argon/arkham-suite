@@ -1,8 +1,8 @@
-<!-- @component Every basic weakness there is to draw as a card square, lit with the times it was drawn: by chapter, then by product. Each square hovers to its card line and who drew it, and clicking a lit one opens the decks. -->
+<!-- @component Every basic weakness there is to draw as a card square, lit with the times it was drawn: the share drawn of them all, then by chapter and product, each product with the share of its weaknesses drawn. Each square hovers to its card line, and clicking a lit one opens the decks. -->
 <script lang="ts">
 	import { ProductIcon } from '@5argon/arkham-icon';
 	import type { CardCode, Product } from '@5argon/arkham-kohaku';
-	import type { weaknessChapters } from '$lib/campaign/decks/card-views';
+	import { sharePercent, type weaknessChapters } from '$lib/campaign/decks/card-views';
 	import type { CountedDecks } from '$lib/campaign/decks/deck-views';
 	import {
 		chapterLabel,
@@ -11,10 +11,11 @@
 	} from '$lib/campaign/decks/product-groups';
 	import {
 		CardSquares,
+		CoverageBox,
 		DecksModal,
 		DecksModalState,
-		PANEL,
 		SectionLabel,
+		UsedShare,
 		WidgetEmpty,
 		cardDecksContent,
 		type CardSquareItem
@@ -30,6 +31,13 @@
 		decksDrawing: (code: CardCode) => CountedDecks;
 	} = $props();
 
+	/** "40% drawn (2 / 5)" in place of the cards' "used". */
+	const drawnText = (played: number, total: number) =>
+		m.cards_weakness_coverage({ played, total, percent: sharePercent({ played, total }) });
+	const groups = $derived(chapters.flatMap((ch) => ch.groups));
+	const drawn = $derived(groups.reduce((n, g) => n + g.drawn, 0));
+	const total = $derived(groups.reduce((n, g) => n + g.items.length, 0));
+
 	const modal = new DecksModalState();
 	const openDecks = ({ code, count }: CardSquareItem) =>
 		count && modal.available
@@ -39,27 +47,39 @@
 
 {#if chapters.length}
 	<div class="@container space-y-4">
+		<UsedShare played={drawn} {total} text={drawnText(drawn, total)} frames />
 		{#each chapters as ch (ch.chapter)}
 			<section>
 				<SectionLabel>{chapterLabel(ch.chapter)}</SectionLabel>
 				<div class="grid gap-3 @xl:grid-cols-2 @3xl:grid-cols-3">
 					{#each ch.groups as g (g.key)}
-						<div class="{PANEL} p-2.5">
-							<p class="mb-2 flex items-center gap-1.5 text-sm">
-								{#if isSingleProduct(g.key)}
-									<span class="text-primary-600 dark:text-primary-300 shrink-0">
-										<ProductIcon product={g.key as Product} />
-									</span>
-								{/if}
-								<span class="text-primary-800 dark:text-primary-100 min-w-0 truncate font-semibold"
-									>{productGroupLabel(g.key)}</span
+						<CoverageBox class="p-2.5">
+							<div class="mb-2">
+								<UsedShare
+									played={g.drawn}
+									total={g.items.length}
+									text={drawnText(g.drawn, g.items.length)}
+									small
+									brief
+									under
+									frames
 								>
-								<span class="text-primary-500 shrink-0 text-xs tabular-nums"
-									>{g.drawn}/{g.items.length}</span
-								>
-							</p>
+									{#snippet lead()}
+										<span
+											class="text-primary-800 dark:text-primary-100 flex items-center gap-1.5 font-semibold"
+										>
+											{#if isSingleProduct(g.key)}
+												<span class="text-primary-600 dark:text-primary-300 shrink-0">
+													<ProductIcon product={g.key as Product} />
+												</span>
+											{/if}
+											<span class="min-w-0 truncate">{productGroupLabel(g.key)}</span>
+										</span>
+									{/snippet}
+								</UsedShare>
+							</div>
 							<CardSquares items={g.items} action={openDecks} />
-						</div>
+						</CoverageBox>
 					{/each}
 				</div>
 			</section>

@@ -501,7 +501,6 @@ export function weaknessChapters(
 	const placed = pool.map((card) => {
 		const shown = shownPrinting(card, trackedProducts);
 		const d = drawn.get(card.code);
-		const names = (d?.investigators ?? []).map((c) => cardByCode(c)?.name ?? c).join(', ');
 		return {
 			group: productGroupOf(shown.product),
 			chapter: chapterOf(shown.product),
@@ -510,7 +509,7 @@ export function weaknessChapters(
 			item: {
 				code: card.code,
 				count: d?.decks ?? 0,
-				detail: d ? m.cards_weakness_drawn({ count: d.decks, names }) : m.cards_weakness_never()
+				detail: d ? m.cards_weakness_drawn_by({ count: d.decks }) : m.cards_weakness_never()
 			}
 		};
 	});

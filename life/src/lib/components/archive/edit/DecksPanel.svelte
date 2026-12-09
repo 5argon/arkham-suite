@@ -157,6 +157,12 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 	let openDeck = $state<Deck | null>(null);
 
 	let attachOpen = $state(false);
+	// Bumped after the close transition to remount a fresh attach modal, as the import modal does.
+	let attachKey = $state(0);
+	function closeAttach() {
+		attachOpen = false;
+		setTimeout(() => attachKey++, 250);
+	}
 
 	/** The deck whose removal asks whether to keep it on No Player or delete it. */
 	let removing = $state<ResolvedDeck | null>(null);
@@ -334,14 +340,17 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 	</div>
 </div>
 
-{#if attachOpen && databaseStore.doc}
-	<AttachFromDetachedModal
-		doc={databaseStore.doc}
-		{recordId}
-		playing={players.map((p) => p.playerCode)}
-		{singleDeck}
-		onClose={() => (attachOpen = false)}
-	/>
+{#if databaseStore.doc}
+	{#key attachKey}
+		<AttachFromDetachedModal
+			isOpen={attachOpen}
+			doc={databaseStore.doc}
+			{recordId}
+			playing={players.map((p) => p.playerCode)}
+			{singleDeck}
+			onClose={closeAttach}
+		/>
+	{/key}
 {/if}
 
 <Modal

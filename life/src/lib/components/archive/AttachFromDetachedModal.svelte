@@ -31,6 +31,7 @@ its player when they play in the record, and has none otherwise.
 	import DeckTable from '$lib/components/decks/DeckTable.svelte';
 
 	interface Props {
+		isOpen: boolean;
 		doc: DatabaseDocument;
 		recordId: string;
 		/** Who plays in the record; their decks start ticked in the list of whose decks to show. */
@@ -39,7 +40,7 @@ its player when they play in the record, and has none otherwise.
 		singleDeck: boolean;
 		onClose: () => void;
 	}
-	let { doc, recordId, playing, singleDeck, onClose }: Props = $props();
+	let { isOpen, doc, recordId, playing, singleDeck, onClose }: Props = $props();
 
 	const toast = getToastContext();
 	const cardResolver = createCardResolver();
@@ -114,7 +115,7 @@ its player when they play in the record, and has none otherwise.
 	}
 </script>
 
-<Modal isOpen {onClose} title={m.archive_attach_detached()} maxWidth="xl">
+<Modal {isOpen} {onClose} title={m.archive_attach_detached()} maxWidth="xl">
 	<div class="flex flex-col gap-4 py-2 text-sm text-black dark:text-white">
 		<p>{m.archive_attach_detached_note()}</p>
 		{#if owners.length === 0}
