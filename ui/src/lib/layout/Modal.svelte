@@ -100,7 +100,7 @@ pattern, so whatever is made for the page looks the same in it.
 			<div class="flex items-center gap-3 py-1.5 pr-1.5 pl-4">
 				{#if title}
 					<h3
-						class="text-secondary-900 dark:text-secondary-100 min-w-0 flex-1 text-lg leading-snug font-semibold"
+						class="text-secondary-900 dark:text-secondary-100 min-w-0 flex-1 text-base leading-snug font-semibold sm:text-lg"
 					>
 						{title}
 					</h3>
