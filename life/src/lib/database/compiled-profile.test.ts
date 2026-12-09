@@ -170,7 +170,7 @@ function payload(): ProfilePayload {
 		traumaTally: {
 			killed: 0,
 			insane: 1,
-			pyrrhic: 0,
+			won: 0,
 			possible: 0,
 			perInvestigator: [{ code: '09004', killed: 0, insane: 1 }],
 			events: [
@@ -186,7 +186,7 @@ function payload(): ProfilePayload {
 					allKilled: false,
 					allInsane: true,
 					result: 'lose',
-					pyrrhic: false,
+					won: false,
 					difficulty: 'hard'
 				}
 			]

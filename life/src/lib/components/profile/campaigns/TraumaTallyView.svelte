@@ -1,4 +1,4 @@
-<!-- @component Endings that killed or drove the party insane: headline counts, who paid, and each ending reached. -->
+<!-- @component Resolutions that killed investigators or drove them insane: headline counts, each investigator's, and each resolution reached. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { getCampaignLog } from '@5argon/arkham-campaign-data';
@@ -50,14 +50,14 @@
 			tone: ACCENT.violet
 		},
 		{
-			label: m.campaigns_trauma_stat_pyrrhic(),
-			sub: m.campaigns_trauma_stat_pyrrhic_sub(),
-			value: count((e) => e.pyrrhic),
+			label: m.campaigns_trauma_stat_won(),
+			sub: m.campaigns_trauma_stat_won_sub(),
+			value: count((e) => e.won),
 			tone: ACCENT.caution
 		},
 		{
-			label: m.campaigns_trauma_stat_casualties(),
-			sub: m.campaigns_trauma_stat_casualties_sub(),
+			label: m.campaigns_trauma_stat_not_final(),
+			sub: m.campaigns_trauma_stat_not_final_sub(),
 			value: count((e) => !e.result && (e.killed === 'yes' || e.insane === 'yes')),
 			tone: COUNT_MUTED
 		}
@@ -98,7 +98,7 @@
 		{#if perInvestigator.length}
 			<div>
 				<SectionLabel variant="heading" align="center" sub={m.campaigns_trauma_party_wide_only()}>
-					{m.campaigns_trauma_who_paid()}
+					{m.campaigns_trauma_by_investigator()}
 				</SectionLabel>
 				<CardScanWall items={perInvestigator} width={96}>
 					{#snippet badge(p)}
@@ -136,12 +136,12 @@
 								>{m.campaigns_trauma_badge_insane_maybe()}</Chip
 							>
 						{/if}
-						{#if e.pyrrhic}
+						{#if e.won}
 							<Chip class="bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300"
-								>{m.campaigns_trauma_badge_pyrrhic()}</Chip
+								>{m.campaigns_trauma_badge_won()}</Chip
 							>
 						{:else if !e.result}
-							<Chip>{m.campaigns_trauma_badge_casualty()}</Chip>
+							<Chip>{m.campaigns_trauma_badge_not_final()}</Chip>
 						{/if}
 						<span class="text-primary-400 text-xs">{difficultyLabel(e.difficulty)}</span>
 					</div>

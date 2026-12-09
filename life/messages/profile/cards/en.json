@@ -15,7 +15,7 @@
 	"cards_choose_none": "No card matches.",
 	"cards_detail_title": "{name} – arkham.life",
 	"cards_detail_fallback_name": "Player card",
-	"cards_detail_unknown": "Unknown card. Only player cards other than investigators, weaknesses and signature cards have a page.",
+	"cards_detail_unknown": "Unknown card.",
 	"cards_detail_customize_name": "Card page",
 	"cards_single_decks_count": [
 		{
@@ -27,7 +27,7 @@
 			}
 		}
 	],
-	"cards_single_decks_empty": "No deck ran it yet.",
+	"cards_single_decks_empty": "No deck used it yet.",
 	"cards_single_difficulty_col": "Difficulty",
 	"cards_single_players_col_player": "Player",
 	"cards_single_players_col_decks": "Used / Can use",
@@ -121,7 +121,7 @@
 	],
 	"cards_top_col_investigator": "Investigator",
 	"cards_top_empty": "No qualifying decks yet.",
-	"cards_insights_used": "Of your cards used",
+	"cards_insights_used": "Of tracked player cards used",
 	"cards_insights_share": "{percent}% used",
 	"cards_decks": [
 		{

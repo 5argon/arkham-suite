@@ -20,7 +20,7 @@
 					heading: m.campaign_tdc_sepulchre_gate_heading(),
 					stats: [
 						{ tally: tdc?.glyphs.allTwentySix, label: m.campaign_tdc_sepulchre_gate_glyphs() },
-						{ tally: tdc?.artifacts.allSix, label: m.campaign_tdc_sepulchre_gate_artifacts() },
+						{ tally: tdc?.artifacts.allFive, label: m.campaign_tdc_sepulchre_gate_artifacts() },
 						{ tally: s?.innerSanctum, label: m.campaign_tdc_sepulchre_gate_sanctum() }
 					]
 				},

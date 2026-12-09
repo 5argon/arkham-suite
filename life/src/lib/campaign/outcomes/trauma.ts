@@ -30,8 +30,8 @@ export interface TraumaEvent {
 	allInsane: boolean;
 	/** Absent for a mid-campaign casualty. */
 	result?: 'win' | 'lose' | 'mixed';
-	/** A win that still killed or maddened. */
-	pyrrhic: boolean;
+	/** A winning final resolution that killed an investigator or drove one insane. */
+	won: boolean;
 	difficulty: string;
 }
 
@@ -45,7 +45,8 @@ export interface InvestigatorTrauma {
 export interface TraumaTally {
 	killed: number;
 	insane: number;
-	pyrrhic: number;
+	/** Events that are `won`. */
+	won: number;
 	/** Conditional trauma only. */
 	possible: number;
 	/** Empty until {@link attributeTraumaInvestigators} fills it at assembly (it needs deck data). */
@@ -111,7 +112,7 @@ export function buildTraumaTally(records: CampaignRecord[], mergeReturnTo = true
 				allKilled,
 				allInsane,
 				result: effect.result,
-				pyrrhic: effect.result === 'win' && (killedG || insaneG),
+				won: effect.result === 'win' && (killedG || insaneG),
 				difficulty
 			});
 		}
@@ -120,7 +121,7 @@ export function buildTraumaTally(records: CampaignRecord[], mergeReturnTo = true
 	return {
 		killed: events.filter((e) => e.killed === 'yes').length,
 		insane: events.filter((e) => e.insane === 'yes').length,
-		pyrrhic: events.filter((e) => e.pyrrhic).length,
+		won: events.filter((e) => e.won).length,
 		possible: events.filter(
 			(e) =>
 				e.killed !== 'yes' && e.insane !== 'yes' && (e.killed === 'maybe' || e.insane === 'maybe')

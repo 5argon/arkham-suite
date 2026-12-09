@@ -1,7 +1,7 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"standalone_ttn_culprit_title": "The Culprit",
-	"standalone_ttn_note": "A culprit also counts as unmasked when an imported play recorded the interlude.",
+	"standalone_ttn_note": "Unmasked in the resolution or the interlude.",
 	"standalone_ttn_culprit_never": "Never unmasked",
 	"standalone_ttn_culprit_times": "Unmasked {times}"
 }

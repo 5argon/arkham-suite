@@ -5,7 +5,7 @@
 	"campaign_achievements_earned_on": "Earned on {tiers}",
 	"campaign_chips_total": "Total {count}",
 	"campaign_chips_total_breakdown": "Total {count} ({breakdown})",
-	"campaign_resolution_coverage_summary": "<b>{visited}</b> / {total} resolutions seen across your plays.",
+	"campaign_resolution_coverage_summary": "<b>{visited}</b> / {total} resolutions reached.",
 	"campaign_count_of": "{shown}/{total}",
 	"campaign_endings_heading": "Endings",
 	"campaign_resolution_coverage_col_scenario": "Scenario",
@@ -21,10 +21,10 @@
 	"campaign_xp_col_max": "Max",
 	"campaign_scenario_played": "played",
 	"campaign_scenario_played_tip": "Played {count}",
-	"campaign_scenario_succeed_tip": "Succeed {count}",
+	"campaign_scenario_succeed_tip": "Succeeded {count}",
 	"campaign_scenario_failed_tip": "Failed {count}",
 	"campaign_scenario_never_played": "never played",
-	"campaign_scenario_succeed": "Succeed",
+	"campaign_scenario_succeed": "Succeeded",
 	"campaign_scenario_failed": "Failed",
 	"campaign_scenario_resolutions": "Resolutions",
 	"campaign_scenario_achievements": "Achievements",
@@ -86,5 +86,5 @@
 	],
 	"campaign_special_triggered": "triggered",
 	"campaign_special_not_triggered": "not triggered",
-	"campaign_special_empty": "No special interactions are catalogued for this campaign yet."
+	"campaign_special_empty": "No special interactions for this campaign."
 }

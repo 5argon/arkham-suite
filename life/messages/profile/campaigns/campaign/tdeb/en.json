@@ -1,6 +1,6 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"campaign_tdeb_steps_band_heading": "Weaver doom band · per play",
+	"campaign_tdeb_steps_band_heading": "Doom in Weaver of the Cosmos setup",
 	"campaign_tdeb_steps_max": "Most Steps",
 	"campaign_tdeb_steps_avg": "Average",
 	"campaign_tdeb_steps_band": "{doom} doom ({range})",

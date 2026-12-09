@@ -34,14 +34,14 @@ describe('buildTraumaTally (per-ending)', () => {
 			allKilled: true,
 			allInsane: false,
 			result: 'lose',
-			pyrrhic: false
+			won: false
 		});
 	});
 
 	it('flags a pyrrhic win (lead insane) and does NOT mark it party-wide', () => {
 		const t = buildTraumaTally([rec('tcu', { before_the_black_throne: 'R2' })]);
 		expect(t.insane).toBe(1);
-		expect(t.pyrrhic).toBe(1);
+		expect(t.won).toBe(1);
 		expect(t.events[0].result).toBe('win');
 		expect(t.events[0].allInsane).toBe(false); // lead_investigator, not 'all'
 	});

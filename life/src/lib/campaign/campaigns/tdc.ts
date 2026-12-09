@@ -38,7 +38,7 @@ export const TDC_GLYPHS_BY_SCENARIO: { scenario: string; ids: string[] }[] = [
 
 export const TDC_GLYPH_IDS: string[] = TDC_GLYPHS_BY_SCENARIO.flatMap((g) => g.ids);
 
-/** The six eldritch artifacts (`artifacts_earned`); all six earn `powers_combined`. */
+/** The six artifacts (`artifacts_earned`); all six earn `powers_combined`. */
 export const TDC_ARTIFACTS: string[] = [
 	'barrier_node',
 	'grisly_mask',
@@ -166,6 +166,9 @@ export interface CampaignTdc extends CampaignBlobBase {
 		kept: Record<string, Tally>;
 		everEarned: number;
 		allSix: Tally;
+		/** Plays that earned the five artifacts the Sepulchre of the Sleeper checks for: every one but
+		 *  The Horror in Clay, which comes later. */
+		allFive: Tally;
 	};
 	/** Progress is the subject's own investigators' `task_progress` counters. */
 	tasks: {
@@ -248,7 +251,12 @@ export const buildTdc = defineCampaignBuilder<CampaignTdc>('tdc', (plays, log) =
 			earned,
 			kept: tallyIds(plays, CARRIED_ARTIFACTS, (p, id) => p.has(`hidden.kept_${id}`)),
 			everEarned: Object.keys(earned).length,
-			allSix: tallyPlays(plays, (p) => TDC_ARTIFACTS.every((id) => p.has(`artifacts_earned.${id}`)))
+			allSix: tallyPlays(plays, (p) =>
+				TDC_ARTIFACTS.every((id) => p.has(`artifacts_earned.${id}`))
+			),
+			allFive: tallyPlays(plays, (p) =>
+				CARRIED_ARTIFACTS.every((id) => p.has(`artifacts_earned.${id}`))
+			)
 		},
 		tasks: {
 			best: Math.max(0, ...progress.flat()),

@@ -11,34 +11,34 @@
 			}
 		}
 	],
-	"campaigns_trauma_empty": "No deadly or maddening endings recorded yet.",
+	"campaigns_trauma_empty": "No investigator killed or driven insane.",
 	"campaigns_trauma_stat_killed": "Killed",
-	"campaigns_trauma_stat_killed_sub": "{count} death-only",
-	"campaigns_trauma_stat_insane": "Driven Insane",
-	"campaigns_trauma_stat_insane_sub": "{count} madness-only",
-	"campaigns_trauma_stat_pyrrhic": "Pyrrhic Wins",
-	"campaigns_trauma_stat_pyrrhic_sub": "won, but at a cost",
-	"campaigns_trauma_stat_casualties": "Casualties",
-	"campaigns_trauma_stat_casualties_sub": "campaign continued",
+	"campaigns_trauma_stat_killed_sub": "{count} killed only",
+	"campaigns_trauma_stat_insane": "Insane",
+	"campaigns_trauma_stat_insane_sub": "{count} insane only",
+	"campaigns_trauma_stat_won": "Won",
+	"campaigns_trauma_stat_won_sub": "final resolution",
+	"campaigns_trauma_stat_not_final": "Not final",
+	"campaigns_trauma_stat_not_final_sub": "campaign goes on",
 	"campaigns_trauma_possible": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
 			"match": {
-				"countPlural=one": "+{count} ending that <i>could</i> kill or madden depending on an in-resolution choice we can't tell apart.",
-				"countPlural=other": "+{count} endings that <i>could</i> kill or madden depending on an in-resolution choice we can't tell apart."
+				"countPlural=one": "+{count} resolution that may kill or drive insane, by a choice in the resolution.",
+				"countPlural=other": "+{count} resolutions that may kill or drive insane, by a choice in the resolution."
 			}
 		}
 	],
-	"campaigns_trauma_who_paid": "Who paid the price",
+	"campaigns_trauma_by_investigator": "Investigators killed or insane",
 	"campaigns_record_wins": "{count}W",
 	"campaigns_record_losses": "{count}L",
 	"campaigns_record_unfinished": "{count}?",
-	"campaigns_trauma_party_wide_only": "(party-wide endings only)",
+	"campaigns_trauma_party_wide_only": "(resolutions for each investigator only)",
 	"campaigns_trauma_badge_killed": "Killed",
 	"campaigns_trauma_badge_killed_maybe": "Killed?",
 	"campaigns_trauma_badge_insane": "Insane",
 	"campaigns_trauma_badge_insane_maybe": "Insane?",
-	"campaigns_trauma_badge_pyrrhic": "Pyrrhic win",
-	"campaigns_trauma_badge_casualty": "Casualty"
+	"campaigns_trauma_badge_won": "Won",
+	"campaigns_trauma_badge_not_final": "Not final"
 }
