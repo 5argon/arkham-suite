@@ -48,6 +48,8 @@ export interface ProfileCampaign {
 	playerCount: number | null;
 	/** A one-player play where one person piloted several decks. */
 	multiHanded?: true;
+	/** A multi-handed play's hands, once numbered: the X of "X-Handed Solo". */
+	hands?: number;
 	finishDate: number | null;
 	startDate: number | null;
 	draft: boolean;
@@ -315,6 +317,8 @@ export interface DeckHistoryEntry extends Omit<DeckEntry, 'owner' | 'name'> {
 		playerCount: number | null;
 		/** A one-player play where one person piloted several decks. */
 		multiHanded?: true;
+		/** Its hands, once numbered. */
+		hands?: number;
 	} | null;
 	/** How the campaign ended; null when no ending is recorded or the play is not tracked. */
 	outcome: ClearState | null;

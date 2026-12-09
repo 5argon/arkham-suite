@@ -1,7 +1,7 @@
 /** The `/standalones` profile section: every standalone scenario the subject played, folded per
  *  scenario: its Standalone Archives (`doc.standalones`) and the side stories played inside their
  *  campaigns, with scenario metadata from the catalogue in campaign-data. */
-import { resolvePlayerCount, type StandaloneRecord } from '$lib/database/document';
+import { numberedHands, resolvePlayerCount, type StandaloneRecord } from '$lib/database/document';
 import { scenarioName } from '../records/campaign-log-source';
 import { readExtras } from '../records/extra-fields';
 import { deckExperience, xpRangeTier } from '../utils/deck-experience';
@@ -75,10 +75,14 @@ export interface StandalonePlay {
 	investigators: string[];
 	/** The campaign family it was played inside as a side story; null for a Standalone Archive. */
 	hostFamily: string | null;
+	/** That campaign's id, to open its log sheet. */
+	hostId?: string;
 	/** How many players (a side-story's campaign's); null when not said. */
 	players: number | null;
 	/** A 1-player play where one person piloted several decks. */
 	multiHanded?: true;
+	/** Its hands, once numbered. */
+	hands?: number;
 }
 
 /** A side story played inside a campaign, from that campaign's Extra tab. */
@@ -90,8 +94,10 @@ export interface InsertedStandalonePlay {
 	victoryDisplay: number | null;
 	investigators: string[];
 	hostFamily: string;
+	hostId?: string;
 	players: number | null;
 	multiHanded?: true;
+	hands?: number;
 }
 
 interface Acc {
@@ -158,8 +164,10 @@ function addPlay(
 		verdict,
 		investigators: play.investigators,
 		hostFamily: play.hostFamily,
+		...(play.hostId ? { hostId: play.hostId } : {}),
 		players: play.players,
-		...(play.multiHanded ? { multiHanded: true as const } : {})
+		...(play.multiHanded ? { multiHanded: true as const } : {}),
+		...(play.hands ? { hands: play.hands } : {})
 	});
 	return verdict;
 }
@@ -205,13 +213,15 @@ export function unplayedStandaloneStat(
 	};
 }
 
-/** A play's player count, multi-handed only when one player. */
+/** A play's player count, multi-handed (and its numbered hands) only when one player. */
 export const playersOf = (
 	players: number | null | undefined,
-	multiHanded: boolean | undefined
-): { players: number | null; multiHanded?: true } => ({
+	multiHanded: boolean | undefined,
+	hands?: number
+): { players: number | null; multiHanded?: true; hands?: number } => ({
 	players: players ?? null,
-	...(players === 1 && multiHanded ? { multiHanded: true as const } : {})
+	...(players === 1 && multiHanded ? { multiHanded: true as const } : {}),
+	...(players === 1 && multiHanded && hands ? { hands } : {})
 });
 
 /**
@@ -263,7 +273,11 @@ export function buildStandaloneArchives(
 			victoryDisplay: numberOf(extras.xp),
 			investigators: rec.decks.map((d) => d.investigator.investigatorCode),
 			hostFamily: null,
-			...playersOf(resolvePlayerCount(rec.playerCount, rec.participants.length), rec.multiHanded)
+			...playersOf(
+				resolvePlayerCount(rec.playerCount, rec.participants.length),
+				rec.multiHanded,
+				numberedHands(rec.multiHanded, rec.decks)
+			)
 		});
 		const earned = numberOf(extras.earnedXp);
 		if (earned != null) acc.bestEarnedXp = Math.max(acc.bestEarnedXp ?? 0, earned);

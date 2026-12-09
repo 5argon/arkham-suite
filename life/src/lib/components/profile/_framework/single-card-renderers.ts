@@ -1,11 +1,12 @@
 /** The renderers of a player card's page, by widget id. Each reads the page's card from `c.card`. */
 import {
-	cardInvestigators,
+	cardUsageCounts,
 	decksRunningCard,
 	difficultyShares,
 	purchaseTiming,
 	removalTiming
 } from '$lib/campaign/decks/single-card';
+import { usableCards, type CardBack } from '$lib/campaign/decks/deck-access';
 import { cardByCode } from '$lib/card-data';
 import { ALL_DIFFICULTIES } from '$lib/campaign/profile/profile-settings';
 import { trackedTierList } from '$lib/campaign/records/tracking';
@@ -13,7 +14,7 @@ import type { DeckHistoryEntry } from '$lib/profile/profile-types';
 import * as m from '$lib/paraglide/messages.js';
 import CardDecksView from '../cards/single/CardDecksView.svelte';
 import CardDifficultyView from '../cards/single/CardDifficultyView.svelte';
-import CardInvestigatorsView from '../cards/single/CardInvestigatorsView.svelte';
+import InvestigatorUsageView from '../investigators/InvestigatorUsageView.svelte';
 import CardTimingView from '../cards/single/CardTimingView.svelte';
 import { campaignsShown } from './deck-source';
 import { pageProducts } from './tracked-chapter';
@@ -27,16 +28,18 @@ const spentAt = (d: DeckHistoryEntry, version: number | undefined): number =>
 	version === undefined ? 0 : (d.xpPath?.[version] ?? 0);
 
 export const SINGLE_CARD_RENDERERS: Record<string, WidgetRenderer> = {
-	cardInvestigators: {
-		...widget(CardInvestigatorsView, (c) => {
-			const card = cardByCode(code(c));
-			return {
-				investigators: card
-					? cardInvestigators(card, pageProducts(c), c.payload.investigatorCareers, running(c))
-					: []
-			};
-		})
-	},
+	cardInvestigators: widget(InvestigatorUsageView, (c) => {
+		const card = cardByCode(code(c));
+		const decks = running(c);
+		return {
+			trackedProducts: pageProducts(c),
+			filter: null,
+			takes: (investigator: string, back: CardBack) =>
+				!!card && usableCards(investigator, back).has(card.code),
+			careers: cardUsageCounts(decks),
+			shareText: m.cards_single_investigators_share
+		};
+	}),
 	cardDecks: widget(CardDecksView, (c) => ({ decks: running(c), campaigns: campaignsShown(c) })),
 	cardDifficulty: widget(CardDifficultyView, (c) => ({
 		shares: difficultyShares(

@@ -32,6 +32,7 @@ import {
 	coterieVoteRows,
 	scenarioVersionFromLogs
 } from './solver';
+import { playersInPlay } from '$lib/database/document';
 
 /** The achievements the Successful Routes widget finds a route for, in display order. */
 const TSK_ROUTE_ACHIEVEMENTS = [
@@ -506,7 +507,12 @@ function deadHeat(plays: Play[]): CampaignTsk['deadHeat'] {
 		if (rescued !== null) rescuedAll.push(rescued);
 		if (slain !== null) slainAll.push(slain);
 		if (rescued !== null && slain !== null)
-			both.push({ rescued, slain, players: p.rec.playerCount ?? null, difficulty: p.difficulty });
+			both.push({
+				rescued,
+				slain,
+				players: playersInPlay(p.rec.playerCount, p.rec.hands),
+				difficulty: p.difficulty
+			});
 	}
 	// Per player count, the highest score; a tie goes to more rescued, then to the earlier play.
 	const best = (score: (r: { rescued: number; slain: number }) => number): DeadHeatBestRun[] => {

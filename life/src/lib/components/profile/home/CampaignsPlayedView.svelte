@@ -84,6 +84,7 @@
 							><PlayerCount
 								players={campaign.playerCount}
 								multiHanded={campaign.multiHanded}
+								hands={campaign.hands}
 								{tip}
 							/></Chip
 						>

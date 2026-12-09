@@ -119,6 +119,7 @@ import {
 	allRecords,
 	findPlayer,
 	findPlayGroup,
+	numberedHands,
 	resolvePlayerCount,
 	type CampaignRecord as DocCampaign,
 	type DatabaseDocument,
@@ -273,6 +274,7 @@ function recordFor(
 		finishDate: c.finishDate ?? null,
 		playerCount: resolvePlayerCount(c.playerCount, c.participants.length),
 		multiHanded: c.multiHanded,
+		hands: numberedHands(c.multiHanded, c.decks),
 		linked: new Set((c.linkedLog ?? []).map((e) => e.key))
 	};
 }
@@ -336,7 +338,8 @@ function insertedSideStories(
 					victoryDisplay: s.victoryDisplay ?? null,
 					investigators: investigators ?? [],
 					hostFamily: familyOf(log),
-					...playersOf(host.playerCount, host.multiHanded)
+					...(host.campaignId ? { hostId: host.campaignId } : {}),
+					...playersOf(host.playerCount, host.multiHanded, host.hands)
 				},
 				rec: sideStoryRecord(s, host)
 			}));
@@ -435,6 +438,9 @@ function buildMetaSegment(doc: DatabaseDocument, scope: ProfileScope): MetaSegme
 			difficulty: c.difficulty,
 			playerCount,
 			...(playerCount === 1 && c.multiHanded ? { multiHanded: true as const } : {}),
+			...(playerCount === 1 && numberedHands(c.multiHanded, c.decks)
+				? { hands: numberedHands(c.multiHanded, c.decks) }
+				: {}),
 			finishDate: c.finishDate,
 			startDate: c.startDate,
 			draft: c.draft
@@ -785,6 +791,7 @@ function recordToken(c: DocCampaign): string {
 		c.draft,
 		c.playerCount,
 		c.multiHanded ?? false,
+		numberedHands(c.multiHanded, c.decks) ?? '',
 		c.finishDate ?? '',
 		participants,
 		linked,

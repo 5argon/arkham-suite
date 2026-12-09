@@ -41,6 +41,8 @@ export interface CampaignRecord {
 	playerCount?: number | null;
 	/** A 1-player play where one person piloted several decks. */
 	multiHanded?: boolean;
+	/** Its hands, once numbered (`numberedHands`). */
+	hands?: number;
 	/** Extra: standalone scenarios played inside this campaign. */
 	standalones?: StandaloneEntry[];
 	/** The database campaign id; joins deck-derived data at payload assembly. */

@@ -18,6 +18,8 @@
 	import Spinner from '$lib/components/Spinner.svelte';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { setProfileContext } from '$lib/components/profile/_framework/profile-context';
+	import { LogSheetViewer } from '$lib/components/profile/_framework/log-sheet-viewer.svelte';
+	import CampaignLogModal from '$lib/components/campaign/log-sheet/CampaignLogModal.svelte';
 	import { countTaboo } from '$lib/campaign/utils/card-forms';
 	import { shownSettings } from '$lib/campaign/profile/profile-settings';
 	import * as features from '$lib/features';
@@ -116,6 +118,7 @@
 			return campaignsHiddenByViewer;
 		}
 	});
+	const logSheet = new LogSheetViewer(() => payload?.logSheets ?? {});
 	setProfileContext({
 		get payload() {
 			return payload;
@@ -131,7 +134,8 @@
 		},
 		get campaignsHiddenByViewer() {
 			return campaignsHiddenByViewer;
-		}
+		},
+		logSheet
 	});
 
 	const tail = $derived(page.url.pathname.slice(base.length).split('/').filter(Boolean));
@@ -240,3 +244,11 @@
 		{@render body()}
 	{/if}
 </MarginFull>
+
+<CampaignLogModal
+	isOpen={logSheet.viewing !== null}
+	onClose={logSheet.close}
+	title={logSheet.viewing?.title ?? ''}
+	sheets={logSheet.sheets}
+	values={logSheet.viewing?.values ?? new Map()}
+/>

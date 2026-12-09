@@ -133,6 +133,9 @@
 									>
 								{/if}
 								{#if host}
+									{@const inside = m.standalones_plays_inside({
+										campaign: getCampaignLog(e.play.hostFamily ?? '')?.db.name ?? host
+									})}
 									<span
 										style={campaignPaletteStyle(host)}
 										class="flex max-w-full min-w-0 items-center gap-1.5 text-xs @md:order-3 {dates.shown ||
@@ -141,12 +144,20 @@
 											: 'pl-8.5 @md:pl-0'}"
 									>
 										<CampaignBadge campaignCode={host} size="sm" />
-										<span
-											class="truncate font-semibold text-(--campaign-text-light) dark:text-(--campaign-text-dark)"
-											>{m.standalones_plays_inside({
-												campaign: getCampaignLog(e.play.hostFamily ?? '')?.db.name ?? host
-											})}</span
-										>
+										{#if profile.logSheet.has(e.play.hostId)}
+											<button
+												type="button"
+												class="cursor-pointer truncate font-semibold text-(--campaign-text-light) hover:underline dark:text-(--campaign-text-dark)"
+												onclick={() =>
+													e.play.hostId && profile.logSheet.open(e.play.hostId, host, null)}
+												>{inside}</button
+											>
+										{:else}
+											<span
+												class="truncate font-semibold text-(--campaign-text-light) dark:text-(--campaign-text-dark)"
+												>{inside}</span
+											>
+										{/if}
 									</span>
 								{:else if !scenarioShown}
 									<span class="text-primary-500 text-xs @md:order-3"

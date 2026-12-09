@@ -1,4 +1,4 @@
-<!-- @component Where a deck was played, on one line: in a play group's profile the player's avatar, then the investigator's strip when given one, the campaign's icon (hovering to the play's title, or the campaign's name when titles are stripped), its difficulty's symbol and its date. -->
+<!-- @component Where a deck was played, on one line: in a play group's profile the player's avatar, then the investigator's strip when given one, the campaign's icon (hovering to the play's title, or the campaign's name when titles are stripped; pressing it opens the campaign's log sheet when the profile has one), its difficulty's symbol and its date. -->
 <script lang="ts">
 	import { CardStrip } from '@5argon/arkham-life-ui';
 	import { ProductIcon } from '@5argon/arkham-icon';
@@ -13,6 +13,7 @@
 	import FinishDate from './FinishDate.svelte';
 	import type { HoverTipState } from './hover-tip.svelte';
 	import MemberAvatar from './MemberAvatar.svelte';
+	import { getProfileContext } from '../_framework/profile-context';
 
 	let {
 		investigator = null,
@@ -22,7 +23,13 @@
 		tip
 	}: {
 		investigator?: CardCode | null;
-		campaign?: { campaignCode: string; title: string | null; difficulty: string } | null;
+		/** `id` (the campaign's) lets its icon open its log sheet. */
+		campaign?: {
+			id?: string | null;
+			campaignCode: string;
+			title: string | null;
+			difficulty: string;
+		} | null;
 		date: number | null;
 		/** Whose deck it was: an index into the profile subject's `members`. */
 		member?: number;
@@ -42,12 +49,29 @@
 	const inv = $derived(investigator ? cardByCode(investigator) : undefined);
 	const title = $derived(campaign ? playTitle(campaign.title, campaign.campaignCode) : '');
 	const product = $derived(campaign ? campaignProduct(campaign.campaignCode) : null);
+	const profile = getProfileContext();
+	const sheet = $derived(!!campaign && !!profile?.logSheet.has(campaign.id));
 </script>
 
 <div class="flex w-max items-center gap-2">
 	<MemberAvatar {member} {tip} />
 	{#if inv}<span class="shrink-0"><CardStrip card={inv} /></span>{/if}
-	{#if campaign && product}
+	{#if campaign && product && sheet}
+		<button
+			type="button"
+			aria-label={title}
+			class="text-primary-700 dark:text-primary-300 hover:text-secondary-600 dark:hover:text-secondary-300 flex w-8 shrink-0 cursor-pointer justify-center text-2xl leading-none"
+			onmouseenter={(e) => tip.showText(title, e)}
+			onmouseleave={tip.hide}
+			onclick={() => {
+				tip.hide();
+				if (campaign.id)
+					void profile.logSheet.open(campaign.id, campaign.campaignCode, campaign.title);
+			}}
+		>
+			<ProductIcon {product} />
+		</button>
+	{:else if campaign && product}
 		<span
 			role="img"
 			aria-label={title}

@@ -12,6 +12,7 @@ import {
 	type EndingKind,
 	type WinLossRecord
 } from './clear-status';
+import { playersInPlay } from '$lib/database/document';
 
 export interface OverviewEnding {
 	/** The ending's log key. */
@@ -114,8 +115,9 @@ export interface OverviewSummary {
 	/** Each play counted once, at the best ending level it reached: best, another win, a special
 	 *  ending or a loss. */
 	levels: Record<EndingKind, number>;
-	/** Campaigns per player count, fewest players first, a multi-handed solo after a true solo;
-	 *  null for an unknown count. */
+	/** Campaigns per player count, fewest players first; a multi-handed solo counts as one player
+	 *  per numbered hand, and one without numbered hands goes after a true solo. Null for an unknown
+	 *  count. */
 	byPlayers: { players: number | null; multiHanded: boolean; count: number }[];
 }
 
@@ -152,9 +154,10 @@ export function overviewSummary(
 		{ players: number | null; multiHanded: boolean; count: number }
 	>();
 	for (const c of shown) {
-		const multiHanded = c.multiHanded === true;
-		const key = `${c.playerCount}|${multiHanded}`;
-		const entry = players.get(key) ?? { players: c.playerCount, multiHanded, count: 0 };
+		const multiHanded = c.multiHanded === true && !c.hands;
+		const count = playersInPlay(c.playerCount, c.hands);
+		const key = `${count}|${multiHanded}`;
+		const entry = players.get(key) ?? { players: count, multiHanded, count: 0 };
 		entry.count++;
 		players.set(key, entry);
 	}

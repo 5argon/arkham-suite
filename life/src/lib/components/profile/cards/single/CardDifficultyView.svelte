@@ -7,7 +7,7 @@
 		DecksButton,
 		DecksModal,
 		DecksModalState,
-		DifficultyMark,
+		DifficultyCoin,
 		WidgetEmpty,
 		WidgetTable,
 		widgetTableCell
@@ -31,17 +31,20 @@
 		{ label: m.cards_single_difficulty_share(), align: 'right' as const }
 	];
 	const name = (d: string) => m.shared_difficulty({ tier: d });
+	const TEXT = 'text-black dark:text-white';
 </script>
 
 {#if shares.length}
 	<WidgetTable {columns} rows={shares} key={(s) => s.difficulty}>
 		{#snippet row(s)}
-			<td class={widgetTableCell}>
+			<td class="{widgetTableCell} {TEXT}">
 				<span class="flex items-center gap-1.5">
-					<DifficultyMark difficulty={s.difficulty as Difficulty} />{name(s.difficulty)}
+					<DifficultyCoin difficulty={s.difficulty as Difficulty} size="size-4" />{name(
+						s.difficulty
+					)}
 				</span>
 			</td>
-			<td class="{widgetTableCell} text-right tabular-nums">
+			<td class="{widgetTableCell} {TEXT} text-right tabular-nums">
 				{#if s.withCard.length && modal.available}
 					<DecksButton
 						label="{name(s.difficulty)}: {s.withCard.length}"
@@ -56,8 +59,8 @@
 					{s.withCard.length}
 				{/if}
 			</td>
-			<td class="{widgetTableCell} text-right tabular-nums">{s.decks.length}</td>
-			<td class="{widgetTableCell} text-right tabular-nums"
+			<td class="{widgetTableCell} {TEXT} text-right tabular-nums">{s.decks.length}</td>
+			<td class="{widgetTableCell} {TEXT} text-right tabular-nums"
 				>{sharePercent({ played: s.withCard.length, total: s.decks.length })}%</td
 			>
 		{/snippet}

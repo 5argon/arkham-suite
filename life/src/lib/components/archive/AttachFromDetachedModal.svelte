@@ -116,7 +116,8 @@ its player when they play in the record, and has none otherwise.
 </script>
 
 <Modal {isOpen} {onClose} title={m.archive_attach_detached()} maxWidth="xl">
-	<div class="flex flex-col gap-4 py-2 text-sm text-black dark:text-white">
+	<!-- A fixed height, so filtering never resizes the dialog. -->
+	<div class="flex h-[65vh] flex-col gap-4 overflow-y-auto py-2 text-sm text-black dark:text-white">
 		<p>{m.archive_attach_detached_note()}</p>
 		{#if owners.length === 0}
 			<p class="text-primary-500 dark:text-primary-400 py-6 text-center">

@@ -1,7 +1,7 @@
 import * as m from '$lib/paraglide/messages.js';
 import type { SoloType } from '$lib/database/document';
 
-/** "True Solo", "Solo X-Handed", or "Solo (Multi-Handed)" before hands are numbered. */
+/** "True Solo", "X-Handed Solo", or "Multi-Handed Solo" before hands are numbered. */
 export function soloLabel(soloType: SoloType | null, hands: number): string | null {
 	if (soloType === 'true-solo') return m.archive_filter_solo_true();
 	if (soloType === 'multi-handed')

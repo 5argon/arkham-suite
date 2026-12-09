@@ -27,7 +27,7 @@ Detached decks count toward the player's deck and card stats on the Player Cards
 
 ## Attaching a deck to a campaign later
 
-A campaign's **Attach Detached Decks**, in its Players & Decks tab, lists the detached decks of the players you pick and of No Player. Tick the ones played in it and attach them. A deck keeps its player when they play in the campaign, and has no player otherwise. [Adding and removing decks](/guides/archive/editing#adding-and-removing-decks) has more.
+A campaign's **Use Detached Decks**, in its Players & Decks tab, lists the detached decks of the players you pick and of No Player. Tick the ones played in it and attach them. A deck keeps its player when they play in the campaign, and has no player otherwise. [Adding and removing decks](/guides/archive/editing#adding-and-removing-decks) has more.
 
 When you later import the same deck into a campaign, arkham.life finds the detached copy and asks to attach it. The campaign's deck takes its place. If the campaign's deck has no player yet, it takes the player of the detached deck.
 

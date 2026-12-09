@@ -12,7 +12,6 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 		DeckBanner,
 		DeckDisplay,
 		FaIconType,
-		FormLabelWithHelp,
 		getToastContext,
 		ImportDecksModal,
 		Modal,
@@ -316,27 +315,21 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 	</div>
 
 	<div class="flex flex-wrap gap-2">
-		<FormLabelWithHelp label={m.archive_import_decks()} disableClick>
-			<Button
-				label={m.archive_import_decks()}
-				icon={FaIconType.Import}
-				onClick={() => (showImportModal = true)}
-			/>
-		</FormLabelWithHelp>
-		<FormLabelWithHelp label={m.archive_attach_detached()} disableClick>
-			<Button
-				label={m.archive_attach_detached()}
-				icon={FaIconType.Import}
-				onClick={() => (attachOpen = true)}
-			/>
-		</FormLabelWithHelp>
-		<FormLabelWithHelp label={m.archive_add_investigator()} disableClick>
-			<Button
-				label={m.archive_add_investigator()}
-				icon={FaIconType.Investigator}
-				onClick={() => (addInvestigatorOpen = true)}
-			/>
-		</FormLabelWithHelp>
+		<Button
+			label={m.archive_import_decks()}
+			icon={FaIconType.Import}
+			onClick={() => (showImportModal = true)}
+		/>
+		<Button
+			label={m.archive_attach_detached()}
+			icon={FaIconType.Import}
+			onClick={() => (attachOpen = true)}
+		/>
+		<Button
+			label={m.archive_add_investigator()}
+			icon={FaIconType.Investigator}
+			onClick={() => (addInvestigatorOpen = true)}
+		/>
 	</div>
 </div>
 

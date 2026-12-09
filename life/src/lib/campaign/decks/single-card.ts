@@ -1,10 +1,9 @@
 /** One player card's page: what the subject's decks did with it, read from the decks the profile
  *  lists (a deck it doesn't list keeps what it ran to itself). */
-import type { Card, CardCode, Product } from '@5argon/arkham-kohaku';
-import { trackedInvestigatorRoster } from '$lib/campaign/decks/investigator-views';
-import { usableCards } from '$lib/campaign/decks/deck-access';
-import { investigatorName } from '$lib/campaign/decks/card-identity';
-import type { DeckHistoryEntry, InvestigatorCareer } from '$lib/profile/profile-types';
+import type { CardCode } from '@5argon/arkham-kohaku';
+import type { UsageCounts } from '$lib/campaign/decks/investigator-views';
+import { hasParallelBack, hasParallelFront } from '$lib/campaign/decks/card-identity';
+import type { DeckHistoryEntry } from '$lib/profile/profile-types';
 
 /** A deck the profile lists: its cards are known. */
 const isListed = (d: DeckHistoryEntry): boolean => d.campaign !== null || d.source === 'detached';
@@ -96,32 +95,15 @@ export function difficultyShares(
 	});
 }
 
-/** One investigator who can take the card, or who played it anyway: their listed decks that ran it. */
-export interface CardInvestigator {
-	code: CardCode;
-	decks: DeckHistoryEntry[];
-}
-
-/** The tracked investigators who can take the card on either back, and anyone else whose decks ran
- *  it; those who ran it most first, then by name. */
-export function cardInvestigators(
-	card: Card,
-	trackedProducts: Product[] | null,
-	careers: InvestigatorCareer[],
-	decks: DeckHistoryEntry[]
-): CardInvestigator[] {
-	const canTake = (inv: Card) =>
-		usableCards(inv.code, 'regular').has(card.code) ||
-		usableCards(inv.code, 'parallel').has(card.code);
-	const codes = new Set(
-		trackedInvestigatorRoster(trackedProducts, canTake, careers).map((r) => r.card.code)
-	);
-	for (const d of decks) codes.add(d.investigator);
-	return [...codes]
-		.map((code) => ({ code, decks: decks.filter((d) => d.investigator === code) }))
-		.sort(
-			(a, b) =>
-				b.decks.length - a.decks.length ||
-				investigatorName(a.code).localeCompare(investigatorName(b.code))
-		);
+/** Each investigator's decks that ran the card, as the investigator usage views count them. */
+export function cardUsageCounts(decks: DeckHistoryEntry[]): UsageCounts[] {
+	const by = new Map<CardCode, DeckHistoryEntry[]>();
+	for (const d of decks) by.set(d.investigator, [...(by.get(d.investigator) ?? []), d]);
+	return [...by].map(([code, own]) => ({
+		code,
+		decks: own.length,
+		parallelDecks: own.filter((d) => d.parallel).length,
+		parallelFrontDecks: own.filter((d) => hasParallelFront(d.parallel)).length,
+		parallelBackDecks: own.filter((d) => hasParallelBack(d.parallel)).length
+	}));
 }

@@ -64,7 +64,8 @@
 		}
 	],
 	"shared_players_true_solo": "True Solo",
-	"shared_players_multi_handed": "Multi-Handed",
+	"shared_players_multi_handed": "Multi-Handed Solo",
+	"shared_players_x_handed": "{hands}-Handed Solo",
 	"shared_usage_group_by": "Group by",
 	"shared_usage_by_class": "Class",
 	"shared_usage_by_product": "Product",
@@ -91,7 +92,7 @@
 	"shared_outcome_loss": "Loss",
 	"shared_outcome_none": "No outcome recorded",
 	"shared_log_sheet_open": "Simulate Physical Log",
-	"shared_log_sheet_title": "{campaign} Campaign Log",
+	"shared_log_sheet_title": "Campaign Log: {campaign}",
 	"shared_deck_option": [
 		{
 			"declarations": ["input id"],

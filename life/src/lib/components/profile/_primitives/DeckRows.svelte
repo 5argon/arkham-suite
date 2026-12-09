@@ -95,7 +95,7 @@
 				</td>
 				<td class="block whitespace-nowrap sm:table-cell sm:py-2 sm:align-middle">
 					<PlayedIn
-						campaign={campaigns ? d.campaign : null}
+						campaign={campaigns && d.campaign ? { ...d.campaign, id: d.campaignId } : null}
 						date={d.date}
 						member={d.member}
 						{tip}

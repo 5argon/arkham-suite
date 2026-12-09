@@ -47,10 +47,16 @@ export const ofStat =
 /** The investigator roster: one per investigator, those of the filter when there is one. An
  *  investigator is on it when a printing's product is tracked; one from an untracked product is left
  *  out even when played, though their decks still count toward the cards they ran. */
+/** What the usage views read of an investigator's career: their decks, and those on a parallel side. */
+export type UsageCounts = Pick<
+	InvestigatorCareer,
+	'code' | 'decks' | 'parallelDecks' | 'parallelFrontDecks' | 'parallelBackDecks'
+>;
+
 export function trackedInvestigatorRoster(
 	trackedProducts: Product[] | null,
 	filter: InvestigatorFilter | null,
-	careers: InvestigatorCareer[]
+	careers: readonly UsageCounts[]
 ): RosterEntry[] {
 	const played = new Map(careers.map((c) => [c.code, c]));
 	return investigatorIdentities().flatMap((card): RosterEntry[] => {
@@ -108,7 +114,7 @@ export interface UsageEntry {
 export function investigatorUsage(
 	trackedProducts: Product[] | null,
 	filter: InvestigatorFilter | null,
-	careers: InvestigatorCareer[],
+	careers: readonly UsageCounts[],
 	parallelApart: boolean
 ): UsageEntry[] {
 	const byCode = new Map(careers.map((c) => [c.code, c]));

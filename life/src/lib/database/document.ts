@@ -46,9 +46,26 @@ export function resolveSoloType(
 	return multiHanded ? 'multi-handed' : 'true-solo';
 }
 
-/** The X in "Solo X-Handed": distinct assigned deck hands. */
+/** The X in "X-Handed Solo": distinct assigned deck hands. */
 export function distinctHands(decks: DeckRecord[]): number {
 	return new Set(decks.flatMap((d) => (d.hand != null ? [d.hand] : []))).size;
+}
+
+/** How many players a play counts as: a multi-handed solo with numbered hands counts as one player
+ *  per hand, as the game sets it up. */
+export const playersInPlay = (
+	players: number | null | undefined,
+	hands: number | undefined
+): number | null => hands ?? players ?? null;
+
+/** A multi-handed solo's hands once two or more are numbered on its decks; undefined otherwise. */
+export function numberedHands(
+	multiHanded: boolean | undefined,
+	decks: DeckRecord[]
+): number | undefined {
+	if (!multiHanded) return undefined;
+	const hands = distinctHands(decks);
+	return hands >= 2 ? hands : undefined;
 }
 
 // ─── Entities ────────────────────────────────────────────────────────────────
@@ -242,11 +259,12 @@ function snapshot(person: {
 	};
 }
 
-/** A JSON-pure copy (a `$state` proxy cannot be structured-cloned) without the derived cache. */
+/** A JSON-pure copy (a `$state` proxy cannot be structured-cloned) without the derived cache, which
+ *  is left out before copying: it is the largest part, and reading it through the proxy is slow. */
 export function toPlainDocument(doc: DatabaseDocument): DatabaseDocument {
-	const plain = JSON.parse(JSON.stringify(doc)) as DatabaseDocument;
-	delete plain.profileCache;
-	return plain;
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
+	const { profileCache, ...rest } = doc;
+	return JSON.parse(JSON.stringify(rest)) as DatabaseDocument;
 }
 
 /** The title a new record gets for a campaign code. */

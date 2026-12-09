@@ -24,6 +24,7 @@
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { findRecord, isStandaloneRecord } from '$lib/database/document';
 	import { campaignName } from '$lib/database/record-names';
+	import { loadCampaignLog } from '$lib/campaign/records/campaign-log-source';
 	import { listSnapshotsFor, type SnapshotMeta } from '$lib/database/snapshots';
 
 	const toast = getToastContext();
@@ -65,8 +66,11 @@
 	}
 
 	// ─── Tabs ────────────────────────────────────────────────────────────────────
-	/** A campaign with no campaign picked has no log to edit, only who played and with what. */
-	const unspecified = $derived(!isStandalone && !record?.campaignCode);
+	/** A campaign with no campaign picked, or one whose campaign log campaign-data doesn't have, has no
+	 *  log to edit: only who played and with what. */
+	const unspecified = $derived(
+		(!isStandalone && !record?.campaignCode) || !loadCampaignLog(record?.campaignCode)
+	);
 	const tabs = $derived<{ key: EditorTab; label: string }[]>([
 		{ key: 'general', label: m.archive_tab_general() },
 		{ key: 'decks', label: m.archive_tab_players_and_decks() },

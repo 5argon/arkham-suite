@@ -29,7 +29,7 @@ A card's page counts only the decks the profile lists, the decks whose cards it 
 
 ### Investigators who played it
 
-Every tracked investigator who can take the card, with how many of their decks ran it. Those who never did are faded. The line above them is the share of those investigators who played it.
+Every tracked investigator who can take the card, with how many of their decks ran it. Those who never did are faded. Group them by product or by class, and show parallel investigators apart, as on the Investigators page. Each line is the share of those investigators who played it.
 
 ### Decks with it
 

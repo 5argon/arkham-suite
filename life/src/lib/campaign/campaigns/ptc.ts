@@ -36,6 +36,7 @@ import {
 	type SideRun,
 	type SourceTally
 } from './two-sided';
+import { playersInPlay } from '$lib/database/document';
 
 /** The story scenarios in play order. */
 const STORY_SCENARIOS = [
@@ -291,9 +292,9 @@ export function pallidVersionFromRecord(rec: CampaignRecord): DcSide | null {
 	return leanOf(dcBeads(p), PRE_PALLID_SOURCES);
 }
 
-/** Echoes of the Past scales its setup with the player count. */
+/** Echoes of the Past scales its setup with the player count, a multi-handed solo's hands. */
 export function echoesPlayerCountFromRecord(rec: CampaignRecord): string | null {
-	const n = rec.playerCount;
+	const n = playersInPlay(rec.playerCount, rec.hands);
 	return n && n > 0 && readPlay(rec).resolution('echoes_of_the_past') ? String(n) : null;
 }
 

@@ -1,5 +1,6 @@
 import { getContext, setContext } from 'svelte';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
+import type { LogSheetViewer } from './log-sheet-viewer.svelte';
 
 /** One of the profiles a profile can be switched between. */
 export interface SwitchableProfile {
@@ -20,6 +21,8 @@ export interface ProfileContext {
 	/** The viewer hides campaigns this profile shows (`spoiler-mode`): `payload.settings` has them
 	 *  off. */
 	readonly campaignsHiddenByViewer: boolean;
+	/** Opens a campaign's log sheet, when the profile compiled one. */
+	readonly logSheet: LogSheetViewer;
 }
 
 const KEY = Symbol('profile');

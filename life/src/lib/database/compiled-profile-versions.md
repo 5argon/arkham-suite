@@ -7,3 +7,5 @@
 - 3: standalones gain `losses` (lost plays by difficulty).
 - 4: a standalone page's blob drops `cardsEarned`; each standalone play gains `players` (and `multiHanded`).
 - 5: each deck gains `xpPath` (XP spent by each version), `cardsIn` and `cardsOut` (the version each card came in or went missing at), for the single card pages. Optional, so format 4 still reads.
+- 6: a multi-handed solo campaign, deck history campaign and standalone play gain `hands` (its numbered hands), shown as "2-Handed Solo". Optional, so older formats still read.
+- 7: a side-story play gains `hostId` (its campaign's id) so the Plays widget can open that campaign's log sheet. Optional.

@@ -1,5 +1,6 @@
 <!-- @component Every standalone scenario played, and every official one of a tracked product not played yet, as a square of its art, grouped by kind, under a summary of the plays: lit once won (once played, for one that cannot be won or when the profile hides scenario outcomes) and marked with the hardest difficulty won. A difficulty picker narrows it all to one tracked difficulty. -->
 <script lang="ts">
+	import { playersInPlay } from '$lib/database/document';
 	import { Dropdown, HoverTooltip } from '@5argon/arkham-life-ui';
 	import PlayerCount from '$lib/components/campaign/PlayerCount.svelte';
 	import type { EndingKind } from '$lib/campaign/outcomes/clear-status';
@@ -44,9 +45,7 @@
 	const profile = getProfileContext();
 	/** Every scenario listed has a page, played or not. */
 	const href = (t: StandaloneTile): string | undefined =>
-		profile
-			? standaloneHref(profile.base, { scenario: t.scenario })
-			: undefined;
+		profile ? standaloneHref(profile.base, { scenario: t.scenario }) : undefined;
 
 	const outcomes = profileOutcomes();
 	const tiers = $derived(
@@ -86,9 +85,11 @@
 				plays += 1;
 				byDifficulty[h.difficulty] = (byDifficulty[h.difficulty] ?? 0) + 1;
 				if (h.resolution) kinds[verdictKind(h.verdict)] += 1;
-				const multiHanded = h.multiHanded === true;
-				const key = `${h.players}|${multiHanded}`;
-				const entry = players.get(key) ?? { players: h.players, multiHanded, count: 0 };
+				// A multi-handed solo with numbered hands counts as one player per hand.
+				const multiHanded = h.multiHanded === true && !h.hands;
+				const count = playersInPlay(h.players, h.hands);
+				const key = `${count}|${multiHanded}`;
+				const entry = players.get(key) ?? { players: count, multiHanded, count: 0 };
 				entry.count += 1;
 				players.set(key, entry);
 				if (h.date !== null) {

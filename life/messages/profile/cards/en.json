@@ -18,7 +18,6 @@
 	"cards_detail_unknown": "Unknown card. Only player cards other than investigators, weaknesses and signature cards have a page.",
 	"cards_detail_customize_name": "Card page",
 	"cards_single_investigators_share": "{percent}% of the investigators who can take it ({played} / {total})",
-	"cards_single_investigators_none": "No tracked investigator can take it.",
 	"cards_single_decks_count": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],

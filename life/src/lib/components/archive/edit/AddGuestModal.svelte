@@ -5,7 +5,7 @@ from their own arkham.life (so shared files recognise them). A new guest without
 A code someone here already has is refused.
 -->
 <script lang="ts">
-	import { HelpParagraph, Modal, UserDisplay } from '@5argon/arkham-life-ui';
+	import { Button, HelpParagraph, Modal, UserDisplay } from '@5argon/arkham-life-ui';
 	import type { Card } from '@5argon/arkham-kohaku';
 	import * as m from '$lib/paraglide/messages.js';
 	import { cardByCode } from '$lib/card-data';
@@ -74,13 +74,24 @@ A code someone here already has is refused.
 			nameLabel={m.archive_guest_name()}
 			namePlaceholder={m.archive_guest_name_placeholder()}
 			previewFallback={m.archive_guest()}
-			submitLabel={m.archive_add_guest()}
-			canSubmit={(check === null || check.ok) && card !== null}
-			onSubmit={({ name, card }) => {
-				if (!card || (check && !check.ok)) return;
-				onAdd({ playerCode: check?.playerCode ?? null, name, iconCardCode: card.code });
-				close();
-			}}
 		/>
 	</div>
+	{#snippet footer()}
+		<div class="flex justify-end">
+			<Button
+				highlighted
+				label={m.archive_add_guest()}
+				disabled={(check !== null && !check.ok) || card === null || name.trim() === ''}
+				onClick={() => {
+					if (!card || (check && !check.ok) || !name.trim()) return;
+					onAdd({
+						playerCode: check?.playerCode ?? null,
+						name: name.trim(),
+						iconCardCode: card.code
+					});
+					close();
+				}}
+			/>
+		</div>
+	{/snippet}
 </Modal>

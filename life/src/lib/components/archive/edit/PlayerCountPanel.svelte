@@ -50,7 +50,9 @@ Solo vs Multi-Handed, which the decks alone cannot tell apart.
 	/>
 	{#if setting === 'auto'}
 		<p class="text-primary-500 dark:text-primary-400 mt-1 text-xs">
-			{m.archive_player_count_auto_note({ count: playerCount ?? '—' })}
+			{playerCount === null
+				? m.archive_player_count_auto_none()
+				: m.archive_player_count_auto_note({ count: playerCount })}
 		</p>
 	{/if}
 </div>

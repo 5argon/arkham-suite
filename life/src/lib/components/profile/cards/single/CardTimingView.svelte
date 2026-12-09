@@ -70,6 +70,7 @@
 	<div class="flex flex-col items-center gap-1">
 		{#if decks.length && modal.available}
 			<DecksButton
+				class="text-black dark:text-white"
 				label="{label}: {decks.length}"
 				{modal}
 				content={() => ({

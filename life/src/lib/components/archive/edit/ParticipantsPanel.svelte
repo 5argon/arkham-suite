@@ -187,11 +187,22 @@ players you manage, guests, or a whole play group.
 				bind:name={editGuest.name}
 				bind:card={editGuest.card}
 				previewFallback={m.archive_guest()}
-				submitLabel={m.common_save()}
-				onSubmit={saveGuest}
 			/>
 		</div>
 	{/if}
+	{#snippet footer()}
+		{#if editGuest}
+			{@const guest = editGuest}
+			<div class="flex justify-end">
+				<Button
+					highlighted
+					label={m.common_save()}
+					disabled={guest.name.trim() === ''}
+					onClick={() => saveGuest({ name: guest.name.trim(), card: guest.card })}
+				/>
+			</div>
+		{/if}
+	{/snippet}
 </Modal>
 
 <HoverTip {tip} />

@@ -167,11 +167,7 @@ page re-keys this component when the record is replaced (campaign change, restor
 {:else if tab === 'decks'}
 	<PlayersAndDecksTab {record} isStandalone={!!standalone} />
 {:else if !campaignLog}
-	<p class="text-primary-400 dark:text-primary-500 mt-4 text-sm">
-		{record.campaignCode && tab === 'logs'
-			? m.archive_logs_no_data()
-			: m.archive_logs_no_campaign()}
-	</p>
+	<!-- The page offers no other tab without a campaign log. -->
 {:else if tab === 'logs'}
 	<!-- Wide, the log button floats beside the log in the space on the right, staying in view. -->
 	<div class="lg:flex lg:items-start lg:gap-8">

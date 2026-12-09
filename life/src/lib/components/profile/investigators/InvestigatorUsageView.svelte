@@ -2,13 +2,15 @@
 <script lang="ts">
 	import { Checkbox, RadioButtons } from '@5argon/arkham-life-ui';
 	import { ArkhamIcon, ProductIcon } from '@5argon/arkham-icon';
-	import { Product, type ArkhamInlineIcon } from '@5argon/arkham-kohaku';
+	import { Product, type ArkhamInlineIcon, type CardCode } from '@5argon/arkham-kohaku';
+	import type { CardBack } from '$lib/campaign/decks/deck-access';
 	import { sharePercent, type UsageShare } from '$lib/campaign/decks/card-views';
 	import {
 		investigatorUsage,
 		usageByClass,
 		usageByProduct,
 		type InvestigatorFilter,
+		type UsageCounts,
 		type UsageEntry
 	} from '$lib/campaign/decks/investigator-views';
 	import {
@@ -30,20 +32,28 @@
 		WidgetEmpty,
 		classTone
 	} from '$lib/components/profile/_primitives';
-	import type { InvestigatorCareer } from '$lib/profile/profile-types';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let {
 		trackedProducts,
 		filter,
+		takes = null,
 		careers,
+		shareText = m.investigators_usage_share,
 		onpick,
 		chooser = false
 	}: {
 		trackedProducts: Product[] | null;
 		/** Those of the page's class or stat, which are always by class; null for every investigator. */
 		filter: InvestigatorFilter | null;
-		careers: InvestigatorCareer[];
+		/** Keeps an investigator who can take a card on the back each square stands for: the regular
+		 *  back, or with parallels apart the parallel back on the parallel's square. One whose decks are
+		 *  counted stays anyway. The grouping stays a choice (a card's page). */
+		takes?: ((investigator: CardCode, back: CardBack) => boolean) | null;
+		/** Each investigator's decks to count; on a card's page, those that ran it. */
+		careers: readonly UsageCounts[];
+		/** How a share of the investigators reads. */
+		shareText?: (s: UsageShare & { percent: number }) => string;
 		/** An investigator's link was clicked. */
 		onpick?: () => void;
 		/** Only to choose an investigator's page: no decks counted, no share played, nothing dimmed, and
@@ -66,7 +76,9 @@
 
 	const ownsParallels = $derived(isCardTracked(Product.ParallelInvestigators, trackedProducts));
 	const entries = $derived(
-		investigatorUsage(trackedProducts, filter, careers, ownsParallels && parallelApart)
+		investigatorUsage(trackedProducts, filter, careers, ownsParallels && parallelApart).filter(
+			(e) => !takes || e.decks > 0 || takes(e.canon, e.code === e.canon ? 'regular' : 'parallel')
+		)
 	);
 	const chapters = $derived(groupBy === 'class' ? usageByClass(entries) : usageByProduct(entries));
 
@@ -86,7 +98,7 @@
 	/** As a UsedShare shows it. */
 	const share = (s: UsageShare) => ({
 		...s,
-		text: m.investigators_usage_share({ ...s, percent: sharePercent(s) })
+		text: shareText({ ...s, percent: sharePercent(s) })
 	});
 	const all = $derived.by((): UsageShare => {
 		const groups = chapters.flatMap((ch) => ch.groups);

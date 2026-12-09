@@ -93,7 +93,8 @@ function joinDecks(
 						campaignCode: c.campaignCode,
 						difficulty: c.difficulty,
 						playerCount: c.playerCount,
-						...(c.multiHanded ? { multiHanded: true as const } : {})
+						...(c.multiHanded ? { multiHanded: true as const } : {}),
+						...(c.hands ? { hands: c.hands } : {})
 					}
 				: null,
 			outcome: play?.outcome ?? null,

@@ -2,10 +2,8 @@
 <script lang="ts">
 	import { getCampaignLog } from '@5argon/arkham-campaign-data';
 	import { CardSquare, FaIcon, FaIconType } from '@5argon/arkham-life-ui';
-	import type { LogSheet, SlotValue } from '$lib/campaign/log-sheet/types';
-	import { loadCampaignLog } from '$lib/campaign/records/campaign-log-source';
-	import CampaignLogModal from '$lib/components/campaign/log-sheet/CampaignLogModal.svelte';
-	import { openLogSheets } from '$lib/components/campaign/log-sheet/open-sheets';
+	import type { SlotValue } from '$lib/campaign/log-sheet/types';
+	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import { cardByCode } from '$lib/card-data';
 	import * as m from '$lib/paraglide/messages.js';
 	import { endingText, syntheticEndingText } from '$lib/campaign/outcomes/clear-status';
@@ -35,20 +33,9 @@
 		logSheets?: Record<string, Record<string, SlotValue>>;
 	} = $props();
 
-	/** The play whose log sheet is open, and its pages once loaded. */
-	let viewing = $state<{ title: string; values: Map<string, SlotValue> } | null>(null);
-	let sheets = $state<LogSheet[] | null>(null);
-	async function openLog(e: CalendarEntry) {
-		const log = loadCampaignLog(e.campaignCode);
-		const values = logSheets[e.campaignId];
-		if (!log || !values) return;
-		sheets = null;
-		viewing = {
-			title: m.shared_log_sheet_title({ campaign: playTitle(e.title, e.campaignCode) }),
-			values: new Map(Object.entries(values))
-		};
-		sheets = await openLogSheets(log);
-	}
+	const profile = getProfileContext();
+	const openLog = (e: CalendarEntry) =>
+		void profile.logSheet.open(e.campaignId, e.campaignCode, e.title);
 
 	const dates = profileDates();
 	const tip = new HoverTipState();
@@ -177,10 +164,3 @@
 {/if}
 
 <HoverTip {tip} />
-<CampaignLogModal
-	isOpen={viewing !== null}
-	onClose={() => (viewing = null)}
-	title={viewing?.title ?? ''}
-	{sheets}
-	values={viewing?.values ?? new Map()}
-/>

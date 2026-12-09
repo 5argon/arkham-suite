@@ -141,6 +141,24 @@ describe('overviewSummary', () => {
 		]);
 	});
 
+	it('counts a 2-handed solo as a 2-player play, and one without numbered hands apart', () => {
+		const s = overviewSummary(
+			[
+				campaign('standard', 2, 1, 2),
+				{ ...campaign('standard', 1, 3, 4), multiHanded: true, hands: 2 },
+				{ ...campaign('standard', 1, 5, 6), multiHanded: true },
+				campaign('standard', 1, 7, 8)
+			],
+			winLoss,
+			[...tiers]
+		);
+		expect(s.byPlayers).toEqual([
+			{ players: 1, multiHanded: false, count: 1 },
+			{ players: 1, multiHanded: true, count: 1 },
+			{ players: 2, multiHanded: false, count: 2 }
+		]);
+	});
+
 	it('follows the difficulty in view, except the per-difficulty counts', () => {
 		const s = overviewSummary(campaigns, winLoss, [...tiers], 'hard');
 		expect(s).toMatchObject({ started: 1, first: 50, latest: 50 });

@@ -310,9 +310,6 @@
 				bind:name={identity.name}
 				bind:card={identity.card}
 				namePlaceholder={identity.playerCode ? undefined : m.players_name_placeholder()}
-				submitLabel={identity.playerCode ? m.common_save() : m.players_add_submit()}
-				canSubmit={identityCheck === null || identityCheck.ok}
-				onSubmit={saveIdentity}
 			>
 				<PlayerCodeField
 					label={identity.playerCode ? m.players_code() : m.players_code_optional()}
@@ -325,6 +322,19 @@
 			</PlayerIdentityForm>
 		</div>
 	{/if}
+	{#snippet footer()}
+		{#if identity}
+			{@const current = identity}
+			<div class="flex justify-end">
+				<Button
+					highlighted
+					label={current.playerCode ? m.common_save() : m.players_add_submit()}
+					disabled={(identityCheck !== null && !identityCheck.ok) || current.name.trim() === ''}
+					onClick={() => saveIdentity({ name: current.name.trim(), card: current.card })}
+				/>
+			</div>
+		{/if}
+	{/snippet}
 </Modal>
 
 <Modal
