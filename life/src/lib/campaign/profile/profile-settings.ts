@@ -416,6 +416,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('drawTriggerCards'),
 			full('treacheryHandlingCards'),
 			full('tankCards'),
+			full('mobilityCards'),
 			full('chargeSupportCards'),
 			full('secretSupportCards'),
 			full('ammoSupportCards'),

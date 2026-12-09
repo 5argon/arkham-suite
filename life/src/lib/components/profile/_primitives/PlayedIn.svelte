@@ -1,4 +1,4 @@
-<!-- @component Where a deck was played, on one line: in a play group's profile the player's avatar, then the investigator's strip when given one, the campaign's icon (hovering to the play's title, or the campaign's name when titles are stripped; pressing it opens the campaign's log sheet when the profile has one), its difficulty's symbol and its date. -->
+<!-- @component Where a deck was played, on one line: in a play group's profile the player's avatar, then the investigator's strip when given one, the campaign's icon (hovering to the play's title, or the campaign's name when titles are stripped; pressing it opens the campaign's log sheet when the profile has one) and with `named` the play's title beside it, its difficulty's symbol and its date. -->
 <script lang="ts">
 	import { CardStrip } from '@5argon/arkham-life-ui';
 	import { ProductIcon } from '@5argon/arkham-icon';
@@ -21,6 +21,7 @@
 		date,
 		member,
 		reserve = false,
+		named = false,
 		tip
 	}: {
 		investigator?: CardCode | null;
@@ -37,6 +38,9 @@
 		/** Without a campaign, keep the campaign's and difficulty's places empty, so the date lines up
 		 *  with the rows that have them. */
 		reserve?: boolean;
+		/** The play's name after its campaign's icon, cut short when long; none when names are
+		 *  stripped. */
+		named?: boolean;
 		/** The widget's shared tooltip; render it once with `<HoverTip {tip} />`. */
 		tip: HoverTipState;
 	} = $props();
@@ -55,6 +59,7 @@
 	const product = $derived(campaign ? campaignProduct(campaign.campaignCode) : null);
 	const profile = getProfileContext();
 	const sheet = $derived(!!campaign && !!profile?.logSheet.has(campaign.id));
+	const name = $derived(named ? (campaign?.title ?? null) : null);
 </script>
 
 <div class="flex w-max items-center gap-2">
@@ -64,7 +69,9 @@
 		<button
 			type="button"
 			aria-label={title}
-			class="text-primary-700 dark:text-primary-300 hover:text-secondary-600 dark:hover:text-secondary-300 flex w-8 shrink-0 cursor-pointer justify-center text-2xl leading-none"
+			class="text-primary-700 dark:text-primary-300 hover:text-secondary-600 dark:hover:text-secondary-300 flex min-w-8 cursor-pointer items-center justify-center gap-1.5 text-2xl leading-none {name
+				? 'min-w-0'
+				: 'shrink-0'}"
 			onmouseenter={(e) => tip.showText(title, e)}
 			onmouseleave={tip.hide}
 			onclick={() => {
@@ -74,16 +81,20 @@
 			}}
 		>
 			<ProductIcon {product} />
+			{#if name}<span class="max-w-28 truncate text-sm sm:max-w-48">{name}</span>{/if}
 		</button>
 	{:else if campaign && product}
 		<span
 			role="img"
 			aria-label={title}
-			class="text-primary-700 dark:text-primary-300 flex w-8 shrink-0 justify-center text-2xl leading-none"
+			class="text-primary-700 dark:text-primary-300 flex min-w-8 items-center justify-center gap-1.5 text-2xl leading-none {name
+				? 'min-w-0'
+				: 'shrink-0'}"
 			onmouseenter={(e) => tip.showText(title, e)}
 			onmouseleave={tip.hide}
 		>
 			<ProductIcon {product} />
+			{#if name}<span class="max-w-28 truncate text-sm sm:max-w-48">{name}</span>{/if}
 		</span>
 	{/if}
 	{#if campaign}

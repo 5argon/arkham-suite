@@ -299,6 +299,7 @@ function recordFor(
 		erasedCards: erasedFromExistenceFromLogs(localLogs),
 		possessedInvestigators: possessedInvestigatorsFromLogs(localLogs),
 		subjectInvestigators: subjectInvestigators(c, playerCodes),
+		investigators: playInvestigators(c),
 		coreOnly: isCoreOnlyCampaign(c.decks.filter((d) => deckInSubject(d.ownerCode, playerCodes))),
 		finishDate: c.finishDate ?? null,
 		playerCount: resolvePlayerCount(c.playerCount, c.participants.length),

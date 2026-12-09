@@ -12,6 +12,7 @@ import {
 	returnToCodeFor
 } from '../records/campaign-family';
 import { difficultyOf } from '../records/play';
+import { highscoreTieOrder } from '../utils/difficulty';
 
 export interface ScenarioXpStat {
 	scenario: string;
@@ -21,6 +22,8 @@ export interface ScenarioXpStat {
 	total: number;
 	/** Best reward recorded per difficulty tier, e.g. `{ standard: 12, hard: 8 }`. */
 	bestByDifficulty: Record<string, number>;
+	/** The campaign that recorded `best`; on a tie the harder difficulty, then the earlier play. */
+	bestCampaignId: string | null;
 }
 export interface CampaignScenarioXp {
 	family: string;
@@ -32,6 +35,9 @@ interface XpAgg {
 	best: number;
 	total: number;
 	byDifficulty: Record<string, number>;
+	bestCampaignId: string | null;
+	bestDate: number | null;
+	bestDifficulty: string;
 }
 
 /** A scenario id as a title, for a scenario campaign-data has no name for. */
@@ -90,7 +96,29 @@ export function buildScenarioXp(
 			const tier = difficultyOf(rec);
 			for (const [scenario, val] of Object.entries(rec.scenarioXp ?? {})) {
 				let s = xp.get(scenario);
-				if (!s) xp.set(scenario, (s = { best: 0, total: 0, byDifficulty: {} }));
+				if (!s)
+					xp.set(
+						scenario,
+						(s = {
+							best: 0,
+							total: 0,
+							byDifficulty: {},
+							bestCampaignId: null,
+							bestDate: null,
+							bestDifficulty: tier
+						})
+					);
+				const date = rec.finishDate ?? null;
+				const holds =
+					highscoreTieOrder(
+						{ difficulty: tier, date },
+						{ difficulty: s.bestDifficulty, date: s.bestDate }
+					) < 0;
+				if (val > 0 && (val > s.best || (val === s.best && holds))) {
+					s.bestCampaignId = rec.campaignId ?? null;
+					s.bestDate = date;
+					s.bestDifficulty = tier;
+				}
 				s.best = Math.max(s.best, val);
 				s.total += val;
 				s.byDifficulty[tier] = Math.max(s.byDifficulty[tier] ?? 0, val);
@@ -121,7 +149,8 @@ export function buildScenarioXp(
 					name: scenarioDisplayName(scenario, names, orderIndex),
 					best: x?.best ?? 0,
 					total: x?.total ?? 0,
-					bestByDifficulty: x?.byDifficulty ?? {}
+					bestByDifficulty: x?.byDifficulty ?? {},
+					bestCampaignId: x?.bestCampaignId ?? null
 				};
 			});
 		out.push({ family, name: log.db.name, scenarios });

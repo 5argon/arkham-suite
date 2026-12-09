@@ -1,4 +1,4 @@
-<!-- @component A scenario's endings, one line each: its face, its card when it has one, its name, the resolution it is and how many plays reached it. Unreached endings are dimmed. When the profile hides campaign outcomes, the faces become each ending's number and the lines go in book order; a standalone's endings (`scenarioVerdicts`) lose their faces when it hides scenario outcomes. -->
+<!-- @component A scenario's endings in one column, one line each: its face, its card when it has one, its name, the resolution it is and how many plays reached it. Unreached endings are dimmed. When the profile hides campaign outcomes, the faces become each ending's number and the lines go in book order; a standalone's endings (`scenarioVerdicts`) lose their faces when it hides scenario outcomes. -->
 <script lang="ts" module>
 	import type { EndingKind } from '$lib/campaign/outcomes/clear-status';
 	import type { Tally } from '$lib/campaign/utils/tally';
@@ -57,7 +57,7 @@
 <div>
 	{#if heading}<SectionLabel variant="heading" align="center">{heading}</SectionLabel>{/if}
 	<div class="@container">
-		<div class="mx-auto grid max-w-2xl grid-cols-1 gap-x-6 gap-y-2 @2xl:grid-cols-2">
+		<div class="mx-auto grid max-w-2xl grid-cols-1 gap-y-2">
 			{#each shown as e (e.label)}
 				<div class="flex items-center gap-2 {e.tally.total > 0 ? '' : UNREACHED}">
 					{#if showFaces}
@@ -71,7 +71,9 @@
 						/>
 					{/if}
 					{#if e.code}<CardThumb code={e.code} size="h-8 w-8" objectTop />{/if}
-					<span class="min-w-0 flex-1 truncate text-sm text-black dark:text-white">{e.label}</span>
+					<span class="min-w-0 flex-1 text-sm break-words text-black dark:text-white"
+						>{e.label}</span
+					>
 					<ResolutionChips
 						ids={e.resolutions}
 						visited={new Set(e.tally.total > 0 ? e.resolutions : [])}

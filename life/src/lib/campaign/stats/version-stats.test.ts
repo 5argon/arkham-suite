@@ -53,3 +53,28 @@ describe('version stats of a merged Return-to play', () => {
 		expect(v1.best).toBe(2);
 	});
 });
+
+describe('the campaign that holds a highscore', () => {
+	const play = (id: string, difficulty: string, xp: number, date: number) =>
+		rec('tcu', difficulty, ['campaign_notes.sided_with_the_lodge'], {
+			campaignId: id,
+			finishDate: date,
+			scenarioResolutions: { union_and_disillusion: 'R1' },
+			scenarioXp: { union_and_disillusion: xp }
+		});
+	const union = (records: CampaignRecord[]) =>
+		buildScenarioStats(records, true)
+			.find((c) => c.family === 'tcu')
+			?.scenarios.find((s) => s.scenario === 'union_and_disillusion');
+
+	it('is the one with the most, and on a tie the harder difficulty, then the earlier play', () => {
+		const s = union([
+			play('early-standard', 'standard', 5, 10),
+			play('late-hard', 'hard', 5, 30),
+			play('early-hard', 'hard', 5, 20),
+			play('low', 'expert', 3, 5)
+		])!;
+		expect([s.best, s.bestCampaignId]).toEqual([5, 'early-hard']);
+		expect(s.versions?.find((v) => v.value === 'I')?.bestCampaignId).toBe('early-hard');
+	});
+});

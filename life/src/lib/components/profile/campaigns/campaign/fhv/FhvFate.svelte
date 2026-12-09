@@ -1,7 +1,6 @@
 <!-- @component Fate of the Vale: the Act 3a version played, the ending reached and the villagers saved. -->
 <script lang="ts">
 	import { FHV_FATE_VERSIONS, FHV_VILLAGERS, type CampaignFhv } from '$lib/campaign/campaigns/fhv';
-	import { logText } from '$lib/campaign/records/campaign-log-source';
 
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { LitTileGrid, SectionLabel } from '$lib/components/profile/_primitives';
@@ -26,12 +25,7 @@
 	);
 
 	const versioned = $derived(hasVersionTable(ctx));
-	const endings = $derived(
-		labelledEndings(
-			fhv?.fateEndings,
-			Object.fromEntries((fhv?.fateEndings ?? []).map((e) => [e.id, () => logText('fhv', e.id)]))
-		)
-	);
+	const endings = $derived(labelledEndings(fhv?.fateEndings, ctx.family));
 	const saved = $derived(
 		fhvVillagerTiles(
 			FHV_VILLAGERS.map((v) => v.id),

@@ -132,6 +132,7 @@ function payload(): ProfilePayload {
 						best: 0,
 						total: 0,
 						bestByDifficulty: {},
+						bestCampaignId: null,
 						plays: { total: 3, byDifficulty: { standard: 2, hard: 1 } },
 						resolutions: ['no_resolution', 'R1'],
 						visited: ['R1'],

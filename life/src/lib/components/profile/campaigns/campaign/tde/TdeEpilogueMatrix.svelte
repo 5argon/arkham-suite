@@ -60,12 +60,15 @@
 		<div class="mx-auto grid w-fit grid-cols-[auto_repeat(4,minmax(0,1fr))] gap-1 text-center">
 			<div></div>
 			{#each TDE_MATRIX_COLS as col (col)}
-				<div class="px-1 leading-tight">
+				<!-- A narrow column breaks a long word rather than run into the next heading. -->
+				<div class="min-w-0 px-0.5 leading-tight [overflow-wrap:anywhere] hyphens-auto" lang="en">
 					<SectionLabel align="center">{COL_LABEL[col]()}</SectionLabel>
 				</div>
 			{/each}
 			{#each TDE_MATRIX_ROWS as row, ri (row)}
-				<div class="flex items-center justify-end pr-1 text-right leading-tight [&>p]:mb-0">
+				<div
+					class="flex max-w-28 items-center justify-end pr-1 text-right leading-tight @sm:max-w-none [&>p]:mb-0"
+				>
 					<SectionLabel>{ROW_LABEL[row]()}</SectionLabel>
 				</div>
 				{#each TDE_MATRIX_COLS as col, ci (col)}

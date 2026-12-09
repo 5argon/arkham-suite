@@ -16,6 +16,7 @@ plays stand in for Succeed / Failed and the resolution chips say nothing of succ
 		COUNT_ACCENT,
 		COUNT_MUTED,
 		CountWithBreakdown,
+		Highscore,
 		SectionLabel,
 		TimesCount,
 		WidgetTable,
@@ -114,12 +115,18 @@ plays stand in for Succeed / Failed and the resolution chips say nothing of succ
 				{#if xp}
 					<td class="{widgetTableCell} tabular-nums">
 						{#if r.vpBest != null}
-							<CountWithBreakdown
-								value={rewardUnit(victoryDisplay, r.vpBest)}
-								byDifficulty={r.vpByDifficulty ?? null}
-								format={(n) => rewardUnit(victoryDisplay, n)}
-								class="{COUNT_ACCENT} font-semibold"
-							/>
+							<Highscore
+								campaignId={r.vpCampaignId}
+								class={COUNT_ACCENT}
+								label="{r.label} — {rewardUnit(victoryDisplay, r.vpBest)}"
+							>
+								<CountWithBreakdown
+									value={rewardUnit(victoryDisplay, r.vpBest)}
+									byDifficulty={r.vpByDifficulty ?? null}
+									format={(n) => rewardUnit(victoryDisplay, n)}
+									class="{COUNT_ACCENT} font-semibold"
+								/>
+							</Highscore>
 						{:else}<span class="text-primary-400">—</span>{/if}
 					</td>
 				{/if}

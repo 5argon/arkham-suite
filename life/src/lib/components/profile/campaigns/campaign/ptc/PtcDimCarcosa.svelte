@@ -16,12 +16,7 @@
 	let { blob: ptc, ctx }: CampaignWidgetProps<CampaignPtc> = $props();
 	const d = $derived(ptc?.dimCarcosa);
 	const possessed = $derived(d?.possessedInvestigators ?? []);
-	const LABEL: Record<string, () => string> = {
-		prevented: m.campaign_ptc_dim_prevented,
-		merged: m.campaign_ptc_dim_merged,
-		hastur_has_you: m.campaign_ptc_dim_hastur_has_you
-	};
-	const endings = $derived(labelledEndings(d?.endings, LABEL, ctx.logOnly));
+	const endings = $derived(labelledEndings(d?.endings, ctx.family, {}, ctx.logOnly));
 
 	/** The arrival-doom axis's values; the rest are the Hastur versions. */
 	const DOOM: Record<string, () => string> = {

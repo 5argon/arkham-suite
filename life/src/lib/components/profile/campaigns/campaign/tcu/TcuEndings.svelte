@@ -13,13 +13,9 @@
 
 	let { blob: tcu, ctx }: CampaignWidgetProps<CampaignTcu> = $props();
 	const u = $derived(tcu?.union);
-	const LABEL: Record<string, () => string> = {
-		clean: m.campaign_tcu_end_clean,
-		black_book: m.campaign_tcu_end_black_book,
-		pipers: m.campaign_tcu_end_pipers,
-		devoured: m.campaign_tcu_end_devoured
-	};
-	const endings = $derived(labelledEndings(tcu?.endings, LABEL));
+	/** The one ending the log words with the investigator's name. */
+	const LABEL: Record<string, () => string> = { pipers: m.campaign_tcu_end_pipers };
+	const endings = $derived(labelledEndings(tcu?.endings, ctx.family, LABEL));
 	const ritual = $derived([
 		{ tally: u?.lodgeTrueWork, label: m.campaign_tcu_union_true_work() },
 		{ tally: u?.sanfordPossesses, label: m.campaign_tcu_union_sanford() },

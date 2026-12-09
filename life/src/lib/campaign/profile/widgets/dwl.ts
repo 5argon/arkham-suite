@@ -47,7 +47,8 @@ export default campaignWidgets(
 		split('dwlExtracurricular', 'dwlHouseAlwaysWins'),
 		split('dwlMiskatonic', 'dwlEssex'),
 		full('dwlSacrifices'),
-		split('dwlUndimensioned', 'dwlAscendingHill'),
+		full('dwlUndimensioned'),
+		full('dwlAscendingHill'),
 		full('dwlFinale'),
 		full('achievements')
 	]

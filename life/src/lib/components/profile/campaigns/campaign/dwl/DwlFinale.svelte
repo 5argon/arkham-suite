@@ -10,12 +10,7 @@
 
 	let { blob: dwl, ctx }: CampaignWidgetProps<CampaignDwl> = $props();
 
-	const LABEL: Record<string, () => string> = {
-		fled: m.campaign_dwl_finale_fled,
-		closed: m.campaign_dwl_finale_closed,
-		became_one: m.campaign_dwl_finale_became_one
-	};
-	const endings = $derived(labelledEndings(dwl?.finaleEndings, LABEL));
+	const endings = $derived(labelledEndings(dwl?.finaleEndings, ctx.family));
 	const e = $derived(dwl?.epilogue);
 	const reached = $derived(
 		endings.some((x) => x.tally.total > 0) || !!e?.peaceful.total || !!e?.ominous.total

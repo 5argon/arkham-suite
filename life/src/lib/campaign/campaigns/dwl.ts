@@ -1,7 +1,7 @@
 /** The Dunwich Legacy per-scenario tallies. */
 import type { CampaignRecord } from '../records/campaign-record';
 import { dwlWonLostForever } from '../outcomes/clear-status';
-import { readPlay, tallyNotes, tallyPlays, tallyValueRows, type Play } from '../records/play';
+import { readPlay, tallyNotes, tallyPlays, type Play } from '../records/play';
 import type { Tally } from '../utils/tally';
 import { bumpTally, emptyTally } from '../utils/tally';
 import {
@@ -10,6 +10,7 @@ import {
 	type CampaignBlobBase,
 	type FinaleEnding
 } from './define';
+import { rankPlays, type RankedPlays } from '../records/play-ref';
 
 const EXTRACURRICULAR = 'extracurricular_activity';
 const HOUSE_ALWAYS_WINS = 'the_house_always_wins';
@@ -63,8 +64,8 @@ export interface CampaignDwl extends CampaignBlobBase {
 	necronomicon: { took: Tally; destroyed: Tally; failed: Tally; stolen: Tally };
 	/** Extra: how the Miskatonic Museum was entered. */
 	miskatonicApproach: { brokeIn: Tally; spokeToAdam: Tally };
-	/** Broods escaped at Undimensioned and Unseen, ascending: count → plays. */
-	broods: { escaped: number; tally: Tally }[];
+	/** The 3 plays with the fewest broods escaped, per difficulty. */
+	fewestBroodsEscaped: RankedPlays;
 	townsfolk: { calmed: Tally; warned: Tally };
 	wda: { enteredGate: Tally; yogEscaped: Tally };
 	/** Lost in Time and Space's endings by the note each records, best first. */
@@ -146,10 +147,7 @@ export const buildDwl = defineCampaignBuilder<CampaignDwl>('dwl', (plays, log) =
 			stolen: NOTE.necStolen
 		}),
 		miskatonicApproach: { brokeIn: approach('broke_in'), spokeToAdam: approach('spoke_to_adam') },
-		broods: tallyValueRows(plays, broodsEscaped).map(({ value, tally }) => ({
-			escaped: value,
-			tally
-		})),
+		fewestBroodsEscaped: rankPlays(plays, broodsEscaped, { order: 'fewest' }),
 		townsfolk: tallyNotes(plays, { calmed: NOTE.calmed, warned: NOTE.warned }),
 		wda: tallyNotes(plays, { enteredGate: NOTE.enteredGate, yogEscaped: NOTE.yogEscaped }),
 		finaleEndings: tallyFinaleEndings(plays, log, [

@@ -25,6 +25,8 @@ export interface ScenarioStat {
 	best: number;
 	total: number;
 	bestByDifficulty: Record<string, number>;
+	/** The campaign that recorded `best`; its log sheet opens from the highscore. */
+	bestCampaignId: string | null;
 	/** Plays that recorded the scenario's reward, a resolution or a TSK tier, or whose log shows it. */
 	plays: Tally;
 	/** Every first-choice resolution id in book order. */
@@ -109,6 +111,7 @@ export function buildScenarioStats(
 				best: s.best,
 				total: s.total,
 				bestByDifficulty: s.bestByDifficulty,
+				bestCampaignId: s.bestCampaignId,
 				plays: p ?? emptyTally(),
 				resolutions: sc?.all ?? [],
 				visited: sc?.visited ?? [],
@@ -141,7 +144,8 @@ export function buildScenarioStats(
 					name: scenarioDisplayName(scenario, names, orderIndex),
 					best: 0,
 					total: 0,
-					bestByDifficulty: {}
+					bestByDifficulty: {},
+					bestCampaignId: null
 				})
 			);
 			name = cov?.name ?? log?.db.name ?? family;

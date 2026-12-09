@@ -13,13 +13,7 @@
 
 	const d = $derived(notz?.devourerBelow);
 	const cultists = $derived(d?.cultists);
-	const LABEL: Record<string, () => string> = {
-		repelled: m.campaign_notz_ending_repelled,
-		ritual: m.campaign_notz_ending_ritual,
-		sacrifice: m.campaign_notz_ending_sacrifice,
-		succumbed: m.campaign_notz_ending_succumbed
-	};
-	const endings = $derived(labelledEndings(d?.endings, LABEL));
+	const endings = $derived(labelledEndings(d?.endings, ctx.family));
 	const reached = $derived(endings.some((e) => e.tally.total > 0));
 </script>
 

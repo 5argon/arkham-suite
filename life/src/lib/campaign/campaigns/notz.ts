@@ -1,8 +1,14 @@
 /** The Night of the Zealot: The Gathering, the Midnight Masks manhunt, the finale, and Core-Set-only clears. */
-import { orderedDifficulties } from '../utils/difficulty';
 import type { Tally } from '../utils/tally';
-import { bumpTally, emptyTally, ensureTally } from '../utils/tally';
-import { bestPerTier, tallyNotes, tallyPlays, type Play } from '../records/play';
+import { bumpTally, emptyTally } from '../utils/tally';
+import { tallyNotes, tallyPlays, type Play } from '../records/play';
+import {
+	newestFirst,
+	playRef,
+	rankPlays,
+	type PlayRef,
+	type RankedPlays
+} from '../records/play-ref';
 import {
 	defineCampaignBuilder,
 	tallyFinaleEndings,
@@ -59,9 +65,9 @@ export interface CampaignNotz extends CampaignBlobBase {
 		perCultist: Record<string, NotzCultist>;
 		totalInterrogated: number;
 		totalEscaped: number;
-		/** The most cultists interrogated in one play, per difficulty in difficulty order;
-		 *  difficulties with no catch are left out. */
-		bestHaul: { difficulty: string; caught: number }[];
+		/** The 3 plays that interrogated the most cultists, per difficulty in difficulty order; a
+		 *  difficulty with no cultist interrogated is left out. */
+		topInterrogations: RankedPlays;
 	};
 	devourerBelow: {
 		/** Best first. */
@@ -76,8 +82,8 @@ export interface CampaignNotz extends CampaignBlobBase {
 		/** Wins whose subject decks held only Core / Revised Core / Core 2026 cards with a
 		 *  non-parallel investigator. */
 		coreOnlyClears: Tally;
-		/** The investigators of those clears, most clears first. */
-		investigators: { code: string; clears: Tally }[];
+		/** Those clears, newest first, with the subject's investigators. */
+		plays: PlayRef[];
 	};
 }
 
@@ -91,13 +97,12 @@ export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays, log
 		perCultist[code] = { caught: emptyTally(), escaped: emptyTally() };
 	const cultist = (code: string) =>
 		(perCultist[code] ??= { caught: emptyTally(), escaped: emptyTally() });
-	const bestByDifficulty = bestPerTier(plays, (p) => p.items('cultists_interrogated').size);
 	let totalInterrogated = 0;
 	let totalEscaped = 0;
 	const devourerCultists: number[] = [];
 
 	const coreOnlyClears = emptyTally();
-	const investigators: Record<string, Tally> = {};
+	const coreOnlyPlays: PlayRef[] = [];
 	let wins = 0;
 
 	for (const p of plays) {
@@ -115,8 +120,7 @@ export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays, log
 		wins += 1;
 		if (!p.rec.coreOnly) continue;
 		bumpTally(coreOnlyClears, p.difficulty);
-		for (const code of p.rec.subjectInvestigators ?? [])
-			bumpTally(ensureTally(investigators, code), p.difficulty);
+		coreOnlyPlays.push(playRef(p, 'subject'));
 	}
 
 	return {
@@ -145,9 +149,10 @@ export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays, log
 			perCultist,
 			totalInterrogated,
 			totalEscaped,
-			bestHaul: orderedDifficulties(bestByDifficulty)
-				.filter((difficulty) => bestByDifficulty[difficulty] > 0)
-				.map((difficulty) => ({ difficulty, caught: bestByDifficulty[difficulty] }))
+			topInterrogations: rankPlays(plays, (p) => p.items('cultists_interrogated').size || null, {
+				order: 'most',
+				cards: (p) => [...p.items('cultists_interrogated')]
+			})
 		},
 		devourerBelow: {
 			endings: tallyFinaleEndings(plays, log, DEVOURER_ENDINGS),
@@ -157,9 +162,7 @@ export const buildNotz = defineCampaignBuilder<CampaignNotz>('notz', (plays, log
 		},
 		purist: {
 			coreOnlyClears,
-			investigators: Object.entries(investigators)
-				.map(([code, clears]) => ({ code, clears }))
-				.sort((a, b) => b.clears.total - a.clears.total)
+			plays: coreOnlyPlays.sort(newestFirst)
 		}
 	};
 });

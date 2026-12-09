@@ -90,11 +90,36 @@ describe('buildNotz', () => {
 		expect(n.midnightMasks.perCultist['01141'].caught.total).toBe(0); // never seen
 		expect(n.midnightMasks.totalInterrogated).toBe(6); // 2 + 4
 		expect(n.midnightMasks.totalEscaped).toBe(1);
-		expect(n.midnightMasks.bestHaul).toEqual([
-			{ difficulty: 'standard', caught: 2 },
-			{ difficulty: 'hard', caught: 4 }
+		expect(
+			n.midnightMasks.topInterrogations.map((d) => [d.difficulty, d.plays.map((x) => x.cards)])
+		).toEqual([
+			['standard', [['01137', '01138']]],
+			['hard', [['01137', '01138', '01139', '01140']]]
 		]);
 		expect(n.midnightMasks.pastMidnight.total).toBe(1);
+	});
+
+	it('keeps the 3 plays with the most cultists interrogated per difficulty, the earlier first on a tie', () => {
+		const play = (id: string, caught: number, date: number) => ({
+			...rec({ interrogated: ['01137', '01138', '01139', '01140', '01141'].slice(0, caught) }),
+			campaignId: id,
+			finishDate: date,
+			investigators: ['01001', '01002']
+		});
+		const top = buildNotz([
+			play('a', 1, 10),
+			play('b', 3, 40),
+			play('c', 3, 20),
+			play('d', 2, 30),
+			play('e', 0, 50)
+		])!.midnightMasks.topInterrogations;
+		expect(top).toHaveLength(1);
+		expect(top[0].plays.map((x) => [x.campaignId, x.score])).toEqual([
+			['c', 3],
+			['b', 3],
+			['d', 2]
+		]);
+		expect(top[0].plays[0]).toMatchObject({ investigators: ['01001', '01002'], date: 20 });
 	});
 
 	it('tallies the finale endings', () => {
@@ -119,6 +144,8 @@ describe('buildNotz', () => {
 		// A: won + core-only ✓. B: won but not core-only ✗. C: core-only but lost ✗.
 		expect(n.purist.coreOnlyClears.total).toBe(1);
 		expect(n.purist.coreOnlyClears.byDifficulty).toEqual({ standard: 1 });
-		expect(n.purist.investigators.map((i) => [i.code, i.clears.total])).toEqual([['01001', 1]]);
+		expect(n.purist.plays.map((p) => [p.difficulty, p.investigators])).toEqual([
+			['standard', ['01001']]
+		]);
 	});
 });

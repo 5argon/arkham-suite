@@ -6,7 +6,8 @@ import type { CampaignLog } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
 import { narrowedVerdict } from '../records/log-resolutions';
 import { familyScenarioMeta } from '../records/campaign-family';
-import { readPlay } from '../records/play';
+import { difficultyOf, readPlay } from '../records/play';
+import { highscoreTieOrder } from '../utils/difficulty';
 import type { CampaignScenarios } from './scenario-stats';
 import { scenarioMetaOf, scenarioVerdicts, type ResolutionVerdict } from '../utils/scenario-meta';
 import { bumpTally, emptyTally, ensureTally, type Tally } from '../utils/tally';
@@ -38,6 +39,8 @@ export interface VersionStat {
 	/** Highest reward recorded; null when none was. */
 	best: number | null;
 	bestByDifficulty: Record<string, number>;
+	/** The campaign that recorded `best`; on a tie the harder difficulty, then the earlier play. */
+	bestCampaignId: string | null;
 }
 
 /** A `VersionBreakdown` row. */
@@ -59,6 +62,8 @@ export interface VersionRow {
 	verdicts?: Record<string, ResolutionVerdict> | null;
 	vpBest?: number | null;
 	vpByDifficulty?: Record<string, number>;
+	/** The campaign that recorded `vpBest`. */
+	vpCampaignId?: string | null;
 }
 
 export interface ScenarioVersions {
@@ -97,7 +102,8 @@ export function toVersionRow(
 		tallies: vs.tallies,
 		verdicts: opts.verdicts ?? null,
 		vpBest: vs.best,
-		vpByDifficulty: vs.bestByDifficulty
+		vpByDifficulty: vs.bestByDifficulty,
+		vpCampaignId: vs.bestCampaignId
 	};
 }
 
@@ -238,8 +244,15 @@ export function buildVersionStats(
 		failed: null,
 		tallies: {},
 		best: null,
-		bestByDifficulty: {}
+		bestByDifficulty: {},
+		bestCampaignId: null
 	});
+	const plays = new Map(
+		records.map((r) => [r.campaignId, { difficulty: difficultyOf(r), date: r.finishDate ?? null }])
+	);
+	/** The difficulty and date of the play that set a version's best. */
+	const bestPlay = (s: VersionStat) =>
+		plays.get(s.bestCampaignId ?? undefined) ?? { difficulty: '', date: null };
 	const byValue = new Map<string, VersionStat>(order.map((value) => [value, blank(value)]));
 	for (const rec of records) {
 		const v = axis.classify(rec);
@@ -257,6 +270,12 @@ export function buildVersionStats(
 		else if (verdict === 'loss') bumpTally((s.failed ??= emptyTally()), tier);
 		const xp = play.xp(scenarioId);
 		if (typeof xp === 'number') {
+			const date = rec.finishDate ?? null;
+			const holds =
+				s.best === null ||
+				xp > s.best ||
+				(xp === s.best && highscoreTieOrder({ difficulty: tier, date }, bestPlay(s)) < 0);
+			if (holds) s.bestCampaignId = rec.campaignId ?? null;
 			s.best = s.best === null ? xp : Math.max(s.best, xp);
 			s.bestByDifficulty[tier] = Math.max(s.bestByDifficulty[tier] ?? xp, xp);
 		}

@@ -124,6 +124,8 @@ Use them instead of writing the colour classes again.
 | A per-version table | `ScenarioVersionTable` (campaigns/campaign/) | Register the version axis in `stats/version-stats.ts` `VERSION_AXES`; pass `label(version)`. Log-only safety and VP/XP wording are derived. `VersionBreakdown` is the raw table under it. |
 | Big numbers with captions | `StatNumbers` | A stat's `of` adds a muted `/ max`. Rows of `Stat[]` or `{ heading, stats, nonLog?, keepEmpty? }`. A stat takes `value` or `tally` (hovers to its per-difficulty breakdown). All-zero groups hide themselves; `empty` shows when nothing is left; `logOnly` hides `nonLog` groups; `fadeZero` fades zeros that are only there to list every option. |
 | One number in a table cell with a difficulty hover | `CountWithBreakdown` | `tally` or `value` + `byTier`. |
+| A highscore (VP, a score) set by one play | `Highscore` | Wraps the value; with `campaignId` (the play that set it, stored in the blob, tie: harder difficulty then earlier, `highscoreTieOrder`) it opens that campaign's log sheet. |
+| A play on a line: campaign icon (opens its log sheet), name with `named`, difficulty, date | `PlayedIn` | Store plays as `PlayRef` (`records/play-ref.ts`, `playRef(play)`); look the title up from `payload.campaigns` so stripped names stay stripped. |
 | A table | `WidgetTable` | `columns` + a `row` snippet. Never a raw `<table>`. |
 | A first cell with a scenario icon and name | `ScenarioNameCell` (campaigns/campaign/) | |
 | Card rows with a trailing value | `CardLineList` | Trailing snippet: a count, a date, or a `CardStrip`. |
@@ -145,7 +147,7 @@ Use them instead of writing the colour classes again.
 | A footnote under the content | `WidgetNote` | |
 | "Nothing recorded yet" | `WidgetEmpty` (or the `empty` props above) | |
 | Resolution chips | `ResolutionChips` (campaigns/campaign/) | |
-| A scenario's endings: face, name, resolution chip, ×count | `EndingsGrid` (campaigns/campaign/) | `endings {kind, label, resolution, tally}[]`, `heading`. One line per ending, unreached ones dimmed; two columns when the widget is wide. |
+| A scenario's endings: face, name, resolution chip, ×count | `EndingsGrid` (campaigns/campaign/) | `endings {kind, label, resolution, tally}[]`, `heading`. One line per ending in one column, labels quoting the log and wrapping, unreached ones dimmed. |
 | A score against thresholds (tasks, memories, bands) | `ScoreTrack` | `max`, `scores` (value → Tally, from `tallyValues`), `marks` with cards, `cellLabel`. |
 | A campaign reward card in a passport | `RewardLine` | `code` + `tally`. The reward rules live in `campaign/rewards/reward-defs.ts` (`REWARDS`, `rewardFor`; `tallyReward` in `rewards.ts`); never re-derive one in a builder. |
 | ●/○ story-fork outcomes | `OutcomeList` | For a story read in order (a villager's trail). Counts of logged forks go in `StatNumbers` instead. |

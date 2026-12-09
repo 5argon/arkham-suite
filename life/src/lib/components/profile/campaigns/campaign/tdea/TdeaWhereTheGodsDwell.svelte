@@ -10,15 +10,8 @@
 
 	let { blob: tdea, ctx }: CampaignWidgetProps<CampaignTdea> = $props();
 
-	const LABEL: Record<string, () => string> = {
-		banished: m.campaign_tdea_gods_banished,
-		awoke: m.campaign_tdea_gods_awoke,
-		stayed: m.campaign_tdea_gods_stayed,
-		monastery: m.campaign_tdea_gods_monastery,
-		invasion: m.campaign_tdea_gods_invasion
-	};
 	const g = $derived(tdea?.whereTheGodsDwell);
-	const endings = $derived(labelledEndings(g?.endings, LABEL));
+	const endings = $derived(labelledEndings(g?.endings, ctx.family));
 	const rows = $derived([
 		{
 			heading: m.campaign_tdea_gods_details_heading(),

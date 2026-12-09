@@ -37,6 +37,7 @@ corner shows plays in place of Succeed and Failed.
 		CardThumb,
 		COUNT_ACCENT,
 		COUNT_MUTED,
+		Highscore,
 		HoverTip,
 		HoverTipState,
 		SectionLabel,
@@ -193,8 +194,8 @@ corner shows plays in place of Succeed and Failed.
 			>
 				<SectionLabel>{rewardHighscoreLabel(vd)}</SectionLabel>
 				<span class="{COUNT_ACCENT} text-lg leading-none font-bold tabular-nums"
-					>{rewardUnit(vd, vpBest)}{#if scenarioMax}<span
-							class="text-primary-400 ml-0.5 text-xs font-normal"
+					><Highscore campaignId={stat?.bestCampaignId} {label}>{rewardUnit(vd, vpBest)}</Highscore
+					>{#if scenarioMax}<span class="text-primary-400 ml-0.5 text-xs font-normal"
 							>/ {rewardUnit(vd, scenarioMax)}</span
 						>{/if}</span
 				>

@@ -48,6 +48,22 @@ export function scenarioName(campaignCode: string, scenarioId: string): string {
 	return getCampaignLog(campaignCode)?.en.scenarioNames?.[scenarioId] ?? scenarioId;
 }
 
+/** An ending's log entry as its label: the printed text without a leading "the investigators" and
+ *  without its final full stop. Null when the log has no text for it, or the text names someone
+ *  (`#name#`), so the caller keeps a label of its own. */
+export function endingLabel(campaignCode: string, key: string): string | null {
+	const raw = getCampaignLog(campaignCode)?.en.entries?.[noteKey(key)]?.text;
+	if (!raw || raw.includes('#')) return null;
+	return capitalizeFirst(
+		raw
+			.replace(/<\/?[a-z]+>/g, '')
+			.replace(/\[\[([^\]]+)\]\]/g, '$1')
+			.trim()
+			.replace(/^the investigators\s+/i, '')
+			.replace(/(?<!\.)\.$/, '')
+	);
+}
+
 /** A log entry's printed text by its `"section.id"` key (a bare id means `campaign_notes`), with
  *  HTML tags and `[[card]]` links removed and the first letter capitalized. `[token]` glyphs and
  *  `#name#` are kept. */

@@ -25,13 +25,7 @@
 
 	const doom = $derived(tdc?.scenarios.the_doom_of_arkham ?? {});
 	const plays = (key: string) => doom[`campaign_notes.${key}`];
-	const LABEL: Record<string, () => string> = {
-		banished: m.campaign_tdc_ending_banished,
-		driven_away: m.campaign_tdc_ending_driven_away,
-		ruins: m.campaign_tdc_ending_ruins,
-		annihilated: m.campaign_tdc_ending_annihilated
-	};
-	const endings = $derived(labelledEndings(tdc?.doomEndings, LABEL));
+	const endings = $derived(labelledEndings(tdc?.doomEndings, ctx.family));
 	const floodTiles = $derived<LitTile[]>(
 		TDC_FLOODED.map((id) => {
 			const plays = tdc?.flooded[id];

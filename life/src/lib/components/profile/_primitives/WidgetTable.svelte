@@ -6,6 +6,10 @@
 	}
 	/** Apply to each `<td>` rendered in the `row` snippet for consistent styling. */
 	export const widgetTableCell = 'py-2 pr-3 align-top';
+	/** A `<td>` left out once the rows stack (a phone), e.g. what the first cell repeats then. */
+	export const WIDE_ONLY = 'wt-wide-only';
+	/** Something inside a cell shown only once the rows stack, e.g. a figure moved to the first line. */
+	export const STACKED_ONLY = 'wt-stacked-only';
 </script>
 
 <script lang="ts" generics="T">
@@ -97,6 +101,15 @@
 	}
 	:global(.wt-stacked > table > tbody > tr > td:first-child) {
 		flex-basis: 100%;
+	}
+	:global(.wt-stacked > table > tbody > tr > td.wt-wide-only) {
+		display: none;
+	}
+	:global(.wt-stacked-only) {
+		display: none;
+	}
+	:global(.wt-stacked .wt-stacked-only) {
+		display: inline-flex;
 	}
 	:global(
 		.wt-stacked > table > tbody > tr > td:not(:first-child)[data-label]:not([data-label=''])::before

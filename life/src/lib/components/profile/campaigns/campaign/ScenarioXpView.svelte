@@ -11,6 +11,7 @@
 	import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
 	import {
 		COUNT_ACCENT,
+		Highscore,
 		HoverTip,
 		HoverTipState,
 		WidgetTable,
@@ -64,14 +65,19 @@
 							{#if max === 0 || s.plays.total === 0 || !s.best}
 								<span class="text-primary-400">—</span>
 							{:else}
-								<span
-									role="img"
-									aria-label="{s.name} — {tierBreakdown(vd, s.bestByDifficulty) ||
-										rewardUnit(vd, s.best)}"
-									class="{COUNT_ACCENT} cursor-default font-semibold"
-									onmouseenter={(e) => tip.show(s.name, tierBreakdown(vd, s.bestByDifficulty), e)}
-									onmouseleave={tip.hide}>{rewardUnit(vd, s.best)}</span
+								<Highscore
+									campaignId={s.bestCampaignId}
+									label="{s.name} — {rewardUnit(vd, s.best)}"
+									class="{COUNT_ACCENT} font-semibold"
 								>
+									<span
+										role="img"
+										aria-label="{s.name} — {tierBreakdown(vd, s.bestByDifficulty) ||
+											rewardUnit(vd, s.best)}"
+										onmouseenter={(e) => tip.show(s.name, tierBreakdown(vd, s.bestByDifficulty), e)}
+										onmouseleave={tip.hide}>{rewardUnit(vd, s.best)}</span
+									>
+								</Highscore>
 							{/if}
 						</td>
 						<td class="{widgetTableCell} tabular-nums">

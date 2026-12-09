@@ -2282,6 +2282,91 @@ rule: lvl >= 0 & ct == "c-protector-tank"
 60177 Detective Sherman
 60473 Retribution
 
+## mobilityCards (80)
+title: Mobility Card Usage
+why: Cards that move you or another investigator, give a Move, or connect locations (Shortcut, Pathfinder). Not moving an enemy.
+rule: lvl >= 0 & ct == "c-mobility"
+01550 Elusive
+01555 Cat Burglar
+01581 Survival Instinct
+02022 Shortcut
+02025 Think on Your Feet
+02108 Pathfinder
+02235 Survival Instinct
+03034 Astral Travel
+03232 Shortcut
+03310 Cheat Death
+04029 Mists of R'lyeh
+04271 Mists of R'lyeh
+05036 Track Shoes
+05232 Esoteric Atlas
+05282 Bait and Switch
+06021 Segment of Onyx
+06029 Open Gate
+06196 Safeguard
+06234 Heroic Rescue
+07109 Righteous Hunt
+07119 Shroud of Shadows
+07154 The Truth Beckons
+07228 Shroud of Shadows
+08029 Fang of Tyr'thrha
+08035 Hiking Boots
+08036 Join the Caravan
+08041 Archive of Conduits
+08042 Archive of Conduits
+08043 Archive of Conduits
+08045 Prophesiae Profana
+08047 Scout Ahead
+08053 The Red Clock
+08058 The Red Clock
+08084 On the Trail
+08085 On the Trail
+08098 Eon Chart
+08100 Eon Chart
+08108 Ethereal Slip
+08110 Ethereal Slip
+08127 Sled Dog
+08129 Call for Backup
+09022 Runic Axe
+09040 Alchemical Distillation
+09080 Summoned Servitor
+09083 Dowsing Rod
+09097 Dowsing Rod
+09107 Predator or Prey
+09119 Hyperphysical Shotcaster
+10027 Task Force
+10073 Stir the Pot
+10083 Stir the Pot
+11043 Misdirection
+11058 Doppelgänger
+11102 Bound for the Horizon
+11110 Dakota Garofalo
+12033 Local Map
+12037 Through the Cracks
+12041 Through the Cracks
+12046 Olivier Bishop
+12053 Out of Sight
+12057 Out of Sight
+51006 Think on Your Feet
+53004 Ancient Stone
+53007 Mists of R'lyeh
+60110 Safeguard
+60164 Physical Fitness
+60174 Physical Fitness
+60222 Esoteric Atlas
+60230 Forbidden Tome
+60317 Nimble
+60359 The Grapevine
+60364 Clean Sweep
+60374 The Grapevine
+60376 Clean Sweep
+60461 Shadowmeld
+60482 Shadowmeld
+60556 Hunting Dog
+60557 Loner
+60562 Decoy Trap
+60567 Stalk Prey
+
 ## chargeSupportCards (19)
 title: Charge Support Card Usage
 why: Cards that place, move or pool charges for other assets (Recharge, Twila Katherine Price).

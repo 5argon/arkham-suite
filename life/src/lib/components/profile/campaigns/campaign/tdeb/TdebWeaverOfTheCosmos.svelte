@@ -10,14 +10,8 @@
 
 	let { blob: tdeb, ctx }: CampaignWidgetProps<CampaignTdeb> = $props();
 
-	const LABEL: Record<string, () => string> = {
-		returned: m.campaign_tdeb_weaver_returned,
-		still: m.campaign_tdeb_weaver_still,
-		never: m.campaign_tdeb_weaver_never,
-		completed: m.campaign_tdeb_weaver_completed
-	};
 	const w = $derived(tdeb?.weaver);
-	const endings = $derived(labelledEndings(w?.endings, LABEL));
+	const endings = $derived(labelledEndings(w?.endings, ctx.family));
 	const rows = $derived([
 		{
 			heading: m.campaign_tdeb_weaver_details_heading(),

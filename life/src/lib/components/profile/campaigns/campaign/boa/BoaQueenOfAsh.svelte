@@ -13,13 +13,7 @@
 	let { blob: boa, ctx }: CampaignWidgetProps<CampaignBoa> = $props();
 
 	const q = $derived(boa?.queenOfAsh);
-	const LABEL: Record<string, () => string> = {
-		defeated: m.campaign_boa_ending_defeated,
-		stopped: m.campaign_boa_ending_stopped,
-		flooded: m.campaign_boa_ending_flooded,
-		reborn: m.campaign_boa_ending_reborn
-	};
-	const endings = $derived(labelledEndings(q?.endings, LABEL));
+	const endings = $derived(labelledEndings(q?.endings, ctx.family));
 	const reached = $derived(endings.some((e) => e.tally.total > 0));
 </script>
 

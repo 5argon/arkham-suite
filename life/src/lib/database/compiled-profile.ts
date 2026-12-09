@@ -10,7 +10,7 @@ import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types'
 import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
 
 /** Bumped on every breaking change to the file's shape; see compiled-profile-versions.md. */
-export const COMPILED_PROFILE_VERSION = 11;
+export const COMPILED_PROFILE_VERSION = 15;
 
 /** The oldest format whose blob shapes the current widgets read. */
 const MIN_COMPILED_PROFILE_VERSION = 4;

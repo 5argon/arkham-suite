@@ -25,7 +25,7 @@ export const ACCENT = {
 
 /** A play count pinned to the corner of a tile or cell; the caller positions it. */
 export const COUNT_BADGE =
-	'bg-primary-600 rounded-full px-1.5 py-0.5 text-[0.65rem] font-bold text-white tabular-nums';
+	'bg-primary-600 rounded-full px-1.5 py-0.5 text-[0.65rem] font-bold text-white tabular-nums inline-block min-w-[1.95em] text-center';
 
 /** The line between the rows of a list. */
 export const ROW_DIVIDER = 'divide-primary-100 dark:divide-primary-800/60 divide-y';

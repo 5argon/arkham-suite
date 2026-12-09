@@ -22,6 +22,8 @@ const WHY: Record<string, string> = {
 	supplyAssets: 'Assets that start with supplies: "Uses (X supplies)".',
 	tankCards:
 		'Cards that take hits for the team: another investigator\'s attack, damage or horror, or encounter card ("Let me handle this!"), or a teammate\'s damage moved onto your cards.',
+	mobilityCards:
+		'Cards that move you or another investigator, give a Move, or connect locations (Shortcut, Pathfinder). Not moving an enemy.',
 	chargeSupportCards:
 		'Cards that place, move or pool charges for other assets (Recharge, Twila Katherine Price).',
 	secretSupportCards:
@@ -749,6 +751,15 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'tankCards',
 		'tanking-archetype-card-usage',
 		m.widget_tanking_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'mobilityCards',
+		'mobility-archetype-card-usage',
+		m.widget_movement_cards,
 		'playerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',

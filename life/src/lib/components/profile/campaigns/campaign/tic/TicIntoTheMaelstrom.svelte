@@ -9,15 +9,7 @@
 
 	let { blob: tic, ctx }: CampaignWidgetProps<CampaignTic> = $props();
 
-	const LABEL: Record<string, () => string> = {
-		harper_complete: m.campaign_tic_itm_harper_complete,
-		riches_lost: m.campaign_tic_itm_riches_lost,
-		thwarted: m.campaign_tic_itm_thwarted,
-		harper_cost: m.campaign_tic_itm_harper_cost,
-		riches_destroyed: m.campaign_tic_itm_riches_destroyed,
-		flooded: m.campaign_tic_itm_flooded
-	};
-	const endings = $derived(labelledEndings(tic?.finale.endings, LABEL));
+	const endings = $derived(labelledEndings(tic?.finale.endings, ctx.family));
 	const reached = $derived(endings.some((e) => e.tally.total > 0));
 </script>
 

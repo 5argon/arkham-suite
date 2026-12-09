@@ -1,12 +1,13 @@
-<!-- @component The Midnight Masks: which of the six cultists were interrogated and which got away, the most interrogated in one play per difficulty, and the lifetime totals. -->
+<!-- @component The Midnight Masks: which of the six cultists were interrogated and which got away, the lifetime totals, and the plays that interrogated the most per difficulty. -->
 <script lang="ts">
 	import { NOTZ_CULTISTS, type CampaignNotz } from '$lib/campaign/campaigns/notz';
-	import { difficultyLabel, tallyDetail } from '$lib/campaign/utils/difficulty';
+	import { tallyDetail } from '$lib/campaign/utils/difficulty';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { LitTileGrid, SectionLabel, StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	import ScenarioInfo from '../ScenarioInfo.svelte';
+	import RankedPlaysTable from '../RankedPlaysTable.svelte';
 
 	let { blob: notz, ctx }: CampaignWidgetProps<CampaignNotz> = $props();
 
@@ -57,13 +58,6 @@
 		{/if}
 		<StatNumbers
 			rows={[
-				{
-					heading: m.campaign_notz_most_interrogated_heading(),
-					stats: (mm?.bestHaul ?? []).map((b) => ({
-						value: b.caught,
-						label: difficultyLabel(b.difficulty)
-					}))
-				},
 				[
 					{ value: mm?.totalInterrogated, label: m.campaign_notz_total_interrogated() },
 					{ tally: mm?.pastMidnight, label: m.campaign_notz_past_midnight() },
@@ -72,4 +66,11 @@
 			]}
 		/>
 	{/snippet}
+	<!-- Every tracked difficulty's 3 ranks, empty ones included, even before the first play. -->
+	<RankedPlaysTable
+		top={mm?.topInterrogations ?? []}
+		heading={m.campaign_notz_most_interrogated_heading()}
+		scoreLabel={m.campaign_notz_top_col_interrogated()}
+		cardsLabel={m.campaign_notz_top_col_cultists()}
+	/>
 </ScenarioInfo>
