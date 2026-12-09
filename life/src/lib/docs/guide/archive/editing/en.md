@@ -83,6 +83,18 @@ The players and decks you add **imply** a count, but don't fix it — so you con
 "Auto" is resolved to a concrete number when your profile is compiled, so a later change to the
 participants is reflected the next time it rebuilds.
 
+## Adding and removing decks
+
+The **Players & Decks** tab adds decks three ways.
+
+- **Import Decks** takes deck links or IDs, and deck JSON files. Each link brings in the deck's whole upgrade chain.
+- **Attach Detached Decks** moves decks from the Decks page into this campaign. Pick whose detached decks to look through, players and No Player alike, then search, sort and filter them. Tick the ones played here and press **Attach**. A deck keeps its player when they play in this campaign, and has no player otherwise.
+- **Create Investigator-only Deck** records an investigator without the cards.
+
+A standalone keeps only the latest version of each deck.
+
+A deck's remove button asks what to do with it. **Move to No Player** keeps it in the database as a detached deck of no player, so it no longer counts toward the profile of the player it had here. **Delete** takes it out of the database for good.
+
 ## Trauma, death, and insanity
 
 Each deck in a campaign can record what the campaign left its investigator with at the end: their

@@ -9,10 +9,11 @@
 	import { ensureDatabaseLoaded } from '$lib/database/bootstrap';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { playerCardsOnly } from '$lib/features';
-	import { deckCounts, type DeckKind } from '$lib/database/deck-list';
+	import { GUESTS, deckCounts, type DeckKind, type DeckOwner } from '$lib/database/deck-list';
 	import { allPlayers, type LocalPlayer } from '$lib/database/document';
 	import NoPlayersNotice from '$lib/components/NoPlayersNotice.svelte';
 	import StarredPlayerList from '$lib/components/StarredPlayerList.svelte';
+	import { decksHref } from '$lib/components/decks/decks-href';
 
 	const kindCount: Record<DeckKind, (p: { count: number }) => string> = {
 		archive: m.decks_page_count_archive,
@@ -24,12 +25,15 @@
 		? ['detached', 'investigator']
 		: ['archive', 'detached', 'investigator'];
 
-	// With one player there is no one else to pick.
+	// With one player, and no decks of no player or of guests, there is no one else to pick.
 	onMount(async () => {
 		await ensureDatabaseLoaded();
 		const doc = databaseStore.doc;
-		if (doc && doc.players.length === 1)
-			goto(`/decks/${doc.players[0].playerCode}`, { replaceState: true });
+		const elsewhere = doc
+			? deckCounts(doc).some((c) => (c.playerCode === null || c.playerCode === GUESTS) && c.decks)
+			: false;
+		if (doc && doc.players.length === 1 && !elsewhere)
+			goto(decksHref(doc.players[0].playerCode), { replaceState: true });
 	});
 </script>
 
@@ -41,7 +45,11 @@
 	<div class="mb-4">
 		<BackButton label={m.common_home()} onClick="/" />
 	</div>
-	<PageLead title={m.decks_page_title()} description={m.decks_page_description()} />
+	<PageLead
+		title={m.decks_page_title()}
+		description={m.decks_page_description()}
+		guide={{ href: '/guides/decks', label: m.common_read_guide() }}
+	/>
 
 	<DatabaseGate>
 		{#snippet children(doc)}
@@ -53,15 +61,15 @@
 					{m.decks_page_pick_player()}
 				</p>
 			{/if}
-			{#snippet pick(player: LocalPlayer)}
-				<a href="/decks/{player.playerCode}" class="no-underline">
+			{#snippet line(href: string, name: string, iconCardCode: string | null, code: DeckOwner)}
+				{@const count = counts.get(code)}
+				<a {href} class="no-underline">
 					<ListRow class="hover:bg-primary-200 dark:hover:bg-primary-700">
 						<UserDisplay
-							username={player.name}
-							card={cardByCode(player.iconCardCode) ?? null}
+							username={name}
+							card={iconCardCode ? (cardByCode(iconCardCode) ?? null) : null}
 							size="sm"
 						/>
-						{@const count = counts.get(player.playerCode)}
 						<div
 							class="text-primary-500 dark:text-primary-400 ml-auto flex min-w-0 flex-col items-end text-right tabular-nums"
 						>
@@ -77,9 +85,23 @@
 					</ListRow>
 				</a>
 			{/snippet}
+			{#snippet pick(player: LocalPlayer)}
+				{@render line(
+					decksHref(player.playerCode),
+					player.name,
+					player.iconCardCode,
+					player.playerCode
+				)}
+			{/snippet}
 			{#if doc.players.length}
 				<div class="flex flex-col gap-2">
 					<StarredPlayerList players={allPlayers(doc)} row={pick} />
+				</div>
+				<div class="mt-4 flex flex-col gap-2">
+					{@render line(decksHref(null), m.decks_no_player(), null, null)}
+					{#if counts.get(GUESTS)?.decks}
+						{@render line(decksHref(GUESTS), m.decks_guests(), null, GUESTS)}
+					{/if}
 				</div>
 			{/if}
 		{/snippet}

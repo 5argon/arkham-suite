@@ -23,6 +23,9 @@ A detached deck that records only an investigator, without its cards, can't be m
 a campaign gets a deck of the same investigator, it is listed unticked. Tick it if it was this
 campaign's.
 
+You can also start from the detached decks: **Attach Detached Decks** in the campaign's Players &
+Decks tab lists them to search and tick, and moves the ticked ones into the campaign.
+
 ## What the profile counts
 
 A compiled profile counts the decks in campaigns and the detached decks alike, for the cards and

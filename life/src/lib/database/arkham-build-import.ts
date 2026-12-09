@@ -12,7 +12,7 @@ import {
 	investigatorClass,
 	investigatorName
 } from '$lib/campaign/decks/card-identity';
-import { deckChainXp } from '$lib/campaign/decks/deck-career';
+import { deckChainXp, deckListXp } from '$lib/campaign/decks/deck-career';
 import { parseDeckVersions } from '$lib/campaign/decks/deck-versions';
 import { investigatorFromAhdbDeck } from '$lib/components/archive/edit/deck-records';
 
@@ -44,7 +44,10 @@ export interface ArkhamBuildChain {
 	investigatorCode: CardCode;
 	cls: string;
 	upgrades: number;
+	/** XP spent over its upgrades. */
 	xp: number;
+	/** The XP its latest version's cards are worth; 0 for level 0 cards only. */
+	cardXp: number;
 	/** The first version's creation, ms since epoch. */
 	createdAt: number | null;
 	/** The latest version's last edit, ms since epoch. */
@@ -173,6 +176,7 @@ function toChain(id: string, decks: RawDeck[]): ArkhamBuildChain {
 		cls: investigatorClass(front),
 		upgrades: versions.length - 1,
 		xp: deckChainXp(parseDeckVersions({ versions })),
+		cardXp: deckListXp(parseDeckVersions({ versions })),
 		createdAt: ms(decks[0].date_creation),
 		updatedAt: ms(latest.date_update),
 		problem: typeof latest.problem === 'string' && latest.problem ? latest.problem : null,
@@ -293,7 +297,7 @@ export type ImportDate = 'updated' | 'today';
 
 export interface ImportPlan {
 	add: {
-		ownerCode: string;
+		ownerCode: string | null;
 		investigator: DeckInvestigator;
 		versions: DeckVersion[];
 		date: number | null;
@@ -308,7 +312,7 @@ export interface ImportPlan {
 export function planArkhamBuildImport(
 	rows: readonly ReviewRow[],
 	removed: ReadonlySet<string>,
-	ownerCode: string,
+	ownerCode: string | null,
 	date: ImportDate,
 	now: number,
 	addAnyway: ReadonlySet<string> = new Set()
@@ -330,18 +334,21 @@ export function planArkhamBuildImport(
 	return plan;
 }
 
-/** One player's deck count before and after the import. */
+/** One player's deck count before and after the import; `playerCode` null is no player. */
 export interface PlayerChange {
-	playerCode: string;
+	playerCode: string | null;
 	before: number;
 	added: number;
 	updated: number;
 }
 
 /** Each player's decks (campaign, standalone and free) before the plan, and what it changes. */
-export function planChanges(doc: DatabaseDocument, plan: ImportPlan): Map<string, PlayerChange> {
-	const out = new Map<string, PlayerChange>();
-	const at = (playerCode: string) => {
+export function planChanges(
+	doc: DatabaseDocument,
+	plan: ImportPlan
+): Map<string | null, PlayerChange> {
+	const out = new Map<string | null, PlayerChange>();
+	const at = (playerCode: string | null) => {
 		let c = out.get(playerCode);
 		if (!c) {
 			c = { playerCode, before: 0, added: 0, updated: 0 };
@@ -349,23 +356,15 @@ export function planChanges(doc: DatabaseDocument, plan: ImportPlan): Map<string
 		}
 		return c;
 	};
-	for (const r of allRecords(doc))
-		for (const d of r.decks) if (d.ownerCode) at(d.ownerCode).before++;
+	for (const r of allRecords(doc)) for (const d of r.decks) at(d.ownerCode).before++;
 	for (const d of doc.freeDecks) at(d.ownerCode).before++;
 	for (const a of plan.add) at(a.ownerCode).added++;
 	const freeOwner = new Map(doc.freeDecks.map((d) => [d.id, d.ownerCode]));
 	for (const u of plan.update) {
 		const owner = freeOwner.get(u.id);
-		if (owner) at(owner).updated++;
+		if (owner !== undefined) at(owner).updated++;
 	}
 	return out;
-}
-
-/** What an applied import changed, to take it back. */
-export interface FreeDeckImportResult {
-	addedIds: string[];
-	/** Updated free decks with the versions they had before. */
-	replaced: { id: string; versions: DeckVersion[] }[];
 }
 
 // ─── The import's steps ──────────────────────────────────────────────────────
@@ -377,13 +376,8 @@ export interface ImportSteps {
 	inArchive: ReviewRow[];
 	nothingNew: ReviewRow[];
 	importable: ReviewRow[];
-	neverUpgraded: ReviewRow[];
-}
-
-/** A deck in the Campaign Archive can come in anyway as someone's detached deck, unless it already is
- *  theirs there: then it would count twice for them. */
-export function canAddAnyway(standing: ChainStanding, ownerCode: string): boolean {
-	return standing.kind === 'recorded' && !standing.places.some((p) => p.ownerCode === ownerCode);
+	/** Those unlikely to have gone through a campaign: never upgraded, or holding no cards with XP. */
+	unlikelyPlayed: ReviewRow[];
 }
 
 /** Whose the decks already in the archive are there: each person once per deck, most decks first.
@@ -424,7 +418,7 @@ export function importSteps(rows: readonly ReviewRow[]): ImportSteps {
 		inArchive: rows.filter((r) => r.standing.kind === 'recorded'),
 		nothingNew: rows.filter((r) => r.standing.kind === 'free' && !canImport(r.standing)),
 		importable,
-		neverUpgraded: importable.filter((r) => r.chain.upgrades === 0)
+		unlikelyPlayed: importable.filter((r) => r.chain.upgrades === 0 || r.chain.cardXp === 0)
 	};
 }
 

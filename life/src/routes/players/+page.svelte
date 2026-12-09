@@ -107,6 +107,16 @@
 
 	let showAllPlayers = $state(false);
 	let removeTarget = $state<LocalPlayer | null>(null);
+	/** The detached decks of the player being removed, which go with them or to No Player. */
+	const removeDecks = $derived(
+		removeTarget && databaseStore.doc
+			? freeDecksOf(databaseStore.doc, removeTarget.playerCode).length
+			: 0
+	);
+	function removeChosen(keepDetachedDecks: boolean) {
+		if (removeTarget) databaseStore.removePlayer(removeTarget.playerCode, keepDetachedDecks);
+		removeTarget = null;
+	}
 	let groupDraft = $state<PlayGroupDraft | null>(null);
 	let subProfilesDraft = $state<SubProfilesDraft | null>(null);
 	let removeGroupTarget = $state<{ playerCode: string; name: string } | null>(null);
@@ -337,28 +347,49 @@
 	{/if}
 </Modal>
 
-<ConfirmModal
+<Modal
 	isOpen={removeTarget !== null}
+	onClose={() => (removeTarget = null)}
 	title={m.players_remove_title()}
-	confirmLabel={m.players_remove()}
-	danger
-	onConfirm={() => {
-		if (removeTarget) databaseStore.removePlayer(removeTarget.playerCode);
-		removeTarget = null;
-	}}
-	onCancel={() => (removeTarget = null)}
+	maxWidth="sm"
 >
-	{m.players_remove_confirm({ name: removeTarget?.name ?? '' })}
-	{#if !playerCardsOnly}
-		<p class="mt-2">{m.players_remove_to_guests()}</p>
-	{/if}
-	{#if removeTarget && databaseStore.doc}
-		{@const freeDecks = freeDecksOf(databaseStore.doc, removeTarget.playerCode).length}
-		{#if freeDecks}
-			<p class="mt-2">{m.players_remove_detached_decks({ count: freeDecks })}</p>
+	<div class="flex flex-col gap-2 text-sm text-black dark:text-white">
+		<p>{m.players_remove_confirm({ name: removeTarget?.name ?? '' })}</p>
+		{#if !playerCardsOnly}
+			<p>{m.players_remove_to_guests()}</p>
 		{/if}
-	{/if}
-</ConfirmModal>
+		{#if removeDecks}
+			<p>
+				{m.players_remove_detached_decks({ count: removeDecks, name: removeTarget?.name ?? '' })}
+			</p>
+		{/if}
+	</div>
+	{#snippet footer()}
+		<div class="flex flex-wrap justify-end gap-2">
+			<Button label={m.common_cancel()} onClick={() => (removeTarget = null)} />
+			{#if removeDecks}
+				<Button
+					label={m.players_remove_delete_decks()}
+					icon={FaIconType.Delete}
+					danger
+					onClick={() => removeChosen(false)}
+				/>
+				<Button
+					label={m.players_remove_keep_decks()}
+					highlighted
+					onClick={() => removeChosen(true)}
+				/>
+			{:else}
+				<Button
+					label={m.players_remove()}
+					icon={FaIconType.Delete}
+					danger
+					onClick={() => removeChosen(false)}
+				/>
+			{/if}
+		</div>
+	{/snippet}
+</Modal>
 
 <SubProfilesModal
 	bind:draft={subProfilesDraft}

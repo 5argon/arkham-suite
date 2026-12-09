@@ -1,7 +1,8 @@
 <!--
 @component
-The last look before an arkham.build import: the player's decks now and after, and the decks in the
-import worth a second look, with a way to show them in the list.
+The last look before an arkham.build import: the player's decks now and after (per player when the
+import also updates someone else's detached decks), and the decks in the import worth a second look,
+with a way to show them in the list.
 -->
 <script lang="ts">
 	import { Button, FaIconType, Modal, RadioButtons } from '@5argon/arkham-life-ui';
@@ -24,7 +25,7 @@ import worth a second look, with a way to show them in the list.
 		onShowSingle: () => void;
 		/** Close and show the decks in the import that are not legal. */
 		onShowProblems: () => void;
-		playerName: (playerCode: string) => string;
+		playerName: (playerCode: string | null) => string;
 		onConfirm: () => void;
 		onCancel: () => void;
 	}
@@ -43,18 +44,25 @@ import worth a second look, with a way to show them in the list.
 		onCancel
 	}: Props = $props();
 
+	/** Starred players, then the rest of the roster, then guests, then no player. */
+	const tier = (playerCode: string | null) =>
+		playerCode === null ? 4 : rosterTier(doc, playerCode);
 	const changes = $derived(
 		[...planChanges(doc, plan).values()]
 			.filter((c) => c.added > 0 || c.updated > 0)
-			.sort((a, b) => rosterTier(doc, a.playerCode) - rosterTier(doc, b.playerCode))
+			.sort((a, b) => tier(a.playerCode) - tier(b.playerCode))
 	);
-	const columns = [
-		{ label: m.decks_arkham_build_col_player() },
+	/** One player: titled by their name, without a column of players. */
+	const one = $derived(changes.length === 1 ? changes[0] : null);
+	const counts = [
 		{ label: m.decks_arkham_build_confirm_col_now(), align: 'right' as const },
 		{ label: m.decks_arkham_build_confirm_col_added(), align: 'right' as const },
 		{ label: m.decks_arkham_build_confirm_col_updated(), align: 'right' as const },
 		{ label: m.decks_arkham_build_confirm_col_after(), align: 'right' as const }
 	];
+	const columns = $derived(
+		one ? counts : [{ label: m.decks_arkham_build_col_player() }, ...counts]
+	);
 	const count = $derived(plan.add.length + plan.update.length);
 </script>
 
@@ -62,11 +70,13 @@ import worth a second look, with a way to show them in the list.
 	<div class="flex flex-col gap-4 py-2 text-sm text-black dark:text-white">
 		<section>
 			<h3 class="text-primary-800 dark:text-primary-200 mb-1 font-semibold">
-				{m.decks_arkham_build_confirm_players()}
+				{one
+					? m.decks_arkham_build_confirm_player({ player: playerName(one.playerCode) })
+					: m.decks_arkham_build_confirm_players()}
 			</h3>
-			<WidgetTable {columns} rows={changes} key={(c) => c.playerCode}>
+			<WidgetTable {columns} rows={changes} key={(c) => c.playerCode ?? ''}>
 				{#snippet row(c)}
-					<td class={widgetTableCell}>{playerName(c.playerCode)}</td>
+					{#if !one}<td class={widgetTableCell}>{playerName(c.playerCode)}</td>{/if}
 					<td class="{widgetTableCell} text-right tabular-nums">{c.before}</td>
 					<td class="{widgetTableCell} text-right tabular-nums">{c.added ? `+${c.added}` : '–'}</td>
 					<td class="{widgetTableCell} text-right tabular-nums">{c.updated || '–'}</td>

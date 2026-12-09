@@ -7,14 +7,25 @@
 	import PlayerDecks from '$lib/components/decks/PlayerDecks.svelte';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { findPlayer } from '$lib/database/document';
+	import { GUESTS_SLUG, NO_PLAYER_SLUG } from '$lib/components/decks/decks-href';
 
 	const playerCode = $derived(page.params.playerCode ?? '');
+	/** The decks no player has. */
+	const noPlayer = $derived(playerCode === NO_PLAYER_SLUG);
+	/** The guests' decks. */
+	const guests = $derived(playerCode === GUESTS_SLUG);
 	const player = $derived(
 		databaseStore.doc ? findPlayer(databaseStore.doc, playerCode) : undefined
 	);
 	/** "Pawley's Decks", apart from the Decks page that picks the player. */
 	const title = $derived(
-		player ? m.decks_player_title({ name: player.name }) : m.decks_page_title()
+		noPlayer
+			? m.decks_no_player_title()
+			: guests
+				? m.decks_guests_title()
+				: player
+					? m.decks_player_title({ name: player.name })
+					: m.decks_page_title()
 	);
 	/** With one player, the player picker is skipped on the way in and out. */
 	const back = $derived(
@@ -34,15 +45,24 @@
 	</div>
 	<PageLead
 		{title}
-		description={player
-			? m.decks_player_description({ name: player.name })
-			: m.decks_page_description()}
+		description={noPlayer
+			? m.decks_no_player_description()
+			: guests
+				? m.decks_guests_description()
+				: player
+					? m.decks_player_description({ name: player.name })
+					: m.decks_page_description()}
+		guide={{ href: '/guides/decks', label: m.common_read_guide() }}
 	/>
 
 	<DatabaseGate>
 		{#snippet children(doc)}
 			{@const player = findPlayer(doc, playerCode)}
-			{#if player}
+			{#if noPlayer}
+				<PlayerDecks {doc} player={null} />
+			{:else if guests}
+				<PlayerDecks {doc} player={null} guests />
+			{:else if player}
 				<div class="mb-4 flex justify-center">
 					<UserDisplay username={player.name} card={cardByCode(player.iconCardCode) ?? null} />
 				</div>

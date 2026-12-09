@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import {
 	ArkhamBuildFileError,
 	archiveOwners,
-	canAddAnyway,
 	canImport,
 	importSteps,
 	planArkhamBuildImport,
@@ -34,6 +33,7 @@ interface Raw {
 	tags?: string;
 	problem?: string;
 	updated?: string;
+	slots?: Record<string, number>;
 }
 
 function raw(d: Raw) {
@@ -41,7 +41,7 @@ function raw(d: Raw) {
 		id: d.id,
 		investigator_code: d.inv ?? '01001',
 		name: `Deck ${d.id}`,
-		slots: { '01006': 1 },
+		slots: d.slots ?? { '01006': 1 },
 		meta: '{}',
 		tags: d.tags ?? 'guardian',
 		problem: d.problem ?? null,
@@ -159,7 +159,8 @@ describe('standing against the Database', () => {
 				{ id: 22, inv: '01002', prev: 21 },
 				{ id: 31 },
 				{ id: 41, next: 42 },
-				{ id: 42, prev: 41 }
+				// Its upgrade bought Police Badge (2 XP).
+				{ id: 42, prev: 41, slots: { '01006': 1, '01527': 1 } }
 			)
 		);
 		const rows = Object.fromEntries(
@@ -181,28 +182,29 @@ describe('standing against the Database', () => {
 		expect(rows['31']).toMatchObject({ standing: { kind: 'new' } });
 		expect(rows['42']).toMatchObject({ standing: { kind: 'new' } });
 
-		// Whose they are in the archive, and who may still add one anyway.
+		// Whose they are in the archive. Any of them can come in anyway, for anyone, also the player
+		// whose it already is there (it then counts twice for them, which they asked for).
 		expect(archiveOwners(Object.values(rows))).toMatchObject([{ playerCode: aCode, decks: 1 }]);
-		expect(canAddAnyway(rows['13'].standing, aCode)).toBe(false);
-		expect(canAddAnyway(rows['13'].standing, 'someone-else')).toBe(true);
-		expect(canAddAnyway(rows['31'].standing, 'someone-else')).toBe(false);
-		const anyway = planArkhamBuildImport(
-			Object.values(rows),
-			new Set(['22', '31', '42']),
-			'someone-else',
-			'updated',
-			0,
-			new Set(['13'])
-		);
-		expect(anyway.add.map((a) => a.ownerCode)).toEqual(['someone-else']);
-		expect(anyway.update).toEqual([]);
+		for (const owner of ['someone-else', aCode]) {
+			const anyway = planArkhamBuildImport(
+				Object.values(rows),
+				new Set(['22', '31', '42']),
+				owner,
+				'updated',
+				0,
+				new Set(['13'])
+			);
+			expect(anyway.add.map((a) => a.ownerCode)).toEqual([owner]);
+			expect(anyway.update).toEqual([]);
+		}
 
-		// The steps: in the archive, then the ones that can come in, then those never upgraded.
+		// The steps: in the archive, then the ones that can come in, then those unlikely played: never
+		// upgraded (31), or holding no cards with XP (22, upgraded but level 0 only). 42 bought Police Badge.
 		const steps = importSteps(Object.values(rows));
 		const ids = (r: { chain: { id: string } }[]) => r.map((x) => x.chain.id).sort();
 		expect(ids(steps.inArchive)).toEqual(['13']);
 		expect(ids(steps.importable)).toEqual(['22', '31', '42']);
-		expect(ids(steps.neverUpgraded)).toEqual(['31']);
+		expect(ids(steps.unlikelyPlayed)).toEqual(['22', '31']);
 		expect(steps.nothingNew).toEqual([]);
 	});
 

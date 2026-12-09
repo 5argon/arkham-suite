@@ -1,13 +1,14 @@
 <!--
 @component
 The Decks page as a table, one line per deck. The first column stays while the rest scroll sideways:
-the tick while selecting, the investigator's card strip and the deck's name. Then the investigator,
+the tick while selecting, the investigator's card strip and the deck's name. Then whose it is when
+the list mixes people, the investigator,
 where it was played (a campaign's or standalone's name opens it), its difficulty and date, its
 upgrades and XP, and the buttons to view it and to edit a detached deck. While selecting, a click
 anywhere on a line but its links and buttons flips its tick.
 -->
 <script lang="ts">
-	import { Button, CardStrip, Checkbox, FaIconType } from '@5argon/arkham-life-ui';
+	import { Button, CardStrip, Checkbox, FaIconType, UserDisplay } from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
 	import { deckFrontCode, investigatorName } from '$lib/campaign/decks/card-identity';
 	import type { Difficulty } from '$lib/campaign/profile/profile-settings';
@@ -32,13 +33,23 @@ anywhere on a line but its links and buttons flips its tick.
 	interface Props {
 		decks: ListDeck[];
 		onView: (deck: ListDeck) => void;
-		/** A detached deck's owner and date. */
-		onEdit: (deck: ListDeck) => void;
+		/** A detached deck's owner and date; no Edit button without it. */
+		onEdit?: (deck: ListDeck) => void;
 		selectable: boolean;
 		selected: Set<string>;
 		onToggle: (id: string, on: boolean) => void;
+		/** A column of whose each deck is, for a list that mixes people. */
+		showOwner?: boolean;
 	}
-	let { decks, onView, onEdit, selectable, selected, onToggle }: Props = $props();
+	let {
+		decks,
+		onView,
+		onEdit,
+		selectable,
+		selected,
+		onToggle,
+		showOwner = false
+	}: Props = $props();
 
 	function clickRow(e: MouseEvent, d: ListDeck) {
 		if (selectable && clickFlipsTick(e)) onToggle(d.id, !selected.has(d.id));
@@ -52,6 +63,7 @@ anywhere on a line but its links and buttons flips its tick.
 <ListTable>
 	{#snippet head()}
 		<th class="{th} {stay}">{m.decks_table_deck()}</th>
+		{#if showOwner}<th class={th}>{m.decks_table_player()}</th>{/if}
 		<th class={th}>{m.decks_table_investigator()}</th>
 		<th class={th}>{m.decks_table_played_in()}</th>
 		<th class={th}>{m.decks_table_date()}</th>
@@ -103,6 +115,19 @@ anywhere on a line but its links and buttons flips its tick.
 					{/if}
 				</div>
 			</td>
+			{#if showOwner}
+				<td class={cell}>
+					{#if d.owner}
+						<UserDisplay
+							username={d.owner.name}
+							card={cardByCode(d.owner.iconCardCode) ?? null}
+							size="sm"
+						/>
+					{:else}
+						<span class="text-primary-600 dark:text-primary-300">{m.decks_no_player()}</span>
+					{/if}
+				</td>
+			{/if}
 			<td class={cell}>{investigatorName(d.investigatorCode)}</td>
 			<td class={cell}>
 				<span class="flex items-center gap-1.5">
@@ -158,7 +183,7 @@ anywhere on a line but its links and buttons flips its tick.
 							onClick={() => onView(d)}
 						/>
 					{/if}
-					{#if !d.record}
+					{#if !d.record && onEdit}
 						<Button
 							label={m.decks_page_edit()}
 							icon={FaIconType.Edit}

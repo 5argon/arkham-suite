@@ -14,7 +14,9 @@ import { parseDeckVersions } from '$lib/campaign/decks/deck-versions';
 
 import {
 	allPlayers,
+	findPlayer,
 	isStandaloneRecord,
+	resolveParticipant,
 	type DatabaseDocument,
 	type DeckInvestigator,
 	type DeckVersion,
@@ -27,6 +29,11 @@ import { filterIn, paginate } from './repository';
 /** Where a deck was recorded. */
 export type { DeckSource };
 export const DECK_SOURCES: readonly DeckSource[] = ['campaign', 'standalone', 'detached'];
+
+/** The decks of guests: campaign and standalone decks whose player is not on the roster. */
+export const GUESTS: unique symbol = Symbol('guests');
+/** Whose decks a Decks page lists: a roster member's code, null for no player, or guests. */
+export type DeckOwner = string | null | typeof GUESTS;
 
 export interface ListDeck {
 	id: string;
@@ -50,6 +57,8 @@ export interface ListDeck {
 	upgrades: number;
 	xp: number;
 	versions: DeckVersion[];
+	/** Whose it is, when the list mixes people: a guest as the campaign remembers them. */
+	owner?: { name: string; iconCardCode: string };
 }
 
 /** What a chain's versions say, read once per versions list. */
@@ -109,9 +118,11 @@ function listDeck(
 	};
 }
 
-/** Every deck a roster member owns: campaign and standalone decks (drafts too), then detached decks. */
-export function decksOf(doc: DatabaseDocument, ownerCode: string): ListDeck[] {
+/** Every deck a roster member owns, with null every deck no player has, or the guests' decks:
+ *  campaign and standalone decks (drafts too), then detached decks. */
+export function decksOf(doc: DatabaseDocument, ownerCode: DeckOwner): ListDeck[] {
 	const out: ListDeck[] = [];
+	const roster = ownerCode === GUESTS ? new Set(allPlayers(doc).map((p) => p.playerCode)) : null;
 	for (const r of [...doc.campaigns, ...doc.standalones]) {
 		const source: DeckSource = isStandaloneRecord(r) ? 'standalone' : 'campaign';
 		const record = {
@@ -122,8 +133,16 @@ export function decksOf(doc: DatabaseDocument, ownerCode: string): ListDeck[] {
 			draft: r.draft
 		};
 		for (const d of r.decks) {
-			if (d.ownerCode === ownerCode)
-				out.push(listDeck(d, source, record, r.finishDate ?? r.startDate ?? null));
+			const date = r.finishDate ?? r.startDate ?? null;
+			if (roster) {
+				if (d.ownerCode === null || roster.has(d.ownerCode)) continue;
+				const p = r.participants.find((x) => x.playerCode === d.ownerCode);
+				const { name, iconCardCode } = resolveParticipant(
+					doc,
+					p ?? { playerCode: d.ownerCode, name: d.ownerCode, iconCardCode: '' }
+				);
+				out.push({ ...listDeck(d, source, record, date), owner: { name, iconCardCode } });
+			} else if (d.ownerCode === ownerCode) out.push(listDeck(d, source, record, date));
 		}
 	}
 	for (const d of doc.freeDecks) {
@@ -132,18 +151,33 @@ export function decksOf(doc: DatabaseDocument, ownerCode: string): ListDeck[] {
 	return out;
 }
 
-/** How many decks each player owns, in all and of each kind, in roster order. */
+/** The detached decks of these players (null for No Player), each with whose it is; No Player's
+ *  have no `owner`. */
+export function detachedDecksOf(
+	doc: DatabaseDocument,
+	owners: ReadonlySet<string | null>
+): ListDeck[] {
+	const out: ListDeck[] = [];
+	for (const d of doc.freeDecks) {
+		if (!owners.has(d.ownerCode)) continue;
+		const p = d.ownerCode ? findPlayer(doc, d.ownerCode) : undefined;
+		const deck = listDeck(d, 'detached', null, d.date);
+		out.push(p ? { ...deck, owner: { name: p.name, iconCardCode: p.iconCardCode } } : deck);
+	}
+	return out;
+}
+
+/** How many decks each player owns, in all and of each kind, in roster order, then (`playerCode`
+ *  null) the decks no player has, then the guests' decks. */
 export function deckCounts(
 	doc: DatabaseDocument
-): ({ playerCode: string; decks: number } & Record<DeckKind, number>)[] {
-	const counts = new Map(
-		allPlayers(doc).map((p) => [
-			p.playerCode,
-			{ decks: 0, archive: 0, detached: 0, investigator: 0 }
-		])
-	);
+): ({ playerCode: DeckOwner; decks: number } & Record<DeckKind, number>)[] {
+	const owners: DeckOwner[] = [...allPlayers(doc).map((p) => p.playerCode), null, GUESTS];
+	const counts = new Map<DeckOwner, { decks: number } & Record<DeckKind, number>>();
+	for (const code of owners)
+		counts.set(code, { decks: 0, archive: 0, detached: 0, investigator: 0 });
 	const bump = (playerCode: string | null, kind: DeckKind) => {
-		const c = playerCode != null ? counts.get(playerCode) : undefined;
+		const c = counts.get(playerCode) ?? counts.get(GUESTS);
 		if (!c) return;
 		c.decks++;
 		c[kind]++;
@@ -216,6 +250,15 @@ const SORTS: Record<DeckSort, (a: ListDeck, b: ListDeck) => number> = {
 	name: (a, b) => deckDisplayName(a).localeCompare(deckDisplayName(b)) || byDateDesc(a, b)
 };
 
+export interface DeckListData {
+	items: ListDeck[];
+	totalCount: number;
+	allCount: number;
+	/** Every matching deck with a decklist, across pages, for exporting them all. */
+	exportableIds: string[];
+	options: DeckFilterOptions;
+}
+
 /** The campaign of a campaign deck; a standalone's catalogue is not a campaign played. */
 function campaignOf(d: ListDeck): string | null {
 	return (d.source === 'campaign' && d.record?.campaignCode) || null;
@@ -247,17 +290,14 @@ function filterOptions(decks: ListDeck[]): DeckFilterOptions {
 
 export function deckListData(
 	doc: DatabaseDocument,
-	ownerCode: string,
+	ownerCode: DeckOwner,
 	params: DeckListParams
-): {
-	items: ListDeck[];
-	totalCount: number;
-	allCount: number;
-	/** Every matching deck with a decklist, across pages, for exporting them all. */
-	exportableIds: string[];
-	options: DeckFilterOptions;
-} {
-	const all = decksOf(doc, ownerCode);
+): DeckListData {
+	return listDecks(decksOf(doc, ownerCode), params);
+}
+
+/** A page of `all` after search, filters and sort, with what the filters can offer. */
+export function listDecks(all: ListDeck[], params: DeckListParams): DeckListData {
 	let decks = all;
 	const needle = params.name.trim().toLowerCase();
 	if (needle) decks = decks.filter((d) => matchesName(d, needle));

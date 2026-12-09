@@ -1,6 +1,6 @@
 ---
 title: 'Import from arkham.build'
-order: 1
+order: 2
 ---
 
 ## Get the file from arkham.build
@@ -19,14 +19,14 @@ The file has every deck arkham.build keeps for you, with all their upgrades. Tha
 
 ## Everything comes in unless removed
 
-Every deck in the file that can come in does. arkham.build exports every deck it keeps, also the ones you only tried out, and can't pick which. You take out the ones you don't want, in up to 4 steps. A step with no decks to show is skipped.
+Every deck in the file that can come in does. arkham.build exports every deck it keeps, also the ones you only tried out, and can't pick which. Steps 1 to 3 each take decks out of what step 4 reviews. A step with no decks to show is skipped.
 
-1. **Already here** shows the decks already in your Campaign Archive, and whose they are there. Press a person to see only theirs. These decks stay out, so no deck is counted twice. It is the same deck when any of its versions matches. When a deck is someone else's there and this player should have it too, press **Add anyway**. Detached decks that already have every version in the file stay as they are.
-2. **Never upgraded** shows the decks with 1 version. They most likely never went through a campaign, so they come out. Press the ones you remember playing to keep them.
-3. **Tags** lists the tags of the decks still in the import. **Keep only** the decks with some tags, or **Remove** the decks with others. A deck with a removed tag comes out even when it also has a kept one. **No tags** stands for the decks without any.
+1. **Already here** shows the decks already in your Campaign Archive, and whose they are there. Press a person to see only theirs. These decks stay out, so no deck is counted twice. It is the same deck when any of its versions matches. Tick a deck to add it anyway, as a detached deck of this player. A deck that is already this player's there then counts twice for them. Detached decks that already have every version in the file stay as they are.
+2. **No upgrades or XP** shows the decks never upgraded, and those holding only level 0 cards. They most likely never went through a campaign, so they are out from the start. Tick the ones you remember playing to keep them.
+3. **Tags** lists the tags of the decks still in the import. Every tag starts ticked. Untick one to remove every deck with it. **No tags** stands for the decks without any.
 4. **Review** lists what is left. Search, sort and filter it, then remove decks one at a time, by selecting several, or with **Remove the decks outside this filter**. **Removed** lists what you took out, to put back.
 
-The bar at the bottom shows each step's count and moves on to the next step. **Review import** is on the last step.
+The bar at the bottom shows how many decks are left for the review, and moves on to the next step. **Review import** is on the last step.
 
 A detached deck already here takes the newer versions in the file. When it has versions the file doesn't, it is left alone.
 
@@ -40,4 +40,4 @@ New decks are dated at their last update in arkham.build. Choose **Today** befor
 
 The new detached decks count toward each player's deck and card stats. Campaigns and standalones don't change.
 
-Undo works until you leave the page. After that, remove decks one by one on the Decks page.
+Importing opens the player's Decks page with the new decks. To take some back, tick **Enable selection**, tick them and press **Remove detached decks**.

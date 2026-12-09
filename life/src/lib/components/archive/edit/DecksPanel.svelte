@@ -24,6 +24,7 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 	import { cardByCode, createCardResolver, loadAllTabooLists } from '$lib/card-data';
 	import PickButton from '$lib/components/PickButton.svelte';
 	import AttachDetachedDecksModal from '$lib/components/archive/AttachDetachedDecksModal.svelte';
+	import AttachFromDetachedModal from '$lib/components/archive/AttachFromDetachedModal.svelte';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import {
 		freeDeckMatches,
@@ -155,17 +156,34 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 	/** The deck whose contents are shown in the deck modal. */
 	let openDeck = $state<Deck | null>(null);
 
+	let attachOpen = $state(false);
+
+	/** The deck whose removal asks whether to keep it on No Player or delete it. */
+	let removing = $state<ResolvedDeck | null>(null);
+	function removeChosen(keep: boolean) {
+		const deck = removing;
+		removing = null;
+		if (!deck) return;
+		if (keep) {
+			databaseStore.detachDeck(recordId, deck.id);
+			toast.success(m.archive_remove_deck_moved());
+		} else {
+			databaseStore.removeDeck(recordId, deck.id);
+			toast.success(m.archive_remove_deck_deleted());
+		}
+	}
+
 	const tip = new HoverTipState();
 </script>
 
-{#snippet removeDeck(deckId: string)}
+{#snippet removeDeck(deck: ResolvedDeck)}
 	<div class="flex justify-end">
 		<Button
 			label={m.archive_remove_deck()}
 			icon={FaIconType.Delete}
 			danger
 			hideLabel
-			onClick={() => databaseStore.removeDeck(recordId, deckId)}
+			onClick={() => (removing = deck)}
 		/>
 	</div>
 {/snippet}
@@ -188,7 +206,7 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 						onClick={deckLess ? undefined : () => (openDeck = deck)}
 					>
 						{#snippet footer()}
-							{@render removeDeck(deckRow.id)}
+							{@render removeDeck(deckRow)}
 						{/snippet}
 					</DeckBanner>
 				{:else}
@@ -200,7 +218,7 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 								deckRow.investigator.investigatorCode}
 						</div>
 						<div class="border-t-primary-400/20 border-t bg-white/20 px-2 py-1 dark:bg-black/20">
-							{@render removeDeck(deckRow.id)}
+							{@render removeDeck(deckRow)}
 						</div>
 					</div>
 				{/if}
@@ -299,6 +317,13 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 				onClick={() => (showImportModal = true)}
 			/>
 		</FormLabelWithHelp>
+		<FormLabelWithHelp label={m.archive_attach_detached()} disableClick>
+			<Button
+				label={m.archive_attach_detached()}
+				icon={FaIconType.Import}
+				onClick={() => (attachOpen = true)}
+			/>
+		</FormLabelWithHelp>
 		<FormLabelWithHelp label={m.archive_add_investigator()} disableClick>
 			<Button
 				label={m.archive_add_investigator()}
@@ -308,6 +333,45 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 		</FormLabelWithHelp>
 	</div>
 </div>
+
+{#if attachOpen && databaseStore.doc}
+	<AttachFromDetachedModal
+		doc={databaseStore.doc}
+		{recordId}
+		playing={players.map((p) => p.playerCode)}
+		{singleDeck}
+		onClose={() => (attachOpen = false)}
+	/>
+{/if}
+
+<Modal
+	isOpen={removing !== null}
+	onClose={() => (removing = null)}
+	title={m.archive_remove_deck()}
+	maxWidth="sm"
+>
+	<p class="py-2 text-sm text-black dark:text-white">
+		{removing?.owner
+			? m.archive_remove_deck_body_owner({ player: removing.owner.name })
+			: m.archive_remove_deck_body()}
+	</p>
+	{#snippet footer()}
+		<div class="flex flex-wrap justify-end gap-2">
+			<Button label={m.common_cancel()} onClick={() => (removing = null)} />
+			<Button
+				label={m.archive_remove_deck_delete()}
+				icon={FaIconType.Delete}
+				danger
+				onClick={() => removeChosen(false)}
+			/>
+			<Button
+				label={m.archive_remove_deck_to_no_player()}
+				highlighted
+				onClick={() => removeChosen(true)}
+			/>
+		</div>
+	{/snippet}
+</Modal>
 
 {#key importModalKey}
 	<ImportDecksModal

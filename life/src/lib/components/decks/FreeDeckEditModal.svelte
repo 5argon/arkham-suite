@@ -1,17 +1,17 @@
 <!--
 @component
-A free deck's own settings: when it was played and whose it is, or remove it. Each change saves as
-it is made.
+A detached deck's own settings: when it was played, or move it to another player or remove it. Each
+change saves as it is made.
 -->
 <script lang="ts">
-	import { Button, DateField, FaIconType, Modal, UserDisplay } from '@5argon/arkham-life-ui';
+	import { Button, DateField, FaIconType, Modal } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
-	import { cardByCode } from '$lib/card-data';
-	import PickButton from '$lib/components/PickButton.svelte';
 	import { fromDateInput, toDateInput } from '$lib/components/archive/edit/date-input';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import type { FreeDeckRecord, LocalPlayer } from '$lib/database/document';
 	import FreeDeckLine from './FreeDeckLine.svelte';
+	import MoveDecksModal from './MoveDecksModal.svelte';
+	import RemoveDecksModal from './RemoveDecksModal.svelte';
 
 	interface Props {
 		deck: FreeDeckRecord | null;
@@ -21,10 +21,8 @@ it is made.
 	}
 	let { deck, players, onClose }: Props = $props();
 
-	function remove(id: string) {
-		databaseStore.removeFreeDecks([id]);
-		onClose();
-	}
+	let moving = $state(false);
+	let removing = $state(false);
 </script>
 
 <Modal isOpen={deck !== null} {onClose} title={m.decks_page_edit_title()} maxWidth="sm">
@@ -39,42 +37,52 @@ it is made.
 				help={m.decks_page_add_date_help()}
 				clearable
 			/>
-			{#if players.length > 1}
-				<section class="flex flex-col gap-2">
-					<h3 class="text-primary-800 dark:text-primary-200 text-sm font-semibold">
-						{m.decks_page_owner()}
-					</h3>
-					{#each players as player (player.playerCode)}
-						<PickButton
-							class="flex items-center gap-2 {player.playerCode === deck.ownerCode
-								? 'ring-secondary-500 ring-2'
-								: ''}"
-							onclick={() =>
-								databaseStore.updateFreeDeck(deck.id, { ownerCode: player.playerCode })}
-						>
-							<UserDisplay
-								username={player.name}
-								card={cardByCode(player.iconCardCode) ?? null}
-								size="sm"
-							/>
-						</PickButton>
-					{/each}
-				</section>
+			{#if players.length > (deck.ownerCode ? 1 : 0)}
+				<div>
+					<Button
+						label={deck.ownerCode ? m.decks_page_move() : m.decks_page_move_to_player()}
+						icon={FaIconType.Swap}
+						onClick={() => (moving = true)}
+					/>
+				</div>
 			{/if}
 		</div>
 	{/if}
 	{#snippet footer()}
 		<div class="flex justify-between gap-2">
 			{#if deck}
-				{@const id = deck.id}
 				<Button
-					label={m.decks_page_remove()}
+					label={deck.ownerCode ? m.decks_page_remove() : m.decks_remove_delete()}
 					icon={FaIconType.Delete}
 					danger
-					onClick={() => remove(id)}
+					onClick={() => (removing = true)}
 				/>
 			{/if}
 			<Button label={m.decks_page_done()} highlighted onClick={onClose} />
 		</div>
 	{/snippet}
 </Modal>
+
+{#if deck}
+	<MoveDecksModal
+		isOpen={moving}
+		ids={[deck.id]}
+		from={deck.ownerCode}
+		{players}
+		onClose={() => (moving = false)}
+		onMoved={() => {
+			moving = false;
+			onClose();
+		}}
+	/>
+	<RemoveDecksModal
+		isOpen={removing}
+		ids={[deck.id]}
+		from={deck.ownerCode}
+		onClose={() => (removing = false)}
+		onDone={() => {
+			removing = false;
+			onClose();
+		}}
+	/>
+{/if}

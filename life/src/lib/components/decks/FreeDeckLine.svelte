@@ -1,4 +1,4 @@
-<!-- @component One free deck: its banner, with who it belongs to and when it was played. -->
+<!-- @component One free deck: its banner, with who it belongs to (or No Player) and when it was played. -->
 <script lang="ts">
 	import { UserDisplay } from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
@@ -10,7 +10,9 @@
 
 	let { deck }: { deck: FreeDeckRecord } = $props();
 
-	const owner = $derived(databaseStore.doc ? findPlayer(databaseStore.doc, deck.ownerCode) : null);
+	const owner = $derived(
+		databaseStore.doc && deck.ownerCode ? findPlayer(databaseStore.doc, deck.ownerCode) : null
+	);
 </script>
 
 <RecordedDeckBanner {deck}>
@@ -33,6 +35,8 @@
 					card={cardByCode(owner.iconCardCode) ?? null}
 					size="sm"
 				/>
+			{:else if deck.ownerCode === null}
+				<span>{m.decks_no_player()}</span>
 			{/if}
 		</div>
 	{/snippet}

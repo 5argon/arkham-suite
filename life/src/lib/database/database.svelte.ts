@@ -13,7 +13,7 @@ import type { DeckTrauma } from '$lib/campaign/decks/deck-trauma';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
 import type { HostedSource } from '$lib/viewer/hosted-source';
 
-import type { FreeDeckImportResult, ImportPlan } from './arkham-build-import';
+import type { ImportPlan } from './arkham-build-import';
 import { insertSharedRecords } from './campaign-share';
 import { makeCompiledProfileFile, type CompiledProfileFile } from './compiled-profile';
 import * as ops from './document';
@@ -313,8 +313,8 @@ export class DatabaseStore {
 	setSubProfiles(playerCode: string, subProfiles: readonly string[]): void {
 		this.#mutate((d) => ops.setSubProfiles(d, playerCode, subProfiles));
 	}
-	removePlayer(playerCode: string): void {
-		this.#mutate((d) => ops.removePlayer(d, playerCode));
+	removePlayer(playerCode: string, keepDetachedDecks = false): void {
+		this.#mutate((d) => ops.removePlayer(d, playerCode, keepDetachedDecks));
 	}
 	promoteGuest(playerCode: string): LocalPlayer | undefined {
 		return this.#mutate((d) => ops.promoteGuest(d, playerCode));
@@ -415,6 +415,23 @@ export class DatabaseStore {
 	removeDeck(recordId: string, deckId: string): void {
 		this.#mutate((d) => ops.removeDeck(d, recordId, deckId));
 	}
+	/** Take a deck out of a record and keep it as a detached deck of no player. */
+	detachDeck(recordId: string, deckId: string): void {
+		this.#mutate((d) => ops.detachDeck(d, recordId, deckId));
+	}
+	/** Move detached decks into a record, as one change. */
+	attachFreeDecks(
+		recordId: string,
+		ids: readonly string[],
+		singleDeck: boolean
+	): { attached: number; trimmed: number } {
+		return (
+			this.#mutate((d) => ops.attachFreeDecks(d, recordId, ids, singleDeck)) ?? {
+				attached: 0,
+				trimmed: 0
+			}
+		);
+	}
 	assignDeckOwner(recordId: string, deckId: string, ownerCode: string | null): void {
 		this.#mutate((d) => ops.assignDeckOwner(d, recordId, deckId, ownerCode));
 	}
@@ -427,7 +444,7 @@ export class DatabaseStore {
 	}
 
 	addFreeDecks(
-		ownerCode: string,
+		ownerCode: string | null,
 		decks: {
 			investigator: DeckInvestigator | string;
 			versions: DeckVersion[];
@@ -436,40 +453,36 @@ export class DatabaseStore {
 	): FreeDeckRecord[] {
 		return this.#mutate((d) => ops.addFreeDecks(d, ownerCode, decks)) ?? [];
 	}
-	updateFreeDeck(id: string, fields: { ownerCode?: string; date?: number | null }): void {
+	updateFreeDeck(id: string, fields: { ownerCode?: string | null; date?: number | null }): void {
 		this.#mutate((d) => ops.updateFreeDeck(d, id, fields));
+	}
+	/** Give detached decks to another player, or with null to no player, as one change. */
+	moveFreeDecks(ids: readonly string[], ownerCode: string | null): void {
+		if (ids.length)
+			this.#mutate((d) => {
+				for (const id of ids) ops.updateFreeDeck(d, id, { ownerCode });
+			});
 	}
 	removeFreeDecks(ids: readonly string[]): void {
 		if (ids.length) this.#mutate((d) => ops.removeFreeDecks(d, ids));
 	}
-	/** Apply an arkham.build import as one change. Returns what `undoFreeDeckImport` needs. */
-	importFreeDecks(plan: ImportPlan): FreeDeckImportResult | undefined {
+	/** Apply an arkham.build import as one change. Returns how many detached decks it updated. */
+	importFreeDecks(plan: ImportPlan): number | undefined {
 		return this.#mutate((d) => {
-			const added: FreeDeckRecord[] = [];
 			const owners = [...new Set(plan.add.map((a) => a.ownerCode))];
 			for (const playerCode of owners)
-				added.push(
-					...ops.addFreeDecks(
-						d,
-						playerCode,
-						plan.add.filter((a) => a.ownerCode === playerCode)
-					)
+				ops.addFreeDecks(
+					d,
+					playerCode,
+					plan.add.filter((a) => a.ownerCode === playerCode)
 				);
-			const replaced: { id: string; versions: DeckVersion[] }[] = [];
+			let updated = 0;
 			for (const u of plan.update) {
-				const deck = ops.findFreeDeck(d, u.id);
-				if (!deck) continue;
-				replaced.push({ id: u.id, versions: deck.versions });
+				if (!ops.findFreeDeck(d, u.id)) continue;
 				ops.setFreeDeckVersions(d, u.id, u.versions);
+				updated++;
 			}
-			return { addedIds: added.map((a) => a.id), replaced };
-		});
-	}
-	/** Take an import back: remove the decks it added, give updated decks their old versions. */
-	undoFreeDeckImport(result: FreeDeckImportResult): void {
-		this.#mutate((d) => {
-			ops.removeFreeDecks(d, result.addedIds);
-			for (const r of result.replaced) ops.setFreeDeckVersions(d, r.id, r.versions);
+			return updated;
 		});
 	}
 

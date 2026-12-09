@@ -1,8 +1,9 @@
 <!--
 @component
-One player's decks: import decks or add investigators without a campaign, then search, sort, filter
-and page through every deck they played. Selected decks export as an arkham.build data export, and
-the detached ones among them can be removed. Search, sort, page and filters live in the URL.
+One player's decks, the decks no player has, or the guests' decks: import decks or add investigators
+without a campaign (not for guests), then search, sort, filter and page through them. Selected decks export as an arkham.build data
+export, and the detached ones among them can move to another player or be removed (a player's to No
+Player or deleted, No Player's deleted). Search, sort, page and filters live in the URL.
 -->
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
@@ -17,8 +18,7 @@ the detached ones among them can be removed. Search, sort, page and filters live
 		ImportDecksModal,
 		Modal,
 		Pagination,
-		RadioButtons,
-		TextInput
+		RadioButtons
 	} from '@5argon/arkham-life-ui';
 	import type { Deck } from '@5argon/arkham-kohaku';
 	import * as m from '$lib/paraglide/messages.js';
@@ -38,13 +38,14 @@ the detached ones among them can be removed. Search, sort, page and filters live
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { sortFreeImport } from '$lib/database/deck-identity';
 	import { arkhamBuildExport } from '$lib/database/arkham-build-export';
-	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import { fileStem } from '$lib/database/file-format';
 	import { saveBinaryFile } from '$lib/save-file';
 	import {
 		DECK_SORTS,
+		GUESTS,
 		deckListData,
 		decksOf,
+		type DeckOwner,
 		type DeckListParams,
 		type DeckSort,
 		DECK_KINDS,
@@ -58,22 +59,34 @@ the detached ones among them can be removed. Search, sort, page and filters live
 		type DatabaseDocument,
 		type LocalPlayer
 	} from '$lib/database/document';
-	import DeckFilterModal, { DECK_FACETS, type DeckFacet } from './DeckFilterModal.svelte';
+	import { DECK_FACETS, type DeckFacet } from './DeckFilterModal.svelte';
+	import DeckListControls from './DeckListControls.svelte';
 	import DeckListItem from './DeckListItem.svelte';
 	import DeckTable from './DeckTable.svelte';
 	import FreeDeckEditModal from './FreeDeckEditModal.svelte';
+	import MoveDecksModal from './MoveDecksModal.svelte';
+	import RemoveDecksModal from './RemoveDecksModal.svelte';
+	import { GUESTS_SLUG, NO_PLAYER_SLUG, decksHref } from './decks-href';
 
 	interface Props {
 		doc: DatabaseDocument;
-		player: LocalPlayer;
+		/** Null for the decks no player has, or for the guests'. */
+		player: LocalPlayer | null;
+		/** The guests' decks: only campaign and standalone decks, each with whose it is, and nothing
+		 *  to add. */
+		guests?: boolean;
 	}
-	let { doc, player }: Props = $props();
+	let { doc, player, guests = false }: Props = $props();
+	/** Where new decks and moved decks go from here. */
+	const ownerCode = $derived(player?.playerCode ?? null);
+	/** Whose decks are listed. */
+	const scope = $derived<DeckOwner>(guests ? GUESTS : ownerCode);
 
 	const toast = getToastContext();
 	const cardResolver = createCardResolver();
 	const tabooLists = loadAllTabooLists();
 
-	const basePath = untrack(() => `/decks/${player.playerCode}`);
+	const basePath = untrack(() => decksHref(guests ? GUESTS : (player?.playerCode ?? null)));
 	const filters = new ListFilters<DeckFacet>(basePath, DECK_FACETS);
 
 	const params = $derived.by((): DeckListParams => {
@@ -92,19 +105,11 @@ the detached ones among them can be removed. Search, sort, page and filters live
 			kind: kind && DECK_KINDS.includes(kind) ? kind : null
 		};
 	});
-	const data = $derived(deckListData(doc, player.playerCode, params));
+	const data = $derived(deckListData(doc, scope, params));
 	/** The table, one line per deck, unless tiles of each deck's banner are asked for. */
 	const layout = $derived(page.url.searchParams.get('view') === 'tiles' ? 'tiles' : 'table');
 	const filtered = $derived(params.name || filters.activeCount > 0 || params.kind);
 	const pageCount = $derived(Math.max(1, Math.ceil(data.totalCount / DECK_PAGE_SIZE)));
-
-	const sortOptions = [
-		{ value: 'date', label: m.decks_page_sort_date() },
-		{ value: 'investigator', label: m.decks_page_sort_investigator() },
-		{ value: 'xp', label: m.decks_page_sort_xp() },
-		{ value: 'upgrades', label: m.decks_page_sort_upgrades() },
-		{ value: 'name', label: m.decks_page_sort_name() }
-	];
 
 	function navigate(next: {
 		name?: string;
@@ -174,7 +179,7 @@ the detached ones among them can be removed. Search, sort, page and filters live
 			})
 		);
 		const added = databaseStore.addFreeDecks(
-			player.playerCode,
+			ownerCode,
 			sorted.keep.map((c) => ({
 				investigator: c.investigator,
 				versions: c.versions,
@@ -202,7 +207,7 @@ the detached ones among them can be removed. Search, sort, page and filters live
 		const plays = picked.flatMap((p) =>
 			Array.from({ length: p.times }, () => ({ investigator: p.investigator, versions: [], date }))
 		);
-		const added = databaseStore.addFreeDecks(player.playerCode, plays);
+		const added = databaseStore.addFreeDecks(ownerCode, plays);
 		if (added.length) toast.success(m.decks_page_added({ count: added.length }));
 	}
 
@@ -210,7 +215,7 @@ the detached ones among them can be removed. Search, sort, page and filters live
 	let selectionMode = $state(false);
 	let selected = $state(new Set<string>());
 	const visibleIds = $derived(data.items.map((d) => d.id));
-	const selectedDecks = $derived(decksOf(doc, player.playerCode).filter((d) => selected.has(d.id)));
+	const selectedDecks = $derived(decksOf(doc, scope).filter((d) => selected.has(d.id)));
 	/** Only a deck with a decklist exports. */
 	const exportableSelected = $derived(selectedDecks.filter((d) => d.versions.length));
 	/** Only a detached deck is removed here; a campaign's or standalone's deck is part of it. */
@@ -234,11 +239,11 @@ the detached ones among them can be removed. Search, sort, page and filters live
 	}
 	async function exportDecks(ids: Iterable<string>) {
 		const wanted = new Set(ids);
-		const decks = decksOf(doc, player.playerCode).filter((d) => wanted.has(d.id));
+		const decks = decksOf(doc, scope).filter((d) => wanted.has(d.id));
 		const out = arkhamBuildExport(decks.map((d) => d.versions));
 		if (!out.written) return;
 		const saved = await saveBinaryFile({
-			suggestedName: `${fileStem('arkham-life', player.name, '-decks')}.json`,
+			suggestedName: `${fileStem('arkham-life', player?.name ?? (guests ? GUESTS_SLUG : NO_PLAYER_SLUG), '-decks')}.json`,
 			data: new Blob([out.json], { type: 'application/json' }),
 			mime: 'application/json',
 			extension: '.json',
@@ -258,102 +263,65 @@ the detached ones among them can be removed. Search, sort, page and filters live
 		viewing = buildDeckFromVersions(d.versions, cardResolver, tabooLists);
 	}
 	let removeAsk = $state(false);
-	function removeSelected() {
+	let moveAsk = $state(false);
+	/** After a move or a removal: the decks no longer here leave the selection. */
+	function selectionDone() {
 		removeAsk = false;
-		const ids = removableSelected.map((d) => d.id);
-		databaseStore.removeFreeDecks(ids);
-		setSelected(ids, false);
-		toast.success(m.decks_page_removed({ count: ids.length }));
+		moveAsk = false;
+		const here = new Set(decksOf(doc, scope).map((d) => d.id));
+		selected = new Set([...selected].filter((id) => here.has(id)));
 	}
 
 	let editingId = $state<string | null>(null);
 	const editing = $derived(editingId ? (findFreeDeck(doc, editingId) ?? null) : null);
 </script>
 
-<div class="mb-6 flex flex-wrap justify-center gap-3">
-	<Button
-		label={m.decks_page_import_urls()}
-		icon={FaIconType.Import}
-		onClick={() => (importOpen = true)}
-	/>
-	<Button
-		label={m.decks_arkham_build_button()}
-		icon={FaIconType.Import}
-		onClick={`/decks/${player.playerCode}/arkham-build`}
-	/>
-	<Button
-		label={m.archive_add_investigator()}
-		icon={FaIconType.Investigator}
-		onClick={() => (addOpen = true)}
-	/>
-</div>
-
-<div class="mb-4">
-	<RadioButtons
-		label={m.decks_page_kind()}
-		selectedValue={params.kind ?? 'all'}
-		onChange={(v) => navigate({ kind: v === 'all' ? '' : v })}
-		choices={[
-			{ value: 'all', label: m.decks_page_kind_all() },
-			// A player-cards-only build records no campaigns, so no deck is tied to one.
-			...(playerCardsOnly ? [] : [{ value: 'archive', label: m.decks_page_kind_archive() }]),
-			{ value: 'detached', label: m.decks_page_kind_detached() },
-			{ value: 'investigator', label: m.decks_page_kind_investigator() }
-		]}
-	/>
-</div>
-
-<div class="mb-4 flex flex-wrap items-end gap-4">
-	<div class="flex items-end gap-2">
-		<TextInput
-			label={m.common_search_label()}
-			value={nameInput}
-			oninput={handleNameInput}
-			placeholder={m.decks_page_search_placeholder()}
+{#if !guests}
+	<div class="mb-6 flex flex-wrap justify-center gap-3">
+		<Button
+			label={m.decks_page_import_urls()}
+			icon={FaIconType.Import}
+			onClick={() => (importOpen = true)}
 		/>
-		{#if nameInput}
-			<div class="mb-2">
-				<Button label={m.common_clear()} icon={FaIconType.Clear} hideLabel onClick={clearName} />
-			</div>
-		{/if}
-	</div>
-	<div class="mb-2">
-		<RadioButtons
-			label={m.common_sort_label()}
-			selectedValue={params.sort}
-			onChange={(v) => navigate({ sort: v })}
-			choices={sortOptions}
+		<Button
+			label={m.decks_arkham_build_button()}
+			icon={FaIconType.Import}
+			onClick={`${basePath}/arkham-build`}
+		/>
+		<Button
+			label={m.archive_add_investigator()}
+			icon={FaIconType.Investigator}
+			onClick={() => (addOpen = true)}
 		/>
 	</div>
-	<div class="mb-2">
+
+	<div class="mb-4">
 		<RadioButtons
-			label={m.common_layout()}
-			selectedValue={layout}
-			onChange={(v) => navigate({ view: v })}
+			label={m.decks_page_kind()}
+			selectedValue={params.kind ?? 'all'}
+			onChange={(v) => navigate({ kind: v === 'all' ? '' : v })}
 			choices={[
-				{
-					value: 'table',
-					label: m.common_layout_table(),
-					icon: FaIconType.CardViewModeList
-				},
-				{
-					value: 'tiles',
-					label: m.common_layout_tiles(),
-					icon: FaIconType.CardViewModeIcons
-				}
+				{ value: 'all', label: m.decks_page_kind_all() },
+				// A player-cards-only build records no campaigns, so no deck is tied to one.
+				...(playerCardsOnly ? [] : [{ value: 'archive', label: m.decks_page_kind_archive() }]),
+				{ value: 'detached', label: m.decks_page_kind_detached() },
+				{ value: 'investigator', label: m.decks_page_kind_investigator() }
 			]}
 		/>
 	</div>
-	<div class="mb-2 flex items-end gap-2">
-		<Button label={m.common_filter_button()} onClick={filters.show} />
-		{#if filters.activeCount > 0}
-			<span class="text-secondary-600 dark:text-secondary-400 text-sm font-semibold">
-				{m.common_filter_active_count({ count: filters.activeCount })}
-			</span>
-			<Button label={m.common_clear()} icon={FaIconType.Clear} hideLabel onClick={filters.clear} />
-		{/if}
-	</div>
-</div>
+{/if}
+
+<DeckListControls
+	name={nameInput}
+	onName={handleNameInput}
+	onClearName={clearName}
+	sort={params.sort}
+	onSort={(sort) => navigate({ sort })}
+	{filters}
+	options={data.options}
+	{layout}
+	onLayout={(view) => navigate({ view })}
+/>
 
 {#if data.items.length === 0}
 	<p class="text-primary-500 dark:text-primary-400 py-8 text-center">
@@ -398,13 +366,25 @@ the detached ones among them can be removed. Search, sort, page and filters live
 				/>
 			{/if}
 			<div class="ml-auto flex flex-wrap gap-2">
-				<Button
-					label={m.decks_page_remove_selected({ count: removableSelected.length })}
-					icon={FaIconType.Delete}
-					danger
-					disabled={removableSelected.length === 0}
-					onClick={() => (removeAsk = true)}
-				/>
+				{#if !guests}
+					{#if allPlayers(doc).length > (ownerCode ? 1 : 0)}
+						<Button
+							label={m.decks_page_move_selected({ count: removableSelected.length })}
+							icon={FaIconType.Swap}
+							disabled={removableSelected.length === 0}
+							onClick={() => (moveAsk = true)}
+						/>
+					{/if}
+					<Button
+						label={ownerCode
+							? m.decks_page_remove_selected({ count: removableSelected.length })
+							: m.decks_page_delete_selected({ count: removableSelected.length })}
+						icon={FaIconType.Delete}
+						danger
+						disabled={removableSelected.length === 0}
+						onClick={() => (removeAsk = true)}
+					/>
+				{/if}
 				<Button
 					label={m.decks_page_export_selected()}
 					icon={FaIconType.Export}
@@ -424,6 +404,7 @@ the detached ones among them can be removed. Search, sort, page and filters live
 	{#if layout === 'table'}
 		<DeckTable
 			decks={data.items}
+			showOwner={guests}
 			onView={view}
 			onEdit={(d) => (editingId = d.id)}
 			selectable={selectionMode}
@@ -463,17 +444,6 @@ the detached ones among them can be removed. Search, sort, page and filters live
 	</div>
 {/if}
 
-<DeckFilterModal
-	isOpen={filters.open}
-	options={data.options}
-	drafts={filters.drafts}
-	onToggle={filters.toggle}
-	onSet={filters.set}
-	onClear={filters.clear}
-	onApply={filters.apply}
-	onClose={filters.close}
-/>
-
 {#key importKey}
 	<ImportDecksModal
 		{cardResolver}
@@ -498,19 +468,23 @@ the detached ones among them can be removed. Search, sort, page and filters live
 
 <FreeDeckEditModal deck={editing} players={allPlayers(doc)} onClose={() => (editingId = null)} />
 
-<ConfirmModal
+<MoveDecksModal
+	isOpen={moveAsk}
+	ids={removableSelected.map((d) => d.id)}
+	from={ownerCode}
+	players={allPlayers(doc)}
+	onClose={() => (moveAsk = false)}
+	onMoved={selectionDone}
+/>
+
+<RemoveDecksModal
 	isOpen={removeAsk}
-	title={m.decks_page_remove_selected({ count: removableSelected.length })}
-	confirmLabel={m.decks_page_remove()}
-	danger
-	onConfirm={removeSelected}
-	onCancel={() => (removeAsk = false)}
->
-	{m.decks_page_remove_confirm({ count: removableSelected.length })}
-	{#if removableSelected.length < selectedDecks.length}
-		{m.decks_page_remove_keeps_archive()}
-	{/if}
-</ConfirmModal>
+	ids={removableSelected.map((d) => d.id)}
+	from={ownerCode}
+	skipped={selectedDecks.length - removableSelected.length}
+	onClose={() => (removeAsk = false)}
+	onDone={selectionDone}
+/>
 
 <Modal
 	isOpen={viewing !== null}

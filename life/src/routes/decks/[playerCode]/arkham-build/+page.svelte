@@ -7,8 +7,10 @@
 	import ArkhamBuildImport from '$lib/components/decks/arkham-build/ArkhamBuildImport.svelte';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { findPlayer } from '$lib/database/document';
+	import { NO_PLAYER_SLUG, decksHref } from '$lib/components/decks/decks-href';
 
 	const playerCode = $derived(page.params.playerCode ?? '');
+	const noPlayer = $derived(playerCode === NO_PLAYER_SLUG);
 	const owner = $derived(databaseStore.doc ? findPlayer(databaseStore.doc, playerCode) : undefined);
 </script>
 
@@ -19,8 +21,12 @@
 <MarginFull>
 	<div class="mb-4">
 		<BackButton
-			label={owner ? m.decks_player_title({ name: owner.name }) : m.decks_page_title()}
-			onClick={`/decks/${playerCode}`}
+			label={noPlayer
+				? m.decks_no_player_title()
+				: owner
+					? m.decks_player_title({ name: owner.name })
+					: m.decks_page_title()}
+			onClick={noPlayer ? decksHref(null) : `/decks/${playerCode}`}
 		/>
 	</div>
 	<PageLead title={m.decks_arkham_build_title()} description={m.decks_arkham_build_description()} />
@@ -28,7 +34,9 @@
 	<DatabaseGate>
 		{#snippet children(doc)}
 			{@const player = findPlayer(doc, playerCode)}
-			{#if player}
+			{#if noPlayer}
+				<ArkhamBuildImport {doc} player={null} />
+			{:else if player}
 				<!-- Whose decks these become, as on their Decks page. -->
 				<div class="mb-4 flex justify-center">
 					<UserDisplay username={player.name} card={cardByCode(player.iconCardCode) ?? null} />

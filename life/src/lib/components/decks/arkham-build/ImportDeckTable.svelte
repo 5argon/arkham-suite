@@ -3,7 +3,7 @@
 	import type { Snippet } from 'svelte';
 	import * as m from '$lib/paraglide/messages.js';
 	import ListTable from '$lib/components/ListTable.svelte';
-	import { TABLE_HEAD, TABLE_STAY } from '$lib/components/list-table';
+	import { TABLE_HEAD, TABLE_STAY, TABLE_STAY_END } from '$lib/components/list-table';
 
 	let { children }: { children: Snippet } = $props();
 </script>
@@ -17,6 +17,8 @@
 		<th class="{TABLE_HEAD} text-right">{m.decks_table_xp()}</th>
 		<th class={TABLE_HEAD}>{m.decks_arkham_build_table_kept()}</th>
 		<th class={TABLE_HEAD}>{m.decks_arkham_build_table_tags()}</th>
-		<th class={TABLE_HEAD}><span class="sr-only">{m.decks_table_actions()}</span></th>
+		<th class="{TABLE_HEAD} {TABLE_STAY_END}"
+			><span class="sr-only">{m.decks_table_actions()}</span></th
+		>
 	{/snippet}
 </ListTable>

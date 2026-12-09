@@ -14,8 +14,8 @@ standalones (with whose deck it is there), or recorded without a campaign.
 		standing: ChainStanding;
 		/** Versions in the file. */
 		total: number;
-		/** The name of a roster member. */
-		playerName: (playerCode: string) => string;
+		/** The name of a roster member, or of no player. */
+		playerName: (playerCode: string | null) => string;
 	}
 	let { standing, total, playerName }: Props = $props();
 </script>

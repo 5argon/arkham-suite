@@ -11,7 +11,9 @@ import {
 	addDeck,
 	addFreeDecks,
 	addPlayer,
+	attachFreeDecks,
 	createCampaign,
+	detachDeck,
 	findFreeDeck,
 	freeDecksOf,
 	removeFreeDecks,
@@ -20,6 +22,7 @@ import {
 	type DeckVersion
 } from './document';
 import { databaseWithPlayer } from './test-database';
+import { GUESTS, deckCounts, decksOf } from './deck-list';
 
 /** A chain of ArkhamDB deck versions with these ids. */
 function chain(investigator: string, ...ids: (number | string)[]): DeckVersion[] {
@@ -83,6 +86,80 @@ describe('free decks in the document', () => {
 		expect(findFreeDeck(doc, deck.id)?.date).toBeNull();
 	});
 
+	it('keeps decks for no player, and moves them to and from a player', () => {
+		const { doc, aCode } = seed();
+		const [kept] = addFreeDecks(doc, null, [{ investigator: '01001', versions: [] }]);
+		expect(kept.ownerCode).toBeNull();
+		const [deck] = addFreeDecks(doc, aCode, [{ investigator: '01002', versions: [] }]);
+		updateFreeDeck(doc, deck.id, { ownerCode: null });
+		expect(freeDecksOf(doc, null).map((d) => d.id)).toEqual([kept.id, deck.id]);
+		updateFreeDeck(doc, kept.id, { ownerCode: aCode });
+		expect(freeDecksOf(doc, aCode).map((d) => d.id)).toEqual([kept.id]);
+	});
+
+	it("counts no player's decks, campaign decks nobody was given among them, after the roster", () => {
+		const { doc, aCode } = seed();
+		addFreeDecks(doc, null, [{ investigator: '01001', versions: chain('01001', 7) }]);
+		addFreeDecks(doc, aCode, [{ investigator: '01002', versions: [] }]);
+		const c = createCampaign(doc, { campaignCode: 'core', title: 'Night' });
+		addDeck(doc, c.id, asChain('01003', chain('01003', 8)));
+		const counts = deckCounts(doc);
+		expect(counts.at(-2)).toMatchObject({ playerCode: null, decks: 2, detached: 1, archive: 1 });
+		expect(counts.find((x) => x.playerCode === aCode)).toMatchObject({ decks: 1, investigator: 1 });
+		expect(decksOf(doc, null).map((d) => d.source)).toEqual(['campaign', 'detached']);
+	});
+
+	it("lists a removed player's campaign decks as a guest's, with the name the campaign keeps", () => {
+		const { doc, aCode, bCode } = seed();
+		const c = createCampaign(doc, { campaignCode: 'core', title: 'Night' });
+		addDeck(doc, c.id, { ...asChain('01003', chain('01003', 8)), ownerCode: aCode });
+		addDeck(doc, c.id, { ...asChain('01004', chain('01004', 9)), ownerCode: bCode });
+		expect(decksOf(doc, GUESTS)).toEqual([]);
+		removePlayer(doc, bCode);
+		const guests = decksOf(doc, GUESTS);
+		expect(guests).toHaveLength(1);
+		expect(guests[0].owner?.name).toBe('Bob');
+		expect(deckCounts(doc).at(-1)).toMatchObject({ playerCode: GUESTS, decks: 1, archive: 1 });
+	});
+
+	it('attaches free decks to a record, keeping a player only when they play in it', () => {
+		const { doc, aCode, bCode } = seed();
+		const c = createCampaign(doc, { campaignCode: 'core', title: 'Night' });
+		addDeck(doc, c.id, { ...asChain('01001', chain('01001', 1)), ownerCode: aCode });
+		const [mine] = addFreeDecks(doc, aCode, [
+			{ investigator: '01002', versions: chain('01002', 2, 3) }
+		]);
+		const [theirs] = addFreeDecks(doc, bCode, [{ investigator: '01003', versions: [] }]);
+		const [nobody] = addFreeDecks(doc, null, [{ investigator: '01004', versions: [] }]);
+		expect(attachFreeDecks(doc, c.id, [mine.id, theirs.id, nobody.id], false)).toEqual({
+			attached: 3,
+			trimmed: 0
+		});
+		expect(doc.freeDecks).toEqual([]);
+		expect(c.decks.map((d) => d.ownerCode)).toEqual([aCode, aCode, null, null]);
+		expect(c.decks[1].versions).toHaveLength(2);
+	});
+
+	it('a standalone keeps only the latest version of an attached deck', () => {
+		const { doc, aCode } = seed();
+		const c = createCampaign(doc, { campaignCode: 'core', title: 'Night' });
+		const [deck] = addFreeDecks(doc, aCode, [
+			{ investigator: '01002', versions: chain('01002', 2, 3) }
+		]);
+		expect(attachFreeDecks(doc, c.id, [deck.id], true)).toEqual({ attached: 1, trimmed: 1 });
+		expect(c.decks[0].versions).toEqual([{ ...chain('01002', 2, 3)[1], sequenceIndex: 0 }]);
+	});
+
+	it("detaching a record's deck keeps it for no player, dated as the record", () => {
+		const { doc, aCode } = seed();
+		const c = createCampaign(doc, { campaignCode: 'core', title: 'Night' });
+		c.finishDate = 123;
+		const deck = addDeck(doc, c.id, { ...asChain('01001', chain('01001', 1)), ownerCode: aCode })!;
+		const free = detachDeck(doc, c.id, deck.id);
+		expect(c.decks).toEqual([]);
+		expect(free).toMatchObject({ ownerCode: null, date: 123, versions: deck.versions });
+	});
+
 	it('removes decks by id', () => {
 		const { doc, aCode } = seed();
 		const added = addFreeDecks(doc, aCode, [
@@ -100,6 +177,14 @@ describe('free decks in the document', () => {
 		removePlayer(doc, bCode);
 		expect(freeDecksOf(doc, bCode)).toEqual([]);
 		expect(freeDecksOf(doc, aCode)).toHaveLength(1);
+	});
+
+	it('removing a player can move their free decks to no player', () => {
+		const { doc, aCode, bCode } = seed();
+		const [kept] = addFreeDecks(doc, bCode, [{ investigator: '01002', versions: [] }]);
+		removePlayer(doc, bCode, true);
+		expect(freeDecksOf(doc, null).map((d) => d.id)).toEqual([kept.id]);
+		expect(freeDecksOf(doc, aCode)).toEqual([]);
 	});
 });
 

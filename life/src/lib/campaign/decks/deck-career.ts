@@ -85,6 +85,13 @@ export function deckChainXp(versions: DeckVersionSlots[]): number {
 	return chainXp(sorted, sorted.map(canonSlots));
 }
 
+/** The XP its latest version's cards are worth: their levels (exceptional doubled) and customization
+ *  ticks. 0 for a deck of level 0 cards only. */
+export function deckListXp(versions: DeckVersionSlots[]): number {
+	const latest = [...versions].sort((a, b) => a.sequenceIndex - b.sequenceIndex).at(-1);
+	return latest ? listXp(canonSlots(latest), latest) : 0;
+}
+
 /** The canonical codes of the player cards a deck's extra deck had in any version. */
 function extraDeckCards(versions: DeckVersionSlots[]): CardCode[] {
 	const codes = versions.flatMap((v) => extraDeckOf(v.meta)).map(canonCardCode);

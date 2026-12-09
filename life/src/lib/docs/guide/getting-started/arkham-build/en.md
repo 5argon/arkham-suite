@@ -38,8 +38,9 @@ decks played in it. A detached deck belongs to no campaign.
 Importing from arkham.build only adds detached decks. It pours decks into the database and records
 nothing about any campaign, so the Campaign Archive stays as it was.
 
-The file holds every deck you ever built, played or not. A deck you never upgraded was likely never
-played through a campaign, so the import can leave those out before anything comes in.
+The file holds every deck you ever built, played or not. A deck never upgraded, or holding only level 0
+cards, was likely never played through a campaign, so the import can leave those out before anything
+comes in.
 
 A compiled profile counts the decks from both places. Detached decks count toward the Player Cards and
 Investigators pages, but not toward what only a campaign log decides, such as clears and achievements.

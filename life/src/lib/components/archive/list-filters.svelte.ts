@@ -10,11 +10,80 @@ import {
 	type FilterDrafts
 } from './list-url';
 
+/** What a filter modal drives: the drafts it edits, and where Apply and Clear put them. */
+export interface FilterState<K extends string> {
+	open: boolean;
+	drafts: FilterDrafts<K>;
+	readonly activeCount: number;
+	show: () => void;
+	close: () => void;
+	toggle: (facet: K, value: string) => void;
+	set: (facet: K, values: string[]) => void;
+	apply: () => void;
+	clear: () => void;
+}
+
+const noDrafts = <K extends string>(facets: readonly K[]): FilterDrafts<K> =>
+	Object.fromEntries(facets.map((k) => [k, new Set<string>()])) as FilterDrafts<K>;
+const copyDrafts = <K extends string>(d: FilterDrafts<K>): FilterDrafts<K> =>
+	Object.fromEntries(
+		Object.entries(d).map(([k, v]) => [k, new Set(v as Set<string>)])
+	) as FilterDrafts<K>;
+
+/** Facet filters held in memory, for a list inside a modal: `applied` is what the list reads. */
+export class LocalFilters<K extends string> implements FilterState<K> {
+	#facets: readonly K[];
+	open = $state(false);
+	drafts: FilterDrafts<K>;
+	applied: FilterDrafts<K>;
+
+	constructor(facets: readonly K[]) {
+		this.#facets = facets;
+		this.drafts = $state(noDrafts(facets));
+		this.applied = $state(noDrafts(facets));
+	}
+
+	get activeCount(): number {
+		return this.#facets.reduce((n, k) => n + this.applied[k].size, 0);
+	}
+
+	/** The applied values of one facet. */
+	values = (facet: K): string[] => [...this.applied[facet]];
+
+	show = (): void => {
+		this.drafts = copyDrafts(this.applied);
+		this.open = true;
+	};
+
+	close = (): void => {
+		this.open = false;
+	};
+
+	toggle = (facet: K, value: string): void => {
+		this.drafts = toggleDraft(this.drafts, facet, value);
+	};
+
+	set = (facet: K, values: string[]): void => {
+		this.drafts = { ...this.drafts, [facet]: new Set(values) };
+	};
+
+	apply = (): void => {
+		this.applied = copyDrafts(this.drafts);
+		this.open = false;
+	};
+
+	clear = (): void => {
+		this.applied = noDrafts(this.#facets);
+		this.drafts = noDrafts(this.#facets);
+		this.open = false;
+	};
+}
+
 /**
  * An archive list's facet filters. The applied selections live in the URL; the filter modal edits
  * `drafts`, which reach the URL on Apply.
  */
-export class ListFilters<K extends string> {
+export class ListFilters<K extends string> implements FilterState<K> {
 	#basePath: string;
 	#facets: readonly K[];
 

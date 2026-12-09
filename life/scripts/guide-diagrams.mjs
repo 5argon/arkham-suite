@@ -1132,8 +1132,156 @@ const archiveDiagrams = {
 		campaignStructure()
 	)
 };
+// ─── Decks ────────────────────────────────────────────────────────────────────
+
+/** A detached deck's colour, apart from a campaign's white deck. */
+const DETACHED = '#93c5fd';
+
+/** A deck: white with a book on its corner when a campaign holds it, blue when detached; whose it
+ *  is under it, a guest's faint, nobody's a dash. */
+function ownedDeck(cx, cy, owner, { detached = false, guest = false, size = 30 } = {}) {
+	const badge = detached
+		? ''
+		: `<circle cx="${cx - size * 0.5}" cy="${cy - size * 0.45}" r="11" fill="${C.bg}"/>${campaignIcon(cx - size * 0.5, cy - size * 0.45, 13)}`;
+	const label =
+		owner === undefined
+			? ''
+			: centred(cx, cy + size / 2 + 22, owner ?? '—', {
+					size: 15,
+					fill: guest || !owner ? C.muted : C.line
+				});
+	return `${deck(cx, cy, size, detached ? DETACHED : C.line)}${badge}${label}`;
+}
+
+/** A deck crossed out: gone from the database. */
+function deletedDeck(cx, cy, size = 30) {
+	const r = size * 0.55;
+	return `<g opacity="0.45">${deck(cx, cy, size, DETACHED)}</g>
+<path d="M${cx - r} ${cy - r} L${cx + r} ${cy + r} M${cx + r} ${cy - r} L${cx - r} ${cy + r}" ${stroke(C.line, 2.25)}/>`;
+}
+
+/** A Decks page in a browser: its name under the bar, its decks in a row. */
+function decksPage(x, y, w, h, address, name, decks) {
+	const gap = 64;
+	const x0 = x + w / 2 - ((decks.length - 1) * gap) / 2;
+	return `${browser(x, y, w, h, address)}
+${centred(x + w / 2, y + 60, name, { size: 17 })}
+${decks.map(([owner, o], i) => ownedDeck(x0 + i * gap, y + 112, owner, o)).join('')}`;
+}
+
+/** Every deck in the database lands on one Decks page: a player's, No Player's or the guests'. */
+function decksPages() {
+	return `${databaseBox(16, 16, 608, 236)}
+${section(40, 64, 300, 170, 'Campaign Archive')}
+${ownedDeck(110, 150, 'A')}${ownedDeck(190, 150, null)}${ownedDeck(270, 150, 'F', { guest: true })}
+${section(356, 64, 244, 170, 'Detached decks')}
+${ownedDeck(436, 150, 'A', { detached: true })}${ownedDeck(520, 150, null, { detached: true })}
+${[130, 320, 510].map((x) => thinArrow(x, 258, x, 294)).join('')}
+${decksPage(40, 300, 180, 172, '/decks/ABC…', "A's Decks", [
+	['A', {}],
+	['A', { detached: true }]
+])}
+${decksPage(230, 300, 180, 172, '/decks/no-player', 'No Player', [
+	[null, {}],
+	[null, { detached: true }]
+])}
+${decksPage(420, 300, 180, 172, '/decks/guests', 'Guests', [['F', { guest: true }]])}
+${action(130, 482, 130, 556, 'Compile')}
+${miniProfile(130, 600)}`;
+}
+
+/** What each kind of deck counts toward: ● counts, ○ doesn't. */
+function deckKinds() {
+	const cols = [
+		[340, 'Campaign-tied', ownedDeck(340, 70, undefined)],
+		[480, 'Detached', ownedDeck(480, 70, undefined, { detached: true })],
+		[620, 'Investigator-only', faIcon('fa-user', 620, 70, 30, DETACHED)]
+	];
+	const rows = [
+		['Plays of the investigator', [true, true, true]],
+		['Card stats', [true, true, false]],
+		['Wins, achievements and trauma', [true, false, false]]
+	];
+	return `${cols.map(([cx, name, icon]) => `${icon}${centred(cx, 122, name, { size: 15 })}`).join('')}
+${rows
+	.map(([name, marks], r) => {
+		const cy = 186 + r * 58;
+		return `<path d="M32 ${cy + 29} H700" ${stroke(C.faint, 1)}/>
+${text(32, cy + 6, name, { size: 16 })}
+${marks
+	.map((on, i) =>
+		on
+			? `<circle cx="${cols[i][0]}" cy="${cy}" r="9" fill="${C.line}"/>`
+			: `<circle cx="${cols[i][0]}" cy="${cy}" r="9" ${stroke(C.faint, 1.5)}/>`
+	)
+	.join('')}`;
+	})
+	.join('')}`;
+}
+
+/** A detached deck moves between players, goes to No Player when removed, and comes back from it;
+ *  Delete takes it out of the database. */
+function moveAndRemove() {
+	return `${databaseBox(16, 16, 608, 400)}
+${section(40, 64, 220, 130, "A's Decks")}
+${ownedDeck(110, 138, undefined, { detached: true })}${ownedDeck(190, 138, undefined, { detached: true })}
+${section(380, 64, 220, 130, "B's Decks")}
+${ownedDeck(490, 138, undefined, { detached: true })}
+${section(210, 266, 220, 130, 'No Player')}
+${ownedDeck(320, 340, undefined, { detached: true })}
+${action(262, 129, 376, 129, 'Move')}
+${action(140, 196, 236, 262, 'Remove')}
+${action(404, 262, 500, 196, 'Move')}
+${action(320, 398, 320, 470, 'Delete')}
+${deletedDeck(320, 506)}`;
+}
+
+/** Removing a player: their campaign decks stay as a guest's, their detached decks go to No Player
+ *  (or are deleted). */
+function removePlayerDecks() {
+	return `${databaseBox(16, 16, 608, 476)}
+${section(170, 64, 300, 150, "B's Decks")}
+${ownedDeck(270, 140, 'B')}${ownedDeck(370, 140, 'B', { detached: true })}
+${action(320, 220, 320, 300, 'Remove B')}
+<path d="M56 308 H584" ${stroke(C.faint, 1.5)}/>
+${section(40, 320, 270, 150, 'Guests')}
+${ownedDeck(175, 396, 'B', { guest: true })}
+${section(330, 320, 270, 150, 'No Player')}
+${ownedDeck(465, 396, null, { detached: true })}`;
+}
+
 const deckDiagrams = {
-	'database-map-decks': map('decks', 'This page is about the detached decks.')
+	'decks-pages': svg(
+		640,
+		640,
+		"Every deck in the database is on one Decks page. A campaign's deck and a detached deck of player A are on A's Decks, and count toward A's profile. Decks nobody was given are on No Player. A campaign's deck of a guest F is on Guests.",
+		decksPages()
+	)
+};
+const detachedDeckDiagrams = {
+	'database-map-decks': map('decks', 'This page is about the detached decks.'),
+	'deck-kinds': svg(
+		720,
+		370,
+		'What each kind of deck counts toward. A campaign-tied deck counts as a play of its investigator, toward card stats, and toward wins, achievements and trauma. A detached deck counts as a play and toward card stats. An investigator-only deck counts only as a play.',
+		deckKinds()
+	)
+};
+const manageDeckDiagrams = {
+	'move-and-remove': svg(
+		640,
+		540,
+		'A detached deck of player A can move to player B. Removed, it goes to No Player, and can move from there to a player again. Delete takes it out of the database.',
+		moveAndRemove()
+	)
+};
+const noPlayerDiagrams = {
+	'remove-player': svg(
+		640,
+		508,
+		"Removing player B: B's campaign deck stays in its campaign as a guest's and is on Guests. B's detached deck moves to No Player, or is deleted.",
+		removePlayerDecks()
+	)
 };
 const profileSectionDiagrams = {
 	'database-map-profiles': map('profiles', 'This page is about the profiles.')
@@ -1287,6 +1435,9 @@ const OUT = {
 	'concepts/players/diagrams': conceptPlayerDiagrams,
 	'archive/diagrams': archiveDiagrams,
 	'decks/diagrams': deckDiagrams,
+	'decks/detached/diagrams': detachedDeckDiagrams,
+	'decks/managing/diagrams': manageDeckDiagrams,
+	'decks/no-player/diagrams': noPlayerDiagrams,
 	'profiles/diagrams': profileSectionDiagrams,
 	'profiles/view/diagrams': viewDiagrams,
 	'profiles/compile/diagrams': compileDiagrams,

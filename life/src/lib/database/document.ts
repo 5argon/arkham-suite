@@ -120,8 +120,8 @@ export interface DeckRecord {
  */
 export interface FreeDeckRecord {
 	id: string;
-	/** A roster member. */
-	ownerCode: string;
+	/** A roster member, or null for a deck no player has: kept, counted toward no profile. */
+	ownerCode: string | null;
 	investigator: DeckInvestigator;
 	/** Ascending `sequenceIndex`; empty for an investigator played without a recorded deck. */
 	versions: DeckVersion[];
@@ -421,10 +421,14 @@ export function setPlayerStarred(
 
 /**
  * Remove a player. Their snapshots are refreshed first so they freeze as a guest with current values;
- * their campaign decks keep the player code. Their free decks go with them, since no page could
- * reach them any more.
+ * their campaign decks keep the player code. Their free decks go with them, or to No Player.
  */
-export function removePlayer(doc: DatabaseDocument, playerCode: string): void {
+export function removePlayer(
+	doc: DatabaseDocument,
+	playerCode: string,
+	/** Their detached decks go to No Player instead of out of the database. */
+	keepDetachedDecks = false
+): void {
 	const member = findPlayer(doc, playerCode);
 	if (!member) return;
 	const ts = now();
@@ -433,7 +437,9 @@ export function removePlayer(doc: DatabaseDocument, playerCode: string): void {
 	doc.players = doc.players.filter((p) => p.playerCode !== playerCode);
 	for (const g of doc.playGroups) g.memberCodes = g.memberCodes.filter((m) => m !== playerCode);
 	dropSubProfile(doc, playerCode);
-	doc.freeDecks = doc.freeDecks.filter((d) => d.ownerCode !== playerCode);
+	if (keepDetachedDecks) {
+		for (const d of doc.freeDecks) if (d.ownerCode === playerCode) d.ownerCode = null;
+	} else doc.freeDecks = doc.freeDecks.filter((d) => d.ownerCode !== playerCode);
 	doc.updatedAt = ts;
 }
 
@@ -566,7 +572,7 @@ export function changePlayerCode(doc: DatabaseDocument, from: string, raw: strin
 		}
 		if (hit) r.updatedAt = ts;
 	}
-	for (const d of doc.freeDecks) d.ownerCode = swap(d.ownerCode);
+	for (const d of doc.freeDecks) if (d.ownerCode) d.ownerCode = swap(d.ownerCode);
 	doc.updatedAt = ts;
 	return true;
 }
@@ -1048,22 +1054,22 @@ export function findFreeDeck(doc: DatabaseDocument, id: string): FreeDeckRecord 
 	return doc.freeDecks.find((d) => d.id === id);
 }
 
-/** A roster member's free decks, in the order they were added. */
-export function freeDecksOf(doc: DatabaseDocument, ownerCode: string): FreeDeckRecord[] {
+/** A roster member's free decks, or with null the ones no player has, in the order they were added. */
+export function freeDecksOf(doc: DatabaseDocument, ownerCode: string | null): FreeDeckRecord[] {
 	return doc.freeDecks.filter((d) => d.ownerCode === ownerCode);
 }
 
-/** Add free decks for a roster member; nothing is added for anyone else. */
+/** Add free decks for a roster member, or with null for no player; nothing is added for anyone else. */
 export function addFreeDecks(
 	doc: DatabaseDocument,
-	ownerCode: string,
+	ownerCode: string | null,
 	decks: {
 		investigator: DeckInvestigator | string;
 		versions: DeckVersion[];
 		date?: number | null;
 	}[]
 ): FreeDeckRecord[] {
-	if (!findPlayer(doc, ownerCode) || decks.length === 0) return [];
+	if ((ownerCode !== null && !findPlayer(doc, ownerCode)) || decks.length === 0) return [];
 	const ts = now();
 	const added = decks.map((deck): FreeDeckRecord => ({
 		id: crypto.randomUUID(),
@@ -1081,16 +1087,16 @@ export function addFreeDecks(
 	return added;
 }
 
-/** Move a free deck to another roster member, or change when it was played. */
+/** Move a free deck to another roster member or to no player, or change when it was played. */
 export function updateFreeDeck(
 	doc: DatabaseDocument,
 	id: string,
-	fields: { ownerCode?: string; date?: number | null }
+	fields: { ownerCode?: string | null; date?: number | null }
 ): void {
 	const deck = findFreeDeck(doc, id);
 	if (!deck) return;
 	if (fields.ownerCode !== undefined) {
-		if (!findPlayer(doc, fields.ownerCode)) return;
+		if (fields.ownerCode !== null && !findPlayer(doc, fields.ownerCode)) return;
 		deck.ownerCode = fields.ownerCode;
 	}
 	if (fields.date !== undefined) deck.date = fields.date;
@@ -1114,6 +1120,60 @@ export function removeFreeDecks(doc: DatabaseDocument, ids: readonly string[]): 
 	const before = doc.freeDecks.length;
 	doc.freeDecks = doc.freeDecks.filter((d) => !drop.has(d.id));
 	if (doc.freeDecks.length !== before) touch(doc);
+}
+
+/**
+ * Move free decks into a record. Each keeps its player when they play in the record, and has none
+ * otherwise. A standalone keeps only a deck's latest version. Returns how many came in, and how many
+ * of them lost versions.
+ */
+export function attachFreeDecks(
+	doc: DatabaseDocument,
+	recordId: string,
+	ids: readonly string[],
+	singleDeck: boolean
+): { attached: number; trimmed: number } {
+	const record = findRecord(doc, recordId);
+	if (!record) return { attached: 0, trimmed: 0 };
+	const playing = new Set(record.participants.map((p) => p.playerCode));
+	let attached = 0;
+	let trimmed = 0;
+	for (const id of ids) {
+		const free = findFreeDeck(doc, id);
+		if (!free) continue;
+		const all = [...free.versions].sort((a, b) => a.sequenceIndex - b.sequenceIndex);
+		const latest = all.at(-1);
+		const versions =
+			singleDeck && latest && all.length > 1 ? [{ ...latest, sequenceIndex: 0 }] : all;
+		if (versions.length < all.length) trimmed++;
+		addDeck(doc, recordId, {
+			ownerCode: free.ownerCode && playing.has(free.ownerCode) ? free.ownerCode : null,
+			investigator: free.investigator,
+			versions
+		});
+		attached++;
+	}
+	removeFreeDecks(doc, ids);
+	return { attached, trimmed };
+}
+
+/** Take a deck out of a record and keep it as a detached deck of no player, dated as the record. */
+export function detachDeck(
+	doc: DatabaseDocument,
+	recordId: string,
+	deckId: string
+): FreeDeckRecord | undefined {
+	const record = findRecord(doc, recordId);
+	const deck = record?.decks.find((d) => d.id === deckId);
+	if (!record || !deck) return undefined;
+	removeDeck(doc, recordId, deckId);
+	return addFreeDecks(doc, null, [
+		{
+			investigator: deck.investigator,
+			versions: deck.versions,
+			date: record.finishDate ?? record.startDate ?? null
+		}
+	])[0];
 }
 
 // ─── Bookmarks ───────────────────────────────────────────────────────────────

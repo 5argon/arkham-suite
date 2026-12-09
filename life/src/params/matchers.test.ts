@@ -5,6 +5,7 @@ import { match as cardSection } from './cardSection.ts';
 import { match as campaignSlug } from './campaignSlug.ts';
 import { match as investigatorSlug } from './investigatorSlug.ts';
 import { match as investigatorStat } from './investigatorStat.ts';
+import { match as standaloneScenario } from './standaloneScenario.ts';
 
 // The route matchers decide which URLs under the profile tree exist.
 describe('profile route matchers', () => {
@@ -65,5 +66,11 @@ describe('profile route matchers', () => {
 		expect(campaignSlug('tsk')).toBe(true);
 		expect(campaignSlug('eote')).toBe(true);
 		expect(campaignSlug('notacampaign')).toBe(false);
+	});
+
+	it('standaloneScenario matches a standalone scenario written with hyphens only', () => {
+		expect(standaloneScenario('traces-to-nowhere')).toBe(true);
+		expect(standaloneScenario('traces_to_nowhere')).toBe(false);
+		expect(standaloneScenario('ttn')).toBe(false);
 	});
 });

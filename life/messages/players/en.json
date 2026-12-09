@@ -46,19 +46,16 @@
 	"players_icon_random": "Random icon",
 	"players_remove_detached_decks": [
 		{
-			"declarations": [
-				"input count",
-				"local countPlural = count: plural"
-			],
-			"selectors": [
-				"countPlural"
-			],
+			"declarations": ["input count", "input name", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
 			"match": {
-				"countPlural=one": "Their {count} detached deck is removed with them.",
-				"countPlural=other": "Their {count} detached decks are removed with them."
+				"countPlural=one": "{name} has 1 detached deck. Delete it, or move it to No Player.",
+				"countPlural=other": "{name} has {count} detached decks. Delete them, or move them to No Player."
 			}
 		}
 	],
+	"players_remove_delete_decks": "Remove and Delete Decks",
+	"players_remove_keep_decks": "Remove and Move Decks to No Player",
 	"players_code": "Player code",
 	"players_code_optional": "Player code (optional)",
 	"players_code_blank_new": "Leave blank for a new one",

@@ -10,7 +10,7 @@ after removing decks asks first.
 <script lang="ts">
 	import { beforeNavigate, goto } from '$app/navigation';
 	import { tick, type Snippet } from 'svelte';
-	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
+	import { SvelteSet } from 'svelte/reactivity';
 	import {
 		Button,
 		Checkbox,
@@ -35,7 +35,6 @@ after removing decks asks first.
 		ArkhamBuildFileError,
 		activeFacetCount,
 		archiveOwners,
-		canAddAnyway,
 		emptyFacets,
 		importSteps,
 		planArkhamBuildImport,
@@ -44,7 +43,6 @@ after removing decks asks first.
 		reviewArkhamBuildChains,
 		type ArkhamBuildChain,
 		type ArkhamBuildStorage,
-		type FreeDeckImportResult,
 		type ImportDate,
 		type ReviewRow,
 		type RowQuery,
@@ -53,6 +51,7 @@ after removing decks asks first.
 	} from '$lib/database/arkham-build-import';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { findPlayer, type DatabaseDocument, type LocalPlayer } from '$lib/database/document';
+	import { decksHref } from '../decks-href';
 	import ImportConfirmModal from './ImportConfirmModal.svelte';
 	import ImportDeckRow from './ImportDeckRow.svelte';
 	import ImportDeckTable from './ImportDeckTable.svelte';
@@ -61,9 +60,11 @@ after removing decks asks first.
 	interface Props {
 		doc: DatabaseDocument;
 		/** Every new deck goes to them. */
-		player: LocalPlayer;
+		/** Whose the decks become; null for no player. */
+		player: LocalPlayer | null;
 	}
 	let { doc, player }: Props = $props();
+	const ownerCode = $derived(player?.playerCode ?? null);
 
 	const toast = getToastContext();
 	const cardResolver = createCardResolver();
@@ -116,8 +117,9 @@ after removing decks asks first.
 			search = '';
 			facets = emptyFacets();
 			pageNo = 1;
-			upgradesVisited = false;
-			tagChoices.clear();
+			// The decks unlikely played are out from the start; their step can bring them back.
+			for (const row of groups.unlikelyPlayed) removed.add(row.chain.id);
+			tagRemoved.clear();
 			tagApplied = [];
 			goTo(steps[0]);
 			introOpen = steps.length > 1;
@@ -138,7 +140,7 @@ after removing decks asks first.
 	/** The steps this file has: the first two only when they have decks to show. */
 	const steps = $derived<Step[]>([
 		...(groups.inArchive.length || groups.nothingNew.length ? (['archive'] as const) : []),
-		...(groups.neverUpgraded.length ? (['upgrades'] as const) : []),
+		...(groups.unlikelyPlayed.length ? (['upgrades'] as const) : []),
 		...(groups.importable.some((r) => r.chain.tags.length) ? (['tags'] as const) : []),
 		'review'
 	]);
@@ -148,10 +150,16 @@ after removing decks asks first.
 		tags: m.decks_arkham_build_step_tags,
 		review: m.decks_arkham_build_step_review
 	};
-	const playerName = (playerCode: string) => findPlayer(doc, playerCode)?.name ?? playerCode;
+	/** What each step does, said in the introduction. */
+	const stepExplained: Record<Step, () => string> = {
+		archive: m.decks_arkham_build_intro_step_archive,
+		upgrades: m.decks_arkham_build_intro_step_upgrades,
+		tags: m.decks_arkham_build_intro_step_tags,
+		review: m.decks_arkham_build_intro_step_review
+	};
+	const playerName = (playerCode: string | null) =>
+		playerCode === null ? m.decks_no_player() : (findPlayer(doc, playerCode)?.name ?? playerCode);
 
-	/** Into the never-upgraded step: the first time, every one of them comes out. */
-	let upgradesVisited = false;
 	function goTo(next: Step) {
 		// The tag choices take decks out when the step is left, and give them back when it opens again.
 		if (step === 'tags' && next !== 'tags') {
@@ -160,10 +168,6 @@ after removing decks asks first.
 		} else if (next === 'tags' && step !== 'tags') {
 			setRemoved(tagApplied, false);
 			tagApplied = [];
-		}
-		if (next === 'upgrades' && !upgradesVisited) {
-			upgradesVisited = true;
-			for (const r of groups.neverUpgraded) removed.add(r.chain.id);
 		}
 		step = next;
 		pageNo = 1;
@@ -183,7 +187,7 @@ after removing decks asks first.
 			const r = byId.get(id);
 			if (r?.standing.kind === 'recorded') {
 				if (out) addAnyway.delete(id);
-				else if (canAddAnyway(r.standing, player.playerCode)) addAnyway.add(id);
+				else addAnyway.add(id);
 			} else if (out) removed.add(id);
 			else removed.delete(id);
 		}
@@ -191,26 +195,20 @@ after removing decks asks first.
 	}
 
 	// ─── The tags step ───────────────────────────────────────────────────────────
-	type TagChoice = 'keep' | 'remove';
 	/** Stands for the decks without tags among the tags. */
 	const NO_TAG = '';
-	const tagChoices = new SvelteMap<string, TagChoice>();
+	/** The tags unticked: their decks come out. Every tag starts ticked. */
+	const tagRemoved = new SvelteSet<string>();
 	/** What the tag choices took out when the step was last left. */
 	let tagApplied: string[] = [];
 
 	const hasTag = (r: ReviewRow, tag: string) =>
 		tag === NO_TAG ? r.chain.tags.length === 0 : r.chain.tags.includes(tag);
 
-	/** The decks in the import the tag choices take out: any with a removed tag, and, once a tag is
-	 *  kept, any without a kept one. */
-	const tagOut = $derived.by(() => {
-		const keeps = [...tagChoices].filter(([, c]) => c === 'keep').map(([t]) => t);
-		const removes = [...tagChoices].filter(([, c]) => c === 'remove').map(([t]) => t);
-		return inImport.filter(
-			(r) =>
-				removes.some((t) => hasTag(r, t)) || (keeps.length > 0 && !keeps.some((t) => hasTag(r, t)))
-		);
-	});
+	/** The decks in the import the ticked tags take out: any with one of them. */
+	const tagOut = $derived.by(() =>
+		inImport.filter((r) => [...tagRemoved].some((t) => hasTag(r, t)))
+	);
 	/** Each tag of the decks in the import, with how many have it, most first. */
 	const tagCounts = $derived.by(() => {
 		const counts = new Map<string, number>();
@@ -220,9 +218,9 @@ after removing decks asks first.
 		return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 	});
 
-	function setTag(tag: string, choice: TagChoice) {
-		if (tagChoices.get(tag) === choice) tagChoices.delete(tag);
-		else tagChoices.set(tag, choice);
+	function toggleTag(tag: string) {
+		if (tagRemoved.has(tag)) tagRemoved.delete(tag);
+		else tagRemoved.add(tag);
 		pageNo = 1;
 		edited = true;
 	}
@@ -240,11 +238,6 @@ after removing decks asks first.
 						r.standing.places.some((p) => (p.ownerCode ?? '') === archiveOwner)
 				)
 	);
-	const archiveOut = $derived(groups.inArchive.length - addAnyway.size + groups.nothingNew.length);
-	const neverUpgradedOut = $derived(
-		groups.neverUpgraded.filter((r) => removed.has(r.chain.id)).length
-	);
-
 	// ─── Leaving ─────────────────────────────────────────────────────────────────
 	/** Where the visitor tried to go while `edited`. */
 	let leaveTo = $state<string | null>(null);
@@ -296,6 +289,8 @@ after removing decks asks first.
 		...groups.inArchive.filter((r) => addAnyway.has(r.chain.id))
 	]);
 	const removedRows = $derived(groups.importable.filter((r) => removed.has(r.chain.id)));
+	/** What the review would hold now: the tags step takes its decks out only when it is left. */
+	const leftForReview = $derived(inImport.length - (step === 'tags' ? tagOut.length : 0));
 	const listed = $derived(listing === 'in' ? inImport : removedRows);
 	const shown = $derived(queryRows(listed, query));
 	const narrowed = $derived(search.trim() !== '' || activeFacetCount(facets) > 0);
@@ -365,7 +360,7 @@ after removing decks asks first.
 
 	// ─── The import ──────────────────────────────────────────────────────────────
 	const plan = $derived(
-		planArkhamBuildImport(rows, removed, player.playerCode, date, Date.now(), addAnyway)
+		planArkhamBuildImport(rows, removed, ownerCode, date, Date.now(), addAnyway)
 	);
 	const barText = $derived(
 		[
@@ -389,54 +384,23 @@ after removing decks asks first.
 		void goToPage(1);
 	}
 
-	interface Done {
-		result: FreeDeckImportResult;
-		added: number;
-		updated: number;
-		/** The decks removed and added anyway for it, given back by an undo. */
-		removed: string[];
-		anyway: string[];
-	}
-	let result = $state.raw<Done | null>(null);
-
-	async function apply() {
+	function apply() {
 		confirming = false;
-		const final = planArkhamBuildImport(
-			rows,
-			removed,
-			player.playerCode,
-			date,
-			Date.now(),
-			addAnyway
-		);
-		const res = databaseStore.importFreeDecks(final);
-		if (!res) return;
-		result = {
-			result: res,
-			added: final.add.length,
-			updated: res.replaced.length,
-			removed: [...removed],
-			anyway: [...addAnyway]
-		};
-		edited = false;
-		selected.clear();
-		// The result and its Undo are at the top of the page.
-		await tick();
-		window.scrollTo({ top: 0 });
-	}
-
-	function undo() {
-		if (!result) return;
-		const done = result;
-		databaseStore.undoFreeDeckImport(done.result);
-		result = null;
-		removed.clear();
-		for (const id of done.removed) removed.add(id);
-		addAnyway.clear();
-		for (const id of done.anyway) addAnyway.add(id);
-		edited = true;
-		step = 'review';
-		toast.success(m.decks_arkham_build_undone());
+		const final = planArkhamBuildImport(rows, removed, ownerCode, date, Date.now(), addAnyway);
+		const updated = databaseStore.importFreeDecks(final);
+		if (updated === undefined) return;
+		const said = [
+			final.add.length
+				? m.decks_arkham_build_done_added({
+						count: final.add.length,
+						player: playerName(ownerCode)
+					})
+				: '',
+			updated ? m.decks_arkham_build_done_updated({ count: updated }) : ''
+		];
+		toast.success(said.filter(Boolean).join(' '));
+		leaving = true;
+		void goto(decksHref(ownerCode));
 	}
 </script>
 
@@ -469,31 +433,6 @@ after removing decks asks first.
 		</div>
 	{/if}
 {/snippet}
-
-{#if result}
-	<section
-		class="border-primary-300 dark:border-primary-600 mx-auto mb-6 flex max-w-2xl flex-col gap-3 rounded border bg-white/50 p-4 text-sm text-black dark:bg-black/30 dark:text-white"
-	>
-		<p class="font-semibold">{m.decks_arkham_build_done()}</p>
-		<ul class="flex list-disc flex-col gap-1 pl-5">
-			{#if result.added}<li>
-					{m.decks_arkham_build_done_added({ count: result.added, player: player.name })}
-				</li>{/if}
-			{#if result.updated}<li>
-					{m.decks_arkham_build_done_updated({ count: result.updated })}
-				</li>{/if}
-		</ul>
-		<div class="flex flex-wrap gap-2">
-			<Button
-				label={m.decks_arkham_build_open_decks({ player: player.name })}
-				highlighted
-				onClick={`/decks/${player.playerCode}`}
-			/>
-			<Button label={m.decks_arkham_build_undo()} icon={FaIconType.Reset} danger onClick={undo} />
-		</div>
-		<p class="text-primary-600 dark:text-primary-300 text-xs">{m.decks_arkham_build_undo_help()}</p>
-	</section>
-{/if}
 
 <section class="mx-auto mb-6 flex max-w-2xl flex-col items-center gap-3 text-center text-sm">
 	<div class="flex flex-wrap justify-center gap-2">
@@ -584,11 +523,8 @@ after removing decks asks first.
 		{@render pager(archiveShown, 'top')}
 		<ImportDeckTable>
 			{#each pageOf(archiveShown) as r (r.chain.id)}
-				{@const can = canAddAnyway(r.standing, player.playerCode)}
+				{@const can = r.standing.kind === 'recorded'}
 				{@const on = addAnyway.has(r.chain.id)}
-				{#snippet alreadyTheirs()}
-					<span>{m.decks_arkham_build_already_theirs({ player: player.name })}</span>
-				{/snippet}
 				{@render item(r, {
 					tick: can
 						? {
@@ -598,19 +534,18 @@ after removing decks asks first.
 							}
 						: null,
 					dimmed: !on,
-					onPress: can ? () => setRemoved([r.chain.id], on) : undefined,
-					action: r.standing.kind === 'recorded' && !can ? alreadyTheirs : undefined
+					onPress: can ? () => setRemoved([r.chain.id], on) : undefined
 				})}
 			{/each}
 		</ImportDeckTable>
 		{@render pager(archiveShown, 'bottom')}
 	{:else if step === 'upgrades'}
 		<div class="mb-4 flex max-w-3xl flex-col gap-2 text-sm text-black dark:text-white">
-			<p>{m.decks_arkham_build_upgrades_body({ count: groups.neverUpgraded.length })}</p>
+			<p>{m.decks_arkham_build_upgrades_body({ count: groups.unlikelyPlayed.length })}</p>
 		</div>
-		{@render pager(groups.neverUpgraded, 'top')}
+		{@render pager(groups.unlikelyPlayed, 'top')}
 		<ImportDeckTable>
-			{#each pageOf(groups.neverUpgraded) as r (r.chain.id)}
+			{#each pageOf(groups.unlikelyPlayed) as r (r.chain.id)}
 				{@const keep = !removed.has(r.chain.id)}
 				{@render item(r, {
 					tick: {
@@ -623,34 +558,34 @@ after removing decks asks first.
 				})}
 			{/each}
 		</ImportDeckTable>
-		{@render pager(groups.neverUpgraded, 'bottom')}
+		{@render pager(groups.unlikelyPlayed, 'bottom')}
 	{:else if step === 'tags'}
 		<div class="mb-4 flex max-w-3xl flex-col gap-2 text-sm text-black dark:text-white">
 			<p>{m.decks_arkham_build_tags_body()}</p>
 		</div>
 		<div class="mb-6 grid grid-cols-1 gap-x-6 gap-y-2 lg:grid-cols-2">
 			{#each tagCounts as [tag, count] (tag)}
-				{@const choice = tagChoices.get(tag)}
 				<div
 					class="border-primary-200 dark:border-primary-700 flex items-center gap-2 border-b pb-2"
 				>
-					<span
+					<Checkbox
+						small
+						hideLabel
+						label={m.decks_arkham_build_tag_keep({ tag: tag || m.decks_arkham_build_tag_none() })}
+						checked={!tagRemoved.has(tag)}
+						onChange={() => toggleTag(tag)}
+					/>
+					<button
+						type="button"
 						title={tag || undefined}
-						class="min-w-0 flex-1 truncate text-sm text-black dark:text-white {tag ? '' : 'italic'}"
+						class="min-w-0 flex-1 cursor-pointer truncate text-left text-sm text-black dark:text-white {tag
+							? ''
+							: 'italic'}"
+						onclick={() => toggleTag(tag)}
 					>
 						{tag || m.decks_arkham_build_tag_none()}
-					</span>
+					</button>
 					<span class="text-primary-500 dark:text-primary-400 text-xs tabular-nums">{count}</span>
-					<Button
-						label={m.decks_arkham_build_tag_keep()}
-						highlighted={choice === 'keep'}
-						onClick={() => setTag(tag, 'keep')}
-					/>
-					<Button
-						label={m.decks_arkham_build_tag_remove()}
-						highlighted={choice === 'remove'}
-						onClick={() => setTag(tag, 'remove')}
-					/>
 				</div>
 			{/each}
 		</div>
@@ -809,6 +744,7 @@ after removing decks asks first.
 						<Button
 							label={isOut ? m.decks_arkham_build_put_back() : m.decks_arkham_build_remove()}
 							icon={isOut ? FaIconType.Reset : FaIconType.Clear}
+							hideLabel
 							onClick={() => setRemoved([r.chain.id], !isOut)}
 						/>
 					{/snippet}
@@ -833,52 +769,24 @@ after removing decks asks first.
 	<div
 		class="border-primary-300 dark:border-primary-600 bg-primary-50/95 dark:bg-primary-900/95 sticky bottom-0 z-10 mt-4 flex flex-wrap items-center justify-end gap-3 border-t px-3 py-2 text-sm"
 	>
-		{#if step === 'archive'}
-			<span class="text-black dark:text-white">
-				{[
-					m.decks_arkham_build_bar_stay_out({ count: archiveOut }),
-					addAnyway.size ? m.decks_arkham_build_bar_anyway({ count: addAnyway.size }) : null
-				]
-					.filter(Boolean)
-					.join(', ')}
-			</span>
+		{#if step !== 'review'}
+			<span class="text-black dark:text-white"
+				>{m.decks_arkham_build_bar_left({ count: leftForReview })}</span
+			>
+			{#if step === 'upgrades'}
+				<Button
+					label={m.decks_arkham_build_keep_all()}
+					onClick={() => {
+						setRemoved(
+							groups.unlikelyPlayed.map((r) => r.chain.id),
+							false
+						);
+						nextStep();
+					}}
+				/>
+			{/if}
 			<Button
 				label={m.decks_arkham_build_continue()}
-				icon={FaIconType.RightSingle}
-				highlighted
-				onClick={nextStep}
-			/>
-		{:else if step === 'tags'}
-			<span class="text-black dark:text-white">
-				{m.decks_arkham_build_bar_tags({ count: tagOut.length })}
-			</span>
-			<Button
-				label={m.decks_arkham_build_continue()}
-				icon={FaIconType.RightSingle}
-				highlighted
-				onClick={nextStep}
-			/>
-		{:else if step === 'upgrades'}
-			<span class="text-black dark:text-white">
-				{m.decks_arkham_build_bar_never_upgraded({
-					out: neverUpgradedOut,
-					kept: groups.neverUpgraded.length - neverUpgradedOut
-				})}
-			</span>
-			<Button
-				label={m.decks_arkham_build_keep_all()}
-				onClick={() => {
-					setRemoved(
-						groups.neverUpgraded.map((r) => r.chain.id),
-						false
-					);
-					nextStep();
-				}}
-			/>
-			<Button
-				label={neverUpgradedOut
-					? m.decks_arkham_build_remove_and_continue({ count: neverUpgradedOut })
-					: m.decks_arkham_build_continue()}
 				icon={FaIconType.RightSingle}
 				highlighted
 				onClick={nextStep}
@@ -939,7 +847,7 @@ after removing decks asks first.
 	}}
 	onCancel={() => (pendingFile = null)}
 >
-	{m.decks_arkham_build_lose_choices()}
+	{m.decks_arkham_build_replace_body()}
 </ConfirmModal>
 
 <ConfirmModal
@@ -949,7 +857,7 @@ after removing decks asks first.
 	onConfirm={leave}
 	onCancel={() => (leaveTo = null)}
 >
-	{m.decks_arkham_build_lose_choices()}
+	{m.decks_arkham_build_leave_body()}
 </ConfirmModal>
 
 <Modal
@@ -967,13 +875,22 @@ after removing decks asks first.
 	isOpen={introOpen}
 	onClose={() => (introOpen = false)}
 	title={m.decks_arkham_build_intro_title()}
-	maxWidth="sm"
+	maxWidth="lg"
 >
-	<div class="flex flex-col gap-3 py-2 text-sm text-black dark:text-white">
+	<div class="flex flex-col gap-4 py-2 text-sm text-black dark:text-white">
 		<p>{m.decks_arkham_build_intro_body()}</p>
-		<ol class="list-decimal pl-5">
-			{#each steps as s (s)}
-				<li>{stepTitle[s]()}</li>
+		<ol class="flex flex-col gap-3">
+			{#each steps as s, i (s)}
+				<li class="flex gap-3">
+					<span
+						class="bg-primary-200 dark:bg-primary-700 flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold"
+						>{i + 1}</span
+					>
+					<div>
+						<p class="font-semibold">{stepTitle[s]()}</p>
+						<p class="text-primary-600 dark:text-primary-300">{stepExplained[s]()}</p>
+					</div>
+				</li>
 			{/each}
 		</ol>
 	</div>

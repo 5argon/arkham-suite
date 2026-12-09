@@ -18,6 +18,7 @@ on the line does, and the buttons at its end.
 		TABLE_ROW,
 		TABLE_ROW_TICKED,
 		TABLE_STAY_CELL,
+		TABLE_STAY_END_CELL,
 		TABLE_STAY_TICKED
 	} from '$lib/components/list-table';
 	import ImportStanding from './ImportStanding.svelte';
@@ -28,7 +29,7 @@ on the line does, and the buttons at its end.
 		kept: string;
 		/** arkham.build's problem with the deck, said for people. */
 		problem: string | null;
-		playerName: (playerCode: string) => string;
+		playerName: (playerCode: string | null) => string;
 		onView: () => void;
 		/** The step's tick in front of the deck: kept, added anyway or selected. `null` leaves its place
 		 *  empty, for a deck that can't be ticked among those that can. */
@@ -116,7 +117,7 @@ on the line does, and the buttons at its end.
 			{/each}
 		</span>
 	</td>
-	<td class="{TABLE_CELL} text-right">
+	<td class={[TABLE_CELL, TABLE_STAY_END_CELL, 'text-right', ticked && TABLE_STAY_TICKED]}>
 		<span class="inline-flex items-center gap-2">
 			<Button label={m.decks_page_view()} icon={FaIconType.Magnify} hideLabel onClick={onView} />
 			{#if action}{@render action()}{/if}

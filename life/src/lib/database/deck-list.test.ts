@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { deckCounts, deckListData, decksOf, type DeckListParams } from './deck-list';
+import { GUESTS, deckCounts, deckListData, decksOf, type DeckListParams } from './deck-list';
 import {
 	addDeck,
 	addFreeDecks,
@@ -102,12 +102,14 @@ describe('decksOf', () => {
 		expect(decksOf(doc, b)).toHaveLength(1);
 	});
 
-	it('counts each roster member’s decks, in all and of each kind', () => {
+	it('counts each roster member’s decks, in all and of each kind, then no player’s', () => {
 		const { doc, a, b } = build();
 		expect(deckCounts(doc)).toEqual([
 			{ playerCode: a, decks: 5, archive: 3, detached: 1, investigator: 1 },
 			// B's one deck is a campaign's, recorded without its list: tied to the campaign.
-			{ playerCode: b, decks: 1, archive: 1, detached: 0, investigator: 0 }
+			{ playerCode: b, decks: 1, archive: 1, detached: 0, investigator: 0 },
+			{ playerCode: null, decks: 0, archive: 0, detached: 0, investigator: 0 },
+			{ playerCode: GUESTS, decks: 0, archive: 0, detached: 0, investigator: 0 }
 		]);
 	});
 });

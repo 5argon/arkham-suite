@@ -1,40 +1,35 @@
 ---
-title: 'Detached Decks'
+title: 'Decks'
 order: 5
 ---
 
-The Decks page lists every deck a player has played. A deck is one of three kinds, and the row above the search picks which to show:
+The Decks page lists every deck in the database by whose it is. Open a player to see their decks. **No Player** has the decks nobody has, and **Guests** has the decks of people who are not on your player list.
 
-- **Campaign-tied decks** are in a campaign or a standalone of the Campaign Archive, with their cards or without.
+![Every deck in the database is on one Decks page. A campaign's deck and a detached deck of player A are on A's Decks, and count toward A's profile. Decks nobody was given are on No Player. A campaign's deck of a guest F is on Guests](./diagrams/decks-pages.svg)
+
+- **[Detached Decks](/guides/decks/detached)** — decks recorded without a campaign, and what they count toward.
+- **[Import from arkham.build](/guides/decks/arkham-build)** — every deck you keep on arkham.build, filtered down to the ones you played.
+- **[Moving, Removing and Exporting](/guides/decks/managing)** — give decks to another player, take them out, or save them to a file.
+- **[No Player and Guests](/guides/decks/no-player)** — the decks that count toward no profile.
+
+## Three kinds of deck
+
+The row above the search picks which kind to show.
+
+- **Campaign-tied decks** are in a campaign or a standalone of the Campaign Archive, with their cards or without. They are changed in the Campaign Archive.
 - **Detached decks** belong to no campaign or standalone.
 - **Detached investigator-only decks** record an investigator without the cards, outside any campaign or standalone.
 
-![A database holds players and play groups, one Compile Settings, the Campaign Archive and detached decks. Profiles are compiled from it. This page is about the detached decks](./diagrams/database-map-decks.svg)
+## Whose decks are where
 
-To record detached decks, open a player on the Decks page and press **Import from URLs**. Paste one deck link or ID per line. Each line brings in the deck's whole upgrade chain, so any version of the deck will do. Decks already recorded somewhere are skipped.
+- A player's page has their decks from the Campaign Archive and their detached decks. These count toward the player's profile.
+- **No Player** has the campaign decks nobody was given, and the detached decks moved or imported there.
+- **Guests** has the campaign decks of guests. A guest is someone in your campaigns who is not on your player list, such as a player you removed.
 
-The same window also takes **deck JSON files**, such as arkham.build's Export JSON of a deck. A file holds only that one version of the deck, so each one comes in alone, without its earlier versions or upgrades. arkham.build leaves the links to other versions out of the file even when the deck is an upgrade. Use a file only for a deck that has no link to paste.
+No Player and Guests count toward no profile. With one player and no decks on No Player or Guests, the Decks page opens that player's page right away.
 
-**Import from arkham.build** reads the data export of arkham.build, with every deck you keep there. [Import from arkham.build](/guides/decks/arkham-build) shows how to get the file and how the list works.
+## Finding a deck
 
-**Create Investigator-only Deck** records a play of an investigator without its deck. Use it for campaigns you remember playing but whose deck you no longer have. Set how many plays it stands for. The date is optional, and a play without a date still counts.
+Search matches the deck's name, its investigator or its campaign. Sort by date, investigator, XP, upgrades or name. **Filters** narrows the list by investigator, cards used, class, where the deck was recorded and campaign. **Tiles** shows each deck's banner in place of the table.
 
-## Exporting decks
-
-**Export All** saves every deck the list shows, after search and filters, as one JSON file. To pick decks yourself, tick **Enable selection**, tick the decks, then press **Export selected decks**. The file is in the same format as arkham.build's data export, with each deck's whole upgrade chain. **Import from arkham.build** on any player's Decks page reads it back.
-
-Investigator-only decks have no cards, so they are not exported. The file doesn't say who played a deck or the date you gave it. On import the decks go to the player you pick, dated by their last update.
-
-## Removing decks
-
-A detached deck's **Edit** button has **Remove**. To remove several at once, tick **Enable selection**, tick the decks, then press **Remove detached decks**. Decks in a campaign or standalone stay even when ticked. Remove those in the Campaign Archive.
-
-## What they count toward
-
-Detached decks count toward the player's deck and card stats on the Player Cards and Investigators pages of their profile. They count toward nothing a campaign log decides, such as clears, wins and losses, achievements or trauma. An investigator-only deck only counts as a play of its investigator.
-
-## Attaching a deck to a campaign later
-
-When you later import the same deck into a campaign, arkham.life finds the detached copy and asks to attach it. The campaign's deck takes its place. If the campaign's deck has no player yet, it takes the player of the detached deck.
-
-Investigator-only decks can't be matched that way. When a campaign gets a deck of the same investigator, they are listed unticked. Tick the ones that are this campaign's to attach them. Importing a `.ahlifecam` asks the same.
+A deck's name opens the deck. A campaign's name opens the campaign in the Campaign Archive.

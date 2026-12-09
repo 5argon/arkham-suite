@@ -351,6 +351,37 @@
 	"archive_deck_trauma_implied_insane": "Mental trauma reached their sanity of {sanity}, so they are driven insane. Lower it to bring them back.",
 	"archive_remove_player": "Remove Player",
 	"archive_remove_deck": "Remove Deck",
+	"archive_remove_deck_body_owner": "Moved to No Player, it stays in the database as a detached deck and no longer counts toward {player}'s profile. Delete takes it out of the database for good.",
+	"archive_remove_deck_body": "Moved to No Player, it stays in the database as a detached deck. Delete takes it out of the database for good.",
+	"archive_remove_deck_delete": "Delete",
+	"archive_remove_deck_to_no_player": "Move to No Player",
+	"archive_remove_deck_moved": "Moved the deck to No Player.",
+	"archive_remove_deck_deleted": "Deleted the deck.",
+	"archive_attach_detached": "Attach Detached Decks",
+	"archive_attach_detached_note": "Tick the detached decks played here and attach them. A deck keeps its player when they play here, and has no player otherwise.",
+	"archive_attach_detached_owners": "Whose detached decks",
+	"archive_attach_detached_empty": "No detached decks to attach.",
+	"archive_attach_detached_select_shown": "Select all shown",
+	"archive_attach_detached_confirm": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Attach 1 deck",
+				"countPlural=other": "Attach {count} decks"
+			}
+		}
+	],
+	"archive_attach_detached_done": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Attached 1 deck.",
+				"countPlural=other": "Attached {count} decks."
+			}
+		}
+	],
 	"archive_table_name": "Name",
 	"archive_table_campaign": "Campaign",
 	"archive_table_scenario": "Scenario",
