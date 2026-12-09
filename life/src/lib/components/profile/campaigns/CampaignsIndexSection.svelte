@@ -8,6 +8,6 @@
 
 <ProfilePane title={m.campaigns_index_page_title()} needs="campaigns" nav={campaignsNav}>
 	{#snippet children(data)}
-		<ProfileWidgets rows={data.settings.pageLayouts.campaignsHome} payload={data} />
+		<ProfileWidgets rows={data.settings.pageLayouts.campaignsHome} payload={data} soloSwitch />
 	{/snippet}
 </ProfilePane>

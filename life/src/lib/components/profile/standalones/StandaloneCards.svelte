@@ -1,8 +1,8 @@
-<!-- @component The cards a standalone scenario can add to a deck, as full scans the way the reward widget shows its reward card: earned ones lit and unearned ones dimmed, each with the difficulties it was earned on and how many times (hovering adds the card it comes from),. -->
+<!-- @component Cards a standalone can add to a deck, as full scans the way the reward widget shows its reward card: earned ones lit and unearned ones dimmed, each with the difficulties it was earned on and how many times (hovering adds the card it comes from). -->
 <script lang="ts">
 	import type { Card } from '@5argon/arkham-kohaku';
 	import type { Difficulty } from '$lib/campaign/profile/profile-settings';
-	import type { StandaloneRules } from '$lib/campaign/standalones/rules';
+	import type { EarnableCard } from '$lib/campaign/standalones/standalone-cards';
 	import { ALL_DIFFICULTIES } from '$lib/campaign/profile/profile-settings';
 	import { tallyDetail } from '$lib/campaign/utils/difficulty';
 	import type { Tally } from '$lib/campaign/utils/tally';
@@ -15,22 +15,15 @@
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
-	let {
-		rules,
-		tallies
-	}: {
-		rules: StandaloneRules | null;
-		tallies: Record<string, Tally> | null;
-	} = $props();
+	let { cards }: { cards: EarnableCard[] } = $props();
 
 	type Item = { card: Card; count: number; tally: Tally | null; from: string | null };
 	const items = $derived(
-		(rules?.cards ?? []).flatMap((r): Item[] => {
+		cards.flatMap((r): Item[] => {
 			const card = cardByCode(r.code);
 			if (!card) return [];
-			const tally = tallies?.[r.code] ?? null;
 			const from = r.from ? (cardByCode(r.from)?.name ?? null) : null;
-			return [{ card, count: tally?.total ?? 0, tally, from }];
+			return [{ card, count: r.tally?.total ?? 0, tally: r.tally, from }];
 		})
 	);
 

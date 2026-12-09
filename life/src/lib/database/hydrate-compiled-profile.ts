@@ -80,7 +80,6 @@ export function hydrateCompiledProfile(file: CompiledProfileFile): ProfilePayloa
 			})
 		},
 		clearGrid: withFamilyName(p.clearGrid),
-		trueSoloClearGrid: withFamilyName(p.trueSoloClearGrid),
 		winLossRecord: withFamilyName(p.winLossRecord),
 		endings: p.endings.map((e) => ({
 			...e,

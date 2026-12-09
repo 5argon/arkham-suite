@@ -21,6 +21,9 @@ export interface ProfileContext {
 	/** The switch to and from the shown player's solo play view: whether it shows, and the URL prefix of the
 	 *  other view. Null when the player has none, and for a play group. */
 	readonly solo: { on: boolean; other: string } | null;
+	/** In the solo play view, when the profile counts true solo apart: the payload over the player's
+	 *  true solo plays alone. */
+	readonly trueSolo: ProfilePayload | null;
 	/** The viewer hides campaigns this profile shows (`spoiler-mode`): `payload.settings` has them
 	 *  off. */
 	readonly campaignsHiddenByViewer: boolean;

@@ -49,7 +49,7 @@
 	"cards_single_bought_at": "Bought at {xp} XP earned",
 	"cards_single_bought_list": "Decks that bought it",
 	"cards_subpage_title": "{name} – arkham.life",
-	"cards_subpage_empty": "No widgets here yet. Add some with Customize.",
+	"cards_subpage_empty": "No widgets here yet.",
 	"cards_utilization_used": "{percent}% used ({played} / {total})",
 	"cards_utilization_over": "{percent}% or more",
 	"cards_usage_unplayed": "Not played yet",

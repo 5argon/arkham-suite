@@ -7,8 +7,10 @@ import { resolveTasks, withResolvedTasks } from '$lib/campaign/campaigns/tdc-tas
 import * as m from '$lib/paraglide/messages.js';
 import {
 	achievementInferScope,
+	achievementsFor,
 	getCampaignLog,
-	standaloneScenarios
+	standaloneScenarios,
+	type CampaignLog
 } from '@5argon/arkham-campaign-data';
 import type { CardCode, Product } from '@5argon/arkham-kohaku';
 import {
@@ -80,7 +82,12 @@ import { buildRewards } from '$lib/campaign/rewards/rewards';
 import { standaloneKey } from '$lib/campaign/standalones/define';
 import { buildStandaloneBespoke } from '$lib/campaign/standalones/registry';
 import { isCoreOnlyCampaign } from '$lib/campaign/utils/deck-purity';
-import { familyOf } from '$lib/campaign/records/campaign-family';
+import {
+	achievementFamilyOf,
+	familyOf,
+	isReturnToCode
+} from '$lib/campaign/records/campaign-family';
+import { GROUPED_CAMPAIGNS, campaignGroupOf } from '$lib/campaign/utils/campaign-group';
 import { difficultyOf } from '$lib/campaign/records/play';
 import { applyTskTierResolutionInference } from '$lib/campaign/campaigns/tsk/rules';
 import {
@@ -94,6 +101,7 @@ import {
 	layoutsShown,
 	resolveProfileSettings,
 	shows,
+	type CampaignGroup,
 	type Difficulty,
 	type ProfileSettings
 } from '$lib/campaign/profile/profile-settings';
@@ -173,22 +181,16 @@ interface ProfileScope extends Who {
 	showLogSheets: boolean;
 	/** Killed and insane investigators as photos on the log sheet. */
 	killedAndInsanePhotos: boolean;
-	/** The solo play view also counts true solo plays alone, for the widgets with a switch. */
-	trueSoloApart: boolean;
 }
 
 function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
 	const settings = resolveProfileSettings(doc.profileSettings);
 	const combine = settings.combineReturnTo === true;
-	const { code, solo } = parseSubjectKey(key);
+	const { code, view } = parseSubjectKey(key);
 	return {
 		playerCodes: subjectCodes(doc, code),
-		playMode: solo
-			? 'solo'
-			: settings.separateSolo && settings.excludeSoloFromMain
-				? 'multiplayer'
-				: 'all',
-		trueSoloApart: solo && settings.separateTrueSolo,
+		playMode:
+			view ?? (settings.separateSolo && settings.excludeSoloFromMain ? 'multiplayer' : 'all'),
 		trackedProducts: trackedProductList(settings.untrackedProducts),
 		trackedDifficulties: settings.trackedDifficulties,
 		showStandalones: settings.showStandalones,
@@ -202,12 +204,19 @@ function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
 	};
 }
 
+/** A profile of solo plays alone. */
+const soloMode = (who: Who): boolean => who.playMode === 'solo' || who.playMode === 'trueSolo';
+
 /** A play that counts for `who`: one they took part in, of the player count their profile counts. */
 function campaignInSubject(c: DocCampaign, who: Who): boolean {
 	const { playerCodes } = who;
 	return (
 		(playerCodes === null || c.participants.some((p) => playerCodes.has(p.playerCode))) &&
-		playModeCounts(who.playMode, resolvePlayerCount(c.playerCount, c.participants.length))
+		playModeCounts(
+			who.playMode,
+			resolvePlayerCount(c.playerCount, c.participants.length),
+			c.multiHanded
+		)
 	);
 }
 
@@ -368,11 +377,42 @@ function insertedSideStories(
 
 /** Build achievements data (families / custom / coverage). With `hideTiers`, an unearned achievement
  *  that needs a difficulty outside them is left out, from the totals too. */
+/** Each grouped campaign's achievement families, in the order the chapters list them, with their
+ *  group. */
+const ACHIEVEMENT_ORDER: ReadonlyMap<string, { index: number; group: CampaignGroup }> = (() => {
+	const out = new Map<string, { index: number; group: CampaignGroup }>();
+	for (const campaign of GROUPED_CAMPAIGNS) {
+		const log = getCampaignLog(campaign);
+		const group = campaignGroupOf(campaign);
+		if (!log || !group) continue;
+		for (const a of achievementsFor(log)) {
+			const family = achievementFamilyOf(log, a.def.family);
+			if (!out.has(family)) out.set(family, { index: out.size, group });
+		}
+	}
+	return out;
+})();
+
+/** The campaigns the profile tracks, as the Campaign Outcomes rows list them. */
+function trackedCampaignLogs(scope: ProfileScope): CampaignLog[] {
+	return GROUPED_CAMPAIGNS.flatMap((campaign) => {
+		const log = getCampaignLog(campaign);
+		return log &&
+			campaignTracked(campaign, scope.trackedProducts) &&
+			!(scope.hideReturnTo && isReturnToCode(familyOf(log)))
+			? [log]
+			: [];
+	});
+}
+
+/** Every tracked campaign's achievements, earned or not, by chapter in release order; a campaign
+ *  outside the chapters (played anyway) after them. */
 function buildAchievementsData(
 	records: CampaignRecord[],
-	hideTiers: Difficulty[] | null
+	hideTiers: Difficulty[] | null,
+	listed: readonly CampaignLog[]
 ): ProfileAchievementsData {
-	const byFamily = aggregateOfficialTiered(records);
+	const byFamily = aggregateOfficialTiered(records, listed);
 	const families: ProfileFamily[] = [...byFamily.entries()]
 		.map(
 			([family, all]) =>
@@ -385,6 +425,7 @@ function buildAchievementsData(
 		.map(([family, list]) => ({
 			family,
 			name: familyName(family),
+			group: ACHIEVEMENT_ORDER.get(family)?.group ?? null,
 			earned: list.filter((e) => e.earned).length,
 			total: list.length,
 			achievements: list.map((e) => ({
@@ -407,7 +448,11 @@ function buildAchievementsData(
 					: {})
 			}))
 		}))
-		.sort((a, b) => a.name.localeCompare(b.name));
+		.sort(
+			(a, b) =>
+				(ACHIEVEMENT_ORDER.get(a.family)?.index ?? Infinity) -
+					(ACHIEVEMENT_ORDER.get(b.family)?.index ?? Infinity) || a.name.localeCompare(b.name)
+		);
 	return { families };
 }
 
@@ -551,14 +596,12 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 	const shown = scope.showStandalones;
 	const apart = scope.separateStandaloneMode;
 	return {
-		achievements: records.length
-			? buildAchievementsData(
-					records,
-					scope.hideUntrackedAchievements ? scope.trackedDifficulties : null
-				)
-			: { families: [] },
+		achievements: buildAchievementsData(
+			records,
+			scope.hideUntrackedAchievements ? scope.trackedDifficulties : null,
+			trackedCampaignLogs(scope)
+		),
 		clearGrid: grid,
-		trueSoloClearGrid: scope.trueSoloApart ? clearGrid(records.filter((r) => !r.multiHanded)) : [],
 		winLossRecord: buildWinLossRecord(records, mergeReturnTo, hideReturnTo),
 		endings: buildEndings(
 			records,
@@ -688,7 +731,7 @@ function buildCardsSegment(doc: DatabaseDocument, who: Who): CardsScan {
 	}
 	const freeDeckDates: Record<string, number | null> = {};
 	// A free deck was played by no count of players the profile knows: never solo.
-	for (const deck of who.playMode === 'solo' ? [] : doc.freeDecks) {
+	for (const deck of soloMode(who) ? [] : doc.freeDecks) {
 		if (!deckInSubject(deck.ownerCode, playerCodes)) continue;
 		freeDeckDates[deck.id] = deck.date;
 		scanDeck(deck, {
@@ -837,7 +880,7 @@ function sheetToken(c: DocCampaign): string {
 function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 	const { trackedProducts, trackedDifficulties, mergeReturnTo, hideReturnTo } = scope;
 	const parts: string[] = [
-		`mode:${scope.playMode}:${scope.trueSoloApart ? 1 : 0}`,
+		`mode:${scope.playMode}`,
 		trackedProducts === null ? 'ALL' : [...trackedProducts].sort().join(','),
 		[...trackedDifficulties].sort().join(','),
 		`merge:${mergeReturnTo ? 1 : 0}:${hideReturnTo ? 1 : 0}`,
@@ -893,7 +936,7 @@ function cardsSig(doc: DatabaseDocument, who: Who): string {
 		// Its decks' teammates are anyone's.
 		if (own) parts.push(['T', c.id, playInvestigators(c).join(',')].join('§'));
 	}
-	for (const d of who.playMode === 'solo' ? [] : doc.freeDecks) {
+	for (const d of soloMode(who) ? [] : doc.freeDecks) {
 		if (!deckInSubject(d.ownerCode, playerCodes)) continue;
 		parts.push(['F', d.id, d.date ?? '', deckToken(d)].join('§'));
 	}
@@ -1103,6 +1146,6 @@ export function buildSubjectPayload(doc: DatabaseDocument, key: string): Profile
 		layoutsShown(resolveProfileSettings(doc.profileSettings)),
 		buildSubjectIdentity(doc, key),
 		subjectMemberCodes(doc, key),
-		parseSubjectKey(key).solo
+		parseSubjectKey(key).view !== null
 	);
 }

@@ -20,7 +20,7 @@ import { manualTickKey } from '../records/recorded-state';
 import { tskTrustAchievements } from '../campaigns/tsk/rules';
 import { achievementFamilyOf } from '../records/campaign-family';
 import { tierTracked } from '../records/tracking';
-import type { Difficulty } from '../profile/profile-settings';
+import type { CampaignGroup, Difficulty } from '../profile/profile-settings';
 
 /** One sub-item of a `list` achievement (e.g. each survivor in "There and Back Again"). */
 export interface ProfileAchievementItem {
@@ -43,6 +43,8 @@ export interface ProfileFamilyAchievement {
 export interface ProfileFamily {
 	family: string;
 	name: string;
+	/** The chapter group it is listed under; null for a campaign outside them. */
+	group: CampaignGroup | null;
 	earned: number;
 	total: number;
 	achievements: ProfileFamilyAchievement[];
@@ -124,11 +126,30 @@ export interface AchievementTierStats {
 	items?: Record<string, boolean>;
 }
 
-/** Lifetime state per (family, achievement), grouped by family. */
+/** Lifetime state per (family, achievement), grouped by family. The achievements of `listed`
+ *  campaigns are there even when none of `records` played them, none earned. */
 export function aggregateOfficialTiered(
-	records: CampaignRecord[]
+	records: CampaignRecord[],
+	listed: readonly CampaignLog[] = []
 ): Map<string, AchievementTierStats[]> {
 	const byKey = new Map<string, AchievementTierStats & { _tiers: Set<string> }>();
+	for (const log of listed)
+		for (const a of achievementsFor(log)) {
+			const family = achievementFamilyOf(log, a.def.family);
+			const key = `${family}::${a.def.id}`;
+			if (byKey.has(key)) continue;
+			const isList = a.def.type === 'list' && Array.isArray(a.def.items);
+			byKey.set(key, {
+				def: a.def,
+				en: a.en,
+				family,
+				earned: false,
+				earnCount: 0,
+				earnedDifficulties: [],
+				_tiers: new Set(),
+				...(isList ? { items: {} } : {})
+			});
+		}
 	for (const rec of records) {
 		const log = getCampaignLog(rec.campaignCode);
 		if (!log) continue;

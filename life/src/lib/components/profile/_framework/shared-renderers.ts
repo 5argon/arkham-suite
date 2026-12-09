@@ -117,6 +117,8 @@ import StandalonePlays from '../standalones/StandalonePlays.svelte';
 import StandaloneReward from '../standalones/StandaloneReward.svelte';
 import StandaloneSources from '../standalones/StandaloneSources.svelte';
 import StandaloneCards from '../standalones/StandaloneCards.svelte';
+import StandalonesCards from '../standalones/StandalonesCards.svelte';
+import { pageCards, standaloneCardGroups } from '$lib/campaign/standalones/standalone-cards';
 import StandaloneEndings from '../standalones/StandaloneEndings.svelte';
 import ChallengeScore from '../standalones/side/ChallengeScore.svelte';
 import { standaloneText } from '../standalones/side/text';
@@ -210,14 +212,12 @@ const campaignPages = (c: RenderContext): Set<string> =>
 	new Set(c.payload.clearGrid.map((r) => r.family));
 
 /** Which endings each campaign reached. Campaign Overview counts the clears, so the title doesn't. */
-/** The campaign clear grid; in a solo play view switched to true solo, over true solo plays alone. */
+/** The campaign clear grid, of one chapter or both. */
 function clearGrid(chapter?: 1 | 2): WidgetRenderer {
 	const inChapterRow = (r: ClearGridRow) => inChapter(r.family, chapter);
 	return {
 		...widget(CampaignClearGrid, (c) => ({
-			grid: c
-				.slice(c.trueSoloOnly ? c.payload.trueSoloClearGrid : c.payload.clearGrid)
-				.filter(inChapterRow),
+			grid: c.slice(c.payload.clearGrid).filter(inChapterRow),
 			trackedDifficulties: c.payload.settings.trackedDifficulties,
 			endings: c.slice(c.payload.endings),
 			pageFamilies: campaignPages(c)
@@ -675,8 +675,18 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		challengeBlob: pageChallenge(c) ? (c.blob as ChallengeBlob | null) : null
 	})),
 	standaloneCards: widget(StandaloneCards, (c) => ({
-		rules: pageRules(c),
-		tallies: (c.blob as StandalonePageBlob | null)?.cards ?? null
+		cards: pageCards(pageKey(c) ?? '', (c.blob as StandalonePageBlob | null)?.cards)
+	})),
+	standalonesCards: widget(StandalonesCards, (c) => ({
+		groups: standaloneCardGroups(
+			standaloneTiles(
+				c.payload.standalones,
+				trackedProductList(c.payload.settings.untrackedProducts),
+				c.payload.settings.trackChallenges
+			),
+			c.payload.standaloneBespoke,
+			c.payload.rewards
+		)
 	})),
 	challengeScore: widget(
 		ChallengeScore,

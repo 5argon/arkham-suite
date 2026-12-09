@@ -14,6 +14,7 @@ import { databaseStore } from '$lib/database/database.svelte';
 import { errorMessage } from '$lib/database/error-message';
 import { readDataFile } from '$lib/database/file-format';
 import { hydrateCompiledProfile } from '$lib/database/hydrate-compiled-profile';
+import type { SoloView } from '$lib/profile/play-mode';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
 import type { ProfileScope } from '$lib/profile/profile-scope';
 import { downloadHostedProfile } from './download';
@@ -94,25 +95,31 @@ class Viewer {
 		return file ? [file.subject, ...(file.subProfiles ?? []).map((s) => s.subject)] : [];
 	}
 
-	/** Whether a file carries the solo play view of its subject or of one of its sub-profiles. */
-	hasSolo(file: CompiledProfileFile, playerCode: string): boolean {
-		return !!partOf(file, playerCode)?.solo;
+	/** Whether a file carries a view (the solo play view, or its true solo plays alone) of its subject
+	 *  or of one of its sub-profiles. */
+	hasSolo(file: CompiledProfileFile, playerCode: string, view: SoloView = 'solo'): boolean {
+		return !!partOf(file, playerCode)?.[view];
 	}
 
 	/**
 	 * The payload of a file or one of its sub-profiles (or the solo play view of either), hydrated once. Null when that sub-profile is
 	 * not in it or it fails to hydrate. Writes no reactive state, so it is safe from a `$derived`.
 	 */
-	payload(file: CompiledProfileFile, sub: string | null, solo = false): ProfilePayload | null {
+	payload(
+		file: CompiledProfileFile,
+		sub: string | null,
+		view: SoloView | null = null
+	): ProfilePayload | null {
 		const part = partOf(file, sub);
-		if (!part || (solo && !part.solo)) return null;
+		const body = part && (view ? part[view] : part.profile);
+		if (!part || !body) return null;
 		let cache = this.#hydrated.get(file);
 		if (!cache) this.#hydrated.set(file, (cache = new Map()));
-		const key = `${sub ?? ''}${solo ? '-solo' : ''}`;
+		const key = `${sub ?? ''}-${view ?? ''}`;
 		if (!cache.has(key)) {
 			let payload: ProfilePayload | null = null;
 			try {
-				payload = hydrateCompiledProfile(solo ? { ...part, profile: part.solo! } : part);
+				payload = hydrateCompiledProfile({ ...part, profile: body });
 			} catch (e) {
 				console.error(`Profile ${part.subject.playerCode} could not be hydrated`, e);
 			}

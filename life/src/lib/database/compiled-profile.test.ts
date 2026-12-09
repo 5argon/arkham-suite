@@ -67,6 +67,7 @@ function payload(): ProfilePayload {
 				{
 					family: 'eoe',
 					name: 'Edge of the Earth',
+					group: 'chapterOne',
 					earned: 0,
 					total: 1,
 					achievements: [
@@ -94,7 +95,6 @@ function payload(): ProfilePayload {
 			} as never
 		],
 		soloView: false,
-		trueSoloClearGrid: [],
 		winLossRecord: [
 			{
 				family: 'eoe',
@@ -385,10 +385,13 @@ describe('compiled profile file (envelope)', () => {
 
 	it("carries a player's solo play view beside their profile, and a sub-profile's beside its own", () => {
 		const solo: ProfilePayload = { ...main(), soloView: true };
-		const file = makeCompiledProfileFile({ payload: main(), solo }, compiledAt, [
+		const trueSolo: ProfilePayload = { ...solo, campaigns: [] };
+		const file = makeCompiledProfileFile({ payload: main(), solo, trueSolo }, compiledAt, [
 			{ payload: main(), solo }
 		]);
 		expect(file.solo).toEqual(stripCompiledProfile(solo));
+		expect(file.trueSolo).toEqual(stripCompiledProfile(trueSolo));
+		expect(file.subProfiles?.[0]).not.toHaveProperty('trueSolo');
 		expect(file.subProfiles?.[0].solo).toEqual(stripCompiledProfile(solo));
 		expect(makeCompiledProfileFile({ payload: main() }, compiledAt)).not.toHaveProperty('solo');
 	});

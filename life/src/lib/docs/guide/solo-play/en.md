@@ -18,7 +18,7 @@ A detached deck has no player count, so it is never solo. It counts only outside
 
 ## The solo play view
 
-The **Solo** button sits beside the player's profile, next to the switch between their profiles and sub-profiles. Press it on any page to see that page in the solo play view. Press it again to go back. It stays on as you move between pages, and between the player sub-profiles that have one.
+The **Solo** button, a 1 with the investigator icon, sits beside the player's profile, next to the switch between their profiles and sub-profiles. Press it on any page to see that page in the solo play view. Press it again to go back. It stays on as you move between pages, and between the player sub-profiles that have one.
 
 Everything in the solo play view counts solo plays only: Campaigns, Standalones, Player Cards and Investigators. A campaign, card or investigator lights up only when a solo play reached it.
 
@@ -36,8 +36,8 @@ At first, solo plays also count in the player's own profile and in their play gr
 
 ## True Solo Only
 
-**Track True Solo / Multi-Handed Solo separately** puts a switch on the solo play view's widgets that can count true solo plays alone. One switch moves them all, on every page of the solo play view.
+**Track True Solo / Multi-Handed Solo separately** puts a switch on every widget of the top pages in the solo play view: the profile home, and the Campaigns, Standalones, Player Cards and Investigators pages. True Solo Only counts the plays of one player with one deck, so the widget shows what the player did with a single investigator. One switch moves them all, on every top page.
 
-So far this is Campaign Outcomes and its Chapter 1 and Chapter 2 versions.
+The pages under them, such as a campaign's or a card's own page, count every solo play.
 
 ![Campaign Outcomes in the solo play view. With True Solo + Multi-Handed Solo, The Path to Carcosa has a two-handed play. With True Solo Only it is gone](./true-solo.webp)

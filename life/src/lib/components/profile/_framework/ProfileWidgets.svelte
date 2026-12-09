@@ -21,6 +21,7 @@
 	import { standaloneScope } from './standalone-scope.svelte';
 	import SoloScopeSwitch from './SoloScopeSwitch.svelte';
 	import { soloScope } from './solo-scope.svelte';
+	import { getProfileContext } from './profile-context';
 
 	let {
 		rows,
@@ -30,7 +31,8 @@
 		classFilter = null,
 		stat = null,
 		investigator = null,
-		card = null
+		card = null,
+		soloSwitch = false
 	}: {
 		rows: ProfileRow[];
 		payload: ProfilePayload;
@@ -46,7 +48,12 @@
 		investigator?: string | null;
 		/** Set on a player card's page: its canonical code. */
 		card?: string | null;
+		/** A top page of a section: in the solo play view, when the profile counts true solo apart,
+		 *  every widget can show the player's true solo plays alone. */
+		soloSwitch?: boolean;
 	} = $props();
+
+	const profile = getProfileContext();
 
 	const family = $derived(campaign?.family ?? null);
 	const settings = $derived(payload.settings);
@@ -70,9 +77,9 @@
 		settings.separateStandaloneMode &&
 		(def.standaloneScoped === true ||
 			(standaloneParsed?.catalogue === 'side' && !UNSCOPED.includes(def.id)));
-	/** A solo play view that counts true solo apart: the widgets that can carry the switch. */
-	const soloScopable = (def: WidgetDef): boolean =>
-		payload.soloView && settings.separateTrueSolo && def.soloScoped === true;
+	/** The page's widgets carry the True Solo Only switch: a top page in a solo play view that counts
+	 *  true solo apart. */
+	const soloScopable = $derived(soloSwitch && !!profile?.trueSolo);
 	const blobs = $derived(
 		standalone
 			? {
@@ -136,11 +143,12 @@
 
 	function context(slot: WidgetSlot, def: WidgetDef): RenderContext {
 		const modeOnly = scopable(def) && standaloneScope.modeOnly;
-		const trueSoloOnly = soloScopable(def) && soloScope.trueSoloOnly;
+		// True Solo Only shows the page over the player's true solo plays alone.
+		const shown = soloScopable && soloScope.trueSoloOnly ? profile.trueSolo! : payload;
 		const logOnly =
 			settings.logOnly === true || campaignLogOnly || slot.config?.ignoreNonLog === true;
 		return {
-			payload,
+			payload: shown,
 			def,
 			slot,
 			family,
@@ -150,7 +158,6 @@
 			card,
 			blob: blobs ? (modeOnly ? blobs.mode : blobs.all) : campaignBlob,
 			modeOnly,
-			trueSoloOnly,
 			ctx: {
 				family,
 				scenario: def.scenario ?? null,
@@ -180,8 +187,13 @@
 			scenario={def.scenario ?? null}
 			search={chapterSearch(renderer.search?.(c) ?? null, c)}
 		>
-			{#if scopable(def)}<StandaloneScopeSwitch />{/if}
-			{#if soloScopable(def)}<SoloScopeSwitch />{/if}
+			{#if scopable(def) || soloScopable}
+				<!-- Both switches stack close together, apart from the widget. -->
+				<div class="mb-3 space-y-1.5">
+					{#if scopable(def)}<StandaloneScopeSwitch />{/if}
+					{#if soloScopable}<SoloScopeSwitch />{/if}
+				</div>
+			{/if}
 			{#if def.nonLog === 'full' && c.ctx.logOnly}
 				<NonLogPlaceholder />
 			{:else}

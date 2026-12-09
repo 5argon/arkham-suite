@@ -1,7 +1,7 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"standalones_index_title": "Standalones – arkham.life",
-	"standalones_index_empty": "No standalone-mode plays recorded yet. Create one from the archive with “New Standalone Archive”.",
+	"standalones_index_empty": "No standalones played yet.",
 	"standalones_detail_title": "{name} – arkham.life",
 	"standalones_detail_title_fallback": "Standalone – arkham.life",
 	"standalones_detail_unknown": "No standalone play recorded for this scenario.",
@@ -20,6 +20,8 @@
 	"standalones_sources_campaigns_heading": "Campaigns it was a side-story in",
 	"standalones_plays_inside": "Side-story in {campaign}",
 	"standalones_endings_empty": "No ending recorded yet.",
+	"standalones_cards_coverage": "{percent}% earned ({played} / {total})",
+	"standalones_cards_empty": "No tracked standalone adds a card to a deck.",
 	"standalones_cards_never": "Never earned",
 	"standalones_cards_times": "Earned {times}",
 	"standalones_challenge_upgraded": "Upgraded",

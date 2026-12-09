@@ -214,6 +214,7 @@
 					href={soloHref}
 					data-sveltekit-reset="false"
 					data-sveltekit-replacestate
+					aria-label={m.framework_page_solo()}
 					aria-current={solo.on ? 'true' : undefined}
 					onclick={(e) => {
 						tip.hide();
@@ -223,12 +224,12 @@
 					onmouseenter={(e) =>
 						tip.showText(solo.on ? m.framework_page_solo_on() : m.framework_page_solo_off(), e)}
 					onmouseleave={tip.hide}
-					class="flex shrink-0 items-center justify-center border px-3 font-medium {stuck
+					class="flex shrink-0 items-center justify-center gap-0.5 border px-3 font-medium {stuck
 						? 'min-h-7 rounded-lg text-xs'
 						: 'min-h-9 rounded-xl text-sm'} {solo.on
 						? 'border-secondary-500 bg-secondary-500 dark:bg-secondary-600 text-white'
 						: 'border-primary-300 dark:border-primary-600 dark:bg-primary-950/40 hover:border-secondary-500 dark:hover:border-secondary-400 bg-white/70 text-black dark:text-white'}"
-					>{m.framework_page_solo()}</a
+					><span class="tabular-nums">1</span><ArkhamIcon icon="[per_investigator]" /></a
 				>
 			{/if}
 			{#if scrolled}

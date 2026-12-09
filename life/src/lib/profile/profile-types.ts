@@ -407,8 +407,6 @@ export interface MetaSegment {
 export interface LogsSegment {
 	achievements: ProfileAchievementsData;
 	clearGrid: ClearGridRow[];
-	/** In a solo play view that counts true solo apart: `clearGrid` over true solo plays alone; else empty. */
-	trueSoloClearGrid: ClearGridRow[];
 	winLossRecord: WinLossRecord[];
 	endings: CampaignEndings[];
 	scenarios: CampaignScenarios[];

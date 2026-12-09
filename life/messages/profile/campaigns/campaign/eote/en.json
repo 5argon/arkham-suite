@@ -1,6 +1,6 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"campaign_eote_city_empty": "Record which version you faced (and its victory display & resolution) in each play's Extra tab to fill this in.",
+	"campaign_eote_city_empty": "No version of the city recorded yet.",
 	"campaign_eote_city_version_label": "Version {version}",
 	"campaign_eote_fatal_played_once": "Played once",
 	"campaign_eote_fatal_played_twice": "Played twice",

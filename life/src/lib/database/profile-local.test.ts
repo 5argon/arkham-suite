@@ -551,23 +551,31 @@ describe('solo plays', () => {
 		expect(buildSubjectPayload(doc, soloSubjectKey(aCode)).cardsInPlay['01021']).toBe(1);
 	});
 
-	it('a multi-handed solo is solo, and true solo alone is counted only when asked', () => {
+	it('a multi-handed solo is solo, but not true solo', () => {
 		const { doc, aCode, c1 } = build();
-		doc.profileSettings = solo();
-		const key = soloSubjectKey(aCode);
-		expect(buildSubjectPayload(doc, key).trueSoloClearGrid).toEqual([]);
-
 		doc.profileSettings = solo({ separateTrueSolo: true });
-		const trueSolo = buildSubjectPayload(doc, key);
-		expect(trueSolo.trueSoloClearGrid).toEqual(trueSolo.clearGrid);
+		const soloKey = soloSubjectKey(aCode);
+		const trueKey = soloSubjectKey(aCode, 'trueSolo');
+		expect(buildSubjectPayload(doc, trueKey).campaigns.map((c) => c.id)).toEqual([c1.id]);
 
 		updateRecordGeneral(doc, c1.id, { multiHanded: true });
-		const handed = buildSubjectPayload(doc, key);
-		expect(handed.campaigns.map((c) => c.id)).toEqual([c1.id]);
-		const plays = (rows: typeof handed.clearGrid) => rows.find((r) => r.family === 'notz')?.plays;
-		expect([plays(handed.clearGrid), plays(handed.trueSoloClearGrid)]).toEqual([1, 0]);
-		// Only the solo play view counts it apart.
-		expect(buildSubjectPayload(doc, aCode).trueSoloClearGrid).toEqual([]);
+		expect(buildSubjectPayload(doc, soloKey).campaigns.map((c) => c.id)).toEqual([c1.id]);
+		const trueSolo = buildSubjectPayload(doc, trueKey);
+		expect(trueSolo.soloView).toBe(true);
+		expect(trueSolo.campaigns).toEqual([]);
+		expect(trueSolo.cardsInPlay['01021']).toBeUndefined();
+	});
+
+	it('lists every tracked campaign among the achievements, played or not, by chapter in order', () => {
+		const { doc, aCode } = build();
+		doc.profileSettings = solo();
+		// Anna played no solo campaign but the Night of the Zealot, which is solo.
+		const families = buildSubjectPayload(doc, soloSubjectKey(aCode)).achievements.families;
+		expect(families.length).toBeGreaterThan(10);
+		expect(families[0]).toMatchObject({ family: 'notz', group: 'chapterOne' });
+		expect(families.find((f) => f.family === 'dwl')).toMatchObject({ earned: 0 });
+		const groups = families.map((f) => f.group);
+		expect(groups.indexOf('chapterTwo')).toBeGreaterThan(groups.lastIndexOf('chapterOne'));
 	});
 
 	it('the play mode is part of every signature', () => {

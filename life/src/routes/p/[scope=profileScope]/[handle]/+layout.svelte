@@ -107,7 +107,7 @@
 			(sub !== null && !profiles.some((p) => p.base === base)) || (solo && !soloSwitch)
 				? null
 				: isReadOnly
-					? viewed && viewer.payload(viewed, sub, solo)
+					? viewed && viewer.payload(viewed, sub, solo ? 'solo' : null)
 					: databaseStore.doc
 						? databaseStore.getProfilePayload(solo ? soloSubjectKey(sub ?? main) : (sub ?? main))
 						: null;
@@ -127,6 +127,17 @@
 		}
 	);
 	const campaignsHiddenByViewer = $derived(hasCampaigns && spoilerMode.hideCampaigns);
+	/** In the solo play view, when the profile counts true solo apart: the same pages over the player's
+	 *  true solo plays alone, which a widget's True Solo Only shows. */
+	const trueSolo = $derived.by(() => {
+		if (!payload?.soloView || !payload.settings.separateTrueSolo) return null;
+		const found = isReadOnly
+			? viewed && viewer.payload(viewed, sub, 'trueSolo')
+			: databaseStore.doc
+				? databaseStore.getProfilePayload(soloSubjectKey(sub ?? main, 'trueSolo'))
+				: null;
+		return found && { ...found, settings: payload.settings };
+	});
 	/** The profile waits behind the spoiler warning: its campaigns show, and the warning was never
 	 *  agreed to in this browser. */
 	const warn = $derived(!!payload?.settings.showCampaigns && !spoilerMode.agreed);
@@ -157,6 +168,9 @@
 		},
 		get solo() {
 			return soloSwitch;
+		},
+		get trueSolo() {
+			return trueSolo;
 		},
 		get campaignsHiddenByViewer() {
 			return campaignsHiddenByViewer;

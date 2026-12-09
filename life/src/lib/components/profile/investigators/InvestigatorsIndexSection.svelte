@@ -7,6 +7,6 @@
 
 <InvestigatorsPane title={m.investigators_index_title()}>
 	{#snippet children(data)}
-		<ProfileWidgets rows={data.settings.pageLayouts.investigatorsHome} payload={data} />
+		<ProfileWidgets rows={data.settings.pageLayouts.investigatorsHome} payload={data} soloSwitch />
 	{/snippet}
 </InvestigatorsPane>

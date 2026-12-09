@@ -1,4 +1,4 @@
-<!-- @component The switch between counting every solo play and true solo plays alone, at the top of each solo play view widget that can; flipping one flips them all. -->
+<!-- @component The switch between counting every solo play and true solo plays alone, at the top of each widget of a top page in the solo play view; flipping one flips them all. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { soloScope } from './solo-scope.svelte';
@@ -9,7 +9,7 @@
 	];
 </script>
 
-<div class="mb-3 flex justify-end">
+<div class="flex justify-end">
 	<div
 		role="radiogroup"
 		aria-label={m.solo_scope_label()}

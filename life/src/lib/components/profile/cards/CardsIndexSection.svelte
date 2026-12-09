@@ -7,6 +7,6 @@
 
 <CardsPane title={m.cards_index_title()}>
 	{#snippet children(data)}
-		<ProfileWidgets rows={data.settings.pageLayouts.cardsHome} payload={data} />
+		<ProfileWidgets rows={data.settings.pageLayouts.cardsHome} payload={data} soloSwitch />
 	{/snippet}
 </CardsPane>

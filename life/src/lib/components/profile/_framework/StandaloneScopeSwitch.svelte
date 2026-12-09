@@ -9,7 +9,7 @@
 	];
 </script>
 
-<div class="mb-3 flex justify-end">
+<div class="flex justify-end">
 	<div
 		role="radiogroup"
 		aria-label={m.standalones_scope_label()}

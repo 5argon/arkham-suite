@@ -175,7 +175,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'campaigns',
 		['campaignsHome'],
 		'campaignsHome',
-		{ ...wide, soloScoped: true }
+		wide
 	),
 	def(
 		'clearGridChapterOne',
@@ -186,7 +186,6 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'campaignsHome',
 		{
 			...wide,
-			soloScoped: true,
 			defaultHidden: true
 		}
 	),
@@ -199,7 +198,6 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'campaignsHome',
 		{
 			...wide,
-			soloScoped: true,
 			defaultHidden: true
 		}
 	),
@@ -373,6 +371,15 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		['standalonesHome'],
 		'standalonesHome',
 		{ ...wide, ...scoped }
+	),
+	def(
+		'standalonesCards',
+		'standalone-cards',
+		m.widget_standalones_cards,
+		'standalones',
+		['standalonesHome'],
+		'standalonesHome',
+		wide
 	),
 	def(
 		'standaloneCalendar',

@@ -11,7 +11,7 @@
 			}
 		}
 	],
-	"campaigns_trauma_empty": "No deadly or maddening endings recorded yet — pick the resolution you reached in a scenario's Extra tab, and any ending that kills or drives your party insane will tally here.",
+	"campaigns_trauma_empty": "No deadly or maddening endings recorded yet.",
 	"campaigns_trauma_stat_killed": "Killed",
 	"campaigns_trauma_stat_killed_sub": "{count} death-only",
 	"campaigns_trauma_stat_insane": "Driven Insane",

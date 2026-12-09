@@ -10,7 +10,7 @@ import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types'
 import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
 
 /** Bumped on every breaking change to the file's shape; see compiled-profile-versions.md. */
-export const COMPILED_PROFILE_VERSION = 9;
+export const COMPILED_PROFILE_VERSION = 10;
 
 /** The oldest format whose blob shapes the current widgets read. */
 const MIN_COMPILED_PROFILE_VERSION = 4;
@@ -41,7 +41,6 @@ export function stripCompiledProfile(p: ProfilePayload) {
 			}))
 		},
 		clearGrid: p.clearGrid.map(withoutName),
-		trueSoloClearGrid: p.trueSoloClearGrid.map(withoutName),
 		winLossRecord: p.winLossRecord.map(withoutName),
 		endings: p.endings.map((e) => ({
 			...omit(e, ['name']),
@@ -72,6 +71,9 @@ export interface CompiledProfileFile {
 	/** A player's solo play view, when the profile keeps one: the same profile counting only their solo
 	 *  plays. */
 	solo?: CompiledProfile;
+	/** With `solo`, when the profile counts true solo apart: the same profile counting only the
+	 *  player's true solo plays (one deck). */
+	trueSolo?: CompiledProfile;
 	/** The profiles that go along with a player's, each a whole file of its own that has none. Only a
 	 *  player's file has any, and never one of the same subject. */
 	subProfiles?: CompiledProfileFile[];
@@ -81,13 +83,14 @@ export interface CompiledProfileFile {
 export interface CompiledPayloads {
 	payload: ProfilePayload;
 	solo?: ProfilePayload;
+	trueSolo?: ProfilePayload;
 }
 
 const compiledBody = (p: ProfilePayload): CompiledProfile =>
 	stripCompiledProfile(stripPayload(p, p.settings));
 
 export function makeCompiledProfileFile(
-	{ payload, solo }: CompiledPayloads,
+	{ payload, solo, trueSolo }: CompiledPayloads,
 	compiledAt: string,
 	subProfiles: CompiledPayloads[] = []
 ): CompiledProfileFile {
@@ -98,6 +101,7 @@ export function makeCompiledProfileFile(
 		subject: payload.subject,
 		profile: compiledBody(payload),
 		...(solo ? { solo: compiledBody(solo) } : {}),
+		...(trueSolo ? { trueSolo: compiledBody(trueSolo) } : {}),
 		...(subProfiles.length
 			? { subProfiles: subProfiles.map((p) => makeCompiledProfileFile(p, compiledAt)) }
 			: {})

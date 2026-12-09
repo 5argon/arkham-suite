@@ -174,7 +174,8 @@ export function homeNav(
 		},
 		{
 			needs: 'standalones',
-			when: data.standalones.length > 0,
+			// The solo play view keeps the profile's pages, so switching to it never drops one.
+			when: data.standalones.length > 0 || data.soloView === true,
 			link: {
 				label: m.home_nav_standalones_label(),
 				href: `${base}/standalones`

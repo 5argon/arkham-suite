@@ -8,6 +8,6 @@
 
 <ProfilePane title={m.standalones_index_title()} needs="standalones" nav={standalonesNav}>
 	{#snippet children(data)}
-		<ProfileWidgets rows={data.settings.pageLayouts.standalonesHome} payload={data} />
+		<ProfileWidgets rows={data.settings.pageLayouts.standalonesHome} payload={data} soloSwitch />
 	{/snippet}
 </ProfilePane>

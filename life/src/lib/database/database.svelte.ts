@@ -20,7 +20,7 @@ import {
 	type CompiledPayloads,
 	type CompiledProfileFile
 } from './compiled-profile';
-import { parseSubjectKey, soloSubjectKey } from '$lib/profile/play-mode';
+import { parseSubjectKey, soloSubjectKey, type SoloView } from '$lib/profile/play-mode';
 import * as ops from './document';
 import type {
 	CampaignLogEntry,
@@ -253,15 +253,17 @@ export class DatabaseStore {
 		return makeCompiledProfileFile(compiled, new Date().toISOString(), subProfiles);
 	}
 
-	/** A subject's payload, and a player's solo play view too when the profile keeps one. */
+	/** A subject's payload, and a player's solo play view (and its true solo plays alone) too when the
+	 *  profile keeps them. */
 	#withSolo(code: string): CompiledPayloads | null {
 		const payload = this.getProfilePayload(code);
 		if (!payload) return null;
-		const solo =
-			payload.subject.kind === 'player' && payload.settings.separateSolo
-				? this.getProfilePayload(soloSubjectKey(code))
-				: null;
-		return solo ? { payload, solo } : { payload };
+		const { separateSolo, separateTrueSolo } = payload.settings;
+		const player = payload.subject.kind === 'player';
+		const solo = player && separateSolo ? this.getProfilePayload(soloSubjectKey(code)) : null;
+		const trueSolo =
+			solo && separateTrueSolo ? this.getProfilePayload(soloSubjectKey(code, 'trueSolo')) : null;
+		return { payload, ...(solo ? { solo } : {}), ...(trueSolo ? { trueSolo } : {}) };
 	}
 
 	// ─── Bookmarks ───────────────────────────────────────────────────────────
@@ -547,12 +549,17 @@ export class DatabaseStore {
 	// ─── Profile precompute cache ────────────────────────────────────────────
 
 	#subjectKeys(doc: DatabaseDocument): string[] {
-		const solo = resolveProfileSettings(doc.profileSettings).separateSolo;
+		const settings = resolveProfileSettings(doc.profileSettings);
+		const views: SoloView[] = settings.separateSolo
+			? settings.separateTrueSolo
+				? ['solo', 'trueSolo']
+				: ['solo']
+			: [];
 		return [
 			ACCOUNT_SUBJECT,
 			...doc.players.map((p) => p.playerCode),
 			...doc.playGroups.map((g) => g.playerCode),
-			...(solo ? doc.players.map((p) => soloSubjectKey(p.playerCode)) : [])
+			...views.flatMap((v) => doc.players.map((p) => soloSubjectKey(p.playerCode, v)))
 		];
 	}
 
@@ -639,7 +646,7 @@ export class DatabaseStore {
 					layoutsShown(resolveProfileSettings(doc.profileSettings)),
 					buildSubjectIdentity(doc, key),
 					subjectMemberCodes(doc, key),
-					parseSubjectKey(key).solo
+					parseSubjectKey(key).view !== null
 				);
 			}
 		}

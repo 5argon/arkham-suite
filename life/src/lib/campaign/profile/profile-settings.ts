@@ -273,6 +273,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('standalonesOutcomesChapterTwo'),
 			full('standalonesOutcomesChallengesChapterOne'),
 			full('standalonesOutcomesChallengesChapterTwo'),
+			full('standalonesCards'),
 			full('standaloneModeInvestigatorUsage'),
 			full('standaloneModePlayerCardUsage'),
 			full('standaloneCalendar')

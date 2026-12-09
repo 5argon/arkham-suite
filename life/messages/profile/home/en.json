@@ -48,7 +48,7 @@
 	"home_standalone_played": "played",
 	"home_standalone_scope_campaign": "inside this campaign",
 	"home_standalone_scope_all": "across your campaigns",
-	"home_standalone_empty": "No standalones recorded yet — add the ones you played in a campaign's Extra tab to tally them here.",
+	"home_standalone_empty": "No standalones played yet.",
 	"home_nav_standalones_label": "Standalones",
 	"home_campaigns_played_title": "Recently Played",
 	"home_campaigns_played_empty": "No Archived Campaigns yet.",
