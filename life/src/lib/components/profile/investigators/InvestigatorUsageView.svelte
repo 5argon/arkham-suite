@@ -23,6 +23,8 @@
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import { profileStarts } from '$lib/components/profile/_framework/profile-starts';
 	import {
+		DecksModal,
+		DecksModalState,
 		HoverTip,
 		CoverageBox,
 		HoverTipState,
@@ -33,13 +35,16 @@
 		classTone
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import { investigatorName } from '$lib/campaign/decks/card-identity';
+	import type { DeckHistoryEntry } from '$lib/profile/profile-types';
 
 	let {
 		trackedProducts,
 		filter,
 		takes = null,
 		careers,
-		shareText = m.investigators_usage_share,
+		decks = null,
+		campaigns = true,
 		onpick,
 		chooser = false
 	}: {
@@ -52,8 +57,11 @@
 		takes?: ((investigator: CardCode, back: CardBack) => boolean) | null;
 		/** Each investigator's decks to count; on a card's page, those that ran it. */
 		careers: readonly UsageCounts[];
-		/** How a share of the investigators reads. */
-		shareText?: (s: UsageShare & { percent: number }) => string;
+		/** The decks behind the counts, newest first: given, a played square opens its decks (a
+		 *  parallel square those on a parallel side), and no square links to the investigator's page. */
+		decks?: DeckHistoryEntry[] | null;
+		/** Whether the profile shows campaigns, for the decks' rows. */
+		campaigns?: boolean;
 		/** An investigator's link was clicked. */
 		onpick?: () => void;
 		/** Only to choose an investigator's page: no decks counted, no share played, nothing dimmed, and
@@ -98,7 +106,7 @@
 	/** As a UsedShare shows it. */
 	const share = (s: UsageShare) => ({
 		...s,
-		text: shareText({ ...s, percent: sharePercent(s) })
+		text: m.investigators_usage_share({ ...s, percent: sharePercent(s) })
 	});
 	const all = $derived.by((): UsageShare => {
 		const groups = chapters.flatMap((ch) => ch.groups);
@@ -109,6 +117,31 @@
 	});
 
 	const tip = new HoverTipState();
+
+	const modal = new DecksModalState();
+	/** The decks a square counts: a parallel square's on a parallel side, and an original's without
+	 *  them when its parallel has a square of its own. */
+	function squareDecks(e: UsageEntry): DeckHistoryEntry[] {
+		const own = (decks ?? []).filter((d) => d.investigator === e.canon);
+		if (e.code !== e.canon) return own.filter((d) => d.parallel);
+		const apart = entries.some((x) => x.canon === e.canon && x.code !== x.canon);
+		return apart ? own.filter((d) => !d.parallel) : own;
+	}
+	function openDecks(e: UsageEntry) {
+		const list = squareDecks(e);
+		modal.open({
+			title: investigatorName(e.code),
+			summary: m.cards_single_decks_count({ count: list.length }),
+			decks: {
+				listed: list,
+				hidden: Math.max(0, e.decks - list.length),
+				campaigns,
+				investigatorLinks: false
+			}
+		});
+	}
+	/** Squares open their decks rather than the investigator's page. */
+	const opensDecks = $derived(decks !== null && !chooser && modal.available);
 </script>
 
 {#snippet squares(list: UsageEntry[])}
@@ -116,12 +149,12 @@
 		{#each list as e (e.code)}
 			<InvestigatorSquare
 				code={e.code}
-				href="{ctx.base}/investigators/{investigatorSlug(e.canon)}"
+				href={decks !== null ? undefined : `${ctx.base}/investigators/${investigatorSlug(e.canon)}`}
 				count={chooser ? undefined : badge(e)}
 				dim={!chooser && e.decks === 0}
 				detail={chooser ? undefined : usageLine(e)}
 				{tip}
-				onclick={onpick}
+				onclick={opensDecks ? (e.decks > 0 ? () => openDecks(e) : undefined) : onpick}
 			/>
 		{/each}
 	</div>
@@ -241,3 +274,4 @@
 </div>
 
 <HoverTip {tip} />
+{#if decks !== null}<DecksModal {modal} />{/if}

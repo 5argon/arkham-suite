@@ -97,6 +97,8 @@ export interface CountedDecks {
 	figure?: (deck: DeckHistoryEntry) => string;
 	/** Each deck's recorded trauma, death or insanity, beside its investigator. */
 	traumaLine?: boolean;
+	/** False: each deck's investigator is plain text, not a link to their page. */
+	investigatorLinks?: boolean;
 }
 
 /** Where a count finds its decks. */

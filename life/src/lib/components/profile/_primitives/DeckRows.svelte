@@ -20,6 +20,7 @@
 		traumaLine = false,
 		options = false,
 		sameInvestigator = false,
+		investigatorLinks = true,
 		onpick
 	}: {
 		decks: DeckHistoryEntry[];
@@ -33,11 +34,15 @@
 		options?: boolean;
 		/** They are all of the page's investigator, so a deck with a name doesn't repeat them. */
 		sameInvestigator?: boolean;
+		/** Off: the investigator is plain text, not a link to their page (a card's page). */
+		investigatorLinks?: boolean;
 		/** An investigator's link was clicked. */
 		onpick?: () => void;
 	} = $props();
 
 	const ctx = getProfileContext();
+	/** Some row has a campaign, so a row without one keeps its place for the date to line up. */
+	const anyCampaign = $derived(campaigns && decks.some((d) => d.campaign));
 	const tip = new HoverTipState();
 
 	/** What else there is to say of a deck, after its investigator. */
@@ -63,10 +68,14 @@
 					{/if}
 					<div class="text-primary-500 flex flex-wrap items-center gap-x-1.5 text-xs">
 						{#if d.name === null || !sameInvestigator}
-							<a
-								href="{ctx.base}/investigators/{investigatorSlug(d.investigator)}"
-								onclick={onpick}
-								class="min-w-0 text-sm hover:opacity-70"
+							<svelte:element
+								this={investigatorLinks ? 'a' : 'span'}
+								href={investigatorLinks
+									? `${ctx.base}/investigators/${investigatorSlug(d.investigator)}`
+									: undefined}
+								onclick={investigatorLinks ? onpick : undefined}
+								role={investigatorLinks ? undefined : 'none'}
+								class="min-w-0 text-sm {investigatorLinks ? 'hover:opacity-70' : ''}"
 							>
 								{#if cardByCode(d.investigator)}
 									<CardLine
@@ -79,7 +88,7 @@
 								{:else}
 									{d.investigator}
 								{/if}
-							</a>
+							</svelte:element>
 						{/if}
 						<ParallelSides
 							front={hasParallelFront(d.parallel)}
@@ -96,6 +105,7 @@
 				<td class="block whitespace-nowrap sm:table-cell sm:py-2 sm:align-middle">
 					<PlayedIn
 						campaign={campaigns && d.campaign ? { ...d.campaign, id: d.campaignId } : null}
+						reserve={anyCampaign}
 						date={d.date}
 						member={d.member}
 						{tip}

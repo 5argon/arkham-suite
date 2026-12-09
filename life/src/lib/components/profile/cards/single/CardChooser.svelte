@@ -1,4 +1,4 @@
-<!-- @component Pick a player card for its page: a search by name over the tracked player cards other than investigators, weaknesses and signature cards; with nothing typed, the most used ones. -->
+<!-- @component Pick a player card for its page: a search by name over the tracked player cards other than investigators, weaknesses and signature cards; with nothing typed, the most used ones. The search stays on top while the list scrolls, at a fixed height. -->
 <script lang="ts">
 	import { CardLine, TextInput } from '@5argon/arkham-life-ui';
 	import type { Card } from '@5argon/arkham-kohaku';
@@ -12,8 +12,8 @@
 	let { onpick }: { onpick: () => void } = $props();
 
 	const ctx = getProfileContext();
-	/** How many results show at once. */
-	const SHOWN = 40;
+	/** How many results the list holds. */
+	const SHOWN = 200;
 
 	const pool = $derived.by((): Card[] => {
 		const tracked = ctx.payload ? trackedProductList(ctx.payload.settings.untrackedProducts) : null;
@@ -38,13 +38,14 @@
 	});
 </script>
 
-<div class="flex flex-col gap-3 py-2">
+<!-- A fixed height, so typing never resizes the dialog. -->
+<div class="flex h-[70vh] flex-col gap-3 py-2">
 	<TextInput label={m.cards_choose_search()} value={query} oninput={(v) => (query = v)} />
 	{#if !needle}
 		<SectionLabel>{m.cards_choose_most_used()}</SectionLabel>
 	{/if}
 	{#if results.length}
-		<ul class="flex flex-col gap-1">
+		<ul class="-mx-1 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-1">
 			{#each results as card (card.code)}
 				<li>
 					<a

@@ -442,6 +442,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 		],
 		cardDetail: [
 			full('cardInvestigators'),
+			full('cardPlayers'),
 			full('cardDecks'),
 			full('cardDifficulty'),
 			full('cardRemoval'),

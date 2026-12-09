@@ -31,6 +31,7 @@
 			campaigns={shown.decks.campaigns}
 			figure={shown.decks.figure}
 			traumaLine={shown.decks.traumaLine}
+			investigatorLinks={shown.decks.investigatorLinks ?? true}
 			onpick={modal.close}
 		/>
 		{#if shown.decks.hidden > 0}

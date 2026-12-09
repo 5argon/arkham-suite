@@ -1,10 +1,8 @@
-<!-- @component At each tracked difficulty, how many of the decks played on it ran a player card; each count opens its decks. -->
+<!-- @component At each tracked difficulty, how many of the decks played on it that could use a player card used it, and how many of those never removed it, each as "X / Y (Z%)". Each count opens its decks. -->
 <script lang="ts">
-	import { sharePercent } from '$lib/campaign/decks/card-views';
 	import type { DifficultyShare } from '$lib/campaign/decks/single-card';
 	import type { Difficulty } from '$lib/campaign/profile/profile-settings';
 	import {
-		DecksButton,
 		DecksModal,
 		DecksModalState,
 		DifficultyCoin,
@@ -13,6 +11,7 @@
 		widgetTableCell
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import UsedOutOf from './UsedOutOf.svelte';
 
 	let {
 		shares,
@@ -24,12 +23,11 @@
 	} = $props();
 
 	const modal = new DecksModalState();
-	const columns = [
+	const columns = $derived([
 		{ label: m.cards_single_difficulty_col() },
-		{ label: m.cards_single_difficulty_with(), align: 'right' as const },
-		{ label: m.cards_single_difficulty_played(), align: 'right' as const },
-		{ label: m.cards_single_difficulty_share(), align: 'right' as const }
-	];
+		{ label: m.cards_single_difficulty_used(), align: 'right' as const },
+		{ label: m.cards_single_kept(), align: 'right' as const }
+	]);
 	const name = (d: string) => m.shared_difficulty({ tier: d });
 	const TEXT = 'text-black dark:text-white';
 </script>
@@ -45,24 +43,25 @@
 				</span>
 			</td>
 			<td class="{widgetTableCell} {TEXT} text-right tabular-nums">
-				{#if s.withCard.length && modal.available}
-					<DecksButton
-						label="{name(s.difficulty)}: {s.withCard.length}"
-						{modal}
-						content={() => ({
-							title: name(s.difficulty),
-							summary: m.cards_single_decks_count({ count: s.withCard.length }),
-							decks: { listed: s.withCard, hidden: 0, campaigns }
-						})}>{s.withCard.length}</DecksButton
-					>
-				{:else}
-					{s.withCard.length}
-				{/if}
+				<UsedOutOf
+					decks={s.withCard}
+					total={s.decks.length}
+					title={name(s.difficulty)}
+					{modal}
+					{campaigns}
+				/>
 			</td>
-			<td class="{widgetTableCell} {TEXT} text-right tabular-nums">{s.decks.length}</td>
-			<td class="{widgetTableCell} {TEXT} text-right tabular-nums"
-				>{sharePercent({ played: s.withCard.length, total: s.decks.length })}%</td
-			>
+			<td class="{widgetTableCell} {TEXT} text-right tabular-nums">
+				{#if s.withCard.length}
+					<UsedOutOf
+						decks={s.kept}
+						total={s.withCard.length}
+						title={name(s.difficulty)}
+						{modal}
+						{campaigns}
+					/>
+				{:else}—{/if}
+			</td>
 		{/snippet}
 	</WidgetTable>
 	<DecksModal {modal} />

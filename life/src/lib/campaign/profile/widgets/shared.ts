@@ -1424,19 +1424,17 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'playerCards',
 		['cardDetail'],
 		'cardDetail',
-		{ ...wide, guide: '/guides/profiles/player-cards#investigators-who-played-it' }
+		wide
 	),
-	def('cardDecks', 'decks', m.widget_card_decks, 'playerCards', ['cardDetail'], 'cardDetail', {
-		guide: '/guides/profiles/player-cards#decks-with-it'
-	}),
+	def('cardPlayers', 'players', m.widget_card_players, 'playerCards', ['cardDetail'], 'cardDetail'),
+	def('cardDecks', 'decks', m.widget_card_decks, 'playerCards', ['cardDetail'], 'cardDetail'),
 	def(
 		'cardDifficulty',
 		'by-difficulty',
 		m.widget_card_difficulty,
 		'playerCards',
 		['cardDetail'],
-		'cardDetail',
-		{ guide: '/guides/profiles/player-cards#by-difficulty' }
+		'cardDetail'
 	),
 	def(
 		'cardRemoval',
@@ -1444,8 +1442,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		m.widget_card_removal,
 		'playerCards',
 		['cardDetail'],
-		'cardDetail',
-		{ guide: '/guides/profiles/player-cards#kept-or-removed' }
+		'cardDetail'
 	),
 	def(
 		'cardPurchase',
@@ -1453,8 +1450,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		m.widget_card_purchase,
 		'playerCards',
 		['cardDetail'],
-		'cardDetail',
-		{ guide: '/guides/profiles/player-cards#when-it-was-bought' }
+		'cardDetail'
 	),
 	def(
 		'investigatorVersions',

@@ -8,6 +8,8 @@ interface AhdbDeckJson {
 	ignoreDeckLimitSlots?: Record<string, number>;
 	meta?: string;
 	xp_spent?: number | null;
+	xp?: number | null;
+	xp_adjustment?: number | null;
 }
 
 /** One deck version's in-play cards. */
@@ -20,6 +22,11 @@ export interface DeckVersionSlots {
 	name?: string;
 	/** The XP ArkhamDB recorded as spent going into this version; null when it recorded none. */
 	xpSpent: number | null;
+	/** The XP ArkhamDB gave this version to spend: what the previous one left unspent plus what was
+	 *  earned since, before `xpAdjustment`; null when it recorded none. */
+	xpAvailable?: number | null;
+	/** ArkhamDB's manual change to `xpAvailable`. */
+	xpAdjustment?: number;
 	/** Customizable card → the boxes ticked per option index, options without a tick left out. */
 	customizations: Record<CardCode, Record<number, number>>;
 }
@@ -75,6 +82,10 @@ export function parseDeckVersions(deck: {
 			meta: ahdb.meta,
 			name: ahdb.name,
 			xpSpent: typeof ahdb.xp_spent === 'number' ? ahdb.xp_spent : null,
+			xpAvailable: typeof ahdb.xp === 'number' ? ahdb.xp : null,
+			...(typeof ahdb.xp_adjustment === 'number' && ahdb.xp_adjustment
+				? { xpAdjustment: ahdb.xp_adjustment }
+				: {}),
 			customizations: parseCustomizations(ahdb.meta)
 		});
 	}

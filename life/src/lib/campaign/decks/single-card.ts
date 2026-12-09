@@ -13,7 +13,7 @@ export function decksRunningCard(history: DeckHistoryEntry[], code: CardCode): D
 	return history.filter((d) => isListed(d) && d.cards.includes(code));
 }
 
-/** How far into its upgrades a deck was, by the XP it had spent: 0–9, 10–19, 20–29, 30 and more. */
+/** How far into its campaign a deck was, by the XP it had earned: 0–9, 10–19, 20–29, 30 and more. */
 export const XP_BANDS = [0, 10, 20, 30] as const;
 export function xpBand(xp: number): number {
 	let band = 0;
@@ -23,7 +23,7 @@ export function xpBand(xp: number): number {
 	return band;
 }
 
-/** A level 0 card: the decks that took it out, by how much XP they had spent by then, and those
+/** A level 0 card: the decks that took it out, by how much XP they had earned by then, and those
  *  that kept it to their last version. */
 export interface RemovalTiming {
 	removed: DeckHistoryEntry[];
@@ -43,15 +43,14 @@ export function removalTiming(decks: DeckHistoryEntry[], code: CardCode): Remova
 			continue;
 		}
 		removed.push(d);
-		bands[xpBand(d.xpPath?.[out] ?? 0)].push(d);
+		bands[xpBand(d.earnedXp?.[out] ?? 0)].push(d);
 	}
 	return { removed, kept, bands };
 }
 
-/** A card with a level: the decks that had it from their first version, and those that bought it
- *  later, by how much XP they had spent by the version it came in at. */
+/** A card with a level: the decks that bought it at an upgrade, by how much XP they had earned by
+ *  the version it came in at. A deck that had it from its first version bought nothing. */
 export interface PurchaseTiming {
-	atStart: DeckHistoryEntry[];
 	bought: DeckHistoryEntry[];
 	/** `bought` by `XP_BANDS`. */
 	bands: DeckHistoryEntry[][];
@@ -59,25 +58,23 @@ export interface PurchaseTiming {
 
 export function purchaseTiming(decks: DeckHistoryEntry[], code: CardCode): PurchaseTiming {
 	const bands: DeckHistoryEntry[][] = XP_BANDS.map(() => []);
-	const atStart: DeckHistoryEntry[] = [];
 	const bought: DeckHistoryEntry[] = [];
 	for (const d of decks) {
 		const at = d.cardsIn?.[code];
-		if (at === undefined) {
-			atStart.push(d);
-			continue;
-		}
+		if (at === undefined) continue;
 		bought.push(d);
-		bands[xpBand(d.xpPath?.[at] ?? 0)].push(d);
+		bands[xpBand(d.earnedXp?.[at] ?? 0)].push(d);
 	}
-	return { atStart, bought, bands };
+	return { bought, bands };
 }
 
-/** At one difficulty: the listed decks played on it, and those of them that ran the card. */
+/** At one difficulty: the listed decks played on it that could use the card (or ran it anyway),
+ *  those of them that ran it, and those of these that kept it to their last version. */
 export interface DifficultyShare {
 	difficulty: string;
 	decks: DeckHistoryEntry[];
 	withCard: DeckHistoryEntry[];
+	kept: DeckHistoryEntry[];
 }
 
 /** Each of `difficulties` some listed deck was played on, in their order. A detached deck has no
@@ -85,13 +82,19 @@ export interface DifficultyShare {
 export function difficultyShares(
 	history: DeckHistoryEntry[],
 	code: CardCode,
-	difficulties: readonly string[]
+	difficulties: readonly string[],
+	canUse: (deck: DeckHistoryEntry) => boolean = () => true
 ): DifficultyShare[] {
 	return difficulties.flatMap((difficulty) => {
-		const decks = history.filter((d) => isListed(d) && d.campaign?.difficulty === difficulty);
-		return decks.length
-			? [{ difficulty, decks, withCard: decks.filter((d) => d.cards.includes(code)) }]
-			: [];
+		const decks = history.filter(
+			(d) =>
+				isListed(d) &&
+				d.campaign?.difficulty === difficulty &&
+				(d.cards.includes(code) || canUse(d))
+		);
+		if (!decks.length) return [];
+		const withCard = decks.filter((d) => d.cards.includes(code));
+		return [{ difficulty, decks, withCard, kept: withCard.filter((d) => !d.cardsOut?.[code]) }];
 	});
 }
 
@@ -106,4 +109,29 @@ export function cardUsageCounts(decks: DeckHistoryEntry[]): UsageCounts[] {
 		parallelFrontDecks: own.filter((d) => hasParallelFront(d.parallel)).length,
 		parallelBackDecks: own.filter((d) => hasParallelBack(d.parallel)).length
 	}));
+}
+
+/** One member of a play group: their listed decks that could use the card (or ran it anyway), and
+ *  those of them that ran it, newest first. */
+export interface MemberUsage {
+	/** An index into the profile subject's `members`. */
+	member: number;
+	decks: DeckHistoryEntry[];
+	withCard: DeckHistoryEntry[];
+}
+
+/** Every member of a play group of `members`, those who ran the card in most decks first, then in
+ *  roster order. */
+export function memberUsage(
+	history: DeckHistoryEntry[],
+	code: CardCode,
+	members: number,
+	canUse: (deck: DeckHistoryEntry) => boolean = () => true
+): MemberUsage[] {
+	return Array.from({ length: members }, (_, member) => {
+		const decks = history.filter(
+			(d) => isListed(d) && d.member === member && (d.cards.includes(code) || canUse(d))
+		);
+		return { member, decks, withCard: decks.filter((d) => d.cards.includes(code)) };
+	}).sort((a, b) => b.withCard.length - a.withCard.length || a.member - b.member);
 }

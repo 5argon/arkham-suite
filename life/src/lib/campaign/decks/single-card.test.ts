@@ -3,6 +3,7 @@ import type { DeckHistoryEntry } from '$lib/profile/profile-types';
 import {
 	decksRunningCard,
 	difficultyShares,
+	memberUsage,
 	purchaseTiming,
 	removalTiming,
 	xpBand
@@ -54,8 +55,8 @@ describe('a single card page', () => {
 	it('bands each removal by the XP spent by the version that dropped it', () => {
 		const decks = [
 			deck('kept'),
-			deck('early', { xpPath: [0, 5, 12], cardsOut: { [CARD]: 1 } }),
-			deck('late', { xpPath: [0, 12, 31], cardsOut: { [CARD]: 2 } })
+			deck('early', { earnedXp: [0, 5, 12], cardsOut: { [CARD]: 1 } }),
+			deck('late', { earnedXp: [0, 12, 31], cardsOut: { [CARD]: 2 } })
 		];
 		const t = removalTiming(decks, CARD);
 		expect(t.kept.map((d) => d.id)).toEqual(['kept']);
@@ -64,9 +65,9 @@ describe('a single card page', () => {
 	});
 
 	it('bands each purchase by the XP spent by the version that brought it in', () => {
-		const decks = [deck('start'), deck('bought', { xpPath: [0, 4, 14], cardsIn: { [CARD]: 2 } })];
+		const decks = [deck('start'), deck('bought', { earnedXp: [0, 4, 14], cardsIn: { [CARD]: 2 } })];
 		const t = purchaseTiming(decks, CARD);
-		expect(t.atStart.map((d) => d.id)).toEqual(['start']);
+		expect(t.bought.map((d) => d.id)).toEqual(['bought']);
 		expect(t.bands.map((b) => b.length)).toEqual([0, 1, 0, 0]);
 	});
 
@@ -80,6 +81,22 @@ describe('a single card page', () => {
 		expect(shares.map((s) => [s.difficulty, s.withCard.length, s.decks.length])).toEqual([
 			['standard', 1, 2],
 			['hard', 1, 1]
+		]);
+	});
+
+	it("ranks a play group's members by their decks that ran the card, unused members last", () => {
+		const history = [
+			deck('a', { member: 1 }),
+			deck('b', { member: 1 }),
+			deck('c', { member: 0 }),
+			deck('d', { member: 0, cards: [] }),
+			deck('e', { member: 0, cards: [], investigator: '01002' })
+		];
+		const usage = memberUsage(history, CARD, 3, (d) => d.investigator === '01001');
+		expect(usage.map((u) => [u.member, u.withCard.length, u.decks.length])).toEqual([
+			[1, 2, 2],
+			[0, 1, 2],
+			[2, 0, 0]
 		]);
 	});
 });

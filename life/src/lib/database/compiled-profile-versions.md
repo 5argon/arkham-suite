@@ -9,3 +9,4 @@
 - 5: each deck gains `xpPath` (XP spent by each version), `cardsIn` and `cardsOut` (the version each card came in or went missing at), for the single card pages. Optional, so format 4 still reads.
 - 6: a multi-handed solo campaign, deck history campaign and standalone play gain `hands` (its numbered hands), shown as "2-Handed Solo". Optional, so older formats still read.
 - 7: a side-story play gains `hostId` (its campaign's id) so the Plays widget can open that campaign's log sheet. Optional.
+- 8: each deck's `xpPath` (XP spent by each version) becomes `earnedXp` (XP earned by each version), which the single card pages band removals and purchases by. Optional: an older file still reads, with all its removals and purchases at 0 XP.

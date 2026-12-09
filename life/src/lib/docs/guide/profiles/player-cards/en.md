@@ -25,32 +25,34 @@ The Investigators page shows which investigators were played and how they ended.
 
 **Choose a card** searches the player cards by name. With nothing typed, it lists the cards used most. Investigators, weaknesses and signature cards have no page, and only cards of your tracked products are listed. Reprints of a card share one page.
 
-A card's page counts only the decks the profile lists, the decks whose cards it can see. Every card's page has the same widgets. **Kept or Removed** shows on a level 0 card's page, and **When It Was Bought** on a page of a card with a level.
+A card's page counts only the decks the profile lists, the decks whose cards it can see. Every card's page has the same widgets. **Replaced** shows on a level 0 card's page, and **Purchase** on a page of a card with a level.
 
 ### Investigators who played it
 
 Every tracked investigator who can take the card, with how many of their decks ran it. Those who never did are faded. Group them by product or by class, and show parallel investigators apart, as on the Investigators page. Each line is the share of those investigators who played it.
 
-### Decks with it
+### Players who used it
+
+Only on a play group's profile. Each member, ranked by how many of their decks used the card, with the latest deck that did. Used / Can use is like the one by difficulty: out of the member's decks whose investigator could take the card. Press a count to see their decks.
+
+### Decks that used it
 
 The decks that ran the card in any version, newest first.
 
-### By difficulty
+### Decks that used it by difficulty
 
-At each tracked difficulty, how many of the decks played on it ran the card, out of all of them. Some cards are better on a harder difficulty. A detached deck has no difficulty, so it isn't counted here. Press a count to see its decks.
+At each tracked difficulty, **Used / Can use** counts the decks that used the card out of the decks whose investigator can take it, on the back the deck was built on. **Never removed** counts those that kept it to their last version, out of the ones that used it. A deck never upgraded never removed it. Some cards are better on a harder difficulty. A detached deck has no difficulty, so it isn't counted here. Press a count to see its decks.
 
-### Kept or removed
+### Replaced
 
-How many decks took the card out at an upgrade, and how many kept it to the end. A deck never upgraded kept it.
+How many decks replaced the card at an upgrade. The chart sorts them by how much XP the deck had earned by the version that left the card out: 0–9, 10–19, 20–29, or 30 and more. Each deck that replaced it says when. How many kept it to the end is in **Decks that used it by difficulty**.
 
-The chart sorts the removals by how much XP the deck had spent by the version that left the card out: 0–9, 10–19, 20–29, or 30 and more. **Kept** is the last column. Each deck that removed it says when.
+![A deck's versions, each with the XP earned by then: 0, 5, 14 and 22. The card is in the first two and missing from the third, so it was replaced at 14 XP earned and counts in the 10–19 XP column](./diagrams/card-timing.svg)
 
-![A deck's versions, each with the XP spent by then: 0, 4, 12 and 25. The card is in the first two and missing from the third, so it was removed at 12 XP spent and counts in the 10 to 19 XP column](./diagrams/card-timing.svg)
+A card that left and came back later counts as replaced, at the version it first went missing.
 
-A card that left and came back later counts as removed, at the version it first went missing.
+### Purchase
 
-### When it was bought
+How many decks bought the card at an upgrade. The chart sorts the purchases by how much XP the deck had earned by the version that brought it in. Each deck that bought it says when.
 
-How many decks had the card from their first version, and how many bought it at an upgrade. The chart sorts the purchases by how much XP the deck had spent by the version that brought it in, its own cost included. **At start** is the first column. Each deck that bought it says when.
-
-The XP spent by a version is what ArkhamDB recorded for each upgrade. Where it recorded none, it is how much the XP of the deck's cards grew.
+The XP earned by a version is what ArkhamDB recorded for each upgrade, the deck's starting XP and any change by hand included. Where it recorded none, it is the XP spent on that upgrade.

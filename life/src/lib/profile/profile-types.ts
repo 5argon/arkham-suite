@@ -211,8 +211,9 @@ export interface DeckEntry {
 	upgrades: number;
 	/** XP spent over every upgrade. */
 	xp: number;
-	/** The XP it had spent by each version, from 0 at the first; unset for a deck never upgraded. */
-	xpPath?: number[];
+	/** The XP it had earned by each version, the first's starting XP first; unset for a deck never
+	 *  upgraded. */
+	earnedXp?: number[];
 	/** Cards of `cards` that came in after the first version, by the version they came in at. */
 	cardsIn?: Record<CardCode, number>;
 	/** Cards of `cards` that went missing before the last version, by the first version without them. */

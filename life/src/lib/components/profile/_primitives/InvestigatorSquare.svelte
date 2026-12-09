@@ -17,7 +17,9 @@
 		onclick
 	}: {
 		code: string;
-		href: string;
+		/** Where the square leads; without it, a square with `onclick` is a button and one without is
+		 *  only a picture. */
+		href?: string;
 		/** Under the square; a square without it has no count row. */
 		count?: number | string | null;
 		/** Greyed out: never played. */
@@ -34,12 +36,15 @@
 
 {#if card}
 	<div class="flex flex-col items-center">
-		<a
+		<svelte:element
+			this={href ? 'a' : onclick ? 'button' : 'span'}
 			{href}
+			type={!href && onclick ? 'button' : undefined}
+			role={!href && !onclick ? 'img' : undefined}
 			aria-label={investigatorName(code)}
-			class="relative block hover:brightness-120"
+			class="relative block {href || onclick ? 'cursor-pointer hover:brightness-120' : ''}"
 			{onclick}
-			onmouseenter={(e) => tip.showCard(card, e, detail)}
+			onmouseenter={(e: MouseEvent) => tip.showCard(card, e, detail)}
 			onmouseleave={tip.hide}
 		>
 			<CardSquare {card} greyedOut={dim} />
@@ -51,7 +56,7 @@
 					<ProductIcon product={Product.ParallelInvestigators} />
 				</span>
 			{/if}
-		</a>
+		</svelte:element>
 		{#if count !== undefined}<CardSquareCount {count} />{/if}
 	</div>
 {/if}

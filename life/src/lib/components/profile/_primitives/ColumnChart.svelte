@@ -14,7 +14,14 @@
 	import HoverTip from './HoverTip.svelte';
 	import { HoverTipState } from './hover-tip.svelte';
 
-	let { columns }: { columns: ChartColumn[] } = $props();
+	let {
+		columns,
+		wide = false
+	}: {
+		columns: ChartColumn[];
+		/** Wider columns, for labels longer than a number ("20–29 XP"). */
+		wide?: boolean;
+	} = $props();
 
 	const scale = $derived(Math.max(1, ...columns.map((c) => c.value)));
 	const tip = new HoverTipState();
@@ -25,7 +32,9 @@
 		<div
 			role="img"
 			aria-label="{c.label}: {c.text ?? c.value}"
-			class="flex max-w-14 min-w-0 flex-1 cursor-default flex-col items-center"
+			class="flex {wide
+				? 'max-w-20'
+				: 'max-w-14'} min-w-0 flex-1 cursor-default flex-col items-center"
 			onmouseenter={(e) => tip.show(c.label, c.detail ?? '', e)}
 			onmouseleave={tip.hide}
 		>

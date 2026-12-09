@@ -82,6 +82,27 @@ function xpByVersion(versions: DeckVersionSlots[], slots: Map<CardCode, number>[
 	return path;
 }
 
+/** The XP a deck had earned by each version. ArkhamDB gives each upgrade what the version before
+ *  left unspent plus what was earned since, so what was earned is the growth past that leftover. A
+ *  version with no XP recorded earned what it spent. Never below what was spent by then. */
+function earnedXpByVersion(versions: DeckVersionSlots[], spent: number[]): number[] {
+	const first = versions[0];
+	const path = [Math.max(0, (first?.xpAvailable ?? 0) + (first?.xpAdjustment ?? 0))];
+	for (let i = 1; i < versions.length; i++) {
+		const prev = versions[i - 1];
+		const now = versions[i];
+		const prevSpent = i === 1 ? (prev.xpSpent ?? 0) : spent[i - 1] - spent[i - 2];
+		const gained =
+			now.xpAvailable == null
+				? spent[i] - spent[i - 1]
+				: now.xpAvailable +
+					(now.xpAdjustment ?? 0) -
+					((prev.xpAvailable ?? 0) + (prev.xpAdjustment ?? 0) - prevSpent);
+		path.push(Math.max(path[i - 1] + Math.max(0, gained), spent[i]));
+	}
+	return path;
+}
+
 /** XP spent over a chain. */
 function chainXp(versions: DeckVersionSlots[], slots: Map<CardCode, number>[]): number {
 	return versions.length ? (xpByVersion(versions, slots).at(-1) ?? 0) : 0;
@@ -355,7 +376,9 @@ export function deckCareerAccumulator() {
 				name: (final?.name ?? '').trim(),
 				upgrades: Math.max(0, versions.length - 1),
 				xp: chainXp(versions, slots),
-				...(versions.length > 1 ? { xpPath: xpByVersion(versions, slots) } : {}),
+				...(versions.length > 1
+					? { earnedXp: earnedXpByVersion(versions, xpByVersion(versions, slots)) }
+					: {}),
 				...filled('cardsIn', timings.cardsIn),
 				...filled('cardsOut', timings.cardsOut),
 				totals: last ? listTotals(last) : emptyDeckTotals(),

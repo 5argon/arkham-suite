@@ -20,6 +20,7 @@
 		campaign = null,
 		date,
 		member,
+		reserve = false,
 		tip
 	}: {
 		investigator?: CardCode | null;
@@ -33,6 +34,9 @@
 		date: number | null;
 		/** Whose deck it was: an index into the profile subject's `members`. */
 		member?: number;
+		/** Without a campaign, keep the campaign's and difficulty's places empty, so the date lines up
+		 *  with the rows that have them. */
+		reserve?: boolean;
 		/** The widget's shared tooltip; render it once with `<HoverTip {tip} />`. */
 		tip: HoverTipState;
 	} = $props();
@@ -84,6 +88,9 @@
 	{/if}
 	{#if campaign}
 		<DifficultyCoin difficulty={campaign.difficulty as Difficulty} size="size-6" {tip} />
+	{:else if reserve}
+		<span class="w-8 shrink-0" aria-hidden="true"></span>
+		<span class="size-6 shrink-0" aria-hidden="true"></span>
 	{/if}
 	{#if date != null}<FinishDate ms={date} />{/if}
 </div>

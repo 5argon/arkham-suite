@@ -234,7 +234,12 @@ const investigator = (code: string): DeckInput['investigator'] => ({
 function deck(
 	id: string,
 	inv: string,
-	versions: { slots: Record<string, number>; xp_spent?: number | null }[],
+	versions: {
+		slots: Record<string, number>;
+		xp_spent?: number | null;
+		xp?: number | null;
+		xp_adjustment?: number;
+	}[],
 	extra: Partial<DeckInput> = {}
 ): DeckInput {
 	return {
@@ -278,7 +283,7 @@ describe('deck career', () => {
 		expect(decks[0].totals.size).toBe(5);
 	});
 
-	it('records the XP spent by each version and when each card came in or went out', () => {
+	it('records the XP earned by each version and when each card came in or went out', () => {
 		const acc = deckCareerAccumulator();
 		acc.add(
 			deck('a', '01001', [
@@ -289,7 +294,8 @@ describe('deck career', () => {
 			])
 		);
 		const [d] = acc.result().decks;
-		expect(d.xpPath).toEqual([0, 4, 7]);
+		// No XP recorded to spend: each version earned what it spent.
+		expect(d.earnedXp).toEqual([0, 4, 7]);
 		expect(d.cardsIn).toEqual({ [canonCardCode('01028')]: 1 });
 		// Emergency Cache came back at the last version, but it went out at the second.
 		expect(d.cardsOut).toEqual({
@@ -298,11 +304,26 @@ describe('deck career', () => {
 		});
 	});
 
+	it('counts the XP earned past what the version before left unspent', () => {
+		const acc = deckCareerAccumulator();
+		acc.add(
+			deck('a', '01001', [
+				{ slots: { '01020': 1 } },
+				{ slots: { '01020': 1 }, xp: 10, xp_spent: 7 },
+				// 3 left over, so 3 earned.
+				{ slots: { '01020': 1 }, xp: 6, xp_spent: 6 },
+				// 1 more by hand.
+				{ slots: { '01020': 1 }, xp: 10, xp_adjustment: 1, xp_spent: 8 }
+			])
+		);
+		expect(acc.result().decks[0].earnedXp).toEqual([0, 10, 13, 24]);
+	});
+
 	it('a deck never upgraded has no XP path or timings', () => {
 		const acc = deckCareerAccumulator();
 		acc.add(deck('a', '01001', [{ slots: { '01020': 1 } }]));
 		const [d] = acc.result().decks;
-		expect(d.xpPath).toBeUndefined();
+		expect(d.earnedXp).toBeUndefined();
 		expect(d.cardsIn).toBeUndefined();
 		expect(d.cardsOut).toBeUndefined();
 	});

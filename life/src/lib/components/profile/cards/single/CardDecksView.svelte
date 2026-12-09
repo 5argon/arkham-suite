@@ -6,18 +6,21 @@
 
 	let {
 		decks,
-		campaigns
+		campaigns,
+		title
 	}: {
 		decks: DeckHistoryEntry[];
+		/** The widget's title, for the list of them all. */
+		title: string;
 		/** Whether the profile shows campaigns. */
 		campaigns: boolean;
 	} = $props();
 </script>
 
 {#if decks.length}
-	<CappedList items={decks} limit={5} modalTitle={m.widget_card_decks()} modalWidth="lg">
+	<CappedList items={decks} limit={5} modalTitle={title} modalWidth="lg">
 		{#snippet list(shown)}
-			<DeckRows decks={shown} {campaigns} />
+			<DeckRows decks={shown} {campaigns} investigatorLinks={false} />
 		{/snippet}
 	</CappedList>
 {:else}
