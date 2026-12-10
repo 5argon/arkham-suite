@@ -432,7 +432,8 @@
         "daniela",
         "Miguel"
       ],
-      "family": "cob"
+      "family": "cob",
+      "acrossPlays": true
     },
     {
       "id": "waterfront_wet_work",

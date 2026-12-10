@@ -2261,7 +2261,8 @@
           "section": "keys",
           "item": "wellspring_of_fortune"
         }
-      }
+      },
+      "acrossPlays": true
     },
     {
       "id": "line_in_sand",

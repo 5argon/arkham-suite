@@ -381,7 +381,8 @@
         "bale_engine": "The Bale Engine",
         "ruinous_chime": "The Ruinous Chime",
         "wellspring_of_fortune": "The Wellspring of Fortune"
-      }
+      },
+      "summary": "Collect all 11 keys in The Scarlet Keys campaign."
     },
     "line_in_sand": {
       "title": "Line in the Sand",
