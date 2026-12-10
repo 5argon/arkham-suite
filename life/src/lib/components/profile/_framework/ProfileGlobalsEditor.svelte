@@ -125,6 +125,8 @@
 	let separateTrueSolo = $state(untrack(() => initialSettings.separateTrueSolo));
 	let showAchievements = $state(untrack(() => initialSettings.showAchievements));
 	let hideExpert = $state(untrack(() => initialSettings.hideUntrackedDifficultyAchievements));
+	let trackLineInTheSand = $state(untrack(() => initialSettings.trackLineInTheSand));
+	let trackExpertise = $state(untrack(() => initialSettings.trackExpertise));
 	let showTrauma = $state(untrack(() => initialSettings.showTrauma));
 	let showLogSheets = $state(untrack(() => initialSettings.showLogSheets));
 	let killedAndInsanePhotos = $state(untrack(() => initialSettings.killedAndInsanePhotos));
@@ -295,6 +297,8 @@
 			separateTrueSolo,
 			showAchievements,
 			hideUntrackedDifficultyAchievements: hideExpert,
+			trackLineInTheSand,
+			trackExpertise,
 			showTrauma,
 			showLogSheets,
 			killedAndInsanePhotos,
@@ -691,6 +695,22 @@
 				bind:checked={showAchievements}
 				onChange={changed}
 			/>
+			{#if showAchievements}
+				<div class="mt-3 flex flex-col gap-2">
+					<Checkbox
+						small
+						label={m.settings_line_in_the_sand_toggle()}
+						bind:checked={trackLineInTheSand}
+						onChange={changed}
+					/>
+					<Checkbox
+						small
+						label={m.settings_expertise_toggle()}
+						bind:checked={trackExpertise}
+						onChange={changed}
+					/>
+				</div>
+			{/if}
 		</section>
 	{:else if tab === 'cards'}
 		<section>

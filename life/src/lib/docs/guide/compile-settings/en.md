@@ -118,6 +118,10 @@ Which ending of a campaign is a win, a loss or special is our own reading too. *
 
 **Show achievements** shows the official achievements of each campaign: the Achievements widget on each campaign page, All Achievements, and the achievements listed in the other widgets. Untick it to leave every achievement out of the profile file. **Hide achievements that require a difficulty I don't track** shows only while it is on. It is on to start.
 
+**Track the Line in the Sand achievements** counts the achievements for winning a campaign with at least three Ultimatums active, one in most campaigns (Line in the… Snow in Edge of the Earth). Untick it to leave them all out, as if the campaigns had none: they leave the achievement lists and the counts of earned and total achievements. It shows only while **Show achievements** is on. It is on to start.
+
+**Track the Expertise achievements** does the same for the achievements for winning a campaign on Expert (Dunwich Expertise, R'lyeh Expertise and the like), even when you track Expert. Children of Blood's Waterfront Wet Work, which asks for every difficulty, Expert included, stays. It shows only while **Show achievements** is on. It is on to start.
+
 ![The Into the Maelstrom widget with its achievements, then without them](./achievements.webp)
 
 ## Player Cards tab

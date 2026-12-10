@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { RecordedCampaignState } from '@5argon/arkham-campaign-data';
-import { aggregateOfficialTiered } from './achievement-aggregate';
+import { aggregateOfficialTiered, needsUntrackedTier } from './achievement-aggregate';
+import { achievementsFor, getCampaignLog } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
 
 function rec(campaignCode: string, recorded: RecordedCampaignState): CampaignRecord {
@@ -183,5 +184,14 @@ describe('aggregateOfficialTiered', () => {
 			const a = obligations([play(TASKS.slice(0, 4), 1, false)]);
 			expect(Object.values(a.items!).some(Boolean)).toBe(false);
 		});
+	});
+
+	it('Waterfront Wet Work needs every difficulty, so leaving out Easy or Expert hides it', () => {
+		const def = achievementsFor(getCampaignLog('cob')!).find(
+			(a) => a.def.id === 'waterfront_wet_work'
+		)!.def;
+		expect(needsUntrackedTier(def, ['easy', 'standard', 'hard', 'expert'])).toBe(false);
+		expect(needsUntrackedTier(def, ['standard', 'hard', 'expert'])).toBe(true);
+		expect(needsUntrackedTier(def, ['easy', 'standard', 'hard'])).toBe(true);
 	});
 });

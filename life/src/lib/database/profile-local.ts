@@ -180,6 +180,10 @@ interface ProfileScope extends Who {
 	showAchievements: boolean;
 	/** Leave out the unearned achievements that need an untracked difficulty. */
 	hideUntrackedAchievements: boolean;
+	/** Count the "Line in the Sand" achievements. */
+	trackLineInTheSand: boolean;
+	/** Count the "… Expertise" achievements. */
+	trackExpertise: boolean;
 	/** Compile each Calendar campaign's log sheet. */
 	showLogSheets: boolean;
 	/** Killed and insane investigators as photos on the log sheet. */
@@ -203,6 +207,8 @@ function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
 		hideReturnTo: combine,
 		showAchievements: settings.showAchievements,
 		hideUntrackedAchievements: settings.hideUntrackedDifficultyAchievements,
+		trackLineInTheSand: settings.trackLineInTheSand,
+		trackExpertise: settings.trackExpertise,
 		showLogSheets: settings.showLogSheets,
 		killedAndInsanePhotos: settings.killedAndInsanePhotos
 	};
@@ -447,7 +453,8 @@ function buildAchievementsData(
 	records: CampaignRecord[],
 	hideTiers: Difficulty[] | null,
 	listed: readonly CampaignLog[],
-	mergeReturnTo: boolean
+	mergeReturnTo: boolean,
+	kept: { lineInTheSand: boolean; expertise: boolean }
 ): ProfileAchievementsData {
 	const byFamily = aggregateOfficialTiered(records, listed, mergeReturnTo);
 	const families: ProfileFamily[] = [...byFamily.entries()]
@@ -455,7 +462,12 @@ function buildAchievementsData(
 			([family, all]) =>
 				[
 					family,
-					hideTiers ? all.filter((e) => e.earned || !needsUntrackedTier(e.def, hideTiers)) : all
+					all.filter(
+						(e) =>
+							(kept.lineInTheSand || !e.def.lineInTheSand) &&
+							(kept.expertise || !e.def.expertise) &&
+							(!hideTiers || e.earned || !needsUntrackedTier(e.def, hideTiers))
+					)
 				] as const
 		)
 		.filter(([, list]) => list.length > 0)
@@ -663,7 +675,8 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 					records,
 					scope.hideUntrackedAchievements ? scope.trackedDifficulties : null,
 					trackedCampaignLogs(scope),
-					mergeReturnTo
+					mergeReturnTo,
+					{ lineInTheSand: scope.trackLineInTheSand, expertise: scope.trackExpertise }
 				)
 			: { families: [] },
 		clearGrid: grid,
@@ -949,7 +962,7 @@ function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 		trackedProducts === null ? 'ALL' : [...trackedProducts].sort().join(','),
 		[...trackedDifficulties].sort().join(','),
 		`merge:${mergeReturnTo ? 1 : 0}:${hideReturnTo ? 1 : 0}`,
-		`achievements:${scope.showAchievements ? 1 : 0}:${scope.hideUntrackedAchievements ? 1 : 0}`,
+		`achievements:${scope.showAchievements ? 1 : 0}:${scope.hideUntrackedAchievements ? 1 : 0}:${scope.trackLineInTheSand ? 1 : 0}:${scope.trackExpertise ? 1 : 0}`,
 		`standalones:${scope.showStandalones ? 1 : 0}:${scope.separateStandaloneMode ? 1 : 0}:${scope.trackChallenges ? 1 : 0}`,
 		`logSheets:${scope.showLogSheets ? 1 : 0}:${scope.killedAndInsanePhotos ? 1 : 0}`
 	];

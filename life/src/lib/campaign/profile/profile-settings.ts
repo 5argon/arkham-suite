@@ -196,6 +196,12 @@ export interface ProfileSettings {
 	showAchievements: boolean;
 	/** Hide unearned achievements that need an untracked difficulty. */
 	hideUntrackedDifficultyAchievements: boolean;
+	/** Count the "Line in the Sand" achievements (win with three Ultimatums). Off, they are left out
+	 *  everywhere, as if the campaigns had none. */
+	trackLineInTheSand: boolean;
+	/** Count the "… Expertise" achievements (win on Expert), even with Expert tracked. Off, they are
+	 *  left out everywhere, as if the campaigns had none. */
+	trackExpertise: boolean;
 	/** Show the trauma, death and insanity recorded on campaign decks, on the Investigators pages. */
 	showTrauma: boolean;
 	/** Let each campaign on the Calendar open on its official campaign log sheet. Off, the sheets
@@ -497,6 +503,8 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	excludeSoloFromMain: false,
 	separateTrueSolo: false,
 	showAchievements: true,
+	trackLineInTheSand: true,
+	trackExpertise: true,
 	hideUntrackedDifficultyAchievements: true,
 	showTrauma: true,
 	showLogSheets: true,
@@ -649,6 +657,8 @@ export function resolveProfileSettings(
 		separateTrueSolo: p.separateTrueSolo === true,
 		showAchievements: p.showAchievements !== false,
 		hideUntrackedDifficultyAchievements: p.hideUntrackedDifficultyAchievements !== false,
+		trackLineInTheSand: p.trackLineInTheSand !== false,
+		trackExpertise: p.trackExpertise !== false,
 		showTrauma: p.showTrauma !== false,
 		showLogSheets: p.showLogSheets !== false,
 		killedAndInsanePhotos: p.killedAndInsanePhotos === true,

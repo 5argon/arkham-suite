@@ -97,5 +97,7 @@
 	"settings_trauma_investigator_preview": "An investigator's page",
 	"settings_achievements_title": "Achievements",
 	"settings_achievements_description": "The official achievements of each campaign, earned or not. Untick it to leave them out of the profile: the Achievements widgets and the achievements listed in other widgets.",
-	"settings_achievements_toggle": "Show achievements"
+	"settings_achievements_toggle": "Show achievements",
+	"settings_line_in_the_sand_toggle": "Track the Line in the Sand achievements",
+	"settings_expertise_toggle": "Track the Expertise achievements"
 }
