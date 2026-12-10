@@ -741,7 +741,8 @@
       "infer": {
         "type": "ultimatums",
         "min": 3
-      }
+      },
+      "lineInTheSand": true
     },
     {
       "id": "dreamlands_expertise",
@@ -750,7 +751,8 @@
       "infer": {
         "type": "difficulty",
         "is": "expert"
-      }
+      },
+      "expertise": true
     },
     {
       "id": "beware_black_cat",

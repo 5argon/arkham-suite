@@ -1212,7 +1212,8 @@
       "infer": {
         "type": "ultimatums",
         "min": 3
-      }
+      },
+      "lineInTheSand": true
     },
     {
       "id": "dunwich_expertise",
@@ -1222,7 +1223,8 @@
       "infer": {
         "type": "difficulty",
         "is": "expert"
-      }
+      },
+      "expertise": true
     }
   ],
   "validators": [

@@ -1202,7 +1202,8 @@
       "infer": {
         "type": "ultimatums",
         "min": 3
-      }
+      },
+      "lineInTheSand": true
     },
     {
       "id": "carcosa_expertise",
@@ -1212,7 +1213,8 @@
       "infer": {
         "type": "difficulty",
         "is": "expert"
-      }
+      },
+      "expertise": true
     }
   ],
   "specialInteractions": [
