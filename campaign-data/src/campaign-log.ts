@@ -341,8 +341,10 @@ export function evaluateInference(
       return (infer.min === undefined || n >= infer.min) && (infer.max === undefined || n <= infer.max);
     }
     case 'chaosToken': {
-      const n = state.finalChaosBag?.[infer.token];
-      if (n === undefined) return undefined;
+      // A recorded bag lists every token it holds, so a token it leaves out is 0 of them.
+      const bag = state.finalChaosBag;
+      if (!bag || !Object.keys(bag).length) return undefined;
+      const n = bag[infer.token] ?? 0;
       return (infer.min === undefined || n >= infer.min) && (infer.max === undefined || n <= infer.max);
     }
     case 'scenarioChoice': {

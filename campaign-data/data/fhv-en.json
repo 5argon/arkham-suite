@@ -525,6 +525,39 @@
     },
     "the_longest_night.captives_damage": {
       "label": "Damage on the Captives at the end (0 = flawless defense)"
+    },
+    "fhv_prologue.codex_read": {
+      "label": "Residents whose Codex entry was read"
+    },
+    "written_in_rock.codex_read": {
+      "label": "Residents whose Codex entry was read"
+    },
+    "hemlock_house.codex_read": {
+      "label": "Residents whose Codex entry was read"
+    },
+    "the_silent_heath.codex_read": {
+      "label": "Residents whose Codex entry was read"
+    },
+    "the_lost_sister.codex_read": {
+      "label": "Residents whose Codex entry was read"
+    },
+    "the_thing_in_the_depths.codex_read": {
+      "label": "Residents whose Codex entry was read"
+    },
+    "dawn_of_the_second_day.codex_read": {
+      "label": "Residents whose Codex entry was read"
+    },
+    "the_longest_night.codex_read": {
+      "label": "Residents whose Codex entry was read"
+    },
+    "dawn_of_the_final_day.codex_read": {
+      "label": "Residents whose Codex entry was read"
+    },
+    "the_final_evening.codex_read": {
+      "label": "Residents whose Codex entry was read"
+    },
+    "fate_of_the_vale.codex_read": {
+      "label": "Residents whose Codex entry was read"
     }
   }
 }

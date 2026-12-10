@@ -226,5 +226,43 @@
     "check_luke_robinson": {
       "text": "Luke gets his own intro scene."
     }
+  },
+  "scenarioChoices": {
+    "the_search_for_kadath.route_1": {
+      "label": "Region sailed to first",
+      "options": {
+        "oriab": "Oriab",
+        "minar": "Mnar",
+        "forbidden_lands": "Forbidden Lands",
+        "timeless_realm": "Timeless Realm"
+      }
+    },
+    "the_search_for_kadath.route_2": {
+      "label": "Region sailed to second",
+      "options": {
+        "oriab": "Oriab",
+        "minar": "Mnar",
+        "forbidden_lands": "Forbidden Lands",
+        "timeless_realm": "Timeless Realm"
+      }
+    },
+    "the_search_for_kadath.route_3": {
+      "label": "Region sailed to third",
+      "options": {
+        "oriab": "Oriab",
+        "minar": "Mnar",
+        "forbidden_lands": "Forbidden Lands",
+        "timeless_realm": "Timeless Realm"
+      }
+    },
+    "the_search_for_kadath.route_4": {
+      "label": "Region sailed to fourth",
+      "options": {
+        "oriab": "Oriab",
+        "minar": "Mnar",
+        "forbidden_lands": "Forbidden Lands",
+        "timeless_realm": "Timeless Realm"
+      }
+    }
   }
 }

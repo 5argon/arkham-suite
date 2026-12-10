@@ -13,6 +13,25 @@
       "victoryDisplay": false,
       "resolutions": [
         "R1"
+      ],
+      "choices": [
+        {
+          "id": "codex_read",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "10693",
+              "10694",
+              "10695",
+              "10696",
+              "10697",
+              "10698",
+              "10699",
+              "10700"
+            ]
+          }
+        }
       ]
     },
     {
@@ -142,6 +161,18 @@
             "day_3_night"
           ],
           "control": "radio"
+        },
+        {
+          "id": "codex_read",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "10694",
+              "10695",
+              "10697"
+            ]
+          }
         }
       ]
     },
@@ -224,6 +255,19 @@
             "neither"
           ],
           "control": "radio"
+        },
+        {
+          "id": "codex_read",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "10696",
+              "10698",
+              "10699",
+              "10700"
+            ]
+          }
         }
       ]
     },
@@ -303,6 +347,17 @@
             "day_3_night"
           ],
           "control": "radio"
+        },
+        {
+          "id": "codex_read",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "10693",
+              "10694"
+            ]
+          }
         }
       ]
     },
@@ -367,6 +422,18 @@
             "day_3_night"
           ],
           "control": "radio"
+        },
+        {
+          "id": "codex_read",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "10696",
+              "10698",
+              "10700"
+            ]
+          }
         }
       ]
     },
@@ -474,6 +541,17 @@
             "day_3_night"
           ],
           "control": "radio"
+        },
+        {
+          "id": "codex_read",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "10697",
+              "10699"
+            ]
+          }
         }
       ]
     },
@@ -652,7 +730,25 @@
             "william.william_took_heart"
           ]
         }
-      }
+      },
+      "choices": [
+        {
+          "id": "codex_read",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "10693",
+              "10695",
+              "10696",
+              "10697",
+              "10698",
+              "10699",
+              "10700"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "the_second_evening",
@@ -1011,6 +1107,22 @@
           "min": 0,
           "max": 9,
           "after": "resolution"
+        },
+        {
+          "id": "codex_read",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "10694",
+              "10695",
+              "10696",
+              "10697",
+              "10698",
+              "10699",
+              "10700"
+            ]
+          }
         }
       ]
     },
@@ -1106,7 +1218,25 @@
         "R1": "win",
         "R2": "win",
         "no_resolution": "loss"
-      }
+      },
+      "choices": [
+        {
+          "id": "codex_read",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "10693",
+              "10694",
+              "10696",
+              "10697",
+              "10698",
+              "10699",
+              "10700"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "the_final_evening",
@@ -1244,7 +1374,26 @@
         "R2": "loss",
         "R3": "loss",
         "no_resolution": "loss"
-      }
+      },
+      "choices": [
+        {
+          "id": "codex_read",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "10693",
+              "10694",
+              "10695",
+              "10696",
+              "10697",
+              "10698",
+              "10699",
+              "10700"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "fate_of_the_vale",
@@ -1449,7 +1598,25 @@
         "R3": "win",
         "R4": "win",
         "R5": "win"
-      }
+      },
+      "choices": [
+        {
+          "id": "codex_read",
+          "options": [],
+          "control": "cards",
+          "cardFilter": {
+            "codes": [
+              "10694",
+              "10695",
+              "10696",
+              "10697",
+              "10698",
+              "10699",
+              "10700"
+            ]
+          }
+        }
+      ]
     },
     {
       "id": "fhv_epilogue",
@@ -3525,7 +3692,8 @@
     {
       "id": "unshattered",
       "type": "binary",
-      "family": "fhv"
+      "family": "fhv",
+      "lifeInfer": true
     },
     {
       "id": "a_strong_silent_type",

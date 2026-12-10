@@ -209,6 +209,9 @@
     },
     "memories_recovered.horrific_truth": {
       "text": "the horrific truth"
+    },
+    "hidden.correct_guesses": {
+      "text": "Correct guesses (suspect and hideout) at the accusation: #X#"
     }
   },
   "achievements": {

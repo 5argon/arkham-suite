@@ -964,6 +964,16 @@
       "hidden": true
     },
     {
+      "id": "correct_guesses",
+      "section": "hidden",
+      "kind": "count",
+      "scenario": "the_vanishing_of_elina_harper",
+      "param": {
+        "type": "count"
+      },
+      "hidden": true
+    },
+    {
       "id": "mission_failed",
       "section": "campaign_notes",
       "kind": "note",
@@ -1306,7 +1316,12 @@
       "id": "elementary",
       "type": "binary",
       "family": "tic",
-      "scenario": "the_vanishing_of_elina_harper"
+      "scenario": "the_vanishing_of_elina_harper",
+      "infer": {
+        "type": "logCount",
+        "key": "hidden.correct_guesses",
+        "min": 2
+      }
     },
     {
       "id": "no_break_stride",
@@ -1429,10 +1444,230 @@
             "key": "memories_recovered.stinging_betrayal"
           },
           {
-            "type": "log",
-            "key": "memories_recovered.horrific_truth"
+            "type": "anyOf",
+            "of": [
+              {
+                "type": "log",
+                "key": "memories_recovered.horrific_truth"
+              },
+              {
+                "type": "allOf",
+                "of": [
+                  {
+                    "type": "log",
+                    "key": "memories_recovered.meeting_with_thomas_dawson"
+                  },
+                  {
+                    "type": "log",
+                    "key": "memories_recovered.battle_with_a_horrifying_devil"
+                  },
+                  {
+                    "type": "log",
+                    "key": "memories_recovered.decision_to_stick_together"
+                  },
+                  {
+                    "type": "log",
+                    "key": "memories_recovered.encounter_with_a_secret_cult"
+                  },
+                  {
+                    "type": "log",
+                    "key": "memories_recovered.a_deal_with_joe_sargent"
+                  },
+                  {
+                    "type": "log",
+                    "key": "memories_recovered.a_followed_lead"
+                  },
+                  {
+                    "type": "log",
+                    "key": "memories_recovered.an_intervention"
+                  },
+                  {
+                    "type": "log",
+                    "key": "memories_recovered.a_jailbreak"
+                  },
+                  {
+                    "type": "log",
+                    "key": "memories_recovered.discovery_of_a_strange_idol"
+                  },
+                  {
+                    "type": "log",
+                    "key": "memories_recovered.discovery_of_an_unholy_mantle"
+                  },
+                  {
+                    "type": "log",
+                    "key": "memories_recovered.discovery_of_a_mystical_relic"
+                  },
+                  {
+                    "type": "log",
+                    "key": "memories_recovered.conversation_with_mr_moore"
+                  },
+                  {
+                    "type": "log",
+                    "key": "memories_recovered.lifecycle_of_a_deep_one"
+                  },
+                  {
+                    "type": "log",
+                    "key": "memories_recovered.stinging_betrayal"
+                  },
+                  {
+                    "type": "anyOf",
+                    "of": [
+                      {
+                        "type": "log",
+                        "key": "campaign_notes.agent_harpers_mission_is_complete"
+                      },
+                      {
+                        "type": "log",
+                        "key": "campaign_notes.riches_of_the_deep_are_lost_forever"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         ]
+      },
+      "itemInfer": {
+        "one": {
+          "type": "log",
+          "key": "memories_recovered.meeting_with_thomas_dawson"
+        },
+        "two": {
+          "type": "log",
+          "key": "memories_recovered.battle_with_a_horrifying_devil"
+        },
+        "three": {
+          "type": "log",
+          "key": "memories_recovered.decision_to_stick_together"
+        },
+        "four": {
+          "type": "log",
+          "key": "memories_recovered.encounter_with_a_secret_cult"
+        },
+        "five": {
+          "type": "log",
+          "key": "memories_recovered.a_deal_with_joe_sargent"
+        },
+        "six": {
+          "type": "log",
+          "key": "memories_recovered.a_followed_lead"
+        },
+        "seven": {
+          "type": "log",
+          "key": "memories_recovered.an_intervention"
+        },
+        "eight": {
+          "type": "log",
+          "key": "memories_recovered.a_jailbreak"
+        },
+        "nine": {
+          "type": "log",
+          "key": "memories_recovered.discovery_of_a_strange_idol"
+        },
+        "ten": {
+          "type": "log",
+          "key": "memories_recovered.discovery_of_an_unholy_mantle"
+        },
+        "eleven": {
+          "type": "log",
+          "key": "memories_recovered.discovery_of_a_mystical_relic"
+        },
+        "twelve": {
+          "type": "log",
+          "key": "memories_recovered.conversation_with_mr_moore"
+        },
+        "thirteen": {
+          "type": "log",
+          "key": "memories_recovered.lifecycle_of_a_deep_one"
+        },
+        "fourteen": {
+          "type": "log",
+          "key": "memories_recovered.stinging_betrayal"
+        },
+        "fifteen": {
+          "type": "anyOf",
+          "of": [
+            {
+              "type": "log",
+              "key": "memories_recovered.horrific_truth"
+            },
+            {
+              "type": "allOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "memories_recovered.meeting_with_thomas_dawson"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.battle_with_a_horrifying_devil"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.decision_to_stick_together"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.encounter_with_a_secret_cult"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.a_deal_with_joe_sargent"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.a_followed_lead"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.an_intervention"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.a_jailbreak"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.discovery_of_a_strange_idol"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.discovery_of_an_unholy_mantle"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.discovery_of_a_mystical_relic"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.conversation_with_mr_moore"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.lifecycle_of_a_deep_one"
+                },
+                {
+                  "type": "log",
+                  "key": "memories_recovered.stinging_betrayal"
+                },
+                {
+                  "type": "anyOf",
+                  "of": [
+                    {
+                      "type": "log",
+                      "key": "campaign_notes.agent_harpers_mission_is_complete"
+                    },
+                    {
+                      "type": "log",
+                      "key": "campaign_notes.riches_of_the_deep_are_lost_forever"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       }
     },
     {

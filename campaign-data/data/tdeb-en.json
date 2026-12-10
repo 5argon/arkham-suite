@@ -102,7 +102,7 @@
   },
   "achievements": {
     "spiders": {
-      "title": "Everyone's a Feminist Until There Is a Spider Around:",
+      "title": "Everyone's a Feminist Until There Is a Spider Around",
       "text": "Defeat twenty [[Spider]] enemies. Keep track with tally marks in your Campaign Log. <i>(Note: swarm cards do not count.)</i>"
     },
     "carter_method": {
@@ -138,7 +138,7 @@
       "text": "In a single round, defeat all 4 Legs of Atlach-Nacha in <i>Weaver of the Cosmos</i>."
     },
     "spin_me_round": {
-      "title": "You Spin Me Right 'Round:",
+      "title": "You Spin Me Right 'Round",
       "text": "Ensure that Atlach-Nacha spins a full 360 degrees in a single phase in <i>Weaver of the Cosmos</i>."
     },
     "master_of_unlocking": {
