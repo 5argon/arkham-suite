@@ -113,6 +113,8 @@ Many widgets here rebuild a play from pieces. The more you answer, the fewer gap
 - **Elementary, Dear Dawson** counts the right guesses at The Vanishing of Elina Harper's
   accusation. The log only keeps that count from an ArkhamCards import. Otherwise check the
   achievement by hand.
+- **Wake Up** ticks each memory a play recovered. It is earned once all 15 are ticked, over as many
+  plays as it takes.
 
 ## Edge of the Earth
 
@@ -121,6 +123,8 @@ Many widgets here rebuild a play from pieces. The more you answer, the fewer gap
 - **The Heart of Madness, Part I** has no Succeed or Failed. What counts is how many seals were
   active on The Gate of Y'quaa when it ended, which you draw under _Seals Placed_ at The Other Side.
   Its widget counts plays by seals placed, and how often a seal was used improperly.
+- **There and Back Again** ticks each survivor whose name a play's log didn't cross off. It is
+  earned once all 9 are ticked, over as many plays as it takes.
 
 ## The Scarlet Keys
 
@@ -139,6 +143,8 @@ expect gaps without Extra answers.
   On Thin Ice. Answer them in Extra.
 - Dead Heat's rescued and slain civilians, Sanguine Shadows' targets, the revealed token of Dealings
   in the Dark's Act 2 and Desi's back side at the Congress of the Keys are Extra answers.
+- **Heart** ticks each key a play collected. It is earned once all 11 are ticked, over as many plays
+  as it takes.
 
 ## The Feast of Hemlock Vale
 
@@ -179,3 +185,5 @@ expect gaps without Extra answers.
 - Whether an investigator had The Blood Blight is an Extra answer.
 - **Waterfront Wet Work** ticks each difficulty a play completed the campaign on. It is earned once
   every difficulty is ticked, over as many plays as it takes.
+- **It's Part of My Backstory** is ticked by hand for each investigator. It is earned once both are
+  ticked, over as many plays as it takes.
