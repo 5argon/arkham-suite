@@ -4046,7 +4046,8 @@
       "infer": {
         "type": "ultimatums",
         "min": 3
-      }
+      },
+      "lineInTheSand": true
     },
     {
       "id": "hemlock_expertise",
@@ -4055,7 +4056,8 @@
       "infer": {
         "type": "difficulty",
         "is": "expert"
-      }
+      },
+      "expertise": true
     }
   ],
   "validators": [

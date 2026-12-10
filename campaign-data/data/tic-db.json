@@ -1539,7 +1539,8 @@
       "infer": {
         "type": "ultimatums",
         "min": 3
-      }
+      },
+      "lineInTheSand": true
     },
     {
       "id": "expertise",
@@ -1548,7 +1549,8 @@
       "infer": {
         "type": "difficulty",
         "is": "expert"
-      }
+      },
+      "expertise": true
     }
   ],
   "validators": [

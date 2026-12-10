@@ -500,6 +500,12 @@ export interface AchievementDef {
    * once every item has been ticked in some play, not when one play ticks them all.
    */
   acrossPlays?: boolean;
+  /** One of the "Line in the Sand" achievements: win the campaign with at least three Ultimatums
+   *  active. A profile may leave them all out. */
+  lineInTheSand?: boolean;
+  /** One of the "… Expertise" achievements: win the campaign on Expert difficulty. A profile may
+   *  leave them all out. */
+  expertise?: boolean;
   /** For `count`: the goal/target value when fixed. */
   max?: number;
   /**

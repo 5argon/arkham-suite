@@ -1464,7 +1464,8 @@
       "infer": {
         "type": "difficulty",
         "is": "expert"
-      }
+      },
+      "expertise": true
     }
   ],
   "validators": [
