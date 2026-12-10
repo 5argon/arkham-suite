@@ -6,23 +6,24 @@ export default campaignWidgets(
 	[
 		{ id: 'tdeaPlayMode', slug: 'how-you-played-it', label: m.widget_tdea_play_mode },
 		{
-			id: 'tdeaEvidence',
-			slug: 'evidence-of-kadath',
-			label: m.widget_tdea_evidence,
-			guide: '/guides/profiles/widgets/tde#evidence-of-kadath'
-		},
-		{
 			id: 'tdeaBeyondGates',
 			slug: 'beyond-the-gates-of-sleep',
 			scenario: 'beyond_the_gates_of_sleep'
 		},
-		{ id: 'tdeaSearchForKadath', slug: 'the-search-for-kadath', scenario: 'the_search_for_kadath' },
+		{
+			id: 'tdeaSearchForKadath',
+			slug: 'the-search-for-kadath',
+			scenario: 'the_search_for_kadath',
+			nonLog: 'partial',
+			guide: '/guides/profiles/widgets/tde#the-search-for-kadath'
+		},
 		{ id: 'tdeaDarkSide', slug: 'dark-side-of-the-moon', scenario: 'dark_side_of_the_moon' },
 		{
 			id: 'tdeaGodsDwell',
 			slug: 'where-the-gods-dwell',
 			scenario: 'where_gods_dwell',
-			fullWidth: true
+			fullWidth: true,
+			guide: '/guides/profiles/widgets/tde#where-the-gods-dwell'
 		},
 		{
 			id: 'tdeaBlackCat',
@@ -45,11 +46,11 @@ export default campaignWidgets(
 		split('overview', 'specialInteractions'),
 		split('scenarioXp', 'resolutionCoverage'),
 		full('tdeaPlayMode'),
-		split('tdeaEvidence', 'tdeaBeyondGates'),
-		split('tdeaSearchForKadath', 'tdeaDarkSide'),
+		split('tdeaBeyondGates', 'tdeaSearchForKadath'),
+		split('tdeaDarkSide', 'tdeaSilverKey'),
 		full('tdeaGodsDwell'),
 		full('tdeaBlackCat'),
-		split('tdeaSilverKey', 'tdeaRandolph'),
+		full('tdeaRandolph'),
 		full('tdeaMatrix'),
 		full('achievements')
 	]

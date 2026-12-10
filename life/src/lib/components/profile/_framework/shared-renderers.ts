@@ -628,26 +628,32 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		),
 		skip: (c) => !campaignOutcomesShown(c)
 	},
-	achievements: widget(
-		ProfileAchievements,
-		(c) => ({ families: c.slice(c.payload.achievements.families), showFamilyName: !c.family }),
-		(c) => {
-			const families = c.slice(c.payload.achievements.families);
-			return m.framework_title_achievements({
-				earned: families.reduce((n, f) => n + f.earned, 0),
-				total: families.reduce((n, f) => n + f.total, 0)
-			});
-		}
-	),
-	allAchievements: widget(
-		AllAchievements,
-		(c) => ({ families: c.payload.achievements.families }),
-		(c) =>
-			m.framework_title_all_achievements({
-				earned: c.payload.summary.achievementsEarned,
-				total: c.payload.summary.achievementsTotal
-			})
-	),
+	achievements: {
+		...widget(
+			ProfileAchievements,
+			(c) => ({ families: c.slice(c.payload.achievements.families), showFamilyName: !c.family }),
+			(c) => {
+				const families = c.slice(c.payload.achievements.families);
+				return m.framework_title_achievements({
+					earned: families.reduce((n, f) => n + f.earned, 0),
+					total: families.reduce((n, f) => n + f.total, 0)
+				});
+			}
+		),
+		skip: (c) => !c.payload.settings.showAchievements
+	},
+	allAchievements: {
+		...widget(
+			AllAchievements,
+			(c) => ({ families: c.payload.achievements.families }),
+			(c) =>
+				m.framework_title_all_achievements({
+					earned: c.payload.summary.achievementsEarned,
+					total: c.payload.summary.achievementsTotal
+				})
+		),
+		skip: (c) => !c.payload.settings.showAchievements
+	},
 	scenarioXp: widget(ScenarioXpView, (c) => ({
 		scenarios: c.slice(c.payload.scenarios),
 		showFamilyName: !c.family

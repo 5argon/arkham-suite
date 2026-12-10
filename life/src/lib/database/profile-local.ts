@@ -176,6 +176,8 @@ interface ProfileScope extends Who {
 	mergeReturnTo: boolean;
 	/** Return-to boxes have no rows or pages of their own. */
 	hideReturnTo: boolean;
+	/** Compile the achievements at all. */
+	showAchievements: boolean;
 	/** Leave out the unearned achievements that need an untracked difficulty. */
 	hideUntrackedAchievements: boolean;
 	/** Compile each Calendar campaign's log sheet. */
@@ -199,6 +201,7 @@ function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
 		trackChallenges: settings.trackChallenges,
 		mergeReturnTo: combine,
 		hideReturnTo: combine,
+		showAchievements: settings.showAchievements,
 		hideUntrackedAchievements: settings.hideUntrackedDifficultyAchievements,
 		showLogSheets: settings.showLogSheets,
 		killedAndInsanePhotos: settings.killedAndInsanePhotos
@@ -467,7 +470,7 @@ function buildAchievementsData(
 				title: e.en.title,
 				text: cleanGlyphText(e.en.text),
 				earned: e.earned,
-				inferred: achievementInferScope(e.def) !== 'manual',
+				scope: achievementInferScope(e.def),
 				earnCount: e.earnCount,
 				earnedDifficulties: e.earnedDifficulties,
 				// List achievements ("There and Back Again"): each item's lifetime state.
@@ -654,12 +657,14 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 	return {
 		playIds,
 		playDifficulties,
-		achievements: buildAchievementsData(
-			records,
-			scope.hideUntrackedAchievements ? scope.trackedDifficulties : null,
-			trackedCampaignLogs(scope),
-			mergeReturnTo
-		),
+		achievements: scope.showAchievements
+			? buildAchievementsData(
+					records,
+					scope.hideUntrackedAchievements ? scope.trackedDifficulties : null,
+					trackedCampaignLogs(scope),
+					mergeReturnTo
+				)
+			: { families: [] },
 		clearGrid: grid,
 		winLossRecord: buildWinLossRecord(records, mergeReturnTo, hideReturnTo),
 		endings: buildEndings(
@@ -943,7 +948,7 @@ function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 		trackedProducts === null ? 'ALL' : [...trackedProducts].sort().join(','),
 		[...trackedDifficulties].sort().join(','),
 		`merge:${mergeReturnTo ? 1 : 0}:${hideReturnTo ? 1 : 0}`,
-		`hideUntracked:${scope.hideUntrackedAchievements ? 1 : 0}`,
+		`achievements:${scope.showAchievements ? 1 : 0}:${scope.hideUntrackedAchievements ? 1 : 0}`,
 		`standalones:${scope.showStandalones ? 1 : 0}:${scope.separateStandaloneMode ? 1 : 0}:${scope.trackChallenges ? 1 : 0}`,
 		`logSheets:${scope.showLogSheets ? 1 : 0}:${scope.killedAndInsanePhotos ? 1 : 0}`
 	];

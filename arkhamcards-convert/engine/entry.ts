@@ -2,3 +2,4 @@
 export { default as CampaignGuide } from '@data/scenario/CampaignGuide';
 export { default as CampaignStateHelper } from '@data/scenario/CampaignStateHelper';
 export { CampaignGuideStateRemote, LatestDeckRemote } from '@data/remote/types';
+export { chooseOneInputChoices } from '@data/scenario/inputHelper';

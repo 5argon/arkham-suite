@@ -3,6 +3,7 @@ import { achievementsFor, getCampaignLog, isCleared } from '@5argon/arkham-campa
 import { playEarned } from '../../achievements/achievement-aggregate';
 import { canonInvestigator } from '../../decks/card-identity';
 import { choiceNumber, tallyNotes, tallyPlays, type Play } from '../../records/play';
+import { rankPlays, type RankedPlay } from '../../records/play-ref';
 import { subjectSet } from '../../records/subject';
 import {
 	bumpTally,
@@ -56,6 +57,8 @@ export interface RouteStep {
 /** The scenarios one campaign played, in order. */
 export interface TskRoute {
 	steps: RouteStep[];
+	/** The campaign that took it, for its log sheet. */
+	campaignId: string | null;
 	/** Time passed at the end (the `time` counter); null if unrecorded. */
 	time: number | null;
 	finishDate: number | null;
@@ -64,26 +67,27 @@ export interface TskRoute {
 export interface TskRouteHighlights {
 	/** The most recent winning route of each length, shortest first. */
 	byLength: { length: number; route: TskRoute }[];
-	/** Winning routes with the most / least time passed. */
-	mostTime: TskRoute | null;
-	leastTime: TskRoute | null;
+	/** The 3 winning plays per difficulty with the least time passed (Speed Demon at 17 or less). */
+	fewestTime: TskRankedPlays;
 	/** The most recent winning route that earned each of {@link TSK_ROUTE_ACHIEVEMENTS}. */
 	achievements: { id: string; route: TskRoute | null }[];
 }
 
-/** One run's final Tablet / Elder Thing count and the XP it earned by adding to a full side. */
-export interface TskBagRun {
-	tablet: number;
-	elderThing: number;
-	bonusXp: number;
-	route: TskRoute | null;
+/** A ranked play with what its scoreboard shows beside the score. */
+export interface TskRankedPlay extends RankedPlay {
+	route?: TskRoute | null;
+	/** Chaos bag: the XP earned by adding a token to a full side. */
+	bonusXp?: number;
+	/** The Trial's votes. */
+	votes?: { yea: number; nay: number; silent: number };
+	/** The epilogue's tallies. */
+	trust?: number;
+	deception?: number;
+	/** Dead Heat: civilians rescued. */
+	rescued?: number;
 }
 
-/** The trial with the biggest count in a category; a tie goes to the most recent play. */
-export interface TskVoteHigh {
-	count: number;
-	route: TskRoute | null;
-}
+export type TskRankedPlays = { difficulty: string; plays: TskRankedPlay[] }[];
 
 /** A Scarlet Key: plays where the cell obtained it vs where the subject's own investigator bore it,
  *  and the latest bearer on each side. */
@@ -110,30 +114,24 @@ export interface CampaignTsk extends CampaignBlobBase {
 	/** Plays recording each Foundation Trust / Cell Deception entry, keyed by note id. */
 	foundationTrustTally: Record<string, Tally>;
 	cellDeceptionTally: Record<string, Tally>;
-	/** The highest tallies, and the biggest lead of one side over the other, among runs that reached
-	 *  the epilogue. */
-	foundationTrustMax: number | null;
-	cellDeceptionMax: number | null;
-	maxTrustMargin: number | null;
-	maxDeceptionMargin: number | null;
+	/** Foundation Trust − Cell Deception at the epilogue: a permanent position needs it at 0 or more.
+	 *  The 3 plays per difficulty with the most. */
+	mostTrustOverDeception: TskRankedPlays;
 	epilogue: { permanent: Tally; dismantled: Tally };
 	/** Plays making each chaos-bag swap, keyed by `BagAct.id`. */
 	bagActCounts: Record<string, Tally>;
-	/** Final-bag extremes: the most Tablet, the most Elder Thing, the fewest combined. */
-	mostTabletRun: TskBagRun | null;
-	mostElderThingRun: TskBagRun | null;
-	leastCombinedRun: TskBagRun | null;
+	/** The 3 plays per difficulty that ended with the most Tablet / Elder Thing tokens in the bag
+	 *  (Trust Everybody / Trust Nobody need 4). */
+	mostTablet: TskRankedPlays;
+	mostElderThing: TskRankedPlays;
 	/** Member → the vote they ended on → plays, among runs that reached the Congress. */
 	voteTransitions: Record<string, Record<string, Tally>>;
 	/** Members who fought the final battle alongside the cell (voted Nay) / against it. */
 	finaleAllies: Record<string, Tally>;
 	finaleEnemies: Record<string, Tally>;
-	/** The biggest strictly positive Yea − Nay and Nay − Yea leads, and the most Eerily Silent. */
-	voteHighs: {
-		yeaOverNay: TskVoteHigh | null;
-		nayOverYea: TskVoteHigh | null;
-		silent: TskVoteHigh | null;
-	};
+	/** Nay − Yea at the Trial: a tie or more yeas deem the cell a liability. The 3 plays per
+	 *  difficulty with the most. */
+	mostNayOverYea: TskRankedPlays;
 	/** Plays reaching each Congress judgment. */
 	judgments: Record<string, Tally>;
 	routeHighlights: TskRouteHighlights;
@@ -166,8 +164,8 @@ export interface CampaignTsk extends CampaignBlobBase {
 	};
 	/** Sanguine Shadows' secret boss; `confronted` is both outcomes together. */
 	sanguineWatcher: { tookDown: Tally; tormentContinues: Tally; confronted: Tally };
-	/** Targets kept at Sanguine Shadows → runs and the most recent route. */
-	sanguineTargets: Record<number, { runs: Tally; route: TskRoute | null }>;
+	/** The 3 plays per difficulty that kept the most targets at Sanguine Shadows (1 XP each). */
+	mostTargets: TskRankedPlays;
 	shadesOfSuffering: { tzuUnderYourSway: Tally; tzuHasYouUnderHerSway: Tally };
 	/** `cellHollowed` counts only runs that never reached a Congress judgment. */
 	withoutATrace: {
@@ -191,8 +189,8 @@ export interface CampaignTsk extends CampaignBlobBase {
 		rescuedOverDoubleSlain: Tally;
 		slainOverRescued: Tally;
 		slainOverDoubleRescued: Tally;
-		mostRescued: number | null;
-		leastSlain: number | null;
+		/** The 3 plays per difficulty with the fewest civilians slain (Take That, Ghulat at 0). */
+		fewestSlain: TskRankedPlays;
 		loversReunited: Tally;
 		bestByNet: DeadHeatBestRun[];
 		bestByDouble: DeadHeatBestRun[];
@@ -225,6 +223,7 @@ function routeOf(p: Play, judgment: string | null): TskRoute | null {
 	if (!steps.length) return null;
 	return {
 		steps,
+		campaignId: rec.campaignId ?? null,
 		time: p.count('time') ?? null,
 		finishDate: rec.finishDate ?? null
 	};
@@ -233,20 +232,38 @@ function routeOf(p: Play, judgment: string | null): TskRoute | null {
 /** Newest first; ties keep play order. */
 const byRecent = (runs: Run[]) => [...runs].sort((a, b) => b.date - a.date);
 
+/** {@link rankPlays} over runs, each ranked play carrying what `beside` gives for its run. */
+function rankRuns(
+	runs: readonly Run[],
+	score: (r: Run) => number | null,
+	order: 'most' | 'fewest',
+	beside: (r: Run) => Omit<TskRankedPlay, keyof RankedPlay> = (r) => ({ route: r.route })
+): TskRankedPlays {
+	const byPlay = new Map(runs.map((r) => [r.p, r]));
+	const byCampaign = new Map(runs.map((r) => [r.p.rec.campaignId, r]));
+	return rankPlays(
+		runs.map((r) => r.p),
+		(p) => score(byPlay.get(p)!),
+		{ order }
+	).map(({ difficulty, plays }) => ({
+		difficulty,
+		plays: plays.map((rp) => {
+			const run = rp.campaignId ? byCampaign.get(rp.campaignId) : undefined;
+			return run ? { ...rp, ...beside(run) } : rp;
+		})
+	}));
+}
+
 function routeHighlights(runs: Run[]): TskRouteHighlights {
 	const won = byRecent(runs.filter((r) => r.won && r.route));
 	const byLength = new Map<number, TskRoute>();
 	for (const r of won)
 		if (!byLength.has(r.route!.steps.length)) byLength.set(r.route!.steps.length, r.route!);
-	const timed = won.map((r) => r.route!).filter((r) => r.time !== null);
-	const pick = (better: (a: number, b: number) => boolean) =>
-		timed.length ? timed.reduce((best, r) => (better(r.time!, best.time!) ? r : best)) : null;
 	return {
 		byLength: [...byLength]
 			.sort((a, b) => a[0] - b[0])
 			.map(([length, route]) => ({ length, route })),
-		mostTime: pick((a, b) => a > b),
-		leastTime: pick((a, b) => a < b),
+		fewestTime: rankRuns(won, (r) => r.route?.time ?? null, 'fewest'),
 		achievements: TSK_ROUTE_ACHIEVEMENTS.map((id) => ({
 			id,
 			route: won.find((r) => r.achievements.includes(id))?.route ?? null
@@ -268,53 +285,42 @@ function variantRoutes(runs: Run[]) {
 	return { variantRoutes: routes, recentVersion };
 }
 
-function epilogueTally(plays: Play[]) {
+function epilogueTally(runs: Run[]) {
+	const plays = runs.map((r) => r.p);
 	const foundationTrustTally: Record<string, Tally> = {};
 	const cellDeceptionTally: Record<string, Tally> = {};
-	let foundationTrustMax: number | null = null;
-	let cellDeceptionMax: number | null = null;
-	let maxTrustMargin: number | null = null;
-	let maxDeceptionMargin: number | null = null;
+	const sides = new Map<Run, { trust: number; deception: number }>();
 	const epilogue = tallyNotes(plays, {
 		permanent: 'cell_was_given_a_permanent_position',
 		dismantled: 'cell_was_dismantled'
 	});
-	for (const p of plays) {
+	for (const r of runs) {
+		const { p } = r;
 		const ft = TSK_FOUNDATION_TRUST.filter((e) => tallyEntryPresent(p, e));
 		const cd = TSK_CELL_DECEPTION.filter((e) => tallyEntryPresent(p, e));
 		for (const e of ft) bumpTally(ensureTally(foundationTrustTally, e.id), p);
 		for (const e of cd) bumpTally(ensureTally(cellDeceptionTally, e.id), p);
-		if (!p.has('cell_was_given_a_permanent_position') && !p.has('cell_was_dismantled')) continue;
-		foundationTrustMax = Math.max(foundationTrustMax ?? 0, ft.length);
-		cellDeceptionMax = Math.max(cellDeceptionMax ?? 0, cd.length);
-		maxTrustMargin = Math.max(maxTrustMargin ?? -Infinity, ft.length - cd.length);
-		maxDeceptionMargin = Math.max(maxDeceptionMargin ?? -Infinity, cd.length - ft.length);
+		if (p.has('cell_was_given_a_permanent_position') || p.has('cell_was_dismantled'))
+			sides.set(r, { trust: ft.length, deception: cd.length });
 	}
 	return {
 		foundationTrustTally,
 		cellDeceptionTally,
-		foundationTrustMax,
-		cellDeceptionMax,
-		maxTrustMargin,
-		maxDeceptionMargin,
+		mostTrustOverDeception: rankRuns(
+			[...sides.keys()],
+			(r) => sides.get(r)!.trust - sides.get(r)!.deception,
+			'most',
+			(r) => sides.get(r)!
+		),
 		epilogue
 	};
 }
 
 function chaosBag(runs: Run[]) {
-	type Candidate = { run: TskBagRun; date: number; score: number };
-	// Higher score wins, then more bonus XP, then the more recent play.
-	const beats = (c: Candidate, cur: Candidate | null) =>
-		!cur ||
-		c.score > cur.score ||
-		(c.score === cur.score &&
-			(c.run.bonusXp > cur.run.bonusXp ||
-				(c.run.bonusXp === cur.run.bonusXp && c.date >= cur.date)));
 	const bagActCounts: Record<string, Tally> = {};
-	let mostTablet: Candidate | null = null;
-	let mostElder: Candidate | null = null;
-	let leastCombined: Candidate | null = null;
-	for (const { p, route, date } of runs) {
+	const bags = new Map<Run, { tablet: number; elderThing: number; bonusXp: number }>();
+	for (const run of runs) {
+		const { p } = run;
 		const { recorded, scenarioChoices } = p.rec;
 		const acts = TSK_BAG_ACTS.filter((a) =>
 			bagActDetected(
@@ -327,24 +333,18 @@ function chaosBag(runs: Run[]) {
 		for (const a of acts) bumpTally(ensureTally(bagActCounts, a.id), p);
 		const bag = recorded.finalChaosBag;
 		if (!bag || (bag['tablet'] === undefined && bag['elder_thing'] === undefined)) continue;
-		const run: TskBagRun = {
+		bags.set(run, {
 			tablet: bag['tablet'] ?? 0,
 			elderThing: bag['elder_thing'] ?? 0,
-			bonusXp: bagOverflowXp(acts, p.rec.route ?? []),
-			route
-		};
-		const tablet = { run, date, score: run.tablet };
-		const elder = { run, date, score: run.elderThing };
-		const least = { run, date, score: -(run.tablet + run.elderThing) };
-		if (beats(tablet, mostTablet)) mostTablet = tablet;
-		if (beats(elder, mostElder)) mostElder = elder;
-		if (beats(least, leastCombined)) leastCombined = least;
+			bonusXp: bagOverflowXp(acts, p.rec.route ?? [])
+		});
 	}
+	const bagged = [...bags.keys()];
+	const beside = (r: Run) => ({ bonusXp: bags.get(r)!.bonusXp });
 	return {
 		bagActCounts,
-		mostTabletRun: mostTablet?.run ?? null,
-		mostElderThingRun: mostElder?.run ?? null,
-		leastCombinedRun: leastCombined?.run ?? null
+		mostTablet: rankRuns(bagged, (r) => bags.get(r)!.tablet || null, 'most', beside),
+		mostElderThing: rankRuns(bagged, (r) => bags.get(r)!.elderThing || null, 'most', beside)
 	};
 }
 
@@ -373,24 +373,10 @@ function coterieVote(runs: Run[]) {
 	const finaleAllies: Record<string, Tally> = {};
 	const finaleEnemies: Record<string, Tally> = {};
 	const judgments: Record<string, Tally> = {};
-	type High = TskVoteHigh & { date: number };
-	const highs: Record<'yeaOverNay' | 'nayOverYea' | 'silent', High | null> = {
-		yeaOverNay: null,
-		nayOverYea: null,
-		silent: null
-	};
-	const consider = (
-		key: keyof typeof highs,
-		count: number,
-		route: TskRoute | null,
-		date: number
-	) => {
-		const cur = highs[key];
-		if (count > 0 && (!cur || count > cur.count || (count === cur.count && date >= cur.date)))
-			highs[key] = { count, route, date };
-	};
+	const tallied = new Map<Run, { yea: number; nay: number; silent: number }>();
 
-	for (const { p, route, date, judgment } of runs) {
+	for (const run of runs) {
+		const { p, judgment } = run;
 		if (!judgment) continue;
 		bumpTally(ensureTally(judgments, judgment), p);
 		const votes = { yea: 0, nay: 0, silent: 0 };
@@ -406,30 +392,24 @@ function coterieVote(runs: Run[]) {
 			if (vote === 'yea') votes.yea += 1;
 			if (vote === 'nay') votes.nay += 1;
 			if (vote === 'silent') votes.silent += 1;
-			if (vote === 'yea' && enemyIds.has(member))
-				bumpTally(ensureTally(finaleEnemies, member), p);
-			if (vote === 'nay' && allyIds.has(member))
-				bumpTally(ensureTally(finaleAllies, member), p);
+			if (vote === 'yea' && enemyIds.has(member)) bumpTally(ensureTally(finaleEnemies, member), p);
+			if (vote === 'nay' && allyIds.has(member)) bumpTally(ensureTally(finaleAllies, member), p);
 		}
-		if (enemyIds.has('redGlovedMan'))
-			bumpTally(ensureTally(finaleEnemies, 'redGlovedMan'), p);
-		// Abstain counts for neither side, lowering both leads.
-		consider('yeaOverNay', votes.yea - votes.nay, route, date);
-		consider('nayOverYea', votes.nay - votes.yea, route, date);
-		consider('silent', votes.silent, route, date);
+		if (enemyIds.has('redGlovedMan')) bumpTally(ensureTally(finaleEnemies, 'redGlovedMan'), p);
+		tallied.set(run, votes);
 	}
-	const strip = (h: High | null): TskVoteHigh | null =>
-		h ? { count: h.count, route: h.route } : null;
 	return {
 		voteTransitions,
 		finaleAllies,
 		finaleEnemies,
 		judgments,
-		voteHighs: {
-			yeaOverNay: strip(highs.yeaOverNay),
-			nayOverYea: strip(highs.nayOverYea),
-			silent: strip(highs.silent)
-		}
+		// Abstain counts for neither side.
+		mostNayOverYea: rankRuns(
+			[...tallied.keys()],
+			(r) => tallied.get(r)!.nay - tallied.get(r)!.yea,
+			'most',
+			(r) => ({ votes: tallied.get(r)! })
+		)
 	};
 }
 
@@ -477,35 +457,22 @@ function scarletKeys(plays: Play[], keyIds: string[]) {
 	return { keys, keyObtained };
 }
 
-function sanguineTargets(runs: Run[]) {
-	const out: CampaignTsk['sanguineTargets'] = {};
-	const latest: Record<number, number> = {};
-	for (const { p, route, date } of runs) {
-		// Recruiting La Chica Roja needs all six targets kept, and players stop counting once on that path.
-		const count = p.has('chica_roja_is_on_your_side')
-			? 6
-			: choiceNumber(p, 'sanguine_shadows', 'targets');
-		if (count === undefined || !Number.isInteger(count)) continue;
-		const e = (out[count] ??= { runs: emptyTally(), route: null });
-		bumpTally(e.runs, p);
-		if (date >= (latest[count] ?? -Infinity)) {
-			latest[count] = date;
-			e.route = route;
-		}
-	}
-	return out;
+/** Targets kept at Sanguine Shadows; null when not recorded. Recruiting La Chica Roja needs all six
+ *  kept, and players stop counting once on that path. */
+function targetsKept(p: Play): number | null {
+	const count = p.has('chica_roja_is_on_your_side')
+		? 6
+		: choiceNumber(p, 'sanguine_shadows', 'targets');
+	return count !== undefined && Number.isInteger(count) ? count : null;
 }
 
-function deadHeat(plays: Play[]): CampaignTsk['deadHeat'] {
+function deadHeat(runs: Run[]): CampaignTsk['deadHeat'] {
+	const plays = runs.map((r) => r.p);
 	const counter = (p: Play, id: string) => choiceNumber(p, 'dead_heat', id) ?? null;
-	const rescuedAll: number[] = [];
-	const slainAll: number[] = [];
 	const both: { rescued: number; slain: number; players: number | null; difficulty: string }[] = [];
 	for (const p of plays) {
 		const rescued = counter(p, 'rescued_civilians');
 		const slain = counter(p, 'slain_civilians');
-		if (rescued !== null) rescuedAll.push(rescued);
-		if (slain !== null) slainAll.push(slain);
 		if (rescued !== null && slain !== null)
 			both.push({
 				rescued,
@@ -542,8 +509,12 @@ function deadHeat(plays: Play[]): CampaignTsk['deadHeat'] {
 		rescuedOverDoubleSlain: count((r) => r.rescued > 2 * r.slain),
 		slainOverRescued: count((r) => r.slain > r.rescued),
 		slainOverDoubleRescued: count((r) => r.slain > 2 * r.rescued),
-		mostRescued: rescuedAll.length ? Math.max(...rescuedAll) : null,
-		leastSlain: slainAll.length ? Math.min(...slainAll) : null,
+		fewestSlain: rankRuns(
+			runs,
+			(r) => counter(r.p, 'slain_civilians'),
+			'fewest',
+			(r) => ({ rescued: counter(r.p, 'rescued_civilians') ?? undefined })
+		),
 		loversReunited: tallyPlays(plays, (p) => p.has('lovers_are_reunited')),
 		bestByNet: best((r) => r.rescued - r.slain),
 		bestByDouble: best((r) => r.rescued - 2 * r.slain)
@@ -602,7 +573,7 @@ export const buildTsk = defineCampaignBuilder<CampaignTsk>('tskc', (plays, log) 
 	const rawDeal = (value: string) => count((p) => p.choice('on_thin_ice', 'raw_deal') === value);
 
 	return {
-		...epilogueTally(plays),
+		...epilogueTally(runs),
 		...chaosBag(runs),
 		...coterieVote(runs),
 		routeHighlights: routeHighlights(runs),
@@ -657,7 +628,7 @@ export const buildTsk = defineCampaignBuilder<CampaignTsk>('tskc', (plays, log) 
 			...watcher,
 			confronted: mergeTally(watcher.tookDown, watcher.tormentContinues)
 		},
-		sanguineTargets: sanguineTargets(runs),
+		mostTargets: rankRuns(runs, (r) => targetsKept(r.p), 'most'),
 		shadesOfSuffering: tallyNotes(plays, {
 			tzuUnderYourSway: 'tzu_san_niang_is_under_your_sway',
 			tzuHasYouUnderHerSway: 'tzu_san_niang_has_you_under_her_sway'
@@ -691,7 +662,7 @@ export const buildTsk = defineCampaignBuilder<CampaignTsk>('tskc', (plays, log) 
 				neverHappened: 'nothing_of_note_in_anchorage'
 			})
 		},
-		deadHeat: deadHeat(plays),
+		deadHeat: deadHeat(runs),
 		erasedFromExistence: erasedFromExistence(plays)
 	};
 });

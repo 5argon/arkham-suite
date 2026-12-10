@@ -32,6 +32,8 @@ export const newestFirst = (a: PlayRef, b: PlayRef): number =>
 export interface RankedPlay extends PlayRef {
 	score: number;
 	cards?: string[];
+	/** Any other ids the play is shown with, e.g. the memories behind a memory count. */
+	items?: string[];
 }
 
 /** Each difficulty played, in difficulty order, with its best ranked plays. */
@@ -45,15 +47,26 @@ export function rankPlays(
 	{
 		order,
 		limit = 3,
-		cards
-	}: { order: 'most' | 'fewest'; limit?: number; cards?: (p: Play) => string[] }
+		cards,
+		items
+	}: {
+		order: 'most' | 'fewest';
+		limit?: number;
+		cards?: (p: Play) => string[];
+		items?: (p: Play) => string[];
+	}
 ): RankedPlays {
 	const byDifficulty = new Map<string, RankedPlay[]>();
 	for (const p of plays) {
 		const s = score(p);
 		if (s === null) continue;
 		const list = byDifficulty.get(p.difficulty) ?? [];
-		list.push({ ...playRef(p), score: s, ...(cards ? { cards: cards(p) } : {}) });
+		list.push({
+			...playRef(p),
+			score: s,
+			...(cards ? { cards: cards(p) } : {}),
+			...(items ? { items: items(p) } : {})
+		});
 		byDifficulty.set(p.difficulty, list);
 	}
 	const sign = order === 'most' ? -1 : 1;

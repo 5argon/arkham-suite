@@ -5,6 +5,7 @@ import FhvFate from './FhvFate.svelte';
 import FhvFinalEvening from './FhvFinalEvening.svelte';
 import FhvHemlockHouse from './FhvHemlockHouse.svelte';
 import FhvLongestNight from './FhvLongestNight.svelte';
+import FhvRouting from './FhvRouting.svelte';
 import FhvOutcomeScenario from './FhvOutcomeScenario.svelte';
 import FhvSchedule from './FhvSchedule.svelte';
 import FhvVale from './FhvVale.svelte';
@@ -12,6 +13,7 @@ import FhvVillager from './FhvVillager.svelte';
 
 export default campaignRenderers('fhv', {
 	fhvVale: FhvVale,
+	fhvRouting: FhvRouting,
 	fhvSchedule: FhvSchedule,
 	fhvRachel: withProps(FhvVillager, { villager: 'rachel' }),
 	fhvLeah: withProps(FhvVillager, { villager: 'leah' }),

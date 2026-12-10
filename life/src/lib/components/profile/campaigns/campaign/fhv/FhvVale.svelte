@@ -1,4 +1,4 @@
-<!-- @component The Vale's cast: each villager's best relationship level and how often they danced, stood by the investigators, sacrificed themselves and were saved; and the relationship achievements. -->
+<!-- @component The Vale's cast: each villager's best relationship level (opening the campaign log that reached it) and how often they danced, stood by the investigators, sacrificed themselves and were saved; and the relationship achievements. -->
 <script lang="ts">
 	import { FHV_VILLAGERS, fhvVillagerName, type CampaignFhv } from '$lib/campaign/campaigns/fhv';
 	import { portraitUrl } from '$lib/campaign/records/campaign-log-source';
@@ -6,6 +6,7 @@
 	import {
 		CardThumb,
 		COUNT_ACCENT,
+		Highscore,
 		StatNumbers,
 		TimesCount,
 		WidgetEmpty,
@@ -74,10 +75,12 @@
 					</span>
 				</td>
 				<td class="{widgetTableCell} text-right whitespace-nowrap tabular-nums">
-					<span
+					<Highscore
+						campaignId={r.t.maxCampaignId}
+						label={columns[1].label}
 						class="font-semibold {r.score >= r.max ? COUNT_ACCENT : 'text-black dark:text-white'}"
-						>{r.score}</span
-					><span class="text-primary-400 text-xs"> / {r.max}</span>
+						>{r.score}</Highscore
+					><span class="text-primary-400 text-xs">{` / ${r.max}`}</span>
 				</td>
 				{#each [r.t.danced, r.t.stood, r.t.sacrificed, r.t.saved] as t, i (i)}
 					<td class="{widgetTableCell} text-right tabular-nums">

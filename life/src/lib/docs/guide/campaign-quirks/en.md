@@ -90,6 +90,11 @@ Many widgets here rebuild a play from pieces. The more you answer, the fewer gap
 - **Where the Gods Dwell** records escaping or banishing Nyarlathotep, then the dreamers' fate. The
   fate is the ending. Banishing him and waking up is the best one. Staying in the Dreamlands or
   going beneath the monastery is bittersweet.
+- **The Search for Kadath** asks on the Extra tab which region was sailed to first, second, third
+  and fourth. The log only records which regions were reached. Without the answers, the order the
+  log has them in is used.
+- **Where the Gods Dwell** counts the plays that arrived while *the black cat knows the truth* and
+  *the investigators possess the Silver Key*. Only then does Nyarlathotep's true shape appear.
 
 ## The Web of Dreams
 
@@ -102,6 +107,12 @@ Many widgets here rebuild a play from pieces. The more you answer, the fewer gap
   Thwarting the plot is a win. Agent Harper's act card in the victory display after the alignment
   was shattered is the best ending. With the Earth flooded, the act card gives the "at what cost"
   endings, which are special.
+- **The horrible truth** is recorded by the epilogue. A play with the other 14 memories that ended
+  with Agent Harper's mission complete or the riches of the deep lost forever counts it even when
+  its log stops before the epilogue.
+- **Elementary, Dear Dawson** counts the right guesses at The Vanishing of Elina Harper's
+  accusation. The log only keeps that count from an ArkhamCards import. Otherwise check the
+  achievement by hand.
 
 ## Edge of the Earth
 
@@ -133,6 +144,13 @@ expect gaps without Extra answers.
 
 - **Day and night.** The log never records when you played each scenario. Set the day and phase of
   each one in Extra for the Day/Night Schedule. The two fixed night scenarios are read from the log.
+  An ArkhamCards import fills the day and phase in from the campaign's own day count.
+- **Unshattered** is earned once your plays, together, have reached every ending of Fate of the
+  Vale, the loss included. The play that reached the last of them is the one counted.
+- **Residents met.** A villager counts as met in a scenario when their Codex entry was read there.
+  Each scenario with villagers asks in Extra whose Codex entry was read. The log can't say: a Codex
+  entry that was read and one taken off the list because the villager wasn't there look the same.
+  An ArkhamCards import fills the answer in from the Codex picks.
 - The Argument at Hemlock House, confronting or hiding from Mother Rachel and the damage on the
   Captives at the end are Extra answers.
 

@@ -1,40 +1,16 @@
-<!-- @component Sanguine Shadows: the Sanguine Watcher confronted, and how many targets were kept (1 XP each). -->
+<!-- @component Sanguine Shadows: the Sanguine Watcher confronted, and the plays that kept the most targets (1 XP each) per difficulty with their route. -->
 <script lang="ts">
-	import type { CampaignTsk } from '$lib/campaign/campaigns/tsk/profile';
-	import type { Tally } from '$lib/campaign/utils/tally';
+	import type { CampaignTsk, TskRankedPlay } from '$lib/campaign/campaigns/tsk/profile';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { StatNumbers, TimesCount, widgetTableCell } from '$lib/components/profile/_primitives';
+	import { StatNumbers } from '$lib/components/profile/_primitives';
 
 	import * as m from '$lib/paraglide/messages.js';
-	import RouteHighlightTable, { type RouteHighlightRow } from './RouteHighlightTable.svelte';
-
+	import RankedPlaysTable from '../RankedPlaysTable.svelte';
+	import RoutingTrack from './RoutingTrack.svelte';
 	import TskScenarioInfo from './TskScenarioInfo.svelte';
 
 	let { blob: tsk, ctx }: CampaignWidgetProps<CampaignTsk> = $props();
 
-	interface TargetRow extends RouteHighlightRow {
-		runs: Tally | null;
-	}
-	// Each count of 3–5 kept (or one "3~5" row inviting a first), then always all six.
-	const targetRows = $derived.by((): TargetRow[] => {
-		const targets = tsk?.sanguineTargets ?? {};
-		const row = (count: number): TargetRow => ({
-			id: `t${count}`,
-			label: m.campaign_tsk_sanguine_targets_n({ count }),
-			runs: targets[count]?.runs ?? null,
-			route: targets[count]?.route ?? null,
-			lit: (targets[count]?.runs.total ?? 0) > 0
-		});
-		const kept = [3, 4, 5].filter((c) => (targets[c]?.runs.total ?? 0) > 0).map(row);
-		const invite = {
-			id: 't345',
-			label: m.campaign_tsk_sanguine_targets_345(),
-			runs: null,
-			route: null,
-			lit: false
-		};
-		return [...(kept.length ? kept : [invite]), row(6)];
-	});
 	const watcher = $derived(tsk?.sanguineWatcher ?? null);
 </script>
 
@@ -52,19 +28,18 @@
 			/>
 		{/if}
 	{/snippet}
-	{#if !ctx.logOnly}
-		<RouteHighlightTable
-			rows={targetRows}
-			highlight={ctx.scenario ?? undefined}
-			columns={[
-				{ label: m.campaign_tsk_sanguine_targets_col() },
-				{ label: m.campaign_tsk_info_col_runs() },
-				{ label: m.campaign_tsk_info_col_recent_route() }
-			]}
+	<!-- The count of targets kept is an Extra answer, left out under log-only. -->
+	{#if tsk && !ctx.logOnly}
+		<RankedPlaysTable
+			top={tsk.mostTargets}
+			heading={m.campaign_tsk_sanguine_targets_most()}
+			scoreLabel={m.campaign_tsk_sanguine_targets_col()}
+			extraLabel={m.campaign_tsk_routes_col_route()}
 		>
-			{#snippet cells(r)}
-				<td class="{widgetTableCell} tabular-nums"><TimesCount tally={r.runs} /></td>
-			{/snippet}
-		</RouteHighlightTable>
+			{#snippet extra(p)}<RoutingTrack
+					route={(p as TskRankedPlay).route ?? null}
+					highlight={ctx.scenario ?? undefined}
+				/>{/snippet}
+		</RankedPlaysTable>
 	{/if}
 </TskScenarioInfo>

@@ -1,7 +1,11 @@
-<!-- @component Dead Heat: civilians rescued vs slain, and the best run at each player count. -->
+<!-- @component Dead Heat: civilians rescued vs slain, the plays with the fewest slain per difficulty, and the best run at each player count. -->
 <script lang="ts">
 	import PlayerCount from '$lib/components/campaign/PlayerCount.svelte';
-	import type { CampaignTsk, DeadHeatBestRun } from '$lib/campaign/campaigns/tsk/profile';
+	import type {
+		CampaignTsk,
+		DeadHeatBestRun,
+		TskRankedPlay
+	} from '$lib/campaign/campaigns/tsk/profile';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
 		COUNT_ACCENT,
@@ -13,6 +17,7 @@
 	} from '$lib/components/profile/_primitives';
 
 	import * as m from '$lib/paraglide/messages.js';
+	import RankedPlaysTable from '../RankedPlaysTable.svelte';
 	import TskScenarioInfo from './TskScenarioInfo.svelte';
 
 	let { blob: tsk, ctx }: CampaignWidgetProps<CampaignTsk> = $props();
@@ -76,19 +81,24 @@
 							}
 						]
 					},
-					{
-						nonLog: true,
-						keepEmpty: dh.mostRescued !== null || dh.leastSlain !== null,
-						stats: [
-							{ value: dh.mostRescued, label: m.campaign_tsk_deadheat_most_rescued() },
-							{ value: dh.leastSlain, label: m.campaign_tsk_deadheat_least_slain() },
-							{ tally: dh.loversReunited, label: m.campaign_tsk_deadheat_lovers_reunited() }
-						]
-					}
+					[{ tally: dh.loversReunited, label: m.campaign_tsk_deadheat_lovers_reunited() }]
 				]}
 			/>
 		{/if}
 	{/snippet}
+	<!-- Civilians are Extra answers, left out under log-only. -->
+	{#if dh && !ctx.logOnly && dh.fewestSlain.some((d) => d.plays.length > 0)}
+		<RankedPlaysTable
+			top={dh.fewestSlain}
+			heading={m.campaign_tsk_deadheat_fewest_slain()}
+			scoreLabel={m.campaign_tsk_deadheat_col_slain()}
+			extraLabel={m.campaign_tsk_deadheat_col_rescued()}
+		>
+			{#snippet extra(p)}<span class="{COUNT_ACCENT} tabular-nums"
+					>{(p as TskRankedPlay).rescued ?? '—'}</span
+				>{/snippet}
+		</RankedPlaysTable>
+	{/if}
 	{#each tables as t (t.id)}
 		<div>
 			<SectionLabel>{t.title}</SectionLabel>

@@ -8,11 +8,9 @@ import TicLairOfDagon from './TicLairOfDagon.svelte';
 import TicLightInTheFog from './TicLightInTheFog.svelte';
 import TicMemories from './TicMemories.svelte';
 import TicPit from './TicPit.svelte';
-import TicSevenKeys from './TicSevenKeys.svelte';
 
 export default campaignRenderers('tic', {
 	ticMemories: TicMemories,
-	ticKeys: TicSevenKeys,
 	ticPit: TicPit,
 	ticHarper: TicHarper,
 	ticInTooDeep: TicInTooDeep,

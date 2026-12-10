@@ -10,7 +10,6 @@ export default campaignWidgets(
 			label: m.widget_tic_memories,
 			fullWidth: true
 		},
-		{ id: 'ticKeys', slug: 'the-seven-keys', label: m.widget_tic_keys },
 		{ id: 'ticPit', slug: 'the-pit-of-despair', scenario: 'the_pit_of_despair' },
 		{
 			id: 'ticHarper',
@@ -30,8 +29,8 @@ export default campaignWidgets(
 		}
 	],
 	() => [
-		split('overview', 'ticKeys'),
-		split('scenarioXp', 'resolutionCoverage'),
+		split('overview', 'resolutionCoverage'),
+		full('scenarioXp'),
 		full('ticMemories'),
 		split('ticPit', 'ticHarper'),
 		split('ticInTooDeep', 'ticDevilReef'),

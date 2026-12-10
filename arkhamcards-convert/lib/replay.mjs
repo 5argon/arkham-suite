@@ -10,7 +10,8 @@ import {
 	CampaignGuide,
 	CampaignGuideStateRemote,
 	CampaignStateHelper,
-	LatestDeckRemote
+	LatestDeckRemote,
+	chooseOneInputChoices
 } from '../engine/dist/engine.mjs';
 
 const BODY_OF_A_YITHIAN = '04244';
@@ -130,6 +131,26 @@ function logState(log) {
 }
 
 /**
+ * The choice ids a scenario's answered choose-one steps picked, by step id without its `#n` repeat
+ * suffix. An answer is an index into the choices the app showed then (those whose condition held
+ * against the log before the step), so each is resolved against that step's own log.
+ */
+function pickedChoices(scenario) {
+	const out = {};
+	for (const s of scenario.steps ?? []) {
+		const step = s.step;
+		if (step?.type !== 'input' || step.input?.type !== 'choose_one') continue;
+		const answer = (scenario.inputs ?? []).find((i) => i.step === step.id && i.type === 'choice');
+		const index = answer?.choice;
+		if (typeof index !== 'number' || index < 0) continue;
+		const shown = chooseOneInputChoices(step.input.choices, s.campaignLog, step.input.show_hidden_choices);
+		const id = shown[index]?.id;
+		if (id) (out[step.id.replace(/#\d+$/, '')] ??= []).push(id);
+	}
+	return out;
+}
+
+/**
  * The campaign log the app computes for an exported record. `records` maps every exported campaign
  * by server id, for The Dream-Eaters' linked campaign.
  */
@@ -193,7 +214,15 @@ export function replayCampaign(record, records, data, investigators) {
 			/** Each investigator's available XP once this scenario is done. */
 			xpAfter: xp,
 			/** Each investigator's and partner's story assets (and partner statuses) after it. */
-			assetsAfter: assets
+			assetsAfter: assets,
+			/** Step id → the choice ids its answers picked (a repeatable branch's step answers often). */
+			picked: pickedChoices(s),
+			/** The hidden section's counts once this scenario is done (Feast of Hemlock Vale's `day`). */
+			hiddenCountsAfter: Object.fromEntries(
+				(after?.sections?.hidden?.entries ?? [])
+					.filter((e) => e.type === 'count')
+					.map((e) => [e.id, e.count])
+			)
 		};
 	});
 	noteOrder(processed.campaignLog);

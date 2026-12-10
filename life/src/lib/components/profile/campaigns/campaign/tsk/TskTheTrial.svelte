@@ -1,12 +1,11 @@
-<!-- @component The Trial: how often each Coterie member ended on each Congress vote, and the most lopsided trials. -->
+<!-- @component The Trial: how often each Coterie member ended on each Congress vote, and the plays whose trial had the most nays over yeas per difficulty. -->
 <script lang="ts">
 	import { CardStrip } from '@5argon/arkham-life-ui';
-	import type { CampaignTsk, TskVoteHigh } from '$lib/campaign/campaigns/tsk/profile';
+	import type { CampaignTsk, TskRankedPlay } from '$lib/campaign/campaigns/tsk/profile';
 	import { coterieVoteRows } from '$lib/campaign/campaigns/tsk/solver';
 	import { cardByCode } from '$lib/card-data';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
-		SectionLabel,
 		TimesCount,
 		WidgetEmpty,
 		WidgetTable,
@@ -14,7 +13,7 @@
 	} from '$lib/components/profile/_primitives';
 
 	import * as m from '$lib/paraglide/messages.js';
-	import RouteHighlightTable from './RouteHighlightTable.svelte';
+	import RankedPlaysTable from '../RankedPlaysTable.svelte';
 
 	let { blob: tsk, ctx }: CampaignWidgetProps<CampaignTsk> = $props();
 
@@ -34,23 +33,6 @@
 		}))
 	);
 	const anyData = $derived(rows.some((r) => r.plays?.total));
-
-	const high = (id: string, label: string, h: TskVoteHigh | null | undefined, prefix: string) => ({
-		id,
-		label,
-		count: h?.count ?? 0,
-		route: h?.route ?? null,
-		prefix
-	});
-	const highs = $derived(
-		tsk && !ctx.logOnly
-			? [
-					high('yea_nay', m.campaign_tsk_coterie_max_yea_nay(), tsk.voteHighs.yeaOverNay, '+'),
-					high('nay_yea', m.campaign_tsk_coterie_max_nay_yea(), tsk.voteHighs.nayOverYea, '+'),
-					high('silent', m.campaign_tsk_coterie_max_silent(), tsk.voteHighs.silent, '×')
-				]
-			: []
-	);
 </script>
 
 {#snippet vote(v: string, lit: boolean)}
@@ -103,24 +85,21 @@
 			{/snippet}
 		</WidgetTable>
 
-		{#if highs.some((h) => h.count > 0)}
-			<div>
-				<SectionLabel>{m.campaign_tsk_coterie_highs_heading()}</SectionLabel>
-				<RouteHighlightTable
-					rows={highs}
-					columns={[
-						{ label: '' },
-						{ label: '' },
-						{ label: m.campaign_tsk_info_col_recent_route() }
-					]}
-				>
-					{#snippet cells(h)}
-						<td class="{widgetTableCell} tabular-nums"
-							><TimesCount value={h.count} prefix={h.prefix} /></td
-						>
-					{/snippet}
-				</RouteHighlightTable>
-			</div>
+		<!-- Desi's vote needs an Extra answer, so the tally is left out under log-only. -->
+		{#if tsk && !ctx.logOnly}
+			<RankedPlaysTable
+				top={tsk.mostNayOverYea}
+				heading={m.campaign_tsk_coterie_most_nay()}
+				scoreLabel={m.campaign_tsk_coterie_nay_col()}
+				extraLabel={m.campaign_tsk_coterie_votes_col()}
+			>
+				{#snippet extra(p)}{@const v = (p as TskRankedPlay).votes}<span
+						class="text-black tabular-nums dark:text-white"
+						>{v
+							? m.campaign_tsk_coterie_votes({ yea: v.yea, nay: v.nay, silent: v.silent })
+							: '—'}</span
+					>{/snippet}
+			</RankedPlaysTable>
 		{/if}
 	</div>
 {:else}

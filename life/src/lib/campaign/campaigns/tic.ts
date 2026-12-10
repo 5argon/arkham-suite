@@ -9,7 +9,8 @@ import {
 	type FinaleEnding
 } from './define';
 
-/** The 15 flashbacks, by the scenario they are recovered in (a `memories_recovered` entry each). */
+/** The 15 flashbacks in their order (Flashback I to XV), by the scenario they are recovered in (a
+ *  `memories_recovered` entry each). */
 export const TIC_MEMORIES: { id: string; scenario: string }[] = [
 	{ id: 'meeting_with_thomas_dawson', scenario: 'the_pit_of_despair' },
 	{ id: 'battle_with_a_horrifying_devil', scenario: 'the_pit_of_despair' },
@@ -28,8 +29,8 @@ export const TIC_MEMORIES: { id: string; scenario: string }[] = [
 	{ id: 'horrific_truth', scenario: 'tic_epilogue' }
 ];
 
-/** The keys Into the Maelstrom places from earlier scenarios, each with the scenario that records
- *  it; holding all four opens its secret ending. The other three keys are not up to the players. */
+/** The four keys Into the Maelstrom's setup places from the Campaign Log, each with the scenario
+ *  that records it; the other three are found during it. */
 export const TIC_KEYS: { id: string; note: string; scenario: string }[] = [
 	{ id: 'blue', note: 'possess_the_key_to_yhanthlei', scenario: 'a_light_in_the_fog' },
 	{ id: 'red', note: 'possess_a_map_of_yhanthlei', scenario: 'a_light_in_the_fog' },
@@ -79,6 +80,9 @@ export interface CampaignTic extends CampaignBlobBase {
 	/** `distinct` counts memories recovered in any play; `mostRecovered` ranks the plays that
 	 *  recovered the most of the 15 ("You Wake Up In A Room…" wants them all). */
 	memories: { each: Record<string, Tally>; distinct: number; mostRecovered: RankedPlays };
+	/** By scenario, plays that recovered every memory that scenario's keys unlock (the scenarios
+	 *  with more than one). */
+	allScenarioMemories: Record<string, Tally>;
 	keys: TicSet;
 	equipment: TicSet;
 	harper: {
@@ -108,22 +112,53 @@ function tallySet(plays: Play[], keys: Record<string, string>): TicSet {
 	};
 }
 
+const HORRIBLE_TRUTH = 'horrific_truth';
+/** The endings after which the epilogue is read; the "at what cost" ones and the flood skip it. */
+const EPILOGUE_ENDINGS = [
+	'agent_harpers_mission_is_complete',
+	'riches_of_the_deep_are_lost_forever'
+];
+
+/** A memory the play recovered. The epilogue records the horrible truth for a play with the other 14
+ *  that reached an ending which reads it, so a log that stops before the epilogue still has it. */
+function recovered(p: Play, id: string): boolean {
+	if (p.has(`memories_recovered.${id}`)) return true;
+	return (
+		id === HORRIBLE_TRUTH &&
+		EPILOGUE_ENDINGS.some((note) => p.has(note)) &&
+		TIC_MEMORIES.every((m) => m.id === HORRIBLE_TRUTH || p.has(`memories_recovered.${m.id}`))
+	);
+}
+
 const specOf = <T extends { id: string }>(list: T[], key: (item: T) => string) =>
 	Object.fromEntries(list.map((item) => [item.id, key(item)]));
 
 export const buildTic = defineCampaignBuilder<CampaignTic>('tic', (plays, log) => {
-	const memoryKeys = specOf(TIC_MEMORIES, (m) => `memories_recovered.${m.id}`);
-	const memories = tallyNotes(plays, memoryKeys);
+	const memories = Object.fromEntries(
+		TIC_MEMORIES.map((m) => [m.id, tallyPlays(plays, (p) => recovered(p, m.id))])
+	);
 	return {
 		memories: {
 			each: memories,
 			distinct: Object.values(memories).filter((t) => t.total > 0).length,
 			mostRecovered: rankPlays(
 				plays,
-				(p) => Object.values(memoryKeys).filter((key) => p.has(key)).length || null,
-				{ order: 'most' }
+				(p) => TIC_MEMORIES.filter((m) => recovered(p, m.id)).length || null,
+				{
+					order: 'most',
+					items: (p) => TIC_MEMORIES.filter((m) => recovered(p, m.id)).map((m) => m.id)
+				}
 			)
 		},
+		allScenarioMemories: Object.fromEntries(
+			[...new Set(TIC_MEMORIES.map((m) => m.scenario))]
+				.map((scenario) => TIC_MEMORIES.filter((m) => m.scenario === scenario))
+				.filter((list) => list.length > 1)
+				.map((list) => [
+					list[0].scenario,
+					tallyPlays(plays, (p) => list.every((m) => recovered(p, m.id)))
+				])
+		),
 		keys: tallySet(
 			plays,
 			specOf(TIC_KEYS, (k) => k.note)

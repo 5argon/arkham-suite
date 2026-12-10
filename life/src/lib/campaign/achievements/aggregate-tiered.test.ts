@@ -66,4 +66,38 @@ describe('aggregateOfficialTiered', () => {
 		expect(memberThese.def.items).toContain('bloody_tree_carvings');
 		expect(tcu.find((a) => a.def.id === 'immortality_sounds_nice')?.earned).toBe(true);
 	});
+
+	describe('Unshattered (every ending across plays)', () => {
+		const ENDINGS = [
+			'investigators_sacrificed_themselves_for_the_vale',
+			'the_vale_was_saved',
+			'the_vale_burned',
+			'dr_marquez_sacrificed_herself_for_the_vale',
+			'barely_survived',
+			'became_the_true_feast_of_hemlock_vale'
+		];
+		const play = (ending: string, difficulty: string, finishDate: number): CampaignRecord => ({
+			...rec('fhv', { difficulty, recordedLogs: new Set([`campaign_notes.${ending}`]) }),
+			finishDate
+		});
+		const unshattered = (records: CampaignRecord[]) =>
+			aggregateOfficialTiered(records)
+				.get('fhv')!
+				.find((a) => a.def.id === 'unshattered')!;
+
+		it('is earned once the plays together reach every ending, by the play that completes them', () => {
+			const a = unshattered(
+				ENDINGS.map((e, i) => play(e, i === ENDINGS.length - 1 ? 'hard' : 'standard', i))
+			);
+			expect(a.earned).toBe(true);
+			expect(a.earnCount).toBe(1);
+			expect(a.earnedDifficulties).toEqual(['hard']);
+		});
+
+		it('is not earned with an ending missing', () => {
+			expect(unshattered(ENDINGS.slice(1).map((e, i) => play(e, 'standard', i))).earned).toBe(
+				false
+			);
+		});
+	});
 });

@@ -1,29 +1,33 @@
-<!-- @component The most and fewest Frost tokens left in the chaos bag at the end of a won campaign. -->
+<!-- @component Frost tokens left in the chaos bag at the end of a won campaign: the plays with the fewest and with the most per difficulty, and the achievement waiting at each end. -->
 <script lang="ts">
-	import { ChaosToken } from '@5argon/arkham-kohaku';
 	import type { CampaignEoe } from '$lib/campaign/campaigns/eoe';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { TokenCoinRow, WidgetEmpty } from '$lib/components/profile/_primitives';
+	import { WidgetEmpty } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import RankedPlaysTable from '../RankedPlaysTable.svelte';
+	import WidgetAchievements, { achievementsOf } from '../WidgetAchievements.svelte';
 
-	let { blob: eoe }: CampaignWidgetProps<CampaignEoe> = $props();
+	let { blob: eoe, ctx }: CampaignWidgetProps<CampaignEoe> = $props();
 
-	const frost = $derived(eoe?.frost);
+	const recorded = $derived((eoe?.fewestFrost ?? []).some((d) => d.plays.length > 0));
 </script>
 
-{#if frost?.max != null}
-	<div class="space-y-4">
-		<TokenCoinRow
-			token={ChaosToken.TokenFrost}
-			label={m.campaign_eote_frost_max_winning()}
-			count={frost.max}
+<div class="space-y-4">
+	{#if recorded}
+		<RankedPlaysTable
+			top={eoe?.fewestFrost ?? []}
+			heading={m.campaign_eote_frost_fewest()}
+			scoreLabel={m.campaign_eote_frost_col()}
 		/>
-		<TokenCoinRow
-			token={ChaosToken.TokenFrost}
-			label={m.campaign_eote_frost_min_winning()}
-			count={frost.min ?? 0}
+		<RankedPlaysTable
+			top={eoe?.mostFrost ?? []}
+			heading={m.campaign_eote_frost_most()}
+			scoreLabel={m.campaign_eote_frost_col()}
 		/>
-	</div>
-{:else}
-	<WidgetEmpty>{m.campaign_eote_frost_empty()}</WidgetEmpty>
-{/if}
+	{:else}
+		<WidgetEmpty>{m.campaign_eote_frost_empty()}</WidgetEmpty>
+	{/if}
+	<WidgetAchievements
+		achievements={achievementsOf(ctx, ['hell_froze_over', 'the_cold_never_bothered_me'])}
+	/>
+</div>

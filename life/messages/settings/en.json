@@ -94,5 +94,8 @@
 	"settings_campaign_outcomes_toggle": "Show wins, losses and special endings",
 	"settings_track_challenges": "Track challenge scenarios",
 	"settings_standalones_page_preview": "Standalones page",
-	"settings_trauma_investigator_preview": "An investigator's page"
+	"settings_trauma_investigator_preview": "An investigator's page",
+	"settings_achievements_title": "Achievements",
+	"settings_achievements_description": "The official achievements of each campaign, earned or not. Untick it to leave them out of the profile: the Achievements widgets and the achievements listed in other widgets.",
+	"settings_achievements_toggle": "Show achievements"
 }

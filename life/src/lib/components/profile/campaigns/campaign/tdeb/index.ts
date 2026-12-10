@@ -6,13 +6,11 @@ import TdeRandolph from '../tde/TdeRandolph.svelte';
 import TdeSilverKey from '../tde/TdeSilverKey.svelte';
 import TdebAThousandShapes from './TdebAThousandShapes.svelte';
 import TdebPointOfNoReturn from './TdebPointOfNoReturn.svelte';
-import TdebStepsOfTheBridge from './TdebStepsOfTheBridge.svelte';
 import TdebWakingNightmare from './TdebWakingNightmare.svelte';
 import TdebWeaverOfTheCosmos from './TdebWeaverOfTheCosmos.svelte';
 
 export default campaignRenderers('tdeb', {
 	tdebPlayMode: TdePlayMode,
-	tdebSteps: TdebStepsOfTheBridge,
 	tdebWakingNightmare: TdebWakingNightmare,
 	tdebThousandShapes: TdebAThousandShapes,
 	tdebPointOfNoReturn: TdebPointOfNoReturn,

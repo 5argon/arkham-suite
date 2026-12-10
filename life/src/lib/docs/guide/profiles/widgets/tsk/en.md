@@ -110,12 +110,9 @@ final number.
 
 - **Per-entry breakdown (below)** — counts **every game**, even a losing or abandoned run, since the
   notes are recorded during the campaign.
-- **The high-score numbers** — only count runs that actually **reached the epilogue** (recorded a
-  permanent position or dismantled), so they line up with those two totals: a tally is only meaningful
-  once the cell was judged.
-  - **Highest Foundation Trust / Cell Deception** — the most entries one side reached in a judged run.
-  - **Most Trust over Deception / over Trust** — the biggest lead a side took (a long dash if a side
-    never came out ahead).
+- **The scoreboard** — ranks the runs that **reached the epilogue** (recorded a permanent position
+  or dismantled) by Foundation Trust minus Cell Deception, the most first. At 0 or more the cell
+  earned its permanent position.
 - **Permanent position / Dismantled** — the actual epilogue outcome.
 
 #### What counts on each side
@@ -154,7 +151,7 @@ no log trace and are read from the **Extra** tab instead.
 
 ##### Deception (−Tablet, +Elder Thing)
 
-- **Riddles and Rain — went on your own terms** — Extra tab (no log trace).
+- **Riddles and Rain — went on the cell's own terms** — Extra tab (no log trace).
 - **The Foundation — hid the truth from Taylor** — recorded _“the cell hid the truth from Taylor.”_
 - **Sanguine Shadows — told Bolívar nothing** — Extra tab (hidden note only).
 - **Dealings in the Dark — deceived Ece** — recorded _“the cell is deceiving Ece.”_
@@ -170,7 +167,8 @@ no log trace and are read from the **Extra** tab instead.
 
 Adding a token to a bag that already holds four of that side grants **+1 XP** instead. By replaying a
 run's swaps in route order (bag starts at 1 Tablet / 1 Elder Thing), we know exactly when a side hit
-four and overflowed, so each highlighted run shows the bonus XP it earned (both sides together).
+four and overflowed, so each run on the scoreboards shows the bonus XP it earned (both sides together).
+A bag with none of a token is left off that token's scoreboard.
 
 ## The Trial
 
@@ -202,6 +200,12 @@ The vote only happens at the Congress, so a campaign counts here only once it **
 - **Razin Farhi** has no default vote — he only votes if the lovers are reunited — so he has no
   default row.
 - **The Red-Gloved Man** is always eerily silent.
+
+#### The scoreboard
+
+Each "yea" is a member who wants the cell disposed of and each "nay" one who wants it kept safe; a
+tie or more yeas deem the cell a liability. The scoreboard ranks trials by nays minus yeas, the most
+first, with each trial's votes beside it. Abstaining and eerily silent votes count for neither side.
 
 ## The Bale Engine
 

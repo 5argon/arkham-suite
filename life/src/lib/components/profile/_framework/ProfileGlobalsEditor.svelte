@@ -123,6 +123,7 @@
 	let separateSolo = $state(untrack(() => initialSettings.separateSolo));
 	let excludeSoloFromMain = $state(untrack(() => initialSettings.excludeSoloFromMain));
 	let separateTrueSolo = $state(untrack(() => initialSettings.separateTrueSolo));
+	let showAchievements = $state(untrack(() => initialSettings.showAchievements));
 	let hideExpert = $state(untrack(() => initialSettings.hideUntrackedDifficultyAchievements));
 	let showTrauma = $state(untrack(() => initialSettings.showTrauma));
 	let showLogSheets = $state(untrack(() => initialSettings.showLogSheets));
@@ -201,6 +202,8 @@
 	const TRAUMA_SHOTS = BOTH.map((on) => shot(`trauma-${onOff(on)}`));
 	/** One investigator's page (Calvin Wright), with and without the same two widgets. */
 	const TRAUMA_INVESTIGATOR_SHOTS = BOTH.map((on) => shot(`trauma-inv-${onOff(on)}`));
+	/** A campaign page's widgets with their achievements, then with none. */
+	const ACHIEVEMENT_SHOTS = BOTH.map((on) => shot(`achievements-${onOff(on)}`));
 	/** A scenario widget with Succeed and Failed, then with plays in their place. */
 	const SCENARIO_OUTCOME_SHOTS = BOTH.map((on) => shot(`scenario-outcomes-${onOff(on)}`));
 	/** Campaign Overview and the Calendar with ending faces, then with ending numbers. */
@@ -290,6 +293,7 @@
 			separateSolo,
 			excludeSoloFromMain,
 			separateTrueSolo,
+			showAchievements,
 			hideUntrackedDifficultyAchievements: hideExpert,
 			showTrauma,
 			showLogSheets,
@@ -520,14 +524,16 @@
 					/>
 				{/each}
 			</div>
-			<div class="mt-3">
-				<Checkbox
-					small
-					label={m.settings_hide_untracked_difficulty()}
-					bind:checked={hideExpert}
-					onChange={changed}
-				/>
-			</div>
+			{#if showAchievements}
+				<div class="mt-3">
+					<Checkbox
+						small
+						label={m.settings_hide_untracked_difficulty()}
+						bind:checked={hideExpert}
+						onChange={changed}
+					/>
+				</div>
+			{/if}
 		</section>
 
 		<section>
@@ -667,6 +673,22 @@
 				small
 				label={m.settings_campaign_outcomes_toggle()}
 				bind:checked={showCampaignOutcomes}
+				onChange={changed}
+			/>
+		</section>
+		<section>
+			<SectionSeparator title={m.settings_achievements_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_achievements_description()}</p>
+			<SettingPreviews>
+				<SettingPreview
+					src={shot(`achievements-${onOff(showAchievements)}`)}
+					variants={ACHIEVEMENT_SHOTS}
+				/>
+			</SettingPreviews>
+			<Checkbox
+				small
+				label={m.settings_achievements_toggle()}
+				bind:checked={showAchievements}
 				onChange={changed}
 			/>
 		</section>

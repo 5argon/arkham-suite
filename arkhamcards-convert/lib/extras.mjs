@@ -86,8 +86,9 @@ async function scenarioExtras({ acId, dataId, dataCode, meta, steps, inputs, rep
 		const override = mod.choices?.[key];
 		let value;
 		if (override) {
-			// `inputs` are this scenario's answers, `allInputs` the whole campaign's (an interlude's).
-			value = override({ acId, dataId, steps, inputs: own, allInputs: inputs, replay, pickedChoiceId });
+			// `inputs` are this scenario's answers, `allInputs` the whole campaign's (an interlude's),
+			// `index` its place in `replay.scenarios`.
+			value = override({ acId, dataId, steps, inputs: own, allInputs: inputs, replay, index, pickedChoiceId });
 		} else if (!choice.control || choice.control === 'dropdown' || choice.control === 'radio') {
 			for (const step of steps.values()) {
 				const ids = new Set((step.input?.choices ?? []).map((c) => c.id));

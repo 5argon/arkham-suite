@@ -6,10 +6,6 @@
 	"campaign_tsk_coterie_col_trigger": "When",
 	"campaign_tsk_coterie_col_times": "Times",
 	"campaign_tsk_coterie_default_tag": "default",
-	"campaign_tsk_coterie_highs_heading": "The Trial High Score",
-	"campaign_tsk_coterie_max_yea_nay": "Maximum Yea over Nay",
-	"campaign_tsk_coterie_max_nay_yea": "Maximum Nay over Yea",
-	"campaign_tsk_coterie_max_silent": "Maximum Eerily Silent",
 	"campaign_tsk_vote_yea": "Yea",
 	"campaign_tsk_vote_nay": "Nay",
 	"campaign_tsk_vote_abstain": "Abstain",
@@ -33,12 +29,12 @@
 	"campaign_tsk_meeting_routes_col_route": "Trial Outcome",
 	"campaign_tsk_meeting_routes_col_finale": "Finale Version",
 	"campaign_tsk_meeting_routes_col_reached": "Reached",
-	"campaign_tsk_congress_allies_heading": "Fought alongside you",
-	"campaign_tsk_congress_ally_tip": "Fought alongside you {count}×",
-	"campaign_tsk_congress_ally_never": "Never fought alongside you",
-	"campaign_tsk_congress_enemies_heading": "Fought against you",
-	"campaign_tsk_congress_enemy_tip": "Fought against you {count}×",
-	"campaign_tsk_congress_enemy_never": "Never fought against you",
+	"campaign_tsk_congress_allies_heading": "Fought alongside the cell",
+	"campaign_tsk_congress_ally_tip": "Fought alongside the cell {count}×",
+	"campaign_tsk_congress_ally_never": "Never fought alongside the cell",
+	"campaign_tsk_congress_enemies_heading": "Fought against the cell",
+	"campaign_tsk_congress_enemy_tip": "Fought against the cell {count}×",
+	"campaign_tsk_congress_enemy_never": "Never fought against the cell",
 	"campaign_tsk_dag_heading": "Before Without a Trace",
 	"campaign_tsk_dag_whistle": "Possesses a mysterious whistle",
 	"campaign_tsk_dag_offmission": "Off-mission",
@@ -49,16 +45,19 @@
 	"campaign_tsk_routes_col_route": "Route",
 	"campaign_tsk_routes_scenarios_played": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
 			"match": {
 				"countPlural=one": "{count} Scenario Played",
 				"countPlural=other": "{count} Scenarios Played"
 			}
 		}
 	],
-	"campaign_tsk_routes_most_time": "Most Time Passed",
-	"campaign_tsk_routes_least_time": "Least Time Passed",
 	"campaign_tsk_routes_empty": "No winning route recorded yet.",
 	"campaign_tsk_info_key": "Key:",
 	"campaign_tsk_info_red_coterie": "Red Coterie:",
@@ -66,8 +65,13 @@
 	"campaign_tsk_info_key_never": "Never obtained {key}",
 	"campaign_tsk_info_key_won_tip": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
 			"match": {
 				"countPlural=one": "Obtained {key} once",
 				"countPlural=other": "Obtained {key} {count} times"
@@ -79,10 +83,6 @@
 	"campaign_tsk_info_col_recent_route": "Recent Route",
 	"campaign_tsk_info_kind_version": "Version",
 	"campaign_tsk_info_kind_tier": "Tier",
-	"campaign_tsk_token_most_tablet_run": "Most Tablet in a run",
-	"campaign_tsk_token_most_elder_run": "Most Elder Thing in a run",
-	"campaign_tsk_token_least_combined_run": "Least combined in a run",
-	"campaign_tsk_token_final_bag": "Final chaos bag",
 	"campaign_tsk_token_empty": "No final chaos bag recorded yet.",
 	"campaign_tsk_acts_of_trust": "Acts of trust",
 	"campaign_tsk_acts_of_secrecy": "Acts of secrecy",
@@ -98,7 +98,7 @@
 	"campaign_tsk_bagact_dogs_sirry": "The cell is assisting Agent Sirry",
 	"campaign_tsk_bagact_whistle_refuse": "The cell refused Aliki’s offer",
 	"campaign_tsk_bagact_rr_offer": "Took Flint’s offer",
-	"campaign_tsk_bagact_rr_own": "Went on your own terms",
+	"campaign_tsk_bagact_rr_own": "Went on the cell’s own terms",
 	"campaign_tsk_bagact_bolivar_all": "Told Bolívar everything",
 	"campaign_tsk_bagact_bolivar_nada": "Told Bolívar nothing",
 	"campaign_tsk_bagact_deadgone_tell": "Agent Quinn does not trust the cell (crossed off)",
@@ -111,15 +111,11 @@
 	"campaign_tsk_ft_heading": "Foundation Trust",
 	"campaign_tsk_cd_heading": "Cell Deception",
 	"campaign_tsk_tally_crossed_off": "{entry} (crossed off)",
-	"campaign_tsk_ft_highest": "Highest Foundation Trust",
-	"campaign_tsk_cd_highest": "Highest Cell Deception",
-	"campaign_tsk_trust_margin": "Most Trust over Deception",
-	"campaign_tsk_deception_margin": "Most Deception over Trust",
 	"campaign_tsk_outcome_permanent": "Permanent position",
 	"campaign_tsk_outcome_dismantled": "Dismantled",
 	"campaign_tsk_ftcd_empty": "No Foundation Trust or Cell Deception recorded yet.",
 	"campaign_tsk_erased_empty": "No card erased from existence yet.",
-	"campaign_tsk_bale_obtained": "Tuwile Masai on your side",
+	"campaign_tsk_bale_obtained": "Tuwile Masai on the cell’s side",
 	"campaign_tsk_bale_nairobi": "Joined at Nairobi",
 	"campaign_tsk_bale_bermuda": "Joined at Bermuda",
 	"campaign_tsk_bale_fled": "Fled to Bermuda",
@@ -151,15 +147,13 @@
 	"campaign_tsk_onthinice_refused": "Refused Thorne",
 	"campaign_tsk_onthinice_disappeared": "Thorne disappeared",
 	"campaign_tsk_onthinice_never": "Nothing of note in Anchorage",
-	"campaign_tsk_shades_tzu_yours": "Tzu under your sway",
-	"campaign_tsk_shades_tzu_hers": "You under her sway",
+	"campaign_tsk_shades_tzu_yours": "Tzu San Niang under the cell’s sway",
+	"campaign_tsk_shades_tzu_hers": "The cell under Tzu San Niang’s sway",
 	"campaign_tsk_wat_knows": "Knows the true nature",
-	"campaign_tsk_wat_aliki": "Aliki on your side",
+	"campaign_tsk_wat_aliki": "Aliki on the cell’s side",
 	"campaign_tsk_wat_not_seen": "Haven't seen the last of Aliki",
 	"campaign_tsk_wat_hollowed": "Cell was hollowed",
 	"campaign_tsk_sanguine_targets_col": "Targets kept",
-	"campaign_tsk_sanguine_targets_n": "{count} targets",
-	"campaign_tsk_sanguine_targets_345": "3~5 targets",
 	"campaign_tsk_sanguine_boss_total": "Teamed up to take down the true threat",
 	"campaign_tsk_sanguine_boss_tookdown": "Haven't seen the last of the Watcher",
 	"campaign_tsk_sanguine_boss_torment": "The torment continues",
@@ -167,8 +161,6 @@
 	"campaign_tsk_deadheat_rescued_over_double": "Rescued over twice slain",
 	"campaign_tsk_deadheat_slain_over_rescued": "Slain over rescued",
 	"campaign_tsk_deadheat_slain_over_double": "Slain over twice rescued",
-	"campaign_tsk_deadheat_most_rescued": "Most rescued",
-	"campaign_tsk_deadheat_least_slain": "Fewest slain",
 	"campaign_tsk_deadheat_lovers_reunited": "Lovers reunited",
 	"campaign_tsk_deadheat_best_net_title": "High Score (Rescued vs Slain)",
 	"campaign_tsk_deadheat_best_double_title": "High Score (Rescued vs 2× Slain)",
@@ -177,5 +169,22 @@
 	"campaign_tsk_deadheat_col_rescued": "Rescued",
 	"campaign_tsk_deadheat_col_slain": "Slain",
 	"campaign_tsk_deadheat_col_net": "vs slain",
-	"campaign_tsk_deadheat_col_double": "vs 2× slain"
+	"campaign_tsk_deadheat_col_double": "vs 2× slain",
+	"campaign_tsk_routes_fewest_time": "Least time passed in a won campaign",
+	"campaign_tsk_routes_time_col": "Time passed",
+	"campaign_tsk_token_most_tablet": "Most Tablet tokens in the final chaos bag",
+	"campaign_tsk_token_most_elder": "Most Elder Thing tokens in the final chaos bag",
+	"campaign_tsk_token_tablet_col": "Tablet tokens",
+	"campaign_tsk_token_elder_col": "Elder Thing tokens",
+	"campaign_tsk_count_col_plays": "Plays",
+	"campaign_tsk_trust_margin_most": "Most Foundation Trust over Cell Deception at the epilogue",
+	"campaign_tsk_trust_margin_col": "Trust over Deception",
+	"campaign_tsk_trust_sides_col": "Foundation Trust / Cell Deception",
+	"campaign_tsk_trust_sides": "{trust} / {deception}",
+	"campaign_tsk_coterie_most_nay": "Most nays over yeas at the Trial",
+	"campaign_tsk_coterie_nay_col": "Nays over yeas",
+	"campaign_tsk_coterie_votes_col": "Votes",
+	"campaign_tsk_coterie_votes": "{yea} yea · {nay} nay · {silent} eerily silent",
+	"campaign_tsk_sanguine_targets_most": "Most targets kept in one play",
+	"campaign_tsk_deadheat_fewest_slain": "Fewest civilians slain in one play"
 }

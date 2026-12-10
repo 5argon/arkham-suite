@@ -1,11 +1,11 @@
-<!-- @component Devil Reef: the Terror's fate, the rising tide, the equipment brought to the lighthouse, and the achievement for wearing all three. -->
+<!-- @component Devil Reef: the plays that recovered all three of its memories, the Terror's fate, the rising tide, the equipment brought to the lighthouse, and the achievement for wearing all three. -->
 <script lang="ts">
 	import { TIC_EQUIPMENT, type CampaignTic } from '$lib/campaign/campaigns/tic';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { LitTileGrid, SectionLabel, StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
-	import { tallyTile } from './tic-tiles';
+	import { allMemoriesGroup, tallyTile } from './tic-tiles';
 
 	let { blob: tic, ctx }: CampaignWidgetProps<CampaignTic> = $props();
 
@@ -28,6 +28,7 @@
 		<StatNumbers
 			empty={secured ? undefined : m.campaign_tic_dr_empty()}
 			rows={[
+				allMemoriesGroup(tic, ctx),
 				[
 					{ tally: d?.terrorDead, label: m.campaign_tic_dr_terror_dead() },
 					{ tally: d?.terrorAlive, label: m.campaign_tic_dr_terror_alive() },

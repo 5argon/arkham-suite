@@ -20,6 +20,7 @@ import { manualTickKey } from '../records/recorded-state';
 import { tskTrustAchievements } from '../campaigns/tsk/rules';
 import { achievementFamilyOf, baseFamilyOf } from '../records/campaign-family';
 import { tierTracked } from '../records/tracking';
+import { endingKinds, playEnding } from '../outcomes/clear-status';
 import type { CampaignGroup, Difficulty } from '../profile/profile-settings';
 
 /** One sub-item of a `list` achievement (e.g. each survivor in "There and Back Again"). */
@@ -33,7 +34,8 @@ export interface ProfileFamilyAchievement {
 	title: string;
 	text: string;
 	earned: boolean;
-	inferred: boolean;
+	/** How it is checked: from the log, from the log and the Extra tab, or by hand. */
+	scope: 'log' | 'extra' | 'manual';
 	/** Plays that earned it. */
 	earnCount: number;
 	earnedDifficulties: string[];
@@ -114,6 +116,38 @@ export function playEarned(
 	return false;
 }
 
+/** Achievements for reaching every ending of their campaign across all plays (`lifeInfer`): FHV's
+ *  Unshattered. No single play can earn one, so the lifetime pass below does. */
+const EVERY_ENDING = new Set(['unshattered']);
+
+/** Earns each every-ending achievement whose plays, in date order, have reached every ending its
+ *  campaign log knows; the play that completed the set is the one counted. */
+function earnEveryEnding(
+	byKey: Map<string, AchievementTierStats & { _tiers: Set<string> }>,
+	playsByKey: Map<string, { rec: CampaignRecord; log: CampaignLog }[]>
+): void {
+	for (const [key, plays] of playsByKey) {
+		const e = byKey.get(key);
+		const family = getCampaignLog(e?.family ?? '');
+		if (!e || e.earned || !family) continue;
+		const every = [...endingKinds(family).keys()];
+		const reached = new Set<string>();
+		const ordered = [...plays].sort(
+			(a, b) => (a.rec.finishDate ?? Infinity) - (b.rec.finishDate ?? Infinity)
+		);
+		for (const { rec, log } of ordered) {
+			const ending = playEnding(log, rec.recorded, rec)?.key;
+			if (ending) reached.add(ending);
+			if (every.length && every.every((k) => reached.has(k))) {
+				e.earned = true;
+				e.earnCount = 1;
+				e._tiers.add(difficultyOf(rec));
+				break;
+			}
+		}
+	}
+}
+
 export interface AchievementTierStats {
 	def: AchievementDef;
 	en: EnAchievement;
@@ -166,12 +200,17 @@ export function aggregateOfficialTiered(
 				...(isList ? { items: {} } : {})
 			});
 		}
+	const everyEndingPlays = new Map<string, { rec: CampaignRecord; log: CampaignLog }[]>();
 	for (const rec of records) {
 		const log = getCampaignLog(rec.campaignCode);
 		if (!log) continue;
 		const tier = difficultyOf(rec);
 		for (const a of achievementsFor(log)) {
 			const family = familyFor(log, a.def.family);
+			if (a.def.lifeInfer && EVERY_ENDING.has(a.def.id)) {
+				const k = `${family}::${a.def.id}`;
+				everyEndingPlays.set(k, [...(everyEndingPlays.get(k) ?? []), { rec, log }]);
+			}
 			const isList = a.def.type === 'list' && Array.isArray(a.def.items);
 			const progress =
 				isInferred(a.def) || isList ? evaluateAchievement(a.def, rec.recorded) : undefined;
@@ -205,6 +244,7 @@ export function aggregateOfficialTiered(
 			}
 		}
 	}
+	earnEveryEnding(byKey, everyEndingPlays);
 	const byFamily = new Map<string, AchievementTierStats[]>();
 	for (const e of byKey.values()) {
 		const { _tiers, ...stats } = e;

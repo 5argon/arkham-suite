@@ -1,6 +1,7 @@
-<!-- @component A table cell with a scenario's encounter-set icon and name. -->
+<!-- @component A table cell with a scenario's encounter-set icon and name; a scenario without an icon (an interlude) shows its name alone. -->
 <script lang="ts">
 	import { ScenarioSetIcon, UNREACHED, widgetTableCell } from '$lib/components/profile/_primitives';
+	import { scenarioIconSet } from '$lib/components/profile/_primitives/ScenarioSetIcon.svelte';
 
 	let {
 		scenarioId,
@@ -18,9 +19,16 @@
 
 <td class="{widgetTableCell} whitespace-nowrap">
 	<span class="flex items-center gap-1.5 {faded ? UNREACHED : ''}">
-		<span class="text-primary-600 dark:text-primary-300 shrink-0" style="font-size:1.1rem">
-			<ScenarioSetIcon {scenarioId} />
-		</span>
+		{#if scenarioIconSet(scenarioId)}
+			<!-- The icon is taller than a line: the negative margin keeps the row at one line so the
+				 name stays level with the other cells. -->
+			<span
+				class="text-primary-600 dark:text-primary-300 -my-1 shrink-0 leading-none"
+				style="font-size:1.1rem"
+			>
+				<ScenarioSetIcon {scenarioId} />
+			</span>
+		{/if}
 		<span class={muted ? 'text-primary-600 dark:text-primary-300' : 'text-black dark:text-white'}
 			>{name}</span
 		>

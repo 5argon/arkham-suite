@@ -42,6 +42,8 @@ tiles differently in a wide box.
 		fit = 'cover',
 		objectTop = false,
 		markup = false,
+		tileClass = 'w-20',
+		start = false,
 		empty
 	}: {
 		tiles?: LitTile[] | null;
@@ -63,6 +65,10 @@ tiles differently in a wide box.
 		markup?: boolean;
 		/** Shown instead of the wall when `tiles` is empty. */
 		empty?: string;
+		/** A `flex` row's tile width, e.g. `w-9` for a strip inside a table cell. */
+		tileClass?: string;
+		/** A `flex` row starts at the left instead of centring. */
+		start?: boolean;
 	} = $props();
 
 	let failed = $state<Record<string, boolean>>({});
@@ -82,6 +88,8 @@ tiles differently in a wide box.
 	const imgFit = $derived(
 		`${fit === 'contain' ? 'object-contain' : 'object-cover'} ${objectTop ? 'object-top' : ''}`
 	);
+	// The image is pinned to its square: Safari leaves a percentage height unresolved in a box sized
+	// by its aspect ratio, and would draw the image at a larger size, cropped.
 </script>
 
 {#snippet tile(t: LitTile)}
@@ -105,7 +113,9 @@ tiles differently in a wide box.
 					src={image}
 					alt=""
 					onerror={() => (failed = { ...failed, [t.id]: true })}
-					class="h-full w-full {imgFit} {t.count > 0 ? '' : 'opacity-30 grayscale'}"
+					class="absolute {fit === 'contain'
+						? 'inset-1.5 h-[calc(100%-0.75rem)] w-[calc(100%-0.75rem)]'
+						: 'inset-0 h-full w-full'} {imgFit} {t.count > 0 ? '' : 'opacity-30 grayscale'}"
 				/>
 			{:else}
 				<span
@@ -181,9 +191,9 @@ tiles differently in a wide box.
 {:else if tiles}
 	<div class="@container">
 		{#if layout === 'flex'}
-			<div class="flex flex-wrap justify-center gap-3">
+			<div class="flex flex-wrap {start ? 'justify-start gap-1.5' : 'justify-center gap-3'}">
 				{#each tiles as t (t.id)}
-					<div class="w-20">{@render tile(t)}</div>
+					<div class={tileClass}>{@render tile(t)}</div>
 				{/each}
 			</div>
 		{:else}

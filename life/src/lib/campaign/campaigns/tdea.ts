@@ -1,8 +1,8 @@
 /** The Dream-Quest (The Dream-Eaters A): the Evidence of Kadath scoreboard and each scenario's
  *  logged decisions. The threads shared with The Web of Dreams ride on `shared`. */
-import { tallyNotes, type Play } from '../records/play';
+import { tallyNotes, tallyPlays, type Play } from '../records/play';
 import { rankPlays, type RankedPlays } from '../records/play-ref';
-import type { Tally } from '../utils/tally';
+import { bumpTally, emptyTally, type Tally } from '../utils/tally';
 import {
 	defineCampaignBuilder,
 	tallyFinaleEndings,
@@ -14,13 +14,53 @@ import { buildTdeShared, TDEA_FAMILY, type CampaignTdeShared } from './tde-share
 const EVIDENCE = 'evidence_of_kadath';
 const FINALE = 'where_gods_dwell';
 
-/** The Search for Kadath's Dreamlands region; a play records one. */
-const ROUTE = {
-	oriab: 'hidden.oriab',
-	minar: 'hidden.minar',
-	forbidden_lands: 'hidden.forbidden_lands',
-	timeless_realm: 'hidden.timeless_realm'
+/** The Search for Kadath's Dreamlands regions, by the hidden log entry each writes on arrival. */
+const REGION_OF: Record<string, string> = {
+	'hidden.oriab': 'oriab',
+	'hidden.minar': 'minar',
+	'hidden.forbidden_lands': 'forbidden_lands',
+	'hidden.timeless_realm': 'timeless_realm'
 };
+
+const SEARCH = 'the_search_for_kadath';
+const LEGS = [1, 2, 3, 4];
+
+/** The regions a play sailed to, in order: the Extra answers (Region sailed to first, second…), or
+ *  without them the order its log has the regions in, as ArkhamCards writes each region's entry
+ *  when the play travels there. */
+function routeOf(p: Play): string[] {
+	const asked = LEGS.map((n) => p.choice(SEARCH, `route_${n}`)).filter((r): r is string => !!r);
+	return asked.length ? asked : logRouteOf(p);
+}
+
+/** The regions in the order the play's log has them. */
+function logRouteOf(p: Play): string[] {
+	return [...(p.rec.recorded.recordedLogs ?? [])].flatMap((k) =>
+		REGION_OF[k] ? [REGION_OF[k]] : []
+	);
+}
+
+/** Each route sailed, most plays first. */
+function tallyRoutes(plays: readonly Play[], read = routeOf): KadathRoute[] {
+	const byRoute = new Map<string, KadathRoute>();
+	for (const p of plays) {
+		const regions = read(p);
+		if (!regions.length) continue;
+		const key = regions.join('>');
+		let route = byRoute.get(key);
+		if (!route) byRoute.set(key, (route = { regions, plays: emptyTally() }));
+		bumpTally(route.plays, p);
+	}
+	return [...byRoute.values()].sort(
+		(a, b) => b.plays.total - a.plays.total || a.regions.length - b.regions.length
+	);
+}
+
+export interface KadathRoute {
+	/** Region ids in the order they were sailed to. */
+	regions: string[];
+	plays: Tally;
+}
 
 export interface CampaignTdea extends CampaignBlobBase {
 	shared: CampaignTdeShared;
@@ -30,8 +70,9 @@ export interface CampaignTdea extends CampaignBlobBase {
 	/** The other notes Beyond the Gates of Sleep records each follow from its resolution. */
 	beyondGates: { strayedFromPath: Tally };
 	searchForKadath: {
-		/** Dreamlands region id → plays that reached it. */
-		route: Record<string, Tally>;
+		routes: KadathRoute[];
+		/** The same from the log's order alone, for the log-only view. */
+		logRoutes: KadathRoute[];
 		forcedIntoTemple: Tally;
 		brokeLawOfUlthar: Tally;
 	};
@@ -41,6 +82,10 @@ export interface CampaignTdea extends CampaignBlobBase {
 		endings: FinaleEnding[];
 		/** Recorded at Interlude II: The Oneironauts. */
 		knowAnotherPath: Tally;
+		/** Plays that reached the finale while the black cat knew the truth and the investigators
+		 *  possessed the Silver Key: what the act asks before Nyarlathotep's true shape appears to be
+		 *  fought, whichever resolution followed. */
+		truthAndSilverKey: Tally;
 	};
 }
 
@@ -54,7 +99,8 @@ export const buildTdea = defineCampaignBuilder<CampaignTdea>(TDEA_FAMILY, (plays
 		mostEvidence: rankPlays(plays, evidenceAtFinale, { order: 'most' }),
 		beyondGates: tallyNotes(plays, { strayedFromPath: 'strayed_from_the_path' }),
 		searchForKadath: {
-			route: tallyNotes(plays, ROUTE),
+			routes: tallyRoutes(plays),
+			logRoutes: tallyRoutes(plays, logRouteOf),
 			...tallyNotes(plays, {
 				forcedIntoTemple: 'forced_way_into_temple',
 				brokeLawOfUlthar: 'broken_the_law_of_ulthar'
@@ -80,7 +126,14 @@ export const buildTdea = defineCampaignBuilder<CampaignTdea>(TDEA_FAMILY, (plays
 					ending: 'nyarlathoteps_invasion_has_begun'
 				}
 			]),
-			...tallyNotes(plays, { knowAnotherPath: 'dreamers_know_of_another_path' })
+			...tallyNotes(plays, { knowAnotherPath: 'dreamers_know_of_another_path' }),
+			truthAndSilverKey: tallyPlays(
+				plays,
+				(p) =>
+					p.resolution(FINALE) !== undefined &&
+					p.has('black_cat_knows_the_truth') &&
+					p.has('possess_silver_key')
+			)
 		}
 	};
 });

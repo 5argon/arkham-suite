@@ -5,16 +5,11 @@
 	"campaign_eote_fatal_played_once": "Played once",
 	"campaign_eote_fatal_played_twice": "Played twice",
 	"campaign_eote_fatal_played_thrice": "Played thrice",
-	"campaign_eote_fatal_most_banished": "Most memories banished (one play)",
-	"campaign_eote_fatal_fewest_banished": "Fewest memories banished (one play)",
+	"campaign_eote_fatal_most_banished": "Most memories banished in one play",
 	"campaign_eote_fatal_empty": "Fatal Mirage not played yet.",
-	"campaign_eote_frost_max_winning": "Most in a won campaign",
-	"campaign_eote_frost_min_winning": "Fewest in a won campaign",
 	"campaign_eote_frost_empty": "Not recorded yet.",
 	"campaign_eote_ice_part2_skipped": "Part II skipped",
 	"campaign_eote_ice_part3_skipped": "Part III skipped",
-	"campaign_eote_ice_max_shelter": "Highest shelter value",
-	"campaign_eote_ice_min_shelter": "Lowest shelter value",
 	"campaign_eote_ice_defeated_creatures": "Defeated the hunting creatures",
 	"campaign_eote_ice_fled": "Fled to the mountains",
 	"campaign_eote_ice_escaped": "Barely escaped the ice shelf",
@@ -25,8 +20,13 @@
 	"campaign_eote_item_never_camped": "Never camped here",
 	"campaign_eote_roster_killed": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
 			"match": {
 				"countPlural=one": "Killed in {count} plane crash",
 				"countPlural=other": "Killed in {count} plane crashes"
@@ -38,8 +38,13 @@
 	"campaign_eote_roster_demons_none": "Never confronted their demons",
 	"campaign_eote_roster_survived": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
 			"match": {
 				"countPlural=one": "Survived {count} expedition",
 				"countPlural=other": "Survived {count} expeditions"
@@ -59,5 +64,12 @@
 	"campaign_eote_seals_heading": "Seals placed",
 	"campaign_eote_seals_improper": "Seal used improperly",
 	"campaign_eote_seals_note": "Active seals on The Gate of Y'quaa at the end of each play.",
-	"campaign_eote_seals_empty": "The Heart of Madness not played yet."
+	"campaign_eote_seals_empty": "The Heart of Madness not played yet.",
+	"campaign_eote_fatal_banished_col": "Memories banished",
+	"campaign_eote_frost_fewest": "Fewest Frost tokens in a won campaign",
+	"campaign_eote_frost_most": "Most Frost tokens in a won campaign",
+	"campaign_eote_frost_col": "Frost tokens",
+	"campaign_eote_ice_highest_shelter": "Highest Shelter camped at in one play",
+	"campaign_eote_ice_shelter_col": "Shelter",
+	"campaign_eote_seals_most": "Most seals placed in one play"
 }

@@ -1,49 +1,37 @@
-<!-- @component Tablet vs Elder Thing: the final-bag extremes with their bonus XP and route, and how often each swap was made. -->
+<!-- @component Tablet vs Elder Thing: the plays that ended with the most of each in the final chaos bag per difficulty with their bonus XP and the achievement at 4, and how often each swap was made. -->
 <script lang="ts">
 	import { ChaosToken } from '@5argon/arkham-kohaku';
 	import { ChaosTokenDisplay } from '@5argon/arkham-life-ui';
-	import type { CampaignTsk, TskBagRun } from '$lib/campaign/campaigns/tsk/profile';
+	import type { CampaignTsk, TskRankedPlay } from '$lib/campaign/campaigns/tsk/profile';
 	import { TSK_BAG_ACTS, type BagAct } from '$lib/campaign/campaigns/tsk/rules';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { TimesCount, WidgetEmpty, widgetTableCell } from '$lib/components/profile/_primitives';
+	import { TimesCount, WidgetEmpty } from '$lib/components/profile/_primitives';
 
 	import * as m from '$lib/paraglide/messages.js';
-	import RouteHighlightTable, { type RouteHighlightRow } from './RouteHighlightTable.svelte';
-
+	import RankedPlaysTable from '../RankedPlaysTable.svelte';
+	import WidgetAchievements, { achievementsOf } from '../WidgetAchievements.svelte';
 	import TskCountList from './TskCountList.svelte';
 	import { tskBagActLabel } from './tsk-labels';
 
-	let { blob: tsk }: CampaignWidgetProps<CampaignTsk> = $props();
+	let { blob: tsk, ctx }: CampaignWidgetProps<CampaignTsk> = $props();
 
-	interface BagRow extends RouteHighlightRow {
-		run: TskBagRun;
-		/** The token drawn first. */
-		lead: ChaosToken;
-	}
-	const bagRows = $derived.by((): BagRow[] => {
-		const row = (id: string, label: string, run: TskBagRun | null | undefined, lead: ChaosToken) =>
-			run ? [{ id, label, run, lead, route: run.route }] : [];
-		return [
-			...row(
-				'tablet',
-				m.campaign_tsk_token_most_tablet_run(),
-				tsk?.mostTabletRun,
-				ChaosToken.TokenTablet
-			),
-			...row(
-				'elder',
-				m.campaign_tsk_token_most_elder_run(),
-				tsk?.mostElderThingRun,
-				ChaosToken.TokenElderThing
-			),
-			...row(
-				'least',
-				m.campaign_tsk_token_least_combined_run(),
-				tsk?.leastCombinedRun,
-				ChaosToken.TokenTablet
-			)
-		];
-	});
+	const bagRecorded = $derived(
+		[...(tsk?.mostTablet ?? []), ...(tsk?.mostElderThing ?? [])].some((d) => d.plays.length > 0)
+	);
+	const boards = $derived([
+		{
+			id: 'tablet',
+			top: tsk?.mostTablet ?? [],
+			heading: m.campaign_tsk_token_most_tablet(),
+			score: m.campaign_tsk_token_tablet_col()
+		},
+		{
+			id: 'elder',
+			top: tsk?.mostElderThing ?? [],
+			heading: m.campaign_tsk_token_most_elder(),
+			score: m.campaign_tsk_token_elder_col()
+		}
+	]);
 
 	const acts = (kind: BagAct['kind']) =>
 		TSK_BAG_ACTS.filter((a) => a.kind === kind).map((a) => ({
@@ -56,47 +44,28 @@
 	const anyActs = $derived([...trustActs, ...deceptionActs].some((a) => a.tally?.total));
 </script>
 
-{#snippet coins(token: ChaosToken, count: number)}
-	{#each Array(count) as _, i (i)}<span class="text-xl"
-			><ChaosTokenDisplay {token} hideLabel sealed={false} /></span
-		>{/each}
-{/snippet}
-
 {#snippet coin(token: ChaosToken)}
 	<span class="inline-flex text-sm"><ChaosTokenDisplay sealed={false} {token} hideLabel /></span>
 {/snippet}
 
-{#if bagRows.length || anyActs}
+{#if bagRecorded || anyActs}
 	<div class="@container space-y-4">
-		{#if bagRows.length}
-			<RouteHighlightTable
-				rows={bagRows}
-				columns={[
-					{ label: '' },
-					{ label: m.campaign_tsk_token_final_bag() },
-					{ label: m.campaign_tsk_token_bonus_xp() },
-					{ label: m.campaign_tsk_info_col_recent_route() }
-				]}
-			>
-				{#snippet cells(r)}
-					{@const tokens = [
-						{ token: ChaosToken.TokenTablet, count: r.run.tablet },
-						{ token: ChaosToken.TokenElderThing, count: r.run.elderThing }
-					].sort((a, b) => Number(b.token === r.lead) - Number(a.token === r.lead))}
-					<td class={widgetTableCell}>
-						<span class="inline-flex flex-wrap items-center gap-1">
-							{#if r.run.tablet + r.run.elderThing === 0}
-								<span class="text-primary-400">—</span>
-							{:else}
-								{#each tokens as t (t.token)}{@render coins(t.token, t.count)}{/each}
-							{/if}
-						</span>
-					</td>
-					<td class="{widgetTableCell} tabular-nums"
-						><TimesCount value={r.run.bonusXp} prefix="+" /></td
-					>
-				{/snippet}
-			</RouteHighlightTable>
+		{#if bagRecorded}
+			{#each boards as b (b.id)}
+				<!-- Every tracked difficulty's 3 ranks, empty ones included. -->
+				<RankedPlaysTable
+					top={b.top}
+					heading={b.heading}
+					scoreLabel={b.score}
+					extraLabel={m.campaign_tsk_token_bonus_xp()}
+				>
+					{#snippet extra(p)}<TimesCount
+							value={(p as TskRankedPlay).bonusXp ?? 0}
+							prefix="+"
+						/>{/snippet}
+				</RankedPlaysTable>
+			{/each}
+			<WidgetAchievements achievements={achievementsOf(ctx, ['trust_everybody', 'trust_nobody'])} />
 		{/if}
 
 		{#if anyActs}

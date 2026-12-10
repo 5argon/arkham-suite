@@ -114,6 +114,12 @@ Which ending of a campaign is a win, a loss or special is our own reading too. *
 
 ![Campaign Overview and the Calendar with ending faces and clear marks, then with numbered endings and every played campaign lit](./campaign-outcomes.webp)
 
+### Achievements
+
+**Show achievements** shows the official achievements of each campaign: the Achievements widget on each campaign page, All Achievements, and the achievements listed in the other widgets. Untick it to leave every achievement out of the profile file. **Hide achievements that require a difficulty I don't track** shows only while it is on. It is on to start.
+
+![The Into the Maelstrom widget with its achievements, then without them](./achievements.webp)
+
 ## Player Cards tab
 
 ### Taboo

@@ -1,4 +1,4 @@
-<!-- @component One villager: the best relationship level and every milestone of theirs, lit once reached. -->
+<!-- @component One villager: the best relationship level, every milestone of theirs lit once reached, and the scenarios they were met in. -->
 <script lang="ts">
 	import { FHV_VILLAGERS, fhvVillagerName, type CampaignFhv } from '$lib/campaign/campaigns/fhv';
 	import { logText, portraitUrl, scenarioName } from '$lib/campaign/records/campaign-log-source';
@@ -7,12 +7,20 @@
 		BIG_NUMBER,
 		CardThumb,
 		OutcomeList,
+		ScenarioSetIcon,
+		SectionLabel,
+		TimesCount,
 		WidgetEmpty,
 		type OutcomeItem
 	} from '$lib/components/profile/_primitives';
+	import { scenarioIconSet } from '$lib/components/profile/_primitives/ScenarioSetIcon.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 
-	let { blob: fhv, villager }: CampaignWidgetProps<CampaignFhv> & { villager: string } = $props();
+	let {
+		blob: fhv,
+		ctx,
+		villager
+	}: CampaignWidgetProps<CampaignFhv> & { villager: string } = $props();
 
 	const def = $derived(FHV_VILLAGERS.find((v) => v.id === villager));
 	const t = $derived(fhv?.villagers[villager]);
@@ -21,7 +29,8 @@
 		label,
 		hit: (n ?? 0) > 0,
 		count: n,
-		note: scenarioName('fhv', scenario)
+		note: scenarioName('fhv', scenario),
+		noteScenario: scenario
 	});
 	const milestones = $derived(
 		(def?.milestones ?? []).map((ms) =>
@@ -57,7 +66,11 @@
 	});
 
 	const recorded = $derived(
-		!!t && (t.maxScore !== null || milestones.some((ms) => ms.hit) || t.saved.total > 0)
+		!!t &&
+			(t.maxScore !== null ||
+				milestones.some((ms) => ms.hit) ||
+				t.saved.total > 0 ||
+				(t.metIn.length > 0 && !ctx.logOnly))
 	);
 </script>
 
@@ -83,6 +96,27 @@
 			{#if storyNotes.length}
 				<div class="border-primary-200 dark:border-primary-700 mt-2 border-t pt-1.5">
 					<OutcomeList items={storyNotes} size="text-xs" />
+				</div>
+			{/if}
+			{#if t.metIn.length && !ctx.logOnly}
+				<div class="border-primary-200 dark:border-primary-700 mt-2 border-t pt-1.5">
+					<SectionLabel>{m.campaign_fhv_villager_met_in()}</SectionLabel>
+					<ul class="flex flex-wrap gap-x-3 gap-y-1 text-xs">
+						{#each t.metIn as s (s.scenario)}
+							<li class="flex items-center gap-1">
+								{#if scenarioIconSet(s.scenario)}
+									<span class="text-primary-600 dark:text-primary-300"
+										><ScenarioSetIcon scenarioId={s.scenario} /></span
+									>
+								{/if}
+								<span class="text-black dark:text-white">{scenarioName('fhv', s.scenario)}</span>
+								<TimesCount
+									tally={s.plays}
+									label="{fhvVillagerName(villager)} · {scenarioName('fhv', s.scenario)}"
+								/>
+							</li>
+						{/each}
+					</ul>
 				</div>
 			{/if}
 		</div>

@@ -47,7 +47,20 @@ side's own ending on its own.
 - **Killed by cats** — the play broke the law of Ulthar. The cats' vengeance is a loss whichever cell
   the play reached.
 
-## Evidence of Kadath
+## The Search for Kadath
+
+Each route lists the Dreamlands regions a play sailed to, in order. The order comes from the Extra
+tab's *Region sailed to first, second…* questions. A play without those answers uses the order its
+campaign log has the regions in; an ArkhamCards import writes each region when the play travels
+there, so that order is the voyage's too.
+
+## Where the Gods Dwell
+
+Nyarlathotep's true shape only appears to be fought when *the black cat knows the truth* and *the
+investigators possess the Silver Key*. The widget counts the plays that arrived with both, whichever
+resolution followed.
+
+#### Evidence of Kadath
 
 **Evidence of Kadath** is a running count through The Dream-Quest. At Where the Gods Dwell, each
 Evidence removes one clue from the Onyx Gates — every point helps, there are no thresholds.

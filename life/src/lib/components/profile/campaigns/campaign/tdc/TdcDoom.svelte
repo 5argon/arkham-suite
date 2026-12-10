@@ -24,7 +24,7 @@
 	/** Cthulhu (Ancient Evil), the enemy of The Doom of Arkham: Part II. */
 	const CTHULHU_CODE = '11701';
 	/** The achievements for finishing or winning the campaign. */
-	const ENDING_ACHIEVEMENTS = ['one_first_last_job', 'line_in_the_sand', 'expertise'];
+	const ENDING_ACHIEVEMENTS = ['one_first_last_job', 'expertise'];
 
 	const doom = $derived(tdc?.scenarios.the_doom_of_arkham ?? {});
 	const plays = (key: string) => doom[`campaign_notes.${key}`];

@@ -1,12 +1,14 @@
-<!-- @component A TSK route: its scenarios' icons in play order with tier badges, or a dash when there is none. -->
+<!-- @component A TSK route: its scenarios' icons in play order with tier badges, opening its campaign's log sheet when the profile has it, or a dash when there is none. -->
 <script lang="ts">
 	import type { TskRoute } from '$lib/campaign/campaigns/tsk/profile';
 	import { routeStepInfo, type RouteStepInfo } from '$lib/campaign/campaigns/tsk/solver';
 	import {
+		Highscore,
 		IconTrack,
 		ScenarioSetIcon,
 		type IconTrackItem
 	} from '$lib/components/profile/_primitives';
+	import * as m from '$lib/paraglide/messages.js';
 
 	let {
 		route,
@@ -44,6 +46,14 @@
 </script>
 
 {#if route}
+	<Highscore campaignId={route.campaignId} label={m.shared_log_sheet_open()} class="inline-block">
+		{@render track()}
+	</Highscore>
+{:else}
+	<span class="text-primary-400">—</span>
+{/if}
+
+{#snippet track()}
 	<IconTrack {items} cellWidth="1em" gap="0.4em" wrap={!nowrap}>
 		{#snippet icon(it)}
 			<ScenarioSetIcon iconSet={it.iconSet} fallback={initials(it.name)} />
@@ -55,6 +65,4 @@
 			>
 		{/snippet}
 	</IconTrack>
-{:else}
-	<span class="text-primary-400">—</span>
-{/if}
+{/snippet}

@@ -6,45 +6,61 @@ export default campaignWidgets(
 	[
 		{ id: 'fhvVale', slug: 'the-vale', label: m.widget_fhv_vale, fullWidth: true },
 		{
+			id: 'fhvRouting',
+			slug: 'routes',
+			label: m.widget_fhv_routing,
+			fullWidth: true,
+			nonLog: 'full'
+		},
+		{
 			id: 'fhvSchedule',
 			slug: 'day-night-schedule',
 			label: m.widget_fhv_schedule,
 			fullWidth: true,
 			nonLog: 'partial'
 		},
-		{ id: 'fhvRachel', slug: 'mother-rachel', label: m.widget_fhv_rachel },
-		{ id: 'fhvLeah', slug: 'leah-atwood', label: m.widget_fhv_leah },
-		{ id: 'fhvSimeon', slug: 'simeon-atwood', label: m.widget_fhv_simeon },
-		{ id: 'fhvWilliam', slug: 'william-hemlock', label: m.widget_fhv_william },
-		{ id: 'fhvRiver', slug: 'river-hawthorne', label: m.widget_fhv_river },
-		{ id: 'fhvGideon', slug: 'gideon-mizrah', label: m.widget_fhv_gideon },
-		{ id: 'fhvJudith', slug: 'judith-park', label: m.widget_fhv_judith },
-		{ id: 'fhvTheo', slug: 'theo-peters', label: m.widget_fhv_theo },
+		{ id: 'fhvRachel', slug: 'mother-rachel', label: m.widget_fhv_rachel, nonLog: 'partial' },
+		{ id: 'fhvLeah', slug: 'leah-atwood', label: m.widget_fhv_leah, nonLog: 'partial' },
+		{ id: 'fhvSimeon', slug: 'simeon-atwood', label: m.widget_fhv_simeon, nonLog: 'partial' },
+		{ id: 'fhvWilliam', slug: 'william-hemlock', label: m.widget_fhv_william, nonLog: 'partial' },
+		{ id: 'fhvRiver', slug: 'river-hawthorne', label: m.widget_fhv_river, nonLog: 'partial' },
+		{ id: 'fhvGideon', slug: 'gideon-mizrah', label: m.widget_fhv_gideon, nonLog: 'partial' },
+		{ id: 'fhvJudith', slug: 'judith-park', label: m.widget_fhv_judith, nonLog: 'partial' },
+		{ id: 'fhvTheo', slug: 'theo-peters', label: m.widget_fhv_theo, nonLog: 'partial' },
 		{
 			id: 'fhvScWrittenInRock',
 			slug: 'written-in-rock',
-			scenario: 'written_in_rock'
+			scenario: 'written_in_rock',
+			nonLog: 'partial',
+			guide: '/guides/profiles/widgets/fhv#day-and-night'
 		},
 		{
 			id: 'fhvScHemlockHouse',
 			slug: 'hemlock-house',
 			scenario: 'hemlock_house',
-			nonLog: 'partial'
+			nonLog: 'partial',
+			guide: '/guides/profiles/widgets/fhv#day-and-night'
 		},
 		{
 			id: 'fhvScSilentHeath',
 			slug: 'the-silent-heath',
-			scenario: 'the_silent_heath'
+			scenario: 'the_silent_heath',
+			nonLog: 'partial',
+			guide: '/guides/profiles/widgets/fhv#day-and-night'
 		},
 		{
 			id: 'fhvScLostSister',
 			slug: 'the-lost-sister',
-			scenario: 'the_lost_sister'
+			scenario: 'the_lost_sister',
+			nonLog: 'partial',
+			guide: '/guides/profiles/widgets/fhv#day-and-night'
 		},
 		{
 			id: 'fhvScThingDepths',
 			slug: 'the-thing-in-the-depths',
-			scenario: 'the_thing_in_the_depths'
+			scenario: 'the_thing_in_the_depths',
+			nonLog: 'partial',
+			guide: '/guides/profiles/widgets/fhv#day-and-night'
 		},
 		{
 			id: 'fhvScTwistedHollow',
@@ -87,6 +103,7 @@ export default campaignWidgets(
 		split('fhvRiver', 'fhvGideon'),
 		split('fhvJudith', 'fhvTheo'),
 		full('fhvSchedule'),
+		full('fhvRouting'),
 		split('fhvScWrittenInRock', 'fhvScHemlockHouse'),
 		split('fhvScSilentHeath', 'fhvScLostSister'),
 		split('fhvScThingDepths', 'fhvScTwistedHollow'),

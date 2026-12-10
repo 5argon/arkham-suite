@@ -1,6 +1,6 @@
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import { itemLabel } from '$lib/campaign/records/campaign-log-source';
-import { choicesForScenario } from '$lib/campaign/stats/scenario-extras';
+import * as m from '$lib/paraglide/messages.js';
 
 const log = getCampaignLog('fhv');
 
@@ -13,10 +13,9 @@ export function fhvOptionLabel(choice: string, value: string): string {
 	return log?.en.scenarioChoices?.[choice]?.options?.[value] ?? value;
 }
 
-/** The Day/Night slots a scenario was recorded on, in clock order. */
-export function fhvSlotLabels(scenario: string, slots: Record<string, number>): string[] {
-	const playedOn = log
-		? choicesForScenario(log, scenario).find((c) => c.id === 'played_on')
-		: undefined;
-	return (playedOn?.options ?? []).filter((o) => slots[o.value]).map((o) => o.label);
+/** A Day/Night slot (`day_2_night`) as "Day 2" or "Night 2". */
+export function fhvSlotName(slot: string): string {
+	const [, day, time] = /^day_(\d)_(day|night)$/.exec(slot) ?? [];
+	if (!day) return slot;
+	return time === 'night' ? m.campaign_fhv_night({ day }) : m.campaign_fhv_day({ day });
 }

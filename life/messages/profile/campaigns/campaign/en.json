@@ -4,8 +4,12 @@
 	"campaign_random_weakness_never": "Never drawn",
 	"campaign_ranked_rank": [
 		{
-			"declarations": ["input n"],
-			"selectors": ["n"],
+			"declarations": [
+				"input n"
+			],
+			"selectors": [
+				"n"
+			],
 			"match": {
 				"n=1": "1st",
 				"n=2": "2nd",
@@ -60,8 +64,13 @@
 	"campaign_summary_not_played_yet": "Not played yet.",
 	"campaign_summary_play": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
 			"match": {
 				"countPlural=one": "play",
 				"countPlural=other": "plays"
@@ -70,8 +79,13 @@
 	],
 	"campaign_summary_tier_plays": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
 			"match": {
 				"countPlural=one": "{count} play",
 				"countPlural=other": "{count} plays"
@@ -80,8 +94,13 @@
 	],
 	"campaign_summary_reached_times": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
 			"match": {
 				"countPlural=one": "Reached {count} time",
 				"countPlural=other": "Reached {count} times"
@@ -92,8 +111,13 @@
 	"campaign_special_trait": "{trait} trait",
 	"campaign_special_class": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
 			"match": {
 				"countPlural=one": "{factions} class",
 				"countPlural=other": "{factions} classes"
@@ -102,5 +126,8 @@
 	],
 	"campaign_special_triggered": "triggered",
 	"campaign_special_not_triggered": "not triggered",
-	"campaign_special_empty": "No special interactions for this campaign."
+	"campaign_special_empty": "No special interactions for this campaign.",
+	"campaign_achievement_kind_log": "Can be inferred from campaign log",
+	"campaign_achievement_kind_extra": "Can be inferred from campaign log and scenario outcome",
+	"campaign_achievement_kind_manual": "Requires manual bookkeeping"
 }

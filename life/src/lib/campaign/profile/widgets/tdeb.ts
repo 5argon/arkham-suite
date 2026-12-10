@@ -5,12 +5,6 @@ export default campaignWidgets(
 	'tdeb',
 	[
 		{ id: 'tdebPlayMode', slug: 'how-you-played-it', label: m.widget_tdeb_play_mode },
-		{
-			id: 'tdebSteps',
-			slug: 'steps-of-the-bridge',
-			label: m.widget_tdeb_steps,
-			guide: '/guides/profiles/widgets/tde#steps-of-the-bridge'
-		},
 		{ id: 'tdebWakingNightmare', slug: 'waking-nightmare', scenario: 'waking_nightmare' },
 		{
 			id: 'tdebThousandShapes',
@@ -22,7 +16,8 @@ export default campaignWidgets(
 			id: 'tdebWeaver',
 			slug: 'weaver-of-the-cosmos',
 			scenario: 'weaver_of_the_cosmos',
-			fullWidth: true
+			fullWidth: true,
+			guide: '/guides/profiles/widgets/tde#steps-of-the-bridge'
 		},
 		{
 			id: 'tdebBlackCat',
@@ -42,13 +37,14 @@ export default campaignWidgets(
 		}
 	],
 	() => [
-		split('overview', 'tdebPlayMode'),
-		split('scenarioXp', 'resolutionCoverage'),
-		split('tdebSteps', 'tdebWakingNightmare'),
-		split('tdebThousandShapes', 'tdebPointOfNoReturn'),
+		split('overview', 'resolutionCoverage'),
+		full('scenarioXp'),
+		full('tdebPlayMode'),
+		split('tdebWakingNightmare', 'tdebThousandShapes'),
+		split('tdebPointOfNoReturn', 'tdebSilverKey'),
 		full('tdebWeaver'),
 		full('tdebBlackCat'),
-		split('tdebSilverKey', 'tdebRandolph'),
+		full('tdebRandolph'),
 		full('tdebMatrix'),
 		full('achievements')
 	]

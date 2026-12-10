@@ -10,3 +10,4 @@ its section here.
 - **[The Dream-Eaters](/guides/profiles/widgets/tde)**
 - **[The Scarlet Keys](/guides/profiles/widgets/tsk)**
 - **[The Drowned City](/guides/profiles/widgets/tdc)**
+- **[The Feast of Hemlock Vale](/guides/profiles/widgets/fhv)**

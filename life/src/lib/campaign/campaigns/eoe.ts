@@ -1,7 +1,8 @@
 /** Edge of the Earth: the expedition team's fates, supplies, camps, Fatal Mirage memories, the seals of The Heart of Madness and endings. */
 import { getCampaignLog, isCleared, type CampaignLog } from '@5argon/arkham-campaign-data';
-import { noteKey, tallyNotes, tallyPlays, tallyValues, type Play } from '../records/play';
-import { bumpTally, ensureTally, extentOf, type Extent, type Tally } from '../utils/tally';
+import { noteKey, tallyNotes, tallyPlays, type Play } from '../records/play';
+import { rankPlays, type RankedPlays } from '../records/play-ref';
+import { bumpTally, ensureTally, type Tally } from '../utils/tally';
 import { defineCampaignBuilder, type CampaignBlobBase } from './define';
 
 const TEAM_SECTION = 'expedition_team';
@@ -54,14 +55,17 @@ export interface CampaignEoe extends CampaignBlobBase {
 	/** Distinct memories of each kind ever banished (of nine). */
 	memoriesBanishedLocationsCount: number;
 	memoriesBanishedEnemiesCount: number;
-	/** Memories of both kinds banished in one play, over the plays that banished any. */
-	banishedPerRun: Extent;
+	/** The 3 plays per difficulty that banished the most memories of both kinds. */
+	mostBanished: RankedPlays;
 	/** Extra: campaigns that played Fatal Mirage once / twice / thrice, by its recorded resolutions. */
 	fatalMiragePlayCounts: { once: Tally; twice: Tally; thrice: Tally };
-	/** Frost tokens in the final chaos bag, over won plays that recorded one. */
-	frost: Extent;
-	/** A play's Shelter is the highest Shelter among the camps it reached. */
-	shelter: Extent;
+	/** Frost tokens in the final chaos bag of won plays that recorded them: the 3 plays per difficulty
+	 *  with the fewest and with the most (an achievement waits at 0 and at 8). */
+	fewestFrost: RankedPlays;
+	mostFrost: RankedPlays;
+	/** A play's Shelter is the highest Shelter among the camps it reached: the 3 highest per
+	 *  difficulty. */
+	highestShelter: RankedPlays;
 	/** The two exclusive closing notes. */
 	miasma: { plan: Tally; eludes: Tally };
 	/** `skippedPart2` / `skippedPart3` are Extra skip marks. */
@@ -74,8 +78,8 @@ export interface CampaignEoe extends CampaignBlobBase {
 	};
 	/** The Heart of Madness, Part I has no win or loss: it is a matter of how many seals you place. */
 	heartOfMadness: {
-		/** Seals placed (0 to 5) → plays that got through the scenario with that many. */
-		sealsPlaced: Record<string, Tally>;
+		/** The 3 plays per difficulty that got through the scenario with the most seals placed. */
+		mostSeals: RankedPlays;
 		/** Plays where a seal was used improperly (R3), which ends the campaign. */
 		improper: Tally;
 	};
@@ -196,9 +200,16 @@ function banishedIn(p: Play): number | null {
 	return n || null;
 }
 
+/** The highest Shelter among the camps a play reached; null when it camped nowhere. */
+function shelterOf(p: Play): number | null {
+	const shelters = EOE_CAMPS.filter((c) => p.has(c.id)).map((c) => c.shelter);
+	return shelters.length ? Math.max(...shelters) : null;
+}
+
 function wonFrost(p: Play, log: CampaignLog): number | null {
 	const bag = p.rec.recorded.finalChaosBag;
 	if (!bag || !Object.keys(bag).length || isCleared(log, p.rec.recorded) !== true) return null;
+	// A recorded bag lists every token it holds: no Frost entry is no Frost.
 	return bag[FROST_TOKEN] ?? 0;
 }
 
@@ -218,16 +229,14 @@ export const buildEoe = defineCampaignBuilder<CampaignEoe>('eoe', (plays, log) =
 	for (const p of plays) {
 		const victim = p.rec.nameChoices?.[CRASH_KEY];
 		if (victim) bumpTally(ensureTally(killed, victim), p);
-		for (const d of demonKeys)
-			if (p.has(d.key)) bumpTally(ensureTally(demons, d.member), p);
+		for (const d of demonKeys) if (p.has(d.key)) bumpTally(ensureTally(demons, d.member), p);
 
 		const statuses = p.rec.recorded.partnerStatuses?.[TEAM_SECTION];
 		if (statuses)
 			for (const id of team) {
 				const st = statuses[id];
 				if (!st?.has('name_crossed')) bumpTally(ensureTally(survived, id), p);
-				if (st?.has('mia') && st.has('mia_crossed'))
-					bumpTally(ensureTally(rescued, id), p);
+				if (st?.has('mia') && st.has('mia_crossed')) bumpTally(ensureTally(rescued, id), p);
 			}
 
 		for (const { id } of EOE_SUPPLIES) {
@@ -257,16 +266,15 @@ export const buildEoe = defineCampaignBuilder<CampaignEoe>('eoe', (plays, log) =
 		memoriesBanishedEnemies: enemies,
 		memoriesBanishedLocationsCount: Object.keys(locations).length,
 		memoriesBanishedEnemiesCount: Object.keys(enemies).length,
-		banishedPerRun: extentOf(plays.map(banishedIn)),
+		mostBanished: rankPlays(plays, banishedIn, { order: 'most' }),
 		fatalMiragePlayCounts: {
 			once: campaignsWithRuns(1),
 			twice: campaignsWithRuns(2),
 			thrice: campaignsWithRuns(3)
 		},
-		frost: extentOf(plays.map((p) => wonFrost(p, log))),
-		shelter: extentOf(
-			plays.map((p) => extentOf(EOE_CAMPS.filter((c) => p.has(c.id)).map((c) => c.shelter)).max)
-		),
+		fewestFrost: rankPlays(plays, (p) => wonFrost(p, log), { order: 'fewest' }),
+		mostFrost: rankPlays(plays, (p) => wonFrost(p, log), { order: 'most' }),
+		highestShelter: rankPlays(plays, shelterOf, { order: 'most' }),
 		miasma: tallyNotes(plays, { plan: NOTE.miasmaPlan, eludes: NOTE.miasmaEludes }),
 		iceAndDeath: {
 			skippedPart2: skipped('ice_and_death_part_2'),
@@ -278,7 +286,7 @@ export const buildEoe = defineCampaignBuilder<CampaignEoe>('eoe', (plays, log) =
 			})
 		},
 		heartOfMadness: {
-			sealsPlaced: tallyValues(plays, sealsPlaced),
+			mostSeals: rankPlays(plays, sealsPlaced, { order: 'most' }),
 			improper: tallyPlays(plays, (p) => p.has(NOTE.sealImproper))
 		}
 	};

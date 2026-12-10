@@ -10,6 +10,8 @@
 	export const WIDE_ONLY = 'wt-wide-only';
 	/** Something inside a cell shown only once the rows stack, e.g. a figure moved to the first line. */
 	export const STACKED_ONLY = 'wt-stacked-only';
+	/** A `<td>` that takes a whole line of its own once the rows stack, e.g. a strip of tiles. */
+	export const FULL_ROW = 'wt-full-row';
 </script>
 
 <script lang="ts" generics="T">
@@ -104,6 +106,9 @@
 	}
 	:global(.wt-stacked > table > tbody > tr > td.wt-wide-only) {
 		display: none;
+	}
+	:global(.wt-stacked > table > tbody > tr > td.wt-full-row) {
+		flex-basis: 100%;
 	}
 	:global(.wt-stacked-only) {
 		display: none;

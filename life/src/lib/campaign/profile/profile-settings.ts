@@ -191,6 +191,9 @@ export interface ProfileSettings {
 	/** With `separateSolo`: the solo play view's widgets that can count true solo plays alone get a switch
 	 *  to do so. */
 	separateTrueSolo: boolean;
+	/** Show the official achievements: the Achievements widgets and every achievement listed inside
+	 *  other widgets. Off, no achievement is compiled into the profile. */
+	showAchievements: boolean;
 	/** Hide unearned achievements that need an untracked difficulty. */
 	hideUntrackedDifficultyAchievements: boolean;
 	/** Show the trauma, death and insanity recorded on campaign decks, on the Investigators pages. */
@@ -493,6 +496,7 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	separateSolo: false,
 	excludeSoloFromMain: false,
 	separateTrueSolo: false,
+	showAchievements: true,
 	hideUntrackedDifficultyAchievements: true,
 	showTrauma: true,
 	showLogSheets: true,
@@ -643,6 +647,7 @@ export function resolveProfileSettings(
 		separateSolo: p.separateSolo === true,
 		excludeSoloFromMain: p.excludeSoloFromMain === true,
 		separateTrueSolo: p.separateTrueSolo === true,
+		showAchievements: p.showAchievements !== false,
 		hideUntrackedDifficultyAchievements: p.hideUntrackedDifficultyAchievements !== false,
 		showTrauma: p.showTrauma !== false,
 		showLogSheets: p.showLogSheets !== false,

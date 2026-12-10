@@ -17,7 +17,7 @@ function rec(keys: string[], route: string[] = []): CampaignRecord {
 }
 
 describe('The Heart of Madness, Part I', () => {
-	it('counts plays by seals placed, and the improper seal apart', () => {
+	it('ranks plays by seals placed, and counts the improper seal apart', () => {
 		const blob = buildEoe([
 			rec(['seals_placed.seal_a', 'seals_placed.seal_b', 'seals_placed.seal_c']),
 			rec(['seals_placed.seal_a', 'seals_placed.seal_b', 'seals_placed.seal_c']),
@@ -27,10 +27,8 @@ describe('The Heart of Madness, Part I', () => {
 			// Never reached it.
 			rec(['campaign_notes.team_fled_to_the_mountains'], ['ice_and_death_part_3'])
 		])!;
-		const placed = Object.fromEntries(
-			Object.entries(blob.heartOfMadness.sealsPlaced).map(([n, t]) => [n, t.total])
-		);
-		expect(placed).toEqual({ '3': 2, '0': 1 });
+		const placed = blob.heartOfMadness.mostSeals.flatMap((d) => d.plays.map((p) => p.score));
+		expect(placed).toEqual([3, 3, 0]);
 		expect(blob.heartOfMadness.improper.total).toBe(1);
 	});
 });

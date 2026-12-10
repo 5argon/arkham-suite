@@ -77,7 +77,7 @@ function payload(): ProfilePayload {
 							title: 'Mad With Power',
 							text: 'Exhaust fifteen…',
 							earned: false,
-							inferred: false,
+							scope: 'manual',
 							earnCount: 0,
 							earnedDifficulties: []
 						}
@@ -209,10 +209,11 @@ function payload(): ProfilePayload {
 				memoriesBanishedEnemies: { hunt_gone_awry: t(1) },
 				memoriesBanishedLocationsCount: 1,
 				memoriesBanishedEnemiesCount: 1,
-				banishedPerRun: { max: 5, min: 2 },
+				mostBanished: [],
 				fatalMiragePlayCounts: { once: t(1), twice: t(0), thrice: t(1) },
-				frost: { max: 6, min: 2 },
-				shelter: { max: 4, min: 1 },
+				fewestFrost: [],
+				mostFrost: [],
+				highestShelter: [],
 				miasma: { plan: t(2), eludes: t(1) },
 				iceAndDeath: {
 					skippedPart2: t(1),
@@ -221,7 +222,7 @@ function payload(): ProfilePayload {
 					escaped: t(2),
 					defeated: t(1)
 				},
-				heartOfMadness: { sealsPlaced: { '3': t(1), '5': t(1) }, improper: t(0) }
+				heartOfMadness: { mostSeals: [], improper: t(0) }
 			}
 		},
 		specialInteractions: [],

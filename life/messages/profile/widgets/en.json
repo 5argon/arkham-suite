@@ -136,19 +136,16 @@
 	"widget_tcu_missing_persons": "Missing Persons",
 	"widget_tcu_mementos": "Mementos",
 	"widget_tdea_play_mode": "Interconnected Campaign",
-	"widget_tdea_evidence": "Evidence of Kadath",
 	"widget_tdea_black_cat": "The Black Cat",
 	"widget_tdea_silver_key": "The Silver Key",
 	"widget_tdea_randolph": "Randolph Carter",
 	"widget_tdea_matrix": "The Epilogue",
 	"widget_tdeb_play_mode": "Interconnected Campaign",
-	"widget_tdeb_steps": "Steps of the Bridge",
 	"widget_tdeb_black_cat": "The Black Cat",
 	"widget_tdeb_silver_key": "The Silver Key",
 	"widget_tdeb_randolph": "Randolph Carter",
 	"widget_tdeb_matrix": "The Epilogue",
 	"widget_tic_memories": "Memories Recovered",
-	"widget_tic_keys": "The Seven Keys",
 	"widget_fhv_vale": "The Vale",
 	"widget_fhv_schedule": "Day/Night Schedule",
 	"widget_fhv_dance": "The Second Evening",
@@ -411,5 +408,6 @@
 	"widget_standalones_cards": "Story Assets and Rewards",
 	"widget_standalone_calendar": "Calendar",
 	"widget_standalone_mode_investigator_usage": "Investigator Usage in Standalone Mode",
-	"widget_standalone_mode_player_card_usage": "Player Card Usage in Standalone Mode"
+	"widget_standalone_mode_player_card_usage": "Player Card Usage in Standalone Mode",
+	"widget_fhv_routing": "Routes"
 }
