@@ -41,8 +41,6 @@ export interface WidgetDef {
 	/** Why it shows the cards it does, for whoever reviews a change to its card list (widget-cards.test):
 	 *  what the page's investigator wants from them, and what is left out on purpose. Not on the site. */
 	why?: string;
-	/** The guide section explaining the widget (`/guides/...#section`), opened from its frame. */
-	guide?: string;
 	/** Needs the Extra tab: `full` shows a placeholder in log-only mode, `partial` hides some
 	 *  sections and gains an "Ignore non-log data" toggle. What decks give is never hidden by it. */
 	nonLog?: 'full' | 'partial';

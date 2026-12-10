@@ -100,4 +100,47 @@ describe('aggregateOfficialTiered', () => {
 			);
 		});
 	});
+
+	describe('FHV achievements worked out by the app', () => {
+		const earned = (id: string, records: CampaignRecord[]) =>
+			aggregateOfficialTiered(records)
+				.get('fhv')!
+				.find((a) => a.def.id === id)!.earned;
+		const play = (notes: string[], investigators: string[] = []): CampaignRecord => ({
+			...rec('fhv', {
+				difficulty: 'standard',
+				recordedLogs: new Set(notes.map((n) => (n.includes('.') ? n : `campaign_notes.${n}`)))
+			}),
+			investigators
+		});
+
+		it('Captivating Scream: a won campaign with Patrice Hathaway', () => {
+			expect(earned('captivating_scream', [play(['the_vale_burned'], ['06005'])])).toBe(true);
+			expect(earned('captivating_scream', [play(['the_vale_burned'], ['01001'])])).toBe(false);
+			expect(
+				earned('captivating_scream', [play(['became_the_true_feast_of_hemlock_vale'], ['06005'])])
+			).toBe(false);
+		});
+
+		it('Dancing Queen: a dance shared with 4 different residents, Helen included', () => {
+			const dances = (who: string[]) =>
+				play(who.map((v) => (v === 'helen' ? 'helen_shared_a_dance' : `${v}.${v}_shared_a_dance`)));
+			expect(earned('dancing_queen', [dances(['leah', 'simeon', 'theo', 'helen'])])).toBe(true);
+			expect(earned('dancing_queen', [dances(['leah', 'simeon', 'theo'])])).toBe(false);
+		});
+
+		it('Colour Outside the Lines: an ending with neither night scenario played', () => {
+			expect(earned('colour_outside_the_lines', [play(['the_vale_burned'])])).toBe(true);
+			expect(
+				earned('colour_outside_the_lines', [play(['the_vale_burned', 'captives_were_saved'])])
+			).toBe(false);
+			expect(
+				earned('colour_outside_the_lines', [
+					play(['the_vale_burned', 'areas_surveyed.western_woods'])
+				])
+			).toBe(false);
+			// Not finished: nothing skipped yet.
+			expect(earned('colour_outside_the_lines', [play([])])).toBe(false);
+		});
+	});
 });

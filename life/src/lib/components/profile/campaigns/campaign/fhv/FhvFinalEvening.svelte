@@ -18,7 +18,7 @@
 	const item = (key: string, t?: Tally): OutcomeItem => ({
 		label: logText('fhv', key),
 		hit: !!t?.total,
-		count: t?.total ?? 0
+		tally: t
 	});
 
 	const groups = $derived.by(() => {

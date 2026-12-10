@@ -147,6 +147,9 @@ expect gaps without Extra answers.
   An ArkhamCards import fills the day and phase in from the campaign's own day count.
 - **Unshattered** is earned once your plays, together, have reached every ending of Fate of the
   Vale, the loss included. The play that reached the last of them is the one counted.
+- **Dancing Queen** is earned by a play that recorded a shared dance with at least 4 residents at The Second Evening, Helen Peters included.
+- **Colour Outside the Lines** is earned by a play that reached an ending with nothing recorded from The Twisted Hollow or The Longest Night.
+- **Captivating Scream** is earned by a won campaign with Patrice Hathaway among its investigators.
 - **Residents met.** A villager counts as met in a scenario when their Codex entry was read there.
   Each scenario with villagers asks in Extra whose Codex entry was read. The log can't say: a Codex
   entry that was read and one taken off the list because the villager wasn't there look the same.
@@ -159,6 +162,12 @@ expect gaps without Extra answers.
 - **The best ending** is halting Cthulhu's awakening at Sepulchre of the Sleeper, which ends the
   campaign early. The Doom of Arkham's endings are plain wins.
 - **Side tasks** are picked in the Logs tab, beside each investigator's task progress.
+- **Task stories**: a scenario that reads a task's story ("If an investigator has the … task") counts
+  every play of that scenario where the task was taken. The investigator who read it is the one the
+  task was picked for. Without those picks, the log only says the group took the task, so the play
+  counts with no investigator.
+- **A missed glyph** is one its scenario could have translated in a play that finished that
+  scenario.
 
 ## Children of Blood
 

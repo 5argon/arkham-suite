@@ -2,7 +2,7 @@
 <script lang="ts">
 	import type { CampaignTdc } from '$lib/campaign/campaigns/tdc';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { StatNumbers, WidgetNote } from '$lib/components/profile/_primitives';
+	import { StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let { blob: tdc }: CampaignWidgetProps<CampaignTdc> = $props();
@@ -19,6 +19,3 @@
 		]
 	]}
 />
-{#if f && f.west.total + f.east.total > 0}
-	<WidgetNote>{m.campaign_tdc_fold_note()}</WidgetNote>
-{/if}

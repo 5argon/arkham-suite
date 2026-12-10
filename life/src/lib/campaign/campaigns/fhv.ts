@@ -20,7 +20,6 @@ import {
 } from '../records/play-ref';
 import { investigatorCounts, subjectAmong } from '../records/subject';
 import {
-	bumpCount,
 	bumpTally,
 	emptyTally,
 	ensureTally,
@@ -226,7 +225,7 @@ export interface FhvVillagerTally {
 	/** The newest play that reached it, for its campaign log. */
 	maxCampaignId: string | null;
 	/** Milestone id → plays. */
-	milestones: Record<string, number>;
+	milestones: Record<string, Tally>;
 	danced: Tally;
 	stood: Tally;
 	sacrificed: Tally;
@@ -236,14 +235,14 @@ export interface FhvVillagerTally {
 	metIn: { scenario: string; plays: Tally }[];
 }
 
-/** One scenario that surveys an area: its plays and surveys by the time it was played. */
+/** One scenario that surveys an area: its plays by the time it was played (playing it surveys the
+ *  area). */
 export interface FhvTimelineRow {
 	scenario: string;
 	/** The area its play can survey. */
 	area: string;
-	/** Slot (`day_<n>_day` / `day_<n>_night`) or `unknown` (no Day/Night answer) → plays there and
-	 *  those that surveyed the area. */
-	times: Record<string, { played: Tally; surveyed: Tally }>;
+	/** Slot (`day_<n>_day` / `day_<n>_night`) or `unknown` (no Day/Night answer) → plays there. */
+	times: Record<string, Tally>;
 }
 
 /** One play's five Day and Night spots (Day 1, Night 1, Day 2, Night 2, Day 3) and the scenario
@@ -278,7 +277,7 @@ export interface CampaignFhv extends CampaignBlobBase {
 		playedLongestNight: Tally;
 		/** Plays that recorded neither night scenario's outcomes. */
 		skippedBothNights: Tally;
-		/** Each area's scenario in campaign order, played and surveyed by time. The two night
+		/** Each area's scenario in campaign order, played by time. The two night
 		 *  scenarios are always Night 1 (The Twisted Hollow) and Night 2 (The Longest Night). */
 		timeline: FhvTimelineRow[];
 	};
@@ -419,9 +418,9 @@ export const buildFhv = defineCampaignBuilder<CampaignFhv>('fhv', (plays, log) =
 
 	const villagers: Record<string, FhvVillagerTally> = {};
 	for (const v of FHV_VILLAGERS) {
-		const milestones: Record<string, number> = {};
-		for (const p of plays)
-			for (const ms of v.milestones) if (p.has(`${v.id}.${ms.id}`)) bumpCount(milestones, ms.id);
+		const milestones: Record<string, Tally> = Object.fromEntries(
+			v.milestones.map((ms) => [ms.id, tallyPlays(plays, (p) => p.has(`${v.id}.${ms.id}`))])
+		);
 		villagers[v.id] = {
 			...maxRelationship(plays, v.id),
 			milestones,
@@ -471,9 +470,7 @@ export const buildFhv = defineCampaignBuilder<CampaignFhv>('fhv', (plays, log) =
 					? (p.choice(scenario, 'played_on') ?? 'unknown')
 					: null;
 			if (!slot) continue;
-			const t = (times[slot] ??= { played: emptyTally(), surveyed: emptyTally() });
-			bumpTally(t.played, p);
-			if (p.has(`areas_surveyed.${area}`)) bumpTally(t.surveyed, p);
+			bumpTally((times[slot] ??= emptyTally()), p);
 		}
 		return { scenario, area, times };
 	});

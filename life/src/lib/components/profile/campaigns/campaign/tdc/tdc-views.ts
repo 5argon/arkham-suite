@@ -2,8 +2,8 @@
 import { logText } from '$lib/campaign/records/campaign-log-source';
 import * as m from '$lib/paraglide/messages.js';
 
-/** One number on a dive-site passport: a logged fork's play count, or the site's glyphs decrypted. */
-export type TdcStat = { key: string; label: () => string } | { glyphs: true };
+/** One number on a dive-site passport: a logged fork's play count. */
+export type TdcStat = { key: string; label: () => string };
 
 export interface TdcScenarioView {
 	/** The card shown in the passport header. */
@@ -11,7 +11,6 @@ export interface TdcScenarioView {
 	groups: { heading?: () => string; stats: TdcStat[] }[];
 }
 
-const GLYPHS: TdcStat = { glyphs: true };
 const artifact = (id: string): TdcStat => ({
 	key: `artifacts_earned.${id}`,
 	label: () => logText('tdc', `artifacts_earned.${id}`)
@@ -33,8 +32,7 @@ export const TDC_SCENARIO_VIEWS: Record<string, TdcScenarioView> = {
 					{
 						key: 'campaign_notes.discovered_an_alien_language',
 						label: m.campaign_tdc_alien_language
-					},
-					GLYPHS
+					}
 				]
 			}
 		]
@@ -54,8 +52,7 @@ export const TDC_SCENARIO_VIEWS: Record<string, TdcScenarioView> = {
 					{
 						key: 'campaign_notes.the_creature_was_defeated',
 						label: m.campaign_tdc_creature_defeated_full
-					},
-					GLYPHS
+					}
 				]
 			}
 		]
@@ -66,14 +63,13 @@ export const TDC_SCENARIO_VIEWS: Record<string, TdcScenarioView> = {
 			{
 				stats: [
 					artifact('barrier_node'),
-					{ key: 'campaign_notes.the_power_was_diverted', label: m.campaign_tdc_power_diverted },
-					GLYPHS
+					{ key: 'campaign_notes.the_power_was_diverted', label: m.campaign_tdc_power_diverted }
 				]
 			}
 		]
 	},
 	the_apiary: {
-		header: { code: '11573', tone: 'danger' },
+		header: { code: '11582' },
 		groups: [
 			{
 				heading: m.campaign_tdc_pilgrims_heading,
@@ -93,7 +89,7 @@ export const TDC_SCENARIO_VIEWS: Record<string, TdcScenarioView> = {
 					{ key: 'hidden.tdc_hive_mind', label: m.campaign_tdc_hive_mind }
 				]
 			},
-			{ stats: [artifact('grisly_mask'), GLYPHS] }
+			{ stats: [artifact('grisly_mask')] }
 		]
 	},
 	the_grand_vault: {
@@ -108,12 +104,12 @@ export const TDC_SCENARIO_VIEWS: Record<string, TdcScenarioView> = {
 					{ key: 'hidden.tdc_vault_core', label: m.campaign_tdc_vault_core }
 				]
 			},
-			{ stats: [artifact('tidal_tablet'), GLYPHS] }
+			{ stats: [artifact('tidal_tablet')] }
 		]
 	},
 	court_of_the_ancients: {
 		header: { code: '11638' },
-		groups: [{ stats: [artifact('shard'), GLYPHS] }]
+		groups: [{ stats: [artifact('shard')] }]
 	},
 	obsidian_canyons: {
 		header: { code: '11672a' },
@@ -121,8 +117,7 @@ export const TDC_SCENARIO_VIEWS: Record<string, TdcScenarioView> = {
 			{
 				stats: [
 					artifact('obsidian_claw'),
-					{ key: 'hidden.tdc_helped_with_the_ropes', label: m.campaign_tdc_helped_with_the_ropes },
-					GLYPHS
+					{ key: 'hidden.tdc_helped_with_the_ropes', label: m.campaign_tdc_helped_with_the_ropes }
 				]
 			}
 		]

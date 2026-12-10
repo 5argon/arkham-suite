@@ -44,7 +44,6 @@
 	"campaign_scenario_played_tip": "Played {count}",
 	"campaign_scenario_succeed_tip": "Succeeded {count}",
 	"campaign_scenario_failed_tip": "Failed {count}",
-	"campaign_scenario_never_played": "never played",
 	"campaign_scenario_succeed": "Succeeded",
 	"campaign_scenario_failed": "Failed",
 	"campaign_scenario_resolutions": "Resolutions",

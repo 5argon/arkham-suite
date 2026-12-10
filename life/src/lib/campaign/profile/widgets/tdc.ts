@@ -13,19 +13,49 @@ export default campaignWidgets(
 		},
 		{ id: 'tdcFold', slug: 'the-fold', label: m.widget_tdc_fold },
 		{ id: 'tdcArtifacts', slug: 'eldritch-artifacts', label: m.widget_tdc_artifacts },
-		{ id: 'tdcTasks', slug: 'side-tasks', label: m.widget_tdc_tasks },
+		{ id: 'tdcTasks', slug: 'tasks', label: m.widget_tdc_tasks },
 		{ id: 'tdcOneLastJob', slug: 'one-last-job', scenario: 'one_last_job' },
-		{ id: 'tdcWesternWall', slug: 'the-western-wall', scenario: 'the_western_wall' },
-		{ id: 'tdcDrownedQuarter', slug: 'the-drowned-quarter', scenario: 'the_drowned_quarter' },
-		{ id: 'tdcApiary', slug: 'the-apiary', scenario: 'the_apiary' },
-		{ id: 'tdcGrandVault', slug: 'the-grand-vault', scenario: 'the_grand_vault' },
-		{ id: 'tdcCourtOfAncients', slug: 'court-of-the-ancients', scenario: 'court_of_the_ancients' },
-		{ id: 'tdcObsidianCanyons', slug: 'obsidian-canyons', scenario: 'obsidian_canyons' },
+		{
+			id: 'tdcWesternWall',
+			slug: 'the-western-wall',
+			scenario: 'the_western_wall',
+			image: '/image/widget/campaign/tdc/the-western-wall.webp'
+		},
+		{
+			id: 'tdcDrownedQuarter',
+			slug: 'the-drowned-quarter',
+			scenario: 'the_drowned_quarter',
+			image: '/image/widget/campaign/tdc/the-drowned-quarter.webp'
+		},
+		{
+			id: 'tdcApiary',
+			slug: 'the-apiary',
+			scenario: 'the_apiary',
+			image: '/image/widget/campaign/tdc/the-apiary.webp'
+		},
+		{
+			id: 'tdcGrandVault',
+			slug: 'the-grand-vault',
+			scenario: 'the_grand_vault',
+			image: '/image/widget/campaign/tdc/the-grand-vault.webp'
+		},
+		{
+			id: 'tdcCourtOfAncients',
+			slug: 'court-of-the-ancients',
+			scenario: 'court_of_the_ancients',
+			image: '/image/widget/campaign/tdc/court-of-the-ancients.webp'
+		},
+		{
+			id: 'tdcObsidianCanyons',
+			slug: 'obsidian-canyons',
+			scenario: 'obsidian_canyons',
+			image: '/image/widget/campaign/tdc/obsidian-canyons.webp'
+		},
 		{
 			id: 'tdcSepulchre',
 			slug: 'sepulchre-of-the-sleeper',
 			scenario: 'sepulchre_of_the_sleeper',
-			guide: '/guides/profiles/widgets/tdc#sepulchre-of-the-sleeper'
+			image: '/image/widget/campaign/tdc/sepulchre-of-the-sleeper.webp'
 		},
 		// Part II holds the finale's resolutions; the widget covers both parts.
 		{
@@ -41,12 +71,13 @@ export default campaignWidgets(
 		split('scenarioXp', 'resolutionCoverage'),
 		full('tdcGlyphWall'),
 		full('tdcArtifacts'),
-		// In campaign order: the side tasks are taken after One Last Job, then the expedition sets out.
-		split('tdcOneLastJob', 'tdcTasks'),
-		split('tdcFold', 'tdcWesternWall'),
-		split('tdcDrownedQuarter', 'tdcApiary'),
-		split('tdcGrandVault', 'tdcCourtOfAncients'),
-		split('tdcObsidianCanyons', 'tdcSepulchre'),
+		full('tdcTasks'),
+		// The scenarios in campaign order.
+		split('tdcOneLastJob', 'tdcFold'),
+		split('tdcWesternWall', 'tdcDrownedQuarter'),
+		split('tdcApiary', 'tdcGrandVault'),
+		split('tdcCourtOfAncients', 'tdcObsidianCanyons'),
+		full('tdcSepulchre'),
 		full('tdcDoom'),
 		full('achievements')
 	]

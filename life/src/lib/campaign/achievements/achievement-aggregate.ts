@@ -92,8 +92,13 @@ function isInferred(def: AchievementDef): boolean {
 	return Boolean(def.infer || def.itemInfer);
 }
 
+/** Achievements for winning the campaign with one investigator among the play's (`lifeInfer`), by
+ *  that investigator's canonical code: FHV's Captivating Scream is Patrice Hathaway. */
+const WIN_AS: Record<string, string> = { captivating_scream: '06005' };
+
 /** Whether one play earned the achievement, inferred or ticked. TSK's two "Trust …" achievements
- *  (`lifeInfer`) need Extra inputs and a rule campaign-data can't express, so they are computed here. */
+ *  and the win-as-an-investigator ones (`lifeInfer`) need a rule campaign-data can't express, so they
+ *  are computed here. */
 export function playEarned(
 	def: AchievementDef,
 	rec: CampaignRecord,
@@ -104,6 +109,10 @@ export function playEarned(
 		? (progress ?? evaluateAchievement(def, rec.recorded)).earned === true || rec.manual.has(def.id)
 		: rec.manual.has(def.id);
 	if (base) return true;
+	if (def.lifeInfer && WIN_AS[def.id])
+		return (
+			isCleared(log, rec.recorded) === true && !!rec.investigators?.includes(WIN_AS[def.id])
+		);
 	if (def.lifeInfer && (def.id === 'trust_nobody' || def.id === 'trust_everybody')) {
 		return tskTrustAchievements({
 			recordedLogs: rec.recorded.recordedLogs ?? new Set<string>(),

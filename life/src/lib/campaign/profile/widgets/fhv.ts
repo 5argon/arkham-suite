@@ -31,36 +31,31 @@ export default campaignWidgets(
 			id: 'fhvScWrittenInRock',
 			slug: 'written-in-rock',
 			scenario: 'written_in_rock',
-			nonLog: 'partial',
-			guide: '/guides/profiles/widgets/fhv#day-and-night'
+			nonLog: 'partial'
 		},
 		{
 			id: 'fhvScHemlockHouse',
 			slug: 'hemlock-house',
 			scenario: 'hemlock_house',
-			nonLog: 'partial',
-			guide: '/guides/profiles/widgets/fhv#day-and-night'
+			nonLog: 'partial'
 		},
 		{
 			id: 'fhvScSilentHeath',
 			slug: 'the-silent-heath',
 			scenario: 'the_silent_heath',
-			nonLog: 'partial',
-			guide: '/guides/profiles/widgets/fhv#day-and-night'
+			nonLog: 'partial'
 		},
 		{
 			id: 'fhvScLostSister',
 			slug: 'the-lost-sister',
 			scenario: 'the_lost_sister',
-			nonLog: 'partial',
-			guide: '/guides/profiles/widgets/fhv#day-and-night'
+			nonLog: 'partial'
 		},
 		{
 			id: 'fhvScThingDepths',
 			slug: 'the-thing-in-the-depths',
 			scenario: 'the_thing_in_the_depths',
-			nonLog: 'partial',
-			guide: '/guides/profiles/widgets/fhv#day-and-night'
+			nonLog: 'partial'
 		},
 		{
 			id: 'fhvScTwistedHollow',

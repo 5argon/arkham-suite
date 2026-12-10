@@ -130,11 +130,8 @@ corner shows plays in place of Succeed and Failed.
 	);
 	const succeed = $derived(outcomes.scenario ? (stat?.succeed ?? null) : null);
 	const failed = $derived(outcomes.scenario ? (stat?.failed ?? null) : null);
-	const neverPlayed = $derived(
-		!!playsStat && !playsStat.total && !succeed?.total && !failed?.total
-	);
 	const showCorner = $derived(
-		!!playsStat?.total || !!succeed?.total || !!failed?.total || neverPlayed || !!cornerExtra
+		!!playsStat?.total || !!succeed?.total || !!failed?.total || !!cornerExtra
 	);
 	const hasHeaderLead = $derived(!!headerMeta || !!location || headerCards.length > 0);
 
@@ -168,9 +165,6 @@ corner shows plays in place of Succeed and Failed.
 			/>
 		{/if}
 		{@render cornerExtra?.()}
-		{#if neverPlayed}
-			<p class="text-primary-400 text-xs italic">{m.campaign_scenario_never_played()}</p>
-		{/if}
 	</div>
 {/snippet}
 

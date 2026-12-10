@@ -1,6 +1,6 @@
 <!-- @component The Doom of Arkham: how the final stand was faced, each ending and the resolution it is with the achievements for finishing the campaign, which neighborhoods flooded, and the plays that ended with the fewest flooded per difficulty. -->
 <script lang="ts">
-	import { TDC_FLOODED, type CampaignTdc } from '$lib/campaign/campaigns/tdc';
+	import { TDC_FLOODED, TDC_FLOODED_CODES, type CampaignTdc } from '$lib/campaign/campaigns/tdc';
 
 	import { logText } from '$lib/campaign/records/campaign-log-source';
 	import { tallyDetail } from '$lib/campaign/utils/difficulty';
@@ -9,7 +9,6 @@
 		LitTileGrid,
 		SectionLabel,
 		StatNumbers,
-		WidgetNote,
 		type LitTile
 	} from '$lib/components/profile/_primitives';
 
@@ -34,6 +33,7 @@
 			const plays = tdc?.flooded[id];
 			return {
 				id,
+				code: TDC_FLOODED_CODES[id],
 				label: logText('tdc', `flooded_neighborhoods.${id}`),
 				count: plays?.total ?? 0,
 				detail: tallyDetail(plays, m.campaign_tdc_doom_flooded_dry, (times) =>
@@ -82,7 +82,6 @@
 			<LitTileGrid tiles={floodTiles} colsClass="grid-cols-4 @3xl:grid-cols-7" />
 		</div>
 	{/if}
-	<WidgetNote>{m.campaign_tdc_doom_note()}</WidgetNote>
 	<!-- Every tracked difficulty's 3 ranks, empty ones included. -->
 	<RankedPlaysTable
 		top={tdc?.fewestFlooded ?? []}

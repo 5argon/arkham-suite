@@ -3,15 +3,17 @@
 	export interface OutcomeItem {
 		label: string;
 		hit: boolean;
-		/** Shown as ×N when above 1. */
-		count?: number;
+		/** Its plays, shown as ×N (opening them) when above 1. */
+		tally?: Tally;
 		/** A muted trailing note, e.g. the scenario. */
 		note?: string;
 		/** The scenario the note names, to draw its icon before it. */
 		noteScenario?: string;
 	}
 
+	import type { Tally } from '$lib/campaign/utils/tally';
 	import ScenarioSetIcon, { scenarioIconSet } from './ScenarioSetIcon.svelte';
+	import TimesCount from './TimesCount.svelte';
 
 	let { items, size = 'text-sm' }: { items: OutcomeItem[]; size?: string } = $props();
 </script>
@@ -33,10 +35,9 @@
 							>{/if}{it.note}</span
 					>{/if}</span
 			>
-			{#if it.hit && (it.count ?? 0) > 1}
-				<span
-					class="text-secondary-600 dark:text-secondary-400 shrink-0 text-xs font-semibold tabular-nums"
-					>×{it.count}</span
+			{#if it.hit && (it.tally?.total ?? 0) > 1}
+				<span class="shrink-0 text-xs font-semibold"
+					><TimesCount tally={it.tally} label={it.label} /></span
 				>
 			{/if}
 		</div>

@@ -1,7 +1,7 @@
 <!--
 @component
 A widget's card: a header tab with the title (plus the scenario's icon, optional right-aligned art,
-a magnifying glass searching its cards, and an info button opening its `guide` section in a new tab) above
+a magnifying glass searching its cards) above
 the body. With a `slug` it is the page's anchor of that
 name, and its header links to it. A placed widget keeps its frame even when
 empty, as a visible blank to fill in.
@@ -29,7 +29,6 @@ empty, as a visible blank to fill in.
 		title = null,
 		slug = null,
 		image = null,
-		guide = null,
 		scenario = null,
 		search = null,
 		children
@@ -40,8 +39,6 @@ empty, as a visible blank to fill in.
 		slug?: string | null;
 		/** Static path of the tab art. */
 		image?: string | null;
-		/** The guide section explaining the widget, `/guides/...#section`. */
-		guide?: string | null;
 		scenario?: string | null;
 		/** Its cards as a search: on arkham-starter.com's tag search when it asks the tags (only with
 		 *  `cardTagSearch`), on arkham.build otherwise. */
@@ -140,23 +137,6 @@ empty, as a visible blank to fill in.
 					class="bg-primary-100/90 dark:bg-primary-800/80 text-secondary-700 dark:text-secondary-200 hover:text-secondary-900 dark:hover:text-secondary-50 relative z-20 ml-auto shrink-0 rounded-full p-1 leading-none"
 				>
 					<FaIcon icon={FaIconType.Search} />
-				</a>
-				<!-- eslint-enable svelte/no-navigation-without-resolve -->
-			{/if}
-			{#if guide}
-				<!-- eslint-disable svelte/no-navigation-without-resolve -- a guide section, opened in a new tab -->
-				<a
-					href={guide}
-					target="_blank"
-					rel="noopener"
-					aria-label={m.framework_widget_note_label()}
-					title={m.framework_widget_note_label()}
-					class={[
-						'bg-primary-100/90 dark:bg-primary-800/80 text-secondary-700 dark:text-secondary-200 hover:text-secondary-900 dark:hover:text-secondary-50 relative z-20 shrink-0 rounded-full p-1 leading-none',
-						search ? 'ml-1.5' : 'ml-auto'
-					]}
-				>
-					<FaIcon icon={FaIconType.NoticeInfo} />
 				</a>
 				<!-- eslint-enable svelte/no-navigation-without-resolve -->
 			{/if}

@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { FHV_VILLAGERS, fhvVillagerName, type CampaignFhv } from '$lib/campaign/campaigns/fhv';
 	import { logText, portraitUrl, scenarioName } from '$lib/campaign/records/campaign-log-source';
+	import type { Tally } from '$lib/campaign/utils/tally';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
 		BIG_NUMBER,
@@ -25,10 +26,10 @@
 	const def = $derived(FHV_VILLAGERS.find((v) => v.id === villager));
 	const t = $derived(fhv?.villagers[villager]);
 
-	const note = (label: string, n: number | undefined, scenario: string): OutcomeItem => ({
+	const note = (label: string, tally: Tally | undefined, scenario: string): OutcomeItem => ({
 		label,
-		hit: (n ?? 0) > 0,
-		count: n,
+		hit: (tally?.total ?? 0) > 0,
+		tally,
 		note: scenarioName('fhv', scenario),
 		noteScenario: scenario
 	});
@@ -41,26 +42,22 @@
 	const storyNotes = $derived.by((): OutcomeItem[] => {
 		const hollow = fhv?.scenarios.the_twisted_hollow ?? {};
 		const evening = fhv?.finalEvening;
-		const fromLog = (key: string, n: number | undefined, scenario: string) =>
-			note(logText('fhv', key), n, scenario);
+		const fromLog = (key: string, tally: Tally | undefined, scenario: string) =>
+			note(logText('fhv', key), tally, scenario);
 		if (villager === 'rachel')
 			return [
 				fromLog(
 					'mother_rachel_showed_the_way',
-					hollow['campaign_notes.mother_rachel_showed_the_way']?.total,
+					hollow['campaign_notes.mother_rachel_showed_the_way'],
 					'the_twisted_hollow'
 				),
-				fromLog(
-					'lost_the_path',
-					hollow['campaign_notes.lost_the_path']?.total,
-					'the_twisted_hollow'
-				),
-				fromLog('believed', evening?.believed.total, 'the_final_evening'),
-				fromLog('lied_to_mother_rachel', evening?.lied.total, 'the_final_evening')
+				fromLog('lost_the_path', hollow['campaign_notes.lost_the_path'], 'the_twisted_hollow'),
+				fromLog('believed', evening?.believed, 'the_final_evening'),
+				fromLog('lied_to_mother_rachel', evening?.lied, 'the_final_evening')
 			];
 		if (villager === 'simeon')
 			return [
-				fromLog('the_vale_is_full_of_fireworks', evening?.fireworks.total, 'dawn_of_the_final_day')
+				fromLog('the_vale_is_full_of_fireworks', evening?.fireworks, 'dawn_of_the_final_day')
 			];
 		return [];
 	});

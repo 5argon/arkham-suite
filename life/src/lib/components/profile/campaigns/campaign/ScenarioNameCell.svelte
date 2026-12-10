@@ -1,4 +1,4 @@
-<!-- @component A table cell with a scenario's encounter-set icon and name; a scenario without an icon (an interlude) shows its name alone. -->
+<!-- @component A table cell with a scenario's encounter-set icon and name, and an optional small line under the name; a scenario without an icon (an interlude) shows its name alone. -->
 <script lang="ts">
 	import { ScenarioSetIcon, UNREACHED, widgetTableCell } from '$lib/components/profile/_primitives';
 	import { scenarioIconSet } from '$lib/components/profile/_primitives/ScenarioSetIcon.svelte';
@@ -7,13 +7,16 @@
 		scenarioId,
 		name,
 		muted = false,
-		faded = false
+		faded = false,
+		sub = null
 	}: {
 		scenarioId: string;
 		name: string;
 		muted?: boolean;
 		/** Fade the whole cell. */
 		faded?: boolean;
+		/** A small line under the name. */
+		sub?: string | null;
 	} = $props();
 </script>
 
@@ -29,8 +32,13 @@
 				<ScenarioSetIcon {scenarioId} />
 			</span>
 		{/if}
-		<span class={muted ? 'text-primary-600 dark:text-primary-300' : 'text-black dark:text-white'}
-			>{name}</span
-		>
+		<span class="flex flex-col">
+			<span class={muted ? 'text-primary-600 dark:text-primary-300' : 'text-black dark:text-white'}
+				>{name}</span
+			>
+			{#if sub}<span class="text-primary-500 dark:text-primary-300 text-xs leading-tight"
+					>{sub}</span
+				>{/if}
+		</span>
 	</span>
 </td>

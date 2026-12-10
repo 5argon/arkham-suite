@@ -1,7 +1,13 @@
 /** The Drowned City: the expedition's direction, the alien glyphs and eldritch artifacts, the side
  *  tasks, each scenario's logged forks, the Sepulchre gate and the flooding of Arkham. */
 import { tallyNotes, tallyPlays, type Play } from '../records/play';
-import { rankPlays, type RankedPlays } from '../records/play-ref';
+import {
+	newestFirst,
+	playRef,
+	rankPlays,
+	type PlayRef,
+	type RankedPlays
+} from '../records/play-ref';
 import { subjectPicks } from '../records/subject';
 import { recentFirst, type Tally } from '../utils/tally';
 import {
@@ -12,7 +18,7 @@ import {
 	type FinaleEndingRule
 } from './define';
 
-/** The 26 alien glyphs by the scenario whose locations decrypt them, in expedition order; a
+/** The 26 alien glyphs by the scenario whose locations translate them, in expedition order; a
  *  scenario's glyphs are the same whichever way the expedition went. */
 export const TDC_GLYPHS_BY_SCENARIO: { scenario: string; ids: string[] }[] = [
 	{ scenario: 'one_last_job', ids: ['tdc_rune_a'] },
@@ -72,6 +78,28 @@ export const TDC_TASKS: { id: string; code: string }[] = [
 	{ id: 'dreams_of_destruction', code: '11759a' },
 	{ id: 'plumb_the_depths', code: '11760a' }
 ];
+
+/** The tasks whose story a scenario reads when an investigator holds the task ("If an investigator
+ *  has the … task"), by scenario. */
+export const TDC_TASK_STORIES: Record<string, string[]> = {
+	the_western_wall: ['do_no_harm'],
+	the_drowned_quarter: ['no_place_like_home'],
+	the_apiary: ['walk_in_faith'],
+	the_grand_vault: ['toe_the_line', 'good_money'],
+	court_of_the_ancients: ['plumb_the_depths'],
+	obsidian_canyons: ['dreams_of_destruction', 'prove_your_worth']
+};
+
+/** Each neighborhood's location card in The Doom of Arkham: Part II. */
+export const TDC_FLOODED_CODES: Record<string, string> = {
+	northside: '11692',
+	downtown: '11693',
+	easttown: '11694',
+	miskatonic_university: '11695',
+	rivertown: '11696',
+	st_marys_hospital: '11697',
+	southside: '11698'
+};
 
 export const TDC_FLOODED: string[] = [
 	'downtown',
@@ -151,14 +179,29 @@ export interface TdcTaskAssignment {
 	finishDate: number | null;
 }
 
+/** A play that read a task's story, and who held the task (null when the Extra roster doesn't say). */
+export interface TdcTaskStoryPlay extends PlayRef {
+	holder: string | null;
+}
+
+/** One task's story in a scenario: the plays that read it, newest first. */
+export interface TdcTaskStory {
+	task: string;
+	code: string;
+	count: Tally;
+	plays: TdcTaskStoryPlay[];
+}
+
 export interface CampaignTdc extends CampaignBlobBase {
 	fold: { west: Tally; east: Tally };
 	glyphs: {
-		/** Glyph id → plays that decrypted it. */
-		collected: Record<string, number>;
-		/** Distinct glyphs ever decrypted. */
+		/** Glyph id → plays that translated it. */
+		collected: Record<string, Tally>;
+		/** Glyph id → plays that finished its scenario without translating it. */
+		missed: Record<string, Tally>;
+		/** Distinct glyphs ever translated. */
 		everCollected: number;
-		/** Scenario → distinct glyphs of its own ever decrypted. */
+		/** Scenario → distinct glyphs of its own ever translated. */
 		byScenario: Record<string, number>;
 		allTwentySix: Tally;
 		/** The 3 plays per difficulty that translated the most glyphs. */
@@ -186,8 +229,12 @@ export interface CampaignTdc extends CampaignBlobBase {
 		 *  to Arkham. */
 		mostCompleted: RankedPlays;
 		assignments: TdcTaskAssignment[];
+		/** Task id → the last 3 investigators who took it, newest first, each once. */
+		recentTakers: Record<string, string[]>;
 	};
 	sepulchre: { halted: Tally; didNotConfront: Tally; innerSanctum: Tally };
+	/** Scenario → the task stories it reads ({@link TDC_TASK_STORIES}), in that order. */
+	taskStories: Record<string, TdcTaskStory[]>;
 	/** Scenario → outcome key → plays, for every key in {@link TDC_OUTCOMES}. */
 	scenarios: Record<string, Record<string, Tally>>;
 	/** The Doom of Arkham's endings, best first. */
@@ -222,13 +269,30 @@ function subjectAssignments(p: Play): TdcTaskAssignment[] {
 	}));
 }
 
+/** Who read the task's story in this play's scenario: the subject's holder from the Extra roster,
+ *  or null when the roster is empty and the log only says the group took it; undefined when the play
+ *  didn't read it (the scenario wasn't played, nobody took the task, or a teammate held it). */
+function storyHolder(p: Play, scenario: string, task: { id: string; code: string }) {
+	if (p.resolution(scenario) === undefined) return undefined;
+	if (p.choice('one_last_job', 'task_assignment')) {
+		const pick = subjectPicks(p, 'one_last_job', 'task_assignment').find(
+			(a) => a.code === task.code
+		);
+		return pick ? pick.investigator : undefined;
+	}
+	return p.has(`hidden.picked_${task.id}`) ? null : undefined;
+}
+
 export const buildTdc = defineCampaignBuilder<CampaignTdc>('tdc', (plays, log) => {
 	const glyphsOf = (p: Play) => p.items('glyphs');
-	const collected: Record<string, number> = {};
-	for (const id of TDC_GLYPH_IDS) {
-		const n = plays.filter((p) => glyphsOf(p).has(id)).length;
-		if (n) collected[id] = n;
-	}
+	const collected = tallyIds(plays, TDC_GLYPH_IDS, (p, id) => glyphsOf(p).has(id));
+	const missed: Record<string, Tally> = {};
+	for (const { scenario, ids } of TDC_GLYPHS_BY_SCENARIO)
+		Object.assign(
+			missed,
+			tallyIds(plays, ids, (p, id) => p.resolution(scenario) !== undefined && !glyphsOf(p).has(id))
+		);
+	const assignments = recentFirst(plays.flatMap(subjectAssignments));
 	const earned = tallyIds(plays, TDC_ARTIFACTS, (p, id) => p.has(`artifacts_earned.${id}`));
 	const earnedIn = (p: Play) => TDC_ARTIFACTS.filter((id) => p.has(`artifacts_earned.${id}`));
 	const completedIn = (p: Play) => TDC_TASKS.filter(({ id }) => p.has(`${id}_succeed`));
@@ -237,6 +301,7 @@ export const buildTdc = defineCampaignBuilder<CampaignTdc>('tdc', (plays, log) =
 		fold: tallyNotes(plays, { west: 'expedition_headed_west', east: 'expedition_headed_east' }),
 		glyphs: {
 			collected,
+			missed,
 			everCollected: Object.keys(collected).length,
 			byScenario: Object.fromEntries(
 				TDC_GLYPHS_BY_SCENARIO.map((g) => [g.scenario, g.ids.filter((id) => collected[id]).length])
@@ -279,13 +344,46 @@ export const buildTdc = defineCampaignBuilder<CampaignTdc>('tdc', (plays, log) =
 				(p) => (p.has('hidden.tasks_done') ? completedIn(p).length : null),
 				{ order: 'most', cards: (p) => completedIn(p).map((t) => t.code) }
 			),
-			assignments: recentFirst(plays.flatMap(subjectAssignments))
+			assignments,
+			recentTakers: Object.fromEntries(
+				TDC_TASKS.map(({ id, code }) => [
+					id,
+					[
+						...new Set(
+							assignments
+								.filter((a) => a.code === code && a.investigator)
+								.map((a) => a.investigator!)
+						)
+					].slice(0, 3)
+				]).filter(([, takers]) => takers.length)
+			)
 		},
 		sepulchre: tallyNotes(plays, {
 			halted: 'halted_cthulhus_awakening',
 			didNotConfront: 'did_not_confront_the_nightmare',
 			innerSanctum: 'the_inner_sanctum_was_unsealed'
 		}),
+		taskStories: Object.fromEntries(
+			Object.entries(TDC_TASK_STORIES).map(([scenario, ids]) => [
+				scenario,
+				ids.map((id): TdcTaskStory => {
+					const task = TDC_TASKS.find((t) => t.id === id)!;
+					const read = plays.flatMap((p) => {
+						const holder = storyHolder(p, scenario, task);
+						return holder === undefined ? [] : [{ p, holder }];
+					});
+					return {
+						task: id,
+						code: task.code,
+						count: tallyPlays(
+							read.map((r) => r.p),
+							() => true
+						),
+						plays: read.map(({ p, holder }) => ({ ...playRef(p), holder })).sort(newestFirst)
+					};
+				})
+			])
+		),
 		scenarios: Object.fromEntries(
 			Object.entries(TDC_OUTCOMES).map(([scenario, groups]) => [
 				scenario,

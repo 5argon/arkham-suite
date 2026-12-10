@@ -1,13 +1,14 @@
-<!-- @component The three days: each area scenario by the time it was played and the areas surveyed at each time, whether the two night scenarios were played, and the skip-both achievement. -->
+<!-- @component The three days: each area scenario, its area under its name, by the time it was played, whether the two night scenarios were played, and the skip-both achievement. -->
 <script lang="ts">
 	import { FHV_AREAS, type CampaignFhv } from '$lib/campaign/campaigns/fhv';
 	import { scenarioName } from '$lib/campaign/records/campaign-log-source';
-	import type { Tally } from '$lib/campaign/utils/tally';
+	import { emptyTally, type Tally } from '$lib/campaign/utils/tally';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
 		SectionLabel,
 		StatNumbers,
 		TimesCount,
+		WIDE_ONLY,
 		WidgetEmpty,
 		WidgetTable,
 		widgetTableCell
@@ -32,23 +33,15 @@
 	/** The five times, then Night 3 and "time unknown" when a play has them. */
 	const times = $derived([
 		...TIMES,
-		...['day_3_night', 'unknown'].filter((t) => timeline.some((r) => r.times[t]?.played.total))
+		...['day_3_night', 'unknown'].filter((t) => timeline.some((r) => r.times[t]?.total))
 	]);
 	const timeName = (t: string) =>
 		t === 'unknown' ? m.campaign_fhv_time_unknown() : fhvSlotName(t);
 	/** A cell's count, or nothing where the scenario can't be played at that time. */
-	const cell = (
-		scenario: string,
-		t: string,
-		pick: (x: { played: Tally; surveyed: Tally }) => Tally
-	) =>
+	const cell = (scenario: string, t: string): Tally | null =>
 		FIXED[scenario] && FIXED[scenario] !== t
 			? null
-			: (pick(timeline.find((r) => r.scenario === scenario)?.times[t] ?? emptyTimes) ?? null);
-	const emptyTimes = {
-		played: { total: 0, byDifficulty: {} },
-		surveyed: { total: 0, byDifficulty: {} }
-	};
+			: (timeline.find((r) => r.scenario === scenario)?.times[t] ?? emptyTally());
 	const timeColumns = $derived(times.map((t) => ({ label: timeName(t), align: 'right' as const })));
 
 	const areaRows = $derived(
@@ -68,7 +61,7 @@
 				]
 			: []
 	);
-	const played = $derived(timeline.some((r) => Object.values(r.times).some((t) => t.played.total)));
+	const played = $derived(timeline.some((r) => Object.values(r.times).some((t) => t.total)));
 </script>
 
 {#if surveyed || played || nights.some((s) => s.tally.total > 0)}
@@ -84,38 +77,19 @@
 					key={(r) => r.scenario}
 				>
 					{#snippet row(r)}
-						<ScenarioNameCell scenarioId={r.scenario} name={scenarioName('fhv', r.scenario)} />
+						<ScenarioNameCell
+							scenarioId={r.scenario}
+							name={scenarioName('fhv', r.scenario)}
+							sub={fhvAreaName(r.area)}
+						/>
 						{#each times as t (t)}
-							{@const tally = cell(r.scenario, t, (x) => x.played)}
-							<td class="{widgetTableCell} text-right tabular-nums">
+							{@const tally = cell(r.scenario, t)}
+							<!-- A time the scenario can't be played at is left out once the rows stack. -->
+							<td class="{widgetTableCell} text-right tabular-nums {tally ? '' : WIDE_ONLY}">
 								{#if tally}<TimesCount
 										{tally}
 										label="{scenarioName('fhv', r.scenario)} · {timeName(t)}"
 									/>{/if}
-							</td>
-						{/each}
-					{/snippet}
-				</WidgetTable>
-			</div>
-			<div>
-				<SectionLabel variant="heading" align="center"
-					>{m.campaign_fhv_areas_heading()}</SectionLabel
-				>
-				<WidgetTable
-					columns={[{ label: m.campaign_fhv_area_col() }, ...timeColumns]}
-					rows={timeline}
-					key={(r) => r.area}
-				>
-					{#snippet row(r)}
-						<td
-							class="{widgetTableCell} {fhv?.areas[r.area]?.total
-								? 'text-black dark:text-white'
-								: 'text-primary-400'}">{fhvAreaName(r.area)}</td
-						>
-						{#each times as t (t)}
-							{@const tally = cell(r.scenario, t, (x) => x.surveyed)}
-							<td class="{widgetTableCell} text-right tabular-nums">
-								{#if tally}<TimesCount {tally} label="{fhvAreaName(r.area)} · {timeName(t)}" />{/if}
 							</td>
 						{/each}
 					{/snippet}

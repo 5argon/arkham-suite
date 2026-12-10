@@ -16,15 +16,13 @@ export default campaignWidgets(
 			id: 'tdebWeaver',
 			slug: 'weaver-of-the-cosmos',
 			scenario: 'weaver_of_the_cosmos',
-			fullWidth: true,
-			guide: '/guides/profiles/widgets/tde#steps-of-the-bridge'
+			fullWidth: true
 		},
 		{
 			id: 'tdebBlackCat',
 			slug: 'the-black-cat',
 			label: m.widget_tdeb_black_cat,
-			fullWidth: true,
-			guide: '/guides/profiles/widgets/tde#the-black-cat'
+			fullWidth: true
 		},
 		{ id: 'tdebSilverKey', slug: 'the-silver-key', label: m.widget_tdeb_silver_key },
 		{ id: 'tdebRandolph', slug: 'randolph-carter', label: m.widget_tdeb_randolph },
@@ -32,8 +30,7 @@ export default campaignWidgets(
 			id: 'tdebMatrix',
 			slug: 'the-epilogue',
 			label: m.widget_tdeb_matrix,
-			fullWidth: true,
-			guide: '/guides/profiles/widgets/tde#the-epilogue'
+			fullWidth: true
 		}
 	],
 	() => [
