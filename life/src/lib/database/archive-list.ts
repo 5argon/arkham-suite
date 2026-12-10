@@ -36,6 +36,8 @@ export interface ListCampaign {
 	/** Resolved head count, or null when unspecified. */
 	playerCount: number | null;
 	draft: boolean;
+	/** A photo is attached. */
+	hasPhoto: boolean;
 	startDate: number | null;
 	finishDate: number | null;
 	/** null = no outcome recorded (in progress, abandoned, or no campaign log). */
@@ -168,6 +170,7 @@ export function listData(doc: DatabaseDocument, params: ListParams): ListResult 
 			difficulty: c.difficulty,
 			playerCount: playerCountOf(c),
 			draft: c.draft,
+			hasPhoto: !!c.photo,
 			startDate: c.startDate,
 			finishDate: c.finishDate,
 			outcome,

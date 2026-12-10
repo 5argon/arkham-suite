@@ -5,6 +5,7 @@
 import * as m from '$lib/paraglide/messages.js';
 
 import { readDeckTrauma, type DeckTrauma } from '$lib/campaign/decks/deck-trauma';
+import { RESERVED } from '$lib/campaign/records/recorded-state';
 import type { ProfileSubject } from '$lib/profile/profile-types';
 import type { HostedService } from '$lib/viewer/hosted-source';
 import { DatabaseError } from './errors';
@@ -177,8 +178,11 @@ export interface CampaignRecord {
 	/** One person piloted several decks; only meaningful when the resolved count is 1. */
 	multiHanded?: boolean;
 	/** Remembered only by how it ended: the editor offers its ending in place of the log and the
-	 *  Extra tab. Campaigns only. */
+	 *  Extra tab, and `logs` holds only the chaos bag and the ending. Campaigns only. */
 	endingOnly?: true;
+	/** While Ending only is on: the log (without the chaos bag) and the linked log as they were, kept
+	 *  unread until it is turned off. Absent when there was nothing to keep. */
+	fullLog?: { logs: CampaignLogEntry[]; linkedLog?: CampaignLogEntry[] };
 	draft: boolean;
 	displayInProfile: DisplayInProfile;
 	/** ms since epoch. */
@@ -193,6 +197,9 @@ export interface CampaignRecord {
 	/** The Dream-Eaters Linked Campaign Log: entries transcribed from the sibling campaign. */
 	linkedLog?: CampaignLogEntry[];
 	manualAchievements: ManualAchievement[];
+	/** The one photo attached: its id in the browser's attachment store, where the AVIF is kept apart
+	 *  from the document. */
+	photo?: string;
 }
 
 /**
@@ -829,6 +836,7 @@ export function changeCampaignCode(doc: DatabaseDocument, id: string, campaignCo
 		c.campaignCode = campaignCode;
 		c.logs = [];
 		delete c.linkedLog;
+		delete c.fullLog;
 		c.manualAchievements = [];
 	});
 }
@@ -858,12 +866,34 @@ export function setRecordLogs(
 	});
 }
 
-/** Turn Ending only on or off. The editor empties the log and the Extra answers before turning it
- *  on, and keeps the picked ending as a log entry when it is turned off. */
-export function setRecordEndingOnly(doc: DatabaseDocument, id: string, on: boolean): void {
+/**
+ * Turn Ending only on or off. On, the log and the linked log are kept aside in `fullLog` and the log
+ * holds the chaos bag and `ending`. Off, they come back beside the chaos bag. With nothing kept, the
+ * picked ending stays as the log, so the rest can be filled in from there.
+ */
+export function setRecordEndingOnly(
+	doc: DatabaseDocument,
+	id: string,
+	on: boolean,
+	ending: CampaignLogEntry[] = []
+): void {
 	editRecord(doc, id, (c) => {
-		if (on) c.endingOnly = true;
-		else delete c.endingOnly;
+		if (on === (c.endingOnly === true)) return false;
+		const bag = c.logs.filter((e) => e.section === RESERVED.chaosBag);
+		const rest = c.logs.filter((e) => e.section !== RESERVED.chaosBag);
+		if (on) {
+			const linkedLog = c.linkedLog?.length ? c.linkedLog : undefined;
+			if (rest.length || linkedLog) c.fullLog = { logs: rest, ...(linkedLog && { linkedLog }) };
+			c.logs = [...bag, ...cloneEntries(ending)];
+			delete c.linkedLog;
+			c.endingOnly = true;
+		} else {
+			const full = c.fullLog;
+			c.logs = [...bag, ...(full ? full.logs : rest)];
+			if (full?.linkedLog) c.linkedLog = full.linkedLog;
+			delete c.fullLog;
+			delete c.endingOnly;
+		}
 	});
 }
 
@@ -1249,6 +1279,23 @@ function isDatabaseDocument(value: unknown): value is DatabaseDocument {
 	);
 }
 
+/** A record's photo: attach one (an attachment id), or with null take it off. Returns the id it
+ *  replaced, so its AVIF can go. */
+export function setRecordPhoto(
+	doc: DatabaseDocument,
+	id: string,
+	photo: string | null
+): string | undefined {
+	return (
+		editRecord(doc, id, (c) => {
+			const previous = c.photo;
+			if (photo) c.photo = photo;
+			else delete c.photo;
+			return previous ?? null;
+		}) ?? undefined
+	);
+}
+
 /** Validate a stored/opened value as a current-format document. Throws a `DatabaseError` for
  *  anything else. */
 export function parseDatabaseDocument(value: unknown): DatabaseDocument {
@@ -1262,4 +1309,35 @@ export function parseDatabaseDocument(value: unknown): DatabaseDocument {
 		});
 	}
 	return value;
+}
+
+/** A saved `.ahlifedb`: the document and its photos, each attachment id → the AVIF as base64. In the
+ *  browser the photos are kept apart from the document, so an edit never rewrites them. */
+export interface DatabaseFileContent {
+	doc: DatabaseDocument;
+	attachments: Record<string, string>;
+}
+
+/** Read an opened `.ahlifedb` into the document and its photos. A record keeps its photo only when
+ *  the file has it, and only the photos a record has are kept. Throws a `DatabaseError` for anything
+ *  that isn't a current-format file. */
+export function readDatabaseFile(value: unknown): DatabaseFileContent {
+	parseDatabaseDocument(value);
+	const { attachments, ...rest } = value as DatabaseDocument & { attachments?: unknown };
+	if (
+		!attachments ||
+		typeof attachments !== 'object' ||
+		Array.isArray(attachments) ||
+		Object.values(attachments).some((v) => typeof v !== 'string')
+	) {
+		throw new DatabaseError('database-unrecognized');
+	}
+	const stored = attachments as Record<string, string>;
+	const doc = rest as DatabaseDocument;
+	const kept: Record<string, string> = {};
+	for (const r of allRecords(doc)) {
+		if (r.photo && stored[r.photo]) kept[r.photo] = stored[r.photo];
+		else delete r.photo;
+	}
+	return { doc, attachments: kept };
 }

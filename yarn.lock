@@ -127,6 +127,7 @@ __metadata:
     "@eslint/compat": "npm:^2.1.1"
     "@eslint/js": "npm:^10.0.1"
     "@inlang/paraglide-js": "npm:^2.29.3"
+    "@jsquash/avif": "npm:^2.1.1"
     "@playwright/test": "npm:^1.64.1"
     "@sveltejs/adapter-cloudflare": "npm:^8.0.1"
     "@sveltejs/kit": "npm:^3.1.0"
@@ -1395,6 +1396,15 @@ __metadata:
     "@jridgewell/resolve-uri": "npm:^3.0.3"
     "@jridgewell/sourcemap-codec": "npm:^1.4.10"
   checksum: 10c0/fa425b606d7c7ee5bfa6a31a7b050dd5814b4082f318e0e4190f991902181b4330f43f4805db1dd4f2433fd0ed9cc7a7b9c2683f1deeab1df1b0a98b1e24055b
+  languageName: node
+  linkType: hard
+
+"@jsquash/avif@npm:^2.1.1":
+  version: 2.1.1
+  resolution: "@jsquash/avif@npm:2.1.1"
+  dependencies:
+    wasm-feature-detect: "npm:^1.2.11"
+  checksum: 10c0/2da5cab4518964838302511d01d1e202704070af1a287e519e26a59a28a7605abf5d2d27dc14ff1f77a81b48a833ef6a6aa344b24f1bdf1fd3aed274f7067a2a
   languageName: node
   linkType: hard
 
@@ -6294,6 +6304,13 @@ __metadata:
   dependencies:
     xml-name-validator: "npm:^5.0.0"
   checksum: 10c0/8feacd426cafa6b07ed2fee132f0074d62217935c3718134dadb1a2cf2d3b8c481edd44155af192a002c5a4c4d5c3bdecbfcd808afcfde5ab0b350bd8b830556
+  languageName: node
+  linkType: hard
+
+"wasm-feature-detect@npm:^1.2.11":
+  version: 1.10.1
+  resolution: "wasm-feature-detect@npm:1.10.1"
+  checksum: 10c0/0a29984ff2d938116ba2a87a97813d7c1c9e59d318b1bdaa222afda0bff897b81edd684ea4c0d45636ae4b6338783963dcd7119c4638dd38d3f0e61f18a98559
   languageName: node
   linkType: hard
 

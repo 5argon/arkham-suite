@@ -19,6 +19,8 @@ import {
 	findPlayGroup,
 	insertRecord,
 	parseDatabaseDocument,
+	readDatabaseFile,
+	setRecordPhoto,
 	relabelBookmark,
 	removeBookmark,
 	removeRecord,
@@ -33,6 +35,7 @@ import {
 	subProfileChoices,
 	subProfileCodes,
 	setDeckTrauma,
+	setRecordEndingOnly,
 	setRecordLinkedLogs,
 	setRecordLogs,
 	setManualAchievement,
@@ -330,6 +333,42 @@ describe('logs and achievements', () => {
 		expect(after.manualAchievements).toHaveLength(0);
 	});
 
+	it('Ending only keeps the full log aside and puts it back', () => {
+		const doc = seed();
+		const c = createCampaign(doc, { campaignCode: 'x', title: 'T' });
+		const bag = { key: '__chaos_bag.skull', section: '__chaos_bag', args: [] };
+		const note = { key: 'campaign_notes.a', section: 'campaign_notes', args: [] };
+		const linked = { key: 'linked.b', section: 'linked', args: [] };
+		const ending = { key: 'campaign_notes.won', section: 'campaign_notes', args: [] };
+		setRecordLogs(doc, c.id, [bag, note]);
+		setRecordLinkedLogs(doc, c.id, [linked]);
+
+		setRecordEndingOnly(doc, c.id, true, [ending]);
+		const on = findCampaign(doc, c.id)!;
+		expect(on.endingOnly).toBe(true);
+		expect(on.logs.map((e) => e.key)).toEqual([bag.key, ending.key]);
+		expect(on.linkedLog).toBeUndefined();
+		expect(on.fullLog).toEqual({ logs: [note], linkedLog: [linked] });
+
+		setRecordEndingOnly(doc, c.id, false);
+		const off = findCampaign(doc, c.id)!;
+		expect(off.endingOnly).toBeUndefined();
+		expect(off.fullLog).toBeUndefined();
+		expect(off.logs.map((e) => e.key)).toEqual([bag.key, note.key]);
+		expect(off.linkedLog).toEqual([linked]);
+	});
+
+	it('Ending only on an empty log keeps the picked ending when turned off', () => {
+		const doc = seed();
+		const c = createCampaign(doc, { campaignCode: 'x', title: 'T' });
+		const ending = { key: 'campaign_notes.won', section: 'campaign_notes', args: [] };
+		setRecordEndingOnly(doc, c.id, true);
+		expect(findCampaign(doc, c.id)!.fullLog).toBeUndefined();
+		setRecordLogs(doc, c.id, [ending]);
+		setRecordEndingOnly(doc, c.id, false);
+		expect(findCampaign(doc, c.id)!.logs.map((e) => e.key)).toEqual([ending.key]);
+	});
+
 	it('changeCampaignCode keeps a title the user typed', () => {
 		const doc = seed();
 		const c = createCampaign(doc, { campaignCode: 'the_dunwich_legacy', title: 'Edge hard 3' });
@@ -586,5 +625,36 @@ describe("a deck's trauma, death and insanity", () => {
 
 		setDeckTrauma(doc, c.id, deck.id, { physical: 0, mental: 0 });
 		expect(findCampaign(doc, c.id)!.decks[0]).not.toHaveProperty('trauma');
+	});
+});
+
+describe('photos in the .ahlifedb', () => {
+	it('reads the photos apart from the document, keeping only those a record has', () => {
+		const doc = seed();
+		const c = createCampaign(doc, { campaignCode: 'x', title: 'T' });
+		const lost = createCampaign(doc, { campaignCode: 'x', title: 'Lost' });
+		setRecordPhoto(doc, c.id, 'a');
+		setRecordPhoto(doc, lost.id, 'gone');
+		const file = JSON.parse(JSON.stringify({ ...doc, attachments: { a: 'QUJD', stray: 'WFla' } }));
+		const { doc: read, attachments } = readDatabaseFile(file);
+		expect(attachments).toEqual({ a: 'QUJD' });
+		expect('attachments' in read).toBe(false);
+		expect(findCampaign(read, c.id)!.photo).toBe('a');
+		expect(findCampaign(read, lost.id)!.photo).toBeUndefined();
+	});
+
+	it('refuses a file without its photos map', () => {
+		expect(() => readDatabaseFile(JSON.parse(JSON.stringify(seed())))).toThrow(
+			expect.objectContaining({ code: 'database-unrecognized' })
+		);
+	});
+
+	it('gives back the photo it replaced or took off', () => {
+		const doc = seed();
+		const c = createCampaign(doc, { campaignCode: 'x', title: 'T' });
+		expect(setRecordPhoto(doc, c.id, 'a')).toBeUndefined();
+		expect(setRecordPhoto(doc, c.id, 'b')).toBe('a');
+		expect(setRecordPhoto(doc, c.id, null)).toBe('b');
+		expect(findCampaign(doc, c.id)!.photo).toBeUndefined();
 	});
 });

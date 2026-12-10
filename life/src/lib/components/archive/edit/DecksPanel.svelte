@@ -83,9 +83,14 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 	function addToRecord(decks: Incoming[], confirmLabel: string) {
 		const doc = databaseStore.doc;
 		if (!doc || decks.length === 0) return;
+		const campaignPlayers = new Set(players.map((p) => p.playerCode));
 		const matches = freeDeckMatches(
 			doc,
-			decks.map((d) => ({ investigator: d.investigator, versions: d.chain }))
+			decks.map((d) => ({
+				investigator: d.investigator,
+				versions: d.chain,
+				players: campaignPlayers
+			}))
 		);
 		if (hasFreeDeckMatch(matches)) pending = { decks, matches, confirmLabel };
 		else commit(decks, matches, new Set());
@@ -121,12 +126,16 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 	}
 
 	let addInvestigatorOpen = $state(false);
+	/** A remembered investigator is a play of its own: detached entries of the same investigator
+	 *  count other plays, so nothing is asked. */
 	function addInvestigators(added: AddedInvestigator[]) {
 		addInvestigatorOpen = false;
-		addToRecord(
-			added.map((a) => ({ investigator: a.investigator, versions: [], chain: [] })),
-			m.archive_logs_add()
-		);
+		for (const a of added)
+			databaseStore.addDeck(recordId, {
+				ownerCode: null,
+				investigator: a.investigator,
+				versions: []
+			});
 	}
 
 	let assignOwnerDeck = $state<ResolvedDeck | null>(null);
@@ -196,7 +205,8 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 <SectionSeparator title={m.archive_tab_decks()} />
 
 <div class="mt-4">
-	<div class="mb-4 flex flex-wrap gap-3">
+	<!-- Top-aligned: a deck whose player's line is shorter keeps its own height. -->
+	<div class="mb-4 flex flex-wrap items-start gap-3">
 		{#each decks as deckRow (deckRow.id)}
 			{@const deck = previews.get(deckRow.id)}
 			{@const deckLess = deckRow.versions.length === 0}

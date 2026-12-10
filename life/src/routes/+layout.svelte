@@ -223,6 +223,12 @@
 					disabled: stuck || playerCardsOnly,
 					hint: playerCardsOnly ? m.common_coming_soon() : undefined
 				},
+				{
+					label: m.menu_archive_photos(),
+					onClick: '/archive/photos',
+					disabled: stuck || playerCardsOnly,
+					hint: playerCardsOnly ? m.common_coming_soon() : undefined
+				},
 				{ label: m.menu_archive_deck(), onClick: '/decks', disabled: stuck }
 			]
 		},

@@ -38,7 +38,11 @@ export function serializeCampaignShare(
 	const records: CampaignRecord[] = [];
 	for (const id of ids) {
 		const r = findRecord(doc, id);
-		if (r) records.push(JSON.parse(JSON.stringify(r)) as CampaignRecord);
+		if (r) {
+			// Photos stay in the database they were attached in.
+			const { photo: _, ...copy } = JSON.parse(JSON.stringify(r)) as CampaignRecord;
+			records.push(copy);
+		}
 	}
 	if (!records.length) return null;
 	bakeFromRoster(records, rosterByCode(doc));
@@ -150,6 +154,8 @@ export function insertSharedRecords(
 	const roster = rosterByCode(doc);
 	for (const r of records) {
 		bakeFromRoster([r], roster);
+		// A share carries no photos.
+		delete r.photo;
 		insertRecord(doc, r);
 		if (isStandaloneRecord(r)) standalones++;
 		else campaigns++;

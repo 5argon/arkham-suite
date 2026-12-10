@@ -81,6 +81,10 @@ export default defineConfig({
 			strategy: ['url', 'cookie', 'baseLocale']
 		})
 	],
+	// The photo encoder's worker loads its WebAssembly build on demand, which only module workers
+	// split out; Vite's prebundling would move the .wasm file away from the code that finds it.
+	worker: { format: 'es' },
+	optimizeDeps: { exclude: ['@jsquash/avif'] },
 	test: {
 		// Unit tests only; the Playwright e2e suite under e2e/ runs via `playwright test`.
 		include: ['src/**/*.{test,spec}.{js,ts}']

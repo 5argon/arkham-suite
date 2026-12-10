@@ -119,7 +119,7 @@ class Viewer {
 		if (!cache.has(key)) {
 			let payload: ProfilePayload | null = null;
 			try {
-				payload = hydrateCompiledProfile({ ...part, profile: body });
+				payload = hydrateCompiledProfile({ ...part, profile: body }, file.logSheets);
 			} catch (e) {
 				console.error(`Profile ${part.subject.playerCode} could not be hydrated`, e);
 			}

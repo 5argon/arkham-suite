@@ -8,12 +8,16 @@ import { stripPayload } from '$lib/profile/strip-payload';
 import { DatabaseError } from './errors';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
 import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
+import type { SlotValue } from '$lib/campaign/log-sheet/types';
 
 /** Bumped on every breaking change to the file's shape; see compiled-profile-versions.md. */
-export const COMPILED_PROFILE_VERSION = 1;
+export const COMPILED_PROFILE_VERSION = 2;
 
 /** The oldest format whose blob shapes the current widgets read. */
-const MIN_COMPILED_PROFILE_VERSION = 1;
+const MIN_COMPILED_PROFILE_VERSION = 2;
+
+/** Campaign log sheets by campaign id: slot id → what is written there. */
+export type LogSheets = Record<string, Record<string, SlotValue>>;
 
 function omit<T extends object, K extends keyof T>(obj: T, keys: readonly K[]): Omit<T, K> {
 	const out = { ...obj };
@@ -28,9 +32,13 @@ const withoutScenarioNames = (c: CampaignScenarios) => ({
 	scenarios: c.scenarios.map((sc) => omit(sc, ['name']))
 });
 
-export function stripCompiledProfile(p: ProfilePayload) {
+/** A profile body. Its log sheets are named by campaign id only: the sheets themselves are written
+ *  once in the file, for every profile in it. */
+export function stripCompiledProfile(payload: ProfilePayload) {
+	const { logSheets, ...p } = payload;
 	return {
 		...p,
+		logSheetIds: Object.keys(logSheets),
 		achievements: {
 			families: p.achievements.families.map((f) => ({
 				...omit(f, ['name']),
@@ -77,6 +85,9 @@ export interface CompiledProfileFile {
 	/** The profiles that go along with a player's, each a whole file of its own that has none. Only a
 	 *  player's file has any, and never one of the same subject. */
 	subProfiles?: CompiledProfileFile[];
+	/** Every log sheet the file's profiles show, by campaign id, each written once however many of
+	 *  them show it; each profile's `logSheetIds` picks its own. Only on the outer file. */
+	logSheets?: LogSheets;
 }
 
 /** A subject's payload and, for a player who keeps one, their solo play view's. */
@@ -89,10 +100,9 @@ export interface CompiledPayloads {
 const compiledBody = (p: ProfilePayload): CompiledProfile =>
 	stripCompiledProfile(stripPayload(p, p.settings));
 
-export function makeCompiledProfileFile(
+function envelope(
 	{ payload, solo, trueSolo }: CompiledPayloads,
-	compiledAt: string,
-	subProfiles: CompiledPayloads[] = []
+	compiledAt: string
 ): CompiledProfileFile {
 	return {
 		kind: 'arkham-life-compiled-profile',
@@ -101,20 +111,38 @@ export function makeCompiledProfileFile(
 		subject: payload.subject,
 		profile: compiledBody(payload),
 		...(solo ? { solo: compiledBody(solo) } : {}),
-		...(trueSolo ? { trueSolo: compiledBody(trueSolo) } : {}),
+		...(trueSolo ? { trueSolo: compiledBody(trueSolo) } : {})
+	};
+}
+
+export function makeCompiledProfileFile(
+	compiled: CompiledPayloads,
+	compiledAt: string,
+	subProfiles: CompiledPayloads[] = []
+): CompiledProfileFile {
+	// A campaign's sheet reads the same in every profile that shows it.
+	const logSheets: LogSheets = {};
+	for (const { payload, solo, trueSolo } of [compiled, ...subProfiles]) {
+		for (const p of [payload, solo, trueSolo]) Object.assign(logSheets, p?.logSheets);
+	}
+	return {
+		...envelope(compiled, compiledAt),
 		...(subProfiles.length
-			? { subProfiles: subProfiles.map((p) => makeCompiledProfileFile(p, compiledAt)) }
-			: {})
+			? { subProfiles: subProfiles.map((p) => envelope(p, compiledAt)) }
+			: {}),
+		...(Object.keys(logSheets).length ? { logSheets } : {})
 	};
 }
 
 /** Validate the envelopes and versions; the profile bodies are trusted to match their version. A
- *  sub-profile loses any of its own, and only the first of a subject stays. */
+ *  sub-profile loses any sub-profiles and log sheets of its own, and only the first of a subject
+ *  stays. */
 export function parseCompiledProfileFile(value: unknown): CompiledProfileFile {
 	const { subProfiles, ...file } = parseEnvelope(value);
+	if (typeof file.logSheets !== 'object' || file.logSheets === null) delete file.logSheets;
 	const seen = new Set([file.subject.playerCode]);
 	const subs = (Array.isArray(subProfiles) ? subProfiles : []).flatMap((nested) => {
-		const { subProfiles: _, ...sub } = parseEnvelope(nested);
+		const { subProfiles: _, logSheets: __, ...sub } = parseEnvelope(nested);
 		if (seen.has(sub.subject.playerCode)) return [];
 		seen.add(sub.subject.playerCode);
 		return [sub];

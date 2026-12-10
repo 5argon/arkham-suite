@@ -1,17 +1,20 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { parseCompiledProfileFile } from './compiled-profile';
-import { DatabaseStore } from './database.svelte';
-import { DATABASE_FORMAT_VERSION, type DatabaseDocument } from './document';
+import { DatabaseStore, PhotoStoreStalled } from './database.svelte';
+import { createCampaign, DATABASE_FORMAT_VERSION, type DatabaseDocument } from './document';
 import type { PersistenceAdapter } from './persistence';
 import { saveStatus } from './save-status.svelte';
 import { viewer } from '$lib/viewer/viewer.svelte';
 import { databaseWithPlayer } from './test-database';
 
-/** Hands back `stored` and records the last written document. */
-function fakeAdapter(stored: unknown): PersistenceAdapter & { saved: DatabaseDocument | null } {
+/** Hands back `stored` and records the last written document; photos live in `photos`. */
+function fakeAdapter(
+	stored: unknown
+): PersistenceAdapter & { saved: DatabaseDocument | null; photos: Map<string, Blob> } {
 	return {
 		saved: null,
+		photos: new Map(),
 		async load() {
 			return stored;
 		},
@@ -21,8 +24,24 @@ function fakeAdapter(stored: unknown): PersistenceAdapter & { saved: DatabaseDoc
 		async clear() {
 			this.saved = null;
 		},
+		async getAttachment(id) {
+			return this.photos.get(id) ?? null;
+		},
+		async putAttachment(id, photo) {
+			this.photos.set(id, photo);
+		},
+		async deleteAttachment(id) {
+			this.photos.delete(id);
+		},
+		async attachmentIds() {
+			return [...this.photos.keys()];
+		},
+		async clearAttachments() {
+			this.photos.clear();
+		},
 		async destroy() {
 			this.saved = null;
+			this.photos.clear();
 		}
 	};
 }
@@ -143,5 +162,72 @@ describe('bookmarks', () => {
 		await store.persistNow();
 		expect(saveStatus.changes).toBe(changes + 1);
 		expect(store.bookmarks()[0].subject.name).toBe('Renamed');
+	});
+});
+
+describe('photos', () => {
+	it('gives up on a photo the browser never finishes storing, leaving the record as it was', async () => {
+		const adapter = fakeAdapter(null);
+		adapter.putAttachment = () => new Promise(() => {});
+		const store = new DatabaseStore();
+		await store.init(adapter);
+		await store.createNew();
+		const c = createCampaign(store.doc!, { campaignCode: 'x', title: 'T' });
+		vi.useFakeTimers();
+		try {
+			const attach = store.attachPhoto(c.id, new Blob(['x']));
+			const settled = expect(attach).rejects.toBeInstanceOf(PhotoStoreStalled);
+			await vi.advanceTimersByTimeAsync(30_000);
+			await settled;
+		} finally {
+			vi.useRealTimers();
+		}
+		expect(store.doc!.campaigns[0].photo).toBeUndefined();
+	});
+
+	it("stores an opened file's photos apart, and drops a photo with its record or on replace", async () => {
+		const doc = databaseWithPlayer({ name: 'Owner' });
+		const adapter = fakeAdapter(null);
+		const store = new DatabaseStore();
+		await store.init(adapter);
+		const id = 'p1';
+		const withPhoto = JSON.parse(JSON.stringify(doc)) as DatabaseDocument;
+		const c = {
+			...JSON.parse(JSON.stringify(withPhoto.campaigns[0] ?? null)),
+			id: 'c1',
+			title: 'T',
+			campaignCode: 'x',
+			difficulty: 'standard',
+			playerCount: 'auto',
+			draft: false,
+			displayInProfile: 'visible',
+			startDate: null,
+			finishDate: null,
+			createdAt: 1,
+			updatedAt: 1,
+			participants: [],
+			decks: [],
+			logs: [],
+			manualAchievements: [],
+			photo: id
+		};
+		withPhoto.campaigns = [c];
+		await store.importDocument({ ...withPhoto, attachments: { [id]: 'QUJD' } });
+		expect([...adapter.photos.keys()]).toEqual([id]);
+		expect(await (await store.photo(id))!.text()).toBe('ABC');
+
+		await store.attachPhoto('c1', new Blob(['new']));
+		const replaced = store.doc!.campaigns[0].photo!;
+		expect(replaced).not.toBe(id);
+		expect([...adapter.photos.keys()]).toEqual([replaced]);
+
+		await store.removePhoto('c1');
+		expect(adapter.photos.size).toBe(0);
+		expect(store.doc!.campaigns[0].photo).toBeUndefined();
+
+		await store.attachPhoto('c1', new Blob(['again']));
+		expect(adapter.photos.size).toBe(1);
+		await store.createNew();
+		expect(adapter.photos.size).toBe(0);
 	});
 });

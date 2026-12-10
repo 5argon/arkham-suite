@@ -34,6 +34,8 @@ export interface ListStandalone {
 	/** Resolved head count, or null when unspecified. */
 	playerCount: number | null;
 	draft: boolean;
+	/** A photo is attached. */
+	hasPhoto: boolean;
 	soloType: SoloType | null;
 	/** Distinct deck hands, for "Solo X-Handed". */
 	soloHands: number;
@@ -87,6 +89,7 @@ function toListItem(s: StandaloneRecord): ListStandalone {
 		difficulty: s.difficulty,
 		playerCount: resolvePlayerCount(s.playerCount, s.participants.length),
 		draft: s.draft,
+		hasPhoto: !!s.photo,
 		soloType: resolveSoloType(s.playerCount, s.participants.length, s.multiHanded),
 		soloHands: distinctHands(s.decks),
 		finishDate: s.finishDate,

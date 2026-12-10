@@ -3,10 +3,11 @@
 The Standalone Archive as a table, one line per standalone. The first column stays while the rest
 scroll sideways: the tick while selecting, the scenario's set icon and the play's name, which opens
 it (while selecting it only flips the tick, as anywhere on the line does). Then the scenario, where
-it comes from, the Standalone Mode result, difficulty, date, the investigators and the player count.
+it comes from, the Standalone Mode result, difficulty, date, the investigators, the player count and
+a mark for an attached photo.
 -->
 <script lang="ts">
-	import { CardSquare, Checkbox } from '@5argon/arkham-life-ui';
+	import { CardSquare, Checkbox, FaIcon, FaIconType } from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
 	import { formatFinishDate } from '$lib/campaign/utils/format-date';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
@@ -60,6 +61,7 @@ it comes from, the Standalone Mode result, difficulty, date, the investigators a
 		<th class={th}>{m.archive_table_date()}</th>
 		<th class={th}>{m.archive_table_investigators()}</th>
 		<th class={th}>{m.archive_table_player_count()}</th>
+		<th class="{th} text-center">{m.archive_photo()}</th>
 	{/snippet}
 	{#each standalones as s (s.id)}
 		{@const ticked = sel.selected.has(s.id)}
@@ -143,6 +145,13 @@ it comes from, the Standalone Mode result, difficulty, date, the investigators a
 					{solo}
 				{:else if s.playerCount}
 					<PlayerCount players={s.playerCount} {tip} />
+				{/if}
+			</td>
+			<td class="{cell} text-center">
+				{#if s.hasPhoto}
+					<span role="img" aria-label={m.archive_photo()}>
+						<FaIcon icon={FaIconType.Photo} class="text-primary-500 dark:text-primary-400" />
+					</span>
 				{/if}
 			</td>
 		</tr>

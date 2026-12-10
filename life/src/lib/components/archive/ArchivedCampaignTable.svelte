@@ -3,10 +3,17 @@
 The Campaign Archive as a table, one line per campaign. The first column stays while the rest scroll
 sideways: the tick while selecting, the campaign's badge and the play's name, which opens it (while
 selecting it only flips the tick, as anywhere on the line does). Then the campaign, its ending,
-difficulty, start and finish, the investigators, the player count and who played.
+difficulty, start and finish, the investigators, the player count, who played, a mark for an
+attached photo and the campaign log.
 -->
 <script lang="ts">
-	import { CardSquare, Checkbox, UserDisplay } from '@5argon/arkham-life-ui';
+	import {
+		CardSquare,
+		Checkbox,
+		FaIcon,
+		FaIconType,
+		UserDisplay
+	} from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
 	import { formatFinishDate } from '$lib/campaign/utils/format-date';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
@@ -65,6 +72,7 @@ difficulty, start and finish, the investigators, the player count and who played
 		<th class={th}>{m.archive_table_investigators()}</th>
 		<th class={th}>{m.archive_table_player_count()}</th>
 		<th class={th}>{m.archive_table_players()}</th>
+		<th class="{th} text-center">{m.archive_photo()}</th>
 		<th class={th}>{m.archive_table_log()}</th>
 	{/snippet}
 	{#each campaigns as c (c.id)}
@@ -167,6 +175,13 @@ difficulty, start and finish, the investigators, the player count and who played
 						/>
 					{/each}
 				</span>
+			</td>
+			<td class="{cell} text-center">
+				{#if c.hasPhoto}
+					<span role="img" aria-label={m.archive_photo()}>
+						<FaIcon icon={FaIconType.Photo} class="text-primary-500 dark:text-primary-400" />
+					</span>
+				{/if}
 			</td>
 			<td class={cell}>
 				{#if full}<CampaignLogButton record={full} iconOnly />{/if}

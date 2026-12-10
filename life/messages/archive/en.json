@@ -329,17 +329,6 @@
 	"archive_import_follow_overview": "Follow the players above",
 	"archive_tab_ending": "Ending",
 	"archive_ending_only": "Ending only",
-	"archive_ending_only_confirm": [
-		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "Turning on Ending only removes the {count} log entry or Extra answer recorded for this campaign.",
-				"countPlural=other": "Turning on Ending only removes the {count} log entries and Extra answers recorded for this campaign."
-			}
-		}
-	],
-	"archive_ending_only_confirm_action": "Remove and turn on",
 	"archive_ending_intro": "Pick how this campaign ended. It counts toward clears, endings and wins like a full campaign log.",
 	"archive_ending_not_finished": "Not finished",
 	"archive_deck_trauma": "Trauma, death, and insanity",
@@ -413,5 +402,30 @@
 	"archive_tde_link_topic_black_cat": "The Black Cat",
 	"archive_tde_link_topic_matrix": "Final outcome (for the epilogue matrix)",
 	"archive_tde_link_topic_randolph": "Randolph Carter",
-	"archive_tde_link_topic_silver_key": "The Silver Key"
+	"archive_tde_link_topic_silver_key": "The Silver Key",
+	"archive_photo": "Photo (Private)",
+	"archive_photo_limit": "Limit one {trait} per campaign.",
+	"archive_photo_trait": "Photo",
+	"archive_photo_encoding": "Will be re-encoded to an AVIF of at most 50 KB.",
+	"archive_photo_show": "Show photo",
+	"archive_photo_attach": "Attach photo",
+	"archive_photo_remove": "Remove photo",
+	"archive_photo_working": "Encoding the photo...",
+	"archive_photos_title": "Photos",
+	"archive_photos_page_title": "arkham.life | Photos",
+	"archive_photos_description": "The photos attached to campaigns and standalones, newest first. They stay in your database and never go into a profile.",
+	"archive_photos_none": "No photos attached yet.",
+	"archive_photos_campaign": "Campaign",
+	"archive_photos_scenario": "Scenario",
+	"archive_photos_difficulty": "Difficulty",
+	"archive_photos_players": "Players",
+	"archive_photos_investigators": "Investigators",
+	"archive_photos_dates": "Played",
+	"archive_photos_previous": "Previous photo",
+	"archive_photos_next": "Next photo",
+	"archive_photo_size": "{width} × {height} · {kb} KB",
+	"archive_photo_bytes": "{kb} KB",
+	"archive_photo_unreadable": "This image can't be read here. Save it as a JPEG or PNG and try again.",
+	"archive_photo_failed": "The photo couldn't be made.",
+	"archive_photo_store_stalled": "This browser didn't save the photo. Quit the browser completely, open it again and try once more."
 }

@@ -102,7 +102,9 @@ A Scenario Pack can be played on its own in Standalone Mode or as a side-story i
 
 ### Campaign Log Sheets
 
-**Show the campaign log sheets** puts a log sheet button on each campaign of the Calendar. It opens the campaign written on its official campaign log, as **Simulate Physical Log** does in the Logs tab. Each sheet names every player of its campaign. Off, the sheets are left out of the profile file, which keeps it a little smaller. It is on to start.
+**Show the campaign log sheets** puts a log sheet button on each campaign of the Calendar. It opens the campaign written on its official campaign log, as **Simulate Physical Log** does in the Logs tab. Each sheet names every player of its campaign. Off, the sheets are left out of the profile file, which keeps it smaller. It is on to start.
+
+**Size per Profile** lists every player and play group with how many campaign log sheets their compiled profile carries, sub-profiles included, and about how much they add to the file. That is what turning them off saves.
 
 ### Killed and Insane on the Campaign Log
 
@@ -110,15 +112,15 @@ A Scenario Pack can be played on its own in Standalone Mode or as a side-story i
 
 ![The Killed and Insane Investigators of a The Dunwich Legacy log: four names written in, then four sepia photos pasted in](./killed-insane.webp)
 
-### Succeed and Failed
+### Interpreted Outcome
 
-Which resolutions of a scenario count as a success or a failure is our own reading of each scenario. **Show Succeed and Failed** shows them in the scenario widgets and the version tables. Untick it if you read them differently: plays take their place, and the resolutions you reached still show. It is on to start.
+Which resolutions of a scenario count as a success or a failure, and which ending of a campaign is a win, a loss or special, are our own reading of each. Two options show them, and you can untick either if you read them differently.
+
+**Show Succeed and Failed** shows which resolutions of a scenario count as a success or a failure, in the scenario widgets and the version tables. Untick it and plays take their place, and the resolutions you reached still show. It is on to start.
 
 ![The Dancing Mad widget with Succeed and Failed counts, then with only how often it was played](./scenario-outcomes.webp)
 
-### Wins and Losses
-
-Which ending of a campaign is a win, a loss or special is our own reading too. **Show wins, losses and special endings** shows it. Untick it and every ending face becomes the ending's number in book order, with the same name when you hover. Everything counted from wins goes: Campaign Outcomes, the Win/Loss Record, the clear marks on Campaign Overview and the Core Set only clears of The Night of the Zealot. A standalone's resolution is its ending too: its face becomes the resolution's chip (R1, R2, No), the standalone outcome tables go, and the Standalone Overview lights a scenario once played. It is on to start.
+**Show wins, losses and special endings** shows which ending of a campaign is a win, a loss or special. Untick it and every ending face becomes the ending's number in book order, with the same name when you hover. Everything counted from wins goes: Campaign Outcomes, the Win/Loss Record, the clear marks on Campaign Overview and the Core Set only clears of The Night of the Zealot. A standalone's resolution is its ending too: its face becomes the resolution's chip (R1, R2, No), the standalone outcome tables go, and the Standalone Overview lights a scenario once played. It is on to start.
 
 ![Campaign Overview and the Calendar with ending faces and clear marks, then with numbered endings and every played campaign lit](./campaign-outcomes.webp)
 
@@ -133,7 +135,6 @@ Which ending of a campaign is a win, a loss or special is our own reading too. *
 **Track the Expertise achievements** does the same for the achievements for winning a campaign on Expert (Dunwich Expertise, R'lyeh Expertise and the like), even when you track Expert. Children of Blood's Waterfront Wet Work, which asks for every difficulty, Expert included, stays. It is on to start.
 
 ![The Into the Maelstrom widget with its achievements, then without them](./achievements.webp)
-
 ## Player Cards tab
 
 ### Taboo

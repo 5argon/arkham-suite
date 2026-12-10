@@ -17,8 +17,7 @@ those cases per campaign, how the profile decides, and what an answer in the **E
   two endings in a row, the later one counts. The endings lists and the finale widgets count the
   same way.
 - **Wins, losses and Succeed / Failed** are our own reading of each ending and resolution. Compile
-  Settings can hide them: see [Succeed and Failed](/guides/compile-settings#succeed-and-failed) and
-  [Wins and Losses](/guides/compile-settings#wins-and-losses).
+  Settings can hide them: see [Interpreted Outcome](/guides/compile-settings#interpreted-outcome).
 - **Drafts count for nothing.** A campaign marked as a draft is in no statistic until you untick it.
 - **Resolutions and Victory Display** are Extra inputs. A blank box means "not recorded", which is
   not the same as 0. A blank resolution is read from the log where its notes name one.

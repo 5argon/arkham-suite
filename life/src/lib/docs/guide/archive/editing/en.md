@@ -14,7 +14,7 @@ possible that you bail out and stop playing mid-way, in which case it could stil
 played the campaign at this difficulty before, but the result is unknown.
 
 Which ending counts as a win is our own reading of each campaign. If you read it differently,
-[Wins and Losses](/guides/compile-settings#wins-and-losses) in Compile Settings shows the endings as
+[Interpreted Outcome](/guides/compile-settings#interpreted-outcome) in Compile Settings shows the endings as
 numbers instead.
 
 ## Start date
@@ -53,9 +53,9 @@ still setting up, or one you don't want counted yet.
 
 For a campaign you remember only the ending of. Tick **Ending only** and the **Logs** and **Extra** tabs give way to an **Ending** tab. Pick how the campaign ended there: a best ending, a win, a special ending or a loss, or **Not finished**.
 
-The ending counts toward clears, endings and wins like a full campaign log. Widgets that read the rest of the log have nothing from this campaign.
+The ending counts toward clears, endings and wins like a full campaign log. Widgets that read the rest of the log have nothing from this campaign. It has no campaign log sheet: **Simulate Physical Log** isn't offered for it, here or in a profile.
 
-Turning it on removes what the **Logs** and **Extra** tabs held, after asking. The chaos bag stays. Turning it off keeps the ending as a log entry, so you can fill in the rest of the log from there.
+Turning it on keeps what the **Logs** and **Extra** tabs held, but nothing reads it while Ending only is on. The **Ending** tab starts at the ending that log reached. Turning it off brings the log back as it was, without the ending picked here. A campaign with no log before keeps the picked ending as its log, so you can fill in the rest from there. The chaos bag stays either way.
 
 ## Display in profile
 
@@ -67,6 +67,16 @@ Turning it on removes what the **Logs** and **Extra** tabs held, after asking. T
 Your statistics count it either way: cards played, investigators, clears and achievements. To leave a campaign out of everything, make it a draft.
 
 To hide every campaign's name or dates instead, use **Names and Dates** in [Compile Settings](/settings).
+
+## Photo
+
+Attach one photo to a campaign or a standalone, such as the table at the end of the last scenario. **Attach photo** makes it into an AVIF of at most 50 KB, as large as that allows up to 1280 × 720, and keeps only that, so a photo for every campaign still fits in your save. It is turned the way your camera held it. Where it was taken, and anything else the camera wrote into the file, is left out. Its pixel size and file size show above **Show photo**, which opens it. **Remove photo** takes it off, so you can attach another.
+
+![The section in a campaign's General tab: the size, then Show and Remove](./photo.webp)
+
+[Photos](/archive/photos), under **Archive** in the menu, shows every photo attached, newest first. Press one to see it large with its play's details, step to the photos before and after it, and open its campaign or standalone.
+
+Photos are only for you. They are saved in your `.ahlifedb`, an exported `.ahlifecam` leaves them out, and a compiled `.ahlifepro` never has them.
 
 ## Player count
 

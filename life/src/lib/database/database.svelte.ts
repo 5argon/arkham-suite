@@ -57,6 +57,12 @@ import {
 import { saveStatus, type DatabaseFile } from './save-status.svelte';
 import { databaseFile, type WritableFileHandle } from './database-file.svelte';
 import {
+	base64ToPhoto,
+	forgetPhotoUrl,
+	forgetPhotoUrls,
+	photoToBase64
+} from '$lib/photo/photo-store';
+import {
 	clearSnapshots,
 	deleteSnapshotsFor,
 	loadSnapshotRecord,
@@ -68,6 +74,13 @@ export type DatabaseStatus = 'empty' | 'loading' | 'ready' | 'error';
 
 const PERSIST_DEBOUNCE_MS = 600;
 const RECOMPUTE_DEBOUNCE_MS = 300;
+/** How long storing one photo may take before it is given up on. */
+const PHOTO_STORE_TIMEOUT_MS = 20_000;
+
+/** The browser's storage never finished writing a photo. */
+export class PhotoStoreStalled extends Error {
+	override name = 'PhotoStoreStalled';
+}
 
 export class DatabaseStore {
 	#adapter: PersistenceAdapter | null = null;
@@ -113,6 +126,7 @@ export class DatabaseStore {
 			this.doc = stored == null ? null : ops.parseDatabaseDocument(stored);
 			this.status = this.doc ? 'ready' : 'empty';
 			if (this.doc) this.#scheduleRecompute();
+			void this.#dropUnusedPhotos();
 		} catch (e) {
 			this.#unreadable = stored;
 			this.lastError = errorMessage(e);
@@ -138,6 +152,7 @@ export class DatabaseStore {
 		saveStatus.clear();
 		await databaseFile.clear();
 		await this.#dropSnapshots();
+		await this.#replacePhotos({});
 		await this.persistNow();
 	}
 
@@ -149,12 +164,94 @@ export class DatabaseStore {
 		handle?: WritableFileHandle
 	): Promise<void> {
 		this.#assertReplaceable();
-		const parsed = ops.parseDatabaseDocument(value);
+		const { doc: parsed, attachments } = ops.readDatabaseFile(value);
 		this.#replace(parsed);
 		saveStatus.recordSave(parsed, file);
 		await databaseFile.set(handle ?? null);
 		await this.#dropSnapshots();
+		await this.#replacePhotos(attachments);
 		await this.persistNow();
+	}
+
+	// ─── Photos ──────────────────────────────────────────────────────────────
+
+	/** The stored photos give way to `attachments` (id → AVIF as base64), the opened file's. */
+	async #replacePhotos(attachments: Record<string, string>): Promise<void> {
+		if (!this.#adapter) return;
+		forgetPhotoUrls();
+		await this.#adapter.clearAttachments();
+		for (const [id, base64] of Object.entries(attachments))
+			await this.#putPhoto(id, base64ToPhoto(base64));
+	}
+
+	/** Store one photo, giving up after a while: a browser's storage can stall on a write (Safari's
+	 *  stays stalled until it is quit), and nothing should wait on it forever. */
+	async #putPhoto(id: string, photo: Blob): Promise<void> {
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		const stalled = new Promise<never>((_, reject) => {
+			timer = setTimeout(() => reject(new PhotoStoreStalled()), PHOTO_STORE_TIMEOUT_MS);
+		});
+		try {
+			await Promise.race([this.#adapter!.putAttachment(id, photo), stalled]);
+		} finally {
+			clearTimeout(timer);
+		}
+	}
+
+	/** Photos no record has any more, left by an attach or removal cut short. */
+	async #dropUnusedPhotos(): Promise<void> {
+		if (!this.#adapter || !this.doc) return;
+		try {
+			const used = new Set(ops.allRecords(this.doc).flatMap((r) => (r.photo ? [r.photo] : [])));
+			for (const id of await this.#adapter.attachmentIds())
+				if (!used.has(id)) await this.#adapter.deleteAttachment(id);
+		} catch (e) {
+			console.error('Unused photos could not be removed', e);
+		}
+	}
+
+	async #deletePhoto(id: string | undefined): Promise<void> {
+		if (!id || !this.#adapter) return;
+		forgetPhotoUrl(id);
+		try {
+			await this.#adapter.deleteAttachment(id);
+		} catch (e) {
+			console.error('A photo could not be removed', e);
+		}
+	}
+
+	/** A record's photo as stored; null when it has none or it can't be read. */
+	async photo(id: string): Promise<Blob | null> {
+		return this.#adapter ? this.#adapter.getAttachment(id) : null;
+	}
+
+	/** Attach an encoded photo to a record, replacing the one it had. */
+	async attachPhoto(recordId: string, photo: Blob): Promise<void> {
+		if (!this.#adapter || !this.doc || !ops.findRecord(this.doc, recordId)) return;
+		const id = crypto.randomUUID();
+		await this.#putPhoto(id, photo);
+		const previous = this.#mutate((d) => ops.setRecordPhoto(d, recordId, id));
+		await this.persistNow();
+		await this.#deletePhoto(previous);
+	}
+
+	/** Take a record's photo off and forget it. */
+	async removePhoto(recordId: string): Promise<void> {
+		const previous = this.#mutate((d) => ops.setRecordPhoto(d, recordId, null));
+		await this.persistNow();
+		await this.#deletePhoto(previous);
+	}
+
+	/** Every record's photo as base64 by attachment id, for the `.ahlifedb`. */
+	async #photosForSave(): Promise<Record<string, string>> {
+		const out: Record<string, string> = {};
+		if (!this.doc || !this.#adapter) return out;
+		for (const r of ops.allRecords(this.doc)) {
+			if (!r.photo) continue;
+			const blob = await this.#adapter.getAttachment(r.photo);
+			if (blob) out[r.photo] = await photoToBase64(blob);
+		}
+		return out;
 	}
 
 	/** The autosave history belongs to the database being replaced or deleted. One left behind is
@@ -218,6 +315,10 @@ export class DatabaseStore {
 		if (!this.doc) return false;
 		const restored = await loadSnapshotRecord(snapshotId);
 		if (!restored) return false;
+		// The photo isn't part of the history: the record keeps the one it has now.
+		const current = ops.findRecord(this.doc, restored.id);
+		delete restored.photo;
+		if (current?.photo) restored.photo = current.photo;
 		this.#mutate((d) => ops.insertRecord(d, restored));
 		await this.persistNow();
 		return true;
@@ -228,12 +329,12 @@ export class DatabaseStore {
 	/** Save the whole database into the `.ahlifedb` it came from, or where the user picks when there
 	 *  is none to write to; false when the user cancelled the dialog. */
 	async saveToFile(): Promise<boolean> {
-		return this.doc !== null && saveDatabase(this.doc, 'save');
+		return this.doc !== null && saveDatabase(this.doc, await this.#photosForSave(), 'save');
 	}
 
 	/** Save the whole database where the user picks, starting from the file it came from. */
 	async saveToFileAs(): Promise<boolean> {
-		return this.doc !== null && saveDatabase(this.doc, 'saveAs');
+		return this.doc !== null && saveDatabase(this.doc, await this.#photosForSave(), 'saveAs');
 	}
 
 	/** One person's or group's compiled profile. The account aggregate is never exported. */
@@ -367,9 +468,11 @@ export class DatabaseStore {
 	}): StandaloneRecord | undefined {
 		return this.#mutate((d) => ops.createStandalone(d, input));
 	}
-	/** Remove a campaign or standalone together with its autosave history. */
+	/** Remove a campaign or standalone together with its photo and autosave history. */
 	removeRecord(id: string): void {
+		const photo = this.doc ? ops.findRecord(this.doc, id)?.photo : undefined;
 		this.#mutate((d) => ops.removeRecord(d, id));
+		void this.persistNow().then(() => this.#deletePhoto(photo));
 		void deleteSnapshotsFor(id).catch((e) =>
 			console.error('Autosave history could not be removed', e)
 		);
@@ -383,8 +486,8 @@ export class DatabaseStore {
 	setRecordLogs(id: string, entries: CampaignLogEntry[]): void {
 		this.#mutate((d) => ops.setRecordLogs(d, id, entries));
 	}
-	setRecordEndingOnly(id: string, on: boolean): void {
-		this.#mutate((d) => ops.setRecordEndingOnly(d, id, on));
+	setRecordEndingOnly(id: string, on: boolean, ending: CampaignLogEntry[] = []): void {
+		this.#mutate((d) => ops.setRecordEndingOnly(d, id, on, ending));
 	}
 	setRecordLinkedLogs(id: string, entries: CampaignLogEntry[]): void {
 		this.#mutate((d) => ops.setRecordLinkedLogs(d, id, entries));

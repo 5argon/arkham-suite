@@ -23,11 +23,13 @@ have a log sheet (a Return To uses its base campaign's).
 		record: CampaignRecord;
 		/** A plain button with only the icon, for a table row. */
 		iconOnly?: boolean;
+		/** A plain button with the icon and its words, for a row of buttons. */
+		plain?: boolean;
 		/** Classes of the box around the button, not the log it opens: a sticky box would hold the log
 		 *  under the page that follows it. */
 		class?: string;
 	}
-	let { record, iconOnly = false, class: boxClass = '' }: Props = $props();
+	let { record, iconOnly = false, plain = false, class: boxClass = '' }: Props = $props();
 
 	const log = $derived(loadCampaignLog(record.campaignCode));
 	const title = $derived(
@@ -54,9 +56,15 @@ have a log sheet (a Return To uses its base campaign's).
 	}
 </script>
 
-{#if hasLogSheet(log)}
-	{#if iconOnly}
-		<Button label={m.shared_log_sheet_open()} icon={FaIconType.Article} hideLabel onClick={show} />
+<!-- An Ending only campaign has no log to write on a sheet. -->
+{#if hasLogSheet(log) && !record.endingOnly}
+	{#if iconOnly || plain}
+		<Button
+			label={m.shared_log_sheet_open()}
+			icon={FaIconType.Article}
+			hideLabel={iconOnly}
+			onClick={show}
+		/>
 	{:else}
 		<div class={boxClass}>
 			<button

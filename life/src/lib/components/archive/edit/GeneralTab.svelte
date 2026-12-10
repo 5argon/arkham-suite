@@ -1,7 +1,7 @@
 <!--
 @component
-The General tab: title, difficulty, dates, draft, profile visibility, and the final chaos bag. Every
-field saves as it changes.
+The General tab: title, difficulty, dates, draft, profile visibility, the photo, and the final chaos
+bag. Every field saves as it changes.
 -->
 <script lang="ts">
 	import {
@@ -22,6 +22,7 @@ field saves as it changes.
 		RecordGeneralFields
 	} from '$lib/database/document';
 	import ChaosBagSection from './sections/ChaosBagSection.svelte';
+	import PhotoSection from './sections/PhotoSection.svelte';
 	import { fromDateInput, toDateInput } from './date-input';
 
 	interface Props {
@@ -139,6 +140,11 @@ field saves as it changes.
 		helpHref="/guides/archive/editing#display-in-profile"
 		choices={displayChoices}
 	/>
+
+	<div class="space-y-3">
+		<SectionSeparator title={m.archive_photo()} />
+		<PhotoSection {record} />
+	</div>
 
 	{#if showChaosBag}
 		<div class="space-y-3">

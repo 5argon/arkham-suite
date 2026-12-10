@@ -16,7 +16,7 @@ import { scenarioName } from '$lib/campaign/records/campaign-log-source';
 import { scenarioDisplayName } from '$lib/campaign/stats/scenario-xp';
 import type { ProfilePayload } from '$lib/profile/profile-types';
 import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
-import type { CompiledProfile, CompiledProfileFile } from './compiled-profile';
+import type { CompiledProfile, CompiledProfileFile, LogSheets } from './compiled-profile';
 import { familyName } from './record-names';
 
 function entryText(code: string, key: string): string {
@@ -52,12 +52,19 @@ function withScenarioNames(c: CompiledProfile['scenarios'][number]): CampaignSce
 	};
 }
 
-export function hydrateCompiledProfile(file: CompiledProfileFile): ProfilePayload {
-	const p = file.profile;
+/** `logSheets` is the outer file's, which a sub-profile's envelope doesn't carry. */
+export function hydrateCompiledProfile(
+	file: CompiledProfileFile,
+	logSheets: LogSheets = file.logSheets ?? {}
+): ProfilePayload {
+	const { logSheetIds, ...p } = file.profile;
 	const standaloneNames = new Map(standaloneScenarios().map((s) => [s.scenario, s.name]));
 
 	return {
 		...p,
+		logSheets: Object.fromEntries(
+			logSheetIds.flatMap((id) => (logSheets[id] ? [[id, logSheets[id]]] : []))
+		),
 		// A file from before solo play views has none.
 		soloView: p.soloView === true,
 		settings: resolveProfileSettings(p.settings),

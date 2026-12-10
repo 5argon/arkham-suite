@@ -31,4 +31,4 @@ A campaign's **Use Detached Decks**, in its Players & Decks tab, lists the detac
 
 When you later import the same deck into a campaign, arkham.life finds the detached copy and asks to attach it. The campaign's deck takes its place. If the campaign's deck has no player yet, it takes the player of the detached deck.
 
-Investigator-only decks can't be matched that way. When a campaign gets a deck of the same investigator, they are listed unticked. Tick the ones that are this campaign's to attach them. Importing a `.ahlifecam` asks the same.
+Investigator-only decks can't be matched that way. When a campaign gets an imported deck of the same investigator, the investigator-only decks of its players and of No Player are listed unticked. Tick the ones that are this campaign's to attach them. Importing a `.ahlifecam` asks the same. **Create Investigator-only Deck** in a campaign asks nothing: it records a play of its own, and a detached one of the same investigator keeps counting its own play.

@@ -59,6 +59,7 @@
 		"@5argon/arkham-string": "workspace:*",
 		"@5argon/arkham-tsk-solver": "workspace:*",
 		"@inlang/paraglide-js": "^2.29.3",
+		"@jsquash/avif": "^2.1.1",
 		"fflate": "^0.8.3"
 	}
 }

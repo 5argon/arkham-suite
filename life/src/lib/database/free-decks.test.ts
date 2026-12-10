@@ -230,6 +230,12 @@ describe('deck identity', () => {
 		// A deck whose player is known offers only that player's entries.
 		const [owned] = freeDeckMatches(doc, [{ ...asChain('01001', []), ownerCode: bCode }]);
 		expect(owned.sameInvestigator.map((d) => d.id)).toEqual([other.id]);
+		// A deck of no player yet offers only its campaign's players' entries and no player's.
+		const [none] = addFreeDecks(doc, null, [{ investigator: '01001', versions: [] }]);
+		const [inCampaign] = freeDeckMatches(doc, [
+			{ ...asChain('01001', []), players: new Set([aCode]) }
+		]);
+		expect(inCampaign.sameInvestigator.map((d) => d.id)).toEqual([placeholder.id, none.id]);
 	});
 
 	it('each replaced free deck lends its owner to one campaign deck', () => {

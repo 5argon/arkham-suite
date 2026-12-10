@@ -7,6 +7,7 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import { playerCardsOnly, widgetEditing } from '$lib/features';
 	import {
+		Button,
 		Checkbox,
 		GraphicButton,
 		InnerHeading,
@@ -46,7 +47,10 @@
 	} from '$lib/campaign/profile/profile-settings';
 	import { untrack } from 'svelte';
 	import { cardByCode } from '$lib/card-data';
+	import LogSheetSizeModal from '$lib/components/settings/LogSheetSizeModal.svelte';
 	import SettingPreview from '$lib/components/settings/SettingPreview.svelte';
+	import { databaseStore } from '$lib/database/database.svelte';
+	import { logSheetSizes, type LogSheetSize } from '$lib/database/log-sheet-size';
 	import SettingPreviews from '$lib/components/settings/SettingPreviews.svelte';
 
 	let {
@@ -130,6 +134,11 @@
 	let trackExpertise = $state(untrack(() => initialSettings.trackExpertise));
 	let showTrauma = $state(untrack(() => initialSettings.showTrauma));
 	let showLogSheets = $state(untrack(() => initialSettings.showLogSheets));
+	/** Each profile's log sheet size, worked out when asked for; null while the list is closed. */
+	let sheetSizes = $state<LogSheetSize[] | null>(null);
+	function showSheetSizes() {
+		if (databaseStore.doc) sheetSizes = logSheetSizes(databaseStore.doc);
+	}
 	let killedAndInsanePhotos = $state(untrack(() => initialSettings.killedAndInsanePhotos));
 	let showScenarioOutcomes = $state(untrack(() => initialSettings.showScenarioOutcomes));
 	let showCampaignOutcomes = $state(untrack(() => initialSettings.showCampaignOutcomes));
@@ -653,12 +662,16 @@
 					variants={LOG_SHEET_SHOTS}
 				/>
 			</SettingPreviews>
-			<Checkbox
-				small
-				label={m.settings_log_sheets_toggle()}
-				bind:checked={showLogSheets}
-				onChange={changed}
-			/>
+			<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+				<Checkbox
+					small
+					label={m.settings_log_sheets_toggle()}
+					bind:checked={showLogSheets}
+					onChange={changed}
+				/>
+				<Button label={m.settings_log_sheets_sizes()} onClick={showSheetSizes} />
+			</div>
+			<LogSheetSizeModal rows={sheetSizes} onClose={() => (sheetSizes = null)} />
 		</section>
 		<section>
 			<SectionSeparator title={m.settings_killed_insane_photos_title()} />
@@ -677,36 +690,34 @@
 			/>
 		</section>
 		<section>
-			<SectionSeparator title={m.settings_scenario_outcomes_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_scenario_outcomes_description()}</p>
+			<SectionSeparator title={m.settings_outcomes_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_outcomes_description()}</p>
 			<SettingPreviews>
 				<SettingPreview
 					src={shot(`scenario-outcomes-${onOff(showScenarioOutcomes)}`)}
 					variants={SCENARIO_OUTCOME_SHOTS}
+					caption={m.settings_scenario_outcomes_caption()}
 				/>
-			</SettingPreviews>
-			<Checkbox
-				small
-				label={m.settings_scenario_outcomes_toggle()}
-				bind:checked={showScenarioOutcomes}
-				onChange={changed}
-			/>
-		</section>
-		<section>
-			<SectionSeparator title={m.settings_campaign_outcomes_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_campaign_outcomes_description()}</p>
-			<SettingPreviews>
 				<SettingPreview
 					src={shot(`campaign-outcomes-${onOff(showCampaignOutcomes)}`)}
 					variants={CAMPAIGN_OUTCOME_SHOTS}
+					caption={m.settings_campaign_outcomes_caption()}
 				/>
 			</SettingPreviews>
-			<Checkbox
-				small
-				label={m.settings_campaign_outcomes_toggle()}
-				bind:checked={showCampaignOutcomes}
-				onChange={changed}
-			/>
+			<div class="flex flex-col items-start gap-2">
+				<Checkbox
+					small
+					label={m.settings_scenario_outcomes_toggle()}
+					bind:checked={showScenarioOutcomes}
+					onChange={changed}
+				/>
+				<Checkbox
+					small
+					label={m.settings_campaign_outcomes_toggle()}
+					bind:checked={showCampaignOutcomes}
+					onChange={changed}
+				/>
+			</div>
 		</section>
 		<section>
 			<SectionSeparator title={m.settings_achievements_title()} />

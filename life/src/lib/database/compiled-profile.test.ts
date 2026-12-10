@@ -7,6 +7,7 @@ import {
 	stripCompiledProfile
 } from './compiled-profile';
 import { DEFAULT_PROFILE_SETTINGS } from '$lib/campaign/profile/profile-settings';
+import { hydrateCompiledProfile } from './hydrate-compiled-profile';
 import type { Tally } from '$lib/campaign/utils/tally';
 import type { ProfilePayload, ProfileSubject } from '$lib/profile/profile-types';
 
@@ -419,5 +420,32 @@ describe('compiled profile file (envelope)', () => {
 			'profile-newer'
 		);
 		expect(codeOf({ kind, version: 0, profile: {} })).toBe('profile-too-old');
+	});
+});
+
+describe('log sheets', () => {
+	it('are written once in the outer file, and each profile reads back only its own', () => {
+		const sheetA = { a1: { kind: 'tick' as const } };
+		const sheetB = { b1: { kind: 'tick' as const } };
+		const own: ProfilePayload = { ...payload(), logSheets: { A: sheetA, B: sheetB } };
+		const base = payload();
+		const sub: ProfilePayload = {
+			...base,
+			subject: { ...base.subject, playerCode: 'SUB-SUB-SUB' },
+			logSheets: { B: sheetB }
+		};
+		const file = makeCompiledProfileFile({ payload: own }, '2026-12-11T00:00:00.000Z', [
+			{ payload: sub }
+		]);
+		expect(file.logSheets).toEqual({ A: sheetA, B: sheetB });
+		expect(file.profile.logSheetIds).toEqual(['A', 'B']);
+		expect(file.subProfiles?.[0].profile.logSheetIds).toEqual(['B']);
+		expect(file.subProfiles?.[0]).not.toHaveProperty('logSheets');
+		expect(JSON.stringify(file).split('"b1"')).toHaveLength(2);
+
+		const read = parseCompiledProfileFile(JSON.parse(JSON.stringify(file)));
+		expect(hydrateCompiledProfile(read).logSheets).toEqual({ A: sheetA, B: sheetB });
+		const readSub = read.subProfiles![0];
+		expect(hydrateCompiledProfile(readSub, read.logSheets).logSheets).toEqual({ B: sheetB });
 	});
 });

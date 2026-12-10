@@ -36,7 +36,7 @@ page re-keys this component when the record is replaced (campaign change, restor
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { isStandaloneRecord, type CampaignRecord, type Difficulty } from '$lib/database/document';
 	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
-	import { endingEntries } from '$lib/campaign/outcomes/ending-only';
+	import { endingEntries, endingOfEntries } from '$lib/campaign/outcomes/ending-only';
 	import AchievementsTab from './achievements/AchievementsTab.svelte';
 	import EndingTab from './EndingTab.svelte';
 	import ExtraTab from './ExtraTab.svelte';
@@ -102,21 +102,17 @@ page re-keys this component when the record is replaced (campaign change, restor
 	const tdeFamily = $derived(campaignLog ? baseFamilyOf(campaignLog) : '');
 
 	// ─── Ending only ─────────────────────────────────────────────────────────────
-	/** What turning Ending only on would remove: everything but the chaos bag, and the linked log. */
-	const endingOnlyLoses = $derived(
-		localLogs.filter((l) => l.section !== RESERVED.chaosBag).length + linkedLogs.length
-	);
-	let endingOnlyAsk = $state(false);
+	/** On, the full log is kept aside and the Ending tab starts at the ending it reached; off, it
+	 *  comes back. */
 	function onEndingOnlyChange(on: boolean) {
-		if (!on) databaseStore.setRecordEndingOnly(record.id, false);
-		else if (endingOnlyLoses) endingOnlyAsk = true;
-		else turnOnEndingOnly();
-	}
-	function turnOnEndingOnly() {
-		endingOnlyAsk = false;
-		setLogs(entriesInSection(localLogs, RESERVED.chaosBag));
-		if (linkedLogs.length) setLinkedLogs([]);
-		databaseStore.setRecordEndingOnly(record.id, true);
+		const key = on && campaignLog ? endingOfEntries(campaignLog, record.logs) : null;
+		databaseStore.setRecordEndingOnly(
+			record.id,
+			on,
+			key && campaignLog ? endingEntries(campaignLog, key) : []
+		);
+		localLogs = hydrate(record.logs);
+		linkedLogs = hydrate(record.linkedLog ?? []);
 	}
 	function pickEnding(key: string | null) {
 		if (!campaignLog) return;
@@ -219,17 +215,6 @@ page re-keys this component when the record is replaced (campaign change, restor
 		onLogsChange={setLogs}
 	/>
 {/if}
-
-<ConfirmModal
-	isOpen={endingOnlyAsk}
-	title={m.archive_ending_only()}
-	confirmLabel={m.archive_ending_only_confirm_action()}
-	danger
-	onConfirm={turnOnEndingOnly}
-	onCancel={() => (endingOnlyAsk = false)}
->
-	{m.archive_ending_only_confirm({ count: endingOnlyLoses })}
-</ConfirmModal>
 
 <ConfirmModal
 	isOpen={reseedAsk !== null}

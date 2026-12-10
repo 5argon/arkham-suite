@@ -21,6 +21,9 @@ export interface DeckChain {
 	versions: readonly DeckVersion[];
 	/** Who played it, when known: only their entries can be the same play. */
 	ownerCode?: string | null;
+	/** Without an owner, who could have played it (a campaign's players): only their entries and
+	 *  those of no player can be the same play. */
+	players?: ReadonlySet<string>;
 }
 
 /** One key per version with a readable id. */
@@ -79,7 +82,9 @@ export function freeDeckMatches(
 					(f) =>
 						f.deck.versions.length === 0 &&
 						f.investigator === investigator &&
-						(!chain.ownerCode || f.deck.ownerCode === chain.ownerCode)
+						(chain.ownerCode
+							? f.deck.ownerCode === chain.ownerCode
+							: !chain.players || f.deck.ownerCode === null || chain.players.has(f.deck.ownerCode))
 				)
 				.map((f) => f.deck)
 		};

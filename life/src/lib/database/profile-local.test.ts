@@ -309,7 +309,7 @@ describe('stripping names and dates', () => {
 			return buildSubjectPayload(doc, aCode);
 		};
 		const fileOf = (p: ProfilePayload) =>
-			makeCompiledProfileFile({ payload: p }, '').profile as ProfilePayload;
+			makeCompiledProfileFile({ payload: p }, '').profile as unknown as ProfilePayload;
 		expect(fileOf(payloadWith({})).deckHistory.some((d) => d.cards.length)).toBe(true);
 
 		const hidden = payloadWith({ showCountedDecks: false });
@@ -351,7 +351,7 @@ describe('stripping names and dates', () => {
 		expect(lists.some((l) => l.length === 2)).toBe(true);
 
 		const fileOf = (p: ProfilePayload) =>
-			makeCompiledProfileFile({ payload: p }, '').profile as ProfilePayload;
+			makeCompiledProfileFile({ payload: p }, '').profile as unknown as ProfilePayload;
 		const hidden = fileOf(payloadWith({ showCountedPlays: false }));
 		expect(hidden.playIds).toEqual([]);
 		expect(playLists(hidden)).toEqual([]);
@@ -407,7 +407,7 @@ describe('stripping names and dates', () => {
 
 		const places = (p: ProfilePayload) =>
 			p.campaigns.map((c) => [c.id, c.startDate, c.finishDate]).sort();
-		const file = makeCompiledProfileFile({ payload: real }, '').profile as ProfilePayload;
+		const file = makeCompiledProfileFile({ payload: real }, '').profile as unknown as ProfilePayload;
 		const screen = payloadWith({ dateDetail: 'none', stripInPrivate: true });
 		for (const p of [file, screen]) {
 			expect(p.dateDetail).toBe('none');
@@ -440,7 +440,7 @@ describe('keeping only the month or the year of the dates', () => {
 		updateRecordGeneral(doc, c3.id, { finishDate: new Date(2025, 6, 9).getTime() });
 		doc.profileSettings = JSON.stringify({ ...DEFAULT_PROFILE_SETTINGS, ...settings });
 		const p = buildSubjectPayload(doc, aCode);
-		const file = makeCompiledProfileFile({ payload: p }, '').profile as ProfilePayload;
+		const file = makeCompiledProfileFile({ payload: p }, '').profile as unknown as ProfilePayload;
 		const finish = (id: string) => file.campaigns.find((c) => c.id === id)!.finishDate!;
 		return { file, c1: finish(c1.id), c2: finish(c2.id), c3: finish(c3.id) };
 	};

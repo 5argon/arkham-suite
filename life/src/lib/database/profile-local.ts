@@ -533,12 +533,21 @@ function buildLogSheets(
 	if (!scope.showLogSheets) return out;
 	for (const c of doc.campaigns) {
 		const log = loadCampaignLog(c.campaignCode);
-		if (!log || !hasLogSheet(log) || !onCalendar(c, scope)) continue;
+		// An Ending only campaign has no log to write on a sheet.
+		if (c.endingOnly || !log || !hasLogSheet(log) || !onCalendar(c, scope)) continue;
 		out[c.id] = Object.fromEntries(
 			fillSheet(c, log, c.logs, { killedAndInsanePhotos: scope.killedAndInsanePhotos })
 		);
 	}
 	return out;
+}
+
+/** A profile's log sheets as a compile with log sheets shown would write them, whatever the setting. */
+export function logSheetsFor(
+	doc: DatabaseDocument,
+	key: string
+): Record<string, Record<string, SlotValue>> {
+	return buildLogSheets(doc, { ...profileScope(doc, key), showLogSheets: true });
 }
 
 /** The listed campaigns (drafts included) and the chronological calendar. */
@@ -949,6 +958,7 @@ function sheetToken(c: DocCampaign): string {
 	return [
 		'LS',
 		c.id,
+		c.endingOnly === true,
 		c.displayInProfile,
 		c.participants.map((p) => `${p.playerCode}=${p.name}`).join(','),
 		c.decks.map((d) => JSON.stringify(d.trauma ?? null)).join('|')

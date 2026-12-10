@@ -1,8 +1,11 @@
-/** The app's IndexedDB database: the live document plus the campaign snapshot ring buffer. */
+/** The app's IndexedDB database: the live document, the campaign snapshot ring buffer, and the
+ *  records' photos. */
 const DB_NAME = 'arkham-life-database';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 export const DOCUMENT_STORE = 'documents';
 export const SNAPSHOT_STORE = 'snapshots';
+/** Attachment id → the photo as an AVIF `Blob`. */
+export const ATTACHMENT_STORE = 'attachments';
 
 /** False during a prerender pass in Node. */
 export function hasIndexedDb(): boolean {
@@ -12,12 +15,19 @@ export function hasIndexedDb(): boolean {
 export function openDb(): Promise<IDBDatabase> {
 	return new Promise((resolve, reject) => {
 		const req = indexedDB.open(DB_NAME, DB_VERSION);
+		// Version 2 added the photos' store: each store is made where it is missing.
 		req.onupgradeneeded = () => {
 			const db = req.result;
-			db.createObjectStore(DOCUMENT_STORE);
-			db.createObjectStore(SNAPSHOT_STORE, { keyPath: 'id' });
+			const has = (name: string) => db.objectStoreNames.contains(name);
+			if (!has(DOCUMENT_STORE)) db.createObjectStore(DOCUMENT_STORE);
+			if (!has(SNAPSHOT_STORE)) db.createObjectStore(SNAPSHOT_STORE, { keyPath: 'id' });
+			if (!has(ATTACHMENT_STORE)) db.createObjectStore(ATTACHMENT_STORE);
 		};
-		req.onsuccess = () => resolve(req.result);
+		req.onsuccess = () => {
+			// Another tab opening a newer version waits on this connection: let it go.
+			req.result.onversionchange = () => req.result.close();
+			resolve(req.result);
+		};
 		req.onerror = () => reject(req.error);
 	});
 }

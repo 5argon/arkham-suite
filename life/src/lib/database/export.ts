@@ -5,11 +5,15 @@ import { databaseFile, writeFile } from './database-file.svelte';
 import { fileStem, gzipJsonText, saveArtifact } from './file-format';
 import { saveStatus } from './save-status.svelte';
 
-/** The saved JSON: managed participants re-baked, derived cache dropped. */
-export function serializeDatabase(doc: DatabaseDocument): string {
+/** The saved JSON: managed participants re-baked, derived cache dropped, and the records' photos
+ *  (attachment id → AVIF as base64) last. */
+export function serializeDatabase(
+	doc: DatabaseDocument,
+	attachments: Record<string, string>
+): string {
 	const plain = toPlainDocument(doc);
 	rebakeManaged(plain);
-	return JSON.stringify(plain, null, 2);
+	return JSON.stringify({ ...plain, attachments }, null, 2);
 }
 
 /**
@@ -20,9 +24,10 @@ export function serializeDatabase(doc: DatabaseDocument): string {
  */
 export async function saveDatabase(
 	doc: DatabaseDocument,
+	attachments: Record<string, string>,
 	mode: 'save' | 'saveAs'
 ): Promise<boolean> {
-	const text = serializeDatabase(doc);
+	const text = serializeDatabase(doc, attachments);
 	await databaseFile.restore();
 	const current = databaseFile.current;
 	if (mode === 'save' && current) {
@@ -61,5 +66,6 @@ export async function saveCompiledProfile(file: CompiledProfileFile): Promise<bo
 		file.subject.name,
 		`-${file.subject.playerCode}-compiled-profile`
 	);
-	return (await saveArtifact('profile', stem, JSON.stringify(file, null, 2))) !== null;
+	// Unindented: indentation repeats down every nested subject, a fifth of the gzipped file.
+	return (await saveArtifact('profile', stem, JSON.stringify(file))) !== null;
 }

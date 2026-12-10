@@ -24,16 +24,13 @@ once.
 	const playerCount = $derived(resolvePlayerCount(record.playerCount, record.participants.length));
 
 	// Decks keep the order they had when the tab opened, so a deck doesn't jump away while its owner
-	// is being changed; they sort by owner on the next visit. A deck added meanwhile goes last.
+	// is being changed; they sort by owner on the next visit. Decks added meanwhile follow, in the
+	// order they were added.
 	// svelte-ignore state_referenced_locally
 	const openingOrder = new Map(resolved.decks.map((d, i) => [d.id, i]));
-	const decks = $derived(
-		[...resolved.decks].sort(
-			(a, b) =>
-				(openingOrder.get(a.id) ?? Number.MAX_SAFE_INTEGER) -
-				(openingOrder.get(b.id) ?? Number.MAX_SAFE_INTEGER)
-		)
-	);
+	const place = (id: string) =>
+		openingOrder.get(id) ?? openingOrder.size + record.decks.findIndex((d) => d.id === id);
+	const decks = $derived([...resolved.decks].sort((a, b) => place(a.id) - place(b.id)));
 </script>
 
 <div class="mt-4">
