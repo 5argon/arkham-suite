@@ -114,7 +114,8 @@ Render Font Awesome icons using webfont with Tailwind styling support.
 		[FaIconType.Search]: 'fa-magnifying-glass',
 		[FaIconType.Star]: 'fa-star',
 		[FaIconType.Strikethrough]: 'fa-strikethrough',
-		[FaIconType.Check]: 'fa-check'
+		[FaIconType.Check]: 'fa-check',
+		[FaIconType.Photo]: 'fa-image'
 	};
 </script>
 
