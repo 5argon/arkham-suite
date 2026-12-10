@@ -2212,7 +2212,8 @@
           "status": "name_crossed",
           "absent": true
         }
-      }
+      },
+      "acrossPlays": true
     },
     {
       "id": "line_in_the_snow",

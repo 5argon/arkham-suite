@@ -116,7 +116,8 @@
       "items": {
         "daniela": "Daniela Reyes",
         "Miguel": "Miguel de la Cruz"
-      }
+      },
+      "summary": "Complete Children of Blood with Daniela Reyes and with Miguel de la Cruz."
     },
     "waterfront_wet_work": {
       "title": "Waterfront Wet Work",
@@ -126,7 +127,8 @@
         "standard": "Standard",
         "hard": "Hard",
         "expert": "Expert"
-      }
+      },
+      "summary": "Complete Children of Blood campaign on every difficulty."
     }
   },
   "scenarioChoices": {

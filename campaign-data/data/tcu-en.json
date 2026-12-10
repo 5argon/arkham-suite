@@ -299,7 +299,8 @@
         "worn_crucifix": "Worn Crucifix",
         "wisp_of_spectral_mist": "Wisp of Spectral Mist",
         "corn_husk_doll": "Corn Husk Doll"
-      }
+      },
+      "summary": "Discover all 8 Mementos."
     },
     "case_closed": {
       "title": "Case Closed",
@@ -309,7 +310,8 @@
         "gavriella": "Gavriella Mizrah",
         "penny": "Penny White",
         "jerome": "Jerome Davids"
-      }
+      },
+      "summary": "Save Valentino Rivas, Gavriella Mizrah, Penny White and Jerome Davids from a terrible fate."
     },
     "music_of_the_outer_gods": {
       "title": "Music of the Outer Gods",
