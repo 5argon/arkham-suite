@@ -13,17 +13,23 @@ The settings are saved with the database in its `.ahlifedb`. A compiled `.ahlife
 
 ## Profile tab
 
-### What the Profile Shows
+### Main Profile Sections
 
 **Campaigns** and **Player Cards and Investigators** turn whole parts of the profile on or off. Turn off Campaigns for a profile of imported decks only. Turn off Player Cards and Investigators for a profile without decks. Both are on to start.
 
 ![A play group's profile with Campaigns on shows the Player Cards, Investigators, Campaigns and Standalones pages. With Campaigns off it shows only Player Cards and Investigators](./shows.webp)
+
+### Count Inspection
+
+Clicking a count lists what it counts.
 
 **Decks behind a count** lets a count open the decks it counts. Turn it off and counts are plain numbers. It is on to start.
 
 ![A count of 32 decks opened: In the Thick of It lists the decks that ran it](./counted.webp)
 
 **Campaigns behind a count** does the same for the counts on the Campaigns and Standalones pages. A count opens the campaigns and Standalone Archives it counts, and each campaign opens its log sheet. A campaign that Display in Profile keeps off the lists is counted but not named. It is on to start.
+
+![A count of 2 opened on the Day/Night Schedule: Written in Rock on Day 2 lists the two campaigns that played it then](./counted-plays.webp)
 
 ### Log-only Mode
 
@@ -67,8 +73,6 @@ Tick the difficulties you play: Easy, Standard, Hard and Expert. Standard and Ha
 A campaign played on a difficulty you don't track counts toward nothing its campaign log decides, such as clears, endings and achievements. Its decks still count toward the cards and investigators.
 
 ![Campaign Outcomes tracking Standard and Hard, then all four difficulties](./tiers.webp)
-
-**Hide achievements that require a difficulty I don't track** leaves out the achievements only such a difficulty can earn. It is on to start.
 
 ### Player Counts
 
@@ -120,11 +124,13 @@ Which ending of a campaign is a win, a loss or special is our own reading too. *
 
 ### Achievements
 
-**Show achievements** shows the official achievements of each campaign: the Achievements widget on each campaign page, All Achievements, and the achievements listed in the other widgets. Untick it to leave every achievement out of the profile file. **Hide achievements that require a difficulty I don't track** shows only while it is on. It is on to start.
+**Show achievements** shows the official achievements of each campaign: the Achievements widget on each campaign page, All Achievements, and the achievements listed in the other widgets. Untick it to leave every achievement out of the profile file. It is on to start. The three below show only while it is on.
 
-**Track the Line in the Sand achievements** counts the achievements for winning a campaign with at least three Ultimatums active, one in most campaigns (Line in the… Snow in Edge of the Earth). Untick it to leave them all out, as if the campaigns had none: they leave the achievement lists and the counts of earned and total achievements. It shows only while **Show achievements** is on. It is on to start.
+**Hide achievements that require a difficulty I don't track** leaves out the unearned achievements only a difficulty you don't track (Default Tracked Difficulty Tiers) can earn. Children of Blood's Waterfront Wet Work asks for every difficulty, so it hides once any one is untracked. It is on to start.
 
-**Track the Expertise achievements** does the same for the achievements for winning a campaign on Expert (Dunwich Expertise, R'lyeh Expertise and the like), even when you track Expert. Children of Blood's Waterfront Wet Work, which asks for every difficulty, Expert included, stays. It shows only while **Show achievements** is on. It is on to start.
+**Track the Line in the Sand achievements** counts the achievements for winning a campaign with at least three Ultimatums active, one in most campaigns (Line in the… Snow in Edge of the Earth). Untick it to leave them all out, as if the campaigns had none: they leave the achievement lists and the counts of earned and total achievements. It is on to start.
+
+**Track the Expertise achievements** does the same for the achievements for winning a campaign on Expert (Dunwich Expertise, R'lyeh Expertise and the like), even when you track Expert. Children of Blood's Waterfront Wet Work, which asks for every difficulty, Expert included, stays. It is on to start.
 
 ![The Into the Maelstrom widget with its achievements, then without them](./achievements.webp)
 

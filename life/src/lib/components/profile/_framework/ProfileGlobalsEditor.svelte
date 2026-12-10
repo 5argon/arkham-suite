@@ -175,7 +175,8 @@
 	const BOTH = [false, true];
 
 	const SHOWS_SHOTS = BOTH.flatMap((c) => BOTH.map((p) => shot(`shows-c${bit(c)}p${bit(p)}`)));
-	const COUNTED_SHOTS = BOTH.map((on) => shot(`counted-${onOff(on)}`));
+	const COUNTED_SHOTS = BOTH.map((on) => shot(`counted-decks-${onOff(on)}`));
+	const COUNTED_PLAYS_SHOTS = BOTH.map((on) => shot(`counted-plays-${onOff(on)}`));
 	const LOG_ONLY_SHOTS = BOTH.map((on) => shot(`logonly-${onOff(on)}`));
 	const LOG_SHEET_SHOTS = BOTH.map((on) => shot(`log-sheets-${onOff(on)}`));
 	const KILLED_SHOTS = BOTH.map((on) => shot(`killed-insane-${onOff(on)}`));
@@ -337,30 +338,17 @@
 
 <div class="flex flex-col gap-6">
 	{#if tab === 'profile'}
-		<section>
-			<SectionSeparator title={m.settings_shows_title()} />
-			<!-- A player-cards-only build has only player cards to show: turning them off would empty the
-			     profile, so only the decks behind a count are left to choose. -->
-			<p class="text-primary-500 mb-2 text-sm">
-				{playerCardsOnly
-					? m.settings_shows_description_player_cards()
-					: m.settings_shows_description()}
-			</p>
-			<SettingPreviews>
-				{#if !playerCardsOnly}
+		{#if !playerCardsOnly}
+			<section>
+				<SectionSeparator title={m.settings_shows_title()} />
+				<p class="text-primary-500 mb-2 text-sm">{m.settings_shows_description()}</p>
+				<SettingPreviews>
 					<SettingPreview
 						src={shot(`shows-c${bit(showCampaigns)}p${bit(showPlayerCards)}`)}
 						variants={SHOWS_SHOTS}
 					/>
-				{/if}
-				<SettingPreview
-					src={shot(`counted-${onOff(showCountedDecks)}`)}
-					variants={COUNTED_SHOTS}
-					caption={m.settings_shows_counted_decks()}
-				/>
-			</SettingPreviews>
-			<div class="flex flex-col items-start gap-2">
-				{#if !playerCardsOnly}
+				</SettingPreviews>
+				<div class="flex flex-col items-start gap-2">
 					<Checkbox
 						small
 						label={m.settings_shows_campaigns()}
@@ -373,7 +361,33 @@
 						bind:checked={showPlayerCards}
 						onChange={changed}
 					/>
+				</div>
+			</section>
+		{/if}
+
+		<section>
+			<SectionSeparator title={m.settings_counted_title()} />
+			<!-- A player-cards-only build has no campaigns behind its counts. -->
+			<p class="text-primary-500 mb-2 text-sm">
+				{playerCardsOnly
+					? m.settings_counted_description_player_cards()
+					: m.settings_counted_description()}
+			</p>
+			<SettingPreviews>
+				<SettingPreview
+					src={shot(`counted-decks-${onOff(showCountedDecks)}`)}
+					variants={COUNTED_SHOTS}
+					caption={m.settings_shows_counted_decks()}
+				/>
+				{#if !playerCardsOnly}
+					<SettingPreview
+						src={shot(`counted-plays-${onOff(showCountedPlays)}`)}
+						variants={COUNTED_PLAYS_SHOTS}
+						caption={m.settings_shows_counted_plays()}
+					/>
 				{/if}
+			</SettingPreviews>
+			<div class="flex flex-col items-start gap-2">
 				<Checkbox
 					small
 					label={m.settings_shows_counted_decks()}
@@ -537,16 +551,6 @@
 					/>
 				{/each}
 			</div>
-			{#if showAchievements}
-				<div class="mt-3">
-					<Checkbox
-						small
-						label={m.settings_hide_untracked_difficulty()}
-						bind:checked={hideExpert}
-						onChange={changed}
-					/>
-				</div>
-			{/if}
 		</section>
 
 		<section>
@@ -721,6 +725,12 @@
 			/>
 			{#if showAchievements}
 				<div class="mt-3 flex flex-col gap-2">
+					<Checkbox
+						small
+						label={m.settings_hide_untracked_difficulty()}
+						bind:checked={hideExpert}
+						onChange={changed}
+					/>
 					<Checkbox
 						small
 						label={m.settings_line_in_the_sand_toggle()}

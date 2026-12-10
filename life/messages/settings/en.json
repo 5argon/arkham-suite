@@ -56,9 +56,8 @@
 	"settings_log_only_title": "Log-only Mode",
 	"settings_log_only_description": "For pen-and-paper players who skip the Extra tab: hide what only the Extra tab can fill, so the campaign pages show what the campaign log holds. Decks still show, in a campaign or detached.",
 	"settings_log_only_toggle": "Hide widgets and sections that need the Extra tab",
-	"settings_shows_title": "What the Profile Shows",
-	"settings_shows_description": "Turn off Campaigns for a profile of imported decks only. Turn off Player Cards and Investigators for a profile without decks. Turn off the decks or the campaigns behind a count so clicking a count no longer lists them.",
-	"settings_shows_description_player_cards": "Turn off the decks behind a count so clicking a count no longer lists them.",
+	"settings_shows_title": "Main Profile Sections",
+	"settings_shows_description": "Turn off Campaigns for a profile of imported decks only. Turn off Player Cards and Investigators for a profile without decks.",
 	"settings_shows_campaigns": "Campaigns",
 	"settings_shows_player_cards": "Player Cards and Investigators",
 	"settings_shows_counted_decks": "Decks behind a count",
@@ -102,5 +101,8 @@
 	"settings_expertise_toggle": "Track the Expertise achievements",
 	"settings_player_counts_title": "Player Counts",
 	"settings_player_counts_description": "The player counts you play. A scenario whose cards change with the number of investigators is split by player count, and shows only these.",
-	"settings_player_count": "{count}P"
+	"settings_player_count": "{count}P",
+	"settings_counted_title": "Count Inspection",
+	"settings_counted_description": "Clicking a count lists the decks or the campaigns behind it. Turn either off so its counts no longer list them.",
+	"settings_counted_description_player_cards": "Clicking a count lists the decks behind it. Turn it off so counts no longer list them."
 }
