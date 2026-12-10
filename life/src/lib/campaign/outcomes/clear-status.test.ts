@@ -5,7 +5,8 @@ import {
 	buildEndings,
 	buildWinLossRecord,
 	DWL_WIN_LOST_FOREVER_KEY,
-	playClearState
+	playClearState,
+	playScenarioVerdict
 } from './clear-status';
 import type { CampaignRecord } from '../records/campaign-record';
 
@@ -213,5 +214,36 @@ describe('each play counts once, at its strongest ending', () => {
 		expect(count('riches_of_the_deep_are_lost_forever')).toBe(1);
 		expect(count('plot_of_the_deep_ones_was_thwarted')).toBe(1);
 		expect(e.endings.some((x) => x.key === 'campaign_notes.escaped_yhanthlei')).toBe(false);
+	});
+});
+
+describe('playScenarioVerdict', () => {
+	const verdicts = { no_resolution: 'loss', R1: 'win' };
+	const act4 = (campaignCode: string, notes: string[] = []) => ({
+		campaignCode,
+		recorded: { recordedLogs: new Set(notes) },
+		scenarioChoices: {
+			[`${campaignCode === 'rtdwl' ? 'return_to_' : ''}lost_in_time_and_space.final_act`]: 'act_4'
+		}
+	});
+
+	it("reads Lost in Time and Space's no resolution at Act 4 with no finale note as a win", () => {
+		expect(
+			playScenarioVerdict(act4('dwl'), 'lost_in_time_and_space', 'no_resolution', verdicts)
+		).toBe('win');
+		expect(
+			playScenarioVerdict(act4('rtdwl'), 'lost_in_time_and_space', 'no_resolution', verdicts)
+		).toBe('win');
+	});
+
+	it('keeps the loss when the loss note was recorded, and every other resolution as it is', () => {
+		const lost = act4('dwl', ['campaign_notes.yog_sothoth_became_one_with_reality']);
+		expect(playScenarioVerdict(lost, 'lost_in_time_and_space', 'no_resolution', verdicts)).toBe(
+			'loss'
+		);
+		expect(playScenarioVerdict(act4('dwl'), 'lost_in_time_and_space', 'R1', verdicts)).toBe('win');
+		expect(playScenarioVerdict(act4('dwl'), 'where_doom_awaits', 'no_resolution', verdicts)).toBe(
+			'loss'
+		);
 	});
 });

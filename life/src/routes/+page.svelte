@@ -81,5 +81,11 @@
 				title={m.guides_title()}
 			/>
 		</div>
+		<ThumbnailCardButton
+			description={m.front_starter_description()}
+			imageUrl="/image/thumbnail/home-arkham-starter.webp"
+			onClick="https://arkham-starter.com"
+			title={m.front_starter_title()}
+		/>
 	{/snippet}
 </DatabaseGate>

@@ -425,8 +425,8 @@ export interface CampaignPtc extends CampaignBlobBase {
 		slayedMonsters: Tally;
 		/** Extra: guests slain at the party, keyed by guest card. */
 		slainVips: Record<string, Tally>;
-		/** The most guests slain in one play; ties go to the latest play. */
-		mostSlainInRun: { count: number; vips: string[] };
+		/** The 3 plays per difficulty that slew the most guests; the cards are the guests. */
+		mostSlain: RankedPlays;
 	};
 	echoes: {
 		tookOnyx: Tally;
@@ -491,8 +491,6 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays, log) =
 	const vipsInterviewed: Record<string, Tally> = {};
 	const vipsSlain: Record<string, Tally> = {};
 	const slainVips: Record<string, Tally> = {};
-	let mostSlainInRun = { count: 0, vips: [] as string[] };
-	let mostSlainDate = -Infinity;
 	for (const p of plays) {
 		for (const code of p.items('vips_interviewed'))
 			bumpTally(ensureTally(vipsInterviewed, code), p);
@@ -500,14 +498,6 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays, log) =
 			bumpTally(ensureTally(vipsSlain, vipByEnemy.get(code) ?? code), p);
 		const slain = pickedCards(p, 'the_last_king', 'slain_vips');
 		for (const code of slain) bumpTally(ensureTally(slainVips, code), p);
-		const when = p.rec.finishDate ?? -Infinity;
-		if (
-			slain.length > mostSlainInRun.count ||
-			(slain.length && slain.length === mostSlainInRun.count && when >= mostSlainDate)
-		) {
-			mostSlainInRun = { count: slain.length, vips: slain };
-			mostSlainDate = when;
-		}
 	}
 
 	const act2b = (id: string) => tallyPlays(plays, (p) => p.choice('curtain_call', 'act_2b') === id);
@@ -570,7 +560,11 @@ export const buildPtc = defineCampaignBuilder<CampaignPtc>('ptc', (plays, log) =
 				slayedMonsters: 'slayed_the_monsters'
 			}),
 			slainVips,
-			mostSlainInRun
+			mostSlain: rankPlays(
+				plays,
+				(p) => pickedCards(p, 'the_last_king', 'slain_vips').length || null,
+				{ order: 'most', cards: (p) => pickedCards(p, 'the_last_king', 'slain_vips') }
+			)
 		},
 		echoes: tallyNotes(plays, {
 			tookOnyx: 'took_onyx_clasp',

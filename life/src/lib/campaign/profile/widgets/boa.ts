@@ -19,6 +19,7 @@ export default campaignWidgets(
 		split('scenarioXp', 'resolutionCoverage'),
 		full('boaSpreadingFlames'),
 		full('boaSmokeAndMirrors'),
-		full('boaQueenOfAsh')
+		full('boaQueenOfAsh'),
+		full('campaignReward')
 	]
 );

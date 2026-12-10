@@ -5,9 +5,11 @@
 import type { CampaignLog } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
 import { narrowedVerdict } from '../records/log-resolutions';
+import { playScenarioVerdict } from '../outcomes/clear-status';
 import { familyScenarioMeta } from '../records/campaign-family';
 import { difficultyOf, readPlay } from '../records/play';
 import { highscoreTieOrder } from '../utils/difficulty';
+import { ALL_DIFFICULTIES } from '../profile/profile-settings';
 import type { CampaignScenarios } from './scenario-stats';
 import { scenarioMetaOf, scenarioVerdicts, type ResolutionVerdict } from '../utils/scenario-meta';
 import { bumpTally, emptyTally, ensureTally, type Tally } from '../utils/tally';
@@ -147,6 +149,30 @@ function tskAxis(scenarioId: string, kind: 'version' | 'tier'): VersionAxis {
 	};
 }
 
+/** Children of Blood's player-count rows, each with the counts it holds: 3 or 4 investigators bring
+ *  more encounter sets (and the afflicted choice), 1 or 2 none. */
+export const COB_PLAYER_GROUPS: { id: string; counts: number[] }[] = [
+	{ id: 'p1-2', counts: [1, 2] },
+	{ id: 'p3-4', counts: [3, 4] }
+];
+
+/** Rows by the play's difficulty, every difficulty in order. */
+const COB_DIFFICULTY_AXIS: VersionAxis = {
+	order: [...ALL_DIFFICULTIES],
+	classify: (rec) => difficultyOf(rec),
+	versionFromLog: true
+};
+
+/** Rows by how many investigators played, 1–2 or 3–4: the play's decks, else its player count. */
+const COB_PLAYERS_AXIS: VersionAxis = {
+	order: COB_PLAYER_GROUPS.map((g) => g.id),
+	classify: (rec) => {
+		const n = rec.investigators?.length || rec.playerCount || 0;
+		return COB_PLAYER_GROUPS.find((g) => g.counts.includes(n))?.id ?? null;
+	},
+	versionFromLog: true
+};
+
 /** Whether every version axis of a scenario can be read from the campaign log alone. */
 export function versionFromLog(scenarioId: string): boolean {
 	const axis = VERSION_AXES[scenarioId];
@@ -217,6 +243,11 @@ export const VERSION_AXES: Record<string, VersionAxis | VersionAxis[]> = {
 		classify: (rec) => openerPositionFromRecord(rec, 'the_house_always_wins'),
 		versionFromLog: true
 	},
+	// CoB: Easy, Standard and Hard bring different cards and 3 or 4 investigators bring more
+	// encounter sets, so each scenario is split by both; New Horizons also by its day or night search.
+	river_of_blood: [COB_DIFFICULTY_AXIS, COB_PLAYERS_AXIS],
+	new_horizons: [choiceAxis('new_horizons', 'choose_setup'), COB_DIFFICULTY_AXIS, COB_PLAYERS_AXIS],
+	blood_money: [COB_DIFFICULTY_AXIS, COB_PLAYERS_AXIS],
 	// TDC: each dive site split by the way the expedition headed.
 	...Object.fromEntries(
 		TDC_DIVE_SITES.map((s) => [
@@ -276,7 +307,9 @@ export function buildVersionStats(
 		bumpTally(s.plays, who);
 		const resolution = play.resolution(scenarioId);
 		if (resolution) bumpTally(ensureTally(s.tallies, resolution), who);
-		const verdict = resolution ? outcomes[resolution] : narrowedVerdict(rec, scenarioId, outcomes);
+		const verdict = resolution
+			? playScenarioVerdict(rec, scenarioId, resolution, outcomes)
+			: narrowedVerdict(rec, scenarioId, outcomes);
 		if (verdict === 'win') bumpTally((s.succeed ??= emptyTally()), who);
 		else if (verdict === 'loss') bumpTally((s.failed ??= emptyTally()), who);
 		const xp = play.xp(scenarioId);

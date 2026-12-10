@@ -1,14 +1,14 @@
-<!-- @component Blood Money: Priscilla Thomas walking away from the deal, how the campaign ended with the achievements for finishing it, the epilogue read after it, and the Chosen of Zburamoarte reward card. -->
+<!-- @component Blood Money: Priscilla Thomas walking away from the deal, how the campaign ended with the achievements for finishing it, the epilogue read after it, and its plays split by difficulty and player count. -->
 <script lang="ts">
 	import { COB_PRISCILLA_CODE, type CampaignCob } from '$lib/campaign/campaigns/cob';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { endingLabel } from '$lib/campaign/records/campaign-log-source';
-	import { CHOSEN_OF_ZBURAMOARTE_CODE } from '$lib/campaign/rewards/reward-defs';
-	import { RewardLine, StatNumbers } from '$lib/components/profile/_primitives';
+	import { StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import EndingsGrid from '../EndingsGrid.svelte';
 	import { labelledEndings } from '../endings';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
+	import CobVersionTables from './CobVersionTables.svelte';
 
 	let { blob: cob, ctx }: CampaignWidgetProps<CampaignCob> = $props();
 
@@ -57,8 +57,6 @@
 				}
 			]}
 		/>
-		{#if !ctx.logOnly}
-			<RewardLine code={CHOSEN_OF_ZBURAMOARTE_CODE} tally={b?.chosenOfZburamoarte} />
-		{/if}
 	{/if}
+	<CobVersionTables {ctx} />
 </ScenarioInfo>

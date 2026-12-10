@@ -711,6 +711,10 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		trackedDifficulties: c.payload.settings.trackedDifficulties
 	})),
 	standaloneReward: widget(StandaloneReward, (c) => ({ reward: pageReward(c) })),
+	campaignReward: {
+		...widget(RewardCards, (c) => ({ rewards: campaignRewards(c) })),
+		skip: (c) => !campaignRewards(c).length
+	},
 	standalonePlays: widget(StandalonePlays, (c) => ({ stat: c.ctx.standalone })),
 	standaloneDeckXp: widget(StandaloneDeckXp, (c) => ({
 		stat: c.ctx.standalone,
@@ -1171,6 +1175,11 @@ function pageChallenge(c: RenderContext): Challenge | null {
 }
 
 /** The reward card a standalone page's scenario grants, with the subject's unlocks of it. */
+/** The reward cards the page's campaign grants. */
+function campaignRewards(c: RenderContext): RewardUnlock[] {
+	return c.family ? c.payload.rewards.filter((r) => r.catalogue === c.family) : [];
+}
+
 function pageReward(c: RenderContext): RewardUnlock | null {
 	const stat = c.ctx.standalone;
 	const catalogue = stat && getCampaignLog(stat.catalogueCode)?.db.code;

@@ -1,4 +1,4 @@
-<!-- @component The five dinner-party guests: a row lit by interviews, a row lit by slayings, and optionally the guests of the bloodiest single play. -->
+<!-- @component The five dinner-party guests: a row lit by interviews, and a row lit by slayings. -->
 <script lang="ts">
 	import { VIP_ROSTER } from '$lib/campaign/campaigns/ptc';
 	import { tallyDetail } from '$lib/campaign/utils/difficulty';
@@ -10,15 +10,13 @@
 	let {
 		interviewed,
 		slain,
-		slainLabel,
-		mostSlain = null
+		slainLabel
 	}: {
 		/** Keyed by guest card, like `slain`. */
 		interviewed: Record<string, Tally>;
 		/** Hidden when null. */
 		slain: Record<string, Tally> | null;
 		slainLabel: string;
-		mostSlain?: { count: number; vips: string[] } | null;
 	} = $props();
 
 	const name = (code: string) => cardByCode(code)?.name ?? code;
@@ -44,15 +42,6 @@
 			)
 		}))
 	);
-	const mostSlainTiles = $derived<LitTile[]>(
-		VIP_ROSTER.map((v) => ({
-			id: `most-${v.enemy}`,
-			code: v.enemy,
-			label: name(v.asset),
-			count: mostSlain?.vips.includes(v.asset) ? 1 : 0,
-			detail: ''
-		}))
-	);
 </script>
 
 <div class="space-y-4">
@@ -67,13 +56,5 @@
 			<SectionLabel variant="heading" align="center">{slainLabel}</SectionLabel>
 			<LitTileGrid rows={[slainTiles]} />
 		</div>
-		{#if mostSlain?.count}
-			<div>
-				<SectionLabel variant="heading" align="center"
-					>{m.campaign_ptc_lastking_most_slain_run({ count: mostSlain.count })}</SectionLabel
-				>
-				<LitTileGrid rows={[mostSlainTiles]} showCount={false} />
-			</div>
-		{/if}
 	{/if}
 </div>

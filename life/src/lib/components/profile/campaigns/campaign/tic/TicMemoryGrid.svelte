@@ -1,4 +1,4 @@
-<!-- @component The 15 memories as a tiny 5 × 3 grid in flashback order, each square lit when recovered; hovering lists them. -->
+<!-- @component The 15 memories as a tiny 5 × 3 grid in flashback order, each square lit when recovered and hovering to its flashback and whether it was recovered. -->
 <script lang="ts">
 	import { TIC_MEMORIES } from '$lib/campaign/campaigns/tic';
 	import { logText } from '$lib/campaign/records/campaign-log-source';
@@ -17,28 +17,31 @@
 	} = $props();
 
 	const lit = $derived(new Set(recovered));
-	const lines = $derived(
-		TIC_MEMORIES.map(
-			(mem, i) =>
-				`${lit.has(mem.id) ? '●' : '○'} ${ticFlashback(i)}. ${logText('tic', `memories_recovered.${mem.id}`)}`
-		)
-	);
+	const cells = TIC_MEMORIES.map((mem, i) => ({
+		id: mem.id,
+		label: `${ticFlashback(i)}. ${logText('tic', `memories_recovered.${mem.id}`)}`
+	}));
 	const title = $derived(m.campaign_tic_mem_grid({ n: lit.size, of: TIC_MEMORIES.length }));
 	const tip = new HoverTipState();
 </script>
 
-<div
-	role="img"
-	aria-label={title}
-	class="grid w-fit cursor-default grid-cols-5 gap-0.5"
-	onmouseenter={(e) => tip.show(title, lines, e)}
-	onmouseleave={tip.hide}
->
-	{#each TIC_MEMORIES as mem (mem.id)}
+<div role="group" aria-label={title} class="grid w-fit cursor-default grid-cols-5 gap-0.5">
+	{#each cells as c (c.id)}
 		<span
-			class="{size} rounded-[2px] {lit.has(mem.id)
+			role="img"
+			aria-label="{c.label}: {lit.has(c.id)
+				? m.campaign_tic_mem_cell_recovered()
+				: m.campaign_tic_mem_cell_missing()}"
+			class="{size} rounded-[2px] {lit.has(c.id)
 				? 'bg-secondary-500 dark:bg-secondary-400'
 				: 'bg-primary-200 dark:bg-primary-700'}"
+			onmouseenter={(e) =>
+				tip.show(
+					c.label,
+					lit.has(c.id) ? m.campaign_tic_mem_cell_recovered() : m.campaign_tic_mem_cell_missing(),
+					e
+				)}
+			onmouseleave={tip.hide}
 		></span>
 	{/each}
 </div>

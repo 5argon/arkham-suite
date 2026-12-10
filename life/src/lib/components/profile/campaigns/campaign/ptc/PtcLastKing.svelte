@@ -1,9 +1,10 @@
-<!-- @component The Last King: the Reality's Shadow fork, and the guests interviewed and slain there. -->
+<!-- @component The Last King: the Reality's Shadow fork, the guests interviewed and slain there, and the plays that slew the most guests per difficulty. -->
 <script lang="ts">
 	import type { CampaignPtc } from '$lib/campaign/campaigns/ptc';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import RankedPlaysTable from '../RankedPlaysTable.svelte';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
 	import PtcVipGrid from './PtcVipGrid.svelte';
 
@@ -34,7 +35,15 @@
 				interviewed={ptc.vipsInterviewed}
 				{slain}
 				slainLabel={m.campaign_ptc_lastking_slain_heading()}
-				mostSlain={lk?.mostSlainInRun}
+			/>
+		{/if}
+		{#if !ctx.logOnly && slain && Object.keys(slain).length}
+			<!-- Every tracked difficulty's 3 ranks, empty ones included. -->
+			<RankedPlaysTable
+				top={lk?.mostSlain ?? []}
+				heading={m.campaign_ptc_lastking_most_slain()}
+				scoreLabel={m.campaign_ptc_lastking_most_slain_col()}
+				cardsLabel={m.campaign_ptc_lastking_most_slain_who()}
 			/>
 		{/if}
 	{/snippet}

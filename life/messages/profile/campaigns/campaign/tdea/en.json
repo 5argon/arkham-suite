@@ -15,5 +15,22 @@
 	"campaign_tdea_evidence_col": "Evidence of Kadath",
 	"campaign_tdea_search_col_route": "Route",
 	"campaign_tdea_search_col_plays": "Plays",
-	"campaign_tdea_gods_truth_and_key": "Arrived knowing the truth, with the Silver Key"
+	"campaign_tdea_gods_truth_and_key": "Arrived knowing the truth, with the Silver Key",
+	"campaign_tdea_gates_path_heading": "The path",
+	"campaign_tdea_gates_kept": "Kept to the path",
+	"campaign_tdea_gates_zoogs_heading": "The Zoogs",
+	"campaign_tdea_gates_parleyed": "Parleyed with the Zoogs",
+	"campaign_tdea_gates_tribute": "The cats collected their tribute",
+	"campaign_tdea_gates_saved": "Saved by Randolph Carter",
+	"campaign_tdea_interlude_news": "Tell your companions of your quest, your plight, and your peril.",
+	"campaign_tdea_interlude_dreamlands": "Tell your companions about your new friends and about the Dreamlands.",
+	"campaign_tdea_interlude_warned": "Tell your companions that they are in danger, and that you are safe.",
+	"campaign_tdea_interlude_threaten": "You don’t trust this creature one bit.",
+	"campaign_tdea_interlude_col_message": "Message",
+	"campaign_tdea_interlude_col_cat": "The black cat",
+	"campaign_tdea_interlude_col_token": "Token",
+	"campaign_tdea_interlude_weaker": "The dreamers grow weaker",
+	"campaign_tdea_interlude_strong": "The dreamers are strong",
+	"campaign_tdea_interlude_message_heading": "What shall I tell your friends in the waking world?",
+	"campaign_tdea_interlude_empty": "The Black Cat interlude not played yet."
 }

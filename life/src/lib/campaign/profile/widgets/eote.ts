@@ -78,7 +78,9 @@ export default campaignWidgets(
 			id: 'eoeHeartOfMadness',
 			slug: 'the-heart-of-madness-part-1',
 			scenario: 'the_heart_of_madness_part_1',
-			nonLog: 'partial'
+			label: m.widget_eoe_heart_of_madness,
+			nonLog: 'partial',
+			image: '/image/widget/campaign/eote/the-heart-of-madness.webp'
 		},
 		{
 			id: 'eoeIceDeath',

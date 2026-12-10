@@ -54,6 +54,12 @@ export function scenarioName(campaignCode: string, scenarioId: string): string {
 export function endingLabel(campaignCode: string, key: string): string | null {
 	const raw = getCampaignLog(campaignCode)?.en.entries?.[noteKey(key)]?.text;
 	if (!raw || raw.includes('#')) return null;
+	return tidyEndingText(raw);
+}
+
+/** An ending's text as a label: markup gone, capitalised, without a leading "the investigators" or
+ *  the closing full stop. */
+export function tidyEndingText(raw: string): string {
 	return capitalizeFirst(
 		raw
 			.replace(/<\/?[a-z]+>/g, '')

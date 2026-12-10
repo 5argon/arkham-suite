@@ -409,5 +409,7 @@
 	"widget_standalone_calendar": "Calendar",
 	"widget_standalone_mode_investigator_usage": "Investigator Usage in Standalone Mode",
 	"widget_standalone_mode_player_card_usage": "Player Card Usage in Standalone Mode",
-	"widget_fhv_routing": "Routes"
+	"widget_fhv_routing": "Routes",
+	"widget_eoe_heart_of_madness": "The Heart of Madness",
+	"widget_tdea_black_cat_interlude": "The Black Cat Interlude"
 }

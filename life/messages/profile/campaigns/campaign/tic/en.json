@@ -50,5 +50,7 @@
 	"campaign_tic_itm_empty": "Into the Maelstrom not reached yet.",
 	"campaign_tic_mem_col_flashback": "Flashback",
 	"campaign_tic_mem_grid": "{n} of {of} memories recovered",
+	"campaign_tic_mem_cell_recovered": "Recovered",
+	"campaign_tic_mem_cell_missing": "Not recovered",
 	"campaign_tic_mem_col_grid": "Memories"
 }

@@ -52,6 +52,30 @@ export function dwlWonLostForever(
 	);
 }
 
+/** Whether a play's resolution of a scenario (by its original id) wins or loses, once the endings
+ *  that hang on an Extra answer are read: Dunwich's Lost in Time and Space with no resolution is a
+ *  win when it was the Act 4 win that writes no note. */
+export function playScenarioVerdict(
+	rec: Pick<CampaignRecord, 'campaignCode' | 'recorded' | 'scenarioChoices'>,
+	scenario: string,
+	resolution: string,
+	verdicts: Readonly<Record<string, string>>
+): string | undefined {
+	if (scenario === 'lost_in_time_and_space' && resolution === 'no_resolution') {
+		const log = getCampaignLog(rec.campaignCode);
+		if (
+			log &&
+			dwlWonLostForever(
+				log,
+				rec.recorded,
+				byOriginalScenario(log.db.code, rec.scenarioChoices, true)
+			)
+		)
+			return 'win';
+	}
+	return verdicts[resolution];
+}
+
 export const COB_FAILED_TO_STOP = noteKey('failed_to_stop_the_children_of_blood');
 
 /** Children of Blood's Blood Money R2 records "failed to stop the children of blood" and still wins

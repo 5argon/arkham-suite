@@ -8,7 +8,8 @@ import { narrowedVerdict } from '../records/log-resolutions';
 import { familyScenarioMeta, recordsByFamily } from '../records/campaign-family';
 import { difficultyOf } from '../records/play';
 import { scenarioVerdicts } from '../utils/scenario-meta';
-import { bumpTally, emptyTally, ensureTally, mergeTally, type Tally } from '../utils/tally';
+import { playScenarioVerdict } from './clear-status';
+import { bumpTally, emptyTally, ensureTally, type Tally } from '../utils/tally';
 
 export interface ScenarioResolutionCoverage {
 	scenario: string;
@@ -58,14 +59,15 @@ export function buildResolutionCoverage(
 			const visited = all.filter((r) => reached[r]);
 			let succeed: Tally | null = null;
 			let failed: Tally | null = null;
-			for (const r of visited) {
-				if (verdicts[r] === 'win') succeed = mergeTally(succeed ?? emptyTally(), reached[r]);
-				else if (verdicts[r] === 'loss') failed = mergeTally(failed ?? emptyTally(), reached[r]);
-			}
 			for (const rec of recs) {
-				const verdict = narrowedVerdict(rec, sm.id, verdicts);
-				if (verdict === 'win') bumpTally((succeed ??= emptyTally()), { difficulty: difficultyOf(rec), rec });
-				else if (verdict === 'loss') bumpTally((failed ??= emptyTally()), { difficulty: difficultyOf(rec), rec });
+				const resolution = rec.scenarioResolutions?.[sm.id];
+				const verdict = resolution
+					? playScenarioVerdict(rec, sm.id, resolution, verdicts)
+					: narrowedVerdict(rec, sm.id, verdicts);
+				if (verdict === 'win')
+					bumpTally((succeed ??= emptyTally()), { difficulty: difficultyOf(rec), rec });
+				else if (verdict === 'loss')
+					bumpTally((failed ??= emptyTally()), { difficulty: difficultyOf(rec), rec });
 			}
 			scenarios.push({
 				scenario: sm.id,

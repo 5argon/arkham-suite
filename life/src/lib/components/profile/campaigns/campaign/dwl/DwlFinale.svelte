@@ -24,10 +24,6 @@
 			logOnly={ctx.logOnly}
 			rows={[
 				{
-					nonLog: true,
-					stats: [{ tally: dwl?.wonLostForever, label: m.campaign_dwl_finale_lost_forever() }]
-				},
-				{
 					heading: m.campaign_dwl_epilogue_heading(),
 					stats: [
 						{ tally: e?.peaceful, label: m.campaign_dwl_epilogue_peaceful() },

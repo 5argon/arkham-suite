@@ -1,4 +1,4 @@
-<!-- @component The supplies by cost, cheapest first, each with how many the subject's investigators bought at the start of the campaign and at Threads of Fate (Extra) and how many times they still had it listed when the campaign ended (the log crosses off what was used); the supply points spent, the campaigns that bought nothing, and the achievement for that. -->
+<!-- @component The supplies by cost, cheapest first, each with how many the subject's investigators bought at the start of the campaign and at Threads of Fate (Extra) and how many times they still had it listed when the campaign ended (the log crosses off what was used); the supply points spent and left unspent, the campaigns that bought nothing, the plays where one investigator left the most points unspent, and the achievement for that. -->
 <script lang="ts">
 	import type { CampaignTfa } from '$lib/campaign/campaigns/tfa';
 	import { itemLabel, loadCampaignLog } from '$lib/campaign/records/campaign-log-source';
@@ -17,6 +17,7 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import { playCountedDecks } from '../play-decks';
+	import RankedPlaysTable from '../RankedPlaysTable.svelte';
 	import WidgetAchievements, { achievementsOf } from '../WidgetAchievements.svelte';
 
 	let { blob: tfa, ctx }: CampaignWidgetProps<CampaignTfa> = $props();
@@ -66,6 +67,7 @@
 			rows={[
 				[
 					{ value: bought?.pointsSpent, label: m.campaign_tfa_supplies_points() },
+					{ value: bought?.pointsWasted, label: m.campaign_tfa_supplies_wasted() },
 					{ tally: bought?.boughtNothing, label: m.campaign_tfa_supplies_nothing() }
 				]
 			]}
@@ -112,6 +114,15 @@
 		</WidgetTable>
 	{:else}
 		<WidgetEmpty>{m.campaign_tfa_supplies_empty()}</WidgetEmpty>
+	{/if}
+	{#if purchases}
+		<!-- Every tracked difficulty's 3 ranks, empty ones included. -->
+		<RankedPlaysTable
+			top={bought?.mostWasted ?? []}
+			heading={m.campaign_tfa_supplies_wasted_most()}
+			scoreLabel={m.campaign_tfa_supplies_wasted_col()}
+			cardsLabel={m.campaign_tfa_supplies_wasted_who()}
+		/>
 	{/if}
 	<WidgetAchievements achievements={achievementsOf(ctx, ['who_needs_any_of_this_junk'])} />
 </div>

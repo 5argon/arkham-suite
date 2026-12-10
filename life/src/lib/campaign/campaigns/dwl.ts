@@ -1,6 +1,6 @@
 /** The Dunwich Legacy per-scenario tallies. */
 import type { CampaignRecord } from '../records/campaign-record';
-import { dwlWonLostForever } from '../outcomes/clear-status';
+import { DWL_WIN_LOST_FOREVER_KEY, dwlWonLostForever } from '../outcomes/clear-status';
 import { readPlay, tallyNotes, tallyPlays, type Play } from '../records/play';
 import type { Tally } from '../utils/tally';
 import { bumpTally, emptyTally } from '../utils/tally';
@@ -83,9 +83,6 @@ export interface CampaignDwl extends CampaignBlobBase {
 	wda: { enteredGate: Tally; yogEscaped: Tally };
 	/** Lost in Time and Space's endings by the note each records, best first. */
 	finaleEndings: FinaleEnding[];
-	/** Plays that finished Act 4 with nobody left to resolve it: a win that writes the same note as
-	 *  the loss, known only from the Extra `final_act` choice. */
-	wonLostForever: Tally;
 	/** The epilogue read after a win: peaceful when the townsfolk were calmed. */
 	epilogue: { peaceful: Tally; ominous: Tally };
 }
@@ -169,12 +166,17 @@ export const buildDwl = defineCampaignBuilder<CampaignDwl>('dwl', (plays, log) =
 			{ id: 'fled', resolutions: ['R3'], ending: NOTE.yogFled },
 			{ id: 'closed', resolutions: ['R1'], ending: NOTE.closedTear },
 			{
+				id: 'lost_forever',
+				resolutions: ['no_resolution'],
+				ending: DWL_WIN_LOST_FOREVER_KEY,
+				nonLog: true
+			},
+			{
 				id: 'became_one',
 				resolutions: ['no_resolution'],
 				ending: NOTE.yogBecameOne
 			}
 		]),
-		wonLostForever: tallyPlays(plays, wonLostForever),
 		epilogue: {
 			peaceful: tallyPlays(plays, (p) => won(p) && p.has(NOTE.calmed)),
 			ominous: tallyPlays(plays, (p) => won(p) && !p.has(NOTE.calmed))

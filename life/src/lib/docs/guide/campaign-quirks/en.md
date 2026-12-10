@@ -75,6 +75,12 @@ Many widgets here rebuild a play from pieces. The more you answer, the fewer gap
 - Poisoned investigators, Eztli replays, damage on the Harbinger of Valusia, whom you consulted,
   when Ichtaca confronted you, the Yithian aftermath and the final depth at The Depths of Yoth are
   Extra answers. Each feeds its scenario's widget.
+- **Where a deck was poisoned** is read from its versions: the first version holding Poisoned is
+  the upgrade after the scenario that poisoned it. It is read only when the deck was upgraded once
+  after each story scenario; otherwise the poisoning has no scenario.
+- **Supply points left unspent** count each investigator's points (10, 7, 5 or 4 at the start and 8,
+  5, 4 or 3 at Threads of Fate, by the number of investigators) less what the Extra answer says they
+  bought. Only the purchases with an answer count.
 
 ## The Circle Undone
 
@@ -183,6 +189,10 @@ expect gaps without Extra answers.
   From the log alone it counts as a loss. Enter Blood Money's resolution as R2 to count it as the
   win. The two show as separate endings with the same text.
 - Whether an investigator had The Blood Blight is an Extra answer.
+- **New Horizons** asks whether the investigators searched during the day or after dark, the choice
+  its setup makes. An ArkhamCards import fills it in. River of Blood, New Horizons and Blood Money
+  are each split by difficulty, since each difficulty has its own cards, and by the number of
+  investigators, since 3 or 4 bring more encounter sets.
 - **Waterfront Wet Work** ticks each difficulty a play completed the campaign on. It is earned once
   every difficulty is ticked, over as many plays as it takes.
 - **It's Part of My Backstory** is ticked by hand for each investigator. It is earned once both are

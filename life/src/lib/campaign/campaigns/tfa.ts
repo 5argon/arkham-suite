@@ -2,6 +2,7 @@
 import { choiceNumber, pickedCards, tallyNotes, tallyPlays, type Play } from '../records/play';
 import { canonInvestigator } from '../decks/card-identity';
 import { subjectSet } from '../records/subject';
+import { originalScenarioOf } from '../records/campaign-family';
 import type { DatedCard, Extent, Tally } from '../utils/tally';
 import { bumpCount, bumpTally, ensureTally, extentOf, recentFirst } from '../utils/tally';
 import {
@@ -49,12 +50,26 @@ function poisonTrail(counts: readonly number[]): {
 	return { gained, longest, last: (counts.at(-1) ?? 0) > 0 };
 }
 
+/** The scenario each poisoning in a trail struck, by the deck version it first shows in: version `i`
+ *  is the upgrade after the play's `i`-th story scenario. Read only when the deck was upgraded once
+ *  per story scenario (the last may have none after it); null for each poisoning otherwise. */
+function poisonedIn(counts: readonly number[], story: readonly string[]): (string | null)[] {
+	const upgrades = counts.length - 1;
+	const aligned = upgrades === story.length || upgrades === story.length - 1;
+	const out: (string | null)[] = [];
+	counts.forEach((n, i) => {
+		if (i > 0 && n > 0 && counts[i - 1] === 0) out.push(aligned ? story[i - 1] : null);
+	});
+	return out;
+}
+
 /** The subject's decks' Poisoned trails in a play, by investigator; null without recorded decks. */
 function poisonTrails(p: Play) {
 	const trails = (p.rec.cardTrails ?? []).filter((t) => t.code === POISONED);
 	return trails.length
 		? trails.map((t) => ({
 				investigator: canonInvestigator(t.investigator),
+				counts: t.counts,
 				...poisonTrail(t.counts)
 			}))
 		: null;
@@ -178,6 +193,11 @@ export interface CampaignTfa extends CampaignBlobBase {
 		threads: Record<string, number>;
 		/** Supply points spent over both, every play. */
 		pointsSpent: number;
+		/** Supply points left unspent over both, every play with the purchase recorded. */
+		pointsWasted: number;
+		/** The 3 plays per difficulty where one investigator left the most points unspent over both
+		 *  purchases; the cards are who. */
+		mostWasted: RankedPlays;
 		/** Who bought each supply, at the start and at Threads of Fate. */
 		buyers: Record<string, { start: PlayDeckRef[]; threads: PlayDeckRef[] }>;
 		/** Plays with either purchase recorded, and those where nothing was bought. */
@@ -219,6 +239,10 @@ export interface CampaignTfa extends CampaignBlobBase {
 		finishedPoisoned: Tally;
 		/** Extra: scenario id → the subject's poisonings there. */
 		byScenario: Record<string, number>;
+		/** Scenario id → the decks' poisonings there, read from the version each first shows in. */
+		poisonedIn: Record<string, Tally>;
+		/** Poisonings whose scenario the deck versions can't tell. */
+		poisonedInUnknown: number;
 		/** Both parts of Heart of the Elders together. */
 		heartOfTheElders: number;
 	};
@@ -339,6 +363,36 @@ export const buildTfa = defineCampaignBuilder<CampaignTfa>('tfa', (plays, log) =
 		start: subjectPurchases(p, 'the_untamed_wilds', 'supplies_bought_start'),
 		threads: subjectPurchases(p, 'threads_of_fate', 'supplies_bought')
 	});
+	/** Each of the subject's investigators' points left unspent at the purchases the play recorded:
+	 *  the allowance for the number of investigators (10/7/5/4 at the start, 8/5/4/3 at Threads of
+	 *  Fate) less what they spent. Null when the play recorded neither or its size is unknown. */
+	const wastedBy = (p: Play): Map<string, number> | null => {
+		const size = p.rec.investigators?.length || p.rec.playerCount || 0;
+		if (size < 1 || size > 4) return null;
+		const subject = p.rec.subjectInvestigators?.length
+			? p.rec.subjectInvestigators
+			: (p.rec.investigators ?? []);
+		const out = new Map<string, number>();
+		let any = false;
+		for (const [scenario, choice, allowance] of [
+			['the_untamed_wilds', 'supplies_bought_start', [10, 7, 5, 4]],
+			['threads_of_fate', 'supplies_bought', [8, 5, 4, 3]]
+		] as const) {
+			if (p.choice(scenario, choice) === undefined) continue;
+			any = true;
+			const spent = new Map<string, number>();
+			for (const b of subjectPurchases(p, scenario, choice)) {
+				const who = canonInvestigator(b.investigator);
+				spent.set(who, (spent.get(who) ?? 0) + (costs.get(b.item) ?? 0) * b.count);
+			}
+			for (const who of subject.map(canonInvestigator))
+				out.set(
+					who,
+					(out.get(who) ?? 0) + Math.max(0, allowance[size - 1] - (spent.get(who) ?? 0))
+				);
+		}
+		return any ? out : null;
+	};
 	const purchaseRecorded = (p: Play) =>
 		p.choice('the_untamed_wilds', 'supplies_bought_start') !== undefined ||
 		p.choice('threads_of_fate', 'supplies_bought') !== undefined;
@@ -394,6 +448,21 @@ export const buildTfa = defineCampaignBuilder<CampaignTfa>('tfa', (plays, log) =
 	for (const p of plays)
 		for (const t of poisonTrails(p) ?? [])
 			if (t.gained) bumpCount(poisonBy, t.investigator, t.gained);
+	const story = new Set(
+		(log.db.scenarioMeta ?? []).filter((s) => s.type === 'story').map((s) => s.id)
+	);
+	const poisonedInTally: Record<string, Tally> = {};
+	let poisonedInUnknown = 0;
+	for (const p of plays) {
+		const route = (p.rec.route ?? [])
+			.map((s) => originalScenarioOf(p.rec.campaignCode, s))
+			.filter((s) => story.has(s));
+		for (const t of poisonTrails(p) ?? [])
+			for (const scenario of poisonedIn(t.counts, route)) {
+				if (scenario) bumpTally(ensureTally(poisonedInTally, scenario), p);
+				else poisonedInUnknown += 1;
+			}
+	}
 	const byScenario: Record<string, number> = {};
 	for (const p of plays)
 		for (const scenario of TFA_POISON_SCENARIOS)
@@ -441,6 +510,26 @@ export const buildTfa = defineCampaignBuilder<CampaignTfa>('tfa', (plays, log) =
 			threads,
 			buyers,
 			pointsSpent,
+			pointsWasted: plays.reduce(
+				(n, p) => n + [...(wastedBy(p)?.values() ?? [])].reduce((a, b) => a + b, 0),
+				0
+			),
+			mostWasted: rankPlays(
+				plays,
+				(p) => {
+					const w = wastedBy(p);
+					return w && w.size ? Math.max(...w.values()) || null : null;
+				},
+				{
+					order: 'most',
+					cards: (p) => {
+						const w = wastedBy(p);
+						if (!w?.size) return [];
+						const most = Math.max(...w.values());
+						return [...w].filter(([, n]) => n === most).map(([who]) => who);
+					}
+				}
+			),
 			recorded: tallyPlays(plays, purchaseRecorded),
 			boughtNothing: tallyPlays(plays, (p) => {
 				const bought = purchasesOf(p);
@@ -476,6 +565,8 @@ export const buildTfa = defineCampaignBuilder<CampaignTfa>('tfa', (plays, log) =
 			}),
 			finishedPoisoned: tallyPlays(plays, (p) => !!poisonTrails(p)?.some((t) => t.last)),
 			byScenario,
+			poisonedIn: poisonedInTally,
+			poisonedInUnknown,
 			heartOfTheElders:
 				(byScenario.heart_of_the_elders_part_1 ?? 0) + (byScenario.heart_of_the_elders_part_2 ?? 0)
 		},

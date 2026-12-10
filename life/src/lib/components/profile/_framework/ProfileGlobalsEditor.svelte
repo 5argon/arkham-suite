@@ -117,6 +117,7 @@
 	let trackedDifficulties = $state<Set<Difficulty>>(
 		untrack(() => new Set(initialSettings.trackedDifficulties))
 	);
+	let playerCounts = $state<Set<number>>(untrack(() => new Set(initialSettings.playerCounts)));
 	let showStandalones = $state(untrack(() => initialSettings.showStandalones));
 	let separateStandaloneMode = $state(untrack(() => initialSettings.separateStandaloneMode));
 	let trackChallenges = $state(untrack(() => initialSettings.trackChallenges));
@@ -250,6 +251,13 @@
 		trackedDifficulties = next;
 		changed();
 	}
+	function togglePlayerCount(n: number) {
+		const next = new Set(playerCounts);
+		if (next.has(n)) next.delete(n);
+		else next.add(n);
+		playerCounts = next;
+		changed();
+	}
 	function toggleAward(a: CoverageAward) {
 		const next = new Set(coverageAwards);
 		if (next.has(a)) next.delete(a);
@@ -289,6 +297,7 @@
 			...initialSettings,
 			untrackedProducts: ALL_PRODUCTS.filter((p) => !tracked.has(p)),
 			trackedDifficulties: ALL_DIFFICULTIES.filter((t) => trackedDifficulties.has(t)),
+			playerCounts: [1, 2, 3, 4].filter((n) => playerCounts.has(n)),
 			showStandalones,
 			separateStandaloneMode,
 			trackChallenges,
@@ -538,6 +547,21 @@
 					/>
 				</div>
 			{/if}
+		</section>
+
+		<section>
+			<SectionSeparator title={m.settings_player_counts_title()} />
+			<p class="text-primary-500 mb-2 text-sm">{m.settings_player_counts_description()}</p>
+			<div class="flex flex-wrap gap-x-4 gap-y-2">
+				{#each [1, 2, 3, 4] as n (n)}
+					<Checkbox
+						small
+						label={m.settings_player_count({ count: n })}
+						checked={playerCounts.has(n)}
+						onChange={() => togglePlayerCount(n)}
+					/>
+				{/each}
+			</div>
 		</section>
 
 		<section>

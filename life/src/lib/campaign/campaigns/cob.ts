@@ -3,8 +3,6 @@ import type { Tally } from '../utils/tally';
 import { COB_FAILED_BUT_WON_KEY } from '../outcomes/clear-status';
 import { tallyNotes, tallyPlays, type Play } from '../records/play';
 import { rankPlays, type RankedPlays } from '../records/play-ref';
-import { rewardFor } from '../rewards/reward-defs';
-import { tallyReward } from '../rewards/rewards';
 import {
 	defineCampaignBuilder,
 	tallyFinaleEndings,
@@ -16,7 +14,6 @@ export const COB_ZBURAMOARTE_CODE = '13059';
 export const COB_PRISCILLA_CODE = '13083';
 
 const BLOOD_TOKEN = 'blood';
-const CHOSEN = rewardFor('cob', 'blood_money')!;
 /** Read when Priscilla Thomas has 4 or more horror and walks away from the deal. */
 const PRISCILLA_WALKED_AWAY = 'hidden.priscilla_done';
 
@@ -42,8 +39,6 @@ export interface CampaignCob extends CampaignBlobBase {
 	bloodMoney: {
 		/** Priscilla Thomas walked away from her deal with Wilkes. */
 		priscillaWalkedAway: Tally;
-		/** An investigator had The Blood Blight: the Chosen of Zburamoarte campaign reward card. */
-		chosenOfZburamoarte: Tally;
 	};
 	/** The epilogue read after Blood Money. */
 	epilogue: {
@@ -83,8 +78,7 @@ export const buildCob = defineCampaignBuilder<CampaignCob>('cob', (plays, log) =
 		}),
 		endings: tallyFinaleEndings(plays, log, FINALE_ENDINGS),
 		bloodMoney: {
-			priscillaWalkedAway: tallyPlays(plays, (p) => p.has(PRISCILLA_WALKED_AWAY)),
-			chosenOfZburamoarte: tallyReward(CHOSEN, plays)
+			priscillaWalkedAway: tallyPlays(plays, (p) => p.has(PRISCILLA_WALKED_AWAY))
 		},
 		epilogue: {
 			arkhamRecovers: tallyPlays(plays, recovers),

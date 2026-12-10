@@ -3,8 +3,6 @@ import type { Tally } from '../utils/tally';
 import { bumpTally, emptyTally } from '../utils/tally';
 import { tallyNotes, tallyPlays, type Play } from '../records/play';
 import { rankPlays, type RankedPlays } from '../records/play-ref';
-import { rewardFor } from '../rewards/reward-defs';
-import { tallyReward } from '../rewards/rewards';
 import {
 	defineCampaignBuilder,
 	tallyFinaleEndings,
@@ -76,12 +74,9 @@ export interface CampaignBoa extends CampaignBlobBase {
 	queenOfAsh: {
 		/** Best first. */
 		endings: FinaleEnding[];
-		/** Resolutions 1–3 earn the Collector campaign reward card. */
-		collector: Tally;
 	};
 }
 
-const COLLECTOR = rewardFor('boa', 'queen_of_ash')!;
 
 const SMOKE_ENDINGS = ['discovered_the_cults_whereabouts', 'failed_in_their_search'];
 /** Queen of Ash's endings, best first. */
@@ -149,8 +144,7 @@ export const buildBoa = defineCampaignBuilder<CampaignBoa>('boa', (plays, log) =
 			})
 		},
 		queenOfAsh: {
-			endings: tallyFinaleEndings(plays, log, QUEEN_ENDINGS),
-			collector: tallyReward(COLLECTOR, plays)
+			endings: tallyFinaleEndings(plays, log, QUEEN_ENDINGS)
 		}
 	};
 });

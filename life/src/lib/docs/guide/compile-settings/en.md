@@ -70,6 +70,10 @@ A campaign played on a difficulty you don't track counts toward nothing its camp
 
 **Hide achievements that require a difficulty I don't track** leaves out the achievements only such a difficulty can earn. It is on to start.
 
+### Player Counts
+
+**Player Counts** are the numbers of investigators you play with, 1P to 4P. A scenario whose cards change with the number of investigators has a table that splits its plays by player count. Children of Blood's split 1–2P from 3–4P, since only 3 or 4 investigators bring more encounter sets, and a row shows when either of its counts is ticked here. A play counts its investigators, so a solo play with two decks is 2P. All four are ticked to start.
+
 ### Return-to Campaigns
 
 **Combine recorded Return-to campaigns with their original campaign** treats a Return-to play as a play of its original campaign. There is one campaign page with the Return-to scenarios and endings added, and no separate Return-to pages. It is off to start.

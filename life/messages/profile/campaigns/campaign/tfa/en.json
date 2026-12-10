@@ -17,8 +17,13 @@
 	"campaign_tfa_supplies_points": "Supply points spent",
 	"campaign_tfa_supplies_bought_by": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
 			"match": {
 				"countPlural=one": "Bought by {count} deck",
 				"countPlural=other": "Bought by {count} decks"
@@ -110,5 +115,12 @@
 	"campaign_tfa_eztli_harbinger": "Most damage on the Harbinger",
 	"campaign_tfa_hote_heading": "Whom you consulted",
 	"campaign_tfa_hote_nothing": "Consulted no one",
-	"campaign_tfa_aeons_heading": "Ending reached"
+	"campaign_tfa_aeons_heading": "Ending reached",
+	"campaign_tfa_poison_where_heading": "Where they were poisoned",
+	"campaign_tfa_poison_col_scenario": "Scenario",
+	"campaign_tfa_poison_where_unknown": "{count} more with no scenario",
+	"campaign_tfa_supplies_wasted": "Supply points left unspent",
+	"campaign_tfa_supplies_wasted_most": "Most supply points left unspent in one play",
+	"campaign_tfa_supplies_wasted_col": "Unspent",
+	"campaign_tfa_supplies_wasted_who": "Who"
 }

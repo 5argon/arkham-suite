@@ -17,6 +17,8 @@
 		resolutionIds,
 		title,
 		versionLabel,
+		include,
+		fromLog,
 		showSucceedFailed = false,
 		showPlays = false,
 		showXp = false
@@ -29,6 +31,10 @@
 		title?: string;
 		/** The first column's header; "Version" by default. */
 		versionLabel?: string;
+		/** Only the versions it keeps, for a scenario split along more than one axis. */
+		include?: (version: string) => boolean;
+		/** Whether these rows survive log-only mode; by default, whether every axis of the scenario does. */
+		fromLog?: boolean;
 		showSucceedFailed?: boolean;
 		showPlays?: boolean;
 		showXp?: boolean;
@@ -41,14 +47,16 @@
 		stat?.resolutions.length ? stat.resolutions : (scenarioMeta(ctx.family, id)?.resolutions ?? [])
 	);
 	const rows = $derived(
-		scenarioVersions(ctx.scenarios, id).stats.map((vs) =>
-			toVersionRow(vs, {
-				label: label(vs.value),
-				accent: accent?.(vs.value),
-				resolutionIds: resolutionIds?.(vs.value) ?? allResolutions,
-				verdicts: stat?.verdicts ?? null
-			})
-		)
+		scenarioVersions(ctx.scenarios, id)
+			.stats.filter((vs) => !include || include(vs.value))
+			.map((vs) =>
+				toVersionRow(vs, {
+					label: label(vs.value),
+					accent: accent?.(vs.value),
+					resolutionIds: resolutionIds?.(vs.value) ?? allResolutions,
+					verdicts: stat?.verdicts ?? null
+				})
+			)
 	);
 </script>
 
@@ -62,6 +70,6 @@
 		{showXp}
 		victoryDisplay={isVictoryDisplay(ctx.family, id)}
 		logOnly={ctx.logOnly}
-		versionFromLog={versionFromLog(id)}
+		versionFromLog={fromLog ?? versionFromLog(id)}
 	/>
 {/if}

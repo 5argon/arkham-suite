@@ -255,6 +255,14 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		}
 	),
 	def(
+		'campaignReward',
+		'campaign-reward',
+		m.widget_standalone_reward,
+		'campaigns',
+		['campaignDetail'],
+		'campaignDetail'
+	),
+	def(
 		'specialInteractions',
 		'special-interactions',
 		m.widget_special_interactions,

@@ -11,6 +11,11 @@ export default campaignWidgets(
 			scenario: 'beyond_the_gates_of_sleep'
 		},
 		{
+			id: 'tdeaBlackCatInterlude',
+			slug: 'the-black-cat-interlude',
+			label: m.widget_tdea_black_cat_interlude
+		},
+		{
 			id: 'tdeaSearchForKadath',
 			slug: 'the-search-for-kadath',
 			scenario: 'the_search_for_kadath',
@@ -42,11 +47,11 @@ export default campaignWidgets(
 		split('overview', 'specialInteractions'),
 		split('scenarioXp', 'resolutionCoverage'),
 		full('tdeaPlayMode'),
-		split('tdeaBeyondGates', 'tdeaSearchForKadath'),
-		split('tdeaDarkSide', 'tdeaSilverKey'),
+		split('tdeaBeyondGates', 'tdeaBlackCatInterlude'),
+		split('tdeaSearchForKadath', 'tdeaDarkSide'),
 		full('tdeaGodsDwell'),
 		full('tdeaBlackCat'),
-		full('tdeaRandolph'),
+		split('tdeaSilverKey', 'tdeaRandolph'),
 		full('tdeaMatrix'),
 		full('achievements')
 	]

@@ -18,5 +18,11 @@
 	"campaign_cob_epilogue_recovers": "Stopped the Children of Blood and defeated Zburamoarte",
 	"campaign_cob_epilogue_rumors": "Stopped the Children of Blood, Zburamoarte not defeated",
 	"campaign_cob_epilogue_julia": "Defeated Zburamoarte and spared Julia Stern",
-	"campaign_cob_money_empty": "Blood Money not played yet."
+	"campaign_cob_money_empty": "Blood Money not played yet.",
+	"campaign_cob_col_search": "Search",
+	"campaign_cob_search_day": "Day",
+	"campaign_cob_search_night": "Night",
+	"campaign_cob_col_difficulty": "Difficulty",
+	"campaign_cob_col_players": "Players",
+	"campaign_cob_players": "{range}P"
 }

@@ -25,5 +25,7 @@
 	"front_group_profiles": "Profiles",
 	"front_group_more": "More",
 	"front_archive_title": "Campaign Archive",
-	"front_archive_description": "Record finished campaigns and standalones with their decks. They are compiled into profiles."
+	"front_archive_description": "Record finished campaigns and standalones with their decks. They are compiled into profiles.",
+	"front_starter_title": "arkham-starter.com",
+	"front_starter_description": "Various game data and toolings for Arkham Horror: The Card Game"
 }

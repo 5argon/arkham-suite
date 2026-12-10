@@ -15,8 +15,7 @@ describe('ending numbers', () => {
 	});
 
 	it("give a Return-to box its original's numbers", () => {
-		for (const [key, n] of endingNumbers('notz'))
-			expect(endingNumber('rtnotz', key), key).toBe(n);
+		for (const [key, n] of endingNumbers('notz')) expect(endingNumber('rtnotz', key), key).toBe(n);
 	});
 
 	it('number every ending once, from 1 with no gaps', () => {

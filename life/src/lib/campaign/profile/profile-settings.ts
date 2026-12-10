@@ -174,6 +174,9 @@ export interface ProfileSettings {
 	untrackedProducts: Product[];
 	/** Difficulties whose plays count; `[]` = every difficulty. */
 	trackedDifficulties: Difficulty[];
+	/** The player counts (1–4 investigators) the subject plays at: a scenario split by player count
+	 *  shows only these rows. */
+	playerCounts: number[];
 	/** Show the Standalones section: its pages and every standalone widget. Off, the plays still
 	 *  unlock their reward cards. */
 	showStandalones: boolean;
@@ -496,6 +499,7 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	version: 1,
 	untrackedProducts: [],
 	trackedDifficulties: ['standard', 'hard'],
+	playerCounts: [1, 2, 3, 4],
 	showStandalones: true,
 	separateStandaloneMode: false,
 	trackChallenges: true,
@@ -649,6 +653,9 @@ export function resolveProfileSettings(
 			ALL_DIFFICULTIES,
 			DEFAULT_PROFILE_SETTINGS.trackedDifficulties
 		),
+		playerCounts: Array.isArray(p.playerCounts)
+			? [1, 2, 3, 4].filter((n) => (p.playerCounts as unknown[]).includes(n))
+			: [...DEFAULT_PROFILE_SETTINGS.playerCounts],
 		showStandalones: p.showStandalones !== false,
 		separateStandaloneMode: p.separateStandaloneMode === true,
 		trackChallenges: p.trackChallenges !== false,

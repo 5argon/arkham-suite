@@ -14,6 +14,7 @@ export default campaignWidgets(
 		full('scenarioXp'),
 		split('cobRiverOfBlood', 'cobNewHorizons'),
 		full('cobBloodMoney'),
+		full('campaignReward'),
 		full('cobBlood'),
 		full('achievements')
 	]

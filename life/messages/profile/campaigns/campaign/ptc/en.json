@@ -56,7 +56,6 @@
 	"campaign_ptc_lastking_intruded": "Intruded on a secret meeting",
 	"campaign_ptc_lastking_slayed": "Slayed the monsters at the dinner party",
 	"campaign_ptc_lastking_slain_heading": "VIPs slain at the party",
-	"campaign_ptc_lastking_most_slain_run": "Most slain in one play ({count})",
 	"campaign_ptc_echoes_took_onyx": "Took the onyx clasp",
 	"campaign_ptc_echoes_left_onyx": "Left the onyx clasp behind",
 	"campaign_ptc_echoes_oathspeaker": "Destroyed the Oathspeaker",
@@ -65,8 +64,13 @@
 	"campaign_ptc_echoes_col_players": "Players",
 	"campaign_ptc_echoes_players_n": [
 		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
+			"declarations": [
+				"input count",
+				"local countPlural = count: plural"
+			],
+			"selectors": [
+				"countPlural"
+			],
 			"match": {
 				"countPlural=one": "True Solo",
 				"countPlural=other": "{count}P"
@@ -113,5 +117,8 @@
 	"campaign_ptc_dim_doom_row3": "≤ 2 (+3 doom)",
 	"campaign_ptc_dim_doom_row2": "3–5 (+2 doom)",
 	"campaign_ptc_dim_doom_row1": "6–8 (+1 doom)",
-	"campaign_ptc_dim_doom_row0": "9+ (no doom)"
+	"campaign_ptc_dim_doom_row0": "9+ (no doom)",
+	"campaign_ptc_lastking_most_slain": "Most guests slain in one play",
+	"campaign_ptc_lastking_most_slain_col": "Slain",
+	"campaign_ptc_lastking_most_slain_who": "Guests"
 }

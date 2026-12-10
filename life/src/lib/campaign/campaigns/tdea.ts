@@ -62,13 +62,44 @@ export interface KadathRoute {
 	plays: Tally;
 }
 
+/** The Black Cat interlude's four answers, by the Campaign Note each records. */
+export const TDEA_CAT_MESSAGES = [
+	'black_cat_delivered_news',
+	'black_cat_shared_knowledge_of_the_dreamlands',
+	'black_cat_warned_the_others',
+	'threaten_black_cat'
+] as const;
+export type TdeaCatMessage = (typeof TDEA_CAT_MESSAGES)[number];
+
+const BEYOND_GATES = 'beyond_the_gates_of_sleep';
+const BEYOND_GATES_NOTES = [
+	'strayed_from_the_path',
+	'parleyed_with_zoogs',
+	'cats_collected_their_tribute',
+	'saved_by_randolph_carter'
+];
+
 export interface CampaignTdea extends CampaignBlobBase {
 	shared: CampaignTdeShared;
 	/** Each Evidence of Kadath at Where the Gods Dwell removes one clue from the Onyx Gates: the 3
 	 *  plays per difficulty that brought the most there. */
 	mostEvidence: RankedPlays;
 	/** The other notes Beyond the Gates of Sleep records each follow from its resolution. */
-	beyondGates: { strayedFromPath: Tally };
+	beyondGates: {
+		strayedFromPath: Tally;
+		/** Plays of the scenario that did not stray from the path. */
+		keptToPath: Tally;
+		parleyedWithZoogs: Tally;
+		catsCollectedTribute: Tally;
+		savedByRandolph: Tally;
+	};
+	/** The Black Cat, the interlude before The Search for Kadath (interconnected plays only). */
+	blackCatInterlude: {
+		dreamersGrowWeaker: Tally;
+		dreamersAreStrong: Tally;
+		/** The first message given to the cat, in the guide's order: each choice and its plays. */
+		messages: { id: TdeaCatMessage; plays: Tally }[];
+	};
 	searchForKadath: {
 		routes: KadathRoute[];
 		/** The same from the log's order alone, for the log-only view. */
@@ -97,7 +128,31 @@ export const buildTdea = defineCampaignBuilder<CampaignTdea>(TDEA_FAMILY, (plays
 	return {
 		shared: buildTdeShared(plays, TDEA_FAMILY),
 		mostEvidence: rankPlays(plays, evidenceAtFinale, { order: 'most' }),
-		beyondGates: tallyNotes(plays, { strayedFromPath: 'strayed_from_the_path' }),
+		beyondGates: {
+			...tallyNotes(plays, {
+				strayedFromPath: 'strayed_from_the_path',
+				parleyedWithZoogs: 'parleyed_with_zoogs',
+				catsCollectedTribute: 'cats_collected_their_tribute',
+				savedByRandolph: 'saved_by_randolph_carter'
+			}),
+			keptToPath: tallyPlays(
+				plays,
+				(p) =>
+					(p.resolution(BEYOND_GATES) !== undefined || BEYOND_GATES_NOTES.some((n) => p.has(n))) &&
+					!p.has('strayed_from_the_path')
+			)
+		},
+		blackCatInterlude: {
+			dreamersGrowWeaker: tallyPlays(plays, (p) => p.has('dreamers_grow_weaker')),
+			dreamersAreStrong: tallyPlays(
+				plays,
+				(p) =>
+					p.has('hidden.interconnected_campaign') &&
+					TDEA_CAT_MESSAGES.some((n) => p.has(n)) &&
+					!p.has('dreamers_grow_weaker')
+			),
+			messages: TDEA_CAT_MESSAGES.map((id) => ({ id, plays: tallyPlays(plays, (p) => p.has(id)) }))
+		},
 		searchForKadath: {
 			routes: tallyRoutes(plays),
 			logRoutes: tallyRoutes(plays, logRouteOf),
