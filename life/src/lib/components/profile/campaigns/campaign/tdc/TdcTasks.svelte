@@ -1,4 +1,4 @@
-<!-- @component The tasks in a table (taken, completed, the last investigators who took each) with the Obligations achievement, the plays that completed the most tasks per difficulty, and who took which task. -->
+<!-- @component The tasks in a table (taken, completed, the last investigators who took each) with the Obligations achievement and who took which task. -->
 <script lang="ts">
 	import { CardLine, CardStrip } from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
@@ -18,7 +18,6 @@
 		widgetTableCell
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
-	import RankedPlaysTable from '../RankedPlaysTable.svelte';
 	import WidgetAchievements, { achievementsOf } from '../WidgetAchievements.svelte';
 
 	let { blob: tdc, ctx }: CampaignWidgetProps<CampaignTdc> = $props();
@@ -70,13 +69,6 @@
 			{/snippet}
 		</WidgetTable>
 		<WidgetAchievements achievements={achievementsOf(ctx, ['obligations'])} />
-		<!-- Every tracked difficulty's 3 ranks, empty ones included. -->
-		<RankedPlaysTable
-			top={t?.mostCompleted ?? []}
-			heading={m.campaign_tdc_tasks_most_completed()}
-			scoreLabel={m.campaign_tdc_tasks_col_completed()}
-			cardsLabel={m.campaign_tdc_tasks_col_task()}
-		/>
 		{#if roster.length}
 			<div>
 				<SectionLabel variant="heading" align="center"

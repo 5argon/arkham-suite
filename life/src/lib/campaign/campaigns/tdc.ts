@@ -1,6 +1,7 @@
 /** The Drowned City: the expedition's direction, the alien glyphs and eldritch artifacts, the side
  *  tasks, each scenario's logged forks, the Sepulchre gate and the flooding of Arkham. */
-import { tallyNotes, tallyPlays, type Play } from '../records/play';
+import type { CampaignRecord } from '../records/campaign-record';
+import { readPlay, tallyNotes, tallyPlays, type Play } from '../records/play';
 import {
 	newestFirst,
 	playRef,
@@ -78,6 +79,22 @@ export const TDC_TASKS: { id: string; code: string }[] = [
 	{ id: 'dreams_of_destruction', code: '11759a' },
 	{ id: 'plumb_the_depths', code: '11760a' }
 ];
+
+/** The dive sites, played in either direction after Expedition to R'lyeh. */
+export const TDC_DIVE_SITES: string[] = [
+	'the_western_wall',
+	'the_drowned_quarter',
+	'the_apiary',
+	'the_grand_vault',
+	'court_of_the_ancients',
+	'obsidian_canyons'
+];
+
+/** Which way the play's expedition headed, from the log; null when it doesn't say. */
+export function tdcDirectionFromRecord(rec: CampaignRecord): 'west' | 'east' | null {
+	const p = readPlay(rec);
+	return p.has('expedition_headed_west') ? 'west' : p.has('expedition_headed_east') ? 'east' : null;
+}
 
 /** The tasks whose story a scenario reads when an investigator holds the task ("If an investigator
  *  has the … task"), by scenario. */
@@ -225,9 +242,6 @@ export interface CampaignTdc extends CampaignBlobBase {
 		picked: Record<string, Tally>;
 		/** Task id → plays it was completed (`<id>_succeed`, written at Return to Arkham). */
 		completed: Record<string, Tally>;
-		/** The 3 plays per difficulty that completed the most tasks, among plays that reached Return
-		 *  to Arkham. */
-		mostCompleted: RankedPlays;
 		assignments: TdcTaskAssignment[];
 		/** Task id → the last 3 investigators who took it, newest first, each once. */
 		recentTakers: Record<string, string[]>;
@@ -295,7 +309,6 @@ export const buildTdc = defineCampaignBuilder<CampaignTdc>('tdc', (plays, log) =
 	const assignments = recentFirst(plays.flatMap(subjectAssignments));
 	const earned = tallyIds(plays, TDC_ARTIFACTS, (p, id) => p.has(`artifacts_earned.${id}`));
 	const earnedIn = (p: Play) => TDC_ARTIFACTS.filter((id) => p.has(`artifacts_earned.${id}`));
-	const completedIn = (p: Play) => TDC_TASKS.filter(({ id }) => p.has(`${id}_succeed`));
 
 	return {
 		fold: tallyNotes(plays, { west: 'expedition_headed_west', east: 'expedition_headed_east' }),
@@ -338,11 +351,6 @@ export const buildTdc = defineCampaignBuilder<CampaignTdc>('tdc', (plays, log) =
 				plays,
 				TDC_TASKS.map((t) => t.id),
 				(p, id) => p.has(`${id}_succeed`)
-			),
-			mostCompleted: rankPlays(
-				plays,
-				(p) => (p.has('hidden.tasks_done') ? completedIn(p).length : null),
-				{ order: 'most', cards: (p) => completedIn(p).map((t) => t.code) }
 			),
 			assignments,
 			recentTakers: Object.fromEntries(

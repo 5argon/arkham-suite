@@ -16,6 +16,8 @@
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
+	import ScenarioVersionTable from '../ScenarioVersionTable.svelte';
+	import { hasVersionTable } from '../version-table';
 	import TdcGlyphRow from './TdcGlyphRow.svelte';
 	import { TDC_SCENARIO_VIEWS, type TdcStat } from './tdc-views';
 
@@ -27,6 +29,11 @@
 
 	const scenario = $derived(ctx.scenario ?? '');
 	const view = $derived(TDC_SCENARIO_VIEWS[scenario]);
+	/** Succeeded and Failed only where the scenario's resolutions are a win or a loss. */
+	const hasOutcome = $derived.by(() => {
+		const stat = ctx.scenarios?.scenarios.find((s) => s.scenario === scenario);
+		return !!(stat?.succeed || stat?.failed);
+	});
 	const glyphIds = $derived(TDC_GLYPHS_BY_SCENARIO.find((g) => g.scenario === scenario)?.ids ?? []);
 
 	const stat = (s: TdcStat) => ({ tally: tdc?.scenarios[scenario]?.[s.key], label: s.label() });
@@ -61,6 +68,17 @@
 <ScenarioInfo {ctx} showPlays headerCards={view ? [{ ...view.header, objectTop: true }] : []}>
 	{#snippet stats()}
 		<StatNumbers empty={m.campaign_tdc_scenario_empty()} {rows} />
+		{#if hasVersionTable(ctx)}
+			<ScenarioVersionTable
+				{ctx}
+				versionLabel={m.campaign_tdc_direction_col()}
+				label={(v) =>
+					v === 'west' ? m.campaign_tdc_direction_west() : m.campaign_tdc_direction_east()}
+				showSucceedFailed={hasOutcome}
+				showPlays={!hasOutcome}
+				showXp
+			/>
+		{/if}
 	{/snippet}
 	{#if glyphIds.length && tdc}
 		<div>

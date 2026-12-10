@@ -41,11 +41,11 @@
 				<li class="flex items-center gap-1.5 text-xs">
 					<span
 						role="note"
-						aria-label="{a.title}{a.text ? ` — ${a.text}` : ''}"
+						aria-label="{a.title} — {a.summary ?? a.text}"
 						class="flex cursor-default items-center gap-1.5 {a.earned ? '' : UNREACHED}"
 						onmouseenter={(e) =>
 							tip.show(
-								a.text ?? '',
+								a.summary ?? a.text,
 								a.earned
 									? m.campaign_achievements_earned_on({
 											tiers: a.earnedDifficulties.map(difficultyLabel).join(', ')

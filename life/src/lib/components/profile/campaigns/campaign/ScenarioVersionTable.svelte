@@ -16,6 +16,7 @@
 		accent,
 		resolutionIds,
 		title,
+		versionLabel,
 		showSucceedFailed = false,
 		showPlays = false,
 		showXp = false
@@ -26,6 +27,8 @@
 		/** The resolutions reachable in a version; defaults to every resolution of the scenario. */
 		resolutionIds?: (version: string) => string[];
 		title?: string;
+		/** The first column's header; "Version" by default. */
+		versionLabel?: string;
 		showSucceedFailed?: boolean;
 		showPlays?: boolean;
 		showXp?: boolean;
@@ -53,6 +56,7 @@
 	<VersionBreakdown
 		{rows}
 		{title}
+		{versionLabel}
 		{showSucceedFailed}
 		{showPlays}
 		{showXp}

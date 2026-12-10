@@ -168,6 +168,8 @@ expect gaps without Extra answers.
   counts with no investigator.
 - **A missed glyph** is one its scenario could have translated in a play that finished that
   scenario.
+- **Obligations** ticks a task for each play that finished the campaign with that task completed.
+  It is earned once all 8 tasks are ticked, over as many plays as it takes.
 
 ## Children of Blood
 
@@ -175,3 +177,5 @@ expect gaps without Extra answers.
   From the log alone it counts as a loss. Enter Blood Money's resolution as R2 to count it as the
   win. The two show as separate endings with the same text.
 - Whether an investigator had The Blood Blight is an Extra answer.
+- **Waterfront Wet Work** ticks each difficulty a play completed the campaign on. It is earned once
+  every difficulty is ticked, over as many plays as it takes.

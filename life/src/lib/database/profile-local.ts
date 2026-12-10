@@ -469,6 +469,7 @@ function buildAchievementsData(
 				id: e.def.id,
 				title: e.en.title,
 				text: cleanGlyphText(e.en.text),
+				...(e.en.summary ? { summary: e.en.summary } : {}),
 				earned: e.earned,
 				scope: achievementInferScope(e.def),
 				earnCount: e.earnCount,

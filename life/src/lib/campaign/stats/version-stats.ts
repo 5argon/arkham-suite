@@ -22,6 +22,7 @@ import {
 import { ascendingHillVersionFromRecord, openerPositionFromRecord } from '../campaigns/dwl';
 import { FHV_FATE_VERSIONS, fateVersionFromRecord } from '../campaigns/fhv';
 import { pathWindsFromRecord, unionCosmosVersionFromRecord } from '../campaigns/tcu';
+import { TDC_DIVE_SITES, tdcDirectionFromRecord } from '../campaigns/tdc';
 import {
 	scenarioReference,
 	TSK_VARIANT_SCENARIOS,
@@ -216,6 +217,13 @@ export const VERSION_AXES: Record<string, VersionAxis | VersionAxis[]> = {
 		classify: (rec) => openerPositionFromRecord(rec, 'the_house_always_wins'),
 		versionFromLog: true
 	},
+	// TDC: each dive site split by the way the expedition headed.
+	...Object.fromEntries(
+		TDC_DIVE_SITES.map((s) => [
+			s,
+			{ order: ['west', 'east'], classify: tdcDirectionFromRecord, versionFromLog: true }
+		])
+	),
 	// TSK: version rows, then time-tier rows.
 	...Object.fromEntries(
 		TSK_VARIANT_SCENARIOS.map((s) => [s, [tskAxis(s, 'version'), tskAxis(s, 'tier')]])

@@ -48,13 +48,10 @@ describe('The Drowned City tasks and the flood', () => {
 		rec(['hidden.picked_walk_in_faith'], 3)
 	])!;
 
-	it('counts each task taken and completed, ranking only plays that reached Return to Arkham', () => {
+	it('counts each task taken and completed', () => {
 		expect(tdc.tasks.picked.walk_in_faith.total).toBe(2);
 		expect(tdc.tasks.completed.walk_in_faith.total).toBe(1);
 		expect(tdc.tasks.completed.do_no_harm).toBeUndefined();
-		expect(tdc.tasks.mostCompleted[0].plays.map((p) => [p.score, p.cards])).toEqual([
-			[1, ['11754a']]
-		]);
 	});
 
 	it('ranks the flooded neighborhoods of plays that reached the end of the finale', () => {

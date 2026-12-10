@@ -143,4 +143,45 @@ describe('aggregateOfficialTiered', () => {
 			expect(earned('colour_outside_the_lines', [play([])])).toBe(false);
 		});
 	});
+
+	describe('Obligations (a list ticked across plays)', () => {
+		const TASKS = [
+			'walk_in_faith',
+			'toe_the_line',
+			'good_money',
+			'prove_your_worth',
+			'dreams_of_destruction',
+			'do_no_harm',
+			'no_place_like_home',
+			'plumb_the_depths'
+		];
+		const play = (tasks: string[], finishDate: number, ended = true): CampaignRecord => ({
+			...rec('tdc', {
+				difficulty: 'standard',
+				recordedLogs: new Set([
+					...tasks.map((t) => `campaign_notes.${t}_succeed`),
+					...(ended ? ['campaign_notes.cthulhu_was_banished'] : [])
+				])
+			}),
+			finishDate
+		});
+		const obligations = (records: CampaignRecord[]) =>
+			aggregateOfficialTiered(records)
+				.get('tdc')!
+				.find((a) => a.def.id === 'obligations')!;
+
+		it('ticks each task completed in a finished play and is earned once all 8 are ticked', () => {
+			const half = obligations([play(TASKS.slice(0, 4), 1)]);
+			expect(half.earned).toBe(false);
+			expect(Object.values(half.items!).filter(Boolean)).toHaveLength(4);
+			const all = obligations([play(TASKS.slice(0, 4), 1), play(TASKS.slice(4), 2)]);
+			expect(all.earned).toBe(true);
+			expect(all.earnCount).toBe(1);
+		});
+
+		it('ticks nothing for a play that never finished the campaign', () => {
+			const a = obligations([play(TASKS.slice(0, 4), 1, false)]);
+			expect(Object.values(a.items!).some(Boolean)).toBe(false);
+		});
+	});
 });

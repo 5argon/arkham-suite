@@ -33,6 +33,8 @@ export interface ProfileFamilyAchievement {
 	id: string;
 	title: string;
 	text: string;
+	/** A whole sentence for a hover, where `text` leads into the item list. */
+	summary?: string;
 	earned: boolean;
 	/** How it is checked: from the log, from the log and the Extra tab, or by hand. */
 	scope: 'log' | 'extra' | 'manual';
@@ -110,9 +112,7 @@ export function playEarned(
 		: rec.manual.has(def.id);
 	if (base) return true;
 	if (def.lifeInfer && WIN_AS[def.id])
-		return (
-			isCleared(log, rec.recorded) === true && !!rec.investigators?.includes(WIN_AS[def.id])
-		);
+		return isCleared(log, rec.recorded) === true && !!rec.investigators?.includes(WIN_AS[def.id]);
 	if (def.lifeInfer && (def.id === 'trust_nobody' || def.id === 'trust_everybody')) {
 		return tskTrustAchievements({
 			recordedLogs: rec.recorded.recordedLogs ?? new Set<string>(),
@@ -148,6 +148,31 @@ function earnEveryEnding(
 			const ending = playEnding(log, rec.recorded, rec)?.key;
 			if (ending) reached.add(ending);
 			if (every.length && every.every((k) => reached.has(k))) {
+				e.earned = true;
+				e.earnCount = 1;
+				e._tiers.add(difficultyOf(rec));
+				break;
+			}
+		}
+	}
+}
+
+/** Earns each `acrossPlays` list whose items, ticked over the plays in date order, are all ticked;
+ *  the play that ticked the last one is the one counted. */
+function earnAcrossPlays(
+	byKey: Map<string, AchievementTierStats & { _tiers: Set<string> }>,
+	ticks: Map<string, { rec: CampaignRecord; items: Set<string> }[]>
+): void {
+	for (const [key, plays] of ticks) {
+		const e = byKey.get(key);
+		if (!e || e.earned || !e.def.items?.length) continue;
+		const ticked = new Set<string>();
+		const ordered = [...plays].sort(
+			(a, b) => (a.rec.finishDate ?? Infinity) - (b.rec.finishDate ?? Infinity)
+		);
+		for (const { rec, items } of ordered) {
+			for (const id of items) ticked.add(id);
+			if (e.def.items.every((id) => ticked.has(id))) {
 				e.earned = true;
 				e.earnCount = 1;
 				e._tiers.add(difficultyOf(rec));
@@ -210,6 +235,7 @@ export function aggregateOfficialTiered(
 			});
 		}
 	const everyEndingPlays = new Map<string, { rec: CampaignRecord; log: CampaignLog }[]>();
+	const acrossPlayTicks = new Map<string, { rec: CampaignRecord; items: Set<string> }[]>();
 	for (const rec of records) {
 		const log = getCampaignLog(rec.campaignCode);
 		if (!log) continue;
@@ -240,11 +266,15 @@ export function aggregateOfficialTiered(
 				byKey.set(key, e);
 			} else widen(e, a.def, a.en);
 			if (e.items && a.def.items) {
+				const ticked = new Set<string>();
 				for (const itemId of a.def.items) {
 					const auto = progress?.items?.[itemId] === true;
 					const manual = rec.manual.has(manualTickKey(a.def.id, itemId));
+					if (auto || manual) ticked.add(itemId);
 					e.items[itemId] = (e.items[itemId] ?? false) || auto || manual;
 				}
+				if (a.def.acrossPlays)
+					acrossPlayTicks.set(key, [...(acrossPlayTicks.get(key) ?? []), { rec, items: ticked }]);
 			}
 			if (earned) {
 				e.earned = true;
@@ -254,6 +284,7 @@ export function aggregateOfficialTiered(
 		}
 	}
 	earnEveryEnding(byKey, everyEndingPlays);
+	earnAcrossPlays(byKey, acrossPlayTicks);
 	const byFamily = new Map<string, AchievementTierStats[]>();
 	for (const e of byKey.values()) {
 		const { _tiers, ...stats } = e;
