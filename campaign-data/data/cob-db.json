@@ -97,7 +97,17 @@
         "R2": "win",
         "R3": "win",
         "R4": "loss"
-      }
+      },
+      "choices": [
+        {
+          "id": "choose_setup",
+          "options": [
+            "day",
+            "night"
+          ],
+          "control": "radio"
+        }
+      ]
     },
     {
       "id": "friends_in_low_places",

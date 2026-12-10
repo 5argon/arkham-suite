@@ -138,6 +138,13 @@
         "yes": "Yes",
         "no": "No"
       }
+    },
+    "new_horizons.choose_setup": {
+      "label": "When the investigators searched New Horizons",
+      "options": {
+        "day": "Search during the day",
+        "night": "Search after dark"
+      }
     }
   }
 }
