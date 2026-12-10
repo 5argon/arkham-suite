@@ -376,6 +376,16 @@ export function evaluateInference(
       if (rs.some((r) => r === undefined)) return undefined;
       return false;
     }
+    case 'countOf': {
+      const rs = infer.of.map((s) => evaluateInference(s, state));
+      const held = rs.filter((r) => r === true).length;
+      const open = rs.filter((r) => r === undefined).length;
+      const min = infer.min ?? 0;
+      const max = infer.max ?? Infinity;
+      if (held + open < min || held > max) return false;
+      if (held >= min && held + open <= max) return true;
+      return undefined;
+    }
   }
 }
 
@@ -427,7 +437,7 @@ export function evaluateAchievement(
 function inferUsesExtras(rule: AchievementInference | undefined): boolean {
   if (!rule) return false;
   if (rule.type === 'scenarioChoice' || rule.type === 'ultimatums' || rule.type === 'difficulty') return true;
-  if (rule.type === 'allOf' || rule.type === 'anyOf') return rule.of.some(inferUsesExtras);
+  if (rule.type === 'allOf' || rule.type === 'anyOf' || rule.type === 'countOf') return rule.of.some(inferUsesExtras);
   return false;
 }
 
@@ -442,6 +452,7 @@ function inferUsesExtras(rule: AchievementInference | undefined): boolean {
 export function achievementInferScope(def: AchievementDef): 'log' | 'extra' | 'manual' {
   const hasInfer = Boolean(def.infer || def.itemInfer);
   if (!hasInfer && !def.lifeInfer) return 'manual';
+  if (def.lifeInfer === 'log') return 'log';
   if (def.lifeInfer || inferUsesExtras(def.infer) || Object.values(def.itemInfer ?? {}).some(inferUsesExtras)) return 'extra';
   return 'log';
 }
@@ -483,6 +494,8 @@ function describeRule(rule: AchievementInference, log: CampaignLog): string {
       return `All of: ${rule.of.map((r) => describeRule(r, log)).join(', ')}`;
     case 'anyOf':
       return `Any of the following: ${rule.of.map((r) => describeRule(r, log)).join(', ')}`;
+    case 'countOf':
+      return `${numRange(rule.min, rule.max)} of the following: ${rule.of.map((r) => describeRule(r, log)).join(', ')}`;
   }
 }
 

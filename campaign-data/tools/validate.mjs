@@ -79,7 +79,7 @@ function validate(code) {
       const sm = (db.scenarioMeta || []).find((m) => m.id === inf.scenario);
       if (!sm || !(sm.choices || []).some((c) => c.id === inf.choice))
         bucket.push(`infer ${aid}: unknown scenarioChoice "${inf.scenario}.${inf.choice}"`);
-    } else if (inf.type === 'allOf' || inf.type === 'anyOf') {
+    } else if (inf.type === 'allOf' || inf.type === 'anyOf' || inf.type === 'countOf') {
       (inf.of || []).forEach((s) => checkInfer(s, aid, bucket));
     } else if (!['difficulty', 'ultimatums', 'chaosToken'].includes(inf.type)) {
       bucket.push(`infer ${aid}: unknown type "${inf.type}"`);

@@ -521,8 +521,11 @@ export interface AchievementDef {
    * Auto-derivable only by a consumer that holds the player's per-scenario "Extra" inputs, not from
    * the campaign log alone (see {@link achievementInferScope}). Example: TSK's "Trust Nobody /
    * Everybody" — the "never removing a token" half needs the Extra-recorded acts of trust/secrecy.
+   * `'log'` marks one the consumer works out from the campaign record alone, with a rule this
+   * format can't express (across plays, or by the investigators played): FHV's Unshattered and
+   * Captivating Scream.
    */
-  lifeInfer?: boolean;
+  lifeInfer?: boolean | 'log';
   /**
    * A prerequisite for a *manually* tracked achievement: the recorded log state
    * the player must have if they legitimately earned it. Unlike `infer`, this
@@ -593,7 +596,10 @@ export type AchievementInference =
   /** All sub-rules hold. */
   | { type: 'allOf'; of: AchievementInference[] }
   /** Any sub-rule holds. */
-  | { type: 'anyOf'; of: AchievementInference[] };
+  | { type: 'anyOf'; of: AchievementInference[] }
+  /** How many sub-rules hold is within range (e.g. FHV "Dancing Queen" = at least 4 of the
+   *  "shared a dance" notes). */
+  | { type: 'countOf'; of: AchievementInference[]; min?: number; max?: number };
 
 // ---------------------------------------------------------------------------
 // Special interactions (roster-gated flavor moments)
