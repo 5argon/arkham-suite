@@ -1,88 +1,35 @@
-<!-- @component Smoke and Mirrors: which suspects were interrogated, who was revealed as the harbinger, whether the cult was found, and the most interrogated in one play. -->
+<!-- @component Smoke and Mirrors: each suspect in a table (interrogated, the harbinger, unmasked in Queen of Ash), whether the cult was found, and the plays that interrogated the most suspects. -->
 <script lang="ts">
-	import {
-		BOA_MARK_OF_ELOKOSS_CODE,
-		BOA_SUSPECTS,
-		type CampaignBoa
-	} from '$lib/campaign/campaigns/boa';
-	import { difficultyLabel, nTimes, tallyDetail } from '$lib/campaign/utils/difficulty';
+	import { BOA_SUSPECTS, type CampaignBoa } from '$lib/campaign/campaigns/boa';
+	import { cardByCode } from '$lib/card-data';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
-		LitTileGrid,
-		SectionLabel,
 		StatNumbers,
-		type LitTile
+		TimesCount,
+		WidgetTable,
+		widgetTableCell
 	} from '$lib/components/profile/_primitives';
+	import { CardLine } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
-
+	import RankedPlaysTable from '../RankedPlaysTable.svelte';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
 
 	let { blob: boa, ctx }: CampaignWidgetProps<CampaignBoa> = $props();
 
 	const sm = $derived(boa?.smokeAndMirrors);
-	const interrogated = $derived<LitTile[]>(
-		BOA_SUSPECTS.map(({ id, code }) => {
-			const t = boa?.suspects[id].interrogated;
-			return {
-				id,
-				code,
-				count: t?.total ?? 0,
-				detail: tallyDetail(t, m.campaign_boa_never_detail, (times) =>
-					m.campaign_boa_interrogated_detail({ times })
-				)
-			};
-		})
-	);
-	const harbinger = $derived<LitTile[]>(
-		BOA_SUSPECTS.map(({ id, code }) => {
-			const s = boa?.suspects[id];
-			const n = s?.harbinger.total ?? 0;
-			const unmasked = s?.unmaskedInFinale.total ?? 0;
-			const detail = [
-				n ? m.campaign_boa_harbinger_detail({ times: nTimes(n) }) : m.campaign_boa_never_detail(),
-				unmasked ? m.campaign_boa_harbinger_unmasked_detail({ times: nTimes(unmasked) }) : ''
-			]
-				.filter(Boolean)
-				.join(' · ');
-			return { id, code, count: n, detail };
-		})
-	);
+	const columns = [
+		{ label: m.campaign_boa_col_suspect() },
+		{ label: m.campaign_boa_interrogated_heading(), align: 'right' as const },
+		{ label: m.campaign_boa_harbinger_heading(), align: 'right' as const },
+		{ label: m.campaign_boa_servant_unmasked(), align: 'right' as const }
+	];
 </script>
 
-<ScenarioInfo
-	{ctx}
-	headerCards={[{ code: BOA_MARK_OF_ELOKOSS_CODE, tone: 'danger', objectTop: true }]}
-	empty={sm?.played.total ? null : m.campaign_boa_smoke_empty()}
->
+<ScenarioInfo {ctx} empty={sm?.played.total ? null : m.campaign_boa_smoke_empty()}>
 	{#snippet stats()}
-		<!-- Two 3-wide grids side by side need ~34rem; narrower, one above the other. -->
-		<div class="@container">
-			<div class="grid grid-cols-1 gap-4 @xl:grid-cols-2">
-				<div>
-					<SectionLabel variant="heading" align="center"
-						>{m.campaign_boa_interrogated_heading()}</SectionLabel
-					>
-					<LitTileGrid tiles={interrogated} objectTop />
-				</div>
-				<div>
-					<SectionLabel variant="heading" align="center"
-						>{m.campaign_boa_harbinger_heading()}</SectionLabel
-					>
-					<LitTileGrid tiles={harbinger} objectTop />
-				</div>
-			</div>
-		</div>
 		<StatNumbers
 			rows={[
-				{
-					heading: m.campaign_boa_most_interrogated_heading(),
-					stats: (sm?.bestInterrogated ?? []).map((b) => ({
-						value: b.interrogated,
-						label: difficultyLabel(b.difficulty)
-					}))
-				},
 				[
-					{ value: sm?.totalInterrogated, label: m.campaign_boa_total_interrogated() },
 					{ tally: sm?.foundTheCult, label: m.campaign_boa_found_cult() },
 					{ tally: sm?.searchFailed, label: m.campaign_boa_search_failed() }
 				],
@@ -95,5 +42,36 @@
 				}
 			]}
 		/>
+		<WidgetTable {columns} rows={[...BOA_SUSPECTS]} key={(s) => s.id}>
+			{#snippet row(s)}
+				{@const card = cardByCode(s.code)}
+				{@const name = card?.name ?? s.code}
+				{@const t = boa?.suspects[s.id]}
+				<td class="{widgetTableCell} align-middle">
+					{#if card}<CardLine {card} hideQuantity />{:else}{name}{/if}
+				</td>
+				<td class="{widgetTableCell} text-right align-middle tabular-nums">
+					<TimesCount
+						tally={t?.interrogated}
+						label="{name} — {m.campaign_boa_interrogated_heading()}"
+					/>
+				</td>
+				<td class="{widgetTableCell} text-right align-middle tabular-nums">
+					<TimesCount tally={t?.harbinger} label="{name} — {m.campaign_boa_harbinger_heading()}" />
+				</td>
+				<td class="{widgetTableCell} text-right align-middle tabular-nums">
+					<TimesCount
+						tally={t?.unmaskedInFinale}
+						label="{name} — {m.campaign_boa_servant_unmasked()}"
+					/>
+				</td>
+			{/snippet}
+		</WidgetTable>
 	{/snippet}
+	<!-- Every tracked difficulty's 3 ranks, empty ones included. -->
+	<RankedPlaysTable
+		top={sm?.mostInterrogated ?? []}
+		heading={m.campaign_boa_most_interrogated_heading()}
+		scoreLabel={m.campaign_boa_interrogated_heading()}
+	/>
 </ScenarioInfo>

@@ -1,10 +1,11 @@
-/** Each FHV outcome passport's logged forks (`FHV_PASSPORTS`) under short labels and headings. */
+/** Each FHV outcome passport's logged forks (`FHV_PASSPORTS`) under short labels and headings; a
+ *  fork without a label is worded as the campaign log records it. */
 import { fhvVillagerName } from '$lib/campaign/campaigns/fhv';
 import * as m from '$lib/paraglide/messages.js';
 
 export interface FhvViewGroup {
 	heading?: () => string;
-	stats: { key: string; label: () => string }[];
+	stats: { key: string; label?: () => string }[];
 }
 
 const villager = (id: string) => () => fhvVillagerName(id);
@@ -114,10 +115,10 @@ export const FHV_SCENARIO_VIEWS: Record<string, FhvViewGroup[]> = {
 		{
 			heading: m.campaign_fhv_hollow_bear_heading,
 			stats: [
-				{ key: 'campaign_notes.the_bear_was_wounded', label: m.campaign_fhv_sv_bear_wounded },
-				{ key: 'judith.judith_saved_your_ass', label: villager('judith') },
-				{ key: 'theo.theo_distracted_the_bear', label: villager('theo') },
-				{ key: 'rachel.mother_rachel_intervened', label: villager('rachel') }
+				{ key: 'campaign_notes.the_bear_was_wounded' },
+				{ key: 'judith.judith_saved_your_ass' },
+				{ key: 'theo.theo_distracted_the_bear' },
+				{ key: 'rachel.mother_rachel_intervened' }
 			]
 		}
 	],

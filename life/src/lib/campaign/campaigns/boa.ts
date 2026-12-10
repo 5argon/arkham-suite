@@ -1,8 +1,8 @@
 /** The Brethren of Ash: the Servant of Flame and its harbinger, the Smoke and Mirrors manhunt, and the four endings of Queen of Ash. */
-import { orderedDifficulties } from '../utils/difficulty';
 import type { Tally } from '../utils/tally';
 import { bumpTally, emptyTally } from '../utils/tally';
-import { bestPerTier, tallyNotes, tallyPlays, type Play } from '../records/play';
+import { tallyNotes, tallyPlays, type Play } from '../records/play';
+import { rankPlays, type RankedPlays } from '../records/play-ref';
 import { rewardFor } from '../rewards/reward-defs';
 import { tallyReward } from '../rewards/rewards';
 import {
@@ -30,8 +30,6 @@ export const BOA_SUSPECTS = [
 export type BoaSuspectId = (typeof BOA_SUSPECTS)[number]['id'];
 
 export const BOA_SERVANT_CODE = '12114';
-export const BOA_ARMITAGE_CODE = '12115';
-export const BOA_MARK_OF_ELOKOSS_CODE = '12137';
 export const BOA_ELOKOSS_CODE = '12179';
 
 /** Read when the Servant of Flame is defeated in Queen of Ash. */
@@ -62,8 +60,6 @@ export interface CampaignBoa extends CampaignBlobBase {
 	spreadingFlames: {
 		saved: Tally;
 		burned: Tally;
-		/** The masked pursuer was never defeated: no resolution. */
-		pursuerGotAway: Tally;
 	};
 	smokeAndMirrors: {
 		/** Plays that reached the scenario's end. */
@@ -74,20 +70,12 @@ export interface CampaignBoa extends CampaignBlobBase {
 		scouredArkham: Tally;
 		/** All six Elite enemies in the victory display. */
 		stirredUpTrouble: Tally;
-		/** Suspects interrogated across every play. */
-		totalInterrogated: number;
-		/** The most suspects interrogated in one play, per difficulty in difficulty order. */
-		bestInterrogated: { difficulty: string; interrogated: number }[];
+		/** The 3 plays per difficulty that interrogated the most suspects. */
+		mostInterrogated: RankedPlays;
 	};
 	queenOfAsh: {
 		/** Best first. */
 		endings: FinaleEnding[];
-		/** Each investigator began with 1 clue: scoured Arkham for answers. */
-		headStart: Tally;
-		/** Cultists waited in the sewers: stirred up trouble. */
-		ambushed: Tally;
-		/** 1 extra doom on the agenda: the search failed. */
-		extraDoom: Tally;
 		/** Resolutions 1–3 earn the Collector campaign reward card. */
 		collector: Tally;
 	};
@@ -121,7 +109,6 @@ export const buildBoa = defineCampaignBuilder<CampaignBoa>('boa', (plays, log) =
 		};
 
 	const reachedSmoke = (p: Play) => SMOKE_ENDINGS.some((note) => p.has(note));
-	const reachedQueen = (p: Play) => QUEEN_ENDINGS.some((e) => p.has(e.ending));
 	const interrogatedIn = (p: Play) => BOA_SUSPECTS.filter((s) => p.has(codexNote(s.codex))).length;
 
 	for (const p of plays) {
@@ -134,7 +121,6 @@ export const buildBoa = defineCampaignBuilder<CampaignBoa>('boa', (plays, log) =
 			}
 		}
 	}
-	const bestByDifficulty = bestPerTier(plays, (p) => (reachedSmoke(p) ? interrogatedIn(p) : null));
 
 	return {
 		suspects,
@@ -148,11 +134,7 @@ export const buildBoa = defineCampaignBuilder<CampaignBoa>('boa', (plays, log) =
 			...tallyNotes(plays, {
 				saved: 'saved_miskatonic_university',
 				burned: 'miskatonic_university_burned'
-			}),
-			pursuerGotAway: tallyPlays(
-				plays,
-				(p) => p.has('miskatonic_university_burned') && !p.has('defeated_their_masked_pursuer')
-			)
+			})
 		},
 		smokeAndMirrors: {
 			played: tallyPlays(plays, reachedSmoke),
@@ -162,17 +144,12 @@ export const buildBoa = defineCampaignBuilder<CampaignBoa>('boa', (plays, log) =
 				scouredArkham: 'scoured_arkham_for_answers',
 				stirredUpTrouble: 'stirred_up_trouble'
 			}),
-			totalInterrogated: plays.reduce((n, p) => n + interrogatedIn(p), 0),
-			bestInterrogated: orderedDifficulties(bestByDifficulty).map((difficulty) => ({
-				difficulty,
-				interrogated: bestByDifficulty[difficulty]
-			}))
+			mostInterrogated: rankPlays(plays, (p) => (reachedSmoke(p) ? interrogatedIn(p) : null), {
+				order: 'most'
+			})
 		},
 		queenOfAsh: {
 			endings: tallyFinaleEndings(plays, log, QUEEN_ENDINGS),
-			headStart: tallyPlays(plays, (p) => reachedQueen(p) && p.has('scoured_arkham_for_answers')),
-			ambushed: tallyPlays(plays, (p) => reachedQueen(p) && p.has('stirred_up_trouble')),
-			extraDoom: tallyPlays(plays, (p) => reachedQueen(p) && p.has('failed_in_their_search')),
 			collector: tallyReward(COLLECTOR, plays)
 		}
 	};

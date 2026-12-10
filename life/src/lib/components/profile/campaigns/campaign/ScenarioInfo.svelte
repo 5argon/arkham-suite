@@ -1,7 +1,7 @@
 <!--
 @component
 A scenario passport: plays and Succeed/Failed in the corner, resolutions reached and the reward
-highscore, the caller's `stats`, the scenario's achievements, then `children`. The scenario's name
+highscore, the caller's `stats`, the scenario's achievements (and `achievements`), then `children`. The scenario's name
 and icon are on the widget frame. Under log-only the plays, results and resolutions are what the
 campaign log alone tells, and the highscore hides. When the profile hides scenario outcomes, the
 corner shows plays in place of Succeed and Failed.
@@ -44,7 +44,7 @@ corner shows plays in place of Succeed and Failed.
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import CornerStat from './CornerStat.svelte';
-	import WidgetAchievements from './WidgetAchievements.svelte';
+	import WidgetAchievements, { achievementsOf } from './WidgetAchievements.svelte';
 	import ResolutionChips from './ResolutionChips.svelte';
 
 	let {
@@ -55,6 +55,7 @@ corner shows plays in place of Succeed and Failed.
 		hideResolutions = false,
 		hideVp = false,
 		empty = null,
+		achievements = [],
 		headerCards = [],
 		headerMeta,
 		cornerExtra,
@@ -72,6 +73,8 @@ corner shows plays in place of Succeed and Failed.
 		hideVp?: boolean;
 		/** Shown instead of `stats` when set. */
 		empty?: string | null;
+		/** More achievement ids listed after the scenario's own, such as an ending's. */
+		achievements?: readonly string[];
 		headerCards?: HeaderCard[];
 		headerMeta?: Snippet;
 		cornerExtra?: Snippet;
@@ -91,7 +94,9 @@ corner shows plays in place of Succeed and Failed.
 		const tagged = new Set(
 			(log?.db.achievements ?? []).filter((a) => a.scenario === scenarioId).map((a) => a.id)
 		);
-		return ctx.achievements.filter((a) => tagged.has(a.id));
+		const own = ctx.achievements.filter((a) => tagged.has(a.id));
+		const more = achievementsOf(ctx, achievements).filter((a) => !tagged.has(a.id));
+		return [...own, ...more];
 	});
 
 	const resolutionIds = $derived(stat?.resolutions ?? []);

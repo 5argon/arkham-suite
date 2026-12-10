@@ -1,6 +1,7 @@
-/** The Web of Dreams (The Dream-Eaters B): the Steps of the Bridge track and each scenario's logged
- *  decisions. The threads shared with The Dream-Quest ride on `shared`. */
-import { tallyNotes, tallyPlays, type Play } from '../records/play';
+/** The Web of Dreams (The Dream-Eaters B): the Steps of the Bridge scoreboard and each scenario's
+ *  logged decisions. The threads shared with The Dream-Quest ride on `shared`. */
+import { tallyNotes, type Play } from '../records/play';
+import { rankPlays, type RankedPlays } from '../records/play-ref';
 import type { Tally } from '../utils/tally';
 import {
 	defineCampaignBuilder,
@@ -8,33 +9,22 @@ import {
 	type CampaignBlobBase,
 	type FinaleEnding
 } from './define';
-import {
-	buildTdeShared,
-	countTrack,
-	countValues,
-	TDEB_FAMILY,
-	type CampaignTdeShared,
-	type CountTrack
-} from './tde-shared';
+import { buildTdeShared, TDEB_FAMILY, type CampaignTdeShared } from './tde-shared';
 
 const STEPS = 'steps_of_the_bridge';
+const FINALE = 'weaver_of_the_cosmos';
 
-/** Weaver of the Cosmos places doom by the Steps of the Bridge: each band's lowest count, band
- *  index = doom placed. */
-const STEPS_BAND_FLOORS = [0, 3, 6, 9, 12];
-
-export interface StepsBand {
-	doom: number;
-	from: number;
-	/** Null for the open top band. */
-	to: number | null;
-	plays: Tally;
+/** The doom Weaver of the Cosmos places for a Steps of the Bridge count: 1 for every 3 Steps, at
+ *  most 4. */
+export function stepsDoom(steps: number): number {
+	return Math.min(4, Math.floor(steps / 3));
 }
 
 export interface CampaignTdeb extends CampaignBlobBase {
 	shared: CampaignTdeShared;
-	/** Every doom band in order, with the plays that ended in it. */
-	stepsOfTheBridge: CountTrack & { bands: StepsBand[] };
+	/** The 3 plays per difficulty that reached Weaver of the Cosmos with the fewest Steps of the
+	 *  Bridge (the fewer, the less doom it places). */
+	fewestSteps: RankedPlays;
 	wakingNightmare: {
 		doctorJoined: Tally;
 		doctorStayed: Tally;
@@ -48,27 +38,17 @@ export interface CampaignTdeb extends CampaignBlobBase {
 		 *  the Dreamlands or never escaping; otherwise the bridge was completed. */
 		endings: FinaleEnding[];
 		trappedInRealm: Tally;
-		spiderQueen: Tally;
 	};
 }
 
-function stepsBands(plays: readonly Play[]): StepsBand[] {
-	return STEPS_BAND_FLOORS.map((from, doom) => {
-		const next = STEPS_BAND_FLOORS[doom + 1];
-		const to = next === undefined ? null : next - 1;
-		const inBand = (p: Play) => {
-			const n = p.count(STEPS);
-			return n !== undefined && n >= from && (to === null || n <= to);
-		};
-		return { doom, from, to, plays: tallyPlays(plays, inBand) };
-	});
-}
+/** The Steps a play brought to Weaver of the Cosmos; null before it got there. */
+const stepsAtFinale = (p: Play) =>
+	p.resolution(FINALE) === undefined ? null : (p.count(STEPS) ?? 0);
 
 export const buildTdeb = defineCampaignBuilder<CampaignTdeb>(TDEB_FAMILY, (plays, log) => {
-	const steps = countValues(plays, STEPS);
 	return {
 		shared: buildTdeShared(plays, TDEB_FAMILY),
-		stepsOfTheBridge: { ...countTrack(steps), bands: stepsBands(plays) },
+		fewestSteps: rankPlays(plays, stepsAtFinale, { order: 'fewest' }),
 		wakingNightmare: tallyNotes(plays, {
 			doctorJoined: 'doctor_joined_investigation',
 			doctorStayed: 'doctor_stayed_with_patients',
@@ -84,10 +64,7 @@ export const buildTdeb = defineCampaignBuilder<CampaignTdeb>(TDEB_FAMILY, (plays
 				{ id: 'never', resolutions: ['R1'], ending: 'never_escaped' },
 				{ id: 'completed', resolutions: ['R2', 'no_resolution'], ending: 'bridge_was_completed' }
 			]),
-			...tallyNotes(plays, {
-				trappedInRealm: 'trapped_in_atlach_nachas_realm',
-				spiderQueen: 'hidden.spider_queen'
-			})
+			...tallyNotes(plays, { trappedInRealm: 'trapped_in_atlach_nachas_realm' })
 		}
 	};
 });

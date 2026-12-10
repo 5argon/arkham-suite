@@ -1,42 +1,39 @@
-<!-- @component The 15 flashbacks, grouped by the scenario they are recovered in and lit by how often. -->
+<!-- @component The 15 memories in a table by the scenario that recovers them, each with how many plays recovered it; the plays that recovered the most, and the achievement for recovering them all. -->
 <script lang="ts">
 	import { TIC_MEMORIES, type CampaignTic } from '$lib/campaign/campaigns/tic';
-	import { scenarioName } from '$lib/campaign/records/campaign-log-source';
+	import { logText, scenarioName } from '$lib/campaign/records/campaign-log-source';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
-		LitTileGrid,
-		SectionLabel,
 		StatNumbers,
-		WidgetEmpty
+		TimesCount,
+		WidgetEmpty,
+		WidgetTable,
+		widgetTableCell
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
-	import { ticMemoryTiles } from './tic-tiles';
+	import RankedPlaysTable from '../RankedPlaysTable.svelte';
+	import ScenarioNameCell from '../ScenarioNameCell.svelte';
+	import WidgetAchievements, { achievementsOf } from '../WidgetAchievements.svelte';
 
-	let { blob: tic }: CampaignWidgetProps<CampaignTic> = $props();
+	let { blob: tic, ctx }: CampaignWidgetProps<CampaignTic> = $props();
 
-	const SCENARIOS = [...new Set(TIC_MEMORIES.map((mem) => mem.scenario))];
-	/**
-	 * One column per flashback (a scenario has at most 4). Four 5rem tiles need 22.25rem, so on a
-	 * phone those scenarios go two by two instead of shrinking their tiles under the count badge.
-	 */
-	const COLS = [
-		'grid-cols-1',
-		'grid-cols-1',
-		'grid-cols-2',
-		'grid-cols-3',
-		'grid-cols-2 @min-[22rem]:grid-cols-4'
-	];
-	const groups = $derived(
-		SCENARIOS.map((scenario) => ({
-			scenario,
-			heading: scenarioName('tic', scenario),
-			tiles: ticMemoryTiles(tic, scenario)
+	const rows = $derived(
+		TIC_MEMORIES.map((mem, i) => ({
+			...mem,
+			first: i === 0 || TIC_MEMORIES[i - 1].scenario !== mem.scenario,
+			label: logText('tic', `memories_recovered.${mem.id}`),
+			tally: tic?.memories.each[mem.id]
 		}))
 	);
+	const columns = [
+		{ label: m.campaign_tic_mem_col_scenario() },
+		{ label: m.campaign_tic_mem_col_memory() },
+		{ label: m.campaign_tic_mem_col_recovered(), align: 'right' as const }
+	];
 </script>
 
-{#if tic?.memories.distinct}
-	<div class="space-y-4">
+<div class="space-y-4">
+	{#if tic?.memories.distinct}
 		<StatNumbers
 			rows={[
 				[
@@ -44,25 +41,34 @@
 						value: tic.memories.distinct,
 						of: TIC_MEMORIES.length,
 						label: m.campaign_tic_mem_distinct()
-					},
-					{ tally: tic.memories.all, label: m.campaign_tic_mem_all_label() }
+					}
 				]
 			]}
 		/>
-		<!-- Each scenario's flashbacks in one row; the scenarios wrap side by side, tiles lined up along the bottom. -->
-		<div class="flex flex-wrap items-end justify-center gap-x-6 gap-y-4">
-			{#each groups as g (g.scenario)}
-				<!-- LitTileGrid is a size container, so the group is sized to its 5rem tiles and 0.75rem gaps, and wide enough for its heading. -->
-				<div
-					class="max-w-full"
-					style:width="max(9.5rem, calc({g.tiles.length} * 5rem + {g.tiles.length - 1} * 0.75rem))"
+		<WidgetTable {columns} {rows} key={(r) => r.id}>
+			{#snippet row(r)}
+				{#if r.first}
+					<ScenarioNameCell scenarioId={r.scenario} name={scenarioName('tic', r.scenario)} />
+				{:else}
+					<td class={widgetTableCell}></td>
+				{/if}
+				<td
+					class="{widgetTableCell} {r.tally?.total
+						? 'text-black dark:text-white'
+						: 'text-primary-400'}">{r.label}</td
 				>
-					<SectionLabel variant="heading" align="center">{g.heading}</SectionLabel>
-					<LitTileGrid tiles={g.tiles} colsClass={COLS[g.tiles.length]} />
-				</div>
-			{/each}
-		</div>
-	</div>
-{:else}
-	<WidgetEmpty>{m.campaign_tic_mem_empty()}</WidgetEmpty>
-{/if}
+				<td class="{widgetTableCell} text-right tabular-nums">
+					<TimesCount tally={r.tally} label={r.label} />
+				</td>
+			{/snippet}
+		</WidgetTable>
+		<RankedPlaysTable
+			top={tic.memories.mostRecovered}
+			heading={m.campaign_tic_mem_most()}
+			scoreLabel={m.campaign_tic_mem_most_col()}
+		/>
+	{:else}
+		<WidgetEmpty>{m.campaign_tic_mem_empty()}</WidgetEmpty>
+	{/if}
+	<WidgetAchievements achievements={achievementsOf(ctx, ['wake_up'])} />
+</div>

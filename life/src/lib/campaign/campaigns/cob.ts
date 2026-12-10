@@ -1,15 +1,18 @@
-/** Children of Blood: Julia Stern's fate, the hunt for Zburamoarte, the Blood Money party, the epilogue and the blood tokens left in the bag. */
+/** Children of Blood: the hunt for Zburamoarte, the Blood Money party and the campaign's endings, the epilogue and the blood tokens left in the bag. */
 import type { Tally } from '../utils/tally';
-import { extentOf, type Extent } from '../utils/tally';
+import { COB_FAILED_BUT_WON_KEY } from '../outcomes/clear-status';
 import { tallyNotes, tallyPlays, type Play } from '../records/play';
+import { rankPlays, type RankedPlays } from '../records/play-ref';
 import { rewardFor } from '../rewards/reward-defs';
 import { tallyReward } from '../rewards/rewards';
-import { defineCampaignBuilder, type CampaignBlobBase } from './define';
+import {
+	defineCampaignBuilder,
+	tallyFinaleEndings,
+	type CampaignBlobBase,
+	type FinaleEnding
+} from './define';
 
-/** Julia Stern's River of Blood copy at Standard; each difficulty sets aside its own. */
-export const COB_JULIA_CODE = '13025';
 export const COB_ZBURAMOARTE_CODE = '13059';
-export const COB_WILKES_CODE = '13084';
 export const COB_PRISCILLA_CODE = '13083';
 
 const BLOOD_TOKEN = 'blood';
@@ -17,13 +20,15 @@ const CHOSEN = rewardFor('cob', 'blood_money')!;
 /** Read when Priscilla Thomas has 4 or more horror and walks away from the deal. */
 const PRISCILLA_WALKED_AWAY = 'hidden.priscilla_done';
 
+/** Blood Money's endings. Resolution 2 records the same note as a loss and still wins, which only
+ *  an R2 entered on the Extra tab tells apart. */
+const FINALE_ENDINGS = [
+	{ id: 'stopped', ending: 'stopped_the_children_of_blood', resolutions: ['R1'] },
+	{ id: 'failedButWon', ending: COB_FAILED_BUT_WON_KEY, resolutions: ['R2'], nonLog: true },
+	{ id: 'failed', ending: 'failed_to_stop_the_children_of_blood', resolutions: ['no_resolution'] }
+];
+
 export interface CampaignCob extends CampaignBlobBase {
-	riverOfBlood: {
-		spared: Tally;
-		killed: Tally;
-		/** No resolution, or Julia slipped away for good (Resolution 3). */
-		failedToStop: Tally;
-	};
 	newHorizons: {
 		completedSearch: Tally;
 		didNotComplete: Tally;
@@ -32,9 +37,9 @@ export interface CampaignCob extends CampaignBlobBase {
 		/** Resolution 4: overwhelmed and dragged into the caves. */
 		leftToTheCultsMercy: Tally;
 	};
+	/** How Blood Money ended the campaign. */
+	endings: FinaleEnding[];
 	bloodMoney: {
-		stopped: Tally;
-		failedToStop: Tally;
 		/** Priscilla Thomas walked away from her deal with Wilkes. */
 		priscillaWalkedAway: Tally;
 		/** An investigator had The Blood Blight: the Chosen of Zburamoarte campaign reward card. */
@@ -46,13 +51,14 @@ export interface CampaignCob extends CampaignBlobBase {
 		arkhamRecovers: Tally;
 		/** Stopped the Children of Blood with Zburamoarte left alive. */
 		rumorsReturn: Tally;
-		/** Failed to stop the Children of Blood. */
-		bloodbath: Tally;
 		/** Arkham recovered with Julia Stern spared: she is seen again on Water Street. */
 		juliaSeenAgain: Tally;
 	};
-	/** [blood] tokens in the chaos bag after Blood Money, over plays that recorded their final bag. */
-	blood: Extent;
+	/** The 3 plays per difficulty that finished with the fewest [blood] tokens in the chaos bag
+	 *  (plays that recorded their final bag). */
+	fewestBlood: RankedPlays;
+	/** The same, with the most. */
+	mostBlood: RankedPlays;
 }
 
 const finished = (p: Play) =>
@@ -64,15 +70,10 @@ function finalBlood(p: Play): number | null {
 	return bag[BLOOD_TOKEN] ?? 0;
 }
 
-export const buildCob = defineCampaignBuilder<CampaignCob>('cob', (plays) => {
+export const buildCob = defineCampaignBuilder<CampaignCob>('cob', (plays, log) => {
 	const recovers = (p: Play) =>
 		p.has('stopped_the_children_of_blood') && p.has('defeated_zburamoarte');
 	return {
-		riverOfBlood: tallyNotes(plays, {
-			spared: 'spared_julia_stern',
-			killed: 'killed_julia_stern',
-			failedToStop: 'failed_to_stop_julia_stern'
-		}),
 		newHorizons: tallyNotes(plays, {
 			completedSearch: 'completed_their_search',
 			didNotComplete: 'did_not_complete_their_search',
@@ -80,11 +81,8 @@ export const buildCob = defineCampaignBuilder<CampaignCob>('cob', (plays) => {
 			leftZburamoarteAlive: 'left_zburamoarte_alive',
 			leftToTheCultsMercy: 'left_to_the_cults_mercy'
 		}),
+		endings: tallyFinaleEndings(plays, log, FINALE_ENDINGS),
 		bloodMoney: {
-			...tallyNotes(plays, {
-				stopped: 'stopped_the_children_of_blood',
-				failedToStop: 'failed_to_stop_the_children_of_blood'
-			}),
 			priscillaWalkedAway: tallyPlays(plays, (p) => p.has(PRISCILLA_WALKED_AWAY)),
 			chosenOfZburamoarte: tallyReward(CHOSEN, plays)
 		},
@@ -94,9 +92,9 @@ export const buildCob = defineCampaignBuilder<CampaignCob>('cob', (plays) => {
 				plays,
 				(p) => p.has('stopped_the_children_of_blood') && !p.has('defeated_zburamoarte')
 			),
-			bloodbath: tallyPlays(plays, (p) => p.has('failed_to_stop_the_children_of_blood')),
 			juliaSeenAgain: tallyPlays(plays, (p) => recovers(p) && p.has('spared_julia_stern'))
 		},
-		blood: extentOf(plays.map(finalBlood))
+		fewestBlood: rankPlays(plays, finalBlood, { order: 'fewest' }),
+		mostBlood: rankPlays(plays, finalBlood, { order: 'most' })
 	};
 });

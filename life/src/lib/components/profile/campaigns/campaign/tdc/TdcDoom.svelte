@@ -1,4 +1,4 @@
-<!-- @component The Doom of Arkham: how the final stand was faced, each ending and the resolution it is, and which neighborhoods flooded. -->
+<!-- @component The Doom of Arkham: how the final stand was faced, each ending and the resolution it is with the achievements for finishing the campaign, which neighborhoods flooded, and the plays that ended with the fewest flooded per difficulty. -->
 <script lang="ts">
 	import { TDC_FLOODED, type CampaignTdc } from '$lib/campaign/campaigns/tdc';
 
@@ -16,12 +16,15 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import EndingsGrid from '../EndingsGrid.svelte';
 	import { labelledEndings } from '../endings';
+	import RankedPlaysTable from '../RankedPlaysTable.svelte';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
 
 	let { blob: tdc, ctx }: CampaignWidgetProps<CampaignTdc> = $props();
 
 	/** Cthulhu (Ancient Evil), the enemy of The Doom of Arkham: Part II. */
 	const CTHULHU_CODE = '11701';
+	/** The achievements for finishing or winning the campaign. */
+	const ENDING_ACHIEVEMENTS = ['one_first_last_job', 'line_in_the_sand', 'expertise'];
 
 	const doom = $derived(tdc?.scenarios.the_doom_of_arkham ?? {});
 	const plays = (key: string) => doom[`campaign_notes.${key}`];
@@ -48,6 +51,7 @@
 
 <ScenarioInfo
 	{ctx}
+	achievements={ENDING_ACHIEVEMENTS}
 	showPlays
 	headerCards={[{ code: CTHULHU_CODE, tone: 'danger', objectTop: true }]}
 	empty={hasData ? null : m.campaign_tdc_doom_empty()}
@@ -69,14 +73,20 @@
 			campaignCode={ctx.family}
 			heading={m.campaign_tdc_doom_endings_heading()}
 		/>
-		{#if flooded}
-			<div>
-				<SectionLabel variant="heading" align="center"
-					>{m.campaign_tdc_doom_flooded_heading()}</SectionLabel
-				>
-				<LitTileGrid tiles={floodTiles} colsClass="grid-cols-4 @3xl:grid-cols-7" />
-			</div>
-		{/if}
-		<WidgetNote>{m.campaign_tdc_doom_note()}</WidgetNote>
 	{/snippet}
+	{#if flooded}
+		<div>
+			<SectionLabel variant="heading" align="center"
+				>{m.campaign_tdc_doom_flooded_heading()}</SectionLabel
+			>
+			<LitTileGrid tiles={floodTiles} colsClass="grid-cols-4 @3xl:grid-cols-7" />
+		</div>
+	{/if}
+	<WidgetNote>{m.campaign_tdc_doom_note()}</WidgetNote>
+	<!-- Every tracked difficulty's 3 ranks, empty ones included. -->
+	<RankedPlaysTable
+		top={tdc?.fewestFlooded ?? []}
+		heading={m.campaign_tdc_doom_fewest_flooded()}
+		scoreLabel={m.campaign_tdc_doom_flooded_col()}
+	/>
 </ScenarioInfo>

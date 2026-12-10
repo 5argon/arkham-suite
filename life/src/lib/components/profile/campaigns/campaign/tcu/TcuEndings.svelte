@@ -9,7 +9,6 @@
 	import { labelledEndings } from '../endings';
 	import RankedPlaysTable from '../RankedPlaysTable.svelte';
 	import ScenarioInfo from '../ScenarioInfo.svelte';
-	import WidgetAchievements, { achievementsOf } from '../WidgetAchievements.svelte';
 	import ScenarioVersionTable from '../ScenarioVersionTable.svelte';
 	import { hasVersionTable } from '../version-table';
 
@@ -37,7 +36,11 @@
 	);
 </script>
 
-<ScenarioInfo {ctx} empty={hasData ? null : m.campaign_tcu_end_empty()}>
+<ScenarioInfo
+	{ctx}
+	achievements={ENDING_ACHIEVEMENTS}
+	empty={hasData ? null : m.campaign_tcu_end_empty()}
+>
 	{#snippet stats()}
 		<StatNumbers rows={[{ heading: m.campaign_tcu_end_ritual_heading(), stats: ritual }]} />
 		<EndingsGrid
@@ -45,14 +48,13 @@
 			campaignCode={ctx.family}
 			heading={m.campaign_tcu_end_finale_heading()}
 		/>
-		<WidgetAchievements achievements={achievementsOf(ctx, ENDING_ACHIEVEMENTS)} />
-		<ScenarioVersionTable
-			{ctx}
-			title={m.campaign_tcu_pathwinds_heading()}
-			label={(tally) => m.campaign_tcu_pathwinds_row({ tally })}
-			showSucceedFailed
-		/>
 	{/snippet}
+	<ScenarioVersionTable
+		{ctx}
+		title={m.campaign_tcu_pathwinds_heading()}
+		label={(tally) => m.campaign_tcu_pathwinds_row({ tally })}
+		showSucceedFailed
+	/>
 	<!-- Every tracked difficulty's 3 ranks, empty ones included, even before the first play. -->
 	<RankedPlaysTable
 		top={tcu?.mostPathWinds ?? []}

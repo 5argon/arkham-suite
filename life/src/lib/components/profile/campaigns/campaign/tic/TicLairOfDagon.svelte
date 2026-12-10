@@ -1,4 +1,4 @@
-<!-- @component The Lair of Dagon: whether Dagon woke, the gatekeeper, and the Order's ritual. -->
+<!-- @component The Lair of Dagon: whether Dagon woke, the gatekeeper, the Order's ritual, and the achievement for never waking Dagon or Hydra. -->
 <script lang="ts">
 	import type { CampaignTic } from '$lib/campaign/campaigns/tic';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
@@ -11,7 +11,7 @@
 	const d = $derived(tic?.lairOfDagon);
 </script>
 
-<ScenarioInfo {ctx}>
+<ScenarioInfo {ctx} achievements={['dont_wake_daddy']}>
 	{#snippet stats()}
 		<StatNumbers
 			empty={m.campaign_tic_lod_empty()}

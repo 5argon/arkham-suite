@@ -1,8 +1,8 @@
 /** The Drowned City: the expedition's direction, the alien glyphs and eldritch artifacts, the side
  *  tasks, each scenario's logged forks, the Sepulchre gate and the flooding of Arkham. */
-import { canonInvestigator } from '../decks/card-identity';
 import { tallyNotes, tallyPlays, type Play } from '../records/play';
-import { investigatorCounts, subjectPicks, subjectSet } from '../records/subject';
+import { rankPlays, type RankedPlays } from '../records/play-ref';
+import { subjectPicks } from '../records/subject';
 import { recentFirst, type Tally } from '../utils/tally';
 import {
 	defineCampaignBuilder,
@@ -73,10 +73,6 @@ export const TDC_TASKS: { id: string; code: string }[] = [
 	{ id: 'plumb_the_depths', code: '11760a' }
 ];
 
-/** Task progress that earns `obligations`. */
-const OBLIGATIONS_PROGRESS = 5;
-const TASK_PROGRESS = 'task_progress';
-
 export const TDC_FLOODED: string[] = [
 	'downtown',
 	'easttown',
@@ -124,6 +120,9 @@ export const TDC_OUTCOMES: Record<string, string[][]> = {
 	the_doom_of_arkham: [['campaign_notes.stood_together', 'campaign_notes.your_allies_have_a_plan']]
 };
 
+/** The scenario holding the finale's resolutions. */
+const DOOM_FINALE = 'the_doom_of_arkham_part_2';
+
 /** The Doom of Arkham: Part II's endings, best first. */
 const DOOM_ENDINGS: FinaleEndingRule[] = [
 	{ id: 'banished', resolutions: ['R2'], ending: 'cthulhu_was_banished' },
@@ -139,6 +138,10 @@ const DOOM_ENDINGS: FinaleEndingRule[] = [
 		ending: 'cthulhu_annihilated_the_city_of_arkham'
 	}
 ];
+
+/** The play reached the finale's end: a resolution, or an ending in the log. */
+const reachedFinale = (p: Play) =>
+	p.resolution(DOOM_FINALE) !== undefined || DOOM_ENDINGS.some((e) => p.has(e.ending));
 
 /** One side task taken, as the Log tab records it beside the task's progress; newest play first. */
 export interface TdcTaskAssignment {
@@ -158,6 +161,8 @@ export interface CampaignTdc extends CampaignBlobBase {
 		/** Scenario → distinct glyphs of its own ever decrypted. */
 		byScenario: Record<string, number>;
 		allTwentySix: Tally;
+		/** The 3 plays per difficulty that translated the most glyphs. */
+		mostTranslated: RankedPlays;
 	};
 	artifacts: {
 		/** Artifact id → plays. */
@@ -169,17 +174,17 @@ export interface CampaignTdc extends CampaignBlobBase {
 		/** Plays that earned the five artifacts the Sepulchre of the Sleeper checks for: every one but
 		 *  The Horror in Clay, which comes later. */
 		allFive: Tally;
+		/** The 3 plays per difficulty that earned the most artifacts. */
+		mostEarned: RankedPlays;
 	};
-	/** Progress is the subject's own investigators' `task_progress` counters. */
 	tasks: {
-		/** Highest progress one investigator reached. */
-		best: number;
-		/** Every counted investigator's progress, summed over plays. */
-		total: number;
-		/** Plays where one of them reached the `obligations` progress. */
-		obligations: Tally;
 		/** Task id → plays it was picked. */
 		picked: Record<string, Tally>;
+		/** Task id → plays it was completed (`<id>_succeed`, written at Return to Arkham). */
+		completed: Record<string, Tally>;
+		/** The 3 plays per difficulty that completed the most tasks, among plays that reached Return
+		 *  to Arkham. */
+		mostCompleted: RankedPlays;
 		assignments: TdcTaskAssignment[];
 	};
 	sepulchre: { halted: Tally; didNotConfront: Tally; innerSanctum: Tally };
@@ -189,6 +194,9 @@ export interface CampaignTdc extends CampaignBlobBase {
 	doomEndings: FinaleEnding[];
 	/** Neighborhood → plays it flooded. */
 	flooded: Record<string, Tally>;
+	/** The 3 plays per difficulty that reached The Doom of Arkham: Part II with the fewest
+	 *  neighborhoods flooded. */
+	fewestFlooded: RankedPlays;
 }
 
 /** Id → plays where `hit`, for the ids hit at least once. */
@@ -203,19 +211,6 @@ function tallyIds(
 		if (t.total) out[id] = t;
 	}
 	return out;
-}
-
-/** The subject's `task_progress` counters in one play. The counter is per investigator
- *  (`task_progress.<code>`, or `.all` when the play had no roster); a play without the subject's
- *  investigators can't be scoped, so all of its counters count. */
-function subjectTaskProgress(p: Play): number[] {
-	const subject = subjectSet(p);
-	return investigatorCounts(p, TASK_PROGRESS)
-		.filter(
-			({ investigator }) =>
-				!subject.size || investigator === 'all' || subject.has(canonInvestigator(investigator))
-		)
-		.map(({ count }) => count);
 }
 
 /** The subject's picks; an investigator-less pick stays (it can't be scoped), a teammate's goes. */
@@ -235,7 +230,8 @@ export const buildTdc = defineCampaignBuilder<CampaignTdc>('tdc', (plays, log) =
 		if (n) collected[id] = n;
 	}
 	const earned = tallyIds(plays, TDC_ARTIFACTS, (p, id) => p.has(`artifacts_earned.${id}`));
-	const progress = plays.map(subjectTaskProgress);
+	const earnedIn = (p: Play) => TDC_ARTIFACTS.filter((id) => p.has(`artifacts_earned.${id}`));
+	const completedIn = (p: Play) => TDC_TASKS.filter(({ id }) => p.has(`${id}_succeed`));
 
 	return {
 		fold: tallyNotes(plays, { west: 'expedition_headed_west', east: 'expedition_headed_east' }),
@@ -245,7 +241,12 @@ export const buildTdc = defineCampaignBuilder<CampaignTdc>('tdc', (plays, log) =
 			byScenario: Object.fromEntries(
 				TDC_GLYPHS_BY_SCENARIO.map((g) => [g.scenario, g.ids.filter((id) => collected[id]).length])
 			),
-			allTwentySix: tallyPlays(plays, (p) => TDC_GLYPH_IDS.every((id) => glyphsOf(p).has(id)))
+			allTwentySix: tallyPlays(plays, (p) => TDC_GLYPH_IDS.every((id) => glyphsOf(p).has(id))),
+			mostTranslated: rankPlays(
+				plays,
+				(p) => TDC_GLYPH_IDS.filter((id) => glyphsOf(p).has(id)).length || null,
+				{ order: 'most' }
+			)
 		},
 		artifacts: {
 			earned,
@@ -256,18 +257,27 @@ export const buildTdc = defineCampaignBuilder<CampaignTdc>('tdc', (plays, log) =
 			),
 			allFive: tallyPlays(plays, (p) =>
 				CARRIED_ARTIFACTS.every((id) => p.has(`artifacts_earned.${id}`))
-			)
+			),
+			mostEarned: rankPlays(plays, (p) => earnedIn(p).length || null, {
+				order: 'most',
+				cards: (p) => earnedIn(p).map((id) => TDC_ARTIFACT_CODES[id])
+			})
 		},
 		tasks: {
-			best: Math.max(0, ...progress.flat()),
-			total: progress.flat().reduce((sum, n) => sum + n, 0),
-			obligations: tallyPlays(plays, (p) =>
-				subjectTaskProgress(p).some((n) => n >= OBLIGATIONS_PROGRESS)
-			),
 			picked: tallyIds(
 				plays,
 				TDC_TASKS.map((t) => t.id),
 				(p, id) => p.has(`hidden.picked_${id}`)
+			),
+			completed: tallyIds(
+				plays,
+				TDC_TASKS.map((t) => t.id),
+				(p, id) => p.has(`${id}_succeed`)
+			),
+			mostCompleted: rankPlays(
+				plays,
+				(p) => (p.has('hidden.tasks_done') ? completedIn(p).length : null),
+				{ order: 'most', cards: (p) => completedIn(p).map((t) => t.code) }
 			),
 			assignments: recentFirst(plays.flatMap(subjectAssignments))
 		},
@@ -283,6 +293,14 @@ export const buildTdc = defineCampaignBuilder<CampaignTdc>('tdc', (plays, log) =
 			])
 		),
 		doomEndings: tallyFinaleEndings(plays, log, DOOM_ENDINGS),
-		flooded: tallyIds(plays, TDC_FLOODED, (p, id) => p.has(`flooded_neighborhoods.${id}`))
+		flooded: tallyIds(plays, TDC_FLOODED, (p, id) => p.has(`flooded_neighborhoods.${id}`)),
+		fewestFlooded: rankPlays(
+			plays,
+			(p) =>
+				reachedFinale(p)
+					? TDC_FLOODED.filter((id) => p.has(`flooded_neighborhoods.${id}`)).length
+					: null,
+			{ order: 'fewest' }
+		)
 	};
 });

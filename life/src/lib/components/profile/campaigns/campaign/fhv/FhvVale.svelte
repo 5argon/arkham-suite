@@ -1,22 +1,29 @@
-<!-- @component The Vale's cast: each villager's best relationship level and their dance → stood by you → sacrificed → saved arc. -->
+<!-- @component The Vale's cast: each villager's best relationship level and how often they danced, stood by the investigators, sacrificed themselves and were saved; and the relationship achievements. -->
 <script lang="ts">
 	import { FHV_VILLAGERS, fhvVillagerName, type CampaignFhv } from '$lib/campaign/campaigns/fhv';
 	import { portraitUrl } from '$lib/campaign/records/campaign-log-source';
-	import type { Tally } from '$lib/campaign/utils/tally';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
-		ACCENT,
 		CardThumb,
 		COUNT_ACCENT,
-		CountWithBreakdown,
 		StatNumbers,
+		TimesCount,
 		WidgetEmpty,
 		WidgetTable,
 		widgetTableCell
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import WidgetAchievements, { achievementsOf } from '../WidgetAchievements.svelte';
 
-	let { blob: fhv }: CampaignWidgetProps<CampaignFhv> = $props();
+	let { blob: fhv, ctx }: CampaignWidgetProps<CampaignFhv> = $props();
+
+	const RELATIONSHIP_ACHIEVEMENTS = [
+		'life_of_the_party',
+		'best_friends_forever',
+		'know_your_place',
+		'heart_of_steel',
+		'holding_out_for_a_himbo'
+	];
 
 	const rows = $derived(
 		fhv
@@ -39,24 +46,12 @@
 	const columns = [
 		{ label: m.campaign_fhv_vale_col_resident() },
 		{ label: m.campaign_fhv_vale_col_rel(), align: 'right' as const },
-		{ label: m.campaign_fhv_vale_col_danced(), align: 'center' as const },
-		{ label: m.campaign_fhv_vale_col_stood(), align: 'center' as const },
-		{ label: m.campaign_fhv_vale_col_sacrificed(), align: 'center' as const },
-		{ label: m.campaign_fhv_vale_col_saved(), align: 'center' as const }
+		{ label: m.campaign_fhv_vale_col_danced(), align: 'right' as const },
+		{ label: m.campaign_fhv_vale_col_stood(), align: 'right' as const },
+		{ label: m.campaign_fhv_vale_col_sacrificed(), align: 'right' as const },
+		{ label: m.campaign_fhv_vale_col_saved(), align: 'right' as const }
 	];
 </script>
-
-{#snippet mark(t: Tally, accent: string)}
-	{#if t.total > 0}
-		<CountWithBreakdown
-			value={t.total > 1 ? `×${t.total}` : '●'}
-			tally={t}
-			class="{accent} font-semibold tabular-nums"
-		/>
-	{:else}
-		<span class="text-primary-300 dark:text-primary-600">○</span>
-	{/if}
-{/snippet}
 
 {#if rows.some((r) => r.engaged)}
 	<div class="space-y-4">
@@ -84,13 +79,11 @@
 						>{r.score}</span
 					><span class="text-primary-400 text-xs"> / {r.max}</span>
 				</td>
-				<td class="{widgetTableCell} text-center"
-					>{@render mark(r.t.danced, 'text-rose-600 dark:text-rose-400')}</td
-				>
-				<td class="{widgetTableCell} text-center">{@render mark(r.t.stood, ACCENT.sky)}</td>
-				<td class="{widgetTableCell} text-center">{@render mark(r.t.sacrificed, ACCENT.caution)}</td
-				>
-				<td class="{widgetTableCell} text-center">{@render mark(r.t.saved, ACCENT.good)}</td>
+				{#each [r.t.danced, r.t.stood, r.t.sacrificed, r.t.saved] as t, i (i)}
+					<td class="{widgetTableCell} text-right tabular-nums">
+						<TimesCount tally={t} label="{fhvVillagerName(r.id)} · {columns[i + 2].label}" />
+					</td>
+				{/each}
 			{/snippet}
 		</WidgetTable>
 		<StatNumbers
@@ -104,6 +97,7 @@
 				]
 			]}
 		/>
+		<WidgetAchievements achievements={achievementsOf(ctx, RELATIONSHIP_ACHIEVEMENTS)} />
 	</div>
 {:else}
 	<WidgetEmpty>{m.campaign_fhv_vale_empty()}</WidgetEmpty>

@@ -58,7 +58,7 @@
 	{#if heading}<SectionLabel variant="heading" align="center">{heading}</SectionLabel>{/if}
 	<div class="@container">
 		<div class="mx-auto grid max-w-2xl grid-cols-1 gap-y-2">
-			{#each shown as e (e.label)}
+			{#each shown as e (`${e.key ?? ''}|${e.label}|${e.resolutions.join()}`)}
 				<div class="flex items-center gap-2 {e.tally.total > 0 ? '' : UNREACHED}">
 					{#if showFaces}
 						<OutcomeFace

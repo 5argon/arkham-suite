@@ -15,10 +15,7 @@
 	const rows = $derived([
 		{
 			heading: m.campaign_tdeb_weaver_details_heading(),
-			stats: [
-				{ tally: w?.trappedInRealm, label: m.campaign_tdeb_weaver_trapped() },
-				{ tally: w?.spiderQueen, label: m.campaign_tdeb_weaver_spider() }
-			]
+			stats: [{ tally: w?.trappedInRealm, label: m.campaign_tdeb_weaver_trapped() }]
 		}
 	]);
 	const reached = $derived(

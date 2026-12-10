@@ -21,7 +21,7 @@
 		>
 			<span class="mt-px shrink-0">{it.hit ? '●' : '○'}</span>
 			<span class="flex-1"
-				>{it.label}{#if it.note}<span class="text-primary-400"> · {it.note}</span>{/if}</span
+				>{it.label}{#if it.note}<span class="text-primary-400">{` · ${it.note}`}</span>{/if}</span
 			>
 			{#if it.hit && (it.count ?? 0) > 1}
 				<span

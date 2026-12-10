@@ -1,5 +1,6 @@
 /** The Innsmouth Conspiracy per-scenario tallies, all from the log and all per difficulty. */
 import { tallyNotes, tallyPlays, type Play } from '../records/play';
+import { rankPlays, type RankedPlays } from '../records/play-ref';
 import type { Tally } from '../utils/tally';
 import {
 	defineCampaignBuilder,
@@ -27,13 +28,17 @@ export const TIC_MEMORIES: { id: string; scenario: string }[] = [
 	{ id: 'horrific_truth', scenario: 'tic_epilogue' }
 ];
 
-/** The keys Into the Maelstrom places from earlier scenarios; holding all four opens its secret
- *  ending. The other three keys are not up to the players. */
-export const TIC_KEYS: { id: string; note: string }[] = [
-	{ id: 'blue', note: 'possess_the_key_to_yhanthlei' },
-	{ id: 'red', note: 'possess_a_map_of_yhanthlei' },
-	{ id: 'green', note: 'guardian_of_yhanthlei_is_dispatched' },
-	{ id: 'yellow', note: 'gateway_to_yhanthlei_recognizes_you_as_its_rightful_keeper' }
+/** The keys Into the Maelstrom places from earlier scenarios, each with the scenario that records
+ *  it; holding all four opens its secret ending. The other three keys are not up to the players. */
+export const TIC_KEYS: { id: string; note: string; scenario: string }[] = [
+	{ id: 'blue', note: 'possess_the_key_to_yhanthlei', scenario: 'a_light_in_the_fog' },
+	{ id: 'red', note: 'possess_a_map_of_yhanthlei', scenario: 'a_light_in_the_fog' },
+	{ id: 'green', note: 'guardian_of_yhanthlei_is_dispatched', scenario: 'hidden_truths' },
+	{
+		id: 'yellow',
+		note: 'gateway_to_yhanthlei_recognizes_you_as_its_rightful_keeper',
+		scenario: 'hidden_truths'
+	}
 ];
 
 /** The story assets brought to the lighthouse at Devil Reef. */
@@ -43,7 +48,8 @@ export const TIC_EQUIPMENT: { id: string; note: string; code: string }[] = [
 	{ id: 'headdress', note: 'headdress_brought_to_the_lighthouse', code: '07181' }
 ];
 
-/** The Vanishing of Elina Harper's suspects, accused through `hidden.accuse_<id>`. */
+/** The Vanishing of Elina Harper's suspects, accused through `hidden.accuse_<id>`; a non-kidnapper
+ *  suspect defeated there is out for blood (`<id>_out_for_blood`). */
 export const TIC_SUSPECTS: { id: string; code: string }[] = [
 	{ id: 'burnham', code: '07078' },
 	{ id: 'gilman', code: '07081' },
@@ -70,14 +76,16 @@ export interface TicSet {
 }
 
 export interface CampaignTic extends CampaignBlobBase {
-	/** `distinct` counts memories recovered in any play; `all` is the "You Wake Up In A Room…" set. */
-	memories: TicSet & { distinct: number };
+	/** `distinct` counts memories recovered in any play; `mostRecovered` ranks the plays that
+	 *  recovered the most of the 15 ("You Wake Up In A Room…" wants them all). */
+	memories: { each: Record<string, Tally>; distinct: number; mostRecovered: RankedPlays };
 	keys: TicSet;
 	equipment: TicSet;
 	harper: {
 		missionSucceeded: Tally;
 		missionFailed: Tally;
 		suspect: Record<string, Tally>;
+		outForBlood: Record<string, Tally>;
 		hideout: Record<string, Tally>;
 	};
 	inTooDeep: { safe: Tally; consumed: Tally };
@@ -104,14 +112,17 @@ const specOf = <T extends { id: string }>(list: T[], key: (item: T) => string) =
 	Object.fromEntries(list.map((item) => [item.id, key(item)]));
 
 export const buildTic = defineCampaignBuilder<CampaignTic>('tic', (plays, log) => {
-	const memories = tallySet(
-		plays,
-		specOf(TIC_MEMORIES, (m) => `memories_recovered.${m.id}`)
-	);
+	const memoryKeys = specOf(TIC_MEMORIES, (m) => `memories_recovered.${m.id}`);
+	const memories = tallyNotes(plays, memoryKeys);
 	return {
 		memories: {
-			...memories,
-			distinct: Object.values(memories.each).filter((t) => t.total > 0).length
+			each: memories,
+			distinct: Object.values(memories).filter((t) => t.total > 0).length,
+			mostRecovered: rankPlays(
+				plays,
+				(p) => Object.values(memoryKeys).filter((key) => p.has(key)).length || null,
+				{ order: 'most' }
+			)
 		},
 		keys: tallySet(
 			plays,
@@ -129,6 +140,10 @@ export const buildTic = defineCampaignBuilder<CampaignTic>('tic', (plays, log) =
 			suspect: tallyNotes(
 				plays,
 				specOf(TIC_SUSPECTS, (s) => `hidden.accuse_${s.id}`)
+			),
+			outForBlood: tallyNotes(
+				plays,
+				specOf(TIC_SUSPECTS, (s) => `${s.id}_out_for_blood`)
 			),
 			hideout: tallyNotes(
 				plays,

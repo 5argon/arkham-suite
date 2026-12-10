@@ -1,29 +1,27 @@
-<!-- @component The most and fewest [blood] tokens left in the chaos bag at the end of the campaign. -->
+<!-- @component The plays that finished the campaign with the fewest and the most [blood] tokens in the chaos bag per difficulty, and the achievements about [blood] tokens. -->
 <script lang="ts">
-	import { ChaosToken } from '@5argon/arkham-kohaku';
 	import type { CampaignCob } from '$lib/campaign/campaigns/cob';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
-	import { TokenCoinRow, WidgetEmpty } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import RankedPlaysTable from '../RankedPlaysTable.svelte';
+	import WidgetAchievements, { achievementsOf } from '../WidgetAchievements.svelte';
 
-	let { blob: cob }: CampaignWidgetProps<CampaignCob> = $props();
+	let { blob: cob, ctx }: CampaignWidgetProps<CampaignCob> = $props();
 
-	const blood = $derived(cob?.blood);
+	const BLOOD_ACHIEVEMENTS = ['dont_forget_your_ppe', 'bathed_in_blood', 'you_got_red_on_you'];
 </script>
 
-{#if blood?.max != null}
-	<div class="space-y-4">
-		<TokenCoinRow
-			token={ChaosToken.TokenBlood}
-			label={m.campaign_cob_blood_most()}
-			count={blood.max}
-		/>
-		<TokenCoinRow
-			token={ChaosToken.TokenBlood}
-			label={m.campaign_cob_blood_fewest()}
-			count={blood.min ?? 0}
-		/>
-	</div>
-{:else}
-	<WidgetEmpty>{m.campaign_cob_blood_empty()}</WidgetEmpty>
-{/if}
+<div class="space-y-4">
+	<!-- Every tracked difficulty's 3 ranks, empty ones included, even before the first play. -->
+	<RankedPlaysTable
+		top={cob?.fewestBlood ?? []}
+		heading={m.campaign_cob_blood_fewest()}
+		scoreLabel={m.campaign_cob_blood_col()}
+	/>
+	<RankedPlaysTable
+		top={cob?.mostBlood ?? []}
+		heading={m.campaign_cob_blood_most()}
+		scoreLabel={m.campaign_cob_blood_col()}
+	/>
+	<WidgetAchievements achievements={achievementsOf(ctx, BLOOD_ACHIEVEMENTS)} />
+</div>

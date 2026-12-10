@@ -60,10 +60,11 @@ describe('buildBoa', () => {
 		expect(b.suspects.david.unmaskedInFinale.total).toBe(0); // killed in Smoke and Mirrors
 		expect(b.suspects.cornelia.interrogated.total).toBe(2);
 		expect(b.suspects.david.interrogated.total).toBe(0);
-		expect(b.smokeAndMirrors.totalInterrogated).toBe(8);
-		expect(b.smokeAndMirrors.bestInterrogated).toEqual([
-			{ difficulty: 'standard', interrogated: 3 },
-			{ difficulty: 'hard', interrogated: 5 }
+		expect(
+			b.smokeAndMirrors.mostInterrogated.map((d) => [d.difficulty, d.plays.map((p) => p.score)])
+		).toEqual([
+			['standard', [3]],
+			['hard', [5]]
 		]);
 	});
 
@@ -74,7 +75,7 @@ describe('buildBoa', () => {
 		expect(b.servant.unmaskedInFinale.total).toBe(1);
 	});
 
-	it('scopes the Queen of Ash setup to plays that reached it', () => {
+	it('counts the plays of Smoke and Mirrors and the endings of Queen of Ash', () => {
 		expect(b.smokeAndMirrors.played.total).toBe(2);
 		expect(Object.fromEntries(b.queenOfAsh.endings.map((e) => [e.id, e.tally.total]))).toEqual({
 			defeated: 0,
@@ -82,10 +83,6 @@ describe('buildBoa', () => {
 			flooded: 1,
 			reborn: 0
 		});
-		expect(b.queenOfAsh.headStart.byDifficulty).toEqual({ hard: 1 });
-		expect(b.queenOfAsh.extraDoom.byDifficulty).toEqual({ standard: 1 });
-		expect(b.queenOfAsh.ambushed.total).toBe(0);
 		expect(b.spreadingFlames.burned.total).toBe(2);
-		expect(b.spreadingFlames.pursuerGotAway.total).toBe(2); // B and C burned without R1
 	});
 });

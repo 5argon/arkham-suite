@@ -2,7 +2,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { FHV_PASSPORTS, fhvVillagerName, type CampaignFhv } from '$lib/campaign/campaigns/fhv';
-	import { portraitUrl } from '$lib/campaign/records/campaign-log-source';
+	import { logText, portraitUrl } from '$lib/campaign/records/campaign-log-source';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import { StatNumbers } from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
@@ -26,7 +26,10 @@
 	const rows = $derived(
 		(FHV_SCENARIO_VIEWS[scenario] ?? []).map((g) => ({
 			heading: g.heading?.(),
-			stats: g.stats.map((st) => ({ tally: counts[st.key], label: st.label() }))
+			stats: g.stats.map((st) => ({
+				tally: counts[st.key],
+				label: st.label?.() ?? logText('fhv', st.key).replace(/\.$/, '')
+			}))
 		}))
 	);
 	const hit = $derived(rows.some((g) => g.stats.some((st) => st.tally?.total)));

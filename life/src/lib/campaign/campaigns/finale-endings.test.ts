@@ -5,6 +5,7 @@ import type { CampaignRecord } from '../records/campaign-record';
 import { familyScenarioMeta } from '../records/campaign-family';
 import { noteKey } from '../records/log-keys';
 import { buildBoa } from './boa';
+import { buildCob } from './cob';
 import type { FinaleEnding } from './define';
 import { buildDwl } from './dwl';
 import { buildFhv } from './fhv';
@@ -76,7 +77,13 @@ const FINALES: Record<
 		logScenario: 'the_doom_of_arkham',
 		endings: (r) => buildTdc(r)?.doomEndings
 	},
-	boa: { family: 'boa', scenario: 'queen_of_ash', endings: (r) => buildBoa(r)?.queenOfAsh.endings }
+	boa: { family: 'boa', scenario: 'queen_of_ash', endings: (r) => buildBoa(r)?.queenOfAsh.endings },
+	cob: {
+		family: 'cob',
+		scenario: 'blood_money',
+		logScenario: '05_blood_money',
+		endings: (r) => buildCob(r)?.endings
+	}
 };
 
 const sources = import.meta.glob<string>('./*.ts', {

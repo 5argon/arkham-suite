@@ -6,7 +6,7 @@
  */
 import { HALF_CAMPAIGN_KEY, INTERCONNECTED_KEY, noteKey } from '../records/log-keys';
 import type { Play } from '../records/play';
-import { bumpTally, emptyTally, ensureTally, extentOf, type Tally } from '../utils/tally';
+import { bumpTally, emptyTally, ensureTally, type Tally } from '../utils/tally';
 
 export const TDEA_FAMILY = 'tdea';
 export const TDEB_FAMILY = 'tdeb';
@@ -214,31 +214,6 @@ export function buildTdeShared(plays: readonly Play[], family: string): Campaign
 		plays: messages[id]
 	}));
 	return { playMode, matrix, blackCat: { ...cat, trail }, silverKey, randolph };
-}
-
-/** A running count kept in a `count` section, over the plays that recorded it. */
-export interface CountTrack {
-	plays: number;
-	max: number | null;
-	min: number | null;
-	total: number;
-	/** Mean per recording play, to one decimal; null when none recorded it. */
-	avg: number | null;
-}
-
-/** The final count of each play that recorded the section. */
-export function countValues(plays: readonly Play[], section: string): number[] {
-	return plays.map((p) => p.count(section)).filter((v): v is number => v !== undefined);
-}
-
-export function countTrack(values: readonly number[]): CountTrack {
-	const total = values.reduce((sum, v) => sum + v, 0);
-	return {
-		plays: values.length,
-		...extentOf(values),
-		total,
-		avg: values.length ? Math.round((total / values.length) * 10) / 10 : null
-	};
 }
 
 export interface TdeLinkedTopic {

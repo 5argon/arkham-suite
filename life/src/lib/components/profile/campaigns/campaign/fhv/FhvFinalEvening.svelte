@@ -1,4 +1,4 @@
-<!-- @component The Final Evening: whether Mother Rachel was believed, the Vale's last preparations and Bertie's fate. -->
+<!-- @component The Final Evening: whether Mother Rachel was believed, the Vale's last preparations, Bertie's fate and its achievement. -->
 <script lang="ts">
 	import type { CampaignFhv } from '$lib/campaign/campaigns/fhv';
 	import { logText } from '$lib/campaign/records/campaign-log-source';
@@ -11,8 +11,9 @@
 		type OutcomeItem
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import WidgetAchievements, { achievementsOf } from '../WidgetAchievements.svelte';
 
-	let { blob: fhv }: CampaignWidgetProps<CampaignFhv> = $props();
+	let { blob: fhv, ctx }: CampaignWidgetProps<CampaignFhv> = $props();
 
 	const item = (key: string, t?: Tally): OutcomeItem => ({
 		label: logText('fhv', key),
@@ -54,7 +55,7 @@
 </script>
 
 {#if groups.some((g) => anyHit(g.items))}
-	<div class="@container">
+	<div class="@container space-y-4">
 		<div class="grid gap-x-8 gap-y-3 @sm:grid-cols-2 @md:grid-cols-3">
 			{#each shown as g (g.id)}
 				<div>
@@ -63,6 +64,7 @@
 				</div>
 			{/each}
 		</div>
+		<WidgetAchievements achievements={achievementsOf(ctx, ['lets_do_the_time_warp'])} />
 	</div>
 {:else}
 	<WidgetEmpty>{m.campaign_fhv_fe_empty()}</WidgetEmpty>

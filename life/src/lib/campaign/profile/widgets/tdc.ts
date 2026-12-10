@@ -39,10 +39,11 @@ export default campaignWidgets(
 	() => [
 		split('overview', 'specialInteractions'),
 		split('scenarioXp', 'resolutionCoverage'),
-		full('tdcFold'),
 		full('tdcGlyphWall'),
-		split('tdcArtifacts', 'tdcTasks'),
-		split('tdcOneLastJob', 'tdcWesternWall'),
+		full('tdcArtifacts'),
+		// In campaign order: the side tasks are taken after One Last Job, then the expedition sets out.
+		split('tdcOneLastJob', 'tdcTasks'),
+		split('tdcFold', 'tdcWesternWall'),
 		split('tdcDrownedQuarter', 'tdcApiary'),
 		split('tdcGrandVault', 'tdcCourtOfAncients'),
 		split('tdcObsidianCanyons', 'tdcSepulchre'),

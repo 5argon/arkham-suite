@@ -1,4 +1,4 @@
-<!-- @component Fate of the Vale: the Act 3a version played, the ending reached and the villagers saved. -->
+<!-- @component Fate of the Vale: the Act 3a version played, the ending reached with the every-ending achievement, and the villagers saved. -->
 <script lang="ts">
 	import { FHV_FATE_VERSIONS, FHV_VILLAGERS, type CampaignFhv } from '$lib/campaign/campaigns/fhv';
 
@@ -20,6 +20,8 @@
 		v3: m.campaign_fhv_fate_v3,
 		v4: m.campaign_fhv_fate_v4
 	};
+	/** The achievement for reaching every ending, listed with the finale's own. */
+	const ENDING_ACHIEVEMENTS = ['unshattered'];
 	const RESOLUTIONS = Object.fromEntries(
 		FHV_FATE_VERSIONS.map((v) => [v.id, ['no_resolution', ...v.resolutions]])
 	);
@@ -38,7 +40,12 @@
 	const reached = $derived(versioned || anySaved || endings.some((e) => e.tally.total > 0));
 </script>
 
-<ScenarioInfo {ctx} showPlays empty={reached ? null : m.campaign_fhv_fate_empty()}>
+<ScenarioInfo
+	{ctx}
+	achievements={ENDING_ACHIEVEMENTS}
+	showPlays
+	empty={reached ? null : m.campaign_fhv_fate_empty()}
+>
 	{#snippet stats()}
 		{#if versioned}
 			<ScenarioVersionTable

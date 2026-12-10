@@ -1,41 +1,32 @@
-<!-- @component The three days: areas surveyed, whether the two night scenarios were played, and the Day/Night slot each day scenario took. -->
+<!-- @component The three days: areas surveyed, whether the two night scenarios were played with the skip-both achievement, and the Day/Night slot each day scenario took. -->
 <script lang="ts">
 	import { FHV_AREAS, type CampaignFhv } from '$lib/campaign/campaigns/fhv';
 	import { scenarioName } from '$lib/campaign/records/campaign-log-source';
-	import { tallyDetail } from '$lib/campaign/utils/difficulty';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
-		LitTileGrid,
 		SectionLabel,
 		StatNumbers,
+		TimesCount,
 		WidgetEmpty,
 		WidgetTable,
-		widgetTableCell,
-		type LitTile
+		widgetTableCell
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
 	import ScenarioNameCell from '../ScenarioNameCell.svelte';
+	import WidgetAchievements, { achievementsOf } from '../WidgetAchievements.svelte';
 	import { fhvAreaName, fhvSlotLabels } from './fhv-labels';
 
 	let { blob: fhv, ctx }: CampaignWidgetProps<CampaignFhv> = $props();
 
 	const schedule = $derived(fhv?.schedule);
-	const areaTiles = $derived<LitTile[]>(
-		FHV_AREAS.map((a) => {
-			const t = fhv?.areas[a];
-			return {
-				id: a,
-				label: fhvAreaName(a),
-				count: t?.total ?? 0,
-				detail: tallyDetail(
-					t,
-					() => m.campaign_fhv_area_not(),
-					(times) => m.campaign_fhv_area_surveyed({ times })
-				)
-			};
-		})
+	const areaRows = $derived(
+		FHV_AREAS.map((a) => ({ id: a, label: fhvAreaName(a), tally: fhv?.areas[a] }))
 	);
-	const surveyed = $derived(areaTiles.some((t) => t.count > 0));
+	const surveyed = $derived(areaRows.some((r) => r.tally?.total));
+	const areaColumns = [
+		{ label: m.campaign_fhv_area_col() },
+		{ label: m.campaign_fhv_area_col_surveyed(), align: 'right' as const }
+	];
 	const nights = $derived(
 		schedule
 			? [
@@ -66,7 +57,18 @@
 				<SectionLabel variant="heading" align="center"
 					>{m.campaign_fhv_areas_heading()}</SectionLabel
 				>
-				<LitTileGrid tiles={areaTiles} colsClass="grid-cols-3 @3xl:grid-cols-7" />
+				<WidgetTable columns={areaColumns} rows={areaRows} key={(r) => r.id}>
+					{#snippet row(r)}
+						<td
+							class="{widgetTableCell} {r.tally?.total
+								? 'text-black dark:text-white'
+								: 'text-primary-400'}">{r.label}</td
+						>
+						<td class="{widgetTableCell} text-right tabular-nums">
+							<TimesCount tally={r.tally} label={r.label} />
+						</td>
+					{/snippet}
+				</WidgetTable>
 			</div>
 		{/if}
 		<StatNumbers rows={[nights]} />
@@ -83,6 +85,7 @@
 				</WidgetTable>
 			</div>
 		{/if}
+		<WidgetAchievements achievements={achievementsOf(ctx, ['colour_outside_the_lines'])} />
 	</div>
 {:else}
 	<WidgetEmpty>{m.campaign_fhv_schedule_empty()}</WidgetEmpty>

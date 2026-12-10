@@ -1,4 +1,4 @@
-<!-- @component The interconnected epilogue: the Dream-Quest's outcome by the Web of Dreams' outcome, lit per play. -->
+<!-- @component The interconnected epilogue: the Dream-Quest's outcome by the Web of Dreams' outcome, lit per play, with the achievement for reuniting both groups. -->
 <script lang="ts">
 	import {
 		epilogueNumber,
@@ -21,8 +21,9 @@
 		WidgetEmpty
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import WidgetAchievements, { achievementsOf } from '../WidgetAchievements.svelte';
 
-	let { blob }: CampaignWidgetProps<CampaignTdea | CampaignTdeb> = $props();
+	let { blob, ctx }: CampaignWidgetProps<CampaignTdea | CampaignTdeb> = $props();
 
 	const mx = $derived(blob?.shared.matrix);
 
@@ -57,7 +58,7 @@
 
 {#if mx && mx.resolved.total + mx.awaitingLinked.total > 0}
 	<div class="@container space-y-4">
-		<div class="mx-auto grid w-fit grid-cols-[auto_repeat(4,minmax(0,1fr))] gap-1 text-center">
+		<div class="mx-auto grid w-fit grid-cols-[auto_repeat(4,minmax(0,5.5rem))] gap-1 text-center">
 			<div></div>
 			{#each TDE_MATRIX_COLS as col (col)}
 				<!-- A narrow column breaks a long word rather than run into the next heading. -->
@@ -102,6 +103,7 @@
 				]
 			]}
 		/>
+		<WidgetAchievements achievements={achievementsOf(ctx, ['reunited'])} />
 	</div>
 	<HoverTip {tip} />
 {:else}

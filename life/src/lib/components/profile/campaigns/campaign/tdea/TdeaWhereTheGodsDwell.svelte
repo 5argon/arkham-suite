@@ -15,10 +15,7 @@
 	const rows = $derived([
 		{
 			heading: m.campaign_tdea_gods_details_heading(),
-			stats: [
-				{ tally: g?.knowAnotherPath, label: m.campaign_tdea_gods_another_path() },
-				{ tally: g?.grandDesign, label: m.campaign_tdea_gods_grand_design() }
-			]
+			stats: [{ tally: g?.knowAnotherPath, label: m.campaign_tdea_gods_another_path() }]
 		}
 	]);
 	const reached = $derived(

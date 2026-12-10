@@ -1,24 +1,22 @@
-<!-- @component The 26 alien glyphs by the scenario that decrypts them, lit once decrypted. -->
+<!-- @component The 26 alien glyphs by the scenario that decrypts them, lit once decrypted, their two achievements, and the plays that translated the most per difficulty. -->
 <script lang="ts">
 	import { TdcGlyphIcon } from '@5argon/arkham-icon';
 	import { getCampaignLog } from '@5argon/arkham-campaign-data';
-	import {
-		TDC_GLYPH_IDS,
-		TDC_GLYPHS_BY_SCENARIO,
-		type CampaignTdc
-	} from '$lib/campaign/campaigns/tdc';
+	import { TDC_GLYPHS_BY_SCENARIO, type CampaignTdc } from '$lib/campaign/campaigns/tdc';
 	import { scenarioName } from '$lib/campaign/records/campaign-log-source';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
 	import {
 		IconTrack,
 		SectionLabel,
-		StatNumbers,
 		WidgetEmpty,
 		type IconTrackItem
 	} from '$lib/components/profile/_primitives';
 	import * as m from '$lib/paraglide/messages.js';
+	import RankedPlaysTable from '../RankedPlaysTable.svelte';
+	import WidgetAchievements, { achievementsOf } from '../WidgetAchievements.svelte';
 
-	let { blob: tdc }: CampaignWidgetProps<CampaignTdc> = $props();
+	let { blob: tdc, ctx }: CampaignWidgetProps<CampaignTdc> = $props();
+	const ACHIEVEMENTS = ['alien_grad', 'alien_dropout'];
 
 	const words = getCampaignLog('tdc')?.en.items ?? {};
 	/** The glyph's slot letter: tdc_rune_a → A. */
@@ -61,16 +59,15 @@
 			{/each}
 		</div>
 	</div>
-	<StatNumbers
-		rows={[
-			[
-				{
-					tally: tdc.glyphs.allTwentySix,
-					label: m.campaign_tdc_glyphs_all({ total: TDC_GLYPH_IDS.length })
-				}
-			]
-		]}
-	/>
+	<div class="mt-4 space-y-4">
+		<WidgetAchievements achievements={achievementsOf(ctx, ACHIEVEMENTS)} />
+		<RankedPlaysTable
+			top={tdc.glyphs.mostTranslated}
+			heading={m.campaign_tdc_glyphs_most()}
+			scoreLabel={m.campaign_tdc_glyphs_col()}
+		/>
+	</div>
 {:else}
 	<WidgetEmpty>{m.campaign_tdc_glyphs_empty()}</WidgetEmpty>
+	<WidgetAchievements achievements={achievementsOf(ctx, ACHIEVEMENTS)} />
 {/if}

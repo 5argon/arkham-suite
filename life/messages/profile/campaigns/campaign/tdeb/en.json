@@ -1,10 +1,5 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"campaign_tdeb_steps_band_heading": "Doom in Weaver of the Cosmos setup",
-	"campaign_tdeb_steps_max": "Most Steps",
-	"campaign_tdeb_steps_avg": "Average",
-	"campaign_tdeb_steps_band": "{doom} doom ({range})",
-	"campaign_tdeb_steps_empty": "Waking Nightmare not played yet.",
 	"campaign_tdeb_waking_doctor_heading": "Dr. Maheswaran",
 	"campaign_tdeb_waking_randolph_heading": "Randolph's escape",
 	"campaign_tdeb_waking_joined": "Joined the investigation",
@@ -25,6 +20,9 @@
 	"campaign_tdeb_pnr_empty": "Point of No Return not played yet.",
 	"campaign_tdeb_weaver_details_heading": "Along the way",
 	"campaign_tdeb_weaver_trapped": "Trapped in Atlach-Nacha's realm",
-	"campaign_tdeb_weaver_spider": "The Spider Queen",
-	"campaign_tdeb_weaver_empty": "Weaver of the Cosmos not reached yet."
+	"campaign_tdeb_weaver_empty": "Weaver of the Cosmos not reached yet.",
+	"campaign_tdeb_steps_fewest": "Fewest Steps of the Bridge at Weaver of the Cosmos",
+	"campaign_tdeb_steps_col": "Steps of the Bridge",
+	"campaign_tdeb_steps_doom_col": "Doom placed",
+	"campaign_tdeb_waking_fate_heading": "Dr. Maheswaran's fate"
 }

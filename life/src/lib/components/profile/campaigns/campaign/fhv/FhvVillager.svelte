@@ -51,7 +51,6 @@
 			];
 		if (villager === 'simeon')
 			return [
-				note(m.campaign_fhv_simeon_plan(), fhv?.simeonPlanUnderway.total, 'written_in_rock'),
 				fromLog('the_vale_is_full_of_fireworks', evening?.fireworks.total, 'dawn_of_the_final_day')
 			];
 		return [];

@@ -13,17 +13,19 @@ the Web of Dreams party. In interconnected play, record the other campaign's Bla
 
 Each play counts once, in the first of these that applies:
 
-- **On your own** — a Web of Dreams half campaign, played without the cat.
-- **Abandoned you** — _"you asked for it."_
+- **On their own** — a Web of Dreams half campaign, played without the cat (_"you are on your own."_).
+- **Asked for it** — _"you asked for it."_
 - **Knows the truth** — _"the black cat knows the truth"_ in The Dream-Quest.
-- **At your side** — with the Dream-Quest party, otherwise with the Web of Dreams party.
+- **At the side of a party** — _"the black cat is at your side"_ in The Dream-Quest's log, otherwise
+  in The Web of Dreams'.
 - **Fate unresolved** — an interconnected play where none of the above is recorded yet.
 
 **Had a hunch** and **Searched for the truth** are counted on top, whatever the ending.
 
 #### The cat's messages
 
-Every message you gave the cat across the interludes, from either campaign's log.
+Every message given to the cat across the interludes, from either campaign's log, with the number of
+plays that gave it.
 
 ## The Epilogue
 
@@ -50,8 +52,8 @@ side's own ending on its own.
 **Evidence of Kadath** is a running count through The Dream-Quest. At Where the Gods Dwell, each
 Evidence removes one clue from the Onyx Gates — every point helps, there are no thresholds.
 
-The stars show the **Signs of the Gods** uncovered in your best run. Uncovering all ten earns
-**Losing My Religion**.
+The scoreboard ranks the plays that reached Where the Gods Dwell by the Evidence they brought, the
+most first. A play still on its way there is not ranked yet.
 
 ## Steps of the Bridge
 
@@ -64,4 +66,5 @@ doom by the band the count ends in — the more Steps, the harder the finale:
 - **9–11 Steps:** 3 doom.
 - **12 or more:** 4 doom.
 
-The track counts the plays that ended in each band.
+The scoreboard ranks the plays that reached Weaver of the Cosmos by their Steps, the fewest first,
+with the doom each count placed. A play still on its way there is not ranked yet.

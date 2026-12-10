@@ -1,4 +1,4 @@
-<!-- @component Waking Nightmare: Dr. Maheswaran's fate and how Randolph escaped the hospital. -->
+<!-- @component Waking Nightmare: whether Dr. Maheswaran joined the investigation, her fate, and how Randolph escaped the hospital. -->
 <script lang="ts">
 	import type { CampaignTdeb } from '$lib/campaign/campaigns/tdeb';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
@@ -21,7 +21,12 @@
 					heading: m.campaign_tdeb_waking_doctor_heading(),
 					stats: [
 						{ tally: w?.doctorJoined, label: m.campaign_tdeb_waking_joined() },
-						{ tally: w?.doctorStayed, label: m.campaign_tdeb_waking_stayed() },
+						{ tally: w?.doctorStayed, label: m.campaign_tdeb_waking_stayed() }
+					]
+				},
+				{
+					heading: m.campaign_tdeb_waking_fate_heading(),
+					stats: [
 						{ tally: w?.doctorAlive, label: m.campaign_tdeb_waking_alive() },
 						{ tally: w?.doctorMissing, label: m.campaign_tdeb_waking_missing() },
 						{ tally: w?.doctorFateUnknown, label: m.campaign_tdeb_waking_unknown() }

@@ -1,4 +1,4 @@
-<!-- @component Devil Reef: the Terror's fate, the rising tide, and the equipment brought to the lighthouse. -->
+<!-- @component Devil Reef: the Terror's fate, the rising tide, the equipment brought to the lighthouse, and the achievement for wearing all three. -->
 <script lang="ts">
 	import { TIC_EQUIPMENT, type CampaignTic } from '$lib/campaign/campaigns/tic';
 	import type { CampaignWidgetProps } from '$lib/components/profile/_framework/widget-context';
@@ -23,7 +23,7 @@
 	const secured = $derived(tiles.some((t) => t.count > 0));
 </script>
 
-<ScenarioInfo {ctx}>
+<ScenarioInfo {ctx} achievements={['full_build']}>
 	{#snippet stats()}
 		<StatNumbers
 			empty={secured ? undefined : m.campaign_tic_dr_empty()}
