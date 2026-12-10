@@ -495,6 +495,11 @@ export interface AchievementDef {
    * per-item earned-state stays synchronized by item id.
    */
   itemInfer?: Record<string, AchievementInference>;
+  /**
+   * A `list` whose items are ticked over many plays (a task, a difficulty each): it is earned
+   * once every item has been ticked in some play, not when one play ticks them all.
+   */
+  acrossPlays?: boolean;
   /** For `count`: the goal/target value when fixed. */
   max?: number;
   /**
@@ -731,4 +736,9 @@ export interface EnAchievement {
   text: string;
   /** For `list` achievements: itemId -> label. */
   items?: Record<string, string>;
+  /**
+   * One sentence standing in for `text` where the item list isn't shown (a hover), for a `text`
+   * that leads into its list. Our own wording, not printed on the achievement.
+   */
+  summary?: string;
 }

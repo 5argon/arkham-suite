@@ -1283,34 +1283,31 @@
         "horror"
       ],
       "family": "tdc",
-      "infer": {
-        "type": "allOf",
-        "of": [
-          {
-            "type": "log",
-            "key": "artifacts_earned.barrier_node"
-          },
-          {
-            "type": "log",
-            "key": "artifacts_earned.obsidian_claw"
-          },
-          {
-            "type": "log",
-            "key": "artifacts_earned.shard"
-          },
-          {
-            "type": "log",
-            "key": "artifacts_earned.grisly_mask"
-          },
-          {
-            "type": "log",
-            "key": "artifacts_earned.tidal_tablet"
-          },
-          {
-            "type": "log",
-            "key": "artifacts_earned.clah_horror"
-          }
-        ]
+      "itemInfer": {
+        "barrier_node": {
+          "type": "log",
+          "key": "artifacts_earned.barrier_node"
+        },
+        "obsidian_claw": {
+          "type": "log",
+          "key": "artifacts_earned.obsidian_claw"
+        },
+        "shard": {
+          "type": "log",
+          "key": "artifacts_earned.shard"
+        },
+        "mask": {
+          "type": "log",
+          "key": "artifacts_earned.grisly_mask"
+        },
+        "tablet": {
+          "type": "log",
+          "key": "artifacts_earned.tidal_tablet"
+        },
+        "horror": {
+          "type": "log",
+          "key": "artifacts_earned.clah_horror"
+        }
       }
     },
     {
@@ -1327,10 +1324,248 @@
         "plumb_the_depths"
       ],
       "family": "tdc",
-      "infer": {
-        "type": "logCount",
-        "key": "task_progress",
-        "min": 5
+      "acrossPlays": true,
+      "itemInfer": {
+        "walk_in_faith": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "log",
+              "key": "campaign_notes.walk_in_faith_succeed"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_driven_away"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+                }
+              ]
+            }
+          ]
+        },
+        "toe_the_line": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "log",
+              "key": "campaign_notes.toe_the_line_succeed"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_driven_away"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+                }
+              ]
+            }
+          ]
+        },
+        "good_money": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "log",
+              "key": "campaign_notes.good_money_succeed"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_driven_away"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+                }
+              ]
+            }
+          ]
+        },
+        "prove_your_worth": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "log",
+              "key": "campaign_notes.prove_your_worth_succeed"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_driven_away"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+                }
+              ]
+            }
+          ]
+        },
+        "dreams_of_destruction": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "log",
+              "key": "campaign_notes.dreams_of_destruction_succeed"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_driven_away"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+                }
+              ]
+            }
+          ]
+        },
+        "do_no_harm": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "log",
+              "key": "campaign_notes.do_no_harm_succeed"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_driven_away"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+                }
+              ]
+            }
+          ]
+        },
+        "no_place_like_home": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "log",
+              "key": "campaign_notes.no_place_like_home_succeed"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_driven_away"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+                }
+              ]
+            }
+          ]
+        },
+        "plumb_the_depths": {
+          "type": "allOf",
+          "of": [
+            {
+              "type": "log",
+              "key": "campaign_notes.plumb_the_depths_succeed"
+            },
+            {
+              "type": "anyOf",
+              "of": [
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_was_driven_away"
+                },
+                {
+                  "type": "log",
+                  "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+                }
+              ]
+            }
+          ]
+        }
       }
     },
     {
