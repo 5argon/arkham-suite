@@ -124,6 +124,7 @@ function inferResolves(infer, en, db) {
       return db.sections.some((s) => s.id === infer.section);
     case 'allOf':
     case 'anyOf':
+    case 'countOf':
       return (infer.of || []).every((s) => inferResolves(s, en, db));
     default:
       return true;
@@ -159,6 +160,7 @@ function checkInfer(infer, en, db, code, warnings, aid) {
     }
     case 'allOf':
     case 'anyOf':
+    case 'countOf':
       for (const sub of infer.of || []) checkInfer(sub, en, db, code, warnings, aid);
       break;
     case 'difficulty':

@@ -3693,7 +3693,7 @@
       "id": "unshattered",
       "type": "binary",
       "family": "fhv",
-      "lifeInfer": true
+      "lifeInfer": "log"
     },
     {
       "id": "a_strong_silent_type",
@@ -3703,7 +3703,101 @@
     {
       "id": "colour_outside_the_lines",
       "type": "binary",
-      "family": "fhv"
+      "family": "fhv",
+      "infer": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "anyOf",
+            "of": [
+              {
+                "type": "log",
+                "key": "campaign_notes.investigators_sacrificed_themselves_for_the_vale"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.the_vale_was_saved"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.the_vale_burned"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.dr_marquez_sacrificed_herself_for_the_vale"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.barely_survived"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.became_the_true_feast_of_hemlock_vale"
+              }
+            ]
+          },
+          {
+            "type": "logAbsent",
+            "key": "campaign_notes.bertie_was_rescued"
+          },
+          {
+            "type": "logAbsent",
+            "key": "campaign_notes.bertie_was_lost_in_the_woods"
+          },
+          {
+            "type": "logAbsent",
+            "key": "campaign_notes.mother_rachel_showed_the_way"
+          },
+          {
+            "type": "logAbsent",
+            "key": "campaign_notes.lost_the_path"
+          },
+          {
+            "type": "logAbsent",
+            "key": "campaign_notes.the_bear_was_wounded"
+          },
+          {
+            "type": "logAbsent",
+            "key": "judith.judith_saved_your_ass"
+          },
+          {
+            "type": "logAbsent",
+            "key": "theo.theo_distracted_the_bear"
+          },
+          {
+            "type": "logAbsent",
+            "key": "rachel.mother_rachel_intervened"
+          },
+          {
+            "type": "logAbsent",
+            "key": "areas_surveyed.western_woods"
+          },
+          {
+            "type": "logAbsent",
+            "key": "campaign_notes.captives_were_saved"
+          },
+          {
+            "type": "logAbsent",
+            "key": "campaign_notes.many_captives_were_lost"
+          },
+          {
+            "type": "logAbsent",
+            "key": "campaign_notes.all_the_captives_were_lost"
+          },
+          {
+            "type": "logAbsent",
+            "key": "campaign_notes.faced_the_night_alone"
+          },
+          {
+            "type": "logAbsent",
+            "key": "campaign_notes.dr_marquez_has_a_plan"
+          },
+          {
+            "type": "logAbsent",
+            "key": "areas_surveyed.southern_fields"
+          }
+        ]
+      }
     },
     {
       "id": "life_of_the_party",
@@ -3758,7 +3852,45 @@
     {
       "id": "dancing_queen",
       "type": "binary",
-      "family": "fhv"
+      "family": "fhv",
+      "infer": {
+        "type": "countOf",
+        "min": 4,
+        "of": [
+          {
+            "type": "log",
+            "key": "leah.leah_shared_a_dance"
+          },
+          {
+            "type": "log",
+            "key": "simeon.simeon_shared_a_dance"
+          },
+          {
+            "type": "log",
+            "key": "william.william_shared_a_dance"
+          },
+          {
+            "type": "log",
+            "key": "river.river_shared_a_dance"
+          },
+          {
+            "type": "log",
+            "key": "gideon.gideon_shared_a_dance"
+          },
+          {
+            "type": "log",
+            "key": "judith.judith_shared_a_dance"
+          },
+          {
+            "type": "log",
+            "key": "theo.theo_shared_a_dance"
+          },
+          {
+            "type": "log",
+            "key": "campaign_notes.helen_shared_a_dance"
+          }
+        ]
+      }
     },
     {
       "id": "audrey_3",
@@ -3904,7 +4036,8 @@
     {
       "id": "captivating_scream",
       "type": "binary",
-      "family": "fhv"
+      "family": "fhv",
+      "lifeInfer": "log"
     },
     {
       "id": "line_in_the_sand",

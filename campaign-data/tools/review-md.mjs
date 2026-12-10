@@ -38,6 +38,7 @@ function fmt(inf) {
     }
     case 'allOf': return 'ALL of — ' + inf.of.map(fmt).join('; ');
     case 'anyOf': return 'ANY of — ' + inf.of.map(fmt).join('; ');
+    case 'countOf': return `${inf.min ?? 0}${inf.max !== undefined ? '–' + inf.max : '+'} of — ` + inf.of.map(fmt).join('; ');
     default: return inf.type;
   }
 }
