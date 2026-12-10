@@ -147,7 +147,49 @@
         "no_resolution_resigned": "neutral",
         "no_resolution_defeated": "loss"
       },
-      "maxXp": 18
+      "maxXp": 18,
+      "choices": [
+        {
+          "id": "route_1",
+          "options": [
+            "oriab",
+            "minar",
+            "forbidden_lands",
+            "timeless_realm"
+          ],
+          "control": "radio"
+        },
+        {
+          "id": "route_2",
+          "options": [
+            "oriab",
+            "minar",
+            "forbidden_lands",
+            "timeless_realm"
+          ],
+          "control": "radio"
+        },
+        {
+          "id": "route_3",
+          "options": [
+            "oriab",
+            "minar",
+            "forbidden_lands",
+            "timeless_realm"
+          ],
+          "control": "radio"
+        },
+        {
+          "id": "route_4",
+          "options": [
+            "oriab",
+            "minar",
+            "forbidden_lands",
+            "timeless_realm"
+          ],
+          "control": "radio"
+        }
+      ]
     },
     {
       "id": "the_oneironauts",
