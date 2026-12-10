@@ -145,6 +145,8 @@ export enum FaIconType {
 	Strikethrough,
 	/** A tick in a box. */
 	Check,
+	/** A photo attached to a play. */
+	Photo,
 
 	// Card tags
 	Tag,
