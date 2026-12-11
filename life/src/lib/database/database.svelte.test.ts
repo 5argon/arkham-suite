@@ -166,6 +166,22 @@ describe('bookmarks', () => {
 });
 
 describe('photos', () => {
+	it('takes several photos off in one go and forgets each', async () => {
+		const adapter = fakeAdapter(null);
+		const store = new DatabaseStore();
+		await store.init(adapter);
+		await store.createNew();
+		const a = createCampaign(store.doc!, { campaignCode: 'x', title: 'A' });
+		const b = createCampaign(store.doc!, { campaignCode: 'x', title: 'B' });
+		const c = createCampaign(store.doc!, { campaignCode: 'x', title: 'C' });
+		for (const r of [a, b, c]) await store.attachPhoto(r.id, new Blob([r.title]));
+		await store.removePhotos([a.id, c.id]);
+		const photoOf = (id: string) => store.doc!.campaigns.find((r) => r.id === id)!.photo;
+		expect(photoOf(a.id)).toBeUndefined();
+		expect(photoOf(c.id)).toBeUndefined();
+		expect([...adapter.photos.keys()]).toEqual([photoOf(b.id)]);
+	});
+
 	it('gives up on a photo the browser never finishes storing, leaving the record as it was', async () => {
 		const adapter = fakeAdapter(null);
 		adapter.putAttachment = () => new Promise(() => {});

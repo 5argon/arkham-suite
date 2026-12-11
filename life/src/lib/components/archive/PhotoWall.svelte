@@ -1,11 +1,29 @@
-<!-- @component Every campaign's and standalone's photo as a contact sheet, newest first: each over its name, its campaign's (or scenario's) official name, players and date. Pressing a photo opens it large, with the play's details, the photos before and after it, and its archive. -->
+<!--
+@component
+Every campaign's and standalone's photo as a contact sheet, newest first: each over its name, its
+campaign's (or scenario's) official name, players and date, under the photos' total size. Pressing a
+photo opens it large, with the play's details, the photos before and after it, and its archive.
+Editing ticks photos to delete them together. A photo deleted here leaves its place until the page is
+left, to attach another, and the records without a photo can be shown to attach one.
+-->
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { getCampaignLog } from '@5argon/arkham-campaign-data';
-	import { Button, FaIconType, Modal, PersonAvatar } from '@5argon/arkham-life-ui';
+	import {
+		Button,
+		Checkbox,
+		FaIcon,
+		FaIconType,
+		getToastContext,
+		Modal,
+		PersonAvatar
+	} from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import { formatFinishDate } from '$lib/campaign/utils/format-date';
+	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import CampaignBadge from '$lib/components/campaign/CampaignBadge.svelte';
+	import { fileSize } from '$lib/components/database/file-size';
 	import CampaignLogButton from '$lib/components/campaign/log-sheet/CampaignLogButton.svelte';
 	import PlayerCount from '$lib/components/campaign/PlayerCount.svelte';
 	import StandaloneBadge from '$lib/components/campaign/StandaloneBadge.svelte';
@@ -24,20 +42,81 @@
 		type CampaignRecord,
 		type DatabaseDocument
 	} from '$lib/database/document';
+	import { databaseStore } from '$lib/database/database.svelte';
 	import { campaignName, scenarioTitle } from '$lib/database/record-names';
 	import * as m from '$lib/paraglide/messages.js';
+	import { attachPhotoFile } from '$lib/photo/attach-photo';
 	import { recordPhoto } from '$lib/photo/record-photo';
+	import WaitModal from '$lib/components/WaitModal.svelte';
 
 	let { doc }: { doc: DatabaseDocument } = $props();
 
 	const tip = new HoverTipState();
+	const toast = getToastContext();
 
 	const when = (r: CampaignRecord) => r.finishDate ?? r.startDate ?? r.createdAt;
-	const photos = $derived(
+	/** Records that had a photo on this visit: one deleted here keeps its place until the page is left. */
+	let seen = $state(
+		untrack(() => new Set(allRecords(doc).flatMap((r) => (r.photo ? [r.id] : []))))
+	);
+	let showEmpty = $state(false);
+	const cells = $derived(
 		allRecords(doc)
-			.filter((r) => r.photo)
+			.filter((r) => r.photo || seen.has(r.id) || showEmpty)
 			.sort((a, b) => when(b) - when(a))
 	);
+	const photos = $derived(cells.filter((r) => r.photo));
+
+	/** Each photo's size in bytes, by attachment id. */
+	const sizes = $derived(
+		Promise.all(
+			photos.map(async (r) => [r.photo!, (await recordPhoto(r.photo!))?.bytes ?? 0] as const)
+		).then((pairs) => new Map(pairs))
+	);
+	const sum = (sizes: Map<string, number>, records: CampaignRecord[]) =>
+		records.reduce((n, r) => n + (r.photo ? (sizes.get(r.photo) ?? 0) : 0), 0);
+
+	// ─── Editing ─────────────────────────────────────────────────────────────────
+	let editing = $state(false);
+	let selected = $state(new Set<string>());
+	const selectedPhotos = $derived(photos.filter((r) => selected.has(r.id)));
+	function toggle(id: string) {
+		const next = new Set(selected);
+		if (next.has(id)) next.delete(id);
+		else next.add(id);
+		selected = next;
+	}
+	function stopEditing() {
+		editing = false;
+		selected = new Set();
+	}
+	let askDelete = $state(false);
+	async function deleteSelected() {
+		askDelete = false;
+		const ids = selectedPhotos.map((r) => r.id);
+		selected = new Set();
+		await databaseStore.removePhotos(ids);
+	}
+
+	// ─── Attaching ───────────────────────────────────────────────────────────────
+	let input: HTMLInputElement | undefined = $state();
+	let attachTo = $state<string | null>(null);
+	let busy = $state(false);
+	function pick(recordId: string) {
+		attachTo = recordId;
+		input?.click();
+	}
+	async function picked(e: Event) {
+		const file = (e.currentTarget as HTMLInputElement).files?.[0];
+		(e.currentTarget as HTMLInputElement).value = '';
+		const recordId = attachTo;
+		if (!file || !recordId) return;
+		busy = true;
+		const error = await attachPhotoFile(recordId, file);
+		busy = false;
+		if (error) toast.error(error);
+		else seen = new Set([...seen, recordId]);
+	}
 	/** The photo shown large, by its record's id. */
 	let openId = $state<string | null>(null);
 	const openIndex = $derived(photos.findIndex((r) => r.id === openId));
@@ -81,20 +160,91 @@
 	{/if}
 {/snippet}
 
+<input
+	bind:this={input}
+	type="file"
+	accept="image/*"
+	class="hidden"
+	onchange={picked}
+	aria-label={m.archive_photo_attach()}
+/>
+
+<div class="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+	<p class="text-primary-500 text-sm tabular-nums">
+		{#await sizes then known}
+			{m.archive_photos_total({ count: photos.length, size: fileSize(sum(known, photos)) })}
+		{/await}
+	</p>
+	<Checkbox small label={m.archive_photos_show_empty()} bind:checked={showEmpty} />
+</div>
 {#if photos.length}
+	<div class="mb-4 flex flex-wrap items-center gap-2">
+		{#if editing}
+			<Button label={m.archive_photos_edit_done()} onClick={stopEditing} />
+			<Button
+				label={m.archive_photos_delete_selected({ count: selectedPhotos.length })}
+				icon={FaIconType.Delete}
+				danger
+				disabled={!selectedPhotos.length}
+				onClick={() => (askDelete = true)}
+			/>
+		{:else}
+			<Button
+				label={m.archive_photos_edit()}
+				icon={FaIconType.Edit}
+				onClick={() => (editing = true)}
+			/>
+		{/if}
+	</div>
+{/if}
+
+{#if cells.length}
 	<div class="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 lg:grid-cols-4">
-		{#each photos as r (r.id)}
+		{#each cells as r (r.id)}
+			{@const ticked = selected.has(r.id)}
 			<div class="flex min-w-0 flex-col gap-1.5">
-				<button
-					type="button"
-					aria-label={name(r)}
-					onclick={() => (openId = r.id)}
-					class="border-primary-200 dark:border-primary-700 bg-primary-100 dark:bg-primary-900 hover:border-secondary-500 block aspect-[4/3] cursor-pointer overflow-hidden rounded border"
-				>
-					{#await recordPhoto(r.photo!) then photo}
-						{#if photo}<img src={photo.url} alt="" class="h-full w-full object-cover" />{/if}
-					{/await}
-				</button>
+				{#if r.photo}
+					<div class="relative">
+						<button
+							type="button"
+							aria-label={name(r)}
+							aria-pressed={editing ? ticked : undefined}
+							onclick={() => (editing ? toggle(r.id) : (openId = r.id))}
+							class={[
+								'bg-primary-100 dark:bg-primary-900 block aspect-[4/3] w-full cursor-pointer overflow-hidden rounded border',
+								editing && ticked
+									? 'border-secondary-500 ring-secondary-500 ring-2'
+									: 'border-primary-200 dark:border-primary-700 hover:border-secondary-500'
+							]}
+						>
+							{#await recordPhoto(r.photo) then photo}
+								{#if photo}<img src={photo.url} alt="" class="h-full w-full object-cover" />{/if}
+							{/await}
+						</button>
+						{#if editing}
+							<div
+								class="bg-primary-50/90 dark:bg-primary-900/90 absolute top-1.5 left-1.5 rounded p-1"
+							>
+								<Checkbox
+									small
+									hideLabel
+									label={name(r)}
+									checked={ticked}
+									onChange={() => toggle(r.id)}
+								/>
+							</div>
+						{/if}
+					</div>
+				{:else}
+					<button
+						type="button"
+						onclick={() => pick(r.id)}
+						class="border-primary-300 dark:border-primary-600 text-primary-500 hover:border-secondary-500 hover:text-secondary-600 dark:hover:text-secondary-300 flex aspect-[4/3] w-full cursor-pointer flex-col items-center justify-center gap-2 rounded border border-dashed p-2 text-sm"
+					>
+						<FaIcon icon={FaIconType.Photo} class="text-2xl" />
+						{m.archive_photo_attach()}
+					</button>
+				{/if}
 				<div class="min-w-0 space-y-1 text-sm leading-tight">
 					<p class="flex min-w-0 items-center gap-1.5">
 						<span class="truncate text-black dark:text-white">{name(r)}</span>
@@ -238,5 +388,29 @@
 		{/if}
 	{/snippet}
 </Modal>
+
+<ConfirmModal
+	isOpen={askDelete}
+	title={m.archive_photos_delete_title()}
+	confirmLabel={m.archive_photos_delete_action()}
+	danger
+	onConfirm={deleteSelected}
+	onCancel={() => (askDelete = false)}
+>
+	<div class="space-y-2">
+		<p>{m.archive_photos_delete_confirm({ count: selectedPhotos.length })}</p>
+		{#await sizes then known}
+			{@const freed = sum(known, selectedPhotos)}
+			<p class="tabular-nums">
+				{m.archive_photos_delete_space({
+					freed: fileSize(freed),
+					after: fileSize(sum(known, photos) - freed)
+				})}
+			</p>
+		{/await}
+	</div>
+</ConfirmModal>
+
+<WaitModal isOpen={busy} title={m.archive_photo()} message={m.archive_photo_working()} />
 
 <HoverTip {tip} />

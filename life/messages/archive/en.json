@@ -423,6 +423,33 @@
 	"archive_photos_dates": "Played",
 	"archive_photos_previous": "Previous photo",
 	"archive_photos_next": "Next photo",
+	"archive_photos_total": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "1 photo, {size} in your database.",
+				"countPlural=other": "{count} photos, {size} in your database."
+			}
+		}
+	],
+	"archive_photos_edit": "Edit",
+	"archive_photos_edit_done": "Done",
+	"archive_photos_delete_selected": "Delete selected ({count})",
+	"archive_photos_delete_title": "Delete photos",
+	"archive_photos_delete_confirm": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Delete the selected photo?",
+				"countPlural=other": "Delete the {count} selected photos?"
+			}
+		}
+	],
+	"archive_photos_delete_space": "Freeing up {freed}. Total size of photos after deletion : {after}.",
+	"archive_photos_delete_action": "Delete",
+	"archive_photos_show_empty": "Show campaigns and standalones without a photo",
 	"archive_photo_size": "{width} × {height} · {kb} KB",
 	"archive_photo_bytes": "{kb} KB",
 	"archive_photo_unreadable": "This image can't be read here. Save it as a JPEG or PNG and try again.",

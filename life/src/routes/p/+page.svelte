@@ -1,10 +1,10 @@
 <!-- @component Your own profiles. Each compiles when you choose to view it, which a short wait shows, then opens. -->
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { Button, FaIconType, getToastContext, Modal } from '@5argon/arkham-life-ui';
+	import { Button, FaIconType, getToastContext } from '@5argon/arkham-life-ui';
 	import ProfileList from '$lib/components/profiles/ProfileList.svelte';
 	import ProfilesPage from '$lib/components/profiles/ProfilesPage.svelte';
-	import Spinner from '$lib/components/Spinner.svelte';
+	import WaitModal from '$lib/components/WaitModal.svelte';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -52,15 +52,8 @@
 	{/snippet}
 </ProfilesPage>
 
-<Modal
+<WaitModal
 	isOpen={compiling !== null}
-	onClose={() => {}}
-	locked
 	title={m.profiles_compile_and_view()}
-	maxWidth="sm"
->
-	<p class="flex items-center gap-3 py-2 text-black dark:text-white">
-		<Spinner />
-		{m.profiles_compiling({ name: compiling ?? '' })}
-	</p>
-</Modal>
+	message={m.profiles_compiling({ name: compiling ?? '' })}
+/>

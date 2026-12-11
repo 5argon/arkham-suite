@@ -76,6 +76,10 @@ Attach one photo to a campaign or a standalone, such as the table at the end of 
 
 [Photos](/archive/photos), under **Archive** in the menu, shows every photo attached, newest first. Press one to see it large with its play's details, step to the photos before and after it, and open its campaign or standalone.
 
+![The Photos page: table shots in a grid, each over its play's name, campaign, players and date](./photos.webp)
+
+Its top says how many photos there are and how much space they take in your database. **Edit** lets you tick photos and delete them together with **Delete selected**, which first shows the space it frees and what the photos take after. A deleted photo keeps its place on the page until you leave it, so you can attach another there with **Attach photo**. **Show campaigns and standalones without a photo** adds every campaign and standalone that has none, each with **Attach photo**.
+
 Photos are only for you. They are saved in your `.ahlifedb`, an exported `.ahlifecam` leaves them out, and a compiled `.ahlifepro` never has them.
 
 ## Player count

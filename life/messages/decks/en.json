@@ -258,7 +258,7 @@
 	"decks_arkham_build_filter_legal": "On arkham.build",
 	"decks_arkham_build_legal": "Legal",
 	"decks_arkham_build_not_legal": "Not legal",
-	"decks_arkham_build_show_them": "Show them",
+	"decks_arkham_build_show_them": "Show",
 	"decks_arkham_build_bar_add": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],

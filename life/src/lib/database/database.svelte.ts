@@ -237,9 +237,16 @@ export class DatabaseStore {
 
 	/** Take a record's photo off and forget it. */
 	async removePhoto(recordId: string): Promise<void> {
-		const previous = this.#mutate((d) => ops.setRecordPhoto(d, recordId, null));
+		await this.removePhotos([recordId]);
+	}
+
+	/** Take several records' photos off in one save, then forget them. */
+	async removePhotos(recordIds: readonly string[]): Promise<void> {
+		const previous = this.#mutate((d) =>
+			recordIds.map((id) => ops.setRecordPhoto(d, id, null))
+		);
 		await this.persistNow();
-		await this.#deletePhoto(previous);
+		for (const id of previous ?? []) await this.#deletePhoto(id);
 	}
 
 	/** Every record's photo as base64 by attachment id, for the `.ahlifedb`. */
