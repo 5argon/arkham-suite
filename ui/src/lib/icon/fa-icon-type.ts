@@ -108,6 +108,16 @@ export enum FaIconType {
 	AchievementInferred,
 	/** Achievement auto-derived, but only with the per-scenario "Extra" inputs (not the log alone). */
 	AchievementInferredExtra,
+	/** Achievement tracked across campaigns: progress carries from one playthrough to the next. */
+	AchievementAcrossCampaigns,
+	/** Achievement tallied across the scenarios of one campaign. */
+	AchievementTally,
+	/** Achievement that is a rule to keep (do, or never do) through one campaign. */
+	AchievementRule,
+	/** Achievement earnable only in a Return To box. */
+	AchievementReturnToOnly,
+	/** Achievement that needs a specific player card or investigator. */
+	AchievementNeedsCards,
 
 	// World map (TSK solver map tool)
 	Map,
