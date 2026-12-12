@@ -5,7 +5,16 @@
 	// depend on more than the log (a chosen option, the difficulty, the active ultimatums…), so they
 	// need manual bookkeeping; `manual` ones too. Clicking a log gear opens the caller's modal listing
 	// exactly what to look for in the log, so you can check it off in retrospect.
-	let { scope, onClick }: { scope: 'log' | 'extra' | 'manual'; onClick?: () => void } = $props();
+	let {
+		scope,
+		partlyInferred = false,
+		onClick
+	}: {
+		scope: 'log' | 'extra' | 'manual';
+		/** A manual one the log proves earned in some plays. */
+		partlyInferred?: boolean;
+		onClick?: () => void;
+	} = $props();
 
 	const isGear = $derived(scope === 'log');
 	let hovered = $state(false);
@@ -17,7 +26,9 @@
 			? 'Can be read straight from your campaign log — no manual tracking needed. Click to see what to look for.'
 			: scope === 'extra'
 				? 'Requires manual bookkeeping — it depends on more than the campaign log.'
-				: 'Requires manual bookkeeping.'
+				: partlyInferred
+					? 'Requires manual bookkeeping (can be inferred in some cases).'
+					: 'Requires manual bookkeeping.'
 	);
 </script>
 

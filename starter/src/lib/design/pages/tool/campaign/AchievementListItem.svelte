@@ -6,6 +6,7 @@
 	} from '@5argon/arkham-campaign-data';
 	import { FaIcon, FaIconType, Modal, parseArkhamMarkup } from '@5argon/arkham-life-ui';
 	import AchievementStatusIcon from './AchievementStatusIcon.svelte';
+	import AchievementTrackingIcon from './AchievementTrackingIcon.svelte';
 
 	let { achievement, log }: { achievement: ResolvedAchievement; log: CampaignLog | undefined } =
 		$props();
@@ -32,7 +33,23 @@
 	<div class="min-w-0">
 		<div class="flex items-center gap-2 font-bold text-secondary-900 dark:text-secondary-100">
 			{achievement.en.title}
-			<AchievementStatusIcon {scope} onClick={() => (conditionsOpen = true)} />
+			<AchievementStatusIcon
+				{scope}
+				partlyInferred={Boolean(achievement.def.impliedBy)}
+				onClick={() => (conditionsOpen = true)}
+			/>
+			{#if achievement.def.acrossCampaigns}
+				<AchievementTrackingIcon kind="campaigns" />
+			{/if}
+			{#if achievement.def.acrossScenarios}
+				<AchievementTrackingIcon kind={achievement.def.acrossScenarios} />
+			{/if}
+			{#if achievement.def.returnToOnly}
+				<AchievementTrackingIcon kind="returnTo" />
+			{/if}
+			{#if achievement.def.needsCards?.length}
+				<AchievementTrackingIcon kind="cards" />
+			{/if}
 		</div>
 		<div class="text-sm text-primary-700 dark:text-primary-300">
 			{@html parseArkhamMarkup(achievement.en.text)}
