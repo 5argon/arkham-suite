@@ -3693,12 +3693,14 @@
       "id": "unshattered",
       "type": "binary",
       "family": "fhv",
-      "lifeInfer": "log"
+      "lifeInfer": "log",
+      "acrossCampaigns": true
     },
     {
       "id": "a_strong_silent_type",
       "type": "binary",
-      "family": "fhv"
+      "family": "fhv",
+      "acrossScenarios": "rule"
     },
     {
       "id": "colour_outside_the_lines",
@@ -4001,16 +4003,25 @@
           "key": "gideon",
           "min": 6
         }
-      }
+      },
+      "acrossCampaigns": true
     },
     {
       "id": "know_your_place",
       "type": "binary",
       "family": "fhv",
       "infer": {
-        "type": "logCount",
-        "key": "rachel",
-        "min": 3
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "logCount",
+            "key": "rachel",
+            "min": 3
+          }
+        ]
       }
     },
     {
@@ -4018,9 +4029,17 @@
       "type": "binary",
       "family": "fhv",
       "infer": {
-        "type": "logCount",
-        "key": "judith",
-        "min": 7
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "logCount",
+            "key": "judith",
+            "min": 7
+          }
+        ]
       }
     },
     {
@@ -4028,24 +4047,43 @@
       "type": "binary",
       "family": "fhv",
       "infer": {
-        "type": "logCount",
-        "key": "theo",
-        "min": 7
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "logCount",
+            "key": "theo",
+            "min": 7
+          }
+        ]
       }
     },
     {
       "id": "captivating_scream",
       "type": "binary",
       "family": "fhv",
-      "lifeInfer": "log"
+      "lifeInfer": "log",
+      "needsCards": [
+        "06005"
+      ]
     },
     {
       "id": "line_in_the_sand",
       "type": "binary",
       "family": "fhv",
       "infer": {
-        "type": "ultimatums",
-        "min": 3
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "ultimatums",
+            "min": 3
+          }
+        ]
       },
       "lineInTheSand": true
     },
@@ -4054,8 +4092,16 @@
       "type": "binary",
       "family": "fhv",
       "infer": {
-        "type": "difficulty",
-        "is": "expert"
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
       },
       "expertise": true
     }

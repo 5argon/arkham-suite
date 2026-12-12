@@ -291,6 +291,17 @@ export interface RecordedCampaignState {
   partnerStatuses?: Readonly<Record<string, Readonly<Record<string, ReadonlySet<string>>>>>;
   /** Recorded per-scenario "Extra" choice values, keyed by `"scenario.choiceId"`. */
   scenarioChoiceValues?: Readonly<Record<string, string>>;
+  /** Card codes in any version of any deck of the play, for `deckHas` rules. The campaign log has
+   *  no decks, so only a consumer that keeps them fills this in. */
+  deckCards?: ReadonlySet<string>;
+  /** How many investigators the play had at a time (its players, or a solo player's hands). */
+  partySize?: number;
+  /** Whether the campaign was won, for `won` rules; unknown when the ending isn't recorded. A
+   *  consumer fills this in from the ending (see {@link isCleared}). */
+  won?: boolean;
+  /** The earlier campaigns the play's investigators come from, each counted once, for
+   *  `investigatorCampaigns` rules. Only a consumer that keeps the decks fills this in. */
+  investigatorCampaigns?: ReadonlySet<string>;
 }
 
 /**
@@ -335,9 +346,12 @@ export function evaluateInference(
       return set.has(infer.item);
     }
     case 'sectionCount': {
-      const set = state.recordedSectionItems?.[infer.section];
+      // A recorded log with nothing in the section holds none of it.
+      const set = state.recordedSectionItems?.[infer.section] ?? (state.recordedLogs ? new Set<string>() : undefined);
       if (!set) return undefined;
-      const n = set.size;
+      // A per-investigator item is keyed `<investigator>.<item>`.
+      const only = infer.items ? new Set(infer.items) : null;
+      const n = only ? [...set].filter((id) => only.has(id.slice(id.lastIndexOf('.') + 1))).length : set.size;
       return (infer.min === undefined || n >= infer.min) && (infer.max === undefined || n <= infer.max);
     }
     case 'chaosToken': {
@@ -364,6 +378,18 @@ export function evaluateInference(
       const has = section[infer.partner]?.has(infer.status) ?? false;
       return infer.absent ? !has : has;
     }
+    case 'deckHas':
+      return state.deckCards ? infer.cards.some((c) => state.deckCards!.has(c)) : undefined;
+    case 'won':
+      return state.won;
+    case 'partySize':
+      if (state.partySize === undefined) return undefined;
+      return (
+        (infer.min === undefined || state.partySize >= infer.min) &&
+        (infer.max === undefined || state.partySize <= infer.max)
+      );
+    case 'investigatorCampaigns':
+      return state.investigatorCampaigns ? state.investigatorCampaigns.size >= infer.min : undefined;
     case 'allOf': {
       const rs = infer.of.map((s) => evaluateInference(s, state));
       if (rs.some((r) => r === false)) return false;
@@ -478,7 +504,9 @@ function describeRule(rule: AchievementInference, log: CampaignLog): string {
     case 'sectionHas':
       return `“${itemName(rule.item)}” recorded`;
     case 'sectionCount':
-      return `${numRange(rule.min, rule.max)} recorded in ${rule.section.replace(/_/g, ' ')}`;
+      return `${numRange(rule.min, rule.max)} recorded in ${rule.section.replace(/_/g, ' ')}${rule.items ? ` (${rule.items.map(itemName).join(', ')})` : ''}`;
+    case 'won':
+      return 'The campaign was won';
     case 'chaosToken':
       return `${numRange(rule.min, rule.max)} ${rule.token.replace(/_/g, ' ')} in the final chaos bag`;
     case 'scenarioChoice': {
@@ -490,6 +518,12 @@ function describeRule(rule: AchievementInference, log: CampaignLog): string {
     }
     case 'partnerStatus':
       return `${rule.partner} ${rule.absent ? 'is NOT' : 'is'} ${rule.status}`;
+    case 'deckHas':
+      return `A deck holds one of ${rule.cards.join(', ')}`;
+    case 'partySize':
+      return `${numRange(rule.min, rule.max)} investigators`;
+    case 'investigatorCampaigns':
+      return `Investigators from ${rule.min} different earlier campaigns`;
     case 'allOf':
       return `All of: ${rule.of.map((r) => describeRule(r, log)).join(', ')}`;
     case 'anyOf':

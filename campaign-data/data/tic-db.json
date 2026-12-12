@@ -1350,13 +1350,15 @@
     {
       "id": "dont_wake_daddy",
       "type": "binary",
-      "family": "tic"
+      "family": "tic",
+      "acrossScenarios": "rule"
     },
     {
       "id": "gone_fishing",
       "type": "count",
       "max": 20,
-      "family": "tic"
+      "family": "tic",
+      "acrossScenarios": "tally"
     },
     {
       "id": "full_build",
@@ -1525,20 +1527,29 @@
           ]
         }
       },
-      "acrossPlays": true
+      "acrossCampaigns": true
     },
     {
       "id": "bigger_fish",
       "type": "binary",
-      "family": "tic"
+      "family": "tic",
+      "acrossScenarios": "rule"
     },
     {
       "id": "line_in_the_sand",
       "type": "binary",
       "family": "tic",
       "infer": {
-        "type": "ultimatums",
-        "min": 3
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "ultimatums",
+            "min": 3
+          }
+        ]
       },
       "lineInTheSand": true
     },
@@ -1547,8 +1558,16 @@
       "type": "binary",
       "family": "tic",
       "infer": {
-        "type": "difficulty",
-        "is": "expert"
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
       },
       "expertise": true
     }

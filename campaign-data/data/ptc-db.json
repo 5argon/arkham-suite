@@ -1096,7 +1096,8 @@
           "item": "03080"
         }
       },
-      "scenario": "the_last_king"
+      "scenario": "the_last_king",
+      "acrossCampaigns": true
     },
     {
       "id": "crashing_the_party",
@@ -1149,7 +1150,8 @@
       "id": "get_back_here",
       "type": "binary",
       "family": "ptc",
-      "from": "rtptc"
+      "from": "rtptc",
+      "acrossScenarios": "rule"
     },
     {
       "id": "path_is_false",
@@ -1157,9 +1159,17 @@
       "family": "ptc",
       "from": "rtptc",
       "infer": {
-        "type": "logCount",
-        "key": "doubt",
-        "min": 8
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "logCount",
+            "key": "doubt",
+            "min": 8
+          }
+        ]
       }
     },
     {
@@ -1168,9 +1178,17 @@
       "family": "ptc",
       "from": "rtptc",
       "infer": {
-        "type": "logCount",
-        "key": "conviction",
-        "min": 8
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "logCount",
+            "key": "conviction",
+            "min": 8
+          }
+        ]
       }
     },
     {
@@ -1181,6 +1199,9 @@
       "infer": {
         "type": "allOf",
         "of": [
+          {
+            "type": "won"
+          },
           {
             "type": "logCount",
             "key": "doubt",
@@ -1200,8 +1221,16 @@
       "family": "ptc",
       "from": "rtptc",
       "infer": {
-        "type": "ultimatums",
-        "min": 3
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "ultimatums",
+            "min": 3
+          }
+        ]
       },
       "lineInTheSand": true
     },
@@ -1211,8 +1240,16 @@
       "family": "ptc",
       "from": "rtptc",
       "infer": {
-        "type": "difficulty",
-        "is": "expert"
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
       },
       "expertise": true
     }

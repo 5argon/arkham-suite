@@ -342,7 +342,13 @@
       "id": "trophy_collector",
       "type": "binary",
       "family": "cob",
-      "scenario": "river_of_blood"
+      "scenario": "river_of_blood",
+      "impliedBy": {
+        "type": "deckHas",
+        "cards": [
+          "13030"
+        ]
+      }
     },
     {
       "id": "no_meat_slab_unhooked",
@@ -354,7 +360,14 @@
       "id": "filing_paperwork",
       "type": "binary",
       "family": "cob",
-      "scenario": "new_horizons"
+      "scenario": "new_horizons",
+      "impliedBy": {
+        "type": "deckHas",
+        "cards": [
+          "13066",
+          "13067"
+        ]
+      }
     },
     {
       "id": "thatll_learn_him",
@@ -372,7 +385,13 @@
       "id": "thanks_for_your_vote",
       "type": "binary",
       "family": "cob",
-      "scenario": "blood_money"
+      "scenario": "blood_money",
+      "impliedBy": {
+        "type": "deckHas",
+        "cards": [
+          "13105"
+        ]
+      }
     },
     {
       "id": "hell_hath_no_fury",
@@ -443,7 +462,11 @@
         "Miguel"
       ],
       "family": "cob",
-      "acrossPlays": true
+      "acrossCampaigns": true,
+      "needsCards": [
+        "08001",
+        "60551"
+      ]
     },
     {
       "id": "waterfront_wet_work",
@@ -545,7 +568,7 @@
           ]
         }
       },
-      "acrossPlays": true
+      "acrossCampaigns": true
     }
   ]
 }

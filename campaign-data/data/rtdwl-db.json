@@ -1135,7 +1135,8 @@
           "type": "log",
           "key": "campaign_notes.earl_sawyer_survived"
         }
-      }
+      },
+      "acrossCampaigns": true
     },
     {
       "id": "no_brood_left_behind",
@@ -1151,13 +1152,26 @@
     {
       "id": "remind_me_not_to_piss_her_off",
       "type": "binary",
-      "family": "dwl"
+      "family": "dwl",
+      "returnToOnly": true
     },
     {
       "id": "eureka",
       "type": "binary",
       "family": "dwl",
-      "shared": true
+      "shared": true,
+      "needsCards": [
+        "02021"
+      ],
+      "impliedBy": {
+        "type": "deckHas",
+        "cards": [
+          "02262",
+          "02263",
+          "02264",
+          "51004"
+        ]
+      }
     },
     {
       "id": "beyond_what_veil",
@@ -1181,7 +1195,11 @@
       "id": "they_arent_getting_away_with_this",
       "type": "binary",
       "family": "dwl",
-      "shared": true
+      "shared": true,
+      "needsCards": [
+        "02005",
+        "02014"
+      ]
     },
     {
       "id": "tabula_rasa",
@@ -1191,6 +1209,9 @@
       "infer": {
         "type": "allOf",
         "of": [
+          {
+            "type": "won"
+          },
           {
             "type": "chaosToken",
             "token": "tablet",
@@ -1210,8 +1231,16 @@
       "family": "dwl",
       "shared": true,
       "infer": {
-        "type": "ultimatums",
-        "min": 3
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "ultimatums",
+            "min": 3
+          }
+        ]
       },
       "lineInTheSand": true
     },
@@ -1221,8 +1250,16 @@
       "family": "dwl",
       "shared": true,
       "infer": {
-        "type": "difficulty",
-        "is": "expert"
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
       },
       "expertise": true
     }

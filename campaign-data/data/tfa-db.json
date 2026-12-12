@@ -1330,7 +1330,8 @@
       "type": "count",
       "family": "tfa",
       "from": "rttfa",
-      "max": 20
+      "max": 20,
+      "acrossScenarios": "tally"
     },
     {
       "id": "hope_for_humanity",
@@ -1378,27 +1379,37 @@
       "type": "binary",
       "family": "tfa",
       "from": "rttfa",
-      "scenario": "shattered_aeons"
+      "scenario": "shattered_aeons",
+      "impliedBy": {
+        "type": "log",
+        "key": "campaign_notes.investigators_saved_yithians"
+      }
     },
     {
       "id": "valusia_sounds_great",
       "type": "binary",
       "family": "tfa",
       "from": "rttfa",
-      "scenario": "shattered_aeons"
+      "scenario": "shattered_aeons",
+      "impliedBy": {
+        "type": "log",
+        "key": "campaign_notes.investigators_saved_serpents"
+      }
     },
     {
       "id": "built_up_an_immunity",
       "type": "binary",
       "family": "tfa",
-      "from": "rttfa"
+      "from": "rttfa",
+      "acrossScenarios": "rule"
     },
     {
       "id": "we_have_an_understanding",
       "type": "binary",
       "family": "tfa",
       "from": "rttfa",
-      "infer": {
+      "acrossScenarios": "rule",
+      "requires": {
         "type": "logCount",
         "key": "campaign_notes.harbinger_alive",
         "max": 0
@@ -1410,9 +1421,33 @@
       "family": "tfa",
       "from": "rttfa",
       "infer": {
-        "type": "sectionCount",
-        "section": "supplies",
-        "max": 0
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "sectionCount",
+            "section": "supplies",
+            "items": [
+              "provisions",
+              "medicine",
+              "rope",
+              "blanket",
+              "canteen",
+              "torches",
+              "compass",
+              "map",
+              "binoculars",
+              "chalk",
+              "pendant",
+              "gasoline",
+              "pocketknife",
+              "pickaxe"
+            ],
+            "max": 0
+          }
+        ]
       }
     },
     {
@@ -1421,9 +1456,17 @@
       "family": "tfa",
       "from": "rttfa",
       "infer": {
-        "type": "logCount",
-        "key": "yigs_fury",
-        "max": 0
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "logCount",
+            "key": "yigs_fury",
+            "max": 0
+          }
+        ]
       }
     },
     {
@@ -1432,9 +1475,17 @@
       "family": "tfa",
       "from": "rttfa",
       "infer": {
-        "type": "logCount",
-        "key": "yigs_fury",
-        "min": 25
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "logCount",
+            "key": "yigs_fury",
+            "min": 25
+          }
+        ]
       }
     },
     {
@@ -1462,8 +1513,16 @@
       "family": "tfa",
       "from": "rttfa",
       "infer": {
-        "type": "difficulty",
-        "is": "expert"
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
       },
       "expertise": true
     }

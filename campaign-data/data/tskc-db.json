@@ -2155,37 +2155,104 @@
     {
       "id": "cuisine",
       "type": "binary",
-      "family": "tskc"
+      "family": "tskc",
+      "acrossScenarios": "tally",
+      "requires": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "anyOf",
+            "of": [
+              {
+                "type": "log",
+                "key": "campaign_notes.have_not_seen_the_last_of_la_chica_roja"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.chica_roja_is_on_your_side"
+              }
+            ]
+          },
+          {
+            "type": "anyOf",
+            "of": [
+              {
+                "type": "log",
+                "key": "campaign_notes.cell_did_not_discover_the_truth_in_havana"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.desi_is_in_your_debt"
+              }
+            ]
+          },
+          {
+            "type": "anyOf",
+            "of": [
+              {
+                "type": "log",
+                "key": "campaign_notes.lovers_are_reunited"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.have_not_seen_the_last_of_amaranth"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.amaranth_has_left_the_coterie"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "speed_demon",
       "type": "binary",
       "family": "tskc",
       "infer": {
-        "type": "logCount",
-        "key": "time",
-        "max": 17
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "logCount",
+            "key": "time",
+            "max": 17
+          }
+        ]
       }
     },
     {
       "id": "trust_nobody",
       "type": "binary",
       "family": "tskc",
-      "lifeInfer": true
+      "lifeInfer": true,
+      "acrossScenarios": "rule"
     },
     {
       "id": "trust_everybody",
       "type": "binary",
       "family": "tskc",
-      "lifeInfer": true
+      "lifeInfer": true,
+      "acrossScenarios": "rule"
     },
     {
       "id": "badge",
       "type": "binary",
       "family": "tskc",
       "infer": {
-        "type": "log",
-        "key": "campaign_notes.cell_was_given_a_permanent_position"
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "log",
+            "key": "campaign_notes.cell_was_given_a_permanent_position"
+          }
+        ]
       }
     },
     {
@@ -2262,15 +2329,23 @@
           "item": "wellspring_of_fortune"
         }
       },
-      "acrossPlays": true
+      "acrossCampaigns": true
     },
     {
       "id": "line_in_sand",
       "type": "binary",
       "family": "tskc",
       "infer": {
-        "type": "ultimatums",
-        "min": 3
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "ultimatums",
+            "min": 3
+          }
+        ]
       },
       "lineInTheSand": true
     },
@@ -2279,8 +2354,16 @@
       "type": "binary",
       "family": "tskc",
       "infer": {
-        "type": "difficulty",
-        "is": "expert"
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
       },
       "expertise": true
     }

@@ -75,10 +75,23 @@ function validate(code) {
       if (!isSection && !(inf.key in en.entries)) bucket.push(`infer ${aid}: unknown count key "${inf.key}"`);
     } else if (inf.type === 'sectionHas' || inf.type === 'sectionCount' || inf.type === 'partnerStatus') {
       if (!db.sections.some((s) => s.id === inf.section)) bucket.push(`infer ${aid}: unknown section "${inf.section}"`);
+      if (inf.type === 'sectionCount' && inf.items) {
+        const sec = db.sections.find((s) => s.id === inf.section);
+        const known = new Set([...(sec?.items ?? []).map((i) => i.id), ...db.entries.filter((e) => e.section === inf.section).map((e) => e.id)]);
+        for (const it of inf.items) if (!known.has(it)) bucket.push(`infer ${aid}: unknown item "${it}" in ${inf.section}`);
+      }
     } else if (inf.type === 'scenarioChoice') {
       const sm = (db.scenarioMeta || []).find((m) => m.id === inf.scenario);
       if (!sm || !(sm.choices || []).some((c) => c.id === inf.choice))
         bucket.push(`infer ${aid}: unknown scenarioChoice "${inf.scenario}.${inf.choice}"`);
+    } else if (inf.type === 'won') {
+      // Read from the ending.
+    } else if (inf.type === 'partySize') {
+      if (inf.min === undefined && inf.max === undefined) bucket.push(`infer ${aid}: partySize without a range`);
+    } else if (inf.type === 'investigatorCampaigns') {
+      if (!(inf.min > 0)) bucket.push(`infer ${aid}: investigatorCampaigns without min`);
+    } else if (inf.type === 'deckHas') {
+      if (!Array.isArray(inf.cards) || !inf.cards.length) bucket.push(`infer ${aid}: deckHas without cards`);
     } else if (inf.type === 'allOf' || inf.type === 'anyOf' || inf.type === 'countOf') {
       (inf.of || []).forEach((s) => checkInfer(s, aid, bucket));
     } else if (!['difficulty', 'ultimatums', 'chaosToken'].includes(inf.type)) {
@@ -89,6 +102,8 @@ function validate(code) {
   for (const a of db.achievements) {
     if (!(a.id in en.achievements)) errs.push(`achievement ${a.id} has no en`);
     if (a.type === 'list' && (!a.items || !a.items.length)) warns.push(`list achievement ${a.id} has no items`);
+    // A box per item only helps when the boxes stay ticked from one playthrough to the next.
+    if (a.type === 'list' && !a.acrossCampaigns) errs.push(`list achievement ${a.id} is not acrossCampaigns`);
     if (!a.family) warns.push(`achievement ${a.id} has no family`);
     if (a.infer) checkInfer(a.infer, a.id);
     if (a.itemInfer) {
@@ -98,6 +113,10 @@ function validate(code) {
       }
     }
     if (a.requires) checkInfer(a.requires, `${a.id} (requires)`, warns);
+    if (a.impliedBy) {
+      checkInfer(a.impliedBy, `${a.id} (impliedBy)`);
+      if (a.infer || a.itemInfer || a.lifeInfer) errs.push(`achievement ${a.id}: impliedBy beside an inference`);
+    }
     if (a.scenario && SCENARIO_CODES && !SCENARIO_CODES.has(a.scenario))
       errs.push(`achievement ${a.id}: unknown scenario code "${a.scenario}"`);
   }

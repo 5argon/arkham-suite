@@ -496,10 +496,17 @@ export interface AchievementDef {
    */
   itemInfer?: Record<string, AchievementInference>;
   /**
-   * A `list` whose items are ticked over many plays (a task, a difficulty each): it is earned
-   * once every item has been ticked in some play, not when one play ticks them all.
+   * Tracked across campaigns: its progress carries from one playthrough to the next. Every `list` is
+   * (a box per item only helps when the boxes stay ticked over plays): it is earned once every item
+   * has been ticked in some play, not when one play ticks them all.
    */
-  acrossPlays?: boolean;
+  acrossCampaigns?: boolean;
+  /**
+   * Tracked across scenarios of one playthrough, beyond what the campaign log keeps:
+   *   `tally` → a count built up over the campaign (twenty Deep Ones defeated);
+   *   `rule`  → something to do, or never do, through the campaign (never become poisoned).
+   */
+  acrossScenarios?: 'tally' | 'rule';
   /** One of the "Line in the Sand" achievements: win the campaign with at least three Ultimatums
    *  active. A profile may leave them all out. */
   lineInTheSand?: boolean;
@@ -522,6 +529,19 @@ export interface AchievementDef {
   shared?: boolean;
   /** Provenance: the campaign code this shared achievement was inherited from. */
   from?: string;
+  /**
+   * A Return-to achievement earnable only in its Return-to box: it needs a card, a scenario or an
+   * ending only that box has. Every Return-to achievement is either this or `shared`.
+   */
+  returnToOnly?: boolean;
+  /**
+   * Player cards it needs, investigators included, all of them: one code per card, and any
+   * printing, level or parallel of a card of that name counts (Pinch Hitter → Baseball Bat).
+   */
+  needsCards?: string[];
+  /** Any of `needsCards` will do, not all of them (Dog Puns → the assets with "Dog" in their title).
+   *  How many copies is the achievement's own text. */
+  needsAnyCard?: boolean;
   /**
    * Auto-derivable from recorded campaign data. When present and satisfied, the
    * achievement is marked earned automatically; the UI greys out the manual
@@ -549,6 +569,13 @@ export interface AchievementDef {
    * checkable precondition (e.g. "use the Clasp of Black Onyx" → `took_onyx_clasp`).
    */
   requires?: AchievementInference;
+  /**
+   * A sufficient condition for a *manually* tracked achievement: when the recorded log meets it, the
+   * achievement was certainly earned, so it counts without a tick. It stays manual, since it can be
+   * earned without the log showing it (He's Got a Point: the Yithian ending proves the investigators
+   * sided with Alejandro, but siding with him and losing earns it too). Never beside `infer`.
+   */
+  impliedBy?: AchievementInference;
   /**
    * The kohaku `Scenario` code this achievement is earned in, when it is tied to
    * one specific scenario (most "manual" feats are, e.g. "Add the Hidden Library
@@ -585,8 +612,10 @@ export type AchievementInference =
   | { type: 'logCount'; key: string; min?: number; max?: number }
   /** A specific card/item is recorded in a `cards`/`scarletKeys`/list section. */
   | { type: 'sectionHas'; section: string; item: string }
-  /** The number of recorded items in a section is within range. */
-  | { type: 'sectionCount'; section: string; min?: number; max?: number }
+  /** The number of recorded items in a section is within range; with `items`, only those count. */
+  | { type: 'sectionCount'; section: string; items?: string[]; min?: number; max?: number }
+  /** The campaign was won (a consumer fills `RecordedCampaignState.won` from its ending). */
+  | { type: 'won' }
   /** Count of a chaos-token type in the final chaos bag is within range. */
   | { type: 'chaosToken'; token: string; min?: number; max?: number }
   /**
@@ -604,6 +633,20 @@ export type AchievementInference =
    * never crossed off, i.e. `status:'name_crossed', absent:true`).
    */
   | { type: 'partnerStatus'; section: string; partner: string; status: string; absent?: boolean }
+  /**
+   * A deck of the play held one of these cards in some version (an earned reward card, an upgrade
+   * that needs the identification). Only a consumer that keeps the decks can tell; see
+   * `RecordedCampaignState.deckCards`.
+   */
+  | { type: 'deckHas'; cards: string[] }
+  /** The play's investigators at a time (its players, or a solo player's hands) is within range. */
+  | { type: 'partySize'; min?: number; max?: number }
+  /**
+   * The play's investigators come from at least `min` different campaigns released before this
+   * one, by the box each investigator came in. Starter decks, novellas and promos come from none.
+   * Only a consumer that keeps the decks can tell; see `RecordedCampaignState.investigatorCampaigns`.
+   */
+  | { type: 'investigatorCampaigns'; min: number }
   /** All sub-rules hold. */
   | { type: 'allOf'; of: AchievementInference[] }
   /** Any sub-rule holds. */

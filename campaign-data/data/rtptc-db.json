@@ -936,7 +936,8 @@
           "item": "03080"
         }
       },
-      "scenario": "return_to_the_last_king"
+      "scenario": "return_to_the_last_king",
+      "acrossCampaigns": true
     },
     {
       "id": "crashing_the_party",
@@ -969,7 +970,8 @@
       "id": "take_a_look_at_this",
       "type": "binary",
       "family": "ptc",
-      "scenario": "return_to_the_unspeakable_oath"
+      "scenario": "return_to_the_unspeakable_oath",
+      "returnToOnly": true
     },
     {
       "id": "path_of_death",
@@ -979,7 +981,8 @@
         "type": "log",
         "key": "campaign_notes.took_onyx_clasp"
       },
-      "scenario": "return_to_the_pallid_mask"
+      "scenario": "return_to_the_pallid_mask",
+      "returnToOnly": true
     },
     {
       "id": "guessing_game",
@@ -1005,7 +1008,8 @@
       "id": "get_back_here",
       "type": "binary",
       "family": "ptc",
-      "shared": true
+      "shared": true,
+      "acrossScenarios": "rule"
     },
     {
       "id": "path_is_false",
@@ -1013,9 +1017,17 @@
       "family": "ptc",
       "shared": true,
       "infer": {
-        "type": "logCount",
-        "key": "doubt",
-        "min": 8
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "logCount",
+            "key": "doubt",
+            "min": 8
+          }
+        ]
       }
     },
     {
@@ -1024,9 +1036,17 @@
       "family": "ptc",
       "shared": true,
       "infer": {
-        "type": "logCount",
-        "key": "conviction",
-        "min": 8
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "logCount",
+            "key": "conviction",
+            "min": 8
+          }
+        ]
       }
     },
     {
@@ -1037,6 +1057,9 @@
       "infer": {
         "type": "allOf",
         "of": [
+          {
+            "type": "won"
+          },
           {
             "type": "logCount",
             "key": "doubt",
@@ -1056,8 +1079,16 @@
       "family": "ptc",
       "shared": true,
       "infer": {
-        "type": "ultimatums",
-        "min": 3
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "ultimatums",
+            "min": 3
+          }
+        ]
       },
       "lineInTheSand": true
     },
@@ -1067,8 +1098,16 @@
       "family": "ptc",
       "shared": true,
       "infer": {
-        "type": "difficulty",
-        "is": "expert"
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
       },
       "expertise": true
     }

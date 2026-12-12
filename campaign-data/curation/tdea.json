@@ -120,11 +120,6 @@
       "scenario": "beyond_the_gates_of_sleep"
     },
     "losing_my_religion": {
-      "infer": {
-        "type": "logCount",
-        "key": "evidence_of_kadath",
-        "min": 10
-      },
       "scenario": "the_search_for_kadath"
     },
     "cat_killer": {
