@@ -8,7 +8,8 @@ export default campaignWidgets(
 		{
 			id: 'tdeaBeyondGates',
 			slug: 'beyond-the-gates-of-sleep',
-			scenario: 'beyond_the_gates_of_sleep'
+			scenario: 'beyond_the_gates_of_sleep',
+			image: '/image/widget/campaign/tdea/beyond-the-gates-of-sleep.webp'
 		},
 		{
 			id: 'tdeaBlackCatInterlude',
@@ -19,13 +20,20 @@ export default campaignWidgets(
 			id: 'tdeaSearchForKadath',
 			slug: 'the-search-for-kadath',
 			scenario: 'the_search_for_kadath',
+			image: '/image/widget/campaign/tdea/the-search-for-kadath.webp',
 			nonLog: 'partial'
 		},
-		{ id: 'tdeaDarkSide', slug: 'dark-side-of-the-moon', scenario: 'dark_side_of_the_moon' },
+		{
+			id: 'tdeaDarkSide',
+			slug: 'dark-side-of-the-moon',
+			scenario: 'dark_side_of_the_moon',
+			image: '/image/widget/campaign/tdea/dark-side-of-the-moon.webp'
+		},
 		{
 			id: 'tdeaGodsDwell',
 			slug: 'where-the-gods-dwell',
 			scenario: 'where_gods_dwell',
+			image: '/image/widget/campaign/tdea/where-the-gods-dwell.webp',
 			fullWidth: true
 		},
 		{

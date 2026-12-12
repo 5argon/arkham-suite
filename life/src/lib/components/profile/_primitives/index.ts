@@ -46,6 +46,7 @@ export { default as ThumbStats } from './ThumbStats.svelte';
 export { default as TimesCount } from './TimesCount.svelte';
 export { default as TokenCoinRow } from './TokenCoinRow.svelte';
 export { default as AchievementKind } from './AchievementKind.svelte';
+export { default as AchievementTracking } from './AchievementTracking.svelte';
 export { default as WidgetEmpty } from './WidgetEmpty.svelte';
 export { default as WidgetFrame } from './WidgetFrame.svelte';
 export { default as WidgetNote } from './WidgetNote.svelte';

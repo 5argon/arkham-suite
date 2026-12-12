@@ -39,6 +39,7 @@ import {
 	setRecordLinkedLogs,
 	setRecordLogs,
 	setManualAchievement,
+	setAchievementTracker,
 	updateRecordGeneral,
 	updateParticipant,
 	updatePlayer,
@@ -386,6 +387,20 @@ describe('logs and achievements', () => {
 		setManualAchievement(doc, c.id, tick, false);
 		expect(findCampaign(doc, c.id)!.manualAchievements).toHaveLength(0);
 	});
+
+	it('keeps a tally or a rule note per achievement, and drops a cleared one', () => {
+		const doc = seed();
+		const c = createCampaign(doc, { campaignCode: 'x', title: 'T' });
+		setAchievementTracker(doc, c.id, 'gone_fishing', 3);
+		setAchievementTracker(doc, c.id, 'bigger_fish', 'attempting');
+		expect(findCampaign(doc, c.id)!.achievementTrackers).toEqual({
+			gone_fishing: 3,
+			bigger_fish: 'attempting'
+		});
+		setAchievementTracker(doc, c.id, 'gone_fishing', 0);
+		setAchievementTracker(doc, c.id, 'bigger_fish', null);
+		expect(findCampaign(doc, c.id)!.achievementTrackers).toBeUndefined();
+	});
 });
 
 describe('insertRecord', () => {
@@ -565,10 +580,16 @@ describe('sub-profiles', () => {
 		expect(doc.players[0]).not.toHaveProperty('subProfiles');
 	});
 
-	it('a play group has none', () => {
-		const { doc, bob, crew } = setup();
-		setSubProfiles(doc, crew, [bob]);
-		expect(subProfileCodes(doc, crew)).toEqual([]);
+	it('a play group hosts them too, never itself', () => {
+		const { doc, owner, bob, crew } = setup();
+		const other = createPlayGroup(doc, { name: 'Other', memberCodes: [bob] }).playerCode;
+		expect(subProfileChoices(doc, crew)).toEqual([other, owner, bob]);
+		setSubProfiles(doc, crew, [crew, bob, other]);
+		expect(subProfileCodes(doc, crew)).toEqual([other, bob]);
+		removePlayGroup(doc, other);
+		expect(subProfileCodes(doc, crew)).toEqual([bob]);
+		removePlayer(doc, bob);
+		expect(doc.playGroups[0]).not.toHaveProperty('subProfiles');
 	});
 
 	it("someone removed is nobody's any more", () => {

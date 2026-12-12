@@ -12,7 +12,7 @@ import type { CardItem } from '@5argon/arkham-life-ui';
 import { cardByCode, getAllCards } from '$lib/card-data';
 import { COVERAGE_AWARDS, type CoverageAward } from '$lib/campaign/profile/profile-settings';
 import { anyForm, upgradesWhere, type Upgrades } from '$lib/campaign/utils/card-forms';
-import { isCardTracked } from '$lib/campaign/utils/ownership';
+import { isCardTracked, tickedUnder } from '$lib/campaign/utils/ownership';
 import type {
 	CardCount,
 	CardStat,
@@ -304,31 +304,51 @@ export interface CardUsageCell {
 	/** Its class run: its class, or `MULTICLASS`. */
 	run: string;
 	/** The product of the printing it sits under, and its group: the product's (`productGroupOf`),
-	 *  or `REWARD_CARDS_GROUP` for a reward card. */
+	 *  or `REWARD_CARDS_GROUP` for a reward card. The first of `placements`. */
 	product: Product;
 	group: string;
 	chapter: Chapter;
+	/** Every product group it is shown in: one per owned group that prints it, in release order. */
+	placements: CardPlacement[];
 	/** Its level, 0–5. */
 	level: number;
 	/** Decks that ran it, whatever the printing. */
 	decks: number;
 }
 
-/** The printing a card is shown under: its own when owned, else the first owned one in release
- *  order; its own when no printing is owned (a card played from someone else's collection). */
-function shownPrinting(card: Card, trackedProducts: Product[] | null): Card {
-	if (isCardTracked(card.product, trackedProducts)) return card;
-	return (
-		cardPrintings(card.code)
-			.filter((p) => isCardTracked(p.product, trackedProducts))
-			.sort((a, b) => productRank(a.product) - productRank(b.product))[0] ?? card
-	);
+/** Where a card is shown: a printing's product, its group and chapter, and its card number there. */
+export interface CardPlacement {
+	product: Product;
+	group: string;
+	chapter: Chapter;
+	position: number;
+}
+
+/** The printings a card is shown under, in release order: in each owned product group that prints
+ *  it, the first owned printing. The old Core Set is shown as the Revised Core Set it goes with, and
+ *  a Revised printing is picked before an old one. Its own when no printing is owned (a card played
+ *  from someone else's collection). A reprint is shown in every box it comes in. */
+function shownPrintings(card: Card, trackedProducts: Product[] | null): Card[] {
+	const owned = cardPrintings(card.code)
+		.filter((p) => isCardTracked(p.product, trackedProducts))
+		.sort(
+			(a, b) =>
+				productRank(tickedUnder(a.product)) - productRank(tickedUnder(b.product)) ||
+				Number(a.product === Product.CoreSet) - Number(b.product === Product.CoreSet) ||
+				a.position - b.position
+		);
+	const byGroup = new Map<string, Card>();
+	for (const p of owned) {
+		const group = productGroupOf(tickedUnder(p.product));
+		if (!byGroup.has(group)) byGroup.set(group, p);
+	}
+	return byGroup.size ? [...byGroup.values()] : [card];
 }
 
 /** Every player card there is to play, once each, in display order: by product group in release
- *  order, then by class run, then by card number. A card sits under its canonical printing, or,
- *  when that printing isn't owned, under the first owned one; a reward card sits with the other
- *  reward cards of its chapter. Sorting by class first puts the boxes printed before Edge of the
+ *  order, then by class run, then by card number. A card is placed in every owned product group
+ *  that prints it, and sorts by the first; a reward card sits with the other reward cards of its
+ *  chapter. Sorting by class first puts the boxes printed before Edge of the
  *  Earth in the class order of the later ones. With `usable`, only those cards. */
 export function playerCardUsage(
 	cardStats: CardStats,
@@ -340,20 +360,33 @@ export function playerCardUsage(
 		(card) => !usable || usable.has(card.code)
 	);
 	const cells = cards.map((card) => {
-		const shown = shownPrinting(card, trackedProducts);
+		const placements = [
+			...new Map(
+				shownPrintings(card, trackedProducts).map((p): [string, CardPlacement] => {
+					const product = tickedUnder(p.product);
+					const group = card.reward ? REWARD_CARDS_GROUP : productGroupOf(product);
+					return [
+						`${chapterOf(product)}:${group}`,
+						{ product, group, chapter: chapterOf(product), position: p.position }
+					];
+				})
+			).values()
+		];
+		const [first] = placements;
 		const classes = cardClasses(card);
 		return {
 			cell: {
 				code: card.code,
 				classes,
 				run: classes.length > 1 ? MULTICLASS : classes[0],
-				product: shown.product,
-				group: card.reward ? REWARD_CARDS_GROUP : productGroupOf(shown.product),
-				chapter: chapterOf(shown.product),
+				product: first.product,
+				group: first.group,
+				chapter: first.chapter,
+				placements,
 				level: card.xp ?? 0,
 				decks: decksWith(cardStats[canonCardCode(card.code)])
 			},
-			position: shown.position
+			position: first.position
 		};
 	});
 	return cells
@@ -445,9 +478,24 @@ export function cardUsageChapters(
 	const bands: LevelBand[] = splitLevels ? ['zero', 'upgraded'] : ['all'];
 	const inBand = (band: LevelBand, c: CardUsageCell) =>
 		band === 'all' || (band === 'zero') === (c.level === 0);
+	// A card stands in every group it is placed in, in that group's own order.
+	const placed = cells
+		.flatMap((c) => c.placements.map((p) => ({ cell: { ...c, ...p }, position: p.position })))
+		.sort(
+			(a, b) =>
+				productGroupRank(a.cell.group) - productGroupRank(b.cell.group) ||
+				runRank(a.cell.run) - runRank(b.cell.run) ||
+				productRank(a.cell.product) - productRank(b.cell.product) ||
+				a.position - b.position ||
+				a.cell.code.localeCompare(b.cell.code)
+		)
+		.map(({ cell }) => {
+			const { position: _, ...rest } = cell;
+			return rest;
+		});
 	return ([1, 2] as const).flatMap((chapter): CardUsageChapter[] => {
 		const blocks = groupInOrder(
-			cells.filter((c) => c.chapter === chapter),
+			placed.filter((c) => c.chapter === chapter),
 			outerKey
 		)
 			.sort((a, b) => outerRank(a[0]) - outerRank(b[0]))
@@ -490,9 +538,9 @@ export interface WeaknessGroup {
 	drawn: number;
 }
 
-/** The basic weakness pool by chapter, then by product group in release order, each weakness
- *  under the printing it is shown under (see `shownPrinting`), by card number. A draw's `decks` is
- *  its count; `detail` words a square's hover (by default the decks that drew it). */
+/** The basic weakness pool by chapter, then by product group in release order, each weakness in
+ *  every owned group that prints it (see `shownPrintings`), by card number. A draw's `decks` is its
+ *  count; `detail` words a square's hover (by default the decks that drew it). */
 export function weaknessChapters(
 	pool: Card[],
 	draws: Pick<ProfilePayload['weaknessDraws'][number], 'code' | 'decks'>[],
@@ -501,20 +549,23 @@ export function weaknessChapters(
 		count ? m.cards_weakness_drawn_by({ count }) : m.cards_weakness_never()
 ): { chapter: Chapter; groups: WeaknessGroup[] }[] {
 	const drawn = new Map(draws.map((d) => [d.code, d]));
-	const placed = pool.map((card) => {
-		const shown = shownPrinting(card, trackedProducts);
+	const placed = pool.flatMap((card) => {
 		const d = drawn.get(card.code);
-		return {
-			group: productGroupOf(shown.product),
-			chapter: chapterOf(shown.product),
-			rank: productRank(shown.product),
-			position: shown.position,
-			item: {
-				code: card.code,
-				count: d?.decks ?? 0,
-				detail: detail(card.code, d?.decks ?? 0)
-			}
+		const item = {
+			code: card.code,
+			count: d?.decks ?? 0,
+			detail: detail(card.code, d?.decks ?? 0)
 		};
+		return shownPrintings(card, trackedProducts).map((shown) => {
+			const product = tickedUnder(shown.product);
+			return {
+				group: productGroupOf(product),
+				chapter: chapterOf(product),
+				rank: productRank(product),
+				position: shown.position,
+				item
+			};
+		});
 	});
 	placed.sort((a, b) => a.rank - b.rank || a.position - b.position);
 	return ([1, 2] as const).flatMap((chapter) => {

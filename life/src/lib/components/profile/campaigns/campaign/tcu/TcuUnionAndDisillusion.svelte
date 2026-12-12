@@ -1,4 +1,4 @@
-<!-- @component Union and Disillusion: the side taken, the ritual's aftermath, who of the missing persons came back alive or dead (each count opening its campaigns), and the Act 3 version played. -->
+<!-- @component Union and Disillusion: the side taken, the ritual's aftermath, who of the missing persons came back alive or dead (each count opening its campaigns), the Act 3 version played, and the achievements for the Lodge or the coven winning the campaign here. -->
 <script lang="ts">
 	import type { CampaignTcu } from '$lib/campaign/campaigns/tcu';
 
@@ -58,7 +58,12 @@
 	);
 </script>
 
-<ScenarioInfo {ctx} empty={hasData ? null : m.campaign_tcu_union_empty()}>
+<!-- The endings here where the Lodge or the coven wins the campaign earn these two. -->
+<ScenarioInfo
+	{ctx}
+	empty={hasData ? null : m.campaign_tcu_union_empty()}
+	achievements={['new_world_order', 'immortality_sounds_nice']}
+>
 	{#snippet stats()}
 		<StatNumbers rows={groups} />
 		{#if persons.length}

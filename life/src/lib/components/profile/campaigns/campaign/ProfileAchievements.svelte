@@ -1,4 +1,4 @@
-<!-- @component Official achievements per campaign with their text and an icon for how each is checked; list achievements expand into their items. -->
+<!-- @component Official achievements per campaign with their text, the icon of the scenario one is earned in, and icons for how each is checked and tracked; list achievements expand into their items. -->
 <script lang="ts">
 	import { safeMarkup } from '$lib/profile/markup';
 	import * as m from '$lib/paraglide/messages.js';
@@ -7,11 +7,15 @@
 	import {
 		AchievementKind,
 		AchievementMark,
+		AchievementTracking,
 		HoverTip,
 		HoverTipState,
+		ScenarioSetIcon,
 		UNREACHED
 	} from '$lib/components/profile/_primitives';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
+	import { scenarioName } from '$lib/campaign/records/campaign-log-source';
+	import { isReturnToCode } from '$lib/campaign/records/campaign-family';
 
 	let {
 		families,
@@ -22,6 +26,12 @@
 	} = $props();
 
 	const tip = new HoverTipState();
+
+	/** The scenario an achievement's icon shows. On the original campaign's page, a Return To
+	 *  achievement it shares is earned in the original scenario too, so it shows that one. */
+	function shownScenario(family: string, scenario: string, returnToOnly?: boolean): string {
+		return returnToOnly || isReturnToCode(family) ? scenario : scenario.replace(/^return_to_/, '');
+	}
 </script>
 
 {#if families.length}
@@ -60,7 +70,26 @@
 										<span class="font-medium text-black dark:text-white">{a.title}</span>
 									</AchievementMark>
 								</div>
-								<AchievementKind scope={a.scope} />
+								{#if a.scenario}
+									{@const scenarioId = shownScenario(fam.family, a.scenario, a.returnToOnly)}
+									{@const scenario = scenarioName(fam.family, scenarioId)}
+									<span
+										role="img"
+										aria-label={scenario}
+										class="text-primary-400 dark:text-primary-500 inline-flex shrink-0 cursor-help leading-none"
+										onmouseenter={(e) => tip.showText(scenario, e)}
+										onmouseleave={tip.hide}
+									>
+										<ScenarioSetIcon {scenarioId} />
+									</span>
+								{/if}
+								<AchievementKind scope={a.scope} partlyInferred={a.partlyInferred} />
+								<AchievementTracking
+									acrossCampaigns={a.acrossCampaigns}
+									acrossScenarios={a.acrossScenarios}
+									returnToOnly={a.returnToOnly}
+									needsCards={a.needsCards}
+								/>
 							</div>
 							{#if a.text}
 								<p class="text-primary-500 mt-0.5 pl-6 text-xs {a.earned ? '' : UNREACHED}">

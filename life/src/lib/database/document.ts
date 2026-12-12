@@ -81,7 +81,7 @@ export interface LocalPlayer {
 	 *  players list until the rest are asked for. */
 	starred?: true;
 	/** The players and play groups whose profiles go along in this one's; read it through
-	 *  `subProfileCodes`. A play group has none. */
+	 *  `subProfileCodes`. */
 	subProfiles?: string[];
 }
 
@@ -90,6 +90,9 @@ export interface LocalPlayGroup {
 	playerCode: string;
 	name: string;
 	memberCodes: string[];
+	/** The players and other play groups whose profiles go along in this one's; read it through
+	 *  `subProfileCodes`. */
+	subProfiles?: string[];
 }
 
 /** A baked snapshot of who played. A player code outside the file's roster is a frozen guest. */
@@ -164,6 +167,10 @@ export interface ManualAchievement {
 	itemId: string | null;
 }
 
+/** A note kept while an achievement is in progress: a tally's count, or how a campaign-wide rule
+ *  is going. */
+export type AchievementTracker = number | 'attempting' | 'failed';
+
 /** Whether the record is listed on the profile (calendar, campaigns played). Hidden, its decks name
  *  it without its title, as a stripped name does; its stats aggregate either way. */
 export type DisplayInProfile = 'visible' | 'hidden';
@@ -197,6 +204,9 @@ export interface CampaignRecord {
 	/** The Dream-Eaters Linked Campaign Log: entries transcribed from the sibling campaign. */
 	linkedLog?: CampaignLogEntry[];
 	manualAchievements: ManualAchievement[];
+	/** Notes for achievements in progress, by achievement id, kept while the campaign is played.
+	 *  Nothing reads them for statistics. */
+	achievementTrackers?: Record<string, AchievementTracker>;
 	/** The one photo attached: its id in the browser's attachment store, where the AVIF is kept apart
 	 *  from the document. */
 	photo?: string;
@@ -581,7 +591,7 @@ export function changePlayerCode(doc: DatabaseDocument, from: string, raw: strin
 	const ts = now();
 	const player = findPlayer(doc, from);
 	if (player) player.playerCode = to;
-	for (const p of allPlayers(doc)) if (p.subProfiles) p.subProfiles = p.subProfiles.map(swap);
+	for (const h of subProfileHosts(doc)) if (h.subProfiles) h.subProfiles = h.subProfiles.map(swap);
 	for (const g of doc.playGroups) g.memberCodes = g.memberCodes.map(swap);
 	for (const r of allRecords(doc)) {
 		let hit = false;
@@ -653,18 +663,25 @@ export function removePlayGroup(doc: DatabaseDocument, playerCode: string): void
 
 // ─── Sub-profiles ────────────────────────────────────────────────────────────
 
-/** The player codes of everyone whose profile can go along in a player's: the play groups, then the other
- *  players. */
+/** The player codes of everyone whose profile can go along in a player's or a play group's: the play
+ *  groups, then the players, itself left out. */
 export function subProfileChoices(doc: DatabaseDocument, playerCode: string): string[] {
-	return [
-		...doc.playGroups.map((g) => g.playerCode),
-		...allPlayers(doc).flatMap((p) => (p.playerCode === playerCode ? [] : [p.playerCode]))
-	];
+	return [...doc.playGroups, ...allPlayers(doc)].flatMap((s) =>
+		s.playerCode === playerCode ? [] : [s.playerCode]
+	);
 }
 
-/** The sub-profiles of a player, in the order they were offered; a play group has none. */
+/** The players and play groups, every one of which can host sub-profiles. */
+function subProfileHosts(doc: DatabaseDocument): (LocalPlayer | LocalPlayGroup)[] {
+	return [...allPlayers(doc), ...doc.playGroups];
+}
+
+const subProfileHost = (doc: DatabaseDocument, playerCode: string) =>
+	findPlayer(doc, playerCode) ?? findPlayGroup(doc, playerCode);
+
+/** The sub-profiles of a player or a play group, in the order they were offered. */
 export function subProfileCodes(doc: DatabaseDocument, playerCode: string): string[] {
-	const picked = findPlayer(doc, playerCode)?.subProfiles ?? [];
+	const picked = subProfileHost(doc, playerCode)?.subProfiles ?? [];
 	return subProfileChoices(doc, playerCode).filter((u) => picked.includes(u));
 }
 
@@ -673,20 +690,20 @@ export function setSubProfiles(
 	playerCode: string,
 	subProfiles: readonly string[]
 ): void {
-	const player = findPlayer(doc, playerCode);
-	if (!player) return;
+	const host = subProfileHost(doc, playerCode);
+	if (!host) return;
 	const picked = subProfileChoices(doc, playerCode).filter((u) => subProfiles.includes(u));
-	if (picked.length) player.subProfiles = picked;
-	else delete player.subProfiles;
+	if (picked.length) host.subProfiles = picked;
+	else delete host.subProfiles;
 	touch(doc);
 }
 
 /** Someone removed is nobody's sub-profile any more. */
 function dropSubProfile(doc: DatabaseDocument, playerCode: string): void {
-	for (const p of allPlayers(doc)) {
-		if (!p.subProfiles?.includes(playerCode)) continue;
-		p.subProfiles = p.subProfiles.filter((u) => u !== playerCode);
-		if (!p.subProfiles.length) delete p.subProfiles;
+	for (const h of subProfileHosts(doc)) {
+		if (!h.subProfiles?.includes(playerCode)) continue;
+		h.subProfiles = h.subProfiles.filter((u) => u !== playerCode);
+		if (!h.subProfiles.length) delete h.subProfiles;
 	}
 }
 
@@ -838,6 +855,7 @@ export function changeCampaignCode(doc: DatabaseDocument, id: string, campaignCo
 		delete c.linkedLog;
 		delete c.fullLog;
 		c.manualAchievements = [];
+		delete c.achievementTrackers;
 	});
 }
 
@@ -927,6 +945,22 @@ export function setManualAchievement(
 				itemId: tick.itemId
 			});
 		}
+	});
+}
+
+/** `null` (or a tally of 0) clears the achievement's tracker. */
+export function setAchievementTracker(
+	doc: DatabaseDocument,
+	id: string,
+	achievementId: string,
+	value: AchievementTracker | null
+): void {
+	editRecord(doc, id, (c) => {
+		const next = { ...c.achievementTrackers };
+		if (value === null || value === 0) delete next[achievementId];
+		else next[achievementId] = value;
+		if (Object.keys(next).length) c.achievementTrackers = next;
+		else delete c.achievementTrackers;
 	});
 }
 

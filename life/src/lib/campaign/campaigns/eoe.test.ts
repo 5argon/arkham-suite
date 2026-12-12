@@ -2,13 +2,13 @@ import { describe, expect, it } from 'vitest';
 import type { CampaignRecord } from '../records/campaign-record';
 import { buildEoe } from './eoe';
 
-function rec(keys: string[], route: string[] = []): CampaignRecord {
+function rec(keys: string[], route: string[] = [], crossed: string[] = []): CampaignRecord {
 	return {
 		campaignCode: 'eoe',
 		recorded: {
 			difficulty: 'standard',
 			recordedLogs: new Set(keys),
-			crossedLogs: new Set(),
+			crossedLogs: new Set(crossed),
 			recordedSectionItems: {}
 		},
 		manual: new Set(),
@@ -30,5 +30,23 @@ describe('The Heart of Madness, Part I', () => {
 		const placed = blob.heartOfMadness.mostSeals.flatMap((d) => d.plays.map((p) => p.score));
 		expect(placed).toEqual([3, 3, 0]);
 		expect(blob.heartOfMadness.improper.total).toBe(1);
+	});
+});
+
+describe('supplies', () => {
+	it('counts each recovered supply, then whether it was kept or crossed off as lost', () => {
+		const sledge = 'supplies_recovered.wooden_sledge';
+		const radio = 'supplies_recovered.small_radio';
+		const blob = buildEoe([
+			rec([sledge, radio]),
+			rec([sledge, radio], [], [sledge]),
+			rec([radio], [], [radio])
+		])!;
+		expect(blob.suppliesRecovered.wooden_sledge.total).toBe(2);
+		expect(blob.suppliesRecovered.small_radio.total).toBe(3);
+		expect(blob.suppliesKept.wooden_sledge.total).toBe(1);
+		expect(blob.suppliesKept.small_radio.total).toBe(2);
+		expect(blob.suppliesLost.wooden_sledge.total).toBe(1);
+		expect(blob.suppliesLost.small_radio.total).toBe(1);
 	});
 });

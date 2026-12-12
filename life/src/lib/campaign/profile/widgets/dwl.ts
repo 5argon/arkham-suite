@@ -7,9 +7,15 @@ export default campaignWidgets(
 		{
 			id: 'dwlExtracurricular',
 			slug: 'extracurricular-activity',
-			scenario: 'extracurricular_activity'
+			scenario: 'extracurricular_activity',
+			image: '/image/widget/campaign/dwl/extracurricular-activity.webp'
 		},
-		{ id: 'dwlHouseAlwaysWins', slug: 'the-house-always-wins', scenario: 'the_house_always_wins' },
+		{
+			id: 'dwlHouseAlwaysWins',
+			slug: 'the-house-always-wins',
+			scenario: 'the_house_always_wins',
+			image: '/image/widget/campaign/dwl/the-house-always-wins.webp'
+		},
 		{
 			id: 'dwlMissingPersons',
 			slug: 'the-missing-persons',
@@ -19,19 +25,27 @@ export default campaignWidgets(
 			id: 'dwlMiskatonic',
 			slug: 'the-miskatonic-museum',
 			scenario: 'the_miskatonic_museum',
+			image: '/image/widget/campaign/dwl/the-miskatonic-museum.webp',
 			nonLog: 'partial'
 		},
-		{ id: 'dwlEssex', slug: 'the-essex-county-express', scenario: 'the_essex_county_express' },
+		{
+			id: 'dwlEssex',
+			slug: 'the-essex-county-express',
+			scenario: 'the_essex_county_express',
+			image: '/image/widget/campaign/dwl/the-essex-county-express.webp'
+		},
 		{
 			id: 'dwlSacrifices',
 			slug: 'blood-on-the-altar',
 			scenario: 'blood_on_the_altar',
+			image: '/image/widget/campaign/dwl/blood-on-the-altar.webp',
 			fullWidth: true
 		},
 		{
 			id: 'dwlUndimensioned',
 			slug: 'undimensioned-and-unseen',
 			scenario: 'undimensioned_and_unseen',
+			image: '/image/widget/campaign/dwl/undimensioned-and-unseen.webp',
 			nonLog: 'partial'
 		},
 		{
@@ -41,11 +55,17 @@ export default campaignWidgets(
 			fullWidth: true,
 			nonLog: 'full'
 		},
-		{ id: 'dwlAscendingHill', slug: 'where-doom-awaits', scenario: 'where_doom_awaits' },
+		{
+			id: 'dwlAscendingHill',
+			slug: 'where-doom-awaits',
+			scenario: 'where_doom_awaits',
+			image: '/image/widget/campaign/dwl/where-doom-awaits.webp'
+		},
 		{
 			id: 'dwlFinale',
 			slug: 'lost-in-time-and-space',
 			scenario: 'lost_in_time_and_space',
+			image: '/image/widget/campaign/dwl/lost-in-time-and-space.webp',
 			nonLog: 'partial'
 		}
 	],

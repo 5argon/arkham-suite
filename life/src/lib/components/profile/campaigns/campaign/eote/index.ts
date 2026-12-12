@@ -7,8 +7,9 @@ import EoeCityVersions from './EoeCityVersions.svelte';
 import EoeFatalMirage from './EoeFatalMirage.svelte';
 import EoeFrostTokens from './EoeFrostTokens.svelte';
 import EoeHeartOfMadness from './EoeHeartOfMadness.svelte';
+import EoeForbiddenPeaks from './EoeForbiddenPeaks.svelte';
 import EoeIceAndDeath from './EoeIceAndDeath.svelte';
-import EoeItemTally from './EoeItemTally.svelte';
+import EoeCamped from './EoeCamped.svelte';
 import EoeMemberRoster from './EoeMemberRoster.svelte';
 import EoeMementos from './EoeMementos.svelte';
 import EoeMemoryWall from './EoeMemoryWall.svelte';
@@ -21,14 +22,14 @@ export default {
 		eoeDemons: withProps(EoeMemberRoster, { metric: 'demons' as const }),
 		eoeSurvivors: withProps(EoeMemberRoster, { metric: 'survived' as const }),
 		eoeRescued: withProps(EoeMemberRoster, { metric: 'rescued' as const }),
-		eoeSupplies: withProps(EoeItemTally, { kind: 'supplies' as const }),
-		eoeCamped: withProps(EoeItemTally, { kind: 'camped' as const }),
+		eoeCamped: EoeCamped,
 		eoeMemories: EoeMemoryWall,
 		eoeFrost: EoeFrostTokens,
 		eoeMiasma: EoeMiasma,
 		eoeFatalMirage: EoeFatalMirage,
 		eoeHeartOfMadness: EoeHeartOfMadness,
-		eoeIceDeath: EoeIceAndDeath
+		eoeIceDeath: EoeIceAndDeath,
+		eoeForbiddenPeaks: EoeForbiddenPeaks
 	}),
 	// The mementos are earned into decks, so they come from the subject's card usage, not the blob.
 	eoeMementos: widget(EoeMementos, (c) => ({ cardsInPlay: c.payload.cardsInPlay }))

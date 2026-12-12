@@ -44,12 +44,6 @@ export default campaignWidgets(
 			image: '/image/widget/campaign/eote/memories-of-the-lost.webp'
 		},
 		{
-			id: 'eoeSupplies',
-			slug: 'supplies-recovered',
-			label: m.widget_eoe_supplies,
-			image: '/image/widget/campaign/eote/supplies-recovered.webp'
-		},
-		{
 			id: 'eoeCamped',
 			slug: 'camped',
 			label: m.widget_eoe_camped,
@@ -90,6 +84,13 @@ export default campaignWidgets(
 			image: '/image/widget/campaign/eote/ice-and-death.webp'
 		},
 		{
+			id: 'eoeForbiddenPeaks',
+			slug: 'to-the-forbidden-peaks',
+			scenario: 'to_the_forbidden_peaks',
+			nonLog: 'partial',
+			image: '/image/widget/campaign/eote/to-the-forbidden-peaks.webp'
+		},
+		{
 			id: 'eoeMemories',
 			slug: 'memories-banished',
 			label: m.widget_eoe_memories,
@@ -101,9 +102,9 @@ export default campaignWidgets(
 		split('overview', 'specialInteractions'),
 		split('scenarioXp', 'resolutionCoverage'),
 		split('eoeFrost', 'eoeCrash'),
-		split('eoeIceDeath', 'eoeCamped'),
+		full('eoeIceDeath'),
+		split('eoeCamped', 'eoeForbiddenPeaks'),
 		split('eoeRescued', 'eoeDemons'),
-		full('eoeSupplies'),
 		full('eoeMementos'),
 		full('eoeMemories'),
 		full('eoeCity'),

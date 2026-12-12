@@ -27,6 +27,8 @@ page re-keys this component when the record is replaced (campaign change, restor
 		manualTickKey,
 		recordedLogKeys,
 		replaceSection,
+		scenarioChoicesFromLogs,
+		scenarioResolutionsFromLogs,
 		toRecordedState,
 		toSavePayload,
 		withInterconnected,
@@ -34,7 +36,15 @@ page re-keys this component when the record is replaced (campaign change, restor
 	} from '$lib/campaign/records/recorded-state';
 	import { investigatorCodesFromDecks } from '$lib/campaign/utils/investigators';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import { isStandaloneRecord, type CampaignRecord, type Difficulty } from '$lib/database/document';
+	import {
+		isStandaloneRecord,
+		numberedHands,
+		resolvePlayerCount,
+		type CampaignRecord,
+		type Difficulty
+	} from '$lib/database/document';
+	import { investigatorCampaignsOf } from '$lib/campaign/records/investigator-campaigns';
+	import { playWon } from '$lib/campaign/outcomes/clear-status';
 	import ConfirmModal from '$lib/components/ConfirmModal.svelte';
 	import { endingEntries, endingOfEntries } from '$lib/campaign/outcomes/ending-only';
 	import AchievementsTab from './achievements/AchievementsTab.svelte';
@@ -76,11 +86,27 @@ page re-keys this component when the record is replaced (campaign change, restor
 		databaseStore.setRecordLinkedLogs(record.id, toSavePayload(next));
 	}
 
-	const recorded = $derived(
-		campaignLog
-			? toRecordedState(campaignLog, localLogs, { difficulty: record.difficulty })
-			: undefined
-	);
+	const recorded = $derived.by(() => {
+		if (!campaignLog) return undefined;
+		const state = toRecordedState(campaignLog, localLogs, {
+			difficulty: record.difficulty,
+			decks: record.decks,
+			partySize:
+				numberedHands(record.multiHanded, record.decks) ??
+				resolvePlayerCount(record.playerCount, record.participants.length),
+			investigatorCampaigns: investigatorCampaignsOf(
+				campaignLog,
+				record.decks.map((d) => d.investigator.investigatorCode)
+			)
+		});
+		// The achievements of a won campaign read the ending as the profile does.
+		const won = playWon(campaignLog, state, {
+			scenarioChoices: scenarioChoicesFromLogs(localLogs),
+			scenarioResolutions: scenarioResolutionsFromLogs(localLogs)
+		});
+		if (won !== undefined) state.won = won;
+		return state;
+	});
 	const conflicts = $derived(
 		campaignLog ? findValidatorConflicts(campaignLog, recordedLogKeys(localLogs)) : []
 	);
@@ -205,7 +231,14 @@ page re-keys this component when the record is replaced (campaign change, restor
 {:else if tab === 'ending'}
 	<EndingTab log={campaignLog} {localLogs} onPick={pickEnding} />
 {:else if tab === 'achievements' && recorded}
-	<AchievementsTab log={campaignLog} {recorded} {manual} onToggle={toggleAchievement} />
+	<AchievementsTab
+		log={campaignLog}
+		{recorded}
+		{manual}
+		trackers={record.achievementTrackers ?? {}}
+		onToggle={toggleAchievement}
+		onTracker={(id, value) => databaseStore.setAchievementTracker(record.id, id, value)}
+	/>
 {:else if tab === 'extra'}
 	<ExtraTab
 		log={campaignLog}

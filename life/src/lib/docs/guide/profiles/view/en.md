@@ -24,7 +24,7 @@ Each page of a profile can be customized: which widgets it shows and in what ord
 
 ## Sub-profiles
 
-A player can carry the profiles of play groups and other players. Pick them with **Sub-profiles** on **Players & Play Groups**. A profile with sub-profiles can switch between them at the top right of its pages.
+A player or a play group can carry the profiles of other play groups and players. Pick them with **Sub-profiles** on **Players & Play Groups**. A profile with sub-profiles can switch between them at the top right of its pages.
 
 ![Sub-profiles are a setting on each player. A's are the play group Home and player B, and B's are The Usual Group and player C. Each player's .ahlifepro holds their own profile and their sub-profiles, and whoever views it switches between them](./diagrams/sub-profiles.svg)
 

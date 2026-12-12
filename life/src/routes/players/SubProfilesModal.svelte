@@ -1,11 +1,11 @@
 <!--
 @component
-Pick the play groups and players whose profiles go along in a player's. Controlled: the page owns
-the draft, and the modal is open while there is one.
+Pick the play groups and players whose profiles go along in a player's or a play group's. Controlled:
+the page owns the draft, and the modal is open while there is one.
 -->
 <script module lang="ts">
 	export interface SubProfilesDraft {
-		/** The player they go along with. */
+		/** The player or play group they go along with. */
 		playerCode: string;
 		name: string;
 		picked: string[];
@@ -31,6 +31,7 @@ the draft, and the modal is open while there is one.
 	let { draft = $bindable(), roster, groups, onClose, onSubmit }: Props = $props();
 
 	const others = $derived(roster.filter((p) => p.playerCode !== draft?.playerCode));
+	const otherGroups = $derived(groups.filter((g) => g.playerCode !== draft?.playerCode));
 	const membersOf = (g: LocalPlayGroup) =>
 		g.memberCodes.flatMap((playerCode) => {
 			const member = roster.find((p) => p.playerCode === playerCode);
@@ -66,13 +67,13 @@ the draft, and the modal is open while there is one.
 			<p class="text-primary-700 dark:text-primary-200 text-sm">
 				{m.players_sub_profiles_description({ name: draft.name })}
 			</p>
-			{#if groups.length}
+			{#if otherGroups.length}
 				<section>
 					<p class="text-primary-900 dark:text-primary-100 mb-1 text-sm font-semibold">
 						{m.players_groups()}
 					</p>
 					<div class="flex flex-col gap-1">
-						{#each groups as g (g.playerCode)}
+						{#each otherGroups as g (g.playerCode)}
 							<ListRow dense>
 								{@render check(g.playerCode, g.name)}
 								<div class="min-w-0">
@@ -103,7 +104,7 @@ the draft, and the modal is open while there is one.
 					</div>
 				</section>
 			{/if}
-			{#if !groups.length && !others.length}
+			{#if !otherGroups.length && !others.length}
 				<p class="text-primary-500 dark:text-primary-400 text-sm">
 					{m.players_sub_profiles_empty()}
 				</p>

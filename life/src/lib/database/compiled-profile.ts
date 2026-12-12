@@ -11,10 +11,10 @@ import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
 import type { SlotValue } from '$lib/campaign/log-sheet/types';
 
 /** Bumped on every breaking change to the file's shape; see compiled-profile-versions.md. */
-export const COMPILED_PROFILE_VERSION = 2;
+export const COMPILED_PROFILE_VERSION = 4;
 
 /** The oldest format whose blob shapes the current widgets read. */
-const MIN_COMPILED_PROFILE_VERSION = 2;
+const MIN_COMPILED_PROFILE_VERSION = 4;
 
 /** Campaign log sheets by campaign id: slot id → what is written there. */
 export type LogSheets = Record<string, Record<string, SlotValue>>;
@@ -82,8 +82,8 @@ export interface CompiledProfileFile {
 	/** With `solo`, when the profile counts true solo apart: the same profile counting only the
 	 *  player's true solo plays (one deck). */
 	trueSolo?: CompiledProfile;
-	/** The profiles that go along with a player's, each a whole file of its own that has none. Only a
-	 *  player's file has any, and never one of the same subject. */
+	/** The profiles that go along with a player's or a play group's, each a whole file of its own
+	 *  that has none, and never one of the same subject. */
 	subProfiles?: CompiledProfileFile[];
 	/** Every log sheet the file's profiles show, by campaign id, each written once however many of
 	 *  them show it; each profile's `logSheetIds` picks its own. Only on the outer file. */

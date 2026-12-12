@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { CampaignLog } from '@5argon/arkham-campaign-data';
+import { getCampaignLog, type CampaignLog } from '@5argon/arkham-campaign-data';
 import {
 	CROSSED_MARK,
 	RESERVED,
@@ -190,5 +190,20 @@ describe('editor helpers', () => {
 		const off = withInterconnected(on, false);
 		expect(off.map((l) => l.key)).toEqual(['hidden.half_campaign']);
 		expect(isInterconnected(off)).toBe(false);
+	});
+});
+
+describe('deckCards', () => {
+	const decks = [
+		{ versions: [{ ahdbJson: JSON.stringify({ slots: { '01021': 2 } }) }] },
+		{ versions: [{ ahdbJson: JSON.stringify({ slots: { '13030': 1, '01021': 1 } }) }] }
+	];
+	it("holds only the cards the log's achievements look for", () => {
+		expect(toRecordedState(getCampaignLog('cob')!, [], { decks }).deckCards).toEqual(
+			new Set(['13030'])
+		);
+	});
+	it('is left out for a log that looks for none', () => {
+		expect(toRecordedState(getCampaignLog('tic')!, [], { decks }).deckCards).toBeUndefined();
 	});
 });

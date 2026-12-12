@@ -922,6 +922,24 @@ describe('player card usage', () => {
 		expect(cells.find((c) => c.code === canonCardCode('01016'))?.decks).toBe(2);
 	});
 
+	it('shows a reprint in every box it comes in, its decks shared, and never the old Core Set', () => {
+		const cells = playerCardUsage(stats([canonCardCode('02308')]), null, null);
+		// Aquinnah (3): Lost in Time and Space, reprinted in the Revised Core Set.
+		const aquinnah = cells.find((c) => c.code === canonCardCode('02308'))!;
+		expect(aquinnah.placements.map((p) => p.group)).toEqual([
+			Product.RevisedCoreSet,
+			Product.TheDunwichLegacyInvestigatorExpansion
+		]);
+		const blocks = cardUsageChapters(cells, 'product').flatMap((ch) => ch.blocks);
+		const holding = blocks.filter((b) =>
+			b.sections.some((s) => s.runs.some((r) => r.cells.some((c) => c.code === aquinnah.code)))
+		);
+		expect(holding.map((b) => b.key)).toEqual(aquinnah.placements.map((p) => p.group));
+		expect(holding.every((b) => b.played >= 1)).toBe(true);
+		expect(blocks.map((b) => b.key)).not.toContain(Product.CoreSet);
+		expect(cells.every((c) => c.placements.every((p) => p.product !== Product.CoreSet))).toBe(true);
+	});
+
 	it('orders a box from before Edge of the Earth by class, then by card number', () => {
 		const dwl = playerCardUsage({}, null, null).filter(
 			(c) => c.product === Product.TheDunwichLegacyInvestigatorExpansion
@@ -1095,9 +1113,13 @@ describe('untracked products never leave a blank to fill', () => {
 		expect(rcore.key).toBe(Product.RevisedCoreSet);
 		expect(rcore.drawn).toBe(1);
 		expect(rcore.items.find((i) => i.code === draw.code)).toMatchObject({ count: 2 });
-		expect(chapters.flatMap((ch) => ch.groups).reduce((n, g) => n + g.items.length, 0)).toBe(
-			pool.length
+		const placed = chapters.flatMap((ch) => ch.groups.flatMap((g) => g.items.map((i) => i.code)));
+		expect(new Set(placed).size).toBe(pool.length);
+		// Amnesia is reprinted in the Chapter Two core set, so it shows there too.
+		const amnesia = chapters.flatMap((ch) =>
+			ch.groups.filter((g) => g.items.some((i) => i.code === draw.code)).map((g) => g.key)
 		);
+		expect(amnesia).toEqual([Product.RevisedCoreSet, Product.CoreSet2026]);
 	});
 
 	it('a card is owned when any printing is, and counted once', () => {

@@ -24,7 +24,8 @@ export function isCardTracked(
 
 /** The box a product is ticked under: the old Core Set has none of its own, every player card of it
  *  is in the Revised Core Set, so it goes with that one. */
-const tickedUnder = (p: Product): Product => (p === Product.CoreSet ? Product.RevisedCoreSet : p);
+export const tickedUnder = (p: Product): Product =>
+	p === Product.CoreSet ? Product.RevisedCoreSet : p;
 
 /** The products a profile tracks: every released one but those unticked, or `null` (everything that
  *  is out) when none is. A new release is tracked from its release date. */

@@ -5,9 +5,24 @@ export default campaignWidgets(
 	'notz',
 	[
 		{ id: 'notzGhoulPriest', slug: 'the-ghoul-priest', label: m.widget_notz_ghoul_priest },
-		{ id: 'notzGathering', slug: 'the-gathering', scenario: 'the_gathering' },
-		{ id: 'notzMidnightMasks', slug: 'the-midnight-masks', scenario: 'the_midnight_masks' },
-		{ id: 'notzDevourerBelow', slug: 'the-devourer-below', scenario: 'the_devourer_below' },
+		{
+			id: 'notzGathering',
+			slug: 'the-gathering',
+			scenario: 'the_gathering',
+			image: '/image/widget/campaign/notz/the-gathering.webp'
+		},
+		{
+			id: 'notzMidnightMasks',
+			slug: 'the-midnight-masks',
+			scenario: 'the_midnight_masks',
+			image: '/image/widget/campaign/notz/the-midnight-masks.webp'
+		},
+		{
+			id: 'notzDevourerBelow',
+			slug: 'the-devourer-below',
+			scenario: 'the_devourer_below',
+			image: '/image/widget/campaign/notz/the-devourer-below.webp'
+		},
 		{
 			id: 'notzCoreOnly',
 			slug: 'core-set-only',

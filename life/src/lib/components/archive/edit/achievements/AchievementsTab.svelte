@@ -22,6 +22,8 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 	import { tskTrustAchievements } from '$lib/campaign/campaigns/tsk/rules';
 	import { tskTrustAchievementConditions } from '$lib/campaign/campaigns/tsk/achievement-conditions';
 	import AchievementRow from './AchievementRow.svelte';
+	import type { AchievementTracker } from '$lib/database/document';
+	import { impliedEarned } from '$lib/campaign/achievements/achievement-aggregate';
 	import { scenarioTitle } from '$lib/database/record-names';
 
 	interface Props {
@@ -30,9 +32,12 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 		/** Manual tick keys (see `manualTickKey`). */
 		manual: Set<string>;
 		onToggle: (def: AchievementDef, itemId: string | undefined, earned: boolean) => void;
+		/** Notes for achievements in progress, by achievement id. */
+		trackers: Readonly<Record<string, AchievementTracker>>;
+		onTracker: (achievementId: string, value: AchievementTracker | null) => void;
 	}
 
-	let { log, recorded, manual, onToggle }: Props = $props();
+	let { log, recorded, manual, onToggle, trackers, onTracker }: Props = $props();
 
 	// TSK's `lifeInfer` Trust achievements need Extra inputs campaign-data's rules can't express.
 	function progressFor(def: AchievementDef): AchievementProgress {
@@ -105,6 +110,9 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 						conditions={conditionsFor(a.def)}
 						{manual}
 						prereq={a.def.requires ? checkPrerequisite(a.def, recorded) : 'ok'}
+						implied={impliedEarned(a.def, recorded)}
+						tracker={trackers[a.def.id]}
+						onTracker={(value) => onTracker(a.def.id, value)}
 						onToggle={(itemId, earned) => onToggle(a.def, itemId, earned)}
 					/>
 				{/each}

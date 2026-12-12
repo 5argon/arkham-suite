@@ -13,5 +13,5 @@
 	"profiles_players": "Players",
 	"profiles_compile_and_view": "Compile and View",
 	"profiles_compiling": "Compiling {name}'s profile…",
-	"profiles_compiled": "Compiled {name}'s profile. Viewing it now."
+	"profiles_compiled": "Compiled {name}'s profile."
 }

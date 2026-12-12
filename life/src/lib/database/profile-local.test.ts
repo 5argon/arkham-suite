@@ -923,3 +923,27 @@ describe('cards a standalone can win', () => {
 		expect(both?.cards['83055'].total).toBe(2);
 	});
 });
+
+describe('how each achievement is tracked, and where', () => {
+	it('carries across campaigns, a tally or a rule, and nothing for one scenario', () => {
+		const { doc, aCode } = build();
+		const families = buildSubjectPayload(doc, aCode).achievements.families;
+		const find = (family: string, id: string) =>
+			families.find((f) => f.family === family)?.achievements.find((a) => a.id === id);
+		expect(find('cob', 'its_part_of_my_backstory')).toMatchObject({ acrossCampaigns: true });
+		expect(find('tic', 'gone_fishing')).toMatchObject({ acrossScenarios: 'tally' });
+		expect(find('tic', 'gone_fishing')).not.toHaveProperty('scenario');
+		expect(find('tic', 'bigger_fish')).toMatchObject({ acrossScenarios: 'rule' });
+		// A Return To one, shared into its base campaign.
+		expect(find('tfa', 'built_up_an_immunity')).toMatchObject({ acrossScenarios: 'rule' });
+		expect(
+			find('rtdwl', 'remind_me_not_to_piss_her_off') ?? find('dwl', 'remind_me_not_to_piss_her_off')
+		).toMatchObject({ returnToOnly: true });
+		expect(find('tfa', 'built_up_an_immunity')).not.toHaveProperty('returnToOnly');
+		expect(find('notz', 'pinch_hitter')).toMatchObject({ needsCards: ['01074'] });
+		const oneScenario = find('tic', 'die_already');
+		expect(oneScenario).toMatchObject({ scenario: 'the_pit_of_despair' });
+		expect(oneScenario).not.toHaveProperty('acrossCampaigns');
+		expect(oneScenario).not.toHaveProperty('acrossScenarios');
+	});
+});

@@ -36,12 +36,12 @@ const EXPECTED_NONLOG: Record<string, 'full' | 'partial' | 'none'> = {
 	eoeFatalMirage: 'full', // resolution-scoped, Extra
 	eoeHeartOfMadness: 'partial', // seals and the improper seal are log; the passport's VP hides
 	eoeMementos: 'none', // deck: cardsInPlay-derived, and Log-only hides only the Extra tab
-	eoeIceDeath: 'partial', // skips (scenarioSkipped) + shelter (manual Extra) hide; defeated/fled/escaped are log
+	eoeIceDeath: 'partial', // skips (scenarioSkipped) + shelter (manual Extra) + the parts' VP hide; parts, defeated/fled/escaped and supplies are log
+	eoeForbiddenPeaks: 'partial', // the passport's VP hides; supplies kept and lost are log
 	eoeCrash: 'none',
 	eoeDemons: 'none',
 	eoeSurvivors: 'none',
 	eoeRescued: 'none',
-	eoeSupplies: 'none',
 	eoeCamped: 'none',
 	eoeFrost: 'none',
 	eoeMiasma: 'none',

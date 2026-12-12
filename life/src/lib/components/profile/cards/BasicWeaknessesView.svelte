@@ -38,8 +38,12 @@
 	const drawnText = (played: number, total: number) =>
 		m.cards_weakness_coverage({ played, total, percent: sharePercent({ played, total }) });
 	const groups = $derived(chapters.flatMap((ch) => ch.groups));
-	const drawn = $derived(groups.reduce((n, g) => n + g.drawn, 0));
-	const total = $derived(groups.reduce((n, g) => n + g.items.length, 0));
+	// A weakness printed in several boxes shows in each, and counts once here.
+	const weaknesses = $derived(
+		new Map(groups.flatMap((g) => g.items.map((i) => [i.code, i] as const)))
+	);
+	const drawn = $derived([...weaknesses.values()].filter((i) => i.count).length);
+	const total = $derived(weaknesses.size);
 
 	const modal = new DecksModalState();
 	const openDecks = ({ code, count }: CardSquareItem) =>

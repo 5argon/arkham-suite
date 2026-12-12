@@ -16,6 +16,12 @@
 	"campaign_eote_ice_empty": "Ice and Death not played yet.",
 	"campaign_eote_item_recovered": "Recovered {times}",
 	"campaign_eote_item_never_recovered": "Never recovered",
+	"campaign_eote_peaks_kept": "Brought up the mountain",
+	"campaign_eote_peaks_kept_times": "Brought up {times}",
+	"campaign_eote_peaks_never_kept": "Never brought up",
+	"campaign_eote_peaks_lost": "Lost on the way",
+	"campaign_eote_peaks_lost_times": "Lost {times}",
+	"campaign_eote_peaks_never_lost": "Never lost",
 	"campaign_eote_item_camped": "Camped here {times}",
 	"campaign_eote_item_never_camped": "Never camped here",
 	"campaign_eote_roster_killed": [

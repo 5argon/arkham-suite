@@ -38,7 +38,8 @@ import type { CampaignRecord } from '$lib/campaign/records/campaign-record';
 import {
 	buildFullClearGrid,
 	buildWinLossRecord,
-	buildEndings
+	buildEndings,
+	playWon
 } from '$lib/campaign/outcomes/clear-status';
 import { campaignTracked, filterTrackedRecords, tierTracked } from '$lib/campaign/records/tracking';
 import { trackedProductList } from '$lib/campaign/utils/ownership';
@@ -54,6 +55,7 @@ import type { StandaloneEntry } from '$lib/campaign/records/recorded-state';
 import { standaloneResolvedEntries } from '$lib/campaign/outcomes/standalone-logs';
 import { buildTraumaTally, attributeTraumaInvestigators } from '$lib/campaign/outcomes/trauma';
 import { buildBespoke } from '$lib/campaign/campaigns/registry';
+import { investigatorCampaignsOf } from '$lib/campaign/records/investigator-campaigns';
 import {
 	campaignInvestigatorOf,
 	canonInvestigator,
@@ -266,7 +268,17 @@ function recordFor(
 	playerCodes: Set<string> | null
 ): CampaignRecord {
 	const localLogs = toLocalLogs(c);
-	const recorded = toRecordedState(log, localLogs, { difficulty: c.difficulty });
+	const recorded = toRecordedState(log, localLogs, {
+		difficulty: c.difficulty,
+		decks: c.decks,
+		partySize:
+			numberedHands(c.multiHanded, c.decks) ??
+			resolvePlayerCount(c.playerCount, c.participants.length),
+		investigatorCampaigns: investigatorCampaignsOf(
+			log,
+			c.decks.map((d) => d.investigator.investigatorCode)
+		)
+	});
 	const logResolutions = logResolutionsOf(log, recorded.recordedLogs);
 	// The Extra tab's resolution, else the log's; then cross-fill TSK tier ⇄ resolution implications
 	// (Dead Heat's 25+ time tier ⇔ R5).
@@ -275,6 +287,12 @@ function recordFor(
 			{ ...namedByLog(logResolutions), ...scenarioResolutionsFromLogs(localLogs) },
 			scenarioTiersFromLogs(localLogs)
 		);
+	const scenarioChoices = withResolvedTasks(
+		scenarioChoicesFromLogs(localLogs),
+		resolveTasks(log, c.decks, localLogs)
+	);
+	const won = playWon(log, recorded, { scenarioChoices, scenarioResolutions });
+	if (won !== undefined) recorded.won = won;
 	return {
 		campaignCode: c.campaignCode,
 		campaignId: c.id,
@@ -282,10 +300,7 @@ function recordFor(
 		manual: new Set(c.manualAchievements.map((a) => manualTickKey(a.achievementId, a.itemId))),
 		scenarioXp: scenarioXpFromLogs(localLogs),
 		// TDC's tasks as worked out from the decks too (never stored).
-		scenarioChoices: withResolvedTasks(
-			scenarioChoicesFromLogs(localLogs),
-			resolveTasks(log, c.decks, localLogs)
-		),
+		scenarioChoices,
 		scenarioResolutions,
 		logResolutions,
 		scenarioSkipped: scenarioSkippedFromLogs(localLogs),
@@ -484,6 +499,12 @@ function buildAchievementsData(
 				...(e.en.summary ? { summary: e.en.summary } : {}),
 				earned: e.earned,
 				scope: achievementInferScope(e.def),
+				...(e.def.impliedBy ? { partlyInferred: true as const } : {}),
+				...(e.def.acrossCampaigns ? { acrossCampaigns: true as const } : {}),
+				...(e.def.acrossScenarios ? { acrossScenarios: e.def.acrossScenarios } : {}),
+				...(e.def.scenario ? { scenario: e.def.scenario } : {}),
+				...(e.def.returnToOnly ? { returnToOnly: true as const } : {}),
+				...(e.def.needsCards ? { needsCards: e.def.needsCards } : {}),
 				earnCount: e.earnCount,
 				earnedDifficulties: e.earnedDifficulties,
 				// List achievements ("There and Back Again"): each item's lifetime state.

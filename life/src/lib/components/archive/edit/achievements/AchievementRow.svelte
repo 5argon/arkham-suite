@@ -2,16 +2,30 @@
 @component
 One achievement in the editor. A log-inferred one shows its state (the gear opens what it checks);
 a manual one, or an Extra-inferred one without its data, gets a tick box, warning when its
-prerequisite is missing. A `list` achievement has a row per item.
+prerequisite is missing. A `list` achievement has a row per item. Icons beside the title say how it
+is checked and how it is tracked. A tally or a campaign-wide rule not earned yet has a note to keep
+while the campaign is played: a count, or whether the rule is being attempted or failed.
 -->
 <script lang="ts">
 	import { safeMarkup } from '$lib/profile/markup';
 	import type { AchievementProgress, ResolvedAchievement } from '@5argon/arkham-campaign-data';
-	import { Checkbox, FaIcon, FaIconType, Modal } from '@5argon/arkham-life-ui';
+	import {
+		Checkbox,
+		FaIcon,
+		FaIconType,
+		Modal,
+		RadioButtons,
+		Stepper
+	} from '@5argon/arkham-life-ui';
+	import type { AchievementTracker } from '$lib/database/document';
 	import * as m from '$lib/paraglide/messages.js';
 	import { manualTickKey } from '$lib/campaign/records/recorded-state';
 	import { cleanGlyphText } from '$lib/campaign/utils/entry-text';
-	import { HoverTip, HoverTipState } from '$lib/components/profile/_primitives';
+	import {
+		AchievementTracking,
+		HoverTip,
+		HoverTipState
+	} from '$lib/components/profile/_primitives';
 
 	interface Props {
 		resolved: ResolvedAchievement;
@@ -23,10 +37,26 @@ prerequisite is missing. A `list` achievement has a row per item.
 		/** Manual tick keys (see `manualTickKey`). */
 		manual: Set<string>;
 		prereq: 'ok' | 'warn' | 'unknown';
+		/** A manual one the log proves earned (`impliedBy`). */
+		implied?: boolean;
+		/** Its note while in progress, for a tally or a campaign-wide rule. */
+		tracker?: AchievementTracker;
+		onTracker: (value: AchievementTracker | null) => void;
 		onToggle: (itemId: string | undefined, earned: boolean) => void;
 	}
 
-	let { resolved, progress, scope, conditions, manual, prereq, onToggle }: Props = $props();
+	let {
+		resolved,
+		progress,
+		scope,
+		conditions,
+		manual,
+		prereq,
+		implied = false,
+		tracker,
+		onTracker,
+		onToggle
+	}: Props = $props();
 
 	const def = $derived(resolved.def);
 	const inferred = $derived(scope !== 'manual');
@@ -47,7 +77,7 @@ prerequisite is missing. A `list` achievement has a row per item.
 	});
 
 	const key = (itemId?: string) => manualTickKey(def.id, itemId);
-	const autoEarned = $derived(inferred && progress.earned === true);
+	const autoEarned = $derived((inferred && progress.earned === true) || implied);
 	/** An `extra` achievement also takes a manual tick, for players who never fill the Extra tab. */
 	const earned = $derived(scope === 'log' ? autoEarned : autoEarned || manual.has(def.id));
 
@@ -56,7 +86,9 @@ prerequisite is missing. A `list` achievement has a row per item.
 			? m.archive_ach_tip_extra()
 			: scope === 'log'
 				? m.archive_ach_tip_log()
-				: m.archive_ach_tip_manual()
+				: def.impliedBy
+					? m.archive_ach_tip_manual_partly()
+					: m.archive_ach_tip_manual()
 	);
 	const tip = new HoverTipState();
 </script>
@@ -93,6 +125,12 @@ prerequisite is missing. A `list` achievement has a row per item.
 					<FaIcon icon={statusIcon} />
 				</span>
 			{/if}
+			<AchievementTracking
+				acrossCampaigns={def.acrossCampaigns}
+				acrossScenarios={def.acrossScenarios}
+				returnToOnly={def.returnToOnly}
+				needsCards={def.needsCards}
+			/>
 		</div>
 		<div class="text-primary-700 dark:text-primary-300 text-sm">
 			{@html safeMarkup(cleanGlyphText(resolved.en.text))}
@@ -151,6 +189,33 @@ prerequisite is missing. A `list` achievement has a row per item.
 							{m.archive_ach_prereq_warn()}
 						</p>
 					{/if}
+				{/if}
+			</div>
+		{/if}
+		{#if def.acrossScenarios && !earned}
+			<div class="mt-2">
+				{#if def.acrossScenarios === 'tally'}
+					<div class="flex items-center gap-2 text-sm">
+						<span class="text-primary-600 dark:text-primary-300">{m.archive_ach_tally()}</span>
+						<Stepper
+							small
+							label={m.archive_ach_tally()}
+							value={typeof tracker === 'number' ? tracker : 0}
+							max={def.type === 'count' ? def.max : undefined}
+							onChange={(n) => onTracker(n)}
+						/>
+					</div>
+				{:else}
+					<RadioButtons
+						label={m.archive_ach_rule()}
+						selectedValue={typeof tracker === 'string' ? tracker : 'none'}
+						choices={[
+							{ value: 'none', label: m.archive_ach_rule_none() },
+							{ value: 'attempting', label: m.archive_ach_rule_attempting() },
+							{ value: 'failed', label: m.archive_ach_rule_failed() }
+						]}
+						onChange={(v) => onTracker(v === 'attempting' || v === 'failed' ? v : null)}
+					/>
 				{/if}
 			</div>
 		{/if}

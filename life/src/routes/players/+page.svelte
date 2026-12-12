@@ -121,7 +121,7 @@
 	let subProfilesDraft = $state<SubProfilesDraft | null>(null);
 	let removeGroupTarget = $state<{ playerCode: string; name: string } | null>(null);
 
-	const editSubProfiles = ({ playerCode, name }: LocalPlayer) => {
+	const editSubProfiles = ({ playerCode, name }: { playerCode: string; name: string }) => {
 		if (databaseStore.doc)
 			subProfilesDraft = {
 				playerCode,
@@ -229,9 +229,9 @@
 
 			<div class="mb-4 flex flex-col gap-2">
 				{#each playGroups as g (g.playerCode)}
-					{@const [subject] = databaseStore.profileSubjects(g.playerCode)}
+					{@const [subject, ...subProfiles] = databaseStore.profileSubjects(g.playerCode)}
 					{#if subject}
-						<SubjectRow {subject}>
+						<SubjectRow {subject} {subProfiles}>
 							{#snippet actions()}
 								{@render rowActions(
 									g.playerCode,
@@ -241,7 +241,9 @@
 											name: g.name,
 											memberCodes: [...g.memberCodes]
 										}),
-									() => (removeGroupTarget = g)
+									() => (removeGroupTarget = g),
+									undefined,
+									() => editSubProfiles(g)
 								)}
 							{/snippet}
 						</SubjectRow>

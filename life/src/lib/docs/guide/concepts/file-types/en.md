@@ -17,7 +17,7 @@ arkham.life can produce three kinds of file.
 
 ## Sub-profiles
 
-A player's `.ahlifepro` can also hold the profiles of play groups and other players. Pick them with **Sub-profiles** on **Players & Play Groups** before compiling. Anyone viewing the profile can switch between them at the top right of its pages and stay on the same page. A sub-profile has no sub-profiles of its own, and neither does a play group.
+A player's or a play group's `.ahlifepro` can also hold the profiles of other play groups and players. Pick them with **Sub-profiles** on **Players & Play Groups** before compiling. Anyone viewing the profile can switch between them at the top right of its pages and stay on the same page. A sub-profile has no sub-profiles of its own.
 
 ![Sub-profiles are a setting on each player. A's are the play group Home and player B, and B's are The Usual Group and player C. Each player's .ahlifepro holds their own profile and their sub-profiles, and whoever views it switches between them](./diagrams/sub-profiles.svg)
 

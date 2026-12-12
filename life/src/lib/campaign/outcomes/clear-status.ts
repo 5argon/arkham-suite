@@ -203,6 +203,17 @@ export function playClearState(
 	return endingClearState(playEnding(log, recorded, extras));
 }
 
+/** Whether a play won its campaign, for achievement rules (`won`): unknown on a special ending or
+ *  while no ending is recorded. */
+export function playWon(
+	log: CampaignLog,
+	recorded: RecordedCampaignState,
+	extras: PlayExtras = {}
+): boolean | undefined {
+	const state = playClearState(log, recorded, extras);
+	return state === 'cleared' ? true : state === 'attempted' ? false : undefined;
+}
+
 function recordClearState(rec: CampaignRecord): ClearState | null {
 	const log = getCampaignLog(rec.campaignCode);
 	return log ? playClearState(log, rec.recorded, rec) : null;

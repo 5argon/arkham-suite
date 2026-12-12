@@ -14,7 +14,12 @@ export default campaignWidgets(
 		{ id: 'tdcFold', slug: 'the-fold', label: m.widget_tdc_fold },
 		{ id: 'tdcArtifacts', slug: 'eldritch-artifacts', label: m.widget_tdc_artifacts },
 		{ id: 'tdcTasks', slug: 'tasks', label: m.widget_tdc_tasks },
-		{ id: 'tdcOneLastJob', slug: 'one-last-job', scenario: 'one_last_job' },
+		{
+			id: 'tdcOneLastJob',
+			slug: 'one-last-job',
+			scenario: 'one_last_job',
+			image: '/image/widget/campaign/tdc/one-last-job.webp'
+		},
 		{
 			id: 'tdcWesternWall',
 			slug: 'the-western-wall',
@@ -63,6 +68,7 @@ export default campaignWidgets(
 			slug: 'the-doom-of-arkham',
 			scenario: 'the_doom_of_arkham_part_2',
 			label: () => scenarioName('tdc', 'the_doom_of_arkham'),
+			image: '/image/widget/campaign/tdc/the-doom-of-arkham.webp',
 			fullWidth: true
 		}
 	],

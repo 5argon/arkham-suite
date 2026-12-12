@@ -5,7 +5,14 @@
 	import HoverTip from './HoverTip.svelte';
 	import { HoverTipState } from './hover-tip.svelte';
 
-	let { scope }: { scope: 'log' | 'extra' | 'manual' } = $props();
+	let {
+		scope,
+		partlyInferred = false
+	}: {
+		scope: 'log' | 'extra' | 'manual';
+		/** A manual one the log proves earned in some plays. */
+		partlyInferred?: boolean;
+	} = $props();
 
 	const icon = $derived(
 		scope === 'extra'
@@ -19,7 +26,9 @@
 			? m.campaign_achievement_kind_extra()
 			: scope === 'log'
 				? m.campaign_achievement_kind_log()
-				: m.campaign_achievement_kind_manual()
+				: partlyInferred
+					? m.campaign_achievement_kind_manual_partly()
+					: m.campaign_achievement_kind_manual()
 	);
 	const tip = new HoverTipState();
 </script>

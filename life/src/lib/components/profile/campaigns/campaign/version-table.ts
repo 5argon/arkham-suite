@@ -42,3 +42,30 @@ export function versionRows(
 			})
 		);
 }
+
+/** One row per part of a scenario told in parts, each from that part's own scenario record; a part
+ *  never played still gets its row. */
+export function partRows(
+	ctx: WidgetContext,
+	parts: readonly { scenario: string; label: string }[]
+): VersionRow[] {
+	return parts.map(({ scenario, label }) => {
+		const stat = ctx.scenarios?.scenarios.find((s) => s.scenario === scenario);
+		return {
+			id: scenario,
+			label,
+			plays: stat?.plays ?? null,
+			succeed: stat?.succeed ?? null,
+			failed: stat?.failed ?? null,
+			resolutionIds: stat?.resolutions.length
+				? stat.resolutions
+				: (scenarioMeta(ctx.family, scenario)?.resolutions ?? []),
+			reached: new Set(Object.keys(stat?.tallies ?? {})),
+			tallies: stat?.tallies ?? null,
+			verdicts: stat?.verdicts ?? null,
+			vpBest: stat?.best || null,
+			vpByDifficulty: stat?.bestByDifficulty,
+			vpCampaignId: stat?.bestCampaignId ?? null
+		};
+	});
+}

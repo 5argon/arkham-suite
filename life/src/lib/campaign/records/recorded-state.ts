@@ -4,6 +4,7 @@
  * take stored entries or editor logs alike.
  */
 import type {
+	AchievementInference,
 	CampaignLog,
 	LogSectionDef,
 	RecordedCampaignState,
@@ -200,6 +201,48 @@ function itemIdOf(key: string, section: string): string {
 
 export interface ToRecordedOptions {
 	difficulty?: string;
+	/** The play's decks, for the achievements a deck card proves (`deckHas`). */
+	decks?: readonly { versions: readonly { ahdbJson: string }[] }[];
+	/** Investigators at a time: the players, or a solo player's hands. */
+	partySize?: number | null;
+	/** The earlier campaigns the investigators come from (`investigatorCampaignsOf`). */
+	investigatorCampaigns?: ReadonlySet<string>;
+}
+
+/** The cards the log's achievement rules look for in decks. */
+function deckCardsAsked(log: CampaignLog): Set<string> {
+	const asked = new Set<string>();
+	const walk = (rule: AchievementInference | undefined) => {
+		if (!rule) return;
+		if (rule.type === 'deckHas') for (const c of rule.cards) asked.add(c);
+		if (rule.type === 'allOf' || rule.type === 'anyOf' || rule.type === 'countOf')
+			rule.of.forEach(walk);
+	};
+	for (const a of log.db.achievements) {
+		walk(a.infer);
+		walk(a.impliedBy);
+		Object.values(a.itemInfer ?? {}).forEach(walk);
+	}
+	return asked;
+}
+
+/** Which of the asked cards any version of any deck held. */
+function deckCardsOf(
+	asked: ReadonlySet<string>,
+	decks: NonNullable<ToRecordedOptions['decks']>
+): Set<string> {
+	const held = new Set<string>();
+	for (const d of decks)
+		for (const v of d.versions) {
+			let slots: Record<string, number> = {};
+			try {
+				slots = (JSON.parse(v.ahdbJson) as { slots?: Record<string, number> }).slots ?? {};
+			} catch {
+				continue;
+			}
+			for (const code of Object.keys(slots)) if (asked.has(code) && slots[code] > 0) held.add(code);
+		}
+	return held;
 }
 
 /** Project the editor logs onto campaign-data's `RecordedCampaignState`, classifying each entry by
@@ -284,6 +327,12 @@ export function toRecordedState(
 	if (options.difficulty) state.difficulty = options.difficulty;
 	if (Object.keys(partnerStatuses).length) state.partnerStatuses = partnerStatuses;
 	if (Object.keys(scenarioChoiceValues).length) state.scenarioChoiceValues = scenarioChoiceValues;
+	if (options.partySize) state.partySize = options.partySize;
+	if (options.investigatorCampaigns) state.investigatorCampaigns = options.investigatorCampaigns;
+	if (options.decks) {
+		const asked = deckCardsAsked(log);
+		if (asked.size) state.deckCards = deckCardsOf(asked, options.decks);
+	}
 	return state;
 }
 

@@ -7,12 +7,14 @@ import { inDifficultyOrder } from '../utils/difficulty';
 import {
 	achievementsFor,
 	evaluateAchievement,
+	evaluateInference,
 	getCampaignLog,
 	isCleared,
 	type AchievementDef,
 	type AchievementInference,
 	type CampaignLog,
-	type EnAchievement
+	type EnAchievement,
+	type RecordedCampaignState
 } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
 import { difficultyOf } from '../records/play';
@@ -38,6 +40,18 @@ export interface ProfileFamilyAchievement {
 	earned: boolean;
 	/** How it is checked: from the log, from the log and the Extra tab, or by hand. */
 	scope: 'log' | 'extra' | 'manual';
+	/** A manual one the log proves earned in some plays (`impliedBy`). */
+	partlyInferred?: true;
+	/** Its progress carries from one playthrough to the next. */
+	acrossCampaigns?: true;
+	/** Kept through one playthrough's scenarios: a count to tally, or a rule to keep. */
+	acrossScenarios?: 'tally' | 'rule';
+	/** The scenario it is earned in, when it is tied to one. */
+	scenario?: string;
+	/** Earnable only in its Return To box. */
+	returnToOnly?: true;
+	/** The player cards it needs, investigators included: any printing, level or parallel of each. */
+	needsCards?: string[];
 	/** Plays that earned it. */
 	earnCount: number;
 	earnedDifficulties: string[];
@@ -94,6 +108,11 @@ function isInferred(def: AchievementDef): boolean {
 	return Boolean(def.infer || def.itemInfer);
 }
 
+/** A manual achievement the log proves earned (`impliedBy`), counted without a tick. */
+export function impliedEarned(def: AchievementDef, recorded: RecordedCampaignState): boolean {
+	return def.impliedBy ? evaluateInference(def.impliedBy, recorded) === true : false;
+}
+
 /** Achievements for winning the campaign with one investigator among the play's (`lifeInfer`), by
  *  that investigator's canonical code: FHV's Captivating Scream is Patrice Hathaway. */
 const WIN_AS: Record<string, string> = { captivating_scream: '06005' };
@@ -109,7 +128,7 @@ export function playEarned(
 ): boolean {
 	const base = isInferred(def)
 		? (progress ?? evaluateAchievement(def, rec.recorded)).earned === true || rec.manual.has(def.id)
-		: rec.manual.has(def.id);
+		: rec.manual.has(def.id) || impliedEarned(def, rec.recorded);
 	if (base) return true;
 	if (def.lifeInfer && WIN_AS[def.id])
 		return isCleared(log, rec.recorded) === true && !!rec.investigators?.includes(WIN_AS[def.id]);
@@ -157,7 +176,7 @@ function earnEveryEnding(
 	}
 }
 
-/** Earns each `acrossPlays` list whose items, ticked over the plays in date order, are all ticked;
+/** Earns each `acrossCampaigns` list whose items, ticked over the plays in date order, are all ticked;
  *  the play that ticked the last one is the one counted. */
 function earnAcrossPlays(
 	byKey: Map<string, AchievementTierStats & { _tiers: Set<string> }>,
@@ -273,7 +292,7 @@ export function aggregateOfficialTiered(
 					if (auto || manual) ticked.add(itemId);
 					e.items[itemId] = (e.items[itemId] ?? false) || auto || manual;
 				}
-				if (a.def.acrossPlays)
+				if (a.def.acrossCampaigns)
 					acrossPlayTicks.set(key, [...(acrossPlayTicks.get(key) ?? []), { rec, items: ticked }]);
 			}
 			if (earned) {

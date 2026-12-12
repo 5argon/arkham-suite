@@ -53,6 +53,7 @@
 	"campaign_scenario_verdict_success": "Success",
 	"campaign_scenario_verdict_failure": "Failure",
 	"campaign_version_version": "Version",
+	"campaign_scenario_part": "Part",
 	"campaign_version_plays": "Plays",
 	"campaign_version_vp_highscore": "VP Highscore",
 	"campaign_version_xp_highscore": "XP Highscore",
@@ -126,7 +127,13 @@
 	"campaign_special_triggered": "triggered",
 	"campaign_special_not_triggered": "not triggered",
 	"campaign_special_empty": "No special interactions for this campaign.",
-	"campaign_achievement_kind_log": "Can be inferred from campaign log",
-	"campaign_achievement_kind_extra": "Can be inferred from campaign log and scenario outcome",
-	"campaign_achievement_kind_manual": "Requires manual bookkeeping"
+	"campaign_achievement_kind_log": "Can be inferred purely from campaign log",
+	"campaign_achievement_kind_extra": "Can be inferred from campaign log, scenario outcome, or some extra input",
+	"campaign_achievement_kind_manual": "Requires manual bookkeeping",
+	"campaign_achievement_kind_manual_partly": "Requires manual bookkeeping (can be inferred in some cases)",
+	"campaign_achievement_across_campaigns": "Tracked across campaigns",
+	"campaign_achievement_tally": "Tallied across scenarios",
+	"campaign_achievement_rule": "Campaign-wide rule",
+	"campaign_achievement_return_to_only": "'Return To' only",
+	"campaign_achievement_needs_cards": "Requires a specific player card"
 }

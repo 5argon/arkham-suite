@@ -35,6 +35,7 @@ import type {
 	LocalPlayer,
 	LocalPlayGroup,
 	ManualAchievement,
+	AchievementTracker,
 	ProfileBookmark,
 	RecordGeneralFields,
 	StandaloneRecord
@@ -501,6 +502,9 @@ export class DatabaseStore {
 	}
 	setManualAchievement(id: string, tick: ManualAchievement, earned: boolean): void {
 		this.#mutate((d) => ops.setManualAchievement(d, id, tick, earned));
+	}
+	setAchievementTracker(id: string, achievementId: string, value: AchievementTracker | null): void {
+		this.#mutate((d) => ops.setAchievementTracker(d, id, achievementId, value));
 	}
 	/** `ProfileSettings` JSON, or null for defaults. */
 	setProfileSettings(json: string | null): void {

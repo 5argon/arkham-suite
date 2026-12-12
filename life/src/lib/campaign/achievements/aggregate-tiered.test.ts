@@ -52,7 +52,10 @@ describe('aggregateOfficialTiered', () => {
 	it('counts a Return-to play toward its base campaign when merging', () => {
 		const rt = rec('rttcu', {
 			difficulty: 'standard',
-			recordedLogs: new Set(['mementos.worn_crucific', 'campaign_notes.sided_with_the_coven'])
+			recordedLogs: new Set([
+				'mementos.worn_crucific',
+				'campaign_notes.coven_of_keziah_holds_the_world_in_its_grasp'
+			])
 		});
 		const apart = aggregateOfficialTiered([rt]);
 		expect(apart.get('tcu')?.find((a) => a.def.id === 'member_these')?.items?.worn_crucifix).toBe(
@@ -193,5 +196,275 @@ describe('aggregateOfficialTiered', () => {
 		expect(needsUntrackedTier(def, ['easy', 'standard', 'hard', 'expert'])).toBe(false);
 		expect(needsUntrackedTier(def, ['standard', 'hard', 'expert'])).toBe(true);
 		expect(needsUntrackedTier(def, ['easy', 'standard', 'hard'])).toBe(true);
+	});
+});
+
+describe('Return To achievements', () => {
+	it('each is either shared with its original campaign or only in the Return To box', async () => {
+		const { RT_PAIRS } = await import('../records/campaign-family');
+		for (const { base, rt } of RT_PAIRS) {
+			for (const a of getCampaignLog(rt)!.db.achievements)
+				expect(`${rt}.${a.id}: ${Boolean(a.shared)} ${Boolean(a.returnToOnly)}`).toBe(
+					`${rt}.${a.id}: ${!a.returnToOnly} ${!a.shared}`
+				);
+			expect(getCampaignLog(base)!.db.achievements.filter((a) => a.returnToOnly)).toEqual([]);
+		}
+	});
+});
+
+describe('achievements that need a card', () => {
+	it('name player cards the card data knows', async () => {
+		const { cardByCode, playerCards } = await import('$lib/card-data');
+		const { availableCampaignLogCodes } = await import('@5argon/arkham-campaign-data');
+		const player = new Set(playerCards().map((c) => c.code));
+		const named: string[] = [];
+		for (const code of availableCampaignLogCodes())
+			for (const a of getCampaignLog(code)!.db.achievements)
+				for (const card of a.needsCards ?? []) {
+					expect(cardByCode(card), `${code}.${a.id} ${card}`).toBeDefined();
+					expect(player.has(card), `${code}.${a.id} ${card} is a player card`).toBe(true);
+					if (!a.from) named.push(`${a.id} ${cardByCode(card)!.name}`);
+				}
+		expect(named.sort()).toEqual([
+			'barkham Duke',
+			'barkham Sled Dog',
+			'barkham Zeal',
+			'captivating_scream Patrice Hathaway',
+			'eureka Strange Solution',
+			'its_part_of_my_backstory Daniela Reyes',
+			'its_part_of_my_backstory Miguel de la Cruz',
+			'kind_of_a_hat_on_a_hat Backpack',
+			'pinch_hitter Baseball Bat',
+			'sorry_im_all_out_of_dog_puns British Bull Dog',
+			'sorry_im_all_out_of_dog_puns Guard Dog',
+			'sorry_im_all_out_of_dog_puns Hunting Dog',
+			'sorry_im_all_out_of_dog_puns Police Dog',
+			'sorry_im_all_out_of_dog_puns Sled Dog',
+			'they_arent_getting_away_with_this "Ashcan" Pete',
+			'they_arent_getting_away_with_this Duke'
+		]);
+	});
+});
+
+describe('a manual achievement the log proves', () => {
+	it("counts He's Got a Point from the Yithian ending, without a tick", () => {
+		const earned = (logs: string[]) => {
+			const tfa = aggregateOfficialTiered([
+				rec('tfa', { difficulty: 'standard', recordedLogs: new Set(logs) })
+			]).get('tfa')!;
+			return ['hes_got_a_point', 'valusia_sounds_great'].map(
+				(id) => tfa.find((a) => a.def.id === id)!.earned
+			);
+		};
+		expect(earned(['campaign_notes.investigators_saved_yithians'])).toEqual([true, false]);
+		expect(earned(['campaign_notes.investigators_saved_serpents'])).toEqual([false, true]);
+		expect(earned(['campaign_notes.mended_tear_in_time'])).toEqual([false, false]);
+	});
+});
+
+describe('achievements a deck or the log proves', () => {
+	const earnedIn = (code: string, id: string, state: RecordedCampaignState) =>
+		aggregateOfficialTiered([rec(code, { difficulty: 'standard', ...state })])
+			.get(code)!
+			.find((a) => a.def.id === id)!.earned;
+
+	it('counts a reward card held by a deck, and nothing without the decks', () => {
+		expect(earnedIn('cob', 'trophy_collector', { deckCards: new Set(['13030']) })).toBe(true);
+		expect(earnedIn('cob', 'trophy_collector', { deckCards: new Set() })).toBe(false);
+		expect(earnedIn('cob', 'trophy_collector', {})).toBe(false);
+		expect(earnedIn('dwl', 'eureka', { deckCards: new Set(['02263']) })).toBe(true);
+	});
+
+	it('counts Watch Them Unravel from the four act decks of Threads of Fate', () => {
+		const all = [
+			'rescued_alejandro',
+			'found_missing_relic',
+			'forged_bond_with_ichtaca',
+			'recruited_help_of_another_expedition'
+		].map((k) => `campaign_notes.${k}`);
+		expect(earnedIn('rttfa', 'watch_them_unravel', { recordedLogs: new Set(all) })).toBe(true);
+		expect(
+			earnedIn('rttfa', 'watch_them_unravel', { recordedLogs: new Set(all.slice(0, 3)) })
+		).toBe(false);
+	});
+});
+
+describe('The Circle Undone: the Lodge or the coven winning', () => {
+	const earned = (code: string, id: string, logs: string[]) =>
+		aggregateOfficialTiered([rec(code, { difficulty: 'standard', recordedLogs: new Set(logs) })])
+			.get(code)!
+			.find((a) => a.def.id === id)!.earned;
+
+	it('counts New World Order only from the ending where the Lodge wins the campaign', () => {
+		expect(earned('tcu', 'new_world_order', ['campaign_notes.sided_with_the_lodge'])).toBe(false);
+		expect(
+			earned('tcu', 'new_world_order', [
+				'campaign_notes.true_work_of_silver_twilight_lodge_has_begun'
+			])
+		).toBe(true);
+	});
+
+	it('counts Immortality Sounds Nice only from the ending where the coven wins the campaign', () => {
+		expect(
+			earned('rttcu', 'immortality_sounds_nice', ['campaign_notes.sided_with_the_coven'])
+		).toBe(false);
+		expect(
+			earned('rttcu', 'immortality_sounds_nice', [
+				'campaign_notes.coven_of_keziah_holds_the_world_in_its_grasp'
+			])
+		).toBe(true);
+	});
+});
+
+describe("'Member These? (mementos ticked across plays)", () => {
+	const MEMENTOS = [
+		'mesmerizing_flute',
+		'ritual_components',
+		'scrap_of_torn_shadow',
+		'strange_incantation',
+		'gilmans_journal',
+		'keziahs_formulae',
+		'worn_crucific',
+		'wisp_of_spectral_mist',
+		'corn_husk_doll',
+		'bloody_tree_carvings'
+	].map((id) => `mementos.${id}`);
+	const play = (logs: string[]) =>
+		rec('rttcu', { difficulty: 'standard', recordedLogs: new Set(logs) });
+	const memberThese = (records: CampaignRecord[]) =>
+		aggregateOfficialTiered(records)
+			.get('rttcu')!
+			.find((a) => a.def.id === 'member_these')!;
+
+	it('is earned once the plays between them discovered every memento', () => {
+		expect(memberThese([play(MEMENTOS.slice(0, 5))]).earned).toBe(false);
+		expect(memberThese([play(MEMENTOS.slice(0, 5)), play(MEMENTOS.slice(5))]).earned).toBe(true);
+	});
+
+	it('Case Closed too, from each missing person alive in some play', () => {
+		const caseClosed = (records: CampaignRecord[]) =>
+			aggregateOfficialTiered(records)
+				.get('rttcu')!
+				.find((a) => a.def.id === 'case_closed')!.earned;
+		expect(caseClosed([play(['05048.alive', '05046.alive'])])).toBe(false);
+		expect(
+			caseClosed([play(['05048.alive', '05046.alive']), play(['05049.alive', '05047.alive'])])
+		).toBe(true);
+	});
+});
+
+describe('achievements tracked across campaigns', () => {
+	it('are these, by their own campaign', async () => {
+		const { availableCampaignLogCodes } = await import('@5argon/arkham-campaign-data');
+		const across = availableCampaignLogCodes().flatMap((code) =>
+			getCampaignLog(code)!
+				.db.achievements.filter((a) => a.acrossCampaigns && !a.from)
+				.map((a) => `${code}.${a.id}`)
+		);
+		expect(across.sort()).toEqual([
+			'cob.its_part_of_my_backstory',
+			'cob.waterfront_wet_work',
+			'eoe.there_and_back_again',
+			'fhv.best_friends_forever',
+			'fhv.unshattered',
+			'rtdwl.gangs_all_here',
+			'rtptc.first_steps',
+			'rttcu.case_closed',
+			'rttcu.member_these',
+			'tdc.obligations',
+			'tdc.powers_combined',
+			'tic.wake_up',
+			'tskc.heart'
+		]);
+	});
+});
+
+describe('“I’m Just Here for the Local Cuisine” prerequisite', () => {
+	it('warns on a tick when Buenos Aires, Havana or a Marrakesh café never happened', async () => {
+		const { checkPrerequisite } = await import('@5argon/arkham-campaign-data');
+		const def = getCampaignLog('tskc')!.db.achievements.find((a) => a.id === 'cuisine')!;
+		const visited = [
+			'campaign_notes.have_not_seen_the_last_of_la_chica_roja',
+			'campaign_notes.desi_is_in_your_debt',
+			'campaign_notes.amaranth_has_left_the_coterie'
+		];
+		expect(checkPrerequisite(def, { recordedLogs: new Set(visited) })).toBe('ok');
+		// No Dancing Mad, or Dead Heat skipped to R5 (it records nothing).
+		expect(checkPrerequisite(def, { recordedLogs: new Set([visited[0], visited[2]]) })).toBe(
+			'warn'
+		);
+		expect(checkPrerequisite(def, { recordedLogs: new Set([visited[0], visited[1]]) })).toBe(
+			'warn'
+		);
+	});
+});
+
+describe('Season Two', () => {
+	const earned = (state: RecordedCampaignState) =>
+		aggregateOfficialTiered([rec('tdc', state)])
+			.get('tdc')!
+			.find((a) => a.def.id === 'season_two')!.earned;
+	const four = new Set(['notz', 'dwl', 'ptc', 'tfa']);
+
+	it('counts a Hard or Expert play of four investigators from four earlier campaigns', () => {
+		expect(earned({ difficulty: 'hard', partySize: 4, investigatorCampaigns: four })).toBe(true);
+		expect(earned({ difficulty: 'standard', partySize: 4, investigatorCampaigns: four })).toBe(
+			false
+		);
+		expect(earned({ difficulty: 'expert', partySize: 3, investigatorCampaigns: four })).toBe(false);
+		expect(
+			earned({ difficulty: 'hard', partySize: 4, investigatorCampaigns: new Set(['notz', 'dwl']) })
+		).toBe(false);
+	});
+});
+
+describe('win, supplies and artifacts', () => {
+	const earned = (code: string, id: string, state: RecordedCampaignState) =>
+		aggregateOfficialTiered([rec(code, { recordedLogs: new Set(), ...state })])
+			.get(code)!
+			.find((a) => a.def.id === id)!.earned;
+
+	it('needs the campaign won for a "Win the campaign" achievement', () => {
+		expect(earned('tic', 'expertise', { difficulty: 'expert', won: true })).toBe(true);
+		expect(earned('tic', 'expertise', { difficulty: 'expert', won: false })).toBe(false);
+		expect(earned('tic', 'expertise', { difficulty: 'expert' })).toBe(false);
+	});
+
+	it('Who Needs Any of This Junk?: no supply bought by anyone, the earned ones aside', () => {
+		const supplies = (...ids: string[]) => ({ supplies: new Set(ids) });
+		expect(earned('rttfa', 'who_needs_any_of_this_junk', { won: true })).toBe(true);
+		expect(
+			earned('rttfa', 'who_needs_any_of_this_junk', {
+				won: true,
+				recordedSectionItems: supplies('01004.sticky_goop', '04001.key_of_eztli')
+			})
+		).toBe(true);
+		expect(
+			earned('rttfa', 'who_needs_any_of_this_junk', {
+				won: true,
+				recordedSectionItems: supplies('04003.rope')
+			})
+		).toBe(false);
+		expect(earned('rttfa', 'who_needs_any_of_this_junk', { won: false })).toBe(false);
+	});
+
+	it('Empty Handed: no artifact but the Horror in Clay, crossed off or not', () => {
+		const artifacts = (...ids: string[]) => ({ artifacts_earned: new Set(ids) });
+		expect(earned('tdc', 'empty_handed', {})).toBe(true);
+		expect(earned('tdc', 'empty_handed', { recordedSectionItems: artifacts('clah_horror') })).toBe(
+			true
+		);
+		expect(earned('tdc', 'empty_handed', { recordedSectionItems: artifacts('shard') })).toBe(false);
+	});
+
+	it('We Have an Understanding is ticked by hand, warning when damage is left on the Harbinger', async () => {
+		const { checkPrerequisite } = await import('@5argon/arkham-campaign-data');
+		const def = getCampaignLog('rttfa')!.db.achievements.find(
+			(a) => a.id === 'we_have_an_understanding'
+		)!;
+		expect(def.infer).toBeUndefined();
+		const at = (n: number) => ({ logCounts: { 'campaign_notes.harbinger_alive': n } });
+		expect(checkPrerequisite(def, at(0))).toBe('ok');
+		expect(checkPrerequisite(def, at(3))).toBe('warn');
 	});
 });

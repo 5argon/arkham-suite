@@ -45,8 +45,12 @@ export interface CampaignEoe extends CampaignBlobBase {
 	survived: Record<string, Tally>;
 	/** Member id → plays they went missing and were found. */
 	rescued: Record<string, Tally>;
-	/** Supply id → plays that ended holding it (recovered and not crossed off as spent). */
-	supplies: Record<string, Tally>;
+	/** Supply id → plays that recovered it in Ice and Death, crossed off later or not. */
+	suppliesRecovered: Record<string, Tally>;
+	/** Supply id → plays that kept it, never crossed off: brought up To the Forbidden Peaks. */
+	suppliesKept: Record<string, Tally>;
+	/** Supply id → plays that crossed it off: lost To the Forbidden Peaks. */
+	suppliesLost: Record<string, Tally>;
 	/** Camp note id (`camp_…`) → plays that camped there. */
 	camped: Record<string, Tally>;
 	/** Fatal Mirage memory id → plays that banished it. */
@@ -221,7 +225,9 @@ export const buildEoe = defineCampaignBuilder<CampaignEoe>('eoe', (plays, log) =
 	const demons: Record<string, Tally> = {};
 	const survived: Record<string, Tally> = {};
 	const rescued: Record<string, Tally> = {};
-	const supplies: Record<string, Tally> = {};
+	const suppliesRecovered: Record<string, Tally> = {};
+	const suppliesKept: Record<string, Tally> = {};
+	const suppliesLost: Record<string, Tally> = {};
 	const camped: Record<string, Tally> = {};
 	const locations: Record<string, Tally> = {};
 	const enemies: Record<string, Tally> = {};
@@ -241,7 +247,9 @@ export const buildEoe = defineCampaignBuilder<CampaignEoe>('eoe', (plays, log) =
 
 		for (const { id } of EOE_SUPPLIES) {
 			const key = `${SUPPLIES_SECTION}.${id}`;
-			if (p.has(key) && !p.crossed(key)) bumpTally(ensureTally(supplies, id), p);
+			if (!p.has(key)) continue;
+			bumpTally(ensureTally(suppliesRecovered, id), p);
+			bumpTally(ensureTally(p.crossed(key) ? suppliesLost : suppliesKept, id), p);
 		}
 		for (const { id } of EOE_CAMPS) if (p.has(id)) bumpTally(ensureTally(camped, id), p);
 		for (const { id } of EOE_MEMORY_LOCATIONS)
@@ -260,7 +268,9 @@ export const buildEoe = defineCampaignBuilder<CampaignEoe>('eoe', (plays, log) =
 		demons,
 		survived,
 		rescued,
-		supplies,
+		suppliesRecovered,
+		suppliesKept,
+		suppliesLost,
 		camped,
 		memoriesBanishedLocations: locations,
 		memoriesBanishedEnemies: enemies,

@@ -9,7 +9,7 @@
 	}
 </script>
 
-<!-- @component A widget's achievements under an "Achievements" label: each trophy lit when earned, with its count, hovering to its text and the difficulties it was earned on, and an icon for how it is checked. -->
+<!-- @component A widget's achievements under an "Achievements" label: each trophy lit when earned, with its count, hovering to its text and the difficulties it was earned on, and icons for how it is checked and tracked. -->
 <script lang="ts">
 	import type { ProfileFamilyAchievement } from '$lib/campaign/achievements/achievement-aggregate';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
@@ -17,6 +17,7 @@
 	import {
 		AchievementKind,
 		AchievementMark,
+		AchievementTracking,
 		HoverTip,
 		HoverTipState,
 		SectionLabel,
@@ -59,7 +60,13 @@
 							<span class="font-medium text-black dark:text-white">{a.title}</span>
 						</AchievementMark>
 					</span>
-					<AchievementKind scope={a.scope} />
+					<AchievementKind scope={a.scope} partlyInferred={a.partlyInferred} />
+					<AchievementTracking
+						acrossCampaigns={a.acrossCampaigns}
+						acrossScenarios={a.acrossScenarios}
+						returnToOnly={a.returnToOnly}
+						needsCards={a.needsCards}
+					/>
 				</li>
 			{/each}
 		</ul>

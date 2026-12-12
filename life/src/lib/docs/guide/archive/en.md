@@ -22,7 +22,7 @@ A campaign is in parts, each a tab when you edit it.
 - **Players & Decks**: who played, each paired with their deck and its upgrades. A deck also keeps the trauma its investigator ended with, and whether they were killed, driven insane or devoured.
 - **Logs**: the campaign log, section by section.
 - **Extra**: what the campaign log doesn't keep, scenario by scenario, such as resolutions and the victory display, and the side stories played in it.
-- **Achievements**: the campaign's achievements, earned from the log and the Extra tab or ticked by hand.
+- **Achievements**: the campaign's achievements, earned from the log and the Extra tab or ticked by hand. An icon marks one tracked across campaigns, one tallied across scenarios, and one that is a rule for the whole campaign. While the campaign is played, a tally has a count to keep and a rule can be marked Attempting or Failed, until the achievement is earned.
 
 ![A campaign holds its General settings, its Players & Decks, where each player is paired with their deck, its upgrades and the trauma, death or insanity it ended with, its Logs, its Extra facts and its Achievements](./diagrams/campaign-structure.svg)
 

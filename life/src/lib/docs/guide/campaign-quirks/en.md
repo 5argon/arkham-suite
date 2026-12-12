@@ -29,6 +29,8 @@ those cases per campaign, how the profile decides, and what an answer in the **E
 - **Decks.** A deck counts as the investigator on its front. Picking a 2026 Core Set front for an
   original investigator makes it the 2026 one, who is a different investigator with the same name. A
   parallel front or back still counts as the investigator's own.
+- **"Win the campaign" achievements** are earned only by a play whose ending is a win, as the
+  endings lists read it. A loss, a special ending or an unrecorded ending earns none of them.
 
 ## The Night of the Zealot
 
@@ -45,6 +47,10 @@ those cases per campaign, how the profile decides, and what an answer in the **E
   endings.
 - **The Miskatonic Museum** asks how you got in. The museum widget shows it.
 - Return to The Dunwich Legacy asks the same two questions.
+- **The Gang's All Here** ticks each character who survived, from the log. It is earned once every
+  one is ticked, over as many plays as it takes.
+- **Eureka!** is ticked by hand, but a deck holding an identified Strange Solution earns it without
+  a tick.
 
 ## The Path to Carcosa
 
@@ -66,6 +72,8 @@ Many widgets here rebuild a play from pieces. The more you answer, the fewer gap
 - **Weaknesses** drawn at The Pallid Mask and Black Stars Rise, and who drew them, are Extra pickers.
 - **Carcosa merges with our world** at Black Stars Rise (R3) or at Dim Carcosa (R4) with the same
   log entry. Enter Dim Carcosa's resolution so a merge there shows in the finale.
+- **First Steps** ticks each VIP interviewed in The Last King, from the log. It is earned once every
+  one is ticked, over as many plays as it takes.
 
 ## The Forgotten Age
 
@@ -80,6 +88,16 @@ Many widgets here rebuild a play from pieces. The more you answer, the fewer gap
 - **Supply points left unspent** count each investigator's points (10, 7, 5 or 4 at the start and 8,
   5, 4 or 3 at Threads of Fate, by the number of investigators) less what the Extra answer says they
   bought. Only the purchases with an answer count.
+- **He's Got a Point** and **Valusia Sounds Great** are ticked by hand, but saving the Yithians
+  (R3) or the serpents (R2) at Shattered Aeons earns them without a tick. Siding with Alejandro or
+  Ichtaca and losing still needs the tick.
+- **Who Needs Any of This Junk?** is read from the supplies of every investigator: none bought, in a
+  won campaign. Return to The Forgotten Age's Sticky Goop, Key of Eztli and Mysterious Scepter are
+  earned, not bought, and don't count.
+- **We Have an Understanding** is ticked by hand, since damage on the Harbinger can be healed off.
+  Ticking it warns of a missing prerequisite when the log shows damage left on the Harbinger.
+- **Watch Them Unravel** is read from Threads of Fate's four act decks: Alejandro rescued, the relic
+  found, a bond forged with Ichtaca and another expedition recruited.
 
 ## The Circle Undone
 
@@ -89,6 +107,8 @@ Many widgets here rebuild a play from pieces. The more you answer, the fewer gap
   special ending.
 - **Twist of Fate** versions are counted only when Before the Black Throne's resolution is entered.
 - Return to The Circle Undone's R6 also lulls Azathoth to sleep and counts as Azathoth slumbers.
+- **'Member These?** and **Case Closed** tick each memento discovered or person saved, from the log.
+  Each is earned once every one is ticked, over as many plays as it takes.
 
 ## The Dream-Quest
 
@@ -130,6 +150,9 @@ Many widgets here rebuild a play from pieces. The more you answer, the fewer gap
   Its widget counts plays by seals placed, and how often a seal was used improperly.
 - **There and Back Again** ticks each survivor whose name a play's log didn't cross off. It is
   earned once all 9 are ticked, over as many plays as it takes.
+- **Supplies Recovered** are counted in **Ice and Death** whether or not they were crossed off
+  later. **To the Forbidden Peaks** reads a supply still on the log as brought up the mountain, and
+  one crossed off as lost on the way.
 
 ## The Scarlet Keys
 
@@ -150,6 +173,10 @@ expect gaps without Extra answers.
   in the Dark's Act 2 and Desi's back side at the Congress of the Keys are Extra answers.
 - **Heart** ticks each key a play collected. It is earned once all 11 are ticked, over as many plays
   as it takes.
+- **"I'm Just Here for the Local Cuisine"** is ticked by hand. Ticking it warns of a missing
+  prerequisite when the log shows Sanguine Shadows or Dancing Mad was never played, or Dead Heat
+  skipped to R5, since each has a café the achievement needs. Tokyo and Kuala Lumpur leave nothing
+  in the log to check.
 
 ## The Feast of Hemlock Vale
 
@@ -167,6 +194,8 @@ expect gaps without Extra answers.
   An ArkhamCards import fills the answer in from the Codex picks.
 - The Argument at Hemlock House, confronting or hiding from Mother Rachel and the damage on the
   Captives at the end are Extra answers.
+- **Best Friends Forever!** ticks each resident who reached Relationship Level 6, from the log. It
+  is earned once all 5 are ticked, over as many plays as it takes.
 
 ## The Drowned City
 
@@ -181,6 +210,16 @@ expect gaps without Extra answers.
   scenario.
 - **Obligations** ticks a task for each play that finished the campaign with that task completed.
   It is earned once all 8 tasks are ticked, over as many plays as it takes.
+- **With Your Powers Combined…** ticks each artifact earned, from the log. It is earned once all 6
+  are ticked, over as many plays as it takes.
+- **Empty Handed** is read from the artifacts earned: none but the Horror in Clay. An artifact
+  crossed off at The Doom of Arkham, Part 1 still counts, since that comes after returning from
+  R'lyeh.
+- **Season Two** is ticked by hand, but a Hard or Expert play of four investigators from four
+  earlier campaigns earns it without a tick, more decks for a replaced investigator included. An
+  investigator counts for the campaign whose box it came in. One from a starter deck, a novella, a
+  promo, The Drowned City's own box or the 2026 Core Set counts for none, and The Dream-Eaters is
+  one campaign.
 
 ## Children of Blood
 
@@ -196,3 +235,6 @@ expect gaps without Extra answers.
   every difficulty is ticked, over as many plays as it takes.
 - **It's Part of My Backstory** is ticked by hand for each investigator. It is earned once both are
   ticked, over as many plays as it takes.
+- **Trophy Collector**, **Filing Paperwork** and **Thanks for Your Vote** are ticked by hand, but a
+  deck holding Fang of Zburamoarte, Forged Permit or Sanguine Song, or the Charlie Kane ally earns
+  them without a tick.

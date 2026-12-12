@@ -1,4 +1,4 @@
-<!-- @component A player or a play group in a list: their name and player code in columns that line up from row to row, under them a group's members or a player's sub-profiles, and what can be done with them. -->
+<!-- @component A player or a play group in a list: their name and player code in columns that line up from row to row, under them a group's members and the sub-profiles, and what can be done with them. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import ListRow from '$lib/components/ListRow.svelte';
@@ -49,7 +49,8 @@
 					{m.players_group_no_members()}
 				{/if}
 			</div>
-		{:else if subProfiles.length}
+		{/if}
+		{#if subProfiles.length}
 			<div class="mt-1 pl-9.5"><SubProfiles subjects={subProfiles} /></div>
 		{/if}
 	</div>

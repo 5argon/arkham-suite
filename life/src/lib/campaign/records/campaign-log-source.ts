@@ -3,7 +3,7 @@
 import { getCampaignLog, playableScenarios } from '@5argon/arkham-campaign-data';
 import type { CampaignLog, LogSectionDef } from '@5argon/arkham-campaign-data';
 import { capitalizeFirst } from '../utils/entry-text';
-import { baseFamilyOfCode } from './campaign-family';
+import { baseFamilyOfCode, RETURN_TO_NAME } from './campaign-family';
 import { noteKey } from './log-keys';
 
 export type { CampaignLog, LogSectionDef };
@@ -43,9 +43,14 @@ export function portraitUrl(campaignCode: string, id: string): string {
 	return `/image/campaign/portrait/${baseFamilyOfCode(campaignCode)}/${id}.png`;
 }
 
-/** A scenario's display name from campaign-data; unknown ids pass through. */
+/** A scenario's display name from campaign-data. A `return_to_` id the log doesn't list is "Return
+ *  to" its base scenario's name (an original campaign names only its own; Return to The Path to
+ *  Carcosa keeps the base ids from Echoes of the Past on); other unknown ids pass through. */
 export function scenarioName(campaignCode: string, scenarioId: string): string {
-	return getCampaignLog(campaignCode)?.en.scenarioNames?.[scenarioId] ?? scenarioId;
+	const names = getCampaignLog(campaignCode)?.en.scenarioNames;
+	const base = scenarioId.replace(/^return_to_/, '');
+	const baseName = base !== scenarioId ? names?.[base] : undefined;
+	return names?.[scenarioId] ?? (baseName ? RETURN_TO_NAME + baseName : scenarioId);
 }
 
 /** An ending's log entry as its label: the printed text without a leading "the investigators" and

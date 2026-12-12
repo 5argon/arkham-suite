@@ -38,7 +38,7 @@ export function returnToCodeFor(baseFamily: string): string | null {
 	return RT_PAIRS.find((p) => p.base === baseFamily)?.rt ?? null;
 }
 
-const RETURN_TO_NAME = 'Return to ';
+export const RETURN_TO_NAME = 'Return to ';
 const originalIdsByCode = new Map<string, ReadonlyMap<string, string>>();
 
 /** A Return-to box's scenario ids that replay one of its original's, each with that original id:

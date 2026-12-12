@@ -4,6 +4,7 @@
  */
 import { getCampaignLog, type CampaignLog } from '@5argon/arkham-campaign-data';
 import { cardByCode } from '$lib/card-data';
+import { REWARDS } from '$lib/campaign/rewards/reward-defs';
 import { chaosTokenCode, chaosTokenOrder } from '@5argon/arkham-kohaku';
 import {
 	campaignInvestigatorOf,
@@ -59,19 +60,43 @@ export function unspentXp(deck: DeckRecord): number | null {
 	}
 }
 
+/** The card standing for a basic weakness not drawn yet. */
+const RANDOM_BASIC_WEAKNESS = '01000';
+/** Reward cards a scenario grants (Collector): earned, but not story assets or weaknesses. */
+const REWARD_CODES = new Set(REWARDS.map((r) => r.code));
+
 /** Story assets and weaknesses the campaign put in the deck: campaign cards in its last version, and
- *  weaknesses its first version didn't have. */
+ *  weaknesses its first version didn't have. Reward cards are left out. A deck starts with one basic
+ *  weakness (or more, as its first version holds), so a basic weakness drawn for that start, where
+ *  the first version had the random one or none, isn't counted as added. */
 export function earnedStoryCards(deck: DeckRecord): string[] {
 	const versions = parseDeckVersions(deck);
-	const first = new Set(versions[0]?.entries.map(([code]) => code) ?? []);
+	const firstEntries = versions[0]?.entries ?? [];
+	const first = new Set(firstEntries.map(([code]) => code));
+	const isBasic = (code: string) => cardByCode(code)?.subtypeCode === 'basicweakness';
+	const lastEntries = versions.at(-1)?.entries ?? [];
+	// The basic weaknesses the deck started with, and how many of them are still the same card.
+	const started = Math.max(
+		1,
+		firstEntries.filter(([code]) => isBasic(code)).reduce((n, [, count]) => n + count, 0)
+	);
+	const kept = lastEntries
+		.filter(([code]) => code !== RANDOM_BASIC_WEAKNESS && isBasic(code) && first.has(code))
+		.reduce((n, [, count]) => n + count, 0);
+	let drawnForStart = Math.max(0, started - kept);
 	const names: string[] = [];
-	for (const [code] of versions.at(-1)?.entries ?? []) {
+	for (const [code, count] of lastEntries) {
 		const card = cardByCode(code);
-		if (!card) continue;
-		const weakness = card.subtypeCode === 'weakness' || card.subtypeCode === 'basicweakness';
-		if (card.encounterSet !== undefined || (weakness && !first.has(code))) {
-			if (!names.includes(card.name)) names.push(card.name);
+		if (!card || REWARD_CODES.has(code) || code === RANDOM_BASIC_WEAKNESS) continue;
+		const basic = card.subtypeCode === 'basicweakness';
+		const weakness = card.subtypeCode === 'weakness' || basic;
+		if (card.encounterSet === undefined && !(weakness && !first.has(code))) continue;
+		if (basic && !first.has(code)) {
+			const skip = Math.min(drawnForStart, count);
+			drawnForStart -= skip;
+			if (skip === count) continue;
 		}
+		if (!names.includes(card.name)) names.push(card.name);
 	}
 	return names;
 }
