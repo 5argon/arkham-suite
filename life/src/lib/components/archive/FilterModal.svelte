@@ -10,6 +10,7 @@ the archive holds both). Selections stay drafts until Apply.
 </script>
 
 <script lang="ts">
+	import { ArkhamIcon } from '@5argon/arkham-icon';
 	import {
 		Button,
 		CardFormMultiple,
@@ -209,11 +210,18 @@ the archive holds both). Selections stay drafts until Apply.
 				title={m.archive_filter_player_count()}
 				options={options.playerCounts.map((pc) => ({
 					value: String(pc),
-					label: m.archive_player_count_chip({ count: pc })
+					label: m.shared_players({ count: pc })
 				}))}
 				selected={drafts.pc}
 				onToggle={(v) => onToggle('pc', v)}
-			/>
+			>
+				{#snippet optionMark(value)}
+					<span class="inline-flex items-center gap-0.5 select-none">
+						<span class="tabular-nums">{value}</span>
+						<ArkhamIcon icon="[per_investigator]" />
+					</span>
+				{/snippet}
+			</FacetCheckboxes>
 		{/if}
 		{#if options.soloTypes.length}
 			<FacetCheckboxes

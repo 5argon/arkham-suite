@@ -1,7 +1,7 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"decks_page_title": "Decks",
-	"decks_page_description": "Every deck contributing to each player's profile. You can see decks used within the Campaign Archive, and also those manually imported here detached.",
+	"decks_page_description": "Every deck contributing to each player's profile, from within the Campaign Archive and also those manually imported here.",
 	"decks_page_pick_player": "Select a player to view the decks.",
 	"decks_page_count": [
 		{
@@ -143,7 +143,7 @@
 	"decks_arkham_build_choose_file": "Choose file",
 	"decks_arkham_build_other_file": "Choose another file",
 	"decks_arkham_build_help": "How to export from arkham.build",
-	"decks_arkham_build_reading": "Reading the file…",
+	"decks_arkham_build_reading": "Reading the file...",
 	"decks_arkham_build_not_export": "This is not an arkham.build data export.",
 	"decks_arkham_build_unreadable_file": "The file could not be read: {error}",
 	"decks_arkham_build_file_summary": "{decks} decks with {versions} versions in {file}.",
@@ -422,7 +422,7 @@
 	"decks_no_player": "No Player",
 	"decks_guests": "Guests",
 	"decks_guests_title": "Decks of Guests",
-	"decks_guests_description": "Campaign decks of the people in your campaigns who are not on your player list. They count toward no profile.",
+	"decks_guests_description": "Campaign decks of guests. They count toward no profile.",
 	"decks_no_player_title": "Decks With No Player",
 	"decks_no_player_description": "Decks in the database that no player has. They count toward no profile.",
 	"decks_page_move_to_player": "Move to a Player",

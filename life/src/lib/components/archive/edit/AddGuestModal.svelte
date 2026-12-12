@@ -72,7 +72,6 @@ A code someone here already has is refused.
 			bind:name
 			bind:card
 			nameLabel={m.archive_guest_name()}
-			namePlaceholder={m.archive_guest_name_placeholder()}
 			previewFallback={m.archive_guest()}
 		/>
 	</div>

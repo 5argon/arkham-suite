@@ -1,8 +1,8 @@
 <!--
 @component
-Attach detached decks to a campaign or standalone: pick whose detached decks to look through (players
-and No Player), search, sort and filter them, tick the ones played here and attach them. Each keeps
-its player when they play in the record, and has none otherwise.
+Attach detached decks to a campaign or standalone in two steps: pick one of its players, then search,
+sort and filter that player's detached decks, tick the ones played here and attach them. They keep
+that player. Without players yet it says so instead.
 -->
 <script lang="ts">
 	import {
@@ -11,11 +11,12 @@ its player when they play in the record, and has none otherwise.
 		DeckDisplay,
 		FaIconType,
 		Modal,
+		UserDisplay,
 		getToastContext
 	} from '@5argon/arkham-life-ui';
 	import type { Deck } from '@5argon/arkham-kohaku';
 	import * as m from '$lib/paraglide/messages.js';
-	import { createCardResolver, loadAllTabooLists } from '$lib/card-data';
+	import { cardByCode, createCardResolver, loadAllTabooLists } from '$lib/card-data';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import {
 		detachedDecksOf,
@@ -23,58 +24,47 @@ its player when they play in the record, and has none otherwise.
 		type DeckSort,
 		type ListDeck
 	} from '$lib/database/deck-list';
-	import { allPlayers, type DatabaseDocument } from '$lib/database/document';
+	import type { DatabaseDocument } from '$lib/database/document';
+	import type { ResolvedPlayer } from '$lib/database/repository';
 	import { LocalFilters } from '$lib/components/archive/list-filters.svelte';
 	import { buildDeckFromVersions } from '$lib/components/archive/edit/deck-records';
 	import DeckListControls from '$lib/components/decks/DeckListControls.svelte';
 	import { DECK_FACETS, type DeckFacet } from '$lib/components/decks/DeckFilterModal.svelte';
 	import DeckTable from '$lib/components/decks/DeckTable.svelte';
+	import PickButton from '$lib/components/PickButton.svelte';
+	import GuestChip from '$lib/components/archive/GuestChip.svelte';
 
 	interface Props {
 		isOpen: boolean;
 		doc: DatabaseDocument;
 		recordId: string;
-		/** Who plays in the record; their decks start ticked in the list of whose decks to show. */
-		playing: string[];
+		/** The record's players, one of whom the decks are picked for. */
+		players: ResolvedPlayer[];
 		/** A standalone: a deck keeps only its latest version. */
 		singleDeck: boolean;
 		onClose: () => void;
 	}
-	let { isOpen, doc, recordId, playing, singleDeck, onClose }: Props = $props();
+	let { isOpen, doc, recordId, players, singleDeck, onClose }: Props = $props();
 
 	const toast = getToastContext();
 	const cardResolver = createCardResolver();
 	const tabooLists = loadAllTabooLists();
 
-	/** Whose detached decks can be shown: every player with one, then No Player when it has some. */
-	const owners = $derived.by(() => {
-		const count = new Map<string | null, number>();
-		for (const d of doc.freeDecks) count.set(d.ownerCode, (count.get(d.ownerCode) ?? 0) + 1);
-		const players = allPlayers(doc)
-			.filter((p) => count.has(p.playerCode))
-			.map((p) => ({ code: p.playerCode as string | null, name: p.name }));
-		const none = count.has(null) ? [{ code: null, name: m.decks_no_player() }] : [];
-		return [...players, ...none].map((o) => ({ ...o, count: count.get(o.code) ?? 0 }));
-	});
-	/** Starts on the players of this record who have detached decks, else on everyone's. */
-	let shown = $state(
-		((): Set<string | null> => {
-			const own = owners.filter((o) => o.code && playing.includes(o.code)).map((o) => o.code);
-			return new Set(own.length ? own : owners.map((o) => o.code));
-		})()
-	);
-	function toggleOwner(code: string | null) {
-		const next = new Set(shown);
-		if (next.has(code)) next.delete(code);
-		else next.add(code);
-		shown = next;
-	}
+	/** Whose detached decks are listed; none picked yet shows the players to pick from. */
+	let player = $state<ResolvedPlayer | null>(null);
+	/** Investigator-only detached decks are plays of their own and are never attached. */
+	const countOf = (code: string) =>
+		doc.freeDecks.filter((d) => d.ownerCode === code && d.versions.length > 0).length;
 
 	let name = $state('');
 	let sort = $state<DeckSort>('date');
 	const filters = new LocalFilters<DeckFacet>(DECK_FACETS);
 
-	const all = $derived(detachedDecksOf(doc, shown));
+	const all = $derived(
+		player
+			? detachedDecksOf(doc, new Set([player.playerCode])).filter((d) => d.versions.length > 0)
+			: []
+	);
 	const data = $derived(
 		listDecks(all, {
 			page: 1,
@@ -88,7 +78,7 @@ its player when they play in the record, and has none otherwise.
 	);
 
 	let selected = $state(new Set<string>());
-	/** The ticked decks of the owners shown, whatever the search and filters hide. */
+	/** The ticked decks of the player, whatever the search and filters hide. */
 	const picked = $derived(all.filter((d) => selected.has(d.id)).map((d) => d.id));
 	const allShownTicked = $derived(
 		data.items.length > 0 && data.items.every((d) => selected.has(d.id))
@@ -100,6 +90,10 @@ its player when they play in the record, and has none otherwise.
 			else next.delete(id);
 		}
 		selected = next;
+	}
+	function changePlayer() {
+		player = null;
+		selected = new Set();
 	}
 
 	let viewing = $state.raw<Deck | null>(null);
@@ -115,30 +109,44 @@ its player when they play in the record, and has none otherwise.
 	}
 </script>
 
-<Modal {isOpen} {onClose} title={m.archive_attach_detached()} maxWidth="xl">
+<Modal isOpen={isOpen && !player} {onClose} title={m.archive_attach_detached()} maxWidth="sm">
+	<div class="flex flex-col gap-2 py-2">
+		{#if players.length === 0}
+			<p class="text-primary-500 dark:text-primary-400 text-sm">
+				{singleDeck ? m.archive_assign_no_players_standalone() : m.archive_assign_no_players()}
+			</p>
+		{/if}
+		{#each players as p (p.playerCode)}
+			<PickButton onclick={() => (player = p)}>
+				<UserDisplay username={p.name} card={cardByCode(p.iconCardCode) ?? null} size="sm" />
+				{#if p.isGuest}<GuestChip />{/if}
+				<span class="text-primary-500 dark:text-primary-400 ml-auto text-sm">
+					{m.archive_attach_detached_count({ count: countOf(p.playerCode) })}
+				</span>
+			</PickButton>
+		{/each}
+	</div>
+</Modal>
+
+<Modal isOpen={isOpen && !!player} {onClose} title={m.archive_attach_detached()} maxWidth="xl">
 	<!-- A fixed height, so filtering never resizes the dialog. -->
-	<div class="flex h-[65vh] flex-col gap-4 overflow-y-auto py-2 text-sm text-black dark:text-white">
-		<p>{m.archive_attach_detached_note()}</p>
-		{#if owners.length === 0}
+	<div class="flex h-[65vh] flex-col gap-4 overflow-y-auto pb-2 text-sm text-black dark:text-white">
+		{#if player}
+			<div class="flex flex-wrap items-center gap-2">
+				<UserDisplay
+					username={player.name}
+					card={cardByCode(player.iconCardCode) ?? null}
+					size="sm"
+				/>
+				{#if player.isGuest}<GuestChip />{/if}
+				<Button label={m.archive_attach_change_player()} onClick={changePlayer} />
+			</div>
+		{/if}
+		{#if all.length === 0}
 			<p class="text-primary-500 dark:text-primary-400 py-6 text-center">
 				{m.archive_attach_detached_empty()}
 			</p>
 		{:else}
-			<section class="flex flex-col gap-2">
-				<h3 class="text-primary-800 dark:text-primary-200 font-semibold">
-					{m.archive_attach_detached_owners()}
-				</h3>
-				<div class="flex flex-wrap gap-2">
-					{#each owners as o (o.code ?? '')}
-						<Checkbox
-							label={`${o.name} (${o.count})`}
-							checked={shown.has(o.code)}
-							onChange={() => toggleOwner(o.code)}
-						/>
-					{/each}
-				</div>
-			</section>
-
 			<DeckListControls
 				{name}
 				onName={(v) => (name = v)}
@@ -151,7 +159,7 @@ its player when they play in the record, and has none otherwise.
 
 			{#if data.items.length === 0}
 				<p class="text-primary-500 dark:text-primary-400 py-6 text-center">
-					{all.length ? m.decks_page_no_match() : m.archive_attach_detached_empty()}
+					{m.decks_page_no_match()}
 				</p>
 			{:else}
 				<div>
@@ -171,7 +179,7 @@ its player when they play in the record, and has none otherwise.
 					selectable
 					{selected}
 					onToggle={(id, on) => setSelected([id], on)}
-					showOwner
+					inBox
 				/>
 			{/if}
 		{/if}

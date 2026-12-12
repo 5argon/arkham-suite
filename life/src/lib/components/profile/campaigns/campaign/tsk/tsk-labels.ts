@@ -33,5 +33,5 @@ const BAG_ACT_ACTION: Record<string, () => string> = {
 export function tskBagActLabel(act: BagAct): string {
 	const scenario = scenarioName(TSK, act.scenario);
 	const action = BAG_ACT_ACTION[act.id]?.();
-	return action ? `${scenario} — ${action}` : scenario;
+	return action ? `${scenario}: ${action}` : scenario;
 }

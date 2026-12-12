@@ -108,7 +108,7 @@
 
 	const tip = new HoverTipState();
 	const tipText = (cell: { scenarioName: string; why: string }) =>
-		cell.why ? `${cell.scenarioName} — ${cell.why}` : cell.scenarioName;
+		cell.why ? `${cell.scenarioName}: ${cell.why}` : cell.scenarioName;
 </script>
 
 {#snippet cell(it: Cell)}

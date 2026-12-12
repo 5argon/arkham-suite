@@ -119,7 +119,7 @@
 									kind={f.kind}
 									reached={n > 0}
 									size="text-xl"
-									label="{f.label} — {reachDetail(n)}"
+									label="{f.label}: {reachDetail(n)}"
 								/>
 							{/each}
 						</div>

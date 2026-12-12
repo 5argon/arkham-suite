@@ -89,14 +89,14 @@ plays stand in for Succeed / Failed and the resolution chips say nothing of succ
 					<td class="{widgetTableCell} tabular-nums">
 						{#if !r.noOutcome}<TimesCount
 								tally={r.succeed}
-								label="{r.label} — {m.campaign_scenario_succeed()}"
+								label="{r.label}: {m.campaign_scenario_succeed()}"
 							/>{/if}
 					</td>
 					<td class="{widgetTableCell} tabular-nums">
 						{#if !r.noOutcome}<TimesCount
 								tally={r.failed}
 								class={COUNT_MUTED}
-								label="{r.label} — {m.campaign_scenario_failed()}"
+								label="{r.label}: {m.campaign_scenario_failed()}"
 							/>{/if}
 					</td>
 				{/if}
@@ -125,7 +125,7 @@ plays stand in for Succeed / Failed and the resolution chips say nothing of succ
 							<Highscore
 								campaignId={r.vpCampaignId}
 								class={COUNT_ACCENT}
-								label="{r.label} — {rewardUnit(victoryDisplay, r.vpBest)}"
+								label="{r.label}: {rewardUnit(victoryDisplay, r.vpBest)}"
 							>
 								<CountWithBreakdown
 									value={rewardUnit(victoryDisplay, r.vpBest)}

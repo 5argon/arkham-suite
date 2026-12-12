@@ -1206,8 +1206,8 @@ export function removeFreeDecks(doc: DatabaseDocument, ids: readonly string[]): 
 
 /**
  * Move free decks into a record. Each keeps its player when they play in the record, and has none
- * otherwise. A standalone keeps only a deck's latest version. Returns how many came in, and how many
- * of them lost versions.
+ * otherwise. A standalone keeps only a deck's latest version. Investigator-only ones stay detached.
+ * Returns how many came in, and how many of them lost versions.
  */
 export function attachFreeDecks(
 	doc: DatabaseDocument,
@@ -1218,11 +1218,12 @@ export function attachFreeDecks(
 	const record = findRecord(doc, recordId);
 	if (!record) return { attached: 0, trimmed: 0 };
 	const playing = new Set(record.participants.map((p) => p.playerCode));
-	let attached = 0;
 	let trimmed = 0;
+	const taken: string[] = [];
 	for (const id of ids) {
 		const free = findFreeDeck(doc, id);
-		if (!free) continue;
+		// An investigator-only detached deck is a play of its own, never attached.
+		if (!free || free.versions.length === 0) continue;
 		const all = [...free.versions].sort((a, b) => a.sequenceIndex - b.sequenceIndex);
 		const latest = all.at(-1);
 		const versions =
@@ -1233,10 +1234,10 @@ export function attachFreeDecks(
 			investigator: free.investigator,
 			versions
 		});
-		attached++;
+		taken.push(id);
 	}
-	removeFreeDecks(doc, ids);
-	return { attached, trimmed };
+	removeFreeDecks(doc, taken);
+	return { attached: taken.length, trimmed };
 }
 
 /** Take a deck out of a record and keep it as a detached deck of no player, dated as the record. */

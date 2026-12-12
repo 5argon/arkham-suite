@@ -27,8 +27,8 @@ Detached decks count toward the player's deck and card stats on the Player Cards
 
 ## Attaching a deck to a campaign later
 
-A campaign's **Use Detached Decks**, in its Players & Decks tab, lists the detached decks of the players you pick and of No Player. Tick the ones played in it and attach them. A deck keeps its player when they play in the campaign, and has no player otherwise. [Adding and removing decks](/guides/archive/editing#adding-and-removing-decks) has more.
+A campaign's **Use Detached Decks**, in its Players & Decks tab, asks for one of the campaign's players, then lists that player's detached decks. Tick the ones played in it and attach them. They keep that player. [Adding and removing decks](/guides/archive/editing#adding-and-removing-decks) has more.
 
 When you later import the same deck into a campaign, arkham.life finds the detached copy and asks to attach it. The campaign's deck takes its place. If the campaign's deck has no player yet, it takes the player of the detached deck.
 
-Investigator-only decks can't be matched that way. When a campaign gets an imported deck of the same investigator, the investigator-only decks of its players and of No Player are listed unticked. Tick the ones that are this campaign's to attach them. Importing a `.ahlifecam` asks the same. **Create Investigator-only Deck** in a campaign asks nothing: it records a play of its own, and a detached one of the same investigator keeps counting its own play.
+Investigator-only decks are never attached. They are plays of their own, so a campaign never asks about them, and **Use Detached Decks** leaves them out.

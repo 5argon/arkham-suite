@@ -44,11 +44,7 @@ there is one.
 >
 	{#if draft}
 		<div class="flex flex-col gap-3 py-2">
-			<TextInput
-				label={m.players_name()}
-				bind:value={draft.name}
-				placeholder={m.players_group_name_placeholder()}
-			/>
+			<TextInput label={m.players_name()} bind:value={draft.name} />
 			<div>
 				<p class="text-primary-900 dark:text-primary-100 mb-1 text-sm font-semibold">
 					{m.players_group_members()}

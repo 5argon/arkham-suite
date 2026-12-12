@@ -32,7 +32,7 @@
 
 <div
 	role="img"
-	aria-label="{tipTitle}{breakdown ? ` — ${breakdown}` : ''}"
+	aria-label="{tipTitle}{breakdown ? `: ${breakdown}` : ''}"
 	class="cursor-default"
 	onmouseenter={(e) => tip.show(tipTitle, [breakdown, ...details], e)}
 	onmouseleave={tip.hide}

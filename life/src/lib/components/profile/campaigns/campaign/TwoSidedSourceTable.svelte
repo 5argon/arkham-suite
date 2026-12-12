@@ -35,7 +35,7 @@
 					<TimesCount
 						tally={s.sides[side.key]}
 						class={side.tint}
-						label="{spec.sourceName(s.scenario)} — {side.label}"
+						label="{spec.sourceName(s.scenario)}: {side.label}"
 					/>
 				</td>
 			{/each}
@@ -44,7 +44,7 @@
 					<TimesCount
 						tally={s.neutral}
 						class="text-primary-500"
-						label="{spec.sourceName(s.scenario)} — {spec.neutralColumn}"
+						label="{spec.sourceName(s.scenario)}: {spec.neutralColumn}"
 					/>
 				</td>
 			{:else}

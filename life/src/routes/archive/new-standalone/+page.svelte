@@ -34,7 +34,7 @@
 
 	<DatabaseGate>
 		{#if submitting}
-			<p class="text-primary-500 dark:text-primary-400 text-sm">…</p>
+			<p class="text-primary-500 dark:text-primary-400 text-sm">...</p>
 		{:else}
 			<StandaloneSelector onSelect={handleSelect} />
 		{/if}

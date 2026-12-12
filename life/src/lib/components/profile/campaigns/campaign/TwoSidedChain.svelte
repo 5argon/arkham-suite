@@ -23,7 +23,7 @@
 				source,
 				bead,
 				abbr: side?.abbr ?? '—',
-				tooltip: bead ? spec.earned(bead) : `${spec.sourceName(source)} — ${spec.neutral}`,
+				tooltip: bead ? spec.earned(bead) : `${spec.sourceName(source)}: ${spec.neutral}`,
 				dim: !bead,
 				tint: side?.tint ?? 'text-primary-300 dark:text-primary-600'
 			};

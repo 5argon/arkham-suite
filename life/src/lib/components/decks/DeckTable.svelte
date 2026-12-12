@@ -40,6 +40,8 @@ anywhere on a line but its links and buttons flips its tick.
 		onToggle: (id: string, on: boolean) => void;
 		/** A column of whose each deck is, for a list that mixes people. */
 		showOwner?: boolean;
+		/** In a box that scrolls on its own (a window), so the heading stays at its top. */
+		inBox?: boolean;
 	}
 	let {
 		decks,
@@ -48,7 +50,8 @@ anywhere on a line but its links and buttons flips its tick.
 		selectable,
 		selected,
 		onToggle,
-		showOwner = false
+		showOwner = false,
+		inBox = false
 	}: Props = $props();
 
 	function clickRow(e: MouseEvent, d: ListDeck) {
@@ -60,7 +63,7 @@ anywhere on a line but its links and buttons flips its tick.
 	const stay = TABLE_STAY;
 </script>
 
-<ListTable>
+<ListTable {inBox}>
 	{#snippet head()}
 		<th class="{th} {stay}">{m.decks_table_deck()}</th>
 		{#if showOwner}<th class={th}>{m.decks_table_player()}</th>{/if}

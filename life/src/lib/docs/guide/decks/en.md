@@ -3,7 +3,7 @@ title: 'Decks'
 order: 5
 ---
 
-The Decks page lists every deck in the database by whose it is. Open a player to see their decks. **No Player** has the decks nobody has, and **Guests** has the decks of people who are not on your player list.
+The Decks page lists every deck in the database by whose it is. Open a player to see their decks. **No Player** has the decks nobody has, and **Guests** has the decks of guests, who have no profile.
 
 ![Every deck in the database is on one Decks page. A campaign's deck and a detached deck of player A are on A's Decks, and count toward A's profile. Decks nobody was given are on No Player. A campaign's deck of a guest F is on Guests](./diagrams/decks-pages.svg)
 
@@ -24,7 +24,7 @@ The row above the search picks which kind to show.
 
 - A player's page has their decks from the Campaign Archive and their detached decks. These count toward the player's profile.
 - **No Player** has the campaign decks nobody was given, and the detached decks moved or imported there.
-- **Guests** has the campaign decks of guests. A guest is someone in your campaigns who is not on your player list, such as a player you removed.
+- **Guests** has the campaign decks of guests. A guest is someone in your campaigns who has no profile, such as a player you removed.
 
 No Player and Guests count toward no profile. With one player and no decks on No Player or Guests, the Decks page opens that player's page right away.
 

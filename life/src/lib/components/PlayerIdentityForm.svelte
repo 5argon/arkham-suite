@@ -14,7 +14,6 @@ are further fields, shown above the preview. Its modal's footer holds the button
 		name: string;
 		card: Card | null;
 		nameLabel?: string;
-		namePlaceholder?: string;
 		/** Shown in the preview while the name is empty. */
 		previewFallback?: string;
 		children?: Snippet;
@@ -23,14 +22,13 @@ are further fields, shown above the preview. Its modal's footer holds the button
 		name = $bindable(),
 		card = $bindable(),
 		nameLabel = m.players_name(),
-		namePlaceholder,
 		previewFallback = m.players_name(),
 		children
 	}: Props = $props();
 </script>
 
 <div class="flex flex-col gap-3">
-	<TextInput label={nameLabel} bind:value={name} placeholder={namePlaceholder} />
+	<TextInput label={nameLabel} bind:value={name} />
 	<PlayerIconSelector bind:selectedCard={card} />
 	{@render children?.()}
 	<div>

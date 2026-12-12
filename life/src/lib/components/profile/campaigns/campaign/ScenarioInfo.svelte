@@ -185,7 +185,7 @@ corner shows plays in place of Succeed and Failed.
 			{@const label = `${rewardHighscoreLabel(vd)} ${rewardUnit(vd, vpBest)}`}
 			<div
 				role="img"
-				aria-label="{label}{vpBreakdown ? ` — ${vpBreakdown}` : ''}"
+				aria-label="{label}{vpBreakdown ? `: ${vpBreakdown}` : ''}"
 				class="cursor-default"
 				onmouseenter={(e) => tip.show(label, vpBreakdown, e)}
 				onmouseleave={tip.hide}

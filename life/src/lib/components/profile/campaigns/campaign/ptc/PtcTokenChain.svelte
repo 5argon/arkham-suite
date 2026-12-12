@@ -27,7 +27,7 @@
 	const items = $derived<(IconTrackItem & { step: TokenStep })[]>(
 		route.map((step) => ({
 			step,
-			tooltip: `${ptcScenarioName(step.scenario)} — ${mixSummary(step.mix)}`,
+			tooltip: `${ptcScenarioName(step.scenario)}: ${mixSummary(step.mix)}`,
 			tint: 'text-primary-700 dark:text-primary-200'
 		}))
 	);

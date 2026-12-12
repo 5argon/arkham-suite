@@ -51,7 +51,7 @@
 		{@const tally = tallies?.[id] ?? null}
 		<span
 			role="img"
-			aria-label="{labelWithVerdict(id)}{tally ? ` — ${tallyText(tally)}` : ''}"
+			aria-label="{labelWithVerdict(id)}{tally ? `: ${tallyText(tally)}` : ''}"
 			onmouseenter={(e) => tip.show(labelWithVerdict(id), tally ? tallyText(tally) : '', e)}
 			onmouseleave={tip.hide}
 			class={[

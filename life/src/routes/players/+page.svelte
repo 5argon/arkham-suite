@@ -308,11 +308,7 @@
 >
 	{#if identity}
 		<div class="py-2">
-			<PlayerIdentityForm
-				bind:name={identity.name}
-				bind:card={identity.card}
-				namePlaceholder={identity.playerCode ? undefined : m.players_name_placeholder()}
-			>
+			<PlayerIdentityForm bind:name={identity.name} bind:card={identity.card}>
 				<PlayerCodeField
 					label={identity.playerCode ? m.players_code() : m.players_code_optional()}
 					bind:value={identity.code}

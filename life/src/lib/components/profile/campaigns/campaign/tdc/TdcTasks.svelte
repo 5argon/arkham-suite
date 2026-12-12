@@ -53,10 +53,10 @@
 					{#if r.card}<CardLine card={r.card} hideQuantity />{:else}{name}{/if}
 				</td>
 				<td class="{widgetTableCell} text-right align-middle tabular-nums">
-					<TimesCount tally={r.taken} label="{name} — {m.campaign_tdc_tasks_col_taken()}" />
+					<TimesCount tally={r.taken} label="{name}: {m.campaign_tdc_tasks_col_taken()}" />
 				</td>
 				<td class="{widgetTableCell} text-right align-middle tabular-nums">
-					<TimesCount tally={r.completed} label="{name} — {m.campaign_tdc_tasks_col_completed()}" />
+					<TimesCount tally={r.completed} label="{name}: {m.campaign_tdc_tasks_col_completed()}" />
 				</td>
 				<td class="{widgetTableCell} align-middle">
 					<span class="flex justify-end gap-1">

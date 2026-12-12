@@ -116,7 +116,7 @@
 							</span>
 							<span
 								role="note"
-								aria-label="{o.title}{o.description ? ` — ${o.description}` : ''}"
+								aria-label="{o.title}{o.description ? `: ${o.description}` : ''}"
 								class="min-w-0 flex-1 cursor-default truncate {o.count > 0
 									? 'font-semibold text-black dark:text-white'
 									: 'text-primary-400'}"
@@ -149,7 +149,7 @@
 						</span>
 						{#each Array.from({ length: r.maxLevel + 1 }, (_, l) => l) as lvl (lvl)}
 							{@const decks = r.levels[lvl] ?? 0}
-							{@const label = `${m.cards_keywords_level({ level: lvl })} — ${levelDetail(decks)}`}
+							{@const label = `${m.cards_keywords_level({ level: lvl })}: ${levelDetail(decks)}`}
 							{#if decks > 0 && modal.available}
 								<button
 									type="button"

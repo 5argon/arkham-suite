@@ -129,8 +129,12 @@ describe('free decks in the document', () => {
 		const [mine] = addFreeDecks(doc, aCode, [
 			{ investigator: '01002', versions: chain('01002', 2, 3) }
 		]);
-		const [theirs] = addFreeDecks(doc, bCode, [{ investigator: '01003', versions: [] }]);
-		const [nobody] = addFreeDecks(doc, null, [{ investigator: '01004', versions: [] }]);
+		const [theirs] = addFreeDecks(doc, bCode, [
+			{ investigator: '01003', versions: chain('01003', 4) }
+		]);
+		const [nobody] = addFreeDecks(doc, null, [
+			{ investigator: '01004', versions: chain('01004', 5) }
+		]);
 		expect(attachFreeDecks(doc, c.id, [mine.id, theirs.id, nobody.id], false)).toEqual({
 			attached: 3,
 			trimmed: 0
@@ -207,7 +211,6 @@ describe('deck identity', () => {
 		// The campaign's chain is the same deck, upgraded further.
 		const [m] = freeDeckMatches(doc, [asChain('01001', chain('01001', 1, 2, 3))]);
 		expect(m.same.map((d) => d.id)).toEqual([early.id]);
-		expect(m.sameInvestigator).toEqual([]);
 	});
 
 	it('the same id under another investigator is another deck', () => {
@@ -217,47 +220,39 @@ describe('deck identity', () => {
 		expect(hasFreeDeckMatch(matches)).toBe(false);
 	});
 
-	it('offers deck-less entries of the same investigator, never decklists', () => {
-		const { doc, aCode, bCode } = seed();
-		const [placeholder] = addFreeDecks(doc, aCode, [{ investigator: '01001', versions: [] }]);
-		const [other] = addFreeDecks(doc, bCode, [{ investigator: '01001', versions: [] }]);
-		addFreeDecks(doc, aCode, [{ investigator: '01002', versions: [] }]);
-		addFreeDecks(doc, aCode, [{ investigator: '01001', versions: chain('01001', 9) }]);
-		// An investigator added to a campaign without a deck has no versions.
-		const [m] = freeDeckMatches(doc, [asChain('01001', [])]);
-		expect(m.same).toEqual([]);
-		expect(m.sameInvestigator.map((d) => d.id)).toEqual([placeholder.id, other.id]);
-		// A deck whose player is known offers only that player's entries.
-		const [owned] = freeDeckMatches(doc, [{ ...asChain('01001', []), ownerCode: bCode }]);
-		expect(owned.sameInvestigator.map((d) => d.id)).toEqual([other.id]);
-		// A deck of no player yet offers only its campaign's players' entries and no player's.
-		const [none] = addFreeDecks(doc, null, [{ investigator: '01001', versions: [] }]);
-		const [inCampaign] = freeDeckMatches(doc, [
-			{ ...asChain('01001', []), players: new Set([aCode]) }
+	it('investigator-only detached decks are never matched', () => {
+		const { doc, aCode } = seed();
+		addFreeDecks(doc, aCode, [{ investigator: '01001', versions: [] }]);
+		expect(hasFreeDeckMatch(freeDeckMatches(doc, [asChain('01001', [])]))).toBe(false);
+		expect(hasFreeDeckMatch(freeDeckMatches(doc, [asChain('01001', chain('01001', 1))]))).toBe(
+			false
+		);
+	});
+
+	it('attaching leaves investigator-only detached decks detached', () => {
+		const { doc, aCode } = seed();
+		const c = createCampaign(doc, { campaignCode: 'notz', title: 'C' });
+		const [only] = addFreeDecks(doc, aCode, [{ investigator: '01001', versions: [] }]);
+		const [deck] = addFreeDecks(doc, aCode, [
+			{ investigator: '01002', versions: chain('01002', 1) }
 		]);
-		expect(inCampaign.sameInvestigator.map((d) => d.id)).toEqual([placeholder.id, none.id]);
+		expect(attachFreeDecks(doc, c.id, [only.id, deck.id], false).attached).toBe(1);
+		expect(doc.freeDecks.map((d) => d.id)).toEqual([only.id]);
 	});
 
 	it('each replaced free deck lends its owner to one campaign deck', () => {
-		const { doc, aCode, bCode } = seed();
+		const { doc, bCode } = seed();
 		const [same] = addFreeDecks(doc, bCode, [
 			{ investigator: '01001', versions: chain('01001', 1) }
 		]);
-		const [maybe] = addFreeDecks(doc, aCode, [{ investigator: '01002', versions: [] }]);
 		const matches = freeDeckMatches(doc, [
 			asChain('01001', chain('01001', 1, 2)),
-			asChain('01002', []),
-			asChain('01002', []), // a second Daisy: the one replaced entry is taken
+			asChain('01001', chain('01001', 1)), // the same deck again: the one free deck is taken
 			asChain('01003', [])
 		]);
-		expect(inheritedOwners(matches, new Set([same.id, maybe.id]))).toEqual([
-			bCode,
-			aCode,
-			null,
-			null
-		]);
-		// An entry left in place lends nothing.
-		expect(inheritedOwners(matches, new Set([same.id]))).toEqual([bCode, null, null, null]);
+		expect(inheritedOwners(matches, new Set([same.id]))).toEqual([bCode, null, null]);
+		// A deck left in place lends nothing.
+		expect(inheritedOwners(matches, new Set())).toEqual([null, null, null]);
 	});
 
 	it('a free import leaves out recorded decks and repeats', () => {

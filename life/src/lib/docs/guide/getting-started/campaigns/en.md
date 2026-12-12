@@ -19,12 +19,12 @@ to a campaign, arkham.life looks through the detached decks for the same deck, i
 upgrade chain. If it finds one, it asks to attach it. The detached copy leaves the detached decks and
 the campaign's deck takes its place, so the deck counts once.
 
-A detached deck that records only an investigator, without its cards, can't be matched that way. When
-a campaign gets a deck of the same investigator, it is listed unticked. Tick it if it was this
-campaign's.
+A detached deck that records only an investigator, without its cards, is a play of its own. It is
+never matched or attached.
 
 You can also start from the detached decks: **Use Detached Decks** in the campaign's Players &
-Decks tab lists them to search and tick, and moves the ticked ones into the campaign.
+Decks tab asks for a player, lists their detached decks to search and tick, and moves the ticked
+ones into the campaign.
 
 ## What the profile counts
 

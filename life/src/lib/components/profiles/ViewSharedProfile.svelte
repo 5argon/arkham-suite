@@ -95,7 +95,7 @@
 	<TextInput
 		bind:value={link}
 		label={m.viewer_link_label()}
-		placeholder="https://drive.google.com/file/d/…"
+		placeholder="https://drive.google.com/file/d/..."
 		submittable={{ submitText: m.viewer_link_create(), onSubmit: createLink }}
 		loading={creating}
 		feedback={{ type: 'error', message: linkError }}

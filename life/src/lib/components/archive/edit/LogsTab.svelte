@@ -24,7 +24,7 @@ bag is in the General tab.
 	import { baseFamilyOf } from '$lib/campaign/records/campaign-family';
 	import type { DeckRecord } from '$lib/database/document';
 	import SectionDispatch from './sections/SectionDispatch.svelte';
-	import CampaignEditNote from './CampaignEditNote.svelte';
+	import CampaignQuirksLink, { quirksSection } from './CampaignQuirksLink.svelte';
 
 	interface Props {
 		log: CampaignLog;
@@ -115,7 +115,11 @@ bag is in the General tab.
 </script>
 
 <div class="mt-2 max-w-xl space-y-4">
-	<CampaignEditNote {log} />
+	{#if quirksSection(log)}
+		<div class="flex justify-end">
+			<CampaignQuirksLink {log} />
+		</div>
+	{/if}
 	{#if sections.length === 0}
 		<p class="text-primary-400 dark:text-primary-500 text-sm">{m.archive_logs_no_data()}</p>
 	{:else}

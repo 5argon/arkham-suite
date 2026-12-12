@@ -17,7 +17,7 @@ No Player's page works like a player's. Its imports and **Create Investigator-on
 
 ## Guests
 
-**Guests** has the campaign and standalone decks of guests. A guest is someone in your campaigns who is not on your player list. A player you remove becomes a guest. It shows only when a guest has a deck.
+**Guests** has the campaign and standalone decks of guests. A guest is someone in your campaigns who has no profile. A player you remove becomes a guest. It shows only when a guest has a deck.
 
 The table has a **Player** column with each deck's guest. Nothing can be added here, and the decks can't be moved or removed, since each belongs to its campaign. To count a guest's decks again, make the guest a player on the Players page.
 

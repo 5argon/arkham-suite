@@ -122,12 +122,10 @@ which. From Campaign: the campaign grid, then which of its scenarios was played 
 		</div>
 	{/each}
 {:else}
-	<p class="text-primary-500 mt-2 mb-2 text-sm">{m.archive_standalone_pick_campaign_help()}</p>
 	<CampaignSelector showUnspecified={false} onSelect={(c) => c && clickCampaign(c)} />
 {/if}
 
 <Modal isOpen={modalOpen} onClose={() => (modalOpen = false)} title={modalTitle} maxWidth="sm">
-	<p class="text-primary-500 mb-3 text-sm">{m.archive_standalone_pick_scenario()}</p>
 	<div class="flex flex-col gap-2">
 		{#each modalChoices as choice (choice.scenario)}
 			<Button label={choice.name} fullWidth onClick={() => pick(choice.scenario, choice.name)}>

@@ -1,8 +1,10 @@
 <!--
 @component
-One filter facet: a titled row of checkboxes.
+One filter facet: a titled row of checkboxes. With `optionMark`, each option shows that instead of
+its label, which screen readers still read.
 -->
 <script lang="ts">
+	import type { Snippet } from 'svelte';
 	import { Checkbox } from '@5argon/arkham-life-ui';
 
 	interface Props {
@@ -10,8 +12,10 @@ One filter facet: a titled row of checkboxes.
 		options: { value: string; label: string }[];
 		selected: Set<string>;
 		onToggle: (value: string) => void;
+		/** Drawn for each option (by its value) in place of its label. */
+		optionMark?: Snippet<[string]>;
 	}
-	let { title, options, selected, onToggle }: Props = $props();
+	let { title, options, selected, onToggle, optionMark }: Props = $props();
 </script>
 
 <section>
@@ -22,7 +26,10 @@ One filter facet: a titled row of checkboxes.
 				label={o.label}
 				checked={selected.has(o.value)}
 				onChange={() => onToggle(o.value)}
-			/>
+				hideLabel={!!optionMark}
+			>
+				{#snippet mark()}{@render optionMark?.(o.value)}{/snippet}
+			</Checkbox>
 		{/each}
 	</div>
 </section>

@@ -5,7 +5,8 @@ page scrolls past it. The table scrolls sideways in its box, its first column st
 A box that scrolls sideways would hold a sticky heading inside itself, so the heading that stays is a
 copy above the box, given the columns' widths and following the box's sideways scroll. The table
 keeps its own heading row, flattened to nothing, to size the columns and name them to screen readers.
-Without `head` it is the box and its lines alone.
+Without `head` it is the box and its lines alone. Inside a box that scrolls on its own (a window's
+list), `inBox` makes the heading stay at that box's top instead of under the site's bar.
 -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
@@ -15,8 +16,10 @@ Without `head` it is the box and its lines alone.
 		head?: Snippet;
 		/** The rows (`<tr>`). */
 		children: Snippet;
+		/** The table sits in a box that scrolls on its own, so the heading stays at its top. */
+		inBox?: boolean;
 	}
-	let { head, children }: Props = $props();
+	let { head, children, inBox = false }: Props = $props();
 
 	let widths = $state<number[]>([]);
 	let tableWidth = $state(0);
@@ -26,8 +29,12 @@ Without `head` it is the box and its lines alone.
 	function measureColumns(table: HTMLTableElement) {
 		const cells = [...(table.tHead?.rows[0]?.cells ?? [])];
 		const observer = new ResizeObserver(() => {
-			tableWidth = table.getBoundingClientRect().width;
-			widths = cells.map((c) => c.getBoundingClientRect().width);
+			// Measured without any scale the page lays over it (a window growing in as it opens), which
+			// would otherwise size the copy smaller than the table.
+			const rect = table.getBoundingClientRect();
+			const scale = table.offsetWidth ? rect.width / table.offsetWidth : 1;
+			tableWidth = rect.width / scale;
+			widths = cells.map((c) => c.getBoundingClientRect().width / scale);
 		});
 		observer.observe(table);
 		for (const c of cells) observer.observe(c);
@@ -46,7 +53,10 @@ Without `head` it is the box and its lines alone.
 		<div
 			bind:this={headBox}
 			aria-hidden="true"
-			class="bg-primary-50 dark:bg-primary-900 sticky top-(--header-height) z-30 overflow-hidden rounded-t"
+			class={[
+				'bg-primary-50 dark:bg-primary-900 sticky z-30 overflow-hidden rounded-t',
+				inBox ? 'top-0' : 'top-(--header-height)'
+			]}
 		>
 			<table class="border-collapse" style="table-layout: fixed; width: {tableWidth}px">
 				<colgroup>
@@ -60,7 +70,10 @@ Without `head` it is the box and its lines alone.
 			</table>
 		</div>
 	{/if}
-	<div class={head ? 'overflow-x-auto rounded-b' : 'overflow-x-auto rounded'} onscroll={followScroll}>
+	<div
+		class={head ? 'overflow-x-auto rounded-b' : 'overflow-x-auto rounded'}
+		onscroll={followScroll}
+	>
 		<table class="w-full border-collapse" use:measureColumns>
 			{#if head}
 				<thead class="flat">

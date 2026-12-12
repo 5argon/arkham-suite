@@ -79,7 +79,7 @@
 	"shared_usage_multiclass": "Multi-Class",
 	"shared_resolution_n": "Resolution {n}",
 	"shared_resolution_none": "No resolution was reached",
-	"shared_resolution_none_tail": "No resolution — {tail}",
+	"shared_resolution_none_tail": "No resolution ({tail})",
 	"shared_resolution_short_none": "No",
 	"shared_deck_no_campaign": "Detached deck",
 	"shared_rewards_tier": "{difficulty} ×{plays}",

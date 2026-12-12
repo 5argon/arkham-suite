@@ -72,9 +72,6 @@ bag. Every field saves as it changes.
 		label={isStandalone ? m.archive_standalone_title() : m.archive_campaign_name()}
 		value={record.title}
 		oninput={(title) => update({ title })}
-		placeholder={isStandalone
-			? m.archive_standalone_title_placeholder()
-			: m.archive_campaign_name_placeholder()}
 	/>
 
 	{#if difficultyChoices.length <= 1}

@@ -68,7 +68,7 @@
 							<td class="{widgetTableCell} text-right tabular-nums">
 								<TimesCount
 									tally={d.stages[stage]}
-									label="{deckLabel(d.deck)} — {STAGE[stage]()}"
+									label="{deckLabel(d.deck)}: {STAGE[stage]()}"
 								/>
 							</td>
 						{/each}

@@ -92,7 +92,8 @@ scenario in play order, campaign-wide last. Inferred ones check themselves from 
 		// Any scenario not in the ordered list (e.g. ArkhamCards numeric-prefixed ids).
 		for (const [code, items] of byScenario)
 			out.push({ key: code, title: scenarioTitle(log, code), items });
-		if (wide.length) out.push({ key: '__wide', title: m.archive_ach_campaign_wide(), items: wide });
+		if (wide.length)
+			out.push({ key: '__wide', title: m.archive_ach_not_scenario_specific(), items: wide });
 		return out;
 	});
 </script>

@@ -134,7 +134,7 @@ left.
 							{#if breakdown}
 								<div
 									role="group"
-									aria-label="{s.label}: {value} — {breakdown}"
+									aria-label="{s.label}: {value}, {breakdown}"
 									class="{number} cursor-default"
 									onmouseenter={(e) => tip.show(s.label, breakdown, e)}
 									onmouseleave={tip.hide}

@@ -5,12 +5,12 @@ campaign-data's curated choices), and the side stories played inside the campaig
 -->
 <script lang="ts">
 	import type { CampaignLog } from '@5argon/arkham-campaign-data';
-	import { HelpButton } from '@5argon/arkham-life-ui';
+	import { GuideLink } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { campaignScenarios } from '$lib/campaign/records/campaign-log-source';
 	import type { LocalLog } from '$lib/campaign/records/recorded-state';
 	import type { InvestigatorRef } from '$lib/campaign/utils/investigators';
-	import CampaignEditNote from './CampaignEditNote.svelte';
+	import CampaignQuirksLink from './CampaignQuirksLink.svelte';
 	import ScenarioExtraCard from './ScenarioExtraCard.svelte';
 	import SideStoryList from './SideStoryList.svelte';
 
@@ -32,11 +32,10 @@ campaign-data's curated choices), and the side stories played inside the campaig
 
 <div class="mt-4 space-y-2">
 	<div class="max-w-xl space-y-2">
-		<div class="text-primary-500 flex items-center justify-end gap-1 text-sm">
-			{m.archive_extra_help()}
-			<HelpButton label={m.archive_extra_help_title()} helpHref="/guides/archive/extra" />
+		<div class="flex flex-wrap justify-end gap-2">
+			<CampaignQuirksLink {log} />
+			<GuideLink href="/guides/archive/extra" label={m.common_read_guide()} />
 		</div>
-		<CampaignEditNote {log} />
 		<p class="text-primary-500 mb-2 text-sm">{m.archive_extra_intro()}</p>
 	</div>
 	<!-- A campaign's scenarios side by side on a wide screen; a standalone's one card alone. -->

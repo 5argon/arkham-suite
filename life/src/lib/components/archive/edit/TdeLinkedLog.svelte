@@ -55,7 +55,6 @@ It is log data, so it counts in Log-only mode.
 		checked={interconnected}
 		onChange={() => onInterconnectedChange(!interconnected)}
 	/>
-	<p class="text-primary-500 mt-1 text-xs">{m.archive_tde_link_interconnected_help()}</p>
 
 	{#if interconnected}
 		<div class="mt-4 space-y-4">

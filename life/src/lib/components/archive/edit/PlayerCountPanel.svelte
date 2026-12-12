@@ -48,11 +48,9 @@ Solo vs Multi-Handed, which the decks alone cannot tell apart.
 		onChange={(v) => databaseStore.updateRecordGeneral(record.id, { playerCount: v })}
 		{choices}
 	/>
-	{#if setting === 'auto'}
+	{#if setting === 'auto' && playerCount !== null}
 		<p class="text-primary-500 dark:text-primary-400 mt-1 text-xs">
-			{playerCount === null
-				? m.archive_player_count_auto_none()
-				: m.archive_player_count_auto_note({ count: playerCount })}
+			{m.archive_player_count_auto_note({ count: playerCount })}
 		</p>
 	{/if}
 </div>
@@ -76,7 +74,4 @@ Solo vs Multi-Handed, which the decks alone cannot tell apart.
 			</span>
 		{/if}
 	</div>
-	{#if multiHanded}
-		<p class="text-primary-500 dark:text-primary-400 mt-1 text-xs">{m.archive_solo_hands_help()}</p>
-	{/if}
 {/if}

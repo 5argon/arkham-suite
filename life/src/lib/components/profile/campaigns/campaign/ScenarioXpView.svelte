@@ -67,12 +67,12 @@
 							{:else}
 								<Highscore
 									campaignId={s.bestCampaignId}
-									label="{s.name} — {rewardUnit(vd, s.best)}"
+									label="{s.name}: {rewardUnit(vd, s.best)}"
 									class="{COUNT_ACCENT} font-semibold"
 								>
 									<span
 										role="img"
-										aria-label="{s.name} — {tierBreakdown(vd, s.bestByDifficulty) ||
+										aria-label="{s.name}: {tierBreakdown(vd, s.bestByDifficulty) ||
 											rewardUnit(vd, s.best)}"
 										onmouseenter={(e) => tip.show(s.name, tierBreakdown(vd, s.bestByDifficulty), e)}
 										onmouseleave={tip.hide}>{rewardUnit(vd, s.best)}</span

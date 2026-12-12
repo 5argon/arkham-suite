@@ -7,7 +7,7 @@ describe('errorMessage', () => {
 	it('words a coded error, with its values', () => {
 		expect(errorMessage(new DatabaseError('database-unrecognized'))).toMatch(/not a recognizable/);
 		expect(errorMessage(new DatabaseError('database-version', { found: 2, expected: 3 }))).toBe(
-			'This database uses an unsupported format (2; this app expects 3).'
+			'This database uses an unsupported format (2). This app expects 3.'
 		);
 		expect(errorMessage(new DatabaseError('share-newer', { found: 9 }))).toMatch(/format 9/);
 	});

@@ -79,13 +79,13 @@
 							{#if card}<CardLine {card} hideQuantity />{:else}{name}{/if}
 						</td>
 						<td class="{widgetTableCell} text-right align-middle tabular-nums">
-							<TimesCount tally={p.union.alive} label="{name} — {m.campaign_tcu_union_alive()}" />
+							<TimesCount tally={p.union.alive} label="{name}: {m.campaign_tcu_union_alive()}" />
 						</td>
 						<td class="{widgetTableCell} text-right align-middle tabular-nums">
 							<TimesCount
 								tally={p.union.dead}
 								class={COUNT_MUTED}
-								label="{name} — {m.campaign_tcu_union_dead()}"
+								label="{name}: {m.campaign_tcu_union_dead()}"
 							/>
 						</td>
 					{/snippet}

@@ -82,7 +82,7 @@
 		}
 		return { total: plays, byDifficulty, plays: refs.sort((a, b) => a - b) };
 	});
-	const atTier = (label: string, t: string) => `${difficultyLabel(t)} — ${label}`;
+	const atTier = (label: string, t: string) => `${difficultyLabel(t)}: ${label}`;
 
 	const outcomes = profileOutcomes();
 	const numberOf = (key: string) =>
@@ -206,7 +206,7 @@
 											kind={e.kind}
 											reached
 											size="text-xl"
-											label="{capitalizeFirst(e.text)} — {reachDetail(n)}"
+											label="{capitalizeFirst(e.text)}: {reachDetail(n)}"
 											ending={endings ? { campaignCode: endings.family, key: e.key } : null}
 										/>
 									</button>
@@ -215,7 +215,7 @@
 										kind={e.kind}
 										reached={n > 0}
 										size="text-xl"
-										label="{capitalizeFirst(e.text)} — {reachDetail(n)}"
+										label="{capitalizeFirst(e.text)}: {reachDetail(n)}"
 										ending={endings ? { campaignCode: endings.family, key: e.key } : null}
 									/>
 								{/if}

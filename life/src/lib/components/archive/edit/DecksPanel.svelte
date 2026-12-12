@@ -83,13 +83,11 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 	function addToRecord(decks: Incoming[], confirmLabel: string) {
 		const doc = databaseStore.doc;
 		if (!doc || decks.length === 0) return;
-		const campaignPlayers = new Set(players.map((p) => p.playerCode));
 		const matches = freeDeckMatches(
 			doc,
 			decks.map((d) => ({
 				investigator: d.investigator,
-				versions: d.chain,
-				players: campaignPlayers
+				versions: d.chain
 			}))
 		);
 		if (hasFreeDeckMatch(matches)) pending = { decks, matches, confirmLabel };
@@ -119,7 +117,7 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 		closeImportModal();
 		const decks = imported.map((deck) => {
 			const { investigator, versions, chain, trimmed } = importedVersions(deck, singleDeck);
-			if (trimmed) toast.error(m.archive_deck_standalone_trimmed());
+			if (trimmed) toast.info(m.archive_deck_standalone_trimmed());
 			return { investigator, versions, chain };
 		});
 		addToRecord(decks, m.archive_import_decks());
@@ -349,7 +347,7 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 			isOpen={attachOpen}
 			doc={databaseStore.doc}
 			{recordId}
-			playing={players.map((p) => p.playerCode)}
+			{players}
 			{singleDeck}
 			onClose={closeAttach}
 		/>
@@ -363,8 +361,8 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 	maxWidth="sm"
 >
 	<p class="py-2 text-sm text-black dark:text-white">
-		{removing?.owner
-			? m.archive_remove_deck_body_owner({ player: removing.owner.name })
+		{removing && !removing.versions.length
+			? m.archive_remove_deck_body_investigator_only()
 			: m.archive_remove_deck_body()}
 	</p>
 	{#snippet footer()}
@@ -376,11 +374,14 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 				danger
 				onClick={() => removeChosen(false)}
 			/>
-			<Button
-				label={m.archive_remove_deck_to_no_player()}
-				highlighted
-				onClick={() => removeChosen(true)}
-			/>
+			<!-- An investigator-only deck has no decklist to keep on No Player. -->
+			{#if removing?.versions.length}
+				<Button
+					label={m.archive_remove_deck_to_no_player()}
+					highlighted
+					onClick={() => removeChosen(true)}
+				/>
+			{/if}
 		</div>
 	{/snippet}
 </Modal>
@@ -405,6 +406,11 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 	maxWidth="sm"
 >
 	<div class="flex flex-col gap-2 py-2">
+		{#if players.length === 0}
+			<p class="text-primary-500 dark:text-primary-400 text-sm">
+				{singleDeck ? m.archive_assign_no_players_standalone() : m.archive_assign_no_players()}
+			</p>
+		{/if}
 		<PickButton class="text-sm text-black dark:text-white" onclick={() => assignOwner(null)}>
 			{m.archive_deck_no_owner()}
 		</PickButton>
@@ -442,6 +448,7 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 		matches={pending.matches}
 		confirmLabel={pending.confirmLabel}
 		onConfirm={confirmPending}
+		into={singleDeck ? 'standalone' : 'campaign'}
 		onCancel={() => (pending = null)}
 	/>
 {/if}

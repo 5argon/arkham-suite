@@ -107,7 +107,7 @@
 								<OutcomeFace
 									kind={e.kind}
 									reached={n > 0}
-									label="{capitalizeFirst(e.text)} — {reachDetail(n)}"
+									label="{capitalizeFirst(e.text)}: {reachDetail(n)}"
 								/>
 							{/each}
 						{:else if stateFace[state]}

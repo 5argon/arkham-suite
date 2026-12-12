@@ -69,7 +69,9 @@ listed.
 		{/each}
 	</div>
 {:else}
-	<p class="text-primary-500 text-sm italic">{m.archive_extra_picker_no_decks()}</p>
+	<p class="text-primary-500 text-sm italic">
+		{m.archive_counter_no_investigators({ tab: m.archive_tab_players_and_decks() })}
+	</p>
 {/if}
 
 {#if orphans.length}
@@ -77,7 +79,7 @@ listed.
 		{#each orphans as [inv, code] (inv)}
 			<p>
 				{byCode.get(code)?.name ?? code}
-				<span class="text-primary-400">{m.archive_extra_picker_not_in_roster()}</span>
+				<span class="text-primary-400">{m.archive_extra_picker_not_in_campaign()}</span>
 			</p>
 		{/each}
 	</div>

@@ -42,7 +42,7 @@
 				<li class="flex items-center gap-1.5 text-xs">
 					<span
 						role="note"
-						aria-label="{a.title} — {a.summary ?? a.text}"
+						aria-label="{a.title}: {a.summary ?? a.text}"
 						class="flex cursor-default items-center gap-1.5 {a.earned ? '' : UNREACHED}"
 						onmouseenter={(e) =>
 							tip.show(

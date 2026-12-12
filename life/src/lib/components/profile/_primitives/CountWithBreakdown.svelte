@@ -34,7 +34,7 @@
 {#if breakdown}
 	<span
 		role="group"
-		aria-label="{shown} — {breakdown}"
+		aria-label="{shown}: {breakdown}"
 		class="cursor-default {klass}"
 		onmouseenter={(e) => tip.show('', breakdown, e)}
 		onmouseleave={tip.hide}

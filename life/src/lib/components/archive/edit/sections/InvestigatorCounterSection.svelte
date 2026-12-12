@@ -40,7 +40,7 @@ log's TASK/TASK PROGRESS does, and shows the log's row of progress boxes.
 	const max = $derived(section.max);
 	const asksTask = $derived(baseFamilyOf(log) === 'tdc' && section.id === 'task_progress');
 	const taskOptions = $derived([
-		{ value: '', label: `— ${m.archive_task_label()} —` },
+		{ value: '', label: m.archive_task_label() },
 		...taskCards(log).map((code) => ({ value: code, label: cardByCode(code)?.name ?? code }))
 	]);
 

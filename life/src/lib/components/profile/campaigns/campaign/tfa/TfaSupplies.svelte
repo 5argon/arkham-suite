@@ -97,7 +97,7 @@
 									content={buyersOf(
 										it.id,
 										when,
-										`${name} — ${when === 'start' ? m.campaign_tfa_supplies_col_start() : m.campaign_tfa_supplies_col_threads()}`
+										`${name}: ${when === 'start' ? m.campaign_tfa_supplies_col_start() : m.campaign_tfa_supplies_col_threads()}`
 									)}
 									class="{COUNT_ACCENT} font-semibold">×{n}</DecksButton
 								>

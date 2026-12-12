@@ -53,16 +53,16 @@
 				<td class="{widgetTableCell} text-right align-middle tabular-nums">
 					<TimesCount
 						tally={t?.interrogated}
-						label="{name} — {m.campaign_boa_interrogated_heading()}"
+						label="{name}: {m.campaign_boa_interrogated_heading()}"
 					/>
 				</td>
 				<td class="{widgetTableCell} text-right align-middle tabular-nums">
-					<TimesCount tally={t?.harbinger} label="{name} — {m.campaign_boa_harbinger_heading()}" />
+					<TimesCount tally={t?.harbinger} label="{name}: {m.campaign_boa_harbinger_heading()}" />
 				</td>
 				<td class="{widgetTableCell} text-right align-middle tabular-nums">
 					<TimesCount
 						tally={t?.unmaskedInFinale}
-						label="{name} — {m.campaign_boa_servant_unmasked()}"
+						label="{name}: {m.campaign_boa_servant_unmasked()}"
 					/>
 				</td>
 			{/snippet}

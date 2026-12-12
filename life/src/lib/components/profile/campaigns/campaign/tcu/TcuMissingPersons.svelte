@@ -39,13 +39,13 @@
 					{#if card}<CardLine {card} hideQuantity />{:else}{name}{/if}
 				</td>
 				<td class="{widgetTableCell} text-right align-middle tabular-nums">
-					<TimesCount tally={p.trail} label="{name} — {m.campaign_tcu_persons_col_trail()}" />
+					<TimesCount tally={p.trail} label="{name}: {m.campaign_tcu_persons_col_trail()}" />
 				</td>
 				{#each FATES as [fate, label] (fate)}
 					<td class="{widgetTableCell} text-right align-middle tabular-nums">
 						<TimesCount
 							tally={p.fates.find((f) => f.fate === fate)?.plays}
-							label="{name} — {label()}"
+							label="{name}: {label()}"
 						/>
 					</td>
 				{/each}

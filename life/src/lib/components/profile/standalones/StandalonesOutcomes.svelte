@@ -71,7 +71,7 @@
 						{:else}
 							{#each resolutionFaces(tile.stat, true) as f (f.resolution)}
 								{@const n = f.tally.byDifficulty[t] ?? 0}
-								<OutcomeFace kind={f.kind} reached={n > 0} label="{f.label} — {reachDetail(n)}" />
+								<OutcomeFace kind={f.kind} reached={n > 0} label="{f.label}: {reachDetail(n)}" />
 							{/each}
 						{/if}
 					</div>

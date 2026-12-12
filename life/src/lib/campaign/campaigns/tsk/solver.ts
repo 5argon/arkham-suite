@@ -328,7 +328,7 @@ export function routeStepInfo(step: {
 		name,
 		iconSet,
 		badge,
-		tooltip: tierLabel ? `${name} — ${tierLabel}` : name
+		tooltip: tierLabel ? `${name}: ${tierLabel}` : name
 	};
 }
 

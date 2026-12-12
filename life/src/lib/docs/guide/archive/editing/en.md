@@ -102,7 +102,7 @@ participants is reflected the next time it rebuilds.
 The **Players & Decks** tab adds decks three ways.
 
 - **Import Decks** takes deck links or IDs, and deck JSON files. Each link brings in the deck's whole upgrade chain.
-- **Use Detached Decks** moves decks from the Decks page into this campaign. Pick whose detached decks to look through, players and No Player alike, then search, sort and filter them. Tick the ones played here and press **Attach**. A deck keeps its player when they play in this campaign, and has no player otherwise.
+- **Use Detached Decks** moves decks from the Decks page into this campaign. Pick one of the campaign's players, then search, sort and filter their detached decks. Tick the ones played here and press **Attach**. They keep that player. Investigator-only decks are not listed.
 - **Create Investigator-only Deck** records an investigator without the cards.
 
 A standalone keeps only the latest version of each deck.

@@ -135,8 +135,7 @@
 			records.flatMap((r) =>
 				r.decks.map((d) => ({
 					investigator: d.investigator,
-					versions: d.versions,
-					ownerCode: d.ownerCode
+					versions: d.versions
 				}))
 			)
 		);
@@ -178,8 +177,7 @@
 		{#snippet children(doc)}
 			{#if !file}
 				<SectionCard title={m.archive_import_shared_title()}>
-					<HelpParagraph>{m.archive_import_shared_help()}</HelpParagraph>
-					<div class="mt-3">
+					<div>
 						<FilePickerButton
 							label={m.archive_import_choose_file()}
 							accept=".ahlifecam,application/gzip"
@@ -191,10 +189,6 @@
 						<ErrorNotice class="mt-3">{error}</ErrorNotice>
 					{/if}
 				</SectionCard>
-				<p class="text-primary-500 dark:text-primary-400 mt-4 text-sm">
-					{m.archive_import_whole_database()}
-					<a class="underline" href="/database">{m.database_title()}</a>
-				</p>
 			{:else}
 				{@const guests = pastGuests(doc)}
 				<div class="mb-4 flex flex-wrap items-center gap-3">
@@ -305,6 +299,7 @@
 		<AttachDetachedDecksModal
 			matches={pending.matches}
 			confirmLabel={m.archive_attach_import()}
+			into="file"
 			onConfirm={(replaced) => pending && finish(pending.records, replaced)}
 			onCancel={() => (pending = null)}
 		/>

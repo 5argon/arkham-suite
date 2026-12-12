@@ -22,7 +22,7 @@
 		onclick?: () => void;
 	} = $props();
 
-	const label = $derived(`${card.name}${detail ? ` — ${detail}` : ''}`);
+	const label = $derived(`${card.name}${detail ? `: ${detail}` : ''}`);
 </script>
 
 {#if onclick}

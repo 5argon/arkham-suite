@@ -79,7 +79,7 @@
 					{@const count = plays?.total ?? 0}
 					<div
 						role="img"
-						aria-label="{m.campaign_tde_matrix_cell({ n })} — {cellDetail(verdict, plays)}"
+						aria-label="{m.campaign_tde_matrix_cell({ n })}: {cellDetail(verdict, plays)}"
 						class="relative flex aspect-square cursor-default items-center justify-center rounded text-sm font-bold tabular-nums {VERDICT_CLS[
 							verdict
 						]} {count > 0 ? 'ring-2' : 'opacity-30'}"

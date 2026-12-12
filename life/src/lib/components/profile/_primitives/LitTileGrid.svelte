@@ -97,7 +97,7 @@ tiles differently in a wide box.
 	{@const image = t.image ?? (t.code ? getCardImagePath(t.code, 'square') : '')}
 	<div
 		role="img"
-		aria-label="{label} — {t.detail}"
+		aria-label="{label}: {t.detail}"
 		class="flex w-full cursor-default flex-col items-center gap-1"
 		onmouseenter={(e) => tip.show(label, t.detail, e)}
 		onmouseleave={tip.hide}

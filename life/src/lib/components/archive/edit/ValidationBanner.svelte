@@ -28,8 +28,8 @@ and Got Away), with the scenario the decision belongs to.
 		{#each conflicts as conflict, i (i)}
 			<div class="rounded border border-red-400 bg-red-50 p-3 dark:bg-red-950/40">
 				<p class="text-sm font-semibold text-red-700 dark:text-red-300">
-					{m.archive_conflict_title()}{#if conflict.scenario}
-						<span class="font-normal"> — {scenarioTitle(log, conflict.scenario)}</span>{/if}
+					{m.archive_conflict_title()}{#if conflict.scenario}:
+						<span class="font-normal">{scenarioTitle(log, conflict.scenario)}</span>{/if}
 				</p>
 				{#if conflict.type === 'disjointSections'}
 					<p class="mt-1 text-xs text-red-600 dark:text-red-400">

@@ -44,9 +44,7 @@ box in front, ticked when an investigator bears it; it follows the bearer and is
 	}
 
 	const bearerOptions = $derived.by((): OptionOrGroup<string>[] => {
-		const groups: OptionOrGroup<string>[] = [
-			{ value: '', label: `— ${m.archive_keys_bearer()} —` }
-		];
+		const groups: OptionOrGroup<string>[] = [{ value: '', label: m.archive_keys_bearer() }];
 		if (investigators.length > 0) {
 			groups.push({
 				groupLabel: m.archive_keys_investigators(),
@@ -91,8 +89,8 @@ box in front, ticked when an investigator bears it; it follows the bearer and is
 					<span
 						class="text-secondary-600 dark:text-secondary-400 flex"
 						role="img"
-						aria-label={m.archive_keys_borne_by_investigator()}
-						onmouseenter={(e) => tip.showText(m.archive_keys_borne_by_investigator(), e)}
+						aria-label={m.archive_keys_bound_to_investigator()}
+						onmouseenter={(e) => tip.showText(m.archive_keys_bound_to_investigator(), e)}
 						onmouseleave={tip.hide}
 					>
 						<FaIcon icon={FaIconType.CheckBoxChecked} />

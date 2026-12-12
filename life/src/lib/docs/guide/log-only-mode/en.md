@@ -20,7 +20,7 @@ the Extra tab. This page lists what each campaign's log tells on its own.
 - **Outside Log-only mode** the Extra tab's resolution counts first. The log's fills in only where
   the Extra tab is blank. The Extra tab itself is never filled in for you.
 - **Never from the log:** the victory display, the Extra questions, scenarios marked as skipped and
-  side stories played inside a campaign.
+  side-stories played inside a campaign.
 - **Decks** always show.
 - **Return to** boxes read their resolutions like their original campaign.
 

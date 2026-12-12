@@ -73,12 +73,12 @@
 			{#snippet row(s)}
 				{@render nameCell(s.code, s.name)}
 				<td class="{widgetTableCell} text-right align-middle tabular-nums">
-					<TimesCount tally={s.accused} label="{s.name} — {m.campaign_tic_harper_col_accused()}" />
+					<TimesCount tally={s.accused} label="{s.name}: {m.campaign_tic_harper_col_accused()}" />
 				</td>
 				<td class="{widgetTableCell} text-right align-middle tabular-nums">
 					<TimesCount
 						tally={s.outForBlood}
-						label="{s.name} — {m.campaign_tic_harper_col_out_for_blood()}"
+						label="{s.name}: {m.campaign_tic_harper_col_out_for_blood()}"
 					/>
 				</td>
 			{/snippet}
@@ -87,7 +87,7 @@
 			{#snippet row(x)}
 				{@render nameCell(x.code, x.name)}
 				<td class="{widgetTableCell} text-right align-middle tabular-nums">
-					<TimesCount tally={x.accused} label="{x.name} — {m.campaign_tic_harper_col_accused()}" />
+					<TimesCount tally={x.accused} label="{x.name}: {m.campaign_tic_harper_col_accused()}" />
 				</td>
 			{/snippet}
 		</WidgetTable>
