@@ -523,7 +523,8 @@
       "id": "spiders",
       "type": "count",
       "max": 20,
-      "family": "tdeb"
+      "family": "tdeb",
+      "acrossScenarios": "tally"
     },
     {
       "id": "carter_method",
@@ -593,8 +594,16 @@
       "type": "binary",
       "family": "tdeb",
       "infer": {
-        "type": "ultimatums",
-        "min": 3
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "ultimatums",
+            "min": 3
+          }
+        ]
       },
       "lineInTheSand": true
     },
@@ -603,8 +612,16 @@
       "type": "binary",
       "family": "tdeb",
       "infer": {
-        "type": "difficulty",
-        "is": "expert"
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
       },
       "expertise": true
     }

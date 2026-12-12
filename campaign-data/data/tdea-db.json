@@ -675,11 +675,6 @@
       "id": "losing_my_religion",
       "type": "binary",
       "family": "tdea",
-      "infer": {
-        "type": "logCount",
-        "key": "evidence_of_kadath",
-        "min": 10
-      },
       "scenario": "the_search_for_kadath"
     },
     {
@@ -708,7 +703,13 @@
       "id": "barkham",
       "type": "binary",
       "family": "tdea",
-      "scenario": "dark_side_of_the_moon"
+      "scenario": "dark_side_of_the_moon",
+      "needsCards": [
+        "02014",
+        "08127",
+        "06032"
+      ],
+      "needsAnyCard": true
     },
     {
       "id": "high_priest",
@@ -739,8 +740,16 @@
       "type": "binary",
       "family": "tdea",
       "infer": {
-        "type": "ultimatums",
-        "min": 3
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "ultimatums",
+            "min": 3
+          }
+        ]
       },
       "lineInTheSand": true
     },
@@ -749,8 +758,16 @@
       "type": "binary",
       "family": "tdea",
       "infer": {
-        "type": "difficulty",
-        "is": "expert"
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
       },
       "expertise": true
     },

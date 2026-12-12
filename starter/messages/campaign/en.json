@@ -2,5 +2,10 @@
 	"$schema": "https://inlang.com/schema/inlang-message-format",
 	"campaign_title": "Campaign References",
 	"campaign_chapter_one": "Chapter One",
-	"campaign_chapter_two": "Chapter Two"
+	"campaign_chapter_two": "Chapter Two",
+	"campaign_achievement_across_campaigns": "Tracked across campaigns",
+	"campaign_achievement_tally": "Tallied across scenarios",
+	"campaign_achievement_rule": "Campaign-wide rule",
+	"campaign_achievement_return_to_only": "'Return To' only",
+	"campaign_achievement_needs_cards": "Requires a specific player card"
 }

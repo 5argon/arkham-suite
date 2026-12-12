@@ -405,7 +405,10 @@
       "id": "pinch_hitter",
       "type": "binary",
       "family": "notz",
-      "from": "rtnotz"
+      "from": "rtnotz",
+      "needsCards": [
+        "01074"
+      ]
     },
     {
       "id": "break_the_circle",
@@ -422,13 +425,15 @@
       "id": "theyre_just_misunderstood",
       "type": "binary",
       "family": "notz",
-      "from": "rtnotz"
+      "from": "rtnotz",
+      "acrossScenarios": "rule"
     },
     {
       "id": "umordhoths_favor",
       "type": "binary",
       "family": "notz",
-      "from": "rtnotz"
+      "from": "rtnotz",
+      "acrossScenarios": "rule"
     },
     {
       "id": "notz_line_in_the_sand",
@@ -436,8 +441,16 @@
       "family": "notz",
       "from": "rtnotz",
       "infer": {
-        "type": "ultimatums",
-        "min": 3
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "ultimatums",
+            "min": 3
+          }
+        ]
       },
       "lineInTheSand": true
     },
@@ -447,8 +460,16 @@
       "family": "notz",
       "from": "rtnotz",
       "infer": {
-        "type": "difficulty",
-        "is": "expert"
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
       },
       "expertise": true
     }

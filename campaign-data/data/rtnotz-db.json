@@ -384,19 +384,24 @@
       "id": "do_you_get_it_now",
       "type": "binary",
       "family": "notz",
-      "scenario": "return_to_the_midnight_masks"
+      "scenario": "return_to_the_midnight_masks",
+      "returnToOnly": true
     },
     {
       "id": "pinch_hitter",
       "type": "binary",
       "family": "notz",
-      "shared": true
+      "shared": true,
+      "needsCards": [
+        "01074"
+      ]
     },
     {
       "id": "even_death_may_die",
       "type": "binary",
       "family": "notz",
-      "scenario": "return_to_the_devourer_below"
+      "scenario": "return_to_the_devourer_below",
+      "returnToOnly": true
     },
     {
       "id": "break_the_circle",
@@ -413,13 +418,15 @@
       "id": "theyre_just_misunderstood",
       "type": "binary",
       "family": "notz",
-      "shared": true
+      "shared": true,
+      "acrossScenarios": "rule"
     },
     {
       "id": "umordhoths_favor",
       "type": "binary",
       "family": "notz",
-      "shared": true
+      "shared": true,
+      "acrossScenarios": "rule"
     },
     {
       "id": "notz_line_in_the_sand",
@@ -427,8 +434,16 @@
       "family": "notz",
       "shared": true,
       "infer": {
-        "type": "ultimatums",
-        "min": 3
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "ultimatums",
+            "min": 3
+          }
+        ]
       },
       "lineInTheSand": true
     },
@@ -438,8 +453,16 @@
       "family": "notz",
       "shared": true,
       "infer": {
-        "type": "difficulty",
-        "is": "expert"
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
       },
       "expertise": true
     }

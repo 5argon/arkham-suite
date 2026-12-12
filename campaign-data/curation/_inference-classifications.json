@@ -19,13 +19,8 @@
     },
     {
      "id": "losing_my_religion",
-     "status": "infer",
-     "reason": "Signs of the Gods are tallied in the evidence_of_kadath count section; all 10 = count >= 10.",
-     "infer": {
-      "type": "logCount",
-      "key": "evidence_of_kadath",
-      "min": 10
-     }
+     "status": "manual",
+     "reason": "Evidence of Kadath counts more than the Signs of the Gods (a play can record 11), and the log keeps no count of Signs."
     },
     {
      "id": "cat_killer",

@@ -1171,12 +1171,34 @@
     {
       "id": "season_two",
       "type": "binary",
-      "family": "tdc"
+      "family": "tdc",
+      "impliedBy": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "difficulty",
+            "is": [
+              "hard",
+              "expert"
+            ]
+          },
+          {
+            "type": "partySize",
+            "min": 4,
+            "max": 4
+          },
+          {
+            "type": "investigatorCampaigns",
+            "min": 4
+          }
+        ]
+      }
     },
     {
       "id": "cliff",
       "type": "binary",
-      "family": "tdc"
+      "family": "tdc",
+      "acrossScenarios": "rule"
     },
     {
       "id": "coup",
@@ -1261,15 +1283,23 @@
       "type": "binary",
       "family": "tdc",
       "infer": {
-        "type": "logCount",
-        "key": "artifacts_earned",
+        "type": "sectionCount",
+        "section": "artifacts_earned",
+        "items": [
+          "barrier_node",
+          "grisly_mask",
+          "tidal_tablet",
+          "shard",
+          "obsidian_claw"
+        ],
         "max": 0
       }
     },
     {
       "id": "stay_dead",
       "type": "binary",
-      "family": "tdc"
+      "family": "tdc",
+      "acrossScenarios": "tally"
     },
     {
       "id": "powers_combined",
@@ -1308,7 +1338,8 @@
           "type": "log",
           "key": "artifacts_earned.clah_horror"
         }
-      }
+      },
+      "acrossCampaigns": true
     },
     {
       "id": "obligations",
@@ -1324,7 +1355,7 @@
         "plumb_the_depths"
       ],
       "family": "tdc",
-      "acrossPlays": true,
+      "acrossCampaigns": true,
       "itemInfer": {
         "walk_in_faith": {
           "type": "allOf",
@@ -1573,8 +1604,16 @@
       "type": "binary",
       "family": "tdc",
       "infer": {
-        "type": "ultimatums",
-        "min": 3
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "ultimatums",
+            "min": 3
+          }
+        ]
       },
       "lineInTheSand": true
     },
@@ -1583,8 +1622,16 @@
       "type": "binary",
       "family": "tdc",
       "infer": {
-        "type": "difficulty",
-        "is": "expert"
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
       },
       "expertise": true
     }

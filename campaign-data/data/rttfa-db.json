@@ -1619,13 +1619,36 @@
       "type": "count",
       "max": 20,
       "family": "tfa",
-      "shared": true
+      "shared": true,
+      "acrossScenarios": "tally"
     },
     {
       "id": "watch_them_unravel",
       "type": "binary",
       "family": "tfa",
-      "scenario": "return_to_threads_of_fate"
+      "scenario": "return_to_threads_of_fate",
+      "returnToOnly": true,
+      "infer": {
+        "type": "allOf",
+        "of": [
+          {
+            "type": "log",
+            "key": "campaign_notes.rescued_alejandro"
+          },
+          {
+            "type": "log",
+            "key": "campaign_notes.found_missing_relic"
+          },
+          {
+            "type": "log",
+            "key": "campaign_notes.forged_bond_with_ichtaca"
+          },
+          {
+            "type": "log",
+            "key": "campaign_notes.recruited_help_of_another_expedition"
+          }
+        ]
+      }
     },
     {
       "id": "hope_for_humanity",
@@ -1658,7 +1681,8 @@
         "type": "log",
         "key": "campaign_notes.process_was_perfected"
       },
-      "scenario": "return_to_the_city_of_archives"
+      "scenario": "return_to_the_city_of_archives",
+      "returnToOnly": true
     },
     {
       "id": "i_remember_everything",
@@ -1683,27 +1707,37 @@
       "type": "binary",
       "family": "tfa",
       "shared": true,
-      "scenario": "return_to_shattered_aeons"
+      "scenario": "return_to_shattered_aeons",
+      "impliedBy": {
+        "type": "log",
+        "key": "campaign_notes.investigators_saved_yithians"
+      }
     },
     {
       "id": "valusia_sounds_great",
       "type": "binary",
       "family": "tfa",
       "shared": true,
-      "scenario": "return_to_shattered_aeons"
+      "scenario": "return_to_shattered_aeons",
+      "impliedBy": {
+        "type": "log",
+        "key": "campaign_notes.investigators_saved_serpents"
+      }
     },
     {
       "id": "built_up_an_immunity",
       "type": "binary",
       "family": "tfa",
-      "shared": true
+      "shared": true,
+      "acrossScenarios": "rule"
     },
     {
       "id": "we_have_an_understanding",
       "type": "binary",
       "family": "tfa",
       "shared": true,
-      "infer": {
+      "acrossScenarios": "rule",
+      "requires": {
         "type": "logCount",
         "key": "campaign_notes.harbinger_alive",
         "max": 0
@@ -1715,9 +1749,33 @@
       "family": "tfa",
       "shared": true,
       "infer": {
-        "type": "sectionCount",
-        "section": "supplies",
-        "max": 0
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "sectionCount",
+            "section": "supplies",
+            "items": [
+              "provisions",
+              "medicine",
+              "rope",
+              "blanket",
+              "canteen",
+              "torches",
+              "compass",
+              "map",
+              "binoculars",
+              "chalk",
+              "pendant",
+              "gasoline",
+              "pocketknife",
+              "pickaxe"
+            ],
+            "max": 0
+          }
+        ]
       }
     },
     {
@@ -1726,9 +1784,17 @@
       "family": "tfa",
       "shared": true,
       "infer": {
-        "type": "logCount",
-        "key": "yigs_fury",
-        "max": 0
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "logCount",
+            "key": "yigs_fury",
+            "max": 0
+          }
+        ]
       }
     },
     {
@@ -1737,9 +1803,17 @@
       "family": "tfa",
       "shared": true,
       "infer": {
-        "type": "logCount",
-        "key": "yigs_fury",
-        "min": 25
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "logCount",
+            "key": "yigs_fury",
+            "min": 25
+          }
+        ]
       }
     },
     {
@@ -1767,8 +1841,16 @@
       "family": "tfa",
       "shared": true,
       "infer": {
-        "type": "difficulty",
-        "is": "expert"
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
       },
       "expertise": true
     }

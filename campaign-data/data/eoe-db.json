@@ -2080,12 +2080,23 @@
     {
       "id": "sorry_im_all_out_of_dog_puns",
       "type": "binary",
-      "family": "eoe"
+      "family": "eoe",
+      "needsCards": [
+        "01021",
+        "10065",
+        "08127",
+        "60156",
+        "60556"
+      ],
+      "needsAnyCard": true
     },
     {
       "id": "kind_of_a_hat_on_a_hat",
       "type": "binary",
-      "family": "eoe"
+      "family": "eoe",
+      "needsCards": [
+        "04037"
+      ]
     },
     {
       "id": "this_was_your_idea",
@@ -2108,9 +2119,17 @@
       "type": "binary",
       "family": "eoe",
       "infer": {
-        "type": "chaosToken",
-        "token": "frost",
-        "min": 8
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "chaosToken",
+            "token": "frost",
+            "min": 8
+          }
+        ]
       }
     },
     {
@@ -2118,20 +2137,30 @@
       "type": "binary",
       "family": "eoe",
       "infer": {
-        "type": "chaosToken",
-        "token": "frost",
-        "max": 0
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "chaosToken",
+            "token": "frost",
+            "max": 0
+          }
+        ]
       }
     },
     {
       "id": "abandoned_and_alone",
       "type": "binary",
-      "family": "eoe"
+      "family": "eoe",
+      "acrossScenarios": "rule"
     },
     {
       "id": "friends_forever",
       "type": "binary",
-      "family": "eoe"
+      "family": "eoe",
+      "acrossScenarios": "rule"
     },
     {
       "id": "there_and_back_again",
@@ -2213,15 +2242,23 @@
           "absent": true
         }
       },
-      "acrossPlays": true
+      "acrossCampaigns": true
     },
     {
       "id": "line_in_the_snow",
       "type": "binary",
       "family": "eoe",
       "infer": {
-        "type": "ultimatums",
-        "min": 3
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "ultimatums",
+            "min": 3
+          }
+        ]
       },
       "lineInTheSand": true
     },
@@ -2230,8 +2267,16 @@
       "type": "binary",
       "family": "eoe",
       "infer": {
-        "type": "difficulty",
-        "is": "expert"
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
       },
       "expertise": true
     }

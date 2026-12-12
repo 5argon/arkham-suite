@@ -1375,7 +1375,8 @@
       "type": "count",
       "family": "tcu",
       "from": "rttcu",
-      "max": 13
+      "max": 13,
+      "acrossScenarios": "tally"
     },
     {
       "id": "savior_of_humanity",
@@ -1389,7 +1390,8 @@
       "type": "count",
       "family": "tcu",
       "from": "rttcu",
-      "max": 10
+      "max": 10,
+      "acrossScenarios": "tally"
     },
     {
       "id": "carl_shmarl",
@@ -1418,7 +1420,7 @@
       "from": "rttcu",
       "infer": {
         "type": "log",
-        "key": "campaign_notes.sided_with_the_lodge"
+        "key": "campaign_notes.true_work_of_silver_twilight_lodge_has_begun"
       }
     },
     {
@@ -1476,7 +1478,8 @@
           "type": "log",
           "key": "mementos.corn_husk_doll"
         }
-      }
+      },
+      "acrossCampaigns": true
     },
     {
       "id": "case_closed",
@@ -1506,7 +1509,8 @@
           "type": "log",
           "key": "05047.alive"
         }
-      }
+      },
+      "acrossCampaigns": true
     },
     {
       "id": "music_of_the_outer_gods",
@@ -1552,8 +1556,16 @@
       "family": "tcu",
       "from": "rttcu",
       "infer": {
-        "type": "log",
-        "key": "campaign_notes.signed_the_black_book"
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "log",
+            "key": "campaign_notes.signed_the_black_book"
+          }
+        ]
       }
     },
     {
@@ -1562,8 +1574,16 @@
       "family": "tcu",
       "from": "rttcu",
       "infer": {
-        "type": "difficulty",
-        "is": "expert"
+        "type": "allOf",
+        "of": [
+          {
+            "type": "won"
+          },
+          {
+            "type": "difficulty",
+            "is": "expert"
+          }
+        ]
       },
       "expertise": true
     }
