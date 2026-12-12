@@ -20,8 +20,7 @@ This put the title in &lt;h1&gt;, so no other places in the page should have &lt
 <script lang="ts">
 	import { fade, fly } from 'svelte/transition';
 	import Divider from '../layout/Divider.svelte';
-	import FaIcon from '../icon/FaIcon.svelte';
-	import { FaIconType } from '../icon/fa-icon-type.js';
+	import GuideLink from './GuideLink.svelte';
 	const { title, description, image, guide }: Props = $props();
 </script>
 
@@ -46,16 +45,7 @@ This put the title in &lt;h1&gt;, so no other places in the page should have &lt
 	{/if}
 	{#if guide}
 		<div class="mt-3 text-center">
-			<a
-				href={guide.href}
-				target="_blank"
-				rel="noopener"
-				class="border-primary-400 dark:border-primary-500 bg-primary-100 dark:bg-primary-800 text-primary-800 dark:text-primary-200 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-sm shadow-sm hover:brightness-105 active:brightness-100 dark:hover:brightness-110 dark:active:brightness-125"
-			>
-				<FaIcon duotone icon={FaIconType.Manual} />
-				<span>{guide.label}</span>
-				<span class="text-xs opacity-70"><FaIcon icon={FaIconType.ExternalLink} /></span>
-			</a>
+			<GuideLink href={guide.href} label={guide.label} />
 		</div>
 	{/if}
 </hgroup>
