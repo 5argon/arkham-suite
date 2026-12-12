@@ -1,4 +1,5 @@
 export { default as PageLead } from './PageLead.svelte';
+export { default as GuideLink } from './GuideLink.svelte';
 export { default as SmallPageLead } from './SmallPageLead.svelte';
 export { default as SectionDirection } from './SectionDirection.svelte';
 export { default as SectionSeparator } from './SectionSeparator.svelte';
