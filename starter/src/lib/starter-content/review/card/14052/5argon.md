@@ -15,9 +15,9 @@ For the trouble you are granted a free play of any Dreaming X card at the end of
 
 > **Reid B. (FFG):** Dreaming X is the keyword, not a defined value
 >
-> A “dreaming card” refers to a card that is currently in dreaming (facedown in your play area with dreams on it)
+> A "dreaming card" refers to a card that is currently in dreaming (facedown in your play area with dreams on it)
 >
-> A “card with dreaming X” is a card with the keyword on it
+> A "card with dreaming X" is a card with the keyword on it
 
 {{rule 1.087 "Keywords are used as shorthand for some game effects"}}
 

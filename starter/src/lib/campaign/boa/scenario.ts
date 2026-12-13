@@ -49,7 +49,7 @@ export const spreadingFlamesScenario: Scenario = {
 		notes: [
 			{
 				encounterSet: spreadingFlames,
-				what: '**Dr. Henry Armitage** and **Servant of Flame** are set aside, out of play. Only **Your Friend’s Room** is put into play.'
+				what: "**Dr. Henry Armitage** and **Servant of Flame** are set aside, out of play. Only **Your Friend's Room** is put into play."
 			},
 			{
 				encounterSet: fire,
@@ -140,7 +140,7 @@ export const queenOfAshScenario: Scenario = {
 			},
 			{
 				amount: '+1',
-				condition: 'Unless *the investigators discovered the cult’s whereabouts*'
+				condition: "Unless *the investigators discovered the cult's whereabouts*"
 			}
 		],
 		addChaosTokenPerDifficulty: {

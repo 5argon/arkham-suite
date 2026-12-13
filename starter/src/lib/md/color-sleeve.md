@@ -29,7 +29,7 @@ experience.
 
 - Improve setup time, because the scenario always ask you to find it to set aside.
 - Improve teardown time. It is even better if you used dividers, because you can clearly see the color of it top down
-  looking into the box to make sure you didn’t lose that card.
+  looking into the box to make sure you didn't lose that card.
 - It can even be used to divide different type of cards inside the same divider set. (Such as location cards, one Elite
   enemy with colored sleeve act as mini-divider, then normal encounter cards follows, all are inside the same set but
   requires separating on setup. Now you can grab the encounter portion and location portion easily without scanning the
@@ -40,17 +40,17 @@ experience.
 - Categorize set aside cards so you can bring in the right set when the scenario ask for it, on scenario with multiple
   staged set aside cards designed to gradually coming into play.
 - Make the important cards tactile, granting them different texture when touching them. The game designer can use
-  artwork but cannot break the card’s physical boundary, sleeves allows you do do so!
+  artwork but cannot break the card's physical boundary, sleeves allows you do do so!
   Purchase guide
 - Anti-glare sleeve is not recommended, since it frost the front side and dulls the color. An example is Dragon Shield
-  sleeves with “Non Glare” on the box, or Ultra Pro “Pro Matte” series.
+  sleeves with "Non Glare" on the box, or Ultra Pro "Pro Matte" series.
 - Try finding manufacturer that sell in lower count than 100 so you can have more colors for less. Dragon Shield came
   with many colors but unfortunately only a box of 100, for example.
 
 # About colors
 
-The guide uses “Color A”, “Color B”, etc. and so on without specifying a specific color. These are intended so it
-account for when multiple colored cards are on the field altogether, the color won’t clash and cause another kind of
+The guide uses "Color A", "Color B", etc. and so on without specifying a specific color. These are intended so it
+account for when multiple colored cards are on the field altogether, the color won't clash and cause another kind of
 confusion. You can use any color you like.
 
 Though, personally I think you should stick with color that is not so vibrant since scenario cards in this game
@@ -59,7 +59,7 @@ generally has moody, brown-ish tone. Only player cards are vibrantly colored per
 I also enjoy matching the color of sleeve with the artwork of Elite enemy when possible, if I have a matching colored
 sleeve.
 
-“Color A1”, “Color A2” meant you can use the same color since they won’t clash, but could be different as well for
+"Color A1", "Color A2" meant you can use the same color since they won't clash, but could be different as well for
 style.
 
 # Night of the Zealot
@@ -102,7 +102,7 @@ Color B2 : 9
   - They start in play immediately.
   - We really got confused with spawned Skittering Nonsense at some point. Having colored sleeve kind of help.
   - It helps seeing the location that we have to attack easier, especially when location treacheries starts attaching
-    at various location and enemy scattered around, making it not so obvious of the Seeping Nightmare’s location.
+    at various location and enemy scattered around, making it not so obvious of the Seeping Nightmare's location.
 
 ## Color A3
 
@@ -156,7 +156,7 @@ Color C : 4
 
 - Mi-Go Incursion : University Chemist
 - Mi-Go Incursion : Meteorite Sample
-- Mi-Go Incursion : The Military’s Plan
+- Mi-Go Incursion : The Military's Plan
 
 ## Color C
 
@@ -183,7 +183,7 @@ Color A : 3
 
 - Ezel-zen-rezl
 - Silenus
-- Magh’an Ark’at
+- Magh'an Ark'at
 - If you happen to have exactly matching color sleeves… it looks awesome
 
 # Machinations Through Time
@@ -210,7 +210,7 @@ Color B : 1
 
 ## Color B
 
-- Tyr’ thrha
+- Tyr' thrha
 
 # Misc
 

@@ -515,16 +515,16 @@ export const beforeTheBlackThroneScenario: Scenario = {
 			},
 			{
 				paragraph:
-					'A new location cannot enter play in a position already occupied by a location. If a location’s connection instructions are impossible to fulfill, shuffle that location back into the Cosmos and cancel the effects of the move.'
+					"A new location cannot enter play in a position already occupied by a location. If a location's connection instructions are impossible to fulfill, shuffle that location back into the Cosmos and cancel the effects of the move."
 			},
 			{
 				paragraph:
-					'<b>“Cosmos –”</b> instructions are only resolved when a location is being drawn from the Cosmos. When revealing a Cosmos location that is already in play, do not follow its <b>“Cosmos –”</b> instructions.'
+					'<b>"Cosmos –"</b> instructions are only resolved when a location is being drawn from the Cosmos. When revealing a Cosmos location that is already in play, do not follow its <b>"Cosmos –"</b> instructions.'
 			},
 			{ heading: 'Empty Space' },
 			{
 				paragraph:
-					'During this scenario, you will sometimes be instructed to place “empty space” into play. This is done by taking the top card of the active investigator’s deck and putting it into play facedown, in the indicated position. If there is no active investigator, the top card(s) of the lead investigator’s deck should be used, instead.'
+					'During this scenario, you will sometimes be instructed to place "empty space" into play. This is done by taking the top card of the active investigator\'s deck and putting it into play facedown, in the indicated position. If there is no active investigator, the top card(s) of the lead investigator\'s deck should be used, instead.'
 			},
 			{
 				paragraph:
@@ -532,7 +532,7 @@ export const beforeTheBlackThroneScenario: Scenario = {
 			},
 			{
 				paragraph:
-					'A location can enter play in a position occupied by empty space. Should this happen, the empty space card is shuffled back into its owner’s deck.'
+					"A location can enter play in a position occupied by empty space. Should this happen, the empty space card is shuffled back into its owner's deck."
 			}
 		]
 	}

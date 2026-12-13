@@ -85,7 +85,7 @@
 		</div>
 	{/each}
 	{#if groupedTags.length === 0}
-		<p class="text-primary-500 dark:text-primary-400 italic">No tags match “{searchQuery}”.</p>
+		<p class="text-primary-500 dark:text-primary-400 italic">No tags match "{searchQuery}".</p>
 	{/if}
 
 	<div class="mt-8">
@@ -103,7 +103,7 @@
 		</div>
 		{#if shownCompounds.length === 0}
 			<p class="text-primary-500 dark:text-primary-400 italic">
-				No compound tags match “{searchQuery}”.
+				No compound tags match "{searchQuery}".
 			</p>
 		{/if}
 	</div>

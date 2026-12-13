@@ -188,7 +188,7 @@ export const theLostSisterScenario: Scenario = {
 		specialGather: [
 			{
 				encounterSet: residents,
-				what: ['**Theo Peters** (Day 1 or 2): put into play under an investigator’s control.']
+				what: ["**Theo Peters** (Day 1 or 2): put into play under an investigator's control."]
 			}
 		],
 		notes: [
@@ -239,7 +239,7 @@ export const theThingInTheDepthsScenario: Scenario = {
 			{ encounterSet: residents, what: ['**Judith Park** (Day 1): place at North Shore.'] },
 			{
 				encounterSet: residents,
-				what: ['**Dr. Rosa Marquez** (Day 1): put into play under an investigator’s control.']
+				what: ["**Dr. Rosa Marquez** (Day 1): put into play under an investigator's control."]
 			},
 			{ encounterSet: residents, what: ['**River Hawthorne** (Day 2 or 3): place at North Shore.'] }
 		],
@@ -274,7 +274,7 @@ export const theTwistedHollowScenario: Scenario = {
 			{
 				encounterSet: residents,
 				what: [
-					'**Dr. Rosa Marquez**: put into play under an investigator’s control (does not take an ally slot).'
+					"**Dr. Rosa Marquez**: put into play under an investigator's control (does not take an ally slot)."
 				]
 			},
 			{ encounterSet: residents, what: ['**Bertie Musgrave**: set aside, out of play.'] },
@@ -289,7 +289,7 @@ export const theTwistedHollowScenario: Scenario = {
 		],
 		notes: [
 			{
-				what: 'Put the **Vale Lantern** into play under an investigator’s control, **Lit** side faceup: **with Boon** version if Mother Rachel showed the way, or the **without Boon** version if you lost the path. Remove the other. With a single investigator, it does not take a hand slot.'
+				what: "Put the **Vale Lantern** into play under an investigator's control, **Lit** side faceup: **with Boon** version if Mother Rachel showed the way, or the **without Boon** version if you lost the path. Remove the other. With a single investigator, it does not take a hand slot."
 			}
 		]
 	},
@@ -363,7 +363,7 @@ export const fateOfTheValeScenario: Scenario = {
 	commonSetup: {
 		notes: [
 			{
-				what: '**The Abyss** replaces the encounter deck. The count shown is the encounter portion only. It does not include the top 5 cards of each investigator’s deck or each investigator card, which are also shuffled into **The Abyss**.'
+				what: "**The Abyss** replaces the encounter deck. The count shown is the encounter portion only. It does not include the top 5 cards of each investigator's deck or each investigator card, which are also shuffled into **The Abyss**."
 			},
 			{
 				encounterSet: dayOfTheFeast,
@@ -398,9 +398,9 @@ export const fateOfTheValeScenario: Scenario = {
 			},
 			{
 				bullets: [
-					'After drawing opening hands, shuffle together all remaining encounter cards and the top 5 cards of each investigator’s deck.',
+					"After drawing opening hands, shuffle together all remaining encounter cards and the top 5 cards of each investigator's deck.",
 					'Split the shuffled deck in half and set one half aside.',
-					'Shuffle each “true” investigator card into the other half, then place that half on top of the set-aside half.',
+					'Shuffle each "true" investigator card into the other half, then place that half on top of the set-aside half.',
 					'Place the double-sided **The Abyss** card on top, story card side faceup; it always covers the top and is never shuffled in.'
 				]
 			},

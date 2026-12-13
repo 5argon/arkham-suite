@@ -46,7 +46,7 @@ By the time you arrive at the <span class="icon-free"></span> player windows bef
 
 This comes from the previous chapter's FAQ :
 
-> Once you initiate a skill test or ability, you’ll resolve that test or ability as completely as possible, regardless of your location
+> Once you initiate a skill test or ability, you'll resolve that test or ability as completely as possible, regardless of your location
 
 ## Moving before commits
 

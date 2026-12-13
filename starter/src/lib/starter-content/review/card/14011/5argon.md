@@ -21,11 +21,11 @@ For some reason [<span class="fg-guardian">Protective Vest</span>](/card/60159) 
 
 Compare the <span class="icon-reaction"></span> on [<span class="fg-guardian">Bodyguard</span>](/card/12016), [<span class="fg-guardian">Bodyguard (2)</span>](/card/12027), [<span class="fg-guardian">Rookie Cop</span>](/card/60157) and [<span class="fg-guardian">Knight of Celephaïs</span>](/card/14002) with [<span class="fg-guardian">Oathsworn</span>](/card/14011). "When would" comes before "when". You must decide first whether to trigger [<span class="fg-guardian">Oathsworn</span>](/card/14011)'s <span class="icon-reaction"></span> or not.
 
-> **Reid B. (FFG):** “When would” trumps “when”
+> **Reid B. (FFG):** "When would" trumps "when"
 >
 > And has the ability to prevent the triggering condition from actually resolving, as with a replacement effect like this one
 
-> **Reid B. (FFG):** So (though this is not an official ruling) I’d say I don’t see you being able to trigger Bodyguard’s ability before Oathsworn
+> **Reid B. (FFG):** So (though this is not an official ruling) I'd say I don't see you being able to trigger Bodyguard's ability before Oathsworn
 
 {{rule 1.083 "establishes a higher priority for those abilities"}}
 
