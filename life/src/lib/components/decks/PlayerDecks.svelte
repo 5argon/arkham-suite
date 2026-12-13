@@ -357,8 +357,8 @@ Player or deleted, No Player's deleted). Search, sort, page and filters live in 
 					{/if}
 					<Button
 						label={ownerCode
-							? m.decks_page_remove_selected({ count: removableSelected.length })
-							: m.decks_page_delete_selected({ count: removableSelected.length })}
+							? m.decks_player_remove_selected({ count: removableSelected.length })
+							: m.decks_no_player_delete_selected({ count: removableSelected.length })}
 						icon={FaIconType.Delete}
 						danger
 						disabled={removableSelected.length === 0}

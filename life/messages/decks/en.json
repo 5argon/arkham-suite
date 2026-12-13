@@ -18,7 +18,7 @@
 	"decks_page_count_investigator": "{count} Investigator-only",
 	"decks_page_select_deck": "Select",
 	"decks_page_export_selected": "Export selected decks",
-	"decks_page_export_file": "arkham.build data export (JSON)",
+	"decks_page_export_file": "arkham.build Data Export JSON",
 	"decks_page_exported": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
@@ -137,14 +137,14 @@
 		}
 	],
 	"decks_arkham_build_button": "Import from arkham.build",
-	"decks_arkham_build_page_title": "Import from arkham.build – arkham.life",
+	"decks_arkham_build_page_title": "arkham.life | Import from arkham.build",
 	"decks_arkham_build_title": "Import from arkham.build",
-	"decks_arkham_build_description": "Bring in decks from an arkham.build data export as detached decks.",
+	"decks_arkham_build_description": "Bring in decks from an arkham.build Data Export JSON, as detached decks.",
 	"decks_arkham_build_choose_file": "Choose file",
 	"decks_arkham_build_other_file": "Choose another file",
 	"decks_arkham_build_help": "How to export from arkham.build",
-	"decks_arkham_build_reading": "Reading the file...",
-	"decks_arkham_build_not_export": "This is not an arkham.build data export.",
+	"decks_arkham_build_reading": "Reading the arkham.build Data Export JSON...",
+	"decks_arkham_build_not_export": "This is not an arkham.build Data Export JSON.",
 	"decks_arkham_build_unreadable_file": "The file could not be read: {error}",
 	"decks_arkham_build_file_summary": "{decks} decks with {versions} versions in {file}.",
 	"decks_arkham_build_file_unreadable": [
@@ -179,13 +179,22 @@
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
 			"match": {
-				"countPlural=one": "Detached deck. The file has {count} more version.",
-				"countPlural=other": "Detached deck. The file has {count} more versions."
+				"countPlural=one": "Detached deck. The arkham.build Data Export JSON has {count} more version.",
+				"countPlural=other": "Detached deck. The arkham.build Data Export JSON has {count} more versions."
 			}
 		}
 	],
 	"decks_arkham_build_detached_same": "Detached deck, already up to date.",
-	"decks_arkham_build_detached_missing": "Detached deck. It has versions this file doesn't, so it is left alone.",
+	"decks_arkham_build_detached_missing": [
+		{
+			"declarations": ["input count", "local countPlural = count: plural"],
+			"selectors": ["countPlural"],
+			"match": {
+				"countPlural=one": "Detached deck. Importing is skipped because this database has {count} more version than found in the arkham.build Data Export JSON.",
+				"countPlural=other": "Detached deck. Importing is skipped because this database has {count} more versions than found in the arkham.build Data Export JSON."
+			}
+		}
+	],
 	"decks_arkham_build_unassigned": "No player",
 	"decks_arkham_build_guest": "guest",
 	"decks_arkham_build_problem": "arkham.build: {problem}",
@@ -280,12 +289,12 @@
 		}
 	],
 	"decks_arkham_build_bar_none": "Nothing to import",
-	"decks_arkham_build_replace_title": "Read another file?",
+	"decks_arkham_build_replace_title": "Read another arkham.build Data Export JSON?",
 	"decks_arkham_build_replace_confirm": "Proceed",
 	"decks_arkham_build_leave_title": "Leave without importing?",
 	"decks_arkham_build_leave_confirm": "Leave",
-	"decks_arkham_build_replace_body": "Your choices for this file are lost. The new file starts from all of its decks.",
-	"decks_arkham_build_leave_body": "Nothing is imported, and your choices here are lost.",
+	"decks_arkham_build_replace_body": "Everything you changed while reviewing the current arkham.build Data Export JSON will be reset, and the new one starts over from the first step.",
+	"decks_arkham_build_leave_body": "No decks from the arkham.build Data Export JSON will be imported, and everything you changed while reviewing it will be lost.",
 	"decks_arkham_build_step": "{n}. {title}",
 	"decks_arkham_build_step_archive": "Found already in the database",
 	"decks_arkham_build_step_upgrades": "No upgrades or XP",
@@ -305,8 +314,8 @@
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
 			"match": {
-				"countPlural=one": "{count} detached deck already has every version in this file and stays as it is.",
-				"countPlural=other": "{count} detached decks already have every version in this file and stay as they are."
+				"countPlural=one": "{count} detached deck already has every version in this arkham.build Data Export JSON and stays as it is.",
+				"countPlural=other": "{count} detached decks already have every version in this arkham.build Data Export JSON and stay as they are."
 			}
 		}
 	],
@@ -374,18 +383,20 @@
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
 			"match": {
-				"countPlural=one": "{count} deck will be removed from import",
-				"countPlural=other": "{count} decks will be removed from import"
+				"countPlural=one": "{count} deck will be removed from the import",
+				"countPlural=other": "{count} decks will be removed from the import"
 			}
 		}
 	],
 	"decks_arkham_build_intro_title": "Filtering out unrelated decks",
-	"decks_arkham_build_intro_body": "You want to import only decks that are actually played in a campaign or a standalone as the database will count everything here towards your profile as played. You must avoid importing other theorycrafted unplayed decks mixed among your exported decks. This wizard will hopefully help you filter out wrong decks. One simple trick is to only consider decks with upgrades, but still, that will miss decks played in a standalone which might have starting XP, but those also look the same as unplayed decks theorycrafted at a certain XP point. If you named or tagged your decks rigorously in arkham.build (e.g. tag them as \"used-in-arkhamcards\") that'd help a lot here! Also, every deck imports into one player. So if you had your friend's deck in your ID and don't want them counted into your profile, that's another thing to look out for.",
+	"decks_arkham_build_intro_body": "You want to import only decks that were actually played in a campaign or a standalone, as the database will count everything here towards your profile as played.",
+	"decks_arkham_build_intro_avoid_unplayed": "You must avoid importing other theorycrafted unplayed decks mixed among your exported decks. This wizard will hopefully help you filter out wrong decks. One simple trick is to only consider decks with upgrades, but that will still miss decks played in a standalone, which might have starting XP and look the same as unplayed decks theorycrafted at a certain XP point. If you named or tagged your decks rigorously in arkham.build (e.g. tagged them as \"used-in-arkhamcards\") that'd help a lot here!",
+	"decks_arkham_build_intro_one_player": "Also, every deck imports into one player. So if you had your friend's deck in your ID and don't want it counted toward your profile, that's another thing to look out for.",
 	"decks_arkham_build_intro_start": "Start",
-	"decks_arkham_build_intro_step_archive": "Find decks already imported in the Campaign Archive or here and exclude them from the import. Importing them anyway will likely double up card usage contribution for those decks.",
-	"decks_arkham_build_intro_step_upgrades": "Decks never upgraded (not in a chain of next / previous decks), or holding only level 0 cards, most likely never went through a campaign so this step will be removing those. This step will also remove decks used in a standalone play however, as they are also never upgraded. You need to manually bring them back before going to the next step.",
+	"decks_arkham_build_intro_step_archive": "Find decks already imported in the Campaign Archive or here and exclude them from the import. Importing them anyway will likely double up the card usage contribution of those decks.",
+	"decks_arkham_build_intro_step_upgrades": "Decks never upgraded (not in a chain of next / previous decks), or holding only level 0 cards, most likely never went through a campaign, so this step removes those. However, it will also remove decks used in standalone play, as they are never upgraded either. You need to bring them back manually before going to the next step.",
 	"decks_arkham_build_intro_step_tags": "Keep or remove decks by the tags you gave them in arkham.build.",
-	"decks_arkham_build_intro_step_review": "Final look before importing. You can manually use sorting and filtering tools.",
+	"decks_arkham_build_intro_step_review": "A final look before importing. You can use the sorting and filtering tools.",
 	"decks_player_title": "{name}'s Decks",
 	"decks_player_description": "Every deck currently contributing to {name}'s profile.",
 	"decks_page_move": "Move to Another Player",
@@ -424,31 +435,31 @@
 	"decks_guests_title": "Decks of Guests",
 	"decks_guests_description": "Campaign decks of guests. They count toward no profile.",
 	"decks_no_player_title": "Decks With No Player",
-	"decks_no_player_description": "Decks in the database that no player has. They count toward no profile.",
+	"decks_no_player_description": "Decks in the database belonging to no player. They count toward no profile.",
 	"decks_page_move_to_player": "Move to a Player",
 	"decks_remove_delete": "Delete",
 	"decks_remove_to_no_player": "Move to No Player",
-	"decks_remove_choice_body": [
+	"decks_player_remove_choice_body": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
 			"match": {
-				"countPlural=one": "Delete it from the database for good, or move it to No Player, where it counts toward no profile.",
-				"countPlural=other": "Delete them from the database for good, or move them to No Player, where they count toward no profile."
+				"countPlural=one": "You can either delete it altogether, or move it to 'No Player'.",
+				"countPlural=other": "You can either delete them altogether, or move them to 'No Player'."
 			}
 		}
 	],
-	"decks_remove_delete_body": [
+	"decks_no_player_delete_body": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
 			"match": {
-				"countPlural=one": "Delete it from the database for good?",
-				"countPlural=other": "Delete them from the database for good?"
+				"countPlural=one": "Delete this deck?",
+				"countPlural=other": "Delete these {count} decks?"
 			}
 		}
 	],
-	"decks_page_delete_selected": [
+	"decks_no_player_delete_selected": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
@@ -468,7 +479,7 @@
 			}
 		}
 	],
-	"decks_page_remove_selected": [
+	"decks_player_remove_selected": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
@@ -478,23 +489,23 @@
 			}
 		}
 	],
-	"decks_page_delete_keeps_archive": [
+	"decks_no_player_delete_ignores_campaign_decks": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
 			"match": {
-				"countPlural=one": "1 of the selected decks is in a campaign or standalone and won't be deleted. Remove it in the Campaign Archive.",
-				"countPlural=other": "{count} of the selected decks are in a campaign or standalone and won't be deleted. Remove them in the Campaign Archive."
+				"countPlural=one": "1 of the selected decks is in a campaign or standalone. This page cannot delete that deck and it will be ignored. You must manage it in its Campaign Archive.",
+				"countPlural=other": "{count} of the selected decks are in a campaign or standalone. This page cannot delete those decks and they will be ignored. You must manage them in their Campaign Archive."
 			}
 		}
 	],
-	"decks_page_remove_keeps_archive": [
+	"decks_player_remove_ignores_campaign_decks": [
 		{
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
 			"match": {
-				"countPlural=one": "1 of the selected decks is in a campaign or standalone and won't be removed. Remove it in the Campaign Archive.",
-				"countPlural=other": "{count} of the selected decks are in a campaign or standalone and won't be removed. Remove them in the Campaign Archive."
+				"countPlural=one": "1 of the selected decks is in a campaign or standalone. This page cannot remove that deck and it will be ignored. You must manage it in its Campaign Archive.",
+				"countPlural=other": "{count} of the selected decks are in a campaign or standalone. This page cannot remove those decks and they will be ignored. You must manage them in their Campaign Archive."
 			}
 		}
 	],

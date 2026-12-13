@@ -11,8 +11,9 @@ arkham.build lists your arkhamdb.com decks beside its own, so one place has the 
 
 ![ArkhamDB connected in the Connections section of arkham.build's settings](./connections.webp)
 
-Its data export puts every deck it shows into one `.json` file. Each deck comes with its whole upgrade
-chain, every version from the first one to the last. That file is what arkham.life imports.
+Its **Export data** button saves every deck it shows into one arkham.build Data Export JSON. Each deck
+comes with its whole upgrade chain, every version from the first one to the last. That is what
+arkham.life imports.
 
 In the pictures below, blue decks come from arkhamdb.com and violet ones from arkham.build. A frame
 holds one deck and its upgrades.
@@ -21,7 +22,7 @@ holds one deck and its upgrades.
 
 ## Import your decks
 
-Importing that file is the fastest way to fill a profile with the cards and investigators you played.
+Importing the Data Export JSON is the fastest way to fill a profile with the cards and investigators you played.
 
 1. Open the **Decks** page and pick a player.
 2. Press **Import from arkham.build** and follow the steps there.
@@ -38,7 +39,7 @@ decks played in it. A detached deck belongs to no campaign.
 Importing from arkham.build only adds detached decks. It pours decks into the database and records
 nothing about any campaign, so the Campaign Archive stays as it was.
 
-The file holds every deck you ever built, played or not. A deck never upgraded, or holding only level 0
+The Data Export JSON holds every deck you ever built, played or not. A deck never upgraded, or holding only level 0
 cards, was likely never played through a campaign, so the import can leave those out before anything
 comes in.
 

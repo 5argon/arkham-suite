@@ -879,6 +879,8 @@ after removing decks asks first.
 >
 	<div class="flex flex-col gap-4 py-2 text-sm text-black dark:text-white">
 		<p>{m.decks_arkham_build_intro_body()}</p>
+		<p>{m.decks_arkham_build_intro_avoid_unplayed()}</p>
+		<p>{m.decks_arkham_build_intro_one_player()}</p>
 		<ol class="flex flex-col gap-3">
 			{#each steps as s, i (s)}
 				<li class="flex gap-3">

@@ -38,21 +38,21 @@
 	{isOpen}
 	{onClose}
 	title={from
-		? m.decks_page_remove_selected({ count: ids.length })
-		: m.decks_page_delete_selected({ count: ids.length })}
+		? m.decks_player_remove_selected({ count: ids.length })
+		: m.decks_no_player_delete_selected({ count: ids.length })}
 	maxWidth="sm"
 >
 	<div class="flex flex-col gap-2 text-sm text-black dark:text-white">
 		<p>
 			{from
-				? m.decks_remove_choice_body({ count: ids.length })
-				: m.decks_remove_delete_body({ count: ids.length })}
+				? m.decks_player_remove_choice_body({ count: ids.length })
+				: m.decks_no_player_delete_body({ count: ids.length })}
 		</p>
 		{#if skipped}
 			<p>
 				{from
-					? m.decks_page_remove_keeps_archive({ count: skipped })
-					: m.decks_page_delete_keeps_archive({ count: skipped })}
+					? m.decks_player_remove_ignores_campaign_decks({ count: skipped })
+					: m.decks_no_player_delete_ignores_campaign_decks({ count: skipped })}
 			</p>
 		{/if}
 	</div>

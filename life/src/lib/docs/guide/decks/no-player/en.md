@@ -13,7 +13,7 @@ Two places on the Decks page hold decks that count toward no profile. They are b
 - Detached decks moved there, or removed from a player with **Move to No Player**.
 - Decks imported there.
 
-No Player's page works like a player's. Its imports and **Create Investigator-only Deck** add decks for no one. A deck's **Edit** button has **Move to a Player**, and its **Delete** takes decks out of the database for good.
+No Player's page works like a player's. Its imports and **Create Investigator-only Deck** add decks for no one. A deck's **Edit** button has **Move to a Player**, and its **Delete** takes decks out of the database altogether.
 
 ## Guests
 

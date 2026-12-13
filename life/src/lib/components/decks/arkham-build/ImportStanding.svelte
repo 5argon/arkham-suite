@@ -59,7 +59,7 @@ standalones (with whose deck it is there), or recorded without a campaign.
 		<span class="block text-black dark:text-white">{playerName(standing.deck.ownerCode)}</span>
 		<span class="block text-xs">
 			{#if standing.missing > 0}
-				{m.decks_arkham_build_detached_missing()}
+				{m.decks_arkham_build_detached_missing({ count: standing.missing })}
 			{:else if standing.extra > 0}
 				{m.decks_arkham_build_detached_extra({ count: standing.extra })}
 			{:else}

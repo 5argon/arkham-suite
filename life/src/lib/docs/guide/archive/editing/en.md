@@ -103,7 +103,7 @@ The **Players & Decks** tab adds decks three ways.
 
 A standalone keeps only the latest version of each deck.
 
-A deck's remove button asks what to do with it. **Move to No Player** keeps it in the database as a detached deck of no player, so it no longer counts toward the profile of the player it had here. **Delete** takes it out of the database for good. An investigator-only deck can only be deleted.
+A deck's remove button asks what to do with it. **Move to No Player** keeps it in the database as a detached deck of no player, so it no longer counts toward the profile of the player it had here. **Delete** takes it out of the database altogether. An investigator-only deck can only be deleted.
 
 ## Trauma, death, and insanity
 

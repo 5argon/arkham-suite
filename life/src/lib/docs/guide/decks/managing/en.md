@@ -21,12 +21,12 @@ Tick **Enable selection** to put a tick in front of each deck. **Select all on t
 
 ## Removing decks
 
-**Remove** asks what to do with the decks. **Move to No Player** keeps them in the database for no one, and they count toward no profile. **Delete** takes them out of the database for good. To remove several at once, tick them and press **Remove detached decks**.
+**Remove** asks what to do with the decks. **Move to No Player** keeps them in the database for no one, and they count toward no profile. **Delete** takes them out of the database altogether. To remove several at once, tick them and press **Remove detached decks**.
 
 On No Player the button is **Delete**, since a deck there can only leave the database.
 
 ## Exporting decks
 
-**Export All** saves every deck the list shows, after search and filters, as one JSON file. To pick decks yourself, tick them and press **Export selected decks**. The file is in the same format as arkham.build's data export, with each deck's whole upgrade chain. **Import from arkham.build** on a player's Decks page or on No Player reads it back.
+**Export All** saves every deck the list shows, after search and filters, as one arkham.build Data Export JSON. To pick decks yourself, tick them and press **Export selected decks**. It is the same format arkham.build exports, with each deck's whole upgrade chain. **Import from arkham.build** on a player's Decks page or on No Player reads it back.
 
-Investigator-only decks have no cards, so they are not exported. The file doesn't say who played a deck or the date you gave it. On import the decks go to the page you import on, dated by their last update.
+Investigator-only decks have no cards, so they are not exported. The Data Export JSON doesn't say who played a deck or the date you gave it. On import the decks go to the page you import on, dated by their last update.
