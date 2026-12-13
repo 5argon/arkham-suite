@@ -59,7 +59,7 @@ export const oneLastJobScenario: Scenario = {
 		notes: [
 			{
 				encounterSet: oneLastJob,
-				what: '**Sadie Sheldon**, **Naomi O’Bannion**, and both copies of **Gang Enforcer** are set aside, out of play.'
+				what: "**Sadie Sheldon**, **Naomi O'Bannion**, and both copies of **Gang Enforcer** are set aside, out of play."
 			},
 			{
 				encounterSet: theMidnightMasks,
@@ -441,7 +441,7 @@ export const courtOfTheAncientsEasternScenario: Scenario = {
 	}
 };
 
-// The act 1 grid is 3 rows by 4 columns: R’lyeh Streets, 4 open sky, and 7 cards from the bottom
+// The act 1 grid is 3 rows by 4 columns: R'lyeh Streets, 4 open sky, and 7 cards from the bottom
 // of the Summit deck. Both expeditions start the Summit deck with 14 locations.
 const obsidianCanyonsSummitNote = (removed: string, setAside: string) => ({
 	topic: 'Summit Deck (8)',
@@ -624,7 +624,7 @@ export const theDoomOfArkhamPart1Scenario: Scenario = {
 		notes: [
 			{
 				encounterSet: theDoomOfArkhamPt1,
-				what: '**Randall Tillinghast** is set aside, out of play. None of this set’s cards enter the encounter deck.'
+				what: "**Randall Tillinghast** is set aside, out of play. None of this set's cards enter the encounter deck."
 			},
 			{
 				encounterSet: theMidnightMasks,

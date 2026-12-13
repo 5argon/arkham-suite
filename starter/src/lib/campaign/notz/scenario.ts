@@ -202,7 +202,7 @@ export const returnToTheGatheringScenario: Scenario = {
 		notes: [
 			{
 				encounterSet: returnToTheGathering,
-				what: '**Corpse-Hungry Ghoul**, **Ghoul from the Depths**, and 2x **The Zealot’s Seal** are shuffled into the encounter deck.'
+				what: "**Corpse-Hungry Ghoul**, **Ghoul from the Depths**, and 2x **The Zealot's Seal** are shuffled into the encounter deck."
 			}
 		]
 	}
@@ -358,7 +358,7 @@ export const returnToTheDevourerBelowScenario: Scenario = {
 		notes: [
 			{
 				encounterSet: returnToTheDevourerBelow,
-				what: 'Only 2x **Umôrdhoth’s Hunger** enter the encounter deck.'
+				what: "Only 2x **Umôrdhoth's Hunger** enter the encounter deck."
 			},
 			{
 				what: 'If *the Ghoul Priest is still alive*, shuffle it into the encounter deck. The encounter deck has 1 more card.'

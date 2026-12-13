@@ -299,7 +299,7 @@ export const thePallidMaskScenario: Scenario = {
 		],
 		notes: [
 			{
-				what: 'If **Ishimaru Haruko** is under **VIPs Interviewed**: remember that “you opened a secret passageway.”'
+				what: 'If **Ishimaru Haruko** is under **VIPs Interviewed**: remember that "you opened a secret passageway."'
 			}
 		]
 	},
@@ -374,7 +374,7 @@ export const blackStarsRiseScenario: Scenario = {
 	extraInfo: {
 		back: [
 			{
-				heading: 'Ashleigh’s Information'
+				heading: "Ashleigh's Information"
 			},
 			{
 				paragraph:
@@ -702,7 +702,7 @@ export const returnToThePallidMaskScenario: Scenario = {
 		],
 		notes: [
 			{
-				what: 'If **Ishimaru Haruko** is under **VIPs Interviewed**: remember that “you opened a secret passageway.”'
+				what: 'If **Ishimaru Haruko** is under **VIPs Interviewed**: remember that "you opened a secret passageway."'
 			},
 			{
 				encounterSet: returnToThePallidMask,
@@ -775,7 +775,7 @@ export const returnToBlackStarsRiseScenario: Scenario = {
 			},
 			{
 				encounterSet: returnToBlackStarsRise,
-				what: '**Hastur’s Gaze** and **Hastur’s Grasp** are shuffled into the encounter deck.'
+				what: "**Hastur's Gaze** and **Hastur's Grasp** are shuffled into the encounter deck."
 			},
 			{
 				encounterSet: inhabitantsOfCarcosa,
@@ -786,7 +786,7 @@ export const returnToBlackStarsRiseScenario: Scenario = {
 	extraInfo: {
 		back: [
 			{
-				heading: 'Ashleigh’s Information'
+				heading: "Ashleigh's Information"
 			},
 			{
 				paragraph:

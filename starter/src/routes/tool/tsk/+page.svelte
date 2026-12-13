@@ -160,7 +160,7 @@
 		<div class="mb-4 flex flex-col gap-2 rounded-lg border border-primary-200 dark:border-primary-800 p-3">
 			<input
 				class="w-full bg-transparent text-lg font-heading text-primary-900 dark:text-primary-100 placeholder:text-primary-400 focus:outline-none"
-				placeholder="Name this route (e.g. “All Keys, no Coterie deals”)"
+				placeholder="Name this route (e.g. &quot;All Keys, no Coterie deals&quot;)"
 				bind:value={routeName}
 				maxlength="120"
 			/>
@@ -176,7 +176,7 @@
 		<PlanSummary {trajectory} />
 
 		<div class="mt-3"><TskMap {trajectory} /></div>
-		<p class="mt-1 text-xs italic text-primary-400">The full planned course, start to finish. Use “Pick on map” on a step to choose its destination.</p>
+		<p class="mt-1 text-xs italic text-primary-400">The full planned course, start to finish. Use "Pick on map" on a step to choose its destination.</p>
 
 		<ol class="my-4 flex flex-col">
 			{#each entries as e, i (e.id)}
