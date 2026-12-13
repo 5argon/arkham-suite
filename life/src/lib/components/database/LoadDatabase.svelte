@@ -10,11 +10,9 @@
 	let { onOpened }: Props = $props();
 </script>
 
-<HelpParagraph
-	>{m.database_load_section_body_lead()}
-	<strong>{m.database_load_section_body_strong()}</strong>
-	{m.database_load_section_body_tail()}</HelpParagraph
->
+<!-- The message is fixed text with its own bold, no input. -->
+<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+<HelpParagraph>{@html m.database_load_section_body()}</HelpParagraph>
 <div class="mt-3">
 	<OpenDatabaseFile {onOpened} confirmReplace />
 </div>

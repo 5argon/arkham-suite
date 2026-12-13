@@ -84,12 +84,7 @@ import { buildRewards } from '$lib/campaign/rewards/rewards';
 import { standaloneKey } from '$lib/campaign/standalones/define';
 import { buildStandaloneBespoke } from '$lib/campaign/standalones/registry';
 import { isCoreOnlyCampaign } from '$lib/campaign/utils/deck-purity';
-import {
-	achievementFamilyOf,
-	baseFamilyOf,
-	familyOf,
-	isReturnToCode
-} from '$lib/campaign/records/campaign-family';
+import { achievementFamilyOf, baseFamilyOf, familyOf } from '$lib/campaign/records/campaign-family';
 import { GROUPED_CAMPAIGNS, campaignGroupOf } from '$lib/campaign/utils/campaign-group';
 import { difficultyOf } from '$lib/campaign/records/play';
 import { applyTskTierResolutionInference } from '$lib/campaign/campaigns/tsk/rules';
@@ -450,15 +445,12 @@ const ACHIEVEMENT_ORDER: ReadonlyMap<string, { index: number; group: CampaignGro
 	return out;
 })();
 
-/** The campaigns the profile tracks, as the Campaign Outcomes rows list them. */
+/** The campaigns the profile tracks. A Return-to box stays in when combined: its own achievements
+ *  join its base campaign's. */
 function trackedCampaignLogs(scope: ProfileScope): CampaignLog[] {
 	return GROUPED_CAMPAIGNS.flatMap((campaign) => {
 		const log = getCampaignLog(campaign);
-		return log &&
-			campaignTracked(campaign, scope.trackedProducts) &&
-			!(scope.hideReturnTo && isReturnToCode(familyOf(log)))
-			? [log]
-			: [];
+		return log && campaignTracked(campaign, scope.trackedProducts) ? [log] : [];
 	});
 }
 

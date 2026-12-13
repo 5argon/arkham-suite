@@ -82,6 +82,18 @@
 	}
 </script>
 
+<SectionSeparator title={m.viewer_file_title()} />
+<div class="mb-6">
+	<FilePickerButton
+		label={m.viewer_file_button()}
+		accept=".ahlifepro,application/gzip"
+		onFile={openFile}
+	/>
+	{#if fileError}
+		<ErrorNotice class="mt-2">{fileError}</ErrorNotice>
+	{/if}
+</div>
+
 <SectionSeparator title={m.viewer_link_title()} />
 <HelpParagraph>{m.viewer_link_description()}</HelpParagraph>
 <!-- The form makes Enter create the link too. -->
@@ -147,19 +159,6 @@
 		</div>
 	{/if}
 {/if}
-
-<SectionSeparator title={m.viewer_file_title()} />
-<HelpParagraph>{m.viewer_file_description()}</HelpParagraph>
-<div class="mt-3 mb-6">
-	<FilePickerButton
-		label={m.viewer_file_button()}
-		accept=".ahlifepro,application/gzip"
-		onFile={openFile}
-	/>
-	{#if fileError}
-		<ErrorNotice class="mt-2">{fileError}</ErrorNotice>
-	{/if}
-</div>
 
 <ConfirmModal
 	isOpen={removing !== null}

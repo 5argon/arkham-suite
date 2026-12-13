@@ -525,8 +525,8 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	showCountedDecks: true,
 	showCountedPlays: true,
 	checkboxes: { splitLevels: false, parallelApart: false },
-	chapterOneCardsOnly: false,
-	chapterTwoCardsOnly: false,
+	chapterOneCardsOnly: true,
+	chapterTwoCardsOnly: true,
 	countLatestTaboo: true,
 	coverageAwards: [...COVERAGE_AWARDS],
 	coverageIndicators: { ...DEFAULT_COVERAGE_INDICATORS },
@@ -534,7 +534,7 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	stripDeckNames: false,
 	dateDetail: 'day',
 	stripInPrivate: false,
-	combineReturnTo: false,
+	combineReturnTo: true,
 	alwaysDefaultLayouts: false
 };
 
@@ -681,8 +681,8 @@ export function resolveProfileSettings(
 			splitLevels: p.checkboxes?.splitLevels === true,
 			parallelApart: p.checkboxes?.parallelApart === true
 		},
-		chapterOneCardsOnly: p.chapterOneCardsOnly === true,
-		chapterTwoCardsOnly: p.chapterTwoCardsOnly === true,
+		chapterOneCardsOnly: p.chapterOneCardsOnly !== false,
+		chapterTwoCardsOnly: p.chapterTwoCardsOnly !== false,
 		countLatestTaboo: p.countLatestTaboo !== false,
 		coverageAwards: pickValid(p.coverageAwards, COVERAGE_AWARDS, [...COVERAGE_AWARDS]),
 		coverageIndicators: readCoverageIndicators(p.coverageIndicators),
@@ -692,7 +692,7 @@ export function resolveProfileSettings(
 			? (p.dateDetail as DateDetail)
 			: 'day',
 		stripInPrivate: p.stripInPrivate === true,
-		combineReturnTo: p.combineReturnTo === true,
+		combineReturnTo: p.combineReturnTo !== false,
 		alwaysDefaultLayouts: p.alwaysDefaultLayouts === true
 	};
 	// Layouts of an unknown format can't be read: the defaults take their place.

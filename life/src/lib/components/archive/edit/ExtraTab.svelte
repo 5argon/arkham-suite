@@ -5,7 +5,7 @@ campaign-data's curated choices), and the side stories played inside the campaig
 -->
 <script lang="ts">
 	import type { CampaignLog } from '@5argon/arkham-campaign-data';
-	import { GuideLink } from '@5argon/arkham-life-ui';
+	import { GuideLink, HelpParagraph } from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
 	import { campaignScenarios } from '$lib/campaign/records/campaign-log-source';
 	import type { LocalLog } from '$lib/campaign/records/recorded-state';
@@ -36,7 +36,7 @@ campaign-data's curated choices), and the side stories played inside the campaig
 			<CampaignQuirksLink {log} />
 			<GuideLink href="/guides/archive/extra" label={m.common_read_guide()} />
 		</div>
-		<p class="text-primary-500 mb-2 text-sm">{m.archive_extra_intro()}</p>
+		<HelpParagraph>{m.archive_extra_intro()}</HelpParagraph>
 	</div>
 	<!-- A campaign's scenarios side by side on a wide screen; a standalone's one card alone. -->
 	<div class="grid grid-cols-1 items-start gap-2 {onlyScenario ? 'max-w-xl' : 'lg:grid-cols-2'}">

@@ -1,6 +1,7 @@
 /** The standalone scenarios the Standalones home page lists: every one played, and every official
- *  one of a tracked product not played yet, by group then in release order. A joke release is never
- *  listed, played or not, and the challenge scenarios only while they are tracked. */
+ *  one not played yet whose products are all tracked (a challenge scenario's include the box it
+ *  remixes), by group then in release order. A joke release is never listed, played or not, and the
+ *  challenge scenarios only while they are tracked. */
 import { standaloneScenarios } from '@5argon/arkham-campaign-data';
 import type { Product } from '@5argon/arkham-kohaku';
 import { standaloneKey } from '../standalones/define';
@@ -9,7 +10,7 @@ import {
 	STANDALONE_GROUPS,
 	isChallengeScenario,
 	standaloneGroup,
-	standaloneProduct,
+	standaloneProducts,
 	standaloneRank,
 	type StandaloneGroup
 } from '../standalones/standalone-product';
@@ -51,7 +52,7 @@ export function standaloneTiles(
 		const key = standaloneKey(s.code, s.scenario);
 		if (
 			tiles.has(key) ||
-			!isCardTracked(standaloneProduct(s.code, s.scenario) ?? undefined, trackedProducts)
+			!standaloneProducts(s.code, s.scenario).every((p) => isCardTracked(p, trackedProducts))
 		)
 			continue;
 		tiles.set(key, {

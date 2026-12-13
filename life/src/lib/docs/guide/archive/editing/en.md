@@ -3,7 +3,7 @@ title: 'Editing a Campaign'
 order: 1
 ---
 
-The **General** tab holds most of a campaign's fields; the player count is on **Players & Decks**.
+The **General** tab holds most of a campaign's fields. The player count is on **Players & Decks**.
 
 ## Difficulty
 
@@ -45,8 +45,8 @@ When you look at older archived campaign, this "last modified date" here is your
 
 ## Draft mode
 
-While this is checked, nothing in this archive contributes to anyone's profile — it's excluded from
-profile statistics and from any compiled profile you deploy or export. Use it for a campaign you're
+While this is checked, nothing in this archive contributes to anyone's profile. It's left out of
+profile statistics and of any compiled profile you deploy or export. Use it for a campaign you're
 still setting up, or one you don't want counted yet.
 
 ## Ending only
@@ -84,18 +84,14 @@ Photos are only for you. They are saved in your `.ahlifedb`, an exported `.ahlif
 
 ## Player count
 
-How many players this campaign should be considered as, for your profile and the campaign widgets.
+How many players the campaign counts as, for the profile and the campaign widgets.
 
-The players and decks you add **imply** a count, but don't fix it — so you control it here:
+- **Auto**, the default, is the number of players added to the campaign, up to 4.
+- **1 / 2 / 3 / 4** sets it by hand, for when people dropped in and out or you played at another
+  count than the players added.
+- **Unspecified** records no player count.
 
-- **Auto** (default) — the number of players added to this campaign, capped at 4. Good for the common
-  case.
-- **1 / 2 / 3 / 4** — an explicit override. Use this when people dropped in and out, or you actually
-  played at a lower (or different) count than the bodies present imply.
-- **Unspecified** — deliberately record no player count.
-
-"Auto" is resolved to a concrete number when your profile is compiled, so a later change to the
-participants is reflected the next time it rebuilds.
+Auto is worked out when the profile is compiled, so adding or removing a player changes it next time.
 
 ## Adding and removing decks
 
@@ -107,17 +103,18 @@ The **Players & Decks** tab adds decks three ways.
 
 A standalone keeps only the latest version of each deck.
 
-A deck's remove button asks what to do with it. **Move to No Player** keeps it in the database as a detached deck of no player, so it no longer counts toward the profile of the player it had here. **Delete** takes it out of the database for good.
+A deck's remove button asks what to do with it. **Move to No Player** keeps it in the database as a detached deck of no player, so it no longer counts toward the profile of the player it had here. **Delete** takes it out of the database for good. An investigator-only deck can only be deleted.
 
 ## Trauma, death, and insanity
 
 Each deck in a campaign can record what the campaign left its investigator with at the end: their
 physical and mental trauma, and whether it killed them, drove them insane or devoured them. Press the
-heart button under a deck in **Decks** to set them.
+heart button under a deck in **Players & Decks** to set them.
 
-As in the rules and ArkhamCards, physical trauma that reaches the investigator's health kills them,
-and mental trauma that reaches their sanity drives them insane, without picking it. Lower the trauma
-and they are back. Killed, driven insane or devoured picked by hand stays, whatever their trauma.
+Trauma goes up to the investigator's health and sanity. Death and insanity starts on **Auto**. As in
+the rules and ArkhamCards, physical trauma that reaches their health kills them, and mental trauma
+that reaches their sanity drives them insane, and Auto shows which. Lower the trauma and they are
+back. Killed, driven insane or devoured picked by hand stays, whatever their trauma.
 
 A profile shows them on its Investigators pages, in **Death and Insanity** and **Trauma** side by
 side, and on each investigator's page, where their portrait in **Death and Insanity** fades to sepia

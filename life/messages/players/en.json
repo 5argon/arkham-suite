@@ -8,7 +8,7 @@
 	"players_show_all": "Show all players ({count})",
 	"players_show_starred": "Show starred only",
 	"players_groups": "Play Groups",
-	"players_groups_help": "Play groups bundle several players together so you can view a shared profile across everyone's campaigns (coming soon). A player can belong to any number of groups.",
+	"players_groups_help": "Play groups bundle several players together so you can view a shared profile across everyone's campaigns. A player can belong to any number of groups.",
 	"players_groups_empty": "No play groups yet.",
 	"players_guests": "Guests",
 	"players_guests_help": "Guests are people who played in your campaigns and standalones without being a player here. They are added while editing a campaign. A removed player who played moves here. When a guest starts their own database, change their player code to the one there so shared files match them.",

@@ -28,7 +28,7 @@
 	"framework_add_row": "Add row",
 	"framework_moving_row_hint": "Moving the highlighted row. Choose where to drop it.",
 	"framework_cancel": "Cancel",
-	"framework_no_rows_yet": "No rows yet. Use the “Add row” button below to place widgets.",
+	"framework_no_rows_yet": "No rows yet. Use the \"Add row\" button below to place widgets.",
 	"framework_full_width_row": "Full-width row",
 	"framework_split_row": "Split row",
 	"framework_move_row": "Move row",

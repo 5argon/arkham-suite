@@ -11,7 +11,14 @@ import {
 import { syntheticEndingText } from '$lib/campaign/outcomes/clear-status';
 import { cleanEntryText, cleanGlyphText } from '$lib/campaign/utils/entry-text';
 import { resolveProfileSettings } from '$lib/campaign/profile/profile-settings';
-import { familyScenarioMeta, familyScenarioNames } from '$lib/campaign/records/campaign-family';
+import {
+	achievementFamilyOf,
+	baseFamilyOf,
+	familyScenarioMeta,
+	familyScenarioNames,
+	returnToCodeFor
+} from '$lib/campaign/records/campaign-family';
+import { GROUPED_CAMPAIGNS } from '$lib/campaign/utils/campaign-group';
 import { scenarioName } from '$lib/campaign/records/campaign-log-source';
 import { scenarioDisplayName } from '$lib/campaign/stats/scenario-xp';
 import type { ProfilePayload } from '$lib/profile/profile-types';
@@ -22,12 +29,38 @@ import { familyName } from './record-names';
 function entryText(code: string, key: string): string {
 	const synthetic = syntheticEndingText(key);
 	if (synthetic !== null) return synthetic;
-	return cleanEntryText(getCampaignLog(code)?.en.entries?.[key]?.text ?? key);
+	// A combined Return-to play's ending can be one only the Return-to box has.
+	const returnTo = returnToCodeFor(code);
+	const text =
+		getCampaignLog(code)?.en.entries?.[key]?.text ??
+		(returnTo ? getCampaignLog(returnTo)?.en.entries?.[key]?.text : undefined);
+	return cleanEntryText(text ?? key);
 }
 
+/** Each family's achievement text, a Return-to box's own included under its base campaign for a
+ *  profile that combines them. Where both list one, the longer item list wins, as the builder chose. */
+const ACHIEVEMENT_EN = (() => {
+	const out = new Map<string, Map<string, { en: EnAchievement; items: number }>>();
+	const add = (family: string, id: string, en: EnAchievement, items: number) => {
+		const map = out.get(family) ?? new Map<string, { en: EnAchievement; items: number }>();
+		out.set(family, map);
+		const seen = map.get(id);
+		if (!seen || items > seen.items) map.set(id, { en, items });
+	};
+	for (const campaign of GROUPED_CAMPAIGNS) {
+		const log = getCampaignLog(campaign);
+		if (!log) continue;
+		for (const a of achievementsFor(log)) {
+			const items = a.def.items?.length ?? 0;
+			add(achievementFamilyOf(log, a.def.family), a.def.id, a.en, items);
+			add(baseFamilyOf(log), a.def.id, a.en, items);
+		}
+	}
+	return out;
+})();
+
 function achievementEn(family: string): Map<string, EnAchievement> {
-	const log = getCampaignLog(family);
-	return new Map(log ? achievementsFor(log).map((a) => [a.def.id, a.en]) : []);
+	return new Map([...(ACHIEVEMENT_EN.get(family) ?? [])].map(([id, v]) => [id, v.en]));
 }
 
 function withFamilyName<T extends { family: string }>(rows: T[]): (T & { name: string })[] {

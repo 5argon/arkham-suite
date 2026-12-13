@@ -80,7 +80,7 @@ A campaign played on a difficulty you don't track counts toward nothing its camp
 
 ### Return-to Campaigns
 
-**Combine recorded Return-to campaigns with their original campaign** treats a Return-to play as a play of its original campaign. There is one campaign page with the Return-to scenarios and endings added, and no separate Return-to pages. It is off to start.
+**Combine recorded Return-to campaigns with their original campaign** treats a Return-to play as a play of its original campaign. There is one campaign page with the Return-to scenarios and endings added, and no separate Return-to pages. It is on to start.
 
 ![Campaign Overview with Return-to plays apart in their own row, then combined with their original campaigns](./return-to.webp)
 
@@ -92,7 +92,16 @@ A campaign played on a difficulty you don't track counts toward nothing its camp
 
 A Scenario Pack can be played on its own in Standalone Mode or as a side-story in a campaign, where the decks bring the campaign's experience and chaos bag. A scenario's page counts both. **Track Standalone Mode / Side-story separately** puts a switch on every standalone widget between Standalone Mode + Side-story and Standalone Mode Only. One switch moves them all, on every Standalones page. The Standalones page also gets Investigator Usage and Player Card Usage of the decks played in Standalone Mode. It is off to start.
 
-**Track challenge scenarios** counts the challenge scenarios of Chapter 1 and Chapter 2, whichever products you track. Off, their plays leave the standalones and they leave the lists. It is on to start. These options show only with the Standalones section.
+**Track challenge scenarios** counts the challenge scenarios of Chapter 1 and Chapter 2. Most come with the Parallel Investigators product, and Where There's Smoke, There's Fire with the 2026 Core Set. Off, their plays leave the standalones and they leave the lists, even with those products tracked. It is on to start. These options show only with the Standalones section.
+
+A challenge scenario not played yet shows only when the product it remixes is tracked too.
+
+- **Read or Die** and **All or Nothing**: The Dunwich Legacy
+- **By the Book**: Revised Core Set
+- **Bad Blood** and **Relics of the Past**: The Forgotten Age
+- **Red Tide Rising**: The Innsmouth Conspiracy
+- **Laid to Rest**: The Circle Undone
+- **Enthralling Encore**: The Path to Carcosa
 
 ### Trauma, Death, and Insanity
 
@@ -150,7 +159,7 @@ Which player cards an investigator's pages count.
 - **Chapter 1 investigators count only Chapter 1 player cards**
 - **Chapter 2 investigators count only Chapter 2 player cards**
 
-Both are off to start.
+Both are on to start.
 
 ![Daniela Reyes (Chapter 2) counting every player card, then only Chapter 2 player cards](./chapters.webp)
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { Product } from '@5argon/arkham-kohaku';
 import {
 	DEFAULT_NEW_DATABASE_ANSWERS as DEFAULTS,
+	coverageQuestions,
 	newDatabaseSettings,
 	newDatabaseSteps,
 	type NewDatabaseAnswers
@@ -13,49 +14,45 @@ describe('the new database questions', () => {
 	it('walk every step by default', () => {
 		expect(newDatabaseSteps(DEFAULTS, false)).toEqual([
 			'spoilers',
+			'difficulty',
 			'shows',
 			'privacy',
 			'products',
-			'chapterOne',
-			'chapterTwo',
-			'standalones',
-			'difficulty'
+			'coverage',
+			'standalones'
 		]);
 	});
 
 	it('skip what no longer matters', () => {
-		// A profile of player cards only: no campaign questions; the chapter steps ask about cards.
+		// A profile of player cards only: no standalone questions.
 		expect(newDatabaseSteps(with_({ shows: 'cards' }), false)).toEqual([
 			'spoilers',
+			'difficulty',
 			'shows',
 			'privacy',
 			'products',
-			'chapterOne',
-			'chapterTwo'
+			'coverage'
 		]);
-		// Tracking only Chapter 1: no Chapter 2 step, and with campaigns hidden nothing left to ask in it.
-		expect(newDatabaseSteps(with_({ tracked: 'one' }), false)).toEqual([
-			'spoilers',
-			'shows',
-			'privacy',
-			'products',
-			'chapterOne',
-			'standalones',
-			'difficulty'
-		]);
-		expect(newDatabaseSteps(with_({ tracked: 'one', shows: 'cards' }), false)).toEqual([
-			'spoilers',
-			'shows',
-			'privacy',
-			'products'
-		]);
+		// The tracked products never take Coverage Settings away.
+		expect(newDatabaseSteps(with_({ tracked: 'one', shows: 'cards' }), false)).toContain(
+			'coverage'
+		);
+		expect(newDatabaseSteps(with_({ tracked: 'two' }), false)).toContain('coverage');
 		// The player-cards-only build has no campaigns at all.
-		expect(newDatabaseSteps(DEFAULTS, true)).toEqual([
-			'privacy',
-			'products',
-			'chapterOne',
-			'chapterTwo'
-		]);
+		expect(newDatabaseSteps(DEFAULTS, true)).toEqual(['privacy', 'products', 'coverage']);
+	});
+
+	it('ask Coverage Settings by what the profile shows', () => {
+		expect(coverageQuestions(DEFAULTS, false)).toEqual({ returnTo: true, chapterCards: true });
+		expect(coverageQuestions(with_({ shows: 'cards' }), false)).toEqual({
+			returnTo: false,
+			chapterCards: true
+		});
+		expect(coverageQuestions(with_({ shows: 'campaigns' }), false)).toEqual({
+			returnTo: true,
+			chapterCards: false
+		});
+		expect(coverageQuestions(DEFAULTS, true)).toEqual({ returnTo: false, chapterCards: true });
 	});
 
 	it('turn the answers into settings', () => {
@@ -64,9 +61,10 @@ describe('the new database questions', () => {
 				shows: 'cards',
 				dates: 'year',
 				tracked: 'two',
-				combineReturnTo: true,
-				chapterTwoCardsOnly: true,
+				combineReturnTo: false,
+				chapterOneCardsOnly: false,
 				showStandalones: false,
+				trackChallenges: false,
 				tiers: ['hard']
 			}),
 			false
@@ -77,10 +75,11 @@ describe('the new database questions', () => {
 			stripCampaignNames: false,
 			stripDeckNames: false,
 			dateDetail: 'year',
-			combineReturnTo: true,
+			combineReturnTo: false,
 			chapterOneCardsOnly: false,
 			chapterTwoCardsOnly: true,
 			showStandalones: false,
+			trackChallenges: false,
 			trackedDifficulties: ['hard']
 		});
 		expect(s.untrackedProducts).toContain(Product.RevisedCoreSet);

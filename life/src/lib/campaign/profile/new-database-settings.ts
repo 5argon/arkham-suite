@@ -26,6 +26,8 @@ export interface NewDatabaseAnswers {
 	showStandalones: boolean;
 	/** Standalone Mode plays counted apart from side stories too. */
 	separateStandaloneMode: boolean;
+	/** The challenge scenarios listed, with the products they come with tracked. */
+	trackChallenges: boolean;
 	tiers: Difficulty[];
 }
 
@@ -35,60 +37,46 @@ export const DEFAULT_NEW_DATABASE_ANSWERS: NewDatabaseAnswers = {
 	deckNames: true,
 	dates: 'day',
 	tracked: 'both',
-	combineReturnTo: false,
-	chapterOneCardsOnly: false,
-	chapterTwoCardsOnly: false,
+	combineReturnTo: true,
+	chapterOneCardsOnly: true,
+	chapterTwoCardsOnly: true,
 	showStandalones: true,
 	separateStandaloneMode: false,
+	trackChallenges: true,
 	tiers: ['standard', 'hard']
 };
 
 export type NewDatabaseStep =
-	| 'spoilers'
-	| 'shows'
-	| 'privacy'
-	| 'products'
-	| 'chapterOne'
-	| 'chapterTwo'
-	| 'standalones'
-	| 'difficulty';
+	'spoilers' | 'shows' | 'privacy' | 'products' | 'coverage' | 'standalones' | 'difficulty';
 
-const tracksChapter = (tracked: TrackedChapters, chapter: 1 | 2) =>
-	tracked === 'both' || tracked === (chapter === 1 ? 'one' : 'two');
-
-/** What each chapter step asks, given the answers so far; a step that asks nothing is skipped. */
-export function chapterQuestions(
+/** What the Coverage Settings step asks, given what the profile shows: Return-to campaigns with the
+ *  campaigns, and which chapter's player cards each chapter's investigators count with the cards. */
+export function coverageQuestions(
 	a: NewDatabaseAnswers,
-	chapter: 1 | 2,
 	playerCardsOnly: boolean
-): { returnTo: boolean; otherChapterCards: boolean } {
-	const campaigns = !playerCardsOnly && a.shows !== 'cards';
-	const cards = a.shows !== 'campaigns';
+): { returnTo: boolean; chapterCards: boolean } {
 	return {
-		returnTo: campaigns && chapter === 1,
-		otherChapterCards: cards && tracksChapter(a.tracked, chapter === 1 ? 2 : 1)
+		returnTo: !playerCardsOnly && a.shows !== 'cards',
+		chapterCards: a.shows !== 'campaigns'
 	};
 }
 
 /** The steps the answers so far lead through, in order. The spoiler warning comes first whatever
- *  the profile shows: the campaign archive shows every log entry and ending a campaign can have. A
- *  player-cards-only build has no campaign archive, so it skips both. */
+ *  the profile shows: the campaign archive shows every log entry and ending a campaign can have.
+ *  The tracked difficulty levels follow it, asked before what the profile shows. A
+ *  player-cards-only build has no campaign archive, so it skips all three. Coverage Settings always
+ *  has something to ask, whatever products are tracked. */
 export function newDatabaseSteps(
 	a: NewDatabaseAnswers,
 	playerCardsOnly: boolean
 ): NewDatabaseStep[] {
 	const campaigns = !playerCardsOnly && a.shows !== 'cards';
-	const asks = (chapter: 1 | 2) => {
-		const q = chapterQuestions(a, chapter, playerCardsOnly);
-		return tracksChapter(a.tracked, chapter) && (q.returnTo || q.otherChapterCards);
-	};
 	return [
-		...(playerCardsOnly ? [] : (['spoilers', 'shows'] as const)),
+		...(playerCardsOnly ? [] : (['spoilers', 'difficulty', 'shows'] as const)),
 		'privacy',
 		'products',
-		...(asks(1) ? (['chapterOne'] as const) : []),
-		...(asks(2) ? (['chapterTwo'] as const) : []),
-		...(campaigns ? (['standalones', 'difficulty'] as const) : [])
+		'coverage',
+		...(campaigns ? (['standalones'] as const) : [])
 	];
 }
 
@@ -117,6 +105,7 @@ export function newDatabaseSettings(
 		chapterTwoCardsOnly: a.chapterTwoCardsOnly,
 		showStandalones: a.showStandalones,
 		separateStandaloneMode: a.showStandalones && a.separateStandaloneMode,
+		trackChallenges: a.trackChallenges,
 		trackedDifficulties: [...a.tiers]
 	};
 }

@@ -13,7 +13,8 @@
 		InnerHeading,
 		RadioButtons,
 		SectionSeparator,
-		TextButton
+		TextButton,
+		HelpParagraph
 	} from '@5argon/arkham-life-ui';
 	import { ProductIcon } from '@5argon/arkham-icon';
 	import { awardStars } from '$lib/campaign/decks/card-views';
@@ -350,7 +351,7 @@
 		{#if !playerCardsOnly}
 			<section>
 				<SectionSeparator title={m.settings_shows_title()} />
-				<p class="text-primary-500 mb-2 text-sm">{m.settings_shows_description()}</p>
+				<HelpParagraph>{m.settings_shows_description()}</HelpParagraph>
 				<SettingPreviews>
 					<SettingPreview
 						src={shot(`shows-c${bit(showCampaigns)}p${bit(showPlayerCards)}`)}
@@ -377,11 +378,9 @@
 		<section>
 			<SectionSeparator title={m.settings_counted_title()} />
 			<!-- A player-cards-only build has no campaigns behind its counts. -->
-			<p class="text-primary-500 mb-2 text-sm">
-				{playerCardsOnly
-					? m.settings_counted_description_player_cards()
-					: m.settings_counted_description()}
-			</p>
+			<HelpParagraph>
+				{m.settings_counted_description()}
+			</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview
 					src={shot(`counted-decks-${onOff(showCountedDecks)}`)}
@@ -417,7 +416,7 @@
 		{#if !playerCardsOnly}
 			<section>
 				<SectionSeparator title={m.settings_log_only_title()} />
-				<p class="text-primary-500 mb-2 text-sm">{m.settings_log_only_description()}</p>
+				<HelpParagraph>{m.settings_log_only_description()}</HelpParagraph>
 				<SettingPreviews>
 					<SettingPreview src={shot(`logonly-${onOff(logOnly)}`)} variants={LOG_ONLY_SHOTS} />
 				</SettingPreviews>
@@ -432,7 +431,7 @@
 
 		<section>
 			<SectionSeparator title={m.settings_solo_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_solo_description()}</p>
+			<HelpParagraph>{m.settings_solo_description()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview src={shot(`solo-${onOff(separateSolo)}`)} variants={SOLO_SHOTS} />
 				{#if separateSolo && !playerCardsOnly}
@@ -477,11 +476,9 @@
 
 		<section>
 			<SectionSeparator title={m.settings_names_title()} />
-			<p class="text-primary-500 mb-2 text-sm">
-				{playerCardsOnly
-					? m.settings_names_description_player_cards()
-					: m.settings_names_description()}
-			</p>
+			<HelpParagraph>
+				{m.settings_names_description()}
+			</HelpParagraph>
 			<SettingPreviews>
 				{#if !playerCardsOnly}
 					<SettingPreview
@@ -531,7 +528,7 @@
 		{#if widgetEditing}
 			<section>
 				<SectionSeparator title={m.settings_layouts_title()} />
-				<p class="text-primary-500 mb-2 text-sm">{m.settings_layouts_description()}</p>
+				<HelpParagraph>{m.settings_layouts_description()}</HelpParagraph>
 				<Checkbox
 					small
 					label={m.settings_always_default_layouts()}
@@ -543,7 +540,7 @@
 	{:else if tab === 'campaigns'}
 		<section>
 			<SectionSeparator title={m.settings_tiers_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_tiers_description()}</p>
+			<HelpParagraph>{m.settings_tiers_description()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview
 					src={tiersShot(ALL_DIFFICULTIES.filter((t) => trackedDifficulties.has(t)))}
@@ -564,7 +561,7 @@
 
 		<section>
 			<SectionSeparator title={m.settings_player_counts_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_player_counts_description()}</p>
+			<HelpParagraph>{m.settings_player_counts_description()}</HelpParagraph>
 			<div class="flex flex-wrap gap-x-4 gap-y-2">
 				{#each [1, 2, 3, 4] as n (n)}
 					<Checkbox
@@ -579,7 +576,7 @@
 
 		<section>
 			<SectionSeparator title={m.settings_return_to_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_return_to_description()}</p>
+			<HelpParagraph>{m.settings_return_to_description()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview src={returnToShot(combineReturnTo)} variants={RETURN_TO_SHOTS} />
 			</SettingPreviews>
@@ -593,7 +590,7 @@
 
 		<section>
 			<SectionSeparator title={m.settings_standalones_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_standalones_description()}</p>
+			<HelpParagraph>{m.settings_standalones_description()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview
 					src={shot(`standalones-${onOff(showStandalones)}`)}
@@ -632,12 +629,26 @@
 						bind:checked={trackChallenges}
 						onChange={changed}
 					/>
+					<p class="text-primary-500 mt-1 text-xs">
+						{m.settings_track_challenges_description()}
+					</p>
+				</div>
+				<div class="mt-2">
+					<Checkbox
+						small
+						disabled
+						label={m.settings_track_campaign_scenarios_as_standalone()}
+						checked={false}
+					/>
+					<p class="text-primary-500 mt-1 text-xs">
+						{m.settings_track_campaign_scenarios_as_standalone_description()}
+					</p>
 				</div>
 			{/if}
 		</section>
 		<section>
 			<SectionSeparator title={m.settings_trauma_death_insanity_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_trauma_death_insanity_description()}</p>
+			<HelpParagraph>{m.settings_trauma_death_insanity_description()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview src={shot(`trauma-${onOff(showTrauma)}`)} variants={TRAUMA_SHOTS} />
 				<SettingPreview
@@ -655,7 +666,7 @@
 		</section>
 		<section>
 			<SectionSeparator title={m.settings_log_sheets_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_log_sheets_description()}</p>
+			<HelpParagraph>{m.settings_log_sheets_description()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview
 					src={shot(`log-sheets-${onOff(showLogSheets)}`)}
@@ -675,7 +686,7 @@
 		</section>
 		<section>
 			<SectionSeparator title={m.settings_killed_insane_photos_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_killed_insane_photos_description()}</p>
+			<HelpParagraph>{m.settings_killed_insane_photos_description()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview
 					src={shot(`killed-insane-${onOff(killedAndInsanePhotos)}`)}
@@ -691,7 +702,7 @@
 		</section>
 		<section>
 			<SectionSeparator title={m.settings_outcomes_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_outcomes_description()}</p>
+			<HelpParagraph>{m.settings_outcomes_description()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview
 					src={shot(`scenario-outcomes-${onOff(showScenarioOutcomes)}`)}
@@ -721,7 +732,7 @@
 		</section>
 		<section>
 			<SectionSeparator title={m.settings_achievements_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_achievements_description()}</p>
+			<HelpParagraph>{m.settings_achievements_description()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview
 					src={shot(`achievements-${onOff(showAchievements)}`)}
@@ -760,7 +771,7 @@
 	{:else if tab === 'cards'}
 		<section>
 			<SectionSeparator title={m.settings_taboo_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_taboo_description()}</p>
+			<HelpParagraph>{m.settings_taboo_description()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview src={shot(`taboo-bc-${onOff(countLatestTaboo)}`)} variants={TABOO_SHOTS} />
 			</SettingPreviews>
@@ -774,7 +785,7 @@
 
 		<section>
 			<SectionSeparator title={m.settings_chapters_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_chapters_description()}</p>
+			<HelpParagraph>{m.settings_chapters_description()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview
 					src={shot(`ch1-${onOff(chapterOneCardsOnly)}`)}
@@ -805,7 +816,7 @@
 
 		<section>
 			<SectionSeparator title={m.settings_checkboxes_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_checkboxes_description()}</p>
+			<HelpParagraph>{m.settings_checkboxes_description()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview src={shot(`split-${onOff(splitLevels)}`)} variants={SPLIT_SHOTS} />
 				{#if tracked.has(Product.ParallelInvestigators)}
@@ -835,7 +846,7 @@
 
 		<section>
 			<SectionSeparator title={m.settings_awards_title()} />
-			<p class="text-primary-500 mb-2 text-sm">{m.settings_awards_description()}</p>
+			<HelpParagraph>{m.settings_awards_description()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview
 					src={coverageShot('cards', coverageAwards, STARS_ONLY)}
@@ -895,7 +906,7 @@
 			</div>
 		</section>
 	{:else}
-		<p class="text-primary-500 text-sm">{m.settings_tracked_products_description()}</p>
+		<HelpParagraph>{m.settings_tracked_products_description()}</HelpParagraph>
 		{#each PRODUCT_CHAPTERS as chapter (chapter.title)}
 			{@const chapterProducts = chapter.groups.flatMap((g) => g.products)}
 			{@const chapterTracked = chapterProducts.filter((p) => tracked.has(p)).length}
