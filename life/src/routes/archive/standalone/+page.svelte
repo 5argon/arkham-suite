@@ -51,6 +51,7 @@
 	<PageLead
 		title={m.archive_standalone_list_title()}
 		description={m.archive_standalone_list_description()}
+		guide={{ href: '/guides/archive', label: m.common_read_guide() }}
 	/>
 
 	<div class="mb-6 flex flex-wrap justify-center gap-3">

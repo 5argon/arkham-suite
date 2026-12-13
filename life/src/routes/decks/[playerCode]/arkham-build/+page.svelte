@@ -29,7 +29,11 @@
 			onClick={noPlayer ? decksHref(null) : `/decks/${playerCode}`}
 		/>
 	</div>
-	<PageLead title={m.decks_arkham_build_title()} description={m.decks_arkham_build_description()} />
+	<PageLead
+		title={m.decks_arkham_build_title()}
+		description={m.decks_arkham_build_description()}
+		guide={{ href: '/guides/decks/arkham-build', label: m.common_read_guide() }}
+	/>
 
 	<DatabaseGate>
 		{#snippet children(doc)}

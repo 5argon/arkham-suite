@@ -58,7 +58,11 @@
 		<BackButton label={m.common_home()} onClick="/" />
 	</div>
 
-	<PageLead title={m.database_title()} description={m.database_description()} />
+	<PageLead
+		title={m.database_title()}
+		description={m.database_description()}
+		guide={{ href: '/guides/concepts/database', label: m.common_read_guide() }}
+	/>
 
 	{#if databaseStore.status === 'error'}
 		<!-- The stored database can't be opened: only loading a file or deleting it can help. -->

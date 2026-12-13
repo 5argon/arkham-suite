@@ -13,7 +13,11 @@
 	<div class="mb-4">
 		<BackButton label={m.archive_title()} onClick="/archive" />
 	</div>
-	<PageLead title={m.archive_photos_title()} description={m.archive_photos_description()} />
+	<PageLead
+		title={m.archive_photos_title()}
+		description={m.archive_photos_description()}
+		guide={{ href: '/guides/archive/editing#photo', label: m.common_read_guide() }}
+	/>
 	<DatabaseGate>
 		{#snippet children(doc)}<PhotoWall {doc} />{/snippet}
 	</DatabaseGate>

@@ -32,6 +32,8 @@ the page owns the draft, and the modal is open while there is one.
 
 	const others = $derived(roster.filter((p) => p.playerCode !== draft?.playerCode));
 	const otherGroups = $derived(groups.filter((g) => g.playerCode !== draft?.playerCode));
+	/** Whether the sub-profiles go along with a play group's profile, not a player's. */
+	const ofPlayGroup = $derived(groups.some((g) => g.playerCode === draft?.playerCode));
 	const membersOf = (g: LocalPlayGroup) =>
 		g.memberCodes.flatMap((playerCode) => {
 			const member = roster.find((p) => p.playerCode === playerCode);
@@ -65,7 +67,9 @@ the page owns the draft, and the modal is open while there is one.
 	{#if draft}
 		<div class="flex flex-col gap-4 py-2">
 			<p class="text-primary-700 dark:text-primary-200 text-sm">
-				{m.players_sub_profiles_description({ name: draft.name })}
+				{ofPlayGroup
+					? m.players_sub_profiles_description_play_group({ name: draft.name })
+					: m.players_sub_profiles_description({ name: draft.name })}
 			</p>
 			{#if otherGroups.length}
 				<section>

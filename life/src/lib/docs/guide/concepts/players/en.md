@@ -38,8 +38,6 @@ Every campaign, deck, play group and sub-profile follows the new code. Export th
 
 A code someone else in your database already has is refused. When you add a player who already has a code in another database, type it in **Player code** so files that recorded them still match.
 
-Changing a player's code breaks links to a profile you shared with the old code. Compile and share the profile again.
-
 ## Play Groups
 
 Once you have a few players in your `.ahlifedb`, you can bundle some of them into a **play group**. A play group is just a name (like "The Usual Group") and a list of members picked from your players. A player can be in as many groups as you want.

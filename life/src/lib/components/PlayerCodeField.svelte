@@ -13,11 +13,8 @@ database. The caller checks it with `checkPlayerCode` and passes the result; nul
 		label: string;
 		placeholder?: string;
 		check: PlayerCodeCheck | null;
-		/** Shown under a usable code that differs from `current`. */
-		changeNote?: string;
-		current?: string;
 	}
-	let { value = $bindable(), label, placeholder, check, changeNote, current }: Props = $props();
+	let { value = $bindable(), label, placeholder, check }: Props = $props();
 
 	const problem = $derived.by(() => {
 		if (!check || check.ok) return null;
@@ -27,14 +24,11 @@ database. The caller checks it with `checkPlayerCode` and passes the result; nul
 		if (kind === 'guest') return m.players_code_taken_guest({ name });
 		return m.players_code_taken_player({ name });
 	});
-	const changed = $derived(!!check?.ok && current !== undefined && check.playerCode !== current);
 </script>
 
 <div>
 	<TextInput {label} bind:value {placeholder} />
 	{#if problem}
 		<p class="mt-1 text-xs text-red-600 dark:text-red-400">{problem}</p>
-	{:else if changed && changeNote}
-		<p class="text-primary-600 dark:text-primary-300 mt-1 text-xs">{changeNote}</p>
 	{/if}
 </div>

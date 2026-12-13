@@ -58,7 +58,11 @@
 	<div class="mb-4">
 		<BackButton label={m.common_home()} onClick="/" />
 	</div>
-	<PageLead description={m.archive_description()} title={m.archive_title()} />
+	<PageLead
+		description={m.archive_description()}
+		title={m.archive_title()}
+		guide={{ href: '/guides/archive', label: m.common_read_guide() }}
+	/>
 
 	<div class="mb-6 flex flex-wrap justify-center gap-3">
 		<Button

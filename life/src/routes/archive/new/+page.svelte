@@ -31,7 +31,11 @@
 		<BackButton label={m.common_back()} onClick="/archive" />
 	</div>
 
-	<PageLead title={m.archive_new_title()} description={m.archive_new_description()} />
+	<PageLead
+		title={m.archive_new_title()}
+		description={m.archive_new_description()}
+		guide={{ href: '/guides/archive', label: m.common_read_guide() }}
+	/>
 
 	<DatabaseGate>
 		{#if submitting}

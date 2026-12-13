@@ -71,7 +71,11 @@
 	<div class="mb-4">
 		<BackButton label={m.common_home()} onClick="/" />
 	</div>
-	<PageLead title={m.settings_title()} description={m.settings_description()} />
+	<PageLead
+		title={m.settings_title()}
+		description={m.settings_description()}
+		guide={{ href: '/guides/compile-settings', label: m.common_read_guide() }}
+	/>
 
 	<DatabaseGate>
 		<div class="mb-4">

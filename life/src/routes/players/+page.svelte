@@ -184,7 +184,11 @@
 		<BackButton label={m.common_home()} onClick="/" />
 	</div>
 
-	<PageLead title={m.players_title()} description={m.players_description()} />
+	<PageLead
+		title={m.players_title()}
+		description={m.players_description()}
+		guide={{ href: '/guides/concepts/players', label: m.common_read_guide() }}
+	/>
 
 	<DatabaseGate>
 		{#if databaseStore.doc}
@@ -264,7 +268,7 @@
 				<SectionSeparator title={m.players_guests()} />
 				<HelpParagraph>{m.players_guests_help()}</HelpParagraph>
 				{#if guests.length}
-					<div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+					<div class="grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] gap-2">
 						{#each guests as g (g.playerCode)}
 							<ListRow dense>
 								<div class="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -273,7 +277,8 @@
 										card={cardByCode(g.iconCardCode) ?? null}
 										size="sm"
 									/>
-									<span class="text-primary-600 dark:text-primary-300 pl-9.5 font-mono text-xs"
+									<span
+										class="text-primary-600 dark:text-primary-300 pl-9.5 font-mono text-xs whitespace-nowrap"
 										>{g.playerCode}</span
 									>
 								</div>
@@ -314,8 +319,6 @@
 					bind:value={identity.code}
 					placeholder={identity.playerCode ? undefined : m.players_code_blank_new()}
 					check={identityCheck}
-					current={identity.playerCode ?? undefined}
-					changeNote={m.players_code_change_note()}
 				/>
 			</PlayerIdentityForm>
 		</div>

@@ -30,6 +30,7 @@
 	<PageLead
 		title={m.archive_new_standalone()}
 		description={m.archive_new_standalone_description()}
+		guide={{ href: '/guides/archive', label: m.common_read_guide() }}
 	/>
 
 	<DatabaseGate>
