@@ -51,12 +51,12 @@ The `size` prop controls how large the circle and text appear.
 
 <div class={['flex items-center', size === 'xs' && 'min-w-0', gapClass]}>
 	{#if card}
-		<span class={circleWrapClass}>
+		<span class={['shrink-0', circleWrapClass]}>
 			<CardCircle {card} size={size === 'xs' ? 'xs' : 'sm'} />
 		</span>
 	{:else}
 		<div
-			class="border-primary-400 dark:border-primary-600 rounded-full border-2 opacity-30 {size ===
+			class="border-primary-400 dark:border-primary-600 shrink-0 rounded-full border-2 opacity-30 {size ===
 			'xs'
 				? 'h-5 w-5'
 				: 'h-8 w-8'}"
