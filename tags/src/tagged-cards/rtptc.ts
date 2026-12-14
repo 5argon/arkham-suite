@@ -59,7 +59,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeChaosReveal.ChaosRevealMore },
       { type: TagTypeChaosEffect.ChaosEffectResolveChoose },
-      { type: TagTypeTraitSupport.TraitSupportFirearm },
+      { type: TagTypeTraitSupport.TraitSupportFirearm, cardType: "asset" },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
     ],
   },

@@ -188,8 +188,8 @@ const taggedCards: TaggedCard[] = [
     icons: ["wild"],
     tags: [
       { type: TagTypeControl.ControlTransferAsset },
-      { type: TagTypeTraitSupport.TraitSupportAlly },
-      { type: TagTypeTraitSupport.TraitSupportItem },
+      { type: TagTypeTraitSupport.TraitSupportAlly, cardType: "asset" },
+      { type: TagTypeTraitSupport.TraitSupportItem, cardType: "asset" },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeGainResource.GainResourceMoveInvestigator },
     ],
@@ -638,7 +638,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckSearch.DeckSearchInvestigator, range: { type: "top", cards: 9 }, yours: true },
       { type: TagTypePlayArea.PlayAreaIntoPlayFromDeck, trait: "Ally", cardType: "asset" },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
-      { type: TagTypeTraitSupport.TraitSupportAlly },
+      { type: TagTypeTraitSupport.TraitSupportAlly, cardType: "asset" },
     ],
   },
   {
@@ -869,7 +869,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeDeckSearch.DeckSearchYou, range: { type: "top", cards: 9 } },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
-      { type: TagTypeTraitSupport.TraitSupportWeapon },
+      { type: TagTypeTraitSupport.TraitSupportWeapon, cardType: "asset" },
     ],
   },
   {
@@ -1283,7 +1283,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "agility"],
     tags: [
       { type: TagTypeCostFree.CostFreeSpendResource, value: 1 },
-      { type: TagTypeTraitSupport.TraitSupportItem },
+      { type: TagTypeTraitSupport.TraitSupportItem, cardType: "asset" },
       { type: TagTypeGainKeyword.GainKeywordFastOther },
     ],
   },
@@ -1376,7 +1376,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypePlayArea.PlayAreaFromInvestigator },
       { type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard, trait: "Ally", cardType: "asset" },
-      { type: TagTypeTraitSupport.TraitSupportAlly },
+      { type: TagTypeTraitSupport.TraitSupportAlly, cardType: "asset" },
       { type: TagTypeRecursion.RecursionAsset },
     ],
   },

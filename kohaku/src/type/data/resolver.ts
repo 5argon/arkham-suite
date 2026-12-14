@@ -34,11 +34,17 @@ export class CardResolver {
       const resolveCode = (code: CardCode): Card | undefined => this.cards.get(code);
       
       // Helper to safely resolve a card name to a card
-      const nameToCardMap = new Map<string, Card>();
+      const nameToCardsMap = new Map<string, Card[]>();
       for (const card of this.cards.values()) {
-        nameToCardMap.set(card.name, card);
+        const named = nameToCardsMap.get(card.name);
+        if (named) named.push(card);
+        else nameToCardsMap.set(card.name, [card]);
       }
-      const resolveName = (name: string): Card | undefined => nameToCardMap.get(name);
+      // A reprint shares the name, so the bonded card's own product wins, then the first printing.
+      const resolveBondedName = (name: string, from: Card): Card | undefined => {
+        const named = nameToCardsMap.get(name);
+        return named?.find((c) => c.product === from.product) ?? named?.[0];
+      };
 
       // Build reverse maps for relationships
       const bondedToMap = new Map<string, string[]>(); // Maps parent name to array of bonded card codes
@@ -76,7 +82,7 @@ export class CardResolver {
       for (const card of this.cards.values()) {
         // Populate bondedTo (single card reference) - resolve by name
         if (card.bondedToCardName) {
-          card.bondedTo = resolveName(card.bondedToCardName);
+          card.bondedTo = resolveBondedName(card.bondedToCardName, card);
         }
 
         // Populate bondedCards (array of cards bonded to this card) and bondedCardsCardCodes

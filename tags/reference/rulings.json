@@ -164,7 +164,8 @@
   "trait-support-*": {
     "rulings": [
       "Only when the card MECHANICALLY supports trait X: boosts/refills/cares about OTHER cards of that trait. Merely HAVING the trait is not support.",
-      "A trait-restricted extra slot does NOT also get trait-support-X — the AdditionalSlot compound already arg-matches the slot (Bandolier, Arcane Enlightenment stripped)."
+      "A trait-restricted extra slot does NOT also get trait-support-X — the AdditionalSlot compound already arg-matches the slot (Bandolier, Arcane Enlightenment stripped).",
+      "cardType (2026-12-14) = the card type the text names right after the trait (\"[[Weapon]] asset\", \"[[Spell]] event\", \"[[Tactic]] and/or [[Supply]] events\"); left out when it says \"card\" or names no type. arkham.life's asset, event and skill support widgets read it."
     ]
   },
   "enemy-trait-restriction": {
@@ -323,7 +324,8 @@
   "action-activate-ignoring-cost": {
     "rulings": [
       "Also covers RE-resolving an ability without paying its [action] cost (Abigail Foreman 06324 replaying a Tome ability — retagged off recursion-replay, whose members replay event CARDS, not abilities).",
-      "zone: \"discard\" when the asset is in your discard pile (Pushed to the Limit) (owner 2026-12-06): it needs no asset in play."
+      "zone: \"discard\" when the asset is in your discard pile (Pushed to the Limit) (owner 2026-12-06): it needs no asset in play.",
+      "Only ANOTHER card's ability, as the definition says (2026-12-14): Sword Cane (07029, 11074) triggering its own [action] ability as it enters play is not one, so it needs no other asset in play (c-needs-asset)."
     ]
   },
   "bonded-card": {

@@ -711,7 +711,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckSearch.DeckSearchInvestigator, range: { type: "top", cards: 9 } },
       { type: TagTypeDiscardPile.DiscardPileToHand },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
-      { type: TagTypeTraitSupport.TraitSupportItem },
+      { type: TagTypeTraitSupport.TraitSupportItem, cardType: "asset" },
       { type: TagTypeRecursion.RecursionAsset },
     ],
   },
@@ -799,7 +799,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeControl.ControlYourCard },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
-      { type: TagTypeTraitSupport.TraitSupportFirearm },
+      { type: TagTypeTraitSupport.TraitSupportFirearm, cardType: "asset" },
       { type: TagTypeUsesSupport.UsesSupportAmmo, supportType: "place", replenish: true },
     ],
   },
@@ -937,7 +937,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeDeckSearch.DeckSearchYou, range: { type: "top", cards: 9 } },
-      { type: TagTypeTraitSupport.TraitSupportPracticed },
+      { type: TagTypeTraitSupport.TraitSupportPracticed, cardType: "skill" },
       { type: TagTypeCommit.CommitFetch, source: "own-deck" },
       { type: TagTypeCommit.CommitFromNonHand, source: "deck-top" },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
@@ -1229,7 +1229,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "asset",
     icons: ["intellect", "agility"],
     tags: [
-      { type: TagTypeTraitSupport.TraitSupportSpell },
+      { type: TagTypeTraitSupport.TraitSupportSpell, cardType: "asset" },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeUsesSupport.UsesSupportCharge, supportType: "place", conditional: true },
     ],
@@ -1451,7 +1451,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSlotIgnore.SlotIgnore, slot: "hand", restrictedToTrait: "Tome" },
       { type: TagTypeActionActivate.ActionActivateIgnoringCost },
       { type: TagTypeAttach.AttachAsset },
-      { type: TagTypeTraitSupport.TraitSupportTome },
+      { type: TagTypeTraitSupport.TraitSupportTome, cardType: "asset" },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
     ],
   },
@@ -1477,7 +1477,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "agility"],
     tags: [
       { type: TagTypeCostFree.CostFreeSpendResource, value: 1 },
-      { type: TagTypeTraitSupport.TraitSupportItem },
+      { type: TagTypeTraitSupport.TraitSupportItem, cardType: "asset" },
       { type: TagTypeCostOther.CostDiscardCard, from: "play" },
       { type: TagTypeGainResource.GainResourceYou, value: 2 },
       { type: TagTypeGainKeyword.GainKeywordFastOther },

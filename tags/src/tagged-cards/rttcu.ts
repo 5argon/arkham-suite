@@ -141,7 +141,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeSlotAdditional.SlotAdditionalArcane, restrictedToTrait: "Spell" },
       { type: TagTypeSlotAdditional.SlotAdditionalArcane, restrictedToTrait: "Ritual" },
-      { type: TagTypeTraitSupport.TraitSupportSpell },
+      { type: TagTypeTraitSupport.TraitSupportSpell, cardType: "asset" },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeActionActivate.ActionActivateIgnoringCost },
     ],
@@ -203,7 +203,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillCommit.SkillCommitGainIcon },
       { type: TagTypeTimingGame.TimingGameBegins },
       { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, self: true },
-      { type: TagTypeTraitSupport.TraitSupportTarot },
+      { type: TagTypeTraitSupport.TraitSupportTarot, cardType: "asset" },
     ],
   },
   {

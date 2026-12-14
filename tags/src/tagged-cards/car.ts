@@ -190,7 +190,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingAfter.TimingAfterEntersPlay },
       { type: TagTypeDeckSearch.DeckSearchYou, range: { type: "top", cards: 6 } },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
-      { type: TagTypeTraitSupport.TraitSupportTome },
+      { type: TagTypeTraitSupport.TraitSupportTome, cardType: "asset" },
     ],
   },
   {
@@ -298,7 +298,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeCommit.CommitBenefitsPerformer },
       { type: TagTypeDeckSearch.DeckSearchInvestigator, range: { type: "top", cards: 6 } },
-      { type: TagTypeTraitSupport.TraitSupportInsight },
+      { type: TagTypeTraitSupport.TraitSupportInsight, cardType: "event" },
       { type: TagTypeDeckDraw.DeckDrawInvestigator, value: 1 },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
     ],
@@ -313,7 +313,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessful },
       { type: TagTypeUsesSupport.UsesSupportSecret, supportType: "place", replenish: true },
-      { type: TagTypeTraitSupport.TraitSupportTome },
+      { type: TagTypeTraitSupport.TraitSupportTome, cardType: "asset" },
     ],
   },
   {
@@ -353,7 +353,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "intellect"],
     tags: [
       { type: TagTypeUsesStarting.UsesStartingSecret, value: 3 },
-      { type: TagTypeTraitSupport.TraitSupportTome },
+      { type: TagTypeTraitSupport.TraitSupportTome, cardType: "asset" },
       { type: TagTypeDiscardFromPlay.DiscardFromPlaySelfNoUses },
       { type: TagTypeUsesSupport.UsesSupportSecret, supportType: "pool" },
     ],

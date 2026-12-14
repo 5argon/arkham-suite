@@ -220,8 +220,8 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect"],
     tags: [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1 },
-      { type: TagTypeTraitSupport.TraitSupportTome },
-      { type: TagTypeTraitSupport.TraitSupportRelic },
+      { type: TagTypeTraitSupport.TraitSupportTome, cardType: "asset" },
+      { type: TagTypeTraitSupport.TraitSupportRelic, cardType: "asset" },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeDeckSearch.DeckSearchYou, range: { type: "top", cards: 6 } },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },
@@ -313,7 +313,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingAfter.TimingAfterEntersPlay },
       { type: TagTypePlayArea.PlayAreaToHand },
-      { type: TagTypeTraitSupport.TraitSupportTome },
+      { type: TagTypeTraitSupport.TraitSupportTome, cardType: "asset" },
       { type: TagTypeCostDiscount.CostDiscount, value: 2 },
       { type: TagTypePlayArea.PlayAreaPlayFromHand, trait: "Tome", cardType: "asset" },
     ],
@@ -355,8 +355,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: 1 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveIntellect, value: 1 },
-      { type: TagTypeTraitSupport.TraitSupportTome },
-      { type: TagTypeTraitSupport.TraitSupportRelic },
+      { type: TagTypeTraitSupport.TraitSupportTome, cardType: "asset" },
+      { type: TagTypeTraitSupport.TraitSupportRelic, cardType: "asset" },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeDeckSearch.DeckSearchYou, range: { type: "top", cards: 9 } },
       { type: TagTypeDeckDraw.DeckDrawYou, value: 1 },

@@ -96,8 +96,12 @@ export function sorter(sortingType: SortingType, a: Card, b: Card): number {
 
       // Position is not exactly sorting by collector's number.
       // If it is one of the repackaged products, sort according to how they came out of that box instead of by position.
-      if (!productRepackaged.includes(aMain.product)) {
-        return aMain.position - bMain.position;
+      if (!productRepackaged.includes(a.product)) {
+        return (
+          aMain.position - bMain.position ||
+          a.position - b.position ||
+          a.code.localeCompare(b.code)
+        );
       }
       return boxOrder(a, b);
     }

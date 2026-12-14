@@ -280,7 +280,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeUsesSupport.UsesSupportAmmo, supportType: "place" },
       { type: TagTypeLocationYour.LocationYourInvestigator },
-      { type: TagTypeTraitSupport.TraitSupportFirearm },
+      { type: TagTypeTraitSupport.TraitSupportFirearm, cardType: "asset" },
     ],
   },
   {
@@ -364,7 +364,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingAfter.TimingAfterEntersPlay },
       { type: TagTypeDeckSearch.DeckSearchYou, range: "all" },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
-      { type: TagTypeTraitSupport.TraitSupportTome },
+      { type: TagTypeTraitSupport.TraitSupportTome, cardType: "asset" },
     ],
   },
   {
@@ -896,7 +896,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeSlotAdditional.SlotAdditionalArcane },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeUsesSupport.UsesSupportCharge, supportType: "place" },
-      { type: TagTypeTraitSupport.TraitSupportSpell },
+      { type: TagTypeTraitSupport.TraitSupportSpell, cardType: "asset" },
     ],
   },
   {

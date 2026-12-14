@@ -68,7 +68,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckSearch.DeckSearchDiscard, range: "all" },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", trait: "Weapon", cardType: "asset" },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck", trait: "Weapon", cardType: "asset" },
-      { type: TagTypeTraitSupport.TraitSupportWeapon },
+      { type: TagTypeTraitSupport.TraitSupportWeapon, cardType: "asset" },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
       { type: TagTypeRecursion.RecursionAsset },
     ],
@@ -104,7 +104,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeDeckSearch.DeckSearchYou, range: { type: "top", cards: 6 } },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
-      { type: TagTypeTraitSupport.TraitSupportSpirit },
+      { type: TagTypeTraitSupport.TraitSupportSpirit, cardType: "event" },
     ],
   },
   {
@@ -401,7 +401,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeDeckSearch.DeckSearchYou, range: { type: "top", cards: 9 } },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
-      { type: TagTypeTraitSupport.TraitSupportSpirit },
+      { type: TagTypeTraitSupport.TraitSupportSpirit, cardType: "event" },
     ],
   },
   {
