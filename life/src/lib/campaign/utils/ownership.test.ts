@@ -1,22 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { Product } from '@5argon/arkham-kohaku';
 import { trackedCanonCards } from '$lib/campaign/decks/card-views';
-import { isCardTracked, isReleased, trackedProductList } from './ownership';
+import { isCardTracked, trackedProductList } from './ownership';
 
 describe('product tracking', () => {
-	it('is out from its release date on', () => {
-		expect(isReleased(Product.PowerOfTheDreamlands, '2027-02-18')).toBe(false);
-		expect(isReleased(Product.PowerOfTheDreamlands, '2027-02-19')).toBe(true);
-		expect(isReleased(Product.CoreSet, '2026-12-04')).toBe(true);
-		// One without a date.
-		expect(isReleased(Product.Promotional, '2026-12-04')).toBe(true);
-	});
-
-	it('of everything leaves out what is not out yet', () => {
+	it('of everything takes a product not out yet too', () => {
 		expect(isCardTracked(Product.CoreSet, null)).toBe(true);
-		expect(isCardTracked(Product.PowerOfTheDreamlands, null)).toBe(
-			isReleased(Product.PowerOfTheDreamlands)
-		);
+		expect(isCardTracked(Product.PowerOfTheDreamlands, null)).toBe(true);
 	});
 
 	it('of a product that is not out yet is up to the list', () => {
@@ -26,16 +16,18 @@ describe('product tracking', () => {
 		expect(owned([Product.CoreSet, Product.PowerOfTheDreamlands])).toHaveLength(27);
 	});
 
-	it('tracks everything that is out when nothing is unticked', () => {
+	it('tracks every product when nothing is unticked', () => {
 		expect(trackedProductList([])).toBeNull();
 	});
 
-	it('tracks every released product but the unticked ones, so a new release starts tracked', () => {
+	it('tracks every product but the unticked ones, so a new one starts tracked', () => {
 		const tracked = trackedProductList([Product.ReturnToTheNightOfTheZealot])!;
 		expect(tracked).not.toContain(Product.ReturnToTheNightOfTheZealot);
 		expect(tracked).toContain(Product.TheDunwichLegacyCampaignExpansion);
-		const released = Object.values(Product).filter((p) => isReleased(p));
-		expect(tracked).toEqual(released.filter((p) => p !== Product.ReturnToTheNightOfTheZealot));
+		expect(tracked).toContain(Product.PowerOfTheDreamlands);
+		expect(tracked).toEqual(
+			Object.values(Product).filter((p) => p !== Product.ReturnToTheNightOfTheZealot)
+		);
 	});
 
 	it('takes the old Core Set with the Revised one, and never alone', () => {

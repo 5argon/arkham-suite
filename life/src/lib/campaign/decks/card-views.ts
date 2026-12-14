@@ -153,9 +153,7 @@ function litItems(
 /** The icon-grid items for a card-filter widget: every owned player card matching `predicate`, a
  *  customizable one in any of its forms, lit by the decks that had a form that matches (only those
  *  that unlocked Research Grant count Empirical Hypothesis as a discount). `upgradesOf` says it
- *  instead where `predicate` only says which cards. When no tracked card matches (every Dreamlands
- *  event is in an untracked Power of the Dreamlands), the matching cards of every product show,
- *  blank. */
+ *  instead where `predicate` only says which cards. */
 export function utilizationItems(
 	predicate: (c: Card) => boolean,
 	cardStats: CardStats,
@@ -163,12 +161,11 @@ export function utilizationItems(
 	cls: string | null,
 	upgradesOf: (card: Card) => Upgrades = upgradesWhere(predicate)
 ): { items: CardItem[]; played: number } {
-	const matches = anyForm(predicate);
-	const tracked = trackedCanonCards(trackedProducts, cls).filter(matches);
-	const cards = tracked.length
-		? tracked
-		: canonPlayerCards().filter((c) => (!cls || cardClasses(c).includes(cls)) && matches(c));
-	return litItems(cards, cardStats, upgradesOf);
+	return litItems(
+		trackedCanonCards(trackedProducts, cls).filter(anyForm(predicate)),
+		cardStats,
+		upgradesOf
+	);
 }
 
 /** The icon-grid items for one product: each of its player cards, lit when any printing was run. */

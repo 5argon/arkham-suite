@@ -2,7 +2,7 @@
 import { Product } from '@5argon/arkham-kohaku';
 import { cardByCode } from '$lib/card-data';
 import { chapterOf } from '$lib/campaign/decks/product-groups';
-import { isReleased, trackedProductList } from '$lib/campaign/utils/ownership';
+import { trackedProductList } from '$lib/campaign/utils/ownership';
 import type { CardSearch, RenderContext } from './widget-renderer';
 
 /** The chapter an investigator's page counts cards of alone, or null for every chapter: a Chapter 1
@@ -22,7 +22,7 @@ export function pageProducts(c: RenderContext): Product[] | null {
 	const tracked = trackedProductList(c.payload.settings.untrackedProducts);
 	const chapter = trackedChapter(c);
 	if (chapter === null) return tracked;
-	return (tracked ?? Object.values(Product).filter((p) => isReleased(p))).filter(
+	return (tracked ?? Object.values(Product)).filter(
 		(p) => chapterOf(p) === chapter
 	);
 }

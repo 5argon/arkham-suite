@@ -1,4 +1,4 @@
 {
 	"$schema": "https://inlang.com/schema/inlang-message-format",
-	"cards_traits_name": "Traits"
+	"cards_trait_name": "Trait"
 }

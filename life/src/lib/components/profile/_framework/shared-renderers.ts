@@ -61,8 +61,8 @@ import {
 	isTarot,
 	isCircleUndoneMultiClass
 } from '$lib/campaign/utils/card-filters';
-import { hasTag } from '$lib/campaign/utils/card-tags';
-import { anyForm, upgradesWhere } from '$lib/campaign/utils/card-forms';
+import { hasTag, isTabooForm } from '$lib/campaign/utils/card-tags';
+import { anyForm, decksRespected, upgradesWhere } from '$lib/campaign/utils/card-forms';
 import { accessOf, allOf, anyOf, oneOf, type CardFilter } from '$lib/campaign/utils/card-query';
 import { isForbidden, isTabooCheaper, isTabooCostlier } from '$lib/campaign/utils/taboo';
 import { ILLUSTRATORS, type Illustrator } from '$lib/campaign/utils/illustrators';
@@ -148,6 +148,7 @@ import {
 	topBySlot,
 	productItems,
 	rankedCards,
+	type CardRank,
 	ranksByType,
 	utilizationItems,
 	weaknessChapters
@@ -314,18 +315,28 @@ const seriesUtilization = (predicate: (card: Card) => boolean) =>
 const isNotAlly = (card: Card): boolean => !isAlly(card);
 
 /** The non-core cards of a type the decks ran, per class; only those meeting `pred`. */
+/** The ranks of the cards meeting `pred` in any form, each counting only the decks that held a form
+ *  that does: Makeshift Trap is a Fast event only for the decks that unlocked Simple. */
+const ranksWhere = (ranks: CardRank[], pred: (card: Card) => boolean): CardRank[] => {
+	const upgradesOf = upgradesWhere(pred);
+	const matches = anyForm(pred);
+	return ranks.flatMap((r) => {
+		if (!matches(r.card)) return [];
+		const decks = decksWith(r.stat, upgradesOf(r.card));
+		return decks ? [{ ...r, stat: { ...r.stat, decks } }] : [];
+	});
+};
+
 const ranksByClass = (type: PlayerCardType, pred: (card: Card) => boolean = () => true) =>
 	widget(CardRankColumnsView, (c) => ({
 		groups: PLAYER_CLASSES.map((cls) => ({
 			key: cls,
 			cls,
 			label: m.shared_class({ class: cls }),
-			ranks: rankedCards(c.payload.cardStats, { cls, type, core: false }).filter((r) =>
-				pred(r.card)
-			)
+			ranks: ranksWhere(rankedCards(c.payload.cardStats, { cls, type, core: false }), pred)
 		})),
 		count: count(c),
-		decksRunning: decksRunning(c)
+		decksRunning: decksRunning(c, upgradesWhere(pred))
 	}));
 
 const COSTS = [
@@ -334,11 +345,13 @@ const COSTS = [
 	{ key: 'high', label: () => m.cards_cost_over({ cost: 4 }), has: costsBetween(4, Infinity) }
 ];
 
-/** The non-core cards of a type the decks ran, per resource cost; only those meeting `pred`. */
-const ranksByCost = (type: PlayerCardType, pred: (card: Card) => boolean = () => true) =>
+/** The non-core cards of a type (or every type) the decks ran, per resource cost; only those meeting
+ *  `pred`, and on a class's page only that class's. */
+const ranksByCost = (type: PlayerCardType | null, pred: (card: Card) => boolean = () => true) =>
 	widget(CardRankColumnsView, (c) => {
-		const ranks = rankedCards(c.payload.cardStats, { type, core: false }).filter((r) =>
-			pred(r.card)
+		const ranks = ranksWhere(
+			rankedCards(c.payload.cardStats, { cls: c.classFilter, type, core: false }),
+			pred
 		);
 		return {
 			groups: COSTS.map(({ key, label, has }) => ({
@@ -347,7 +360,7 @@ const ranksByCost = (type: PlayerCardType, pred: (card: Card) => boolean = () =>
 				ranks: ranks.filter((r) => has(r.card))
 			})),
 			count: count(c),
-			decksRunning: decksRunning(c)
+			decksRunning: decksRunning(c, upgradesWhere(pred))
 		};
 	});
 
@@ -886,9 +899,15 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	serviceEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'service')),
 	spellSkills: cardScanUtilization(typeWithTrait(CardType.Skill, 'spell')),
 	itemEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'item')),
-	spiritAssetSkillCards: cardScanUtilization(allOf(anyOf(ofCardType(CardType.Asset), ofCardType(CardType.Skill)), hasTrait('spirit'))),
-	trickAssetSkillCards: cardScanUtilization(allOf(anyOf(ofCardType(CardType.Asset), ofCardType(CardType.Skill)), hasTrait('trick'))),
-	favorAssetSkillCards: cardScanUtilization(allOf(anyOf(ofCardType(CardType.Asset), ofCardType(CardType.Skill)), hasTrait('favor'))),
+	spiritAssetSkillCards: cardScanUtilization(
+		allOf(anyOf(ofCardType(CardType.Asset), ofCardType(CardType.Skill)), hasTrait('spirit'))
+	),
+	trickAssetSkillCards: cardScanUtilization(
+		allOf(anyOf(ofCardType(CardType.Asset), ofCardType(CardType.Skill)), hasTrait('trick'))
+	),
+	favorAssetSkillCards: cardScanUtilization(
+		allOf(anyOf(ofCardType(CardType.Asset), ofCardType(CardType.Skill)), hasTrait('favor'))
+	),
 	doomPlayCards: cardUtilization(hasTag('c-doom-play')),
 	passiveBoostAssets: cardUtilization(allOf(ofCardType(CardType.Asset), givesPassiveBoost)),
 	chargeAssets: cardUtilization(hasTag('uses-starting-charge')),
@@ -918,7 +937,9 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	phaseCards: cardScanUtilization(hasTag('phase-skip', 'phase-repeat')),
 	extraActionCards: cardUtilization(hasTag('c-extra-actions')),
 	forbiddenCards: {
-		...cardScanUtilization(isForbidden),
+		// Lit by every deck that ran a forbidden card, also before it was forbidden; with each deck's own
+		// taboo setting respected, only by the decks that held it forbidden.
+		...cardScanUtilization((form) => isForbidden(form) && (!decksRespected() || isTabooForm(form))),
 		// No card is forbidden without the taboo list.
 		skip: (c) => c.payload.settings.tabooVersions === 'regular'
 	},
@@ -1105,6 +1126,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	assetsByClass: ranksByClass('asset', isNotAlly),
 	alliesByClass: ranksByClass('asset', isAlly),
 	assetsByCost: ranksByCost('asset', isNotAlly),
+	cardsByCost: ranksByCost(null),
 	weaponAssets: cardUtilization(typeWithTrait(CardType.Asset, 'weapon')),
 	firearmAssets: cardUtilization(typeWithTrait(CardType.Asset, 'firearm')),
 	meleeAssets: cardUtilization(typeWithTrait(CardType.Asset, 'melee')),
@@ -1153,6 +1175,7 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	sorcererAllies: cardScanUtilization(allOf(isAlly, hasTrait('sorcerer'))),
 	bodyAssets: cardUtilization(hasSlot(Slot.Body)),
 	eventsByClass: ranksByClass('event'),
+	fastEventsByClass: ranksByClass('event', isFastEvent),
 	eventsByCost: ranksByCost('event'),
 	tacticEvents: cardUtilization(typeWithTrait(CardType.Event, 'tactic')),
 	insightEvents: cardUtilization(typeWithTrait(CardType.Event, 'insight')),

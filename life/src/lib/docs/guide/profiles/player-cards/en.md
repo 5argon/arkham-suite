@@ -10,7 +10,7 @@ Two sections of a profile are read from decks: **Player Cards** and **Investigat
 The Player Cards page shows how much of your card pool the decks used. Its pages narrow it down.
 
 - **Single card** opens one card's page. Press its button to choose a card.
-- **By category** has the Core Set, Asset, Event, Skill, Keywords, Traits, Levels, Function, Extra and Illustrator pages.
+- **By category** has the Core Set, Asset, Event, Skill, Keyword, Trait, Level, Function, Extra and Illustrator pages.
 - **By class** has a page for each class and one for multi-class cards.
 
 ## Investigators

@@ -64,7 +64,7 @@ describe('illustrators', () => {
 		expect(itemsOf('Magali Villeneuve').investigators.map((i) => i.card.code)).toContain('01001');
 
 		const deduction = canonPlayerCards().find((c) => c.name === 'Deduction' && !c.xp)!;
-		const lit = itemsOf('Robert Laskey', {
+		const lit = itemsOf('Rob Laskey', {
 			...nothingRun,
 			cardStats: { [deduction.code]: { decks: 2, bought: 0 } }
 		}).cards.filter((i) => i.iconCount);

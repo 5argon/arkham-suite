@@ -331,6 +331,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('cardInsights'),
 			full('playerCardUsage'),
 			full('cardStaples'),
+			full('cardsByCost'),
 			full('magnifyingGlass'),
 			full('milanDorothy'),
 			full('rogueStaples'),
@@ -413,6 +414,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 		],
 		cardsEvent: [
 			full('eventsByClass'),
+			full('fastEventsByClass'),
 			full('eventsByCost'),
 			full('tacticEvents'),
 			full('insightEvents'),
@@ -487,7 +489,8 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('pactTraitCards'),
 			full('policeTraitCards'),
 			full('researchTraitCards'),
-			full('supplyTraitCards')
+			full('supplyTraitCards'),
+			full('synergyCards')
 		],
 		cardsLevels: [
 			full('xpSpending'),
@@ -551,7 +554,6 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('trickAssetSkillCards'),
 			full('favorAssetSkillCards'),
 			full('revisedCoreUpgrades'),
-			full('synergyCards'),
 			full('specialistCards')
 		],
 		cardsIllustrator: ILLUSTRATORS.map((i) => full(i.id)),

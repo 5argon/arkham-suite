@@ -44,7 +44,7 @@ const WHY: Record<string, string> = {
 	hurtPayoffCards:
 		"Cards that pay you back for being hurt: something gained when you take damage or horror (Detective Sherman, Lesson Learned (2)) or for each point taken (Blood Will Have Blood), something a soaking asset does when it is defeated (Brother Xavier's damage, Rookie Cop's clue), or hitting the attacker back, which is Thorns too (Guard Dog). Not stopping or healing the hit (\"I've had worse…\", Bandages).",
 	forbiddenCards:
-		'The cards the latest taboo list forbids, lit by every deck that ran one, also before it was forbidden. Shown only while the taboo list is counted.',
+		'The cards the latest taboo list forbids, lit by every deck that ran one, also before it was forbidden. With each deck\'s own taboo setting respected, only by the decks that held it forbidden. Shown only while the taboo list is counted.',
 	tabooCheaperCards:
 		"The cards the latest taboo list makes cheaper to buy: a negative chain (Flurry of Blows) or losing Exceptional (Flute of the Outer Gods). Lit by the decks counting their taboo version, so with each deck's own taboo setting respected, only the decks that held it. Shown only while the taboo version is counted.",
 	tabooCostlierCards:
@@ -625,8 +625,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'synergy-cards',
 		m.widget_synergy_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsTraits'],
+		'cardsTraits',
 		wide
 	),
 	def(
@@ -1576,6 +1576,19 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 			config: [{ kind: 'count', fallback: 5, choices: [5, 10] }]
 		}
 	),
+	def(
+		'cardsByCost',
+		'most-used-by-cost',
+		m.widget_most_used_by_cost,
+		'playerCards',
+		CARD_PAGES,
+		'cardClassDetail',
+		{
+			...wide,
+			classLabel: m.widget_most_used_class_cards_by_cost,
+			config: [{ kind: 'count', fallback: 5, choices: [5, 10] }]
+		}
+	),
 	ranking('assetsByClass', 'most-used-assets-by-class', m.widget_assets_by_class, 'cardsAsset'),
 	ranking('alliesByClass', 'most-used-allies-by-class', m.widget_allies_by_class, 'cardsAsset'),
 	ranking('assetsByCost', 'most-used-assets-by-cost', m.widget_assets_by_cost, 'cardsAsset'),
@@ -1623,6 +1636,12 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	usage('summonAllies', 'summon-ally-slot-asset-usage', m.widget_summon_ally_slot_asset_usage, 'cardsAsset'),
 	usage('sorcererAllies', 'sorcerer-ally-slot-asset-usage', m.widget_sorcerer_ally_slot_asset_usage, 'cardsAsset'),
 	ranking('eventsByClass', 'most-used-events-by-class', m.widget_events_by_class, 'cardsEvent'),
+	ranking(
+		'fastEventsByClass',
+		'most-used-fast-events-by-class',
+		m.widget_most_used_fast_events_by_class,
+		'cardsEvent'
+	),
 	ranking('eventsByCost', 'most-used-events-by-cost', m.widget_events_by_cost, 'cardsEvent'),
 	usage('tacticEvents', 'tactic-event-usage', m.widget_tactic_events, 'cardsEvent'),
 	usage('insightEvents', 'insight-event-usage', m.widget_insight_events, 'cardsEvent'),

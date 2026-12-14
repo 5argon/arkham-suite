@@ -1,5 +1,5 @@
-/** The card-type pages under a profile's cards page (core set, asset, event, skill, keywords,
- *  traits, levels, function, extra, illustrator) and the multi-class cards', beside the per-class pages: each slug's layout pane and display name. */
+/** The card-type pages under a profile's cards page (core set, asset, event, skill, keyword,
+ *  trait, level, function, extra, illustrator) and the multi-class cards', beside the per-class pages: each slug's layout pane and display name. */
 import * as m from '$lib/paraglide/messages.js';
 import { CARD_SUBPAGE_SLUGS, type CardSubpageSlug } from './card-subpage-slugs';
 import type { SharedPaneId } from './profile-settings';
@@ -21,9 +21,9 @@ const PAGES: Record<CardSubpageSlug, Omit<CardSubpage, 'slug'>> = {
 	asset: { pane: 'cardsAsset', name: m.cards_asset_name },
 	event: { pane: 'cardsEvent', name: m.cards_event_name },
 	skill: { pane: 'cardsSkill', name: m.cards_skill_name },
-	keywords: { pane: 'cardsKeywords', name: m.cards_keywords_name },
-	traits: { pane: 'cardsTraits', name: m.cards_traits_name },
-	levels: { pane: 'cardsLevels', name: m.cards_levels_name },
+	keyword: { pane: 'cardsKeywords', name: m.cards_keyword_name },
+	trait: { pane: 'cardsTraits', name: m.cards_trait_name },
+	level: { pane: 'cardsLevels', name: m.cards_level_name },
 	function: { pane: 'cardsFunction', name: m.cards_function_name },
 	extra: { pane: 'cardsExtra', name: m.cards_extra_name },
 	illustrator: { pane: 'cardsIllustrator', name: m.cards_illustrator_name },

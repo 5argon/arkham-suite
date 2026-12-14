@@ -6,17 +6,18 @@ export interface Illustrator {
 	id: string;
 	slug: string;
 	name: string;
-	/** Every way the cards credit them, when not only by the name. */
+	/** Every way the cards credit them, when not only by the name. The name is how the newest cards
+	 *  credit them. */
 	credits?: readonly string[];
 }
 
 /** The 20 who painted the most player cards, most first. */
 export const ILLUSTRATORS: readonly Illustrator[] = [
 	{
-		id: 'robertLaskey',
-		slug: 'robert-laskey',
-		name: 'Robert Laskey',
-		credits: ['Robert Laskey', 'Rob Laskey']
+		id: 'robLaskey',
+		slug: 'rob-laskey',
+		name: 'Rob Laskey',
+		credits: ['Rob Laskey', 'Robert Laskey']
 	},
 	{
 		id: 'pixoloidStudios',
@@ -53,8 +54,8 @@ export const ILLUSTRATORS: readonly Illustrator[] = [
 	{
 		id: 'rafalHrynkiewicz',
 		slug: 'rafal-hrynkiewicz',
-		name: 'Rafał Hrynkiewicz',
-		credits: ['Rafał Hrynkiewicz', 'Rafal Hrynkiewicz']
+		name: 'Rafal Hrynkiewicz',
+		credits: ['Rafal Hrynkiewicz', 'Rafał Hrynkiewicz']
 	},
 	{ id: 'ilichHenriquez', slug: 'ilich-henriquez', name: 'Ilich Henriquez' }
 ];

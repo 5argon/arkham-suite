@@ -96,7 +96,6 @@ import {
 } from './deck-access';
 import { anyForm } from '$lib/campaign/utils/card-forms';
 import { hasTag } from '$lib/campaign/utils/card-tags';
-import { isReleased } from '$lib/campaign/utils/ownership';
 import { buildDeckHistory, namedInsightDecks } from './deck-history';
 import { emptyDeckTotals } from './deck-totals';
 import { parseDeckVersions, type DeckVersionSlots } from './deck-versions';
@@ -915,7 +914,7 @@ describe('player card usage', () => {
 
 	it('lists every player card once, played when any printing ran', () => {
 		const cells = playerCardUsage(stats(['01516']), null, null);
-		expect(cells).toHaveLength(canonPlayerCards().filter((c) => isReleased(c.product)).length);
+		expect(cells).toHaveLength(canonPlayerCards().length);
 		expect(new Set(cells.map((c) => c.code)).size).toBe(cells.length);
 		expect(cells.filter((c) => c.decks > 0).map((c) => c.code)).toEqual(['01516']);
 		// The old Core Set printing of .45 Automatic counts as the Revised Core Set one.
@@ -997,7 +996,7 @@ describe('player card usage', () => {
 			playerCardUsage({}, owned, null)
 				.filter((c) => c.group === REWARD_CARDS_GROUP)
 				.map((c) => c.code);
-		const all = Object.values(Product).filter((p) => isReleased(p));
+		const all = Object.values(Product);
 		expect(rewards(null)).toContain('73059');
 		expect(rewards(all.filter((p) => p !== Product.TracesToNowhere))).not.toContain('73059');
 	});

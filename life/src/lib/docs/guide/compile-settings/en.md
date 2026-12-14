@@ -204,7 +204,7 @@ How they show:
 
 ## Tracked Products
 
-Tick the products you care about. Every released product is ticked to start, and each chapter and kind can be ticked or unticked at once.
+Tick the products you care about. Every product is ticked to start, also one not out yet, and each chapter and kind can be ticked or unticked at once.
 
 - An untracked product's player cards and investigators don't show, even ones you played. They are never blanks to fill.
 - A campaign of an untracked product is left out like an untracked difficulty: it counts toward nothing its campaign log decides.

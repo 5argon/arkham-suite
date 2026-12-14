@@ -3448,7 +3448,7 @@ rule: lvl >= 0 & ((t == "asset" & (hp >= 1 | sa >= 1) & ct == "timing-when-defea
 
 ## forbiddenCards (3)
 title: Forbidden Card Usage
-why: The cards the latest taboo list forbids, lit by every deck that ran one, also before it was forbidden. Shown only while the taboo list is counted.
+why: The cards the latest taboo list forbids, lit by every deck that ran one, also before it was forbidden. With each deck's own taboo setting respected, only by the decks that held it forbidden. Shown only while the taboo list is counted.
 02026 Double or Nothing
 08076 Burn After Reading
 60233 The Necronomicon
