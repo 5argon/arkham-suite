@@ -79,7 +79,7 @@
 		class={clsx('flex items-center gap-1', fullWidth ? 'justify-start gap-2' : 'justify-center')}
 	>
 		{#if icon !== undefined}
-			<FaIcon duotone {icon} />
+			<FaIcon duotone {danger} {icon} />
 		{/if}
 		{@render mark?.()}
 		{#if !hideLabel}
