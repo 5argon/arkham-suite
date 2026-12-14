@@ -19,7 +19,7 @@ The address of any page of the profile works as a share link too. Copy it from t
 
 ## Link bookmarks
 
-With a database of your own, you can keep a share link to open again. Open the share link, then choose **Bookmark This Profile** in the **Profile** menu. Your bookmarks are listed under **Link Bookmarks** on this page.
+With a database of your own, you can keep a share link to open again. Press **Bookmark** beside a share link you made on this page, or open a share link and choose **Bookmark This Profile** in the **Profile** menu. Your bookmarks are listed under **Link Bookmarks** on this page.
 
 ![A link bookmark keeps only the link, in your database. Opening it downloads the profile from Google Drive or Dropbox again](./diagrams/link-bookmarks.svg)
 

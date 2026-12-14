@@ -13,5 +13,7 @@
 	"profiles_players": "Players",
 	"profiles_compile_and_view": "Compile and View",
 	"profiles_compiling": "Compiling {name}'s profile...",
-	"profiles_compiled": "Compiled {name}'s profile."
+	"profiles_compiling_play_group": "Compiling play group {name}'s profile...",
+	"profiles_compiled": "Compiled the profile of \"{name}\".",
+	"profiles_compiled_play_group": "Compiled the profile of play group \"{name}\"."
 }

@@ -3,11 +3,11 @@
 	"viewer_page_title": "View Shared Profile",
 	"viewer_page_description": "Open a profile someone shared with you as an .ahlifepro file, or a link that hosts it.",
 	"viewer_bookmarks_title": "Link Bookmarks",
-	"viewer_bookmarks_empty": "No bookmarks yet. When viewing someone else's profile with a database active in the browser, the Profile menu in the top bar has 'Bookmark This Profile', which you can use.",
+	"viewer_bookmarks_empty": "No bookmarks yet. Press Bookmark after making a share link above, or choose 'Bookmark This Profile' in the Profile menu while viewing someone else's profile.",
 	"viewer_bookmark_remove": "Remove Bookmark",
 	"viewer_bookmark_remove_confirm": "Remove this bookmark from your database?",
-	"viewer_bookmark_added": "Bookmarked {name} on View Shared Profile page.",
-	"viewer_bookmark_removed": "Removed the bookmark to {name}.",
+	"viewer_bookmark_added": "Bookmarked \"{name}\" on View Shared Profile page.",
+	"viewer_bookmark_removed": "Removed the bookmark to \"{name}\".",
 	"viewer_file_title": "Open a File",
 	"viewer_file_button": "Open .ahlifepro...",
 	"viewer_link_title": "Create a Share Link",
@@ -25,6 +25,8 @@
 	"viewer_link_create": "Create",
 	"viewer_share_link": "Share link",
 	"viewer_link_copy": "Copy Link",
+	"viewer_link_bookmark": "Bookmark",
+	"viewer_link_bookmarked": "Bookmarked",
 	"viewer_link_copied": "Copied the share link.",
 	"viewer_link_copy_failed": "Couldn't copy. Select the link and copy it yourself."
 }

@@ -12,12 +12,14 @@
 	const MIN_COMPILE_MS = 600;
 
 	const toast = getToastContext();
-	/** The name of the profile compiling. */
-	let compiling = $state<string | null>(null);
+	/** The profile compiling: its name, and whether it is a play group's. */
+	let compiling = $state<{ name: string; group: boolean } | null>(null);
 
 	async function compileAndView(playerCode: string) {
-		const name = databaseStore.profileSubjects(playerCode)[0]?.name ?? playerCode;
-		compiling = name;
+		const subject = databaseStore.profileSubjects(playerCode)[0];
+		const name = subject?.name ?? playerCode;
+		const group = subject?.kind === 'group';
+		compiling = { name, group };
 		const started = performance.now();
 		await waitModalShown();
 		databaseStore.compileProfileNow(playerCode);
@@ -25,7 +27,7 @@
 		if (left > 0) await new Promise((done) => setTimeout(done, left));
 		await goto(`/p/private/${playerCode}`);
 		compiling = null;
-		toast.success(m.profiles_compiled({ name }));
+		toast.success(group ? m.profiles_compiled_play_group({ name }) : m.profiles_compiled({ name }));
 	}
 </script>
 
@@ -54,5 +56,7 @@
 <WaitModal
 	isOpen={compiling !== null}
 	title={m.profiles_compile_and_view()}
-	message={m.profiles_compiling({ name: compiling ?? '' })}
+	message={compiling?.group
+		? m.profiles_compiling_play_group({ name: compiling.name })
+		: m.profiles_compiling({ name: compiling?.name ?? '' })}
 />

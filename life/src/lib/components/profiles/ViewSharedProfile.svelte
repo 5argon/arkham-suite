@@ -72,6 +72,13 @@
 		}
 	}
 
+	/** Keep the made link in the database without opening it. */
+	function bookmark() {
+		if (!created) return;
+		databaseStore.addBookmark(created.source, created.subject);
+		toast.success(m.viewer_bookmark_added({ name: created.subject.name }));
+	}
+
 	async function copyLink() {
 		try {
 			await navigator.clipboard.writeText(shareLink);
@@ -125,6 +132,15 @@
 					onClick={`/p/${created!.source.service}/${created!.source.id}`}
 				/>
 				<Button label={m.viewer_link_copy()} onClick={copyLink} />
+				{#if databaseStore.hasDatabase}
+					{@const bookmarked = databaseStore.isBookmarked(created!.source)}
+					<Button
+						label={bookmarked ? m.viewer_link_bookmarked() : m.viewer_link_bookmark()}
+						icon={FaIconType.Star}
+						disabled={bookmarked}
+						onClick={bookmark}
+					/>
+				{/if}
 			{/snippet}
 		</SubjectRow>
 	</div>

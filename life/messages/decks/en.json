@@ -247,8 +247,8 @@
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
 			"match": {
-				"countPlural=one": "{count} deck added for {player}.",
-				"countPlural=other": "{count} decks added for {player}."
+				"countPlural=one": "{count} deck added for \"{player}\".",
+				"countPlural=other": "{count} decks added for \"{player}\"."
 			}
 		}
 	],
@@ -425,8 +425,8 @@
 			"declarations": ["input count", "local countPlural = count: plural"],
 			"selectors": ["countPlural"],
 			"match": {
-				"countPlural=one": "Moved 1 deck to {player}.",
-				"countPlural=other": "Moved {count} decks to {player}."
+				"countPlural=one": "Moved 1 deck to \"{player}\".",
+				"countPlural=other": "Moved {count} decks to \"{player}\"."
 			}
 		}
 	],
