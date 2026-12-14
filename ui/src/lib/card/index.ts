@@ -26,6 +26,8 @@ export { default as DeckDisplay } from './DeckDisplay.svelte';
 export { default as DeckBanner } from './DeckBanner.svelte';
 export { default as DeckBannerSecondColumn } from './DeckBannerSecondColumn.svelte';
 export { default as HealthSanity } from './HealthSanity.svelte';
+export { default as ImageIconAssetSlots } from './ImageIconAssetSlots.svelte';
+export { default as ImageIconClass } from './ImageIconClass.svelte';
 export { default as ImageIconClassSlots } from './ImageIconClassSlots.svelte';
 export { default as ImageIconCommit } from './ImageIconCommit.svelte';
 export { default as DeckDescriptionReader } from './DeckDescriptionReader.svelte';
