@@ -146,6 +146,10 @@ Render Font Awesome icons using webfont with Tailwind styling support.
 		 */
 		invertColor?: boolean;
 		/**
+		 * Red duotone colors, for a dangerous action
+		 */
+		danger?: boolean;
+		/**
 		 * Additional CSS classes to apply
 		 */
 		class?: string;
@@ -156,6 +160,7 @@ Render Font Awesome icons using webfont with Tailwind styling support.
 		spin = false,
 		duotone = false,
 		invertColor = false,
+		danger = false,
 		class: className
 	}: Prop = $props();
 
@@ -177,6 +182,7 @@ Render Font Awesome icons using webfont with Tailwind styling support.
 		spin && 'fa-spin',
 		duotone ? 'fa-duotone' : 'fa-solid',
 		invertColor && 'inverted',
+		danger && 'danger',
 		className
 	)}
 ></i>
@@ -200,5 +206,15 @@ Render Font Awesome icons using webfont with Tailwind styling support.
 	:global(.dark) .fa-duotone.inverted {
 		--fa-primary-color: var(--color-primary-600);
 		--fa-secondary-color: var(--color-primary-400);
+	}
+
+	.fa-duotone.danger {
+		--fa-primary-color: var(--color-red-600);
+		--fa-secondary-color: var(--color-red-400);
+	}
+
+	:global(.dark) .fa-duotone.danger {
+		--fa-primary-color: var(--color-red-300);
+		--fa-secondary-color: var(--color-red-500);
 	}
 </style>
