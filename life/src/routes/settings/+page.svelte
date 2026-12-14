@@ -5,7 +5,6 @@
 		FaIconType,
 		MarginFull,
 		PageLead,
-		SectionSeparator,
 		Tabs,
 		getToastContext
 	} from '@5argon/arkham-life-ui';
@@ -78,6 +77,22 @@
 	/>
 
 	<DatabaseGate>
+		<div class="mb-4 flex flex-wrap justify-end gap-2">
+			<!-- Campaign pages' layouts: only there with campaigns and widget editing both on. -->
+			{#if !playerCardsOnly && widgetEditing}
+				<Button
+					icon={FaIconType.Reset}
+					label={m.settings_reset_pages_button()}
+					onClick={() => (pendingReset = 'pages')}
+				/>
+			{/if}
+			<Button
+				danger
+				icon={FaIconType.Reset}
+				label={m.settings_reset_all_button()}
+				onClick={() => (pendingReset = 'all')}
+			/>
+		</div>
 		<div class="mb-4">
 			<Tabs
 				direction="horizontal"
@@ -93,26 +108,6 @@
 				onChange={(json) => databaseStore.setProfileSettings(json)}
 			/>
 		{/key}
-
-		<div class="mt-10">
-			<SectionSeparator title={m.settings_reset_title()} />
-			<div class="mt-2 flex flex-wrap gap-2">
-				<!-- Campaign pages' layouts: only there with campaigns and widget editing both on. -->
-				{#if !playerCardsOnly && widgetEditing}
-					<Button
-						icon={FaIconType.Reset}
-						label={m.settings_reset_pages_button()}
-						onClick={() => (pendingReset = 'pages')}
-					/>
-				{/if}
-				<Button
-					danger
-					icon={FaIconType.Reset}
-					label={m.settings_reset_all_button()}
-					onClick={() => (pendingReset = 'all')}
-				/>
-			</div>
-		</div>
 	</DatabaseGate>
 </MarginFull>
 

@@ -185,11 +185,11 @@ function review(sections: Section[], kept: Map<string, Set<string>>): string | n
 /** Every list as printed, and after it, where counting the latest taboo list (the site's default) gives
  *  other cards or another rule, the list with it as `<heading> · taboo`. */
 function allSections(): Section[] {
-	countTaboo(false);
+	countTaboo('regular');
 	const printed = currentSections();
-	countTaboo(true);
+	countTaboo('both');
 	const withTaboo = new Map(currentSections().map((s) => [s.heading, s]));
-	countTaboo(false);
+	countTaboo('regular');
 	const same = (a: Section, b: Section) =>
 		a.codes.join() === b.codes.join() && a.about.join('\n') === b.about.join('\n');
 	return printed.flatMap((s) => {

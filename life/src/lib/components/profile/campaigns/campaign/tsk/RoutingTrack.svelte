@@ -46,7 +46,7 @@
 </script>
 
 {#if route}
-	<Highscore campaignId={route.campaignId} label={m.shared_log_sheet_open()} class="inline-block">
+	<Highscore campaignId={route.campaignId} label={m.shared_simulate_physical_log()} class="inline-block">
 		{@render track()}
 	</Highscore>
 {:else}

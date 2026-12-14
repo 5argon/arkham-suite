@@ -51,7 +51,6 @@
 			}
 		}
 	],
-	"shared_ending_dwl_won_lost_forever": "the investigators win the campaign, but are never seen again.",
 	"shared_entry_name_placeholder": "an investigator",
 	"shared_players": [
 		{
@@ -91,8 +90,8 @@
 	"shared_outcome_special": "Special",
 	"shared_outcome_loss": "Loss",
 	"shared_outcome_none": "No outcome recorded",
-	"shared_log_sheet_open": "Simulate Physical Log",
-	"shared_log_sheet_title": "Campaign Log: {campaign}",
+	"shared_simulate_physical_log": "Simulate Physical Log",
+	"shared_physical_log_title": "Campaign Log: {campaign}",
 	"shared_deck_option": [
 		{
 			"declarations": ["input id"],
@@ -109,6 +108,6 @@
 		}
 	],
 	"shared_deck_option_deck_size": "{count} cards",
-	"shared_trauma_mental_count": "{count} mental",
-	"shared_trauma_physical_count": "{count} physical"
+	"shared_trauma_mental_count": "{count} mental trauma",
+	"shared_trauma_physical_count": "{count} physical trauma"
 }

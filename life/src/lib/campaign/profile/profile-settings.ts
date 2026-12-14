@@ -16,6 +16,7 @@ import {
 import { ILLUSTRATORS } from '$lib/campaign/utils/illustrators';
 import { full, split } from './widget-def';
 import type { Difficulty } from '$lib/database/document';
+import type { TabooVersions } from '$lib/campaign/utils/card-forms';
 
 const PRODUCT_VALUES = new Set<string>(Object.values(Product));
 
@@ -57,6 +58,8 @@ export function readCoverageIndicators(stored: unknown): CoverageIndicators {
  *  it, keeping only the order of the plays. */
 export type DateDetail = 'day' | 'month' | 'year' | 'none';
 export const DATE_DETAILS: readonly DateDetail[] = ['day', 'month', 'year', 'none'];
+
+export const TABOO_VERSIONS: readonly TabooVersions[] = ['regular', 'taboo', 'both'];
 
 export type CampaignGroup = 'chapterOne' | 'chapterOneReturnTo' | 'chapterTwo';
 
@@ -160,11 +163,18 @@ export type ProfileRow =
 	| { kind: 'split'; left: WidgetSlot | null; right: WidgetSlot | null };
 
 /** The widgets' own checkboxes that start ticked on every page. */
+export type UsageGroupBy = 'class' | 'product';
+export const USAGE_GROUP_BY: readonly UsageGroupBy[] = ['class', 'product'];
+
 export interface ProfileCheckboxes {
 	/** "Lv. 0 / Lv. 1~5". */
 	splitLevels: boolean;
 	/** Counting parallel investigators apart. */
 	parallelApart: boolean;
+	/** How the player card widgets of small tiles (Player Card Usage) group their cards to start. */
+	cardsGroupBy: UsageGroupBy;
+	/** How the investigator widgets group their investigators to start. */
+	investigatorsGroupBy: UsageGroupBy;
 }
 
 export interface ProfileSettings {
@@ -244,9 +254,13 @@ export interface ProfileSettings {
 	chapterOneCardsOnly: boolean;
 	/** A Chapter 2 investigator's player card widgets count only Chapter 2 cards. */
 	chapterTwoCardsOnly: boolean;
-	/** Each card counts as both its printed text and the latest taboo list's, for every deck, and the
-	 *  Extra page shows the cards that list forbids. On unless turned off. */
-	countLatestTaboo: boolean;
+	/** A card of the latest taboo list counts as printed, as that list has it, or as both at the same
+	 *  time. Counting the taboo version, the Extra page shows the cards that list forbids. Both to start. */
+	tabooVersions: TabooVersions;
+	/** Deck's Taboo Settings, strictly respected: each deck counts only for the version it holds, the
+	 *  latest list's when the list it was built with changed the card the same way, else as printed; not
+	 *  at all toward a version not counted. Off to start: every deck counts toward the versions counted. */
+	respectDeckTaboo: boolean;
 	/** The coverage awards given; `[]` gives none. */
 	coverageAwards: CoverageAward[];
 	/** How they show. */
@@ -257,8 +271,9 @@ export interface ProfileSettings {
 	stripDeckNames: boolean;
 	/** How much of the dates it keeps. */
 	dateDetail: DateDetail;
-	/** Take those out of the private profiles too. */
-	stripInPrivate: boolean;
+	/** Strip those only in the compiled file: the private profiles keep them. Off, the private profiles
+	 *  show what the file will. */
+	stripOnlyOnCompile: boolean;
 	/** Treat each Return-to box's plays as plays of its original campaign: one campaign everywhere,
 	 *  with the Return-to box's extra scenarios and endings joined in, and no Return-to pages. */
 	combineReturnTo: boolean;
@@ -413,6 +428,8 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 		cardsExtra: [
 			full('xpCards'),
 			full('forbiddenCards'),
+			full('tabooCheaperCards'),
+			full('tabooCostlierCards'),
 			full('healingCards'),
 			full('economyCards'),
 			full('resourceGainCards'),
@@ -524,16 +541,22 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	showPlayerCards: true,
 	showCountedDecks: true,
 	showCountedPlays: true,
-	checkboxes: { splitLevels: false, parallelApart: false },
+	checkboxes: {
+		splitLevels: false,
+		parallelApart: false,
+		cardsGroupBy: 'product',
+		investigatorsGroupBy: 'product'
+	},
 	chapterOneCardsOnly: true,
 	chapterTwoCardsOnly: true,
-	countLatestTaboo: true,
+	tabooVersions: 'both',
+	respectDeckTaboo: false,
 	coverageAwards: [...COVERAGE_AWARDS],
 	coverageIndicators: { ...DEFAULT_COVERAGE_INDICATORS },
 	stripCampaignNames: false,
 	stripDeckNames: false,
 	dateDetail: 'day',
-	stripInPrivate: false,
+	stripOnlyOnCompile: false,
 	combineReturnTo: true,
 	alwaysDefaultLayouts: false
 };
@@ -679,11 +702,22 @@ export function resolveProfileSettings(
 		showCountedPlays: p.showCountedPlays !== false,
 		checkboxes: {
 			splitLevels: p.checkboxes?.splitLevels === true,
-			parallelApart: p.checkboxes?.parallelApart === true
+			parallelApart: p.checkboxes?.parallelApart === true,
+			cardsGroupBy: USAGE_GROUP_BY.includes(p.checkboxes?.cardsGroupBy as UsageGroupBy)
+				? (p.checkboxes!.cardsGroupBy as UsageGroupBy)
+				: 'product',
+			investigatorsGroupBy: USAGE_GROUP_BY.includes(
+				p.checkboxes?.investigatorsGroupBy as UsageGroupBy
+			)
+				? (p.checkboxes!.investigatorsGroupBy as UsageGroupBy)
+				: 'product'
 		},
 		chapterOneCardsOnly: p.chapterOneCardsOnly !== false,
 		chapterTwoCardsOnly: p.chapterTwoCardsOnly !== false,
-		countLatestTaboo: p.countLatestTaboo !== false,
+		tabooVersions: TABOO_VERSIONS.includes(p.tabooVersions as TabooVersions)
+			? (p.tabooVersions as TabooVersions)
+			: 'both',
+		respectDeckTaboo: p.respectDeckTaboo === true,
 		coverageAwards: pickValid(p.coverageAwards, COVERAGE_AWARDS, [...COVERAGE_AWARDS]),
 		coverageIndicators: readCoverageIndicators(p.coverageIndicators),
 		stripCampaignNames: p.stripCampaignNames === true,
@@ -691,7 +725,7 @@ export function resolveProfileSettings(
 		dateDetail: DATE_DETAILS.includes(p.dateDetail as DateDetail)
 			? (p.dateDetail as DateDetail)
 			: 'day',
-		stripInPrivate: p.stripInPrivate === true,
+		stripOnlyOnCompile: p.stripOnlyOnCompile === true,
 		combineReturnTo: p.combineReturnTo !== false,
 		alwaysDefaultLayouts: p.alwaysDefaultLayouts === true
 	};

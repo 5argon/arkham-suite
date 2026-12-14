@@ -17,10 +17,10 @@ import {
 } from '$lib/campaign/decks/deck-views';
 import { shows } from '$lib/campaign/profile/profile-settings';
 import { isCardTracked, trackedProductList } from '$lib/campaign/utils/ownership';
-import type { CardCount, DeckHistoryEntry } from '$lib/profile/profile-types';
+import type { CardCount, DeckHistoryEntry, TabooHeld } from '$lib/profile/profile-types';
 import { cardByCode } from '$lib/card-data';
 import { decksWith } from '$lib/campaign/decks/card-views';
-import { unlockedOne, type Upgrades } from '$lib/campaign/utils/card-forms';
+import { takesDeck, type Upgrades } from '$lib/campaign/utils/card-forms';
 
 /** Which decks a card's count takes, by the card. */
 export type UpgradesOf = (card: Card) => Upgrades;
@@ -71,24 +71,40 @@ function lessUnlocked(
 	);
 }
 
+/** What some decks held as the latest taboo list has it, taken from what all of them did. */
+function lessTaboo(all: TabooHeld, some: TabooHeld | undefined): TabooHeld | undefined {
+	const decks = all.decks - (some?.decks ?? 0);
+	if (decks <= 0) return undefined;
+	return all.unlocked ? { decks, unlocked: lessUnlocked(all.unlocked, some?.unlocked) } : { decks };
+}
+
 /** Counts less the counts of some of their decks. */
 function lessCounts(all: CardCount[], some: CardCount[]): CardCount[] {
 	const counted = new Map(some.map((x) => [x.code, x]));
-	return all.flatMap(({ code, decks, unlocked }) => {
+	return all.flatMap(({ code, decks, unlocked, taboo }) => {
 		const less = counted.get(code);
 		const rest = decks - (less?.decks ?? 0);
 		if (rest <= 0) return [];
+		const restTaboo = taboo && lessTaboo(taboo, less?.taboo);
 		return [
-			unlocked
-				? { code, decks: rest, unlocked: lessUnlocked(unlocked, less?.unlocked) }
-				: { code, decks: rest }
+			{
+				code,
+				decks: rest,
+				...(unlocked ? { unlocked: lessUnlocked(unlocked, less?.unlocked) } : {}),
+				...(restTaboo ? { taboo: restTaboo } : {})
+			}
 		];
 	});
 }
 
 /** Whether a deck ran the card in a form `upgrades` takes. */
 export const ranWith = (d: DeckHistoryEntry, code: CardCode, upgrades: Upgrades): boolean =>
-	d.cards.includes(code) && unlockedOne(d.customized?.[code]?.options, upgrades);
+	d.cards.includes(code) &&
+	takesDeck(
+		d.customized?.[code]?.options,
+		d.tabooHeld?.includes(code) ? 'taboo' : 'regular',
+		upgrades
+	);
 
 /** What an investigator's decks with a back ran; the regular back's are all of theirs less the
  *  parallel's. */

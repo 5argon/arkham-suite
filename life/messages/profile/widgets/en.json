@@ -265,6 +265,8 @@
 	"widget_extra_action_cards": "Extra Action Card Usage",
 	"widget_draw_trigger_cards": "Draw Trigger Card Usage",
 	"widget_forbidden_cards": "Forbidden Card Usage",
+	"widget_taboo_cheaper_cards": "Cheaper Under Taboo Card Usage",
+	"widget_taboo_costlier_cards": "Costlier Under Taboo Card Usage",
 	"widget_action_count_payoff_cards": "Many Actions Payoff Card Usage",
 	"widget_fight_action_assets": "Fight Action Asset Usage",
 	"widget_fight_action_events": "Fight Action Event Usage",

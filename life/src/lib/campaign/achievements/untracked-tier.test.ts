@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { AchievementDef } from '@5argon/arkham-campaign-data';
-import { needsUntrackedTier } from './achievement-aggregate';
+import { needsUntrackedTier, trackedItems } from './achievement-aggregate';
 
 const def = (rest: Partial<AchievementDef>): AchievementDef => ({
 	id: 'a',
@@ -27,6 +27,20 @@ describe('needsUntrackedTier', () => {
 		);
 	});
 
+	it('reads the difficulty a manual achievement asks for (Season Two, Hard or Expert)', () => {
+		const seasonTwo = def({
+			impliedBy: {
+				type: 'allOf',
+				of: [
+					{ type: 'difficulty', is: ['hard', 'expert'] },
+					{ type: 'partySize', min: 4, max: 4 }
+				]
+			}
+		});
+		expect(needsUntrackedTier(seasonTwo, ['easy', 'standard'])).toBe(true);
+		expect(needsUntrackedTier(seasonTwo, ['standard', 'hard'])).toBe(false);
+	});
+
 	it('reads difficulty inside allOf and anyOf', () => {
 		const both = def({
 			infer: {
@@ -51,16 +65,20 @@ describe('needsUntrackedTier', () => {
 		expect(needsUntrackedTier(either, ['standard'])).toBe(false);
 	});
 
-	it('flags a list whose items need a play at each difficulty', () => {
+	it('keeps a list whose items need a play at each difficulty, without the untracked ones', () => {
 		const eachTier = def({
 			type: 'list',
-			items: ['easy', 'expert'],
+			items: ['easy', 'standard', 'expert'],
 			itemInfer: {
 				easy: { type: 'difficulty', is: 'easy' },
+				standard: { type: 'difficulty', is: 'standard' },
 				expert: { type: 'difficulty', is: 'expert' }
 			}
 		});
-		expect(needsUntrackedTier(eachTier, ['standard', 'hard'])).toBe(true);
-		expect(needsUntrackedTier(eachTier, ['easy', 'expert'])).toBe(false);
+		expect(needsUntrackedTier(eachTier, ['standard', 'hard'])).toBe(false);
+		expect(trackedItems(eachTier, ['standard', 'hard'])).toEqual(['standard']);
+		expect(trackedItems(eachTier, ['hard'])).toEqual([]);
+		expect(trackedItems(eachTier, [])).toBeNull();
+		expect(trackedItems(eachTier, ['easy', 'standard', 'expert'])).toBeNull();
 	});
 });

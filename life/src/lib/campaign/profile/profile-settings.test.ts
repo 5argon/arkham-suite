@@ -247,18 +247,27 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 		});
 	});
 
-	it('checkboxes start unticked unless told otherwise', () => {
+	it('checkboxes start unticked and group by their defaults unless told otherwise', () => {
 		expect(resolveProfileSettings(null).checkboxes).toEqual({
 			splitLevels: false,
-			parallelApart: false
+			parallelApart: false,
+			cardsGroupBy: 'product',
+			investigatorsGroupBy: 'product'
 		});
 		const on = JSON.stringify({
 			version: 1,
-			checkboxes: { splitLevels: true, parallelApart: 'yes' }
+			checkboxes: {
+				splitLevels: true,
+				parallelApart: 'yes',
+				cardsGroupBy: 'product',
+				investigatorsGroupBy: 'type'
+			}
 		});
 		expect(resolveProfileSettings(on).checkboxes).toEqual({
 			splitLevels: true,
-			parallelApart: false
+			parallelApart: false,
+			cardsGroupBy: 'product',
+			investigatorsGroupBy: 'product'
 		});
 	});
 
@@ -392,13 +401,14 @@ describe('alwaysDefaultLayouts', () => {
 });
 
 describe('taboo', () => {
-	it('counts the latest taboo list unless turned off', () => {
-		expect(DEFAULT_PROFILE_SETTINGS.countLatestTaboo).toBe(true);
-		expect(resolveProfileSettings(null).countLatestTaboo).toBe(true);
-		expect(
-			resolveProfileSettings(JSON.stringify({ version: 1, countLatestTaboo: false }))
-				.countLatestTaboo
-		).toBe(false);
-		expect(resolveProfileSettings(JSON.stringify({ version: 1 })).countLatestTaboo).toBe(true);
+	it('counts both versions for every deck unless told otherwise', () => {
+		expect(DEFAULT_PROFILE_SETTINGS.tabooVersions).toBe('both');
+		expect(DEFAULT_PROFILE_SETTINGS.respectDeckTaboo).toBe(false);
+		const read = (p: object) => resolveProfileSettings(JSON.stringify({ version: 1, ...p }));
+		expect(read({}).tabooVersions).toBe('both');
+		expect(read({ tabooVersions: 'taboo' }).tabooVersions).toBe('taboo');
+		expect(read({ tabooVersions: 'regular' }).tabooVersions).toBe('regular');
+		expect(read({ tabooVersions: 'sometimes' }).tabooVersions).toBe('both');
+		expect(read({ respectDeckTaboo: true }).respectDeckTaboo).toBe(true);
 	});
 });

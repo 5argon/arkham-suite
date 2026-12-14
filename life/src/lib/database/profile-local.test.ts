@@ -278,27 +278,23 @@ describe('stripping names and dates', () => {
 		}
 	});
 
-	it('takes each kind out of the file alone', () => {
-		const campaigns = profile({ stripCampaignNames: true });
+	it('takes each kind out of the file alone, and keeps them in private when asked', () => {
+		const campaigns = profile({ stripCampaignNames: true, stripOnlyOnCompile: true });
 		expect(campaigns.file).not.toContain('Zebra Campaign');
 		expect(campaigns.file).toContain('Zebra Deck');
 		expect(campaigns.screen).toContain('Zebra Campaign');
-		const decks = profile({ stripDeckNames: true });
+		const decks = profile({ stripDeckNames: true, stripOnlyOnCompile: true });
 		expect(decks.file).not.toContain('Zebra Deck');
 		expect(decks.file).toContain('Zebra Campaign');
 		expect(decks.screen).toContain('Zebra Deck');
 	});
 
-	it('takes them out of the private profiles too when asked', () => {
-		const both = profile({
-			stripCampaignNames: true,
-			stripDeckNames: true,
-			stripInPrivate: true
-		});
+	it('takes them out of the private profiles too, unless asked not to', () => {
+		const both = profile({ stripCampaignNames: true, stripDeckNames: true });
 		expect(both.screen).not.toContain('Zebra');
 		expect(both.file).not.toContain('Zebra');
 		// On its own it strips nothing.
-		expect(profile({ stripInPrivate: true }).screen).toContain('Zebra Deck');
+		expect(profile({ stripOnlyOnCompile: true }).screen).toContain('Zebra Deck');
 	});
 
 	it('takes the decks behind a count out of the file', () => {
@@ -401,14 +397,14 @@ describe('stripping names and dates', () => {
 			return buildSubjectPayload(doc, aCode);
 		};
 
-		const real = payloadWith({ dateDetail: 'none' });
+		const real = payloadWith({ dateDetail: 'none', stripOnlyOnCompile: true });
 		expect(real.dateDetail).toBeUndefined();
 		expect(JSON.stringify(real)).toContain(String(late));
 
 		const places = (p: ProfilePayload) =>
 			p.campaigns.map((c) => [c.id, c.startDate, c.finishDate]).sort();
 		const file = makeCompiledProfileFile({ payload: real }, '').profile as unknown as ProfilePayload;
-		const screen = payloadWith({ dateDetail: 'none', stripInPrivate: true });
+		const screen = payloadWith({ dateDetail: 'none' });
 		for (const p of [file, screen]) {
 			expect(p.dateDetail).toBe('none');
 			expect(places(p)).toEqual(

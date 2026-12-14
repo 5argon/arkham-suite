@@ -32,6 +32,8 @@ import {
 import {
 	aggregateOfficialTiered,
 	needsUntrackedTier,
+	trackedItems,
+	type AchievementTierStats,
 	type ProfileFamily
 } from '$lib/campaign/achievements/achievement-aggregate';
 import type { CampaignRecord } from '$lib/campaign/records/campaign-record';
@@ -427,8 +429,6 @@ function insertedSideStories(
 	});
 }
 
-/** Build achievements data (families / custom / coverage). With `hideTiers`, an unearned achievement
- *  that needs a difficulty outside them is left out, from the totals too. */
 /** Each grouped campaign's achievement families, in the order the chapters list them, with their
  *  group. */
 const ACHIEVEMENT_ORDER: ReadonlyMap<string, { index: number; group: CampaignGroup }> = (() => {
@@ -454,8 +454,21 @@ function trackedCampaignLogs(scope: ProfileScope): CampaignLog[] {
 	});
 }
 
+/** A list achievement with only these items, earned once they are all ticked. */
+function withItemsOnly(e: AchievementTierStats, items: string[]): AchievementTierStats {
+	const earned = e.earned || items.every((id) => e.items?.[id] === true);
+	return {
+		...e,
+		def: { ...e.def, items },
+		earned,
+		earnCount: earned ? Math.max(1, e.earnCount) : 0
+	};
+}
+
 /** Every tracked campaign's achievements, earned or not, by chapter in release order; a campaign
- *  outside the chapters (played anyway) after them. */
+ *  outside the chapters (played anyway) after them. With `hideTiers`, an achievement that needs a
+ *  difficulty outside them is left out, earned or not, from the totals too, and a list keeps only the
+ *  items of the tracked ones. */
 function buildAchievementsData(
 	records: CampaignRecord[],
 	hideTiers: Difficulty[] | null,
@@ -469,12 +482,16 @@ function buildAchievementsData(
 			([family, all]) =>
 				[
 					family,
-					all.filter(
-						(e) =>
-							(kept.lineInTheSand || !e.def.lineInTheSand) &&
-							(kept.expertise || !e.def.expertise) &&
-							(!hideTiers || e.earned || !needsUntrackedTier(e.def, hideTiers))
-					)
+					all.flatMap((e) => {
+						if (!kept.lineInTheSand && e.def.lineInTheSand) return [];
+						if (!kept.expertise && e.def.expertise) return [];
+						if (!hideTiers) return [e];
+						// Earned or not, an achievement of untracked difficulties is left out.
+						if (needsUntrackedTier(e.def, hideTiers)) return [];
+						const items = trackedItems(e.def, hideTiers);
+						if (items === null) return [e];
+						return items.length ? [withItemsOnly(e, items)] : [];
+					})
 				] as const
 		)
 		.filter(([, list]) => list.length > 0)
@@ -1233,7 +1250,7 @@ export function assemblePayload(
 		customizableUsage: customizableUsage(seg.cards.customizableUsage, playDates),
 		settings
 	};
-	return settings.stripInPrivate ? stripPayload(payload, settings) : payload;
+	return settings.stripOnlyOnCompile ? payload : stripPayload(payload, settings);
 }
 
 /** Build a subject's payload fresh, bypassing the cache. */

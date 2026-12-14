@@ -15,9 +15,9 @@ The settings are saved with the database in its `.ahlifedb`. A compiled `.ahlife
 
 ### Main Profile Sections
 
-**Campaigns** and **Player Cards and Investigators** turn whole parts of the profile on or off. Turn off Campaigns for a profile of imported decks only. Turn off Player Cards and Investigators for a profile without decks. Both are on to start.
+**Campaigns and Standalones** and **Player Cards and Investigators** turn whole parts of the profile on or off. Turn off Campaigns and Standalones for a profile of imported decks only. Turn off Player Cards and Investigators for a profile without decks. Both are on to start.
 
-![A play group's profile with Campaigns on shows the Player Cards, Investigators, Campaigns and Standalones pages. With Campaigns off it shows only Player Cards and Investigators](./shows.webp)
+![A play group's profile with Campaigns and Standalones on shows the Player Cards, Investigators, Campaigns and Standalones pages. With it off it shows only Player Cards and Investigators](./shows.webp)
 
 ### Count Inspection
 
@@ -27,7 +27,7 @@ Clicking a count lists what it counts.
 
 ![A count of 32 decks opened: In the Thick of It lists the decks that ran it](./counted.webp)
 
-**Campaigns behind a count** does the same for the counts on the Campaigns and Standalones pages. A count opens the campaigns and Standalone Archives it counts, and each campaign opens its log sheet. A campaign that Display in Profile keeps off the lists is counted but not named. It is on to start.
+**Campaigns behind a count** does the same for the counts on the Campaigns and Standalones pages. A count opens the campaigns and Standalone Archives it counts, and each campaign opens its Physical Log Simulation. A campaign that Display in Profile keeps off the lists is counted but not named. It is on to start.
 
 ![A count of 2 opened on the Day/Night Schedule: Written in Rock on Day 2 lists the two campaigns that played it then](./counted-plays.webp)
 
@@ -37,18 +37,7 @@ For pen-and-paper players who skip the Extra tab. **Hide widgets and sections th
 
 ![The Dancing Mad widget of The Scarlet Keys. Off, with the Extra tab's R2, the victory points and the routes. On, only what the log tells: the same plays, results and variants, and R1 but not R2](./log-only.webp)
 
-### Solo Play
-
-**Enable entering solo play view** puts a **Solo** button, a 1 with the investigator icon, beside each player's profile. It shows the same pages counting only that player's solo plays. A play with a player count of 1 is solo, played with one deck (true solo) or with more (multi-handed solo). Play groups have no solo play view. It is off to start. [Solo Play](/guides/solo-play) tells more.
-
-![A player's profile without the Solo button, then with it beside the switch between profiles](./solo.webp)
-
-These show once it is on. Both are off to start.
-
-- **Separate solo play stats from multiplayer play** takes solo plays out of every other profile, the player's own and their play groups', decks included. Off, solo plays count there too, as any play does.
-- **Track True Solo / Multi-Handed Solo separately** puts a switch on every widget of the top pages in the solo play view, between True Solo + Multi-Handed Solo and True Solo Only.
-
-### Names and Dates
+### Names and Dates Stripping
 
 These take things out of the compiled `.ahlifepro`.
 
@@ -56,17 +45,28 @@ These take things out of the compiled `.ahlifepro`.
 - **Strip deck names**: a deck goes by its investigator.
 - **Dates**: keep the full date, the month and year, the year only, or no dates. Without dates, plays keep their order.
 
-They leave your own profiles alone while you view them here. Once one is on, **Strip them in private profiles too** takes them out there as well. Every name and the full date are kept to start.
+Your own profiles show the same as the compiled file while you view them here. Once one is on, **Only strip them when compiling the profile to a file, not when viewing the profile privately.** keeps them in your private profiles. Every name and the full date are kept to start.
 
-Player names are never stripped. A player's name is public in every profile, the names of everyone they played with included: a campaign log sheet writes each player beside their investigator.
+Player names are never stripped. A player's name is public in every profile, the names of everyone they played with included: the Physical Log Simulation writes each player beside their investigator.
 
 ![The decks behind a count, with their names and full dates, then with names stripped and only month and year](./names-decks.webp)
 
 ![The Calendar, with campaign names and full dates, then with names stripped and the year only](./names-calendar.webp)
 
+### Solo Play View
+
+**Enable entering Solo Play View** puts a **Solo** button, a 1 with the investigator icon, beside each player's profile. It shows the same pages counting only that player's solo plays. A play with a player count of 1 is solo, played with one deck (true solo) or with more (multi-handed solo). Play groups have no Solo Play View. It is off to start. [Solo Play](/guides/solo-play) tells more.
+
+![A player's profile without the Solo button, then with it beside the switch between profiles](./solo.webp)
+
+These show once it is on. Both are off to start.
+
+- **Separate solo play stats from multiplayer play** takes solo plays out of every other profile, the player's own and their play groups', decks included. Off, solo plays count there too, as any play does.
+- **Track True Solo / Multi-Handed Solo separately** puts a switch on every widget of the top pages in Solo Play View, between True Solo + Multi-Handed Solo and True Solo Only.
+
 ## Campaigns tab
 
-### Default Tracked Difficulty Tiers
+### Tracked Difficulty Level
 
 Tick the difficulties you play: Easy, Standard, Hard and Expert. Standard and Hard are ticked to start. With none ticked, every difficulty counts.
 
@@ -74,11 +74,11 @@ A campaign played on a difficulty you don't track counts toward nothing its camp
 
 ![Campaign Outcomes tracking Standard and Hard, then all four difficulties](./tiers.webp)
 
-### Player Counts
+### Tracked Player Counts
 
-**Player Counts** are the numbers of investigators you play with, 1P to 4P. A scenario whose cards change with the number of investigators has a table that splits its plays by player count. Children of Blood's split 1–2P from 3–4P, since only 3 or 4 investigators bring more encounter sets, and a row shows when either of its counts is ticked here. A play counts its investigators, so a solo play with two decks is 2P. All four are ticked to start.
+**Tracked Player Counts** are the numbers of investigators you play with, 1P to 4P. A scenario whose cards change with the number of investigators has a table that splits its plays by player count. Children of Blood's split 1–2P from 3–4P, since only 3 or 4 investigators bring more encounter sets, and a row shows when either of its counts is ticked here. A play counts its investigators, so a solo play with two decks is 2P. All four are ticked to start.
 
-### Return-to Campaigns
+### Combining Return-to Campaigns
 
 **Combine recorded Return-to campaigns with their original campaign** treats a Return-to play as a play of its original campaign. There is one campaign page with the Return-to scenarios and endings added, and no separate Return-to pages. It is on to start.
 
@@ -103,21 +103,13 @@ A challenge scenario not played yet shows only when the product it remixes is tr
 - **Laid to Rest**: The Circle Undone
 - **Enthralling Encore**: The Path to Carcosa
 
-### Trauma, Death, and Insanity
+### Physical Log Simulation
 
-**Show trauma, death, and insanity** shows the trauma recorded on each campaign deck, and whether the campaign killed, drove insane or devoured its investigator, on the Investigators pages and each investigator's page. [Editing a Campaign](/guides/archive/editing#trauma-death-and-insanity) shows how to record them. It is on to start.
+**Enable Physical Log Simulation** puts a **Simulate Physical Log** button on each campaign of the Calendar. It opens the campaign written on its official campaign log, as **Simulate Physical Log** does in the Logs tab. Each simulation names every player of its campaign. Off, the simulations are left out of the profile file, which keeps it smaller. It is on to start.
 
-![Roland Banks's Death and Insanity and Trauma: 3 decks driven insane, and the physical and mental trauma of all his decks](./death-insanity.webp)
+**Size per Profile** lists every player and play group with how many Physical Log Simulations their compiled profile carries, sub-profiles included, and about how much they add to the file. That is what turning them off saves.
 
-### Campaign Log Sheets
-
-**Show the campaign log sheets** puts a log sheet button on each campaign of the Calendar. It opens the campaign written on its official campaign log, as **Simulate Physical Log** does in the Logs tab. Each sheet names every player of its campaign. Off, the sheets are left out of the profile file, which keeps it smaller. It is on to start.
-
-**Size per Profile** lists every player and play group with how many campaign log sheets their compiled profile carries, sub-profiles included, and about how much they add to the file. That is what turning them off saves.
-
-### Killed and Insane on the Campaign Log
-
-**Paste photos instead of names** changes how the campaign log sheet shows the investigators a campaign killed or drove insane: a sepia photo of each is pasted in, in place of their names written in. Killed and insane look the same. Open the sheet with **Simulate Physical Log** in the Logs tab or the Campaign Archive table, or from the Calendar. It is off to start.
+**Use photos instead of names** changes how the Physical Log Simulation shows the investigators a campaign killed or drove insane: a sepia photo of each is pasted in, in place of their names written in. Killed and insane look the same. Open it with **Simulate Physical Log** in the Logs tab or the Campaign Archive table, or from the Calendar. It is off to start.
 
 ![The Killed and Insane Investigators of a The Dunwich Legacy log: four names written in, then four sepia photos pasted in](./killed-insane.webp)
 
@@ -125,34 +117,35 @@ A challenge scenario not played yet shows only when the product it remixes is tr
 
 Which resolutions of a scenario count as a success or a failure, and which ending of a campaign is a win, a loss or special, are our own reading of each. Two options show them, and you can untick either if you read them differently.
 
-**Show Succeed and Failed** shows which resolutions of a scenario count as a success or a failure, in the scenario widgets and the version tables. Untick it and plays take their place, and the resolutions you reached still show. It is on to start.
+**Use interpreted scenario success and failure** shows which resolutions of a scenario count as a success or a failure, in the scenario widgets and the version tables. Untick it and plays take their place, and the resolutions you reached still show. It is on to start.
 
 ![The Dancing Mad widget with Succeed and Failed counts, then with only how often it was played](./scenario-outcomes.webp)
 
-**Show wins, losses and special endings** shows which ending of a campaign is a win, a loss or special. Untick it and every ending face becomes the ending's number in book order, with the same name when you hover. Everything counted from wins goes: Campaign Outcomes, the Win/Loss Record, the clear marks on Campaign Overview and the Core Set only clears of The Night of the Zealot. A standalone's resolution is its ending too: its face becomes the resolution's chip (R1, R2, No), the standalone outcome tables go, and the Standalone Overview lights a scenario once played. It is on to start.
+**Use interpreted campaign outcome** shows which ending of a campaign is a win, a loss or special. Untick it and every ending face becomes the ending's number in book order, with the same name when you hover. Campaign Outcomes stays, with each ending numbered, so you can still see which campaigns you played and which endings you reached. Everything counted from wins goes: the Win/Loss Record, the clear marks on Campaign Overview and the Core Set only clears of The Night of the Zealot. A standalone's resolution is its ending too: its face becomes the resolution's chip (R1, R2, No), the standalone outcome tables go, and the Standalone Overview lights a scenario once played. It is on to start.
 
-![Campaign Overview and the Calendar with ending faces and clear marks, then with numbered endings and every played campaign lit](./campaign-outcomes.webp)
+![Campaign Overview and Campaign Outcomes with ending faces and clear marks, then with every played campaign lit and each ending numbered](./campaign-outcomes.webp)
 
 ### Achievements
 
 **Show achievements** shows the official achievements of each campaign: the Achievements widget on each campaign page, All Achievements, and the achievements listed in the other widgets. Untick it to leave every achievement out of the profile file. It is on to start. The three below show only while it is on.
 
-**Hide achievements that require a difficulty I don't track** leaves out the unearned achievements only a difficulty you don't track (Default Tracked Difficulty Tiers) can earn. Children of Blood's Waterfront Wet Work asks for every difficulty, so it hides once any one is untracked. It is on to start.
+**Hide achievements that require a difficulty I don't track** leaves out the achievements only a difficulty you don't track (Tracked Difficulty Level) can earn, earned or not. The Drowned City's Season Two asks for Hard or Expert, so it hides when you track neither. Children of Blood's Waterfront Wet Work asks for every difficulty, so it keeps only the difficulties you track, and counts as earned once those are all ticked. It is on to start.
 
-**Track the Line in the Sand achievements** counts the achievements for winning a campaign with at least three Ultimatums active, one in most campaigns (Line in the… Snow in Edge of the Earth). Untick it to leave them all out, as if the campaigns had none: they leave the achievement lists and the counts of earned and total achievements. It is on to start.
+**Ignore the Line in the Sand achievements** leaves out the achievements for winning a campaign with at least three Ultimatums active, one in most campaigns (Line in the… Snow in Edge of the Earth), as if the campaigns had none: they leave the achievement lists and the counts of earned and total achievements. It is off to start.
 
-**Track the Expertise achievements** does the same for the achievements for winning a campaign on Expert (Dunwich Expertise, R'lyeh Expertise and the like), even when you track Expert. Children of Blood's Waterfront Wet Work, which asks for every difficulty, Expert included, stays. It is on to start.
+**Ignore the Expertise achievements** does the same for the achievements for winning a campaign on Expert (Dunwich Expertise, R'lyeh Expertise and the like), even when you track Expert. Children of Blood's Waterfront Wet Work, which asks for every difficulty, Expert included, stays. It is off to start.
 
 ![The Into the Maelstrom widget with its achievements, then without them](./achievements.webp)
+
 ## Player Cards tab
 
 ### Taboo
 
-**Count the latest taboo list too** counts every card as both its printed text and the latest taboo list's, for every deck, whatever list it was built with. The Extra page then also shows the cards that list forbids. It is on to start.
+**Interpret each card as** picks which version of a card changed by the latest taboo list is counted: **Regular version only**, **Latest taboo version only**, or **Both versions at the same time**. It is both to start.
 
-![Bless and Curse Token Card Usage without the taboo list, then counting it too: 101 cards become 112](./taboo.webp)
+**Deck's Taboo Settings** decides whether each deck's own taboo list matters. **Ignore and count as both on and off** counts every deck toward the versions picked above. **Strictly respected** counts each deck only for the version it holds: the latest taboo version when the taboo list it was built with already changed the card the same way as the latest list, else the regular version. For a deck that was upgraded, the version that took the card in decides. A deck holding a version not picked above doesn't count toward that card. It is Ignore to start.
 
-### Chapters
+### Investigator-Player Card Chapter Limiting
 
 Which player cards an investigator's pages count.
 
@@ -163,16 +156,21 @@ Both are on to start.
 
 ![Daniela Reyes (Chapter 2) counting every player card, then only Chapter 2 player cards](./chapters.webp)
 
-### Checkboxes
+### Player Card Tile Grid Widgets Default View
 
-Some widgets have checkboxes of their own. These pick the ones that start ticked on every page.
+Some widgets show a large number of player cards as a grid of small colored tiles. These pick how they start on every page.
 
-- **Lv. 0 / Lv. 1~5** splits the cards by level.
-- **Count parallel investigators apart** counts a parallel investigator as their own investigator. It is there when you track Parallel Investigators.
-
-Both start unticked.
+- **Lv. 0 / Lv. 1~5** splits the cards by level. It starts unticked.
+- **Group by** starts the small card tiles of Player Card Usage grouped by product or by class. It is Product to start. The widgets with a closer view of fewer cards always start by class.
 
 ![Player Card Usage without and with the level split](./split-levels.webp)
+
+### Investigator Widgets Default View
+
+The same for the investigator widgets.
+
+- **Count parallel investigators apart** counts a parallel investigator as their own investigator. It is there when you track Parallel Investigators, and starts unticked.
+- **Group by** starts the investigators grouped by product or by class. It is Product to start.
 
 ![Investigator Usage grouped by class, counting parallel investigators together, then apart](./parallel.webp)
 
@@ -189,6 +187,12 @@ How they show:
 
 ![The first boxes of Player Card Usage with levels split, showing awards in no way, then by stars, bar, border and text one at a time](./awards.webp)
 
+### Trauma, Death, and Insanity
+
+**Show trauma, death, and insanity** shows the trauma recorded on each campaign deck, and whether the campaign killed, drove insane or devoured its investigator, on the Investigators pages and each investigator's page. [Editing a Campaign](/guides/archive/editing#trauma-death-and-insanity) shows how to record them. It is on to start.
+
+![Roland Banks's Death and Insanity and Trauma: 3 decks driven insane, and the physical and mental trauma of all his decks](./death-insanity.webp)
+
 ## Tracked Products
 
 Tick the products you care about. Every released product is ticked to start, and each chapter and kind can be ticked or unticked at once.
@@ -201,4 +205,4 @@ A product holds everything in its box. Untracking a core set or a Return-to box 
 
 ## Reset
 
-**Reset everything to default** puts every setting and page layout back to how a new database starts. It can't be undone.
+**Reset to default**, above the tabs, puts every setting back to how a new database starts. It can't be undone.

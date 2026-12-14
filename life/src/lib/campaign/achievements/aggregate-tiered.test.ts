@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { RecordedCampaignState } from '@5argon/arkham-campaign-data';
-import { aggregateOfficialTiered, needsUntrackedTier } from './achievement-aggregate';
+import { aggregateOfficialTiered, needsUntrackedTier, trackedItems } from './achievement-aggregate';
 import { achievementsFor, getCampaignLog } from '@5argon/arkham-campaign-data';
 import type { CampaignRecord } from '../records/campaign-record';
 
@@ -189,13 +189,18 @@ describe('aggregateOfficialTiered', () => {
 		});
 	});
 
-	it('Waterfront Wet Work needs every difficulty, so leaving out Easy or Expert hides it', () => {
+	it('Waterfront Wet Work keeps the difficulties tracked, and stays', () => {
 		const def = achievementsFor(getCampaignLog('cob')!).find(
 			(a) => a.def.id === 'waterfront_wet_work'
 		)!.def;
-		expect(needsUntrackedTier(def, ['easy', 'standard', 'hard', 'expert'])).toBe(false);
-		expect(needsUntrackedTier(def, ['standard', 'hard', 'expert'])).toBe(true);
-		expect(needsUntrackedTier(def, ['easy', 'standard', 'hard'])).toBe(true);
+		expect(needsUntrackedTier(def, ['standard', 'hard'])).toBe(false);
+		expect(trackedItems(def, ['easy', 'standard', 'hard', 'expert'])).toBeNull();
+		expect(trackedItems(def, ['standard', 'hard', 'expert'])).toEqual([
+			'standard',
+			'hard',
+			'expert'
+		]);
+		expect(trackedItems(def, ['standard', 'hard'])).toEqual(['standard', 'hard']);
 	});
 });
 

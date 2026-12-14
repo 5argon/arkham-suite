@@ -1,7 +1,8 @@
 /** What a customizable card can become. Its upgrades are part of the card, so a list of cards has it when
  *  any of them fits; what an investigator can take is judged with the level its boxes make the card. */
 import type { Card, CustomizationOption } from '@5argon/arkham-kohaku';
-import { hasTabooBox, narrowTags, tabooTags } from './card-tags';
+import { isTabooForm, narrowTags, tabooTags } from './card-tags';
+import { hasTabooForm, tabooFields } from './taboo';
 import { getAllCards } from '$lib/card-data';
 
 /** A customizable card as printed or with one of its upgrades. Any other card has only itself. */
@@ -23,27 +24,41 @@ const withOption = (card: Card, { traits, tags, health, sanity }: CustomizationO
 	sanity: sanity ? (card.sanity ?? 0) + sanity : card.sanity
 });
 
-/** Whether a card is its latest taboo list's text too, by the profile's `taboo` setting. */
-let tabooCounted = false;
+/** Which versions of a card of the latest taboo list are counted: as printed, as that list has it, or
+ *  both at the same time. */
+export type TabooVersions = 'regular' | 'taboo' | 'both';
 
-/** Count every card as its latest taboo list's text too, or not: the profile on the page's setting.
- *  The forms are kept apart for each, so switching gives no stale ones. */
-export function countTaboo(on: boolean): void {
-	tabooCounted = on;
+/** The profile on the page's `tabooVersions` setting. */
+let versionsCounted: TabooVersions = 'regular';
+/** Each deck counts only for the version it holds, whichever versions are counted (`respectDeckTaboo`):
+ *  a deck holding the other one doesn't count toward the card. */
+let respectingDecks = false;
+
+/** Count cards in these versions, each deck only in the one it holds when `respectDecks`: the profile on
+ *  the page's settings. The forms are kept apart for each, so switching gives no stale ones. */
+export function countTaboo(versions: TabooVersions, respectDecks = false): void {
+	versionsCounted = versions;
+	respectingDecks = respectDecks;
 }
 
-/** Whether cards are counted as their latest taboo list's text too. */
-export const tabooIsCounted = (): boolean => tabooCounted;
+/** The versions of a card counted. */
+export const tabooVersionsCounted = (): TabooVersions => versionsCounted;
 
-const FORMS_PRINTED = new WeakMap<Card, readonly CardForm[]>();
-const FORMS_WITH_TABOO = new WeakMap<Card, readonly CardForm[]>();
+/** Whether each deck counts only the version of a card it holds. */
+export const decksRespected = (): boolean => respectingDecks;
+
+const FORMS = {
+	regular: new WeakMap<Card, readonly CardForm[]>(),
+	taboo: new WeakMap<Card, readonly CardForm[]>(),
+	both: new WeakMap<Card, readonly CardForm[]>()
+} satisfies Record<TabooVersions, WeakMap<Card, readonly CardForm[]>>;
 /** The customization option an upgraded form has. */
 const FORM_OPTION = new WeakMap<Card, number>();
 
-/** The forms of a card, the printed one first. */
+/** The forms of a card, the printed one first; as the latest taboo list has it in its place, or after
+ *  it, by the versions counted. */
 export function cardForms(card: Card): readonly CardForm[] {
-	const FORMS = tabooCounted ? FORMS_WITH_TABOO : FORMS_PRINTED;
-	const known = FORMS.get(card);
+	const known = FORMS[versionsCounted].get(card);
 	if (known) return known;
 	const forms: CardForm[] = [];
 	if (card.customizationOptions) {
@@ -60,31 +75,64 @@ export function cardForms(card: Card): readonly CardForm[] {
 	} else {
 		forms.push({ card, boxes: 0 });
 	}
-	// The card under the latest taboo list, the whole box: every deck counts it, as the printed one.
-	if (tabooCounted && hasTabooBox(card.code)) {
-		const tabooed = { ...card };
+	// The card under the latest taboo list, in the printed one's place or beside it: its whole box of
+	// tags, and the Exceptional and deck limit the list gives it. Its level stays: a chained card only
+	// costs more to buy.
+	if (versionsCounted !== 'regular' && hasTabooForm(card.code)) {
+		const tabooed: Card = { ...card, ...tabooFields(card.code) };
 		tabooTags(tabooed);
-		forms.push({ card: tabooed, boxes: 0 });
+		if (versionsCounted === 'taboo') forms[0] = { card: tabooed, boxes: 0 };
+		else forms.push({ card: tabooed, boxes: 0 });
 	}
-	FORMS.set(card, forms);
+	FORMS[versionsCounted].set(card, forms);
 	return forms;
 }
 
+/** A version of a card of the latest taboo list a deck holds. */
+export type TabooVersion = 'regular' | 'taboo';
+
 /** Which decks a count of a card takes: every deck that ran it, or only those that unlocked one of
- *  these customization options. */
-export type Upgrades = 'any' | ReadonlySet<number>;
+ *  `options` or hold it in one of `versions`. */
+export type Upgrades =
+	'any' | { options: ReadonlySet<number>; versions: ReadonlySet<TabooVersion> };
+
+const NO_OPTIONS: ReadonlySet<number> = new Set();
+const NO_VERSIONS: ReadonlySet<TabooVersion> = new Set();
 
 /** The decks a count of these forms of a card takes: every deck when one is the printed card, else those
- *  that unlocked one of their options (Empirical Hypothesis is a discount only with Research Grant). */
+ *  that unlocked one of their options (Empirical Hypothesis is a discount only with Research Grant). When
+ *  each deck counts the version it holds, the printed form takes the decks holding it as printed and the
+ *  taboo form those holding the latest list's. */
 export function upgradesOfForms(forms: readonly Card[]): Upgrades {
 	const options = new Set<number>();
+	const versions = new Set<TabooVersion>();
 	for (const form of forms) {
 		const option = FORM_OPTION.get(form);
-		if (option === undefined) return 'any';
-		options.add(option);
+		if (option !== undefined) options.add(option);
+		else if (!respectingDecks || !hasTabooForm(form.code)) return 'any';
+		else versions.add(isTabooForm(form) ? 'taboo' : 'regular');
 	}
-	return options;
+	return versions.size === 2 ? 'any' : { options, versions };
 }
+
+/** The decks either of two counts takes. */
+export function eitherUpgrades(a: Upgrades, b: Upgrades): Upgrades {
+	if (a === 'any' || b === 'any') return 'any';
+	const versions = new Set([...a.versions, ...b.versions]);
+	return versions.size === 2 ? 'any' : { options: new Set([...a.options, ...b.options]), versions };
+}
+
+/** Only the decks that unlocked one of these options. */
+export const unlockedAnyOf = (options: Iterable<number>): Upgrades => ({
+	options: new Set(options),
+	versions: NO_VERSIONS
+});
+
+/** Only the decks holding the card in this version. */
+export const heldAs = (version: TabooVersion): Upgrades => ({
+	options: NO_OPTIONS,
+	versions: new Set([version])
+});
 
 /** The decks a count of the card's forms meeting `pred` takes. */
 export const upgradesWhere =
@@ -96,9 +144,15 @@ export const upgradesWhere =
 				.filter(pred)
 		);
 
-/** Whether a deck that customized a card like this counts for `upgrades`. */
-export const unlockedOne = (options: readonly number[] | undefined, upgrades: Upgrades): boolean =>
-	upgrades === 'any' || (options ?? []).some((o) => upgrades.has(o));
+/** Whether a deck that customized a card like this, and holds it in `version`, counts for `upgrades`. */
+export const takesDeck = (
+	options: readonly number[] | undefined,
+	version: TabooVersion,
+	upgrades: Upgrades
+): boolean =>
+	upgrades === 'any' ||
+	upgrades.versions.has(version) ||
+	(options ?? []).some((o) => upgrades.options.has(o));
 
 /** Whether a form of the card meets `pred`. */
 export const anyForm =
@@ -114,8 +168,9 @@ let tabooedCards: Card[] | undefined;
  *  only another upgrade gives (Hunter's Armor with Hexdrinker lacks `c-thorns`, the card has it). */
 export function saysExactly(filter: (c: Card) => boolean): boolean {
 	customizableCards ??= getAllCards().filter((c) => c.customizationOptions);
-	tabooedCards ??= getAllCards().filter((c) => hasTabooBox(c.code));
-	const forms = tabooCounted ? [...customizableCards, ...tabooedCards] : customizableCards;
+	tabooedCards ??= getAllCards().filter((c) => hasTabooForm(c.code));
+	const forms =
+		versionsCounted === 'regular' ? customizableCards : [...customizableCards, ...tabooedCards];
 	return forms.every((card) => filter(card) === anyForm(filter)(card));
 }
 

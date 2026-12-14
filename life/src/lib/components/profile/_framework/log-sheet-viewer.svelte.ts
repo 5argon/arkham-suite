@@ -28,7 +28,7 @@ export class LogSheetViewer {
 		if (!log || !values) return;
 		this.sheets = null;
 		this.viewing = {
-			title: m.shared_log_sheet_title({ campaign: playTitle(title, campaignCode) }),
+			title: m.shared_physical_log_title({ campaign: playTitle(title, campaignCode) }),
 			values: new Map(Object.entries(values))
 		};
 		this.sheets = await openLogSheets(log);

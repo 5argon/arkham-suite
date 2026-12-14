@@ -58,7 +58,7 @@ import {
 import { hasTag } from '$lib/campaign/utils/card-tags';
 import { anyForm, upgradesWhere } from '$lib/campaign/utils/card-forms';
 import { accessOf, allOf, anyOf, oneOf, type CardFilter } from '$lib/campaign/utils/card-query';
-import { isForbidden } from '$lib/campaign/utils/taboo';
+import { isForbidden, isTabooCheaper, isTabooCostlier } from '$lib/campaign/utils/taboo';
 import { ILLUSTRATORS, type Illustrator } from '$lib/campaign/utils/illustrators';
 import { isCardTracked } from '$lib/campaign/utils/ownership';
 import type { ClearGridRow } from '$lib/campaign/outcomes/clear-status';
@@ -211,8 +211,9 @@ const campaignOutcomesShown = (c: RenderContext) => c.payload.settings.showCampa
 const campaignPages = (c: RenderContext): Set<string> =>
 	new Set(c.payload.clearGrid.map((r) => r.family));
 
-/** Which endings each campaign reached. Campaign Overview counts the clears, so the title doesn't. */
-/** The campaign clear grid, of one chapter or both. */
+/** The campaign clear grid, of one chapter or both: which endings each campaign reached at each
+ *  difficulty. It stays when the profile hides campaign outcomes, its endings numbered, so the
+ *  coverage of campaigns and endings still shows. */
 function clearGrid(chapter?: 1 | 2): WidgetRenderer {
 	const inChapterRow = (r: ClearGridRow) => inChapter(r.family, chapter);
 	return {
@@ -221,8 +222,7 @@ function clearGrid(chapter?: 1 | 2): WidgetRenderer {
 			trackedDifficulties: c.payload.settings.trackedDifficulties,
 			endings: c.slice(c.payload.endings),
 			pageFamilies: campaignPages(c)
-		})),
-		skip: (c) => !campaignOutcomesShown(c)
+		}))
 	};
 }
 
@@ -824,7 +824,16 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	forbiddenCards: {
 		...cardScanUtilization(isForbidden),
 		// No card is forbidden without the taboo list.
-		skip: (c) => !c.payload.settings.countLatestTaboo
+		skip: (c) => c.payload.settings.tabooVersions === 'regular'
+	},
+	tabooCheaperCards: {
+		...cardScanUtilization(isTabooCheaper),
+		// Only the taboo version is cheaper, so it shows only while that version counts.
+		skip: (c) => c.payload.settings.tabooVersions === 'regular'
+	},
+	tabooCostlierCards: {
+		...cardScanUtilization(isTabooCostlier),
+		skip: (c) => c.payload.settings.tabooVersions === 'regular'
 	},
 	actionCountPayoffCards: cardScanUtilization(isActionCountPayoff),
 	drawTriggerCards: cardScanUtilization(hasTag('timing-after-draw-self')),

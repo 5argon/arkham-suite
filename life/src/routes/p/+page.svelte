@@ -4,7 +4,7 @@
 	import { Button, FaIconType, getToastContext } from '@5argon/arkham-life-ui';
 	import ProfileList from '$lib/components/profiles/ProfileList.svelte';
 	import ProfilesPage from '$lib/components/profiles/ProfilesPage.svelte';
-	import WaitModal from '$lib/components/WaitModal.svelte';
+	import WaitModal, { waitModalShown } from '$lib/components/WaitModal.svelte';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -19,8 +19,7 @@
 		const name = databaseStore.profileSubjects(playerCode)[0]?.name ?? playerCode;
 		compiling = name;
 		const started = performance.now();
-		// The wait paints before compiling holds the page.
-		await new Promise((painted) => requestAnimationFrame(() => setTimeout(painted)));
+		await waitModalShown();
 		databaseStore.compileProfileNow(playerCode);
 		const left = MIN_COMPILE_MS - (performance.now() - started);
 		if (left > 0) await new Promise((done) => setTimeout(done, left));

@@ -82,6 +82,7 @@ function joinDecks(
 						chosenLater: undefined,
 						checks: undefined,
 						customized: undefined,
+						tabooHeld: undefined,
 						access: undefined,
 						cardsIn: undefined,
 						cardsOut: undefined

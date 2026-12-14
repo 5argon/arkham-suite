@@ -90,18 +90,37 @@ function ruleTiers(rule: AchievementInference | undefined): Set<string> | null {
 	}
 }
 
+/** Whether a rule asks for a play at a difficulty none of the tracked ones is. */
+const ruleNeedsUntracked = (
+	rule: AchievementInference | undefined,
+	trackedDifficulties: Difficulty[]
+): boolean => {
+	const tiers = ruleTiers(rule);
+	return tiers !== null && ![...tiers].some((t) => tierTracked(t, trackedDifficulties));
+};
+
 /** Whether earning it needs a play at a difficulty none of the tracked ones is: Expertise (Expert
- *  only), or a list whose items need a play at each difficulty (Waterfront Wet Work). Nothing does
- *  when every tier is tracked. */
+ *  only), or a manual one whose proof asks for some (Season Two, Hard or Expert). Nothing does when
+ *  every tier is tracked. A list whose items each need a difficulty loses only those items
+ *  (`trackedItems`). */
 export function needsUntrackedTier(
 	def: AchievementDef,
 	trackedDifficulties: Difficulty[]
 ): boolean {
-	const rules = [def.infer, ...Object.values(def.itemInfer ?? {})];
-	return rules.some((rule) => {
-		const tiers = ruleTiers(rule);
-		return tiers !== null && ![...tiers].some((t) => tierTracked(t, trackedDifficulties));
-	});
+	return [def.infer, def.impliedBy].some((rule) => ruleNeedsUntracked(rule, trackedDifficulties));
+}
+
+/** A list's items a play at a tracked difficulty can tick, those of an untracked one left out
+ *  (Waterfront Wet Work without Expert); null when it keeps them all. */
+export function trackedItems(
+	def: AchievementDef,
+	trackedDifficulties: Difficulty[]
+): string[] | null {
+	if (!def.items || !def.itemInfer) return null;
+	const kept = def.items.filter(
+		(id) => !ruleNeedsUntracked(def.itemInfer?.[id], trackedDifficulties)
+	);
+	return kept.length === def.items.length ? null : kept;
 }
 
 function isInferred(def: AchievementDef): boolean {

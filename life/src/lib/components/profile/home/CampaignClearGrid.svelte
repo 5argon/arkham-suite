@@ -1,7 +1,9 @@
-<!-- @component Every tracked campaign × the tracked difficulties, each cell the campaign's endings lit when reached there; a played campaign links to its page. -->
+<!-- @component Every tracked campaign × the tracked difficulties, each cell the campaign's endings lit when reached there; a played campaign links to its page. When the profile hides campaign outcomes, the endings are numbered in book order. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { outcomeLabel } from '$lib/campaign/outcomes/outcome-label';
+	import { endingNumber } from '$lib/campaign/outcomes/ending-numbers';
+	import { profileOutcomes } from '$lib/components/profile/_framework/profile-outcomes';
 	import {
 		ENDING_KIND_ORDER,
 		type CampaignEndings,
@@ -40,16 +42,23 @@
 	} = $props();
 
 	const profile = getProfileContext();
+	const outcomes = profileOutcomes();
 
 	const tiers = $derived(trackedTierList(trackedDifficulties));
+	/** Each campaign's endings, best kind first, or in book order when outcomes are hidden. */
 	const endingsByFamily = $derived(
 		Object.fromEntries(
-			endings.map((e) => [
-				e.family,
-				[...e.endings].sort(
-					(a, b) => ENDING_KIND_ORDER.indexOf(a.kind) - ENDING_KIND_ORDER.indexOf(b.kind)
-				)
-			])
+			endings.map((e) => {
+				const n = (key: string) => endingNumber(e.family, key) ?? Number.MAX_SAFE_INTEGER;
+				return [
+					e.family,
+					[...e.endings].sort((a, b) =>
+						outcomes.campaign
+							? ENDING_KIND_ORDER.indexOf(a.kind) - ENDING_KIND_ORDER.indexOf(b.kind)
+							: n(a.key) - n(b.key)
+					)
+				];
+			})
 		)
 	);
 
@@ -108,8 +117,13 @@
 									kind={e.kind}
 									reached={n > 0}
 									label="{capitalizeFirst(e.text)}: {reachDetail(n)}"
+									ending={{ campaignCode: row.family, key: e.key }}
 								/>
 							{/each}
+						{:else if !outcomes.campaign}
+							<span class="text-primary-700 dark:text-primary-200 text-sm"
+								>{m.home_cleargrid_played()}</span
+							>
 						{:else if stateFace[state]}
 							<OutcomeFace
 								kind={stateFace[state].kind}

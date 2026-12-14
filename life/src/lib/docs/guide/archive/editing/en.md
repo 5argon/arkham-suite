@@ -53,7 +53,7 @@ still setting up, or one you don't want counted yet.
 
 For a campaign you remember only the ending of. Tick **Ending only** and the **Logs** and **Extra** tabs give way to an **Ending** tab. Pick how the campaign ended there: a best ending, a win, a special ending or a loss, or **Not finished**.
 
-The ending counts toward clears, endings and wins like a full campaign log. Widgets that read the rest of the log have nothing from this campaign. It has no campaign log sheet: **Simulate Physical Log** isn't offered for it, here or in a profile.
+The ending counts toward clears, endings and wins like a full campaign log. Widgets that read the rest of the log have nothing from this campaign. It has no Physical Log Simulation: **Simulate Physical Log** isn't offered for it, here or in a profile.
 
 Turning it on keeps what the **Logs** and **Extra** tabs held, but nothing reads it while Ending only is on. The **Ending** tab starts at the ending that log reached. Turning it off brings the log back as it was, without the ending picked here. A campaign with no log before keeps the picked ending as its log, so you can fill in the rest from there. The chaos bag stays either way.
 
@@ -66,7 +66,7 @@ Turning it on keeps what the **Logs** and **Extra** tabs held, but nothing reads
 
 Your statistics count it either way: cards played, investigators, clears and achievements. To leave a campaign out of everything, make it a draft.
 
-To hide every campaign's name or dates instead, use **Names and Dates** in [Compile Settings](/settings).
+To hide every campaign's name or dates instead, use **Names and Dates Stripping** in [Compile Settings](/settings).
 
 ## Photo
 

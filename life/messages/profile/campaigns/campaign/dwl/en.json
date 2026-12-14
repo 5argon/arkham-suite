@@ -46,5 +46,6 @@
 	"campaign_dwl_epilogue_heading": "Epilogue",
 	"campaign_dwl_epilogue_peaceful": "Calmed the townsfolk",
 	"campaign_dwl_epilogue_ominous": "Did not calm the townsfolk",
-	"campaign_dwl_weakness_heading": "Random basic weakness added"
+	"campaign_dwl_weakness_heading": "Random basic weakness added",
+	"campaign_dwl_ending_won_lost_forever": "the investigators win the campaign, but are never seen again."
 }

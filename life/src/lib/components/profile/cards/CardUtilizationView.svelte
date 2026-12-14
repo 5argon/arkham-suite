@@ -97,9 +97,10 @@
 	/** As many to a row as keep the rows even: 12 over two rows is 6 and 6. */
 	const scanCols = $derived(Math.ceil(shown.length / Math.ceil(shown.length / scansPerRow)));
 
-	let groupBy = $state<'class' | 'product'>('class');
 	// Upgraded cards are far harder to fill in than level 0 ones, so they can be set apart.
 	const starts = profileStarts();
+	// A closer view of fewer cards: always by class to start.
+	let groupBy = $state<'class' | 'product'>('class');
 	/** What the checkbox was set to; null leaves it as it starts. */
 	let splitPicked = $state<boolean | null>(null);
 	const splitLevels = $derived(splitPicked ?? starts.splitLevels);
@@ -142,8 +143,8 @@
 		!scans && !oneClass && !byNumber && new Set(items.map((i) => i.card.product)).size > 1
 	);
 	const groupChoices = [
-		{ value: 'class' as const, label: m.shared_usage_by_class() },
-		{ value: 'product' as const, label: m.shared_usage_by_product() }
+		{ value: 'product' as const, label: m.shared_usage_by_product() },
+		{ value: 'class' as const, label: m.shared_usage_by_class() }
 	];
 	// One flowing grid with no group boxes: a thin bar parts the products, and the squares' colour the
 	// classes. Level is left to its own checkbox, so the order is class or product first, then the

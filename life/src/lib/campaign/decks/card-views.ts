@@ -76,25 +76,36 @@ export function rankedCards(cardStats: CardStats, filter: CardFilter = {}): Card
 /** Counted cards as card stats, in no order. */
 export const countStats = (counts: CardCount[]): CardStats =>
 	Object.fromEntries(
-		counts.map(({ code, decks, unlocked }) => [
+		counts.map(({ code, decks, unlocked, taboo }) => [
 			code,
-			{ decks, bought: 0, ...(unlocked ? { unlocked } : {}) }
+			{ decks, bought: 0, ...(unlocked ? { unlocked } : {}), ...(taboo ? { taboo } : {}) }
 		])
 	);
 
 /** The decks of a count that `upgrades` takes: all of them, or those of a customizable card that
- *  unlocked one of those options. */
+ *  unlocked one of its options or that hold the card in one of its versions. */
 export function decksWith(
-	count: Pick<CardCount, 'decks' | 'unlocked'> | undefined,
+	count: Pick<CardCount, 'decks' | 'unlocked' | 'taboo'> | undefined,
 	upgrades: Upgrades = 'any'
 ): number {
 	if (!count) return 0;
 	if (upgrades === 'any') return count.decks;
-	return Object.entries(count.unlocked ?? {}).reduce(
-		(sum, [key, decks]) =>
-			key && key.split(',').some((o) => upgrades.has(Number(o))) ? sum + decks : sum,
-		0
-	);
+	const { options, versions } = upgrades;
+	const held = count.taboo?.decks ?? 0;
+	const byVersion =
+		(versions.has('regular') ? count.decks - held : 0) + (versions.has('taboo') ? held : 0);
+	if (!options.size) return byVersion;
+	// A deck counts once: by an option it unlocked, or else by the version it holds.
+	const tabooKeys = count.taboo?.unlocked ?? {};
+	return Object.entries(count.unlocked ?? {}).reduce((sum, [key, decks]) => {
+		const unlockedOne = !!key && key.split(',').some((o) => options.has(Number(o)));
+		const asTaboo = tabooKeys[key] ?? 0;
+		return (
+			sum +
+			(unlockedOne || versions.has('regular') ? decks - asTaboo : 0) +
+			(unlockedOne || versions.has('taboo') ? asTaboo : 0)
+		);
+	}, 0);
 }
 
 /** Counted cards by card type. */

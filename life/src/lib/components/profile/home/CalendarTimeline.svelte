@@ -138,9 +138,9 @@
 									{#if logSheets[e.campaignId]}
 										<button
 											type="button"
-											aria-label={m.shared_log_sheet_open()}
+											aria-label={m.shared_simulate_physical_log()}
 											onclick={() => openLog(e)}
-											onmouseenter={(ev) => tip.showText(m.shared_log_sheet_open(), ev)}
+											onmouseenter={(ev) => tip.showText(m.shared_simulate_physical_log(), ev)}
 											onmouseleave={tip.hide}
 											class="text-primary-500 dark:text-primary-400 hover:text-secondary-600 dark:hover:text-secondary-300 flex cursor-pointer items-center"
 										>

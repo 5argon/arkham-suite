@@ -383,7 +383,7 @@ export function syntheticEndingText(key: string): string | null {
 	}
 	return null;
 }
-export const dwlWinLostForeverText = (): string => m.shared_ending_dwl_won_lost_forever();
+export const dwlWinLostForeverText = (): string => m.campaign_dwl_ending_won_lost_forever();
 
 /** `best` is a superior win. */
 export type EndingKind = 'best' | 'win' | 'special' | 'loss';

@@ -47,9 +47,14 @@ export const hasTabooBox = (code: string): boolean => TABOO_TAGS.has(code);
 /** The taboo forms: a card as the latest taboo list rewrites it. */
 const TABOO_FORMS = new WeakSet<Card>();
 
-/** Gives a copy of a card the tags it has under the latest taboo list, its whole box. */
+/** Whether the form is a card as the latest taboo list rewrites it. */
+export const isTabooForm = (form: Card): boolean => TABOO_FORMS.has(form);
+
+/** Gives a copy of a card the tags it has under the latest taboo list, its whole box; a card whose text
+ *  the list leaves alone keeps its printed ones. */
 export function tabooTags(form: Card): void {
-	FORM_TAGS.set(form, TABOO_TAGS.get(form.code) ?? NO_TAGS);
+	const box = TABOO_TAGS.get(form.code);
+	if (box) FORM_TAGS.set(form, box);
 	FORM_UPGRADE.set(form, null);
 	TABOO_FORMS.add(form);
 }
@@ -175,7 +180,9 @@ function tagsWhere(types: string | string[], alternatives: WantedDetails[]) {
 			const meets = (t: TagDetail) =>
 				ids.includes(t.type) && alternatives.some((details) => hasDetails(t, details));
 			return (
-				((TABOO_FORMS.has(c) ? TABOO_DETAILS : DETAILS)[c.code] ?? []).some(
+				(
+					(TABOO_FORMS.has(c) && TABOO_DETAILS[c.code] ? TABOO_DETAILS : DETAILS)[c.code] ?? []
+				).some(
 					(t) =>
 						meets(t) && (upgrade === undefined || t.upgrade === undefined || t.upgrade === upgrade)
 				) || bondedCodes(c).some((code) => (DETAILS[code] ?? []).some(meets))

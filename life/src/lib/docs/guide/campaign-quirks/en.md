@@ -21,9 +21,9 @@ those cases per campaign, how the profile decides, and what an answer in the **E
 - **Drafts count for nothing.** A campaign marked as a draft is in no statistic until you untick it.
 - **Resolutions and Victory Display** are Extra inputs. A blank box means "not recorded", which is
   not the same as 0. A blank resolution is read from the log where its notes name one.
-- **Log-only mode** (in Compile Settings) hides everything that needs an Extra answer.
+- **Log-only Mode** (in Compile Settings) hides everything that needs an Extra answer.
   [Log-only Mode](/guides/log-only-mode) lists what each campaign's log tells.
-- **Return to.** With "Combine Return-to" on, a Return-to play counts as a play of its original
+- **Return to.** With **Combine recorded Return-to campaigns with their original campaign** on, a Return-to play counts as a play of its original
   campaign, in the original's scenarios. A resolution only the Return-to version has joins the
   original's list. With it off, the Return-to box keeps its own pages.
 - **Decks.** A deck counts as the investigator on its front. Picking a 2026 Core Set front for an

@@ -158,6 +158,16 @@ export interface CardCount {
 	/** A customizable card's decks by the options they unlocked: the option indexes joined by commas,
 	 *  '' for none. */
 	unlocked?: Record<string, number>;
+	/** Of `decks`, those that hold the card as the latest taboo list has it. */
+	taboo?: TabooHeld;
+}
+
+/** The decks of a card's count that hold it as the latest taboo list has it: those built with that list
+ *  or with an earlier one that changed the card the same way. */
+export interface TabooHeld {
+	decks: number;
+	/** A customizable card's, by what they unlocked, as `CardCount.unlocked`. */
+	unlocked?: Record<string, number>;
 }
 
 /** Sums over deck lists: what the decks hold, by role, type, cost, level and commit icon. */
@@ -245,6 +255,9 @@ export interface DeckEntry {
 	checks?: Record<string, DeckCheck>;
 	/** How it customized each customizable card it ran, at its furthest. */
 	customized?: Record<CardCode, DeckCustomization>;
+	/** The cards of the latest taboo list it holds as that list has them: those its version that took
+	 *  each in was built under that list, or under an earlier one that changed the card the same way. */
+	tabooHeld?: CardCode[];
 	/** Which classes each multi-class card it ran got in by. */
 	access?: Record<CardCode, string[]>;
 }
@@ -270,6 +283,8 @@ export interface CardStat {
 	bought: number;
 	/** A customizable card's decks by the options they unlocked, as `CardCount.unlocked`. */
 	unlocked?: Record<string, number>;
+	/** Of `decks`, those holding the latest taboo version, as `CardCount.taboo`. */
+	taboo?: TabooHeld;
 }
 
 /** What one investigator's decks ran, keyed by the canonical printing. */
@@ -304,7 +319,7 @@ export interface DeckHistoryEntry extends Omit<DeckEntry, 'owner' | 'name'> {
 	name: string | null;
 	/** Empty for a deck the profile doesn't list (neither detached nor of a listed campaign), whose
 	 *  `weaknesses`, `splashes`, `extraDeck`, `chosenCards`, `chosenLater`, `checks`,
-	 *  `customized`, `access`, `cardsIn`, `cardsOut` and `member` are unset
+	 *  `customized`, `tabooHeld`, `access`, `cardsIn`, `cardsOut` and `member` are unset
 	 *  too. */
 	cards: CardCode[];
 	/** In a group's profile, whose deck it is: an index into the subject's `members`. */

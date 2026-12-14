@@ -120,7 +120,7 @@ import {
 	lacksSlot
 } from '$lib/campaign/utils/card-filters';
 import { hasTag, hasTagWhere, lacksTag, lacksTagWhere } from '$lib/campaign/utils/card-tags';
-import { upgradesOfForms, type Upgrades } from '$lib/campaign/utils/card-forms';
+import { eitherUpgrades, upgradesOfForms, type Upgrades } from '$lib/campaign/utils/card-forms';
 import {
 	accessOf,
 	allOf,
@@ -303,13 +303,7 @@ const usableOf =
 
 /** Both decks' takes on a card: every deck if either takes every deck, else the options of both. */
 const bothUpgrades = (a: Upgrades | undefined, b: Upgrades | undefined): Upgrades | undefined =>
-	a === undefined
-		? b
-		: b === undefined
-			? a
-			: a === 'any' || b === 'any'
-				? 'any'
-				: new Set([...a, ...b]);
+	a === undefined ? b : b === undefined ? a : eitherUpgrades(a, b);
 
 /** The owned cards meeting `predicate` that a back lets in, lit by the decks with it, or by every deck
  *  for an investigator of `eitherBack`. */

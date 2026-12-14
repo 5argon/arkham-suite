@@ -80,6 +80,36 @@ rule: lvl >= 0 & ex = true
 53010 On Your Own
 60474 Dread Curse of Azathoth
 
+## exceptionalCards · taboo (27)
+title: Exceptional Card Usage
+02230 Lucky Dice
+02266 Ace in the Hole
+02305 The Gold Pocket Watch
+03264 Stick to the Plan
+03308 Charon's Obol
+03315 Key of Ys
+04270 The Skeleton Key
+04308 Borrowed Time
+05320 Double, Double
+07224 "Lucky" Penny
+07225 Eye of the Djinn
+07265 Geas
+07268 Flute of the Outer Gods
+07303 Ancestral Knowledge
+07307 Lucky Dice
+08053 The Red Clock
+08057 The Black Fan
+08058 The Red Clock
+09077 Underworld Market
+09094 Sin-Eater
+09123 Soul Sanctification
+10079 Bewitching
+11059 Mob Connections
+11073 Eye of Ghatanothoa
+11080 Eldritch Brand
+53010 On Your Own
+60474 Dread Curse of Azathoth
+
 ## level1Cards (157)
 title: Level 1 Card Usage
 rule: lvl >= 0 & lvl == 1
@@ -2497,6 +2527,46 @@ why: The cards the latest taboo list forbids, lit by every deck that ran one, al
 02026 Double or Nothing
 08076 Burn After Reading
 60233 The Necronomicon
+
+## tabooCheaperCards (0)
+title: Cheaper Under Taboo Card Usage
+why: The cards the latest taboo list makes cheaper to buy: a negative chain (Flurry of Blows) or losing Exceptional (Flute of the Outer Gods). Lit by the decks counting their taboo version, so with each deck's own taboo setting respected, only the decks that held it. Shown only while the taboo version is counted.
+
+## tabooCheaperCards · taboo (8)
+title: Cheaper Under Taboo Card Usage
+why: The cards the latest taboo list makes cheaper to buy: a negative chain (Flurry of Blows) or losing Exceptional (Flute of the Outer Gods). Lit by the decks counting their taboo version, so with each deck's own taboo setting respected, only the decks that held it. Shown only while the taboo version is counted.
+02300 Monster Slayer
+07197 Signum Crucis
+07268 Flute of the Outer Gods
+07308 Rite of Equilibrium
+10037 Flurry of Blows
+11031 Quick Shot
+11117 Archibald MacVeigh
+60327 Sharpshooter
+
+## tabooCostlierCards (0)
+title: Costlier Under Taboo Card Usage
+why: The cards the latest taboo list makes costlier to buy: a positive chain (Scavenging) or gaining Exceptional (Key of Ys). Lit by the decks counting their taboo version, so with each deck's own taboo setting respected, only the decks that held it. Shown only while the taboo version is counted.
+
+## tabooCostlierCards · taboo (16)
+title: Costlier Under Taboo Card Usage
+why: The cards the latest taboo list makes costlier to buy: a positive chain (Scavenging) or gaining Exceptional (Key of Ys). Lit by the decks counting their taboo version, so with each deck's own taboo setting respected, only the decks that held it. Shown only while the taboo version is counted.
+01573 Scavenging
+02108 Pathfinder
+03315 Key of Ys
+04305 Flamethrower
+05159 Drawing Thin
+05231 Knowledge is Power
+06332 Scavenging
+08099 Gené Beauregard
+09077 Underworld Market
+09108 Shed a Light
+09117 Old Keyring
+10031 Strong-Armed
+10060 Ravenous Myconid
+10085 Rod of Carnamagos
+10098 Rod of Carnamagos
+11055 Bum's Rush
 
 ## extraActionCards (37)
 title: Extra Action Card Usage

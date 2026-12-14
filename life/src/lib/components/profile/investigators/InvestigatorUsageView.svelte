@@ -71,9 +71,9 @@
 
 	const ctx = getProfileContext();
 
-	let picked = $state<'product' | 'class'>('product');
-	const groupBy = $derived(filter ? 'class' : picked);
 	const starts = profileStarts();
+	let picked = $state<'product' | 'class'>(starts.investigatorsGroupBy);
+	const groupBy = $derived(filter ? 'class' : picked);
 	/** What the checkbox was set to; null leaves it as it starts. */
 	let apartPicked = $state<boolean | null>(null);
 	const parallelApart = $derived(!chooser && (apartPicked ?? starts.parallelApart));

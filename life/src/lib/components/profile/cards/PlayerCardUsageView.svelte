@@ -55,9 +55,9 @@
 		decksRunning: (code: CardCode) => CountedDecks;
 	} = $props();
 
-	let groupBy = $state<'product' | 'class'>('product');
 	// Upgraded cards are far harder to fill in than level 0 ones, so they can be set apart.
 	const starts = profileStarts();
+	let groupBy = $state<'product' | 'class'>(starts.cardsGroupBy);
 	/** What the checkbox was set to; null leaves it as it starts. */
 	let splitPicked = $state<boolean | null>(null);
 	const splitLevels = $derived(splitPicked ?? starts.splitLevels);

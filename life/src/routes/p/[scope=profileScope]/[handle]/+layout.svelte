@@ -115,7 +115,10 @@
 						: null;
 		// The card forms follow the shown profile's taboo setting; they are kept apart for each, so a
 		// switch between profiles never mixes them.
-		countTaboo(found?.settings.countLatestTaboo === true);
+		countTaboo(
+			found?.settings.tabooVersions ?? 'regular',
+			found?.settings.respectDeckTaboo === true
+		);
 		return found;
 	});
 	/** The profile shows campaigns in this build, before the viewer's spoiler mode. */

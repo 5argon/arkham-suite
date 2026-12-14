@@ -250,10 +250,10 @@ describe('card tags', () => {
 		const wither = byCode('05157');
 		const winchester = byCode('06195');
 		try {
-			countTaboo(false);
+			countTaboo('regular');
 			expect(anyForm(worksWithBless)(wither)).toBe(false);
 			expect(anyForm(worksWithBless)(winchester)).toBe(false);
-			countTaboo(true);
+			countTaboo('both');
 			expect(anyForm(worksWithBless)(wither)).toBe(true);
 			expect(anyForm(worksWithBless)(winchester)).toBe(true);
 			// The taboo form counts for every deck, like the printed one.
@@ -261,12 +261,12 @@ describe('card tags', () => {
 			// A widget's card list follows the setting both ways, nothing kept from the other mode.
 			const mary = () => INVESTIGATOR_RENDERERS.maryBless.cards!('07001');
 			expect(mary().has('06195')).toBe(true);
-			countTaboo(false);
+			countTaboo('regular');
 			expect(mary().has('06195')).toBe(false);
-			countTaboo(true);
+			countTaboo('both');
 			expect(mary().has('06195')).toBe(true);
 		} finally {
-			countTaboo(false);
+			countTaboo('regular');
 		}
 		expect(anyForm(worksWithBless)(wither)).toBe(false);
 	});

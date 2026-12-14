@@ -26,7 +26,18 @@ import {
 	investigatorClass,
 	parallelSides
 } from './card-identity';
-import { bump, bumpIn, bumpUnlocked, topCounts, unlockedKey, type UnlockedCounts } from './counts';
+import {
+	bump,
+	bumpIn,
+	bumpTaboo,
+	bumpUnlocked,
+	tabooField,
+	topCounts,
+	unlockedKey,
+	type TabooCounts,
+	type UnlockedCounts
+} from './counts';
+import { hasTabooForm, heldAsLatestTaboo } from '$lib/campaign/utils/taboo';
 import { emptyDeckTotals } from './deck-totals';
 import { chosenCards } from './chosen-cards';
 import { canSplash, deckBuilder, isSplash } from './deck-access';
@@ -265,6 +276,17 @@ export function deckCareerAccumulator() {
 		if (!counts) groups.set(investigator, (counts = new Map()));
 		return counts;
 	};
+	/** Card → every deck holding it as the latest taboo list has it; the same per investigator, and for
+	 *  their decks on the parallel front and on the parallel back. */
+	const tabooHeldBy: TabooCounts = new Map();
+	const tabooBy = new Map<CardCode, TabooCounts>();
+	const tabooOnParallelFront = new Map<CardCode, TabooCounts>();
+	const tabooOnParallelBack = new Map<CardCode, TabooCounts>();
+	const tabooOf = (groups: Map<CardCode, TabooCounts>, investigator: CardCode) => {
+		let counts = groups.get(investigator);
+		if (!counts) groups.set(investigator, (counts = new Map()));
+		return counts;
+	};
 	/** Investigator → card → their decks that ran it. */
 	const perInvestigator = new Map<CardCode, Map<CardCode, number>>();
 	/** Investigator → card → their decks whose extra deck had it. */
@@ -300,6 +322,10 @@ export function deckCareerAccumulator() {
 			const weaknesses: CardCode[] = [];
 			/** A customizable card it ran → what it unlocked. */
 			const keys = new Map<CardCode, string>();
+			/** The cards of the latest taboo list it holds as that list has them. */
+			const tabooHeld = new Set<CardCode>();
+			/** Each version's cards, to find the version that took a card in. */
+			const present = slots.map((s) => new Set([...s.keys()].flatMap(countsFor)));
 
 			for (const code of new Set([...inDeck].flatMap(countsFor))) {
 				const c = cardByCode(code);
@@ -327,6 +353,15 @@ export function deckCareerAccumulator() {
 					bumpUnlocked(unlocked, code, key);
 					bumpUnlocked(unlockedOf(unlockedBy, investigator), code, key);
 				}
+				// The version that took the card in decides its taboo list.
+				if (hasTabooForm(code)) {
+					const at = present.findIndex((p) => p.has(code));
+					if (heldAsLatestTaboo(code, versions[at]?.tabooId)) {
+						tabooHeld.add(code);
+						bumpTaboo(tabooHeldBy, code, keys.get(code));
+						bumpTaboo(tabooOf(tabooBy, investigator), code, keys.get(code));
+					}
+				}
 				if ((c.xp ?? 0) > 0 && first && !inFirst.has(code)) {
 					s.bought++;
 				}
@@ -352,6 +387,8 @@ export function deckCareerAccumulator() {
 					const key = keys.get(code);
 					if (key !== undefined)
 						bumpUnlocked(unlockedOf(unlockedOnParallelFront, investigator), code, key);
+					if (tabooHeld.has(code))
+						bumpTaboo(tabooOf(tabooOnParallelFront, investigator), code, key);
 				}
 			if (hasParallelBack(parallel))
 				for (const code of cards) {
@@ -359,6 +396,7 @@ export function deckCareerAccumulator() {
 					const key = keys.get(code);
 					if (key !== undefined)
 						bumpUnlocked(unlockedOf(unlockedOnParallelBack, investigator), code, key);
+					if (tabooHeld.has(code)) bumpTaboo(tabooOf(tabooOnParallelBack, investigator), code, key);
 				}
 			for (const code of splashes) bumpIn(splashed, investigator, code);
 
@@ -392,6 +430,7 @@ export function deckCareerAccumulator() {
 				...(d.teammates?.length ? { teammates: d.teammates } : {}),
 				...filled('checks', d.checks),
 				...filled('customized', d.customized),
+				...(tabooHeld.size ? { tabooHeld: [...tabooHeld].sort() } : {}),
 				...filled('access', d.access)
 			});
 		},
@@ -410,7 +449,8 @@ export function deckCareerAccumulator() {
 				cardStats[code] = {
 					decks: s.decks,
 					bought: s.bought,
-					...(keys ? { unlocked: Object.fromEntries(keys) } : {})
+					...(keys ? { unlocked: Object.fromEntries(keys) } : {}),
+					...tabooField(tabooHeldBy, code)
 				};
 				if (s.decks === 1 && s.last) usedOnceRaw[code] = s.last;
 			}
@@ -420,17 +460,19 @@ export function deckCareerAccumulator() {
 				usedOnceRaw,
 				investigatorDecks: [...perInvestigator].map(([code, cards]) => ({
 					code,
-					cards: topCounts(cards, Infinity, unlockedBy.get(code)),
+					cards: topCounts(cards, Infinity, unlockedBy.get(code), tabooBy.get(code)),
 					extraDeck: topCounts(inExtraDeck.get(code) ?? new Map()),
 					parallelFrontCards: topCounts(
 						onParallelFront.get(code) ?? new Map(),
 						Infinity,
-						unlockedOnParallelFront.get(code)
+						unlockedOnParallelFront.get(code),
+						tabooOnParallelFront.get(code)
 					),
 					parallelBackCards: topCounts(
 						onParallelBack.get(code) ?? new Map(),
 						Infinity,
-						unlockedOnParallelBack.get(code)
+						unlockedOnParallelBack.get(code),
+						tabooOnParallelBack.get(code)
 					),
 					splashes: topCounts(splashed.get(code) ?? new Map()),
 					chosenCards: topCounts(chosenBy.get(code) ?? new Map()).map((x) => ({

@@ -70,7 +70,7 @@
 					<td class="{widgetTableCell} {FULL_ROW}">
 						<Highscore
 							campaignId={r.route.campaignId}
-							label={m.shared_log_sheet_open()}
+							label={m.shared_simulate_physical_log()}
 							class="inline-block"
 						>
 							<IconTrack items={r.spots} cellWidth="1.2em" gap="0.45em" wrap={false}>

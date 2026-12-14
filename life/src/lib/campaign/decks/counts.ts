@@ -28,17 +28,47 @@ export function bumpUnlocked(counts: UnlockedCounts, code: CardCode, key: string
 	bump(keys, key);
 }
 
+/** Card → its decks that hold it as the latest taboo list has it, and of those, by unlocked key. */
+export type TabooCounts = Map<CardCode, { decks: number; unlocked: Map<string, number> }>;
+
+/** Adds one deck that holds `code` as its latest taboo version; `key` is what it unlocked on a
+ *  customizable card. */
+export function bumpTaboo(counts: TabooCounts, code: CardCode, key: string | undefined): void {
+	let held = counts.get(code);
+	if (!held) counts.set(code, (held = { decks: 0, unlocked: new Map() }));
+	held.decks++;
+	if (key !== undefined) bump(held.unlocked, key);
+}
+
+/** The `taboo` field of a card's count, left out when no deck holds the taboo version. */
+export const tabooField = (counts: TabooCounts | undefined, code: CardCode) => {
+	const held = counts?.get(code);
+	if (!held) return {};
+	return {
+		taboo: {
+			decks: held.decks,
+			...(held.unlocked.size ? { unlocked: Object.fromEntries(held.unlocked) } : {})
+		}
+	};
+};
+
 /** The counted codes, most first (code order on ties), cut to `cap`; a customizable card with its decks
- *  by what they unlocked. */
+ *  by what they unlocked, and a card of the latest taboo list with its decks holding that version. */
 export function topCounts(
 	map: Map<CardCode, number>,
 	cap = Infinity,
-	unlocked?: UnlockedCounts
+	unlocked?: UnlockedCounts,
+	taboo?: TabooCounts
 ): CardCount[] {
 	return [...map]
-		.map(([code, decks]) => {
+		.map(([code, decks]): CardCount => {
 			const keys = unlocked?.get(code);
-			return keys ? { code, decks, unlocked: Object.fromEntries(keys) } : { code, decks };
+			return {
+				code,
+				decks,
+				...(keys ? { unlocked: Object.fromEntries(keys) } : {}),
+				...tabooField(taboo, code)
+			};
 		})
 		.sort((a, b) => b.decks - a.decks || a.code.localeCompare(b.code))
 		.slice(0, cap);

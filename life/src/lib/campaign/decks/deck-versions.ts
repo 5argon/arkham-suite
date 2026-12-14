@@ -6,6 +6,7 @@ interface AhdbDeckJson {
 	name?: string;
 	slots?: Record<string, number>;
 	ignoreDeckLimitSlots?: Record<string, number>;
+	taboo_id?: number | null;
 	meta?: string;
 	xp_spent?: number | null;
 	xp?: number | null;
@@ -29,6 +30,8 @@ export interface DeckVersionSlots {
 	xpAdjustment?: number;
 	/** Customizable card → the boxes ticked per option index, options without a tick left out. */
 	customizations: Record<CardCode, Record<number, number>>;
+	/** The taboo list it was built with; null for none. */
+	tabooId?: number | null;
 }
 
 /** The `cus_<code>: "option|ticks,…"` entries of a deck meta; an unreadable meta has none. */
@@ -86,7 +89,8 @@ export function parseDeckVersions(deck: {
 			...(typeof ahdb.xp_adjustment === 'number' && ahdb.xp_adjustment
 				? { xpAdjustment: ahdb.xp_adjustment }
 				: {}),
-			customizations: parseCustomizations(ahdb.meta)
+			customizations: parseCustomizations(ahdb.meta),
+			...(typeof ahdb.taboo_id === 'number' && ahdb.taboo_id > 0 ? { tabooId: ahdb.taboo_id } : {})
 		});
 	}
 	return out;

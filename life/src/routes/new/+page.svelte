@@ -133,6 +133,7 @@
 	{/if}
 	{#if q.chapterCards}
 		{@render note(m.database_new_chapter_cards_description())}
+		{@render note(m.database_new_chapter_cards_bounded_and_fresh())}
 		<div class="flex flex-col items-start gap-2">
 			<Checkbox
 				small
@@ -201,6 +202,7 @@
 					{@render coverage()}
 				{:else if step === 'standalones'}
 					{@render note(m.database_new_standalones_description())}
+					{@render note(m.database_new_standalones_make_disappear())}
 					<Checkbox
 						small
 						label={m.database_new_show_standalones()}
@@ -209,6 +211,7 @@
 					{#if answers.showStandalones}
 						<div class="mt-4">
 							{@render note(m.database_new_separate_standalone_mode_description())}
+							{@render note(m.database_new_separate_standalone_mode_filter_side_story())}
 							<Checkbox
 								small
 								label={m.database_new_separate_standalone_mode()}

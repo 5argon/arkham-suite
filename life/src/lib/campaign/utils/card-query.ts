@@ -6,7 +6,7 @@
  *  which finds exactly its cards. */
 import type { Card } from '@5argon/arkham-kohaku';
 import { asksCardTags } from '@5argon/arkham-life-ui/buildql';
-import { saysExactly, tabooIsCounted } from './card-forms';
+import { saysExactly, tabooVersionsCounted, type TabooVersions } from './card-forms';
 
 export type CardFilter = ((c: Card) => boolean) & {
 	/** The filter in BuildQL, said exactly or not, to join into a bigger query. */
@@ -26,14 +26,14 @@ export function queried(
 	tagQuery?: string
 ): CardFilter {
 	const queriedFilter = (c: Card) => filter(c);
-	// One answer with the taboo forms counted, one without.
-	const exact = new Map<boolean, boolean>();
+	// One answer for each set of taboo forms counted.
+	const exact = new Map<TabooVersions, boolean>();
 	return Object.defineProperties(queriedFilter, {
 		query: { value: query },
 		tagQuery: { value: tagQuery },
 		buildQl: {
 			get: () => {
-				const taboo = tabooIsCounted();
+				const taboo = tabooVersionsCounted();
 				if (!exact.has(taboo)) exact.set(taboo, saysExactly(queriedFilter));
 				return exact.get(taboo) ? query : undefined;
 			}

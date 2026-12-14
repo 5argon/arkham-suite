@@ -40,15 +40,19 @@
 		ALL_DIFFICULTIES,
 		DATE_DETAILS,
 		COVERAGE_AWARDS,
+		TABOO_VERSIONS,
 		type CoverageAward,
 		type CoverageIndicators,
 		type DateDetail,
 		type Difficulty,
-		type ProfileSettings
+		type ProfileSettings,
+		type UsageGroupBy
 	} from '$lib/campaign/profile/profile-settings';
+	import type { TabooVersions } from '$lib/campaign/utils/card-forms';
 	import { untrack } from 'svelte';
 	import { cardByCode } from '$lib/card-data';
 	import LogSheetSizeModal from '$lib/components/settings/LogSheetSizeModal.svelte';
+	import WaitModal, { waitModalShown } from '$lib/components/WaitModal.svelte';
 	import SettingPreview from '$lib/components/settings/SettingPreview.svelte';
 	import { databaseStore } from '$lib/database/database.svelte';
 	import { logSheetSizes, type LogSheetSize } from '$lib/database/log-sheet-size';
@@ -131,14 +135,21 @@
 	let separateTrueSolo = $state(untrack(() => initialSettings.separateTrueSolo));
 	let showAchievements = $state(untrack(() => initialSettings.showAchievements));
 	let hideExpert = $state(untrack(() => initialSettings.hideUntrackedDifficultyAchievements));
-	let trackLineInTheSand = $state(untrack(() => initialSettings.trackLineInTheSand));
-	let trackExpertise = $state(untrack(() => initialSettings.trackExpertise));
+	// Stored as what is tracked, ticked as what is ignored.
+	let ignoreLineInTheSand = $state(untrack(() => !initialSettings.trackLineInTheSand));
+	let ignoreExpertise = $state(untrack(() => !initialSettings.trackExpertise));
 	let showTrauma = $state(untrack(() => initialSettings.showTrauma));
 	let showLogSheets = $state(untrack(() => initialSettings.showLogSheets));
 	/** Each profile's log sheet size, worked out when asked for; null while the list is closed. */
 	let sheetSizes = $state<LogSheetSize[] | null>(null);
-	function showSheetSizes() {
-		if (databaseStore.doc) sheetSizes = logSheetSizes(databaseStore.doc);
+	let measuringSizes = $state(false);
+	async function showSheetSizes() {
+		const doc = databaseStore.doc;
+		if (!doc) return;
+		measuringSizes = true;
+		await waitModalShown();
+		sheetSizes = logSheetSizes(doc);
+		measuringSizes = false;
 	}
 	let killedAndInsanePhotos = $state(untrack(() => initialSettings.killedAndInsanePhotos));
 	let showScenarioOutcomes = $state(untrack(() => initialSettings.showScenarioOutcomes));
@@ -164,16 +175,38 @@
 		{ value: 'year', label: m.settings_dates_year() },
 		{ value: 'none', label: m.settings_dates_none() }
 	];
-	let stripInPrivate = $state(untrack(() => initialSettings.stripInPrivate));
+	let stripOnlyOnCompile = $state(untrack(() => initialSettings.stripOnlyOnCompile));
 	let coverageAwards = $state<Set<CoverageAward>>(
 		untrack(() => new Set(initialSettings.coverageAwards))
 	);
 	let indicators = $state(untrack(() => ({ ...initialSettings.coverageIndicators })));
 	let splitLevels = $state(untrack(() => initialSettings.checkboxes.splitLevels));
 	let parallelApart = $state(untrack(() => initialSettings.checkboxes.parallelApart));
+	let cardsGroupBy = $state<UsageGroupBy>(untrack(() => initialSettings.checkboxes.cardsGroupBy));
+	let investigatorsGroupBy = $state<UsageGroupBy>(
+		untrack(() => initialSettings.checkboxes.investigatorsGroupBy)
+	);
+	const GROUP_BY_CHOICES: { value: UsageGroupBy; label: string }[] = [
+		{ value: 'product', label: m.settings_group_by_product() },
+		{ value: 'class', label: m.settings_group_by_class() }
+	];
 	let chapterOneCardsOnly = $state(untrack(() => initialSettings.chapterOneCardsOnly));
 	let chapterTwoCardsOnly = $state(untrack(() => initialSettings.chapterTwoCardsOnly));
-	let countLatestTaboo = $state(untrack(() => initialSettings.countLatestTaboo));
+	let tabooVersions = $state<TabooVersions>(untrack(() => initialSettings.tabooVersions));
+	/** Stored as `respectDeckTaboo`. */
+	let deckTaboo = $state<'ignore' | 'strict'>(
+		untrack(() => (initialSettings.respectDeckTaboo ? 'strict' : 'ignore'))
+	);
+	const DECK_TABOO_CHOICES: { value: 'ignore' | 'strict'; label: string }[] = [
+		{ value: 'ignore', label: m.settings_deck_taboo_ignore() },
+		{ value: 'strict', label: m.settings_deck_taboo_strict() }
+	];
+	const TABOO_LABEL: Record<TabooVersions, () => string> = {
+		regular: m.settings_taboo_regular_only,
+		taboo: m.settings_taboo_latest_only,
+		both: m.settings_taboo_both_at_once
+	};
+	const TABOO_CHOICES = TABOO_VERSIONS.map((value) => ({ value, label: TABOO_LABEL[value]() }));
 	let combineReturnTo = $state(untrack(() => initialSettings.combineReturnTo));
 	let alwaysDefaultLayouts = $state(untrack(() => initialSettings.alwaysDefaultLayouts));
 
@@ -223,10 +256,12 @@
 	/** Campaign Overview and the Calendar with ending faces, then with ending numbers. */
 	const CAMPAIGN_OUTCOME_SHOTS = BOTH.map((on) => shot(`campaign-outcomes-${onOff(on)}`));
 	/** The taboo list adds bless and curse to some cards (Winchester, Wither). */
-	const TABOO_SHOTS = BOTH.map((on) => shot(`taboo-bc-${onOff(on)}`));
 	const CHAPTER_SHOTS = (chapter: 1 | 2) => BOTH.map((on) => shot(`ch${chapter}-${onOff(on)}`));
-	const SPLIT_SHOTS = BOTH.map((on) => shot(`split-${onOff(on)}`));
-	const PARALLEL_SHOTS = BOTH.map((on) => shot(`parallel-${onOff(on)}`));
+	const GROUP_BYS: UsageGroupBy[] = ['product', 'class'];
+	const splitShot = (on: boolean, by: UsageGroupBy) => shot(`split-${onOff(on)}-${by}`);
+	const parallelShot = (on: boolean, by: UsageGroupBy) => shot(`parallel-${onOff(on)}-${by}`);
+	const SPLIT_SHOTS = BOTH.flatMap((on) => GROUP_BYS.map((by) => splitShot(on, by)));
+	const PARALLEL_SHOTS = BOTH.flatMap((on) => GROUP_BYS.map((by) => parallelShot(on, by)));
 	/** Coverage awards on the Player Cards page (levels split) and the Investigators page: the awards
 	 *  given shown with stars only, then how every award shows. */
 	const STARS_ONLY: CoverageIndicators = { stars: true, bar: false, border: false, text: false };
@@ -317,8 +352,8 @@
 			separateTrueSolo,
 			showAchievements,
 			hideUntrackedDifficultyAchievements: hideExpert,
-			trackLineInTheSand,
-			trackExpertise,
+			trackLineInTheSand: !ignoreLineInTheSand,
+			trackExpertise: !ignoreExpertise,
 			showTrauma,
 			showLogSheets,
 			killedAndInsanePhotos,
@@ -329,14 +364,15 @@
 			showPlayerCards,
 			showCountedDecks,
 			showCountedPlays,
-			checkboxes: { splitLevels, parallelApart },
+			checkboxes: { splitLevels, parallelApart, cardsGroupBy, investigatorsGroupBy },
 			chapterOneCardsOnly,
 			chapterTwoCardsOnly,
-			countLatestTaboo,
+			tabooVersions,
+			respectDeckTaboo: deckTaboo === 'strict',
 			stripCampaignNames,
 			stripDeckNames,
 			dateDetail,
-			stripInPrivate,
+			stripOnlyOnCompile,
 			coverageAwards: COVERAGE_AWARDS.filter((a) => coverageAwards.has(a)),
 			coverageIndicators: { ...indicators },
 			combineReturnTo,
@@ -430,6 +466,71 @@
 		{/if}
 
 		<section>
+			<SectionSeparator title={m.settings_names_title()} />
+			<HelpParagraph>
+				{m.settings_names_description()}
+			</HelpParagraph>
+			<HelpParagraph>{m.settings_names_keep_relative_ordering()}</HelpParagraph>
+			<SettingPreviews>
+				{#if !playerCardsOnly}
+					<SettingPreview
+						src={namesShot('cal', stripCampaignNames, dateDetail)}
+						variants={NAMES_SHOTS('cal')}
+					/>
+				{/if}
+				<SettingPreview
+					src={namesShot('deck', stripDeckNames, dateDetail)}
+					variants={NAMES_SHOTS('deck')}
+				/>
+			</SettingPreviews>
+			<div class="flex flex-col items-start gap-2">
+				{#if !playerCardsOnly}
+					<Checkbox
+						small
+						label={m.settings_strip_campaign_names()}
+						bind:checked={stripCampaignNames}
+						onChange={changed}
+					/>
+				{/if}
+				<Checkbox
+					small
+					label={m.settings_strip_deck_names()}
+					bind:checked={stripDeckNames}
+					onChange={changed}
+				/>
+				<div class="mt-1">
+					<RadioButtons
+						label={m.settings_dates_label()}
+						choices={DATE_CHOICES}
+						bind:selectedValue={dateDetail}
+						onChange={changed}
+					/>
+				</div>
+				{#if stripCampaignNames || stripDeckNames || dateDetail !== 'day'}
+					<Checkbox
+						small
+						label={m.settings_strip_only_on_compile()}
+						bind:checked={stripOnlyOnCompile}
+						onChange={changed}
+					/>
+				{/if}
+			</div>
+		</section>
+
+		{#if widgetEditing}
+			<section>
+				<SectionSeparator title={m.settings_layouts_title()} />
+				<HelpParagraph>{m.settings_layouts_description()}</HelpParagraph>
+				<Checkbox
+					small
+					label={m.settings_always_default_layouts()}
+					bind:checked={alwaysDefaultLayouts}
+					onChange={changed}
+				/>
+			</section>
+		{/if}
+
+		<section>
 			<SectionSeparator title={m.settings_solo_title()} />
 			<HelpParagraph>{m.settings_solo_description()}</HelpParagraph>
 			<SettingPreviews>
@@ -473,70 +574,6 @@
 				{/if}
 			{/if}
 		</section>
-
-		<section>
-			<SectionSeparator title={m.settings_names_title()} />
-			<HelpParagraph>
-				{m.settings_names_description()}
-			</HelpParagraph>
-			<SettingPreviews>
-				{#if !playerCardsOnly}
-					<SettingPreview
-						src={namesShot('cal', stripCampaignNames, dateDetail)}
-						variants={NAMES_SHOTS('cal')}
-					/>
-				{/if}
-				<SettingPreview
-					src={namesShot('deck', stripDeckNames, dateDetail)}
-					variants={NAMES_SHOTS('deck')}
-				/>
-			</SettingPreviews>
-			<div class="flex flex-col items-start gap-2">
-				{#if !playerCardsOnly}
-					<Checkbox
-						small
-						label={m.settings_strip_campaign_names()}
-						bind:checked={stripCampaignNames}
-						onChange={changed}
-					/>
-				{/if}
-				<Checkbox
-					small
-					label={m.settings_strip_deck_names()}
-					bind:checked={stripDeckNames}
-					onChange={changed}
-				/>
-				<div class="mt-1">
-					<RadioButtons
-						label={m.settings_dates_label()}
-						choices={DATE_CHOICES}
-						bind:selectedValue={dateDetail}
-						onChange={changed}
-					/>
-				</div>
-				{#if stripCampaignNames || stripDeckNames || dateDetail !== 'day'}
-					<Checkbox
-						small
-						label={m.settings_strip_private_too()}
-						bind:checked={stripInPrivate}
-						onChange={changed}
-					/>
-				{/if}
-			</div>
-		</section>
-
-		{#if widgetEditing}
-			<section>
-				<SectionSeparator title={m.settings_layouts_title()} />
-				<HelpParagraph>{m.settings_layouts_description()}</HelpParagraph>
-				<Checkbox
-					small
-					label={m.settings_always_default_layouts()}
-					bind:checked={alwaysDefaultLayouts}
-					onChange={changed}
-				/>
-			</section>
-		{/if}
 	{:else if tab === 'campaigns'}
 		<section>
 			<SectionSeparator title={m.settings_tiers_title()} />
@@ -591,6 +628,7 @@
 		<section>
 			<SectionSeparator title={m.settings_standalones_title()} />
 			<HelpParagraph>{m.settings_standalones_description()}</HelpParagraph>
+			<HelpParagraph>{m.settings_standalones_make_disappear()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview
 					src={shot(`standalones-${onOff(showStandalones)}`)}
@@ -621,6 +659,9 @@
 					<p class="text-primary-500 mt-1 text-xs">
 						{m.settings_separate_standalone_mode_description()}
 					</p>
+					<p class="text-primary-500 mt-1 text-xs">
+						{m.settings_separate_standalone_mode_filter_side_story()}
+					</p>
 				</div>
 				<div class="mt-2">
 					<Checkbox
@@ -647,62 +688,48 @@
 			{/if}
 		</section>
 		<section>
-			<SectionSeparator title={m.settings_trauma_death_insanity_title()} />
-			<HelpParagraph>{m.settings_trauma_death_insanity_description()}</HelpParagraph>
-			<SettingPreviews>
-				<SettingPreview src={shot(`trauma-${onOff(showTrauma)}`)} variants={TRAUMA_SHOTS} />
-				<SettingPreview
-					src={shot(`trauma-inv-${onOff(showTrauma)}`)}
-					variants={TRAUMA_INVESTIGATOR_SHOTS}
-					caption={m.settings_trauma_investigator_preview()}
-				/>
-			</SettingPreviews>
-			<Checkbox
-				small
-				label={m.settings_trauma_death_insanity_toggle()}
-				bind:checked={showTrauma}
-				onChange={changed}
-			/>
-		</section>
-		<section>
-			<SectionSeparator title={m.settings_log_sheets_title()} />
-			<HelpParagraph>{m.settings_log_sheets_description()}</HelpParagraph>
+			<SectionSeparator title={m.settings_physical_log_title()} />
+			<HelpParagraph>{m.settings_physical_log_description()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview
 					src={shot(`log-sheets-${onOff(showLogSheets)}`)}
 					variants={LOG_SHEET_SHOTS}
 				/>
+				<SettingPreview
+					src={shot(`killed-insane-${onOff(killedAndInsanePhotos)}`)}
+					variants={KILLED_SHOTS}
+					caption={m.settings_killed_insane_photos_caption()}
+				/>
 			</SettingPreviews>
 			<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
 				<Checkbox
 					small
-					label={m.settings_log_sheets_toggle()}
+					label={m.settings_physical_log_toggle()}
 					bind:checked={showLogSheets}
 					onChange={changed}
 				/>
-				<Button label={m.settings_log_sheets_sizes()} onClick={showSheetSizes} />
+				<Button label={m.settings_physical_log_sizes()} onClick={() => void showSheetSizes()} />
+			</div>
+			<div class="mt-2">
+				<Checkbox
+					small
+					label={m.settings_killed_insane_photos_toggle()}
+					bind:checked={killedAndInsanePhotos}
+					onChange={changed}
+				/>
 			</div>
 			<LogSheetSizeModal rows={sheetSizes} onClose={() => (sheetSizes = null)} />
-		</section>
-		<section>
-			<SectionSeparator title={m.settings_killed_insane_photos_title()} />
-			<HelpParagraph>{m.settings_killed_insane_photos_description()}</HelpParagraph>
-			<SettingPreviews>
-				<SettingPreview
-					src={shot(`killed-insane-${onOff(killedAndInsanePhotos)}`)}
-					variants={KILLED_SHOTS}
-				/>
-			</SettingPreviews>
-			<Checkbox
-				small
-				label={m.settings_killed_insane_photos_toggle()}
-				bind:checked={killedAndInsanePhotos}
-				onChange={changed}
+			<WaitModal
+				isOpen={measuringSizes}
+				title={m.settings_physical_log_sizes_title()}
+				message={m.settings_physical_log_sizes_measuring()}
 			/>
 		</section>
 		<section>
 			<SectionSeparator title={m.settings_outcomes_title()} />
 			<HelpParagraph>{m.settings_outcomes_description()}</HelpParagraph>
+			<HelpParagraph>{m.settings_outcomes_fail_forward()}</HelpParagraph>
+			<HelpParagraph>{m.settings_outcomes_turning_off()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview
 					src={shot(`scenario-outcomes-${onOff(showScenarioOutcomes)}`)}
@@ -733,10 +760,18 @@
 		<section>
 			<SectionSeparator title={m.settings_achievements_title()} />
 			<HelpParagraph>{m.settings_achievements_description()}</HelpParagraph>
+			<HelpParagraph>{m.settings_achievements_auto_marking()}</HelpParagraph>
+			<HelpParagraph>{m.settings_achievements_one_place()}</HelpParagraph>
+			<HelpParagraph>{m.settings_achievements_devs_enthusiastic()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview
 					src={shot(`achievements-${onOff(showAchievements)}`)}
 					variants={ACHIEVEMENT_SHOTS}
+				/>
+				<!-- What the achievements look like; it doesn't follow the checkbox. -->
+				<SettingPreview
+					src={shot('achievements-widget')}
+					caption={m.settings_achievements_widget_caption()}
 				/>
 			</SettingPreviews>
 			<Checkbox
@@ -747,24 +782,35 @@
 			/>
 			{#if showAchievements}
 				<div class="mt-3 flex flex-col gap-2">
-					<Checkbox
-						small
-						label={m.settings_hide_untracked_difficulty()}
-						bind:checked={hideExpert}
-						onChange={changed}
-					/>
-					<Checkbox
-						small
-						label={m.settings_line_in_the_sand_toggle()}
-						bind:checked={trackLineInTheSand}
-						onChange={changed}
-					/>
-					<Checkbox
-						small
-						label={m.settings_expertise_toggle()}
-						bind:checked={trackExpertise}
-						onChange={changed}
-					/>
+					<div>
+						<Checkbox
+							small
+							label={m.settings_hide_untracked_difficulty()}
+							bind:checked={hideExpert}
+							onChange={changed}
+						/>
+						<p class="text-primary-500 mt-1 text-xs">
+							{m.settings_hide_untracked_difficulty_description()}
+						</p>
+					</div>
+					<div>
+						<Checkbox
+							small
+							label={m.settings_ignore_line_in_the_sand()}
+							bind:checked={ignoreLineInTheSand}
+							onChange={changed}
+						/>
+						<p class="text-primary-500 mt-1 text-xs">{m.settings_line_in_the_sand_description()}</p>
+					</div>
+					<div>
+						<Checkbox
+							small
+							label={m.settings_ignore_expertise()}
+							bind:checked={ignoreExpertise}
+							onChange={changed}
+						/>
+						<p class="text-primary-500 mt-1 text-xs">{m.settings_expertise_description()}</p>
+					</div>
 				</div>
 			{/if}
 		</section>
@@ -772,20 +818,31 @@
 		<section>
 			<SectionSeparator title={m.settings_taboo_title()} />
 			<HelpParagraph>{m.settings_taboo_description()}</HelpParagraph>
-			<SettingPreviews>
-				<SettingPreview src={shot(`taboo-bc-${onOff(countLatestTaboo)}`)} variants={TABOO_SHOTS} />
-			</SettingPreviews>
-			<Checkbox
-				small
-				label={m.settings_taboo_toggle()}
-				bind:checked={countLatestTaboo}
+			<HelpParagraph>{m.settings_taboo_two_versions()}</HelpParagraph>
+			<HelpParagraph>{m.settings_taboo_options_below()}</HelpParagraph>
+			<RadioButtons
+				label={m.settings_taboo_interpret_each_card_as()}
+				choices={TABOO_CHOICES}
+				bind:selectedValue={tabooVersions}
 				onChange={changed}
 			/>
+			<div class="mt-2">
+				<RadioButtons
+					label={m.settings_deck_taboo_settings()}
+					choices={DECK_TABOO_CHOICES}
+					bind:selectedValue={deckTaboo}
+					onChange={changed}
+				/>
+				<p class="text-primary-500 mt-1 text-xs">
+					{m.settings_deck_taboo_settings_description()}
+				</p>
+			</div>
 		</section>
 
 		<section>
 			<SectionSeparator title={m.settings_chapters_title()} />
 			<HelpParagraph>{m.settings_chapters_description()}</HelpParagraph>
+			<HelpParagraph>{m.settings_chapters_bounded_and_fresh()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview
 					src={shot(`ch1-${onOff(chapterOneCardsOnly)}`)}
@@ -815,16 +872,10 @@
 		</section>
 
 		<section>
-			<SectionSeparator title={m.settings_checkboxes_title()} />
-			<HelpParagraph>{m.settings_checkboxes_description()}</HelpParagraph>
+			<SectionSeparator title={m.settings_player_card_tile_grid_widgets_title()} />
+			<HelpParagraph>{m.settings_player_card_tile_grid_widgets_description()}</HelpParagraph>
 			<SettingPreviews>
-				<SettingPreview src={shot(`split-${onOff(splitLevels)}`)} variants={SPLIT_SHOTS} />
-				{#if tracked.has(Product.ParallelInvestigators)}
-					<SettingPreview
-						src={shot(`parallel-${onOff(parallelApart)}`)}
-						variants={PARALLEL_SHOTS}
-					/>
-				{/if}
+				<SettingPreview src={splitShot(splitLevels, cardsGroupBy)} variants={SPLIT_SHOTS} />
 			</SettingPreviews>
 			<div class="flex flex-col items-start gap-2">
 				<Checkbox
@@ -833,6 +884,27 @@
 					bind:checked={splitLevels}
 					onChange={changed}
 				/>
+				<RadioButtons
+					label={m.settings_group_by()}
+					choices={GROUP_BY_CHOICES}
+					bind:selectedValue={cardsGroupBy}
+					onChange={changed}
+				/>
+			</div>
+		</section>
+
+		<section>
+			<SectionSeparator title={m.settings_investigator_widgets_title()} />
+			<HelpParagraph>{m.settings_investigator_widgets_description()}</HelpParagraph>
+			{#if tracked.has(Product.ParallelInvestigators)}
+				<SettingPreviews>
+					<SettingPreview
+						src={parallelShot(parallelApart, investigatorsGroupBy)}
+						variants={PARALLEL_SHOTS}
+					/>
+				</SettingPreviews>
+			{/if}
+			<div class="flex flex-col items-start gap-2">
 				{#if tracked.has(Product.ParallelInvestigators)}
 					<Checkbox
 						small
@@ -841,6 +913,12 @@
 						onChange={changed}
 					/>
 				{/if}
+				<RadioButtons
+					label={m.settings_group_by()}
+					choices={GROUP_BY_CHOICES}
+					bind:selectedValue={investigatorsGroupBy}
+					onChange={changed}
+				/>
 			</div>
 		</section>
 
@@ -905,6 +983,28 @@
 				/>
 			</div>
 		</section>
+
+		<!-- Trauma is recorded on campaign decks, which a player-cards-only build has none of. -->
+		{#if !playerCardsOnly}
+			<section>
+				<SectionSeparator title={m.settings_trauma_death_insanity_title()} />
+				<HelpParagraph>{m.settings_trauma_death_insanity_description()}</HelpParagraph>
+				<SettingPreviews>
+					<SettingPreview src={shot(`trauma-${onOff(showTrauma)}`)} variants={TRAUMA_SHOTS} />
+					<SettingPreview
+						src={shot(`trauma-inv-${onOff(showTrauma)}`)}
+						variants={TRAUMA_INVESTIGATOR_SHOTS}
+						caption={m.settings_trauma_investigator_preview()}
+					/>
+				</SettingPreviews>
+				<Checkbox
+					small
+					label={m.settings_trauma_death_insanity_toggle()}
+					bind:checked={showTrauma}
+					onChange={changed}
+				/>
+			</section>
+		{/if}
 	{:else}
 		<HelpParagraph>{m.settings_tracked_products_description()}</HelpParagraph>
 		{#each PRODUCT_CHAPTERS as chapter (chapter.title)}

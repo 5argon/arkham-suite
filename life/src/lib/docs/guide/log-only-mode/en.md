@@ -7,7 +7,7 @@ order: 9
      fails until they match it, so after a campaign-data change paste the table the test prints.
      The versions and Extra questions lines are kept by hand. -->
 
-**Log-only mode** is in [Compile Settings](/guides/compile-settings#log-only-mode). It shows your
+**Log-only Mode** is in [Compile Settings](/guides/compile-settings#log-only-mode). It shows your
 profile as a player who keeps only the campaign log would see it, on paper or in ArkhamCards without
 the Extra tab. This page lists what each campaign's log tells on its own.
 
@@ -17,7 +17,7 @@ the Extra tab. This page lists what each campaign's log tells on its own.
   notes of their own. When a play's notes fit one resolution only, that resolution counts as reached.
   When they fit a few that all succeed or all fail, the play counts as succeeded or failed and no
   resolution lights up.
-- **Outside Log-only mode** the Extra tab's resolution counts first. The log's fills in only where
+- **Outside Log-only Mode** the Extra tab's resolution counts first. The log's fills in only where
   the Extra tab is blank. The Extra tab itself is never filled in for you.
 - **Never from the log:** the victory display, the Extra questions, scenarios marked as skipped and
   side-stories played inside a campaign.
