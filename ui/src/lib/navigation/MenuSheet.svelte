@@ -41,9 +41,10 @@ the screen.
 </script>
 
 {#snippet itemText(item: MenuItem)}
-	{item.label}{#if item.hint}<span class="ml-3 text-xs italic">{item.hint}</span
-		>{/if}{#if item.shortcut}<kbd class="ml-auto pl-6 font-sans text-xs opacity-60"
-			>{item.shortcut}</kbd
+	<!-- The hint and the shortcut both sit at the right end, the hint first. -->
+	{item.label}{#if item.hint}<span class="ml-auto pl-6 text-xs italic">{item.hint}</span
+		>{/if}{#if item.shortcut}<kbd
+			class={['pl-6 font-sans text-xs opacity-60', !item.hint && 'ml-auto']}>{item.shortcut}</kbd
 		>{/if}
 {/snippet}
 
