@@ -24,7 +24,6 @@
 		type LocalPlayer,
 		type PastGuest
 	} from '$lib/database/document';
-	import { playerCardsOnly } from '$lib/features';
 	import DatabaseGate from '$lib/components/DatabaseGate.svelte';
 	import ListRow from '$lib/components/ListRow.svelte';
 	import StarredPlayerList from '$lib/components/StarredPlayerList.svelte';
@@ -263,43 +262,40 @@
 				onClick={() => (groupDraft = { playerCode: null, name: '', memberCodes: [] })}
 			/>
 
-			<!-- Guests come only from campaigns and standalones, which a player-cards-only build has none of. -->
-			{#if !playerCardsOnly}
-				<SectionSeparator title={m.players_guests()} />
-				<HelpParagraph>{m.players_guests_help()}</HelpParagraph>
-				{#if guests.length}
-					<div class="grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] gap-2">
-						{#each guests as g (g.playerCode)}
-							<ListRow dense>
-								<div class="flex min-w-0 flex-1 flex-col gap-0.5">
-									<UserDisplay
-										username={g.name}
-										card={cardByCode(g.iconCardCode) ?? null}
-										size="sm"
-									/>
-									<span
-										class="text-primary-600 dark:text-primary-300 pl-9.5 font-mono text-xs whitespace-nowrap"
-										>{g.playerCode}</span
-									>
-								</div>
-								<Button
-									label={m.players_guest_change_code()}
-									icon={FaIconType.Edit}
-									hideLabel
-									onClick={() => (guestCode = { ...g, code: g.playerCode })}
+			<SectionSeparator title={m.players_guests()} />
+			<HelpParagraph>{m.players_guests_help()}</HelpParagraph>
+			{#if guests.length}
+				<div class="grid grid-cols-[repeat(auto-fill,minmax(17rem,1fr))] gap-2">
+					{#each guests as g (g.playerCode)}
+						<ListRow dense>
+							<div class="flex min-w-0 flex-1 flex-col gap-0.5">
+								<UserDisplay
+									username={g.name}
+									card={cardByCode(g.iconCardCode) ?? null}
+									size="sm"
 								/>
-								<Button
-									label={m.players_guest_promote()}
-									icon={FaIconType.ArrowUpAdd}
-									hideLabel
-									onClick={() => promote(g.playerCode)}
-								/>
-							</ListRow>
-						{/each}
-					</div>
-				{:else}
-					<p class="text-primary-500 dark:text-primary-400 text-sm">{m.players_guests_empty()}</p>
-				{/if}
+								<span
+									class="text-primary-600 dark:text-primary-300 pl-9.5 font-mono text-xs whitespace-nowrap"
+									>{g.playerCode}</span
+								>
+							</div>
+							<Button
+								label={m.players_guest_change_code()}
+								icon={FaIconType.Edit}
+								hideLabel
+								onClick={() => (guestCode = { ...g, code: g.playerCode })}
+							/>
+							<Button
+								label={m.players_guest_promote()}
+								icon={FaIconType.ArrowUpAdd}
+								hideLabel
+								onClick={() => promote(g.playerCode)}
+							/>
+						</ListRow>
+					{/each}
+				</div>
+			{:else}
+				<p class="text-primary-500 dark:text-primary-400 text-sm">{m.players_guests_empty()}</p>
 			{/if}
 		{/if}
 	</DatabaseGate>
@@ -366,9 +362,7 @@
 >
 	<div class="flex flex-col gap-2 text-sm text-black dark:text-white">
 		<p>{m.players_remove_confirm({ name: removeTarget?.name ?? '' })}</p>
-		{#if !playerCardsOnly}
-			<p>{m.players_remove_to_guests()}</p>
-		{/if}
+		<p>{m.players_remove_to_guests()}</p>
 		{#if removeDecks}
 			<p>
 				{m.players_remove_detached_decks({ count: removeDecks, name: removeTarget?.name ?? '' })}

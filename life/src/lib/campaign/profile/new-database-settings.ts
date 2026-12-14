@@ -51,28 +51,27 @@ export type NewDatabaseStep =
 
 /** What the Coverage Settings step asks, given what the profile shows: Return-to campaigns with the
  *  campaigns, and which chapter's player cards each chapter's investigators count with the cards. */
-export function coverageQuestions(
-	a: NewDatabaseAnswers,
-	playerCardsOnly: boolean
-): { returnTo: boolean; chapterCards: boolean } {
+export function coverageQuestions(a: NewDatabaseAnswers): {
+	returnTo: boolean;
+	chapterCards: boolean;
+} {
 	return {
-		returnTo: !playerCardsOnly && a.shows !== 'cards',
+		returnTo: a.shows !== 'cards',
 		chapterCards: a.shows !== 'campaigns'
 	};
 }
 
 /** The steps the answers so far lead through, in order. The spoiler warning comes first whatever
  *  the profile shows: the campaign archive shows every log entry and ending a campaign can have.
- *  The tracked difficulty levels follow it, asked before what the profile shows. A
- *  player-cards-only build has no campaign archive, so it skips all three. Coverage Settings always
- *  has something to ask, whatever products are tracked. */
-export function newDatabaseSteps(
-	a: NewDatabaseAnswers,
-	playerCardsOnly: boolean
-): NewDatabaseStep[] {
-	const campaigns = !playerCardsOnly && a.shows !== 'cards';
+ *  The tracked difficulty levels follow it, asked before what the profile shows. Coverage Settings
+ *  always has something to ask, whatever products are tracked. A player-cards-only build asks the
+ *  same: a database made there is the one its owner keeps once campaigns open. */
+export function newDatabaseSteps(a: NewDatabaseAnswers): NewDatabaseStep[] {
+	const campaigns = a.shows !== 'cards';
 	return [
-		...(playerCardsOnly ? [] : (['spoilers', 'difficulty', 'shows'] as const)),
+		'spoilers',
+		'difficulty',
+		'shows',
 		'privacy',
 		'products',
 		'coverage',
@@ -85,16 +84,11 @@ function chapterProducts(chapter: 1 | 2): Product[] {
 	return Object.values(Product).filter((p) => chapterOf(p) === chapter && p !== Product.CoreSet);
 }
 
-/** The profile settings a new database starts with. A player-cards-only build has no campaigns to
- *  show or hide, so it leaves those alone. */
-export function newDatabaseSettings(
-	a: NewDatabaseAnswers,
-	playerCardsOnly: boolean
-): Partial<ProfileSettings> {
+/** The profile settings a new database starts with. */
+export function newDatabaseSettings(a: NewDatabaseAnswers): Partial<ProfileSettings> {
 	return {
-		...(playerCardsOnly
-			? {}
-			: { showCampaigns: a.shows !== 'cards', showPlayerCards: a.shows !== 'campaigns' }),
+		showCampaigns: a.shows !== 'cards',
+		showPlayerCards: a.shows !== 'campaigns',
 		stripCampaignNames: !a.campaignNames,
 		stripDeckNames: !a.deckNames,
 		dateDetail: a.dates,

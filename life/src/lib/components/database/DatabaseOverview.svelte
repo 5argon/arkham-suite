@@ -36,26 +36,26 @@
 		{ label: m.front_overview_size(), value: file ? fileSize(file.bytes) : '—' },
 		{ label: m.front_overview_last_saved(), value: lastSaved },
 		{ label: m.front_overview_unsaved(), value: String(saveStatus.changes) },
-		// Campaign finish dates: a player-cards-only build has no campaigns to date.
-		...(playerCardsOnly ? [] : [{ label: m.front_overview_dates(), value: dates }])
+		{ label: m.front_overview_dates(), value: dates }
 	]);
 
 	/** Each count goes to the page that lists what it counts. Standalones show once there is one. */
 	const stats: Stat[] = $derived([
-		...(playerCardsOnly
-			? []
-			: [
-					{ label: m.front_overview_campaigns(), value: overview.campaigns, href: '/archive' },
-					...(overview.standalones
-						? [
-								{
-									label: m.front_overview_standalones(),
-									value: overview.standalones,
-									href: '/archive/standalone'
-								}
-							]
-						: [])
-				]),
+		// A player-cards-only build counts them too, without the archive they would open.
+		{
+			label: m.front_overview_campaigns(),
+			value: overview.campaigns,
+			href: playerCardsOnly ? undefined : '/archive'
+		},
+		...(overview.standalones
+			? [
+					{
+						label: m.front_overview_standalones(),
+						value: overview.standalones,
+						href: playerCardsOnly ? undefined : '/archive/standalone'
+					}
+				]
+			: []),
 		{ label: m.front_overview_decks(), value: overview.decks, href: '/decks' },
 		{ label: m.front_overview_players(), value: overview.players, href: '/players' },
 		{

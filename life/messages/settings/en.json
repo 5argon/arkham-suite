@@ -141,5 +141,6 @@
 	"settings_outcomes_fail_forward": "Most of the time, one can clearly see which of the resolutions is a good or bad one. But this being a fail-forward game, sometimes you might be in it only for the story and not want to care about how good or bad it is, or simply not agree with my classification.",
 	"settings_outcomes_turning_off": "By turning this feature off, the per-scenario success and failure tally is removed, leaving only the resolution coverage. Campaign outcome smiley faces are replaced with number indexing for each outcome, which is completely opinion-neutral.",
 	"settings_scenario_outcomes_caption": "Use interpreted scenario success and failure",
-	"settings_campaign_outcomes_caption": "Use interpreted campaign outcome"
+	"settings_campaign_outcomes_caption": "Use interpreted campaign outcome",
+	"settings_campaigns_coming_soon": "Campaigns are coming soon. These settings are kept in your database and apply once they open."
 }

@@ -23,8 +23,8 @@
 
 	const TABS: { key: SettingsTab; label: string }[] = [
 		{ key: 'profile', label: m.settings_tab_profile() },
-		// Every setting on it is about campaigns, which a player-cards-only build doesn't have.
-		...(playerCardsOnly ? [] : [{ key: 'campaigns' as const, label: m.settings_tab_campaigns() }]),
+		// On a player-cards-only build too: what is set now applies once campaigns open.
+		{ key: 'campaigns', label: m.settings_tab_campaigns() },
 		{ key: 'cards', label: m.settings_tab_player_cards() },
 		{ key: 'products', label: m.settings_tracked_products_title() }
 	];

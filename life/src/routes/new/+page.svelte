@@ -10,7 +10,6 @@
 		StepProgress
 	} from '@5argon/arkham-life-ui';
 	import * as m from '$lib/paraglide/messages.js';
-	import { playerCardsOnly } from '$lib/features';
 	import {
 		ALL_DIFFICULTIES,
 		type DateDetail,
@@ -36,11 +35,9 @@
 
 	/** The answers that start the new database's Compile Settings. */
 	let answers = $state<NewDatabaseAnswers>(structuredClone(DEFAULT_NEW_DATABASE_ANSWERS));
-	const steps = $derived(newDatabaseSteps(answers, playerCardsOnly));
+	const steps = $derived(newDatabaseSteps(answers));
 	/** An answer only drops steps after its own, so the current one is always among them. */
-	let step = $state<NewDatabaseStep>(
-		newDatabaseSteps(DEFAULT_NEW_DATABASE_ANSWERS, playerCardsOnly)[0]
-	);
+	let step = $state<NewDatabaseStep>(newDatabaseSteps(DEFAULT_NEW_DATABASE_ANSWERS)[0]);
 	const index = $derived(steps.indexOf(step));
 	const last = $derived(index === steps.length - 1);
 
@@ -108,7 +105,7 @@
 	/** A new database has nobody in it: the players come next. */
 	async function create() {
 		busy = true;
-		await databaseStore.createNew(newDatabaseSettings(answers, playerCardsOnly));
+		await databaseStore.createNew(newDatabaseSettings(answers));
 		goto('/players');
 	}
 </script>
@@ -122,7 +119,7 @@
 {/snippet}
 
 {#snippet coverage()}
-	{@const q = coverageQuestions(answers, playerCardsOnly)}
+	{@const q = coverageQuestions(answers)}
 	{#if q.returnTo}
 		{@render note(m.database_new_return_to_description())}
 		<Checkbox
@@ -172,14 +169,12 @@
 					{@render note(m.database_new_privacy_question())}
 					{@render note(m.database_new_names_description())}
 					<div class="flex flex-col items-start gap-2">
-						{#if !playerCardsOnly}
-							<Checkbox
-								small
-								label={m.database_new_strip_campaign_names()}
-								checked={!answers.campaignNames}
-								onChange={() => (answers.campaignNames = !answers.campaignNames)}
-							/>
-						{/if}
+						<Checkbox
+							small
+							label={m.database_new_strip_campaign_names()}
+							checked={!answers.campaignNames}
+							onChange={() => (answers.campaignNames = !answers.campaignNames)}
+						/>
 						<Checkbox
 							small
 							label={m.database_new_strip_deck_names()}

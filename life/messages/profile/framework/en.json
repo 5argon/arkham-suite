@@ -53,7 +53,7 @@
 	"framework_page_back_to_top": "Back to top",
 	"framework_page_contents": "Contents",
 	"framework_page_contents_title": "On this page",
-	"framework_page_switch_profile": "Switch profile",
+	"framework_page_switch_profile": "Switch Profile",
 	"framework_page_select_sub_profile": "Select a sub-profile of {name}",
 	"framework_page_sub_profile_of": "Sub-profile of",
 	"framework_page_sub_profile_not_found": "This is not among the sub-profiles of this profile.",
@@ -121,12 +121,8 @@
 	"framework_trait_other_classes": "Non-{cls} {cards}",
 	"framework_trait": [
 		{
-			"declarations": [
-				"input trait"
-			],
-			"selectors": [
-				"trait"
-			],
+			"declarations": ["input trait"],
+			"selectors": ["trait"],
 			"match": {
 				"trait=blessed": "Blessed",
 				"trait=charm": "Charm",

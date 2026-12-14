@@ -7,6 +7,7 @@
 	import * as m from '$lib/paraglide/messages.js';
 	import { playerCardsOnly, widgetEditing } from '$lib/features';
 	import {
+		BorderedContainer,
 		Button,
 		Checkbox,
 		GraphicButton,
@@ -397,32 +398,30 @@
 
 <div class="flex flex-col gap-6">
 	{#if tab === 'profile'}
-		{#if !playerCardsOnly}
-			<section>
-				<SectionSeparator title={m.settings_shows_title()} />
-				<HelpParagraph>{m.settings_shows_description()}</HelpParagraph>
-				<SettingPreviews>
-					<SettingPreview
-						src={shot(`shows-c${bit(showCampaigns)}p${bit(showPlayerCards)}`)}
-						variants={SHOWS_SHOTS}
-					/>
-				</SettingPreviews>
-				<div class="flex flex-col items-start gap-2">
-					<Checkbox
-						small
-						label={m.settings_shows_campaigns()}
-						bind:checked={showCampaigns}
-						onChange={changed}
-					/>
-					<Checkbox
-						small
-						label={m.settings_shows_player_cards()}
-						bind:checked={showPlayerCards}
-						onChange={changed}
-					/>
-				</div>
-			</section>
-		{/if}
+		<section>
+			<SectionSeparator title={m.settings_shows_title()} />
+			<HelpParagraph>{m.settings_shows_description()}</HelpParagraph>
+			<SettingPreviews>
+				<SettingPreview
+					src={shot(`shows-c${bit(showCampaigns)}p${bit(showPlayerCards)}`)}
+					variants={SHOWS_SHOTS}
+				/>
+			</SettingPreviews>
+			<div class="flex flex-col items-start gap-2">
+				<Checkbox
+					small
+					label={m.settings_shows_campaigns()}
+					bind:checked={showCampaigns}
+					onChange={changed}
+				/>
+				<Checkbox
+					small
+					label={m.settings_shows_player_cards()}
+					bind:checked={showPlayerCards}
+					onChange={changed}
+				/>
+			</div>
+		</section>
 
 		<section>
 			<SectionSeparator title={m.settings_counted_title()} />
@@ -436,13 +435,11 @@
 					variants={COUNTED_SHOTS}
 					caption={m.settings_shows_counted_decks()}
 				/>
-				{#if !playerCardsOnly}
-					<SettingPreview
-						src={shot(`counted-plays-${onOff(showCountedPlays)}`)}
-						variants={COUNTED_PLAYS_SHOTS}
-						caption={m.settings_shows_counted_plays()}
-					/>
-				{/if}
+				<SettingPreview
+					src={shot(`counted-plays-${onOff(showCountedPlays)}`)}
+					variants={COUNTED_PLAYS_SHOTS}
+					caption={m.settings_shows_counted_plays()}
+				/>
 			</SettingPreviews>
 			<div class="flex flex-col items-start gap-2">
 				<Checkbox
@@ -451,32 +448,28 @@
 					bind:checked={showCountedDecks}
 					onChange={changed}
 				/>
-				{#if !playerCardsOnly}
-					<Checkbox
-						small
-						label={m.settings_shows_counted_plays()}
-						bind:checked={showCountedPlays}
-						onChange={changed}
-					/>
-				{/if}
+				<Checkbox
+					small
+					label={m.settings_shows_counted_plays()}
+					bind:checked={showCountedPlays}
+					onChange={changed}
+				/>
 			</div>
 		</section>
 
-		{#if !playerCardsOnly}
-			<section>
-				<SectionSeparator title={m.settings_log_only_title()} />
-				<HelpParagraph>{m.settings_log_only_description()}</HelpParagraph>
-				<SettingPreviews>
-					<SettingPreview src={shot(`logonly-${onOff(logOnly)}`)} variants={LOG_ONLY_SHOTS} />
-				</SettingPreviews>
-				<Checkbox
-					small
-					label={m.settings_log_only_toggle()}
-					bind:checked={logOnly}
-					onChange={changed}
-				/>
-			</section>
-		{/if}
+		<section>
+			<SectionSeparator title={m.settings_log_only_title()} />
+			<HelpParagraph>{m.settings_log_only_description()}</HelpParagraph>
+			<SettingPreviews>
+				<SettingPreview src={shot(`logonly-${onOff(logOnly)}`)} variants={LOG_ONLY_SHOTS} />
+			</SettingPreviews>
+			<Checkbox
+				small
+				label={m.settings_log_only_toggle()}
+				bind:checked={logOnly}
+				onChange={changed}
+			/>
+		</section>
 
 		<section>
 			<SectionSeparator title={m.settings_names_title()} />
@@ -485,26 +478,22 @@
 			</HelpParagraph>
 			<HelpParagraph>{m.settings_names_keep_relative_ordering()}</HelpParagraph>
 			<SettingPreviews>
-				{#if !playerCardsOnly}
-					<SettingPreview
-						src={namesShot('cal', stripCampaignNames, dateDetail)}
-						variants={NAMES_SHOTS('cal')}
-					/>
-				{/if}
+				<SettingPreview
+					src={namesShot('cal', stripCampaignNames, dateDetail)}
+					variants={NAMES_SHOTS('cal')}
+				/>
 				<SettingPreview
 					src={namesShot('deck', stripDeckNames, dateDetail)}
 					variants={NAMES_SHOTS('deck')}
 				/>
 			</SettingPreviews>
 			<div class="flex flex-col items-start gap-2">
-				{#if !playerCardsOnly}
-					<Checkbox
-						small
-						label={m.settings_strip_campaign_names()}
-						bind:checked={stripCampaignNames}
-						onChange={changed}
-					/>
-				{/if}
+				<Checkbox
+					small
+					label={m.settings_strip_campaign_names()}
+					bind:checked={stripCampaignNames}
+					onChange={changed}
+				/>
 				<Checkbox
 					small
 					label={m.settings_strip_deck_names()}
@@ -548,7 +537,7 @@
 			<HelpParagraph>{m.settings_solo_description()}</HelpParagraph>
 			<SettingPreviews>
 				<SettingPreview src={shot(`solo-${onOff(separateSolo)}`)} variants={SOLO_SHOTS} />
-				{#if separateSolo && !playerCardsOnly}
+				{#if separateSolo}
 					<SettingPreview
 						src={shot(`true-solo-${onOff(separateTrueSolo)}`)}
 						variants={TRUE_SOLO_SHOTS}
@@ -572,22 +561,25 @@
 					/>
 					<p class="text-primary-500 mt-1 text-xs">{m.settings_exclude_solo_description()}</p>
 				</div>
-				{#if !playerCardsOnly}
-					<div class="mt-2">
-						<Checkbox
-							small
-							label={m.settings_separate_true_solo()}
-							bind:checked={separateTrueSolo}
-							onChange={changed}
-						/>
-						<p class="text-primary-500 mt-1 text-xs">
-							{m.settings_separate_true_solo_description()}
-						</p>
-					</div>
-				{/if}
+				<div class="mt-2">
+					<Checkbox
+						small
+						label={m.settings_separate_true_solo()}
+						bind:checked={separateTrueSolo}
+						onChange={changed}
+					/>
+					<p class="text-primary-500 mt-1 text-xs">
+						{m.settings_separate_true_solo_description()}
+					</p>
+				</div>
 			{/if}
 		</section>
 	{:else if tab === 'campaigns'}
+		{#if playerCardsOnly}
+			<BorderedContainer>
+				<HelpParagraph>{m.settings_campaigns_coming_soon()}</HelpParagraph>
+			</BorderedContainer>
+		{/if}
 		<section>
 			<SectionSeparator title={m.settings_tiers_title()} />
 			<HelpParagraph>{m.settings_tiers_description()}</HelpParagraph>
@@ -1022,27 +1014,24 @@
 			</div>
 		</section>
 
-		<!-- Trauma is recorded on campaign decks, which a player-cards-only build has none of. -->
-		{#if !playerCardsOnly}
-			<section>
-				<SectionSeparator title={m.settings_trauma_death_insanity_title()} />
-				<HelpParagraph>{m.settings_trauma_death_insanity_description()}</HelpParagraph>
-				<SettingPreviews>
-					<SettingPreview src={shot(`trauma-${onOff(showTrauma)}`)} variants={TRAUMA_SHOTS} />
-					<SettingPreview
-						src={shot(`trauma-inv-${onOff(showTrauma)}`)}
-						variants={TRAUMA_INVESTIGATOR_SHOTS}
-						caption={m.settings_trauma_investigator_preview()}
-					/>
-				</SettingPreviews>
-				<Checkbox
-					small
-					label={m.settings_trauma_death_insanity_toggle()}
-					bind:checked={showTrauma}
-					onChange={changed}
+		<section>
+			<SectionSeparator title={m.settings_trauma_death_insanity_title()} />
+			<HelpParagraph>{m.settings_trauma_death_insanity_description()}</HelpParagraph>
+			<SettingPreviews>
+				<SettingPreview src={shot(`trauma-${onOff(showTrauma)}`)} variants={TRAUMA_SHOTS} />
+				<SettingPreview
+					src={shot(`trauma-inv-${onOff(showTrauma)}`)}
+					variants={TRAUMA_INVESTIGATOR_SHOTS}
+					caption={m.settings_trauma_investigator_preview()}
 				/>
-			</section>
-		{/if}
+			</SettingPreviews>
+			<Checkbox
+				small
+				label={m.settings_trauma_death_insanity_toggle()}
+				bind:checked={showTrauma}
+				onChange={changed}
+			/>
+		</section>
 	{:else}
 		<HelpParagraph>{m.settings_tracked_products_description()}</HelpParagraph>
 		{#each PRODUCT_CHAPTERS as chapter (chapter.title)}

@@ -9,7 +9,7 @@
 	import type { SwitchableProfile } from './profile-context';
 	import {
 		PROFILE_BUTTONS,
-		SWITCH_SQUARE,
+		SWITCH_LABELLED,
 		SWITCH_SQUARE_COMPACT,
 		samePage,
 		type ProfileSwitching
@@ -83,9 +83,11 @@
 		onmouseleave={tip.hide}
 		class="{compact
 			? SWITCH_SQUARE_COMPACT
-			: SWITCH_SQUARE} flex cursor-pointer items-center justify-center text-black dark:text-white"
+			: SWITCH_LABELLED} flex cursor-pointer items-center justify-center text-black dark:text-white"
 	>
 		<FaIcon icon={FaIconType.Swap} />
+		{#if !compact}<span class="text-sm whitespace-nowrap">{m.framework_page_switch_profile()}</span
+			>{/if}
 	</button>
 	<HoverTip {tip} />
 {/if}

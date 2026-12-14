@@ -21,7 +21,6 @@ is chosen on the page, not here. Selections stay drafts until Apply.
 	import { campaignToProductMap, type Campaign, type Card } from '@5argon/arkham-kohaku';
 	import { ProductIcon } from '@5argon/arkham-icon';
 	import * as m from '$lib/paraglide/messages.js';
-	import { playerCardsOnly } from '$lib/features';
 	import { cardByCode } from '$lib/card-data';
 	import FacetCheckboxes from '$lib/components/archive/FacetCheckboxes.svelte';
 	import type { FilterDrafts } from '$lib/components/archive/list-url';
@@ -99,7 +98,7 @@ is chosen on the page, not here. Selections stay drafts until Apply.
 			</section>
 		{/if}
 
-		{#if options.campaigns.length && !playerCardsOnly}
+		{#if options.campaigns.length}
 			<section>
 				<SearchableDropdown
 					label={m.archive_filter_campaigns()}
@@ -148,7 +147,7 @@ is chosen on the page, not here. Selections stay drafts until Apply.
 				onToggle={(v) => onToggle('cls', v)}
 			/>
 		{/if}
-		{#if archiveSources.length > 1 && !playerCardsOnly}
+		{#if archiveSources.length > 1}
 			<FacetCheckboxes
 				title={m.decks_page_filter_source()}
 				options={archiveSources.map((src) => ({ value: src, label: SOURCE_LABEL[src]!() }))}

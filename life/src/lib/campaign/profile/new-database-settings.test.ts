@@ -12,7 +12,7 @@ const with_ = (patch: Partial<NewDatabaseAnswers>) => ({ ...DEFAULTS, ...patch }
 
 describe('the new database questions', () => {
 	it('walk every step by default', () => {
-		expect(newDatabaseSteps(DEFAULTS, false)).toEqual([
+		expect(newDatabaseSteps(DEFAULTS)).toEqual([
 			'spoilers',
 			'difficulty',
 			'shows',
@@ -25,7 +25,7 @@ describe('the new database questions', () => {
 
 	it('skip what no longer matters', () => {
 		// A profile of player cards only: no standalone questions.
-		expect(newDatabaseSteps(with_({ shows: 'cards' }), false)).toEqual([
+		expect(newDatabaseSteps(with_({ shows: 'cards' }))).toEqual([
 			'spoilers',
 			'difficulty',
 			'shows',
@@ -34,25 +34,20 @@ describe('the new database questions', () => {
 			'coverage'
 		]);
 		// The tracked products never take Coverage Settings away.
-		expect(newDatabaseSteps(with_({ tracked: 'one', shows: 'cards' }), false)).toContain(
-			'coverage'
-		);
-		expect(newDatabaseSteps(with_({ tracked: 'two' }), false)).toContain('coverage');
-		// The player-cards-only build has no campaigns at all.
-		expect(newDatabaseSteps(DEFAULTS, true)).toEqual(['privacy', 'products', 'coverage']);
+		expect(newDatabaseSteps(with_({ tracked: 'one', shows: 'cards' }))).toContain('coverage');
+		expect(newDatabaseSteps(with_({ tracked: 'two' }))).toContain('coverage');
 	});
 
 	it('ask Coverage Settings by what the profile shows', () => {
-		expect(coverageQuestions(DEFAULTS, false)).toEqual({ returnTo: true, chapterCards: true });
-		expect(coverageQuestions(with_({ shows: 'cards' }), false)).toEqual({
+		expect(coverageQuestions(DEFAULTS)).toEqual({ returnTo: true, chapterCards: true });
+		expect(coverageQuestions(with_({ shows: 'cards' }))).toEqual({
 			returnTo: false,
 			chapterCards: true
 		});
-		expect(coverageQuestions(with_({ shows: 'campaigns' }), false)).toEqual({
+		expect(coverageQuestions(with_({ shows: 'campaigns' }))).toEqual({
 			returnTo: true,
 			chapterCards: false
 		});
-		expect(coverageQuestions(DEFAULTS, true)).toEqual({ returnTo: false, chapterCards: true });
 	});
 
 	it('turn the answers into settings', () => {
@@ -66,8 +61,7 @@ describe('the new database questions', () => {
 				showStandalones: false,
 				trackChallenges: false,
 				tiers: ['hard']
-			}),
-			false
+			})
 		);
 		expect(s).toMatchObject({
 			showCampaigns: false,
@@ -86,12 +80,14 @@ describe('the new database questions', () => {
 		// The old Core Set has no box of its own: it goes with the Revised one.
 		expect(s.untrackedProducts).not.toContain(Product.CoreSet);
 		expect(s.untrackedProducts).not.toContain(Product.CoreSet2026);
-		expect(newDatabaseSettings(DEFAULTS, false).untrackedProducts).toEqual([]);
-		expect(newDatabaseSettings(DEFAULTS, true)).not.toHaveProperty('showCampaigns');
+		expect(newDatabaseSettings(DEFAULTS).untrackedProducts).toEqual([]);
+		expect(newDatabaseSettings(DEFAULTS)).toMatchObject({
+			showCampaigns: true,
+			showPlayerCards: true
+		});
 		// Hiding the section still counts them, for their reward cards; there are no pages to split.
 		const hidden = newDatabaseSettings(
-			with_({ showStandalones: false, separateStandaloneMode: true }),
-			false
+			with_({ showStandalones: false, separateStandaloneMode: true })
 		);
 		expect(hidden.separateStandaloneMode).toBe(false);
 	});

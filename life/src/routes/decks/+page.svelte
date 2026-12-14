@@ -8,7 +8,6 @@
 	import ListRow from '$lib/components/ListRow.svelte';
 	import { ensureDatabaseLoaded } from '$lib/database/bootstrap';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import { playerCardsOnly } from '$lib/features';
 	import { GUESTS, deckCounts, type DeckKind, type DeckOwner } from '$lib/database/deck-list';
 	import { allPlayers, type LocalPlayer } from '$lib/database/document';
 	import NoPlayersNotice from '$lib/components/NoPlayersNotice.svelte';
@@ -20,10 +19,7 @@
 		detached: m.decks_page_count_detached,
 		investigator: m.decks_page_count_investigator
 	};
-	// A player-cards-only build records no campaigns, so no deck is tied to one.
-	const kinds: DeckKind[] = playerCardsOnly
-		? ['detached', 'investigator']
-		: ['archive', 'detached', 'investigator'];
+	const kinds: DeckKind[] = ['archive', 'detached', 'investigator'];
 
 	// With one player, and no decks of no player or of guests, there is no one else to pick.
 	onMount(async () => {
