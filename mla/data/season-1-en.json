@@ -1,0 +1,111 @@
+{
+  "name": "Major League Arkham Season 1",
+  "short": "S1",
+  "summary": "A 9-week competitive event pitting 8 teams of 2 against each other to determine a champion.",
+  "taboo": "Taboo List 2.5 (February 20, 2026)",
+  "rules": [
+    "The entire season will be played on Standard difficulty.",
+    "The entire season will be played on Taboo List 2.5 (February 20, 2026).",
+    "Matches will be as seeded as possible while still allowing for some traditional Arkham randomness. An example of this is that in Wages of Sin, each team will get the same four heretics, but their locations will be randomized. The same will be true for locations.",
+    "There will be a two-hour time limit for round-robin matches.",
+    "There is a three-hour time limit for the elimination round.",
+    "Although the season is played on standalone mode, decks will not follow standalone deckbuilding rules. Decks will feature one basic weakness for each investigator, ignoring the rules for XP thresholds.",
+    "As opposed to rolling random basic weaknesses, each investigator will have a fixed basic weakness.",
+    "If the chat or commentator notice any rule infractions while a match is happening, the commentator will step in to correct that infraction in a way that seems reasonable compared to the infraction."
+  ],
+  "cardChanges": {
+    "bury_them_deep_victory_0": "As of Elimination, Bury Them Deep now reads Victory 0."
+  },
+  "classChallenges": {
+    "guardian": "1 point if you defeat an ally asset in the same round you play it.",
+    "seeker": "1 point if you discard 3 or more cards to hand size during upkeep.",
+    "rogue": "1 point if you have 16 or more resources at the end of your turn.",
+    "rogue_12": "1 point if you have 12 or more resources at the end of your turn.",
+    "mystic": "1 point if you activate or play 3 different Spells in a round (by name).",
+    "survivor": "1 point if you move 4 or more times in a round.",
+    "once": "Each investigator can score their class challenge once in a scenario."
+  },
+  "stages": {
+    "round_robin": { "name": "Round Robin", "description": "Eight teams face off in three matches to determine the top four teams." },
+    "elimination": { "name": "Elimination Round", "description": "The top four teams go head-to-head to determine our top two." },
+    "finals": { "name": "Finals", "description": "The top two face off in the ultimate challenge of Guardians of the Abyss." }
+  },
+  "matches": {
+    "rr1": {
+      "name": "Round Robin Match 1",
+      "metrics": {
+        "victory": { "name": "Victory Points", "description": "1 point per victory point achieved." },
+        "endurance": { "name": "Endurance", "description": "1 point for each investigator with 4 or more total health/sanity remaining at the end of the match." },
+        "speed": { "name": "Speed", "description": "1 point if the scenario ended on the first agenda." },
+        "a_new_emissary": { "name": "A New Emissary", "description": "1 point per defeat of the Royal Emissary, to a maximum of 4 points." },
+        "shortcut": { "name": "Shortcut", "description": "1 point the first time an investigator moves from the Balcony to the Theatre." },
+        "secret": { "name": "Secret", "secretName": "Sticky Fingers", "description": "1 point if an investigator steals from the box office." },
+        "class_challenge": { "name": "Class Challenge", "description": "1 point per investigator who completed their class challenge." }
+      }
+    },
+    "rr2": {
+      "name": "Round Robin Match 2",
+      "metrics": {
+        "victory": { "name": "Victory Points", "description": "1 point per victory point achieved." },
+        "endurance": { "name": "Endurance", "description": "1 point for each investigator with 4 or more total health/sanity remaining at the end of the match." },
+        "speed": { "name": "Speed", "description": "1 point if the team has 4 or more Signs of the Gods uncovered by the 1st agenda flip." },
+        "following_the_signs": { "name": "Following the Signs", "description": "1 point per Sign of the Gods uncovered." },
+        "timeless": { "name": "Timeless", "description": "1 pt if the team travels to the Timeless Realm first or second." },
+        "secret": { "name": "Secret", "secretName": "Murderer", "description": "1 point if Virgil is defeated." },
+        "class_challenge": { "name": "Class Challenge", "description": "1 point per investigator who completed their class challenge." }
+      }
+    },
+    "rr3": {
+      "name": "Round Robin Match 3",
+      "metrics": {
+        "victory": { "name": "Victory Points", "description": "1 point per victory point achieved." },
+        "endurance": { "name": "Endurance", "description": "1 point for each investigator with 4 or more total health/sanity remaining at the end of the match." },
+        "speed": { "name": "Speed", "description": "1 point if Hangman's, Fields, and Chapel all have no clues at the 1st agenda flip." },
+        "watched": { "name": "Watched", "description": "1 point per defeat of the Spectral Watcher, to a maximum of 4 points." },
+        "get_webbed": { "name": "Get Webbed", "description": "1 point per enemy defeated with Spectral Web, to a maximum of 4 points." },
+        "secret": { "name": "Secret", "secretName": "Silent Treatment", "description": "1 point if the team does not trigger the lightning bolt parley on a Heretic." },
+        "class_challenge": { "name": "Class Challenge", "description": "1 point per investigator who completed their class challenge." }
+      }
+    },
+    "elimination": {
+      "name": "Elimination Match",
+      "metrics": {
+        "victory": { "name": "Victory Points", "description": "1 point per victory point achieved." },
+        "the_depths": { "name": "The Depths", "description": "1 point for each depth level achieved." },
+        "speed": { "name": "Speed", "description": "1 point if you reach depth level 4 before Yig is put into play." },
+        "vengeance": { "name": "Vengeance", "description": "1 point per vengeance in the victory display, not counting locations, to a maximum of 3 points." },
+        "risk_taker": { "name": "Risk-Taker", "description": "1 point if you successfully explore at the Crumbling Precipice." },
+        "bravery": { "name": "Bravery", "description": "2 points if the Harbinger of Valusia is in play or in the pursuit area when the scenario ends." },
+        "class_challenge": { "name": "Class Challenge", "description": "1 point per investigator who completed their class challenge." }
+      }
+    },
+    "finals-1": {
+      "name": "Finals Match 1",
+      "metrics": {
+        "victory": { "name": "Victory Points", "description": "1 point per victory point achieved." },
+        "endurance": { "name": "Endurance", "description": "1 point for each investigator with 4 or more total health/sanity remaining at the end of the match." },
+        "speed": { "name": "Speed", "description": "1 point if 3 or more pieces of evidence are in play when agenda 1a advances." },
+        "what_abyss": { "name": "What Abyss?", "description": "1 point for each level the abyss is below 6 at the end of the scenario, to a maximum of 3 points." },
+        "taken": { "name": "Taken", "description": "-1 point for each investigator who was taken by the abyss." },
+        "class_challenge": { "name": "Class Challenge", "description": "1 point per investigator who completed their class challenge." }
+      }
+    },
+    "finals-2": {
+      "name": "Finals Match 2",
+      "metrics": {
+        "victory": { "name": "Victory Points", "description": "1 point per victory point achieved." },
+        "endurance": { "name": "Endurance", "description": "1 point for each investigator with 4 or more total health/sanity remaining at the end of the match." },
+        "cyoa": { "name": "CYOA", "description": "2 points if the investigators achieve resolution 2 or 3." },
+        "wounded": { "name": "Wounded", "description": "2 points if Xzharah has no health remaining at the end of the scenario." },
+        "taken": { "name": "Taken", "description": "-1 point for each investigator who was taken by the abyss." },
+        "mercy": { "name": "Mercy", "description": "1 point if the investigators accept Xzharah's mercy." },
+        "class_challenge": { "name": "Class Challenge", "description": "1 point per investigator who completed their class challenge." }
+      }
+    }
+  },
+  "standings": {
+    "full_tie": "Tied on the score and all five tiebreakers. Both teams moved on to a three-way final.",
+    "tiebreaker_victory": "Tied on the score. Decided by the second tiebreaker, Victory."
+  },
+  "prizes": "All finalists will be able to add one card to the Season Two card pool. The winners will each get to choose one investigator for the Season Two investigator pool."
+}

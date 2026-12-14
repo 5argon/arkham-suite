@@ -1,0 +1,5 @@
+dist/
+node_modules/
+*.tsbuildinfo
+tools/deck-extract/.venv/
+tools/deck-extract/work/

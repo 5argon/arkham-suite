@@ -160,6 +160,17 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@5argon/arkham-mla@workspace:mla":
+  version: 0.0.0-use.local
+  resolution: "@5argon/arkham-mla@workspace:mla"
+  dependencies:
+    "@5argon/arkham-kohaku": "workspace:*"
+    "@types/node": "npm:^26.6.6"
+    typescript: "npm:~6.0.3"
+    vitest: "npm:^5.0.5"
+  languageName: unknown
+  linkType: soft
+
 "@5argon/arkham-starter@workspace:starter":
   version: 0.0.0-use.local
   resolution: "@5argon/arkham-starter@workspace:starter"

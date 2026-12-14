@@ -1,0 +1,188 @@
+{
+  "season": 1,
+  "status": "finished",
+  "start": "2026-09-07",
+  "end": "2026-11-24",
+  "difficulty": "standard",
+  "taboo": {
+    "arkhamdbCode": "010",
+    "date": "2026-02-20"
+  },
+  "deckbuilding": {
+    "pool": "season-1-pool.json",
+    "standaloneXpRules": false,
+    "basicWeaknessesPerInvestigator": 1,
+    "fixedBasicWeakness": true
+  },
+  "investigators": [
+    { "code": "60151", "class": "guardian", "basicWeakness": [{ "code": "60104" }] },
+    { "code": "01001", "class": "guardian", "basicWeakness": [{ "code": "09124" }] },
+    { "code": "04001", "class": "guardian", "basicWeakness": [{ "code": "03042" }] },
+    { "code": "07002", "class": "seeker", "basicWeakness": [{ "code": "60254" }] },
+    {
+      "code": "01002",
+      "class": "seeker",
+      "basicWeakness": [
+        { "code": "03041", "matches": ["rr1", "rr2", "rr3"] },
+        { "code": "09125", "matches": ["elimination", "finals-1", "finals-2"] }
+      ]
+    },
+    { "code": "10004", "class": "seeker", "basicWeakness": [{ "code": "02038" }] },
+    { "code": "02003", "class": "rogue", "basicWeakness": [{ "code": "60504" }] },
+    { "code": "60301", "class": "rogue", "basicWeakness": [{ "code": "05041" }] },
+    { "code": "10009", "class": "rogue", "basicWeakness": [{ "code": "51011" }] },
+    { "code": "02004", "class": "mystic", "basicWeakness": [{ "code": "06035" }] },
+    { "code": "03004", "class": "mystic", "basicWeakness": [{ "code": "09127" }] },
+    { "code": "12010", "class": "mystic", "basicWeakness": [{ "code": "60204" }] },
+    { "code": "01005", "class": "survivor", "basicWeakness": [{ "code": "01098" }] },
+    { "code": "07005", "class": "survivor", "basicWeakness": [{ "code": "02039" }] },
+    { "code": "03005", "class": "survivor", "basicWeakness": [{ "code": "03040" }] }
+  ],
+  "cardChanges": [
+    { "id": "bury_them_deep_victory_0", "code": "03016", "fromMatch": "elimination" }
+  ],
+  "classChallenges": [
+    { "class": "guardian" },
+    { "class": "seeker" },
+    { "class": "rogue", "resources": 16, "overrides": [{ "id": "rogue_12", "matches": ["rr1"], "resources": 12 }] },
+    { "class": "mystic" },
+    { "class": "survivor" }
+  ],
+  "stages": [
+    { "id": "round_robin", "teams": 8, "advance": 4 },
+    { "id": "elimination", "teams": 4, "advance": 2 },
+    { "id": "finals", "teams": 2 }
+  ],
+  "matches": [
+    {
+      "id": "rr1",
+      "stage": "round_robin",
+      "number": 1,
+      "scenario": "curtain_call",
+      "xp": 9,
+      "timeLimitMinutes": 120,
+      "metrics": [
+        { "id": "victory", "kind": "victory", "pointsEach": 1 },
+        { "id": "endurance", "kind": "endurance", "pointsEach": 1, "perInvestigator": true },
+        { "id": "speed", "kind": "speed", "pointsEach": 1, "maxCount": 1 },
+        { "id": "a_new_emissary", "kind": "objective", "pointsEach": 1, "maxCount": 4 },
+        { "id": "shortcut", "kind": "objective", "pointsEach": 1, "maxCount": 1 },
+        { "id": "secret", "kind": "secret", "pointsEach": 1, "maxCount": 1 },
+        { "id": "class_challenge", "kind": "class_challenge", "pointsEach": 1, "perInvestigator": true }
+      ]
+    },
+    {
+      "id": "rr2",
+      "stage": "round_robin",
+      "number": 2,
+      "scenario": "the_search_for_kadath",
+      "xp": 19,
+      "timeLimitMinutes": 120,
+      "metrics": [
+        { "id": "victory", "kind": "victory", "pointsEach": 1 },
+        { "id": "endurance", "kind": "endurance", "pointsEach": 1, "perInvestigator": true },
+        { "id": "speed", "kind": "speed", "pointsEach": 1, "maxCount": 1 },
+        { "id": "following_the_signs", "kind": "objective", "pointsEach": 1, "maxCount": 10 },
+        { "id": "timeless", "kind": "objective", "pointsEach": 1, "maxCount": 1 },
+        { "id": "secret", "kind": "secret", "pointsEach": 1, "maxCount": 1 },
+        { "id": "class_challenge", "kind": "class_challenge", "pointsEach": 1, "perInvestigator": true }
+      ]
+    },
+    {
+      "id": "rr3",
+      "stage": "round_robin",
+      "number": 3,
+      "scenario": "the_wages_of_sin",
+      "xp": 29,
+      "timeLimitMinutes": 120,
+      "metrics": [
+        { "id": "victory", "kind": "victory", "pointsEach": 1 },
+        { "id": "endurance", "kind": "endurance", "pointsEach": 1, "perInvestigator": true },
+        { "id": "speed", "kind": "speed", "pointsEach": 1, "maxCount": 1 },
+        { "id": "watched", "kind": "objective", "pointsEach": 1, "maxCount": 4 },
+        { "id": "get_webbed", "kind": "objective", "pointsEach": 1, "maxCount": 4 },
+        { "id": "secret", "kind": "secret", "pointsEach": 1, "maxCount": 1 },
+        { "id": "class_challenge", "kind": "class_challenge", "pointsEach": 1, "perInvestigator": true }
+      ]
+    },
+    {
+      "id": "elimination",
+      "stage": "elimination",
+      "number": 1,
+      "scenario": "the_depths_of_yoth",
+      "xp": 29,
+      "timeLimitMinutes": 180,
+      "metrics": [
+        { "id": "victory", "kind": "victory", "pointsEach": 1 },
+        { "id": "the_depths", "kind": "objective", "pointsEach": 1 },
+        { "id": "speed", "kind": "speed", "pointsEach": 1, "maxCount": 1 },
+        { "id": "vengeance", "kind": "objective", "pointsEach": 1, "maxCount": 3 },
+        { "id": "risk_taker", "kind": "objective", "pointsEach": 1, "maxCount": 1 },
+        { "id": "bravery", "kind": "objective", "pointsEach": 2, "maxCount": 1 },
+        { "id": "class_challenge", "kind": "class_challenge", "pointsEach": 1, "perInvestigator": true }
+      ],
+      "tiebreakers": ["vengeance", "victory", "bravery", "speed", "the_depths"]
+    },
+    {
+      "id": "finals-1",
+      "stage": "finals",
+      "number": 1,
+      "scenario": "the_eternal_slumber",
+      "xp": 29,
+      "metrics": [
+        { "id": "victory", "kind": "victory", "pointsEach": 1 },
+        { "id": "endurance", "kind": "endurance", "pointsEach": 1, "perInvestigator": true },
+        { "id": "speed", "kind": "speed", "pointsEach": 1, "maxCount": 1 },
+        { "id": "what_abyss", "kind": "objective", "pointsEach": 1, "maxCount": 3 },
+        { "id": "taken", "kind": "objective", "pointsEach": -1, "perInvestigator": true },
+        { "id": "class_challenge", "kind": "class_challenge", "pointsEach": 1, "perInvestigator": true }
+      ]
+    },
+    {
+      "id": "finals-2",
+      "stage": "finals",
+      "number": 2,
+      "scenario": "the_nights_usurper",
+      "xp": 29,
+      "metrics": [
+        { "id": "victory", "kind": "victory", "pointsEach": 1 },
+        { "id": "endurance", "kind": "endurance", "pointsEach": 1, "perInvestigator": true },
+        { "id": "cyoa", "kind": "objective", "pointsEach": 2, "maxCount": 1 },
+        { "id": "wounded", "kind": "objective", "pointsEach": 2, "maxCount": 1 },
+        { "id": "taken", "kind": "objective", "pointsEach": -1, "perInvestigator": true },
+        { "id": "mercy", "kind": "objective", "pointsEach": 1, "maxCount": 1 },
+        { "id": "class_challenge", "kind": "class_challenge", "pointsEach": 1, "perInvestigator": true }
+      ]
+    }
+  ],
+  "standings": {
+    "roundRobin": [
+      "smrt-choices",
+      "kartoffelkult",
+      "sealed",
+      "freelance-police",
+      "yig-is-our-daddy",
+      "austral",
+      "playingboardgames",
+      "the-book-club"
+    ],
+    "elimination": [
+      { "teams": ["smrt-choices", "freelance-police"], "advance": ["smrt-choices", "freelance-police"], "decidedBy": "full_tie" },
+      { "teams": ["kartoffelkult", "sealed"], "advance": ["kartoffelkult"], "decidedBy": "tiebreaker_victory" }
+    ],
+    "finals": ["smrt-choices", "freelance-police", "kartoffelkult"],
+    "fourth": "sealed",
+    "champion": "smrt-choices"
+  },
+  "links": {
+    "site": "https://majorleaguearkham.com/",
+    "rules": "https://majorleaguearkham.com/rules/",
+    "playAlong": "https://majorleaguearkham.com/playalong/",
+    "playAlongForm": "https://forms.gle/pQ9PBPxVi2SzWTYTA",
+    "cardPoolSheet": "https://docs.google.com/spreadsheets/d/1N7NENIQkHewAzD980V05AHKzBjF-CEEI5uVYXMKtpvA/edit",
+    "arkhamSealed": "https://www.arkhamsealed.com/promo/pbg-limited-season1",
+    "playlist": "https://www.youtube.com/playlist?list=PLEIPgLqCh8AU",
+    "twitch": "https://twitch.tv/playingboardgames",
+    "youtube": "https://www.youtube.com/@morepbg"
+  }
+}

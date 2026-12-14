@@ -1,0 +1,68 @@
+[
+  {
+    "id": "playingboardgames",
+    "name": "PlayingBoardGames",
+    "links": ["https://www.youtube.com/PlayingBoardGames"],
+    "players": [
+      { "id": "travis", "name": "Travis", "avatar": "https://majorleaguearkham.com/wp-content/uploads/2026/08/Travis.png" },
+      { "id": "bryn", "name": "Bryn", "avatar": "https://majorleaguearkham.com/wp-content/uploads/2026/08/Bryn.png" }
+    ]
+  },
+  {
+    "id": "smrt-choices",
+    "name": "\"Team Smrt Choices\"",
+    "players": [
+      { "id": "daniel", "name": "Daniel", "avatar": "https://majorleaguearkham.com/wp-content/uploads/2026/08/Daniel.png", "links": ["https://www.youtube.com/@Quick_Learner"] },
+      { "id": "fylion", "name": "fylion", "avatar": "https://majorleaguearkham.com/wp-content/uploads/2026/08/Fylion.png", "links": ["http://twitch.tv/fylion"] }
+    ]
+  },
+  {
+    "id": "the-book-club",
+    "name": "The Book Club",
+    "players": [
+      { "id": "chad", "name": "Head Librarian Chad", "avatar": "https://majorleaguearkham.com/wp-content/uploads/2026/08/Chad.png" },
+      { "id": "beard", "name": "Beard", "avatar": "https://majorleaguearkham.com/wp-content/uploads/2026/08/Beard.png" }
+    ]
+  },
+  {
+    "id": "kartoffelkult",
+    "name": "Kartoffelkult",
+    "players": [
+      { "id": "chr1z", "name": "Chr1Z", "avatar": "https://majorleaguearkham.com/wp-content/uploads/2026/08/Chr1Z.png" },
+      { "id": "fffelice", "name": "fffelice", "avatar": "https://majorleaguearkham.com/wp-content/uploads/2026/08/fffelice.png", "links": ["https://arkham.build"] }
+    ]
+  },
+  {
+    "id": "sealed",
+    "name": "Sealed",
+    "links": ["https://www.arkhamsealed.com/"],
+    "players": [
+      { "id": "doug", "name": "Doug", "avatar": "https://majorleaguearkham.com/wp-content/uploads/2026/08/Doug.png" },
+      { "id": "eric", "name": "Eric", "avatar": "https://majorleaguearkham.com/wp-content/uploads/2026/08/Eric.png" }
+    ]
+  },
+  {
+    "id": "freelance-police",
+    "name": "Freelance Police",
+    "players": [
+      { "id": "voltgloss", "name": "Voltgloss", "avatar": "https://majorleaguearkham.com/wp-content/uploads/2026/08/Voltgloss.png", "links": ["https://youtube.com/@voltgloss"] },
+      { "id": "trace", "name": "Trace", "avatar": "https://majorleaguearkham.com/wp-content/uploads/2026/08/Trace.png" }
+    ]
+  },
+  {
+    "id": "yig-is-our-daddy",
+    "name": "Yig Is Our Daddy",
+    "players": [
+      { "id": "dicegods", "name": "dicegods", "avatar": "https://majorleaguearkham.com/wp-content/uploads/2026/08/DiceTemp-1.png" },
+      { "id": "nicabar", "name": "Nicabar", "avatar": "https://majorleaguearkham.com/wp-content/uploads/2026/08/Nicabar.png" }
+    ]
+  },
+  {
+    "id": "austral",
+    "name": "Austral",
+    "players": [
+      { "id": "tomas", "name": "TomásAmi", "avatar": "https://majorleaguearkham.com/wp-content/uploads/2026/08/Tomas.png" },
+      { "id": "roman", "name": "Roman", "avatar": "https://majorleaguearkham.com/wp-content/uploads/2026/08/Roman.png" }
+    ]
+  }
+]
