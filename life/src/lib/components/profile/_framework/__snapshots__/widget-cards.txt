@@ -995,7 +995,7 @@ rule: lvl >= 0 & t == "asset" & ct ?? ["stats-mod-boost-passive-combat{action:}"
 60555 Daniel Jameson
 
 ## chargeAssets (91)
-title: Charge Asset Usage
+title: Uses Charge Asset Usage
 why: Assets that start with charges: "Uses (X charges)".
 rule: lvl >= 0 & ct == "uses-starting-charge"
 01560 Shrivelling
@@ -1091,7 +1091,7 @@ rule: lvl >= 0 & ct == "uses-starting-charge"
 60482 Shadowmeld
 
 ## secretAssets (49)
-title: Secret Asset Usage
+title: Uses Secret Asset Usage
 why: Assets that start with secrets: "Uses (X secrets)".
 rule: lvl >= 0 & ct == "uses-starting-secret"
 01558 Forbidden Knowledge
@@ -1145,7 +1145,7 @@ rule: lvl >= 0 & ct == "uses-starting-secret"
 60506 Grimm's Fairy Tales
 
 ## ammoAssets (44)
-title: Ammo Asset Usage
+title: Uses Ammo Asset Usage
 why: Assets that start with ammo: "Uses (X ammo)".
 rule: lvl >= 0 & ct == "uses-starting-ammo"
 01516 .45 Automatic
@@ -1194,7 +1194,7 @@ rule: lvl >= 0 & ct == "uses-starting-ammo"
 60575 Winchester Model 52
 
 ## supplyAssets (40)
-title: Supply Asset Usage
+title: Uses Supply Asset Usage
 why: Assets that start with supplies: "Uses (X supplies)".
 rule: lvl >= 0 & ct == "uses-starting-supply"
 01519 First Aid
@@ -1257,7 +1257,7 @@ rule: lvl >= 0 & ct == "c-deck-progression"
 60531 Déjà Vu
 
 ## revisedCoreUpgrades (51)
-title: Revised Core Set : Upgrades From Other Products
+title: Core Set Upgrades in Other Products Usage
 why: The upgrades of Revised Core Set cards that come in other products, at a level the box does not print: Dodge (2), Guard Dog (2), Lucky! (3). Not Lucky! (2), which comes in the box. Read off the card data (name, level, product), not the tags.
 02150 Deduction
 02152 Switchblade
@@ -2133,6 +2133,645 @@ rule: lvl >= 0 & tr == "improvised"
 11092 Improvised Weapon
 12086 Broken Bottle
 
+## spellTraitCards (154)
+title: Spell Trait Card Usage
+rule: lvl >= 0 & tr == "spell"
+01560 Shrivelling
+01561 Scrying
+01565 Ward of Protection
+01566 Blinding Light
+01568 Mind Wipe
+01569 Blinding Light
+01689 Rite of Seeking
+01690 Scrying
+02028 Rite of Seeking
+02030 Clarity of Mind
+02031 Bind Monster
+02112 Song of the Dead
+02153 Hypnotic Gaze
+02154 Shrivelling
+02191 Blood Pact
+02233 Rite of Seeking
+02267 Moonlight Ritual
+02306 Shrivelling
+02307 Ward of Protection
+03032 Alchemical Transmutation
+03034 Astral Travel
+03153 Storm of Spirits
+03192 Archaic Glyphs
+03193 Archaic Glyphs
+03197 Recharge
+03266 Arcane Insight
+03268 Suggestion
+03270 Ward of Protection
+03311 Time Warp
+03312 Seal of the Elder Sign
+04029 Mists of R'lyeh
+04110 Counterspell
+04266 Blood Eclipse
+04267 Feed the Mind
+04271 Mists of R'lyeh
+04310 Shards of the Void
+04311 Seal of the Seventh Sign
+04313 Alter Fate
+05032 Deny Existence
+05033 Eldritch Inspiration
+05113 Banish
+05157 Wither
+05158 Sixth Sense
+05280 Deny Existence
+05321 Wither
+05322 Sixth Sense
+06029 Open Gate
+06117 Read the Signs
+06163 Healing Words
+06164 Ethereal Form
+06201 Spectral Razor
+06202 Word of Command
+06205 Lucid Dreaming
+06325 The Eye of Truth
+07020 Hand of Fate
+07027 Obfuscation
+07030 Tides of Fate
+07117 Armageddon
+07118 Eye of Chaos
+07119 Shroud of Shadows
+07153 Radiant Smite
+07155 Gaze of Ouraxsh
+07158 Blood Pact
+07162 Manipulate Destiny
+07193 Ríastrad
+07221 Shield of Faith
+07226 Armageddon
+07227 Eye of Chaos
+07228 Shroud of Shadows
+07261 Enchant Weapon
+07301 Hallow
+07308 Rite of Equilibrium
+08029 Fang of Tyr'thrha
+08068 Healing Words
+08090 Brand of Cthugha
+08092 Brand of Cthugha
+08101 Divination
+08103 Divination
+08108 Ethereal Slip
+08109 Blur
+08110 Ethereal Slip
+08111 Blur
+08117 Earthly Serenity
+08118 Enchanted Bow
+08119 Earthly Serenity
+09051 Orphic Theory
+09081 Power Word
+09087 Explosive Ward
+09088 String of Curses
+09090 Ghastly Possession
+09093 Moonlight Ritual
+10024 Absolution
+10035 Eyes of Valusia
+10094 Drain Essence
+10100 Ethereal Form
+10101 Read the Signs
+10102 Spectral Razor
+10105 Seal of the Elders
+11026 Hunter's Mark
+11041 Cosmic Revelation
+11058 Doppelgänger
+11066 Breath of the Sleeper
+11067 Eyes of the Dreamer
+11071 Spectral Shield
+11072 Whispers of Doom
+11114 Blood of K'n-yan
+11124 Dimensional Vortex
+12059 Cosmic Flame
+12062 Second Sight
+12067 Soul Link
+12070 Augur of Elokoss
+12071 Cosmic Flame
+14048 Veil of Thalarion
+14054 Lunar Sight
+14055 Reality Fracture
+50008 Mind Wipe
+51008 Clarity of Mind
+52004 Archaic Glyphs
+52006 Suggestion
+52007 Alchemical Transmutation
+52008 Storm of Spirits
+53001 Blood Eclipse
+53007 Mists of R'lyeh
+53009 Alter Fate
+60209 Feed the Mind
+60217 Occult Invocation
+60282 Commune with the Cosmos
+60407 Azure Flame
+60408 Clairvoyance
+60409 Ineffable Truth
+60416 Voice of Ra
+60420 Eldritch Inspiration
+60423 Hypnotic Gaze
+60425 Azure Flame
+60426 Clairvoyance
+60427 Ineffable Truth
+60429 Recharge
+60430 Azure Flame
+60431 Clairvoyance
+60432 Ineffable Truth
+60461 Shadowmeld
+60462 Consume Life
+60464 Infuse Life
+60465 Mirror Form
+60466 Spiritual Charm
+60467 Blood Curse
+60472 Blood Ward
+60473 Retribution
+60474 Dread Curse of Azathoth
+60477 Blood Curse
+60480 Ultimate Sacrifice
+60481 Second Sight
+60482 Shadowmeld
+60483 Bend Blood
+
+## illicitTraitCards (60)
+title: Illicit Trait Card Usage
+rule: lvl >= 0 & tr == "illicit"
+01544 Switchblade
+01545 Burglary
+01546 Pickpocketing
+01547 .41 Derringer
+01687 Lockpicks
+01688 .41 Derringer
+02024 Liquid Courage
+02109 Contraband
+02152 Switchblade
+02304 Chicago Typewriter
+03110 Knuckleduster
+03195 Pickpocketing
+03309 Lupara
+04108 Fence
+04233 Pay Day
+04268 Colt Vest Pocket
+05115 .45 Thompson
+05117 Tennessee Sour Mash
+05186 .45 Thompson
+05187 .45 Thompson
+05190 Tennessee Sour Mash
+05191 Tennessee Sour Mash
+06200 Burglary
+06327 Sawed-Off Shotgun
+07025 .25 Automatic
+07305 .25 Automatic
+08046 Underworld Support
+08089 Quickdraw Holster
+09059 Damning Testimony
+09062 Disguise
+09063 Embezzled Treasure
+09064 Thieves' Kit
+09065 Hidden Pocket
+09067 "I'll take that!"
+09073 Dirty Fighting
+09075 Thieves' Kit
+09077 Underworld Market
+10064 Blackmail File
+10065 British Bull Dog
+10066 Fake Credentials
+10069 Bank Job
+10071 Grift
+10077 British Bull Dog
+10080 Dirty Deeds
+10082 Fake Credentials
+11050 Luger P08
+11059 Mob Connections
+11064 Gatling Gun
+14033 Corsair's Cache
+51005 Contraband
+53006 Colt Vest Pocket
+60305 Lockpicks
+60306 Mauser C96
+60320 Liquid Courage
+60321 Mauser C96
+60331 Beretta M1918
+60368 Right Under Their Noses
+60382 Right Under Their Noses
+60505 .18 Derringer
+60522 .18 Derringer
+
+## ritualTraitCards (53)
+title: Ritual Trait Card Usage
+rule: lvl >= 0 & tr == "ritual"
+04031 Protective Incantation
+04158 Recall the Future
+04234 Sacrifice
+04308 Borrowed Time
+04311 Seal of the Seventh Sign
+05112 Sign Magick
+05320 Double, Double
+06239 Haste
+06241 Empower Self
+06242 Empower Self
+06243 Empower Self
+06323 Spiritual Resolve
+06328 Mind's Eye
+07019 Rite of Sanctification
+07026 Dark Ritual
+07189 Enchanted Armor
+07190 Blessing of Isis
+07195 Curse of Aeons
+07223 Guided by the Unseen
+07229 Spirit of Humanity
+07273 Purifying Corruption
+07304 Ariadne's Twine
+08031 Forced Learning
+08041 Archive of Conduits
+08042 Archive of Conduits
+08043 Archive of Conduits
+08044 Archive of Conduits
+08062 Close the Circle
+08102 Protecting the Anirniq
+09032 Bestow Resolve
+09079 Living Ink
+09086 Eldritch Initiation
+09091 Astral Mirror
+09094 Sin-Eater
+09123 Soul Sanctification
+10091 Speak to the Dead
+10099 Call the Beyond
+10128 Eldritch Tongue
+10131 Dawn Star
+11028 Bulwark
+11043 Misdirection
+11060 Obscure
+11070 Sign of Xelotaph
+11075 Spiritual Echo
+11076 Transfiguration
+11094 Gift of Nodens
+11108 Captivating Performance
+14026 Light of Ilarnek
+54008 Sign Magick
+60106 Flesh Ward
+60205 Arcane Enlightenment
+60231 Farsight
+60463 Favor of Baalshandor
+
+## scienceTraitCards (41)
+title: Science Trait Card Usage
+rule: lvl >= 0 & tr == "science"
+01519 First Aid
+01683 First Aid
+02020 Laboratory Assistant
+02021 Strange Solution
+02105 Emergency Aid
+02262 Strange Solution
+02263 Strange Solution
+02264 Strange Solution
+06159 Dream-Enhancing Serum
+08083 Medical Student
+09040 Alchemical Distillation
+09041 Empirical Hypothesis
+09043 Dissection Tools
+09045 Research Notes
+09046 Bizarre Diagnosis
+09050 Lab Coat
+09056 Surgical Kit
+10040 Chemistry Set
+10041 Dr. Charles West III
+10042 Microscope
+10044 Ravenous Myconid
+10046 Control Variable
+10050 Transmogrify
+10053 Steady-Handed
+10058 Microscope
+10059 Ravenous Myconid
+10060 Ravenous Myconid
+10061 Ravenous Myconid
+10123 Survival Technique
+11036 Forensic Kit
+11037 Mortar and Pestle
+11039 Uncanny Specimen
+11049 Antikythera
+11068a The Great Work
+51004 Strange Solution
+60261 Caustic Reaction
+60264 Psychoanalysis
+60273 Caustic Reaction
+60274 Hypnotize
+60276 Autopsy Report
+60278 Psychoanalysis
+
+## dreamlandsTraitCards (25)
+title: Dreamlands Trait Card Usage
+rule: lvl >= 0 & tr == "dreamlands"
+06030 Miss Doyle
+06203 Moonstone
+06285 The Black Cat
+14002 Knight of Celephaïs
+14003 Knight's Longsword
+14011 Oathsworn
+14013 Somnium Shotcaster
+14016 Grimoire of Ages
+14017 Lunar Charts
+14021 Oneiric Insight
+14026 Light of Ilarnek
+14028 Idol of Bokrug
+14030 Dalkura
+14033 Corsair's Cache
+14040 Blade of the Sky-Sea
+14043 Enchanting Fife
+14045 Luke Robinson
+14052 Sigil of Thalarion
+14054 Lunar Sight
+14055 Reality Fracture
+14057 Explorer's Sextant
+14060 Dream Quest
+14061 Dreams of Peace
+14067 Lash of Ulthar
+14070 Staff of Atal
+
+## auguryTraitCards (16)
+title: Augury Trait Card Usage
+rule: lvl >= 0 & tr == "augury"
+04032 Dark Prophecy
+04158 Recall the Future
+04199 Premonition
+06027 Stargazing
+08064 Foresight
+08066 Parallel Fates
+08101 Divination
+08103 Divination
+09115 Heed the Dream
+10093 Antediluvian Hymn
+11100 Dreams of the Clay
+12066 Will of the Cosmos
+12070 Augur of Elokoss
+60415 Parallel Fates
+60419 Prescient
+60468 Cosmic Guidance
+
+## blessedTraitCards (68)
+title: Blessed Trait Card Usage
+rule: lvl >= 0 & tr == "blessed"
+01692 Eucatastrophe
+04031 Protective Incantation
+04110 Counterspell
+04193 Custom Ammunition
+04235 Crystalline Elder Sign
+04313 Alter Fate
+05195 Grisly Totem
+05237 Fortune or Fate
+05313 Hallowed Mirror
+06245 A Glimmer of Hope
+06276 Empty Vessel
+07017 Book of Psalms
+07018 Blessed Blade
+07019 Rite of Sanctification
+07020 Hand of Fate
+07030 Tides of Fate
+07031 Ward of Radiance
+07034 Keep Faith
+07035 Predestined
+07036 Beloved
+07037 Tempt Fate
+07109 Righteous Hunt
+07110 Sacred Covenant
+07120 Paradoxical Covenant
+07122 Ancient Covenant
+07153 Radiant Smite
+07156 Priest of Two Faiths
+07160 Butterfly Effect
+07190 Blessing of Isis
+07192 Cryptic Grimoire
+07197 Signum Crucis
+07220 Holy Rosary
+07221 Shield of Faith
+07225 Eye of the Djinn
+07229 Spirit of Humanity
+07230 Harmony Restored
+07262 Nephthys
+07269 A Watchful Peace
+07272 Favor of the Sun
+07273 Purifying Corruption
+07301 Hallow
+07302 Holy Spear
+07308 Rite of Equilibrium
+07309 Jacob Morrison
+07310 Shrine of the Moirai
+08114 Precious Memento
+08118 Enchanted Bow
+10019 Ancestral Token
+10022 Ofuda
+10024 Absolution
+10025 Guided by Faith
+10029 Purified
+10034 Blessed Blade
+10038 Miracle Wish
+10104 The Key of Solomon
+10105 Seal of the Elders
+10124 Keep Faith
+10125 Providential
+10126 Token of Faith
+10131 Dawn Star
+11090 A Glimmer of Hope
+11091 Good Weather
+11098 Spiritual Healing
+11103 Forbidden Sutra
+12061 Lucky Charm
+53009 Alter Fate
+54002 Hallowed Mirror
+54013 Observed
+
+## boldTraitCards (8)
+title: Bold Trait Card Usage
+rule: lvl >= 0 & tr == "bold"
+03229 Mano a Mano
+04103 Scene of the Crime
+04149 Second Wind
+04150 Take the Initiative
+10032 Second Wind
+11023 Primed for Action
+11024 Ready for Anything
+60125 Mano a Mano
+
+## cursedTraitCards (75)
+title: Cursed Trait Card Usage
+rule: lvl >= 0 & tr == "cursed"
+04026 Decorated Skull
+04030 The Chthonian Stone
+04270 The Skeleton Key
+05194 Grisly Totem
+06018 The Hungering Blade
+06118 Jessica Hyde
+06330 Nightmare Bauble
+07023 Deep Knowledge
+07026 Dark Ritual
+07028 Faustian Bargain
+07032 Promise of Power
+07037 Tempt Fate
+07112 Stirring Up Trouble
+07113 Blasphemous Covenant
+07116 False Covenant
+07117 Armageddon
+07118 Eye of Chaos
+07119 Shroud of Shadows
+07120 Paradoxical Covenant
+07155 Gaze of Ouraxsh
+07156 Priest of Two Faiths
+07160 Butterfly Effect
+07191 Cryptic Grimoire
+07193 Ríastrad
+07194 Tristan Botley
+07195 Curse of Aeons
+07222 Fey
+07224 "Lucky" Penny
+07225 Eye of the Djinn
+07226 Armageddon
+07227 Eye of Chaos
+07228 Shroud of Shadows
+07229 Spirit of Humanity
+07263 The Stygian Eye
+07268 Flute of the Outer Gods
+07271 Favor of the Moon
+07273 Purifying Corruption
+07306 Justify the Means
+07308 Rite of Equilibrium
+07310 Shrine of the Moirai
+08075 Bangle of Jinxes
+08079 Blood Will Have Blood
+08115 Precious Memento
+10046 Control Variable
+10052 Gabriel Carillo
+10055 Esoteric Method
+10056 Prismatic Spectacles
+10068 Scrimshaw Charm
+10075 Diabolical Luck
+10085 Rod of Carnamagos
+10092 Wicked Athame
+10095 Accursed
+10098 Rod of Carnamagos
+10099 Call the Beyond
+10104 The Key of Solomon
+10105 Seal of the Elders
+10119 "Devil"
+11035 Dial of Ancients
+11046 Dial of Ancients
+11047 Dial of Ancients
+11048 Dial of Ancients
+11072 Whispers of Doom
+11073 Eye of Ghatanothoa
+11103 Forbidden Sutra
+12068 Mask of Silenus
+53005 Decorated Skull
+53008 The Chthonian Stone
+60266 Insidious Truths
+60457 Bloodstone
+60467 Blood Curse
+60474 Dread Curse of Azathoth
+60475 Ritual Dagger
+60477 Blood Curse
+60483 Bend Blood
+60531 Déjà Vu
+
+## fatedTraitCards (6)
+title: Fated Trait Card Usage
+rule: lvl >= 0 & tr == "fated"
+03310 Cheat Death
+04233 Pay Day
+04269 Coup de Grâce
+06160 "Let God sort them out..."
+09070 Calculated Risk
+10037 Flurry of Blows
+
+## pactTraitCards (16)
+title: Pact Trait Card Usage
+rule: lvl >= 0 & tr == "pact"
+02191 Blood Pact
+07028 Faustian Bargain
+07158 Blood Pact
+07265 Geas
+07271 Favor of the Moon
+07272 Favor of the Sun
+08079 Blood Will Have Blood
+08113 Unscrupulous Loan
+10105 Seal of the Elders
+10132 Occult Reliquary
+11068a The Great Work
+11080 Eldritch Brand
+11121 Sacred Oath
+11122 Sacred Oath
+11123 Sacred Oath
+14052 Sigil of Thalarion
+
+## policeTraitCards (16)
+title: Police Trait Card Usage
+rule: lvl >= 0 & tr == "police"
+01518 Beat Cop
+01528 Beat Cop
+04265 Handcuffs
+05151 Alice Luxley
+06155 Tetsuo Mori
+09026 Breach the Door
+09035 Handcuffs
+09038 Girish Kadakia
+11027 Alice Luxley
+60156 Police Dog
+60157 Rookie Cop
+60158 Service Revolver
+60170 Police Dog
+60173 On the Beat
+60177 Detective Sherman
+60181 Protective Vest
+
+## researchTraitCards (2)
+title: Research Trait Card Usage
+rule: lvl >= 0 & tr == "research"
+06023 Astounding Revelation
+06278 Surprising Find
+
+## supplyTraitCards (15)
+title: Supply Trait Card Usage
+rule: lvl >= 0 & tr == "supply"
+01526 Extra Ammunition
+01588 Emergency Cache
+01693 Emergency Cache
+02109 Contraband
+03239 Emergency Cache
+04193 Custom Ammunition
+09023 Custom Modifications
+09121 Refine
+10109 Pelt Shipment
+11089 Ample Supplies
+14033 Corsair's Cache
+51005 Contraband
+60175 Stock Ammo Reload
+60565 Hidden Shelter
+60570 Extra Rations
+
+## itemEvents (4)
+title: Item Event Usage
+rule: lvl >= 0 & t == "event" & tr == "item"
+05230 Telescopic Sight
+09042 The Raven Quill
+60163 Iron Sights
+60172 Extended Barrel
+
+## spiritAssetSkillCards (2)
+title: Spirit Asset & Skill Usage
+rule: lvl >= 0 & (t == "asset" | t == "skill") & tr == "spirit"
+06020 Solemn Vow
+06157 Self-Sacrifice
+
+## trickAssetSkillCards (4)
+title: Trick Asset & Skill Usage
+rule: lvl >= 0 & (t == "asset" | t == "skill") & tr == "trick"
+09062 Disguise
+09073 Dirty Fighting
+10076 Lightfooted
+10079 Bewitching
+
+## favorAssetSkillCards (2)
+title: Favor Asset & Skill Usage
+rule: lvl >= 0 & (t == "asset" | t == "skill") & tr == "favor"
+08046 Underworld Support
+60369 Easy Street
+
 ## gambitCards (33)
 title: Gambit Trait Card Usage
 why: Cards with the Gambit trait, events and skills.
@@ -2453,7 +3092,7 @@ rule: lvl >= 0 & ct == "c-mobility"
 60567 Stalk Prey
 
 ## chargeSupportCards (19)
-title: Charge Support Card Usage
+title: Uses Charge Support Card Usage
 why: Cards that place, move or pool charges for other assets (Recharge, Twila Katherine Price).
 rule: lvl >= 0 & ct == "uses-support-charge"
 01570 Book of Shadows
@@ -2477,7 +3116,7 @@ rule: lvl >= 0 & ct == "uses-support-charge"
 60471 Eldritch Whispers
 
 ## secretSupportCards (16)
-title: Secret Support Card Usage
+title: Uses Secret Support Card Usage
 why: Cards that place, move or pool secrets for other assets (Truth from Fiction).
 rule: lvl >= 0 & ct == "uses-support-secret"
 04152 Truth from Fiction
@@ -2498,7 +3137,7 @@ rule: lvl >= 0 & ct == "uses-support-secret"
 60471 Eldritch Whispers
 
 ## ammoSupportCards (13)
-title: Ammo Support Card Usage
+title: Uses Ammo Support Card Usage
 why: Cards that place, move or pool ammo for other assets (Extra Ammunition, Cleaning Kit).
 rule: lvl >= 0 & ct == "uses-support-ammo"
 01526 Extra Ammunition
@@ -2516,7 +3155,7 @@ rule: lvl >= 0 & ct == "uses-support-ammo"
 60175 Stock Ammo Reload
 
 ## supplySupportCards (8)
-title: Supply Support Card Usage
+title: Uses Supply Support Card Usage
 why: Cards that place, move or pool supplies for other assets (Venturer).
 rule: lvl >= 0 & ct == "uses-support-supply"
 02109 Contraband
@@ -3763,12 +4402,11 @@ rule: lvl >= 0 & ct == "c-succeed-by"
 60411 Crystal Pendulum
 60424 Guts
 
-## precisionCards (17)
+## precisionCards (15)
 title: Precision Card Usage
 why: Cards that reward succeeding by an exact amount, or adjust the amount to reach it.
 rule: lvl >= 0 & ct == "c-precision"
 03030 Daring Maneuver
-09050 Lab Coat
 10021 Katana
 10040 Chemistry Set
 10041 Dr. Charles West III
@@ -3779,7 +4417,6 @@ rule: lvl >= 0 & ct == "c-precision"
 11049 Antikythera
 11101 Inquisitive
 12030 Dorothy Simmons
-12082 Scrape By
 54005 Knight of Swords
 60322 Daring Maneuver
 60360 Extravagant Ring
@@ -3953,7 +4590,7 @@ rule: lvl >= 0 & ct == "c-fail-forward"
 60569 On the Brink
 
 ## evidenceCards (10)
-title: Evidence Card Usage
+title: Uses Evidence Card Usage
 why: Cards that hold or spend evidence.
 rule: lvl >= 0 & ct == "c-evidence"
 05154 Hawk-Eye Folding Camera
@@ -6326,8 +6963,739 @@ rule: lvl >= 0 & t == "asset" & tr == "creature"
 60509 Mysterious Raven
 60556 Hunting Dog
 
+## armorAssets (14)
+title: Armor Asset Usage
+rule: lvl >= 0 & t == "asset" & tr == "armor"
+01572 Leather Coat
+01594 Bulletproof Vest
+03305 Armor of Ardennes
+07189 Enchanted Armor
+08095 Protective Gear
+08126 Heavy Furs
+09021 Hunter's Armor
+09037 Martyr's Vambrace
+09103 Improvised Shield
+11113 Trench Armor
+60159 Protective Vest
+60181 Protective Vest
+60310 Leather Jacket
+60521 Leather Coat
+
+## charmAssets (51)
+title: Charm Asset Usage
+rule: lvl >= 0 & t == "asset" & tr == "charm"
+01559 Holy Rosary
+01575 Rabbit's Foot
+03114 Cherished Keepsake
+03269 St. Hubert's Key
+04107 Lucky Cigarette Case
+05119 Grisly Totem
+05194 Grisly Totem
+05195 Grisly Totem
+06112 Dream Diary
+06236 Dream Diary
+06237 Dream Diary
+06238 Dream Diary
+06330 Nightmare Bauble
+07033 Token of Faith
+07220 Holy Rosary
+07224 "Lucky" Penny
+08075 Bangle of Jinxes
+08114 Precious Memento
+08115 Precious Memento
+08116 Talisman of Protection
+09024 Obsidian Bracelet
+09037 Martyr's Vambrace
+09055 Press Pass
+09082 Ceremonial Sickle
+09083 Dowsing Rod
+09084 Hallowed Chalice
+09085 Onyx Pentacle
+09096 Ceremonial Sickle
+09097 Dowsing Rod
+09098 Onyx Pentacle
+10019 Ancestral Token
+10022 Ofuda
+10023 Wolf Mask
+10043 Mouse Mask
+10067 Fox Mask
+10068 Scrimshaw Charm
+10084 Cat Mask
+10111 Sparrow Mask
+10126 Token of Faith
+10133 Broken Diadem
+11085 Profane Idol
+12061 Lucky Charm
+50010 Rabbit's Foot
+54012 Moon Pendant
+60326 Lucky Cigarette Case
+60360 Extravagant Ring
+60406 Scrying Mirror
+60411 Crystal Pendulum
+60457 Bloodstone
+60458 Sacrificial Doll
+60520 Cherished Keepsake
+
+## clothingAssets (14)
+title: Clothing Asset Usage
+rule: lvl >= 0 & t == "asset" & tr == "clothing"
+02272 Fine Clothes
+04203 Trench Coat
+05036 Track Shoes
+08035 Hiking Boots
+09050 Lab Coat
+09071 Stylish Coat
+09120 Tool Belt
+10121 Hunting Jacket
+11109 Cowl of Sekhmet
+12058 Cloak of Resonance
+12075 Jumpsuit
+60412 Robes of Endless Night
+60422 Robes of Endless Night
+60470 Ceremonial Robes
+
+## conditionAssets (13)
+title: Condition Asset Usage
+rule: lvl >= 0 & t == "asset" & tr == "condition"
+02234 Dark Horse
+05028 Well Connected
+10127 Dark Horse
+11030 Locked and Loaded
+11095 Ascetic
+11098 Spiritual Healing
+13093a Chosen of Zburamoarte
+54006 Well Connected
+60358 Fame
+60478 Arcane Experience
+60530 Quick Learner
+60557 Loner
+60561 Same Old Thing
+
+## connectionAssets (6)
+title: Connection Asset Usage
+rule: lvl >= 0 & t == "asset" & tr == "connection"
+04108 Fence
+05233 Investments
+09077 Underworld Market
+11059 Mob Connections
+60359 The Grapevine
+60374 The Grapevine
+
+## criminalAssets (15)
+title: Criminal Asset Usage
+rule: lvl >= 0 & t == "asset" & tr == "criminal"
+01548 Leo De Luca
+01554 Leo De Luca
+01555 Cat Burglar
+02027 Hired Muscle
+02265 Joey "The Rat" Vigil
+05155 Henry Wan
+06162 Gregory Gry
+06281 Delilah O'Rourke
+06326 Joey "The Rat" Vigil
+07194 Tristan Botley
+09072 Chuck Fergus
+09076 Trigger Man
+10062 Bianca "Die Katz"
+12046 Olivier Bishop
+60332 Chuck Fergus
+
+## dreamlandsAssets (19)
+title: Dreamlands Asset Usage
+rule: lvl >= 0 & t == "asset" & tr == "dreamlands"
+06030 Miss Doyle
+06203 Moonstone
+06285 The Black Cat
+14002 Knight of Celephaïs
+14003 Knight's Longsword
+14013 Somnium Shotcaster
+14016 Grimoire of Ages
+14017 Lunar Charts
+14028 Idol of Bokrug
+14030 Dalkura
+14040 Blade of the Sky-Sea
+14043 Enchanting Fife
+14045 Luke Robinson
+14052 Sigil of Thalarion
+14054 Lunar Sight
+14055 Reality Fracture
+14057 Explorer's Sextant
+14067 Lash of Ulthar
+14070 Staff of Atal
+
+## illicitAssets (49)
+title: Illicit Asset Usage
+rule: lvl >= 0 & t == "asset" & tr == "illicit"
+01544 Switchblade
+01545 Burglary
+01546 Pickpocketing
+01547 .41 Derringer
+01687 Lockpicks
+01688 .41 Derringer
+02024 Liquid Courage
+02152 Switchblade
+02304 Chicago Typewriter
+03110 Knuckleduster
+03195 Pickpocketing
+03309 Lupara
+04108 Fence
+04268 Colt Vest Pocket
+05115 .45 Thompson
+05117 Tennessee Sour Mash
+05186 .45 Thompson
+05187 .45 Thompson
+05190 Tennessee Sour Mash
+05191 Tennessee Sour Mash
+06200 Burglary
+06327 Sawed-Off Shotgun
+07025 .25 Automatic
+07305 .25 Automatic
+08046 Underworld Support
+08089 Quickdraw Holster
+09059 Damning Testimony
+09062 Disguise
+09063 Embezzled Treasure
+09064 Thieves' Kit
+09073 Dirty Fighting
+09075 Thieves' Kit
+09077 Underworld Market
+10064 Blackmail File
+10065 British Bull Dog
+10066 Fake Credentials
+10077 British Bull Dog
+10082 Fake Credentials
+11050 Luger P08
+11059 Mob Connections
+11064 Gatling Gun
+53006 Colt Vest Pocket
+60305 Lockpicks
+60306 Mauser C96
+60320 Liquid Courage
+60321 Mauser C96
+60331 Beretta M1918
+60505 .18 Derringer
+60522 .18 Derringer
+
+## itemAssets (376)
+title: Item Asset Usage
+rule: lvl >= 0 & t == "asset" & tr == "item"
+01516 .45 Automatic
+01520 Machete
+01527 Police Badge
+01529 Shotgun
+01530 Magnifying Glass
+01531 Old Book of Lore
+01535 Medical Texts
+01540 Magnifying Glass
+01541 Disc of Itzamna
+01542 Encyclopedia
+01544 Switchblade
+01547 .41 Derringer
+01559 Holy Rosary
+01570 Book of Shadows
+01571 Grotesque Statue
+01572 Leather Coat
+01574 Baseball Bat
+01575 Rabbit's Foot
+01586 Knife
+01587 Flashlight
+01594 Bulletproof Vest
+01595 Elder Sign Amulet
+01686 Old Book of Lore
+01687 Lockpicks
+01688 .41 Derringer
+02016 Blackjack
+02021 Strange Solution
+02024 Liquid Courage
+02029 Ritual Candles
+02032 Fire Axe
+02036 Kukri
+02114 Fire Extinguisher
+02116 Smoking Pipe
+02117 Painkillers
+02147 Bandolier
+02152 Switchblade
+02155 Newspaper
+02226 Springfield M1903
+02230 Lucky Dice
+02262 Strange Solution
+02263 Strange Solution
+02264 Strange Solution
+02269 Jewel of Aureolus
+02272 Fine Clothes
+02301 Lightning Gun
+02304 Chicago Typewriter
+02305 The Gold Pocket Watch
+03020 .32 Colt
+03025 Archaic Glyphs
+03035 Spirit Athame
+03036 Lantern
+03037 Gravedigger's Shovel
+03110 Knuckleduster
+03114 Cherished Keepsake
+03147 Trench Knife
+03154 Book of Shadows
+03190 .45 Automatic
+03269 St. Hubert's Key
+03305 Armor of Ardennes
+03308 Charon's Obol
+03309 Lupara
+03313 Newspaper
+03315 Key of Ys
+04017 Survival Knife
+04022 Ancient Stone
+04023 Tooth of Eztli
+04026 Decorated Skull
+04030 The Chthonian Stone
+04037 Backpack
+04107 Lucky Cigarette Case
+04194 Otherworldly Compass
+04203 Trench Coat
+04204 Ornate Bow
+04229 M1918 BAR
+04230 Ancient Stone
+04231 Ancient Stone
+04235 Crystalline Elder Sign
+04265 Handcuffs
+04268 Colt Vest Pocket
+04270 The Skeleton Key
+04273 Old Hunting Rifle
+04274 Thermos
+04275 Hemispheric Map
+04276 Timeworn Brand
+04304 Kerosene
+04305 Flamethrower
+04307 Pnakotic Manuscripts
+05024 Fingerprint Kit
+05036 Track Shoes
+05114 Meat Cleaver
+05115 .45 Thompson
+05116 Scroll of Secrets
+05117 Tennessee Sour Mash
+05118 Enchanted Blade
+05119 Grisly Totem
+05154 Hawk-Eye Folding Camera
+05186 .45 Thompson
+05187 .45 Thompson
+05188 Scroll of Secrets
+05189 Scroll of Secrets
+05190 Tennessee Sour Mash
+05191 Tennessee Sour Mash
+05192 Enchanted Blade
+05193 Enchanted Blade
+05194 Grisly Totem
+05195 Grisly Totem
+05196 The Council's Coffer
+05232 Esoteric Atlas
+05235 De Vermis Mysteriis
+05273 Mk 1 Grenades
+05313 Hallowed Mirror
+05316 Occult Lexicon
+06018 The Hungering Blade
+06021 Segment of Onyx
+06024 Crystallizer of Dreams
+06112 Dream Diary
+06116 Scroll of Prophecies
+06158 Otherworld Codex
+06159 Dream-Enhancing Serum
+06195 .35 Winchester
+06203 Moonstone
+06236 Dream Diary
+06237 Dream Diary
+06238 Dream Diary
+06276 Empty Vessel
+06280 Garrote Wire
+06327 Sawed-Off Shotgun
+06329 Shining Trapezohedron
+06330 Nightmare Bauble
+07017 Book of Psalms
+07018 Blessed Blade
+07021 Cryptographic Cipher
+07022 Cryptic Grimoire
+07025 .25 Automatic
+07029 Sword Cane
+07033 Token of Faith
+07108 Riot Whistle
+07121 Mariner's Compass
+07159 Abyssal Tome
+07191 Cryptic Grimoire
+07192 Cryptic Grimoire
+07220 Holy Rosary
+07224 "Lucky" Penny
+07225 Eye of the Djinn
+07268 Flute of the Outer Gods
+07302 Holy Spear
+07305 .25 Automatic
+07307 Lucky Dice
+08025 Butterfly Swords
+08030 Butterfly Swords
+08033 Archive of Conduits
+08035 Hiking Boots
+08038 Medical Texts
+08045 Prophesiae Profana
+08053 The Red Clock
+08057 The Black Fan
+08058 The Red Clock
+08060 Dragon Pole
+08067 Astronomical Atlas
+08070 True Magick
+08072 Schoffner's Catalogue
+08073 Bandages
+08075 Bangle of Jinxes
+08080 Fire Extinguisher
+08088 Old Shotgun
+08089 Quickdraw Holster
+08093 Cyclopean Hammer
+08094 Sledgehammer
+08095 Protective Gear
+08096 Sledgehammer
+08097 Pocket Telescope
+08098 Eon Chart
+08100 Eon Chart
+08105 Ice Pick
+08107 Ice Pick
+08114 Precious Memento
+08115 Precious Memento
+08116 Talisman of Protection
+08126 Heavy Furs
+08128 Rod of Animalism
+09021 Hunter's Armor
+09022 Runic Axe
+09024 Obsidian Bracelet
+09035 Handcuffs
+09037 Martyr's Vambrace
+09040 Alchemical Distillation
+09043 Dissection Tools
+09044 Grim Memoir
+09045 Research Notes
+09050 Lab Coat
+09055 Press Pass
+09056 Surgical Kit
+09057 Fingerprint Kit
+09058 Gray's Anatomy
+09059 Damning Testimony
+09063 Embezzled Treasure
+09064 Thieves' Kit
+09071 Stylish Coat
+09075 Thieves' Kit
+09082 Ceremonial Sickle
+09083 Dowsing Rod
+09084 Hallowed Chalice
+09085 Onyx Pentacle
+09089 Binder's Jar
+09096 Ceremonial Sickle
+09097 Dowsing Rod
+09098 Onyx Pentacle
+09099 Pocket Multi Tool
+09102 Idol of Xanatos
+09103 Improvised Shield
+09113 Baseball Bat
+09117 Old Keyring
+09119 Hyperphysical Shotcaster
+09120 Tool Belt
+09122 Flashlight
+10019 Ancestral Token
+10020 Cleaning Kit
+10021 Katana
+10022 Ofuda
+10023 Wolf Mask
+10033 Cleaning Kit
+10034 Blessed Blade
+10035 Eyes of Valusia
+10040 Chemistry Set
+10042 Microscope
+10043 Mouse Mask
+10056 Prismatic Spectacles
+10058 Microscope
+10064 Blackmail File
+10065 British Bull Dog
+10066 Fake Credentials
+10067 Fox Mask
+10068 Scrimshaw Charm
+10077 British Bull Dog
+10082 Fake Credentials
+10084 Cat Mask
+10085 Rod of Carnamagos
+10092 Wicked Athame
+10098 Rod of Carnamagos
+10104 The Key of Solomon
+10108 Matchbox
+10109 Pelt Shipment
+10110 Pitchfork
+10111 Sparrow Mask
+10117 Hatchet
+10120 Fire Axe
+10121 Hunting Jacket
+10122 Mariner's Compass
+10126 Token of Faith
+10133 Broken Diadem
+11020 The Book of War
+11021 Crowbar
+11022 Remington Model 1858
+11032 Remington Model 1858
+11035 Dial of Ancients
+11036 Forensic Kit
+11037 Mortar and Pestle
+11038 Oculus Mortuum
+11046 Dial of Ancients
+11047 Dial of Ancients
+11048 Dial of Ancients
+11049 Antikythera
+11050 Luger P08
+11064 Gatling Gun
+11065 Blood of Thoth
+11073 Eye of Ghatanothoa
+11074 Sword Cane
+11078 Lost Arcana
+11081 Anchor Chain
+11082 Hand Hook
+11084 Nautical Charts
+11085 Profane Idol
+11099 Library Pass
+11103 Forbidden Sutra
+11109 Cowl of Sekhmet
+11113 Trench Armor
+11115 Storm Ruler
+11118 Library Pass
+11119 Mauser Tankgewehr M1918
+12019 M1911
+12020 Machete
+12028 Sledgehammer
+12029 Winchester Model 12
+12033 Local Map
+12040 Mysterious Grimoire
+12045 M1903 Hammerless
+12058 Cloak of Resonance
+12061 Lucky Charm
+12068 Mask of Silenus
+12075 Jumpsuit
+12083 Old Compass
+12085 Meat Cleaver
+12086 Broken Bottle
+12087 Fedora
+12088 Hand-Crank Flashlight
+14003 Knight's Longsword
+14013 Somnium Shotcaster
+14016 Grimoire of Ages
+14017 Lunar Charts
+14028 Idol of Bokrug
+14040 Blade of the Sky-Sea
+14043 Enchanting Fife
+14057 Explorer's Sextant
+14067 Lash of Ulthar
+14070 Staff of Atal
+50010 Rabbit's Foot
+51001 Bandolier
+51002 Blackjack
+51004 Strange Solution
+52001 .32 Colt
+52009 Lantern
+52010 Gravedigger's Shovel
+53002 Survival Knife
+53004 Ancient Stone
+53005 Decorated Skull
+53006 Colt Vest Pocket
+53008 The Chthonian Stone
+53011 Backpack
+54002 Hallowed Mirror
+54004 Occult Lexicon
+54012 Moon Pendant
+60105 Boxing Gloves
+60127 Boxing Gloves
+60158 Service Revolver
+60159 Protective Vest
+60171 M1911
+60181 Protective Vest
+60182 Thompson Submachine Gun
+60206 Celaeno Fragments
+60207 Disc of Itzamna
+60208 Encyclopedia
+60210 Forbidden Tome
+60222 Esoteric Atlas
+60229 Forbidden Tome
+60230 Forbidden Tome
+60233 The Necronomicon
+60255 Dreamer's Chronicle
+60256 Occult Records
+60259 Scroll of the Pharaohs
+60272 Typewriter
+60276 Autopsy Report
+60279 Scroll of the Pharaohs
+60280 Scroll of the Pharaohs
+60281 Scroll of the Pharaohs
+60305 Lockpicks
+60306 Mauser C96
+60310 Leather Jacket
+60320 Liquid Courage
+60321 Mauser C96
+60326 Lucky Cigarette Case
+60331 Beretta M1918
+60360 Extravagant Ring
+60363 Polished Cane
+60406 Scrying Mirror
+60411 Crystal Pendulum
+60412 Robes of Endless Night
+60421 Grotesque Statue
+60422 Robes of Endless Night
+60456 Offering Bowl
+60457 Bloodstone
+60458 Sacrificial Doll
+60470 Ceremonial Robes
+60475 Ritual Dagger
+60505 .18 Derringer
+60506 Grimm's Fairy Tales
+60507 Old Keyring
+60520 Cherished Keepsake
+60521 Leather Coat
+60522 .18 Derringer
+60529 Chainsaw
+60558 Old Compass
+60559 Pocketknife
+60570 Extra Rations
+60573 Canteen
+60575 Winchester Model 52
+60580 Longbow
+
+## miskatonicAssets (22)
+title: Miskatonic Asset Usage
+rule: lvl >= 0 & t == "asset" & tr == "miskatonic"
+01532 Research Librarian
+01533 Dr. Milan Christopher
+02020 Laboratory Assistant
+02033 Peter Sylvestre
+02035 Peter Sylvestre
+02149 Art Student
+02302 Dr. William T. Maleson
+06324 Abigail Foreman
+07111 Eldritch Sophist
+08032 Jeremiah Kirby
+08083 Medical Student
+08104 Professor William Webb
+08106 Professor William Webb
+09054 Dr. William T. Maleson
+11099 Library Pass
+11118 Library Pass
+12030 Dorothy Simmons
+60213 Whitton Greene
+60220 Library Docent
+60223 Whitton Greene
+60258 Psychology Student
+60260 University Archivist
+
+## occultAssets (15)
+title: Occult Asset Usage
+rule: lvl >= 0 & t == "asset" & tr == "occult"
+03025 Archaic Glyphs
+05313 Hallowed Mirror
+05316 Occult Lexicon
+06021 Segment of Onyx
+07022 Cryptic Grimoire
+08033 Archive of Conduits
+10085 Rod of Carnamagos
+10098 Rod of Carnamagos
+11038 Oculus Mortuum
+11078 Lost Arcana
+54002 Hallowed Mirror
+54004 Occult Lexicon
+60256 Occult Records
+60456 Offering Bowl
+60458 Sacrificial Doll
+
+## rangedAssets (5)
+title: Ranged Asset Usage
+rule: lvl >= 0 & t == "asset" & tr == "ranged"
+04204 Ornate Bow
+05273 Mk 1 Grenades
+08118 Enchanted Bow
+10117 Hatchet
+60580 Longbow
+
+## ritualAssets (44)
+title: Ritual Asset Usage
+rule: lvl >= 0 & t == "asset" & tr == "ritual"
+04031 Protective Incantation
+04158 Recall the Future
+04308 Borrowed Time
+04311 Seal of the Seventh Sign
+05112 Sign Magick
+05320 Double, Double
+06239 Haste
+06241 Empower Self
+06242 Empower Self
+06243 Empower Self
+06323 Spiritual Resolve
+06328 Mind's Eye
+07019 Rite of Sanctification
+07026 Dark Ritual
+07189 Enchanted Armor
+07190 Blessing of Isis
+07195 Curse of Aeons
+07223 Guided by the Unseen
+07229 Spirit of Humanity
+07273 Purifying Corruption
+07304 Ariadne's Twine
+08031 Forced Learning
+08041 Archive of Conduits
+08042 Archive of Conduits
+08043 Archive of Conduits
+08044 Archive of Conduits
+08062 Close the Circle
+09032 Bestow Resolve
+09079 Living Ink
+09091 Astral Mirror
+09094 Sin-Eater
+09123 Soul Sanctification
+10091 Speak to the Dead
+10128 Eldritch Tongue
+11028 Bulwark
+11043 Misdirection
+11060 Obscure
+11070 Sign of Xelotaph
+11094 Gift of Nodens
+11108 Captivating Performance
+54008 Sign Magick
+60106 Flesh Ward
+60205 Arcane Enlightenment
+60231 Farsight
+
+## scienceAssets (32)
+title: Science Asset Usage
+rule: lvl >= 0 & t == "asset" & tr == "science"
+01519 First Aid
+01683 First Aid
+02020 Laboratory Assistant
+02021 Strange Solution
+02262 Strange Solution
+02263 Strange Solution
+02264 Strange Solution
+06159 Dream-Enhancing Serum
+08083 Medical Student
+09040 Alchemical Distillation
+09041 Empirical Hypothesis
+09043 Dissection Tools
+09045 Research Notes
+09050 Lab Coat
+09056 Surgical Kit
+10040 Chemistry Set
+10041 Dr. Charles West III
+10042 Microscope
+10044 Ravenous Myconid
+10053 Steady-Handed
+10058 Microscope
+10059 Ravenous Myconid
+10060 Ravenous Myconid
+10061 Ravenous Myconid
+10123 Survival Technique
+11036 Forensic Kit
+11037 Mortar and Pestle
+11039 Uncanny Specimen
+11049 Antikythera
+11068a The Great Work
+51004 Strange Solution
+60276 Autopsy Report
+
 ## handAssets (196)
-title: Hand Asset Usage
+title: Hand Slot Asset Usage
 rule: lvl >= 0 & t == "asset" & sl == "hand"
 01516 .45 Automatic
 01520 Machete
@@ -6527,7 +7895,7 @@ rule: lvl >= 0 & t == "asset" & sl == "hand"
 60559 Pocketknife
 
 ## twoHandedAssets (37)
-title: Two-Handed Asset Usage
+title: Two-Handed Slot Asset Usage
 rule: lvl >= 0 & t == "asset" & sl == "hand x2"
 01529 Shotgun
 01574 Baseball Bat
@@ -6568,7 +7936,7 @@ rule: lvl >= 0 & t == "asset" & sl == "hand x2"
 60580 Longbow
 
 ## arcaneAssets (114)
-title: Arcane Asset Usage
+title: Arcane Slot Asset Usage
 rule: lvl >= 0 & t == "asset" & sl ?? ["arcane", "arcane x2"]
 01560 Shrivelling
 01561 Scrying
@@ -6686,7 +8054,7 @@ rule: lvl >= 0 & t == "asset" & sl ?? ["arcane", "arcane x2"]
 60482 Shadowmeld
 
 ## allyAssets (120)
-title: Ally Asset Usage
+title: Ally Slot Asset Usage
 rule: lvl >= 0 & t == "asset" & sl == "ally"
 01518 Beat Cop
 01521 Guard Dog
@@ -6810,7 +8178,7 @@ rule: lvl >= 0 & t == "asset" & sl == "ally"
 73059 Aziza Steer
 
 ## accessoryAssets (71)
-title: Accessory Asset Usage
+title: Accessory Slot Asset Usage
 rule: lvl >= 0 & t == "asset" & sl == "accessory"
 01527 Police Badge
 01541 Disc of Itzamna
@@ -6885,7 +8253,7 @@ rule: lvl >= 0 & t == "asset" & sl == "accessory"
 60573 Canteen
 
 ## bodyAssets (32)
-title: Body Asset Usage
+title: Body Slot Asset Usage
 rule: lvl >= 0 & t == "asset" & sl == "body"
 01572 Leather Coat
 01594 Bulletproof Vest
@@ -6919,6 +8287,125 @@ rule: lvl >= 0 & t == "asset" & sl == "body"
 60422 Robes of Endless Night
 60470 Ceremonial Robes
 60521 Leather Coat
+
+## talentAssets (115)
+title: Talent Asset Usage
+rule: lvl >= 0 & t == "asset" & tr == "talent"
+01517 Physical Training
+01519 First Aid
+01534 Hyperawareness
+01545 Burglary
+01546 Pickpocketing
+01549 Hard Knocks
+01558 Forbidden Knowledge
+01562 Arcane Studies
+01573 Scavenging
+01577 Dig Deep
+01683 First Aid
+01694 Charisma
+01695 Relic Hunter
+02108 Pathfinder
+02110 Adaptable
+02185 Keen Eye
+02187 Higher Education
+02188 Lone Wolf
+02189 Streetwise
+02193 Scrapper
+02309 Try and Try Again
+03021 True Grit
+03024 Fieldwork
+03027 In the Know
+03028 Stealth
+03107 Combat Training
+03109 Scientific Theory
+03111 Moxie
+03113 Grounded
+03115 Plucky
+03195 Pickpocketing
+03264 Stick to the Plan
+04106 Shrewd Analysis
+04109 Arcane Research
+04151 Well Prepared
+04154 Quick Study
+04156 High Roller
+04159 Try and Try Again
+04160 Cornered
+04236 On Your Own
+05109 Something Worth Fighting For
+05112 Sign Magick
+05159 Drawing Thin
+05276 Studious
+05278 Another Day, Another Dollar
+06167 Versatile
+06196 Safeguard
+06200 Burglary
+06332 Scavenging
+07152 Keen Eye
+07264 Hyperawareness
+07266 Hard Knocks
+07270 Dig Deep
+07303 Ancestral Knowledge
+08019 Geared Up
+08027 Combat Training
+08031 Forced Learning
+08040 Scientific Theory
+08056 Moxie
+08059 Down the Rabbit Hole
+08069 Grounded
+08071 Short Supply
+08081 Plucky
+08120 Prophetic
+08121 Sleuth
+08122 Bruiser
+08123 Crafty
+08124 Antiquary
+09041 Empirical Hypothesis
+09062 Disguise
+09073 Dirty Fighting
+10053 Steady-Handed
+10079 Bewitching
+10091 Speak to the Dead
+10123 Survival Technique
+11034 Artistic Inspiration
+11052 String Along
+11102 Bound for the Horizon
+11111 Nose to the Grindstone
+11112 Sound Support
+11120 On Their Heels
+12017 Endurance
+12021 Resilience
+12035 Sharp Rhetoric
+12047 Silver Tongue
+12048 Sticky Fingers
+12054 Sticky Fingers
+12063 Spiritual Intuition
+12074 Hunter's Instinct
+12076 Levelheaded
+12181 Collector
+50001 Physical Training
+50003 Hyperawareness
+50005 Hard Knocks
+50007 Arcane Studies
+50009 Dig Deep
+52005 Stealth
+53010 On Your Own
+54008 Sign Magick
+60109 Relentless
+60110 Safeguard
+60131 Physical Training
+60178 Endurance
+60211 Higher Education
+60277 Sharp Rhetoric
+60311 Streetwise
+60327 Sharpshooter
+60357 Center Stage
+60380 Silver Tongue
+60428 Arcane Studies
+60476 Spiritual Intuition
+60511 Scrapper
+60531 Déjà Vu
+60574 Hunter's Instinct
+60579 Levelheaded
 
 ## resourceTalents (43)
 title: Resource to Stats Talents
@@ -6967,6 +8454,68 @@ rule: lvl >= 0 & tr == "talent" & ct == "stats-mod-pump-resource" & ct !== "cost
 60476 Spiritual Intuition
 60511 Scrapper
 60579 Levelheaded
+
+## composureAssets (10)
+title: Composure Asset Usage
+rule: lvl >= 0 & t == "asset" & tr == "composure"
+03107 Combat Training
+03109 Scientific Theory
+03111 Moxie
+03113 Grounded
+03115 Plucky
+08027 Combat Training
+08040 Scientific Theory
+08056 Moxie
+08069 Grounded
+08081 Plucky
+
+## patronAllies (8)
+title: Patron Ally Slot Asset Usage
+rule: lvl >= 0 & t == "asset" & sl == "ally" & tr == "patron"
+03112 David Renfield
+03149 Charles Ross, Esq.
+03151 Dario El-Amin
+03198 Madame Labranche
+11083 Lawrence Carlisle
+11104 Walter Fitzpatrick
+60362 Marcus Sengstacke
+60375 Marcus Sengstacke
+
+## wayfarerAllies (8)
+title: Wayfarer Ally Slot Asset Usage
+rule: lvl >= 0 & t == "asset" & sl == "ally" & tr == "wayfarer"
+04018 Venturer
+04025 Treasure Hunter
+04035 Yaotl
+04196 Lola Santiago
+06118 Jessica Hyde
+08032 Jeremiah Kirby
+08099 Gené Beauregard
+11110 Dakota Garofalo
+
+## witchAllies (4)
+title: Witch Ally Slot Asset Usage
+rule: lvl >= 0 & t == "asset" & sl == "ally" & tr == "witch"
+04197 Olive McBride
+05279 Dayana Esperence
+09092 Elle Rubash
+10097 Olive McBride
+
+## summonAllies (3)
+title: Summon Ally Slot Asset Usage
+rule: lvl >= 0 & t == "asset" & sl == "ally" & tr == "summon"
+06282 Summoned Hound
+09080 Summoned Servitor
+60410 Familiar Spirit
+
+## sorcererAllies (5)
+title: Sorcerer Ally Slot Asset Usage
+rule: lvl >= 0 & t == "asset" & sl == "ally" & tr == "sorcerer"
+01563 Arcane Initiate
+02232 Alyssa Graham
+03271 Arcane Initiate
+07267 Ikiaq
+08091 Nkosi Mabati
 
 ## tacticEvents (109)
 title: Tactic Event Usage
@@ -7400,6 +8949,305 @@ rule: lvl >= 0 & t == "event" & tr == "double"
 10112 Elaborate Distraction
 10115 Wrong Place, Right Time
 10129 Bide Your Time
+
+## paradoxEvents (5)
+title: Paradox Event Usage
+rule: lvl >= 0 & t == "event" & tr == "paradox"
+03311 Time Warp
+05032 Deny Existence
+05280 Deny Existence
+07160 Butterfly Effect
+09052 Existential Riddle
+
+## trapEvents (8)
+title: Trap Event Usage
+rule: lvl >= 0 & t == "event" & tr == "trap"
+03199 Snare Trap
+07157 Under Surveillance
+09100 Makeshift Trap
+60562 Decoy Trap
+60563 Glassing
+60566 Lie in Wait
+60578 Rope Trap
+60581 Makeshift Bomb
+
+## upgradeEvents (17)
+title: Upgrade Event Usage
+rule: lvl >= 0 & t == "event" & tr == "upgrade"
+04019 Trusted
+04020 Reliable
+04193 Custom Ammunition
+05152 Well-Maintained
+05230 Telescopic Sight
+07261 Enchant Weapon
+08074 Jury-Rig
+09023 Custom Modifications
+09042 The Raven Quill
+09065 Hidden Pocket
+09067 "I'll take that!"
+10028 Tinker
+10054 Fine Tuning
+14011 Oathsworn
+60162 Custom Grip
+60163 Iron Sights
+60172 Extended Barrel
+
+## spellEvents (75)
+title: Spell Event Usage
+rule: lvl >= 0 & t == "event" & tr == "spell"
+01565 Ward of Protection
+01566 Blinding Light
+01568 Mind Wipe
+01569 Blinding Light
+02031 Bind Monster
+02153 Hypnotic Gaze
+02267 Moonlight Ritual
+02307 Ward of Protection
+03034 Astral Travel
+03153 Storm of Spirits
+03197 Recharge
+03270 Ward of Protection
+03311 Time Warp
+04110 Counterspell
+04266 Blood Eclipse
+04313 Alter Fate
+05032 Deny Existence
+05033 Eldritch Inspiration
+05113 Banish
+05280 Deny Existence
+06029 Open Gate
+06117 Read the Signs
+06164 Ethereal Form
+06201 Spectral Razor
+06202 Word of Command
+06205 Lucid Dreaming
+07020 Hand of Fate
+07030 Tides of Fate
+07153 Radiant Smite
+07155 Gaze of Ouraxsh
+07162 Manipulate Destiny
+07193 Ríastrad
+07261 Enchant Weapon
+07301 Hallow
+07308 Rite of Equilibrium
+08029 Fang of Tyr'thrha
+08108 Ethereal Slip
+08110 Ethereal Slip
+09081 Power Word
+09087 Explosive Ward
+09088 String of Curses
+09093 Moonlight Ritual
+10024 Absolution
+10094 Drain Essence
+10100 Ethereal Form
+10101 Read the Signs
+10102 Spectral Razor
+10105 Seal of the Elders
+11026 Hunter's Mark
+11041 Cosmic Revelation
+11058 Doppelgänger
+11071 Spectral Shield
+11072 Whispers of Doom
+11114 Blood of K'n-yan
+11124 Dimensional Vortex
+12070 Augur of Elokoss
+14048 Veil of Thalarion
+50008 Mind Wipe
+52008 Storm of Spirits
+53001 Blood Eclipse
+53009 Alter Fate
+60217 Occult Invocation
+60282 Commune with the Cosmos
+60416 Voice of Ra
+60420 Eldritch Inspiration
+60423 Hypnotic Gaze
+60429 Recharge
+60462 Consume Life
+60464 Infuse Life
+60465 Mirror Form
+60466 Spiritual Charm
+60472 Blood Ward
+60473 Retribution
+60480 Ultimate Sacrifice
+60483 Bend Blood
+
+## spellActionEvents (24)
+title: Fight, Investigate & Evade Spell Event Usage
+rule: lvl >= 0 & t == "event" & tr == "spell" & text ?? ["<b>fight", "/fight", " fight.</b>", "<b>investigate", "/investigate", " investigate.</b>", "<b>evade", "/evade", " evade.</b>"]
+01566 Blinding Light
+01569 Blinding Light
+02031 Bind Monster
+03153 Storm of Spirits
+04266 Blood Eclipse
+05113 Banish
+06117 Read the Signs
+06164 Ethereal Form
+06201 Spectral Razor
+07153 Radiant Smite
+07193 Ríastrad
+08029 Fang of Tyr'thrha
+10100 Ethereal Form
+10101 Read the Signs
+10102 Spectral Razor
+11058 Doppelgänger
+11114 Blood of K'n-yan
+12070 Augur of Elokoss
+52008 Storm of Spirits
+53001 Blood Eclipse
+60217 Occult Invocation
+60282 Commune with the Cosmos
+60462 Consume Life
+60483 Bend Blood
+
+## fortuneEvents (37)
+title: Fortune Event Usage
+rule: lvl >= 0 & t == "event" & tr == "fortune"
+01556 Sure Gamble
+01557 Hot Streak
+01579 "Look what I found!"
+01580 Lucky!
+01583 Close Call
+01584 Lucky!
+01692 Eucatastrophe
+02113 Oops!
+02270 A Chance Encounter
+03157 Devil's Luck
+03238 A Chance Encounter
+03267 Narrow Escape
+04034 Dumb Luck
+05237 Fortune or Fate
+06034 Fortuitous Discovery
+06165 Scrounge for Supplies
+06245 A Glimmer of Hope
+07034 Keep Faith
+07037 Tempt Fate
+07230 Harmony Restored
+07310 Shrine of the Moirai
+08048 21 or Bust
+08112 "Hit me!"
+09029 One in the Chamber
+09110 Lifeline
+09118 Fickle Fortune
+10124 Keep Faith
+11090 A Glimmer of Hope
+11091 Good Weather
+12051 Paint the Town Red
+12082 Scrape By
+50006 Hot Streak
+51009 Oops!
+60161 Bounty
+60524 "Look what I found!"
+60525 Dumb Luck
+60528 Lucky!
+
+## gambitEvents (23)
+title: Gambit Event Usage
+rule: lvl >= 0 & t == "event" & tr == "gambit"
+03030 Daring Maneuver
+05029 Money Talks
+05037 Act of Desperation
+05156 Swift Reflexes
+05160 Belly of the Beast
+05319 "You owe me one!"
+06197 Practice Makes Perfect
+08048 21 or Bust
+08054 Money Talks
+08082 Fend Off
+08112 "Hit me!"
+09061 Honed Instinct
+09068 Kicking the Hornet's Nest
+09078 Clean Sneak
+10049 "Throw the Book at Them!"
+10050 Transmogrify
+10069 Bank Job
+10072 "I'll Pay You Back!"
+10073 Stir the Pot
+10083 Stir the Pot
+12051 Paint the Town Red
+12055 Decisive Strike
+60322 Daring Maneuver
+
+## illicitEvents (11)
+title: Illicit Event Usage
+rule: lvl >= 0 & t == "event" & tr == "illicit"
+02109 Contraband
+04233 Pay Day
+09065 Hidden Pocket
+09067 "I'll take that!"
+10069 Bank Job
+10071 Grift
+10080 Dirty Deeds
+14033 Corsair's Cache
+51005 Contraband
+60368 Right Under Their Noses
+60382 Right Under Their Noses
+
+## ritualEvents (9)
+title: Ritual Event Usage
+rule: lvl >= 0 & t == "event" & tr == "ritual"
+04234 Sacrifice
+08102 Protecting the Anirniq
+09086 Eldritch Initiation
+10099 Call the Beyond
+10131 Dawn Star
+11075 Spiritual Echo
+11076 Transfiguration
+14026 Light of Ilarnek
+60463 Favor of Baalshandor
+
+## scienceEvents (9)
+title: Science Event Usage
+rule: lvl >= 0 & t == "event" & tr == "science"
+02105 Emergency Aid
+09046 Bizarre Diagnosis
+10046 Control Variable
+10050 Transmogrify
+60261 Caustic Reaction
+60264 Psychoanalysis
+60273 Caustic Reaction
+60274 Hypnotize
+60278 Psychoanalysis
+
+## dreamlandsEvents (6)
+title: Dreamlands Event Usage
+rule: lvl >= 0 & t == "event" & tr == "dreamlands"
+14011 Oathsworn
+14021 Oneiric Insight
+14026 Light of Ilarnek
+14033 Corsair's Cache
+14060 Dream Quest
+14061 Dreams of Peace
+
+## favorEvents (19)
+title: Favor Event Usage
+rule: lvl >= 0 & t == "event" & tr == "favor"
+03158 Calling in Favors
+05029 Money Talks
+05111 Intel Report
+05234 Decoy
+05277 Small Favor
+05319 "You owe me one!"
+08049 Counterespionage
+08051 Untimely Transaction
+08054 Money Talks
+08055 Black Market
+08129 Call for Backup
+09060 Friends in Low Places
+10038 Miracle Wish
+10078 Snitch
+10080 Dirty Deeds
+11054 "You've had worse..."
+11063 "You've had worse..."
+11105 Name Your Price
+60365 Pay Your Dues
+
+## serviceEvents (4)
+title: Service Event Usage
+rule: lvl >= 0 & t == "event" & tr == "service"
+05111 Intel Report
+05234 Decoy
+05277 Small Favor
+08049 Counterespionage
 
 ## fastEvents (189)
 title: Fast Event Usage
@@ -8130,6 +9978,16 @@ rule: lvl >= 0 & t == "skill" & tr == "expert"
 60126 Overpower
 60228 Perception
 60383 Contingency
+
+## spellSkills (6)
+title: Spell Skill Usage
+rule: lvl >= 0 & t == "skill" & tr == "spell"
+03312 Seal of the Elder Sign
+06325 The Eye of Truth
+09090 Ghastly Possession
+12067 Soul Link
+60467 Blood Curse
+60477 Blood Curse
 
 ## regularBlessed · 04004 Father Mateo (43)
 title: Non-mystic Blessed Card Usage
@@ -10560,7 +12418,7 @@ ability: [reaction] After you defeat an enemy: Play an asset from your discard p
 60575 Winchester Model 52
 
 ## allyUsage · 03005 William Yorick (46)
-title: Ally Asset Usage
+title: Ally Slot Asset Usage
 why: Allies, which these investigators build around.
 ability: [reaction] After you defeat an enemy: Play an asset from your discard pile <i>(paying its cost)</i>. (Limit once per round.) / [elder_sign] effect: +2. If this test is successful, return 1 card from your discard pile to your hand.
 rule: ia = "03005" & lvl >= 0 & t == "asset" & tr == "ally"
@@ -10612,7 +12470,7 @@ rule: ia = "03005" & lvl >= 0 & t == "asset" & tr == "ally"
 73059 Aziza Steer
 
 ## allyUsage · 04001 Leo Anderson (51)
-title: Ally Asset Usage
+title: Ally Slot Asset Usage
 why: Allies, which these investigators build around.
 ability: [reaction] After your turn begins: Play an [[Ally]] asset, reducing its cost by 1. / [elder_sign] effect: +2. Search the top 3 cards of your deck for an [[Ally]] asset and draw it. Shuffle your deck.
 rule: ia = "04001" & lvl >= 0 & t == "asset" & tr == "ally"
@@ -10669,7 +12527,7 @@ rule: ia = "04001" & lvl >= 0 & t == "asset" & tr == "ally"
 73059 Aziza Steer
 
 ## allyUsage · 09018 Charlie Kane (117)
-title: Ally Asset Usage
+title: Ally Slot Asset Usage
 why: Allies, which these investigators build around.
 ability: You have 3 additional ally slots. / [fast] During a skill test you are performing, exhaust an [[Ally]] asset you control: For this test, you get +1 skill value, plus an additional +1 for each skill icon that [[Ally]] asset has that matches this test's type. / [elder_sign] effect: +3. Ready an [[Ally]] asset at your location.
 rule: ia = "09018" & lvl >= 0 & t == "asset" & tr == "ally"
@@ -10792,7 +12650,7 @@ rule: ia = "09018" & lvl >= 0 & t == "asset" & tr == "ally"
 73059 Aziza Steer
 
 ## allyUsage · 06001 Tommy Muldoon (50)
-title: Ally Asset Usage
+title: Ally Slot Asset Usage
 why: Allies, which these investigators build around.
 ability: [reaction] When an asset you control is defeated: Gain X resources, where X is the total amount of damage and horror on that asset. Shuffle that asset into your deck. / [elder_sign] effect: +2. You may move up to 2 damage and/or horror from Tommy Muldoon to an asset you control, or vice versa.
 rule: ia = "06001" & lvl >= 0 & t == "asset" & tr == "ally"
@@ -10848,7 +12706,7 @@ rule: ia = "06001" & lvl >= 0 & t == "asset" & tr == "ally"
 73059 Aziza Steer
 
 ## leoValueAllies · 04001 Leo Anderson (8)
-title: Value Ally Usage
+title: Value Ally Slot Asset Usage
 why: He plays an Ally each turn for 1 less: allies whose health and sanity together are at least twice their printed cost (Guard Dog's 6 for 3), a missing one counting 0.
 ability: [reaction] After your turn begins: Play an [[Ally]] asset, reducing its cost by 1. / [elder_sign] effect: +2. Search the top 3 cards of your deck for an [[Ally]] asset and draw it. Shuffle your deck.
 rule: ia = "04001" & lvl >= 0 & t == "asset" & tr == "ally" & co >= 0 & (hp + sa >= co * 2 | hp = null & sa >= co * 2 | sa = null & hp >= co * 2)
@@ -13022,7 +14880,7 @@ rule: ia = "10004" & lvl >= 0 & t == "asset" & tr == "tool"
 60272 Typewriter
 
 ## charlieTwoIconAllies · 09018 Charlie Kane (16)
-title: Two-Icon Ally Usage
+title: Two-Icon Ally Slot Asset Usage
 why: Exhausting an Ally during a test gives +1, and +1 more for each of its icons that match the test: Ally assets with two or more icons for one skill, a wild counting for any.
 ability: You have 3 additional ally slots. / [fast] During a skill test you are performing, exhaust an [[Ally]] asset you control: For this test, you get +1 skill value, plus an additional +1 for each skill icon that [[Ally]] asset has that matches this test's type. / [elder_sign] effect: +3. Ready an [[Ally]] asset at your location.
 rule: ia = "09018" & lvl >= 0 & t == "asset" & tr == "ally" & (wp >= 2 | in >= 2 | cb >= 2 | ag >= 2 | wd >= 2 | (wd >= 1 & (wp >= 1 | in >= 1 | cb >= 1 | ag >= 1)))
@@ -13044,7 +14902,7 @@ rule: ia = "09018" & lvl >= 0 & t == "asset" & tr == "ally" & (wp >= 2 | in >= 2
 60479 Jim Culver
 
 ## charlieCreatureAllies · 09018 Charlie Kane (11)
-title: Creature Ally Usage
+title: Creature Ally Slot Asset Usage
 why: Rod of Animalism adds 2 more ally slots, only for Creatures, and makes them cheaper: Creature Ally assets, which his deck takes of any class.
 ability: You have 3 additional ally slots. / [fast] During a skill test you are performing, exhaust an [[Ally]] asset you control: For this test, you get +1 skill value, plus an additional +1 for each skill icon that [[Ally]] asset has that matches this test's type. / [elder_sign] effect: +3. Ready an [[Ally]] asset at your location.
 rule: ia = "09018" & lvl >= 0 & t == "asset" & tr == "ally" & tr == "creature"
@@ -13061,7 +14919,7 @@ rule: ia = "09018" & lvl >= 0 & t == "asset" & tr == "ally" & tr == "creature"
 60556 Hunting Dog
 
 ## charlieExhaustAllies · 09018 Charlie Kane (73)
-title: Exhausting Ally Usage
+title: Exhausting Ally Slot Asset Usage
 why: Bonnie Walsh readies another Ally after she exhausts: Ally assets with an ability that exhausts them, to use twice a round.
 ability: You have 3 additional ally slots. / [fast] During a skill test you are performing, exhaust an [[Ally]] asset you control: For this test, you get +1 skill value, plus an additional +1 for each skill icon that [[Ally]] asset has that matches this test's type. / [elder_sign] effect: +3. Ready an [[Ally]] asset at your location.
 rule: ia = "09018" & lvl >= 0 & t == "asset" & tr == "ally" & ct == "c-exhausts"
@@ -16255,7 +18113,7 @@ rule: ia = "09011" & lvl >= 0 & ct == "c-doom-play"
 60474 Dread Curse of Azathoth
 
 ## darrellEvidence · 09015 Darrell Simmons (7)
-title: Evidence Card Usage
+title: Uses Evidence Card Usage
 why: His Kodak and ability run on evidence: cards that hold evidence.
 ability: You begin the game with Darrell's Kodak in play. / [fast] During a skill test at your location, spend 1 evidence from an asset you control: Reduce the difficulty of this test by 2. (Limit once per test.) / [elder_sign] effect: +1. Place 1 evidence on an asset you control.
 rule: ia = "09015" & lvl >= 0 & ct == "c-evidence"
@@ -16607,13 +18465,12 @@ rule: ia = "60201" & lvl >= 0 & ct ?? ["cost-discard-card{from:hand}", "cost-dis
 60217 Occult Invocation
 60266 Insidious Truths
 
-## luciusPrecision · 11004 Lucius Galloway (13)
+## luciusPrecision · 11004 Lucius Galloway (12)
 title: Precision Card Usage
 why: Cards that reward succeeding by an exact amount, or adjust the amount to reach it.
 ability: [reaction] After you successfully evade an enemy by 2 or more: Discover 1 clue at your location. (Limit once per round.) / [elder_sign] effect: +1 for each enemy at your location.
 rule: ia = "11004" & lvl >= 0 & ct == "c-precision"
 03030 Daring Maneuver
-09050 Lab Coat
 10040 Chemistry Set
 10041 Dr. Charles West III
 10053 Steady-Handed

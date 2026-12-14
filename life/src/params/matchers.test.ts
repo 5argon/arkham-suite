@@ -32,7 +32,9 @@ describe('profile route matchers', () => {
 			'event',
 			'skill',
 			'keywords',
+			'traits',
 			'levels',
+			'function',
 			'extra',
 			'illustrator',
 			'multi-class'

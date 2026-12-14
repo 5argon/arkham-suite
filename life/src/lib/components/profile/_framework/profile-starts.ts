@@ -17,6 +17,12 @@ export function profileStarts() {
 		},
 		get investigatorsGroupBy(): UsageGroupBy {
 			return ctx?.payload?.settings.checkboxes.investigatorsGroupBy ?? 'product';
+		},
+		get showcaseSplitLevels(): boolean {
+			return ctx?.payload?.settings.checkboxes.showcaseSplitLevels ?? false;
+		},
+		get showcaseGroupBy(): UsageGroupBy {
+			return ctx?.payload?.settings.checkboxes.showcaseGroupBy ?? 'class';
 		}
 	};
 }

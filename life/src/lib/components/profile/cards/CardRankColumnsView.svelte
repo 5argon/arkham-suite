@@ -3,7 +3,8 @@
 	import type { CardCode } from '@5argon/arkham-kohaku';
 	import type { CountedDecks } from '$lib/campaign/decks/deck-views';
 	import { ArkhamIcon } from '@5argon/arkham-icon';
-	import type { ArkhamInlineIcon } from '@5argon/arkham-kohaku';
+	import { CardClass, type ArkhamInlineIcon } from '@5argon/arkham-kohaku';
+	import { ImageIconClass } from '@5argon/arkham-life-ui';
 	import { topBy, type CardRank } from '$lib/campaign/decks/card-views';
 	import { getProfileContext } from '$lib/components/profile/_framework/profile-context';
 	import {
@@ -54,7 +55,11 @@
 								href="{ctx.base}/cards/{col.cls}"
 								class="{classTone(col.cls).text} inline-flex items-center gap-1.5 hover:underline"
 							>
-								<span class="flex"><ArkhamIcon icon={`[${col.cls}]` as ArkhamInlineIcon} /></span>
+								{#if col.cls === CardClass.Neutral}
+									<span class="flex"><ArkhamIcon icon={`[${col.cls}]` as ArkhamInlineIcon} /></span>
+								{:else}
+									<ImageIconClass cardClass={col.cls as CardClass} />
+								{/if}
 								{m.framework_link_to({ label: col.label })}
 							</a>
 						{:else}

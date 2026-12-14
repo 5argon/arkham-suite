@@ -115,7 +115,9 @@ export type PaneId =
 	| 'cardsEvent'
 	| 'cardsSkill'
 	| 'cardsKeywords'
+	| 'cardsTraits'
 	| 'cardsLevels'
+	| 'cardsFunction'
 	| 'cardsExtra'
 	| 'cardsIllustrator'
 	| 'cardsMultiClass'
@@ -139,7 +141,9 @@ export const SHARED_PANES: readonly SharedPaneId[] = [
 	'cardsEvent',
 	'cardsSkill',
 	'cardsKeywords',
+	'cardsTraits',
 	'cardsLevels',
+	'cardsFunction',
 	'cardsExtra',
 	'cardsIllustrator',
 	'cardsMultiClass',
@@ -175,6 +179,11 @@ export interface ProfileCheckboxes {
 	cardsGroupBy: UsageGroupBy;
 	/** How the investigator widgets group their investigators to start. */
 	investigatorsGroupBy: UsageGroupBy;
+	/** "Lv. 0 / Lv. 1~5" on the player card showcase widgets, the closer view of fewer cards (Tome Asset
+	 *  Usage). */
+	showcaseSplitLevels: boolean;
+	/** How the player card showcase widgets group their cards to start. */
+	showcaseGroupBy: UsageGroupBy;
 }
 
 export interface ProfileSettings {
@@ -328,6 +337,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('shrivellingCosmicFlame'),
 			full('wardArcaneInitiate'),
 			full('survivorStaples'),
+			full('specialistCards'),
 			full('classLevel0Cards'),
 			full('classLevel1To2Cards'),
 			full('classLevel3To5Cards')
@@ -360,19 +370,40 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('tomeAssets'),
 			full('relicAssets'),
 			full('creatureAssets'),
+			full('armorAssets'),
+			full('charmAssets'),
+			full('clothingAssets'),
+			full('conditionAssets'),
+			full('connectionAssets'),
+			full('criminalAssets'),
+			full('dreamlandsAssets'),
+			full('illicitAssets'),
+			full('itemAssets'),
+			full('miskatonicAssets'),
+			full('occultAssets'),
+			full('rangedAssets'),
+			full('ritualAssets'),
+			full('scienceAssets'),
+			full('footwearAssets'),
 			full('handAssets'),
 			full('twoHandedAssets'),
 			full('arcaneAssets'),
 			full('accessoryAssets'),
-			full('footwearAssets'),
 			full('bodyAssets'),
 			full('allyAssets'),
+			full('patronAllies'),
+			full('wayfarerAllies'),
+			full('witchAllies'),
+			full('summonAllies'),
+			full('sorcererAllies'),
 			full('passiveBoostAssets'),
 			full('chargeAssets'),
 			full('secretAssets'),
 			full('ammoAssets'),
 			full('supplyAssets'),
+			full('talentAssets'),
 			full('resourceTalents'),
+			full('composureAssets'),
 			full('dwlLevelThreePermanents'),
 			full('tarotCards'),
 			full('covenantCards'),
@@ -390,6 +421,19 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('dilemmaEvents'),
 			full('boldFatedEvents'),
 			full('doubleEvents'),
+			full('paradoxEvents'),
+			full('trapEvents'),
+			full('upgradeEvents'),
+			full('spellEvents'),
+			full('spellActionEvents'),
+			full('fortuneEvents'),
+			full('gambitEvents'),
+			full('illicitEvents'),
+			full('ritualEvents'),
+			full('scienceEvents'),
+			full('dreamlandsEvents'),
+			full('favorEvents'),
+			full('serviceEvents'),
 			full('fastEvents'),
 			full('fightEvents'),
 			full('evadeEvents'),
@@ -405,6 +449,7 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('fortuneSkills'),
 			full('gambitSkills'),
 			full('expertSkills'),
+			full('spellSkills'),
 			full('clueSkills'),
 			full('damageSkills'),
 			full('coreSetNeutralSkills'),
@@ -422,7 +467,27 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('exileCards'),
 			full('myriadCards'),
 			full('bondedSearchingCards'),
-			full('customizableCards')
+			full('customizableCards'),
+			full('forbiddenCards')
+		],
+		cardsTraits: [
+			full('spellTraitCards'),
+			full('fortuneCards'),
+			full('gambitCards'),
+			full('illicitTraitCards'),
+			full('ritualTraitCards'),
+			full('scienceTraitCards'),
+			full('dreamlandsTraitCards'),
+			full('auguryTraitCards'),
+			full('blessedTraitCards'),
+			full('boldTraitCards'),
+			full('cursedTraitCards'),
+			full('fatedTraitCards'),
+			full('improvisedCards'),
+			full('pactTraitCards'),
+			full('policeTraitCards'),
+			full('researchTraitCards'),
+			full('supplyTraitCards')
 		],
 		cardsLevels: [
 			full('xpSpending'),
@@ -432,12 +497,8 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('level4Cards'),
 			full('level5Cards')
 		],
-		cardsExtra: [
+		cardsFunction: [
 			full('xpCards'),
-			full('forbiddenCards'),
-			full('tabooCheaperCards'),
-			full('tabooCostlierCards'),
-			full('deadlyWeaknesses'),
 			full('healingCards'),
 			full('economyCards'),
 			full('resourceGainCards'),
@@ -478,11 +539,17 @@ export function freshDefaultPanes(): Record<SharedPaneId, ProfileRow[]> {
 			full('succeedByCards'),
 			full('precisionCards'),
 			full('evadePayoffCards'),
-			full('failBenefitCards'),
+			full('failBenefitCards')
+		],
+		cardsExtra: [
+			full('tabooCheaperCards'),
+			full('tabooCostlierCards'),
+			full('deadlyWeaknesses'),
 			full('blessedCursedCards'),
-			full('improvisedCards'),
-			full('gambitCards'),
-			full('fortuneCards'),
+			full('itemEvents'),
+			full('spiritAssetSkillCards'),
+			full('trickAssetSkillCards'),
+			full('favorAssetSkillCards'),
 			full('revisedCoreUpgrades'),
 			full('synergyCards'),
 			full('specialistCards')
@@ -557,7 +624,9 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 		splitLevels: false,
 		parallelApart: false,
 		cardsGroupBy: 'product',
-		investigatorsGroupBy: 'product'
+		investigatorsGroupBy: 'product',
+		showcaseSplitLevels: false,
+		showcaseGroupBy: 'class'
 	},
 	chapterOneCardsOnly: true,
 	chapterTwoCardsOnly: true,
@@ -722,7 +791,11 @@ export function resolveProfileSettings(
 				p.checkboxes?.investigatorsGroupBy as UsageGroupBy
 			)
 				? (p.checkboxes!.investigatorsGroupBy as UsageGroupBy)
-				: 'product'
+				: 'product',
+			showcaseSplitLevels: p.checkboxes?.showcaseSplitLevels === true,
+			showcaseGroupBy: USAGE_GROUP_BY.includes(p.checkboxes?.showcaseGroupBy as UsageGroupBy)
+				? (p.checkboxes!.showcaseGroupBy as UsageGroupBy)
+				: 'class'
 		},
 		chapterOneCardsOnly: p.chapterOneCardsOnly !== false,
 		chapterTwoCardsOnly: p.chapterTwoCardsOnly !== false,

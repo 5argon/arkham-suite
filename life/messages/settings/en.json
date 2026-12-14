@@ -38,6 +38,8 @@
 	"settings_tracked_products_description": "Products include both player card products and campaign products. This affects visualizations such as which campaigns or player cards you haven't played yet.",
 	"settings_player_card_tile_grid_widgets_title": "Player Card Tile Grid Widgets Default View",
 	"settings_player_card_tile_grid_widgets_description": "Some widgets visualize a large number of player cards as a colored tile grid that requires you to hover to see which card each tile is. These widgets can separate Lv. 0 from Lv. 1~5 cards, or group by class or product. These options control the starting view mode for this kind of widget.",
+	"settings_player_card_showcase_widgets_title": "Player Card Showcase Widgets Default View",
+	"settings_player_card_showcase_widgets_description": "Some widgets show a smaller set of player cards as card squares, such as Tome Asset Usage. These widgets can also separate Lv. 0 from Lv. 1~5 cards, or group by class or product. These options control the starting view mode for this kind of widget.",
 	"settings_investigator_widgets_title": "Investigator Widgets Default View",
 	"settings_investigator_widgets_description": "Some widgets that showcase completion of investigator cards offer common adjustable view modes, such as considering Parallel Investigators separately, or grouping by class or product. These options control the starting view mode for this kind of widget.",
 	"settings_group_by": "Group by",

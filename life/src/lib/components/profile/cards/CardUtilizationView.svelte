@@ -99,11 +99,11 @@
 
 	// Upgraded cards are far harder to fill in than level 0 ones, so they can be set apart.
 	const starts = profileStarts();
-	// A closer view of fewer cards: always by class to start.
-	let groupBy = $state<'class' | 'product'>('class');
+	// A player card showcase: a closer view of fewer cards, starting as the profile's settings say.
+	let groupBy = $state<'class' | 'product'>(starts.showcaseGroupBy);
 	/** What the checkbox was set to; null leaves it as it starts. */
 	let splitPicked = $state<boolean | null>(null);
-	const splitLevels = $derived(splitPicked ?? starts.splitLevels);
+	const splitLevels = $derived(splitPicked ?? starts.showcaseSplitLevels);
 	const canSplit = $derived(
 		!scans && shown.some((i) => !i.card.xp) && shown.some((i) => (i.card.xp ?? 0) > 0)
 	);

@@ -186,6 +186,10 @@
 	let investigatorsGroupBy = $state<UsageGroupBy>(
 		untrack(() => initialSettings.checkboxes.investigatorsGroupBy)
 	);
+	let showcaseSplitLevels = $state(untrack(() => initialSettings.checkboxes.showcaseSplitLevels));
+	let showcaseGroupBy = $state<UsageGroupBy>(
+		untrack(() => initialSettings.checkboxes.showcaseGroupBy)
+	);
 	const GROUP_BY_CHOICES: { value: UsageGroupBy; label: string }[] = [
 		{ value: 'product', label: m.settings_group_by_product() },
 		{ value: 'class', label: m.settings_group_by_class() }
@@ -260,7 +264,9 @@
 	const GROUP_BYS: UsageGroupBy[] = ['product', 'class'];
 	const splitShot = (on: boolean, by: UsageGroupBy) => shot(`split-${onOff(on)}-${by}`);
 	const parallelShot = (on: boolean, by: UsageGroupBy) => shot(`parallel-${onOff(on)}-${by}`);
+	const showcaseShot = (on: boolean, by: UsageGroupBy) => shot(`showcase-${onOff(on)}-${by}`);
 	const SPLIT_SHOTS = BOTH.flatMap((on) => GROUP_BYS.map((by) => splitShot(on, by)));
+	const SHOWCASE_SHOTS = BOTH.flatMap((on) => GROUP_BYS.map((by) => showcaseShot(on, by)));
 	const PARALLEL_SHOTS = BOTH.flatMap((on) => GROUP_BYS.map((by) => parallelShot(on, by)));
 	/** Coverage awards on the Player Cards page (levels split) and the Investigators page: the awards
 	 *  given shown with stars only, then how every award shows. */
@@ -364,7 +370,14 @@
 			showPlayerCards,
 			showCountedDecks,
 			showCountedPlays,
-			checkboxes: { splitLevels, parallelApart, cardsGroupBy, investigatorsGroupBy },
+			checkboxes: {
+				splitLevels,
+				parallelApart,
+				cardsGroupBy,
+				investigatorsGroupBy,
+				showcaseSplitLevels,
+				showcaseGroupBy
+			},
 			chapterOneCardsOnly,
 			chapterTwoCardsOnly,
 			tabooVersions,
@@ -888,6 +901,31 @@
 					label={m.settings_group_by()}
 					choices={GROUP_BY_CHOICES}
 					bind:selectedValue={cardsGroupBy}
+					onChange={changed}
+				/>
+			</div>
+		</section>
+
+		<section>
+			<SectionSeparator title={m.settings_player_card_showcase_widgets_title()} />
+			<HelpParagraph>{m.settings_player_card_showcase_widgets_description()}</HelpParagraph>
+			<SettingPreviews>
+				<SettingPreview
+					src={showcaseShot(showcaseSplitLevels, showcaseGroupBy)}
+					variants={SHOWCASE_SHOTS}
+				/>
+			</SettingPreviews>
+			<div class="flex flex-col items-start gap-2">
+				<Checkbox
+					small
+					label={m.cards_usage_split_levels()}
+					bind:checked={showcaseSplitLevels}
+					onChange={changed}
+				/>
+				<RadioButtons
+					label={m.settings_group_by()}
+					choices={GROUP_BY_CHOICES}
+					bind:selectedValue={showcaseGroupBy}
 					onChange={changed}
 				/>
 			</div>

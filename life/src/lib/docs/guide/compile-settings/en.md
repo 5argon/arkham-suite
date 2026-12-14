@@ -161,9 +161,18 @@ Both are on to start.
 Some widgets show a large number of player cards as a grid of small colored tiles. These pick how they start on every page.
 
 - **Lv. 0 / Lv. 1~5** splits the cards by level. It starts unticked.
-- **Group by** starts the small card tiles of Player Card Usage grouped by product or by class. It is Product to start. The widgets with a closer view of fewer cards always start by class.
+- **Group by** starts the small card tiles of Player Card Usage grouped by product or by class. It is Product to start.
 
 ![Player Card Usage without and with the level split](./split-levels.webp)
+
+### Player Card Showcase Widgets Default View
+
+The player card showcase widgets show a smaller set of player cards as card squares, such as Tome Asset Usage or Fight, Investigate & Evade Spell Asset Usage. These pick how they start on every page.
+
+- **Lv. 0 / Lv. 1~5** splits the cards by level. It starts unticked.
+- **Group by** starts the cards grouped by product or by class. It is Class to start.
+
+![Tome Asset Usage without and with the level split](./showcase-levels.webp)
 
 ### Investigator Widgets Default View
 

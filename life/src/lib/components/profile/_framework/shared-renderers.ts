@@ -27,6 +27,8 @@ import {
 	levelBetween,
 	isMultiClass,
 	spellAssetWithAction,
+	spellEventAction,
+	spellEventWithAction,
 	spellAssetAction,
 	gainsResources,
 	givesPassiveBoost,
@@ -803,29 +805,90 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	xpCards: cardScanUtilization(hasTag('c-deck-progression')),
 	revisedCoreUpgrades: cardScanUtilization(upgradesRevisedCoreCard),
 	healingCards: cardUtilization(healsAny, () => ({
-		label: m.cards_extra_heals(),
+		label: m.cards_function_heals(),
 		choices: [
-			{ value: 'both', label: m.cards_extra_both(), has: healsAny },
-			{ value: 'damage', label: m.cards_extra_heals_damage(), has: healsDamage },
-			{ value: 'horror', label: m.cards_extra_heals_horror(), has: healsHorror }
+			{ value: 'both', label: m.cards_function_both(), has: healsAny },
+			{ value: 'damage', label: m.cards_function_heals_damage(), has: healsDamage },
+			{ value: 'horror', label: m.cards_function_heals_horror(), has: healsHorror }
 		]
 	})),
 	blessCurseCards: cardUtilization(anyOf(worksWithBless, worksWithCurse), () => ({
-		label: m.cards_extra_tokens(),
+		label: m.cards_function_tokens(),
 		choices: [
-			{ value: 'both', label: m.cards_extra_both(), has: anyOf(worksWithBless, worksWithCurse) },
-			{ value: 'bless', label: m.cards_extra_tokens_bless(), has: worksWithBless },
-			{ value: 'curse', label: m.cards_extra_tokens_curse(), has: worksWithCurse }
+			{ value: 'both', label: m.cards_function_both(), has: anyOf(worksWithBless, worksWithCurse) },
+			{ value: 'bless', label: m.cards_function_tokens_bless(), has: worksWithBless },
+			{ value: 'curse', label: m.cards_function_tokens_curse(), has: worksWithCurse }
 		]
 	})),
-	blessedCursedCards: cardUtilization(hasTrait('blessed', 'cursed'), () => ({
-		label: m.cards_extra_traits(),
-		choices: [
-			{ value: 'both', label: m.cards_extra_both(), has: hasTrait('blessed', 'cursed') },
-			{ value: 'blessed', label: m.cards_extra_traits_blessed(), has: hasTrait('blessed') },
-			{ value: 'cursed', label: m.cards_extra_traits_cursed(), has: hasTrait('cursed') }
-		]
-	})),
+	blessedCursedCards: cardUtilization(hasTrait('blessed', 'cursed')),
+	spellTraitCards: cardScanUtilization(hasTrait('spell')),
+	illicitTraitCards: cardScanUtilization(hasTrait('illicit')),
+	ritualTraitCards: cardScanUtilization(hasTrait('ritual')),
+	scienceTraitCards: cardScanUtilization(hasTrait('science')),
+	dreamlandsTraitCards: cardScanUtilization(hasTrait('dreamlands')),
+	auguryTraitCards: cardScanUtilization(hasTrait('augury')),
+	blessedTraitCards: cardScanUtilization(hasTrait('blessed')),
+	boldTraitCards: cardScanUtilization(hasTrait('bold')),
+	cursedTraitCards: cardScanUtilization(hasTrait('cursed')),
+	fatedTraitCards: cardScanUtilization(hasTrait('fated')),
+	pactTraitCards: cardScanUtilization(hasTrait('pact')),
+	policeTraitCards: cardScanUtilization(hasTrait('police')),
+	researchTraitCards: cardScanUtilization(hasTrait('research')),
+	supplyTraitCards: cardScanUtilization(hasTrait('supply')),
+	armorAssets: cardScanUtilization(typeWithTrait(CardType.Asset, 'armor')),
+	charmAssets: cardScanUtilization(typeWithTrait(CardType.Asset, 'charm')),
+	clothingAssets: cardScanUtilization(typeWithTrait(CardType.Asset, 'clothing')),
+	conditionAssets: cardScanUtilization(typeWithTrait(CardType.Asset, 'condition')),
+	connectionAssets: cardScanUtilization(typeWithTrait(CardType.Asset, 'connection')),
+	criminalAssets: cardScanUtilization(typeWithTrait(CardType.Asset, 'criminal')),
+	dreamlandsAssets: cardScanUtilization(typeWithTrait(CardType.Asset, 'dreamlands')),
+	illicitAssets: cardScanUtilization(typeWithTrait(CardType.Asset, 'illicit')),
+	itemAssets: cardScanUtilization(typeWithTrait(CardType.Asset, 'item')),
+	miskatonicAssets: cardScanUtilization(typeWithTrait(CardType.Asset, 'miskatonic')),
+	occultAssets: cardScanUtilization(typeWithTrait(CardType.Asset, 'occult')),
+	rangedAssets: cardScanUtilization(typeWithTrait(CardType.Asset, 'ranged')),
+	ritualAssets: cardScanUtilization(typeWithTrait(CardType.Asset, 'ritual')),
+	scienceAssets: cardScanUtilization(typeWithTrait(CardType.Asset, 'science')),
+	talentAssets: cardScanUtilization(typeWithTrait(CardType.Asset, 'talent')),
+	spellEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'spell')),
+	spellActionEvents: cardUtilization(
+		spellEventWithAction(BasicAction.Fight, BasicAction.Investigate, BasicAction.Evade),
+		() => ({
+			label: m.cards_asset_actions(),
+			flexible: true,
+			choices: [
+				{ value: 'all', label: m.cards_asset_actions_all(), has: () => true },
+				{
+					value: 'fight',
+					label: m.cards_asset_actions_fight(),
+					has: spellEventAction(BasicAction.Fight)
+				},
+				{
+					value: 'investigate',
+					label: m.cards_asset_actions_investigate(),
+					has: spellEventAction(BasicAction.Investigate)
+				},
+				{
+					value: 'evade',
+					label: m.cards_asset_actions_evade(),
+					has: spellEventAction(BasicAction.Evade)
+				}
+			]
+		})
+	),
+	fortuneEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'fortune')),
+	gambitEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'gambit')),
+	illicitEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'illicit')),
+	ritualEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'ritual')),
+	scienceEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'science')),
+	dreamlandsEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'dreamlands')),
+	favorEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'favor')),
+	serviceEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'service')),
+	spellSkills: cardScanUtilization(typeWithTrait(CardType.Skill, 'spell')),
+	itemEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'item')),
+	spiritAssetSkillCards: cardScanUtilization(allOf(anyOf(ofCardType(CardType.Asset), ofCardType(CardType.Skill)), hasTrait('spirit'))),
+	trickAssetSkillCards: cardScanUtilization(allOf(anyOf(ofCardType(CardType.Asset), ofCardType(CardType.Skill)), hasTrait('trick'))),
+	favorAssetSkillCards: cardScanUtilization(allOf(anyOf(ofCardType(CardType.Asset), ofCardType(CardType.Skill)), hasTrait('favor'))),
 	doomPlayCards: cardUtilization(hasTag('c-doom-play')),
 	passiveBoostAssets: cardUtilization(allOf(ofCardType(CardType.Asset), givesPassiveBoost)),
 	chargeAssets: cardUtilization(hasTag('uses-starting-charge')),
@@ -883,21 +946,21 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	parleyCards: cardUtilization(hasTag('c-parley')),
 	sealCards: cardUtilization(hasTag('c-seal')),
 	deckSearchCards: cardUtilization(hasTag('c-deck-search', 'deck-search-encounter'), () => ({
-		label: m.cards_extra_deck(),
+		label: m.cards_function_deck(),
 		choices: [
 			{
 				value: 'both',
-				label: m.cards_extra_both(),
+				label: m.cards_function_both(),
 				has: hasTag('c-deck-search', 'deck-search-encounter')
 			},
 			{
 				value: 'investigator',
-				label: m.cards_extra_deck_investigator(),
+				label: m.cards_function_deck_investigator(),
 				has: hasTag('c-deck-search')
 			},
 			{
 				value: 'encounter',
-				label: m.cards_extra_deck_encounter(),
+				label: m.cards_function_deck_encounter(),
 				has: hasTag('deck-search-encounter')
 			}
 		]
@@ -908,74 +971,74 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	effectCancelCards: cardUtilization(
 		hasTag('c-cancel-effect', 'cancel-chaos', 'c-ignore-effect', 'c-ignore-token'),
 		() => ({
-			label: m.cards_extra_kind(),
+			label: m.cards_function_kind(),
 			choices: [
 				{
 					value: 'both',
-					label: m.cards_extra_both(),
+					label: m.cards_function_both(),
 					has: hasTag('c-cancel-effect', 'cancel-chaos', 'c-ignore-effect', 'c-ignore-token')
 				},
 				{
 					value: 'cancel',
-					label: m.cards_extra_cancels(),
+					label: m.cards_function_cancels(),
 					has: hasTag('c-cancel-effect', 'cancel-chaos')
 				},
 				{
 					value: 'ignore',
-					label: m.cards_extra_ignores(),
+					label: m.cards_function_ignores(),
 					has: hasTag('c-ignore-effect', 'c-ignore-token')
 				}
 			]
 		})
 	),
 	tokenCancelCards: cardUtilization(hasTag('cancel-chaos', 'c-ignore-token'), () => ({
-		label: m.cards_extra_kind(),
+		label: m.cards_function_kind(),
 		choices: [
 			{
 				value: 'both',
-				label: m.cards_extra_both(),
+				label: m.cards_function_both(),
 				has: hasTag('cancel-chaos', 'c-ignore-token')
 			},
-			{ value: 'cancel', label: m.cards_extra_cancels(), has: hasTag('cancel-chaos') },
-			{ value: 'ignore', label: m.cards_extra_ignores(), has: hasTag('c-ignore-token') }
+			{ value: 'cancel', label: m.cards_function_cancels(), has: hasTag('cancel-chaos') },
+			{ value: 'ignore', label: m.cards_function_ignores(), has: hasTag('c-ignore-token') }
 		]
 	})),
 	tokenRevealCards: cardUtilization(hasTag('c-token-reveal'), () => ({
-		label: m.cards_extra_kind(),
+		label: m.cards_function_kind(),
 		choices: [
 			{
 				value: 'both',
-				label: m.cards_extra_both(),
+				label: m.cards_function_both(),
 				has: hasTag('c-token-reveal')
 			},
 			{
 				value: 'manual',
-				label: m.cards_extra_reveals_manual(),
+				label: m.cards_function_reveals_manual(),
 				has: hasTag('chaos-reveal-manual')
 			},
 			{
 				value: 'extra',
-				label: m.cards_extra_reveals_extra(),
+				label: m.cards_function_reveals_extra(),
 				has: hasTag('chaos-reveal-more')
 			}
 		]
 	})),
 	difficultyReductionCards: cardUtilization(hasTag('c-difficulty-reduction'), () => ({
-		label: m.cards_extra_reduces(),
+		label: m.cards_function_reduces(),
 		choices: [
 			{
 				value: 'both',
-				label: m.cards_extra_both(),
+				label: m.cards_function_both(),
 				has: hasTag('c-difficulty-reduction')
 			},
 			{
 				value: 'shroud',
-				label: m.cards_extra_reduces_shroud(),
+				label: m.cards_function_reduces_shroud(),
 				has: hasTag('location-shroud-reduction')
 			},
 			{
 				value: 'difficulty',
-				label: m.cards_extra_reduces_difficulty(),
+				label: m.cards_function_reduces_difficulty(),
 				has: hasTag(
 					'test-difficulty-reduce',
 					'enemy-value-fight-reduction',
@@ -989,15 +1052,19 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	evadePayoffCards: cardUtilization(isEvadePayoff),
 	damageCards: cardUtilization(hasTag('c-automatic-damage')),
 	failBenefitCards: cardUtilization(hasTag('c-fail-forward')),
-	evidenceCards: cardUtilization(hasTag('c-evidence')),
+	evidenceCards: cardScanUtilization(hasTag('c-evidence')),
 	firearmSupportCards: cardUtilization(hasTag('trait-support-firearm')),
 	...Object.fromEntries(ILLUSTRATORS.map((i) => [i.id, illustratorUsage(i)])),
-	specialistCards: widget(SpecialistCardsView, (c) => ({
-		specialistUsage: c.payload.specialistUsage,
-		roster: rosterOf(c).map((r) => r.card),
-		trackedProducts: pageProducts(c),
-		source: deckSource(c)
-	})),
+	specialistCards: {
+		...widget(SpecialistCardsView, (c) => ({
+			specialistUsage: c.payload.specialistUsage,
+			roster: rosterOf(c).map((r) => r.card),
+			trackedProducts: pageProducts(c),
+			source: deckSource(c)
+		})),
+		// Every Specialist card is neutral: of the class pages, only Neutral's has it.
+		skip: (c) => c.classFilter !== null && c.classFilter !== 'neutral'
+	},
 	charismaRelic: widget(CharismaRelicView, (c) => ({
 		cardStats: c.payload.cardStats,
 		insightDecks: c.payload.insightDecks,
@@ -1078,6 +1145,12 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	accessoryAssets: cardUtilization(hasSlot(Slot.Accessory)),
 	footwearAssets: cardScans(footwearCards),
 	resourceTalents: cardUtilization(isResourceTalent),
+	composureAssets: cardScanUtilization(typeWithTrait(CardType.Asset, 'composure')),
+	patronAllies: cardScanUtilization(allOf(isAlly, hasTrait('patron'))),
+	wayfarerAllies: cardScanUtilization(allOf(isAlly, hasTrait('wayfarer'))),
+	witchAllies: cardScanUtilization(allOf(isAlly, hasTrait('witch'))),
+	summonAllies: cardScanUtilization(allOf(isAlly, hasTrait('summon'))),
+	sorcererAllies: cardScanUtilization(allOf(isAlly, hasTrait('sorcerer'))),
 	bodyAssets: cardUtilization(hasSlot(Slot.Body)),
 	eventsByClass: ranksByClass('event'),
 	eventsByCost: ranksByCost('event'),
@@ -1088,6 +1161,9 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	dilemmaEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'dilemma')),
 	boldFatedEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'bold', 'fated')),
 	doubleEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'double')),
+	paradoxEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'paradox')),
+	trapEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'trap')),
+	upgradeEvents: cardScanUtilization(typeWithTrait(CardType.Event, 'upgrade')),
 	fastEvents: cardUtilization(isFastEvent),
 	fightEvents: cardUtilization(eventWithAction(BasicAction.Fight)),
 	evadeEvents: cardUtilization(eventWithAction(BasicAction.Evade)),

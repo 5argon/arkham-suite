@@ -2,7 +2,7 @@
 <script lang="ts">
 	import type { CardCode } from '@5argon/arkham-kohaku';
 	import type { CountedDecks } from '$lib/campaign/decks/deck-views';
-	import { SlotIcon } from '@5argon/arkham-icon';
+	import { ImageIconAssetSlots } from '@5argon/arkham-life-ui';
 	import type { topBySlot } from '$lib/campaign/decks/card-views';
 	import {
 		CardDeckCount,
@@ -40,7 +40,7 @@
 				<div class="min-w-0">
 					<SectionLabel variant="heading">
 						<span class="inline-flex items-center gap-1.5">
-							<span class="flex"><SlotIcon slot={col.slot} /></span>
+							<ImageIconAssetSlots slots={[col.slot]} />
 							{m.cards_slot({ slot: col.slot })}
 						</span>
 					</SectionLabel>

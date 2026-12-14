@@ -562,8 +562,8 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 		[
 			{
 				id: 'allyUsage',
-				slug: 'ally-asset-usage',
-				label: m.widget_ally_assets,
+				slug: 'ally-slot-asset-usage',
+				label: m.widget_ally_slot_asset_usage,
 				why: 'Allies, which these investigators build around.',
 				fullWidth: true
 			}
@@ -575,8 +575,8 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 		[
 			{
 				id: 'leoValueAllies',
-				slug: 'value-ally-usage',
-				label: m.widget_value_allies,
+				slug: 'value-ally-slot-asset-usage',
+				label: m.widget_value_ally_slot_asset_usage,
 				why: "He plays an Ally each turn for 1 less: allies whose health and sanity together are at least twice their printed cost (Guard Dog's 6 for 3), a missing one counting 0.",
 				fullWidth: true
 			},
@@ -1238,22 +1238,22 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 			},
 			{
 				id: 'charlieTwoIconAllies',
-				slug: 'two-icon-ally-usage',
-				label: m.widget_two_icon_allies,
+				slug: 'two-icon-ally-slot-asset-usage',
+				label: m.widget_two_icon_ally_slot_asset_usage,
 				why: 'Exhausting an Ally during a test gives +1, and +1 more for each of its icons that match the test: Ally assets with two or more icons for one skill, a wild counting for any.',
 				fullWidth: true
 			},
 			{
 				id: 'charlieCreatureAllies',
-				slug: 'creature-ally-usage',
-				label: m.widget_creature_allies,
+				slug: 'creature-ally-slot-asset-usage',
+				label: m.widget_creature_ally_slot_asset_usage,
 				why: 'Rod of Animalism adds 2 more ally slots, only for Creatures, and makes them cheaper: Creature Ally assets, which his deck takes of any class.',
 				fullWidth: true
 			},
 			{
 				id: 'charlieExhaustAllies',
-				slug: 'exhausting-ally-usage',
-				label: m.widget_exhausting_allies,
+				slug: 'exhausting-ally-slot-asset-usage',
+				label: m.widget_exhausting_ally_slot_asset_usage,
 				why: 'Bonnie Walsh readies another Ally after she exhausts: Ally assets with an ability that exhausts them, to use twice a round.',
 				fullWidth: true
 			}
@@ -1810,8 +1810,8 @@ export const INVESTIGATOR_MODULES: InvestigatorWidgetModule[] = [
 		[
 			{
 				id: 'darrellEvidence',
-				slug: 'evidence-card-usage',
-				label: m.widget_evidence_cards,
+				slug: 'uses-evidence-card-usage',
+				label: m.widget_uses_evidence_card_usage,
 				why: 'His Kodak and ability run on evidence: cards that hold evidence.',
 				fullWidth: true
 			},

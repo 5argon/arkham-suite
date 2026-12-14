@@ -640,8 +640,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'chargeAssets',
-		'charge-asset-usage',
-		m.widget_charge_assets,
+		'uses-charge-asset-usage',
+		m.widget_uses_charge_asset_usage,
 		'playerCards',
 		['cardsHome', 'cardsAsset'],
 		'cardsAsset',
@@ -649,8 +649,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'secretAssets',
-		'secret-asset-usage',
-		m.widget_secret_assets,
+		'uses-secret-asset-usage',
+		m.widget_uses_secret_asset_usage,
 		'playerCards',
 		['cardsHome', 'cardsAsset'],
 		'cardsAsset',
@@ -658,8 +658,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'ammoAssets',
-		'ammo-asset-usage',
-		m.widget_ammo_assets,
+		'uses-ammo-asset-usage',
+		m.widget_uses_ammo_asset_usage,
 		'playerCards',
 		['cardsHome', 'cardsAsset'],
 		'cardsAsset',
@@ -667,8 +667,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'supplyAssets',
-		'supply-asset-usage',
-		m.widget_supply_assets,
+		'uses-supply-asset-usage',
+		m.widget_uses_supply_asset_usage,
 		'playerCards',
 		['cardsHome', 'cardsAsset'],
 		'cardsAsset',
@@ -688,14 +688,14 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'xp-cards',
 		m.widget_xp_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
 		'revisedCoreUpgrades',
-		'revised-core-set-upgrades-from-other-products',
-		m.widget_revised_core_upgrades,
+		'core-set-upgrades-in-other-products-usage',
+		m.widget_core_set_upgrades_in_other_products,
 		'playerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',
@@ -706,8 +706,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'healing-card-usage',
 		m.widget_healing_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -715,8 +715,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'economy-card-usage',
 		m.widget_economy_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -724,8 +724,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'resource-gaining-card-usage',
 		m.widget_resource_gain_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -733,8 +733,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'discount-card-usage',
 		m.widget_discount_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -742,8 +742,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'bless-curse-card-usage',
 		m.widget_bless_curse_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -760,6 +760,168 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'improvised-trait-card-usage',
 		m.widget_improvised_cards,
 		'playerCards',
+		['cardsHome', 'cardsTraits'],
+		'cardsTraits',
+		wide
+	),
+	def(
+		'spellTraitCards',
+		'spell-trait-card-usage',
+		m.widget_spell_trait_card_usage,
+		'playerCards',
+		['cardsHome', 'cardsTraits'],
+		'cardsTraits',
+		wide
+	),
+	def(
+		'illicitTraitCards',
+		'illicit-trait-card-usage',
+		m.widget_illicit_trait_card_usage,
+		'playerCards',
+		['cardsHome', 'cardsTraits'],
+		'cardsTraits',
+		wide
+	),
+	def(
+		'ritualTraitCards',
+		'ritual-trait-card-usage',
+		m.widget_ritual_trait_card_usage,
+		'playerCards',
+		['cardsHome', 'cardsTraits'],
+		'cardsTraits',
+		wide
+	),
+	def(
+		'scienceTraitCards',
+		'science-trait-card-usage',
+		m.widget_science_trait_card_usage,
+		'playerCards',
+		['cardsHome', 'cardsTraits'],
+		'cardsTraits',
+		wide
+	),
+	def(
+		'dreamlandsTraitCards',
+		'dreamlands-trait-card-usage',
+		m.widget_dreamlands_trait_card_usage,
+		'playerCards',
+		['cardsHome', 'cardsTraits'],
+		'cardsTraits',
+		wide
+	),
+	def(
+		'auguryTraitCards',
+		'augury-trait-card-usage',
+		m.widget_augury_trait_card_usage,
+		'playerCards',
+		['cardsHome', 'cardsTraits'],
+		'cardsTraits',
+		wide
+	),
+	def(
+		'blessedTraitCards',
+		'blessed-trait-card-usage',
+		m.widget_blessed_trait_card_usage,
+		'playerCards',
+		['cardsHome', 'cardsTraits'],
+		'cardsTraits',
+		wide
+	),
+	def(
+		'boldTraitCards',
+		'bold-trait-card-usage',
+		m.widget_bold_trait_card_usage,
+		'playerCards',
+		['cardsHome', 'cardsTraits'],
+		'cardsTraits',
+		wide
+	),
+	def(
+		'cursedTraitCards',
+		'cursed-trait-card-usage',
+		m.widget_cursed_trait_card_usage,
+		'playerCards',
+		['cardsHome', 'cardsTraits'],
+		'cardsTraits',
+		wide
+	),
+	def(
+		'fatedTraitCards',
+		'fated-trait-card-usage',
+		m.widget_fated_trait_card_usage,
+		'playerCards',
+		['cardsHome', 'cardsTraits'],
+		'cardsTraits',
+		wide
+	),
+	def(
+		'pactTraitCards',
+		'pact-trait-card-usage',
+		m.widget_pact_trait_card_usage,
+		'playerCards',
+		['cardsHome', 'cardsTraits'],
+		'cardsTraits',
+		wide
+	),
+	def(
+		'policeTraitCards',
+		'police-trait-card-usage',
+		m.widget_police_trait_card_usage,
+		'playerCards',
+		['cardsHome', 'cardsTraits'],
+		'cardsTraits',
+		wide
+	),
+	def(
+		'researchTraitCards',
+		'research-trait-card-usage',
+		m.widget_research_trait_card_usage,
+		'playerCards',
+		['cardsHome', 'cardsTraits'],
+		'cardsTraits',
+		wide
+	),
+	def(
+		'supplyTraitCards',
+		'supply-trait-card-usage',
+		m.widget_supply_trait_card_usage,
+		'playerCards',
+		['cardsHome', 'cardsTraits'],
+		'cardsTraits',
+		wide
+	),
+	def(
+		'itemEvents',
+		'item-event-usage',
+		m.widget_item_event_usage,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'spiritAssetSkillCards',
+		'spirit-asset-skill-usage',
+		m.widget_spirit_asset_skill_usage,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'trickAssetSkillCards',
+		'trick-asset-skill-usage',
+		m.widget_trick_asset_skill_usage,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'favorAssetSkillCards',
+		'favor-asset-skill-usage',
+		m.widget_favor_asset_skill_usage,
+		'playerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',
 		wide
@@ -769,8 +931,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'gambit-trait-card-usage',
 		m.widget_gambit_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsTraits'],
+		'cardsTraits',
 		wide
 	),
 	def(
@@ -778,8 +940,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'fortune-trait-card-usage',
 		m.widget_fortune_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsTraits'],
+		'cardsTraits',
 		wide
 	),
 	def(
@@ -787,8 +949,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'doom-play-card-usage',
 		m.widget_doom_play_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -796,8 +958,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'agenda-doom-card-usage',
 		m.widget_agenda_doom_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -805,8 +967,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'phase-skipping-repeating-card-usage',
 		m.widget_phase_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -814,8 +976,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'treachery-handling-card-usage',
 		m.widget_treachery_handling_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -823,8 +985,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'tanking-archetype-card-usage',
 		m.widget_tanking_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -832,44 +994,44 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'mobility-archetype-card-usage',
 		m.widget_movement_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
 		'chargeSupportCards',
-		'charge-support-card-usage',
-		m.widget_charge_support_cards,
+		'uses-charge-support-card-usage',
+		m.widget_uses_charge_support_card_usage,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
 		'secretSupportCards',
-		'secret-support-card-usage',
-		m.widget_secret_support_cards,
+		'uses-secret-support-card-usage',
+		m.widget_uses_secret_support_card_usage,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
 		'ammoSupportCards',
-		'ammo-support-card-usage',
-		m.widget_ammo_support_cards,
+		'uses-ammo-support-card-usage',
+		m.widget_uses_ammo_support_card_usage,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
 		'supplySupportCards',
-		'supply-support-card-usage',
-		m.widget_supply_support_cards,
+		'uses-supply-support-card-usage',
+		m.widget_uses_supply_support_card_usage,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -877,8 +1039,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'asset-support-card-usage',
 		m.widget_asset_support_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -886,8 +1048,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'event-support-card-usage',
 		m.widget_event_support_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -895,8 +1057,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'skill-support-card-usage',
 		m.widget_skill_support_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -904,8 +1066,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'thorns-card-usage',
 		m.widget_thorns_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -913,8 +1075,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'hurt-payoff-card-usage',
 		m.widget_hurt_payoff_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -922,8 +1084,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'forbidden-card-usage',
 		m.widget_forbidden_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsKeywords'],
+		'cardsKeywords',
 		wide
 	),
 	def(
@@ -958,8 +1120,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'extra-action-card-usage',
 		m.widget_extra_action_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -967,8 +1129,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'draw-trigger-card-usage',
 		m.widget_draw_trigger_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -976,8 +1138,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'many-actions-payoff-card-usage',
 		m.widget_action_count_payoff_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -985,8 +1147,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'big-hand-card-usage',
 		m.widget_big_hand_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -994,8 +1156,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'hand-discarding-card-usage',
 		m.widget_hand_discard_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -1003,8 +1165,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'parley-card-usage',
 		m.widget_parley_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -1012,8 +1174,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'seal-card-usage',
 		m.widget_seal_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -1021,8 +1183,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'token-canceling-ignoring-card-usage',
 		m.widget_token_cancel_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -1030,8 +1192,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'token-revealing-card-usage',
 		m.widget_token_reveal_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -1039,8 +1201,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'effect-canceling-ignoring-card-usage',
 		m.widget_effect_cancel_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -1048,8 +1210,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'deck-search-card-usage',
 		m.widget_deck_search_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -1057,8 +1219,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'investigator-deck-draw-card-usage',
 		m.widget_deck_draw_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -1066,8 +1228,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'encounter-deck-look-card-usage',
 		m.widget_encounter_deck_look_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -1075,8 +1237,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'shroud-difficulty-reduction-card-usage',
 		m.widget_shroud_difficulty_reduction_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -1084,8 +1246,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'succeed-by-card-usage',
 		m.widget_succeed_by_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -1093,8 +1255,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'precision-card-usage',
 		m.widget_precision_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -1102,8 +1264,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'evade-payoff-card-usage',
 		m.widget_evade_payoff_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -1111,8 +1273,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'non-fight-damage-card-usage',
 		m.widget_damage_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -1120,17 +1282,17 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'fail-benefit-card-usage',
 		m.widget_fail_benefit_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
 		'evidenceCards',
-		'evidence-card-usage',
-		m.widget_evidence_cards,
+		'uses-evidence-card-usage',
+		m.widget_uses_evidence_card_usage,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -1138,8 +1300,8 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'firearm-support-card-usage',
 		m.widget_firearm_support_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
-		'cardsExtra',
+		['cardsHome', 'cardsFunction'],
+		'cardsFunction',
 		wide
 	),
 	def(
@@ -1147,7 +1309,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'specialist-cards',
 		m.widget_specialist_cards,
 		'playerCards',
-		['cardsHome', 'cardsExtra'],
+		['cardsHome', 'cardsExtra', 'cardClassDetail'],
 		'cardsExtra',
 		wide
 	),
@@ -1431,14 +1593,35 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	usage('tomeAssets', 'tome-asset-usage', m.widget_tome_assets, 'cardsAsset'),
 	usage('relicAssets', 'relic-asset-usage', m.widget_relic_assets, 'cardsAsset'),
 	usage('creatureAssets', 'creature-asset-usage', m.widget_creature_assets, 'cardsAsset'),
-	usage('handAssets', 'hand-asset-usage', m.widget_hand_assets, 'cardsAsset'),
-	usage('twoHandedAssets', 'two-handed-asset-usage', m.widget_two_handed_assets, 'cardsAsset'),
-	usage('arcaneAssets', 'arcane-asset-usage', m.widget_arcane_assets, 'cardsAsset'),
-	usage('allyAssets', 'ally-asset-usage', m.widget_ally_assets, 'cardsAsset'),
-	usage('accessoryAssets', 'accessory-asset-usage', m.widget_accessory_assets, 'cardsAsset'),
-	usage('bodyAssets', 'body-asset-usage', m.widget_body_assets, 'cardsAsset'),
+	usage('armorAssets', 'armor-asset-usage', m.widget_armor_asset_usage, 'cardsAsset'),
+	usage('charmAssets', 'charm-asset-usage', m.widget_charm_asset_usage, 'cardsAsset'),
+	usage('clothingAssets', 'clothing-asset-usage', m.widget_clothing_asset_usage, 'cardsAsset'),
+	usage('conditionAssets', 'condition-asset-usage', m.widget_condition_asset_usage, 'cardsAsset'),
+	usage('connectionAssets', 'connection-asset-usage', m.widget_connection_asset_usage, 'cardsAsset'),
+	usage('criminalAssets', 'criminal-asset-usage', m.widget_criminal_asset_usage, 'cardsAsset'),
+	usage('dreamlandsAssets', 'dreamlands-asset-usage', m.widget_dreamlands_asset_usage, 'cardsAsset'),
+	usage('illicitAssets', 'illicit-asset-usage', m.widget_illicit_asset_usage, 'cardsAsset'),
+	usage('itemAssets', 'item-asset-usage', m.widget_item_asset_usage, 'cardsAsset'),
+	usage('miskatonicAssets', 'miskatonic-asset-usage', m.widget_miskatonic_asset_usage, 'cardsAsset'),
+	usage('occultAssets', 'occult-asset-usage', m.widget_occult_asset_usage, 'cardsAsset'),
+	usage('rangedAssets', 'ranged-asset-usage', m.widget_ranged_asset_usage, 'cardsAsset'),
+	usage('ritualAssets', 'ritual-asset-usage', m.widget_ritual_asset_usage, 'cardsAsset'),
+	usage('scienceAssets', 'science-asset-usage', m.widget_science_asset_usage, 'cardsAsset'),
+	usage('handAssets', 'hand-slot-asset-usage', m.widget_hand_slot_asset_usage, 'cardsAsset'),
+	usage('twoHandedAssets', 'two-handed-slot-asset-usage', m.widget_two_handed_slot_asset_usage, 'cardsAsset'),
+	usage('arcaneAssets', 'arcane-slot-asset-usage', m.widget_arcane_slot_asset_usage, 'cardsAsset'),
+	usage('allyAssets', 'ally-slot-asset-usage', m.widget_ally_slot_asset_usage, 'cardsAsset'),
+	usage('accessoryAssets', 'accessory-slot-asset-usage', m.widget_accessory_slot_asset_usage, 'cardsAsset'),
+	usage('bodyAssets', 'body-slot-asset-usage', m.widget_body_slot_asset_usage, 'cardsAsset'),
 	usage('footwearAssets', 'footwear-asset-usage', m.widget_footwear_assets, 'cardsAsset'),
+	usage('talentAssets', 'talent-asset-usage', m.widget_talent_asset_usage, 'cardsAsset'),
 	usage('resourceTalents', 'resource-to-stats-talents', m.widget_resource_talents, 'cardsAsset'),
+	usage('composureAssets', 'composure-asset-usage', m.widget_composure_asset_usage, 'cardsAsset'),
+	usage('patronAllies', 'patron-ally-slot-asset-usage', m.widget_patron_ally_slot_asset_usage, 'cardsAsset'),
+	usage('wayfarerAllies', 'wayfarer-ally-slot-asset-usage', m.widget_wayfarer_ally_slot_asset_usage, 'cardsAsset'),
+	usage('witchAllies', 'witch-ally-slot-asset-usage', m.widget_witch_ally_slot_asset_usage, 'cardsAsset'),
+	usage('summonAllies', 'summon-ally-slot-asset-usage', m.widget_summon_ally_slot_asset_usage, 'cardsAsset'),
+	usage('sorcererAllies', 'sorcerer-ally-slot-asset-usage', m.widget_sorcerer_ally_slot_asset_usage, 'cardsAsset'),
 	ranking('eventsByClass', 'most-used-events-by-class', m.widget_events_by_class, 'cardsEvent'),
 	ranking('eventsByCost', 'most-used-events-by-cost', m.widget_events_by_cost, 'cardsEvent'),
 	usage('tacticEvents', 'tactic-event-usage', m.widget_tactic_events, 'cardsEvent'),
@@ -1448,6 +1631,24 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	usage('dilemmaEvents', 'dilemmas', m.widget_dilemma_events, 'cardsEvent'),
 	usage('boldFatedEvents', 'bold-fated-event-usage', m.widget_bold_fated_events, 'cardsEvent'),
 	usage('doubleEvents', 'double-event-usage', m.widget_double_events, 'cardsEvent'),
+	usage('paradoxEvents', 'paradox-event-usage', m.widget_paradox_event_usage, 'cardsEvent'),
+	usage('trapEvents', 'trap-event-usage', m.widget_trap_event_usage, 'cardsEvent'),
+	usage('upgradeEvents', 'upgrade-event-usage', m.widget_upgrade_event_usage, 'cardsEvent'),
+	usage('spellEvents', 'spell-event-usage', m.widget_spell_event_usage, 'cardsEvent'),
+	usage(
+		'spellActionEvents',
+		'fight-investigate-evade-spell-event-usage',
+		m.widget_fight_investigate_evade_spell_event_usage,
+		'cardsEvent'
+	),
+	usage('fortuneEvents', 'fortune-event-usage', m.widget_fortune_event_usage, 'cardsEvent'),
+	usage('gambitEvents', 'gambit-event-usage', m.widget_gambit_event_usage, 'cardsEvent'),
+	usage('illicitEvents', 'illicit-event-usage', m.widget_illicit_event_usage, 'cardsEvent'),
+	usage('ritualEvents', 'ritual-event-usage', m.widget_ritual_event_usage, 'cardsEvent'),
+	usage('scienceEvents', 'science-event-usage', m.widget_science_event_usage, 'cardsEvent'),
+	usage('dreamlandsEvents', 'dreamlands-event-usage', m.widget_dreamlands_event_usage, 'cardsEvent'),
+	usage('favorEvents', 'favor-event-usage', m.widget_favor_event_usage, 'cardsEvent'),
+	usage('serviceEvents', 'service-event-usage', m.widget_service_event_usage, 'cardsEvent'),
 	usage('fastEvents', 'fast-event-usage', m.widget_fast_events, 'cardsEvent'),
 	usage('fightEvents', 'fight-event-usage', m.widget_fight_events, 'cardsEvent'),
 	usage('evadeEvents', 'evade-event-usage', m.widget_evade_events, 'cardsEvent'),
@@ -1460,6 +1661,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	usage('fortuneSkills', 'fortune-skill-usage', m.widget_fortune_skills, 'cardsSkill'),
 	usage('gambitSkills', 'gambit-skill-usage', m.widget_gambit_skills, 'cardsSkill'),
 	usage('expertSkills', 'expert-skill-usage', m.widget_expert_skills, 'cardsSkill'),
+	usage('spellSkills', 'spell-skill-usage', m.widget_spell_skill_usage, 'cardsSkill'),
 	def(
 		'cardSlots',
 		'most-used-assets-by-slot',

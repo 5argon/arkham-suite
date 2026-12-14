@@ -227,6 +227,16 @@ export const spellAssetWithAction = (...actions: TestingBasicAction[]): CardFilt
 export const spellAssetAction = (...actions: TestingBasicAction[]): CardFilter =>
 	hasActionIn(isSpellAsset, ...actions);
 
+const isSpellEvent = (c: Card) => c.cardType === CardType.Event && traitsOf(c).includes('spell');
+
+/** A Spell event that is any of these actions, its own or a bonded Spell event's. */
+export const spellEventWithAction = (...actions: TestingBasicAction[]): CardFilter =>
+	ofType(CardType.Event, allOf(hasTrait('spell'), hasActionIn(isSpellEvent, ...actions)));
+
+/** One of these actions among Spell events, for a list already of them. */
+export const spellEventAction = (...actions: TestingBasicAction[]): CardFilter =>
+	hasActionIn(isSpellEvent, ...actions);
+
 /** Whether the printed resource cost is from `min` to `max`; a card with no cost, or X, never is. */
 export const costsBetween = (min: number, max: number): CardFilter =>
 	queried(

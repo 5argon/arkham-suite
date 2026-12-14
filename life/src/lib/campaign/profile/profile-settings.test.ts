@@ -252,7 +252,9 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 			splitLevels: false,
 			parallelApart: false,
 			cardsGroupBy: 'product',
-			investigatorsGroupBy: 'product'
+			investigatorsGroupBy: 'product',
+			showcaseSplitLevels: false,
+			showcaseGroupBy: 'class'
 		});
 		const on = JSON.stringify({
 			version: 1,
@@ -260,14 +262,18 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 				splitLevels: true,
 				parallelApart: 'yes',
 				cardsGroupBy: 'product',
-				investigatorsGroupBy: 'type'
+				investigatorsGroupBy: 'type',
+				showcaseSplitLevels: true,
+				showcaseGroupBy: 'product'
 			}
 		});
 		expect(resolveProfileSettings(on).checkboxes).toEqual({
 			splitLevels: true,
 			parallelApart: false,
 			cardsGroupBy: 'product',
-			investigatorsGroupBy: 'product'
+			investigatorsGroupBy: 'product',
+			showcaseSplitLevels: true,
+			showcaseGroupBy: 'product'
 		});
 	});
 
@@ -287,7 +293,7 @@ describe('resolveProfileSettings (per-campaign layouts)', () => {
 			expect(cardsHomeOffered).toContain(id);
 		}
 		const classOffered = sharedWidgetsForPane('cardClassDetail').map((w) => w.id);
-		for (const id of [...keywordsOffered, 'skillCards', 'level5Cards', 'specialistCards'])
+		for (const id of [...keywordsOffered, 'skillCards', 'level5Cards'])
 			expect(classOffered).not.toContain(id);
 	});
 

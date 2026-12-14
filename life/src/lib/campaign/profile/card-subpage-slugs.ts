@@ -6,7 +6,9 @@ export const CARD_SUBPAGE_SLUGS = [
 	'event',
 	'skill',
 	'keywords',
+	'traits',
 	'levels',
+	'function',
 	'extra',
 	'illustrator',
 	'multi-class'
