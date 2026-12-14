@@ -53,6 +53,6 @@ A card that left and came back later counts as replaced, at the version it first
 
 ### Purchase
 
-How many decks bought the card at an upgrade. The chart sorts the purchases by how much XP the deck had earned by the version that brought it in. Each deck that bought it says when.
+How many decks purchased the card at an upgrade. The chart sorts the purchases by how much XP the deck had earned by the version that brought it in. Each deck that purchased it says when.
 
 The XP earned by a version is what ArkhamDB recorded for each upgrade, the deck's starting XP and any change by hand included. Where it recorded none, it is the XP spent on that upgrade.

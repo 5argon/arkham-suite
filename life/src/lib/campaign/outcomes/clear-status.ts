@@ -294,8 +294,6 @@ export interface ReturnToShare {
 export interface WinLossRecord extends WinLossDifficultyRecord {
 	family: string;
 	name: string;
-	/** Plays with no ending recorded yet. */
-	inProgress: number;
 	byDifficulty: Record<string, WinLossDifficultyRecord>;
 	/** Present when Return-to plays are combined into this campaign and some were recorded. */
 	returnTo?: ReturnToShare;
@@ -330,7 +328,6 @@ export function buildWinLossRecord(
 			losses: 0,
 			special: 0,
 			best: 0,
-			inProgress: 0,
 			byDifficulty: {}
 		};
 		for (const rec of recs) {
@@ -348,7 +345,7 @@ export function buildWinLossRecord(
 				row[WIN_LOSS_FIELD[state]] += 1;
 				t[WIN_LOSS_FIELD[state]] += 1;
 				if (index !== undefined) refs[WIN_LOSS_FIELD[state]].push(index);
-			} else row.inProgress += 1;
+			}
 			if (playReachedBest(own, rec.recorded, rec)) {
 				row.best += 1;
 				t.best += 1;

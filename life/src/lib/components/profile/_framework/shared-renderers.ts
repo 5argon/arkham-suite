@@ -1,5 +1,6 @@
 import { BasicAction, CardType, Product, Slot } from '@5argon/arkham-kohaku';
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
+import { baseFamilyOf, familyOf } from '$lib/campaign/records/campaign-family';
 import { mergeStandaloneUsage } from '$lib/campaign/outcomes/standalone-usage';
 import type { RewardUnlock } from '$lib/campaign/rewards/rewards';
 import { challengeFor } from '$lib/campaign/profile/widgets/standalone/layout';
@@ -40,7 +41,6 @@ import {
 	covenantCards,
 	trackedSpotlights,
 	maskCards,
-	eoteLevelOneSkills,
 	multiClassTalents,
 	synergyCards,
 	footwearCards,
@@ -50,6 +50,10 @@ import {
 	healsDamage,
 	healsHorror,
 	healsAny,
+	supportsAssets,
+	supportsEvents,
+	supportsSkills,
+	upgradesRevisedCoreCard,
 	isEvadePayoff,
 	isResourceTalent,
 	isTarot,
@@ -87,6 +91,7 @@ import {
 import { pageProducts } from './tracked-chapter';
 import { widget, type RenderContext, type WidgetRenderer } from './widget-renderer';
 import AllAchievements from '../campaigns/AllAchievements.svelte';
+import DeadlyWeaknessesView from '../cards/DeadlyWeaknessesView.svelte';
 import TraumaTallyView from '../campaigns/TraumaTallyView.svelte';
 import WinLossRecordView from '../campaigns/WinLossRecordView.svelte';
 import ProfileAchievements from '../campaigns/campaign/ProfileAchievements.svelte';
@@ -174,7 +179,6 @@ import PlayerCardUsageView from '../cards/PlayerCardUsageView.svelte';
 import CardSetView from '../cards/CardSetView.svelte';
 import CardStaplesView from '../cards/CardStaplesView.svelte';
 import XpSpendingView from '../cards/XpSpendingView.svelte';
-import DeckIconsView from '../decks/DeckIconsView.svelte';
 import InvestigatorCareerView from '../investigators/InvestigatorCareerView.svelte';
 import InvestigatorUsageView from '../investigators/InvestigatorUsageView.svelte';
 import InvestigatorVersionsView from '../investigators/InvestigatorVersionsView.svelte';
@@ -401,7 +405,9 @@ const spotlightWidgets = Object.fromEntries(
 	Object.entries(SPOTLIGHT_WIDGETS).map(([id, w]) => [
 		id,
 		widget(CardSpotlightView, (c) => {
-			const spotlights = w.spotlights();
+			const spotlights = w.tracked
+				? trackedSpotlights(w.spotlights(), c.payload.cardStats, pageProducts(c))
+				: w.spotlights();
 			return {
 				spotlights,
 				cols: w.cols,
@@ -438,6 +444,26 @@ const traumaDecks = (c: RenderContext) => {
 			: source.decks,
 		source,
 		name: c.investigator ? investigatorName(c.investigator) : null
+	};
+};
+
+/** The campaign decks for the deaths and insanities tally: those of the page's campaign on its page,
+ *  a Return-to box's with its original's when they are combined. */
+const campaignTraumaDecks = (c: RenderContext) => {
+	const source = deckSource(c);
+	const merge = c.payload.settings.combineReturnTo;
+	const familyOfDeck = (code: string): string => {
+		const log = getCampaignLog(code);
+		return log ? (merge ? baseFamilyOf(log) : familyOf(log)) : code;
+	};
+	return {
+		decks: source.decks.filter(
+			(d) =>
+				d.source === 'campaign' &&
+				!!d.campaign &&
+				(!c.family || familyOfDeck(d.campaign.campaignCode) === c.family)
+		),
+		source
 	};
 };
 
@@ -615,7 +641,11 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		})),
 		skip: (c) => !c.slice(c.payload.calendar).length
 	},
-	traumaTally: widget(TraumaTallyView, (c) => ({ tally: c.payload.traumaTally, family: c.family })),
+	traumaTally: {
+		...widget(TraumaTallyView, campaignTraumaDecks),
+		// Without trauma, death and insanity the decks carry no ends.
+		skip: (c) => !c.payload.settings.showTrauma
+	},
 	winLossRecord: {
 		...widget(
 			WinLossRecordView,
@@ -769,9 +799,9 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	tarotCards: cardUtilization(isTarot),
 	multiClassTalents: cardScans(multiClassTalents),
 	maskCards: cardScans(maskCards, 6),
-	eoteLevelOneSkills: cardScans(eoteLevelOneSkills),
 	synergyCards: cardScans(synergyCards, 6),
 	xpCards: cardScanUtilization(hasTag('c-deck-progression')),
+	revisedCoreUpgrades: cardScanUtilization(upgradesRevisedCoreCard),
 	healingCards: cardUtilization(healsAny, () => ({
 		label: m.cards_extra_heals(),
 		choices: [
@@ -808,6 +838,9 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 	secretSupportCards: cardScanUtilization(hasTag('uses-support-secret')),
 	ammoSupportCards: cardScanUtilization(hasTag('uses-support-ammo')),
 	supplySupportCards: cardScanUtilization(hasTag('uses-support-supply')),
+	assetSupportCards: cardScanUtilization(supportsAssets),
+	eventSupportCards: cardScanUtilization(supportsEvents),
+	skillSupportCards: cardScanUtilization(supportsSkills),
 	thornsCards: cardUtilization(hasTag('c-thorns')),
 	hurtPayoffCards: cardUtilization(isHurtPayoff),
 	bigHandCards: cardUtilization(hasTag('c-big-hand')),
@@ -831,6 +864,15 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 		// Only the taboo version is cheaper, so it shows only while that version counts.
 		skip: (c) => c.payload.settings.tabooVersions === 'regular'
 	},
+	deadlyWeaknesses: widget(DeadlyWeaknessesView, (c) => {
+		const source = deckSource(c);
+		return {
+			// The Campaign Archive's: campaigns and standalones, never a detached deck.
+			decks: source.decks.filter((d) => d.source !== 'detached'),
+			source,
+			showTrauma: c.payload.settings.showTrauma
+		};
+	}),
 	tabooCostlierCards: {
 		...cardScanUtilization(isTabooCostlier),
 		skip: (c) => c.payload.settings.tabooVersions === 'regular'
@@ -1089,7 +1131,6 @@ export const SHARED_RENDERERS: Record<string, WidgetRenderer> = {
 			return scope ? { scope, query: '' } : null;
 		}
 	},
-	deckIcons: widget(DeckIconsView, (c) => ({ totals: scopedSums(c.payload, scopeOf(c)).totals })),
 
 	investigatorCareer: widget(InvestigatorCareerView, (c) => ({
 		sums: scopedSums(c.payload, scopeOf(c)),

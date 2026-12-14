@@ -1,9 +1,15 @@
 import {
+	clueSkills,
 	coreCantripCards,
 	coreNeutralL0Cards,
 	coreNeutralSkillUpgradeCards,
+	damageSkills,
 	desperateCards,
+	dwlLevelThreePermanents,
+	eoteLevelOneSkills,
 	innateCards,
+	ptcLevelZeroClassSkills,
+	tdeBasicActionSkills,
 	spotlightCopies,
 	type InsightRowDef,
 	type SpotlightCard
@@ -14,6 +20,8 @@ export interface SpotlightWidget {
 	spotlights: () => SpotlightCard[];
 	rows: (spotlights: SpotlightCard[]) => InsightRowDef[];
 	cols?: number;
+	/** Only the cards of a tracked product show. */
+	tracked?: boolean;
 }
 
 const named = (spotlights: SpotlightCard[], name: string) =>
@@ -62,6 +70,27 @@ export const SPOTLIGHT_WIDGETS: Record<string, SpotlightWidget> = {
 	desperateCards: { spotlights: desperateCards, rows: usedEach },
 	innateCards: { spotlights: innateCards, rows: usedEach },
 	coreNeutralSkillUpgrades: { spotlights: coreNeutralSkillUpgradeCards, rows: usedEach },
+	eoteLevelOneSkills: { spotlights: eoteLevelOneSkills, rows: usedEach, cols: 5, tracked: true },
+	tdeBasicActionSkills: {
+		spotlights: tdeBasicActionSkills,
+		rows: usedEach,
+		cols: 3,
+		tracked: true
+	},
+	clueSkills: { spotlights: clueSkills, rows: usedEach, cols: 6, tracked: true },
+	damageSkills: { spotlights: damageSkills, rows: usedEach, cols: 7, tracked: true },
+	ptcLevelZeroClassSkills: {
+		spotlights: ptcLevelZeroClassSkills,
+		rows: usedEach,
+		cols: 6,
+		tracked: true
+	},
+	dwlLevelThreePermanents: {
+		spotlights: dwlLevelThreePermanents,
+		rows: usedEach,
+		cols: 5,
+		tracked: true
+	},
 	coreSetNeutralSkills: {
 		spotlights: coreCantripCards,
 		rows: () => [cantrips(3, m.cards_skill_three_different), cantrips(4, m.cards_skill_all_four)]

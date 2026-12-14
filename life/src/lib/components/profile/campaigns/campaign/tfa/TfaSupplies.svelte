@@ -42,7 +42,7 @@
 		const decks = playCountedDecks(profile?.payload, bought?.buyers[id]?.[when] ?? []);
 		return {
 			title,
-			summary: m.campaign_tfa_supplies_bought_by({
+			summary: m.campaign_tfa_supplies_purchased_by({
 				count: decks.listed.length + decks.hidden
 			}),
 			decks

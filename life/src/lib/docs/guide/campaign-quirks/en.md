@@ -87,13 +87,13 @@ Many widgets here rebuild a play from pieces. The more you answer, the fewer gap
   after each story scenario; otherwise the poisoning has no scenario.
 - **Supply points left unspent** count each investigator's points (10, 7, 5 or 4 at the start and 8,
   5, 4 or 3 at Threads of Fate, by the number of investigators) less what the Extra answer says they
-  bought. Only the purchases with an answer count.
+  purchased. Only the purchases with an answer count.
 - **He's Got a Point** and **Valusia Sounds Great** are ticked by hand, but saving the Yithians
   (R3) or the serpents (R2) at Shattered Aeons earns them without a tick. Siding with Alejandro or
   Ichtaca and losing still needs the tick.
-- **Who Needs Any of This Junk?** is read from the supplies of every investigator: none bought, in a
+- **Who Needs Any of This Junk?** is read from the supplies of every investigator: none purchased, in a
   won campaign. Return to The Forgotten Age's Sticky Goop, Key of Eztli and Mysterious Scepter are
-  earned, not bought, and don't count.
+  earned, not purchased, and don't count.
 - **We Have an Understanding** is ticked by hand, since damage on the Harbinger can be healed off.
   Ticking it warns of a missing prerequisite when the log shows damage left on the Harbinger.
 - **Watch Them Unravel** is read from Threads of Fate's four act decks: Alejandro rescued, the relic

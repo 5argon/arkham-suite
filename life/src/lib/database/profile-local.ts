@@ -55,7 +55,6 @@ import {
 } from '$lib/campaign/outcomes/standalone-archives';
 import type { StandaloneEntry } from '$lib/campaign/records/recorded-state';
 import { standaloneResolvedEntries } from '$lib/campaign/outcomes/standalone-logs';
-import { buildTraumaTally, attributeTraumaInvestigators } from '$lib/campaign/outcomes/trauma';
 import { buildBespoke } from '$lib/campaign/campaigns/registry';
 import { investigatorCampaignsOf } from '$lib/campaign/records/investigator-campaigns';
 import {
@@ -744,7 +743,6 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 		standaloneModeOnlyBespoke: apart ? buildStandaloneBespoke(standaloneModePlays) : {},
 		rewards: buildRewards([...records, ...standalonePlays.map((p) => p.rec)]),
 		logSheets: buildLogSheets(doc, scope),
-		traumaTally: buildTraumaTally(records, mergeReturnTo),
 		campaignBespoke: buildBespoke(records, { mergeReturnTo }),
 		specialInteractions: buildSpecialInteractions(records, mergeReturnTo),
 		playOutcomes: buildPlayOutcomes(records, mergeReturnTo)
@@ -1234,13 +1232,6 @@ export function assemblePayload(
 		subject,
 		soloView,
 		summary: buildProfileSummary(seg.logs, seg.cards, history.investigatorCareers.length),
-		traumaTally: {
-			...seg.logs.traumaTally,
-			perInvestigator: attributeTraumaInvestigators(
-				seg.logs.traumaTally.events,
-				investigatorsByCampaign
-			)
-		},
 		specialInteractions: resolveSpecialInteractions(
 			seg.logs.specialInteractions,
 			investigatorsByCampaign,

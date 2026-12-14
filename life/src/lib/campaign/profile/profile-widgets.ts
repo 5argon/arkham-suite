@@ -2,7 +2,15 @@
  *  own. */
 import type { CardCode } from '@5argon/arkham-kohaku';
 import { getCampaignLog } from '@5argon/arkham-campaign-data';
-import { shows, type PaneId, type ProfileRow, type ProfileSettings } from './profile-settings';
+import {
+	freshDefaultPanes,
+	SHARED_PANES,
+	shows,
+	type PaneId,
+	type ProfileRow,
+	type ProfileSettings,
+	type SharedPaneId
+} from './profile-settings';
 import {
 	full,
 	type CampaignWidgetModule,
@@ -90,8 +98,43 @@ export function isSharedWidget(w: WidgetDef): boolean {
 	return !w.campaign && !w.standalone && !w.investigators;
 }
 
+let _layoutOrder: Map<string, Map<string, number>> | null = null;
+/** Each shared pane's widgets in its default layout's order. */
+function layoutOrder(): Map<string, Map<string, number>> {
+	if (_layoutOrder) return _layoutOrder;
+	const panes = freshDefaultPanes();
+	_layoutOrder = new Map(
+		SHARED_PANES.map((pane) => [
+			pane,
+			new Map(
+				panes[pane]
+					.flatMap((r) => (r.kind === 'full' ? [r.slot] : [r.left, r.right]))
+					.flatMap((slot, i) => (slot ? [[slot.id, i] as const] : []))
+			)
+		])
+	);
+	return _layoutOrder;
+}
+
+/** The shared widgets a pane offers, in the order of its default layout; the ones it doesn't place
+ *  follow in the order of their own page, the pages in their order. */
 export function sharedWidgetsForPane(pane: PaneId): WidgetDef[] {
-	return WIDGET_CATALOGUE.filter((w) => isSharedWidget(w) && w.panes.includes(pane));
+	const order = layoutOrder();
+	const own = order.get(pane);
+	const rank = (w: WidgetDef): [number, number, number] => {
+		const here = own?.get(w.id);
+		if (here !== undefined) return [0, here, 0];
+		const home = w.primaryPane as SharedPaneId;
+		return [1, SHARED_PANES.indexOf(home), order.get(home)?.get(w.id) ?? Infinity];
+	};
+	return WIDGET_CATALOGUE.map((w, i) => ({ w, i }))
+		.filter(({ w }) => isSharedWidget(w) && w.panes.includes(pane))
+		.map(({ w, i }) => ({ w, key: [...rank(w), i] }))
+		.sort((a, b) => {
+			for (let k = 0; k < a.key.length; k++) if (a.key[k] !== b.key[k]) return a.key[k] - b.key[k];
+			return 0;
+		})
+		.map(({ w }) => w);
 }
 
 function bespokeWidgetsForCampaign(slug: string): WidgetDef[] {

@@ -52,7 +52,7 @@
 		<span class="{size} {tone} inline-flex w-[1.25em] shrink-0 items-center justify-center">
 			<span
 				class="inline-flex size-[0.95em] items-center justify-center rounded-full border-[0.09em] border-current"
-				><span class="text-[0.55em] leading-none font-bold tabular-nums">{number}</span></span
+				><span class="number text-[0.55em] leading-none font-bold tabular-nums">{number}</span></span
 			>
 		</span>
 	{:else if kind && outcomes.campaign}
@@ -66,3 +66,11 @@
 </span>
 
 <HoverTip {tip} />
+
+<style>
+	/* The digits' own height, not the font's line box, is what the circle centers: the serif's digits
+	   sit low in their line box. */
+	.number {
+		text-box: trim-both cap alphabetic;
+	}
+</style>

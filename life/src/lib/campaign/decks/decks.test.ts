@@ -105,7 +105,7 @@ import {
 	eligibilityAccumulator,
 	multiClassAccessAccumulator
 } from './insight-scan';
-import { commitIcons, countedDecks, deckListing, perList } from './deck-views';
+import { countedDecks, deckListing, perList } from './deck-views';
 import {
 	investigatorUsage,
 	decksByClass,
@@ -1263,14 +1263,8 @@ describe('deck views', () => {
 			totals: { ...emptyDeckTotals(), withList: size ? 1 : 0, size }
 		}) as DeckHistoryEntry;
 
-	it('averages the commit icons over the lists', () => {
-		const totals = {
-			...emptyDeckTotals(),
-			withList: 2,
-			size: 60,
-			commitIcons: [10, 20, 30, 40, 5] as [number, number, number, number, number]
-		};
-		expect(commitIcons(totals)[3]).toEqual({ icon: 'agility', count: 20 });
+	it('averages over the lists, none without one', () => {
+		expect(perList(60, { ...emptyDeckTotals(), withList: 2, size: 60 })).toBe(30);
 		expect(perList(5, emptyDeckTotals())).toBeNull();
 	});
 

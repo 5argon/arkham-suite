@@ -187,11 +187,6 @@ function listTotals(slots: Map<CardCode, number>): DeckTotals {
 		const c = cardByCode(code);
 		if (!c || !isDeckCard(c) || c.permanent) continue;
 		t.size += qty;
-		t.commitIcons[0] += (c.skillWillpower ?? 0) * qty;
-		t.commitIcons[1] += (c.skillIntellect ?? 0) * qty;
-		t.commitIcons[2] += (c.skillCombat ?? 0) * qty;
-		t.commitIcons[3] += (c.skillAgility ?? 0) * qty;
-		t.commitIcons[4] += (c.skillWild ?? 0) * qty;
 	}
 	return t;
 }

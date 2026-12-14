@@ -14,6 +14,12 @@ export interface DeckTrauma {
 	/** Mental trauma at the campaign's end. */
 	mental?: number;
 	end?: DeckEnd;
+	/** The end is worked out from trauma reaching the investigator's health or sanity, not recorded.
+	 *  Set only on an effective trauma (`withImpliedEnd`), never stored. */
+	limitReached?: true;
+	/** Its trauma reached both the investigator's health and sanity, so it counts as both killed and
+	 *  driven insane. Set with `limitReached`, never stored. */
+	bothLimits?: true;
 }
 
 /** The most trauma of a kind recorded. */
@@ -60,5 +66,8 @@ export function withImpliedEnd(
 ): DeckTrauma {
 	if (trauma.end) return trauma;
 	const end = impliedEnd(trauma, health, sanity);
-	return end ? { ...trauma, end } : trauma;
+	if (!end) return trauma;
+	const both =
+		!!health && !!sanity && (trauma.physical ?? 0) >= health && (trauma.mental ?? 0) >= sanity;
+	return { ...trauma, end, limitReached: true, ...(both ? { bothLimits: true as const } : {}) };
 }

@@ -137,11 +137,11 @@ export const SINGLE_CARD_RENDERERS: Record<string, WidgetRenderer> = {
 				moved: t.bought,
 				bands: t.bands,
 				movedLabel: m.cards_single_bought(),
-				empty: m.cards_single_bought_none(),
+				empty: m.cards_single_purchased_none(),
 				chartLabel: m.cards_single_purchase_chart(),
 				at: (d: DeckHistoryEntry) =>
-					m.cards_single_bought_at({ xp: earnedAt(d, d.cardsIn?.[code(c)]) }),
-				listTitle: m.cards_single_bought_list(),
+					m.cards_single_purchased_at({ xp: earnedAt(d, d.cardsIn?.[code(c)]) }),
+				listTitle: m.cards_single_purchased_list(),
 				campaigns: campaignsShown(c)
 			};
 		}),

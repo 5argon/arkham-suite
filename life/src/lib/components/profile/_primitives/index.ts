@@ -2,6 +2,7 @@ export { default as AchievementMark } from './AchievementMark.svelte';
 export { default as BarList } from './BarList.svelte';
 export { default as CardDeckCount } from './CardDeckCount.svelte';
 export { default as CardLineList } from './CardLineList.svelte';
+export { default as CardScan } from './CardScan.svelte';
 export { default as CardScanWall } from './CardScanWall.svelte';
 export { default as CardSquares, type CardSquareItem } from './CardSquares.svelte';
 export { default as CardThumb } from './CardThumb.svelte';

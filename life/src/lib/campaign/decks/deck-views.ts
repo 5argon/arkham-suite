@@ -56,19 +56,6 @@ export function perList(sum: number, totals: DeckTotals): number | null {
 	return totals.withList ? Math.round((sum / totals.withList) * 10) / 10 : null;
 }
 
-/** The commit icons, in the order `DeckTotals.commitIcons` holds them. */
-const COMMIT_ICONS = ['willpower', 'intellect', 'combat', 'agility', 'wild'] as const;
-
-/** The commit icons an average list of the totals carries, to one decimal. */
-export function commitIcons(
-	totals: DeckTotals
-): { icon: (typeof COMMIT_ICONS)[number]; count: number }[] {
-	return COMMIT_ICONS.map((icon, i) => ({
-		icon,
-		count: perList(totals.commitIcons[i], totals) ?? 0
-	}));
-}
-
 /** One investigator's decks as a list: those of a listed campaign or of none (detached decks), and how
  *  many are left out. */
 export interface DeckListing {

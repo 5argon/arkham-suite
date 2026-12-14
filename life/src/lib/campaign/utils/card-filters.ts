@@ -857,6 +857,116 @@ export const givesPassiveBoost = hasTagWhere(
 	{ action: '' }
 );
 
+let _revisedCoreLevels: Map<string, Set<number>> | null = null;
+/** Each Revised Core Set player card's name, with the levels the box prints it at. */
+function revisedCoreLevels(): Map<string, Set<number>> {
+	if (_revisedCoreLevels) return _revisedCoreLevels;
+	const levels = new Map<string, Set<number>>();
+	for (const c of canonPlayerCards()) {
+		if (c.product !== Product.RevisedCoreSet || typeof c.xp !== 'number') continue;
+		const set = levels.get(c.name) ?? new Set<number>();
+		set.add(c.xp);
+		levels.set(c.name, set);
+	}
+	return (_revisedCoreLevels = levels);
+}
+
+/** An upgrade of a Revised Core Set card from another product, at a level the box doesn't print:
+ *  Dodge (2), Lucky! (3), but not Lucky! (2), which comes in the box. */
+export const upgradesRevisedCoreCard: CardFilter = (c) => {
+	if (c.product === Product.RevisedCoreSet || typeof c.xp !== 'number') return false;
+	const levels = revisedCoreLevels().get(c.name);
+	return !!levels && c.xp > Math.min(...levels) && !levels.has(c.xp);
+};
+
+/** The tags whose `cardType` says which type of card they work with: playing one, putting one into
+ *  play, reacting to one being played, or caring about a trait of that type ("[[Spell]] event"). */
+const CARD_TYPE_TAGS = [
+	'play-area-play-from-hand',
+	'play-area-into-play-from-hand',
+	'play-area-into-play-from-deck',
+	'play-area-into-play-from-discard',
+	'play-area-play-from-other-zone',
+	'play-area-play-ignoring-cost',
+	'timing-after-play-card',
+	...[
+		'tome',
+		'firearm',
+		'melee',
+		'ranged',
+		'spell',
+		'insight',
+		'tactic',
+		'relic',
+		'spirit',
+		'practiced',
+		'innate',
+		'illicit',
+		'supply',
+		'weapon',
+		'science',
+		'ally',
+		'trick',
+		'item',
+		'fortune',
+		'charm',
+		'armor',
+		'tool',
+		'talent',
+		'tarot'
+	].map((trait) => `trait-support-${trait}`)
+];
+
+/** Works with cards of this type, by a tag that names the type. */
+const namesCardType = (cardType: 'asset' | 'event' | 'skill'): CardFilter =>
+	hasTagWhere(CARD_TYPE_TAGS, { cardType });
+
+/** Works with other assets: on one in play (Trusted, Tool Belt), bringing one back from the discard
+ *  pile (Scavenging), more slots for them (Bandolier, Astral Mirror) or a kind of them taking none
+ *  (Detective's Colt 1911s), or playing, fetching or caring about a kind of asset (Prepared for the
+ *  Worst). Not a card giving itself away (Hatchet) or sharing or freeing its own slot (Sled Dog,
+ *  Sacrificial Doll). */
+export const supportsAssets = anyOf(
+	hasTag(
+		'c-needs-asset',
+		'recursion-asset',
+		'buff-asset-health',
+		'buff-asset-sanity',
+		'c-additional-slot',
+		'slot-convert'
+	),
+	hasTagWhere('slot-ignore', { restrictedToTrait: { not: '' } }),
+	namesCardType('asset')
+);
+
+/** Works with other events: bringing one back (Hunter's Instinct), playing one from elsewhere (Eidetic
+ *  Memory), reacting to one being played (Ritual Dagger), or caring about a kind of event. */
+export const supportsEvents = anyOf(
+	hasTag('recursion-event', 'remote-play-event'),
+	namesCardType('event')
+);
+
+/** Works with other skills: committing them from elsewhere (Copycat, Written in the Stars) or to
+ *  another investigator's test (Bestow Resolve), caring how many are committed, bringing one back (Try
+ *  and Try Again), adding icons to a committed card (Moon Pendant), or caring about a kind of skill
+ *  (Practice Makes Perfect). On a skill card most of these are about the skill itself (Leadership
+ *  committed to another investigator's test, Persistence from the discard pile), so only fetching
+ *  another card to commit counts there (Daredevil). */
+export const supportsSkills = anyOf(
+	hasTag('commit-fetch'),
+	allOf(
+		hasTag(
+			'commit-other-investigator',
+			'commit-from-non-hand',
+			'commit-count-condition',
+			'recursion-skill',
+			'skill-commit-gain-icon'
+		),
+		isNotSkill
+	),
+	namesCardType('skill')
+);
+
 /** Doesn't stop, cancel or heal what was just taken, which would be no payoff for taking it. */
 const keepsHurt = lacksTag(
 	'cancel-damage',
@@ -1161,6 +1271,88 @@ export function eoteLevelOneSkills(): SpotlightCard[] {
 	]));
 }
 
+let _tdeBasicActionSkills: SpotlightCard[] | null = null;
+/** The Dream-Eaters' Survivor skills that each boost one basic action. */
+export function tdeBasicActionSkills(): SpotlightCard[] {
+	return (_tdeBasicActionSkills ??= spotlightsByCode([
+		'06166', // Brute Force
+		'06204', // Sharp Vision
+		'06246' // Expeditious Retreat
+	]));
+}
+
+let _dwlLevelThreePermanents: SpotlightCard[] | null = null;
+/** The Dunwich Legacy's level 3 Permanent talents, one per class. */
+export function dwlLevelThreePermanents(): SpotlightCard[] {
+	return (_dwlLevelThreePermanents ??= spotlightsByCode([
+		'02185', // Keen Eye
+		'02187', // Higher Education
+		'02189', // Streetwise
+		'02191', // Blood Pact
+		'02193' // Scrapper
+	]));
+}
+
+let _ptcLevelZeroClassSkills: SpotlightCard[] | null = null;
+/** The Path to Carcosa's level 0 class skills, by class, the Survivor's two last. */
+export function ptcLevelZeroClassSkills(): SpotlightCard[] {
+	return (_ptcLevelZeroClassSkills ??= spotlightsByCode([
+		'03228', // Inspiring Presence
+		'03231', // Eureka!
+		'03233', // "Watch this!"
+		'03235', // Torrent of Power
+		'03039', // Resourceful
+		'03272' // "Not without a fight!"
+	]));
+}
+
+/** The skill cards a deck chooses (no signature) that meet `has`, by class, level and name. One above
+ *  level 0 has its level after its name, so Deduction and Deduction (2) stay apart. */
+function taggedSkillSpotlights(has: (c: Card) => boolean): SpotlightCard[] {
+	return canonPlayerCards()
+		.filter((c) => c.cardType === CardType.Skill && typeof c.xp === 'number' && has(c))
+		.sort(
+			(a, b) =>
+				PLAYER_CLASSES.indexOf(cardClasses(a)[0] ?? '') -
+					PLAYER_CLASSES.indexOf(cardClasses(b)[0] ?? '') ||
+				(a.xp ?? 0) - (b.xp ?? 0) ||
+				a.name.localeCompare(b.name)
+		)
+		.map((c) => ({
+			name: c.xp ? `${c.name} (${c.xp})` : c.name,
+			codes: everyPrinting([c]),
+			displayCode: c.code
+		}));
+}
+
+/** Discovers a clue: an additional one when investigating (Deduction), or one of its own (Contemplative). */
+const discoversClue = hasTag(
+	'clue-additional-this-location',
+	'clue-additional-other-location',
+	'clue-discover-your-location',
+	'clue-discover-connecting-location',
+	'clue-discover-any-location'
+);
+
+/** Deals damage: added to an attack (Vicious Blow), or dealt by itself (Long Shot). */
+const dealsDamage = hasTag(
+	'damage-plus',
+	'damage-to-enemy-your-location',
+	'damage-to-enemy-connecting-location'
+);
+
+let _clueSkills: SpotlightCard[] | null = null;
+/** The skill cards that discover clues. */
+export function clueSkills(): SpotlightCard[] {
+	return (_clueSkills ??= taggedSkillSpotlights(discoversClue));
+}
+
+let _damageSkills: SpotlightCard[] | null = null;
+/** The skill cards that deal damage. */
+export function damageSkills(): SpotlightCard[] {
+	return (_damageSkills ??= taggedSkillSpotlights(dealsDamage));
+}
+
 let _synergy: SpotlightCard[] | null = null;
 /** The Synergy cards of Edge of the Earth, one per class and a neutral one. */
 export function synergyCards(): SpotlightCard[] {
@@ -1350,7 +1542,13 @@ export function insightTrackedCodeSet(): Set<CardCode> {
 			...desperateCards(),
 			...innateCards(),
 			...coreNeutralSkillUpgradeCards(),
-			...coreCantripCards()
+			...coreCantripCards(),
+			...eoteLevelOneSkills(),
+			...tdeBasicActionSkills(),
+			...dwlLevelThreePermanents(),
+			...ptcLevelZeroClassSkills(),
+			...clueSkills(),
+			...damageSkills()
 		])
 			for (const code of sc.codes) _insightCodes.add(code);
 	}

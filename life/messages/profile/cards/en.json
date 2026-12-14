@@ -44,10 +44,10 @@
 	"cards_single_removed_at": "Replaced at {xp} XP earned",
 	"cards_single_removed_list": "Decks that replaced it",
 	"cards_single_bought": "Purchases",
-	"cards_single_bought_none": "No deck bought it.",
-	"cards_single_purchase_chart": "XP earned by the time it was bought",
-	"cards_single_bought_at": "Bought at {xp} XP earned",
-	"cards_single_bought_list": "Decks that bought it",
+	"cards_single_purchased_none": "No deck purchased it.",
+	"cards_single_purchase_chart": "XP earned by the time it was purchased",
+	"cards_single_purchased_at": "Purchased at {xp} XP earned",
+	"cards_single_purchased_list": "Decks that purchased it",
 	"cards_subpage_title": "{name} – arkham.life",
 	"cards_subpage_empty": "No widgets here yet.",
 	"cards_utilization_used": "{percent}% used ({played} / {total})",
@@ -192,28 +192,7 @@
 			}
 		}
 	],
-	"cards_decks_icon": [
-		{
-			"declarations": ["input icon"],
-			"selectors": ["icon"],
-			"match": {
-				"icon=willpower": "Willpower",
-				"icon=intellect": "Intellect",
-				"icon=combat": "Combat",
-				"icon=agility": "Agility",
-				"icon=wild": "Wild",
-				"icon=*": "{icon}"
-			}
-		}
-	],
-	"cards_decks_icons_note": [
-		{
-			"declarations": ["input count", "local countPlural = count: plural"],
-			"selectors": ["countPlural"],
-			"match": {
-				"countPlural=one": "Icons in an average final list, over {count} decklist.",
-				"countPlural=other": "Icons in an average final list, over {count} decklists."
-			}
-		}
-	]
+	"cards_deadly_weakness_drew": "Drew {name}",
+	"cards_deadly_weakness_killed_after": "Killed after drawing {name}",
+	"cards_deadly_weakness_insane_after": "Driven insane after drawing {name}"
 }

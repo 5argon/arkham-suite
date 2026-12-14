@@ -11,12 +11,12 @@ const FLEXIBLE_DISPLAY = /<FlexibleCardDisplay\b[^>]*>/g;
 
 describe('card collections in profile widgets', () => {
 	it('reads the widget sources', () => {
-		expect(sources['./_primitives/CardScanWall.svelte']).toMatch(SCAN_COMPONENT);
+		expect(sources['./_primitives/CardScan.svelte']).toMatch(SCAN_COMPONENT);
 	});
 
-	it('show card scans only through CardScanWall, which turns into card rows on narrow screens', () => {
+	it('show card scans only through CardScan, a collection of them through CardScanWall, which turns into card rows on narrow screens', () => {
 		const offenders = Object.entries(sources)
-			.filter(([path]) => !path.endsWith('/_primitives/CardScanWall.svelte'))
+			.filter(([path]) => !path.endsWith('/_primitives/CardScan.svelte'))
 			.filter(([, src]) => SCAN_COMPONENT.test(src))
 			.map(([path]) => path);
 		expect(offenders).toEqual([]);

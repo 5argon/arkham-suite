@@ -788,7 +788,7 @@ describe('trauma reaching their health or sanity', () => {
 			buildSubjectPayload(doc, aCode).deckHistory.find((d) => d.id === deck.id)?.trauma;
 		setDeckTrauma(doc, c1.id, deck.id, { physical: 9 });
 		expect(deck.trauma).toEqual({ physical: 9 });
-		expect(traumaOf()).toEqual({ physical: 9, end: 'killed' });
+		expect(traumaOf()).toEqual({ physical: 9, end: 'killed', limitReached: true });
 		setDeckTrauma(doc, c1.id, deck.id, { physical: 8 });
 		expect(traumaOf()).toEqual({ physical: 8 });
 	});

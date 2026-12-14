@@ -31,6 +31,14 @@ const WHY: Record<string, string> = {
 	ammoSupportCards:
 		'Cards that place, move or pool ammo for other assets (Extra Ammunition, Cleaning Kit).',
 	supplySupportCards: 'Cards that place, move or pool supplies for other assets (Venturer).',
+	assetSupportCards:
+		"Cards that work with other assets: on one in play (Trusted, Tool Belt), bringing one back from the discard pile (Scavenging), more slots for them (Bandolier) or a kind of them taking none (Detective's Colt 1911s), or playing, fetching or caring about a kind of asset the text names (Prepared for the Worst's \"[[Weapon]] asset\"). Not a card giving itself away (Hatchet), sharing or freeing its own slot (Sled Dog, Sacrificial Doll) or triggering its own ability (Sword Cane).",
+	eventSupportCards:
+		'Cards that work with other events: bringing one back (Hunter\'s Instinct), playing one from elsewhere (Eidetic Memory), reacting to one being played (Ritual Dagger), or fetching or caring about a kind of event the text names ("[[Insight]] event").',
+	skillSupportCards:
+		"Cards that work with other skills: committing them from elsewhere (Copycat, Written in the Stars, Daredevil) or to another investigator's test (Bestow Resolve), caring how many are committed, bringing one back (Try and Try Again), adding icons to a committed card (Moon Pendant), or caring about a kind of skill the text names (Practice Makes Perfect). A skill card's rules about itself are left out: Leadership committed to another investigator's test, Persistence committed from the discard pile.",
+	revisedCoreUpgrades:
+		'The upgrades of Revised Core Set cards that come in other products, at a level the box does not print: Dodge (2), Guard Dog (2), Lucky! (3). Not Lucky! (2), which comes in the box. Read off the card data (name, level, product), not the tags.',
 	thornsCards:
 		"Cards that hurt the enemy that attacked: damage to the attacker (Guard Dog, Hunter's Armor) or an attack aimed at it (Counterpunch, Survival Knife). One that hits back because you were hurt is Hurt Payoff too (Guard Dog).",
 	hurtPayoffCards:
@@ -215,10 +223,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'campaigns',
 		['home', 'campaignsHome'],
 		'campaignsHome',
-		{
-			...wide,
-			defaultHidden: true
-		}
+		wide
 	),
 	def(
 		'winLossRecord',
@@ -536,7 +541,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'covenantCards',
-		'covenants',
+		'the-innsmouth-conspiracy-covenants',
 		m.widget_covenant_cards,
 		'playerCards',
 		['cardsHome', 'cardsAsset'],
@@ -562,9 +567,54 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		wide
 	),
 	def(
+		'dwlLevelThreePermanents',
+		'the-dunwich-legacy-level-3-permanents',
+		m.widget_dwl_level3_permanents,
+		'playerCards',
+		['cardsHome', 'cardsAsset'],
+		'cardsAsset',
+		wide
+	),
+	def(
+		'clueSkills',
+		'clue-discovering-skills',
+		m.widget_clue_skills,
+		'playerCards',
+		['cardsHome', 'cardsSkill'],
+		'cardsSkill',
+		wide
+	),
+	def(
+		'damageSkills',
+		'damage-dealing-skills',
+		m.widget_damage_skills,
+		'playerCards',
+		['cardsHome', 'cardsSkill'],
+		'cardsSkill',
+		wide
+	),
+	def(
 		'eoteLevelOneSkills',
 		'edge-of-the-earth-level-1-skills',
 		m.widget_eote_level1_skills,
+		'playerCards',
+		['cardsHome', 'cardsSkill'],
+		'cardsSkill',
+		wide
+	),
+	def(
+		'tdeBasicActionSkills',
+		'the-dream-eaters-basic-action-skills',
+		m.widget_tde_basic_action_skills,
+		'playerCards',
+		['cardsHome', 'cardsSkill'],
+		'cardsSkill',
+		wide
+	),
+	def(
+		'ptcLevelZeroClassSkills',
+		'the-path-to-carcosa-level-0-class-skills',
+		m.widget_ptc_level0_class_skills,
 		'playerCards',
 		['cardsHome', 'cardsSkill'],
 		'cardsSkill',
@@ -637,6 +687,15 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'xpCards',
 		'xp-cards',
 		m.widget_xp_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'revisedCoreUpgrades',
+		'revised-core-set-upgrades-from-other-products',
+		m.widget_revised_core_upgrades,
 		'playerCards',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',
@@ -814,6 +873,33 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		wide
 	),
 	def(
+		'assetSupportCards',
+		'asset-support-card-usage',
+		m.widget_asset_support_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'eventSupportCards',
+		'event-support-card-usage',
+		m.widget_event_support_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'skillSupportCards',
+		'skill-support-card-usage',
+		m.widget_skill_support_cards,
+		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
 		'thornsCards',
 		'thorns-card-usage',
 		m.widget_thorns_cards,
@@ -845,6 +931,15 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'taboo-cheaper-card-usage',
 		m.widget_taboo_cheaper_cards,
 		'playerCards',
+		['cardsHome', 'cardsExtra'],
+		'cardsExtra',
+		wide
+	),
+	def(
+		'deadlyWeaknesses',
+		'doomed-and-offer-you-cannot-refuse',
+		m.widget_deadly_weaknesses,
+		'both',
 		['cardsHome', 'cardsExtra'],
 		'cardsExtra',
 		wide
@@ -1202,10 +1297,10 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 	),
 	def(
 		'coreNeutralSkillUpgrades',
-		'core-neutral-skill-upgrades',
-		m.widget_core_neutral_skill_upgrades,
+		'core-set-neutral-skill-upgrades',
+		m.widget_core_set_neutral_skill_upgrades,
 		'playerCards',
-		['cardsHome', 'cardsSkill'],
+		['cardsHome', 'cardsCore', 'cardsSkill'],
 		'cardsSkill'
 	),
 	def(
@@ -1302,7 +1397,7 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		'core-set-neutral-skills',
 		m.widget_core_set_neutral_skills,
 		'playerCards',
-		['cardsHome', 'cardsSkill'],
+		['cardsHome', 'cardsCore', 'cardsSkill'],
 		'cardsSkill'
 	),
 
@@ -1393,14 +1488,6 @@ export const SHARED_WIDGETS: WidgetDef[] = [
 		['cardsHome'],
 		'cardsHome',
 		wide
-	),
-	def(
-		'deckIcons',
-		'commit-icons',
-		m.widget_deck_icons,
-		'playerCards',
-		['cardsSkill', 'cardsHome'],
-		'cardsSkill'
 	),
 
 	def(

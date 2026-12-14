@@ -107,7 +107,6 @@ function payload(): ProfilePayload {
 				wins: 0,
 				losses: 1,
 				special: 0,
-				inProgress: 1,
 				byDifficulty: {}
 			} as never
 		],
@@ -172,30 +171,6 @@ function payload(): ProfilePayload {
 		standaloneModeOnlyBespoke: {},
 		logSheets: {},
 		rewards: [],
-		traumaTally: {
-			killed: 0,
-			insane: 1,
-			won: 0,
-			possible: 0,
-			perInvestigator: [{ code: '09004', killed: 0, insane: 1 }],
-			events: [
-				{
-					family: 'eoe',
-					families: ['eoe'],
-					campaignId: 'c1',
-					scenario: 'the_heart_of_madness_part_2',
-					resolution: 'no_resolution',
-					killed: null,
-					insane: 'yes',
-					targets: ['all'],
-					allKilled: false,
-					allInsane: true,
-					result: 'lose',
-					won: false,
-					difficulty: 'hard'
-				}
-			]
-		},
 		campaignBespoke: {
 			eoe: {
 				family: 'eoe',
@@ -252,8 +227,7 @@ function payload(): ProfilePayload {
 			stats: [],
 			totals: {
 				withList: 0,
-				size: 0,
-				commitIcons: [0, 0, 0, 0, 0]
+				size: 0
 			}
 		},
 		settings: {

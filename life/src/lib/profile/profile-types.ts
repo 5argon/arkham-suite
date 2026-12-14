@@ -12,7 +12,6 @@ import type {
 import type { CampaignScenarios } from '$lib/campaign/stats/scenario-stats';
 import type { CampaignStandaloneUsage } from '$lib/campaign/outcomes/standalone-usage';
 import type { StandaloneArchiveStat } from '$lib/campaign/outcomes/standalone-archives';
-import type { TraumaTally } from '$lib/campaign/outcomes/trauma';
 import type { DeckTrauma } from '$lib/campaign/decks/deck-trauma';
 import type { BespokeBlobs } from '$lib/campaign/campaigns/registry';
 import type { RewardUnlock } from '$lib/campaign/rewards/rewards';
@@ -170,14 +169,12 @@ export interface TabooHeld {
 	unlocked?: Record<string, number>;
 }
 
-/** Sums over deck lists: what the decks hold, by role, type, cost, level and commit icon. */
+/** Sums over deck lists: how many have a list, and how many player cards they hold. */
 export interface DeckTotals {
 	/** Decks with a decklist. */
 	withList: number;
 	/** Player-card copies in the final lists (no permanents, weaknesses or signatures). */
 	size: number;
-	/** Willpower, intellect, combat, agility and wild commit icons. */
-	commitIcons: [number, number, number, number, number];
 }
 
 /** The deckbuilding choices an investigator was built under; each field is set when chosen. */
@@ -447,7 +444,6 @@ export interface LogsSegment {
 	logSheets: Record<string, Record<string, SlotValue>>;
 	/** Every campaign reward card, unlocked or not. */
 	rewards: RewardUnlock[];
-	traumaTally: TraumaTally;
 	/** Bespoke campaign pages' aggregates, by campaign family. */
 	campaignBespoke: BespokeBlobs;
 	/** Joined with each campaign's roster at assembly. */

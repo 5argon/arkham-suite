@@ -25,7 +25,6 @@ const record = (
 	losses: 0,
 	special: 0,
 	best: 0,
-	inProgress: 0,
 	byDifficulty: Object.fromEntries(
 		Object.entries(byDifficulty).map(([t, v]) => [
 			t,

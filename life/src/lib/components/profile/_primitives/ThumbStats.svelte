@@ -8,7 +8,7 @@
 		children
 	}: {
 		position?: 'beside' | 'above';
-		/** One or more `CardThumb`s. */
+		/** One or more `CardThumb`s, or a `CardScan`. */
 		thumb: Snippet;
 		children: Snippet;
 	} = $props();

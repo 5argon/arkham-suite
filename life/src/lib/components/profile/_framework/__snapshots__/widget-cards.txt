@@ -1256,6 +1256,61 @@ rule: lvl >= 0 & ct == "c-deck-progression"
 11095 Ascetic
 60531 Déjà Vu
 
+## revisedCoreUpgrades (51)
+title: Revised Core Set : Upgrades From Other Products
+why: The upgrades of Revised Core Set cards that come in other products, at a level the box does not print: Dodge (2), Guard Dog (2), Lucky! (3). Not Lucky! (2), which comes in the box. Read off the card data (name, level, product), not the tags.
+02150 Deduction
+02152 Switchblade
+02154 Shrivelling
+02231 Opportunist
+02233 Rite of Seeking
+02235 Survival Instinct
+02268 Fearless
+02299 Vicious Blow
+02306 Shrivelling
+02307 Ward of Protection
+03152 Sneak Attack
+03190 .45 Automatic
+03195 Pickpocketing
+03239 Emergency Cache
+03270 Ward of Protection
+03271 Arcane Initiate
+06200 Burglary
+06332 Scavenging
+07220 Holy Rosary
+07264 Hyperawareness
+07266 Hard Knocks
+07270 Dig Deep
+08026 Dodge
+08038 Medical Texts
+09034 Guard Dog
+09113 Baseball Bat
+09122 Flashlight
+11045 Working a Hunch
+50001 Physical Training
+50002 Dynamite Blast
+50003 Hyperawareness
+50004 Barricade
+50005 Hard Knocks
+50007 Arcane Studies
+50008 Mind Wipe
+50009 Dig Deep
+50010 Rabbit's Foot
+60120 Evidence!
+60126 Overpower
+60129 Dynamite Blast
+60131 Physical Training
+60226 Mind over Matter
+60228 Perception
+60325 Manual Dexterity
+60329 Backstab
+60424 Guts
+60428 Arcane Studies
+60521 Leather Coat
+60524 "Look what I found!"
+60526 Unexpected Courage
+60528 Lucky!
+
 ## healingCards (98)
 title: Healing Card Usage
 why: Cards that heal damage or horror, any target.
@@ -2472,6 +2527,237 @@ rule: lvl >= 0 & ct == "uses-support-supply"
 10033 Cleaning Kit
 11111 Nose to the Grindstone
 51005 Contraband
+
+## assetSupportCards (166)
+title: Asset Support Card Usage
+why: Cards that work with other assets: on one in play (Trusted, Tool Belt), bringing one back from the discard pile (Scavenging), more slots for them (Bandolier) or a kind of them taking none (Detective's Colt 1911s), or playing, fetching or caring about a kind of asset the text names (Prepared for the Worst's "[[Weapon]] asset"). Not a card giving itself away (Hatchet), sharing or freeing its own slot (Sled Dog, Sacrificial Doll) or triggering its own ability (Sword Cane).
+rule: lvl >= 0 & (ct ?? ["c-needs-asset", "recursion-asset", "buff-asset-health", "buff-asset-sanity", "c-additional-slot", "slot-convert"] | ct == "slot-ignore{restrictedToTrait:!}" | ct ?? ["play-area-play-from-hand{cardType:asset}", "play-area-into-play-from-hand{cardType:asset}", "play-area-into-play-from-deck{cardType:asset}", "play-area-into-play-from-discard{cardType:asset}", "play-area-play-from-other-zone{cardType:asset}", "play-area-play-ignoring-cost{cardType:asset}", "timing-after-play-card{cardType:asset}", "trait-support-tome{cardType:asset}", "trait-support-firearm{cardType:asset}", "trait-support-melee{cardType:asset}", "trait-support-ranged{cardType:asset}", "trait-support-spell{cardType:asset}", "trait-support-insight{cardType:asset}", "trait-support-tactic{cardType:asset}", "trait-support-relic{cardType:asset}", "trait-support-spirit{cardType:asset}", "trait-support-practiced{cardType:asset}", "trait-support-innate{cardType:asset}", "trait-support-illicit{cardType:asset}", "trait-support-supply{cardType:asset}", "trait-support-weapon{cardType:asset}", "trait-support-science{cardType:asset}", "trait-support-ally{cardType:asset}", "trait-support-trick{cardType:asset}", "trait-support-item{cardType:asset}", "trait-support-fortune{cardType:asset}", "trait-support-charm{cardType:asset}", "trait-support-armor{cardType:asset}", "trait-support-tool{cardType:asset}", "trait-support-talent{cardType:asset}", "trait-support-tarot{cardType:asset}"])
+01526 Extra Ammunition
+01532 Research Librarian
+01570 Book of Shadows
+01573 Scavenging
+01694 Charisma
+01695 Relic Hunter
+02018 Teamwork
+02109 Contraband
+02115 Flare
+02147 Bandolier
+02184 Prepared for the Worst
+02265 Joey "The Rat" Vigil
+02267 Moonlight Ritual
+02270 A Chance Encounter
+03023 Ever Vigilant
+03029 Sleight of Hand
+03149 Charles Ross, Esq.
+03154 Book of Shadows
+03158 Calling in Favors
+03197 Recharge
+03228 Inspiring Presence
+03238 A Chance Encounter
+03304 "Eat lead!"
+04018 Venturer
+04019 Trusted
+04020 Reliable
+04021 Dr. Elli Horowitz
+04024 Unearth the Ancients
+04104 Marksmanship
+04152 Truth from Fiction
+04157 Enraptured
+04193 Custom Ammunition
+04234 Sacrifice
+05112 Sign Magick
+05152 Well-Maintained
+05229 Warning Shot
+05230 Telescopic Sight
+05231 Knowledge is Power
+05283 Anna Kaslow
+06155 Tetsuo Mori
+06161 Swift Reload
+06244 Twila Katherine Price
+06324 Abigail Foreman
+06326 Joey "The Rat" Vigil
+06332 Scavenging
+07111 Eldritch Sophist
+07261 Enchant Weapon
+07304 Ariadne's Twine
+07305 .25 Automatic
+08019 Geared Up
+08039 Unearth the Ancients
+08051 Untimely Transaction
+08060 Dragon Pole
+08063 Winds of Power
+08070 True Magick
+08072 Schoffner's Catalogue
+08074 Jury-Rig
+08087 Snipe
+08089 Quickdraw Holster
+08102 Protecting the Anirniq
+08104 Professor William Webb
+08106 Professor William Webb
+08128 Rod of Animalism
+09023 Custom Modifications
+09027 Grievous Wound
+09028 Motivational Speech
+09029 One in the Chamber
+09036 Prepared for the Worst
+09039 Ever Vigilant
+09042 The Raven Quill
+09061 Honed Instinct
+09065 Hidden Pocket
+09066 Hit and Run
+09067 "I'll take that!"
+09076 Trigger Man
+09080 Summoned Servitor
+09087 Explosive Ward
+09089 Binder's Jar
+09090 Ghastly Possession
+09091 Astral Mirror
+09092 Elle Rubash
+09094 Sin-Eater
+09116 Salvage
+09119 Hyperphysical Shotcaster
+09120 Tool Belt
+10020 Cleaning Kit
+10026 Hold Up
+10027 Task Force
+10028 Tinker
+10030 Hand-Eye Coordination
+10031 Strong-Armed
+10033 Cleaning Kit
+10037 Flurry of Blows
+10041 Dr. Charles West III
+10049 "Throw the Book at Them!"
+10051 Well-Funded
+10054 Fine Tuning
+10070 False Surrender
+10080 Dirty Deeds
+10092 Wicked Athame
+10099 Call the Beyond
+10113 Pushed to the Limit
+10115 Wrong Place, Right Time
+10123 Survival Technique
+10132 Occult Reliquary
+11022 Remington Model 1858
+11023 Primed for Action
+11028 Bulwark
+11029 Inspiring Presence
+11030 Locked and Loaded
+11032 Remington Model 1858
+11040 Correlate All Its Contents
+11044 Scientific Studies Grant
+11051 Robert Castaigne
+11057 Crack Shot
+11059 Mob Connections
+11062 Robert Castaigne
+11075 Spiritual Echo
+11077 Enraptured
+11078 Lost Arcana
+11080 Eldritch Brand
+11099 Library Pass
+11111 Nose to the Grindstone
+11116 Motivational Speech
+11118 Library Pass
+12023 Right Tool for the Job
+12052 Prestidigitation
+12075 Jumpsuit
+14011 Oathsworn
+14021 Oneiric Insight
+14028 Idol of Bokrug
+14042 Boarding Party
+14045 Luke Robinson
+51001 Bandolier
+51005 Contraband
+52002 "Eat lead!"
+52004 Archaic Glyphs
+53003 Truth from Fiction
+54001 The Star • XVII
+54007 The Hierophant • V
+54008 Sign Magick
+54012 Moon Pendant
+60121 Galvanize
+60162 Custom Grip
+60163 Iron Sights
+60172 Extended Barrel
+60175 Stock Ammo Reload
+60181 Protective Vest
+60205 Arcane Enlightenment
+60213 Whitton Greene
+60220 Library Docent
+60223 Whitton Greene
+60232 Miskatonic Archaeology Funding
+60260 University Archivist
+60269 Literary Analysis
+60271 Unflappable
+60272 Typewriter
+60309 Lonnie Ritter
+60327 Sharpshooter
+60410 Familiar Spirit
+60429 Recharge
+60463 Favor of Baalshandor
+60465 Mirror Form
+60471 Eldritch Whispers
+60478 Arcane Experience
+60568 Do-or-Die
+
+## eventSupportCards (27)
+title: Event Support Card Usage
+why: Cards that work with other events: bringing one back (Hunter's Instinct), playing one from elsewhere (Eidetic Memory), reacting to one being played (Ritual Dagger), or fetching or caring about a kind of event the text names ("[[Insight]] event").
+rule: lvl >= 0 & (ct ?? ["recursion-event", "remote-play-event"] | ct ?? ["play-area-play-from-hand{cardType:event}", "play-area-into-play-from-hand{cardType:event}", "play-area-into-play-from-deck{cardType:event}", "play-area-into-play-from-discard{cardType:event}", "play-area-play-from-other-zone{cardType:event}", "play-area-play-ignoring-cost{cardType:event}", "timing-after-play-card{cardType:event}", "trait-support-tome{cardType:event}", "trait-support-firearm{cardType:event}", "trait-support-melee{cardType:event}", "trait-support-ranged{cardType:event}", "trait-support-spell{cardType:event}", "trait-support-insight{cardType:event}", "trait-support-tactic{cardType:event}", "trait-support-relic{cardType:event}", "trait-support-spirit{cardType:event}", "trait-support-practiced{cardType:event}", "trait-support-innate{cardType:event}", "trait-support-illicit{cardType:event}", "trait-support-supply{cardType:event}", "trait-support-weapon{cardType:event}", "trait-support-science{cardType:event}", "trait-support-ally{cardType:event}", "trait-support-trick{cardType:event}", "trait-support-item{cardType:event}", "trait-support-fortune{cardType:event}", "trait-support-charm{cardType:event}", "trait-support-armor{cardType:event}", "trait-support-tool{cardType:event}", "trait-support-talent{cardType:event}", "trait-support-tarot{cardType:event}"])
+03264 Stick to the Plan
+03306 Eidetic Memory
+04236 On Your Own
+05235 De Vermis Mysteriis
+05279 Dayana Esperence
+05320 Double, Double
+06024 Crystallizer of Dreams
+07191 Cryptic Grimoire
+09072 Chuck Fergus
+10091 Speak to the Dead
+10103 Ethereal Weaving
+10128 Eldritch Tongue
+11020 The Book of War
+11023 Primed for Action
+11103 Forbidden Sutra
+11117 Archibald MacVeigh
+12074 Hunter's Instinct
+53010 On Your Own
+60105 Boxing Gloves
+60127 Boxing Gloves
+60231 Farsight
+60268 Establish Motive
+60332 Chuck Fergus
+60475 Ritual Dagger
+60568 Do-or-Die
+60574 Hunter's Instinct
+73059 Aziza Steer
+
+## skillSupportCards (23)
+title: Skill Support Card Usage
+why: Cards that work with other skills: committing them from elsewhere (Copycat, Written in the Stars, Daredevil) or to another investigator's test (Bestow Resolve), caring how many are committed, bringing one back (Try and Try Again), adding icons to a committed card (Moon Pendant), or caring about a kind of skill the text names (Practice Makes Perfect). A skill card's rules about itself are left out: Leadership committed to another investigator's test, Persistence committed from the discard pile.
+rule: lvl >= 0 & (ct == "commit-fetch" | (ct ?? ["commit-other-investigator", "commit-from-non-hand", "commit-count-condition", "recursion-skill", "skill-commit-gain-icon"] & t !== "skill") | ct ?? ["play-area-play-from-hand{cardType:skill}", "play-area-into-play-from-hand{cardType:skill}", "play-area-into-play-from-deck{cardType:skill}", "play-area-into-play-from-discard{cardType:skill}", "play-area-play-from-other-zone{cardType:skill}", "play-area-play-ignoring-cost{cardType:skill}", "timing-after-play-card{cardType:skill}", "trait-support-tome{cardType:skill}", "trait-support-firearm{cardType:skill}", "trait-support-melee{cardType:skill}", "trait-support-ranged{cardType:skill}", "trait-support-spell{cardType:skill}", "trait-support-insight{cardType:skill}", "trait-support-tactic{cardType:skill}", "trait-support-relic{cardType:skill}", "trait-support-spirit{cardType:skill}", "trait-support-practiced{cardType:skill}", "trait-support-innate{cardType:skill}", "trait-support-illicit{cardType:skill}", "trait-support-supply{cardType:skill}", "trait-support-weapon{cardType:skill}", "trait-support-science{cardType:skill}", "trait-support-ally{cardType:skill}", "trait-support-trick{cardType:skill}", "trait-support-item{cardType:skill}", "trait-support-fortune{cardType:skill}", "trait-support-charm{cardType:skill}", "trait-support-armor{cardType:skill}", "trait-support-tool{cardType:skill}", "trait-support-talent{cardType:skill}", "trait-support-tarot{cardType:skill}"])
+02309 Try and Try Again
+03273 True Survivor
+04159 Try and Try Again
+05119 Grisly Totem
+05194 Grisly Totem
+05195 Grisly Totem
+06024 Crystallizer of Dreams
+06197 Practice Makes Perfect
+06236 Dream Diary
+06237 Dream Diary
+06238 Dream Diary
+06240 Daredevil
+07160 Butterfly Effect
+07223 Guided by the Unseen
+08034 Written in the Stars
+08067 Astronomical Atlas
+09032 Bestow Resolve
+09060 Friends in Low Places
+11094 Gift of Nodens
+54012 Moon Pendant
+60255 Dreamer's Chronicle
+60318 Daredevil
+60330 Copycat
 
 ## thornsCards (15)
 title: Thorns Card Usage
@@ -11566,7 +11852,7 @@ rule: ia = "06004" & lvl >= 0 & t == "event" & ct == "attach-location"
 11075 Spiritual Echo
 
 ## covenantUsage · 07001 Sister Mary (2)
-title: Covenant Usage
+title: The Innsmouth Conspiracy : Covenants
 why: A deck holds only one Covenant: the ones the investigator can take (either back, where there is a parallel), lit by the decks that ran each, so a valid one not yet played stands out.
 ability: During setup, add 2 [bless] tokens to the chaos bag. / [reaction] When the round ends: Add 1 [bless] token to the chaos bag. / [elder_sign] effect: +1. If you succeed, add 1 [bless] token to the chaos bag.
 rule: ia = "07001" & lvl >= 0 & tr == "covenant"
@@ -11574,7 +11860,7 @@ rule: ia = "07001" & lvl >= 0 & tr == "covenant"
 07120 Paradoxical Covenant
 
 ## covenantUsage · 10012 Kōhaku Narukami (5)
-title: Covenant Usage
+title: The Innsmouth Conspiracy : Covenants
 why: A deck holds only one Covenant: the ones the investigator can take (either back, where there is a parallel), lit by the decks that ran each, so a valid one not yet played stands out.
 ability: [reaction] At the start of your turn: Either add 1 [bless] token or 1 [curse] token to the chaos bag, whichever there are fewer of <i>(in case of a tie, you choose)</i>, or remove 2 [bless] tokens and 2 [curse] tokens from the chaos bag to take an additional action this turn. / [elder_sign] effect: +2. Add 1 [bless] and 1 [curse] token to the chaos bag.
 rule: ia = "10012" & lvl >= 0 & tr == "covenant"
@@ -11585,7 +11871,7 @@ rule: ia = "10012" & lvl >= 0 & tr == "covenant"
 07122 Ancient Covenant
 
 ## covenantUsage · 04004 Father Mateo (3)
-title: Covenant Usage
+title: The Innsmouth Conspiracy : Covenants
 why: A deck holds only one Covenant: the ones the investigator can take (either back, where there is a parallel), lit by the decks that ran each, so a valid one not yet played stands out.
 ability: [reaction] When an investigator reveals an [auto_fail] chaos token: Cancel that token and treat it as an [elder_sign] token, instead. (Limit once per game.) / [elder_sign] effect: You automatically succeed. After this test ends, either (choose one): / - Draw 1 card and gain 1 resource. / - If it is your turn, you may take an additional action this turn.
 parallel ability: [fast] During your turn: Seal a [bless] token on an investigator at your location with no [bless] token sealed on them. (Limit once per round.) / [reaction] When an investigator would reveal a chaos token: Resolve the [bless] token sealed on them instead. Release that token. / [elder_sign] effect: +1. Resolve Father Mateo's [fast] ability, ignoring its limit.
@@ -11595,7 +11881,7 @@ rule: (ia = "04004" | ia = "90081") & lvl >= 0 & tr == "covenant"
 07122 Ancient Covenant
 
 ## covenantUsage · 02001 Zoey Samaras (3)
-title: Covenant Usage
+title: The Innsmouth Conspiracy : Covenants
 why: A deck holds only one Covenant: the ones the investigator can take (either back, where there is a parallel), lit by the decks that ran each, so a valid one not yet played stands out.
 ability: [reaction] After you become engaged with an enemy: Gain 1 resource. / [elder_sign] effect: +1. If this skill test is successful during an attack, that attack deals +1 damage.
 parallel ability: [reaction] After you deal 1 or more damage to an enemy: Add 1 [bless] token to the chaos bag. (Limit once per phase.) / [fast] Before you reveal chaos tokens during an attack, remove 3 [bless] tokens from the chaos bag: This attack deals +1 damage. (Limit once per round.) / [elder_sign] effect: +1 for each [bless] token in the chaos bag.
@@ -11605,7 +11891,7 @@ rule: (ia = "02001" | ia = "90059") & lvl >= 0 & tr == "covenant"
 07122 Ancient Covenant
 
 ## covenantUsage · 01005 Wendy Adams (5)
-title: Covenant Usage
+title: The Innsmouth Conspiracy : Covenants
 why: A deck holds only one Covenant: the ones the investigator can take (either back, where there is a parallel), lit by the decks that ran each, so a valid one not yet played stands out.
 ability: [reaction] When you reveal a chaos token, choose and discard 1 card from your hand: Cancel that chaos token and return it to the bag. Reveal a new chaos token. (Limit once per test/ability.) / [elder_sign] effect: +0. If Wendy's Amulet is in play, you automatically succeed instead.
 parallel ability: Add Tidal Memento to your deck. / [reaction] After you successfully evade a non-[[Elite]] enemy: Seal either 1 [bless] or [curse] token from the chaos bag, or any [bless] or [curse] tokens revealed from the chaos bag during this test, on that enemy. / [elder_sign] effect: +2. Search the chaos bag for up to 2 [bless] and/or [curse] tokens and reveal them, ignoring their effects.
@@ -11617,7 +11903,7 @@ rule: (ia = "01005" | ia = "90037") & lvl >= 0 & tr == "covenant"
 07122 Ancient Covenant
 
 ## covenantUsage · 02004 Jim Culver (3)
-title: Covenant Usage
+title: The Innsmouth Conspiracy : Covenants
 why: A deck holds only one Covenant: the ones the investigator can take (either back, where there is a parallel), lit by the decks that ran each, so a valid one not yet played stands out.
 ability: Treat the modifier on [skull] tokens you reveal as "0." / Anytime you reveal a [elder_sign] token, you may choose to instead treat it as a [skull] token. / [elder_sign] effect: +1.
 parallel ability: [reaction] After you reveal 1 or more [skull] or [curse] tokens during a skill test you are performing: Replenish 1 charge on an asset you control. (Limit once per round.) / [elder_sign] effect: +2. You may treat this token as if it were a [skull] or [curse] token instead.
@@ -11627,7 +11913,7 @@ rule: (ia = "02004" | ia = "90049") & lvl >= 0 & tr == "covenant"
 07120 Paradoxical Covenant
 
 ## covenantUsage · 02002 Rex Murphy (3)
-title: Covenant Usage
+title: The Innsmouth Conspiracy : Covenants
 why: A deck holds only one Covenant: the ones the investigator can take (either back, where there is a parallel), lit by the decks that ran each, so a valid one not yet played stands out.
 ability: [reaction] After you succeed at a skill test by 2 or more while investigating: Discover 1 clue at your location. / [elder_sign] effect: +2. You may instead choose to automatically fail this skill test to draw 3 cards.
 parallel ability: [reaction] When you would either place 1 of your clues on your location, or add 2 [curse] tokens to the chaos bag: Do the other instead. (This can still satisfy the cost of an ability.) / [elder_sign] effect: +2 for each [curse] token revealed during this test. Draw 1 card for each [curse] token revealed during this test.

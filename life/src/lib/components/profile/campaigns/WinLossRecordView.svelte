@@ -1,4 +1,4 @@
-<!-- @component Per campaign, most played first: plays, wins / losses / special endings / unfinished, and plays per difficulty. -->
+<!-- @component Per campaign, most played first: plays, wins / losses / special endings, and plays per difficulty. -->
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
 	import { outcomeLabel } from '$lib/campaign/outcomes/outcome-label';
@@ -75,11 +75,6 @@
 								onmouseleave={tip.hide}
 								class="inline-flex items-center gap-0.5 text-purple-500"
 								>{r.special}<FaIcon icon={FaIconType.EndingSpecial} /></span
-							>
-						{/if}
-						{#if r.inProgress}
-							<span class="text-primary-400"
-								>{m.campaigns_record_unfinished({ count: r.inProgress })}</span
 							>
 						{/if}
 					</span>

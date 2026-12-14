@@ -31,7 +31,9 @@
 
 	const modal = new DecksModalState();
 
-	const ended = (end: DeckEnd) => (d: DeckHistoryEntry) => d.trauma?.end === end;
+	// Trauma that reached both health and sanity counts as both killed and driven insane.
+	const ended = (end: DeckEnd) => (d: DeckHistoryEntry) =>
+		d.trauma?.end === end || (end === 'insane' && d.trauma?.bothLimits === true);
 	const taken = $derived(decks.some((d) => d.trauma?.end));
 
 	const rows = $derived.by((): StatGroup[] => {

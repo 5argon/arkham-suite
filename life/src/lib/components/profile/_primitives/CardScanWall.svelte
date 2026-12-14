@@ -1,9 +1,8 @@
-<!-- @component Cards with a use count each: full scans while enough of them fit side by side, card rows with the count trailing when the box is narrower. Widgets show card collections through this, never card scans directly. -->
+<!-- @component Cards with a use count each: full scans while enough of them fit side by side, card rows with the count trailing when the box is narrower. Widgets show card collections through this, and a single scan through CardScan, never card scans directly. -->
 <script lang="ts" generics="T extends { card: Card; count: number }">
 	import type { Snippet } from 'svelte';
 	import type { Card } from '@5argon/arkham-kohaku';
-	import { CardScanFullSmall } from '@5argon/arkham-life-ui';
-	import { tellingSubname } from '$lib/campaign/decks/card-views';
+	import CardScan from './CardScan.svelte';
 	import CardLineList from './CardLineList.svelte';
 
 	let {
@@ -63,18 +62,7 @@
 {/snippet}
 
 {#snippet tile(t: T)}
-	<div class="flex flex-col items-center" style="width: {width}px;">
-		<CardScanFullSmall
-			card={t.card}
-			showCardName
-			hideQuantity
-			greyedOutQuantity={isDim(t) ? 1 : 0}
-		/>
-		{#if tellingSubname(t.card)}
-			<span class="text-primary-500 text-center text-[10px]">{tellingSubname(t.card)}</span>
-		{/if}
-		{@render count(t, true)}
-	</div>
+	<CardScan card={t.card} {width} dim={isDim(t)}>{@render count(t, true)}</CardScan>
 {/snippet}
 
 <div bind:clientWidth={boxWidth}>

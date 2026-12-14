@@ -139,6 +139,7 @@ Use them instead of writing the colour classes again.
 | A small label pill | `Chip` | Neutral by default; `class` recolours it. |
 | Decks one per row | `DeckRows` | Name over the investigator, and where it was played; the rows of `DecksModal`. |
 | Full card scans with a count pill | `CardScanWall` | `items {card, count}[]`, `cols`, `dimUnused`, `badge` snippet. |
+| One card's full scan with its name under it | `CardScan` | `card`, `width`, `dim`; children go under the name. Beside numbers in a `ThumbStats`. |
 | A link tile to a sub-page | `NavTile` | |
 | An equal-width icon sequence with sublabels | `IconTrack` | Powers `RoutingTrack`, `PtcTokenChain`, the two-sided chains. |
 | A scenario's encounter icon | `ScenarioSetIcon` | |

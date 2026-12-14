@@ -11,11 +11,11 @@
 	"campaign_tfa_supplies_empty": "No supplies recorded yet.",
 	"campaign_tfa_supplies_col_cost": "Cost",
 	"campaign_tfa_supplies_col_supply": "Supply",
-	"campaign_tfa_supplies_col_start": "Bought at the start",
-	"campaign_tfa_supplies_col_threads": "Bought at Threads of Fate",
+	"campaign_tfa_supplies_col_start": "Purchased at the start",
+	"campaign_tfa_supplies_col_threads": "Purchased at Threads of Fate",
 	"campaign_tfa_supplies_col_listed": "Listed when the campaign ended",
 	"campaign_tfa_supplies_points": "Supply points spent",
-	"campaign_tfa_supplies_bought_by": [
+	"campaign_tfa_supplies_purchased_by": [
 		{
 			"declarations": [
 				"input count",
@@ -25,12 +25,12 @@
 				"countPlural"
 			],
 			"match": {
-				"countPlural=one": "Bought by {count} deck",
-				"countPlural=other": "Bought by {count} decks"
+				"countPlural=one": "Purchased by {count} deck",
+				"countPlural=other": "Purchased by {count} decks"
 			}
 		}
 	],
-	"campaign_tfa_supplies_nothing": "Campaigns that bought no supplies",
+	"campaign_tfa_supplies_nothing": "Campaigns that purchased no supplies",
 	"campaign_tfa_companions_empty": "The Forgotten Age not played yet.",
 	"campaign_tfa_companion_trust": "Earned trust",
 	"campaign_tfa_companion_bond": "Forged a bond",
