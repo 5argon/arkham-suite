@@ -98,7 +98,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCostDiscount.CostDiscount, value: 1 },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAny, value: 1 },
-      { type: TagTypeTraitSupport.TraitSupportTool },
+      { type: TagTypeTraitSupport.TraitSupportTool, cardType: "asset" },
       { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, trait: "Tool", cardType: "asset" },
       { type: TagTypePlayArea.PlayAreaToHand },
     ],
@@ -112,8 +112,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeDeckMisc.DeckRestriction },
       { type: TagTypeAttach.AttachAsset },
-      { type: TagTypeTraitSupport.TraitSupportTool },
-      { type: TagTypeTraitSupport.TraitSupportWeapon },
+      { type: TagTypeTraitSupport.TraitSupportTool, cardType: "asset" },
+      { type: TagTypeTraitSupport.TraitSupportWeapon, cardType: "asset" },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeCostOther.CostDiscardCard, from: "hand" },
       { type: TagTypeActionActivate.ActionActivateIgnoringCost },
@@ -138,8 +138,8 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingGame.TimingGameBegins },
       { type: TagTypeTimingWhen.TimingWhenLeavesPlay },
       { type: TagTypeLocationMove.LocationMoveClue },
-      { type: TagTypeTraitSupport.TraitSupportScience },
-      { type: TagTypeTraitSupport.TraitSupportTool },
+      { type: TagTypeTraitSupport.TraitSupportScience, cardType: "asset" },
+      { type: TagTypeTraitSupport.TraitSupportTool, cardType: "asset" },
     ],
   },
   {
@@ -448,7 +448,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat", "agility"],
     tags: [
       { type: TagTypeLocationYour.LocationYourEnemy },
-      { type: TagTypeTraitSupport.TraitSupportItem },
+      { type: TagTypeTraitSupport.TraitSupportItem, cardType: "asset" },
       { type: TagTypeActionBold.ActionBoldFight },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
       { type: TagTypeCostDiscount.CostDiscount, value: "dynamic" },
@@ -482,7 +482,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeAttach.AttachAsset },
-      { type: TagTypeTraitSupport.TraitSupportTool },
+      { type: TagTypeTraitSupport.TraitSupportTool, cardType: "asset" },
       { type: TagTypeSlotIgnore.SlotIgnore, restrictedToTrait: "Tool" },
     ],
   },
@@ -511,8 +511,8 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "combat"],
     tags: [
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
-      { type: TagTypeTraitSupport.TraitSupportTool },
-      { type: TagTypeTraitSupport.TraitSupportWeapon },
+      { type: TagTypeTraitSupport.TraitSupportTool, cardType: "asset" },
+      { type: TagTypeTraitSupport.TraitSupportWeapon, cardType: "asset" },
       { type: TagTypeActionActivate.ActionActivateIgnoringCost },
     ],
     taboo: { change: "This card’s ability reads: \"Resolve an [action] ability on a level 0–3 [[Tool]] or [[Weapon]] asset you control, ignoring all costs.\"", same: true },
@@ -526,8 +526,8 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat", "agility"],
     tags: [
       { type: TagTypeCommit.CommitDuringAttack },
-      { type: TagTypeTraitSupport.TraitSupportMelee },
-      { type: TagTypeTraitSupport.TraitSupportRanged },
+      { type: TagTypeTraitSupport.TraitSupportMelee, cardType: "asset" },
+      { type: TagTypeTraitSupport.TraitSupportRanged, cardType: "asset" },
       { type: TagTypeDamage.DamagePlus, value: 1, attack: "any" },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
       { type: TagTypeCancel.CancelChaos },
@@ -623,7 +623,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["combat", "agility", "wild"],
     tags: [
       { type: TagTypeCostOther.CostPlaySpendAction },
-      { type: TagTypeTraitSupport.TraitSupportMelee },
+      { type: TagTypeTraitSupport.TraitSupportMelee, cardType: "asset" },
       { type: TagTypeActionActivate.ActionActivateIgnoringCost },
       { type: TagTypeActionAdditional.ActionAdditionalAttack },
       { type: TagTypeActionLose.ActionEndTurn },
@@ -804,7 +804,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["intellect", "combat"],
     tags: [
-      { type: TagTypeTraitSupport.TraitSupportTome },
+      { type: TagTypeTraitSupport.TraitSupportTome, cardType: "asset" },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: "dynamic", action: BasicAction.Fight },
       { type: TagTypeSkillTestCondition.SkillTestConditionSuccessfulDuringAnAttack },
       { type: TagTypeAuto.AutoEvade },
@@ -837,8 +837,8 @@ const taggedCards: TaggedCard[] = [
     icons: ["wild"],
     tags: [
       { type: TagTypeSkillCommit.SkillCommitGainIcon },
-      { type: TagTypeTraitSupport.TraitSupportScience },
-      { type: TagTypeTraitSupport.TraitSupportTool },
+      { type: TagTypeTraitSupport.TraitSupportScience, cardType: "asset" },
+      { type: TagTypeTraitSupport.TraitSupportTool, cardType: "asset" },
     ],
   },
   {
@@ -879,8 +879,8 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "agility"],
     tags: [
       { type: TagTypeAttach.AttachAsset },
-      { type: TagTypeTraitSupport.TraitSupportTool },
-      { type: TagTypeTraitSupport.TraitSupportScience },
+      { type: TagTypeTraitSupport.TraitSupportTool, cardType: "asset" },
+      { type: TagTypeTraitSupport.TraitSupportScience, cardType: "asset" },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeReady.ReadyAsset },
     ],
@@ -1132,7 +1132,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "intellect"],
     tags: [
       { type: TagTypeLocationYour.LocationYourEnemy },
-      { type: TagTypeTraitSupport.TraitSupportWeapon },
+      { type: TagTypeTraitSupport.TraitSupportWeapon, cardType: "asset" },
       { type: TagTypeCostDiscount.CostDiscount, value: 1 },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Agility, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeActionActivate.ActionActivateIgnoringCost },
@@ -1299,7 +1299,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCostOther.CostPlaySpendAction },
       { type: TagTypeDeckSearch.DeckSearchYou, range: "all" },
-      { type: TagTypeTraitSupport.TraitSupportIllicit },
+      { type: TagTypeTraitSupport.TraitSupportIllicit, cardType: "asset" },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck", trait: "Illicit", cardType: "asset" },
       { type: TagTypeActionActivate.ActionActivateIgnoringCost },
       { type: TagTypeAoo.AooNoProvoke },
@@ -1468,7 +1468,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower"],
     tags: [
       { type: TagTypeUsesStarting.UsesStartingOffering, value: 6 },
-      { type: TagTypeTraitSupport.TraitSupportSpell },
+      { type: TagTypeTraitSupport.TraitSupportSpell, cardType: "event" },
       { type: TagTypeChaosReveal.ChaosRevealManual },
       { type: TagTypeChaosReveal.ChaosRevealTokenSkull },
       { type: TagTypeChaosReveal.ChaosRevealTokenCurse },
@@ -1676,7 +1676,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "agility", "wild"],
     tags: [
       { type: TagTypeCostOther.CostPlaySpendAction },
-      { type: TagTypeTraitSupport.TraitSupportSpell },
+      { type: TagTypeTraitSupport.TraitSupportSpell, cardType: "event" },
       { type: TagTypeCostDiscount.CostDiscount, value: 1 },
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestAny, value: 2 },
     ],
@@ -1840,8 +1840,8 @@ const taggedCards: TaggedCard[] = [
     cardType: "event",
     icons: ["willpower", "combat"],
     tags: [
-      { type: TagTypeTraitSupport.TraitSupportWeapon },
-      { type: TagTypeTraitSupport.TraitSupportTool },
+      { type: TagTypeTraitSupport.TraitSupportWeapon, cardType: "asset" },
+      { type: TagTypeTraitSupport.TraitSupportTool, cardType: "asset" },
       { type: TagTypeActionActivate.ActionActivateIgnoringCost, zone: "discard" },
       { type: TagTypeDiscardPile.DiscardPileToDeck },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },

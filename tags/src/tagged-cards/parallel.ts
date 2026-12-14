@@ -72,7 +72,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveWillpower, value: "dynamic" },
       { type: TagTypeBuffInvestigatorStats.BuffInvestigatorSanity, value: "dynamic" },
-      { type: TagTypeTraitSupport.TraitSupportTome },
+      { type: TagTypeTraitSupport.TraitSupportTome, cardType: "asset" },
       { type: TagTypeActionActivate.ActionActivateIgnoringCost },
       { type: TagTypeDiscardPile.DiscardPileToHand },
       { type: TagTypeRecursion.RecursionAsset },
@@ -90,7 +90,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeTimingAfter.TimingAfterPlayCard, trait: "Tome", cardType: "asset" },
       { type: TagTypeGainKeyword.GainKeywordFastOther },
-      { type: TagTypeTraitSupport.TraitSupportTome },
+      { type: TagTypeTraitSupport.TraitSupportTome, cardType: "asset" },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
     ],
   },
@@ -151,7 +151,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeCostOther.CostDamageSelf },
       { type: TagTypeCostDiscount.CostDiscount, value: 2 },
-      { type: TagTypeTraitSupport.TraitSupportSpell },
+      { type: TagTypeTraitSupport.TraitSupportSpell, cardType: "event" },
       { type: TagTypePlayArea.PlayAreaToDeck },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
       { type: TagTypeHeal.HealDamageYou, value: 1 },
@@ -212,8 +212,8 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingAfter.TimingAfterPlayCard, trait: "Insight", cardType: "event" },
       { type: TagTypeTimingAfter.TimingAfterPlayCard, trait: "Tactic", cardType: "event" },
       { type: TagTypeGainKeyword.GainKeywordFastOther },
-      { type: TagTypeTraitSupport.TraitSupportInsight },
-      { type: TagTypeTraitSupport.TraitSupportTactic },
+      { type: TagTypeTraitSupport.TraitSupportInsight, cardType: "event" },
+      { type: TagTypeTraitSupport.TraitSupportTactic, cardType: "event" },
     ],
   },
   {
@@ -494,8 +494,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingAfter.TimingAfterDiscoverClue },
       { type: TagTypeDeckSearch.DeckSearchYou, range: { type: "top", cards: "dynamic" } },
-      { type: TagTypeTraitSupport.TraitSupportCharm },
-      { type: TagTypeTraitSupport.TraitSupportRelic },
+      { type: TagTypeTraitSupport.TraitSupportCharm, cardType: "asset" },
+      { type: TagTypeTraitSupport.TraitSupportRelic, cardType: "asset" },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck", trait: "Charm", cardType: "asset" },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck", trait: "Relic", cardType: "asset" },
       { type: TagTypeCostDiscount.CostDiscount, value: "dynamic" },
@@ -616,7 +616,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "willpower", "willpower", "intellect", "intellect", "intellect", "combat", "combat", "combat", "agility", "agility", "agility"],
     tags: [
       { type: TagTypeTimingPhaseSequence.PhaseInvestigationTurnBegins, timing: TimingQualifier.After },
-      { type: TagTypeTraitSupport.TraitSupportTalent },
+      { type: TagTypeTraitSupport.TraitSupportTalent, cardType: "asset" },
       { type: TagTypeCostDiscount.CostDiscount, value: 1 },
       { type: TagTypeGainResource.GainResourceYou, value: "dynamic" },
       { type: TagTypeGainResource.GainResourceYou, value: 3 },

@@ -27,7 +27,14 @@ export enum TagTypeTraitSupport {
   TraitSupportTarot = "trait-support-tarot",
 }
 
-interface TagTraitSupportBase extends TagBase {}
+interface TagTraitSupportBase extends TagBase {
+  /**
+   * The card type the text names right after the trait: "[[Weapon]] asset" (Prepared for the Worst),
+   * "[[Spell]] event" (Ritual Dagger), "[[Practiced]] skill". Left out when the text says "card" or
+   * names no type (Arcane Initiate's "[[Spell]] card").
+   */
+  cardType?: "asset" | "event" | "skill";
+}
 
 export interface TagTraitSupportTome extends TagTraitSupportBase {
   type: TagTypeTraitSupport.TraitSupportTome;

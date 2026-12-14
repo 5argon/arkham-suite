@@ -488,7 +488,6 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeAoo.AooNoProvoke },
       { type: TagTypeTimingAfter.TimingAfterEntersPlay },
-      { type: TagTypeActionActivate.ActionActivateIgnoringCost },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Combat, action: BasicAction.Fight },
       { type: TagTypeStatsModUseInstead.StatsModUseInstead, use: SkillType.Willpower, instead: SkillType.Agility, action: BasicAction.Evade },
@@ -1118,7 +1117,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeTimingAfter.TimingAfterPlayCard, trait: "Insight" },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeCostReaction.CostReactionSpendSecret },
-      { type: TagTypeTraitSupport.TraitSupportInsight },
+      { type: TagTypeTraitSupport.TraitSupportInsight, cardType: "event" },
       { type: TagTypeGainKeyword.GainKeywordFastOther },
       { type: TagTypeCostDiscount.CostDiscount, value: 1 },
       { type: TagTypeChaosPayoff.ChaosSymbolPayoff },
@@ -1423,7 +1422,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower", "willpower", "combat"],
     tags: [
       { type: TagTypeAttach.AttachAsset },
-      { type: TagTypeTraitSupport.TraitSupportWeapon },
+      { type: TagTypeTraitSupport.TraitSupportWeapon, cardType: "asset" },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeCostReaction.CostReactionExhaustSelf },
       { type: TagTypeStatsModAddStat.StatsModAddStat, from: SkillType.Willpower, action: BasicAction.Fight },

@@ -56,7 +56,7 @@ const taggedCards: TaggedCard[] = [
     cardType: "investigator",
     icons: ["willpower", "willpower", "willpower", "intellect", "intellect", "intellect", "combat", "combat", "combat", "combat", "agility", "agility"],
     tags: [
-      { type: TagTypeTraitSupport.TraitSupportFirearm },
+      { type: TagTypeTraitSupport.TraitSupportFirearm, cardType: "asset" },
       { type: TagTypeUsesSupport.UsesSupportAmmo, supportType: "place" },
       { type: TagTypeCostAction.CostActionSpendResource, value: 1 },
       { type: TagTypeCostOther.CostDiscardCard, from: "play" },
@@ -210,7 +210,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeAttach.AttachAsset },
-      { type: TagTypeTraitSupport.TraitSupportFirearm },
+      { type: TagTypeTraitSupport.TraitSupportFirearm, cardType: "asset" },
       { type: TagTypeCostFree.CostFreeDiscardSelf },
       { type: TagTypePlayArea.PlayAreaToHand },
       { type: TagTypeGainKeyword.GainKeywordFastOther },
@@ -227,7 +227,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeAttach.AttachAsset },
-      { type: TagTypeTraitSupport.TraitSupportFirearm },
+      { type: TagTypeTraitSupport.TraitSupportFirearm, cardType: "asset" },
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeStatsModBoostLasting.StatsModBoostLastingAny, value: 3, action: BasicAction.Fight },
       { type: TagTypeDuration.DurationNext, window: "turn" },
@@ -352,7 +352,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
       { type: TagTypeAttach.AttachAsset },
-      { type: TagTypeTraitSupport.TraitSupportFirearm },
+      { type: TagTypeTraitSupport.TraitSupportFirearm, cardType: "asset" },
       { type: TagTypeStatsModBoostPassive.StatsModBoostPassiveAny, value: 1, action: BasicAction.Fight },
     ],
   },
@@ -391,7 +391,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower"],
     tags: [
       { type: TagTypeUsesSupport.UsesSupportAmmo, supportType: "place" },
-      { type: TagTypeTraitSupport.TraitSupportFirearm },
+      { type: TagTypeTraitSupport.TraitSupportFirearm, cardType: "asset" },
     ],
   },
   {

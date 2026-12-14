@@ -98,7 +98,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeAttach.AttachAsset },
       { type: TagTypeLocationYour.LocationYourAlly },
-      { type: TagTypeTraitSupport.TraitSupportAlly },
+      { type: TagTypeTraitSupport.TraitSupportAlly, cardType: "asset" },
       { type: TagTypeBuffAssetStats.BuffAssetHealth, value: 1 },
       { type: TagTypeBuffAssetStats.BuffAssetSanity, value: 1 },
       { type: TagTypeTimingWhen.TimingWhenLeavesPlay },
@@ -268,7 +268,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeStatsModBoostInTest.StatsModBoostInTestCombat, value: 3, action: BasicAction.Fight },
       { type: TagTypeDamage.DamagePlus, value: 2 },
-      { type: TagTypeTraitSupport.TraitSupportAlly },
+      { type: TagTypeTraitSupport.TraitSupportAlly, cardType: "asset" },
       { type: TagTypeActionAdditional.ActionAdditionalAttack },
     ],
   },

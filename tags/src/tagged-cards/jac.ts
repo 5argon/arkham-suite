@@ -204,7 +204,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["willpower"],
     tags: [
       { type: TagTypeSlotAdditional.SlotAdditionalArcane, restrictedToTrait: "Spell" },
-      { type: TagTypeTraitSupport.TraitSupportSpell },
+      { type: TagTypeTraitSupport.TraitSupportSpell, cardType: "asset" },
     ],
   },
   {
@@ -618,8 +618,8 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeChaosReveal.ChaosRevealTokenElderThing },
       { type: TagTypeChaosReveal.ChaosRevealTokenAutoFail },
       { type: TagTypeUsesSupport.UsesSupportCharge, supportType: "place" },
-      { type: TagTypeTraitSupport.TraitSupportSpell },
-      { type: TagTypeTraitSupport.TraitSupportRelic },
+      { type: TagTypeTraitSupport.TraitSupportSpell, cardType: "asset" },
+      { type: TagTypeTraitSupport.TraitSupportRelic, cardType: "asset" },
       { type: TagTypeLocationYour.LocationYourInvestigator },
     ],
   },

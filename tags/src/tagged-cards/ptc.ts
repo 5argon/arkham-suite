@@ -502,7 +502,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeChaosReveal.ChaosRevealMore },
       { type: TagTypeChaosEffect.ChaosEffectResolveChoose },
-      { type: TagTypeTraitSupport.TraitSupportFirearm },
+      { type: TagTypeTraitSupport.TraitSupportFirearm, cardType: "asset" },
       { type: TagTypeTimingSkill.TimingSkillSt3RevealChaosToken, timing: TimingQualifier.When },
     ],
   },
@@ -538,8 +538,8 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "attached", trait: "Tactic", cardType: "event" },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "attached", trait: "Supply", cardType: "event" },
-      { type: TagTypeTraitSupport.TraitSupportTactic },
-      { type: TagTypeTraitSupport.TraitSupportSupply },
+      { type: TagTypeTraitSupport.TraitSupportTactic, cardType: "event" },
+      { type: TagTypeTraitSupport.TraitSupportSupply, cardType: "event" },
     ],
   },
   {
@@ -594,7 +594,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeCostFree.CostFreeExhaustSelf },
       { type: TagTypeCostDiscount.CostDiscount, value: 1 },
-      { type: TagTypeTraitSupport.TraitSupportItem },
+      { type: TagTypeTraitSupport.TraitSupportItem, cardType: "asset" },
       { type: TagTypeGainResource.GainResourceMoveInvestigator },
     ],
   },
@@ -765,7 +765,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypePlayArea.PlayAreaFromInvestigator },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "discard", trait: "Insight", cardType: "event" },
       { type: TagTypeRecursion.RecursionPlayFromDiscard },
-      { type: TagTypeTraitSupport.TraitSupportInsight },
+      { type: TagTypeTraitSupport.TraitSupportInsight, cardType: "event" },
       { type: TagTypeRfg.RfgSelf },
     ],
   },
@@ -850,7 +850,7 @@ const taggedCards: TaggedCard[] = [
     icons: ["intellect", "agility"],
     tags: [
       { type: TagTypePlayArea.PlayAreaIntoPlayFromHand, trait: "Item", cardType: "asset" },
-      { type: TagTypeTraitSupport.TraitSupportItem },
+      { type: TagTypeTraitSupport.TraitSupportItem, cardType: "asset" },
       { type: TagTypePlayArea.PlayAreaToHand },
       { type: TagTypeTimingDuring.TimingDuringYourTurn },
     ],
@@ -1222,7 +1222,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeCostAction.CostActionExhaustSelf },
       { type: TagTypeCostAction.CostActionSpendResource, value: 1 },
       { type: TagTypeUsesSupport.UsesSupportCharge, supportType: "place" },
-      { type: TagTypeTraitSupport.TraitSupportSpell },
+      { type: TagTypeTraitSupport.TraitSupportSpell, cardType: "asset" },
     ],
   },
   {
@@ -1235,8 +1235,8 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeChaosDownside.ChaosDownsideDiscard },
       { type: TagTypeUsesSupport.UsesSupportCharge, supportType: "place" },
-      { type: TagTypeTraitSupport.TraitSupportSpell },
-      { type: TagTypeTraitSupport.TraitSupportRelic },
+      { type: TagTypeTraitSupport.TraitSupportSpell, cardType: "asset" },
+      { type: TagTypeTraitSupport.TraitSupportRelic, cardType: "asset" },
       { type: TagTypeLocationYour.LocationYourInvestigator },
       { type: TagTypeChaosReveal.ChaosRevealManual },
       { type: TagTypeChaosReveal.ChaosRevealTokenSkull },
@@ -1528,7 +1528,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypePlayArea.PlayAreaFromInvestigator },
       { type: TagTypePlayArea.PlayAreaIntoPlayFromDiscard, trait: "Ally", cardType: "asset" },
-      { type: TagTypeTraitSupport.TraitSupportAlly },
+      { type: TagTypeTraitSupport.TraitSupportAlly, cardType: "asset" },
       { type: TagTypeRecursion.RecursionAsset },
     ],
   },
@@ -1542,7 +1542,7 @@ const taggedCards: TaggedCard[] = [
     tags: [
       { type: TagTypeRecursion.RecursionSkill },
       { type: TagTypeDiscardPile.DiscardPileToHand },
-      { type: TagTypeTraitSupport.TraitSupportInnate },
+      { type: TagTypeTraitSupport.TraitSupportInnate, cardType: "skill" },
     ],
   },
   {
@@ -1571,7 +1571,7 @@ const taggedCards: TaggedCard[] = [
       { type: TagTypeDeckSearch.DeckSearchYou, range: { type: "top", cards: 9 } },
       { type: TagTypePlayArea.PlayAreaPlayFromOtherZone, zone: "deck", trait: "Ally", cardType: "asset" },
       { type: TagTypeCostDiscount.CostDiscount, value: "dynamic" },
-      { type: TagTypeTraitSupport.TraitSupportAlly },
+      { type: TagTypeTraitSupport.TraitSupportAlly, cardType: "asset" },
       { type: TagTypeDeckShuffle.DeckShufflePlayer },
     ],
   },
