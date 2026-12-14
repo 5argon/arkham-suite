@@ -839,7 +839,7 @@
   },
   "skill-value-margin-adjust": {
     "rulings": [
-      "on: the RESULT it works on. Granny Orne = fail; Steady-Handed, Inquisitive, every \"when you would succeed: you get +N\" (Extravagant Ring, Daring Maneuver, Knight of Swords) and Lab Coat (it leaves a success by 0) = success; Artistic Inspiration = any. Precision and Succeed By leave out 'fail', Fail By leaves out 'success', Fail Forward takes 'fail' only.",
+      "on: the RESULT it works on. Granny Orne = fail; Steady-Handed, Inquisitive, every \"when you would succeed: you get +N\" (Extravagant Ring, Daring Maneuver, Knight of Swords) and Lab Coat (it leaves a success by 0) = success; Artistic Inspiration = any. Precision and Succeed By leave out 'fail', Fail By leaves out 'success', Fail Forward takes 'fail' only. Precision also leaves out set: true (Scrape By, Lab Coat), which only saves a failed test (ruled 2026-12-14).",
       "set: true when it sets the margin instead of moving it, \"you succeed by 0, instead\" (ruled 2026-12-05, for André Patel's succeed by 2 or more): Lab Coat, Scrape By. It never raises a success."
     ]
   },

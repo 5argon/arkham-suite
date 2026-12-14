@@ -1720,12 +1720,17 @@ export const compoundTagDeckProgression = defineCompound({
   ],
 });
 
-/** Precision: rewards succeeding by an exact amount, or adjusts the amount to reach it (Book of Verse). */
+/**
+ * Precision: rewards succeeding by an exact amount, or adjusts the amount to reach it (Book of Verse).
+ * A card that sets a failed test to a success by 0 (Scrape By, Lab Coat) only saves the test, so it is
+ * not one.
+ */
 export const compoundTagPrecision = defineCompound({
   type: CompoundTagType.Precision,
   tags: [
     TagTypeSkillValue.SkillValueSucceedByExactly,
-    { type: TagTypeSkillValue.SkillValueMarginAdjust, unless: { on: "fail" } },
+    { type: TagTypeSkillValue.SkillValueMarginAdjust, where: { on: "any" } },
+    { type: TagTypeSkillValue.SkillValueMarginAdjust, where: { on: "success" }, unless: { set: true } },
   ],
 });
 
