@@ -166,6 +166,7 @@
 						<Button
 							label={m.viewer_bookmark_remove()}
 							icon={FaIconType.Delete}
+							hideLabel
 							danger
 							onClick={() => (removing = { service: bookmark.service, id: bookmark.id })}
 						/>

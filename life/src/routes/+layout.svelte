@@ -135,23 +135,16 @@
 			label: publicView ? m.menu_profile_external_other() : m.menu_profile_external(),
 			onClick: '/p/view'
 		},
-		...(hostedHere && databaseStore.hasDatabase
+		// Removing a bookmark is done on View Shared Profile, where the bookmarks are listed.
+		...(hostedHere && databaseStore.hasDatabase && !databaseStore.isBookmarked(hostedHere.source)
 			? [
-					databaseStore.isBookmarked(hostedHere.source)
-						? {
-								label: m.menu_profile_unbookmark(),
-								onClick: () => {
-									databaseStore.removeBookmark(hostedHere.source);
-									toast?.info(m.viewer_bookmark_removed({ name: hostedHere.subject.name }));
-								}
-							}
-						: {
-								label: m.menu_profile_bookmark(),
-								onClick: () => {
-									databaseStore.addBookmark(hostedHere.source, hostedHere.subject);
-									toast?.success(m.viewer_bookmark_added({ name: hostedHere.subject.name }));
-								}
-							}
+					{
+						label: m.menu_profile_bookmark(),
+						onClick: () => {
+							databaseStore.addBookmark(hostedHere.source, hostedHere.subject);
+							toast?.success(m.viewer_bookmark_added({ name: hostedHere.subject.name }));
+						}
+					}
 				]
 			: [])
 	]);

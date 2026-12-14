@@ -7,7 +7,6 @@
 	"viewer_bookmark_remove": "Remove Bookmark",
 	"viewer_bookmark_remove_confirm": "Remove this bookmark from your database?",
 	"viewer_bookmark_added": "Bookmarked \"{name}\" on View Shared Profile page.",
-	"viewer_bookmark_removed": "Removed the bookmark to \"{name}\".",
 	"viewer_file_title": "Open a File",
 	"viewer_file_button": "Open .ahlifepro...",
 	"viewer_link_title": "Create a Share Link",
