@@ -10,7 +10,7 @@
   },
   {
    "id": "curse",
-   "for": "Extra: Bless & Curse Token Card Usage",
+   "for": "Function: Bless & Curse Token Card Usage",
    "anyOf": ["c-curse"],
    "cards": ["07022", "07023", "07026", "07028", "07030", "07032", "07033", "07035", "07037", "07112", "07113", "07115", "07116", "07117", "07118", "07119", "07120", "07155", "07156", "07162", "07191", "07192", "07193", "07194", "07195", "07222", "07224", "07225", "07226", "07227", "07228", "07229", "07230", "07263", "07265", "07268", "07271", "07306", "07307", "07308", "10029", "10046", "10052", "10055", "10056", "10068", "10075", "10085", "10091", "10092", "10093", "10095", "10098", "10099", "10104", "10105", "10126", "10131", "10133"]
   },
@@ -51,7 +51,7 @@
   },
   {
    "id": "evidence",
-   "for": "Darrell Simmons: Evidence Card Usage",
+   "for": "Darrell Simmons: Uses Evidence Card Usage",
    "anyOf": ["c-evidence"],
    "cards": ["05154", "08086", "09041", "09043", "09045", "09059", "10042", "10058", "11033", "11038"]
   },
@@ -82,7 +82,7 @@
   },
   {
    "id": "token-reveal-manual",
-   "for": "Extra: Token Revealing Card Usage, Manual",
+   "for": "Function: Token Revealing Card Usage, Manual",
    "anyOf": ["chaos-reveal-manual"],
    "cards": ["02153", "03034", "03197", "04199", "05155", "07031", "07155", "07162", "08048", "10024", "10085", "10091", "10098", "60415", "60416", "60423", "60429", "60578"]
   },
@@ -134,7 +134,7 @@
   },
   {
    "id": "deck-progression",
-   "for": "Extra: Deck Progression Cards",
+   "for": "Function: Deck Progression Card Usage",
    "anyOf": ["c-deck-progression"],
    "note": "The hand list had neither The Raven Quill, Pelt Shipment nor Déjà Vu, which make buying cheaper.",
    "cards": ["02111", "03308", "04106", "04109", "06160", "08059", "08125", "09042", "09121", "10109", "11068a", "11095", "60531"]
@@ -167,7 +167,7 @@
   },
   {
    "id": "firearm-support",
-   "for": "Extra: Firearm Support Card Usage",
+   "for": "Function: Firearm Support Card Usage",
    "anyOf": ["trait-support-firearm"],
    "cards": ["01026", "03304", "04104", "04193", "05229", "05230", "06161", "08087", "08089", "08122", "09023", "09029", "11023", "11030", "11051", "11057", "11062", "52002", "60159", "60162", "60163", "60172", "60175", "60181", "60327"]
   },
@@ -194,7 +194,7 @@
   },
   {
    "id": "charges",
-   "for": "Akachi Onyele: Charges Card Usage",
+   "for": "Akachi Onyele: Uses (Charges) Card Usage",
    "anyOf": ["uses-starting-charge"],
    "cards": ["01060", "01061", "01071", "02028", "02030", "02112", "02154", "02233", "02306", "03032", "03192", "03193", "03236", "03266", "03268", "04026", "04029", "04271", "04310", "04311", "05118", "05192", "05193", "06163", "06276", "07027", "07117", "07118", "07119", "07226", "07227", "07228", "08053", "08058", "08062", "08068", "08070", "08075", "08090", "08092", "08101", "08103", "08109", "08111", "08117", "08118", "08119", "09022", "09032", "09079", "10022", "10128", "11035", "11046", "11047", "11048", "11066", "11067", "11070", "11078", "12059", "12061", "12062", "12068", "12071", "51007", "51008", "52004", "52006", "52007", "53005", "53007", "53008", "60106", "60407", "60408", "60409", "60421", "60425", "60426", "60427", "60430", "60431", "60432", "60461", "60481", "60482"],
    "note": "Checked against the text \"Uses (… charges)\", and Close the Circle's \"Uses (1 charge for each class …)\", which that pattern misses."
@@ -230,12 +230,12 @@
    "id": "precision",
    "for": "Lucius Galloway: Precision Card Usage",
    "anyOf": ["c-precision"],
-   "note": "Checked against every text with \"exactly\" or a margin to change (2026-12-04). Not an exact count of something else (Time Warp, Garrote Wire, The Red Clock, Black Market, Esoteric Atlas), nor a margin changed on a failure (Granny Orne). In by their wording: \"when you would succeed: +N\" and \"succeed by 0 instead\", which change the margin.",
-   "cards": ["03030", "09050", "10021", "10040", "10041", "10053", "11033", "11034", "11040", "11049", "11101", "12030", "12082", "54005", "60322", "60360", "60411"]
+   "note": "Checked against every text with \"exactly\" or a margin to change (2026-12-04). Not an exact count of something else (Time Warp, Garrote Wire, The Red Clock, Black Market, Esoteric Atlas), nor a margin changed on a failure (Granny Orne). In by their wording: \"when you would succeed: +N\", which changes the margin. Not \"succeed by 0 instead\" on a failed test (Scrape By, Lab Coat, ruled 2026-12-14): it only saves the test.",
+   "cards": ["03030", "10021", "10040", "10041", "10053", "11033", "11034", "11040", "11049", "11101", "12030", "54005", "60322", "60360", "60411"]
   },
   {
    "id": "evade-payoff",
-   "for": "Extra: Evade Payoff Card Usage",
+   "for": "Function: Evade Payoff Card Usage",
    "anyOf": ["timing-after-evade-enemy", "timing-after-successfully-evade-enemy"],
    "note": "Checked against every text with an evade trigger (2026-12-04): \"after you evade\", \"successfully evade\", \"is evaded\", and an attached enemy's \"after you evade this enemy\" (Transmogrify). Not what helps while evading (String Along, Trench Coat), nor a failed evasion (Dumb Luck, Daniel Jameson).",
    "cards": ["01046", "01083", "03195", "05160", "07305", "09067", "09073", "10042", "10050", "10058", "11035", "12048", "12054", "60368", "60382"]

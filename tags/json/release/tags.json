@@ -4669,8 +4669,17 @@
     },
     {
      "tag": "skill-value-margin-adjust",
+     "where": {
+      "on": "any"
+     }
+    },
+    {
+     "tag": "skill-value-margin-adjust",
+     "where": {
+      "on": "success"
+     },
      "unless": {
-      "on": "fail"
+      "set": true
      }
     }
    ]
