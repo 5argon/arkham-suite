@@ -20,6 +20,11 @@ export interface Scenario {
 	kohakuScenario: KohakuScenario;
 	shortName?: string;
 	overrideName?: string;
+	/**
+	 * The version id (campaign-data's `version` choice) of the Standalone Mode Instructions this
+	 * entry shows, for a scenario whose guide prints them per version and lists here once per version.
+	 */
+	standaloneVersion?: string;
 
 	setups: ScenarioSetup[];
 	commonSetup?: ScenarioSetupSub;

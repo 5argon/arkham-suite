@@ -216,5 +216,126 @@
     "undimensioned_and_unseen.randomized_weakness_investigator": {
       "label": "Investigator who drew each (same order as above)"
     }
+  },
+  "standaloneScores": {
+    "blood_on_the_altar.saved": "Potential sacrifices saved",
+    "undimensioned_and_unseen.brood_slain": "Brood of Yog-Sothoth slain"
+  },
+  "standaloneGoals": {
+    "blood_on_the_altar": "Try to save as many potential sacrifices as you can!",
+    "undimensioned_and_unseen": "Try to slay as many Brood of Yog-Sothoth as you can!"
+  },
+  "standaloneInstructions": {
+    "the_miskatonic_museum": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -4, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Dr. Henry Armitage was kidnapped."
+          }
+        ]
+      }
+    ],
+    "the_essex_county_express": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -3, -4, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          }
+        ]
+      }
+    ],
+    "blood_on_the_altar": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -3, -4, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "When building the pile of \"potential sacrifices,\" use all five of the following characters: Dr. Henry Armitage, Dr. Francis Morgan, Professor Warren Rice, Zebulon Whateley, and Earl Sawyer."
+          },
+          {
+            "text": "The investigators were not delayed on their way to Dunwich."
+          },
+          {
+            "text": "The O'Bannion gang does not have a bone to pick with the investigators."
+          },
+          {
+            "text": "Do not read Interlude II - The Survivors."
+          },
+          {
+            "text": "Try to save as many potential sacrifices as you can!"
+          }
+        ]
+      }
+    ],
+    "undimensioned_and_unseen": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -3, -4, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "3 characters were sacrificed to Yog-Sothoth."
+          },
+          {
+            "text": "Do not include the Powder of Ibn-Ghazi in any player's deck."
+          },
+          {
+            "text": "Do not take any additional weaknesses as instructed in this scenario's Setup."
+          },
+          {
+            "text": "Dr. Henry Armitage has been sacrificed to Yog-Sothoth."
+          },
+          {
+            "text": "Try to slay as many Brood of Yog-Sothoth as you can!"
+          }
+        ]
+      }
+    ],
+    "where_doom_awaits": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -3, -4, -5, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Use Act 2 - Ascending the Hill (v. III) in this scenario. Remove each other version of Act 2 from the game."
+          },
+          {
+            "text": "Naomi does not have the investigators' back."
+          },
+          {
+            "text": "No Brood of Yog-Sothoth escaped into the wild."
+          },
+          {
+            "text": "The investigators did not put Silas Bishop out of his misery."
+          }
+        ]
+      }
+    ],
+    "lost_in_time_and_space": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -3, -4, -5, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Throughout this scenario, there may be additional instructions or narrative on agenda cards that reference events in the Campaign Log. None of these events happened. Ignore these instructions in their entirety."
+          },
+          {
+            "text": "Do not read the campaign epilogue, even if you win the scenario."
+          }
+        ]
+      }
+    ]
   }
 }

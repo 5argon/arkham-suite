@@ -146,5 +146,55 @@
         "night": "Search after dark"
       }
     }
+  },
+  "standaloneChoices": {
+    "new_horizons.version": {
+      "label": "The investigators must decide which version of this scenario to play.",
+      "options": {
+        "v1": "Search during the day (Hint: Prepare to talk your way in).",
+        "v2": "Search after dark (Hint: Prepare to fight your way in)."
+      }
+    }
+  },
+  "standaloneInstructions": {
+    "new_horizons": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up this scenario:",
+        "items": [
+          {
+            "text": "Choose a difficulty:",
+            "items": [
+              "Easy: +1, 0, 0, 0, -1, -1, -1, -2, -2, -3, [skull], [skull], [tablet], [elder_thing], [auto_fail], [elder_sign], [blood], [blood].",
+              "Standard: +1, 0, 0, -1, -1, -1, -2, -2, -3, -4, [skull], [skull], [tablet], [elder_thing], [auto_fail], [elder_sign], [blood], [blood], [blood].",
+              "Hard/Expert: +0, -1, -1, -2, -2, -3, -4, -5, -6, [skull], [skull], [tablet], [elder_thing], [auto_fail], [elder_sign], [blood], [blood], [blood], [blood], [blood]."
+            ]
+          },
+          {
+            "text": "The investigators must decide which version of this scenario to play."
+          }
+        ]
+      }
+    ],
+    "blood_money": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up this scenario:",
+        "items": [
+          {
+            "text": "Choose a difficulty:",
+            "items": [
+              "Easy: +1, 0, 0, 0, -1, -1, -1, -2, -2, -3, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign], [blood], [blood], [blood].",
+              "Standard: +1, 0, 0, -1, -1, -1, -2, -2, -3, -4, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign], [blood], [blood], [blood], [blood].",
+              "Hard/Expert: +0, -1, -1, -2, -2, -3, -4, -5, -6, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign], [blood], [blood], [blood], [blood], [blood], [blood]."
+            ]
+          },
+          {
+            "text": "The investigators failed to stop Julia Stern."
+          },
+          {
+            "text": "The investigators left Zburamoarte alive."
+          }
+        ]
+      }
+    ]
   }
 }

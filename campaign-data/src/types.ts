@@ -247,6 +247,48 @@ export interface StandaloneSetup {
    * should have a bag; absent difficulties fall back to manual entry.
    */
   chaosBag: Record<string, Record<string, number>>;
+  /**
+   * What the Standalone Mode Instructions have the investigators choose before playing, in their
+   * order:
+   * a story fact, a version, a drawn token or a tally. Labels are in
+   * {@link CampaignLogEn.standaloneChoices}.
+   */
+  choices?: StandaloneChoice[];
+  /**
+   * What the instructions say to count for how well a play went, beside its resolution and
+   * experience: an
+   * unwinnable scenario's depth or darkness level, a goal's tally ("rescue as many as you can").
+   * Labels and the instructions' goal sentence are in {@link CampaignLogEn.standaloneScores} and
+   * {@link CampaignLogEn.standaloneGoals}.
+   */
+  scores?: StandaloneScore[];
+}
+
+/** One number the Standalone Mode Instructions count a play by. */
+export interface StandaloneScore {
+  /** Unique within its scenario. */
+  id: string;
+  min?: number;
+  max?: number;
+}
+
+/** One choice the Standalone Mode Instructions ask for. It has `options` or a `number`. */
+export interface StandaloneChoice {
+  /** Unique within its scenario. */
+  id: string;
+  /** Decided at random (a drawn token or Time Marker, a coin flip); what came up is still recorded. */
+  random?: boolean;
+  /** Choose a number (a tally, how many entries are true) in place of options. */
+  number?: { min: number; max?: number };
+  options?: StandaloneChoiceOption[];
+}
+
+export interface StandaloneChoiceOption {
+  id: string;
+  /** Tokens it adds to the chaos bag (token code -> count). */
+  add?: Record<string, number>;
+  /** A bag it is played with in place of the setup's, by difficulty: a version with its own bag. */
+  chaosBag?: Record<string, Record<string, number>>;
 }
 
 /** The campaign log notes one resolution writes; see {@link ScenarioMeta.resolutionNotes}. */
@@ -767,6 +809,42 @@ export interface CampaignLogEn {
    * its real title — e.g. the standalone picker — instead of de-slugging the id.
    */
   scenarioNames?: Record<string, string>;
+  /** Labels for each {@link StandaloneSetup.choices}, keyed by `"<scenario>.<choiceId>"`. */
+  standaloneChoices?: Record<string, EnStandaloneChoice>;
+  /** Labels for each {@link StandaloneSetup.scores}, keyed by `"<scenario>.<scoreId>"`. */
+  standaloneScores?: Record<string, string>;
+  /** The Standalone Mode Instructions' goal sentence, as printed, keyed by scenario id. */
+  standaloneGoals?: Record<string, string>;
+  /**
+   * The Standalone Mode Instructions' whole text as printed in the campaign guide, keyed by
+   * scenario id. A scenario printed with instructions per version has one for each.
+   */
+  standaloneInstructions?: Record<string, EnStandaloneInstructions[]>;
+}
+
+/** One printed set of Standalone Mode Instructions. Chaos tokens are ArkhamDB markup (`[skull]`). */
+export interface EnStandaloneInstructions {
+  /** The option id of the setup's `version` choice it is for, when the scenario has instructions
+   *  per version. */
+  version?: string;
+  /** "If you are playing in Standalone Mode and do not wish to refer to…" as these words it. */
+  intro: string;
+  items: EnStandaloneInstructionsItem[];
+}
+
+/** A bullet of the Standalone Mode Instructions, with the bullets printed under it. */
+export interface EnStandaloneInstructionsItem {
+  text: string;
+  items?: string[];
+}
+
+/** The words of a choice the Standalone Mode Instructions ask for, as printed. */
+export interface EnStandaloneChoice {
+  label: string;
+  /** Per-option labels keyed by option id. */
+  options?: Record<string, string>;
+  /** What the instructions say about the options (which number makes it easier, what each adds). */
+  notes?: string[];
 }
 
 export interface EnScenarioChoice {

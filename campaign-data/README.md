@@ -97,6 +97,28 @@ references/…  --extract.mjs-->  <code>-{db,en}.draft.json   (complete draft)
 `*.draft.json` files are intermediate and git-ignored; commit the finals and the
 curation.
 
+## Standalone Mode Instructions
+
+ArkhamCards does not have the **Standalone Mode** instructions printed (in a box) at the end of most
+scenarios' setup in the campaign guides, so they come from the guides themselves (FFG's PDFs, the
+Campaign Expansion editions), read from the PDF text and checked by hand against the printed pages.
+The sites call them the Standalone Mode Instructions:
+
+- `scenarioMeta[].standaloneSetup` (db): the instructions' `chaosBag` by difficulty (one bag with no
+  difficulty choice is Standard; Edge of the Earth's "for your difficulty level" is each starting
+  bag plus its tokens), their `choices` (options that add tokens or bring a version's own bag,
+  random draws, numbers) and `scores` (what an unwinnable scenario or an "as many as you can" goal
+  counts). `standaloneUnwinnable` marks a scenario the instructions call unwinnable.
+- `standaloneChoices`, `standaloneScores`, `standaloneGoals` (en): the words for those, as printed.
+- `standaloneInstructions` (en): the whole text as printed, bullet by bullet, chaos tokens as
+  `[skull]` markup and quotes and dashes made plain. The Western Wall has a set per version.
+
+A scenario without instructions (most campaigns' first scenario, Night of the Zealot, The Scarlet
+Keys) is played standalone with its campaign's starting bag. The Return to expansions print none of
+their own; their inserts point back to the base guide's, so each Return to scenario carries a copy
+of its base scenario's instructions (setup, unwinnable flag and words), keyed by the Return to
+scenario's id. Edit them in the base campaign and copy them over again.
+
 ## Curation file format
 
 ```jsonc

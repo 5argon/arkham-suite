@@ -383,5 +383,143 @@
     "check_silver_twilight_investigator": {
       "text": "“Ah, it’s you. I did not expect you to be here, though perhaps I should have,” Mr. Sanford says with a hint of surprise in his voice. “I regret that you had to be involved in this unfortunate affair. I did not plan for you to be a part of any of this.” You narrow your eyes. You suspect fortune had nothing to do with it. You ask him what will happen to those still trapped inside. “Human progress requires sacrifice,” he recites stoically. “It is lamentable when that sacrifice is in blood, but the price in lamentation does not outweigh the yield of our labor.”"
     }
+  },
+  "standaloneInstructions": {
+    "return_to_the_witching_hour": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setups or resolutions, you may use the information below when setting up this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "All 4 profiles are \"crossed off\" in your Campaign Log."
+          },
+          {
+            "text": "No pieces of evidence were left behind."
+          }
+        ]
+      }
+    ],
+    "return_to_the_secret_name": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setups or resolutions, you may use the information below when setting up this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The investigators are enemies of the Lodge."
+          }
+        ]
+      }
+    ],
+    "return_to_the_wages_of_sin": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setups or resolutions, you may use the information below when setting up this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Three mementos are listed under \"Mementos Discovered.\""
+          }
+        ]
+      }
+    ],
+    "return_to_for_the_greater_good": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The investigators must decide (choose one):",
+            "items": [
+              "The investigators are members of the Lodge.",
+              "The investigators are not members of the Lodge."
+            ]
+          }
+        ]
+      }
+    ],
+    "return_to_union_and_disillusion": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "All 4 profiles are \"crossed off\" in your Campaign Log."
+          },
+          {
+            "text": "The investigators were not inducted into the Inner Circle, the investigators are not deceiving the Lodge, and Josef is alive and well."
+          }
+        ]
+      }
+    ],
+    "return_to_in_the_clutches_of_chaos": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The investigators must decide (choose one):",
+            "items": [
+              "Anette Mason is possessed by evil.",
+              "Carl Sanford possesses the secrets of the universe."
+            ]
+          }
+        ]
+      }
+    ],
+    "return_to_before_the_black_throne": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The investigators may choose the number of tally marks recorded next to the path winds before you.",
+            "items": [
+              "For an easier and less random experience, choose 5 or 6.",
+              "For an average experience, choose 3 or 4.",
+              "For a harder and more random experience, choose 1 or 2.",
+              "For the ultimate challenge, choose 0."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "standaloneChoices": {
+    "return_to_for_the_greater_good.lodge": {
+      "label": "The investigators must decide (choose one):",
+      "options": {
+        "members": "The investigators are members of the Lodge.",
+        "not_members": "The investigators are not members of the Lodge."
+      }
+    },
+    "return_to_in_the_clutches_of_chaos.possessed": {
+      "label": "The investigators must decide (choose one):",
+      "options": {
+        "anette": "Anette Mason is possessed by evil.",
+        "carl": "Carl Sanford possesses the secrets of the universe."
+      }
+    },
+    "return_to_before_the_black_throne.path_winds": {
+      "label": "The investigators may choose the number of tally marks recorded next to the path winds before you.",
+      "notes": [
+        "For an easier and less random experience, choose 5 or 6.",
+        "For an average experience, choose 3 or 4.",
+        "For a harder and more random experience, choose 1 or 2.",
+        "For the ultimate challenge, choose 0."
+      ]
+    }
   }
 }

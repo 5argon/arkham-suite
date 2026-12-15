@@ -153,5 +153,52 @@
       "title": "Underworld Expertise",
       "text": "Win the <i>The Web of Dreams</i> campaign on Expert difficulty."
     }
+  },
+  "standaloneInstructions": {
+    "a_thousand_shapes_of_horror": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setups or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -4, [skull], [skull], [cultist], [elder_thing], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The black cat is not at your side."
+          }
+        ]
+      }
+    ],
+    "point_of_no_return": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setups or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -4, [skull], [skull], [skull], [cultist], [elder_thing], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The black cat is not at your side."
+          },
+          {
+            "text": "Randolph did not survive the descent."
+          }
+        ]
+      }
+    ],
+    "weaver_of_the_cosmos": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setups or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -4, [skull], [skull], [skull], [cultist], [elder_thing], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The black cat is not at your side."
+          },
+          {
+            "text": "Randolph did not survive the descent."
+          }
+        ]
+      }
+    ]
   }
 }

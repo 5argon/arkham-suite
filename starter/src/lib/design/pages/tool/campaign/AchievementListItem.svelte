@@ -7,12 +7,15 @@
 	import { FaIcon, FaIconType, Modal, parseArkhamMarkup } from '@5argon/arkham-life-ui';
 	import AchievementStatusIcon from './AchievementStatusIcon.svelte';
 	import AchievementTrackingIcon from './AchievementTrackingIcon.svelte';
+	import * as m from '$lib/paraglide/messages.js';
 
 	let { achievement, log }: { achievement: ResolvedAchievement; log: CampaignLog | undefined } =
 		$props();
 
 	const scope = $derived(achievementInferScope(achievement.def));
-	const conditions = $derived(log ? describeAchievementInference(achievement.def, log) : []);
+	const conditions = $derived(
+		log ? describeAchievementInference(achievement.def, log, { extraMark: false }) : []
+	);
 	let conditionsOpen = $state(false);
 
 	// For `list` achievements (e.g. "The Gang's All Here"), the ordered sub-items
@@ -23,7 +26,6 @@
 		const labels = achievement.en.items ?? {};
 		return def.items.map((id) => ({ id, label: labels[id] ?? id }));
 	});
-
 </script>
 
 <li class="flex gap-3">
@@ -69,25 +71,29 @@
 	</div>
 </li>
 
-{#if scope === 'log'}
-<Modal
-	isOpen={conditionsOpen}
-	onClose={() => (conditionsOpen = false)}
-	title={achievement.en.title}
->
-	<div class="space-y-3 py-2 text-sm">
-		<p class="text-primary-600 dark:text-primary-300">
-			This achievement is fully derivable later from just your campaign logs:
-		</p>
-		{#if conditions.length}
-			<ul class="list-disc space-y-1 pl-5 text-primary-800 dark:text-primary-200">
-				{#each conditions as c, i (i)}
-					<li>{@html parseArkhamMarkup(c)}</li>
-				{/each}
-			</ul>
-		{:else}
-			<p class="text-primary-800 dark:text-primary-200">{@html parseArkhamMarkup(achievement.en.text)}</p>
-		{/if}
-	</div>
-</Modal>
+{#if scope !== 'manual'}
+	<Modal
+		isOpen={conditionsOpen}
+		onClose={() => (conditionsOpen = false)}
+		title={achievement.en.title}
+	>
+		<div class="space-y-3 py-2 text-sm">
+			<p class="text-primary-600 dark:text-primary-300">
+				{scope === 'extra'
+					? m.campaign_achievement_modal_extra()
+					: m.campaign_achievement_modal_log()}
+			</p>
+			{#if conditions.length}
+				<ul class="list-disc space-y-1 pl-5 text-primary-800 dark:text-primary-200">
+					{#each conditions as c, i (i)}
+						<li>{@html parseArkhamMarkup(c)}</li>
+					{/each}
+				</ul>
+			{:else}
+				<p class="text-primary-800 dark:text-primary-200">
+					{@html parseArkhamMarkup(achievement.en.text)}
+				</p>
+			{/if}
+		</div>
+	</Modal>
 {/if}

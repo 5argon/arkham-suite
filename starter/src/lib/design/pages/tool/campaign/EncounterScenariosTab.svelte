@@ -7,6 +7,7 @@
 	import SetupReferenceCardFront from './SetupReferenceCardFront.svelte';
 	import ScenarioAchievements from './ScenarioAchievements.svelte';
 	import ScenarioRefractions from './ScenarioRefractions.svelte';
+	import ScenarioStandaloneInstructions from './ScenarioStandaloneInstructions.svelte';
 	import { fly } from 'svelte/transition';
 
 	let {
@@ -78,6 +79,7 @@
 <SetupReferenceCardFront campaign={kohakuCampaign} scenario={selectedScenario} {showSetCount} />
 
 {#if selectedScenario}
+	<ScenarioStandaloneInstructions campaign={kohakuCampaign} scenario={selectedScenario} />
 	<ScenarioAchievements campaign={kohakuCampaign} scenario={selectedScenario.kohakuScenario} />
 	<ScenarioRefractions campaign={kohakuCampaign} scenario={selectedScenario} />
 {/if}

@@ -84,8 +84,8 @@
         ],
         "chaosBag": {
           "standard": {
-            "0": 2,
             "+1": 1,
+            "0": 2,
             "-1": 3,
             "-2": 2,
             "-3": 1,
@@ -94,7 +94,33 @@
             "auto_fail": 1,
             "elder_sign": 1
           }
-        }
+        },
+        "choices": [
+          {
+            "id": "token",
+            "random": true,
+            "options": [
+              {
+                "id": "cultist",
+                "add": {
+                  "cultist": 2
+                }
+              },
+              {
+                "id": "tablet",
+                "add": {
+                  "tablet": 2
+                }
+              },
+              {
+                "id": "elder_thing",
+                "add": {
+                  "elder_thing": 2
+                }
+              }
+            ]
+          }
+        ]
       },
       "resolutionOutcomes": {
         "R3": "win",
@@ -172,6 +198,50 @@
           ]
         }
       },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 3,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "token",
+            "random": true,
+            "options": [
+              {
+                "id": "cultist",
+                "add": {
+                  "cultist": 2
+                }
+              },
+              {
+                "id": "tablet",
+                "add": {
+                  "tablet": 2
+                }
+              },
+              {
+                "id": "elder_thing",
+                "add": {
+                  "elder_thing": 2
+                }
+              }
+            ]
+          }
+        ]
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -229,8 +299,8 @@
         ],
         "chaosBag": {
           "standard": {
-            "0": 2,
             "+1": 1,
+            "0": 2,
             "-1": 3,
             "-2": 2,
             "-3": 2,
@@ -239,7 +309,33 @@
             "auto_fail": 1,
             "elder_sign": 1
           }
-        }
+        },
+        "choices": [
+          {
+            "id": "token",
+            "random": true,
+            "options": [
+              {
+                "id": "cultist",
+                "add": {
+                  "cultist": 2
+                }
+              },
+              {
+                "id": "tablet",
+                "add": {
+                  "tablet": 2
+                }
+              },
+              {
+                "id": "elder_thing",
+                "add": {
+                  "elder_thing": 2
+                }
+              }
+            ]
+          }
+        ]
       },
       "resolutionOutcomes": {
         "R2": "win",
@@ -315,6 +411,61 @@
             "campaign_notes.unable_to_find_nigel"
           ]
         }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-4": 1,
+            "skull": 3,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "token",
+            "random": true,
+            "options": [
+              {
+                "id": "cultist",
+                "add": {
+                  "cultist": 2
+                }
+              },
+              {
+                "id": "tablet",
+                "add": {
+                  "tablet": 2
+                }
+              },
+              {
+                "id": "elder_thing",
+                "add": {
+                  "elder_thing": 2
+                }
+              }
+            ]
+          },
+          {
+            "id": "doubt",
+            "options": [
+              {
+                "id": "doubt"
+              },
+              {
+                "id": "conviction"
+              }
+            ]
+          }
+        ]
       },
       "resolutionOutcomes": {
         "R1": "win",
@@ -396,8 +547,8 @@
         ],
         "chaosBag": {
           "standard": {
-            "0": 2,
             "+1": 1,
+            "0": 2,
             "-1": 3,
             "-2": 2,
             "-3": 2,
@@ -406,7 +557,33 @@
             "auto_fail": 1,
             "elder_sign": 1
           }
-        }
+        },
+        "choices": [
+          {
+            "id": "token",
+            "random": true,
+            "options": [
+              {
+                "id": "cultist",
+                "add": {
+                  "cultist": 2
+                }
+              },
+              {
+                "id": "tablet",
+                "add": {
+                  "tablet": 2
+                }
+              },
+              {
+                "id": "elder_thing",
+                "add": {
+                  "elder_thing": 2
+                }
+              }
+            ]
+          }
+        ]
       },
       "resolutionOutcomes": {
         "R1": "win",
@@ -521,6 +698,51 @@
             "hidden.bsr_conviction_or_doubt"
           ]
         }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-4": 1,
+            "-5": 1,
+            "skull": 3,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "token",
+            "random": true,
+            "options": [
+              {
+                "id": "cultist",
+                "add": {
+                  "cultist": 2
+                }
+              },
+              {
+                "id": "tablet",
+                "add": {
+                  "tablet": 2
+                }
+              },
+              {
+                "id": "elder_thing",
+                "add": {
+                  "elder_thing": 2
+                }
+              }
+            ]
+          }
+        ]
       },
       "resolutionOutcomes": {
         "R1": "win",
@@ -650,6 +872,60 @@
             "campaign_notes.hastur_has_you"
           ]
         }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 2,
+            "-4": 1,
+            "-5": 1,
+            "skull": 3,
+            "cultist": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "doubt",
+            "options": [
+              {
+                "id": "doubt"
+              },
+              {
+                "id": "conviction"
+              },
+              {
+                "id": "neither"
+              }
+            ]
+          },
+          {
+            "id": "path",
+            "random": true,
+            "options": [
+              {
+                "id": "below",
+                "add": {
+                  "tablet": 2
+                }
+              },
+              {
+                "id": "above",
+                "add": {
+                  "elder_thing": 2
+                }
+              }
+            ]
+          }
+        ]
       },
       "resolutionOutcomes": {
         "R1": "win",

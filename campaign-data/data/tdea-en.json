@@ -264,5 +264,71 @@
         "timeless_realm": "Timeless Realm"
       }
     }
+  },
+  "standaloneChoices": {
+    "dark_side_of_the_moon.captured": {
+      "label": "The investigators may decide (choose one):",
+      "options": {
+        "captured": "Each of the investigators was captured, and Randolph was captured. Choose this for a more difficult experience.",
+        "eluded": "None of the investigators were captured, and Randolph eluded capture. Choose this for an easier experience."
+      }
+    }
+  },
+  "standaloneInstructions": {
+    "the_search_for_kadath": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setups or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [skull], [cultist], [tablet], [tablet], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The black cat is not at your side."
+          },
+          {
+            "text": "The investigators were saved by Randolph Carter."
+          }
+        ]
+      }
+    ],
+    "dark_side_of_the_moon": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setups or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [skull], [cultist], [tablet], [tablet], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The investigators may decide (choose one):",
+            "items": [
+              "Each of the investigators was captured, and Randolph was captured. Choose this for a more difficult experience.",
+              "None of the investigators were captured, and Randolph eluded capture. Choose this for an easier experience."
+            ]
+          }
+        ]
+      }
+    ],
+    "where_gods_dwell": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setups or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [skull], [cultist], [tablet], [tablet], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The black cat is not at your side."
+          },
+          {
+            "text": "Randolph survived the voyage."
+          },
+          {
+            "text": "The investigators traveled to the Cold Wastes."
+          },
+          {
+            "text": "There are no tally marks recorded next to \"Evidence of Kadath.\""
+          }
+        ]
+      }
+    ]
   }
 }

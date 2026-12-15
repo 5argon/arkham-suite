@@ -26,7 +26,7 @@
     "the_unspeakable_oath": [
       {
         "id": "daniel_fate",
-        "label": "Lost Soul — Daniel's fate",
+        "label": "Lost Soul - Daniel's fate",
         "control": "radio",
         "options": ["survived", "possessed", "neither"],
         "optionLabels": {
