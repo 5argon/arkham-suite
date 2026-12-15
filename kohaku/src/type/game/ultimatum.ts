@@ -35,6 +35,14 @@ export enum Ultimatum {
   Survival = 'ultimatum_of_survival',
   /** Campaign Mode only. Before each game in the campaign, choose 1 ultimatum/boon at random and begin the game with that boon or ultimatum active. (This does not apply to ultimatums or boons that affect deckbuilding or chaos bag construction.) */
   Ultimatums = 'ultimatum_of_ultimatums',
+  /** When transferring a surviving investigator to a new campaign, increase their minimum deck size by 5. */
+  Baggage = 'ultimatum_of_baggage',
+  /** At the start of each campaign, reveal chaos tokens from the chaos bag until you reveal a non-symbol token. Replace that token with a chaos token of a value 1 lower for the rest of the campaign. Repeat this process for each campaign you have won during this epic campaign. */
+  Decay = 'ultimatum_of_decay',
+  /** At the start of each campaign, choose 1 Ultimatum (from either the normal list or the Epic Campaign Mode-specific list) to become active for the rest of this epic campaign. */
+  TheEye = 'ultimatum_of_the_eye',
+  /** At the end of each campaign, each player randomly chooses 1 non-weakness, non-signature card from their investigator's deck. All copies of that card are removed from that player's collection for the rest of the epic campaign (they cannot be included in any decks built from that collection, or found by any effect that searches that collection). */
+  Loss = 'ultimatum_of_loss',
 }
 
 /**
@@ -85,6 +93,10 @@ export const chapterTwoUltimatums: Ultimatum[] = [
   Ultimatum.Spiral,
   Ultimatum.Survival,
   Ultimatum.Ultimatums,
+  Ultimatum.Baggage,
+  Ultimatum.Decay,
+  Ultimatum.TheEye,
+  Ultimatum.Loss,
 ];
 
 /**
@@ -98,3 +110,19 @@ export const ultimatumCampaignModeOnly: Ultimatum[] = [
   Ultimatum.Survival,
   Ultimatum.Ultimatums,
 ];
+
+/**
+ * Ultimatums listed for Epic Campaign Mode, which carries investigators from one campaign to the next.
+ * They only apply there, though their text doesn't say so: the rules list them under that mode.
+ */
+export const ultimatumEpicCampaignModeOnly: Ultimatum[] = [
+  Ultimatum.Baggage,
+  Ultimatum.Decay,
+  Ultimatum.TheEye,
+  Ultimatum.Loss,
+];
+
+/**
+ * Ultimatums the rules call forbidden: certain to give an imbalanced game.
+ */
+export const ultimatumForbidden: Ultimatum[] = [];

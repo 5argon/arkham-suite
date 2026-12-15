@@ -27,6 +27,12 @@ export function boonName(boon: Boon): string {
       return m.boonPersephone();
     case Boon.Thoth:
       return m.boonThoth();
+    case Boon.Wisdom:
+      return m.boonWisdom();
+    case Boon.Recovery:
+      return m.boonRecovery();
+    case Boon.Immortals:
+      return m.boonImmortals();
     default:
       throw new Error(`Unknown boon: ${boon}`);
   }

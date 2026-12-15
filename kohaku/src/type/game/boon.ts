@@ -19,6 +19,12 @@ export enum Boon {
   Persephone = 'boon_of_persephone',
   /** Each investigator begins the game with 1 additional card in their opening hand. */
   Thoth = 'boon_of_thoth',
+  /** When resetting a surviving investigator's deck between campaigns, that investigator may retain up to 3 experience for each weakness card in their deck (including signature, basic, and campaign weaknesses). */
+  Wisdom = 'boon_of_wisdom',
+  /** When transferring a surviving investigator to a new campaign, remove up to 2 physical and/or mental trauma from that investigator. */
+  Recovery = 'boon_of_recovery',
+  /** Do not reset each surviving investigator's deck between campaigns. */
+  Immortals = 'forbidden_boon_of_the_immortals',
 }
 
 /**
@@ -50,9 +56,23 @@ export const chapterTwoBoons: Boon[] = [
   Boon.Osiris,
   Boon.Persephone,
   Boon.Thoth,
+  Boon.Wisdom,
+  Boon.Recovery,
+  Boon.Immortals,
 ];
 
 /**
  * Boons that only apply in Campaign Mode
  */
 export const boonCampaignModeOnly: Boon[] = [Boon.Ancients, Boon.Persephone];
+
+/**
+ * Boons listed for Epic Campaign Mode, which carries investigators from one campaign to the next.
+ * They only apply there, though their text doesn't say so: the rules list them under that mode.
+ */
+export const boonEpicCampaignModeOnly: Boon[] = [Boon.Wisdom, Boon.Recovery, Boon.Immortals];
+
+/**
+ * Boons the rules call forbidden: certain to give an imbalanced game.
+ */
+export const boonForbidden: Boon[] = [Boon.Immortals];

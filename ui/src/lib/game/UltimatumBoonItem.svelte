@@ -11,12 +11,14 @@ and scenario it applies to. Refractions are tinted with their campaign's color.
 		color,
 		convert,
 		getScenarioData,
+		refraction as refractionUtils,
 		refractions,
 	} from '@5argon/arkham-kohaku'
 	import { EncounterSetIcon, ProductIcon } from '@5argon/arkham-icon'
 	import * as u from '@5argon/arkham-string'
 	import FaIcon from '../icon/FaIcon.svelte'
 	import { FaIconType } from '../icon/fa-icon-type.js'
+	import * as m from '../paraglide/messages.js'
 
 	let {
 		item,
@@ -35,6 +37,13 @@ and scenario it applies to. Refractions are tinted with their campaign's color.
 		refraction
 			? refraction.refractionType === 'boon'
 			: (Object.values(Boon) as string[]).includes(item),
+	)
+	/** Listed under Epic Campaign Mode, which its own text doesn't say. */
+	const epicCampaignMode = $derived(
+		!refraction &&
+			(isBoon
+				? refractionUtils.isBoonEpicCampaignModeOnly(item as Boon)
+				: refractionUtils.isUltimatumEpicCampaignModeOnly(item as Ultimatum)),
 	)
 	const name = $derived(
 		refraction
@@ -66,6 +75,9 @@ and scenario it applies to. Refractions are tinted with their campaign's color.
 		<FaIcon icon={isBoon ? FaIconType.Boon : FaIconType.Ultimatum} duotone={true} />
 		<span class={refraction ? '' : 'text-primary-950 dark:text-primary-50'}>{name}</span>
 	</div>
+	{#if epicCampaignMode}
+		<div class="mt-1 text-sm opacity-70">{m.card_epic_campaign_mode()}</div>
+	{/if}
 	{#if refraction}
 		<div class="mt-1 flex flex-wrap items-center gap-2 text-sm opacity-70">
 			<div class="flex items-center gap-1">
