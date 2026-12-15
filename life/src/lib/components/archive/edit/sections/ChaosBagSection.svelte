@@ -1,7 +1,8 @@
 <!--
 @component
 The final chaos bag, recorded in the reserved `__chaos_bag` section (token code → count). An
-untouched bag previews the difficulty's starting bag; the first edit records it.
+untouched bag previews the difficulty's starting bag; the first edit records it. A `fixed` bag (set by
+the rules) shows its tokens with no counters.
 -->
 <script lang="ts">
 	import { ChaosToken, chaosTokenCode, chaosTokenOrder } from '@5argon/arkham-kohaku';
@@ -18,8 +19,10 @@ untouched bag previews the difficulty's starting bag; the first edit records it.
 		difficulty: string;
 		entries: LocalLog[];
 		onChange: (next: LocalLog[]) => void;
+		/** Set by the rules: shown, not edited. */
+		fixed?: boolean;
 	}
-	let { startingBags, difficulty, entries, onChange }: Props = $props();
+	let { startingBags, difficulty, entries, onChange, fixed = false }: Props = $props();
 
 	const startingBag = $derived(startingBags?.[difficulty] ?? null);
 	const isFresh = $derived(entries.length === 0);
@@ -71,19 +74,21 @@ untouched bag previews the difficulty's starting bag; the first edit records it.
 	</div>
 {/if}
 
-<div class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
-	{#each visibleTokens as token (token)}
-		{@const c = count(token)}
-		<div
-			class={[
-				'flex items-center justify-between gap-1 rounded border py-1 pr-2 pl-2',
-				c > 0
-					? 'border-secondary-400 bg-secondary-500/10'
-					: 'border-primary-200 dark:border-primary-700'
-			]}
-		>
-			<span class="text-lg"><ChaosTokenDisplay {token} sealed={false} hideLabel /></span>
-			<Stepper value={c} onChange={(v) => set(token, v)} />
-		</div>
-	{/each}
-</div>
+{#if !fixed}
+	<div class="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
+		{#each visibleTokens as token (token)}
+			{@const c = count(token)}
+			<div
+				class={[
+					'flex items-center justify-between gap-1 rounded border py-1 pr-2 pl-2',
+					c > 0
+						? 'border-secondary-400 bg-secondary-500/10'
+						: 'border-primary-200 dark:border-primary-700'
+				]}
+			>
+				<span class="text-lg"><ChaosTokenDisplay {token} sealed={false} hideLabel /></span>
+				<Stepper value={c} onChange={(v) => set(token, v)} />
+			</div>
+		{/each}
+	</div>
+{/if}

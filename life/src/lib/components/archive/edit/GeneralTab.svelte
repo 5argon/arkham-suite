@@ -1,7 +1,8 @@
 <!--
 @component
-The General tab: title, difficulty, dates, draft, profile visibility, the photo, a standalone's
-Standalone Mode Instructions, and the final chaos bag. Every field saves as it changes.
+The General tab: title, difficulty, dates, draft, profile visibility, a Major League Arkham round's
+score, the photo, a standalone's Standalone Mode Instructions, and the final chaos bag. Every field
+saves as it changes.
 -->
 <script lang="ts">
 	import {
@@ -15,18 +16,21 @@ Standalone Mode Instructions, and the final chaos bag. Every field saves as it c
 	import type { LocalLog } from '$lib/campaign/records/recorded-state';
 	import { DIFFICULTY_ORDER, difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import { databaseStore } from '$lib/database/database.svelte';
-	import type {
-		CampaignRecord,
-		Difficulty,
-		DisplayInProfile,
-		RecordGeneralFields
+	import {
+		type CampaignRecord,
+		type Difficulty,
+		type DisplayInProfile,
+		isStandaloneRecord,
+		type RecordGeneralFields
 	} from '$lib/database/document';
 	import ChaosBagSection from './sections/ChaosBagSection.svelte';
+	import MlaSection from './sections/MlaSection.svelte';
 	import StandaloneChoicesSection from './sections/StandaloneChoicesSection.svelte';
 	import type {
 		StandaloneChoiceView,
 		StandalonePicks
 	} from '$lib/campaign/standalones/standalone-setup';
+	import { majorLeagueArkham } from '$lib/features';
 	import PhotoSection from './sections/PhotoSection.svelte';
 	import { fromDateInput, toDateInput } from './date-input';
 
@@ -37,6 +41,8 @@ Standalone Mode Instructions, and the final chaos bag. Every field saves as it c
 		difficultyOptions?: string[];
 		/** No campaign log (unspecified campaign) has no chaos bag to record. */
 		showChaosBag: boolean;
+		/** The rules fix the bag (an MLA run): shown, not edited. */
+		chaosBagFixed?: boolean;
 		/** A standalone whose scenario has Standalone Mode Instructions: whether it was played with
 		 *  them. */
 		instructions?: { played: boolean; onChange: (played: boolean) => void };
@@ -58,6 +64,7 @@ Standalone Mode Instructions, and the final chaos bag. Every field saves as it c
 		isStandalone,
 		difficultyOptions,
 		showChaosBag,
+		chaosBagFixed = false,
 		instructions,
 		standaloneChoices = [],
 		picks = {},
@@ -68,6 +75,10 @@ Standalone Mode Instructions, and the final chaos bag. Every field saves as it c
 		onDifficultyChange,
 		onEndingOnlyChange
 	}: Props = $props();
+
+	const mla = $derived(
+		majorLeagueArkham && isStandaloneRecord(record) ? record.majorLeagueArkham : undefined
+	);
 
 	const update = (fields: RecordGeneralFields) =>
 		databaseStore.updateRecordGeneral(record.id, fields);
@@ -154,6 +165,13 @@ Standalone Mode Instructions, and the final chaos bag. Every field saves as it c
 		choices={displayChoices}
 	/>
 
+	{#if mla}
+		<div class="space-y-3">
+			<SectionSeparator title={m.archive_mla_heading()} />
+			<MlaSection recordId={record.id} {mla} />
+		</div>
+	{/if}
+
 	<div class="space-y-3">
 		<SectionSeparator title={m.archive_photo()} />
 		<PhotoSection {record} />
@@ -180,6 +198,7 @@ Standalone Mode Instructions, and the final chaos bag. Every field saves as it c
 		<div class="space-y-3">
 			<SectionSeparator title={m.archive_chaos_bag()} />
 			<ChaosBagSection
+				fixed={chaosBagFixed}
 				{startingBags}
 				difficulty={record.difficulty}
 				entries={chaosBagEntries}

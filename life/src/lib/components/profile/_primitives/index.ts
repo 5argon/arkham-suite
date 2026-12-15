@@ -56,7 +56,8 @@ export {
 	widgetTableCell,
 	STACKED_ONLY,
 	WIDE_ONLY,
-	FULL_ROW
+	FULL_ROW,
+	EVEN_SHARE
 } from './WidgetTable.svelte';
 export type { Stat, StatGroup } from './StatNumbers.svelte';
 export type { LitTile } from './LitTileGrid.svelte';

@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import type { ProfilePayload } from '$lib/profile/profile-types';
 import { DEFAULT_PROFILE_SETTINGS } from '$lib/campaign/profile/profile-settings';
-import { campaignsNav, cardsNav, homeNav, investigatorsNav, profileCrumbs } from './profile-nav';
+import {
+	campaignsNav,
+	cardsNav,
+	homeNav,
+	investigatorsNav,
+	profileCrumbs,
+	standalonesNav
+} from './profile-nav';
 
 const base = '/p/private/ABC-DEF-GHJ';
 const payload = {
@@ -34,6 +41,41 @@ describe('profileCrumbs', () => {
 		const crumbs = profileCrumbs(`${base}/standalones/the-blob-that-ate-everything`, base, payload);
 		expect(crumbs.map((c) => c.label)[1]).toBe('The Blob That Ate Everything');
 		expect(hrefs('/standalones')).toEqual([`${base}/standalones`]);
+	});
+
+	it('names a Major League Arkham season page after its season, while the profile shows them', () => {
+		const crumbs = (showMajorLeagueArkham: boolean) =>
+			profileCrumbs(`${base}/standalones/mla/s1`, base, {
+				...payload,
+				settings: { ...DEFAULT_PROFILE_SETTINGS, showMajorLeagueArkham }
+			}).map((c) => [c.label, c.href]);
+		expect(crumbs(true)).toEqual([
+			['Standalones', `${base}/standalones`],
+			['Major League Arkham Season 1', `${base}/standalones/mla/s1`]
+		]);
+		expect(crumbs(false)).toEqual([['Standalones', `${base}/standalones`]]);
+	});
+});
+
+describe('standalonesNav', () => {
+	const nav = (seasons: number[], shown = true) =>
+		standalonesNav(
+			{
+				standalones: [],
+				majorLeagueArkham: seasons.map((season) => ({ season, plays: 1, rounds: [] })),
+				settings: { ...DEFAULT_PROFILE_SETTINGS, showMajorLeagueArkham: shown }
+			} as unknown as ProfilePayload,
+			base
+		);
+
+	it('ends with a square for each Major League Arkham season played', () => {
+		const mla = nav([1]).at(-1);
+		expect(mla?.title).toBe('Major League Arkham');
+		expect(mla?.links.map((l) => [l.href, l.mlaSeason])).toEqual([
+			[`${base}/standalones/mla/s1`, 1]
+		]);
+		expect(nav([]).some((g) => g.title === 'Major League Arkham')).toBe(false);
+		expect(nav([1], false).some((g) => g.title === 'Major League Arkham')).toBe(false);
 	});
 });
 

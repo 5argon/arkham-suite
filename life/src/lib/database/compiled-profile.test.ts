@@ -169,6 +169,7 @@ function payload(): ProfilePayload {
 		standaloneBespoke: {},
 		standaloneModeOnly: [],
 		standaloneModeOnlyBespoke: {},
+		majorLeagueArkham: [],
 		logSheets: {},
 		rewards: [],
 		campaignBespoke: {

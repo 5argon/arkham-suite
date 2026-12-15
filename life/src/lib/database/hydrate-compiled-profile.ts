@@ -100,6 +100,8 @@ export function hydrateCompiledProfile(
 		),
 		// A file from before solo play views has none.
 		soloView: p.soloView === true,
+		// A file from before format 6 has no Major League Arkham seasons.
+		majorLeagueArkham: p.majorLeagueArkham ?? [],
 		settings: resolveProfileSettings(p.settings),
 		achievements: {
 			families: p.achievements.families.map((f) => {

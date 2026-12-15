@@ -5,11 +5,13 @@
 
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
-	import { playerCardsOnly, widgetEditing } from '$lib/features';
+	import { majorLeagueArkham, playerCardsOnly, widgetEditing } from '$lib/features';
 	import {
 		BorderedContainer,
 		Button,
+		ButtonGroup,
 		Checkbox,
+		FaIconType,
 		GraphicButton,
 		InnerHeading,
 		RadioButtons,
@@ -19,6 +21,7 @@
 	} from '@5argon/arkham-life-ui';
 	import { ProductIcon } from '@5argon/arkham-icon';
 	import { awardStars } from '$lib/campaign/decks/card-views';
+	import { MLA_LINKS } from '$lib/campaign/mla/mla-rounds';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import { u as stringUtils } from '@5argon/arkham-string';
 	import {
@@ -131,6 +134,10 @@
 	let showStandalones = $state(untrack(() => initialSettings.showStandalones));
 	let separateStandaloneMode = $state(untrack(() => initialSettings.separateStandaloneMode));
 	let trackChallenges = $state(untrack(() => initialSettings.trackChallenges));
+	let showMajorLeagueArkham = $state(untrack(() => initialSettings.showMajorLeagueArkham));
+	let showMajorLeagueArkhamTeams = $state(
+		untrack(() => initialSettings.showMajorLeagueArkhamTeams)
+	);
 	let separateSolo = $state(untrack(() => initialSettings.separateSolo));
 	let excludeSoloFromMain = $state(untrack(() => initialSettings.excludeSoloFromMain));
 	let separateTrueSolo = $state(untrack(() => initialSettings.separateTrueSolo));
@@ -250,6 +257,11 @@
 	const standalonesPageShot = (separate: boolean, challenges: boolean) =>
 		shot(`standalones-page-s${bit(separate)}c${bit(challenges)}`);
 	const STANDALONES_PAGE_SHOTS = BOTH.flatMap((s) => BOTH.map((c) => standalonesPageShot(s, c)));
+	/** The Standalones page's links without and with the seasons, then a season's page without and
+	 *  with the ghost scores. */
+	const MLA_SHOTS = BOTH.map((on) => shot(`mla-${onOff(on)}`));
+	const mlaPageShot = (teams: boolean) => shot(`mla-page-t${bit(teams)}`);
+	const MLA_PAGE_SHOTS = BOTH.map(mlaPageShot);
 	/** The foot of the Investigators page, with and without Trauma and Death and Insanity. */
 	const TRAUMA_SHOTS = BOTH.map((on) => shot(`trauma-${onOff(on)}`));
 	/** One investigator's page (Calvin Wright), with and without the same two widgets. */
@@ -354,6 +366,8 @@
 			showStandalones,
 			separateStandaloneMode,
 			trackChallenges,
+			showMajorLeagueArkham,
+			showMajorLeagueArkhamTeams,
 			separateSolo,
 			excludeSoloFromMain,
 			separateTrueSolo,
@@ -692,6 +706,60 @@
 				</div>
 			{/if}
 		</section>
+		{#if majorLeagueArkham}<section>
+				<SectionSeparator title={m.settings_mla_title()} />
+				<HelpParagraph>{m.settings_mla_description()}</HelpParagraph>
+				<HelpParagraph>{m.settings_mla_description_archive()}</HelpParagraph>
+				<div class="mb-3">
+					<ButtonGroup>
+						<Button
+							icon={FaIconType.ExternalLink}
+							label={m.settings_mla_site()}
+							onClick={MLA_LINKS.site}
+						/>
+						<Button
+							icon={FaIconType.ExternalLink}
+							label={m.settings_mla_channel()}
+							onClick={MLA_LINKS.channel}
+						/>
+					</ButtonGroup>
+				</div>
+				<SettingPreviews>
+					<SettingPreview
+						src={shot(`mla-${onOff(showStandalones && showMajorLeagueArkham)}`)}
+						variants={MLA_SHOTS}
+					/>
+					{#if showStandalones && showMajorLeagueArkham}
+						<SettingPreview
+							src={mlaPageShot(showMajorLeagueArkhamTeams)}
+							variants={MLA_PAGE_SHOTS}
+							caption={m.settings_mla_page_preview()}
+						/>
+					{/if}
+				</SettingPreviews>
+				<Checkbox
+					small
+					label={m.settings_show_mla()}
+					disabled={!showStandalones}
+					bind:checked={showMajorLeagueArkham}
+					onChange={changed}
+				/>
+				{#if !showStandalones}
+					<p class="text-primary-500 mt-1 text-xs">{m.settings_mla_needs_standalones()}</p>
+				{:else if showMajorLeagueArkham}
+					<div class="mt-2">
+						<Checkbox
+							small
+							label={m.settings_show_mla_teams()}
+							bind:checked={showMajorLeagueArkhamTeams}
+							onChange={changed}
+						/>
+						<p class="text-primary-500 mt-1 text-xs">
+							{m.settings_show_mla_teams_description()}
+						</p>
+					</div>
+				{/if}
+			</section>{/if}
 		<section>
 			<SectionSeparator title={m.settings_physical_log_title()} />
 			<HelpParagraph>{m.settings_physical_log_description()}</HelpParagraph>

@@ -25,12 +25,27 @@
 	import { findRecord, isStandaloneRecord } from '$lib/database/document';
 	import { campaignName } from '$lib/database/record-names';
 	import { loadCampaignLog } from '$lib/campaign/records/campaign-log-source';
+	import { mlaRound, mlaSeasonShort } from '$lib/campaign/mla/mla-rounds';
+	import { majorLeagueArkham } from '$lib/features';
 	import { listSnapshotsFor, type SnapshotMeta } from '$lib/database/snapshots';
 
 	const toast = getToastContext();
 
 	const id = $derived(page.url.searchParams.get('id') ?? '');
 	const record = $derived(databaseStore.doc ? findRecord(databaseStore.doc, id) : undefined);
+	/** An MLA run's header names its season, round and scenario in place of "Standalone". */
+	const mlaHeader = $derived.by(() => {
+		const mla =
+			majorLeagueArkham && record && isStandaloneRecord(record) ? record.majorLeagueArkham : null;
+		const round = mla ? mlaRound(mla.season, mla.match) : null;
+		return mla && round
+			? m.archive_mla_header({
+					badge: m.archive_mla_badge({ season: mlaSeasonShort(mla.season) }),
+					round: round.name,
+					scenario: round.scenarioName
+				})
+			: null;
+	});
 	const isStandalone = $derived(!!record && isStandaloneRecord(record));
 	const deleteLabel = $derived(isStandalone ? m.archive_delete_standalone() : m.archive_delete());
 	/** Bumped when the record is replaced, to re-seed the editor. */
@@ -201,7 +216,7 @@
 				<div class="mb-4 flex items-center justify-between gap-4">
 					<div>
 						<p class="text-primary-500 dark:text-primary-400 text-xs tracking-wider uppercase">
-							{m.archive_standalone()}
+							{mlaHeader ?? m.archive_standalone()}
 						</p>
 						<p class="text-base font-semibold text-black dark:text-white">
 							{headerName}

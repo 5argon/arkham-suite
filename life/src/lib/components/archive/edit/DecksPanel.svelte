@@ -48,8 +48,10 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 		singleDeck: boolean;
 		/** Multi-handed solo: number each deck's hand. */
 		showHands: boolean;
+		/** The only investigators to add without a deck (an MLA run's season), shown to pick from. */
+		investigatorChoices?: string[];
 	}
-	let { recordId, decks, players, singleDeck, showHands }: Props = $props();
+	let { recordId, decks, players, singleDeck, showHands, investigatorChoices }: Props = $props();
 
 	const toast = getToastContext();
 	const cardResolver = createCardResolver();
@@ -438,7 +440,8 @@ trauma its investigator ended the campaign with, and whether they were killed, d
 
 <AddInvestigatorModal
 	isOpen={addInvestigatorOpen}
-	help={m.archive_add_investigator_help()}
+	help={investigatorChoices ? m.archive_mla_investigator_help() : m.archive_add_investigator_help()}
+	choices={investigatorChoices}
 	onClose={() => (addInvestigatorOpen = false)}
 	onAdd={addInvestigators}
 />

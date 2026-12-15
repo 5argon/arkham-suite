@@ -1,4 +1,7 @@
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { MAJOR_LEAGUE_ARKHAM_MODULES } from './widgets/major-league-arkham';
 import {
 	canonInvestigator,
 	investigatorIdentities,
@@ -74,6 +77,22 @@ const EXPECTED_NONLOG: Record<string, 'full' | 'partial' | 'none'> = {
 const auditedCampaignWidgets = WIDGET_CATALOGUE.filter(
 	(w) => w.campaign === 'eote' || w.campaign === 'tsk'
 );
+
+describe('tab art', () => {
+	const file = (path: string) =>
+		fileURLToPath(new URL(`../../../../static${path}`, import.meta.url));
+
+	it("every widget's tab art is a file the site serves", () => {
+		const missing = WIDGET_CATALOGUE.filter((w) => w.image && !existsSync(file(w.image)));
+		expect(missing.map((w) => `${w.id}: ${w.image}`)).toEqual([]);
+	});
+
+	it("every Major League Arkham round has its scenario's tab art", () => {
+		const rounds = MAJOR_LEAGUE_ARKHAM_MODULES.flatMap((s) => s.widgets).filter((w) => w.scenario);
+		expect(rounds.length).toBeGreaterThan(0);
+		expect(rounds.filter((w) => !w.image).map((w) => w.id)).toEqual([]);
+	});
+});
 
 describe('Log-only: every audited campaign widget is classified', () => {
 	it('the EotE/TSK campaign-widget set matches the expected manifest', () => {

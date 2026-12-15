@@ -5,6 +5,7 @@ import { match as cardSection } from './cardSection.ts';
 import { match as campaignSlug } from './campaignSlug.ts';
 import { match as investigatorSlug } from './investigatorSlug.ts';
 import { match as investigatorStat } from './investigatorStat.ts';
+import { match as mlaSeason } from './mlaSeason.ts';
 import { match as standaloneScenario } from './standaloneScenario.ts';
 
 // The route matchers decide which URLs under the profile tree exist.
@@ -74,5 +75,13 @@ describe('profile route matchers', () => {
 		expect(standaloneScenario('traces-to-nowhere')).toBe(true);
 		expect(standaloneScenario('traces_to_nowhere')).toBe(false);
 		expect(standaloneScenario('ttn')).toBe(false);
+	});
+
+	it('mlaSeason matches s and a season number', () => {
+		expect(mlaSeason('s1')).toBe(true);
+		expect(mlaSeason('s12')).toBe(true);
+		expect(mlaSeason('s0')).toBe(false);
+		expect(mlaSeason('1')).toBe(false);
+		expect(mlaSeason('season-1')).toBe(false);
 	});
 });

@@ -40,6 +40,7 @@ import type {
 	RecordGeneralFields,
 	StandaloneRecord
 } from './document';
+import { majorLeagueArkham } from '$lib/features';
 import { errorMessage } from './error-message';
 import { DatabaseError } from './errors';
 import { saveCompiledProfile, saveDatabase, saveUnreadableDatabase } from './export';
@@ -475,8 +476,13 @@ export class DatabaseStore {
 		scenario: string;
 		title: string;
 		difficulty?: Difficulty;
+		majorLeagueArkham?: { season: number; match: string };
+		chaosBag?: Record<string, number>;
 	}): StandaloneRecord | undefined {
 		return this.#mutate((d) => ops.createStandalone(d, input));
+	}
+	updateStandaloneMla(id: string, change: { metric: string; points: number }): void {
+		this.#mutate((d) => ops.updateStandaloneMla(d, id, change));
 	}
 	/** Remove a campaign or standalone together with its photo and autosave history. */
 	removeRecord(id: string): void {
@@ -632,9 +638,11 @@ export class DatabaseStore {
 	}
 
 	/** What follows from the rest of a record, kept in step after every load and edit: a standalone's
-	 *  only difficulty. */
+	 *  only difficulty, and (in a build with Major League Arkham) an MLA run's difficulty and player
+	 *  count. */
 	#settle(doc: DatabaseDocument): void {
 		ops.settleStandaloneDifficulties(doc);
+		if (majorLeagueArkham) ops.settleMlaRuns(doc);
 	}
 
 	#schedulePersist(): void {

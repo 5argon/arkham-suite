@@ -4,6 +4,7 @@ import { match as cardCode } from './cardCode.ts';
 import { match as cardSection } from './cardSection.ts';
 import { match as investigatorSlug } from './investigatorSlug.ts';
 import { match as investigatorStat } from './investigatorStat.ts';
+import { match as mlaSeason } from './mlaSeason.ts';
 import { match as playerClass } from './playerClass.ts';
 import { match as profileScope } from './profileScope.ts';
 import { match as standaloneScenario } from './standaloneScenario.ts';
@@ -27,6 +28,7 @@ export const params = defineParams({
 	cardSection: accept(cardSection),
 	investigatorSlug: accept(investigatorSlug),
 	investigatorStat: accept(investigatorStat),
+	mlaSeason: accept(mlaSeason),
 	playerClass: accept(playerClass),
 	profileScope: accept(profileScope),
 	standaloneScenario: accept(standaloneScenario)

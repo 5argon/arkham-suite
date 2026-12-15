@@ -4,11 +4,14 @@ The Standalone Archive as a table, one line per standalone. The first column sta
 scroll sideways: the tick while selecting, the scenario's set icon and the play's name, which opens
 it (while selecting it only flips the tick, as anywhere on the line does). Then the scenario, where
 it comes from, the Standalone Mode result, difficulty, date, the investigators, the player count and
-a mark for an attached photo.
+a mark for an attached photo. An MLA run that breaks its season's rules has a warning mark by its
+name.
 -->
 <script lang="ts">
 	import { CardSquare, Checkbox, FaIcon, FaIconType } from '@5argon/arkham-life-ui';
 	import { cardByCode } from '$lib/card-data';
+	import { mlaSeasonShort } from '$lib/campaign/mla/mla-rounds';
+	import { majorLeagueArkham } from '$lib/features';
 	import { formatFinishDate } from '$lib/campaign/utils/format-date';
 	import { difficultyLabel } from '$lib/campaign/utils/difficulty';
 	import PlayerCount from '$lib/components/campaign/PlayerCount.svelte';
@@ -111,6 +114,20 @@ a mark for an attached photo.
 						<Chip class="bg-yellow-200 text-yellow-900 dark:bg-yellow-700 dark:text-yellow-100">
 							{m.common_draft_badge()}
 						</Chip>
+					{/if}
+					{#if majorLeagueArkham && s.mlaSeason !== null}
+						<Chip>{m.archive_mla_badge({ season: mlaSeasonShort(s.mlaSeason) })}</Chip>
+						{#if s.mlaBreaksRules}
+							<span
+								role="img"
+								aria-label={m.archive_mla_list_breaks_rules()}
+								class="flex shrink-0 cursor-default text-amber-600 dark:text-amber-400"
+								onmouseenter={(e) => tip.showText(m.archive_mla_list_breaks_rules(), e)}
+								onmouseleave={tip.hide}
+							>
+								<FaIcon icon={FaIconType.NoticeError} />
+							</span>
+						{/if}
 					{/if}
 				</div>
 			</td>

@@ -11,54 +11,20 @@ import {
 	type ProfileSettings,
 	type SharedPaneId
 } from './profile-settings';
-import {
-	full,
-	type CampaignWidgetModule,
-	type StandaloneWidgetModule,
-	type WidgetDef
-} from './widget-def';
+import { full, type StandaloneWidgetModule, type WidgetDef } from './widget-def';
 import { INVESTIGATOR_MODULES } from './widgets/investigators';
 import { SHARED_WIDGETS } from './widgets/shared';
-import boa from './widgets/boa';
-import cob from './widgets/cob';
-import dwl from './widgets/dwl';
-import eote from './widgets/eote';
-import fhv from './widgets/fhv';
-import notz from './widgets/notz';
-import ptc from './widgets/ptc';
-import tcu from './widgets/tcu';
-import tdc from './widgets/tdc';
-import tdea from './widgets/tdea';
-import tdeb from './widgets/tdeb';
-import tfa from './widgets/tfa';
-import tic from './widgets/tic';
-import tsk from './widgets/tsk';
+import { CAMPAIGN_MODULES } from './widgets/campaign-modules';
 import {
 	parseStandaloneKey,
 	standaloneLayout,
 	standaloneWidgetFits
 } from './widgets/standalone/layout';
 import side from './widgets/standalone/side';
+import { MAJOR_LEAGUE_ARKHAM_MODULES } from './widgets/major-league-arkham';
 import ttn from './widgets/standalone/ttn';
 
 export type { WidgetDef } from './widget-def';
-
-const CAMPAIGN_MODULES: CampaignWidgetModule[] = [
-	notz,
-	dwl,
-	ptc,
-	tfa,
-	tcu,
-	tdea,
-	tdeb,
-	tic,
-	eote,
-	tsk,
-	fhv,
-	tdc,
-	boa,
-	cob
-];
 
 const STANDALONE_MODULES: StandaloneWidgetModule[] = [ttn, ...side];
 
@@ -66,6 +32,7 @@ export const WIDGET_CATALOGUE: WidgetDef[] = [
 	...SHARED_WIDGETS,
 	...CAMPAIGN_MODULES.flatMap((c) => c.widgets),
 	...STANDALONE_MODULES.flatMap((s) => s.widgets),
+	...MAJOR_LEAGUE_ARKHAM_MODULES.flatMap((s) => s.widgets),
 	...INVESTIGATOR_MODULES.flatMap((i) => i.widgets)
 ];
 
@@ -93,9 +60,9 @@ export function isHiddenWidget(
 	return !!def && !shows(def.needs, settings);
 }
 
-/** Not one campaign's, standalone's or investigator's own. */
+/** Not one campaign's, standalone's, Major League Arkham season's or investigator's own. */
 export function isSharedWidget(w: WidgetDef): boolean {
-	return !w.campaign && !w.standalone && !w.investigators;
+	return !w.campaign && !w.standalone && !w.investigators && w.majorLeagueArkham === undefined;
 }
 
 let _layoutOrder: Map<string, Map<string, number>> | null = null;

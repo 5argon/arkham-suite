@@ -35,6 +35,13 @@ export const variables = defineEnvVars({
 		description:
 			'"true" gives a widget whose cards a card-tag query finds a search on arkham-starter.com. "false" (the default) leaves those searches out while the tags are not public; searches without tags stay. The deploy script sets it.'
 	},
+	PUBLIC_MAJOR_LEAGUE_ARKHAM: {
+		public: true,
+		static: true,
+		schema: flag(false),
+		description:
+			'"true" turns on Major League Arkham: recording its rounds, its season pages and setting, and its guide page. "false" (the default) hides every part of it, and its rounds are ordinary standalones. The deploy script sets it.'
+	},
 	PUBLIC_WIDGET_EDITING: {
 		public: true,
 		static: true,

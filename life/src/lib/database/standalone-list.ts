@@ -4,6 +4,7 @@ import { getCampaignLog } from '@5argon/arkham-campaign-data';
 import { standaloneVerdict, type StandaloneVerdict } from '$lib/campaign/outcomes/standalone-clear';
 import { RESERVED, firstString } from '$lib/campaign/records/recorded-state';
 import { DIFFICULTY_ORDER } from '$lib/campaign/utils/difficulty';
+import { mlaRunIssues } from '$lib/campaign/mla/mla-rules';
 
 import {
 	distinctHands,
@@ -44,6 +45,10 @@ export interface ListStandalone {
 	verdict: StandaloneVerdict | null;
 	/** One per deck, so the same investigator can appear twice. */
 	decks: { id: string; investigatorCode: string }[];
+	/** The Major League Arkham season a round was played for. */
+	mlaSeason: number | null;
+	/** An MLA run that breaks its season's rules, so it doesn't count as an MLA run on the profile yet. */
+	mlaBreaksRules: boolean;
 }
 
 export type StandaloneVerdictFilter = StandaloneVerdict | 'unknown';
@@ -97,7 +102,9 @@ function toListItem(s: StandaloneRecord): ListStandalone {
 			resolution && firstString(resolution.args),
 			log?.db.scenarioMeta?.find((m) => m.id === s.scenario)?.resolutionOutcomes
 		),
-		decks: s.decks.map((d) => ({ id: d.id, investigatorCode: d.investigator.investigatorCode }))
+		decks: s.decks.map((d) => ({ id: d.id, investigatorCode: d.investigator.investigatorCode })),
+		mlaSeason: s.majorLeagueArkham?.season ?? null,
+		mlaBreaksRules: mlaRunIssues(s).length > 0
 	};
 }
 

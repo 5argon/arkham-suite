@@ -21,8 +21,8 @@ function stored(): ProfileSettings {
 	};
 }
 
-const RELEASE = { playerCardsOnly: true, widgetEditing: false };
-const FULL = { playerCardsOnly: false, widgetEditing: true };
+const RELEASE = { playerCardsOnly: true, widgetEditing: false, majorLeagueArkham: false };
+const FULL = { playerCardsOnly: false, widgetEditing: true, majorLeagueArkham: true };
 
 describe('shownSettings', () => {
 	it('shows a full build the stored settings as they are', () => {
@@ -31,7 +31,7 @@ describe('shownSettings', () => {
 	});
 
 	it('hides campaigns and their log-only modes in a player-cards-only build', () => {
-		const shown = shownSettings(stored(), { playerCardsOnly: true, widgetEditing: true });
+		const shown = shownSettings(stored(), { ...FULL, playerCardsOnly: true });
 		expect(shown.showCampaigns).toBe(false);
 		expect(shown.showPlayerCards).toBe(true);
 		expect(shown.logOnly).toBe(false);
@@ -39,10 +39,19 @@ describe('shownSettings', () => {
 	});
 
 	it('holds every page to its default layout without widget editing', () => {
-		const shown = shownSettings(stored(), { playerCardsOnly: false, widgetEditing: false });
+		const shown = shownSettings(stored(), { ...FULL, widgetEditing: false });
 		expect(shown.pageLayouts.home).toEqual(freshDefaultPanes().home);
 		expect(shown.campaignLogOnly).toEqual({});
 		expect(shown.logOnly).toBe(true);
+	});
+
+	it('hides Major League Arkham in a build without it, keeping the stored setting', () => {
+		const s = { ...stored(), showMajorLeagueArkham: true };
+		expect(shownSettings(s, FULL).showMajorLeagueArkham).toBe(true);
+		expect(shownSettings(s, { ...FULL, majorLeagueArkham: false }).showMajorLeagueArkham).toBe(
+			false
+		);
+		expect(s.showMajorLeagueArkham).toBe(true);
 	});
 
 	it('hides campaigns for a viewer who hides them, keeping the player cards as compiled', () => {
@@ -67,7 +76,7 @@ describe('shownSettings', () => {
 
 describe('profile sections in a player-cards-only build', () => {
 	const payload = (settings: ProfileSettings, standalones: unknown[] = []) =>
-		({ settings, standalones }) as unknown as ProfilePayload;
+		({ settings, standalones, majorLeagueArkham: [] }) as unknown as ProfilePayload;
 
 	it('keeps Campaigns and Standalones as teasers', () => {
 		const settings = shownSettings(stored(), RELEASE);

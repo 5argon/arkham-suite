@@ -15,6 +15,7 @@ page re-keys this component when the record is replaced (campaign change, restor
 		type AchievementDef
 	} from '@5argon/arkham-campaign-data';
 	import * as m from '$lib/paraglide/messages.js';
+	import { mlaSeason } from '@5argon/arkham-mla';
 	import {
 		bagOf,
 		choiceChangesBag,
@@ -29,6 +30,7 @@ page re-keys this component when the record is replaced (campaign change, restor
 		type StandalonePicks
 	} from '$lib/campaign/standalones/standalone-setup';
 	import type { StandaloneSetup } from '@5argon/arkham-campaign-data';
+	import { majorLeagueArkham } from '$lib/features';
 	import { cardByCode, getAllCards } from '$lib/card-data';
 	import { baseFamilyOf } from '$lib/campaign/records/campaign-family';
 	import { loadCampaignLog } from '$lib/campaign/records/campaign-log-source';
@@ -78,6 +80,12 @@ page re-keys this component when the record is replaced (campaign change, restor
 	const campaignLog = $derived(loadCampaignLog(record.campaignCode));
 	const setup = $derived(
 		standalone ? standaloneSetup(standalone.campaignCode, standalone.scenario) : undefined
+	);
+	/** An MLA round is played at its season's difficulty. */
+	const mlaDifficulty = $derived(
+		majorLeagueArkham && standalone?.majorLeagueArkham
+			? mlaSeason(standalone.majorLeagueArkham.season)?.db.difficulty
+			: undefined
 	);
 	const investigators = $derived(
 		investigatorCodesFromDecks(
@@ -163,10 +171,14 @@ page re-keys this component when the record is replaced (campaign change, restor
 	}
 
 	// ─── Standalone Mode Instructions ────────────────────────────────────────────
+	/** An MLA run is played with its round's bag, fixed. */
+	const mlaRun = $derived(majorLeagueArkham && !!standalone?.majorLeagueArkham);
 	/** The scenario's guide prints Standalone Mode Instructions, which a standalone may be played
-	 *  with or not. */
+	 *  with or not. An MLA run follows its own rules instead. */
 	const hasInstructions = $derived(
-		!!standalone && hasStandaloneInstructions(standalone.campaignCode, standalone.scenario)
+		!!standalone &&
+			!mlaRun &&
+			hasStandaloneInstructions(standalone.campaignCode, standalone.scenario)
 	);
 	const withInstructions = $derived(playedWithInstructions(localLogs));
 	/** The setup it was played with: none when it was played without its instructions. */
@@ -209,6 +221,7 @@ page re-keys this component when the record is replaced (campaign change, restor
 	const startingBags = $derived(
 		standalone ? bagsWith(picks) : (campaignLog?.db.startingChaosBag ?? null)
 	);
+	const mlaBag = $derived(mlaRun ? (startingBags?.[record.difficulty] ?? null) : null);
 	const setChaosBag = (next: LocalLog[]) =>
 		setLogs(replaceSection(localLogs, RESERVED.chaosBag, next));
 	function useStartingBag(difficulty: Difficulty) {
@@ -216,8 +229,8 @@ page re-keys this component when the record is replaced (campaign change, restor
 		if (bag) setChaosBag(chaosBagEntries(bag));
 	}
 
-	/** A pick that changes the instructions' bag changes the recorded bag too when it is still the
-	 *  bag they gave; a bag edited by hand asks first. */
+	/** A pick that changes the instructions' bag changes the recorded bag too when it is fixed (an
+	 *  MLA run) or still the bag they gave; a bag edited by hand asks first. */
 	let bagAsk = $state<Record<string, number> | null>(null);
 	let bagAskText = $state('');
 	function setPick(id: string, value: string) {
@@ -228,7 +241,7 @@ page re-keys this component when the record is replaced (campaign change, restor
 		const after = bagsWith(next)?.[record.difficulty];
 		const recorded = entriesInSection(localLogs, RESERVED.chaosBag);
 		if (view && choiceChangesBag(view.choice) && after && recorded.length) {
-			if (sameBag(bagOf(recorded), before)) {
+			if (mlaBag || sameBag(bagOf(recorded), before)) {
 				logs = replaceSection(logs, RESERVED.chaosBag, chaosBagEntries(after));
 			} else {
 				bagAsk = after;
@@ -261,8 +274,9 @@ page re-keys this component when the record is replaced (campaign change, restor
 	<GeneralTab
 		{record}
 		isStandalone={!!standalone}
-		difficultyOptions={playedSetup?.difficulties}
+		difficultyOptions={mlaDifficulty ? [mlaDifficulty] : playedSetup?.difficulties}
 		showChaosBag={!!campaignLog}
+		chaosBagFixed={!!mlaBag}
 		instructions={hasInstructions
 			? { played: withInstructions, onChange: setPlayedWithInstructions }
 			: undefined}

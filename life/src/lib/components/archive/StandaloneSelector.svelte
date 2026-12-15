@@ -1,17 +1,24 @@
 <!--
 @component
-The scenario a new Standalone Archive is for, in two tabs. Scenario Packs: the standalone products
+The scenario a new Standalone Archive is for, in three tabs. Scenario Packs: the standalone products
 by chapter; a pack with one scenario selects it, a pack with several (Guardians of the Abyss) asks
 which. From Campaign: the campaign grid, then which of its scenarios was played in Standalone Mode.
+Major League Arkham (in a build with it): a season's rounds, each selecting its scenario at the
+season's difficulty and chaos bag, as an MLA run.
 `onSelect` gets the choice; the page creates the record.
 -->
 <script module lang="ts">
+	import type { Difficulty } from '$lib/database/document';
+
 	export interface StandaloneSelection {
 		source: 'pack' | 'campaign';
 		/** campaign-data catalogue code to load — 'side' for a pack, host campaign code otherwise. */
 		campaignCode: string;
 		scenario: string;
 		title: string;
+		difficulty?: Difficulty;
+		majorLeagueArkham?: { season: number; match: string };
+		chaosBag?: Record<string, number>;
 	}
 </script>
 
@@ -30,6 +37,10 @@ which. From Campaign: the campaign grid, then which of its scenarios was played 
 	import { standaloneScenarios } from '@5argon/arkham-campaign-data';
 	import * as m from '$lib/paraglide/messages.js';
 	import { campaignPlayableScenarios } from '$lib/campaign/utils/standalone-scenarios';
+	import { mlaChaosBag, mlaRunTitle, type MlaRound } from '$lib/campaign/mla/mla-rounds';
+	import { mlaSeason } from '@5argon/arkham-mla';
+	import MlaRoundSelector from './MlaRoundSelector.svelte';
+	import { majorLeagueArkham } from '$lib/features';
 	import { ScenarioSetIcon } from '$lib/components/profile/_primitives';
 	import CampaignSelector from './CampaignSelector.svelte';
 
@@ -91,6 +102,18 @@ which. From Campaign: the campaign grid, then which of its scenarios was played 
 		openModal(u.campaignName(campaign), campaignPlayableScenarios(campaign), 'campaign', campaign);
 	}
 
+	function pickMla(round: MlaRound) {
+		onSelect({
+			source: round.source,
+			campaignCode: round.campaignCode,
+			scenario: round.scenario,
+			title: mlaRunTitle(round),
+			difficulty: mlaSeason(round.season)?.db.difficulty,
+			majorLeagueArkham: { season: round.season, match: round.match },
+			chaosBag: mlaChaosBag(round) ?? undefined
+		});
+	}
+
 	function pick(scenario: string, name: string) {
 		modalOpen = false;
 		onSelect({ source: modalSource, campaignCode: modalCampaignCode, scenario, title: name });
@@ -101,7 +124,11 @@ which. From Campaign: the campaign grid, then which of its scenarios was played 
 	direction="horizontal"
 	activeTabIndex={activeTab}
 	onTabChange={(i) => (activeTab = i)}
-	tabs={[{ label: m.archive_standalone_tab_packs() }, { label: m.archive_source_campaign() }]}
+	tabs={[
+		{ label: m.archive_standalone_tab_packs() },
+		{ label: m.archive_source_campaign() },
+		...(majorLeagueArkham ? [{ label: m.archive_standalone_tab_mla() }] : [])
+	]}
 />
 
 {#if activeTab === 0}
@@ -121,8 +148,10 @@ which. From Campaign: the campaign grid, then which of its scenarios was played 
 			{/each}
 		</div>
 	{/each}
-{:else}
+{:else if activeTab === 1}
 	<CampaignSelector showUnspecified={false} onSelect={(c) => c && clickCampaign(c)} />
+{:else}
+	<MlaRoundSelector onSelect={pickMla} />
 {/if}
 
 <Modal isOpen={modalOpen} onClose={() => (modalOpen = false)} title={modalTitle} maxWidth="sm">

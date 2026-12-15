@@ -1,5 +1,6 @@
 import {
 	PUBLIC_CARD_TAG_SEARCH,
+	PUBLIC_MAJOR_LEAGUE_ARKHAM,
 	PUBLIC_PLAYER_CARDS_ONLY,
 	PUBLIC_WIDGET_EDITING
 } from '$app/env/public';
@@ -21,3 +22,8 @@ export const cardTagSearch: boolean = PUBLIC_CARD_TAG_SEARCH;
 
 /** Users can customize widget layouts. Off: every page shows its default layout. */
 export const widgetEditing: boolean = PUBLIC_WIDGET_EDITING;
+
+/** Major League Arkham: the New Standalone Archive tab, a round's score, its badge, the season pages,
+ *  the Compile Settings section and the guide page. Off, none of it shows anywhere and a round is an
+ *  ordinary standalone; a compiled profile still carries its seasons. */
+export const majorLeagueArkham: boolean = PUBLIC_MAJOR_LEAGUE_ARKHAM;

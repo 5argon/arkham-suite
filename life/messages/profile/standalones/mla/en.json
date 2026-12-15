@@ -1,0 +1,35 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"standalones_mla_nav": "Major League Arkham",
+	"standalones_mla_overview": "Season Overview",
+	"standalones_mla_round_title": "{round}: {scenario}",
+	"standalones_mla_round": "Round",
+	"standalones_mla_runs": "Runs",
+	"standalones_mla_best_score": "Best Score",
+	"standalones_mla_ghost_best": "Best Ghost Score",
+	"standalones_mla_ghost_metric_best": "Best Ghost Score",
+	"standalones_mla_ghost_place": "Place Among Ghost Scores",
+	"standalones_mla_best_scores": "Best Scores",
+	"standalones_mla_score": "Score",
+	"standalones_mla_team": "Team",
+	"standalones_mla_place": [
+		{
+			"declarations": ["input n", "local nOrdinal = n: plural type=ordinal"],
+			"selectors": ["nOrdinal"],
+			"match": {
+				"nOrdinal=one": "{n}st",
+				"nOrdinal=two": "{n}nd",
+				"nOrdinal=few": "{n}rd",
+				"nOrdinal=*": "{n}th"
+			}
+		}
+	],
+	"standalones_mla_player_1": "1P",
+	"standalones_mla_player_2": "2P",
+	"standalones_mla_date": "Date",
+	"standalones_mla_by_metric": "Best by Metric",
+	"standalones_mla_metric": "Metric",
+	"standalones_mla_metric_best": "Best",
+	"standalones_mla_no_runs": "No MLA runs yet.",
+	"standalones_mla_no_score": "No final score recorded."
+}

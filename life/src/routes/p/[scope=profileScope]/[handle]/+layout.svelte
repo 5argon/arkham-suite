@@ -187,11 +187,11 @@
 
 	const tail = $derived(page.url.pathname.slice(base.length).split('/').filter(Boolean));
 	const customizeHref = $derived(`${page.url.pathname.replace(/\/$/, '')}/customize`);
-	/** Every page but the standalones list, in a build with widget editing, unless pages are held to
-	 *  their default layouts. */
+	/** Every page but the standalones list and a Major League Arkham season's (always its season's
+	 *  own layout), in a build with widget editing, unless pages are held to their default layouts. */
 	const isCustomizable = $derived(
 		features.widgetEditing &&
-			(tail[0] !== 'standalones' || tail.length > 2) &&
+			(tail[0] !== 'standalones' || (tail.length > 2 && tail[1] !== 'mla')) &&
 			!payload?.settings.alwaysDefaultLayouts
 	);
 

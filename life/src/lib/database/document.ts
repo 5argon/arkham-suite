@@ -6,6 +6,7 @@ import * as m from '$lib/paraglide/messages.js';
 
 import { readDeckTrauma, type DeckTrauma } from '$lib/campaign/decks/deck-trauma';
 import { standaloneSetup } from '@5argon/arkham-campaign-data';
+import { mlaSeason } from '@5argon/arkham-mla';
 import { RESERVED } from '$lib/campaign/records/recorded-state';
 import { playedWithInstructions } from '$lib/campaign/standalones/standalone-setup';
 import type { ProfileSubject } from '$lib/profile/profile-types';
@@ -222,6 +223,20 @@ export interface StandaloneRecord extends CampaignRecord {
 	source: 'pack' | 'campaign';
 	/** campaign-data scenario id within that catalogue. */
 	scenario: string;
+	/** Played as a Major League Arkham round. */
+	majorLeagueArkham?: StandaloneMla;
+}
+
+/**
+ * An MLA run: a Major League Arkham round played at home, which one and the points each of its
+ * scoring metrics gave. Its final score is the sum of the points.
+ */
+export interface StandaloneMla {
+	season: number;
+	/** `@5argon/arkham-mla` match id (`rr1`, `finals-2`). */
+	match: string;
+	/** Points by metric id. A metric left out gave none. */
+	points: Record<string, number>;
 }
 
 export interface DatabaseDocument {
@@ -798,16 +813,49 @@ export function createStandalone(
 		scenario: string;
 		title: string;
 		difficulty?: Difficulty;
+		majorLeagueArkham?: { season: number; match: string };
+		/** The chaos bag it is played with (token code → count), recorded as its final bag. */
+		chaosBag?: Record<string, number>;
 	}
 ): StandaloneRecord {
 	const standalone: StandaloneRecord = {
 		...newRecord(doc, input),
 		source: input.source,
-		scenario: input.scenario
+		scenario: input.scenario,
+		...(input.majorLeagueArkham
+			? { majorLeagueArkham: { ...input.majorLeagueArkham, points: {} } }
+			: {})
 	};
+	if (input.chaosBag)
+		standalone.logs = Object.entries(input.chaosBag).map(([key, n]) => ({
+			key,
+			section: RESERVED.chaosBag,
+			args: [{ type: 'number' as const, value: String(n) }]
+		}));
 	doc.standalones.push(standalone);
 	doc.updatedAt = standalone.updatedAt;
 	return standalone;
+}
+
+/** An MLA run's final score: the sum of its metrics' points. */
+export function mlaRunScore(mla: Pick<StandaloneMla, 'points'>): number {
+	return Object.values(mla.points).reduce((a, b) => a + b, 0);
+}
+
+/** Set the points one metric of an MLA run gave; 0 clears it. */
+export function updateStandaloneMla(
+	doc: DatabaseDocument,
+	id: string,
+	change: { metric: string; points: number }
+): void {
+	editRecord(doc, id, (c) => {
+		const mla = isStandaloneRecord(c) ? c.majorLeagueArkham : undefined;
+		if (!mla) return false;
+		const points = change.points || undefined;
+		if (mla.points[change.metric] === points) return false;
+		if (points === undefined) delete mla.points[change.metric];
+		else mla.points[change.metric] = points;
+	});
 }
 
 /**
@@ -823,6 +871,39 @@ export function settleStandaloneDifficulties(doc: DatabaseDocument): boolean {
 		const only = offered.length === 1 ? (offered[0] as Difficulty) : null;
 		if (only && s.difficulty !== only) {
 			s.difficulty = only;
+			changed = true;
+		}
+	}
+	return changed;
+}
+
+/**
+ * An MLA run is played by 2 investigators, so its player count follows who owns its 2 decks: two
+ * owners are 2 players, one owner is a two-handed solo. Until it has exactly 2 owned decks among at
+ * most 2 players, its count is the plain one. Changes only what differs; true when anything did.
+ */
+export function settleMlaRuns(doc: DatabaseDocument): boolean {
+	let changed = false;
+	for (const s of doc.standalones) {
+		if (!s.majorLeagueArkham) continue;
+		// It is played at its season's difficulty.
+		const difficulty = mlaSeason(s.majorLeagueArkham.season)?.db.difficulty;
+		if (difficulty && s.difficulty !== difficulty) {
+			s.difficulty = difficulty;
+			changed = true;
+		}
+		const owners = s.decks.map((d) => d.ownerCode);
+		const settled =
+			s.participants.length <= 2 && owners.length === 2 && owners.every((o) => o !== null);
+		const solo = settled && owners[0] === owners[1];
+		const playerCount: PlayerCount = !settled ? 'auto' : solo ? 1 : 2;
+		if (s.playerCount !== playerCount) {
+			s.playerCount = playerCount;
+			changed = true;
+		}
+		if ((s.multiHanded === true) !== solo) {
+			if (solo) s.multiHanded = true;
+			else delete s.multiHanded;
 			changed = true;
 		}
 	}

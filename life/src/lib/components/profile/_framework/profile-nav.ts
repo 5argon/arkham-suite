@@ -30,6 +30,8 @@ import { scenarioFromSlug, scenarioSlug } from '$lib/campaign/standalones/define
 import { STANDALONE_GROUPS } from '$lib/campaign/standalones/standalone-product';
 import { standaloneTiles, type StandaloneTile } from '$lib/campaign/outcomes/standalone-overview';
 import { trackedProductList } from '$lib/campaign/utils/ownership';
+import { mlaSeason } from '@5argon/arkham-mla';
+import { mlaSeasonFromSlug, mlaSeasonShort, mlaSeasonSlug } from '$lib/campaign/mla/mla-rounds';
 import { STANDALONE_GROUP_LABEL } from '../standalones/standalone-faces';
 import * as m from '$lib/paraglide/messages.js';
 import type { ProfilePayload } from '$lib/profile/profile-types';
@@ -73,6 +75,8 @@ export interface NavLink {
 	campaignCode?: string;
 	/** Drawn as the standalone scenario's square, the same way. */
 	standalone?: { catalogue: string; scenario: string };
+	/** Drawn as a Major League Arkham season's square, the same way. */
+	mlaSeason?: number;
 	/** Drawn with a shorter text in place of the label. */
 	icon?: LabelIcon;
 	/** Not in this build yet: drawn greyed out as a teaser, leading nowhere. */
@@ -130,9 +134,17 @@ export function profileCrumbs(pathname: string, base: string, payload: ProfilePa
 		}
 	} else if (section === 'standalones') {
 		out.push({ label: m.framework_page_crumb_standalones(), href: `${base}/standalones` });
-		// standalones / scenario
+		// standalones / mla / season
 		const segment = tail[1];
-		if (segment && segment !== 'customize') {
+		if (segment === 'mla') {
+			const season = mlaSeasonFromSlug(tail[2] ?? '');
+			const name =
+				season === null || !payload.settings.showMajorLeagueArkham
+					? undefined
+					: mlaSeason(season)?.en.name;
+			if (name) out.push({ label: name, href: `${base}/standalones/mla/${tail[2]}` });
+		} else if (segment && segment !== 'customize') {
+			// standalones / scenario
 			const scenario = scenarioFromSlug(segment);
 			const name =
 				payload.standalones.find((s) => s.scenario === scenario)?.name ??
@@ -175,7 +187,10 @@ export function homeNav(
 		{
 			needs: 'standalones',
 			// The solo play view keeps the profile's pages, so switching to it never drops one.
-			when: data.standalones.length > 0 || data.soloView === true,
+			when:
+				data.standalones.length > 0 ||
+				(data.settings.showMajorLeagueArkham && data.majorLeagueArkham.length > 0) ||
+				data.soloView === true,
 			link: {
 				label: m.home_nav_standalones_label(),
 				href: `${base}/standalones`
@@ -306,8 +321,17 @@ export function standalonesNav(data: ProfilePayload, base: string): NavGroup[] {
 		href: standaloneHref(base, { scenario: t.scenario }),
 		standalone: { catalogue: t.catalogue, scenario: t.scenario }
 	});
-	return STANDALONE_GROUPS.map((group): NavGroup => ({
+	const groups = STANDALONE_GROUPS.map((group): NavGroup => ({
 		title: STANDALONE_GROUP_LABEL[group](),
 		links: tiles.filter((t) => t.group === group).map(link)
-	})).filter((g) => g.links.length);
+	}));
+	groups.push({
+		title: m.standalones_mla_nav(),
+		links: (data.settings.showMajorLeagueArkham ? data.majorLeagueArkham : []).map((s) => ({
+			label: mlaSeason(s.season)?.en.name ?? mlaSeasonShort(s.season),
+			href: `${base}/standalones/mla/${mlaSeasonSlug(s.season)}`,
+			mlaSeason: s.season
+		}))
+	});
+	return groups.filter((g) => g.links.length);
 }

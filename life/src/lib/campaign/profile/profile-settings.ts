@@ -108,6 +108,8 @@ export type PaneId =
 	| 'campaignDetail'
 	| 'standalonesHome'
 	| 'standaloneDetail'
+	/** A Major League Arkham season's page. */
+	| 'majorLeagueArkhamSeason'
 	| 'cardsHome'
 	| 'cardClassDetail'
 	| 'cardsCore'
@@ -128,8 +130,12 @@ export type PaneId =
 	| 'investigatorClassDetail'
 	| 'investigatorDetail';
 
-/** Panes with one stored layout. Each campaign's and standalone's detail page has its own instead. */
-export type SharedPaneId = Exclude<PaneId, 'campaignDetail' | 'standaloneDetail'>;
+/** Panes with one stored layout. Each campaign's and standalone's detail page has its own instead,
+ *  and a Major League Arkham season's page always shows its season's own layout. */
+export type SharedPaneId = Exclude<
+	PaneId,
+	'campaignDetail' | 'standaloneDetail' | 'majorLeagueArkhamSeason'
+>;
 export const SHARED_PANES: readonly SharedPaneId[] = [
 	'home',
 	'campaignsHome',
@@ -205,6 +211,10 @@ export interface ProfileSettings {
 	/** Challenge scenarios (Chapter 1's and Chapter 2's) count among the standalones, whichever
 	 *  products are tracked. */
 	trackChallenges: boolean;
+	/** Major League Arkham rounds played at home get a page per season among the Standalones. */
+	showMajorLeagueArkham: boolean;
+	/** Those pages set each round's scores beside the league teams' published ones. */
+	showMajorLeagueArkhamTeams: boolean;
 	/** A player's profile has a solo play view beside it: the same pages counting only their solo plays
 	 *  (true solo and multi-handed solo). */
 	separateSolo: boolean;
@@ -601,6 +611,8 @@ export const DEFAULT_PROFILE_SETTINGS: ProfileSettings = {
 	showStandalones: true,
 	separateStandaloneMode: false,
 	trackChallenges: true,
+	showMajorLeagueArkham: false,
+	showMajorLeagueArkhamTeams: true,
 	separateSolo: false,
 	excludeSoloFromMain: false,
 	separateTrueSolo: false,
@@ -765,6 +777,8 @@ export function resolveProfileSettings(
 		showStandalones: p.showStandalones !== false,
 		separateStandaloneMode: p.separateStandaloneMode === true,
 		trackChallenges: p.trackChallenges !== false,
+		showMajorLeagueArkham: p.showMajorLeagueArkham === true,
+		showMajorLeagueArkhamTeams: p.showMajorLeagueArkhamTeams !== false,
 		separateSolo: p.separateSolo === true,
 		excludeSoloFromMain: p.excludeSoloFromMain === true,
 		separateTrueSolo: p.separateTrueSolo === true,
@@ -859,6 +873,7 @@ export function layoutsShown(settings: ProfileSettings): ProfileSettings {
 export interface BuildFeatures {
 	playerCardsOnly: boolean;
 	widgetEditing: boolean;
+	majorLeagueArkham: boolean;
 }
 
 /**
@@ -866,7 +881,8 @@ export interface BuildFeatures {
  * campaigns, and log-only mode with them, which only means something for campaign logs; player
  * cards always show, being all it has. A build
  * without widget editing holds every page to its default layout, dropping what the layout editor
- * sets (per-campaign log-only, widget options).
+ * sets (per-campaign log-only, widget options). A build without Major League Arkham shows none of
+ * its seasons.
  *
  * A viewer who hides campaigns (`spoiler-mode`) sees the profile as if it was compiled without them:
  * the player cards show only if the profile shows them.
@@ -890,6 +906,7 @@ export function shownSettings(
 			logOnly: false,
 			campaignLogOnly: {}
 		};
+	if (!build.majorLeagueArkham) shown = { ...shown, showMajorLeagueArkham: false };
 	if (!build.widgetEditing)
 		shown = layoutsShown({ ...shown, alwaysDefaultLayouts: true, campaignLogOnly: {} });
 	return shown;

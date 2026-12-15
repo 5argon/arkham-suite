@@ -5,7 +5,7 @@
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
-		"deploy": "PUBLIC_PLAYER_CARDS_ONLY=true PUBLIC_WIDGET_EDITING=false PUBLIC_CARD_TAG_SEARCH=false vite build && yarn wrangler deploy",
+		"deploy": "PUBLIC_PLAYER_CARDS_ONLY=true PUBLIC_WIDGET_EDITING=false PUBLIC_CARD_TAG_SEARCH=false PUBLIC_MAJOR_LEAGUE_ARKHAM=false vite build && yarn wrangler deploy",
 		"preview": "vite preview",
 		"check": "svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-check --tsconfig ./tsconfig.json --watch",
@@ -56,6 +56,7 @@
 		"@5argon/arkham-campaign-data": "workspace:*",
 		"@5argon/arkham-kohaku": "workspace:*",
 		"@5argon/arkham-life-ui": "workspace:*",
+		"@5argon/arkham-mla": "workspace:*",
 		"@5argon/arkham-string": "workspace:*",
 		"@5argon/arkham-tsk-solver": "workspace:*",
 		"@inlang/paraglide-js": "^2.29.3",

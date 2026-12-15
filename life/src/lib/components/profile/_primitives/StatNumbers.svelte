@@ -2,7 +2,7 @@
 @component
 Big numbers with captions, in fixed rows. A group with a `heading` gets a centred title; a stat
 with a tally hovers to its per-difficulty breakdown and lists the plays behind it when pressed, and one
-with `decks` and no breakdown opens them in `modal`. Groups whose values are all zero or empty are left out, and `empty` shows when nothing is
+with `decks` and no breakdown opens them in `modal`, and one with `open` opens what it counts. Groups whose values are all zero or empty are left out, and `empty` shows when nothing is
 left.
 -->
 <script lang="ts" module>
@@ -29,6 +29,8 @@ left.
 		trauma?: 'physical' | 'mental';
 		/** Where pressing the value goes. */
 		href?: string;
+		/** Opens what the value counts, in the widget's own modal. */
+		open?: () => void;
 	}
 
 	export interface StatGroup {
@@ -102,6 +104,15 @@ left.
 {#snippet shown(s: Stat, value: number | string, klass: string)}
 	{#if modal && s.decks && typeof value === 'number' && value > 0}
 		<DecksButton label={s.label} {modal} content={s.decks} class={klass}>{value}</DecksButton>
+	{:else if s.open}
+		<button
+			type="button"
+			aria-haspopup="dialog"
+			aria-label="{s.label}: {value}"
+			onclick={s.open}
+			class="{klass} cursor-pointer tabular-nums underline decoration-dotted decoration-1 underline-offset-4 hover:opacity-70"
+			>{value}</button
+		>
 	{:else if s.href}
 		<a
 			href={s.href}

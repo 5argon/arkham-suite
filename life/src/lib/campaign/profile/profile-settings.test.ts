@@ -369,6 +369,7 @@ describe('what the profile shows', () => {
 			const standalone =
 				w.primaryPane === 'standaloneDetail' ||
 				w.primaryPane === 'standalonesHome' ||
+				w.primaryPane === 'majorLeagueArkhamSeason' ||
 				w.id === 'standaloneUsage';
 			expect(
 				deck

@@ -24,6 +24,7 @@ import tic from '../campaigns/campaign/tic';
 import tsk from '../campaigns/campaign/tsk';
 import side from '../standalones/side';
 import ttn from '../standalones/standalone/ttn';
+import majorLeagueArkham from '../standalones/mla';
 
 /** Every catalogue widget's renderer, by widget id. */
 export const WIDGET_RENDERERS: Record<string, WidgetRenderer> = {
@@ -45,6 +46,7 @@ export const WIDGET_RENDERERS: Record<string, WidgetRenderer> = {
 	...cob,
 	...ttn,
 	...side,
+	...majorLeagueArkham,
 	...INVESTIGATOR_RENDERERS
 };
 

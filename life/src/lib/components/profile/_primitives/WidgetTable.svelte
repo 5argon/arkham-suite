@@ -12,6 +12,9 @@
 	export const STACKED_ONLY = 'wt-stacked-only';
 	/** A `<td>` that takes a whole line of its own once the rows stack, e.g. a strip of tiles. */
 	export const FULL_ROW = 'wt-full-row';
+	/** A `<td>` sharing its line equally with the other such cells once the rows stack, so they line
+	 *  up from row to row, e.g. a team's 1P and 2P. */
+	export const EVEN_SHARE = 'wt-even-share';
 </script>
 
 <script lang="ts" generics="T">
@@ -109,6 +112,10 @@
 	}
 	:global(.wt-stacked > table > tbody > tr > td.wt-full-row) {
 		flex-basis: 100%;
+	}
+	:global(.wt-stacked > table > tbody > tr > td.wt-even-share) {
+		flex: 1 1 0;
+		min-width: 0;
 	}
 	:global(.wt-stacked-only) {
 		display: none;

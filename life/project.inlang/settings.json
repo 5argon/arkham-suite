@@ -54,6 +54,7 @@
 			"./messages/profile/investigators/{languageTag}.json",
 			"./messages/profile/investigators/class/{languageTag}.json",
 			"./messages/profile/standalones/{languageTag}.json",
+			"./messages/profile/standalones/mla/{languageTag}.json",
 			"./messages/profile/standalones/standalone/side/{languageTag}.json",
 			"./messages/profile/standalones/standalone/ttn/{languageTag}.json",
 			"./messages/profile/widgets/{languageTag}.json",

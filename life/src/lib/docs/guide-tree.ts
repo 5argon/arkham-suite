@@ -1,5 +1,5 @@
 import type { Component } from 'svelte';
-import { playerCardsOnly } from '$lib/features';
+import { majorLeagueArkham, playerCardsOnly } from '$lib/features';
 import { baseLocale, getLocale } from '$lib/paraglide/runtime.js';
 
 /**
@@ -46,18 +46,22 @@ const CAMPAIGN_PAGES = ['archive', 'campaign-quirks', 'log-only-mode', 'profiles
 const isCampaignPage = (path: string) =>
 	CAMPAIGN_PAGES.some((p) => path === p || path.startsWith(`${p}/`));
 
+/** The Major League Arkham page, which a build without it leaves out. */
+const MLA_PAGE = 'archive/major-league-arkham';
+
 /** The folder path of the page a page sits under, or null at the top. */
 export function guideParentPath(path: string): string | null {
 	const at = path.lastIndexOf('/');
 	return at < 0 ? null : path.slice(0, at);
 }
 
-function build(withCampaigns: boolean): GuidePage[] {
+function build(withCampaigns: boolean, withMla: boolean): GuidePage[] {
 	const locale = getLocale();
 	const paths = new Set(
 		Object.keys(modules)
 			.map((key) => key.slice(PREFIX.length, key.lastIndexOf('/')))
 			.filter((path) => withCampaigns || !isCampaignPage(path))
+			.filter((path) => withMla || path !== MLA_PAGE)
 	);
 
 	const pages = new Map<string, GuidePage>();
@@ -90,14 +94,16 @@ function build(withCampaigns: boolean): GuidePage[] {
 	return roots;
 }
 
-const trees = new Map<boolean, GuidePage[]>();
+const trees = new Map<string, GuidePage[]>();
 
 /** The guide's pages as a tree, in order: this build's, or with `all` every page there is. Locale is
  *  read once (`setLocale` reloads the page). */
 export function guideTree(all = false): GuidePage[] {
 	const withCampaigns = all || !playerCardsOnly;
-	let tree = trees.get(withCampaigns);
-	if (!tree) trees.set(withCampaigns, (tree = build(withCampaigns)));
+	const withMla = all || majorLeagueArkham;
+	const key = `${withCampaigns}:${withMla}`;
+	let tree = trees.get(key);
+	if (!tree) trees.set(key, (tree = build(withCampaigns, withMla)));
 	return tree;
 }
 

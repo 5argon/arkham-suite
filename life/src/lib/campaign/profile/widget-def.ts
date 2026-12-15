@@ -27,6 +27,8 @@ export interface WidgetDef {
 	standalone?: string;
 	/** Canonical codes of the investigators an investigator-specific widget is for. */
 	investigators?: readonly CardCode[];
+	/** The Major League Arkham season of a season page's widget. */
+	majorLeagueArkham?: number;
 	/** The scenario a passport widget covers; its encounter icon joins the frame title. */
 	scenario?: string;
 	/** Only fits a full-width row. */
@@ -143,6 +145,38 @@ export function standaloneWidgets(
 			primaryPane: 'standaloneDetail',
 			standalone: key,
 			// A standalone's page is its records.
+			needs: 'standalones' as const
+		}))
+	};
+}
+
+type MajorLeagueArkhamWidgetInput = Omit<
+	WidgetDef,
+	'panes' | 'primaryPane' | 'majorLeagueArkham' | 'needs'
+>;
+
+export interface MajorLeagueArkhamWidgetModule {
+	season: number;
+	widgets: WidgetDef[];
+	/** The season page's layout; fresh rows on every call. */
+	layout: () => ProfileRow[];
+}
+
+/** A Major League Arkham season's widgets (only on its page) and the page's layout. */
+export function majorLeagueArkhamWidgets(
+	season: number,
+	widgets: MajorLeagueArkhamWidgetInput[],
+	layout: () => ProfileRow[]
+): MajorLeagueArkhamWidgetModule {
+	return {
+		season,
+		layout,
+		widgets: widgets.map((w) => ({
+			...w,
+			panes: ['majorLeagueArkhamSeason'],
+			primaryPane: 'majorLeagueArkhamSeason',
+			majorLeagueArkham: season,
+			// Its rounds are Standalone Archives.
 			needs: 'standalones' as const
 		}))
 	};

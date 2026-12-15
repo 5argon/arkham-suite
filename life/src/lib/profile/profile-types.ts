@@ -1,5 +1,6 @@
 /** The shapes of a profile payload, shared by its builder and the profile components. */
 
+import type { MajorLeagueArkhamSeason } from '$lib/campaign/mla/major-league-arkham';
 import type { CardCode } from '@5argon/arkham-kohaku';
 import type { ProfileFamily } from '$lib/campaign/achievements/achievement-aggregate';
 import type {
@@ -439,6 +440,8 @@ export interface LogsSegment {
 	 *  `separateStandaloneMode` asks for them. */
 	standaloneModeOnly: StandaloneArchiveStat[];
 	standaloneModeOnlyBespoke: StandaloneBlobs;
+	/** Seasons of Major League Arkham rounds played, empty unless the profile shows them. */
+	majorLeagueArkham: MajorLeagueArkhamSeason[];
 	/** Each campaign on the Calendar written on its campaign log sheet, by campaign id: slot id →
 	 *  what is written there. Empty unless `showLogSheets`. */
 	logSheets: Record<string, Record<string, SlotValue>>;

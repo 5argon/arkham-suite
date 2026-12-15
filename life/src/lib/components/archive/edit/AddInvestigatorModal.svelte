@@ -2,7 +2,8 @@
 @component
 Pick investigators played without a recorded deck, each with the face (original or parallel) each
 side was played with, and the deckbuilding choices its back asks for (a class, an option, a deck size). With `plays`, each also takes how many plays it stands for and one optional
-date for all of them.
+date for all of them. With `choices` (an MLA run's season) only those investigators are offered,
+all shown to click, and only their original sides.
 -->
 <script lang="ts">
 	import {
@@ -44,8 +45,14 @@ date for all of them.
 		plays?: boolean;
 		onClose: () => void;
 		onAdd: (added: AddedInvestigator[], date: number | null) => void;
+		/** The only investigators to offer, all shown at once, played on their original sides. */
+		choices?: string[];
 	}
-	let { isOpen, help, plays = false, onClose, onAdd }: Props = $props();
+	let { isOpen, help, plays = false, onClose, onAdd, choices }: Props = $props();
+
+	const choiceCards = $derived(
+		(choices ?? []).map((code) => cardByCode(code)).filter((c): c is Card => !!c)
+	);
 
 	const investigatorCards = getAllCards().filter(card.deckbuildingInvestigatorCardsFilter);
 
@@ -60,7 +67,8 @@ date for all of them.
 	}
 	/** Either printing of an investigator picks the same investigator, once. */
 	function addPick(picked: Card) {
-		const next = pickInvestigator(picked);
+		const pick = pickInvestigator(picked);
+		const next = choices ? { ...pick, parallel: null } : pick;
 		if (!picks.some((p) => p.code === next.code)) picks = [...picks, { ...next, times: 1 }];
 	}
 	/** Another back asks for other choices, so changing it clears them. */
@@ -98,12 +106,32 @@ date for all of them.
 	<!-- Room for the search results, which would otherwise be clipped by the modal body. -->
 	<div class="flex min-h-[28rem] flex-col gap-4 pb-4">
 		<p class="text-primary-500 dark:text-primary-400 text-sm">{help}</p>
-		<CardForm
-			cards={investigatorCards}
-			filter={card.deckbuildingInvestigatorCardsFilter}
-			label={m.archive_add_investigator_search()}
-			onSelect={addPick}
-		/>
+		{#if choices}
+			<ul class="grid grid-cols-1 gap-1 sm:grid-cols-2">
+				{#each choiceCards as choice (choice.code)}
+					{@const picked = picks.some((p) => p.code === choice.code)}
+					<li>
+						<button
+							type="button"
+							class="w-full cursor-pointer rounded border p-1 text-left disabled:cursor-default {picked
+								? 'border-secondary-400 bg-secondary-500/10'
+								: 'border-primary-200 dark:border-primary-700 hover:bg-primary-100 dark:hover:bg-primary-800'}"
+							disabled={picked}
+							onclick={() => addPick(choice)}
+						>
+							<CardLine card={choice} hideQuantity />
+						</button>
+					</li>
+				{/each}
+			</ul>
+		{:else}
+			<CardForm
+				cards={investigatorCards}
+				filter={card.deckbuildingInvestigatorCardsFilter}
+				label={m.archive_add_investigator_search()}
+				onSelect={addPick}
+			/>
+		{/if}
 		{#if picks.length}
 			<ul class="space-y-2">
 				{#each picks as pick, i (pick.code)}

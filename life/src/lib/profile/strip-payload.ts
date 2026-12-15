@@ -1,6 +1,10 @@
 /** Taking private things out of a profile: the names the player gave their campaigns and decks, when
- *  they played, or some of it, and which decks are behind a count. */
+ *  they played, or some of it, and the decks behind a count or an MLA run. */
 import type { DateDetail, ProfileSettings } from '$lib/campaign/profile/profile-settings';
+import type {
+	MajorLeagueArkhamDeck,
+	MajorLeagueArkhamPlay
+} from '$lib/campaign/mla/major-league-arkham';
 import type { ProfilePayload } from './profile-types';
 
 type StripOptions = Pick<
@@ -76,9 +80,33 @@ function coarsenDates(payload: ProfilePayload, detail: Exclude<DateDetail, 'day'
 }
 
 /** Which deck ran what goes, leaving only the counts. */
-function stripCountedDecks(payload: ProfilePayload): ProfilePayload {
+/** Each deck of the MLA runs a profile keeps, changed, or taken out where `change` gives nothing. */
+function mapMlaDecks(
+	payload: ProfilePayload,
+	change: (deck: MajorLeagueArkhamDeck) => MajorLeagueArkhamDeck | undefined
+): ProfilePayload {
+	const seat = ({ deck, ...player }: MajorLeagueArkhamPlay['players'][number]) => {
+		const next = deck && change(deck);
+		return next ? { ...player, deck: next } : player;
+	};
 	return {
 		...payload,
+		majorLeagueArkham: payload.majorLeagueArkham.map((season) => ({
+			...season,
+			rounds: season.rounds.map((round) => ({
+				...round,
+				best: round.best.map((play) => ({
+					...play,
+					players: [seat(play.players[0]), seat(play.players[1])]
+				}))
+			}))
+		}))
+	};
+}
+
+function stripCountedDecks(payload: ProfilePayload): ProfilePayload {
+	return {
+		...mapMlaDecks(payload, () => undefined),
 		deckHistory: payload.deckHistory.map(
 			({
 				weaknesses: _,
@@ -136,7 +164,10 @@ export function stripPayload(payload: ProfilePayload, options: StripOptions): Pr
 			}))
 		};
 	if (options.stripDeckNames)
-		out = { ...out, deckHistory: out.deckHistory.map((d) => ({ ...d, name: null })) };
+		out = mapMlaDecks(
+			{ ...out, deckHistory: out.deckHistory.map((d) => ({ ...d, name: null })) },
+			(deck) => ({ ...deck, name: null, description: '' })
+		);
 	if (!options.showCountedDecks) out = stripCountedDecks(out);
 	if (options.showCountedPlays === false) out = stripCountedPlays(out);
 	if (options.dateDetail !== 'day') out = coarsenDates(out, options.dateDetail);

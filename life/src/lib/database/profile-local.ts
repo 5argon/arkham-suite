@@ -3,6 +3,7 @@
  * member, or a play group. Built in three cacheable segments (see profile-cache.ts) that
  * `assemblePayload` recombines.
  */
+import { buildMajorLeagueArkham } from '$lib/campaign/mla/major-league-arkham';
 import { resolveTasks, withResolvedTasks } from '$lib/campaign/campaigns/tdc-task';
 import * as m from '$lib/paraglide/messages.js';
 import {
@@ -170,6 +171,8 @@ interface ProfileScope extends Who {
 	separateStandaloneMode: boolean;
 	/** Challenge scenarios count among them. */
 	trackChallenges: boolean;
+	/** Major League Arkham rounds get their season pages (with the Standalones section). */
+	showMajorLeagueArkham: boolean;
 	/** Return-to plays also count toward their original campaign. */
 	mergeReturnTo: boolean;
 	/** Return-to boxes have no rows or pages of their own. */
@@ -201,6 +204,7 @@ function profileScope(doc: DatabaseDocument, key: string): ProfileScope {
 		showStandalones: settings.showStandalones,
 		separateStandaloneMode: settings.showStandalones && settings.separateStandaloneMode,
 		trackChallenges: settings.trackChallenges,
+		showMajorLeagueArkham: settings.showStandalones && settings.showMajorLeagueArkham,
 		mergeReturnTo: combine,
 		hideReturnTo: combine,
 		showAchievements: settings.showAchievements,
@@ -741,6 +745,15 @@ function buildLogsSegment(doc: DatabaseDocument, scope: ProfileScope): LogsSegme
 			? buildStandaloneArchives(subjectStandalones, cardXpByCode(), [], numbered)
 			: [],
 		standaloneModeOnlyBespoke: apart ? buildStandaloneBespoke(standaloneModePlays) : {},
+		// An MLA round counts whichever box its scenario is from, campaign scenarios included.
+		majorLeagueArkham: scope.showMajorLeagueArkham
+			? buildMajorLeagueArkham(
+					doc,
+					doc.standalones.filter(
+						(s) => s.majorLeagueArkham && !s.draft && campaignInSubject(s, scope)
+					)
+				)
+			: [],
 		rewards: buildRewards([...records, ...standalonePlays.map((p) => p.rec)]),
 		logSheets: buildLogSheets(doc, scope),
 		campaignBespoke: buildBespoke(records, { mergeReturnTo }),
@@ -1001,7 +1014,7 @@ function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 		[...trackedDifficulties].sort().join(','),
 		`merge:${mergeReturnTo ? 1 : 0}:${hideReturnTo ? 1 : 0}`,
 		`achievements:${scope.showAchievements ? 1 : 0}:${scope.hideUntrackedAchievements ? 1 : 0}:${scope.trackLineInTheSand ? 1 : 0}:${scope.trackExpertise ? 1 : 0}`,
-		`standalones:${scope.showStandalones ? 1 : 0}:${scope.separateStandaloneMode ? 1 : 0}:${scope.trackChallenges ? 1 : 0}`,
+		`standalones:${scope.showStandalones ? 1 : 0}:${scope.separateStandaloneMode ? 1 : 0}:${scope.trackChallenges ? 1 : 0}:${scope.showMajorLeagueArkham ? 1 : 0}`,
 		`logSheets:${scope.showLogSheets ? 1 : 0}:${scope.killedAndInsanePhotos ? 1 : 0}`
 	];
 	for (const c of doc.campaigns) {
@@ -1012,7 +1025,15 @@ function logsSig(doc: DatabaseDocument, scope: ProfileScope): string {
 	}
 	for (const s of doc.standalones) {
 		if (!campaignInSubject(s, scope)) continue;
-		parts.push(['SA', s.scenario, s.source, recordToken(s)].join('§'));
+		parts.push(
+			[
+				'SA',
+				s.scenario,
+				s.source,
+				recordToken(s),
+				s.majorLeagueArkham ? JSON.stringify(s.majorLeagueArkham) : ''
+			].join('§')
+		);
 	}
 	return hashString(parts.join('¶'));
 }
