@@ -143,6 +143,20 @@ export enum Refraction {
    * The Servant of Flame enemy gains elusive and “Forced — When 1 or more damage is dealt via a Fire! treachery: Heal that much damage from Servant of Flame.”
    */
   UltimatumOfScorchedEarth = 'ultimatum_of_scorched_earth',
+
+  /**
+   * **Children of Blood Campaign**
+   *
+   * Each Child of Blood enemy gains the predator keyword.
+   */
+  UltimatumOfBloodlust = 'ultimatum_of_bloodlust',
+
+  /**
+   * **Blood Money (Children of Blood Campaign)**
+   *
+   * Priscilla Thomas cannot be damaged except via the predator keyword.
+   */
+  UltimatumOfTheSocialContract = 'ultimatum_of_the_social_contract',
 }
 
 export interface RefractionDetails {
@@ -280,6 +294,17 @@ export const refractions: RefractionDetails[] = [
     refractionType: 'ultimatum',
     campaign: Campaign.BrethrenOfAsh,
     scenario: Scenario.SpreadingFlames,
+  },  {
+    refraction: Refraction.UltimatumOfBloodlust,
+    refractionType: 'ultimatum',
+    campaign: Campaign.ChildrenOfBlood,
+    scenario: undefined,
+  },
+  {
+    refraction: Refraction.UltimatumOfTheSocialContract,
+    refractionType: 'ultimatum',
+    campaign: Campaign.ChildrenOfBlood,
+    scenario: Scenario.BloodMoney,
   },
 ];
 
@@ -311,4 +336,8 @@ export const chapterOneRefractions: Refraction[] = [
 /**
  * Refractions listed in the Chapter Two rules, in display order.
  */
-export const chapterTwoRefractions: Refraction[] = [Refraction.UltimatumOfScorchedEarth];
+export const chapterTwoRefractions: Refraction[] = [
+  Refraction.UltimatumOfScorchedEarth,
+  Refraction.UltimatumOfBloodlust,
+  Refraction.UltimatumOfTheSocialContract,
+];
