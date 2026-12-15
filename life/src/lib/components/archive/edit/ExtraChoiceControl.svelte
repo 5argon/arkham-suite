@@ -70,7 +70,8 @@ bearer list gets one box per investigator.
 		/>
 	</div>
 {:else if choice.control === 'counter'}
-	<div class="w-28">
+	<!-- A counter's label may be a printed sentence: it runs as wide as a paragraph, the input stays narrow. -->
+	<div class="max-w-md [&_input]:w-28 [&_input]:flex-none">
 		<NumberField
 			{label}
 			value={value === '' ? null : Number(value)}

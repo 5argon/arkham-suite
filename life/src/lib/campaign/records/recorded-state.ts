@@ -32,7 +32,16 @@ export const RESERVED = {
 	/** Extra: side stories played in the campaign, in order (key = zero-padded index). */
 	standalones: '__standalone',
 	/** Extra, TSK: `"<scenario>.<level|version>"` → tsk-solver option id. */
-	scenarioTier: '__scenario_tier'
+	scenarioTier: '__scenario_tier',
+	/** Standalone archives: the Standalone Mode Instructions' choice id → the option id or number
+	 *  picked. */
+	standaloneChoice: '__standalone_choice',
+	/** Standalone archives: the Standalone Mode Instructions' score id → the number reached (a depth
+	 *  level, the clues gathered). */
+	standaloneScore: '__standalone_score',
+	/** Standalone archives: scenario id, present = played without its Standalone Mode Instructions
+	 *  (set up some other way, like playing the campaign up to it). */
+	standaloneWithoutInstructions: '__standalone_without_instructions'
 } as const;
 
 function isReservedSection(section: string): boolean {

@@ -30,6 +30,13 @@ a standalone's only scenario never dims.
 	import { BLANK_OPTION } from './entry-helpers';
 	import ExtraChoiceControl from './ExtraChoiceControl.svelte';
 	import NumberField from './NumberField.svelte';
+	import { standaloneSetup } from '@5argon/arkham-campaign-data';
+	import {
+		standaloneScores,
+		playedWithInstructions,
+		standaloneScoreViews,
+		withStandaloneScore
+	} from '$lib/campaign/standalones/standalone-setup';
 
 	interface Props {
 		log: CampaignLog;
@@ -57,13 +64,29 @@ a standalone's only scenario never dims.
 	const extras = $derived(readExtras(logs, scenario));
 	const touched = $derived(hasExtras(logs, scenario));
 	const tiers = $derived(scenarioReference(scenario));
-	const choices = $derived(withBearerLists(extraChoices(log, scenario)));
+	/** A standalone played with its Standalone Mode Instructions: they ask some of the same questions
+	 *  (Hemlock Vale's day and time) on the General tab, under the same id, and say what to count. */
+	const withInstructions = $derived(showEarnedXp && playedWithInstructions(logs));
+	const instructionChoiceIds = $derived(
+		new Set(
+			withInstructions
+				? (standaloneSetup(log.db.code, scenario)?.choices ?? []).map((c) => c.id)
+				: []
+		)
+	);
+	const choices = $derived(
+		withBearerLists(extraChoices(log, scenario)).filter(
+			(c) => !instructionChoiceIds.has(c.choice.id)
+		)
+	);
 	const placed = (after: ScenarioChoiceDef['after']) =>
 		choices.filter((c) => c.choice.after === after);
 
 	const set = (field: ExtraField, value: string | null) =>
 		onLogsChange(setExtra(logs, scenario, field, value));
 	const numberOf = (v: string | undefined) => (v === undefined ? null : Number(v));
+	const instructionScores = $derived(standaloneScoreViews(log.db.code, scenario));
+	const recordedScores = $derived(standaloneScores(logs));
 </script>
 
 {#snippet choiceFields(list: typeof choices)}
@@ -180,6 +203,28 @@ a standalone's only scenario never dims.
 				value={numberOf(extras.earnedXp)}
 				onCommit={(n) => set('earnedXp', n == null ? null : String(n))}
 			/>
+		</div>
+	{/if}
+
+	<!-- What the Standalone Mode Instructions count a play by, beside its resolution and experience. -->
+	{#if withInstructions && instructionScores.scores.length}
+		<div class="mt-3 space-y-2">
+			{#if instructionScores.goal}
+				<p class="text-primary-500 max-w-md text-xs">{instructionScores.goal}</p>
+			{/if}
+			<div class="flex flex-wrap gap-3">
+				{#each instructionScores.scores as score (score.id)}
+					<div class="w-44">
+						<NumberField
+							label={score.label}
+							value={recordedScores[score.id] ?? null}
+							min={score.min}
+							max={score.max}
+							onCommit={(n) => onLogsChange(withStandaloneScore(logs, score.id, n))}
+						/>
+					</div>
+				{/each}
+			</div>
 		</div>
 	{/if}
 

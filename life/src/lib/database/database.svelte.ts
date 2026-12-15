@@ -125,6 +125,7 @@ export class DatabaseStore {
 		try {
 			stored = await adapter.load();
 			this.doc = stored == null ? null : ops.parseDatabaseDocument(stored);
+			if (this.doc) this.#settle(this.doc);
 			this.status = this.doc ? 'ready' : 'empty';
 			if (this.doc) this.#scheduleRecompute();
 			void this.#dropUnusedPhotos();
@@ -274,6 +275,7 @@ export class DatabaseStore {
 
 	#replace(doc: DatabaseDocument | null): void {
 		this.#dirty = false;
+		if (doc) this.#settle(doc);
 		this.doc = doc;
 		this.status = doc ? 'ready' : 'empty';
 	}
@@ -623,9 +625,16 @@ export class DatabaseStore {
 	#mutate<T>(op: (doc: DatabaseDocument) => T): T | undefined {
 		if (!this.doc) return undefined;
 		const result = op(this.doc);
+		this.#settle(this.doc);
 		this.#dirty = true;
 		this.#schedulePersist();
 		return result;
+	}
+
+	/** What follows from the rest of a record, kept in step after every load and edit: a standalone's
+	 *  only difficulty. */
+	#settle(doc: DatabaseDocument): void {
+		ops.settleStandaloneDifficulties(doc);
 	}
 
 	#schedulePersist(): void {

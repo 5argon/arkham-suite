@@ -82,6 +82,21 @@ Its top says how many photos there are and how much space they take in your data
 
 Photos are only for you. They are saved in your `.ahlifedb`, an exported `.ahlifecam` leaves them out, and a compiled `.ahlifepro` never has them.
 
+## Standalone Mode Instructions
+
+Most scenarios' setup in the campaign guide ends with **Standalone Mode** instructions in a box: the chaos bag to play the scenario with on its own, and anything the campaign would have decided before it. A standalone of a scenario that has them shows a **Standalone Mode Instructions** section on the General tab.
+
+**Played with the Standalone Mode Instructions** is ticked at first. Untick it when you set the scenario up some other way, such as playing the campaign up to it. Ticked:
+
+- **Difficulty**: instructions with one bag are played at Standard, and the standalone stays at Standard. Instructions with a bag for each difficulty, or ones that add tokens to your difficulty's bag (Edge of the Earth), let you pick.
+- **Choices**: what the instructions have you choose, such as which way the expedition headed, Doubt or Conviction, or how many tally marks are under "Yig's Fury," is asked under the tick box, in the instructions' words. A choice they leave to chance, such as a drawn token or Time Marker, has **Pick at random**, or you can pick what came up at the table.
+- **Chaos bag**: the bag follows the choices. A bag you haven't changed follows them at once. A bag you edited asks before it is replaced.
+- **Scores**: instructions that say what counts for how well you did, such as the darkness level and clue total of an unwinnable scenario, ask for those numbers in the Extra tab, under the resolution and experience.
+
+Unticked, any difficulty goes, the choices and scores go away, and the chaos bag starts from the campaign's starting bag for your difficulty. A bag you haven't changed follows the tick box the same way it follows a choice.
+
+A scenario without instructions, such as the first scenario of most campaigns, uses its campaign's starting bag for the difficulty you pick.
+
 ## Player count
 
 How many players the campaign counts as, for the profile and the campaign widgets.

@@ -5,7 +5,9 @@
 import * as m from '$lib/paraglide/messages.js';
 
 import { readDeckTrauma, type DeckTrauma } from '$lib/campaign/decks/deck-trauma';
+import { standaloneSetup } from '@5argon/arkham-campaign-data';
 import { RESERVED } from '$lib/campaign/records/recorded-state';
+import { playedWithInstructions } from '$lib/campaign/standalones/standalone-setup';
 import type { ProfileSubject } from '$lib/profile/profile-types';
 import type { HostedService } from '$lib/viewer/hosted-source';
 import { DatabaseError } from './errors';
@@ -806,6 +808,25 @@ export function createStandalone(
 	doc.standalones.push(standalone);
 	doc.updatedAt = standalone.updatedAt;
 	return standalone;
+}
+
+/**
+ * A standalone played with its scenario's Standalone Mode Instructions, when they offer one
+ * difficulty, is played at it, even one saved before they were known. Played without them, any
+ * difficulty goes. Changes only what differs; true when anything did.
+ */
+export function settleStandaloneDifficulties(doc: DatabaseDocument): boolean {
+	let changed = false;
+	for (const s of doc.standalones) {
+		if (!playedWithInstructions(s.logs)) continue;
+		const offered = standaloneSetup(s.campaignCode, s.scenario)?.difficulties ?? [];
+		const only = offered.length === 1 ? (offered[0] as Difficulty) : null;
+		if (only && s.difficulty !== only) {
+			s.difficulty = only;
+			changed = true;
+		}
+	}
+	return changed;
 }
 
 /** Remove a campaign or standalone by id. */

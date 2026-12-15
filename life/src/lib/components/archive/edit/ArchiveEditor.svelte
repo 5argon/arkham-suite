@@ -15,6 +15,20 @@ page re-keys this component when the record is replaced (campaign change, restor
 		type AchievementDef
 	} from '@5argon/arkham-campaign-data';
 	import * as m from '$lib/paraglide/messages.js';
+	import {
+		bagOf,
+		choiceChangesBag,
+		hasStandaloneInstructions,
+		pickEntries,
+		playedWithInstructions,
+		sameBag,
+		standaloneBags,
+		standaloneChoiceViews,
+		standalonePicks,
+		withInstructionsPlayed,
+		type StandalonePicks
+	} from '$lib/campaign/standalones/standalone-setup';
+	import type { StandaloneSetup } from '@5argon/arkham-campaign-data';
 	import { cardByCode, getAllCards } from '$lib/card-data';
 	import { baseFamilyOf } from '$lib/campaign/records/campaign-family';
 	import { loadCampaignLog } from '$lib/campaign/records/campaign-log-source';
@@ -148,15 +162,84 @@ page re-keys this component when the record is replaced (campaign change, restor
 		]);
 	}
 
+	// ─── Standalone Mode Instructions ────────────────────────────────────────────
+	/** The scenario's guide prints Standalone Mode Instructions, which a standalone may be played
+	 *  with or not. */
+	const hasInstructions = $derived(
+		!!standalone && hasStandaloneInstructions(standalone.campaignCode, standalone.scenario)
+	);
+	const withInstructions = $derived(playedWithInstructions(localLogs));
+	/** The setup it was played with: none when it was played without its instructions. */
+	const playedSetup = $derived(hasInstructions && !withInstructions ? undefined : setup);
+	const picks = $derived(standalonePicks(localLogs));
+	const choiceViews = $derived(
+		standalone && playedSetup
+			? standaloneChoiceViews(standalone.campaignCode, standalone.scenario)
+			: []
+	);
+	/** A standalone's bags: its setup's with the picks, or its campaign's starting bags without one. */
+	const bagsWith = (p: StandalonePicks, s: StandaloneSetup | undefined = playedSetup) =>
+		(s ? standaloneBags(s, p) : campaignLog?.db.startingChaosBag) ?? null;
+
+	/** Played with or without the instructions, the bag follows like it does a pick. Played with
+	 *  them, the store settles the difficulty to their only one. */
+	function setPlayedWithInstructions(played: boolean) {
+		if (!standalone) return;
+		let logs = withInstructionsPlayed(localLogs, standalone.scenario, played);
+		const only = played && setup?.difficulties.length === 1 ? setup.difficulties[0] : null;
+		const before = startingBags?.[record.difficulty];
+		const after = bagsWith(standalonePicks(logs), played ? setup : undefined)?.[
+			only ?? record.difficulty
+		];
+		const recorded = entriesInSection(localLogs, RESERVED.chaosBag);
+		if (after && recorded.length) {
+			if (sameBag(bagOf(recorded), before)) {
+				logs = replaceSection(logs, RESERVED.chaosBag, chaosBagEntries(after));
+			} else {
+				bagAsk = after;
+				bagAskText = played
+					? m.archive_chaos_instructions_confirm()
+					: m.archive_chaos_starting_confirm();
+			}
+		}
+		setLogs(logs);
+	}
+
 	// ─── Chaos bag ───────────────────────────────────────────────────────────────
 	const startingBags = $derived(
-		(standalone ? setup?.chaosBag : campaignLog?.db.startingChaosBag) ?? null
+		standalone ? bagsWith(picks) : (campaignLog?.db.startingChaosBag ?? null)
 	);
 	const setChaosBag = (next: LocalLog[]) =>
 		setLogs(replaceSection(localLogs, RESERVED.chaosBag, next));
 	function useStartingBag(difficulty: Difficulty) {
 		const bag = startingBags?.[difficulty];
 		if (bag) setChaosBag(chaosBagEntries(bag));
+	}
+
+	/** A pick that changes the instructions' bag changes the recorded bag too when it is still the
+	 *  bag they gave; a bag edited by hand asks first. */
+	let bagAsk = $state<Record<string, number> | null>(null);
+	let bagAskText = $state('');
+	function setPick(id: string, value: string) {
+		const next = { ...picks, [id]: value };
+		let logs = replaceSection(localLogs, RESERVED.standaloneChoice, pickEntries(next));
+		const view = choiceViews.find((v) => v.choice.id === id);
+		const before = startingBags?.[record.difficulty];
+		const after = bagsWith(next)?.[record.difficulty];
+		const recorded = entriesInSection(localLogs, RESERVED.chaosBag);
+		if (view && choiceChangesBag(view.choice) && after && recorded.length) {
+			if (sameBag(bagOf(recorded), before)) {
+				logs = replaceSection(logs, RESERVED.chaosBag, chaosBagEntries(after));
+			} else {
+				bagAsk = after;
+				bagAskText = m.archive_chaos_pick_confirm();
+			}
+		}
+		setLogs(logs);
+	}
+	function answerBag(yes: boolean) {
+		if (yes && bagAsk) setChaosBag(chaosBagEntries(bagAsk));
+		bagAsk = null;
 	}
 
 	/** A difficulty change asks before replacing the bag with the new starting bag. */
@@ -178,8 +261,14 @@ page re-keys this component when the record is replaced (campaign change, restor
 	<GeneralTab
 		{record}
 		isStandalone={!!standalone}
-		difficultyOptions={setup?.difficulties}
+		difficultyOptions={playedSetup?.difficulties}
 		showChaosBag={!!campaignLog}
+		instructions={hasInstructions
+			? { played: withInstructions, onChange: setPlayedWithInstructions }
+			: undefined}
+		standaloneChoices={choiceViews}
+		{picks}
+		onPick={setPick}
 		{startingBags}
 		chaosBagEntries={entriesInSection(localLogs, RESERVED.chaosBag)}
 		onChaosBagChange={setChaosBag}
@@ -257,4 +346,14 @@ page re-keys this component when the record is replaced (campaign change, restor
 	onCancel={() => answerReseed(false)}
 >
 	{m.archive_chaos_reinit_confirm()}
+</ConfirmModal>
+
+<ConfirmModal
+	isOpen={bagAsk !== null}
+	title={m.archive_chaos_bag()}
+	confirmLabel={m.archive_chaos_reinit()}
+	onConfirm={() => answerBag(true)}
+	onCancel={() => answerBag(false)}
+>
+	{bagAskText}
 </ConfirmModal>

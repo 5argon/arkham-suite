@@ -1,7 +1,7 @@
 <!--
 @component
-The General tab: title, difficulty, dates, draft, profile visibility, the photo, and the final chaos
-bag. Every field saves as it changes.
+The General tab: title, difficulty, dates, draft, profile visibility, the photo, a standalone's
+Standalone Mode Instructions, and the final chaos bag. Every field saves as it changes.
 -->
 <script lang="ts">
 	import {
@@ -22,6 +22,11 @@ bag. Every field saves as it changes.
 		RecordGeneralFields
 	} from '$lib/database/document';
 	import ChaosBagSection from './sections/ChaosBagSection.svelte';
+	import StandaloneChoicesSection from './sections/StandaloneChoicesSection.svelte';
+	import type {
+		StandaloneChoiceView,
+		StandalonePicks
+	} from '$lib/campaign/standalones/standalone-setup';
 	import PhotoSection from './sections/PhotoSection.svelte';
 	import { fromDateInput, toDateInput } from './date-input';
 
@@ -32,6 +37,13 @@ bag. Every field saves as it changes.
 		difficultyOptions?: string[];
 		/** No campaign log (unspecified campaign) has no chaos bag to record. */
 		showChaosBag: boolean;
+		/** A standalone whose scenario has Standalone Mode Instructions: whether it was played with
+		 *  them. */
+		instructions?: { played: boolean; onChange: (played: boolean) => void };
+		/** The choices its Standalone Mode Instructions ask for, and what was picked. */
+		standaloneChoices?: StandaloneChoiceView[];
+		picks?: StandalonePicks;
+		onPick?: (id: string, value: string) => void;
 		/** Starting chaos bags per difficulty; null = none. */
 		startingBags: Record<string, Record<string, number>> | null;
 		chaosBagEntries: LocalLog[];
@@ -46,6 +58,10 @@ bag. Every field saves as it changes.
 		isStandalone,
 		difficultyOptions,
 		showChaosBag,
+		instructions,
+		standaloneChoices = [],
+		picks = {},
+		onPick,
 		startingBags,
 		chaosBagEntries,
 		onChaosBagChange,
@@ -142,6 +158,23 @@ bag. Every field saves as it changes.
 		<SectionSeparator title={m.archive_photo()} />
 		<PhotoSection {record} />
 	</div>
+
+	{#if instructions || (standaloneChoices.length && onPick)}
+		<div class="space-y-3">
+			<SectionSeparator title={m.archive_standalone_mode()} />
+			{#if instructions}
+				<Checkbox
+					label={m.archive_standalone_instructions_played()}
+					checked={instructions.played}
+					onChange={() => instructions.onChange(!instructions.played)}
+					helpHref="/guides/archive/editing#standalone-mode-instructions"
+				/>
+			{/if}
+			{#if standaloneChoices.length && onPick}
+				<StandaloneChoicesSection choices={standaloneChoices} {picks} {onPick} />
+			{/if}
+		</div>
+	{/if}
 
 	{#if showChaosBag}
 		<div class="space-y-3">
