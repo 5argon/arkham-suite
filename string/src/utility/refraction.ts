@@ -45,6 +45,10 @@ export function refractionName(refraction: Refraction): string {
       return m.refractionUltimatumOfTheSleeper();
     case Refraction.UltimatumOfScorchedEarth:
       return m.refractionUltimatumOfScorchedEarth();
+    case Refraction.UltimatumOfBloodlust:
+      return m.refractionUltimatumOfBloodlust();
+    case Refraction.UltimatumOfTheSocialContract:
+      return m.refractionUltimatumOfTheSocialContract();
     default:
       throw new Error(`Unknown refraction: ${refraction}`);
   }

@@ -45,6 +45,14 @@ export function ultimatumName(ultimatum: Ultimatum): string {
       return m.ultimatumSurvival();
     case Ultimatum.Ultimatums:
       return m.ultimatumUltimatums();
+    case Ultimatum.Baggage:
+      return m.ultimatumBaggage();
+    case Ultimatum.Decay:
+      return m.ultimatumDecay();
+    case Ultimatum.TheEye:
+      return m.ultimatumTheEye();
+    case Ultimatum.Loss:
+      return m.ultimatumLoss();
     default:
       throw new Error(`Unknown ultimatum: ${ultimatum}`);
   }
