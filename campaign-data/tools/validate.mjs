@@ -162,6 +162,68 @@ function validate(code) {
     }
   }
 
+  // standaloneSetup: a bag for each difficulty; each choice of the Standalone Mode Instructions has
+  // options or a number, unique
+  // ids, and English words for itself and every option.
+  const choiceLabels = new Set();
+  for (const sm of db.scenarioMeta ?? []) {
+    const setup = sm.standaloneSetup;
+    if (!setup) continue;
+    for (const d of setup.difficulties)
+      if (!setup.chaosBag?.[d]) errs.push(`standaloneSetup ${sm.id}: no bag for ${d}`);
+    const ids = new Set();
+    for (const c of setup.choices ?? []) {
+      const where = `standaloneSetup ${sm.id}.${c.id}`;
+      if (ids.has(c.id)) errs.push(`${where}: duplicate choice id`);
+      ids.add(c.id);
+      if (!c.options?.length === !c.number) errs.push(`${where}: needs options or a number, not both`);
+      const text = en.standaloneChoices?.[`${sm.id}.${c.id}`];
+      choiceLabels.add(`${sm.id}.${c.id}`);
+      if (!text?.label) errs.push(`${where}: no en label`);
+      const optionIds = new Set();
+      for (const o of c.options ?? []) {
+        if (optionIds.has(o.id)) errs.push(`${where}: duplicate option ${o.id}`);
+        optionIds.add(o.id);
+        if (!text?.options?.[o.id]) errs.push(`${where}.${o.id}: no en label`);
+        for (const d of Object.keys(o.chaosBag ?? {}))
+          if (!setup.difficulties.includes(d)) errs.push(`${where}.${o.id}: bag for ${d}, not offered`);
+      }
+    }
+  }
+  for (const key of Object.keys(en.standaloneChoices ?? {}))
+    if (!choiceLabels.has(key)) errs.push(`en standaloneChoices ${key} has no choice`);
+  // standaloneSetup.scores: unique ids, each labelled, and the instructions' goal sentence with them.
+  const scoreLabels = new Set();
+  for (const sm of db.scenarioMeta ?? []) {
+    const scores = sm.standaloneSetup?.scores ?? [];
+    const ids = new Set();
+    for (const s of scores) {
+      if (ids.has(s.id)) errs.push(`standaloneSetup ${sm.id}: duplicate score ${s.id}`);
+      ids.add(s.id);
+      scoreLabels.add(`${sm.id}.${s.id}`);
+      if (!en.standaloneScores?.[`${sm.id}.${s.id}`]) errs.push(`standaloneSetup ${sm.id}.${s.id}: no en label`);
+    }
+    if (scores.length && !en.standaloneGoals?.[sm.id]) errs.push(`standaloneSetup ${sm.id}: scores without an en goal`);
+  }
+  for (const key of Object.keys(en.standaloneScores ?? {}))
+    if (!scoreLabels.has(key)) errs.push(`en standaloneScores ${key} has no score`);
+  // standaloneInstructions: a known scenario, an intro and items each; instructions per version name
+  // a version.
+  for (const [scenario, sets] of Object.entries(en.standaloneInstructions ?? {})) {
+    const sm = (db.scenarioMeta ?? []).find((m) => m.id === scenario);
+    if (!sm) errs.push(`en standaloneInstructions ${scenario}: no such scenario`);
+    const versions = new Set(
+      (sm?.standaloneSetup?.choices ?? []).find((c) => c.id === 'version')?.options?.map((o) => o.id) ?? []
+    );
+    for (const set of sets) {
+      if (!set.intro || !set.items?.length) errs.push(`en standaloneInstructions ${scenario}: empty`);
+      if (sets.length > 1 && !versions.has(set.version))
+        errs.push(`en standaloneInstructions ${scenario}: without a known version (${set.version})`);
+      for (const item of set.items ?? [])
+        if (!item.text && !item.items?.length) errs.push(`en standaloneInstructions ${scenario}: empty item`);
+    }
+  }
+
   // resolutionNotes: keys must be first-choice resolutions of the same scenario.
   for (const sm of db.scenarioMeta ?? []) {
     if (!sm.resolutionNotes) continue;

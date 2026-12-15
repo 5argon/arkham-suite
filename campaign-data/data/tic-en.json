@@ -285,5 +285,132 @@
       "title": "Innsmouth Expertise",
       "text": "Win <i>The Innsmouth Conspiracy</i> campaign on Expert difficulty."
     }
+  },
+  "standaloneChoices": {
+    "into_the_maelstrom.true_entries": {
+      "label": "The investigators may decide how many of the following entries are true: the investigators possess the key to Y'ha-nthlei, the investigators possess a map of Y'ha-nthlei, the guardian of Y'ha-nthlei is dispatched, and the gateway to Y'ha-nthlei recognizes you as its rightful keeper.",
+      "notes": [
+        "For the easiest experience, all 4 are true.",
+        "For a slightly easier experience, choose 3 entries to be true.",
+        "For a standard experience, choose 2 entries to be true.",
+        "For a more difficult experience, choose 1 entry to be true.",
+        "For the most difficult experience, none of the above entries are true."
+      ]
+    }
+  },
+  "standaloneInstructions": {
+    "the_vanishing_of_elina_harper": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setups or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -4, [skull], [skull], [cultist], [cultist], [tablet], [tablet], [elder_thing], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "A decision to stick together is not listed under \"Memories Recovered.\""
+          }
+        ]
+      }
+    ],
+    "in_too_deep": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setups or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -4, [skull], [skull], [cultist], [cultist], [tablet], [tablet], [elder_thing], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Nobody is out for blood."
+          },
+          {
+            "text": "Choose a random location from the \"Possible Hideouts\" section of the Campaign Log to be the location that is circled."
+          }
+        ]
+      }
+    ],
+    "devil_reef": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setups or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -4, [skull], [skull], [cultist], [cultist], [tablet], [tablet], [elder_thing], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The mission failed."
+          },
+          {
+            "text": "A battle with a horrifying devil is not listed under Memories Recovered."
+          }
+        ]
+      }
+    ],
+    "horror_in_high_gear": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setups or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -4, [skull], [skull], [cultist], [cultist], [tablet], [tablet], [elder_thing], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The Terror of Devil Reef is alive."
+          }
+        ]
+      }
+    ],
+    "a_light_in_the_fog": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setups or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -4, [skull], [skull], [cultist], [cultist], [tablet], [tablet], [elder_thing], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The investigators reached Falcon Point before sunrise."
+          },
+          {
+            "text": "The idol, mantle, and headdress were not brought to the lighthouse."
+          }
+        ]
+      }
+    ],
+    "the_lair_of_dagon": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setups or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -4, [skull], [skull], [cultist], [cultist], [tablet], [tablet], [elder_thing], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The mission failed."
+          },
+          {
+            "text": "None of the following are listed under Memories Recovered: a decision to stick together, an encounter with a secret cult, or a jailbreak."
+          }
+        ]
+      }
+    ],
+    "into_the_maelstrom": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setups or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -4, [skull], [skull], [cultist], [cultist], [tablet], [tablet], [elder_thing], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The investigators may decide how many of the following entries are true: the investigators possess the key to Y'ha-nthlei, the investigators possess a map of Y'ha-nthlei, the guardian of Y'ha-nthlei is dispatched, and the gateway to Y'ha-nthlei recognizes you as its rightful keeper.",
+            "items": [
+              "For the easiest experience, all 4 are true.",
+              "For a slightly easier experience, choose 3 entries to be true.",
+              "For a standard experience, choose 2 entries to be true.",
+              "For a more difficult experience, choose 1 entry to be true.",
+              "For the most difficult experience, none of the above entries are true."
+            ]
+          },
+          {
+            "text": "No investigators possess a diving suit."
+          }
+        ]
+      }
+    ]
   }
 }

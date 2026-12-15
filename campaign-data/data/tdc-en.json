@@ -332,5 +332,265 @@
     "one_last_job.task_assignment_investigator": {
       "label": "Task holder"
     }
+  },
+  "standaloneChoices": {
+    "the_western_wall.version": {
+      "label": "The investigators may choose which version of the scenario to play.",
+      "options": {
+        "v1": "Version I (Western Expedition)",
+        "v2": "Version II (Eastern Expedition)"
+      }
+    },
+    "the_drowned_quarter.expedition": {
+      "label": "Choose if the expedition headed west or if the expedition headed east.",
+      "options": {
+        "west": "The expedition headed west.",
+        "east": "The expedition headed east."
+      },
+      "notes": [
+        "If the expedition headed west, add 1 [cultist] token to the chaos bag.",
+        "If the expedition headed east, add [tablet], [tablet], [elder_thing] tokens to the chaos bag."
+      ]
+    },
+    "the_apiary.expedition": {
+      "label": "Choose if the expedition headed west or if the expedition headed east.",
+      "options": {
+        "west": "The expedition headed west.",
+        "east": "The expedition headed east."
+      },
+      "notes": [
+        "If the expedition headed west, add 1 [cultist] token to the chaos bag.",
+        "If the expedition headed east, add [tablet], [elder_thing] tokens to the chaos bag."
+      ]
+    },
+    "the_grand_vault.expedition": {
+      "label": "Choose if the expedition headed west or if the expedition headed east.",
+      "options": {
+        "west": "The expedition headed west.",
+        "east": "The expedition headed east."
+      },
+      "notes": [
+        "If the expedition headed west, add [cultist], [cultist] tokens to the chaos bag.",
+        "If the expedition headed east, add [tablet], [tablet] tokens to the chaos bag."
+      ]
+    },
+    "court_of_the_ancients.expedition": {
+      "label": "Choose if the expedition headed west or if the expedition headed east.",
+      "options": {
+        "west": "The expedition headed west.",
+        "east": "The expedition headed east."
+      },
+      "notes": [
+        "If the expedition headed west, add [cultist], [cultist], [elder_thing] tokens to the chaos bag.",
+        "If the expedition headed east, add 1 [tablet] token to the chaos bag."
+      ]
+    },
+    "obsidian_canyons.expedition": {
+      "label": "Choose if the expedition headed west or if the expedition headed east.",
+      "options": {
+        "west": "The expedition headed west.",
+        "east": "The expedition headed east."
+      },
+      "notes": [
+        "If the expedition headed west, add [cultist], [cultist], [elder_thing] tokens to the chaos bag.",
+        "If the expedition headed east, add 1 [tablet] token to the chaos bag."
+      ]
+    },
+    "sepulchre_of_the_sleeper.expedition": {
+      "label": "Choose if the expedition headed west or if the expedition headed east.",
+      "options": {
+        "west": "The expedition headed west.",
+        "east": "The expedition headed east."
+      },
+      "notes": [
+        "If the expedition headed west, add [cultist], [cultist] tokens to the chaos bag.",
+        "If the expedition headed east, add [tablet], [tablet] tokens to the chaos bag."
+      ]
+    },
+    "the_doom_of_arkham_part_1.artifacts": {
+      "label": "During setup, choose a number between 1 and 5 and gather that many Artifact story assets from among each scenario encounter set in this campaign except for the Horror in Clay Artifact asset. These artifacts are listed under \"Artifacts Earned.\""
+    }
+  },
+  "standaloneInstructions": {
+    "the_western_wall": [
+      {
+        "version": "v1",
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "The investigators may choose which version of the scenario to play."
+          },
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [cultist], [elder_thing], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The investigators have not earned any artifacts."
+          }
+        ]
+      },
+      {
+        "version": "v2",
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "The investigators may choose which version of the scenario to play."
+          },
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [tablet], [tablet], [tablet], [elder_thing], [elder_thing], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The creature was defeated is not recorded."
+          },
+          {
+            "text": "The investigators have not earned any artifacts."
+          }
+        ]
+      }
+    ],
+    "the_drowned_quarter": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Choose if the expedition headed west or if the expedition headed east.",
+            "items": [
+              "If the expedition headed west, add 1 [cultist] token to the chaos bag.",
+              "If the expedition headed east, add [tablet], [tablet], [elder_thing] tokens to the chaos bag."
+            ]
+          },
+          {
+            "text": "The investigators have not earned any artifacts."
+          }
+        ]
+      }
+    ],
+    "the_apiary": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Choose if the expedition headed west or if the expedition headed east.",
+            "items": [
+              "If the expedition headed west, add 1 [cultist] token to the chaos bag.",
+              "If the expedition headed east, add [tablet], [elder_thing] tokens to the chaos bag."
+            ]
+          },
+          {
+            "text": "The creature was defeated is not recorded."
+          },
+          {
+            "text": "The investigators have not earned any artifacts."
+          }
+        ]
+      }
+    ],
+    "the_grand_vault": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [elder_thing], [elder_thing], [auto_fail], [elder_sign]:"
+          },
+          {
+            "text": "Choose if the expedition headed west or if the expedition headed east.",
+            "items": [
+              "If the expedition headed west, add [cultist], [cultist] tokens to the chaos bag.",
+              "If the expedition headed east, add [tablet], [tablet] tokens to the chaos bag."
+            ]
+          },
+          {
+            "text": "The power was diverted."
+          },
+          {
+            "text": "The investigators have not earned any artifacts."
+          }
+        ]
+      }
+    ],
+    "court_of_the_ancients": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Choose if the expedition headed west or if the expedition headed east.",
+            "items": [
+              "If the expedition headed west, add [cultist], [cultist], [elder_thing] tokens to the chaos bag.",
+              "If the expedition headed east, add 1 [tablet] token to the chaos bag."
+            ]
+          },
+          {
+            "text": "The creature was defeated is not recorded."
+          },
+          {
+            "text": "The investigators have not earned any artifacts."
+          }
+        ]
+      }
+    ],
+    "obsidian_canyons": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Choose if the expedition headed west or if the expedition headed east.",
+            "items": [
+              "If the expedition headed west, add [cultist], [cultist], [elder_thing] tokens to the chaos bag.",
+              "If the expedition headed east, add 1 [tablet] token to the chaos bag."
+            ]
+          },
+          {
+            "text": "The creature was defeated is not recorded."
+          },
+          {
+            "text": "The investigators have not earned any artifacts."
+          }
+        ]
+      }
+    ],
+    "sepulchre_of_the_sleeper": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -4, [skull], [skull], [elder_thing], [elder_thing], [elder_thing], [elder_sign], [auto_fail]."
+          },
+          {
+            "text": "Choose if the expedition headed west or if the expedition headed east.",
+            "items": [
+              "If the expedition headed west, add [cultist], [cultist] tokens to the chaos bag.",
+              "If the expedition headed east, add [tablet], [tablet] tokens to the chaos bag."
+            ]
+          },
+          {
+            "text": "The investigators have earned all five Artifact story assets (Barrier Node, Grisly \"Mask,\" Obsidian Claw, Shard of Y'ch'lecht, and Tidal Tablet) and all 26 glyphs have been translated."
+          }
+        ]
+      }
+    ],
+    "the_doom_of_arkham_part_1": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -2, -2, -3, -3, -5, [skull], [skull], [tablet], [tablet], [cultist], [cultist], [elder_thing], [elder_thing], [elder_thing], [elder_sign], [auto_fail]."
+          },
+          {
+            "text": "During setup, choose a number between 1 and 5 and gather that many Artifact story assets from among each scenario encounter set in this campaign except for the Horror in Clay Artifact asset. These artifacts are listed under \"Artifacts Earned.\""
+          }
+        ]
+      }
+    ]
   }
 }

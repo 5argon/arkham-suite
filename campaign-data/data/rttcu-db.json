@@ -626,6 +626,26 @@
           ]
         }
       },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win",
@@ -745,6 +765,26 @@
           ]
         }
       },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win",
@@ -768,6 +808,27 @@
             "campaign_notes.erynn_joined_investigators",
             "mementos.bloody_tree_carvings"
           ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "0": 2,
+            "+1": 1,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
         }
       },
       "resolutionOutcomes": {
@@ -810,6 +871,40 @@
           ]
         }
       },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "lodge",
+            "options": [
+              {
+                "id": "members"
+              },
+              {
+                "id": "not_members"
+              }
+            ]
+          }
+        ]
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -832,6 +927,27 @@
           "possible": [
             "campaign_notes.coven_of_keziah_holds_the_world_in_its_grasp"
           ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
         }
       },
       "resolutionOutcomes": {
@@ -884,6 +1000,40 @@
             "campaign_notes.doom_draws_ever_closer"
           ]
         }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "possessed",
+            "options": [
+              {
+                "id": "anette"
+              },
+              {
+                "id": "carl"
+              }
+            ]
+          }
+        ]
       },
       "resolutionOutcomes": {
         "no_resolution": "loss",
@@ -973,6 +1123,35 @@
             "campaign_notes.signed_the_black_book"
           ]
         }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 1,
+            "tablet": 1,
+            "elder_thing": 1,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "path_winds",
+            "number": {
+              "min": 0
+            }
+          }
+        ]
       },
       "resolutionOutcomes": {
         "no_resolution": "loss",

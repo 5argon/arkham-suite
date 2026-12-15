@@ -287,7 +287,28 @@
           ]
         }
       },
-      "maxXp": 7
+      "maxXp": 7,
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      }
     },
     {
       "id": "the_syzygy",
@@ -329,6 +350,27 @@
             "memories_recovered.a_jailbreak",
             "memories_recovered.an_intervention"
           ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
         }
       },
       "resolutionOutcomes": {
@@ -373,6 +415,27 @@
           ]
         }
       },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "no_resolution": "loss"
@@ -401,6 +464,27 @@
           "always": [
             "campaign_notes.reached_falcon_point_before_sunrise"
           ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
         }
       },
       "resolutionOutcomes": {
@@ -481,6 +565,27 @@
           ]
         }
       },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        }
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "R2": "win",
@@ -515,6 +620,27 @@
             "campaign_notes.gatekeeper_has_been_defeated",
             "campaign_notes.orders_ritual_was_disrupted"
           ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
         }
       },
       "resolutionOutcomes": {
@@ -593,6 +719,36 @@
             "memories_recovered.stinging_betrayal"
           ]
         }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 3,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 2,
+            "cultist": 2,
+            "tablet": 2,
+            "elder_thing": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "true_entries",
+            "number": {
+              "min": 0,
+              "max": 4
+            }
+          }
+        ]
       },
       "resolutionOutcomes": {
         "R1": "win",

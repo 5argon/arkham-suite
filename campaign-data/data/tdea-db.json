@@ -217,6 +217,39 @@
           ]
         }
       },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
+        },
+        "choices": [
+          {
+            "id": "captured",
+            "options": [
+              {
+                "id": "captured"
+              },
+              {
+                "id": "eluded"
+              }
+            ]
+          }
+        ]
+      },
       "resolutionOutcomes": {
         "R1": "win",
         "no_resolution_defeated": "loss"
@@ -266,6 +299,26 @@
             "campaign_notes.dreamers_traveled_beneath_the_monastery",
             "hidden.grand_design"
           ]
+        }
+      },
+      "standaloneSetup": {
+        "difficulties": [
+          "standard"
+        ],
+        "chaosBag": {
+          "standard": {
+            "+1": 1,
+            "0": 2,
+            "-1": 2,
+            "-2": 2,
+            "-3": 1,
+            "-4": 1,
+            "skull": 3,
+            "cultist": 1,
+            "tablet": 2,
+            "auto_fail": 1,
+            "elder_sign": 1
+          }
         }
       },
       "resolutionOutcomes": {

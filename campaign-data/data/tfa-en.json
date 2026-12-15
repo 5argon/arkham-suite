@@ -325,5 +325,194 @@
     "expedition_leader": {
       "text": "Becomes lead investigator for Scenarios I–II."
     }
+  },
+  "standaloneChoices": {
+    "threads_of_fate.custody": {
+      "label": "Either (choose one):",
+      "options": {
+        "alejandro": "The investigators gave custody of the relic to Alejandro.",
+        "harlan": "The investigators gave custody of the relic to Harlan Earnstone."
+      }
+    },
+    "heart_of_the_elders_part_1.paths_known": {
+      "label": "When playing Heart of the Elders, Part 1, the investigators may choose how many paths are known to you (choose a number between 0 and 5). The more paths are known to you, the quicker and easier the scenario will be.",
+      "notes": [
+        "For a quick and simple experience, choose 4 or 5.",
+        "For an average experience, choose 2 or 3.",
+        "For the ultimate challenge, choose 0 or 1."
+      ]
+    },
+    "the_depths_of_yoth.yigs_fury": {
+      "label": "The investigators may choose how many tally marks are under \"Yig's Fury.\" The lower the number chosen, the safer and easier the scenario will be.",
+      "notes": [
+        "For a safer and easier experience, choose 0 or 5.",
+        "For an average experience, choose 10 or 14.",
+        "For a more brutal experience, choose 17 or 20.",
+        "For the ultimate challenge, choose 21 or higher."
+      ]
+    },
+    "shattered_aeons.set_against": {
+      "label": "The investigators may decide (choose one):",
+      "options": {
+        "ichtaca": "Ichtaca is set against you. Add 3 [tablet] tokens to the chaos bag.",
+        "alejandro": "Alejandro is set against you. Add 3 [cultist] tokens to the chaos bag.",
+        "both": "Ichtaca is set against you. Alejandro is set against you. Add 2 [elder_thing] tokens to the chaos bag. Choose this option for the ultimate challenge."
+      }
+    }
+  },
+  "standaloneInstructions": {
+    "the_doom_of_eztli": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setups or resolutions, you may use the information below when setting up this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, 0, -1, -2, -2, -3, -5, [skull], [skull], [cultist], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The investigators cleared a path to the Eztli ruins."
+          },
+          {
+            "text": "You have no supplies."
+          }
+        ]
+      }
+    ],
+    "threads_of_fate": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, 0, -1, -2, -2, -3, -5, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign].",
+            "items": [
+              "Do not alter the contents of the chaos bag during the intro."
+            ]
+          },
+          {
+            "text": "Either (choose one):",
+            "items": [
+              "The investigators gave custody of the relic to Alejandro.",
+              "The investigators gave custody of the relic to Harlan Earnstone."
+            ]
+          },
+          {
+            "text": "You have no supplies."
+          }
+        ]
+      }
+    ],
+    "the_boundary_beyond": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, 0, -1, -2, -2, -3, -5, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Skip each of the \"Check Campaign Log\" and \"Check your supplies\" sections in this scenario's introduction."
+          },
+          {
+            "text": "You have no supplies."
+          }
+        ]
+      }
+    ],
+    "heart_of_the_elders_part_1": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, 0, -1, -2, -2, -3, -5, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "When playing Heart of the Elders, Part 1, the investigators may choose how many paths are known to you (choose a number between 0 and 5). The more paths are known to you, the quicker and easier the scenario will be.",
+            "items": [
+              "For a quick and simple experience, choose 4 or 5.",
+              "For an average experience, choose 2 or 3.",
+              "For the ultimate challenge, choose 0 or 1."
+            ]
+          },
+          {
+            "text": "You have no supplies."
+          }
+        ]
+      }
+    ],
+    "the_city_of_archives": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, 0, -1, -2, -2, -3, -5, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "You have no supplies."
+          }
+        ]
+      }
+    ],
+    "the_depths_of_yoth": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, 0, -1, -2, -2, -3, -5, [skull], [skull], [cultist], [tablet], [elder_thing], [auto_fail], [elder_sign].",
+            "items": [
+              "Do not alter the contents of the chaos bag during the intro."
+            ]
+          },
+          {
+            "text": "You are not forging your own path."
+          },
+          {
+            "text": "Ichtaca's faith is not restored."
+          },
+          {
+            "text": "The relic is missing."
+          },
+          {
+            "text": "The investigators may choose how many tally marks are under \"Yig's Fury.\" The lower the number chosen, the safer and easier the scenario will be.",
+            "items": [
+              "For a safer and easier experience, choose 0 or 5.",
+              "For an average experience, choose 10 or 14.",
+              "For a more brutal experience, choose 17 or 20.",
+              "For the ultimate challenge, choose 21 or higher."
+            ]
+          },
+          {
+            "text": "You have no supplies."
+          },
+          {
+            "text": "This scenario is unwinnable in Standalone Mode. Your goal is to continue playing for as long as you can. Once each investigator has been defeated, the current depth level will determine how well you performed."
+          }
+        ]
+      }
+    ],
+    "shattered_aeons": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, 0, -1, -2, -2, -3, -4, -5, [skull], [skull], [elder_thing], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "The braziers are lit."
+          },
+          {
+            "text": "The relic is missing."
+          },
+          {
+            "text": "The investigators may decide (choose one):",
+            "items": [
+              "Ichtaca is set against you. Add 3 [tablet] tokens to the chaos bag.",
+              "Alejandro is set against you. Add 3 [cultist] tokens to the chaos bag.",
+              "Ichtaca is set against you. Alejandro is set against you. Add 2 [elder_thing] tokens to the chaos bag. Choose this option for the ultimate challenge."
+            ]
+          },
+          {
+            "text": "You have no supplies."
+          }
+        ]
+      }
+    ]
   }
 }

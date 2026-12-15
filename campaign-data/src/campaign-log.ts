@@ -484,27 +484,35 @@ export function achievementInferScope(def: AchievementDef): 'log' | 'extra' | 'm
 }
 
 const numRange = (min?: number, max?: number): string =>
-  min !== undefined && max !== undefined ? (min === max ? `${min}` : `${min}–${max}`) : min !== undefined ? `${min}+` : max !== undefined ? `≤${max}` : 'any';
+  min !== undefined && max !== undefined ? (min === max ? `${min}` : `${min}–${max}`) : min !== undefined ? `${min}+` : max === 0 ? '0' : max !== undefined ? `≤${max}` : 'any';
 
 /** One human-readable line for an inference rule, resolving log keys / scenarios to their display text. */
-function describeRule(rule: AchievementInference, log: CampaignLog): string {
+function describeRule(rule: AchievementInference, log: CampaignLog, extraMark: boolean): string {
   const noteText = (key: string) => log.en.entries?.[key]?.text ?? key.replace(/^campaign_notes\./, '');
-  const itemName = (id: string) => log.en.items?.[id] ?? id.replace(/_/g, ' ');
+  const sectionName = (section: string) => log.en.sections?.[section] ?? section.replace(/_/g, ' ');
+  // A section's item is named in `items` (a card, a partner), or by its entry (a checklist's line).
+  const itemName = (section: string, id: string) =>
+    log.en.items?.[id] ?? log.en.entries?.[`${section}.${id}`]?.text ?? id.replace(/_/g, ' ');
   switch (rule.type) {
     case 'difficulty':
       return `Played on ${[rule.is].flat().join(' / ')}`;
     case 'ultimatums':
       return `${numRange(rule.min, rule.max)} ultimatums active`;
     case 'log':
-      return `“${noteText(rule.key)}”${rule.crossed === true ? ' (crossed off)' : rule.crossed === false ? ' (still held)' : ''}`;
+      return `"${noteText(rule.key)}"${rule.crossed === true ? ' (crossed off)' : rule.crossed === false ? ' (still held)' : ''}`;
     case 'logAbsent':
-      return `“${noteText(rule.key)}” not recorded`;
-    case 'logCount':
-      return `${rule.key}: ${numRange(rule.min, rule.max)}`;
+      return `"${noteText(rule.key)}" not recorded`;
+    case 'logCount': {
+      // A count is a counter section ("Yig's Fury") or an entry worded around its number (#X#).
+      const range = numRange(rule.min, rule.max);
+      const text = log.en.entries?.[rule.key]?.text;
+      if (text?.includes('#X#')) return text.replace('#X#', range);
+      return `${log.en.sections?.[rule.key] ?? text ?? rule.key.replace(/_/g, ' ')}: ${range}`;
+    }
     case 'sectionHas':
-      return `“${itemName(rule.item)}” recorded`;
+      return `"${itemName(rule.section, rule.item)}" recorded in ${sectionName(rule.section)}`;
     case 'sectionCount':
-      return `${numRange(rule.min, rule.max)} recorded in ${rule.section.replace(/_/g, ' ')}${rule.items ? ` (${rule.items.map(itemName).join(', ')})` : ''}`;
+      return `${numRange(rule.min, rule.max)} recorded in ${sectionName(rule.section)}${rule.items ? ` (${rule.items.map((id) => itemName(rule.section, id)).join(', ')})` : ''}`;
     case 'won':
       return 'The campaign was won';
     case 'chaosToken':
@@ -514,10 +522,12 @@ function describeRule(rule: AchievementInference, log: CampaignLog): string {
       const scen = log.en.scenarioNames?.[rule.scenario] ?? rule.scenario;
       const label = sc?.label ?? rule.choice;
       const val = rule.is !== undefined ? [rule.is].flat().map((v) => sc?.options?.[v] ?? v).join(' / ') : numRange(rule.min, rule.max);
-      return `(Extra) ${scen} — ${label}: ${val}`;
+      return `${extraMark ? '(Extra) ' : ''}${scen}, ${label}: ${val}`;
     }
-    case 'partnerStatus':
-      return `${rule.partner} ${rule.absent ? 'is NOT' : 'is'} ${rule.status}`;
+    case 'partnerStatus': {
+      const status = rule.status === 'name_crossed' ? 'crossed off' : rule.status.replace(/_/g, ' ');
+      return `${itemName(rule.section, rule.partner)} ${rule.absent ? 'is not' : 'is'} ${status} in ${sectionName(rule.section)}`;
+    }
     case 'deckHas':
       return `A deck holds one of ${rule.cards.join(', ')}`;
     case 'partySize':
@@ -525,11 +535,11 @@ function describeRule(rule: AchievementInference, log: CampaignLog): string {
     case 'investigatorCampaigns':
       return `Investigators from ${rule.min} different earlier campaigns`;
     case 'allOf':
-      return `All of: ${rule.of.map((r) => describeRule(r, log)).join(', ')}`;
+      return `All of: ${rule.of.map((r) => describeRule(r, log, extraMark)).join(', ')}`;
     case 'anyOf':
-      return `Any of the following: ${rule.of.map((r) => describeRule(r, log)).join(', ')}`;
+      return `Any of the following: ${rule.of.map((r) => describeRule(r, log, extraMark)).join(', ')}`;
     case 'countOf':
-      return `${numRange(rule.min, rule.max)} of the following: ${rule.of.map((r) => describeRule(r, log)).join(', ')}`;
+      return `${numRange(rule.min, rule.max)} of the following: ${rule.of.map((r) => describeRule(r, log, extraMark)).join(', ')}`;
   }
 }
 
@@ -537,10 +547,11 @@ function describeRule(rule: AchievementInference, log: CampaignLog): string {
  * Human-readable lines describing what an achievement auto-checks (for a "why is this a gear?" modal).
  * `allOf` is flattened into one line per condition. Empty for a purely manual achievement, or for a
  * `lifeInfer` one with no expressible rule (the consumer can fall back to the achievement's own text).
+ * `extraMark` starts a scenario result's line with "(Extra) ", naming arkham.life's Extra tab.
  */
-export function describeAchievementInference(def: AchievementDef, log: CampaignLog): string[] {
-  if (def.infer) return def.infer.type === 'allOf' ? def.infer.of.map((r) => describeRule(r, log)) : [describeRule(def.infer, log)];
-  if (def.itemInfer) return Object.values(def.itemInfer).map((r) => describeRule(r, log));
+export function describeAchievementInference(def: AchievementDef, log: CampaignLog, { extraMark = true } = {}): string[] {
+  if (def.infer) return def.infer.type === 'allOf' ? def.infer.of.map((r) => describeRule(r, log, extraMark)) : [describeRule(def.infer, log, extraMark)];
+  if (def.itemInfer) return Object.values(def.itemInfer).map((r) => describeRule(r, log, extraMark));
   return [];
 }
 

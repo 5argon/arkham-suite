@@ -510,5 +510,121 @@
     "city_of_the_elder_things.city_version": {
       "label": "City version"
     }
+  },
+  "standaloneChoices": {
+    "city_of_the_elder_things.version": {
+      "label": "The investigators may choose which version of this scenario to play.",
+      "options": {
+        "v1": "Version I",
+        "v2": "Version II",
+        "v3": "Version III"
+      }
+    },
+    "the_heart_of_madness_part_2.seals": {
+      "label": "The investigators may choose how many seals they have:",
+      "options": {
+        "easier": "For an easier experience, three random seals are \"Placed\" and the other two are \"Recovered.\"",
+        "average": "For an average experience, two random seals are \"Placed,\" one is \"Recovered,\" and the other two are not used.",
+        "harder": "For a harder experience, one random seal is \"Placed,\" and the other four are not used.",
+        "nightmarish": "For a nightmarish experience, no seals are used."
+      }
+    },
+    "fatal_mirage.agenda": {
+      "label": "The investigators may choose which agenda to use (the higher the agenda number, the less time the investigators will have)."
+    }
+  },
+  "standaloneScores": {
+    "ice_and_death_part_2.rescued": "Expedition team members rescued",
+    "fatal_mirage.story_cards": "Story cards in the victory display"
+  },
+  "standaloneGoals": {
+    "ice_and_death_part_2": "Try to rescue as many expedition team members as you can!",
+    "fatal_mirage": "Try to add as many story cards to the victory display as you can!"
+  },
+  "standaloneInstructions": {
+    "ice_and_death_part_2": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Choose one expedition team member at random and remove them from the game. The other eight are \"MIA.\""
+          },
+          {
+            "text": "Choose a location at random to be the base camp. All other locations begin the game unrevealed."
+          },
+          {
+            "text": "Try to rescue as many expedition team members as you can!"
+          }
+        ]
+      }
+    ],
+    "ice_and_death_part_3": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Choose a location at random to be the base camp. All other locations begin the game unrevealed."
+          },
+          {
+            "text": "You cannot resign. You must destroy all of the Seeping Nightmares to win!"
+          }
+        ]
+      }
+    ],
+    "fatal_mirage": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "The investigators may choose which agenda to use (the higher the agenda number, the less time the investigators will have)."
+          },
+          {
+            "text": "Try to add as many story cards to the victory display as you can!"
+          }
+        ]
+      }
+    ],
+    "city_of_the_elder_things": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Add 1 additional [elder_thing] token to the chaos bag for your difficulty level."
+          },
+          {
+            "text": "The investigators may choose which version of this scenario to play."
+          }
+        ]
+      }
+    ],
+    "the_heart_of_madness_part_1": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Add 2 additional [elder_thing] tokens to the chaos bag for your difficulty level."
+          }
+        ]
+      }
+    ],
+    "the_heart_of_madness_part_2": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup or resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Add 2 additional [elder_thing] tokens to the chaos bag for your difficulty level."
+          },
+          {
+            "text": "The investigators may choose how many seals they have:",
+            "items": [
+              "For an easier experience, three random seals are \"Placed\" and the other two are \"Recovered.\"",
+              "For an average experience, two random seals are \"Placed,\" one is \"Recovered,\" and the other two are not used.",
+              "For a harder experience, one random seal is \"Placed,\" and the other four are not used.",
+              "For a nightmarish experience, no seals are used."
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

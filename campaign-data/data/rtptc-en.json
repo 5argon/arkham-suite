@@ -32,7 +32,12 @@
     "03069b": "Ashleigh Clarke",
     "03068b": "Sebastien Moreau",
     "03065b": "Constance Dumaine",
-    "03067b": "Ishimaru Haruko"
+    "03067b": "Ishimaru Haruko",
+    "03076a": "Constance Dumaine",
+    "03077": "Jordan Perry",
+    "03078": "Ishimaru Haruko",
+    "03079": "Sebastien Moreau",
+    "03080": "Ashleigh Clarke"
   },
   "entries": {
     "campaign_notes.stranger_is_on_to_you": {
@@ -207,7 +212,7 @@
   },
   "scenarioChoices": {
     "the_unspeakable_oath.daniel_fate": {
-      "label": "Lost Soul — Daniel's fate",
+      "label": "Lost Soul - Daniel's fate",
       "options": {
         "survived": "If an investigator resigned with the asset version of Daniel Chesterfield under their control.",
         "possessed": "If the enemy version of Daniel Chesterfield was in play when the scenario ended.",
@@ -217,5 +222,252 @@
     "dim_carcosa.hastur_version": {
       "label": "Hastur version"
     }
+  },
+  "standaloneChoices": {
+    "return_to_the_last_king.token": {
+      "label": "Randomly choose one of the following tokens: [cultist], [tablet], or [elder_thing]. Add 2 of the chosen token to the chaos bag.",
+      "options": {
+        "cultist": "[cultist]",
+        "tablet": "[tablet]",
+        "elder_thing": "[elder_thing]"
+      }
+    },
+    "echoes_of_the_past.token": {
+      "label": "Randomly choose one of the following tokens: [cultist], [tablet], or [elder_thing]. Add 2 of the chosen token to the chaos bag.",
+      "options": {
+        "cultist": "[cultist]",
+        "tablet": "[tablet]",
+        "elder_thing": "[elder_thing]"
+      }
+    },
+    "the_unspeakable_oath.token": {
+      "label": "Randomly choose one of the following tokens: [cultist], [tablet], or [elder_thing]. Add 2 of the chosen token to the chaos bag.",
+      "options": {
+        "cultist": "[cultist]",
+        "tablet": "[tablet]",
+        "elder_thing": "[elder_thing]"
+      }
+    },
+    "a_phantom_of_truth.token": {
+      "label": "Randomly choose one of the following tokens: [cultist], [tablet], or [elder_thing]. Add 2 of the chosen token to the chaos bag.",
+      "options": {
+        "cultist": "[cultist]",
+        "tablet": "[tablet]",
+        "elder_thing": "[elder_thing]"
+      }
+    },
+    "a_phantom_of_truth.doubt": {
+      "label": "During setup, choose one: Doubt or Conviction.",
+      "options": {
+        "doubt": "Doubt",
+        "conviction": "Conviction"
+      },
+      "notes": [
+        "If Doubt is chosen, for the remainder of this scenario, you are considered to have more Doubt than Conviction.",
+        "If Conviction is chosen, for the remainder of this scenario, you are considered to have more Conviction than Doubt."
+      ]
+    },
+    "the_pallid_mask.token": {
+      "label": "Randomly choose one of the following tokens: [cultist], [tablet], or [elder_thing]. Add 2 of the chosen token to the chaos bag.",
+      "options": {
+        "cultist": "[cultist]",
+        "tablet": "[tablet]",
+        "elder_thing": "[elder_thing]"
+      }
+    },
+    "black_stars_rise.token": {
+      "label": "Randomly choose one of the following tokens: [cultist], [tablet], or [elder_thing]. Add 2 of the chosen token to the chaos bag.",
+      "options": {
+        "cultist": "[cultist]",
+        "tablet": "[tablet]",
+        "elder_thing": "[elder_thing]"
+      }
+    },
+    "dim_carcosa.doubt": {
+      "label": "During setup, choose one: Doubt, Conviction, or neither.",
+      "options": {
+        "doubt": "Doubt",
+        "conviction": "Conviction",
+        "neither": "Neither"
+      },
+      "notes": [
+        "If Doubt is chosen, for the remainder of this scenario, you are considered to have 8 Doubt and 0 Conviction.",
+        "If Conviction is chosen, for the remainder of this scenario, you are considered to have 8 Conviction and 0 Doubt.",
+        "If neither is chosen, for the remainder of this scenario, you are considered to have 0 Conviction and 0 Doubt."
+      ]
+    },
+    "dim_carcosa.path": {
+      "label": "Randomly choose one of the following options:",
+      "options": {
+        "below": "You opened the path below. Add 2 [tablet] tokens to the chaos bag.",
+        "above": "You opened the path above. Add 2 [elder_thing] tokens to the chaos bag."
+      }
+    }
+  },
+  "standaloneInstructions": {
+    "return_to_the_last_king": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -4, [skull], [skull], [skull], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Randomly choose one of the following tokens: [cultist], [tablet], or [elder_thing]. Add 2 of the chosen token to the chaos bag."
+          },
+          {
+            "text": "The lead investigator adds The Man in the Pallid Mask weakness (The Path to Carcosa #59) to their deck."
+          }
+        ]
+      }
+    ],
+    "echoes_of_the_past": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -4, [skull], [skull], [skull], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Randomly choose one of the following tokens ([cultist], [tablet], or [elder_thing]). Add 2 of the chosen token to the chaos bag."
+          },
+          {
+            "text": "Sebastien Moreau is not listed under VIPs Interviewed or VIPs Slain."
+          },
+          {
+            "text": "You did not flee the dinner party."
+          }
+        ]
+      }
+    ],
+    "the_unspeakable_oath": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -3, -4, [skull], [skull], [skull], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Randomly choose one of the following tokens ([cultist], [tablet], or [elder_thing]). Add 2 of the chosen token to the chaos bag."
+          },
+          {
+            "text": "Constance Dumaine is not listed under VIPs Interviewed or VIPs Slain."
+          },
+          {
+            "text": "You did not take the onyx clasp."
+          },
+          {
+            "text": "Do not read Interlude II - Lost Soul."
+          }
+        ]
+      }
+    ],
+    "a_phantom_of_truth": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -3, -4, [skull], [skull], [skull], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Randomly choose one of the following tokens ([cultist], [tablet], or [elder_thing]). Add 2 of the chosen token to the chaos bag."
+          },
+          {
+            "text": "During setup, choose one: Doubt or Conviction.",
+            "items": [
+              "If Doubt is chosen, for the remainder of this scenario, you are considered to have more Doubt than Conviction.",
+              "If Conviction is chosen, for the remainder of this scenario, you are considered to have more Conviction than Doubt."
+            ]
+          },
+          {
+            "text": "Throughout the setup of this scenario, there will be several references to events in your campaign log. None of these events happened. Additionally, there are no tally marks under \"Chasing the Stranger,\" and Jordan Perry is not listed under VIPs Interviewed or VIPs Slain."
+          },
+          {
+            "text": "Do not take the Lost Soul weakness as instructed during this scenario's introduction."
+          },
+          {
+            "text": "The lead investigator adds The Man in the Pallid Mask weakness (The Path to Carcosa #59) to his or her deck."
+          }
+        ]
+      }
+    ],
+    "the_pallid_mask": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -3, -4, [skull], [skull], [skull], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Randomly choose one of the following tokens ([cultist], [tablet], or [elder_thing]). Add 2 of the chosen token to the chaos bag."
+          },
+          {
+            "text": "The lead investigator adds The Man in the Pallid Mask weakness (The Path to Carcosa #59) to their deck."
+          },
+          {
+            "text": "You found Nigel's abode / entered the catacombs on your own."
+          },
+          {
+            "text": "Ishimaru Haruko is not listed under VIPs Interviewed or VIPs Slain."
+          }
+        ]
+      }
+    ],
+    "black_stars_rise": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -3, -4, -5, [skull], [skull], [skull], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "Randomly choose one of the following tokens ([cultist], [tablet], or [elder_thing]). Add 2 of the chosen token to the chaos bag."
+          },
+          {
+            "text": "The lead investigator adds The Man in the Pallid Mask weakness (The Path to Carcosa #59) to their deck."
+          },
+          {
+            "text": "Do not take any additional weaknesses as instructed in this Setup."
+          },
+          {
+            "text": "Ashleigh Clarke is not listed under VIPs Interviewed or VIPs Slain."
+          }
+        ]
+      }
+    ],
+    "dim_carcosa": [
+      {
+        "intro": "If you are playing in Standalone Mode and do not wish to refer to any other setup/resolutions, you may use the information below when setting up and playing this scenario:",
+        "items": [
+          {
+            "text": "Assemble the chaos bag using the following tokens: +1, 0, 0, -1, -1, -1, -2, -2, -3, -3, -4, -5, [skull], [skull], [skull], [cultist], [cultist], [auto_fail], [elder_sign]."
+          },
+          {
+            "text": "During setup, choose one: Doubt, Conviction, or neither.",
+            "items": [
+              "If Doubt is chosen, for the remainder of this scenario, you are considered to have 8 Doubt and 0 Conviction.",
+              "If Conviction is chosen, for the remainder of this scenario, you are considered to have 8 Conviction and 0 Doubt.",
+              "If neither is chosen, for the remainder of this scenario, you are considered to have 0 Conviction and 0 Doubt."
+            ]
+          },
+          {
+            "text": "Randomly choose one of the following options:",
+            "items": [
+              "You opened the path below. Add 2 [tablet] tokens to the chaos bag.",
+              "You opened the path above. Add 2 [elder_thing] tokens to the chaos bag."
+            ]
+          },
+          {
+            "text": "The lead investigator adds The Man in the Pallid Mask weakness (The Path to Carcosa #59) to their deck."
+          },
+          {
+            "text": "There are no tally marks under \"Chasing the Stranger.\""
+          },
+          {
+            "text": "Do not read the campaign epilogue, even if you win the scenario."
+          }
+        ]
+      }
+    ]
   }
 }
