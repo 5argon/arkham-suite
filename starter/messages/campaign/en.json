@@ -3,9 +3,16 @@
 	"campaign_title": "Campaign References",
 	"campaign_chapter_one": "Chapter One",
 	"campaign_chapter_two": "Chapter Two",
+	"campaign_standalone_instructions": "Standalone Mode Instructions",
 	"campaign_achievement_across_campaigns": "Tracked across campaigns",
 	"campaign_achievement_tally": "Tallied across scenarios",
 	"campaign_achievement_rule": "Campaign-wide rule",
 	"campaign_achievement_return_to_only": "'Return To' only",
-	"campaign_achievement_needs_cards": "Requires a specific player card"
+	"campaign_achievement_needs_cards": "Requires a specific player card",
+	"campaign_achievement_tip_extra": "Automatically checked by inferring from your campaign log and scenario results. You can click to check the details.",
+	"campaign_achievement_tip_log": "Automatically checked by inferring purely from your campaign log. You can click to check the details.",
+	"campaign_achievement_tip_manual": "Needs manually checking as earned.",
+	"campaign_achievement_tip_manual_partly": "In most cases, needs manually checking as earned (can be inferred in some rare cases but don't fully rely on it).",
+	"campaign_achievement_modal_extra": "Checked for you from a combination of your campaign log and scenario results. It looks for:",
+	"campaign_achievement_modal_log": "Checked for you purely from your campaign log. It looks for:"
 }

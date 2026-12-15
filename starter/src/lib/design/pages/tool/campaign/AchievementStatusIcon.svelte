@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { FaIcon, FaIconType, HoverTooltip } from '@5argon/arkham-life-ui';
+	import * as m from '$lib/paraglide/messages.js';
 
-	// `log`-scope achievements can be read straight from the campaign log (gear). `extra`-scope ones
-	// depend on more than the log (a chosen option, the difficulty, the active ultimatums…), so they
-	// need manual bookkeeping; `manual` ones too. Clicking a log gear opens the caller's modal listing
-	// exactly what to look for in the log, so you can check it off in retrospect.
+	// `log` and `extra` ones are inferred (a gear): from the campaign log alone, or with scenario
+	// results too. Clicking the gear opens the
+	// caller's modal listing what is looked for. `manual` ones are checked by hand.
 	let {
 		scope,
 		partlyInferred = false,
@@ -16,19 +16,19 @@
 		onClick?: () => void;
 	} = $props();
 
-	const isGear = $derived(scope === 'log');
+	const isGear = $derived(scope !== 'manual');
 	let hovered = $state(false);
 	let referenceElement: HTMLElement | null = $state(null);
 
 	const icon = $derived(isGear ? FaIconType.AchievementInferred : FaIconType.AchievementManual);
 	const label = $derived(
 		scope === 'log'
-			? 'Can be read straight from your campaign log — no manual tracking needed. Click to see what to look for.'
+			? m.campaign_achievement_tip_log()
 			: scope === 'extra'
-				? 'Requires manual bookkeeping — it depends on more than the campaign log.'
+				? m.campaign_achievement_tip_extra()
 				: partlyInferred
-					? 'Requires manual bookkeeping (can be inferred in some cases).'
-					: 'Requires manual bookkeeping.'
+					? m.campaign_achievement_tip_manual_partly()
+					: m.campaign_achievement_tip_manual()
 	);
 </script>
 
@@ -57,7 +57,9 @@
 {/if}
 
 <HoverTooltip visible={hovered} {referenceElement}>
-	<span class="px-1 py-1 text-xs whitespace-normal max-w-xs not-italic text-primary-900 dark:text-primary-100">
+	<span
+		class="px-1 py-1 text-xs whitespace-normal max-w-xs not-italic text-primary-900 dark:text-primary-100"
+	>
 		{label}
 	</span>
 </HoverTooltip>

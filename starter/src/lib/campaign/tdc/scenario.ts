@@ -72,6 +72,7 @@ export const oneLastJobScenario: Scenario = {
 export const theWesternWallWesternScenario: Scenario = {
 	kohakuScenario: KohakuScenario.TheWesternWall,
 	overrideName: m.campaignRegularTheDrownedCityScenarioTheWesternWall() + ' (West)',
+	standaloneVersion: 'v1',
 	shortName: '?',
 	setups: [
 		{
@@ -112,6 +113,7 @@ export const theWesternWallWesternScenario: Scenario = {
 export const theWesternWallEasternScenario: Scenario = {
 	kohakuScenario: KohakuScenario.TheWesternWall,
 	overrideName: m.campaignRegularTheDrownedCityScenarioTheWesternWall() + ' (East)',
+	standaloneVersion: 'v2',
 	shortName: '?',
 	setups: [
 		{
