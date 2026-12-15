@@ -1,6 +1,7 @@
 export { default as CardStrip } from './CardStrip.svelte';
 export { default as CardSquare } from './CardSquare.svelte';
 export { default as CardCircle } from './CardCircle.svelte';
+export { default as ImageCircle } from './ImageCircle.svelte';
 export { default as CardLabel } from './CardLabel.svelte';
 export { default as CardLine } from './CardLine.svelte';
 export { default as TemporaryCardLine, type TemporaryCard } from './TemporaryCardLine.svelte';
