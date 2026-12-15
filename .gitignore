@@ -6,3 +6,8 @@ deno.lock
 # arkhamcards-convert output: build artifacts and converted personal campaign data
 arkhamcards-convert/out/
 arkhamcards-convert/engine/dist/
+
+# mla is only on feat/mla, so its own .gitignore leaves with it: its build and deck reader output
+mla/dist/
+mla/tools/deck-extract/.venv/
+mla/tools/deck-extract/work/
