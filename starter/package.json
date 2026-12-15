@@ -67,6 +67,7 @@
 		"@5argon/arkham-icon": "workspace:*",
 		"@5argon/arkham-kohaku": "workspace:*",
 		"@5argon/arkham-life-ui": "workspace:*",
+		"@5argon/arkham-mla": "workspace:*",
 		"@5argon/arkham-string": "workspace:*",
 		"@5argon/arkham-tags": "workspace:*",
 		"@5argon/arkham-tsk-solver": "workspace:*",

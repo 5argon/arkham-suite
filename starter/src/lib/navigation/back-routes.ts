@@ -62,6 +62,16 @@ export const backRoutes = {
 	'/divider/print': { label: () => m.common_back_to_divider_print(), parent: '/divider' },
 	'/eote': { label: () => m.common_back_to_eote(), parent: '/' },
 	'/errata': { label: () => m.common_back_to_errata(), parent: '/' },
+	'/mla': { label: () => m.common_back_to_mla(), parent: '/' },
+	'/mla/[season]': {
+		label: ({ backName }) => m.common_back_to({ name: backName! }),
+		parent: '/mla'
+	},
+	'/mla/[season]/investigators': {
+		label: ({ backName }) => m.common_back_to({ name: backName! }),
+		parent: '/mla',
+		ownParent: ownBackParent
+	},
 	'/player': { label: () => m.common_back_to_player(), parent: '/' },
 	'/player/[packCode]': {
 		label: ({ backName }) => m.common_back_to({ name: backName! }),

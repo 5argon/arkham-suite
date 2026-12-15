@@ -33,8 +33,15 @@ function playerCardsOf(product: Product | undefined): Card[] {
  * carries only its own.
  */
 export function playerCardDetails(product: Product | undefined): Record<string, PlayerCardDetail> {
+	return playerCardDetailsOf(playerCardsOf(product).map((card) => card.code));
+}
+
+/**
+ * The text and review page of each of these cards.
+ */
+export function playerCardDetailsOf(codes: Iterable<string>): Record<string, PlayerCardDetail> {
 	const details: Record<string, PlayerCardDetail> = {};
-	for (const { code } of playerCardsOf(product)) {
+	for (const code of codes) {
 		details[code] = {
 			text: hasCardText(code) ? cardTextHtml(code) : undefined,
 			// The current page of a card before its older one from Chapter 1.

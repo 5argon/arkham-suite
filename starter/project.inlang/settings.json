@@ -20,6 +20,7 @@
 			"./messages/divider/{languageTag}.json",
 			"./messages/eote/{languageTag}.json",
 			"./messages/errata/{languageTag}.json",
+			"./messages/mla/{languageTag}.json",
 			"./messages/player/{languageTag}.json",
 			"./messages/proxy/{languageTag}.json",
 			"./messages/resource/{languageTag}.json",
