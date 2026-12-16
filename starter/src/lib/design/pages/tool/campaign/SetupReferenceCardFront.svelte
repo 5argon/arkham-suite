@@ -1,4 +1,5 @@
 <script lang="ts">
+	import * as m from '$lib/paraglide/messages.js';
 	import {
 		type EncounterSetItem,
 		isEncounterSetWithModification,
@@ -54,7 +55,7 @@
 <SetupReferenceCardFrame {campaign} {scenario}>
 	{#key scenario}
 		<div in:fly|global={{ x: -10, duration: 200, delay: 80 }}>
-			<SectionSeparator title="Encounter Sets" />
+			<SectionSeparator title={m.campaign_encounter_sets()} />
 			<EncounterIconFlex
 				encounterSets={selectedScenarioEncounters}
 				showName={true}

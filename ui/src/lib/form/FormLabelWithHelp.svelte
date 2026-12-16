@@ -17,6 +17,8 @@
 		helpContent?: Snippet;
 		/** Where the help is written, opened in a new tab by the help button. */
 		helpHref?: string;
+		/** A note on the field, such as that it is shared: an asterisk after the label shows it on hover. */
+		labelNote?: string;
 		children: Snippet;
 
 		/**
@@ -33,6 +35,7 @@
 		helpMd,
 		helpContent,
 		helpHref,
+		labelNote,
 		children,
 		disableClick,
 		wide = false
@@ -42,6 +45,12 @@
 {#snippet inside()}
 	<div class="text-primary-900 dark:text-primary-100 mt-2 flex min-h-4 items-center">
 		<span class="text-xs">{label || '\u00A0'}</span>
+		{#if labelNote}
+			<FormHelp help={labelNote}>
+				<span class="ml-0.5 cursor-help text-xs" aria-hidden="true">*</span>
+			</FormHelp>
+			<span class="sr-only">{labelNote}</span>
+		{/if}
 		{#if help}
 			<FormHelp {help}>
 				<span class="text-primary-500/50 ml-2"><HelpIcon /></span>

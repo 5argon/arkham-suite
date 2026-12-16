@@ -658,6 +658,12 @@ export type AchievementInference =
   | { type: 'sectionCount'; section: string; items?: string[]; min?: number; max?: number }
   /** The campaign was won (a consumer fills `RecordedCampaignState.won` from its ending). */
   | { type: 'won' }
+  /**
+   * A resolution is recorded for the scenario, so it was played: any resolution, or with `is` one
+   * of these (`R1`, `no_resolution`, …). A Return To scenario's own id counts for its base one.
+   * A consumer fills `RecordedCampaignState.scenarioResolutions` from what it records.
+   */
+  | { type: 'resolution'; scenario: string; is?: string | string[] }
   /** Count of a chaos-token type in the final chaos bag is within range. */
   | { type: 'chaosToken'; token: string; min?: number; max?: number }
   /**

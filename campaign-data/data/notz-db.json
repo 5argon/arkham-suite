@@ -54,7 +54,8 @@
         "R1": "win",
         "R2": "win",
         "R3": "loss"
-      }
+      },
+      "maxXp": 6
     },
     {
       "id": "the_midnight_masks",
@@ -138,7 +139,8 @@
         "no_resolution": "win",
         "R1": "win",
         "R2": "loss"
-      }
+      },
+      "maxXp": 13
     },
     {
       "id": "the_devourer_below",
@@ -188,7 +190,8 @@
         "R1": "win",
         "R2": "win",
         "R3": "win"
-      }
+      },
+      "maxXp": 4
     }
   ],
   "startingChaosBag": {

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import * as m from '$lib/paraglide/messages.js';
 	import type { Campaign, Scenario } from '@5argon/arkham-kohaku';
 	import { getCampaignLog, achievementsForScenario } from '@5argon/arkham-campaign-data';
 	import { SectionSeparator } from '@5argon/arkham-life-ui';
@@ -15,7 +16,7 @@
 
 {#if achievements.length > 0}
 	<div class="mx-auto mt-8 max-w-2xl">
-		<SectionSeparator title="Achievements you can earn here" />
+		<SectionSeparator title={m.campaign_achievements_you_can_earn_here()} />
 		<ul class="mt-3 space-y-3">
 			{#each achievements as a (a.def.id)}
 				<AchievementListItem achievement={a} {log} />

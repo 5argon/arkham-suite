@@ -299,6 +299,9 @@ export interface RecordedCampaignState {
   /** Whether the campaign was won, for `won` rules; unknown when the ending isn't recorded. A
    *  consumer fills this in from the ending (see {@link isCleared}). */
   won?: boolean;
+  /** Scenario id -> the resolution recorded for it, for `resolution` rules. A scenario missing from
+   *  it wasn't played (yet); the whole map missing means the consumer doesn't keep resolutions. */
+  scenarioResolutions?: Readonly<Record<string, string>>;
   /** The earlier campaigns the play's investigators come from, each counted once, for
    *  `investigatorCampaigns` rules. Only a consumer that keeps the decks fills this in. */
   investigatorCampaigns?: ReadonlySet<string>;
@@ -382,6 +385,14 @@ export function evaluateInference(
       return state.deckCards ? infer.cards.some((c) => state.deckCards!.has(c)) : undefined;
     case 'won':
       return state.won;
+    case 'resolution': {
+      if (!state.scenarioResolutions) return undefined;
+      const r =
+        state.scenarioResolutions[infer.scenario] ??
+        state.scenarioResolutions[`return_to_${infer.scenario}`];
+      if (r === undefined) return false;
+      return infer.is === undefined || [infer.is].flat().includes(r);
+    }
     case 'partySize':
       if (state.partySize === undefined) return undefined;
       return (
@@ -515,6 +526,13 @@ function describeRule(rule: AchievementInference, log: CampaignLog, extraMark: b
       return `${numRange(rule.min, rule.max)} recorded in ${sectionName(rule.section)}${rule.items ? ` (${rule.items.map((id) => itemName(rule.section, id)).join(', ')})` : ''}`;
     case 'won':
       return 'The campaign was won';
+    case 'resolution': {
+      const scen = log.en.scenarioNames?.[rule.scenario] ?? rule.scenario.replace(/_/g, ' ');
+      if (rule.is === undefined) return `${scen} was played`;
+      const name = (id: string) =>
+        id === 'no_resolution' ? 'no resolution' : /^R\d+$/.test(id) ? `Resolution ${id.slice(1)}` : id.replace(/_/g, ' ');
+      return `${scen} ended with ${[rule.is].flat().map(name).join(' / ')}`;
+    }
     case 'chaosToken':
       return `${numRange(rule.min, rule.max)} ${rule.token.replace(/_/g, ' ')} in the final chaos bag`;
     case 'scenarioChoice': {

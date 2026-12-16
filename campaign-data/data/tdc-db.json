@@ -69,7 +69,8 @@
             ]
           }
         }
-      ]
+      ],
+      "maxXp": 8
     },
     {
       "id": "an_offer_you_cant_refuse",
@@ -155,7 +156,8 @@
             ]
           }
         ]
-      }
+      },
+      "maxXp": 6
     },
     {
       "id": "the_drowned_quarter",
@@ -216,7 +218,8 @@
             ]
           }
         ]
-      }
+      },
+      "maxXp": 6
     },
     {
       "id": "the_apiary",
@@ -315,7 +318,8 @@
         "R2": "loss",
         "R3": "win",
         "no_resolution": "loss"
-      }
+      },
+      "maxXp": 10
     },
     {
       "id": "the_grand_vault",
@@ -392,7 +396,8 @@
             ]
           }
         ]
-      }
+      },
+      "maxXp": 8
     },
     {
       "id": "court_of_the_ancients",
@@ -458,7 +463,8 @@
             ]
           }
         ]
-      }
+      },
+      "maxXp": 9
     },
     {
       "id": "obsidian_canyons",
@@ -526,7 +532,8 @@
             ]
           }
         ]
-      }
+      },
+      "maxXp": 10
     },
     {
       "id": "sepulchre_of_the_sleeper",
@@ -680,7 +687,8 @@
             }
           }
         ]
-      }
+      },
+      "maxXp": 4
     },
     {
       "id": "the_doom_of_arkham_part_2",
@@ -746,7 +754,8 @@
         "R2": "win",
         "R3": "win",
         "no_resolution": "loss"
-      }
+      },
+      "maxXp": 16
     },
     {
       "id": "tdc_epilogue",
@@ -1461,6 +1470,10 @@
         "of": [
           {
             "type": "log",
+            "key": "campaign_notes.halted_cthulhus_awakening"
+          },
+          {
+            "type": "log",
             "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
           },
           {
@@ -1573,9 +1586,39 @@
       "type": "binary",
       "family": "tdc",
       "infer": {
-        "type": "logCount",
-        "key": "glyphs",
-        "max": 0
+        "type": "allOf",
+        "of": [
+          {
+            "type": "anyOf",
+            "of": [
+              {
+                "type": "log",
+                "key": "campaign_notes.halted_cthulhus_awakening"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.cthulhu_annihilated_the_city_of_arkham"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.cthulhu_was_driven_away"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.cthulhu_was_banished"
+              },
+              {
+                "type": "log",
+                "key": "campaign_notes.cthulhu_was_banished_but_arkham_was_destroyed"
+              }
+            ]
+          },
+          {
+            "type": "sectionCount",
+            "section": "glyphs",
+            "max": 0
+          }
+        ]
       }
     },
     {
@@ -1583,8 +1626,8 @@
       "type": "binary",
       "family": "tdc",
       "infer": {
-        "type": "logCount",
-        "key": "glyphs",
+        "type": "sectionCount",
+        "section": "glyphs",
         "min": 26
       }
     },
@@ -1593,16 +1636,39 @@
       "type": "binary",
       "family": "tdc",
       "infer": {
-        "type": "sectionCount",
-        "section": "artifacts_earned",
-        "items": [
-          "barrier_node",
-          "grisly_mask",
-          "tidal_tablet",
-          "shard",
-          "obsidian_claw"
-        ],
-        "max": 0
+        "type": "allOf",
+        "of": [
+          {
+            "type": "anyOf",
+            "of": [
+              {
+                "type": "resolution",
+                "scenario": "sepulchre_of_the_sleeper",
+                "is": "no_resolution"
+              },
+              {
+                "type": "resolution",
+                "scenario": "the_doom_of_arkham_part_1"
+              },
+              {
+                "type": "resolution",
+                "scenario": "the_doom_of_arkham_part_2"
+              }
+            ]
+          },
+          {
+            "type": "sectionCount",
+            "section": "artifacts_earned",
+            "items": [
+              "barrier_node",
+              "grisly_mask",
+              "tidal_tablet",
+              "shard",
+              "obsidian_claw"
+            ],
+            "max": 0
+          }
+        ]
       }
     },
     {

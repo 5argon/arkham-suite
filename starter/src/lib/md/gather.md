@@ -39,8 +39,8 @@ the same transformations, as follows :
   from a Mythos Pack that was used in ArkhamDB, even if they are not even got repackaged just yet by FFG right now. (
   e.g. "The Innsmouth Conspiracy Investigator Expansion" mysteriously exists right now in this app.) This helps quite a
   lot when grouping by Set.
-- The latest taboo is on even if the deck didn't specify to use it. It also can force the latest taboo to published deck
-  that was using the previous taboo.
+- The latest Taboo List is on even if the deck didn't specify to use it. It also can force the latest Taboo List to published deck
+  that was using the previous Taboo List.
 
 ## Importing a deck
 

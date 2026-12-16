@@ -243,7 +243,8 @@
           }
         ]
       },
-      "standaloneUnwinnable": true
+      "standaloneUnwinnable": true,
+      "maxXp": 5
     },
     {
       "id": "hemlock_house",
@@ -400,7 +401,8 @@
             ]
           }
         }
-      ]
+      ],
+      "maxXp": 3
     },
     {
       "id": "the_silent_heath",
@@ -552,7 +554,8 @@
             ]
           }
         ]
-      }
+      },
+      "maxXp": 7
     },
     {
       "id": "the_lost_sister",
@@ -690,7 +693,8 @@
             ]
           }
         }
-      ]
+      ],
+      "maxXp": 5
     },
     {
       "id": "the_thing_in_the_depths",
@@ -870,7 +874,8 @@
             ]
           }
         ]
-      }
+      },
+      "maxXp": 5
     },
     {
       "id": "the_first_evening",
@@ -985,7 +990,8 @@
         "R2": "loss",
         "no_resolution": "loss"
       },
-      "standaloneUnwinnable": true
+      "standaloneUnwinnable": true,
+      "maxXp": 3
     },
     {
       "id": "dawn_of_the_second_day",
@@ -1472,7 +1478,8 @@
             ]
           }
         }
-      ]
+      ],
+      "maxXp": 2
     },
     {
       "id": "dawn_of_the_final_day",
@@ -1985,7 +1992,8 @@
             ]
           }
         }
-      ]
+      ],
+      "maxXp": 10
     },
     {
       "id": "fhv_epilogue",

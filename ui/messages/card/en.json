@@ -70,5 +70,6 @@
 	"card_buildql_exact_any": "exact matching any",
 	"card_buildql_fuzzy_none": "fuzzy matching none",
 	"card_buildql_exact_none": "exact matching none",
-	"card_epic_campaign_mode": "Epic Campaign Mode"
+	"card_epic_campaign_mode_only": "Epic Campaign Mode Only",
+	"card_campaign_mode_only": "Campaign Mode Only"
 }

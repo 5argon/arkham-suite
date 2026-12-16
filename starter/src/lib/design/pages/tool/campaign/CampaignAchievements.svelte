@@ -1,4 +1,5 @@
 <script lang="ts">
+	import * as m from '$lib/paraglide/messages.js';
 	import type { ResolvedAchievement } from '@5argon/arkham-campaign-data';
 	import { getCampaignLog, achievementsFor } from '@5argon/arkham-campaign-data';
 	import { Campaign as KohakuCampaign } from '@5argon/arkham-kohaku';
@@ -73,7 +74,7 @@
 			class="mb-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-primary-600 dark:text-primary-400"
 		>
 			<span>{all.length} achievements</span>
-			<Checkbox bind:checked={groupByScenario} label="Group by scenario" />
+			<Checkbox bind:checked={groupByScenario} label={m.campaign_group_by_scenario()} />
 		</div>
 
 		{#if groupByScenario}
@@ -94,7 +95,7 @@
 		{/if}
 	{:else}
 		<p class="text-center text-primary-600 dark:text-primary-400">
-			This campaign has no recorded achievements.
+			{m.campaign_no_recorded_achievements()}
 		</p>
 	{/if}
 </div>

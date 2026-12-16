@@ -14,6 +14,8 @@ radios in a column instead, since a joined bar only reads as one when it fits on
 
 	interface Prop<T> {
 		label: string;
+		/** The label only names the group for a screen reader; nothing shows above the choices. */
+		hideLabel?: boolean;
 		/**
 		 * Non `flexible` size will make all buttons the same size.
 		 * `text` and `flexible` shows both the icon and the label with no hover.
@@ -54,6 +56,7 @@ radios in a column instead, since a joined bar only reads as one when it fits on
 	}
 	let {
 		label,
+		hideLabel = false,
 		help,
 		helpMd,
 		helpContent,
@@ -141,7 +144,7 @@ radios in a column instead, since a joined bar only reads as one when it fits on
 	</FormHelp>
 {/snippet}
 
-<FormLabelWithHelp disableClick wide {label} {help} {helpMd} {helpContent} {helpHref}>
+{#snippet group()}
 	<div
 		role="radiogroup"
 		aria-label={label}
@@ -155,4 +158,12 @@ radios in a column instead, since a joined bar only reads as one when it fits on
 			{@render eachButton(value, label, icon, index)}
 		{/each}
 	</div>
-</FormLabelWithHelp>
+{/snippet}
+
+{#if hideLabel}
+	<div class="mt-2 flex w-full items-center">{@render group()}</div>
+{:else}
+	<FormLabelWithHelp disableClick wide {label} {help} {helpMd} {helpContent} {helpHref}>
+		{@render group()}
+	</FormLabelWithHelp>
+{/if}

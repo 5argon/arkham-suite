@@ -53,7 +53,8 @@
         "R1": "win",
         "R2": "win",
         "R3": "loss"
-      }
+      },
+      "maxXp": 11
     },
     {
       "id": "new_horizons",
@@ -187,7 +188,8 @@
           ],
           "control": "radio"
         }
-      ]
+      ],
+      "maxXp": 10
     },
     {
       "id": "friends_in_low_places",
@@ -317,7 +319,8 @@
           "control": "radio",
           "after": "victory"
         }
-      ]
+      ],
+      "maxXp": 16
     },
     {
       "id": "cob_epilogue",

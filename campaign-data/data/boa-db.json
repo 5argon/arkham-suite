@@ -36,7 +36,8 @@
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win"
-      }
+      },
+      "maxXp": 4
     },
     {
       "id": "smoke_and_mirrors",
@@ -101,7 +102,8 @@
       "resolutionOutcomes": {
         "no_resolution": "loss",
         "R1": "win"
-      }
+      },
+      "maxXp": 10
     },
     {
       "id": "queen_of_ash",
@@ -172,7 +174,8 @@
         "R1": "win",
         "R2": "win",
         "R3": "win"
-      }
+      },
+      "maxXp": 12
     }
   ],
   "startingChaosBag": {

@@ -1,7 +1,8 @@
 <!--
 @component
 An Ultimatum, Boon, or Refraction with its icon, name, and (for Refractions) the campaign
-and scenario it applies to. Refractions are tinted with their campaign's color.
+and scenario it applies to, or the mode it is only for. Refractions are tinted with their campaign's
+color.
 -->
 <script lang="ts">
 	import {
@@ -17,6 +18,7 @@ and scenario it applies to. Refractions are tinted with their campaign's color.
 	import { EncounterSetIcon, ProductIcon } from '@5argon/arkham-icon'
 	import * as u from '@5argon/arkham-string'
 	import FaIcon from '../icon/FaIcon.svelte'
+	import ArkhamRuleText from './ArkhamRuleText.svelte'
 	import { FaIconType } from '../icon/fa-icon-type.js'
 	import * as m from '../paraglide/messages.js'
 
@@ -28,7 +30,7 @@ and scenario it applies to. Refractions are tinted with their campaign's color.
 		item: Ultimatum | Boon | Refraction
 		/** Card image. Nothing is shown in its place if it fails to load. */
 		imageSrc: string
-		/** Also show the card's rule text box, cropped from the image, below the name. */
+		/** Also show its rule text below the name. */
 		showText?: boolean
 	} = $props()
 
@@ -44,6 +46,20 @@ and scenario it applies to. Refractions are tinted with their campaign's color.
 			(isBoon
 				? refractionUtils.isBoonEpicCampaignModeOnly(item as Boon)
 				: refractionUtils.isUltimatumEpicCampaignModeOnly(item as Ultimatum)),
+	)
+	/** "Campaign Mode only." opens its text too. */
+	const campaignModeOnly = $derived(
+		!refraction &&
+			(isBoon
+				? refractionUtils.isBoonCampaignModeOnly(item as Boon)
+				: refractionUtils.isUltimatumCampaignModeOnly(item as Ultimatum)),
+	)
+	const text = $derived(
+		refraction
+			? u.u.refractionText(item as Refraction)
+			: isBoon
+				? u.u.boonText(item as Boon)
+				: u.u.ultimatumText(item as Ultimatum),
 	)
 	const name = $derived(
 		refraction
@@ -76,7 +92,13 @@ and scenario it applies to. Refractions are tinted with their campaign's color.
 		<span class={refraction ? '' : 'text-primary-950 dark:text-primary-50'}>{name}</span>
 	</div>
 	{#if epicCampaignMode}
-		<div class="mt-1 text-sm opacity-70">{m.card_epic_campaign_mode()}</div>
+		<div class="text-primary-950 dark:text-primary-50 mt-1 text-sm opacity-70">
+			{m.card_epic_campaign_mode_only()}
+		</div>
+	{:else if campaignModeOnly}
+		<div class="text-primary-950 dark:text-primary-50 mt-1 text-sm opacity-70">
+			{m.card_campaign_mode_only()}
+		</div>
 	{/if}
 	{#if refraction}
 		<div class="mt-1 flex flex-wrap items-center gap-2 text-sm opacity-70">
@@ -114,16 +136,9 @@ and scenario it applies to. Refractions are tinted with their campaign's color.
 			{@render header()}
 		</div>
 	</div>
-	{#if showText && !imageMissing}
-		<!-- The 1312x1818 card cropped to x 60-1252, y 1360-1712 : the rule text without the type line,
-		illustrator, and encounter set icon. Negative margins in % are relative to the box's width. -->
-		<div class="mx-auto mt-2 aspect-1192/352 w-full max-w-sm overflow-hidden rounded-lg">
-			<img
-				src={imageSrc}
-				alt={name}
-				class="max-w-none"
-				style="width: 110.07%; margin-left: -5.03%; margin-top: -114.09%"
-			/>
+	{#if showText}
+		<div class="text-primary-900 dark:text-primary-100 mt-2 text-sm">
+			<ArkhamRuleText {text} />
 		</div>
 	{/if}
 </div>

@@ -37,3 +37,29 @@ export function boonName(boon: Boon): string {
       throw new Error(`Unknown boon: ${boon}`);
   }
 }
+
+const BOON_TEXT: Record<Boon, () => string> = {
+  [Boon.Ancients]: m.boonAncientsText,
+  [Boon.Athena]: m.boonAthenaText,
+  [Boon.Destiny]: m.boonDestinyText,
+  [Boon.Hades]: m.boonHadesText,
+  [Boon.Hermes]: m.boonHermesText,
+  [Boon.Morrigan]: m.boonMorrganText,
+  [Boon.Nodens]: m.boonNodensText,
+  [Boon.Osiris]: m.boonOsirisText,
+  [Boon.Persephone]: m.boonPersephoneText,
+  [Boon.Thoth]: m.boonThothText,
+  [Boon.Wisdom]: m.boonWisdomText,
+  [Boon.Recovery]: m.boonRecoveryText,
+  [Boon.Immortals]: m.boonImmortalsText,
+};
+
+/**
+ * Get the translated rule text of a boon, as printed on its card, in Arkham markup: `**bold**`,
+ * `*italic*`, `[[Trait]]`, icon tokens such as `[action]`, and a line break between paragraphs. A card
+ * number follows the icon printed before it: `[campaign:dwl]` for a kohaku `Campaign`'s icon or
+ * `[set:fate_of_the_vale]` for a kohaku `EncounterSet`'s, as in "([campaign:dwl] 255)".
+ */
+export function boonText(boon: Boon): string {
+  return BOON_TEXT[boon]();
+}

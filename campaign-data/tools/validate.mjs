@@ -86,6 +86,12 @@ function validate(code) {
         bucket.push(`infer ${aid}: unknown scenarioChoice "${inf.scenario}.${inf.choice}"`);
     } else if (inf.type === 'won') {
       // Read from the ending.
+    } else if (inf.type === 'resolution') {
+      const sm = (db.scenarioMeta || []).find((m) => m.id === inf.scenario);
+      if (!sm) bucket.push(`infer ${aid}: unknown scenario "${inf.scenario}"`);
+      else
+        for (const r of [inf.is ?? []].flat())
+          if (!(sm.resolutions || []).includes(r)) bucket.push(`infer ${aid}: ${inf.scenario} has no resolution "${r}"`);
     } else if (inf.type === 'partySize') {
       if (inf.min === undefined && inf.max === undefined) bucket.push(`infer ${aid}: partySize without a range`);
     } else if (inf.type === 'investigatorCampaigns') {

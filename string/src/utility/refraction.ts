@@ -53,3 +53,37 @@ export function refractionName(refraction: Refraction): string {
       throw new Error(`Unknown refraction: ${refraction}`);
   }
 }
+
+const REFRACTION_TEXT: Record<Refraction, () => string> = {
+  [Refraction.UltimatumOfInvisibility]: m.refractionUltimatumOfInvisibilityText,
+  [Refraction.UltimatumOfMultiplication]: m.refractionUltimatumOfMultiplicationText,
+  [Refraction.UltimatumOfDeath]: m.refractionUltimatumOfDeathText,
+  [Refraction.UltimatumOfTheMan]: m.refractionUltimatumOfTheManText,
+  [Refraction.UltimatumOfTheUnspeakableName]: m.refractionUltimatumOfTheUnspeakableNameText,
+  [Refraction.UltimatumOfVenom]: m.refractionUltimatumOfVenomText,
+  [Refraction.UltimatumOfTheDrowned]: m.refractionUltimatumOfTheDrownedText,
+  [Refraction.UltimatumOfAnnoyance]: m.refractionUltimatumOfAnnoyanceText,
+  [Refraction.BoonOfTheDreamer]: m.refractionBoonOfTheDreamerText,
+  [Refraction.BoonOfAtonement]: m.refractionBoonOfAtonementText,
+  [Refraction.BoonOfTheDance]: m.refractionBoonOfTheDanceText,
+  [Refraction.BoonOfBliss]: m.refractionBoonOfBlissText,
+  [Refraction.BoonOfTheMiners]: m.refractionBoonOfTheMinersText,
+  [Refraction.UltimatumOfTheBrassCrown]: m.refractionUltimatumOfTheBrassCrownText,
+  [Refraction.UltimatumOfAmbuscade]: m.refractionUltimatumOfAmbuscadeText,
+  [Refraction.UltimatumOfSpoilage]: m.refractionUltimatumOfSpoilageText,
+  [Refraction.UltimatumOfTheFaultyCarburetor]: m.refractionUltimatumOfTheFaultyCarburetorText,
+  [Refraction.UltimatumOfTheSleeper]: m.refractionUltimatumOfTheSleeperText,
+  [Refraction.UltimatumOfScorchedEarth]: m.refractionUltimatumOfScorchedEarthText,
+  [Refraction.UltimatumOfBloodlust]: m.refractionUltimatumOfBloodlustText,
+  [Refraction.UltimatumOfTheSocialContract]: m.refractionUltimatumOfTheSocialContractText,
+};
+
+/**
+ * Get the translated rule text of a refraction, as printed on its card, in Arkham markup: `**bold**`,
+ * `*italic*`, `[[Trait]]`, icon tokens such as `[action]`, and a line break between paragraphs. A card
+ * number follows the icon printed before it: `[campaign:dwl]` for a kohaku `Campaign`'s icon or
+ * `[set:fate_of_the_vale]` for a kohaku `EncounterSet`'s, as in "([campaign:dwl] 255)".
+ */
+export function refractionText(refraction: Refraction): string {
+  return REFRACTION_TEXT[refraction]();
+}
